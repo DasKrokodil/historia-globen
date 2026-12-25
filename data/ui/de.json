@@ -2397,6 +2397,7 @@
   "animation.engine": "Triebwerk",
   "animation.moonEnlarged": "Der Mond, vergrößert",
   "animation.about": "ca. {time}",
+  "animation.proposed": "{place} (vorgeschlagener Ursprung)",
   "animation.aboutDistance": "ca. {distance}",
   "animation.fromVolcano": "ca. {distance} vom Vulkan",
   "animation.atVolcano": "Am Vulkan",

@@ -15,14 +15,17 @@ const SCENER = {
   manskugga: () => import('./animationer/manskugga.js'),
   skugga: () => import('./animationer/skugga.js'),
   vag: () => import('./animationer/vag.js'),
+  omraden: () => import('./animationer/omraden.js'),
   rutt: () => import('./animationer/rutt.js'),
   komet: () => import('./animationer/komet.js'),
   meteor: () => import('./animationer/meteor.js'),
   stjarnfall: () => import('./animationer/stjarnfall.js'),
   askmoln: () => import('./animationer/askmoln.js'),
   nedfall: () => import('./animationer/nedfall.js'),
+  spridning: () => import('./animationer/spridning.js'),
   minne: () => import('./animationer/minne.js'),
   raket: () => import('./animationer/raket.js'),
+  uppfart: () => import('./animationer/uppfart.js'),
   manfard: () => import('./animationer/manfard.js'),
   satellit: () => import('./animationer/satellit.js'),
   strid: () => import('./animationer/strid.js'),
@@ -79,13 +82,14 @@ export async function createAnimationer(app) {
     const el = rad('div', 'animation-etikett'), b = document.createElement('b'), span = document.createElement('span');
     b.textContent = namn; span.textContent = tid ? (ungefar ? ui('animation.about', { time: tid }) : tid) : ''; span.hidden = true;
     el.append(b, span); etiketter.append(el);
+    if (!namn) el.style.display = 'none'; // bara en prick
     const kula = (farg, side) => new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: farg, side, transparent: overst })); // overst: ovanpå scenens genomskinliga ytor
     const prick = kula(farg('--parchment'), THREE.FrontSide), kant = kula(farg('--night'), THREE.BackSide);
     prick.renderOrder = kant.renderOrder = 5;
     for (const m of [kant, prick]) { m.position.copy(punkt ?? latLonToVec3(at[1], at[0], R * 1.005)); nu.grupp.add(m); }
     const lapp = { el, prick, kant, dx, dy, mitt, rymd, tand: false, dold: false, tackt: false };
     nu.lappar.push(lapp);
-    return { visa(pa) { lapp.dold = !pa; }, tack(pa) { lapp.tackt = pa; }, flytta(v) { prick.position.copy(v); kant.position.copy(v); }, tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
+    return { visa(pa) { lapp.dold = !pa; }, skylt(pa) { el.style.display = pa && namn ? '' : 'none'; }, tack(pa) { lapp.tackt = pa; }, flytta(v) { prick.position.copy(v); kant.position.copy(v); }, tand(pa) { if (pa === lapp.tand) return; lapp.tand = pa; span.hidden = !pa || !tid; el.classList.toggle('tand', pa); prick.material.color = farg(pa ? '--lamp' : '--parchment'); } };
   }
   function placeraLappar() {
     etiketter.hidden = !$('flat-view').hidden; // skyltarna följer jordgloben, i Platt karta skulle de stå på fel plats

@@ -2272,6 +2272,7 @@
   "animation.engine": "Raketmotor",
   "animation.moonEnlarged": "Månen, förstorad",
   "animation.about": "ca {time}",
+  "animation.proposed": "{place} (föreslaget ursprung)",
   "animation.aboutDistance": "ca {distance}",
   "animation.fromVolcano": "ca {distance} från vulkanen",
   "animation.atVolcano": "Vid vulkanen",

@@ -602,6 +602,81 @@
       ],
       "track": "data/animationer/tjernobylkatastrofen.json"
     },
+    {
+      "event": "bantuexpansionen",
+      "type": "animation",
+      "scene": "omraden",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "koile-2022-bantu",
+        "fortes-lima-2024-bantu",
+        "grollemund-2015-bantu",
+        "seidensticker-2021-kongo",
+        "wp-bantu-expansion"
+      ],
+      "caption": {
+        "sv": "En tolkning av språk, fynd och arvsmassa. Områdena är ungefärliga och inga gränser, och folk bodde också utanför dem. Forskarna är oense om starten och om vägen gick genom regnskogen eller längs savannkorridorer. En studie menar att folkmängden i Kongos regnskog rasade omkring 400–600 e.Kr. Det visas inte.",
+        "en": "An interpretation of languages, finds and DNA. The areas are approximate and are not borders, and people lived outside them too. Scholars disagree on the start and on whether the way led through the rainforest or along savannah corridors. One study argues that the population of the Congo rainforest collapsed around 400–600 AD. This is not shown.",
+        "de": "Eine Deutung aus Sprachen, Funden und Erbgut. Die Gebiete sind ungefähr und keine Grenzen, und auch außerhalb lebten Menschen. Die Forschung ist uneins über den Beginn und darüber, ob der Weg durch den Regenwald oder entlang von Savannenkorridoren führte. Laut einer Studie brach die Bevölkerung im Regenwald des Kongo um 400–600 n. Chr. ein. Das wird nicht gezeigt.",
+        "es": "Una interpretación a partir de lenguas, hallazgos y ADN. Las zonas son aproximadas y no son fronteras, y también vivía gente fuera de ellas. Los investigadores discrepan sobre el inicio y sobre si el camino pasó por la selva o por corredores de sabana. Según un estudio, la población de la selva del Congo se desplomó hacia 400–600 d. C. Esto no se muestra.",
+        "fr": "Une interprétation à partir des langues, des vestiges et de l’ADN. Les zones sont approximatives et ne sont pas des frontières, et des gens vivaient aussi ailleurs. Les chercheurs divergent sur le début et sur le chemin, par la forêt ou par des couloirs de savane. Selon une étude, la population de la forêt du Congo s’effondra vers 400–600 apr. J.-C. Cela n’est pas montré."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "En tolkning, inga gränser: bantuspråken sprids över Afrika under flera tusen år.",
+            "en": "An interpretation, not borders: the Bantu languages spread across Africa over millennia.",
+            "de": "Eine Deutung, keine Grenzen: Die Bantusprachen breiten sich über Jahrtausende in Afrika aus.",
+            "es": "Una interpretación, no fronteras: las lenguas bantúes se extienden por África durante milenios.",
+            "fr": "Une interprétation, pas des frontières : les langues bantoues gagnent l’Afrique en plusieurs millénaires."
+          }
+        },
+        {
+          "at": 4500,
+          "text": {
+            "sv": "Det börjar kring Kamerun och Nigeria, för 6 000 till 4 000 år sedan.",
+            "en": "It begins around Cameroon and Nigeria, 6,000 to 4,000 years ago.",
+            "de": "Es beginnt um Kamerun und Nigeria, vor 6000 bis 4000 Jahren.",
+            "es": "Empieza en torno a Camerún y Nigeria, hace entre 6000 y 4000 años.",
+            "fr": "Tout commence vers le Cameroun et le Nigeria, il y a 6 000 à 4 000 ans."
+          }
+        },
+        {
+          "at": 8300,
+          "text": {
+            "sv": "Språken når regnskogen. Vägen vidare är omstridd.",
+            "en": "The languages reach the rainforest. The way onward is disputed.",
+            "de": "Die Sprachen erreichen den Regenwald. Der weitere Weg ist umstritten.",
+            "es": "Las lenguas llegan a la selva. Su ruta posterior se discute.",
+            "fr": "Les langues atteignent la forêt. La suite du chemin fait débat."
+          }
+        },
+        {
+          "at": 11500,
+          "text": {
+            "sv": "Omkring 500 f.Kr. når de Angola och trakten väster om Victoriasjön.",
+            "en": "Around 500 BC they reach Angola and the area west of Lake Victoria.",
+            "de": "Um 500 v. Chr. erreichen sie Angola und das Land westlich des Victoriasees.",
+            "es": "Hacia 500 a. C. llegan a Angola y al oeste del lago Victoria.",
+            "fr": "Vers 500 av. J.-C., elles atteignent l’Angola et l’ouest du lac Victoria."
+          }
+        },
+        {
+          "at": 14600,
+          "text": {
+            "sv": "Omkring 300 e.Kr. finns de i Sydafrika. På vägen fick många talare barn med folk som redan bodde där.",
+            "en": "By about 300 AD they are in South Africa. Along the way many speakers had children with people already there.",
+            "de": "Um 300 n. Chr. sind sie in Südafrika. Unterwegs bekamen viele Sprecher Kinder mit Menschen, die schon dort lebten.",
+            "es": "Hacia 300 d. C. están en Sudáfrica. Por el camino, muchos hablantes tuvieron hijos con gente que ya vivía allí.",
+            "fr": "Vers 300 apr. J.-C., elles sont en Afrique du Sud. En chemin, bien des locuteurs eurent des enfants avec les habitants."
+          }
+        }
+      ],
+      "track": "data/animationer/bantuexpansionen.json"
+    },
     {"event": "askan-fran-campi-flegrei-nar-don", "type": "animation", "scene": "nedfall", "duration": 20000, "replay": true, "tragedy": true, "review": "source-checked", "sources": ["marti-2016-kampanska-utbrottet", "pmc-fitzsimmons-2013-kampanska-askan", "giaccio-2017-kampanska-utbrottet", "wp-kostjonki-borsjtjovo", "wp-campi-flegrei", "geonames-urluia"], "caption": {"sv": "Slöjan är ritad kring tolv platser där forskare har hittat askan och visar inte hur mycket som föll. Vi har ingen källa för när den kom fram: platserna tänds efter avståndet från vulkanen. Fler fyndplatser finns, så en tom karta betyder inte att det saknas aska. Dateringarna skiljer sig: cirka 39 300 och cirka 39 850 år.", "en": "The veil is drawn around twelve sites where researchers have found the ash and does not show how much fell. We have no source for when it arrived: the sites light up by distance from the volcano. More sites exist, so an empty map does not mean there is no ash. The datings differ: about 39,300 and about 39,850 years.", "de": "Der Schleier ist um zwölf Orte gezeichnet, an denen Forschende die Asche gefunden haben, und zeigt nicht, wie viel fiel. Wir haben keine Quelle dafür, wann sie ankam: Die Orte leuchten nach der Entfernung vom Vulkan auf. Es gibt weitere Fundorte; eine leere Karte bedeutet also nicht, dass dort keine Asche liegt. Die Datierungen weichen voneinander ab: etwa 39.300 und etwa 39.850 Jahre.", "es": "El velo se dibuja alrededor de doce lugares donde se ha encontrado la ceniza y no muestra cuánta cayó. No tenemos ninguna fuente sobre cuándo llegó: los lugares se encienden según su distancia al volcán. Hay más hallazgos: un mapa vacío no significa que no haya ceniza. Las dataciones difieren: unos 39 300 y unos 39 850 años.", "fr": "Le voile est tracé autour de douze sites où l’on a retrouvé les cendres et ne montre pas la quantité tombée. Nous n’avons aucune source sur le moment de leur arrivée : les sites s’allument selon leur distance au volcan. D’autres sites existent : une carte vide ne signifie pas l’absence de cendres. Les datations divergent : environ 39 300 et environ 39 850 ans."}, "steps": [{"at": 0, "text": {"sv": "För omkring 39 000–40 000 år sedan får Campi Flegrei vid Neapel Europas största vulkanutbrott på 200 000 år.", "en": "Some 39,000–40,000 years ago Campi Flegrei, near Naples, has Europe’s largest eruption in 200,000 years.", "de": "Vor etwa 39.000–40.000 Jahren haben die Phlegräischen Felder bei Neapel Europas größten Ausbruch seit 200.000 Jahren.", "es": "Hace unos 39 000–40 000 años, los Campos Flégreos, junto a Nápoles, sufren la mayor erupción de Europa en 200 000 años.", "fr": "Il y a 39 000 à 40 000 ans environ, les champs Phlégréens (Naples) connaissent la plus grande éruption d’Europe en 200 000 ans."}}, {"at": 6300, "text": {"sv": "I borrkärnor från Medelhavets botten är asklagret 2,5–15 centimeter tjockt.", "en": "In cores from the Mediterranean seabed the ash layer is 2.5–15 centimetres thick.", "de": "In Bohrkernen vom Grund des Mittelmeers ist die Ascheschicht 2,5–15 Zentimeter dick.", "es": "En testigos del fondo del Mediterráneo la capa de ceniza mide 2,5–15 centímetros.", "fr": "Dans des carottes du fond de la Méditerranée, la couche mesure 2,5 à 15 centimètres."}}, {"at": 10300, "text": {"sv": "I Rumänien, cirka 1 200 km bort, är lagret på ett ställe upp till en meter tjockt.", "en": "In Romania, about 1,200 km away, the layer is up to one metre thick at one site.", "de": "In Rumänien, etwa 1.200 km entfernt, ist die Schicht an einer Stelle bis zu einem Meter dick.", "es": "En Rumanía, a unos 1200 km, la capa alcanza en un lugar hasta un metro de espesor.", "fr": "En Roumanie, à environ 1 200 km, la couche atteint à un endroit un mètre d’épaisseur."}}, {"at": 16000, "text": {"sv": "Vid Kostjonki vid Don, cirka 2 200 km bort, finns samma aska bland spåren av en boplats. Hur utbrottet drabbade människorna är oklart: fynden pekar åt olika håll. Enligt en datormodell varade det i ungefär ett dygn.", "en": "At Kostyonki on the Don, about 2,200 km away, the same ash lies among the traces of a settlement. How the eruption affected people is unclear: the finds point in different directions. According to a computer model it lasted about a day.", "de": "In Kostjonki am Don, etwa 2.200 km entfernt, liegt dieselbe Asche zwischen den Spuren eines Siedlungsplatzes. Wie der Ausbruch die Menschen traf, ist unklar: Die Funde weisen in verschiedene Richtungen. Nach einem Computermodell dauerte er etwa einen Tag.", "es": "En Kostionki, a orillas del Don, a unos 2200 km, la misma ceniza aparece entre los restos de un asentamiento. No está claro cómo afectó la erupción a las personas: los hallazgos apuntan en direcciones distintas. Según un modelo informático, duró aproximadamente un día.", "fr": "À Kostienki, sur le Don, à environ 2 200 km, les mêmes cendres se trouvent parmi les traces d’un site d’habitat. On ignore au juste comment l’éruption toucha les habitants : les découvertes vont dans des sens différents. Selon un modèle informatique, elle dura environ une journée."}}], "track": "data/animationer/askan-fran-campi-flegrei-nar-don.json"},
     {
       "event": "samalas-utbrottet-1257",
@@ -1305,7 +1380,197 @@
       ],
       "track": "data/animationer/slaget-vid-midway.json"
     },
+    {
+      "event": "diamantsutran-trycks",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "lindahall-diamond-sutra",
+        "bnf-jikji",
+        "mainz-gutenberg",
+        "gutenberg-gesellschaft",
+        "tomin-cetinje-oktoih",
+        "loc-juan-pablos",
+        "jvl-safed-1577",
+        "loc-doctrina-christiana",
+        "loc-eliot-bible",
+        "fenger-1845-trankebar",
+        "ghis-ziegenbalg",
+        "iranica-litografi",
+        "iranica-cap"
+      ],
+      "events": [
+        "diamantsutran-trycks",
+        "jikji",
+        "gutenberg",
+        "cetinje-oktoih-trycks-1494",
+        "forsta-boktryckeriet-i-amerika",
+        "tryckpressen-i-safed-1577",
+        "doctrina-christiana-manila-1593",
+        "eliotbibeln-pa-massachusett-1663",
+        "tamilska-nya-testamentet-tranquebar-1714",
+        "kaghaz-e-akhbar-forsta-tidningen-i-iran-1837"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval. En plats tänds det år då ett tryck är daterat eller en tryckpress börjar arbeta där. Det är ofta inte det tidigaste trycket på orten eller i landet, och äldre tryck utan datum finns. Diamantsutran hittades vid Dunhuang; punkten visar fyndplatsen, inte var den trycktes. För Mainz är 1440 en konvention: källorna visar Gutenberg i Strasbourg till 1444 och hans tryck i Mainz från omkring 1450. I Tranquebar trycktes en del av Nya testamentet 1714 och resten till 1715. I Iran trycktes en bok i Isfahan redan 1638. Åren går olika fort.",
+        "en": "The dots are a selection. A place lights up in the year a printed work is dated or a printing press starts working there. It is often not the earliest printing in the place or country, and there are older undated prints. The Diamond Sutra was found near Dunhuang; the dot shows where it was found, not where it was printed. For Mainz, 1440 is a convention: the sources show Gutenberg in Strasbourg until 1444 and his printing in Mainz from around 1450. In Tranquebar, part of the New Testament was printed in 1714 and the rest by 1715. In Iran, a book was printed in Isfahan as early as 1638. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl. Ein Ort leuchtet in dem Jahr auf, auf das ein Druck datiert ist oder in dem dort eine Druckerpresse zu arbeiten beginnt. Oft ist es nicht der früheste Druck des Ortes oder Landes, und es gibt ältere Drucke ohne Datum. Das Diamant-Sutra wurde bei Dunhuang gefunden; der Punkt zeigt den Fundort, nicht den Druckort. Für Mainz ist 1440 eine Konvention: Die Quellen belegen Gutenberg bis 1444 in Straßburg und seine Drucke in Mainz ab etwa 1450. In Tranquebar wurde ein Teil des Neuen Testaments 1714 gedruckt, der Rest bis 1715. Im Iran wurde schon 1638 in Isfahan ein Buch gedruckt. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección. Un lugar se ilumina el año en que está fechado un impreso o en que empieza a trabajar allí una imprenta. A menudo no es el impreso más temprano del lugar o del país, y hay impresos anteriores sin fecha. El Sutra del diamante se halló cerca de Dunhuang; el punto muestra el lugar del hallazgo, no el de impresión. Para Maguncia, 1440 es una convención: las fuentes sitúan a Gutenberg en Estrasburgo hasta 1444 y sus impresos en Maguncia desde hacia 1450. En Tranquebar, una parte del Nuevo Testamento se imprimió en 1714 y el resto hasta 1715. En Irán se imprimió un libro en Isfahán ya en 1638. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection. Un lieu s’allume l’année où un imprimé est daté ou celle où une presse commence à y fonctionner. Souvent, ce n’est pas l’imprimé le plus précoce du lieu ou du pays, et il existe des imprimés antérieurs non datés. Le Sutra du diamant a été trouvé près de Dunhuang ; le point montre le lieu de la découverte, pas celui de l’impression. Pour Mayence, 1440 est une convention : les sources situent Gutenberg à Strasbourg jusqu’en 1444 et ses imprimés à Mayence à partir d’environ 1450. À Tranquebar, une partie du Nouveau Testament fut imprimée en 1714 et le reste jusqu’en 1715. En Iran, un livre fut imprimé à Ispahan dès 1638. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "År 868 trycks Diamantsutran från träblock. Den hittas vid Dunhuang.",
+            "en": "In 868 the Diamond Sutra is printed from woodblocks. It is found near Dunhuang.",
+            "de": "868 wird das Diamant-Sutra mit Holzblöcken gedruckt. Fundort: Dunhuang.",
+            "es": "En 868 se imprime el Sutra del diamante, hallado cerca de Dunhuang.",
+            "fr": "En 868, on imprime le Sutra du diamant, trouvé près de Dunhuang."
+          }
+        },
+        {
+          "at": 4000,
+          "text": {
+            "sv": "I Cheongju trycks Jikji med lösa metalltyper. Gutenbergs press i Mainz brukar dateras till omkring 1440.",
+            "en": "In Cheongju, Jikji is printed with movable metal type. Gutenberg’s press in Mainz is often dated to about 1440.",
+            "de": "In Cheongju druckt man Jikji mit Metalllettern. Gutenbergs Presse in Mainz wird meist um 1440 datiert.",
+            "es": "En Cheongju se imprime el Jikji con tipos metálicos. La prensa de Gutenberg en Maguncia se fecha hacia 1440.",
+            "fr": "À Cheongju, le Jikji est imprimé en caractères métalliques. La presse de Gutenberg à Mayence est datée vers 1440."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "I Cetinje trycks en kyrkobok med kyrilliska bokstäver. I Mexico City startar Juan Pablos ett tryckeri.",
+            "en": "In Cetinje, a church book is printed in Cyrillic letters. In Mexico City, Juan Pablos starts a printing house.",
+            "de": "In Cetinje druckt man ein kyrillisches Kirchenbuch. In Mexiko-Stadt eröffnet Juan Pablos eine Druckerei.",
+            "es": "En Cetinje se imprime un libro litúrgico en cirílico. En México, Juan Pablos abre una imprenta.",
+            "fr": "À Cetinje, on imprime un livre liturgique en cyrillique. À Mexico, Juan Pablos ouvre une imprimerie."
+          }
+        },
+        {
+          "at": 15200,
+          "text": {
+            "sv": "I Safed trycks en bok på hebreiska. I Manila trycks en katekes på spanska och tagalog.",
+            "en": "In Safed, a book is printed in Hebrew. In Manila, a catechism in Spanish and Tagalog.",
+            "de": "In Safed druckt man ein hebräisches Buch, in Manila einen Katechismus auf Spanisch und Tagalog.",
+            "es": "En Safed se imprime un libro en hebreo; en Manila, un catecismo en español y tagalo.",
+            "fr": "À Safed, on imprime un livre en hébreu ; à Manille, un catéchisme en espagnol et en tagalog."
+          }
+        },
+        {
+          "at": 20000,
+          "text": {
+            "sv": "I Cambridge trycks Bibeln på urfolksspråket massachusett. I Tranquebar trycks Nya testamentet på tamil.",
+            "en": "In Cambridge, the Bible is printed in the Indigenous language Massachusett. In Tranquebar, the New Testament in Tamil.",
+            "de": "In Cambridge druckt man die Bibel in der indigenen Sprache Massachusett, in Tranquebar das Neue Testament auf Tamil.",
+            "es": "En Cambridge se imprime la Biblia en la lengua indígena massachusett; en Tranquebar, el Nuevo Testamento en tamil.",
+            "fr": "À Cambridge, on imprime la Bible en massachusett, langue autochtone ; à Tranquebar, le Nouveau Testament en tamoul."
+          }
+        },
+        {
+          "at": 26000,
+          "text": {
+            "sv": "I Teheran trycks en tidning med litografi, alltså stentryck.",
+            "en": "In Tehran, a newspaper is printed by lithography, that is, from stone.",
+            "de": "In Teheran druckt man eine Zeitung per Lithografie, also Steindruck.",
+            "es": "En Teherán se imprime un periódico con litografía, es decir, sobre piedra.",
+            "fr": "À Téhéran, on imprime un journal en lithographie, c’est-à-dire sur pierre."
+          }
+        }
+      ],
+      "track": "data/animationer/diamantsutran-trycks.json"
+    },
     {"event": "goddards-raket-auburn-1926", "type": "animation", "scene": "raket", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["nasa-goddard-1926", "clark-goddard-1926", "nps-goddard-launching-site"], "caption": {"sv": "Skissen är förstorad tiotusentals gånger. Flyktens höjd, avstånd och längd är skalenliga sinsemellan, men raketen är ritad dubbelt så stor. Bågens form, riktningen, farten, lågan och väntan före starten är förenklade. Flykten går i verklig tid.", "en": "The sketch is enlarged tens of thousands of times. The height, distance and length of the flight are to scale with each other, but the rocket is drawn twice as large. The shape of the arc, the direction, the speed, the flame and the wait before lift-off are simplified. The flight is in real time.", "de": "Die Skizze ist Zehntausende Male vergrößert. Höhe, Weite und Länge des Flugs sind untereinander maßstäblich, die Rakete ist aber doppelt so groß gezeichnet. Bogenform, Richtung, Geschwindigkeit, Flamme und die Wartezeit vor dem Abheben sind vereinfacht. Der Flug läuft in Echtzeit.", "es": "El dibujo está ampliado decenas de miles de veces. La altura, la distancia y la longitud del vuelo guardan la escala entre sí, pero el cohete está dibujado al doble de su tamaño. La forma del arco, la dirección, la velocidad, la llama y la espera antes del despegue están simplificadas. El vuelo va en tiempo real.", "fr": "Le croquis est agrandi des dizaines de milliers de fois. La hauteur, la distance et la longueur du vol sont à l’échelle entre elles, mais la fusée est dessinée deux fois plus grande. La forme de l’arc, la direction, la vitesse, la flamme et l’attente avant le décollage sont simplifiées. Le vol est en temps réel."}, "steps": [{"at": 0, "event": "goddards-raket-auburn-1926", "text": {"sv": "På en gård i Auburn har Robert Goddard ställt upp en drygt tre meter hög raket.", "en": "On a farm in Auburn, Robert Goddard has set up a rocket just over three metres tall.", "de": "Auf einer Farm in Auburn hat Robert Goddard eine gut drei Meter hohe Rakete aufgestellt.", "es": "En una granja de Auburn, Robert Goddard ha montado un cohete de algo más de tres metros.", "fr": "Dans une ferme d’Auburn, Robert Goddard a dressé une fusée d’un peu plus de trois mètres."}}, {"at": 4600, "text": {"sv": "Den drivs med bensin och flytande syre. Motorn sitter överst.", "en": "It runs on petrol and liquid oxygen. The engine is at the top.", "de": "Sie fliegt mit Benzin und flüssigem Sauerstoff. Das Triebwerk sitzt oben.", "es": "Funciona con gasolina y oxígeno líquido. El motor está arriba.", "fr": "Elle marche à l’essence et à l’oxygène liquide. Le moteur est en haut."}}, {"at": 8600, "text": {"sv": "Motorn tänds, men först står raketen kvar.", "en": "The engine lights, but at first the rocket stays put.", "de": "Das Triebwerk zündet, doch erst bleibt die Rakete stehen.", "es": "El motor se enciende, pero al principio el cohete no se mueve.", "fr": "Le moteur s’allume, mais la fusée reste d’abord immobile."}}, {"at": 11900, "text": {"sv": "Så lyfter den!", "en": "Then it lifts off!", "de": "Dann hebt sie ab!", "es": "¡Y despega!", "fr": "Puis elle décolle !"}}, {"at": 14400, "text": {"sv": "Den når 12,5 meters höjd och landar 56 meter bort.", "en": "It climbs 12.5 metres and lands 56 metres away.", "de": "Sie steigt 12,5 Meter hoch und landet 56 Meter weiter.", "es": "Sube 12,5 metros y cae a 56 metros de distancia.", "fr": "Elle monte à 12,5 mètres et retombe 56 mètres plus loin."}}, {"at": 17300, "text": {"sv": "Det är den första kända flygningen med flytande bränsle.", "en": "It is the first known flight of a liquid-fuelled rocket.", "de": "Es ist der erste bekannte Flug mit flüssigem Treibstoff.", "es": "Es el primer vuelo conocido con combustible líquido.", "fr": "C’est le premier vol connu avec un carburant liquide."}}], "track": "data/animationer/goddards-raket-auburn-1926.json"},
+    {
+      "event": "challenger-olyckan-1986",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "uppfart",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "rogerskommissionen-1986-kap2",
+        "rogerskommissionen-1986-kap3",
+        "rogerskommissionen-1986-kap4",
+        "wp-lc-39b"
+      ],
+      "caption": {
+        "sv": "Skissen är förstorad och visar bara höjden, inte vägen ut över Atlanten. Källan anger starten och höjden när farkosten bröts sönder, 46 000 fot; däremellan är höjden förenklad till en jämn stigning. Tiden går ungefär åtta gånger så fort som i verkligheten. Klockslaget är Floridas tid. Uppgifterna kommer ur utredningen som presidenten tillsatte.",
+        "en": "The sketch is enlarged and shows only the height, not the path out over the Atlantic. The source gives the launch and the height at which the shuttle broke apart, 46,000 feet; in between, the height is simplified to a steady climb. Time runs about eight times as fast as in reality. The time of day is Florida time. The details come from the inquiry appointed by the president.",
+        "de": "Die Skizze ist vergrößert und zeigt nur die Höhe, nicht den Weg hinaus über den Atlantik. Die Quelle nennt den Start und die Höhe, in der die Raumfähre auseinanderbrach, 46.000 Fuß; dazwischen ist der Aufstieg vereinfacht gleichmäßig gezeichnet. Die Zeit läuft etwa achtmal so schnell wie in Wirklichkeit. Die Uhrzeit gilt für Florida. Die Angaben stammen aus der vom Präsidenten eingesetzten Untersuchung.",
+        "es": "El dibujo está ampliado y muestra solo la altura, no la trayectoria sobre el Atlántico. La fuente indica el despegue y la altura a la que la nave se fragmentó, 46 000 pies; entre ambos, la altura se simplifica como un ascenso uniforme. El tiempo va unas ocho veces más rápido que en la realidad. La hora es la de Florida. Los datos proceden de la investigación encargada por el presidente.",
+        "fr": "Le croquis est agrandi et ne montre que l’altitude, pas la trajectoire au-dessus de l’Atlantique. La source donne le décollage et l’altitude où la navette s’est disloquée, 46 000 pieds ; entre les deux, la montée est simplifiée et régulière. Le temps passe environ huit fois plus vite qu’en réalité. L’heure est celle de la Floride. Les données viennent de la commission d’enquête nommée par le président."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 28 januari 1986 ska rymdfärjan Challenger starta från Florida med sju människor ombord.",
+            "en": "On 28 January 1986, the space shuttle Challenger is to launch from Florida with seven people on board.",
+            "de": "Am 28. Januar 1986 soll die Raumfähre Challenger mit sieben Menschen an Bord in Florida starten.",
+            "es": "El 28 de enero de 1986, el transbordador Challenger va a despegar de Florida con siete personas a bordo.",
+            "fr": "Le 28 janvier 1986, la navette Challenger doit décoller de Floride avec sept personnes à bord."
+          }
+        },
+        {
+          "at": 5400,
+          "text": {
+            "sv": "Det är 2 grader, kallare än vid någon tidigare start med en rymdfärja.",
+            "en": "It is 2 °C, colder than at any previous shuttle launch.",
+            "de": "Es sind 2 Grad, kälter als bei jedem früheren Start einer Raumfähre.",
+            "es": "Hay 2 grados, más frío que en cualquier despegue anterior de un transbordador.",
+            "fr": "Il fait 2 degrés, plus froid que lors de tout décollage précédent d’une navette."
+          }
+        },
+        {
+          "at": 10400,
+          "text": {
+            "sv": "Klockan 11.38 lyfter Challenger.",
+            "en": "At 11.38 a.m. Challenger lifts off.",
+            "de": "Um 11.38 Uhr hebt die Challenger ab.",
+            "es": "A las 11:38 despega el Challenger.",
+            "fr": "À 11 h 38, Challenger décolle."
+          }
+        },
+        {
+          "at": 14200,
+          "text": {
+            "sv": "En skarv i den högra startraketen håller inte tätt. Den var felkonstruerad.",
+            "en": "A joint in the right booster rocket is not sealed. Its design was faulty.",
+            "de": "Eine Verbindung in der rechten Startrakete ist undicht. Sie war falsch konstruiert.",
+            "es": "Una junta del cohete acelerador derecho no queda sellada. Su diseño era defectuoso.",
+            "fr": "Un joint du propulseur droit n’est pas étanche. Sa conception était défectueuse."
+          }
+        },
+        {
+          "at": 20000,
+          "text": {
+            "sv": "Efter 73 sekunder, på ungefär 14 kilometers höjd, bryts farkosten sönder.",
+            "en": "After 73 seconds, at a height of about 14 kilometres, the shuttle breaks apart.",
+            "de": "Nach 73 Sekunden, in etwa 14 Kilometern Höhe, bricht die Raumfähre auseinander.",
+            "es": "A los 73 segundos, a unos 14 kilómetros de altura, la nave se fragmenta.",
+            "fr": "Après 73 secondes, à environ 14 kilomètres d’altitude, la navette se disloque."
+          }
+        },
+        {
+          "at": 24500,
+          "text": {
+            "sv": "Det var en tragedi. Alla sju ombord omkom: Francis Scobee, Michael Smith, Ellison Onizuka, Judith Resnik, Ronald McNair, Gregory Jarvis och Christa McAuliffe.",
+            "en": "It was a tragedy. All seven on board died: Francis Scobee, Michael Smith, Ellison Onizuka, Judith Resnik, Ronald McNair, Gregory Jarvis and Christa McAuliffe.",
+            "de": "Es war eine Tragödie. Alle sieben an Bord starben: Francis Scobee, Michael Smith, Ellison Onizuka, Judith Resnik, Ronald McNair, Gregory Jarvis und Christa McAuliffe.",
+            "es": "Fue una tragedia. Murieron las siete personas a bordo: Francis Scobee, Michael Smith, Ellison Onizuka, Judith Resnik, Ronald McNair, Gregory Jarvis y Christa McAuliffe.",
+            "fr": "Ce fut une tragédie. Les sept personnes à bord sont mortes : Francis Scobee, Michael Smith, Ellison Onizuka, Judith Resnik, Ronald McNair, Gregory Jarvis et Christa McAuliffe."
+          }
+        }
+      ],
+      "track": "data/animationer/challenger-olyckan-1986.json"
+    },
     {
       "event": "smittkoppor-utrotas", "type": "animation", "scene": "minne", "duration": 20000, "replay": true,
       "review": "source-checked", "sources": ["who-fenner-1988-kap-22", "who-fenner-1988-kap-23", "who-fenner-1988-kap-27", "who-smallpox-amnessida", "cdc-smallpox-history", "fenner-memoar-wha-1980", "geonames-cities15000"],
@@ -1355,6 +1620,7 @@
       ],
       "track": "data/animationer/smittkoppor-utrotas.json"
     },
+    {"event": "digerdoden", "type": "animation", "scene": "spridning", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["wp-black-death", "wp-black-death-middle-east", "wp-black-death-england", "wp-black-death-tysk-romerska", "wp-sv-digerdoden-i-sverige", "wp-black-death-spain", "snl-svartedauden"], "caption": {"sv": "Ett urval ur källorna. Tomma ringar är två av flera föreslagna ursprung, den vid Kaspiska havet på ett ungefär. Bågarna visar varifrån smittan kom, inte vägen. Skenet visar inte hur långt den nådde. Källorna skiljer sig om Krim (1346 eller 1347), Konstantinopel (vår eller sommar 1347) och Tunis (april eller juni 1348).", "en": "A selection from the sources. Empty rings are two of several proposed origins, the one by the Caspian Sea approximate. The arcs show where the disease came from, not its route. The glow does not show how far it reached. Sources differ on Crimea (1346 or 1347), Constantinople (spring or summer 1347) and Tunis (April or June 1348).", "de": "Eine Auswahl aus den Quellen. Leere Ringe sind zwei von mehreren vorgeschlagenen Ursprüngen, der am Kaspischen Meer ungefähr. Die Bögen zeigen, woher die Seuche kam, nicht ihren Weg. Der Schein zeigt nicht, wie weit sie reichte. Uneinig sind die Quellen bei der Krim (1346 oder 1347), Konstantinopel (Frühjahr oder Sommer 1347) und Tunis (April oder Juni 1348).", "es": "Una selección de las fuentes. Los anillos vacíos son dos de varios orígenes propuestos; el del mar Caspio es aproximado. Los arcos muestran de dónde llegó la enfermedad, no su camino. El resplandor no indica hasta dónde se extendió. Las fuentes difieren sobre Crimea (1346 o 1347), Constantinopla (primavera o verano de 1347) y Túnez (abril o junio de 1348).", "fr": "Un choix tiré des sources. Les anneaux vides sont deux des origines proposées, celle de la mer Caspienne étant approximative. Les arcs montrent d’où venait la maladie, pas son chemin. Le halo n’indique pas son étendue. Les sources divergent sur la Crimée (1346 ou 1347), Constantinople (printemps ou été 1347) et Tunis (avril ou juin 1348)."}, "steps": [{"at": 0, "month": 0, "event": "pesten-vid-issyk-kul", "text": {"sv": "Varifrån digerdöden kom är omstritt. Nära Issyk-Kul finns pestgravar från 1338–1339.", "en": "Where the Black Death came from is disputed. Near Issyk-Kul there are plague graves from 1338–1339.", "de": "Woher der Schwarze Tod kam, ist umstritten. Nahe dem Yssykköl gibt es Pestgräber von 1338–1339.", "es": "El origen de la peste negra se debate. Cerca del Issyk-Kul hay tumbas de la peste de 1338–1339.", "fr": "L’origine de la peste noire est débattue. Près de l’Issyk-Koul : tombes de pestiférés, 1338–1339."}}, {"at": 5000, "month": 96, "text": {"sv": "1346 finns pesten i Kaffa på Krim. 1347 når den Konstantinopel med skepp.", "en": "In 1346 the plague is in Kaffa in Crimea. In 1347 it reaches Constantinople by ship.", "de": "1346 ist die Pest in Kaffa auf der Krim. 1347 erreicht sie per Schiff Konstantinopel.", "es": "En 1346 la peste está en Caffa, en Crimea. En 1347 llega en barco a Constantinopla.", "fr": "En 1346, elle est à Caffa, en Crimée. En 1347, elle atteint Constantinople par bateau."}}, {"at": 9300, "month": 117, "event": "digerdoden", "text": {"sv": "Hösten 1347 kommer den med skepp till Sicilien och Alexandria.", "en": "In autumn 1347 it arrives by ship in Sicily and Alexandria.", "de": "Im Herbst 1347 kommt sie per Schiff nach Sizilien und Alexandria.", "es": "En otoño de 1347 llega en barco a Sicilia y Alejandría.", "fr": "À l’automne 1347, elle arrive par bateau en Sicile et à Alexandrie."}}, {"at": 12900, "month": 125, "event": "digerdoden-i-egypten", "text": {"sv": "1348 når den bland annat Paris, England och Kairo.", "en": "In 1348 it reaches Paris, England and Cairo, among others.", "de": "1348 erreicht sie unter anderem Paris, England und Kairo.", "es": "En 1348 llega, entre otros, a París, Inglaterra y El Cairo.", "fr": "En 1348, elle atteint notamment Paris, l’Angleterre et Le Caire."}}, {"at": 16100, "month": 132, "event": "digerdoden-nar-norge", "text": {"sv": "1349 kommer den till Norge och 1350 till Sverige.", "en": "In 1349 it comes to Norway and in 1350 to Sweden.", "de": "1349 kommt sie nach Norwegen und 1350 nach Schweden.", "es": "En 1349 llega a Noruega y en 1350 a Suecia.", "fr": "Elle arrive en Norvège en 1349 et en Suède en 1350."}}, {"at": 18900, "month": 180, "text": {"sv": "1353 når den Moskva. Digerdöden var en tragedi för människor i Europa, Västasien och Nordafrika.", "en": "In 1353 it reaches Moscow. The Black Death was a tragedy for people in Europe, West Asia and North Africa.", "de": "1353 erreicht sie Moskau. Der Schwarze Tod war eine Tragödie für die Menschen in Europa, Westasien und Nordafrika.", "es": "En 1353 llega a Moscú. La peste negra fue una tragedia para la población de Europa, Asia occidental y el norte de África.", "fr": "En 1353, elle atteint Moscou. La peste noire fut une tragédie pour les populations d’Europe, d’Asie de l’Ouest et d’Afrique du Nord."}}], "track": "data/animationer/digerdoden.json"},
     {"event": "sputnik", "type": "animation", "scene": "satellit", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["gcat-mcdowell", "wp-sputnik", "wp-explorer-1", "wp-intelsat-i", "nasa-sputnik-historia", "nasa-sputnik-65-ar"], "caption": {"sv": "Banornas storlek stämmer mot jordens; satelliter och linjer är förstorade. Banornas läge är antaget, och vägen upp är förenklad. För Early Bird går tiden snabbare. Källorna anger mellan 90 och 98 minuter per varv för Sputnik 1.", "en": "The orbits are to scale with the Earth; satellites and lines are enlarged. The position of the orbits is assumed and the way up is simplified. Time runs faster for Early Bird. Sources give between 90 and 98 minutes per orbit for Sputnik 1.", "de": "Die Bahnen sind maßstäblich zur Erde; Satelliten und Linien sind vergrößert. Die Lage der Bahnen ist angenommen, der Aufstieg vereinfacht. Bei Early Bird läuft die Zeit schneller. Die Quellen nennen für Sputnik 1 zwischen 90 und 98 Minuten pro Umlauf.", "es": "Las órbitas están a escala con la Tierra; satélites y líneas, ampliados. La posición de las órbitas es supuesta y el ascenso está simplificado. Con el Early Bird el tiempo va más rápido. Las fuentes dan entre 90 y 98 minutos por vuelta para el Sputnik 1.", "fr": "Les orbites sont à l’échelle de la Terre ; satellites et lignes sont agrandis. La position des orbites est supposée et la montée simplifiée. Le temps va plus vite pour Early Bird. Les sources donnent entre 90 et 98 minutes par tour pour Spoutnik 1."}, "steps": [{"at": 0, "event": "sputnik", "text": {"sv": "Den 4 oktober 1957 skjuts Sputnik 1 upp, den första konstgjorda satelliten.", "en": "On 4 October 1957 Sputnik 1 is launched, the first artificial satellite.", "de": "Am 4. Oktober 1957 startet Sputnik 1, der erste künstliche Satellit der Erde.", "es": "El 4 de octubre de 1957 despega el Sputnik 1, el primer satélite artificial.", "fr": "Le 4 octobre 1957, Spoutnik 1 décolle : c’est le premier satellite artificiel."}}, {"at": 4000, "text": {"sv": "Ett varv tar ungefär 96 minuter. Under tiden vrider sig jorden.", "en": "One orbit takes about 96 minutes. Meanwhile, the Earth turns.", "de": "Ein Umlauf dauert rund 96 Minuten. Derweil dreht sich die Erde.", "es": "Una vuelta dura unos 96 minutos. Mientras tanto, la Tierra gira.", "fr": "Un tour dure environ 96 minutes. Pendant ce temps, la Terre tourne."}}, {"at": 7400, "event": "explorer-1", "text": {"sv": "1958 kommer USA:s första satellit, Explorer 1. Den når över 2 500 km höjd.", "en": "In 1958 comes the first US satellite, Explorer 1. It climbs above 2,500 km.", "de": "1958 folgt Explorer 1, der erste US-Satellit. Er erreicht über 2500 km Höhe.", "es": "En 1958 llega el Explorer 1, el primero de EE. UU. Supera los 2500 km de altura.", "fr": "En 1958, Explorer 1, premier satellite américain, monte à plus de 2 500 km."}}, {"at": 11400, "event": "early-bird-intelsat-i-1965", "text": {"sv": "1965 får Early Bird sin plats nästan 36 000 km ut, över Atlanten.", "en": "In 1965 Early Bird takes its place almost 36,000 km out, over the Atlantic.", "de": "1965 erreicht Early Bird seinen Platz: fast 36.000 km hoch über dem Atlantik.", "es": "En 1965, el Early Bird se sitúa a casi 36 000 km, sobre el Atlántico.", "fr": "En 1965, Early Bird se place à près de 36 000 km, au-dessus de l’Atlantique."}}, {"at": 15300, "text": {"sv": "Där tar varvet ett dygn. Satelliten följer jorden och står nästan still över samma plats.", "en": "There, one orbit takes a day. The satellite stays over almost the same spot.", "de": "Dort dauert ein Umlauf einen Tag. Der Satellit bleibt fast über demselben Ort.", "es": "Allí, una vuelta dura un día. El satélite sigue casi sobre el mismo punto.", "fr": "Là, un tour dure un jour. Le satellite reste presque au-dessus du même point."}}, {"at": 19800, "text": {"sv": "Sputnik 1 brann upp i atmosfären i januari 1958. Explorer 1 stannade i bana till 1970.", "en": "Sputnik 1 burned up in the atmosphere in January 1958. Explorer 1 stayed in orbit until 1970.", "de": "Sputnik 1 verglühte im Januar 1958 in der Atmosphäre. Explorer 1 blieb bis 1970 in der Umlaufbahn.", "es": "El Sputnik 1 se quemó en la atmósfera en enero de 1958. El Explorer 1 siguió en órbita hasta 1970.", "fr": "Spoutnik 1 a brûlé dans l’atmosphère en janvier 1958. Explorer 1 est resté en orbite jusqu’en 1970."}}], "track": "data/animationer/sputnik.json"},
     {"event": "apollo-11", "type": "animation", "scene": "manfard", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["nasa-apollo11-tidslinje", "nasa-apollo-jordbana", "nasa-apollo-tli", "nasa-apollo11-resan", "apollo11-flight-journal", "nasa-nssdca-apollo-landningsplatser", "usgs-lroc-wac-global-100m"], "caption": {"sv": "Men i skissen har jorden, den lilla månen och avståndet samma skala. Banan runt jorden är beräknad och avståndet framme vid månen uppskattat. Farkosten är förstorad, vägen är ritad rak och varven runt månen är färre än i verkligheten.", "en": "But in the sketch, the Earth, the small Moon and the distance share one scale. The orbit around the Earth is calculated and the distance on arrival at the Moon is an estimate. The spacecraft is enlarged, the path is drawn straight and there are fewer laps around the Moon than in reality.", "de": "In der Skizze haben Erde, kleiner Mond und Entfernung jedoch denselben Maßstab. Die Bahn um die Erde ist berechnet, die Entfernung bei der Ankunft am Mond geschätzt. Das Raumschiff ist vergrößert, der Weg gerade gezeichnet, und es gab mehr Mondumläufe als hier gezeigt.", "es": "Pero en el dibujo, la Tierra, la Luna pequeña y la distancia comparten la misma escala. La órbita alrededor de la Tierra está calculada y la distancia al llegar a la Luna es una estimación. La nave está ampliada, el camino se dibuja recto y hay menos vueltas a la Luna que en la realidad.", "fr": "Mais sur le croquis, la Terre, la petite Lune et la distance sont à la même échelle. L’orbite autour de la Terre est calculée et la distance à l’arrivée près de la Lune est estimée. Le vaisseau est agrandi, le trajet est tracé droit et les tours de Lune sont moins nombreux qu’en réalité."}, "steps": [{"at": 0, "event": "apollo-11", "text": {"sv": "En Saturn V-raket lyfter från Florida med tre astronauter.", "en": "A Saturn V rocket lifts off from Florida with three astronauts.", "de": "Eine Saturn-V-Rakete hebt mit drei Astronauten in Florida ab.", "es": "Un cohete Saturno V despega de Florida con tres astronautas.", "fr": "Une fusée Saturn V décolle de Floride avec trois astronautes."}}, {"at": 3600, "text": {"sv": "Först går färden drygt ett och ett halvt varv runt jorden.", "en": "First they circle the Earth a little more than one and a half times.", "de": "Zuerst umkreisen sie die Erde gut eineinhalbmal.", "es": "Primero dan algo más de una vuelta y media a la Tierra.", "fr": "Ils font d’abord un peu plus d’un tour et demi de la Terre."}}, {"at": 7500, "text": {"sv": "Över Stilla havet tänds motorn: kurs mot månen.", "en": "Over the Pacific the engine fires: off to the Moon.", "de": "Über dem Pazifik zündet das Triebwerk: Kurs Mond.", "es": "Sobre el Pacífico se enciende el motor: rumbo a la Luna.", "fr": "Allumage au-dessus du Pacifique : cap sur la Lune."}}, {"at": 10400, "text": {"sv": "Resan tar tre dygn. Farten sjunker, tills månens dragning tar över.", "en": "Three days’ travel: ever slower, until the Moon’s pull takes over.", "de": "Drei Tage Reise: immer langsamer, bis der Mond stärker zieht.", "es": "Tres días de viaje: cada vez más lento, hasta que atrae la Luna.", "fr": "Trois jours : de plus en plus lent, puis la Lune attire plus fort."}}, {"at": 13800, "text": {"sv": "Den 19 juli går farkosten in i bana runt månen.", "en": "On 19 July the spacecraft enters lunar orbit.", "de": "Am 19. Juli erreicht das Raumschiff die Mondumlaufbahn.", "es": "El 19 de julio, la nave entra en órbita lunar.", "fr": "Le 19 juillet, le vaisseau se met en orbite lunaire."}}, {"at": 16500, "text": {"sv": "Den 20 juli landar Armstrong och Aldrin. Collins stannar i banan.", "en": "On 20 July Armstrong and Aldrin land. Collins stays in orbit.", "de": "Am 20. Juli landen Armstrong und Aldrin. Collins bleibt im Orbit.", "es": "El 20 de julio alunizan Armstrong y Aldrin. Collins sigue en órbita.", "fr": "Armstrong et Aldrin se posent le 20 juillet. Collins reste en orbite."}}], "track": "data/animationer/apollo-11.json"},
     {
@@ -1512,6 +1778,91 @@
       "track": "data/animationer/formorkelsen-i-sobral-1919.json"
     },
     {"event": "hokulea-seglar-till-tahiti-1976", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["pvs-finney-1976", "pvs-thompson-1976", "wp-hokulea"], "caption": {"sv": "Vägen är avläst ur Polynesian Voyaging Societys karta och är ungefärlig. Våra källor ger bara tre dagar: 1 maj, 1 juni och 4 juni. Datumen däremellan är uträknade med jämn fart, fast kanoten låg en vecka i stiltje. Kapten var Kawika Kapahulehua. Hemresan gjordes med instrument och visas inte.", "en": "The route is read off the Polynesian Voyaging Society’s map and is approximate. Our sources give only three dates: 1 May, 1 June and 4 June. The dates in between are calculated at an even speed, although the canoe lay becalmed for a week. The captain was Kawika Kapahulehua. The voyage home was made with instruments and is not shown.", "de": "Der Weg ist von der Karte der Polynesian Voyaging Society abgelesen und ungefähr. Unsere Quellen nennen nur drei Tage: 1. Mai, 1. Juni und 4. Juni. Die Daten dazwischen sind mit gleichmäßiger Fahrt berechnet, obwohl das Kanu eine Woche in der Flaute lag. Kapitän war Kawika Kapahulehua. Die Rückfahrt mit Instrumenten wird nicht gezeigt.", "es": "La ruta se ha leído en el mapa de la Polynesian Voyaging Society y es aproximada. Nuestras fuentes solo dan tres fechas: 1 de mayo, 1 de junio y 4 de junio. Las fechas intermedias se calculan con velocidad constante, aunque la canoa pasó una semana en calma chicha. El capitán era Kawika Kapahulehua. El regreso, hecho con instrumentos, no se muestra.", "fr": "La route est relevée sur la carte de la Polynesian Voyaging Society et reste approximative. Nos sources ne donnent que trois dates : 1er mai, 1er juin et 4 juin. Les dates intermédiaires sont calculées à vitesse constante, alors que la pirogue est restée une semaine sans vent. Le capitaine était Kawika Kapahulehua. Le retour, fait avec des instruments, n’est pas montré."}, "steps": [{"at": 0, "hour": 0, "text": {"sv": "Den 1 maj 1976 seglar dubbelkanoten Hōkūleʻa från Maui i Hawaiʻi. Målet är Tahiti.", "en": "On 1 May 1976 the double canoe Hōkūleʻa sails from Maui in Hawaiʻi, bound for Tahiti.", "de": "Am 1. Mai 1976 segelt das Doppelkanu Hōkūleʻa von Maui in Hawaiʻi ab. Das Ziel ist Tahiti.", "es": "El 1 de mayo de 1976 la canoa doble Hōkūleʻa zarpa de Maui, en Hawái, rumbo a Tahití.", "fr": "Le 1er mai 1976, la pirogue double Hōkūleʻa quitte Maui, à Hawaï, pour Tahiti."}}, {"at": 4500, "hour": 160, "text": {"sv": "Mau Piailug från ön Satawal i Mikronesien visar vägen utan instrument. Han läser stjärnorna, solen, månen och dyningarna.", "en": "Mau Piailug from the island of Satawal in Micronesia finds the way without instruments, by stars, sun, moon and swells.", "de": "Mau Piailug von der Insel Satawal in Mikronesien navigiert ohne Instrumente: nach Sternen, Sonne, Mond und Dünung.", "es": "Mau Piailug, de la isla de Satawal, en Micronesia, guía sin instrumentos: por las estrellas, el sol, la luna y el oleaje.", "fr": "Mau Piailug, de l’île de Satawal en Micronésie, guide sans instruments, d’après les étoiles, le soleil, la lune et la houle."}}, {"at": 10500, "hour": 500, "text": {"sv": "Söder om ekvatorn syns inte Polstjärnan, en viktig hjälp. Så långt söderut har Mau aldrig varit.", "en": "South of the equator the North Star, a key guide, cannot be seen. Mau has never been so far south.", "de": "Südlich des Äquators fehlt der Polarstern, ein wichtiger Helfer. So weit südlich war Mau noch nie.", "es": "Al sur del ecuador no se ve la Estrella Polar, una guía clave. Mau nunca había estado tan al sur.", "fr": "Au sud de l’équateur, la Polaire, repère clé, est invisible. Mau n’est jamais allé aussi au sud."}}, {"at": 15400, "hour": 744, "text": {"sv": "Vita tärnor visar att land är nära. Den 1 juni syns atollen Mataiva.", "en": "White terns show that land is near. On 1 June the atoll of Mataiva is sighted.", "de": "Weiße Seeschwalben verraten nahes Land. Am 1. Juni ist das Atoll Mataiva in Sicht.", "es": "Charranes blancos anuncian tierra. El 1 de junio se avista el atolón de Mataiva.", "fr": "Des sternes blanches annoncent la terre. Le 1er juin, l’atoll Mataiva est en vue."}}, {"at": 19500, "hour": 816, "text": {"sv": "Den 4 juni når de Papeʻete på Tahiti, där mer än 17 000 människor möter dem.", "en": "On 4 June they reach Papeʻete on Tahiti, where more than 17,000 people greet them.", "de": "Am 4. Juni erreichen sie Papeʻete auf Tahiti, wo mehr als 17.000 Menschen sie empfangen.", "es": "El 4 de junio llegan a Papeʻete, en Tahití, donde los reciben más de 17 000 personas.", "fr": "Le 4 juin, ils atteignent Papeʻete, à Tahiti, où plus de 17 000 personnes les accueillent."}}], "track": "data/animationer/hokulea-seglar-till-tahiti-1976.json"},
+    {
+      "event": "ulugh-begs-observatorium",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 26500,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "mactutor-al-tusi",
+        "chinaculture-gaocheng-observatoriet",
+        "nasa-gaocheng-observatoriet",
+        "bea-ulugh-beg",
+        "mactutor-ulugh-beg",
+        "unesco-1338-nominering",
+        "saao-historia",
+        "eoas-sydney-observatory",
+        "oac-cordoba-historia",
+        "arxiv-0906-0144-kodaikanal",
+        "mpg-hess-2004",
+        "lex-rundetarn",
+        "wp-sydney-observatory"
+      ],
+      "events": [
+        "observatoriet-i-maragheh",
+        "gaocheng-observatoriet-1276",
+        "ulugh-begs-observatorium",
+        "rundetarn-star-klart",
+        "jantar-mantar-jaipur",
+        "kapobservatoriet-grundas-1820",
+        "sydneyobservatoriet-1858",
+        "cordobaobservatoriet-grundas-1871",
+        "solobservatoriet-i-kodaikanal",
+        "hess-teleskopen-namibia-2002"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval, inte alla observatorier. Året är när observatoriet grundades eller började byggas. För Köpenhamn, Sydney, Kodaikanal och Namibia är det i stället när det stod klart eller togs i bruk. Människor har studerat himlen länge och på många andra platser, också utan särskilda byggnader. Källorna skiljer sig: Gaocheng dateras till 1276 eller 1279 och Samarkand till 1420 eller 1428. När Jaipur påbörjades är osäkert; flera instrument fanns 1728 och anläggningen sägs ofta vara klar 1734. Åren går olika fort.",
+        "en": "The dots are a selection, not every observatory. The year is when the observatory was founded or construction began. For Copenhagen, Sydney, Kodaikanal and Namibia it is instead when it was completed or came into use. People have long studied the sky in many other places, also without special buildings. Sources differ: Gaocheng is dated to 1276 or 1279, and Samarkand to 1420 or 1428. When work began in Jaipur is uncertain; several instruments existed in 1728, and the site is often said to have been complete in 1734. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl, nicht alle Observatorien. Das Jahr nennt die Gründung oder den Baubeginn. Bei Kopenhagen, Sydney, Kodaikanal und Namibia ist es dagegen das Jahr der Fertigstellung oder Inbetriebnahme. Menschen erforschen den Himmel seit Langem auch an vielen anderen Orten, auch ohne eigene Gebäude. Die Quellen weichen ab: Gaocheng wird auf 1276 oder 1279 datiert, Samarkand auf 1420 oder 1428. Wann der Bau in Jaipur begann, ist unsicher; mehrere Instrumente gab es 1728, und als fertig gilt die Anlage oft 1734. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección, no todos los observatorios. El año es el de la fundación o el inicio de las obras. En Copenhague, Sídney, Kodaikanal y Namibia es, en cambio, el año en que se terminó o entró en uso. Desde hace mucho se estudia el cielo en muchos otros lugares, también sin edificios especiales. Las fuentes difieren: Gaocheng se fecha en 1276 o 1279, y Samarcanda en 1420 o 1428. No se sabe con certeza cuándo empezó Jaipur; varios instrumentos existían en 1728 y suele darse por terminado en 1734. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection, pas tous les observatoires. L’année est celle de la fondation ou du début des travaux. Pour Copenhague, Sydney, Kodaikanal et la Namibie, c’est celle de l’achèvement ou de la mise en service. On étudie le ciel depuis longtemps en bien d’autres lieux, même sans bâtiments dédiés. Les sources divergent : Gaocheng est daté de 1276 ou 1279, et Samarcande de 1420 ou 1428. On ignore quand commença le chantier de Jaipur ; plusieurs instruments existaient en 1728 et le site est souvent dit achevé en 1734. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Observatorier byggs i Maragheh i Iran, i Gaocheng i Kina och på 1420-talet i Samarkand, där fursten Ulugh Beg själv är astronom.",
+            "en": "Observatories are built at Maragheh in Iran, Gaocheng in China and, in the 1420s, Samarkand, where the ruler Ulugh Beg is himself an astronomer.",
+            "de": "Observatorien entstehen in Maragheh im Iran, in Gaocheng in China und in den 1420ern in Samarkand, wo Fürst Ulugh Beg selbst Astronom ist.",
+            "es": "Se construyen observatorios en Maragheh (Irán), Gaocheng (China) y, en la década de 1420, Samarcanda, cuyo gobernante, Ulugh Beg, es él mismo astrónomo.",
+            "fr": "Des observatoires naissent à Maragheh en Iran, à Gaocheng en Chine et, dans les années 1420, à Samarcande, où le prince Ulugh Beg est lui-même astronome."
+          }
+        },
+        {
+          "at": 8200,
+          "text": {
+            "sv": "I Köpenhamn står Rundetårn klart 1642. I Jaipur byggs stora instrument av sten.",
+            "en": "In Copenhagen the Round Tower is completed in 1642. In Jaipur, large instruments are built of stone.",
+            "de": "In Kopenhagen ist 1642 der Runde Turm fertig. In Jaipur entstehen große Instrumente aus Stein.",
+            "es": "En Copenhague se termina la Torre Redonda en 1642. En Jaipur se levantan instrumentos de piedra.",
+            "fr": "À Copenhague, la Tour ronde est achevée en 1642. À Jaipur, on bâtit de grands instruments en pierre."
+          }
+        },
+        {
+          "at": 13200,
+          "text": {
+            "sv": "1800-talet: Kapstaden, Sydney och Kodaikanal, i brittiska kolonier, får observatorier. Argentina grundar sitt i Córdoba 1871.",
+            "en": "The 19th century: Cape Town, Sydney and Kodaikanal, in British colonies, get observatories. Argentina founds its own in Córdoba in 1871.",
+            "de": "19. Jahrhundert: Kapstadt, Sydney und Kodaikanal, in britischen Kolonien, erhalten Observatorien. Argentinien gründet seines 1871 in Córdoba.",
+            "es": "Siglo XIX: Ciudad del Cabo, Sídney y Kodaikanal, en colonias británicas, reciben observatorios. Argentina funda el suyo en Córdoba en 1871.",
+            "fr": "XIXe siècle : Le Cap, Sydney et Kodaikanal, dans des colonies britanniques, ont des observatoires. L’Argentine fonde le sien à Córdoba en 1871."
+          }
+        },
+        {
+          "at": 22200,
+          "text": {
+            "sv": "I Namibia börjar teleskopen H.E.S.S. 2002 söka gammastrålning från rymden.",
+            "en": "In Namibia the H.E.S.S. telescopes begin in 2002 to look for gamma rays from space.",
+            "de": "In Namibia suchen die H.E.S.S.-Teleskope ab 2002 nach Gammastrahlung aus dem All.",
+            "es": "En Namibia, los telescopios H.E.S.S. buscan desde 2002 rayos gamma del espacio.",
+            "fr": "En Namibie, les télescopes H.E.S.S. cherchent dès 2002 des rayons gamma de l’espace."
+          }
+        }
+      ],
+      "track": "data/animationer/ulugh-begs-observatorium.json"
+    },
     {
       "event": "southern-cross-over-stilla-havet-1928", "type": "animation", "scene": "rutt", "duration": 20000, "replay": true,
       "review": "source-checked", "sources": ["hawaii-aviation-kingsford-smith", "swopes-southern-cross-1928", "china-mail-1928-06-11", "wp-southern-cross-aircraft", "ourairports"],
@@ -1843,6 +2194,114 @@
         }
       ],
       "track": "data/animationer/tsunamin-365-alexandria.json"
+    },
+    {
+      "event": "san-marcos-universitet-1551",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "qantara-al-qarawiyyin",
+        "hnu-yuelu-akademin",
+        "makdisi-1961-bagdad",
+        "unipd-profil",
+        "cuni-grundningsbrevet-1348",
+        "uu-historia",
+        "unmsm-historia",
+        "hmdb-santo-tomas-manila",
+        "harvard-historia",
+        "unesco-fourah-bay-college",
+        "uct-historia-introduktion",
+        "banglapedia-calcuttauniversitetet",
+        "aub-historia",
+        "uc-historia",
+        "ebsco-kairouniversitetet-1908",
+        "banglapedia-dhakauniversitetet",
+        "unn-om-universitetet",
+        "wp-university-of-al-qarawiyyin",
+        "wp-nalanda-mahavihara"
+      ],
+      "events": [
+        "al-qarawiyyin-grundas",
+        "yuelu-akademin-976",
+        "nizamiyya-i-bagdad",
+        "universitetet-i-padua-grundas",
+        "karlsuniversitetet-grundas",
+        "uppsala-universitet-grundas",
+        "san-marcos-universitet-1551",
+        "universitetet-santo-tomas-1611",
+        "harvard",
+        "fourah-bay-college-grundas",
+        "south-african-college-1829",
+        "calcuttauniversitetet-grundas",
+        "syrian-protestant-college-oppnar-1866",
+        "canterbury-college-1873",
+        "egyptiska-universitetet-1908",
+        "universitetet-i-dhaka-1921",
+        "universitetet-i-nsukka-1960"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval, inte alla lärosäten. Året är när lärosätet grundades, enligt det självt eller en etablerad källa, även om det började som moské, skola eller college. Vad som räknas som universitet är en definitionsfråga. Äldre lärosäten finns också, som Nalanda i Indien. Källorna skiljer sig: al-Qarawiyyin i Fès dateras till 857, 859 eller 877. Nizamiyya i Bagdad grundades 1065 men invigdes 1067, och Nsukka grundades 1955 men visas vid invigningen 1960. Åren går olika fort.",
+        "en": "The dots are a selection, not every place of learning. The year is when the institution was founded, according to itself or an established source, even if it began as a mosque, school or college. What counts as a university is a matter of definition. There are older places of learning too, such as Nalanda in India. Sources differ: al-Qarawiyyin in Fez is dated to 857, 859 or 877. The Nizamiyya in Baghdad was founded in 1065 but inaugurated in 1067, and Nsukka was founded in 1955 but is shown at its opening in 1960. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl, nicht alle Lehrstätten. Das Jahr nennt die Gründung laut der Einrichtung selbst oder einer etablierten Quelle, auch wenn sie als Moschee, Schule oder College begann. Was als Universität zählt, ist eine Frage der Definition. Es gibt auch ältere Lehrstätten wie Nalanda in Indien. Die Quellen weichen ab: al-Qarawiyyin in Fès wird auf 857, 859 oder 877 datiert. Die Nizamiyya in Bagdad wurde 1065 gegründet, aber 1067 eröffnet; Nsukka wurde 1955 gegründet und erscheint zur Eröffnung 1960. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección, no todos los centros de enseñanza. El año es el de la fundación según la propia institución o una fuente reconocida, aunque empezara como mezquita, escuela o colegio. Qué cuenta como universidad es cuestión de definición. También hay centros más antiguos, como Nalanda, en la India. Las fuentes difieren: al-Qarawiyyin, en Fez, se fecha en 857, 859 o 877. La Nizamiyya de Bagdad se fundó en 1065, pero se inauguró en 1067, y Nsukka se fundó en 1955, pero aparece en su inauguración, en 1960. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection, pas tous les lieux d’enseignement. L’année est celle de la fondation selon l’établissement lui-même ou une source reconnue, même s’il a commencé comme mosquée, école ou college. Ce qui compte comme université est affaire de définition. Il existe aussi des lieux plus anciens, comme Nalanda en Inde. Les sources divergent : al-Qarawiyyin, à Fès, est datée de 857, 859 ou 877. La Nizamiyya de Bagdad fut fondée en 1065 mais inaugurée en 1067, et Nsukka, fondée en 1955, apparaît à son inauguration en 1960. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "I Fès byggs en moské som blir lärosäte. Changsha får en akademi 976.",
+            "en": "In Fez a mosque is built that becomes a place of learning. Changsha gets an academy in 976.",
+            "de": "In Fès entsteht eine Moschee, später Lehrstätte. Changsha erhält 976 eine Akademie.",
+            "es": "En Fez se construye una mezquita, luego centro de enseñanza. Changsha: academia en 976.",
+            "fr": "À Fès, on bâtit une mosquée, futur lieu d’enseignement. Changsha : académie en 976."
+          }
+        },
+        {
+          "at": 4950,
+          "text": {
+            "sv": "Bagdad får madrasan Nizamiyya 1065. Sedan följer Padua, Prag och Uppsala.",
+            "en": "Baghdad gets the Nizamiyya madrasa in 1065. Padua, Prague and Uppsala follow.",
+            "de": "Bagdad erhält 1065 die Madrasa Nizamiyya. Es folgen Padua, Prag und Uppsala.",
+            "es": "Bagdad recibe la madrasa Nizamiyya en 1065. Le siguen Padua, Praga y Upsala.",
+            "fr": "Bagdad reçoit la madrasa Nizamiyya en 1065. Suivent Padoue, Prague et Uppsala."
+          }
+        },
+        {
+          "at": 10750,
+          "text": {
+            "sv": "Lima 1551, Manila 1611 och Harvard 1636 grundas i europeiska kolonier.",
+            "en": "Lima in 1551, Manila in 1611 and Harvard in 1636 are founded in European colonies.",
+            "de": "Lima 1551, Manila 1611 und Harvard 1636 entstehen in europäischen Kolonien.",
+            "es": "Lima en 1551, Manila en 1611 y Harvard en 1636 se fundan en colonias europeas.",
+            "fr": "Lima 1551, Manille 1611 et Harvard 1636 naissent dans des colonies européennes."
+          }
+        },
+        {
+          "at": 15100,
+          "text": {
+            "sv": "På 1800-talet tillkommer Freetown, Kapstaden, Calcutta, Beirut och Christchurch.",
+            "en": "In the 19th century come Freetown, Cape Town, Calcutta, Beirut and Christchurch.",
+            "de": "Im 19. Jahrhundert folgen Freetown, Kapstadt, Kalkutta, Beirut und Christchurch.",
+            "es": "En el siglo XIX llegan Freetown, Ciudad del Cabo, Calcuta, Beirut y Christchurch.",
+            "fr": "Au XIXe siècle viennent Freetown, Le Cap, Calcutta, Beyrouth et Christchurch."
+          }
+        },
+        {
+          "at": 22350,
+          "text": {
+            "sv": "1900-talet: Kairo och Dhaka, och Nsukka, som invigs i oktober 1960, när Nigeria firar sin självständighet.",
+            "en": "The 20th century: Cairo and Dhaka, and Nsukka, opened in October 1960 as Nigeria celebrates its independence.",
+            "de": "Das 20. Jahrhundert: Kairo und Dhaka sowie Nsukka, eröffnet im Oktober 1960, als Nigeria seine Unabhängigkeit feiert.",
+            "es": "El siglo XX: El Cairo y Daca, y Nsukka, inaugurada en octubre de 1960, cuando Nigeria celebra su independencia.",
+            "fr": "Le XXe siècle : Le Caire et Dacca, puis Nsukka, inaugurée en octobre 1960, quand le Nigeria fête son indépendance."
+          }
+        }
+      ],
+      "track": "data/animationer/san-marcos-universitet-1551.json"
     },
     {"event": "pinatubos-utbrott-1991", "type": "animation", "scene": "balte", "duration": 20000, "replay": true, "tragedy": true, "review": "source-checked", "sources": ["bluth-1992-pinatubo-toms", "guo-2004-pinatubo-so2", "guo-2004-pinatubo-partiklar", "usgs-casadevall-1996-pinatubo-flyg", "usgs-punongbayan-1996-pinatubo", "usgs-fs-113-97-pinatubo", "wp-1991-pinatubo-eruption"], "caption": {"sv": "Slöjan är vulkanens svaveldioxid, mätt av satellit. Den visar var molnet fanns, inte hur tätt det var. Källorna ger läget för sex dagar och när varvet var slutet; däremellan rör sig molnet jämnt, och kanterna är förenklade. Källorna skiljer sig: en senare studie låter molnets täta del nå Afrika först efter fem dagar. 22 dagar på femton sekunder.", "en": "The veil is the volcano’s sulphur dioxide, measured by satellite. It shows where the cloud was, not how dense it was. The sources give its position on six days and when the circuit was complete; in between the cloud moves evenly, and its edges are simplified. The sources differ: a later study has the dense part of the cloud reaching Africa only after five days. 22 days in fifteen seconds.", "de": "Der Schleier ist das Schwefeldioxid des Vulkans, per Satellit gemessen. Er zeigt, wo die Wolke war, nicht wie dicht sie war. Die Quellen nennen die Lage an sechs Tagen und wann die Umrundung vollendet war; dazwischen bewegt sich die Wolke gleichmäßig, und ihre Ränder sind vereinfacht. Die Quellen weichen voneinander ab: Nach einer späteren Studie erreichte der dichte Teil der Wolke Afrika erst nach fünf Tagen. 22 Tage in fünfzehn Sekunden.", "es": "El velo es el dióxido de azufre del volcán, medido por satélite. Muestra dónde estaba la nube, no lo densa que era. Las fuentes dan la posición en seis días y cuándo se completó la vuelta; entre ellos la nube se mueve de forma uniforme y sus bordes están simplificados. Las fuentes difieren: según un estudio posterior, la parte densa de la nube no llegó a África hasta pasados cinco días. 22 días en quince segundos.", "fr": "Le voile est le dioxyde de soufre du volcan, mesuré par satellite. Il montre où se trouvait le nuage, pas sa densité. Les sources donnent sa position pour six jours et la date où le tour fut bouclé ; entre-temps, le nuage avance régulièrement et ses bords sont simplifiés. Les sources divergent : selon une étude ultérieure, la partie dense du nuage n’atteignit l’Afrique qu’après cinq jours. 22 jours en quinze secondes."}, "steps": [{"at": 0, "text": {"sv": "Den 15 juni 1991 får vulkanen Pinatubo ett jättelikt utbrott. Aska och gas når 35 kilometer upp.", "en": "On 15 June 1991 the volcano Pinatubo erupts with enormous force. Ash and gas reach 35 kilometres up.", "de": "Am 15. Juni 1991 bricht der Vulkan Pinatubo gewaltig aus. Asche und Gas steigen 35 Kilometer hoch.", "es": "El 15 de junio de 1991 el volcán Pinatubo sufre una enorme erupción. Ceniza y gas suben 35 km.", "fr": "Le 15 juin 1991, le Pinatubo entre dans une éruption gigantesque. Cendres et gaz montent à 35 km."}}, {"at": 5045, "text": {"sv": "På tre dygn når molnets spets Adenviken. Minst 13 gånger flyger jetplan in i askan.", "en": "In three days the tip of the cloud reaches the Gulf of Aden. Jets fly into the ash at least 13 times.", "de": "In drei Tagen erreicht die Wolkenspitze den Golf von Aden. Mindestens 13-mal fliegen Jets in die Asche.", "es": "En tres días la punta de la nube llega al golfo de Adén. Al menos 13 veces entran aviones en la ceniza.", "fr": "En trois jours, le nuage atteint le golfe d’Aden. Au moins 13 fois, des avions entrent dans les cendres."}}, {"at": 10200, "text": {"sv": "Den fina askan har nästan helt fallit ner. Gasen driver vidare i stratosfären, över Afrika och Atlanten.", "en": "Almost all the fine ash has fallen out. The gas drifts on in the stratosphere, over Africa and the Atlantic.", "de": "Die feine Asche ist fast ganz niedergegangen. Das Gas zieht in der Stratosphäre weiter, über Afrika und den Atlantik.", "es": "Casi toda la ceniza fina ha caído. El gas sigue a la deriva en la estratosfera, sobre África y el Atlántico.", "fr": "Presque toutes les cendres fines sont retombées. Le gaz dérive dans la stratosphère, au-dessus de l’Afrique et de l’Atlantique."}}, {"at": 18000, "text": {"sv": "Efter 22 dagar har molnet gått ett varv runt jorden. För Filippinerna var utbrottet en tragedi. Källorna skiljer sig om hur många som dog: 200–300 av själva utbrottet (USGS), 847 (Wikipedia). Varningar räddade minst 5 000 liv. Jorden blev tillfälligt omkring 0,5 °C svalare.", "en": "After 22 days the cloud has gone once around the Earth. For the Philippines the eruption was a tragedy. The sources differ on how many died: 200–300 from the eruption itself (USGS), 847 (Wikipedia). Warnings saved at least 5,000 lives. The Earth became about 0.5 °C cooler for a time.", "de": "Nach 22 Tagen hat die Wolke die Erde einmal umrundet. Für die Philippinen war der Ausbruch eine Tragödie. Die Quellen nennen verschiedene Zahlen von Toten: 200–300 durch den Ausbruch selbst (USGS), 847 (Wikipedia). Warnungen retteten mindestens 5.000 Menschenleben. Die Erde wurde vorübergehend um etwa 0,5 °C kühler.", "es": "Tras 22 días la nube ha dado una vuelta a la Tierra. Para Filipinas la erupción fue una tragedia. Las fuentes difieren sobre cuántas personas murieron: 200–300 por la erupción misma (USGS), 847 (Wikipedia). Las alertas salvaron al menos 5000 vidas. La Tierra se enfrió temporalmente unos 0,5 °C.", "fr": "Après 22 jours, le nuage a fait le tour de la Terre. Pour les Philippines, l’éruption fut une tragédie. Les sources divergent sur le nombre de morts : 200 à 300 dus à l’éruption elle-même (USGS), 847 (Wikipédia). Les alertes sauvèrent au moins 5 000 vies. La Terre se refroidit temporairement d’environ 0,5 °C."}}], "track": "data/animationer/pinatubos-utbrott-1991.json"},
     {"event": "jordbavningen-och-tsunamin-i-tohoku-2011", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-2011", "ncei-japan-2011"], "caption": {"sv": "Ankomsttiderna (UTC) är uppmätta av tidvattenmätare. Fronten är utjämnad, ritad från epicentrum och avviker högst en timme vid mätarna som används, ibland flera timmar på andra platser. En linje för var femte timme. Vågens höjd visas inte.", "en": "The arrival times (UTC) were measured by tide gauges. The front is smoothed, drawn from the epicentre and at most an hour off at the gauges used, sometimes several hours elsewhere. One line for every five hours. The height of the wave is not shown.", "de": "Die Ankunftszeiten (UTC) wurden an Pegeln gemessen. Die Front ist geglättet, vom Epizentrum aus gezeichnet und weicht an den verwendeten Pegeln höchstens eine Stunde ab, anderswo teils mehrere Stunden. Eine Linie je fünf Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "Las horas de llegada (UTC) fueron medidas por mareógrafos. El frente está suavizado, trazado desde el epicentro, y se desvía una hora como máximo en los mareógrafos utilizados, a veces varias horas en otros lugares. Una línea cada cinco horas. No se muestra la altura de la ola.", "fr": "Les heures d’arrivée (UTC) ont été mesurées par des marégraphes. Le front est lissé, tracé depuis l’épicentre, et s’écarte d’une heure au plus aux marégraphes utilisés, parfois de plusieurs heures ailleurs. Une ligne toutes les cinq heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 11 mars 2011 utlöser ett jordskalv en tsunami utanför nordöstra Japan. Den når kusten inom en halvtimme.", "en": "On 11 March 2011 an earthquake sets off a tsunami off north-eastern Japan. It reaches the coast within half an hour.", "de": "Am 11. März 2011 löst ein Erdbeben vor Nordostjapan einen Tsunami aus. Er erreicht die Küste binnen einer halben Stunde.", "es": "El 11 de marzo de 2011, un terremoto provoca un tsunami frente al noreste de Japón. Llega a la costa en menos de media hora.", "fr": "Le 11 mars 2011, un séisme déclenche un tsunami au large du nord-est du Japon. Il atteint la côte en moins d’une demi-heure."}}, {"at": 6896, "text": {"sv": "Efter knappt åtta timmar når vågen Hilo på Hawaii, efter knappt tio timmar Kalifornien.", "en": "After just under eight hours the wave reaches Hilo in Hawaii, after just under ten hours California.", "de": "Nach knapp acht Stunden erreicht die Welle Hilo auf Hawaii, nach knapp zehn Stunden Kalifornien.", "es": "Tras casi ocho horas, la ola llega a Hilo, en Hawái, y tras casi diez, a California.", "fr": "En près de huit heures, la vague atteint Hilo, à Hawaï, et en près de dix heures, la Californie."}}, {"at": 11000, "text": {"sv": "Stilla havet har ett varningssystem. Varningar tros ha räddat många liv.", "en": "The Pacific has a warning system. Warnings are thought to have saved many lives.", "de": "Der Pazifik hat ein Warnsystem. Warnungen haben vermutlich viele Leben gerettet.", "es": "El Pacífico tiene un sistema de alerta. Se cree que los avisos salvaron muchas vidas.", "fr": "Le Pacifique a un système d’alerte. Les alertes auraient sauvé de nombreuses vies."}}, {"at": 14904, "text": {"sv": "Efter drygt 22 timmar når vågen Coquimbo i Chile.", "en": "After just over 22 hours the wave reaches Coquimbo in Chile.", "de": "Nach gut 22 Stunden erreicht die Welle Coquimbo in Chile.", "es": "Tras algo más de 22 horas, la ola llega a Coquimbo, en Chile.", "fr": "Après un peu plus de 22 heures, la vague atteint Coquimbo, au Chili."}}, {"at": 17600, "text": {"sv": "Det var en tragedi. Nästan alla som dog fanns i Japan.", "en": "It was a tragedy. Almost all of those who died were in Japan.", "de": "Es war eine Tragödie. Fast alle, die starben, waren in Japan.", "es": "Fue una tragedia. Casi todas las personas que murieron estaban en Japón.", "fr": "Ce fut une tragédie. Presque toutes les victimes se trouvaient au Japon."}}], "track": "data/animationer/jordbavningen-och-tsunamin-i-tohoku-2011.json"},

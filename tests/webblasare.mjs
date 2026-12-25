@@ -4083,6 +4083,7 @@ async function run(browser, vp) {
       { id: 'vesuvius-79', scen: 'askmoln', ar: 79 },
       { id: 'storeggaskredet', scen: 'vag', ar: -6224 },
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
+      { id: 'bantuexpansionen', scen: 'omraden', ar: -3999 },
       { id: 'samalas-utbrottet-1257', scen: 'nedfall', ar: 1257 },
       { id: 'askan-fran-campi-flegrei-nar-don', scen: 'nedfall', ar: -37440 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
@@ -4090,10 +4091,12 @@ async function run(browser, vp) {
       { id: 'sydafrikas-forsta-fria-val', scen: 'minne', ar: 1994 },
       { id: 'auschwitz-befrias', scen: 'minne', ar: 1945 },
       { id: 'attackerna-11-september-2001', scen: 'minne' },
+      { id: 'challenger-olyckan-1986', scen: 'uppfart', ar: 1986 },
       { id: 'titanic-sjunker', scen: 'rutt', ar: 1912 },
       { id: 'tambora-1815', scen: 'nedfall' },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },
+      { id: 'digerdoden', scen: 'spridning', ar: 1346 },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
       { id: 'sputnik', scen: 'satellit', ar: 1957 },
       { id: 'zheng-hes-resor', scen: 'rutt', ar: 1405 },
@@ -4149,14 +4152,15 @@ async function run(browser, vp) {
         await tp.locator('#animation-spela').click(); // Stoppa: slutbilden
         await tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, `${scen}:still`, { timeout: T.load });
         await tp.waitForTimeout(500);
-        const efter = await gula();
+        let efter = await gula();
+        for (let i = 0; i < 5 && efter < fore + 30; i++) { await tp.waitForTimeout(1000); efter = await gula(); } // till ett litet område flyger globen in under några sekunder
         await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${id}.png`) });
         const ar = await tp.evaluate(() => Number(new URLSearchParams(location.hash.slice(1)).get('y')));
         if (ar !== ratt) throw new Error(`${scen}: länken stannade på år ${ar}`);
         await tp.locator('#animation-stang').click();
         await tp.waitForFunction(() => !document.getElementById('globe-canvas').dataset.animation, null, { timeout: T.load });
         if ((await kort.innerText()).trim() !== knapptext) throw new Error(`${id}: efter Stäng heter knappen ${await kort.innerText()}`);
-        if (efter < fore + 30) throw new Error(`${scen} syns inte på globen: ${fore} gula punkter före, ${efter} i slutbilden`);
+        if (efter < fore + 30) throw new Error(`${scen} (${id}) syns inte på globen: ${fore} gula punkter före, ${efter} i slutbilden`);
         if (errs.length) throw new Error(errs.join(' | '));
       } finally { await tctx.close(); }
     }

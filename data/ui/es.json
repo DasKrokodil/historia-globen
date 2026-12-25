@@ -2397,6 +2397,7 @@
   "animation.engine": "Motor",
   "animation.moonEnlarged": "La Luna, ampliada",
   "animation.about": "hacia las {time}",
+  "animation.proposed": "{place} (origen propuesto)",
   "animation.aboutDistance": "unos {distance}",
   "animation.fromVolcano": "a unos {distance} del volcán",
   "animation.atVolcano": "En el volcán",
