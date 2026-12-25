@@ -288,17 +288,5 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
         stenDel(fig, lada(b * 2 - 0.1, (3 - i) * 0.04, 0.08), STEN, 0, 0.08 + (3 - i) * 0.02, 0.3 + i * 0.07);
       }
     },
-    // Mohenjo-daro: rund tegelbrunn bredvid en täckt avloppsränna
-    'well-and-drain'(fig) {
-      stenDel(fig, lada(1.15, 0.06, 0.8), SAND, 0, 0.03, 0);
-      const brunn = svarv(fig, [[0.27, 0], [0.27, 0.48], [0.17, 0.48], [0.17, 0.1]], LERA, 0.06);
-      brunn.position.x = -0.26; brunn.material.side = THREE.DoubleSide;
-      stenDel(fig, stolpe(0.17, 0.17, 0.02, 18), VATTEN, -0.26, 0.45, 0, false);
-      for (const y of [0.18, 0.3, 0.42]) ring(fig, 0.273, 0.009, MORKT, -0.26, y, 0, true);
-      ring(fig, 0.22, 0.05, 0x8a4a2c, -0.26, 0.54, 0, true);
-      for (const x of [0.17, 0.43]) stenDel(fig, lada(0.07, 0.2, 0.8), LERA, x, 0.16, 0);
-      stenDel(fig, lada(0.19, 0.03, 0.8), VATTEN, 0.3, 0.085, 0, false);
-      for (const z of [-0.27, -0.07]) stenDel(fig, lada(0.38, 0.06, 0.18), STEN, 0.3, 0.29, z);
-    },
   };
 }

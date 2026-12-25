@@ -354,15 +354,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       ring(fig, 0.19, 0.012, 0xb8892a, 0, 0.32, 0.028);
       klot(fig, 0.08, 0xc99a30, 0, 0.32, 0.015);
     },
-    // Grammofon med tratt
-    'gramophone'(fig) {
-      bas(fig, 0.75, 0.65);
-      box(fig, 0.5, 0.18, 0.45, TRA, 0, 0.15, 0);
-      cyl(fig, 0.19, 0.19, 0.02, 0x171717, 0, 0.25, 0, 24);
-      cyl(fig, 0.06, 0.06, 0.006, ROTT, 0, 0.264, 0, 16, false);
-      ror(fig, [-0.18, 0.24, -0.16], [-0.14, 0.52, -0.14], 0.025, GULD);
-      const t = cyl(fig, 0.28, 0.025, 0.46, GULD, 0.02, 0.66, 0.0, 14); t.rotation.set(0.75, 0, -0.55);
-    },
     // Sångarbåge: snäckformad scen för sångfester och konserter
     'song-shell'(fig) {
       bas(fig, 1.15, 0.7, GRONT);

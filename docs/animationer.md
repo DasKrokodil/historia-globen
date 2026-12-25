@@ -150,6 +150,14 @@ En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"
 ## Rutten vid en katastrof: `rutt`
 Titanic 1912 är förlagan. `quiet: true` döljer faktarutan, händelsernas märken och deras sken. `gone` är timmen då figuren stilla tonas bort; punkten och skylten står kvar. Rita inget annat vid platsen. `liner` är figuren för en stor ångare.
 
+## En 3D-figur i rutten: `rutt`
+Zheng Hes resor är förlagan (`junk`, #4904). Står figurens namn i `FIGURER_3D` i `js/animationer/rutt.js` ritas en 3D-figur i stället för den runda brickan med siluett; data ändras inte.
+
+- Figuren byggs i kod med delarna i `js/figurer-delar.js` och delas med provläget 3D-figurer. +y är upp, fören ligger åt +x, basen i y = 0 och längden är 1.
+- Den är lika lång på skärmen i alla zoomlägen (`px`: bred och smal skärm), står rakt upp i bilden och vänds högst en dryg tredjedel in i eller ut ur bilden, så att siluetten går att läsa på 400 px.
+- Den förstorade figuren täcker mycket av kartan. Händelsernas märken döljs, och en ortsskylt viker medan figuren är framför den.
+- Vad figuren bygger på och vad som är osäkert skrivs i en beslutsfil, och det besökaren behöver veta i `caption`.
+
 ## Utbrottet: `askmoln`
 Ett vulkanutbrott rakt uppifrån: askmolnet driver, och strömmarna av het gas och aska går ut längs marken. Askan ligger kvar där strömmarna har gått fram, med en linje längst ut. Vesuvius 79 är förlagan.
 
@@ -205,8 +213,10 @@ För det som inte ska bli en rörelse. En punkt med namn, datum och klockslag t�
 - Under sluttexten står bara året i rubriken, eller åren i `period` (första och sista året), så att dödstalen inte läses som om alla dog vid klockslaget eller den dagen.
 - **Stilla minnen med knappen Visa tid och plats:** Auschwitz 1945, Rwanda 1994, det armeniska folkmordet 1915–1916, herero och nama 1904–1908, Holodomor 1932–1933, Kambodja 1975–1979, den atlantiska slavhandeln, Babyn Jar 1941.
 - Utan kolumnen `minute` visas bara datumet. Auschwitz 1945 är förlagan för en enda plats.
-- Vid lugn rörelse och i Platt karta visas alla stegens text på en gång, eftersom inget förlopp visas. På en låg mobil (under 720 px) visas bara den sista, så att platsen syns.
+- Vid lugn rörelse och i Platt karta visas alla stegens text på en gång, eftersom inget förlopp visas. På en låg mobil (under 720 px), och på mobil i ett minne med en figur och fler än två steg, visas bara den sista, så att platsen syns. Resten står då under Mer fakta och källor.
 - Lägg inte till ringar, sken, skakningar eller moln här.
+- **En stilla byggnad** ([beslut 2026-12-25](beslut/2026-12-25-stilla-byggnad-i-minnet-4904.md)): har händelsen fältet `figure` med en form ur `js/figurer-minnen.js` står byggnaden vid platsen från första bilden, med punkten framför och skylten under. Den rör sig aldrig. Bara byggnader med öppnad källa, aldrig människor, och bara när DasKrokodil har sagt ja till just det minnet (#4904). Texten om vad figuren är ligger i `animation.figure.<form>` i `data/ui/`. Auschwitz 1945 är förlagan.
+- **En figur per plats** ([beslut 2026-12-25](beslut/2026-12-25-figurer-stilla-minnen-4904.md)): `figure` på en plats i spårets `places` ställer figuren där i stället för vid den första raden. Behövs när minnet har flera platser, eller när det har `frame`. `figureDx` flyttar figuren åt sidan när den annars skulle täcka en annan plats eller en linje.
 
 Med `frame` i `track` visas ett litet område nära i scenen `minne` i stället för en del av världen, och då kan `line` rita en stilla linje (`js/animationer/linje.js`) och `areas` skriva namn på områden. Berlinmurens fall 1989 är förlagan. `approx` skriver klockslagen med cirka.
 
@@ -223,7 +233,7 @@ Platser som tänds i årsordning och förblir tända, medan rutan räknar åren.
 - Alla händelser i serien får knappen på sitt kort, om de inte har ett eget ögonblick.
 - Ge varje plats minst cirka 1,1 sekund i `years`: på smal skärm visas en skylt i taget, och den ska hinna läsas. Kontrollera slutbilden i 400 px, där skyltar med `keep` lätt täcker varandra eller andra punkter.
 
-**3D-figurerna (#4904).** Platsen som senast tändes får figuren i händelsens fält `figure`, en i taget, och i slutbilden står figuren för seriens egen händelse kvar (`js/animationer/seriefigur.js`). Saknar en händelse figur visas ingen. Skyltens läge räknas i `js/animationer/skyltlage.js`: skulle den täcka sin egen punkt byter den sida eller ställs ovanför, och figuren väljer sitt läge efter den. Strecket slutar vid figurens närmaste kant. En ny form läggs i en `js/figurer-*.js`, i `figure` i `schemas/event.schema.json` och i [beslutet](beslut/2026-12-25-figurer-i-serierna-4904.md).
+**3D-figurerna (#4904).** Platsen som senast tändes får figuren i händelsens fält `figure`, en i taget, och i slutbilden står figuren för seriens egen händelse kvar (`js/animationer/seriefigur.js`). Saknar en händelse figur visas ingen. I `samtidighet` står på bred skärm varje händelse med figur vid sin plats samtidigt, i mindre storlek; på smal skärm en i taget, som i serien. Skyltens läge räknas i `js/animationer/skyltlage.js`: skulle den täcka sin egen punkt byter den sida eller ställs ovanför, och figuren väljer sitt läge efter den. Strecket slutar vid figurens närmaste kant. En ny form läggs i en `js/figurer-*.js`, i `figure` i `schemas/event.schema.json` och i [beslutet](beslut/2026-12-25-figurer-i-serierna-4904.md).
 
 **Så gör du en ny serie, steg för steg:**
 1. Välj händelser som redan finns i `data/events.json` och bestäm en definition som gäller alla (till exempel "när rätten beslutades"). Minst 3, högst 30. Saknade händelser blir ett issue, inte en rad i serien.

@@ -36,20 +36,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
       for (const [x, y, b, h, v, farg] of [[-0.12, 0.45, 0.2, 0.36, 0.3, 0xa7a196], [0.14, 0.55, 0.19, 0.3, -0.4, 0x6f6a60], [0.02, 0.84, 0.13, 0.28, 0.1, 0xa7a196], [0.05, 0.25, 0.26, 0.18, -0.2, 0x9b958a]])
         stenDel(fig, platt([[-b / 2, 0], [0, -h / 2], [b / 2, 0], [0, h / 2]], 0.02), farg, x, y, 0.078, false).rotation.z = v;
     },
-    // Jordbruket: ett stort sädesax med borst
-    'grain-ear'(fig) {
-      const guld = 0xe0b23c;
-      sockel(fig, 0.5, 0.3, 0x8a5f32);
-      ror(fig, [0, 0.05, 0], [0, 1.02, 0], 0.03, 0xc89b38);
-      for (let i = 0; i < 5; i++) for (const s of [-1, 1]) {
-        const y = 0.48 + i * 0.13 + (s > 0 ? 0.05 : 0);
-        klot(fig, 0.1, guld, s * 0.1, y, 0, [0.75, 1.35, 0.75], true).rotation.z = -s * 0.5;
-        ror(fig, [s * 0.14, y + 0.08, 0], [s * 0.3, y + 0.32, 0], 0.009, 0xc89b38);
-      }
-      klot(fig, 0.09, guld, 0, 1.17, 0, [0.75, 1.4, 0.75], true);
-      ror(fig, [0, 1.25, 0], [0, 1.4, 0], 0.009, 0xc89b38);
-      for (const s of [-1, 1]) bage(fig, [[0, 0.14, 0], [s * 0.2, 0.34, 0.03], [s * 0.4, 0.3, 0.05]], 0.028, 0x9a9a3a);
-    },
     // Keramiken: bukig kruka med sicksackband
     'zigzag-pot'(fig) {
       const profil = [[0, 0], [0.22, 0], [0.4, 0.18], [0.47, 0.4], [0.42, 0.6], [0.26, 0.76], [0.25, 0.86], [0.32, 0.96]];
