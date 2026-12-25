@@ -15,7 +15,6 @@ import { ui } from './i18n.js';
 import { FARDER, vasa } from './figurer-farder.js';
 import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
 import { uppfinningar } from './figurer-uppfinningar.js';
-import { skulpturer } from './figurer-skulpturer.js';
 import { uppfinningarA } from './figurer-uppf-a.js';
 import { restRymd } from './figurer-rest-rymd.js';
 import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
@@ -34,6 +33,7 @@ import { statyer } from './figurer-statyer.js';
 import { djur } from './figurer-djur.js';
 import { verk } from './figurer-verk.js';
 import { omgang3 } from './figurer-omgang3.js';
+import { omgang4 } from './figurer-omgang4.js';
 import { skepp as fartyg } from './figurer-skepp.js';
 import { karnkraftverk } from './figurer-kraftverk.js';
 import { stortbombplanIFlykt } from './figurer-sjoslag.js';
@@ -46,6 +46,7 @@ import { gemensamStil } from './figurer-stil.js';
 import { fordon } from './figurer-fordon.js';
 import { farkoster } from './figurer-farkoster.js';
 import { foremal } from './figurer-foremal.js';
+import { satelliter } from './figurer-satelliter.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -280,17 +281,6 @@ export const FORMER = {
     for (let i = 0; i < 6; i++) { const v = i / 6 * Math.PI * 2 + 0.5; pelare(Math.sin(v) * 0.45, Math.cos(v) * 0.45, 0.27, v); }
     for (const x of [-0.14, 0.14]) pelare(x, 0, 0.55, 0.3);
   },
-  // Sputnik 1: blankt klot med fyra långa bakåtriktade antenner, på en smal stolpe
-  satellite(fig) {
-    stenDel(fig, stolpe(0.014, 0.02, 0.3, 6), 0x3b2813, 0, 0.15, 0, false);
-    stenDel(fig, new THREE.SphereGeometry(0.27, 16, 12), 0xdfe4e8, 0.2, 0.55, 0, false);
-    for (const [dy, dz] of [[0.3, 0.3], [-0.3, 0.3], [0.3, -0.3], [-0.3, -0.3]]) {
-      const bas = new THREE.Vector3(0.1, 0.55 + dy * 0.5, dz * 0.5), spets = new THREE.Vector3(-0.75, 0.55 + dy * 1.25, dz * 1.25), d = spets.clone().sub(bas);
-      const a = stenDel(fig, stolpe(0.012, 0.012, d.length(), 5), 0xf1e3c0, 0, 0, 0, false);
-      a.position.copy(bas).addScaledVector(d, 0.5);
-      a.quaternion.setFromUnitVectors(UP, d.normalize());
-    }
-  },
   // Faros fyr efter en senare teckning: tre våningar (fyrkantig, åttakantig, rund) på en muromgärdad grund, med eld
   lighthouse(fig) {
     const sten = 0xe4d9be;
@@ -365,7 +355,6 @@ for (const f of [
   uppfinningarA,
   uppfinningarB,
   uppfinningarC,
-  skulpturer,
   restRymd,
   restBygg,
   restOvrigt,
@@ -377,10 +366,10 @@ for (const f of [
   serierA,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
-Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
+Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
-Object.assign(FORMER, fordon, farkoster, foremal); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
+Object.assign(FORMER, fordon, farkoster, foremal, satelliter); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
 Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
@@ -430,7 +419,7 @@ export const VRIDNING = {
   satellite: 0.2,
   trilithon: 0.4,
   'long-wall': 0.2,
-  wheel: 0.4,
+  wheel: 0.95,
   'printing-press': 0.3,
   telescope: 0.25,
   'diesel-locomotive': -0.7,

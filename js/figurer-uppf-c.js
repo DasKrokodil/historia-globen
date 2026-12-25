@@ -92,16 +92,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       for (const t of [0.2, 0.38]) ring(fig, 0.11, 0.018, MASSING, t, 0.88 + (t - 0.2) * 0.85, 0.06).rotation.set(0, Math.PI / 2, 0.7, 'ZYX');
       ror(fig, [0.06, 0.76, 0.07], [-0.2, 0.54, 0.07], 0.1, 0xf29a2e, 0.02);
     },
-    // Chappes telegraf: stentorn med en vridbar arm och två småarmar
-    'semaphore-tower'(fig) {
-      stenDel(fig, stolpe(0.22, 0.3, 0.68, 4), STEN, 0, 0.34, 0).rotation.y = Math.PI / 4;
-      stenDel(fig, lada(0.38, 0.05, 0.38), TRA, 0, 0.7, 0);
-      stenDel(fig, lada(0.09, 0.2, 0.02), SVART, 0, 0.12, 0.2, false);
-      ror(fig, [0, 0.7, 0], [0, 1.08, 0], 0.028, MORKT);
-      ror(fig, [-0.42, 0.97, 0.04], [0.42, 1.13, 0.04], 0.038, SVART);
-      ror(fig, [-0.42, 0.97, 0.05], [-0.48, 1.34, 0.05], 0.038, SVART);
-      ror(fig, [0.42, 1.13, 0.05], [0.48, 0.76, 0.05], 0.038, SVART);
-    },
     // Celsius: en stor termometer med röd pelare
     thermometer(fig) {
       sockel(fig, 0.6, 0.3, TRA);
@@ -245,16 +235,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
           new THREE.EdgesGeometry(lada(0.16, 0.12, 0.62 - lager * 0.05)), new THREE.LineBasicMaterial({ color: 0xb7ad97 })));
       });
       for (const x of [-0.17, 0.17]) ror(fig, [x, 0.6, 0.2], [x, 0.6, 0.55], 0.022, MASSING);
-    },
-    // Telstar 1: fasetterad kula med solceller och antennbälte
-    'faceted-satellite'(fig) {
-      sockel(fig, 0.45, 0.3);
-      ror(fig, [0, 0.06, 0], [0, 0.3, 0], 0.025, JARN);
-      stenDel(fig, new THREE.IcosahedronGeometry(0.46, 1), 0xd9dde2, 0, 0.74, 0);
-      for (const [x, y] of [[-0.2, 0.95], [0.16, 0.98], [-0.25, 0.55], [0.22, 0.53]]) stenDel(fig, lada(0.14, 0.11, 0.03), 0x243b6b, x, y, 0.41, false);
-      ring(fig, 0.47, 0.045, MASSING, 0, 0.74, 0).rotation.x = Math.PI / 2 + 0.12;
-      ror(fig, [0, 1.18, 0], [0, 1.4, 0], 0.014, SVART);
-      for (const s of [-1, 1]) ror(fig, [s * 0.4, 0.95, 0], [s * 0.62, 1.12, 0], 0.012, SVART);
     },
     // Fiberkabeln: en mantel med ett knippe glödande trådar
     'glowing-fiber-bundle'(fig) {
