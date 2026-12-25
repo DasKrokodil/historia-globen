@@ -33,12 +33,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
   };
 
   return {
-    // Trähjul med axel
-    wheel(fig) {
-      stenDel(fig, stolpe(0.4, 0.4, 0.09, 24), TRA, 0, 0.42, 0).rotation.x = Math.PI / 2;
-      for (const x of [-0.17, 0.17]) stenDel(fig, lada(0.05, 0.62, 0.02), MORKT, x, 0.42, 0.055, false);
-      stenDel(fig, stolpe(0.07, 0.07, 0.62, 8), 0x8a5f32, 0, 0.42, 0).rotation.x = Math.PI / 2;
-    },
     // Tryckpress: två stolpar, överbalk, skruv med handtag och pressbord
     'printing-press'(fig) {
       sockel(fig, 0.9, 0.5, TRA);
@@ -58,25 +52,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
         const p = t => [-0.55 + 1.1 * t, 0.42 + 0.52 * t, 0];
         ror(fig, p(a), p(b), 0.06 + 0.04 * a, MASSING, 0.06 + 0.04 * b);
       }
-    },
-    // Bells tidiga telefon: trälåda med svart tratt framåt, två klockor och en sladd
-    telephone(fig) {
-      sockel(fig, 0.8, 0.45, TRA);
-      stenDel(fig, lada(0.46, 0.62, 0.2), 0x8a5f32, -0.05, 0.38, -0.03);
-      ror(fig, [-0.05, 0.4, 0.07], [-0.05, 0.4, 0.34], 0.05, SVART, 0.14);
-      for (const x of [-0.17, 0.07]) stenDel(fig, halvklot(0.085), MASSING, x, 0.6, 0.08, false).rotation.x = Math.PI / 2;
-      stenDel(fig, new THREE.TorusGeometry(0.17, 0.016, 5, 16, Math.PI), SVART, 0.3, 0.3, 0, false).rotation.z = -Math.PI / 2;
-      ror(fig, [0.45, 0.18, 0], [0.45, 0.42, 0], 0.07, SVART, 0.045);
-    },
-    // Glödlampa
-    'light-bulb'(fig) {
-      stenDel(fig, stolpe(0.13, 0.13, 0.22, 12), JARN, 0, 0.11, 0);
-      for (const y of [0.07, 0.13, 0.19]) stenDel(fig, new THREE.TorusGeometry(0.133, 0.015, 5, 18), 0x55524c, 0, y, 0, false).rotation.x = Math.PI / 2;
-      stenDel(fig, stolpe(0.2, 0.12, 0.2, 14), 0xffe9a6, 0, 0.32, 0, false);
-      const glas = stenDel(fig, new THREE.SphereGeometry(0.33, 18, 12), 0xffe48a, 0, 0.66, 0, false);
-      glas.material.transparent = true; glas.material.opacity = 0.72; glas.material.emissive.set(0x8a6a10); glas.material.depthWrite = false;
-      for (const x of [-0.08, 0.08]) ror(fig, [x * 0.5, 0.3, 0], [x, 0.68, 0], 0.008, MORKT);
-      ror(fig, [-0.08, 0.68, 0], [0.08, 0.68, 0], 0.016, ROTT);
     },
     // Pappersark som hänger på tork
     'paper-sheets'(fig) {
@@ -102,34 +77,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
       for (let r = 0; r < 4; r++) for (let k = -1; k <= 1; k++) stenDel(fig, lada(0.075, 0.055, 0.01), 0xd8d4ca, k * 0.1, 0.43 - r * 0.085, 0.066, false);
       stenDel(fig, stolpe(0.025, 0.025, 0.14, 8), SVART, 0.13, 1.0, 0);
     },
-    // Benz motorvagn: tre hjul, bänk och styrspak
-    'motor-wagon'(fig) {
-      for (const z of [-0.22, 0.22]) hjul(fig, -0.24, 0.3, z, 0.27, SVART, 12);
-      hjul(fig, 0.46, 0.18, 0, 0.16, SVART, 10);
-      stenDel(fig, lada(0.62, 0.08, 0.34), ROTT, -0.14, 0.34, 0);
-      stenDel(fig, lada(0.22, 0.08, 0.38), MORKT, -0.18, 0.54, 0);
-      stenDel(fig, lada(0.05, 0.3, 0.38), MORKT, -0.31, 0.66, 0);
-      ror(fig, [0.46, 0.18, 0], [0.24, 0.62, 0], 0.018, JARN);
-      ror(fig, [0.24, 0.62, 0], [0.08, 0.68, 0], 0.018, JARN);
-    },
-    // Watts ångmaskin: vaggande balk, cylinder och svänghjul
-    'steam-engine'(fig) {
-      sockel(fig, 1.3, 0.4);
-      stenDel(fig, lada(0.14, 0.7, 0.14), 0x9c6b4a, 0, 0.42, -0.04);
-      ror(fig, [-0.55, 0.9, 0], [0.55, 0.72, 0], 0.045, TRA);
-      stenDel(fig, stolpe(0.14, 0.14, 0.38, 14), JARN, -0.45, 0.26, 0);
-      ror(fig, [-0.48, 0.4, 0], [-0.5, 0.89, 0], 0.022, MORKT);
-      hjul(fig, 0.45, 0.36, 0.08, 0.28, SVART, 8);
-      ror(fig, [0.52, 0.72, 0], [0.56, 0.42, 0.08], 0.022, MORKT);
-    },
-    // Tidig radiomottagare: trälåda med rattar, rör ovanpå och trattformad högtalare
-    'radio-set'(fig) {
-      stenDel(fig, lada(0.8, 0.34, 0.36), TRA, -0.1, 0.17, 0);
-      for (const x of [-0.34, -0.1, 0.14]) stenDel(fig, stolpe(0.075, 0.075, 0.04, 12), SVART, x, 0.17, 0.2, false).rotation.x = Math.PI / 2;
-      for (const x of [-0.3, -0.12]) stenDel(fig, stolpe(0.035, 0.045, 0.16, 8), 0xf2d58a, x, 0.42, 0);
-      ror(fig, [0.34, 0.34, -0.05], [0.34, 0.66, -0.05], 0.035, SVART);
-      ror(fig, [0.34, 0.66, -0.05], [0.42, 0.78, 0.28], 0.04, SVART, 0.22);
-    },
     // Marconis radiomaster: två höga master med trådar emellan och ett litet hus
     'radio-masts'(fig) {
       stenDel(fig, stolpe(0.6, 0.68, 0.07, 10), 0x6d8850, 0, 0.035, 0);
@@ -141,22 +88,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
       for (const x of [-0.24, 0, 0.24]) ror(fig, [x, 1.16, 0], [x * 0.2, 0.3, 0], 0.007, MORKT);
       stenDel(fig, lada(0.34, 0.22, 0.24), STEN, 0, 0.18, 0.04);
       stenDel(fig, new THREE.ConeGeometry(0.25, 0.14, 4), ROTT, 0, 0.36, 0.04).rotation.y = Math.PI / 4;
-    },
-    // Filmkamera/projektor på stativ: låda med två rullar och objektiv
-    'film-projector'(fig) {
-      for (const [x, z] of [[-0.24, 0.18], [0.24, 0.18], [0, -0.26]]) ror(fig, [0, 0.42, 0], [x, 0, z], 0.022, MORKT);
-      stenDel(fig, lada(0.5, 0.34, 0.26), TRA, 0, 0.58, 0);
-      for (const x of [-0.17, 0.19]) { hjul(fig, x, 0.95, 0, 0.17, SVART, 6); stenDel(fig, stolpe(0.045, 0.045, 0.06, 10), MASSING, x, 0.95, 0, false).rotation.x = Math.PI / 2; }
-      ror(fig, [0.25, 0.58, 0], [0.48, 0.58, 0], 0.07, MASSING, 0.095);
-    },
-    // ENIAC: rad av höga skåp med lampor och kablar, i hörn
-    'computer-cabinets'(fig) {
-      for (const [x, z, v] of [[-0.48, 0.12, 0.6], [-0.18, -0.08, 0], [0.18, -0.08, 0], [0.48, 0.12, -0.6]]) {
-        const s = new THREE.Group(); s.position.set(x, 0, z); s.rotation.y = v; fig.add(s);
-        stenDel(s, lada(0.32, 0.8, 0.2), 0x4c4f55, 0, 0.4, 0);
-        for (let r = 0; r < 4; r++) for (let k = -1; k <= 1; k++) stenDel(s, lada(0.045, 0.045, 0.01), (r + k) % 2 ? 0xf2b632 : VITT, k * 0.085, 0.3 + r * 0.13, 0.108, false);
-        ror(s, [-0.08, 0.2, 0.11], [0.08, 0.1, 0.11], 0.012, ROTT);
-      }
     },
     // Leeuwenhoeks enlinsmikroskop: liten mässingsplatta med lins, nål och skruv
     'simple-microscope'(fig) {
@@ -217,15 +148,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
         skal.position.add(new THREE.Vector3(0, 0.34 * s, 0).applyEuler(skal.rotation).negate()).y += 0.02;
         ror(fig, [x, 0.4 * s, z], [x, 0.4 * s + 0.2 * s, z + 0.17 * s], 0.008, JARN);
       }
-    },
-    // Andrées ballong: stor gasballong med nät och korg
-    balloon(fig) {
-      stenDel(fig, stolpe(0.55, 0.6, 0.05, 10), VITT, 0, 0.025, 0);
-      stenDel(fig, new THREE.SphereGeometry(0.44, 18, 14), 0xd8b98c, 0, 0.98, 0, false);
-      for (let i = 0; i < 4; i++) stenDel(fig, new THREE.TorusGeometry(0.443, 0.006, 4, 32), MORKT, 0, 0.98, 0, false).rotation.y = i * Math.PI / 4;
-      stenDel(fig, new THREE.ConeGeometry(0.3, 0.3, 14, 1, true), 0xc9a878, 0, 0.53, 0, false).rotation.x = Math.PI;
-      stenDel(fig, stolpe(0.13, 0.11, 0.16, 10), TRA, 0, 0.19, 0);
-      for (const x of [-0.11, 0.11]) ror(fig, [x, 0.26, 0], [x * 1.9, 0.66, 0], 0.008, MORKT);
     },
     // Spirit of St. Louis: enmotorigt silverfärgat högvingat plan
     monoplane(fig) { flygplan(fig, 0xc3cbd2, 0xc3cbd2, [0]); },

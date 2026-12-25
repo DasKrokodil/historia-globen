@@ -92,16 +92,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       for (const t of [0.2, 0.38]) ring(fig, 0.11, 0.018, MASSING, t, 0.88 + (t - 0.2) * 0.85, 0.06).rotation.set(0, Math.PI / 2, 0.7, 'ZYX');
       ror(fig, [0.06, 0.76, 0.07], [-0.2, 0.54, 0.07], 0.1, 0xf29a2e, 0.02);
     },
-    // Chappes telegraf: stentorn med en vridbar arm och två småarmar
-    'semaphore-tower'(fig) {
-      stenDel(fig, stolpe(0.22, 0.3, 0.68, 4), STEN, 0, 0.34, 0).rotation.y = Math.PI / 4;
-      stenDel(fig, lada(0.38, 0.05, 0.38), TRA, 0, 0.7, 0);
-      stenDel(fig, lada(0.09, 0.2, 0.02), SVART, 0, 0.12, 0.2, false);
-      ror(fig, [0, 0.7, 0], [0, 1.08, 0], 0.028, MORKT);
-      ror(fig, [-0.42, 0.97, 0.04], [0.42, 1.13, 0.04], 0.038, SVART);
-      ror(fig, [-0.42, 0.97, 0.05], [-0.48, 1.34, 0.05], 0.038, SVART);
-      ror(fig, [0.42, 1.13, 0.05], [0.48, 0.76, 0.05], 0.038, SVART);
-    },
     // Celsius: en stor termometer med röd pelare
     thermometer(fig) {
       sockel(fig, 0.6, 0.3, TRA);
@@ -174,19 +164,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
         const laga = stenDel(fig, new THREE.ConeGeometry(0.1, h, 8), farg, x, 0.93 + h / 2, x ? 0.04 : 0, false);
         laga.rotation.z = -x * 2; laga.material.emissive.set(0x8a3a00);
       }
-    },
-    // Porjus: en damm med tre vattenstrålar och vatten bakom
-    'hydro-dam'(fig) {
-      stenDel(fig, lada(1.2, 0.07, 0.8), VATTEN, 0, 0.035, 0.05);
-      stenDel(fig, lada(1.1, 0.62, 0.2), STEN, 0, 0.38, -0.08);
-      stenDel(fig, lada(1.1, 0.54, 0.22), VATTEN, 0, 0.34, -0.29, false);
-      stenDel(fig, lada(1.18, 0.07, 0.26), 0x8d8478, 0, 0.72, -0.08);
-      for (const x of [-0.33, 0, 0.33]) {
-        stenDel(fig, lada(0.15, 0.11, 0.02), SVART, x, 0.56, 0.025, false);
-        ror(fig, [x, 0.56, 0.04], [x, 0.43, 0.2], 0.06, 0xd8f0fa, 0.07);
-        ror(fig, [x, 0.43, 0.2], [x, 0.07, 0.3], 0.07, 0xd8f0fa, 0.095);
-      }
-      for (const x of [-0.53, 0.53]) stenDel(fig, lada(0.14, 0.9, 0.28), 0xb56a4a, x, 0.45, -0.08);
     },
     // Oljeborrtorn av trä
     'oil-derrick'(fig) {
