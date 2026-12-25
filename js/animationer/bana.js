@@ -264,3 +264,25 @@ export function signalVid([start, slut], ms = start, { resa = 2200, lucka = 200 
   const lagen = [0, 1, 2].map(i => { const u = (ms - start - nr * varv - i * lucka) / resa; return nr < 0 || nr >= antal || u < 0 || u > 1 ? null : u; });
   return { lagen, framme: start + resa };
 }
+
+/**
+ * Figurens vridning (radianer, 0 = åt öster i bilden, moturs) för varje ögonblick, räknad en gång ur kursen. Figuren vänds högst en dryg tredjedel in i
+ * eller ut ur bilden, så att siluetten alltid går att läsa, byter sida först när kursen tydligt har gjort det, och svänger mjukt i stället för att hoppa.
+ * kurs(ms) ger [mot öster, mot norr].
+ */
+export function vridningar(kurs, slut, { steg = 40, mjukt = 260, mest = 0.6 } = {}) {
+  const n = Math.ceil(slut / steg) + 1, v = [];
+  let ostut = null, senast = 0;
+  for (let i = 0; i < n; i++) {
+    const [ost, norr] = kurs(Math.min(slut, i * steg)), langd = Math.hypot(ost, norr);
+    if (langd > 1e-9) {
+      if (ostut === null || Math.abs(ost) / langd > 0.3) ostut = ost >= 0;
+      const lut = Math.atan2(norr, Math.abs(ost)) / (Math.PI / 2) * mest;
+      senast = ostut ? lut : Math.PI - lut; // från väst till öst svänger den alltid med samma sida mot betraktaren
+    }
+    v.push(senast);
+  }
+  const bredd = Math.round(mjukt / steg);
+  const jamn = v.map((_, i) => { let s = 0; for (let k = -bredd; k <= bredd; k++) s += v[Math.max(0, Math.min(n - 1, i + k))]; return s / (2 * bredd + 1); });
+  return ms => { const x = Math.min(n - 1, ms / steg), i = Math.min(n - 2, Math.floor(x)); return jamn[i] + (jamn[i + 1] - jamn[i]) * (x - i); };
+}
