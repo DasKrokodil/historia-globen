@@ -59,6 +59,15 @@ const SAPIENS = {
   oga: [0.36, 0.13, 0.83], nasa: { rot: [0.22, 0.88], spets: [-0.2, 1.12], bred: 0.19 }, mun: [-0.56, 0.92],
 };
 
+// Homo erectus: längst och lägst skalle, bredast långt ner, flack panna, en ögonbrynsvalk tvärs över med en fåra bakom, framskjutande överkäke, bred näsa och ingen haka
+const ERECTUS = {
+  form: [[0.25, [[0.16, -0.86, 0.72, 1.18], [0.24, -0.34, 0.72, 1.16], [0.14, 0.04, 0.66, 1.14]]], [0.25, [[0.0, -1.36, 0.36, 1.5], [0.02, -0.96, 0.62, 1.32]]],
+    [0.3, [[-0.06, 0.34, 0.58, 1.14], [-0.5, 0.56, 0.5, 1.12], [-0.86, 0.5, 0.36, 1.3]]], [0.24, [[-0.44, 0.78, 0.33, 1.3], [-0.7, 0.86, 0.32, 1.3], [-0.96, 0.66, 0.24, 1.5]]],
+    [0.1, [[0.28, -0.98, 0.74, 1.2], [0.42, -0.5, 0.73, 1.18], [0.4, -0.16, 0.66, 1.2]], 'har'], [0.14, [[0.04, -1.3, 0.48, 1.4], [-0.26, -1.02, 0.5, 1.36]], 'har']],
+  par: [[0.26, [[0.0, 0.33, 0.93, 0.18], [0.4, 0.36, 0.9, 0.18], [0.77, 0.27, 0.64, 0.13]]], [0.3, [[0.64, -0.1, 0.52, 0.24], [0.48, -0.36, 0.66, 0.24]]], [0.3, [[0.8, -0.32, -0.05, 0.22], [0.6, -0.86, 0.22, 0.23]]],
+    [0.05, [[0.16, 0.41, 1.07, 0.04], [0.42, 0.46, 1.05, 0.045], [0.72, 0.37, 0.8, 0.032]], 'har'], [0.14, [[0.62, 0.46, -0.04, 0.34], [0.82, 0.2, -0.6, 0.36], [0.72, -0.08, -0.86, 0.28]], 'har'], [0.09, [[0.9, 0.34, -0.04, 0.15], [0.97, 0.06, -0.04, 0.08]], 'har']],
+  oga: [0.38, 0.08, 0.84], nasa: { rot: [0.16, 0.98], spets: [-0.22, 1.21], bred: 0.36 }, mun: [-0.66, 1.17],
+};
 /**
  * En människa i delar som kan röra sig: bålen, huvudet, överarmar, underarmar, lår och underben är egna ytor med vridpunkt i leden.
  * k: höjderna (hoft, kna, vrist, axel, bage, hand), bredder och tjocklekar i samma mått som gestalt (människan 1,4 hög). fig.userData.ga(fas, styrka) ställer kroppen i gången.
@@ -129,6 +138,13 @@ export const ARTER = {
     klader: H => [plagg([[0.42 - H, 0.222, 0.272, 0.012, 0.012], [0.56 - H, 0.208, 0.226, 0, 0.01], [0.7 - H, 0.192, 0.165, 0, 0.01], [0.86 - H, 0.182, 0.138, 0, 0.014], [0.98 - H, 0.186, 0.132, 0, 0.016], [1.09 - H, 0.17, 0.1, 0, 0.01], [1.145 - H, 0.09, 0.076, 0, 0.004]], { veck: { n: 7, djup: 0.02 }, del: 'skinn', k: 0.03 }),
       plagg([[0.84 - H, 0.206, 0.158, 0, 0.008], [0.95 - H, 0.206, 0.152, 0, 0.012], [1.06 - H, 0.212, 0.13, 0, 0.01], [1.115 - H, 0.198, 0.106, 0, 0.006], [1.155 - H, 0.12, 0.084, 0, 0.004]], { veck: { n: 5, djup: 0.02, fas: 2 }, rot: [0, 0, 0.1], pos: [0.03, 0.005, 0], del: 'over', k: 0.02 })],
     farger: { hud: hud(0xaa7b59), lapp: hud(0x935f4c), oga: oga(0x2c1a10, 0.39, 0.1, 0.07), har: har(0x6b4426), skinn: skinn(0x6f5439, 0.6), over: skinn(0x8a6d4a, 0.75), fot: skinn(0x59442f, 0.4) },
+  }) },
+  // Homo erectus: långa ben, bred och djup bröstkorg (Bastir m.fl. 2020 och 2022). Hud, hår och höftskynket har ingen källa: allt är en gissning
+  erectus: { px: [126, 97], bygg: fig => manniska(fig, {
+    k: { hoft: 0.77, kna: 0.405, vrist: 0.075, axel: 1.15, bage: 0.865, hand: 0.625, axelbredd: 0.146, axelfall: 0, hoftbredd: 1.42, brostbredd: 1.62, grov: 1.02, hals: 0.09, fram: 0.018, arm: 0.13 },
+    R: 0.063, huvudform: ERECTUS,
+    klader: H => [plagg([[0.56 - H, 0.182, 0.2, 0, 0.008], [0.68 - H, 0.172, 0.164, 0, 0.006], [0.8 - H, 0.16, 0.128, 0, 0.004], [0.86 - H, 0.146, 0.112, 0, 0.006]], { veck: { n: 6, djup: 0.018, fas: 1 }, del: 'skinn', k: 0.012 })],
+    farger: { hud: hud(0x7d5237), lapp: hud(0x6f4334), oga: oga(0x1c110b, 0.38, 0.08, 0.066), har: har(0x2b1d15), skinn: skinn(0x7b6146, 0.55), fot: hud(0x7d5237) },
   }) },
   // Homo sapiens: smalare bål och längre underben (Holliday m.fl. 2025), i sydda skinnkläder. Sylar och nålar visar att kläder syddes (Gilligan m.fl. 2024), snittet är en gissning
   sapiens: { px: [130, 100], bygg: fig => manniska(fig, {
