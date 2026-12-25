@@ -7,6 +7,7 @@ import { LANG, ui } from '../i18n.js';
 import { mjuk, timmeVid, tidForTimme, storcirkel, vinkel, bitarUtanDatumlinje } from './bana.js';
 
 const TON = 700, LINJE = 900; // millisekunder: så länge tonar en plats fram, och så länge växer bågen dit
+const NARA = 0.065; // radianer: så nära får en daterad skylt ersätta skylten för ett föreslaget ursprung
 const SKEN = 0.06, STRECK = 0.03; // skenets radie och ett strecks längd, i radianer (samma för alla platser)
 
 export function skapa({ globe, grupp, post, farg, etikett, smal }) {
@@ -14,11 +15,11 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   const platser = tr.rows.map(r => ({ at: [r[k.lon], r[k.lat]], fran: tr.rows[r[k.from]] && [tr.rows[r[k.from]][k.lon], tr.rows[r[k.from]][k.lat]], forslag: r[k.proposed] === 1,
     ms: tidForTimme(post.steps, r[k.month], 'month'), manad: r[k.month], precision: r[k.precision] }));
   const sprak = LANG === 'en' ? 'en-GB' : LANG, manadsnamn = new Intl.DateTimeFormat(sprak, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const lang = Math.max(...platser.map(p => p.manad)) > 36; // över flera år visar klockan bara året: månaderna däremellan står inte i källorna
+  const kortnamn = new Intl.DateTimeFormat(sprak, { month: 'short', year: 'numeric', timeZone: 'UTC' });
   const datum = m => new Date(Date.UTC(startar, startman - 1 + Math.floor(m), 1));
   /** Datumet så noga som källan anger det: 9 är ett år och 10 en månad (Wikidatas skala, som i händelserna). */
-  const nar = (p, kort) => (p.precision < 10 || kort ? String(datum(p.manad).getUTCFullYear()) : manadsnamn.format(datum(p.manad)));
-
-  const lang = Math.max(...platser.map(p => p.manad)) > 36; // över flera år visar klockan bara året: månaderna däremellan står inte i källorna
+  const nar = (p, kort) => (p.precision < 10 || (kort && lang) ? String(datum(p.manad).getUTCFullYear()) : (kort ? kortnamn : manadsnamn).format(datum(p.manad)));
 
   const yta = (geo, uniforms, varying, alfa) => {
     const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({
@@ -47,7 +48,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     sken.position.copy(mitt); sken.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ut); sken.renderOrder = 3;
     if (!p.fran) return { p, sken };
     const langd = vinkel(p.fran, p.at);
-    const kurva = new THREE.CatmullRomCurve3(Array.from({ length: 49 }, (_, i) => { const [lo, la] = storcirkel(p.fran, p.at, i / 48); return latLonToVec3(la, lo, R * (1.006 + 0.22 * langd * Math.sin(Math.PI * i / 48))); }));
+    const kurva = new THREE.CatmullRomCurve3(Array.from({ length: 49 }, (_, i) => { const [lo, la] = storcirkel(p.fran, p.at, i / 48); return latLonToVec3(la, lo, R * (1.006 + Math.min(0.12, 0.22 * langd) * Math.sin(Math.PI * i / 48))); }));
     const bage = [['--night', 2, 0.55], ['--lamp', 1, 0.95]].map(([namn, tjock, alfa], i) => { // mörk kant under strecken
       const m = yta(new THREE.TubeGeometry(kurva, 96, R * (smal() ? 0.0036 : 0.0026) * tjock, 5), { farg: { value: farg(namn) }, antal: { value: Math.max(3, Math.round(langd / STRECK)) } },
         'uniform float antal;', `step(k.x, u) * step(0.0001, u) * step(fract(k.x * antal), 0.6) * ${alfa}`);
@@ -74,7 +75,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
         sken.material.uniforms.u.value = mjuk(p.ms, p.ms + TON, ms);
         if (bage) for (const m of bage) m.material.uniforms.u.value = ms >= post.duration ? 1 : mjuk(p.ms - LINJE, p.ms, ms);
       }
-      for (const { p, lapp, sen, bred } of skyltar) { lapp.skylt(!(smal() && (bred || (p.forslag && ms > forsta)))); lapp.visa(!sen || ms >= p.ms); lapp.tand(ms >= p.ms); }
+      for (const { p, lapp, sen, bred } of skyltar) { lapp.skylt(!(smal() && (bred || (p.forslag && ms > forsta))) && !(p.forslag && skyltar.some(o => !o.p.forslag && ms >= o.p.ms && vinkel(o.p.at, p.at) < NARA))); lapp.visa(!sen || ms >= p.ms); lapp.tand(ms >= p.ms); }
       for (const { p, lapp } of prickar) { lapp.visa(ms >= p.ms); lapp.tand(ms >= p.ms); }
       const m = timmeVid(post.steps, ms, 'month');
       return lang ? String(datum(m).getUTCFullYear()) : manadsnamn.format(datum(m));

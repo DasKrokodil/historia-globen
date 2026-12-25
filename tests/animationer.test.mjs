@@ -694,6 +694,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'krakatau-1883',
     'pinatubos-utbrott-1991',
     'samalas-utbrottet-1257',
+    'spanska-sjukan',
     'storeggaskredet',
     'tambora-1815',
     'titanic-sjunker',
