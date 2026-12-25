@@ -105,6 +105,11 @@
     "doubt": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 } }, "description": "Scenen rutt med en figur: delar av vägen som forskare tvivlar på eller som bara är ungefärligt kända, som första och sista rad i rows. De ritas streckade." },
     "dates": { "enum": ["month", "year"], "description": "Scenen rutt: klockan visar bara månad och år (month) eller ett ungefärligt år (year), när källans datum är för glesa för dagar. Kräver start." },
     "period": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" }, "description": "Bara scenen minne: första och sista året som sluttexten handlar om. Står i rubriken under den, så att antalet offer inte läses som om alla dog samma dag. Saknas den står året i den sista raden." },
+    "figure": {
+      "description": "Scenerna spridning och omraden: en stilla figur ur js/figurer-minnen.js (#4904). at: latitud och longitud. from: månaden (spridning) eller året (omraden) då den visas; utan from syns den hela tiden.",
+      "type": "object", "required": ["form", "at"], "additionalProperties": false,
+      "properties": { "form": { "enum": ["galley", "flu-virus", "dimple-pot"] }, "at": { "$ref": "#/$defs/point" }, "from": { "type": "number" } }
+    },
     "places": {
       "description": "Scenerna rutt, vag och nedfall: platser som får en skylt. row: numret på raden i rows (första är 0); bara i vag får den saknas, då är det platsen där rörelsen börjar, om inte point finns. wide (vag): bara på bred skärm. time (vag och nedfall): skyltens egen text i stället för klockslaget eller datumet. side: skyltens sida om pricken (over: mitt över den, bara minne). dy: skyltens höjd i pixlar från pricken. reveal reached (rutt): skylten syns först när figuren är framme (annars från början).",
       "type": "array", "maxItems": 13,
