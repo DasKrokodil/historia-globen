@@ -74,6 +74,11 @@ export function kropp(kedjor) {
   f.del = (x, y, z) => { let m = Infinity, n = ''; for (const c of kedjor) { const e = avstandKedja(c, x, y, z); if (e < m) { m = e; n = c.del; } } return n; };
   f.lo = [0, 1, 2].map(a => Math.min(...kedjor.map(c => c.lo[a])) - 0.015);
   f.hi = [0, 1, 2].map(a => Math.max(...kedjor.map(c => c.hi[a])) + 0.015);
+  // Samma funktion med bara de kedjor som kan påverka punkter där avståndet är högst r från (x, y, z) räknat. Ger samma yta, snabbare.
+  f.nara = (x, y, z, r) => {
+    const nara = kedjor.filter(c => Math.hypot(Math.max(c.lo[0] - x, 0, x - c.hi[0]), Math.max(c.lo[1] - y, 0, y - c.hi[1]), Math.max(c.lo[2] - z, 0, z - c.hi[2])) <= r + c.k);
+    return nara.length && nara.length < kedjor.length ? kropp(nara) : f;
+  };
   return f;
 }
 
@@ -97,7 +102,8 @@ export function* skulptera(f, farg, { steg = 0.006, skrovlig = 0.0012, korn = 95
       if (d < 0) for (let c = k; c < Math.min(Z, k + B); c++) for (let b = j; b < Math.min(Y, j + B); b++) for (let a = i; a < Math.min(X, i + B); a++) v[at(a, b, c)] = -1;
       continue;
     }
-    for (let c = k; c < Math.min(Z, k + B); c++) for (let b = j; b < Math.min(Y, j + B); b++) for (let a = i; a < Math.min(X, i + B); a++) v[at(a, b, c)] = f(f.lo[0] + a * steg, f.lo[1] + b * steg, f.lo[2] + c * steg);
+    const fn = f.nara(f.lo[0] + (i + B / 2) * steg, f.lo[1] + (j + B / 2) * steg, f.lo[2] + (k + B / 2) * steg, Math.max(0, d) + 2.4 * halv);
+    for (let c = k; c < Math.min(Z, k + B); c++) for (let b = j; b < Math.min(Y, j + B); b++) for (let a = i; a < Math.min(X, i + B); a++) v[at(a, b, c)] = fn(f.lo[0] + a * steg, f.lo[1] + b * steg, f.lo[2] + c * steg);
   }
   yield;
   const pos = [], index = [], nr = new Int32Array(X * Y * Z).fill(-1);
@@ -121,18 +127,25 @@ export function* skulptera(f, farg, { steg = 0.006, skrovlig = 0.0012, korn = 95
     if (s !== v[at(i, j + 1, k)] < 0) ruta(nr[at(i - 1, j, k - 1)], nr[at(i - 1, j, k)], nr[at(i, j, k)], nr[at(i, j, k - 1)], !s);
     if (s !== v[at(i, j, k + 1)] < 0) ruta(nr[at(i - 1, j - 1, k)], nr[at(i, j - 1, k)], nr[at(i, j, k)], nr[at(i - 1, j, k)], !s);
   }
-  const norm = [], ut = [], e = 0.003;
-  const g = (x, y, z) => f(x, y, z) - skrovlig * (brus(x * korn, y * korn, z * korn) + 1.6 * brus(x * korn * 0.4, y * korn * 0.4, z * korn * 0.4));
+  const norm = [], ut = [], e = 0.003, C = 0.06, celler = new Map();
+  let fn = f;
+  const cell = (x, y, z) => { // kedjorna nära punkten, delade av alla punkter i samma lilla kub
+    const q = [x, y, z].map(w => Math.floor(w / C)), n = q.join();
+    if (!celler.has(n)) celler.set(n, f.nara(...q.map(w => (w + 0.5) * C), 0.25));
+    return celler.get(n);
+  };
+  const g = (x, y, z) => fn(x, y, z) - skrovlig * (brus(x * korn, y * korn, z * korn) + 1.6 * brus(x * korn * 0.4, y * korn * 0.4, z * korn * 0.4));
   for (let i = 0; i < pos.length; i += 3) {
     if (i % 600 === 0) yield;
     const x = pos[i], y = pos[i + 1], z = pos[i + 2];
+    fn = cell(x, y, z);
     let nx = g(x + e, y, z) - g(x - e, y, z), ny = g(x, y + e, z) - g(x, y - e, z), nz = g(x, y, z + e) - g(x, y, z - e);
     const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
     norm.push(nx, ny, nz);
     let skugga = 0;
-    for (const [h, w] of [[0.015, 0.4], [0.04, 0.35], [0.09, 0.25]]) skugga += w * klamp((h - f(x + nx * h, y + ny * h, z + nz * h)) / h);
+    for (const [h, w] of [[0.015, 0.4], [0.04, 0.35], [0.09, 0.25]]) skugga += w * klamp((h - fn(x + nx * h, y + ny * h, z + nz * h)) / h);
     const ljus = 1.3 * (1 - 0.7 * skugga) * (0.74 + 0.26 * mjuk(-0.9, 0.7, ny)); // vecken och undersidan får mindre ljus
-    for (const c of farg({ x, y, z, nx, ny, nz, del: f.del(x, y, z) })) ut.push(klamp(c) ** 2.2 * ljus);
+    for (const c of farg({ x, y, z, nx, ny, nz, del: fn.del(x, y, z) })) ut.push(klamp(c) ** 2.2 * ljus);
   }
   return { pos, norm, farg: ut, index };
 }

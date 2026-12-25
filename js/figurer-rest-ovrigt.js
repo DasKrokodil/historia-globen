@@ -195,38 +195,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       ror(fig, [0, 0.88, 0], [0, 1.22, 0], 0.012, MORKT);
       platta(fig, [[0, 1.06], [0.24, 1.1], [0.2, 1.15], [0.24, 1.2], [0, 1.22]], 0.012, ROTT);
     },
-    // Zjochovön: sittande slädhund med spetsiga öron och svans
-    'sled-dog'(fig) {
-      const P = 0x8d8a84;
-      sockel(fig, 0.8, 0.45, VITT);
-      ror(fig, [-0.14, 0.25, 0], [0.1, 0.55, 0], 0.17, P, 0.13);
-      klot(fig, 0.17, P, -0.14, 0.25, 0);
-      klot(fig, 0.13, VITT, 0.12, 0.5, 0.01);
-      klot(fig, 0.14, P, 0.17, 0.74, 0);
-      ror(fig, [0.22, 0.72, 0], [0.42, 0.68, 0], 0.075, VITT, 0.045);
-      klot(fig, 0.035, SVART, 0.43, 0.69, 0);
-      for (const z of [-0.08, 0.08]) {
-        kon(fig, 0.055, 0.15, P, 0.13, 0.9, z, 4);
-        ror(fig, [0.14, 0.5, z], [0.17, 0.08, z], 0.045, VITT);
-        ror(fig, [-0.14, 0.14, z * 1.6], [0.04, 0.09, z * 1.8], 0.05, P);
-        klot(fig, 0.018, SVART, 0.28, 0.77, z * 0.9);
-      }
-      bage(fig, [[-0.28, 0.2, 0], [-0.44, 0.34, 0], [-0.4, 0.55, 0], [-0.24, 0.56, 0]], 0.055, P);
-    },
-    // Taghaza: kamel med två saltplattor
-    'salt-camel'(fig) {
-      const P = 0xc08f52;
-      sockel(fig, 1.0, 0.45, 0xd9bd82);
-      for (const x of [-0.25, 0.16]) for (const z of [-0.09, 0.09]) ror(fig, [x, 0.07, z], [x, 0.5, z], 0.035, P);
-      klot(fig, 0.2, P, -0.04, 0.57, 0, [1.55, 0.85, 0.8]);
-      klot(fig, 0.14, P, -0.06, 0.73, 0, [1.1, 1, 0.8]);
-      bage(fig, [[0.2, 0.58, 0], [0.38, 0.6, 0], [0.42, 0.82, 0], [0.46, 0.95, 0]], 0.055, P);
-      klot(fig, 0.085, P, 0.52, 0.96, 0, [1.5, 0.8, 0.8], true);
-      for (const z of [-0.19, 0.19]) {
-        stenDel(fig, lada(0.34, 0.3, 0.05), VITT, -0.06, 0.53, z);
-        ror(fig, [-0.06, 0.66, z], [-0.06, 0.8, 0], 0.012, MORKT);
-      }
-    },
     // Santa Ana-La Florida: kakaofrukt och ett kärl med stigbygelpip
     'cacao-and-vessel'(fig) {
       sockel(fig, 0.9, 0.45, 0x6e5236);
@@ -246,19 +214,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
         bage(fig, [[s * 0.1, 0.46, -0.1], [s * 0.2, 0.9, -0.1], [s * 0.45, 0.94, -0.1]], 0.014, GRONT);
         for (let i = 0; i < 4; i++) klot(fig, 0.038, MASSING, s * (0.26 + i * 0.075), 0.9 - (i % 2) * 0.05, -0.1, [0.8, 1.6, 0.8]);
       }
-    },
-    // Lewis-pjäserna: sittande kung i valrossbete på en tron
-    'walrus-ivory-king'(fig) {
-      const BEN = 0xece0c2;
-      sockel(fig, 0.6, 0.45, MORKT);
-      stenDel(fig, lada(0.5, 0.82, 0.1), BEN, 0, 0.48, -0.16);
-      stenDel(fig, stolpe(0.17, 0.23, 0.55, 8), BEN, 0, 0.345, 0);
-      klot(fig, 0.17, BEN, 0, 0.77, 0.02, [1, 1.1, 0.9], true);
-      stenDel(fig, stolpe(0.17, 0.15, 0.1, 8), 0xd8c79e, 0, 0.96, 0.02);
-      for (let i = 0; i < 4; i++) kon(fig, 0.04, 0.11, 0xd8c79e, Math.sin(i * Math.PI / 2) * 0.13, 1.06, 0.02 + Math.cos(i * Math.PI / 2) * 0.13, 4);
-      for (const x of [-0.065, 0.065]) klot(fig, 0.035, MORKT, x, 0.81, 0.165);
-      stenDel(fig, lada(0.34, 0.045, 0.03), 0x8d8478, 0, 0.45, 0.22);
-      for (const s of [-1, 1]) ror(fig, [s * 0.17, 0.62, 0], [s * 0.1, 0.46, 0.22], 0.055, BEN);
     },
     // Madabakartan: mosaikplatta med hav, flod och orter
     'mosaic-map'(fig) {
@@ -283,20 +238,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       for (const y of [0.5, 0.62, 0.74]) for (const s of [-1, 1]) ror(fig, [-0.27, y, 0.03], [-0.27 + s * 0.13, y + 0.08, 0.03], 0.012, MORKT);
       platta(fig, [[-0.02, 0.56], [-0.02, 0.69], [0.16, 0.69], [0.22, 0.81], [0.3, 0.76], [0.23, 0.72], [0.2, 0.56], [0.16, 0.56], [0.16, 0.62], [0.03, 0.62], [0.03, 0.56]], 0.012, ROTT, 0.027, false);
       platta(fig, [[0.01, 0.48], [0.09, 0.45], [0.3, 0.45], [0.4, 0.52], [0.31, 0.37], [0.09, 0.37]], 0.012, BLATT, 0.027, false);
-    },
-    // Ullhårsmammut: puckelrygg, snabel och böjda betar
-    'woolly-mammoth'(fig) {
-      const P = 0x74462a;
-      for (const x of [-0.26, 0.1]) for (const z of [-0.12, 0.12]) ror(fig, [x, 0, z], [x, 0.4, z], 0.075, P, 0.09);
-      klot(fig, 0.29, P, -0.08, 0.52, 0, [1.25, 0.95, 0.85], true);
-      klot(fig, 0.2, P, 0.08, 0.66, 0);
-      klot(fig, 0.19, P, 0.3, 0.68, 0, [1, 1.15, 0.95], true);
-      bage(fig, [[0.42, 0.66, 0], [0.53, 0.48, 0], [0.5, 0.24, 0], [0.58, 0.1, 0]], 0.055, P);
-      for (const z of [-0.13, 0.13]) {
-        bage(fig, [[0.38, 0.54, z * 0.8], [0.52, 0.28, z * 1.3], [0.7, 0.3, z * 1.4], [0.74, 0.52, z * 0.7]], 0.028, 0xf0e6cc);
-        klot(fig, 0.09, 0x5d361f, 0.22, 0.68, z * 1.25, [0.8, 1.2, 0.4]);
-        klot(fig, 0.022, SVART, 0.42, 0.74, z * 0.95);
-      }
     },
     // El'gygytgyn: rund kraterring med en sjö
     'crater-lake'(fig) {
