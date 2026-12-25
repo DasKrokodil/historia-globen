@@ -1,11 +1,13 @@
-// Fordonen i provläget 3D-figurer (#4906): byggda efter en förebild med öppnad källa, ett nät, på marken, utan konturlinjer.
+// Fordonen och farkosterna i provläget 3D-figurer (#4906): byggda efter en förebild med öppnad källa, ett nät, på marken, utan konturlinjer.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { THREE } from '../js/globe.js';
 import { gemensamStil } from '../js/figurer-stil.js';
-import { fordon } from '../js/figurer-fordon.js';
+import { fordon as vagfordon } from '../js/figurer-fordon.js';
+import { farkoster } from '../js/figurer-farkoster.js';
 
+const fordon = { ...vagfordon, ...farkoster };
 const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const bygg = namn => { const g = new THREE.Group(); let steg = 0; for (const _ of fordon[namn](g)) steg++; return { g, steg }; };
 
@@ -28,6 +30,7 @@ test('proportionerna följer förebildens mått', () => {
   const nara = (varde, vantat, namn) => assert.ok(Math.abs(varde / vantat - 1) < 0.12, `${namn}: ${varde} mot ${vantat}`);
   const flyer = matt('biplane'); nara(flyer.z / flyer.x, 12.29 / 6.43, 'Wright Flyer, spännvidd mot längd');
   const bil = matt('vintage-racer'); nara(bil.x / bil.z, 3.68 / 1.32, 'Bugatti, längd mot bredd');
+  const trieste = matt('bathyscaphe'); nara(trieste.x / trieste.z, 18.14 / 3.51, 'Trieste, längd mot bredd');
 });
 
 test('varje fordon står i schemat och har en källa i beslutsfilen, och den äldre formen är borttagen', () => {

@@ -47,7 +47,7 @@ export function* fardig(ut, fig, skala) {
 }
 
 /** En kaross ur tvärsnitt [x, halva bredden, överkant, underkant, kantighet (2 är en ellips, högre är mer fyrkantigt)] med egen färg per ruta: farg(x, y, z). */
-function kaross(fig, snitt, farg, { antal = 40, n = 36 } = {}) {
+export function kaross(fig, snitt, farg, { antal = 40, n = 36 } = {}) {
   const S = mjuka(snitt, antal), rader = S.map(([x, b, t, k, q]) => Array.from({ length: n + 1 }, (_, j) => {
     const v = j / n * PI * 2, av = u => sign(u) * abs(u) ** (2 / q);
     return [x, (t + k) / 2 + (t - k) / 2 * av(sin(v)), b * av(cos(v))];
@@ -56,13 +56,13 @@ function kaross(fig, snitt, farg, { antal = 40, n = 36 } = {}) {
   return nat(fig, rader, (i, j) => { const p = [rader[i][j], rader[i + 1][j + 1]]; return [farg(...[0, 1, 2].map(k => (p[0][k] + p[1][k]) / 2))]; });
 }
 /** Ett rakt rör mellan två punkter, med lock. spets: tjockleken i b mot den i a. */
-function ror(fig, a, b, r, farg, spets = 1) {
+export function ror(fig, a, b, r, farg, spets = 1) {
   const m = spira(fig, a, b, r, farg, spets), p = m.geometry.parameters;
   if (r > 0.1) { m.geometry.dispose(); m.geometry = new THREE.CylinderGeometry(p.radiusTop, p.radiusBottom, p.height, 24); } // tjocka rör är runda
   return m;
 }
 /** En liggande cylinder längs x med stängda gavlar. */
-const tunna = (fig, x0, x1, y, r, farg, z = 0) => svarv(fig, [[0.001, 0], [r * 0.96, 0], [r, (x1 - x0) * 0.015], [r, (x1 - x0) * 0.985], [r * 0.96, x1 - x0], [0.001, x1 - x0]], farg, [x0, y, z], true);
+export const tunna = (fig, x0, x1, y, r, farg, z = 0) => svarv(fig, [[0.001, 0], [r * 0.96, 0], [r, (x1 - x0) * 0.015], [r, (x1 - x0) * 0.985], [r * 0.96, x1 - x0], [0.001, x1 - x0]], farg, [x0, y, z], true);
 /** Två räler på syllar, så att loket står på spår. */
 function spar(fig, x0, x1, vidd, h, steg) {
   for (let x = x0 + steg / 2; x < x1; x += steg) balk(fig, [steg * 0.36, h * 0.5, vidd * 1.5], 0x5d4b38, [x, h * 0.25, 0]);

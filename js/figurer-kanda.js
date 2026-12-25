@@ -296,16 +296,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
     },
     // Tre roddare i en smal båt
     'rowing-boat': roddbat,
-    // Dykfarkosten Trieste: stor flottör med en kula under
-    'bathyscaphe'(fig) {
-      bas(fig, 0.9, 0.5, 0x1d3f5e, 0.04);
-      const f = cyl(fig, 0.18, 0.18, 0.72, VITT, 0, 0.58, 0, 14); f.rotation.z = Math.PI / 2;
-      for (const x of [-0.36, 0.36]) klot(fig, 0.18, VITT, x, 0.58, 0);
-      box(fig, 0.14, 0.18, 0.14, ROTT, 0, 0.84, 0);
-      cyl(fig, 0.05, 0.05, 0.12, GRA, 0, 0.37, 0, 8);
-      klot(fig, 0.15, 0x777c80, 0, 0.22, 0);
-      klot(fig, 0.035, MORKT, 0, 0.22, 0.14);
-    },
     // Planet med ringbana och liten måne
     'planet-orb'(fig) {
       bas(fig, 0.5, 0.5);

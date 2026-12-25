@@ -77,20 +77,6 @@ export function restSaknade({ stenDel, lada, stolpe, halvklot }) {
       box(fig, 0.14, 0.045, 0.08, TRA, -0.04, 0.9, 0);
       for (const s of [-1, 1]) { ror(fig, [0.17, 0.43, s * 0.06], [0.17 + s * 0.11, 0.43, s * 0.09], 0.012, STAL); box(fig, 0.08, 0.025, 0.06, SVART, 0.17 + s * 0.11, 0.43, s * 0.11, false); }
     },
-    // Hjulångare: skrov med stort skovelhjul på sidan och hög skorsten
-    'paddle-steamer'(fig) {
-      box(fig, 1.3, 0.04, 0.55, VATTEN, 0, 0.02, 0, false);
-      platt(fig, [[-0.5, 0], [0.44, 0], [0.6, 0.18], [-0.55, 0.18]], 0.26, TRA, 0, 0.05, 0);
-      box(fig, 0.42, 0.11, 0.2, VITT, -0.22, 0.285, 0);
-      cyl(fig, 0.055, 0.06, 0.45, SVART, 0.16, 0.45, -0.02, 12);
-      cyl(fig, 0.065, 0.065, 0.04, ROTT, 0.16, 0.65, -0.02, 12);
-      for (const [x, s] of [[0.2, 0], [0.27, 0.06], [0.38, 0.11]]) stenDel(fig, new THREE.SphereGeometry(0.045 + s * 0.4, 8, 6), 0xbdbbb4, x, 0.74 + s, -0.02, false);
-      for (const x of [-0.42, 0.42]) cyl(fig, 0.01, 0.012, 0.6, MORKT, x, 0.52, 0, 6, false);
-      const g = grupp(fig, 0, 0.23, 0.17);
-      hjul(g, 0.19, 0, 0, 0, MORKT, 0.015, 6, MORKT);
-      for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; box(g, 0.075, 0.03, 0.07, ROTT, Math.cos(a) * 0.19, Math.sin(a) * 0.19, 0).rotation.z = a; }
-      platt(fig, Array.from({ length: 9 }, (_, i) => [Math.cos(i / 8 * Math.PI) * 0.25, Math.sin(i / 8 * Math.PI) * 0.25]), 0.02, VITT, 0, 0.26, 0.225);
-    },
     // Löpande band: band med bilkarosser i olika skeden och en arbetare
     'assembly-line'(fig) {
       bas(fig, 1.35, 0.6);

@@ -39,6 +39,7 @@ import { serierA } from './figurer-serier-a.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 import { gemensamStil } from './figurer-stil.js';
 import { fordon } from './figurer-fordon.js';
+import { farkoster } from './figurer-farkoster.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -463,7 +464,7 @@ const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad fi
 Object.assign(FORMER, KRIGARE, fartyg, statyer, djur); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
-Object.assign(FORMER, fordon); // fordon efter riktiga förebilder (#4906)
+Object.assign(FORMER, fordon, farkoster); // fordon och farkoster efter riktiga förebilder (#4906)
 Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
@@ -483,6 +484,10 @@ export const VRIDNING = {
   'colonia-cable-steamer': -0.3,
   'silver-monoplane': -0.6,
   'southern-cross-trimotor': -0.6,
+  bathyscaphe: -0.6,
+  'three-mast-bark': -0.55,
+  'punt-ship': -0.4,
+  'paddle-steamer': -0.6,
   'aigle-paddle-yacht': -0.35,
   'jupiter-locomotive': -0.45,
   'envoy-rider': -0.4,
