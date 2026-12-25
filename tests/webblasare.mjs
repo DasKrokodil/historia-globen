@@ -4097,6 +4097,7 @@ async function run(browser, vp) {
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },
       { id: 'digerdoden', scen: 'spridning', ar: 1346 },
+      { id: 'justinianska-pesten-541', scen: 'spridning', ar: 541 },
       { id: 'marconis-radiosignal-over-atlanten-1901', scen: 'signal' },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
       { id: 'sputnik', scen: 'satellit', ar: 1957 },

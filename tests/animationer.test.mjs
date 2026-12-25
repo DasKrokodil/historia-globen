@@ -691,6 +691,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'jordbavningen-i-valdivia-1960',
     'jordbavningen-och-tsunamin-i-tohoku-2011',
     'challenger-olyckan-1986',
+    'justinianska-pesten-541',
     'krakatau-1883',
     'pinatubos-utbrott-1991',
     'samalas-utbrottet-1257',
