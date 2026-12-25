@@ -25,7 +25,7 @@ export function skrov(fig, snitt, farg) {
   return m;
 }
 
-/** Skattflottans skepp: sex master men bara tre satta segel, som på bilden från 1420. Mattsegel med spröt, trubbig för, högt akterskepp och balanserat roder. */
+/** Skattflottans skepp: sex master men bara tre satta segel, som på bilden från omkring 1420. Mattsegel med spröt, trubbig för, högt akterskepp och balanserat roder. */
 export function skattskepp(fig) {
   const TRA = 0x7a4a26, MORKT = 0x3b2813, DACK = 0xb98d55, MATTA = 0xfff4d6;
   skrov(fig, [[-0.5, 0.075, 0.3, 0.12, 0.7], [-0.42, 0.09, 0.27, 0.04, 0.6], [-0.2, 0.1, 0.18, 0, 0.6], [0.15, 0.1, 0.165, 0, 0.6], [0.36, 0.085, 0.2, 0.03, 0.6], [0.5, 0.055, 0.27, 0.13, 0.75]], TRA);
