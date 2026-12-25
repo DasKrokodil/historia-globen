@@ -71,9 +71,11 @@ js/figurer-serier-a.js  figurformer till serierna om buddhismen, mynten, tryckko
 js/animationer/seriefigur.js  ställer händelsens 3D-figur vid platsen som senast tändes i en serie (#4904)
 js/animationer/skyltlage.js  var platsens skylt står, samma uträkning för skylten och för 3D-figuren (#4904)
 js/figurer-delar.js       byggdelarna till 3D-figurerna (del med mörk kant, låda, stolpe, halvklot), delas av js/figurer.js och scenerna i js/animationer/ (#4904)
+js/figurer-skepp.js       3D-figurer av fartyg, byggda i kod: skattflottans skepp; används av provläget 3D-figurer och av scenen rutt (#4904)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
 js/figurer-farder.js         3D-figurerna till ruttanimationerna: det som färdas, en form per resa; används av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-himmel.js         3D-figurer för himlens händelser: former till provläget och kometen, eldklotet och skogen i js/animationer/ (#4904)
+js/figurer-minnen.js         3D-figurer för de stilla minnena: grindbyggnaden i Auschwitz-Birkenau, Berlinmuren, en valurna, vaccinationsnålen mot smittkoppor, ruinen i Hiroshima, stenpelaren i Nagasaki, World Trade Centers torn, skolhuset Tuol Sleng och fortet i Ouidah (#4904)
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper, skulpterade i kod, utan ansiktsdrag (#4695, #4906)
 js/figurer-skulpt.js         provläget 3D-figurer: byggdelar för skulpterade människor och hästar: kropp, plagg med veck, plattor och hårda föremål (#4906)
 js/figurer-vandrare.js       provläget 3D-figurer: vandraren med käpp, vald av DasKrokodil (#4901)
@@ -82,6 +84,7 @@ js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#469
 js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-skulpturer.js       provläget 3D-figurer: statyer och skulpturer (#4695)
 js/figurer-uppf-a.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
+js/figurer-serier-b.js       provläget 3D-figurer: former till serie- och samtidighetsanimationerna, andra halvan (#4904)
 js/lander.js              knappen Länder i menyn Visa (?prova=lander, på som standard i dev): öppnar listan världsdel, land, region (#4767)
 js/platsruta.js           platsrutan (?prova=platsruta, på som standard i dev): ett tryck på kartan visar riket då och platsen i dag, med knappar (#4767)
 js/lander.js              knappen Länder i menyn Visa (?prova=lander, av som standard): öppnar listan världsdel, land, region (#4767)
@@ -91,7 +94,7 @@ js/animationer/skugga.js  scenen för Eratosthenes mätning: skuggan av en pinne
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
 js/animationer.js         provläget Animationer (?prova=animationer): uppspelaren för ögonblick av typen animation, med ruta, klocka, stegtexter och etiketter (#4739)
 js/animationer/uppfart.js scenen för en uppskjutning som slutar i en olycka: en stilla höjdskala (#4739)
-js/animationer/           en fil per scen (manskugga.js, rutt.js, vag.js, komet.js, meteor.js, minne.js, nedfall.js, raket.js, manfard.js, askmoln.js, balte.js, serie.js, samtidighet.js), motorn för en kropp i bana (kropp.js), en förstorad skiss på kartan (skiss.js) och rena hjälpfunktioner (bana.js); en scen hämtas när den spelas, se docs/animationer.md
+js/animationer/           en fil per scen (manskugga.js, rutt.js, vag.js, komet.js, meteor.js, minne.js, nedfall.js, raket.js, manfard.js, askmoln.js, balte.js, serie.js, samtidighet.js), motorn för en kropp i bana (kropp.js), en förstorad skiss på kartan (skiss.js), en 3D-figur som rör sig (figur3d.js) och rena hjälpfunktioner (bana.js); en scen hämtas när den spelas, se docs/animationer.md
 js/animationer/stjarnfall.js  scenen för en meteorskur sedd från rymden (#4739)
 js/animationer/omraden.js scenen för en långsam spridning som mjuka, ungefärliga områden (#4739)
 js/animationer/strid.js   scenen för krigsanimationerna: ett slag som schematisk skiss (#4739)

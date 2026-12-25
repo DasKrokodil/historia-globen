@@ -4005,6 +4005,7 @@ async function run(browser, vp) {
     const poster = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.scene === 'rutt');
     const { events } = await (await context.request.get(`${BASE}data/events.json`)).json();
     const elapsed = await Promise.all(['sv', 'en', 'de', 'es', 'fr'].map(async l => (await (await context.request.get(`${BASE}data/ui/${l}.json`)).json())['animation.elapsed']));
+    const skepp3d = new Set(['zheng-hes-resor']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
     for (const { event: id, steps } of poster) {
       const ar = events.find(e => e.id === id).start;
       for (const extra of [{}, { reducedMotion: 'reduce' }]) {
@@ -4040,12 +4041,14 @@ async function run(browser, vp) {
             const antal = await tp.evaluate(async b64 => {
               const b = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))])), g = new OffscreenCanvas(b.width, b.height).getContext('2d');
               g.drawImage(b, 0, 0);
-              const d = g.getImageData(0, 0, b.width, b.height).data, n = { morkt: 0, ljust: 0, alla: b.width * b.height };
-              for (let i = 0; i < d.length; i += 4) { if (Math.max(d[i], d[i + 1], d[i + 2]) < 45) n.morkt++; else if (Math.min(d[i], d[i + 1]) > 215) n.ljust++; }
+              const d = g.getImageData(0, 0, b.width, b.height).data, n = { morkt: 0, ljust: 0, matta: 0, tra: 0, alla: b.width * b.height };
+              for (let i = 0; i < d.length; i += 4) { if (Math.max(d[i], d[i + 1], d[i + 2]) < 45) n.morkt++; else if (Math.min(d[i], d[i + 1]) > 215) n.ljust++; if (d[i] > 150 && d[i] - d[i + 2] > 8 && d[i] - d[i + 2] < 60) n.matta++; else if (d[i] > 40 && d[i] < 140 && d[i] > d[i + 1] && d[i] - d[i + 2] > 14) n.tra++; }
               return n;
             }, bild);
             await tp.evaluate(() => { window.frysTid = null; });
-            if (antal.morkt < antal.alla * 0.08 || antal.ljust < antal.alla * 0.015) throw new Error(`${id}: figuren ritas inte synligt: ${JSON.stringify(antal)}`);
+            // Ett 3D-skepp (#4904) har ingen bricka: där ska skrovets trä och seglens matta synas
+            const syns = skepp3d.has(id) ? antal.tra >= antal.alla * 0.08 && antal.matta >= antal.alla * 0.08 : antal.morkt >= antal.alla * 0.08 && antal.ljust >= antal.alla * 0.015;
+            if (!syns) throw new Error(`${id}: figuren ritas inte synligt: ${JSON.stringify(antal)}`);
             await tp.locator('#animation-spela').click();
           }
           await lage('still');
@@ -4252,6 +4255,54 @@ async function run(browser, vp) {
         await tp.waitForFunction(() => !document.getElementById('globe-canvas').dataset.animation, null, { timeout: T.load });
         if ((await kort.innerText()).trim() !== knapptext) throw new Error(`${id}: efter Stäng heter knappen ${await kort.innerText()}`);
         if (efter < fore + 30) throw new Error(`${scen} (${id}) syns inte på globen: ${fore} gula punkter före, ${efter} i slutbilden`);
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await tctx.close(); }
+    }
+  });
+  await check('Provläget Animationer: den stilla byggnaden i minnet av Auschwitz rör sig inte och täcks inte av skylten eller en andra figur (#4904)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=figurer,animationer&visa=auschwitz-befrias&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.stillaPunkter?.startsWith('auschwitz-befrias:'), null, { timeout: T.load });
+      await tp.locator('#detail[data-event-id="auschwitz-befrias"] [data-moment]').click();
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'minne:playing' && document.getElementById('globe-canvas').dataset.stillaPunkter === '', null, { timeout: T.load });
+      await tp.waitForFunction(() => document.querySelector('.animation-etikett.tand'), null, { timeout: T.load });
+      const lage = () => tp.evaluate(() => { const c = document.getElementById('globe-canvas'), r = c.getBoundingClientRect(), [x, topp, bas] = c.dataset.figurer.split(' ').map(p => p.split(',').map(Number)).flatMap((p, i) => (i ? [p[1]] : [p[0], p[1]])); return { x: x + r.x, topp: topp + r.y, bas: bas + r.y, skylt: document.querySelector('.animation-etikett.tand').getBoundingClientRect().top, huvud: document.querySelector('.masthead').getBoundingClientRect().bottom }; });
+      await tp.waitForTimeout(2500);
+      const a = await lage();
+      await tp.waitForTimeout(1500);
+      const b = await lage();
+      if (Math.abs(a.x - b.x) > 1 || Math.abs(a.topp - b.topp) > 1) throw new Error(`byggnaden rör sig: ${JSON.stringify([a, b])}`);
+      if (b.skylt < b.bas) throw new Error(`skylten täcker byggnaden: ${JSON.stringify(b)}`);
+      if (vp.width < 760 && b.topp < b.huvud) throw new Error(`tornet ligger under sidhuvudet: ${JSON.stringify(b)}`);
+      // Med all text öppen ryms rutan under sidhuvudet, texten rullar och Stäng syns (#4904)
+      await tp.evaluate(() => { const d = document.querySelector('.animation-om details'); if (d) d.open = true; });
+      await tp.waitForTimeout(500);
+      const r = await tp.evaluate(() => { const q = s => document.querySelector(s).getBoundingClientRect(); return { ruta: q('#animation').top, botten: q('#animation').bottom, stang: q('#animation-stang').bottom, huvud: q('.masthead').bottom, hojd: innerHeight }; });
+      if (r.ruta < r.huvud - 1 || r.stang > r.botten + 1) throw new Error(`rutan ryms inte under sidhuvudet: ${JSON.stringify(r)}`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+  await check('Provläget Animationer: figurerna i de stilla minnena syns under sidhuvudet också med minskad rörelse, och skyltarna täcker dem inte (#4904)', async () => {
+    for (const id of ['berlinmurens-fall', 'sydafrikas-forsta-fria-val', 'smittkoppor-utrotas', 'atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'folkmordet-i-kambodja', 'atlantiska-slavhandeln']) {
+      const { tp, tctx, errs } = await touchPage();
+      try {
+        await tp.emulateMedia({ reducedMotion: 'reduce' });
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).click();
+        await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.figurer && document.querySelector('.animation-etikett.tand'), null, { timeout: T.load });
+        await tp.waitForTimeout(1500);
+        const l = await tp.evaluate(() => {
+          const c = document.getElementById('globe-canvas'), r = c.getBoundingClientRect(), [[x, topp], [, bas]] = c.dataset.figurer.split(' ').map(p => p.split(',').map(Number)).map(([a, b]) => [a + r.x, b + r.y]);
+          const over = [...document.querySelectorAll('.animation-etikett')].filter(e => { const q = e.getBoundingClientRect(); return e.checkVisibility() && q.left < x && q.right > x && q.top < bas - 2 && q.bottom > topp + 2; }).map(e => e.textContent);
+          return { topp, bas, over, huvud: document.querySelector('.masthead').getBoundingClientRect().bottom, ruta: document.querySelector('#animation').getBoundingClientRect().top };
+        });
+        if (vp.width < 760 && (l.topp < l.huvud - 1 || l.bas > l.ruta)) throw new Error(`${id}: figuren skyms: ${JSON.stringify(l)}`);
+        if (l.over.length) throw new Error(`${id}: en skylt täcker figuren: ${JSON.stringify(l)}`);
         if (errs.length) throw new Error(errs.join(' | '));
       } finally { await tctx.close(); }
     }

@@ -115,6 +115,8 @@
           "point": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "I stället för row: latitud, longitud och minuter för en plats vars tid inte ska räknas in i vågens fart. I askmoln har alla platser point (minuter från midnatt dag 1), och den första är vulkanen. I balte har alla platser point (minuter från start)." },
           "wide": { "type": "boolean" },
           "side": { "enum": ["west", "east", "over"], "description": "over (minne): mitt över pricken, för en lång skylt på smal skärm." },
+          "figure": { "enum": ["camp-gatehouse", "concrete-wall", "ballot-box", "bifurcated-needle", "dome-ruin", "black-pillar", "square-towers", "school-block", "corner-tower-fort"], "description": "Bara scenen minne: en stilla figur ur js/figurer-minnen.js vid platsen (#4904). Har ingen plats fältet gäller händelsens figure, vid den första raden." },
+          "figureDx": { "type": "integer", "minimum": -120, "maximum": 120, "description": "minne: figuren står så många pixlar till höger (minus: vänster) om pricken på bred skärm, när den annars skulle täcka en annan plats. Mindre på smal skärm." },
           "keep": { "type": "boolean", "description": "Scenen omraden: skylten står kvar i slutbilden också på smal skärm." },
           "sideSmall": { "enum": ["west", "east"], "description": "rutt: skyltens sida på smal skärm, om den ska vara en annan." },
           "reveal": { "enum": ["reached"] },
