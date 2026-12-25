@@ -3,20 +3,11 @@
 // Används på två sätt: rymdOchTeknik ger provläget 3D-figurer (?prova=figurer) sina stilla former, och figur() ger scenerna i js/animationer/
 // en figur som går att tona och ställa på klotet. Scenerna hämtar bara den här filen, inte hela provläget.
 import { THREE } from './globe.js';
+import { stenDel as del, lada, stolpe } from './figurer-delar.js';
 
 const VITT = 0xf6f3ea, SILVER = 0xdfe4e8, GRA = 0x8d8478, STAL = 0x8b949c, MORKT = 0x3b2813, SVART = 0x26221d, ORANGE = 0xc8702c, GULD = 0xd6a844, BLATT = 0x2457a8, TRA = 0x6e4a26, GRONT = 0x6d8850;
 const UPP = new THREE.Vector3(0, 1, 0);
 
-/** En del med mörk kant, som stenDel i figurer.js (den filen hämtas bara med provläget 3D-figurer). */
-function del(fig, geo, farg, x = 0, y = 0, z = 0, kant = true) {
-  const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: farg, emissive: 0x241d12, flatShading: true }));
-  mesh.position.set(x, y, z);
-  fig.add(mesh);
-  if (kant) mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: MORKT })));
-  return mesh;
-}
-const lada = (b, h, d) => new THREE.BoxGeometry(b, h, d);
-const stolpe = (rTopp, rBas, h, n = 12) => new THREE.CylinderGeometry(rTopp, rBas, h, n);
 /** Ett rör mellan två punkter. */
 function ror(fig, a, b, r, farg) {
   const fran = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(fran), m = del(fig, stolpe(r, r, d.length(), 6), farg, 0, 0, 0, false);
