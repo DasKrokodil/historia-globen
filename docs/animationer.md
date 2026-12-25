@@ -218,6 +218,8 @@ Platser som tänds i årsordning och förblir tända, medan rutan räknar åren.
 - Alla händelser i serien får knappen på sitt kort, om de inte har ett eget ögonblick.
 - Ge varje plats minst cirka 1,1 sekund i `years`: på smal skärm visas en skylt i taget, och den ska hinna läsas. Kontrollera slutbilden i 400 px, där skyltar med `keep` lätt täcker varandra eller andra punkter.
 
+**3D-figurerna (#4904).** Platsen som senast tändes får figuren i händelsens fält `figure`, en i taget, och i slutbilden står figuren för seriens egen händelse kvar (`js/animationer/seriefigur.js`). Saknar en händelse figur visas ingen. Skyltens läge räknas i `js/animationer/skyltlage.js`: skulle den täcka sin egen punkt byter den sida eller ställs ovanför, och figuren väljer sitt läge efter den. Strecket slutar vid figurens närmaste kant. En ny form läggs i en `js/figurer-*.js`, i `figure` i `schemas/event.schema.json` och i [beslutet](beslut/2026-12-25-figurer-i-serierna-4904.md).
+
 **Så gör du en ny serie, steg för steg:**
 1. Välj händelser som redan finns i `data/events.json` och bestäm en definition som gäller alla (till exempel "när rätten beslutades"). Minst 3, högst 30. Saknade händelser blir ett issue, inte en rad i serien.
 2. Öppna källan till varje årtal. Wikipedia och Wikidata räcker inte ensamma. Svarar en sida 403: välj en annan källa, eller lämna ur händelsen.
