@@ -8,6 +8,7 @@ Datum: 2026-12-25. DasKrokodil: "Så genomgången vill jag ha 3D figurer till an
 3. **Uppspelaren äger kameran.** Hjälpen `js/animationer/figur.js` ger bara lägen per tidpunkt, så Stoppa, Stäng och Spela om återställer som för alla scener.
 4. **Inga människor och inga offer.** Texterna om de döda är oförändrade.
 5. **Tiderna.** Animationerna börjar 3 till 4 sekunder senare än förut för att utbrottet ska hinna synas. Källornas tider är desamma, bara takten är ändrad.
+6. **Inte leksaker.** DasKrokodil 2026-12-25: "Säg till alla agenter att jag inte vill att animationerna och figurerna ser ut som leksaker". Marken är en sammanhängande yta med raviner och åsar som tonar ut i kartan, utan platta, sockel eller konturlinjer. Askmolnet är en enda bolmande yta, inte klot. Färgerna är dämpade. Ytorna räknas ut i `js/figurer-terrang.js`.
 
 ## Vad varje figur bygger på
 Sidorna öppnades 2026-12-25.
@@ -23,7 +24,7 @@ Sidorna öppnades 2026-12-25.
 | `eruption-pinatubo`, `pinatubos-utbrott-1991` | Toppen rasade till en kaldera på 2,5 km, från 1 745 till 1 486 m, och heta strömmar fyllde dalarna. Regnet från tyfonen Yunya skymde det mesta ([Wikipedia](https://en.wikipedia.org/wiki/1991_eruption_of_Mount_Pinatubo)) | Dalarnas läge och bergets branthet. Molnet visas fast det skymdes av regnet. Kalderan ligger mitt på berget i figuren |
 | `ash-layer`, `askan-fran-campi-flegrei-nar-don` | I animationen, och på kartan vid `kampanska-ignimbriten`, visas `eruption-campi-flegrei`. Asklagret ligger över en del av fynden ([Wikipedia](https://en.wikipedia.org/wiki/Kostyonki–Borshchyovo_archaeological_complex)). Dagens kaldera är cirka 12 × 15 km och rymmer även en yngre ([Wikipedia](https://en.wikipedia.org/wiki/Campanian_Ignimbrite_eruption)) | Händelsen ligger vid Don, så på kartan står ett uppskuret stycke jord där, inte en vulkan. Lagrens tjocklek, ljushet och jämnhet och stenarna är tecknade; på en av boplatserna verkar askan omlagrad. Hur Campi Flegrei såg ut före utbrottet har vi ingen källa för, så marken är platt |
 
-Färgerna är valda för att figurerna ska synas och är inte ur källorna.
+Raviner, åsar, växtlighet och färger är tecknade och är inte ur källorna.
 
 Vrider besökaren klotet under närbilden glider kameran ändå ut, och den som själv zoomar behåller sin zoom. Skyltarna göms i närbilden, händelsens egen ring döljs medan figuren visas, och på en låg skärm visar slutbilden bara vulkanens skylt.
 
