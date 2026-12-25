@@ -3,8 +3,8 @@
 import { THREE } from './globe.js';
 
 export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
-  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, MASSING = 0xd6a844, STEN = 0xcfc4ac, JARN = 0x7d7a74, ROTT = 0xb23b2a,
-    LERA = 0xb5653b, BRONS = 0x9a7a38, VATTEN = 0x3f86a8, BLATT = 0x2457a8, SAND = 0xb7a380;
+  const TRA = 0x6e4a26, SVART = 0x26221d,
+    LERA = 0xb5653b, BRONS = 0x9a7a38, BLATT = 0x2457a8, SAND = 0xb7a380;
   /** Ett rör mellan två punkter. */
   const ror = (fig, a, b, r, farg, r2 = r) => {
     const fran = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(fran);
@@ -21,23 +21,8 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
     geo.translate(0, 0, -d / 2);
     return stenDel(fig, geo, farg, 0, 0, z);
   };
-  const ring = (fig, r, t, farg, x, y, z, liggande = false, bage = Math.PI * 2) => {
-    const m = stenDel(fig, new THREE.TorusGeometry(r, t, 5, 24, bage), farg, x, y, z, false);
-    if (liggande) m.rotation.x = Math.PI / 2;
-    return m;
-  };
 
   return {
-    // Bronsgjutning: två halvor av en gjutform med en yxas fördjupning
-    'casting-mold'(fig) {
-      sockel(fig, 1.1, 0.45);
-      for (const s of [-1, 1]) {
-        const g = new THREE.Group(); g.position.set(s * 0.27, 0.07, 0); g.rotation.y = -s * 0.35; fig.add(g);
-        stenDel(g, lada(0.42, 0.85, 0.16), 0xa89070, 0, 0.425, 0);
-        skiva(g, [[-0.14, 0.16], [0.14, 0.16], [0.07, 0.36], [0.06, 0.7], [-0.06, 0.7], [-0.07, 0.36]], 0.03, BRONS, 0.085);
-        stenDel(g, lada(0.05, 0.16, 0.02), SVART, 0, 0.77, 0.085, false);
-      }
-    },
     // Alfabetet: krukskärva med tre stora tecken (alef, bet, gimel, förenklade)
     'letter-shard'(fig) {
       sockel(fig, 0.9, 0.35);
@@ -46,27 +31,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
       streck([-0.42, 0.52], [-0.16, 0.7]); streck([-0.42, 0.52], [-0.16, 0.36]); streck([-0.29, 0.75], [-0.29, 0.3]);
       streck([-0.04, 0.3], [-0.04, 0.7]); streck([-0.04, 0.7], [0.13, 0.61]); streck([0.13, 0.61], [-0.04, 0.5]);
       streck([0.24, 0.3], [0.33, 0.7]); streck([0.33, 0.7], [0.47, 0.54]);
-    },
-    // Kalendern: hjul delat i tolv fält
-    'calendar-wheel'(fig) {
-      sockel(fig, 0.6, 0.3, STEN);
-      for (let i = 0; i < 12; i++) {
-        const geo = new THREE.CylinderGeometry(0.52, 0.52, 0.09, 3, 1, false, i * Math.PI / 6, Math.PI / 6);
-        geo.rotateX(Math.PI / 2);
-        stenDel(fig, geo, [0x2457a8, 0xf2e3b8, 0x3f86a8, 0xd9bd82][i % 4], 0, 0.62, 0, false);
-      }
-      for (let i = 0; i < 6; i++) stenDel(fig, lada(1.04, 0.018, 0.1), MORKT, 0, 0.62, 0, false).rotation.z = i * Math.PI / 6;
-      ring(fig, 0.52, 0.035, MASSING, 0, 0.62, 0.04);
-      stenDel(fig, new THREE.SphereGeometry(0.09, 10, 8), MASSING, 0, 0.62, 0.06, false);
-    },
-    // Vattenkvarnen: skovelhjul i en stenränna
-    'water-mill-wheel'(fig) {
-      for (const z of [-0.17, 0.17]) stenDel(fig, lada(1.25, 0.22, 0.07), STEN, 0, 0.11, z);
-      stenDel(fig, lada(1.25, 0.08, 0.27), VATTEN, 0, 0.07, 0, false);
-      for (const z of [-0.09, 0.09]) ring(fig, 0.45, 0.035, TRA, 0, 0.6, z);
-      for (let i = 0; i < 4; i++) stenDel(fig, lada(0.9, 0.05, 0.05), MORKT, 0, 0.6, 0, false).rotation.z = i * Math.PI / 4;
-      for (let i = 0; i < 10; i++) { const v = i * Math.PI / 5; stenDel(fig, lada(0.16, 0.05, 0.24), 0x8a5f32, Math.cos(v) * 0.48, 0.6 + Math.sin(v) * 0.48, 0).rotation.z = v; }
-      ror(fig, [0, 0.6, -0.22], [0, 0.6, 0.22], 0.07, JARN);
     },
     // Lösa metalltyper: tre fyrkantiga stilar med upphöjda tecken
     'movable-type'(fig) {
@@ -77,42 +41,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
         for (const [dx, dy, b, hh] of [[[0, 0.07, 0.2, 0.04], [0, -0.01, 0.04, 0.17], [0, -0.08, 0.18, 0.04]], [[-0.07, 0, 0.04, 0.2], [0.07, 0, 0.04, 0.2], [0, 0.03, 0.14, 0.04]], [[0, 0.08, 0.2, 0.04], [0, -0.08, 0.2, 0.04], [0.06, 0, 0.04, 0.16]]][i])
           stenDel(g, lada(b, hh, 0.04), SVART, dx, h - 0.17 + dy, 0.16, false);
       });
-    },
-    // Fibertekniken: tjockt tvinnat rep i en ögla med knut
-    'rope-loop'(fig) {
-      const bana = [[-0.55, 0.08], [-0.2, 0.14], [0.14, 0.42], [0.36, 0.78], [0.2, 1.12], [-0.14, 1.14], [-0.34, 0.82], [-0.16, 0.44], [0.2, 0.14], [0.55, 0.08]];
-      const kurva = new THREE.CatmullRomCurve3(bana.map(([x, y], i) => new THREE.Vector3(x, y, i < 5 ? -0.05 : 0.05)));
-      stenDel(fig, new THREE.TubeGeometry(kurva, 60, 0.075, 8), 0xc9a262, 0, 0, 0, false);
-      const tvinn = [];
-      for (let i = 0; i <= 420; i++) {
-        const t = i / 420, v = t * Math.PI * 36, mitt = kurva.getPointAt(t), rikt = kurva.getTangentAt(t);
-        const a = new THREE.Vector3(0, 0, 1).cross(rikt).normalize(), b = rikt.clone().cross(a);
-        tvinn.push(mitt.addScaledVector(a, Math.cos(v) * 0.072).addScaledVector(b, Math.sin(v) * 0.072));
-      }
-      stenDel(fig, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tvinn), 420, 0.018, 4), 0x7a5526, 0, 0, 0, false);
-      ring(fig, 0.11, 0.06, 0xb08848, 0.02, 0.29, 0);
-    },
-    // Indigofärgningen: blå randig tygbit på en stång
-    'indigo-cloth'(fig) {
-      for (const x of [-0.56, 0.56]) stenDel(fig, stolpe(0.03, 0.04, 1.1, 8), TRA, x, 0.55, 0);
-      ror(fig, [-0.6, 1.08, 0], [0.6, 1.08, 0], 0.04, TRA);
-      stenDel(fig, lada(0.86, 0.84, 0.035), 0x2b4f8f, 0, 0.66, 0);
-      for (const x of [-0.27, -0.09, 0.2]) stenDel(fig, lada(0.07, 0.845, 0.045), 0x10204a, x, 0.66, 0, false);
-      for (const x of [0.02, 0.31]) stenDel(fig, lada(0.035, 0.845, 0.045), 0xbcd0e8, x, 0.66, 0, false);
-      for (let i = 0; i < 12; i++) stenDel(fig, lada(0.022, 0.09, 0.02), 0x2b4f8f, -0.4 + i * 0.073, 0.195, 0, false);
-    },
-    // Stridsvagnen: låg korg på två ekerhjul med tistel
-    'spoked-chariot'(fig) {
-      for (const z of [-0.3, 0.3]) {
-        ring(fig, 0.36, 0.045, TRA, -0.15, 0.4, z);
-        for (let i = 0; i < 4; i++) stenDel(fig, lada(0.7, 0.035, 0.035), MORKT, -0.15, 0.4, z, false).rotation.z = i * Math.PI / 4;
-      }
-      ror(fig, [-0.15, 0.4, -0.36], [-0.15, 0.4, 0.36], 0.035, MORKT);
-      stenDel(fig, lada(0.46, 0.06, 0.44), TRA, -0.15, 0.46, 0);
-      for (const z of [-0.21, 0.21]) stenDel(fig, lada(0.46, 0.2, 0.035), 0x8a5f32, -0.15, 0.58, z);
-      stenDel(fig, lada(0.04, 0.34, 0.44), ROTT, 0.08, 0.66, 0);
-      ror(fig, [0, 0.45, 0], [0.62, 0.55, 0], 0.028, TRA);
-      ror(fig, [0.62, 0.55, -0.25], [0.62, 0.55, 0.25], 0.028, TRA);
     },
   };
 }
