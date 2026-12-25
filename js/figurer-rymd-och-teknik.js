@@ -112,24 +112,15 @@ const FRIA = {
   },
 };
 
-/** Provlägets stilla former (händelsens fält figure), med sockel. */
+/** Provlägets stilla former (händelsens fält figure). De står direkt på marken, utan sockel. */
 export function rymdOchTeknik() {
   return {
     'goddard-rocket'(fig) {
-      del(fig, stolpe(0.5, 0.55, 0.05, 12), GRONT, 0, 0.025, 0);
-      const g = new THREE.Group(); g.position.y = 0.05; g.scale.setScalar(1.2); fig.add(g);
+      const g = new THREE.Group(); g.scale.setScalar(1.2); fig.add(g);
       FRIA['goddard-frame'](g); FRIA['goddard-rocket'](g);
     },
-    'shuttle-orange-tank'(fig) {
-      del(fig, lada(0.8, 0.07, 0.6), GRA, 0, 0.035, 0);
-      const g = new THREE.Group(); g.position.y = 0.07; fig.add(g);
-      FRIA['shuttle-orange-tank'](g);
-    },
-    'fan-antenna'(fig) {
-      del(fig, stolpe(0.66, 0.72, 0.06, 12), GRONT, 0, 0.03, 0);
-      const g = new THREE.Group(); g.position.y = 0.06; fig.add(g);
-      FRIA['fan-antenna'](g);
-    },
+    'shuttle-orange-tank': FRIA['shuttle-orange-tank'],
+    'fan-antenna': FRIA['fan-antenna'],
   };
 }
 

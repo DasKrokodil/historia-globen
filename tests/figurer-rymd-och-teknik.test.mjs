@@ -5,7 +5,7 @@ import fs from 'node:fs';
 
 const las = f => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const kod = las('js/figurer-rymd-och-teknik.js'), [fria, stilla] = kod.split('export function rymdOchTeknik');
-const former = text => [...text.matchAll(/^ {2,4}'?([a-z-]+)'?\(fig\) \{/gm)].map(m => m[1]);
+const former = text => [...text.matchAll(/^ {2,4}'?([a-z-]+)'?(?:\(fig\) \{|: FRIA\[)/gm)].map(m => m[1]);
 const { events } = JSON.parse(las('data/events.json')), { moments } = JSON.parse(las('data/moments.json'));
 
 test('händelserna i animationerna har en figur som scenen känner till', () => {
