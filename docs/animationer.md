@@ -159,9 +159,9 @@ Zheng Hes resor är förlagan (`junk`, #4904). Står figurens namn i `FIGURER_3D
 
 - Figuren byggs i kod med delarna i `js/figurer-delar.js` och delas med provläget 3D-figurer. +y är upp, fören ligger åt +x, basen i y = 0 och längden är 1.
 - `mark: true` är för figurer som går på land (`walker`, vandraren i Ibn Battutas resa, #4901): px är då höjden, figuren får skugga och lutar lite med marken (`js/figurer-mark.js`). Saltmarschen har kvar brickan.
-- Den är lika lång på skärmen i alla zoomlägen (`px`: bred och smal skärm), står rakt upp i bilden och vänds högst en dryg tredjedel in i eller ut ur bilden, så att siluetten går att läsa på 400 px. Den byter sida först när kursen har hållit i sig i 1,5 sekunder, så att en kort krök inte får den att snurra.
+- Den är lika lång på skärmen i alla zoomlägen (`px`: bred och smal skärm), står rakt upp i bilden och vänds högst en dryg tredjedel in i eller ut ur bilden, så att siluetten går att läsa på 400 px. Den byter sida först när kursen har hållit i sig i 1,5 sekunder, så att en kort krök inte får den att snurra. `mest` låter den vändas mer, för en väg nästan rakt norrut eller söderut.
 - En figur ur `js/figurer-farder.js` läggs till med `fard(namn)`, som krymper den till längden 1. Ett plan får `uppifran: true`: det ses snett uppifrån med nosen längs kursen. Två figurer som startar ihop eller möts ritas en dryg halv figur från platsen.
-- Den förstorade figuren täcker mycket av kartan. Skylten för platsen den står på flyttas intill figuren (`bredvid` i `rutor()`). Händelsernas märken döljs, och en ortsskylt viker medan figuren är framför den.
+- Den förstorade figuren täcker mycket av kartan. Skylten för platsen den står på ställs under eller intill figuren (`bredvid` i `rutor()`) och väljs före grannarnas. Händelsernas märken döljs, och en ortsskylt viker medan figuren är framför den.
 - Vad figuren bygger på och vad som är osäkert skrivs i en beslutsfil, och det besökaren behöver veta i `caption`.
 
 ## Utbrottet: `askmoln`
