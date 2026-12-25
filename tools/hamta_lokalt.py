@@ -116,7 +116,8 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
 
   --allt-kvar    ETT kommando för allt som ännu väntar på en nedladdning (beslut 2026-12-10, skript för stora hämtningar): kör en
                  omgång i taget enligt ALLT_KVAR (i dag artbilder #3728, huvudstäderna som saknas #3074 och ljudklippen #2628) och dessutom varje
-                 fil *.txt i data/utkast/hamta-kvar/ som en --urls-lista (filnamnet blir omgångens namn). En omgång vars gren
+                 fil *.txt i data/utkast/hamta-kvar/ som en --urls-lista (filnamnet blir omgångens namn), och varje *.bildsok där (ett händelse-id per rad)
+                 som en --bildsok-omgång. En omgång vars gren
                  inkommande/<namn> redan finns på GitHub hoppas över, så att det som redan är hämtat aldrig hämtas om, även i en
                  ny kopia av repot. Står ensamt (ingen --namn): till exempel
                      python3 tools/hamta_lokalt.py --allt-kvar --push
@@ -2432,8 +2433,17 @@ ALLT_KVAR = [
 ]
 
 
+BILDSOK_PER_HANDELSE = 4
+
+
+def las_bildsok_lista(fil):
+    """Händelse-id ur en *.bildsok-lista: ett id per rad, # är kommentar (även efter id:t)."""
+    rader = (rad.split('#', 1)[0].strip() for rad in Path(fil).read_text(encoding='utf-8').splitlines())
+    return list(dict.fromkeys(rad for rad in rader if rad))
+
+
 def allt_kvar_steg(rot=None):
-    """Alla omgångar som ska köras: den fasta listan och en --urls-lista per *.txt i data/utkast/hamta-kvar/."""
+    """Alla omgångar som ska köras: den fasta listan, en --urls-lista per *.txt och en --bildsok-omgång per *.bildsok i data/utkast/hamta-kvar/."""
     rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
     steg = [(n, list(arg), text) for n, arg, text in ALLT_KVAR]
     mapp = rot / ALLT_KVAR_MAPP
@@ -2441,6 +2451,11 @@ def allt_kvar_steg(rot=None):
         for f in sorted(mapp.glob('*.txt')):
             namn = sakert_filnamn(f.stem)
             steg.append((namn, ['--urls', str(f)], f'adresserna i {ALLT_KVAR_MAPP}/{f.name}'))
+        for f in sorted(mapp.glob('*.bildsok')):
+            ids = las_bildsok_lista(f)
+            if ids:
+                steg.append((sakert_filnamn(f.stem), ['--bildsok', ','.join(ids), '--per-handelse', str(BILDSOK_PER_HANDELSE)],
+                             f'bilder till {len(ids)} händelser i {ALLT_KVAR_MAPP}/{f.name}'))
     return steg
 
 

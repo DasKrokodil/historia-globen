@@ -330,6 +330,7 @@ python3 tools/hamta_lokalt.py --allt-kvar --push
 
 - Omgångarna står i `ALLT_KVAR` i `tools/hamta_lokalt.py` (i dag artbilderna #3728, de huvudstäder som saknas #3074 och ljudklippen till ljudpiloten #2628, som `ljud-2` (meningsklippet till luxemburgskan, #4199; pilotens första omgång `ljud` är inläst): originalfiler ur `data/utkast/ljud/hamta-2.txt`, inlästa med `tools/ljud_in.py`). Ta bort en rad när omgången är inläst.
 - Varje fil `*.txt` i `data/utkast/hamta-kvar/` körs som en `--urls`-lista (`adress<TAB>filnamn` per rad); filnamnet blir omgångens namn. Så läggs kartor, citat och andra enstaka källor till utan att koden ändras. Ljudfiler (ogg, wav, mp3, flac, opus) hämtas alltid som originalfil, och en fråga till Wikimedias `api.php` med `format=json` sparas som JSON (#4666). En webbsida sparas bara när filnamnet i listan slutar på `.html` (#3204). Är originalet till en flac- eller wav-fil större än 50 MB hämtas Commons mp3-version i stället (#4723).
+- Varje fil `*.bildsok` i samma mapp (ett händelse-id per rad) körs som en `--bildsok`-omgång: fria bilder söks på Commons till de händelser som saknar bild, högst fyra kandidater per händelse. Så får en ny omgång händelser sina bilder med samma knapp (#4981).
 - En omgång vars gren `inkommande/<namn>` redan finns på GitHub hoppas över, även i en ny kopia av repot. Det som redan är hämtat hämtas alltså inte om.
 - `--torr` visar bara vad som skulle köras. Ett fel i en omgång stoppar inte de andra; sammanfattningen sist visar vad som är klart. Stoppar Wikimedia (429) kör du samma kommando igen.
 - **Från telefonen, utan dator:** se "Starta en hämtning från GitHub-appen" nedan.
@@ -339,6 +340,23 @@ python3 tools/hamta_lokalt.py --allt-kvar --push
 Arbetsflödet `.github/workflows/hamta-kvar.yml` hämtar på GitHubs servrar. Öppna GitHub-appen, repot, fliken Actions, "Hämta allt kvar", "Run workflow" (grenen ska vara `main`). Kryssa gärna i **torr** först: då visas bara vad som skulle hämtas.
 
 **Ett tryck räcker** (beslut 2026-12-24, [en-knapp-for-hamtning](beslut/2026-12-24-en-knapp-for-hamtning-3204.md)): `allt-kvar` tar alla omgångar och listor, även musiken, och hämtar därefter språkljuden. Språkljuden får en egen pull request, och hoppas över om en tidigare hämtning ännu inte är sammanslagen.
+
+Så här startar du från telefonen:
+
+1. Öppna GitHub-appen och repot `historia-globen`.
+2. Tryck på **Actions** och sedan **Hämta allt kvar**.
+3. Tryck på **Run workflow**. Grenen ska vara `main`.
+4. Låt fälten stå så här (det är de förvalda värdena) och tryck på **Run workflow** igen:
+
+| Fält | Värde |
+|---|---|
+| `lage` | `allt-kvar` |
+| `namn` | tomt |
+| `urval` | tomt |
+| `adresser` | tomt |
+| `torr` | av |
+
+Då hämtas också bilderna till händelserna i listorna `*.bildsok`, till exempel `seder-omgang-a`. Du behöver aldrig skriva in några händelse-id själv.
 
 Öppna körningen när den är klar. Sammanfattningen säger vilka grenar som skapades, vad som saknas och varför, och vad du ska köra hemifrån.
 

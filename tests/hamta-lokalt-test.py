@@ -1027,7 +1027,24 @@ def prov_allt_kvar():
         (rot / hl.ALLT_KVAR_MAPP / 'README.md').write_text('inte en lista', encoding='utf-8')
         steg = hl.allt_kvar_steg(rot)
         check(len(steg) == len(fasta) + 1, 'allt-kvar: bara *.txt räknas')
+        (rot / hl.ALLT_KVAR_MAPP / 'tom.bildsok').write_text('# inget än\n', encoding='utf-8')
+        (rot / hl.ALLT_KVAR_MAPP / 'fest-1.bildsok').write_text('# rubrik\nhandelse-a  # notis\n\nhandelse-b\nhandelse-a\n', encoding='utf-8')
+        bild = hl.allt_kvar_steg(rot)[len(steg):]
+        check([n for n, _, _ in bild] == ['fest-1'] and bild[0][1][:2] == ['--bildsok', 'handelse-a,handelse-b'],
+              f'allt-kvar: varje .bildsok blir en --bildsok-omgång, en tom lista hoppas över: {bild}')
         check(steg[-1][0] == 'kartor-loc' and steg[-1][1][0] == '--urls', f'allt-kvar: varje .txt blir en --urls-omgång: {steg[-1]}')
+    listor = sorted((ROOT / hl.ALLT_KVAR_MAPP).glob('*.bildsok'))
+    for f in listor:
+        ids = hl.las_bildsok_lista(f)
+        check(bool(hl.INDATA_NAMN.fullmatch(f.stem)) and bool(ids), f'allt-kvar: {f.name} har ett namn som går att använda och minst ett id')
+        try:
+            hl.bildsok_handelser(','.join(ids))
+            fel = None
+        except ValueError as e:
+            fel = e
+        check(fel is None, f'allt-kvar: alla händelser i {f.name} finns: {fel}')
+    namn = [n for n, _, _ in hl.allt_kvar_steg()]
+    check(len(set(namn)) == len(namn), 'allt-kvar: ingen lista har samma namn som en annan omgång')
     korda = []
 
     def falsk_kor(argv2):
