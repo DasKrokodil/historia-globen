@@ -11,6 +11,7 @@ import { isProva } from './prova.js';
 import { freeArea, globeFrame } from './region-frame.js';
 import { say } from './ui/status.js';
 import { kl, mjuk, stegVid } from './animationer/bana.js';
+import { RORLIGA } from './figurer-vulkan-och-vag.js';
 
 /** Scenerna, efter fältet scene i data/moments.json. */
 const SCENER = {
@@ -160,7 +161,10 @@ export async function createAnimationer(app) {
     if (globe.lastUserInput > nu.start) {
       // Är kameran inne på nära håll (inne) går den ut som planerat, bara vridningen är besökarens. Var den ute går den aldrig in
       if (k.inne === undefined || nu.slappt) return;
-      if (nu.varInne) globe.setZoom(k.zoom, k.max, k.min); else nu.scen.stannaUte();
+      nu.egenZoom ||= !!k.egenZoom && Math.abs(globe.zoom - nu.zoom) > 1e-3; // egenZoom: den som själv har zoomat behåller sin zoom
+      if (!nu.varInne) nu.scen.stannaUte(); else if (!nu.egenZoom) globe.setZoom(k.zoom, k.max, k.min);
+      nu.zoom = globe.zoom;
+      if (k.egenZoom) globe.markerGroup.visible = !k.utanMarkorer;
       if (!k.inne) nu.slappt = true;
       return;
     }
@@ -170,6 +174,7 @@ export async function createAnimationer(app) {
     const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
     const hopp = Math.abs(zoom / globe.zoom - 1) > 0.1; // slutbilden direkt (lugn rörelse): figurernas storlek räknas om för den nya zoomen
     if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max, k.min); nu.nara = !!k.skiss; nu.axel = !!k.axel; if (nu.nara || nu.axel || nu.scen.stilla) lyft(); } // en stilla scen står på sin plats innan punkten tänds, så att slutbilden inte flyttar något
+    nu.zoom = globe.zoom;
     if (hopp) nu.scen.rita(ms);
     globe.markerGroup.visible = !k.utanMarkorer; // så nära skulle händelsernas märken täcka rörelsen
   }
@@ -256,6 +261,7 @@ export async function createAnimationer(app) {
     if (!nu) return;
     nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
     nu.grupp.removeFromParent();
+    nu.scen?.slut?.();
     globe.foljFinger = false;
     globe.markerGroup.visible = true;
     delete globe.canvas.dataset.figurer;
@@ -299,16 +305,17 @@ export async function createAnimationer(app) {
     const rad = ogonblick.momentFor(e.id);
     if (hamtar || rad?.type !== 'animation') return;
     hamtar = true;
-    const [modul, track] = await Promise.all([SCENER[rad.scene](), rad.track && loadTrack(rad.track), loadSources()]).catch(err => { console.error('Animationen kunde inte laddas', err); return []; });
+    const [modul, track, , figur] = await Promise.all([SCENER[rad.scene](), rad.track && loadTrack(rad.track), loadSources(), RORLIGA.has(e.figure) && import('./animationer/figur.js')]).catch(err => { console.error('Animationen kunde inte laddas', err); return []; });
     hamtar = false;
     if (!modul || $('detail').hidden || $('detail').dataset.eventId !== e.id) return; // faktarutan bytte medan scenen hämtades
     const post = { ...rad, track };
     if (timeline.playing) timeline.pause();
     const forraVy = nu?.forraVy ?? globe.view, forstaGang = ruta.hidden, fokusIKort = kortknapp() === document.activeElement;
     stada();
-    nu = { post, grupp: new THREE.Group(), lappar: [], matt: 1, start: performance.now(), fran: globe.view, forraVy, ar: timeline.year };
+    nu = { post, grupp: new THREE.Group(), lappar: [], matt: 1, start: performance.now(), fran: globe.view, forraVy, ar: timeline.year, zoom: globe.zoom };
     globe.group.add(nu.grupp);
-    nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta });
+    const arg = { globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta };
+    nu.scen = figur ? figur.medFigur(modul.skapa, arg) : modul.skapa(arg); // händelsens 3D-figur ovanpå scenen (#4904)
     slack(!!nu.scen.utanSken);
     ruta.setAttribute('aria-label', ui('animation.label', { title: t(e.title) }));
     visaOm(post);
@@ -382,6 +389,7 @@ export async function createAnimationer(app) {
       ruta.hidden = true;
       $('app').classList.remove('animerar', 'utan-kort');
       app.relift?.();
+      app.refresh?.();
     }
     globe.invalidate();
   };

@@ -5,7 +5,7 @@
   "medium": "air",
   "start": "2022-01-15T04:29Z",
   "hours": 31,
-  "play": [800, 16800],
+  "play": [4800, 17200],
   "camera": [[0, -20, -175, 1.2], [2, 9, -180, 1.1], [18, 26, 6, 1.05], [19, 26, 6, 1.05], [31, -10, -172, 1.0]],
   "places": [
     {"name": {"sv": "Hunga Tonga", "en": "Hunga Tonga", "de": "Hunga Tonga", "es": "Hunga Tonga", "fr": "Hunga Tonga"}, "dy": -30},

@@ -126,6 +126,8 @@ js/figurer-skulpturer.js       provläget 3D-figurer: statyer och skulpturer (#4
 js/figurer-uppf-a.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-serier-b.js       provläget 3D-figurer: former till serie- och samtidighetsanimationerna, andra halvan (#4904)
 js/jordens-figurer.js   3D-figurerna i turen Dinosaurernas tid: elva dinosaurier på fyndplatsen, skulpterade i kod; bara i provläget ?prova=jorden (#4709)
+js/figurer-terrang.js     mark som tonar ut i kartan och bolmande askmoln till figurerna i js/figurer-vulkan-och-vag.js (#4904)
+js/figurer-vulkan-och-vag.js  provlägena 3D-figurer och Animationer: vulkaner som får utbrott (#4904); js/animationer/figur.js lägger dem i animationen
 js/jordens-bergskedjor.js bergskedjornas tecknade toppar i turen Bergskedjorna: växer med tiden längs linjen i data/jordens-bergskedjor.json; illustration, bara i provläget ?prova=jorden (#4720)
 js/jordens-skulptur.js  formar en djurkropp ur kedjor av rundade segment till en yta med normaler, färg och skuggning; ren matematik (#4709)
 js/figurer-skulpt.js         provläget 3D-figurer: byggdelar för skulpterade människor och hästar: kropp, plagg med veck, plattor och hårda föremål (#4906)

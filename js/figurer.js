@@ -18,6 +18,7 @@ import { uppfinningar } from './figurer-uppfinningar.js';
 import { skulpturer } from './figurer-skulpturer.js';
 import { uppfinningarA } from './figurer-uppf-a.js';
 import { restRymd } from './figurer-rest-rymd.js';
+import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
 import { restBygg } from './figurer-rest-bygg.js';
 import { restOvrigt } from './figurer-rest-ovrigt.js';
 import { restSaknade } from './figurer-rest-saknade.js';
@@ -525,6 +526,7 @@ const VANDRARE_PX = 88, VANDRARE_LITEN = 34, VANDRARE_PLATS = [-34, 24], VANDRAR
 const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.6,
   'hallristningarna-i-alta': 0.5, 'elisabethfloden-1421': 0.74, 'klodvig-dops-i-reims': 0.5, garimaevangelierna: 0.58 };
 
+Object.assign(FORMER, vulkanOchVag({ stenDel, lada, stolpe, halvklot })); // vulkaner, skalv och vågor (#4904)
 // Så många radianer vrids figuren från rakt framifrån, där 0,5 inte passar
 export const VRIDNING = {
   'nuclear-plant': -0.42,
