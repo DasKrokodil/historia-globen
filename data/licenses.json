@@ -279,6 +279,12 @@
       ]
     },
     {
+      "license": "Bara länkad källa (© Guardian News & Media), ingen text kopierad",
+      "sourceIds": [
+        "guardian-marconi-2001"
+      ]
+    },
+    {
       "license": "Bara länkad källa (© Natural History Museum), ingen text kopierad",
       "sourceIds": [
         "nhm-carolina-parakeet-2021",
@@ -295,6 +301,12 @@
       "license": "Bara länkad källa (© Panama Canal Authority), ingen text kopierad",
       "sourceIds": [
         "acp-panama-canal-turns-90"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (© The Nobel Foundation), ingen text kopierad",
+      "sourceIds": [
+        "nobel-marconi-1909"
       ]
     },
     {
@@ -5029,6 +5041,7 @@
         "wp-guatemala-city",
         "wp-gudit",
         "wp-guernica-picasso",
+        "wp-guglielmo-marconi",
         "wp-guiana-space-centre",
         "wp-guide-for-the-perplexed",
         "wp-guido-of-arezzo",
@@ -8107,6 +8120,7 @@
         "wp-sigeberht-east-anglia",
         "wp-sigiriya",
         "wp-sigmund-freud",
+        "wp-signal-hill-st-johns",
         "wp-sijilmasa",
         "wp-sikh-confederacy",
         "wp-sikh-empire",

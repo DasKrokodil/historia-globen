@@ -23,6 +23,7 @@ const SCENER = {
   askmoln: () => import('./animationer/askmoln.js'),
   nedfall: () => import('./animationer/nedfall.js'),
   spridning: () => import('./animationer/spridning.js'),
+  signal: () => import('./animationer/signal.js'),
   minne: () => import('./animationer/minne.js'),
   raket: () => import('./animationer/raket.js'),
   uppfart: () => import('./animationer/uppfart.js'),

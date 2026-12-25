@@ -56,6 +56,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Platser i årsordning, utan vägar (byggd) | `serie` | ingen, se nedan | händelser som redan har källor | Kvinnlig rösträtt 1869–2015 |
 | Samma tid på flera håll (byggd) | `samtidighet` | ingen, se nedan | händelser som redan har källor | 1000–1300, 2700–2300 f.Kr., musik 1916–1917 |
 | Spridning från plats till plats (byggd) | `spridning` | månad, latitud, longitud, från vilken rad, precision, föreslaget ursprung | platser med år eller månad, och varifrån smittan kom när det är känt | Digerdöden, Spanska sjukan, Justinianska pesten |
+| Radiosignal mellan två platser (byggd) | `signal` | avsändarens och mottagarens latitud och longitud | båda platserna och dagen | Marconis signal över Atlanten 1901 |
 
 **Mellan två belagda punkter** får scenen dra en rak eller mjuk linje, men då ska `caption` säga att vägen mellan punkterna är förenklad. En våg får ritas som en cirkel bara om `caption` säger det; verkliga tsunamivågor bromsas av havsbottnen och böjer runt land. Finns bara en ungefärlig uppgift visas ett spann, inte ett exakt läge.
 
@@ -163,6 +164,14 @@ En sjukdom som når plats efter plats. Digerdöden är förlagan (`data/animatio
 - Skenet är lika stort överallt och har ingen kant. Bågen är streckad och går i luften. Skriv i `caption` att skenet inte visar hur långt smittan nådde och att bågen inte är vägen.
 - `camera` har månad, latitud, longitud och zoom. `places` med `wide` får bara en prick på smal skärm, och där visar skyltarna bara året (kort månad om berättelsen ryms inom tre år).
 - Inga dödstal i rutan eller på kartan. De står i händelsens kort, med källa.
+
+## Signalen: `signal`
+Tre ljuspunkter, bokstaven S i morse, går gång på gång från avsändaren till mottagaren. Marconis radiosignal över Atlanten 1901 (`marconis-radiosignal-over-atlanten-1901`) är förlagan.
+
+- `columns`: `["lat", "lon"]`, med två rader: först avsändaren, sedan mottagaren. `places` ger båda en skylt. `start` är dagen i rutans klocka och `camera` ett läge (den första siffran används inte).
+- `play` är millisekunderna då den första signalen går och den sista senast är framme. Hur många som hinner gå räknar scenen ut (`signalVid` i `bana.js`).
+- Vägen är alltid streckad: den visar bara varifrån och vart, och hos Marconi är mottagningen dessutom omstridd. Skriv det i `caption`, och att farten är saktad: på riktigt tar det en hundradels sekund över Atlanten.
+- Är det omstritt om signalen togs emot, skriv det i stegen också, inte bara i `caption`.
 
 ## Bältet: `balte`
 Ett moln som driver runt jorden och blir ett bälte, som en jämn grå slöja. Pinatubo 1991 är förlagan.
