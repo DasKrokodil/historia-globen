@@ -151,9 +151,7 @@ const mjukSkiva = (styrka, ordning) => {
   return m;
 };
 /** Natthimlen bakom det som lyser, så att det syns mot det ljusa landet. */
-const natthimmel = (fig, x, y, bredd, hojd, styrka = 0.9) => { const m = mjukSkiva(styrka, 4); m.rotation.x = Math.PI / 2; m.scale.set(bredd, 1, hojd); m.position.set(x, y, -0.12); fig.add(m); };
-/** Skuggan på marken, så att det som ligger där inte ser ut att sväva. */
-const markskugga = (fig, r, styrka) => { const m = mjukSkiva(styrka, 3); m.scale.set(r, 1, r); m.position.y = 0.01; fig.add(m); };
+const natthimmel = (fig, x, y, bredd, hojd, styrka = 0.9) => { const m = mjukSkiva(styrka, 4); m.rotation.x = Math.PI / 2; m.scale.set(bredd, 1, hojd); m.position.set(x, y, -0.12); fig.add(m); fig.userData.iLuften = true; };
 
 /** En komet så som den syns på natthimlen: ett ljust huvud med en bred, böjd stoftsvans och en smal, rak gassvans. Gas och stoft döljer kärnan. */
 const kometPaHimlen = (fig, lut, boj) => {
@@ -172,12 +170,11 @@ export function himmel() {
     'two-tailed-comet'(fig) { kometPaHimlen(fig, 0.42, -0.38); },
     // Meteoren över Tjeljabinsk: en het sten med eld bakom sig, just när den bryts sönder
     'meteor-fireball'(fig) {
-      const m = meteor3d({ radie: 0.15, langd: 1.15, bitar: 9 }); fig.add(m);
+      const m = meteor3d({ radie: 0.15, langd: 1.15, bitar: 9 }); fig.add(m); fig.userData.iLuften = true;
       m.dela(0.3); m.flytta(new THREE.Vector3(-0.2, 0.28, 0), new THREE.Vector3(0.6, 0.8, 0).normalize(), 1, 0.5);
     },
     // Tunguska: kala stockar i strålform på marken, med stammar som står kvar i mitten
     'felled-forest'(fig) {
-      markskugga(fig, 0.72, 0.6);
       const stock = (fot, till, r, ton) => {
         const d = till.clone().sub(fot), l = d.length(), m = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.3, r, l, 7).translate(0, l / 2, 0), matt(new THREE.Color(0x8f8067).multiplyScalar(ton), 0x1c1710));
         m.position.copy(fot); m.quaternion.setFromUnitVectors(UPP, d.normalize()); fig.add(m);
