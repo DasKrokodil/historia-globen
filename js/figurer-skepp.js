@@ -60,7 +60,7 @@ export function skattskepp(fig) {
   const MORKT = 0x3a2a1c, BORD = [0x3b2a1e, 0x4a3424, 0x553c29, 0x4c3525, 0x5d432d, 0x523a28, 0x64482f, 0x6d5036], DACK = 0x9a7d56;
   skrov(fig, [[-0.5, 0.062, 0.265, 0.1, 0.55], [-0.42, 0.083, 0.225, 0.02, 0.35], [-0.2, 0.1, 0.16, -0.01, 0.3], [0.12, 0.1, 0.145, -0.01, 0.3], [0.36, 0.084, 0.18, 0.015, 0.35], [0.47, 0.055, 0.235, 0.1, 0.6]], BORD, DACK);
   const del = (geo, farg, x, y, z = 0) => stenDel(fig, geo, farg, x, y, z, false);
-  // Akterskeppet i två våningar med låga välvda tak, backen i fören och rodret
+  // Akterskeppet i två våningar med låga välvda tak och rodret
   const hus = (x, y, b, h, d) => {
     del(lada(b, h, d), 0x6b4d33, x, y + h / 2);
     for (let i = 0; i < 4; i++) for (const s of [-1, 1]) del(lada(b * 0.13, h * 0.45, 0.002), MORKT, x + b * (i - 1.5) * 0.23, y + h * 0.5, s * d / 2); // fönsterluckor
@@ -69,7 +69,7 @@ export function skattskepp(fig) {
   };
   hus(-0.385, 0.2, 0.17, 0.055, 0.135);
   hus(-0.43, 0.262, 0.085, 0.045, 0.105);
-  del(lada(0.07, 0.16, 0.012), MORKT, -0.515, 0.085);
+  del(lada(0.07, 0.16, 0.012), MORKT, -0.5, 0.085);
   const mast = (x, topp, z, l) => { const m = del(stolpe(0.0035, 0.0075, topp - 0.13, 8), 0x4a3522, x + Math.sin(l) * topp / 2, (topp + 0.13) / 2, z); m.rotation.z = -l; };
   // De sex masterna står växelvis åt sidorna; tre av dem har segel
   mast(0.42, 0.47, 0.02, 0.14); mast(-0.33, 0.58, -0.03, -0.03); mast(-0.455, 0.52, 0.03, -0.07);
