@@ -293,19 +293,30 @@
       "license": "Bara länkad källa, ingen text kopierad",
       "sourceIds": [
         "banglapedia-somapura",
+        "bnf-jikji",
         "brown-cascajal-2006",
         "cahn-winter-1993-san-jose-mogote",
         "deaps-ahiram",
         "farmer-2004-indus",
+        "fenger-1845-trankebar",
         "gandhari-texts-kanishkaskrinet",
+        "ghis-ziegenbalg",
         "godart-kretensiska-hieroglyfer",
+        "gutenberg-gesellschaft",
+        "iranica-cap",
+        "iranica-litografi",
         "iseas-that-luang",
         "iwamoto-1981-borobudur",
         "jpsearch-horyuji",
+        "jvl-safed-1577",
         "lindahall-diamond-sutra",
         "liu-2021-orakelben",
+        "loc-doctrina-christiana",
+        "loc-juan-pablos",
+        "mainz-gutenberg",
         "ntu-shwezigon",
-        "rilly-2016-meroitiska"
+        "rilly-2016-meroitiska",
+        "tomin-cetinje-oktoih"
       ]
     },
     {
