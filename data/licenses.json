@@ -211,6 +211,7 @@
         "tiwi-land-council-history",
         "tiwi-land-council-language",
         "uaf-anlc-languages",
+        "uf-pcmc-ancon-1914",
         "unesco-cidade-velha",
         "unesco-ich-garifuna",
         "unesco-ich-vedic-chanting",
@@ -288,6 +289,12 @@
         "nhm-dino-giraffatitan",
         "nhm-dino-spinosaurus",
         "nhm-dino-tyrannosaurus"
+      ]
+    },
+    {
+      "license": "Bara länkad källa (© Panama Canal Authority), ingen text kopierad",
+      "sourceIds": [
+        "acp-panama-canal-turns-90"
       ]
     },
     {
@@ -5368,6 +5375,7 @@
         "wp-history-of-the-jews-in-france",
         "wp-history-of-the-jews-in-germany",
         "wp-history-of-the-netherlands",
+        "wp-history-of-the-panama-canal",
         "wp-history-of-the-potato",
         "wp-history-of-the-republic-of-india",
         "wp-history-of-the-united-kingdom",
@@ -12659,6 +12667,7 @@
         "olmsted-1834-meteorer-25",
         "olmsted-1834-meteorer-26",
         "ourairports",
+        "panama-canal-annual-report-1915",
         "park-1799-travels",
         "pg-don-quijote",
         "pg-frankenstein",
