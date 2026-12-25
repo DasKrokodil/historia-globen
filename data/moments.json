@@ -1232,6 +1232,86 @@
       "track": "data/animationer/denisovaner.json"
     },
     {
+      "event": "moafaglarna-dor-ut",
+      "type": "animation",
+      "scene": "omraden",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "wood-2012-moadynga",
+        "wood-2019-dart-river",
+        "anderson-2010-moa-otago",
+        "tomlinson-2023-moamodell",
+        "tomlinson-2024-moa",
+        "bunbury-2022-aotearoa",
+        "rawlence-2012-bulmer-cave",
+        "rawlence-2009-moafjadrar",
+        "huynen-2014-moa-tbx5",
+        "kyeburn-moaspar-2024"
+      ],
+      "caption": {
+        "sv": "En tolkning. De färgade områdena är en datormodell ur en förhandsversion som inte är granskad, inte fynd. Storleken på dem har vi valt. De är ungefärliga och inga gränser, och vi har läst av åren ur modellens karta, så de kan vara fel på omkring 30 år. Prickarna är daterade fynd från Sydön, och skylten visar spannet för platsens sista fynd. Källorna är oense om slutet: jaktplatserna på Sydön slutar omkring 1415, det yngsta fyndet från en naturlig plats är från 1396–1442, och modellen låter några leva kvar till 1567. Figuren är en bergsmoa, och vägen är en gissning. Slutbilden visar alla områden där de har funnits, inte var de fanns då, och kusten är dagens.",
+        "en": "An interpretation. The coloured areas are a computer model from a preprint that has not been peer-reviewed, not finds. We chose their size. They are approximate and are not borders, and we read the years off the model’s map, so they may be wrong by about 30 years. The dots are dated finds from the South Island, and the label gives the range for the last find at each site. The sources disagree on the end: the hunting sites on the South Island end around 1415, the youngest find from a natural site is from 1396–1442, and the model lets some survive until 1567. The figure is an upland moa, and the route is a guess. The final image shows every area where they once lived, not where they were at that time. The coastline is today’s.",
+        "de": "Eine Deutung. Die farbigen Gebiete sind ein Computermodell aus einer nicht begutachteten Vorabveröffentlichung, keine Funde. Ihre Größe haben wir gewählt. Sie sind nur Näherungen und keine Grenzen, und wir haben die Jahre aus der Karte des Modells abgelesen, sie können also um etwa 30 Jahre falsch sein. Die Punkte sind datierte Funde von der Südinsel, und das Schild zeigt die Spanne für den letzten Fund des Ortes. Über das Ende sind sich die Quellen nicht einig: Die Jagdplätze auf der Südinsel enden um 1415, der jüngste Fund von einer natürlichen Fundstelle stammt aus den Jahren 1396–1442, und im Modell überleben einige bis 1567. Die Figur ist ein Hochland-Moa, der Weg ist eine Vermutung. Das Schlussbild zeigt alle Gebiete, in denen sie einst lebten, nicht, wo sie zu dieser Zeit waren. Die Küste ist die heutige.",
+        "es": "Una interpretación. Las zonas de color son un modelo informático de una prepublicación sin revisión por pares, no hallazgos. Hemos elegido su tamaño. Son aproximadas y no son fronteras, y hemos leído los años en el mapa del modelo, así que pueden tener un error de unos 30 años. Los puntos son hallazgos datados de la isla Sur, y el rótulo indica el intervalo del último hallazgo de cada lugar. Las fuentes no coinciden sobre el final: los lugares de caza de la isla Sur terminan hacia 1415, el hallazgo más reciente de un yacimiento natural es de 1396–1442 y el modelo deja que algunos sobrevivan hasta 1567. La figura es un moa de las tierras altas y la ruta es una suposición. La imagen final muestra todas las zonas donde vivieron, no dónde estaban entonces. La costa es la actual.",
+        "fr": "Une interprétation. Les zones colorées sont un modèle informatique issu d’une prépublication non évaluée, pas des vestiges. Nous en avons choisi la taille. Elles sont approximatives et ne sont pas des frontières, et nous avons lu les années sur la carte du modèle : elles peuvent comporter une erreur d’environ 30 ans. Les points sont des vestiges datés de l’île du Sud, et l’étiquette donne l’intervalle du dernier vestige de chaque site. Les sources divergent sur la fin : les sites de chasse de l’île du Sud s’arrêtent vers 1415, le plus récent vestige d’un site naturel date de 1396–1442, et le modèle en laisse survivre quelques-uns jusqu’en 1567. La figure est un moa des hautes terres, et le trajet est une supposition. L’image finale montre toutes les zones où ils ont vécu, pas où ils étaient alors. La côte est celle d’aujourd’hui."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Tolkning: färgen är en datormodell, inte fynd. Moafåglar fanns på båda öarna.",
+            "en": "Interpretation: the colour is a model, not finds. Moa lived on both islands.",
+            "de": "Deutung: Die Farbe ist ein Modell, keine Funde. Moa lebten auf beiden Inseln.",
+            "es": "Interpretación: el color es un modelo, no hallazgos. Había moas en ambas islas.",
+            "fr": "Interprétation : couleur d’un modèle, pas des vestiges. Moas sur les deux îles."
+          }
+        },
+        {
+          "at": 3900,
+          "text": {
+            "sv": "Människor når öarna cirka 1250–1295 och jagar snart moafåglar.",
+            "en": "People reach the islands about 1250–1295 and soon hunt moa.",
+            "de": "Menschen erreichen die Inseln etwa 1250–1295 und jagen bald Moa.",
+            "es": "Los humanos llegan a las islas hacia 1250–1295 y pronto cazan moas.",
+            "fr": "Des humains arrivent vers 1250–1295 et chassent bientôt les moas."
+          }
+        },
+        {
+          "at": 7600,
+          "text": {
+            "sv": "Prickarna är daterade fynd. Jakten på Sydön slutar omkring 1415.",
+            "en": "The dots are dated finds. Hunting on the South Island ends around 1415.",
+            "de": "Die Punkte sind datierte Funde. Die Jagd auf der Südinsel endet um 1415.",
+            "es": "Los puntos son hallazgos datados. La caza en la isla Sur termina hacia 1415.",
+            "fr": "Les points sont des vestiges datés. La chasse sur l’île du Sud cesse vers 1415."
+          }
+        },
+        {
+          "at": 11600,
+          "text": {
+            "sv": "I modellen försvinner moafåglarna först längst i norr.",
+            "en": "In the model the moa vanish first in the far north.",
+            "de": "Im Modell verschwinden die Moa zuerst ganz im Norden.",
+            "es": "En el modelo, los moas desaparecen primero en el extremo norte.",
+            "fr": "Dans le modèle, les moas disparaissent d’abord tout au nord."
+          }
+        },
+        {
+          "at": 15600,
+          "text": {
+            "sv": "I modellen lever några kvar i bergen till 1500-talet. Källorna är oense.",
+            "en": "In the model some survive in the mountains into the 16th century. The sources disagree.",
+            "de": "Im Modell überleben einige in den Bergen bis ins 16. Jahrhundert. Das ist umstritten.",
+            "es": "En el modelo, algunos sobreviven en las montañas hasta el siglo XVI. Se discute.",
+            "fr": "Dans le modèle, certains survivent en montagne jusqu’au XVIe siècle. C’est discuté."
+          }
+        }
+      ],
+      "track": "data/animationer/moafaglarna-dor-ut.json"
+    },
+    {
       "event": "bantuexpansionen",
       "type": "animation",
       "scene": "omraden",

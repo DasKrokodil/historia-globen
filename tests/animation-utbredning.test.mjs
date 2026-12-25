@@ -83,3 +83,14 @@ test('Homo erectus och denisovaner: spannen är källornas, och ingen vandring p
   assert.deepEqual([d.rows[4][3], d.rows[4][6]], [sedan(164000), sedan(131000)]); // Tam Ngu Hao 2, Demeter m.fl. 2022
   assert.ok(las('data/ui/sv.json')['animation.figure.erectus'].includes('gissningar'));
 });
+
+test('Moafåglarna: modellen och fynden hålls isär, och texten säger att färgen är en datormodell', () => {
+  const m = spar('moafaglarna-dor-ut'), post = las('data/moments.json').moments.find(p => p.event === 'moafaglarna-dor-ut' && p.type === 'animation');
+  const fynd = m.rows.filter(r => r[2] === 30), modell = m.rows.filter(r => r[2] !== 30);
+  assert.deepEqual(fynd.map(r => r.slice(5)), [[1287, 1391], [1370, 1400], [1300, 1420]]); // Wood m.fl. 2012, Wood och Wilmshurst 2019, Anderson m.fl. 2010
+  assert.equal(Math.max(...modell.map(r => r[6])), 1567); // Tomlinson m.fl. 2023
+  assert.ok(m.places.every(p => fynd.includes(m.rows[p.row])), 'bara fynd får skylt');
+  for (const [l, ord] of Object.entries({ sv: ['datormodell', 'inte fynd'], en: ['computer model', 'not finds'], de: ['Computermodell', 'keine Funde'], es: ['modelo informático', 'no hallazgos'], fr: ['modèle informatique', 'pas des vestiges'] })) assert.ok(ord.every(o => post.caption[l].includes(o)) && post.steps[0].text[l].includes(ord[1]), l);
+  const prickar = post.steps[2]; // steget om prickarna visas medan de syns
+  assert.ok(prickar.text.sv.startsWith('Prickarna') && m.years.find(y => y[0] === prickar.at)[1] < Math.min(...fynd.map(r => r[6])));
+});
