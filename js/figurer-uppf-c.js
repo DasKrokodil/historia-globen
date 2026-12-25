@@ -103,19 +103,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       for (const z of [-0.33, 0.25]) stenDel(fig, lada(0.14, 0.46, 0.04), TRA, 0.42, 0.29, z);
       ror(fig, [0.42, 0.5, -0.34], [0.42, 0.5, 0.34], 0.022, JARN);
     },
-    // Bessemerkonvertern: päronformat kärl på tappar med lågor ur mynningen
-    'bessemer-converter'(fig) {
-      sockel(fig, 1.05, 0.5);
-      for (const x of [-0.46, 0.46]) stenDel(fig, lada(0.11, 0.52, 0.22), 0x8a4a38, x, 0.31, 0);
-      ror(fig, [-0.52, 0.52, 0], [0.52, 0.52, 0], 0.045, JARN);
-      const profil = [[0.001, 0.14], [0.22, 0.16], [0.35, 0.34], [0.36, 0.5], [0.28, 0.72], [0.16, 0.9], [0.17, 0.95]];
-      stenDel(fig, new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 18), 0x55524c, 0, 0, 0, false);
-      ring(fig, 0.36, 0.03, SVART, 0, 0.5, 0).rotation.x = Math.PI / 2;
-      for (const [x, h, farg] of [[0, 0.44, 0xf26b1d], [-0.1, 0.28, 0xffb02e], [0.11, 0.32, 0xffb02e]]) {
-        const laga = stenDel(fig, new THREE.ConeGeometry(0.1, h, 8), farg, x, 0.93 + h / 2, x ? 0.04 : 0, false);
-        laga.rotation.z = -x * 2; laga.material.emissive.set(0x8a3a00);
-      }
-    },
     // Oljeborrtorn av trä
     'oil-derrick'(fig) {
       sockel(fig, 0.9, 0.8, 0xb08a5a);

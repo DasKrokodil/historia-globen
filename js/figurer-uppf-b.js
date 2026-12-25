@@ -61,16 +61,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
       ring(fig, 0.52, 0.035, MASSING, 0, 0.62, 0.04);
       stenDel(fig, new THREE.SphereGeometry(0.09, 10, 8), MASSING, 0, 0.62, 0.06, false);
     },
-    // Vinframställningen: hög lerkruka och en druvklase
-    'wine-jar'(fig) {
-      sockel(fig, 1.0, 0.45);
-      const k = new THREE.Group(); k.position.x = -0.17; fig.add(k);
-      svarv(k, [[0, 0], [0.13, 0], [0.28, 0.35], [0.3, 0.65], [0.2, 0.9], [0.11, 1.0], [0.11, 1.1], [0.16, 1.17]], LERA, 0.07);
-      for (const [x, y] of [[-0.11, 0.55], [0, 0.55], [0.11, 0.55], [-0.055, 0.45], [0.055, 0.45], [0, 0.35], [-0.055, 0.64], [0.055, 0.64], [0, 0.25]])
-        stenDel(fig, new THREE.SphereGeometry(0.07, 9, 7), 0x6b2a6e, 0.34 + x, y - 0.08, 0.14, false);
-      ror(fig, [0.34, 0.56, 0.14], [0.36, 0.72, 0.14], 0.018, MORKT);
-      stenDel(fig, lada(0.2, 0.12, 0.03), 0x5f7a45, 0.43, 0.68, 0.14).rotation.z = 0.4;
-    },
     // Vattenkvarnen: skovelhjul i en stenränna
     'water-mill-wheel'(fig) {
       for (const z of [-0.17, 0.17]) stenDel(fig, lada(1.25, 0.22, 0.07), STEN, 0, 0.11, z);
@@ -79,13 +69,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
       for (let i = 0; i < 4; i++) stenDel(fig, lada(0.9, 0.05, 0.05), MORKT, 0, 0.6, 0, false).rotation.z = i * Math.PI / 4;
       for (let i = 0; i < 10; i++) { const v = i * Math.PI / 5; stenDel(fig, lada(0.16, 0.05, 0.24), 0x8a5f32, Math.cos(v) * 0.48, 0.6 + Math.sin(v) * 0.48, 0).rotation.z = v; }
       ror(fig, [0, 0.6, -0.22], [0, 0.6, 0.22], 0.07, JARN);
-    },
-    // Porslinet: smäcker vit vas med blå ränder
-    'porcelain-vase'(fig) {
-      sockel(fig, 0.6, 0.6, TRA);
-      const profil = [[0, 0], [0.17, 0], [0.2, 0.1], [0.34, 0.45], [0.3, 0.68], [0.1, 0.88], [0.085, 1.05], [0.17, 1.22]];
-      svarv(fig, profil, VITT, 0.07, 22);
-      for (const [y, r, t] of [[0.15, 0.225, 0.025], [0.4, 0.33, 0.05], [0.55, 0.325, 0.05], [0.87, 0.115, 0.022], [1.22, 0.17, 0.018]]) ring(fig, r, t, BLATT, 0, 0.07 + y, 0, true);
     },
     // Lösa metalltyper: tre fyrkantiga stilar med upphöjda tecken
     'movable-type'(fig) {
@@ -96,17 +79,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
         for (const [dx, dy, b, hh] of [[[0, 0.07, 0.2, 0.04], [0, -0.01, 0.04, 0.17], [0, -0.08, 0.18, 0.04]], [[-0.07, 0, 0.04, 0.2], [0.07, 0, 0.04, 0.2], [0, 0.03, 0.14, 0.04]], [[0, 0.08, 0.2, 0.04], [0, -0.08, 0.2, 0.04], [0.06, 0, 0.04, 0.16]]][i])
           stenDel(g, lada(b, hh, 0.04), SVART, dx, h - 0.17 + dy, 0.16, false);
       });
-    },
-    // Telegrafen: telegrafnyckel på träplatta
-    'telegraph-key'(fig) {
-      stenDel(fig, lada(1.2, 0.14, 0.5), TRA, 0, 0.07, 0);
-      for (const z of [-0.13, 0.13]) stenDel(fig, lada(0.12, 0.3, 0.05), MASSING, -0.05, 0.29, z);
-      ror(fig, [-0.05, 0.38, -0.17], [-0.05, 0.38, 0.17], 0.03, JARN);
-      ror(fig, [-0.48, 0.34, 0], [0.4, 0.48, 0], 0.045, MASSING);
-      stenDel(fig, stolpe(0.045, 0.045, 0.12, 8), JARN, 0.4, 0.55, 0);
-      stenDel(fig, stolpe(0.15, 0.17, 0.11, 14), SVART, 0.4, 0.66, 0);
-      stenDel(fig, stolpe(0.07, 0.08, 0.14, 10), MASSING, 0.3, 0.21, 0);
-      for (const x of [-0.45, 0.52]) stenDel(fig, stolpe(0.06, 0.06, 0.16, 10), MASSING, x, 0.2, 0);
     },
     // Listers antiseptik: sprayflaska med slang och bälgboll
     'spray-bottle'(fig) {

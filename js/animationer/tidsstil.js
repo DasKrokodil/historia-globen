@@ -11,7 +11,7 @@ export const STILAR = {
   manuscript: { nr: 1, papper: '#eadcb8', blad: '#c9a85a', linje: ['#2a1a12', 0.012], rok: ['#f3ead2', '#b9a988'], sidor: ['#b3282d', '#24509a'], mark: { grass: '#8fa766', sand: '#e3d3a4', earth: '#bd9b68', snow: '#ece6d6', sea: '#5b86a8' } },
   engraving: { nr: 2, papper: '#e9dfc6', blad: '#d5c8a8', linje: ['#1d1713', 0.007], rok: ['#f0e8d4', '#8f8674'], sidor: ['#b0402f', '#2f659c'], mark: { grass: '#ded8b8', sand: '#e6d8b4', earth: '#dccba6', snow: '#eee8da', sea: '#cdd6cf' } },
   lithograph: { nr: 3, papper: '#e6d9bd', blad: '#efe6d0', linje: ['#2d2620', 0.004], rok: ['#efe7d6', '#8d8577'], sidor: ['#b5402f', '#2c5a92'], mark: { grass: '#9ea877', sand: '#d8bd8a', earth: '#b89a70', snow: '#e8e4da', sea: '#7f9fa6' } },
-  photo: { nr: 4, papper: '#d8d3c8', blad: '#ece7da', linje: ['#111111', 0], rok: ['#dcd9d2', '#4b4946'], sidor: ['#bdb7a6', '#59606a'], mark: { grass: '#7c7a70', sand: '#aaa498', earth: '#6f6a60', snow: '#d2d0ca', sea: '#5c6266' } },
+  photo: { nr: 4, papper: '#d8d3c8', blad: '#ece7da', linje: ['#111111', 0], rok: ['#dcd9d2', '#4b4946'], sidor: ['#8f897a', '#4d535c'], mark: { grass: '#7c7a70', sand: '#aaa498', earth: '#6f6a60', snow: '#d2d0ca', sea: '#5c6266' } },
   film: { nr: 5, papper: '#d9cdb6', blad: '#efe9dc', linje: ['#111111', 0], rok: ['#d8cfc2', '#5b534b'], sidor: ['#8b8352', '#6c5a48'], mark: { grass: '#8a8a58', sand: '#cda873', earth: '#9a7a55', snow: '#dcdad4', sea: '#4f7d86' } },
 };
 
