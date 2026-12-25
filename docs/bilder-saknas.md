@@ -2337,7 +2337,7 @@ Fyra av 26 händelser fick en bild (`akademin-i-gundishapur`, `vikramashila-grun
 
 ## Seder, högtider och folktro, omgång A (#4981, 2026-12-25)
 
-108 kandidater från Commons bedömdes (grenen `inkommande/seder-omgang-a`, licensmallarna i `inkommande/seder-omgang-a-licens`). Åtta händelser fick bild. Sju fick ingen:
+108 kandidater från Commons bedömdes (grenen `inkommande/seder-omgang-a`, licensmallarna i `inkommande/seder-omgang-a-licens`). Nio händelser fick bild (Holi 1665 senare samma dag, från Cleveland Museum of Art). Sex fick ingen:
 
 | Händelse (id) | Varför ingen bild |
 |---|---|
@@ -2345,6 +2345,5 @@ Fyra av 26 händelser fick en bild (`akademin-i-gundishapur`, `vikramashila-grun
 | `taziye-takiye-dowlat-1868` | Alla foton av Takiye Dowlat anger "okänd källa". Det enda som sägs visa sorgespelet där har en byggnad med raka väggar, fast teatern var rund. |
 | `mawlid-i-erbil-1207` | Bara nutida möten på andra håll och en minaret som filsidan inte namnger. |
 | `conti-ser-lampfesten-1420` | Fotot av ett tempel i Vijayanagar (1896) har etiketten "No restrictions", som ska bedömas av en människa. Övriga visar andra platser eller senare personer. |
-| `holi-och-diwali-begransas-1665` | Filsidan anger "eget verk" (CC BY-SA) och Chester Beatty Library, men Google Arts & Culture anger enligt granskaren ett annat museum. Licens och museum är inte belagda. Borttagen efter granskning i #5018. |
 | `wien-varnar-for-krampus-1953` | Vykortets upphovsperson är okänd och dateringen uppskattad, så PD-old är inte belagt. Borttagen efter granskning i #5018. |
 | `christkindl-postkontor-1950` | Fotot från 1953 har mallen PD-USGov-USIA, men är taget på uppdrag av en okänd fotograf. Borttagen efter granskning i #5018. Förslag till nästa omgång: `File:Sonderpostamt Christkindl.jpg` (2009, Christoph Waghubinger, CC BY-SA 3.0). |
