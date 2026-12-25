@@ -19,7 +19,7 @@ export function spar(k, { color, radie = 0.0025, opacity = 0.85, delar = 240 }) 
   return m;
 }
 
-const mjukYta = (color, uniforms, alfa) => new THREE.ShaderMaterial({
+export const mjukYta = (color, uniforms, alfa) => new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, side: THREE.FrontSide,
   uniforms: { farg: { value: color }, a: { value: 1 }, ...uniforms },
   vertexShader: 'varying vec3 n, v; varying float l; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.0); n = normalize(normalMatrix * normal); v = normalize(-p.xyz); l = uv.y; gl_Position = projectionMatrix * p; }',

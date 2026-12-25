@@ -9,6 +9,7 @@
   "places": [
     {
       "row": 0,
+      "figure": "school-block",
       "side": "over",
       "name": {
         "sv": "Phnom Penh",
