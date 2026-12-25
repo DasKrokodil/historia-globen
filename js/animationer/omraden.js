@@ -50,7 +50,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   const lag = smal() && innerHeight < 720;
   const skyltar = tr.places.filter(p => !(p.wide && smal())).map(p => {
     const o = omraden[p.row];
-    return { o, kvar: p.keep, etikett: etikett(o.at, text(p.name), lag || smal() && !p.keep && omraden.some(x => x !== o && x.fran === o.fran) ? '' : text(p.time), { dx: ((smal() && p.sideSmall) || p.side) === 'west' ? -12 : 12, dy: lag ? 0 : (smal() ? p.dySmall : null) ?? p.dy ?? -14, ungefar: false }) };
+    return { o, kvar: p.keep, etikett: etikett(o.at, text(p.name), lag || smal() && !p.keep && omraden.some((x, i) => x !== o && x.fran === o.fran && (!art || tr.places.some(q => q.row === i))) ? '' : text(p.time), { dx: ((smal() && p.sideSmall) || p.side) === 'west' ? -12 : 12, dy: lag ? 0 : (smal() ? p.dySmall : null) ?? p.dy ?? -14, ungefar: false }) };
   });
   const slutar = tr.years.at(-1)[1];
   const arhundrade = ar => { const fore = ar <= 0; const n = Math.round((fore ? 1 - ar : ar) / 100) * 100; return n < 1 ? null : yearParts(fore ? 1 - n : n).join('\u00a0'); };
