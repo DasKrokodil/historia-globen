@@ -18,6 +18,8 @@ En animation över en händelse där människor dog i stort antal får `"tragedy
 | `js/animationer/kropp.js` | Motorn för en kropp i bana: mjuk kurva genom källans punkter, spåret bakom och kroppen med svans (`manfard.js`). `komet.js`, `meteor.js` och `luftexplosion.js` använder kurvan och spåret och hämtar kroppen i `js/figurer-himmel.js` |
 | `js/animationer/skiss.js` | En förstorad skiss i en mörk ruta på kartan: botten, linjer, skyltar och kamera. Används av `raket.js`, `uppfart.js` och `manfard.js` |
 | `js/animationer/strid.js` | Scenen för slagen; ritar också i skissen från `skiss.js` |
+| `js/animationer/narbild.js` | Ställer upp en 3D-figur på klotet och räknar kamerans läge nära den (`luta`, `naraKamera`); scenen sätter `narbild: true` och `kortRuta: true` |
+| `js/animationer/sjoslag.js` | Försöket Midway i 3D, bara med `krig3d` |
 | `js/figurer-rymd-och-teknik.js` | 3D-figurerna i `raket`, `uppfart`, `satellit`, `signal`, `manfard` och `spridning`, se nedan |
 | `js/layers/moments.js` | Vet vilken händelse som har ett ögonblick och om det spelas, och ritar slutbilden i Platt karta |
 
@@ -106,7 +108,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
 - **Startvyn är provet.** Lagret Händelser är av när sidan öppnas utan `l=` i adressen. Prova därför alltid från bara `?prova=animationer`, inte bara från en länk med lagren på.
 - **Slutbilden ska visa något tydligt** på egen hand: den som har lugn rörelse på ser bara den. Webbläsarprovet mäter skärmbilden.
 - **Etiketterna** får inte hamna bakom faktarutan. Kontrollera 1280 och 400 px.
-- **Katastrofer** (Tjernobyl, Hiroshima, Nagasaki med flera): inga människor som skadas, ingen explosion som effekt, dämpade färger och en text som säger att det var en tragedi. Antal offer bara ur öppnade källor och som spann. Granskas av `historiker` före ihopslagning. Alla regler står i #4739.
+- **Katastrofer** (Tjernobyl, Hiroshima, Nagasaki med flera): inga människor som skadas, ingen explosion som effekt, dämpade färger (undantag: Tjernobyl, DasKrokodils önskemål 2026-12-25, #4904) och en text som säger att det var en tragedi. Antal offer bara ur öppnade källor och som spann. Granskas av `historiker` före ihopslagning. Alla regler står i #4739.
 
 ## Testa
 ```
@@ -164,6 +166,7 @@ Ett utsläpp som vinden för med sig, som en stilla grå slöja över kartan. Tj
 - `columns`: `["lat", "lon", "from", "to"]`. `from` och `to` är dagar efter `start` (0 = samma dag); två olika tal är ett spann i källan. Hela tal är dygn; ger källan klockslag skrivs decimaltal (Tambora 1815: `start` är den 10 april kl. 12 och 1,17 är kl. 16 nästa dag). Rad 0 är platsen där det började. `hours`, `play`, `camera` och `places` betyder samma sak som i `vag`, men varje plats har `row`.
 - Säger ingen källa när ämnet kom fram används `distance` (km) i stället för `hours` och `start`. Då är `from` och `to` avståndet från rad 0 i km, kameran räknas i km, och rutan visar avståndet i stället för datum. `caption` ska säga att ordningen är avståndet, inte tiden. När avståndet når sitt slut skriver rutan hur långt bort fynden finns. Askan från Campi Flegrei är förlagan, och Thera gör likadant. Den har knappen **Visa tid och plats** av försiktighet: ingen öppnad källa anger dödsoffer.
 - Mellan platserna är dagen utjämnad (`dagVid` i `bana.js`), och slöjan tar slut 60 mil från närmaste plats (eller enligt `reach`). Den visar när och var, aldrig hur mycket som föll; det ska stå i `caption`.
+- **Kraftverket (`plant`, bara Tjernobyl, #4904, [beslut 2026-12-25](beslut/2026-12-25-tjernobyl-3d-4904.md)).** Först visas 3D-figuren (`js/figurer-kraftverk.js`) på nära håll och de två explosionerna (`js/animationer/kraftverk.js`), sedan backar kameran och slöjan sprider sig i `--toxic`. Den växer sammanhängande från kraftverket mot raderna i `toward`. Den mörka kantlinjen gör att formen syns utan färgen, och små hål där mätplatser saknas får ingen linje. `play` börjar när kameran är nästan framme, och faktarutan är dold (`utanKort`).
 - **Okända dagar.** Med `when` visar rutan när händelsen troligen var ("Troligen maj–oktober 1257") i stället för ett datum. `from` och `to` är då bara ordningen, `places[].time` är skyltens uppgift (för Samalas askans tjocklek) och `caption` säger att takten är ritad. `frame` visar ett litet område, som i `askmoln`.
 - `utanSken: true` i en scen släcker händelsernas färgade sken på kartan, och händelsernas markörer i Platt karta, så länge animationen visas. Använd det för katastrofer.
 - `friKarta({ wide, high })` i `skapa` ger den del av Platt karta som inget täcker, som andelar av kartbilden, och hur stor en skärmpixel är där (`px`, `py`). Den räknas en gång per visning. `strid` ritar sin skiss där, med en linje till platsen; på smal skärm kan platsens märke ligga ovanpå skissen.
@@ -299,6 +302,9 @@ Ett slag som en schematisk skiss på kartan, ett försök ([beslut 2026-12-24](b
 **Källorna bär ordningen, inte lägena.** Skriv i `notes` vad som är ur källorna (uppställning, ordning, väderstreck, utfall) och vad som är förenklat (avstånd, vägar, takt), och i `caption` vad tecknen betyder, att skissen är schematisk och var källorna är oense.
 
 **Tonen (#436).** Neutrala namn på sidorna, inga hjältar och inga värderingar. Inga människor, inget blod, ingen eld och inga explosioner. Inga dödstal i bilden. Sista steget säger hur det gick och vilka som drabbades. Posten har `tragedy: true`, så att knappen heter **Visa tid och plats**. Folkmord och förintelse görs inte som animation. Granskas av `historiker` och `ux-tillganglighet`.
+
+## Försöket med ett slag i 3D: `sjoslag`
+`?prova=animationer,krig3d&visa=slaget-vid-midway` ([beslut 2026-12-25](beslut/2026-12-25-midway-3d-forsok-4904.md)). Utan `krig3d` spelas den vanliga skissen och varken filen eller scenen hämtas. Posten, texterna och klockslagen (`times`) står i `data/prova-krig3d.json` och ersätter Midways post ur `data/moments.json`; sluttexten ska vara densamma i båda. Varje steg är en egen scen på samma öppna hav, och dis drar förbi vid bytet. Bygg inga fler slag så förrän DasKrokodil har bestämt sig.
 
 ## Tempot i en rutt: `rutt`
 Måtten är desamma för alla resor ([beslut 2026-12-25](beslut/2026-12-25-resornas-tempo.md)), och provet "rutterna går att följa" i `tests/animationer.test.mjs` faller om en ny rutt bryter mot dem:
