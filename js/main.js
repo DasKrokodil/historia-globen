@@ -1356,6 +1356,11 @@ async function start() {
     try { (await import('./figurer.js')).createFigurer(app, { bara: isProva('figurer') ? null : musik }); app.refresh(); }
     catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
   }
+  // Myten och källorna (#4977): samling, jämförelse med historiska bilder och en bild i faktarutan. Bara med ?prova=missforstand i dev-bygget
+  if (isProva('missforstand')) {
+    try { await (await import('./myten-och-kallorna.js')).createMytenOchKallorna(app); }
+    catch (err) { console.error('Provläget Myten och källorna kunde inte startas', err); }
+  }
   // Platsrutan (#4767): ett tryck på kartan visar riket då och platsen i dag i stället för att öppna platsen. Av som standard
   if (isProva('platsruta')) {
     try {

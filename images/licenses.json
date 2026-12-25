@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/event-image-licenses@1",
-  "scope": "data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images",
+  "scope": "data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images; data/missuppfattningar.json misconceptions[].compare",
   "images": [
     {
       "eventId": "228-handelsen",
@@ -24344,6 +24344,98 @@
         "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-19"
+      }
+    }
+  ],
+  "mythImages": [
+    {
+      "mythId": "napoleon-var-kort",
+      "side": "myth",
+      "file": "images/myter/napoleon-gillray-1803.webp",
+      "kind": "historisk",
+      "credit": "James Gillray / Library of Congress",
+      "license": "Inga kända publiceringsrestriktioner",
+      "source": {
+        "id": "loc-bild-gillray-little-boney",
+        "title": "Maniac-raving's-or-Little Boney in a strong fit – James Gillray, 1803 (Library of Congress)",
+        "url": "https://www.loc.gov/pictures/item/94509079/",
+        "license": "No known restrictions on publication",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "napoleon-var-kort",
+      "side": "sources",
+      "file": "images/myter/napoleon-david-1812.webp",
+      "kind": "historisk",
+      "credit": "Jacques-Louis David / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-napoleon-i",
+        "title": "Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project – Jacques-Louis David (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "mythId": "pestdoktorns-nabbmask",
+      "side": "myth",
+      "file": "images/myter/pestdoktor-akvarell-1910.webp",
+      "kind": "historisk",
+      "credit": "Wellcome Collection",
+      "license": "Public domain",
+      "source": {
+        "id": "wellcome-bild-pestdoktor-akvarell",
+        "title": "A physician wearing a seventeenth century plague preventive costume. Watercolour, ca. 1910 (Wellcome Collection)",
+        "url": "https://wellcomecollection.org/works/zp9y5w9w",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "pestdoktorns-nabbmask",
+      "side": "sources",
+      "file": "images/myter/pestlakare-ketham-1529.webp",
+      "kind": "historisk",
+      "credit": "Johannes de Ketham / Library of Congress",
+      "license": "Inga kända publiceringsrestriktioner",
+      "source": {
+        "id": "loc-bild-ketham-pestscen",
+        "title": "[Death-bed scene] – ur Joannes de Ketham, Fasciule medicine, Antwerpen 1529 (Library of Congress)",
+        "url": "https://www.loc.gov/pictures/item/2005692097/",
+        "license": "No known restrictions on publication",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "vikingar-hade-horn-pa-hjalmen",
+      "side": "myth",
+      "file": "images/myter/viking-horn-1908.webp",
+      "kind": "historisk",
+      "credit": "Monro Orr / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-viking-horn-1908",
+        "title": "Leif Ericson on the shore of Vinland – Monro Orr, ur Mary MacGregor, Stories of the Vikings, 1908 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Leif_Ericson_on_the_shore_of_Vinland.gif",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "vikingar-hade-horn-pa-hjalmen",
+      "side": "sources",
+      "file": "images/myter/viking-gjermundbu.webp",
+      "kind": "historisk",
+      "credit": "John Erling Blad / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-viking-gjermundbu",
+        "title": "Vikinghjelm, Gjermundbu – John Erling Blad (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vikinghjelm,_Gjermundbu.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-25"
       }
     }
   ]

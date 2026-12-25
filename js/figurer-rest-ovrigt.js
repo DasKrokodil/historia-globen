@@ -3,7 +3,7 @@
 import { THREE } from './globe.js';
 
 export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
-  const TRA = 0x6e4a26, LJUSTRA = 0x9a6c3f, MORKT = 0x3b2813, SVART = 0x26221d, MASSING = 0xd6a844, VITT = 0xf6f3ea, STEN = 0xcfc4ac, JARN = 0x7d7a74, ROTT = 0xb23b2a, LERA = 0xb9774a, GRONT = 0x5f8a3c, BLATT = 0x2f7fb8, VASS = 0xc9a75a;
+  const TRA = 0x6e4a26, LJUSTRA = 0x9a6c3f, MORKT = 0x3b2813, SVART = 0x26221d, MASSING = 0xd6a844, VITT = 0xf6f3ea, STEN = 0xcfc4ac, JARN = 0x7d7a74, ROTT = 0xb23b2a, GRONT = 0x5f8a3c, BLATT = 0x2f7fb8, VASS = 0xc9a75a;
   const v3 = p => new THREE.Vector3(...p);
   /** Ett rör mellan två punkter. */
   const ror = (fig, a, b, r, farg, r2 = r) => {
@@ -66,19 +66,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       for (const [z, y] of [[-0.14, 0.22], [0, 0.17], [0.14, 0.22]]) bage(fig, [[-0.55, 0.62, 0], [-0.4, y + 0.1, z * 0.7], [0, y, z], [0.4, y + 0.1, z * 0.7], [0.55, 0.62, 0]], 0.065, VASS);
       for (const x of [-0.27, 0, 0.27]) stenDel(fig, lada(0.035, 0.14, 0.43), MORKT, x, 0.21, 0, false);
     },
-    // Cuju: läderboll framför två stolpar med ett nät och en rund öppning
-    'cuju-goal'(fig) {
-      sockel(fig, 1.0, 0.55, 0xb7a380);
-      for (const x of [-0.34, 0.34]) {
-        ror(fig, [x, 0.06, -0.1], [x, 1.02, -0.1], 0.03, ROTT);
-        klot(fig, 0.05, MASSING, x, 1.04, -0.1);
-      }
-      for (const y of [0.56, 0.98]) ror(fig, [-0.34, y, -0.1], [0.34, y, -0.1], 0.016, ROTT);
-      ring(fig, 0.14, 0.024, MASSING, 0, 0.77, -0.1);
-      for (const x of [-0.23, 0.23]) ror(fig, [x, 0.56, -0.1], [x, 0.98, -0.1], 0.008, VITT);
-      klot(fig, 0.17, LERA, 0, 0.24, 0.12, [1, 1, 1], true);
-      for (const v of [0, Math.PI / 2]) ring(fig, 0.172, 0.009, MORKT, 0, 0.24, 0.12).rotation.y = v;
-    },
     // Landskampen 1872: snörd läderboll mellan två stolpar
     'laced-football'(fig) {
       sockel(fig, 0.9, 0.5, GRONT);
@@ -113,26 +100,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       for (const s of [-1, 1]) bage(fig, [[-0.14 + s * 0.17, 0.96, 0], [-0.14 + s * 0.28, 0.82, 0], [-0.14 + s * 0.08, 0.7, 0]], 0.018, MASSING);
       klot(fig, 0.16, 0xa4672f, 0.24, 0.23, 0.05, [1, 1, 1], true);
       ring(fig, 0.162, 0.008, MORKT, 0.24, 0.23, 0.05);
-    },
-    // Santa Ana-La Florida: kakaofrukt och ett kärl med stigbygelpip
-    'cacao-and-vessel'(fig) {
-      sockel(fig, 0.9, 0.45, 0x6e5236);
-      klot(fig, 0.17, 0xc96f2e, -0.24, 0.42, 0, [1, 2.05, 1], true).rotation.z = 0.2;
-      for (const z of [-0.12, 0, 0.12]) bage(fig, [[-0.17, 0.09, z * 0.2], [-0.24, 0.42, z + (z ? z * 0.4 : 0.17)], [-0.31, 0.75, z * 0.2]], 0.012, 0x8a4520);
-      klot(fig, 0.2, LERA, 0.23, 0.25, 0, [1.1, 0.9, 1], true);
-      bage(fig, [[0.12, 0.38, 0], [0.13, 0.58, 0], [0.23, 0.65, 0], [0.33, 0.58, 0], [0.34, 0.38, 0]], 0.032, LERA);
-      ror(fig, [0.23, 0.65, 0], [0.23, 0.82, 0], 0.035, LERA);
-    },
-    // Shangshan: lerskål med ris och två risstrån
-    'rice-bowl'(fig) {
-      sockel(fig, 0.7, 0.45, 0x8a5f32);
-      const profil = [[0, 0.07], [0.19, 0.08], [0.34, 0.24], [0.42, 0.46]];
-      stenDel(fig, new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 18), LERA, 0, 0, 0, false).material.side = THREE.DoubleSide;
-      klot(fig, 0.38, VITT, 0, 0.42, 0, [1, 0.35, 1]);
-      for (const s of [-1, 1]) {
-        bage(fig, [[s * 0.1, 0.46, -0.1], [s * 0.2, 0.9, -0.1], [s * 0.45, 0.94, -0.1]], 0.014, GRONT);
-        for (let i = 0; i < 4; i++) klot(fig, 0.038, MASSING, s * (0.26 + i * 0.075), 0.9 - (i % 2) * 0.05, -0.1, [0.8, 1.6, 0.8]);
-      }
     },
     // Överhogdalsbonaderna: väv på en stång med träd, häst och skepp
     'hanging-tapestry'(fig) {

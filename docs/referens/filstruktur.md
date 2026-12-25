@@ -125,6 +125,7 @@ js/musik.js               provläget Musik (?prova=musik): spelaren i faktarutan
 js/skojlatin.js           provläget Skojspråk (?prova=latin): några gränssnittsord på latin ur data/prova-latin.json (#1166)
 js/sprakbord.js           provläget Språklabbet (?prova=sprakbord): samma ord på fem språk trycks fram i ett rotsystem, ur data/ord.json (#4200, #4697)
 js/sprakbord-rot.js       Språklabbets rotsystem: språkens släktträd ritat i SVG och linjerna mellan släktord (#4697)
+js/myten-och-kallorna.js  provläget Myten och källorna (?prova=missforstand): samling, jämförelse med historiska bilder och bild i faktarutan, ur data/missuppfattningar.json (#4977)
 js/sprakhistoria.js       Språkens historia, öppnas i Lager: första texterna, släktingar, möten och ensamma språk, ur data/sprak.json (#4725)
 js/sprakhistoria-klot.js  det mörka klotet i Språkens historia: nattkarta, ljus och trådar (#4725)
 js/spela-par.js           provläget Spela ett par (?prova=par): motorn som spelar ett Visste du?-par med kameran, årtalet och källorna; hämtas bara med provläget (#4224)
@@ -155,6 +156,7 @@ js/figurer-omgang4.js        provläget 3D-figurer: Rosettastenen, Gundestrupkit
 js/figurer-omgang5.js        provläget 3D-figurer: verktyg och instrument, till exempel Galileis kikare, vattenuret i Seoul och den första transistorn (#4906)
 js/figurer-omgang6.js        provläget 3D-figurer: kärl, grödor och maskiner, till exempel krukan från Xianrendong, Göranssons ugn och Bairds tv (#4906)
 js/figurer-omgang7.js        provläget 3D-figurer: medicin och teknik, till exempel Mortons eterinhalator, stenarna från Lomekwi och Froelichs traktor (#4906)
+js/figurer-omgang8.js        provläget 3D-figurer: sport, mat och växter, till exempel persikokorgen från 1891 och nätet från Antrea (#4906)
 js/figurer-stil.js           provläget 3D-figurer: gemensam stil för alla figurer av kantiga delar: dämpade färger, jämna ytor, ingen platta (#4906)
 js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: asteroiden, explosionen, ringarna och dammet; en illustration, bara i ?prova=jorden (#4719)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet (#1517); bara i förhandsvisningen
