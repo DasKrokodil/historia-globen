@@ -194,7 +194,7 @@ copy data/jordens-bergskedjor.json
 # Bilderna i Myten och källorna (#4977): misconceptions[].compare.{myth,sources}.image.file
 while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
 import json
-print('\n'.join(sorted({s['image']['file'] for m in json.load(open('data/missuppfattningar.json'))['misconceptions'] for s in m.get('compare', {}).values()})))
+print('\n'.join(sorted({s['image']['file'] for m in json.load(open('data/missuppfattningar.json'))['misconceptions'] for s in m.get('compare', {}).values() if isinstance(s, dict)})))
 PY
 )
 # Bilderna i jordens turer (#4709): steps[].images[].file

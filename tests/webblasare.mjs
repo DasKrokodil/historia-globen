@@ -4481,9 +4481,9 @@ async function run(browser, vp) {
       const skick = () => d.evaluate(x => ({ bred: x.scrollWidth > x.clientWidth, nycklar: (x.textContent.match(/prova\.myt\.\w+|undefined/g) ?? []).join() }));
       const samling = await skick();
       if (samling.bred || samling.nycklar) throw new Error(`samlingen: ${JSON.stringify(samling)}`);
-      // En myt utan bilder: kortet är bara text
-      await d.locator('[data-myt="cheopspyramiden-byggdes-av-slavar"]').click();
-      if (await d.locator('.prova-myt-scen').count() || !await d.locator('.prova-myt-kropp.utan h3').count()) throw new Error('kortet utan bild visar en jämförelse');
+      // Känsligt ämne: bara källornas bild, ingen mytbild
+      await d.locator('[data-myt="moriori-var-ett-formaoriskt-folk"]').click();
+      if (await d.locator('.prova-myt-par.ensam figure').count() !== 1 || await d.locator('figure[data-sida="myth"]').count()) throw new Error('kortet med en bild visar fel sidor');
       await d.locator('[data-alla]').click();
       const id = 'pestdoktorns-nabbmask';
       await d.locator(`[data-myt="${id}"]`).click();

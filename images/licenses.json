@@ -24514,6 +24514,276 @@
   ],
   "mythImages": [
     {
+      "mythId": "cheopspyramiden-byggdes-av-slavar",
+      "side": "myth",
+      "file": "images/myter/pyramid-poynter-1867.webp",
+      "kind": "historisk",
+      "credit": "Edward Poynter / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-poynter-israel",
+        "title": "Israel in Egypt – Edward Poynter, 1867 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1867_Edward_Poynter_-_Israel_in_Egypt.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "cheopspyramiden-byggdes-av-slavar",
+      "side": "sources",
+      "file": "images/events/cheopspyramiden.webp",
+      "kind": "historisk",
+      "credit": "Gary Todd / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-cheopspyramiden",
+        "title": "Giza Great Pyramid of Khufu (9793898043) – Gary Todd (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Giza_Great_Pyramid_of_Khufu_(9793898043).jpg",
+        "license": "CC0",
+        "checked": "2026-12-22"
+      }
+    },
+    {
+      "mythId": "el-dorado-var-en-riktig-guldstad",
+      "side": "myth",
+      "file": "images/myter/guyana-hondius-1599.webp",
+      "kind": "historisk",
+      "credit": "Jodocus Hondius / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-hondius-guyana",
+        "title": "Nieuwe caerte van ... Guiana – Jodocus Hondius, 1599 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1599_Guyana_Hondius.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "el-dorado-var-en-riktig-guldstad",
+      "side": "sources",
+      "file": "images/myter/muiscaflotten.webp",
+      "kind": "historisk",
+      "credit": "Pedro Szekely / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-muiscaflotten",
+        "title": "Gold Museum, Bogota (36145671394) – Pedro Szekely (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gold_Museum,_Bogota_(36145671394).jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "haxor-brandes-i-salem",
+      "side": "myth",
+      "file": "images/myter/salem-derenburg-1555.webp",
+      "kind": "historisk",
+      "credit": "Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-derenburg-1555",
+        "title": "Zeitung Derenburg 1555 – ettbladstryck om häxbränningen i Derenburg (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Zeitung_Derenburg_1555_crop.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "haxor-brandes-i-salem",
+      "side": "sources",
+      "file": "images/myter/salem-rattegang-1876.webp",
+      "kind": "historisk",
+      "credit": "Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-salem-1876",
+        "title": "Witchcraft at Salem Village, 1876 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Witchcraft_at_Salem_Village.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "kinesiska-muren-syns-fran-manen",
+      "side": "sources",
+      "file": "images/myter/muren-iss-2004.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-iss010-e-8497",
+        "title": "Astronaut Photo ISS010-E-8497 – Leroy Chiao, 2004 (NASA, Gateway to Astronaut Photography of Earth)",
+        "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS010&roll=E&frame=8497",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "machu-picchu-upptacktes-av-bingham",
+      "side": "myth",
+      "file": "images/myter/machu-picchu-bingham-1912.webp",
+      "kind": "historisk",
+      "credit": "Hiram Bingham / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-machu-picchu-1912",
+        "title": "Machu Picchu – Hiram Bingham, 1912 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Machu_Picchu.png",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "machu-picchu-upptacktes-av-bingham",
+      "side": "sources",
+      "file": "images/myter/machu-picchu-tempel-1911.webp",
+      "kind": "historisk",
+      "credit": "Hiram Bingham / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-lizarraga-1911",
+        "title": "Agustín Lizárraga signature on Temple of Three Windows of Machu Picchu enhanced – Hiram Bingham, 1911 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Agust%C3%ADn_Liz%C3%A1rraga_signature_on_Temple_of_Three_Windows_of_Machu_Picchu_enhanced.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "marco-polo-tog-med-pasta-fran-kina",
+      "side": "myth",
+      "file": "images/myter/storkhanen-1410.webp",
+      "kind": "historisk",
+      "credit": "Maître de la Mazarine / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-storkhanen-1410",
+        "title": "Storkhanen av Cathay, BNF Fr. 2810, fol. 136v – Mazarinmästaren, omkring 1410–1412 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:BNF_Fr2810_f136v_Frontispice_Grant_Kaan_de_Cathay.jpeg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "marco-polo-tog-med-pasta-fran-kina",
+      "side": "sources",
+      "file": "images/myter/pasta-tacuinum.webp",
+      "kind": "historisk",
+      "credit": "Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-pasta-tacuinum",
+        "title": "Pasta, Tacuinum sanitatis, Casanatense 4182, 1300-talet (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:6-alimenti,_pasta,Taccuino_Sanitatis,_Casanatense_4182..jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "marie-antoinette-lat-dem-ata-kakor",
+      "side": "myth",
+      "file": "images/myter/marie-antoinette-1775.webp",
+      "kind": "historisk",
+      "credit": "Jean-Baptiste Gautier-Dagoty / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-marie-antoinette-1775",
+        "title": "Marie-Antoinette – Jean-Baptiste Gautier-Dagoty, 1775 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Marie-Antoinette_cropped.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "marie-antoinette-lat-dem-ata-kakor",
+      "side": "sources",
+      "file": "images/myter/rousseau-ramsay-1766.webp",
+      "kind": "historisk",
+      "credit": "Allan Ramsay / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-rousseau-ramsay",
+        "title": "Jean-Jacques Rousseau – Allan Ramsay, 1766 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Allan_Ramsay_-_Jean-Jacques_Rousseau_(1712_-_1778)_-_Google_Art_Project.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "medeltidens-manniskor-trodde-jorden-var-platt",
+      "side": "myth",
+      "file": "images/myter/flammarion-1888.webp",
+      "kind": "historisk",
+      "credit": "Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-flammarion",
+        "title": "Flammarion woodcut – ur Camille Flammarion, L’atmosphère, 1888 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:FlammarionWoodcut.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "medeltidens-manniskor-trodde-jorden-var-platt",
+      "side": "sources",
+      "file": "images/myter/rund-jord-gossuin.webp",
+      "kind": "historisk",
+      "credit": "Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gossuin-rund-jord",
+        "title": "Gossuin de Metz, L’image du monde, BNF Fr. 574, fol. 42 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gossuin_de_Metz_-_L'image_du_monde_-_BNF_Fr._574_fo42_-_miniature.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "moai-ar-bara-huvuden",
+      "side": "myth",
+      "file": "images/myter/moai-rano-raraku.webp",
+      "kind": "historisk",
+      "credit": "Artemio Urbina / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-moai-rano-raraku",
+        "title": "Moai at Rano Raraku – Artemio Urbina, 2004 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Moai_Rano_raraku.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "moai-ar-bara-huvuden",
+      "side": "sources",
+      "file": "images/myter/moai-routledge-1919.webp",
+      "kind": "historisk",
+      "credit": "Katherine Routledge, The Mystery of Easter Island / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-moai-routledge",
+        "title": "Rano Raraku Moai body – ur Katherine Routledge, The Mystery of Easter Island, 1919 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rano_Raraku_Moai_body.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "moriori-var-ett-formaoriskt-folk",
+      "side": "sources",
+      "file": "images/myter/moriori-tradristning.webp",
+      "kind": "historisk",
+      "credit": "T Reid / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-moriori-tradristning",
+        "title": "Chatham Island Tree Carving – T Reid, 2005 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Chatham_Island_Tree_Carving.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
       "mythId": "napoleon-var-kort",
       "side": "myth",
       "file": "images/myter/napoleon-gillray-1803.webp",
@@ -24574,6 +24844,141 @@
       }
     },
     {
+      "mythId": "quechua-var-inkarnas-sprak",
+      "side": "sources",
+      "file": "images/myter/quechua-grammatik-1560.webp",
+      "kind": "historisk",
+      "credit": "Domingo de Santo Tomás / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-quechua-1560",
+        "title": "Grammatica, o Arte de la lengua general de los Indios de los reynos del Peru – Domingo de Santo Tomás, 1560 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Grammatica,_o_Arte_de_la_lengua_general_de_los_Indios_de_los_reynos_del_Peru_Domingo_de_Santo_Tom%C3%A1s_1560_first_page_chapter_one.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "romarnas-fanor-med-spqr",
+      "side": "myth",
+      "file": "images/myter/spqr-fana-teckning.webp",
+      "kind": "historisk",
+      "credit": "Ssolbergj / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-flag-roman-empire",
+        "title": "Flag of the Roman Empire.svg (Wikimedia Commons, filsida; märkt som fiktiv flagga)",
+        "url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Roman_Empire.svg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-04"
+      }
+    },
+    {
+      "mythId": "romarnas-fanor-med-spqr",
+      "side": "sources",
+      "file": "images/myter/vexillum-pusjkin.webp",
+      "kind": "historisk",
+      "credit": "Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-vexillum-pusjkin",
+        "title": "Vexillum, Pusjkinmuseet i Moskva (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vexillum-Pushkin_Museum_of_Fine_Arts.png",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "sfinxens-nasa-skots-av-napoleon",
+      "side": "myth",
+      "file": "images/myter/sfinxen-gerome-1886.webp",
+      "kind": "historisk",
+      "credit": "Jean-Léon Gérôme / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gerome-sfinxen",
+        "title": "Bonaparte ante la Esfinge – Jean-Léon Gérôme, 1886 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bonaparte_ante_la_Esfinge,_por_Jean-L%C3%A9on_G%C3%A9r%C3%B4me.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "sfinxens-nasa-skots-av-napoleon",
+      "side": "sources",
+      "file": "images/myter/sfinxen-norden-1755.webp",
+      "kind": "historisk",
+      "credit": "Frederic Louis Norden / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-norden-sfinxen",
+        "title": "Sfinxens huvud i profil – ur Frederic Louis Norden, Voyage d’Égypte et de Nubie, 1755 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Norden,_1755_(2).png",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "stora-zimbabwe-byggdes-av-utomstaende",
+      "side": "sources",
+      "file": "images/myter/zimbabwe-faglar-1892.webp",
+      "kind": "historisk",
+      "credit": "James Theodore Bent, The Ruined Cities of Mashonaland / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-zimbabwe-faglar",
+        "title": "Soapstone birds on pedestals – ur James Theodore Bent, The Ruined Cities of Mashonaland, 1892 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Soapstone_birds_on_pedestals.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "svarta-taj-mahal",
+      "side": "myth",
+      "file": "images/myter/tavernier-largilliere-1678.webp",
+      "kind": "historisk",
+      "credit": "Nicolas de Largillière / Dguendel / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-tavernier",
+        "title": "Jean-Baptiste Tavernier – Nicolas de Largillière, omkring 1678, foto Dguendel (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Herzog_Anton_Ulrich-Museum,_Nicolas_de_Largilli%C3%A8re,_Bildnis_von_Jean-Baptiste_Tavernier.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "svarta-taj-mahal",
+      "side": "sources",
+      "file": "images/myter/mehtab-bagh-2011.webp",
+      "kind": "historisk",
+      "credit": "Andrew Gray / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-mehtab-bagh",
+        "title": "Mehtab Bagh on the river bank opposite the Taj Mahal, 2011 – Andrew Gray (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mehtab_Bagh_on_the_river_bank_opposite_the_Taj_Mahal,_2011-12-28.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "tasmanska-aboriginer-dog-ut-1876",
+      "side": "sources",
+      "file": "images/myter/fanny-cochrane-smith-1903.webp",
+      "kind": "historisk",
+      "credit": "Albert Archer Rollings / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-fanny-cochrane-smith",
+        "title": "Fanny Cochrane Smith recording songs for Horace Watson – Albert Archer Rollings, 1903 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Fanny_Cochrane_Smith_recording_songs_for_Horace_Watson_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
       "mythId": "vikingar-hade-horn-pa-hjalmen",
       "side": "myth",
       "file": "images/myter/viking-horn-1908.webp",
@@ -24600,6 +25005,36 @@
         "title": "Vikinghjelm, Gjermundbu – John Erling Blad (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Vikinghjelm,_Gjermundbu.jpg",
         "license": "CC BY-SA 3.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "washingtons-tander-var-av-tra",
+      "side": "myth",
+      "file": "images/myter/washington-stuart-1796.webp",
+      "kind": "historisk",
+      "credit": "Gilbert Stuart / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-washington-athenaeum",
+        "title": "George Washington (The Athenaeum Portrait) – Gilbert Stuart, 1796 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_-_George_Washington_(The_Athenaeum_Portrait)_-_Google_Art_Project.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "washingtons-tander-var-av-tra",
+      "side": "sources",
+      "file": "images/myter/washington-tander.webp",
+      "kind": "historisk",
+      "credit": "Gabi Hernandez / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-washington-tander",
+        "title": "Washington’s teeth – Gabi Hernandez, Mount Vernon, 2010 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Washington's_teeth.jpg",
+        "license": "Public domain",
         "checked": "2026-12-25"
       }
     }
