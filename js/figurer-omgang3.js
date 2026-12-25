@@ -8,24 +8,24 @@ import { hex, plagg, skulpt } from './figurer-skulpt.js';
 import { anlete } from './figurer-gestalt.js';
 import { Bygge, PUTS, KVADER, TEGEL, PLAT, BERG, MARMOR, PANNOR } from './figurer-murverk.js';
 
-const TVA = THREE.DoubleSide, V = (x, y, z) => new THREE.Vector3(x, y, z), UPP = V(0, 1, 0), TV = Math.PI * 2;
-const del = (fig, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); fig.add(m); return m; };
-const grupp = (fig, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); fig.add(g); return g; };
-function stav(fig, a, b, r, mat, n = 8) {
+export const TVA = THREE.DoubleSide, V = (x, y, z) => new THREE.Vector3(x, y, z), UPP = V(0, 1, 0), TV = Math.PI * 2;
+export const del = (fig, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); fig.add(m); return m; };
+export const grupp = (fig, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); fig.add(g); return g; };
+export function stav(fig, a, b, r, mat, n = 8) {
   const fran = V(...a), d = V(...b).sub(fran), m = del(fig, new THREE.CylinderGeometry(r, r, d.length(), n), mat);
   m.position.copy(fran).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(UPP, d.normalize());
   return m;
 }
-const ror = (fig, punkter, r, mat, n = 40) => del(fig, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(punkter.map(p => V(...p))), n, r, 7), mat);
+export const ror = (fig, punkter, r, mat, n = 40) => del(fig, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(punkter.map(p => V(...p))), n, r, 7), mat);
 /** Skjuter punkterna med brus som bara beror på läget, så att ytan blir ojämn utan att spricka. */
-function ojamn(geo, styrka, skala, fro = 0) {
+export function ojamn(geo, styrka, skala, fro = 0) {
   const p = geo.attributes.position, v = V(0, 0, 0);
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = q => styrka * brus3(v.x * skala + q, v.y * skala, v.z * skala + q, fro); p.setXYZ(i, v.x + n(1), v.y + n(4), v.z + n(9)); }
   geo.computeVertexNormals();
   return geo;
 }
 /** Skiva ur en kontur med en bild på framsidan. ram: [x0, y0, bredd, höjd] i konturens mått är hela bilden. */
-function tavla(fig, kontur, fram, kant, d, [x0, y0, b, h], fas = 0.012) {
+export function tavla(fig, kontur, fram, kant, d, [x0, y0, b, h], fas = 0.012) {
   const s = new THREE.Shape(kontur.map(q => new THREE.Vector2(...q))), g = grupp(fig);
   del(g, new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: fas, bevelThickness: fas, bevelSegments: 2 }).translate(0, 0, -d / 2), kant);
   const f = new THREE.ShapeGeometry(s), p = f.attributes.position, uv = f.attributes.uv;
