@@ -35,3 +35,21 @@ test('skylten täcker inte sin egen punkt och krockar inte med en annan skylt', 
   assert.deepEqual(utanKrock([10, 50], 100, 20, [[40, 45, 100, 20]]), [10, 68]);
   assert.deepEqual(utanKrock([10, 50], 100, 20, [[200, 45, 100, 20]]), [10, 50]);
 });
+
+test('varje figur i en serie blir ett synligt föremål, också de som byggs i steg (#4953)', async () => {
+  const penna = new Proxy({}, { get: (m, k) => m[k] ?? (/ImageData$/.test(k) ? (...a) => { const [w, h] = a.slice(-2); return { data: new Uint8ClampedArray(w * h * 4) }; } : /Gradient$/.test(k) ? () => ({ addColorStop() {} }) : () => {}), set: (m, k, v) => { m[k] = v; return true; } });
+  globalThis.document ??= { createElement: () => { const c = { getContext: () => { penna.canvas = c; return penna; } }; return c; } };
+  globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} });
+  const { byggHel } = await import('../js/animationer/seriefigur.js'), { THREE } = await import('../js/globe.js'), { FORMER } = await import('../js/figurer.js');
+  const poster = JSON.parse(las('data/moments.json')).moments.filter(m => m.scene === 'serie'), idn = new Set(poster.flatMap(m => m.events).filter(id => FORMER[byId[id].figure]));
+  assert.ok(idn.has('lamor-och-alpackor-tams'));
+  for (const id of idn) {
+    const g = new THREE.Group(); let nat = 0;
+    await new Promise(klart => { byggHel(byId[id].figure, g, byId[id], () => {}, klart); });
+    g.traverse(o => { nat += !!o.isMesh; });
+    assert.ok(nat > 0, `${id}: ${byId[id].figure} syns inte`);
+  }
+  let klar = false; byggHel('llama', new THREE.Group(), byId['lamor-och-alpackor-tams'], () => {}, () => { klar = true; }, () => false); // stängd scen
+  await new Promise(r => { setTimeout(r, 30); });
+  assert.equal(klar, false);
+});

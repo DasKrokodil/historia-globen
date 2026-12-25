@@ -21,6 +21,20 @@ const RESER = 700, SNURR = 1.1;    // millisekunder tills figuren har rest sig, 
 const NARA = 1.08;                 // figuren står närmare kameran än kartan och ser därför lite större ut
 const LUTAR = 0.2;                 // figuren lutas lite mot betraktaren, så att ovansidan syns
 
+/** Bygger en figur. En skulpterad figur byggs i steg (en generator) och får högst 9 ms i taget, så att animationen inte hackar; klart anropas när den är hel. lever: false när scenen är stängd, och då avbryts bygget. */
+export function byggHel(form, kropp, e, laddad, klart, lever = () => true) {
+  const steg = FORMER[form](kropp, e, laddad);
+  if (!steg?.next) { klart(); return; }
+  const arbeta = () => {
+    if (!lever()) return;
+    try {
+      for (const slut = performance.now() + 9; performance.now() < slut;) if (steg.next().done) { klart(); return; }
+    } catch (err) { console.error('Figuren kunde inte byggas', err); return; }
+    setTimeout(arbeta);
+  };
+  setTimeout(arbeta);
+}
+
 /** En mjuk mörk fläck: skuggan där figuren står på marken. */
 let flackBild = null;
 function flack() {
@@ -36,12 +50,16 @@ function flack() {
  * s: skissen (js/animationer/skiss.js), eller null när serien visas direkt på klotet. ruta: skissens kanter [väst, syd, öst, nord] i dess enheter.
  */
 export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut, flera = false }) {
-  const bygg = p => {
+  let senast = null; // det som ritades sist: en figur som blir klar senare ritas in också i slutbilden, som står stilla
+  const iScenen = () => { let o = grupp; while (o.parent) o = o.parent; return o !== grupp; };
+  const bygg = (p, satt) => {
     const e = data.byId[p.id], form = e.figure;
-    if (!FORMER[form]) return null;
+    if (!FORMER[form]) return;
     const kropp = new THREE.Group(), stall = new THREE.Group();
     const klar = () => { kropp.traverse(o => { if (!o.material) return; o.material.transparent = true; o.renderOrder = 16; }); globe.invalidate(); }; // ritas efter skissens ytor
-    FORMER[form](kropp, e, klar); klar();
+    byggHel(form, kropp, e, klar, () => { klar(); satt(mata(p, form, kropp, stall)); lagd = ''; if (senast) api.rita(...senast); }, iScenen);
+  };
+  const mata = (p, form, kropp, stall) => {
     const matt = new THREE.Box3().setFromObject(kropp), storlek = matt.getSize(new THREE.Vector3()), vrid = VRIDNING[form] ?? 0.5;
     kropp.rotation.y = vrid;
     const vriden = new THREE.Box3().setFromObject(kropp, true).getSize(new THREE.Vector3()).x; // så bred är figuren på skärmen
@@ -53,7 +71,7 @@ export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut,
     stall.add(kropp); stall.visible = false; (s ? s.plan : grupp).add(stall);
     return { ...p, kropp, stall, vrid, matt: Math.max(storlek.x, storlek.z, matt.max.y), bredd: vriden * NARA, hojd: matt.max.y * NARA, fot: v1 > v0 ? [(v0 + v1) / 2 * NARA, (v1 - v0) / 2 * NARA] : [0, vriden * NARA / 2], material, xy: s?.xy(p.at) };
   };
-  const figurer = platser.map(bygg), sista = bygg({ ...platser.find(p => p.id === slut.id), start: slut.start });
+  const figurer = platser.map(() => null); let sista = null;
   const kvar = Math.max(-1, platser.findLastIndex(p => p.start <= slut.start)); // är seriens egen händelse den sista platsen står figuren kvar utan att resa sig igen
   // Ett tunt streck från punkten till figurens fot visar vilken plats figuren hör till
   const del = (geo, varden, ordning) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, depthWrite: false, ...varden })); m.renderOrder = ordning; return m; };
@@ -62,7 +80,8 @@ export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut,
     for (const [farg, tjock, ordning] of [[0x14202b, 4, 11.5], [0xe9d9ae, 1.8, 11.6]]) { const m = del(new THREE.PlaneGeometry(1, 1), { color: farg }, ordning); m.userData.tjock = tjock; streck.add(m); } streck.visible = skugga.visible = false; s.plan.add(streck, skugga);
     return { streck, skugga };
   };
-  const egen = s && mark(), marken = s && flera ? figurer.map(f => f && mark()) : []; // en för figuren som står ensam, och i samtidigheten en var
+  let lagd = '';
+  const egen = s && mark(), marken = s && flera ? platser.map(p => FORMER[data.byId[p.id].figure] && mark()) : []; // en för figuren som står ensam, och i samtidigheten en var
   const goms = m => { if (m) m.streck.visible = m.skugga.visible = false; };
   let nu = null, knappar = 0; // knappar: underkanten på knappraden överst, som en hög karta på bred skärm går in under
 
@@ -118,7 +137,7 @@ export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut,
   };
 
   // Samtidigheten på bred skärm. Platserna räknas om bara när kartan har flyttats eller skalats, för skyltarnas mått läses ur sidan
-  let lagd = '', stallen = [];
+  let stallen = [];
   const ritaFlera = (ms, px, inne) => {
     if (nu) { nu.stall.visible = false; nu = null; goms(egen); }
     const mitt = globe.project(s.punkt(0, 0)), nyckel = [px, mitt.x, mitt.y].map(v => v.toFixed(4)).join() + platser.map(p => p.matt()[0]);
@@ -140,12 +159,13 @@ export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut,
     }
   };
 
-  return {
+  const api = {
     /** px: en bildpunkt i scenens mått. inne: hur långt kartan har tonats in, 0–1. */
     rita(ms, px, inne) {
+      senast = [ms, px, inne];
       if (flera && s && !smal()) { ritaFlera(ms, px, inne); return; }
       if (lagd) { lagd = ''; for (const [i, f] of figurer.entries()) if (f) { f.stall.visible = false; goms(marken[i]); } } // skärmen har blivit smal medan flera syntes
-      const i = platser.findLastIndex((p, k) => ms >= p.start && (!flera || figurer[k])), f = ms >= slut.start && platser[kvar]?.id !== slut.id ? sista : figurer[i];
+      const i = platser.findLastIndex((p, k) => ms >= p.start && (!flera || FORMER[data.byId[p.id].figure])), f = ms >= slut.start && platser[kvar]?.id !== slut.id ? sista : figurer[i];
       if (nu !== f) { if (nu) nu.stall.visible = false; nu = f ?? null; knappar = document.querySelector('.top-actions')?.getBoundingClientRect().bottom ?? 0; }
       if (!f) { goms(egen); return; }
       f.stall.visible = inne > 0.5;
@@ -174,4 +194,7 @@ export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut,
       });
     },
   };
+  platser.forEach((p, i) => bygg(p, f => { figurer[i] = f; }));
+  bygg({ ...platser.find(p => p.id === slut.id), start: slut.start }, f => { sista = f; });
+  return api;
 }
