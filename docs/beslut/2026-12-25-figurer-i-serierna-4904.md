@@ -71,9 +71,8 @@ Källorna öppnades 2026-12-25 och raderna är faktagranskade av historiker.
 | `silver-trophy` | Sydamerikanska mästerskapet 1916 | Wikipedia: silverpokal, köpt 1916 (en annan sida säger tillverkad 1916–1917) | Formen är tecknad. Träsockeln är från efter 1979 och utelämnad |
 | `oval-stadium` | Montevideo 1930 | Händelsens bild: ovala läktare i ringar. Wikipedia: tornet Torre de los Homenajes | Tornets balkonger är utelämnade och tornet står strax utanför läktaren |
 | `bowl-trophy` | Asian Cup 1956 | Wikipedia: skål på rund fot, i bruk 1956–2015 | Källan anger inte materialet; silverfärgen är tecknad |
-| `football-goal` | Khartoum 1957, Guangzhou 1991, Yokohama 2002, Johannesburg 2010 | | 1957 års pokal var av silver och liknade FA-cupens; här visas mål och boll. Bollen är brun för 1957, eftersom bollar med svarta och vita fält är yngre |
+| `football-goal` | Khartoum 1957, Guangzhou 1991, Yokohama 2002, Johannesburg 2010, Libreville 2012 | | Pokalen i Libreville visas inte, för ingen öppnad källa visar dess form. 1957 års pokal var av silver och liknade FA-cupens; här visas mål och boll. Bollen är brun för 1957, eftersom bollar med svarta och vita fält är yngre |
 | `cylinder-trophy` | Abidjan 1984 | Wikipedia: cylinder med ringar och karta, i bruk 1980–2000 | Kartan är utelämnad, färgen är tecknad. Handtagen och foten är tecknade efter foton |
-| `gilded-trophy` | Libreville 2012 | Wikipedia: förgylld pokal från 2001 | Formen är kraftigt förenklad |
 | `ancient-stadium` | Olympia | Wikipedia och Foundation of the Hellenic World: bana av packad lera, startlinjer, vallar, välvd gång, domarplats i söder | Visar stadion i senare skick, inte 776 f.Kr.; det står i bildtexten. Banan är förkortad och vallarna är tecknade |
 | `medal-branch` | Aten 1896 | Wikipedia: segraren fick silvermedalj och olivkvist | Medaljens motiv är utelämnat |
 | `ring-flag` | Antwerpen 1920 | Händelsens egen källa: flaggan med fem ringar hissades för första gången | |
