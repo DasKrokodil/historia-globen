@@ -132,6 +132,7 @@ js/figurer-seder.js           provläget 3D-figurer: seder, högtider och folktr
 js/figurer-landskap.js        provläget 3D-figurer: landskap, berg, vulkaner, vägar och tunnlar (#4906)
 js/figurer-minnen.js         3D-figurer för de stilla minnena och spridningarna: grindbyggnaden i Auschwitz-Birkenau, Berlinmuren, en valurna, vaccinationsnålen mot smittkoppor, ruinen i Hiroshima, stenpelaren i Nagasaki, World Trade Centers torn, skolhuset Tuol Sleng, fortet i Ouidah, galären, influensaviruset och lerkärlet (#4904)
 js/figurer-vandrare.js       vandraren med käpp i Ibn Battutas resa, vald av DasKrokodil (#4901)
+js/figurer-pestdoktorn.js    läkaren med näbbmask efter gravyren från 1656, i animationen av pesten i Rom (#4964)
 js/figurer-mark.js           provläget 3D-figurer: hur en stilla figur står på marken, lutning och skugga (#4906)
 js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
@@ -301,7 +302,7 @@ data/watch-kanaler.json godkända kanal-id:n för valfria filmtips på händelse
 data/funfacts.json    fun facts, kopplade till händelser
 data/overraska.json     fun facts som Överraska mig hoppar över, med skäl (provläge, #4459)
 data/missuppfattningar.json  vanliga historiska missuppfattningar och var de kom ifrån (#838); visas i faktarutan för händelserna i events och i quizet (Sant eller myt?, #846)
-data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal
+data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal; exclude: händelser som aldrig används i quizet (#4981)
 data/resa.json        Tidsresenärens regelvärden och resmål (händelse-id, inga egna fakta, #472)
 data/resa-ljud.json   språkspelets ljudklipp, fylls av tools/ljud_sprak.py (ljudfiler i audio/resa/, #472)
 tools/ljud_sprak.py   hämtar språkspelets ljudklipp, körs av arbetsflödet Hämta språkljud (#472)

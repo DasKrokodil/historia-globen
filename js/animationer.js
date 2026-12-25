@@ -30,6 +30,7 @@ const SCENER = {
   minne: () => import('./animationer/minne.js'),
   raket: () => import('./animationer/raket.js'),
   uppfart: () => import('./animationer/uppfart.js'),
+  flygningar: () => import('./animationer/flygningar.js'),
   manfard: () => import('./animationer/manfard.js'),
   satellit: () => import('./animationer/satellit.js'),
   sjoslag: () => import('./animationer/sjoslag.js'),

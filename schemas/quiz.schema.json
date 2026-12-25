@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quizets frågor och undantag (data/quiz.json, #846, #4981)",
+  "type": "object",
+  "required": [
+    "schema",
+    "questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "historia-globen/quiz@1"
+    },
+    "note": {
+      "type": "string"
+    },
+    "exclude": {
+      "type": "array",
+      "description": "Händelse-id som aldrig används i quizet eller Dagens fråga (docs/beslut/2026-12-25-quiz-undantag-4981.md)",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "events"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "first",
+              "closer",
+              "order"
+            ]
+          },
+          "events": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "string"
+            }
+          },
+          "minGap": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 49
+          }
+        }
+      }
+    }
+  }
+}

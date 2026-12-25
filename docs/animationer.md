@@ -16,7 +16,7 @@ En animation över en händelse där människor dog i stort antal får `"tragedy
 | `js/animationer/bana.js` | Rena hjälpfunktioner: mjuk övergång, läget på en bana vid en viss minut, vilket steg som gäller |
 | `js/animationer/luftexplosion.js` | Varianten av `meteor` för en explosion som ingen mätte (`burst` i track): beräknad bana, en kil för hållen som källorna ger, en cirkel lika stor som den fällda skogen och avstånd i stället för klockslag (Tunguska 1908) |
 | `js/animationer/kropp.js` | Motorn för en kropp i bana: mjuk kurva genom källans punkter, spåret bakom och kroppen med svans (`manfard.js`). `komet.js`, `meteor.js` och `luftexplosion.js` använder kurvan och spåret och hämtar kroppen i `js/figurer-himmel.js` |
-| `js/animationer/skiss.js` | En förstorad skiss i en mörk ruta på kartan: botten, linjer, skyltar och kamera. Används av `raket.js`, `uppfart.js` och `manfard.js` |
+| `js/animationer/skiss.js` | En förstorad skiss i en mörk ruta på kartan: botten, linjer, skyltar och kamera. Används av `raket.js`, `uppfart.js`, `flygningar.js` och `manfard.js` |
 | `js/animationer/slagfalt.js` | Scenen för slagen i tidsålderns stil; `tidsstil.js` äger stilarna och `js/figurer-trupper.js` trupperna och skeppen |
 | `js/animationer/narbild.js` | Ställer upp en 3D-figur på klotet och räknar kamerans läge nära den (`luta`, `naraKamera`); scenen sätter `narbild: true` och `kortRuta: true` |
 | `js/animationer/sjoslag.js` | Slaget vid Midway i 3D: en egen scen per steg på öppet hav |
@@ -35,7 +35,7 @@ En ny animation av en sort som redan finns behöver ofta bara en post och en bef
 ## Rörelsetyper
 En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt allt som skiljer händelserna åt ligga i posten (`track`, `steps`, `caption`). Då blir nästa händelse av samma sort bara en ny post med samma `scene`. Skriv därför aldrig årtal, platsnamn eller mätvärden i scenens kod.
 
-`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `uppfart`, `manfard`, `askmoln`, `balte`, `serie` och `samtidighet` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
+`manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `uppfart`, `flygningar`, `manfard`, `askmoln`, `balte`, `serie` och `samtidighet` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
 
 `slagfalt` (ett slag i tidsålderns stil) är också byggd, se avsnittet längre ned.
 
@@ -54,6 +54,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Långsam spridning utan känd väg (byggd) | `omraden` | latitud, longitud, radie i km, från och till vilket år området nås | ungefärliga områden och årtal, helst med spann | Bantuexpansionen |
 | En arts utbredning (byggd) | `omraden` med `tone` | som ovan, och från och till vilket år arten försvinner ur området | daterade fynd, och helst ett daterat slut | Neandertalare, Homo sapiens, ullhårsmammut |
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
+| Korta flygningar i samma skala (byggd) | `flygningar` | klockslag, sekunder, längd, största höjd (meter) | tid och längd för varje flygning | Bröderna Wright 1903 |
 | Skuggan av en pinne på två platser (byggd) | `skugga` | latitud, longitud, del av varvet, avstånd | vinkeln eller delen av varvet, och avståndet | Eratosthenes cirka 240 f.Kr. |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
 | Slag i tidsålderns bildstil (byggd) | `slagfalt` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget, utfallet och hur trupperna såg ut | Cannae 216 f.Kr., Salamis 480 f.Kr., Hattin 1187, Crécy 1346, Panipat 1526, Nagashino 1575, Hansan 1592, Gettysburg 1863, Riachuelo 1865, Isandlwana 1879, Adwa 1896, El Alamein 1942, Inchon 1950 |
@@ -194,7 +195,8 @@ En sjukdom eller en uppfinning som når plats efter plats. Digerdöden är förl
 - Skenet är lika stort överallt och har ingen kant. Bågen är streckad och går i luften. Skriv i `caption` att skenet inte visar hur långt smittan nådde och att bågen inte är vägen.
 - `camera` har månad, latitud, longitud och zoom. `places` med `wide` får bara en prick på smal skärm, och där visar skyltarna bara året (kort månad om berättelsen ryms inom tre år).
 - Inga dödstal i rutan eller på kartan. De står i händelsens kort, med källa.
-- **Uppfinningar** (#4964, [beslut](beslut/2026-12-25-animationer-uppfinningar-4964.md)): papperet (`cai-lun-papper`) och webben (`www`) är förlagorna. Platser vars tid är ett spann, ett sekel eller osäker får `time` i `places`: skylten visar den texten i stället för månaden eller året, och `month` styr bara ordningen. Utan `tragedy` är bildtexten hopfälld i mobil. En figur ur `js/figurer-verk.js` läggs till i `UR_VERK` i scenen.
+- **Uppfinningar** (#4964, [beslut](beslut/2026-12-25-animationer-uppfinningar-4964.md)): papperet (`cai-lun-papper`) och webben (`www`) är förlagorna. Platser vars tid är ett spann, ett sekel eller osäker får `time` i `places`: skylten visar den texten i stället för månaden eller året, och `month` styr bara ordningen. Utan `tragedy` är bildtexten hopfälld i mobil. En figur ur `js/figurer-verk.js` läggs till i `FLER` i scenen.
+- **Pesten i Rom 1656** (`pesten-i-rom-1656`, [beslut](beslut/2026-12-25-pestdoktorn-rom-1656.md)): läkaren med näbbmask (`js/figurer-pestdoktorn.js`) kommer i steget om gravyren, och nästa steg säger att forskare är oense om masken. Använd figuren bara där en källa från platsen visar den: inte i London 1665 eller Marseille 1720.
 
 ## Signalen: `signal`
 Tre ljuspunkter, bokstaven S i morse, går gång på gång från avsändaren till mottagaren. Marconis radiosignal över Atlanten 1901 (`marconis-radiosignal-over-atlanten-1901`) är förlagan.
@@ -291,6 +293,9 @@ En punkt stiger längs en höjdskala och stannar där färden tog slut (Challeng
 
 ## Skissen: `raket`
 En flykt som är för liten för att synas på en jordglob ritas som en förstorad skiss från sidan, på en egen mörk botten vid händelsens plats. `rows` har två rader: starten och hela flykten (`seconds`, `height`, `distance`, `path`, `rocketLength`, i sekunder och meter). `bage` i `bana.js` räknar fram en båge som har exakt källans höjd, avstånd och längd. Flykten går i verklig tid. Skriv i `caption` att skissen är förstorad och att bågens form och riktning är förenklade.
+
+## Korta flygningar i samma skala: `flygningar`
+Några korta flygningar samma dag, i en förstorad skiss från sidan (bröderna Wright 1903, [beslut 2026-12-25](beslut/2026-12-25-scenen-flygningar.md)). `rows` har en rad per flygning: `minute` (klockslag i minuter efter midnatt), `seconds`, `distance` och `height` (meter, 0 = källan anger ingen höjd). `places[]` har ett namn per flygning. Varje flygning får en egen bana, och alla banor har samma skala och samma fart (`FORT` gånger verkligheten), så att både längd och tid går att jämföra. Alla längder utom den längsta skrivs med ≈. Tiderna då de börjar är `START` i scenen, så stegens `at` ska passa dem.
 
 ## Skuggan av en pinne: `skugga`
 Ett snitt genom jorden med två platser: solen rakt över den ena, en skugga vid den andra. `rows` har två rader: platsen med solen rakt över, och den andra med `part` (hur stor del av varvet vinkeln är, 50 = en femtiondel) och `stadia` (avståndet i källans mått). `places[0]` och `places[1]` är platsernas namn, `places[2]` solstrålarnas. `exaggerate` är hur många gånger större vinkeln ritas först; den krymper till rätt storlek innan sträckorna läggs runt jorden. Säg det i steget och i `caption`. Tiderna för strålar, skugga, vinkel och varv är `TIDER` i scenen, så stegens `at` ska vara desamma. Räkna inte om gamla mått till kilometer när källorna inte vet hur långt måttet var.
