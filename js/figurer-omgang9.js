@@ -1,4 +1,4 @@
-// Provläget 3D-figurer (#4906): nionde omgången äldre figurer: de sista föremålen. Regler som i js/figurer-verk.js: +y upp, +z fram,
+// Provläget 3D-figurer (#4906): nionde omgången äldre figurer: tio föremål till. Regler som i js/figurer-verk.js: +y upp, +z fram,
 // marken i y = 0, bredden ungefär 1, illustrationer och inga rekonstruktioner. Skrivtecken är bara streck. Kännetecknen, källorna och det
 // som är antaget: docs/beslut/2026-12-25-figurer-nionde-omgangen.md.
 import { THREE } from './globe.js';

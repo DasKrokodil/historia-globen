@@ -1,6 +1,6 @@
 # Provläget 3D-figurer: nionde omgången äldre figurer (#4906)
 
-Datum: 2026-12-25. Fortsätter [åttonde omgången](2026-12-25-figurer-attonde-omgangen.md) med samma regler, med stöd av DasKrokodils "Ja till #4929, rita om de äldre figurerna". Här är de tio sista föremålen i spåret "övriga föremål". Där källorna är tunna visas mindre än förut.
+Datum: 2026-12-25. Fortsätter [åttonde omgången](2026-12-25-figurer-attonde-omgangen.md) med samma regler, med stöd av DasKrokodils "Ja till #4929, rita om de äldre figurerna". Här är tio föremål till. Efter omgången återstår 25 äldre figurer med den gamla formen, bland annat byggnader, broar, cyklar och två rymdstationer. Där källorna är tunna visas mindre än förut.
 
 ## Fel som rättas
 - **Gabarnmung** visades med en hel yxa på skaft. Fyndet är en bit av en slipad yxa, och inget skaft är belagt.
