@@ -36,29 +36,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
       const kil = (x, y, v) => stenDel(fig, platt([[-0.12, 0.09], [0.12, 0.09], [0.025, -0.03], [0.012, -0.24], [-0.012, -0.24], [-0.025, -0.03]], 0.035), MORKT, x, y, 0.1, false).rotation.z = v;
       kil(-0.19, 0.76, 0); kil(0.15, 0.72, Math.PI / 2); kil(0.02, 0.38, -0.75);
     },
-    // Bevattningen: tre blå fåror genom en brun ruta, lutad mot betraktaren
-    'irrigation-channels'(fig) {
-      sockel(fig, 0.8, 0.5, 0x6e5236);
-      const g = new THREE.Group(); g.position.set(0, 0.36, 0); g.rotation.x = 0.55; fig.add(g);
-      stenDel(g, lada(1.1, 0.12, 0.82), 0x9a6c3f, 0, 0, 0);
-      stenDel(g, lada(1.1, 0.02, 0.1), BLATT, 0, 0.065, -0.33, false);
-      for (const x of [-0.32, 0, 0.32]) {
-        stenDel(g, lada(0.11, 0.02, 0.68), BLATT, x, 0.07, 0.07, false);
-        for (const s of [-1, 1]) for (let i = 0; i < 3; i++) stenDel(g, new THREE.ConeGeometry(0.04, 0.12, 5), GRONT, x + s * 0.12, 0.12, -0.14 + i * 0.22, false);
-      }
-      stenDel(fig, lada(0.14, 0.3, 0.14), 0x6e5236, 0, 0.18, -0.12);
-    },
-    // Kopparsmältningen: liten schaktugn med orange droppe
-    'shaft-furnace'(fig) {
-      sockel(fig, 1.0, 0.6, 0xb7a380);
-      stenDel(fig, stolpe(0.19, 0.36, 0.82, 10), LERA, -0.06, 0.48, 0);
-      stenDel(fig, new THREE.TorusGeometry(0.19, 0.045, 6, 18), 0x8a4f2c, -0.06, 0.89, 0, false).rotation.x = Math.PI / 2;
-      stenDel(fig, new THREE.ConeGeometry(0.14, 0.34, 7), 0xf2872a, -0.06, 1.06, 0, false);
-      stenDel(fig, halvklot(0.14), SVART, -0.06, 0.07, 0.31, false).scale.z = 0.5;
-      const eld = 0xff8a1e;
-      klot(fig, 0.11, eld, 0.34, 0.2, 0.25, [1, 1, 1]).material.emissive.set(0x7a3000);
-      stenDel(fig, new THREE.ConeGeometry(0.095, 0.2, 10), eld, 0.34, 0.34, 0.25, false).material.emissive.set(0x7a3000);
-    },
     // Järnframställningen: städ på en stubbe
     anvil(fig) {
       stenDel(fig, stolpe(0.27, 0.32, 0.34, 10), TRA, 0, 0.17, 0);

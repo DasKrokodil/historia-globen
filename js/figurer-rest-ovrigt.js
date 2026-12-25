@@ -146,14 +146,5 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       platta(fig, [[-0.02, 0.56], [-0.02, 0.69], [0.16, 0.69], [0.22, 0.81], [0.3, 0.76], [0.23, 0.72], [0.2, 0.56], [0.16, 0.56], [0.16, 0.62], [0.03, 0.62], [0.03, 0.56]], 0.012, ROTT, 0.027, false);
       platta(fig, [[0.01, 0.48], [0.09, 0.45], [0.3, 0.45], [0.4, 0.52], [0.31, 0.37], [0.09, 0.37]], 0.012, BLATT, 0.027, false);
     },
-    // El'gygytgyn: rund kraterring med en sjö
-    'crater-lake'(fig) {
-      stenDel(fig, stolpe(0.6, 0.63, 0.05, 18), 0x8a8a6a, 0, 0.025, 0);
-      const profil = [[0.56, 0.05], [0.45, 0.24], [0.38, 0.22], [0.3, 0.09]];
-      stenDel(fig, new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 18), 0x8d7d66, 0, 0, 0).material.side = THREE.DoubleSide;
-      stenDel(fig, stolpe(0.33, 0.33, 0.03, 18), BLATT, 0, 0.09, 0, false);
-      ror(fig, [0.5, 0.95, -0.2], [0.17, 0.52, -0.07], 0.01, 0xf08a2e, 0.075);
-      klot(fig, 0.1, 0x4a3a28, 0.14, 0.48, -0.06, [1, 1, 1], true);
-    },
   };
 }

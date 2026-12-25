@@ -93,17 +93,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
       kugg(0.36, 0.3, 0.05, 0.17, 14);
       kugg(0.32, 0.82, -0.03, 0.12, 11);
     },
-    // MeerKAT: tre vita paraboler på pelare
-    'dish-array'(fig) {
-      stenDel(fig, stolpe(0.62, 0.68, 0.05, 10), 0xb08a5a, 0, 0.025, 0);
-      for (const [x, z, s] of [[-0.38, 0.05, 0.8], [0.06, -0.2, 0.7], [0.36, 0.16, 1]]) {
-        ror(fig, [x, 0.04, z], [x, 0.4 * s, z], 0.035 * s, VITT);
-        const skal = stenDel(fig, new THREE.SphereGeometry(0.34 * s, 18, 6, 0, Math.PI * 2, 0, Math.PI / 3.2), VITT, x, 0.4 * s, z, false);
-        skal.material.side = THREE.DoubleSide; skal.rotation.x = Math.PI + 0.7;
-        skal.position.add(new THREE.Vector3(0, 0.34 * s, 0).applyEuler(skal.rotation).negate()).y += 0.02;
-        ror(fig, [x, 0.4 * s, z], [x, 0.4 * s + 0.2 * s, z + 0.17 * s], 0.008, JARN);
-      }
-    },
     // Spirit of St. Louis: enmotorigt silverfärgat högvingat plan
     monoplane(fig) { flygplan(fig, 0xc3cbd2, 0xc3cbd2, [0]); },
     // Southern Cross: tremotorigt, mörkblå kropp och ljus vinge (fotot är svartvitt, färgerna är en tolkning)

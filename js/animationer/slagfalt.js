@@ -37,7 +37,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
   const FANA = smal() ? 0.15 : 0.115, fanor = [0, 1].map(i => { const map = new THREE.CanvasTexture(fana(stil, i, 96)); map.colorSpace = THREE.SRGBColorSpace; markgeo.addEventListener('dispose', () => map.dispose()); return new THREE.SpriteMaterial({ map, transparent: true, depthTest: false }); });
   const enheter = T.units.map((u, nr) => {
     const F = FIGURER[u.figure], [bred, djup] = u.size, n = Math.max(1, Math.round(bred * glest)), rader = djup > 1 ? Math.max(1, Math.round(djup * glest)) : 1, r = slumpfro(nr + 3);
-    const gap = (u.gap ?? F.gap) / glest, st = F.hojd * STORLEK * E, antal = n * rader, flytande = F.flyter || F.hojd > 9, form = steg => truppform(u.figure, S.sidor[u.side], steg).clone(), geo = form(flytande ? 0.024 : smal() ? 0.046 : 0.036);
+    const gap = (u.gap ?? F.gap) / glest, st = F.hojd * STORLEK * E, antal = n * rader, flytande = F.flyter || (F.hojd > 9 && !F.rider), form = steg => truppform(u.figure, S.sidor[u.side], steg).clone(), geo = form(flytande ? 0.024 : smal() ? 0.046 : 0.036);
     const gang = new THREE.InstancedBufferAttribute(new Float32Array(antal * 4), 4); gang.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aGang', gang);
     const ton = hav && !F.flyter ? S.mark.grass : blek; // den som bleknar på land får markens färg, inte havets
     const grov = flytande ? geo : form(0.05); grov.setAttribute('aGang', gang); // konturen syns bara i kanten och klarar en grövre form
