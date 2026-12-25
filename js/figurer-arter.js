@@ -75,7 +75,7 @@ function* manniska(fig, { k, huvudform, R, klader, farger, ben = 'hud', fot = 'f
   ], 0.0108);
   const hv = led(bal, 0, bl + k.hals + R * 1.02, 0.014 + k.fram);
   yield* yta(hv, huvud([0, 0, 0], R, huvudform), 0.004);
-  const leder = { bal, huvud: hv, arm: [], underarm: [], ben: [], underben: [] };
+  const leder = { bal, huvud: hv, arm: [], underarm: [], ben: [], underben: [], fot: [] };
   // Vänster arm och ben är de högra spegelvända: samma ytor, halva arbetet
   const spegel = (till, fran) => { const g = led(till, 0, 0, 0); g.scale.x = -1; for (const m of fran.children) if (m.isMesh) g.add(m.clone()); };
   for (const s of [-1, 1]) {
@@ -87,19 +87,24 @@ function* manniska(fig, { k, huvudform, R, klader, farger, ben = 'hud', fot = 'f
     const b = led(fig, s * 0.062 * k.hoftbredd / 1.3, H, 0), lar = H - k.kna, vad = k.kna - k.vrist;
     if (forsta) yield* yta(b, [kr([[0, 0, 0, 0.074 * t], [0, -lar * 0.45, 0.006, 0.066 * t], [0, -lar, 0, 0.047 * t]], 0.03, ben)], 0.0095);
     const f = led(b, 0, -lar, 0);
-    if (forsta) yield* yta(f, [kr([[0, 0, 0, 0.047 * t], [0, -vad * 0.32, -0.014, 0.051 * t], [0, -vad, -0.006, 0.031 * t]], 0.014, ben),
-      kr([[0, -vad - 0.01, -0.026, 0.036 * t], [0, -vad - k.vrist * 0.45, 0.04, 0.034 * t, 1.15], [0, -vad - k.vrist * 0.66, 0.112, 0.024 * t, 1.5]], 0.02, fot)], 0.0085);
-    if (!forsta) for (const [g, n] of [[a, 'arm'], [u, 'underarm'], [b, 'ben'], [f, 'underben']]) spegel(g, leder[n][0]);
-    leder.arm.push(a); leder.underarm.push(u); leder.ben.push(b); leder.underben.push(f);
+    if (forsta) yield* yta(f, [kr([[0, 0, 0, 0.047 * t], [0, -vad * 0.32, -0.014, 0.051 * t], [0, -vad, -0.006, 0.031 * t]], 0.014, ben)], 0.0085);
+    const v = led(f, 0, -vad, 0);
+    if (forsta) yield* yta(v, [kr([[0, 0.018, -0.008, 0.036 * t], [0, -0.012, -0.024, 0.037 * t], [0, -k.vrist * 0.45, 0.04, 0.034 * t, 1.15], [0, -k.vrist * 0.66, 0.112, 0.024 * t, 1.5]], 0.02, fot)], 0.0085);
+    if (!forsta) for (const [g, n] of [[a, 'arm'], [u, 'underarm'], [b, 'ben'], [f, 'underben'], [v, 'fot']]) spegel(g, leder[n][0]);
+    leder.arm.push(a); leder.underarm.push(u); leder.ben.push(b); leder.underben.push(f); leder.fot.push(v);
   }
   const { sin, cos, max, PI } = Math;
   // Gången: ben och motsatt arm svänger, knäet böjs när foten förs fram, höften sjunker en aning i varje steg och kroppen lutar lite framåt. styrka 0: står med tyngden på ett ben
   fig.userData.ga = (fas, styrka = 1) => {
-    const st = 1 - styrka;
+    const st = 1 - styrka, vinkel = [];
     for (const i of [0, 1]) {
       const v = fas + i * PI, s = i ? 1 : -1;
       leder.ben[i].rotation.set(-0.4 * sin(v) * styrka - (i ? 0.12 * st : 0), 0, s * 0.02 + s * 0.05 * st * i);
       leder.underben[i].rotation.x = (0.12 + 0.78 * max(0, cos(v)) ** 1.6) * styrka + (i ? 0.2 * st : 0.02 * st);
+      // Foten: hälen först i marken, sedan plant, och hälen lyfter när kroppen har passerat
+      const lutning = leder.ben[i].rotation.x + leder.underben[i].rotation.x;
+      vinkel[i] = (0.34 * max(0, -sin(v)) ** 3 - 0.2 * max(0, sin(v)) ** 3 + 0.5 * lutning * max(0, cos(v))) * styrka;
+      leder.fot[i].rotation.x = vinkel[i] - lutning;
       leder.arm[i].rotation.set(0.42 * sin(v) * styrka + 0.05, 0, s * k.arm);
       leder.underarm[i].rotation.x = -(0.32 + 0.22 * max(0, -sin(v))) * styrka - 0.18 * st;
     }
@@ -107,7 +112,7 @@ function* manniska(fig, { k, huvudform, R, klader, farger, ben = 'hud', fot = 'f
     leder.huvud.rotation.set(-0.05 * styrka, -0.08 * sin(fas) * styrka + 0.12 * st, 0);
     const lyft = max(...[0, 1].map(i => { // den fot som står längst ner ska vara på marken
       const a = leder.ben[i].rotation.x, b = a + leder.underben[i].rotation.x;
-      return (H - k.kna) * cos(a) + (k.kna - k.vrist) * cos(b) + k.vrist * 0.97 * cos(b * 0.35);
+      return (H - k.kna) * cos(a) + (k.kna - k.vrist) * cos(b) + k.vrist * 0.97 * cos(vinkel[i]) + (vinkel[i] > 0 ? 0.115 : -0.045) * sin(vinkel[i]);
     }));
     for (const g of [bal, ...leder.ben]) g.position.y = lyft;
   };
@@ -121,7 +126,7 @@ export const ARTER = {
     k: { hoft: 0.69, kna: 0.35, vrist: 0.075, axel: 1.1, bage: 0.835, hand: 0.625, axelbredd: 0.152, axelfall: 0.012, hoftbredd: 1.62, brostbredd: 1.7, grov: 1.16, hals: 0.105, fram: 0.022, arm: 0.16 },
     R: 0.07, huvudform: NEANDERTAL,
     // Skinnet: ett enda osytt stycke som hänger från axlarna, med en vikt kant över bröstet
-    klader: H => [plagg([[0.42 - H, 0.205, 0.235, 0.012, 0.012], [0.56 - H, 0.202, 0.205, 0, 0.01], [0.7 - H, 0.192, 0.165, 0, 0.01], [0.86 - H, 0.182, 0.138, 0, 0.014], [0.98 - H, 0.186, 0.132, 0, 0.016], [1.09 - H, 0.17, 0.1, 0, 0.01], [1.145 - H, 0.09, 0.076, 0, 0.004]], { veck: { n: 7, djup: 0.02 }, del: 'skinn', k: 0.03 }),
+    klader: H => [plagg([[0.42 - H, 0.222, 0.272, 0.012, 0.012], [0.56 - H, 0.208, 0.226, 0, 0.01], [0.7 - H, 0.192, 0.165, 0, 0.01], [0.86 - H, 0.182, 0.138, 0, 0.014], [0.98 - H, 0.186, 0.132, 0, 0.016], [1.09 - H, 0.17, 0.1, 0, 0.01], [1.145 - H, 0.09, 0.076, 0, 0.004]], { veck: { n: 7, djup: 0.02 }, del: 'skinn', k: 0.03 }),
       plagg([[0.84 - H, 0.206, 0.158, 0, 0.008], [0.95 - H, 0.206, 0.152, 0, 0.012], [1.06 - H, 0.212, 0.13, 0, 0.01], [1.115 - H, 0.198, 0.106, 0, 0.006], [1.155 - H, 0.12, 0.084, 0, 0.004]], { veck: { n: 5, djup: 0.02, fas: 2 }, rot: [0, 0, 0.1], pos: [0.03, 0.005, 0], del: 'over', k: 0.02 })],
     farger: { hud: hud(0xaa7b59), lapp: hud(0x935f4c), oga: oga(0x2c1a10, 0.39, 0.1, 0.07), har: har(0x6b4426), skinn: skinn(0x6f5439, 0.6), over: skinn(0x8a6d4a, 0.75), fot: skinn(0x59442f, 0.4) },
   }) },
@@ -129,7 +134,7 @@ export const ARTER = {
   sapiens: { px: [130, 100], bygg: fig => manniska(fig, {
     k: { hoft: 0.77, kna: 0.41, vrist: 0.075, axel: 1.165, bage: 0.88, hand: 0.635, axelbredd: 0.138, axelfall: 0, hoftbredd: 1.28, brostbredd: 1.42, grov: 0.96, hals: 0.075, fram: 0.012, arm: 0.1 },
     R: 0.067, huvudform: SAPIENS, ben: 'ben', arm: 'skinn',
-    klader: H => [plagg([[0.58 - H, 0.162, 0.175, 0.004, 0.004], [0.7 - H, 0.152, 0.138, 0, 0.004], [0.86 - H, 0.128, 0.1, 0, 0.004], [0.92 - H, 0.127, 0.098, 0, 0.008], [1.05 - H, 0.146, 0.106, 0, 0.012], [1.15 - H, 0.136, 0.082, 0, 0.004], [1.205 - H, 0.066, 0.06, 0, 0]], { veck: { n: 6, djup: 0.009 }, del: 'skinn', k: 0.02 })],
+    klader: H => [plagg([[0.58 - H, 0.17, 0.2, 0.004, 0.004], [0.7 - H, 0.152, 0.138, 0, 0.004], [0.86 - H, 0.128, 0.1, 0, 0.004], [0.92 - H, 0.127, 0.098, 0, 0.008], [1.05 - H, 0.146, 0.106, 0, 0.012], [1.15 - H, 0.136, 0.082, 0, 0.004], [1.205 - H, 0.066, 0.06, 0, 0]], { veck: { n: 6, djup: 0.009 }, del: 'skinn', k: 0.02 })],
     farger: { hud: hud(0x6e4329), lapp: hud(0x6a3b30), oga: oga(0x140c08, 0.36, 0.13, 0.067), har: har(0x1f1713), skinn: skinn(0x9a7750, 0.45), ben: skinn(0x7a5d40, 0.4), fot: skinn(0x4d3a28, 0.4) },
   }) },
 };
