@@ -687,6 +687,19 @@
         "sv": "Källorna är inte överens om när sägnen utspelar sig: Live Science skriver tidigt 1700-tal, EBSCO mitten av 1700-talet. Beskrivningarna varierar också. Ofta har odjuret hästhuvud, horn och klövar, men svansen är omstridd. År 1909 kom en rad rapporter om iakttagelser och klövspår. Folkloristen Angus Kress Gillespie berättar att en affärsman i Philadelphia då målade en känguru grön, satte vingar på den och ställde ut den. Poddaren Brian Dunning skriver att det inte verkar finnas några samtida källor som kopplar Daniel Leeds eller hans fruar till en djävulsliknande gestalt.",
         "en": "The sources disagree on when the legend is set: Live Science says the early 1700s, EBSCO the mid-1700s. Descriptions vary too. The monster often has a horse's head, horns and hooves, but the tail is disputed. In 1909 there was a string of reports of sightings and hoofprints. The folklorist Angus Kress Gillespie relates that a Philadelphia businessman then painted a kangaroo green, put wings on it and exhibited it. The podcaster Brian Dunning writes that there seem to be no contemporary sources linking Daniel Leeds or his wives to a devil-like figure."
       },
+      "picture": {
+        "file": "images/vasen/jersey-devil-1909.webp",
+        "width": 614,
+        "height": 863,
+        "caption": {
+          "sv": "Jersey Devil i en tidning i Philadelphia, 1909. Upphovsperson okänd.",
+          "en": "The Jersey Devil in a Philadelphia newspaper, 1909. Artist unknown."
+        },
+        "credit": "Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Jersey_Devil_Philadelphia_Post_1909.jpg",
+        "checked": "2026-12-25"
+      },
       "review": "source-checked",
       "sources": [
         {
