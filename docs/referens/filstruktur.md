@@ -73,6 +73,7 @@ js/animationer/skyltlage.js  var platsens skylt står, samma uträkning för sky
 js/figurer-delar.js       byggdelarna till 3D-figurerna (del med mörk kant, låda, stolpe, halvklot), delas av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-skepp.js       3D-figurer av fartyg, byggda i kod: skattflottans skepp; används av provläget 3D-figurer och av scenen rutt (#4904)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
+js/figurer-farder.js         3D-figurerna till ruttanimationerna: det som färdas, en form per resa; används av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper som spelpjäser utan ansikte (#4695)
 js/figurer-vandrare.js       provläget 3D-figurer: vandraren med käpp, vald av DasKrokodil (#4901)
 js/figurer-mark.js           provläget 3D-figurer: hur en stilla figur står på marken, lutning och skugga (#4906)
