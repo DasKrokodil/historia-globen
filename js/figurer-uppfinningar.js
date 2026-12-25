@@ -50,14 +50,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, lada(1.14, 0.04, 0.04), TRA, 0, 0.85, 0);
       for (const [x, h] of [[-0.34, 0.5], [0.02, 0.56], [0.37, 0.46]]) stenDel(fig, lada(0.29, h, 0.015), VITT, x, 0.83 - h / 2, 0);
     },
-    // Enkel knapptelefon med skärm, som M-Pesa användes på
-    'mobile-phone'(fig) {
-      sockel(fig, 0.5, 0.3);
-      stenDel(fig, lada(0.4, 0.86, 0.12), SVART, 0, 0.5, 0);
-      stenDel(fig, lada(0.3, 0.32, 0.01), 0x9fd39a, 0, 0.7, 0.066, false);
-      for (let r = 0; r < 4; r++) for (let k = -1; k <= 1; k++) stenDel(fig, lada(0.075, 0.055, 0.01), 0xd8d4ca, k * 0.1, 0.43 - r * 0.085, 0.066, false);
-      stenDel(fig, stolpe(0.025, 0.025, 0.14, 8), SVART, 0.13, 1.0, 0);
-    },
     // Marconis radiomaster: två höga master med trådar emellan och ett litet hus
     'radio-masts'(fig) {
       stenDel(fig, stolpe(0.6, 0.68, 0.07, 10), 0x6d8850, 0, 0.035, 0);
