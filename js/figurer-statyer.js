@@ -48,7 +48,7 @@ export const statyer = {
     former: [...anlete([0, 0.72, 0.05], 0.135, { bred: 0.84, lang: 1.18, nasa: 0.75, lapp: 0.95 }),
       kedja([[0, 0.2, -0.03, 0.1, 1.5], [0, 0.4, 0, 0.066], [0, 0.6, 0.03, 0.06]], { k: 0.05 }), plagg([[0, 0.24, 0.13], [0.09, 0.27, 0.14], [0.19, 0.17, 0.11], [0.27, 0.075, 0.07]], { k: 0.04, del: 'kropp' }),
       plagg([[0.84, 0.128, 0.142, 0, 0.0], [1.05, 0.168, 0.182, 0, -0.03], [1.28, 0.205, 0.215, 0, -0.06], [1.3, 0.195, 0.205, 0, -0.06]], { rot: [-0.12, 0, 0], pos: [0, 0, 0.1], del: 'krona' })],
-    farger: { kropp: q => (q.y < 0.27 && q.y > 0.04 ? [hex(BLA), hex(GULD), hex(ROTT), hex(GULD)][Math.floor(((q.y + Math.hypot(q.x, q.z) * -0.35 + 1) / 0.022) % 4)] : hex(0xb78c68)), bryn: q => hex(Math.abs(q.y - 0.768) < 0.012 && Math.abs(q.x) > 0.015 ? SVART : 0xb78c68), oga: q => hex(Math.hypot(Math.abs(q.x) - 0.04, q.y - 0.734) < 0.013 ? SVART : 0xd8d0c0), lock: SVART, lapp: 0x9a5544,
+    farger: { kropp: q => (q.y < 0.27 && q.y > 0.04 ? [hex(BLA), hex(GULD), hex(ROTT), hex(GULD)][Math.floor(((q.y + Math.hypot(q.x, q.z) * -0.35 + 1) / 0.022) % 4)] : hex(0xb78c68)), bryn: q => hex(Math.abs(q.y - 0.772) < 0.005 && Math.abs(q.x) > 0.015 ? SVART : 0xb78c68), oga: q => hex(Math.hypot(Math.abs(q.x) - 0.04, q.y - 0.734) < 0.013 ? SVART : 0xd8d0c0), lock: SVART, lapp: 0x9a5544,
       krona: q => { const y = q.y + (q.z + 0.03) * 0.12; return hex(y > 1.03 && y < 1.075 ? GULD : BLA); } },
   }),
   // Tänkaren: sittande på en sten, hakan i handen
@@ -64,7 +64,7 @@ export const statyer = {
       kedja([[0.05, 0.1, -0.68, 0.025], [0.2, 0.04, -0.62, 0.025], [0.26, 0.035, -0.4, 0.025]], { k: 0.01 }),
       ...anlete([0, 0.6, 0.27], 0.105, { lang: 1.1, nasa: 0.35, oga: 0.8, oron: false }), kedja([[0, 0.35, 0.22, 0.1], [0, 0.5, 0.24, 0.085]], { k: 0.04 }),
       plagg([[0.38, 0.215, 0.055, 0, 0.2], [0.55, 0.195, 0.075, 0, 0.2], [0.68, 0.14, 0.12, 0, 0.225], [0.735, 0.09, 0.09, 0, 0.22]], { ring: { hojd: 0.032, djup: 0.006 }, k: 0.02, del: 'duk' })],
-    farger: { kropp: q => hex(0xc2a66f).map(v => v * (0.88 + 0.14 * brus(2, q.y * 28, 5))), duk: 0xb89a62 },
+    farger: { kropp: q => hex(0xc2a66f).map(v => v * (0.88 + 0.14 * brus(2, q.y * 28, 5))), duk: 0xb89a62, bryn: 0xc2a66f, lock: 0xa88f5e, oga: 0xb89d68, lapp: 0xb0955f },
   }),
   // Tutankhamuns mask: guld med blå ränder på huvudduken
   'pharaoh-mask': fig => {
@@ -75,7 +75,7 @@ export const statyer = {
         plagg([[0.5, 0.33, 0.09, 0, -0.04], [0.72, 0.345, 0.12, 0, -0.03], [0.95, 0.27, 0.19, 0, -0.01], [1.05, 0.2, 0.17, 0, -0.01], [1.1, 0.1, 0.09, 0, -0.01]], { ring: { hojd: 0.052, djup: 0.007 }, k: 0.01, del: 'duk' }),
         ...[-1, 1].map(d => kedja([[d * 0.235, 0.62, 0.08, 0.05, 1.4], [d * 0.2, 0.42, 0.14, 0.05, 1.4], [d * 0.19, 0.24, 0.15, 0.045, 1.4]], { k: 0.01, del: 'duk' })),
         lem([[0, 0.55, 0.27], [0, 0.43, 0.27], [0, 0.32, 0.27]], 0.024, 'skagg', 0.034), lem([[-0.03, 0.99, 0.19], [-0.035, 1.05, 0.23], [-0.03, 1.09, 0.22]], 0.018, 'kropp', 0.014), lem([[0.03, 0.99, 0.19], [0.035, 1.06, 0.23], [0.03, 1.08, 0.25]], 0.018, 'kropp', 0.01)],
-      farger: { kropp: 0xc09a48, duk: rand, krage: q => hex([BLA, 0xc09a48, 0x9b5a40][Math.floor(Math.hypot(q.x, q.y - 0.75) / 0.035) % 3]), skagg: BLA, bryn: BLA, lock: BLA, lapp: 0xb58c42, oga: q => hex(Math.hypot(Math.abs(q.x) - 0.068, q.y - 0.8) < 0.018 ? SVART : 0xdcd6c8) },
+      farger: { kropp: 0xc09a48, duk: rand, krage: q => hex([BLA, 0xc09a48, 0x9b5a40][Math.floor(Math.hypot(q.x, q.y - 0.75) / 0.035) % 3]), skagg: BLA, bryn: q => hex(Math.abs(q.y - 0.853) < 0.009 && Math.abs(q.x) > 0.02 ? BLA : 0xc09a48), lock: BLA, lapp: 0xb58c42, oga: q => hex(Math.hypot(Math.abs(q.x) - 0.068, q.y - 0.8) < 0.018 ? SVART : 0xdcd6c8) },
     });
   },
   // Pietà: sittande kvinna i vid dräkt med en liggande man över knäet

@@ -107,7 +107,7 @@ export function gemensamStil(fig, form) {
   if (!FRITT.has(form)) for (const c of fig.children) c.position.y -= lada.min.y; // det som stod på plattan ställs på marken
   fig.updateMatrixWorld(true);
   const golv = FRITT.has(form) ? -1 : 0, v = new THREE.Vector3(), c = new THREE.Color(), t = [];
-  fig.traverse(o => { if (o.isMesh && !o.material.map) ytor.push(o); });
+  fig.traverse(o => { if (o.isMesh && !o.material.map && !o.material.vertexColors) ytor.push(o); });
   for (const o of ytor) {
     const plan = PLANA_YTOR.has(form), fin = plan ? o.geometry : finare(o.geometry), g = fin.index ? fin.toNonIndexed() : fin.clone(), m = in1.clone().multiply(o.matrixWorld);
     mjukaNormaler(g, plan ? 0.99 : undefined);

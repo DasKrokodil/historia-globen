@@ -26,6 +26,7 @@ import { uppfinningarC } from './figurer-uppf-c.js';
 import { rymdOchTeknik } from './figurer-rymd-och-teknik.js';
 import { krigare } from './figurer-krigare.js';
 import { statyer } from './figurer-statyer.js';
+import { djur } from './figurer-djur.js';
 import { vandraren } from './figurer-vandrare.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 import { gemensamStil } from './figurer-stil.js';
@@ -160,15 +161,6 @@ const FORMER = {
       stenDel(fig, stolpe(0.035, 0.05, 0.62, 8), 0xf4efe4, x, 0.41, z);
       stenDel(fig, halvklot(0.055), 0xfbf7ee, x, 0.72, z, false);
     }
-  },
-  // Moai: en hög stenfigur med framskjutande panna, näsa och haka, på en plattform
-  moai(fig) {
-    stenDel(fig, lada(0.8, 0.1, 0.45), 0x7f7568, 0, 0.05, 0);
-    stenDel(fig, stolpe(0.19, 0.26, 0.38, 6), 0x8f8270, 0, 0.29, 0);
-    stenDel(fig, lada(0.32, 0.46, 0.26), 0x9d8f7b, 0, 0.71, 0);
-    stenDel(fig, lada(0.36, 0.08, 0.12), 0x8a7d6a, 0, 0.86, 0.13);
-    stenDel(fig, lada(0.08, 0.22, 0.12), 0xa89a85, 0, 0.71, 0.16);
-    stenDel(fig, lada(0.22, 0.07, 0.08), 0x8a7d6a, 0, 0.53, 0.14);
   },
   // Stora Zimbabwe: koniskt stentorn innanför en böjd mur
   'conical-tower'(fig) {
@@ -451,19 +443,6 @@ const FORMER = {
       a.quaternion.setFromUnitVectors(UP, d.normalize());
     }
   },
-  // Frihetsgudinnan: grön staty på hög sockel, facklan i höjd arm, taggig krona. Inget ansikte.
-  'torch-statue'(fig) {
-    const gron = 0x6fae9a;
-    stenDel(fig, lada(0.62, 0.12, 0.5), 0xb7ad9a, 0, 0.06, 0);
-    stenDel(fig, stolpe(0.2, 0.27, 0.42, 4), 0xc9bfa8, 0, 0.33, 0).rotation.y = Math.PI / 4;
-    stenDel(fig, stolpe(0.09, 0.17, 0.52, 8), gron, 0, 0.8, 0);
-    stenDel(fig, new THREE.SphereGeometry(0.085, 10, 8), gron, 0, 1.13, 0, false);
-    for (let i = -2; i <= 2; i++) stenDel(fig, new THREE.ConeGeometry(0.02, 0.1, 4), gron, Math.sin(i * 0.55) * 0.12, 1.13 + Math.cos(i * 0.55) * 0.12, 0, false).rotation.z = -i * 0.55;
-    stenDel(fig, stolpe(0.033, 0.045, 0.46, 6), gron, 0.18, 1.19, 0).rotation.z = -0.35;
-    stenDel(fig, stolpe(0.065, 0.03, 0.09, 8), gron, 0.265, 1.43, 0);
-    stenDel(fig, new THREE.ConeGeometry(0.05, 0.14, 8), 0xf2b632, 0.265, 1.54, 0, false);
-    stenDel(fig, lada(0.11, 0.17, 0.05), gron, -0.14, 0.9, 0.08).rotation.z = 0.3;
-  },
   // Faros fyr efter en senare teckning: tre våningar (fyrkantig, åttakantig, rund) på en muromgärdad grund, med eld
   lighthouse(fig) {
     const sten = 0xe4d9be;
@@ -534,7 +513,7 @@ const FORMER = {
 
 for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer, restRymd, restBygg, restOvrigt, restUnder, restSaknade, kanda, rymdOchTeknik]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
-Object.assign(FORMER, KRIGARE, statyer); // statyerna ersätter de enklare formerna i figurer-skulpturer.js (#4906)
+Object.assign(FORMER, KRIGARE, statyer, djur); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 // En stor att granska och bredvid en i brickans storlek i resan (34 px), ute på Atlanten, där inga markörer täcker dem. Platsen betyder inget: det är bara där man granskar figuren
 const VANDRARE_PX = 88, VANDRARE_LITEN = 34, VANDRARE_PLATS = [-34, 24], VANDRARE_LITEN_PLATS = [-21, 24], VANDRARE_VRID = -0.55; // snett från sidan: käppen och säcken syns
 

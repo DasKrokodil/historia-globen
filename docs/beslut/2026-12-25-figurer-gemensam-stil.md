@@ -16,5 +16,14 @@ Alla 342 former på `main` ritades på samma bakgrund, i samma ljus. Krigarna oc
 
 Stilen gäller automatiskt alla former i `js/figurer.js` som är byggda med `stenDel` med kant eller platta ytor. Figurer med egna skulpterade ytor ändras inte. Inga mått eller kännetecken är ändrade, så inga nya uppgifter behöver källa.
 
+## Omskulpterade figurer
+Människor, statyer och djur som var byggda av rör och klot räckte det inte att putsa. De är gjorda om som hela ytor med samma metod som krigarna, i samma ställning och med samma kännetecken som förut. Socklarna är borta, utom Kolossens fundament, Kristusstatyns berg och Monolitens trappsteg, som hör till verken.
+
+- **Statyer och skulpturer:** David (Michelangelo), Venus från Milo, Nike, Nefertiti, Tänkaren, Sfinxen, Tutankhamuns mask, Pietà, terrakottaarmén, Laokoongruppen, Venus från Willendorf, Lejonmänniskan, Kristusstatyn, Augustus, Diskuskastaren, David (Donatello), Apollo och Daphne, Teresas extas, Ifehuvudet, Beninplattan, Nokhuvudet, Olmekhuvudet, Amor och Psyche, Degas dansös, Monoliten, Dansande Shiva, Kungastatyn, Poseidon, Bältespännarna, Den lilla sjöjungfrun, Jason, Den fredlöse, Sankt Göran, Solvagnen, moai, Frihetsgudinnan, Kolossen på Rhodos, Zeus i Olympia, Lewiskungen, väktaren i San Agustín.
+- **Djur:** ko, lama, slädhund, kamel, mammut, hästhuvud.
+- **Övrigt:** teatermasker, hjärta, roddbåt, kören i sångarbågen. Människor i små scener har samma stenton på huvudet som krigarna, ingen hudfärg.
+
+Verken som är huvuden eller masker har enkla ansiktsdrag, eftersom dragen är verket. Regeln om inga ansiktsdrag gäller krigartyperna.
+
 ## Kvar
-Människor, statyer och djur som är byggda av rör och klot blir lugnare men ser fortfarande ut som dockor. De görs om var för sig i en egen pull request (#4906). Tavlor (`painting`) är oförändrade, eftersom de visar en bild i ram.
+Tavlor (`painting`) är oförändrade, eftersom de visar en bild i ram. Figurer i nya moduler (#4904) granskas när de är inne på `main`.

@@ -14,10 +14,10 @@ const kors = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[
  * grov tjockleken, byst kvinnobröst, delar ytans namn per kroppsdel (bal, ben, fot, arm, hand, huvud, har).
  */
 export function gestalt({ hoft, brost, huvud = null, fram = [0, 0, 1], blick = fram, ben = [], arm = [], s = 1, grov = 1, byst = 0, har = null, delar = {}, del = 'kropp' }) {
-  const upp = norm(plus(brost, hoft, -1)), sida = norm(kors(upp, fram)), fr = norm(kors(sida, upp)), d = n => delar[n] ?? del, ut = [], g = s * grov;
+  const upp = norm(plus(brost, hoft, -1)), sida = norm(kors(upp, fram)), fr = norm(kors(sida, upp)), d = n => delar[n] ?? (n === 'har' ? 'har' : del), ut = [], g = s * grov;
   const punkt = (p, h, sid, f, r) => [...plus(plus(plus(p, upp, h * s), sida, sid * s), fr, f * s), r * g];
   const led = (punkter, k, n) => ut.push(kedja(punkter, { k: k * s, del: d(n) }));
-  for (const t of [-1, 1]) led([punkt(hoft, 0, t * 0.04, -0.008, 0.074), punkt(mellan(hoft, brost, 0.36), 0, t * 0.028, 0.004, 0.066), punkt(mellan(hoft, brost, 0.74), 0, t * 0.05, 0.012, 0.078), punkt(brost, -0.012, t * 0.075, 0, 0.05)], 0.05, 'bal');
+  for (const t of [-1, 1]) led([punkt(hoft, 0, t * 0.04, -0.008, 0.074), punkt(mellan(hoft, brost, 0.36), 0, t * 0.028, 0.004, 0.066), punkt(mellan(hoft, brost, 0.74), 0, t * 0.05, 0.012, 0.078), punkt(brost, -0.012, t * 0.088, 0, 0.05)], 0.05, 'bal');
   if (byst) for (const t of [-1, 1]) led([punkt(mellan(hoft, brost, 0.72), 0, t * 0.056, 0.062, 0.043 * byst), punkt(mellan(hoft, brost, 0.68), 0, t * 0.056, 0.07, 0.04 * byst)], 0.02, 'bal');
   ben.forEach((b, i) => {
     if (!b) return;
