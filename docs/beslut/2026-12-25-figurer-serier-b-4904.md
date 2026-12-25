@@ -1,0 +1,21 @@
+# 3D-figurer till seriernas och samtidighetens animationer, andra halvan (#4904)
+
+**Datum:** 2026-12-25 · **Del av:** #4904. DasKrokodil 2026-12-25: "Så genomgången vill jag ha 3D figurer till animationerna" och "Gå igenom de andra händelserna oxå och skapa 3D figurer för dessa". Allt ligger bakom `?prova=figurer` och `?prova=animationer`, av som standard tills han har bedömt.
+
+## Beslut
+1. Varje animation får en figur av **föremålet eller byggnaden** händelsen handlar om. Inga människofigurer.
+2. Figuren hör till **sin egen händelse** (fältet `figure`). Den lånas aldrig ut till de andra platserna i serien: Ghanas flagga ska inte stå i Indonesien.
+3. Figurerna är illustrationer. Det som källan inte beskriver är förenklat, och står i tabellen.
+4. **Slaveriets avskaffande och självständigheterna:** bara ett sakligt föremål från tiden, lagen eller flaggan. Inga brutna kedjor, knutna nävar eller segergester.
+5. Finns en form redan används den. Jordbrukets början (`grain-ear`), Lumière (`film-projector`), Angkor Wat (`temple-towers`) och Mohenjo-daro (`well-and-drain`) är oförändrade.
+
+## Formerna
+| Form | Händelse | Bygger på | Förenklat |
+|---|---|---|---|
+| `cloister-court` | `san-marcos-universitet-1551` | [Wikipedia](https://en.wikipedia.org/wiki/National_University_of_San_Marcos): undervisningen började i dominikanernas kloster Rosario | En klostergård i allmänhet, inte en avbildning av klostret i Lima |
+| `ghana-flag` | `ghanas-sjalvstandighet` | [Wikipedia](https://en.wikipedia.org/wiki/Flag_of_Ghana): rött, guld och grönt med svart stjärna, antagen den 6 mars 1957, formgiven av Theodosia Okoh | Stången och vågen i tyget |
+| `signed-law` | `lei-aurea-1888` | [Wikipedia](https://en.wikipedia.org/wiki/Lei_%C3%81urea): en handskriven lag med två paragrafer, undertecknad den 13 maj 1888 | Texten är streck och namnteckningen är påhittad som form. Pulpet och penna är tillagda |
+| `brazil-1822-flag` | `brasiliens-sjalvstandighet` | [Wikipedia](https://en.wikipedia.org/wiki/Flag_of_Brazil): grön duk med gul romb och vapen, från den 18 september 1822 | Vapnet är bara antytt som en sköld. Flaggan antogs elva dagar efter förklaringen den 7 september |
+
+## Varför inte en triumfbåge för Ghana
+Black Star Square stod färdigt först 1961 enligt [Wikipedia](https://en.wikipedia.org/wiki/Black_Star_Square). Flaggan hör till dagen händelsen handlar om.
