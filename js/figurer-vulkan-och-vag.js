@@ -103,13 +103,14 @@ export function vulkanOchVag() {
       const rita = moln(fig, { fran: [0, 0.18, 0.02], topp: 1.15, tjock: 0.085, farg: VITANGA, paraply: [[0.68, 0.3, 0.07], [1.02, 0.46, 0.09]] });
       klar(fig, (u, efter, ms) => { rita(u, ms); mitten.position.y = 0.04 - 0.16 * efter; mitten.visible = efter < 0.98; for (const [o, l] of oar) o.scale.set(0.85 - 0.25 * efter, 1, 2.3 * l * (1 - 0.45 * efter)); });
     },
-    // Vesuvius 79: ett brett berg med en gammal, öppen kaldera i toppen, och ett moln som en pinje: en hög stam som grenar ut sig. Sedan rasar delar av molnet nedför sidorna
+    // Vesuvius 79: ett brett berg med en öppen kaldera i toppen (hur det såg ut före är osäkert), och ett moln som en pinje: en hög stam som grenar ut sig. Sedan rasar delar av molnet nedför sidorna
     'eruption-vesuvius'(fig) {
       stenDel(fig, stolpe(0.6, 0.64, 0.05, 18), GRONT, 0, 0.025, 0);
       stenDel(fig, stolpe(0.2, 0.56, 0.27, 13), 0x6f6350, 0, 0.18, 0);
       stenDel(fig, stolpe(0.13, 0.13, 0.012, 13), GLOD, 0, 0.32, 0, false);
       for (let i = 0; i < 8; i++) { const v = Math.PI - 1.35 + i / 7 * 2.7; stenDel(fig, stolpe(0.03, 0.065, 0.09 + 0.02 * Math.sin(i * 2), 6), BERG, Math.sin(v) * 0.17, 0.35, Math.cos(v) * 0.17, false); } // kalderans högre kant i norr
       const rita = moln(fig, { fran: [0, 0.32, 0], topp: 1.25, tjock: 0.06, farg: GRAASK, paraply: [[1.12, 0.34, 0.08], [1.25, 0.46, 0.09]] });
+      fig.userData.efterVid = 2775; // det första raset kom kl. 18.45, knappt sex timmar in (data/animationer/vesuvius-79.json)
       const strommar = Array.from({ length: 18 }, (_, i) => ({ v: i * 2.4, del: (i % 6 + 1) / 6, m: boll(fig, 1, 0xa39a8e) }));
       klar(fig, (u, efter, ms) => {
         rita(u, ms);
@@ -140,7 +141,7 @@ export function vulkanOchVag() {
       const rita = moln(fig, { fran: [0, 0.46, 0], topp: 1.15, tjock: 0.1, farg: VITANGA, paraply: [[1.15, 0.52, 0.11]] });
       klar(fig, (u, efter, ms) => { rita(u, ms); berg.material.color.copy(gron).lerp(gra, efter); topp.position.y = 0.415 - 0.15 * efter; topp.visible = efter < 0.98; });
     },
-    // Campi Flegrei för cirka 40 000 år sedan: ingen vet hur området såg ut före, så marken är platt. Efteråt har den sjunkit till en vid, avlång kaldera
+    // Campi Flegrei för cirka 40 000 år sedan: vi har ingen källa för hur området såg ut före, så marken är platt. Efteråt har den sjunkit till en vid, avlång kaldera
     'eruption-campi-flegrei'(fig) {
       stenDel(fig, stolpe(0.62, 0.64, 0.04, 24), 0x4c4038, 0, 0.02, 0);
       const kant = new THREE.Shape(); kant.absellipse(0, 0, 0.62, 0.62, 0, Math.PI * 2);

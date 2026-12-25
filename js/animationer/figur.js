@@ -18,9 +18,9 @@ export function figurPlats(post, handelse) {
   if (post.scene === 'nedfall') return [rows[0][columns.indexOf('lon')], rows[0][columns.indexOf('lat')]];
   return origin ? [origin[1], origin[0]] : handelse.location.coordinates;
 }
-/** Hur nära kameran är, 1–0, hur långt utbrottet har nått och hur mycket som har rasat, vid ms. start är play[0]. */
-export function figurVid(ms, start) {
-  return { nara: 1 - mjuk(start - UT, start, ms), utbrott: kl((ms - 900) / (start - UT - 900)), efter: mjuk(start, start + 3000, ms) };
+/** Hur nära kameran är, 1–0, hur långt utbrottet har nått och hur mycket som har rasat, vid ms. start är play[0], och vid är hur långt efter den raset börjar. */
+export function figurVid(ms, start, vid = 0) {
+  return { nara: 1 - mjuk(start - UT, start, ms), utbrott: kl((ms - 900) / (start - UT - 900)), efter: mjuk(start + vid, start + vid + 3000, ms) };
 }
 
 export function medFigur(skapa, args) {
@@ -50,7 +50,7 @@ export function medFigur(skapa, args) {
     ...inre,
     utanSken: true, // händelsens färgade sken skulle ligga runt vulkanen
     rita(ms) {
-      const v = figurVid(ms, start);
+      const v = figurVid(ms, start, fig.userData.efterVid);
       nara = v.nara;
       slut = ms >= post.duration;
       fig.userData.rorelse(v.utbrott, v.efter, ms);
