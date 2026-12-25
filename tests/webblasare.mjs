@@ -4224,6 +4224,7 @@ async function run(browser, vp) {
       { id: 'homo-erectus-ngandong', scen: 'omraden', ar: -99999 },
       { id: 'denisovaner', scen: 'omraden', ar: -99999 },
       { id: 'mammutar-wrangel', scen: 'omraden', ar: -2999 },
+      { id: 'moafaglarna-dor-ut', scen: 'omraden', ar: 1300 },
       { id: 'de-sista-jattehjortarna', scen: 'omraden', ar: -5708 },
       { id: 'de-sista-grottbjornarna', scen: 'omraden', ar: -21957 },
       { id: 'samalas-utbrottet-1257', scen: 'nedfall', ar: 1257 },

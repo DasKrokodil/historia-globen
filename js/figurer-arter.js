@@ -4,7 +4,7 @@
 // känd individ: skallens och ansiktets form följer fossilen. Homo
 // sapiens hud och hår följer DNA från istidens Europa och Sibirien; neandertalarens toner och allt annat är gissningar. Källorna står i beslutsfilen.
 import { THREE } from './globe.js';
-import { brus, kedja } from './jordens-skulptur.js';
+import { bland, brus, kedja } from './jordens-skulptur.js';
 import { hex, plagg, skulpt } from './figurer-skulpt.js';
 
 const hud = (farg, rod = 0.5) => q => { // hudens ton: varmare där blodet syns, mörkare i gropar, med små skiftningar
@@ -131,6 +131,57 @@ function* manniska(fig, { k, huvudform, R, klader, farger, ben = 'hud', fot = 'f
   fig.userData.ga(0.9);
 }
 
+// Moans fjädrar: ljusbruna vid basen och mörka i spetsen, i strimmor bakåt, med enstaka vita spetsar (Rawlence m.fl. 2009). Hur tätt de vita satt är okänt
+const fjadrar = ljus => q => {
+  const s = 0.65 * brus(q.x * 110, q.y * 90 + q.z * 40, q.z * 24) + 0.35 * brus(q.x * 26, q.y * 20, q.z * 9), c = bland(hex(0x3a2b20), hex(ljus), Math.min(1, Math.max(0, (s - 0.25) * 1.6)));
+  return bland(c, hex(0xb5a88f), 0.6 * Math.min(1, Math.max(0, (brus(q.x * 105 + 9, q.y * 105, q.z * 84 + 4) - 0.84) * 14)));
+};
+/** Bergsmoan (Megalapteryx didinus): ryggen 1 hög, inga vingar, huvudet i höjd med ryggen och fjädrar ner på fötterna. Benen har leder och går som spåren vid Kyeburn: tre tår och korta steg. */
+function* moa(fig) {
+  const led = (foralder, x, y, z) => { const g = new THREE.Group(); g.position.set(x, y, z); foralder.add(g); return g; };
+  const farger = { dun: fjadrar(0x8d6c4c), hals: fjadrar(0x7d5f44), ben: fjadrar(0x8a6b4d), nabb: 0x4a4036, oga: 0x120d0a, ta: 0x5b4d3f, klo: 0x2b241e };
+  const yta = function* (g, former, steg) { yield* skulpt(g, { former, farger, steg, fri: true }); };
+  const H = 0.66, bal = led(fig, 0, H, 0), tofs = (x, y, z, l, w) => kedja([[x, y, z, w], [x * 1.05, y - l * 0.5, z - l * 0.32, w * 0.8], [x * 0.98, y - l, z - l * 0.7, w * 0.45]], { k: 0.05, del: 'dun' });
+  yield* yta(bal, [
+    kedja([[0, -0.06, -0.42, 0.1, 1.1], [0, 0.04, -0.26, 0.23, 1.0], [0, 0.07, -0.02, 0.272, 0.96], [0, 0.05, 0.2, 0.215, 0.94], [0, 0.03, 0.34, 0.13, 0.95]], { k: 0.06, del: 'dun' }),
+    ...[-1, 1].flatMap(t => [kedja([[t * 0.12, 0.0, 0.02, 0.15], [t * 0.135, -0.13, 0.05, 0.115], [t * 0.13, -0.24, 0.04, 0.075]], { k: 0.06, del: 'dun' }), // låren göms i fjäderdräkten
+      ...Array.from({ length: 11 }, (_, i) => tofs(t * (0.19 + 0.012 * Math.sin(i * 1.9) - 0.006 * Math.max(0, i - 6)), -0.05, 0.16 - i * 0.05, 0.1 + 0.018 * Math.sin(i * 2.7), 0.056)),
+      ...Array.from({ length: 6 }, (_, i) => tofs(t * (0.155 + 0.02 * Math.sin(i * 2.3)), 0.17 - 0.012 * i, 0.14 - i * 0.095, 0.17, 0.042))]),
+    ...Array.from({ length: 7 }, (_, i) => tofs((i - 3) * 0.042, -0.02, -0.41 + 0.008 * (i - 3) ** 2, 0.12 + 0.015 * (i % 2), 0.055)),
+  ], 0.0125);
+  const hals = led(bal, 0, 0.05, 0.32);
+  yield* yta(hals, [kedja([[0, 0, -0.04, 0.13, 0.9], [0, 0.0, 0.1, 0.088, 0.92], [0, 0.05, 0.2, 0.062, 0.92], [0, 0.15, 0.26, 0.049, 0.94], [0, 0.235, 0.29, 0.045, 0.96]], { k: 0.04, del: 'hals' }),
+    kedja([[0, 0.262, 0.285, 0.05, 0.92], [0, 0.268, 0.33, 0.054, 0.9], [0, 0.256, 0.38, 0.037, 0.9]], { k: 0.03, del: 'hals' }),
+    kedja([[0, 0.255, 0.4, 0.026, 1.0], [0, 0.246, 0.45, 0.019, 1.05], [0, 0.228, 0.49, 0.009, 1]], { k: 0.012, del: 'nabb' }),
+    ...[-1, 1].map(t => kedja([[t * 0.043, 0.276, 0.352, 0.0085], [t * 0.044, 0.276, 0.357, 0.0085]], { k: 0.002, del: 'oga' }))], 0.0065);
+  const L1 = [-0.27, -0.085], L2 = [-0.262, 0.03], leder = { ben: [], tars: [], fot: [] };
+  for (const t of [-1, 1]) {
+    const b = led(fig, t * 0.125, H - 0.12, 0.05), u = led(b, 0, ...L1), f = led(u, 0, ...L2);
+    if (t < 0) {
+      yield* yta(b, [kedja([[0, 0, 0, 0.088], [0, -0.13, -0.036, 0.072], [0, ...L1, 0.05]], { k: 0.03, del: 'ben' })], 0.0105);
+      yield* yta(u, [kedja([[0, 0, 0, 0.05], [0, -0.13, 0.013, 0.044], [0, L2[0] + 0.02, L2[1], 0.046]], { k: 0.02, del: 'ben' }), ...Array.from({ length: 5 }, (_, i) => kedja([[Math.sin(i * 1.26) * 0.03, -0.12, 0.02 + Math.cos(i * 1.26) * 0.03, 0.026], [Math.sin(i * 1.26) * 0.052, -0.235, 0.03 + Math.cos(i * 1.26) * 0.048, 0.008]], { k: 0.02, del: 'ben' }))], 0.009);
+      yield* yta(f, [kedja([[0, 0.02, -0.005, 0.04], [0, -0.004, 0.01, 0.036, 1.2]], { k: 0.02, del: 'ben' }), ...[[-0.42, 0.135], [0, 0.18], [0.42, 0.14]].flatMap(([v, l]) => { const p = (d, y, q) => [Math.sin(v) * d, y, Math.cos(v) * d, q]; return [kedja([p(0.02, -0.002, 0.029), p(l * 0.55, -0.01, 0.023), p(l, -0.013, 0.018)], { k: 0.014, del: 'ta' }), kedja([p(l, -0.012, 0.014), p(l + 0.038, -0.02, 0.005)], { k: 0.004, del: 'klo' })]; })], 0.0075);
+    } else for (const [g, n] of [[b, 'ben'], [u, 'tars'], [f, 'fot']]) { const sp = led(g, 0, 0, 0); sp.scale.x = -1; for (const m of leder[n][0].children) if (m.isMesh) sp.add(m.clone()); }
+    leder.ben.push(b); leder.tars.push(u); leder.fot.push(f);
+  }
+  const { sin, cos, max, PI } = Math, hojd = ([y, z], v) => y * cos(v) - z * sin(v);
+  fig.userData.ga = (fas, styrka = 1) => {
+    for (const i of [0, 1]) {
+      const v = fas + i * PI, lyft = max(0, cos(v)) ** 1.5 * styrka;
+      const a = -0.34 * sin(v) * styrka - 0.12 * lyft, b = -0.62 * lyft;
+      leder.ben[i].rotation.x = a; leder.tars[i].rotation.x = b;
+      leder.fot[i].rotation.x = -(a + b) + 0.5 * lyft + 0.22 * max(0, -sin(v)) ** 3 * styrka; // tårna hänger när foten förs fram
+    }
+    bal.rotation.set(0.02 + 0.015 * sin(2 * fas) * styrka, 0, 0.03 * cos(fas) * styrka);
+    hals.rotation.set(0.05 * sin(2 * fas + 0.6) * styrka + (1 - styrka) * 0.12, 0.05 * sin(fas) * styrka + 0.18 * (1 - styrka), 0); // huvudet gungar i takt med stegen
+    const ner = max(...[0, 1].map(i => { const a = leder.ben[i].rotation.x; const b = a + leder.tars[i].rotation.x, ta = b + leder.fot[i].rotation.x;
+      return -hojd(L1, a) - hojd(L2, b) + max(0.032 * cos(ta), 0.03 * cos(ta) + 0.2 * sin(ta)); }));
+    for (const g of leder.ben) g.position.y = ner;
+    bal.position.y = ner + 0.12;
+  };
+  fig.userData.ga(0.9);
+}
+
 /** px: höjden eller längden i bildpunkter på bred och smal skärm. bygg: en generator som fyller gruppen. Källa för varje drag: docs/beslut/2026-12-25-levande-manniskor-4965.md. */
 export const ARTER = {
   // Neandertalare: bred bål (Gómez-Olivencia m.fl. 2018), tung kropp, korta underben och underarmar (Holliday m.fl. 2025), i ett osytt skinn (Wales 2012, en modell)
@@ -158,6 +209,8 @@ export const ARTER = {
   }) },
 };
 
+// Bergsmoan: figuren och källan för varje drag står i docs/beslut/2026-12-25-utbredning-arter-4965.md
+ARTER.moa = { px: [118, 88], bygg: moa };
 // Djuren finns redan i js/figurer-djur.js: fram är +x, och de hämtas först när de behövs
 ARTER.mammoth = { px: [96, 74], djur: 'woolly-mammoth' };
 ARTER['giant-deer'] = { px: [116, 74], istid: 'giant-deer' };
