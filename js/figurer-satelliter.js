@@ -10,9 +10,9 @@ const mellan = (a, b, t) => a.map((v, k) => v + (b[k] - v) * t);
 const LYFT = 0.32; // så högt över marken hänger de
 
 /** En lutad grupp att bygga i. */
-function lutad(fig, x, y, z) { const g = new THREE.Group(); g.rotation.set(x, y, z); fig.add(g); return g; }
+export function lutad(fig, x, y, z) { const g = new THREE.Group(); g.rotation.set(x, y, z); fig.add(g); return g; }
 /** En plan fyrhörning [a, b, c, d], ett varv runt. in: hur mycket kanten dras in, ut: hur långt ytan skjuts ut från axeln. */
-function flata(fig, horn, farg, { indrag = 0, ut = 0, nx = 1, ny = 1, spalt = 0, spaltfarg = SPALT } = {}) {
+export function flata(fig, horn, farg, { indrag = 0, ut = 0, nx = 1, ny = 1, spalt = 0, spaltfarg = SPALT } = {}) {
   const mitt = [0, 1, 2].map(k => horn.reduce((s, p) => s + p[k], 0) / 4), n = new THREE.Vector3(...horn[1]).sub(new THREE.Vector3(...horn[0])).cross(new THREE.Vector3(...horn[3]).sub(new THREE.Vector3(...horn[0]))).normalize();
   if (n.dot(new THREE.Vector3(...mitt)) < 0) n.negate();
   const [a, b, c, d] = horn.map(p => mellan(p, mitt, indrag).map((v, k) => v + n.getComponent(k) * ut));

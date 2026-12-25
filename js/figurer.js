@@ -16,7 +16,6 @@ import { FARDER, vasa } from './figurer-farder.js';
 import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
 import { uppfinningar } from './figurer-uppfinningar.js';
 import { uppfinningarA } from './figurer-uppf-a.js';
-import { restRymd } from './figurer-rest-rymd.js';
 import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
 import { restBygg } from './figurer-rest-bygg.js';
 import { restOvrigt } from './figurer-rest-ovrigt.js';
@@ -48,6 +47,7 @@ import { fordon } from './figurer-fordon.js';
 import { farkoster } from './figurer-farkoster.js';
 import { foremal } from './figurer-foremal.js';
 import { satelliter } from './figurer-satelliter.js';
+import { rymdskepp } from './figurer-rymdskepp.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -341,7 +341,6 @@ for (const f of [
   uppfinningarA,
   uppfinningarB,
   uppfinningarC,
-  restRymd,
   restBygg,
   restOvrigt,
   restUnder,
@@ -355,7 +354,7 @@ const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad fi
 Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
-Object.assign(FORMER, fordon, farkoster, foremal, satelliter); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
+Object.assign(FORMER, fordon, farkoster, foremal, satelliter, rymdskepp); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
 Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
@@ -408,6 +407,7 @@ export const VRIDNING = {
   wheel: 0.95,
   'printing-press': 0.3,
   telescope: 0.25,
+  'vostok-sphere': -0.5, 'mir-core': -0.5, 'salyut-station': -0.5, 'shenzhou-craft': -0.5, 'zarya-module': -0.5, 'glider-shuttle': -0.6, // fören åt +x (#4906)
   'diesel-locomotive': -0.7,
   'bullet-train': -0.8,
   'motor-wagon': 0.25,
