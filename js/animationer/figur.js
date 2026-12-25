@@ -1,9 +1,11 @@
 // En 3D-figur i en animation (#4904): lägger händelsens figur (fältet figure, formerna i js/figurer.js) på platsen där det började, ovanpå en scen
 // som redan finns. Kameran går först nära så att utbrottet syns, och glider ut innan scenens egen rörelse börjar (play[0] i track). Bara former
 // som har en egen rörelse (RORLIGA) visas så. Allt är en ren funktion av ms, så slutbilden, Stoppa och Spela om sköts av uppspelaren som vanligt.
+// Visar scenen ett litet område (frame i track) står kameran stilla, och i stället krymper figuren till sin plats.
 // Lugn rörelse visar bara slutbilden: då står figuren liten på sin plats, utan inzoomning.
 import { THREE, latLonToVec3 } from '../globe.js';
 import { FORMER, VRIDNING } from '../figurer.js';
+import { RORLIGA } from '../figurer-vulkan-och-vag.js';
 import { MARK, markskugga, stallPaMarken } from '../figurer-mark.js';
 import { kl, mjuk, vinkel } from './bana.js';
 
@@ -17,16 +19,16 @@ export function figurPlats(post, handelse) {
   if (post.scene === 'nedfall') return [rows[0][columns.indexOf('lon')], rows[0][columns.indexOf('lat')]];
   return origin ? [origin[1], origin[0]] : handelse.location.coordinates;
 }
-/** Hur nära kameran är, 1–0, hur långt utbrottet har nått och hur mycket som har rasat, vid ms. start är play[0]. */
-export function figurVid(ms, start) {
-  return { nara: 1 - mjuk(start - UT, start, ms), utbrott: kl((ms - 900) / (start - UT - 900)), efter: mjuk(start, start + 3000, ms) };
+/** Hur nära kameran är, 1–0, hur långt utbrottet har nått och hur mycket som har rasat, vid ms. start är play[0], och vid är hur långt efter den raset börjar. */
+export function figurVid(ms, start, vid = 0) {
+  return { nara: 1 - mjuk(start - UT, start, ms), utbrott: kl((ms - 900) / (start - UT - 900)), efter: mjuk(start + vid, start + vid + 3000, ms) };
 }
 
 export function medFigur(skapa, args) {
-  const { globe, grupp, post, data, smal } = args, handelse = data.byId[post.event], at = figurPlats(post, handelse), start = post.track.play[0];
-  const fig = new THREE.Group(), pos = latLonToVec3(at[1], at[0], MARK), vrid = VRIDNING[handelse.figure] ?? 0.5;
-  FORMER[handelse.figure](fig, handelse, () => globe.invalidate());
-  fig.traverse(o => { if (o.material) { o.material.transparent = true; o.renderOrder = 6; } }); // ovanpå scenens slöja eller våg, som annars täcker foten
+  const { globe, grupp, post, data, smal } = args, handelse = data.byId[post.event], at = figurPlats(post, handelse), start = post.track.play[0], form = RORLIGA.get(handelse.figure);
+  const fig = new THREE.Group(), pos = latLonToVec3(at[1], at[0], MARK), vrid = VRIDNING[form] ?? 0.5;
+  FORMER[form](fig, handelse, () => globe.invalidate());
+  fig.traverse(o => { if (o.material) { o.material.transparent = true; o.renderOrder = 7; } }); // ovanpå scenens slöja eller våg, som annars täcker foten
   let nara = 0, slut = false, dolt = false, ute = false; // ute: besökaren tog över innan kameran var inne, och då går den aldrig in
   const marke = globe.markerGroup.children.find(m => m.userData.event?.id === post.event); // händelsens ring skulle sticka fram under figuren
   const fri = () => { const f = args.fri(); return smal() && f ? f[1] - f[0] : Infinity; };
@@ -49,7 +51,7 @@ export function medFigur(skapa, args) {
     ...inre,
     utanSken: true, // händelsens färgade sken skulle ligga runt vulkanen
     rita(ms) {
-      const v = figurVid(ms, start);
+      const v = figurVid(ms, start, fig.userData.efterVid);
       nara = ute ? 0 : v.nara;
       slut = ms >= post.duration;
       fig.userData.rorelse(v.utbrott, v.efter, ms);
@@ -64,9 +66,14 @@ export function medFigur(skapa, args) {
       const in1 = globe.group.getWorldQuaternion(new THREE.Quaternion()).invert(), skarmUpp = new THREE.Vector3(0, 1, 0).applyQuaternion(in1), kamera = globe.camera.position.clone().applyQuaternion(in1);
       const px = globe._pxWorld() * pos.distanceTo(kamera) / globe.camera.position.z, liten = smal() ? LITEN_PX_SMAL : LITEN_PX;
       stallPaMarken(fig, skugga, { plats: pos, mot: kamera.sub(pos).normalize(), skarmUpp, bredd: px * (liten + (stor() - liten) * nara), vrid }); // samma lutning som i figurläget (#4906)
+      const mitt = globe.project(pos);
+      globe.canvas.dataset.animationsfigur = `${Math.round(mitt.x)},${Math.round(mitt.y)}`; // var figuren står, för proven
+      // I mobilen står figuren lite längre ned medan den är stor, om molnet annars skulle gå in under sidhuvudet
+      const f = smal() && nara && args.fri(), y = f && mitt.y;
+      if (f) fig.position.addScaledVector(skarmUpp, -px * nara * Math.max(0, Math.min(f[1] - 24 - y, f[0] + stor() * HOJD - y)));
     },
     /** Animationen stängs eller börjar om: händelsens märke kommer tillbaka. */
-    slut() { if (dolt) marke.visible = true; },
+    slut() { if (dolt) marke.visible = true; delete globe.canvas.dataset.animationsfigur; },
     stannaUte() { ute = true; },
     kamera(ms) {
       const k = inre.kamera(ms), n = ute ? 0 : figurVid(ms, start).nara;

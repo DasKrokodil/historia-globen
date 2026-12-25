@@ -139,8 +139,8 @@ export async function createAnimationer(app) {
         // Skylten hör till den prick den står närmast: den egna ska vara både nära och närmast, annars pekar namnet på fel plats
         const till = (v, q) => Math.hypot(Math.max(v.x - q.x, 0, q.x - v.x - b), Math.max(v.y - q.y, 0, q.y - v.y - h));
         // Går en hög figur framför pricken får skylten stå intill figuren: i höjd med pricken, strax över den, under figuren eller ovanför huvudet
-        const tackare = pjaser.find(q => tacker(p, q)), o = tackare?.ruta; // två figurer som möts täcker båda pricken
-        const intill = o ? [[o.x + o.b + 5, p.y - h / 2], [o.x - b - 5, p.y - h / 2], [o.x + o.b + 5, p.y - h], [o.x - b - 5, p.y - h], [p.x - b / 2, o.y + o.h + 5], [o.x + o.b / 2 - b / 2, o.y - h - 5]].map(([x, y]) => ({ x: Math.round(kl(x, 8, hoger - b - 8)), y: Math.round(nu.fri ? kl(y, nu.fri[0], nu.fri[1] - h) : y) })) : [];
+        const tackare = pjaser.find(q => tacker(p, q)), o = tackare?.ruta, under = Math.max(...pjaser.filter(q => tacker(p, q)).map(q => q.ruta.y + q.ruta.h)) + 5; // under: nedanför båda när två figurer möts // två figurer som möts täcker båda pricken
+        const intill = o ? [[o.x + o.b + 5, p.y - h / 2], [o.x - b - 5, p.y - h / 2], [o.x + o.b + 5, p.y - h], [o.x - b - 5, p.y - h], [p.x - b / 2, under], [o.x + o.b / 2 - b / 2, o.y - h - 5]].map(([x, y]) => ({ x: Math.round(kl(x, 8, hoger - b - 8)), y: Math.round(nu.fri ? kl(y, nu.fri[0], nu.fri[1] - h) : y) })) : [];
         const egen = v => { const a = till(v, p); return a <= (o ? 60 : 40) && prickar.every(q => q.l === l || till(v, q) > a + 4) && pjaser.every(q => tacker(p, q) || Math.hypot(q.x - p.x, q.y - p.y) < 20 || till(v, q) > a + 8); }; // en figur på en annan plats drar också till sig namnet
         l.el.dataset.prick = `${Math.round(p.x)},${Math.round(p.y)}`; // för proven
         const lagen = [[l.dx, l.dy], [-l.dx, l.dy], [l.dx, -l.dy], [-l.dx, -l.dy]].map(plats).concat(intill), ledig = v => egen(v) && !tagna.some(o => v.x < o.x + o.b + 4 && o.x < v.x + b + 4 && v.y < o.y + o.h + 4 && o.y < v.y + h + 4);
