@@ -64,6 +64,7 @@ js/figurer-rest-*.js  fler figurformer till provläget 3D-figurer: rymdfarkoster
 js/figurer-kanda.js  figurformer till kända händelser (#4695)
 js/figurer-serier-a.js  figurformer till serierna om buddhismen, mynten, tryckkonsten och skriften (#4904)
 js/animationer/seriefigur.js  ställer händelsens 3D-figur vid platsen som senast tändes i en serie (#4904)
+js/figurer-delar.js       byggdelarna till 3D-figurerna (del med mörk kant, låda, stolpe, halvklot), delas av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper som spelpjäser utan ansikte (#4695)
 js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
