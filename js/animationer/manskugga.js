@@ -4,6 +4,7 @@
 // Med frame i track visas bara ett område (Sobral 1919): kameran står still, bandet ritas som en svag yta och skylten visar hur länge skuggan låg över platsen.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
+import { formorkelse3d, INSTRUMENT } from '../figurer-himmel.js';
 import { kl, mjuk, radVid, narmast, klockslag, skuggtid } from './bana.js';
 
 const DEG = Math.PI / 180, JORDRADIE = 6371;
@@ -74,7 +75,10 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
 
   const platser = post.steps.filter(s => s.event).map((s, i) => {
     const e = data.byId[s.event], at = e.location.coordinates, tid = frame && skuggtid(rader, at), rad = tid ? tid[0] - rader[0][MIN] : narmast(rader, at, [LON, LAT]);
-    return { at, rad, etikett: etikett(at, text(e.place).split(',')[0], tid ? tid.map(klockslag).join('–') : klockslag(rader[rad][MIN]), { dx: -12, dy: frame ? -52 : smal() && !i ? 34 : -22, overst: !!frame }) };
+    // Instrumenten på platsen, efter händelsens figure, med solen och månen ovanför
+    const fig = INSTRUMENT[e.figure] && formorkelse3d(e.figure, latLonToVec3(at[1], at[0], 1), R);
+    if (fig) grupp.add(fig);
+    return { at, rad, fig, mitt: tid ? (tid[0] + tid[1]) / 2 - rader[0][MIN] : rad, halv: tid ? (tid[1] - tid[0]) / 2 : 2.5, etikett: etikett(at, text(e.place).split(',')[0], tid ? tid.map(klockslag).join('–') : klockslag(rader[rad][MIN]), { dx: -12, dy: frame ? -52 : smal() && !i ? 34 : -22, overst: !!frame }) };
   });
 
   return {
@@ -85,7 +89,14 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
       const andel = (langder[i] + (langder[i + 1] - langder[i]) * (f - i)) / langder[sista];
       spar.geometry.setDrawRange(0, Math.floor(spar.geometry.index.count * andel / 30) * 30);
       bana.material.opacity = 0.9 * mjuk(STOPP, STOPP + 800, ms); bana.visible = kant.visible = bana.material.opacity > 0; kant.material.opacity = bana.material.opacity * 0.8;
-      for (const p of platser) p.etikett.tand(f >= p.rad);
+      const px = 1 / globe.pxPerR();
+      for (const p of platser) {
+        p.etikett.tand(f >= p.rad);
+        if (!p.fig) continue;
+        const t = f - p.mitt, syns = frame ? mjuk(400, 1600, ms) : mjuk(-32, -16, t); // instrumenten syns strax innan skuggan kommer, och står kvar
+        p.fig.stall(px, smal() ? 62 : 78);
+        p.fig.visa(Math.abs(t) <= p.halv ? 0.02 * t / p.halv : Math.sign(t) * (0.02 + (Math.abs(t) - p.halv) / 72), syns); // månen glider över solen, långsamt som i verkligheten
+      }
       return klockslag(rader[0][MIN] + f);
     },
     /** Kameran följer skuggan inzoomad och slutar med hela bandet i bild. */
