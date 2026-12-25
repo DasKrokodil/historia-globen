@@ -13,3 +13,11 @@ export function skyltlage({ x, y, b, h, dx, dy, hoger }) {
   const andra = inom(dx < 0 ? x - dx : x - dx - b);
   return tacker(andra) ? [forst, y - KLYV - 3 - h] : [andra, topp];
 }
+
+/** Skyltar som redan lagts i samma bild ([x, y, b, h]): krockar den nya med någon flyttas den i höjdled, nedåt eller uppåt efter vad som är närmast. */
+export function utanKrock([x, y], b, h, lagda) {
+  const krock = v => lagda.find(l => x < l[0] + l[2] + 2 && x + b + 2 > l[0] && v < l[1] + l[3] + 2 && v + h + 2 > l[1]);
+  const nasta = krock(y); if (!nasta) return [x, y];
+  const val = [nasta[1] + nasta[3] + 3, nasta[1] - h - 3].filter(v => !krock(v)).sort((a, c) => Math.abs(a - y) - Math.abs(c - y));
+  return [x, val[0] ?? y];
+}
