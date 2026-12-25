@@ -1262,10 +1262,10 @@
           "at": 0,
           "text": {
             "sv": "Tolkning: färgen är en datormodell, inte fynd. Moafåglar fanns på båda öarna.",
-            "en": "Interpretation: the colour is a computer model. Moa lived on both islands.",
-            "de": "Deutung: Die Farbe ist ein Computermodell. Moa lebten auf beiden Inseln.",
-            "es": "Interpretación: el color es un modelo informático. Había moas en ambas islas.",
-            "fr": "Interprétation : la couleur est un modèle informatique. Moas sur les deux îles."
+            "en": "Interpretation: the colour is a model, not finds. Moa lived on both islands.",
+            "de": "Deutung: Die Farbe ist ein Modell, keine Funde. Moa lebten auf beiden Inseln.",
+            "es": "Interpretación: el color es un modelo, no hallazgos. Había moas en ambas islas.",
+            "fr": "Interprétation : couleur d’un modèle, pas des vestiges. Moas sur les deux îles."
           }
         },
         {
