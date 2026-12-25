@@ -62,9 +62,10 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
       kvar: liten => l.keep === 'all' || (l.keep === 'wide' && !liten) || id === post.event }; // den egna platsen har alltid sin skylt i slutbilden, för där står figuren
   });
   const sist = Math.max(...platser.map(p => p.start), samtidigt ? tr.years.at(-1)[0] - KVAR : 0) + KVAR;
+  const styrkan = (p, ms) => ms > p.slackt ? 1 - (1 - SVAG) * mjuk(p.slackt, p.slackt + TONA, ms) * (1 - mjuk(sist, sist + TONA, ms)) : 1; // en händelse som är över lyser svagare till slutbilden
   // 3D-figurerna (#4904): i serien en i taget, i samtidigheten flera på en gång på bred skärm
   const figurer = seriefigurer({ flera: samtidigt, globe, grupp, data, smal, s, ruta: s && [(vast - ost) / 2, (syd - nord) / 2, (ost - vast) / 2, (nord - syd) / 2], slut: { id: post.event, start: Math.min(sist, post.duration - 900) },
-    platser: platser.map((p, i) => ({ id: post.events[i], at: p.at, start: p.start, vast: namnen[post.events[i]].side === 'west', dy: namnen[post.events[i]].dy ?? -12, matt: p.skylt.matt, kvar: p.kvar })) });
+    platser: platser.map((p, i) => ({ id: post.events[i], at: p.at, start: p.start, vast: namnen[post.events[i]].side === 'west', dy: namnen[post.events[i]].dy ?? -12, matt: p.skylt.matt, kvar: p.kvar, styrka: ms => styrkan(p, ms) })) });
 
   return {
     egenKlocka: true,
@@ -75,7 +76,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
       const px = s ? s.enhet() : 1.3 * globe._pxWorld() * (globe.camera.position.z - R) / globe.camera.position.z;
       const punkt = smal() ? SMAL : PUNKT, tanda = platser.filter(p => ms >= p.start);
       for (const p of platser) {
-        const u = mjuk(p.start, p.slut, ms), ny = kl((ms - p.start) / (TONA * 1.6)), styrka = ms > p.slackt ? 1 - (1 - SVAG) * mjuk(p.slackt, p.slackt + TONA, ms) * (1 - mjuk(sist, sist + TONA, ms)) : 1;
+        const u = mjuk(p.start, p.slut, ms), ny = kl((ms - p.start) / (TONA * 1.6)), styrka = styrkan(p, ms);
         const r = punkt * px * (0.6 + 0.4 * u) * (0.5 + 0.5 * styrka), [kant, prick, vag] = p.delar;
         prick.scale.setScalar(r); kant.scale.setScalar(r + KANT * px); vag.scale.setScalar((punkt + 16 * ny) * px);
         prick.material.opacity = inne * u * styrka; kant.material.opacity = inne * Math.min(1, u * 1.4);

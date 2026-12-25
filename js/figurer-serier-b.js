@@ -146,12 +146,12 @@ const lackbild = () => yta('lack', 256, 256, (g, b, h, slump) => { // jakaranda 
   g.strokeStyle = 'rgba(190,165,110,.75)'; g.lineWidth = 3; g.strokeRect(12, 12, b - 24, h - 24);
 });
 const sandsten = () => yta('sandsten', 512, 128, (g, b, h, slump) => { // galleriernas pelarrader i vittrad sandsten
-  g.fillStyle = '#a39880'; g.fillRect(0, 0, b, h); g.fillStyle = '#2f2a22'; g.fillRect(0, h * 0.2, b, h * 0.6);
-  for (let x = 0; x < b; x += 24) { g.fillStyle = '#aba089'; g.fillRect(x, h * 0.18, 11, h * 0.64); g.fillStyle = 'rgba(30,25,18,.35)'; g.fillRect(x + 8, h * 0.18, 3, h * 0.64); }
+  g.fillStyle = '#b5a98f'; g.fillRect(0, 0, b, h); g.fillStyle = '#2f2a22'; g.fillRect(0, h * 0.2, b, h * 0.6);
+  for (let x = 0; x < b; x += 24) { g.fillStyle = '#bdb198'; g.fillRect(x, h * 0.18, 11, h * 0.64); g.fillStyle = 'rgba(30,25,18,.35)'; g.fillRect(x + 8, h * 0.18, 3, h * 0.64); }
   g.globalAlpha = 0.14; aldra(g, b, h, slump, 160, ['#3c3a2c', '#c9bfa2', '#5d5a45'], 14); g.globalAlpha = 1;
 });
 const tornsten = () => yta('tornsten', 256, 256, (g, b, h, slump) => { // skift av sandsten, mörkare i fogarna
-  g.fillStyle = '#9f947b'; g.fillRect(0, 0, b, h);
+  g.fillStyle = '#b2a68c'; g.fillRect(0, 0, b, h);
   for (let y = 0; y < h; y += 16) { g.fillStyle = 'rgba(35,30,20,.5)'; g.fillRect(0, y, b, 4); for (let x = (y / 16 % 2) * 12; x < b; x += 24) g.fillRect(x, y, 2, 16); }
   g.globalAlpha = 0.16; aldra(g, b, h, slump, 150, ['#35352a', '#c4b999'], 12); g.globalAlpha = 1;
 });
@@ -164,6 +164,43 @@ const valnot = () => yta('valnot', 256, 256, (g, b, h, slump) => {
   g.fillStyle = '#7d5a3a'; g.fillRect(0, 0, b, h); g.lineWidth = 1.6;
   for (let i = 0; i < 60; i++) { g.strokeStyle = i % 2 ? 'rgba(40,24,14,.4)' : 'rgba(160,115,75,.3)'; const y = slump() * h; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(80, y + 14 * slump(), 170, y - 14 * slump(), b, y + 6); g.stroke(); }
 });
+const kalksten = () => yta('kalksten', 512, 512, (g, b, h, slump) => { // slät vit beklädnad i låga skift
+  g.fillStyle = '#d6cbb0'; g.fillRect(0, 0, b, h);
+  for (let y = 0; y < h; y += 13) { g.fillStyle = `rgba(${slump() > 0.5 ? '120,100,70' : '250,244,228'},${(0.04 + slump() * 0.09).toFixed(3)})`; g.fillRect(0, y, b, 12); g.fillStyle = 'rgba(90,72,46,.28)'; g.fillRect(0, y, b, 1.4); for (let x = slump() * 30; x < b; x += 22 + slump() * 16) g.fillRect(x, y, 1.1, 13); }
+  g.globalAlpha = 0.06; aldra(g, b, h, slump, 150, ['#7a6238', '#ffffff'], 26); g.globalAlpha = 1;
+});
+const sarsen = () => yta('sarsen', 256, 256, (g, b, h, slump) => { // vittrad grå sandsten med lavar
+  g.fillStyle = '#9b978a'; g.fillRect(0, 0, b, h); g.globalAlpha = 0.2; aldra(g, b, h, slump, 260, ['#5f5d53', '#c3bfb0', '#7d7f66'], 13); g.globalAlpha = 1;
+});
+const granitmur = () => { const y = yta('granitmur', 512, 256, (g, b, h, slump) => { // låga block av granit, lagda utan bruk
+  g.fillStyle = '#4b4438'; g.fillRect(0, 0, b, h);
+  for (let y0 = 0; y0 < h; y0 += 10) for (let x = -(y0 / 10 % 2) * 11; x < b; x += 22) { g.fillStyle = `hsl(${32 + slump() * 10} ${9 + slump() * 9}% ${44 + slump() * 17}%)`; g.fillRect(x + 0.8, y0 + 0.8, 20.4, 8.4); }
+  g.globalAlpha = 0.12; aldra(g, b, h, slump, 90, ['#2f2b22', '#d8cfb8'], 18); g.globalAlpha = 1;
+}); y.wrapS = y.wrapT = THREE.RepeatWrapping; return y; };
+const tuff = () => yta('tuff', 256, 512, (g, b, h, slump) => { // sammanpressad vulkanaska, porös och fläckig
+  g.fillStyle = '#857a67'; g.fillRect(0, 0, b, h); g.globalAlpha = 0.17; aldra(g, b, h, slump, 420, ['#4d463a', '#aba089', '#6b6552'], 9);
+  for (let i = 0; i < 26; i++) { g.fillStyle = '#4a4338'; g.fillRect(slump() * b, slump() * h, 1.5, 30 + slump() * 80); } g.globalAlpha = 1;
+});
+/** En sten som inte är en låda: hörnen är rundade och ytan ojämn, olika för varje fro. */
+const block = (b, h, d, fro, smalnar = 0.1) => {
+  const geo = new THREE.BoxGeometry(b, h, d, 3, 5, 2), p = geo.attributes.position, brus = (x, y, z) => { const v = Math.sin(x * 91.7 + y * 57.3 + z * 133.1 + fro * 7.7) * 4375.5; return v - Math.floor(v) - 0.5; };
+  for (let i = 0; i < p.count; i++) {
+    const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)], [nx, ny, nz] = [Math.abs(x) / b * 2, Math.abs(y) / h * 2, Math.abs(z) / d * 2], rund = 1 - 0.07 * (nx * nz + ny * (nx + nz) * 0.5), k = rund * (1 - smalnar * (y / h + 0.5)), q = a => Math.round(a * 1e4) / 1e4;
+    p.setXYZ(i, x * k + brus(q(x), q(y), q(z)) * b * 0.09, y * (1 - 0.03 * nx) + brus(q(y), q(z), q(x)) * h * 0.02, z * k + brus(q(z), q(x), q(y)) * d * 0.12);
+  }
+  geo.computeVertexNormals(); return geo;
+};
+/** En form av tvärsnitt på höjden: [y, halva bredden, djupet framåt, djupet bakåt, z, hur kantig den är (2 = oval)]. */
+const snitt = (rader, n = 28) => {
+  const punkter = [], uv = [], index = [], kurvor = [1, 2, 3, 4, 5].map(k => new THREE.SplineCurve(rader.map(r => new THREE.Vector2(r[0], r[k])))), m = (rader.length - 1) * 4, sista = rader.length - 1;
+  for (let j = 0; j <= m; j++) {
+    const [w, fr, ba, zc, e] = kurvor.map(k => k.getPoint(j / m).y), y = kurvor[0].getPoint(j / m).x;
+    for (let i = 0; i <= n; i++) { const v = i / n * Math.PI * 2, s = Math.sin(v), c = Math.cos(v), pot = a => Math.sign(a) * Math.abs(a) ** (2 / e); punkter.push(pot(s) * w, y, zc + pot(c) * (c > 0 ? fr : ba)); uv.push(i / n, j / m); }
+  }
+  for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i; index.push(a, a + 1, a + n + 2, a, a + n + 2, a + n + 1); }
+  for (const [j, y] of [[m, rader[sista][0]]]) { punkter.push(0, y, rader[sista][4]); uv.push(0.5, 1); const topp = punkter.length / 3 - 1; for (let i = 0; i < n; i++) index.push(j * (n + 1) + i, j * (n + 1) + i + 1, topp); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(punkter, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(index); geo.computeVertexNormals(); return geo;
+};
 
 export function serierB() {
   return {
@@ -252,7 +289,7 @@ export function serierB() {
     },
     // Angkor Wat: gallerier i tre nivåer och fem torn som lotusknoppar, det högsta i mitten
     'temple-towers'(fig) {
-      const STEN = 0x978c74, TAK = 0x7f7763;
+      const STEN = 0xaa9e85, TAK = 0x91876f;
       const galleri = (b, d, y, h, t) => { // en rektangel av pelargångar med välvda stentak runt en gård
         mjukDel(fig, lada(b, y || 0.02, d), 0, 0, (y || 0.02) / 2, 0, tornsten());
         const valv = new THREE.Shape(); valv.moveTo(-t * 0.62, 0); valv.quadraticCurveTo(-t * 0.5, t * 0.6, 0, t * 0.78); valv.quadraticCurveTo(t * 0.5, t * 0.6, t * 0.62, 0);
@@ -291,13 +328,13 @@ export function serierB() {
       mjukDel(fig, lada(0.34, 0.025, 0.63), 0x9c8a68, 0.18, 0.37, -0.21); mjukDel(fig, lada(0.54, 0.025, 0.32), 0x9c8a68, -0.28, 0.59, -0.383); // platta tak, två våningar bakom den öppna gården
       for (const x of [-0.4, -0.18]) mjukDel(fig, lada(0.06, 0.09, 0.01), 0x2d231a, x, 0.45, -0.242); // gluggar mot gården
       for (let i = 0; i < 6; i++) ror(fig, [0.345, 0.34, -0.45 + i * 0.09], [0.365, 0.34, -0.45 + i * 0.09], 0.012, TRA);
-      const brunn = new THREE.LatheGeometry([[0.17, 0], [0.17, 0.17], [0.115, 0.17], [0.115, 0.02]].map(([r, y]) => new THREE.Vector2(r, y)), 32), uv = brunn.attributes.uv, p = brunn.attributes.position;
+      const brunn = new THREE.LatheGeometry([[0.215, 0], [0.215, 0.2], [0.15, 0.2], [0.15, 0.02]].map(([r, y]) => new THREE.Vector2(r, y)), 32), uv = brunn.attributes.uv, p = brunn.attributes.position;
       for (let i = 0; i < p.count; i++) uv.setXY(i, uv.getX(i) * 2, p.getY(i) / 0.36 + (i % 4 > 1 ? 0.1 : 0));
-      mjukDel(fig, brunn, 0, 0.36, 0, 0.33, murtegel()).material.side = THREE.DoubleSide;
-      mjukDel(fig, stolpe(0.115, 0.115, 0.01, 24), 0x2a3a3c, 0.36, 0.06, 0.33);
-      for (const z of [0.19, 0.3]) mur(0.7, 0.028, 0.03, -0.2, z); // avloppet längs gatan, med några täckstenar avlyfta
-      mjukDel(fig, lada(0.7, 0.012, 0.08), 0x3b352a, -0.2, 0.006, 0.245);
-      for (const [i, x] of [-0.49, -0.38, -0.27, -0.06, 0.05].entries()) mjukDel(fig, lada(0.1, 0.022, 0.16), i % 2 ? 0x94866c : 0x877a62, x, 0.039, 0.245).rotation.y = (i % 3 - 1) * 0.05;
+      mjukDel(fig, brunn, 0, 0.3, 0, 0.42, murtegel()).material.side = THREE.DoubleSide;
+      mjukDel(fig, stolpe(0.15, 0.15, 0.01, 24), 0x2f4a50, 0.3, 0.1, 0.42);
+      for (const z of [0.19, 0.3]) mur(0.55, 0.028, 0.03, -0.25, z); // avloppet längs gatan, med några täckstenar avlyfta
+      mjukDel(fig, lada(0.55, 0.012, 0.08), 0x3b352a, -0.25, 0.006, 0.245);
+      for (const [i, x] of [-0.47, -0.36, -0.25, -0.04].entries()) mjukDel(fig, lada(0.1, 0.022, 0.16), i % 2 ? 0x94866c : 0x877a62, x, 0.039, 0.245).rotation.y = (i % 3 - 1) * 0.05;
     },
     // Jordbrukets början: några ax av emmervete med smala småax i två rader och långa borst
     'grain-ear'(fig) {
@@ -332,6 +369,68 @@ export function serierB() {
       mjukDel(fig, new THREE.CircleGeometry(0.036, 20), 0x1f2a30, -0.05, Y + 0.24, 0.27);
       for (const y of [0.1, 0.32]) mjukDel(fig, lada(0.006, 0.035, 0.07), MASSING, 0.213, Y + y, -0.08); // gångjärnen
       ror(fig, [-0.06, Y + 0.17, -0.14], [-0.06, Y + 0.17, -0.2], 0.012, MASSING); ror(fig, [-0.06, Y + 0.17, -0.19], [-0.29, Y + 0.13, -0.19], 0.009, JARN); ror(fig, [-0.29, Y + 0.13, -0.18], [-0.29, Y + 0.13, -0.27], 0.016, MORKT); // veven på baksidan
+    },
+    // Cheopspyramiden som ny: slät vit kalksten över alla fyra sidorna
+    pyramid(fig) {
+      const h = 0.637, geo = new THREE.BufferGeometry(), p = [], uv = [], horn = [[-0.5, 0.5], [0.5, 0.5], [0.5, -0.5], [-0.5, -0.5]]; // 146,6 m hög mot 230,3 m bred
+      for (let s = 0; s < 4; s++) { const [a, b] = [horn[s], horn[(s + 1) % 4]]; p.push(a[0], 0, a[1], b[0], 0, b[1], 0, h, 0); uv.push(0, 0, 1, 0, 0.5, 1); }
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.computeVertexNormals();
+      mjukDel(fig, geo, 0, 0, 0, 0, kalksten());
+    },
+    // Stonehenge: en ring av resta stenar med överliggare och fem högre stenportar i en hästsko
+    'stone-circle'(fig) {
+      const n = 20, r = 0.46, h = 0.2;
+      for (let i = 0; i < n; i++) {
+        const v = i / n * Math.PI * 2, m = v + Math.PI / n;
+        mjukDel(fig, block(0.085, h, 0.048, i), 0, Math.sin(v) * r, h / 2, Math.cos(v) * r, sarsen()).rotation.y = v;
+        mjukDel(fig, block(0.152, 0.038, 0.05, i + 40, 0), 0, Math.sin(m) * r * 0.99, h + 0.017, Math.cos(m) * r * 0.99, sarsen()).rotation.y = m;
+      }
+      for (const [i, [v, hojd]] of [[Math.PI, 0.4], [Math.PI * 0.7, 0.35], [Math.PI * 1.3, 0.35], [Math.PI * 0.4, 0.31], [Math.PI * 1.6, 0.31]].entries()) { // öppen åt ett håll, högst längst in
+        const port = new THREE.Group(); port.position.set(Math.sin(v) * 0.24, 0, Math.cos(v) * 0.24); port.rotation.y = v; fig.add(port);
+        for (const s of [-1, 1]) mjukDel(port, block(0.09, hojd, 0.058, i * 2 + s + 80), 0, s * 0.062, hojd / 2, 0, sarsen());
+        mjukDel(port, block(0.23, 0.048, 0.062, i + 90, 0), 0, 0, hojd + 0.022, 0, sarsen());
+      }
+    },
+    // Stora Zimbabwe: det koniska tornet innanför den höga ringmuren, av granit utan bruk
+    'conical-tower'(fig) {
+      const svarv = (profil, fran, langd, varv, x = 0, z = 0) => {
+        const geo = new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 48, fran, langd), uv = geo.attributes.uv, p = geo.attributes.position;
+        for (let i = 0; i < p.count; i++) uv.setXY(i, uv.getX(i) * varv, p.getY(i) / 0.42 + (i % profil.length > 1 ? 0.13 : 0));
+        mjukDel(fig, geo, 0, x, 0, z, granitmur()).material.side = THREE.DoubleSide;
+      };
+      svarv([[0.2, 0], [0.185, 0.2], [0.15, 0.42], [0.112, 0.6], [0.1, 0.64], [0, 0.645]], 0, Math.PI * 2, 2, -0.06, 0.02);
+      const [fran, langd] = [Math.PI * 0.42, Math.PI * 1.42]; // muren är öppen framåt, så att tornet syns
+      svarv([[0.54, 0], [0.52, 0.31], [0.43, 0.31], [0.42, 0]], fran, langd, 4);
+      for (const v of [fran, fran + langd]) { const a = mjukDel(fig, lada(0.105, 0.31, 0.012), 0x857b68, Math.sin(v) * 0.476, 0.155, Math.cos(v) * 0.476); a.rotation.y = v - Math.PI / 2; }
+    },
+    // Moai: huvudet är tre åttondelar av höjden, med tung panna, lång näsa, smala läppar, avlånga öron och armarna tätt mot kroppen
+    moai(fig) {
+      const del = (rader, n) => mjukDel(fig, snitt(rader, n), 0, 0, 0, 0, tuff());
+      del([[0, 0.23, 0.15, 0.13, 0, 3], [0.2, 0.245, 0.165, 0.13, 0, 2.7], [0.45, 0.25, 0.145, 0.13, 0, 2.6], [0.62, 0.235, 0.115, 0.125, -0.005, 2.6], [0.7, 0.15, 0.1, 0.115, 0, 2.4], [0.74, 0.13, 0.125, 0.115, 0.01, 2.6]]); // bålen
+      del([[0.7, 0.11, 0.12, 0.1, 0.02, 2.6], [0.73, 0.132, 0.165, 0.11, 0.02, 2.8], [0.8, 0.142, 0.15, 0.12, 0.02, 3], [0.9, 0.14, 0.125, 0.125, 0.015, 3.2], [0.99, 0.142, 0.122, 0.13, 0.01, 3.2], [1.05, 0.148, 0.158, 0.13, 0.005, 3.4], [1.09, 0.143, 0.145, 0.125, 0, 3], [1.17, 0.125, 0.105, 0.11, -0.01, 2.8], [1.19, 0.08, 0.07, 0.08, -0.015, 2.4]]); // huvudet
+      const nasa = snitt([[0.855, 0.05, 0.05, 0.05, 0.155, 2.4], [0.88, 0.056, 0.06, 0.05, 0.155, 2.4], [0.93, 0.036, 0.05, 0.05, 0.145, 2.6], [1.0, 0.027, 0.034, 0.05, 0.14, 2.6], [1.05, 0.03, 0.02, 0.05, 0.14, 2.4]], 16); mjukDel(fig, nasa, 0, 0, 0, 0, tuff());
+      for (const y of [0.818, 0.796]) mjukDel(fig, new THREE.SphereGeometry(1, 16, 8), 0x7a705e, 0, y, 0.163).scale.set(0.07, 0.011, 0.022); // läpparna
+      mjukDel(fig, lada(0.12, 0.005, 0.02), 0x40392e, 0, 0.807, 0.172);
+      for (const s of [-1, 1]) {
+        const oga = mjukDel(fig, new THREE.SphereGeometry(1, 14, 10), 0x3b342a, s * 0.072, 1.0, 0.128); oga.scale.set(0.042, 0.021, 0.02);
+        mjukDel(fig, snitt([[0.83, 0.016, 0.022, 0.022, 0, 2.6], [0.88, 0.02, 0.028, 0.028, 0, 2.6], [1.0, 0.018, 0.034, 0.03, 0, 2.6], [1.05, 0.01, 0.02, 0.02, 0, 2.4]], 12), 0, s * 0.15, 0, 0, tuff()); // öronen
+        ror(fig, [s * 0.235, 0.6, 0.01], [s * 0.25, 0.26, 0.04], 0.034, 0x81765f, 0.03); ror(fig, [s * 0.25, 0.27, 0.04], [s * 0.06, 0.16, 0.162], 0.026, 0x81765f, 0.014); // armarna och de långa händerna
+      }
+    },
+    // Grammofon från 1910-talet: trälåda med skivtallrik, tonarm, vev och en utsvängd tratt
+    gramophone(fig) {
+      const MASSING = 0x94804f;
+      mjukDel(fig, lada(0.62, 0.17, 0.54), 0, 0, 0.115, 0, valnot());
+      for (const [b, h, y] of [[0.68, 0.03, 0.015], [0.65, 0.018, 0.038], [0.66, 0.022, 0.209]]) mjukDel(fig, lada(b, h, b - 0.08), 0x573b26, 0, y, 0);
+      mjukDel(fig, stolpe(0.215, 0.215, 0.012, 40), JARN, 0, 0.228, 0.02); mjukDel(fig, stolpe(0.205, 0.205, 0.008, 40), 0x1d1a18, 0, 0.238, 0.02); mjukDel(fig, stolpe(0.07, 0.07, 0.002, 28), 0x6f2f27, 0, 0.243, 0.02); mjukDel(fig, stolpe(0.006, 0.006, 0.02, 8), 0xb5aa90, 0, 0.25, 0.02);
+      ror(fig, [0.3, 0.1, 0.05], [0.4, 0.1, 0.05], 0.01, JARN); ror(fig, [0.395, 0.1, 0.05], [0.395, 0.03, 0.14], 0.009, JARN); ror(fig, [0.385, 0.03, 0.14], [0.45, 0.03, 0.14], 0.015, MORKT); // veven
+      const arm = new THREE.CatmullRomCurve3([[0.07, 0.262, 0.1], [0.0, 0.29, -0.06], [-0.1, 0.31, -0.2], [-0.13, 0.36, -0.27], [-0.13, 0.5, -0.29], [-0.11, 0.6, -0.25]].map(q => new THREE.Vector3(...q)));
+      mjukDel(fig, new THREE.TubeGeometry(arm, 40, 0.017, 10), MASSING); const dosa = mjukDel(fig, stolpe(0.036, 0.036, 0.016, 20), 0xa49a80, 0.075, 0.272, 0.115); dosa.rotation.set(1.2, 0, 0.3);
+      const profil = [0, 0.15, 0.3, 0.45, 0.6, 0.72, 0.82, 0.9, 0.96, 1].map(q => new THREE.Vector2(0.022 + 0.055 * q + 0.24 * q ** 5, q * 0.6)), geo = new THREE.LatheGeometry(profil, 48), p = geo.attributes.position;
+      for (let i = 0; i < p.count; i++) { const v = Math.atan2(p.getX(i), p.getZ(i)), k = 1 + 0.035 * (p.getY(i) / 0.6) ** 3 * Math.abs(Math.sin(v * 4)); p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } // tratten är falsad i åtta blad
+      geo.computeVertexNormals();
+      const tratt = new THREE.Group(); tratt.position.set(-0.115, 0.585, -0.26); tratt.rotation.set(0.95, 0, -0.35); fig.add(tratt);
+      mjukDel(tratt, geo, 0x4b2c22).material.side = THREE.FrontSide; mjukDel(tratt, geo.clone(), 0x9c8450).material.side = THREE.BackSide;
     },
   };
 }

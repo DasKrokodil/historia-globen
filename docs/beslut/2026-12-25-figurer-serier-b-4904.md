@@ -9,8 +9,8 @@
 4. **Slaveriets avskaffande och självständigheterna:** bara ett sakligt föremål från tiden, lagen eller flaggan. Inga brutna kedjor, knutna nävar eller segergester.
 5. **Figurerna står direkt på marken**, utan sockel eller platta (DasKrokodil 2026-12-25, #4906).
 6. **Figurerna ska inte se ut som leksaker** (DasKrokodil 2026-12-25): dämpade färger, tunna och rimliga mått, inga konturlinjer. Det fina, som handstil, takpannor och Brasiliens vapen, målas på ytan med canvas i koden. Inga bildfiler läses in.
-7. Fyra av händelserna hade redan en figur i den äldre, klossiga stilen. `grain-ear`, `temple-towers` och `well-and-drain` är ombyggda under samma namn. Lumière får en egen, `cinematographe`; `film-projector` finns kvar för den kinesiska filmen 1905.
-8. **I samtidigheten står figurerna kvar bredvid varandra på bred skärm**, för det är att de pågår samtidigt som ska synas. De är mindre än i serierna. Varje figur har ett streck till sin punkt, och ingen flyttar sig när nästa kommer. På smal skärm visas en i taget, och i slutbilden händelsens egen.
+7. Fyra av händelserna hade redan en figur i den äldre, klossiga stilen. `grain-ear`, `temple-towers` och `well-and-drain` är ombyggda under samma namn, liksom de fem som står bredvid dem i samtidigheten. Lumière får en egen, `cinematographe`; `film-projector` finns kvar för den kinesiska filmen 1905.
+8. **I samtidigheten står figurerna kvar bredvid varandra på bred skärm**, för det är att de pågår samtidigt som ska synas. De är mindre än i serierna. Varje figur har ett streck till sin punkt, och ingen flyttar sig när nästa kommer. När en händelse är över blir figuren svagare tillsammans med sin punkt. På smal skärm visas en i taget, den senaste som har en figur, och i slutbilden händelsens egen.
 
 ## Formerna
 | Form | Händelse | Bygger på | Förenklat |
@@ -26,6 +26,11 @@
 | `well-and-drain` | `mohenjo-daro` | [Wikipedia](https://en.wikipedia.org/wiki/Mohenjo-daro): rätvinkliga hus av bränt tegel med innergård, en del i två våningar, runda tegelbrunnar och täckta avlopp längs de stora gatorna | Ett hus i allmänhet, inget visst. De platta taken, gluggarna, dörrens form och täckstenarna är antagna. Avloppet låg under gatan men är lyft över marken, och några täckstenar är avlagda, så att det syns |
 | `grain-ear` | `jordbrukets-borjan` | [Wikipedia](https://en.wikipedia.org/wiki/Emmer): emmervete, ax med småax och långa borst, ett av de första odlade sädesslagen | Fyra ax på korta strån, så att axen syns. Färgen är antagen |
 | `cinematographe` | `lumiere-forsta-betalda-filmvisning` | [Science Museum](https://collection.sciencemuseumgroup.org.uk/objects/co241514/lumiere-cinematographe): kamera och projektor av trä, mässing och glas, 285 × 187 × 125 mm, 1895/96 | Formen följer museets exemplar, byggt av Jules Carpentier; vilket som användes den 28 december 1895 är inte belagt. Visas som kamera på ett stativ med förkortade ben, efter [en samtida bild](https://www.victorian-cinema.net/machines). Vid visningen användes den som projektor, med lampa. Träslaget är antaget |
+| `pyramid` | `cheopspyramiden` | [Wikipedia](https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza): 230 m bred och 147 m hög som ny, klädd i slät vit kalksten på alla fyra sidor | Skiften är grövre än i verkligheten, och färgen är antagen |
+| `stone-circle` | `stonehenge` | [Wikipedia](https://en.wikipedia.org/wiki/Stonehenge): en ring av resta stenar med överliggare och fem högre stenportar i en hästsko, den högsta i sydväst | 20 resta stenar i stället för 30, och höjden är överdriven. Blåstenarna, vallen och diket är utelämnade |
+| `conical-tower` | `stora-zimbabwe` | [Wikipedia](https://en.wikipedia.org/wiki/Great_Zimbabwe): det koniska tornet, 5,5 m brett och 9 m högt, innanför murar av granit utan bruk | Muren är sänkt och öppnad, så att tornet syns. I verkligheten är den 11 m, högre än tornet |
+| `moai` | `moai-rapa-nui` | [Wikipedia](https://en.wikipedia.org/wiki/Moai): huvudet tre åttondelar av höjden, tung panna, lång näsa, smala läppar, avlånga öron, armarna tätt mot kroppen. Tuff | Står på marken utan stenplattformen (ahu). Färgen är antagen |
+| `gramophone` | `forsta-utgivna-jazzskivan` | [Wikipedia](https://en.wikipedia.org/wiki/Phonograph): utsvängd tratt | Ingen viss modell. Lådan, veven, tonarmen och trattens form är antagna |
 
 ## Varför inte en triumfbåge för Ghana
 Black Star Square stod färdigt först 1961 enligt [Wikipedia](https://en.wikipedia.org/wiki/Black_Star_Square). Flaggan hör till dagen händelsen handlar om.
