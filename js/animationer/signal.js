@@ -3,11 +3,12 @@
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
 import { LANG } from '../i18n.js';
+import { figur, harFigur, stall } from '../figurer-rymd-och-teknik.js';
 import { mjuk, storcirkel, vinkel, signalVid } from './bana.js';
 
 const HOJD = 0.05, STRECK = 0.03, SLUT = [0.41, 0.5, 0.59]; // bågens högsta höjd i klotradier, ett strecks längd i radianer och punkternas plats i slutbilden: mitt på vägen
 
-export function skapa({ globe, grupp, post, farg, etikett, smal }) {
+export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const tr = post.track, [fran, till] = tr.rows.map(([lat, lon]) => [lon, lat]);
   const punkt = u => { const [lon, lat] = storcirkel(fran, till, u); return latLonToVec3(lat, lon, R * (1.005 + HOJD * Math.sin(Math.PI * u))); };
   const datum = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(tr.start));
@@ -28,18 +29,23 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     m.renderOrder = ordning; grupp.add(m);
     return { m, storlek };
   }));
-  // På smal skärm är vägen kort: den västra skylten står under den, så att den inte täcker punkterna
+  // 3D-figurerna (#4904): sändaren är händelsens fält figure och mottagaren den drake som texten berättar om
+  const figurer = [data.byId[post.event].figure, 'kite-antenna'].map((namn, i) => (harFigur(namn) ? { fig: figur(namn), at: tr.rows[i] } : null)).filter(Boolean);
+  for (const { fig } of figurer) grupp.add(fig);
+  // Skyltarna står under platserna, så att de inte täcker figurerna eller punkterna
   // Mottagaren tänds aldrig: då skulle bilden säga att signalen kom fram
-  const skyltar = tr.places.map(s => ({ ms: s.row ? Infinity : tr.play[0], lapp: etikett([tr.rows[s.row][1], tr.rows[s.row][0]], text(s.name), null, { dx: s.side === 'west' ? -12 : 12, dy: smal() && s.side === 'west' ? 20 : s.dy ?? -14, overst: true }) }));
+  const skyltar = tr.places.map(s => ({ ms: s.row ? Infinity : tr.play[0], lapp: etikett([tr.rows[s.row][1], tr.rows[s.row][0]], text(s.name), null, { mitt: !s.row || smal(), dy: 24, overst: true }) }));
   const slut = ms => ms >= post.duration - 500; // då tonar slutbildens punkter fram
 
-  return {
+  const scen = {
     egenKlocka: true, utanSken: true, utanKort: true,
     platser: tr.places.map(s => text(s.name)).join('; '), // för skärmläsare och Platt karta, där skyltarna inte syns
     rita(ms) {
       for (const m of bage) m.material.uniforms.u.value = ms >= post.duration ? 1 : mjuk(tr.play[0], signalVid(tr.play).framme, ms);
       const px = globe._pxWorld();
       (slut(ms) ? SLUT : signalVid(tr.play, ms).lagen).forEach((u, i) => { for (const { m, storlek } of prickar[i]) { m.visible = u !== null; if (u === null) continue; m.material.opacity = slut(ms) ? mjuk(post.duration - 500, post.duration, ms) : Math.min(1, u / 0.06, (1 - u) / 0.06); m.position.copy(punkt(u)); m.scale.setScalar((smal() ? 5 : 6) * storlek * px); } });
+      const { lat, lon } = scen.kamera(), uppat = latLonToVec3(lat + 90, lon).normalize();
+      for (const { fig, at } of figurer) stall(fig, latLonToVec3(at[0], at[1], R * 1.004), uppat, (smal() ? 52 : 66) * px);
       for (const { ms: nar, lapp } of skyltar) lapp.tand(ms >= nar);
       return datum;
     },
@@ -58,4 +64,5 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       }
     },
   };
+  return scen;
 }

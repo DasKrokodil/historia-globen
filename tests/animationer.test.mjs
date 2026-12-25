@@ -413,7 +413,7 @@ test('Atlantkabeln: klockan och stegen följer källans datum', () => {
   assert.deepEqual(kabel.steps.filter(s => s.hour !== undefined).map(s => datum(s.at)), ['1858-07-29', '1858-07-29', '1858-08-05', '1858-08-16', '1858-09-01']);
   assert.equal(datum(kabel.duration), '1858-09-01');
   assert.equal(ruttVid(agamemnon, timmeVid(kabel.steps, kabel.duration)).rad[4], 0); // kabeln är tyst i slutbilden
-  assert.equal(tidForTimme(kabel.steps, 159.5), 11600);
+  assert.equal(tidForTimme(kabel.steps, 159.5), kabel.steps.find(s => s.hour === 159.5).at);
 });
 
 test('Zheng Hes sjunde resa: datumen följer källan, vägen är data/routes och takten når Hormuz när texten säger det (#4739)', () => {
@@ -429,6 +429,30 @@ test('Zheng Hes sjunde resa: datumen följer källan, vägen är data/routes och
   assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
   const ben = las('data/routes/zheng-he.json').routes.find(r => r.id === 'zheng-he-resa-7').legs.flatMap(l => l.path.map(p => p.join()));
   assert.ok(tr.rows.every(r => ben.includes([r[3], r[2]].join())));
+});
+
+test('rutterna går att följa: texterna hinner läsas, figuren går lagom fort och stannar vid platserna (#4901)', () => {
+  const rutter = animationer.filter(m => m.scene === 'rutt');
+  assert.ok(rutter.length >= 16);
+  for (const m of rutter) {
+    const tr = las(m.track), takt = tr.pace?.map(([at, hour]) => ({ at, hour })) ?? m.steps;
+    m.steps.forEach((s, i) => { // en sekund att titta upp och 17 tecken i sekunden, på språket med längst text
+      const tid = (m.steps[i + 1]?.at ?? m.duration) - s.at, langst = Math.max(...Object.values(s.text).map(x => x.length));
+      assert.ok(tid >= 950 + langst / 17 * 1000, `${m.event}, steg ${i}: ${tid} ms för ${langst} tecken`);
+    });
+    const figurer = tr.figures.map((_, n) => tr.rows.filter(r => r[0] === n)), langd = ms => figurer.map(r => ruttVid(r, timmeVid(takt, ms)).langd * 6371);
+    for (let ms = 0, fore = langd(0); ms < m.duration; ms += 1000) { // högst 1 800 km i sekunden, med lite marginal för avrundade tider
+      const nu = langd(ms + 1000), fart = Math.max(...nu.map((v, i) => v - fore[i]));
+      assert.ok(fart <= 2100, `${m.event} vid ${ms} ms: ${Math.round(fart)} km på en sekund`);
+      fore = nu;
+    }
+    assert.ok(timmeVid(takt, m.duration) >= Math.max(...tr.rows.map(r => r[1])) - 24 || tr.gone, `${m.event}: kommer inte fram`);
+    if (tr.figures.length > 1 || tr.frame || tr.quiet || m.event.startsWith('lindbergh') || m.event === 'zhang-qian-sidenvagen') continue; // Lindbergh flög förbi Irland utan att landa; Zhang Qians tider är delar av år, och pace (som stoppen skrivs i) tar bara hela tal
+    for (const p of tr.places) if (p.row && p.row < tr.rows.length - 1) {
+      const t = tidForTimme(takt, tr.rows[p.row][1]);
+      assert.ok(langd(t + 1300)[0] - langd(t)[0] < 60, `${m.event}: stannar inte vid ${p.name.sv}`);
+    }
+  }
 });
 
 test('rutten: storcirkeln, färdriktningen och datumlinjen', () => {
@@ -530,7 +554,7 @@ test('Magellan–Elcano 1519–1522: resan jorden runt västerut har samma läge
   assert.ok(Math.abs(varv + 360) < 1, `ett varv västerut: ${varv}`);
   assert.ok(rows.every((r, i) => !i || r[1] > rows[i - 1][1]) && camera.every((k, i) => !i || k[0] > camera[i - 1][0]));
   const datum = h => new Date(Date.parse(start) + h * 3600e3).toISOString().slice(0, 10);
-  assert.deepEqual(m.steps.filter(s => s.at !== 3300).map(s => datum(s.hour)), ['1519-08-10', '1520-11-28', '1521-03-06', '1521-04-27', '1521-12-21', '1522-09-06']);
+  assert.deepEqual(m.steps.filter(s => s.hour !== 5800).map(s => datum(s.hour)), ['1519-08-10', '1520-11-28', '1521-03-06', '1521-04-27', '1521-12-21', '1522-09-06']);
 });
 
 test('Vesuvius 79: källornas tider och räckvidd, platserna nås när strömmarna är framme och stegen följer klockan', () => {
