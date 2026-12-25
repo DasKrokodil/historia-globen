@@ -290,6 +290,42 @@
       ]
     },
     {
+      "license": "Bara länkad källa, ingen text kopierad",
+      "sourceIds": [
+        "banglapedia-somapura",
+        "bnf-jikji",
+        "brown-cascajal-2006",
+        "cahn-winter-1993-san-jose-mogote",
+        "deaps-ahiram",
+        "farmer-2004-indus",
+        "fenger-1845-trankebar",
+        "gandhari-texts-kanishkaskrinet",
+        "ghis-ziegenbalg",
+        "godart-kretensiska-hieroglyfer",
+        "gutenberg-gesellschaft",
+        "iranica-cap",
+        "iranica-litografi",
+        "iseas-that-luang",
+        "iwamoto-1981-borobudur",
+        "jpsearch-horyuji",
+        "jvl-safed-1577",
+        "lindahall-diamond-sutra",
+        "liu-2021-orakelben",
+        "loc-doctrina-christiana",
+        "loc-juan-pablos",
+        "mainz-gutenberg",
+        "ntu-shwezigon",
+        "rilly-2016-meroitiska",
+        "tomin-cetinje-oktoih"
+      ]
+    },
+    {
+      "license": "Bara länkad källa, ingen text kopierad (får spridas fritt enligt utgivaren)",
+      "sourceIds": [
+        "dhammika-asoka-1993"
+      ]
+    },
+    {
       "license": "Bara länkad källa, ingen text kopierad (licens ej angiven)",
       "sourceIds": [
         "pvs-thompson-1976"
@@ -302,8 +338,11 @@
         "agsa-honey-ant",
         "antiquity-2014-chinampa-xaltocan",
         "attenbrow-2010-fiskkrokar",
+        "aub-historia",
         "australian-museum-aboriginal-flag",
         "australian-museum-shellfish-hooks",
+        "banglapedia-calcuttauniversitetet",
+        "banglapedia-dhakauniversitetet",
         "belmonte-comunidade-judaica",
         "biglife-maasai-olympics",
         "biglife-maasai-olympics-2012",
@@ -318,6 +357,8 @@
         "cnrtl-ours",
         "congreso-cadiz-1812",
         "csmonitor-vls-1-2003",
+        "cuni-grundningsbrevet-1348",
+        "ebsco-kairouniversitetet-1908",
         "ecuip-mississippians",
         "emerson-2020-cahokia-maize",
         "env-go-jp-minamata-disease-2002",
@@ -338,11 +379,14 @@
         "fpcj-tsunemoto-ainu-2019",
         "gcores-dingjunshan",
         "hansard-1979-genevekonferensen",
+        "harvard-historia",
         "herodote-lumiere-1895",
         "history-state-gov-berlin-airlift",
         "history-state-gov-marshall-plan",
         "history-state-gov-nato",
         "history-state-gov-opening-to-japan",
+        "hmdb-santo-tomas-manila",
+        "hnu-yuelu-akademin",
         "hurights-ainu-resolution-2008",
         "illinois-news-cahokia-corn",
         "indigenous-gov-au-1967-referendum",
@@ -392,6 +436,7 @@
         "peo-uluru-statement",
         "prishtina-insight-dokufest-2002",
         "pvs-launching-hokulea-emory",
+        "qantara-al-qarawiyyin",
         "reconstruction-agency-great-east-japan-overview",
         "rfds-history",
         "riksdagen-demokratins-utveckling",
@@ -406,15 +451,22 @@
         "tacon-2010-djulirri-prau",
         "theelephant-maasai-case-1913",
         "todaiji-history-nara-period",
+        "uc-historia",
+        "uct-historia-introduktion",
         "uluru-gov-au-history",
         "ulurustatement-org",
         "unesco-alcobaca-505",
         "unesco-angra-206",
         "unesco-coa-866",
         "unesco-douro-1046",
+        "unesco-fourah-bay-college",
         "unesco-mafra-1573",
+        "unipd-profil",
         "unive-phalke-1913",
+        "unmsm-historia",
+        "unn-om-universitetet",
         "ut-austin-nixtamalisering-san-bartolo",
+        "uu-historia",
         "uw-silk-road-shiji-123",
         "valla-2021-alps",
         "vic-gov-bringing-them-home",
@@ -441,8 +493,25 @@
     {
       "license": "Bara länkad, ingen text kopierad",
       "sourceIds": [
+        "abc-color-paraguay-1842",
+        "chnm-slaveriet-haiti",
+        "cndh-chilpancingo-1813",
+        "cndh-guerrero-1829",
+        "elperuano-trujillo-1820",
+        "europaradet-romer-valakiet-moldavien",
+        "fn-obokata-mauretanien-2023",
+        "galvan-patronato-kuba",
         "geneste-2010-slipad-yxa",
-        "johns-2014-anaweka-waka"
+        "herodote-kuba-1868",
+        "jenne-china-slavery",
+        "johns-2014-anaweka-waka",
+        "mjp-dekretet-1848",
+        "mjp-sonthonax-1793",
+        "nationaal-archief-slavenregisters",
+        "planalto-lei-3353-1888",
+        "slavery-abolition-act-1833-lagtext",
+        "unam-mexiko-1821-1824",
+        "unesco-tunisien-slaveriet"
       ]
     },
     {
@@ -455,15 +524,24 @@
       "license": "Begränsad återanvändning (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
         "snl-avkolonisering",
+        "snl-brasils-historie",
+        "snl-cubas-historie",
         "snl-empire-state-building",
+        "snl-haitis-historie",
         "snl-indonesias-historie",
         "snl-kolossen-pa-rhodos",
+        "snl-mauritanias-historie",
         "snl-mausoleet-halikarnassos",
         "snl-mosambiks-historie",
+        "snl-perus-historie",
         "snl-runebomme",
         "snl-samisk",
         "snl-samisk-religion",
         "snl-samojediske-sprak",
+        "snl-slaveri",
+        "snl-surinams-historie",
+        "snl-thailands-historie",
+        "snl-venezuelas-historie",
         "snl-vietnams-historie"
       ]
     },
@@ -952,6 +1030,7 @@
         "eu-utvidgning-montenegro",
         "eu-valletta-2018",
         "eu-visum-kosovo",
+        "fortes-lima-2024-bantu",
         "fregel-2019-kanarieoarna",
         "fuller-2021-pearl-millet",
         "garza-2023-dobs-linn",
@@ -12462,9 +12541,13 @@
         "hellquist-bjorn",
         "herodotos-historier-bok-9",
         "hirth-1917-chang-kien",
+        "hsg-argentina",
         "hsg-cypern",
         "hsg-erkannanden",
+        "hsg-kuba",
         "hsg-malta",
+        "hsg-paraguay",
+        "hsg-venezuela",
         "ia-bushman-folklore-1911",
         "ia-hultzsch-asoka-1925",
         "jesuit-relations-vol-10",
@@ -12493,6 +12576,7 @@
         "md-monumentregister",
         "md-museiregister",
         "md-sjalvstandighetsforklaring",
+        "nara-13th-amendment",
         "nara-declaration-transcript",
         "nasa-apollo-jordbana",
         "nasa-apollo-tli",
@@ -14578,6 +14662,13 @@
       ]
     },
     {
+      "license": "© Archaeological Institute of America (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "archaeology-bamiyan-2011",
+        "archaeology-indus-1999"
+      ]
+    },
+    {
       "license": "© Arizona Board of Regents (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "fitzpatrick-2011-barbados"
@@ -14988,6 +15079,19 @@
       ]
     },
     {
+      "license": "© Rubin Museum (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "rubin-erdeni-juu",
+        "rubin-taktsang"
+      ]
+    },
+    {
+      "license": "© School of Oriental and African Studies (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "makdisi-1961-bagdad"
+      ]
+    },
+    {
       "license": "© Scientific American (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
         "sciam-nicaragua-sign"
@@ -15284,6 +15388,7 @@
         "unesco-613",
         "unesco-707",
         "unesco-817",
+        "unesco-av-haeinsa",
         "unesco-ich-ceebu-jen",
         "unesco-ich-durga-puja",
         "unesco-ich-gada",
@@ -15330,6 +15435,12 @@
       "license": "© University of Cape Town (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "uct-timbuktu-historia"
+      ]
+    },
+    {
+      "license": "© University of Chicago (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "woods-2010-visible-language"
       ]
     },
     {

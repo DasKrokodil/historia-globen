@@ -47,6 +47,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Nedfall över en karta (byggd) | `nedfall` | latitud, longitud, första och sista dag | dagen då ämnet först mättes på varje plats | Tjernobyl 1986, Tambora 1815, Thera, Campi Flegrei |
 | Moln som driver runt jorden (byggd) | `balte` | dag, molnets främre och bakre ände (longitud), södra och norra kant (latitud) | molnets läge dag för dag, till exempel ur satellitdata | Pinatubo 1991 |
 | Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, valfri minut | datum, gärna klockslag, på platsen | Hiroshima och Nagasaki 1945, den 11 september 2001, smittkopporna 1977–1980 |
+| Långsam spridning utan känd väg (byggd) | `omraden` | latitud, longitud, radie i km, från och till vilket år området nås | ungefärliga områden och årtal, helst med spann | Bantuexpansionen |
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Skuggan av en pinne på två platser (byggd) | `skugga` | latitud, longitud, del av varvet, avstånd | vinkeln eller delen av varvet, och avståndet | Eratosthenes cirka 240 f.Kr. |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
@@ -177,7 +178,7 @@ För det som inte ska bli en rörelse. En punkt med namn, datum och klockslag t�
 - `utanKort: true` i en scen döljer faktarutan, och därmed dess bild, så länge animationen visas. Rutans knappar styr då allt.
 - `stilla: true` i en scen betyder att inget rör sig: Spela om visas inte, Platt karta hänvisar inte till en rörelse på jordgloben, och rutan har samma höjd hela tiden så att kartan står still även på mobil.
 - Under sluttexten står bara året i rubriken, eller åren i `period` (första och sista året), så att dödstalen inte läses som om alla dog vid klockslaget eller den dagen.
-- **Stilla minnen med knappen Visa tid och plats:** Auschwitz 1945, Rwanda 1994, det armeniska folkmordet 1915–1916, herero och nama 1904–1908, Holodomor 1932–1933, Kambodja 1975–1979, den atlantiska slavhandeln.
+- **Stilla minnen med knappen Visa tid och plats:** Auschwitz 1945, Rwanda 1994, det armeniska folkmordet 1915–1916, herero och nama 1904–1908, Holodomor 1932–1933, Kambodja 1975–1979, den atlantiska slavhandeln, Babyn Jar 1941.
 - Utan kolumnen `minute` visas bara datumet. Auschwitz 1945 är förlagan för en enda plats.
 - Vid lugn rörelse och i Platt karta visas alla stegens text på en gång, eftersom inget förlopp visas. På en låg mobil (under 720 px) visas bara den sista, så att platsen syns.
 - Lägg inte till ringar, sken, skakningar eller moln här.

@@ -112,10 +112,11 @@
           "point": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "I stället för row: latitud, longitud och minuter för en plats vars tid inte ska räknas in i vågens fart. I askmoln har alla platser point (minuter från midnatt dag 1), och den första är vulkanen. I balte har alla platser point (minuter från start)." },
           "wide": { "type": "boolean" },
           "side": { "enum": ["west", "east", "over"], "description": "over (minne): mitt över pricken, för en lång skylt på smal skärm." },
+          "keep": { "type": "boolean", "description": "Scenen omraden: skylten står kvar i slutbilden också på smal skärm." },
           "sideSmall": { "enum": ["west", "east"], "description": "rutt: skyltens sida på smal skärm, om den ska vara en annan." },
           "reveal": { "enum": ["reached"] },
           "time": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": ".+" } } },
-          "dy": { "type": "integer", "minimum": -60, "maximum": 60 }, "dySmall": { "type": "integer", "minimum": -60, "maximum": 60, "description": "nedfall: dy på smal skärm" },
+          "dy": { "type": "integer", "minimum": -60, "maximum": 60 }, "dySmall": { "type": "integer", "minimum": -60, "maximum": 60, "description": "nedfall, minne och omraden: dy på smal skärm" },
           "name": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "additionalProperties": false, "patternProperties": { "^(sv|en|de|es|fr)$": { "type": "string", "pattern": ".+" } } }
         }
       }
