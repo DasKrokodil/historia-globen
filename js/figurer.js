@@ -257,7 +257,7 @@ for (const f of [
 const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
 Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, omgang5, omgang6, omgang7, omgang8, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
-FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
+FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i animationen av Midway (#4904)
 Object.assign(FORMER, pestdoktorn); // läkaren med näbbmask i Rom 1656 (#4964)
 Object.assign(FORMER, fordon, farkoster, foremal, satelliter, rymdskepp, batar); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
 Object.assign(FORMER, seder); // seder, högtider och folktro (#4981)
