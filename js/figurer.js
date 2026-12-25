@@ -26,6 +26,7 @@ import { uppfinningarC } from './figurer-uppf-c.js';
 import { rymdOchTeknik } from './figurer-rymd-och-teknik.js';
 import { krigare } from './figurer-krigare.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
+import { gemensamStil } from './figurer-stil.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -733,6 +734,7 @@ export function createFigurer(app, { bara = null } = {}) {
   function byggFigur(s, vrid) {
     const fig = new THREE.Group(), steg = FORMER[s.e.figure](fig, s.e, () => globe.invalidate());
     const klar = () => {
+      gemensamStil(fig, s.e.figure);
       s.hojd = new THREE.Box3().setFromObject(fig).max.y;
       s.skugga = markskugga(fig, vrid);
       s.skugga.visible = fig.visible = false;

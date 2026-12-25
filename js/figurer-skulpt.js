@@ -10,7 +10,7 @@ export const hex = h => [(h >> 16) / 255, ((h >> 8) & 255) / 255, (h & 255) / 25
 export const STEN = 0x989590;
 
 /** Alla färger dras mot en gemensam varm gråton, så att figurerna hör ihop och läses som typer. */
-const dampa = ([r, g, b]) => { const l = 0.3 * r + 0.59 * g + 0.11 * b; return bland([r, g, b], [l * 1.04, l * 0.985, l * 0.9], 0.36); };
+export const dampa = ([r, g, b]) => { const l = 0.3 * r + 0.59 * g + 0.11 * b; return bland([r, g, b], [l * 1.04, l * 0.985, l * 0.9], 0.36); };
 
 /** En form i eget läge: avståndet räknas i formens koordinater. halv är halva måttet på lådan runt formen. */
 function iLage(avstand, halv, mitt, { pos = [0, 0, 0], rot = [0, 0, 0], ordning = 'XYZ' }, resten) {
