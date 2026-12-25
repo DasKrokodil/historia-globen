@@ -157,7 +157,7 @@ Ett utsläpp som vinden för med sig, som en stilla grå slöja över kartan. Tj
 - `friKarta({ wide, high })` i `skapa` ger den del av Platt karta som inget täcker, som andelar av kartbilden, och hur stor en skärmpixel är där (`px`, `py`). Den räknas en gång per visning. `strid` ritar sin skiss där, med en linje till platsen; på smal skärm kan platsens märke ligga ovanpå skissen.
 
 ## Spridningen: `spridning`
-En sjukdom som når plats efter plats. Digerdöden är förlagan (`data/animationer/digerdoden.json`).
+En sjukdom som når plats efter plats. Digerdöden är förlagan (`data/animationer/digerdoden.json`), och justinianska pesten 541 (`justinianska-pesten-541.json`) använder samma scen.
 
 - `columns`: `["month", "lat", "lon", "from", "precision", "proposed"]`. `month` är månader efter `start`. `from` är numret på raden smittan kom ifrån, **bara när källan säger det**, annars −1: då tänds platsen utan båge. `precision` är 9 när källan bara anger år och 10 när den anger månad (samma skala som i händelserna), och styr vad skylten visar. `proposed` 1 är ett föreslaget eller omstritt ursprung: en tom ring utan datum och utan båge.
 - `steps` har `month` i stället för `hour`. Mellan två steg med `month` går tiden jämnt, så varje steg kan få sin egen fart. Varar berättelsen längre än tre år visar klockan bara året.
