@@ -1,17 +1,18 @@
 // Animationen raket (#4739): en kort raketflykt sedd från sidan, som en skiss på kartan vid händelsens plats. Källan ger flykttiden, höjden,
 // avståndet, väglängden och raketens längd (raderna i track). Skissen håller måtten sinsemellan, men flykten är för liten för att synas på en
-// jordglob, så hela skissen är kraftigt förstorad och raketen ritad dubbelt så stor. Bågens form mellan måtten och riktningen är illustration.
+// jordglob, så hela skissen är kraftigt förstorad och raketen (en 3D-figur, #4904) ritad fyra gånger så stor. Bågens form mellan måtten och riktningen är illustration.
 // Flykten spelas i verklig tid. Uppåt i skissen är norrut på kartan; därför har den en egen mörk botten med ram.
 import { THREE } from '../globe.js';
 import { t as text } from '../model.js';
 import { LANG, ui } from '../i18n.js';
 import { kl, mjuk, bage } from './bana.js';
 import { skiss } from './skiss.js';
+import { figur } from '../figurer-rymd-och-teknik.js';
 
 const [SEK, HOJD, AVSTAND, VAG, LANGD] = [0, 1, 2, 3, 4]; // kolumnerna i track
 /** Motorn tänds vid TAND och raketen lyfter vid LYFT (millisekunder); landningen är LYFT plus källans flykttid. */
 export const TAND = 8600, LYFT = 11900;
-const RAKET = 2; // raketen ritas så här många gånger större än resten av skissen
+const RAKET = 4; // raketen ritas så här många gånger större än resten av skissen
 const [VANSTER, HOGER, UPP, NER] = [66, 9, 25, 11]; // skissens kanter från startplatsen, i meter
 const BREDD = VANSTER + HOGER, SKISS = 0.42; // skissens bredd i klotradier
 const LOKAL = LANG === 'en' ? 'en-GB' : LANG;
@@ -38,12 +39,14 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
 
   // Raketen: motorn överst, tankarna underst och två rör emellan. Längden är 1, y = 0 är botten
   const raket = new THREE.Group(); raket.scale.setScalar(langd); plan.add(raket);
-  const form = (punkter, namn, ordning) => yta(new THREE.ShapeGeometry(new THREE.Shape(punkter.map(p => new THREE.Vector2(...p)))), namn, ordning, 1, raket);
-  form([[-0.075, 0], [0.075, 0], [0.075, 0.3], [0, 0.4], [-0.075, 0.3]], '--parchment', 14);
-  for (const x of [-0.07, 0.07]) form([[x - 0.014, 0.28], [x + 0.014, 0.28], [x + 0.014, 0.9], [x - 0.014, 0.9]], '--parchment', 14);
-  form([[-0.085, 0.86], [0.085, 0.86], [0.085, 0.95], [0, 1], [-0.085, 0.95]], '--parchment', 14);
-  form([[-0.05, 0.72], [0.05, 0.72], [0.025, 0.86], [-0.025, 0.86]], '--brass-light', 14); // munstycket
-  const eld = form([[-0.06, 0.73], [0.06, 0.73], [0.11, 0.55], [0, 0.2], [-0.11, 0.55]], '--lamp', 15);
+  const kropp = figur('goddard-rocket', { ordning: 14 }), stallning = figur('goddard-frame', { ordning: 13 });
+  kropp.rotation.y = stallning.rotation.y = 0.5; stallning.scale.setScalar(langd);
+  raket.add(kropp); plan.add(stallning);
+  // Lågan: tre mjuka, genomskinliga lager från munstycket som smalnar av ovanför skyddskonen
+  const eld = [[0.03, 0.45, '--lamp', 0.35], [0.021, 0.54, '--lamp', 0.6], [0.011, 0.63, '--parchment', 0.95]].map(([r, spets, ton, styrka], i) => {
+    const f = new THREE.Shape(); f.moveTo(-0.012, 0.775); f.bezierCurveTo(-r, 0.74, -r, 0.69, 0, spets); f.bezierCurveTo(r, 0.69, r, 0.74, 0.012, 0.775);
+    return { m: yta(new THREE.ShapeGeometry(f, 24), ton, 15 + i, 1, raket), styrka };
+  });
 
   const orten = skylt(HOGER, UPP, text(e.place).split(',')[0], smal() ? '' : dag, -8, 20), rubrik = skylt(-VANSTER, UPP, ui('animation.sketch'), '', 8, 20), motor = skylt(0, langd * 0.85, ui('animation.engine'), '', -14, 0);
   const hojdskylt = skylt(xt, slut[HOJD] / 2, `${tal(slut[HOJD], 1)} m`, '', 8, 0), avstandsskylt = skylt(av / 2, -2.5, `${tal(slut[AVSTAND], 0)} m`, '', 0, 16, true);
@@ -54,13 +57,13 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
     rita(ms) {
       const inne = mjuk(1000, 2000, ms), f = kl((ms - LYFT) / T), u = f ** 1.5; // långsamt först, sedan fortare
       s.tona(inne); spar.fram(u);
-      // Efter nedslaget tonas raketen bort, eftersom källorna inte säger hur den låg, och står åter svagt vid starten: slutbilden ska visa vad som flög
+      // Efter nedslaget tonas raketen bort, eftersom källorna inte säger hur den låg, och står åter i ställningen: slutbilden ska visa vad som flög
       const borta = mjuk(NERE + 300, NERE + 800, ms), ater = mjuk(NERE + 900, NERE + 1500, ms), v = ater > 0 ? 0 : u;
       const p = b.at(v), a = b.at(v - 0.01), c = b.at(v + 0.01), vinkel = Math.atan2(c.x - a.x, c.y - a.y); // från lodrätt, åt vänster
       raket.rotation.z = vinkel;
       raket.position.set(-p.x + Math.sin(vinkel) * langd * v, p.y - Math.cos(vinkel) * langd * v, 0); // står på marken vid starten, slår ner med nosen
-      for (const d of raket.children) d.material.opacity = inne * (ater > 0 ? 0.65 * ater : 1 - borta);
-      eld.material.opacity = inne * mjuk(TAND, TAND + 600, ms) * (1 - mjuk(NERE - 200, NERE, ms));
+      kropp.tona(inne * (ater > 0 ? ater : 1 - borta)); stallning.tona(inne);
+      for (const { m, styrka } of eld) m.material.opacity = styrka * inne * mjuk(TAND, TAND + 600, ms) * (1 - mjuk(NERE - 200, NERE, ms));
       hojd.visible = ms >= NERE + 700;
       for (const l of [orten, rubrik, avstandsskylt]) l.visa(inne > 0.5); // avståndet syns från början, så att skissen inte läses som en färd över landet
       motor.visa(ms >= 4800 && ms < TAND); hojdskylt.visa(hojd.visible);

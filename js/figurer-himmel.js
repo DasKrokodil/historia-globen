@@ -150,10 +150,10 @@ const mjukSkiva = (styrka, ordning) => {
   m.material.side = THREE.DoubleSide; m.renderOrder = ordning;
   return m;
 };
-/** Natthimlen bakom det som lyser, så att det syns mot det ljusa landet. */
-const natthimmel = (fig, x, y, bredd, hojd, styrka = 0.9) => { const m = mjukSkiva(styrka, 4); m.rotation.x = Math.PI / 2; m.scale.set(bredd, 1, hojd); m.position.set(x, y, -0.12); fig.add(m); };
-/** Skuggan på marken, så att det som ligger där inte ser ut att sväva. */
+/** Skuggan på marken under instrumenten i scenerna. Figurerna i provläget får sin av js/figurer-mark.js. */
 const markskugga = (fig, r, styrka) => { const m = mjukSkiva(styrka, 3); m.scale.set(r, 1, r); m.position.y = 0.01; fig.add(m); };
+/** Natthimlen bakom det som lyser, så att det syns mot det ljusa landet. */
+const natthimmel = (fig, x, y, bredd, hojd, styrka = 0.9) => { const m = mjukSkiva(styrka, 4); m.rotation.x = Math.PI / 2; m.scale.set(bredd, 1, hojd); m.position.set(x, y, -0.12); fig.add(m); fig.userData.iLuften = true; };
 
 /** En del i en byggd figur med mattad yta. rund: mjuka övergångar i stället för plana ytor. */
 function bit(fig, geo, farg, x = 0, y = 0, z = 0, rund = false) {
@@ -212,7 +212,6 @@ const coelostat = (fig, r, x, z, hojd, farg) => {
 export const INSTRUMENT = {
   // Sobral: ett runt stålrör och ett fyrkantigt trärör på kant, var sin spegel på murad pelare, och ett skjul av trä och duk
   'eclipse-instruments'(fig) {
-    markskugga(fig, 0.75, 0.5);
     for (const x of [-0.34, 0.34]) for (const z of [-0.66, -0.36, -0.06]) bit(fig, new THREE.CylinderGeometry(0.012, 0.015, 0.44, 7), TRA, x, 0.22, z, true);
     tyg(fig, duk(0.68, 0.43, 0, 1), DUK, 0, 0.215, -0.66);
     for (const s of [-1, 1]) {
@@ -228,7 +227,6 @@ export const INSTRUMENT = {
   },
   // Príncipe: ett liggande stålrör som pekar lite nedåt, en spegel på stenpelare, en duk mot solen och en låg mur
   'eclipse-telescope'(fig) {
-    markskugga(fig, 0.75, 0.5);
     mur(fig, 0.95, 0.19, 0.07, STEN, 0, -0.52, 0.06); mur(fig, 0.72, 0.19, 0.07, STEN, -0.47, -0.17, 0.06, Math.PI / 2);
     for (const z of [-0.32, 0.08]) { const y = 0.34 - (z + 0.11) * 0.06; packlada(fig, 0.02, z, 0.26, y - 0.155, 0.14); vstod(fig, 0.02, y, z, 0.11); } // trästöd ovanpå packlådor
     langs(fig, 0.11, 28, STAL, 0.02, 0.34, -0.42, 0.2, 0.06);
@@ -251,7 +249,7 @@ export function sol3d() {
 /** Instrumenten med sol och måne ovanför, vid platsen [lon, lat] som enhetsvektor. stall(px, bredd): px är en bildpunkt i klotradier. sida: hur många bredder från platsen instrumenten står, [öster, norr]. */
 export function formorkelse3d(form, plats, R, sida = [0.72, 0]) {
   const g = new THREE.Group(), fig = new THREE.Group(), himmel = sol3d(), ost = UPP.clone().cross(plats).normalize(), norr = plats.clone().cross(ost);
-  INSTRUMENT[form](fig); g.add(fig, himmel);
+  markskugga(fig, 0.75, 0.5); INSTRUMENT[form](fig); g.add(fig, himmel);
   fig.traverse(o => { if (o.isMesh) o.renderOrder = o.material.uniforms ? 5 : 6; });
   const upp = plats.clone().multiplyScalar(0.5).addScaledVector(norr, 0.87).normalize(), fram = plats.clone().addScaledVector(upp, -plats.dot(upp)).normalize();
   fig.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(upp.clone().cross(fram), upp, fram)); fig.rotateY(0.45);
@@ -323,7 +321,6 @@ export function himmel() {
     },
     // Eratosthenes: ett solur med en skål i sten och en visare, som Kleomedes beskriver det. Visarens spets är i höjd med skålens kant
     'bowl-sundial'(fig) {
-      markskugga(fig, 0.7, 0.55);
       const block = new THREE.BoxGeometry(0.84, 0.44, 0.74, 44, 10, 40), p = block.attributes.position, ton = []; // huggen sten med ojämna ytor och nötta hörn, och skålen huggen direkt i ovansidan
       for (let i = 0; i < p.count; i++) {
         const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 0.05 * (brus(x * 6, y * 6 + 5, z * 6) - 0.5) + 0.018 * (brus(x * 21, y * 21, z * 21 + 3) - 0.5), k = 1 - 0.1 * Math.max(0, Math.hypot(x / 0.42, z / 0.37) - 1);
@@ -339,12 +336,11 @@ export function himmel() {
     'two-tailed-comet'(fig) { kometPaHimlen(fig, 0.42, -0.38); },
     // Meteoren över Tjeljabinsk: en het sten med eld bakom sig, just när den bryts sönder
     'meteor-fireball'(fig) {
-      const m = meteor3d({ radie: 0.15, langd: 1.15, bitar: 9 }); fig.add(m);
+      const m = meteor3d({ radie: 0.15, langd: 1.15, bitar: 9 }); fig.add(m); fig.userData.iLuften = true;
       m.dela(0.3); m.flytta(new THREE.Vector3(-0.2, 0.28, 0), new THREE.Vector3(0.6, 0.8, 0).normalize(), 1, 0.5);
     },
     // Tunguska: kala stockar i strålform på marken, med stammar som står kvar i mitten
     'felled-forest'(fig) {
-      markskugga(fig, 0.72, 0.6);
       const stock = (fot, till, r, ton) => {
         const d = till.clone().sub(fot), l = d.length(), m = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.3, r, l, 7).translate(0, l / 2, 0), matt(new THREE.Color(0x8f8067).multiplyScalar(ton), 0x1c1710));
         m.position.copy(fot); m.quaternion.setFromUnitVectors(UPP, d.normalize()); fig.add(m);
