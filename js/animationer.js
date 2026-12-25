@@ -122,12 +122,19 @@ export async function createAnimationer(app) {
     const k = nu.scen.kamera(ms);
     if (k.ram) { visaRam(k); return; }
     // Den som själv vrider på klotet tar över kameran; animationen fortsätter, fäst vid klotet
-    if (globe.lastUserInput > nu.start) return;
+    const tagit = globe.lastUserInput > nu.start;
+    if (tagit && !k.foljZoom) return;
     const del = mjuk(0, 1200, ms), { lat, lon } = nu.fran; // glider dit från där klotet stod
-    globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
+    // En närbild av en figur (foljZoom) glider ut ändå, annars syns inte resten av animationen, om inte besökaren själv har zoomat (#4904)
+    if (tagit) {
+      globe.markerGroup.visible = !k.utanMarkorer;
+      nu.egenZoom ||= Math.abs(globe.zoom - nu.zoom) > 1e-3;
+      if (nu.egenZoom) return;
+    } else globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
     const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
     const hopp = Math.abs(zoom / globe.zoom - 1) > 0.1; // slutbilden direkt (lugn rörelse): figurernas storlek räknas om för den nya zoomen
     if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max, k.min); nu.nara = !!k.skiss; nu.axel = !!k.axel; if (nu.nara || nu.axel || nu.scen.stilla) lyft(); } // en stilla scen står på sin plats innan punkten tänds, så att slutbilden inte flyttar något
+    nu.zoom = globe.zoom;
     if (hopp) nu.scen.rita(ms);
     globe.markerGroup.visible = !k.utanMarkorer; // så nära skulle händelsernas märken täcka rörelsen
   }
@@ -207,6 +214,7 @@ export async function createAnimationer(app) {
     if (!nu) return;
     nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
     nu.grupp.removeFromParent();
+    nu.scen?.slut?.();
     globe.markerGroup.visible = true;
     etiketter.replaceChildren();
     nu = null;
@@ -246,7 +254,7 @@ export async function createAnimationer(app) {
     if (timeline.playing) timeline.pause();
     const forraVy = nu?.forraVy ?? globe.view, forstaGang = ruta.hidden, fokusIKort = kortknapp() === document.activeElement;
     stada();
-    nu = { post, grupp: new THREE.Group(), lappar: [], matt: 1, start: performance.now(), fran: globe.view, forraVy, ar: timeline.year };
+    nu = { post, grupp: new THREE.Group(), lappar: [], matt: 1, start: performance.now(), fran: globe.view, forraVy, ar: timeline.year, zoom: globe.zoom };
     globe.group.add(nu.grupp);
     const arg = { globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta };
     nu.scen = figur ? figur.medFigur(modul.skapa, arg) : modul.skapa(arg); // händelsens 3D-figur ovanpå scenen (#4904)
@@ -322,6 +330,7 @@ export async function createAnimationer(app) {
       ruta.hidden = true;
       $('app').classList.remove('animerar', 'utan-kort');
       app.relift?.();
+      app.refresh?.();
     }
     globe.invalidate();
   };

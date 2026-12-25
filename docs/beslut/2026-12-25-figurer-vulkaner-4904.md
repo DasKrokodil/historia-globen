@@ -20,3 +20,5 @@ Sidorna öppnades 2026-12-25.
 | `eruption-hunga-tonga`, `utbrottet-i-hunga-tonga-2022` | Två paraplyer, på 17 och 31 km ([Wikipedia](https://en.wikipedia.org/wiki/2022_Hunga_Tonga–Hunga_Haʻapai_eruption_and_tsunami)). Två öar som en vulkankägla hade fogat ihop ([Wikipedia](https://en.wikipedia.org/wiki/Hunga_Tonga–Hunga_Haʻapai)). Efteråt var käglan och stora delar av öarna borta ([NASA](https://science.nasa.gov/earth/earth-observatory/dramatic-changes-at-hunga-tonga-hunga-haapai-149367)) | Molnets ljusa färg är vald för att synas. Toppen på 58 km är inte med. En del av ön förstördes redan den 14 januari, vilket inte visas |
 
 Färgerna är valda för att figurerna ska synas och är inte ur källorna.
+
+Vrider besökaren klotet under närbilden glider kameran ändå ut, och den som själv zoomar behåller sin zoom. Skyltarna göms i närbilden, händelsens egen ring döljs medan figuren visas, och på en låg skärm visar slutbilden bara vulkanens skylt.
