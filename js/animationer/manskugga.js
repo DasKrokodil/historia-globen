@@ -78,7 +78,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
     // Instrumenten på platsen, efter händelsens figure, med solen och månen ovanför
     const fig = INSTRUMENT[e.figure] && formorkelse3d(e.figure, latLonToVec3(at[1], at[0], 1), R);
     if (fig) grupp.add(fig);
-    return { at, rad, fig, mitt: tid ? (tid[0] + tid[1]) / 2 - rader[0][MIN] : rad, halv: tid ? (tid[1] - tid[0]) / 2 : 2.5, etikett: etikett(at, text(e.place).split(',')[0], tid ? tid.map(klockslag).join('–') : klockslag(rader[rad][MIN]), { dx: -12, dy: frame ? -52 : smal() ? 34 : -22, overst: !!frame }) };
+    return { at, rad, fig, mitt: tid ? (tid[0] + tid[1]) / 2 - rader[0][MIN] : rad, halv: tid ? (tid[1] - tid[0]) / 2 : 12, // hela bandet går så fort att solen annars bara skulle vara täckt en tredjedels sekund
+      ton: tid ? 0.4 : 7, etikett: etikett(at, text(e.place).split(',')[0], tid ? tid.map(klockslag).join('–') : klockslag(rader[rad][MIN]), { dx: smal() && i ? 0 : -12, mitt: smal() && !!i && !frame, dy: frame ? -52 : smal() || i ? 34 : -22, overst: !!frame }) };
   });
 
   return {
@@ -95,7 +96,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
         if (!p.fig) continue;
         const t = f - p.mitt, syns = frame ? mjuk(400, 1600, ms) : mjuk(-32, -16, t); // instrumenten syns strax innan skuggan kommer, och står kvar
         p.fig.stall(px, smal() ? 62 : 78);
-        p.fig.visa(Math.abs(t) <= p.halv ? 0.02 * t / p.halv : Math.sign(t) * (0.02 + (Math.abs(t) - p.halv) / 72), syns); // månen glider över solen, långsamt som i verkligheten
+        p.fig.visa(Math.abs(t) <= p.halv ? 0.02 * t / p.halv : Math.sign(t) * (0.02 + (Math.abs(t) - p.halv) / 72), syns, mjuk(p.halv, p.halv - p.ton, Math.abs(t))); // månen glider över solen, långsamt som i verkligheten
       }
       return klockslag(rader[0][MIN] + f);
     },

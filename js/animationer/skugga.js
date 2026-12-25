@@ -36,8 +36,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   const vinklar = [linje('--lamp', 15, 0.22, BAGE), linje('--lamp', 15, 0.22, BAGE)]; // vid pinnens topp och vid jordens mitt
 
   const vid = exaggerate * ratt, forst = pinnen(vid, RADIE, PINNE), brak = `1/${antal}`;
-  const syene = s.skylt(0, RADIE - 5, namn[0], '', 10, 26), alexandria = s.skylt(...forst.fot, namn[1], '', -20, 34), sist = s.skylt(...pinnen(ratt, RADIE, PINNE).fot, namn[1], '', -14, -12), syeneSist = s.skylt(0, RADIE, namn[0], '', 10, -12); // först den förstorade vinkeln, sist den rätta med skyltarna ovanför varvet
-  const solen = s.skylt(0, SOL - 1, namn[2], '', 10, 4), toppen = s.skylt(forst.topp[0], forst.topp[1] - 3, brak, '', -14, -4), mitten = s.skylt(-1, 8, brak, '', 12, 6);
+  const syene = s.skylt(0, RADIE - 5, namn[0], '', 10, 26), alexandria = s.skylt(...forst.fot, namn[1], '', -20, 48), sist = s.skylt(...pinnen(ratt, RADIE, PINNE).fot, namn[1], '', -14, -12), syeneSist = s.skylt(0, RADIE, namn[0], '', 10, -12); // först den förstorade vinkeln, sist den rätta med skyltarna ovanför varvet
+  const solen = s.skylt(0, SOL - 1, namn[2], '', 10, 4), toppen = s.skylt(forst.topp[0], forst.topp[1] - 3, brak, '', -14, -4), mitten = s.skylt(-1, 8, brak, '', 12, 30);
   const arsskylt = ui('animation.about', { time: formatYear(e.start) });
   const synlig = (del, v) => { del.visible = v > 0; del.scale.setScalar(1); del.material.opacity *= v; };
 
@@ -73,7 +73,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
     /** Kameran går nära Syene när solen står rakt över, sedan till Alexandria och skuggan, och tillbaka till hela skissen före vinkeln vid jordens mitt. */
     kamera(ms) {
       const k = s.kamera(), nara = mjuk(TIDER.stralar - 600, TIDER.stralar + 700, ms) * (1 - mjuk(TIDER.mitten - 500, TIDER.mitten + 700, ms)), over = mjuk(TIDER.skugga - 900, TIDER.skugga + 300, ms);
-      const [lo, la] = s.lonlat(...[1.5, RADIE + 4].map((v, i) => v + (forst.fot[i] + (i ? 4 : -2) - v) * over)), avst = globe.baseDist / k.zoom, mal = 1.03 + (avst - 1.03) * (smal() ? 0.62 : 0.42);
+      const [lo, la] = s.lonlat(...[1.5, RADIE + 4].map((v, i) => v + (forst.fot[i] + (i ? 4 : smal() ? -2 : 3) - v) * over)), avst = globe.baseDist / k.zoom, mal = 1.03 + (avst - 1.03) * (smal() ? 0.62 : 0.42);
       return { ...k, lat: k.lat + (la - k.lat) * nara, lon: k.lon + (lo - k.lon) * nara, zoom: globe.baseDist / (avst + (mal - avst) * nara) };
     },
     /** Platt karta: samma skiss med hela varvet lagt, till vänster om platsen (faktarutan ligger till höger). */
