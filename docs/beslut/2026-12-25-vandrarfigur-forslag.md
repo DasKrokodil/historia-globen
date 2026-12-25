@@ -19,4 +19,4 @@ DasKrokodil gillar inte ikonen i Ibn Battutas resa och vill se förslag på en v
 
 ## Så provar man
 
-I provbygget: `?prova=figurer&vandrare=a` (eller `b`, `c`), eller knapparna A, B och C i provlägets ruta. Figuren står på Atlanten bara för att inga markörer ska täcka den. Ett tryck till på samma bokstav tar bort den. Utan `?prova=figurer` syns inget av detta.
+I provbygget: `?prova=figurer&vandrare=a` (eller `b`, `c`), eller knapparna A, B och C i provlägets ruta. Den stora är till för att granska formen, den lilla bredvid är ungefär så stor som brickan i resan. De står på Atlanten bara för att inga markörer ska täcka den. Ett tryck till på samma bokstav tar bort den. Utan `?prova=figurer` syns inget av detta.

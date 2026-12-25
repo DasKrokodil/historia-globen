@@ -541,8 +541,8 @@ for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skul
 const KRIGARE = krigare({ stenDel, lada, stolpe, halvklot }); // krigartyper: raden i provmärkningen säger vad figuren visar
 Object.assign(FORMER, KRIGARE);
 const VANDRARE = vandrare({ stenDel, stolpe, halvklot }); // förslag att välja mellan (#4901), hör inte till någon händelse
-// Större än de stilla figurerna och ute på Atlanten, där inga markörer täcker dem. Platsen betyder inget: det är bara där man jämför förslagen
-const VANDRARE_PX = 88, VANDRARE_PLATS = [-34, 31];
+// En stor att granska och bredvid en i brickans storlek i resan (34 px), ute på Atlanten, där inga markörer täcker dem. Platsen betyder inget: det är bara där man jämför förslagen
+const VANDRARE_PX = 88, VANDRARE_LITEN = 34, VANDRARE_PLATS = [-34, 24], VANDRARE_LITEN_PLATS = [-21, 24];
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
 const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.6,
@@ -597,21 +597,20 @@ export function createFigurer(app, { bara = null } = {}) {
   info.hidden = folj.hidden = resa.hidden = stillaInfo.hidden = true;
   rad?.append(info, stillaInfo, resa, folj);
   // Tre förslag på en vandrare (#4901): ett tryck visar figuren på Atlanten, ett till tar bort den. &vandrare=a i adressen gör samma sak
-  let forslag = null; // { bokstav, mesh, pos }
+  let forslag = null; // { bokstav, delar: [{ mesh, pos, px }] }
   const valj = document.createElement('span');
   valj.className = 'prova-vandrare';
   valj.setAttribute('role', 'group');
-  valj.setAttribute('aria-label', ui('prova.figurer.wanderer'));
+  valj.setAttribute('aria-label', ui('prova.figurer.wanderer').replace(/\s*:$/, ''));
   const knappar = document.createElement('span'); // hålls ihop på en rad på mobil
   valj.append(ui('prova.figurer.wanderer'), knappar);
   const visaForslag = bokstav => {
-    if (forslag) slang(forslag.mesh);
+    for (const d of forslag?.delar ?? []) slang(d.mesh);
     const [lon, lat] = VANDRARE_PLATS;
-    forslag = bokstav ? { bokstav, mesh: new THREE.Group(), pos: latLonToVec3(lat, lon, R * 1.002) } : null;
+    forslag = bokstav ? { bokstav, delar: [[VANDRARE_PLATS, VANDRARE_PX], [VANDRARE_LITEN_PLATS, VANDRARE_LITEN]].map(([p, px]) => ({ mesh: new THREE.Group(), pos: latLonToVec3(p[1], p[0], R * 1.002), px })) } : null;
     if (forslag) {
-      VANDRARE[`wanderer-${bokstav}`](forslag.mesh);
-      grupp.add(forslag.mesh);
-      globe.flyTo(lat, lon + 8, 700);
+      for (const d of forslag.delar) { VANDRARE[`wanderer-${bokstav}`](d.mesh); grupp.add(d.mesh); }
+      globe.flyTo(lat, lon + 1, 700);
     }
     for (const k of valj.querySelectorAll('button')) k.setAttribute('aria-pressed', String(k.dataset.forslag === forslag?.bokstav));
     globe.canvas.dataset.vandrare = forslag?.bokstav ?? '';
@@ -861,10 +860,10 @@ export function createFigurer(app, { bara = null } = {}) {
       s.mesh.userData.kol.visible = gunga;
     }
     ritaStilla(px, skarmUpp);
-    if (forslag) {
-      stall(forslag.mesh, forslag.pos, skarmUpp, -0.55); // snett från sidan: käppen och packningen syns
-      forslag.mesh.scale.setScalar(px * VANDRARE_PX);
-      forslag.mesh.visible = globe.project(forslag.pos).facing > 0.05;
+    for (const d of forslag?.delar ?? []) {
+      stall(d.mesh, d.pos, skarmUpp, -0.55); // snett från sidan: käppen och packningen syns
+      d.mesh.scale.setScalar(px * d.px);
+      d.mesh.visible = globe.project(d.pos).facing > 0.05;
     }
     for (let i = pulser.length - 1; i >= 0; i--) {
       const p = pulser[i], f = (nu - p.t0) / PULSE_MS;
