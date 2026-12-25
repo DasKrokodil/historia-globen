@@ -32,7 +32,6 @@ const SCENER = {
   uppfart: () => import('./animationer/uppfart.js'),
   manfard: () => import('./animationer/manfard.js'),
   satellit: () => import('./animationer/satellit.js'),
-  strid: () => import('./animationer/strid.js'),
   sjoslag: () => import('./animationer/sjoslag.js'),
   balte: () => import('./animationer/balte.js'),
   serie: () => import('./animationer/serie.js'),

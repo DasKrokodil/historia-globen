@@ -41,6 +41,7 @@ const HUVUD = {
   kalott: () => [plagg([[1.3, 0.083, 0.094], [1.36, 0.078, 0.088], [1.41, 0.045, 0.05], [1.43, 0.01, 0.011]], { del: 'hatt' })],
   spets: () => [plagg([[1.3, 0.086, 0.097], [1.36, 0.076, 0.086], [1.43, 0.035, 0.04], [1.5, 0.008, 0.009]], { del: 'hatt' })],
   brattad: () => [plagg([[1.3, 0.082, 0.093], [1.37, 0.074, 0.084], [1.42, 0.03, 0.034]], { del: 'hatt' }), plagg([[1.3, 0.15, 0.165], [1.318, 0.13, 0.145]], { del: 'hatt' })],
+  slokhatt: () => [plagg([[1.32, 0.09, 0.1], [1.43, 0.074, 0.082], [1.485, 0.03, 0.034]], { del: 'hatt' }), plagg([[1.33, 0.15, 0.165], [1.348, 0.13, 0.145]], { del: 'hatt' })], // ryttarens huvud sitter högre
   kon: () => [plagg([[1.3, 0.17, 0.18], [1.35, 0.1, 0.108], [1.4, 0.03, 0.032]], { del: 'hatt' })],
   turban: () => [plagg([[1.3, 0.098, 0.108], [1.34, 0.11, 0.12], [1.385, 0.085, 0.092], [1.41, 0.03, 0.03]], { ring: { hojd: 0.03, djup: 0.008 }, del: 'hatt' })],
   keps: () => [plagg([[1.31, 0.081, 0.092], [1.385, 0.079, 0.088], [1.4, 0.06, 0.066]], { del: 'hatt' }), platta([0.05, 0.005, 0.034], { r: 0.004, pos: [0, 1.313, 0.112], rot: [0.25, 0, 0], del: 'rem' })],
@@ -50,6 +51,8 @@ const HUVUD = {
   rund: () => [plagg([[1.29, 0.094, 0.11], [1.33, 0.09, 0.103], [1.39, 0.072, 0.082], [1.42, 0.03, 0.034]], { del: 'hatt' })],
   tropik: () => [plagg([[1.305, 0.125, 0.15, 0, -0.008], [1.325, 0.1, 0.118], [1.38, 0.084, 0.096], [1.42, 0.05, 0.056], [1.435, 0.012, 0.013]], { del: 'hatt' })],
   fez: () => [plagg([[1.31, 0.081, 0.09], [1.46, 0.068, 0.074], [1.468, 0.05, 0.055]], { del: 'hatt' })],
+  band: () => [...HUVUD.har(), plagg([[1.318, 0.081, 0.089, 0, -0.004], [1.345, 0.081, 0.089, 0, -0.004]], { k: 0.002, del: 'band' })],
+  nackskydd: () => [plagg([[1.24, 0.135, 0.145, 0, -0.03], [1.3, 0.1, 0.112, 0, -0.01], [1.325, 0.088, 0.1], [1.39, 0.074, 0.084], [1.43, 0.03, 0.034]], { ring: { hojd: 0.022, djup: 0.004 }, del: 'hatt' })],
   har: () => [plagg([[1.3, 0.074, 0.08, 0, -0.012], [1.36, 0.075, 0.08, 0, -0.01], [1.4, 0.04, 0.045]], { del: 'hatt' })],
 };
 const VAPEN = {
@@ -60,12 +63,15 @@ const VAPEN = {
   gevar: b => b.stav([-0.21, 0.74, 0.02], [-0.02, 1.1, 0.62], 0.012, JARN).stav([-0.245, 0.66, -0.1], [-0.13, 0.89, 0.27], 0.022, 0x5b3d26),
   axlat: b => b.stav([-0.2, 0.72, 0.15], [-0.15, 1.52, -0.22], 0.012, JARN).stav([-0.205, 0.68, 0.17], [-0.175, 1.12, -0.03], 0.021, 0x5b3d26),
   svard: b => b.blad([[0, 0.52], [0.02, 0.42], [0.022, 0], [-0.022, 0], [-0.02, 0.42]], 0.012, JARN, { pos: [-0.235, 0.78, 0.2], rot: [0.55, 0, 0.1] }, 0.003).stav([-0.235, 0.7, 0.15], [-0.235, 0.79, 0.2], 0.014, LADER),
+  langspjut: b => b.stav([-0.27, 0.0, 0.2], [-0.235, 2.08, 0.12], 0.012, SKAFT).lagg(new THREE.ConeGeometry(0.02, 0.14, 5), JARN, { pos: [-0.234, 2.14, 0.118] }),
+  stotspjut: b => b.stav([-0.262, 0.62, -0.02], [-0.262, 0.98, 0.3], 0.011, SKAFT).blad([[0, 0.24], [0.026, 0.1], [0.012, 0], [-0.012, 0], [-0.026, 0.1]], 0.008, JARN, { pos: [-0.262, 0.98, 0.3], rot: [0.73, 0, 0] }, 0.002),
+  armborst: b => b.stav([-0.2, 0.84, -0.04], [0.0, 0.99, 0.5], 0.018, 0x5b3d26).stav([-0.24, 0.98, 0.38], [0.0, 0.99, 0.48], 0.013, JARN).stav([0.0, 0.99, 0.48], [0.22, 0.98, 0.3], 0.013, JARN).stav([-0.24, 0.98, 0.38], [0.22, 0.98, 0.3], 0.003, LINNE),
   ingen: b => b,
 };
-const SKOLDAR = { rund: [0.25, 0.25, 0.05], stor: [0.32, 0.32, 0.075], oval: [0.2, 0.36, 0.04], hog: [0.2, 0.46, 0.03, v => (Math.abs(Math.sin(v)) ** 6 * 0.15 + 0.92)], droppe: [0.21, 0.42, 0.045, v => (Math.cos(v) < 0 ? 1 - 0.3 * Math.abs(Math.sin(2 * v)) : 1)], liten: [0.15, 0.15, 0.035] };
+const SKOLDAR = { ko: [0.24, 0.46, 0.03],  rund: [0.25, 0.25, 0.05], stor: [0.32, 0.32, 0.075], oval: [0.2, 0.36, 0.04], hog: [0.2, 0.46, 0.03, v => (Math.abs(Math.sin(v)) ** 6 * 0.15 + 0.92)], droppe: [0.21, 0.42, 0.045, v => (Math.cos(v) < 0 ? 1 - 0.3 * Math.abs(Math.sin(2 * v)) : 1)], liten: [0.15, 0.15, 0.035] };
 
 /** En fotsoldat. rock: [nedre kant, vidd, färg]; ben, sko, hatt, pansar, arm: färger; sida: tyget i sidans färg heter SIDA. */
-function soldat(fig, { hatt = 'kalott', hattfarg = JARN, rock = [0.5, 0.17, SIDA], ovre = null, arm = null, ben = HUD, vad = null, sko = LADER, pansar = null, balte = LADER, vapen = 'spjut', skoldform = null, skoldfarg = SIDA, skoldkant = LADER, packning = null, mantel = null, sikte = false }) {
+function soldat(fig, { hatt = 'kalott', hattfarg = JARN, rock = [0.5, 0.17, SIDA], ovre = null, arm = null, ben = HUD, vad = null, sko = LADER, pansar = null, balte = LADER, vapen = 'spjut', skoldform = null, skoldfarg = SIDA, skoldkant = LADER, packning = null, mantel = null, band = 0, sikte = false }) {
   const h = hallning(sikte ? { bage: [[-0.23, 0.95, 0.06], [0.15, 0.93, 0.22]], hand: [[-0.19, 0.86, 0.08], [0.0, 0.97, 0.36]] } : { bage: [[-0.205, 0.915, 0.0], [0.215, 0.9, 0.01]], hand: [[-0.262, 0.85, 0.17], [0.25, 0.82, 0.18]] }), [y0, vidd, rf] = rock, s = skoldform && SKOLDAR[skoldform];
   return skulpt(fig, {
     former: [
@@ -77,7 +83,7 @@ function soldat(fig, { hatt = 'kalott', hattfarg = JARN, rock = [0.5, 0.17, SIDA
       ...(packning ? [platta([0.105, 0.105, 0.05], { r: 0.03, pos: [0, 1.0, -0.15], del: 'packning' })] : []),
       ...HUVUD[hatt](),
     ],
-    farger: alla({ rock: rf, ovre: pansar ?? ovre ?? rf, arm: arm ?? rf, ben, vad: vad ?? ben, sko, balte, hatt: hattfarg, rem: 0x2a2522, mantel: mantel ?? 0, packning: packning ?? 0 }),
+    farger: alla({ rock: rf, ovre: pansar ?? ovre ?? rf, arm: arm ?? rf, ben, vad: vad ?? ben, sko, balte, hatt: hattfarg, rem: 0x2a2522, mantel: mantel ?? 0, band, packning: packning ?? 0 }),
     foremal(b) {
       VAPEN[vapen](b);
       if (s) b.lagg(skold(...s), F(skoldfarg), { pos: [0.24, Math.max(s[1] + 0.03, 0.84), 0.27], rot: [-0.05, 0.25, 0] }).lagg(skold(s[0] * 1.07, s[1] * 1.05, s[2] * 0.7, s[3]), F(skoldkant), { pos: [0.24, Math.max(s[1] + 0.03, 0.84), 0.258], rot: [-0.05, 0.25, 0] });
@@ -113,6 +119,7 @@ function ryttare(fig, { hast = 0x6a4a38, man = 0x33291f, tacke = SIDA, rock = SI
     foremal(b) {
       if (vapen === 'lans') b.stav([-0.19, 0.62, -0.36], [-0.15, 1.18, 1.0], 0.011, SKAFT).lagg(new THREE.ConeGeometry(0.022, 0.1, 5), JARN, { pos: [-0.148, 1.198, 1.045], rot: [1.18, 0, 0] });
       if (vapen === 'bage') { const p = Array.from({ length: 7 }, (_, i) => { const u = i / 3 - 1; return [0.1, 0.92 + u * 0.27, 0.27 - 0.1 * u * u]; }); for (let i = 1; i < 7; i++) b.stav(p[i - 1], p[i], 0.012, 0x5d3f28); b.stav(p[0], p[6], 0.003, LINNE); }
+      if (vapen === 'karbin') b.stav([-0.19, 0.84, 0.02], [-0.04, 0.99, 0.5], 0.011, JARN).stav([-0.2, 0.8, -0.08], [-0.13, 0.9, 0.22], 0.019, 0x5b3d26);
       if (vapen === 'sabel') b.blad([[0, 0.42], [0.03, 0.3], [0.018, 0], [-0.012, 0], [-0.004, 0.3]], 0.012, JARN, { pos: [-0.165, 0.9, 0.16], rot: [-0.15, 0, 0.12] }, 0.003);
       if (s) b.lagg(skold(...s.slice(0, 4)), F(skoldfarg), { pos: [0.21, 0.92, 0.1], rot: [0, 0.9, 0], skala: [0.8, 0.8, 0.8] });
     },
@@ -272,6 +279,8 @@ function jagare(b) {
  * cannon eller gun; rider: hästens ben rör sig; stilla: går aldrig; bygg får (figur) och ger en generator eller fyller ett Foremal.
  */
 const PANSARHAST = { hatt: 'spets', pansar: 0x7f8386 }, SOLD = { hojd: 6.4, gap: 3, matt: 1.4 }, HAST = { hojd: 7.2, gap: 5, djup: 1.5, matt: 1.4, rider: true }, FARTYG = { flyter: true, oreda: 0.12 };
+const flack = (a, b) => (x, y, z) => (brus(x * 9 + 4, y * 9 + 2, z) > 0.62 ? b : a); // kohudens fläckar
+const KOHUD = (a, b) => ({ hatt: 'band', hattfarg: 0x2d2622, band: 0x7a5a3a, rock: [0.62, 0.15, 0x6b4c34], ovre: HUD, arm: HUD, ben: HUD, vad: HUD, sko: HUD, vapen: 'stotspjut', skoldform: 'ko', skoldfarg: flack(a, b), skoldkant: 0x6b4c34 });
 export const FIGURER = {
   // Cannae. Libyerna bar erövrad romersk utrustning och har därför samma figur som romarna
   'roman-foot': { ...SOLD, bygg: f => soldat(f, { hatt: 'spets', hattfarg: 0xa8864a, pansar: 0x7f8386, rock: [0.52, 0.165, LINNE], skoldform: 'oval', vapen: 'spjut' }) },
@@ -293,6 +302,15 @@ export const FIGURER = {
   'sword-foot': { ...SOLD, bygg: f => soldat(f, { hatt: 'turban', hattfarg: LINNE, rock: [0.46, 0.17, SIDA], ben: 0xc7b994, vad: 0xc7b994, vapen: 'svard', skoldform: 'rund', skoldfarg: 0x5f4a38 }) },
   'mail-horse': { ...HAST, bygg: f => ryttare(f, { hast: 0x5b4636, tacke: SIDA, rock: SIDA, pansar: 0x7f8386, ben: 0xc7b994, hatt: 'spets' }) },
   'war-elephant': { hojd: 11, gap: 11, djup: 1.2, matt: 1.45, rider: true, bygg: f => elefant(f) },
+  // Crécy. Hästarna är utan rustning och täcke: täcket har hästens färg
+  'longbow-foot': { ...SOLD, skott: 'arrow', bygg: f => soldat(f, { hatt: 'kalott', rock: [0.5, 0.17, SIDA], ben: 0x7d6a4c, vad: 0x7d6a4c, vapen: 'bage' }) },
+  'mail-foot': { ...SOLD, bygg: f => soldat(f, { hatt: 'spets', rock: [0.5, 0.17, SIDA], ovre: SIDA, arm: 0x7f8386, ben: 0x7f8386, vad: 0x7f8386, sko: 0x6d7174, vapen: 'spjut', skoldform: 'droppe' }) },
+  'crossbow-foot': { ...SOLD, skott: 'arrow', bygg: f => soldat(f, { hatt: 'kalott', rock: [0.5, 0.17, SIDA], ben: 0x6f6350, vad: 0x6f6350, vapen: 'armborst', sikte: true }) },
+  'lance-horse': { ...HAST, bygg: f => ryttare(f, { tacke: 0x6a4a38, rock: SIDA, ben: 0x7f8386, hatt: 'spets', skoldform: 'droppe' }) },
+  // Nagashino
+  'cone-hat-gunner': { ...SOLD, skott: 'musket', bygg: f => soldat(f, { hatt: 'kon', hattfarg: 0x3a332c, rock: [0.56, 0.17, SIDA], pansar: 0x4a423a, arm: SIDA, ben: 0xb8ab8c, vad: 0x4a423a, vapen: 'gevar', sikte: true }) },
+  'cone-hat-spear': { ...SOLD, bygg: f => soldat(f, { hatt: 'kon', hattfarg: 0x3a332c, rock: [0.56, 0.17, SIDA], pansar: 0x4a423a, arm: SIDA, ben: 0xb8ab8c, vad: 0x4a423a, vapen: 'langspjut' }) },
+  'plate-skirt-foot': { ...SOLD, bygg: f => soldat(f, { hatt: 'nackskydd', hattfarg: 0x3f3a36, rock: [0.55, 0.185, SIDA], pansar: SIDA, arm: 0x4a423a, ben: 0x5a5248, vad: 0x3f3a36, vapen: 'spjut' }) },
   // Riachuelo. rokare: skorstenens läge [z, y] i formens egna mått
   'paddle-steamer': { ...FARTYG, hojd: 7.4, gap: 11, matt: 0.6, skott: 'cannon', mynning: 0.25, rokare: [0, 0.34], bygg: (f, b) => angare(b, true) },
   'screw-steamer': { ...FARTYG, hojd: 6.6, gap: 10, matt: 0.6, skott: 'cannon', mynning: 0.25, rokare: [0, 0.34], bygg: (f, b) => angare(b, false) },
@@ -308,6 +326,12 @@ export const FIGURER = {
   'fez-foot': { ...SOLD, skott: 'rifle', bygg: f => soldat(f, { hatt: 'fez', hattfarg: 0x9c3328, rock: [0.6, 0.165, 0xdfd6bf], balte: SIDA, ben: 0xdfd6bf, vad: HUD, sko: HUD, vapen: 'gevar', packning: SIDA, sikte: true }) },
   'shawl-foot': { ...SOLD, skott: 'rifle', bygg: f => soldat(f, { hatt: 'har', hattfarg: 0x2d2622, rock: [0.56, 0.165, SIDA], ovre: 0xe4dcc8, arm: 0xe4dcc8, balte: 0x6b4a30, ben: 0xe4dcc8, vad: HUD, sko: HUD, mantel: 0xe4dcc8, vapen: 'gevar', sikte: true }) },
   'shawl-horse': { ...HAST, bygg: f => ryttare(f, { hast: 0x6d4f3a, tacke: SIDA, rock: 0xe4dcc8, ben: 0xe4dcc8, hatt: 'har', hattfarg: 0x2d2622, skoldform: 'rund', skoldfarg: SIDA }) },
+  // Isandlwana. Skillnaden mellan de två afrikanska typerna är det röda pannbandet, som i källan. Skölden är av kohud, lika inom ett regemente
+  'red-coat-foot': { ...SOLD, skott: 'rifle', bygg: f => soldat(f, { hatt: 'tropik', hattfarg: 0xc4ad84, rock: [0.62, 0.165, 0xa8372b], balte: 0xe4dcc8, ben: 0x2f3648, vad: 0x2a2623, sko: 0x2a2623, vapen: 'gevar', sikte: true }) },
+  'red-band-foot': { ...SOLD, bygg: f => soldat(f, { hatt: 'band', hattfarg: 0x2d2622, band: 0xa8372b, rock: [0.6, 0.155, 0x7a6248], ovre: 0xa8977a, arm: null, vad: HUD, sko: HUD, vapen: 'stotspjut', skoldform: 'ko', skoldfarg: 0x7b5b40 }) },
+  'carbine-horse': { ...HAST, skott: 'rifle', bygg: f => ryttare(f, { hast: 0x5b4636, tacke: 0x8a7450, rock: 0xa58b5c, ben: 0xa58b5c, hatt: 'slokhatt', hattfarg: 0x6d5a44, vapen: 'karbin' }) },
+  'pale-shield-foot': { ...SOLD, bygg: f => soldat(f, KOHUD(0xe0d6c0, 0x8a5a3c)) },
+  'dark-shield-foot': { ...SOLD, bygg: f => soldat(f, KOHUD(0x37302b, 0xd8cdb6)) },
   // El Alamein
   'dish-helmet-foot': { ...SOLD, skott: 'rifle', bygg: f => soldat(f, { hatt: 'fat', hattfarg: 0x8d8468, rock: [0.66, 0.155, SIDA], ben: SIDA, vad: 0x9a9072, sko: 0x3a3028, vapen: 'gevar', packning: 0x8a7f62, sikte: true }) },
   'steel-helmet-foot': { ...SOLD, skott: 'rifle', bygg: f => soldat(f, { hatt: 'stal', hattfarg: 0x5f6250, rock: [0.64, 0.155, SIDA], ben: SIDA, vad: 0x3a342c, sko: 0x2c2723, vapen: 'gevar', packning: 0x6a604a, sikte: true }) },

@@ -113,7 +113,6 @@ js/animationer/uppfart.js scenen för en uppskjutning som slutar i en olycka: en
 js/animationer/           en fil per scen (manskugga.js, rutt.js, vag.js, komet.js, meteor.js, minne.js, nedfall.js, raket.js, manfard.js, askmoln.js, balte.js, serie.js, samtidighet.js), motorn för en kropp i bana (kropp.js), en förstorad skiss på kartan (skiss.js), en 3D-figur som rör sig (figur3d.js), kollisionen på nära håll (kollision.js) och rena hjälpfunktioner (bana.js); en scen hämtas när den spelas, se docs/animationer.md
 js/animationer/stjarnfall.js  scenen för en meteorskur sedd från rymden (#4739)
 js/animationer/omraden.js scenen för en långsam spridning som mjuka, ungefärliga områden (#4739)
-js/animationer/strid.js   scenen för krigsanimationerna: ett slag som schematisk skiss (#4739)
 js/animationer/slagfalt.js scenen för ett slag i tidsålderns bildstil, med skulpterade trupper och skepp (#4925)
 js/animationer/tidsstil.js bildstilarna: väggmålning, handskrift, kopparstick, litografi, foto och färgfilm (#4925)
 js/animationer/sjoslag.js  slaget vid Midway i 3D, en scen per steg (#4904)
