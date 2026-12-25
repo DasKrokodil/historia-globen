@@ -18,6 +18,7 @@ De tre första byggs i den här ändringen. De fyra känsligare kommer i en egen
 
 - Aldrig människor, offer, eld, rök eller rörelse. Figuren står där från första bilden.
 - Figuren står på marken, utan fot eller platta (#4906).
+- DasKrokodil 2026-12-25: "jag inte vill att animationerna och figurerna ser ut som leksaker". Figurerna har därför naturliga proportioner, matta och dämpade ytor med korn och slitage, runda former utan kanter och tunna detaljer, och en mjuk skugga i stället för en platta. Slitage, fläckar, fönstrens antal och andra smådetaljer är fritt valda.
 - `figure` kan stå på en plats i spåret, inte bara på händelsen, eftersom flera minnen har mer än en plats. `figureDx` ställer figuren bredvid pricken när den annars skulle täcka en annan plats eller muren på kartan.
 
 ## Vad figurerna bygger på
