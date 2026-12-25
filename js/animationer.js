@@ -3,7 +3,7 @@
 // (arkitekturbeslut 4), och lagerbilden ritas inte om medan den spelas.
 // Inget startar av sig självt. Knappen i provmärkningen går till året, öppnar händelsen och spelar (#4772). Knappen i faktarutan och i spelarens ruta spelar, stoppar och spelar om; Stäng tar bort allt. Stoppa och Escape
 // visar slutbilden. Lugn rörelse, prefers-reduced-motion och Platt karta: slutbilden direkt. Byter man år, händelse eller läge stängs animationen.
-import { skyltlage } from './animationer/skyltlage.js';
+import { skyltlage, utanKrock } from './animationer/skyltlage.js';
 import { THREE, R, latLonToVec3 } from './globe.js';
 import { loadMoments, loadSources, loadTrack, isVisibleReview, formatYear, t } from './model.js';
 import { ui } from './i18n.js';
@@ -101,6 +101,7 @@ export async function createAnimationer(app) {
     const pixel = p => 1.3 * globe._pxWorld() * p.getWorldPosition(varld).distanceTo(vy.position) / vy.position.z;
     if (nu.scen.figurer) globe.canvas.dataset.figurer = nu.scen.figurer().map(v => globe.project(v)).map(p => `${Math.round(p.x)},${Math.round(p.y)}`).join(' '); // var figurerna syns, för proven
     const kort = $('detail').hidden || utanKort.matches || nu.scen.utanKort ? null : $('detail').getBoundingClientRect(), duk = kort && globe.canvas.getBoundingClientRect();
+    const lagda = nu.scen.skiljSkyltar ? [] : null;
     for (const l of nu.lappar) {
       const px = pixel(l.prick), r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = !l.dold && $('flat-view').hidden && (l.rymd || p.facing > 0.12) && p.x > 0 && p.x < bredd;
       l.prick.scale.setScalar(r); l.kant.scale.setScalar(r + 2 * px);
@@ -109,7 +110,8 @@ export async function createAnimationer(app) {
       if (!fram) continue;
       const b = l.el.offsetWidth;
       const hoger = kort && p.x < kort.left - duk.left && p.y + l.dy + 14 > kort.top - duk.top ? kort.left - duk.left : bredd; // en skylt går inte in under faktarutan
-      const [x, y] = l.mitt ? [kl(p.x - b / 2, 8, hoger - b - 8), p.y + l.dy - 14] : skyltlage({ x: p.x, y: p.y, b, h: l.el.offsetHeight, dx: l.dx, dy: l.dy, hoger });
+      const h = l.el.offsetHeight, [x, y] = l.mitt ? [kl(p.x - b / 2, 8, hoger - b - 8), p.y + l.dy - 14] : utanKrock(skyltlage({ x: p.x, y: p.y, b, h, dx: l.dx, dy: l.dy, hoger }), b, h, lagda ?? []);
+      lagda?.push([x, y, b, h]);
       l.el.style.transform = `translate(${Math.round(x)}px, ${Math.round(nu.fri ? kl(y, nu.fri[0], nu.fri[1] - l.el.offsetHeight) : y)}px)`;
     }
   }
