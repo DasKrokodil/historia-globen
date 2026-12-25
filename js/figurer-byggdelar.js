@@ -71,3 +71,22 @@ export function gavelfalt(b, w, h, x, y, z, farg, falt, t = 0.012) {
     for (const s of [-1, 1]) { const l = Math.hypot(w / 2, h); b.i(s * w / 4, h / 2, -t * 0.6, [0, 0, -s * Math.atan2(h, w / 2)], () => b.lada(l + t, t * 0.9, t * 1.4, 0, -t * 0.3, 0, farg, PUTS, 0.001)); }
   });
 }
+
+/** Valvbåge av kilstenar i planet z, med mitten i (x, y). over är hur långt bågen fortsätter under mitten (hästskobåge). farg(k) ger varje sten sin färg. */
+export function valvbage(b, x, y, ri, ro, z, djup, n, farg, { over = 0, del = 2, yta = PUTS } = {}) {
+  const [f, r] = [z + djup / 2, z - djup / 2], P = (q, a, zz) => [x + Math.cos(a) * q, y + Math.sin(a) * q, zz], tot = Math.PI + 2 * over;
+  for (let k = 0; k < n * del; k++) {
+    const a = -over + tot * k / (n * del), c = -over + tot * (k + 1) / (n * del), fa = farg(Math.floor(k / del));
+    b.fyr(P(ri, a, f), P(ro, a, f), P(ro, c, f), P(ri, c, f), fa, yta); b.fyr(P(ri, c, r), P(ro, c, r), P(ro, a, r), P(ri, a, r), fa, yta);
+    b.fyr(P(ro, a, f), P(ro, a, r), P(ro, c, r), P(ro, c, f), fa, yta); b.fyr(P(ri, c, f), P(ri, c, r), P(ri, a, r), P(ri, a, f), fa, yta);
+  }
+}
+
+/** Mjukt rundad kropp av lera eller sten: en låda på w × h × d som smalnar av uppåt (smal) och har rundade kanter (kant 0,2–1). */
+export function lerkropp(b, w, h, d, x, y, z, farg, { smal = 0.1, kant = 0.35, ojamn = 0.03, rund = 0.12, fro = 1, nu = 28, nv = 10, vrid = 0, yta = PUTS } = {}) {
+  b.i(x, y, z, vrid, () => skal(b, (u, v) => {
+    const a = u * Math.PI * 2, s = upphojt(Math.sin(a), kant), c = upphojt(Math.cos(a), kant), k = v > 0.8 ? (v - 0.8) / 0.2 : 0, t = Math.min(1, v / 0.8) * (1 - rund) + rund * Math.sin(k * Math.PI / 2);
+    const r = (1 - smal * t) * (k ? Math.max(0, 1 - k ** 3) : 1) * (1 + 2 * ojamn * (brus3(s * 2 + fro * 5.1, t * h * 9, c * 2 + fro) - 0.5));
+    return [s * r * w / 2, t * h, c * r * d / 2];
+  }, nu, nv, farg, yta));
+}

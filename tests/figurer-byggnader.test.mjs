@@ -6,11 +6,13 @@ import { THREE } from '../js/globe.js';
 import { Bygge, hojdkarta, oppning } from '../js/figurer-murverk.js';
 import { byggnaderHus } from '../js/figurer-byggnader-hus.js';
 import { byggnaderTempel } from '../js/figurer-byggnader-tempel.js';
+import { byggnaderHeligt } from '../js/figurer-byggnader-heligt.js';
+import { stenmonument } from '../js/figurer-stenmonument.js';
 import { byggnaderTro } from '../js/figurer-byggnader-tro.js';
 import { landskap } from '../js/figurer-landskap.js';
 
-const alla = { ...byggnaderTro, ...byggnaderTempel, ...byggnaderHus, ...landskap };
-const LAGA = new Set(['basalt-platform', 'megalith-temples']); // låga och breda i verkligheten, och visas så
+const alla = { ...byggnaderTro, ...byggnaderTempel, ...byggnaderHeligt, ...stenmonument, ...byggnaderHus, ...landskap };
+const LAGA = new Set(['basalt-platform', 'megalith-temples', 'coral-tomb']); // låga och breda i verkligheten, och visas så
 const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
 test('varje byggnad är hel, står på marken och har rimliga mått', () => {

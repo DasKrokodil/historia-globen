@@ -76,6 +76,8 @@ js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar oc
 js/figurer-byggdelar.js  provläget 3D-figurer: naturstenar, klippa, pelare och trappor som flera byggnader delar (#4906)
 js/figurer-byggnader-hus.js  provläget 3D-figurer: palats, hus, broar och torn efter mått och foton (#4906)
 js/figurer-byggnader-tempel.js  provläget 3D-figurer: tempel, pyramider och heliga platser efter mått och foton (#4906)
+js/figurer-byggnader-heligt.js  moskéer, kyrkor och mausoleer i provläget 3D-figurer (#4906)
+js/figurer-stenmonument.js  gravar och stenmonument i provläget 3D-figurer (#4906)
 js/figurer-byggnader-tro.js  provläget 3D-figurer: kyrkor, moskéer och gravmonument efter mått och foton (#4906)
 js/figurer-farder.js         3D-figurerna till ruttanimationerna: det som färdas, en form per resa; används av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-himmel.js         3D-figurer för himlens händelser: former till provläget och kometen, eldkloten, skogen, förmörkelseinstrumenten, visarna och brunnen i js/animationer/ (#4904)
