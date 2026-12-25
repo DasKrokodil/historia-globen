@@ -15,7 +15,7 @@ En animation över en händelse där människor dog i stort antal får `"tragedy
 | `js/animationer/<scen>.js` | Scenen: ritar just den här rörelsen. Hämtas först när den spelas |
 | `js/animationer/bana.js` | Rena hjälpfunktioner: mjuk övergång, läget på en bana vid en viss minut, vilket steg som gäller |
 | `js/animationer/luftexplosion.js` | Varianten av `meteor` för en explosion som ingen mätte (`burst` i track): beräknad bana, en kil för hållen som källorna ger, en cirkel lika stor som den fällda skogen och avstånd i stället för klockslag (Tunguska 1908) |
-| `js/animationer/kropp.js` | Motorn för en kropp i bana: mjuk kurva genom källans punkter, spåret bakom och kroppen med svans. Används av `komet.js`, `meteor.js` och `luftexplosion.js` |
+| `js/animationer/kropp.js` | Motorn för en kropp i bana: mjuk kurva genom källans punkter, spåret bakom och kroppen med svans (`manfard.js`). `komet.js`, `meteor.js` och `luftexplosion.js` använder kurvan och spåret och hämtar kroppen i `js/figurer-himmel.js` |
 | `js/animationer/skiss.js` | En förstorad skiss i en mörk ruta på kartan: botten, linjer, skyltar och kamera. Används av `raket.js`, `uppfart.js` och `manfard.js` |
 | `js/animationer/strid.js` | Scenen för slagen; ritar också i skissen från `skiss.js` |
 | `js/animationer/narbild.js` | Ställer upp en 3D-figur på klotet och räknar kamerans läge nära den (`luta`, `naraKamera`); scenen sätter `narbild: true` och `kortRuta: true` |
@@ -125,6 +125,10 @@ Titta själv på globen, i Platt karta och med lugn rörelse.
 Kometen visas över den plats som hade den rakt ovanför sig. Halley 1066 (varje kväll) och Tebbutt 1861 (utvalda dagar, tätare när kometen rör sig fort) är förlagorna.
 
 - `camera` (valfri) låter kameran följa med: radens nummer, latitud, longitud, zoom. Använd den när kometen far över en stor del av himlen.
+- `close` (valfri): fyra tider i millisekunder då kameran börjar gå nära kometen, är framme, går tillbaka och är tillbaka (#4904). Lägg den där kometen är som närmast jorden, och låt den ta slut före sista steget.
+- `long`: kärnan ritas avlång. Bara när en öppnad källa ger måtten.
+- Kometen, eldklotet i `meteor` och skogen vid Tunguska är 3D-figurer i `js/figurer-himmel.js`.
+- Kameran får inte gå närmare än 1,11 klotradier från jordens mitt: då försvinner klotets yta ur bild.
 
 ## Meteorskuren: `stjarnfall` (byggd)
 Meteorerna faller som parallella streck över den del av jorden där det är natt. Leoniderna 1833 är förlagan.
@@ -201,8 +205,10 @@ För det som inte ska bli en rörelse. En punkt med namn, datum och klockslag t�
 - Under sluttexten står bara året i rubriken, eller åren i `period` (första och sista året), så att dödstalen inte läses som om alla dog vid klockslaget eller den dagen.
 - **Stilla minnen med knappen Visa tid och plats:** Auschwitz 1945, Rwanda 1994, det armeniska folkmordet 1915–1916, herero och nama 1904–1908, Holodomor 1932–1933, Kambodja 1975–1979, den atlantiska slavhandeln, Babyn Jar 1941.
 - Utan kolumnen `minute` visas bara datumet. Auschwitz 1945 är förlagan för en enda plats.
-- Vid lugn rörelse och i Platt karta visas alla stegens text på en gång, eftersom inget förlopp visas. På en låg mobil (under 720 px) visas bara den sista, så att platsen syns.
+- Vid lugn rörelse och i Platt karta visas alla stegens text på en gång, eftersom inget förlopp visas. På en låg mobil (under 720 px), och på mobil i ett minne med en figur och fler än två steg, visas bara den sista, så att platsen syns. Resten står då under Mer fakta och källor.
 - Lägg inte till ringar, sken, skakningar eller moln här.
+- **En stilla byggnad** ([beslut 2026-12-25](beslut/2026-12-25-stilla-byggnad-i-minnet-4904.md)): har händelsen fältet `figure` med en form ur `js/figurer-minnen.js` står byggnaden vid platsen från första bilden, med punkten framför och skylten under. Den rör sig aldrig. Bara byggnader med öppnad källa, aldrig människor, och bara när DasKrokodil har sagt ja till just det minnet (#4904). Texten om vad figuren är ligger i `animation.figure.<form>` i `data/ui/`. Auschwitz 1945 är förlagan.
+- **En figur per plats** ([beslut 2026-12-25](beslut/2026-12-25-figurer-stilla-minnen-4904.md)): `figure` på en plats i spårets `places` ställer figuren där i stället för vid den första raden. Behövs när minnet har flera platser, eller när det har `frame`. `figureDx` flyttar figuren åt sidan när den annars skulle täcka en annan plats eller en linje.
 
 Med `frame` i `track` visas ett litet område nära i scenen `minne` i stället för en del av världen, och då kan `line` rita en stilla linje (`js/animationer/linje.js`) och `areas` skriva namn på områden. Berlinmurens fall 1989 är förlagan. `approx` skriver klockslagen med cirka.
 

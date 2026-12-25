@@ -2410,5 +2410,10 @@
   "animation.afterQuake": "{time} après le séisme",
   "animation.open": "Lancer l’animation : {year}",
   "animation.openShow": "Afficher la date et le lieu : {year}",
-  "animation.calm": "Le mouvement calme est activé : l’image finale s’affiche directement."
+  "animation.calm": "Le mouvement calme est activé : l’image finale s’affiche directement.",
+  "animation.facts": "Plus de faits et de sources",
+  "animation.figure.camp-gatehouse": "La figure représente le bâtiment d’entrée d’Auschwitz-Birkenau, simplifié d’après une photographie prise après la libération en 1945.",
+  "animation.figure.concrete-wall": "La figure montre quatre éléments en béton du Mur, du type construit à partir du milieu des années 1970, avec un tuyau au sommet. Elle ne montre pas l’aspect du Mur à cet endroit précis.",
+  "animation.figure.ballot-box": "La figure est une urne avec un bulletin de vote. Elle ne représente pas une urne précise de 1994.",
+  "animation.figure.bifurcated-needle": "La figure montre une aiguille à deux pointes, du type utilisé dans la campagne contre la variole, et un flacon de vaccin. La forme du flacon est librement choisie."
 }
