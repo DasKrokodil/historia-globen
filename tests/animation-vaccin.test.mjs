@@ -24,7 +24,7 @@ test('serien om vaccin: varje plats får minst 1,1 sekund, och stegen byts när 
 });
 
 test('serien om vaccin: texten säger att det är ett urval, vad året betyder, att variolation är äldre och hur malariavaccinet gick', () => {
-  assert.match(m.caption.sv, /urval.*Bogotá.*publicerades.*1987–1989.*Havanna.*variolation.*WHO.*Institut Pasteur.*Malariavaccinet.*svagt.*Afrika eller Asien/);
+  assert.match(m.caption.sv, /urval.*Bogotá.*publicerades.*1987–1989.*Havanna.*variolation.*Källorna skiljer sig.*WHO.*Institut Pasteur.*Malariavaccinet.*svagt.*Afrika eller Asien/);
   for (const s of [m.caption, ...m.steps.map(x => x.text)]) {
     assert.doesNotMatch(s.sv, /äldst|störst|främst|\bförst/i);
     assert.doesNotMatch(s.en, /oldest|largest|leading|\bfirst\b/i);
