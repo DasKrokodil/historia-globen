@@ -1,6 +1,6 @@
 // Animationen slagfalt (#4925): ett slag med skulpterade 3D-trupper på ett uppslag som ligger på klotet, ritat i tidsålderns bildteknik
-// (js/animationer/tidsstil.js). Filen i data/animationer/ är av samma sort som strid.js läser (sidor, terräng, trupper och rörelser i skissens egna
-// enheter, norr uppåt) och har dessutom style, ground och figure per trupp. Lägen och antal är schematiska. Ingen skadas i bild: en trupp som
+// (js/animationer/tidsstil.js). Filen i data/animationer/ har sidor, terräng, trupper och rörelser i skissens egna
+// enheter (norr uppåt), style, ground och figure per trupp. Lägen och antal är schematiska. Ingen skadas i bild: en trupp som
 // viker vänder om och bleknar, och ingen faller. Skeppen och trupperna är typer, aldrig namngivna personer. Allt är en ren funktion av ms.
 import { THREE, R } from '../globe.js';
 import { t as text } from '../model.js';
