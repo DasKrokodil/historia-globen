@@ -3,7 +3,7 @@
 import { THREE } from './globe.js';
 
 export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
-  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, MASSING = 0xd6a844, VITT = 0xf6f3ea, STEN = 0xcfc4ac, JARN = 0x7d7a74, ROTT = 0xb23b2a,
+  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, MASSING = 0xd6a844, STEN = 0xcfc4ac, JARN = 0x7d7a74, ROTT = 0xb23b2a,
     LERA = 0xb5653b, BRONS = 0x9a7a38, VATTEN = 0x3f86a8, BLATT = 0x2457a8, SAND = 0xb7a380;
   /** Ett rör mellan två punkter. */
   const ror = (fig, a, b, r, farg, r2 = r) => {
@@ -21,8 +21,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
     geo.translate(0, 0, -d / 2);
     return stenDel(fig, geo, farg, 0, 0, z);
   };
-  const svarv = (fig, profil, farg, y = 0, n = 18) =>
-    stenDel(fig, new THREE.LatheGeometry(profil.map(([r, h]) => new THREE.Vector2(r, h)), n), farg, 0, y, 0, false);
   const ring = (fig, r, t, farg, x, y, z, liggande = false, bage = Math.PI * 2) => {
     const m = stenDel(fig, new THREE.TorusGeometry(r, t, 5, 24, bage), farg, x, y, z, false);
     if (liggande) m.rotation.x = Math.PI / 2;
@@ -79,30 +77,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
         for (const [dx, dy, b, hh] of [[[0, 0.07, 0.2, 0.04], [0, -0.01, 0.04, 0.17], [0, -0.08, 0.18, 0.04]], [[-0.07, 0, 0.04, 0.2], [0.07, 0, 0.04, 0.2], [0, 0.03, 0.14, 0.04]], [[0, 0.08, 0.2, 0.04], [0, -0.08, 0.2, 0.04], [0.06, 0, 0.04, 0.16]]][i])
           stenDel(g, lada(b, hh, 0.04), SVART, dx, h - 0.17 + dy, 0.16, false);
       });
-    },
-    // Listers antiseptik: sprayflaska med slang och bälgboll
-    'spray-bottle'(fig) {
-      sockel(fig, 1.1, 0.4);
-      svarv(fig, [[0, 0], [0.2, 0], [0.22, 0.45], [0.09, 0.6], [0.09, 0.68]], 0x9fc7b4, 0.07);
-      stenDel(fig, stolpe(0.11, 0.11, 0.1, 12), MASSING, 0, 0.8, 0);
-      ror(fig, [0, 0.82, 0], [0.34, 1.02, 0], 0.035, JARN, 0.018);
-      for (const [x, y, r] of [[0.43, 1.07, 0.035], [0.53, 1.18, 0.05], [0.56, 0.99, 0.045]]) stenDel(fig, new THREE.SphereGeometry(r, 7, 5), VITT, x, y, 0, false);
-      ror(fig, [0, 0.82, 0], [-0.33, 0.66, 0], 0.025, ROTT);
-      ror(fig, [-0.33, 0.66, 0], [-0.4, 0.34, 0], 0.025, ROTT);
-      stenDel(fig, new THREE.SphereGeometry(0.17, 12, 9), ROTT, -0.41, 0.24, 0, false);
-    },
-    // Radioaktiviteten: glödande provrör i ställ
-    'glowing-tubes'(fig) {
-      stenDel(fig, lada(1.0, 0.09, 0.3), TRA, 0, 0.045, 0);
-      for (const x of [-0.46, 0.46]) stenDel(fig, lada(0.07, 0.56, 0.24), TRA, x, 0.36, 0);
-      stenDel(fig, lada(0.99, 0.06, 0.07), TRA, 0, 0.62, -0.11);
-      for (const [x, y] of [[-0.26, 0], [0, 0.1], [0.26, 0]]) {
-        const lys = stenDel(fig, stolpe(0.09, 0.09, 0.62, 12), 0x8cf2c4, x, 0.5 + y, 0, false);
-        lys.material.emissive.set(0x2fae7a);
-        stenDel(fig, halvklot(0.09), 0x8cf2c4, x, 0.19 + y, 0, false).rotation.x = Math.PI;
-        stenDel(fig, stolpe(0.092, 0.092, 0.24, 12), 0xdcebf0, x, 0.93 + y, 0, false);
-        ring(fig, 0.095, 0.018, JARN, x, 1.05 + y, 0, true);
-      }
     },
     // Fibertekniken: tjockt tvinnat rep i en ögla med knut
     'rope-loop'(fig) {

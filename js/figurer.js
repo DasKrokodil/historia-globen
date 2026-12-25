@@ -28,6 +28,7 @@ import { uppfinningarC } from './figurer-uppf-c.js';
 import { serierB } from './figurer-serier-b.js';
 import { rymdOchTeknik } from './figurer-rymd-och-teknik.js';
 import { krigare } from './figurer-krigare.js';
+import { seder } from './figurer-seder.js';
 import { statyer } from './figurer-statyer.js';
 import { djur } from './figurer-djur.js';
 import { verk } from './figurer-verk.js';
@@ -35,6 +36,7 @@ import { omgang3 } from './figurer-omgang3.js';
 import { omgang4 } from './figurer-omgang4.js';
 import { omgang5 } from './figurer-omgang5.js';
 import { omgang6 } from './figurer-omgang6.js';
+import { omgang7 } from './figurer-omgang7.js';
 import { skepp as fartyg } from './figurer-skepp.js';
 import { karnkraftverk } from './figurer-kraftverk.js';
 import { stortbombplanIFlykt } from './figurer-sjoslag.js';
@@ -251,10 +253,11 @@ for (const f of [
   serierA,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
-Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, omgang5, omgang6, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
+Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, omgang5, omgang6, omgang7, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i animationen av Midway (#4904)
 Object.assign(FORMER, fordon, farkoster, foremal, satelliter, rymdskepp, batar); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
+Object.assign(FORMER, seder); // seder, högtider och folktro (#4981)
 Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
@@ -311,6 +314,7 @@ export const VRIDNING = {
   'bullet-train': -0.8,
   'motor-wagon': 0.25,
   'steam-engine': 0.2,
+  'round-theatre': 0.15, 'cottonwood-and-arbour': 0.2, 'marigold-altar': 0.3, 'horned-wooden-mask': 0.3, 'iron-ancestor-altar': 0.15,
   'radio-masts': 0.2,
   'film-projector': 0.3,
   'ghana-flag': 0.25,
