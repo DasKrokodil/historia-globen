@@ -1,7 +1,7 @@
 // Ytan på väsendena i provläget Väsen (#5019): skrovlig hud, päls av riktiga strån, fjädrar, tyg och bark, så att de läses som levande varelser ur en
 // gammal sagobok och inte som leksaker (DasKrokodil 2026-12-25). Bara byggdelar; vad varje väsen har för drag står i js/figurer-vasen.js.
 import { THREE } from './globe.js';
-import { kropp, skulptera, bland, brus, mjuk } from './jordens-skulptur.js';
+import { kropp, kedja, skulptera, bland, brus, mjuk } from './jordens-skulptur.js';
 import { hex } from './figurer-skulpt.js';
 
 const { abs, sin, cos, max, PI } = Math;
@@ -14,6 +14,7 @@ const RELIEF = {
   pals: (x, y, z) => 0.012 * brus(x * 34, y * 9, z * 34) + 0.007 * brus(x * 80, y * 16, z * 80),
   har: (x, y, z) => 0.016 * as(x * 30, y * 5, z * 30),
   hud: (x, y, z) => 0.007 * brus(x * 22, y * 22, z * 22) - 0.005 * as(x * 30 + 3, y * 48, z * 30) ** 5,
+  slat: (x, y, z) => 0.004 * brus(x * 14, y * 14, z * 14) + 0.0015 * brus(x * 60, y * 60, z * 60),
   vat: (x, y, z) => 0.006 * brus(x * 16, y * 16, z * 16) + 0.003 * brus(x * 60, y * 60, z * 60),
   vart: (x, y, z) => 0.012 * mjuk(0.62, 0.85, brus(x * 38, y * 38, z * 38)) + 0.004 * brus(x * 18, y * 18, z * 18),
   tyg: (x, y, z) => 0.012 * as(x * 11 + y * 2, y * 5, z * 11) + 0.003 * brus(x * 90, y * 90, z * 90),
@@ -37,7 +38,7 @@ function stran(ytor, m, spec, grovt) {
     if (!sp || slump() > sp.tat || sp.dar?.(x, y, z) === false) continue;
     a.set(x, y, z); nv.set(m.norm[i * 3], m.norm[i * 3 + 1], m.norm[i * 3 + 2]);
     const dit = typeof sp.mot === 'function' ? sp.mot(x, y, z) : sp.mot ?? [0, -1, 0];
-    d.set(...dit).addScaledVector(nv, -nv.dot(d) * 0.9).addScaledVector(nv, sp.res ?? 0.45).add(s.set(slump() - 0.5, slump() - 0.5, slump() - 0.5).multiplyScalar(sp.stok ?? 0.5)).normalize();
+    d.set(...dit).addScaledVector(nv, -nv.dot(d) * 0.9).addScaledVector(nv, (sp.res ?? 0.45) * (sp.mot || nv.y < 0.5 ? 1 : 0.35)).add(s.set(slump() - 0.5, slump() - 0.5, slump() - 0.5).multiplyScalar(sp.stok ?? 0.5)).normalize();
     const l = sp.langd * (0.6 + 0.8 * slump()), b = (sp.bredd ?? 0.006) * grovt * (0.7 + 0.6 * slump()), sida = d.clone().cross(nv).normalize().multiplyScalar(b), k0 = 0.62 + 0.3 * slump(), k1 = k0 + 0.35 + 0.35 * slump();
     const c = [m.farg[i * 3], m.farg[i * 3 + 1], m.farg[i * 3 + 2]], rot = a.clone().addScaledVector(nv, -0.004), mitt = rot.clone().addScaledVector(d, l * 0.55), spets = rot.clone().addScaledVector(d, l).addScaledVector(s.set(0, -1, 0), l * (sp.hang ?? 0.25));
     const A = rot.clone().sub(sida), B = rot.clone().add(sida), C = mitt.clone().addScaledVector(sida, -0.8), D = mitt.clone().addScaledVector(sida, 0.8);
@@ -87,3 +88,13 @@ export const svarvad = (profil, [x, y, z], n = 32) => new THREE.LatheGeometry(pr
 export const lada = ([b, h, d], [x, y, z], rz = 0, ry = 0) => new THREE.BoxGeometry(b, h, d, 4, 4, 4).rotateZ(rz).rotateY(ry).translate(x, y, z);
 /** En liten gran av risiga grenar. */
 export const gran = ([x, y, z], h) => [[stav([x, y - 0.05, z], [x, y + h, z], 0.009, 0.002), 0x4a3b2a], ...Array.from({ length: 34 }, (_, i) => { const t = i / 34, v = i * 2.4, l = h * 0.36 * (1 - t) + 0.012, yy = y + h * (0.12 + 0.86 * t); return [stav([x, yy, z], [x + cos(v) * l, yy - l * 0.35, z + sin(v) * l], 0.013 * (1 - t) + 0.004, 0.001), i % 3 ? 0x3c4d32 : 0x2f4030]; })];
+/** Former vridna runt en lodrät axel genom [x, z], till exempel ett huvud som ser åt sidan. */
+export const vrid = (former, a, [x0, z0] = [0, 0]) => former.map(c => {
+  const p = c.p.map(([x, y, z, r, b = 1]) => [x0 + (x - x0) * cos(a) + (z - z0) * sin(a), y, z0 - (x - x0) * sin(a) + (z - z0) * cos(a), r, b]), m = i => p.map(q => [q[i], q[3] * max(1, q[4])]);
+  return { ...c, p, lo: [0, 1, 2].map(i => Math.min(...m(i).map(([v, r]) => v - r)) - c.k), hi: [0, 1, 2].map(i => max(...m(i).map(([v, r]) => v + r)) + c.k) };
+});
+/** Fyra fingrar och en tumme från handens mitt åt hållet v, spridda åt hållet s. grepp böjer dem åt hållet g. */
+export const fingrar = ([x, y, z], v, s, g, { l = 0.07, r = 0.0105, grepp = 0.3, del = 'hud' } = {}) => [-1.5, -0.5, 0.5, 1.5, 3].map(i => {
+  const tumme = i === 3, sid = (tumme ? 2.1 : i) * r * 1.75, lang = l * (tumme ? 0.7 : 1 - 0.1 * abs(i)), q = t => [x, y, z].map((c, n) => c + v[n] * lang * t * (1 - grepp * t * 0.5) + s[n] * sid * (1 + 0.35 * t) + g[n] * lang * grepp * t * t);
+  return kedja([[...q(0.05), r * 1.15], [...q(0.55), r], [...q(1), r * 0.75]], { k: r * 0.6, del });
+});

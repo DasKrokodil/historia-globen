@@ -6,7 +6,7 @@ import { kedja, brus, mjuk } from './jordens-skulptur.js';
 import { hex, plagg, platta } from './figurer-skulpt.js';
 import { gestalt, anlete, flytta } from './figurer-gestalt.js';
 import { par, prick, profil } from './figurer-djur.js';
-import { levande, stav, svarvad, lada, gran } from './figurer-vasen-yta.js';
+import { levande, stav, svarvad, lada, gran, vrid, fingrar } from './figurer-vasen-yta.js';
 
 const { PI, sin, cos, abs, hypot } = Math; // profil(): djuret byggs med nosen åt +z och ses från sidan
 const VATTEN = { farg: 0x2f4247, farg2: 0x5c7376 }, OGA = { farg: 0x1a1512 };
@@ -14,6 +14,9 @@ const VATTEN = { farg: 0x2f4247, farg2: 0x5c7376 }, OGA = { farg: 0x1a1512 };
 const vatten = (a, b, x = 0, z = 0) => plagg([[0, a, b, x, z], [0.014, a * 0.97, b * 0.97, x, z]], { k: 0.02, del: 'vatten' });
 const ringar = (q, c) => (q.del === 'vatten' ? c.map(v => v * (0.8 + 0.45 * mjuk(0.5, 1, sin(hypot(q.x, q.z) * 75 + 3 * brus(q.x * 9, 0, q.z * 9))))) : c);
 const puckel = (z, halv, h, r) => kedja([[0, 0, z - halv, r * 0.75], [0, h * 0.78, z - halv * 0.5, r], [0, h, z, r * 1.1], [0, h * 0.78, z + halv * 0.5, r], [0, 0, z + halv, r * 0.75]], { k: 0.05 });
+
+/** Figuren vriden så att en annan sida vänds framåt. */
+const vand = (fig, a) => { const g = new THREE.Group(); g.rotation.y = a; fig.add(g); return g; };
 
 export const vasen = {
   // Loch Ness-odjuret: ett enormt djur som rullar och dyker vid ytan. Lång hals och pucklar är den kända bilden
@@ -168,5 +171,93 @@ export const vasen = {
     har: { tak: { tat: 0.4, langd: 0.035, bredd: 0.005, res: 0.7 }, lar: { tat: 0.6, langd: 0.06, bredd: 0.009, res: 0.25, stok: 0.3 } },
     foremal: [[lada([0.11, 0.12, 0.02], [0, 0.67, 0.232]), 0x15100c], ...[[-0.066, 0.67, 0.02, 0.15], [0.066, 0.67, 0.02, 0.15], [0, 0.735, 0.15, 0.02], [0, 0.605, 0.15, 0.02], [0, 0.67, 0.11, 0.008], [0, 0.67, 0.008, 0.12]].map(([x, y, w, h]) => [lada([w, h, 0.03], [x, y, 0.24]), 0x6a4a34]),
       [svarvad([[0.001, 0], [0.066, 0], [0.05, 0.04], [0.082, 0.1], [0.095, 0.21], [0.082, 0.21], [0.062, 0.1], [0.001, 0.08]], [0.41, 0, 0.17]), 0x5d452c], [stav([0.4, 0.1, 0.17], [0.49, 0.4, 0.14], 0.016, 0.022), 0x4a3522]],
+  }),
+
+  // Skogsrået (bergafrun, huldran): bakifrån ihålig som en murken stam, med svans. Håret och klänningen av mossa och bark är valda
+  skogsra: fig => levande(vand(fig, 2), { // vänd bort, med blicken över axeln, så att ryggen syns
+    former: [
+      ...gestalt({ hoft: [0, 0.62, 0], brost: [0, 0.99, 0.02], grov: 0.9, delar: { bal: 'tyg', ben: 'tyg', arm: 'hud', hand: 'hud', fot: 'hud' }, ben: [[[-0.08, 0.34, 0.03], [-0.08, 0.06, 0]], [[0.08, 0.34, 0.05], [0.1, 0.06, 0.05]]], arm: [[[-0.23, 0.8, 0.02], [-0.24, 0.62, 0.14]], [[0.24, 0.84, 0.05], [0.33, 1.0, 0.16]]] }),
+      ...vrid(anlete([0, 1.19, 0.04], 0.078, { nasa: 0.9, del: 'hud', oga: 0.9, oron: false }), -1.5, [0, 0.02]), ...fingrar([-0.245, 0.6, 0.155], [0, -0.75, 0.6], [0, 0.6, 0.75], [1, 0, 0], { l: 0.065, r: 0.009 }), ...fingrar([0.34, 1.01, 0.17], [0.35, 0.85, 0.35], [0.8, -0.35, 0], [0, 0, 1], { l: 0.065, r: 0.009 }), kedja([[0, 1.03, 0.015, 0.04], [0, 1.13, 0.03, 0.037]], { k: 0.03, del: 'hud' }),
+      plagg([[0.03, 0.25, 0.22, 0, -0.01], [0.3, 0.17, 0.14, 0, 0], [0.62, 0.125, 0.1, 0, 0.005], [0.78, 0.095, 0.08, 0, 0.012], [0.98, 0.13, 0.078, 0, 0.012]], { veck: { n: 12, djup: 0.018 }, k: 0.025, del: 'tyg' }),
+      ...Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 2 * PI, x = cos(a) * (0.078 + 0.008 * sin(i * 2.3)), y = 0.82 + sin(a) * (0.185 + 0.014 * sin(i * 3.1)); return kedja([[x, y - 0.03, -0.062, 0.022], [x * 1.04, y, -0.094 - 0.012 * sin(i * 1.7) ** 2, 0.015], [x, y + 0.03, -0.068, 0.018]], { k: 0.03, del: 'bark' }); }), kedja([[0, 0.94, -0.078, 0.04], [0, 0.82, -0.082, 0.052], [0, 0.7, -0.08, 0.04]], { k: 0.004, del: 'mork' }),
+      kedja([[0, 0.56, -0.12, 0.022], [0.05, 0.36, -0.22, 0.017], [0.15, 0.2, -0.27, 0.014], [0.26, 0.2, -0.24, 0.012]], { k: 0.02, del: 'hud' }), kedja([[0.26, 0.2, -0.24, 0.022], [0.33, 0.25, -0.21, 0.006]], { k: 0.01, del: 'har' }),
+      ...vrid([kedja([[0, 1.25, 0.02, 0.074, 1.05], [0, 1.2, -0.025, 0.078, 1.05]], { k: 0.03, del: 'har' }), ...par(d => kedja([[d * 0.06, 1.25, 0.02, 0.028], [d * 0.085, 1.13, 0.0, 0.026]], { k: 0.02, del: 'har' }))], -1.5, [0, 0.02]), kedja([[0.07, 1.14, 0.01, 0.036], [0.13, 1.0, 0.03, 0.036], [0.14, 0.84, 0.08, 0.03], [0.14, 0.7, 0.1, 0.008]], { k: 0.02, del: 'har' })],
+    ytor: { tyg: { farg: 0x3d4a2c, farg2: 0x66603c, sort: 'bark' }, hud: { farg: 0xa38a72, farg2: 0xb99f86, sort: 'slat' }, lapp: { farg: 0x8d6555 }, bryn: { farg: 0x5d4526 }, lock: { farg: 0x917861 }, oga: { farg: 0x2f3b22 }, har: { farg: 0x6b4c26, farg2: 0x94723c, sort: 'har' }, bark: { farg: 0x443a2d, farg2: 0x6d6250, sort: 'bark' }, mork: { farg: 0x120e0a, sort: 'bark' } },
+    mala: (q, c) => (q.del === 'tyg' && brus(q.x * 8, q.y * 8, q.z * 8) > 0.55 ? c.map((v, i) => v * 0.6 + [0.09, 0.12, 0.04][i]) : c),
+    har: { har: { tat: 0.5, langd: 0.11, bredd: 0.0045, res: 0.2, hang: 0.4, dar: (x, y) => x > -0.02 || y < 0.6, mot: (x, y, z) => (y > 1.12 ? [0.7, -1, (z - 0.02) * 9] : [x, -1, 0.2]) }, tyg: { tat: 0.1, langd: 0.03, bredd: 0.006, res: 0.6 } },
+  }),
+
+  // Maran: på väg genom natten på en utmattad häst. Uppteckningarna låter henne se ut som en kvinna eller ett lurvigt djur; här är hon ett lurvigt djur
+  mara: fig => levande(profil(fig), {
+    former: [
+      kedja([[0, 0.62, -0.3, 0.145, 0.95], [0, 0.6, -0.05, 0.14, 0.95], [0, 0.63, 0.2, 0.135, 0.9]], { k: 0.06 }), kedja([[0, 0.68, 0.27, 0.1, 0.8], [0, 0.74, 0.42, 0.075, 0.75], [0, 0.72, 0.54, 0.062, 0.8]], { k: 0.05 }), kedja([[0, 0.72, 0.56, 0.062, 0.8], [0, 0.6, 0.64, 0.047, 0.8], [0, 0.49, 0.7, 0.037, 0.95]], { k: 0.03 }),
+      ...par(d => [prick(d * 0.047, 0.69, 0.592, 0.012, 'oga'), prick(d * 0.024, 0.488, 0.728, 0.008, 'oga'), kedja([[d * 0.03, 0.77, 0.545, 0.017], [d * 0.045, 0.835, 0.52, 0.005]], { k: 0.01 }),
+        kedja([[d * 0.075, 0.56, 0.22, 0.06], [d * 0.08, 0.34, 0.24 + d * 0.05, 0.034], [d * 0.08, 0.17, 0.21 + d * 0.06, 0.022], [d * 0.08, 0.07, 0.22 + d * 0.06, 0.024]], { k: 0.03 }), kedja([[d * 0.08, 0.05, 0.23 + d * 0.06, 0.033], [d * 0.08, 0.02, 0.24 + d * 0.06, 0.036]], { k: 0.01, del: 'hov' }),
+        kedja([[d * 0.085, 0.56, -0.32, 0.085], [d * 0.09, 0.37, -0.28 - d * 0.05, 0.043], [d * 0.09, 0.26, -0.38 - d * 0.05, 0.028], [d * 0.09, 0.07, -0.34 - d * 0.05, 0.024]], { k: 0.03 }), kedja([[d * 0.09, 0.05, -0.33 - d * 0.05, 0.033], [d * 0.09, 0.02, -0.32 - d * 0.05, 0.036]], { k: 0.01, del: 'hov' })]),
+      kedja([[0, 0.85, 0.36, 0.022], [0, 0.82, 0.48, 0.022], [0, 0.78, 0.23, 0.02]], { k: 0.03, del: 'man' }), kedja([[0, 0.7, -0.44, 0.03], [0, 0.55, -0.51, 0.04], [0, 0.3, -0.52, 0.02]], { k: 0.03, del: 'man' }),
+      kedja([[0, 0.8, -0.1, 0.1, 1.1], [0, 0.93, -0.06, 0.1, 1.1], [0, 1.03, 0.02, 0.075]], { k: 0.05, del: 'mara' }), ...vrid([kedja([[0, 1.08, 0.08, 0.075, 1.05], [0, 1.05, 0.14, 0.045, 1.15]], { k: 0.03, del: 'nuna' }), kedja([[0, 1.11, 0.03, 0.08, 1.05], [0, 1.05, 0.02, 0.085, 1.1]], { k: 0.03, del: 'mara' }), kedja([[0, 1.062, 0.18, 0.017, 1.3], [0, 1.055, 0.195, 0.011, 1.3]], { k: 0.012, del: 'hov' }), kedja([[-0.035, 1.022, 0.165, 0.005], [0, 1.014, 0.184, 0.006], [0.035, 1.022, 0.165, 0.005]], { k: 0.003, del: 'hov' }), ...par(d => [kedja([[d * 0.012, 1.118, 0.146, 0.013], [d * 0.055, 1.125, 0.125, 0.012]], { k: 0.012, del: 'nuna' }), prick(d * 0.033, 1.096, 0.148, 0.0145, 'glod'), prick(d * 0.034, 1.095, 0.159, 0.006, 'oga'), kedja([[d * 0.05, 1.14, 0.04, 0.026], [d * 0.085, 1.21, 0.02, 0.006]], { k: 0.015, del: 'mara' })])], -1.1, [0, 0.06]),
+      ...par(d => [kedja([[d * 0.09, 1.0, 0.02, 0.042], [d * 0.12, 0.9, 0.12, 0.028], [d * 0.05, 0.84, 0.24, 0.022]], { k: 0.03, del: 'mara' }), ...[-1, 0, 1].map(i => kedja([[d * 0.05 + i * 0.012, 0.84, 0.24, 0.011], [d * 0.045 + i * 0.02, 0.815, 0.3, 0.003]], { k: 0.008, del: 'hov' })), kedja([[d * 0.09, 0.82, -0.09, 0.055], [d * 0.17, 0.74, 0.05, 0.04], [d * 0.16, 0.6, 0.03, 0.026]], { k: 0.03, del: 'mara' })])],
+    ytor: { kropp: { farg: 0x6b5d4e, farg2: 0x877765, sort: 'slat' }, hov: { farg: 0x231d18 }, man: { farg: 0x2e251d, farg2: 0x4a3c2e, sort: 'har' }, mara: { farg: 0x1f1d20, farg2: 0x39343a, sort: 'pals' }, nuna: { farg: 0x37302f, farg2: 0x4d4440, sort: 'hud' }, oga: OGA, glod: { farg: 0xc7a23c } },
+    har: { kropp: { tat: 0.5, langd: 0.02, bredd: 0.0028, mot: [0, -0.4, -1], res: 0.2 }, man: { tat: 0.9, langd: 0.12, bredd: 0.0045, res: 0.2, hang: 0.5, mot: (x) => [x * 60, -1, -0.5] }, mara: { tat: 0.6, langd: 0.06, bredd: 0.0045, res: 0.5 } },
+  }),
+
+  // Leprechaunen: skomakaren, i den röda rock som äldre berättelser ger honom, med läderförkläde, spänneskor och krukan med guld
+  leprechaun: fig => levande(fig, {
+    former: [
+      kedja([[-0.05, 0.12, -0.08, 0.13, 1.4], [0.03, 0.17, -0.08, 0.13, 1.4]], { k: 0.06, del: 'sten' }),
+      ...gestalt({ hoft: [0, 0.36, -0.04], brost: [0, 0.66, 0.02], grov: 1.15, delar: { bal: 'rock', ben: 'byxa', fot: 'sko', arm: 'rock', hand: 'hud' }, ben: [[[-0.12, 0.38, 0.2], [-0.13, 0.08, 0.2]], [[0.12, 0.37, 0.2], [0.14, 0.08, 0.24]]], arm: [[[-0.23, 0.5, 0.08], [-0.07, 0.49, 0.25]], [[0.24, 0.52, 0.06], [0.14, 0.62, 0.25]]] }),
+      ...anlete([0, 0.86, 0.075], 0.085, { bred: 1.02, nasa: 1.3, del: 'hud', oga: 0.8 }), kedja([[0, 0.7, 0.02, 0.055], [0, 0.8, 0.05, 0.05]], { k: 0.03, del: 'hud' }),
+      ...fingrar([0.135, 0.635, 0.27], [-0.5, 0.1, 0.8], [0.3, 0.9, 0], [-0.6, 0, -0.6], { l: 0.05, r: 0.011, grepp: 0.8 }), ...fingrar([-0.06, 0.49, 0.275], [0.7, -0.1, 0.6], [-0.6, 0, 0.7], [0, -1, 0], { l: 0.055, r: 0.011, grepp: 0.6 }),
+      plagg([[0.34, 0.165, 0.15, 0, -0.03], [0.48, 0.145, 0.12, 0, -0.01], [0.68, 0.145, 0.09, 0, 0.01]], { veck: { n: 9, djup: 0.01 }, k: 0.025, del: 'rock' }), kedja([[0, 0.6, 0.11, 0.05, 1.5], [0, 0.46, 0.13, 0.06, 1.7], [0, 0.41, 0.22, 0.04, 2.6]], { k: 0.03, del: 'lader' }),
+      kedja([[0, 0.79, 0.135, 0.04, 1.5], [0, 0.7, 0.15, 0.04, 1.3], [0, 0.61, 0.165, 0.008]], { k: 0.015, del: 'har' }), ...par(d => [kedja([[d * 0.08, 0.9, 0.06, 0.022], [d * 0.082, 0.81, 0.08, 0.03]], { k: 0.02, del: 'har' }), kedja([[d * 0.12, 0.09, d > 0 ? 0.3 : 0.26, 0.016, 1.3], [d * 0.12, 0.092, d > 0 ? 0.302 : 0.262, 0.014, 1.3]], { k: 0.002, del: 'spanne' })]),
+      kedja([[0, 0.94, 0.05, 0.084], [0, 0.99, 0.01, 0.07], [0.01, 1.07, -0.05, 0.042], [0.03, 1.13, -0.12, 0.008]], { k: 0.012, del: 'hatt' }), plagg([[0.925, 0.115, 0.115, 0, 0.055], [0.94, 0.112, 0.112, 0, 0.053]], { k: 0.012, del: 'hatt' }),
+      kedja([[-0.07, 0.45, 0.3, 0.022, 1.1], [-0.02, 0.455, 0.33, 0.026], [0.05, 0.46, 0.34, 0.022]], { k: 0.015, del: 'sko' }), ...Array.from({ length: 26 }, (_, i) => { const a = i * 2.4, r = 0.017 * Math.sqrt(i); return prick(0.38 + cos(a) * r, 0.205 + 0.022 * (1 - i / 26), 0.12 + sin(a) * r, 0.0145, 'guld'); })],
+    ytor: { rock: { farg: 0x6b2a22, farg2: 0x84392c, sort: 'tyg' }, byxa: { farg: 0x3d4030, farg2: 0x53563f, sort: 'tyg' }, sko: { farg: 0x2c2017, farg2: 0x443223, sort: 'hud' }, lader: { farg: 0x5f4329, farg2: 0x7d5c3a, sort: 'hud' }, hud: { farg: 0x9c7f66, farg2: 0xb59577, sort: 'hud' }, lapp: { farg: 0x7f5749 }, bryn: { farg: 0x8d5a30 }, lock: { farg: 0x8a6c55 }, oga: OGA, har: { farg: 0x7e4a24, farg2: 0xa0683a, sort: 'har' }, hatt: { farg: 0x3b4a2f, farg2: 0x53633f, sort: 'tyg' }, spanne: { farg: 0xa09a88 }, sten: { farg: 0x55534c, farg2: 0x7e7b70, sort: 'sten' }, guld: { farg: 0xb48a2c, farg2: 0xd0aa4a } },
+    har: { har: { tat: 0.6, langd: 0.05, bredd: 0.004, res: 0.3, hang: 0.4, dar: (x, y, z) => y < 0.82 || z < 0.08 }, bryn: { tat: 1, langd: 0.022, bredd: 0.003, res: 0.7 } },
+    foremal: [[svarvad([[0.001, 0.02], [0.06, 0.02], [0.105, 0.08], [0.11, 0.14], [0.085, 0.19], [0.1, 0.21], [0.092, 0.215], [0.075, 0.19], [0.001, 0.18]], [0.38, 0, 0.12]), 0x25231f], [stav([0.14, 0.6, 0.27], [0.03, 0.56, 0.32], 0.007), 0x6b4a2c], [lada([0.03, 0.03, 0.055], [0.03, 0.555, 0.325], 0.3), 0x55534e]],
+  }),
+
+  // Minotauros: människokropp och tjurhuvud, som på de grekiska vaserna. Höftskynket är valt
+  minotaur: fig => levande(fig, {
+    former: [
+      ...gestalt({ hoft: [0, 0.62, -0.01], brost: [0, 1.0, 0.03], grov: 1.3, delar: { bal: 'hud', ben: 'hud', arm: 'hud', hand: 'hud', fot: 'hud' }, ben: [[[-0.14, 0.35, 0.08], [-0.15, 0.07, -0.02]], [[0.13, 0.35, 0.02], [0.17, 0.07, -0.08]]], arm: [[[-0.31, 0.8, 0.02], [-0.32, 0.58, 0.14]], [[0.31, 0.83, 0.04], [0.28, 0.68, 0.24]]] }),
+      ...fingrar([-0.325, 0.55, 0.16], [0, -0.85, 0.45], [0, 0.45, 0.85], [1, 0, 0], { l: 0.085, r: 0.015, grepp: 0.6 }), ...fingrar([0.275, 0.655, 0.27], [0, -0.45, 0.85], [0, 0.85, 0.45], [-1, 0, 0], { l: 0.085, r: 0.015, grepp: 0.6 }), ...par(d => [-1, 0, 1].map(i => kedja([[(d > 0 ? 0.17 : -0.15) + i * 0.022, 0.028, d > 0 ? 0.04 : 0.1, 0.017], [(d > 0 ? 0.17 : -0.15) + i * 0.028, 0.02, d > 0 ? 0.08 : 0.14, 0.013]], { k: 0.01, del: 'hud' }))),
+      ...par(d => kedja([[d * 0.055, 0.9, 0.09, 0.028], [d * 0.05, 0.76, 0.095, 0.03]], { k: 0.03, del: 'hud' })),
+      ...par(d => [kedja([[d * 0.06, 0.94, 0.075, 0.06], [d * 0.1, 0.96, 0.05, 0.055]], { k: 0.04, del: 'hud' }), kedja([[d * 0.05, 1.07, -0.01, 0.08], [d * 0.15, 1.02, 0.0, 0.066]], { k: 0.05, del: 'nacke' })]),
+      kedja([[0, 1.05, 0.0, 0.11, 1.05], [0, 1.16, 0.05, 0.1, 1.05]], { k: 0.05, del: 'nacke' }), kedja([[0, 1.24, 0.09, 0.088, 1.05], [0, 1.18, 0.18, 0.068, 1.05], [0, 1.1, 0.25, 0.054, 1.15]], { k: 0.04, del: 'nacke' }), kedja([[0, 1.095, 0.275, 0.044, 1.3], [0, 1.085, 0.29, 0.038, 1.25]], { k: 0.02, del: 'mule' }),
+      ...par(d => [prick(d * 0.026, 1.1, 0.322, 0.011, 'oga'), prick(d * 0.073, 1.225, 0.155, 0.0145, 'oga'), kedja([[d * 0.05, 1.262, 0.16, 0.017], [d * 0.085, 1.245, 0.13, 0.015]], { k: 0.02, del: 'nacke' }), kedja([[d * 0.09, 1.25, 0.05, 0.022], [d * 0.16, 1.24, 0.03, 0.028, 0.6], [d * 0.21, 1.2, 0.03, 0.006]], { k: 0.015, del: 'nacke' }), kedja([[d * 0.06, 1.3, 0.07, 0.03], [d * 0.16, 1.33, 0.08, 0.025], [d * 0.21, 1.41, 0.12, 0.016], [d * 0.18, 1.5, 0.16, 0.003]], { k: 0.012, del: 'horn' })]),
+      plagg([[0.4, 0.225, 0.19, 0, 0.01], [0.55, 0.2, 0.165, 0, 0.005], [0.68, 0.16, 0.125, 0, 0]], { veck: { n: 12, djup: 0.014 }, k: 0.02, del: 'tyg' }), plagg([[0.665, 0.17, 0.135], [0.7, 0.166, 0.13]], { k: 0.004, del: 'rem' }),
+      kedja([[0, 0.62, -0.13, 0.024], [0.04, 0.42, -0.22, 0.017], [0.05, 0.26, -0.22, 0.014]], { k: 0.02, del: 'nacke' }), kedja([[0.05, 0.25, -0.22, 0.024], [0.05, 0.15, -0.2, 0.008]], { k: 0.01, del: 'man' })],
+    ytor: { hud: { farg: 0x7c5a41, farg2: 0x966f52, sort: 'slat' }, nacke: { farg: 0x3a2a1e, farg2: 0x5b422d, sort: 'pals' }, mule: { farg: 0x3b302a, farg2: 0x574840, sort: 'hud' }, man: { farg: 0x251b14, sort: 'har' }, horn: { farg: 0x8d8066, farg2: 0xaa9c7f, sort: 'hud' }, tyg: { farg: 0x6e5f45, farg2: 0x8a795b, sort: 'tyg' }, rem: { farg: 0x3a291b }, oga: OGA },
+    mala: (q, c) => (q.del === 'horn' && q.y > 1.42 ? c.map(v => v * 0.45) : c),
+    har: { nacke: { tat: 0.55, langd: 0.042, bredd: 0.004, res: 0.35, mot: (x, y, z) => (z > 0.1 ? [x, 0.5, -1] : [x, -1, -0.2]) }, man: { tat: 0.9, langd: 0.07, bredd: 0.004 }, hud: { tat: 0.05, langd: 0.014, bredd: 0.002, res: 0.6 } },
+  }),
+
+  // Ammut: krokodilens huvud, lejonets kropp och flodhästens bakdel
+  ammut: fig => levande(profil(fig), {
+    former: [
+      kedja([[0, 0.4, -0.3, 0.2, 1.05], [0, 0.42, -0.14, 0.19, 1.0]], { k: 0.06, del: 'flod' }), kedja([[0, 0.45, 0.02, 0.155, 0.92], [0, 0.5, 0.2, 0.15, 0.9]], { k: 0.07, del: 'lejon' }), kedja([[0, 0.6, 0.28, 0.14, 0.95], [0, 0.7, 0.35, 0.12, 0.95]], { k: 0.05, del: 'man' }),
+      kedja([[0, 0.76, 0.42, 0.085, 1.0], [0, 0.755, 0.53, 0.062, 1.1], [0, 0.74, 0.68, 0.042, 1.2], [0, 0.735, 0.83, 0.036, 1.25]], { k: 0.03, del: 'krok' }), kedja([[0, 0.7, 0.42, 0.06, 1.0], [0, 0.675, 0.56, 0.036, 1.2], [0, 0.655, 0.8, 0.023, 1.4]], { k: 0.02, del: 'krok' }), kedja([[0, 0.76, 0.835, 0.024, 1.2]].concat([[0, 0.765, 0.85, 0.02, 1.2]]), { k: 0.015, del: 'krok' }),
+      ...par(d => [kedja([[d * 0.045, 0.82, 0.48, 0.026], [d * 0.05, 0.815, 0.51, 0.02]], { k: 0.015, del: 'krok' }), prick(d * 0.066, 0.822, 0.5, 0.012, 'gul'), prick(d * 0.073, 0.823, 0.505, 0.006, 'oga'), ...Array.from({ length: 8 }, (_, i) => { const z = 0.56 + i * 0.036; return kedja([[d * (0.054 - i * 0.0015), 0.715 + 0.003 * (i % 2), z, 0.0085], [d * (0.056 - i * 0.0015), 0.69, z, 0.002]], { k: 0.003, del: 'tand' }); }),
+        kedja([[d * 0.095, 0.44, 0.24, 0.075], [d * 0.1, 0.24, 0.24 + d * 0.05, 0.05], [d * 0.1, 0.09, 0.25 + d * 0.05, 0.042]], { k: 0.04, del: 'lejon' }), ...[-1, 0, 1].map(i => kedja([[d * 0.1 + i * 0.026, 0.045, 0.27 + d * 0.05, 0.035], [d * 0.1 + i * 0.03, 0.03, 0.33 + d * 0.05, 0.026]], { k: 0.012, del: 'lejon' })),
+        kedja([[d * 0.12, 0.36, -0.3, 0.12], [d * 0.13, 0.17, -0.27 - d * 0.03, 0.075], [d * 0.13, 0.06, -0.27 - d * 0.03, 0.072]], { k: 0.04, del: 'flod' }), ...[-1, 0, 1].map(i => kedja([[d * 0.13 + i * 0.042, 0.03, -0.21 - d * 0.03, 0.028], [d * 0.13 + i * 0.044, 0.022, -0.19 - d * 0.03, 0.02]], { k: 0.008, del: 'flod' }))]),
+      kedja([[0, 0.46, -0.48, 0.03], [0, 0.36, -0.53, 0.024], [0, 0.29, -0.53, 0.014]], { k: 0.03, del: 'flod' }), ...Array.from({ length: 5 }, (_, i) => kedja([[0, 0.84 - i * 0.008, 0.4 + i * 0.035 - 0.02, 0.016], [0, 0.866 - i * 0.01, 0.39 + i * 0.03, 0.003]], { k: 0.012, del: 'krok' }))],
+    ytor: { flod: { farg: 0x544b42, farg2: 0x766a5c, sort: 'hud' }, lejon: { farg: 0x856438, farg2: 0xa3804c, sort: 'pals' }, man: { farg: 0x4d3218, farg2: 0x7a5426, sort: 'har' }, krok: { farg: 0x434a2c, farg2: 0x6b6c43, sort: 'vart' }, tand: { farg: 0xc0b594 }, gul: { farg: 0xb39c4a }, oga: OGA },
+    har: { lejon: { tat: 0.45, langd: 0.028, bredd: 0.0035, mot: [0, -0.5, -1], res: 0.3 }, man: { tat: 0.8, langd: 0.12, bredd: 0.0055, mot: [0, -0.6, -1], res: 0.5, hang: 0.4 } },
+  }),
+
+  // Caleuche: spökskeppet med ljus ombord, ute i dimman. Skeppets form och de trasiga seglen är valda
+  caleuche: fig => levande(profil(fig), {
+    former: [vatten(0.32, 0.72),
+      ...[0, 1, 2, 3, 4, 5, 6].map(i => kedja([[0, 0.05 + i * 0.026 + 0.02 * i, -0.5 - i * 0.008, 0.02 + 0.004 * i], ...[-0.4, -0.2, 0.05, 0.28, 0.42].map((z, n) => [0, 0.05 + i * 0.026 + [0.013, 0.004, 0, 0.008, 0.018][n] * i, z, 0.024, 0.0001 + [3.4, 4.6, 5, 4, 2.4][n] * (0.55 + 0.09 * i)]), [0, 0.05 + i * 0.026 + 0.025 * i, 0.52 + i * 0.012, 0.016]], { k: 0.012, del: 'skrov' })),
+      platta([0.105, 0.05, 0.1], { r: 0.01, pos: [0, 0.33, -0.42], del: 'skrov' }), ...par(d => [-0.28, -0.1, 0.08, 0.26].map(z => prick(d * (z > 0.2 ? 0.105 : 0.128), 0.185, z, 0.026, 'ljus'))), ...[-0.05, 0.05].map(x => prick(x, 0.3, -0.545, 0.026, 'ljus'))],
+    ytor: { vatten: VATTEN, skrov: { farg: 0x2e2a25, farg2: 0x4d473c, sort: 'stock' }, ljus: { farg: 0xf0c25e, farg2: 0xffdf8c } },
+    mala: (q, c) => (q.del === 'ljus' ? [1.5, 1.25, 0.7] : ringar(q, c)),
+    foremal: [...[[-0.27, 0.95], [0.02, 1.15], [0.28, 0.98]].flatMap(([z, h], m) => [[stav([0, 0.2, z], [0, h, z - 0.02], 0.014, 0.006), 0x2d241c], ...[0.5, 0.78].flatMap((t, n) => {
+      const y = 0.22 + (h - 0.22) * t, b = (0.23 - 0.06 * n) * (m === 1 ? 1.15 : 1), hojd = (h - 0.22) * (n ? 0.23 : 0.3), g = new THREE.PlaneGeometry(b * 2, hojd, 16, 10), p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) { const v = p.getY(i) / hojd + 0.5; p.setY(i, p.getY(i) + (v < 0.12 ? 0.35 * hojd * brus(p.getX(i) * 40 + m, n * 3, 1) : 0)); p.setZ(i, 0.05 * sin(v * PI) * cos(p.getX(i) / b * 1.3) + 0.012 * brus(p.getX(i) * 20, v * 8, m)); }
+      g.computeVertexNormals(); g.translate(0, y - hojd * 0.5, z + 0.012);
+      return [[g, 0x7f8078], [stav([-b * 1.08, y, z], [b * 1.08, y, z], 0.008), 0x2d241c]];
+    })]), [stav([0, 0.31, 0.5], [0, 0.46, 0.76], 0.012, 0.005), 0x2d241c], ...[[0.28, 0.98, 0.72, 0.44], [0.02, 1.13, 0.28, 0.9], [-0.27, 0.93, 0.02, 1.0], [-0.27, 0.93, -0.54, 0.36]].map(([z, y, z2, y2]) => [stav([0, y, z], [0, y2, z2], 0.003), 0x3a3128])],
   }),
 };

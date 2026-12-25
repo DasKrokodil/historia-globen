@@ -302,6 +302,196 @@
           "url": "https://australian.museum/learn/animals/mammals/drop-bear/"
         }
       ]
+    },
+    {
+      "id": "skogsraet",
+      "figure": "skogsra",
+      "lat": 60.2,
+      "lon": 14.2,
+      "name": {
+        "sv": "Skogsrået (huldran)",
+        "en": "The skogsrå (huldra)"
+      },
+      "place": {
+        "sv": "Sverige och Norge",
+        "en": "Sweden and Norway"
+      },
+      "tale": {
+        "sv": "Hon bestämmer över skogen och djuren där. Framifrån är hon en vacker kvinna, men vänder hon sig om syns det att ryggen är ihålig, som om hon vore gjord av gammalt trä. Ibland har hon svans. Hon kan få män att gå vilse. En jägare kan få hennes hjälp, eller hennes straff.",
+        "en": "She rules the forest and its animals. From the front she is a beautiful woman, but when she turns around you see that her back is hollow, as if she were made of old wood. Sometimes she has a tail. She can make men lose their way. A hunter may get her help, or her punishment."
+      },
+      "origin": {
+        "sv": "I Sverige berättades det mest om henne i söder och i mitten av landet. Ett rå är ett väsen som har makt över en plats, och även berg, sjöar och gruvor kunde ha sina egna. I Norge finns ett liknande väsen, hulder (huldra). Hon kan bergta folk: den som lockas med kan bli kvar hos henne för alltid. Klänningen är påhittad.",
+        "en": "In Sweden most stories about her come from the south and the middle of the country. A rå is a being with power over a place, and mountains, lakes and mines could have their own. Norway has a similar being, the hulder (huldra). She can lure people into the forest or the mountain, and they may have to stay for ever. The dress is made up."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Skogsrå, Isof",
+          "url": "https://www.isof.se/folkminnen/kunskapsbanker-och-webbutstallningar/kunskapsbanker-folkminnen/lar-dig-mer-om-vasen-i-folktron/vasengalleriet/skogsra"
+        },
+        {
+          "title": "hulder, Store norske leksikon",
+          "url": "https://snl.no/hulder"
+        }
+      ]
+    },
+    {
+      "id": "maran",
+      "figure": "mara",
+      "lat": 56.4,
+      "lon": 14.2,
+      "name": {
+        "sv": "Maran",
+        "en": "The Mara"
+      },
+      "place": {
+        "sv": "Sverige",
+        "en": "Sweden"
+      },
+      "tale": {
+        "sv": "På natten smiter Maran in genom nyckelhålet och sätter sig på bröstet på den som sover. Då går det varken att röra sig eller ropa. Hon rider hästarna också, och på morgonen står de svettiga med tovor i manen.",
+        "en": "At night the Mara slips in through the keyhole and sits on the chest of someone asleep, who can then neither move nor call out. She rides the horses too, and in the morning they stand sweating with tangles in their manes."
+      },
+      "origin": {
+        "sv": "Ordet mardröm kommer av henne. Känslan att inte kunna röra sig kallas i dag sömnparalys. I berättelserna är hon ofta en ung kvinna, men hon kan också visa sig som ett lurvigt djur, och så ser hon ut här.",
+        "en": "She has given her name to the Swedish word for nightmare, mardröm. The feeling of not being able to move is now called sleep paralysis. In the stories she is often a young woman, but she can also appear as a shaggy animal, as she does here."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Mara, Isof",
+          "url": "https://www.isof.se/folkminnen/kunskapsbanker-och-webbutstallningar/kunskapsbanker-folkminnen/lar-dig-mer-om-vasen-i-folktron/vasengalleriet/mara"
+        }
+      ]
+    },
+    {
+      "id": "leprechaun",
+      "figure": "leprechaun",
+      "lat": 53.2,
+      "lon": -7.8,
+      "name": {
+        "sv": "Leprechaun",
+        "en": "The leprechaun"
+      },
+      "place": {
+        "sv": "Irland",
+        "en": "Ireland"
+      },
+      "tale": {
+        "sv": "En liten skäggig skomakare som helst vill vara i fred och gärna lurar folk. Han sägs ha en egen kruka med guld, ofta där regnbågen slutar.",
+        "en": "A small bearded shoemaker who would rather be left alone and likes to play tricks on people. He is said to have his own pot of gold, often where the rainbow ends."
+      },
+      "origin": {
+        "sv": "Väsen som liknar honom finns i berättelser från 700-talet. I dag ritas han oftast i grönt. Enligt Live Science var tidiga varianter klädda i rött, medan EBSCO beskriver en grön dräkt. Figuren här är en tolkning och har röd rock efter Live Science.",
+        "en": "Beings like him appear in stories from the 700s. Today he is mostly drawn in green. According to Live Science, early versions were dressed in red, while EBSCO describes a green outfit. The figure here is an interpretation, with a red coat after Live Science."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Leprechauns (folklore), EBSCO",
+          "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/leprechauns-folklore"
+        },
+        {
+          "title": "Leprechauns: Facts About the Irish Trickster Fairy, Live Science",
+          "url": "https://www.livescience.com/37626-leprechauns.html"
+        }
+      ],
+      "note": {
+        "sv": "Källorna skiljer sig om färgen på kläderna.",
+        "en": "The sources differ on the colour of his clothes."
+      }
+    },
+    {
+      "id": "minotauros",
+      "figure": "minotaur",
+      "lat": 35.3,
+      "lon": 25.16,
+      "name": {
+        "sv": "Minotauros",
+        "en": "The Minotaur"
+      },
+      "place": {
+        "sv": "Knossos, Kreta",
+        "en": "Knossos, Crete"
+      },
+      "tale": {
+        "sv": "Drottning Pasifaë på Kreta fick en son med tjurhuvud. Kung Minos stängde in honom i en labyrint, och Aten tvingades skicka människor dit som offer. Till slut dödade hjälten Theseus honom.",
+        "en": "Queen Pasiphaë of Crete had a son with the head of a bull. King Minos shut him in a labyrinth, and Athens was forced to send people there as victims. In the end the hero Theseus killed him."
+      },
+      "origin": {
+        "sv": "Berättelsen hör till den grekiska mytologin och finns hos flera antika författare. Kampen med Theseus målades ofta på grekiska kärl, till exempel på 500-talet f.Kr. Namnet betyder Minos tjur.",
+        "en": "The story belongs to Greek mythology and is told by several ancient writers. The fight with Theseus was often painted on Greek pottery, for example in the 500s BC. The name means the bull of Minos."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Minotauros, Theoi Greek Mythology",
+          "url": "https://www.theoi.com/Ther/Minotauros.html"
+        }
+      ]
+    },
+    {
+      "id": "ammut",
+      "figure": "ammut",
+      "lat": 25.7,
+      "lon": 32.6,
+      "name": {
+        "sv": "Ammut",
+        "en": "Ammut"
+      },
+      "place": {
+        "sv": "Forntidens Egypten",
+        "en": "Ancient Egypt"
+      },
+      "tale": {
+        "sv": "Efter döden vägdes hjärtat mot sanningen. Bredvid vågen väntade Ammut. Hon var delvis krokodil, delvis lejon och delvis flodhäst. Den som inte klarade provet blev uppslukad.",
+        "en": "After death the heart was weighed against truth. Beside the scales waited Ammut. She was part crocodile, part lion and part hippopotamus. Anyone who failed the test was swallowed."
+      },
+      "origin": {
+        "sv": "Hon finns på bilder i Dödsboken, till det som kallas formel 125. Namnet betyder ungefär den som slukar de döda. Föreställningarna skiftade: i senare tid kunde hon i stället straffa med kniv eller spruta eld. Platsen på kartan, vid Luxor, är vald.",
+        "en": "She appears in pictures in the Book of the Dead, with what is called spell 125. The name means roughly the one who swallows the dead. Beliefs varied: in later times she could instead punish with a knife or spit fire. The place on the map, near Luxor, is a choice."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ammut, The Global Egyptian Museum",
+          "url": "https://www.globalegyptianmuseum.org/glossary.aspx?id=58"
+        }
+      ]
+    },
+    {
+      "id": "caleuche",
+      "figure": "caleuche",
+      "lat": -42.6,
+      "lon": -74.6,
+      "name": {
+        "sv": "Caleuche",
+        "en": "The Caleuche"
+      },
+      "place": {
+        "sv": "Chiloé, Chile",
+        "en": "Chiloé, Chile"
+      },
+      "tale": {
+        "sv": "Enligt sägnen far ett spökskepp med trollkarlar ombord fram i dimman om natten, med ljus och festmusik. Det sägs att skeppet kan förvandla sig till en klippa, en stock eller tång om någon jagar det.",
+        "en": "According to the legend, a ghost ship crewed by sorcerers sails through the fog at night, with lights and party music. It is said that the ship can turn into a rock, a log or seaweed if anyone chases it."
+      },
+      "origin": {
+        "sv": "Sägnen kommer från öarna i Chiloé i södra Chile och återges här efter Chile Travel. Blev en köpman plötsligt rik sades det att han gjorde affärer med skeppet. Enligt Memoria Chilena skrev författaren Magdalena Petit en roman om det, som fick Premio Municipal 1946. Vi har inte kontrollerat om den är levande tro i dag.",
+        "en": "The legend comes from the islands of Chiloé in southern Chile and is retold here from Chile Travel. If a merchant suddenly grew rich, people said he was doing business with the ship. According to Memoria Chilena, the writer Magdalena Petit wrote a novel about it, which won the Premio Municipal in 1946. We have not checked whether it is living belief today."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Mitos y leyendas de Chiloé, Chile Travel",
+          "url": "https://www.chile.travel/blog/descubre-los-fantasticos-mitos-y-leyendas-de-chiloe-un-lugar-lleno-de-misterios/"
+        },
+        {
+          "title": "El Caleuche, Memoria Chilena",
+          "url": "https://www.memoriachilena.gob.cl/602/w3-article-96776.html"
+        }
+      ]
     }
   ]
 }
