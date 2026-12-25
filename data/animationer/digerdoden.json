@@ -11,12 +11,13 @@
     [128, 45, 14, 1.55],
     [151, 48, 16, 1.45]
   ],
+  "figure": {"form": "galley", "at": [33.2, 18.6], "from": 117},
   "places": [
     {"row": 0, "name": {"sv": "Issyk-Kul?", "en": "Issyk-Kul?", "de": "Yssykköl?", "es": "¿Issyk-Kul?", "fr": "Issyk-Koul ?"}},
     {"row": 1, "wide": true, "dy": 34, "name": {"sv": "Kaspiska havet?", "en": "Caspian Sea?", "de": "Kaspisches Meer?", "es": "¿Mar Caspio?", "fr": "Mer Caspienne ?"}},
     {"row": 2, "side": "west", "dy": -26, "reveal": "reached", "name": {"sv": "Kaffa", "en": "Kaffa", "de": "Kaffa", "es": "Caffa", "fr": "Caffa"}},
     {"row": 3, "dy": 18, "reveal": "reached", "wide": true, "name": {"sv": "Konstantinopel", "en": "Constantinople", "de": "Konstantinopel", "es": "Constantinopla", "fr": "Constantinople"}},
-    {"row": 4, "dy": 30, "reveal": "reached", "name": {"sv": "Sicilien", "en": "Sicily", "de": "Sizilien", "es": "Sicilia", "fr": "Sicile"}},
+    {"row": 4, "side": "west", "sideSmall": "east", "dy": 30, "reveal": "reached", "name": {"sv": "Sicilien", "en": "Sicily", "de": "Sizilien", "es": "Sicilia", "fr": "Sicile"}},
     {"row": 13, "dy": 20, "reveal": "reached", "wide": true, "name": {"sv": "Kairo", "en": "Cairo", "de": "Kairo", "es": "El Cairo", "fr": "Le Caire"}},
     {"row": 11, "side": "west", "reveal": "reached", "name": {"sv": "England", "en": "England", "de": "England", "es": "Inglaterra", "fr": "Angleterre"}},
     {"row": 15, "side": "west", "reveal": "reached", "wide": true, "name": {"sv": "Bergen", "en": "Bergen", "de": "Bergen", "es": "Bergen", "fr": "Bergen"}},

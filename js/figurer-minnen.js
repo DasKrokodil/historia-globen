@@ -202,9 +202,51 @@ export const MINNEN = {
     paMarken(fig);
     markskugga(fig, 1.5, 1.35, 0.03, 0.02);
   },
+  // Digerdöden: en genuesisk galär, lång och låg, med rad av åror och ett latinsegel. Ingen ombord
+  'galley'(fig) {
+    const TRA = 0x6e4a26, SEGEL = 0xf1e3c0;
+    const skrov = new THREE.Shape(); // sett uppifrån, fören åt höger
+    skrov.moveTo(-0.6, -0.05); skrov.quadraticCurveTo(-0.1, -0.15, 0.4, -0.06); skrov.lineTo(0.62, 0); skrov.lineTo(0.4, 0.06); skrov.quadraticCurveTo(-0.1, 0.15, -0.6, 0.05);
+    const geo = new THREE.ExtrudeGeometry(skrov, { depth: 0.13, bevelEnabled: false }); geo.rotateX(-Math.PI / 2);
+    sten(fig, geo, TRA, 0, 0.06, 0);
+    sten(fig, stolpe(0.008, 0.02, 0.24, 6), MORKT, 0.7, 0.2, 0, false).rotation.z = -1.4; // sporren
+    sten(fig, lada(0.18, 0.12, 0.15), 0x8a5f32, -0.5, 0.25, 0); // akterkastellet
+    for (const s of [-1, 1]) for (let i = 0; i < 9; i++) sten(fig, stolpe(0.009, 0.009, 0.32, 5), 0xc9a368, -0.33 + i * 0.08, 0.1, s * 0.22, false).rotation.x = -s * 1.05;
+    sten(fig, stolpe(0.014, 0.02, 0.72, 6), MORKT, 0.06, 0.54, 0, false);
+    const duk = new THREE.Shape(); duk.moveTo(0.44, 0.34); duk.lineTo(-0.36, 1.12); duk.quadraticCurveTo(-0.34, 0.62, -0.3, 0.42); duk.quadraticCurveTo(0.08, 0.3, 0.44, 0.34);
+    const segel = new THREE.ExtrudeGeometry(duk, { depth: 0.012, bevelEnabled: false });
+    sten(fig, segel, SEGEL, 0, 0, 0.03);
+    sten(fig, stolpe(0.012, 0.016, 1.2, 6), MORKT, 0.03, 0.74, 0.03, false).rotation.z = Math.atan2(0.8, 0.78);
+    paMarken(fig);
+    markskugga(fig, 1.5, 0.5, 0.03, 0.02);
+  },
+  // Spanska sjukan: ett förenklat influensavirus, klot med två sorters taggar
+  'flu-virus'(fig) {
+    const mitt = new THREE.Vector3(0, 0.56, 0), n = 44;
+    const klot = sten(fig, new THREE.SphereGeometry(0.36, 20, 14), 0x7f9a94, 0, 0.56, 0, false); klot.material.flatShading = false;
+    for (let i = 0; i < n; i++) {
+      const y = 1 - 2 * (i + 0.5) / n, r = Math.sqrt(1 - y * y), v = i * 2.39996, ut = new THREE.Vector3(Math.cos(v) * r, y, Math.sin(v) * r);
+      const na = i % 5 === 0; // ungefär var femte tagg är den andra sorten, med bred topp
+      const tagg = sten(fig, na ? stolpe(0.045, 0.014, 0.13, 8) : stolpe(0.026, 0.02, 0.14, 6), na ? 0xc98a3c : 0x4f6d73, 0, 0, 0, false);
+      tagg.position.copy(mitt).addScaledVector(ut, 0.42); tagg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), ut);
+    }
+    paMarken(fig);
+    markskugga(fig, 0.95, 0.6, 0.03, 0.02);
+  },
+  // Bantuexpansionen: lerkärl av urewetyp med avfasad mynning, streckad hals, band på buken och grop i bottnen
+  'dimple-pot'(fig) {
+    const LERA = 0xa8683f, STRECK = 0x4a2a18;
+    const punkt = profil => profil.map(([r, y]) => new THREE.Vector2(r, y));
+    const karl = sten(fig, new THREE.LatheGeometry(punkt([[0.02, 0.1], [0.12, 0.06], [0.3, 0.18], [0.42, 0.4], [0.4, 0.58], [0.27, 0.72], [0.25, 0.8], [0.34, 0.98], [0.3, 1], [0.2, 0.82]]), 28), LERA, 0, 0, 0, false);
+    karl.material.side = THREE.DoubleSide; karl.material.flatShading = false;
+    for (const [r, y] of [[0.425, 0.42], [0.418, 0.5], [0.4, 0.58]]) sten(fig, new THREE.TorusGeometry(r, 0.012, 5, 32), STRECK, 0, y, 0, false).rotation.x = Math.PI / 2;
+    for (let i = 0; i < 24; i++) { const v = i / 24 * Math.PI * 2, m = sten(fig, lada(0.014, 0.13, 0.012), STRECK, Math.sin(v) * 0.262, 0.765, Math.cos(v) * 0.262, false); m.rotation.set(0, v, 0.5, 'YXZ'); }
+    paMarken(fig);
+    markskugga(fig, 1.05, 0.75, 0.04, 0.02);
+  },
 };
 
-const BREDD = { 'camp-gatehouse': 240, 'corner-tower-fort': 130, 'dome-ruin': 145 }, HOJD = 110, HOJD_LAG = 60, LUFT = 15; // figurens största bredd (annars 176, med skuggan) och höjd på skärmen, höjden på en låg mobil, och avståndet från punkten upp till den, px
+const BREDD = { 'camp-gatehouse': 240, 'corner-tower-fort': 130, 'dome-ruin': 145, galley: 105, 'flu-virus': 95, 'dimple-pot': 75 }, HOJD = 110, HOJD_LAG = 60, LUFT = 15; // figurens största bredd (annars 176, med skuggan) och höjd på skärmen, höjden på en låg mobil, och avståndet från punkten upp till den, px
 const SMAL = { 'camp-gatehouse': 158 / 214 }; // så mycket mindre är figuren på smal skärm (annars 120 / 176)
 /**
  * Figuren i ett stilla minne, vid platsen at ([lon, lat]), eller dx pixlar bredvid den när den annars skulle täcka en annan plats. Ger funktionen som ställer den (med punkter()), eller null om formen inte finns här. Den är lika stor på
@@ -216,7 +258,9 @@ export function stillByggnad({ globe, grupp, form, at, dx = 0, kamera, smal }) {
   MINNEN[form](hus);
   grupp.add(hus);
   const { min, max } = new THREE.Box3().setFromObject(hus), topp = max.y, bredd = BREDD[form] ?? 176;
-  const stall = () => {
+  const stall = (synlig = true) => {
+    hus.visible = synlig;
+    if (!synlig) return;
     const { lat, lon } = kamera(), k = smal() ? SMAL[form] ?? 120 / 176 : 1, storlek = Math.min(bredd / (max.x - min.x), (smal() && globe.canvas.clientHeight < 720 ? HOJD_LAG : HOJD) / topp), px = 2 * Math.tan(globe.camera.fov * Math.PI / 360) * (globe.camera.position.z - R) / (globe.canvas.clientHeight || 1);
     const mot = latLonToVec3(lat, lon).normalize(), skarmUpp = new THREE.Vector3(0, 1, 0).addScaledVector(mot, -mot.y).normalize();
     const upp = mot.clone().multiplyScalar(0.3).add(skarmUpp).normalize(), fram = mot.clone().addScaledVector(upp, -mot.dot(upp)).normalize();
@@ -229,6 +273,7 @@ export function stillByggnad({ globe, grupp, form, at, dx = 0, kamera, smal }) {
     hus.scale.setScalar(storlek * k * px * narmare);
     hus.updateMatrix();
   };
+  stall.synlig = () => hus.visible;
   /** Tornets topp och byggnadens fot på klotet, för proven. */
   stall.punkter = () => [topp, 0].map(y => new THREE.Vector3(0, y, 0).applyMatrix4(hus.matrix));
   return stall;

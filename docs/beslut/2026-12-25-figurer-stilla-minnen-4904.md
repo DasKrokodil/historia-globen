@@ -12,9 +12,12 @@ Datum: 2026-12-25. DasKrokodil svarade "Ja till tabellen för minnena" på förs
 | 11 september 2001 | De två tornen, hela, i New York. Inga flygplan. Pentagon och Shanksville har bara sina punkter |
 | Folkmordet i Kambodja | Skolhuset som blev fängelset S-21. Bildtexten säger att det blev fängelse 1976 |
 | Den atlantiska slavhandeln | Fortet i Ouidah. Inget skepp |
+| Digerdöden | En genuesisk galär vid Sicilien, från oktober 1347. Den står still |
+| Spanska sjukan | Ett förenklat influensavirus ute i Atlanten, så att det inte pekar ut något ursprung |
+| Bantuexpansionen | Ett lerkärl av urewetyp vid Victoriasjön, från omkring 500 f.Kr. |
 | Babyn Jar, Holodomor, herero och nama, Armenien, Rwanda | **Ingen figur** |
 
-De tre första och de fyra känsligare byggs i var sin pull request, så att de kan slås ihop för sig.
+De tre första, de fyra känsligare och de tre spridningarna byggs i var sin pull request, så att de kan slås ihop för sig.
 
 De fyra känsligare har figuren bara i själva minnet (`figure` på platsen i spåret), inte på händelsen. Därför visas de inte bland de andra figurerna i `?prova=figurer`.
 
@@ -34,5 +37,10 @@ De fyra känsligare har figuren bara i själva minnet (`figure` på platsen i sp
 | World Trade Center: två lika breda torn, 417 och 415 m, 63 m i fyrkant, smala fönster, antenn bara på det norra | [Wikipedia, World Trade Center (1973–2001)](https://en.wikipedia.org/wiki/World_Trade_Center_(1973%E2%80%932001)) | Antalet fönsterband |
 | Tuol Sleng: skolhus i tre våningar med öppna korridorer, byggt 1962, fängelse från 1976 | [Museets sida om byggnaderna](https://tuolsleng.gov.kh/en/?p=36) och [Wikipedia](https://en.wikipedia.org/wiki/Tuol_Sleng_Genocide_Museum). Källorna skiljer sig: museet räknar fyra byggnader, Wikipedia nämner både fyra och fem. Museet säger att S-21 hade fångar från 1975; Wikipedia att institutionen fanns från augusti 1975 och att skolan togs i bruk 1976. Båda säger att fångarna torterades och dödades | Antalet rum per våning och färgen |
 | Fortet i Ouidah: byggt 1721 för slavhandeln, liten fyrkant med torn i hörnen, kyrka och bostadshus, som restaurerat. Det var det sista av tre europeiska fort i staden, förstördes 1743 och byggdes upp igen. Det ursprungliga var av torkad lera | [Wikipedia, São João Baptista de Ajudá](https://en.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_Baptista_de_Ajud%C3%A1) | Färgerna och taken. Det står i bildtexten |
+| Galären: lång och låg, latinsegel, åror i rad och sporre i fören. Tolv genuesiska galärer kom till Sicilien i oktober 1347 | [Wikipedia, Galley](https://en.wikipedia.org/wiki/Galley) och [Black Death](https://en.wikipedia.org/wiki/Black_Death) | Antalet åror, färgerna och akterkastellet |
+| Influensaviruset: en rundad kropp med två sorters taggar (HA och NA) | [Wikipedia, Influenza A virus](https://en.wikipedia.org/wiki/Influenza_A_virus) | Färgerna, antalet taggar och att det står på en skugga |
+| Lerkärlet: avfasad mynning, streckad hals, band runt buken och grop i bottnen (gropen syns inte) | [Wikipedia, Urewe](https://en.wikipedia.org/wiki/Urewe) | Proportionerna och färgen |
+
+De tre spridningarna har figuren i spårets fält `figure` (`form`, `at`, `from`), inte på händelsen. Annars skulle viruset stå vid händelsens plats i `?prova=figurer` och peka ut ett ursprung.
 
 Alla sidor öppnades 2026-12-25.

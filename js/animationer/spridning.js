@@ -2,6 +2,7 @@
 // källan anger det, raden den kom ifrån. Skenet runt en plats har ingen kant och visar inte hur långt smittan nådde. Den streckade bågen går i luften:
 // den visar varifrån smittan kom, inte vägen. Ett föreslaget ursprung är en tom ring. Scenen är till för katastrofer: inga siffror över döda och inget som blinkar.
 import { THREE, R, latLonToVec3 } from '../globe.js';
+import { stillByggnad } from '../figurer-minnen.js';
 import { t as text } from '../model.js';
 import { LANG, ui } from '../i18n.js';
 import { mjuk, timmeVid, tidForTimme, storcirkel, vinkel, bitarUtanDatumlinje } from './bana.js';
@@ -66,10 +67,21 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   const prickar = platser.flatMap((p, i) => (p.forslag || tr.places.some(s => s.row === i) ? [] : [{ p, lapp: etikett(p.at, '', null, { overst: true }) }]));
   for (const { p, lapp } of [...skyltar, ...prickar]) if (p.forslag) lapp.tack(true);
 
+  /** Kameran glider mellan lägena i track.camera: [månad, latitud, longitud, zoom]. */
+  const kamera = ms => {
+    const m = timmeVid(post.steps, ms, 'month'), c = tr.camera, i = Math.max(0, c.findLastIndex(r => r[0] <= m)), a = c[i], b = c[i + 1] ?? a, del = b === a ? 0 : mjuk(a[0], b[0], m);
+    const lo = a[2] + ((b[2] - a[2] + 540) % 360 - 180) * del, [, la, , zoom] = a.map((x, j) => x + (b[j] - x) * del);
+    return { lat: la, lon: lo, zoom: zoom * (smal() ? 0.9 : 1), utanMarkorer: true };
+  };
+  let ritad = 0; // tiden som visas, så att figuren (#4904) står rakt mot kameran när den glider
+  const figur = tr.figure && stillByggnad({ globe, grupp, form: tr.figure.form, at: [tr.figure.at[1], tr.figure.at[0]], kamera: () => kamera(ritad), smal }), figurMs = tr.figure?.from === undefined ? 0 : tidForTimme(post.steps, tr.figure.from, 'month');
+
   return {
     egenKlocka: true, utanSken: true, utanKort: true,
     platser: [...tr.places].sort((a, b) => platser[a.row].manad - platser[b.row].manad).map(s => (platser[s.row].forslag ? ui('animation.proposed', { place: text(s.name) }) : `${text(s.name)} ${nar(platser[s.row])}`)).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
     rita(ms) {
+      ritad = ms;
+      figur?.(ms >= figurMs);
       for (const { p, sken, bage, ring } of delar) {
         if (ring) { ring.scale.setScalar(8 * globe._pxWorld()); for (const m of ring.children) m.material.opacity = mjuk(p.ms - 1, p.ms + TON, ms); continue; }
         sken.material.uniforms.u.value = mjuk(p.ms, p.ms + TON, ms);
@@ -80,12 +92,9 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       const m = timmeVid(post.steps, ms, 'month');
       return lang ? String(datum(m).getUTCFullYear()) : manadsnamn.format(datum(m));
     },
-    /** Kameran glider mellan lägena i track.camera: [månad, latitud, longitud, zoom]. */
-    kamera(ms) {
-      const m = timmeVid(post.steps, ms, 'month'), c = tr.camera, i = Math.max(0, c.findLastIndex(r => r[0] <= m)), a = c[i], b = c[i + 1] ?? a, del = b === a ? 0 : mjuk(a[0], b[0], m);
-      const lo = a[2] + ((b[2] - a[2] + 540) % 360 - 180) * del, [, la, , zoom] = a.map((x, j) => x + (b[j] - x) * del);
-      return { lat: la, lon: lo, zoom: zoom * (smal() ? 0.9 : 1), utanMarkorer: true };
-    },
+    kamera,
+    figurer: figur ? () => (figur.synlig() ? figur.punkter() : []) : undefined,
+    figurText: figur && ui(`animation.figure.${tr.figure.form}`),
     platt(ctx, W, H, u) {
       const x = lo => (lo + 180) / 360 * W, y = la => (90 - la) / 180 * H, [r, g, b] = farg('--ice-edge').getStyle().match(/\d+/g);
       for (const { p, sken } of delar) if (sken) {

@@ -34,7 +34,8 @@ test('Den stilla byggnaden (#4904): Auschwitz har den, texten finns på fem spr�
 
 test('Figurerna i de stilla minnena (#4904): formen finns, texten finns på fem språk, och minnena utan figur har ingen', () => {
   const minnen = fs.readFileSync(new URL('../js/figurer-minnen.js', import.meta.url), 'utf8');
-  const former = [...minnen.matchAll(/^ {2}'([a-z-]+)'\(fig\) \{/gm)].map(m => m[1]), schema = las('schemas/animation-track.schema.json').properties.places.items.properties.figure.enum;
+  const former = [...minnen.matchAll(/^ {2}'([a-z-]+)'\(fig\) \{/gm)].map(m => m[1]), egenskaper = las('schemas/animation-track.schema.json').properties;
+  const schema = [...egenskaper.places.items.properties.figure.enum, ...egenskaper.figure.properties.form.enum];
   assert.deepEqual([...schema].sort(), [...former].sort());
   for (const form of former) for (const sprak of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(las(`data/ui/${sprak}.json`)[`animation.figure.${form}`], `${form} ${sprak}`);
   const platsen = id => las(moments.find(m => m.event === id && m.type === 'animation').track).places.map(p => p.figure ?? null);
@@ -47,6 +48,13 @@ test('Figurerna i de stilla minnena (#4904): formen finns, texten finns på fem 
   assert.deepEqual(platsen('atlantiska-slavhandeln'), [null, null, 'corner-tower-fort']); // ett fort, inget skepp
   for (const id of ['atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'folkmordet-i-kambodja', 'atlantiska-slavhandeln']) assert.ok(!byId[id].figure, id); // bara i minnet, inte bland figurerna
   for (const sprak of ['sv', 'en', 'de', 'es', 'fr']) assert.match(las(`data/ui/${sprak}.json`)['animation.figure.school-block'], /1976.*S-21|S-21.*1976/, sprak);
+  const sparets = id => las(moments.find(m => m.event === id && m.type === 'animation').track).figure;
+  assert.deepEqual(sparets('digerdoden'), { form: 'galley', at: [33.2, 18.6], from: 117 }); // oktober 1347, när Sicilien nås
+  assert.equal(sparets('bantuexpansionen').form, 'dimple-pot');
+  const virus = sparets('spanska-sjukan'); // ute i havet, långt från alla platser, så att det inte pekar ut ett ursprung
+  assert.equal(virus.form, 'flu-virus');
+  for (const r of las('data/animationer/spanska-sjukan.json').rows) assert.ok(vinkel([virus.at[1], virus.at[0]], [r[2], r[1]]) * 6371 > 2500);
+  for (const id of ['digerdoden', 'spanska-sjukan', 'bantuexpansionen']) assert.ok(!byId[id].figure, id);
   // DasKrokodils ja 2026-12-25 gäller också att de här fem inte får någon figur
   for (const id of ['babyn-jar-1941', 'holodomor', 'herero-och-nama-folkmordet', 'armeniska-folkmordet', 'folkmordet-i-rwanda']) {
     assert.ok(!byId[id].figure && platsen(id).every(f => !f), id);

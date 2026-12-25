@@ -12,6 +12,7 @@
     [8, 16, -20, 1.0],
     [10, 11, -31, 0.9]
   ],
+  "figure": {"form": "flu-virus", "at": [-36, -33], "from": 8},
   "places": [
     {"row": 0, "side": "west", "dy": 30, "name": {"sv": "Norra Kina?", "en": "Northern China?", "de": "Nordchina?", "es": "¿Norte de China?", "fr": "Nord de la Chine ?"}},
     {"row": 1, "wide": true, "name": {"sv": "Österrike?", "en": "Austria?", "de": "Österreich?", "es": "¿Austria?", "fr": "Autriche ?"}},
