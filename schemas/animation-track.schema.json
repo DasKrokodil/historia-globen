@@ -60,7 +60,7 @@
         "type": "object", "required": ["side", "kind", "at", "facing", "size"], "additionalProperties": false,
         "properties": {
           "side": { "enum": [0, 1] },
-          "kind": { "enum": ["foot", "bow", "horse", "gun", "cannon", "ship"] },
+          "kind": { "enum": ["foot", "bow", "horse", "gun", "cannon", "ship", "plane"] },
           "at": { "$ref": "#/$defs/point" },
           "facing": { "type": "number", "minimum": 0, "maximum": 360 },
           "size": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1, "maximum": 14 } },
