@@ -161,7 +161,7 @@ const murtegel = () => yta('murtegel', 512, 256, (g, b, h, slump) => { // bränt
   g.globalAlpha = 0.1; aldra(g, b, h, slump, 120, ['#3a2a1c', '#e6d2ac'], 22); g.globalAlpha = 1;
 });
 const valnot = () => yta('valnot', 256, 256, (g, b, h, slump) => {
-  g.fillStyle = '#6a4a30'; g.fillRect(0, 0, b, h); g.lineWidth = 1.6;
+  g.fillStyle = '#7d5a3a'; g.fillRect(0, 0, b, h); g.lineWidth = 1.6;
   for (let i = 0; i < 60; i++) { g.strokeStyle = i % 2 ? 'rgba(40,24,14,.4)' : 'rgba(160,115,75,.3)'; const y = slump() * h; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(80, y + 14 * slump(), 170, y - 14 * slump(), b, y + 6); g.stroke(); }
 });
 
@@ -321,8 +321,8 @@ export function serierB() {
     },
     // Lumières cinématographe: en liten trälåda med filmkassett på toppen, objektiv och vev, på stativ
     cinematographe(fig) {
-      const MASSING = 0x9a8048, Y = 0.72;
-      for (const v of [0.5, 2.6, 4.7]) { ror(fig, [Math.sin(v) * 0.05, Y - 0.03, Math.cos(v) * 0.05], [Math.sin(v) * 0.34, 0, Math.cos(v) * 0.34], 0.013, TRA, 0.019); mjukDel(fig, stolpe(0.022, 0.022, 0.05, 10), JARN, Math.sin(v) * 0.2, 0.36, Math.cos(v) * 0.2); }
+      const MASSING = 0xa88b4c, Y = 0.48;
+      for (const v of [0.5, 2.6, 4.7]) { ror(fig, [Math.sin(v) * 0.05, Y - 0.03, Math.cos(v) * 0.05], [Math.sin(v) * 0.34, 0, Math.cos(v) * 0.34], 0.013, TRA, 0.019); mjukDel(fig, stolpe(0.022, 0.022, 0.05, 10), JARN, Math.sin(v) * 0.2, 0.24, Math.cos(v) * 0.2); }
       mjukDel(fig, stolpe(0.13, 0.13, 0.03, 24), TRA, 0, Y - 0.015, 0);
       mjukDel(fig, lada(0.42, 0.42, 0.28), 0, 0, Y + 0.21, 0, valnot());
       for (const y of [Y + 0.012, Y + 0.408]) mjukDel(fig, lada(0.432, 0.018, 0.292), 0x4d3422, 0, y, 0);
