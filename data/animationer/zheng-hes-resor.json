@@ -8,10 +8,10 @@
   "columns": ["figure", "hour", "lat", "lon"],
   "figures": ["junk"],
   "places": [
-    {"row": 0, "name": {"sv": "Nanjing", "en": "Nanjing", "de": "Nanjing", "es": "Nankín", "fr": "Nankin"}, "dy": -30, "side": "west"},
+    {"row": 0, "name": {"sv": "Nanjing", "en": "Nanjing", "de": "Nanjing", "es": "Nankín", "fr": "Nankin"}, "dy": 34, "side": "west"},
     {"row": 35, "name": {"sv": "Surabaya, Java", "en": "Surabaya, Java", "de": "Surabaya, Java", "es": "Surabaya, Java", "fr": "Surabaya, Java"}, "dy": 30, "side": "west", "reveal": "reached"},
     {"row": 93, "name": {"sv": "Calicut", "en": "Calicut", "de": "Calicut", "es": "Calicut", "fr": "Calicut"}, "side": "west", "dy": 26, "reveal": "reached"},
-    {"row": 102, "name": {"sv": "Hormuz", "en": "Hormuz", "de": "Hormus", "es": "Ormuz", "fr": "Ormuz"}, "side": "west", "dy": -26, "reveal": "reached"}
+    {"row": 102, "name": {"sv": "Hormuz", "en": "Hormuz", "de": "Hormus", "es": "Ormuz", "fr": "Ormuz"}, "side": "west", "dy": 24, "reveal": "reached"}
   ],
   "rows": [
     [0, 0, 32.1, 118.8], [0, 81, 32.2, 119.4], [0, 208, 31.9, 120.3], [0, 289, 31.8, 120.9], [0, 360, 31.5, 121.3], [0, 471, 31.4, 121.9],
