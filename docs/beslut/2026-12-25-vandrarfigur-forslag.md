@@ -1,6 +1,6 @@
 # Vandraren med käpp som 3D-figur (#4901)
 
-**Status: DasKrokodil valde förslag B den 25 december 2026, "men det ser för mycket ut som en leksak". Den omgjorda formen väntar på hans ja.** Inget är bytt i animationerna. När formen är godkänd byggs figuren in i rutterna i en egen pull request.
+**Status: beslutat av DasKrokodil den 25 december 2026.** Han valde förslag B, "men det ser för mycket ut som en leksak", och godkände sedan den omgjorda formen ("Ja den är bra"). Inget är bytt i animationerna än; figuren byggs in i rutterna i en egen pull request.
 
 DasKrokodil gillar inte ikonen i Ibn Battutas resa och ville se förslag på en vandrare med käpp. Tre togs fram: A (stadig, väska), B (framåtlutad i ett långt steg, mantel med huva) och C (kort, bredbrättad hatt). A och C såg ut som spelpjäser och är borttagna.
 
