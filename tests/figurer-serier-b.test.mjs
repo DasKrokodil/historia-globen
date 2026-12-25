@@ -19,3 +19,13 @@ test('varje form används av exakt en händelse, som har en animation och står 
     assert.ok(beslut.includes(`| \`${form}\` | \`${traffar[0].id}\` |`), `${form} saknas i beslutsfilen`);
   }
 });
+
+test('i samtidigheten har varje animation minst två figurer att jämföra', () => {
+  const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
+  const byId = Object.fromEntries(las('data/events.json').events.map(e => [e.id, e]));
+  for (const id of ['angkor-wat', 'mohenjo-daro', 'la-cumparsita-1916']) {
+    const post = las('data/moments.json').moments.find(m => m.event === id);
+    assert.equal(post.scene, 'samtidighet');
+    assert.ok(byId[id].figure && post.events.filter(e => byId[e].figure).length >= 2, id);
+  }
+});

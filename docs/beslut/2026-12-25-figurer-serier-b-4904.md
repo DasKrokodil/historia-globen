@@ -10,6 +10,7 @@
 5. **Figurerna står direkt på marken**, utan sockel eller platta (DasKrokodil 2026-12-25, #4906).
 6. **Figurerna ska inte se ut som leksaker** (DasKrokodil 2026-12-25): dämpade färger, tunna och rimliga mått, inga konturlinjer. Det fina, som handstil, takpannor och Brasiliens vapen, målas på ytan med canvas i koden. Inga bildfiler läses in.
 7. Fyra av händelserna hade redan en figur i den äldre, klossiga stilen. `grain-ear`, `temple-towers` och `well-and-drain` är ombyggda under samma namn. Lumière får en egen, `cinematographe`; `film-projector` finns kvar för den kinesiska filmen 1905.
+8. **I samtidigheten står figurerna kvar bredvid varandra på bred skärm**, för det är att de pågår samtidigt som ska synas. De är mindre än i serierna. Varje figur har ett streck till sin punkt, och ingen flyttar sig när nästa kommer. På smal skärm visas en i taget, och i slutbilden händelsens egen.
 
 ## Formerna
 | Form | Händelse | Bygger på | Förenklat |
