@@ -242,26 +242,6 @@ export function restSaknade({ stenDel, lada, stolpe, halvklot }) {
       lok(-0.22, -0.2, 0.46, 0.09, BLA, ROTT);
       lok(0.22, -0.2, 0.46, 0.09, 0x2f7a55, VITT);
     },
-    // Basilika med spiror: långskepp med rosettfönster och två höga torn med spetsiga spiror
-    'spired-basilica'(fig) {
-      const s = 0xd9c9a4, tak = 0x4f6274;
-      bas(fig, 0.9, 0.85);
-      platt(fig, [[-0.22, 0], [0.22, 0], [0.22, 0.4], [0, 0.62], [-0.22, 0.4]], 0.62, s, 0, 0.06, -0.06);
-      for (const k of [-1, 1]) {
-        const t = box(fig, 0.33, 0.025, 0.63, tak, k * 0.11, 0.575, -0.065); t.rotation.z = -k * Math.atan2(0.22, 0.22);
-        box(fig, 0.14, 0.24, 0.55, s, k * 0.28, 0.18, -0.08);
-        const x = k * 0.27;
-        box(fig, 0.18, 0.72, 0.18, s, x, 0.42, 0.24);
-        kon(fig, 0.12, 0.48, tak, x, 1.02, 0.24, 8);
-        ror(fig, [x, 1.24, 0.24], [x, 1.34, 0.24], 0.006, GULD);
-        ror(fig, [x - 0.025, 1.31, 0.24], [x + 0.025, 1.31, 0.24], 0.006, GULD);
-        for (const y of [0.3, 0.58]) port(fig, 0.06, 0.17, MORKT, x, y, 0.333);
-        for (const dx of [-0.07, 0.07]) kon(fig, 0.025, 0.11, s, x + dx, 0.835, 0.31, 4, false);
-      }
-      port(fig, 0.16, 0.25, MORKT, 0, 0.06, 0.252);
-      stenDel(fig, new THREE.CircleGeometry(0.075, 16), BLA, 0, 0.42, 0.252, false);
-      ring(fig, 0.078, 0.012, VITT, 0, 0.42, 0.253);
-    },
     // Golden Gate: röd hängbro med två höga pyloner och bärkablar
     'red-suspension-bridge'(fig) {
       const rod = 0xc0452c;

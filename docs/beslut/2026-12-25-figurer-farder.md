@@ -8,6 +8,7 @@ Datum: 2026-12-25. DasKrokodil: "Så genomgången vill jag ha 3D figurer till an
 3. **Osäkert utseende sägs öppet.** Hur Columbus och da Gamas skepp exakt såg ut är inte känt.
 4. **Fören pekar åt +x** i alla former, så att en scen kan vända figuren åt färdhållet.
 5. **Inte leksaker.** DasKrokodil, samma dag: "Säg till alla agenter att jag inte vill att animationerna och figurerna ser ut som leksaker". Formerna har därför rundade skrov med bord, tunna master med rigg, segel med våder och dämpade färger, utan svarta kanter och utan fot eller platta. Skeppen är skurna vid vattenlinjen, så att de inte svävar med botten synlig.
+6. **Samma figur i animationen.** Scenen `rutt` visar farkosten i stället för den runda brickan med siluett, lika stor på skärmen i alla zoomlägen. Skylten för platsen där den står flyttas intill figuren. Där utseendet är osäkert säger bildtexten det.
 
 ## Vad varje figur bygger på
 Alla sidor öppnades 2026-12-25.
