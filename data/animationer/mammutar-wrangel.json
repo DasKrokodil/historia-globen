@@ -132,7 +132,8 @@
       },
       "keep": true,
       "dy": 20,
-      "sideSmall": "west"
+      "sideSmall": "west",
+      "dySmall": -22
     }
   ],
   "columns": [

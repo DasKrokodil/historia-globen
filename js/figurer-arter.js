@@ -48,7 +48,7 @@ export const ARTER = {
 
 // Djuren finns redan i js/figurer-djur.js: fram är +x, och de hämtas först när de behövs
 ARTER.mammoth = { px: [96, 74], djur: 'woolly-mammoth' };
-ARTER['giant-deer'] = { px: [116, 88], istid: 'giant-deer' };
+ARTER['giant-deer'] = { px: [116, 74], istid: 'giant-deer' };
 ARTER['cave-bear'] = { px: [92, 70], istid: 'cave-bear' };
 
 /** Bygger figuren i steg om 9 ms, längre när varje bild tar lång tid att rita, så att den hinner bli klar också på en långsam telefon. klar(grupp) får den färdiga gruppen: framåt är +x, fötterna i y = 0 och största måttet 1. lever: false när scenen är stängd. */

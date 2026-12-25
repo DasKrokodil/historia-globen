@@ -82,11 +82,11 @@
         "fr": "Stajnia"
       },
       "time": {
-        "sv": "ca 25 200 år sedan",
-        "en": "c. 25,200 years ago",
-        "de": "vor ca. 25.200 Jahren",
-        "es": "hace unos 25 200 años",
-        "fr": "il y a environ 25 200 ans"
+        "sv": "till ca 25 200 år sedan",
+        "en": "until c. 25,200 years ago",
+        "de": "bis vor ca. 25.200 Jahren",
+        "es": "hasta hace unos 25 200 años",
+        "fr": "jusqu’à il y a environ 25 200 ans"
       },
       "keep": true,
       "dy": 26
@@ -101,11 +101,11 @@
         "fr": "Trene"
       },
       "time": {
-        "sv": "ca 23 700 år sedan",
-        "en": "c. 23,700 years ago",
-        "de": "vor ca. 23.700 Jahren",
-        "es": "hace unos 23 700 años",
-        "fr": "il y a environ 23 700 ans"
+        "sv": "till ca 23 700 år sedan",
+        "en": "until c. 23,700 years ago",
+        "de": "bis vor ca. 23.700 Jahren",
+        "es": "hasta hace unos 23 700 años",
+        "fr": "jusqu’à il y a environ 23 700 ans"
       },
       "keep": true,
       "dy": 26,
