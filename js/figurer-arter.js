@@ -1,17 +1,18 @@
 // 3D-figurerna i arternas utbredning (#4965): en människoart eller ett utdött djur som går över kartan i scenen omraden. Skulpterade i kod med samma
 // verktyg som krigarna och djuren (#4906). Varje form byggs med nosen eller ansiktet åt +z och fötterna i y = 0. Människan är 1,4 hög och djuret är 1
 // vid manken; byggArt vänder den mot +x och krymper den så att det största måttet är 1. Figuren är en tolkning, inget porträtt av en
-// känd individ: skallens och ansiktets form följer fossilen, hudens och hårets ton följer DNA-studier, och resten är en gissning. Källorna står i beslutsfilen.
+// känd individ: skallens och ansiktets form följer fossilen. Homo
+// sapiens hud och hår följer DNA från istidens Europa och Sibirien; neandertalarens toner och allt annat är gissningar. Källorna står i beslutsfilen.
 import { THREE } from './globe.js';
 import { brus, kedja } from './jordens-skulptur.js';
 import { hex, plagg, skulpt } from './figurer-skulpt.js';
 
 const hud = (farg, rod = 0.5) => q => { // hudens ton: varmare där blodet syns, mörkare i gropar, med små skiftningar
-  const [r, g, b] = hex(farg), f = 0.9 + 0.2 * brus(q.x * 60, q.y * 60, q.z * 60), v = rod * 0.12 * brus(q.x * 22 + 5, q.y * 22, q.z * 22);
+  const [r, g, b] = hex(farg), f = 0.95 + 0.1 * brus(q.x * 60, q.y * 60, q.z * 60), v = rod * 0.12 * brus(q.x * 22 + 5, q.y * 22, q.z * 22);
   return [r * f * (1 + v), g * f, b * f * (1 - v)];
 };
 /** Ögat: vitan och en mörk iris rakt fram. sid: ögats avstånd från mitten, R: halva huvudets bredd. */
-const oga = (iris, sid, hojd, R) => q => (Math.hypot(Math.abs(q.x) - sid * R, q.y - (hojd + 0.01) * R) < 0.095 * R ? hex(iris) : [0.66, 0.6, 0.54]);
+const oga = (iris, sid, hojd, R) => q => (Math.hypot(Math.abs(q.x) - sid * R, q.y - (hojd + 0.01) * R) < 0.095 * R ? hex(iris) : [0.56, 0.5, 0.44]);
 const har = farg => q => hex(farg).map(v => v * (0.62 + 0.75 * brus(q.x * 170, q.y * 26, q.z * 90)));
 const skinn = (farg, styrka = 0.5) => q => hex(farg).map(v => v * (1 - styrka / 2 + styrka * (0.6 * brus(q.x * 34 + q.y * 6, q.y * 10 - q.x * 5, q.z * 34) + 0.4 * brus(q.x * 15, q.y * 19 + q.z * 9, q.z * 15 + 3))));
 
@@ -25,12 +26,12 @@ function huvud([x, y, z], R, m) {
   for (const [k, punkter, del] of m.form) ut.push(led(punkter.map(mitt), k, del));
   for (const [k, punkter, del] of m.par) for (const t of [-1, 1]) ut.push(led(punkter.map(([a, ...q]) => p(t * a, ...q)), k, del));
   const [nh, nf] = m.nasa.spets, nb = m.nasa.bred;
-  ut.push(led([p(0, ...m.nasa.rot, 0.1), p(0, (m.nasa.rot[0] + nh) / 2, m.nasa.rot[1] * 0.45 + nf * 0.55, 0.12 + nb * 0.12), p(0, nh, nf, 0.12 + nb * 0.2)], 0.14));
+  ut.push(led([p(0, ...m.nasa.rot, 0.1), p(0, (m.nasa.rot[0] + nh) / 2, m.nasa.rot[1] * 0.45 + nf * 0.55, 0.09 + nb * 0.24), p(0, nh, nf, 0.1 + nb * 0.2)], 0.14));
   const [oh, of] = m.oga.slice(1), [mh, mf] = m.mun;
   for (const t of [-1, 1]) {
-    ut.push(led([p(t * nb, nh - 0.04, nf - 0.24, 0.09 + nb * 0.2), p(t * nb * 0.8, nh - 0.05, nf - 0.12, 0.07 + nb * 0.2)], 0.2)); // näsvingen
+    ut.push(led([p(t * nb, nh - 0.04, nf - 0.24, 0.08 + nb * 0.18), p(t * nb * 0.8, nh - 0.05, nf - 0.12, 0.07 + nb * 0.16)], 0.2)); // näsvingen
     ut.push(led([p(t * (m.oga[0] - 0.1), oh, of + 0.02, 0.1), p(t * (m.oga[0] + 0.1), oh, of - 0.03, 0.1)], 0.02, 'oga'));
-    ut.push(led([p(t * (m.oga[0] - 0.2), oh + 0.06, of + 0.04, 0.05), p(t * m.oga[0], oh + 0.14, of + 0.06, 0.06), p(t * (m.oga[0] + 0.24), oh + 0.04, of - 0.06, 0.05)], 0.06)); // ögonlocket
+    ut.push(led([p(t * (m.oga[0] - 0.2), oh + 0.07, of + 0.05, 0.05), p(t * m.oga[0], oh + 0.12, of + 0.08, 0.06), p(t * (m.oga[0] + 0.24), oh + 0.07, of - 0.04, 0.05)], 0.06)); // ögonlocket
     ut.push(led([p(t * (m.oga[0] - 0.17), oh - 0.13, of - 0.01, 0.05), p(t * (m.oga[0] + 0.18), oh - 0.12, of - 0.07, 0.05)], 0.1));
     ut.push(led([p(t * 0.98, 0.2, -0.16, 0.1, 0.6), p(t * 1.06, 0.08, -0.24, 0.13, 0.5), p(t * 0.98, -0.2, -0.12, 0.08, 0.6)], 0.08)); // örat
   }
@@ -41,12 +42,12 @@ function huvud([x, y, z], R, m) {
 
 // Neandertalarens huvud: lång, låg skalle med utbuktande bakhuvud, ögonbrynsvalkar, framskjutet mellanansikte, stor bred näsa och ingen benhaka
 const NEANDERTAL = {
-  form: [[0.25, [[0.36, -0.84, 0.84, 1.14], [0.42, -0.3, 0.86, 1.14], [0.3, 0.1, 0.78, 1.14]]], [0.3, [[0.1, -1.34, 0.42, 1.3], [0.2, -1.0, 0.6, 1.2]]],
+  form: [[0.25, [[0.36, -0.84, 0.84, 1.14], [0.42, -0.3, 0.86, 1.14], [0.3, 0.1, 0.78, 1.14]]], [0.3, [[0.2, -1.4, 0.42, 1.3], [0.26, -1.0, 0.6, 1.2]]],
     [0.3, [[-0.02, 0.3, 0.6, 1.15], [-0.5, 0.44, 0.52, 1.12], [-0.88, 0.36, 0.36, 1.35]]], [0.22, [[-0.4, 0.68, 0.34, 1.3], [-0.68, 0.7, 0.32, 1.3], [-0.98, 0.5, 0.24, 1.5]]],
-    [0.12, [[0.5, -0.98, 0.86, 1.14], [0.66, -0.42, 0.84, 1.16], [0.62, -0.06, 0.74, 1.2]], 'har'], [0.15, [[0.1, -1.22, 0.62, 1.3], [-0.4, -1.04, 0.56, 1.35], [-0.8, -0.84, 0.36, 1.5]], 'har']],
-  par: [[0.26, [[0.06, 0.36, 0.9, 0.15], [0.4, 0.42, 0.93, 0.18], [0.78, 0.3, 0.6, 0.15]]], [0.3, [[0.62, -0.08, 0.5, 0.24], [0.48, -0.34, 0.6, 0.24]]], [0.3, [[0.8, -0.3, -0.05, 0.22], [0.62, -0.86, 0.16, 0.22]]],
-    [0.05, [[0.14, 0.46, 1.03, 0.045], [0.42, 0.54, 1.07, 0.05], [0.78, 0.42, 0.79, 0.04]], 'har'], [0.15, [[0.66, 0.62, 0.02, 0.36], [0.8, 0.3, -0.6, 0.38], [0.66, -0.2, -0.86, 0.36]], 'har'], [0.1, [[0.92, 0.42, -0.02, 0.16], [0.98, 0.1, -0.02, 0.09]], 'har']],
-  oga: [0.39, 0.1, 0.84], nasa: { rot: [0.22, 1.0], spets: [-0.24, 1.26], bred: 0.27 }, mun: [-0.66, 1.05],
+    [0.12, [[0.5, -0.98, 0.86, 1.14], [0.66, -0.42, 0.84, 1.16], [0.62, -0.06, 0.74, 1.2]], 'har'], [0.15, [[0.22, -1.34, 0.56, 1.3], [-0.12, -1.06, 0.52, 1.35]], 'har']],
+  par: [[0.2, [[0.06, 0.36, 0.96, 0.2], [0.4, 0.41, 0.96, 0.18], [0.76, 0.3, 0.66, 0.1]]], [0.3, [[0.62, -0.08, 0.5, 0.24], [0.48, -0.34, 0.6, 0.24]]], [0.3, [[0.8, -0.3, -0.05, 0.22], [0.62, -0.86, 0.16, 0.22]]],
+    [0.05, [[0.15, 0.42, 1.12, 0.045], [0.42, 0.49, 1.11, 0.05], [0.72, 0.38, 0.8, 0.035]], 'har'], [0.15, [[0.66, 0.62, 0.02, 0.36], [0.8, 0.3, -0.6, 0.38], [0.7, 0.0, -0.86, 0.3]], 'har'], [0.1, [[0.92, 0.42, -0.02, 0.16], [0.98, 0.1, -0.02, 0.09]], 'har']],
+  oga: [0.39, 0.1, 0.84], nasa: { rot: [0.22, 1.02], spets: [-0.22, 1.24], bred: 0.35 }, mun: [-0.66, 1.05],
 };
 // Homo sapiens: rund, hög skalle med brant panna, litet ansikte som ligger in under pannan, och haka
 const SAPIENS = {
@@ -54,7 +55,7 @@ const SAPIENS = {
     [0.18, [[-1.02, 0.68, 0.19, 1.3], [-0.94, 0.58, 0.21, 1.3]]],
     [0.1, [[0.6, -0.56, 0.92, 1.05], [0.84, -0.2, 0.84, 1.08], [0.92, 0.14, 0.62, 1.2]], 'har'], [0.12, [[0.3, -0.8, 0.7, 1.16], [-0.2, -0.76, 0.54, 1.25], [-0.5, -0.64, 0.36, 1.4]], 'har']],
   par: [[0.18, [[0.14, 0.34, 0.86, 0.1], [0.42, 0.38, 0.8, 0.1], [0.68, 0.3, 0.58, 0.1]]], [0.3, [[0.56, -0.08, 0.56, 0.22], [0.42, -0.3, 0.6, 0.2]]], [0.3, [[0.7, -0.3, -0.02, 0.18], [0.46, -0.86, 0.3, 0.17]]],
-    [0.04, [[0.16, 0.42, 0.97, 0.035], [0.4, 0.48, 0.91, 0.04], [0.64, 0.38, 0.7, 0.03]], 'har'], [0.12, [[0.66, 0.74, -0.02, 0.32], [0.74, 0.36, -0.42, 0.32], [0.6, -0.12, -0.6, 0.3]], 'har'], [0.08, [[0.84, 0.5, 0.0, 0.14], [0.9, 0.16, 0.0, 0.07]], 'har']],
+    [0.04, [[0.17, 0.46, 0.97, 0.03], [0.4, 0.5, 0.91, 0.034], [0.62, 0.42, 0.72, 0.026]], 'har'], [0.12, [[0.66, 0.74, -0.02, 0.32], [0.74, 0.36, -0.42, 0.32], [0.6, -0.12, -0.6, 0.3]], 'har'], [0.08, [[0.84, 0.5, 0.0, 0.14], [0.9, 0.16, 0.0, 0.07]], 'har']],
   oga: [0.36, 0.13, 0.83], nasa: { rot: [0.22, 0.88], spets: [-0.2, 1.12], bred: 0.19 }, mun: [-0.56, 0.92],
 };
 
@@ -69,7 +70,7 @@ function* manniska(fig, { k, huvudform, R, klader, farger, ben = 'hud', fot = 'f
   const kr = (punkter, m, del) => kedja(punkter, { k: m, del });
   yield* yta(bal, [
     kr([[0, 0, 0, 0.085 * t, k.hoftbredd], [0, bl * 0.4, 0.01, 0.078 * t, k.hoftbredd * 0.98], [0, bl * 0.76, 0.012, 0.092 * t, k.brostbredd], [0, bl * 0.96, 0.004, 0.06 * t, k.brostbredd * 1.35]], 0.05, 'hud'),
-    ...[-1, 1].map(s => kr([[s * 0.05, bl * 1.02, -0.01, 0.036 * t], [s * k.axelbredd, bl, 0, 0.05 * t]], 0.05, arm)),
+    ...[-1, 1].map(s => kr([[s * 0.05, bl * 1.02, -0.01, 0.036 * t], [s * k.axelbredd, bl - 0.012, 0, 0.038 * t]], 0.05, arm)),
     kr([[0, bl * 0.98, -0.012, 0.05 * t, 1.15], [0, bl + k.hals, 0.014 + k.fram * 0.6, 0.043 * t, 1.05]], 0.04, 'hud'), ...klader(H),
   ], 0.0108);
   const hv = led(bal, 0, bl + k.hals + R * 1.02, 0.014 + k.fram);
@@ -117,11 +118,11 @@ function* manniska(fig, { k, huvudform, R, klader, farger, ben = 'hud', fot = 'f
 export const ARTER = {
   // Neandertalare: bred bål (Gómez-Olivencia m.fl. 2018), tung kropp, korta underben och underarmar (Holliday m.fl. 2025), i ett osytt skinn (Wales 2012, en modell)
   neanderthal: { px: [124, 96], bygg: fig => manniska(fig, {
-    k: { hoft: 0.69, kna: 0.35, vrist: 0.075, axel: 1.1, bage: 0.835, hand: 0.625, axelbredd: 0.152, hoftbredd: 1.62, brostbredd: 1.7, grov: 1.16, hals: 0.085, fram: 0.026, arm: 0.16 },
+    k: { hoft: 0.69, kna: 0.35, vrist: 0.075, axel: 1.1, bage: 0.835, hand: 0.625, axelbredd: 0.152, hoftbredd: 1.62, brostbredd: 1.7, grov: 1.16, hals: 0.105, fram: 0.022, arm: 0.16 },
     R: 0.07, huvudform: NEANDERTAL,
     // Skinnet: ett enda osytt stycke som hänger från axlarna, med en vikt kant över bröstet
     klader: H => [plagg([[0.42 - H, 0.205, 0.235, 0.012, 0.012], [0.56 - H, 0.202, 0.205, 0, 0.01], [0.7 - H, 0.192, 0.165, 0, 0.01], [0.86 - H, 0.182, 0.138, 0, 0.014], [0.98 - H, 0.186, 0.132, 0, 0.016], [1.09 - H, 0.17, 0.1, 0, 0.01], [1.145 - H, 0.09, 0.076, 0, 0.004]], { veck: { n: 7, djup: 0.02 }, del: 'skinn', k: 0.03 }),
-      plagg([[0.84 - H, 0.206, 0.158, 0, 0.008], [0.95 - H, 0.206, 0.152, 0, 0.012], [1.06 - H, 0.192, 0.128, 0, 0.012], [1.12 - H, 0.15, 0.1, 0, 0.01], [1.16 - H, 0.086, 0.08, 0, 0.01]], { veck: { n: 5, djup: 0.02, fas: 2 }, rot: [0, 0, 0.1], pos: [0.03, 0.005, 0], del: 'over', k: 0.02 })],
+      plagg([[0.84 - H, 0.206, 0.158, 0, 0.008], [0.95 - H, 0.206, 0.152, 0, 0.012], [1.06 - H, 0.212, 0.13, 0, 0.01], [1.115 - H, 0.198, 0.106, 0, 0.006], [1.155 - H, 0.12, 0.084, 0, 0.004]], { veck: { n: 5, djup: 0.02, fas: 2 }, rot: [0, 0, 0.1], pos: [0.03, 0.005, 0], del: 'over', k: 0.02 })],
     farger: { hud: hud(0xaa7b59), lapp: hud(0x935f4c), oga: oga(0x2c1a10, 0.39, 0.1, 0.07), har: har(0x6b4426), skinn: skinn(0x6f5439, 0.6), over: skinn(0x8a6d4a, 0.75), fot: skinn(0x59442f, 0.4) },
   }) },
   // Homo sapiens: smalare bål och längre underben (Holliday m.fl. 2025), i sydda skinnkläder. Sylar och nålar visar att kläder syddes (Gilligan m.fl. 2024), snittet är en gissning
