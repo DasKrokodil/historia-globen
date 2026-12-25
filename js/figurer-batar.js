@@ -74,7 +74,7 @@ export const batar = {
     yield;
     for (const x of [-4.3, -1.3, 1.5, 3.5]) spant(fig, p, x, 0.075, 0x8f775a, -0.72, 0.72);
     balk(fig, [0.35, 0.42, 0.75], 0x8f775a, [-4.95, 0.3, 0]);
-    for (const x of [-2.6, 0.2, 2.6]) { const [, y, z] = p(x, 1); balk(fig, [0.72, 0.07, 0.16], LJUS, [x, y + 0.02, z - 0.03]); balk(fig, [0.55, 0.26, 0.06], LJUS, [x, y + 0.16, z - 0.03]); for (const d of [-0.18, -0.06, 0.06, 0.18]) ror(fig, [x + d, y + 0.2, z - 0.07], [x + d, y + 0.2, z + 0.01], 0.02, 0x241c15); }
+    for (const [x, hal] of [[-2.6, 4], [0.2, 3], [2.6, 2]]) { const [, y, z] = p(x, 1); balk(fig, [0.72, 0.07, 0.16], LJUS, [x, y + 0.02, z - 0.03]); balk(fig, [0.55, 0.26, 0.06], LJUS, [x, y + 0.16, z - 0.03]); for (let i = 0; i < hal; i++) { const d = 0.12 * (i - (hal - 1) / 2); ror(fig, [x + d, y + 0.2, z - 0.07], [x + d, y + 0.2, z + 0.01], 0.02, 0x241c15); } }
     for (const s of [-1, 1]) for (let i = 0; i < 10; i++) tub(fig, Array.from({ length: 5 }, (_, k) => { const q = p(-4.2 + i * 0.85 + k * 0.16, s * (0.5 + 0.12 * (i % 3))); return [q[0], q[1], q[2] * 1.015, 0.012]; }), 0x2d231b);
     yield* fardig(ut, fig.parent, 1.3 / 10.43);
   },
