@@ -1,0 +1,7 @@
+# Ej hämtade av tools/hamta_lokalt.py 2026-12-25; kör igen med --lista
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Theodor%20Kittelsen%20Skogtroll&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Kittelsen%20N%C3%B8kken&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Toriyama%20Sekien%20kappa&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Skovgaard%20Maren&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Minotaur%20Theseus%20vase&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Ammit%20Book%20of%20the%20Dead%20papyrus&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata

@@ -1,0 +1,64 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Theodor%20Kittelsen%20Skogtroll&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Kittelsen%20N%C3%B8kken&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Jenny%20Nystr%C3%B6m%20tomte&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ok",
+   "fil": "tomte.json",
+   "bytes": 3488,
+   "sha256": "9ed16a038c423e582df6c216ee716371d276b06de874f069ed53bc06c0f48f6e",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Jenny%20Nystr%C3%B6m%20tomte&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Toriyama%20Sekien%20kappa&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Simurgh%20Zal%20Shahnameh&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ok",
+   "fil": "simorg.json",
+   "bytes": 31567,
+   "sha256": "17b110bc756ab3c7cbd66e96c9cf93898ddc7c0975d53b9b027a8aebbda593d4",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Simurgh%20Zal%20Shahnameh&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Skovgaard%20Maren&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Minotaur%20Theseus%20vase&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=Ammit%20Book%20of%20the%20Dead%20papyrus&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  }
+ ],
+ "stoppad": null
+}
