@@ -30,7 +30,7 @@ export function luftexplosion({ globe, grupp, post, farg, etikett, smal }) {
   const ringar = [[0.9, 1.03, '--night', 3], [0.94, 1, '--lamp', 4]].map(([a, b, f, o]) => yta(new THREE.RingGeometry(a, b, 96), f, o));
   mark.add(skog, ...ringar);
   mark.position.copy(upp).multiplyScalar(R * 1.0006); mark.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), upp);
-  const trad = skog3d({ mitt: upp, R, radie: burst.radius / JORDRADIE, hojd: 0.0017 });
+  const trad = skog3d({ mitt: upp, R, radie: burst.radius / JORDRADIE, hojd: 0.002 });
   grupp.add(kil, mark, trad);
 
   const skyltar = places.map(p => ({ km: vinkel(mitt, [p.point[1], p.point[0]]) * JORDRADIE, p }))
@@ -44,6 +44,7 @@ export function luftexplosion({ globe, grupp, post, farg, etikett, smal }) {
       meteor.flytta(p, bak, mjuk(START - 400, START, ms) * (1 - mjuk(NERE + 500, NERE + 2200, ms)), ms / 900);
       meteor.blossa(1 + 2.4 * mjuk(NERE - 900, NERE + 500, ms)); // skenet växer och tonar mjukt, inget blinkar
       for (const s of [rok, kant]) s.fram(ms <= START ? 0 : f / sista);
+      rok.material.opacity = 1 - 0.65 * mjuk(NERE, FALLD, ms); kant.material.opacity = 0.8 * rok.material.opacity; // spåret tonas ner, så att träden i mitten syns
       kil.material.opacity = 0.28 * mjuk(1800, START, ms) * (1 - 0.25 * mjuk(NERE, FALLD, ms));
       const km = ms < FALLD ? burst.radius * kl((ms - NERE) / (FALLD - NERE)) : burst.radius + (ytterst * 1.25 - burst.radius) * kl((ms - FALLD) / (SLUT - FALLD));
       const skala = d => Math.max(1e-6, Math.tan(d / JORDRADIE));

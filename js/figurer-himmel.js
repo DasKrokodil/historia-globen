@@ -23,8 +23,8 @@ export function sten(r, { skala = [1, 1, 1], fro = 1, detalj = 1 } = {}) {
 }
 const matt = (farg, glod = 0x241d12) => new THREE.MeshLambertMaterial({ color: farg, emissive: glod, flatShading: true, transparent: true });
 
-/** En svans längs −y från origo som vidgas från r0 till r1 och böjs åt +x. uv.y är 1 vid kroppen och 0 i änden, där den bleknar bort. */
-function svans({ langd, r0, r1, boj = 0, farg, styrka, runt = 28, delar = 28 }) {
+/** En svans längs −y från origo som vidgas från r0 till r1 och böjs åt +x. uv.y är 1 vid kroppen och 0 i änden, där den bleknar bort. intona: tonas in vid kroppen, så att ingen rak kant syns. */
+function svans({ langd, r0, r1, boj = 0, farg, styrka, intona = 0, runt = 28, delar = 28 }) {
   const pos = [], uv = [], index = [];
   for (let j = 0; j <= delar; j++) for (let i = 0; i <= runt; i++) {
     const u = j / delar, v = i / runt * Math.PI * 2, r = r0 + (r1 - r0) * u;
@@ -33,17 +33,17 @@ function svans({ langd, r0, r1, boj = 0, farg, styrka, runt = 28, delar = 28 }) 
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(index); geo.computeVertexNormals();
-  return new THREE.Mesh(geo, mjukYta(new THREE.Color(farg), {}, `pow(mot, 1.5) * l * l * ${styrka.toFixed(2)}`));
+  return new THREE.Mesh(geo, mjukYta(new THREE.Color(farg), {}, `pow(mot, 1.5) * l * l * ${styrka.toFixed(2)}${intona ? ` * smoothstep(0.0, ${intona.toFixed(2)}, 1.0 - l)` : ''}`));
 }
 
 /** En komet: kantig kärna, ett sken runt den och två svansar. flytta(punkt, bort, styrka, bak, vrid): bort pekar från solen, bak mot kometens väg. */
 export function komet3d({ radie, langd, bredd, avlang = false }) {
   const g = new THREE.Group();
-  const karna = new THREE.Mesh(sten(radie, { skala: avlang ? [0.8, 1.5, 0.8] : [1, 1.1, 0.95], fro: avlang ? 3 : 7 }), matt(KARNA, 0x3a3026));
+  const karna = new THREE.Mesh(sten(radie, { skala: avlang ? [0.8, 1.5, 0.8] : [1, 1.1, 0.95], fro: avlang ? 3 : 7 }), matt(avlang ? 0x3a322c : KARNA, 0x15110d));
   const sken = new THREE.Mesh(new THREE.SphereGeometry(radie * 3.4, 32, 24), mjukYta(new THREE.Color(HET), {}, 'pow(mot, 2.6) * 0.62'));
-  const stoft = svans({ langd, r0: radie * 1.5, r1: bredd, boj: langd * 0.5, farg: STOFT, styrka: 0.8 }), gas = svans({ langd: langd * 1.2, r0: radie * 0.7, r1: bredd * 0.24, farg: GAS, styrka: 0.95 });
+  const stoft = svans({ langd, r0: radie * 1.5, r1: bredd, boj: langd * 0.5, farg: STOFT, styrka: 0.8, intona: 0.14 }), gas = svans({ langd: langd * 1.2, r0: radie * 0.7, r1: bredd * 0.24, farg: GAS, styrka: 0.95, intona: 0.08 });
   const svansar = new THREE.Group(); svansar.add(stoft, gas);
-  [gas, stoft, karna, sken].forEach((d, i) => { d.renderOrder = 5 + i; }); // skenet sist: kärnan syns genom det
+  [gas, stoft, sken, karna].forEach((d, i) => { d.renderOrder = 5 + i; }); // kärnan sist, så att den syns mot skenet. Halleys är extra mörk (NASA)
   g.add(svansar, karna, sken);
   const M = new THREE.Matrix4();
   g.flytta = (punkt, bort, styrka = 1, bak = null, vrid = 0) => {
@@ -63,15 +63,15 @@ export function komet3d({ radie, langd, bredd, avlang = false }) {
  * u går från 0 (hel) till 1. Två stora bitar fortsätter, sista(v) släcker den ena av dem, och småbitarna blir efter och slocknar.
  */
 export function meteor3d({ radie, langd, bitar = 0 }) {
-  const g = new THREE.Group(), kropp = new THREE.Group(), HETT = 0x8a3410;
+  const g = new THREE.Group(), kropp = new THREE.Group(), HETT = 0x4a1a08;
   const hel = new THREE.Mesh(sten(radie, { skala: [1.1, 1, 0.9], fro: 5 }), matt(KARNA, HETT));
   const sken = new THREE.Mesh(new THREE.SphereGeometry(radie * 2.5, 32, 24), mjukYta(new THREE.Color(HET), {}, 'pow(mot, 2.4) * 0.8'));
   const eld = new THREE.Group();
   eld.add(svans({ langd, r0: radie * 1.35, r1: radie * 0.5, farg: ELD, styrka: 1 }), svans({ langd: langd * 0.6, r0: radie * 1.05, r1: radie * 0.2, farg: HET, styrka: 1 }));
   const stora = bitar ? [0, 1].map(i => new THREE.Mesh(sten(radie * (i ? 0.62 : 0.74), { skala: [1, 1.15, 0.9], fro: 9 + i }), matt(KARNA, HETT))) : [];
-  const sma = Array.from({ length: bitar }, (_, i) => new THREE.Mesh(sten(radie * (0.2 + 0.16 * ((i * 0.618) % 1)), { fro: 20 + i, detalj: 0 }), matt(KARNA, 0xa8481a)));
+  const sma = Array.from({ length: bitar }, (_, i) => new THREE.Mesh(sten(radie * (0.2 + 0.16 * ((i * 0.618) % 1)), { fro: 20 + i, detalj: 0 }), matt(KARNA, 0x5a220a)));
   kropp.add(hel, ...stora, ...sma); g.add(eld, kropp, sken);
-  eld.children.forEach((d, i) => { d.renderOrder = 6 + i; }); for (const d of kropp.children) d.renderOrder = 8; sken.renderOrder = 9;
+  eld.children.forEach((d, i) => { d.renderOrder = 6 + i; }); sken.renderOrder = 8; for (const d of kropp.children) d.renderOrder = 9; // stenen sist, så att den syns mot skenet
   let delad = 0, kvar = 1;
   g.dela = u => { delad = u; };
   g.sista = v => { kvar = v; };
@@ -93,16 +93,17 @@ export function meteor3d({ radie, langd, bitar = 0 }) {
  * En skog runt punkten mitt (enhetsvektor) på klotet med radien R: träden står tills framme(andel) når dem och faller då utåt, i strålform. Närmast mitten
  * blir stammarna stående utan krona. radie är skogens radie och hojd trädens höjd, båda i klotradier.
  */
-export function skog3d({ mitt, R, radie, hojd, antal = 64 }) {
+export function skog3d({ mitt, R, radie, hojd, antal = 48 }) {
   const ost = UPP.clone().cross(mitt).normalize(), norr = mitt.clone().cross(ost), g = new THREE.Group();
-  const stammar = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.06, 1, 6).translate(0, 0.5, 0), matt(STAM), antal), kronor = new THREE.InstancedMesh(new THREE.ConeGeometry(0.24, 0.8, 7).translate(0, 0.62, 0), matt(0xffffff), antal);
+  const stammar = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.06, 1, 6).translate(0, 0.5, 0), matt(0xcfa970, 0x3a2c18), antal), kronor = new THREE.InstancedMesh(new THREE.ConeGeometry(0.24, 0.8, 7).translate(0, 0.62, 0), matt(0xffffff), antal);
   for (const m of [stammar, kronor]) { m.renderOrder = 5; m.frustumCulled = false; g.add(m); }
   const lutad = mitt.clone().multiplyScalar(0.8).addScaledVector(norr, 0.6).normalize(); // träden lutar mot skärmens överkant, så att de syns från sidan
   const trad = Array.from({ length: antal }, (_, i) => {
     const d = Math.sqrt((i + 0.5) / antal), v = i * Math.PI * (3 - Math.sqrt(5)), ut = ost.clone().multiplyScalar(Math.cos(v)).addScaledVector(norr, Math.sin(v));
-    return { d, fot: mitt.clone().addScaledVector(ut, d * radie * 0.94).normalize().multiplyScalar(R * 1.0007), mal: ut.clone().addScaledVector(mitt, 0.1).normalize(), h: hojd * (0.8 + 0.4 * ((i * 0.618) % 1)), star: d < 0.26 };
+    const h = hojd * (0.6 + 0.3 * ((i * 0.618) % 1)); // topparna ska sluta vid cirkelns kant
+    return { d, fot: mitt.clone().addScaledVector(ut, d * (radie - h * 1.02)).normalize().multiplyScalar(R * 1.0007), mal: ut.clone().addScaledVector(mitt, 0.1).normalize(), h, star: d < 0.26 };
   });
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), gron = new THREE.Color(GRON), brand = new THREE.Color(BRAND), F = new THREE.Color();
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), gron = new THREE.Color(GRON), brand = new THREE.Color(0xdcb880), F = new THREE.Color();
   g.framme = (andel, syns = 1) => {
     trad.forEach((t, i) => {
       const fall = mjuk((andel - t.d) / 0.22), rikt = t.star ? lutad : lutad.clone().lerp(t.mal, fall).normalize(), krona = t.star ? 1 - fall : 1 - 0.45 * fall;

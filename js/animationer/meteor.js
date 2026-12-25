@@ -42,7 +42,7 @@ export function skapa(allt) {
 
   const minut = s => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
   const km = r => `${Math.round(r[KM])} km`, lappar = [
-    [rader[0], { dx: -4, dy: 32 }], [sken, { dx: -8, dy: 30 }], [rader[sista], { dx: -12, dy: -18 }],
+    [rader[0], { dx: -4, dy: 32 }], [sken, { dx: -8, dy: smal() ? 62 : 74 }], [rader[sista], { dx: -12, dy: -18 }],
   ].map(([r, o]) => ({ s: r[SEK], etikett: etikett([r[LON], r[LAT]], km(r), '', { ...o, ungefar: false }) }));
   const stadslapp = etikett(stad, text(e.place).split(',')[0], `+${minut(tidigast)}–${minut(senast)}`, { dx: 10, dy: -14, ungefar: false });
 

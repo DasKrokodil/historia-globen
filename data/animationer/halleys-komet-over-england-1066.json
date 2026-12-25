@@ -1,7 +1,7 @@
 {
   "schema": "historia-globen/animation-track@1",
   "notes": "Punkten på jorden där Halleys komet (lat, lon) och solen (sunLat, sunLon) stod i zenit klockan 20 världstid (UT) varje kväll 21–30 april 1066 enligt den julianska kalendern. Hämtat ur NASA/JPL Horizons 2026-12-24 (källorna jpl-horizons-1p-1066 och jpl-horizons-sol-1066) med banan för 1066 (post 90000018, lösning SAO/1066). Latituden är den skenbara deklinationen (Horizons kolumn 2, sett från jordens mitt); longituden är den skenbara rektascensionen minus stjärntiden i Greenwich (kolumn 7). Stjärntiden är hämtad för en plats på longitud 0, eftersom Horizons inte ger den från jordens mitt. Solens läge (kropp 10) är räknat på samma sätt.",
-  "close": [2400, 4400, 5300, 7200],
+  "close": [2200, 4000, 5900, 7700],
   "long": true,
   "columns": ["month", "day", "hour", "lat", "lon", "sunLat", "sunLon"],
   "source": "jpl-horizons-1p-1066",
