@@ -482,4 +482,111 @@ export const seder = {
     const blad = svarv(fig, [[0.001, 0], [0.03, 0.004], [0.046, 0.016], [0.042, 0.018], [0.001, 0.006]], SILVER, [0.76, 0.002, 0.255]); blad.scale.z = 1.5;
     yield* fardig(ut, fig, 1.25 / 1.5);
   },
+
+  // Newgrange, i meter: 85 m bred och 12 m hög hög med gräs, vägg av vit kvarts med mörka rullstenar framtill, kantstenar runt om, ingång med ljusöppning och ristad sten
+  *'quartz-passage-mound'(ut) {
+    const fig = new THREE.Group(), N = 144, fram = a => max(0, min(1, (cos(a) - 0.15) / 0.35)), rand = a => 42.5 - 2.5 * max(0, cos(a)) ** 6; // rand: framsidan är lite plattare
+    const vagg = a => 1.2 + 3.1 * fram(a), rader = [];
+    for (let i = 0; i <= 5; i++) rader.push(Array.from({ length: N + 1 }, (_, j) => { const a = j / N * 2 * PI, r = rand(a) - 0.12 * i * fram(a) - (1 - fram(a)) * i * 0.5; return [r * sin(a), vagg(a) * i / 5, r * cos(a)]; }));
+    nat(fig, rader, (i, j) => { const f = fram((j + 0.5) / N * 2 * PI), sten = brus(j * 7.3, i * 5.1, 2); return f > 0.4 ? [sten > 0.7 ? 0x5d5a55 : 0xe2ded3, 0.92 + 0.12 * brus(j * 3.1, i * 9.7, 4)] : [0x6f7d45, 0.9 + 0.15 * sten]; });
+    yield;
+    nat(fig, Array.from({ length: 19 }, (_, i) => Array.from({ length: N + 1 }, (_, j) => { const a = j / N * 2 * PI, t = i / 18, r = (rand(a) - 0.6 * fram(a) - (1 - fram(a)) * 2.5) * (1 - t); return [r * sin(a), vagg(a) + (12 - vagg(a)) * sin(t * PI / 2) ** 1.15 + min(1, t * 9) * 0.25 * brus(r * sin(a) * 0.2, r * cos(a) * 0.2, 1), r * cos(a)]; })),
+      (i, j) => [0x74834a, 0.86 + 0.24 * brus(i * 0.9, j * 0.35, 3)]);
+    yield;
+    for (let k = 0; k < 97; k++) { // kantstenarna, med en lucka vid ingången
+      const a = (k + 0.5) / 97 * 2 * PI, d = Math.atan2(sin(a), cos(a)); if (abs(d) < 0.05) continue;
+      const m = klump(fig, [(rand(a) + 0.7) * sin(a), 0.55, (rand(a) + 0.7) * cos(a)], 1.25, k % 3 ? 0x8b8578 : 0x7b766b, { platt: 0.72, knol: 0.3, fro: k, fint: 1 }); m.rotation.y = a; m.scale.z = 0.55;
+      if (k % 16 === 0) yield;
+    }
+    for (const x of [-1.05, 1.05]) balk(fig, [0.7, 2.1, 2.4], 0x7d776b, [x, 1.05, 40.2]);
+    balk(fig, [3.4, 0.5, 2.6], 0x8a8476, [0, 2.3, 40.3]); balk(fig, [1.4, 2.1, 0.3], 0x14110e, [0, 1.05, 40.6]);
+    for (const x of [-0.75, 0.75]) balk(fig, [0.35, 0.8, 1.8], 0x7d776b, [x, 2.95, 40.4]);
+    balk(fig, [2.4, 0.4, 2.2], 0x8a8476, [0, 3.55, 40.5]); balk(fig, [1.2, 0.8, 0.3], 0x14110e, [0, 2.95, 40.7]);
+    yield;
+    const s = klump(fig, [0, 0.6, 44], 1.55, 0x968f80, { platt: 0.42, knol: 0.12, fro: 5, fint: 3 }); s.scale.z = 0.5;
+    for (const [x, y, v] of [[-0.75, 0.72, 1], [-0.28, 0.5, 1], [-0.3, 0.92, -1], [0.55, 0.7, -1]]) tub(fig, Array.from({ length: 30 }, (_, i) => { const a = i / 29 * 5 * PI, r = 0.03 + 0.2 * i / 29; return [x + v * r * cos(a), y + r * sin(a), 44.72 - 0.16 * abs(x), 0.022]; }), 0x4f4a42);
+    yield;
+    yield* fardig(ut, fig, 1.38 / 87);
+  },
+
+  // Hvalsey kyrka som ny, i meter: 16 × 8, 1,5 m tjocka murar av granit med vit puts av krossade skal, raka överliggare, ett valvfönster i östra gaveln och torvtak
+  *'whitewashed-turf-church'(ut) {
+    const fig = new THREE.Group(), L = 8, W = 4, H = 4.6, NOCK = 9.4, MORK = 0x17130f, GRANIT = 0x8d877c;
+    const puts = (i, j) => [brus(i * 1.7, j * 1.9, 6) > 0.76 ? 0xb9b3a4 : 0xddd8ca, 0.93 + 0.1 * brus(i * 0.8, j * 0.8, 2)];
+    for (const z of [-1, 1]) nat(fig, Array.from({ length: 49 }, (_, i) => Array.from({ length: 13 }, (_, j) => [(i / 24 - 1) * L, j / 12 * H, z * (W - 0.12 * j / 12 + 0.05 * brus(i, j, z))])), puts);
+    yield;
+    for (const x of [-1, 1]) nat(fig, Array.from({ length: 25 }, (_, i) => Array.from({ length: 25 }, (_, j) => { const v = i / 12 - 1, topp = H + (NOCK - H - 0.25) * (1 - abs(v)); return [x * (L + 0.05 * brus(i, j, x)), j / 24 * topp, v * (W - 0.1)]; })), puts);
+    yield;
+    for (const z of [-1, 1]) { // torvtaket: tjockt och ojämnt
+      const p = (i, j, d) => { const t = j / 16; return [(i / 24 - 1) * (L + 0.35), H - 0.35 + (NOCK - H + 0.35) * t + d * (0.55 + 0.22 * brus(i * 0.9, j * 0.9, z + 3)), z * (W + 0.5) * (1 - t)]; };
+      nat(fig, Array.from({ length: 49 }, (_, i) => Array.from({ length: 17 }, (_, j) => p(i, j, 1))), (i, j) => [brus(i, j, 5) > 0.7 ? 0x8a8447 : 0x6c7a40, 0.85 + 0.25 * brus(i * 2, j * 2, 1)]);
+      nat(fig, Array.from({ length: 49 }, (_, i) => [p(i, 0, 1), p(i, 0, 0)]), () => [0x5a4630]);
+      for (const i of [0, 48]) nat(fig, Array.from({ length: 17 }, (_, j) => [p(i, j, 1), p(i, j, 0)]), () => [0x5a4630]);
+      yield;
+    }
+    const oppning = (x, y, b, h) => { balk(fig, [b, h, 0.2], MORK, [x, y + h / 2, W + 0.02]); balk(fig, [b + 0.7, 0.38, 0.3], GRANIT, [x, y + h + 0.17, W + 0.04]); for (const k of [-1, 1]) balk(fig, [0.24, h, 0.26], GRANIT, [x + k * (b / 2 + 0.1), y + h / 2, W + 0.03]); };
+    oppning(-4.6, 0, 1.1, 2.1); oppning(3.4, 0, 0.95, 2); oppning(-0.6, 1.9, 0.5, 1.1);
+    yield;
+    const form = new THREE.Shape(); form.moveTo(-0.55, 0); form.lineTo(0.55, 0); form.lineTo(0.55, 1.5); form.absarc(0, 1.5, 0.55, 0, PI); form.lineTo(-0.55, 0);
+    const f = del(fig, new THREE.ExtrudeGeometry(form, { depth: 0.2, bevelEnabled: false, curveSegments: 16 }), MORK); f.rotation.y = PI / 2; f.position.set(L - 0.05, 2.1, 0);
+    for (let k = 0; k < 9; k++) { const a = (k + 0.5) / 9 * PI, m = balk(fig, [0.32, 0.36, 0.24], k % 2 ? GRANIT : 0x9b9588, [0, 0, 0]); m.rotation.x = -(PI / 2 - a) ; m.position.set(L + 0.08, 3.6 + 0.73 * sin(a), 0.73 * cos(a)); }
+    for (const z of [-1, 1]) balk(fig, [0.32, 1.5, 0.28], GRANIT, [L + 0.08, 2.85, z * 0.7]);
+    balk(fig, [0.36, 0.24, 1.9], GRANIT, [L + 0.1, 1.98, 0]);
+    yield;
+    for (let k = 0; k < 40; k++) { const u = k / 20, sida = k % 2 ? 1 : -1, x = (Math.floor(k / 2) / 19 * 2 - 1) * L; if (sida > 0 && (abs(x + 4.6) < 0.9 || abs(x - 3.4) < 0.9)) continue; const m = klump(fig, [x, 0.12, sida * (W + 0.1)], 0.42 + 0.12 * brus(u * 9, 1, 1), GRANIT, { platt: 0.7, fro: k, fint: 1 }); m.scale.z = 0.6; }
+    yield;
+    yield* fardig(ut, fig, 1.38 / 17);
+  },
+
+  // Luciakrona med elektriskt ljus, som vid Stockholms Dagblads luciatävling 1928. Bara det elektriska ljuset är belagt: ringen av bärris, de röda bären och de sju ljusen är valda
+  *'electric-candle-crown'(ut) {
+    const fig = new THREE.Group(), R = 0.5, H = 0.09;
+    for (const y of [0.03, 0.15]) { const t = del(fig, new THREE.TorusGeometry(R, 0.016, 8, 64), 0x9a8a5a); t.rotation.x = PI / 2; t.position.y = y; }
+    yield;
+    for (let k = 0; k < 620; k++) { // bladen ligger tätt runt ringen
+      const a = k * 2.39996, v = k * 1.7, r = R + 0.062 * cos(v), m = del(fig, new THREE.SphereGeometry(0.052, 5, 3), [0x3f5a2c, 0x4d6b33, 0x34492a][k % 3]);
+      m.scale.set(0.55, 0.22, 1); m.rotation.set(sin(k) * 0.9, a + PI / 2 + 0.7 * sin(k * 1.3), cos(k * 1.9) * 0.9); m.position.set(r * sin(a), H + 0.075 * sin(v), r * cos(a));
+      if (k % 60 === 0) yield;
+    }
+    for (let k = 0; k < 42; k++) { const a = k * 1.77, r = R + (k % 2 ? 0.07 : -0.01); const m = del(fig, new THREE.SphereGeometry(0.022, 10, 8), 0xa92a22); m.position.set(r * sin(a), H + (k % 2 ? 0.02 : 0.07) + 0.025 * sin(k * 3.1), r * cos(a)); }
+    yield;
+    for (let k = 0; k < 7; k++) {
+      const a = (k + 0.5) / 7 * 2 * PI, x = R * sin(a), z = R * cos(a);
+      svarv(fig, [[0.001, 0], [0.062, 0], [0.07, 0.025], [0.045, 0.03], [0.04, 0.07], [0.001, 0.07]], MASSING, [x, 0.17, z], false);
+      svarv(fig, [[0.001, 0], [0.034, 0], [0.034, 0.36], [0.026, 0.37], [0.001, 0.37]], 0xe9e3d2, [x, 0.2, z]);
+      svarv(fig, [[0.02, 0], [0.02, 0.025], [0.034, 0.055], [0.036, 0.085], [0.022, 0.13], [0.001, 0.155]], 0xf2d58a, [x, 0.565, z]);
+      yield;
+    }
+    yield* fardig(ut, fig, 1.25 / 1.25);
+  },
+
+  // Ceebu jën efter Unescos beskrivning: brutet ris med fisk, morot, aubergine, vitkål, kassava, okra, tomat och chili på ett stort gemensamt fat
+  *'fish-and-rice-platter'(ut) {
+    const fig = new THREE.Group(), EMALJ = 0xdcd8cc;
+    rund(fig, tata([[0.02, 0], [0.42, 0], [0.46, 0.03], [0.62, 0.13], [0.7, 0.16], [0.705, 0.172], [0.61, 0.15], [0.45, 0.05], [0.02, 0.05]], 0.04), i => [i === 0 ? 0x2f4a6b : EMALJ], [0, 0, 0], 80);
+    const hojd = (x, z) => 0.15 + 0.1 * (1 - (x * x + z * z) / 0.36);
+    nat(fig, Array.from({ length: 19 }, (_, i) => Array.from({ length: 81 }, (_, j) => { const r = 0.6 * i / 18, a = j / 80 * 2 * PI, x = r * sin(a), z = r * cos(a); return [x, hojd(x, z) + 0.012 * brus(x * 30, z * 30, 1), z]; })), (i, j) => [0xb8703a, 0.85 + 0.35 * brus(i * 3.3, j * 2.9, 2)]);
+    yield;
+    for (let k = 0; k < 420; k++) { const r = 0.585 * Math.sqrt((k + 0.5) / 420), a = k * 2.39996, x = r * sin(a), z = r * cos(a), m = del(fig, new THREE.SphereGeometry(0.011, 5, 3), k % 3 ? 0xc98448 : 0xdba063); m.scale.set(1.6, 0.8, 0.8); m.rotation.y = k * 1.1; m.position.set(x, hojd(x, z) + 0.01, z); if (k % 100 === 0) yield; }
+    for (const [x, z, v] of [[-0.12, 0.05, 0.3], [0.14, -0.06, -0.5]]) { // två fiskskivor med skinn och ben i mitten
+      const g = new THREE.Group(); fig.add(g); g.position.set(x, hojd(x, z) + 0.02, z); g.rotation.set(0.2, v, 0.08); g.scale.set(1.15, 0.6, 1);
+      const s = svarv(g, [[0.001, 0], [0.128, 0], [0.135, 0.012], [0.135, 0.055], [0.126, 0.066], [0.001, 0.068]], 0xa58f72, [0, 0, 0]); s.scale.z = 0.78;
+      const kott = svarv(g, [[0.001, 0.066], [0.12, 0.066], [0.1, 0.076], [0.001, 0.078]], 0xe0c39c, [0, 0, 0]); kott.scale.z = 0.76;
+      const ben = svarv(g, [[0.001, 0.077], [0.02, 0.077], [0.018, 0.088], [0.001, 0.088]], 0xe8dfc8, [0, 0, 0]); ben.scale.z = 0.8;
+      for (const k of [-1, 1]) tub(g, [[k * 0.02, 0.079, 0, 0.003], [k * 0.07, 0.08, 0.01, 0.0025], [k * 0.11, 0.076, 0.015, 0.001]], 0xa87a55);
+      yield;
+    }
+    const lagg = (x, z, m, v, lyft = 0.02) => { m.position.set(x, hojd(x, z) + lyft, z); m.rotation.y = v; return m; };
+    const lang = (x, z, l, r, farg, v, spets = 0.35) => { const g = new THREE.Group(); fig.add(g); tub(g, Array.from({ length: 9 }, (_, i) => { const t = i / 8; return [(t - 0.5) * l, 0.02 * sin(t * PI), 0, r * (1 - (1 - spets) * t) * (i === 0 || i === 8 ? 0.4 : 1)]; }), farg); return lagg(x, z, g, v, r * 0.8); };
+    for (const [x, z, v] of [[-0.36, -0.12, 0.8], [-0.3, -0.24, 0.5], [0.3, 0.26, -0.7]]) lang(x, z, 0.26, 0.036, 0xc9682b, v);
+    for (const [x, z, v] of [[0.38, 0.06, 1.4], [-0.36, 0.2, -0.9]]) lang(x, z, 0.24, 0.056, 0x43304a, v, 0.8);
+    for (const [x, z, v] of [[0.08, 0.3, 0.2], [0.0, 0.35, 0.4], [-0.08, 0.31, 0.1]]) lang(x, z, 0.15, 0.021, 0x61783a, v, 0.3);
+    yield;
+    for (const [x, z, v] of [[0.02, -0.34, 0.2], [0.17, -0.33, 0.9]]) lang(x, z, 0.2, 0.045, 0xe5d9ae, v, 0.9);
+    const kal = klump(fig, [0, 0, 0], 0.13, 0xb5c088, { platt: 0.62, knol: 0.35, fro: 8, fint: 3 }); lagg(-0.17, -0.36, kal, 0.3, 0.03);
+    for (const [x, z] of [[0.34, -0.2], [-0.42, 0.04]]) lagg(x, z, klump(fig, [0, 0, 0], 0.062, 0xb03a26, { platt: 0.8, knol: 0.06, fro: 3, fint: 3 }), 0, 0.03);
+    lang(-0.05, 0.2, 0.13, 0.02, 0xb8341f, 0.5, 0.2);
+    yield;
+    yield* fardig(ut, fig, 1.35 / 1.41);
+  },
 };
