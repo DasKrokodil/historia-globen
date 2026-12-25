@@ -502,10 +502,11 @@ export function createFigurer(app, { bara = null } = {}) {
     if (syns !== synliga) { synliga = syns; globe.invalidate(); }
     stillaInfo.hidden = !punkter.length;
     // En krigartyp namnges, och raden säger att det inte är en verklig person (#4695)
-    const typer = [...new Set(rutor().filter(f => KRIGARE[f.s.e.figure] && f.x > 0 && f.x < globe.canvas.clientWidth && f.y > 0 && f.y - f.h < globe.canvas.clientHeight).map(f => f.s.e.figure))].sort();
-    const text = [ui('prova.figurer.still'), typer.length && ui('prova.figurer.warrior', { names: typer.map(f => ui(`prova.figurer.type.${f}`)).join(', ') })].filter(Boolean).join('. ');
+    const iBild = new Set(rutor().filter(f => f.x > 0 && f.x < globe.canvas.clientWidth && f.y > 0 && f.y - f.h < globe.canvas.clientHeight).map(f => f.s.e.figure));
+    const typer = [...iBild].filter(f => KRIGARE[f]).sort(), ise = iBild.has('raised-thatched-shrine'); // Ise: källan beskriver dagens byggnad, inte den från år 690 (#4981)
+    const text = [ui('prova.figurer.still'), typer.length && ui('prova.figurer.warrior', { names: typer.map(f => ui(`prova.figurer.type.${f}`)).join(', ') }), ise && ui('prova.figurer.ise')].filter(Boolean).join('. ');
     if (stillaInfo.textContent !== text) stillaInfo.textContent = text;
-    stillaInfo.classList.toggle('har-krigare', typer.length > 0); // då viker Länder och landskap här, så att raden syns (css)
+    stillaInfo.classList.toggle('har-krigare', typer.length > 0 || ise); // då viker Länder och landskap här, så att raden syns (css)
     globe.canvas.dataset.stilla = String(punkter.length);
     globe.canvas.dataset.stillaPunkter = punkter.join(' '); // för webbläsarprovet: var figurerna står
   }
