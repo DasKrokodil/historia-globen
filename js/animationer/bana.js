@@ -267,6 +267,15 @@ export function arVid(klocka, ms) {
   const a = klocka[i], b = klocka[i + 1];
   return b ? a[1] + (b[1] - a[1]) * (ms - a[0]) / (b[0] - a[0]) : a[1];
 }
+/** Hur starkt ett område i scenen omraden lyser ett visst år (0–1): in under spannet fran–till, och ut under sist–borta om arten försvinner därifrån (#4965). */
+export const omradeStyrka = ({ fran, till, sist, borta }, ar) => mjuk(fran, Math.max(till, fran + 100), ar) * (sist === undefined || sist === null ? 1 : 1 - mjuk(sist, Math.max(borta, sist + 100), ar));
+/** Var en vandrande figur är ett visst år, ur punkterna [år, latitud, longitud]: jämnt längs storcirkeln mellan två platser, stilla före den första och efter den sista. */
+export function vandringVid(punkter, ar) {
+  const i = Math.max(0, punkter.findLastIndex(p => p[0] <= ar)), a = punkter[i], b = punkter[i + 1];
+  if (!b || ar <= a[0]) return { lat: a[1], lon: a[2] };
+  const [lon, lat] = storcirkel([a[2], a[1]], [b[2], b[1]], (ar - a[0]) / (b[0] - a[0]));
+  return { lat, lon };
+}
 /** Den första tiden (ms) då klockan når året, Infinity om den aldrig gör det. */
 export function tidForAr(klocka, ar) {
   const i = klocka.findIndex(k => k[1] >= ar);
