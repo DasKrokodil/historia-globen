@@ -4096,12 +4096,11 @@ async function run(browser, vp) {
     }
   });
   await check('Provläget Animationer (?prova=animationer): klotet går att vrida och zooma efter animationen, och Stäng ger tillbaka vyn (#4901)', async () => {
-    for (const id of ['ibn-battuta-resa', 'slaget-vid-crecy-1346', 'vesuvius-79', 'tjernobylkatastrofen', 'slaget-vid-midway']) { // en resa, en förstorad skiss, ett litet område och två närbilder av 3D-figurer (Midway i försöket krig3d)
-      const prov = id === 'slaget-vid-midway' ? 'animationer,krig3d' : 'animationer';
+    for (const id of ['ibn-battuta-resa', 'slaget-vid-crecy-1346', 'vesuvius-79', 'tjernobylkatastrofen', 'slaget-vid-midway']) { // en resa, en förstorad skiss, ett litet område och två närbilder av 3D-figurer (Midway i 3D)
       const { tp, tctx, errs } = await touchPage(vp);
       try {
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
-        await tp.goto(`${BASE}?prova=${prov}&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).waitFor({ state: 'visible', timeout: T.load });
         /** Kamerans läge när det har stått stilla i en halv sekund. */
@@ -4196,7 +4195,7 @@ async function run(browser, vp) {
       { id: 'slaget-vid-crecy-1346', scen: 'strid' },
       { id: 'slaget-vid-nagashino-1575', scen: 'strid' },
       { id: 'slaget-vid-isandlwana', scen: 'strid', ar: 1879 },
-      { id: 'slaget-vid-midway', scen: 'strid', ar: 1942 },
+      { id: 'slaget-vid-midway', scen: 'sjoslag', ar: 1942, figur: true },
       { id: 'slaget-vid-cannae', scen: 'slagfalt', ar: -215, figur: true },
       { id: 'slaget-vid-hattin', scen: 'slagfalt', ar: 1187, figur: true },
       { id: 'sjoslaget-vid-hansan', scen: 'slagfalt', ar: 1592, figur: true },

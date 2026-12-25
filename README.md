@@ -109,7 +109,7 @@ js/ui/jordens-oversikt.js översiktsraden: hela jordens historia på en rad i ä
 js/ui/jordens-tur.js    turen i jordens läge: ett kort som går steg för steg genom miljoner år, med frågor och lärarfält; bara i provläget ?prova=jorden (#1520)
 js/musik.js            provläget Musik (?prova=musik): spelaren i faktarutan vid tonsättare, ur data/musik.json (#4723)
 js/figurer-kraftverk.js   kärnkraftverket i Tjernobyl som 3D-figur, i provläget 3D-figurer och animationen nedfall (#4904)
-js/figurer-sjoslag.js     flygplan med besättning och hangarfartyg som 3D-figurer, i provläget 3D-figurer och försöket krig3d (#4904)
+js/figurer-sjoslag.js     flygplan med besättning och hangarfartyg som 3D-figurer, i provläget 3D-figurer och animationen av Midway (#4904)
 js/figurer-ytor.js        ytor till 3D-figurerna: betong, tak, markskugga och mjuk rök, ritade i en canvas (#4904)
 js/figurer-delar.js       byggdelarna till 3D-figurerna (del med mörk kant, låda, stolpe, halvklot), delas av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-skepp.js       3D-figurer av fartyg, byggda i kod: skattflottans skepp, Titanic och isberget; används av provläget 3D-figurer och av scenen rutt (#4904)
