@@ -18,5 +18,6 @@ Senare samma dag:
 7. Det som saknas (händelser, personer, kort, animationer, 3D-figurer) samlas i en lista.
 8. Körningen sker utan att DasKrokodils dator kopplas in.
 9. **Formspråket** granskas på djupet (figurstilar, typsnitt, färger och olikheter mellan vyer), med förslag som gör sidan mer enhetlig. Allt får ändras, men DasKrokodil vill se **skisser** först.
+10. Genomgången föreslår också **glömda ämnen och nya teman** (till exempel väsen och myter) och vad som ska slås ihop eller strykas.
 
 Hur det görs står i [planen](../forstudier/2026-12-23-storstadningen.md). Inget tas bort eller ändras förrän DasKrokodil har valt.

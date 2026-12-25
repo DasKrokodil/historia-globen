@@ -27,6 +27,21 @@ animation, en 3D-figur, en bild eller en medalj. Per rad: vad, vilket tema, vilk
 måttstocken) och en källa att öppna. En kandidat ur minnet är bara en kandidat och förs inte in i `data/` förrän källan är
 öppnad. Agenten **Luckletaren** letar luckor per tema och **Gestaltaren** föreslår formen. Listan blir egna issues efter valet.
 
+## Glömda ämnen, nya teman och strykningar (tillägg 2026-12-25)
+
+Genomgången ska också leta ur ett historiskt perspektiv efter det som **inte har tänkts på**: mytologiska varelser och väsen,
+andra myter och berättelser, och andra ämnen som kan bli teman. Lika viktigt är vad som ska **slås ihop eller strykas**.
+
+- Folktro och väsen är redan föreslaget som eget tema (#4981) och prövas tillsammans med Myter och gudaberättelser.
+- Uppslag att pröva, inte beslut: sjöfarare och pirater, djuren och människan, döden och begravningar, olösta gåtor och
+  försvunna platser, pengar och handel.
+- Per förslag: vad det är, exempel med källa att öppna, om det räcker till ett tema, vad det slås ihop med eller ersätter, och en
+  rekommendation (lägg till, slå ihop eller stryk).
+- Väsen och myter visas som berättelser folk har berättat, aldrig som fakta. Levande tro behandlas inte som folktro.
+- En ny kategori kräver DasKrokodils ja.
+
+**Temaspanaren** håller i arbetet med `historiker`, `forhistoriker` och `antropolog`.
+
 ## Ett enhetligt formspråk, och skisser före ändring (tillägg 2026-12-25)
 
 Allt grafiskt granskas på djupet för att se var det **spretar**: figurer och illustrationer i olika stilar, ikoner, medaljer,
