@@ -36,6 +36,7 @@ import { skepp as fartyg } from './figurer-skepp.js';
 import { karnkraftverk } from './figurer-kraftverk.js';
 import { stortbombplanIFlykt } from './figurer-sjoslag.js';
 import { serierA } from './figurer-serier-a.js';
+import { byggnaderTro } from './figurer-byggnader-tro.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 import { gemensamStil } from './figurer-stil.js';
 
@@ -123,27 +124,6 @@ export const FORMER = {
     stenDel(fig, lada(0.94, 0.06, 0.16), 0xf6f0e2, 0, 0.42, 0.43);
     for (let i = 0; i < 9; i++) stenDel(fig, lada(0.04, 0.03, 0.09), 0x1d150e, -0.4 + i * 0.1, 0.46, 0.4, false);
     for (const [x, z] of [[-0.42, 0.28], [0.42, 0.28], [-0.28, -0.5]]) stenDel(fig, stolpe(0.045, 0.03, 0.34, 8), lack, x, 0.17, z, false);
-  },
-  // Kupolbyggnad utan minareter (händelsen gäller bygget på 500-talet)
-  'domed-church'(fig) {
-    stenDel(fig, lada(0.95, 0.3, 0.7), 0xd39a7c, 0, 0.15, 0);
-    stenDel(fig, stolpe(0.3, 0.3, 0.14, 16), 0xc98f72, 0, 0.37, 0);
-    stenDel(fig, halvklot(0.31), 0x9aa6ad, 0, 0.44, 0, false).scale.y = 0.75;
-    for (const x of [-0.34, 0.34]) stenDel(fig, halvklot(0.15), 0x9aa6ad, x, 0.3, 0.14, false);
-    stenDel(fig, stolpe(0.008, 0.015, 0.16, 5), 0xd6b06a, 0, 0.74, 0, false);
-  },
-  // Vit kupol på en sockel med fyra smala torn
-  'white-dome'(fig) {
-    stenDel(fig, lada(1.05, 0.1, 1.05), 0xe4ddd0, 0, 0.05, 0);
-    stenDel(fig, lada(0.55, 0.32, 0.55), 0xf4efe4, 0, 0.26, 0);
-    stenDel(fig, lada(0.18, 0.22, 0.02), 0x8d8478, 0, 0.21, 0.285, false);
-    stenDel(fig, stolpe(0.17, 0.17, 0.1, 14), 0xf4efe4, 0, 0.47, 0);
-    stenDel(fig, new THREE.SphereGeometry(0.21, 14, 10), 0xfbf7ee, 0, 0.66, 0, false);
-    stenDel(fig, stolpe(0.005, 0.03, 0.18, 6), 0xd6b06a, 0, 0.93, 0, false);
-    for (const [x, z] of [[-0.46, -0.46], [0.46, -0.46], [-0.46, 0.46], [0.46, 0.46]]) {
-      stenDel(fig, stolpe(0.035, 0.05, 0.62, 8), 0xf4efe4, x, 0.41, z);
-      stenDel(fig, halvklot(0.055), 0xfbf7ee, x, 0.72, z, false);
-    }
   },
   // Aksum: hög, smal stele med rundad topp och falsk dörr nertill
   stele(fig) {
@@ -573,6 +553,7 @@ export const VRIDNING = {
   stele: 0.3,
 };
 
+Object.assign(FORMER, byggnaderTro); // byggnader efter mått och foton (#4906)
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
 VRIDNING['camp-gatehouse'] = 0.22;
 

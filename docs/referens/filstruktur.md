@@ -73,6 +73,7 @@ js/animationer/skyltlage.js  var platsens skylt står, samma uträkning för sky
 js/figurer-delar.js       byggdelarna till 3D-figurerna (del med mörk kant, låda, stolpe, halvklot), delas av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-skepp.js       3D-figurer av fartyg, byggda i kod: skattflottans skepp, Titanic och isberget; används av provläget 3D-figurer och av scenen rutt (#4904)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
+js/figurer-byggnader-tro.js  provläget 3D-figurer: kyrkor, moskéer och gravmonument efter mått och foton (#4906)
 js/figurer-farder.js         3D-figurerna till ruttanimationerna: det som färdas, en form per resa; används av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-himmel.js         3D-figurer för himlens händelser: former till provläget och kometen, eldkloten, skogen, förmörkelseinstrumenten, visarna och brunnen i js/animationer/ (#4904)
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper, skulpterade i kod, utan ansiktsdrag (#4695, #4906)
@@ -126,6 +127,7 @@ js/jordens-bergskedjor.js bergskedjornas tecknade toppar i turen Bergskedjorna: 
 js/jordens-skulptur.js  formar en djurkropp ur kedjor av rundade segment till en yta med normaler, färg och skuggning; ren matematik (#4709)
 js/figurer-skulpt.js         provläget 3D-figurer: byggdelar för skulpterade människor och hästar: kropp, plagg med veck, plattor och hårda föremål (#4906)
 js/figurer-gestalt.js        provläget 3D-figurer: statyernas byggdelar: en kropp ur ledernas lägen, stora huvuden med drag, vingar (#4906)
+js/figurer-murverk.js        provläget 3D-figurer: byggdelar, material och skuggor till byggnaderna (#4906)
 js/figurer-statyer.js        provläget 3D-figurer: statyer och skulpturer, skulpterade i kod, utan sockel (#4906)
 js/figurer-djur.js           provläget 3D-figurer: djur, kolosser, masker och små scener med människor, skulpterade i kod (#4906)
 js/figurer-stil.js           provläget 3D-figurer: gemensam stil för alla figurer av kantiga delar: dämpade färger, jämna ytor, ingen platta (#4906)
