@@ -4068,7 +4068,7 @@ async function run(browser, vp) {
     }
   });
   await check('Provläget Animationer (?prova=animationer): klotet går att vrida och zooma efter animationen, och Stäng ger tillbaka vyn (#4901)', async () => {
-    for (const id of ['ibn-battuta-resa', 'slaget-vid-crecy-1346', 'vesuvius-79']) { // en resa, en förstorad skiss och ett litet område
+    for (const id of ['ibn-battuta-resa', 'slaget-vid-crecy-1346', 'vesuvius-79', 'tjernobylkatastrofen']) { // en resa, en förstorad skiss, ett litet område och en närbild av en 3D-figur
       const { tp, tctx, errs } = await touchPage(vp);
       try {
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
