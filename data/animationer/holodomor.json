@@ -1,0 +1,31 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Ett land och år, inte en dag: svälten i sovjetiska Ukraina 1932–1933 (University of Minnesota, Center for Holocaust and Genocide Studies, öppnad 2026-12-24). Läget är händelsens i data/handelser/. Inget annat mäts eller ritas: animationen har med avsikt ingen rörelse.",
+  "source": "umn-chgs-holodomor",
+  "camera": [
+    [0, 50.5, 28, 2.2]
+  ],
+  "period": [1932, 1933],
+  "places": [
+    {
+      "row": 0,
+      "side": "over",
+      "name": {
+        "sv": "Ukraina",
+        "en": "Ukraine",
+        "de": "Ukraine",
+        "es": "Ucrania",
+        "fr": "Ukraine"
+      }
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "year",
+    "toYear"
+  ],
+  "rows": [
+    [50.44444, 30.52889, 1932, 1933]
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Fyndplatser för askan från utbrottet på Thera. from och to är avståndet från vulkanen i km, inte en dag: ingen öppnad källa säger när askan nådde de enskilda platserna, så animationen visar avståndet. Avstånden är uträknade längs storcirkeln ur lägena, avrundade till tiotal km. Rad 0 är vulkanen (händelsens plats). Rad 1–15 är ett urval ur Karstens m.fl. 2023, bilaga 2, som har drygt hundra platser: MAR03-25, LC21, MC22, Pelekitagrottan på Kreta (nr 101), Kos (nr 77), Rhodos (nr 97), MAR03-28, Köyceğiz (nr 81), Gölcük (nr 83), Gölhisar (nr 82), TR172-21, TR172-18, GeoB 7622-2, GGC79 och M72/5-25-GC1. Urvalet är vårt: spridda platser åt alla håll där askan har hittats, så att slöjan inte ritas längre än fynden. Asklagren är 9 cm i Köyceğiz, 12 cm i Gölcük (tabellens summa; dellagren är 2 och 8 cm) och 4 cm i Gölhisar, och 0,1 cm i Svarta havet. Källorna skiljer sig om Nildeltat: Karstens m.fl. (nr 100) och Aydar m.fl. räknar med fynd i Egypten, medan Wikipedia (Minoan eruption) uppger att senare forskning ser det som en feltolkning. Därför är det utelämnat. Karstens m.fl. skriver att data saknas i nordvästra Turkiet, så slöjan är utjämnad över den luckan. reach håller den nära fynden. Källor öppnade 2026-12-24.",
+  "source": "karstens-2023-minoiska-utbrottet",
+  "distance": 1150,
+  "reach": [150, 300],
+  "reached": {"sv": "aska hittad, med avståndet från vulkanen:", "en": "ash found, with the distance from the volcano:", "de": "Asche gefunden, mit der Entfernung vom Vulkan:", "es": "ceniza hallada, con la distancia al volcán:", "fr": "cendre trouvée, avec la distance au volcan :"},
+  "play": [
+    2500,
+    16000
+  ],
+  "camera": [
+    [
+      0,
+      40.6,
+      27,
+      2.8
+    ],
+    [
+      450,
+      40,
+      28.3,
+      2.7
+    ],
+    [
+      1150,
+      40.2,
+      30.2,
+      2.3
+    ]
+  ],
+  "places": [
+    {
+      "row": 0,
+      "name": {
+        "sv": "Thera",
+        "en": "Thera",
+        "de": "Thera",
+        "es": "Thera",
+        "fr": "Théra"
+      },
+      "side": "west"
+    },
+    {
+      "row": 6,
+      "name": {
+        "sv": "Rhodos",
+        "en": "Rhodes",
+        "de": "Rhodos",
+        "es": "Rodas",
+        "fr": "Rhodes"
+      },
+      "dy": 26,
+      "wide": true
+    },
+    {
+      "row": 10,
+      "name": {
+        "sv": "Gölhisar",
+        "en": "Gölhisar",
+        "de": "Gölhisar",
+        "es": "Gölhisar",
+        "fr": "Gölhisar"
+      },
+      "dy": -26
+    },
+    {
+      "row": 14,
+      "name": {
+        "sv": "Svarta havet",
+        "en": "Black Sea",
+        "de": "Schwarzes Meer",
+        "es": "Mar Negro",
+        "fr": "Mer Noire"
+      },
+      "side": "west",
+      "dy": -22
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "from",
+    "to"
+  ],
+  "rows": [
+    [36.41, 25.4, 0, 0],
+    [37.173, 26.443, 130, 130],
+    [35.667, 26.583, 130, 130],
+    [35.845, 24.043, 140, 140],
+    [35.1198, 26.2779, 160, 160],
+    [36.871, 27.315, 180, 180],
+    [36.4146, 28.1563, 250, 250],
+    [39.017, 25.025, 290, 290],
+    [36.935, 28.704, 300, 300],
+    [38.402, 28.016, 320, 320],
+    [37.009, 29.6, 380, 380],
+    [35.177, 29.735, 410, 410],
+    [34.128, 29.531, 450, 450],
+    [41.535, 31.167, 760, 760],
+    [42.3232, 34.0157, 990, 990],
+    [42.104, 36.624, 1150, 1150]
+  ]
+}

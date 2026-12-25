@@ -1,0 +1,55 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Tre platser utan datum: hamnarna som flest förslavade fördes från enligt SlaveVoyages (Eltis, A Brief Overview, öppnad 2026-12-24): Luanda, Bonny och Ouidah (i källan Whydah). Lägena är städernas i Wikipedia, öppnade samma dag. period är händelsens år, 1519–1867. Händelsens egen markör vid Gorée är ett exempel och står inte bland de tre. Inget annat mäts eller ritas: inga skepp, vägar eller pilar, med avsikt.",
+  "source": "slavevoyages-oversikt",
+  "camera": [
+    [0, -0.5, 8, 1.45]
+  ],
+  "period": [1519, 1867],
+  "places": [
+    {
+      "row": 0,
+      "step": 0,
+      "name": {
+        "sv": "Luanda",
+        "en": "Luanda",
+        "de": "Luanda",
+        "es": "Luanda",
+        "fr": "Luanda"
+      }
+    },
+    {
+      "row": 1,
+      "step": 0,
+      "dy": 18,
+      "name": {
+        "sv": "Bonny",
+        "en": "Bonny",
+        "de": "Bonny",
+        "es": "Bonny",
+        "fr": "Bonny"
+      }
+    },
+    {
+      "row": 2,
+      "step": 0,
+      "side": "west",
+      "name": {
+        "sv": "Ouidah",
+        "en": "Ouidah",
+        "de": "Ouidah",
+        "es": "Ouidah",
+        "fr": "Ouidah"
+      }
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon"
+  ],
+  "rows": [
+    [-8.827, 13.244],
+    [4.433, 7.167],
+    [6.367, 2.083]
+  ]
+}

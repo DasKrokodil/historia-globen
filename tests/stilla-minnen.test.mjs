@@ -1,0 +1,35 @@
+// De stilla minnena (#4739, DasKrokodil 2026-12-24: "Gör dem utan rörelse"): raderna ur källorna, åren i rubriken under offren och ord som måste stå där.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { vinkel } from '../js/animationer/bana.js';
+
+const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
+const { moments } = las('data/moments.json'), byId = Object.fromEntries(las('data/events.json').events.map(e => [e.id, e]));
+
+// rows: radernas tid (kolumnerna efter lat och lon). annanPlats: minnet visar andra platser än händelsens egen.
+const MINNEN = {
+  'auschwitz-befrias': { rows: [[1945, 1, 27]], period: [1940, 1945], forst: ['i det ockuperade Polen'], sist: ['1,1 miljoner', 'judar', 'polacker', 'romer och sinti'] }, // ett tyskt läger, inte ett polskt
+  'folkmordet-i-rwanda': { rows: [[1994, 4, 7]], period: [1994, 1994], forst: ['folkmordet på tutsier'], sist: ['kanske fler än en miljon', 'tutsier', 'hutuer'] },
+  'armeniska-folkmordet': { rows: [[1915, 4, 24]], period: [1915, 1916], forst: ['armeniska folkmordet'], sist: ['664 000', '1,2 miljoner', 'armenier'] },
+  'herero-och-nama-folkmordet': { rows: [[1904, 1908]], period: [1904, 1908], forst: ['hererofolket', 'namafolket'], sist: ['100 000', 'herero och nama'] },
+  'holodomor': { rows: [[1932, 1933]], period: [1932, 1933], forst: ['sovjetiska Ukraina'], sist: ['Miljontals', '3,9 miljoner', 'bönder'] },
+  'folkmordet-i-kambodja': { rows: [[1975, 4, 17]], period: [1975, 1979], forst: ['Röda khmererna', 'Phnom Penh'], sist: ['två miljoner', 'cham', 'vietnameser'] },
+  'atlantiska-slavhandeln': { rows: [[], [], []], period: [1519, 1867], annanPlats: true, forst: ['slavhandlare från Europa och Amerika', 'Luanda, Bonny och Ouidah'], sist: ['12,5 miljoner', 'två miljoner dog', '10,7 miljoner', 'barn'] },
+  'babyn-jar-1941': { rows: [[1941, 9, 29, 30]], period: [1941, 1943], forst: ['33 771 judar', 'SS, tysk polis'], sist: ['kvinnor, barn', 'romer', 'psykiatriskt sjukhus'] },
+};
+
+for (const [id, { rows, period, annanPlats, forst, sist }] of Object.entries(MINNEN)) {
+  test(`Stilla minne, ${id}: händelsens plats, källans tid, inget klockslag, och offren står under åren, inte under dagen`, () => {
+    const post = moments.find(m => m.event === id && m.type === 'animation'), tr = las(post.track), sv = post.steps.map(s => s.text.sv.replaceAll('\u00a0', ' '));
+    assert.equal(post.scene, 'minne');
+    assert.equal(post.tragedy, true);
+    assert.ok(!tr.columns.includes('minute'));
+    assert.deepEqual(tr.rows.map(r => r.slice(2)), rows);
+    if (!annanPlats) assert.ok(tr.rows.some(r => vinkel(byId[id].location.coordinates, [r[1], r[0]]) * 6371 < 5));
+    assert.deepEqual(tr.period, period); // utan period skulle rubriken bli en dag eller ett enda år
+    assert.equal(tr.camera.length, 1); // kameran står stilla
+    for (const o of forst) assert.ok(sv[0].includes(o), o);
+    for (const o of sist) assert.ok(sv.at(-1).includes(o), o);
+  });
+}

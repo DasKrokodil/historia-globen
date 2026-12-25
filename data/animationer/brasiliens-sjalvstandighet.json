@@ -1,0 +1,18 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Serien om självständighetsförklaringar i Latinamerika 1804–1868. Plats och år kommer ur händelserna i data/events.json, aldrig härifrån: years säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), labels hur skyltarna skrivs och placeras och frame vilken del av kartan som visas. Definitionen är när ett område förklarades självständigt från en kolonialmakt, vare sig det höll eller inte. Därför är Texas 1836 och Yucatán 1841 inte med: de bröt sig ur Mexiko. För Mexiko visas fördraget i Córdoba, som är händelsen i data/events.json; självständighetsakten kom samma år, den 28 september 1821. Länder som saknar händelse (bland annat Chile, Colombia och Centralamerika) är utelämnade och listade i #4865.",
+  "view": "world",
+  "frame": [-155, -44, 15, 34],
+  "years": [[900, 1804], [2700, 1811.38], [4500, 1811.52], [6300, 1816.54], [8100, 1821.01], [9900, 1821.58], [11700, 1821.66], [13500, 1822.7], [15300, 1868.79]],
+  "labels": [
+    {"event": "haitis-sjalvstandighet", "name": {"sv": "Haiti", "en": "Haiti", "de": "Haiti", "es": "Haití", "fr": "Haïti"}, "keep": "all"},
+    {"event": "paraguays-sjalvstandighet-1811", "name": {"sv": "Paraguay", "en": "Paraguay", "de": "Paraguay", "es": "Paraguay", "fr": "Paraguay"}},
+    {"event": "venezuelas-sjalvstandighetsforklaring-1811", "name": {"sv": "Venezuela", "en": "Venezuela", "de": "Venezuela", "es": "Venezuela", "fr": "Venezuela"}, "keep": "wide"},
+    {"event": "argentinas-sjalvstandighet-1816", "name": {"sv": "Argentina", "en": "Argentina", "de": "Argentinien", "es": "Argentina", "fr": "Argentine"}, "side": "west", "dy": 12, "keep": "wide"},
+    {"event": "trujillo-forklarar-sig-sjalvstandigt-1820", "name": {"sv": "Trujillo", "en": "Trujillo", "de": "Trujillo", "es": "Trujillo", "fr": "Trujillo"}, "side": "west"},
+    {"event": "sjalvstandigheten-utropas-i-lima-1821", "name": {"sv": "Lima: Peru", "en": "Lima: Peru", "de": "Lima: Peru", "es": "Lima: Perú", "fr": "Lima : Pérou"}, "side": "west", "dy": 12},
+    {"event": "freden-i-cordoba-1821", "name": {"sv": "Mexiko", "en": "Mexico", "de": "Mexiko", "es": "México", "fr": "Mexique"}, "side": "west", "keep": "wide"},
+    {"event": "brasiliens-sjalvstandighet", "name": {"sv": "Brasilien", "en": "Brazil", "de": "Brasilien", "es": "Brasil", "fr": "Brésil"}, "keep": "all"},
+    {"event": "ropet-i-yara-1868", "name": {"sv": "Kuba", "en": "Cuba", "de": "Kuba", "es": "Cuba", "fr": "Cuba"}, "side": "west"}
+  ]
+}

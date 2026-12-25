@@ -2,11 +2,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, raknaUt, skuggtid, satellitVid, jordvridning, kameraVid } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, arVid, tidForAr, raknaUt, skuggtid, skurtid, kameraVid } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 const doc = las('data/moments.json'), animationer = doc.moments.filter(m => m.type === 'animation');
+const utanSlag = animationer.filter(m => m.scene !== 'strid'); // slagen har egna prov
 const byId = Object.fromEntries(las('data/events.json').events.map(e => [e.id, e]));
 const skugga = animationer.find(m => m.event === 'eddingtons-formorkelse-pa-principe'), skuggaTrack = las(skugga.track);
 
@@ -21,6 +22,7 @@ test('varje animation har en scen som finns och som spelaren känner till', () =
 test('mätvärdena ligger i egna filer: varje track finns och har rader enligt columns', () => {
   for (const m of animationer.filter(x => x.track)) {
     assert.equal(m.track, `data/animationer/${m.event}.json`);
+    if (m.events) continue; // en serie har inga mätvärden, se provet för serien
     const { columns, rows, source } = las(m.track);
     assert.ok(rows.every(r => r.length === columns.length), m.event);
     assert.ok(m.sources.includes(source), m.event);
@@ -110,6 +112,38 @@ test('Halleys komet 1066: tio kvällar i rad, och väderstreck och höjd från W
   assert.equal(post.steps.find(s => s.event).at, 1200 + 17100 * 3 / (rows.length - 1));
 });
 
+test('Tebbutts komet 1861: samma klockslag varje dag, och väderstreck och höjd från Windsor stämmer med Horizons', () => {
+  const post = animationer.find(m => m.event === 'tebbutts-komet-1861'), { rows, camera } = las(post.track);
+  assert.ok(rows.every(r => r[2] === 8)); // samma klockslag: annars vore vägen jordens vridning, inte kometens
+  const dagar = rows.map(r => Date.UTC(1861, r[0] - 1, r[1]));
+  assert.ok(dagar.every((d, i) => !i || d > dagar[i - 1]));
+  assert.ok(camera.every(c => c[0] <= rows.length - 1));
+  const windsor = byId[post.event].location.coordinates;
+  // Azimut och höjd för Windsor direkt ur Horizons (kolumn 4), en egen körning som inte ligger i datan
+  for (const [manad, dag, azimut, hojd] of [[5, 13, 246.56, 21.46], [5, 25, 241.51, 12.98], [6, 30, 303, -24.27], [7, 5, 349.92, -12.36], [8, 15, 355.91, 10.67]]) {
+    const r = rows.find(x => x[0] === manad && x[1] === dag), a = riktning(windsor, [r[4], r[3]]), h = 90 - vinkel(windsor, [r[4], r[3]]) * 180 / Math.PI;
+    assert.ok(Math.abs(a - azimut) < 0.5 && Math.abs(h - hojd) < 0.5, `${dag}/${manad}: ${a.toFixed(1)}°, ${h.toFixed(1)}°`);
+  }
+  // Steget om den 29 juni börjar när kometen är vid den raden (START 1200, STOPP 18300 i komet.js)
+  assert.equal(post.steps[2].at, Math.round(1200 + 17100 * rows.findIndex(r => r[0] === 6 && r[1] === 29) / (rows.length - 1)));
+});
+
+test('Leoniderna 1833: radianten är Olmsteds, natten ligger över platserna och skuren är tätast mellan källornas tider', () => {
+  const post = animationer.find(m => m.event === 'leoniderna-1833'), { rows, peak, places, play } = las(post.track);
+  assert.ok(rows.every((r, i) => !i || r[0] - rows[i - 1][0] === 30)); // scenen räknar med lika långa steg
+  assert.ok(rows.every(r => r[1] === 21)); // deklinationen 21 grader; longituden går ett varv på ett stjärndygn, 7,52 grader på en halvtimme
+  assert.ok(rows.every((r, i) => !i || Math.abs(rows[i - 1][2] - r[2] - 7.52) < 0.02));
+  for (const { name, point: [lat, lon, minut] } of places) {
+    const r = rows[Math.round((minut - rows[0][0]) / 30)], hojd = p => 90 - vinkel([lon, lat], p) * 180 / Math.PI;
+    assert.ok(hojd([r[4], r[3]]) < -6 && hojd([r[2], r[1]]) > 30, `${name.sv}: solen ${hojd([r[4], r[3]]).toFixed(1)}°, radianten ${hojd([r[2], r[1]]).toFixed(1)}°`);
+  }
+  assert.equal(skurtid(peak, 0), peak[0]); assert.equal(skurtid(peak, 1), peak[2]);
+  assert.ok(Math.abs(skurtid(peak, (peak[1] - peak[0]) / (peak[2] - peak[0])) - peak[1]) < 1e-6);
+  // Steget om det tätaste börjar när klockan är 4 i New Haven (Olmsted) och pågår när den är 9.36 världstid (Brown)
+  const ms = minut => play[0] + (play[1] - play[0]) * (minut - rows[0][0]) / (rows.at(-1)[0] - rows[0][0]);
+  assert.equal(post.steps[2].at, Math.round(ms(532))); assert.ok(ms(peak[1]) < post.steps[3].at);
+});
+
 test('Tjeljabinsk 2013: raderna är tabellen i CBET 3423, banan är 254 km lång och skenet ligger vid sitt steg', () => {
   const post = animationer.find(m => m.event === 'tjeljabinskmeteoren-2013'), { rows } = las(post.track), a = rows[0], b = rows.at(-1);
   assert.equal(rows.length, 6);
@@ -122,6 +156,17 @@ test('Tjeljabinsk 2013: raderna är tabellen i CBET 3423, banan är 254 km lång
   const skenMs = 3400 + 6600 * sken[0] / b[0], stadMs = 12200 + 4800 * (sken[6] - sken[5]) / (sken[7] - sken[5]), steg = post.steps.map(s => s.at);
   assert.ok(steg[2] <= skenMs && skenMs < steg[3]);
   assert.ok(steg[4] <= stadMs && stadMs < steg[5]);
+});
+
+test('Tunguska 1908: den beräknade banan följer källornas lutning, håll och fart, och cirkeln är lika stor som den fällda skogen (#4739)', () => {
+  const m = animationer.find(x => x.event === 'tunguskaexplosionen'), { rows, burst, places } = las(m.track), a = rows[0], b = rows.at(-1), mitt = [b[1], b[2]];
+  assert.deepEqual(mitt.map(x => x.toFixed(2)), byId.tunguskaexplosionen.location.coordinates.map(x => x.toFixed(2)));
+  const mark = vinkel(mitt, [a[1], a[2]]) * 6371, hall = riktning(mitt, [a[1], a[2]]);
+  assert.ok(Math.abs(Math.atan2(a[3] - b[3], mark) * 180 / Math.PI - 30) < 0.5);               // NASA: 30 grader
+  assert.ok(hall > burst.from[0] && hall < burst.from[1] && Math.abs(hall - 115) < 0.5);         // Wikipedia: 115 grader från norr
+  assert.ok(Math.abs(Math.hypot(a[3] - b[3], mark) / b[0] - 15.3) < 0.1);                        // 55 000 km i timmen
+  assert.ok(Math.abs(Math.PI * burst.radius ** 2 - 2150) < 10);
+  assert.ok(Math.abs(vinkel(mitt, [places[0].point[1], places[0].point[0]]) * 6371 - 65) < 5);   // Vanavara: cirka 65 km
 });
 
 test('Goddards raket 1926: bågen har källans höjd, avstånd och längd, och stegen följer flykten', () => {
@@ -153,6 +198,26 @@ test('Apollo 11: den räknade banan runt jorden kommer fram till källans plats,
   assert.deepEqual(post.steps.map(s => s.at), [0, 3600, 7500, 10400, 13800, 16500]);
 });
 
+// Egen import intill provet: den långa raden högst upp krockar när flera scener byggs samtidigt
+import { satellitVid, jordvridning } from '../js/animationer/bana.js';
+test('Satelliterna: källans höjder och lutning, omloppstiden följer av banans mått, och Early Bird står stilla över Atlanten', () => {
+  const m = animationer.find(x => x.event === 'sputnik'), { rows, places } = las(m.track);
+  const banor = rows.map(([, , , lat, lon, lagst, hogst, lutning, varv]) => ({ lat, lon, lagst, hogst, lutning, varv }));
+  assert.equal(m.steps.filter(s => s.event).length, rows.length);
+  assert.deepEqual(places.map(p => p.row), rows.map((_, i) => i));
+  for (const b of banor) {
+    const prov = Array.from({ length: 721 }, (_, i) => satellitVid(b, b.varv * i / 720)), hojd = prov.map(p => p[2]), bredd = prov.map(p => Math.abs(p[1]));
+    assert.ok(Math.abs(Math.min(...hojd) - b.lagst) < 1 && Math.abs(Math.max(...hojd) - b.hogst) < 1);
+    assert.ok(Math.abs(Math.max(...bredd) - b.lutning) < 0.02);
+    assert.ok(vinkel(prov[0], [b.lon, b.lat]) < 1e-6 && vinkel(prov[720], [b.lon, b.lat]) < 1e-4); // sluten bana från startplatsen
+    const kepler = 2 * Math.PI * Math.sqrt((6378.1 + (b.lagst + b.hogst) / 2) ** 3 / 398600.4) / 60; // minuter, med jordens gravitation
+    assert.ok(Math.abs(kepler / b.varv - 1) < 0.002, `${kepler} mot ${b.varv}`);
+  }
+  const eb = banor[2];
+  for (let t = 0; t < eb.varv; t += 60) { const [lon, lat] = satellitVid(eb, t); assert.ok(vinkel([lon - jordvridning(t), lat], [-28, 0]) * 180 / Math.PI < 2, `${t}`); }
+  assert.deepEqual(m.steps.filter(s => s.event).map(s => byId[s.event].start), rows.map(r => r[0]));
+});
+
 test('räkningen: rät linje mellan raderna, vinklar över norr och rätt steg vid en tid', () => {
   assert.deepEqual(radVid([[0, 350], [2, 10]], 0.5, [1]), [1, 360]);
   assert.deepEqual(radVid([[0], [2]], 5), [2]);
@@ -167,10 +232,22 @@ const vagor = animationer.filter(m => m.scene === 'vag').map(m => { const tr = l
 test('vågen: fälten som scenen behöver finns, och platsernas rader finns', () => {
   for (const { m, tr } of vagor) {
     assert.deepEqual(tr.columns, ['lat', 'lon', 'minutes'], m.event);
-    for (const k of ['medium', 'start', 'hours', 'play', 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
+    for (const k of ['medium', 'hours', 'play', tr.frame ? 'frame' : 'camera', 'places']) assert.ok(tr[k], `${m.event}: ${k}`);
     assert.ok(tr.play[1] <= m.duration);
     assert.ok(tr.places.every(p => p.row == null || tr.rows[p.row]), m.event);
   }
+});
+
+test('Storeggaskredet: tiden räknas från skredet, inget klockslag ges och stegen följer modellens tider', () => {
+  const post = animationer.find(m => m.event === 'storeggaskredet'), tr = las(post.track), fran = byId[post.event].location.coordinates;
+  assert.equal(tr.start, undefined); // ingen källa vet dagen eller klockslaget
+  assert.deepEqual(tr.rows.slice(3, 5).map(r => r[2]), [90, 90]); // Shetland och Färöarna efter 1,5 timmar
+  assert.ok(tr.rows.every(r => r[2] <= tr.hours * 60));
+  const at = min => Math.round(tr.play[0] + (tr.play[1] - tr.play[0]) * min / (tr.hours * 60));
+  assert.deepEqual(post.steps.slice(1).map(s => s.at), [at(35), at(90), at(120)]);
+  const fart = tr.rows.map(([lat, lon, min]) => vinkel(fran, [lon, lat]) * 6371 / (min / 60)); // km/h: en rimlig fart för en våg i öppet hav och på sockeln
+  assert.ok(fart.every(v => v > 200 && v < 800), fart.map(Math.round).join());
+  assert.match(post.steps.at(-1).text.sv, /tragedi.*uppskattning/);
 });
 
 test('tsunamin 1960: källans restider, och stegen vid Hilo och Kamaishi börjar när vågen är framme', () => {
@@ -219,6 +296,29 @@ test('Indiska oceanen 2004: källans restider, stegen följer dem, och fronten n
   assert.deepEqual(m.steps.slice(1, 4).map(s => s.at), ['Phuket', 'Seychellerna', 'Richards Bay'].map(n => framme(tr, rad(n)[2])));
   frontenFoljer(v);
   assert.ok(m.steps.every(s => !/\d{3}[ .,]?\d{3}/.test(s.text.sv))); // inga dödstal i rutan
+});
+
+test('tsunamin 365: vågen börjar vid Kreta, når Alexandria och Sicilien vid modellernas tider, och stegen säger inte mer än källorna', () => {
+  const v = vagor.find(x => x.m.event === 'tsunamin-365-alexandria'), { m, tr, fran } = v, sv = m.steps.map(s => s.text.sv);
+  assert.deepEqual(fran, [23, 35]);
+  assert.deepEqual(tr.rows.map(r => r[2]), [95, 60]);
+  assert.ok(vinkel(byId[m.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 1);
+  frontenFoljer(v);
+  assert.equal(m.tragedy, true);
+  assert.ok(Math.abs(m.steps[2].at - framme(tr, 95)) < 2000); // fartygen på taken när vågen är nära Alexandria
+  assert.ok(sv[2].includes('Alexandria') && !sv[1].includes('Alexandria')); // Ammianus säger inte var havet drog sig tillbaka
+  assert.ok(sv.at(-1).includes('tragedi') && sv.at(-1).includes('enligt Ammianus'));
+  assert.ok(m.caption.sv.includes('modeller') && m.caption.sv.includes('osäkert'));
+});
+
+test('Lissabon 1755: källans restider utan världstid, vågen ritas bara långt ut där en tid finns, och stegen följer tiderna', () => {
+  const v = vagor.find(x => x.m.event === 'jordbavningen-i-lissabon-1755'), { m, tr } = v;
+  const rad = namn => tr.rows[tr.places.find(p => p.name.sv.startsWith(namn)).row];
+  assert.equal(tr.start, undefined); // rutan visar tiden efter skalvet
+  assert.deepEqual([rad('Lissabon')[2], rad('Madeira')[2], rad('Kinsale')[2], rad('Barbados')[2]], [40, 90, 260, 473]);
+  assert.deepEqual([m.steps[1].at, m.steps[2].at, m.steps[3].at], [framme(tr, 40), framme(tr, 234), framme(tr, 473)]);
+  for (const az of [180, 310]) assert.ok(tr.stop.some(([a, b, km]) => a <= az && az <= b && km <= 600), `riktning ${az}`);
+  frontenFoljer(v);
 });
 
 test('Tōhoku 2011: vågen börjar vid epicentrum, stegen följer källans restider, och fronten når mätarna i tid', () => {
@@ -316,6 +416,21 @@ test('Atlantkabeln: klockan och stegen följer källans datum', () => {
   assert.equal(tidForTimme(kabel.steps, 159.5), 11600);
 });
 
+test('Zheng Hes sjunde resa: datumen följer källan, vägen är data/routes och takten når Hormuz när texten säger det (#4739)', () => {
+  const m = animationer.find(x => x.event === 'zheng-hes-resor'), tr = las(m.track), takt = tr.pace.map(([at, hour]) => ({ at, hour }));
+  const dag = ms => new Date(Date.parse(tr.start) + timmeVid(takt, ms) * 3600e3).toISOString().slice(0, 10);
+  const vid = i => new Date(Date.parse(tr.start) + tr.rows[i][1] * 3600e3).toISOString().slice(0, 10);
+  assert.deepEqual(tr.places.slice(1).map(p => vid(p.row)), ['1432-03-07', '1432-12-10', '1433-01-17']); // Surabaya, Calicut, Hormuz
+  const at = m.steps.map(s => s.at);
+  assert.equal(dag(at[0]), '1431-01-19');
+  assert.equal(dag(at[2]), '1432-03-07'); // framme på Java
+  assert.equal(dag(at[4]), '1433-01-17'); // framme i Hormuz
+  assert.equal(dag(m.duration), '1433-07-07'); // hemma i Taicang
+  assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
+  const ben = las('data/routes/zheng-he.json').routes.find(r => r.id === 'zheng-he-resa-7').legs.flatMap(l => l.path.map(p => p.join()));
+  assert.ok(tr.rows.every(r => ben.includes([r[3], r[2]].join())));
+});
+
 test('rutten: storcirkeln, färdriktningen och datumlinjen', () => {
   assert.deepEqual(storcirkel([0, 0], [90, 0], 0.5).map(v => Math.round(v * 1e6) / 1e6), [45, 0]);
   assert.equal(ruttVid(agamemnon, 10).ostut, true);
@@ -339,6 +454,25 @@ test('Lindbergh: sträckan, flygtiden och farten stämmer med källorna', () => 
 test('Lindbergh: det är natt när texten säger det', () => {
   const natt = timmeVid(flygning.steps, flygning.steps[2].at);
   assert.ok(natt > 12.4 && natt < 19, `timme ${natt}`); // mörkt cirka kl. 20.15 (12,4 timmar), dagsljus kl. 2.52 (19 timmar)
+});
+
+test('Ibn Battutas resa: vägen är data/routes, Kinaresan är streckad och tvivlen står i texten (#4739)', () => {
+  const m = animationer.find(x => x.event === 'ibn-battuta-resa'), tr = las(m.track);
+  const ben = new Set(las('data/routes/ibn-battuta.json').routes[0].legs.flatMap(l => l.path.map(p => p.join())));
+  assert.ok(tr.rows.every(r => ben.has([r[3], r[2]].join())));
+  assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
+  assert.equal(tr.dates, 'year'); // åren är ungefärliga
+  // varje skylt står på sin ort i ruttdatan (Kilwa Kisiwani, Zaitun och Konstantinopel har längre namn där)
+  const orter = las('data/routes/ibn-battuta.json').routes[0].legs.flatMap(l => l.places), ruttnamn = { Kilwa: 'Kilwa Kisiwani', 'Quanzhou?': 'Zaitun (Quanzhou)', Konstantinopel: 'Konstantinopel (Istanbul)' };
+  for (const p of tr.places) assert.deepEqual([tr.rows[p.row][3], tr.rows[p.row][2]], orter.find(o => o.name.sv === (ruttnamn[p.name.sv] ?? p.name.sv)).at, p.name.sv);
+  const [[a, b]] = tr.doubt, kina = tr.places.find(p => p.name.sv === 'Quanzhou?').row;
+  assert.deepEqual(tr.rows[a].slice(2), tr.rows[b].slice(2)); // ut från Sumatra och tillbaka dit
+  assert.ok(a < kina && kina < b);
+  const ar = ms => new Date(Date.parse(tr.start) + timmeVid(tr.pace.map(([at, hour]) => ({ at, hour })), ms) * 3600e3).getUTCFullYear();
+  const steg = del => m.steps.find(s => s.text.sv.includes(del)).at;
+  assert.equal(ar(0), 1325);
+  assert.ok([1344, 1345].includes(ar(steg('Kina?'))) && ar(steg('hemma igen')) === 1349 && ar(m.duration) === 1354);
+  for (const ord of ['ur minnet', 'Forskare tror inte', 'Streckat', 'Sanaa och Bolghar är utelämnade']) assert.ok(m.caption.sv.includes(ord), ord);
 });
 
 const columbus = animationer.find(m => m.event === 'columbus'), colTrack = las(columbus.track);
@@ -434,6 +568,49 @@ test('Tjernobyl 1986: källans första dagar per land, slöjan når platserna i 
   assert.equal(dag(post.steps[2].at), 5);   // månadsskiftet
 });
 
+test('Samalas 1257: spannet visas i stället för ett datum, askan går från vulkanen och ut, och takten sägs vara ritad (#4739)', () => {
+  const m = animationer.find(x => x.event === 'samalas-utbrottet-1257'), tr = las(m.track);
+  assert.ok(tr.when.sv.includes('maj–oktober 1257') && m.tragedy);
+  const vulkan = byId[m.event].location.coordinates, km = r => vinkel(vulkan, [r[1], r[0]]) * 6371;
+  assert.ok(km(tr.rows[0]) < 5); // rad 0 är vulkanen
+  const ordning = [...tr.rows].sort((a, b) => a[2] - b[2]).map(km);
+  assert.ok(ordning.every((d, i) => !i || d >= ordning[i - 1]));
+  const merapi = tr.places.find(p => p.name.sv === 'Merapi');
+  assert.ok(Math.abs(km(tr.rows[merapi.row]) - 660) < 15); // Vidal m.fl. 2016: aska känd upp till 660 km bort
+  assert.ok(tr.places.slice(1).every(p => p.time.sv.endsWith('cm')));
+  for (const ord of ['takten är ritad', '1258', 'maj–juli', 'september']) assert.ok(m.caption.sv.includes(ord), ord);
+});
+
+const { dagMitt } = await import('../js/animationer/bana.js');
+test('Tambora 1815: askan gör det mörkt på orterna i samma ordning och på samma dagar som i breven', () => {
+  const post = animationer.find(m => m.event === 'tambora-1815'), tr = las(post.track);
+  assert.deepEqual([tr.rows[0][1], tr.rows[0][0]], byId[post.event].location.coordinates);
+  assert.ok(tr.rows.every(r => r[2] <= r[3] && r[3] <= tr.hours / 24));
+  const dag = r => dagMitt(r[2], r[3], 1), nar = d => new Date(Date.parse(tr.start) + d * 864e5).toISOString().slice(5, 13);
+  const ort = namn => nar(dag(tr.rows[tr.places.find(p => p.name.sv === namn).row]));
+  assert.deepEqual(['Tambora', 'Banyuwangi', 'Makassar'].map(ort), ['04-10T18', '04-11T14', '04-11T11']);
+  assert.match(post.caption.sv, /Makassar är en tolkning/); // rapporten skriver den 12 april, men dess egna tider pekar på den 11
+  const platser = tr.rows.map((r, i) => ({ at: [r[1], r[0]], dag: dagMitt(r[2], r[3], i) }));
+  assert.ok(dagVid(platser, [108.56, -6.73], ...tr.reach).tat < 0.01 && dagVid(platser, [110.42, -6.99], ...tr.reach).tat < 0.35); // väster om Semarang skymdes solen inte
+  for (const p of platser) assert.ok(Math.abs(dagVid(platser, p.at).dag - p.dag) < 0.25, String(p.at)); // utjämningen flyttar ingen ort mer än sex timmar
+  const vid = ms => (ms - tr.play[0]) / (tr.play[1] - tr.play[0]) * tr.hours / 24;
+  assert.equal(nar(vid(post.steps[1].at)).slice(0, 5), '04-10');
+  assert.equal(nar(vid(post.steps[2].at)).slice(0, 5), '04-12');
+  assert.ok(post.tragedy && post.steps.at(-1).text.sv.includes('tragedi'));
+  assert.equal(dagMitt(1, 1, 1), 1.5); // hela dygn räknas mitt på dagen, som i Tjernobyl
+});
+
+test('Askan från Campi Flegrei: ordningen är avståndet från vulkanen, inte tiden, och texten säger det', () => {
+  const post = animationer.find(m => m.event === 'askan-fran-campi-flegrei-nar-don'), tr = las(post.track);
+  assert.ok(!tr.hours && !tr.start); // ingen källa säger när askan kom fram, så filen får inte ge en dag
+  assert.ok(tr.rows.every((r, i) => r[2] === r[3] && (!i || r[2] >= tr.rows[i - 1][2])));
+  const [vulkan, ...fynd] = tr.rows;
+  for (const r of fynd) { const km = vinkel([vulkan[1], vulkan[0]], [r[1], r[0]]) * 6371; assert.ok(Math.abs(km - r[2]) < 40, `${r}: ${Math.round(km)} km`); } // källans avstånd stämmer med läget
+  assert.equal(tr.rows.at(-1)[2], tr.distance);
+  assert.deepEqual([tr.rows.at(-1)[1], tr.rows.at(-1)[0]], byId[post.event].location.coordinates);
+  assert.match(post.caption.sv, /efter avståndet/); assert.match(post.caption.sv, /39.300.*39.850/);
+});
+
 test('katastroferna: sista steget säger att det var en tragedi, och ett spann av dödsoffer har sin källa', () => {
   const post = animationer.find(m => m.event === 'tjernobylkatastrofen'), slut = post.steps.at(-1).text;
   for (const [l, ord] of Object.entries({ sv: 'tragedi', en: 'tragedy', de: 'Tragödie', es: 'tragedia', fr: 'tragédie' })) assert.ok(slut[l].includes(ord), l);
@@ -452,6 +629,16 @@ test('Hiroshima och Nagasaki 1945: bara källans klockslag och platser, ingen r�
   assert.doesNotMatch(kod, /THREE|\bMesh\b/); // scenen ritar inga egna former: bara platsernas punkter
 });
 
+test('11 september 2001: rapportens klockslag, ingen rörelse, och inga dödstal i rutan', () => {
+  const post = animationer.find(m => m.event === 'attackerna-11-september-2001'), tr = las(post.track), sv = post.steps.map(s => s.text.sv);
+  assert.deepEqual(tr.rows.map(r => [...r.slice(2, 5), klockslag(r[5])]), ['08:46', '09:03', '09:37', '10:03'].map(t => [2001, 9, 11, t]));
+  assert.ok(vinkel(byId[post.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 1);
+  ['8.46', '9.03', '9.37', '10.03'].forEach((t, i) => assert.ok(sv[i].includes(t), t));
+  assert.equal(tr.camera.length, 1); // kameran står stilla
+  assert.ok(sv.at(-1).includes('tragedi') && !/\d/.test(sv.at(-1)));
+  assert.ok(post.caption.sv.includes('10.06')); // den avvikande mätningen redovisas
+});
+
 test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () => {
   const m = animationer.find(x => x.event === 'southern-cross-over-stilla-havet-1928'), { rows, start } = las(m.track);
   const engelska = (a, b) => vinkel([rows[a][3], rows[a][2]], [rows[b][3], rows[b][2]]) * 6371 / 1.609344, tid = (a, b) => rows[b][1] - rows[a][1];
@@ -465,9 +652,58 @@ test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () 
   assert.match(dag(rows[7][1]), /^1928-06-09T00:5/);  // kl. 10.50 i Brisbane
 });
 
+test('Zhang Qian: årtalen följer Hirths tidtavla och vägen går över de belagda länderna', () => {
+  const m = animationer.find(x => x.event === 'zhang-qian-sidenvagen'), t = las(m.track), fkr = timme => 1 - (t.startYear + Math.floor(timme));
+  const vid = i => fkr(m.steps[i].hour);
+  assert.deepEqual(m.steps.map((_, i) => vid(i)), [138, 138, 128, 128, 127, 127, 126, 126]);
+  const uppehall = t.rows.slice(1).map((r, i) => [r, t.rows[i]]).filter(([r, f]) => r[2] === f[2] && r[3] === f[3]).map(([r, f]) => r[1] - f[1]);
+  assert.ok(uppehall[0] > 10 && uppehall[1] >= 0.999 && uppehall[2] > 1, 'fången mer än tio år, ett helt år i Baktrien, fången mer än ett år'); // Shiji 123
+  assert.deepEqual(t.doubt, [[0, t.rows.length - 1]], 'hela vägen är ungefärlig och streckad');
+  assert.deepEqual(t.rows.at(-1).slice(2), t.rows[0].slice(2)); // hem igen
+  assert.ok(t.rows.every((r, i) => !i || r[1] > t.rows[i - 1][1]));
+});
+
+test('Smittkopporna: WHO:s datum utan klockslag, Merca som i händelsen, och den sista naturliga smittan skild från laboratoriet', () => {
+  const post = animationer.find(m => m.event === 'smittkoppor-utrotas'), tr = las(post.track);
+  assert.deepEqual(tr.rows.map(r => r.slice(2).join('-')), ['1977-10-26', '1978-9-11', '1979-10-26', '1980-5-8']);
+  assert.ok(!tr.columns.includes('minute')); // källan har inga klockslag
+  assert.ok(vinkel(byId[post.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 5);
+  assert.match(post.steps[1].text.sv, /laboratorium/);
+  assert.match(post.steps.at(-1).text.sv, /smittades naturligt/);
+});
+
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
-  assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(),
-    ['atombomberna-hiroshima-nagasaki', 'jordbavningen-i-valdivia-1960', 'jordbavningen-och-tsunamin-i-tohoku-2011', 'krakatau-1883', 'pinatubos-utbrott-1991', 'tjernobylkatastrofen', 'tsunamin-i-indiska-oceanen-2004', 'vesuvius-79']);
+  const animationer = utanSlag;
+  assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(), [
+    'armeniska-folkmordet',
+    'askan-fran-campi-flegrei-nar-don',
+    'atlantiska-slavhandeln',
+    'atombomberna-hiroshima-nagasaki',
+    'attackerna-11-september-2001',
+    'auschwitz-befrias',
+    'babyn-jar-1941',
+    'digerdoden',
+    'folkmordet-i-kambodja',
+    'folkmordet-i-rwanda',
+    'herero-och-nama-folkmordet',
+    'holodomor',
+    'jordbavningen-i-lissabon-1755',
+    'jordbavningen-i-valdivia-1960',
+    'jordbavningen-och-tsunamin-i-tohoku-2011',
+    'challenger-olyckan-1986',
+    'krakatau-1883',
+    'pinatubos-utbrott-1991',
+    'samalas-utbrottet-1257',
+    'spanska-sjukan',
+    'storeggaskredet',
+    'tambora-1815',
+    'titanic-sjunker',
+    'tjernobylkatastrofen',
+    'tsunamin-365-alexandria',
+    'tsunamin-i-indiska-oceanen-2004',
+    'vesuvius-79',
+    'vulkanutbrottet-pa-thera',
+  ].sort()); // valfri ordning, så att nya rader kan spridas ut och inte krockar
 });
 
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {
@@ -489,31 +725,70 @@ test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv
   assert.match(post.steps.at(-1).text.sv, /200–300.*USGS.*847.*Wikipedia/);
 });
 
-test('Satelliterna: källans höjder och lutning, omloppstiden följer av banans mått, och Early Bird står stilla över Atlanten', () => {
-  const m = animationer.find(x => x.event === 'sputnik'), { rows, places } = las(m.track);
-  const banor = rows.map(([, , , lat, lon, lagst, hogst, lutning, varv]) => ({ lat, lon, lagst, hogst, lutning, varv }));
-  assert.equal(m.steps.filter(s => s.event).length, rows.length);
-  assert.deepEqual(places.map(p => p.row), rows.map((_, i) => i));
-  for (const b of banor) {
-    const prov = Array.from({ length: 721 }, (_, i) => satellitVid(b, b.varv * i / 720)), hojd = prov.map(p => p[2]), bredd = prov.map(p => Math.abs(p[1]));
-    assert.ok(Math.abs(Math.min(...hojd) - b.lagst) < 1 && Math.abs(Math.max(...hojd) - b.hogst) < 1);
-    assert.ok(Math.abs(Math.max(...bredd) - b.lutning) < 0.02);
-    assert.ok(vinkel(prov[0], [b.lon, b.lat]) < 1e-6 && vinkel(prov[720], [b.lon, b.lat]) < 1e-4); // sluten bana från startplatsen
-    const kepler = 2 * Math.PI * Math.sqrt((6378.1 + (b.lagst + b.hogst) / 2) ** 3 / 398600.4) / 60; // minuter, med jordens gravitation
-    assert.ok(Math.abs(kepler / b.varv - 1) < 0.002, `${kepler} mot ${b.varv}`);
+// ---------- Serien (js/animationer/serie.js) ----------
+const serier = animationer.filter(m => m.scene === 'serie'), samtida = animationer.filter(m => m.scene === 'samtidighet');
+
+test('serien: händelserna finns, står i årsordning, och varje plats tänds när klockan visar händelsens år', () => {
+  assert.ok(serier.length);
+  for (const m of serier) {
+    const tr = las(m.track), klocka = tr.years;
+    assert.deepEqual(tr.labels.map(l => l.event), m.events);
+    assert.ok(tr.view === 'world' || tr.camera?.every(r => r.length === 4), m.event);
+    let fore = -Infinity;
+    for (const id of m.events) {
+      const e = byId[id];
+      assert.ok(['source-checked', 'two-sources'].includes(e.review) && e.location?.coordinates, id);
+      const ms = tidForAr(klocka, e.start);
+      assert.ok(ms >= fore && ms < m.duration, id); fore = ms;
+      assert.ok(Math.abs(arVid(klocka, ms) - e.start) < 1e-6 || ms === klocka[0][0], id);
+    }
   }
-  const eb = banor[2];
-  for (let t = 0; t < eb.varv; t += 60) { const [lon, lat] = satellitVid(eb, t); assert.ok(vinkel([lon - jordvridning(t), lat], [-28, 0]) * 180 / Math.PI < 2, `${t}`); }
-  assert.deepEqual(m.steps.filter(s => s.event).map(s => byId[s.event].start), rows.map(r => r[0]));
 });
 
-test('Järnvägen 1869: två spår som möts i Promontory, med källornas datum och längd', () => {
-  const m = doc.moments.find(x => x.event === 'transkontinentala-jarnvagen-1869' && x.scene === 'rutt'), { rows, start } = JSON.parse(fs.readFileSync(new URL(`../${m.track}`, import.meta.url)));
-  const spar = [0, 1].map(f => rows.filter(r => r[0] === f)), dag = r => new Date(Date.parse(start) + r[1] * 3600e3).toISOString().slice(0, 10);
-  assert.deepEqual(spar[0].map(dag), ['1863-01-08', '1863-10-26', '1864-06-03', '1865-09-01', '1867-12-01', '1868-06-18', '1868-09-16', '1869-05-10']);
-  assert.deepEqual(spar[1].slice(-5).map(dag), ['1868-05-04', '1868-10-01', '1868-12-04', '1869-03-08', '1869-05-10']);
-  assert.deepEqual(spar[0].at(-1).slice(1), spar[1].at(-1).slice(1)); // samma plats och samma dag
-  const km = spar.reduce((s, r) => s + ruttLangd(r) * 6371, 0);
-  assert.ok(km > 2000 && km < 3077, `${km} km`); // raka linjer mellan orterna är kortare än den verkliga banan, 3 077 km i källan
-  assert.match(m.steps.find(s => /tusen/.test(s.text.sv)).text.sv, /beräknas/); // uppskattningen kallas uppskattning
+test('serien: scenens kod innehåller varken årtal eller händelser, och ritar inga linjer mellan platserna', () => {
+  const kod = fs.readFileSync(new URL('../js/animationer/serie.js', import.meta.url), 'utf8').replace(/\/\/.*$/gm, '');
+  assert.doesNotMatch(kod, /\b1[5-9]\d\d\b|\b20[0-3]\d\b/);
+  assert.doesNotMatch(kod, /Line|Tube|storcirkel|\.band\(/);
+  for (const m of serier) for (const id of m.events) assert.ok(!kod.includes(id));
+});
+
+test('klockan i serien: rät linje mellan hållpunkterna, och åren går att räkna baklänges', () => {
+  const k = [[1000, 1900], [2000, 1910], [4000, 1920]];
+  assert.deepEqual([arVid(k, 0), arVid(k, 1500), arVid(k, 3000), arVid(k, 9000)], [1900, 1905, 1915, 1920]);
+  assert.deepEqual([tidForAr(k, 1890), tidForAr(k, 1905), tidForAr(k, 1915), tidForAr(k, 1930)], [1000, 1500, 3000, Infinity]);
+});
+
+test('serien om rösträtt: årtalen är källornas, stegen följer platserna och texten säger aldrig vem som var först', () => {
+  const m = serier.find(x => x.event === 'kvinnlig-rostratt-nya-zeeland'), tr = las(m.track);
+  const ar = Object.fromEntries(m.events.map(id => [tr.labels.find(l => l.event === id).name.en, byId[id].start]));
+  // IPU:s kronologi; Wyoming ur WyoHistory, Japan (första valet) ur nippon.com och Saudiarabien ur Human Rights Watch
+  assert.deepEqual(ar, { 'Wyoming, USA': 1869, 'New Zealand': 1893, Australia: 1902, Finland: 1906, Norway: 1913, Denmark: 1915, 'Great Britain': 1918, Germany: 1918, 'United States': 1920, Sweden: 1921, 'Ceylon (Sri Lanka)': 1931, Brazil: 1932, Turkey: 1934, Japan: 1946, Bolivia: 1952, Mexico: 1953, Egypt: 1956, Iran: 1963, Switzerland: 1971, Liechtenstein: 1984, 'Saudi Arabia': 2015 });
+  const nar = id => tidForAr(tr.years, byId[id].start);
+  assert.ok(nar('kvinnor-far-rostratt-1902') < m.steps[2].at && nar('kvinnor-far-rostratt-1902') + 500 > m.steps[1].at);
+  assert.ok(nar('kvinnlig-rostratt-i-schweiz-1971') >= m.steps[4].at && nar('kvinnlig-rostratt-i-brasilien-1932') >= m.steps[3].at);
+  for (const s of [m.caption, ...m.steps.map(x => x.text)]) { assert.doesNotMatch(s.sv, /först(a|e)? (landet|i världen)|\bförst i\b/i); assert.doesNotMatch(s.en, /first country|the first to/i); }
+});
+
+test('samtidigheten: tiden går lika fort, varje händelse pågår i fönstret, och texten rangordnar inte', () => {
+  assert.deepEqual(samtida.map(m => m.event).sort(), ['angkor-wat', 'la-cumparsita-1916', 'mohenjo-daro']);
+  for (const m of samtida) {
+    const tr = las(m.track), [[, fran], [slut, till]] = tr.years;
+    assert.equal(tr.years.length, 2);
+    assert.ok(slut < m.duration && m.events.includes(m.event));
+    assert.deepEqual(tr.labels.map(l => l.event), m.events);
+    for (const id of m.events) {
+      assert.ok(['source-checked', 'two-sources'].includes(byId[id].review), id);
+      assert.ok(byId[id].start <= till && byId[id].end >= fran, id);
+    }
+    for (const x of [m.caption, ...m.steps.map(s => s.text)]) { assert.doesNotMatch(x.sv, /störst|mest utvecklad|först i|första/i); assert.doesNotMatch(x.en, /largest|greatest|most advanced|first in the world/i); }
+  }
+});
+
+test('samtidigheten: fönstren 1000–1300 och 2700–2300 f.Kr. har minst fyra händelser, och åren i texten stämmer med fönstret', () => {
+  for (const [id, fran, till, text] of [['angkor-wat', 1000, 1300, '1000–1300'], ['mohenjo-daro', -2699, -2299, '2700–2300']]) {
+    const m = samtida.find(x => x.event === id), tr = las(m.track);
+    assert.ok(m.events.length >= 4);
+    assert.deepEqual(tr.years.map(y => y[1]), [fran, till]);
+    for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(m.steps[0].text[l].includes(text), l);
+  }
 });

@@ -1,0 +1,19 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Serien om skriftens uppkomst. Plats och år kommer ur händelserna i data/events.json; years säger bara hur fort åren går. Definition: en plats tänds vid början av den tid som skriften där brukar räknas från. Utelämnat: Dipylonkannan och Duenos-inskriften, som hör till alfabetets spridning; Asokas inskrifter, som finns i serien om buddhismens väg; San Bartolo, eftersom Mexiko redan visar Mesoamerika med två platser; runorna från Vimose, det koptiska och det armeniska alfabetet, ogham och kana, som är yngre än serien; khipu, som inte säkert är skrift, och rongorongo, där ingen vet när tecknen uppstod.",
+  "view": "world",
+  "frame": [-112, -14, 132, 62],
+  "years": [[1200, -3399], [3400, -3299], [5400, -3199], [7400, -2799], [10800, -2099], [13400, -1849], [15200, -1549], [16800, -1253], [19400, -1049], [21800, -899], [23900, -649], [24800, -499], [26000, -299], [27200, -200]],
+  "labels": [
+    {"event": "hieroglyferna-i-egypten", "name": {"sv": "Abydos", "en": "Abydos", "de": "Abydos", "es": "Abidos", "fr": "Abydos"}, "side": "west", "dy": 16},
+    {"event": "kilskriften", "name": {"sv": "Uruk", "en": "Uruk", "de": "Uruk", "es": "Uruk", "fr": "Uruk"}, "dy": 30, "keep": "wide"},
+    {"event": "indusskriften", "name": {"sv": "Harappa", "en": "Harappa", "de": "Harappa", "es": "Harappa", "fr": "Harappa"}, "dy": -10},
+    {"event": "kretensiska-hieroglyfer", "name": {"sv": "Kreta", "en": "Crete", "de": "Kreta", "es": "Creta", "fr": "Crète"}, "side": "west", "dy": -14},
+    {"event": "proto-sinaitisk-skrift", "name": {"sv": "Sinai", "en": "Sinai", "de": "Sinai", "es": "Sinaí", "fr": "Sinaï"}, "side": "west", "dy": 10},
+    {"event": "orakelben-skrift", "name": {"sv": "Anyang", "en": "Anyang", "de": "Anyang", "es": "Anyang", "fr": "Anyang"}, "side": "west", "dy": -32, "keep": "all"},
+    {"event": "feniciska-alfabetet", "name": {"sv": "Byblos", "en": "Byblos", "de": "Byblos", "es": "Biblos", "fr": "Byblos"}, "dy": -16},
+    {"event": "cascajalblocket", "name": {"sv": "Cascajal", "en": "Cascajal", "de": "Cascajal", "es": "Cascajal", "fr": "Cascajal"}, "dy": 16},
+    {"event": "zapotekisk-skrift", "name": {"sv": "San José Mogote", "en": "San José Mogote", "de": "San José Mogote", "es": "San José Mogote", "fr": "San José Mogote"}, "dy": -14, "keep": "all"},
+    {"event": "meroitisk-skrift", "name": {"sv": "Meroë", "en": "Meroë", "de": "Meroe", "es": "Meroe", "fr": "Méroé"}, "side": "west", "dy": 14, "keep": "all"}
+  ]
+}
