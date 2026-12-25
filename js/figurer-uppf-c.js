@@ -43,16 +43,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       for (const x of [-0.475, 0.475]) stenDel(fig, lada(0.07, 0.95, 0.13), 0x2f6f8a, x, 0.56, 0);
       for (const v of [0.72, -0.72]) stenDel(fig, lada(0.14, 0.74, 0.04), ROTT, 0, 0.56, 0.07).rotation.z = v;
     },
-    // Mysores raketer: järnrör bundet på en lång stång, snett uppåt
-    'iron-rocket-pole'(fig) {
-      sockel(fig, 0.7, 0.3, TRA);
-      for (const z of [-0.08, 0.08]) ror(fig, [0, 0.06, z * 2], [0, 0.56, 0], 0.025, TRA);
-      ror(fig, [-0.62, 0.14, 0], [0.45, 1.05, 0], 0.025, 0xb08a4a);
-      ror(fig, [0.06, 0.76, 0.07], [0.5, 1.135, 0.07], 0.095, 0x55524c, 0.095, true);
-      ror(fig, [0.5, 1.135, 0.07], [0.64, 1.255, 0.07], 0.095, ROTT, 0.005);
-      for (const t of [0.2, 0.38]) ring(fig, 0.11, 0.018, MASSING, t, 0.88 + (t - 0.2) * 0.85, 0.06).rotation.set(0, Math.PI / 2, 0.7, 'ZYX');
-      ror(fig, [0.06, 0.76, 0.07], [-0.2, 0.54, 0.07], 0.1, 0xf29a2e, 0.02);
-    },
     // Elektriskt gatuljus 1882: båglampa på hög stolpe, gnista mellan två kolstavar
     'arc-lamp-post'(fig) {
       sockel(fig, 0.45, 0.35);
@@ -78,17 +68,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
         const v = i * Math.PI / 3, r = i < 6 ? 0.075 : 0;
         skiva(snett, 0.036, 0.04, 0xe08a45, Math.cos(v) * r, Math.sin(v) * r, 0.21, false);
       }
-    },
-    // Bains fax: en pendel som sveper över ett papper
-    'pendulum-fax'(fig) {
-      sockel(fig, 1.0, 0.55, TRA);
-      for (const x of [-0.45, 0.45]) stenDel(fig, lada(0.08, 1.15, 0.08), TRA, x, 0.63, -0.14);
-      stenDel(fig, lada(0.98, 0.09, 0.14), TRA, 0, 1.23, -0.12);
-      ror(fig, [0, 1.2, 0], [0.22, 0.38, 0.04], 0.022, JARN);
-      skiva(fig, 0.13, 0.09, MASSING, 0.19, 0.49, 0.04);
-      ring(fig, 0.82, 0.008, MORKT, 0, 1.2, -0.03, 0.8).rotation.z = -Math.PI / 2 - 0.4;
-      stenDel(fig, lada(0.68, 0.04, 0.36), VITT, 0, 0.14, 0.08);
-      for (let i = 0; i < 3; i++) stenDel(fig, lada(0.44 - i * 0.08, 0.012, 0.035), SVART, -0.04, 0.166, -0.02 + i * 0.1, false);
     },
     // Fonautografen: en stor tratt med ett stift mot en vals
     'phonautograph-funnel'(fig) {
@@ -120,35 +99,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, lada(0.2, 0.08, 0.2), MORKT, 0, 1.23, 0);
       stenDel(fig, new THREE.ConeGeometry(0.1, 0.22, 8), SVART, 0, 0.18, 0, false);
     },
-    // Insulin: en spruta och en ampull
-    'syringe-ampoule'(fig) {
-      sockel(fig, 1.0, 0.4, 0x6f93a8);
-      const s = new THREE.Group(); s.position.set(-0.18, 0.68, 0); s.rotation.z = -0.5; fig.add(s);
-      stenDel(s, stolpe(0.11, 0.11, 0.58, 14), VITT, 0, 0, 0);
-      stenDel(s, stolpe(0.115, 0.115, 0.28, 14), 0x8fd0ea, 0, -0.13, 0, false);
-      stenDel(s, stolpe(0.01, 0.01, 0.25, 6), JARN, 0, -0.45, 0, false);
-      stenDel(s, stolpe(0.03, 0.06, 0.07, 8), JARN, 0, -0.32, 0, false);
-      stenDel(s, lada(0.32, 0.05, 0.12), JARN, 0, 0.31, 0);
-      stenDel(s, stolpe(0.03, 0.03, 0.22, 8), JARN, 0, 0.42, 0);
-      stenDel(s, stolpe(0.09, 0.09, 0.05, 12), JARN, 0, 0.55, 0);
-      stenDel(fig, stolpe(0.15, 0.15, 0.36, 14), 0xe0b54a, 0.34, 0.25, 0.04);
-      stenDel(fig, stolpe(0.152, 0.152, 0.15, 14), VITT, 0.34, 0.24, 0.04, false);
-      stenDel(fig, stolpe(0.07, 0.1, 0.09, 12), VITT, 0.34, 0.47, 0.04);
-      stenDel(fig, stolpe(0.085, 0.085, 0.07, 12), ROTT, 0.34, 0.55, 0.04);
-    },
-    // Pacemakern: en dosa med pulskurva och sladd
-    'pacemaker-box'(fig) {
-      sockel(fig, 0.8, 0.45);
-      stenDel(fig, lada(0.95, 0.74, 0.3), 0xd9d4c6, 0, 0.44, 0);
-      stenDel(fig, lada(0.8, 0.42, 0.02), 0x14351f, 0, 0.55, 0.155);
-      const p = [[-0.37, 0.52], [-0.19, 0.52], [-0.12, 0.6], [-0.06, 0.52], [0.0, 0.72], [0.07, 0.4], [0.13, 0.52], [0.23, 0.59], [0.37, 0.52]];
-      for (let i = 1; i < p.length; i++) ror(fig, [...p[i - 1], 0.18], [...p[i], 0.18], 0.018, 0x7dff8a);
-      for (const x of [-0.24, 0.05]) skiva(fig, 0.07, 0.06, SVART, x, 0.2, 0.17);
-      skiva(fig, 0.045, 0.05, ROTT, 0.3, 0.2, 0.17);
-      ror(fig, [0.2, 0.81, 0], [0.2, 0.95, 0], 0.025, ROTT);
-      ring(fig, 0.14, 0.022, ROTT, 0.34, 0.95, 0, Math.PI);
-      ror(fig, [0.48, 0.95, 0], [0.56, 0.1, 0.05], 0.022, ROTT);
-    },
     // Artemisinin: en kvist sommarmalört med fint delade blad och små gula knoppar
     'wormwood-sprig'(fig) {
       stenDel(fig, stolpe(0.24, 0.18, 0.2, 12), 0xb56a4a, 0, 0.1, 0);
@@ -173,21 +123,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
           new THREE.EdgesGeometry(lada(0.16, 0.12, 0.62 - lager * 0.05)), new THREE.LineBasicMaterial({ color: 0xb7ad97 })));
       });
       for (const x of [-0.17, 0.17]) ror(fig, [x, 0.6, 0.2], [x, 0.6, 0.55], 0.022, MASSING);
-    },
-    // Fiberkabeln: en mantel med ett knippe glödande trådar
-    'glowing-fiber-bundle'(fig) {
-      sockel(fig, 0.6, 0.45);
-      ror(fig, [0, 0.06, 0], [0, 0.55, 0], 0.17, 0x2457a8, 0.17, true);
-      ror(fig, [0, 0.5, 0], [0, 0.6, 0], 0.185, JARN, 0.185, true);
-      const FARG = [0xa9c4cc, 0xc9b3a4, 0xd9cda0, 0xb3c4a6];
-      for (let i = 0; i < 11; i++) {
-        const v = i * 2.4, r = 0.26 + (i % 3) * 0.13;
-        const mitt = [Math.cos(v) * r * 0.4, 0.92, Math.sin(v) * r * 0.4], topp = [Math.cos(v) * r * 1.3, 1.28 - r * 0.45, Math.sin(v) * r * 0.8];
-        ror(fig, [Math.cos(v) * 0.08, 0.6, Math.sin(v) * 0.08], mitt, 0.015, FARG[i % 4]).material.emissive.set(FARG[i % 4]).multiplyScalar(0.4);
-        ror(fig, mitt, topp, 0.015, FARG[i % 4]).material.emissive.set(FARG[i % 4]).multiplyScalar(0.4);
-        const punkt = stenDel(fig, new THREE.SphereGeometry(0.04, 8, 6), FARG[i % 4], ...topp, false);
-        punkt.material.emissive.set(FARG[i % 4]).multiplyScalar(0.7);
-      }
     },
   };
 }
