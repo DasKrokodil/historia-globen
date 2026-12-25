@@ -38,7 +38,8 @@ export function mark(fig, { r = 0.62, rader = 46, varv = 112, hojd, ton, kant = 
   fig.userData.tonarUt = true; // ingen skugga under (js/figurer-mark.js)
   const berakna = (...tal) => {
     const satt = (k, x, z, d) => {
-      const y = hojd(x, z, ...tal), ut = ton(c, x, z, y, ...tal) ?? 1, a = kl(ut) * (kant >= 0.98 ? 1 : 1 - mjuk(kant, 0.98, d + 0.22 * (brus3(x * 5 + 40, z * 5, 3) - 0.5))) * (hav ? mjuk(0, 0.012, y) : 1);
+      const y = hojd(x, z, ...tal), ut = ton(c, x, z, y, ...tal) ?? 1, a = kl(ut) * (kant >= 0.98 ? 1 : 1 - mjuk(kant, Math.min(1, kant + 0.3), d + 0.22 * (brus3(x * 5 + 40, z * 5, 3) - 0.5))) * (hav ? Math.max(mjuk(0, 0.02, y), 0.5 * mjuk(-0.011, 0, y)) : 1);
+      if (hav) c.lerp(farg(0x86a0a0), 1 - mjuk(-0.002, 0.016, y)); // grunt vatten längs stranden
       n.pos.set([x, Math.max(hav ? -0.004 : 0, y), z], k * 3); n.col.set([c.r, c.g, c.b, a], k * 4);
     };
     satt(rader * varv, 0, 0, 0);
@@ -63,39 +64,46 @@ export function vulkan(x, z, { x: x0 = 0, z: z0 = 0, r, h, krater = 0.05, djup =
   if (t >= 1) return 0;
   const v = Math.atan2(dx, dz), a = as(Math.cos(v) * 3.4 + fro + 9, Math.sin(v) * 3.4 + 9, t * 1.3) * 0.65 + as(Math.cos(v) * 7.5 + fro, Math.sin(v) * 7.5 + 20, t * 2) * 0.35;
   const y = h * (1 - t) ** brant, kantY = h * (1 - krater / r) ** brant;
-  const berg = y * (1 - ravin * 1.6 * (1 - a) * mjuk(0, 0.35, t) * (1 - 0.4 * t));
+  const berg = y * (1 - ravin * (0.6 + 2 * brus(Math.cos(v) * 2.2 + fro, Math.sin(v) * 2.2 + 5, t * 3)) * (1 - a) * mjuk(0, 0.35, t) * (1 - 0.4 * t));
   return d < krater ? kantY - djup * (1 - (d / krater) ** 2) : Math.min(berg, kantY * (1 + 0.05 * a));
 }
 
 /**
- * Ett askmoln som en enda yta runt en lodrät axel. profil är [radie, höjd]... nedifrån och upp när molnet är fullvuxet. Ger en funktion (u 0–1, ms).
- * Först stiger en smal pelare med rund topp, sedan breder molnet ut sig.
+ * Ett askmoln som en enda yta. profil är [radie, höjd]... nedifrån och upp när molnet är fullvuxet. Ger en funktion (u 0–1, ms, fot), där fot är
+ * höjden som pelaren står på (kraterns botten). Först stiger en smal pelare med rund topp, sedan breder molnet ut sig och driver lite åt sidan.
+ * bag böjer ut pelaren åt sidan på mitten. Ett tunt dis utanför ytan löser upp konturen.
  */
-export function moln(fig, { x = 0, z = 0, profil, ljus, mork, knopar = 1, varv = 88, rader = 64, driv = 0.00016 }) {
+export function moln(fig, { x = 0, z = 0, profil, ljus, mork, bag = 0, vind = 0.05, varv = 96, rader = 68 }) {
   const n = nat(fig, rader, varv, true, true), c = new THREE.Color(), y0 = profil[0][1], topp = profil.at(-1)[1], stam = profil[0][0];
+  const dis = new THREE.Mesh(n.m.geometry, new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.BackSide })); // nätets normaler pekar inåt
+  dis.material.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = position - normal * 0.03;');
+    s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'diffuseColor.a *= 0.75 * smoothstep(0.05, 0.75, abs(dot(normalize(vNormal), normalize(vViewPosition))));\n#include <opaque_fragment>');
+  };
+  dis.frustumCulled = false; fig.add(dis);
   const kurva = new THREE.CatmullRomCurve3(profil.map(([a, b]) => new THREE.Vector3(a, b, 0)), false, 'centripetal').getSpacedPoints(rader - 1);
   let forra = null;
-  return (u, tid) => {
-    n.m.visible = u > 0.02; if (!n.m.visible) return;
-    const ms = Math.round(tid / 50) * 50, nyckel = `${u.toFixed(3)},${ms}`; if (nyckel === forra) return; forra = nyckel; // högst 20 bilder i sekunden, som är lugnt nog för rök
+  return (u, tid, fot = y0) => {
+    n.m.visible = dis.visible = u > 0.02; if (!n.m.visible) return;
+    const ms = Math.round(tid / 50) * 50, nyckel = `${u.toFixed(3)},${ms},${fot.toFixed(3)}`; if (nyckel === forra) return; forra = nyckel; // högst 20 bilder i sekunden, som är lugnt nog för rök
     const stig = mjuk(0, 0.72, u), bred = mjuk(0.42, 1, u), P = kurva.map((p, i) => {
-      const s = i / (rader - 1), smal = stam * (1 + 0.9 * s) * Math.sqrt(Math.max(0, 1 - Math.max(0, (s - 0.82) / 0.18) ** 2)); // den unga pelaren
-      return [Math.max(0.0001, mix(smal, Math.max(0, p.x), bred)) * mjuk(0, 0.12, u), y0 + mix(s * (topp - y0), p.y - y0, bred) * Math.max(0.03, stig)];
+      const s = i / (rader - 1), v = Math.max(0, (s - 0.78) / 0.22) * Math.PI / 2, smal = stam * (1 + 1.3 * mjuk(0.05, 0.9, s)) * Math.cos(v), upp = v ? 0.88 + 0.12 * Math.sin(v) : s * 0.88 / 0.78; // den unga pelaren med rund topp
+      return [Math.max(0.0001, mix(smal, Math.max(0, p.x), bred)) * mjuk(0, 0.12, u), y0 + mix(upp * (topp - y0), p.y - y0, bred) * Math.max(0.03, stig)];
     });
     let lang = 0;
     P.forEach(([r, y], i) => {
-      const f = P[Math.max(0, i - 1)], e = P[Math.min(rader - 1, i + 1)], tr = e[0] - f[0], ty = e[1] - f[1], l = Math.hypot(tr, ty) || 1, nr = ty / l, ny = -tr / l;
+      const f = P[Math.max(0, i - 1)], e = P[Math.min(rader - 1, i + 1)], tr = e[0] - f[0], ty = e[1] - f[1], l = Math.hypot(tr, ty) || 1, nr = ty / l, ny = -tr / l, h = kl((y - y0) / (topp - y0)), sned = vind * h * h + bag * Math.sin(Math.PI * kl(h * 1.35));
       lang += Math.hypot(r - f[0], y - f[1]);
       for (let k = 0; k < varv; k++) {
-        const v = k / varv * Math.PI * 2, sn = Math.sin(v), cs = Math.cos(v), q = 6.5 * knopar, w = lang * q - ms * driv * 9;
-        const stor = knopp(sn * r * q + 31, cs * r * q + 17, w), liten = knopp(sn * r * q * 2.3 + 5, cs * r * q * 2.3 + 51, w * 2.3), b = Math.sqrt(stor) * 0.7 + Math.sqrt(liten) * 0.3; // runda bolmar med djupa veck
-        const ut = (b - 0.45) * Math.min(0.15, 0.02 + r * 0.95) * mjuk(0, 0.06, i / rader), rr = Math.max(0, r + ut * nr), j = i * varv + k;
-        n.pos.set([x + sn * rr, y + ut * ny, z + cs * rr], j * 3);
-        const s = kl(-0.35 + 1.5 * b + 0.22 * ny); blanda(c, mork, [ljus, s]);
-        n.col.set([c.r, c.g, c.b, mjuk(0, 0.05, i / rader)], j * 4);
+        const v = k / varv * Math.PI * 2, sn = Math.sin(v), cs = Math.cos(v), w = lang * 6.5 - ms * 0.0014, ro = r * (1 + 0.2 * mjuk(0.08, 0.3, r) * Math.sin(v + 0.8) + 0.12 * mjuk(0.08, 0.3, r) * Math.sin(2 * v + 2)); // inte helt runt
+        const a = sn * r * 6.5, d = cs * r * 6.5, b = Math.sqrt(knopp(a + 31, d + 17, w)) * 0.6 + Math.sqrt(knopp(a * 2 + 5, d * 2 + 51, w * 2)) * 0.3 + brus(a * 4 + 9, d * 4 + 3, w * 4) * 0.1; // bolmar i tre storlekar
+        const ut = (b - 0.5) * Math.min(0.12, 0.012 + r * 0.8) * mjuk(0, 0.16, i / rader) * mjuk(1, 0.93, i / rader), rr = Math.max(0, ro + ut * nr), j = i * varv + k;
+        n.pos.set([x + sned + sn * rr, y + ut * ny + (fot - y0) * (1 - h) ** 6, z + cs * rr], j * 3);
+        const s = kl(-0.28 + 1.25 * b + 0.34 * ny + 0.12 * h); blanda(c, mork, [ljus, s]);
+        n.col.set([c.r, c.g, c.b, mjuk(0, 0.07, i / rader)], j * 4);
       }
     });
-    const sista = P.at(-1); n.pos.set([x, sista[1] + 0.01, z], rader * varv * 3); blanda(c, mork, [ljus, 0.8]); n.col.set([c.r, c.g, c.b, 1], rader * varv * 4);
+    const sista = P.at(-1); n.pos.set([x + vind, sista[1], z], rader * varv * 3); blanda(c, mork, [ljus, 0.8]); n.col.set([c.r, c.g, c.b, 1], rader * varv * 4);
     n.klar();
   };
 }
