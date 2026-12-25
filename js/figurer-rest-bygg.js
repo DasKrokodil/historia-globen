@@ -98,16 +98,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       box(fig, 0.14, 0.05, 0.06, GRA, 0, 0.74, 0);
       for (const s of [-1, 1]) ror(fig, [s * 0.08, 0.56, 0], [0, 0.72, 0], 0.01, GRA);
     },
-    // Potalapalatset som det började byggas 1645: det vita palatset på Röda berget
-    'white-hill-palace'(fig) {
-      cyl(fig, 0.48, 0.68, 0.34, 0x8f6a4c, 0, 0.17, 0, 9).scale.z = 0.6;
-      platt(fig, [[-0.48, 0], [0.48, 0], [0.45, 0.3], [-0.45, 0.3]], 0.34, VITT, 0, 0.34, 0);
-      platt(fig, [[-0.27, 0], [0.27, 0], [0.25, 0.23], [-0.25, 0.23]], 0.29, VITT, 0, 0.64, 0);
-      for (const [b, y] of [[0.92, 0.66], [0.52, 0.89]]) box(fig, b, 0.04, b > 0.6 ? 0.36 : 0.31, 0x7a2f26, 0, y, 0);
-      for (let r = 0; r < 2; r++) for (let i = 0; i < 9; i++) box(fig, 0.035, 0.055, 0.01, MORKT, -0.36 + i * 0.09, 0.43 + r * 0.12, 0.172, false);
-      for (let i = 0; i < 5; i++) box(fig, 0.035, 0.055, 0.01, MORKT, -0.18 + i * 0.09, 0.76, 0.147, false);
-      for (const [a, b] of [[[0.38, 0.02, 0.42], [-0.1, 0.18, 0.34]], [[-0.1, 0.18, 0.34], [0.2, 0.34, 0.22]]]) ror(fig, a, b, 0.025, STEN);
-    },
     // Si-o-se-pol: lång stenbro med två rader spetsbågar över floden
     'many-arch-bridge'(fig) {
       box(fig, 1.35, 0.04, 0.5, VATTEN, 0, 0.02, 0, false);
@@ -154,21 +144,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       }
       for (const x of [-0.57, 0.57]) for (const z of [-0.11, 0.11]) { box(fig, 0.11, 0.48, 0.08, STEN, x, 0.28, z); box(fig, 0.13, 0.035, 0.1, STEN, x, 0.53, z); }
     },
-    // Stora Buddhan i Tōdai-ji: sittande i meditationsställning på lotustron med gloria
-    'seated-great-buddha'(fig) {
-      const brons = 0x6b5a3a, ljus = 0x86704a;
-      bas(fig, 0.95, 0.7);
-      cyl(fig, 0.42, 0.34, 0.1, ljus, 0, 0.11, 0, 16);
-      for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; kon(fig, 0.065, 0.14, 0xa8884e, Math.sin(a) * 0.39, 0.18, Math.cos(a) * 0.39, 5, false); }
-      stenDel(fig, new THREE.SphereGeometry(0.33, 14, 9), brons, 0, 0.27, 0.02, false).scale.set(1.1, 0.34, 0.85);
-      cyl(fig, 0.14, 0.23, 0.4, brons, 0, 0.51, -0.04, 12, false);
-      for (const s of [-1, 1]) { bage(fig, [[s * 0.15, 0.68, -0.04], [s * 0.27, 0.48, 0.02], [s * 0.22, 0.36, 0.14], [s * 0.06, 0.37, 0.22]], 0.052, brons, 16); }
-      stenDel(fig, new THREE.SphereGeometry(0.135, 14, 10), ljus, 0, 0.87, -0.02, false).scale.y = 1.12;
-      kupol(fig, 0.135, 0x3d3324, 0, 0.91, -0.03);
-      kupol(fig, 0.065, 0x3d3324, 0, 1.02, -0.03);
-      for (const s of [-1, 1]) box(fig, 0.03, 0.09, 0.03, ljus, s * 0.135, 0.85, -0.02, false);
-      stenDel(fig, new THREE.TorusGeometry(0.35, 0.028, 6, 32), GULD, 0, 0.82, -0.2, false);
-    },
     // Tornet i Pisa: runt vitt klocktorn med arkader, lutande
     'leaning-tower'(fig) {
       bas(fig, 0.8, 0.7, GRONT);
@@ -197,22 +172,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       cyl(fig, 0.035, 0.035, 0.13, ROTT, -0.15, 0.33, 0, 10);
       for (const x of [-0.27, 0.13]) cyl(fig, 0.008, 0.008, 0.32, MORKT, x, 0.34, 0, 5, false);
     },
-    // Aztekernas solsten: rund skiva med ett ansikte i mitten, fyra fält och taggar runt om
-    'aztec-sun-disc'(fig) {
-      const s = 0xa89a85, m = 0x6f665a;
-      bas(fig, 0.7, 0.3);
-      const g = grupp(fig, 0, 0.6, 0);
-      const skiva = (r, d, farg, z) => { cyl(g, r, r, d, farg, 0, 0, z, 32).rotation.x = Math.PI / 2; };
-      skiva(0.54, 0.12, s, 0);
-      for (const r of [0.48, 0.34]) stenDel(g, new THREE.TorusGeometry(r, 0.018, 6, 40), m, 0, 0, 0.065, false);
-      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; platt(g, [[-0.05, 0.34], [0.05, 0.34], [0, 0.48]], 0.02, 0x8a7d6a, 0, 0, 0.07, false).rotation.z = a; }
-      for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; box(g, 0.03, 0.03, 0.02, m, Math.sin(a) * 0.41, Math.cos(a) * 0.41, 0.065, false); }
-      for (const x of [-1, 1]) for (const y of [-1, 1]) box(g, 0.11, 0.11, 0.035, 0xbfb29c, x * 0.14, y * 0.14, 0.075);
-      skiva(0.11, 0.06, 0xbfb29c, 0.08);
-      for (const x of [-0.035, 0.035]) box(g, 0.035, 0.018, 0.015, MORKT, x, 0.025, 0.115, false);
-      box(g, 0.055, 0.02, 0.015, MORKT, 0, -0.035, 0.115, false);
-      box(g, 0.03, 0.05, 0.015, 0x8a5a4a, 0, -0.07, 0.115, false);
-    },
     // Ambumstenen: liten blank mörk stenfigur, sittande med lång nos och armar runt en rund kropp
     'ambum-figure'(fig) {
       const s = 0x4f4a44, m = 0x3b3732;
@@ -227,22 +186,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
         stenDel(fig, new THREE.SphereGeometry(0.022, 8, 6), MORKT, 0.07, 1.01, z * 0.54, false);
       }
       klot(0.03, 0.15, 0.13, 1.5, 0.5, 1.2);
-    },
-    // Sjigiridolen: hög smal träplanka med ansikte överst, sicksackmönster och fler ansikten längs kroppen
-    'larch-idol'(fig) {
-      const t = 0x8a6238;
-      bas(fig, 0.55, 0.4, GRONT);
-      platt(fig, [[-0.11, 0], [0.11, 0], [0.14, 0.4], [0.13, 1.22], [-0.13, 1.22], [-0.14, 0.4]], 0.08, t, 0, 0.06, 0);
-      platt(fig, [[-0.06, 0], [0.06, 0], [0.13, 0.11], [0.12, 0.24], [0.04, 0.31], [-0.04, 0.31], [-0.12, 0.24], [-0.13, 0.11]], 0.11, 0x9c7244, 0, 1.28, 0);
-      for (const x of [-0.05, 0.05]) box(fig, 0.05, 0.022, 0.015, MORKT, x, 1.47, 0.06, false);
-      box(fig, 0.022, 0.1, 0.02, MORKT, 0, 1.425, 0.06, false);
-      stenDel(fig, new THREE.TorusGeometry(0.028, 0.009, 5, 12), MORKT, 0, 1.34, 0.062, false);
-      for (const y of [0.3, 0.72, 1.14]) for (const dy of [0, 0.065]) for (let i = 0; i < 4; i++) ror(fig, [-0.12 + i * 0.06, y + dy + (i % 2) * 0.05, 0.045], [-0.06 + i * 0.06, y + dy + ((i + 1) % 2) * 0.05, 0.045], 0.008, MORKT);
-      for (const y of [0.56, 0.99]) {
-        for (const x of [-0.04, 0.04]) box(fig, 0.035, 0.016, 0.012, MORKT, x, y, 0.043, false);
-        box(fig, 0.014, 0.05, 0.012, MORKT, 0, y - 0.03, 0.043, false);
-        box(fig, 0.06, 0.015, 0.012, MORKT, 0, y - 0.085, 0.043, false);
-      }
     },
   };
 }
