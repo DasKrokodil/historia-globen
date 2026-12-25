@@ -11,7 +11,7 @@ import { mjukt, slump } from './figurer-omgang6.js';
 const RX = [Math.PI / 2, 0, 0], RZ = [0, 0, Math.PI / 2];
 
 /** En sluten kropp längs en kurva: radien går mjukt mellan värdena i radier, och tvärsnittet kan plattas till med platt. */
-function svep(punkter, radier, n = 48, m = 20, platt = 1) {
+export function svep(punkter, radier, n = 48, m = 20, platt = 1) {
   const k = new THREE.CatmullRomCurve3(punkter.map(p => V(...p))), f = k.computeFrenetFrames(n, false), pos = [], uv = [], ix = [];
   const rad = t => { const x = t * (radier.length - 1), i = Math.min(radier.length - 2, Math.floor(x)), u = x - i, s = u * u * (3 - 2 * u); return radier[i] * (1 - s) + radier[i + 1] * s; };
   for (let i = 0; i <= n; i++) { const c = k.getPointAt(i / n), r = rad(i / n); for (let j = 0; j <= m; j++) { const v = j / m * TV, p = c.clone().addScaledVector(f.normals[i], Math.cos(v) * r).addScaledVector(f.binormals[i], Math.sin(v) * r * platt); pos.push(p.x, p.y, p.z); uv.push(j / m, i / n); } }
@@ -20,7 +20,7 @@ function svep(punkter, radier, n = 48, m = 20, platt = 1) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); return g;
 }
 /** Låg, ojämn mark eller sten som små fynd ligger på. */
-function hall(fig, namn, farg, b, h, d, fro) {
+export function hall(fig, namn, farg, b, h, d, fro) {
   const g = ojamn(new THREE.SphereGeometry(1, 60, 36), 0.05, 3, fro), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) * b, (Math.min(p.getY(i), 0.4) + 0.75) * h / 1.15, p.getZ(i) * d); g.computeVertexNormals(); return del(fig, g, yta(namn, { farg, korn: 1.6, flack: 0.45 }), 0, 0, 0);
 }
 
