@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, arVid, tidForAr, raknaUt, skuggtid, skurtid, kameraVid, vridningar } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, strakVid, kantVid, bage, underBanan, arVid, tidForAr, raknaUt, skuggtid, skurtid, kameraVid, vridningar } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -597,8 +597,24 @@ test('Tjernobyl 1986: källans första dagar per land, slöjan når platserna i 
   assert.equal(dagVid(platser, [30.1, 51.39]).tat, 1);
   assert.equal(dagVid(platser, [60, 60]).tat, 0); // långt från alla platser finns ingen slöja
   const dag = ms => (ms - tr.play[0]) / (tr.play[1] - tr.play[0]) * tr.hours / 24;
-  assert.equal(dag(post.steps[1].at), 1.5); // steget om den 27 april
-  assert.equal(dag(post.steps[2].at), 5);   // månadsskiftet
+  assert.equal(dag(post.steps[2].at), 1); // steget om den 27 april börjar när klockan slår om till den dagen
+  assert.equal(dag(post.steps[3].at), 5);   // månadsskiftet
+  // Kraftverket på nära håll (#4904): båda explosionerna hinner ses innan kameran backar, och den är tillbaka när slöjan når de första platserna
+  const { blasts: [forsta, andra], out: [ut, borta] } = tr.plant;
+  assert.ok(andra - forsta >= 400 && ut - andra >= 2000 && borta <= post.steps[2].at && post.steps[0].text.sv.includes('två explosioner'));
+  // Slöjan växer sammanhängande från verket: dagen minskar aldrig på vägen mot Hrodna och Brest, och den flyttar ingen mätort till ett tidigare datum än i källan
+  const mal = tr.plant.toward.map(i => platser[i]), nar = at => Math.min(dagVid(platser, at).dag, strakVid(platser[0], mal, at));
+  for (const m of mal) {
+    const vag = Array.from({ length: 41 }, (_, i) => nar([0, 1].map(k => platser[0].at[k] + (m.at[k] - platser[0].at[k]) * i / 40)));
+    assert.ok(vag.every((d, i) => !i || d >= vag[i - 1] - 0.02), `${m.at}: ${vag.map(d => d.toFixed(2))}`);
+  }
+  tr.rows.forEach((r, i) => assert.ok(!i || nar(platser[i].at) >= Math.min(r[2], dagVid(platser, platser[i].at).dag) - 0.01, `${platser[i].at}: ${nar(platser[i].at)} före ${r[2]}`));
+});
+
+test('Slöjans kant dras runt ytan men inte runt små hål inuti den', () => {
+  const W = 30, tat = Array.from({ length: W * W }, (_, i) => { const x = i % W, y = (i - x) / W; return x > 3 && x < 26 && y > 3 && y < 26 && !(x === 15 && y === 15) ? 1 : 0; }), kant = kantVid(tat, W, 0.3);
+  assert.equal(kant[15 * W + 15], 0); assert.equal(kant[15 * W + 16], 0); // hålet och rutan bredvid
+  assert.equal(kant[4 * W + 4], 1); assert.equal(kant[0], 1);
 });
 
 test('Samalas 1257: spannet visas i stället för ett datum, askan går från vulkanen och ut, och takten sägs vara ritad (#4739)', () => {

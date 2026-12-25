@@ -143,6 +143,25 @@ export function dagVid(platser, at, nara = 250, borta = 600) {
   return { dag: summa / vikt, tat: 1 - mjuk(nara, borta, minst) };
 }
 
+/** Dagen då en slöja som drar från källan mot platserna i mal ({ at, dag }) senast har nått [lon, lat]: den växer sammanhängande längs vägen, och senare vid sidan av den. Utanför stråken ett stort tal. */
+export function strakVid(kalla, mal, [lon, lat]) {
+  const bredd = Math.cos(kalla.at[1] * RAD), km = 6371 * RAD, plan = ([lo, la]) => [(lo - kalla.at[0]) * bredd * km, (la - kalla.at[1]) * km], [px, py] = plan([lon, lat]);
+  return Math.min(...mal.map(m => {
+    const [x, y] = plan(m.at), u = kl((px * x + py * y) / (x * x + y * y)), bort = Math.hypot(px - x * u, py - y * u);
+    return kalla.dag + (m.dag - kalla.dag) * u + Math.max(0, bort - 30 - 70 * u) / 12;
+  }));
+}
+/** Var slöjans kant ska dras (1) och inte (0): små hål i mitten, där det bara saknas en mätplats i närheten, får ingen linje, för de ser annars ut som märkta platser. tat är rutornas täthet, W rutor per rad. */
+export function kantVid(tat, W, grans) {
+  const H = tat.length / W, ute = new Uint8Array(tat.length), ko = [], ta = (x, y) => { const i = y * W + x; if (x >= 0 && y >= 0 && x < W && y < H && !ute[i] && tat[i] < grans) { ute[i] = 1; ko.push(i); } };
+  for (let x = 0; x < W; x++) { ta(x, 0); ta(x, H - 1); }
+  for (let y = 0; y < H; y++) { ta(0, y); ta(W - 1, y); }
+  while (ko.length) { const i = ko.pop(), x = i % W, y = (i - x) / W; ta(x + 1, y); ta(x - 1, y); ta(x, y + 1); ta(x, y - 1); }
+  const kant = new Uint8Array(tat.length).fill(1), RUNT = 4;
+  tat.forEach((q, i) => { if (q >= grans || ute[i]) return; const x = i % W, y = (i - x) / W; for (let b = Math.max(0, y - RUNT); b <= Math.min(H - 1, y + RUNT); b++) for (let a = Math.max(0, x - RUNT); a <= Math.min(W - 1, x + RUNT); a++) kant[b * W + a] = 0; });
+  return kant;
+}
+
 // ---------- Skuggan av en pinne på en rund jord (skugga.js), i ett snitt med jordens mitt i origo och solen rakt uppåt ----------
 /** Pinnen står vinkeln v (radianer) åt vänster från platsen där solen står rakt över. Ger dess fot, topp och punkten på marken där skuggan slutar. */
 export function pinnen(v, radie, langd) {
