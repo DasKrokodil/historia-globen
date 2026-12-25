@@ -532,6 +532,24 @@ def bildsok_sok(handelser, val, rot=None, klient=None, logg=print):
     return poster
 
 
+# Sekunder före varje nytt varv när Commons sökmotor är överbelastad (cirrussearch-too-busy-error) eller stoppar oss
+BILDSOK_OMTAG = (60, 180, 300, 600)
+
+
+def bildsok_sok_alla(handelser, val, om=False, rot=None, klient=None, logg=print, sleep=time.sleep):
+    """Söker händelserna och tar sedan om bara dem som stoppades, med längre och längre väntan. Returnerar id:n som ändå stoppades."""
+    kvar = bildsok_att_soka(handelser, rot, om=om)
+    for vanta in (0, *BILDSOK_OMTAG):
+        if not kvar:
+            break
+        if vanta:
+            logg(f'Commons sökning stoppades för {len(kvar)} händelser. Väntar {vanta} s och söker om dem.')
+            sleep(vanta)
+        bildsok_sok(kvar, val, rot, klient=klient, logg=logg)
+        kvar = bildsok_att_soka(kvar, rot)  # bara de som stoppades (ej_hamtad)
+    return [h['id'] for h in kvar]
+
+
 def skriv_bildsok_manifest(mapp, val, handelser, index=None, rot=None, idag=None):
     """bildsok.json: för varje sökt händelse kandidaterna med licensklass, upphovsperson och filsida, och vilka som hämtades."""
     rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
@@ -2433,7 +2451,7 @@ ALLT_KVAR = [
 ]
 
 
-BILDSOK_PER_HANDELSE = 4
+BILDSOK_PER_HANDELSE = 8
 
 
 def las_bildsok_lista(fil):
@@ -2651,6 +2669,13 @@ def saknas_orsak(skal):
     return 'agent'
 
 
+def stoppade_sokningar(index, gren):
+    """Händelserna vars bildsökning stoppades, som rader i sammanfattningen. Utan gren tas de av samma knapp igen (HTTP 429 ger orsaken
+    'igen'); finns en gren hoppas omgången över, och då behövs en ny lista med bara dem."""
+    skal = 'sökningen på Commons stoppades, en ny lista behövs' if gren else 'sökningen på Commons avbröts: sökmotorn var upptagen'
+    return [{'ref': i, 'status': 'ej sökt', 'skal': skal} for i in (index or {}).get('sokning_stoppad', [])]
+
+
 def _md(text):
     """Text från nätet i en punktlista: ingen Markdown, HTML eller radbrytning slinker igenom."""
     return re.sub(r'[`<>|\[\]*\s]+', ' ', str(text)).strip()[:300]
@@ -2780,7 +2805,7 @@ def _indata_kor(env, kor, frag_gren, idag, logg, las, sida):
             index = None if fanns else las(n)
             filer = (index or {}).get('filer', [])
             omgangar.append({'namn': n, 'arg': arg, 'fanns': fanns, 'gren': gren,
-                             'ej': [f for f in filer if f.get('status') != 'ok'],
+                             'ej': [f for f in filer if f.get('status') != 'ok'] + stoppade_sokningar(index, gren),
                              # hämtat men inte pushat, eller ett fel utan register: något annat än en fil som saknas
                              'trasig': not gren and (any(f.get('status') == 'ok' for f in filer) or (index is None and kod != 0))})
         pushade = [f'inkommande/{o["namn"]}' for o in omgangar if o['gren'] and not o['fanns']]
@@ -2878,7 +2903,7 @@ def main(argv=None):
         poster += bildbacklogg()
     if a.bildkandidater:
         poster += bildkandidater(region=a.region, per_handelse=a.per_handelse, hoppa_over=redan_hamtade(a.ut))
-    sokta = []
+    sokta, stoppade = [], []
     if a.bildsok:
         if a.push:
             try:
@@ -2894,7 +2919,7 @@ def main(argv=None):
         print(f'{len(sokta)} händelser saknar bild ({a.bildsok}); {len(att_soka)} behöver sökas på Commons.')
         if att_soka:
             try:
-                bildsok_sok(att_soka, a.bildsok)
+                stoppade = bildsok_sok_alla(att_soka, a.bildsok, om=a.sok_om)
             except KeyboardInterrupt:
                 print('\nAvbrutet. Det som redan är sökt är sparat; kör samma kommando igen för att fortsätta.')
                 return 130
@@ -2991,6 +3016,10 @@ def main(argv=None):
         skriv_bildsok_manifest(mapp, a.bildsok, sokta)
         print(f'Inga kandidater att hämta för {a.bildsok}: antingen saknar händelserna fria kandidater eller så har sökningen stoppats (ej_hamtad). '
               f'Läget står i {mapp / BILDSOK_MANIFEST}; kör samma kommando igen senare om sökningen stoppades.')
+        if stoppade:
+            skriv_index(mapp, dict(las_index(mapp), sokning_stoppad=stoppade))
+            print(f'Sökningen stoppades för {len(stoppade)} händelser: {", ".join(stoppade)}.')
+            return 1
         return 0
     if not poster:
         ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --huvudstader-sedan, --teman, --lander, --regionkort, --jordens-historia, --jordens-arter, --bildbacklogg, --bildkandidater, --bildsok eller --artbilder (eller så finns inget kvar att hämta)')
@@ -3073,6 +3102,8 @@ def main(argv=None):
             skriv_jord_manifest(mapp, index)
         if a.bildsok:
             skriv_bildsok_manifest(mapp, a.bildsok, sokta, index)
+            index['sokning_stoppad'] = stoppade
+            skriv_index(mapp, index)
         if a.artbilder:
             skriv_artbilder_manifest(mapp, artsok, index)
         if a.lander:
@@ -3138,7 +3169,7 @@ def main(argv=None):
             return 2
     elif a.push:
         print('Inget hämtades, så inget pushades.')
-    return 0 if not index['filer'] or all(f.get('status') == 'ok' for f in index['filer']) else 1
+    return 0 if not index.get('sokning_stoppad') and all(f.get('status') == 'ok' for f in index['filer']) else 1
 
 
 if __name__ == '__main__':

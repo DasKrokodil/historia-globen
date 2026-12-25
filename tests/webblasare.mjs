@@ -4096,12 +4096,11 @@ async function run(browser, vp) {
     }
   });
   await check('Provläget Animationer (?prova=animationer): klotet går att vrida och zooma efter animationen, och Stäng ger tillbaka vyn (#4901)', async () => {
-    for (const id of ['ibn-battuta-resa', 'slaget-vid-crecy-1346', 'vesuvius-79', 'tjernobylkatastrofen', 'slaget-vid-midway']) { // en resa, en förstorad skiss, ett litet område och två närbilder av 3D-figurer (Midway i försöket krig3d)
-      const prov = id === 'slaget-vid-midway' ? 'animationer,krig3d' : 'animationer';
+    for (const id of ['ibn-battuta-resa', 'slaget-vid-crecy-1346', 'vesuvius-79', 'tjernobylkatastrofen', 'slaget-vid-midway']) { // en resa, en förstorad skiss, ett litet område och två närbilder av 3D-figurer (Midway i 3D)
       const { tp, tctx, errs } = await touchPage(vp);
       try {
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
-        await tp.goto(`${BASE}?prova=${prov}&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).waitFor({ state: 'visible', timeout: T.load });
         /** Kamerans läge när det har stått stilla i en halv sekund. */
@@ -4196,7 +4195,7 @@ async function run(browser, vp) {
       { id: 'slaget-vid-crecy-1346', scen: 'strid' },
       { id: 'slaget-vid-nagashino-1575', scen: 'strid' },
       { id: 'slaget-vid-isandlwana', scen: 'strid', ar: 1879 },
-      { id: 'slaget-vid-midway', scen: 'strid', ar: 1942 },
+      { id: 'slaget-vid-midway', scen: 'sjoslag', ar: 1942, figur: true },
       { id: 'slaget-vid-cannae', scen: 'slagfalt', ar: -215, figur: true },
       { id: 'slaget-vid-hattin', scen: 'slagfalt', ar: 1187, figur: true },
       { id: 'sjoslaget-vid-hansan', scen: 'slagfalt', ar: 1592, figur: true },
@@ -4232,9 +4231,13 @@ async function run(browser, vp) {
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },
       { id: 'digerdoden', scen: 'spridning', ar: 1346 },
+      { id: 'gutenberg', scen: 'spridning', ar: 1440 },
+      { id: 'wright', scen: 'flygningar', ar: 1903 },
+      { id: 'jenners-vaccin', scen: 'spridning', ar: 1796 },
       { id: 'cai-lun-papper', scen: 'spridning', ar: 105 },
       { id: 'www', scen: 'spridning', ar: 1989 },
       { id: 'justinianska-pesten-541', scen: 'spridning', ar: 541 },
+      { id: 'pesten-i-rom-1656', scen: 'spridning', ar: 1656 },
       { id: 'morses-telegraf-washington-baltimore-1844', scen: 'signal' },
       { id: 'chappes-telegraf-paris-lille', scen: 'signal', ar: 1794 },
       { id: 'telstar-1-1962', scen: 'satellit' },
@@ -4458,6 +4461,41 @@ async function run(browser, vp) {
       await tp.locator('#prova-ord').waitFor({ state: 'hidden', timeout: T.step });
       await tp.locator('#prova-ord-oppna').click();
       await tp.locator('#prova-ord[open]').waitFor({ timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+  await check('Myten och källorna (#4977): bara i provläget, samling, två bilder, kort utan bild, fokus och faktarutans bild, utan sidledsrullning', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
+      await ladda(BASE);
+      if (await tp.locator('#btn-myter').count()) throw new Error('vyn finns utan provläget');
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await ladda(`${BASE}?prova=missforstand`);
+      const oppna = tp.locator('#prova-note .prova-off').last(), d = tp.locator('#prova-myt');
+      await tp.locator('#btn-myter').waitFor({ state: 'attached', timeout: T.load });
+      await oppna.click();
+      await tp.locator('#prova-myt[open]').waitFor({ timeout: T.step });
+      const skick = () => d.evaluate(x => ({ bred: x.scrollWidth > x.clientWidth, nycklar: (x.textContent.match(/prova\.myt\.\w+|undefined/g) ?? []).join() }));
+      const samling = await skick();
+      if (samling.bred || samling.nycklar) throw new Error(`samlingen: ${JSON.stringify(samling)}`);
+      // En myt utan bilder: kortet är bara text
+      await d.locator('[data-myt="cheopspyramiden-byggdes-av-slavar"]').click();
+      if (await d.locator('.prova-myt-scen').count() || !await d.locator('.prova-myt-kropp.utan h3').count()) throw new Error('kortet utan bild visar en jämförelse');
+      await d.locator('[data-alla]').click();
+      const id = 'pestdoktorns-nabbmask';
+      await d.locator(`[data-myt="${id}"]`).click();
+      await tp.waitForFunction(() => { const b = [...document.querySelectorAll('#prova-myt .prova-myt-ram img')]; return b.length === 2 && b.every(x => x.complete && x.naturalWidth > 0 && x.alt); }, null, { timeout: T.load });
+      await d.locator('.prova-myt-par small a').nth(1).waitFor({ timeout: T.load });
+      const kort = await skick();
+      if (kort.bred || kort.nycklar || !await d.locator('.prova-myt-kallor a').count()) throw new Error(`kortet: ${JSON.stringify(kort)}`);
+      await d.locator('[data-alla]').click();
+      if (await tp.evaluate(() => document.activeElement.dataset.myt) !== id) throw new Error('fokus går inte tillbaka till kortet');
+      await tp.keyboard.press('Escape');
+      await d.waitFor({ state: 'hidden', timeout: T.step });
+      if (!await oppna.evaluate(x => x === document.activeElement)) throw new Error('fokus går inte tillbaka till knappen');
+      await oppna.click(); await d.locator(`[data-myt="${id}"]`).click(); await d.locator('[data-glob]').click();
+      await tp.locator('#detail .prova-myt-mini').waitFor({ state: 'attached', timeout: T.load });
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });

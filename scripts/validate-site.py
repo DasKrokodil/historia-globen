@@ -1144,8 +1144,8 @@ if moments:
         serie = m.get('events', [])
         if (m.get('scene') in ('serie', 'samtidighet')) != bool(serie):
             err(f'data/moments.json: animationen {mid}: events hör till scenerna serie och samtidighet')
-        if m.get('duration', 0) > (45000 if m.get('scene') == 'slagfalt' else 30000) and m.get('scene') != 'rutt':
-            err(f'data/moments.json: animationen {mid}: bara en rutt får vara längre än 30 000 millisekunder (#4901), och ett slag i scenen slagfalt högst 45 000 (#4925)')
+        if m.get('duration', 0) > (45000 if m.get('scene') in ('slagfalt', 'sjoslag') else 30000) and m.get('scene') != 'rutt':
+            err(f'data/moments.json: animationen {mid}: bara en rutt får vara längre än 30 000 millisekunder (#4901), och ett slag i scenerna slagfalt och sjoslag högst 45 000 (#4925)')
         if m.get('duration', 0) > 20000 and not (serie or m.get('scene') == 'rutt' or m.get('scene') == 'minne' or m.get('tragedy')):
             err(f'data/moments.json: animationen {mid}: bara en rutt, en serie eller samtidighet, en stilla scen eller en katastrof får vara längre än 20 000 millisekunder')
         if serie:
@@ -1511,6 +1511,10 @@ if quiz_path.is_file():
         quiz = None
         err(f'data/quiz.json: går inte att läsa ({e})')
     if quiz is not None:
+        validate_schema_file('data/quiz.json', quiz, 'quiz.schema.json')
+        ute = set(quiz.get('exclude', []))
+        for i in sorted(ute - set(ev_ids)):
+            err(f'data/quiz.json (exclude): händelsen {i} finns inte i events.json')
         seen = set()
         for q in quiz.get('questions', []):
             qid = q.get('id', '?')
@@ -1527,6 +1531,8 @@ if quiz_path.is_file():
             for i in q.get('events', []):
                 if i not in ev_ids:
                     err(f'data/quiz.json ({qid}): händelsen {i} finns inte i events.json')
+                if i in ute:
+                    err(f'data/quiz.json ({qid}): händelsen {i} står i exclude och får inte användas i quizet')
             if 'minGap' in q:
                 mg = q['minGap']
                 if q.get('kind') not in ('first', 'order') or not isinstance(mg, int) or isinstance(mg, bool) or not 2 <= mg <= 49:

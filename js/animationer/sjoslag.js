@@ -1,5 +1,5 @@
-// Animationen sjoslag (#4904): försöket med ett slag i 3D, bara i provläget ?prova=animationer,krig3d. Midway på förmiddagen den 4 juni 1942 som fyra
-// korta scener på en bit öppet hav, en per steg i data/prova-krig3d.json: planen startar, torpedplanen anfaller lågt, störtbombplanen letar och dyker. Dis
+// Animationen sjoslag (#4904): slaget vid Midway på förmiddagen den 4 juni 1942 som fyra
+// korta scener på en bit öppet hav, en per steg i data/moments.json: planen startar, torpedplanen anfaller lågt, störtbombplanen letar och dyker. Dis
 // drar förbi vid varje scenbyte. Skeppens och planens lägen är tecknade; norr är bort från betraktaren. Ett plan som skjuts ned sjunker mot vattnet i rök
 // och försvinner, och då ritas ingen besättning. Inget blinkar. Slutbilden är de tre brinnande fartygen. Allt är en ren funktion av ms.
 import { THREE, R } from '../globe.js';
@@ -124,7 +124,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
   function ritaDis(ms) { const b = BYTEN.find(q => Math.abs(ms - q) < 750), u = b ? (ms - b) / 750 : 1, tat = 1 - mjuk(0.15, 1, Math.abs(u)); dis.forEach(o => { o.visible = tat > 0.01; o.position.set(o.hem[0] + 0.3 * u, o.hem[1], o.hem[2]); o.material.opacity = 0.85 * tat; }); }
 
   const akter = [[start, 0, TORPED, ritaStart], [lag, TORPED, LETA, ritaTorped], [leta, LETA, DYK, ritaLeta], [dyk, DYK, Infinity, ritaDyk]];
-  const skylt = etikett([lon, lat], text(post.placeLabel), null, { ungefar: false }); skylt.tack(true);
+  const plats = text(post.track.places[0].name), skylt = etikett([lon, lat], plats, null, { ungefar: false }); skylt.tack(true);
   return {
     rita(ms) {
       for (const [g, fran, till, gor] of akter) {
@@ -134,11 +134,13 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
       }
       ritaDis(ms);
       skylt.visa(ms < 1500);
-      return text(stegVid(post.times, ms).text);
+      return text(stegVid(post.track.times, ms).text);
     },
     kamera: ms => naraKamera({ globe, lat, lon, smal, fri }, { skala: BREDD, bredd: 2.3, hojd: 1.8, over: LYFT, bas: 0.02, norrut: 0 }, { lat, lon, zoom: smal() ? 1.5 : 2, utanMarkorer: true }, mjuk(500, 2300, ms)),
     egenKlocka: true, langKlocka: true, utanSken: true, utanKort: true, narbild: true, kortRuta: true,
-    platser: text(post.placeLabel),
+    platser: plats,
+    bild() { const m = globe.project(scen.position); globe.canvas.dataset.animationsfigur = `${Math.round(m.x)},${Math.round(m.y)}`; }, // var havet ligger, för proven
+    slut() { delete globe.canvas.dataset.animationsfigur; },
     /** Platt karta: slutbilden ritad ovanifrån i den fria ytan, tre brinnande fartyg, med en linje till platsen. */
     platt(ctx, W, H, u) {
       const f = friKarta({ wide: 2.3, high: 1.5 }), py = (90 - lat) / 180 * H; let px = (lon + 180) / 360 * W;
