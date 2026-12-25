@@ -68,6 +68,8 @@ export function medFigur(skapa, args) {
       fig.quaternion.setFromRotationMatrix(matt.makeBasis(upp.clone().cross(fram), upp, fram));
       fig.rotateY(VRIDNING[form] ?? 0.5);
       fig.position.copy(pos);
+      const mitt = globe.project(pos);
+      globe.canvas.dataset.animationsfigur = `${Math.round(mitt.x)},${Math.round(mitt.y)}`; // var figuren står, för proven
       const px = globe._pxWorld() * fig.getWorldPosition(varld).distanceTo(globe.camera.position) / globe.camera.position.z;
       const liten = smal() ? LITEN_PX_SMAL : LITEN_PX;
       fig.scale.setScalar(px * (liten + (stor() - liten) * nara));
@@ -76,7 +78,7 @@ export function medFigur(skapa, args) {
       if (f) fig.position.addScaledVector(skarmUpp, -px * nara * Math.max(0, Math.min(f[1] - 24 - y, f[0] + stor() * HOJD - y)));
     },
     /** Animationen stängs eller börjar om: händelsens märke kommer tillbaka. */
-    slut() { if (dolt) marke.visible = true; },
+    slut() { if (dolt) marke.visible = true; delete globe.canvas.dataset.animationsfigur; },
     kamera(ms) {
       const k = inre.kamera(ms), n = figurVid(ms, start).nara;
       if (k.ram) return k;

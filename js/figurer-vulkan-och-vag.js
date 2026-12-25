@@ -240,11 +240,11 @@ export function vulkanOchVag() {
           m.position.set(Math.min(0.45, nu), till(nu) + hojd / 2, 0); m.scale.set(1 + 0.25 * g, hojd, 1);
           m.rotation.z = -0.25 * Math.sin(Math.PI * g);
         }
-        const sank = topp(u, 0.45, 0.25) * (1 - efter), res = mjuk(0.4, 1, u) * (1 - efter);
-        stall(x => 0.55 - 0.08 * sank * topp(x, -0.22, 0.16) + 0.1 * res * (topp(x, 0.2 + 0.1 * u, 0.13) + 0.7 * topp(x, -0.4, 0.1)) + 0.004 * Math.sin(x * 20 + ms * 0.0014));
+        const sank = topp(u, 0.45, 0.25) * (1 - efter), ut = mjuk(0.15, 0.7, u) * (1 - efter), res = mjuk(0.5, 1, u) * (1 - efter); // vågen utåt börjar medan havet sjunker vid kusten
+        stall(x => 0.55 - 0.08 * sank * topp(x, -0.22, 0.16) + 0.1 * (ut * topp(x, 0.12 + 0.18 * u, 0.13) + 0.7 * res * topp(x, -0.4, 0.1)) + 0.004 * Math.sin(x * 20 + ms * 0.0014));
       });
     },
-    // Lissabon 1755: karmelitkyrkan. Stentaket över mittskeppet rasade och byggdes aldrig upp igen, bara spetsbågarna mellan pelarna står kvar
+    // Lissabon 1755: karmelitkyrkan. Taket över mittskeppet rasade och byggdes aldrig upp igen. Källorna skiljer sig om bågarna stod kvar eller byggdes efter skalvet
     'ruined-church'(fig) {
       const STEN = 0xcdbf9f, LJUS = 0xdfd3b8, TAK = 0xa8674a;
       stenDel(fig, lada(1, 0.05, 0.56), 0x9a8d73, 0, 0.025, 0);
