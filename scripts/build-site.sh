@@ -115,6 +115,8 @@ done
 copy data/watch-kanaler.json
 # Provläget Överraska mig (#4459): urvalet som hoppas över; läses bara med ?prova=overraska
 copy data/overraska.json
+# Försöket Midway i 3D (#4904): posten och texterna; läses bara med ?prova=animationer,krig3d
+copy data/prova-krig3d.json
 # Dagens citat (#2617): citaten som kortet under Mer laddar när det öppnas (js/ui/citat.js)
 copy data/citat.json
 # Språkens historia (#4725): läses bara med ?prova=sprakhistoria
