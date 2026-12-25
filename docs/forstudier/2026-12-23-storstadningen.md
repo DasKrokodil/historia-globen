@@ -27,6 +27,22 @@ animation, en 3D-figur, en bild eller en medalj. Per rad: vad, vilket tema, vilk
 måttstocken) och en källa att öppna. En kandidat ur minnet är bara en kandidat och förs inte in i `data/` förrän källan är
 öppnad. Agenten **Luckletaren** letar luckor per tema och **Gestaltaren** föreslår formen. Listan blir egna issues efter valet.
 
+## Ett enhetligt formspråk, och skisser före ändring (tillägg 2026-12-25)
+
+Allt grafiskt granskas på djupet för att se var det **spretar**: figurer och illustrationer i olika stilar, ikoner, medaljer,
+typsnitt, textstorlekar, färger, former, knappar, paneler och kartans utseende, jämfört mellan alla vyer.
+
+1. **Inventering.** Alla figurer, ikoner och komponenter läggs sida vid sida i en bildvägg. Antalet typsnitt, textstorlekar, färger,
+   hörnradier och knapptyper mäts i den körande sidan.
+2. **Kritik.** Var det spretar, rangordnat, med bilder.
+3. **Förslag.** Två till tre helhetsriktningar för ett enhetligt formspråk. Även mörka temat, typsnitten, färgerna och
+   figurstilen får bytas helt.
+4. **Skisser.** Varje riktning visas som före och efter av riktiga vyer, på mobil och dator. **Inget utseende ändras på sidan
+   förrän DasKrokodil har sett skisserna och valt.** Det gäller också nya menyer och teman.
+
+Agenterna kan inte generera bilder. Skisserna görs i kod (HTML och SVG). Kräver en riktning nya illustrationer skriver agenterna
+några provpromptar, och DasKrokodil genererar proverna innan riktningen väljs.
+
 ## Varför den fortfarande känns rörig
 
 Mätt 2026-12-23 (Chromium, första besöket):
@@ -129,6 +145,8 @@ före och efter. Krig prövas först. Ingen data ändras eller raderas under gen
 |---|---|
 | Grafikkritikern | Mycket hård: typografi, färger (även 15 kategorifärger), ikoner, symboler, luft, hierarki, bildstilar, kartans utseende och enhetlighet. Varje vy på mobil, dator och projektor, i en bildvägg. |
 | Interaktionskritikern | Mycket hård: varje tryck, drag och gest, vad som öppnas och stängs, bakåt, fokus, återvändsgränder, och var samma sak görs på flera sätt. |
+| Formspråksgranskaren | Jämför alla vyer mot varandra: figurstilar, ikoner, typsnitt, färger och former. Gör inventeringen, bildväggen och mätningen. |
+| Formgivaren | Två till tre riktningar för ett enhetligt formspråk, som skisser före och efter |
 | Rörelsegranskaren | Varje animation: kameraflygningar, årsbyten, markörer, paneler, ark, uppspelning, filmer och figurer. Filmar, mäter hack, trycker mitt i rörelsen, provar två rörelser samtidigt och Lugn rörelse. Säger vilka som ska bort. |
 | Språkgranskaren och `sprak-en`, `-de`, `-es`, `-fr` | Varje synlig text: klarspråk, samma ord för samma sak, ålder, för lång text, text som inte får plats. |
 
@@ -190,6 +208,7 @@ Syntesen (högst tre koncept).
 15. "Det ser bra ut" godtas inte. Säg vad som prövades, och rangordna de värsta felen.
 16. Varje fynd har ett bevis (bild, film eller mätning) och en rad i täckningslistan.
 17. Urvalet motiveras med måttstocken, aldrig med smak eller minnet. Siffror räknas ur datafilerna.
+18. Varje förslag som ändrar utseende, menyer eller teman har skisser. Inget byggs in på sidan före DasKrokodils val.
 
 ## Begränsningar
 
