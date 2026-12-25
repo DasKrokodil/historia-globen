@@ -48,15 +48,18 @@ export const ARTER = {
 
 // Djuren finns redan i js/figurer-djur.js: fram är +x, och de hämtas först när de behövs
 ARTER.mammoth = { px: [96, 74], djur: 'woolly-mammoth' };
+ARTER['giant-deer'] = { px: [116, 88], istid: 'giant-deer' };
+ARTER['cave-bear'] = { px: [92, 70], istid: 'cave-bear' };
 
 /** Bygger figuren i steg om 9 ms, längre när varje bild tar lång tid att rita, så att den hinner bli klar också på en långsam telefon. klar(grupp) får den färdiga gruppen: framåt är +x, fötterna i y = 0 och största måttet 1. lever: false när scenen är stängd. */
 export async function byggArt(form, klar, lever = () => true) {
-  const { bygg, djur } = ARTER[form], inre = new THREE.Group(), steg = (bygg ?? (await import('./figurer-djur.js')).djur[djur])(inre);
+  const { bygg, djur, istid } = ARTER[form], inre = new THREE.Group();
+  const steg = (bygg ?? (djur ? (await import('./figurer-djur.js')).djur[djur] : (await import('./figurer-istidsdjur.js')).istidsdjur[istid]))(inre);
   let forra = performance.now();
   const arbeta = () => {
     if (!lever()) return;
     const nu = performance.now(), slut = nu + Math.min(60, Math.max(9, (nu - forra) * 0.5));
-    for (; performance.now() < slut;) if (steg.next().done) { klar(iMatt(inre, !djur)); return; }
+    for (; performance.now() < slut;) if (steg.next().done) { klar(iMatt(inre, !!bygg)); return; }
     forra = performance.now(); setTimeout(arbeta);
   };
   setTimeout(arbeta);

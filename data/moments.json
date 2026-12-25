@@ -876,6 +876,170 @@
       "track": "data/animationer/mammutar-wrangel.json"
     },
     {
+      "event": "de-sista-jattehjortarna",
+      "type": "animation",
+      "scene": "omraden",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "rey-iglesia-2021-jattehjort-data",
+        "rey-iglesia-2021-jattehjort"
+      ],
+      "caption": {
+        "sv": "En tolkning av daterade fynd ur en studie. Områdena är ungefärliga och inga gränser, och storleken har vi valt. Att ett område lyser mellan sina fynd, eller en stund efter ett enda fynd, är vårt antagande. Mörka områden betyder inte att djuren saknades. Få fynd är 25 000–17 000 år gamla, och studien tolkar det som att arten drog sig undan kylan. Den ser klimatet som en viktig orsak till att arten försvann. Vilket område som var sist går inte att säga. Under hela animationen gäller att kusten är dagens.",
+        "en": "An interpretation of dated finds from one study. The areas are approximate and are not borders, and we chose their size. That an area stays lit between its finds, or for a while after a single find, is our assumption. Dark areas do not mean that the animals were absent. Few finds are 25,000–17,000 years old, which the study interprets as the species retreating from the cold. It sees climate as an important cause of the species’ disappearance. It is not possible to say which area was the last. Throughout the animation, the coastline shown is today’s.",
+        "de": "Eine Deutung datierter Funde aus einer Studie. Die Gebiete sind ungefähr und keine Grenzen, ihre Größe haben wir gewählt. Dass ein Gebiet zwischen seinen Funden oder eine Weile nach einem einzelnen Fund leuchtet, ist unsere Annahme. Dunkle Gebiete bedeuten nicht, dass es dort keine Tiere gab. Nur wenige Funde sind 25 000–17 000 Jahre alt; die Studie deutet das als Rückzug vor der Kälte. Sie sieht im Klima eine wichtige Ursache für das Verschwinden der Art. Welches Gebiet das letzte war, lässt sich nicht sagen. In der gesamten Animation ist die heutige Küste zu sehen.",
+        "es": "Una interpretación de hallazgos datados de un estudio. Las zonas son aproximadas y no son fronteras, y su tamaño lo hemos elegido nosotros. Que una zona siga encendida entre sus hallazgos, o un rato después de un único hallazgo, es una suposición nuestra. Las zonas oscuras no significan que no hubiera animales. Pocos hallazgos tienen 25 000–17 000 años, lo que el estudio interpreta como una retirada ante el frío. Considera el clima una causa importante de la desaparición de la especie. No se puede decir qué zona fue la última. Durante toda la animación se muestra la costa actual.",
+        "fr": "Une interprétation de vestiges datés issus d’une étude. Les zones sont approximatives et ne sont pas des frontières ; nous avons choisi leur taille. Qu’une zone reste allumée entre ses vestiges, ou un moment après un vestige isolé, est notre hypothèse. Les zones sombres ne signifient pas que ces animaux en étaient absents. Peu de vestiges ont 25 000–17 000 ans, ce que l’étude interprète comme un recul devant le froid. Elle voit dans le climat une cause importante de la disparition de l’espèce. On ne peut pas dire quelle zone fut la dernière. Pendant toute l’animation, la côte montrée est celle d’aujourd’hui."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "En tolkning, inga gränser: daterade fynd av jättehjort.",
+            "en": "An interpretation, not borders: dated finds of giant deer.",
+            "de": "Eine Deutung, keine Grenzen: datierte Funde des Riesenhirsches.",
+            "es": "Una interpretación, no fronteras: hallazgos datados de ciervo gigante.",
+            "fr": "Interprétation, pas des frontières : des vestiges datés de cerf géant."
+          }
+        },
+        {
+          "at": 3400,
+          "text": {
+            "sv": "Före istidens kallaste tid finns fynd från Spanien till Ryssland.",
+            "en": "Before the coldest part of the Ice Age there are finds from Spain to Russia.",
+            "de": "Vor der kältesten Zeit der Eiszeit gibt es Funde von Spanien bis Russland.",
+            "es": "Antes de la época más fría hay hallazgos desde España hasta Rusia.",
+            "fr": "Avant le plus grand froid, il y a des vestiges de l’Espagne à la Russie."
+          }
+        },
+        {
+          "at": 7000,
+          "text": {
+            "sv": "När istiden är som kallast finns nästan inga fynd.",
+            "en": "From the coldest time there are hardly any finds.",
+            "de": "Aus der kältesten Zeit der Eiszeit gibt es kaum Funde.",
+            "es": "De la época más fría apenas hay hallazgos.",
+            "fr": "De la période la plus froide, presque aucun vestige."
+          }
+        },
+        {
+          "at": 9700,
+          "text": {
+            "sv": "Sedan finns de i nordväst igen, ända till Irland.",
+            "en": "Then they are in the north-west again, as far as Ireland.",
+            "de": "Dann sind sie wieder im Nordwesten, bis nach Irland.",
+            "es": "Luego vuelven a estar en el noroeste, hasta Irlanda.",
+            "fr": "Puis on les retrouve au nord-ouest, jusqu’en Irlande."
+          }
+        },
+        {
+          "at": 12600,
+          "text": {
+            "sv": "Efter istiden finns fynd bara i öster.",
+            "en": "After the Ice Age there are finds only in the east.",
+            "de": "Nach der Eiszeit gibt es Funde nur noch im Osten.",
+            "es": "Tras la glaciación solo hay hallazgos en el este.",
+            "fr": "Après l’ère glaciaire, il n’y a de vestiges qu’à l’est."
+          }
+        },
+        {
+          "at": 15300,
+          "text": {
+            "sv": "De yngsta fynden är cirka 7 700 år gamla.",
+            "en": "The youngest finds are about 7,700 years old.",
+            "de": "Die jüngsten Funde sind etwa 7700 Jahre alt.",
+            "es": "Los hallazgos más recientes tienen unos 7700 años.",
+            "fr": "Les vestiges les plus récents ont environ 7 700 ans."
+          }
+        },
+        {
+          "at": 18000,
+          "text": {
+            "sv": "Svag färg: där de har funnits.",
+            "en": "Faint colour: where they lived.",
+            "de": "Blasse Farbe: wo sie lebten.",
+            "es": "Color tenue: donde vivieron.",
+            "fr": "Couleur pâle : là où ils vivaient."
+          }
+        }
+      ],
+      "track": "data/animationer/de-sista-jattehjortarna.json"
+    },
+    {
+      "event": "de-sista-grottbjornarna",
+      "type": "animation",
+      "scene": "omraden",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "baca-2016-grottbjorn",
+        "gretzinger-2019-grottbjorn"
+      ],
+      "caption": {
+        "sv": "En tolkning av daterade fynd ur två studier. Områdena är ungefärliga och inga gränser, och storleken har vi valt. Att ett område lyser mellan sina fynd, eller en stund efter ett enda fynd, är vårt antagande. Mörka områden betyder inte att djuren saknades. Färgen tänds vid det äldsta fyndet i studierna, inte när björnen kom dit. Källorna är oense om slutet: för 26 100–24 300 år sedan, eller något senare. Orsaken är omstridd: kylan, människan eller båda. Under hela animationen gäller att kusten är dagens.",
+        "en": "An interpretation of dated finds from two studies. The areas are approximate and are not borders, and we chose their size. That an area stays lit between its finds, or for a while after a single find, is our assumption. Dark areas do not mean that the animals were absent. The colour lights up at the oldest find in the studies, not when the bear arrived. The sources disagree about the end: 26,100–24,300 years ago, or somewhat later. The cause is disputed: the cold, humans or both. Throughout the animation, the coastline shown is today’s.",
+        "de": "Eine Deutung datierter Funde aus zwei Studien. Die Gebiete sind ungefähr und keine Grenzen, ihre Größe haben wir gewählt. Dass ein Gebiet zwischen seinen Funden oder eine Weile nach einem einzelnen Fund leuchtet, ist unsere Annahme. Dunkle Gebiete bedeuten nicht, dass es dort keine Tiere gab. Die Farbe erscheint beim ältesten Fund der Studien, nicht bei der Ankunft des Bären. Über das Ende sind sich die Quellen uneins: vor 26 100–24 300 Jahren oder etwas später. Die Ursache ist umstritten: die Kälte, der Mensch oder beides. In der gesamten Animation ist die heutige Küste zu sehen.",
+        "es": "Una interpretación de hallazgos datados de dos estudios. Las zonas son aproximadas y no son fronteras, y su tamaño lo hemos elegido nosotros. Que una zona siga encendida entre sus hallazgos, o un rato después de un único hallazgo, es una suposición nuestra. Las zonas oscuras no significan que no hubiera animales. El color se enciende con el hallazgo más antiguo de los estudios, no cuando llegó el oso. Las fuentes discrepan sobre el final: hace 26 100–24 300 años o algo después. La causa se discute: el frío, el ser humano o ambos. Durante toda la animación se muestra la costa actual.",
+        "fr": "Une interprétation de vestiges datés issus de deux études. Les zones sont approximatives et ne sont pas des frontières ; nous avons choisi leur taille. Qu’une zone reste allumée entre ses vestiges, ou un moment après un vestige isolé, est notre hypothèse. Les zones sombres ne signifient pas que ces animaux en étaient absents. La couleur s’allume au plus ancien vestige des études, non à l’arrivée de l’ours. Les sources divergent sur la fin : il y a 26 100–24 300 ans, ou un peu plus tard. La cause fait débat : le froid, l’humain ou les deux. Pendant toute l’animation, la côte montrée est celle d’aujourd’hui."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "En tolkning, inga gränser: daterade fynd av grottbjörn.",
+            "en": "An interpretation, not borders: dated finds of cave bears.",
+            "de": "Eine Deutung, keine Grenzen: datierte Funde von Höhlenbären.",
+            "es": "Una interpretación, no fronteras: hallazgos datados de osos de las cavernas.",
+            "fr": "Une interprétation, pas des frontières : des vestiges datés d’ours des cavernes."
+          }
+        },
+        {
+          "at": 4000,
+          "text": {
+            "sv": "Fynd finns från Ural till Spanien. Björnen här står vid en grotta i Polen.",
+            "en": "There are finds from the Urals to Spain. The bear here stands by a cave in Poland.",
+            "de": "Funde gibt es vom Ural bis Spanien. Der Bär hier steht an einer Höhle in Polen.",
+            "es": "Hay hallazgos desde los Urales hasta España. Este oso está junto a una cueva de Polonia.",
+            "fr": "Il y a des vestiges de l’Oural à l’Espagne. Cet ours se tient près d’une grotte en Pologne."
+          }
+        },
+        {
+          "at": 9000,
+          "text": {
+            "sv": "När det blir kallare försvinner spåren, trakt för trakt.",
+            "en": "As it grows colder the traces vanish, region by region.",
+            "de": "Als es kälter wird, enden die Spuren, Region für Region.",
+            "es": "Al aumentar el frío, los rastros se acaban, región por región.",
+            "fr": "Avec le froid, les traces cessent, région par région."
+          }
+        },
+        {
+          "at": 14000,
+          "text": {
+            "sv": "De yngsta fynden är cirka 23 700 år gamla. Slutet är omstritt.",
+            "en": "The youngest finds are about 23,700 years old. The end is disputed.",
+            "de": "Die jüngsten Funde sind etwa 23 700 Jahre alt. Das Ende ist umstritten.",
+            "es": "Los hallazgos más recientes tienen unos 23 700 años. El final se discute.",
+            "fr": "Les vestiges les plus récents ont environ 23 700 ans. La fin fait débat."
+          }
+        },
+        {
+          "at": 18000,
+          "text": {
+            "sv": "Svag färg: där de har funnits.",
+            "en": "Faint colour: where they lived.",
+            "de": "Blasse Farbe: wo sie lebten.",
+            "es": "Color tenue: donde vivieron.",
+            "fr": "Couleur pâle : là où ils vivaient."
+          }
+        }
+      ],
+      "track": "data/animationer/de-sista-grottbjornarna.json"
+    },
+    {
       "event": "bantuexpansionen",
       "type": "animation",
       "scene": "omraden",
