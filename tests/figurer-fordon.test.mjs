@@ -10,13 +10,13 @@ import { foremal } from '../js/figurer-foremal.js';
 
 const fordon = { ...vagfordon, ...farkoster, ...foremal };
 const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
-const bygg = namn => { const g = new THREE.Group(); let steg = 0; for (const _ of fordon[namn](g) ?? []) steg++; return { g, steg }; };
+const bygg = namn => { const g = new THREE.Group(); let steg = 0; for (const _ of fordon[namn](g)) steg++; return { g, steg }; };
 
 test('varje fordon är ett enda nät som står på marken och byggs i små steg', () => {
   for (const namn of Object.keys(fordon)) {
     const { g, steg } = bygg(namn), nat = g.children.filter(o => o.isMesh), b = new THREE.Box3().setFromObject(g), s = b.getSize(new THREE.Vector3());
     assert.equal(nat.length, 1, namn);
-    if (namn !== 'film-projector') assert.ok(steg > 10, `${namn}: ${steg} steg`); // filmkameran används i en serie, som inte kör steg (#4953)
+    assert.ok(steg > 10, `${namn}: ${steg} steg`);
     const p = nat[0].geometry.attributes;
     assert.ok(![...p.position.array, ...p.normal.array, ...p.color.array].some(Number.isNaN), `${namn}: saknar värde`);
     assert.ok(p.position.count / 3 > 1000 && p.position.count / 3 < 40000, `${namn}: ${p.position.count / 3} trianglar`);

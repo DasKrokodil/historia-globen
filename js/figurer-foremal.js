@@ -104,8 +104,7 @@ export const foremal = {
     yield* fardig(ut, fig, 0.92);
   },
 
-  // En filmkamera av trä på stativ. Byggs i ett svep, eftersom animationsserierna inte kör steg (#4953)
-  'film-projector'(ut) { for (const _ of filmkamera(ut)); },
+  'film-projector': filmkamera,
 
   // ENIAC, i meter: några av de höga skåpen med paneler, rattar och kablar, och framför dem ett funktionsbord på hjul med rader av strömställare
   *'computer-cabinets'(ut) {
