@@ -3,16 +3,8 @@
 import { THREE } from './globe.js';
 
 export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
-  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, STEN = 0xcfc4ac,
+  const SVART = 0x26221d, STEN = 0xcfc4ac,
     JARN = 0x7d7a74, ROTT = 0xb23b2a, VATTEN = 0x3f7fa6, GRONT = 0x5f8a3f;
-  /** Ett rör mellan två punkter. */
-  const ror = (fig, a, b, r, farg, r2 = r, kant = false) => {
-    const fran = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(fran);
-    const m = stenDel(fig, stolpe(r2, r, d.length(), 8), farg, 0, 0, 0, kant);
-    m.position.copy(fran).addScaledVector(d, 0.5);
-    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
-    return m;
-  };
   const sockel = (fig, b = 0.8, d = 0.45, farg = 0x8d8478) => stenDel(fig, lada(b, 0.07, d), farg, 0, 0.035, 0);
   /** En skiva vänd framåt. */
   const skiva = (fig, r, t, farg, x, y, z, kant = true) => {
@@ -41,23 +33,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
         const v = i * Math.PI / 3, r = i < 6 ? 0.075 : 0;
         skiva(snett, 0.036, 0.04, 0xe08a45, Math.cos(v) * r, Math.sin(v) * r, 0.21, false);
       }
-    },
-    // Oljeborrtorn av trä
-    'oil-derrick'(fig) {
-      sockel(fig, 0.9, 0.8, 0xb08a5a);
-      const NIV = [0.07, 0.45, 0.82, 1.2], bredd = y => 0.34 - (y - 0.07) * 0.23;
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) ror(fig, [sx * bredd(0.07), 0.07, sz * bredd(0.07)], [sx * bredd(1.2), 1.2, sz * bredd(1.2)], 0.025, TRA);
-      for (let i = 0; i < 3; i++) {
-        const a = bredd(NIV[i]), b = bredd(NIV[i + 1]);
-        for (const s of [-1, 1]) {
-          for (const d of [-1, 1]) {
-            ror(fig, [d * a, NIV[i], s * a], [-d * b, NIV[i + 1], s * b], 0.012, MORKT);
-            ror(fig, [s * a, NIV[i], d * a], [s * b, NIV[i + 1], -d * b], 0.012, MORKT);
-          }
-        }
-      }
-      stenDel(fig, lada(0.2, 0.08, 0.2), MORKT, 0, 1.23, 0);
-      stenDel(fig, new THREE.ConeGeometry(0.1, 0.22, 8), SVART, 0, 0.18, 0, false);
     },
   };
 }

@@ -18,7 +18,6 @@ import { uppfinningar } from './figurer-uppfinningar.js';
 import { uppfinningarA } from './figurer-uppf-a.js';
 import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
 import { restOvrigt } from './figurer-rest-ovrigt.js';
-import { restSaknade } from './figurer-rest-saknade.js';
 import { kanda } from './figurer-kanda.js';
 import { himmel } from './figurer-himmel.js';
 import { uppfinningarB } from './figurer-uppf-b.js';
@@ -36,6 +35,7 @@ import { omgang5 } from './figurer-omgang5.js';
 import { omgang6 } from './figurer-omgang6.js';
 import { omgang7 } from './figurer-omgang7.js';
 import { omgang8 } from './figurer-omgang8.js';
+import { omgang12 } from './figurer-omgang12.js';
 import { omgang11 } from './figurer-omgang11.js';
 import { omgang10 } from './figurer-omgang10.js';
 import { omgang9 } from './figurer-omgang9.js';
@@ -182,62 +182,6 @@ export const FORMER = {
     stenDel(fig, new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 16), guld, 0, 0.3, 0);
     for (const x of [-0.42, 0.42]) for (const z of [-0.42, 0.42]) stenDel(fig, new THREE.ConeGeometry(0.075, 0.24, 8), guld, x, 0.22, z);
   },
-  // Burj Khalifa: smalt torn i avsatser som går runt i en spiral, med en lång spira
-  skyscraper(fig) {
-    stenDel(fig, lada(0.5, 0.05, 0.5), 0x8d8478, 0, 0.025, 0);
-    for (let i = 0; i < 12; i++) {
-      const v = i * Math.PI * 2 / 3, r = 0.14 * (1 - i / 12), h = 0.28 + i * 0.095;
-      stenDel(fig, stolpe(0.045, 0.055, h, 8), 0xc3d3dc, Math.sin(v) * r, 0.05 + h / 2, Math.cos(v) * r);
-    }
-    stenDel(fig, stolpe(0.02, 0.04, 0.3, 8), 0xc3d3dc, 0, 1.45, 0);
-    stenDel(fig, stolpe(0.004, 0.018, 0.36, 6), 0xdfe4e8, 0, 1.76, 0, false);
-  },
-  // Järntorn: fyra böjda ben med valv emellan, två avsatser och ett smalnande torn med fackverk (omgjord efter DasKrokodils prov)
-  'iron-tower'(fig) {
-    const farg = 0x7a5c41;
-    // [höjd, halv bredd]: silhuetten kröker inåt mot toppen
-    const profil = [[0, 0.4], [0.12, 0.31], [0.26, 0.235], [0.42, 0.175], [0.58, 0.128], [0.76, 0.092], [1.02, 0.06], [1.32, 0.036], [1.46, 0.03]];
-    for (const [sx, sz] of [[1, 1], [-1, 1], [-1, -1], [1, -1]]) {
-      const punkter = [], index = [];
-      for (const [i, [y, w]] of profil.slice(0, 4).entries()) {
-        const t = 0.14 - 0.022 * i; // benets tjocklek
-        for (const [dx, dz] of [[0, 0], [t, 0], [t, t], [0, t]]) punkter.push(sx * (w - dx), y, sz * (w - dz));
-        if (!i) continue;
-        for (let k = 0; k < 4; k++) {
-          const a = (i - 1) * 4 + k, b = (i - 1) * 4 + (k + 1) % 4;
-          index.push(a, b, b + 4, a, b + 4, a + 4);
-        }
-      }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(punkter, 3));
-      geo.setIndex(index);
-      geo.computeVertexNormals();
-      stenDel(fig, geo, farg).material.side = THREE.DoubleSide;
-    }
-    for (let i = 0; i < 4; i++) { // valven mellan benen
-      const v = i * Math.PI / 2;
-      const valv = stenDel(fig, new THREE.TorusGeometry(0.2, 0.025, 5, 14, Math.PI), farg, Math.sin(v) * 0.29, 0.07, Math.cos(v) * 0.29, false);
-      valv.rotation.y = v;
-    }
-    // Tornet ovanför första avsatsen: kvadratiskt tvärsnitt efter samma profil
-    const skaft = new THREE.LatheGeometry(profil.slice(3).map(([y, w]) => new THREE.Vector2(w * Math.SQRT2, y)), 4);
-    skaft.rotateY(Math.PI / 4);
-    stenDel(fig, skaft, farg);
-    const streck = [];
-    for (let i = 4; i < profil.length - 1; i++) { // kryss på alla fyra sidorna
-      const [y0, w0] = profil[i - 1], [y1, w1] = profil[i];
-      for (const [ax, az, bx, bz] of [[-1, 1, 1, 1], [1, 1, 1, -1], [1, -1, -1, -1], [-1, -1, -1, 1]]) {
-        streck.push(ax * w0, y0, az * w0, bx * w1, y1, bz * w1, bx * w0, y0, bz * w0, ax * w1, y1, az * w1);
-      }
-    }
-    const fackverk = new THREE.BufferGeometry();
-    fackverk.setAttribute('position', new THREE.Float32BufferAttribute(streck, 3));
-    fig.add(new THREE.LineSegments(fackverk, new THREE.LineBasicMaterial({ color: 0x2c1e10 })));
-    stenDel(fig, lada(0.46, 0.06, 0.46), farg, 0, 0.43, 0);
-    stenDel(fig, lada(0.24, 0.045, 0.24), farg, 0, 0.77, 0);
-    stenDel(fig, lada(0.1, 0.06, 0.1), farg, 0, 1.47, 0);
-    stenDel(fig, stolpe(0.006, 0.016, 0.2, 6), farg, 0, 1.6, 0, false);
-  },
 };
 
 Object.assign(FORMER, FARDER); // det som färdas i resorna och animationerna
@@ -247,14 +191,13 @@ for (const f of [
   uppfinningarB,
   uppfinningarC,
   restOvrigt,
-  restSaknade,
   serierB,
   kanda,
   rymdOchTeknik,
   serierA,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
-Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, omgang5, omgang6, omgang7, omgang8, omgang11, omgang10, omgang9, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
+Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, omgang5, omgang6, omgang7, omgang8, omgang12, omgang11, omgang10, omgang9, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i animationen av Midway (#4904)
 Object.assign(FORMER, pestdoktorn); // läkaren med näbbmask i Rom 1656 (#4964)
