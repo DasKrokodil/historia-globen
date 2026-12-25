@@ -1356,6 +1356,11 @@ async function start() {
     try { (await import('./figurer.js')).createFigurer(app, { bara: isProva('figurer') ? null : musik }); app.refresh(); }
     catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
   }
+  // Kasserat prov (#4977, slås inte ihop): myten och det källorna säger
+  if (isProva('missforstand')) {
+    try { window.__mf = await (await import('./prov-missforstand.js')).createMissforstand(app); }
+    catch (err) { console.error('Provet Missförstånd kunde inte startas', err); }
+  }
   // Platsrutan (#4767): ett tryck på kartan visar riket då och platsen i dag i stället för att öppna platsen. Av som standard
   if (isProva('platsruta')) {
     try {
