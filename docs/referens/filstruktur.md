@@ -82,6 +82,7 @@ js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#469
 js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-skulpturer.js       provläget 3D-figurer: statyer och skulpturer (#4695)
 js/figurer-uppf-a.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
+js/figurer-serier-b.js       provläget 3D-figurer: former till serie- och samtidighetsanimationerna, andra halvan (#4904)
 js/lander.js              knappen Länder i menyn Visa (?prova=lander, på som standard i dev): öppnar listan världsdel, land, region (#4767)
 js/platsruta.js           platsrutan (?prova=platsruta, på som standard i dev): ett tryck på kartan visar riket då och platsen i dag, med knappar (#4767)
 js/lander.js              knappen Länder i menyn Visa (?prova=lander, av som standard): öppnar listan världsdel, land, region (#4767)

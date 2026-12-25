@@ -123,6 +123,7 @@ js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#469
 js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-skulpturer.js       provläget 3D-figurer: statyer och skulpturer (#4695)
 js/figurer-uppf-a.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
+js/figurer-serier-b.js       provläget 3D-figurer: former till serie- och samtidighetsanimationerna, andra halvan (#4904)
 js/jordens-figurer.js   3D-figurerna i turen Dinosaurernas tid: elva dinosaurier på fyndplatsen, skulpterade i kod; bara i provläget ?prova=jorden (#4709)
 js/jordens-bergskedjor.js bergskedjornas tecknade toppar i turen Bergskedjorna: växer med tiden längs linjen i data/jordens-bergskedjor.json; illustration, bara i provläget ?prova=jorden (#4720)
 js/jordens-skulptur.js  formar en djurkropp ur kedjor av rundade segment till en yta med normaler, färg och skuggning; ren matematik (#4709)
