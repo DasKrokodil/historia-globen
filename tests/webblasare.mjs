@@ -4000,7 +4000,7 @@ async function run(browser, vp) {
     const poster = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.scene === 'rutt');
     const { events } = await (await context.request.get(`${BASE}data/events.json`)).json();
     const elapsed = await Promise.all(['sv', 'en', 'de', 'es', 'fr'].map(async l => (await (await context.request.get(`${BASE}data/ui/${l}.json`)).json())['animation.elapsed']));
-    const skepp3d = new Set(['zheng-hes-resor']), vandrare3d = new Set(['ibn-battuta-resa']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
+    const skepp3d = new Set(['zheng-hes-resor', 'titanic-sjunker']), vandrare3d = new Set(['ibn-battuta-resa']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
     for (const { event: id, steps } of poster) {
       const ar = events.find(e => e.id === id).start;
       for (const extra of [{}, { reducedMotion: 'reduce' }]) {
@@ -4041,8 +4041,8 @@ async function run(browser, vp) {
               return n;
             }, bild);
             await tp.evaluate(() => { window.frysTid = null; });
-            // Ett 3D-skepp (#4904) har ingen bricka: där ska skrovets trä och seglens matta synas. Vandraren (#4901) har en brun mantel och ingen ljus siluett
-            const syns = vandrare3d.has(id) ? antal.tra >= antal.alla * 0.12 && antal.ljust < antal.alla * 0.03 : skepp3d.has(id) ? antal.tra >= antal.alla * 0.08 && antal.matta >= antal.alla * 0.08 : antal.morkt >= antal.alla * 0.08 && antal.ljust >= antal.alla * 0.015;
+            // Ett 3D-skepp (#4904) har ingen bricka: där ska träet (skrov eller däck) och det ljusa (segel eller överbyggnad) synas. Vandraren (#4901) har en brun mantel och ingen ljus siluett
+            const syns = vandrare3d.has(id) ? antal.tra >= antal.alla * 0.12 && antal.ljust < antal.alla * 0.03 : skepp3d.has(id) ? antal.tra >= antal.alla * 0.04 && antal.matta >= antal.alla * 0.08 : antal.morkt >= antal.alla * 0.08 && antal.ljust >= antal.alla * 0.015;
             if (!syns) throw new Error(`${id}: figuren ritas inte synligt: ${JSON.stringify(antal)}`);
             await tp.locator('#animation-spela').click();
           }
