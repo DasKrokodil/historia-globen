@@ -12,6 +12,7 @@ Datum: 2026-12-25. DasKrokodil, ordagrant: "Krigarna ser ut att sväva på karta
 - Vid klotets kant står figuren rakt ut från marken. Ju mer uppifrån platsen ses, desto mer reses den mot skärmens uppåt, annars syns bara hjässan eller taket. Figurer mot klotets kant lutar alltså med klotet, även byggnaderna.
 - Under figuren ligger en mörk, mjuk kontaktskugga och en svagare slagskugga åt höger och bakåt, eftersom ljuset kommer från vänster. Storleken räknas ur figurens nedersta del.
 - Krigarnas runda fot är borta. Byggnadernas och konstverkens egna former är oförändrade.
+- Tryckytan följer figurens lutning, från foten till toppen, och är minst 44 px bred. Står två figurer tätt vinner den närmaste.
 - Punkt 3 i `2026-12-24-figurer-stilla-figur.md` gäller i övrigt som förut (storlek, tak, tryckyta, Platt karta).
 
 **Känd gräns:** långt ner på klotet ses figuren mer uppifrån. Alternativet är att den hänger upp och ner.
