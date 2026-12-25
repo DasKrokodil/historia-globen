@@ -126,6 +126,7 @@ js/musik.js               provläget Musik (?prova=musik): spelaren i faktarutan
 js/skojlatin.js           provläget Skojspråk (?prova=latin): några gränssnittsord på latin ur data/prova-latin.json (#1166)
 js/sprakbord.js           provläget Språklabbet (?prova=sprakbord): samma ord på fem språk trycks fram i ett rotsystem, ur data/ord.json (#4200, #4697)
 js/sprakbord-rot.js       Språklabbets rotsystem: språkens släktträd ritat i SVG och linjerna mellan släktord (#4697)
+js/myten-och-kallorna.js  provläget Myten och källorna (?prova=missforstand): samling, jämförelse med historiska bilder och bild i faktarutan, ur data/missuppfattningar.json (#4977)
 js/sprakhistoria.js       Språkens historia, öppnas i Lager: första texterna, släktingar, möten och ensamma språk, ur data/sprak.json (#4725)
 js/sprakhistoria-klot.js  det mörka klotet i Språkens historia: nattkarta, ljus och trådar (#4725)
 js/spela-par.js           provläget Spela ett par (?prova=par): motorn som spelar ett Visste du?-par med kameran, årtalet och källorna; hämtas bara med provläget (#4224)
