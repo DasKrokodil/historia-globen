@@ -6605,3 +6605,12 @@ button.prova-ord-spets { cursor: pointer; }
 }
 @media (max-width: 1200px) { .app.animerar .detail-card { visibility: hidden; } } /* utanKort i js/animationer.js: där ryms inte rutan, faktarutan och rörelsen */
 @media print { .animation-ruta, #animation-etiketter { display: none; } }
+
+/* Provläget Relief (#4966): raden "Provläge: …" har knappen Dagens berg, och rutan Länder och landskap här lade sig ovanpå den */
+body:has(#prova-relief) .places-here { top: 204px; }
+@media (max-width: 760px) {
+  body:has(#prova-relief) .places-here { top: 196px; }
+}
+@media (max-height: 480px) {
+  body:has(#prova-relief) .places-here { top: 8px; }
+}

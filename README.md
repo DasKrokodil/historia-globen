@@ -86,6 +86,7 @@ js/svarar.js            provläget Globen svarar (?prova=svarar): ringar med nam
 js/svarar-urval.js      vilka händelser som ringas in (rena funktioner)
 js/medaljer.js          provläget Medaljer med trådar (?prova=medaljer): kortets händelser som medaljer över globen med trådar till platserna; hämtas bara med provläget (#4456)
 js/platt-prov.js         provläget Mjuk övergång (?prova=platt): klotet rullas ut till Platt karta med markörer, etiketter och bågar; hämtas bara med provläget (#3817)
+js/prov-relief.js        provläget Relief (?prova=relief): dagens skuggade relief i grundkartan, bara i människans läge; hämtas bara med provläget (#4966)
 js/platt-projektion.js   formeln för övergången (yta, markörer och bågar), utan three.js; provas i tests/platt-projektion.test.mjs (#3817)
 js/rymden.js              rymdobjekt som rör sig på schematiska banor ovanför klotet, med skylt till händelsen; på som standard från uppsändningsåret, av med valet i Lager (#60, #4670)
 js/uppskjutning.js        uppskjutningar: raket med ljusspår när ett ögonblick av typen launch spelas; döljs av valet Rymdobjekt i rörelse i Lager (#454, #4670)
