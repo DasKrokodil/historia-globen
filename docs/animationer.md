@@ -138,6 +138,7 @@ Meteorerna faller som parallella streck över den del av jorden där det är nat
 
 - `rows`: minut i världstid, punkten under radianten (latitud, longitud) och punkten under solen (latitud, longitud). `peak` är första, tätaste och sista minuten: strecken blir fler fram till den tätaste och färre efteråt.
 - Riktningen och natten är räknade. Var strecken faller, hur långa de är och hur många som syns är tecknat, och det ska stå i `caption`.
+- Några meteorer ritas som eldklot i 3D (`stjarna3d` i `js/figurer-himmel.js`). De finns också i slutbilden.
 
 ## Vågen: `vag`
 En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"air"`). En ny våg behöver bara en post och en fil i `data/animationer/`; tsunamin 1960, Indiska oceanen 2004, Tōhoku 2011, Hunga Tonga 2022 och Krakatau 1883 är förlagor.
@@ -151,7 +152,7 @@ En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"
 - En havsvåg ritas inte på land och stannar vid land som är bredare än cirka 40 mil. En luftvåg går runt klotet och kommer tillbaka från motpunkten.
 
 ## Rutten vid en katastrof: `rutt`
-Titanic 1912 är förlagan. `quiet: true` döljer faktarutan, händelsernas märken och deras sken. `gone` är timmen då figuren stilla tonas bort; punkten och skylten står kvar. Rita inget annat vid platsen. `liner` är figuren för en stor ångare.
+Titanic 1912 är förlagan. `quiet: true` döljer faktarutan, händelsernas märken och deras sken. `gone` är timmen då figuren stilla tonas bort; punkten och skylten står kvar. Rita inget annat vid platsen. `liner` är figuren för en stor ångare. `collision` (ms) visar kollisionen med isberget på nära håll (`js/animationer/kollision.js`): kameran går in, fartyget och isberget har samma skala, och kameran går ut igen innan nästa steg läses.
 
 ## En 3D-figur i rutten: `rutt`
 Zheng Hes resor är förlagan (`junk`, #4904). Står figurens namn i `FIGURER_3D` i `js/animationer/rutt.js` ritas en 3D-figur i stället för den runda brickan med siluett; data ändras inte.

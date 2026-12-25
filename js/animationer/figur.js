@@ -27,7 +27,7 @@ export function medFigur(skapa, args) {
   const fig = new THREE.Group(), pos = latLonToVec3(at[1], at[0], MARK), vrid = VRIDNING[handelse.figure] ?? 0.5;
   FORMER[handelse.figure](fig, handelse, () => globe.invalidate());
   fig.traverse(o => { if (o.material) { o.material.transparent = true; o.renderOrder = 6; } }); // ovanpå scenens slöja eller våg, som annars täcker foten
-  let nara = 0, slut = false, dolt = false;
+  let nara = 0, slut = false, dolt = false, ute = false; // ute: besökaren tog över innan kameran var inne, och då går den aldrig in
   const marke = globe.markerGroup.children.find(m => m.userData.event?.id === post.event); // händelsens ring skulle sticka fram under figuren
   const fri = () => { const f = args.fri(); return smal() && f ? f[1] - f[0] : Infinity; };
   const stor = () => Math.min(smal() ? NARA_PX_SMAL : NARA_PX, Math.max(LITEN_PX_SMAL, fri() / HOJD));
@@ -50,7 +50,7 @@ export function medFigur(skapa, args) {
     utanSken: true, // händelsens färgade sken skulle ligga runt vulkanen
     rita(ms) {
       const v = figurVid(ms, start);
-      nara = v.nara;
+      nara = ute ? 0 : v.nara;
       slut = ms >= post.duration;
       fig.userData.rorelse(v.utbrott, v.efter, ms);
       const tid = inre.rita(ms);
@@ -67,12 +67,13 @@ export function medFigur(skapa, args) {
     },
     /** Animationen stängs eller börjar om: händelsens märke kommer tillbaka. */
     slut() { if (dolt) marke.visible = true; },
+    stannaUte() { ute = true; },
     kamera(ms) {
-      const k = inre.kamera(ms), n = figurVid(ms, start).nara;
+      const k = inre.kamera(ms), n = ute ? 0 : figurVid(ms, start).nara;
       if (k.ram) return k;
-      if (!n) return { ...k, foljZoom: true };
+      if (!n) return { ...k, inne: 0, egenZoom: true };
       const nara = Math.max(k.zoom, globe.baseDist / AVSTAND); // samma zoomtal betyder olika avstånd på dator och mobil
-      return { ...k, lat: k.lat + (at[1] + UPP * stor() / (smal() ? NARA_PX_SMAL : NARA_PX) - k.lat) * n, lon: k.lon + ((at[0] - k.lon + 540) % 360 - 180) * n, zoom: k.zoom * (nara / k.zoom) ** n, max: nara, utanMarkorer: true, foljZoom: true };
+      return { ...k, lat: k.lat + (at[1] + UPP * stor() / (smal() ? NARA_PX_SMAL : NARA_PX) - k.lat) * n, lon: k.lon + ((at[0] - k.lon + 540) % 360 - 180) * n, zoom: k.zoom * (nara / k.zoom) ** n, max: nara, utanMarkorer: true, inne: n, egenZoom: true };
     },
   };
 }
