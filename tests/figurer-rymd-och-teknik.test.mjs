@@ -10,7 +10,7 @@ const { events } = JSON.parse(las('data/events.json')), { moments } = JSON.parse
 
 test('händelserna i animationerna har en figur som scenen känner till', () => {
   const steg = moments.find(m => m.event === 'sputnik' && m.type === 'animation').steps.map(s => s.event).filter(Boolean);
-  for (const id of ['goddards-raket-auburn-1926', 'challenger-olyckan-1986', 'marconis-radiosignal-over-atlanten-1901', ...steg]) {
+  for (const id of ['goddards-raket-auburn-1926', 'challenger-olyckan-1986', 'marconis-radiosignal-over-atlanten-1901', 'apollo-11', 'justinianska-pesten-541', ...steg]) {
     const { figure } = events.find(e => e.id === id);
     assert.ok(former(fria).includes(figure), `${id}: ${figure}`);
   }
@@ -18,7 +18,7 @@ test('händelserna i animationerna har en figur som scenen känner till', () => 
 
 test('de stilla formerna finns i schemat och används av exakt en händelse', () => {
   const schema = las('schemas/event.schema.json');
-  assert.equal(former(stilla).length, 3);
+  assert.equal(former(stilla).length, 4);
   for (const form of former(stilla)) {
     assert.ok(schema.includes(`"${form}"`), form);
     assert.equal(events.filter(e => e.figure === form).length, 1, form);

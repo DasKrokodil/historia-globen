@@ -98,6 +98,55 @@ const FRIA = {
     const lina = [[0, 0.1], [0.03, 0.38], [0.1, 0.68], [0.2, 1.0]];
     for (let i = 1; i < lina.length; i++) ror(fig, [...lina[i - 1], 0], [...lina[i], 0], 0.012, GULD);
   },
+  // Saturn V: vit raket i tre steg med svarta band, fenor och farkosten i den smala toppen
+  rocket(fig) {
+    for (const [r1, r2, h, y] of [[0.13, 0.13, 0.52, 0.28], [0.13, 0.13, 0.3, 0.69], [0.085, 0.13, 0.07, 0.875], [0.085, 0.085, 0.2, 1.01], [0.05, 0.085, 0.1, 1.16], [0.05, 0.05, 0.08, 1.25], [0.012, 0.05, 0.06, 1.32]]) del(fig, stolpe(r1, r2, h, 16), VITT, 0, y, 0);
+    for (const [r, y] of [[0.133, 0.08], [0.133, 0.5], [0.133, 0.8], [0.088, 0.96]]) del(fig, stolpe(r, r, 0.06, 16), SVART, 0, y, 0, false);
+    ror(fig, [0, 1.34, 0], [0, 1.47, 0], 0.012, VITT); // räddningstornet
+    for (let i = 0; i < 4; i++) { const g = new THREE.Group(); g.rotation.y = i * Math.PI / 2 + Math.PI / 4; fig.add(g); platt(g, [[0.12, 0.02], [0.23, 0.02], [0.12, 0.2]], 0.025, SVART); }
+    for (const [x, z] of [[0, 0], [0.07, 0.07], [-0.07, 0.07], [0.07, -0.07], [-0.07, -0.07]]) del(fig, stolpe(0.02, 0.04, 0.05, 8), GRA, x, -0.005, z, false);
+  },
+  // Apollofarkosten på väg till månen, med mitten i nollpunkten och månlandaren framåt (+x): servicemodul, kommandomodul, månlandare
+  'apollo-craft'(fig) {
+    const g = new THREE.Group(); g.rotation.z = -Math.PI / 2; fig.add(g);
+    del(g, stolpe(0.05, 0.13, 0.17, 14), GRA, 0, -0.53, 0);  // motorns munstycke
+    del(g, stolpe(0.17, 0.17, 0.4, 16), SILVER, 0, -0.25, 0);
+    del(g, stolpe(0.04, 0.17, 0.2, 16), VITT, 0, 0.05, 0);
+    const l = new THREE.Group(); l.position.y = 0.52; l.rotation.x = Math.PI; l.scale.setScalar(0.62); fig.children[0].add(l);
+    FRIA['lunar-module'](l, false);
+    ror(g, [0.15, -0.42, 0], [0.3, -0.46, 0], 0.012, GRA);
+    del(g, stolpe(0.07, 0.02, 0.035, 10), VITT, 0.31, -0.46, 0); // riktantennen
+  },
+  // Månlandaren: åttkantig undre del klädd i guldfärgad folie, fyra ben och en kantig övre del
+  'lunar-module'(fig, ben = true) {
+    del(fig, stolpe(0.3, 0.3, 0.22, 8), GULD, 0, 0.33, 0);
+    del(fig, stolpe(0.06, 0.12, 0.12, 12), GRA, 0, 0.16, 0, false);
+    del(fig, stolpe(0.19, 0.24, 0.22, 8), SILVER, 0, 0.55, 0);
+    del(fig, stolpe(0.1, 0.17, 0.1, 8), SILVER, 0, 0.71, 0);
+    for (const x of [-0.07, 0.07]) del(fig, lada(0.07, 0.07, 0.02), SVART, x, 0.57, 0.215, false);
+    if (!ben) return;
+    for (let i = 0; i < 4; i++) {
+      const v = i * Math.PI / 2 + Math.PI / 4, p = (r, y) => [Math.sin(v) * r, y, Math.cos(v) * r];
+      ror(fig, p(0.28, 0.4), p(0.52, 0.03), 0.02, GULD); ror(fig, p(0.24, 0.24), p(0.45, 0.13), 0.013, GULD);
+      del(fig, stolpe(0.07, 0.055, 0.025, 12), GRA, ...p(0.52, 0.015));
+    }
+  },
+  // Spannmålsfartyg från sen antik tid: rundat skrov, råsegel, ett litet försegel och styråror akterut. Hur riggen såg ut på 500-talet är osäkert
+  'grain-ship'(fig) {
+    const n = 12, skrov = [];
+    for (const s of [1, -1]) for (let i = 0; i <= n; i++) { const u = (i / n * 2 - 1) * s; skrov.push([u * 0.58, s * 0.2 * (1 - u ** 4)]); }
+    const geo = new THREE.ExtrudeGeometry(new THREE.Shape(skrov.map(p => new THREE.Vector2(...p))), { depth: 0.24, bevelEnabled: false });
+    geo.rotateX(-Math.PI / 2);
+    const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { const u = p.getX(i) / 0.58, y = p.getY(i); p.setXYZ(i, p.getX(i) * (y < 0.1 ? 0.72 : 1), y + 0.17 * u * u, p.getZ(i) * (y < 0.1 ? 0.6 : 1)); }
+    geo.computeVertexNormals();
+    del(fig, geo, TRA);
+    del(fig, lada(0.2, 0.09, 0.2), 0x8a6238, -0.34, 0.32, 0); // akterhytten
+    ror(fig, [0.02, 0.2, 0], [0.02, 1.05, 0], 0.02, MORKT); ror(fig, [0.4, 0.3, 0], [0.62, 0.68, 0], 0.014, MORKT);
+    const segel = (b, h, x, y, z0) => { const g = new THREE.PlaneGeometry(b, h, 8, 1), q = g.attributes.position; for (let i = 0; i < q.count; i++) q.setZ(i, 0.1 * (1 - (2 * q.getX(i) / b) ** 2)); g.rotateY(Math.PI / 2 - 0.75); g.computeVertexNormals(); const m = del(fig, g, 0xf1e3c0, x, y, z0); m.material.side = THREE.DoubleSide; };
+    segel(0.62, 0.5, 0.04, 0.74, 0); segel(0.2, 0.18, 0.6, 0.57, 0);
+    for (const z of [-0.2, 0.2]) ror(fig, [-0.36, 0.34, z], [-0.56, 0.0, z * 1.1], 0.016, MORKT);
+  },
   // Satelliterna i bana flyger åt +x och har mitten i nollpunkten. Namnen är desamma som händelsernas stilla figurer i provläget.
   // Sputnik 1: blankt klot med fyra långa antenner bakåt
   satellite(fig) {
@@ -138,6 +187,11 @@ export function rymdOchTeknik() {
       del(fig, stolpe(0.66, 0.72, 0.06, 12), GRONT, 0, 0.03, 0);
       const g = new THREE.Group(); g.position.y = 0.06; fig.add(g);
       FRIA['fan-antenna'](g);
+    },
+    'grain-ship'(fig) {
+      del(fig, stolpe(0.62, 0.66, 0.05, 20), 0x2f5d78, 0, 0.025, 0).scale.z = 0.6; // vattnet
+      const g = new THREE.Group(); g.position.y = 0.02; fig.add(g);
+      FRIA['grain-ship'](g);
     },
   };
 }
