@@ -7,6 +7,7 @@ import { skyltlage, utanKrock } from './animationer/skyltlage.js';
 import { THREE, R, latLonToVec3 } from './globe.js';
 import { loadMoments, loadSources, loadTrack, isVisibleReview, formatYear, t } from './model.js';
 import { ui } from './i18n.js';
+import { isProva } from './prova.js';
 import { freeArea, globeFrame } from './region-frame.js';
 import { say } from './ui/status.js';
 import { kl, mjuk, stegVid } from './animationer/bana.js';
@@ -32,6 +33,7 @@ const SCENER = {
   manfard: () => import('./animationer/manfard.js'),
   satellit: () => import('./animationer/satellit.js'),
   strid: () => import('./animationer/strid.js'),
+  sjoslag: () => import('./animationer/sjoslag.js'), // försöket krig3d (#4904), bara ur data/prova-krig3d.json
   balte: () => import('./animationer/balte.js'),
   serie: () => import('./animationer/serie.js'),
   samtidighet: () => import('./animationer/samtidighet.js'),
@@ -57,6 +59,11 @@ export async function createAnimationer(app) {
   const { $, data, globe, layers, panel, registry, state, store, timeline, surfaces } = app;
   const ogonblick = registry.get('moments');
   const doc = await loadMoments();
+  // Försöket med ett slag i 3D (#4904): ?prova=animationer,krig3d byter ut Midways animation. Utan krig3d hämtas varken filen eller scenen
+  if (isProva('krig3d')) {
+    const prov = await loadTrack('data/prova-krig3d.json').catch(err => { console.warn('Provet krig3d kunde inte laddas', err); return { moments: [] }; });
+    doc.moments = doc.moments.map(m => (m.type === 'animation' && prov.moments.find(p => p.event === m.event)) || m);
+  }
   const poster = doc.moments.filter(m => m.type === 'animation' && SCENER[m.scene] && isVisibleReview(m.review));
   if (!poster.length) return;
   const lugn = () => state.calm || reducerad.matches || !$('flat-view').hidden;
@@ -349,7 +356,7 @@ export async function createAnimationer(app) {
     if (lage === 'still') {
       rita(nu.post.duration);
       lyft();
-      if (nu.nara) rita(nu.post.duration); // knappen Spela om och sluttexten kan göra rutan högre, och då blir skissen mindre
+      if (nu.nara || nu.scen.narbild) rita(nu.post.duration); // knappen Spela om och sluttexten kan göra rutan högre, och då blir skissen mindre
       say(ui('animation.sayDone', { text: nu.post.steps.map(s => t(s.text)).join(' ') }), 'ogonblick', { priority: 1, immediate: true });
     }
     if (lage === 'idle') {

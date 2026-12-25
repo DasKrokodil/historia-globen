@@ -47,6 +47,7 @@
   --bio-7: #d55e00;       /* BIOME 6000 (#3803): öken, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
   --bio-8: #bbbbbb;       /* BIOME 6000 (#3803): tundra, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
   --lamp: #ffcf6b;          /* Tidsresenären (#472): lampvakternas sken i Ljusarkivet */
+  --toxic: #b6f03c;         /* Tjernobyl (#4904): radioaktiviteten i animationen, ljust giftgrön. Formen har dessutom en mörk kantlinje och en skylt */
   --danger: #e0675a;
   --ok: #8fc48e;
   --medal: #10202c;        /* markörernas botten (#242), samma som GROUND i layers/events.js */
@@ -2835,7 +2836,7 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Provläge på dev (#4458): märkningen under årtalet. Finns bara när ?prova= är påslaget, aldrig i standardvyn. */
 .prova-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; width: fit-content; margin: 4px 0 0; padding: 0 8px; border: 1px dashed var(--brass); border-radius: 6px; background: var(--night); pointer-events: auto; font: 400 var(--fs-1)/1.4 var(--f-mono); color: var(--parchment); }
 .prova-note .prova-off { min-height: 32px; font: inherit; }
-@media (max-width: 760px) { .prova-note .prova-off { min-height: 44px; } }
+@media (max-width: 760px) { .prova-note { margin-top: 16px; } .prova-note .prova-off { min-height: 44px; } } /* under turknappen (#4929) */
 .app.duk .prova-note { display: none; }
 /* Provläget Tryck var som helst (#4495) */
 .prova-tryck[hidden] { display: none; }
