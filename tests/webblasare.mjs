@@ -4278,7 +4278,7 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
   await check('Provläget Animationer: figurerna i de stilla minnena syns under sidhuvudet också med minskad rörelse, och skyltarna täcker dem inte (#4904)', async () => {
-    for (const id of ['berlinmurens-fall', 'sydafrikas-forsta-fria-val', 'smittkoppor-utrotas']) {
+    for (const id of ['berlinmurens-fall', 'sydafrikas-forsta-fria-val', 'smittkoppor-utrotas', 'atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'folkmordet-i-kambodja', 'atlantiska-slavhandeln']) {
       const { tp, tctx, errs } = await touchPage();
       try {
         await tp.emulateMedia({ reducedMotion: 'reduce' });
