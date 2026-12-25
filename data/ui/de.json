@@ -2439,5 +2439,12 @@
   "animation.figure.flu-virus": "Die Figur zeigt ein stark vergrößertes Grippevirus. Sie steht im Meer und weist auf keinen Ursprung hin.",
   "animation.figure.dimple-pot": "Die Figur ist ein Tongefäß vom Urewe-Typ aus der Gegend um den Victoriasee. Die Verbindung zu den Bantusprachen ist eine Deutung, und das Gefäß steht nicht für alle, die sie sprachen.",
   "prova.relief.on": "Heutige Berge: an",
-  "prova.relief.off": "Heutige Berge: aus"
+  "prova.relief.off": "Heutige Berge: aus",
+  "prova.vasen.title": "Fabelwesen",
+  "prova.vasen.open": "Liste der Fabelwesen zeigen",
+  "prova.vasen.intro": "Wesen aus Volksglauben und Sagen. Das sind Erzählungen, keine Ereignisse. Die Figuren sind Deutungen.",
+  "prova.vasen.all": "Alle Wesen",
+  "prova.vasen.show": "Auf dem Globus zeigen",
+  "prova.vasen.tale": "Die Erzählung",
+  "prova.vasen.origin": "Woher sie kommt"
 }

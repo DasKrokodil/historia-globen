@@ -2439,5 +2439,12 @@
   "animation.figure.flu-virus": "La figura es un virus de la gripe, muy ampliado. Está en el océano y no señala ningún origen.",
   "animation.figure.dimple-pot": "La figura es una vasija de tipo Urewe, de la zona del lago Victoria. El vínculo con las lenguas bantúes es una interpretación, y la vasija no representa a todas las personas que las hablaban.",
   "prova.relief.on": "Montañas actuales: sí",
-  "prova.relief.off": "Montañas actuales: no"
+  "prova.relief.off": "Montañas actuales: no",
+  "prova.vasen.title": "Criaturas",
+  "prova.vasen.open": "Ver la lista de criaturas",
+  "prova.vasen.intro": "Criaturas del folclore y las leyendas. Son relatos, no acontecimientos. Las figuras son interpretaciones.",
+  "prova.vasen.all": "Todas las criaturas",
+  "prova.vasen.show": "Mostrar en el globo",
+  "prova.vasen.tale": "El relato",
+  "prova.vasen.origin": "De dónde viene"
 }

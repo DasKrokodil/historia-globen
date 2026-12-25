@@ -1,0 +1,336 @@
+{
+  "note": "Provet Väsen (?prova=vasen, #5019). Läses bara i provläget. Beslut och källor per figur: docs/beslut/2026-12-25-vasen-prov-5019.md.",
+  "beings": [
+    {
+      "id": "loch-ness",
+      "figure": "loch-ness-monster",
+      "lat": 57.3,
+      "lon": -4.45,
+      "name": {
+        "sv": "Loch Ness-odjuret",
+        "en": "The Loch Ness Monster"
+      },
+      "place": {
+        "sv": "Loch Ness, Skottland",
+        "en": "Loch Ness, Scotland"
+      },
+      "tale": {
+        "sv": "Ett stort okänt djur sägs leva i sjön. Den som har tur får se det rulla och dyka vid ytan.",
+        "en": "A large unknown animal is said to live in the lake. The lucky few see it roll and dive at the surface."
+      },
+      "origin": {
+        "sv": "Den moderna sägnen är från 1933. En ny väg gav fri sikt över sjön, och ett par berättade att de hade sett ett enormt djur. Lokaltidningen kallade det ett monster. Redan i en berättelse om helgonet Columba, som ska utspela sig år 565, hejdar han ett stort odjur vid sjön.",
+        "en": "The modern legend dates from 1933. A new road opened up the view of the lake, and a couple said they had seen an enormous animal. The local paper called it a monster. An older story, set in AD 565, tells how Saint Columba stopped a large beast by the lake."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "The Legend of Loch Ness, NOVA, PBS",
+          "url": "https://www.pbs.org/wgbh/nova/article/legend-loch-ness/"
+        }
+      ]
+    },
+    {
+      "id": "troll",
+      "figure": "troll",
+      "lat": 61.8,
+      "lon": 8.6,
+      "name": {
+        "sv": "Troll",
+        "en": "Trolls"
+      },
+      "place": {
+        "sv": "Norge",
+        "en": "Norway"
+      },
+      "tale": {
+        "sv": "Trollen hör till vättarna, de övernaturliga väsen som sades hålla till i naturen. De kunde vara stora eller små, onda eller goda. I Norge är de ofta stora och monsterlika.",
+        "en": "Trolls belong to the supernatural beings said to live out in nature. They could be large or small, evil or good. In Norway they are often big and monstrous."
+      },
+      "origin": {
+        "sv": "Ordet har troligen norrönt ursprung, men forskarna är osäkra på vad det först betydde. Bilden av det norska trollet formades på 1800-talet, framför allt av konstnären Theodor Kittelsen. Troll finns också i svensk och dansk tradition.",
+        "en": "The word is probably Old Norse, but scholars are unsure what it first meant. The image of the Norwegian troll took shape in the 1800s, above all through the artist Theodor Kittelsen. Trolls also appear in Swedish and Danish tradition."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "troll, Store norske leksikon",
+          "url": "https://snl.no/troll"
+        }
+      ]
+    },
+    {
+      "id": "nacken",
+      "figure": "nacken",
+      "lat": 57.6,
+      "lon": 14.0,
+      "name": {
+        "sv": "Näcken",
+        "en": "Näcken, the water spirit"
+      },
+      "place": {
+        "sv": "Sverige",
+        "en": "Sweden"
+      },
+      "tale": {
+        "sv": "Näcken höll till i vattnet och var både musikalisk och farlig. Han kunde lära ut fiolspel mot en gåva, men också locka ner folk i djupet. Ofta såg han ut som en gammal gubbe med långt grönt eller vitt hår, grå kläder och röd luva. Han kunde också bli en häst, en hund eller en timmerstock.",
+        "en": "Näcken lived in the water and was both musical and dangerous. He could teach the fiddle in return for a gift, but also lure people into the depths. He often looked like an old man with long green or white hair, grey clothes and a red cap. He could also turn into a horse, a dog or a log."
+      },
+      "origin": {
+        "sv": "Berättelserna finns i Isofs folkminnesarkiv. Han hade många namn, till exempel strömkarlen i Småland och forskarl längre norrut. Den vackre nakne spelmannen är framför allt konstens och litteraturens bild.",
+        "en": "The stories are kept in the Swedish folklore archives. He had many names in different parts of the country. The handsome naked fiddler is mainly an image from art and literature."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Näcken, Institutet för språk och folkminnen",
+          "url": "https://www.isof.se/folkminnen/kunskapsbanker-och-webbutstallningar/kunskapsbanker-folkminnen/lar-dig-mer-om-vasen-i-folktron/vasengalleriet/nacken"
+        }
+      ]
+    },
+    {
+      "id": "tomten",
+      "figure": "farm-tomte",
+      "lat": 63.4,
+      "lon": 16.0,
+      "name": {
+        "sv": "Gårdstomten",
+        "en": "The farm tomte"
+      },
+      "place": {
+        "sv": "Sverige",
+        "en": "Sweden"
+      },
+      "tale": {
+        "sv": "Tomten höll till på gården, hjälpte till med arbetet och skötte om folk och djur. Han var oftast osynlig. När han syntes var han liten som ett barn men gammal i ansiktet, i grova arbetskläder och röd eller grå luva. Nymodigheter tyckte han inte om.",
+        "en": "The tomte lived on the farm, helped with the work and looked after people and animals. He was mostly invisible. When seen he was as small as a child but old in the face, in coarse work clothes and a red or grey cap. He disliked new ways."
+      },
+      "origin": {
+        "sv": "Den heliga Birgitta skrev om tomtar redan på 1300-talet, och tron är troligen äldre. I arkiven finns över tusen berättelser. Gårdstomten är inte samma figur som jultomten.",
+        "en": "Saint Bridget wrote about tomtar in the 1300s, and the belief is probably older. The archives hold more than a thousand stories. The farm tomte is not the same figure as the Swedish Santa."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Tomtegubbe, Institutet för språk och folkminnen",
+          "url": "https://www.isof.se/folkminnen/kunskapsbanker-och-webbutstallningar/kunskapsbanker-folkminnen/lar-dig-mer-om-vasen-i-folktron/vasengalleriet/tomtegubbe"
+        }
+      ]
+    },
+    {
+      "id": "baba-jaga",
+      "figure": "hut-on-chicken-legs",
+      "lat": 53.2,
+      "lon": 33.5,
+      "name": {
+        "sv": "Baba Jaga",
+        "en": "Baba Yaga"
+      },
+      "place": {
+        "sv": "Östslaviska sagor: Ukraina, Belarus och Ryssland",
+        "en": "East Slavic tales: Ukraine, Belarus and Russia"
+      },
+      "tale": {
+        "sv": "Baba Jaga bor i ett hus som står på hönsben och kan vända sig om. Hon färdas i en mortel, skjuter på med stöten och sopar igen spåren med en kvast. I vissa sagor hotar hon att äta upp besökaren, i andra hjälper hon till.",
+        "en": "Baba Yaga lives in a hut that stands on chicken legs and can turn around. She rides in a mortar, pushes herself along with the pestle and sweeps away her tracks with a broom. In some tales she threatens to eat the visitor, in others she helps."
+      },
+      "origin": {
+        "sv": "Hon finns i folksagor, gåtor och ramsor. Baba betyder gammal kvinna eller mormor. Var ordet Jaga kommer ifrån vet ingen säkert. Figuren på kartan är hennes hus.",
+        "en": "She appears in folk tales, riddles and rhymes. Baba means old woman or grandmother. Nobody knows for certain where the word Yaga comes from. The figure on the map is her hut."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Baba Yaga, undervisningsmaterial, University of Florida",
+          "url": "https://ces.ufl.edu/wp-content/uploads/sites/162/Baba-Yaga-informational-material.pdf"
+        },
+        {
+          "title": "Baba Yaga, EBSCO Research Starters",
+          "url": "https://www.ebsco.com/research-starters/literature-and-writing/baba-yaga"
+        }
+      ]
+    },
+    {
+      "id": "kappa",
+      "figure": "kappa",
+      "lat": 35.9,
+      "lon": 138.6,
+      "name": {
+        "sv": "Kappa",
+        "en": "Kappa"
+      },
+      "place": {
+        "sv": "Japan",
+        "en": "Japan"
+      },
+      "tale": {
+        "sv": "Kappan lever i vatten, har sköld på ryggen och älskar gurka. På huvudet har den en skål med vatten. Rinner vattnet ut blir den svag.",
+        "en": "The kappa lives in water, has a shell on its back and loves cucumber. On its head is a dish of water. If the water spills out, it grows weak."
+      },
+      "origin": {
+        "sv": "Bilden vävdes ihop av många sägner om vattenväsen från olika delar av Japan. Mot slutet av Edoperioden såg kappan ungefär likadan ut i tryck och böcker. Ashmolean Museum har en snidad kappa på en gurka från omkring 1840.",
+        "en": "The image grew out of many legends about water creatures from all over Japan. By the late Edo period the kappa looked much the same in prints and books. The Ashmolean Museum has a carved kappa sitting on a cucumber from about 1840."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Kappa, Yōkai Senjafuda, University of Oregon",
+          "url": "https://glam.uoregon.edu/yokaisenjafuda/page/kappa"
+        },
+        {
+          "title": "Manjū netsuke, Ashmolean Museum",
+          "url": "https://jameelcentre.ashmolean.org/collection/6980/15260/0/16189"
+        }
+      ]
+    },
+    {
+      "id": "ananse",
+      "figure": "ananse-spider",
+      "lat": 6.9,
+      "lon": -1.5,
+      "name": {
+        "sv": "Ananse, spindeln",
+        "en": "Ananse the spider"
+      },
+      "place": {
+        "sv": "Akanfolket i Västafrika",
+        "en": "The Akan people of West Africa"
+      },
+      "tale": {
+        "sv": "Ananse är listig och klok och vaktar berättelserna. En gång lade han all visdom i en kruka, men den var för stor att bära. När hans son föreslog att han skulle ta den på ryggen förstod Ananse att all visdom inte fanns i krukan.",
+        "en": "Ananse is cunning and wise and keeps the stories. Once he put all wisdom in a pot, but it was too big to carry. When his son suggested carrying it on his back, Ananse realised that not all wisdom was in the pot."
+      },
+      "origin": {
+        "sv": "Ananse, eller Anansi, kommer ur akanfolkets berättelser och är en folkhjälte också i den västafrikanska diasporan. Ofta beskrivs han som hälften människa och hälften spindel. Här är han en spindel med krukan på ryggen.",
+        "en": "Ananse, or Anansi, comes from the stories of the Akan people and is a folk hero in the West African diaspora too. He is often described as half human and half spider. Here he is a spider with the pot on his back."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ananse, Natural History Museum, London",
+          "url": "https://nhm.ac.uk/discover/ananse.html"
+        },
+        {
+          "title": "Spiders in West Africa, Australian Museum",
+          "url": "https://australianmuseum.net.au/spiders-in-west-africa"
+        }
+      ]
+    },
+    {
+      "id": "curupira",
+      "figure": "curupira",
+      "lat": -6.5,
+      "lon": -56,
+      "name": {
+        "sv": "Curupira",
+        "en": "Curupira"
+      },
+      "place": {
+        "sv": "Brasilien",
+        "en": "Brazil"
+      },
+      "tale": {
+        "sv": "Curupira vaktar skogen och straffar den som skadar den. Fötterna sitter bakåt. I övrigt skiftar bilden: ofta har han eldrött hår, och i vissa trakter är hela kroppen hårig.",
+        "en": "The Curupira guards the forest and punishes those who harm it. The feet point backwards. The rest varies: he often has fiery red hair, and in some regions his whole body is hairy."
+      },
+      "origin": {
+        "sv": "Det äldsta kända skriftliga vittnesbördet är ett brev av jesuiten José de Anchieta från maj 1560. Han kallar curupira en demon och skriver att urfolken lämnade gåvor längs vägen. Enligt en forskare gjorde kolonisatörerna väsendet mer ondskefullt än det var.",
+        "en": "The oldest known written account is a letter by the Jesuit José de Anchieta from May 1560. He calls the curupira a demon and writes that Indigenous people left gifts along the path. According to one scholar, the colonisers made the being more evil than it was."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Curupira, ComCiência",
+          "url": "https://www.comciencia.br/curupira-e-a-criatura-que-antecipou-a-necessidade-de-preservacao-ambiental/"
+        }
+      ]
+    },
+    {
+      "id": "simorg",
+      "figure": "simorg",
+      "lat": 35.9,
+      "lon": 52.1,
+      "name": {
+        "sv": "Simorg",
+        "en": "Simorgh"
+      },
+      "place": {
+        "sv": "Alborzbergen, Iran",
+        "en": "The Alborz mountains, Iran"
+      },
+      "tale": {
+        "sv": "I eposet Shahname hittar jättefågeln Simorg den övergivna pojken Zal i bergen och föder upp honom med sina egna ungar. När han lämnar boet får han en fjäder. Bränner han den kommer hon till hans hjälp.",
+        "en": "In the epic Shahnameh the great bird Simorgh finds the abandoned boy Zal in the mountains and raises him with her own young. When he leaves the nest she gives him a feather. If he burns it, she will come to his aid."
+      },
+      "origin": {
+        "sv": "Namnet kommer av en fågel i Avesta, zoroastrismens gamla texter. Den satt i ett träd med läkande kraft och alla växters frön. Shahname skrevs av Ferdousi.",
+        "en": "The name comes from a bird in the Avesta, the ancient texts of Zoroastrianism. Its tree had healing power and held the seeds of all plants. The Shahnameh was written by Ferdowsi."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Simorḡ, Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/simorg"
+        }
+      ]
+    },
+    {
+      "id": "jackalope",
+      "figure": "jackalope",
+      "lat": 42.76,
+      "lon": -105.38,
+      "name": {
+        "sv": "Jackalopen",
+        "en": "The jackalope"
+      },
+      "place": {
+        "sv": "Douglas, Wyoming, USA",
+        "en": "Douglas, Wyoming, USA"
+      },
+      "tale": {
+        "sv": "En hare med horn som jägare i den amerikanska västern sägs jaga men sällan får se. Staden Douglas delar ut jaktlicenser på den till turister.",
+        "en": "A hare with antlers that hunters in the American West are said to chase but seldom see. The town of Douglas hands out jackalope hunting licences to tourists."
+      },
+      "origin": {
+        "sv": "Det är ett skämt som blev en sägen. Bröderna Ralph och Doug Herrick stoppade upp djur. En kväll lade de en skjuten hare bredvid ett par horn och monterade ihop dem. Staden anger året 1934, men andra uppger andra år.",
+        "en": "It is a joke that became a legend. The brothers Ralph and Doug Herrick stuffed animals. One evening they put a dead hare beside a pair of antlers and mounted them together. The town gives the year as 1934, but others name other years."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "The Legend of the Jackalope, City of Douglas",
+          "url": "https://cityofdouglas.org/255/The-Legend-of-the-Jackalope"
+        }
+      ]
+    },
+    {
+      "id": "drop-bear",
+      "figure": "drop-bear",
+      "lat": -33.7,
+      "lon": 150.3,
+      "name": {
+        "sv": "Drop bear",
+        "en": "The drop bear"
+      },
+      "place": {
+        "sv": "Sydöstra Australien",
+        "en": "South-eastern Australia"
+      },
+      "tale": {
+        "sv": "En rovlysten släkting till koalan, stor som en leopard, som släpper sig ner från träden över den som går under.",
+        "en": "A predatory relative of the koala, as big as a leopard, that drops from the trees onto whoever walks below."
+      },
+      "origin": {
+        "sv": "Djuret finns inte. Australian Museum har en egen sida om det, skriven som om det vore på riktigt, men kallar det också en vandringssägen.",
+        "en": "The animal does not exist. The Australian Museum has a page about it, written as if it were real, but also calls it an urban legend."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Drop Bear, Australian Museum",
+          "url": "https://australian.museum/learn/animals/mammals/drop-bear/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+// Provläget Väsen (?prova=vasen, #5019): figurer ur folktro och sägner står på klotet, oberoende av årtalet. Ett tryck öppnar ett kort med
+// berättelsen, varifrån den kommer och källorna. Listan över alla väsen är vägen för tangentbord och skärmläsare. Texterna och platserna
+// kommer ur data/prova-vasen.json, figurerna ur js/figurer-vasen.js. Utan provläget hämtas ingenting.
+import { THREE, R, latLonToVec3 } from './globe.js';
+import { t, REVIEW, reviewLabel } from './model.js';
+import { ui } from './i18n.js';
+import { vasen } from './figurer-vasen.js';
+import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
+
+const STORST = 60, MINST = 34, ANDEL = 0.12, TATT = 0.55, LJUS = 1.35; // figurens bredd i px, och som andel av klotets radie; TATT är minsta avståndet mellan två, i figurbredder; LJUS lyfter färgerna mot kartans dova ljus
+const TRYCK_MIN = 44, VRID = 0.5;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const u = k => ui(`prova.vasen.${k}`);
+
+export async function createVasen(app) {
+  const { globe } = app, svar = await fetch('data/prova-vasen.json');
+  if (!svar.ok) throw new Error(`prova-vasen.json ${svar.status}`);
+  const poster = (await svar.json()).beings.filter(b => vasen[b.figure]).map(b => ({ b, normal: latLonToVec3(b.lat, b.lon).normalize(), mesh: null }));
+  const grupp = new THREE.Group();
+  globe.group.add(grupp);
+
+  // ---------- Figurerna byggs en i taget i små steg, så att kartan inte hackar ----------
+  (async () => {
+    for (const p of poster) {
+      const fig = new THREE.Group();
+      try {
+        const steg = vasen[p.b.figure](fig);
+        for (let klar = false; !klar;) { for (const slut = performance.now() + 8; !klar && performance.now() < slut;) klar = steg.next().done; await new Promise(r => setTimeout(r)); }
+      } catch (err) { console.error('Figuren kunde inte byggas', p.b.figure, err); continue; }
+      p.hojd = new THREE.Box3().setFromObject(fig).max.y;
+      p.skugga = markskugga(fig, VRID); p.mesh = fig;
+      fig.traverse(o => o.material?.color.multiplyScalar(LJUS));
+      fig.visible = p.skugga.visible = false;
+      grupp.add(p.skugga, fig);
+      globe.invalidate();
+    }
+  })();
+
+  function rita() {
+    const in1 = globe.group.getWorldQuaternion(new THREE.Quaternion()).invert(), skarmUpp = new THREE.Vector3(0, 1, 0).applyQuaternion(in1), kamera = globe.camera.position.clone().applyQuaternion(in1);
+    const tan = Math.tan(globe.camera.fov * Math.PI / 360), h = globe.canvas.clientHeight || 1, z = globe.camera.position.z;
+    const px = 2 * tan * Math.max(0.3, z - R) / h, bredd = px * Math.max(MINST, Math.min(STORST, ANDEL * R * h / (2 * tan * z))), tagna = [];
+    for (const p of poster) {
+      if (!p.mesh) continue;
+      p.mesh.visible = p.skugga.visible = globe.markerGroup.visible && !globe.regionOpen && globe.project(p.normal.clone().multiplyScalar(MARK)).facing > 0.08;
+      if (!p.mesh.visible) continue;
+      // Väsen från grannländer får stå tätt. Bara när de skulle täcka varandra flyttas en så kort väg det går, så att den blir kvar i sitt land
+      p.plats = p.normal.clone().multiplyScalar(MARK); p.bredd = bredd / px;
+      const hoger = skarmUpp.clone().cross(p.normal).normalize();
+      let q = globe.project(p.plats);
+      const fri = o => tagna.every(a => Math.hypot(a.x - o.x, a.y - o.y) >= p.bredd * TATT);
+      for (const steg of fri(q) ? [] : [0.3, -0.3, 0.6, -0.6]) {
+        const ny = p.normal.clone().multiplyScalar(MARK).addScaledVector(hoger, bredd * steg).setLength(MARK), o = globe.project(ny);
+        if (fri(o)) { p.plats = ny; q = o; break; }
+      }
+      tagna.push(q);
+      stallPaMarken(p.mesh, p.skugga, { plats: p.plats, mot: kamera.clone().sub(p.plats).normalize(), skarmUpp, bredd, hojd: 1, vrid: VRID });
+    }
+    globe.canvas.dataset.vasen = tagna.length; // för webbläsarprovet
+  }
+  globe.onFrame(rita);
+
+  /** Figurernas fot, topp och ruta på skärmen. vid() ger väsendet under en punkt: närmast linjen från foten till toppen. */
+  const rutor = () => poster.filter(p => p.mesh?.visible && p.plats).map(p => {
+    const fot = globe.project(p.plats), topp = globe.project(new THREE.Vector3(0, p.hojd, 0).applyQuaternion(p.mesh.quaternion).multiplyScalar(p.mesh.scale.x).add(p.mesh.position));
+    return { s: { e: { id: `vasen:${p.b.id}` } }, p, fot, topp, x: (fot.x + topp.x) / 2, y: Math.max(fot.y, topp.y), b: p.bredd + Math.abs(topp.x - fot.x), h: Math.max(p.bredd * 0.5, Math.abs(topp.y - fot.y)) };
+  });
+  // Klusterringarna (controllers/labels.js) flyttas ner under figurerna, som i provläget 3D-figurer. Är båda påslagna räknas båda
+  const andra = app.figurer;
+  app.figurer = { ...andra, har: id => andra?.har(id) ?? false, rutor: () => [...(andra?.rutor() ?? []), ...rutor()] };
+  function vid(clientX, clientY) {
+    const r = globe.canvas.getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top;
+    return rutor().map(({ p, fot, topp }) => {
+      const dx = topp.x - fot.x, dy = topp.y - fot.y, a = Math.max(0, Math.min(1, ((x - fot.x) * dx + (y - fot.y) * dy) / (dx * dx + dy * dy || 1)));
+      return { p, d: Math.hypot(x - fot.x - a * dx, y - fot.y - a * dy) };
+    }).filter(o => o.d <= Math.max(TRYCK_MIN, o.p.bredd) / 2).sort((a, b) => a.d - b.d)[0]?.p ?? null;
+  }
+  const klick = globe.onClick;
+  globe.onClick = (x, y, typ) => { const p = vid(x, y); if (p) kort(p); else klick?.(x, y, typ); };
+
+  // ---------- Kortet och listan ----------
+  const dialog = document.createElement('dialog');
+  dialog.id = 'prova-vasen'; dialog.className = 'prova-myt prova-vasen'; dialog.setAttribute('aria-labelledby', 'prova-vasen-titel');
+  document.body.append(dialog);
+  let oppnare = null;
+  const huvud = alla => `<header><h2 id="prova-vasen-titel">${esc(u('title'))}</h2>${alla ? `<button type="button" data-alla>${esc(u('all'))}</button>` : ''}<button type="button" data-stang>${esc(ui('common.close'))}</button></header>`;
+  function visa(html) {
+    dialog.innerHTML = html;
+    dialog.querySelector('[data-stang]').addEventListener('click', () => dialog.close());
+    if (dialog.open) return;
+    oppnare = document.activeElement;
+    app.timeline.pause(); app.surfaces.opened('prova-vasen'); dialog.showModal(); globe.setPaused(true);
+  }
+  function lista() {
+    visa(`${huvud(false)}<div class="prova-myt-text"><p>${esc(u('intro'))}</p><ul>${poster.map(({ b }) => `<li><button type="button" data-id="${esc(b.id)}"><b>${esc(t(b.name))}</b><small>${esc(t(b.place))}</small></button></li>`).join('')}</ul></div>`);
+    for (const k of dialog.querySelectorAll('[data-id]')) k.addEventListener('click', () => kort(poster.find(p => p.b.id === k.dataset.id)));
+  }
+  function kort({ b }) {
+    const rv = REVIEW[b.review] ?? REVIEW.draft;
+    visa(`${huvud(true)}<article class="prova-myt-text"><p class="prova-myt-tid">${esc(t(b.place))}</p><h3 tabindex="-1">${esc(t(b.name))}</h3>
+      <h4>${esc(u('tale'))}</h4><p>${esc(t(b.tale))}</p><h4>${esc(u('origin'))}</h4><p>${esc(t(b.origin))}</p>
+      <p class="prova-myt-kallor">${esc(ui('detail.source'))} ${b.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ')}</p>
+      <p><span class="review-badge ${rv.cls}">${esc(reviewLabel(b.review, 'Texten'))}</span></p><button type="button" data-glob>${esc(u('show'))}</button></article>`);
+    dialog.querySelector('[data-alla]').addEventListener('click', lista);
+    dialog.querySelector('[data-glob]').addEventListener('click', () => { dialog.close(); globe.flyTo(b.lat, b.lon, app.layers.calm ? 1 : 900, { force: true }); });
+    dialog.querySelector('h3').focus({ preventScroll: true });
+  }
+  dialog.addEventListener('close', () => { dialog.replaceChildren(); globe.setPaused(false); if (oppnare?.isConnected) oppnare.focus({ preventScroll: true }); oppnare = null; });
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  app.surfaces.register('prova-vasen', 'dialog', () => dialog.close(), { isOpen: () => dialog.open, modal: true });
+  const knapp = Object.assign(document.createElement('button'), { type: 'button', className: 'link-btn prova-off', textContent: u('open'), onclick: lista });
+  document.getElementById('prova-note')?.append(knapp);
+  globe.invalidate();
+  return { lista, kort: id => kort(poster.find(p => p.b.id === id)) };
+}
