@@ -115,7 +115,7 @@ js/figurer-skepp.js       3D-figurer av fartyg, byggda i kod: skattflottans skep
 js/figurer-rymd-och-teknik.js  3D-figurer till animationerna om rymd och teknik (#4904)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
 js/figurer-farder.js         3D-figurerna till ruttanimationerna: det som färdas, en form per resa; används av js/figurer.js och scenerna i js/animationer/ (#4904)
-js/figurer-himmel.js         3D-figurer för himlens händelser: former till provläget och kometen, eldklotet och skogen i js/animationer/ (#4904)
+js/figurer-himmel.js         3D-figurer för himlens händelser: former till provläget och kometen, eldkloten, skogen, förmörkelseinstrumenten, visarna och brunnen i js/animationer/ (#4904)
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper som spelpjäser utan ansikte (#4695)
 js/figurer-minnen.js         3D-figurer för de stilla minnena: grindbyggnaden i Auschwitz-Birkenau, Berlinmuren, en valurna, vaccinationsnålen mot smittkoppor, ruinen i Hiroshima, stenpelaren i Nagasaki, World Trade Centers torn, skolhuset Tuol Sleng och fortet i Ouidah (#4904)
 js/figurer-vandrare.js       provläget 3D-figurer: vandraren med käpp, vald av DasKrokodil (#4901)
