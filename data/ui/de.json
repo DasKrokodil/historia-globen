@@ -2136,6 +2136,8 @@
   "prova.myt.signSources": "Das sagen die Quellen",
   "prova.myt.signPeriod": "Bild aus der Zeit",
   "prova.myt.signPlace": "Vom Ort",
+  "prova.myt.deceased": "Hinweis für Aborigines und Torres-Strait-Insulaner: Das Bild zeigt eine verstorbene Person.",
+  "prova.myt.showImage": "Bild anzeigen",
   "prova.par.play": "Das Paar abspielen",
   "prova.par.label": "Ein Paar wird abgespielt",
   "prova.par.place": "Ort {current} von {total}",

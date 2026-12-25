@@ -3,7 +3,7 @@
 import { THREE } from './globe.js';
 
 export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
-  const TRA = 0x6e4a26, LJUSTRA = 0x9a6c3f, MORKT = 0x3b2813, SVART = 0x26221d, MASSING = 0xd6a844, VITT = 0xf6f3ea, STEN = 0xcfc4ac, JARN = 0x7d7a74, ROTT = 0xb23b2a, GRONT = 0x5f8a3c, BLATT = 0x2f7fb8, VASS = 0xc9a75a;
+  const TRA = 0x6e4a26, LJUSTRA = 0x9a6c3f, MORKT = 0x3b2813, MASSING = 0xd6a844, VITT = 0xf6f3ea, STEN = 0xcfc4ac, ROTT = 0xb23b2a, GRONT = 0x5f8a3c, BLATT = 0x2f7fb8;
   const v3 = p => new THREE.Vector3(...p);
   /** Ett rör mellan två punkter. */
   const ror = (fig, a, b, r, farg, r2 = r) => {
@@ -52,13 +52,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       platta(fig, [[-0.1, 1.08], [0.1, 1.13], [-0.1, 1.18]], 0.012, ROTT);
       ror(fig, [-0.1, 1.05, 0], [-0.1, 1.18, 0], 0.008, MORKT);
     },
-    // H3 i Kuwait: båt av buntad vass tätad med svart bitumen
-    'reed-boat'(fig) {
-      vatten(fig);
-      stenDel(fig, lada(0.64, 0.1, 0.24), SVART, 0, 0.11, 0);
-      for (const [z, y] of [[-0.14, 0.22], [0, 0.17], [0.14, 0.22]]) bage(fig, [[-0.55, 0.62, 0], [-0.4, y + 0.1, z * 0.7], [0, y, z], [0.4, y + 0.1, z * 0.7], [0.55, 0.62, 0]], 0.065, VASS);
-      for (const x of [-0.27, 0, 0.27]) stenDel(fig, lada(0.035, 0.14, 0.43), MORKT, x, 0.21, 0, false);
-    },
     // Landskampen 1872: snörd läderboll mellan två stolpar
     'laced-football'(fig) {
       sockel(fig, 0.9, 0.5, GRONT);
@@ -67,22 +60,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       klot(fig, 0.28, 0x8a5230, 0, 0.35, 0.05);
       ror(fig, [-0.1, 0.45, 0.31], [0.1, 0.45, 0.31], 0.014, VITT);
       for (const x of [-0.07, 0, 0.07]) ror(fig, [x, 0.405, 0.325], [x, 0.5, 0.305], 0.012, VITT);
-    },
-    // Tour de France 1903: cykel med bockstyre
-    'racing-bicycle'(fig) {
-      for (const x of [-0.34, 0.34]) {
-        ring(fig, 0.23, 0.025, SVART, x, 0.255, 0);
-        for (let i = 0; i < 4; i++) {
-          const a = i * Math.PI / 4, c = Math.cos(a) * 0.22, s = Math.sin(a) * 0.22;
-          ror(fig, [x - c, 0.255 - s, 0], [x + c, 0.255 + s, 0], 0.006, JARN);
-        }
-      }
-      const bak = [-0.34, 0.255, 0], vev = [-0.04, 0.23, 0], sadel = [-0.14, 0.6, 0], styre = [0.22, 0.62, 0], fram = [0.34, 0.255, 0];
-      for (const [a, b] of [[bak, vev], [vev, sadel], [sadel, bak], [sadel, styre], [vev, styre], [styre, fram]]) ror(fig, a, b, 0.018, ROTT);
-      klot(fig, 0.06, MORKT, -0.155, 0.65, 0, [1.7, 0.5, 0.8]);
-      ror(fig, sadel, [-0.155, 0.65, 0], 0.012, JARN);
-      bage(fig, [[0.22, 0.62, 0], [0.21, 0.72, 0], [0.34, 0.72, 0], [0.34, 0.6, 0]], 0.018, SVART);
-      ring(fig, 0.065, 0.015, JARN, -0.04, 0.23, 0.02);
     },
     // Fotbolls-VM 1930: pokal på sockel med en boll bredvid
     'cup-and-ball'(fig) {

@@ -678,6 +678,12 @@
       ]
     },
     {
+      "license": "Begränsad återanvändning (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "lexdk-vikingehjelme-horn"
+      ]
+    },
+    {
       "license": "CC BY",
       "sourceIds": [
         "burley-2012-nukuleka",
@@ -15207,6 +15213,12 @@
       ]
     },
     {
+      "license": "© Fondation Napoléon (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "fondation-napoleon-taille"
+      ]
+    },
+    {
       "license": "© Förenta nationerna (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "un-member-south-sudan",
@@ -15451,6 +15463,12 @@
         "lu-2009-cishan-hirs",
         "spooner-2005-potato",
         "zuo-2017-shangshan-ris"
+      ]
+    },
+    {
+      "license": "© Nationalmuseet (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "natmus-viking-helmets"
       ]
     },
     {

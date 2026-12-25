@@ -2136,6 +2136,8 @@
   "prova.myt.signSources": "Lo que dicen las fuentes",
   "prova.myt.signPeriod": "Imagen de la época",
   "prova.myt.signPlace": "Del lugar",
+  "prova.myt.deceased": "Aviso para los aborígenes y los isleños del estrecho de Torres: la imagen muestra a una persona fallecida.",
+  "prova.myt.showImage": "Mostrar la imagen",
   "prova.par.play": "Reproducir la pareja",
   "prova.par.label": "Reproduciendo una pareja",
   "prova.par.place": "Lugar {current} de {total}",
