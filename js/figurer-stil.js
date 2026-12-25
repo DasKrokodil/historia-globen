@@ -96,7 +96,7 @@ export function lugnFarg(rgb) {
 export function gemensamStil(fig, form) {
   const kantig = m => m.isMesh && m.material.flatShading, linjer = [], ytor = [];
   let gammal = false;
-  fig.traverse(o => { if (o.isLineSegments && o.parent.isMesh && o.material.color.getHex() === KANT) linjer.push(o); if (kantig(o)) gammal = true; });
+  fig.traverse(o => { if (o.isLineSegments && o.parent.isMesh && o.material.color?.getHex() === KANT) linjer.push(o); if (kantig(o)) gammal = true; });
   if (!gammal) return false;
   for (const l of linjer) { l.geometry.dispose(); l.material.dispose(); l.removeFromParent(); }
   const kasta = o => o.traverse(d => { d.geometry?.dispose(); d.material?.dispose(); }) ?? o.removeFromParent();
@@ -107,7 +107,7 @@ export function gemensamStil(fig, form) {
   if (!FRITT.has(form)) for (const c of fig.children) c.position.y -= lada.min.y; // det som stod på plattan ställs på marken
   fig.updateMatrixWorld(true);
   const golv = FRITT.has(form) ? -1 : 0, v = new THREE.Vector3(), c = new THREE.Color(), t = [];
-  fig.traverse(o => { if (o.isMesh && !o.material.map && !o.material.vertexColors) ytor.push(o); });
+  fig.traverse(o => { if (o.isMesh && o.material.color && !o.material.map && !o.material.vertexColors) ytor.push(o); });
   for (const o of ytor) {
     const plan = PLANA_YTOR.has(form), fin = plan ? o.geometry : finare(o.geometry), g = fin.index ? fin.toNonIndexed() : fin.clone(), m = in1.clone().multiply(o.matrixWorld);
     mjukaNormaler(g, plan ? 0.99 : undefined);
@@ -121,6 +121,12 @@ export function gemensamStil(fig, form) {
     o.geometry = g;
     o.material.color.getRGB(c, THREE.SRGBColorSpace);
     o.material.color.setRGB(...lugnFarg([c.r, c.g, c.b]), THREE.SRGBColorSpace);
+    if (o.material.emissive) { // det som lyser får glöda svagt, inte som neon
+      o.material.emissive.getRGB(c, THREE.SRGBColorSpace);
+      const e = lugnFarg([c.r, c.g, c.b]), topp = Math.max(...e) * o.material.emissiveIntensity;
+      o.material.emissive.setRGB(...e, THREE.SRGBColorSpace);
+      if (topp > 0.42) o.material.emissiveIntensity *= 0.42 / topp;
+    }
     o.material.flatShading = false;
     o.material.vertexColors = true;
     o.material.needsUpdate = true;
