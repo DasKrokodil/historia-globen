@@ -44,6 +44,7 @@ const rundskugga = () => yta('rundskugga', 'rgba(0,0,0,0)', 1, (ctx, n) => {
 function markskugga(fig, b, d, x = 0, z = 0, rund = true) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(b, d).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: (rund ? rundskugga : skugga)(), transparent: true, depthWrite: false }));
   m.position.set(x, 0.002, z);
+  m.userData.skugga = true;
   fig.add(m);
 }
 // Betong: gjutna element med fina porer

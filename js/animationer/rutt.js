@@ -115,7 +115,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
   });
   const skyltar = places.map(p => {
     const r = rows[p.row], vast = ((smal() && p.sideSmall) || p.side) === 'west';
-    return { ms: tidForTimme(takt, r[TIMME]), sen: p.reveal === 'reached', lage: latLonToVec3(r[LAT], r[LON], R), rutt: rutter[r[FIGUR]], lapp: etikett([r[LON], r[LAT]], text(p.name), null, { dx: (vast ? -1 : 1) * (quiet ? 24 : 12), dy: p.dy ?? -18, overst: !!frame }) };
+    return { ms: tidForTimme(takt, r[TIMME]), sen: p.reveal === 'reached', lage: latLonToVec3(r[LAT], r[LON], R), rutt: rutter[r[FIGUR]], lapp: etikett([r[LON], r[LAT]], text(p.name), null, { dx: (vast ? -1 : 1) * 24, dy: p.dy ?? -18, overst: !!frame }) };
   });
 
   const punkt = p => latLonToVec3(p.lat, p.lon).normalize();
@@ -135,7 +135,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
   };
 
   return {
-    egenKlocka: true, langKlocka: !start && startYear === undefined, utanSken: !!quiet, utanKort: !!quiet,
+    egenKlocka: true, kortRuta: true, glesa: true, langKlocka: !start && startYear === undefined, utanSken: !!quiet, utanKort: !!quiet,
     rita(ms) {
       const timme = timmeVid(takt, ms), px = pixel(), radie = (mots ? 14 : 17) * px, gap = (mots ? 15.5 : 19) * px / R; // gap: brickornas avstånd till en gemensam start eller ett gemensamt mål
       for (const r of rutter) {
@@ -167,7 +167,10 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
         r.bricka.visible = syns > 0;
         for (const d of r.delar) d.material.opacity = syns;
       }
+      // I mobil är klotet litet: medan resan går visas bara namnet på platsen som senast nåddes, prickarna står kvar (#4901). Slutbilden visar alla som får plats
+      const senast = smal() && vag && !frame && !quiet && ms < slut ? skyltar.findLast(s => ms >= s.ms) : null;
       for (const s of skyltar) {
+        s.lapp.skylt(!senast || s === senast);
         if (s.sen) s.lapp.visa(ms >= s.ms); // skylten kommer när figuren är framme, så att den inte hamnar bakom panelerna innan dess
         s.lapp.tack(rutter.some(r => r.bricka.visible && r.mitt.distanceTo(s.lage) < 20 * px));
         s.lapp.tand(ms >= s.ms && (ruttVid(s.rutt.rader, timme).rad[SIGNAL] ?? 1) > 0);
