@@ -12,6 +12,7 @@ import { THREE, R, latLonToVec3 } from './globe.js';
 import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
 import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { ui } from './i18n.js';
+import { FARDER } from './figurer-farder.js';
 import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
 import { uppfinningar } from './figurer-uppfinningar.js';
 import { skulpturer } from './figurer-skulpturer.js';
@@ -533,6 +534,7 @@ export const FORMER = {
   },
 };
 
+Object.assign(FORMER, FARDER); // det som färdas i resorna och animationerna
 for (const f of [
   uppfinningar,
   uppfinningarA,
@@ -564,6 +566,10 @@ Object.assign(FORMER, vulkanOchVag({ stenDel, lada, stolpe, halvklot })); // vul
 export const VRIDNING = {
   'nuclear-plant': -0.42,
   'dive-bomber': 0.6,
+  'square-caravel': -0.35,
+  'castled-carrack': -0.35,
+  'ortelius-carrack': -0.35,
+  'hokulea-canoe': -0.45,
   viking: 0.2,
   legionary: 0.2,
   samurai: 0.25,
