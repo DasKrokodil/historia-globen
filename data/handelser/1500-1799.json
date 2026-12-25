@@ -6590,7 +6590,6 @@
   },
   {
    "id": "jenners-vaccin", "figure": "dairy-cow",
-   "figure": "cow",
    "category": "halsa",
    "start": 1796,
    "end": 1796,
@@ -10939,7 +10938,6 @@
   },
   {
    "id": "rundetarn-star-klart", "figure": "spiral-tower",
-   "figure": "round-tower",
    "category": "vetenskap",
    "start": 1642,
    "end": 1642,

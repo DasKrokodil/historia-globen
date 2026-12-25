@@ -12,7 +12,7 @@ const KANT = 5;                    // luft mot kartans kant uppåt och nedåt
 const HOGT = [0, 0.4];             // och extra höjd uppåt eller nedåt, i figurhöjder
 const MINDRE = [1, 0.84, 0.7];     // hellre lite mindre än långt från punkten eller över en skylt
 const KVAR = 0.75;                 // i slutbilden är figuren mindre, så att den inte täcker de andra platserna
-const OVER = 0.12;                 // så stor del av figuren får sticka upp över kartans kant på smal skärm, där kartan är låg
+const OVER = 0.3;                  // så stor del av figuren får sticka upp över kartans kant så att den ryms nära en punkt långt norrut
 const RESER = 700, SNURR = 1.1;    // millisekunder tills figuren har rest sig, och hur långt den vrider sig under tiden (radianer)
 const NARA = 1.08;                 // figuren står närmare kameran än kartan och ser därför lite större ut
 const LUTAR = 0.2;                 // figuren lutas lite mot betraktaren, så att ovansidan syns
@@ -54,7 +54,7 @@ export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut 
 
   /** Var figuren står på kartan: bredvid punkten, över eller under den. Den plats väljs som täcker minst av skyltarna, de andra punkterna och kartans kant. mitt: kartans mitt på skärmen. */
   const plats = (f, i, px, halvStor, hojdStor, mitt) => {
-    const [vast, syd, ost, nord] = ruta, tak = smal() ? nord + hojdStor * OVER : Math.min(nord, (mitt.y - knappar - LUFT) * px) - KANT * px, iSlut = f === sista;
+    const [vast, syd, ost, nord] = ruta, tak = Math.min(nord + hojdStor * OVER, smal() ? Infinity : (mitt.y - knappar - LUFT) * px - KANT * px), iSlut = f === sista;
     const skyltar = platser.filter((p, k) => (iSlut ? p.kvar(smal()) : k === i || (!smal() && k === i - 1)));
     const lador = skyltar.map(p => { const [x, y] = s.xy(p.at), b = (24 + 8 * p.text.length) * px, x0 = Math.max((8 - mitt.x) * px, Math.min((globe.canvas.clientWidth - 8 - mitt.x) * px - b, p.vast ? x - 10 * px - b : x + 10 * px)); return [x0, y - (p.dy + 16) * px, x0 + b, y - (p.dy - 16) * px, 80]; });
     const prickar = platser.filter((p, k) => iSlut || k <= i).map(p => [...s.xy(p.at), p.id === f.id ? 60 : 20]);
