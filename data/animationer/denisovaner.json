@@ -76,11 +76,11 @@
         "fr": "Baishiya"
       },
       "time": {
-        "sv": "160 000–40 000 år sedan",
-        "en": "160,000–40,000 years ago",
-        "de": "vor 160.000–40.000 Jahren",
-        "es": "hace 160 000–40 000 años",
-        "fr": "il y a 160 000–40 000 ans"
+        "sv": "minst 160 000 år sedan",
+        "en": "at least 160,000 years ago",
+        "de": "vor mindestens 160.000 Jahren",
+        "es": "hace al menos 160 000 años",
+        "fr": "il y a au moins 160 000 ans"
       },
       "side": "west",
       "keep": true,
@@ -102,7 +102,7 @@
         "es": "hace 164 000–131 000 años",
         "fr": "il y a 164 000–131 000 ans"
       },
-      "side": "west",
+      "sideSmall": "west",
       "dy": 22
     },
     {

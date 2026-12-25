@@ -144,7 +144,7 @@ export const ARTER = {
   }) },
   // Homo erectus: långa ben, bred och djup bröstkorg (Bastir m.fl. 2020 och 2022). Hud, hår och höftskynket har ingen källa: allt är en gissning
   erectus: { px: [126, 97], bygg: fig => manniska(fig, {
-    k: { hoft: 0.77, kna: 0.405, vrist: 0.075, axel: 1.15, bage: 0.865, hand: 0.625, axelbredd: 0.146, axelfall: 0, hoftbredd: 1.42, brostbredd: 1.62, grov: 1.02, hals: 0.092, fram: -0.004, arm: 0.13 },
+    k: { hoft: 0.77, kna: 0.405, vrist: 0.075, axel: 1.15, bage: 0.865, hand: 0.625, axelbredd: 0.146, axelfall: 0, hoftbredd: 1.42, brostbredd: 1.62, grov: 1.02, hals: 0.092, fram: -0.018, arm: 0.13 },
     R: 0.063, huvudform: ERECTUS,
     klader: H => [plagg([[0.56 - H, 0.182, 0.2, 0, 0.008], [0.68 - H, 0.172, 0.164, 0, 0.006], [0.8 - H, 0.16, 0.128, 0, 0.004], [0.86 - H, 0.146, 0.112, 0, 0.006]], { veck: { n: 6, djup: 0.018, fas: 1 }, del: 'skinn', k: 0.012 })],
     farger: { hud: hud(0x7d5237), lapp: hud(0x6f4334), oga: oga(0x1c110b, 0.38, 0.08, 0.063, 0x5f3c29), har: har(0x2b1d15), skinn: skinn(0x7b6146, 0.55), fot: hud(0x7d5237) },
