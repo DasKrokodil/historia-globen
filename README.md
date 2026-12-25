@@ -163,7 +163,7 @@ js/figurer-omgang5.js        provläget 3D-figurer: verktyg och instrument, till
 js/figurer-omgang6.js        provläget 3D-figurer: kärl, grödor och maskiner, till exempel krukan från Xianrendong, Göranssons ugn och Bairds tv (#4906)
 js/figurer-omgang7.js        provläget 3D-figurer: medicin och teknik, till exempel Mortons eterinhalator, stenarna från Lomekwi och Froelichs traktor (#4906)
 js/figurer-omgang8.js        provläget 3D-figurer: sport, mat och växter, till exempel persikokorgen från 1891 och nätet från Antrea (#4906)
-js/figurer-omgang12.js       provläget 3D-figurer: de åtta sista äldre figurerna, till exempel Drais springcykel, Skylab och Tianhe (#4906)
+js/figurer-omgang12.js       provläget 3D-figurer: de åtta sista äldre figurerna och flygeln, till exempel Drais springcykel, Skylab och Tianhe (#4906)
 js/figurer-omgang11.js       provläget 3D-figurer: åtta äldre byggnader och broar, till exempel El Castillo, tornet i Pisa och Golden Gate-bron (#4906)
 js/figurer-omgang10.js       provläget 3D-figurer: elva äldre föremål, till exempel Ambumstenen, Altair 8800 och Antikytheramekanismen (#4906)
 js/figurer-omgang9.js        provläget 3D-figurer: tio äldre föremål till, till exempel stridsvagnen från Sintashta, Överhogdalsbonaderna och papyrusrullarna (#4906)

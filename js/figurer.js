@@ -118,21 +118,6 @@ function byggSkepp(farg) {
  * ungefär 1. Formerna är förenklade efter händelsernas egna foton och är illustrationer, inga rekonstruktioner.
  */
 export const FORMER = {
-  // Flygel (#4723): svängd kropp med uppfällt lock, klaviatur framtill och tre ben
-  'grand-piano'(fig) {
-    const lack = 0x3a2a1c;
-    const form = new THREE.Shape(); // sedd uppifrån, klaviaturen vid y = 0
-    form.moveTo(-0.5, 0); form.lineTo(0.5, 0); form.lineTo(0.5, 0.35); form.quadraticCurveTo(0.42, 0.62, 0.12, 0.72);
-    form.quadraticCurveTo(-0.04, 0.98, -0.28, 1.0); form.quadraticCurveTo(-0.5, 0.98, -0.5, 0.8);
-    const skiva = h => { const g = new THREE.ExtrudeGeometry(form, { depth: h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g; };
-    stenDel(fig, skiva(0.16), lack, 0, 0.34, 0.35);
-    const lock = stenDel(fig, skiva(0.03), 0x5a3f28, 0.02, 0.52, 0.35); // uppfällt från den raka långsidan till vänster
-    lock.geometry.translate(0.5, 0, 0); lock.children[0].geometry.translate(0.5, 0, 0);
-    lock.position.x = -0.5; lock.rotation.z = 0.6;
-    stenDel(fig, lada(0.94, 0.06, 0.16), 0xf6f0e2, 0, 0.42, 0.43);
-    for (let i = 0; i < 9; i++) stenDel(fig, lada(0.04, 0.03, 0.09), 0x1d150e, -0.4 + i * 0.1, 0.46, 0.4, false);
-    for (const [x, z] of [[-0.42, 0.28], [0.42, 0.28], [-0.28, -0.5]]) stenDel(fig, stolpe(0.045, 0.03, 0.34, 8), lack, x, 0.17, z, false);
-  },
   // Målning (DasKrokodil 2026-12-24): händelsens egen fria bild i en förgylld ram på en liten fot. Bilden är 4:3.
   painting(fig, e, klar) {
     const guld = 0xc79a4b, b = 1.3, h = b * 0.75, y = 0.12 + h / 2;
@@ -238,6 +223,7 @@ export const VRIDNING = {
   gurkha: 0.15,
   janissary: 0.45,
   'conical-tower': 0,
+  'grand-piano': -0.6, // från diskantsidan, så att strängarna syns under locket
   biplane: -0.75, // nosen snett mot betraktaren, liksom för de andra fordonen
   painting: 0,
   galleon: 0.25, 'bronze-mask': 0.2, 'terracotta-mask-head': 0.3,

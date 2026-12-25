@@ -40,7 +40,7 @@
       "description": "Scenen omraden med tone (#4965): en figur ur js/figurer-arter.js som går mellan daterade platser. points: år, latitud, longitud. gone: spannet då gruppen är borta och figuren tonar ut.",
       "type": "object", "required": ["form", "points"], "additionalProperties": false,
       "properties": {
-        "form": { "enum": ["cave-bear", "giant-deer", "mammoth", "neanderthal", "sapiens"] },
+        "form": { "enum": ["cave-bear", "erectus", "giant-deer", "mammoth", "neanderthal", "sapiens"] },
         "points": { "type": "array", "minItems": 2, "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } } },
         "gone": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
       }

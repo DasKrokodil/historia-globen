@@ -73,3 +73,13 @@ test('Jättehjort och grottbjörn: de yngsta fynden ur Rey-Iglesia m.fl. 2021, B
   const p = spar('de-sista-grottbjornarna').walk.points;
   assert.deepEqual(p[0].slice(1), p[1].slice(1)); // björnen står still: ingen vandring är känd
 });
+
+test('Homo erectus och denisovaner: spannen är källornas, och ingen vandring påstås för denisovanerna', () => {
+  const e = spar('homo-erectus-ngandong').rows, d = spar('denisovaner');
+  assert.deepEqual([e[7][3], e[7][6]], [sedan(117000), sedan(108000)]); // Ngandong, Rizal m.fl. 2020
+  assert.deepEqual([e[6][3], e[16][3]], [sedan(1800000), sedan(1300000)]); // Sangiran, Husson m.fl. 2022 och Matsu’ura m.fl. 2020
+  assert.equal(e.toSorted((a, b) => b[6] - a[6])[0], e[7]); // Ngandong är sist
+  assert.equal(d.walk, undefined);
+  assert.deepEqual([d.rows[4][3], d.rows[4][6]], [sedan(164000), sedan(131000)]); // Tam Ngu Hao 2, Demeter m.fl. 2022
+  assert.ok(las('data/ui/sv.json')['animation.figure.erectus'].includes('gissningar'));
+});

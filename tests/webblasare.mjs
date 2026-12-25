@@ -4224,6 +4224,8 @@ async function run(browser, vp) {
       { id: 'bantuexpansionen', scen: 'omraden', ar: -3999 },
       { id: 'neandertalare', scen: 'omraden', ar: -99999 },
       { id: 'jebel-irhoud', scen: 'omraden', ar: -99999 },
+      { id: 'homo-erectus-ngandong', scen: 'omraden', ar: -99999 },
+      { id: 'denisovaner', scen: 'omraden', ar: -99999 },
       { id: 'mammutar-wrangel', scen: 'omraden', ar: -2999 },
       { id: 'de-sista-jattehjortarna', scen: 'omraden', ar: -5708 },
       { id: 'de-sista-grottbjornarna', scen: 'omraden', ar: -21957 },

@@ -1,0 +1,147 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: X år sedan är 2001 minus X. from och to är spannet då platsen är belagd, last och gone spannet för det sista fyndet. Rad 0: Denisovagrottan, DNA i lager från cirka 250 000 år och fossil från cirka 200 000, sist cirka 55 000 år (Jacobs m.fl. 2025). Rad 1: Baishiya, käken minst 160 000 år (Chen m.fl. 2019), revbenet 48 000–32 000 år (Xia m.fl. 2024); lagren är upp till 224 000 år, men området tänds vid käkens minimiålder. Rad 2: Xujiayao, 199 000–138 000 år (Xing m.fl. 2026); Ao m.fl. 2017 fick 370 000–260 000. Rad 3: Bianfugrottan, 167 000–134 000 år (Rao m.fl. 2026). Rad 4: Tam Ngu Hao 2, 164 000–131 000 år, bestämd på tandens form (Demeter m.fl. 2022). Rad 5: Harbin, lagret 309 000–138 000 och skallen minst 146 000 år (Shao m.fl. 2021; Fu m.fl. 2025). Rad 6: Penghu 1, 190 000–130 000 eller 70 000–10 000 år (Chang m.fl. 2015; Tsutaya m.fl. 2025); raden visar det yngre spannet och slocknar redan för 30 000 år sedan, i spannets mitt, för att klockan inte ska antyda att de levde kvar till dess slut; texten säger att åldern är omstridd. Panxian Dadong är utelämnad, eftersom studien från november 2026 inte är granskad än. Ingen figur går, eftersom ingen vet hur de flyttade. Källorna öppnade 2026-12-25.",
+  "source": "jacobs-2025-denisova-chronology",
+  "tone": "#c4a8e0",
+  "clock": {
+    "sv": "ca {time}",
+    "en": "c. {time}",
+    "de": "ca. {time}",
+    "es": "hacia {time}",
+    "fr": "vers {time}"
+  },
+  "years": [
+    [0, -309999],
+    [2500, -252999],
+    [4400, -197999],
+    [8500, -162999],
+    [10600, -158499],
+    [11800, -137999],
+    [14000, -67999],
+    [17000, -37999],
+    [18200, -26999]
+  ],
+  "camera": [
+    [-309999, 42, 106, 1.35],
+    [-192999, 42, 100, 1.35],
+    [-137999, 34, 104, 1.35],
+    [-26999, 36, 104, 1.3]
+  ],
+  "places": [
+    {
+      "row": 5,
+      "name": {
+        "sv": "Harbin",
+        "en": "Harbin",
+        "de": "Harbin",
+        "es": "Harbin",
+        "fr": "Harbin"
+      },
+      "time": {
+        "sv": "minst 146 000 år sedan",
+        "en": "at least 146,000 years ago",
+        "de": "vor mindestens 146.000 Jahren",
+        "es": "hace al menos 146 000 años",
+        "fr": "il y a au moins 146 000 ans"
+      },
+      "dy": -16
+    },
+    {
+      "row": 0,
+      "name": {
+        "sv": "Denisovagrottan",
+        "en": "Denisova Cave",
+        "de": "Denissowa-Höhle",
+        "es": "Cueva de Denísova",
+        "fr": "Grotte de Denisova"
+      },
+      "time": {
+        "sv": "250 000–55 000 år sedan",
+        "en": "250,000–55,000 years ago",
+        "de": "vor 250.000–55.000 Jahren",
+        "es": "hace 250 000–55 000 años",
+        "fr": "il y a 250 000–55 000 ans"
+      },
+      "side": "west",
+      "sideSmall": "east",
+      "dy": -16
+    },
+    {
+      "row": 1,
+      "name": {
+        "sv": "Baishiya",
+        "en": "Baishiya",
+        "de": "Baishiya",
+        "es": "Baishiya",
+        "fr": "Baishiya"
+      },
+      "time": {
+        "sv": "minst 160 000 år sedan",
+        "en": "at least 160,000 years ago",
+        "de": "vor mindestens 160.000 Jahren",
+        "es": "hace al menos 160 000 años",
+        "fr": "il y a au moins 160 000 ans"
+      },
+      "side": "west",
+      "keep": true,
+      "dy": -16
+    },
+    {
+      "row": 4,
+      "name": {
+        "sv": "Tam Ngu Hao 2",
+        "en": "Tam Ngu Hao 2",
+        "de": "Tam Ngu Hao 2",
+        "es": "Tam Ngu Hao 2",
+        "fr": "Tam Ngu Hao 2"
+      },
+      "time": {
+        "sv": "164 000–131 000 år sedan",
+        "en": "164,000–131,000 years ago",
+        "de": "vor 164.000–131.000 Jahren",
+        "es": "hace 164 000–131 000 años",
+        "fr": "il y a 164 000–131 000 ans"
+      },
+      "sideSmall": "west",
+      "dy": 22
+    },
+    {
+      "row": 6,
+      "name": {
+        "sv": "Taiwansundet",
+        "en": "Taiwan Strait",
+        "de": "Taiwanstraße",
+        "es": "Estrecho de Taiwán",
+        "fr": "Détroit de Taïwan"
+      },
+      "time": {
+        "sv": "åldern är omstridd",
+        "en": "age disputed",
+        "de": "Alter umstritten",
+        "es": "edad discutida",
+        "fr": "âge discuté"
+      },
+      "keep": true,
+      "dy": 24,
+      "sideSmall": "west"
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "km",
+    "from",
+    "to",
+    "last",
+    "gone"
+  ],
+  "rows": [
+    [51.3976, 84.6762, 600, -247999, -197999, -57999, -47999],
+    [35.4481, 102.5714, 550, -157999, -157999, -45999, -29999],
+    [40.1007, 113.9782, 500, -196999, -166499, -166499, -135999],
+    [26.4621, 100.1654, 500, -164999, -158999, -139999, -131999],
+    [20.2115, 103.4089, 500, -161999, -145499, -145499, -128999],
+    [45.8411, 126.6075, 550, -306999, -225499, -225499, -143999],
+    [23.6667, 119.9, 450, -67999, -37999, -37999, -27999]
+  ]
+}
