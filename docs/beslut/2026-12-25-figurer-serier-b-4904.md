@@ -7,7 +7,8 @@
 2. Figuren hör till **sin egen händelse** (fältet `figure`). Den lånas aldrig ut till de andra platserna i serien: Ghanas flagga ska inte stå i Indonesien.
 3. Figurerna är illustrationer. Det som källan inte beskriver är förenklat, och står i tabellen.
 4. **Slaveriets avskaffande och självständigheterna:** bara ett sakligt föremål från tiden, lagen eller flaggan. Inga brutna kedjor, knutna nävar eller segergester.
-5. Finns en form redan används den. Jordbrukets början (`grain-ear`), Lumière (`film-projector`), Angkor Wat (`temple-towers`) och Mohenjo-daro (`well-and-drain`) är oförändrade.
+5. **Figurerna står direkt på marken**, utan sockel eller platta (DasKrokodil 2026-12-25, #4906).
+6. Finns en form redan används den. Jordbrukets början (`grain-ear`), Lumière (`film-projector`), Angkor Wat (`temple-towers`) och Mohenjo-daro (`well-and-drain`) är oförändrade.
 
 ## Formerna
 | Form | Händelse | Bygger på | Förenklat |
