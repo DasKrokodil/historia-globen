@@ -44,12 +44,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, lada(0.6, 0.07, 0.42), 0x8a5f32, 0, 0.36, 0.04);
       stenDel(fig, lada(0.34, 0.012, 0.28), VITT, 0, 0.4, 0.08, false);
     },
-    // Pappersark som hänger på tork
-    'paper-sheets'(fig) {
-      for (const x of [-0.55, 0.55]) stenDel(fig, stolpe(0.03, 0.03, 0.85, 8), TRA, x, 0.425, 0);
-      stenDel(fig, lada(1.14, 0.04, 0.04), TRA, 0, 0.85, 0);
-      for (const [x, h] of [[-0.34, 0.5], [0.02, 0.56], [0.37, 0.46]]) stenDel(fig, lada(0.29, h, 0.015), VITT, x, 0.83 - h / 2, 0);
-    },
     // Marconis radiomaster: två höga master med trådar emellan och ett litet hus
     'radio-masts'(fig) {
       stenDel(fig, stolpe(0.6, 0.68, 0.07, 10), 0x6d8850, 0, 0.035, 0);
