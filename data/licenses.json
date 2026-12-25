@@ -684,6 +684,7 @@
         "hallett-2025-human-niche",
         "harvati-2022-homo-mlp",
         "heydari-guran-2021-bawa-yawan",
+        "holliday-2025-neandertal-kyla",
         "jacobs-2025-denisova-chronology",
         "kaifu-2024-mata-menge",
         "kennedy-2026-mustatil-khaybar",
@@ -697,6 +698,7 @@
         "posth-2023-hunter-gatherers",
         "prates-2020-sydamerika",
         "profico-2023-altamura",
+        "rubini-2026-guattari",
         "shipton-2024-timor",
         "shipton-2026-miniaturization",
         "shriner-keita-2016-route-unresolved",
@@ -1545,6 +1547,7 @@
         "chatters-2024-anzick-mammut",
         "haas-2020-wilamaya-patjxa",
         "magnavita-2020-tie",
+        "neubauer-2018-hjarnform",
         "peyregne-2019-neandertal",
         "richards-2015-leluh",
         "salazar-2022-atacama-tsunami",
@@ -1612,9 +1615,11 @@
     {
       "license": "CC BY-NC-ND (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "dannemann-2017-hudton",
         "logan-2024-ile-ife",
         "mafessoni-2020-chagyrskaya",
-        "magnavita-2023-tie-parlor"
+        "magnavita-2023-tie-parlor",
+        "perretti-2025-hudton"
       ]
     },
     {
@@ -11584,6 +11589,12 @@
         "wales-2012-neandertal-klader",
         "weaver-2009-neandertal",
         "wood-2013-iberia"
+      ]
+    },
+    {
+      "license": "Ingen öppen licens angiven (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "haeusler-2019-hallning"
       ]
     },
     {
