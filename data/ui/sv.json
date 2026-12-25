@@ -2011,6 +2011,8 @@
   "prova.myt.signSources": "Det källorna säger",
   "prova.myt.signPeriod": "Bild från tiden",
   "prova.myt.signPlace": "Från platsen",
+  "prova.myt.deceased": "Förvarning till aboriginer och Torres Strait-öbor: bilden visar en person som har dött.",
+  "prova.myt.showImage": "Visa bilden",
   "prova.par.play": "Spela paret",
   "prova.par.label": "Spelar ett par",
   "prova.par.place": "Plats {current} av {total}",

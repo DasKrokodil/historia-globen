@@ -4485,6 +4485,14 @@ async function run(browser, vp) {
       await d.locator('[data-myt="moriori-var-ett-formaoriskt-folk"]').click();
       if (await d.locator('.prova-myt-par.ensam figure').count() !== 1 || await d.locator('figure[data-sida="myth"]').count()) throw new Error('kortet med en bild visar fel sidor');
       await d.locator('[data-alla]').click();
+      // Förvarning: bilden kommer först när besökaren väljer den
+      const tas = d.locator('[data-myt="tasmanska-aboriginer-dog-ut-1876"]');
+      if (await tas.locator('.prova-myt-bild:not(.utan)').count()) throw new Error('samlingen visar bilden utan förvarning');
+      await tas.click();
+      if (await d.locator('.prova-myt-ram img').count()) throw new Error('bilden visas före förvarningen');
+      await d.locator('[data-visa]').click();
+      await d.locator('.prova-myt-ram img').waitFor({ timeout: T.step });
+      await d.locator('[data-alla]').click();
       const id = 'pestdoktorns-nabbmask';
       await d.locator(`[data-myt="${id}"]`).click();
       await tp.waitForFunction(() => { const b = [...document.querySelectorAll('#prova-myt .prova-myt-ram img')]; return b.length === 2 && b.every(x => x.complete && x.naturalWidth > 0 && x.alt); }, null, { timeout: T.load });
