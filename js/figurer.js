@@ -36,6 +36,7 @@ import { skepp as fartyg } from './figurer-skepp.js';
 import { karnkraftverk } from './figurer-kraftverk.js';
 import { stortbombplanIFlykt } from './figurer-sjoslag.js';
 import { serierA } from './figurer-serier-a.js';
+import { byggnaderHus } from './figurer-byggnader-hus.js';
 import { byggnaderTro } from './figurer-byggnader-tro.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 import { gemensamStil } from './figurer-stil.js';
@@ -233,28 +234,6 @@ export const FORMER = {
     const gavel = new THREE.Shape(); gavel.moveTo(-0.42, 0); gavel.lineTo(0.42, 0); gavel.lineTo(0, 0.15);
     const geo = new THREE.ExtrudeGeometry(gavel, { depth: 0.46, bevelEnabled: false }); geo.translate(0, 0, -0.23);
     stenDel(fig, geo, 0xd9c9a4, 0, 0.64, 0);
-  },
-  // Förbjudna staden: hörntorn med dubbla svängda gula tak på en röd mur
-  'palace-roofs'(fig) {
-    stenDel(fig, lada(1.0, 0.18, 0.62), 0xa8988a, 0, 0.09, 0);
-    const tak = (b, y) => {
-      stenDel(fig, stolpe(b * 0.3, b * 0.75, 0.13, 4), 0xd99a2b, 0, y, 0).rotation.y = Math.PI / 4;
-      for (const x of [-1, 1]) for (const z of [-1, 1]) stenDel(fig, new THREE.ConeGeometry(0.03, 0.09, 4), 0xd99a2b, x * b * 0.53, y - 0.02, z * b * 0.53, false);
-    };
-    stenDel(fig, lada(0.56, 0.2, 0.46), 0xa8382a, 0, 0.28, 0); tak(0.62, 0.45);
-    stenDel(fig, lada(0.36, 0.15, 0.3), 0xa8382a, 0, 0.58, 0); tak(0.44, 0.72);
-    stenDel(fig, stolpe(0.01, 0.025, 0.14, 6), 0xd6b06a, 0, 0.85, 0, false);
-  },
-  // Lalibela: kyrka huggen som ett kors, sedd snett uppifrån i sitt schakt
-  'rock-church'(fig) {
-    const tegel = 0x9a5a42;
-    for (const [x, z, b, d] of [[0, -0.52, 1.14, 0.1], [-0.52, 0, 0.1, 0.94], [0.52, 0, 0.1, 0.94]]) stenDel(fig, lada(b, 0.34, d), 0x7a6450, x, 0.17, z);
-    const kors = new THREE.Shape();
-    const k = [[-0.13, -0.42], [0.13, -0.42], [0.13, -0.13], [0.42, -0.13], [0.42, 0.13], [0.13, 0.13], [0.13, 0.42], [-0.13, 0.42], [-0.13, 0.13], [-0.42, 0.13], [-0.42, -0.13], [-0.13, -0.13]];
-    k.forEach(([x, y], i) => kors[i ? 'lineTo' : 'moveTo'](x, y));
-    const geo = new THREE.ExtrudeGeometry(kors, { depth: 0.46, bevelEnabled: false }); geo.rotateX(-Math.PI / 2);
-    stenDel(fig, geo, tegel);
-    for (const b of [[0.5, 0.06], [0.06, 0.5]]) stenDel(fig, lada(b[0], 0.03, b[1]), 0xd9a07a, 0, 0.475, 0, false);
   },
   // Sydneyoperan: vita skalformade tak i två rader på en sockel
   'opera-shells'(fig) {
@@ -512,7 +491,7 @@ export const VRIDNING = {
   stele: 0.3,
 };
 
-Object.assign(FORMER, byggnaderTro); // byggnader efter mått och foton (#4906)
+Object.assign(FORMER, byggnaderTro, byggnaderHus); // byggnader efter mått och foton (#4906)
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
 VRIDNING['camp-gatehouse'] = 0.22;
 

@@ -132,17 +132,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       box(fig, 0.36, 0.52, 0.1, SAND, 0, 0.32, 0.4);
       port(fig, 0.2, 0.38, BLA, 0, 0.06, 0.452);
     },
-    // Bryggen: rad av höga trähus med spetsiga gavlar mot kajen
-    'wharf-gables'(fig) {
-      box(fig, 1.2, 0.05, 0.3, VATTEN, 0, 0.025, 0.28);
-      box(fig, 1.2, 0.09, 0.45, TRA, 0, 0.045, -0.05);
-      [[0xc9972f, 0.46], [ROTT, 0.54], [0xece0c4, 0.48], [0x9c3f2a, 0.56], [0xd9a441, 0.45]].forEach(([farg, h], i) => {
-        const x = -0.46 + i * 0.23;
-        platt(fig, [[-0.108, 0], [0.108, 0], [0.108, h], [0, h + 0.19], [-0.108, h]], 0.34, farg, x, 0.09, -0.07);
-        for (const s of [-1, 1]) ror(fig, [x + s * 0.12, 0.09 + h - 0.015, 0.11], [x, 0.09 + h + 0.2, 0.11], 0.016, MORKT);
-        for (let r = 0; r < 3; r++) for (const dx of [-0.045, 0.045]) box(fig, 0.045, 0.06, 0.01, MORKT, x + dx, 0.2 + r * 0.14, 0.105, false);
-      });
-    },
     // Kilwas norra bönehall: låg hall av korallsten med pelarrader och platt tak (den stora kupoldelen kom senare)
     'coral-prayer-hall'(fig) {
       const s = 0xd8d0bc;
