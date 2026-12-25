@@ -108,14 +108,15 @@ js/figurer-delar.js       byggdelarna till 3D-figurerna (del med mörk kant, lå
 js/figurer-rymd-och-teknik.js  3D-figurer till animationerna om rymd och teknik (#4904)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper som spelpjäser utan ansikte (#4695)
-js/figurer-terrang.js     mark som tonar ut i kartan och bolmande askmoln till figurerna i js/figurer-vulkan-och-vag.js (#4904)
-js/figurer-vulkan-och-vag.js  provlägena 3D-figurer och Animationer: vulkaner som får utbrott (#4904); js/animationer/figur.js lägger dem i animationen
+js/figurer-vandrare.js       provläget 3D-figurer: vandraren med käpp, vald av DasKrokodil (#4901)
 js/figurer-mark.js           provläget 3D-figurer: hur en stilla figur står på marken, lutning och skugga (#4906)
 js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-skulpturer.js       provläget 3D-figurer: statyer och skulpturer (#4695)
 js/figurer-uppf-a.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/jordens-figurer.js   3D-figurerna i turen Dinosaurernas tid: elva dinosaurier på fyndplatsen, skulpterade i kod; bara i provläget ?prova=jorden (#4709)
+js/figurer-terrang.js     mark som tonar ut i kartan och bolmande askmoln till figurerna i js/figurer-vulkan-och-vag.js (#4904)
+js/figurer-vulkan-och-vag.js  provlägena 3D-figurer och Animationer: vulkaner som får utbrott (#4904); js/animationer/figur.js lägger dem i animationen
 js/jordens-bergskedjor.js bergskedjornas tecknade toppar i turen Bergskedjorna: växer med tiden längs linjen i data/jordens-bergskedjor.json; illustration, bara i provläget ?prova=jorden (#4720)
 js/jordens-skulptur.js  formar en djurkropp ur kedjor av rundade segment till en yta med normaler, färg och skuggning; ren matematik (#4709)
 js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: asteroiden, explosionen, ringarna och dammet; en illustration, bara i ?prova=jorden (#4719)
