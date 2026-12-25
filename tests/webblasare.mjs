@@ -4070,6 +4070,74 @@ async function run(browser, vp) {
       }
     }
   });
+  await check('Provläget Animationer (?prova=animationer): klotet går att vrida och zooma efter animationen, och Stäng ger tillbaka vyn (#4901)', async () => {
+    for (const id of ['ibn-battuta-resa', 'slaget-vid-crecy-1346', 'vesuvius-79']) { // en resa, en förstorad skiss och ett litet område
+      const { tp, tctx, errs } = await touchPage(vp);
+      try {
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).waitFor({ state: 'visible', timeout: T.load });
+        /** Kamerans läge när det har stått stilla i en halv sekund. */
+        const stilla = () => tp.evaluate(async () => {
+          const c = document.getElementById('globe-canvas'), vanta = ms => new Promise(r => setTimeout(r, ms));
+          for (let forra = null, lika = 0, i = 0; i < 100; i++) { await vanta(100); lika = c.dataset.camera === forra ? lika + 1 : 0; forra = c.dataset.camera; if (lika >= 5) break; }
+          const [fov, , z, , lyft, lut] = c.dataset.camera.split(',').map(Number);
+          return { fov, z, lyft, lut };
+        });
+        const lage = l => tp.waitForFunction(x => (document.getElementById('globe-canvas').dataset.animation ?? '').split(':')[1] === x, l, { timeout: T.load });
+        const spelaOchStoppa = async forst => {
+          if (forst) await tp.locator('#detail [data-moment]').click(); else await tp.locator('#animation-spela').click();
+          await lage('playing');
+          await tp.waitForTimeout(1500);
+          await tp.locator('#animation-spela').click();
+          await lage('still');
+        };
+        /** Rör klotet med fingrar; varje rad är [händelse, finger, x, y]. */
+        const fingrar = rader => tp.evaluate(async rader => {
+          const c = document.getElementById('globe-canvas'), y = c.getBoundingClientRect();
+          c.setPointerCapture = () => {}; // påhittade fingrar går inte att fånga
+          for (const [typ, id, x, dy] of rader) {
+            c.dispatchEvent(new PointerEvent(`pointer${typ}`, { pointerId: id, isPrimary: id === 11 || id === 13, pointerType: 'touch', clientX: y.left + x, clientY: y.top + dy, bubbles: true, cancelable: true }));
+            await new Promise(r => setTimeout(r, 30));
+          }
+        }, rader);
+        const nara = (a, b, namn) => { if (Math.abs(a.z - b.z) > 0.02 || Math.abs(a.fov - b.fov) > 0.01 || Math.abs(a.lut - b.lut) > 0.02) throw new Error(`${id}: ${namn} gav inte tillbaka vyn: ${JSON.stringify(b)}, före ${JSON.stringify(a)}`); };
+        const fore = await stilla();
+        await spelaOchStoppa(true);
+        const slut = await stilla(), x = Math.round(vp.width / 2);
+        // Ett drag: klotet vrids och står kvar ovanför rutan, fast arket under den fälls ihop
+        await fingrar([['down', 11, x, 220], ['move', 11, x, 235], ['move', 11, x, 250], ['move', 11, x, 250], ['up', 11, x, 250]]);
+        const dragen = await stilla();
+        if (Math.abs(dragen.lut - slut.lut) < 1e-4) throw new Error(`${id}: klotet går inte att vrida efter animationen`);
+        if (Math.abs(dragen.lyft - slut.lyft) > 2) throw new Error(`${id}: klotet flyttade sig bakom rutan när man rörde det (lyft ${slut.lyft} → ${dragen.lyft})`);
+        // Nyp, och släpp fingrarna ett i taget: klotet får inte slå om
+        await fingrar([['down', 11, x - 40, 200], ['down', 12, x + 60, 340], ['move', 12, x + 65, 345], ['up', 12, x + 65, 345], ['move', 11, x - 40, 201], ['up', 11, x - 40, 201]]);
+        const nypt = await stilla();
+        if (Math.abs(nypt.lut - dragen.lut) > 0.15) throw new Error(`${id}: klotet slog om när ett finger släpptes (${dragen.lut} → ${nypt.lut})`);
+        if (nypt.z > dragen.z + 0.01) throw new Error(`${id}: nypningen isär zoomade ut (${dragen.z} → ${nypt.z})`);
+        // Ett finger vars släpp aldrig kom fram: nästa drag vrider ändå och zoomar inte
+        await fingrar([['down', 11, x, 220], ['down', 13, x, 220], ['move', 13, x, 235], ['move', 13, x, 235], ['up', 13, x, 235]]);
+        const efter = await stilla();
+        if (Math.abs(efter.lut - nypt.lut) < 1e-4 || Math.abs(efter.z - nypt.z) > 0.01) throw new Error(`${id}: ett tappat finger gjorde draget till en zoomning: ${JSON.stringify([nypt, efter])}`);
+        await tp.locator('#animation-stang').click();
+        await lage(undefined);
+        nara(fore, await stilla(), 'Stäng');
+        if (id !== 'ibn-battuta-resa') { if (errs.length) throw new Error(errs.join(' | ')); continue; } // resten är samma kod för alla scener, och tar tid
+        // Rör klotet mitt i, stoppa, spela om, stoppa och stäng med Escape
+        await tp.evaluate(() => document.querySelector('#detail [data-moment]').click());
+        await lage('playing');
+        await fingrar([['down', 11, x, 220], ['move', 11, x, 235], ['move', 11, x, 235], ['up', 11, x, 235]]);
+        await tp.locator('#animation-spela').click();
+        await lage('still');
+        await spelaOchStoppa(false);
+        await tp.keyboard.press('Escape');
+        await lage(undefined);
+        nara(fore, await stilla(), 'Escape');
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await tctx.close(); }
+    }
+  });
   await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739)', async () => {
     // Länken är den som står i pull requesten; knappen på kortet trycks som en besökare gör, och sidan läses som en bild
     const katastrofer = new Set(JSON.parse(fs.readFileSync(new URL('../data/moments.json', import.meta.url), 'utf8')).moments.filter(m => m.tragedy).map(m => m.event)); // listan vaktas i animationer.test.mjs
