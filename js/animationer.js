@@ -282,8 +282,9 @@ export async function createAnimationer(app) {
     mark.textContent = ui('animation.illustration');
     // På en låg mobil, och i Platt karta i mobil, skulle bildtexten och källorna täcka kartan: där fälls de ihop, märkningen syns alltid. En stilla scen som visar hela texten direkt fäller också ihop dem.
     // Ett minne med en byggnad har en rad till, och då skulle rutan nå upp över provmärkningen på en vanlig dator när hela texten visas, och skjuta upp byggnaden under sidhuvudet på en vanlig mobil.
+    // En arts utbredning (#4965) har lång bildtext och många källor, en vägg av länkar bredvid kartan också på en dator.
     // En serie visar en hel karta och har längre bildtext, så där gäller det även vanliga mobiler
-    const lag = smalt.matches && (nu?.scen?.kortRuta || innerHeight < (post.events ? 900 : 720) || !$('flat-view').hidden || (!!nu?.scen?.stilla && lugn())) || (!!nu?.scen?.figurText && innerHeight < 900 && (lugn() || smalt.matches || innerHeight < 500)), resten = document.createElement(lag ? 'details' : 'span');
+    const lag = nu?.scen?.art || smalt.matches && (nu?.scen?.kortRuta || innerHeight < (post.events ? 900 : 720) || !$('flat-view').hidden || (!!nu?.scen?.stilla && lugn())) || (!!nu?.scen?.figurText && innerHeight < 900 && (lugn() || smalt.matches || innerHeight < 500)), resten = document.createElement(lag ? 'details' : 'span');
     if (lag) { const s = document.createElement('summary'); s.textContent = ui(nu?.scen?.stilla ? 'animation.facts' : 'detail.imageAbout'); resten.append(s); }
     om.classList.toggle('kort', lag && !!nu?.scen?.kortRuta); // märkningen och Om bilden på samma rad (#4901)
     // Vad en figur är står först och alltid framme, utom på en låg mobil: annars står den oförklarad på kartan. Figuren finns bara på jordgloben.

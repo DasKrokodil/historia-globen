@@ -147,6 +147,7 @@ js/figurer-skulpt.js         provläget 3D-figurer: byggdelar för skulpterade m
 js/figurer-gestalt.js        provläget 3D-figurer: statyernas byggdelar: en kropp ur ledernas lägen, stora huvuden med drag, vingar (#4906)
 js/figurer-murverk.js        provläget 3D-figurer: byggdelar, material och skuggor till byggnaderna (#4906)
 js/figurer-statyer.js        provläget 3D-figurer: statyer och skulpturer, skulpterade i kod, utan sockel (#4906)
+js/figurer-arter.js          3D-figurerna i arternas utbredning: människoarter och utdöda djur som går över kartan i scenen omraden (#4965)
 js/figurer-djur.js           provläget 3D-figurer: djur, kolosser, masker och små scener med människor, skulpterade i kod (#4906)
 js/figurer-verk.js           provläget 3D-figurer: skrifter, stenar, instrument och andra föremål som ersätter äldre symboler (#4906)
 js/figurer-omgang3.js        provläget 3D-figurer: Stora Buddhan, solstenen, Sjigiridolen, Hubble och andra omgjorda äldre figurer (#4906)
