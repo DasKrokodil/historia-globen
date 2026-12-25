@@ -41,5 +41,6 @@ Datum: 2026-12-25. DasKrokodil: "När jag skrev upptinigar innan så menade jag 
 - **Ingen ny scen.** `signal` ritade alltid Marconis S och drake. Nu kan den också visa ett säkert mottaget meddelande, ett svar, andra figurer och ett litet område. Marconis animation är oförändrad.
 - **Restiden 1794 visas som osäker.** Källorna anger 2, 9 eller 32 minuter, för ett tecken eller ett helt meddelande, och 15 eller 22 stationer. Tornens lägen ritas inte.
 - **Morse var inte ensam eller först.** Det står i animationen, och bildtexten säger att platsen i Kapitolium är osäker.
-- **Telstars bana** ritas med NASA:s högsta höjd, 5 637 km, eftersom den stämmer med varvtiden 157 minuter. Wikipedias 5 933 km gör det inte. Båda står i bildtexten.
-- **Telegrafnyckeln** (`telegraph-key`) är omritad också i provläget 3D-figurer, efter [foton av en kopia av Vails nyckel från 1844](http://www.morsemad.com/vail.htm) (öppnad 2026-12-25): träplatta, hävarm, lagerbock, två räfflade ställskruvar, bandfjäder och rund fingerplatta. Mått och träslag är antagna efter fotona.
+- **Telstars bana** ritas med NASA:s högsta höjd, 5 637 km, eftersom den nästan stämmer med varvtiden 157 minuter (uträknat 158). Wikipedias 5 933 km ger 161. Båda står i bildtexten.
+- **Telegrafnyckeln** (`telegraph-key`) är omritad också i provläget 3D-figurer, efter [foton av en nyckel av Vails modell från 1844](http://www.morsemad.com/vail.htm) (öppnad 2026-12-25): träplatta, hävarm, lagerbock, två räfflade ställskruvar, bandfjäder och rund fingerplatta. Mått och träslag är antagna efter fotona.
+- **Granskning:** `historiker` och ett språkpass läste omgången 2026-12-25. Inga måste-fel; bör-punkterna är åtgärdade.
