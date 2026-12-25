@@ -4005,7 +4005,7 @@ async function run(browser, vp) {
     const poster = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.scene === 'rutt');
     const { events } = await (await context.request.get(`${BASE}data/events.json`)).json();
     const elapsed = await Promise.all(['sv', 'en', 'de', 'es', 'fr'].map(async l => (await (await context.request.get(`${BASE}data/ui/${l}.json`)).json())['animation.elapsed']));
-    const skepp3d = new Set(['zheng-hes-resor', 'titanic-sjunker', 'columbus', 'vasco-da-gama-nar-indien', 'magellans-jordenruntsegling', 'hokulea-seglar-till-tahiti-1976']), vandrare3d = new Set(['ibn-battuta-resa']), farger3d = new Set(['atlantkabeln-1858', 'stillahavskabeln-blir-klar-1902', 'lindberghs-flygning-new-york-paris-1927', 'southern-cross-over-stilla-havet-1928']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
+    const skepp3d = new Set(['zheng-hes-resor', 'titanic-sjunker', 'columbus', 'vasco-da-gama-nar-indien', 'magellans-jordenruntsegling', 'hokulea-seglar-till-tahiti-1976']), vandrare3d = new Set(['ibn-battuta-resa']), farger3d = new Set(['atlantkabeln-1858', 'stillahavskabeln-blir-klar-1902', 'suezkanalen-oppnas', 'panamakanalen-oppnas', 'transkontinentala-jarnvagen-1869', 'zhang-qian-sidenvagen', 'lindberghs-flygning-new-york-paris-1927', 'southern-cross-over-stilla-havet-1928']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
     for (const { event: id, steps } of poster) {
       const ar = events.find(e => e.id === id).start;
       for (const extra of [{}, { reducedMotion: 'reduce' }]) {
