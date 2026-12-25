@@ -1,14 +1,14 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Serien om vaccin. Plats och år kommer ur händelserna i data/events.json, aldrig härifrån: years säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Definitionen är året då ett vaccin prövades på människor på platsen; för Bogotá året då resultatet publicerades, och det står i bildtexten. Källa per år: Berkeley (who-vaccinationens-historia), Paris 1885 (pasteur-rabies-1885, who-vaccinationens-historia), Paris 1892 (nlm-haffkine-samlingen), Bombay (lutzker-haffkine-pitt, nlm-haffkine-samlingen), Kuba (sierra-1991-meningokock-b), Bogotá (patarroyo-1988-spf66, graves-2006-spf66 för de senare försöken). Utelämnat: Salks poliovaccin (händelsen börjar 1948 med utvecklingen, inte med försöken på människor) och händelser om variolation (en annan metod än vaccin).",
+  "notes": "Serien om vaccin. Plats och år kommer ur händelserna i data/events.json, aldrig härifrån: years säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Definitionen är året då ett vaccin prövades på människor på platsen; för Bogotá året då resultatet publicerades, och det står i bildtexten. Källa per år: Berkeley (who-vaccinationens-historia för året, wp-edward-jenner och wp-berkeley-gloucestershire för platsen), Paris 1885 (pasteur-rabies-1885, who-vaccinationens-historia och tarantola-2017-rabies, som skiljer sig om tidigare försök), Paris 1892 (nlm-haffkine-samlingen), Bombay (lutzker-haffkine-pitt, nlm-haffkine-samlingen), Kuba (sierra-1991-meningokock-b; skolorna låg i sju provinser, punkten är institutet i Havanna), Bogotá (patarroyo-1988-spf66, graves-2006-spf66 för de senare försöken). Utelämnat: Salks poliovaccin (händelsen börjar 1948 med utvecklingen, inte med försöken på människor) och händelser om variolation (en annan metod än vaccin).",
   "view": "world",
-  "years": [[1500, 1796.37], [5500, 1885.51], [8500, 1892.55], [11800, 1897.03], [16000, 1987], [19300, 1988]],
+  "years": [[1500, 1796.37], [5500, 1885.51], [8500, 1892.55], [11800, 1897.03], [17500, 1987], [20800, 1988]],
   "labels": [
     {"event": "jenners-vaccin", "name": {"sv": "Berkeley, England", "en": "Berkeley, England", "de": "Berkeley, England", "es": "Berkeley, Inglaterra", "fr": "Berkeley, Angleterre"}, "side": "west", "dy": -10, "keep": "wide"},
     {"event": "pasteurs-vaccin-mot-rabies", "name": {"sv": "Paris, rabies", "en": "Paris, rabies", "de": "Paris, Tollwut", "es": "París, rabia", "fr": "Paris, rage"}, "dy": -12},
     {"event": "haffkine-kolera-vaccin-1892", "name": {"sv": "Paris, kolera", "en": "Paris, cholera", "de": "Paris, Cholera", "es": "París, cólera", "fr": "Paris, choléra"}, "dy": 12, "keep": "wide"},
     {"event": "haffkines-pestvaccin-1897", "name": {"sv": "Bombay", "en": "Bombay", "de": "Bombay", "es": "Bombay", "fr": "Bombay"}, "dy": 14, "keep": "all"},
     {"event": "kubas-vaccin-mot-meningokocker-b", "name": {"sv": "Kuba", "en": "Cuba", "de": "Kuba", "es": "Cuba", "fr": "Cuba"}, "side": "west", "dy": -12, "keep": "all"},
-    {"event": "malariavaccinet-spf66-1988", "name": {"sv": "Bogotá", "en": "Bogotá", "de": "Bogotá", "es": "Bogotá", "fr": "Bogotá"}, "side": "west", "dy": 12, "keep": "all"}
+    {"event": "malariavaccinet-spf66-1988", "name": {"sv": "Bogotá", "en": "Bogotá", "de": "Bogotá", "es": "Bogotá", "fr": "Bogota"}, "side": "west", "dy": 12, "keep": "all"}
   ]
 }
