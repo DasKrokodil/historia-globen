@@ -4,13 +4,14 @@
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { FORMER, VRIDNING } from '../figurer.js';
 import { mjuk } from './bana.js';
+import { skyltlage } from './skyltlage.js';
 
 const STOR = 124, STOR_SMAL = 74;  // figurens största mått i bildpunkter, på bred och smal skärm
 const LUFT = 9;                    // mellan punkten och figuren
 const LANGT = [0, 0.7, 1.5];        // extra avstånd som prövas när platserna närmast punkten är upptagna, i halva figurbredder
 const KANT = 5;                    // luft mot kartans kant uppåt och nedåt
 const HOGT = [0, 0.4];             // och extra höjd uppåt eller nedåt, i figurhöjder
-const MINDRE = [1, 0.84, 0.7];     // hellre lite mindre än långt från punkten eller över en skylt
+const MINDRE = [1, 0.84, 0.7, 0.58];     // hellre lite mindre än långt från punkten eller över en skylt
 const KVAR = 0.75;                 // i slutbilden är figuren mindre, så att den inte täcker de andra platserna
 const OVER = 0.12;                 // så stor del av figuren får sticka upp över kartans kant på smal skärm, där kartan är låg
 const RESER = 700, SNURR = 1.1;    // millisekunder tills figuren har rest sig, och hur långt den vrider sig under tiden (radianer)
@@ -28,7 +29,7 @@ function flack() {
 }
 
 /**
- * platser: [{ id, at: [lon, lat], start, vast, dy, text, kvar }] i tidsordning (vast: skylten står väster om punkten, dy: dess höjd, kvar(smal): om den syns i slutbilden). slut: { id, start } för slutbilden.
+ * platser: [{ id, at: [lon, lat], start, vast, dy, matt, kvar }] i tidsordning (vast: skylten står väster om punkten, dy: dess höjd, matt(): dess mått i bildpunkter, kvar(smal): om den syns i slutbilden). slut: { id, start } för slutbilden.
  * s: skissen (js/animationer/skiss.js), eller null när serien visas direkt på klotet. ruta: skissens kanter [väst, syd, öst, nord] i dess enheter.
  */
 export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut }) {
@@ -56,7 +57,10 @@ export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut 
   const plats = (f, i, px, halvStor, hojdStor, mitt) => {
     const [vast, syd, ost, nord] = ruta, tak = smal() ? nord + hojdStor * OVER : Math.min(nord, (mitt.y - knappar - LUFT) * px) - KANT * px, iSlut = f === sista;
     const skyltar = platser.filter((p, k) => (iSlut ? p.kvar(smal()) : k === i || (!smal() && k === i - 1)));
-    const lador = skyltar.map(p => { const [x, y] = s.xy(p.at), b = (24 + 8 * p.text.length) * px, x0 = Math.max((8 - mitt.x) * px, Math.min((globe.canvas.clientWidth - 8 - mitt.x) * px - b, p.vast ? x - 10 * px - b : x + 10 * px)); return [x0, y - (p.dy + 16) * px, x0 + b, y - (p.dy - 16) * px, 80]; });
+    const lador = skyltar.map(p => {
+      const [x, y] = s.xy(p.at), [b, h] = p.matt(), [vx, vy] = skyltlage({ x: mitt.x + x / px, y: mitt.y - y / px, b, h, dx: p.vast ? -10 : 10, dy: p.dy, hoger: globe.canvas.clientWidth });
+      return [(vx - 3 - mitt.x) * px, (mitt.y - vy - h - 3) * px, (vx + b + 3 - mitt.x) * px, (mitt.y - vy + 3) * px, p.id === f.id];
+    });
     const prickar = platser.filter((p, k) => iSlut || k <= i).map(p => [...s.xy(p.at), p.id === f.id ? 60 : 20]);
     let bast = null;
     const val = LANGT.flatMap(bort => HOGT.flatMap(lyft => [[f.vast ? 1 : -1, 1], [f.vast ? -1 : 1, 1], [f.vast ? 1 : -1, 0], [f.vast ? -1 : 1, 0]].map(v => [...v, bort, lyft])));
@@ -64,8 +68,8 @@ export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut 
       const halv = halvStor * mindre, hojd = hojdStor * mindre;
       const mal = [f.xy[0] + sida * (LUFT * px + halv * (1 + bort)), upp ? f.xy[1] - 4 * px + lyft * hojd : f.xy[1] + 4 * px - (1 + lyft) * hojd];
       const x = Math.max(vast + halv, Math.min(ost - halv, mal[0])), y = Math.max(syd + KANT * px, Math.min(tak - hojd, mal[1])), [x0, y0, x1, y1] = [x - halv, y, x + halv, y + hojd];
-      let kostnad = n % 4 + (bort + lyft) * 14 + (1 - mindre) * 60 + (Math.abs(x - mal[0]) + Math.abs(y - mal[1])) / px * 0.5;
-      for (const [a0, b0, a1, b1, vikt] of lador) kostnad += vikt * Math.max(0, Math.min(x1, a1) - Math.max(x0, a0)) * Math.max(0, Math.min(y1, b1) - Math.max(y0, b0)) / (4 * halv * hojd) * 4;
+      let kostnad = n % 4 + (bort + lyft) * 26 + (1 - mindre) * 70 + (Math.abs(x - mal[0]) + Math.abs(y - mal[1])) / px * 0.9;
+      for (const [a0, b0, a1, b1, egen] of lador) { const yta = Math.max(0, Math.min(x1, a1) - Math.max(x0, a0)) * Math.max(0, Math.min(y1, b1) - Math.max(y0, b0)) / (2 * halv * hojd); if (yta > 0) kostnad += (egen ? 70 : 40) + 200 * yta; }
       for (const [a, b, vikt] of prickar) if (a > x0 - 4 * px && a < x1 + 4 * px && b > y0 - 4 * px && b < y1 + 4 * px) kostnad += vikt;
       if (!bast || kostnad < bast[2]) bast = [x, y, kostnad, mindre];
     }
@@ -89,7 +93,9 @@ export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut 
         const fram = stor * 0.8, oga = s.plan.worldToLocal(globe.camera.getWorldPosition(new THREE.Vector3())), k = fram / oga.z;
         f.stall.position.set(x + (oga.x - x) * k, y + (oga.y - y) * k, fram);
         f.stall.rotation.x = LUTAR;
-        const [dx, dy] = [x - f.xy[0], y + 4 * px - f.xy[1]];
+        // Strecket slutar vid figurens närmaste kant: i sidan nära marken, eller upptill när figuren står under punkten
+        const hojd = stor * f.hojd * mindre, under = f.xy[1] > y + hojd * 0.9, inat = (v, m) => Math.max(-m, Math.min(m, v));
+        const [dx, dy] = under ? [x + inat(f.xy[0] - x, halv * 0.25) - f.xy[0], y + hojd * 0.9 - f.xy[1]] : [x + inat(f.xy[0] - x, halv * 0.75) - f.xy[0], Math.max(y + 4 * px, Math.min(y + hojd * 0.3, f.xy[1])) - f.xy[1]];
         streck.visible = f.stall.visible && upp > 0.5; skugga.visible = f.stall.visible;
         for (const m of streck.children) m.scale.set(Math.hypot(dx, dy), m.userData.tjock * px, 1); skugga.scale.set(halv * 2.7 * (0.3 + 0.7 * upp), (halv * 0.75 + 10 * px) * (0.3 + 0.7 * upp), 1); skugga.position.set(x + halv * 0.12, y + halv * 0.1, 0); skugga.material.opacity = 0.75 * upp; streck.position.set(f.xy[0] + dx / 2, f.xy[1] + dy / 2, 0); streck.rotation.z = Math.atan2(dy, dx);
         return;
