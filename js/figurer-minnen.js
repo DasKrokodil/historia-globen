@@ -80,6 +80,14 @@ function sadeltak(b, h, d) {
   s.moveTo(-d / 2, 0); s.lineTo(d / 2, 0); s.lineTo(0, h);
   return new THREE.ExtrudeGeometry(s, { depth: b, bevelEnabled: false }).translate(0, 0, -b / 2).rotateY(Math.PI / 2);
 }
+/** Ett valmat tak med takfot: alla fyra sidor lutar. */
+function valmtak(b, h, d) {
+  const x = b / 2, z = d / 2, n = Math.max(0, x - z * 0.9), a = [-x, 0, z], e = [x, 0, z], f = [x, 0, -z], g = [-x, 0, -z], v = [-n, h, 0], o = [n, h, 0], plats = [], uv = [];
+  for (const [t, langs] of [[[a, e, o], 0], [[a, o, v], 0], [[f, g, v], 0], [[f, v, o], 0], [[e, f, o], 2], [[g, a, v], 2]]) for (const p of t) { plats.push(...p); uv.push(p[langs], p[1] * 2); }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(plats, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.computeVertexNormals();
+  return geo;
+}
 /** Sänker formen så att den lägsta punkten står på marken (y = 0): ingen fot, ingen platta (#4906). */
 function paMarken(fig) {
   const botten = new THREE.Box3().setFromObject(fig).min.y;
@@ -182,7 +190,7 @@ export const MINNEN = {
     const flaska = new THREE.Group(); flaska.position.set(0.16, 0, 0); fig.add(flaska);
     const profil = kurva([[0.002, 0.012], [0.15, 0.006], [0.185, 0.03], [0.19, 0.12], [0.19, 0.46], [0.178, 0.54], [0.115, 0.6], [0.09, 0.64], [0.09, 0.7]], 60);
     const glas = slat(flaska, new THREE.LatheGeometry(profil, 40), 0xa8947a);
-    glas.material = new THREE.MeshPhongMaterial({ color: 0x9a7d55, emissive: 0x1a120a, specular: 0xb8b0a0, shininess: 70, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
+    glas.material = new THREE.MeshPhongMaterial({ color: 0x9a7d55, emissive: 0x1a120a, specular: 0x5c5850, shininess: 40, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
     slat(flaska, stolpe(0.17, 0.165, 0.2, 32), 0xcfc6b0, 0, 0.115, 0); // vaccinet
     const etikett = yta('etikett', '#d9d2c0', 1, (ctx, n) => { ctx.fillStyle = 'rgba(70,62,52,0.5)'; for (let i = 0; i < 6; i++) for (const x of [10, 138]) ctx.fillRect(x, 40 + i * 32, 60 + i * 41 % 50, 7); });
     slat(flaska, new THREE.CylinderGeometry(0.1925, 0.1925, 0.23, 40, 1, true), etikett, 0, 0.32, 0);
@@ -198,19 +206,20 @@ export const MINNEN = {
   },
   // Hiroshima: ruinen av industrihallen som den står bevarad: tomma fönsterhål, avbrutna murar och kupolens stålskelett. Ingen eld och ingen rök
   'dome-ruin'(fig) {
-    const PUTS = korn('ruinputs', '#a3978a', 1.6), TEGEL = korn('ruintegel', '#86705f', 1.6), JARN = 0x57504a;
+    const PUTS = korn('ruinputs', '#a3978a', 1.6), TEGEL = korn('ruintegel', '#93867a', 1.6), JARN = 0x57504a;
     const hal = (x0, n, b, rader) => rader.flatMap(y => [...Array(n)].map((_, i) => [x0 + i * b, y, 0.052, 0.095]));
     // Framsidans och baksidans murar, med ojämna krön
     slat(fig, murskiva([[-0.62, 0.21], [-0.6, 0.27], [-0.55, 0.26], [-0.52, 0.31], [-0.44, 0.33], [-0.42, 0.4], [-0.35, 0.39], [-0.31, 0.44], [-0.24, 0.43], [-0.19, 0.47]], [...hal(-0.55, 4, 0.1, [0.06]), ...hal(-0.45, 3, 0.1, [0.21])], 0.045), PUTS, 0, 0, 0.13);
     slat(fig, murskiva([[0.19, 0.49], [0.25, 0.47], [0.28, 0.5], [0.34, 0.42], [0.4, 0.43], [0.43, 0.34], [0.5, 0.31], [0.53, 0.24], [0.6, 0.25], [0.62, 0.19]], [...hal(0.25, 4, 0.1, [0.06]), ...hal(0.25, 3, 0.1, [0.21])], 0.045), TEGEL, 0, 0, 0.13);
     slat(fig, murskiva([[-0.62, 0.3], [-0.5, 0.36], [-0.44, 0.31], [-0.3, 0.5], [-0.1, 0.46], [0.1, 0.52], [0.28, 0.4], [0.38, 0.45], [0.5, 0.29], [0.62, 0.33]], hal(-0.5, 11, 0.1, [0.06, 0.21]), 0.045), TEGEL, 0, 0, -0.17);
     for (const [x, h] of [[-0.6, 0.2], [0.6, 0.17]]) slat(fig, murskiva([[-0.13, h + 0.07], [-0.03, h + 0.02], [0.02, h + 0.05], [0.13, h]], [[0, 0.06, 0.055, 0.095]], 0.045).rotateY(Math.PI / 2), x < 0 ? PUTS : TEGEL, x, 0, -0.02);
-    // Det runda trapphuset under kupolen: en mur med rader av höga fönster
-    slat(fig, new THREE.CylinderGeometry(0.183, 0.195, 0.72, 48, 1, true), korn('trapphus', '#ab9f90', 1, 24), 0, 0.36, 0.02);
-    for (const y of [0.115, 0.3, 0.49]) for (let k = -3; k <= 3; k++) { const v = k * 0.4, r = 0.1945 - y * 0.0145; slat(fig, rundad(0.042, 0.11, 0.006, 0.0028), 0x2b2621, Math.sin(v) * r, y, 0.02 + Math.cos(v) * r).rotation.y = v; }
-    for (const y of [0.24, 0.43, 0.64, 0.72]) slat(fig, new THREE.TorusGeometry(y > 0.7 ? 0.19 : 0.194, 0.008, 6, 48), 0x94897b, 0, y, 0.02).rotation.x = Math.PI / 2; // listerna
-    for (let k = 0; k < 9; k++) slat(fig, new THREE.TorusGeometry(0.18, 0.0042, 5, 28, Math.PI), JARN, 0, 0.725, 0.02).rotation.y = k * Math.PI / 9; // spanten
-    for (const v of [0.02, 0.35, 0.68, 1, 1.28]) slat(fig, new THREE.TorusGeometry(0.18 * Math.cos(v), 0.0036, 5, 36), JARN, 0, 0.725 + 0.18 * Math.sin(v), 0.02).rotation.x = Math.PI / 2;
+    // Mittdelen under kupolen: oval och fem våningar hög, med fönster i varje våning. Kupolens spant är bara stål
+    const mitt = new THREE.Group(); mitt.position.z = -0.01; mitt.scale.z = 0.82; fig.add(mitt);
+    slat(mitt, new THREE.CylinderGeometry(0.187, 0.195, 0.72, 48, 1, true), korn('trapphus', '#a3988a', 1, 24), 0, 0.36, 0);
+    for (let vaning = 0; vaning < 5; vaning++) for (let k = -3; k <= 3; k++) { const v = k * 0.4, y = 0.035 + vaning * 0.138, r = 0.1945 - y * 0.011; slat(mitt, rundad(0.04, 0.08, 0.006, 0.0028), 0x2b2621, Math.sin(v) * r, y, Math.cos(v) * r).rotation.y = v; }
+    for (const y of [0.29, 0.565, 0.72]) slat(mitt, new THREE.TorusGeometry(0.1965 - y * 0.009, 0.006, 6, 48), 0x8b8174, 0, y, 0).rotation.x = Math.PI / 2; // listerna
+    for (let k = 0; k < 9; k++) slat(mitt, new THREE.TorusGeometry(0.18, 0.0042, 5, 28, Math.PI), JARN, 0, 0.725, 0).rotation.y = k * Math.PI / 9; // spanten
+    for (const v of [0.02, 0.35, 0.68, 1, 1.28]) slat(mitt, new THREE.TorusGeometry(0.18 * Math.cos(v), 0.0036, 5, 36), JARN, 0, 0.725 + 0.18 * Math.sin(v), 0).rotation.x = Math.PI / 2;
     paMarken(fig);
     markskugga(fig, 1.5, 0.6, 0.04, 0);
   },
@@ -255,28 +264,30 @@ export const MINNEN = {
     paMarken(fig);
     markskugga(fig, 1.68, 0.62, 0.04, 0.02);
   },
-  // Ouidah: det portugisiska fortet, låg fyrkant med ett runt torn i varje hörn, kyrka och bostadshus, som det är restaurerat
+  // Ouidah: det portugisiska fortet, som det är restaurerat: en låg vitkalkad mur med ett torn i varje hörn, ett entréhus i två våningar med rak port och tegeltak,
+  // och ett bostadshus med valmat tak på gården. Tornens runda form är fritt vald, källorna säger bara att de står i hörnen
   'corner-tower-fort'(fig) {
-    const KALK = korn('fortkalk', '#a89d8a', 1, 24), TAK = yta('forttak', '#6d5a4c', 9, (ctx, n, slump) => {
-      for (let y = 0; y < n; y += 32) for (let x = 0; x < n; x += 32) { ctx.fillStyle = `rgba(${slump() > 0.5 ? '30,20,14' : '170,140,116'},${0.05 + slump() * 0.12})`; ctx.fillRect(x, y, 32, 32); ctx.fillStyle = 'rgba(24,16,12,0.34)'; ctx.fillRect(x, y, 6, 32); }
-    }), a = 0.62, d = 0.48;
-    for (const s of [-1, 1]) { del(fig, lada(2 * a, 0.15, 0.045), KALK, 0, 0.075, s * d); del(fig, lada(0.045, 0.15, 2 * d), KALK, s * a, 0.075, 0); }
-    for (const x of [-a, a]) for (const z of [-d, d]) { // tornen: lätt avsmalnande, med en krage och en låg huv
-      slat(fig, stolpe(0.074, 0.086, 0.21, 40), KALK, x, 0.105, z);
-      slat(fig, new THREE.TorusGeometry(0.076, 0.007, 6, 40), 0x978c7a, x, 0.207, z).rotation.x = Math.PI / 2;
-      slat(fig, new THREE.ConeGeometry(0.08, 0.045, 40), TAK, x, 0.234, z);
-    }
-    del(fig, murskiva([[-0.1, 0.17], [-0.06, 0.2], [0, 0.215], [0.06, 0.2], [0.1, 0.17]], [], 0.05), korn('fortport', '#b1a693', 2), 0, 0, d + 0.004); // portalen
-    del(fig, murskiva([[-0.038, 0.1], [0, 0.116], [0.038, 0.1]], [], 0.004), korn('portmork', '#33291f', 2), 0, 0, d + 0.032);
-    const hus = (b, h, djup, x, z, fonsterN) => {
+    const KALK = korn('fortkalk', '#aea698', 1, 24), SOCKEL = 0x3d3833, LUCKA = 0x4f3b2d, TAK = yta('forttak', '#5f5148', 9, (ctx, n, slump) => {
+      for (let y = 0; y < n; y += 32) for (let x = 0; x < n; x += 32) { ctx.fillStyle = `rgba(${slump() > 0.5 ? '28,22,18' : '150,130,114'},${0.05 + slump() * 0.1})`; ctx.fillRect(x, y, 32, 32); ctx.fillStyle = 'rgba(24,18,14,0.3)'; ctx.fillRect(x, y, 6, 32); }
+    }), a = 0.62, d = 0.46;
+    for (const s of [-1, 1]) { del(fig, lada(2 * a, 0.13, 0.04), KALK, 0, 0.065, s * d); del(fig, lada(0.04, 0.13, 2 * d), KALK, s * a, 0.065, 0); }
+    sten(fig, lada(2 * a, 0.02, 0.044), SOCKEL, 0, 0.01, d);
+    for (const x of [-a, a]) for (const z of [-d, d]) { slat(fig, stolpe(0.074, 0.08, 0.165, 40), KALK, x, 0.0825, z); slat(fig, stolpe(0.0805, 0.081, 0.02, 40), SOCKEL, x, 0.01, z); }
+    /** Ett vitkalkat hus i två våningar. fonsterN fönster med bruna luckor per våning, utom där porten är. */
+    const hus = (b, djup, x, z, fonsterN, port) => {
+      const h = 0.25, fram = z + djup / 2;
       del(fig, lada(b, h, djup), KALK, x, h / 2, z);
-      del(fig, sadeltak(b + 0.05, 0.1, djup + 0.06), TAK, x, h - 0.004, z);
-      for (const s of [-1, 1]) sten(fig, new THREE.ShapeGeometry(new THREE.Shape([[-djup / 2, 0], [djup / 2, 0], [0, 0.085]].map(p => new THREE.Vector2(...p)))).rotateY(s * Math.PI / 2), 0xa89d8a, x + s * (b / 2 + 0.026), h, z);
-      for (let i = 0; i < fonsterN; i++) sten(fig, lada(0.03, 0.055, 0.004), 0x352c24, x - b / 2 + (i + 0.5) * b / fonsterN, h - 0.06, z + djup / 2 + 0.002);
+      sten(fig, lada(b + 0.004, 0.022, djup + 0.004), SOCKEL, x, 0.011, z);
+      del(fig, valmtak(b + 0.06, 0.075, djup + 0.06), TAK, x, h, z);
+      for (let i = 0; i < fonsterN; i++) for (const y of [0.075, 0.195]) {
+        const fx = x - b / 2 + (i + 0.5) * b / fonsterN;
+        if (!(port && y < 0.1 && Math.abs(fx - x) < 0.08)) sten(fig, lada(0.032, 0.055, 0.004), LUCKA, fx, y, fram + 0.001);
+      }
+      if (port) sten(fig, lada(0.088, 0.115, 0.005), 0x292420, x, 0.0575, fram + 0.003); // den raka porten
     };
-    hus(0.7, 0.27, 0.24, -0.1, -0.18, 7); hus(0.24, 0.2, 0.34, 0.4, 0.06, 2);
+    hus(0.62, 0.17, 0, d - 0.055, 5, true); hus(0.5, 0.26, -0.16, -0.16, 5, false);
     paMarken(fig);
-    markskugga(fig, 1.75, 1.4, 0.04, 0.02);
+    markskugga(fig, 1.6, 1.25, 0.03, 0.02);
   },
   // Digerdöden: en galär, lång och låg, med en rad av åror och ett latinsegel. Ingen ombord
   'galley'(fig) {
@@ -296,12 +307,13 @@ export const MINNEN = {
       for (let i = 0; i < 22; i++) { const x = -0.44 + i * 0.04; lina(fig, [[x, 0.15, s * 0.1], [x - 0.02, 0.085, s * 0.2], [x - 0.04, 0.01, s * 0.32]], 0.0026, 0x8a7350); }
     }
     lina(fig, [[0.64, 0.17, 0], [0.76, 0.185, 0], [0.88, 0.205, 0]], 0.007, MAST); // sporren
-    slat(fig, new THREE.CylinderGeometry(0.075, 0.075, 0.2, 20, 1, true, -Math.PI / 2, Math.PI).rotateX(Math.PI / 2).rotateY(Math.PI / 2), korn('taltduk', '#9b8f76', 2), -0.56, 0.2, 0); // solskyddet i aktern
-    lina(fig, [[0.12, 0.1, 0], [0.12, 0.72, 0]], 0.009, MAST);
-    const A = [0.5, 0.29, 0.03], B = [-0.36, 1.0, 0.03], C = [-0.33, 0.33, 0.1]; // latinseglet: rån från för till akter, och skothornet
-    lina(fig, [A, [0.09, 0.645, 0.03], B], 0.007, MAST);
-    slat(fig, spand([...Array(17)].map((_, i) => { const u = i / 16; return [...Array(11)].map((__, j) => { const w = j / 10, buk = Math.sin(Math.PI * u) * Math.sin(Math.PI * Math.min(1, w * 0.85)); return [0, 1, 2].map(k => A[k] + (B[k] - A[k]) * u + (C[k] - A[k] - (B[k] - A[k]) * 0) * 0 + (((A[k] + (C[k] - A[k]) * u) - (A[k] + (B[k] - A[k]) * u)) * w) + (k === 2 ? 0.1 * buk : 0)); }); })), SEGEL);
-    for (const [p, q] of [[[0.12, 0.7, 0], [-0.28, 0.16, 0.07]], [[0.12, 0.7, 0], [0.4, 0.16, -0.06]], [C, [-0.5, 0.18, 0.05]]]) lina(fig, [p, q], 0.0018, 0x4b3b2a); // riggen
+    lina(fig, [[0.02, 0.1, 0], [0.02, 0.72, 0]], 0.009, MAST);
+    lina(fig, [[0.42, 0.1, 0], [0.45, 0.46, 0]], 0.007, MAST); // den mindre förmasten, med hopbundet segel
+    lina(fig, [[0.63, 0.27, 0.02], [0.45, 0.42, 0.02], [0.27, 0.6, 0.02]], 0.011, 0xa99d82);
+    const A = [0.36, 0.29, 0.03], B = [-0.46, 1.0, 0.03], C = [-0.43, 0.33, 0.1]; // latinseglet: rån från för till akter, och skothornet
+    lina(fig, [A, [-0.05, 0.645, 0.03], B], 0.007, MAST);
+    slat(fig, spand([...Array(17)].map((_, i) => { const u = i / 16; return [...Array(11)].map((__, j) => { const w = j / 10, buk = Math.sin(Math.PI * u) * Math.sin(Math.PI * Math.min(1, w * 0.85)); return [0, 1, 2].map(k => A[k] + (B[k] - A[k]) * u + (C[k] - B[k]) * u * w + (k === 2 ? 0.1 * buk : 0)); }); })), SEGEL);
+    for (const [p, q] of [[[0.02, 0.7, 0], [-0.34, 0.16, 0.07]], [[0.02, 0.7, 0], [0.38, 0.15, -0.06]], [C, [-0.58, 0.2, 0.05]]]) lina(fig, [p, q], 0.0018, 0x4b3b2a); // riggen
     paMarken(fig);
     markskugga(fig, 1.75, 0.8, 0.02, 0.02);
   },
@@ -326,10 +338,7 @@ export const MINNEN = {
   // Bantuexpansionen: lerkärl av urewetyp med avfasad mynning, streckad hals, band på buken och grop i bottnen
   'dimple-pot'(fig) {
     // Bränd lera: ojämn färg, mörkare fläckar från elden
-    const LERA = yta('lera', '#8a6148', 1, (ctx, n, slump) => {
-      flackar(ctx, n, slump, 22, ['rgba(38,24,18,0.1)', 'rgba(190,140,104,0.08)', 'rgba(60,38,28,0.09)'], 52);
-      for (let i = 0; i < 4200; i++) { ctx.fillStyle = i % 2 ? 'rgba(30,18,12,0.14)' : 'rgba(224,186,150,0.1)'; ctx.fillRect(slump() * n, slump() * n, 2, 1.2); }
-    }), RIST = 0x55392a;
+    const LERA = korn('lera', '#85604a', 2), RIST = 0x55392a;
     slat(fig, new THREE.LatheGeometry([...kurva([[0.01, 0.1], [0.1, 0.055], [0.27, 0.14], [0.4, 0.34], [0.415, 0.5], [0.33, 0.66], [0.255, 0.75], [0.25, 0.8], [0.3, 0.9]], 56), ...[[0.33, 0.95], [0.325, 0.985], [0.3, 0.99], [0.255, 0.93], [0.21, 0.8]].map(p => new THREE.Vector2(...p))], 64), LERA);
     for (const [r, y] of [[0.4145, 0.43], [0.4175, 0.465], [0.4145, 0.5], [0.404, 0.535]]) slat(fig, new THREE.TorusGeometry(r, 0.0045, 5, 64), RIST, 0, y, 0).rotation.x = Math.PI / 2; // ristade band
     for (let i = 0; i < 44; i++) { const v = i / 44 * Math.PI * 2; slat(fig, lada(0.006, 0.085, 0.006), RIST, Math.sin(v) * 0.257, 0.79, Math.cos(v) * 0.257).rotation.set(0, v, 0.45, 'YXZ'); }
