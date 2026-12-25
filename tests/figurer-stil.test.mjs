@@ -33,8 +33,8 @@ test('farkoster i rymden tappar stolpen och hänger kvar ovanför marken', () =>
 test('ingen färg är klar, och ljusheten är ungefär densamma', () => {
   const ljus = ([r, g, b]) => 0.3 * r + 0.59 * g + 0.11 * b;
   for (const f of [[1, 0, 0], [0, 0, 1], [0, 0.8, 0], [1, 0.8, 0], [0.9, 0.9, 0.85], [0.2, 0.15, 0.1]]) {
-    const u = lugnFarg(f), hog = Math.max(...u);
-    assert.ok((hog - Math.min(...u)) / hog < 0.65, `${f} blev ${u}`);
+    const u = lugnFarg(f);
+    assert.ok(Math.max(...u) - Math.min(...u) < 0.45, `${f} blev ${u}`); // skillnaden mellan starkaste och svagaste kanalen, 1 är en helt klar färg
     assert.ok(Math.abs(ljus(u) - ljus(f)) < 0.06, `${f} blev ${u}`);
   }
 });
