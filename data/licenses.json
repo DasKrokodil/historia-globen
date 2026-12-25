@@ -13,6 +13,16 @@
       ]
     },
     {
+      "license": "Alla rättigheter förbehållna (bara länkad som källa, ingen text kopierad)",
+      "sourceIds": [
+        "dday-story-what-is-d-day",
+        "eh-battle-abbey-history",
+        "iwm-d-day-10-things",
+        "iwm-d-day-beaches",
+        "schurger-lutzen-2015"
+      ]
+    },
+    {
       "license": "Alla rättigheter förbehållna (bara länkad)",
       "sourceIds": [
         "britishempire-24th-1879",
@@ -1399,6 +1409,7 @@
         "neumann-2022-inre-kongo",
         "nhess-kofelsskredet-2021",
         "niari-koppar-2022",
+        "nicklisch-face-of-war-2017",
         "nimmo-2024-moon-age",
         "nogues-bravo-2008-mammut",
         "nomikou-2016-santorini",
@@ -3574,6 +3585,7 @@
         "wp-brimstone-hill-fortress-national-park",
         "wp-bringing-them-home",
         "wp-british-empire",
+        "wp-british-heavy-tanks-ww1",
         "wp-broad-street-cholera-1854",
         "wp-brodie-helmet",
         "wp-bromsebro-1645",
@@ -4168,6 +4180,7 @@
         "wp-de-revolutionibus",
         "wp-de-saint-remy-de-provence",
         "wp-de-samothraki",
+        "wp-de-schlacht-bei-lutzen",
         "wp-de-tal-der-konige",
         "wp-de-tell-el-amarna",
         "wp-de-uffizien",
@@ -4843,6 +4856,7 @@
         "wp-flat-earth-myth",
         "wp-flemish-beguinages",
         "wp-flemish-movement",
+        "wp-flers-courcelette",
         "wp-flight-93-national-memorial",
         "wp-flight-recorder",
         "wp-flims",
@@ -6581,6 +6595,7 @@
         "wp-lysimachia-thrace",
         "wp-lyuba",
         "wp-m-pesa",
+        "wp-m1-helmet",
         "wp-m4-sherman",
         "wp-ma-chu",
         "wp-mabo-v-queensland",
@@ -11721,6 +11736,12 @@
       ]
     },
     {
+      "license": "Licensen anges inte på sidan (bara länkad som källa, ingen text kopierad)",
+      "sourceIds": [
+        "harrison-cross-channel-attack-8"
+      ]
+    },
+    {
       "license": "Länkad källa, ingen text kopierad",
       "sourceIds": [
         "mtu-vesuvius-79",
@@ -12842,6 +12863,7 @@
         "field-story-atlantic-telegraph",
         "frus-1950-hainan",
         "frus-kisinjov-1903",
+        "fuller-tanks-great-war-1920",
         "gao-kosovo-unmik",
         "gebco-2026",
         "grey-1855-polynesian-mythology",
@@ -12958,6 +12980,7 @@
         "werner-mwana-kupona-1917",
         "whe-chinese-diamond-sutra",
         "wilber-1886",
+        "williams-ellis-tank-corps-1919",
         "ws-code-of-indian-offenses",
         "ws-preacher-and-slave",
         "ws-zh-chunwang",
@@ -14727,6 +14750,12 @@
       "license": "Riksantikvarieämbetet, K-samsök (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "raa-lamning-akermyra"
+      ]
+    },
+    {
+      "license": "Sidan tillåter inte kommersiellt bruk (bara länkad som källa, ingen text kopierad)",
+      "sourceIds": [
+        "malmesbury-hastings-fordham"
       ]
     },
     {

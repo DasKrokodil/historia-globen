@@ -11,7 +11,7 @@ export const STILAR = {
   manuscript: { nr: 1, papper: '#eadcb8', blad: '#c9a85a', linje: ['#2a1a12', 0.012], rok: ['#f3ead2', '#b9a988'], sidor: ['#b3282d', '#24509a'], mark: { grass: '#8fa766', sand: '#e3d3a4', earth: '#bd9b68', snow: '#ece6d6', sea: '#5b86a8' } },
   engraving: { nr: 2, papper: '#e9dfc6', blad: '#d5c8a8', linje: ['#1d1713', 0.007], rok: ['#f0e8d4', '#8f8674'], sidor: ['#b0402f', '#2f659c'], mark: { grass: '#ded8b8', sand: '#e6d8b4', earth: '#dccba6', snow: '#eee8da', sea: '#cdd6cf' } },
   lithograph: { nr: 3, papper: '#e6d9bd', blad: '#efe6d0', linje: ['#2d2620', 0.004], rok: ['#efe7d6', '#8d8577'], sidor: ['#b5402f', '#2c5a92'], mark: { grass: '#9ea877', sand: '#d8bd8a', earth: '#b89a70', snow: '#e8e4da', sea: '#7f9fa6' } },
-  photo: { nr: 4, papper: '#d8d3c8', blad: '#ece7da', linje: ['#111111', 0], rok: ['#dcd9d2', '#4b4946'], sidor: ['#8f897a', '#4d535c'], mark: { grass: '#7c7a70', sand: '#aaa498', earth: '#6f6a60', snow: '#d2d0ca', sea: '#5c6266' } },
+  photo: { nr: 4, papper: '#d8d3c8', blad: '#ece7da', linje: ['#111111', 0], rok: ['#dcd9d2', '#4b4946'], sidor: ['#8f897a', '#4d535c'], mark: { grass: '#7c7a70', sand: '#aaa498', earth: '#6f6a60', snow: '#d2d0ca', sea: '#343c42' } },
   film: { nr: 5, papper: '#d9cdb6', blad: '#efe9dc', linje: ['#111111', 0], rok: ['#d8cfc2', '#5b534b'], sidor: ['#8b8352', '#6c5a48'], mark: { grass: '#8a8a58', sand: '#cda873', earth: '#9a7a55', snow: '#dcdad4', sea: '#4f7d86' } },
 };
 
@@ -51,6 +51,8 @@ vec3 slstil(vec3 b, float l, vec2 p){
 
 /** Hur mörkt det är: 0 dag, 1 natt. Scenen sätter värdet, alla material läser det. */
 export const natt = { value: 0 };
+/** Animationens tid i sekunder, för de små rörelserna i en trupp som står stilla. */
+export const tid = { value: 0 };
 
 /** Sidans fana: en trekant för den första sidan och en fyrkant för den andra, så att de skiljs åt utan färg. x, y är stångens fot och h höjden. */
 function ritaFana(g, stil, sida, x, y, h) {
@@ -63,24 +65,44 @@ export function fana(stil, sida, px) {
   const c = document.createElement('canvas'); c.width = Math.round(px * 0.9); c.height = px; ritaFana(c.getContext('2d'), stil, sida, px * 0.14, px * 0.94, px * 0.84); return c;
 }
 
-/** Lägger stilen på ett material. gang: trupper som går (aGang: fas, steglängd, hur mycket som syns (resten bleknar mot blek, markens färg), ryttare); mark: marken, vars egen textur redan är ritad i stilen. */
+/** Lägger stilen på ett material. gang: trupper som går (aLiv: frö, lutning framåt, stöt framåt, levande eller föremål; aGang: fas, steglängd, hur mycket som syns (resten bleknar mot blek, markens färg), ryttare); mark: marken, vars egen textur redan är ritad i stilen. */
 export function stila(material, stil, { gang = false, mark = false, kontur = 0, blek = '#ccbb99' } = {}) {
   const nr = STILAR[stil].nr;
   material.customProgramCacheKey = () => `slag-${nr}-${+gang}-${+mark}-${kontur > 0}`;
   material.onBeforeCompile = s => {
     s.uniforms.uPx = { value: Math.min(2, window.devicePixelRatio || 1) }; s.uniforms.uBlek = { value: new THREE.Color(blek).convertLinearToSRGB() }; s.uniforms.uKontur = { value: kontur };
-    s.uniforms.uNatt = natt;
+    s.uniforms.uNatt = natt; s.uniforms.uTid = tid;
     if (gang) s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-      attribute vec4 aGang; varying float vSyns; uniform float uKontur;`).replace('#include <begin_vertex>', `#include <begin_vertex>
+      attribute vec4 aGang; attribute vec4 aLiv; uniform float uTid; varying float vSyns; uniform float uKontur;`).replace('#include <begin_vertex>', `#include <begin_vertex>
       vSyns = aGang.z;
       ${kontur ? 'transformed += normalize(normal) * uKontur;' : ''}
-      { // Benen: höger och vänster (och hos en häst fram och bak) svänger åt olika håll
-        float hast = aGang.w, h = mix(0.7, 0.5, hast), under = max(0.0, h - position.y);
-        float sida = clamp(position.x / 0.05, -1.0, 1.0) * mix(1.0, (position.z > 0.0 ? 1.0 : -1.0) * step(abs(position.x), 0.13), hast);
-        float sv = sin(aGang.x + (hast > 0.5 && position.z > 0.0 ? 0.6 : 0.0)) * sida * aGang.y;
-        transformed.z += sv * under * 0.62; transformed.y += under * 0.16 * aGang.y * max(0.0, cos(aGang.x) * sida);
-        transformed.y += abs(sin(aGang.x)) * 0.022 * aGang.y * (1.0 + hast);
-      }`);
+      if (aLiv.w > 0.5) { // En levande kropp: ben med knän, en överkropp som lutar och vrider sig, och små rörelser även när den står stilla
+        float hast = aGang.w, fas = aGang.x, st = aGang.y, fro = aLiv.x, still = 1.0 - min(1.0, st * 2.0), hoft = mix(0.72, 0.5, hast), larben = mix(0.34, 0.23, hast);
+        float sida = clamp(position.x / 0.05, -1.0, 1.0), mitt = step(abs(position.x), mix(0.2, 0.13, hast)) * step(position.z, mix(0.2, 0.5, hast));
+        float f = fas + hast * (position.z > 0.0 ? 0.0 : 2.5) + hast * sida * 0.35, hall = mix(sida, 1.0, hast), d = (hoft - transformed.y) * mitt;
+        if (d > 0.0) {
+          float a = sin(f) * hall * st * 0.95, b = max(0.0, cos(f) * hall) * st * 1.7, l = min(d, larben), e = d - l;
+          transformed.z += sin(a) * l + sin(a - b) * e; transformed.y = hoft - cos(a) * l - cos(a - b) * e;
+        }
+        transformed.y += abs(cos(fas)) * 0.045 * st * (1.0 + hast);
+        if (hast < 0.5) { // armarna med vapen och sköld: var och en håller sitt på sitt sätt, svänger i gången och höjer i striden
+          float bort = abs(position.x), arm = smoothstep(0.165, 0.2, bort) * step(position.y < 0.74 ? 0.2 : 0.0, bort), h = position.x < 0.0 ? 1.0 : -1.0, fri = aLiv.w > 1.5 ? 0.12 : 1.0;
+          float v = arm * fri * ((h > 0.0 ? fract(fro * 5.1) - 0.45 : (fract(fro * 9.7) - 0.5) * 0.6) * 0.5 + h * sin(fas) * st * 0.32 + 0.05 * sin(uTid * 1.1 + fro * 33.0) - max(0.0, aLiv.z) * (h > 0.0 ? 0.75 : 0.15)), ca = cos(v), sa = sin(v);
+          vec2 q = transformed.yz - vec2(1.07, 0.0); transformed.yz = vec2(1.07, 0.0) + vec2(ca * q.x - sa * q.y, sa * q.x + ca * q.y);
+        }
+        float kropp = mix(0.74, 0.7, hast), u = max(0.0, transformed.y - kropp), over = smoothstep(kropp, kropp + 0.12, position.y) * (hast > 0.5 ? step(position.z, 0.22) + step(0.13, abs(position.x)) * step(0.22, position.z) : 1.0);
+        float vrid = (sin(fas) * st * 0.3 * (1.0 - hast) + still * 0.16 * sin(uTid * 0.8 + fro * 41.0)) * over, c = cos(vrid), s = sin(vrid);
+        transformed.xz = mat2(c, -s, s, c) * transformed.xz;
+        float huvud = smoothstep(1.17, 1.24, position.y) * step(length(position.xz), 0.2) * (1.0 - hast), hv = huvud * 0.55 * sin(uTid * 0.55 + fro * 63.0), hc = cos(hv), hs = sin(hv);
+        transformed.xz = mat2(hc, -hs, hs, hc) * transformed.xz;
+        transformed.z += u * (aLiv.y + 0.03 * sin(uTid * 1.3 + fro * 17.0)) * over + aLiv.z * 0.2 * smoothstep(0.7, 1.05, position.y) * over;
+        transformed.y -= u * abs(aLiv.y) * 0.3 * over;
+        transformed.x += (0.02 * sin(uTid * 0.9 + fro * 29.0) * still + (fro - 0.5) * 0.05) * u * over;
+      }
+      #ifdef USE_COLOR
+      vColor.rgb *= 0.8 + 0.4 * fract(aLiv.x * 7.3); vColor.rgb *= vec3(1.0 + 0.1 * (fract(aLiv.x * 13.7) - 0.5), 1.0, 1.0 - 0.14 * (fract(aLiv.x * 13.7) - 0.5)); // kläderna är inte nya och inte lika
+      #endif
+`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       #define STIL ${nr}
       uniform float uNatt;
@@ -173,7 +195,10 @@ function vatten(g, S, t, xy, enhet, r, underlag) {
     linje(p, b + 5, rgba(bl, S.nr < 3 ? 0.75 : 0.25)); linje(p, b, bla);
     for (const k of [-0.22, 0.2]) linje(p.map(([x, y], i) => [x + k * (t.width ?? 3) * 0.7, y + k * (t.width ?? 3) * 0.7 + 0.25 * Math.sin(i * 2.1)]), 1.8, S.nr === 2 ? rgba(bl, 0.55) : 'rgba(240,236,214,0.42)');
   } else if (t.kind === 'line') linje(mjukt(t.points), (t.width ?? 1.6) * enhet, rgba(S.nr === 2 ? '#f2ead4' : '#d8c496', 0.62));
-  else if (t.kind === 'area') {
+  else if (t.kind === 'trench') { // skyttegrav: en mörk, bruten linje med uppkastad jord på båda sidor
+    const p = t.points.flatMap((q, i) => { if (!i) return [q]; const a = t.points[i - 1], n = Math.max(2, Math.round(Math.hypot(q[0] - a[0], q[1] - a[1]) / 3.2)); return Array.from({ length: n }, (_, k) => { const u = (k + 1) / n, v = (k % 2 ? 0.8 : -0.8); return [a[0] + (q[0] - a[0]) * u, a[1] + (q[1] - a[1]) * u + v]; }); }), b = (t.width ?? 1.2) * enhet;
+    linje(p, b * 2.3, rgba(S.mark.sand, 0.55)); linje(p, b, 'rgba(26,22,18,0.9)'); linje(p.map(([x, y]) => [x, y - 0.25]), b * 0.35, 'rgba(110,100,84,0.6)');
+  } else if (t.kind === 'area') {
     const ytan = () => { g.beginPath(); t.points.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...xy(q))); g.closePath(); };
     ytan(); g.fillStyle = t.ground ? S.mark[t.ground] : bla; g.fill(); g.strokeStyle = rgba(bl, S.nr < 3 ? 0.7 : 0.3); g.lineWidth = 3; g.stroke();
     if (!t.ground || t.ground !== underlag) { g.save(); ytan(); g.clip(); const X = t.points.map(q => xy(q)[0]), Y = t.points.map(q => xy(q)[1]), x0 = Math.min(...X), y0 = Math.min(...Y); MARK[S.nr](g, { x0, y0, b: Math.max(...X) - x0, d: Math.max(...Y) - y0, r, S, farg: bla, underlag: t.ground ?? 'sea' }); g.restore(); }
