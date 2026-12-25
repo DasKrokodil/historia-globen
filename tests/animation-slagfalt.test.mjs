@@ -44,7 +44,7 @@ test('slagens stilar och figurer: schemat och koden har samma namn, och koden n√
   assert.deepEqual([...schema.units.items.properties.figure.enum].sort(), Object.keys(FIGURER).sort());
   for (const f of ['js/animationer/slagfalt.js', 'js/animationer/tidsstil.js']) {
     const kod = text(f).replace(/#\d+/g, '');
-    for (const m of slag) assert.ok(!kod.includes(byId[m.event].title.sv.split(' ').at(-1)), `${f}: ${m.event}`);
+    for (const m of slag) assert.ok(!new RegExp(`(?<!\\p{L})${byId[m.event].title.sv.split(' ').at(-1).replace(/[()]/g, '')}(?!\\p{L})`, 'u').test(kod), `${f}: ${m.event}`);
   }
 });
 

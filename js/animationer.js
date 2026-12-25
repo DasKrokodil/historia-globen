@@ -62,6 +62,9 @@ export async function createAnimationer(app) {
   const poster = doc.moments.filter(m => m.type === 'animation' && SCENER[m.scene] && isVisibleReview(m.review));
   if (!poster.length) return;
   const lugn = () => state.calm || reducerad.matches || !$('flat-view').hidden;
+  // Ett slag fyller skärmen på en mobil, stående och liggande: sidhuvudet och tidslinjen göms medan det visas (#4925)
+  const mobil = window.matchMedia('(max-width: 760px), (max-height: 500px) and (orientation: landscape)'), liggande = window.matchMedia('(max-height: 500px) and (orientation: landscape)');
+  const slagvy = () => !!nu?.scen?.helskarm && mobil.matches && $('flat-view').hidden;
   const kortknapp = () => $('detail').querySelector('[data-moment]');
 
   // ---------- Rutan med klockan, texten och knapparna ----------
@@ -74,7 +77,8 @@ export async function createAnimationer(app) {
   stang.textContent = ui('animation.close');
   knappar.append(spela, stang);
   const stegen = rad('ol', 'sr-only');
-  ruta.append(klocka, rubrik, stegen, om, knappar);
+  const sidrad = rad('p', 'animation-sidor'), norr = rad('p', 'animation-norr'); // bara i slagvyn: sidornas namn, och att skissen är schematisk, står fast
+  ruta.append(klocka, sidrad, norr, rubrik, stegen, om, knappar);
   $('detail').before(ruta);
   const etiketter = document.createElement('div');
   etiketter.id = 'animation-etiketter'; etiketter.setAttribute('aria-hidden', 'true'); // platserna och tiderna står också i texten
@@ -237,6 +241,7 @@ export async function createAnimationer(app) {
   /** Rutan slutar under sidhuvudet, och på smal skärm under byggnaden i ett stilla minne. Är texten längre rullar den, så att inget hamnar utanför skärmen (#4904). */
   function begransa() {
     if (!nu || ruta.hidden) return;
+    if (slagvy()) { ruta.style.maxHeight = ''; return; } // höjden står i stilmallen
     const under = document.querySelector('.masthead').getBoundingClientRect().bottom + (smalt.matches && nu.scen?.figurText ? (innerHeight < 720 ? 110 : 200) : 4);
     ruta.style.maxHeight = `${Math.max(170, Math.round(ruta.getBoundingClientRect().bottom - under))}px`;
   }
@@ -244,10 +249,11 @@ export async function createAnimationer(app) {
   function lyft() {
     begransa();
     if (nu && harRam() && !globe.regionMoved) globe.resetRegion(Math.max(300, framme - performance.now())); // en inflygning som pågår får ta sin tid
-    if (!nu || !smalt.matches) return;
+    if (!nu || !(smalt.matches || slagvy())) return;
     // Sidhuvudet är högre än knapparna när provmärkningen visas: annars går skuggan under det (#4772)
-    const topp = Math.max(...['.top-actions', '.masthead'].map(s => document.querySelector(s).getBoundingClientRect().bottom));
-    const botten = ruta.getBoundingClientRect().top;
+    const fyller = slagvy(), topp = fyller ? (liggande.matches ? 0 : stang.getBoundingClientRect().bottom) : Math.max(...['.top-actions', '.masthead'].map(s => document.querySelector(s).getBoundingClientRect().bottom));
+    const botten = fyller && liggande.matches ? innerHeight : ruta.getBoundingClientRect().top;
+    if (fyller) ruta.style.setProperty('--ruta-hojd', `${Math.round(innerHeight - botten)}px`);
     nu.fri = [topp + 4, botten - 4]; // skyltarna hålls här, så att de syns även på en låg skärm
     // Nära en skiss är det skissens mitt på klotets yta som ska dit, inte klotets mitt: kameran står lite under mitten, så de skiljer sig
     globe.camera.updateMatrixWorld();
@@ -258,6 +264,13 @@ export async function createAnimationer(app) {
   // Sidhuvudets notiser försvinner först efter starten och rutan växer när klockan fylls i: mät om, annars hamnar skyltarna fel
   const matare = new ResizeObserver(() => lyft());
   for (const el of [ruta, document.querySelector('.masthead')]) matare.observe(el);
+  /** Slagvyn slås på och av: vid start och stängning, när mobilen vrids och när Platt karta öppnas. */
+  function synkaSlagvy() {
+    const pa = slagvy(); $('app').classList.toggle('slagvy', pa);
+    if (!pa) return;
+    sidrad.replaceChildren(...nu.scen.sidor().flatMap(([tecken, namn], i) => { const s = document.createElement('span'); s.append(tecken, namn); return i ? [' ', s] : [s]; }));
+    norr.textContent = ui('animation.schematic');
+  }
   function stada() {
     if (!nu) return;
     nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
@@ -278,7 +291,7 @@ export async function createAnimationer(app) {
     // Ett minne med en byggnad har en rad till, och då skulle rutan nå upp över provmärkningen på en vanlig dator när hela texten visas, och skjuta upp byggnaden under sidhuvudet på en vanlig mobil.
     // En arts utbredning (#4965) har lång bildtext och många källor, en vägg av länkar bredvid kartan också på en dator.
     // En serie visar en hel karta och har längre bildtext, så där gäller det även vanliga mobiler
-    const lag = nu?.scen?.art || smalt.matches && (nu?.scen?.kortRuta || innerHeight < (post.events ? 900 : 720) || !$('flat-view').hidden || (!!nu?.scen?.stilla && lugn())) || (!!nu?.scen?.figurText && innerHeight < 900 && (lugn() || smalt.matches || innerHeight < 500)), resten = document.createElement(lag ? 'details' : 'span');
+    const lag = nu?.scen?.art || slagvy() || smalt.matches && (nu?.scen?.kortRuta || innerHeight < (post.events ? 900 : 720) || !$('flat-view').hidden || (!!nu?.scen?.stilla && lugn())) || (!!nu?.scen?.figurText && innerHeight < 900 && (lugn() || smalt.matches || innerHeight < 500)), resten = document.createElement(lag ? 'details' : 'span');
     if (lag) { const s = document.createElement('summary'); s.textContent = ui(nu?.scen?.stilla ? 'animation.facts' : 'detail.imageAbout'); resten.append(s); }
     om.classList.toggle('kort', lag && !!nu?.scen?.kortRuta); // märkningen och Om bilden på samma rad (#4901)
     // Vad en figur är står först och alltid framme, utom på en låg mobil: annars står den oförklarad på kartan. Figuren finns bara på jordgloben.
@@ -286,6 +299,7 @@ export async function createAnimationer(app) {
     om.replaceChildren(mark, ' ', framme ? figur : '', resten);
     if (nu?.scen?.stilla && lugn() && kortText()) resten.append(`${post.steps.slice(0, -1).map(s => t(s.text)).join(' ')} `);
     if (!framme) resten.append(figur);
+    if (slagvy()) resten.append(`${post.steps.map(s => t(s.text)).join(' ')} `); // den som stoppar tidigt kan läsa hela förloppet
     resten.append(`${t(post.caption)} `);
     for (const li of stegen.querySelectorAll('[data-figur]')) li.hidden = !$('flat-view').hidden;
     if (!$('flat-view').hidden) resten.append(`${nu?.scen?.stilla ? '' : `${ui('animation.flat')} `}${nu?.scen?.platser ? `${nu.scen.platser.replace(/\.$/, '')}. ` : ''}`);
@@ -316,9 +330,10 @@ export async function createAnimationer(app) {
     stada();
     nu = { post, grupp: new THREE.Group(), lappar: [], matt: 1, start: performance.now(), fran: globe.view, forraVy, ar: timeline.year, zoom: globe.zoom };
     globe.group.add(nu.grupp);
-    const arg = { globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta };
+    const arg = { globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta, slagvy, liggande: () => liggande.matches };
     nu.scen = figur ? figur.medFigur(modul.skapa, arg) : modul.skapa(arg); // händelsens 3D-figur ovanpå scenen (#4904)
     slack(!!nu.scen.utanSken);
+    synkaSlagvy();
     ruta.setAttribute('aria-label', ui('animation.label', { title: t(e.title) }));
     visaOm(post);
     ruta.hidden = false;
@@ -329,7 +344,7 @@ export async function createAnimationer(app) {
     rubrik.style.minHeight = '';
     const hojder = post.steps.map(s => { rubrik.textContent = t(s.text); return rubrik.offsetHeight; });
     // Tar rutan mer än två femtedelar av en mobil räknas inte sluttexten: rutan växer hellre när rörelsen är klar än täcker kartan hela tiden
-    if (!nu.scen.stilla && smalt.matches && ruta.offsetHeight > innerHeight * 0.4) hojder.pop(); // en stilla scen har ingen rörelse att skymma: där ska kartan stå still
+    if (!nu.scen.stilla && !slagvy() && smalt.matches && ruta.offsetHeight > innerHeight * 0.4) hojder.pop(); // en stilla scen har ingen rörelse att skymma: där ska kartan stå still
     rubrik.style.minHeight = `${Math.max(...hojder)}px`;
     $('app').classList.add('animerar');
     $('app').classList.toggle('utan-kort', !!nu.scen.utanKort); // faktarutans bild döljs så länge en scen vill vara ensam
@@ -344,6 +359,7 @@ export async function createAnimationer(app) {
   /** Tar bort allt: globen, zoomen och faktarutan blir som före animationen. */
   function stangAllt() {
     const fokus = ruta.contains(document.activeElement);
+    $('app').classList.remove('slagvy'); // ramen är framme innan fokus går tillbaka dit
     ogonblick.reset();
     if (fokus) kortknapp()?.focus({ preventScroll: true });
   }
@@ -389,7 +405,7 @@ export async function createAnimationer(app) {
       stada();
       slack(false);
       ruta.hidden = true;
-      $('app').classList.remove('animerar', 'utan-kort');
+      $('app').classList.remove('animerar', 'utan-kort', 'slagvy');
       app.relift?.();
       app.refresh?.();
     }
@@ -414,9 +430,10 @@ export async function createAnimationer(app) {
   store.subscribe(() => { if (nu && (store.state.domain === 'geologic' || store.state.range)) stangAllt(); });
   new MutationObserver(() => { if (nu && $('app').matches(LAGEN)) stangAllt(); else if ($('app').matches('.dialog-open')) stoppa(); }).observe($('app'), { attributes: true, attributeFilter: ['class'] });
   // Platt karta har inga 3D-objekt: slutbilden visas där, och lagerbilden ritas om när vyn byts
-  new MutationObserver(() => { if (!nu) return; nu.karta = null; stoppa(); visaOm(nu.post); synkaKnappar(); app.refresh(); }).observe($('flat-view'), { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(() => { if (!nu) return; nu.karta = null; synkaSlagvy(); stoppa(); visaOm(nu.post); synkaKnappar(); app.refresh(); }).observe($('flat-view'), { attributes: true, attributeFilter: ['hidden'] });
   for (const andring of [reducerad, $('settings')]) andring.addEventListener('change', () => { if (!nu) return; if (lugn()) stoppa(); visaOm(nu.post); synkaKnappar(); });
   window.addEventListener('resize', lyft);
+  for (const m of [mobil, liggande]) m.addEventListener('change', () => { if (!nu?.scen?.helskarm) return; synkaSlagvy(); visaOm(nu.post); lyft(); if (ogonblick.state === 'still') rita(nu.post.duration); });
 
   ogonblick.animationer = true;
   ogonblick.load(doc);
