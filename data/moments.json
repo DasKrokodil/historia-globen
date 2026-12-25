@@ -687,6 +687,93 @@
       "track": "data/animationer/neandertalare.json"
     },
     {
+      "event": "jebel-irhoud",
+      "type": "animation",
+      "scene": "omraden",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "hallett-2025-human-niche",
+        "harvati-2022-homo-mlp",
+        "berger-hawks-2023-florisbad",
+        "hershkovitz-2018-misliya",
+        "sharp-2018-misliya",
+        "freidline-2023-tam-pa-ling",
+        "vallini-2024-persian-plateau",
+        "sumer-2025-ranis-genomes",
+        "jacobs-2025-denisova-chronology",
+        "wedage-2019-fa-hien-lena",
+        "shang-2007-tianyuan",
+        "gandini-2025-sahul",
+        "davis-madsen-2026-coopers-ferry",
+        "prates-2020-sydamerika",
+        "politis-2016-arroyo-seco",
+        "springer-2026-white-sands",
+        "gilligan-2024-klader"
+      ],
+      "caption": {
+        "sv": "En tolkning av daterade fynd. Områdena är ungefärliga och inga gränser, och storleken har vi valt. Tomma ytor kan sakna fynd, inte människor. Väst- och Centralafrika bygger på en modell. Figurens väg är förenklad: ingen vet exakt hur människorna gick. Flera dateringar är omstridda, bland dem Florisbad, Madjedbebe och Cooper’s Ferry. Det sista året är för 13 000 år sedan, och kusten är dagens.",
+        "en": "An interpretation of dated finds. The areas are approximate and are not borders, and we chose their size. Empty areas may lack finds, not people. West and Central Africa are based on a model. The figure’s route is simplified: nobody knows exactly how people travelled. Several dates are disputed, among them Florisbad, Madjedbebe and Cooper’s Ferry. The last year shown is 13,000 years ago, and the coastline is today’s.",
+        "de": "Eine Deutung datierter Funde. Die Gebiete sind ungefähr und keine Grenzen, ihre Größe haben wir gewählt. In leeren Flächen fehlen vielleicht Funde, nicht Menschen. West- und Zentralafrika beruhen auf einem Modell. Der Weg der Figur ist vereinfacht: Niemand weiß genau, wie die Menschen zogen. Mehrere Datierungen sind umstritten, darunter Florisbad, Madjedbebe und Cooper’s Ferry. Das letzte Jahr liegt 13 000 Jahre zurück, und die Küste ist die heutige.",
+        "es": "Una interpretación de hallazgos datados. Las zonas son aproximadas y no son fronteras, y su tamaño lo hemos elegido nosotros. En las zonas vacías pueden faltar hallazgos, no personas. África occidental y central se basan en un modelo. La ruta de la figura está simplificada: nadie sabe con exactitud cómo se desplazaron. Varias dataciones se discuten, entre ellas Florisbad, Madjedbebe y Cooper’s Ferry. El último año mostrado es hace 13 000 años y la costa es la actual.",
+        "fr": "Une interprétation de vestiges datés. Les zones sont approximatives et ne sont pas des frontières ; nous avons choisi leur taille. Les zones vides manquent peut-être de vestiges, pas d’habitants. L’Afrique de l’Ouest et l’Afrique centrale reposent sur un modèle. Le trajet de la figure est simplifié : nul ne sait exactement comment les humains se sont déplacés. Plusieurs datations font débat, dont Florisbad, Madjedbebe et Cooper’s Ferry. La dernière année montrée remonte à 13 000 ans, et la côte est celle d’aujourd’hui."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "En tolkning, inga gränser: vår arts äldsta fynd ligger på flera håll i Afrika.",
+            "en": "An interpretation, not borders: our species’ oldest finds lie in several parts of Africa.",
+            "de": "Eine Deutung, keine Grenzen: Die ältesten Funde unserer Art liegen in mehreren Teilen Afrikas.",
+            "es": "Una interpretación, no fronteras: los hallazgos más antiguos de nuestra especie están en varias partes de África.",
+            "fr": "Une interprétation, pas des frontières : les plus anciens vestiges de notre espèce sont en plusieurs points d’Afrique."
+          }
+        },
+        {
+          "at": 4900,
+          "text": {
+            "sv": "Några grupper når tidigt Mellanöstern. Sedan tar spåren där slut.",
+            "en": "Some groups reach the Middle East early. Then the traces there end.",
+            "de": "Einige Gruppen erreichen früh den Nahen Osten. Dann enden dort die Spuren.",
+            "es": "Algunos grupos llegan pronto a Oriente Próximo. Luego los rastros se acaban.",
+            "fr": "Quelques groupes gagnent tôt le Proche-Orient. Puis les traces s’y arrêtent."
+          }
+        },
+        {
+          "at": 8200,
+          "text": {
+            "sv": "För cirka 50 000 år sedan börjar den stora utvandringen ur Afrika.",
+            "en": "About 50,000 years ago the main dispersal out of Africa begins.",
+            "de": "Vor etwa 50 000 Jahren beginnt die große Auswanderung aus Afrika.",
+            "es": "Hace unos 50 000 años empieza la gran salida de África.",
+            "fr": "Il y a environ 50 000 ans commence la grande sortie d’Afrique."
+          }
+        },
+        {
+          "at": 11300,
+          "text": {
+            "sv": "Människor når Europa, Asien och Australien. När de kom till Australien är omstritt.",
+            "en": "People reach Europe, Asia and Australia. When they came to Australia is disputed.",
+            "de": "Menschen erreichen Europa, Asien und Australien. Wann sie nach Australien kamen, ist umstritten.",
+            "es": "Llegan a Europa, Asia y Australia. Se discute cuándo llegaron a Australia.",
+            "fr": "Des humains gagnent l’Europe, l’Asie et l’Australie. La date d’arrivée en Australie fait débat."
+          }
+        },
+        {
+          "at": 15700,
+          "text": {
+            "sv": "För cirka 16 000 år sedan finns de i Amerika. Äldre spår är omstridda.",
+            "en": "By about 16,000 years ago they are in the Americas. Older traces are disputed.",
+            "de": "Vor etwa 16 000 Jahren sind sie in Amerika. Ältere Spuren sind umstritten.",
+            "es": "Hace unos 16 000 años están en América. Los rastros más antiguos se discuten.",
+            "fr": "Il y a environ 16 000 ans, ils sont en Amérique. Les traces plus anciennes font débat."
+          }
+        }
+      ],
+      "track": "data/animationer/jebel-irhoud.json"
+    },
+    {
       "event": "bantuexpansionen",
       "type": "animation",
       "scene": "omraden",

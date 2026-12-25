@@ -4207,6 +4207,7 @@ async function run(browser, vp) {
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
       { id: 'bantuexpansionen', scen: 'omraden', ar: -3999 },
       { id: 'neandertalare', scen: 'omraden', ar: -99999 },
+      { id: 'jebel-irhoud', scen: 'omraden', ar: -99999 },
       { id: 'samalas-utbrottet-1257', scen: 'nedfall', ar: 1257 },
       { id: 'askan-fran-campi-flegrei-nar-don', scen: 'nedfall', ar: -37440 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },

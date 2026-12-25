@@ -33,6 +33,17 @@ export const ARTER = {
     ],
     farger: { kropp: HUD, huvud: HUD, skinn: skinn(0x6f5439, 0.6), over: skinn(0x8a6d4a, 0.75), fot: skinn(0x59442f, 0.4) },
   }) },
+  // Homo sapiens: smalare bål och längre lemmar än neandertalaren (Weaver 2009), i sydda skinnkläder. Sylar och nålar visar att kläder syddes (Gilligan m.fl. 2024), snittet är en gissning
+  sapiens: { px: [88, 66], bygg: fig => skulpt(fig, {
+    former: [
+      ...gestalt({ hoft: [0, 0.76, 0], brost: [0, 1.13, 0.03], grov: 0.98, delar: { bal: 'skinn', ben: 'ben', arm: 'skinn', fot: 'fot' },
+        ben: [[[-0.07, 0.43, 0.14], [-0.07, 0.09, 0.175]], [[0.07, 0.42, 0.01], [0.07, 0.13, -0.19], [0.07, 0.03, -0.08]]],
+        arm: [[[-0.2, 0.89, -0.1], [-0.2, 0.7, 0.03]], [[0.2, 0.89, 0.1], [0.17, 0.75, 0.26]]] }),
+      ...huvud([0, 1.335, 0.07], 1.06),
+      plagg([[0.56, 0.158, 0.165, 0.01, 0.012], [0.68, 0.158, 0.142, 0, 0.004], [0.84, 0.132, 0.106, 0, 0.004], [0.9, 0.13, 0.102, 0, 0.008], [1.04, 0.148, 0.108, 0, 0.022], [1.15, 0.128, 0.084, 0, 0.03], [1.205, 0.064, 0.06, 0, 0.034]], { veck: { n: 6, djup: 0.01 }, del: 'skinn', k: 0.02 }),
+    ],
+    farger: { kropp: HUD, huvud: HUD, skinn: skinn(0x8c6a45, 0.45), ben: skinn(0x6b5138, 0.4), fot: skinn(0x4d3a28, 0.4) },
+  }) },
 };
 
 /** Bygger figuren i steg om 9 ms, längre när varje bild tar lång tid att rita, så att den hinner bli klar också på en långsam telefon. klar(grupp) får den färdiga gruppen: framåt är +x, fötterna i y = 0 och största måttet 1. lever: false när scenen är stängd. */

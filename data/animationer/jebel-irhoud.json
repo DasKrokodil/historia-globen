@@ -1,0 +1,250 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: X tusen år sedan är 2001 minus 1 000 X, och kalibrerade BP är 1950 minus BP. last och gone är null där arten finns kvar. Rad 0: Jebel Irhoud, cirka 300 000 år. Rad 1: Omo Kibish, cirka 233 000 år. Rad 2: Florisbad, mer än 180 000 år (alla tre Harvati och Reyes-Centeno 2022); dateringen av Florisbad ifrågasätts (Berger och Hawks 2023). Rad 3: Misliya, 194 000–177 000 år (Hershkovitz m.fl. 2018); Sharp m.fl. 2018 menar att mätningarna bara visar minst 60 000–70 000 år. Rad 4: Skhūl och Qafzeh, 130 000–90 000 år (Harvati och Reyes-Centeno). Rad 5: Al Wusta, cirka 90 000 år (Freidline m.fl. 2023). Rad 3–5 släcks när fyndens spann är slut, för inget i källorna binder dem samman med dem som kom senare; det betyder inte att alla människor försvann just då. Rad 6: Tam Pà Ling, 77 ± 9 och 70 ± 3 tusen år (Freidline m.fl.), kanske en tidig spridning som inte lyckades. Rad 7 och 8: Väst- och Centralafrika är inga fynd utan en modell där området som människor kunde leva i växer från cirka 70 000 år sedan och omfattar det mesta av Afrika för cirka 29 000 år sedan (Hallett m.fl. 2025). Rad 9: Zagros, en hypotes ur gener och klimatmodell, 60 000–40 000 år sedan (Vallini m.fl. 2024); den stora utvandringen var för cirka 50 000 år sedan (Hallett m.fl.). Rad 10: Ranis, 49 540–42 200 BP (Sümer m.fl. 2025). Rad 11: Denisovagrottan, senast för cirka 45 000 år sedan (Jacobs m.fl. 2025). Rad 12: Fa-Hien Lena, 48 000–45 000 BP (Wedage m.fl. 2019). Rad 13: Tianyuan, 42 000–39 000 BP (Shang m.fl. 2007). Rad 14: Madjedbebe, 65 000 år i den långa kronologin och 47 000 i den korta (Gandini m.fl. 2025). Rad 15: Lake Mungo, 50 000–45 000 år (Gandini m.fl.). Rad 16: Cooper's Ferry (Nipéhe), 16 560–15 280 BP (Davis och Madsen 2026, som försvarar dateringen mot kritik). Rad 17: Huaca Prieta, spannet 15 100–14 000 BP gäller Sydamerikas tre äldsta säkra platser tillsammans (Prates m.fl. 2020). Rad 18: Arroyo Seco 2, cirka 14 064–13 068 BP (Politis m.fl. 2016). Fotspåren i White Sands, 23 500–21 700 år (Springer m.fl. 2026), är omstridda och visas inte. walk: vägen är densamma som de kontrollerade vågorna i data/spridning.json (utvandringen, Eurasien och Amerika), med en egen, förenklad sträcka från Altaj över Tianyuan till Berings sund. Bara åren vid platserna är källornas; åren vid Sinai, Berings sund och Centralamerika är satta av oss så att figuren hinner fram. Lägena är Wikidatas (CC0) eller händelsernas i data/events.json.",
+  "source": "hallett-2025-human-niche",
+  "tone": "#eb6473",
+  "clock": {
+    "sv": "ca {time}",
+    "en": "c. {time}",
+    "de": "ca. {time}",
+    "es": "hacia {time}",
+    "fr": "vers {time}"
+  },
+  "years": [
+    [0, -300000],
+    [900, -297000],
+    [4200, -180000],
+    [6800, -88000],
+    [8200, -70000],
+    [11000, -48000],
+    [13200, -37000],
+    [14600, -15500],
+    [16600, -13000],
+    [18200, -11118]
+  ],
+  "camera": [
+    [-300000, 8, 5, 1.2],
+    [-60000, 12, 12, 1.2],
+    [-48000, 30, 40, 1.15],
+    [-43000, 18, 92, 1.1],
+    [-37500, 28, 112, 1.1],
+    [-15500, 50, 185, 1.1],
+    [-13000, 15, 250, 1.0],
+    [-11118, 5, 262, 0.9]
+  ],
+  "walk": {
+    "form": "sapiens",
+    "points": [
+      [-68000, 4.8004, 35.9671],
+      [-54000, 29.5, 34],
+      [-47999, 33.667, 47],
+      [-42999, 51.3976, 84.6762],
+      [-38500, 39.6578, 115.8714],
+      [-15300, 65.75, -168.977],
+      [-14000, 45.916, -116.413],
+      [-12800, 12, -86],
+      [-11600, -38.361, -60.244]
+    ]
+  },
+  "places": [
+    {
+      "row": 0,
+      "name": {
+        "sv": "Jebel Irhoud",
+        "en": "Jebel Irhoud",
+        "de": "Jebel Irhoud",
+        "es": "Jebel Irhoud",
+        "fr": "Jebel Irhoud"
+      },
+      "time": {
+        "sv": "ca 300 000 år sedan",
+        "en": "c. 300,000 years ago",
+        "de": "vor ca. 300 000 Jahren",
+        "es": "hace unos 300 000 años",
+        "fr": "il y a environ 300 000 ans"
+      },
+      "dy": -22
+    },
+    {
+      "row": 1,
+      "name": {
+        "sv": "Omo Kibish",
+        "en": "Omo Kibish",
+        "de": "Omo Kibish",
+        "es": "Omo Kibish",
+        "fr": "Omo Kibish"
+      },
+      "time": {
+        "sv": "ca 230 000 år sedan",
+        "en": "c. 230,000 years ago",
+        "de": "vor ca. 230 000 Jahren",
+        "es": "hace unos 230 000 años",
+        "fr": "il y a environ 230 000 ans"
+      },
+      "dy": -14,
+      "sideSmall": "west"
+    },
+    {
+      "row": 2,
+      "name": {
+        "sv": "Florisbad",
+        "en": "Florisbad",
+        "de": "Florisbad",
+        "es": "Florisbad",
+        "fr": "Florisbad"
+      },
+      "time": {
+        "sv": "omstritt: ca 180 000 år sedan",
+        "en": "disputed: c. 180,000 years ago",
+        "de": "umstritten: vor ca. 180 000 Jahren",
+        "es": "en disputa: hace unos 180 000 años",
+        "fr": "débattu : il y a environ 180 000 ans"
+      },
+      "wide": true,
+      "dy": 14
+    },
+    {
+      "row": 4,
+      "name": {
+        "sv": "Skhūl och Qafzeh",
+        "en": "Skhūl and Qafzeh",
+        "de": "Skhūl und Qafzeh",
+        "es": "Skhūl y Qafzeh",
+        "fr": "Skhūl et Qafzeh"
+      },
+      "time": {
+        "sv": "130 000–90 000 år sedan",
+        "en": "130,000–90,000 years ago",
+        "de": "vor 130 000–90 000 Jahren",
+        "es": "hace 130 000–90 000 años",
+        "fr": "il y a 130 000–90 000 ans"
+      },
+      "dy": -20,
+      "sideSmall": "west"
+    },
+    {
+      "row": 10,
+      "name": {
+        "sv": "Ranis",
+        "en": "Ranis",
+        "de": "Ranis",
+        "es": "Ranis",
+        "fr": "Ranis"
+      },
+      "time": {
+        "sv": "49 000–42 000 år sedan",
+        "en": "49,000–42,000 years ago",
+        "de": "vor 49 000–42 000 Jahren",
+        "es": "hace 49 000–42 000 años",
+        "fr": "il y a 49 000–42 000 ans"
+      },
+      "dy": -16
+    },
+    {
+      "row": 14,
+      "name": {
+        "sv": "Madjedbebe",
+        "en": "Madjedbebe",
+        "de": "Madjedbebe",
+        "es": "Madjedbebe",
+        "fr": "Madjedbebe"
+      },
+      "time": {
+        "sv": "omstritt: 65 000–47 000 år sedan",
+        "en": "disputed: 65,000–47,000 years ago",
+        "de": "umstritten: vor 65 000–47 000 Jahren",
+        "es": "en disputa: hace 65 000–47 000 años",
+        "fr": "débattu : il y a 65 000–47 000 ans"
+      },
+      "side": "west",
+      "dy": 16
+    },
+    {
+      "row": 13,
+      "name": {
+        "sv": "Tianyuan",
+        "en": "Tianyuan",
+        "de": "Tianyuan",
+        "es": "Tianyuan",
+        "fr": "Tianyuan"
+      },
+      "time": {
+        "sv": "42 000–39 000 år sedan",
+        "en": "42,000–39,000 years ago",
+        "de": "vor 42 000–39 000 Jahren",
+        "es": "hace 42 000–39 000 años",
+        "fr": "il y a 42 000–39 000 ans"
+      },
+      "dy": 16
+    },
+    {
+      "row": 16,
+      "name": {
+        "sv": "Cooper’s Ferry",
+        "en": "Cooper’s Ferry",
+        "de": "Cooper’s Ferry",
+        "es": "Cooper’s Ferry",
+        "fr": "Cooper’s Ferry"
+      },
+      "time": {
+        "sv": "ca 16 000 år sedan",
+        "en": "c. 16,000 years ago",
+        "de": "vor ca. 16 000 Jahren",
+        "es": "hace unos 16 000 años",
+        "fr": "il y a environ 16 000 ans"
+      },
+      "keep": true,
+      "dy": -18
+    },
+    {
+      "row": 18,
+      "name": {
+        "sv": "Arroyo Seco",
+        "en": "Arroyo Seco",
+        "de": "Arroyo Seco",
+        "es": "Arroyo Seco",
+        "fr": "Arroyo Seco"
+      },
+      "time": {
+        "sv": "ca 14 000 år sedan",
+        "en": "c. 14,000 years ago",
+        "de": "vor ca. 14 000 Jahren",
+        "es": "hace unos 14 000 años",
+        "fr": "il y a environ 14 000 ans"
+      },
+      "keep": true,
+      "side": "west",
+      "dy": 16
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "km",
+    "from",
+    "to",
+    "last",
+    "gone"
+  ],
+  "rows": [
+    [31.855, -8.8725, 900, -297999, -297999, null, null],
+    [4.8004, 35.9671, 1000, -230999, -230999, null, null],
+    [-28.766, 26.083, 1000, -177999, -177999, null, null],
+    [32.7413, 34.9724, 500, -191999, -174999, -174999, -173999],
+    [32.6885, 35.318, 500, -127999, -127999, -87999, -86999],
+    [27.4183, 39.3959, 500, -87999, -87999, -87999, -86999],
+    [20.2086, 103.4097, 900, -83999, -65999, null, null],
+    [12, 3, 1000, -67999, -26999, null, null],
+    [2, 21, 1000, -67999, -26999, null, null],
+    [33.667, 47, 1000, -57999, -47999, null, null],
+    [50.6626, 11.5649, 1300, -47590, -40250, null, null],
+    [51.3976, 84.6762, 1100, -42999, -42999, null, null],
+    [6.6333, 80.2, 900, -46050, -43050, null, null],
+    [39.6578, 115.8714, 1200, -40050, -37050, null, null],
+    [-12.5, 132.8833, 1100, -62999, -44999, null, null],
+    [-33.75, 143.0833, 1200, -47999, -42999, null, null],
+    [45.9163, -116.4127, 1400, -14610, -13330, null, null],
+    [-7.924, -79.307, 1200, -13150, -12050, null, null],
+    [-38.361, -60.244, 1100, -12114, -11118, null, null]
+  ]
+}

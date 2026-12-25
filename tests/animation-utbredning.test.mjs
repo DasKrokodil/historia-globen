@@ -27,9 +27,9 @@ test('Figuren står still före första och efter sista platsen och är på plat
 for (const { m, tr } of arter) test(`Utbredningen ${m.event}: spannen stämmer, slutbilden hinner fram och texten säger att det är en tolkning`, () => {
   const kol = Object.fromEntries(tr.columns.map((k, i) => [k, i])), slut = tr.years.at(-1);
   assert.ok(m.duration >= slut[0] + 900, 'slutbilden behöver 900 ms');
-  assert.ok(tr.rows.length <= 18, 'skuggningen rymmer 18 områden');
+  assert.ok(tr.rows.length <= 20, 'skuggningen rymmer 20 områden');
   for (const r of tr.rows) {
-    assert.ok(r[kol.from] < r[kol.to], `${r}`);
+    assert.ok(r[kol.from] <= r[kol.to], `${r}`);
     if (r[kol.last] === null) { assert.equal(r[kol.gone], null); continue; }
     assert.ok(r[kol.to] <= r[kol.last] && r[kol.last] < r[kol.gone] && r[kol.gone] <= slut[1], `${r}`);
   }

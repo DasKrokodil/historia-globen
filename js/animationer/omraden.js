@@ -11,7 +11,7 @@ import { figur3d } from './figur3d.js';
 import { ARTER, byggArt } from '../figurer-arter.js';
 import { mjuk, arVid, tidForAr, kameraVid, omradeStyrka, vandringVid, vridningar } from './bana.js';
 
-const FLEST = 18, TAT = 0.8, JORDRADIE = 6371; // så många områden ryms i skuggningen, hur täta de är i mitten, och km
+const FLEST = 20, TAT = 0.8, JORDRADIE = 6371; // så många områden ryms i skuggningen, hur täta de är i mitten, och km
 
 export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   const tr = post.track, [LAT, LON, KM, FRAN, TILL] = ['lat', 'lon', 'km', 'from', 'to'].map(k => tr.columns.indexOf(k)), [SIST, BORTA] = ['last', 'gone'].map(k => tr.columns.indexOf(k));
