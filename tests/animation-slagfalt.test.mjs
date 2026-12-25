@@ -50,7 +50,7 @@ test('slagens stilar och figurer: schemat och koden har samma namn, och koden n�
 
 test('slagens figurer: varje figur står på marken eller flyter, och är lätt nog att visas i hundratal', () => {
   for (const [namn, F] of Object.entries(FIGURER)) {
-    const g = truppform(namn, '#a05040', F.flyter || F.hojd > 9 ? 0.024 : 0.034); g.computeBoundingBox();
+    const g = truppform(namn, '#a05040', F.flyter || (F.hojd > 9 && !F.rider) ? 0.024 : 0.034); g.computeBoundingBox();
     const { min, max } = g.boundingBox;
     assert.ok(F.flyter ? min.y < 0.03 && min.y > -0.1 : Math.abs(min.y) < 0.05, `${namn}: lägsta punkt ${min.y}`);
     assert.ok(Math.abs(max.y / F.matt - 1) < 0.6, `${namn}: höjd ${max.y}, matt ${F.matt}`);

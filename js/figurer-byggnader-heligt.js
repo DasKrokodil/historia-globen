@@ -1,7 +1,7 @@
 // Moskéer, kyrkor och mausoleer i provläget 3D-figurer (#4906), omritade efter måtten och kännetecknen i källorna: se tabellen i
 // docs/beslut/2026-12-25-figurer-byggnader-4906.md. Skrift och heliga motiv återges inte, bara ytornas färg och indelning.
-import { Bygge, PUTS, KVADER, TEGEL, PLAT, PANNOR, TRA, BERG, KAKEL, MARMOR } from './figurer-murverk.js';
-import { kolonn, lerkropp, skal, sten, stenmur, trappa, valvbage } from './figurer-byggdelar.js';
+import { Bygge, PUTS, KVADER, TEGEL, PLAT, PANNOR, TRA, KAKEL, MARMOR } from './figurer-murverk.js';
+import { kolonn, lerkropp, skal, sten, trappa, valvbage } from './figurer-byggdelar.js';
 import { brus3 } from './figurer-terrang.js';
 
 const GULD = 0xb0914f, PI = Math.PI;
