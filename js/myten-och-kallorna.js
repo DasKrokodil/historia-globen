@@ -5,6 +5,8 @@ import { t, loadMisconceptions, loadSources, formatEventTime, formatYear, CAT_IC
 import { ui } from './i18n.js';
 
 const SIDOR = ['myth', 'sources'];
+/** Sidorna som har en bild. Källsidan finns alltid, mytens bild bara när det finns en bra och ämnet inte är känsligt. */
+export const sidor = m => SIDOR.filter(s => m.compare?.[s]);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const u = (k, v) => ui(`prova.myt.${k}`, v);
 
@@ -28,8 +30,8 @@ export async function createMytenOchKallorna(app) {
   document.body.append(dialog);
   let oppnare = null, visar = null; // visar: id för kortet som är öppet, null i samlingen
 
-  /** Mytens bild och källsidans bild som ett delat par: på kortet och i faktarutan. Dekor, texten bredvid säger vad det är. */
-  const par = m => SIDOR.map(s => { const { file, focusY = 30 } = m.compare[s].image; return `<img alt="" loading="lazy" src="${esc(file)}" style="object-position:50% ${Number(focusY)}%">`; }).join('');
+  /** Mytens bild och källsidans bild som ett delat par, eller källsidans bild ensam: på kortet och i faktarutan. Dekor, texten bredvid säger vad det är. */
+  const par = m => sidor(m).map(s => { const { file, focusY = 30 } = m.compare[s].image; return `<img alt="" loading="lazy" src="${esc(file)}" style="object-position:50% ${Number(focusY)}%">`; }).join('');
 
   const huvud = alla => `<header><h2 id="prova-myt-titel">${esc(u('title'))}</h2>${alla ? `<button type="button" data-alla>${esc(u('all'))}</button>` : ''}<button type="button" data-stang>${esc(ui('common.close'))}</button></header>`;
   function visa(html) {
@@ -59,12 +61,13 @@ export async function createMytenOchKallorna(app) {
     const c = m.compare, e = handelse(m);
     visar = id;
     const del = d => t((app.lesson?.young && m.young?.[d]) || m[d]), rv = REVIEW[m.review] ?? REVIEW.draft;
-    const skylt = s => u(s === 'myth' ? 'signMyth' : c[s].sign === 'period' ? 'signPeriod' : 'signSources');
+    const skylt = s => u(s === 'myth' ? 'signMyth' : { period: 'signPeriod', place: 'signPlace' }[c[s].sign] ?? 'signSources');
+    const form = c && !c.myth ? ' ensam' : c?.layout === 'wide' ? ' liggande' : '';
     const sida = s => `<figure data-sida="${s}"><p class="prova-myt-skylt">${esc(skylt(s))}</p><div class="prova-myt-ram"><img src="${esc(c[s].image.file)}" alt="${esc(t(c[s].alt))}"></div>
       <figcaption>${esc(t(c[s].caption))}<small data-bildkalla="${esc(c[s].image.source)}">${esc(c[s].image.credit)} · ${esc(t(c[s].image.license))}</small></figcaption></figure>`;
     // Måtten som staplar från noll, så att skillnaden syns i rätt proportion (bara när källorna anger en längd)
-    const matt = c?.myth.height && c.sources.height ? `<div class="prova-myt-matt">${SIDOR.map(s => `<p data-sida="${s}"><i style="width:${c[s].height.cm / Math.max(...SIDOR.map(x => c[x].height.cm)) * 100}%"></i>${esc(t(c[s].height.label))}</p>`).join('')}</div>` : '';
-    visa(`${huvud(true)}<div class="prova-myt-kropp${c ? '' : ' utan'}">${c ? `<section class="prova-myt-scen"><div class="prova-myt-par">${SIDOR.map(sida).join('')}</div>${matt}</section>` : ''}
+    const matt = c?.myth?.height && c.sources.height ? `<div class="prova-myt-matt">${SIDOR.map(s => `<p data-sida="${s}"><i style="width:${c[s].height.cm / Math.max(...SIDOR.map(x => c[x].height.cm)) * 100}%"></i>${esc(t(c[s].height.label))}</p>`).join('')}</div>` : '';
+    visa(`${huvud(true)}<div class="prova-myt-kropp${c ? '' : ' utan'}">${c ? `<section class="prova-myt-scen"><div class="prova-myt-par${form}">${sidor(m).map(sida).join('')}</div>${matt}</section>` : ''}
       <article class="prova-myt-text"><p class="prova-myt-tid">${esc(tidOchPlats(m))}</p><h3 tabindex="-1">${esc(rubrik(m))}</h3>
         <p class="prova-myt-tror"><b>${esc(ui('detail.myth.claim'))}</b> <em>${esc(del('claim'))}</em></p>
         <h4>${esc(ui('detail.myth.truth').replace(/\s*:$/, ''))}</h4><p>${esc(del('truth'))}</p>
@@ -73,7 +76,7 @@ export async function createMytenOchKallorna(app) {
         ${e ? `<button type="button" data-glob>${esc(u('show'))}</button>` : ''}</article></div>`);
     dialog.querySelector('[data-alla]').addEventListener('click', () => samling(id));
     dialog.querySelector('[data-glob]')?.addEventListener('click', () => { oppnare = null; dialog.close(); app.select(e.id); });
-    dialog.querySelector('h3').focus();
+    dialog.querySelector('h3').focus({ preventScroll: true }); // Bilderna står först på mobil och ska synas när kortet öppnas
     const kallor = dialog.querySelector('[data-kallor]');
     loadSources().then(() => {
       for (const x of dialog.querySelectorAll('[data-bildkalla]')) { const s = data.srcById[x.dataset.bildkalla]; if (s) x.innerHTML = `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(x.textContent)}</a>`; }
@@ -103,7 +106,7 @@ export async function createMytenOchKallorna(app) {
       const m = post(a.dataset.myth);
       if (!m?.compare) continue;
       const b = knapp('prova-myt-mini', '', () => kort(m.id));
-      b.innerHTML = `<span class="prova-myt-bild">${par(m)}</span><span>${esc(u('compare'))}</span>`;
+      b.innerHTML = `<span class="prova-myt-bild">${par(m)}</span><span>${esc(u(m.compare.myth ? 'compare' : 'read'))}</span>`;
       a.querySelector('h4').after(b);
     }
   };
