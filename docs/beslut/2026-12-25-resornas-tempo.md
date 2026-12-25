@@ -7,9 +7,9 @@ Alla animationer med scenen `rutt` följer samma mått:
 
 1. **Texten hinner läsas.** Varje steg får minst en sekund plus en sekund per 17 tecken, räknat på språket med längst text.
 2. **Figuren går lagom fort.** Högst cirka 1 800 km i sekunden på kartan.
-3. **Korta stopp.** En ensam resenär stannar 1,5 sekunder vid varje plats som har en skylt. Undantag: Lindbergh, som flög förbi Irland utan att landa, och Titanic. Kanalerna och saltmarschen visar ett litet område, och där är farten redan låg.
+3. **Korta stopp.** En ensam resenär stannar 1,5 sekunder vid varje plats som har en skylt. Undantag: Lindbergh, som flög förbi Irland utan att landa, Titanic, och Zhang Qian, vars tider är delar av år medan fältet för stopp (`pace`) bara tar hela tal; där går figuren i stället långsamt förbi Fergana. Kanalerna och saltmarschen visar ett litet område, och där är farten redan låg.
 4. En rutt får därför vara upp till 65 sekunder. Övriga gränser gäller som förut.
-5. **Skyltarna läggs aldrig på varandra.** I mobil visas bara namnet på platsen som senast nåddes medan resan går. Slutbilden visar alla namn som får plats.
+5. **Skyltarna läggs aldrig på varandra.** I mobil visas bara namnet på platsen som senast nåddes medan resan går. Slutbilden visar alla namn som får plats. Ett namn visas bara när det står närmast sin egen prick och inte täcker figuren; annars står bara pricken kvar.
 6. **Rutan är lägre i mobil.** Bildtexten och källorna öppnas med "Om bilden och källan". Märkningen "Illustration, inte skalenlig" syns alltid.
 
 ## Tiderna

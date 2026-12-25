@@ -100,7 +100,14 @@ export async function createAnimationer(app) {
     const pixel = p => 1.3 * globe._pxWorld() * p.getWorldPosition(varld).distanceTo(vy.position) / vy.position.z;
     if (nu.scen.figurer) globe.canvas.dataset.figurer = nu.scen.figurer().map(v => globe.project(v)).map(p => `${Math.round(p.x)},${Math.round(p.y)}`).join(' '); // var figurerna syns, för proven
     const kort = $('detail').hidden || utanKort.matches || nu.scen.utanKort ? null : $('detail').getBoundingClientRect(), duk = kort && globe.canvas.getBoundingClientRect();
-    const tagna = []; // glesa: skyltarna som redan har fått sin plats i den här bilden, den senast nådda först
+    const tagna = []; // glesa: rutor som ingen skylt får täcka: figurerna, spelarens ruta och skyltarna som redan har fått sin plats (den senast nådda först)
+    const prickar = nu.scen.glesa ? nu.lappar.filter(l => !l.dold).map(l => ({ l, ...globe.project(l.prick.position) })).filter(p => p.facing > 0.12) : [];
+    const pjaser = nu.scen.glesa ? nu.scen.figurer().map(v => globe.project(v)) : [];
+    if (nu.scen.glesa) {
+      for (const p of pjaser) { tagna.push({ x: p.x - 16, y: p.y - 16, b: 32, h: 32 }); }
+      const s = ruta.getBoundingClientRect(), d = globe.canvas.getBoundingClientRect();
+      tagna.push({ x: s.left - d.left, y: s.top - d.top, b: s.width, h: s.height });
+    }
     for (const l of nu.scen.glesa ? [...nu.lappar].sort((a, b) => b.tand - a.tand || (a.tand ? nu.lappar.indexOf(b) - nu.lappar.indexOf(a) : 0)) : nu.lappar) {
       const px = pixel(l.prick), r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = !l.dold && $('flat-view').hidden && (l.rymd || p.facing > 0.12) && p.x > 0 && p.x < bredd;
       l.prick.scale.setScalar(r); l.kant.scale.setScalar(r + 2 * px);
@@ -111,8 +118,12 @@ export async function createAnimationer(app) {
       const hoger = kort && p.x < kort.left - duk.left && p.y + l.dy + 14 > kort.top - duk.top ? kort.left - duk.left : bredd; // en skylt går inte in under faktarutan
       const plats = ([dx, dy]) => ({ x: Math.round(kl(l.mitt ? p.x - b / 2 : dx < 0 ? p.x + dx - b : p.x + dx, 8, hoger - b - 8)), y: Math.round(nu.fri ? kl(p.y + dy - 14, nu.fri[0], nu.fri[1] - h) : p.y + dy - 14) });
       let val = plats([l.dx, l.dy]);
-      if (nu.scen.glesa && b) { // skyltarna läggs aldrig på varandra: annan sida eller höjd, och får en ingen plats står bara pricken kvar (#4901)
-        const lagen = [[l.dx, l.dy], [-l.dx, l.dy], [l.dx, -l.dy], [-l.dx, -l.dy]].map(plats), ledig = v => !tagna.some(o => v.x < o.x + o.b + 4 && o.x < v.x + b + 4 && v.y < o.y + o.h + 4 && o.y < v.y + h + 4);
+      if (nu.scen.glesa && b) { // skyltarna läggs aldrig på varandra eller på en figur: annan sida eller höjd, och får en ingen plats står bara pricken kvar (#4901)
+        // Skylten hör till den prick den står närmast: den egna ska vara både nära och närmast, annars pekar namnet på fel plats
+        const till = (v, q) => Math.hypot(Math.max(v.x - q.x, 0, q.x - v.x - b), Math.max(v.y - q.y, 0, q.y - v.y - h));
+        const egen = v => { const a = till(v, p); return a <= 40 && prickar.every(q => q.l === l || till(v, q) > a + 4) && pjaser.every(q => Math.hypot(q.x - p.x, q.y - p.y) < 20 || till(v, q) > a + 8); }; // en figur på en annan plats drar också till sig namnet
+        l.el.dataset.prick = `${Math.round(p.x)},${Math.round(p.y)}`; // för proven
+        const lagen = [[l.dx, l.dy], [-l.dx, l.dy], [l.dx, -l.dy], [-l.dx, -l.dy]].map(plats), ledig = v => egen(v) && !tagna.some(o => v.x < o.x + o.b + 4 && o.x < v.x + b + 4 && v.y < o.y + o.h + 4 && o.y < v.y + h + 4);
         const i = [l.lage ?? 0, 0, 1, 2, 3].find(i => ledig(lagen[i])); // står kvar där den stod, så att den inte hoppar medan klotet vrids
         l.lage = i;
         if (i === undefined) { l.el.style.visibility = 'hidden'; continue; }

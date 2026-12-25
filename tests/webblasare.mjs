@@ -4050,6 +4050,16 @@ async function run(browser, vp) {
             return r.flatMap((a, i) => r.slice(i + 1).filter(b => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom).map(b => `${a.t}/${b.t}`)).join(', ');
           });
           if (krock) throw new Error(`${id}: skyltar på varandra: ${krock}`);
+          const fel = await tp.evaluate(() => { // varje skylt står närmast sin egen prick och täcker ingen figur (#4901)
+            const c = document.getElementById('globe-canvas'), d = c.getBoundingClientRect(), par = s => s.split(',').map(Number);
+            const alla = [...document.querySelectorAll('.animation-etikett')].filter(e => e.dataset.prick && e.offsetWidth && e.style.visibility !== 'hidden');
+            const figurer = (c.dataset.figurer || '').split(' ').filter(Boolean).map(par);
+            return alla.flatMap(e => {
+              const r = e.getBoundingClientRect(), till = ([x, y]) => Math.hypot(Math.max(r.left - d.left - x, 0, x - r.right + d.left), Math.max(r.top - d.top - y, 0, y - r.bottom + d.top)), a = till(par(e.dataset.prick));
+              return a > 42 || alla.some(o => o !== e && till(par(o.dataset.prick)) < a) || figurer.some(f => till(f) < 10) ? [e.textContent] : [];
+            }).join(', ');
+          });
+          if (fel) throw new Error(`${id}: skyltar vid fel prick eller på en figur: ${fel}`);
           const klocka = await tp.locator('.animation-klocka').evaluate((el, texter) => { // ryms på en rad på alla fem språken
             const visas = el.textContent, tal = visas.match(/^[\d.,]+(?= tim)/)?.[0];
             const over = (tal ? texter.map(x => x.replace('{time}', tal)) : [visas]).filter(x => { el.textContent = x; return el.scrollWidth > el.clientWidth; });
