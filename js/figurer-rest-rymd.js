@@ -115,20 +115,6 @@ export function restRymd({ stenDel, lada, stolpe, halvklot }) {
         stenDel(g, lada(0.19, 0.02, 0.44), BLATT, 0.02, 0, s * 0.46);
       }
     },
-    // Hubble: silverrör med öppen lucka och två långa solpaneler
-    'space-telescope'(fig) {
-      const g = stativ(fig, 0.68, 0.35);
-      tunna(g, 0.22, 0.22, 0.34, SILVER, -0.24);
-      tunna(g, 0.17, 0.17, 0.52, SILVER, 0.19);
-      for (const x of [-0.4, -0.07, 0.18, 0.44]) tunna(g, x < 0 ? 0.228 : 0.178, x < 0 ? 0.228 : 0.178, 0.03, GULD, x);
-      stenDel(g, new THREE.CircleGeometry(0.155, 18), SVART, 0.452, 0, 0, false).rotation.y = Math.PI / 2;
-      const lucka = stenDel(g, stolpe(0.17, 0.17, 0.025, 16), VITT, 0.55, 0.26, 0);
-      lucka.rotation.z = -0.9;
-      for (const s of [-1, 1]) {
-        ror(g, [0.04, s * 0.15, 0], [0.04, s * 0.3, 0], 0.014, MORKGRA);
-        panel(g, 0.04, s * 0.5, 0, 0.56, 0.24, 0x8a5a24);
-      }
-    },
     // Zarya: modul med konisk framände och två långa smala solpaneler
     'zarya-module'(fig) {
       const g = stativ(fig, 0.55);
