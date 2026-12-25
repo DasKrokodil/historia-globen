@@ -293,19 +293,30 @@
       "license": "Bara länkad källa, ingen text kopierad",
       "sourceIds": [
         "banglapedia-somapura",
+        "bnf-jikji",
         "brown-cascajal-2006",
         "cahn-winter-1993-san-jose-mogote",
         "deaps-ahiram",
         "farmer-2004-indus",
+        "fenger-1845-trankebar",
         "gandhari-texts-kanishkaskrinet",
+        "ghis-ziegenbalg",
         "godart-kretensiska-hieroglyfer",
+        "gutenberg-gesellschaft",
+        "iranica-cap",
+        "iranica-litografi",
         "iseas-that-luang",
         "iwamoto-1981-borobudur",
         "jpsearch-horyuji",
+        "jvl-safed-1577",
         "lindahall-diamond-sutra",
         "liu-2021-orakelben",
+        "loc-doctrina-christiana",
+        "loc-juan-pablos",
+        "mainz-gutenberg",
         "ntu-shwezigon",
-        "rilly-2016-meroitiska"
+        "rilly-2016-meroitiska",
+        "tomin-cetinje-oktoih"
       ]
     },
     {
@@ -343,6 +354,7 @@
         "cenciarelli-fespaco-1969",
         "cgtn-daguanlou-1905",
         "china-org-cn-shenzhou-5",
+        "chinaculture-gaocheng-observatoriet",
         "cmse-shenzhou-5",
         "cnrtl-ours",
         "congreso-cadiz-1812",
@@ -352,6 +364,7 @@
         "ecuip-mississippians",
         "emerson-2020-cahokia-maize",
         "env-go-jp-minamata-disease-2002",
+        "eoas-sydney-observatory",
         "esa-cassini-huygens-factsheet",
         "esa-giotto-overview",
         "esa-huygens-fifth-anniversary",
@@ -408,15 +421,20 @@
         "libretexts-aksumite-coins",
         "lpsc-storzer-2003-tenoumer",
         "lucarini-wadi-sura",
+        "mactutor-al-tusi",
+        "mactutor-ulugh-beg",
         "madeira-acucar",
+        "mpg-hess-2004",
         "munro-german-industrialization-2013",
         "nasa-eo-relic-chinampas",
+        "nasa-gaocheng-observatoriet",
         "ndl-birth-of-constitution-chronology",
         "ndl-modern-japan-postwar-election",
         "ngv-papunya-tula",
         "niaa-national-apology",
         "nippon-shinkansen-turns-50",
         "nippon-women-politics-milestones",
+        "oac-cordoba-historia",
         "okinawa-pref-about-okinawa",
         "okinawa-shurijo-about",
         "osipowicz-pulli",
@@ -435,6 +453,7 @@
         "riksdagen-demokratins-utveckling",
         "rottger-2015-biatec",
         "rtp-dockanema-2006",
+        "saao-historia",
         "sardis-kroll-coins",
         "satyajitray-pather-panchali-1955",
         "sbs-nitv-wik",
@@ -453,6 +472,7 @@
         "uct-historia-introduktion",
         "uluru-gov-au-history",
         "ulurustatement-org",
+        "unesco-1338-nominering",
         "unesco-alcobaca-505",
         "unesco-angra-206",
         "unesco-coa-866",
@@ -3295,7 +3315,10 @@
         "wp-bishop-museum",
         "wp-biskupin",
         "wp-black-death",
+        "wp-black-death-england",
         "wp-black-death-middle-east",
+        "wp-black-death-spain",
+        "wp-black-death-tysk-romerska",
         "wp-black-friday-bushfires",
         "wp-black-girl-1966",
         "wp-black-madonna-of-czestochowa",
@@ -8356,6 +8379,7 @@
         "wp-sv-dalslands-historia",
         "wp-sv-dalslands-kanal",
         "wp-sv-det-stora-ovasendet",
+        "wp-sv-digerdoden-i-sverige",
         "wp-sv-edsken",
         "wp-sv-edward-colstons-staty",
         "wp-sv-engelbrekt",
@@ -14103,6 +14127,14 @@
       ]
     },
     {
+      "license": "Public domain (offentlig handling i USA)",
+      "sourceIds": [
+        "rogerskommissionen-1986-kap2",
+        "rogerskommissionen-1986-kap3",
+        "rogerskommissionen-1986-kap4"
+      ]
+    },
+    {
       "license": "Public domain (originaltexten), bara länkad",
       "sourceIds": [
         "davis-1586-second-voyage"
@@ -14562,6 +14594,12 @@
         "spiegel-jaeger-2009",
         "swopes-southern-cross-1928",
         "unoosa-borovicka-chelyabinsk-2014"
+      ]
+    },
+    {
+      "license": "arXiv (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "arxiv-0906-0144-kodaikanal"
       ]
     },
     {
@@ -15124,6 +15162,12 @@
       "license": "© Snopes (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "snopes-moai"
+      ]
+    },
+    {
+      "license": "© Springer (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "bea-ulugh-beg"
       ]
     },
     {

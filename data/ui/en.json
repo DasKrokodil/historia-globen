@@ -2397,6 +2397,7 @@
   "animation.engine": "Engine",
   "animation.moonEnlarged": "The Moon, enlarged",
   "animation.about": "about {time}",
+  "animation.proposed": "{place} (proposed origin)",
   "animation.aboutDistance": "about {distance}",
   "animation.fromVolcano": "about {distance} from the volcano",
   "animation.atVolcano": "At the volcano",
