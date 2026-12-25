@@ -447,6 +447,8 @@ Frågor av sorten "Vad kom först?" och "Vad låg närmast i tid?" (beslut 2026-
 - `kind: "order"` (#3539): tre eller fyra olika händelser som besökaren ska lägga i tidsordning; rätt ordning är händelserna sorterade efter **start**, och två grannar i ordningen måste ligga minst 50 år isär (`MIN_ORDER_GAP`). Beslut: `docs/beslut/2026-12-13-quiz-ordna-i-tid-3539.md`.
 - `minGap` (#3541, valfritt, bara på `first` och `order`): heltal 2–49 som ersätter 50 år som minsta avstånd mellan grannarna i frågan (`gapOf`). Frågan ger ingenting om någon av dess händelser har ungefärligt årtal. Beslut: `docs/beslut/2026-12-13-quiz-kortare-avstand-och-kalla-kriget-3541.md`.
 
+Fältet `exclude` (valfritt, #4981) är en lista med händelse-id som **aldrig används i quizet eller Dagens fråga**: varken som fråga, rätt svar eller felsvar. En missuppfattning som hör till en sådan händelse blir ingen Sant eller myt-fråga. I dag står bara soldansen där, och fler kräver ett nytt beslut. Beslut: `docs/beslut/2026-12-25-quiz-undantag-4981.md`.
+
 Inga årtal, svar eller texter står i filen. Svaret och avståndet räknas fram ur händelsernas årtal i `js/quiz-rules.js` (`timeQuestion`), så att siffrorna alltid går att räkna fram ur källkontrollerade händelser (Källpolicy punkt 5). Är något av årtalen ungefärligt (`edtf` med `~` eller `?`, eller `precision` grövre än år) skrivs avståndet med "cirka" och avrundas till tiotal. Facit visar händelsernas källor, och en fun fact om någon fun fact handlar om just frågans händelser. `scripts/validate-site.py` kontrollerar att händelserna finns och att antalet stämmer med sorten, och `tests/quiz.test.mjs` att varje fråga ger ett tydligt svar.
 ## `sources.json`: källregister
 
