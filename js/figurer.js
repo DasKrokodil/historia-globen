@@ -42,6 +42,8 @@ import { serierA } from './figurer-serier-a.js';
 import { byggnaderHus } from './figurer-byggnader-hus.js';
 import { landskap } from './figurer-landskap.js';
 import { byggnaderTempel } from './figurer-byggnader-tempel.js';
+import { byggnaderHeligt } from './figurer-byggnader-heligt.js';
+import { stenmonument } from './figurer-stenmonument.js';
 import { byggnaderTro } from './figurer-byggnader-tro.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 import { gemensamStil } from './figurer-stil.js';
@@ -123,15 +125,6 @@ export const FORMER = {
     for (let i = 0; i < 9; i++) stenDel(fig, lada(0.04, 0.03, 0.09), 0x1d150e, -0.4 + i * 0.1, 0.46, 0.4, false);
     for (const [x, z] of [[-0.42, 0.28], [0.42, 0.28], [-0.28, -0.5]]) stenDel(fig, stolpe(0.045, 0.03, 0.34, 8), lack, x, 0.17, z, false);
   },
-  // Aksum: hög, smal stele med rundad topp och falsk dörr nertill
-  stele(fig) {
-    stenDel(fig, lada(0.66, 0.1, 0.42), 0x8d8478, 0, 0.05, 0);
-    stenDel(fig, lada(0.26, 1.18, 0.14), 0xc9c2b2, 0, 0.69, 0);
-    const topp = stenDel(fig, new THREE.CylinderGeometry(0.13, 0.13, 0.14, 14, 1, false, -Math.PI / 2, Math.PI), 0xc9c2b2, 0, 1.28, 0);
-    topp.rotation.x = -Math.PI / 2;
-    stenDel(fig, lada(0.12, 0.2, 0.02), 0x6f665a, 0, 0.2, 0.075, false);
-    for (const y of [0.5, 0.72, 0.94]) stenDel(fig, lada(0.2, 0.05, 0.02), 0x8d8478, 0, y, 0.075, false);
-  },
   // Målning (DasKrokodil 2026-12-24): händelsens egen fria bild i en förgylld ram på en liten fot. Bilden är 4:3.
   painting(fig, e, klar) {
     const guld = 0xc79a4b, b = 1.3, h = b * 0.75, y = 0.12 + h / 2;
@@ -154,15 +147,6 @@ export const FORMER = {
       for (const s of skiss) s.visible = false;
       klar();
     })).catch(() => {}); // utan bild står ramen med mörk duk
-  },
-  // Latte: pelare med halvklotformad toppsten, i två rader
-  'latte-stones'(fig) {
-    for (const z of [-0.22, 0.22]) {
-      for (const x of [-0.36, 0.04, 0.44]) {
-        stenDel(fig, stolpe(0.065, 0.1, 0.42, 6), 0x8f887a, x, 0.21, z);
-        stenDel(fig, halvklot(0.16), 0xb4ad9c, x, 0.56, z).rotation.x = Math.PI;
-      }
-    }
   },
   // Borobudur: trappade fyrkantiga plattformar, runda plattformar med små stupor och en stor kupol överst
   stupa(fig) {
@@ -236,23 +220,6 @@ export const FORMER = {
     const profil = [[0.3, 0], [0.27, 0.08], [0.18, 0.18], [0.15, 0.3], [0.08, 0.4], [0.07, 0.48], [0.03, 0.62], [0.008, 0.86]];
     stenDel(fig, new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 16), guld, 0, 0.3, 0);
     for (const x of [-0.42, 0.42]) for (const z of [-0.42, 0.42]) stenDel(fig, new THREE.ConeGeometry(0.075, 0.24, 8), guld, x, 0.22, z);
-  },
-  // Haʻamonga: två höga kalkstensblock med en överligger
-  trilithon(fig) {
-    stenDel(fig, lada(0.86, 0.04, 0.4), 0x6d8850, 0, 0.02, 0);
-    for (const x of [-0.27, 0.27]) stenDel(fig, lada(0.2, 0.8, 0.24), 0x9b978c, x, 0.44, 0);
-    stenDel(fig, lada(0.82, 0.17, 0.2), 0x8a867c, 0, 0.82, 0);
-  },
-  // Göbekli Tepe: T-formade pelare i en ring med två höga i mitten
-  't-pillars'(fig) {
-    stenDel(fig, stolpe(0.6, 0.64, 0.07, 14), 0x9c8566, 0, 0.035, 0);
-    const pelare = (x, z, h, v) => {
-      const g = new THREE.Group(); g.position.set(x, 0.07, z); g.rotation.y = v; fig.add(g);
-      stenDel(g, lada(0.09, h, 0.07), 0xe0d3b4, 0, h / 2, 0);
-      stenDel(g, lada(0.24, 0.09, 0.08), 0xe0d3b4, 0, h + 0.045, 0);
-    };
-    for (let i = 0; i < 6; i++) { const v = i / 6 * Math.PI * 2 + 0.5; pelare(Math.sin(v) * 0.45, Math.cos(v) * 0.45, 0.27, v); }
-    for (const x of [-0.14, 0.14]) pelare(x, 0, 0.55, 0.3);
   },
   // Faros fyr efter en senare teckning: tre våningar (fyrkantig, åttakantig, rund) på en muromgärdad grund, med eld
   lighthouse(fig) {
@@ -412,10 +379,10 @@ export const VRIDNING = {
   'opera-shells': 0.2,
   columns: 0.3,
   'rock-church': 0.6,
-  stele: 0.3,
+  stele: 0.3, 'izapa-stele': 0.3,
 };
 
-Object.assign(FORMER, byggnaderTro, byggnaderTempel, byggnaderHus, landskap); // byggnader efter mått och foton (#4906)
+Object.assign(FORMER, byggnaderTro, byggnaderTempel, byggnaderHeligt, stenmonument, byggnaderHus, landskap); // byggnader efter mått och foton (#4906)
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
 VRIDNING['camp-gatehouse'] = 0.22;
 
