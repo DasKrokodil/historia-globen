@@ -7,11 +7,13 @@ import { t as text } from '../model.js';
 import { LANG, ui } from '../i18n.js';
 import { figur, harFigur, stall } from '../figurer-rymd-och-teknik.js';
 import { verk } from '../figurer-verk.js';
+import { omgang8 } from '../figurer-omgang8.js';
 import { mjuk, timmeVid, tidForTimme, storcirkel, vinkel, bitarUtanDatumlinje } from './bana.js';
 
 const TON = 700, LINJE = 900; // millisekunder: så länge tonar en plats fram, och så länge växer bågen dit
 const NARA = 0.065; // radianer: så nära får en daterad skylt ersätta skylten för ett föreslaget ursprung
-const UR_VERK = new Set(['hyperlink-screen']); // figurer i js/figurer-verk.js som scenen också får visa
+// Figurer i andra figurfiler som scenen också får visa. Papperet flyttas fram, för figuren lutar här och ramarna längst bak hamnar annars i klotet
+const UR_ANDRA = { 'hyperlink-screen': verk['hyperlink-screen'], 'paper-sheets': fig => { const g = new THREE.Group(); g.position.set(0, 0.14, 0.42); fig.add(g); omgang8['paper-sheets'](g); } };
 const SKEN = 0.06, STRECK = 0.03; // skenets radie och ett strecks längd, i radianer (samma för alla platser)
 
 export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
@@ -62,7 +64,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
     return { p, sken, bage };
   });
   // 3D-figuren (#4904), när händelsens fält figure har en: den står stilla vid händelsens plats och tonas fram när texten kommer dit
-  const e = data.byId[post.event], fig = UR_VERK.has(e.figure) ? figur(e.figure, { bygg: verk[e.figure] }) : harFigur(e.figure) ? figur(e.figure) : null, [flon, flat] = e.location.coordinates, figMs = post.steps.find(s => s.event === post.event)?.at ?? 0;
+  const e = data.byId[post.event], fig = Object.hasOwn(UR_ANDRA, e.figure ?? '') ? figur(e.figure, { bygg: UR_ANDRA[e.figure] }) : harFigur(e.figure) ? figur(e.figure) : null, [flon, flat] = e.location.coordinates, figMs = post.steps.find(s => s.event === post.event)?.at ?? 0;
   const figPlats = fig && platser.find(p => vinkel(p.at, [flon, flat]) < 0.01); // platsens skylt står under figuren
   // På smal skärm får skylten för platsen före plats för figurens skylt bara tills nästa steg börjar
   const forre = figPlats && platser[tr.rows[platser.indexOf(figPlats)][k.from]], nasta = post.steps.find(s => s.at > figMs)?.at ?? Infinity;

@@ -33,3 +33,5 @@ Datum: 2026-12-25. Fortsätter [sjunde omgången](2026-12-25-figurer-sjunde-omga
 - Nätet dateras till mellan 8540 och 8100 f.Kr., och flötena anges som 17 eller 18.
 
 Skidor och racketar används vid två händelser var. Figuren väljer utförande efter händelsens årtal.
+
+Papperet visas också i animationen om hur papperet spreds. Scenen hämtar nu den nya formen, som den redan gör för webbens skärm.
