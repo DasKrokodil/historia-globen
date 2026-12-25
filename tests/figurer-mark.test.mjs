@@ -15,9 +15,14 @@ test('fötterna står på marken, inte på markörens höjd ovanför den', () =>
   assert.doesNotMatch(fs.readFileSync(new URL('../js/figurer.js', import.meta.url), 'utf8'), /mesh\.position\.copy\(s\.e\._pos\)/);
 });
 
-test('uppåt är rakt ut från marken vid klotets kant, och aldrig ner i marken', () => {
-  for (const h of [0, 45, 90, 270, 315]) assert.ok(staUpp(mark(88, h), mot, skarmUpp).angleTo(mark(88, h)) < 3 * RAD, `kanten åt ${h}`);
-  for (const h of RIKTNINGAR) for (let v = 0; v <= 90; v += 5) assert.ok(staUpp(mark(v, h), mot, skarmUpp).angleTo(mark(v, h)) <= 78 * RAD, `${v} grader åt ${h}`);
+test('uppåt är rakt ut från marken vid klotets övre kant, och aldrig ner i marken', () => {
+  for (const h of [0, 30, 45, 315, 330]) assert.ok(staUpp(mark(88, h), mot, skarmUpp).angleTo(mark(88, h)) < 3 * RAD, `kanten åt ${h}`);
+  for (const h of RIKTNINGAR) for (let v = 0; v <= 90; v += 5) assert.ok(staUpp(mark(v, h), mot, skarmUpp).angleTo(mark(v, h)) <= 86.1 * RAD, `${v} grader åt ${h}`);
+});
+
+test('på skärmen lutar en figur högst 50 grader från lodrätt, även vid klotets sidokanter (utom längst ner, där den annars hamnar i marken)', () => {
+  for (const h of RIKTNINGAR.filter(g => Math.abs(g - 180) > 44)) for (let v = 0; v <= 90; v += 2) { const u = staUpp(mark(v, h), mot, skarmUpp); assert.ok(Math.abs(u.x) <= u.y * Math.tan(50 * RAD) + 1e-6, `${v} grader åt ${h}`); }
+  assert.ok(Math.abs(Math.atan2(staUpp(mark(90, 90), mot, skarmUpp).x, staUpp(mark(90, 90), mot, skarmUpp).y) - 50 * RAD) < 0.01);
 });
 
 test('nära mitten ses figuren från sidan, inte bara uppifrån', () => {

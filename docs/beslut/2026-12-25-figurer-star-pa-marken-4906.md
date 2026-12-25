@@ -10,6 +10,7 @@ Datum: 2026-12-25. DasKrokodil, ordagrant: "Krigarna ser ut att sväva på karta
 ## Nu
 - Fötterna ligger på marken vid händelsens plats.
 - Vid klotets kant står figuren rakt ut från marken. Ju mer uppifrån platsen ses, desto mer reses den mot skärmens uppåt, annars syns bara hjässan eller taket. Figurer mot klotets kant lutar alltså med klotet, även byggnaderna.
+- **Tak på lutningen:** på skärmen lutar en figur högst 50 grader från lodrätt. Utan tak låg höga figurer, till exempel Burj Khalifa, nästan vågrätt vid höger och vänster kant. DasKrokodil sa "Ok gör så" 2026-12-25 till ett tak på cirka 50–60 grader. 50 valdes efter skärmbilder i 400 px med 50, 55 och 60 grader, eftersom tornen då står rakast. Allra längst ner på klotet kan lutningen bli större, annars hamnar figuren i marken.
 - Under figuren ligger en mörk, mjuk kontaktskugga och en svagare slagskugga åt höger och bakåt, eftersom ljuset kommer från vänster. Storleken räknas ur figurens nedersta del.
 - Krigarnas runda fot är borta. Byggnadernas och konstverkens egna former är oförändrade.
 - Tryckytan följer figurens lutning, från foten till toppen, och är minst 44 px bred. Står två figurer tätt vinner den närmaste.
