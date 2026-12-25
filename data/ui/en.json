@@ -2408,5 +2408,10 @@
   "animation.afterQuake": "{time} after the earthquake",
   "animation.open": "Play the animation: {year}",
   "animation.openShow": "Show time and place: {year}",
-  "animation.calm": "Calm motion is on, so the final image is shown straight away."
+  "animation.calm": "Calm motion is on, so the final image is shown straight away.",
+  "animation.facts": "More facts and sources",
+  "animation.figure.camp-gatehouse": "The figure is the gatehouse at Auschwitz-Birkenau, simplified from a photograph taken after the liberation in 1945.",
+  "animation.figure.concrete-wall": "The figure is four concrete sections of the Wall, of the type built from the mid-1970s, with a pipe along the top.",
+  "animation.figure.ballot-box": "The figure is a ballot box with a ballot paper. It does not show a particular box from 1994.",
+  "animation.figure.bifurcated-needle": "The figure is the two-pronged needle used for the vaccinations, and a vial of vaccine."
 }

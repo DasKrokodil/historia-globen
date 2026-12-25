@@ -6563,7 +6563,7 @@ button.prova-ord-spets { cursor: pointer; }
 
 /* Provläget Animationer (#4739): allt här finns bara när js/animationer.js har startat. Rutan står nere till vänster, ovanför tidsraden;
    i smal skärm över hela bredden, och faktarutan bakom den döljs tills man trycker Stäng. Kartans namn och knappar viker medan rutan är öppen. */
-.animation-ruta { position: absolute; z-index: var(--z-kort); left: var(--gut); bottom: calc(var(--timebar-top, 104px) + 8px); width: min(380px, calc(100vw - 32px)); box-sizing: border-box; padding: 12px 16px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); }
+.animation-ruta { position: absolute; z-index: var(--z-kort); left: var(--gut); bottom: calc(var(--timebar-top, 104px) + 8px); width: min(380px, calc(100vw - 32px)); box-sizing: border-box; padding: 12px 16px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); overflow-y: auto; } /* höjden sätts i js/animationer.js */
 .animation-ruta[hidden] { display: none; }
 .animation-ruta p { margin: 0; }
 .animation-klocka { white-space: nowrap; font: 500 clamp(18px, 5.2vw, var(--fs-5))/1.2 var(--f-mono); color: var(--brass-light); font-variant-numeric: tabular-nums; }
@@ -6573,7 +6573,7 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-om strong { font-weight: 600; color: var(--parchment); }
 .animation-om a { color: var(--brass); overflow-wrap: anywhere; }
 .animation-om summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; } /* bara på en låg mobil */
-.animation-knappar { display: flex; gap: 8px; margin-top: 10px; }
+.animation-knappar { display: flex; gap: 8px; margin: 10px -16px -12px; padding: 4px 16px 12px; position: sticky; bottom: -12px; background: var(--night-2); } /* syns också när texten rullar */
 .animation-knappar button { min-height: 44px; margin: 0; }
 .animation-knappar button[hidden] { display: none; }
 #animation-etiketter { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }

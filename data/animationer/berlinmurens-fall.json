@@ -1105,6 +1105,9 @@
     },
     {
       "row": 1,
+      "figure": "concrete-wall",
+      "figureDx": 80,
+      "dy": 28,
       "name": {
         "sv": "Bornholmer Straße",
         "en": "Bornholmer Straße",
@@ -1113,7 +1116,7 @@
         "fr": "Bornholmer Straße"
       },
       "side": "west",
-      "dySmall": -26
+      "dySmall": 28
     }
   ],
   "columns": [

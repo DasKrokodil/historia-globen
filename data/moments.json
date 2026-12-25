@@ -848,6 +848,7 @@
         "bpb-mauerfall-hertle",
         "berlin-de-mauerfall",
         "landesdenkmalamt-bornholmer-strasse",
+        "landesdenkmalamt-niederkirchnerstrasse",
         "berlin-de-gedenktafel-reisefreiheit",
         "spiegel-jaeger-2009",
         "wp-bornholmer-strasse-crossing",
@@ -911,7 +912,8 @@
         "ushmm-auschwitz",
         "ushmm-roma-genocide",
         "yad-vashem-fragor",
-        "un-a-res-60-7"
+        "un-a-res-60-7",
+        "commons-bild-dodsmarscherna-1944-1945"
       ],
       "caption": {
         "sv": "Punkten visar bara tid och plats. Antalen är uppskattningar från Auschwitzmuseet och USHMM; Yad Vashem anger fler i lägret. I hela Förintelsen mördades omkring sex miljoner judar (Yad Vashem: fem till sex). Också romer och sinti utsattes för folkmord. Den 27 januari är FN:s minnesdag för Förintelsens offer.",
@@ -1599,7 +1601,7 @@
     },
     {
       "event": "smittkoppor-utrotas", "type": "animation", "scene": "minne", "duration": 20000, "replay": true,
-      "review": "source-checked", "sources": ["who-fenner-1988-kap-22", "who-fenner-1988-kap-23", "who-fenner-1988-kap-27", "who-smallpox-amnessida", "cdc-smallpox-history", "fenner-memoar-wha-1980", "geonames-cities15000"],
+      "review": "source-checked", "sources": ["who-fenner-1988-kap-22", "who-fenner-1988-kap-23", "who-fenner-1988-kap-27", "who-smallpox-amnessida", "cdc-smallpox-history", "wp-bifurcated-needle", "fenner-memoar-wha-1980", "geonames-cities15000"],
       "caption": {
         "sv": "Punkterna visar bara tid och plats. I Merca vaccinerades 54 777 personer på två veckor. I Birmingham visas dödsdagen; den sista kända sjuka var fotografens mor, som blev frisk.",
         "en": "The dots show only time and place. In Merca 54,777 people were vaccinated in two weeks. For Birmingham the date is that of the death; the last known patient was the photographer’s mother, who recovered.",
