@@ -314,9 +314,9 @@ Satelliter i bana, en i taget, med banor i samma skala som jorden. Sputnik 1 är
 - En scen kan be om en mindre zoom än den vanliga med `min` i `kamera`, och `rymd: true` i `etikett` ger en skylt vid en punkt ovanför klotet, som flyttas med `flytta(punkt)`.
 
 ## Slaget i tidsålderns stil: `slagfalt`
-Ett slag som ett uppslag på klotet, med skulpterade trupper och skepp, ritat i tidsålderns bildteknik (#4925, [beslut 2026-12-25](beslut/2026-12-25-slag-stil-efter-tidsalder-4925.md)). Filen i `data/animationer/` har:
+Ett slag på ett stycke mark som tonar ut i jordgloben, med härar och skepp i 3D, i tidsålderns färger och bildteknik (#4925, [beslut 2026-12-25](beslut/2026-12-25-slag-stil-efter-tidsalder-4925.md)). Filen i `data/animationer/` har:
 
-- `style`: `mural` (väggmålning, antiken), `manuscript` (handskrift, medeltiden), `engraving` (kopparstick, tidigmodern tid), `lithograph` (litografi, 1800-talet), `photo` (svartvitt foto, världskrigen) och `film` (blekt färgfilm, efter 1945). En stil per tidsålder i hela världen; `js/animationer/tidsstil.js` äger färger, linjer, papper och ram.
+- `style`: `mural` (väggmålning, antiken), `manuscript` (handskrift, medeltiden), `engraving` (kopparstick, tidigmodern tid), `lithograph` (litografi, 1800-talet), `photo` (svartvitt foto, världskrigen) och `film` (blekt färgfilm, efter 1945). En stil per tidsålder i hela världen; `js/animationer/tidsstil.js` äger färger, linjer och markens mönster.
 - `ground`: `grass`, `sand`, `earth`, `snow` eller `sea`. På `sea` blir en `area` med eget `ground` land.
 - `figure` för varje trupp: figuren i `js/figurer-trupper.js`. Där står också om den skjuter pilar, kastar spjut eller ger rök. En ny figur läggs till där och i `figure` i `schemas/animation-track.schema.json`.
 - `frame`: skissens kanter `[väst, syd, öst, nord]` i egna enheter, med händelsens plats i nollpunkten. Norr är alltid uppåt. Håll den cirka 100 × 64, annars ryms den inte på en mobil.
@@ -338,7 +338,7 @@ Ett slag som ett uppslag på klotet, med skulpterade trupper och skepp, ritat i 
 - **Slagvyn på mobil** (samma beslut): scenen har `helskarm: true`, spelaren sätter klassen `slagvy` på `#app` och gömmer sidhuvudet och tidslinjen. Kameran följer de trupper som går, skjuter eller viker i steget (`utsnitt` i `slagfalt.js`), och visar hela fältet i det första och det sista steget.
 - `terrain` har också `hill` (`size` är radien i två led, `height` höjden), `prop` (`tree`, `bush`, `tent`, `palisade`; varje punkt är x, y, vridning och storlek) och `smoke` (rök ur gräs under `show`).
 
-En trupp som börjar eller slutar utanför `frame` syns inte där: så kommer och går skepp. Trupperna är människor utan ansikten. Ingen skadas i bild: den som viker bleknar och försvinner, och den som slås ut lämnar en svag form. Texterna följer måttet för en rutt (minst en sekund plus en per 17 tecken) och slaget får ta högst 45 sekunder, och `caption` säger att bilden är ritad som tidens bilder men att ingen verklig bild är förlaga.
+En trupp som börjar eller slutar utanför `frame` syns inte där: så kommer och går skepp. Trupperna är människor utan ansikten. Ingen skadas i bild: den som viker bleknar och försvinner, och den som slås ut blir en blek, grå gestalt. Texterna följer måttet för en rutt (minst en sekund plus en per 17 tecken) och slaget får ta högst 45 sekunder, och `caption` säger att bilden är ritad som tidens bilder men att ingen verklig bild är förlaga.
 
 **Källorna bär ordningen, inte lägena.** Skriv i `notes` vad som är ur källorna (uppställning, ordning, väderstreck, utfall) och vad som är förenklat (avstånd, vägar, takt), och i `caption` att skissen är schematisk och var källorna är oense.
 
