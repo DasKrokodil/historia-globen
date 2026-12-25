@@ -6,8 +6,8 @@
 import { stenDel, stolpe } from './figurer-delar.js';
 import { THREE } from './globe.js';
 
-/** Formerna som också visas i händelsens animation (js/animationer/figur.js). */
-export const RORLIGA = new Set(['eruption-krakatoa', 'eruption-thera', 'eruption-tambora', 'eruption-hunga-tonga']);
+/** Händelsens figur (fältet figure) och formen som visas i dess animation (js/animationer/figur.js). Askan vid Don står som jordlager på sin plats, men animationen börjar vid vulkanen. */
+export const RORLIGA = new Map([...['krakatoa', 'thera', 'tambora', 'hunga-tonga', 'vesuvius', 'samalas', 'pinatubo'].map(n => [`eruption-${n}`, `eruption-${n}`]), ['ash-layer', 'eruption-campi-flegrei']]);
 
 const kl = x => Math.min(1, Math.max(0, x)), mjuk = (a, b, x) => { const t = kl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
@@ -102,6 +102,62 @@ export function vulkanOchVag() {
       const mitten = kagla(fig, 0.06, 0.24, 0.11, MORKT, 0, 0.02);
       const rita = moln(fig, { fran: [0, 0.18, 0.02], topp: 1.15, tjock: 0.085, farg: VITANGA, paraply: [[0.68, 0.3, 0.07], [1.02, 0.46, 0.09]] });
       klar(fig, (u, efter, ms) => { rita(u, ms); mitten.position.y = 0.04 - 0.16 * efter; mitten.visible = efter < 0.98; for (const [o, l] of oar) o.scale.set(0.85 - 0.25 * efter, 1, 2.3 * l * (1 - 0.45 * efter)); });
+    },
+    // Vesuvius 79: ett brett berg med en gammal, öppen kaldera i toppen, och ett moln som en pinje: en hög stam som grenar ut sig. Sedan rasar delar av molnet nedför sidorna
+    'eruption-vesuvius'(fig) {
+      stenDel(fig, stolpe(0.6, 0.64, 0.05, 18), GRONT, 0, 0.025, 0);
+      stenDel(fig, stolpe(0.2, 0.56, 0.27, 13), 0x6f6350, 0, 0.18, 0);
+      stenDel(fig, stolpe(0.13, 0.13, 0.012, 13), GLOD, 0, 0.32, 0, false);
+      for (let i = 0; i < 8; i++) { const v = Math.PI - 1.35 + i / 7 * 2.7; stenDel(fig, stolpe(0.03, 0.065, 0.09 + 0.02 * Math.sin(i * 2), 6), BERG, Math.sin(v) * 0.17, 0.35, Math.cos(v) * 0.17, false); } // kalderans högre kant i norr
+      const rita = moln(fig, { fran: [0, 0.32, 0], topp: 1.25, tjock: 0.06, farg: GRAASK, paraply: [[1.12, 0.34, 0.08], [1.25, 0.46, 0.09]] });
+      const strommar = Array.from({ length: 18 }, (_, i) => ({ v: i * 2.4, del: (i % 6 + 1) / 6, m: boll(fig, 1, 0xa39a8e) }));
+      klar(fig, (u, efter, ms) => {
+        rita(u, ms);
+        for (const { v, del, m } of strommar) {
+          const ut = 0.16 + 0.4 * del * efter; // följer bergets sida ned
+          m.visible = efter > 0.02;
+          m.position.set(Math.sin(v) * ut, 0.345 - 0.27 * (ut - 0.16) / 0.36, Math.cos(v) * ut); m.scale.set(0.085, 0.045, 0.085).multiplyScalar(Math.max(0.001, mjuk(0, 0.4, efter)));
+        }
+      });
+    },
+    // Samalas 1257: det högre av två berg intill varandra. Efteråt är Samalas borta, med en vid kaldera i stället, och Rinjani står kvar i öster
+    'eruption-samalas'(fig) {
+      stenDel(fig, stolpe(0.6, 0.64, 0.05, 18), GRONT, 0, 0.025, 0);
+      stenDel(fig, stolpe(0.27, 0.46, 0.19, 13), BERG, -0.12, 0.14, 0);
+      stenDel(fig, stolpe(0.21, 0.21, 0.012, 13), 0x8a6e58, -0.12, 0.237, 0, false); // kalderans botten, dold tills berget har rasat
+      const rinjani = kagla(fig, 0.035, 0.26, 0.46, MORKT, 0.3, 0.02), samalas = stenDel(fig, stolpe(0.055, 0.27, 0.35, 13), BERG, -0.12, 0.41, 0);
+      rinjani.children[1].visible = false; // bara Samalas har utbrott
+      const rita = moln(fig, { fran: [-0.12, 0.56, 0], topp: 1.25, tjock: 0.075, farg: VITANGA, paraply: [[1.25, 0.46, 0.1]] });
+      klar(fig, (u, efter, ms) => { rita(u, ms); samalas.position.y = 0.41 - 0.38 * efter; samalas.visible = efter < 0.98; });
+    },
+    // Pinatubo 1991: ett grönt berg vars topp rasar ihop till en kaldera medan heta strömmar fyller dalarna med aska, så att sidorna blir grå
+    'eruption-pinatubo'(fig) {
+      stenDel(fig, stolpe(0.6, 0.64, 0.05, 18), GRONT, 0, 0.025, 0);
+      const berg = stenDel(fig, stolpe(0.2, 0.54, 0.3, 11), GRONT, 0, 0.2, 0), gron = berg.material.color.clone(), gra = new THREE.Color(0xa9a297);
+      for (let i = 0; i < 5; i++) stenDel(fig, stolpe(0.03, 0.1, 0.16, 6), 0x5c7043, Math.sin(i * 1.26 + 0.5) * 0.4, 0.12, Math.cos(i * 1.26 + 0.5) * 0.4, false); // åsar mellan dalarna
+      stenDel(fig, stolpe(0.17, 0.17, 0.012, 11), 0x6f665d, 0, 0.352, 0, false);
+      const topp = stenDel(fig, stolpe(0.07, 0.2, 0.13, 11), 0x5c7043, 0, 0.415, 0);
+      const rita = moln(fig, { fran: [0, 0.46, 0], topp: 1.15, tjock: 0.1, farg: VITANGA, paraply: [[1.15, 0.52, 0.11]] });
+      klar(fig, (u, efter, ms) => { rita(u, ms); berg.material.color.copy(gron).lerp(gra, efter); topp.position.y = 0.415 - 0.15 * efter; topp.visible = efter < 0.98; });
+    },
+    // Campi Flegrei för cirka 40 000 år sedan: ingen vet hur området såg ut före, så marken är platt. Efteråt har den sjunkit till en vid, avlång kaldera
+    'eruption-campi-flegrei'(fig) {
+      stenDel(fig, stolpe(0.62, 0.64, 0.04, 24), 0x4c4038, 0, 0.02, 0);
+      const kant = new THREE.Shape(); kant.absellipse(0, 0, 0.62, 0.62, 0, Math.PI * 2);
+      const hal = new THREE.Path(); hal.absellipse(0, 0, 0.4, 0.32, 0, Math.PI * 2); kant.holes.push(hal);
+      const mark = stenDel(fig, new THREE.ExtrudeGeometry(kant, { depth: 0.12, bevelEnabled: false, curveSegments: 20 }), GRONT, 0, 0.04, 0); mark.rotation.x = -Math.PI / 2;
+      const lock = stenDel(fig, stolpe(1, 1, 0.12, 28), GRONT, 0, 0.1, 0, false), oppning = stenDel(fig, stolpe(0.1, 0.1, 0.012, 14), GLOD, 0, 0.166, 0, false);
+      lock.scale.set(0.4, 1, 0.32);
+      const rita = moln(fig, { fran: [0, 0.17, 0], topp: 1.15, tjock: 0.1, farg: GRAASK, paraply: [[1.15, 0.52, 0.11]] });
+      const gron = lock.material.color.clone(), gra = new THREE.Color(0x8f8a83);
+      klar(fig, (u, efter, ms) => { rita(u, ms); lock.position.y = 0.1 - 0.09 * efter; oppning.position.y = 0.166 - 0.09 * efter; oppning.visible = efter < 0.98; lock.material.color.copy(gron).lerp(gra, efter); });
+    },
+    // Askan vid Don: ett uppskuret stycke jord med vulkanaskan som ett ljust lager, och bitar av slagen sten under det. Står stilla
+    'ash-layer'(fig) {
+      let y = 0;
+      for (const [h, farg] of [[0.24, 0x5a4532], [0.09, 0x6d543c], [0.08, 0xd8d2c4], [0.17, 0x7a6146], [0.09, 0x4a3a2a]]) { stenDel(fig, new THREE.BoxGeometry(0.95, h, 0.5), farg, 0, y + h / 2, 0); y += h; }
+      stenDel(fig, new THREE.BoxGeometry(0.97, 0.035, 0.52), GRONT, 0, y + 0.0175, 0, false);
+      for (const [x, h, v] of [[-0.3, 0.2, 0.4], [-0.02, 0.13, -0.5], [0.27, 0.22, 1.1]]) { const flisa = stenDel(fig, new THREE.OctahedronGeometry(0.05), 0xb9b4a8, x, h, 0.25); flisa.scale.set(0.7, 1.3, 0.4); flisa.rotation.z = v; }
     },
   };
 }

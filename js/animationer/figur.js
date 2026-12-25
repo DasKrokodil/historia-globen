@@ -1,9 +1,11 @@
 // En 3D-figur i en animation (#4904): lägger händelsens figur (fältet figure, formerna i js/figurer.js) på platsen där det började, ovanpå en scen
 // som redan finns. Kameran går först nära så att utbrottet syns, och glider ut innan scenens egen rörelse börjar (play[0] i track). Bara former
 // som har en egen rörelse (RORLIGA) visas så. Allt är en ren funktion av ms, så slutbilden, Stoppa och Spela om sköts av uppspelaren som vanligt.
+// Visar scenen ett litet område (frame i track) står kameran stilla, och i stället krymper figuren till sin plats.
 // Lugn rörelse visar bara slutbilden: då står figuren liten på sin plats, utan inzoomning.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { FORMER, VRIDNING } from '../figurer.js';
+import { RORLIGA } from '../figurer-vulkan-och-vag.js';
 import { kl, mjuk, vinkel } from './bana.js';
 
 const NARA_PX = 150, NARA_PX_SMAL = 98, LITEN_PX = 46, LITEN_PX_SMAL = 38; // figurens bredd på skärmen, nära och under resten av animationen
@@ -22,11 +24,12 @@ export function figurVid(ms, start) {
 }
 
 export function medFigur(skapa, args) {
-  const { globe, grupp, post, data, smal } = args, handelse = data.byId[post.event], at = figurPlats(post, handelse), start = post.track.play[0];
+  const { globe, grupp, post, data, smal } = args, handelse = data.byId[post.event], at = figurPlats(post, handelse), start = post.track.play[0], form = RORLIGA.get(handelse.figure);
   const fig = new THREE.Group(), pos = latLonToVec3(at[1], at[0], R * 1.002), normal = pos.clone().normalize(), matt = new THREE.Matrix4(), varld = new THREE.Vector3();
-  FORMER[handelse.figure](fig, handelse, () => globe.invalidate());
-  fig.traverse(o => { if (o.material) { o.material.transparent = true; o.renderOrder = 6; } }); // ovanpå scenens slöja eller våg, som annars täcker foten
+  FORMER[form](fig, handelse, () => globe.invalidate());
+  fig.traverse(o => { if (o.material) { o.material.transparent = true; o.renderOrder = 7; } }); // ovanpå scenens slöja eller våg, som annars täcker foten
   let nara = 0, slut = false, dolt = false;
+  const ram = !!post.track.frame;
   const marke = globe.markerGroup.children.find(m => m.userData.event?.id === post.event); // händelsens ring skulle sticka fram under figuren
   const fri = () => { const f = args.fri(); return smal() && f ? f[1] - f[0] : Infinity; };
   const stor = () => Math.min(smal() ? NARA_PX_SMAL : NARA_PX, Math.max(LITEN_PX_SMAL, fri() / HOJD));
@@ -58,16 +61,20 @@ export function medFigur(skapa, args) {
     /** Varje bildruta, också när besökaren vrider på slutbilden: figuren står upp på skärmen och är lika stor i alla zoomlägen. */
     folj() {
       if (marke?.visible) { marke.visible = false; dolt = true; }
-      const upp = new THREE.Vector3(0, 1, 0).applyQuaternion(globe.group.getWorldQuaternion(new THREE.Quaternion()).invert()).multiplyScalar(0.9).addScaledVector(normal, 0.45).normalize();
+      const skarmUpp = new THREE.Vector3(0, 1, 0).applyQuaternion(globe.group.getWorldQuaternion(new THREE.Quaternion()).invert());
+      const upp = skarmUpp.clone().multiplyScalar(0.9).addScaledVector(normal, 0.45).normalize();
       const fram = normal.clone().addScaledVector(upp, -normal.dot(upp));
       if (fram.lengthSq() < 1e-9) fram.set(1, 0, 0).addScaledVector(upp, -upp.x);
       fram.normalize();
       fig.quaternion.setFromRotationMatrix(matt.makeBasis(upp.clone().cross(fram), upp, fram));
-      fig.rotateY(VRIDNING[handelse.figure] ?? 0.5);
+      fig.rotateY(VRIDNING[form] ?? 0.5);
       fig.position.copy(pos);
       const px = globe._pxWorld() * fig.getWorldPosition(varld).distanceTo(globe.camera.position) / globe.camera.position.z;
       const liten = smal() ? LITEN_PX_SMAL : LITEN_PX;
       fig.scale.setScalar(px * (liten + (stor() - liten) * nara));
+      // I ett litet område siktar kameran inte på figuren: i mobilen står den lite längre ned medan den är stor, så att molnet inte går in under sidhuvudet
+      const f = smal() && ram && nara && args.fri(), y = f && globe.project(pos).y;
+      if (f) fig.position.addScaledVector(skarmUpp, -px * nara * Math.max(0, Math.min(f[1] - 24 - y, f[0] + stor() * HOJD - y)));
     },
     /** Animationen stängs eller börjar om: händelsens märke kommer tillbaka. */
     slut() { if (dolt) marke.visible = true; },

@@ -5,7 +5,7 @@
   "columns": ["kind", "from", "to", "reach", "bearing", "back"],
   "frame": [14.03, 40.62, 14.72, 40.98],
   "hours": 31.08,
-  "play": [2600, 18600],
+  "play": [5000, 20000],
   "places": [
     {"point": [40.8213963, 14.4261967, 0], "dy": -20, "name": {"sv": "Vesuvius", "en": "Vesuvius", "de": "Vesuv", "es": "Vesubio", "fr": "Vésuve"}},
     {"point": [40.74941, 14.485429, 1859], "name": {"sv": "Pompeji", "en": "Pompeii", "de": "Pompeji", "es": "Pompeya", "fr": "Pompéi"}},
