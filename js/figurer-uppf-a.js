@@ -47,15 +47,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
         ror(fig, [Math.sin(a) * r, y0, Math.cos(a) * r], [Math.sin(b) * r, y1, Math.cos(b) * r], 0.025, MORKT);
       }
     },
-    // Båten: lång urholkad stam med uppböjda ändar
-    'dugout-canoe'(fig) {
-      stenDel(fig, stolpe(0.6, 0.64, 0.05, 14), BLATT, 0, 0.025, 0).scale.z = 0.6;
-      stenDel(fig, platt([[-0.68, 0.48], [-0.42, 0.3], [0.42, 0.3], [0.68, 0.48], [0.46, 0.08], [-0.46, 0.08]], 0.3), TRA);
-      stenDel(fig, lada(0.82, 0.015, 0.2), MORKT, 0, 0.306, 0, false);
-      for (const x of [-0.2, 0.2]) stenDel(fig, lada(0.07, 0.05, 0.28), 0x8a5f32, x, 0.31, 0);
-      ror(fig, [-0.2, 0.34, 0.08], [0.24, 0.72, 0.08], 0.022, 0x8a5f32);
-      klot(fig, 0.09, 0x8a5f32, 0.3, 0.77, 0.08, [1.5, 0.7, 0.3]).rotation.z = 0.71;
-    },
     // Skriften: lertavla med tre kilar
     'wedge-tablet'(fig) {
       sockel(fig, 0.8, 0.4, 0xb7a380);
