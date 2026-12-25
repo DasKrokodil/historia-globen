@@ -4,8 +4,50 @@
 import { THREE, R, latLonToVec3 } from './globe.js';
 import { stenDel, lada } from './figurer-delar.js';
 
-const TEGEL = 0x68574d, TAK = 0x4f4742, MORKT = 0x1f1a17;
+/** En yta med svag struktur, ritad en gång: rita(ctx, storlek) och hur många gånger den upprepas per enhet. Slumpen är alltid densamma. */
+const ytor = {};
+function yta(namn, grund, upprepa, rita) {
+  if (ytor[namn]) return ytor[namn];
+  const n = 256, c = Object.assign(document.createElement('canvas'), { width: n, height: n }), ctx = c.getContext('2d');
+  let fro = 7;
+  const slump = () => (fro = fro * 16807 % 2147483647) / 2147483647;
+  ctx.fillStyle = grund; ctx.fillRect(0, 0, n, n);
+  rita(ctx, n, slump);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(upprepa, upprepa); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return (ytor[namn] = t);
+}
+const flackar = (ctx, n, slump, antal, farger, r) => {
+  for (let i = 0; i < antal; i++) {
+    ctx.fillStyle = farger[i % farger.length];
+    ctx.beginPath(); ctx.ellipse(slump() * n, slump() * n, r * (0.4 + slump()), r * (0.3 + slump() * 0.6), slump() * 3, 0, Math.PI * 2); ctx.fill();
+  }
+};
+// Vittrad tegelmur: svaga mörka och ljusa fläckar. Tak: rader av tegel längs huset.
+const mur = () => yta('mur', '#6b564a', 1.3, (ctx, n, slump) => {
+  flackar(ctx, n, slump, 90, ['rgba(44,34,30,0.13)', 'rgba(158,138,120,0.09)', 'rgba(96,62,50,0.14)'], 16);
+});
+const tegeltak = () => yta('tak', '#5a4a42', 5, (ctx, n, slump) => {
+  flackar(ctx, n, slump, 60, ['rgba(32,27,25,0.1)', 'rgba(140,120,106,0.07)'], 22);
+  ctx.fillStyle = 'rgba(20,15,13,0.42)';
+  for (let x = 0; x < n; x += 32) ctx.fillRect(x, 0, 7, n);
+});
+const skugga = () => yta('skugga', 'rgba(0,0,0,0)', 1, (ctx, n) => {
+  for (let i = 0; i < 24; i++) { const k = i / 24 * n * 0.46; ctx.fillStyle = 'rgba(12,9,7,0.045)'; ctx.fillRect(k * 0.35, k, n - k * 0.7, n - 2 * k); }
+});
+const MORKT = 0x1c1917, KARM = 0xa39a8c;
 
+/** En del utan konturlinjer: ytan och ljuset ger formen. */
+function del(fig, geo, struktur, x = 0, y = 0, z = 0) {
+  const m = stenDel(fig, geo, 0xffffff, x, y, z, false);
+  m.material.map = struktur; m.material.emissive.set(0x0c0907);
+  return m;
+}
+/** Ett fönster med ljus karm och spröjs, på framsidan z. */
+function fonster(fig, x, y, z, b, h, rutor = 2) {
+  stenDel(fig, lada(b, h, 0.004), KARM, x, y, z, false);
+  for (let i = 0; i < rutor; i++) stenDel(fig, lada(b / rutor * 0.72, h * 0.8, 0.004), MORKT, x + (i + 0.5 - rutor / 2) * b / rutor * 0.92, y, z + 0.002, false);
+}
 /** En vägg från x0 till x1 med höjden h och djupet d. port: { x, b, h }, en öppen valvport rakt igenom. */
 function vagg(x0, x1, h, d, port) {
   const s = new THREE.Shape();
@@ -26,21 +68,26 @@ function sadeltak(b, h, d) {
 
 export const MINNEN = {
   // Grindbyggnaden i Auschwitz-Birkenau sedd inifrån lägret, som på Stanisław Muchas foto efter befrielsen 1945: ett torn med valvport och fönsterband,
-  // och två långa låga längor, den högra med en mindre port. Proportionerna är avlästa ur fotot; längorna är kortade, och det som står på
+  // och två långa låga längor, den högra med en mindre port. Proportionerna är avlästa ur fotot; längorna är kortade (fotot visar inte hela), och det som står på
   // tornets tak, skorstenarna, spåren och allt i förgrunden är utelämnat.
   'camp-gatehouse'(fig) {
-    const djup = 0.15, vh = 0.115;
-    stenDel(fig, vagg(-0.6, -0.08, vh, djup), TEGEL);
-    stenDel(fig, vagg(0.08, 0.6, vh, djup, { x: 0.41, b: 0.095, h: 0.09 }), TEGEL);
-    for (const x of [-0.34, 0.34]) stenDel(fig, sadeltak(0.53, 0.08, djup + 0.04), TAK, x, vh);
-    for (const x of [-0.5, -0.4, -0.3, -0.2, 0.15, 0.22, 0.29, 0.53]) stenDel(fig, new THREE.PlaneGeometry(0.028, 0.04), MORKT, x, 0.066, djup / 2 + 0.002, false);
-    stenDel(fig, vagg(-0.08, 0.08, 0.3, 0.19, { x: 0, b: 0.11, h: 0.13 }), TEGEL);
-    stenDel(fig, lada(0.13, 0.036, 0.2), MORKT, 0, 0.262, 0, false); // fönsterbandet, runt om
-    stenDel(fig, new THREE.ConeGeometry(0.128, 0.085, 4).rotateY(Math.PI / 4), TAK, 0, 0.3425, 0);
+    const djup = 0.17, vh = 0.112, fram = djup / 2 + 0.001;
+    // Skuggan på marken: utan den ser huset ut att sväva
+    const mark = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 0.46).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: skugga(), transparent: true, depthWrite: false }));
+    mark.position.set(0.02, 0.002, 0.02);
+    fig.add(mark);
+    del(fig, vagg(-0.8, -0.08, vh, djup), mur());
+    del(fig, vagg(0.08, 0.8, vh, djup, { x: 0.41, b: 0.1, h: 0.088 }), mur());
+    for (const x of [-0.445, 0.445]) del(fig, sadeltak(0.74, 0.082, djup + 0.045), tegeltak(), x, vh - 0.004);
+    for (const x of [-0.74, -0.65, -0.55, -0.45, -0.35, -0.26, -0.16, 0.14, 0.21, 0.29, 0.54, 0.63, 0.73]) fonster(fig, x, 0.066, fram, 0.03, 0.042);
+    del(fig, vagg(-0.08, 0.08, 0.3, 0.2, { x: 0, b: 0.108, h: 0.125 }), mur());
+    fonster(fig, 0, 0.262, 0.101, 0.134, 0.034, 5); // fönsterbandet högst upp i tornet
+    for (const s of [-1, 1]) stenDel(fig, lada(0.004, 0.03, 0.15), MORKT, s * 0.0805, 0.262, 0, false);
+    del(fig, new THREE.ConeGeometry(0.15, 0.088, 4).rotateY(Math.PI / 4).scale(0.9, 1, 1.06), tegeltak(), 0, 0.343, 0);
   },
 };
 
-const BREDD = 176, BREDD_SMAL = 120, LUFT = 15; // byggnadens bredd på skärmen och avståndet från punkten upp till den, px
+const BREDD = 214, BREDD_SMAL = 158, LUFT = 15; // byggnadens bredd på skärmen och avståndet från punkten upp till den, px
 /**
  * Byggnaden i ett stilla minne, vid platsen at ([lon, lat]). Ger funktionen som ställer den (med punkter()), eller null om formen inte finns här. Den är lika stor på
  * skärmen i varje fönster och vänd mot platsen dit scenens kamera ska, inte mot klotets läge just nu, så att den aldrig rör sig.
@@ -58,7 +105,7 @@ export function stillByggnad({ globe, grupp, form, at, kamera, smal }) {
     hus.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(upp.clone().cross(fram), upp, fram));
     hus.rotateY(0.22); // också gaveln syns, så att det läses som en byggnad
     hus.position.copy(latLonToVec3(at[1], at[0], R * 1.004)).addScaledVector(skarmUpp, LUFT * px);
-    hus.scale.setScalar((smal() ? BREDD_SMAL : BREDD) * px / 1.2);
+    hus.scale.setScalar((smal() ? BREDD_SMAL : BREDD) * px / 1.6);
     hus.updateMatrix();
   };
   /** Tornets topp och byggnadens fot på klotet, för proven. */
