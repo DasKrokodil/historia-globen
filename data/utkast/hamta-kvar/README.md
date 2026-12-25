@@ -6,4 +6,4 @@ Bara öppnade, kontrollerade adresser hör hemma här (källpolicyn): verktyget 
 
 ## Bilder till händelser: `<namn>.bildsok`
 
-Lägg en fil `<namn>.bildsok` här med ett händelse-id per rad (`#` är kommentar). Den körs som `--bildsok`: skriptet söker själv fria bilder på Commons till de händelser som saknar bild och hämtar högst fyra kandidater per händelse. Filnamnet utan `.bildsok` blir omgångens namn och grenen `inkommande/<namn>`. Händelserna måste finnas i `data/handelser/`. Ta bort filen när bilderna är inlästa.
+Lägg en fil `<namn>.bildsok` här med ett händelse-id per rad (`#` är kommentar). Den körs som `--bildsok`: skriptet söker själv fria bilder på Commons till de händelser som saknar bild och hämtar högst åtta kandidater per händelse. Filnamnet utan `.bildsok` blir omgångens namn och grenen `inkommande/<namn>`. Händelserna måste finnas i `data/handelser/`. Ta bort filen när bilderna är inlästa.
