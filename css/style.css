@@ -6638,6 +6638,9 @@ body:has(#prova-relief) .places-here { top: 204px; }
 [data-sida="myth"] > .prova-myt-ram { border-color: var(--myt-text); border-style: dashed; background: repeating-linear-gradient(-52deg, rgba(243, 230, 198, .5) 0 3px, transparent 3px 9px), var(--myt-ink); }
 .prova-myt-ram img { display: block; width: 100%; height: 100%; object-fit: contain; }
 [data-sida="myth"] > .prova-myt-ram img { object-fit: cover; }
+.prova-myt-par:is(.liggande, .ensam) { grid-template-columns: minmax(0, 1fr); }
+.prova-myt-par:is(.liggande, .ensam) .prova-myt-ram { aspect-ratio: auto; }
+.prova-myt-par:is(.liggande, .ensam) .prova-myt-ram img { height: auto; max-height: 46dvh; object-fit: contain; }
 .prova-myt-par figcaption { font: 400 var(--fs-2)/1.45 var(--f-body); }
 .prova-myt-par small { display: block; margin-top: 4px; color: var(--parchment-dim); font-size: var(--fs-1, 12px); }
 .prova-myt-par small a { color: inherit; }
@@ -6663,6 +6666,7 @@ body:has(#prova-relief) .places-here { top: 204px; }
 .prova-myt-samling b { font: 400 19px/1.22 var(--f-display); }
 .prova-myt-samling em { color: var(--parchment-dim); font: italic 400 var(--fs-2)/1.4 var(--f-body); }
 .prova-myt-bild { display: flex; aspect-ratio: 26 / 15; width: 100%; background: var(--night-2); }
+.prova-myt-bild:not(.utan) { flex: none; contain: size; } /* höga bilder ska inte sträcka ut kortet */
 .prova-myt-bild:not(.utan) img { flex: 1; min-width: 0; height: 100%; object-fit: cover; }
 .prova-myt-bild:not(.utan) img + img { border-left: 2px solid var(--brass); }
 .prova-myt-bild.utan { aspect-ratio: auto; height: 56px; display: grid; place-items: center; }
