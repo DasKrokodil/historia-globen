@@ -58,6 +58,7 @@ function nat(fig, rader, farg) {
   geo.setAttribute('color', new THREE.Float32BufferAttribute(farger, 3));
   return del(fig, geo, 0xffffff, { vertexColors: true });
 }
+const VATTEN = 0.05; // skroven skärs här, så att skeppen ligger i vattnet och inte svävar med botten synlig
 const BORD = [0, 0.05, -0.04, 0.03, -0.06, 0.02, 0.05, -0.03, 0.04, -0.05, 0.01, 0.04, -0.02, 0.03]; // borden skiftar lite i ton
 /**
  * Ett skrov ur tvärsnitt [x, halva bredden, relingens höjd, kölens höjd] från aktern till fören. Runt midskepps, skarpare mot ändarna, med däck
@@ -68,7 +69,7 @@ function skrov(fig, snitt, farg, { z = 0, dack = 0.035, reling = LJUS_EK, dackfa
   const vid = ([x, b, t, k], s, sida) => {
     if (rak) return [x, k + (t - k) * s, z + sida * b * (0.97 + 0.03 * s)];
     const fyllig = Math.min(1, b / bmax), rund = (1 - (1 - s) ** 2.6) ** 0.55 * (1 - 0.07 * Math.max(0, s - 0.6) / 0.4);
-    return [x, k + (t - k) * s, z + sida * b * blanda(s ** 0.75, rund, fyllig ** 1.5)];
+    return [x, Math.max(VATTEN, k + (t - k) * s), z + sida * b * blanda(s ** 0.75, rund, fyllig ** 1.5)];
   };
   for (const sida of [-1, 1]) nat(fig, S.map(s => Array.from({ length: ROW + 1 }, (_, j) => vid(s, j / ROW, sida))), (i, j) => [farg((j + 0.5) / ROW), 1 + BORD[j]]);
   for (const ande of rak ? [S[0], S.at(-1)] : [S[0]]) { // akterspegeln, och kastellets vägg
@@ -123,6 +124,9 @@ function racke(fig, [x0, y0, b0], [x1, y1, b1], h = 0.05, antal = 6) {
 }
 /** Träskrovets bord: mörk botten, ek, och två mörkare barkhult. */
 const ekskrov = (bas = EK) => s => (s < 0.36 ? MORK_EK : (s > 0.55 && s < 0.63) || (s > 0.78 && s < 0.85) ? MORK_EK : bas);
+
+/** Sänker ett färdigt skepp, så att vattenlinjen ligger i y = 0. */
+const iVattnet = bygg => fig => { bygg(fig); for (const c of fig.children) c.position.y -= VATTEN; };
 
 /** Formerna. Namnen är värdena i händelsernas fält figure. */
 export const FARDER = {
@@ -198,6 +202,7 @@ export const FARDER = {
     klo(0.26, 0.8, 0.37);
     klo(-0.15, 0.73, 0.34);
     linor(fig, [[[0.26, 0.98, 0.02], [0.7, 0.3, 0]], [[-0.15, 0.9, 0.02], [0.26, 0.24, 0.02]]]);
-    spira(fig, [-0.4, 0.25, 0], [-0.76, 0.03, 0], 0.009, LJUS_EK, 1.6); // styråran
+    spira(fig, [-0.4, 0.25, 0], [-0.74, VATTEN, 0], 0.009, LJUS_EK, 1.6); // styråran
   },
 };
+for (const namn of ['square-caravel', 'castled-carrack', 'ortelius-carrack', 'hokulea-canoe']) FARDER[namn] = iVattnet(FARDER[namn]);

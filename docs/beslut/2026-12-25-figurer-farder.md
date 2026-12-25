@@ -7,7 +7,7 @@ Datum: 2026-12-25. DasKrokodil: "Så genomgången vill jag ha 3D figurer till an
 2. **Bara drag med öppnad källa.** Färger som inte står i tabellen är valda för att figuren ska synas. Alla figurer är illustrationer, inte skalenliga, och märks så av provlägena.
 3. **Osäkert utseende sägs öppet.** Hur Columbus och da Gamas skepp exakt såg ut är inte känt.
 4. **Fören pekar åt +x** i alla former, så att en scen kan vända figuren åt färdhållet.
-5. **Inte leksaker.** DasKrokodil, samma dag: "Säg till alla agenter att jag inte vill att animationerna och figurerna ser ut som leksaker". Formerna har därför rundade skrov med bord, tunna master med rigg, segel med våder och dämpade färger, utan svarta kanter och utan fot eller platta.
+5. **Inte leksaker.** DasKrokodil, samma dag: "Säg till alla agenter att jag inte vill att animationerna och figurerna ser ut som leksaker". Formerna har därför rundade skrov med bord, tunna master med rigg, segel med våder och dämpade färger, utan svarta kanter och utan fot eller platta. Skeppen är skurna vid vattenlinjen, så att de inte svävar med botten synlig.
 
 ## Vad varje figur bygger på
 Alla sidor öppnades 2026-12-25.
