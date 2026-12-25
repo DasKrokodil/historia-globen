@@ -11,12 +11,12 @@ export function luta(fig, lat, lon) {
 }
 
 /** Läget nära figuren, blandat med scenens läge på håll langt { lat, lon, zoom } efter nara (0-1). skala: figurens skala i klotradier, bredd och hojd: ytan den ska få i figurens enheter, over: hur högt över klotet dess mitt är, norrut: grader som bilden flyttas så att figuren hamnar mitt i. */
-export function naraKamera({ globe, lat, lon, smal, fri }, { skala, bredd, hojd, over = 0, bas = 0.05, norrut = 0 }, langt, nara) {
+export function naraKamera({ globe, lat, lon, smal, fri }, { skala, bredd, hojd, over = 0, bas = 0.05, norrut = 0, kant: spalt = null }, langt, nara) {
   if (nara <= 0) return langt;
   const under = Math.asin(-globe.camera.position.y / R) * 180 / Math.PI; // kameran sitter lite under klotets mitt (axel)
-  const w = globe.canvas.clientWidth, h = globe.canvas.clientHeight, kant = smal() ? 0 : 404, tan = 2 * Math.tan(globe.camera.fov * Math.PI / 360);
+  const w = globe.canvas.clientWidth, h = globe.canvas.clientHeight, kant = spalt ?? (smal() ? 0 : 404), tan = 2 * Math.tan(globe.camera.fov * Math.PI / 360);
   // Aldrig så nära att kamerans närplan klipper figuren
-  const fh = smal() && fri?.() ? fri()[1] - fri()[0] : h * 0.78, ut = Math.max(0.27, over + bas + skala * h / tan * Math.max(bredd / (w - kant), hojd / fh)), sida = kant / 2 * tan * (ut - over) / h; // sida: hur långt kameran flyttas åt väster
+  const fh = (smal() || spalt !== null) && fri?.() ? fri()[1] - fri()[0] : h * 0.78, ut = Math.max(0.27, over + bas + skala * h / tan * Math.max(bredd / (w - kant), hojd / fh)), sida = kant / 2 * tan * (ut - over) / h; // sida: hur långt kameran flyttas åt väster
   const avst = z => globe.baseDist / z - R, a = R + Math.exp(Math.log(avst(langt.zoom)) * (1 - nara) + Math.log(ut) * nara); // jämn zoom
   const nLat = lat + norrut + under, nLon = lon - sida / Math.cos(lat * Math.PI / 180) * 180 / Math.PI;
   return { ...langt, lat: langt.lat + (nLat - langt.lat) * nara, lon: langt.lon + (nLon - langt.lon) * nara, zoom: globe.baseDist / a, max: 11, axel: nara > 0.5 };

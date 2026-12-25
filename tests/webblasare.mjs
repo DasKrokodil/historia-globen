@@ -4202,6 +4202,9 @@ async function run(browser, vp) {
       { id: 'slaget-vid-lutzen-1632', scen: 'slagfalt', ar: 1632, figur: true },
       { id: 'slaget-vid-somme', scen: 'slagfalt', ar: 1916, figur: true },
       { id: 'd-dagen', scen: 'slagfalt', ar: 1944, figur: true },
+      { id: 'slaget-vid-kadesh', scen: 'slagfalt', ar: -1273, figur: true },
+      { id: 'konstantinopels-fall', scen: 'slagfalt', ar: 1453, figur: true },
+      { id: 'slaget-vid-jylland', scen: 'slagfalt', ar: 1916, figur: true },
       { id: 'sjoslaget-vid-hansan', scen: 'slagfalt', ar: 1592, figur: true },
       { id: 'slaget-vid-riachuelo', scen: 'slagfalt', ar: 1865, figur: true },
       { id: 'slaget-vid-salamis', scen: 'slagfalt', ar: -479, figur: true },
@@ -4320,6 +4323,39 @@ async function run(browser, vp) {
         await tp.waitForFunction(() => !document.getElementById('globe-canvas').dataset.animation, null, { timeout: T.load });
         if ((await kort.innerText()).trim() !== knapptext) throw new Error(`${id}: efter Stäng heter knappen ${await kort.innerText()}`);
         if (!figur && efter < fore + 30) throw new Error(`${scen} (${id}) syns inte på globen: ${fore} gula punkter före, ${efter} i slutbilden`);
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await tctx.close(); }
+    }
+  });
+  await check('Provläget Animationer: ett slag fyller skärmen på mobil, och sidan är som förut när det stängs (#4925)', async () => {
+    for (const [bredd, hojd, lugn] of [[390, 664, false], [844, 340, false], [360, 560, true]]) {
+      const { tp, tctx, errs } = await touchPage();
+      try {
+        await tp.setViewportSize({ width: bredd, height: hojd });
+        if (lugn) await tp.emulateMedia({ reducedMotion: 'reduce' });
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        await tp.goto(`${BASE}?prova=animationer&visa=slaget-vid-hastings&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        const kort = tp.locator('#detail[data-event-id="slaget-vid-hastings"] [data-moment]');
+        await kort.waitFor({ state: 'visible', timeout: T.load });
+        await tp.waitForTimeout(800);
+        const ram = () => tp.evaluate(() => JSON.stringify(['.masthead', '.timebar'].map(q => { const r = document.querySelector(q).getBoundingClientRect(); return [r.top, r.bottom, getComputedStyle(document.querySelector(q)).visibility].map(v => (typeof v === 'number' ? Math.round(v) : v)); })));
+        const fore = await ram();
+        await kort.click();
+        await tp.waitForFunction(() => document.getElementById('app').classList.contains('slagvy'), null, { timeout: T.load });
+        await tp.waitForTimeout(700);
+        const l = await tp.evaluate(() => {
+          const syns = e => e.checkVisibility({ visibilityProperty: true }), r = q => document.querySelector(q).getBoundingClientRect(), inne = b => b.left >= 0 && b.top >= 0 && b.right <= innerWidth + 1 && b.bottom <= innerHeight + 1;
+          const knappar = [...document.querySelectorAll('#animation button')].filter(syns).map(e => e.getBoundingClientRect()), ruta = r('#animation'), ligger = innerWidth > innerHeight;
+          return { dolda: [...document.querySelectorAll('.masthead button, .top-actions button, .timebar button')].filter(syns).length, sidor: [...document.querySelectorAll('.animation-sidor span')].filter(e => syns(e) && inne(e.getBoundingClientRect())).length,
+            knappar: knappar.length, sma: knappar.filter(b => b.height < 43.5 || !inne(b)).length, fri: ligger ? (innerWidth - ruta.right) / innerWidth : ruta.top / innerHeight, fokus: document.querySelector('#animation').contains(document.activeElement) };
+        });
+        if (l.dolda || l.sidor !== 2 || !l.knappar || l.sma || l.fri < 0.6 || !l.fokus) throw new Error(`${bredd}×${hojd}: ${JSON.stringify(l)}`);
+        await tp.screenshot({ path: path.join(OUT, `${vp.name}-slagvy-${bredd}.png`) });
+        await tp.locator('#animation-stang').click();
+        await tp.waitForFunction(() => !document.getElementById('app').classList.contains('slagvy'), null, { timeout: T.load });
+        await tp.waitForTimeout(600);
+        if (await ram() !== fore) throw new Error(`${bredd}×${hojd}: sidan är inte som förut: ${fore} blev ${await ram()}`);
         if (errs.length) throw new Error(errs.join(' | '));
       } finally { await tctx.close(); }
     }

@@ -9,9 +9,9 @@ import { yta } from '../figurer-ytor.js';
 export const STILAR = {
   mural: { nr: 0, papper: '#d9c29a', blad: '#8d7350', linje: ['#3a1f16', 0.011], rok: ['#efe2c4', '#a58c68'], sidor: ['#a4432c', '#2f6470'], mark: { grass: '#a9a06a', sand: '#cfa470', earth: '#b98f5c', snow: '#e2dac6', sea: '#5f8f92' } },
   manuscript: { nr: 1, papper: '#eadcb8', blad: '#c9a85a', linje: ['#2a1a12', 0.012], rok: ['#f3ead2', '#b9a988'], sidor: ['#b3282d', '#24509a'], mark: { grass: '#8fa766', sand: '#e3d3a4', earth: '#bd9b68', snow: '#ece6d6', sea: '#5b86a8' } },
-  engraving: { nr: 2, papper: '#e9dfc6', blad: '#d5c8a8', linje: ['#1d1713', 0.007], rok: ['#f0e8d4', '#8f8674'], sidor: ['#b0402f', '#2f659c'], mark: { grass: '#ded8b8', sand: '#e6d8b4', earth: '#dccba6', snow: '#eee8da', sea: '#cdd6cf' } },
+  engraving: { nr: 2, papper: '#e9dfc6', blad: '#d5c8a8', linje: ['#1d1713', 0.007], rok: ['#f0e8d4', '#8f8674'], sidor: ['#b0402f', '#2f659c'], mark: { grass: '#ded8b8', sand: '#e6d8b4', earth: '#dccba6', snow: '#eee8da', sea: '#547f8e' } },
   lithograph: { nr: 3, papper: '#e6d9bd', blad: '#efe6d0', linje: ['#2d2620', 0.004], rok: ['#efe7d6', '#8d8577'], sidor: ['#b5402f', '#2c5a92'], mark: { grass: '#9ea877', sand: '#d8bd8a', earth: '#b89a70', snow: '#e8e4da', sea: '#7f9fa6' } },
-  photo: { nr: 4, papper: '#d8d3c8', blad: '#ece7da', linje: ['#111111', 0], rok: ['#dcd9d2', '#4b4946'], sidor: ['#8f897a', '#4d535c'], mark: { grass: '#7c7a70', sand: '#aaa498', earth: '#6f6a60', snow: '#d2d0ca', sea: '#343c42' } },
+  photo: { nr: 4, papper: '#d8d3c8', blad: '#ece7da', linje: ['#111111', 0], rok: ['#dcd9d2', '#4b4946'], sidor: ['#8f897a', '#4d535c'], mark: { grass: '#7c7a70', sand: '#98928a', earth: '#6f6a60', snow: '#d2d0ca', sea: '#343c42' } },
   film: { nr: 5, papper: '#d9cdb6', blad: '#efe9dc', linje: ['#111111', 0], rok: ['#d8cfc2', '#5b534b'], sidor: ['#8b8352', '#6c5a48'], mark: { grass: '#8a8a58', sand: '#cda873', earth: '#9a7a55', snow: '#dcdad4', sea: '#4f7d86' } },
 };
 
@@ -77,9 +77,13 @@ export function stila(material, stil, { gang = false, mark = false, kontur = 0, 
       vSyns = aGang.z;
       ${kontur ? 'transformed += normalize(normal) * uKontur;' : ''}
       if (aLiv.w > 0.5) { // En levande kropp: ben med knän, en överkropp som lutar och vrider sig, och små rörelser även när den står stilla
-        float hast = aGang.w, fas = aGang.x, st = aGang.y, fro = aLiv.x, still = 1.0 - min(1.0, st * 2.0), hoft = mix(0.72, 0.5, hast), larben = mix(0.34, 0.23, hast);
-        float sida = clamp(position.x / 0.05, -1.0, 1.0), mitt = step(abs(position.x), mix(0.2, 0.13, hast)) * step(position.z, mix(0.2, 0.5, hast));
-        float f = fas + hast * (position.z > 0.0 ? 0.0 : 2.5) + hast * sida * 0.35, hall = mix(sida, 1.0, hast), d = (hoft - transformed.y) * mitt;
+        float vagn = step(1.5, aGang.w), hast = min(1.0, aGang.w), fas = aGang.x, st = aGang.y, fro = aLiv.x, still = 1.0 - min(1.0, st * 2.0), hoft = mix(0.72, 0.5, hast), larben = mix(0.34, 0.23, hast);
+        vec3 po = vagn > 0.5 ? vec3(abs(position.x) - 0.17, position.y, position.z - 0.55) : position; // hästarna framför en vagn går två i bredd
+        if (vagn > 0.5 && abs(position.x) > 0.262 && length(position.yz - vec2(0.3, -0.3)) < 0.31) { // hjulen rullar så långt som vagnen har gått
+          mat4 im = instanceMatrix; float v = dot(im[3].xyz, normalize(im[2].xyz)) / (0.27 * length(im[2].xyz)), cv = cos(v), sv = sin(v); vec2 h = transformed.yz - vec2(0.3, -0.3); transformed.yz = vec2(0.3, -0.3) + vec2(cv * h.x - sv * h.y, sv * h.x + cv * h.y);
+        }
+        float sida = clamp(po.x / 0.05, -1.0, 1.0), mitt = step(abs(po.x), mix(0.2, 0.13, hast)) * step(po.z, mix(0.2, 0.5, hast)) * step(-0.47 - 9.0 * (1.0 - vagn), po.z);
+        float f = fas + (vagn > 0.5 && position.x < 0.0 ? 0.9 : 0.0) + hast * (po.z > 0.0 ? 0.0 : 2.5) + hast * sida * 0.35, hall = mix(sida, 1.0, hast), d = (hoft - transformed.y) * mitt;
         if (d > 0.0) {
           float a = sin(f) * hall * st * 0.95, b = max(0.0, cos(f) * hall) * st * 1.7, l = min(d, larben), e = d - l;
           transformed.z += sin(a) * l + sin(a - b) * e; transformed.y = hoft - cos(a) * l - cos(a - b) * e;
@@ -90,7 +94,7 @@ export function stila(material, stil, { gang = false, mark = false, kontur = 0, 
           float v = arm * fri * ((h > 0.0 ? fract(fro * 5.1) - 0.45 : (fract(fro * 9.7) - 0.5) * 0.6) * 0.5 + h * sin(fas) * st * 0.32 + 0.05 * sin(uTid * 1.1 + fro * 33.0) - max(0.0, aLiv.z) * (h > 0.0 ? 0.75 : 0.15)), ca = cos(v), sa = sin(v);
           vec2 q = transformed.yz - vec2(1.07, 0.0); transformed.yz = vec2(1.07, 0.0) + vec2(ca * q.x - sa * q.y, sa * q.x + ca * q.y);
         }
-        float kropp = mix(0.74, 0.7, hast), u = max(0.0, transformed.y - kropp), over = smoothstep(kropp, kropp + 0.12, position.y) * (hast > 0.5 ? step(position.z, 0.22) + step(0.13, abs(position.x)) * step(0.22, position.z) : 1.0);
+        float kropp = mix(0.74, 0.7, hast), u = max(0.0, transformed.y - kropp), over = smoothstep(kropp, kropp + 0.12, position.y) * (vagn > 0.5 ? step(position.z, 0.02) : hast > 0.5 ? step(position.z, 0.22) + step(0.13, abs(position.x)) * step(0.22, position.z) : 1.0);
         float vrid = (sin(fas) * st * 0.3 * (1.0 - hast) + still * 0.16 * sin(uTid * 0.8 + fro * 41.0)) * over, c = cos(vrid), s = sin(vrid);
         transformed.xz = mat2(c, -s, s, c) * transformed.xz;
         float huvud = smoothstep(1.17, 1.24, position.y) * step(length(position.xz), 0.2) * (1.0 - hast), hv = huvud * 0.55 * sin(uTid * 0.55 + fro * 63.0), hc = cos(hv), hs = sin(hv);
@@ -100,7 +104,8 @@ export function stila(material, stil, { gang = false, mark = false, kontur = 0, 
         transformed.x += (0.02 * sin(uTid * 0.9 + fro * 29.0) * still + (fro - 0.5) * 0.05) * u * over;
       }
       #ifdef USE_COLOR
-      vColor.rgb *= 0.8 + 0.4 * fract(aLiv.x * 7.3); vColor.rgb *= vec3(1.0 + 0.1 * (fract(aLiv.x * 13.7) - 0.5), 1.0, 1.0 - 0.14 * (fract(aLiv.x * 13.7) - 0.5)); // kläderna är inte nya och inte lika
+      if (aLiv.w > 0.5) { float lj = dot(vColor.rgb, vec3(0.3, 0.59, 0.11)); vec3 jord = mix(vec3(0.62, 0.47, 0.33), vec3(0.5, 0.5, 0.46), fract(aLiv.x * 23.1)) * (0.35 + lj * 1.5); vColor.rgb = mix(vColor.rgb, jord, 0.22 + 0.62 * step(0.52, fract(aLiv.x * 17.9))); vColor.rgb *= 0.55 + 0.45 * smoothstep(0.0, 0.9, position.y); } // ylle, läder och lera: bara en del bär sidans färg, och benen ligger i skugga
+      vColor.rgb *= 0.62 + 0.62 * fract(aLiv.x * 7.3); vColor.rgb *= vec3(1.0 + 0.1 * (fract(aLiv.x * 13.7) - 0.5), 1.0, 1.0 - 0.14 * (fract(aLiv.x * 13.7) - 0.5)); // kläderna är inte nya och inte lika
       #endif
 `);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
@@ -108,11 +113,12 @@ export function stila(material, stil, { gang = false, mark = false, kontur = 0, 
       uniform float uNatt;
       ${gang ? 'varying float vSyns;' : ''}${GLSL}`).replace('#include <dithering_fragment>', `
       vec2 slp = gl_FragCoord.xy / uPx;
-      ${gang ? 'if (vSyns < 0.02) discard;' : ''}
+      ${gang ? 'if (slh(floor(gl_FragCoord.xy) + 3.0) >= smoothstep(0.08, 0.36, vSyns)) discard; // den som viker löses upp, i stället för att byta färg' : ''}
       ${kontur ? '' : `vec3 slf = pow(max(diffuseColor.rgb, 0.0), vec3(0.4545));
       float sll = dot(normalize(normal), normalize(vec3(-0.5, 0.72, 0.5))) * 0.5 + 0.5;
-      ${mark ? `gl_FragColor.rgb = ${nr >= 4 ? 'slstil(slf, 0.62 + (sll - 0.62) * 1.5, slp)' : nr === 2 ? 'mix(slf, slstil(slf, 0.72 + (sll - 0.8) * 1.6, slp), 0.55)' : 'slf * (0.93 + (sll - 0.8) * 0.9)'};` : 'gl_FragColor.rgb = slstil(slf, sll, slp);'}`}
-      ${gang ? 'gl_FragColor.rgb = mix(uBlek, gl_FragColor.rgb, vSyns);' : ''}
+      ${mark ? `gl_FragColor.rgb = ${nr >= 4 ? 'slstil(slf, 0.62 + (sll - 0.62) * 1.5, slp)' : nr === 2 ? 'mix(slf, slstil(slf, 0.72 + (sll - 0.8) * 1.6, slp), 0.55)' : 'slf * (0.93 + (sll - 0.8) * 0.9)'};
+      { vec2 mp = vMapUv * vec2(2.1, 1.4); float stor = slb(mp * 5.0) * 0.6 + slb(mp * 13.0 + 7.0) * 0.4, sma = slb(mp * 60.0) * 0.5 + slb(mp * 170.0) * 0.5; vec3 m0 = gl_FragColor.rgb; float gr = slj(m0); m0 = mix(vec3(gr), m0, ${nr === 4 ? "1.0" : "0.62"}); m0 = mix(m0, m0 * vec3(1.03, 0.95, 0.84), smoothstep(0.45, 0.75, stor) * ${nr === 4 ? '0.0' : '0.8'}); gl_FragColor.rgb = m0 * ${nr === 4 ? '0.8' : '1.0'} * (0.66 + 0.3 * stor + 0.26 * sma) * mix(vec3(1.0), vec3(1.06, 1.06, 1.08), vMapUv.y); } // jord och gräs i flera storlekar, och ljusare dis längst bort` : 'vec3 nat = slf * (0.34 + 0.86 * smoothstep(0.15, 0.95, sll)); gl_FragColor.rgb = mix(nat, slstil(slf, sll, slp), float(STIL == 4 ? 1.0 : STIL == 2 ? 0.55 : 0.3));'}`}
+      ${gang ? 'gl_FragColor.rgb = mix(gl_FragColor.rgb, mix(vec3(slj(gl_FragColor.rgb)) * 1.15, mix(uBlek, vec3(0.93, 0.9, 0.84), 0.6), 0.55), smoothstep(0.0, 0.6, 1.0 - vSyns) * 0.92); // blek och grå' : ''}
       gl_FragColor.rgb *= mix(vec3(1.0), vec3(0.36, 0.42, 0.62), uNatt);`);
   };
   return material;
@@ -129,7 +135,7 @@ const rgba = (hex, a) => { const c = parseInt(hex.slice(1), 16); return `rgba(${
 export function blad(stil, { W, H, kant, underlag, xy, enhet, terrang, fro = 7 }) {
   const S = STILAR[stil], farg = S.mark[underlag] ?? S.mark.earth;
   return yta(W, H, (g, w, h, r) => {
-    const x0 = kant, y0 = kant, b = w - 2 * kant, d = h - 2 * kant;
+    const x0 = 0, y0 = 0, b = w, d = h;
     g.fillStyle = S.papper; g.fillRect(0, 0, w, h);
     fyll(g, w, h, r, 900, (x, y) => { g.fillStyle = r() > 0.5 ? rgba(S.blad, 0.05) : 'rgba(255,250,235,0.05)'; const s = 10 + 60 * r(); g.beginPath(); g.ellipse(x, y, s, s * 0.6, r() * 3, 0, 7); g.fill(); });
     g.save(); g.beginPath(); g.rect(x0, y0, b, d); g.clip();
@@ -139,9 +145,12 @@ export function blad(stil, { W, H, kant, underlag, xy, enhet, terrang, fro = 7 }
     MARK[S.nr](g, { x0, y0, b, d, r, S, farg, underlag });
     for (const t of terrang) vatten(g, S, t, xy, enhet, r, underlag);
     g.restore();
-    RAM[S.nr](g, { w, h, x0, y0, b, d, r, S, kant });
+    // Marken tonar ut i jordgloben: ingen ram och ingen kant
+    g.globalCompositeOperation = 'destination-out';
+    for (let i = 0; i < 2600 * Math.min(1, 160 / kant); i++) { const v = r() * 2 * (w + h), u = r() ** 1.6 * kant * 1.25, [x, y] = v < w ? [v, u] : v < w + h ? [w - u, v - w] : v < 2 * w + h ? [v - w - h, h - u] : [u, v - 2 * w - h], s = kant * (0.25 + 0.4 * r()), k = g.createRadialGradient(x, y, 0, x, y, s), a = 0.55 * (1 - u / (kant * 1.3)); k.addColorStop(0, `rgba(0,0,0,${a})`); k.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = k; g.fillRect(x - s, y - s, 2 * s, 2 * s); }
+    g.globalCompositeOperation = 'source-over';
     // Ytterkanten: riven eller flagnad
-    g.globalCompositeOperation = 'destination-out'; const hack = S.nr === 0 ? 26 : S.nr < 3 ? 7 : 0;
+    g.globalCompositeOperation = 'destination-out'; const hack = 0;
     if (hack) for (let i = 0; i < 520; i++) { const v = r() * 4, s = hack * (0.3 + r()) * (S.nr === 0 && r() > 0.93 ? 2.4 : 1), [x, y] = v < 1 ? [v * w, 0] : v < 2 ? [w, (v - 1) * h] : v < 3 ? [(v - 2) * w, h] : [0, (v - 3) * h]; g.beginPath(); g.ellipse(x, y, s, s * (0.5 + r()), r() * 3, 0, 7); g.fill(); }
   }, fro);
 }
@@ -180,7 +189,7 @@ const MARK = [
   },
   // Foto och film: mark med fläckar, grus och spår
   ...[0, 1].map(() => (g, { x0, y0, b, d, r, underlag }) => {
-    fyll(g, b, d, r, 1500, (x, y) => { const s = 6 + 70 * r() * r(); g.fillStyle = r() > 0.52 ? 'rgba(236,228,208,0.09)' : 'rgba(24,20,14,0.1)'; g.beginPath(); g.ellipse(x0 + x, y0 + y, s, s * 0.45, r() * 0.6, 0, 7); g.fill(); });
+    fyll(g, b, d, r, HAV(underlag) ? 0 : 1500, (x, y) => { const s = 6 + 70 * r() * r(); g.fillStyle = r() > 0.52 ? 'rgba(236,228,208,0.09)' : 'rgba(24,20,14,0.1)'; g.beginPath(); g.ellipse(x0 + x, y0 + y, s, s * 0.45, r() * 0.6, 0, 7); g.fill(); });
     fyll(g, b, d, r, 15000, (x, y) => { g.fillStyle = r() > 0.5 ? 'rgba(20,16,12,0.2)' : 'rgba(240,232,214,0.16)'; const s = 0.8 + 2.4 * r() * r(); g.fillRect(x0 + x, y0 + y, s * 1.6, s); });
     if (HAV(underlag)) fyll(g, b, d, r, 2600, (x, y) => { g.strokeStyle = r() > 0.55 ? `rgba(220,226,224,${0.07 + 0.16 * r()})` : 'rgba(10,18,24,0.16)'; g.lineWidth = 1 + r() * 1.6; g.beginPath(); g.moveTo(x0 + x, y0 + y); g.quadraticCurveTo(x0 + x + 10, y0 + y - 4, x0 + x + 12 + 26 * r(), y0 + y); g.stroke(); });
   }),
@@ -199,38 +208,16 @@ function vatten(g, S, t, xy, enhet, r, underlag) {
     const p = t.points.flatMap((q, i) => { if (!i) return [q]; const a = t.points[i - 1], n = Math.max(2, Math.round(Math.hypot(q[0] - a[0], q[1] - a[1]) / 3.2)); return Array.from({ length: n }, (_, k) => { const u = (k + 1) / n, v = (k % 2 ? 0.8 : -0.8); return [a[0] + (q[0] - a[0]) * u, a[1] + (q[1] - a[1]) * u + v]; }); }), b = (t.width ?? 1.2) * enhet;
     linje(p, b * 2.3, rgba(S.mark.sand, 0.55)); linje(p, b, 'rgba(26,22,18,0.9)'); linje(p.map(([x, y]) => [x, y - 0.25]), b * 0.35, 'rgba(110,100,84,0.6)');
   } else if (t.kind === 'area') {
-    const ytan = () => { g.beginPath(); t.points.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...xy(q))); g.closePath(); };
-    ytan(); g.fillStyle = t.ground ? S.mark[t.ground] : bla; g.fill(); g.strokeStyle = rgba(bl, S.nr < 3 ? 0.7 : 0.3); g.lineWidth = 3; g.stroke();
+    const kust = t.points.flatMap((q, i) => { const a = t.points.at(i - 1), l = Math.hypot(q[0] - a[0], q[1] - a[1]), n = Math.max(2, Math.round(l / 1.6)); return Array.from({ length: n }, (_, k) => { const u = (k + 1) / n, v = 0.55 * Math.min(1, l / 12) * Math.sin(u * Math.PI) * (Math.sin((a[0] + (q[0] - a[0]) * u) * 0.9 + a[1]) + 0.7 * Math.sin((a[1] + (q[1] - a[1]) * u) * 1.7 + a[0])); return [a[0] + (q[0] - a[0]) * u - (q[1] - a[1]) / l * v, a[1] + (q[1] - a[1]) * u + (q[0] - a[0]) / l * v]; }); }); // stranden buktar och är aldrig rak
+    const ytan = () => { g.beginPath(); kust.forEach((q, i) => { const n = kust[(i + 1) % kust.length], m = xy([(q[0] + n[0]) / 2, (q[1] + n[1]) / 2]); if (i) g.quadraticCurveTo(...xy(q), ...m); else g.moveTo(...m); }); g.closePath(); };
+    for (const [b, a] of [[26, 0.1], [16, 0.16], [7, 0.24]]) { ytan(); g.strokeStyle = rgba(HAV(underlag) ? '#e9e2cc' : t.ground ? S.mark[t.ground] : bla, a); g.lineWidth = b; g.stroke(); } // bränning eller en mjuk övergång
+    ytan(); g.fillStyle = t.ground ? S.mark[t.ground] : bla; g.fill(); g.strokeStyle = rgba(bl, 0.16); g.lineWidth = 2; g.stroke();
     if (!t.ground || t.ground !== underlag) { g.save(); ytan(); g.clip(); const X = t.points.map(q => xy(q)[0]), Y = t.points.map(q => xy(q)[1]), x0 = Math.min(...X), y0 = Math.min(...Y); MARK[S.nr](g, { x0, y0, b: Math.max(...X) - x0, d: Math.max(...Y) - y0, r, S, farg: bla, underlag: t.ground ?? 'sea' }); g.restore(); }
   }
 }
-/** Marginalen per stil. */
-const RAM = [
-  // Bård av band och trappsteg
-  (g, { x0, y0, b, d }) => { for (const [u, c, l] of [[6, '#6a3423', 10], [17, '#d9c29a', 9], [27, '#2f6470', 8]]) { g.strokeStyle = c; g.lineWidth = l; g.strokeRect(x0 - u, y0 - u, b + 2 * u, d + 2 * u); } },
-  // Guldram med slinga i marginalen
-  (g, { x0, y0, b, d, r, w, h, kant }) => {
-    g.strokeStyle = '#2a1a12'; g.lineWidth = 15; g.strokeRect(x0 - 6, y0 - 6, b + 12, d + 12); g.strokeStyle = '#c79a35'; g.lineWidth = 10; g.strokeRect(x0 - 6, y0 - 6, b + 12, d + 12); g.strokeStyle = 'rgba(255,238,170,0.8)'; g.lineWidth = 2; g.strokeRect(x0 - 8, y0 - 8, b + 16, d + 16);
-    const slinga = (ax, ay, bx, by) => { const l = Math.hypot(bx - ax, by - ay), n = Math.round(l / 5), [ux, uy] = [(bx - ax) / l, (by - ay) / l], pa = i => { const s = i / n * l, q = Math.sin(s / 38) * kant * 0.17; return [ax + ux * s - uy * q, ay + uy * s + ux * q]; };
-      g.strokeStyle = '#3f5a35'; g.lineWidth = 2.6; g.beginPath(); for (let i = 0; i <= n; i++) g.lineTo(...pa(i)); g.stroke();
-      for (let i = 4; i < n; i += 6) { const [x, y] = pa(i), sid = i % 12 ? 1 : -1, v = Math.atan2(uy, ux) + sid * 1.2; g.fillStyle = ['#24509a', '#b3282d', '#4e7a3c', '#c79a35'][(i / 6 | 0) % 4]; g.strokeStyle = '#2a1a12'; g.lineWidth = 1.2; g.beginPath(); g.ellipse(x + Math.cos(v) * 11, y + Math.sin(v) * 11, 8, 4.2, v, 0, 7); g.fill(); g.stroke(); } };
-    const m = kant * 0.42; slinga(m, m, w - m, m); slinga(w - m, m, w - m, h - m); slinga(w - m, h - m, m, h - m); slinga(m, h - m, m, m);
-  },
-  // Plåtens avtryck och dubbla linjer
-  (g, { x0, y0, b, d }) => { g.strokeStyle = 'rgba(29,23,19,0.85)'; g.lineWidth = 3; g.strokeRect(x0 - 2, y0 - 2, b + 4, d + 4); g.lineWidth = 1.2; g.strokeRect(x0 - 10, y0 - 10, b + 20, d + 20); g.strokeStyle = 'rgba(120,105,80,0.35)'; g.lineWidth = 6; g.strokeRect(x0 - 30, y0 - 30, b + 60, d + 60); },
-  // En tunn tonplatta, papperet utanför
-  (g, { x0, y0, b, d }) => { g.strokeStyle = 'rgba(45,38,32,0.7)'; g.lineWidth = 2; g.strokeRect(x0 - 1, y0 - 1, b + 2, d + 2); },
-  // Fotopapper: vit kant och mörkare hörn
-  ...['12,10,8', '40,18,8'].map(c => (g, { x0, y0, b, d }) => { const v = g.createRadialGradient(x0 + b / 2, y0 + d / 2, d * 0.45, x0 + b / 2, y0 + d / 2, b * 0.62); v.addColorStop(0, `rgba(${c},0)`); v.addColorStop(1, `rgba(${c},0.5)`); g.fillStyle = v; g.fillRect(x0, y0, b, d); }),
-];
-
-/** Röken i stilen: tecknade moln med kontur i de tryckta stilarna, mjuk rök i foto och film. */
+/** Röken och dammet: mjuka moln i stilens två toner. */
 export const rok = (stil, fro) => yta(128, 128, (g, w, h, r) => {
   const S = STILAR[stil], bollar = Array.from({ length: 13 }, () => { const v = r() * 6.28, u = Math.sqrt(r()) * w * 0.24; return [w / 2 + Math.cos(v) * u, h / 2 + Math.sin(v) * u * 0.8, w * (0.1 + 0.09 * r())]; });
-  if (S.nr < 3) {
-    g.fillStyle = S.linje[0]; for (const [x, y, s] of bollar) { g.beginPath(); g.arc(x, y, s + 2.2, 0, 7); g.fill(); }
-    for (const [x, y, s] of bollar) { g.fillStyle = S.rok[0]; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); }
-    g.strokeStyle = S.rok[1]; g.lineWidth = S.nr === 2 ? 1.2 : 2; for (const [x, y, s] of bollar) { g.beginPath(); g.arc(x, y, s * 0.7, 0.3, 2.2); g.stroke(); if (S.nr === 2) { g.beginPath(); g.arc(x, y, s * 0.45, 0.3, 2); g.stroke(); } }
-  } else for (let i = 0; i < 44; i++) { const [x, y, s] = bollar[i % 13], q = g.createRadialGradient(x, y, 0, x, y, s * 1.5); q.addColorStop(0, rgba(S.rok[y > h * 0.55 ? 1 : 0], 0.3)); q.addColorStop(1, rgba(S.rok[0], 0)); g.fillStyle = q; g.fillRect(0, 0, w, h); }
+  for (let i = 0; i < 44; i++) { const [x, y, s] = bollar[i % 13], q = g.createRadialGradient(x, y, 0, x, y, s * 1.5); q.addColorStop(0, rgba(S.rok[y > h * 0.55 ? 1 : 0], 0.3)); q.addColorStop(1, rgba(S.rok[0], 0)); g.fillStyle = q; g.fillRect(0, 0, w, h); }
 }, fro);
 export const STILNAMN = Object.keys(STILAR);
