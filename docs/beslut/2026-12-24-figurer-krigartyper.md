@@ -2,6 +2,8 @@
 
 Datum: 2026-12-24. DasKrokodil: "Ja, skapade för krigartyper. Och vikingar måste absolut vara med. Det är en av dem." Gäller bara `?prova=figurer`.
 
+> **Ändrat 2026-12-25 (#4906):** punkt 2 (spelpjäser) och tabellen är ersatta av [2026-12-25-krigarfigurer-ny-design.md](2026-12-25-krigarfigurer-ny-design.md). Punkterna 1, 3, 4 och 5 gäller som förut.
+
 ## Beslut
 1. **Undantag från "inga människofigurer".** Personer visas fortfarande genom det de gjorde, inte som människofigurer (DasKrokodil samma dag, #4695). Undantaget gäller typer av krigare, aldrig en namngiven person.
 2. **Spelpjäser, inte porträtt.** Samma kropp och samma träfärg på huvud och händer för alla åtta, inget ansikte, ingen hudfärg, ingen stridspose. Vapnen är i vila. Bara klädsel och utrustning skiljer figurerna åt.
