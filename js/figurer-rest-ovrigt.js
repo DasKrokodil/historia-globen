@@ -101,17 +101,5 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       klot(fig, 0.16, 0xa4672f, 0.24, 0.23, 0.05, [1, 1, 1], true);
       ring(fig, 0.162, 0.008, MORKT, 0.24, 0.23, 0.05);
     },
-    // Överhogdalsbonaderna: väv på en stång med träd, häst och skepp
-    'hanging-tapestry'(fig) {
-      sockel(fig, 0.9, 0.35);
-      for (const x of [-0.52, 0.52]) ror(fig, [x, 0.06, -0.03], [x, 1.0, -0.03], 0.025, MORKT);
-      ror(fig, [-0.55, 0.96, -0.03], [0.55, 0.96, -0.03], 0.022, MORKT);
-      stenDel(fig, lada(0.94, 0.66, 0.04), 0xe0d2ac, 0, 0.6, 0);
-      for (const y of [0.3, 0.9]) stenDel(fig, lada(0.94, 0.05, 0.012), ROTT, 0, y, 0.027, false);
-      ror(fig, [-0.27, 0.36, 0.03], [-0.27, 0.82, 0.03], 0.018, MORKT);
-      for (const y of [0.5, 0.62, 0.74]) for (const s of [-1, 1]) ror(fig, [-0.27, y, 0.03], [-0.27 + s * 0.13, y + 0.08, 0.03], 0.012, MORKT);
-      platta(fig, [[-0.02, 0.56], [-0.02, 0.69], [0.16, 0.69], [0.22, 0.81], [0.3, 0.76], [0.23, 0.72], [0.2, 0.56], [0.16, 0.56], [0.16, 0.62], [0.03, 0.62], [0.03, 0.56]], 0.012, ROTT, 0.027, false);
-      platta(fig, [[0.01, 0.48], [0.09, 0.45], [0.3, 0.45], [0.4, 0.52], [0.31, 0.37], [0.09, 0.37]], 0.012, BLATT, 0.027, false);
-    },
   };
 }
