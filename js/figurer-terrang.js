@@ -107,3 +107,57 @@ export function moln(fig, { x = 0, z = 0, profil, ljus, mork, bag = 0, vind = 0.
     n.klar();
   };
 }
+
+/** Vatten över marken: yta(x, z, ...tal) och botten(x, z, ...tal). valv = vattnets vanliga nivå: vatten över den sluttar ned mot kanten, så att det inte svävar. Syns bara där det är vått, och skummar där skum(...) säger det. */
+export function vatten(fig, { yta, botten, rader = 36, varv = 88, skum = () => 0, farg: f = 0x48718a, tackning = 0.86, valv = null, r = 0.62, kant = 0.68, ...fler }) {
+  return mark(fig, { r, kant, rader, varv, ...fler, hojd: valv ? (x, z, ...tal) => { const y = yta(x, z, ...tal); return y <= valv ? y : valv + (y - valv) * (1 - mjuk(0.5, 1, Math.hypot(x, z) / r)); } : yta, ton: (c, x, z, y, ...tal) => { const d = y - botten(x, z, ...tal); blanda(c, f, [0x7d9aa3, 1 - mjuk(0, 0.05, d)], [0xe3e4df, skum(x, z, ...tal)]); return tackning * mjuk(0.001, 0.018, d); } });
+}
+
+/** Material till byggda ytor: fläckigt som sten, puts eller trä. skift ger fogar eller plankor med det avståndet i höjdled. */
+export function yta(hex, { skift = 0, grov = 14 } = {}) {
+  const m = new THREE.MeshLambertMaterial({ color: hex, side: THREE.DoubleSide });
+  m.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPlats;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPlats = position;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+      varying vec3 vPlats;
+      float slump3(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+      float brus3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(slump3(i), slump3(i + vec3(1,0,0)), f.x), mix(slump3(i + vec3(0,1,0)), slump3(i + vec3(1,1,0)), f.x), f.y), mix(mix(slump3(i + vec3(0,0,1)), slump3(i + vec3(1,0,1)), f.x), mix(slump3(i + vec3(0,1,1)), slump3(i + vec3(1,1,1)), f.x), f.y), f.z); }`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+      diffuseColor.rgb *= 0.74 + 0.3 * brus3(vPlats * ${grov.toFixed(1)}) + 0.2 * brus3(vPlats * ${(grov * 3).toFixed(1)});
+      ${skift ? `diffuseColor.rgb *= 0.88 + 0.12 * smoothstep(0.0, 0.22, abs(fract(vPlats.y / ${skift.toFixed(4)}) - 0.5));` : ''}`);
+  };
+  m.customProgramCacheKey = () => `yta${skift},${grov}`;
+  return m;
+}
+/** En byggd del med sådant material. */
+export function del(fig, geo, material, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(geo, material); m.position.set(x, y, z); fig.add(m); return m; }
+
+/** En yta av punkter p(i, j) med i 0–nx och j 0–ny. */
+export function skal(nx, ny, p) {
+  const g = new THREE.BufferGeometry(), pos = [], index = [];
+  for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) pos.push(...p(i / nx, j / ny));
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const a = i * (ny + 1) + j, b = a + ny + 1; index.push(a, b, a + 1, a + 1, b, b + 1); }
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(index); g.computeVertexNormals(); return g;
+}
+
+/** Ett tomt rutnät vars punkter och färger skrivs direkt i pos och col, följt av klar(). */
+export function rutnat(fig, rader, kol) { const geo = new THREE.BufferGeometry(), pos = new Float32Array(rader * kol * 3), col = new Float32Array(rader * kol * 4), index = []; for (let j = 0; j < rader - 1; j++) for (let i = 0; i < kol - 1; i++) { const a = j * kol + i; index.push(a, a + 1, a + kol, a + kol, a + 1, a + kol + 1); } geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 4)); geo.setIndex(index); const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, side: THREE.DoubleSide, alphaTest: 0.02 })); m.frustumCulled = false; fig.add(m); return { pos, col, klar() { geo.attributes.position.needsUpdate = geo.attributes.color.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingBox(); geo.computeBoundingSphere(); } }; }
+
+/**
+ * Ett snitt genom hav och botten, som en målad geologisk bild: framsidan är lodrät, havsytan fortsätter bakåt, och allt tonar ut åt sidorna och bakåt.
+ * botten(x, ...tal) och yta(x, z, ...tal) är höjder, berg(färg, x, y, djup under bottnen, ...tal) färgar bergarten.
+ */
+export function snitt(fig, { botten, yta: hav, berg, halv = 0.6, bak = 0.36, nx = 130, ny = 46, nz = 14 }) {
+  const c = new THREE.Color(), sida = x => 1 - mjuk(halv * 0.72, halv * 0.98, Math.abs(x) + 0.05 * (brus(x * 9 + 50, 3) - 0.5));
+  fig.userData.tonarUt = true;
+  const bergyta = rutnat(fig, ny, nx), vattenyta = rutnat(fig, 12, nx), ovan = rutnat(fig, nz, nx), Z = 0.17;
+  return (...tal) => {
+    for (let i = 0; i < nx; i++) {
+      const x = (i / (nx - 1) * 2 - 1) * halv, b = botten(x, ...tal), y = Math.max(b + 0.004, hav(x, Z, ...tal)), a = sida(x);
+      for (let j = 0; j < ny; j++) { const h = b * j / (ny - 1), k = j * nx + i; berg(c, x, h, b - h, ...tal); bergyta.pos.set([x, h, Z + 0.02 * (brus3(x * 14, h * 20, 6) - 0.5)], k * 3); bergyta.col.set([c.r, c.g, c.b, a * mjuk(0, 0.06, h + 0.03 * brus(x * 11, 4))], k * 4); }
+      for (let j = 0; j < 12; j++) { const t = j / 11, h = mix(b, y, t), k = j * nx + i; blanda(c, 0x6d96a8, [0x27506a, mjuk(0, 0.32, y - h)]); vattenyta.pos.set([x, h, Z], k * 3); vattenyta.col.set([c.r, c.g, c.b, a * 0.94], k * 4); }
+      for (let j = 0; j < nz; j++) { const t = j / (nz - 1), z = Z - t * (Z + bak), k = j * nx + i, h = Math.max(b + 0.004, hav(x, z, ...tal)); blanda(c, 0x5d8ba1, [0x8fb0ba, 0.7 * (1 - t) ** 6]); ovan.pos.set([x, h, z], k * 3); ovan.col.set([c.r, c.g, c.b, a * 0.96 * (1 - mjuk(0.45, 1, t === 0 ? 0 : t + 0.15 * (brus3(x * 8, z * 8, 2) - 0.5)))], k * 4); }
+    }
+    bergyta.klar(); vattenyta.klar(); ovan.klar();
+  };
+}

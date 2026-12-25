@@ -124,6 +124,7 @@ js/figurer-vandrare.js       vandraren med käpp i Ibn Battutas resa, vald av Da
 js/figurer-mark.js           provläget 3D-figurer: hur en stilla figur står på marken, lutning och skugga (#4906)
 js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
+js/figurer-fordon.js          provläget 3D-figurer: fordon efter riktiga förebilder, byggda i förebildens mått: Rocket, ånglok, Bugatti, Ariane 1, Shinkansen, Wright Flyer (#4906)
 js/figurer-skulpturer.js       provläget 3D-figurer: Gundestrupkitteln (#4695)
 js/figurer-uppf-a.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-serier-b.js       provläget 3D-figurer: former till serie- och samtidighetsanimationerna, andra halvan (#4904)

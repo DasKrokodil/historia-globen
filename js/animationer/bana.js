@@ -286,23 +286,23 @@ export function signalVid([start, slut], ms = start, { resa = 2200, lucka = 200 
 
 /**
  * Figurens vridning (radianer, 0 = åt öster i bilden, moturs) för varje ögonblick, räknad en gång ur kursen. Figuren vänds högst en dryg tredjedel in i
- * eller ut ur bilden, så att siluetten alltid går att läsa, byter sida först när kursen tydligt har gjort det, och svänger mjukt i stället för att hoppa.
+ * eller ut ur bilden, så att siluetten alltid går att läsa, byter sida först när kursen tydligt har gjort det och håller i sig (hall, ms), och vänder lugnt (vandning, ms åt var sida) i stället för att hoppa.
  * kurs(ms) ger [mot öster, mot norr].
  */
-export function vridningar(kurs, slut, { steg = 40, mjukt = 260, mest = 0.6 } = {}) {
-  const n = Math.ceil(slut / steg) + 1, v = [];
-  let ostut = null, senast = 0;
+export function vridningar(kurs, slut, { steg = 40, mjukt = 450, mest = 0.6, hall = 1500, vandning = 650 } = {}) {
+  const n = Math.ceil(slut / steg) + 1, lut = [], sida = [], vast = [];
   for (let i = 0; i < n; i++) {
     const [ost, norr] = kurs(Math.min(slut, i * steg)), langd = Math.hypot(ost, norr);
-    if (langd > 1e-9) {
-      if (ostut === null || Math.abs(ost) / langd > 0.3) ostut = ost >= 0;
-      const lut = Math.atan2(norr, Math.abs(ost)) / (Math.PI / 2) * mest;
-      senast = ostut ? lut : Math.PI - lut; // från väst till öst svänger den alltid med samma sida mot betraktaren
-    }
-    v.push(senast);
+    lut.push(langd > 1e-9 ? Math.atan2(norr, Math.abs(ost)) / (Math.PI / 2) * mest : lut[i - 1] ?? 0);
+    sida.push(langd > 1e-9 && Math.abs(ost) / langd > 0.3 ? Number(ost < 0) : null); // null: nästan rakt norr- eller söderut, eller still
   }
-  const bredd = Math.round(mjukt / steg);
-  const jamn = v.map((_, i) => { let s = 0; for (let k = -bredd; k <= bredd; k++) s += v[Math.max(0, Math.min(n - 1, i + k))]; return s / (2 * bredd + 1); });
+  let nu = sida.find(s => s !== null) ?? 0;
+  for (let i = 0; i < n; i++) { // byter sida bara om den nya håller i sig: en kort krök får inte figuren att snurra
+    if (sida[i] !== null && sida[i] !== nu && !sida.slice(i, i + Math.max(1, Math.round(hall / steg))).includes(nu)) nu = sida[i];
+    vast.push(nu);
+  }
+  const jamna = (v, ms) => { const b = Math.round(ms / steg); return v.map((_, i) => { let s = 0; for (let k = -b; k <= b; k++) s += v[Math.max(0, Math.min(n - 1, i + k))]; return s / (2 * b + 1); }); };
+  const l = jamna(lut, mjukt), s = jamna(vast, vandning), jamn = l.map((x, i) => x * (1 - s[i]) + (Math.PI - x) * s[i]); // från väst till öst svänger den alltid med samma sida mot betraktaren
   return ms => { const x = Math.min(n - 1, ms / steg), i = Math.min(n - 2, Math.floor(x)); return jamn[i] + (jamn[i + 1] - jamn[i]) * (x - i); };
 }
 

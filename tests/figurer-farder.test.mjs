@@ -20,3 +20,10 @@ test('varje färdfigur hör till en händelse med en animation och står i schem
     for (const e of traffar) assert.ok(moments.some(m => m.event === e.id && m.type === 'animation'), `${e.id} har ingen animation`);
   }
 });
+
+test('figurerna i rutterna finns: varje namn i figures har en byggare i scenen eller en siluett, och en färdfigur finns i FARDER', () => {
+  const rutt = las('js/animationer/rutt.js'), tabell = rutt.slice(rutt.indexOf('const FIGURER_3D = {')), dar = new Set([...tabell.slice(0, tabell.indexOf('\n};')).matchAll(/^ {2}'?([a-z0-9-]+)'?: \{ bygg/gm)].map(m => m[1]));
+  const siluetter = new Set([...rutt.slice(rutt.indexOf('const SILUETTER = {'), rutt.indexOf('\n};')).matchAll(/^ {2}([a-z]+): \[/gm)].map(m => m[1]));
+  for (const fil of fs.readdirSync(new URL('../data/animationer', import.meta.url))) for (const f of JSON.parse(las(`data/animationer/${fil}`)).figures ?? []) assert.ok(dar.has(f) || siluetter.has(f), `${fil}: ${f} går inte att rita`);
+  for (const f of dar) if (tabell.includes(`fard('${f}')`)) assert.ok(former.includes(f), `${f} saknas i FARDER`);
+});

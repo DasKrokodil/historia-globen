@@ -5,7 +5,7 @@
   "medium": "sea",
   "start": "1960-05-22T19:11Z",
   "hours": 24,
-  "play": [800, 15400],
+  "play": [5400, 20000],
   "camera": [[0, -28, -92, 1.25], [4, -20, -108, 1.1], [15, 6, -152, 1.05], [24, 33, -178, 1.05]],
   "places": [
     {"name": {"sv": "Epicentrum", "en": "Epicentre", "de": "Epizentrum", "es": "Epicentro", "fr": "Épicentre"}, "side": "west"},
