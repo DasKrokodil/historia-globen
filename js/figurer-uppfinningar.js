@@ -108,15 +108,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
       }
       for (let i = 1; i < 9; i++) { const v = -Math.PI / 2 + i * Math.PI / 18; stenDel(fig, lada(0.03, 0.03, 0.28), MORKT, -0.5 + Math.cos(v) * 0.95, 1.02 + Math.sin(v) * 0.95, 0, false); }
     },
-    // Cheomseongdae: flaskformat stentorn i skift med en öppning och fyrkantig topp
-    'bottle-tower'(fig) {
-      sockel(fig, 0.75, 0.75, STEN);
-      const profil = [[0.34, 0], [0.335, 0.18], [0.3, 0.38], [0.23, 0.6], [0.18, 0.76], [0.175, 0.92]];
-      stenDel(fig, new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 18), STEN, 0, 0.07, 0, false);
-      for (let i = 1; i < 9; i++) { const y = i * 0.102; const r = y < 0.38 ? 0.34 - y * 0.1 : Math.max(0.18, 0.3 - (y - 0.38) * 0.34); stenDel(fig, new THREE.TorusGeometry(r, 0.008, 4, 24), 0x8a7f66, 0, 0.07 + y, 0, false).rotation.x = Math.PI / 2; }
-      stenDel(fig, lada(0.15, 0.15, 0.02), SVART, 0, 0.56, 0.26, false);
-      for (const y of [1.01, 1.09]) stenDel(fig, lada(0.46, 0.06, 0.46), 0xb7ad97, 0, y, 0);
-    },
     // Rundetårn: brett runt tegeltorn med rader av fönster och räcke överst
     'round-tower'(fig) {
       stenDel(fig, stolpe(0.34, 0.36, 1.0, 20), 0xb56a4a, 0, 0.5, 0, false);

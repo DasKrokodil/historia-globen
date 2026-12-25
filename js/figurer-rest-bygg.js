@@ -51,20 +51,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       box(fig, 0.35, 0.05, 0.35, 0xb3a482, 0, 0.81, 0);
       port(fig, 0.09, 0.12, MORKT, 0, 0.615, 0.152);
     },
-    // Fasil Ghebbi: stenborg med runda hörntorn med kupoler och krenelerade murar
-    'gondar-castle'(fig) {
-      const s = 0xa89070;
-      bas(fig, 1.15, 0.7, GRONT);
-      box(fig, 0.7, 0.45, 0.36, s, 0, 0.285, 0);
-      for (let i = 0; i < 7; i++) box(fig, 0.055, 0.06, 0.37, s, -0.29 + i * 0.097, 0.54, 0);
-      for (const x of [-0.41, 0.41]) for (const z of [-0.18, 0.18]) {
-        cyl(fig, 0.11, 0.12, 0.64, 0x9d8566, x, 0.38, z, 12);
-        cyl(fig, 0.13, 0.13, 0.05, s, x, 0.71, z, 12);
-        kupol(fig, 0.11, 0xbfa883, x, 0.73, z, 1.15);
-      }
-      box(fig, 0.22, 0.28, 0.2, s, 0.08, 0.66, -0.04);
-      for (const x of [-0.21, 0, 0.21]) port(fig, 0.09, 0.17, MORKT, x, x ? 0.19 : 0.06, 0.182);
-    },
     // Öresundsförbindelsen: snedkabelbro med höga pyloner, konstgjord ö och tunnelmynning
     'strait-link'(fig) {
       box(fig, 1.35, 0.03, 0.55, VATTEN, 0, 0.015, 0, false);
@@ -97,35 +83,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       }
       box(fig, 0.14, 0.05, 0.06, GRA, 0, 0.74, 0);
       for (const s of [-1, 1]) ror(fig, [s * 0.08, 0.56, 0], [0, 0.72, 0], 0.01, GRA);
-    },
-    // Si-o-se-pol: lång stenbro med två rader spetsbågar över floden
-    'many-arch-bridge'(fig) {
-      box(fig, 1.35, 0.04, 0.5, VATTEN, 0, 0.02, 0, false);
-      box(fig, 1.3, 0.06, 0.2, 0xb99c70, 0, 0.07, 0);
-      box(fig, 1.3, 0.22, 0.14, SAND, 0, 0.21, 0);
-      box(fig, 1.3, 0.04, 0.18, 0xb99c70, 0, 0.34, 0);
-      box(fig, 1.3, 0.19, 0.08, SAND, 0, 0.455, 0);
-      box(fig, 1.3, 0.035, 0.11, 0xb99c70, 0, 0.565, 0);
-      for (const z of [1, -1]) {
-        for (let i = 0; i < 11; i++) { const m = port(fig, 0.075, 0.15, MORKT, -0.57 + i * 0.114, 0.11, z * 0.072); m.rotation.y = z > 0 ? 0 : Math.PI; }
-        for (let i = 0; i < 22; i++) { const m = port(fig, 0.035, 0.11, MORKT, -0.599 + i * 0.057, 0.375, z * 0.042); m.rotation.y = z > 0 ? 0 : Math.PI; }
-      }
-    },
-    // Versailles: lång ljus fasad med två framskjutande flyglar kring en borggård och blå tak
-    'royal-chateau'(fig) {
-      const s = 0xe6d2a4;
-      bas(fig, 1.3, 0.8, GRONT, 0.04);
-      box(fig, 0.5, 0.03, 0.42, SAND, 0, 0.055, 0.13, false);
-      const flygel = (b, d, x, z, h = 0.24) => {
-        box(fig, b, h, d, s, x, 0.04 + h / 2, z);
-        box(fig, b + 0.02, 0.07, d + 0.02, 0x4f6274, x, 0.04 + h + 0.035, z);
-        for (let i = 0, n = Math.floor(b / 0.07); i < n; i++) port(fig, 0.033, 0.11, MORKT, x - b / 2 + (i + 0.5) * b / n, 0.08, z + d / 2 + 0.002);
-      };
-      flygel(0.62, 0.18, 0, -0.14, 0.3);
-      for (const x of [-0.3, 0.3]) flygel(0.14, 0.36, x, 0.12);
-      for (const x of [-0.5, 0.5]) flygel(0.26, 0.2, x, -0.14);
-      box(fig, 0.18, 0.09, 0.19, s, 0, 0.455, -0.14);
-      cyl(fig, 0.004, 0.02, 0.09, GULD, 0, 0.545, -0.14, 6, false);
     },
     // Sydney Harbour Bridge: stor stålbåge med hängande körbana mellan fyra stentorn
     'harbour-arch'(fig) {
