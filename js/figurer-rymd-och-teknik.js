@@ -280,6 +280,7 @@ export function rymdOchTeknik() {
     'shuttle-stack': FRIA['shuttle-stack'],
     'fan-antenna': FRIA['fan-antenna'],
     'grain-ship': FRIA['grain-ship'],
+    rocket: FRIA.rocket, // samma Saturn V som i animationen av Apollo 11
   };
 }
 
