@@ -63,6 +63,7 @@ js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå 
 js/figurer-rest-*.js  fler figurformer till provläget 3D-figurer: rymdfarkoster, byggnader och övrigt (#4695)
 js/figurer-kanda.js  figurformer till kända händelser (#4695)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
+js/figurer-himmel.js         3D-figurer för himlens händelser: former till provläget och kometen, eldklotet och skogen i js/animationer/ (#4904)
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper som spelpjäser utan ansikte (#4695)
 js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)

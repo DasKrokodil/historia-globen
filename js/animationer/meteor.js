@@ -6,7 +6,8 @@ import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
 import { ui } from '../i18n.js';
 import { kl, mjuk, radVid, vinkel } from './bana.js';
-import { kurva, spar, kropp } from './kropp.js';
+import { kurva, spar } from './kropp.js';
+import { meteor3d } from '../figurer-himmel.js';
 import { luftexplosion } from './luftexplosion.js';
 
 const [SEK, LON, LAT, KM, FORSTA, TIDIGAST, SENAST] = [0, 1, 2, 3, 5, 6, 7], JORDRADIE = 6371; // kolumnerna i track
@@ -28,7 +29,7 @@ export function skapa(allt) {
   // En mörk kant under spåret och ringen, så att de syns mot det ljusa landet
   const rok = spar(bana, { color: farg('--parchment'), radie: 0.0006, opacity: 1 }), kant = spar(bana, { color: farg('--night'), radie: 0.0012, opacity: 0.8 });
   kant.renderOrder = 2;
-  const meteor = kropp({ karna: farg('--parchment'), glod: farg('--lamp'), svans: farg('--brass-light'), radie: 0.0011, langd: 0.014, bredd: 0.0024 });
+  const meteor = meteor3d({ radie: 0.0025, langd: 0.015, bitar: 9 });
   grupp.add(kant, rok, meteor);
   // Tryckvågen: en ring på marken runt punkten under skenet
   const upp = latLonToVec3(at[1], at[0], 1), ring = new THREE.Group();
@@ -49,8 +50,9 @@ export function skapa(allt) {
     rita(ms) {
       const s = kl((ms - START) / (NERE - START)) * sluttid, f = radFor(s), r = radVid(rader, f), p = bana.vid(f);
       const bak = bana.vid(Math.max(0, f - 0.05)).sub(bana.vid(Math.min(sista, f + 0.05))).normalize();
-      meteor.flytta(p, bak, mjuk(START - 400, START, ms) * (1 - mjuk(NERE - 300, NERE + 500, ms)));
-      meteor.scale.setScalar(1 + 1.6 * mjuk(sken[SEK] - 4, sken[SEK], s) * (1 - mjuk(sken[SEK], sken[SEK] + 3, s)));
+      meteor.dela(kl((s - sken[SEK]) / 2.4)); meteor.sista(1 - mjuk(19.5, 17.5, r[KM]));
+      meteor.flytta(p, bak, mjuk(START - 400, START, ms) * (1 - mjuk(NERE - 300, NERE + 500, ms)), ms / 900);
+      meteor.blossa(1 + 1.1 * mjuk(sken[SEK] - 4, sken[SEK], s) * (1 - mjuk(sken[SEK], sken[SEK] + 3, s)));
       rok.fram(ms <= START ? 0 : f / sista); kant.fram(ms <= START ? 0 : f / sista);
       for (const l of lappar) { const natt = ms > START && s >= l.s - 1e-6; l.etikett.visa(natt); l.etikett.tand(natt); } // skylten syns först när meteoren är där
       // Tiden efter skenet, från nedfarten till att vågen har passerat staden
@@ -63,9 +65,10 @@ export function skapa(allt) {
     },
     /** Först ser man var på jorden det är, sedan går kameran ner till banan. */
     kamera(ms) {
-      const nara = mjuk(600, START, ms), mitt = [(rader[0][LON] + rader[sista][LON]) / 2, (rader[0][LAT] + stad[1]) / 2];
+      const nara = mjuk(600, START, ms), tBrott = START + (NERE - START) * sken[SEK] / sluttid, brott = mjuk(tBrott - 1900, tBrott - 400, ms) * (1 - mjuk(tBrott + 900, tBrott + 2600, ms)); // närmare när den bryts sönder
+      const mitt = [(rader[0][LON] + rader[sista][LON]) / 2, (rader[0][LAT] + stad[1]) / 2].map((v, i) => v + (at[i] - v) * 0.7 * brott);
       // Kamerans avstånd från jordens mitt: så nära det går utan att den kommer in i skenet runt klotet (1,12 radier)
-      const lang = globe.baseDist / 1.3, avst = lang + ((smal() ? 1.21 : 1.165) - lang) * nara;
+      const lang = globe.baseDist / 1.3, avst = lang + ((smal() ? 1.21 : 1.165) - lang) * nara - (smal() ? 0.07 : 0.045) * brott;
       const under = Math.asin(-globe.camera.position.y / R) * 180 / Math.PI * nara; // kameran sitter lite under klotets mitt
       const upp = smal() ? 0 : 0.6; // banan ligger ovanför rutan
       return { lat: mitt[1] + under - upp * nara, lon: mitt[0], zoom: globe.baseDist / avst, max: 9, utanMarkorer: nara > 0.4 };
