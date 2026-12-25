@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const las = f => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
-const former = [...las('js/figurer-farder.js').matchAll(/^ {2}'?([a-z-]+)'?\(fig\) \{/gm)].map(m => m[1]);
+const former = [...las('js/figurer-farder.js').matchAll(/^ {2}'?([a-z0-9-]+)'?\((?:fig|ut)\) \{/gm)].map(m => m[1]);
 
 test('varje färdfigur hör till en händelse med en animation och står i schemat och beslutsfilen', () => {
   assert.ok(former.length >= 4);
