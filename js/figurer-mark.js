@@ -54,6 +54,7 @@ function flack(styrka, kant) {
  * vrid är figurens vridning kring sin egen axel.
  */
 export function markskugga(fig, vrid = 0) {
+  if (fig.userData.tonarUt) { const tom = new THREE.Group(); tom.matrixAutoUpdate = false; return tom; } // figuren har egen mark som tonar ut i kartan (js/figurer-terrang.js)
   fig.updateMatrixWorld(true);
   const in1 = fig.matrixWorld.clone().invert(), p = new THREE.Vector3(), c = Math.cos(vrid), s = Math.sin(vrid);
   let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, topp = 0, bredd = 0;

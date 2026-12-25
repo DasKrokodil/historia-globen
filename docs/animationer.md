@@ -75,6 +75,9 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 - **Klockan** visar det `rita` returnerar. `klockslag` passar för en rörelse inom ett dygn; för dagar, månader eller år behövs text som fungerar på alla fem språken.
 - **`manskugga` har två lägen:** utan `frame` visas hela banan, med kameran satt för förmörkelsen 1919. Med `frame` (väst, syd, öst, nord) i `track` visas ett litet område stilla, bandet ritas som en svag yta och skylten visar när skuggan når och lämnar platsen, räknat med `skuggtid` i `bana.js`. `play` är millisekunderna för första och sista raden. Sobral 1919 är förlagan. Tabellen måste ha en rad per minut.
 
+## En 3D-figur i animationen (#4904)
+En händelse vars `figure` finns i `RORLIGA` (`js/figurer-vulkan-och-vag.js`) får figuren i animationen, ovanpå vilken scen som helst med en vanlig kamera. `js/animationer/figur.js` går nära först och glider ut före `play[0]` i `track`: ge den minst cirka 4 800 ms. Formen ställer in `fig.userData.rorelse(utbrott, efter, ms)`, en ren funktion. Platsen är vågens startpunkt, nedfallets rad 0 eller händelsens plats. Scener med `frame` zoomas inte. Skriv i `caption` vad figuren visar, och källorna i en beslutsfil ([vulkanerna](beslut/2026-12-25-figurer-vulkaner-4904.md)).
+
 ## Kameran efter animationen (#4901)
 Besökaren kan alltid vrida och zooma klotet, och uppspelaren sköter resten för alla scener:
 - **Stäng och Escape** ger tillbaka zoomen och vridningen från före animationen, också när besökaren har rört klotet. Byter man år eller händelse ges bara zoomen tillbaka.

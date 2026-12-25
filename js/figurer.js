@@ -18,6 +18,7 @@ import { uppfinningar } from './figurer-uppfinningar.js';
 import { skulpturer } from './figurer-skulpturer.js';
 import { uppfinningarA } from './figurer-uppf-a.js';
 import { restRymd } from './figurer-rest-rymd.js';
+import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
 import { restBygg } from './figurer-rest-bygg.js';
 import { restOvrigt } from './figurer-rest-ovrigt.js';
 import { restSaknade } from './figurer-rest-saknade.js';
@@ -41,6 +42,7 @@ const PULSE_MS = 1400, BEAD_MS = 1800;
 const LEG_SECONDS = 7;     // Spela resan (#4679): så lång tid tar en sjöetapp, oberoende av vald fart
 const GAP_SECONDS = 1;     // liggetiden i hamn mellan två etapper
 const TILT_DEG = 16;       // följekameran siktar så här långt söder om skeppet, så att det ses lite snett
+const TONA_MS = 400;       // en krigare tonar in i full höjd: en människa ska inte dras ut från platt (#4906)
 const RISE_MS = 3000;      // en stilla figur reser sig så länge när dess händelse kommer i bild (#4681)
 const TRYCK_MIN = 44;      // px: minsta tryckyta för en figur
 const FIGUR_ANDEL = 0.075; // en stilla figurs bredd som andel av klotets radie på skärmen
@@ -511,7 +513,7 @@ for (const f of [
   rymdOchTeknik,
   serierA,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
-const KRIGARE = krigare({ stenDel, lada, stolpe, halvklot }); // krigartyper: raden i provmärkningen säger vad figuren visar
+const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
 Object.assign(FORMER, KRIGARE, fartyg);
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
@@ -521,6 +523,7 @@ Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
 const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.6,
   'hallristningarna-i-alta': 0.5, 'elisabethfloden-1421': 0.74, 'klodvig-dops-i-reims': 0.5, garimaevangelierna: 0.58 };
 
+Object.assign(FORMER, vulkanOchVag({ stenDel, lada, stolpe, halvklot })); // vulkaner, skalv och vågor (#4904)
 // Så många radianer vrids figuren från rakt framifrån, där 0,5 inte passar
 export const VRIDNING = {
   'nuclear-plant': -0.42,
@@ -769,6 +772,43 @@ export function createFigurer(app, { bara = null } = {}) {
   const radiePaSkarmen = () => R * (globe.canvas.clientHeight || 1) / (2 * Math.tan(globe.camera.fov * Math.PI / 360) * globe.camera.position.z);
 
   /**
+   * Bygger figuren och svarar om den är klar. En form som är en generator (de skulpterade krigarna, #4906) byggs en i taget i små steg
+   * mellan bildrutorna, så att kartan inte hackar.
+   */
+  let bygge = null, synliga = '';
+  function byggFigur(s, vrid) {
+    const fig = new THREE.Group(), steg = FORMER[s.e.figure](fig, s.e, () => globe.invalidate());
+    const klar = () => {
+      fig.remove(...fig.children.filter(d => d.userData.skugga)); // minnenas egen skugga (#4904): här ligger skuggan på marken i stället
+      s.hojd = new THREE.Box3().setFromObject(fig).max.y;
+      s.skugga = markskugga(fig, vrid);
+      s.skugga.visible = fig.visible = false;
+      s.mesh = fig;
+      s.t0 = performance.now();
+      grupp.add(s.skugga, fig);
+    };
+    if (!steg?.next) { klar(); return true; }
+    if (bygge) return false; // en annan byggs: den här får vänta (generatorn har inte börjat)
+    bygge = s;
+    const arbeta = () => {
+      try {
+        for (const slut = performance.now() + 9; performance.now() < slut;) if (steg.next().done) { klar(); bygge = null; globe.invalidate(); return; }
+        setTimeout(arbeta);
+      } catch (err) { console.error('Figuren kunde inte byggas', err); bygge = null; stilla.splice(stilla.indexOf(s), 1); globe.invalidate(); }
+    };
+    setTimeout(arbeta);
+    return false;
+  }
+
+  /** Figurens och skuggans synlighet, 0–1. */
+  function tona(s, styrka) {
+    if (s.styrka === styrka) return;
+    s.styrka = styrka;
+    s.mesh.traverse(o => { if (o.material) { o.material.transparent = styrka < 1; o.material.opacity = styrka; o.material.needsUpdate = true; } });
+    s.skugga.traverse(o => { if (o.material) o.material.opacity = styrka; });
+  }
+
+  /**
    * Figuren syns när händelsens markör syns (samma regel för året och filtren) och står då i markörens ställe. Finns fler än taket
    * tillåter får de som är vända mest mot betraktaren figur; övriga har kvar sin vanliga markör.
    */
@@ -793,12 +833,8 @@ export function createFigurer(app, { bara = null } = {}) {
       if (i >= tak) continue;
       const vrid = VRIDNING[s.e.figure] ?? 0.5; // två sidor syns, så att formen går att läsa
       if (!s.mesh) {
-        s.mesh = new THREE.Group();
-        FORMER[s.e.figure](s.mesh, s.e, () => globe.invalidate());
-        s.mesh.remove(...s.mesh.children.filter(d => d.userData.skugga)); // minnenas egen skugga (#4904): här ligger skuggan på marken i stället
-        s.hojd = new THREE.Box3().setFromObject(s.mesh).max.y;
-        s.skugga = markskugga(s.mesh, vrid);
-        grupp.add(s.skugga, s.mesh);
+        if (!byggFigur(s, vrid)) { markor.material.visible = true; continue; } // skulpteras fortfarande: markören står kvar så länge
+        s.t0 = nu;
       }
       s.mesh.visible = true; s.skugga.visible = !s.mesh.userData.iLuften; // det som syns på himlen har ingen skugga på marken (#4904)
       const normal = s.e._pos.clone().normalize();
@@ -813,10 +849,15 @@ export function createFigurer(app, { bara = null } = {}) {
         s.plats.addScaledVector(hoger, bredd * 1.5).setLength(MARK);
         p = globe.project(s.plats);
       }
-      stallPaMarken(s.mesh, s.skugga, { plats: s.plats, mot: kamera.clone().sub(s.plats).normalize(), skarmUpp, bredd, hojd: Math.max(0.02, 1 - (1 - f) ** 3), vrid });
+      const krigartyp = !!KRIGARE[s.e.figure];
+      if (krigartyp) tona(s, lugn() ? 1 : Math.min(1, (nu - s.t0) / TONA_MS));
+      stallPaMarken(s.mesh, s.skugga, { plats: s.plats, mot: kamera.clone().sub(s.plats).normalize(), skarmUpp, bredd, hojd: krigartyp ? 1 : Math.max(0.02, 1 - (1 - f) ** 3), vrid });
       upptagna.push(p);
       punkter.push(`${s.e.id}:${p.x.toFixed(0)},${p.y.toFixed(0)}`);
     }
+    // Klustren räknas ut före figurerna i varje bild: när en figur har kommit till eller försvunnit behövs en bild till, annars täcks den
+    const syns = stilla.filter(s => s.mesh?.visible).map(s => s.e.id).join();
+    if (syns !== synliga) { synliga = syns; globe.invalidate(); }
     stillaInfo.hidden = !punkter.length;
     // En krigartyp namnges, och raden säger att det inte är en verklig person (#4695)
     const typer = [...new Set(rutor().filter(f => KRIGARE[f.s.e.figure] && f.x > 0 && f.x < globe.canvas.clientWidth && f.y > 0 && f.y - f.h < globe.canvas.clientHeight).map(f => f.s.e.figure))].sort();
