@@ -513,6 +513,33 @@ export const FARDER = {
   'jupiter-locomotive'(fig) { amerikalok(fig, { tratt: true, driv: 2.65, panna: 0x33485f, hytt: 0x7a2f2e, hjulfarg: 0x7a2f2e }); },
   // Transkontinentala järnvägen 1869: Union Pacifics nummer 119, koleldad med rak skorsten
   'up119-locomotive'(fig) { amerikalok(fig, { tratt: false, driv: 2.25, panna: 0x43484b, hytt: 0x5e4128, hjulfarg: 0x6d382c }); },
+  // Liverpool–Manchester 1830: Northumbrian, i meter. Drivhjulen fram, små hjul bak, cylindrar i låg vinkel, eldstad och rökskåp i var sin ände av pannan, och en tender
+  'northumbrian-locomotive'(ut) {
+    const fig = new THREE.Group(), GRON = 0x55684f, RAM = 0x6d3f30, Z = 0.72;
+    fig.scale.setScalar(0.19); ut.add(fig);
+    const ligg = (x0, x1, y, r, farg, z = 0) => svarv(fig, [[0.001, 0], [r, 0], [r, x1 - x0], [0.001, x1 - x0]], farg, [x0, y, z], true);
+    ligg(-0.85, 1.15, 1.4, 0.46, GRON); for (const x of [-0.8, -0.2, 0.4, 1.0]) ligg(x, x + 0.06, 1.4, 0.472, MASSING);
+    ligg(1.15, 1.75, 1.4, 0.5, SVART); lada(fig, [0.6, 0.45, 0.86], SVART, [1.45, 1.05, 0]); ligg(1.75, 1.79, 1.4, 0.4, 0x3a3833); // rökskåpet med lucka
+    lada(fig, [0.7, 1.05, 0.98], 0x6b4a38, [-1.2, 1.24, 0]); lada(fig, [0.74, 0.07, 1.02], MASSING, [-1.2, 1.78, 0]); // eldstaden
+    svarv(fig, [[0.21, 0], [0.19, 0.15], [0.175, 0.3], [0.165, 2.2], [0.21, 2.25], [0.22, 2.4], [0.16, 2.42]], SVART, [1.45, 1.85, 0]);
+    svarv(fig, [[0.2, 0], [0.19, 0.22], [0.13, 0.34], [0.05, 0.42], [0.05, 0.56], [0.01, 0.58]], MASSING, [-0.35, 1.82, 0]);
+    for (const s of [-1, 1]) {
+      lada(fig, [3.35, 0.16, 0.07], RAM, [0.12, 0.86, s * 0.53]); // ramen av plåt
+      ekerhjul(fig, [0.85, 0.66, s * Z], 0.66, RAM, 14); ekerhjul(fig, [-1.2, 0.4, s * Z], 0.4, RAM, 10);
+      const a = [-1.45, 1.12, s * 0.9], b = [-0.75, 0.97, s * 0.9], nav = [0.85, 0.66], kol = [-0.1, 0.85, s * 0.9]; // cylindern lutar svagt framåt och nedåt
+      spira(fig, a, b, 0.15, SVART, 1); spira(fig, b, [-0.71, 0.96, s * 0.9], 0.165, MASSING, 1); spira(fig, [-1.49, 1.13, s * 0.9], a, 0.165, MASSING, 1);
+      spira(fig, b, kol, 0.03, STAL, 1); spira(fig, kol, [nav[0] - 0.12, nav[1] + 0.17, s * 0.9], 0.042, STAL, 1);
+      spira(fig, [nav[0], nav[1], s * 0.6], [nav[0], nav[1], s * 0.93], 0.075, STAL, 1);
+      lada(fig, [0.1, 0.3, 0.42], RAM, [-1.35, 0.98, s * 0.7]);
+      for (const x of [-2.55, -3.75]) ekerhjul(fig, [x, 0.42, s * Z], 0.42, RAM, 10);
+      lada(fig, [2.3, 0.13, 0.08], RAM, [-3.15, 0.72, s * 0.56]);
+      lada(fig, [2.2, 0.72, 0.06], GRON, [-3.15, 1.2, s * 0.62]); lada(fig, [2.24, 0.05, 0.1], MASSING, [-3.15, 1.57, s * 0.62]);
+    }
+    for (const [x, r] of [[0.85, 0.66], [-1.2, 0.4], [-2.55, 0.42], [-3.75, 0.42]]) spira(fig, [x, r, -Z], [x, r, Z], 0.05, SVART, 1);
+    lada(fig, [2.25, 0.1, 1.3], RAM, [-3.15, 0.83, 0]); for (const x of [-4.24, -2.06]) lada(fig, [0.06, 0.72, 1.24], GRON, [x, 1.2, 0]);
+    lada(fig, [0.6, 0.08, 0.9], SVART, [-1.85, 0.8, 0]); // fotplåten
+    const kol = del(fig, new THREE.SphereGeometry(1, 14, 8), 0x1d1c1a, { flatShading: true }); kol.scale.set(1.0, 0.24, 0.56); kol.position.set(-3.15, 1.5, 0);
+  },
   // Zhang Qian: en ryttare i lång rock med en packhäst efter sig. En symbol för resan till häst, inte ett porträtt
   'envoy-rider'(ut) {
     const fig = new THREE.Group(), rock = 0x7d4334, skor = 0x2c241c; // mått i meter
