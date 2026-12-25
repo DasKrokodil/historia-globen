@@ -14,7 +14,9 @@ Datum: 2026-12-25. DasKrokodil svarade "Ja till tabellen för minnena" på förs
 | Den atlantiska slavhandeln | Fortet i Ouidah. Inget skepp |
 | Babyn Jar, Holodomor, herero och nama, Armenien, Rwanda | **Ingen figur** |
 
-De tre första byggs i den här ändringen. De fyra känsligare kommer i en egen pull request, så att de kan slås ihop för sig.
+De tre första och de fyra känsligare byggs i var sin pull request, så att de kan slås ihop för sig.
+
+De fyra känsligare har figuren bara i själva minnet (`figure` på platsen i spåret), inte på händelsen. Därför visas de inte bland de andra figurerna i `?prova=figurer`.
 
 - Aldrig människor, offer, eld, rök eller rörelse. Figuren står där från första bilden.
 - Figuren står på marken, utan fot eller platta (#4906).
@@ -23,6 +25,13 @@ De tre första byggs i den här ändringen. De fyra känsligare kommer i en egen
 ## Vad figurerna bygger på
 | Figur | Källa | Inte ur källa |
 |---|---|---|
-| Berlinmuren: L-formade betongelement, 3,60 m höga och 1,20 m breda, med ett rör på 40 cm överst, från mitten av 1970-talet | [Landesdenkmalamt Berlin, Niederkirchnerstraße](https://www.berlin.de/landesdenkmalamt/denkmale/highlight-berliner-mauer/mauer-denkmale/niederkirchnerstrasse-649750.en.php), öppnad 2026-12-25. Wikipedia anger 1975 | Färgen, och att muren är utan klotter |
-| Nålen: av stål, med två uddar, använd i kampanjen mot smittkoppor | [Wikipedia, Bifurcated needle](https://en.wikipedia.org/wiki/Bifurcated_needle), öppnad 2026-12-25 | Flaskans form och färg, och storlekarna mot varandra |
-| Valurnan | Att man röstade med valsedel i urna: händelsens eget foto av Nelson Mandelas röst | Urnans utseende. Texten säger att den inte visar en bestämd urna från 1994 |
+| Berlinmuren: L-formade betongelement, 3,60 m höga och 1,20 m breda, med ett rör på 40 cm överst, från mitten av 1970-talet | [Landesdenkmalamt Berlin, Niederkirchnerstraße](https://www.berlin.de/landesdenkmalamt/denkmale/highlight-berliner-mauer/mauer-denkmale/niederkirchnerstrasse-649750.en.php), öppnad 2026-12-25. Wikipedia anger 1975 | Färgen, och att muren är utan klotter. Att just den här typen stod vid Bornholmer Straße är inte belagt: det bevarade där är inre mur av en annan typ. Bildtexten säger att figuren inte visar platsen |
+| Nålen: av stål, med två uddar, använd i kampanjen mot smittkoppor | [Wikipedia, Bifurcated needle](https://en.wikipedia.org/wiki/Bifurcated_needle), öppnad 2026-12-25. [CDC](https://www.cdc.gov/smallpox/about/history.html) stöder kampanjen. Ingen öppnad källa säger att just den nålen användes i Merca, och det står inte heller | Flaskans form och färg, och storlekarna mot varandra |
+| Valurnan | Ett tecken för att rösta. Händelsens foto visar Nelson Mandela med en valsedel, men ingen urna | Urnans utseende. Texten säger att den inte visar en bestämd urna från 1994 |
+| Hiroshima: ruinen av industrihallen från 1915, med ytterväggar och kupolens stålskelett, världsarv sedan 1996 | [Wikipedia, Hiroshima Peace Memorial](https://en.wikipedia.org/wiki/Hiroshima_Peace_Memorial). UNESCO:s sida gick inte att öppna | Väggarnas höjder, fönstrens antal och färgerna |
+| Nagasaki: svart stenpelare vid platsen under explosionen, trekantig | [Wikipedia, Nagasaki Peace Park](https://en.wikipedia.org/wiki/Nagasaki_Peace_Park); formen enligt Nagasaki Atomic Bomb Museum, "The signpost of the hypocenter" (Google Arts & Culture), som också säger att märket har byggts om flera gånger | Proportionerna |
+| World Trade Center: två lika breda torn, 417 och 415 m, 63 m i fyrkant, smala fönster, antenn bara på det norra | [Wikipedia, World Trade Center (1973–2001)](https://en.wikipedia.org/wiki/World_Trade_Center_(1973%E2%80%932001)) | Antalet fönsterband |
+| Tuol Sleng: skolhus i tre våningar med öppna korridorer, byggt 1962, fängelse från 1976 | [Museets sida om byggnaderna](https://tuolsleng.gov.kh/en/?p=36) och [Wikipedia](https://en.wikipedia.org/wiki/Tuol_Sleng_Genocide_Museum). Källorna skiljer sig: museet räknar fyra byggnader, Wikipedia fem | Antalet rum per våning och färgen |
+| Fortet i Ouidah: byggt 1721 för slavhandeln, liten fyrkant med torn i hörnen, kyrka och bostadshus, som restaurerat. Det ursprungliga var av torkad lera | [Wikipedia, São João Baptista de Ajudá](https://en.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_Baptista_de_Ajud%C3%A1) | Färgerna och taken. Det står i bildtexten |
+
+Alla sidor öppnades 2026-12-25.
