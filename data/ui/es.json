@@ -2409,5 +2409,6 @@
   "animation.open": "Reproducir la animación: {year}",
   "animation.openShow": "Mostrar fecha y lugar: {year}",
   "animation.calm": "El movimiento tranquilo está activado, por eso se muestra directamente la imagen final.",
+  "animation.facts": "Más datos y fuentes",
   "animation.figure.camp-gatehouse": "La figura es el edificio de entrada de Auschwitz-Birkenau, simplificado a partir de una fotografía tomada tras la liberación en 1945."
 }

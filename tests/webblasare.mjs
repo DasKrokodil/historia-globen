@@ -4253,6 +4253,11 @@ async function run(browser, vp) {
       if (Math.abs(a.x - b.x) > 1 || Math.abs(a.topp - b.topp) > 1) throw new Error(`byggnaden rör sig: ${JSON.stringify([a, b])}`);
       if (b.skylt < b.bas) throw new Error(`skylten täcker byggnaden: ${JSON.stringify(b)}`);
       if (vp.width < 760 && b.topp < b.huvud) throw new Error(`tornet ligger under sidhuvudet: ${JSON.stringify(b)}`);
+      // Med all text öppen ryms rutan under sidhuvudet, texten rullar och Stäng syns (#4904)
+      await tp.evaluate(() => { const d = document.querySelector('.animation-om details'); if (d) d.open = true; });
+      await tp.waitForTimeout(500);
+      const r = await tp.evaluate(() => { const q = s => document.querySelector(s).getBoundingClientRect(); return { ruta: q('#animation').top, botten: q('#animation').bottom, stang: q('#animation-stang').bottom, huvud: q('.masthead').bottom, hojd: innerHeight }; });
+      if (r.ruta < r.huvud - 1 || r.stang > r.botten + 1) throw new Error(`rutan ryms inte under sidhuvudet: ${JSON.stringify(r)}`);
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });

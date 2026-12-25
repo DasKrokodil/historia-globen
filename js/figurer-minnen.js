@@ -2,16 +2,10 @@
 // Samma former används av scenen minne (js/animationer/minne.js) och av provläget 3D-figurer (js/figurer.js), som båda läser händelsens
 // fält figure. Samma mått som i figurer.js: +y upp, +z fram, basen i y = 0. Förenklade illustrationer, inga rekonstruktioner.
 import { THREE, R, latLonToVec3 } from './globe.js';
+import { stenDel, lada } from './figurer-delar.js';
 
-const TEGEL = 0x77655a, TAK = 0x4f4742, MORKT = 0x1f1a17, KANT = 0x2a221c;
+const TEGEL = 0x68574d, TAK = 0x4f4742, MORKT = 0x1f1a17;
 
-function del(fig, geo, farg, x = 0, y = 0, z = 0, kant = true) {
-  const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: farg, emissive: 0x14100c, flatShading: true }));
-  mesh.position.set(x, y, z);
-  if (kant) mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: KANT })));
-  fig.add(mesh);
-  return mesh;
-}
 /** En vägg från x0 till x1 med höjden h och djupet d. port: { x, b, h }, en öppen valvport rakt igenom. */
 function vagg(x0, x1, h, d, port) {
   const s = new THREE.Shape();
@@ -31,18 +25,18 @@ function sadeltak(b, h, d) {
 }
 
 export const MINNEN = {
-  // Grindbyggnaden i Auschwitz-Birkenau sedd inifrån lägret, som på Stanisław Muchas foto från 1945: ett torn med valvport och fönsterband,
+  // Grindbyggnaden i Auschwitz-Birkenau sedd inifrån lägret, som på Stanisław Muchas foto efter befrielsen 1945: ett torn med valvport och fönsterband,
   // och två långa låga längor, den högra med en mindre port. Proportionerna är avlästa ur fotot; längorna är kortade, och det som står på
   // tornets tak, skorstenarna, spåren och allt i förgrunden är utelämnat.
   'camp-gatehouse'(fig) {
     const djup = 0.15, vh = 0.115;
-    del(fig, vagg(-0.6, -0.08, vh, djup), TEGEL);
-    del(fig, vagg(0.08, 0.6, vh, djup, { x: 0.41, b: 0.095, h: 0.09 }), TEGEL);
-    for (const x of [-0.34, 0.34]) del(fig, sadeltak(0.53, 0.08, djup + 0.04), TAK, x, vh);
-    for (const x of [-0.5, -0.4, -0.3, -0.2, 0.15, 0.22, 0.29, 0.53]) del(fig, new THREE.PlaneGeometry(0.028, 0.04), MORKT, x, 0.066, djup / 2 + 0.002, false);
-    del(fig, vagg(-0.08, 0.08, 0.3, 0.19, { x: 0, b: 0.11, h: 0.13 }), TEGEL);
-    del(fig, new THREE.BoxGeometry(0.13, 0.036, 0.2), MORKT, 0, 0.262, 0, false); // fönsterbandet, runt om
-    del(fig, new THREE.ConeGeometry(0.128, 0.085, 4).rotateY(Math.PI / 4), TAK, 0, 0.3425, 0);
+    stenDel(fig, vagg(-0.6, -0.08, vh, djup), TEGEL);
+    stenDel(fig, vagg(0.08, 0.6, vh, djup, { x: 0.41, b: 0.095, h: 0.09 }), TEGEL);
+    for (const x of [-0.34, 0.34]) stenDel(fig, sadeltak(0.53, 0.08, djup + 0.04), TAK, x, vh);
+    for (const x of [-0.5, -0.4, -0.3, -0.2, 0.15, 0.22, 0.29, 0.53]) stenDel(fig, new THREE.PlaneGeometry(0.028, 0.04), MORKT, x, 0.066, djup / 2 + 0.002, false);
+    stenDel(fig, vagg(-0.08, 0.08, 0.3, 0.19, { x: 0, b: 0.11, h: 0.13 }), TEGEL);
+    stenDel(fig, lada(0.13, 0.036, 0.2), MORKT, 0, 0.262, 0, false); // fönsterbandet, runt om
+    stenDel(fig, new THREE.ConeGeometry(0.128, 0.085, 4).rotateY(Math.PI / 4), TAK, 0, 0.3425, 0);
   },
 };
 
