@@ -28,7 +28,8 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     m.renderOrder = ordning; grupp.add(m);
     return { m, storlek };
   }));
-  const skyltar = tr.places.map(s => ({ ms: s.row ? signalVid(tr.play).framme : tr.play[0], lapp: etikett([tr.rows[s.row][1], tr.rows[s.row][0]], text(s.name), null, { dx: s.side === 'west' ? -12 : 12, dy: s.dy ?? -14, overst: true }) }));
+  // På smal skärm är vägen kort: den västra skylten står under den, så att den inte täcker punkterna
+  const skyltar = tr.places.map(s => ({ ms: s.row ? signalVid(tr.play).framme : tr.play[0], lapp: etikett([tr.rows[s.row][1], tr.rows[s.row][0]], text(s.name), null, { dx: s.side === 'west' ? -12 : 12, dy: smal() && s.side === 'west' ? 20 : s.dy ?? -14, overst: true }) }));
   const lagen = ms => (ms >= post.duration ? [0.44, 0.5, 0.56] : signalVid(tr.play, ms).lagen); // slutbilden: tre punkter mitt på vägen
 
   return {

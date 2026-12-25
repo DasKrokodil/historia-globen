@@ -170,7 +170,7 @@ Tre ljuspunkter, bokstaven S i morse, går gång på gång från avsändaren til
 
 - `columns`: `["lat", "lon"]`, med två rader: först avsändaren, sedan mottagaren. `places` ger båda en skylt. `start` är dagen i rutans klocka och `camera` ett läge (den första siffran används inte).
 - `play` är millisekunderna då den första signalen går och den sista senast är framme. Hur många som hinner gå räknar scenen ut (`signalVid` i `bana.js`).
-- Vägen är alltid streckad, för att den inte är vågornas verkliga väg. Skriv det i `caption`, och att farten är saktad: på riktigt tar det en hundradels sekund över Atlanten.
+- Vägen är alltid streckad: den visar bara varifrån och vart, och hos Marconi är mottagningen dessutom omstridd. Skriv det i `caption`, och att farten är saktad: på riktigt tar det en hundradels sekund över Atlanten.
 - Är det omstritt om signalen togs emot, skriv det i stegen också, inte bara i `caption`.
 
 ## Bältet: `balte`
