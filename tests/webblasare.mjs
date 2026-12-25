@@ -4232,14 +4232,14 @@ async function run(browser, vp) {
       { id: 'zhang-qian-sidenvagen', scen: 'rutt', ar: -137 },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
       { id: 'saltmarschen', scen: 'rutt', ar: 1930 },
-      { id: 'pinatubos-utbrott-1991', scen: 'balte' },
+      { id: 'pinatubos-utbrott-1991', scen: 'balte', figur: true },
       { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
       { id: 'tsunamin-365-alexandria', scen: 'vag', ar: 365 },
       { id: 'kvinnlig-rostratt-nya-zeeland', scen: 'serie', ar: 1893 },
       { id: 'angkor-wat', scen: 'samtidighet', ar: 1113 },
       { id: 'la-cumparsita-1916', scen: 'samtidighet' },
     ];
-    for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
+    for (const { id, scen, figur, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
       try {
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
@@ -4277,14 +4277,18 @@ async function run(browser, vp) {
         await tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, `${scen}:still`, { timeout: T.load });
         await tp.waitForTimeout(500);
         let efter = await gula();
-        for (let i = 0; i < 5 && efter < fore + 30; i++) { await tp.waitForTimeout(1000); efter = await gula(); } // till ett litet område flyger globen in under några sekunder
+        for (let i = 0; i < 5 && !figur && efter < fore + 30; i++) { await tp.waitForTimeout(1000); efter = await gula(); } // till ett litet område flyger globen in under några sekunder
         await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${id}.png`) });
         const ar = await tp.evaluate(() => Number(new URLSearchParams(location.hash.slice(1)).get('y')));
         if (ar !== ratt) throw new Error(`${scen}: länken stannade på år ${ar}`);
+        if (figur) { // figuren täcker platsens gula prick, som är den enda i smal bredd: då ska figurens fot ligga där inget täcker klotet (#4904)
+          const fot = await tp.evaluate(() => { const c = document.getElementById('globe-canvas'), y = c.getBoundingClientRect(), [a, b] = (c.dataset.animationsfigur ?? '').split(',').map(Number); return { a, b, fri: document.elementFromPoint(y.left + a, y.top + b) === c }; });
+          if (!fot.fri) throw new Error(`${id}: figuren syns inte i slutbilden: ${JSON.stringify(fot)}`);
+        }
         await tp.locator('#animation-stang').click();
         await tp.waitForFunction(() => !document.getElementById('globe-canvas').dataset.animation, null, { timeout: T.load });
         if ((await kort.innerText()).trim() !== knapptext) throw new Error(`${id}: efter Stäng heter knappen ${await kort.innerText()}`);
-        if (efter < fore + 30) throw new Error(`${scen} (${id}) syns inte på globen: ${fore} gula punkter före, ${efter} i slutbilden`);
+        if (!figur && efter < fore + 30) throw new Error(`${scen} (${id}) syns inte på globen: ${fore} gula punkter före, ${efter} i slutbilden`);
         if (errs.length) throw new Error(errs.join(' | '));
       } finally { await tctx.close(); }
     }
