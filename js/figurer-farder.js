@@ -255,6 +255,65 @@ function dack(fig, [x, y, z], r) {
   const m = del(fig, new THREE.TorusGeometry(r * 0.8, r * 0.2, 8, 24), 0x2a2927); m.position.set(x, y, z);
   const c = del(fig, new THREE.CylinderGeometry(r * 0.75, r * 0.75, 0.01, 20), 0x7c7f80); c.rotation.x = Math.PI / 2; c.position.set(x, y, z);
 }
+/** Ett ekerhjul till ett lok: ring, nav och ekrar. */
+function ekerhjul(fig, [x, y, z], r, farg, ekrar = 12) {
+  const m = del(fig, new THREE.TorusGeometry(r * 0.93, r * 0.09, 6, 28), 0x3a3833); m.position.set(x, y, z);
+  const n = del(fig, new THREE.CylinderGeometry(r * 0.2, r * 0.2, r * 0.22, 12), farg); n.rotation.x = Math.PI / 2; n.position.set(x, y, z);
+  for (let i = 0; i < ekrar; i++) { const v = i / ekrar * Math.PI * 2; spira(fig, [x, y, z], [x + Math.cos(v) * r * 0.9, y + Math.sin(v) * r * 0.9, z], r * 0.05, farg, 0.8); }
+}
+/**
+ * Ett amerikanskt ånglok med fyra löphjul, fyra drivhjul, tender och kofångare, mått i fot (tillsammans omkring 50). tratt: vedeldat med trattformad
+ * skorsten, annars koleldat med rak. driv: drivhjulens radie.
+ */
+function amerikalok(ut, { tratt, driv, panna, hytt, hjulfarg }) {
+  const fig = new THREE.Group();
+  fig.scale.setScalar(0.028);
+  ut.add(fig);
+  const liggande = (x0, x1, r, farg) => svarv(fig, [[0.01, 0], [r, 0], [r, x1 - x0], [0.01, x1 - x0]], farg, [x0, 6.7, 0], true);
+  liggande(-0.5, 13, 2.1, panna); liggande(13, 17, 2.15, SVART); // pannan och rökskåpet
+  for (const x of [0.2, 4.4, 8.6, 12.8]) liggande(x, x + 0.22, 2.17, MASSING);
+  lada(fig, [6, 4, 4.2], SVART, [-3, 4.6, 0]); // eldstaden
+  lada(fig, [25, 0.7, 3], SVART, [6, 3.6, 0]); // ramen
+  for (const s of [-1, 1]) lada(fig, [16, 0.18, 1.5], EK, [9, 5.1, s * 2.9]); // gångborden
+  if (tratt) svarv(fig, [[0.85, 0], [0.8, 1.5], [1.05, 2.1], [2.35, 4.9], [2.4, 5.2], [1.9, 5.8], [1.1, 6]], SVART, [15, 8.6, 0]);
+  else svarv(fig, [[1, 0], [0.8, 0.8], [0.8, 5], [1.05, 5.1], [1.1, 5.7], [0.8, 5.8]], SVART, [15, 8.6, 0]);
+  for (const [x, h] of [[2.6, 3], [9.2, 2.4]]) svarv(fig, [[1.15, 0], [1.1, 0.3], [0.85, 0.5], [0.85, h * 0.6], [1, h * 0.68], [0.75, h * 0.86], [0.2, h]], MASSING, [x, 8.55, 0]); // ångdomen och sanddomen
+  svarv(fig, [[0.55, 0], [0.5, 0.4], [0.25, 0.8], [0.05, 0.95]], MASSING, [6, 9.2, 0]); spira(fig, [6, 8.6, 0], [6, 9.3, 0], 0.12, SVART, 1); // klockan
+  lada(fig, [2, 0.2, 1.7], SVART, [17.3, 9.5, 0]); for (const s of [-1, 1]) spira(fig, [16.6, 8.5, s * 0.6], [17.7, 9.5, s * 0.6], 0.13, SVART, 1); // lyktans konsol
+  lada(fig, [1.6, 1.7, 1.5], hytt, [17.4, 10.4, 0]); svarv(fig, [[0.55, 0], [0.62, 0.12], [0.02, 0.05]], 0xd8d2c2, [18.2, 10.4, 0], true); // lyktan
+  // Hytten: väggar med två fönster, välvt tak
+  lada(fig, [6, 2.4, 8.2], hytt, [-3.4, 6.3, 0]); lada(fig, [6, 0.5, 8.2], hytt, [-3.4, 10.7, 0]);
+  for (const x of [-6.2, -3.4, -0.6]) for (const s of [-1, 1]) lada(fig, [0.45, 3.4, 0.4], hytt, [x, 9, s * 3.9]);
+  lada(fig, [5.4, 3.2, 7.4], GLAS, [-3.4, 9, 0]);
+  nat(fig, Array.from({ length: 13 }, (_, i) => { const u = i / 6 - 1; return [-7.4, 0.4].map(x => [x, 11.7 - 0.8 * u * u, u * 4.7]); }), () => [0x3b3631]);
+  for (const s of [-1, 1]) {
+    for (const x of [-0.2, 7.2]) ekerhjul(fig, [x, driv, s * 2.5], driv, hjulfarg, 14);
+    for (const x of [12.4, 17.4]) ekerhjul(fig, [x, 1.25, s * 2.4], 1.25, hjulfarg, 8);
+    svarv(fig, [[0.02, 0], [0.85, 0], [0.85, 2.6], [0.02, 2.6]], SVART, [13.6, 3, s * 3.3], true); // cylindern
+    spira(fig, [-0.2, 1.7, s * 3], [7.2, 1.7, s * 3], 0.16, STAL, 1); spira(fig, [7.2, 1.7, s * 3.2], [13.6, 3, s * 3.3], 0.14, STAL, 1); // koppelstång och vevstake
+    for (const x of [-21.5, -18.6, -14.2, -11.3]) ekerhjul(fig, [x, 1.35, s * 2.4], 1.35, hjulfarg, 8);
+    spira(fig, [-0.4, 8.1, s * 2.3], [16, 8.1, s * 2.3], 0.07, MASSING, 1); // ledstången
+  }
+  for (let i = -5; i <= 5; i++) spira(fig, [19.2, 3.5, i * 0.28], [24 - Math.abs(i) * 0.42, 0.55, i * 0.72], 0.13, hytt, 1); // kofångarens ribbor
+  for (const s of [-1, 1]) spira(fig, [24, 0.55, 0], [21.9, 0.55, s * 3.6], 0.16, hytt, 1);
+  lada(fig, [1.2, 0.8, 7], hytt, [19, 3.6, 0]);
+  lada(fig, [16, 0.6, 7.6], SVART, [-16.4, 3.2, 0]); lada(fig, [15, 3.6, 7.2], hytt, [-16.4, 5.3, 0]); // tendern
+  for (const y of [3.8, 7]) lada(fig, [15.1, 0.14, 7.3], MASSING, [-16.4, y, 0]);
+  if (tratt) for (let i = 0; i < 26; i++) tub(fig, [[-20.5 + (i * 7 % 5) * 0.3, 7.3 + Math.floor(i / 9) * 0.6, -2.7 + i % 9 * 0.66, 0.34], [-12.6 + (i * 3 % 4) * 0.4, 7.35 + Math.floor(i / 9) * 0.6, -2.7 + i % 9 * 0.66 + (i % 3 - 1) * 0.1, 0.3]], [LJUS_EK, EK, 0x7f6546][i % 3]);
+  else { const h = del(fig, new THREE.SphereGeometry(1, 14, 8), 0x1d1c1a, { flatShading: true }); h.scale.set(6.6, 1.5, 3.1); h.position.set(-16.6, 7.1, 0); }
+}
+/** En häst i skritt, mått i meter med hovarna i y = 0 och bringan åt +x. */
+function hast(fig, x0, farg, man) {
+  const g = new THREE.Group(); g.position.x = x0; fig.add(g);
+  kropp(g, [[-0.82, 0.05, 1.32, 1.14], [-0.72, 0.21, 1.46, 0.98], [-0.45, 0.28, 1.5, 0.84], [0, 0.275, 1.42, 0.78], [0.38, 0.25, 1.48, 0.8], [0.62, 0.17, 1.46, 0.92], [0.72, 0.05, 1.32, 1.1]], farg, 2.2);
+  tub(g, [[0.48, 1.22, 0, 0.27], [0.68, 1.48, 0, 0.19], [0.86, 1.74, 0, 0.135], [0.96, 1.86, 0, 0.12]], farg, 0.62);
+  tub(g, [[0.9, 1.9, 0, 0.09], [1.02, 1.86, 0, 0.125], [1.18, 1.7, 0, 0.092], [1.33, 1.53, 0, 0.066], [1.38, 1.47, 0, 0.04]], farg, 0.72);
+  for (const s of [-1, 1]) tub(g, [[0.93, 1.95, s * 0.06, 0.03], [0.93, 2.03, s * 0.07, 0.022], [0.95, 2.1, s * 0.07, 0.004]], farg);
+  tub(g, [[0.44, 1.52, 0, 0.03], [0.64, 1.72, 0, 0.055], [0.82, 1.92, 0, 0.05], [0.98, 1.99, 0, 0.02]], man, 0.6);
+  tub(g, [[-0.8, 1.32, 0, 0.04], [-0.92, 1.18, 0, 0.065], [-0.96, 0.85, 0, 0.07], [-0.94, 0.55, 0, 0.012]], man);
+  for (const [z, fram] of [[0.13, 0.2], [-0.13, -0.12]]) tub(g, [[0.44, 1.0, z, 0.13], [0.44 + fram * 0.6, 0.62, z, 0.065], [0.44 + fram, 0.4, z, 0.045], [0.44 + fram * 1.05, 0.12, z, 0.04], [0.46 + fram * 1.15, 0.01, z, 0.055]], farg);
+  for (const [z, fram] of [[0.14, -0.2], [-0.14, 0.12]]) tub(g, [[-0.52, 1.08, z, 0.19], [-0.5 + fram * 0.4, 0.72, z, 0.095], [-0.64 + fram, 0.48, z, 0.055], [-0.58 + fram, 0.12, z, 0.042], [-0.54 + fram, 0.01, z, 0.056]], farg);
+}
 
 /** Formerna. Namnen är värdena i händelsernas fält figure. */
 export const FARDER = {
@@ -411,5 +470,73 @@ export const FARDER = {
     fena(fig, [[-0.4, 0.27], [-0.5, 0.345], [-0.61, 0.352], [-0.625, 0.225], [-0.54, 0.22]], bla, true);
     spira(fig, [-0.5, 0.22, 0], [-0.55, 0.15, 0], 0.006, SVART, 1);
   },
+  // Suezkanalen 1869: L'Aigle, kejsarinnans yacht, ett långt träskepp med hjulhus mitt på sidorna, tre master utan segel och en smal skorsten
+  'aigle-paddle-yacht'(fig) {
+    const pa = skrov(fig, [[-0.62, 0.035, 0.245, 0.17], [-0.53, 0.06, 0.215, 0.06], [-0.3, 0.075, 0.18, 0], [0.1, 0.076, 0.17, 0], [0.38, 0.055, 0.19, 0], [0.54, 0.02, 0.225, 0.06], [0.62, 0.003, 0.25, 0.14]], s => (s > 0.86 ? 0xc9bb98 : s > 0.6 && s < 0.66 ? MASSING : 0x7d5a35), { dack: 0.015, reling: 0xc9bb98, stav: 0.09 });
+    for (const sida of [-1, 1]) {
+      for (let i = 0; i < 20; i++) { const x = -0.5 + i * 0.05; if (Math.abs(x - 0.06) > 0.1) { const [px, y, z] = pa(x, 0.75, sida); lada(fig, [0.013, 0.012, 0.004], 0x1f2326, [px, y, z]); } }
+      const z = sida * 0.105, hus = del(fig, new THREE.CylinderGeometry(0.088, 0.088, 0.05, 28, 1, false, 0, Math.PI), 0xcfc3a6); // hjulhuset: en halv trumma över hjulet
+      hus.rotation.set(Math.PI / 2, 0, Math.PI / 2, 'ZYX'); hus.position.set(0.06, 0.13, z);
+      lada(fig, [0.21, 0.012, 0.062], EK, [0.06, 0.13, z]);
+      const hal = del(fig, new THREE.CylinderGeometry(0.02, 0.02, 0.004, 20), SVART); hal.rotation.x = Math.PI / 2; hal.position.set(0.06, 0.165, sida * 0.131); // hålet mitt på hjulhusets släta sida
+      for (let i = 0; i < 7; i++) { const v = Math.PI * (1.12 + i * 0.127); lada(fig, [0.006, 0.022, 0.04], MORK_EK, [0.06 + Math.cos(v) * 0.078, 0.13 + Math.sin(v) * 0.078, z]); } // skovlarna
+    }
+    dackshus(fig, [0.22, 0.04, 0.075], [-0.3, 0.165]); dackshus(fig, [0.07, 0.035, 0.12], [0.02, 0.2]); dackshus(fig, [0.09, 0.03, 0.06], [0.3, 0.165]);
+    svarv(fig, [[0.021, 0], [0.02, 0.2], [0.023, 0.2], [0.023, 0.21], [0.015, 0.21]], 0x9c7a44, [0.17, 0.155, 0]).rotation.z = 0.06;
+    for (const [x, topp, bas] of [[0.38, 0.72, 0.17], [-0.08, 0.76, 0.16], [-0.46, 0.6, 0.19]]) {
+      spira(fig, [x, bas, 0], [x - 0.05, topp, 0], 0.01, SPIRA, 0.4);
+      vant(fig, x, bas + (topp - bas) * 0.7, bas + 0.02, 0.066, { antal: 4, steg: 0.016 });
+      spira(fig, [x - 0.02, bas + 0.2, 0], [x - 0.17, bas + 0.29, 0], 0.006); spira(fig, [x - 0.008, bas + 0.07, 0], [x - 0.2, bas + 0.085, 0], 0.006); // gaffel och bom
+    }
+    spira(fig, [0.55, 0.235, 0], [0.84, 0.31, 0], 0.009);
+    linor(fig, [[[0.84, 0.31, 0], [0.33, 0.72, 0]], [[0.7, 0.27, 0], [0.34, 0.52, 0]], [[0.33, 0.72, 0], [-0.13, 0.76, 0]], [[-0.13, 0.76, 0], [-0.51, 0.6, 0]]]);
+  },
+  // Panamakanalen 1914: Ancon, ett mörkt ångfartyg med vita överbyggnader midskepps, en skorsten och lastmaster i för och akter
+  'ancon-steamer'(fig) {
+    const pa = skrov(fig, [[-0.64, 0.02, 0.2, 0.12], [-0.57, 0.056, 0.185, 0.04], [-0.38, 0.076, 0.168, 0], [0.2, 0.078, 0.162, 0], [0.46, 0.058, 0.178, 0], [0.59, 0.022, 0.2, 0], [0.64, 0.003, 0.212, 0]], s => (s > 0.92 ? 0x55524b : 0x26282b), { dack: 0.01, reling: 0x55524b, band: { h: 0.008, farg: 0x5f3d33 } });
+    for (const sida of [-1, 1]) for (let i = 0; i < 22; i++) { const [x, y, z] = pa(-0.5 + i * 0.048, 0.7, sida); lada(fig, [0.007, 0.007, 0.004], 0x77766e, [x, y, z]); }
+    dackshus(fig, [0.66, 0.036, 0.136], [-0.02, 0.152]); dackshus(fig, [0.37, 0.034, 0.124], [0.005, 0.19]); dackshus(fig, [0.29, 0.032, 0.105], [0.03, 0.226]); dackshus(fig, [0.07, 0.03, 0.125], [0.15, 0.26]);
+    dackshus(fig, [0.1, 0.03, 0.09], [-0.53, 0.175]);
+    svarv(fig, [[0.034, 0], [0.033, 0.19], [0.036, 0.19], [0.036, 0.2], [0.026, 0.2]], 0x1f1f1e, [0, 0.25, 0]).rotation.z = 0.04;
+    svarv(fig, [[0.0348, 0.08], [0.0345, 0.145]], VITT, [0, 0.25, 0]).rotation.z = 0.04;
+    for (const s of [-1, 1]) for (const x of [-0.1, -0.02, 0.06]) livbat(fig, x, 0.274, s * 0.062);
+    for (const [x, topp] of [[0.4, 0.62], [-0.39, 0.62]]) {
+      spira(fig, [x, 0.16, 0], [x - 0.012, topp, 0], 0.01, SPIRA, 0.4);
+      for (const [dx, z] of [[0.15, 0.045], [0.13, -0.045], [-0.14, 0.045], [-0.12, -0.045]]) { spira(fig, [x + Math.sign(dx) * 0.012, 0.19, z / 2], [x + dx, 0.38, z], 0.0055); linor(fig, [[[x - 0.006, topp * 0.88, 0], [x + dx, 0.38, z]]]); }
+      linor(fig, [-1, 1].flatMap(s => [-0.05, 0, 0.05].map(d => [[x + d, 0.17, s * 0.07], [x - 0.01, topp * 0.92, 0]])));
+    }
+    linor(fig, [[[0.63, 0.21, 0], [0.388, 0.62, 0]], [[0.388, 0.62, 0], [-0.402, 0.62, 0]], [[-0.63, 0.2, 0], [-0.402, 0.62, 0]]]);
+  },
+  // Transkontinentala järnvägen 1869: Central Pacifics Jupiter, vedeldad med trattformad skorsten, i blått, rött och guld
+  'jupiter-locomotive'(fig) { amerikalok(fig, { tratt: true, driv: 2.65, panna: 0x33485f, hytt: 0x7a2f2e, hjulfarg: 0x7a2f2e }); },
+  // Transkontinentala järnvägen 1869: Union Pacifics nummer 119, koleldad med rak skorsten
+  'up119-locomotive'(fig) { amerikalok(fig, { tratt: false, driv: 2.25, panna: 0x43484b, hytt: 0x5e4128, hjulfarg: 0x6d382c }); },
+  // Zhang Qian: en ryttare i lång rock med en packhäst efter sig. En symbol för resan till häst, inte ett porträtt
+  'envoy-rider'(ut) {
+    const fig = new THREE.Group(), rock = 0x7d4334, skor = 0x2c241c; // mått i meter
+    fig.scale.setScalar(0.25);
+    ut.add(fig);
+    hast(fig, 1.15, 0x6e4a30, 0x2b1f16);
+    hast(fig, -1.75, 0x9a8263, 0x4d3d2c);
+    kropp(fig, [[0.78, 0.2, 1.54, 1.3], [1.0, 0.3, 1.53, 1.1], [1.4, 0.3, 1.5, 1.1], [1.62, 0.2, 1.53, 1.3]], 0x4a5560, 3); // sadeltäcket
+    tub(fig, [[1.14, 1.45, 0, 0.23], [1.15, 1.62, 0, 0.19], [1.17, 1.82, 0, 0.17], [1.18, 2.02, 0, 0.18], [1.18, 2.12, 0, 0.13], [1.18, 2.2, 0, 0.055]], rock, 1.25); // rocken
+    tub(fig, [[1.14, 1.6, 0, 0.18], [0.97, 1.53, 0, 0.1], [0.8, 1.51, 0, 0.05], [0.74, 1.5, 0, 0.01]], rock, 2.6); // skörtet bakåt
+    svarv(fig, [[0.195, 0], [0.2, 0.05]], 0x3a2d22, [1.16, 1.7, 0]).scale.z = 1.25; // bältet
+    for (const s of [-1, 1]) {
+      tub(fig, [[1.3, 1.42, s * 0.29, 0.1], [1.42, 1.15, s * 0.33, 0.085], [1.37, 0.88, s * 0.33, 0.075]], 0x4c4235); // byxbenet
+      tub(fig, [[1.02, 1.54, s * 0.13, 0.15], [1.26, 1.45, s * 0.27, 0.165], [1.39, 1.25, s * 0.34, 0.165], [1.38, 1.04, s * 0.36, 0.19]], rock); // rockens skört över låret
+      tub(fig, [[1.38, 0.95, s * 0.33, 0.065], [1.38, 0.74, s * 0.33, 0.05], [1.44, 0.68, s * 0.33, 0.05], [1.56, 0.68, s * 0.33, 0.03]], skor);
+      tub(fig, [[1.18, 2.06, s * 0.17, 0.085], [1.2, 1.82, s * 0.27, 0.085], [1.42, 1.68, s * 0.2, 0.09], [1.52, 1.68, s * 0.12, 0.1]], rock);
+      tub(fig, [[1.5, 1.68, s * 0.12, 0.035], [1.58, 1.69, s * 0.08, 0.03]], 0xa98260);
+    }
+    const huvud = del(fig, new THREE.SphereGeometry(0.105, 16, 12), 0xa98260); huvud.scale.set(1, 1.2, 0.9); huvud.position.set(1.2, 2.3, 0);
+    tub(fig, [[1.17, 2.3, 0, 0.118], [1.17, 2.38, 0, 0.114], [1.165, 2.42, 0, 0.09], [1.16, 2.45, 0, 0.01]], skor); // huvudbonaden
+    for (const s of [-1, 1]) { // packningen: tygbalar med rep om
+      tub(fig, [[-2.2, 1.12, s * 0.4, 0.05], [-2.1, 1.12, s * 0.42, 0.2], [-1.75, 1.1, s * 0.43, 0.23], [-1.42, 1.12, s * 0.42, 0.2], [-1.32, 1.12, s * 0.4, 0.05]], 0x8a7551);
+      for (const x of [-1.98, -1.55]) { const rep = del(fig, new THREE.TorusGeometry(0.232, 0.012, 6, 20), skor); rep.rotation.y = Math.PI / 2; rep.position.set(x, 1.11, s * 0.425); }
+    }
+    tub(fig, [[-1.95, 1.6, -0.36, 0.13], [-1.95, 1.62, 0, 0.15], [-1.95, 1.6, 0.36, 0.13]], 0xb5a37c); tub(fig, [[-1.6, 1.58, -0.33, 0.12], [-1.6, 1.6, 0, 0.13], [-1.6, 1.58, 0.33, 0.12]], 0x6b5a4a);
+    linor(fig, [[[-0.42, 1.56, 0], [0.1, 1.38, 0.05]], [[0.1, 1.38, 0.05], [0.75, 1.52, 0.1]], [[2.46, 1.56, 0.06], [1.58, 1.69, 0.08]], [[2.46, 1.56, -0.06], [1.58, 1.69, -0.08]]]);
+  },
 };
-for (const namn of ['square-caravel', 'castled-carrack', 'ortelius-carrack', 'hokulea-canoe', 'agamemnon-cable-ship', 'niagara-cable-frigate', 'colonia-cable-steamer', 'anglia-cable-steamer']) FARDER[namn] = iVattnet(FARDER[namn]);
+for (const namn of ['square-caravel', 'castled-carrack', 'ortelius-carrack', 'hokulea-canoe', 'agamemnon-cable-ship', 'niagara-cable-frigate', 'colonia-cable-steamer', 'anglia-cable-steamer', 'aigle-paddle-yacht', 'ancon-steamer']) FARDER[namn] = iVattnet(FARDER[namn]);
