@@ -1511,6 +1511,10 @@ if quiz_path.is_file():
         quiz = None
         err(f'data/quiz.json: går inte att läsa ({e})')
     if quiz is not None:
+        validate_schema_file('data/quiz.json', quiz, 'quiz.schema.json')
+        ute = set(quiz.get('exclude', []))
+        for i in sorted(ute - set(ev_ids)):
+            err(f'data/quiz.json (exclude): händelsen {i} finns inte i events.json')
         seen = set()
         for q in quiz.get('questions', []):
             qid = q.get('id', '?')
@@ -1527,6 +1531,8 @@ if quiz_path.is_file():
             for i in q.get('events', []):
                 if i not in ev_ids:
                     err(f'data/quiz.json ({qid}): händelsen {i} finns inte i events.json')
+                if i in ute:
+                    err(f'data/quiz.json ({qid}): händelsen {i} står i exclude och får inte användas i quizet')
             if 'minGap' in q:
                 mg = q['minGap']
                 if q.get('kind') not in ('first', 'order') or not isinstance(mg, int) or isinstance(mg, bool) or not 2 <= mg <= 49:
