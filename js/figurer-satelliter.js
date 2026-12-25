@@ -117,10 +117,10 @@ export const satelliter = {
     const fig = new THREE.Group(), g = lutad(fig, 0.16, 0.13, 0.05), n = 14, R = [[40, 17], [31, 30], [18, 39], [4, 43.4], [-13, 43], [-26, 35], [-36, 24], [-41, 14]], KRAMA = 0xd3cfc2;
     mangsidig(R, n, (i, j, h) => {
       if (i === 3) return;
-      flata(g, h, KRAMA, { nx: 2, ny: 2 });
-      if (i === 0 || i === 6 ? j % 4 !== 3 : i === 2 ? j % 3 !== 1 : (j + i) % 3 !== 0) flata(g, h, 0x3d4160, { indrag: 0.2, ut: 0.5, nx: 5, ny: 5, spalt: 0.14, spaltfarg: 0xa9a9ac });
+      flata(g, h, KRAMA);
+      if (i === 0 || i === 6 ? j % 4 !== 3 : i === 2 ? j % 3 !== 1 : (j + i) % 3 !== 0) flata(g, h, 0x3d4160, { indrag: 0.2, ut: 0.5, nx: 4, ny: 4, spalt: 0.12, spaltfarg: 0xa9a9ac });
       else for (const t of [0.25, 0.42, 0.58, 0.75]) ror(g, mellan(mellan(h[0], h[1], t), mellan(h[3], h[2], t), 0.12), mellan(mellan(h[0], h[1], t), mellan(h[3], h[2], t), 0.88), 0.5, KRAMA);
-      nitar(g, h[0], h[3], 5, 0.42, 0xa9a598);
+      nitar(g, h[0], h[3], 3, 0.45, 0xa9a598);
     });
     yield;
     svarv(g, [[43, -13.5], [44, -13], [44, 4], [43, 4.5]], KRAMA, [0, 0, 0]);
@@ -128,7 +128,7 @@ export const satelliter = {
     yield;
     lock(g, 40, 17, n, 0xc4c1b6); lock(g, -41, 14, n, 0xc4c1b6);
     ror(g, [0, 39, 0], [0, 56, 0], 1.6, MASSING, 0.7);
-    tub(g, Array.from({ length: 49 }, (_, i) => { const v = (i / 48) * 8 * PI; return [cos(v) * 14, 42 + (i / 48) * 11, sin(v) * 14, 0.4]; }), 0xb8b4a6);
+    tub(g, Array.from({ length: 25 }, (_, i) => { const v = (i / 24) * 6 * PI; return [cos(v) * 14, 42 + (i / 24) * 11, sin(v) * 14, 0.4]; }), 0xb8b4a6);
     for (let i = 0; i < 4; i++) { const v = i * PI / 2; ror(g, [cos(v) * 14, 40, sin(v) * 14], [cos(v) * 14, 53, sin(v) * 14], 0.4, MASSING); }
     yield* fardig(ut, fig, 1 / 98, LYFT);
   },

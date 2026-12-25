@@ -19,7 +19,7 @@ export function* fardig(ut, fig, skala, lyft = 0) {
   fig.updateMatrixWorld(true);
   const lada = new THREE.Box3().setFromObject(fig, true), mitt = lada.getCenter(new THREE.Vector3());
   const m = new THREE.Matrix4().makeTranslation(0, lyft, 0).multiply(new THREE.Matrix4().makeScale(skala, skala, skala).multiply(new THREE.Matrix4().makeTranslation(-mitt.x, -lada.min.y, -mitt.z))), n3 = new THREE.Matrix3();
-  const pos = [], norm = [], farg = [], lin = [], v = new THREE.Vector3(), c = new THREE.Color(), rgb = {};
+  const pos = [], norm = [], farg = [], lin = [], v = new THREE.Vector3(), c = new THREE.Color(), h = new THREE.Color(), forra = new THREE.Color(-1, 0, 0), lugn = new THREE.Color(), rgb = {};
   const delar = []; fig.traverse(o => { if (o.geometry) delar.push(o); });
   for (const o of delar) {
     const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, p = g.attributes.position, varld = m.clone().multiply(o.matrixWorld);
@@ -30,11 +30,10 @@ export function* fardig(ut, fig, skala, lyft = 0) {
       norm.push(...v.fromBufferAttribute(g.attributes.normal, i).applyMatrix3(n3).normalize().toArray());
       pos.push(...v.fromBufferAttribute(p, i).applyMatrix4(varld).toArray());
       c.copy(o.material.color);
-      if (o.material.vertexColors) c.multiply(new THREE.Color().fromBufferAttribute(g.attributes.color, i));
-      c.getRGB(rgb, THREE.SRGBColorSpace);
+      if (o.material.vertexColors) c.multiply(h.fromBufferAttribute(g.attributes.color, i));
+      if (!c.equals(forra)) { forra.copy(c); c.getRGB(rgb, THREE.SRGBColorSpace); lugn.setRGB(...lugnFarg([rgb.r, rgb.g, rgb.b]), THREE.SRGBColorSpace); } // samma färg som förra hörnet räknas inte om
       const ton = (0.95 + 0.1 * brus(v.x * 9, v.y * 9, v.z * 9)) * (0.76 + 0.24 * mjuk(0, 0.25, v.y));
-      c.setRGB(...lugnFarg([rgb.r, rgb.g, rgb.b]), THREE.SRGBColorSpace);
-      farg.push(c.r * ton, c.g * ton, c.b * ton);
+      farg.push(lugn.r * ton, lugn.g * ton, lugn.b * ton);
     }
   }
   for (const o of delar) { o.geometry.dispose(); o.material.dispose(); }
