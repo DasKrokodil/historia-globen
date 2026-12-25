@@ -4095,6 +4095,7 @@ async function run(browser, vp) {
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
+      { id: 'sputnik', scen: 'satellit', ar: 1957 },
       { id: 'zheng-hes-resor', scen: 'rutt', ar: 1405 },
       { id: 'vulkanutbrottet-pa-thera', scen: 'nedfall', ar: -1599 },
       { id: 'eratosthenes-mater-jordens-omkrets', scen: 'skugga', ar: -239 },

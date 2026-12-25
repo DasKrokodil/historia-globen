@@ -39,6 +39,7 @@
         "nagasaki-stad-dodstal",
         "nikolov-solnitsata-2016",
         "rerf-faq-dodstal",
+        "slavevoyages-oversikt",
         "thony-2017-eratosthenes",
         "umn-chgs-holodomor",
         "wang-2021-dickinsonia",
@@ -289,6 +290,24 @@
       ]
     },
     {
+      "license": "Bara länkad källa, ingen text kopierad",
+      "sourceIds": [
+        "banglapedia-somapura",
+        "gandhari-texts-kanishkaskrinet",
+        "iseas-that-luang",
+        "iwamoto-1981-borobudur",
+        "jpsearch-horyuji",
+        "lindahall-diamond-sutra",
+        "ntu-shwezigon"
+      ]
+    },
+    {
+      "license": "Bara länkad källa, ingen text kopierad (får spridas fritt enligt utgivaren)",
+      "sourceIds": [
+        "dhammika-asoka-1993"
+      ]
+    },
+    {
       "license": "Bara länkad källa, ingen text kopierad (licens ej angiven)",
       "sourceIds": [
         "pvs-thompson-1976"
@@ -456,8 +475,20 @@
     {
       "license": "Bara länkad, ingen text kopierad",
       "sourceIds": [
+        "chnm-slaveriet-haiti",
+        "cndh-guerrero-1829",
+        "europaradet-romer-valakiet-moldavien",
+        "fn-obokata-mauretanien-2023",
+        "galvan-patronato-kuba",
         "geneste-2010-slipad-yxa",
-        "johns-2014-anaweka-waka"
+        "jenne-china-slavery",
+        "johns-2014-anaweka-waka",
+        "mjp-dekretet-1848",
+        "mjp-sonthonax-1793",
+        "nationaal-archief-slavenregisters",
+        "planalto-lei-3353-1888",
+        "slavery-abolition-act-1833-lagtext",
+        "unesco-tunisien-slaveriet"
       ]
     },
     {
@@ -473,12 +504,16 @@
         "snl-empire-state-building",
         "snl-indonesias-historie",
         "snl-kolossen-pa-rhodos",
+        "snl-mauritanias-historie",
         "snl-mausoleet-halikarnassos",
         "snl-mosambiks-historie",
         "snl-runebomme",
         "snl-samisk",
         "snl-samisk-religion",
         "snl-samojediske-sprak",
+        "snl-slaveri",
+        "snl-surinams-historie",
+        "snl-thailands-historie",
         "snl-vietnams-historie"
       ]
     },
@@ -970,6 +1005,7 @@
         "fregel-2019-kanarieoarna",
         "fuller-2021-pearl-millet",
         "garza-2023-dobs-linn",
+        "gcat-mcdowell",
         "geonames-3183719",
         "geonames-3183875",
         "geonames-3184935",
@@ -1170,6 +1206,7 @@
         "marshall-2018-tambora",
         "marshall-2023-big-five",
         "marti-2016-kampanska-utbrottet",
+        "martin-2021-hirs",
         "martinez-loriente-lissabon-2021",
         "martiniano-2016-york",
         "matthews-bird-2017-quilotoa",
@@ -1320,6 +1357,7 @@
         "wharton-2026-lgm-deep-water",
         "wilken-2024-rungholt",
         "wilmes-2023-tidvatten-rutnat",
+        "winchell-2018-durra-parlhirs",
         "wright-2022-hunga-nature",
         "wurster-2021-girraween",
         "yang-2015-shangshan",
@@ -3266,6 +3304,7 @@
         "wp-bongaon",
         "wp-bonn-copenhagen-declarations",
         "wp-bonneville-flood",
+        "wp-bonny-nigeria",
         "wp-book-of-optics",
         "wp-boomerang",
         "wp-bora-bora",
@@ -6269,6 +6308,7 @@
         "wp-ltu",
         "wp-lu-state",
         "wp-lu-xun",
+        "wp-luanda",
         "wp-luang-prabang",
         "wp-lucayan-people",
         "wp-lucy",
@@ -12499,6 +12539,7 @@
         "md-monumentregister",
         "md-museiregister",
         "md-sjalvstandighetsforklaring",
+        "nara-13th-amendment",
         "nara-declaration-transcript",
         "nasa-apollo-jordbana",
         "nasa-apollo-tli",
@@ -14257,6 +14298,7 @@
         "nasa-iss-construction-20-years",
         "nasa-new-horizons",
         "nasa-sputnik-65-ar",
+        "nasa-sputnik-historia",
         "nasa-sts-1",
         "nasa-tunguska-115-ar",
         "nasa-webb-bana",
@@ -14574,6 +14616,12 @@
       "license": "© Antiquity Publications (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "chirikure-2013-stora-zimbabwe"
+      ]
+    },
+    {
+      "license": "© Archaeological Institute of America (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "archaeology-bamiyan-2011"
       ]
     },
     {
@@ -14903,7 +14951,9 @@
       "license": "© National Academy of Sciences (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "burley-dickinson-2001",
-        "pnas-mcgovern-2004-jiahu"
+        "pnas-mcgovern-2004-jiahu",
+        "smith-yarnell-2009-riverton",
+        "zeder-2008-jordbruk"
       ]
     },
     {
@@ -14982,6 +15032,13 @@
       "license": "© Royal St. John's Regatta Committee (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "royal-st-johns-regatta-historia"
+      ]
+    },
+    {
+      "license": "© Rubin Museum (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "rubin-erdeni-juu",
+        "rubin-taktsang"
       ]
     },
     {
@@ -15287,6 +15344,7 @@
         "unesco-613",
         "unesco-707",
         "unesco-817",
+        "unesco-av-haeinsa",
         "unesco-ich-ceebu-jen",
         "unesco-ich-durga-puja",
         "unesco-ich-gada",
