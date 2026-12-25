@@ -224,6 +224,54 @@ export const fordon = {
     yield* fardig(ut, fig, 1.25 / 52);
   },
 
+  // Kinesiskt diesellok DFH2 på TAZARA, i meter: hytt i båda ändar, blått under fönstren och ljust ovanför, ljus spets mitt på nosen, två boggier med två axlar
+  *'diesel-locomotive'(ut) {
+    const fig = new THREE.Group(), BLA = 0x35598c, LJUS = 0xd6d0bb, TAK = 0x6f6c62, L = 8, B = 1.5, h = 0.3, R = 0.35;
+    spar(fig, -L - 0.9, L + 0.9, 1.067, h, 0.75);
+    const hojder = [1.3, 1.44, 1.7, 1.95, 2.1, 2.25, 2.4, 2.55, 2.68, 2.82, 2.98, 3.14, 3.3, 3.42, 3.55, 3.68, 3.8, 3.89, 3.95, 3.98], plan = [];
+    for (let i = 0; i < 100; i++) plan.push([-(L - R) + i * (L - R) / 50, -B]); // karossens omkrets uppifrån, ett varv
+    for (let i = 0; i <= 6; i++) { const v = -PI / 2 + i * PI / 12; plan.push([L - R + cos(v) * R, -B + R + sin(v) * R]); }
+    for (let i = 1; i < 20; i++) plan.push([L, (-B + R) * (1 - i / 10)]);
+    for (let i = 0; i <= 6; i++) { const v = i * PI / 12; plan.push([L - R + cos(v) * R, B - R + sin(v) * R]); }
+    const runt = [...plan, ...plan.map(([x, z]) => [-x, -z])]; runt.push(runt[0]);
+    const rader = hojder.map(y => { const t = Math.min(1, Math.max(0, y - 3.42) / 0.56), w = Math.sqrt(Math.max(0, 1 - t * t)), lut = Math.max(0, y - 2.68) * 0.42; return runt.map(([x, z]) => [x * (1 - lut / L) - sign(x) * (1 - w) * 0.8, y + h - 0.3, z * w]); });
+    nat(fig, rader, (i, j) => {
+      const [x, z] = runt[j], y = (hojder[i] + hojder[i + 1]) / 2, ax = abs(x), az = abs(z), ande = ax > L - R - 0.45;
+      if (y > 3.42) return [TAK];
+      if (y > 2.68 && y < 3.3) {
+        if (ande && az < 1.12 && az > 0.09) return [GLAS]; // vindrutorna
+        if (!ande && az > 1.3 && ((ax > 6.5 && ax < 7.2) || (ax < 5.2 && ((x + 20) % 1.1) > 0.4 && y > 2.82))) return [GLAS]; // hyttens och maskinrummets fönster
+      }
+      if (az > 1.4 && ax > 5.7 && ax < 6.25 && y > 1.5 && y < 3.3) return [y > 2.55 ? 0xb9b4a2 : 0x2c4a76]; // hyttdörren
+      if (az > 1.4 && y > 1.95 && y < 2.4 && ax < 4.6 && ax > 0.5 && ((x + 20) % 1.1) > 0.3) return [0x25364f]; // luftgallren
+      if (y < 1.44 || y > 2.55) return [LJUS];
+      return [BLA];
+    });
+    yield;
+    balk(fig, [2 * L - 0.5, 0.16, 2.7], JARN, [0, 1.24, 0]); balk(fig, [3.6, 0.62, 2.3], SVART, [0, 0.86, 0]); // ramen och bränsletanken
+    for (const b of [-4.9, 4.9]) {
+      for (const a of [-1.2, 1.2]) {
+        ror(fig, [b + a, h + 0.5, -0.8], [b + a, h + 0.5, 0.8], 0.09, STAL);
+        for (const s of [-1, 1]) { const hjul = svarv(fig, [[0.1, 0.13], [0.4, 0.08], [0.44, 0.13], [0.5, 0.13], [0.5, 0], [0.55, -0.02], [0.001, -0.02]], JARN, [b + a, h + 0.5, s * 0.55]); hjul.rotation.x = s * PI / 2; balk(fig, [0.34, 0.34, 0.2], SVART, [b + a, h + 0.5, s * 0.98]); }
+      }
+      for (const s of [-1, 1]) { balk(fig, [3.5, 0.24, 0.16], SVART, [b, h + 0.72, s * 0.92]); for (const a of [-0.75, 0.75]) svarv(fig, [[0.001, 0], [0.13, 0], [0.13, 0.36], [0.001, 0.36]], JARN, [b + a, h + 0.44, s * 1.02]); }
+    }
+    yield;
+    for (const s of [-1, 1]) {
+      nat(fig, [[[s * (L + 0.015), 2.56, -1.08], [s * (L + 0.015), 2.56, 1.08]], [[s * (L + 0.015), 1.7, -0.02], [s * (L + 0.015), 1.7, 0.02]]], () => [LJUS]); // den ljusa spetsen på nosen
+      balk(fig, [0.22, 0.34, 2.5], SVART, [s * (L - 0.02), 1.13, 0]); ror(fig, [s * L, 1.05, 0], [s * (L + 0.42), 1.05, 0], 0.13, JARN); // koppelbalken
+      for (let i = -5; i <= 5; i++) spira(fig, [s * (L + 0.1), 1.0, i * 0.22], [s * (L + 0.42 - abs(i) * 0.035), h + 0.14, i * 0.235], 0.05, 0x7a3b30, 1); // banröjaren
+      balk(fig, [0.07, 0.09, 2.3], 0x7a3b30, [s * (L + 0.24), h + 0.16, 0]);
+      for (const z of [-1, 1]) { const m = svarv(fig, [[0.13, 0], [0.13, 0.07], [0.1, 0.07], [0.001, 0.04]], LJUS, [s * (L - 0.02), 2.2, z]); m.rotation.z = -s * PI / 2; }
+      const lykta = svarv(fig, [[0.001, 0], [0.2, 0], [0.24, 0.34], [0.2, 0.34], [0.001, 0.2]], JARN, [s * (L - 1.25), 3.98, 0]); lykta.rotation.z = -s * PI / 2; // strålkastaren på taket
+      for (const z of [-0.6, 0.6]) ror(fig, [s * (L - 1.6), 3.93, z], [s * (L - 1.1), 3.95, z], 0.05, STAL, 1.6);
+      for (const z of [-1, 1]) for (const x of [6.35, 5.6]) spira(fig, [s * x, 1.4, z * 1.55], [s * x, 2.7, z * 1.55], 0.025, STAL, 1);
+    }
+    for (const x of [-2.6, 0, 2.6]) svarv(fig, [[0.6, 0], [0.6, 0.12], [0.52, 0.14], [0.001, 0.1]], 0x59574f, [x, 3.93, 0]);
+    balk(fig, [7.4, 0.05, 1.1], 0x625f56, [0, 3.95, 0]);
+    yield* fardig(ut, fig, 1.35 / 17.8);
+  },
+
   // Tåget i 0-serien från 1964, främre vagnen, i meter: 25 m lång, 3,4 m bred, vitt med blått band vid fönstren och blå nederdel, rund nos med två runda strålkastare
   *'bullet-train'(ut) {
     const fig = new THREE.Group(), VIT = 0xdfddd3, BLA = 0x33496f, H = 0.3;

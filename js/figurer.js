@@ -498,6 +498,7 @@ export const VRIDNING = {
   wheel: 0.4,
   'printing-press': 0.3,
   telescope: 0.25,
+  'diesel-locomotive': -0.7,
   'bullet-train': -0.8,
   'motor-wagon': 0.25,
   'steam-engine': 0.2,
