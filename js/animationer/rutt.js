@@ -7,6 +7,7 @@ import { t as text, formatDate, formatDecimal, formatYear } from '../model.js';
 import { ui, LANG } from '../i18n.js';
 import { figur3d } from './figur3d.js';
 import { skattskepp, atlantangare } from '../figurer-skepp.js';
+import { FARDER } from '../figurer-farder.js';
 import { vandraren } from '../figurer-vandrare.js';
 import { kollision } from './kollision.js';
 import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje, kameraVid, vridningar } from './bana.js';
@@ -14,25 +15,13 @@ import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje, k
 const [FIGUR, TIMME, LAT, LON, SIGNAL] = [0, 1, 2, 3, 4]; // kolumnerna i track.rows, samma ordning som track.columns
 const HOJD = R * 1.006, MARGINAL = 1.5, MINST = 0.34; // kamerans bild: marginal runt det som är ritat, och minsta utsnitt (radianer)
 
-/** Figurernas siluetter i en ruta från -1 till 1, med fören åt höger: skeppen och tåget från sidan, planet uppifrån (det vrids åt färdriktningen). */
+/** Figurernas siluetter i en ruta från -1 till 1, med fören åt höger, sedda från sidan. */
 const SILUETTER = {
-  canoe: [ // Hōkūleʻa från sidan: två skrov med höga stävar och två segel som kräftklor
-    [[-0.86, -0.2], [-0.62, -0.38], [0.62, -0.38], [0.86, -0.2], [0.64, -0.6], [-0.64, -0.6]],
-    [[-0.7, -0.2], [0.7, -0.2], [0.92, -0.04], [0.74, -0.3], [-0.74, -0.3], [-0.92, -0.04]],
-    [[0.42, -0.2], [0.54, 0.3], [0.48, 0.84], [0.32, 0.52], [0.02, 0.4], [0.18, 0.08]],
-    [[-0.22, -0.2], [-0.11, 0.26], [-0.16, 0.76], [-0.31, 0.46], [-0.59, 0.35], [-0.44, 0.06]],
-  ],
   ship: [
     [[-0.62, -0.18], [0.72, -0.18], [0.52, -0.46], [-0.52, -0.46]], // skrovet
     [[-0.44, -0.12], [-0.39, -0.12], [-0.39, 0.5], [-0.44, 0.5]], [[0.34, -0.12], [0.39, -0.12], [0.39, 0.5], [0.34, 0.5]], // masterna
     [[-0.12, -0.12], [0.1, -0.12], [0.1, 0.24], [-0.12, 0.24]], // skorstenen
     [[-0.36, -0.02], [-0.36, 0.44], [-0.16, 0.06]], [[0.42, -0.04], [0.42, 0.44], [0.7, -0.06]], // seglen
-  ],
-  caravel: [ // seglen, skrovet med högt akterskepp, och masterna
-    [[-0.74, 0.02], [-0.44, 0.02], [-0.38, -0.14], [0.5, -0.14], [0.78, 0.02], [0.52, -0.48], [-0.56, -0.48]],
-    [[-0.05, -0.14], [0, -0.14], [0, 0.74], [-0.05, 0.74]], [[0.4, -0.14], [0.45, -0.14], [0.45, 0.56], [0.4, 0.56]], [[-0.5, 0.02], [-0.46, 0.02], [-0.46, 0.5], [-0.5, 0.5]],
-    [[-0.2, 0], [0.22, 0], [0.3, 0.3], [0.22, 0.6], [-0.2, 0.6], [-0.12, 0.3]], [[0.32, 0], [0.6, 0], [0.67, 0.22], [0.6, 0.44], [0.32, 0.44], [0.38, 0.22]],
-    [[-0.72, 0.08], [-0.28, 0.12], [-0.44, 0.52]],
   ],
   liner: [ // fyra skorstenar och två master, för en stor ångare
     [[-0.82, -0.14], [0.86, -0.14], [0.76, -0.4], [-0.72, -0.4]], [[-0.56, -0.12], [0.5, -0.12], [0.44, 0.04], [-0.5, 0.04]], // skrovet och däcken
@@ -59,20 +48,33 @@ const SILUETTER = {
     [[0.6, -0.2], [0.84, -0.5], [0.52, -0.5], [0.52, -0.2]],
     ...[[-0.48, 0.2], [-0.02, 0.2], [0.34, 0.14]].map(([x, r]) => Array.from({ length: 16 }, (_, i) => [x + r * Math.cos(i * Math.PI / 8), r - 0.54 + r * Math.sin(i * Math.PI / 8)])),
   ],
-  plane: [
-    [[0.66, 0.05], [0.72, 0], [0.66, -0.05], [0.4, -0.12], [-0.72, -0.05], [-0.72, 0.05], [0.4, 0.12]], // kroppen
-    [[0.14, 0.86], [0.38, 0.86], [0.38, -0.86], [0.14, -0.86]], // vingen
-    [[-0.72, 0.28], [-0.54, 0.28], [-0.5, -0.28], [-0.72, -0.28]], // stjärten
-  ],
+};
+/** En figur ur js/figurer-farder.js, krympt till längden 1 och med mitten på platsen. */
+const fard = namn => fig => {
+  const hel = new THREE.Group();
+  FARDER[namn](hel);
+  const { min, max } = new THREE.Box3().setFromObject(hel), langd = max.x - min.x;
+  hel.scale.setScalar(1 / langd); hel.position.x = -(min.x + max.x) / 2 / langd;
+  fig.add(hel);
 };
 /** Figurer i 3D (#4904) i stället för en bricka med siluett: figurens namn i track och funktionen som bygger den, med längden på skärmen (px, bred och smal skärm). mark: går på land, är hög i stället för lång (px är höjden) och vänder sig lite mot betraktaren. */
 const FIGURER_3D = {
   junk: { bygg: skattskepp, px: [104, 76] },
   walker: { bygg: vandraren, px: [72, 62], mark: true },
   liner: { bygg: atlantangare, px: [96, 80], hog: 0.45 }, // hog: höjden över platsen i figurens längder, annars 0,95
+  'square-caravel': { bygg: fard('square-caravel'), px: [96, 72], hog: 0.75 },
+  'castled-carrack': { bygg: fard('castled-carrack'), px: [96, 72], hog: 0.8 },
+  'ortelius-carrack': { bygg: fard('ortelius-carrack'), px: [96, 72], hog: 0.85 },
+  'hokulea-canoe': { bygg: fard('hokulea-canoe'), px: [96, 72], hog: 0.8 },
+  'agamemnon-cable-ship': { bygg: fard('agamemnon-cable-ship'), px: [92, 66], hog: 0.65 },
+  'niagara-cable-frigate': { bygg: fard('niagara-cable-frigate'), px: [92, 66], hog: 0.6 },
+  'anglia-cable-steamer': { bygg: fard('anglia-cable-steamer'), px: [88, 62], hog: 0.5 },
+  'colonia-cable-steamer': { bygg: fard('colonia-cable-steamer'), px: [88, 62], hog: 0.55 },
+  'silver-monoplane': { bygg: fard('silver-monoplane'), px: [66, 54], hog: 0.5, uppifran: true }, // uppifran: ses snett uppifrån, med nosen längs kursen
+  'southern-cross-trimotor': { bygg: fard('southern-cross-trimotor'), px: [72, 58], hog: 0.5, uppifran: true },
 };
 const NARA = [430, 270], NARA_AVSTAND = R * 1.32, NARA_VY = Math.PI + 0.9; // en kollision på nära håll: figurens längd på skärmen, och hur den vänds så att styrbords bog syns
-const VRIDS = new Set(['plane']), TILL_LANDS = new Set(['walker', 'rider', 'train']);
+const TILL_LANDS = new Set(['walker', 'rider', 'train']);
 const STRECK = 0.045; // ett streck och en lucka i en omstridd väg (radianer, cirka 290 km)
 
 export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) {
@@ -115,7 +117,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       const { langd: l } = ruttVid(rader, timmeVid(takt, ms)), [a, b] = [l - 0.02, l + 0.02].map(x => ruttVid(rader, null, Math.max(0, Math.min(langd, x))));
       return [((b.lon - a.lon + 540) % 360 - 180) * Math.cos((a.lat + b.lat) * Math.PI / 360), b.lat - a.lat];
     };
-    const figur = tredje && Object.assign(figur3d(krock ? krock.bygg : tredje.bygg, { globe, grupp, mark: tredje.mark }), { vrid: vridningar(kurs, slut), px: tredje.px, hog: tredje.hog ?? 0.95, mark: tredje.mark });
+    const figur = tredje && Object.assign(figur3d(krock ? krock.bygg : tredje.bygg, { globe, grupp, mark: tredje.mark }), { vrid: vridningar(kurs, slut, tredje.uppifran && { mest: Math.PI / 2, hall: 0 }), px: tredje.px, hog: tredje.hog ?? 0.95, mark: tredje.mark, lut: tredje.uppifran ? 1.3 : 0.45 });
     // Figuren är en rund bricka med en siluett, lagd mot klotet med norr uppåt. Den är förstorad och lika stor på skärmen i alla zoomlägen
     const bricka = new THREE.Group();
     const siluett = !tredje && new THREE.ShapeGeometry(SILUETTER[sort].map(d => new THREE.Shape(d.map(([x, y]) => new THREE.Vector2(x, y)))));
@@ -123,7 +125,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       .map(([geo, f], i) => { const m = new THREE.Mesh(geo, material(farg(f), { side: THREE.DoubleSide, depthTest: true })); m.renderOrder = 6 + i + nr * 3; m.position.z = i * 0.02; bricka.add(m); return m; });
     grupp.add(linje, bricka);
     const kvar = rader.at(-1)[TIMME] > framme; // figuren har gått vidare när berättelsen fortsätter efter målet
-    return { rader, langd, antal, ror, px: 0, linje, bricka, figur, delar, vrids: VRIDS.has(sort), borta: gone != null ? tidForTimme(takt, gone) : kvar ? tidForTimme(takt, framme) : Infinity,
+    return { rader, langd, antal, ror, px: 0, linje, bricka, figur, delar, borta: gone != null ? tidForTimme(takt, gone) : kvar ? tidForTimme(takt, framme) : Infinity,
       ivag: tidForTimme(takt, rader.findLast((r, i) => rader.slice(0, i + 1).every(x => x[LAT] === rader[0][LAT] && x[LON] === rader[0][LON]))[TIMME]) };
   });
   const skyltar = places.map(p => {
@@ -150,7 +152,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
   return {
     egenKlocka: true, kortRuta: true, glesa: true, langKlocka: !start && startYear === undefined, utanSken: !!quiet, utanKort: !!quiet,
     rita(ms) {
-      const timme = timmeVid(takt, ms), px = pixel(), radie = (mots ? 14 : 17) * px, gap = (mots ? 15.5 : 19) * px / R; // gap: brickornas avstånd till en gemensam start eller ett gemensamt mål
+      const timme = timmeVid(takt, ms), px = pixel(), radie = (mots ? 14 : 17) * px;
       for (const r of rutter) {
         const lage = ruttVid(r.rader, timme);
         if (frame && Math.abs(px / r.px - 1) > 0.06) {
@@ -161,18 +163,16 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
         r.linje.kant?.geometry.setDrawRange(0, r.linje.geometry.drawRange.count);
         // Linjen bleknar när förbindelsen gör det (kolumnen signal: 1 fungerar, 0 tyst)
         r.linje.material.color.copy(farger.tyst).lerp(farger.linje, lage.rad[SIGNAL] ?? 1);
-        // Figurer som startar på samma plats ritas intill varandra, så att båda syns, och likaså när de möts
+        // Figurer som startar på samma plats ritas intill varandra, så att båda syns, och likaså när de möts: en dryg halv figur från platsen (gap)
+        const gap = r.figur ? r.figur.px[smal() ? 1 : 0] * 0.54 / globe.pxPerR() / R : (mots ? 15.5 : 19) * px / R; // 3D-figuren mäts vid klotets yta
         const ritad = rutter.length > 1 ? ruttVid(r.rader, null, mots ? Math.min(lage.langd, r.langd - gap) : Math.max(lage.langd, gap)) : lage;
         const p = latLonToVec3(ritad.lat, ritad.lon, R * (frame ? 1.001 : 1.012)), upp = p.clone().normalize();
         const ost = new THREE.Vector3(0, 1, 0).cross(upp).normalize(), norr = upp.clone().cross(ost);
         r.mitt = upp.clone().multiplyScalar(R);
         r.bricka.matrixAutoUpdate = false;
         r.bricka.matrix.makeBasis(ost, norr, upp).scale(new THREE.Vector3(radie, radie, radie)).setPosition(p);
-        if (r.vrids) {
-          const kurs = punkt(ruttVid(r.rader, null, Math.min(r.langd, ritad.langd + 0.01))).sub(punkt(ruttVid(r.rader, null, Math.max(0, ritad.langd - 0.01))));
-          r.delar[2].rotation.z = Math.atan2(kurs.dot(norr), kurs.dot(ost));
-        } else if (!r.figur) r.delar[2].scale.x = ritad.ostut ? 1 : -1;
-        if (quiet && !r.vrids && !r.figur) { // vågrätt i bilden: nära klotets kant skulle fartyget annars luta, och se ut att sjunka
+        if (!r.figur) r.delar[2].scale.x = ritad.ostut ? 1 : -1;
+        if (quiet && !r.figur) { // vågrätt i bilden: nära klotets kant skulle fartyget annars luta, och se ut att sjunka
           const y = v => globe.group.localToWorld(p.clone().addScaledVector(v, radie)).project(globe.camera).y, y0 = globe.group.localToWorld(p.clone()).project(globe.camera).y;
           r.delar[2].rotation.z = Math.atan2(y0 - y(ost), y(norr) - y0);
         }
@@ -181,7 +181,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
         if (r.figur) {
           const k = krock ? inne(ms) : 0, langd = r.figur.px[smal() ? 1 : 0], fri = smal() && friYta?.(), stor = fri ? Math.min(NARA[1], (fri[1] - fri[0]) * 0.95) : NARA[0], v0 = r.figur.vrid(ms), v = r.figur.mark ? v0 - 0.5 * Math.cos(v0) : v0; // den som går vänder sig lite mot betraktaren
           if (krock) { krock.rita(ms, k); narhet = k; r.linje.material.opacity = 0.95 * (1 - mjuk(0.1, 0.5, k)); }
-          r.figur.placera(p, langd * (stor / langd) ** k, v + (NARA_VY - v) * k, 0.45 + 0.13 * k, 0.6 + 0.6 * k); r.figur.tona(syns);
+          r.figur.placera(p, langd * (stor / langd) ** k, v + (NARA_VY - v) * k, r.figur.lut + 0.13 * k, 0.6 + 0.6 * k); r.figur.tona(syns);
         }
         for (const d of r.delar) d.material.opacity = syns;
       }
@@ -210,7 +210,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
         const t = globe.project(r.figur.topp()), x = Math.min(p.x, t.x) - b * 0.26, y = Math.min(p.y, t.y);
         return { ...p, bredvid: true, ruta: { x, y, b: Math.abs(p.x - t.x) + b * 0.52, h: Math.abs(p.y - t.y) + 6 } };
       }
-      return { ...p, ruta: b ? { x: p.x - b / 2, y: p.y - h, b, h: h + 6 } : { x: p.x - 16, y: p.y - 16, b: 32, h: 32 } };
+      return { ...p, bredvid: !!b, ruta: b ? { x: p.x - b / 2, y: p.y - h, b, h: h + 6 } : { x: p.x - 16, y: p.y - 16, b: 32, h: 32 } };
     }),
     /** De synliga figurernas lägen på klotet, för proven. */
     figurer: () => rutter.filter(r => r.bricka.visible).map(r => r.figur?.mitt() ?? new THREE.Vector3().setFromMatrixPosition(r.bricka.matrix)),
@@ -219,7 +219,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       if (frame) return { ram, ruta: { west: frame[0], south: frame[1], east: frame[2], north: frame[3] } };
       if (camera) {
         const k = kameraVid(camera, timmeVid(takt, ms));
-        return { ...k, zoom: smal() ? Math.max(0.8, k.zoom * 0.8) : k.zoom, utanMarkorer: mots };
+        return { ...k, zoom: smal() ? Math.max(0.8, k.zoom * 0.8) : k.zoom, utanMarkorer: mots || rutter.some(r => r.figur) };
       }
       const v = vy(timmeVid(takt, ms)), { mitt } = v, bredd = Math.max(MINST, v.bredd) * MARGINAL;
       // Den fria bredden: hela i smal skärm, annars mellan spelarens ruta och faktarutan (cirka 410 px på var sida)

@@ -432,12 +432,31 @@ test('Zheng Hes sjunde resa: datumen följer källan, vägen är data/routes och
 });
 
 test('3D-figuren i rutten vänds aldrig så långt att siluetten försvinner, och svänger utan att hoppa (#4904)', () => {
-  const kurs = ms => (ms < 1000 ? [1, 0] : ms < 2000 ? [0, 1] : ms < 3000 ? [-0.1, -1] : ms < 4000 ? [-1, 0] : [0, 0]); // öster, norr, nästan söder, väster, still
-  const v = vridningar(kurs, 5000), nara = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} är inte ${b}`);
-  nara(v(300), 0); nara(v(1500), 0.6); nara(v(3700), Math.PI); nara(v(5000), Math.PI);
-  assert.ok(v(2500) < 0); // nästan rakt söderut: den byter inte sida
+  const kurs = ms => (ms < 1000 ? [1, 0] : ms < 2000 ? [0, 1] : ms < 4000 ? [-0.1, -1] : ms < 5000 ? [-1, 0] : [0, 0]); // öster, norr, nästan söder, väster, still
+  const v = vridningar(kurs, 6000), nara = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} är inte ${b}`);
+  nara(v(300), 0); nara(v(1500), 0.6); nara(v(4700), Math.PI); nara(v(6000), Math.PI);
+  assert.ok(v(2900) < 0); // nästan rakt söderut: den byter inte sida
   let forra = v(0);
-  for (let ms = 10; ms <= 5000; ms += 10) { const nu = v(ms); assert.ok(Math.abs(nu - forra) < 0.1, `hopp vid ${ms} ms`); forra = nu; }
+  for (let ms = 10; ms <= 6000; ms += 10) { const nu = v(ms); assert.ok(Math.abs(nu - forra) < 0.1, `hopp vid ${ms} ms`); forra = nu; }
+  const krok = vridningar(ms => (ms > 3000 && ms < 4000 ? [-1, 0] : [1, 0]), 8000); // en kort krök åt andra hållet
+  for (let ms = 0; ms <= 8000; ms += 100) nara(krok(ms), 0);
+});
+
+test('3D-figurerna snurrar inte: de byter sida högst en gång på två sekunder, och vänder lugnt (#4904)', () => {
+  for (const m of animationer.filter(x => x.scene === 'rutt')) {
+    const tr = las(m.track), takt = tr.pace?.map(([at, hour]) => ({ at, hour })) ?? m.steps;
+    tr.figures.forEach((_, nr) => {
+      const rader = tr.rows.filter(r => r[0] === nr), langd = ruttLangd(rader), v = vridningar(ms => {
+        const { langd: l } = ruttVid(rader, timmeVid(takt, ms)), [a, b] = [l - 0.02, l + 0.02].map(x => ruttVid(rader, null, Math.max(0, Math.min(langd, x))));
+        return [((b.lon - a.lon + 540) % 360 - 180) * Math.cos((a.lat + b.lat) * Math.PI / 360), b.lat - a.lat];
+      }, m.duration);
+      let byte = -Infinity;
+      for (let ms = 40; ms <= m.duration; ms += 40) {
+        assert.ok(Math.abs(v(ms) - v(ms - 40)) <= 3.6 * 40 / 1000, `${m.event}: för snabb vändning vid ${ms} ms`);
+        if (Math.sign(Math.cos(v(ms))) !== Math.sign(Math.cos(v(ms - 40)))) { assert.ok(ms - byte >= 2000, `${m.event}: snurrar vid ${ms} ms`); byte = ms; }
+      }
+    });
+  }
 });
 
 test('rutterna går att följa: texterna hinner läsas, figuren går lagom fort och stannar vid platserna (#4901)', () => {
