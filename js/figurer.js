@@ -15,7 +15,6 @@ import { ui } from './i18n.js';
 import { FARDER, vasa } from './figurer-farder.js';
 import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
 import { uppfinningar } from './figurer-uppfinningar.js';
-import { skulpturer } from './figurer-skulpturer.js';
 import { uppfinningarA } from './figurer-uppf-a.js';
 import { restRymd } from './figurer-rest-rymd.js';
 import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
@@ -366,7 +365,6 @@ for (const f of [
   uppfinningarA,
   uppfinningarB,
   uppfinningarC,
-  skulpturer,
   restRymd,
   restBygg,
   restOvrigt,
