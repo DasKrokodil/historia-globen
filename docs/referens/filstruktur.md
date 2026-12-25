@@ -62,7 +62,7 @@ js/himlaklot.js          månen och Mars som små klot i rymddialogen, med landn
 js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå klotet på belagd sjöfärd, puls, Följ skeppet och pärla längs bågarna; hämtas bara med provläget (#4494)
 js/figurer-rest-*.js  fler figurformer till provläget 3D-figurer: rymdfarkoster, byggnader och övrigt (#4695)
 js/figurer-kanda.js  figurformer till kända händelser (#4695)
-js/figurer-serier-a.js  figurformer till serierna om buddhismen, mynten, tryckkonsten och skriften (#4904)
+js/figurer-serier-a.js  figurformer till serierna om buddhismen, mynten, tryckkonsten, skriften, observatorierna, fotbollen, olympiska spelen och vaccinen (#4904)
 js/animationer/seriefigur.js  ställer händelsens 3D-figur vid platsen som senast tändes i en serie (#4904)
 js/figurer-delar.js       byggdelarna till 3D-figurerna (del med mörk kant, låda, stolpe, halvklot), delas av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js

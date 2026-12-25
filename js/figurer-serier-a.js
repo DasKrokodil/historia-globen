@@ -1,4 +1,4 @@
-// Provläget 3D-figurer och serierna i ?prova=animationer (#4904): föremålen och byggnaderna i serierna om buddhismen, mynten, tryckkonsten och skriften.
+// Provläget 3D-figurer och serierna i ?prova=animationer (#4904): föremålen och byggnaderna i serierna om buddhismen, mynten, tryckkonsten, skriften, observatorierna, fotbollen, olympiska spelen och vaccinen.
 // Samma regler som i figurer.js: +y upp, +z fram, basen i y = 0, bredden ungefär 1. Förenklade former efter händelsernas källor och bilder;
 // illustrationer, inga rekonstruktioner. Skrivtecken ritas som streck, aldrig som påhittad text. Källorna står i docs/beslut/2026-12-25-figurer-i-serierna-4904.md.
 import { THREE } from './globe.js';
@@ -281,6 +281,159 @@ export function serierA({ stenDel, lada, stolpe, halvklot }) {
         const m = stenDel(g, new THREE.TorusGeometry(0.075, 0.016, 5, 16), 0x3b2813, x, 0.095, 0, false); m.rotation.x = Math.PI / 2;
         box(g, 0.03, 0.012, 0.07, 0x3b2813, x, 0.095, 0, false);
       }
+    },
+
+    // Maragha: murkvadranten, en graderad fjärdedelscirkel av koppar på en mur, med siktarm
+    'wall-quadrant'(fig) {
+      bas(fig, 1.15, 0.45, 0x9a8f80);
+      box(fig, 1.02, 1.0, 0.16, 0xc9a77a, 0, 0.57, -0.06);
+      const g = grupp(fig, -0.42, 0.98, 0.04), koppar = 0xb8683a;
+      const bage = stenDel(g, new THREE.RingGeometry(0.68, 0.8, 24, 1, -Math.PI / 2, Math.PI / 2), koppar, 0, 0, 0, false); bage.material.side = THREE.DoubleSide;
+      box(g, 0.05, 0.8, 0.03, koppar, 0, -0.4, 0); box(g, 0.8, 0.05, 0.03, koppar, 0.4, 0, 0);
+      for (let i = 1; i < 12; i++) { const v = -i * Math.PI / 24; box(g, 0.07, 0.014, 0.012, MORKT, Math.cos(v) * 0.75, Math.sin(v) * 0.75, 0.012, false).rotation.z = v; }
+      const arm = grupp(g, 0, 0, 0.04); arm.rotation.z = -0.75; box(arm, 0.86, 0.035, 0.03, MASSING, 0.4, 0, 0);
+      stenDel(g, stolpe(0.045, 0.045, 0.06, 12), MORKT, 0, 0, 0.05, false).rotation.x = Math.PI / 2;
+    },
+    // Gaocheng: avsmalnande torn av sten och tegel med två små hus överst, en vågrät stång mellan dem och en lång stenskala på marken
+    'gnomon-tower'(fig) {
+      const tegel = 0xa88a72;
+      box(fig, 1.0, 0.05, 1.3, 0x8f9a68, 0, 0.025, 0.12);
+      tak(fig, 0.86, 0.6, 0.62, tegel, 0, 0.36, -0.12);
+      box(fig, 0.12, 0.6, 0.06, 0x4c3a30, 0, 0.35, 0.27, false).rotation.x = -0.2;
+      for (const s of [-1, 1]) { box(fig, 0.2, 0.16, 0.28, 0xc06a48, s * 0.19, 0.75, -0.12); tak(fig, 0.32, 0.12, 0.1, 0x59636a, s * 0.19, 0.88, -0.12); }
+      stenDel(fig, stolpe(0.016, 0.016, 0.2, 6), MORKT, 0, 0.74, 0, false).rotation.z = Math.PI / 2;
+      box(fig, 0.13, 0.05, 0.62, 0xd9d3c4, 0, 0.075, 0.5);
+      box(fig, 0.03, 0.012, 0.6, 0x5f7f92, 0, 0.105, 0.5, false);
+    },
+    // Jaipur: det stora soluret, en lutande mur med trappa och en liten paviljong överst, mellan två böjda skalor
+    'giant-sundial'(fig) {
+      const sten = 0xd9a56a, vit = 0xf0e4c8;
+      box(fig, 1.3, 0.05, 0.8, 0xb98a5c, 0, 0.025);
+      platt(fig, [[-0.62, 0.05], [0.42, 0.05], [0.42, 0.92], [0.3, 0.92]], 0.15, sten);
+      for (let i = 0; i < 9; i++) box(fig, 0.05, 0.03, 0.09, vit, -0.52 + i * 0.09, 0.15 + i * 0.085, 0, false);
+      for (const x of [-0.24, 0.02, 0.26]) box(fig, 0.08, x < -0.1 ? 0.14 : 0.26, 0.16, 0x7c4a2a, x, x < -0.1 ? 0.12 : 0.18, 0, false);
+      for (const [x, z] of [[0.31, -0.05], [0.31, 0.05], [0.41, -0.05], [0.41, 0.05]]) box(fig, 0.02, 0.12, 0.02, vit, x, 0.98, z, false);
+      stenDel(fig, halvklot(0.085), vit, 0.36, 1.04, 0, false);
+      for (const s of [-1, 1]) {
+        const skala = stenDel(fig, new THREE.TorusGeometry(0.34, 0.05, 6, 16, Math.PI / 2), vit, -0.02, 0.4, s * 0.06, false);
+        skala.rotation.y = s * -Math.PI / 2; skala.rotation.z = -Math.PI / 2; skala.scale.z = 2.2;
+      }
+    },
+    // Kap: observatoriets huvudbyggnad från 1828, i grekisk nyklassisk stil
+    'temple-observatory'(fig) {
+      bas(fig, 1.25, 0.65, 0x8f9a68, 0.05);
+      box(fig, 1.1, 0.38, 0.36, VITT, 0, 0.24, -0.08);
+      for (const x of [-0.4, 0.4]) for (const dx of [-0.07, 0.07]) box(fig, 0.06, 0.13, 0.01, 0x54636e, x + dx, 0.26, 0.105, false);
+      box(fig, 0.5, 0.05, 0.24, 0xd9d3c4, 0, 0.075, 0.18);
+      for (let i = 0; i < 4; i++) stenDel(fig, stolpe(0.026, 0.032, 0.32, 10), VITT, -0.195 + i * 0.13, 0.26, 0.24);
+      box(fig, 0.5, 0.05, 0.24, VITT, 0, 0.445, 0.18);
+      platt(fig, [[-0.27, 0], [0.27, 0], [0, 0.13]], 0.26, VITT, 0, 0.47, 0.18);
+      box(fig, 1.14, 0.04, 0.4, 0xc9c2b0, 0, 0.45, -0.08);
+    },
+    // Kodaikanal: kikare som fotograferar solen, och solens skiva med fläckar på en plåt bredvid
+    'sun-camera'(fig) {
+      bas(fig, 1.2, 0.5, SOCKEL);
+      stenDel(fig, stolpe(0.05, 0.1, 0.42, 10), 0x4a4f55, -0.26, 0.28, 0);
+      const g = grupp(fig, -0.26, 0.6, 0); g.rotation.z = -0.75;
+      stenDel(g, stolpe(0.095, 0.075, 0.72, 14), MASSING, 0, 0.06, 0); stenDel(g, stolpe(0.115, 0.115, 0.06, 14), SVART, 0, 0.44, 0, false);
+      box(g, 0.2, 0.16, 0.2, TRA, 0, -0.36, 0);
+      box(fig, 0.5, 0.5, 0.03, SVART, 0.33, 0.34, 0.12).rotation.x = -0.1;
+      const skiva = grupp(fig, 0.33, 0.34, 0.142); skiva.rotation.x = -0.1;
+      stenDel(skiva, new THREE.CircleGeometry(0.2, 28), 0xf2c35a, 0, 0, 0, false);
+      for (const [x, y, r] of [[-0.07, 0.05, 0.022], [-0.03, 0.06, 0.013], [0.08, -0.06, 0.018]]) stenDel(skiva, new THREE.CircleGeometry(r, 10), MORKT, x, y, 0.004, false);
+    },
+    // H.E.S.S.: stor skål av många små runda speglar i en stålställning, med kameran på armar framför
+    'mirror-telescope'(fig) {
+      const stal = 0x8d959b;
+      stenDel(fig, stolpe(0.44, 0.46, 0.04, 24), 0xb98a5c, 0, 0.02, 0);
+      for (const s of [-1, 1]) { box(fig, 0.05, 0.56, 0.05, stal, s * 0.46, 0.3, 0); box(fig, 0.05, 0.05, 0.6, stal, s * 0.46, 0.06, 0); }
+      box(fig, 0.9, 0.05, 0.05, stal, 0, 0.06, -0.28);
+      const g = grupp(fig, 0, 0.6, 0); g.rotation.x = -0.45;
+      stenDel(g, stolpe(0.42, 0.42, 0.04, 20), 0x4a4f55, 0, 0, -0.06).rotation.x = Math.PI / 2;
+      for (let r = 0; r < 4; r++) for (let i = 0, n = r ? r * 6 : 1; i < n; i++) {
+        const v = i / n * Math.PI * 2, a = r * 0.12, sp = stenDel(g, stolpe(0.055, 0.055, 0.02, 12), r % 2 ? 0xbfe0ee : 0xdff0f6, Math.cos(v) * a, Math.sin(v) * a, -0.03 + a * a * 0.45, false); sp.rotation.x = Math.PI / 2;
+      }
+      for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+        const arm = stenDel(g, stolpe(0.011, 0.011, 0.68, 6), stal, x * 0.17, y * 0.17, 0.28, false);
+        arm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-x * 0.24, -y * 0.24, 0.6).normalize());
+      }
+      box(g, 0.16, 0.16, 0.12, 0x33383d, 0, 0, 0.6);
+    },
+
+    // Copa América: silverprydnaden köptes 1916 och står på en träsockel i tre steg
+    'tiered-trophy'(fig) {
+      for (const [r, h, y] of [[0.36, 0.13, 0.065], [0.3, 0.13, 0.195], [0.24, 0.13, 0.325]]) stenDel(fig, stolpe(r, r, h, 20), TRA, 0, y, 0);
+      for (let k = 0; k < 3; k++) for (let i = -1; i < 2; i++) { const v = i * 0.6, r = 0.36 - k * 0.06; box(fig, 0.1, 0.07, 0.012, SILVER, Math.sin(v) * r, 0.065 + k * 0.13, Math.cos(v) * r, false).rotation.y = v; }
+      svarv(fig, [[0.13, 0], [0.05, 0.08], [0.05, 0.16], [0.17, 0.26], [0.2, 0.42], [0.12, 0.54], [0.15, 0.62]], SILVER, 0.39).material.side = THREE.DoubleSide;
+      for (const s of [-1, 1]) stenDel(fig, new THREE.TorusGeometry(0.1, 0.018, 6, 16), SILVER, s * 0.22, 0.75, 0, false);
+    },
+    // Asiatiska mästerskapet: den första pokalen var en skål på rund svart fot
+    'bowl-trophy'(fig) {
+      bas(fig, 0.7, 0.5);
+      stenDel(fig, stolpe(0.24, 0.27, 0.22, 24), SVART, 0, 0.18, 0);
+      for (const v of [-0.7, 0, 0.7]) box(fig, 0.1, 0.08, 0.012, SILVER, Math.sin(v) * 0.262, 0.18, Math.cos(v) * 0.262, false).rotation.y = v;
+      svarv(fig, [[0.12, 0], [0.05, 0.07], [0.06, 0.14], [0.26, 0.24], [0.38, 0.4], [0.4, 0.5], [0.37, 0.5], [0.24, 0.29], [0, 0.22]], SILVER, 0.29, 24).material.side = THREE.DoubleSide;
+    },
+    // Afrikanska mästerskapet 1980–2000: cylinder med ringar, trekantiga handtag och fyrkantig fot. Kartan på cylindern är utelämnad.
+    'cylinder-trophy'(fig) {
+      box(fig, 0.56, 0.16, 0.56, TRA, 0, 0.08); box(fig, 0.4, 0.06, 0.4, GULD, 0, 0.19);
+      stenDel(fig, stolpe(0.19, 0.19, 0.72, 24), GULD, 0, 0.58, 0);
+      for (const s of [-1, 1]) { const h = platt(fig, [[0, 0], [0.24, 0.42], [0, 0.42], [0, 0.34], [0.1, 0.34], [0, 0.14]], 0.05, MASSING, s * 0.18, 0.44, 0); if (s < 0) h.rotation.y = Math.PI; }
+      for (const [x, y] of [[-0.1, 0.72], [0, 0.72], [0.1, 0.72], [-0.05, 0.67], [0.05, 0.67]]) stenDel(fig, new THREE.TorusGeometry(0.042, 0.009, 5, 16), MORKT, x, y, 0.2, false);
+    },
+    // Fotbollsmål med nät och en boll med mörka fält
+    'football-goal'(fig) {
+      bas(fig, 1.25, 0.8, GRONT, 0.05);
+      for (const x of [-0.52, 0.52]) stenDel(fig, stolpe(0.022, 0.022, 0.72, 8), VITT, x, 0.41, 0, false);
+      stenDel(fig, stolpe(0.022, 0.022, 1.08, 8), VITT, 0, 0.77, 0, false).rotation.z = Math.PI / 2;
+      const nat = 0xd8dcd6;
+      for (let i = 0; i < 9; i++) box(fig, 0.008, 0.76, 0.008, nat, -0.48 + i * 0.12, 0.41, -0.15, false).rotation.x = 0.4;
+      for (let i = 0; i < 6; i++) box(fig, 1.0, 0.008, 0.008, nat, 0, 0.1 + i * 0.125, -0.28 + i * 0.053, false);
+      stenDel(fig, new THREE.SphereGeometry(0.17, 18, 14), VITT, 0.16, 0.22, 0.2, false);
+      const riktning = new THREE.Vector3(), fram = new THREE.Vector3(0, 0, 1);
+      for (const [x, y, z] of [[0, 0.1, 1], [0.85, 0.35, 0.45], [-0.85, 0.35, 0.45], [0, 1, 0.35], [0.5, -0.75, 0.5], [-0.5, -0.75, 0.5]]) {
+        const f = stenDel(fig, new THREE.CircleGeometry(0.058, 5), SVART, 0, 0, 0, false); riktning.set(x, y, z).normalize();
+        f.position.set(0.16, 0.22, 0.2).addScaledVector(riktning, 0.168); f.quaternion.setFromUnitVectors(fram, riktning);
+      }
+    },
+
+    // Olympia: löparbana av packad lera mellan gräsvallar, med startlinje av sten och det välvda valvet in
+    'ancient-stadium'(fig) {
+      const g = grupp(fig, 0, 0.2, 0); g.rotation.x = 0.45; // lutad mot betraktaren, så att banan syns
+      box(g, 1.3, 0.05, 0.86, 0x8f9a58, 0, 0.025);
+      box(g, 1.16, 0.02, 0.34, 0xd6ad78, 0, 0.06, 0.06, false);
+      for (const [z, h] of [[-0.29, 0.24], [0.37, 0.04]]) platt(g, [[-0.62, 0], [0.62, 0], [0.56, h], [-0.56, h]], 0.24, 0x7f9a58, 0, 0.05, z);
+      for (const x of [-0.42, 0.44]) box(g, 0.035, 0.03, 0.34, VITT, x, 0.075, 0.06, false);
+      for (const x of [-0.03, 0.12]) box(g, 0.13, 0.08, 0.05, 0xd9d3c4, x, 0.33, -0.27);
+      for (const z of [-0.06, 0.18]) box(g, 0.09, 0.26, 0.09, 0xc9bca0, -0.58, 0.18, z);
+      const valv = stenDel(g, new THREE.TorusGeometry(0.12, 0.045, 6, 14, Math.PI), 0xc9bca0, -0.58, 0.31, 0.06); valv.rotation.y = Math.PI / 2;
+    },
+    // Aten 1896: segrarens silvermedalj och olivkvist
+    'medal-branch'(fig) {
+      bas(fig, 1.0, 0.4);
+      stenDel(fig, stolpe(0.27, 0.27, 0.05, 30), SILVER, -0.17, 0.36, 0).rotation.x = Math.PI / 2;
+      stenDel(fig, new THREE.TorusGeometry(0.235, 0.014, 5, 30), 0x8a9096, -0.17, 0.36, 0.03, false);
+      const g = grupp(fig, 0.3, 0.09, 0.04); g.rotation.z = -0.12;
+      stenDel(g, stolpe(0.012, 0.02, 0.86, 6), 0x6b5a34, 0, 0.42, 0, false);
+      for (let i = 0; i < 7; i++) for (const s of [-1, 1]) { const b = stenDel(g, new THREE.SphereGeometry(0.095, 8, 6), i % 2 ? 0x6f8a4a : 0x86a05c, s * 0.075, 0.2 + i * 0.1, 0, false); b.scale.set(1, 0.32, 0.2); b.rotation.z = s * 0.7; }
+      for (const [x, y] of [[0.05, 0.35], [-0.05, 0.56]]) stenDel(g, new THREE.SphereGeometry(0.03, 8, 6), 0x39422a, x, y, 0.04, false);
+    },
+    // Antwerpen 1920: flaggan med fem ringar hissas för första gången
+    'ring-flag'(fig) {
+      bas(fig, 0.7, 0.4);
+      stenDel(fig, stolpe(0.02, 0.026, 1.2, 8), TRA, -0.46, 0.66, 0); stenDel(fig, new THREE.SphereGeometry(0.04, 8, 6), GULD, -0.46, 1.28, 0, false);
+      box(fig, 0.96, 0.6, 0.02, VITT, 0.03, 0.92, 0);
+      for (const [x, y, f] of [[-0.24, 0.97, 0x1f6fb5], [0.03, 0.97, SVART], [0.3, 0.97, 0xc8372d], [-0.105, 0.86, 0xe0a92e], [0.165, 0.86, 0x2e8b45]]) stenDel(fig, new THREE.TorusGeometry(0.108, 0.016, 6, 24), f, x, y, 0.022, false);
+    },
+
+    // Haffkines vaccin: medicinflaska med kork och etikett utan text, och ett litet glas bredvid
+    'vaccine-bottle'(fig) {
+      bas(fig, 0.95, 0.5, TRA);
+      svarv(fig, [[0, 0], [0.21, 0], [0.22, 0.03], [0.22, 0.5], [0.17, 0.6], [0.075, 0.66], [0.075, 0.78], [0.095, 0.8], [0.095, 0.83]], 0x7a4a22, 0.07, 22);
+      stenDel(fig, stolpe(0.07, 0.06, 0.1, 12), 0xd0a878, 0, 0.94, 0, false);
+      const lapp = stenDel(fig, new THREE.CylinderGeometry(0.225, 0.225, 0.24, 18, 1, true, -1, 2), PAPPER, 0, 0.36, 0, false); lapp.material.side = THREE.DoubleSide;
+      for (const y of [0.42, 0.36, 0.3]) box(fig, 0.17, 0.016, 0.01, MORKT, 0, y, 0.226, false);
+      stenDel(fig, stolpe(0.07, 0.06, 0.24, 14), 0xc6dfe2, 0.34, 0.19, 0.08); stenDel(fig, stolpe(0.072, 0.066, 0.1, 14), 0xe0c98a, 0.34, 0.13, 0.08, false);
     },
   };
 }

@@ -71,7 +71,9 @@ export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut 
       f.kropp.rotation.y = f.vrid - SNURR * (1 - upp);
       if (s) {
         const [x, y] = plats(f, i, px, halv, hojd);
-        f.stall.position.set(x, y, stor * 0.8);
+        // Figuren står framför kartan: längs kamerans siktlinje, annars skjuts den utåt vid kartans kant
+        const fram = stor * 0.8, oga = s.plan.worldToLocal(globe.camera.getWorldPosition(new THREE.Vector3())), del = fram / oga.z;
+        f.stall.position.set(x + (oga.x - x) * del, y + (oga.y - y) * del, fram);
         f.stall.rotation.x = LUTAR;
         const [dx, dy] = [x - f.xy[0], y + 4 * px - f.xy[1]];
         streck.visible = f.stall.visible && upp > 0.5;
