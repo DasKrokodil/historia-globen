@@ -15,6 +15,7 @@ const SCENER = {
   manskugga: () => import('./animationer/manskugga.js'),
   skugga: () => import('./animationer/skugga.js'),
   vag: () => import('./animationer/vag.js'),
+  omraden: () => import('./animationer/omraden.js'),
   rutt: () => import('./animationer/rutt.js'),
   komet: () => import('./animationer/komet.js'),
   meteor: () => import('./animationer/meteor.js'),
