@@ -36,7 +36,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   const vinklar = [linje('--lamp', 15, 0.22, BAGE), linje('--lamp', 15, 0.22, BAGE)]; // vid pinnens topp och vid jordens mitt
 
   const vid = exaggerate * ratt, forst = pinnen(vid, RADIE, PINNE), brak = `1/${antal}`;
-  const syene = s.skylt(0, RADIE, namn[0], '', 10, 14), alexandria = s.skylt(...forst.fot, namn[1], '', -20, 34), sist = s.skylt(...pinnen(ratt, RADIE, PINNE).fot, namn[1], '', -14, -12), syeneSist = s.skylt(0, RADIE, namn[0], '', 10, -12); // först den förstorade vinkeln, sist den rätta med skyltarna ovanför varvet
+  const syene = s.skylt(0, RADIE - 5, namn[0], '', 10, 26), alexandria = s.skylt(...forst.fot, namn[1], '', -20, 34), sist = s.skylt(...pinnen(ratt, RADIE, PINNE).fot, namn[1], '', -14, -12), syeneSist = s.skylt(0, RADIE, namn[0], '', 10, -12); // först den förstorade vinkeln, sist den rätta med skyltarna ovanför varvet
   const solen = s.skylt(0, SOL - 1, namn[2], '', 10, 4), toppen = s.skylt(forst.topp[0], forst.topp[1] - 3, brak, '', -14, -4), mitten = s.skylt(-1, 8, brak, '', 12, 6);
   const arsskylt = ui('animation.about', { time: formatYear(e.start) });
   const synlig = (del, v) => { del.visible = v > 0; del.scale.setScalar(1); del.material.opacity *= v; };

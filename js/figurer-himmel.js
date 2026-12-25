@@ -168,11 +168,10 @@ export const INSTRUMENT = {
 /** Solen och månen vid en total förmörkelse. rita(v, syns): v är månens läge i solens bredd (0 = mitt för solen), koronan syns bara när solen är täckt. */
 export function sol3d() {
   const g = new THREE.Group(), r = 0.2;
-  const korona = new THREE.Mesh(new THREE.SphereGeometry(r * 2.3, 32, 24), mjukYta(new THREE.Color(0xfff6e0), {}, 'pow(mot, 3.2) * 0.9'));
-  const sol = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), new THREE.MeshBasicMaterial({ color: 0xffd873, transparent: true })), mane = new THREE.Mesh(sten(r * 1.12, { fro: 2, detalj: 4 }), matt(0x3a3d44, 0x0c0d10));
-  mane.scale.setScalar(1); mane.geometry.dispose(); mane.geometry = new THREE.IcosahedronGeometry(r * 1.05, 4); // en rund måne: kanten ska täcka solen
+  const korona = new THREE.Mesh(new THREE.SphereGeometry(r * 2.3, 32, 24), mjukYta(new THREE.Color(0xfff6e0), {}, 'pow(mot, 2.4) * 1.0'));
+  const sol = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), new THREE.MeshBasicMaterial({ color: 0xffd873, transparent: true })), mane = new THREE.Mesh(new THREE.IcosahedronGeometry(r * 1.05, 4), matt(0x3a3d44, 0x0c0d10)); // en rund måne: kanten ska täcka solen
   [korona, sol, mane].forEach((m, i) => { m.renderOrder = 8 + i; m.material.depthTest = false; g.add(m); });
-  g.rita = (v, syns = 1) => { mane.position.set(v * r * 2, v * r * 0.3, 0); const tackt = mjuk((0.14 - Math.abs(v)) / 0.12); korona.material.uniforms.a.value = syns * tackt; sol.material.opacity = syns; mane.material.opacity = syns; g.visible = syns > 0.01; };
+  g.rita = (v, syns = 1) => { mane.position.set(v * r * 2, v * r * 0.3, 0); const tackt = mjuk((0.036 - Math.abs(v)) / 0.014); korona.material.uniforms.a.value = syns * tackt; sol.material.opacity = syns; mane.material.opacity = syns; g.visible = syns > 0.01; };
   g.rita(1.2);
   return g;
 }
