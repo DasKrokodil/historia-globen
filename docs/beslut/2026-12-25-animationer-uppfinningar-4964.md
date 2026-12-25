@@ -48,11 +48,12 @@ Datum: 2026-12-25. DasKrokodil: "När jag skrev upptinigar innan så menade jag 
 ## Omgång 3
 | Händelse | Scen | Vad som rör sig |
 |---|---|---|
-| Gutenbergs tryckpress | `spridning` | första kända tryck i tolv orter, 1440–1493, med pressen i Mainz |
+| Gutenbergs tryckpress | `spridning` | första kända tryck på elva orter efter Mainz, 1440–1493, med pressen i Mainz |
 | Jenners vaccin | `spridning` | den spanska vaccinexpeditionen 1803–1806 |
 
-- **Barnen nämns i stegen, inte bara i bildtexten.** Vaccinet hölls levande i barn som vaccinerades efter varandra: 22 föräldralösa pojkar, tre förslavade flickor och 26 mexikanska pojkar.
+- **Barnen nämns i stegen, inte bara i bildtexten.** Vaccinet hölls levande i barn som vaccinerades efter varandra: 22 föräldralösa pojkar, tre förslavade flickor och 26 mexikanska pojkar. Bildtexten säger att expeditionens ledare Balmis köpte flickorna.
 - **Expeditionen var inte alltid först.** Vaccinet fanns redan i bland annat Puerto Rico, Kuba, Mexiko och Lima; bildtexten säger det. Ingen båge går från Berkeley, för källorna säger inte att expeditionens vaccin kom därifrån.
 - **Lösa typer fanns i Asien före Gutenberg.** Bildtexten nämner Jikji 1377.
 - **Bågarna i tryckpressens animation** visar bara tryckare som källorna säger flyttade: Subiaco–Rom, Brygge–Westminster och Odense–Stockholm.
 - **Vaccinet har ingen 3D-figur:** kon i provläget (`dairy-cow`) håller inte samma kvalitet som de omritade figurerna.
+- **Granskning:** `historiker` läste omgången 2026-12-25. Två måste-fel är rättade (vaccinet i Macao och Kanton, källan om Gutenbergs press) och bör-punkterna är åtgärdade.
