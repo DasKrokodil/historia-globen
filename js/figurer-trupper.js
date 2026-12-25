@@ -44,6 +44,8 @@ const HUVUD = {
   slokhatt: () => [plagg([[1.32, 0.09, 0.1], [1.43, 0.074, 0.082], [1.485, 0.03, 0.034]], { del: 'hatt' }), plagg([[1.33, 0.15, 0.165], [1.348, 0.13, 0.145]], { del: 'hatt' })], // ryttarens huvud sitter högre
   kon: () => [plagg([[1.3, 0.17, 0.18], [1.35, 0.1, 0.108], [1.4, 0.03, 0.032]], { del: 'hatt' })],
   turban: () => [plagg([[1.3, 0.098, 0.108], [1.34, 0.11, 0.12], [1.385, 0.085, 0.092], [1.41, 0.03, 0.03]], { ring: { hojd: 0.03, djup: 0.008 }, del: 'hatt' })],
+  // trekantig hatt med uppvikt brätte
+  trekant: (y = 0, z = 0) => [plagg([[1.31, 0.084, 0.094], [1.38, 0.078, 0.086], [1.42, 0.03, 0.034]], { del: 'hatt' }), kedja([[0, 1.35 + y, 0.17 + z, 0.022, 1.6], [-0.15, 1.36 + y, -0.08 + z, 0.022, 1.6], [0.15, 1.36 + y, -0.08 + z, 0.022, 1.6], [0, 1.35 + y, 0.17 + z, 0.022, 1.6]], { k: 0.008, del: 'hatt' })],
   keps: () => [plagg([[1.31, 0.081, 0.092], [1.385, 0.079, 0.088], [1.4, 0.06, 0.066]], { del: 'hatt' }), platta([0.05, 0.005, 0.034], { r: 0.004, pos: [0, 1.313, 0.112], rot: [0.25, 0, 0], del: 'rem' })],
   cylinder: () => [plagg([[1.31, 0.079, 0.089], [1.5, 0.088, 0.096], [1.51, 0.08, 0.086]], { del: 'hatt' }), platta([0.05, 0.005, 0.034], { r: 0.004, pos: [0, 1.313, 0.112], rot: [0.25, 0, 0], del: 'rem' })],
   stal: () => [plagg([[1.29, 0.105, 0.125], [1.32, 0.09, 0.104], [1.38, 0.076, 0.086], [1.415, 0.03, 0.034]], { del: 'hatt' })],
@@ -72,6 +74,10 @@ const VAPEN = {
   yxa: b => b.stav([-0.262, 0.42, 0.17], [-0.262, 1.52, 0.17], 0.013, SKAFT).blad([[0, 0.09], [0.13, 0.13], [0.15, 0], [0.13, -0.13], [0, -0.05]], 0.016, JARN, { pos: [-0.255, 1.42, 0.17], rot: [0, -0.9, 0] }, 0.003),
   // musköten vilar på en gaffel
   gaffel: b => VAPEN.gevar(b).stav([-0.03, 0.0, 0.62], [-0.05, 1.04, 0.54], 0.01, SKAFT).stav([-0.08, 1.1, 0.54], [-0.05, 1.03, 0.54], 0.007, JARN).stav([-0.02, 1.12, 0.54], [-0.05, 1.03, 0.54], 0.007, JARN),
+  // slungan hänger med stenen i skålen, redo att svingas
+  slunga: b => b.stav([-0.262, 0.86, 0.18], [-0.3, 0.42, 0.3], 0.007, LINNE).stav([-0.262, 0.86, 0.18], [-0.26, 0.42, 0.33], 0.007, LINNE).lagg(new THREE.SphereGeometry(0.035, 8, 6), 0x8a8478, { pos: [-0.28, 0.4, 0.315] }),
+  // stjärnformad stenklubba på skaft
+  klubba: b => { b.stav([-0.262, 0.6, 0.1], [-0.262, 1.28, 0.24], 0.014, SKAFT); for (let i = 0; i < 6; i++) { const v = i / 6 * TAU; b.stav([-0.262, 1.27, 0.238], [-0.262 + Math.cos(v) * 0.085, 1.27 + Math.sin(v) * 0.02, 0.238 + Math.sin(v) * 0.085], 0.026, 0x6f6a60, 0.008); } return b; },
   ingen: b => b,
 };
 const SKOLDAR = { rundtopp: [0.2, 0.33, 0.04, v => (Math.cos(v) >= 0 ? 1 : Math.min(1.12, 0.8 / Math.max(0.01, -Math.cos(v)), 1 / Math.max(0.01, Math.abs(Math.sin(v)))))], atta: [0.18, 0.33, 0.045, v => 1 - 0.42 * Math.abs(Math.sin(v)) ** 6], rak: [0.2, 0.28, 0.045, v => (Math.cos(v) > 0 ? Math.min(1, 0.72 / Math.cos(v)) : 1 - 0.18 * Math.abs(Math.sin(2 * v)))], ko: [0.24, 0.46, 0.03],  rund: [0.25, 0.25, 0.05], stor: [0.32, 0.32, 0.075], oval: [0.2, 0.36, 0.04], hog: [0.2, 0.46, 0.03, v => (Math.abs(Math.sin(v)) ** 6 * 0.15 + 0.92)], droppe: [0.21, 0.42, 0.045, v => (Math.cos(v) < 0 ? 1 - 0.3 * Math.abs(Math.sin(2 * v)) : 1)], liten: [0.15, 0.15, 0.035] };
@@ -110,8 +116,8 @@ const hastformer = (dx = 0, dz = 0) => {
   ];
 };
 function ryttare(fig, { hast = 0x6a4a38, man = 0x33291f, tacke = SIDA, rock = SIDA, ben = 0x6b5a45, hatt = 'kalott', hattfarg = JARN, pansar = null, vapen = 'lans', skoldform = null, skoldfarg = SIDA }) {
-  const upp = 0.42, s = skoldform && SKOLDAR[skoldform], hatten = HUVUD[hatt]();
-  const lyft = f => ({ ...f, lo: [f.lo[0], f.lo[1] - 0.2, f.lo[2] - 0.03], hi: [f.hi[0], f.hi[1] - 0.2, f.hi[2] - 0.03], avstand: (x, y, z) => f.avstand(x, y + 0.2, z + 0.03) });
+  const upp = 0.42, s = skoldform && SKOLDAR[skoldform], hatten = HUVUD[hatt](-0.2, -0.03); // ryttarens huvud sitter lägre
+  const lyft = f => (!f.avstand ? f : { ...f, lo: [f.lo[0], f.lo[1] - 0.2, f.lo[2] - 0.03], hi: [f.hi[0], f.hi[1] - 0.2, f.hi[2] - 0.03], avstand: (x, y, z) => f.avstand(x, y + 0.2, z + 0.03) });
   return skulpt(fig, {
     former: [
       ...hastformer(),
@@ -284,6 +290,35 @@ function slagskepp(b, mellan) {
   lada(b, [0, 0.13, 0.17], [0.075, 0.06, 0.06], f); lada(b, [0, 0.165, 0.175], [0.095, 0.014, 0.04], f); b.stav([0, 0.13, 0.15], [0, 0.34, 0.15], 0.008, m, 0.005); for (const s of [-1, 1]) if (!mellan) b.stav([s * 0.04, 0.12, 0.11], [0, 0.28, 0.15], 0.005, m); lada(b, [0, 0.28, 0.15], [0.036, 0.022, 0.036], m);
   b.stav([0, 0.1, -0.19], [0, 0.28, -0.19], 0.006, m, 0.004); vimpel(b, [0, 0.28, -0.19], 0.1, 0.05);
   for (let i = 0; i < 6; i++) for (const s of [-1, 1]) b.stav([s * 0.066, 0.05, -0.12 + i * 0.055], [s * 0.092, 0.052, -0.1 + i * 0.055], 0.005, m);
+}
+/** Krigsfartyg från 1880- och 1890-talen med två skorstenar och två master. torn: kanonerna, [x, z, riktning, storlek]; vit eller grå. */
+function kryssare(b, { farg, bred = 1, torn, skorsten = [0.07, -0.06], gul = 0xa88a52 }) {
+  const m = 0x3a3b3b, h = 0.075;
+  skrov(b, [[-0.5, 0.02 * bred, 0.02, h + 0.012], [-0.38, 0.055 * bred, -0.03, h], [-0.1, 0.075 * bred, -0.035, h], [0.18, 0.07 * bred, -0.035, h + 0.004], [0.38, 0.036 * bred, -0.03, h + 0.014], [0.47, 0.006, -0.01, h + 0.022], [0.5, 0.003, -0.02, 0.02]], (x, y) => (y < 0.004 ? 0x5b3b33 : y > h - 0.014 ? F(SIDA) : farg), 0xa3957a);
+  lada(b, [0, h + 0.022, 0.02], [0.075 * bred, 0.045, 0.3], farg); lada(b, [0, h + 0.06, 0.17], [0.07, 0.03, 0.05], farg); lada(b, [0, h + 0.08, 0.17], [0.1, 0.008, 0.03], farg);
+  for (const z of skorsten) b.stav([0, h, z], [0, h + 0.17, z - 0.004], 0.021, gul, 0.02).stav([0, h + 0.155, z - 0.004], [0, h + 0.175, z - 0.004], 0.0215, m);
+  for (const [z, l] of [[0.21, 0.32], [-0.2, 0.3]]) { b.stav([0, h, z], [0, h + l, z - 0.008], 0.008, gul, 0.004); lada(b, [0, h + l * 0.62, z - 0.004], [0.034, 0.018, 0.034], m); b.stav([-0.06, h + l * 0.8, z - 0.006], [0.06, h + l * 0.8, z - 0.006], 0.003, m); }
+  for (const [x, z, v, s] of torn) { const c = Math.sin(v), k = Math.cos(v); b.stav([x, h - 0.01, z], [x, h + 0.02 * s, z], 0.034 * s, farg); for (const q of s > 1.1 ? [0] : [-0.011, 0.011]) b.stav([x + k * q, h + 0.024 * s, z - c * q], [x + k * q + c * 0.11 * s, h + 0.034 * s, z - c * q + k * 0.11 * s], 0.0075 * s, m); }
+  for (let i = 0; i < 5; i++) for (const s of [-1, 1]) b.stav([s * 0.062 * bred, h * 0.72, -0.12 + i * 0.06], [s * 0.092 * bred, h * 0.76, -0.105 + i * 0.06], 0.005, m);
+  vimpel(b, [0, h + 0.3, -0.21], 0.12, 0.06);
+}
+/** Slagskepp från 1910-talet ombyggt mellan krigen: fyra torn i mittlinjen, en skorsten och två trebenta master. Förenklat. */
+function slagskeppFyra(b) {
+  const f = 0x6d757b, m = 0x4b5258;
+  skrov(b, [[-0.5, 0.03, 0.0, 0.055], [-0.38, 0.066, -0.03, 0.055], [-0.1, 0.084, -0.035, 0.06], [0.15, 0.08, -0.035, 0.066], [0.36, 0.05, -0.03, 0.078], [0.5, 0.004, 0.0, 0.09]], (x, y) => (y < 0.006 ? 0x35373a : f), dackton());
+  lada(b, [0, 0.085, 0.0], [0.11, 0.055, 0.28], f);
+  for (const [z, y, s] of [[0.33, 0.088, 1], [0.24, 0.12, 1], [-0.23, 0.112, -1], [-0.33, 0.076, -1]]) { b.stav([0, y - 0.05, z], [0, y - 0.01, z], 0.036, m); lada(b, [0, y, z], [0.074, 0.032, 0.076], f); for (const x of [-0.019, 0, 0.019]) b.stav([x, y + 0.002, z + s * 0.03], [x, y + 0.008, z + s * 0.12], 0.0055, m); }
+  b.stav([0, 0.1, 0.01], [0, 0.23, 0.01], 0.03, m, 0.028);
+  for (const z of [0.13, -0.12]) { for (const [x, d] of [[0, 0.03], [-0.035, -0.03], [0.035, -0.03]]) b.stav([x, 0.1, z + d], [0, 0.33, z], 0.006, m); lada(b, [0, 0.335, z], [0.055, 0.035, 0.05], f); }
+  lada(b, [0, 0.14, 0.15], [0.08, 0.06, 0.05], f); vimpel(b, [0, 0.4, -0.12], 0.1, 0.05);
+}
+/** Enmotorigt lågvingat plan utan dubbla vingar, med lång huv. Samma grundform som torpedplanet i js/figurer-sjoslag.js, grövre. */
+function lagvingat(b) {
+  const f = F(SIDA), vinge = (s, z0, d0, z1, d1, x1, y0, y1) => { const F2 = new THREE.Shape([[0, z0 + d0 / 2], [x1 * 0.9, z1 + d1 / 2], [x1, z1], [x1 * 0.9, z1 - d1 / 2], [0, z0 - d0 / 2]].map(([x, z]) => new THREE.Vector2(x, z))); const g = new THREE.ExtrudeGeometry(F2, { depth: 0.012, bevelEnabled: false }).rotateX(Math.PI / 2); g.scale(s, 1, 1); if (s < 0) { const i = g.attributes.position.array; for (let k = 0; k < i.length; k += 9) for (let q = 0; q < 3; q++) [i[k + 3 + q], i[k + 6 + q]] = [i[k + 6 + q], i[k + 3 + q]]; g.computeVertexNormals(); } b.lagg(g, f, { pos: [0, y0, 0], rot: [0, 0, s * Math.atan2(y1 - y0, x1)] }); };
+  planskrov(b, [[-0.5, 0.17, 0.01], [-0.32, 0.158, 0.034], [-0.05, 0.15, 0.052], [0.2, 0.14, 0.055], [0.3, 0.138, 0.054]], f); b.lagg(new THREE.CylinderGeometry(0.05, 0.056, 0.06, 14).rotateX(Math.PI / 2), 0x2f3134, { pos: [0, 0.138, 0.32] });
+  b.lagg(new THREE.SphereGeometry(0.036, 10, 8).scale(1, 0.95, 4.4), (x, y, z) => (Math.abs(((z * 18) % 1 + 1) % 1 - 0.5) > 0.4 ? 0x5d635c : 0x23282c), { pos: [0, 0.19, 0.0] });
+  for (const s of [-1, 1]) { vinge(s, 0.1, 0.24, 0.07, 0.11, 0.62, 0.12, 0.165); vinge(s, -0.42, 0.13, -0.43, 0.07, 0.22, 0.175, 0.178); }
+  lada(b, [0, 0.235, -0.45], [0.01, 0.13, 0.1], f, [-0.2, 0, 0]); for (const v of [0.4, 2.5, 4.6]) b.stav([0, 0.138, 0.355], [Math.cos(v) * 0.13, 0.138 + Math.sin(v) * 0.13, 0.355], 0.009, 0x2a2b2c, 0.005);
 }
 /** Storkanon av brons utan hjul, i en bädd av stockar, med stenkulor bredvid. */
 function storkanon(b) {
@@ -478,6 +513,25 @@ export const FIGURER = {
   'battleship-aft-turret': { ...FARTYG, hojd: 3.6, gap: 10, matt: 0.34, skott: 'cannon', mynning: 0.35, rokare: [0.07, 0.21], bygg: (f, b) => slagskepp(b, false) },
   'battleship-mid-turret': { ...FARTYG, hojd: 3.6, gap: 10, matt: 0.34, skott: 'cannon', mynning: 0.35, rokare: [0.08, 0.21], bygg: (f, b) => slagskepp(b, true) },
   'small-warship': { ...FARTYG, hojd: 1.9, gap: 4, matt: 0.31, skott: 'cannon', mynning: 0.3, rokare: [0.01, 0.18], bygg: (f, b) => jagare(b) },
+  // Poltava. De ryska rockarna var i verkligheten blandade
+  'tricorne-blue-foot': { ...SOLD, skott: 'musket', bygg: f => soldat(f, { hatt: 'trekant', hattfarg: 0x2d2824, rock: [0.52, 0.18, 0x3b5678], arm: 0x3b5678, balte: 0xc2a04e, ben: 0xc2a04e, vad: 0xc2a04e, vapen: 'gevar', packning: LADER, sikte: true }) },
+  'tricorne-green-foot': { ...SOLD, skott: 'musket', bygg: f => soldat(f, { hatt: 'trekant', hattfarg: 0x2d2824, rock: [0.52, 0.18, 0x5c6a47], arm: 0x5c6a47, balte: SIDA, ben: 0x8a7a5c, vad: 0xb8ab8c, vapen: 'gevar', packning: LADER, sikte: true }) },
+  'tricorne-pike-foot': { ...SOLD, hojd: 13.3, matt: 2.9, grov: true, bygg: f => soldat(f, { hatt: 'trekant', hattfarg: 0x2d2824, rock: [0.52, 0.18, 0x3b5678], arm: 0x3b5678, balte: 0xc2a04e, ben: 0xc2a04e, vad: 0xc2a04e, vapen: 'pik' }) },
+  'tricorne-blue-horse': { ...HAST, bygg: f => ryttare(f, { hast: 0x5b4636, tacke: 0x3b5678, rock: 0x3b5678, ben: 0xb09a5e, hatt: 'trekant', hattfarg: 0x2d2824, vapen: 'sabel' }) },
+  'tricorne-green-horse': { ...HAST, bygg: f => ryttare(f, { hast: 0x4f3b2e, tacke: SIDA, rock: 0x5c6a47, ben: 0x8a7a5c, hatt: 'trekant', hattfarg: 0x2d2824, vapen: 'sabel' }) },
+  // Cusco. Båda sidor hade andinska krigare: tunikans överdel och skölden har sidans färg
+  'sling-foot': { ...SOLD, skott: 'stone', bygg: f => soldat(f, { hatt: 'band', hattfarg: 0x2d2622, band: SIDA, rock: [0.52, 0.16, 0xcdbf9e], ovre: SIDA, arm: null, ben: HUD, vad: HUD, sko: LADER, vapen: 'slunga', skoldform: 'liten' }) },
+  'star-club-foot': { ...SOLD, bygg: f => soldat(f, { hatt: 'kalott', hattfarg: 0x8f7a56, rock: [0.52, 0.17, 0xcdbf9e], ovre: SIDA, arm: null, ben: HUD, vad: HUD, sko: LADER, vapen: 'klubba', skoldform: 'rak' }) },
+  'steel-cap-sword-foot': { ...SOLD, bygg: f => soldat(f, { hatt: 'fat', hattfarg: 0x85898a, rock: [0.62, 0.17, 0x6f5a44], pansar: 0x85898a, arm: SIDA, ben: 0x6b5a45, vad: 0x9a8a6c, vapen: 'svard', skoldform: 'rund' }) },
+  'steel-cap-horse': { ...HAST, bygg: f => ryttare(f, { tacke: 0x6a4a38, rock: SIDA, pansar: 0x85898a, ben: 0x6b5a45, hatt: 'fat', hattfarg: 0x85898a }) },
+  // Yalu. rokare: främre skorstenen
+  'barbette-ironclad': { ...FARTYG, hojd: 5.6, gap: 10, matt: 0.42, skott: 'cannon', mynning: 0.3, rokare: [0.07, 0.25], bygg: (f, b) => kryssare(b, { farg: 0x858b8d, bred: 1.3, skorsten: [0.02, -0.07], torn: [[-0.05, 0.13, 0, 1.1], [0.05, 0.08, 0, 1.1], [0, 0.36, 0, 0.7], [0, -0.38, Math.PI, 0.7]] }) },
+  'grey-cruiser': { ...FARTYG, hojd: 4.9, gap: 9, matt: 0.42, skott: 'cannon', mynning: 0.3, rokare: [0.07, 0.25], bygg: (f, b) => kryssare(b, { farg: 0x858b8d, torn: [[0, 0.33, 0, 0.9], [0, -0.35, Math.PI, 0.8]] }) },
+  'white-cruiser': { ...FARTYG, hojd: 4.9, gap: 9, matt: 0.42, skott: 'cannon', mynning: 0.3, rokare: [0.07, 0.25], bygg: (f, b) => kryssare(b, { farg: 0xe6e1d2, torn: [[0, 0.33, 0, 0.9], [0, -0.35, Math.PI, 0.8]] }) },
+  'big-gun-cruiser': { ...FARTYG, hojd: 5.2, gap: 9, matt: 0.42, skott: 'cannon', mynning: 0.3, rokare: [0.0, 0.25], bygg: (f, b) => kryssare(b, { farg: 0xe6e1d2, bred: 1.15, skorsten: [0.03], torn: [[0, -0.33, Math.PI, 1.6], [0, 0.35, 0, 0.6]] }) },
+  // Pearl Harbor
+  'four-turret-battleship': { ...FARTYG, hojd: 5.6, gap: 10, matt: 0.4, skott: 'cannon', mynning: 0.35, bygg: (f, b) => slagskeppFyra(b) },
+  'low-wing-plane': { hojd: 3.6, gap: 13, matt: 0.36, stilla: true, flyger: 13, bygg: (f, b) => lagvingat(b) },
   'field-gun': { hojd: 3, gap: 5, matt: 0.7, stilla: true, skott: 'cannon', mynning: 0.8, bygg: (f, b) => kanon(b) },
 };
 
@@ -508,6 +562,11 @@ const TING = {
   // stad på en kulle: ringmur med torn och låga hus
   'walled-town': [9, 1.1, b => { b.lagg(new THREE.CylinderGeometry(0.98, 1.3, 0.3, 22, 1), 0x9c8558, { pos: [0, 0.15, 0] }); for (let i = 0; i < 9; i++) { const v = i / 9 * TAU, w = (i + 0.5) / 9 * TAU; lada(b, [Math.sin(v) * 0.86, 0.6, Math.cos(v) * 0.86], [0.2, 0.7, 0.2], LERA, [0, v, 0]); lada(b, [Math.sin(v) * 0.86, 0.97, Math.cos(v) * 0.86], [0.26, 0.07, 0.26], 0xd0b98c, [0, v, 0]); lada(b, [Math.sin(w) * 0.81, 0.5, Math.cos(w) * 0.81], [0.58, 0.44, 0.08], LERA, [0, w, 0]); } for (const [x, z, h] of [[0.1, 0.1, 0.62], [-0.35, 0.25, 0.42], [0.4, -0.25, 0.45], [-0.2, -0.35, 0.5], [0.35, 0.35, 0.36]]) lada(b, [x, 0.3 + h / 2, z], [0.32, h, 0.3], (a, y) => (Math.abs(y - h * 0.2) < 0.05 && Math.abs(a) < 0.04 ? 0x4a4036 : 0xc9b083)); }],
   'shield-row': [3.2, 0.9, b => { for (let i = -3; i <= 3; i++) b.lagg(skold(...SKOLDAR.rundtopp), i % 2 ? 0xb79f78 : 0x8a5a3c, { pos: [i * 0.36, 0.36, 0], rot: [-0.12, 0, 0], skala: [0.95, 1.15, 1] }); }],
+  // jordskans: fyrkantig vall med öppningar för kanoner
+  redoubt: [1.7, 0.3, b => { for (let i = 0; i < 4; i++) { const v = i * Math.PI / 2, c = Math.cos(v), s = Math.sin(v); for (const q of [-0.34, 0.34]) b.stav([s * 0.6 + c * (q - 0.24), 0.08, c * 0.6 - s * (q - 0.24)], [s * 0.6 + c * (q + 0.24), 0.08, c * 0.6 - s * (q + 0.24)], 0.17, 0x8c7850); b.stav([s * 0.6 - c * 0.12, 0.05, c * 0.6 + s * 0.12], [s * 0.6 + c * 0.12, 0.05, c * 0.6 - s * 0.12], 0.09, 0x7a6845); } }],
+  'thatched-house': [4.4, 0.85, b => { lada(b, [0, 0.22, 0], [0.95, 0.44, 0.56], (x, y) => (Math.abs(x) < 0.09 && y < 0.1 ? 0x3d352c : ((y / 0.11 + (Math.floor(x * 6) % 2) * 0.5) % 1 + 1) % 1 < 0.14 ? 0x8f8672 : 0xb0a78f)); const g = new THREE.CylinderGeometry(0.44, 0.44, 1.08, 3, 6).rotateZ(Math.PI / 2).rotateX(-Math.PI / 6 + Math.PI); g.computeBoundingBox(); g.translate(0, -g.boundingBox.min.y, 0).scale(1, 0.68, 1); b.lagg(g, (x, y, z) => (Math.abs(((x * 17) % 1 + 1) % 1 - 0.5) > 0.36 ? 0x8d7440 : 0xa88b4f), { pos: [0, 0.4, 0] }); }],
+  // fästning med tre sicksackmurar av stora stenar mot +z och tre runda torn. Tornens form är antagen
+  'zigzag-fortress': [7.5, 0.9, b => { const sten = (x, y) => (((y / 0.075) % 1 + 1) % 1 < 0.16 || (((x + Math.floor(y / 0.075) * 0.05) / 0.11) % 1 + 1) % 1 < 0.12 ? 0x7f7866 : 0xaea48c); for (let k = 0; k < 3; k++) for (let i = 0; i < 10; i++) { const x0 = -1.4 + i * 0.28, z = 0.62 - k * 0.24, a = i % 2 ? 1 : -1; lada(b, [x0 + 0.14, 0.12 + k * 0.11, z], [0.31, 0.24 + k * 0.03, 0.07], sten, [0, a * 0.55, 0]); } for (const [x, z, h, r] of [[-0.55, -0.2, 0.6, 0.15], [0.1, -0.28, 0.8, 0.2], [0.68, -0.18, 0.56, 0.15]]) b.stav([x, 0.1, z], [x, 0.1 + h, z], r, sten, r * 0.9); }],
   boom: [1.1, 0.16, b => { for (let i = 0; i < 6; i++) { b.stav([-0.42 + i * 0.17, 0.05, -0.05], [-0.42 + i * 0.17, 0.05, 0.05], 0.045, TRA2); if (i) b.stav([-0.59 + i * 0.17, 0.09, 0], [-0.42 + i * 0.17, 0.09, 0], 0.016, 0x3a3835); } }],
   palisade: [4.6, 1, b => { for (let i = -3; i <= 3; i++) b.stav([i * 0.19, 0, 0.02 * (i % 2)], [i * 0.19 + 0.01, 1 - 0.05 * Math.abs(i % 2), 0], 0.035, 0x8a6a48, 0.03); for (const y of [0.35, 0.75]) b.stav([-0.66, y, 0.03], [0.66, y, 0.03], 0.024, 0x7b5d3f); }],
 };

@@ -18,13 +18,16 @@
         "dday-story-what-is-d-day",
         "eh-battle-abbey-history",
         "historynet-kadesh",
+        "hogman-uniformer-1600",
         "iwm-d-day-10-things",
         "iwm-d-day-beaches",
         "iwm-jutland-timeline",
         "iwm-what-was-jutland",
+        "jacar-yalu-1894",
         "natgeo-hittite-chariots",
         "schurger-lutzen-2015",
-        "spalinger-kadesh-abydos"
+        "spalinger-kadesh-abydos",
+        "tacitus-poltava-1709"
       ]
     },
     {
@@ -94,6 +97,12 @@
         "weninger-2008-storegga",
         "who-2005-tjernobyl",
         "yad-vashem-fragor"
+      ]
+    },
+    {
+      "license": "Artikeln public domain; webbplatsen bara länkad som källa",
+      "sourceIds": [
+        "mcgiffin-yalu-1895"
       ]
     },
     {
@@ -3771,6 +3780,7 @@
         "wp-carnac-stones",
         "wp-carnation-revolution",
         "wp-carnuntum",
+        "wp-caroleans",
         "wp-carolina-parakeet",
         "wp-carolina-rediviva",
         "wp-carolingian-empire",
@@ -9746,6 +9756,7 @@
         "wp-yaa-asantewaa",
         "wp-yabelo",
         "wp-yakutsk",
+        "wp-yalu-1894",
         "wp-yam-route",
         "wp-yamen",
         "wp-yan-state",
@@ -9874,6 +9885,12 @@
       "license": "CC BY-SA 4.0 eller public domain (PD-Mauritania)",
       "sourceIds": [
         "commons-vapen-mauretanien"
+      ]
+    },
+    {
+      "license": "CC BY-SA enligt webbplatsen (bara länkad som källa, ingen text kopierad)",
+      "sourceIds": [
+        "eiu-poltava-1709"
       ]
     },
     {
@@ -12958,6 +12975,7 @@
         "ia-bushman-folklore-1911",
         "ia-hultzsch-asoka-1925",
         "ia-major-conti-1857",
+        "inouye-haiyang-1895",
         "jellicoe-grand-fleet-1919",
         "jesuit-relations-vol-10",
         "kleomedes-botsford-sihler-1915",
@@ -13019,6 +13037,8 @@
         "nps-gettysburg-tilberg",
         "nps-goddard-launching-site",
         "nps-new-colossus",
+        "nps-pearl-civilians",
+        "nps-pearl-people",
         "olmsted-1834-meteorer-25",
         "olmsted-1834-meteorer-26",
         "ourairports",
@@ -13029,6 +13049,7 @@
         "pg-frankenstein",
         "pg-hamlet",
         "pg-noli-me-tangere",
+        "pha-report-1946",
         "pigafetta-blair-robertson-33",
         "pigafetta-blair-robertson-34",
         "plinius-naturalis-historia-2-eratosthenes",
@@ -13039,8 +13060,10 @@
         "rink-1875-tales-eskimo",
         "rockhill-1915-toung-pao",
         "scheer-high-sea-fleet-1920",
+        "sitio-cusco-1539",
         "symons-1888-krakatoa",
         "thompson-war-in-paraguay-1869",
+        "titu-cusi-1916",
         "us-historian-kosovo",
         "usa-911-kommissionen-kap1",
         "usa-911-kommissionen-kap9",
@@ -13051,16 +13074,20 @@
         "usgs-gazetteer-mars-namn",
         "usgs-lroc-wac-global-100m",
         "usgs-viking-mdim21-color-mosaic",
+        "usmc-infamous-day",
+        "ussbs-pearl-harbor",
         "wellcome-bild-pestdoktor-akvarell",
         "werner-mwana-kupona-1917",
         "whe-chinese-diamond-sutra",
         "wilber-1886",
         "williams-ellis-tank-corps-1919",
+        "wilson-ironclads-1896",
         "ws-code-of-indian-offenses",
         "ws-preacher-and-slave",
         "ws-zh-chunwang",
         "ws-zh-wulingchun-li-qingzhao",
         "wylde-modern-abyssinia",
+        "xerez-markham-1872",
         "yule-1858-mission-ava"
       ]
     },
@@ -14716,6 +14743,12 @@
       "sourceIds": [
         "noaa-ncei-365",
         "noaa-ncei-tsunami-1700"
+      ]
+    },
+    {
+      "license": "Public domain i USA (bara länkad som källa)",
+      "sourceIds": [
+        "pizarro-means-1921"
       ]
     },
     {
