@@ -6,6 +6,7 @@ Datum: 2026-12-25. DasKrokodil: "Så genomgången vill jag ha 3D figurer till an
 2. **Inzoomning.** Kameran går nära kometen när den är som närmast jorden (`close` i händelsens fil i `data/animationer/`) och nära meteoren när den bryts sönder, och sedan tillbaka. Slutbilden är densamma som förut, och Stäng ger tillbaka vyn.
 3. **Tunguska:** skogen visas som få, kraftigt förstorade träd. Inga människor och inga hus.
 4. **Lugn och minskad rörelse:** bara slutbilden, som förut.
+5. **Inte som leksaker** (DasKrokodil 2026-12-25: "jag inte vill att animationerna och figurerna ser ut som leksaker"). Stenarna har ojämn yta med gropar, svansar och eld är ljus och inte färgade koner, färgerna är dämpade, och ingen figur har fot, platta eller svart kantlinje. Det som hör till himlen syns i luften ovanför platsen, och den fällda skogen ligger direkt på marken.
 
 ## Vad varje figur bygger på
 Sidorna öppnades 2026-12-25.

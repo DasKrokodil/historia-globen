@@ -6,21 +6,33 @@
 import { THREE } from './globe.js';
 import { mjukYta } from './animationer/kropp.js';
 
-const KARNA = 0x5a4c42, STOFT = 0xf6ecd2, GAS = 0x9cc8ff, ELD = 0xff8a3c, HET = 0xffe3a0, GRON = 0x3f5a34, BRAND = 0x9a7748, STAM = 0x6b4a2c, MARK = 0x8d8478;
+const KARNA = 0x5a4c42, STOFT = 0xf6ecd2, GAS = 0x9cc8ff, ELD = 0xff8a3c, HET = 0xffe3a0, GRON = 0x3d4d36, NATT = 0x0b1526;
 const UPP = new THREE.Vector3(0, 1, 0), NER = new THREE.Vector3(0, -1, 0);
 const mjuk = t => { const u = Math.max(0, Math.min(1, t)); return u * u * (3 - 2 * u); };
 
-/** En kantig sten med radien r. skala drar ut den; samma fro ger alltid samma sten. */
-export function sten(r, { skala = [1, 1, 1], fro = 1, detalj = 1 } = {}) {
-  const geo = new THREE.IcosahedronGeometry(1, detalj), p = geo.attributes.position;
+/** Mjukt brus mellan 0 och 1 i rummet: samma punkt ger alltid samma tal. */
+const tal = (x, y, z) => { const v = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return v - Math.floor(v); };
+function brus(x, y, z) {
+  const [i, j, k] = [x, y, z].map(Math.floor), [a, b, c] = [x - i, y - j, z - k].map(mjuk), blanda = (p, q, u) => p + (q - p) * u;
+  const rad = (dj, dk) => blanda(tal(i, j + dj, k + dk), tal(i + 1, j + dj, k + dk), a);
+  return blanda(blanda(rad(0, 0), rad(1, 0), b), blanda(rad(0, 1), rad(1, 1), b), c);
+}
+/** En sten med radien r, med stora bulor, gropar och skrovlig yta. skala drar ut den; samma fro ger alltid samma sten. */
+export function sten(r, { skala = [1, 1, 1], fro = 1, detalj = 9 } = {}) {
+  const geo = new THREE.IcosahedronGeometry(1, detalj), p = geo.attributes.position, q = fro * 7.3;
+  const gropar = Array.from({ length: 7 }, (_, i) => new THREE.Vector3(tal(fro, i, 1) - 0.5, tal(fro, i, 2) - 0.5, tal(fro, i, 3) - 0.5).normalize());
+  const n = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) {
-    const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)], v = Math.sin(Math.round(x * 50) * 12.99 + Math.round(y * 50) * 78.23 + Math.round(z * 50) * 37.72 + fro * 11.1) * 43758.55;
-    const k = r * (0.8 + 0.34 * (v - Math.floor(v))); // samma hörn får samma tal i alla sina trianglar
-    p.setXYZ(i, x * k * skala[0], y * k * skala[1], z * k * skala[2]);
+    n.fromBufferAttribute(p, i).normalize();
+    let k = 0.66 + 0.42 * brus(n.x * 1.6 + q, n.y * 1.6 + q, n.z * 1.6 + q) + 0.2 * brus(n.x * 4 + q, n.y * 4, n.z * 4 + q) + 0.08 * brus(n.x * 11, n.y * 11 + q, n.z * 11);
+    gropar.forEach((g, j) => { const d = n.angleTo(g) / (0.3 + 0.05 * j); if (d < 1) k -= 0.09 * (1 - d * d); });
+    p.setXYZ(i, n.x * k * r * skala[0], n.y * k * r * skala[1], n.z * k * r * skala[2]);
   }
   geo.computeVertexNormals();
   return geo;
 }
+/** En grans krona, 1 hög: smal, med grenvarv som skjuter ut under varandra. */
+const gran = () => new THREE.LatheGeometry([[0, 0.14], [0.17, 0.16], [0.08, 0.34], [0.14, 0.33], [0.06, 0.52], [0.105, 0.51], [0.04, 0.7], [0.07, 0.69], [0, 1.04]].map(([x, y]) => new THREE.Vector2(x, y)), 9);
 const matt = (farg, glod = 0x241d12) => new THREE.MeshLambertMaterial({ color: farg, emissive: glod, flatShading: true, transparent: true });
 
 /** En svans längs −y från origo som vidgas från r0 till r1 och böjs åt +x. uv.y är 1 vid kroppen och 0 i änden, där den bleknar bort. intona: tonas in vid kroppen, så att ingen rak kant syns. */
@@ -69,7 +81,7 @@ export function meteor3d({ radie, langd, bitar = 0 }) {
   const eld = new THREE.Group();
   eld.add(svans({ langd, r0: radie * 1.35, r1: radie * 0.5, farg: ELD, styrka: 1 }), svans({ langd: langd * 0.6, r0: radie * 1.05, r1: radie * 0.2, farg: HET, styrka: 1 }));
   const stora = bitar ? [0, 1].map(i => new THREE.Mesh(sten(radie * (i ? 0.62 : 0.74), { skala: [1, 1.15, 0.9], fro: 9 + i }), matt(KARNA, HETT))) : [];
-  const sma = Array.from({ length: bitar }, (_, i) => new THREE.Mesh(sten(radie * (0.2 + 0.16 * ((i * 0.618) % 1)), { fro: 20 + i, detalj: 0 }), matt(KARNA, 0x5a220a)));
+  const sma = Array.from({ length: bitar }, (_, i) => new THREE.Mesh(sten(radie * (0.2 + 0.16 * ((i * 0.618) % 1)), { fro: 20 + i, detalj: 3 }), matt(KARNA, 0x5a220a)));
   kropp.add(hel, ...stora, ...sma); g.add(eld, kropp, sken);
   eld.children.forEach((d, i) => { d.renderOrder = 6 + i; }); sken.renderOrder = 8; for (const d of kropp.children) d.renderOrder = 9; // stenen sist, så att den syns mot skenet
   let delad = 0, kvar = 1;
@@ -95,7 +107,7 @@ export function meteor3d({ radie, langd, bitar = 0 }) {
  */
 export function skog3d({ mitt, R, radie, hojd, antal = 48 }) {
   const ost = UPP.clone().cross(mitt).normalize(), norr = mitt.clone().cross(ost), g = new THREE.Group();
-  const stammar = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.06, 1, 6).translate(0, 0.5, 0), matt(0xcfa970, 0x3a2c18), antal), kronor = new THREE.InstancedMesh(new THREE.ConeGeometry(0.24, 0.8, 7).translate(0, 0.62, 0), matt(0xffffff), antal);
+  const stammar = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.012, 0.045, 1, 7).translate(0, 0.5, 0), matt(0xb8a582, 0x2c2418), antal), kronor = new THREE.InstancedMesh(gran(), matt(0xffffff), antal);
   for (const m of [stammar, kronor]) { m.renderOrder = 5; m.frustumCulled = false; g.add(m); }
   const lutad = mitt.clone().multiplyScalar(0.8).addScaledVector(norr, 0.6).normalize(); // träden lutar mot skärmens överkant, så att de syns från sidan
   const trad = Array.from({ length: antal }, (_, i) => {
@@ -103,7 +115,7 @@ export function skog3d({ mitt, R, radie, hojd, antal = 48 }) {
     const h = hojd * (0.6 + 0.3 * ((i * 0.618) % 1)); // topparna ska sluta vid cirkelns kant
     return { d, fot: mitt.clone().addScaledVector(ut, d * (radie - h * 1.02)).normalize().multiplyScalar(R * 1.0007), mal: ut.clone().addScaledVector(mitt, 0.1).normalize(), h, star: d < 0.26 };
   });
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), gron = new THREE.Color(GRON), brand = new THREE.Color(0xdcb880), F = new THREE.Color();
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), gron = new THREE.Color(GRON), brand = new THREE.Color(0xb39d74), F = new THREE.Color();
   g.framme = (andel, syns = 1) => {
     trad.forEach((t, i) => {
       const fall = mjuk((andel - t.d) / 0.22), rikt = t.star ? lutad : lutad.clone().lerp(t.mal, fall).normalize(), krona = t.star ? 1 - fall : 1 - 0.45 * fall;
@@ -119,39 +131,48 @@ export function skog3d({ mitt, R, radie, hojd, antal = 48 }) {
   return g;
 }
 
-/** Formerna i provläget ?prova=figurer. */
-export function himmel({ stenDel, stolpe }) {
-  const ror = (fig, a, b, r, farg, r2 = r) => {
-    const fran = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(fran), m = stenDel(fig, stolpe(r2, r, d.length(), 8), farg, 0, 0, 0, false);
-    m.position.copy(fran).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(UPP, d.normalize());
-    return m;
-  };
-  const fot = (fig, till) => { stenDel(fig, stolpe(0.2, 0.25, 0.06, 14), MARK, 0, 0.03, 0); ror(fig, [0, 0.05, 0], till, 0.02, 0x55524d); };
-  const trad = (fig, a, b, farg) => { ror(fig, a, b, 0.024, STAM, 0.01); if (farg) ror(fig, a.map((v, i) => v + (b[i] - v) * 0.3), b, 0.1, farg, 0.004); };
+/** En mörk skiva med mjuk kant. */
+const mjukSkiva = (styrka, ordning) => {
+  const m = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(0.5, 0), new THREE.Vector2(1, 0)], 40), mjukYta(new THREE.Color(NATT), {}, `smoothstep(0.0, 0.85, 1.0 - l) * ${styrka.toFixed(2)}`));
+  m.material.side = THREE.DoubleSide; m.renderOrder = ordning;
+  return m;
+};
+/** Natthimlen bakom det som lyser, så att det syns mot det ljusa landet. */
+const natthimmel = (fig, x, y, bredd, hojd, styrka = 0.9) => { const m = mjukSkiva(styrka, 4); m.rotation.x = Math.PI / 2; m.scale.set(bredd, 1, hojd); m.position.set(x, y, -0.12); fig.add(m); };
+/** Skuggan på marken, så att det som ligger där inte ser ut att sväva. */
+const markskugga = (fig, r, styrka) => { const m = mjukSkiva(styrka, 3); m.scale.set(r, 1, r); m.position.y = 0.01; fig.add(m); };
+
+/** Formerna i provläget ?prova=figurer. Det som hör till himlen har ingen fot: det syns i luften ovanför platsen. */
+export function himmel() {
   return {
-    // Tebbutts komet: kärna i ljust hölje med en bred, böjd stoftsvans och en smal, rak gassvans
+    // Tebbutts komet så som den syns på natthimlen: ett ljust huvud med en bred, böjd stoftsvans och en smal, rak gassvans
     'two-tailed-comet'(fig) {
-      fot(fig, [0.26, 0.42, 0]);
-      const c = [0.3, 0.5, 0];
-      ror(fig, c, [-0.5, 1.12, 0], 0.075, GAS, 0.012);
-      let fran = c; // böjd: raka bitar som blir smalare
-      [[0.12, 0.82], [-0.02, 1.08], [-0.1, 1.32]].forEach(([x, y], i) => { ror(fig, fran, [x, y, 0], 0.13 - i * 0.035, 0xf0d58c, 0.1 - i * 0.04); fran = [x, y, 0]; });
-      stenDel(fig, new THREE.SphereGeometry(0.19, 16, 12), 0xffe9a6, ...c, false);
-      stenDel(fig, sten(0.12, { fro: 7 }), KARNA, 0.33, 0.48, 0.13);
+      natthimmel(fig, 0, 0.66, 0.85, 1);
+      const k = new THREE.Group(); k.position.set(0.22, 0.2, 0); k.rotation.z = Math.PI + 0.42; fig.add(k);
+      k.add(svans({ langd: 1.15, r0: 0.05, r1: 0.05, farg: GAS, styrka: 2.4 }), svans({ langd: 1.05, r0: 0.07, r1: 0.2, boj: -0.38, farg: STOFT, styrka: 2.2 }));
+      for (const [r, a] of [[0.2, 'pow(mot, 2.4) * 0.8'], [0.085, 'min(1.0, pow(mot, 0.7) * 1.5)']]) k.add(new THREE.Mesh(new THREE.SphereGeometry(r, 24, 18), mjukYta(new THREE.Color(0xfff6df), {}, a)));
+      k.children.forEach((d, i) => { d.renderOrder = 5 + i; });
     },
-    // Meteoren över Tjeljabinsk: en het sten med eld bakom sig och två mindre bitar
+    // Meteoren över Tjeljabinsk: en het sten med eld bakom sig, just när den bryts sönder
     'meteor-fireball'(fig) {
-      fot(fig, [-0.16, 0.34, 0]);
-      ror(fig, [-0.2, 0.42, 0], [0.5, 1.16, 0], 0.25, ELD, 0.02);
-      ror(fig, [-0.2, 0.42, 0.05], [0.24, 0.9, 0.08], 0.2, HET, 0.02);
-      stenDel(fig, sten(0.25, { fro: 5 }), KARNA, -0.22, 0.42, 0.04);
-      for (const [x, y, r] of [[-0.44, 0.72, 0.085], [0.2, 0.42, 0.07]]) stenDel(fig, sten(r, { fro: r * 100, detalj: 0 }), KARNA, x, y, 0.1);
+      const m = meteor3d({ radie: 0.15, langd: 1.15, bitar: 9 }); fig.add(m);
+      m.dela(0.3); m.flytta(new THREE.Vector3(-0.2, 0.28, 0), new THREE.Vector3(0.6, 0.8, 0).normalize(), 1, 0.5);
     },
-    // Tunguska: skogen låg fälld i strålform, med nakna stammar stående i mitten
+    // Tunguska: kala stockar i strålform på marken, med stammar som står kvar i mitten
     'felled-forest'(fig) {
-      stenDel(fig, stolpe(0.56, 0.6, 0.06, 24), 0x7d8260, 0, 0.03, 0);
-      for (const [x, z] of [[0, 0], [-0.1, 0.08], [0.11, 0.05], [0.02, -0.11]]) trad(fig, [x, 0.06, z], [x * 1.15, 0.72 - Math.abs(x) * 1.2, z * 1.15]);
-      for (let i = 0; i < 12; i++) { const v = i * Math.PI / 6 + 0.2, [c, s] = [Math.cos(v), Math.sin(v)]; trad(fig, [c * 0.22, 0.09, s * 0.22], [c * 0.62, 0.13, s * 0.62], i % 2 ? GRON : BRAND); }
+      markskugga(fig, 0.72, 0.6);
+      const stock = (fot, till, r, ton) => {
+        const d = till.clone().sub(fot), l = d.length(), m = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.3, r, l, 7).translate(0, l / 2, 0), matt(new THREE.Color(0x8f8067).multiplyScalar(ton), 0x1c1710));
+        m.position.copy(fot); m.quaternion.setFromUnitVectors(UPP, d.normalize()); fig.add(m);
+        for (let i = 0; i < 5; i++) { // avbrutna grenar
+          const g = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.08, r * 0.2, r * 3.4, 5).translate(0, r * 1.7, 0), m.material); g.position.y = l * (0.4 + i * 0.11); g.rotation.set(0.9, i * 2.4, 0, 'YXZ'); m.add(g);
+        }
+      };
+      for (let i = 0; i < 34; i++) {
+        const v = i * 2.39996 + (tal(i, 1, 1) - 0.5) * 0.3, r0 = 0.17 + 0.3 * Math.sqrt(i / 34), l = 0.24 + 0.14 * tal(i, 2, 1), c = Math.cos(v), s = Math.sin(v), snett = (tal(i, 3, 1) - 0.5) * 0.12;
+        stock(new THREE.Vector3(c * r0, 0.025, s * r0), new THREE.Vector3(c * (r0 + l) - s * snett, 0.03 + 0.05 * tal(i, 4, 1), s * (r0 + l) + c * snett), 0.02, 0.75 + 0.5 * tal(i, 5, 1));
+      }
+      [[0, 0], [-0.1, 0.07], [0.11, 0.04], [0.03, -0.11], [-0.07, -0.08]].forEach(([x, z], i) => stock(new THREE.Vector3(x, 0, z), new THREE.Vector3(x * 1.2 + 0.02, 0.5 + 0.18 * tal(i, 6, 1), z * 1.2), 0.022, 0.8 + 0.1 * i));
     },
   };
 }
