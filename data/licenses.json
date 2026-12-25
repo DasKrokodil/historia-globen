@@ -314,6 +314,7 @@
         "cenciarelli-fespaco-1969",
         "cgtn-daguanlou-1905",
         "china-org-cn-shenzhou-5",
+        "chinaculture-gaocheng-observatoriet",
         "cmse-shenzhou-5",
         "cnrtl-ours",
         "congreso-cadiz-1812",
@@ -321,6 +322,7 @@
         "ecuip-mississippians",
         "emerson-2020-cahokia-maize",
         "env-go-jp-minamata-disease-2002",
+        "eoas-sydney-observatory",
         "esa-cassini-huygens-factsheet",
         "esa-giotto-overview",
         "esa-huygens-fifth-anniversary",
@@ -372,15 +374,19 @@
         "lasp-emirates-mars-mission-arrival",
         "lpsc-storzer-2003-tenoumer",
         "lucarini-wadi-sura",
+        "mactutor-al-tusi",
         "madeira-acucar",
+        "mpg-hess-2004",
         "munro-german-industrialization-2013",
         "nasa-eo-relic-chinampas",
+        "nasa-gaocheng-observatoriet",
         "ndl-birth-of-constitution-chronology",
         "ndl-modern-japan-postwar-election",
         "ngv-papunya-tula",
         "niaa-national-apology",
         "nippon-shinkansen-turns-50",
         "nippon-women-politics-milestones",
+        "oac-cordoba-historia",
         "okinawa-pref-about-okinawa",
         "okinawa-shurijo-about",
         "osipowicz-pulli",
@@ -396,6 +402,7 @@
         "rfds-history",
         "riksdagen-demokratins-utveckling",
         "rtp-dockanema-2006",
+        "saao-historia",
         "satyajitray-pather-panchali-1955",
         "sbs-nitv-wik",
         "sciam-omid-2009",
@@ -408,6 +415,7 @@
         "todaiji-history-nara-period",
         "uluru-gov-au-history",
         "ulurustatement-org",
+        "unesco-1338-nominering",
         "unesco-alcobaca-505",
         "unesco-angra-206",
         "unesco-coa-866",
@@ -14499,6 +14507,12 @@
       ]
     },
     {
+      "license": "arXiv (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "arxiv-0906-0144-kodaikanal"
+      ]
+    },
+    {
       "license": "arXiv:s licens (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "olchovatov-evenki-2024",
@@ -15038,6 +15052,12 @@
       "license": "© Snopes (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "snopes-moai"
+      ]
+    },
+    {
+      "license": "© Springer (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "bea-ulugh-beg"
       ]
     },
     {

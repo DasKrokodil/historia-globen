@@ -1,0 +1,18 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Serien om observatorier. Plats och år kommer ur händelserna i data/events.json, aldrig härifrån: years säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Definitionen är året då observatoriet grundades eller började byggas; för Köpenhamn, Sydney och Namibia när det stod klart eller togs i bruk, och det står i bildtexten. Källa per år: Maragheh (mactutor-al-tusi), Gaocheng (chinaculture-gaocheng-observatoriet 1276, nasa-gaocheng-observatoriet 1279), Samarkand (bea-ulugh-beg 1420), Köpenhamn (lex-rundetarn), Jaipur (unesco-1338-nominering), Kapstaden (saao-historia), Sydney (eoas-sydney-observatory), Córdoba (oac-cordoba-historia), Kodaikanal (arxiv-0906-0144-kodaikanal), Namibia (mpg-hess-2004). Utelämnat: Cheomseongdae (byggåret är okänt inom 632–647), Chankillo (dateras bara till ett århundrade), tillfälliga observationsplatser som Dusky Sound och Recherche Bay, och SALT och MeerKAT, som ligger i samma land som Kapstaden.",
+  "view": "world",
+  "years": [[1500, 1259], [3500, 1276], [5500, 1420], [8200, 1642], [10200, 1728], [11700, 1735], [13200, 1820.81], [15200, 1858.43], [17200, 1871.82], [19200, 1899.25], [22200, 2002]],
+  "labels": [
+    {"event": "observatoriet-i-maragheh", "name": {"sv": "Maragheh, Iran", "en": "Maragheh, Iran", "de": "Maragha, Iran", "es": "Maragha, Irán", "fr": "Maragha, Iran"}, "side": "west"},
+    {"event": "gaocheng-observatoriet-1276", "name": {"sv": "Gaocheng, Kina", "en": "Gaocheng, China", "de": "Gaocheng, China", "es": "Gaocheng, China", "fr": "Gaocheng, Chine"}},
+    {"event": "ulugh-begs-observatorium", "name": {"sv": "Samarkand", "en": "Samarkand", "de": "Samarkand", "es": "Samarcanda", "fr": "Samarcande"}, "dy": -12, "keep": "wide"},
+    {"event": "rundetarn-star-klart", "name": {"sv": "Köpenhamn", "en": "Copenhagen", "de": "Kopenhagen", "es": "Copenhague", "fr": "Copenhague"}, "side": "west", "dy": -8},
+    {"event": "jantar-mantar-jaipur", "name": {"sv": "Jaipur", "en": "Jaipur", "de": "Jaipur", "es": "Jaipur", "fr": "Jaipur"}, "side": "west", "keep": "all"},
+    {"event": "kapobservatoriet-grundas-1820", "name": {"sv": "Kapstaden", "en": "Cape Town", "de": "Kapstadt", "es": "Ciudad del Cabo", "fr": "Le Cap"}, "dy": 14},
+    {"event": "sydneyobservatoriet-1858", "name": {"sv": "Sydney", "en": "Sydney", "de": "Sydney", "es": "Sydney", "fr": "Sydney"}, "side": "west", "keep": "all"},
+    {"event": "cordobaobservatoriet-grundas-1871", "name": {"sv": "Córdoba", "en": "Córdoba", "de": "Córdoba", "es": "Córdoba", "fr": "Córdoba"}, "keep": "all"},
+    {"event": "solobservatoriet-i-kodaikanal", "name": {"sv": "Kodaikanal", "en": "Kodaikanal", "de": "Kodaikanal", "es": "Kodaikanal", "fr": "Kodaikanal"}, "dy": 14},
+    {"event": "hess-teleskopen-namibia-2002", "name": {"sv": "Khomashöglandet, Namibia", "en": "Khomas Highland, Namibia", "de": "Khomas-Hochland, Namibia", "es": "Khomas, Namibia", "fr": "Khomas, Namibie"}, "side": "west", "keep": "wide"}
+  ]
+}
