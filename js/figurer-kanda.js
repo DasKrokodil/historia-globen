@@ -60,25 +60,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       }
       box(fig, 0.98, 0.05, 0.42, TEGEL, 0, 0.775, 0);
     },
-    // Karlsbron: stenbro på valv med brotorn
-    'bridge-tower'(fig) {
-      box(fig, 1.15, 0.03, 0.5, VATTEN, 0, 0.015, 0);
-      for (let i = 0; i < 5; i++) box(fig, 0.07, 0.2, 0.24, STEN, -0.44 + i * 0.22, 0.13, 0);
-      box(fig, 1.05, 0.08, 0.2, SAND, 0, 0.27, 0);
-      box(fig, 0.2, 0.42, 0.24, 0x8a7a62, 0.36, 0.52, 0);
-      spets(fig, 0.23, 0.26, 0x3f4650, 0.36, 0.73, 0);
-      port(fig, 0.09, 0.15, MORKT, 0.36, 0.31, 0.122);
-    },
-    // Topkapı: porttorn med spetsiga hattar, kupoler och skorstenar
-    'ottoman-palace'(fig) {
-      bas(fig, 1.15, 0.65, GRONT);
-      box(fig, 0.95, 0.26, 0.4, STEN, 0, 0.19, 0);
-      for (const x of [-0.17, 0.17]) { cyl(fig, 0.09, 0.09, 0.45, STEN, x, 0.285, 0.18, 8); kon(fig, 0.11, 0.24, 0x52616b, x, 0.63, 0.18, 8); }
-      box(fig, 0.24, 0.34, 0.14, STEN, 0, 0.23, 0.18);
-      port(fig, 0.11, 0.2, MORKT, 0, 0.06, 0.252);
-      for (const x of [-0.36, 0.36]) kupol(fig, 0.12, 0x6c7d86, x, 0.32, 0);
-      for (const x of [-0.27, -0.2, 0.2, 0.27]) cyl(fig, 0.022, 0.022, 0.2, TEGEL, x, 0.42, -0.14, 6);
-    },
     // Berlinmuren: betongmur med rundad krön och vakttorn
     'wall-watchtower'(fig) {
       bas(fig, 1.15, 0.6, 0xb7a98a, 0.04);
@@ -88,15 +69,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       box(fig, 0.24, 0.14, 0.22, 0xaaa79e, 0.22, 0.66, -0.16);
       box(fig, 0.25, 0.05, 0.23, MORKT, 0.22, 0.68, -0.16, false);
       box(fig, 0.28, 0.03, 0.26, GRA, 0.22, 0.745, -0.16);
-    },
-    // Brasília: två smala höghus mellan en kupol och en skål
-    'modernist-congress'(fig) {
-      bas(fig, 1.2, 0.6, GRONT, 0.04);
-      box(fig, 1.05, 0.09, 0.36, VITT, 0, 0.085, 0);
-      for (const x of [-0.07, 0.07]) box(fig, 0.1, 0.8, 0.16, 0xdfe6e8, x, 0.53, -0.08);
-      box(fig, 0.05, 0.04, 0.1, VITT, 0, 0.62, -0.08);
-      kupol(fig, 0.16, VITT, -0.36, 0.13, 0, 0.8);
-      stenDel(fig, new THREE.LatheGeometry([[0.04, 0], [0.12, 0.04], [0.2, 0.14]].map(p => new THREE.Vector2(...p)), 16), VITT, 0.36, 0.13, 0, false);
     },
     // Lincoln Memorial: vit tempelbyggnad med pelarrad och attika
     'memorial-temple'(fig) {
@@ -195,18 +167,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       spets(fig, 0.14, 0.22, MORKT, 0, 0.88, 0);
       port(fig, 0.1, 0.16, 0x1f150a, 0, 0.06, 0.212);
     },
-    // Lärosäte: huvudbyggnad med pelarentré, gavel och kupol
-    'university-hall'(fig) {
-      bas(fig, 1.15, 0.65, GRONT);
-      box(fig, 1, 0.36, 0.34, 0xd9b98c, 0, 0.24, -0.06);
-      box(fig, 1.04, 0.05, 0.38, STEN, 0, 0.445, -0.06);
-      for (let i = 0; i < 4; i++) cyl(fig, 0.028, 0.032, 0.34, VITT, -0.15 + i * 0.1, 0.23, 0.17, 8);
-      box(fig, 0.4, 0.04, 0.14, VITT, 0, 0.42, 0.15);
-      tak(fig, 0.4, 0.14, 0.14, VITT, 0, 0.44, 0.15);
-      cyl(fig, 0.12, 0.12, 0.09, STEN, 0, 0.515, -0.06, 10);
-      kupol(fig, 0.13, 0x5f8a78, 0, 0.56, -0.06);
-      for (const x of [-0.39, -0.27, 0.27, 0.39]) for (const y of [0.11, 0.28]) box(fig, 0.055, 0.09, 0.005, MORKT, x, y, 0.113, false);
-    },
     // Nedgrävd järnväg: tunnelmynning med tåg på väg ut
     'tunnel-portal'(fig) {
       bas(fig, 1, 0.8, 0x8a7a62, 0.04);
@@ -216,16 +176,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       for (const x of [-0.09, 0.09]) box(fig, 0.02, 0.02, 0.36, GRA, x, 0.05, 0.24, false);
       box(fig, 0.24, 0.2, 0.2, GULD, 0, 0.18, 0.23);
       box(fig, 0.18, 0.07, 0.005, MORKT, 0, 0.22, 0.332, false);
-    },
-    // Opera: fasad med valv, gavel och skulpturklot
-    'opera-house'(fig) {
-      bas(fig, 1.1, 0.65);
-      box(fig, 0.8, 0.42, 0.42, 0xd8a878, 0, 0.27, 0);
-      for (let i = 0; i < 5; i++) port(fig, 0.09, 0.17, MORKT, -0.28 + i * 0.14, 0.06, 0.212);
-      for (let i = 0; i < 5; i++) port(fig, 0.07, 0.11, MORKT, -0.28 + i * 0.14, 0.3, 0.212);
-      box(fig, 0.86, 0.05, 0.47, STEN, 0, 0.505, 0);
-      tak(fig, 0.5, 0.44, 0.2, ROTT, 0, 0.53, 0);
-      for (const x of [-0.36, 0.36]) klot(fig, 0.05, GULD, x, 0.58, 0.18);
     },
     // Olympisk fackla och de fem ringarna
     'olympic-torch'(fig) {
@@ -358,24 +308,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       for (const y of [0.11, 0.56]) cyl(fig, 0.245, 0.245, 0.05, GRA, -0.05, y, 0, 14);
       ring(fig, 0.15, 0.035, GRA, 0.2, 0.34, 0, 18);
       for (const [x, z, r] of [[-0.14, 0.05, 0.11], [0.02, 0.07, 0.12], [-0.02, -0.08, 0.13], [0.07, -0.02, 0.09]]) klot(fig, r, VITT, x, 0.65, z);
-    },
-    // Château Frontenac: tegelslott med gröna spetstak
-    'chateau-hotel'(fig) {
-      bas(fig, 1.1, 0.7, GRONT);
-      box(fig, 0.85, 0.34, 0.34, TEGEL, 0, 0.23, 0);
-      tak(fig, 0.34, 0.85, 0.18, 0x4f8a76, 0, 0.4, 0).rotation.y = Math.PI / 2;
-      box(fig, 0.28, 0.72, 0.28, TEGEL, -0.06, 0.42, -0.02);
-      spets(fig, 0.34, 0.32, 0x4f8a76, -0.06, 0.78, -0.02);
-      for (const x of [-0.43, 0.43]) { cyl(fig, 0.1, 0.1, 0.48, TEGEL, x, 0.3, 0.12, 10); kon(fig, 0.13, 0.24, 0x4f8a76, x, 0.66, 0.12, 10); }
-      for (const x of [-0.28, -0.13, 0.02, 0.17, 0.3]) box(fig, 0.05, 0.09, 0.005, MORKT, x, 0.2, 0.173, false);
-    },
-    // Lång fackverksbro i två plan med tornpyloner
-    'truss-bridge'(fig) {
-      box(fig, 1.15, 0.03, 0.5, VATTEN, 0, 0.015, 0);
-      for (const x of [-0.42, 0.42]) { box(fig, 0.12, 0.3, 0.2, STEN, x, 0.18, 0); for (const z of [-0.08, 0.08]) box(fig, 0.09, 0.22, 0.05, SAND, x, 0.58, z); kupol(fig, 0.05, ROTT, x, 0.69, 0.08); }
-      box(fig, 0.07, 0.3, 0.18, STEN, 0, 0.18, 0);
-      for (const y of [0.34, 0.48]) box(fig, 1.15, 0.035, 0.16, GRA, 0, y, 0);
-      for (const z of [-0.08, 0.08]) for (let i = 0; i < 10; i++) ror(fig, [-0.55 + i * 0.11, i % 2 ? 0.48 : 0.34, z], [-0.44 + i * 0.11, i % 2 ? 0.34 : 0.48, z], 0.009, GRA);
     },
     // Pekskrift och lertavlor i hyllor: ett forntida bibliotek
     'scroll-shelves'(fig) {
