@@ -16,7 +16,6 @@ export function restUnder({ stenDel, lada, stolpe, halvklot }) {
     const geo = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }); geo.translate(0, 0, -d / 2);
     return stenDel(fig, geo, farg, x, y, z, kant);
   };
-  /** En stång mellan två punkter. */
   /** Tak på en fyrkantig byggnad: (stympad) pyramid med sidan b nedtill och t upptill. */
   const pyramid = (fig, b, t, h, farg, y, z = 0) => { cyl(fig, t * Math.SQRT1_2, b * Math.SQRT1_2, h, farg, 0, y, z, 4).rotation.y = Math.PI / 4; };
 
