@@ -4,23 +4,14 @@ import { THREE } from './globe.js';
 import { roddbat } from './figurer-djur.js';
 
 export function kanda({ stenDel, lada, stolpe, halvklot }) {
-  const STEN = 0xcfc4ac, GRA = 0x9b978c, SOCKEL = 0x8d8478, SAND = 0xd9bd82, TEGEL = 0xa9603f, VITT = 0xf6f3ea;
-  const TRA = 0x6e4a26, MORKT = 0x3b2813, GULD = 0xe6b73c, TURKOS = 0x2f9a9a, BLA = 0x2457a8, ROTT = 0xa8382a, GRONT = 0x6d8850, VATTEN = 0x2f7fb8;
-  const v3 = p => new THREE.Vector3(...p);
+  const STEN = 0xcfc4ac, GRA = 0x9b978c, SOCKEL = 0x8d8478, SAND = 0xd9bd82, TEGEL = 0xa9603f;
+  const TRA = 0x6e4a26, GULD = 0xe6b73c, TURKOS = 0x2f9a9a, BLA = 0x2457a8, ROTT = 0xa8382a, VATTEN = 0x2f7fb8;
   const bas = (fig, b = 1, d = 0.6, farg = SOCKEL, h = 0.06) => stenDel(fig, lada(b, h, d), farg, 0, h / 2, 0);
   const box = (fig, b, h, d, farg, x, y, z, kant = true) => stenDel(fig, lada(b, h, d), farg, x, y, z, kant);
   const cyl = (fig, rt, rb, h, farg, x, y, z, n = 12, kant = true) => stenDel(fig, stolpe(rt, rb, h, n), farg, x, y, z, kant);
   const kon = (fig, r, h, farg, x, y, z, n = 8, kant = true) => stenDel(fig, new THREE.ConeGeometry(r, h, n), farg, x, y, z, kant);
   const kupol = (fig, r, farg, x, y, z, hojd = 1) => { const m = stenDel(fig, halvklot(r), farg, x, y, z, false); m.scale.y = hojd; return m; };
-  const klot = (fig, r, farg, x, y, z) => stenDel(fig, new THREE.SphereGeometry(r, 14, 10), farg, x, y, z, false);
   const ring = (fig, R, r, farg, x, y, z, n = 24) => stenDel(fig, new THREE.TorusGeometry(R, r, 6, n), farg, x, y, z, false);
-  const ror = (fig, a, b, r, farg) => {
-    const fran = v3(a), d = v3(b).sub(fran);
-    const m = cyl(fig, r, r, d.length(), farg, 0, 0, 0, 6, false);
-    m.position.copy(fran).addScaledVector(d, 0.5);
-    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
-    return m;
-  };
   const platt = (fig, punkter, d, farg, x = 0, y = 0, z = 0, kant = true) => {
     const s = new THREE.Shape(); punkter.forEach(([px, py], i) => s[i ? 'lineTo' : 'moveTo'](px, py));
     const geo = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }); geo.translate(0, 0, -d / 2);
@@ -37,17 +28,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
   const hjul = (fig, r, farg, x, y, z) => { cyl(fig, r, r, 0.04, farg, x, y, z, 14).rotation.x = Math.PI / 2; };
 
   return {
-    // Basket: korg med nät, platta och boll
-    'basketball-hoop'(fig) {
-      bas(fig, 0.6, 0.45, TRA, 0.04);
-      cyl(fig, 0.03, 0.03, 0.85, GRA, 0, 0.465, -0.15, 8);
-      box(fig, 0.5, 0.33, 0.035, VITT, 0, 0.94, -0.12);
-      box(fig, 0.17, 0.12, 0.005, ROTT, 0, 0.89, -0.099, false);
-      ring(fig, 0.13, 0.015, 0xe0661c, 0, 0.83, 0.03).rotation.x = Math.PI / 2;
-      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; ror(fig, [Math.sin(a) * 0.13, 0.83, 0.03 + Math.cos(a) * 0.13], [Math.sin(a + 0.4) * 0.07, 0.62, 0.03 + Math.cos(a + 0.4) * 0.07], 0.006, VITT); }
-      klot(fig, 0.11, 0xd9772b, 0.22, 0.15, 0.1);
-      ring(fig, 0.111, 0.005, MORKT, 0.22, 0.15, 0.1);
-    },
     // Olympisk fackla och de fem ringarna
     'olympic-torch'(fig) {
       bas(fig, 1, 0.45);
@@ -57,46 +37,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       kon(fig, 0.045, 0.15, 0xffd23a, 0, 0.73, -0.03, 8, false);
       [[-0.27, BLA], [0, 0x1c1c1c], [0.27, ROTT]].forEach(([x, f]) => ring(fig, 0.12, 0.018, f, x, 0.34, 0.08));
       [[-0.135, GULD], [0.135, 0x2e8b45]].forEach(([x, f]) => ring(fig, 0.12, 0.018, f, x, 0.23, 0.1));
-    },
-    // Tennisracket och boll
-    'tennis-racket'(fig) {
-      bas(fig, 0.8, 0.45, GRONT, 0.04);
-      cyl(fig, 0.035, 0.035, 0.36, MORKT, -0.06, 0.22, 0, 8);
-      const huvud = ring(fig, 0.22, 0.025, TRA, -0.06, 0.66, 0); huvud.scale.y = 1.2;
-      for (let i = -3; i <= 3; i++) { const t = i * 0.055, l = Math.sqrt(0.22 ** 2 - t * t); ror(fig, [-0.06 + t, 0.66 - l * 1.2, 0], [-0.06 + t, 0.66 + l * 1.2, 0], 0.004, VITT); ror(fig, [-0.06 - l, 0.66 + t * 1.2, 0], [-0.06 + l, 0.66 + t * 1.2, 0], 0.004, VITT); }
-      klot(fig, 0.1, 0xd7e23a, 0.27, 0.14, 0.08);
-    },
-    // Cricket: grind med slagträ och boll
-    'cricket-wicket'(fig) {
-      bas(fig, 0.9, 0.55, GRONT, 0.04);
-      for (const x of [-0.13, 0, 0.13]) cyl(fig, 0.022, 0.022, 0.6, SAND, x, 0.34, -0.08, 8);
-      for (const x of [-0.065, 0.065]) box(fig, 0.12, 0.028, 0.03, TRA, x, 0.66, -0.08);
-      const trad = new THREE.Group(); trad.position.set(0.3, 0.04, 0.08); trad.rotation.z = 0.3; fig.add(trad);
-      box(trad, 0.13, 0.48, 0.045, 0xd8b276, 0, 0.25, 0);
-      cyl(trad, 0.025, 0.025, 0.22, MORKT, 0, 0.6, 0, 8);
-      klot(fig, 0.065, ROTT, -0.25, 0.105, 0.12);
-    },
-    // Golf: flagga i hål, klubba och boll
-    'golf-flag'(fig) {
-      cyl(fig, 0.45, 0.5, 0.07, 0x5f9a48, 0, 0.035, 0, 18);
-      cyl(fig, 0.06, 0.06, 0.005, MORKT, -0.06, 0.073, 0, 12, false);
-      cyl(fig, 0.014, 0.014, 0.85, VITT, -0.06, 0.5, 0, 6);
-      platt(fig, [[0, 0], [0.33, -0.09], [0, -0.2]], 0.015, ROTT, -0.05, 0.92, 0);
-      klot(fig, 0.055, VITT, 0.18, 0.125, 0.18);
-      ror(fig, [0.3, 0.1, 0.12], [0.42, 0.62, -0.05], 0.014, GRA);
-      box(fig, 0.11, 0.05, 0.06, GRA, 0.27, 0.095, 0.13);
-    },
-    // Längdskidor och stavar i snö
-    'ski-pair'(fig) {
-      cyl(fig, 0.42, 0.5, 0.08, VITT, 0, 0.04, 0, 16);
-      for (const s of [-1, 1]) {
-        const g = new THREE.Group(); g.position.set(s * 0.04, 0.08, 0); g.rotation.z = s * 0.28; fig.add(g);
-        box(g, 0.075, 0.9, 0.025, ROTT, 0, 0.45, 0);
-        kon(g, 0.04, 0.12, ROTT, 0, 0.96, 0, 4);
-        box(g, 0.085, 0.05, 0.05, MORKT, 0, 0.42, 0.02);
-        ror(fig, [s * 0.34, 0.08, 0.12], [s * 0.24, 0.75, 0.12], 0.012, TRA);
-        ring(fig, 0.045, 0.009, MORKT, s * 0.33, 0.14, 0.12, 12).rotation.x = Math.PI / 2;
-      }
     },
     // Tre roddare i en smal båt
     'rowing-boat': roddbat,
