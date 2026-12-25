@@ -750,6 +750,17 @@ test('meddelandena (#4964): svaret går efter meddelandet, och Telstars varvtid 
   assert.ok(Math.abs(2 * Math.PI * Math.sqrt((6378 + (lagst + hogst) / 2) ** 3 / 398600) / 60 - varv) < 1.5);
 });
 
+test('bröderna Wright (#4964): måtten är källornas fot, flygningarna ryms efter varandra och stegen följer dem', async () => {
+  const post = animationer.find(m => m.event === 'wright'), { rows, places } = las(post.track), kod = fs.readFileSync(new URL('../js/animationer/flygningar.js', import.meta.url), 'utf8');
+  const start = JSON.parse(kod.match(/START = (\[[\d, ]+\])/)[1]), fort = Number(kod.match(/FORT = (\d+)/)[1]);
+  assert.deepEqual(rows.map(r => r[0]), [10 * 60 + 35, 11 * 60 + 20, 11 * 60 + 40, 12 * 60]);
+  [120, 175, 200, 852].forEach((fot, i) => assert.ok(Math.abs(rows[i][2] - fot * 0.3048) < 0.1, `${fot} fot`));
+  assert.equal(rows[3][1], 59); assert.equal(places.length, 4); assert.equal(start.length, 4);
+  start.forEach((t, i) => assert.ok(t + rows[i][1] * 1000 / fort + 400 < (start[i + 1] ?? post.steps.at(-1).at + 400), `flygning ${i + 1}`));
+  assert.ok(post.steps[1].at <= start[0] && post.steps[2].at <= start[1] && post.steps[3].at <= start[3]);
+  assert.match(post.caption.sv, /ungefärliga.*inte mättes/);
+});
+
 test('tryckpressen och vaccinet (#4964): åren följer källorna, bågarna går framåt i tiden och barnen nämns', () => {
   const ar = (id, facit) => {
     const post = animationer.find(m => m.event === id), { rows, places, start } = las(post.track);

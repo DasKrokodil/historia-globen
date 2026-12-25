@@ -4228,6 +4228,7 @@ async function run(browser, vp) {
       { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },
       { id: 'digerdoden', scen: 'spridning', ar: 1346 },
       { id: 'gutenberg', scen: 'spridning', ar: 1440 },
+      { id: 'wright', scen: 'flygningar', ar: 1903 },
       { id: 'jenners-vaccin', scen: 'spridning', ar: 1796 },
       { id: 'cai-lun-papper', scen: 'spridning', ar: 105 },
       { id: 'www', scen: 'spridning', ar: 1989 },

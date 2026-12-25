@@ -57,3 +57,6 @@ Datum: 2026-12-25. DasKrokodil: "När jag skrev upptinigar innan så menade jag 
 - **Bågarna i tryckpressens animation** visar bara tryckare som källorna säger flyttade: Subiaco–Rom, Brygge–Westminster och Odense–Stockholm.
 - **Vaccinet har ingen 3D-figur:** kon i provläget (`dairy-cow`) håller inte samma kvalitet som de omritade figurerna.
 - **Granskning:** `historiker` läste omgången 2026-12-25. Två måste-fel är rättade (vaccinet i Macao och Kanton, källan om Gutenbergs press) och bör-punkterna är åtgärdade.
+
+## Omgång 4
+Bröderna Wright 1903, i den nya scenen `flygningar`. Se [2026-12-25-scenen-flygningar.md](2026-12-25-scenen-flygningar.md).
