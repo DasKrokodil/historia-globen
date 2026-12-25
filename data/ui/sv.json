@@ -1865,6 +1865,8 @@
   "prova.figurer.type.zulu-warrior": "zulukrigare",
   "prova.figurer.type.gurkha": "gurkha",
   "prova.figurer.type.janissary": "janitsar",
+  "prova.figurer.wanderer": "Förslag på vandrare:",
+  "prova.figurer.wandererOption": "Vandrare, förslag {letter}",
   "prova.musik.heading": "Musik",
   "prova.musik.performer": "Spelas av {performer}",
   "prova.musik.excerpt": "utdrag, {n} sekunder",
