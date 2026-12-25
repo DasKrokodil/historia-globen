@@ -681,7 +681,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'atombomberna-hiroshima-nagasaki',
     'attackerna-11-september-2001',
     'auschwitz-befrias',
-    'challenger-olyckan-1986',
+    'babyn-jar-1941',
     'folkmordet-i-kambodja',
     'folkmordet-i-rwanda',
     'herero-och-nama-folkmordet',
@@ -689,6 +689,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'jordbavningen-i-lissabon-1755',
     'jordbavningen-i-valdivia-1960',
     'jordbavningen-och-tsunamin-i-tohoku-2011',
+    'challenger-olyckan-1986',
     'krakatau-1883',
     'pinatubos-utbrott-1991',
     'samalas-utbrottet-1257',
@@ -700,7 +701,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'tsunamin-i-indiska-oceanen-2004',
     'vesuvius-79',
     'vulkanutbrottet-pa-thera',
-  ]);
+  ].sort()); // valfri ordning, så att nya rader kan spridas ut och inte krockar
 });
 
 test('Pinatubo 1991: källans platser nås rätt dag, bältet blir ett helt varv på 22 dagar och stegen följer dagarna', () => {

@@ -43,7 +43,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
     return m;
   };
   const platser = post.events.map((id, i) => {
-    const e = data.byId[id], l = namnen[id], at = e.location.coordinates, ungefar = /[~?]/.test(e.edtf ?? ''), [fran, till] = edtfSpan(e);
+    const e = data.byId[id], l = namnen[id], at = e.location.coordinates, ungefar = /[~?X]/.test(e.edtf ?? ''), [fran, till] = edtfSpan(e);
     const start = tidForAr(tr.years, fran), slut = !samtidigt && ungefar && e.end > e.start ? Math.min(tidForAr(tr.years, till), tr.years.at(-1)[0]) : start;
     const delar = [rund(cirkel, '--night', 12), rund(cirkel, '--lamp', 13), rund(ring, '--lamp', 11)];
     let punkt = null;
