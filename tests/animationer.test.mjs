@@ -740,6 +740,22 @@ test('Smittkopporna: WHO:s datum utan klockslag, Merca som i händelsen, och den
   assert.match(post.steps.at(-1).text.sv, /smittades naturligt/);
 });
 
+test('uppfinningarna (#4964): tiderna stämmer med källorna, och osäkra tider står som spann', () => {
+  const post = id => animationer.find(m => m.event === id), rad = (tr, namn) => tr.rows[tr.places.find(p => p.name.sv === namn).row], ar = r => 105 + r[0] / 12;
+  const fulton = las(post('north-river-steamboat-1807').track).rows.map(r => r[1]);
+  assert.equal(fulton[1] + fulton[3] - fulton[2], 32); // Fultons brev: 24 + 8 timmar under gång
+  const tag = post('forsta-jarnvagen-mellan-stader');
+  assert.ok(tag.steps.find(s => s.text.sv.includes('Huskisson')).hour === las(tag.track).rows[1][1]); // texten kommer när tåget står vid Parkside
+  assert.ok(!las(tag.track).figures.includes('locomotive')); // Rocket visas inte
+  const papper = las(post('cai-lun-papper').track);
+  assert.deepEqual(['Luoyang', 'Japan', 'Nürnberg'].map(n => ar(rad(papper, n))), [105, 610, 1390]);
+  assert.equal(rad(papper, 'Samarkand')[3], -1); // Talas är omstritt: ingen båge från Kina
+  for (const n of ['Korea', 'Samarkand', 'Bagdad', 'Kairo', 'Fès', 'Xàtiva', 'Fabriano']) assert.ok(papper.places.find(p => p.name.sv === n).time, n);
+  const webb = las(post('www').track);
+  for (const n of ['Amsterdam', 'Fermilab']) assert.equal(rad(webb, n)[3], -1, n); // källan säger inte att kontakten kom från CERN
+  for (const [id, sista] of [['cai-lun-papper', 1390], ['www', null]]) { const m = post(id), slut = timmeVid(m.steps, m.duration, 'month'); assert.ok(las(m.track).rows.every(r => r[0] <= slut), id); if (sista) assert.equal(105 + slut / 12, sista); }
+});
+
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {
   const animationer = utanSlag;
   assert.deepEqual(animationer.filter(m => m.tragedy).map(m => m.event).sort(), [

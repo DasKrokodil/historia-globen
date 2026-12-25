@@ -20,47 +20,6 @@ export function restUnder({ stenDel, lada, stolpe, halvklot }) {
   const pyramid = (fig, b, t, h, farg, y, z = 0) => { cyl(fig, t * Math.SQRT1_2, b * Math.SQRT1_2, h, farg, 0, y, z, 4).rotation.y = Math.PI / 4; };
 
   return {
-    // Kinesiska muren: slingrande mur över kullar med fyrkantiga vakttorn
-    'great-wall-towers'(fig) {
-      bas(fig, 1.15, 0.7, GRONT, 0.04);
-      const p = [[-0.5, 0.18, 0.12], [-0.17, 0.3, -0.14], [0.17, 0.2, 0.12], [0.5, 0.36, -0.12]];
-      for (const [x, y, z] of p) kon(fig, 0.13, y - 0.07, 0x7c9860, x, 0.04 + (y - 0.07) / 2, z, 9, false);
-      for (let i = 0; i < p.length - 1; i++) {
-        const [ax, ay, az] = p[i], [bx, by, bz] = p[i + 1], n = 6;
-        for (let k = 0; k < n; k++) {
-          const t = (k + 0.5) / n, h = ay + (by - ay) * t;
-          const m = box(fig, Math.hypot(bx - ax, bz - az) / n + 0.02, h, 0.09, STEN, ax + (bx - ax) * t, h / 2, az + (bz - az) * t, false);
-          m.rotation.y = -Math.atan2(bz - az, bx - ax);
-          box(fig, 0.03, 0.035, 0.11, SAND, m.position.x, h + 0.017, m.position.z, false).rotation.y = m.rotation.y;
-        }
-      }
-      for (const [x, y, z] of p) {
-        box(fig, 0.16, y + 0.14, 0.16, 0xb9ae96, x, (y + 0.14) / 2, z);
-        for (const dx of [-0.06, 0.06]) for (const dz of [-0.06, 0.06]) box(fig, 0.045, 0.045, 0.045, STEN, x + dx, y + 0.16, z + dz, false);
-        box(fig, 0.04, 0.06, 0.01, MORKT, x, y + 0.06, z + 0.083, false);
-      }
-    },
-    // Big Ben: smalt klocktorn med urtavlor och spetsigt tak
-    'clock-tower-london'(fig) {
-      const s = 0xcdb27a, tak = 0x4f5d5a;
-      bas(fig, 0.6, 0.6);
-      box(fig, 0.27, 0.92, 0.27, s, 0, 0.52, 0);
-      for (const x of [-0.135, 0.135]) for (const z of [-0.135, 0.135]) box(fig, 0.035, 0.92, 0.035, 0xb89c64, x, 0.52, z, false);
-      for (const x of [-0.055, 0.055]) box(fig, 0.025, 0.72, 0.01, MORKT, x, 0.5, 0.14, false);
-      box(fig, 0.34, 0.27, 0.34, s, 0, 1.115, 0);
-      for (let k = 0; k < 4; k++) {
-        const g = new THREE.Group(); g.rotation.y = k * Math.PI / 2; fig.add(g);
-        cyl(g, 0.11, 0.11, 0.012, GULD, 0, 1.115, 0.174, 20, false).rotation.x = Math.PI / 2;
-        cyl(g, 0.09, 0.09, 0.012, VITT, 0, 1.115, 0.179, 20, false).rotation.x = Math.PI / 2;
-        box(g, 0.012, 0.075, 0.006, MORKT, 0, 1.145, 0.188, false);
-        box(g, 0.055, 0.012, 0.006, MORKT, 0.022, 1.115, 0.188, false);
-      }
-      box(fig, 0.3, 0.1, 0.3, s, 0, 1.3, 0);
-      pyramid(fig, 0.34, 0.15, 0.17, tak, 1.435);
-      box(fig, 0.13, 0.08, 0.13, GULD, 0, 1.56, 0);
-      pyramid(fig, 0.18, 0.005, 0.25, tak, 1.725);
-      cyl(fig, 0.005, 0.005, 0.1, GULD, 0, 1.89, 0, 5, false);
-    },
     // Empire State Building: avtrappad skyskrapa i art deco med mast
     'art-deco-skyscraper'(fig) {
       bas(fig, 0.85, 0.6);

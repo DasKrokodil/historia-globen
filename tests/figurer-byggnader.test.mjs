@@ -8,11 +8,13 @@ import { byggnaderHus } from '../js/figurer-byggnader-hus.js';
 import { byggnaderTempel } from '../js/figurer-byggnader-tempel.js';
 import { byggnaderHeligt } from '../js/figurer-byggnader-heligt.js';
 import { stenmonument } from '../js/figurer-stenmonument.js';
+import { broarOchMurar } from '../js/figurer-broar-och-murar.js';
+import { tornOchPalats } from '../js/figurer-torn-och-palats.js';
 import { byggnaderTro } from '../js/figurer-byggnader-tro.js';
 import { landskap } from '../js/figurer-landskap.js';
 
-const alla = { ...byggnaderTro, ...byggnaderTempel, ...byggnaderHeligt, ...stenmonument, ...byggnaderHus, ...landskap };
-const LAGA = new Set(['basalt-platform', 'megalith-temples', 'coral-tomb']); // låga och breda i verkligheten, och visas så
+const alla = { ...byggnaderTro, ...byggnaderTempel, ...byggnaderHeligt, ...stenmonument, ...broarOchMurar, ...tornOchPalats, ...byggnaderHus, ...landskap };
+const LAGA = new Set(['basalt-platform', 'megalith-temples', 'coral-tomb', 'many-arch-bridge', 'timber-arch-bridge', 'segmental-arch-bridge']); // låga och breda i verkligheten, och visas så
 const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
 test('varje byggnad är hel, står på marken och har rimliga mått', () => {

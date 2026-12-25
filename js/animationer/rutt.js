@@ -8,6 +8,7 @@ import { ui, LANG } from '../i18n.js';
 import { figur3d } from './figur3d.js';
 import { skattskepp, atlantangare } from '../figurer-skepp.js';
 import { FARDER } from '../figurer-farder.js';
+import { farkoster } from '../figurer-farkoster.js';
 import { vandraren } from '../figurer-vandrare.js';
 import { kollision } from './kollision.js';
 import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje, kameraVid, vridningar } from './bana.js';
@@ -26,9 +27,9 @@ const SILUETTER = {
   ],
 };
 /** En figur ur js/figurer-farder.js, krympt till längden 1 och med mitten på platsen. */
-const fard = namn => fig => {
+const fard = (namn, bygg = FARDER[namn]) => fig => {
   const hel = new THREE.Group();
-  FARDER[namn](hel);
+  for (const _ of bygg(hel) ?? []); // formerna i js/figurer-farkoster.js är generatorer
   const { min, max } = new THREE.Box3().setFromObject(hel), langd = max.x - min.x;
   hel.scale.setScalar(1 / langd); hel.position.x = -(min.x + max.x) / 2 / langd;
   fig.add(hel);
@@ -51,13 +52,15 @@ const FIGURER_3D = {
   'silver-monoplane': { bygg: fard('silver-monoplane'), px: [66, 54], hog: 0.5, uppifran: true }, // uppifran: ses snett uppifrån, med nosen längs kursen
   'southern-cross-trimotor': { bygg: fard('southern-cross-trimotor'), px: [72, 58], hog: 0.5, uppifran: true },
   'aigle-paddle-yacht': { bygg: fard('aigle-paddle-yacht'), px: [84, 62], hog: 0.55, mest: 0.95 },
+  'paddle-steamer': { bygg: fard('paddle-steamer', farkoster['paddle-steamer']), px: [92, 68], hog: 0.4, mest: 0.95 },
   'ancon-steamer': { bygg: fard('ancon-steamer'), px: [84, 62], hog: 0.5 },
+  'northumbrian-locomotive': { bygg: fard('northumbrian-locomotive'), px: [76, 60], hog: 0.65 },
   'jupiter-locomotive': { bygg: fard('jupiter-locomotive'), px: [76, 58], hog: 0.4 },
   'up119-locomotive': { bygg: fard('up119-locomotive'), px: [76, 58], hog: 0.4 },
   'envoy-rider': { bygg: fard('envoy-rider'), px: [80, 62], hog: 0.55 },
 };
 const NARA = [430, 270], NARA_AVSTAND = R * 1.32, NARA_VY = Math.PI + 0.9; // en kollision på nära håll: figurens längd på skärmen, och hur den vänds så att styrbords bog syns
-const TILL_LANDS = new Set(['walker', 'envoy-rider', 'jupiter-locomotive', 'up119-locomotive']);
+const TILL_LANDS = new Set(['walker', 'envoy-rider', 'northumbrian-locomotive', 'jupiter-locomotive', 'up119-locomotive']);
 const STRECK = 0.045; // ett streck och en lucka i en omstridd väg (radianer, cirka 290 km)
 
 export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) {

@@ -1,8 +1,8 @@
-# Förslag: arters utbredning som färg som växer och krymper (#4965)
+# Beslut: arters utbredning som färg som växer och krymper (#4965)
 
-**Datum:** 2026-12-25 · **Status: förslag, väntar på DasKrokodils ok.** Beställningen är hans (2026-12-25). Det som behöver ett ok är de nya fälten i datamodellen. Inget slås ihop före svaret.
+**Datum:** 2026-12-25 · **Status: godkänd av DasKrokodil 2026-12-25**, med orden "Ja, datamodellen för utbredningsanimationerna är okej." (förmedlat av tillsynssessionen, se #4965). Det gäller de fyra nya, frivilliga fälten nedan och inget annat i datamodellen.
 
-## Beslut (förslag)
+## Beslut
 1. **Ingen ny scen.** Den befintliga scenen `omraden` (bantuexpansionen) byggs ut. Den ritar redan mjuka, ungefärliga områden bara på land.
 2. **Fyra nya, frivilliga fält** i filerna i `data/animationer/`. Utan dem är scenen exakt som förut:
    - `last` och `gone` (två nya kolumner): spannet då arten försvinner ur området. Då krymper det och tonar bort. De är tomma (`null`) när arten finns kvar.

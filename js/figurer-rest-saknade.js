@@ -129,21 +129,6 @@ export function restSaknade({ stenDel, lada, stolpe, halvklot }) {
       for (let r = 0; r < 3; r++) for (let i = 0; i < 11; i++) box(fig, 0.052, 0.025, 0.05, 0x5a5348, -0.33 + i * 0.066, 0.082, 0.19 + r * 0.063, false);
       box(fig, 0.32, 0.025, 0.035, 0x5a5348, 0, 0.082, 0.378, false);
     },
-    // Väderkvarn: avsmalnande torn med hätta och fyra vingar
-    windmill(fig) {
-      bas(fig, 0.85, 0.75, GRONT);
-      cyl(fig, 0.2, 0.3, 0.72, STEN, 0, 0.42, 0, 10);
-      kon(fig, 0.25, 0.24, TEGEL, 0, 0.9, 0, 10);
-      port(fig, 0.13, 0.21, MORKT, 0, 0.06, 0.3);
-      const g = grupp(fig, 0, 0.82, 0.32); g.rotation.z = 0.35;
-      ror(fig, [0, 0.82, 0.16], [0, 0.82, 0.34], 0.035, MORKT);
-      for (let k = 0; k < 4; k++) {
-        const v = grupp(g); v.rotation.z = k * Math.PI / 2;
-        ror(v, [0, 0, 0], [0, 0.56, 0], 0.016, MORKT);
-        box(v, 0.13, 0.4, 0.015, VITT, 0.075, 0.34, 0);
-        for (let i = 0; i < 4; i++) box(v, 0.14, 0.012, 0.022, TRA, 0.075, 0.19 + i * 0.1, 0, false);
-      }
-    },
     // Alhambra: Lejongården med arkader på smala pelare och en fontän buren av lejon
     'alhambra-court'(fig) {
       const s = 0xd9a878, t = 0xa8503a;
