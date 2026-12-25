@@ -3,6 +3,7 @@
 // docs/beslut/2026-12-25-figurer-vulkaner-4904.md. Inga människor, inget som blinkar.
 // Varje form ställer in fig.userData.rorelse(utbrott, efter, ms): utbrott 0–1 är hur långt askmolnet har stigit, efter 0–1 hur mycket av vulkanen
 // som har rasat, och ms driver molnets lugna vridning. Allt är en ren funktion av talen. Som stilla figur står den mitt i utbrottet.
+import { stenDel, stolpe } from './figurer-delar.js';
 import { THREE } from './globe.js';
 
 /** Formerna som också visas i händelsens animation (js/animationer/figur.js). */
@@ -10,7 +11,7 @@ export const RORLIGA = new Set(['eruption-krakatoa', 'eruption-thera', 'eruption
 
 const kl = x => Math.min(1, Math.max(0, x)), mjuk = (a, b, x) => { const t = kl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
-export function vulkanOchVag({ stenDel, stolpe }) {
+export function vulkanOchVag() {
   const HAV = 0x2c6e94, BERG = 0x6b5747, MORKT = 0x4c4038, GRONT = 0x66804a, GLOD = 0xd9642c, SVARTASK = 0x57504b, GRAASK = 0x8f8a83, VITANGA = 0xd9d5cc;
   const hav = (fig, r = 0.6) => stenDel(fig, stolpe(r, r, 0.05, 28), HAV, 0, 0.025, 0, false);
   const boll = (fig, r, farg) => stenDel(fig, new THREE.IcosahedronGeometry(r, 1), farg, 0, 0, 0, false);
