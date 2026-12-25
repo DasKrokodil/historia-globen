@@ -79,7 +79,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
     const fig = INSTRUMENT[e.figure] && formorkelse3d(e.figure, latLonToVec3(at[1], at[0], 1), R);
     if (fig) grupp.add(fig);
     return { at, rad, fig, mitt: tid ? (tid[0] + tid[1]) / 2 - rader[0][MIN] : rad, halv: tid ? (tid[1] - tid[0]) / 2 : 12, // hela bandet går så fort att solen annars bara skulle vara täckt en tredjedels sekund
-      ton: tid ? 0.4 : 7, etikett: etikett(at, text(e.place).split(',')[0], tid ? tid.map(klockslag).join('–') : klockslag(rader[rad][MIN]), { dx: smal() && i ? 0 : -12, mitt: smal() && !!i && !frame, dy: frame ? -52 : smal() || i ? 34 : -22, overst: !!frame }) };
+      ton: tid ? 0.4 : 7, etikett: etikett(at, text(e.place).split(',')[0], tid ? tid.map(klockslag).join('–') : klockslag(rader[rad][MIN]), { dx: smal() && i ? 0 : -12, mitt: smal() && !!i && !frame, dy: frame || !(smal() || i) ? -52 : 34, overst: !!frame }) };
   });
 
   return {

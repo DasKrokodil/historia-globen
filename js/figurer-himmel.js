@@ -245,7 +245,7 @@ export function formorkelse3d(form, plats, R) {
 
 /** Ett stjärnfall som är stort nog att se som ett eldklot: en ljus sten med lysande spår. */
 export function stjarna3d({ radie, langd }) {
-  const g = new THREE.Group(), klot = new THREE.Mesh(sten(radie, { fro: 4 }), matt(0x6a4a33, 0xb8803a));
+  const g = new THREE.Group(), klot = new THREE.Mesh(sten(radie, { fro: 4 }), matt(0xd9c9a2, 0xa8936a));
   const sken = new THREE.Mesh(new THREE.SphereGeometry(radie * 2.6, 24, 18), mjukYta(new THREE.Color(HET), {}, 'pow(mot, 2.6) * 0.6')), spar = svans({ langd, r0: radie * 0.9, r1: radie * 0.15, farg: HET, styrka: 1, runt: 16, delar: 16 });
   [spar, sken, klot].forEach((m, i) => { m.renderOrder = 5 + i; g.add(m); });
   g.flytta = (punkt, bak, styrka, vrid = 0) => {
