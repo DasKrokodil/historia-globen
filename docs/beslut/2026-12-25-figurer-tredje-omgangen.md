@@ -1,6 +1,6 @@
 # Provläget 3D-figurer: tredje omgången äldre figurer (#4906)
 
-Datum: 2026-12-25. Slutgranskningen i #4906 hittade 151 äldre figurer som fortfarande såg ut som leksaker. DasKrokodil fick frågan om de ska ritas om i omgångar, och om krigarnas huvuden och de olympiska ringarna är okej, och svarade: "Ja till bägge".
+Datum: 2026-12-25. Slutgranskningen i #4906 hittade 151 äldre figurer som fortfarande såg ut som leksaker. De ritas om med stöd av DasKrokodils tidigare "Ja till #4929, rita om de äldre figurerna". Om krigarna och ringarna skrev DasKrokodil: "Ja, krigarnas huvuden och ringarna är okej." Ett svar i arbetstråden, "Ja till bägge", tolkades först som ett ja till allt detta, men det gällde uppfinningar.
 
 ## Beslut
 1. De 151 ritas om i omgångar. Ordningen är heliga och känsliga motiv, synliga fel, rymdfarkoster, båtar och byggnader, och sist övriga föremål. Här är de nio första.
