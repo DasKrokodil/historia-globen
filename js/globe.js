@@ -721,8 +721,8 @@ export class Globe {
       }
       const dx = e.clientX - last.x, dy = e.clientY - last.y;
       moved += Math.abs(dx) + Math.abs(dy);
-      // I regionvyn följer klotet fingret: en skärmpixel är 1 / pxPerR radianer mitt i bilden (#1644)
-      const k = this.region ? 1 / this.pxPerR() : 0.0042 / this.zoom;
+      // I regionvyn, och när en animation är inne på nära håll (foljFinger), följer klotet fingret: en skärmpixel är 1 / pxPerR radianer mitt i bilden (#1644)
+      const k = this.region || this.foljFinger ? 1 / this.pxPerR() : 0.0042 / this.zoom;
       if (this.region) this.region.moved = true;
       this.group.rotation.y += dx * k;
       this.group.rotation.x = this._tilt(this.group.rotation.x + dy * k);
