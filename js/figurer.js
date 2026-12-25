@@ -43,6 +43,8 @@ import { landskap } from './figurer-landskap.js';
 import { byggnaderTempel } from './figurer-byggnader-tempel.js';
 import { byggnaderHeligt } from './figurer-byggnader-heligt.js';
 import { stenmonument } from './figurer-stenmonument.js';
+import { broarOchMurar } from './figurer-broar-och-murar.js';
+import { tornOchPalats } from './figurer-torn-och-palats.js';
 import { byggnaderTro } from './figurer-byggnader-tro.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 import { gemensamStil } from './figurer-stil.js';
@@ -157,31 +159,6 @@ export const FORMER = {
     stenDel(fig, halvklot(0.13), 0xbbb5aa, 0, 0.49, 0, false).scale.y = 1.2;
     stenDel(fig, stolpe(0.008, 0.035, 0.22, 8), 0xbbb5aa, 0, 0.73, 0, false);
   },
-  // Colosseum som det står i dag: oval med rader av bågöppningar, ena sidan högre
-  amphitheatre(fig) {
-    const n = 22, rx = 0.56, rz = 0.44;
-    for (let i = 0; i < n; i++) {
-      const v = i / n * Math.PI * 2, x = Math.sin(v) * rx, z = Math.cos(v) * rz;
-      const vinkel = Math.atan2(Math.sin(v) / rx, Math.cos(v) / rz), bit = new THREE.Group();
-      const vaningar = i >= 9 && i <= 19 ? 3 : 2; // den höga yttermuren står bara kvar på ena sidan
-      const h = vaningar * 0.15 + 0.04;
-      stenDel(bit, lada(0.15, h, 0.07), 0xd8b98c, 0, h / 2, 0);
-      for (let k = 0; k < vaningar; k++) stenDel(bit, lada(0.06, 0.09, 0.012), 0x4a3320, 0, 0.08 + k * 0.15, 0.037, false);
-      bit.position.set(x, 0, z);
-      bit.rotation.y = vinkel;
-      fig.add(bit);
-    }
-    stenDel(fig, stolpe(0.3, 0.3, 0.03, 20), 0x9c8566, 0, 0.015, 0, false).scale.set(1.25, 1, 0.95);
-  },
-  // Sydneyoperan: vita skalformade tak i två rader på en sockel
-  'opera-shells'(fig) {
-    stenDel(fig, lada(1.3, 0.12, 0.56), 0xb7957a, 0, 0.06, 0);
-    for (const [x, z, s, r] of [[-0.36, 0.1, 0.62, 1], [-0.08, 0.1, 0.5, 1], [0.16, 0.1, 0.36, 1], [-0.18, -0.14, 0.5, 1], [0.42, 0, 0.34, -1]]) {
-      const form = new THREE.Shape(); form.moveTo(-0.36, 0); form.quadraticCurveTo(-0.22, 0.75, 0.3, 1.0); form.quadraticCurveTo(0.14, 0.5, 0.24, 0);
-      const geo = new THREE.ExtrudeGeometry(form, { depth: 0.22, bevelEnabled: false }); geo.translate(0, 0, -0.11); geo.scale(s * r, s, 1);
-      stenDel(fig, geo, 0xfbf8f0, x, 0.12, z);
-    }
-  },
   // Saturn V: hög vit raket i steg med svarta band och fenor, på en platta
   rocket(fig) {
     stenDel(fig, lada(0.6, 0.06, 0.4), 0x8d8478, 0, 0.03, 0);
@@ -190,28 +167,6 @@ export const FORMER = {
     stenDel(fig, stolpe(0.006, 0.012, 0.18, 5), 0x8a2f1f, 0, 1.45, 0, false);
     for (let i = 0; i < 4; i++) { const v = i * Math.PI / 2 + Math.PI / 4; stenDel(fig, lada(0.12, 0.18, 0.02), 0x26221d, Math.cos(v) * 0.17, 0.15, Math.sin(v) * 0.17, false).rotation.y = -v; }
   },
-  // Hadrianus mur: en stenmur med krön som slingrar sig över kullar, med ett torn
-  'long-wall'(fig) {
-    stenDel(fig, stolpe(0.6, 0.68, 0.08, 10), 0x6d8850, 0, 0.04, 0).scale.z = 0.7;
-    const p = [[-0.6, 0.06], [-0.36, 0.2], [-0.12, -0.06], [0.14, -0.14], [0.36, 0.1], [0.6, 0.02]], h = [0.1, 0.2, 0.14, 0.24, 0.16, 0.1];
-    for (let i = 0; i < p.length - 1; i++) {
-      const [x0, z0] = p[i], [x1, z1] = p[i + 1], l = Math.hypot(x1 - x0, z1 - z0), y = (h[i] + h[i + 1]) / 2;
-      const bit = new THREE.Group(); bit.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); bit.rotation.y = -Math.atan2(z1 - z0, x1 - x0); fig.add(bit);
-      stenDel(bit, lada(l + 0.04, y + 0.12, 0.1), 0xc4bba6, 0, (y + 0.12) / 2 + 0.04, 0);
-      for (const dx of [-l / 4, l / 4]) stenDel(bit, lada(0.07, 0.06, 0.11), 0xc4bba6, dx, y + 0.19, 0);
-    }
-    stenDel(fig, lada(0.18, 0.46, 0.18), 0xb3a98f, 0.14, 0.27, -0.14);
-  },
-  // Persepolis som ruinen står: höga kolonner och en port på en terrass
-  columns(fig) {
-    stenDel(fig, lada(1.15, 0.14, 0.6), 0xa88a62, 0, 0.07, 0);
-    for (const [x, z, h] of [[-0.4, 0.1, 0.72], [-0.17, -0.1, 0.86], [0.05, 0.1, 0.8]]) {
-      stenDel(fig, stolpe(0.038, 0.048, h, 8), 0xdcc39a, x, 0.14 + h / 2, z);
-      stenDel(fig, lada(0.15, 0.08, 0.08), 0xc9ad82, x, 0.18 + h, z);
-    }
-    for (const x of [0.27, 0.51]) stenDel(fig, lada(0.11, 0.55, 0.2), 0xc9ad82, x, 0.415, 0);
-    stenDel(fig, lada(0.38, 0.09, 0.22), 0xc9ad82, 0.39, 0.735, 0);
-  },
   // Shwezigon: förgylld klockformad stupa på avsatser med spetsig topp och små hörnstupor
   'golden-stupa'(fig) {
     const guld = 0xe6b73c;
@@ -219,16 +174,6 @@ export const FORMER = {
     const profil = [[0.3, 0], [0.27, 0.08], [0.18, 0.18], [0.15, 0.3], [0.08, 0.4], [0.07, 0.48], [0.03, 0.62], [0.008, 0.86]];
     stenDel(fig, new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 16), guld, 0, 0.3, 0);
     for (const x of [-0.42, 0.42]) for (const z of [-0.42, 0.42]) stenDel(fig, new THREE.ConeGeometry(0.075, 0.24, 8), guld, x, 0.22, z);
-  },
-  // Faros fyr efter en senare teckning: tre våningar (fyrkantig, åttakantig, rund) på en muromgärdad grund, med eld
-  lighthouse(fig) {
-    const sten = 0xe4d9be;
-    stenDel(fig, lada(0.95, 0.14, 0.7), 0xb7a380, 0, 0.07, 0);
-    stenDel(fig, stolpe(0.22, 0.29, 0.66, 4), sten, 0, 0.47, 0).rotation.y = Math.PI / 4;
-    stenDel(fig, lada(0.38, 0.05, 0.38), 0xc9ad82, 0, 0.82, 0);
-    stenDel(fig, stolpe(0.1, 0.13, 0.36, 8), sten, 0, 1.02, 0);
-    stenDel(fig, stolpe(0.055, 0.07, 0.2, 10), sten, 0, 1.3, 0);
-    stenDel(fig, new THREE.ConeGeometry(0.07, 0.16, 8), 0xf2872a, 0, 1.48, 0, false);
   },
   // Burj Khalifa: smalt torn i avsatser som går runt i en spiral, med en lång spira
   skyscraper(fig) {
@@ -381,7 +326,7 @@ export const VRIDNING = {
   stele: 0.3, 'izapa-stele': 0.3,
 };
 
-Object.assign(FORMER, byggnaderTro, byggnaderTempel, byggnaderHeligt, stenmonument, byggnaderHus, landskap); // byggnader efter mått och foton (#4906)
+Object.assign(FORMER, byggnaderTro, byggnaderTempel, byggnaderHeligt, stenmonument, broarOchMurar, tornOchPalats, byggnaderHus, landskap); // byggnader efter mått och foton (#4906)
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
 VRIDNING['camp-gatehouse'] = 0.22;
 

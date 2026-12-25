@@ -574,11 +574,15 @@
       "license": "Bara länkad, ingen text kopierad",
       "sourceIds": [
         "abc-color-paraguay-1842",
+        "abt-gettysburg",
+        "abt-reasons-for-secession",
+        "ap-wolmido-2008",
         "chnm-slaveriet-haiti",
         "cndh-chilpancingo-1813",
         "cndh-guerrero-1829",
         "elperuano-trujillo-1820",
         "encykorea-hansando-daecheop",
+        "encykorea-incheon-sangnyuk",
         "europaradet-romer-valakiet-moldavien",
         "fn-obokata-mauretanien-2023",
         "galvan-patronato-kuba",
@@ -589,13 +593,17 @@
         "ia-sarkar-aurangzib-3",
         "jenne-china-slavery",
         "johns-2014-anaweka-waka",
+        "kyeongin-wolmido-2023",
         "livius-22-latin",
         "livius-22-wikisource",
         "mjp-dekretet-1848",
         "mjp-sonthonax-1793",
+        "nam-alamein",
         "nationaal-archief-slavenregisters",
+        "nps-gettysburg-background",
         "palermo-riachuelo-2023",
         "planalto-lei-3353-1888",
+        "segye-incheon-2023",
         "slavery-abolition-act-1833-lagtext",
         "unam-mexiko-1821-1824",
         "unesco-tunisien-slaveriet"
@@ -1532,6 +1540,12 @@
       ]
     },
     {
+      "license": "CC BY-NC 3.0 AU, bara länkad, ingen text kopierad",
+      "sourceIds": [
+        "awm-el-alamein-80"
+      ]
+    },
+    {
       "license": "CC BY-NC 4.0 (bara länkad för årtal och plats, ingen text kopierad)",
       "sourceIds": [
         "langley-2020-fa-hien-lena"
@@ -2175,6 +2189,12 @@
       "license": "CC BY-SA 3.0 RO",
       "sourceIds": [
         "commons-bild-trajanus-bro-over-donau"
+      ]
+    },
+    {
+      "license": "CC BY-SA 3.0 US, bara länkad, ingen text kopierad",
+      "sourceIds": [
+        "diodoros-11-perseus"
       ]
     },
     {
@@ -3496,6 +3516,7 @@
         "wp-bringing-them-home",
         "wp-british-empire",
         "wp-broad-street-cholera-1854",
+        "wp-brodie-helmet",
         "wp-bromsebro-1645",
         "wp-bronze-head-ife",
         "wp-broom-bridge",
@@ -3904,6 +3925,7 @@
         "wp-comrades-marathon",
         "wp-conakry",
         "wp-confederate-states",
+        "wp-confederate-uniforms",
         "wp-confederation-of-the-rhine",
         "wp-confessions-augustine",
         "wp-confucius",
@@ -6341,6 +6363,7 @@
         "wp-lazio",
         "wp-lazzarettos-of-dubrovnik",
         "wp-lc-39b",
+        "wp-lcvp",
         "wp-le-chambon-sur-lignon",
         "wp-le-dynasty",
         "wp-le-quattro-stagioni",
@@ -6484,6 +6507,7 @@
         "wp-luxembourgish",
         "wp-luxembourgish-art",
         "wp-luxmanda",
+        "wp-lvt",
         "wp-lyab-i-hauz",
         "wp-lydda-ramle-1948",
         "wp-lydenburg-heads",
@@ -6492,6 +6516,7 @@
         "wp-lysimachia-thrace",
         "wp-lyuba",
         "wp-m-pesa",
+        "wp-m4-sherman",
         "wp-ma-chu",
         "wp-mabo-v-queensland",
         "wp-mabuiag-island",
@@ -7353,6 +7378,7 @@
         "wp-pannonian-avars",
         "wp-panokseon",
         "wp-pantheon-rome",
+        "wp-panzer-iii",
         "wp-paoay-church",
         "wp-papal-states",
         "wp-papeete",
@@ -7463,6 +7489,7 @@
         "wp-phrygia",
         "wp-phu-xuan",
         "wp-pichincha",
+        "wp-picketts-charge",
         "wp-pico-do-fogo",
         "wp-pierre-janssen",
         "wp-pieta-michelangelo",
@@ -8383,6 +8410,7 @@
         "wp-st-marys-hospital-london",
         "wp-st-peters-basilica",
         "wp-st-thomas-mount",
+        "wp-stahlhelm",
         "wp-stalingrad",
         "wp-stallings-island",
         "wp-stand-watie",
@@ -9113,6 +9141,7 @@
         "wp-trinity-college-dublin",
         "wp-tripitaka-koreana",
         "wp-tripoli-libya",
+        "wp-trireme",
         "wp-tromso",
         "wp-trondheim",
         "wp-trou-au-natron",
@@ -9222,6 +9251,7 @@
         "wp-union-of-south-africa",
         "wp-union-of-utrecht",
         "wp-union-sweden-norway",
+        "wp-union-uniforms",
         "wp-united-arab-emirates",
         "wp-united-kingdom",
         "wp-united-kingdom-of-the-netherlands",
@@ -11812,6 +11842,7 @@
     {
       "license": "Public domain",
       "sourceIds": [
+        "aischylos-perserna-morshead",
         "ammianus-26-10-yonge",
         "baha-al-din-saladin",
         "banks-endeavour-journal",
@@ -12697,6 +12728,7 @@
         "gutenberg-jane-eyre",
         "gutenberg-julian-revelations",
         "hellquist-bjorn",
+        "herodotos-historier-bok-8",
         "herodotos-historier-bok-9",
         "hirth-1917-chang-kien",
         "hsg-argentina",
@@ -12765,6 +12797,7 @@
         "nicole-voyage-des-souverains-1869",
         "nist-2011-dc-historic-site",
         "nist-fall-parity-reversal",
+        "nps-gettysburg-tilberg",
         "nps-goddard-launching-site",
         "nps-new-colossus",
         "olmsted-1834-meteorer-25",
@@ -14457,6 +14490,13 @@
       "sourceIds": [
         "noaa-ncei-365",
         "noaa-ncei-tsunami-1700"
+      ]
+    },
+    {
+      "license": "Public domain i USA (statligt verk), bara länkad",
+      "sourceIds": [
+        "field-naval-operations-korea",
+        "montross-canzona-inchon"
       ]
     },
     {

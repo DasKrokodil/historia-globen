@@ -37,16 +37,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
   const hjul = (fig, r, farg, x, y, z) => { cyl(fig, r, r, 0.04, farg, x, y, z, 14).rotation.x = Math.PI / 2; };
 
   return {
-    // Berlinmuren: betongmur med rundad krön och vakttorn
-    'wall-watchtower'(fig) {
-      bas(fig, 1.15, 0.6, 0xb7a98a, 0.04);
-      for (let i = 0; i < 7; i++) box(fig, 0.14, 0.3, 0.06, i % 2 ? 0xb9b6ae : GRA, -0.45 + i * 0.15, 0.19, 0.08);
-      cyl(fig, 0.04, 0.04, 1.05, 0xc9c6be, 0, 0.36, 0.08, 8).rotation.z = Math.PI / 2;
-      cyl(fig, 0.07, 0.08, 0.55, GRA, 0.22, 0.315, -0.16, 8);
-      box(fig, 0.24, 0.14, 0.22, 0xaaa79e, 0.22, 0.66, -0.16);
-      box(fig, 0.25, 0.05, 0.23, MORKT, 0.22, 0.68, -0.16, false);
-      box(fig, 0.28, 0.03, 0.26, GRA, 0.22, 0.745, -0.16);
-    },
     // Basket: korg med nät, platta och boll
     'basketball-hoop'(fig) {
       bas(fig, 0.6, 0.45, TRA, 0.04);
@@ -57,16 +47,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; ror(fig, [Math.sin(a) * 0.13, 0.83, 0.03 + Math.cos(a) * 0.13], [Math.sin(a + 0.4) * 0.07, 0.62, 0.03 + Math.cos(a + 0.4) * 0.07], 0.006, VITT); }
       klot(fig, 0.11, 0xd9772b, 0.22, 0.15, 0.1);
       ring(fig, 0.111, 0.005, MORKT, 0.22, 0.15, 0.1);
-    },
-    // Romersk fyr: högt fyrkantigt torn med lanterna
-    'roman-lighthouse'(fig) {
-      bas(fig, 0.75, 0.75, GRONT);
-      box(fig, 0.4, 0.14, 0.4, STEN, 0, 0.13, 0);
-      box(fig, 0.3, 0.75, 0.3, 0xc2b598, 0, 0.575, 0);
-      box(fig, 0.36, 0.05, 0.36, STEN, 0, 0.975, 0);
-      cyl(fig, 0.1, 0.1, 0.14, GULD, 0, 1.07, 0, 8);
-      kupol(fig, 0.12, MORKT, 0, 1.14, 0, 0.7);
-      for (const y of [0.35, 0.57, 0.79]) box(fig, 0.05, 0.09, 0.005, MORKT, 0, y, 0.153, false);
     },
     // Olympisk fackla och de fem ringarna
     'olympic-torch'(fig) {
