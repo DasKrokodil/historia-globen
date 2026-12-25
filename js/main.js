@@ -11,7 +11,7 @@ import { placeSuggestions, eventsNear, RADIUS_KM } from './place-search.js';
 import { applyIcons } from './ui/icons.js';
 import { applyStatic, setupLangPicker, takeReturnYear, takeReturnView, LANG_INFO, ui } from './i18n.js';
 import { bindStatus, say } from './ui/status.js';
-import { Globe, paintBase } from './globe.js';
+import { Globe, paintBase, THREE } from './globe.js';
 import { paintRegionBase, loadWater, waterLoaded } from './region-paper.js';
 import { Timeline, setupYearJump } from './timeline.js';
 import { createFfCluster } from './ui/ff-cluster.js';
@@ -119,6 +119,7 @@ async function start() {
   const globe = new Globe($('globe-canvas'), $('year-jump'));
   globe.addZoomSurface($('labels')); // etiketterna ovanpå klotet: nypning och mushjul zoomar globen, inte sidan
   globe.drawBase(data.land);
+  import('./prov-relief.js').then(m => m.startaRelief(globe, data.land, THREE)).catch(console.error);
   const flatMap = new FlatMap({
     root: $('flat-view'), box: $('flat-box'), canvas: $('flat-canvas'),
     zoomIn: $('flat-in'), zoomOut: $('flat-out'), reset: $('flat-reset'),

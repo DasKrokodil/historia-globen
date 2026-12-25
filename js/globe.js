@@ -8,6 +8,7 @@
 // Klickbara markörer och bågar ligger som 3D-objekt ovanpå.
 import * as THREE from '../vendor/three/0.160.0/three.module.min.js';
 import { GlobeDetail } from './globe-detail.js';
+import { ritaRelief } from './prov-relief.js';
 import { cameraDistance } from './region-frame.js';
 import { SMALL_GLOBE_TEXTURE, isWeakDevice, forcedTextureWidth, textureWidth } from './texture-size.js';
 
@@ -83,6 +84,7 @@ export function paintBase(ctx, W, H, land, widths = {}) {
     const scaled = cached.path;
     ctx.fillStyle = '#cdb88d';
     ctx.fill(scaled);
+    ritaRelief(ctx, W, H, scaled, land);
     ctx.strokeStyle = 'rgba(80,58,25,0.55)'; ctx.lineWidth = coast;
     ctx.stroke(scaled);
     return;
@@ -91,6 +93,7 @@ export function paintBase(ctx, W, H, land, widths = {}) {
   ctx.scale(W / land.width, H / land.height);
   ctx.fillStyle = '#cdb88d';
   ctx.fill(path);
+  ctx.restore(); ritaRelief(ctx, W, H, path, land); ctx.save(); ctx.scale(W / land.width, H / land.height);
   ctx.strokeStyle = 'rgba(80,58,25,0.55)'; ctx.lineWidth = coast * land.width / W;
   ctx.stroke(path);
   ctx.restore();
