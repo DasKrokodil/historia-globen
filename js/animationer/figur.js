@@ -67,7 +67,10 @@ export function medFigur(skapa, args) {
       fig.position.copy(pos);
       const px = globe._pxWorld() * fig.getWorldPosition(varld).distanceTo(globe.camera.position) / globe.camera.position.z;
       const liten = smal() ? LITEN_PX_SMAL : LITEN_PX;
-      fig.scale.setScalar(px * (liten + (stor() - liten) * nara));
+      const bredd = px * (liten + (stor() - liten) * nara);
+      fig.scale.setScalar(bredd);
+      // Lite mot kameran längs synlinjen, så att klotet inte skär av markens bakkant; på skärmen står figuren kvar på platsen
+      fig.position.addScaledVector(globe.camera.position.clone().applyQuaternion(globe.group.getWorldQuaternion(new THREE.Quaternion()).invert()).sub(pos).normalize(), bredd * 0.7);
     },
     /** Animationen stängs eller börjar om: händelsens märke kommer tillbaka. */
     slut() { if (dolt) marke.visible = true; },

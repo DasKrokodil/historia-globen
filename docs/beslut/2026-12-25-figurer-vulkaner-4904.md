@@ -8,6 +8,7 @@ Datum: 2026-12-25. DasKrokodil: "Så genomgången vill jag ha 3D figurer till an
 3. **Uppspelaren äger kameran.** Hjälpen `js/animationer/figur.js` ger bara lägen per tidpunkt, så Stoppa, Stäng och Spela om återställer som för alla scener.
 4. **Inga människor och inga offer.** Texterna om de döda är oförändrade.
 5. **Tiderna.** Animationerna börjar 3 till 4 sekunder senare än förut för att utbrottet ska hinna synas. Källornas tider är desamma, bara takten är ändrad.
+6. **Inte leksaker.** DasKrokodil 2026-12-25: "Säg till alla agenter att jag inte vill att animationerna och figurerna ser ut som leksaker". Marken är en sammanhängande yta med raviner och åsar som tonar ut i kartan, utan platta, sockel eller konturlinjer. Askmolnet är en enda bolmande yta, inte klot. Färgerna är dämpade. Ytorna räknas ut i `js/figurer-terrang.js`.
 
 ## Vad varje figur bygger på
 Sidorna öppnades 2026-12-25.
@@ -19,6 +20,6 @@ Sidorna öppnades 2026-12-25.
 | `eruption-tambora`, `tambora-1815` | Tre pelare som gick ihop, höjden minskade från cirka 4 300 till 2 851 m och en kaldera bildades ([Wikipedia](https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora)) | Bergets branthet och paraplyet |
 | `eruption-hunga-tonga`, `utbrottet-i-hunga-tonga-2022` | Två paraplyer, på 17 och 31 km ([Wikipedia](https://en.wikipedia.org/wiki/2022_Hunga_Tonga–Hunga_Haʻapai_eruption_and_tsunami)). Två öar som en vulkankägla hade fogat ihop ([Wikipedia](https://en.wikipedia.org/wiki/Hunga_Tonga–Hunga_Haʻapai)). Efteråt var käglan och stora delar av öarna borta ([NASA](https://science.nasa.gov/earth/earth-observatory/dramatic-changes-at-hunga-tonga-hunga-haapai-149367)) | Molnets ljusa färg är vald för att synas. Toppen på 58 km är inte med. En del av ön förstördes redan den 14 januari, vilket inte visas |
 
-Färgerna är valda för att figurerna ska synas och är inte ur källorna.
+Raviner, åsar, växtlighet och färger är tecknade och är inte ur källorna.
 
 Vrider besökaren klotet under närbilden glider kameran ändå ut, och den som själv zoomar behåller sin zoom. Skyltarna göms i närbilden, händelsens egen ring döljs medan figuren visas, och på en låg skärm visar slutbilden bara vulkanens skylt.
