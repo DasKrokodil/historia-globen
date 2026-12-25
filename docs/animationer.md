@@ -329,6 +329,10 @@ Ett slag som ett uppslag på klotet, med skulpterade trupper och skepp, ritat i 
 - `night`: från och till vilken millisekund det är natt i bilden.
 - `name` och `named` på en trupp: ett fartygs eget namn och när det visas, när texten handlar om just det. Aldrig en person.
 - `scale`: mindre figurer när de annars går in i varandra.
+- `dug: true` på en trupp: den står nere i en skyttegrav (`trench` i `terrain`) tills den går därifrån.
+- Flygplan (`flyger` i figuren) går på höjd med skuggan på marken, saknar fana och ritas inte i Platt karta. Fallskärmen (`faller`) sjunker under tiden i `show`, som den måste ha.
+- Föremålen (`prop`) har också `house`, `windmill` och `hedgehog` (stridsvagnshinder).
+- **Levande trupper** ([beslut 2026-12-25](beslut/2026-12-25-levande-trupper-och-fler-slag-4925.md)): ben, armar, lutning, eftersläpning, damm och hugg i luften räknas ut ur tiden för alla slag. Inget av det skrivs i datan. Fotfolk och ryttare ritas fler än `size` säger på bred skärm.
 - `terrain` har också `hill` (`size` är radien i två led, `height` höjden), `prop` (`tree`, `bush`, `tent`, `palisade`; varje punkt är x, y, vridning och storlek) och `smoke` (rök ur gräs under `show`).
 
 En trupp som börjar eller slutar utanför `frame` syns inte där: så kommer och går skepp. Trupperna är människor utan ansikten. Ingen skadas i bild: den som viker bleknar och försvinner, och den som slås ut lämnar en svag form. Texterna följer måttet för en rutt (minst en sekund plus en per 17 tecken) och slaget får ta högst 45 sekunder, och `caption` säger att bilden är ritad som tidens bilder men att ingen verklig bild är förlaga.

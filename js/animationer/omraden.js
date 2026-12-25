@@ -58,8 +58,8 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   // Artens slutbild: efter klockans sista år visas hela den forna utbredningen svagt, annars vore kartan tom när arten är borta
   const klar = tr.years.at(-1)[0], efter = ms => (art ? mjuk(klar, klar + 900, ms) : 0);
   const sort = tr.walk && ARTER[tr.walk.form], px = sort?.px;
-  let vandrare = null; // figuren skulpteras i små steg, så att animationen inte hackar, och ställs på plats när den är hel
-  if (sort) byggArt(tr.walk.form, fig => { vandrare = figur3d(g => g.add(fig), { globe, grupp, mark: true }); api.rita(ritad); globe.invalidate(); }, () => !!grupp.parent);
+  let vandrare = null, gang = null; // figuren skulpteras i små steg, så att animationen inte hackar, och ställs på plats när den är hel
+  if (sort) byggArt(tr.walk.form, fig => { gang = fig.userData.ga; vandrare = figur3d(g => g.add(fig), { globe, grupp, mark: true }); api.rita(ritad); globe.invalidate(); }, () => !!grupp.parent);
   const steg = sort && [tr.walk.points[0][0], ...(tr.walk.gone ?? [])].map(iTid); // när figuren syns och tonar ut
   const lage = ms => vandringVid(tr.walk.points, arVid(tr.years, ms));
   const vrid = sort && vridningar(ms => { // färdriktningen, mot öster och norr
@@ -78,6 +78,8 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       if (vandrare) {
         const { lat, lon } = lage(ms), v = vrid(ms);
         vandrare.placera(latLonToVec3(lat, lon, R * 1.001), px[smal() ? 1 : 0], v - 0.35 * Math.cos(v));
+        const a = lage(Math.max(0, ms - 150)), b = lage(ms + 150), gar = Math.hypot(((b.lon - a.lon + 540) % 360 - 180) * Math.cos(lat * Math.PI / 180), b.lat - a.lat);
+        gang?.(ms / 1150 * 2 * Math.PI, mjuk(0.05, 0.6, gar)); // människan går medan platsen ändras och står annars stilla
         vandrare.tona(mjuk(steg[0], steg[0] + 700, ms) * (steg[1] == null ? 1 : 1 - mjuk(steg[1], Math.max(steg[2], steg[1] + 700), ms)));
       }
 

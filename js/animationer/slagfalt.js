@@ -7,7 +7,7 @@ import { t as text } from '../model.js';
 import { ui } from '../i18n.js';
 import { kl, mjuk, stegVid, truppVid, skottVid } from './bana.js';
 import { luta, naraKamera } from './narbild.js';
-import { STILAR, stila, blad, rok, natt, fana } from './tidsstil.js';
+import { STILAR, stila, blad, rok, natt, tid, fana } from './tidsstil.js';
 import { moln, slumpfro } from '../figurer-ytor.js';
 import { truppform, FIGURER, ting } from '../figurer-trupper.js';
 
@@ -22,7 +22,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
 
   // ---------- Marken: kullarna (hill: mitt, radie och höjd i skissens enheter) är riktig höjd, resten är målat ----------
   const kullar = T.terrain.filter(t => t.kind === 'hill');
-  const hojd = (x, y) => kullar.reduce((h, k) => { const [a, b] = k.points[0], u = Math.hypot((x - a) / k.size[0], (y - b) / k.size[1]); return Math.max(h, u < 1 ? k.height * (0.5 + 0.5 * Math.cos(u * Math.PI)) : 0); }, 0) * E;
+  const hojd = (x, y) => kullar.reduce((h, k) => { const [a, b] = k.points[0], u = Math.hypot((x - a) / k.size[0], (y - b) / k.size[1]); return Math.max(h, u < 1 ? k.height * (0.5 + 0.5 * Math.cos(u * Math.PI)) : 0); }, hav ? 0 : kl(Math.min(x - vanster, hoger - x, y - botten, topp - y) / 7) * (0.55 + 0.5 * Math.sin(x * 0.23 + 1.7 * Math.sin(y * 0.11)) * Math.cos(y * 0.27 + Math.sin(x * 0.13)) + 0.18 * Math.sin(x * 0.61 + y * 0.43))) * E; // marken är aldrig helt plan
   const laga = (x, y, h = 0) => new THREE.Vector3((x - mx) * E, hojd(x, y) + h, -(y - my) * E);
   const KANT = 0.075, W = 2048, px = W / (VIDD + 2 * KANT), H = Math.round((DJUP + 2 * KANT) * px), kant = Math.round(KANT * px);
   const xy = ([x, y]) => [kant + (x - vanster) * E * px, kant + (topp - y) * E * px];
@@ -33,43 +33,59 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
   const mark = new THREE.Mesh(markgeo, stila(new THREE.MeshLambertMaterial({ map: duk, transparent: true }), stil, { mark: true })); mark.renderOrder = 1; scen.add(mark);
 
   // ---------- Trupperna: en form per sort och sida, många kopior ----------
-  const glest = smal() ? 0.62 : 1, STORLEK = (smal() ? 1.28 : 1) * (T.scale ?? 1);
-  const FANA = smal() ? 0.15 : 0.115, fanor = [0, 1].map(i => { const map = new THREE.CanvasTexture(fana(stil, i, 96)); map.colorSpace = THREE.SRGBColorSpace; markgeo.addEventListener('dispose', () => map.dispose()); return new THREE.SpriteMaterial({ map, transparent: true, depthTest: false }); });
+  // Människor och hästar är fler och mindre än fordon och skepp, så att de ser ut som en här och inte som pjäser
+  const glest = smal() ? 0.62 : 1, TAT = smal() ? 0.8 : 1.3, SMA = smal() ? 1.12 : 0.8, STORLEK = (smal() ? 1.28 : 1) * (T.scale ?? 1);
+  const FANA = smal() ? 0.11 : 0.075, fanor = [0, 1].map(i => { const map = new THREE.CanvasTexture(fana(stil, i, 96)); map.colorSpace = THREE.SRGBColorSpace; markgeo.addEventListener('dispose', () => map.dispose()); return new THREE.SpriteMaterial({ map, transparent: true, depthTest: false }); });
+  const skuggform = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), skuggbild = document.createElement('canvas'); skuggbild.width = skuggbild.height = 64;
+  { const g = skuggbild.getContext('2d'), k = g.createRadialGradient(32, 32, 2, 32, 32, 31); k.addColorStop(0, 'rgba(18,14,10,0.78)'); k.addColorStop(0.45, 'rgba(18,14,10,0.42)'); k.addColorStop(1, 'rgba(18,14,10,0)'); g.fillStyle = k; g.fillRect(0, 0, 64, 64); }
+  const skuggtextur = Object.assign(new THREE.CanvasTexture(skuggbild), { colorSpace: THREE.SRGBColorSpace }), skuggfarg = new THREE.MeshBasicMaterial({ map: skuggtextur, transparent: true, depthWrite: false }); markgeo.addEventListener('dispose', () => skuggtextur.dispose());
   const enheter = T.units.map((u, nr) => {
-    const F = FIGURER[u.figure], [bred, djup] = u.size, n = Math.max(1, Math.round(bred * glest)), rader = djup > 1 ? Math.max(1, Math.round(djup * glest)) : 1, r = slumpfro(nr + 3);
-    const gap = (u.gap ?? F.gap) / glest, st = F.hojd * STORLEK * E, antal = n * rader, flytande = F.flyter || (F.hojd > 9 && !F.rider), form = steg => truppform(u.figure, S.sidor[u.side], steg).clone(), geo = form(flytande ? 0.024 : smal() ? 0.046 : 0.036);
+    const F = FIGURER[u.figure], [bred, djup] = u.size, folk = F.matt >= 1 && !F.stilla && !F.flyter, tathet = folk ? TAT : glest, n = Math.max(1, Math.round(bred * tathet)), rader = djup > 1 ? Math.max(1, Math.round(djup * tathet)) : 1, r = slumpfro(nr + 3);
+    const gap = (u.gap ?? F.gap) / tathet, st = F.hojd * (folk ? SMA * (T.scale ?? 1) : STORLEK) * E, antal = n * rader, flytande = F.flyter || (F.hojd > 9 && !F.rider && !F.grov), form = steg => truppform(u.figure, S.sidor[u.side], steg).clone(), geo = form(flytande ? 0.024 : smal() ? 0.046 : 0.04);
     const gang = new THREE.InstancedBufferAttribute(new Float32Array(antal * 4), 4); gang.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aGang', gang);
+    const liv = new THREE.InstancedBufferAttribute(new Float32Array(antal * 4), 4); liv.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aLiv', liv);
     const ton = hav && !F.flyter ? S.mark.grass : blek; // den som bleknar på land får markens färg, inte havets
-    const grov = flytande ? geo : form(0.05); grov.setAttribute('aGang', gang); // konturen syns bara i kanten och klarar en grövre form
+    const grov = flytande ? geo : form(0.05); grov.setAttribute('aGang', gang); grov.setAttribute('aLiv', liv); // konturen syns bara i kanten och klarar en grövre form
     const ytor = [new THREE.InstancedMesh(geo, stila(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), stil, { gang: true, blek: ton }), antal)];
     if (S.linje[1] && !F.utanLinje) ytor.push(new THREE.InstancedMesh(grov, stila(new THREE.MeshBasicMaterial({ color: S.linje[0], side: THREE.BackSide }), stil, { gang: true, blek: ton, kontur: S.linje[1] * 1.4 * (F.linje ?? 1) }), antal));
     ytor.forEach((m, i) => { m.frustumCulled = false; m.renderOrder = 3 - i; scen.add(m); });
-    const plats = Array.from({ length: antal }, (_, k) => ({ p: ((k % n) - (n - 1) / 2) * gap + (r() - 0.5) * gap * (F.oreda ?? 0.24), q: ((rader - 1) / 2 - Math.floor(k / n)) * gap * (F.djup ?? 1.1) + (r() - 0.5) * gap * (F.oreda ?? 0.24), v: (r() - 0.5) * 0.16, s: 0.95 + 0.1 * r(), fas: r() * 1.6, r: r() }));
+    const oreda = F.oreda ?? (folk ? 0.62 : 0.24), skugga = new THREE.InstancedMesh(skuggform, skuggfarg, antal); skugga.frustumCulled = false; skugga.renderOrder = 2; if (!hav || !F.flyter) scen.add(skugga);
+    const plats = Array.from({ length: antal }, (_, k) => ({ p: ((k % n) - (n - 1) / 2) * gap + (r() - 0.5) * gap * oreda, q: ((rader - 1) / 2 - Math.floor(k / n)) * gap * (F.djup ?? 1.1) + (r() - 0.5) * gap * oreda, v: (r() - 0.5) * (folk ? 0.5 : 0.16), fro: r(), sen: folk ? 60 + 420 * r() : 0, lang: 0.93 + 0.14 * r(), s: 0.95 + 0.1 * r(), fas: r() * 1.6, r: r() }));
     const f = new THREE.Sprite(fanor[u.side]); f.renderOrder = 7; f.center.set(0.14, 0); f.scale.set(FANA * 0.9, FANA, 1); scen.add(f); // sidans fana över varje trupp
-    return { u, nr, F, ytor, gang, plats, st, bredd: n * gap, fana: f };
+    return { u, nr, F, folk, ytor, gang, liv, skugga, plats, st, bredd: n * gap, fana: f, rader: T.rows.filter(q => q[TRUPP] === nr) };
   });
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), SK = new THREE.Vector3(), UPP = new THREE.Vector3(0, 1, 0), LUT = new THREE.Quaternion(), HOGER = new THREE.Vector3(0, 0, 1);
   const syns = (u, ms) => (u.show ? mjuk(u.show[0], u.show[0] + 600, ms) * (1 - mjuk(u.show[1] - 600, u.show[1], ms)) : 1);
-  const vid = (e, ms) => truppVid(T.rows, e.nr, e.u, ms);
+  const vid = (e, ms) => truppVid(e.rader, e.nr, e.u, ms);
+  /** En trupp till fots eller till häst som står nära fienden hugger och stöter i luften framför sig. Ingen träffas i bild. */
+  const naraFiende = (e, nu, ms) => e.folk && enheter.some(f => { if (f.u.side === e.u.side || f.F.flyger) return false; const m = vid(f, ms); return m.los < 0.3 && syns(f.u, ms) > 0.5 && Math.hypot(m.x - nu.x, m.y - nu.y) < 13; });
   function ritaTrupp(e, ms) {
-    const nu = vid(e, ms), forr = vid(e, ms - 90), fart = Math.hypot(nu.x - forr.x, nu.y - forr.y) / 0.09, viker = T.rows.some(r => r[TRUPP] === e.nr && r[ART] >= VIK && ms >= r[FRAN]);
+    const nu = vid(e, ms), strid = naraFiende(e, nu, ms), viker = T.rows.some(r => r[TRUPP] === e.nr && r[ART] >= VIK && ms >= r[FRAN]);
     const flytt = T.rows.filter(r => r[TRUPP] === e.nr && r[ART] === VIK).at(-1); // den som flyr försvinner helt, den som slås ut lämnar en blek form
     const syn = syns(e.u, ms) * (1 - (T.rows.some(r => r[TRUPP] === e.nr && r[ART] === UT) ? 0.86 : 0.58) * nu.los) * (flytt ? 1 - mjuk(flytt[TILL] - 600, flytt[TILL] + 900, ms) : 1), a = nu.riktning * Math.PI / 180, vaxt = 1 + 0.3 * nu.los;
-    const skjuter = T.rows.some(r => r[TRUPP] === e.nr && r[ART] === SKJUT && ms >= r[FRAN] && ms < r[TILL]);
+    const skjuter = e.rader.some(r => r[ART] === SKJUT && ms >= r[FRAN] && ms < r[TILL]);
     e.plats.forEach((s, i) => {
+      // Var och en reagerar lite senare än den främste och går i sin egen takt
+      const t0 = ms - s.sen, nu = s.sen ? vid(e, t0) : vid(e, ms), forr = vid(e, t0 - 90), fart = Math.hypot(nu.x - forr.x, nu.y - forr.y) / 0.09, a = nu.riktning * Math.PI / 180;
       const p = s.p * vaxt + nu.los * Math.sin(i * 5) * 1.1, q = s.q * vaxt + nu.los * Math.cos(i * 3) * 1.1, x = nu.x + Math.cos(a) * p + Math.sin(a) * q, y = nu.y - Math.sin(a) * p + Math.cos(a) * q;
       const inne = x > vanster + 1 && x < hoger - 1 && y > botten + 1 && y < topp - 1; // ingen går utanför bladet
       P.copy(laga(x, y)); Q.setFromAxisAngle(UPP, Math.PI - a + s.v * (viker ? 2.4 : 1));
       if (e.F.flyter) { P.y += 0.004 * Math.sin(ms / 700 + s.fas * 4); LUT.setFromAxisAngle(HOGER, 0.035 * Math.sin(ms / 820 + s.fas * 5)); Q.multiply(LUT); }
-      if (e.F.flyger) P.y += e.F.flyger * E;
-      M.compose(P, Q, SK.setScalar(inne ? e.st / e.F.matt * s.s : 1e-5)); for (const m of e.ytor) m.setMatrixAt(i, M);
-      const steg = e.F.flyter || e.F.stilla ? 0 : kl(fart / 5);
+      if (e.u.dug) P.y -= 0.42 * e.st * (1 - mjuk(0, 1, Math.hypot(nu.x - e.u.at[0], nu.y - e.u.at[1]) / 3)); // står i en skyttegrav tills den lämnar den
+      if (e.F.flyger) P.y += e.F.flyger * E * (e.F.faller ? 1 - kl((ms - e.u.show[0]) / (e.u.show[1] - e.u.show[0]) * 1.25 - s.r * 0.25) : 1);
+      const k = inne ? e.st / e.F.matt * s.s : 1e-5; M.compose(P, Q, e.folk ? SK.set(k * (2 - s.lang), k * s.lang, k) : SK.setScalar(k)); for (const m of e.ytor) m.setMatrixAt(i, M);
+      const steg = e.folk ? kl(fart / 4) : 0, hugg = strid && !skjuter ? Math.max(0, Math.sin(ms / 210 + s.fro * 40)) ** 3 * (Math.sin(ms / 900 + s.fro * 90) > -0.2 ? 1 : 0) : skjuter ? -0.35 * Math.max(0, Math.sin(ms / 330 + s.fro * 40)) ** 12 : 0;
+      e.liv.setXYZW(i, s.fro, steg * (e.F.rider ? 0.3 : 0.26) + (strid ? 0.12 : 0), hugg, e.folk ? (/^(musket|rifle)$/.test(e.F.skott) ? 2 : 1) : 0);
+      { // skuggan på marken: under den som går, och långt under den som flyger
+        const b = e.st / e.F.matt * (e.folk ? (e.F.rider ? 0.62 : 0.46) : 0.8), l = e.st / e.F.matt * (e.folk ? (e.F.rider ? 1.25 : 0.62) : 1.35), sx = x + (e.F.flyger ? 3 : 0.35);
+        P.copy(laga(sx, y - 0.2, 0.0035)); M.compose(P, Q, inne ? SK.set(b, 1, l).multiplyScalar(kl(syn * 1.3 - 0.25) + 1e-4) : SK.setScalar(1e-5)); e.skugga.setMatrixAt(i, M);
+      }
       e.gang.setXYZW(i, ms / (e.F.rider ? 92 : 112) + s.fas * 2 + i, steg * (e.F.rider ? 0.85 : 0.75) + (skjuter ? 0.03 : 0), kl(syn + (s.r - 0.5) * 0.24 * nu.los), e.F.rider ? 1 : 0);
     });
     for (const m of e.ytor) { m.instanceMatrix.needsUpdate = true; m.visible = syn > 0.02; }
-    e.fana.visible = syn > 0.45 && nu.x > vanster + 1 && nu.x < hoger - 1 && nu.y > botten + 1 && nu.y < topp - 1; e.fana.position.copy(laga(nu.x, nu.y, e.st * 1.02));
+    e.fana.visible = !e.F.flyger && syn > 0.45 && nu.x > vanster + 1 && nu.x < hoger - 1 && nu.y > botten + 1 && nu.y < topp - 1; e.fana.position.copy(laga(nu.x, nu.y, e.st * 1.02));
     if (e.lapp) { const [a0, a1] = e.u.named; e.lapp.visa(ms >= a0 && ms < a1 && e.fana.visible); e.lapp.flytta(varld(laga(nu.x, nu.y, e.st * 1.02 + FANA))); }
-    e.gang.needsUpdate = true;
+    e.gang.needsUpdate = e.liv.needsUpdate = e.skugga.instanceMatrix.needsUpdate = true; e.skugga.visible = syn > 0.02;
   }
 
   // ---------- Föremål på marken: träd, tält, palissader, murar ----------
@@ -79,7 +95,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
     m.frustumCulled = false; m.renderOrder = 3; scen.add(m);
     if (S.linje[1]) { // konturen: samma form, något större, sedd från baksidan
       const k = new THREE.Mesh(), o = new THREE.InstancedMesh(geo.clone(), stila(new THREE.MeshBasicMaterial({ color: S.linje[0], side: THREE.BackSide }), stil, { gang: true, kontur: S.linje[1] * 1.4 * B.matt / 1.4 }), t.points.length);
-      o.geometry.setAttribute('aGang', new THREE.InstancedBufferAttribute(new Float32Array(t.points.flatMap(() => [0, 0, 1, 0])), 4)); o.instanceMatrix.copy(m.instanceMatrix); o.frustumCulled = false; o.renderOrder = 2; scen.add(o); k.geometry.dispose();
+      o.geometry.setAttribute('aGang', new THREE.InstancedBufferAttribute(new Float32Array(t.points.flatMap(() => [0, 0, 1, 0])), 4)); o.geometry.setAttribute('aLiv', new THREE.InstancedBufferAttribute(new Float32Array(t.points.length * 4), 4)); o.instanceMatrix.copy(m.instanceMatrix); o.frustumCulled = false; o.renderOrder = 2; scen.add(o); k.geometry.dispose();
     }
   }
 
@@ -103,10 +119,15 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
   }
   const roktextur = [1, 2, 3].map(f => rok(stil, f)); markgeo.addEventListener('dispose', () => roktextur.forEach(t => t.dispose()));
   /** Rökpuffar: från skyttar som skjuter (muskot, gevär, kanon), och damm efter ryttare och fordon. */
-  const puffar = [];
+  const puffar = [], dammton = new THREE.Color(blek).lerp(new THREE.Color(S.papper), 0.45);
   for (const { r, e } of skottrader.filter(s => /^(musket|rifle|cannon|gun)$/.test(s.e.F.skott))) {
     const stor = e.F.skott === 'cannon' || e.F.skott === 'gun', n = Math.min(stor ? 8 : 12, Math.max(3, Math.round(e.plats.length * 0.6))), varje = stor ? 1700 : 1250, slump = slumpfro(r[FRAN] + e.nr);
     for (let t0 = r[FRAN]; t0 < r[TILL] - 200; t0 += varje) for (let i = 0; i < n && puffar.length < (smal() ? 60 : 130); i++) puffar.push({ t0: t0 + slump() * varje * 0.55, e, i: Math.floor(slump() * e.plats.length), stor, s: slump(), m: moln(scen, roktextur[i % 3], 6) });
+  }
+  // Damm efter hästar och vagnar, och efter fotfolk på torr mark
+  if (!hav) for (const e of enheter) if (!e.F.flyger && !e.F.stilla && (e.F.rider || !e.folk || T.ground !== 'grass')) for (const r of e.rader.filter(q => q[ART] === GA || q[ART] === VIK)) {
+    const slump = slumpfro(r[FRAN] + e.nr * 7), fler = e.F.rider || !e.folk ? 3 : 2;
+    for (let t0 = r[FRAN] + 150; t0 < r[TILL] - 100; t0 += 420) for (let i = 0; i < fler && puffar.length < (smal() ? 90 : 210); i++) puffar.push({ t0: t0 + slump() * 300, e, i: Math.floor(slump() * e.plats.length), damm: true, s: slump(), m: moln(scen, roktextur[i % 3], 4) });
   }
   // Rök ur skorstenar, och ur gräs som brinner (terrängen smoke: punkter och show, från och till)
   const plymer = [...enheter.filter(e => e.F.rokare).flatMap(e => e.plats.map((s, i) => ({ e, s, n: 5, i }))), ...T.terrain.filter(t => t.kind === 'smoke').flatMap(t => t.points.map((p, i) => ({ p, t, n: 6, i: i + 40 })))]
@@ -123,6 +144,10 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
     for (const p of puffar) {
       const u = (ms - p.t0) / (p.stor ? 3000 : 2200); p.m.visible = u > 0 && u < 1;
       if (!p.m.visible) continue;
+      if (p.damm) {
+        const nu = vid(p.e, p.t0), a = nu.riktning * Math.PI / 180, s = p.e.plats[p.i];
+        p.m.position.copy(laga(nu.x + Math.cos(a) * s.p + Math.sin(a) * (s.q - 1.5), nu.y - Math.sin(a) * s.p + Math.cos(a) * (s.q - 1.5), 0.012 + 0.02 * u)); p.m.material.color.set(dammton); p.m.scale.setScalar((0.03 + 0.075 * Math.sqrt(u)) * (0.7 + 0.6 * p.s)); p.m.material.rotation = p.s * 6 + u; p.m.material.opacity = 0.5 * mjuk(0, 0.12, u) * (1 - mjuk(0.3, 1, u)); continue;
+      }
       const nu = vid(p.e, p.t0), a = nu.riktning * Math.PI / 180, s = p.e.plats[p.i], fram = p.e.F.hojd * (p.stor ? 0.9 : 0.5), x = nu.x + Math.cos(a) * s.p + Math.sin(a) * (s.q + fram), y = nu.y - Math.sin(a) * s.p + Math.cos(a) * (s.q + fram);
       const st = e => e * STORLEK * (p.stor ? 1.5 : 1);
       p.m.position.copy(laga(x + u * 2.4, y + u * 0.8, p.e.st * (p.e.F.mynning ?? 0.72) + u * 0.05)); p.m.scale.setScalar(st(0.035 + 0.1 * Math.sqrt(u) * (0.7 + 0.6 * p.s))); p.m.material.rotation = p.s * 6; p.m.material.opacity = 0.92 * mjuk(0, 0.05, u) * (1 - mjuk(0.35, 1, u));
@@ -143,7 +168,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
   for (const e of enheter) if (e.u.name) e.lapp = skylt(0, 0, 0, text(e.u.name), 0, -6); // ett fartyg som texten handlar om får sitt namn medan den visas (named)
   for (const t of T.terrain) if (t.name && !(t.wide && smal())) skyltar.push( skylt(...(t.at ?? t.points[0]).slice(0, 2), t.kind === 'hill' ? 0.03 : 0.01, text(t.name), 0, t.dy ?? 0));
 
-  const rita = ms => { natt.value = T.night ? mjuk(T.night[0], T.night[0] + 1400, ms) * (1 - mjuk(T.night[1] - 1400, T.night[1], ms)) : 0; for (const e of enheter) ritaTrupp(e, ms); if (pilrader.length) ritaPilar(ms); ritaRok(ms); ritaPlymer(ms); };
+  const rita = ms => { tid.value = ms / 1000; natt.value = T.night ? mjuk(T.night[0], T.night[0] + 1400, ms) * (1 - mjuk(T.night[1] - 1400, T.night[1], ms)) : 0; for (const e of enheter) ritaTrupp(e, ms); if (pilrader.length) ritaPilar(ms); ritaRok(ms); ritaPlymer(ms); };
   return {
     rita(ms) {
       rita(ms);
@@ -151,7 +176,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
       return text(stegVid(T.times, ms).text);
     },
     bild() { const m = globe.project(scen.position); globe.canvas.dataset.animationsfigur = `${Math.round(m.x)},${Math.round(m.y)}`; }, // var uppslaget ligger, för proven
-    slut() { natt.value = 0; delete globe.canvas.dataset.animationsfigur; },
+    slut() { natt.value = 0; tid.value = 0; delete globe.canvas.dataset.animationsfigur; },
     kamera: ms => naraKamera({ globe, lat, lon, smal, fri }, rutan, { lat, lon, zoom: smal() ? 1.5 : 2, utanMarkorer: true }, mjuk(400, 2300, ms)),
     egenKlocka: true, langKlocka: true, utanSken: true, utanKort: true, narbild: true, kortRuta: true,
     /** Platt karta: uppslaget rakt ovanifrån med trupperna som tecken i sidornas färger, och en linje till platsen. */
@@ -164,7 +189,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
           ctx.save(); ctx.translate(varv, 0); ctx.strokeStyle = farg('--brass').getStyle(); ctx.lineWidth = 1.5 * sx; ctx.beginPath(); ctx.moveTo(...m); ctx.lineTo(ppx, py); ctx.stroke();
           ctx.translate(...m); ctx.scale(e * sx, e * sy); ctx.drawImage(duk.image, -VIDD / 2 - KANT, -DJUP / 2 - KANT, VIDD + 2 * KANT, DJUP + 2 * KANT);
           ctx.beginPath(); ctx.rect(-VIDD / 2, -DJUP / 2, VIDD, DJUP); ctx.clip(); // skepp som har lämnat skissen ritas inte på kartan
-          for (const q of enheter) { const nu = vid(q, post.duration), a = nu.riktning * Math.PI / 180, r = 0.021 * (q.F.hojd > 9 ? 2 : 1); if (syns(q.u, post.duration) < 0.5) continue; ctx.globalAlpha = 1 - 0.55 * nu.los;
+          for (const q of enheter) { const nu = vid(q, post.duration), a = nu.riktning * Math.PI / 180, r = 0.021 * (q.F.hojd > 9 && !q.F.grov ? 2 : 1); if (q.F.flyger || syns(q.u, post.duration) < 0.5) continue; ctx.globalAlpha = 1 - 0.55 * nu.los;
             for (const s of q.plats) { const x = nu.x + Math.cos(a) * s.p + Math.sin(a) * s.q, y = nu.y - Math.sin(a) * s.p + Math.cos(a) * s.q; ctx.save(); ctx.translate((x - mx) * E, -(y - my) * E); ctx.rotate(a); ctx.beginPath(); if (q.u.side) ctx.rect(-r * 0.8, -r * 0.8, r * 1.6, r * 1.6); else { ctx.moveTo(0, -r * 1.4); ctx.lineTo(r, r); ctx.lineTo(-r, r); ctx.closePath(); } ctx.fillStyle = S.sidor[q.u.side]; ctx.fill(); ctx.strokeStyle = S.linje[0]; ctx.lineWidth = 0.005; ctx.stroke(); ctx.restore(); } }
           ctx.globalAlpha = 1; ctx.restore();
           // Teckenförklaringen: sidornas namn med fanan, i bladets överkant

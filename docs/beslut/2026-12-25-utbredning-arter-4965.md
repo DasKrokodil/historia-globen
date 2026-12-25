@@ -23,12 +23,10 @@
 - Kartan visar dagens kust, också under istiden.
 
 ## Figurerna av människoarter och beslut #1105
-[Beslutet om rekonstruktioner](2026-11-14-rekonstruktioner-av-manniskoarter.md) säger att inget får visas som ingen källa stöder. Därför har figurerna inget hår och inga ansiktsdrag, huvud och händer har samma stenton som statyerna, och hållningen är rak. Detta har de stöd för:
+[Beslutet om rekonstruktioner](2026-11-14-rekonstruktioner-av-manniskoarter.md) säger att inget får visas som ingen källa stöder. DasKrokodil bad samma dag om mer människolika figurer, så människoarterna följer nu [ett eget beslut](2026-12-25-levande-manniskor-4965.md). Detta har de övriga stöd för:
 
 | Figur | Vad källan ger | Vad som är en gissning |
 |---|---|---|
-| Neandertalare | bred nedre bröstkorg och höft (Gómez-Olivencia m.fl. 2018), breda kroppar och korta lemmar (Weaver 2009), enkla, osydda kläder som en poncho (Wales 2012, en modell; Gilligan m.fl. 2024) | skinnets snitt och färg, fotbeklädnaden |
-| Homo sapiens | smalare kropp (Weaver 2009), sydda kläder enligt fynd av sylar (cirka 70 000 år) och nålar (cirka 40 000 år) (Gilligan m.fl. 2024) | plaggens snitt och färg |
 | Ullhårsmammut | figuren som redan finns i `js/figurer-djur.js` | pälsens färg |
 | Jättehjort | skovelhorn, hög manke med puckel och långa ben enligt skelettfynd | pälsens färg |
 | Grottbjörn | brant panna, stort huvud och kraftig kropp enligt skelettfynd | pälsens färg; mankhöjden är inte belagd |
