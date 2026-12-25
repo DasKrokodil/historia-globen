@@ -15,7 +15,8 @@ const HOGT_FLERA = [0, 0.4, 0.8, 1.2, 1.6]; // i samtidigheten är det trängre:
 const MINDRE = [1, 0.84, 0.7, 0.58];     // hellre lite mindre än långt från punkten eller över en skylt
 const FLERA = 0.6;                 // i samtidigheten står flera figurer samtidigt på bred skärm: då är de mindre
 const KVAR = 0.75;                 // i slutbilden är figuren mindre, så att den inte täcker de andra platserna
-const OVER = 0.12;                 // så stor del av figuren får sticka upp över kartans kant på smal skärm, där kartan är låg
+const OVER = 0.3;                  // så stor del av figuren får sticka upp över kartans kant så att den ryms nära en punkt långt norrut
+const OVER_FLERA = 0.12;           // i samtidigheten mindre, och bara på smal skärm
 const RESER = 700, SNURR = 1.1;    // millisekunder tills figuren har rest sig, och hur långt den vrider sig under tiden (radianer)
 const NARA = 1.08;                 // figuren står närmare kameran än kartan och ser därför lite större ut
 const LUTAR = 0.2;                 // figuren lutas lite mot betraktaren, så att ovansidan syns
@@ -67,7 +68,7 @@ export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut,
 
   /** Var figuren står på kartan: bredvid punkten, över eller under den. Den plats väljs som täcker minst av skyltarna, de andra punkterna och kartans kant. mitt: kartans mitt på skärmen. lagda: figurerna som redan har fått plats i samtidigheten; då räknas alla skyltar och punkter, så att ingen figur flyttar sig när nästa kommer. */
   const plats = (f, i, px, halvStor, hojdStor, mitt, lagda = null) => {
-    const [vast, syd, ost, nord] = ruta, tak = smal() ? nord + hojdStor * OVER : Math.min(nord, (mitt.y - knappar - LUFT) * px) - KANT * px, iSlut = f === sista;
+    const [vast, syd, ost, nord] = ruta, hogst = (mitt.y - knappar - LUFT) * px, tak = smal() ? nord + hojdStor * (flera ? OVER_FLERA : OVER) : flera ? Math.min(nord, hogst) - KANT * px : Math.min(nord + hojdStor * OVER, hogst - KANT * px), iSlut = f === sista;
     const skyltar = platser.filter((p, k) => (lagda ? true : iSlut ? p.kvar(smal()) : k === i || (!smal() && k === i - 1)));
     const lador = skyltar.map(p => {
       const [x, y] = s.xy(p.at), [b, h] = p.matt(), sx = mitt.x + x / px, sy = mitt.y - y / px, dx = p.vast ? -10 : 10, hoger = globe.canvas.clientWidth;
