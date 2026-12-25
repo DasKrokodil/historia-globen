@@ -601,6 +601,47 @@
       ]
     },
     {
+      "id": "yeti",
+      "figure": "yeti",
+      "lat": 28.2,
+      "lon": 85.6,
+      "name": {
+        "sv": "Yeti",
+        "en": "The Yeti"
+      },
+      "place": {
+        "sv": "Himalaya",
+        "en": "The Himalayas"
+      },
+      "tale": {
+        "sv": "Sherpafolket berättar om varelser som liknade apor och som anföll deras byar. Byarnas äldste ville göra slut på dem, men några klarade sig och gömde sig i grottor uppe i bergen. Därifrån sägs de komma ner ibland.",
+        "en": "The Sherpa people tell of ape-like creatures that attacked their villages. The village elders set out to destroy them, but a few survived and hid in caves high in the mountains. From there they are said to come down now and then."
+      },
+      "origin": {
+        "sv": "Sägnen har två sidor. I Himalaya är den ofta en varning för farliga djur. I väst blev den en jakt på \"den avskyvärda snömannen\". Namnet kom 1921, när journalisten Henry Newman skrev om stora fotspår som en brittisk Everestexpedition hade sett. Han översatte ett ord fel och valde sedan ett ännu kusligare. År 1960 letade Edmund Hillary efter yetin och fann något som sades vara dess skalp, men forskare kom fram till att den var gjord av skinn från en serov, ett getliknande djur. Bergsbestigaren Reinhold Messner drog slutsatsen att björnar och björnspår ofta har tagits för yetin. Beskrivningarna av hur den ser ut varierar.",
+        "en": "The legend has two sides. In the Himalayas it is often a warning about dangerous animals. In the West it became a hunt for the \"Abominable Snowman\". The name dates from 1921, when the journalist Henry Newman wrote about large footprints seen by a British Everest expedition. He mistranslated a word and then chose an even more menacing one. In 1960 Edmund Hillary searched for the yeti and found what was said to be its scalp, but scientists determined that it was made from the hide of a serow, a goat-like animal. The mountaineer Reinhold Messner concluded that bears and bear tracks have often been taken for the yeti. Descriptions of what it looks like vary."
+      },
+      "note": {
+        "sv": "Yetin hör också till människors tro. I tibetanska religioner finns yetier som utövar buddhismen, som hjälper människor i deras religion och som är bergsgudomar, skriver forskaren Daniel Capper. De kan vara vänliga, inte bara farliga. Figuren visar sägnens yeti, inte någon av dem.",
+        "en": "The yeti is also part of people's faith. In Tibetan religions there are yetis who practise Buddhism, who help people in their religion and who are mountain deities, writes the scholar Daniel Capper. They can be friendly, not only dangerous. The figure shows the yeti of legend, not any of these."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Sherpa people, EBSCO",
+          "url": "https://www.ebsco.com/research-starters/ethnic-and-cultural-studies/sherpa-people"
+        },
+        {
+          "title": "Yeti: The Abominable Snowman, Live Science",
+          "url": "https://www.livescience.com/25072-yeti-abominable-snowman.html"
+        },
+        {
+          "title": "Daniel Capper, The Friendly Yeti (2012), Journal for the Study of Religion, Nature and Culture",
+          "url": "https://doi.org/10.1558/jsrnc.v6i1.71"
+        }
+      ]
+    },
+    {
       "id": "tarasque",
       "figure": "tarasque",
       "lat": 43.8,
