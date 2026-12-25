@@ -4149,9 +4149,8 @@ async function run(browser, vp) {
         await tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, `${scen}:playing`, { timeout: T.load });
         await tp.locator('#animation-spela').click(); // Stoppa: slutbilden
         await tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, `${scen}:still`, { timeout: T.load });
-        // Globen kan flyga in mot ett litet område (Vesuvius) en stund efter Stoppa: vänta tills rörelsen syns, högst åtta sekunder
-        let efter = 0;
-        for (const slut = Date.now() + 8000; efter < fore + 30 && Date.now() < slut;) { await tp.waitForTimeout(500); efter = await gula(); }
+        await tp.waitForTimeout(500);
+        const efter = await gula();
         await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${id}.png`) });
         const ar = await tp.evaluate(() => Number(new URLSearchParams(location.hash.slice(1)).get('y')));
         if (ar !== ratt) throw new Error(`${scen}: länken stannade på år ${ar}`);
