@@ -207,6 +207,7 @@ export async function createAnimationer(app) {
     nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
     nu.grupp.removeFromParent();
     globe.markerGroup.visible = true;
+    delete globe.canvas.dataset.figurer;
     etiketter.replaceChildren();
     nu = null;
   }

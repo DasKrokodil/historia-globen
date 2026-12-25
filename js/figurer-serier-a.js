@@ -192,13 +192,14 @@ export function serierA({ stenDel, lada, stolpe, halvklot }) {
     },
 
     // En tryckt bok som ligger uppslagen, med rader i svart och rubriker i rött som streck
-    'printed-book'(fig) {
+    'printed-book'(fig, e) {
+      const rubrik = e?.id === 'cetinje-oktoih-trycks-1494' ? ROTT : SVART; // rött tryck har källa bara för Cetinje
       const g = grupp(fig, 0, 0.3, 0); g.rotation.x = 0.75;
       box(g, 1.16, 0.05, 0.76, 0x5a3420, 0, -0.05, 0);
       for (const s of [-1, 1]) {
         const sida = grupp(g, s * 0.27, 0.02, 0); sida.rotation.z = s * 0.1;
         box(sida, 0.53, 0.09, 0.7, PAPPER, 0, 0, 0);
-        box(sida, 0.36, 0.01, 0.05, ROTT, 0, 0.048, -0.26, false);
+        box(sida, 0.36, 0.01, 0.05, rubrik, 0, 0.048, -0.26, false);
         for (let i = 0; i < 6; i++) box(sida, 0.4 - (i === 5 ? 0.14 : 0), 0.01, 0.03, SVART, i === 5 ? -0.07 : 0, 0.048, -0.16 + i * 0.085, false);
       }
       box(fig, 0.7, 0.16, 0.3, TRA, 0, 0.08, -0.08);
@@ -264,12 +265,22 @@ export function serierA({ stenDel, lada, stolpe, halvklot }) {
       platt(fig, [[-0.33, 0.07], [0.32, 0.07], [0.36, 0.5], [0.33, 1.08], [0.1, 1.16], [-0.28, 1.1], [-0.37, 0.6]], 0.26, 0x7f9482);
       rader(fig, 0, 0.98, 0.54, 7, 0.125, 0.135, 0x26352a);
     },
-    // San José Mogote och Meroë: en huggen stenhäll med skrivna rader, som streck
+    // San José Mogote och Meroë: en huggen stenhall med skrivna rader, som streck
     'inscribed-slab'(fig) {
       bas(fig, 0.75, 0.4, 0x7a7266);
       platt(fig, [[-0.36, 0.07], [0.36, 0.07], [0.37, 0.8], [0.24, 1.02], [-0.02, 1.08], [-0.26, 1.0], [-0.38, 0.8]], 0.16, 0xb9a184);
       for (const y of [0.9, 0.72, 0.54, 0.36]) box(fig, 0.62, 0.014, 0.012, 0x6f5a42, 0, y - 0.085, 0.083, false);
       rader(fig, 0, 0.88, 0.56, 4, 0.18, 0.085, 0x3b2813);
+    },
+    // San José Mogote: Monument 3 är en låg häll med två tecken, här som två streckmärken. Mannen på reliefen är utelämnad.
+    'threshold-slab'(fig) {
+      bas(fig, 1.2, 0.8, 0x7a7266, 0.05);
+      const g = grupp(fig, 0, 0.2, 0); g.rotation.x = 0.35;
+      const hall = platt(g, [[-0.52, -0.3], [0.48, -0.33], [0.56, -0.05], [0.5, 0.3], [-0.2, 0.34], [-0.55, 0.24]], 0.18, 0xb9a184); hall.rotation.x = -Math.PI / 2;
+      for (const x of [-0.13, 0.13]) {
+        const m = stenDel(g, new THREE.TorusGeometry(0.075, 0.016, 5, 16), 0x3b2813, x, 0.095, 0, false); m.rotation.x = Math.PI / 2;
+        box(g, 0.03, 0.012, 0.07, 0x3b2813, x, 0.095, 0, false);
+      }
     },
   };
 }
