@@ -1,0 +1,18 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "De fyra flygningarna den 17 december 1903, en rad per flygning. minute är klockslaget i minuter efter midnatt (lokal tid), seconds tiden i luften, distance längden över marken och height största höjden, båda i meter; 0 = källan anger ingen höjd. Källorna öppnades 2026-12-25. Orville Wrights dagbok (avskrift på wright-brothers.org): 1) 10.35, cirka 12 sekunder (klockan stoppades inte genast), omkring 10 fot upp, slut omkring 100 fot från skenans ände; 2) 20 minuter över 11, ungefär lika lång tid som den första, inte uppmätt men omkring 175 fot; 3) omkring 20 minuter i 12, 12 till 14 fot upp (här 4 meter); 4) klockan 12, 852 fot på 59 sekunder. Längden 120 fot för den första och 200 fot och omkring 15 sekunder för den tredje står i East, Wright Brothers National Memorial (National Park Service, Project Gutenberg 57725), inte i dagboken. 1 fot = 0,3048 meter. För den andra och fjärde anges ingen höjd; där ritas den första flygningens. Att en vindby välte planet efter den fjärde flygningen står i dagboken.",
+  "columns": ["minute", "seconds", "distance", "height"],
+  "source": "orville-wright-diary-1903",
+  "places": [
+    {"row": 0, "name": {"sv": "1. Orville", "en": "1. Orville", "de": "1. Orville", "es": "1. Orville", "fr": "1. Orville"}},
+    {"row": 1, "name": {"sv": "2. Wilbur", "en": "2. Wilbur", "de": "2. Wilbur", "es": "2. Wilbur", "fr": "2. Wilbur"}},
+    {"row": 2, "name": {"sv": "3. Orville", "en": "3. Orville", "de": "3. Orville", "es": "3. Orville", "fr": "3. Orville"}},
+    {"row": 3, "name": {"sv": "4. Wilbur", "en": "4. Wilbur", "de": "4. Wilbur", "es": "4. Wilbur", "fr": "4. Wilbur"}}
+  ],
+  "rows": [
+    [635, 12, 36.6, 3],
+    [680, 12, 53.3, 0],
+    [700, 15, 61, 4],
+    [720, 59, 259.7, 0]
+  ]
+}

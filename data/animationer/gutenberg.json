@@ -1,0 +1,39 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "En rad per ort. month är månader efter start (januari 1440 = 0) och styr bara ordningen: källorna anger år. from är raden tryckaren kom ifrån, bara när källan visar det (-1 annars). Alla sidor öppnade 2026-12-25. Åren är jämförda mellan Wikipedia (Global spread of the printing press) och Folger Librarys karta The Spread of Printing (första kända tryck per ort, byggd på ISTC; bara länkad, inga data kopierade utom enstaka år): Strasbourg 1460, Subiaco 1465, Rom 1467, Venedig 1469, Paris 1470, Kraków 1473, Brygge 1473 (Wikipedia omkring 1473-1474), Westminster 1476, Odense 1482, Stockholm 1483, Konstantinopel 1493 (andra anger 1503 eller 1504). Bågarna: Sweynheym och Pannartz tryckte i Subiaco 1465 och i Rom 1467 (Folger), Caxton i Brygge och sedan Westminster (Wikipedia, William Caxton), Johann Snell i Odense och sedan Stockholm (Wikipedia). Mainz: händelsens årtal, omkring 1440; det äldsta kända trycket är från 1450-talet. 260 är antalet olika orter i Folgers karta till och med 1500. Koordinaterna är Wikipedias.",
+  "columns": ["month", "lat", "lon", "from", "precision", "proposed"],
+  "source": "wp-global-spread-of-the-printing-press",
+  "start": "1440-01-01T00:00Z",
+  "camera": [
+    [0, 49.5, 8.5, 2.6],
+    [240, 47.5, 8, 2.3],
+    [390, 49.5, 6, 2.3],
+    [500, 49.5, 15, 1.95],
+    [720, 49, 14, 1.85]
+  ],
+  "places": [
+    {"row": 0, "dy": -14, "name": {"sv": "Mainz", "en": "Mainz", "de": "Mainz", "es": "Maguncia", "fr": "Mayence"}, "time": {"sv": "omkring 1440", "en": "around 1440", "de": "um 1440", "es": "hacia 1440", "fr": "vers 1440"}},
+    {"row": 1, "reveal": "reached", "wide": true, "dy": 30, "name": {"sv": "Strasbourg", "en": "Strasbourg", "de": "Straßburg", "es": "Estrasburgo", "fr": "Strasbourg"}},
+    {"row": 2, "reveal": "reached", "wide": true, "dy": 4, "name": {"sv": "Subiaco", "en": "Subiaco", "de": "Subiaco", "es": "Subiaco", "fr": "Subiaco"}},
+    {"row": 4, "reveal": "reached", "wide": true, "dy": 4, "name": {"sv": "Venedig", "en": "Venice", "de": "Venedig", "es": "Venecia", "fr": "Venise"}},
+    {"row": 5, "reveal": "reached", "side": "west", "dy": 8, "name": {"sv": "Paris", "en": "Paris", "de": "Paris", "es": "París", "fr": "Paris"}},
+    {"row": 6, "reveal": "reached", "wide": true, "name": {"sv": "Kraków", "en": "Kraków", "de": "Krakau", "es": "Cracovia", "fr": "Cracovie"}},
+    {"row": 8, "reveal": "reached", "side": "west", "dy": -12, "name": {"sv": "Westminster", "en": "Westminster", "de": "Westminster", "es": "Westminster", "fr": "Westminster"}},
+    {"row": 10, "reveal": "reached", "name": {"sv": "Stockholm", "en": "Stockholm", "de": "Stockholm", "es": "Estocolmo", "fr": "Stockholm"}},
+    {"row": 11, "reveal": "reached", "sideSmall": "west", "dy": 16, "name": {"sv": "Konstantinopel", "en": "Constantinople", "de": "Konstantinopel", "es": "Constantinopla", "fr": "Constantinople"}}
+  ],
+  "rows": [
+    [0, 49.99, 8.27, -1, 9, 0],
+    [246, 48.58333, 7.74583, -1, 9, 0],
+    [306, 41.933, 13.1, -1, 9, 0],
+    [330, 41.9, 12.48, 2, 9, 0],
+    [354, 45.4375, 12.33583, -1, 9, 0],
+    [366, 48.856667, 2.352222, -1, 9, 0],
+    [396, 50.06139, 19.93722, -1, 9, 0],
+    [402, 51.20889, 3.22417, -1, 9, 0],
+    [438, 51.49472, -0.13528, 7, 9, 0],
+    [510, 55.39583, 10.38861, -1, 9, 0],
+    [522, 59.32944, 18.06861, 9, 9, 0],
+    [642, 41.01361, 28.955, -1, 9, 0]
+  ]
+}

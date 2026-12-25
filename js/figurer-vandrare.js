@@ -4,31 +4,32 @@
 import { THREE } from './globe.js';
 
 /** Värdet vid x mellan punkterna [x, ...värden], mjukt mellan dem. */
-function mellan(punkter, x) {
+export function mellan(punkter, x) {
   const i = Math.max(0, Math.min(punkter.length - 2, punkter.findIndex((p, n) => n && x <= p[0]) - 1)), a = punkter[i], b = punkter[i + 1];
   const t = Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0]))), f = t * t * (3 - 2 * t);
   return a.slice(1).map((v, n) => v + (b[n + 1] - v) * f);
 }
 
 /** En mjuk yta: punkt(u, v) ger [x, y, z, ljus]. Ljuset (cirka 0,5–1,1) målar vecken och skuggorna, så att tyget syns även när figuren är liten. */
-function yta(fig, punkt, farg, nu = 48, nv = 20) {
-  const lage = [], ton = [], index = [], bas = new THREE.Color(farg);
+export function yta(fig, punkt, farg, nu = 48, nv = 20) {
+  const lage = [], ton = [], uv = [], index = [], bas = new THREE.Color(farg);
   for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
     const [x, y, z, ljus = 1] = punkt(i / nu, j / nv);
-    lage.push(x, y, z); ton.push(bas.r * ljus, bas.g * ljus, bas.b * ljus);
+    lage.push(x, y, z); uv.push(i / nu, j / nv); ton.push(bas.r * ljus, bas.g * ljus, bas.b * ljus);
     if (i < nu && j < nv) { const a = j * (nu + 1) + i, b = a + nu + 1; index.push(a, a + 1, b, b, a + 1, b + 1); }
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(lage, 3));
   geo.setAttribute('color', new THREE.Float32BufferAttribute(ton, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   geo.setIndex(index); geo.computeVertexNormals();
   const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x140e08, side: THREE.DoubleSide }));
   fig.add(m);
   return m;
 }
-const TAU = Math.PI * 2;
+export const TAU = Math.PI * 2;
 /** Ett mjukt rör genom punkterna, med egen tjocklek vid varje punkt: ärm, ben eller käpp. */
-function lem(fig, punkter, tjocklek, farg, ljus = () => 1) {
+export function lem(fig, punkter, tjocklek, farg, ljus = () => 1) {
   const kurva = new THREE.CatmullRomCurve3(punkter.map(p => new THREE.Vector3(...p))), n = 18, ram = kurva.computeFrenetFrames(n);
   return yta(fig, (u, v) => {
     const k = Math.round(v * n), p = kurva.getPoint(k / n), r = mellan(tjocklek.map((t, i) => [i / (tjocklek.length - 1), t]), v)[0];
@@ -36,7 +37,7 @@ function lem(fig, punkter, tjocklek, farg, ljus = () => 1) {
     return [p.x, p.y, p.z, ljus(u, v)];
   }, farg, 14, n);
 }
-const kula = (fig, [x, y, z], [a, b, c], farg, ljus = () => 1) => yta(fig, (u, v) => {
+export const kula = (fig, [x, y, z], [a, b, c], farg, ljus = () => 1) => yta(fig, (u, v) => {
   const s = Math.sin(v * Math.PI), h = -Math.cos(v * Math.PI);
   return [x + Math.sin(u * TAU) * s * a, y + h * b, z + Math.cos(u * TAU) * s * c, ljus(u, v)];
 }, farg, 20, 14);
