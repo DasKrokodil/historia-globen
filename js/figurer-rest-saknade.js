@@ -144,20 +144,6 @@ export function restSaknade({ stenDel, lada, stolpe, halvklot }) {
         for (let i = 0; i < 4; i++) box(v, 0.14, 0.012, 0.022, TRA, 0.075, 0.19 + i * 0.1, 0, false);
       }
     },
-    // Pantheon: låg kupol med öppning i toppen över en rund byggnad, med pelarportik och gavel
-    'pantheon-rotunda'(fig) {
-      const s = 0xc9ab85;
-      bas(fig, 1.05, 1.1);
-      cyl(fig, 0.44, 0.44, 0.4, s, 0, 0.26, -0.1, 24);
-      cyl(fig, 0.46, 0.46, 0.035, STEN, 0, 0.47, -0.1, 24, false);
-      for (const [r, y] of [[0.42, 0.49], [0.38, 0.52]]) cyl(fig, r - 0.02, r, 0.04, STEN, 0, y, -0.1, 24, false);
-      kupol(fig, 0.36, GRA, 0, 0.53, -0.1, 0.72);
-      cyl(fig, 0.075, 0.085, 0.025, SVART, 0, 0.79, -0.1, 16, false);
-      for (let i = 0; i < 6; i++) cyl(fig, 0.028, 0.032, 0.34, VITT, -0.27 + i * 0.108, 0.23, 0.47, 10);
-      box(fig, 0.64, 0.07, 0.24, STEN, 0, 0.435, 0.38);
-      platt(fig, [[-0.32, 0], [0.32, 0], [0, 0.16]], 0.24, STEN, 0, 0.47, 0.38);
-      port(fig, 0.14, 0.26, MORKT, 0, 0.06, 0.345);
-    },
     // Alhambra: Lejongården med arkader på smala pelare och en fontän buren av lejon
     'alhambra-court'(fig) {
       const s = 0xd9a878, t = 0xa8503a;
@@ -183,22 +169,6 @@ export function restSaknade({ stenDel, lada, stolpe, halvklot }) {
       cyl(fig, 0.19, 0.19, 0.01, VATTEN, 0, 0.225, 0.06, 12, false);
       cyl(fig, 0.02, 0.03, 0.11, VITT, 0, 0.27, 0.06, 8, false);
       box(fig, 0.05, 0.012, 0.22, VATTEN, 0, 0.067, 0.33, false);
-    },
-    // Himmelens tempel: rund sal med tre blå tak över en trappad vit terrass
-    'temple-of-heaven'(fig) {
-      [0.62, 0.52, 0.42].forEach((r, i) => cyl(fig, r, r, 0.07, VITT, 0, 0.035 + i * 0.07, 0, 24));
-      box(fig, 0.16, 0.2, 0.1, STEN, 0, 0.09, 0.56);
-      let y = 0.21;
-      for (const [r, tak, h] of [[0.27, 0.4, 0.17], [0.21, 0.32, 0.11], [0.16, 0.25, 0.1]]) {
-        cyl(fig, r, r, h, ROTT, 0, y + h / 2, 0, 20);
-        cyl(fig, r + 0.01, r + 0.01, 0.025, GULD, 0, y + h - 0.012, 0, 20, false);
-        y += h;
-        cyl(fig, r * 0.65, tak, 0.11, BLA, 0, y + 0.055, 0, 24);
-        y += 0.11;
-      }
-      kon(fig, 0.11, 0.1, BLA, 0, y + 0.05, 0, 20, false);
-      stenDel(fig, new THREE.SphereGeometry(0.04, 10, 8), GULD, 0, y + 0.12, 0, false);
-      port(fig, 0.1, 0.14, MORKT, 0, 0.21, 0.272);
     },
     // Vasilijkatedralen: högt tälttorn omgivet av lökkupoler i olika färger
     'onion-dome-cathedral'(fig) {
