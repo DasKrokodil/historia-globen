@@ -58,7 +58,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346, Nagashino 1575, Isandlwana 1879, Midway 1942 |
 | Platser i årsordning, utan vägar (byggd) | `serie` | ingen, se nedan | händelser som redan har källor | Kvinnlig rösträtt 1869–2015 |
 | Samma tid på flera håll (byggd) | `samtidighet` | ingen, se nedan | händelser som redan har källor | 1000–1300, 2700–2300 f.Kr., musik 1916–1917 |
-| Spridning från plats till plats (byggd) | `spridning` | månad, latitud, longitud, från vilken rad, precision, föreslaget ursprung | platser med år eller månad, och varifrån smittan kom när det är känt | Digerdöden, Spanska sjukan, Justinianska pesten |
+| Spridning från plats till plats (byggd) | `spridning` | månad, latitud, longitud, från vilken rad, precision, föreslaget ursprung | platser med år eller månad, och varifrån smittan kom när det är känt | Digerdöden, Spanska sjukan, Justinianska pesten, papperets väg, de första webbservrarna |
 | Radiosignal mellan två platser (byggd) | `signal` | avsändarens och mottagarens latitud och longitud | båda platserna och dagen | Marconis signal över Atlanten 1901 |
 
 **Mellan två belagda punkter** får scenen dra en rak eller mjuk linje, men då ska `caption` säga att vägen mellan punkterna är förenklad. En våg får ritas som en cirkel bara om `caption` säger det; verkliga tsunamivågor bromsas av havsbottnen och böjer runt land. Finns bara en ungefärlig uppgift visas ett spann, inte ett exakt läge.
@@ -186,13 +186,14 @@ Ett utsläpp som vinden för med sig, som en stilla grå slöja över kartan. Tj
 - `friKarta({ wide, high })` i `skapa` ger den del av Platt karta som inget täcker, som andelar av kartbilden, och hur stor en skärmpixel är där (`px`, `py`). Den räknas en gång per visning. `strid` ritar sin skiss där, med en linje till platsen; på smal skärm kan platsens märke ligga ovanpå skissen.
 
 ## Spridningen: `spridning`
-En sjukdom som når plats efter plats. Digerdöden är förlagan (`data/animationer/digerdoden.json`), och justinianska pesten 541 (`justinianska-pesten-541.json`) använder samma scen.
+En sjukdom eller en uppfinning som når plats efter plats. Digerdöden är förlagan (`data/animationer/digerdoden.json`), och justinianska pesten 541 (`justinianska-pesten-541.json`) använder samma scen.
 
 - `columns`: `["month", "lat", "lon", "from", "precision", "proposed"]`. `month` är månader efter `start`. `from` är numret på raden smittan kom ifrån, **bara när källan säger det**, annars −1: då tänds platsen utan båge. `precision` är 9 när källan bara anger år och 10 när den anger månad (samma skala som i händelserna), och styr vad skylten visar. `proposed` 1 är ett föreslaget eller omstritt ursprung: en tom ring utan datum och utan båge.
 - `steps` har `month` i stället för `hour`. Mellan två steg med `month` går tiden jämnt, så varje steg kan få sin egen fart. Varar berättelsen längre än tre år visar klockan bara året.
 - Skenet är lika stort överallt och har ingen kant. Bågen är streckad och går i luften. Skriv i `caption` att skenet inte visar hur långt smittan nådde och att bågen inte är vägen.
 - `camera` har månad, latitud, longitud och zoom. `places` med `wide` får bara en prick på smal skärm, och där visar skyltarna bara året (kort månad om berättelsen ryms inom tre år).
 - Inga dödstal i rutan eller på kartan. De står i händelsens kort, med källa.
+- **Uppfinningar** (#4964, [beslut](beslut/2026-12-25-animationer-uppfinningar-4964.md)): papperet (`cai-lun-papper`) och webben (`www`) är förlagorna. Platser vars tid är ett spann, ett sekel eller osäker får `time` i `places`: skylten visar den texten i stället för månaden eller året, och `month` styr bara ordningen. Utan `tragedy` är bildtexten hopfälld i mobil. En figur ur `js/figurer-verk.js` läggs till i `UR_VERK` i scenen.
 
 ## Signalen: `signal`
 Tre ljuspunkter, bokstaven S i morse, går gång på gång från avsändaren till mottagaren. Marconis radiosignal över Atlanten 1901 (`marconis-radiosignal-over-atlanten-1901`) är förlagan.
