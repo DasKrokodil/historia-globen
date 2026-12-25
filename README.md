@@ -113,6 +113,7 @@ js/figurer-ytor.js        ytor till 3D-figurerna: betong, tak, markskugga och mj
 js/figurer-delar.js       byggdelarna till 3D-figurerna (del med mörk kant, låda, stolpe, halvklot), delas av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-rymd-och-teknik.js  3D-figurer till animationerna om rymd och teknik (#4904)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
+js/figurer-farder.js         3D-figurerna till ruttanimationerna: det som färdas, en form per resa; används av js/figurer.js och scenerna i js/animationer/ (#4904)
 js/figurer-himmel.js         3D-figurer för himlens händelser: former till provläget och kometen, eldkloten, skogen, förmörkelseinstrumenten, visarna och brunnen i js/animationer/ (#4904)
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper som spelpjäser utan ansikte (#4695)
 js/figurer-vandrare.js       provläget 3D-figurer: vandraren med käpp, vald av DasKrokodil (#4901)

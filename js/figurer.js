@@ -11,6 +11,7 @@
 import { THREE, R, latLonToVec3 } from './globe.js';
 import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { ui } from './i18n.js';
+import { FARDER } from './figurer-farder.js';
 import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
 import { uppfinningar } from './figurer-uppfinningar.js';
 import { skulpturer } from './figurer-skulpturer.js';
@@ -533,7 +534,22 @@ export const FORMER = {
   },
 };
 
-for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer, restRymd, restBygg, restOvrigt, restUnder, restSaknade, kanda, rymdOchTeknik, serierA]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
+Object.assign(FORMER, FARDER); // det som färdas i resorna och animationerna
+for (const f of [
+  uppfinningar,
+  uppfinningarA,
+  uppfinningarB,
+  uppfinningarC,
+  skulpturer,
+  restRymd,
+  restBygg,
+  restOvrigt,
+  restUnder,
+  restSaknade,
+  kanda,
+  rymdOchTeknik,
+  serierA,
+]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare({ stenDel, lada, stolpe, halvklot }); // krigartyper: raden i provmärkningen säger vad figuren visar
 Object.assign(FORMER, KRIGARE);
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
@@ -547,7 +563,49 @@ const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.
   'hallristningarna-i-alta': 0.5, 'elisabethfloden-1421': 0.74, 'klodvig-dops-i-reims': 0.5, garimaevangelierna: 0.58 };
 
 // Så många radianer vrids figuren från rakt framifrån, där 0,5 inte passar
-export const VRIDNING = { 'nuclear-plant': -0.42, 'dive-bomber': 0.6, viking: 0.2, legionary: 0.2, samurai: 0.25, mamluk: 0.15, 'jaguar-warrior': 0.2, 'zulu-warrior': 0.15, gurkha: 0.15, janissary: 0.45, 'conical-tower': 0, 'viking-ship': 0.15, biplane: 0.75, painting: 0, galleon: 0.25, locomotive: 0.25, 'torch-statue': 0, runestone: 0.3, satellite: 0.2, trilithon: 0.4, 'long-wall': 0.2, wheel: 0.4, 'printing-press': 0.3, telescope: 0.25, 'bullet-train': 0.25, 'motor-wagon': 0.25, 'steam-engine': 0.2, 'radio-masts': 0.2, 'film-projector': 0.3, gears: 0.15, cow: 0.25, 'sextant-arc': 0.15, 'mobile-phone': 0.35, 'opera-shells': 0.2, columns: 0.3, 'rock-church': 0.6, stele: 0.3 };
+export const VRIDNING = {
+  'nuclear-plant': -0.42,
+  'dive-bomber': 0.6,
+  'square-caravel': -0.35,
+  'castled-carrack': -0.35,
+  'ortelius-carrack': -0.35,
+  'hokulea-canoe': -0.45,
+  viking: 0.2,
+  legionary: 0.2,
+  samurai: 0.25,
+  mamluk: 0.15,
+  'jaguar-warrior': 0.2,
+  'zulu-warrior': 0.15,
+  gurkha: 0.15,
+  janissary: 0.45,
+  'conical-tower': 0,
+  'viking-ship': 0.15,
+  biplane: 0.75,
+  painting: 0,
+  galleon: 0.25,
+  locomotive: 0.25,
+  'torch-statue': 0,
+  runestone: 0.3,
+  satellite: 0.2,
+  trilithon: 0.4,
+  'long-wall': 0.2,
+  wheel: 0.4,
+  'printing-press': 0.3,
+  telescope: 0.25,
+  'bullet-train': 0.25,
+  'motor-wagon': 0.25,
+  'steam-engine': 0.2,
+  'radio-masts': 0.2,
+  'film-projector': 0.3,
+  gears: 0.15,
+  cow: 0.25,
+  'sextant-arc': 0.15,
+  'mobile-phone': 0.35,
+  'opera-shells': 0.2,
+  columns: 0.3,
+  'rock-church': 0.6,
+  stele: 0.3,
+};
 
 /** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
 const FIGUR_PX = 34, FIGUR_MIN_PX = 20;
