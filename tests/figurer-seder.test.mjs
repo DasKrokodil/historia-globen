@@ -23,7 +23,7 @@ test('varje figur är ett enda nät som står på marken och byggs i små steg',
   }
 });
 
-test('varje figur används av en händelse, står i schemat och har en källa, och soldansen har ingen figur', () => {
+test('varje figur används av en händelse, står i schemat och har en källa', () => {
   const mapp = new URL('../data/handelser/', import.meta.url), handelser = readdirSync(mapp).filter(f => f.endsWith('.json')).flatMap(f => { const d = JSON.parse(readFileSync(new URL(f, mapp), 'utf8')); return Array.isArray(d) ? d : d.events; });
   const schema = las('schemas/event.schema.json'), beslut = las('docs/beslut/2026-12-25-figurer-seder-4981.md').split('\n');
   for (const namn of Object.keys(seder)) {
@@ -31,5 +31,4 @@ test('varje figur används av en händelse, står i schemat och har en källa, o
     assert.ok(schema.includes(`"${namn}"`), `${namn} saknas i schemat`);
     assert.match(beslut.find(r => r.startsWith(`| \`${namn}\``)) ?? '', /https:\/\//, `${namn} saknar källa`);
   }
-  assert.equal(handelser.find(e => e.id === 'soldansen-forbjuds-1883').figure, undefined); // helig ceremoni, se beslutsfilen
 });

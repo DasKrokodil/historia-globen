@@ -312,7 +312,7 @@ export const VRIDNING = {
   'bullet-train': -0.8,
   'motor-wagon': 0.25,
   'steam-engine': 0.2,
-  'round-theatre': 0.15, 'marigold-altar': 0.3, 'horned-wooden-mask': 0.3, 'iron-ancestor-altar': 0.15,
+  'round-theatre': 0.15, 'cottonwood-and-arbour': 0.2, 'marigold-altar': 0.3, 'horned-wooden-mask': 0.3, 'iron-ancestor-altar': 0.15,
   'radio-masts': 0.2,
   'film-projector': 0.3,
   'ghana-flag': 0.25,

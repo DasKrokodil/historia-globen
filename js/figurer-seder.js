@@ -146,6 +146,32 @@ export const seder = {
     yield* fardig(ut, fig, 1.2 / 1.225);
   },
 
+  // Soldansens plats, i meter, efter Short Bulls (sicangu lakota) egen målning: öppen ring med lövtak och poppeln i mitten. Tom: inga människor,
+  // offergåvor eller föremål ur riten, eftersom ceremonin är helig
+  *'cottonwood-and-arbour'(ut) {
+    const fig = new THREE.Group(), OPP = 0.42, GRON = [0x5f6b3a, 0x6f7a45, 0x7a7440, 0x566234];
+    const vid = (a, R, y) => [R * sin(a), y, R * cos(a)], vinkel = u => OPP + u * (2 * PI - 2 * OPP); // öppningen är vänd framåt
+    // Dubbel ring av störar med slanor ovanpå
+    for (const [R, n, h] of [[6.9, 24, 2.3], [9, 30, 2.1]]) {
+      for (let i = 0; i < n; i++) { const a = vinkel(i / (n - 1)); spira(fig, vid(a, R, 0), vid(a + 0.012 * sin(i * 5), R, h), 0.1, TRA, 0.8); if (i) spira(fig, vid(vinkel((i - 1) / (n - 1)), R, h), vid(a, R, h), 0.07, LJUSTRA, 1); if (i % 8 === 7) yield; }
+    }
+    // Taket av löv och kvistar
+    for (let i = 0; i < 58; i++) for (const R of [6.9, 7.95, 9]) {
+      const a = vinkel((i + 0.5 * brus(i, R, 1)) / 57.5), k = klump(fig, vid(a, R + 0.4 * (brus(i * 1.7, R, 4) - 0.5), 2.4), 0.72, GRON[(i * 7 + Math.round(R)) % 4], { platt: 0.4, knol: 0.9, fro: i + R, fint: 1 }); k.rotation.y = i;
+      if (R === 9 && i % 5 === 4) yield;
+    }
+    // Trädet i mitten: poppelstam, kvistad så när som på kronan
+    const stam = [[0, 0, 0], [0.06, 3, 0.03], [-0.04, 6.4, 0.05]];
+    spira(fig, stam[0], stam[1], 0.3, 0x8a7a62, 0.85); spira(fig, stam[1], stam[2], 0.255, 0x8a7a62, 0.75);
+    yield;
+    for (const [x, y, z, s] of [[1.1, 9, 0.2, 0.9], [-1, 9.3, -0.3, 1], [0.1, 9.9, 0.4, 0.9], [-0.5, 8.4, 0.9, 0.75], [0.5, 8.3, -0.9, 0.75]]) {
+      spira(fig, stam[2], [x, y, z], 0.13, 0x8a7a62, 0.4);
+      for (let i = 0; i < 9; i++) { const v = i * 2.4; klump(fig, [x + 0.62 * s * sin(v) * (0.5 + (i % 3) / 3), y + s * (0.12 * i - 0.45), z + 0.62 * s * cos(v) * (0.5 + (i % 3) / 3)], 0.4 * s, GRON[(i + Math.round(y)) % 4], { platt: 0.8, knol: 0.8, fro: i + x, fint: 1 }); }
+      yield;
+    }
+    yield* fardig(ut, fig, 1.3 / 19.2);
+  },
+
   // Fisket i Argungu: den runda kalebassen som håller fiskaren flytande, handnätet mellan två böjda spröt, och en stor flodfisk
   *'gourd-net-and-fish'(ut) {
     const fig = new THREE.Group(), K = 0xc09345;
