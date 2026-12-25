@@ -23,28 +23,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
   const ring = (fig, r, t, farg, x, y, z, bage = Math.PI * 2) => stenDel(fig, new THREE.TorusGeometry(r, t, 6, 24, bage), farg, x, y, z, false);
 
   return {
-    // Chinampas: odlingsrutor i vattnet, med träd och grödor
-    'floating-gardens'(fig) {
-      stenDel(fig, stolpe(0.64, 0.66, 0.05, 16), VATTEN, 0, 0.025, 0);
-      for (const [x, z] of [[-0.27, -0.2], [0.27, -0.2], [-0.27, 0.24], [0.27, 0.24]]) {
-        stenDel(fig, lada(0.4, 0.1, 0.32), 0x6a4a2c, x, 0.1, z);
-        for (const dz of [-0.07, 0.07]) stenDel(fig, lada(0.32, 0.05, 0.07), 0x9fc24a, x, 0.175, z + dz, false);
-      }
-      for (const [x, z] of [[-0.45, -0.3], [0.45, -0.3], [0.1, -0.3], [-0.45, 0.14]]) {
-        ror(fig, [x, 0.1, z], [x, 0.35, z], 0.022, MORKT);
-        stenDel(fig, new THREE.ConeGeometry(0.085, 0.42, 7), GRONT, x, 0.54, z);
-      }
-    },
-    // Dujiangyan: en flod som delas kring en spetsig ö
-    'split-river-islet'(fig) {
-      stenDel(fig, lada(1.15, 0.07, 1.0), VATTEN, 0, 0.035, 0);
-      for (const x of [-0.56, 0.56]) stenDel(fig, lada(0.14, 0.2, 1.0), 0x8a9a58, x, 0.1, 0);
-      const form = new THREE.Shape(); // spetsen pekar framåt, mot strömmen
-      form.moveTo(0, -0.46); form.lineTo(0.24, 0.02); form.lineTo(0.2, 0.5); form.lineTo(-0.2, 0.5); form.lineTo(-0.24, 0.02);
-      const geo = new THREE.ExtrudeGeometry(form, { depth: 0.2, bevelEnabled: false }); geo.rotateX(Math.PI / 2);
-      stenDel(fig, geo, 0xc9a869, 0, 0.24, 0);
-      for (const [x, z, h] of [[0, -0.3, 0.42], [-0.08, -0.08, 0.3], [0.09, -0.14, 0.32]]) stenDel(fig, new THREE.ConeGeometry(0.09, h, 7), GRONT, x, 0.24 + h / 2, z);
-    },
     // Anjibron: en flack stenbåge med två små valv i vardera änden
     'segmental-arch-bridge'(fig) {
       stenDel(fig, lada(1.3, 0.05, 0.55), VATTEN, 0, 0.025, 0);

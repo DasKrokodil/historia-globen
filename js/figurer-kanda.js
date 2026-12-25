@@ -37,14 +37,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
   const hjul = (fig, r, farg, x, y, z) => { cyl(fig, r, r, 0.04, farg, x, y, z, 14).rotation.x = Math.PI / 2; };
 
   return {
-    // Vulkanutbrott: kägla med glödande krater, lavaströmmar och askmoln
-    'volcano-eruption'(fig) {
-      bas(fig, 1.1, 1.1, GRONT, 0.04);
-      cyl(fig, 0.14, 0.52, 0.6, 0x5e5248, 0, 0.34, 0, 14);
-      cyl(fig, 0.12, 0.12, 0.02, 0xff7a1a, 0, 0.645, 0, 14, false);
-      for (const a of [0.2, 2.3, 4.4]) ror(fig, [Math.sin(a) * 0.14, 0.64, Math.cos(a) * 0.14], [Math.sin(a) * 0.46, 0.13, Math.cos(a) * 0.46], 0.028, 0xe0521c);
-      for (const [x, y, r] of [[0, 0.76, 0.09], [0.07, 0.9, 0.13], [-0.09, 0.98, 0.12], [0.05, 1.1, 0.16]]) klot(fig, r, GRA, x, y, 0);
-    },
     // Córdobas moské: rader av dubbla bågar i rött och vitt
     'arch-hall'(fig) {
       bas(fig, 1.1, 0.55);
@@ -103,15 +95,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       klot(fig, 0.11, 0xd9772b, 0.22, 0.15, 0.1);
       ring(fig, 0.111, 0.005, MORKT, 0.22, 0.15, 0.1);
     },
-    // Via Appia: rak stenlagd väg med pinjer
-    'roman-road'(fig) {
-      bas(fig, 0.95, 1.15, GRONT, 0.04);
-      for (let i = 0; i < 9; i++) for (let k = 0; k < 3; k++) box(fig, 0.125, 0.04, 0.115, (i + k) % 2 ? 0x77736a : GRA, -0.135 + k * 0.135 + (i % 2) * 0.02, 0.06, -0.5 + i * 0.125);
-      for (const [x, z] of [[-0.34, -0.3], [0.35, 0.05], [-0.33, 0.33]]) {
-        cyl(fig, 0.022, 0.03, 0.34, TRA, x, 0.21, z, 6);
-        kupol(fig, 0.15, 0x3f6338, x, 0.37, z, 0.6);
-      }
-    },
     // Sanxingdui: bronsmask med utstående ögon och stora öron
     'bronze-mask'(fig) {
       const b = 0x4f7d68;
@@ -166,16 +149,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       box(fig, 0.11, 0.14, 0.11, TRA, 0, 0.81, 0);
       spets(fig, 0.14, 0.22, MORKT, 0, 0.88, 0);
       port(fig, 0.1, 0.16, 0x1f150a, 0, 0.06, 0.212);
-    },
-    // Nedgrävd järnväg: tunnelmynning med tåg på väg ut
-    'tunnel-portal'(fig) {
-      bas(fig, 1, 0.8, 0x8a7a62, 0.04);
-      kupol(fig, 0.45, GRONT, 0, 0.04, -0.12, 1.25).scale.z = 0.5;
-      port(fig, 0.5, 0.48, STEN, 0, 0.04, 0.12);
-      port(fig, 0.38, 0.4, MORKT, 0, 0.04, 0.125);
-      for (const x of [-0.09, 0.09]) box(fig, 0.02, 0.02, 0.36, GRA, x, 0.05, 0.24, false);
-      box(fig, 0.24, 0.2, 0.2, GULD, 0, 0.18, 0.23);
-      box(fig, 0.18, 0.07, 0.005, MORKT, 0, 0.22, 0.332, false);
     },
     // Olympisk fackla och de fem ringarna
     'olympic-torch'(fig) {

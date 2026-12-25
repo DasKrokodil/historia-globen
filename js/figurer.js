@@ -37,6 +37,7 @@ import { karnkraftverk } from './figurer-kraftverk.js';
 import { stortbombplanIFlykt } from './figurer-sjoslag.js';
 import { serierA } from './figurer-serier-a.js';
 import { byggnaderHus } from './figurer-byggnader-hus.js';
+import { landskap } from './figurer-landskap.js';
 import { byggnaderTro } from './figurer-byggnader-tro.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 import { gemensamStil } from './figurer-stil.js';
@@ -139,16 +140,6 @@ export const FORMER = {
   'step-pyramid'(fig) {
     for (const [i, b] of [1.1, 0.86, 0.64, 0.44].entries()) stenDel(fig, lada(b, 0.14, b), i % 2 ? 0xa48a68 : 0x8f7656, 0, 0.07 + i * 0.14, 0);
     for (let i = 0; i < 8; i++) stenDel(fig, lada(0.18, 0.07, 0.07), 0xd8c39a, 0, 0.035 + i * 0.07, 0.57 - i * 0.048, false);
-  },
-  // Machu Picchu: terrasser med små hus framför en brant, grön bergstopp
-  'mountain-terraces'(fig) {
-    stenDel(fig, new THREE.ConeGeometry(0.3, 0.95, 7), 0x5f7a45, 0.1, 0.475, -0.22);
-    stenDel(fig, new THREE.ConeGeometry(0.22, 0.55, 6), 0x6d8850, -0.32, 0.275, -0.16);
-    for (let i = 0; i < 3; i++) stenDel(fig, lada(1.05 - i * 0.2, 0.09, 0.62 - i * 0.16), 0xb7a380, 0, 0.045 + i * 0.09, 0.16 - i * 0.07);
-    for (const x of [-0.24, 0.02, 0.26]) {
-      stenDel(fig, lada(0.17, 0.11, 0.13), 0xcfc4ac, x, 0.325, 0.02);
-      stenDel(fig, new THREE.ConeGeometry(0.12, 0.09, 4), 0x8a6a42, x, 0.425, 0.02).rotation.y = Math.PI / 4;
-    }
   },
   // Dubbeldäckat plan: en förenklad, klassisk form (inte en rekonstruktion av Wright Flyer), så att den läses som ett flygplan
   // (DasKrokodil 2026-12-24). Två vingpar, kropp, stjärt, hjul och propeller i nosen, på en smal stolpe.
@@ -532,7 +523,7 @@ export const VRIDNING = {
   stele: 0.3,
 };
 
-Object.assign(FORMER, byggnaderTro, byggnaderHus); // byggnader efter mått och foton (#4906)
+Object.assign(FORMER, byggnaderTro, byggnaderHus, landskap); // byggnader efter mått och foton (#4906)
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
 VRIDNING['camp-gatehouse'] = 0.22;
 
