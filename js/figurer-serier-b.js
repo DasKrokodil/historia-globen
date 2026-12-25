@@ -2,9 +2,10 @@
 // +z fram, basen i y = 0, bredden ungefär 1. Illustrationer, inga rekonstruktioner och inga människofigurer. Vad varje form bygger på
 // står i docs/beslut/2026-12-25-figurer-serier-b-4904.md.
 import { THREE } from './globe.js';
+import { stenDel, lada, stolpe } from './figurer-delar.js';
 
-export function serierB({ stenDel, lada, stolpe }) {
-  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, MASSING = 0xd6a844, PAPPER = 0xf6f0e2, BLACK = 0x4a3a2a, STEN = 0xcfc4ac, GRONT = 0x5f8a3c;
+export function serierB() {
+  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, MASSING = 0xd6a844, PAPPER = 0xf6f0e2, BLACK = 0x4a3a2a, GRONT = 0x5f8a3c;
   const v3 = p => new THREE.Vector3(...p);
   /** Ett rör mellan två punkter. */
   const ror = (fig, a, b, r, farg, r2 = r) => {
@@ -21,10 +22,9 @@ export function serierB({ stenDel, lada, stolpe }) {
     return geo;
   };
   const DUK = { x: 0.36, y: 1.02, b: 1.02, h: 0.66 }; // flaggdukens mitt och mått
-  /** En flaggstång med fot. */
+  /** En flaggstång, rakt ner i marken. */
   const stang = fig => {
-    stenDel(fig, lada(0.4, 0.09, 0.4), STEN, -0.18, 0.045, 0);
-    stenDel(fig, stolpe(0.022, 0.03, 1.36, 8), 0xb9b2a2, -0.18, 0.74, 0, false);
+    stenDel(fig, stolpe(0.022, 0.03, 1.44, 8), 0xb9b2a2, -0.18, 0.72, 0, false);
     stenDel(fig, new THREE.SphereGeometry(0.045, 10, 8), MASSING, -0.18, 1.44, 0, false);
   };
   /** Vågen i flaggduken: hur långt fram tyget ligger x från dukens mitt. Mitten är nästan plan, så att märket där ligger an. */
@@ -40,8 +40,7 @@ export function serierB({ stenDel, lada, stolpe }) {
   return {
     // En klostergård med valvgångar: universitetet i Lima började i ett dominikankloster
     'cloister-court'(fig) {
-      stenDel(fig, lada(1.2, 0.06, 1.0), STEN, 0, 0.03, 0);
-      stenDel(fig, lada(0.6, 0.02, 0.5), GRONT, 0, 0.07, 0.12, false);
+      stenDel(fig, lada(0.62, 0.02, 0.62), GRONT, 0, 0.01, 0.13, false);
       const valv = (n, langd) => { // en vägg med n bågar
         const h = 0.42, steg = langd / n, r = steg * 0.33, s = new THREE.Shape();
         s.moveTo(-langd / 2, 0); s.lineTo(langd / 2, 0); s.lineTo(langd / 2, h); s.lineTo(-langd / 2, h);
@@ -53,7 +52,7 @@ export function serierB({ stenDel, lada, stolpe }) {
         return new THREE.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: false, curveSegments: 6 });
       };
       for (const [x, z, v, n, langd] of [[0, -0.22, 0, 4, 1.04], [-0.36, 0.1, Math.PI / 2, 3, 0.68], [0.36, 0.1, -Math.PI / 2, 3, 0.68]]) {
-        const langa = new THREE.Group(); langa.position.set(x, 0.06, z); langa.rotation.y = v; fig.add(langa);
+        const langa = new THREE.Group(); langa.position.set(x, 0, z); langa.rotation.y = v; fig.add(langa);
         stenDel(langa, valv(n, langd), 0xe9d9b4);
         stenDel(langa, lada(langd, 0.42, 0.03), 0x7a5a3c, 0, 0.21, -0.17); // gångens mörka bakvägg
         stenDel(langa, platt([[-0.15, 0], [0.15, 0], [0, 0.12]], langd + 0.04), 0xb5563a, 0, 0.42, -0.06).rotation.y = Math.PI / 2;
@@ -69,16 +68,16 @@ export function serierB({ stenDel, lada, stolpe }) {
     },
     // Lagen från 1888: ett handskrivet blad med två korta stycken (lagen har två paragrafer) och en underskrift, på en skrivpulpet
     'signed-law'(fig) {
-      stenDel(fig, lada(1.1, 0.08, 0.62), TRA, 0, 0.04, 0);
-      stenDel(fig, lada(0.8, 0.98, 0.06), 0x8a5f32, -0.08, 0.5, -0.03).rotation.x = -0.42;
-      const blad = new THREE.Group(); blad.position.set(-0.08, 0.36, 0.09); blad.rotation.x = -0.42; fig.add(blad);
+      stenDel(fig, lada(0.8, 0.98, 0.06), 0x8a5f32, -0.08, 0.46, -0.03).rotation.x = -0.42;
+      for (const x of [-0.42, 0.26]) ror(fig, [x, 0, -0.42], [x, 0.66, -0.14], 0.03, TRA); // stöden bakom pulpeten
+      const blad = new THREE.Group(); blad.position.set(-0.08, 0.32, 0.09); blad.rotation.x = -0.42; fig.add(blad);
       stenDel(blad, lada(0.7, 0.92, 0.025), PAPPER, 0, 0.16, 0);
       stenDel(blad, lada(0.3, 0.04, 0.012), BLACK, 0, 0.52, 0.016, false);
       for (const [y, b] of [[0.4, 0.54], [0.32, 0.54], [0.24, 0.3], [0.11, 0.54], [0.03, 0.4]]) stenDel(blad, lada(b, 0.028, 0.012), BLACK, (b - 0.54) / 2, y, 0.016, false);
       const namn = new THREE.CatmullRomCurve3([[-0.14, -0.15], [-0.07, -0.06], [-0.05, -0.17], [0.03, -0.08], [0.06, -0.16], [0.14, -0.09], [0.26, -0.14]].map(([x, y]) => v3([x, y, 0.018])));
       stenDel(blad, new THREE.TubeGeometry(namn, 30, 0.015, 5), 0x1f2f55, 0, 0, 0, false);
-      stenDel(fig, stolpe(0.06, 0.085, 0.13, 10), SVART, 0.44, 0.145, 0.16);
-      ror(fig, [0.44, 0.16, 0.16], [0.56, 0.66, 0.06], 0.014, MASSING, 0.02);
+      stenDel(fig, stolpe(0.06, 0.085, 0.13, 10), SVART, 0.46, 0.065, 0.2);
+      ror(fig, [0.46, 0.08, 0.2], [0.58, 0.58, 0.1], 0.014, MASSING, 0.02);
     },
     // Brasiliens flagga från september 1822: grön duk med gul romb. Vapnet är förenklat till en sköld med blå bård och en krona
     'brazil-1822-flag'(fig) {
@@ -100,8 +99,7 @@ export function serierB({ stenDel, lada, stolpe }) {
     },
     // Namninsamlingen från 1893: hopfogade ark i en enda lång rulle, delvis utrullad
     'petition-roll'(fig) {
-      stenDel(fig, lada(0.92, 0.06, 1.16), TRA, 0, 0.03, 0.1);
-      const r = 0.27, y = 0.06 + r, z = -0.2, b = 0.66;
+      const r = 0.27, y = r, z = -0.2, b = 0.66;
       stenDel(fig, stolpe(r, r, b, 26), PAPPER, 0, y, z).rotation.z = Math.PI / 2;
       for (const x of [-b / 2, b / 2]) for (const k of [0.92, 0.7, 0.48, 0.26]) stenDel(fig, new THREE.TorusGeometry(r * k, 0.009, 4, 24), 0x9a8a6c, x, y, z, false).rotation.y = Math.PI / 2;
       // Papperet går över rullens framsida och ut över bordet
@@ -119,8 +117,7 @@ export function serierB({ stenDel, lada, stolpe }) {
     // Lapitakeramik: kärl med skarp skuldra, röd yta och ett band av instämplade mönster runt halsen
     'lapita-pot'(fig) {
       const monster = 0xf1e3c0, runt = (v, r, y) => [Math.sin(v) * r, y, Math.cos(v) * r];
-      stenDel(fig, stolpe(0.2, 0.24, 0.05, 16), STEN, 0, 0.025, 0);
-      const profil = [[0, 0.04], [0.16, 0.05], [0.34, 0.16], [0.47, 0.34], [0.5, 0.44], [0.41, 0.54], [0.36, 0.68], [0.38, 0.8], [0.46, 0.9], [0.42, 0.9], [0.33, 0.78]];
+      const profil = [[0, 0], [0.16, 0.02], [0.34, 0.16], [0.47, 0.34], [0.5, 0.44], [0.41, 0.54], [0.36, 0.68], [0.38, 0.8], [0.46, 0.9], [0.42, 0.9], [0.33, 0.78]];
       stenDel(fig, new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 28), 0xa8492e, 0, 0, 0, false).material.side = THREE.DoubleSide;
       for (const [r, y, farg] of [[0.5, 0.44, MORKT], [0.43, 0.53, monster], [0.4, 0.82, monster]]) stenDel(fig, new THREE.TorusGeometry(r, 0.012, 5, 32), farg, 0, y, 0, false).rotation.x = Math.PI / 2;
       for (let i = 0; i < 16; i++) { // sicksack av korta streck, som av en tandad stämpel
@@ -133,8 +130,7 @@ export function serierB({ stenDel, lada, stolpe }) {
     // Bandoneon: två fyrkantiga lådor med knappar och en lång bälg i en båge emellan
     bandoneon(fig) {
       const n = 13, spann = 1.05, R = 0.72;
-      stenDel(fig, lada(0.7, 0.06, 0.42), 0x8d8478, 0, 0.03, 0);
-      const plats = v => [Math.sin(v) * R, 0.36 + (Math.cos(v) - Math.cos(spann / 2 + 0.16)) * R];
+      const plats = v => [Math.sin(v) * R, 0.31 + (Math.cos(v) - Math.cos(spann / 2 + 0.16)) * R];
       for (let i = 0; i < n; i++) { // bälgens veck
         const v = (i / (n - 1) - 0.5) * spann, s = i % 2 ? 0.4 : 0.47, [x, y] = plats(v);
         stenDel(fig, lada(0.052, s, s), i % 2 ? 0x5d1d17 : 0x9a3528, x, y, 0, i % 2 === 0).rotation.z = -v;
