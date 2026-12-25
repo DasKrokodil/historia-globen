@@ -4045,6 +4045,11 @@ async function run(browser, vp) {
           }
           await lage('still');
           await slut('globen');
+          const krock = await tp.evaluate(() => { // skyltarna läggs aldrig på varandra (#4901)
+            const r = [...document.querySelectorAll('.animation-etikett')].filter(e => e.offsetWidth && e.style.visibility !== 'hidden').map(e => ({ t: e.textContent, ...e.getBoundingClientRect().toJSON() }));
+            return r.flatMap((a, i) => r.slice(i + 1).filter(b => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom).map(b => `${a.t}/${b.t}`)).join(', ');
+          });
+          if (krock) throw new Error(`${id}: skyltar på varandra: ${krock}`);
           const klocka = await tp.locator('.animation-klocka').evaluate((el, texter) => { // ryms på en rad på alla fem språken
             const visas = el.textContent, tal = visas.match(/^[\d.,]+(?= tim)/)?.[0];
             const over = (tal ? texter.map(x => x.replace('{time}', tal)) : [visas]).filter(x => { el.textContent = x; return el.scrollWidth > el.clientWidth; });
