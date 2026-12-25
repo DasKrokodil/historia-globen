@@ -91,7 +91,7 @@ export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut 
         f.stall.rotation.x = LUTAR;
         const [dx, dy] = [x - f.xy[0], y + 4 * px - f.xy[1]];
         streck.visible = f.stall.visible && upp > 0.5; skugga.visible = f.stall.visible;
-        for (const m of streck.children) m.scale.set(Math.hypot(dx, dy), m.userData.tjock * px, 1); skugga.scale.set(halv * 2.7, halv * 0.75 + 10 * px, 1); skugga.position.set(x + halv * 0.12, y + halv * 0.1, 0); skugga.material.opacity = 0.75 * upp; streck.position.set(f.xy[0] + dx / 2, f.xy[1] + dy / 2, 0); streck.rotation.z = Math.atan2(dy, dx);
+        for (const m of streck.children) m.scale.set(Math.hypot(dx, dy), m.userData.tjock * px, 1); skugga.scale.set(halv * 2.7 * (0.3 + 0.7 * upp), (halv * 0.75 + 10 * px) * (0.3 + 0.7 * upp), 1); skugga.position.set(x + halv * 0.12, y + halv * 0.1, 0); skugga.material.opacity = 0.75 * upp; streck.position.set(f.xy[0] + dx / 2, f.xy[1] + dy / 2, 0); streck.rotation.z = Math.atan2(dy, dx);
         return;
       }
       // På klotet: rakt ut från ytan men lutad mot skärmens uppåt, som figurerna i ?prova=figurer
