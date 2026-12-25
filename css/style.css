@@ -6586,6 +6586,7 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-etikett.tand { z-index: 1; border-color: var(--brass); } /* ett klockslag täcks inte av en plats som inte är nådd */
 .animation-etikett span { margin-left: 8px; font-family: var(--f-mono); color: var(--brass-light); }
 .animation-etikett span[hidden] { display: none; }
+.animation-fana { height: 1.35em; width: auto; margin: -0.2em 5px -0.25em -2px; } /* sidans fana före namnet, i slagen (#4925) */
 .app.animerar :is(#labels, #funfact, #ff-tab, #places-here) { visibility: hidden; }
 .app.animerar.utan-kort .detail-card, .app.animerar .borja-har { visibility: hidden; }
 .app.animerar .route-btn { display: none; } /* linjens kort och linje skulle ligga ovanpå animationens */

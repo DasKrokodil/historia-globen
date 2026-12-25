@@ -156,13 +156,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tvinn), 420, 0.018, 4), 0x7a5526, 0, 0, 0, false);
       ring(fig, 0.11, 0.06, 0xb08848, 0.02, 0.29, 0);
     },
-    // Harpunen: benspets med hullingar på ett skaft
-    'barbed-harpoon'(fig) {
-      sockel(fig, 0.6, 0.3);
-      ror(fig, [0, 0.07, 0], [0, 0.45, 0], 0.045, TRA);
-      skiva(fig, [[-0.06, 0.4], [0.06, 0.4], [0.07, 0.56], [0.25, 0.46], [0.08, 0.72], [0.08, 0.8], [0.27, 0.7], [0.08, 0.98], [0.07, 1.06], [0.24, 0.98], [0.06, 1.2], [0, 1.38], [-0.08, 1.12], [-0.08, 0.6]], 0.08, 0xefe4c8);
-      for (const y of [0.4, 0.46]) ring(fig, 0.065, 0.022, MORKT, 0, y, 0, true);
-    },
     // Indigofärgningen: blå randig tygbit på en stång
     'indigo-cloth'(fig) {
       for (const x of [-0.56, 0.56]) stenDel(fig, stolpe(0.03, 0.04, 1.1, 8), TRA, x, 0.55, 0);
