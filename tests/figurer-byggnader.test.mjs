@@ -5,10 +5,12 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { THREE } from '../js/globe.js';
 import { Bygge, hojdkarta, oppning } from '../js/figurer-murverk.js';
 import { byggnaderHus } from '../js/figurer-byggnader-hus.js';
+import { byggnaderTempel } from '../js/figurer-byggnader-tempel.js';
 import { byggnaderTro } from '../js/figurer-byggnader-tro.js';
 import { landskap } from '../js/figurer-landskap.js';
 
-const alla = { ...byggnaderTro, ...byggnaderHus, ...landskap };
+const alla = { ...byggnaderTro, ...byggnaderTempel, ...byggnaderHus, ...landskap };
+const LAGA = new Set(['basalt-platform', 'megalith-temples']); // låga och breda i verkligheten, och visas så
 const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
 test('varje byggnad är hel, står på marken och har rimliga mått', () => {
@@ -25,7 +27,7 @@ test('varje byggnad är hel, står på marken och har rimliga mått', () => {
     const b = new THREE.Box3().setFromObject(g), s = b.getSize(new THREE.Vector3());
     assert.ok(trianglar > 3000 && trianglar < 60000, `${namn}: ${trianglar} trianglar`);
     assert.ok(Math.abs(b.min.y) < 0.005, `${namn}: lägsta punkten är ${b.min.y}`);
-    assert.ok(s.y > 0.3 && s.y < 1.35 && Math.max(s.x, s.z) > 0.6 && Math.max(s.x, s.z) < 1.4, `${namn}: ${s.toArray()}`);
+    assert.ok(s.y > (LAGA.has(namn) ? 0.15 : 0.3) && s.y < 1.35 && Math.max(s.x, s.z) > 0.6 && Math.max(s.x, s.z) < 1.4, `${namn}: ${s.toArray()}`);
   }
 });
 

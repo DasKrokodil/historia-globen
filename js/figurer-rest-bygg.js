@@ -38,18 +38,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
   const tak = (fig, b, h, farg, y) => { cyl(fig, b * 0.28, b * 0.75, h, farg, 0, y, 0, 4).rotation.y = Math.PI / 4; };
 
   return {
-    // Brihadisvara: högt trappstegstorn över helgedomen med en rund toppsten
-    'chola-vimana'(fig) {
-      const s = 0xc9a06a;
-      bas(fig, 1.05, 0.75, 0xa88a62);
-      box(fig, 0.6, 0.3, 0.6, s, 0, 0.21, 0);
-      for (let i = 0; i < 9; i++) box(fig, 0.56 - i * 0.042, 0.085, 0.56 - i * 0.042, i % 2 ? 0xb8905c : s, 0, 0.4 + i * 0.085, 0);
-      cyl(fig, 0.09, 0.11, 0.07, s, 0, 1.17, 0, 8);
-      kupol(fig, 0.15, 0xb8905c, 0, 1.2, 0, 0.9);
-      cyl(fig, 0.004, 0.03, 0.13, GULD, 0, 1.39, 0, 6, false);
-      port(fig, 0.12, 0.2, MORKT, 0, 0.06, 0.305);
-      for (const x of [-0.4, 0.4]) { box(fig, 0.18, 0.16, 0.22, s, x, 0.14, 0.2); tak(grupp(fig, x, 0, 0.2), 0.2, 0.09, 0xb8905c, 0.265); }
-    },
     // Brunelleschis kupol: åttakantig röd kupol med vita ribbor på en trumma (lanternan kom senare och visas inte)
     'octagon-dome'(fig) {
       bas(fig, 0.95, 0.95);
@@ -102,23 +90,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       box(fig, 0.22, 0.28, 0.2, s, 0.08, 0.66, -0.04);
       for (const x of [-0.21, 0, 0.21]) port(fig, 0.09, 0.17, MORKT, x, x ? 0.19 : 0.06, 0.182);
     },
-    // Ġgantija: två tempel av stora stenblock med rundade rum, sida vid sida
-    'megalith-temples'(fig) {
-      bas(fig, 1.15, 0.95, GRONT, 0.04);
-      const block = (x, z, h, v) => { box(fig, 0.11, h, 0.085, h > 0.2 ? 0xc4a87a : 0xb59a6c, x, 0.04 + h / 2, z).rotation.y = v; };
-      for (const [cx, s] of [[-0.29, 1.05], [0.26, 0.88]]) {
-        for (const [ox, oz, r] of [[0, -0.22, 0.17], [-0.1, 0.02, 0.13], [0.1, 0.02, 0.13], [-0.09, 0.23, 0.11], [0.09, 0.23, 0.11]]) {
-          for (let i = 0; i < 9; i++) {
-            const a = i / 9 * Math.PI * 2, x = Math.sin(a) * r, z = Math.cos(a) * r;
-            if (Math.abs(ox + x) < 0.07) continue; // mittgången
-            if (ox && Math.sign(x) !== Math.sign(ox) && Math.abs(x) > 0.05) continue;
-            block(cx + (ox + x) * s, (oz + z) * s, (0.14 + (i % 3) * 0.035 + (oz < 0 ? 0.08 : 0)) * s, a);
-          }
-        }
-        for (const dx of [-0.075, 0.075]) block(cx + dx * s, 0.37 * s, 0.27 * s, 0);
-        box(fig, 0.26 * s, 0.05, 0.1, 0xc4a87a, cx, 0.04 + 0.295 * s, 0.37 * s);
-      }
-    },
     // Gur-e Amir: räfflad turkos kupol på hög trumma över en åttakantig byggnad med portal
     'ribbed-turquoise-dome'(fig) {
       bas(fig, 1, 0.9);
@@ -143,18 +114,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       for (const z of [0.06, 0.26]) box(fig, 0.96, 0.04, 0.05, TRA, 0, 0.5, z);
       port(fig, 0.14, 0.28, 0x8d8478, 0, 0.06, -0.288);
     },
-    // Kinkaku-ji: förgylld paviljong i tre våningar vid en damm, med en fågel på taket
-    'golden-pavilion'(fig) {
-      cyl(fig, 0.62, 0.64, 0.04, VATTEN, 0, 0.02, 0, 20, false);
-      box(fig, 0.7, 0.08, 0.55, SOCKEL, 0, 0.08, 0);
-      box(fig, 0.54, 0.2, 0.42, 0xe9dcc0, 0, 0.22, 0);
-      for (const x of [-0.25, -0.08, 0.08, 0.25]) box(fig, 0.025, 0.2, 0.01, TRA, x, 0.22, 0.213, false);
-      tak(fig, 0.6, 0.07, 0x4a3a28, 0.355);
-      box(fig, 0.46, 0.2, 0.36, GULD, 0, 0.48, 0); tak(fig, 0.54, 0.08, 0x4a3a28, 0.62);
-      box(fig, 0.28, 0.17, 0.26, GULD, 0, 0.745, 0); tak(fig, 0.38, 0.13, 0x4a3a28, 0.895);
-      cyl(fig, 0.008, 0.012, 0.08, GULD, 0, 1, 0, 6, false);
-      platt(fig, [[-0.09, 0.06], [-0.02, 0], [0.04, 0.02], [0.07, 0.11], [0.04, 0.07], [-0.02, 0.06]], 0.025, GULD, 0, 1.03, 0, false);
-    },
     // Nuri: smala, branta stenpyramider i sanden med små kapell framför
     'nubian-pyramids'(fig) {
       bas(fig, 1.15, 0.8, SAND);
@@ -174,18 +133,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
         for (let i = 1; i < nz - 1; i++) for (const x of [-1, 1]) box(fig, 0.09, 0.11, d / nz - 0.012, 0xd8cfb8, x * (b / 2 - 0.045), y, -d / 2 + (i + 0.5) * d / nz);
       });
       box(fig, 0.22, 0.03, 0.16, MORKT, 0, 0.425, 0, false);
-    },
-    // Nyatapola: fem tak över varandra på en trappad sockel med trappa
-    'five-roof-temple'(fig) {
-      for (let i = 0; i < 4; i++) box(fig, 0.95 - i * 0.12, 0.08, 0.95 - i * 0.12, i % 2 ? 0xb8704e : TEGEL, 0, 0.04 + i * 0.08, 0);
-      for (let i = 0; i < 6; i++) box(fig, 0.17, 0.053, 0.06, STEN, 0, 0.027 + i * 0.053, 0.53 - i * 0.043, false);
-      let y = 0.32;
-      for (let i = 0; i < 5; i++) {
-        box(fig, 0.3 - i * 0.04, 0.1, 0.3 - i * 0.04, ROTT, 0, y + 0.05, 0);
-        tak(fig, 0.56 - i * 0.075, 0.09, 0x6e3a26, y + 0.135);
-        y += 0.175;
-      }
-      cyl(fig, 0.006, 0.035, 0.15, GULD, 0, y + 0.09, 0, 8, false);
     },
     // Öresundsförbindelsen: snedkabelbro med höga pyloner, konstgjord ö och tunnelmynning
     'strait-link'(fig) {
@@ -219,25 +166,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       }
       box(fig, 0.14, 0.05, 0.06, GRA, 0, 0.74, 0);
       for (const s of [-1, 1]) ror(fig, [s * 0.08, 0.56, 0], [0, 0.72, 0], 0.01, GRA);
-    },
-    // Potalapalatset som det började byggas 1645: det vita palatset på Röda berget
-    'white-hill-palace'(fig) {
-      cyl(fig, 0.48, 0.68, 0.34, 0x8f6a4c, 0, 0.17, 0, 9).scale.z = 0.6;
-      platt(fig, [[-0.48, 0], [0.48, 0], [0.45, 0.3], [-0.45, 0.3]], 0.34, VITT, 0, 0.34, 0);
-      platt(fig, [[-0.27, 0], [0.27, 0], [0.25, 0.23], [-0.25, 0.23]], 0.29, VITT, 0, 0.64, 0);
-      for (const [b, y] of [[0.92, 0.66], [0.52, 0.89]]) box(fig, b, 0.04, b > 0.6 ? 0.36 : 0.31, 0x7a2f26, 0, y, 0);
-      for (let r = 0; r < 2; r++) for (let i = 0; i < 9; i++) box(fig, 0.035, 0.055, 0.01, MORKT, -0.36 + i * 0.09, 0.43 + r * 0.12, 0.172, false);
-      for (let i = 0; i < 5; i++) box(fig, 0.035, 0.055, 0.01, MORKT, -0.18 + i * 0.09, 0.76, 0.147, false);
-      for (const [a, b] of [[[0.38, 0.02, 0.42], [-0.1, 0.18, 0.34]], [[-0.1, 0.18, 0.34], [0.2, 0.34, 0.22]]]) ror(fig, a, b, 0.025, STEN);
-    },
-    // Pulemelei: stor flack hög av basaltsten i terrasser med en ramp
-    'basalt-platform'(fig) {
-      bas(fig, 1.2, 1, GRONT, 0.04);
-      for (const [i, [b, d]] of [[1, 0.82], [0.78, 0.62], [0.58, 0.44]].entries()) {
-        platt(fig, [[-b / 2, 0], [b / 2, 0], [b / 2 - 0.05, 0.12], [-b / 2 + 0.05, 0.12]], d, i % 2 ? 0x6f6c66 : 0x57544e, 0, 0.04 + i * 0.12, 0);
-        for (let k = 0; k < 7; k++) stenDel(fig, new THREE.DodecahedronGeometry(0.035), 0x8a867c, -b / 2 + 0.1 + k * (b - 0.2) / 6, 0.05 + i * 0.12, d / 2, false);
-      }
-      for (let i = 0; i < 6; i++) box(fig, 0.16, 0.06, 0.06, 0x8a867c, 0, 0.07 + i * 0.06, 0.45 - i * 0.045, false);
     },
     // Si-o-se-pol: lång stenbro med två rader spetsbågar över floden
     'many-arch-bridge'(fig) {
@@ -297,32 +225,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       }
       for (const x of [-0.57, 0.57]) for (const z of [-0.11, 0.11]) { box(fig, 0.11, 0.48, 0.08, STEN, x, 0.28, z); box(fig, 0.13, 0.035, 0.1, STEN, x, 0.53, z); }
     },
-    // Tiwanaku: Solporten, en port ur ett stenblock med en figur i reliefen ovanför öppningen
-    'sun-gate'(fig) {
-      const s = 0xa89a85;
-      bas(fig, 1.15, 0.5, 0xb7a380);
-      for (const x of [-0.33, 0.33]) box(fig, 0.3, 0.5, 0.18, s, x, 0.31, 0);
-      box(fig, 0.96, 0.34, 0.18, s, 0, 0.73, 0);
-      box(fig, 0.16, 0.19, 0.05, 0xc4b594, 0, 0.75, 0.1);
-      for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + i * Math.PI / 8; ror(fig, [Math.sin(a) * 0.08, 0.76 + Math.cos(a) * 0.08, 0.11], [Math.sin(a) * 0.16, 0.76 + Math.cos(a) * 0.14, 0.11], 0.01, 0xc4b594); }
-      for (const s2 of [-1, 1]) for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) box(fig, 0.055, 0.055, 0.02, 0x8a7d6a, s2 * (0.21 + k * 0.075), 0.65 + r * 0.085, 0.095, false);
-      for (const x of [-0.33, 0.33]) box(fig, 0.1, 0.16, 0.01, 0x6f665a, x, 0.32, 0.093, false);
-    },
-    // Stora Buddhan i Tōdai-ji: sittande i meditationsställning på lotustron med gloria
-    'seated-great-buddha'(fig) {
-      const brons = 0x6b5a3a, ljus = 0x86704a;
-      bas(fig, 0.95, 0.7);
-      cyl(fig, 0.42, 0.34, 0.1, ljus, 0, 0.11, 0, 16);
-      for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; kon(fig, 0.065, 0.14, 0xa8884e, Math.sin(a) * 0.39, 0.18, Math.cos(a) * 0.39, 5, false); }
-      stenDel(fig, new THREE.SphereGeometry(0.33, 14, 9), brons, 0, 0.27, 0.02, false).scale.set(1.1, 0.34, 0.85);
-      cyl(fig, 0.14, 0.23, 0.4, brons, 0, 0.51, -0.04, 12, false);
-      for (const s of [-1, 1]) { bage(fig, [[s * 0.15, 0.68, -0.04], [s * 0.27, 0.48, 0.02], [s * 0.22, 0.36, 0.14], [s * 0.06, 0.37, 0.22]], 0.052, brons, 16); }
-      stenDel(fig, new THREE.SphereGeometry(0.135, 14, 10), ljus, 0, 0.87, -0.02, false).scale.y = 1.12;
-      kupol(fig, 0.135, 0x3d3324, 0, 0.91, -0.03);
-      kupol(fig, 0.065, 0x3d3324, 0, 1.02, -0.03);
-      for (const s of [-1, 1]) box(fig, 0.03, 0.09, 0.03, ljus, s * 0.135, 0.85, -0.02, false);
-      stenDel(fig, new THREE.TorusGeometry(0.35, 0.028, 6, 32), GULD, 0, 0.82, -0.2, false);
-    },
     // Tornet i Pisa: runt vitt klocktorn med arkader, lutande
     'leaning-tower'(fig) {
       bas(fig, 0.8, 0.7, GRONT);
@@ -351,22 +253,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       cyl(fig, 0.035, 0.035, 0.13, ROTT, -0.15, 0.33, 0, 10);
       for (const x of [-0.27, 0.13]) cyl(fig, 0.008, 0.008, 0.32, MORKT, x, 0.34, 0, 5, false);
     },
-    // Aztekernas solsten: rund skiva med ett ansikte i mitten, fyra fält och taggar runt om
-    'aztec-sun-disc'(fig) {
-      const s = 0xa89a85, m = 0x6f665a;
-      bas(fig, 0.7, 0.3);
-      const g = grupp(fig, 0, 0.6, 0);
-      const skiva = (r, d, farg, z) => { cyl(g, r, r, d, farg, 0, 0, z, 32).rotation.x = Math.PI / 2; };
-      skiva(0.54, 0.12, s, 0);
-      for (const r of [0.48, 0.34]) stenDel(g, new THREE.TorusGeometry(r, 0.018, 6, 40), m, 0, 0, 0.065, false);
-      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; platt(g, [[-0.05, 0.34], [0.05, 0.34], [0, 0.48]], 0.02, 0x8a7d6a, 0, 0, 0.07, false).rotation.z = a; }
-      for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; box(g, 0.03, 0.03, 0.02, m, Math.sin(a) * 0.41, Math.cos(a) * 0.41, 0.065, false); }
-      for (const x of [-1, 1]) for (const y of [-1, 1]) box(g, 0.11, 0.11, 0.035, 0xbfb29c, x * 0.14, y * 0.14, 0.075);
-      skiva(0.11, 0.06, 0xbfb29c, 0.08);
-      for (const x of [-0.035, 0.035]) box(g, 0.035, 0.018, 0.015, MORKT, x, 0.025, 0.115, false);
-      box(g, 0.055, 0.02, 0.015, MORKT, 0, -0.035, 0.115, false);
-      box(g, 0.03, 0.05, 0.015, 0x8a5a4a, 0, -0.07, 0.115, false);
-    },
     // Ambumstenen: liten blank mörk stenfigur, sittande med lång nos och armar runt en rund kropp
     'ambum-figure'(fig) {
       const s = 0x4f4a44, m = 0x3b3732;
@@ -381,22 +267,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
         stenDel(fig, new THREE.SphereGeometry(0.022, 8, 6), MORKT, 0.07, 1.01, z * 0.54, false);
       }
       klot(0.03, 0.15, 0.13, 1.5, 0.5, 1.2);
-    },
-    // Sjigiridolen: hög smal träplanka med ansikte överst, sicksackmönster och fler ansikten längs kroppen
-    'larch-idol'(fig) {
-      const t = 0x8a6238;
-      bas(fig, 0.55, 0.4, GRONT);
-      platt(fig, [[-0.11, 0], [0.11, 0], [0.14, 0.4], [0.13, 1.22], [-0.13, 1.22], [-0.14, 0.4]], 0.08, t, 0, 0.06, 0);
-      platt(fig, [[-0.06, 0], [0.06, 0], [0.13, 0.11], [0.12, 0.24], [0.04, 0.31], [-0.04, 0.31], [-0.12, 0.24], [-0.13, 0.11]], 0.11, 0x9c7244, 0, 1.28, 0);
-      for (const x of [-0.05, 0.05]) box(fig, 0.05, 0.022, 0.015, MORKT, x, 1.47, 0.06, false);
-      box(fig, 0.022, 0.1, 0.02, MORKT, 0, 1.425, 0.06, false);
-      stenDel(fig, new THREE.TorusGeometry(0.028, 0.009, 5, 12), MORKT, 0, 1.34, 0.062, false);
-      for (const y of [0.3, 0.72, 1.14]) for (const dy of [0, 0.065]) for (let i = 0; i < 4; i++) ror(fig, [-0.12 + i * 0.06, y + dy + (i % 2) * 0.05, 0.045], [-0.06 + i * 0.06, y + dy + ((i + 1) % 2) * 0.05, 0.045], 0.008, MORKT);
-      for (const y of [0.56, 0.99]) {
-        for (const x of [-0.04, 0.04]) box(fig, 0.035, 0.016, 0.012, MORKT, x, y, 0.043, false);
-        box(fig, 0.014, 0.05, 0.012, MORKT, 0, y - 0.03, 0.043, false);
-        box(fig, 0.06, 0.015, 0.012, MORKT, 0, y - 0.085, 0.043, false);
-      }
     },
   };
 }

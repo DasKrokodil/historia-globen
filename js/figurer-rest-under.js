@@ -16,14 +16,6 @@ export function restUnder({ stenDel, lada, stolpe, halvklot }) {
     const geo = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }); geo.translate(0, 0, -d / 2);
     return stenDel(fig, geo, farg, x, y, z, kant);
   };
-  /** En stång mellan två punkter. */
-  const ror = (fig, a, b, r, farg) => {
-    const fran = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(fran);
-    const m = cyl(fig, r, r, d.length(), farg, 0, 0, 0, 7, false);
-    m.position.copy(fran).addScaledVector(d, 0.5);
-    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
-    return m;
-  };
   /** Tak på en fyrkantig byggnad: (stympad) pyramid med sidan b nedtill och t upptill. */
   const pyramid = (fig, b, t, h, farg, y, z = 0) => { cyl(fig, t * Math.SQRT1_2, b * Math.SQRT1_2, h, farg, 0, y, z, 4).rotation.y = Math.PI / 4; };
 
@@ -47,24 +39,6 @@ export function restUnder({ stenDel, lada, stolpe, halvklot }) {
         for (const dx of [-0.06, 0.06]) for (const dz of [-0.06, 0.06]) box(fig, 0.045, 0.045, 0.045, STEN, x + dx, y + 0.16, z + dz, false);
         box(fig, 0.04, 0.06, 0.01, MORKT, x, y + 0.06, z + 0.083, false);
       }
-    },
-    // Petra: fasad uthuggen i röd klippa, pelare nedtill, delad gavel och rund paviljong med urna upptill
-    'petra-facade'(fig) {
-      bas(fig, 1.1, 0.55, SAND, 0.04);
-      box(fig, 1.05, 1.3, 0.16, 0xa9603f, 0, 0.69, -0.14);
-      for (const x of [-0.45, 0.45]) box(fig, 0.17, 1.22, 0.3, 0xb46a48, x, 0.65, -0.02);
-      for (const x of [-0.29, -0.11, 0.11, 0.29]) cyl(fig, 0.032, 0.036, 0.46, ROSA, x, 0.27, 0.05, 10);
-      box(fig, 0.7, 0.08, 0.16, ROSA, 0, 0.54, 0.01);
-      platt(fig, [[-0.24, 0], [0.24, 0], [0, 0.13]], 0.1, ROSA, 0, 0.58, 0.02);
-      box(fig, 0.13, 0.3, 0.02, MORKT, 0, 0.19, -0.05, false);
-      for (const s of [-1, 1]) {
-        for (const x of [0.17, 0.31]) cyl(fig, 0.025, 0.028, 0.27, ROSA, s * x, 0.85, 0.02, 8);
-        box(fig, 0.2, 0.05, 0.14, ROSA, s * 0.24, 1.01, 0);
-        platt(fig, [[0, 0], [s * 0.2, 0], [0, 0.11]], 0.12, ROSA, s * 0.14, 1.035, 0);
-      }
-      cyl(fig, 0.095, 0.095, 0.3, ROSA, 0, 0.87, 0.02, 12);
-      kon(fig, 0.13, 0.12, ROSA, 0, 1.08, 0.02, 12);
-      klot(fig, 0.045, ROSA, 0, 1.17, 0.02);
     },
     // Big Ben: smalt klocktorn med urtavlor och spetsigt tak
     'clock-tower-london'(fig) {
@@ -116,42 +90,6 @@ export function restUnder({ stenDel, lada, stolpe, halvklot }) {
         }
       }
       for (const x of [-0.1, 0.1]) { cyl(fig, 0.012, 0.018, 0.14, MORKT, x, 0.95, -0.15, 6, false); klot(fig, 0.075, GRONT, x, 1.05, -0.15); }
-    },
-    // Artemistemplet: stort tempel med dubbel rad joniska kolonner (voluter) och gavel
-    'ionic-great-temple'(fig) {
-      for (let i = 0; i < 3; i++) box(fig, 1.2 - i * 0.05, 0.05, 0.86 - i * 0.05, STEN, 0, 0.025 + i * 0.05, 0);
-      box(fig, 0.66, 0.5, 0.34, 0xd8cfba, 0, 0.4, 0);
-      const platser = [];
-      for (let i = 0; i < 8; i++) for (const z of [-0.33, -0.23, 0.23, 0.33]) platser.push([-0.49 + i * 0.14, z]);
-      for (const x of [-0.49, 0.49]) for (const z of [-0.08, 0.08]) platser.push([x, z]);
-      for (const [x, z] of platser) {
-        cyl(fig, 0.024, 0.029, 0.48, VITT, x, 0.39, z, 8, false);
-        box(fig, 0.075, 0.022, 0.055, VITT, x, 0.641, z, false);
-        for (const dx of [-0.032, 0.032]) cyl(fig, 0.018, 0.018, 0.058, STEN, x + dx, 0.627, z, 8, false).rotation.x = Math.PI / 2;
-      }
-      box(fig, 1.08, 0.08, 0.76, VITT, 0, 0.69, 0);
-      platt(fig, [[-0.55, 0], [0.55, 0], [0, 0.2]], 0.74, STEN, 0, 0.73, 0);
-      for (const s of [-1, 1]) ror(fig, [s * 0.56, 0.74, 0.375], [0, 0.945, 0.375], 0.018, 0xa9603f);
-      box(fig, 0.14, 0.34, 0.01, MORKT, 0, 0.32, 0.175, false);
-    },
-    // Mausoleet i Halikarnassos: högt podium, kolonnad, trappstegspyramid och fyrspann överst
-    'stepped-mausoleum'(fig) {
-      bas(fig, 1.05, 0.9);
-      box(fig, 0.82, 0.1, 0.68, STEN, 0, 0.11, 0);
-      box(fig, 0.7, 0.42, 0.56, VITT, 0, 0.37, 0);
-      box(fig, 0.76, 0.06, 0.62, STEN, 0, 0.61, 0);
-      box(fig, 0.5, 0.32, 0.36, 0xb7ac96, 0, 0.8, 0);
-      for (let i = 0; i < 7; i++) for (const z of [-0.27, 0.27]) cyl(fig, 0.022, 0.026, 0.32, VITT, -0.33 + i * 0.11, 0.8, z, 8, false);
-      for (const x of [-0.33, 0.33]) for (const z of [-0.135, 0, 0.135]) cyl(fig, 0.022, 0.026, 0.32, VITT, x, 0.8, z, 8, false);
-      box(fig, 0.76, 0.07, 0.62, STEN, 0, 0.995, 0);
-      for (let i = 0; i < 7; i++) box(fig, 0.72 - i * 0.08, 0.045, 0.58 - i * 0.068, i % 2 ? STEN : VITT, 0, 1.053 + i * 0.045, 0);
-      box(fig, 0.22, 0.06, 0.16, STEN, 0, 1.375, 0);
-      box(fig, 0.08, 0.06, 0.08, SAND, 0, 1.45, -0.03);
-      for (const x of [-0.075, -0.025, 0.025, 0.075]) {
-        box(fig, 0.035, 0.055, 0.09, SAND, x, 1.465, 0.05, false);
-        box(fig, 0.028, 0.065, 0.035, SAND, x, 1.51, 0.1, false);
-      }
-      for (const x of [-0.02, 0.02]) klot(fig, 0.025, SAND, x, 1.525, -0.03);
     },
   };
 }
