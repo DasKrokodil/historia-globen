@@ -39,9 +39,10 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
     const F = FIGURER[u.figure], [bred, djup] = u.size, n = Math.max(1, Math.round(bred * glest)), rader = djup > 1 ? Math.max(1, Math.round(djup * glest)) : 1, r = slumpfro(nr + 3);
     const gap = (u.gap ?? F.gap) / glest, st = F.hojd * STORLEK * E, antal = n * rader, flytande = F.flyter || F.hojd > 9, form = steg => truppform(u.figure, S.sidor[u.side], steg).clone(), geo = form(flytande ? 0.024 : smal() ? 0.046 : 0.036);
     const gang = new THREE.InstancedBufferAttribute(new Float32Array(antal * 4), 4); gang.setUsage(THREE.DynamicDrawUsage); geo.setAttribute('aGang', gang);
+    const ton = hav && !F.flyter ? S.mark.grass : blek; // den som bleknar på land får markens färg, inte havets
     const grov = flytande ? geo : form(0.05); grov.setAttribute('aGang', gang); // konturen syns bara i kanten och klarar en grövre form
-    const ytor = [new THREE.InstancedMesh(geo, stila(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), stil, { gang: true, blek }), antal)];
-    if (S.linje[1] && !F.utanLinje) ytor.push(new THREE.InstancedMesh(grov, stila(new THREE.MeshBasicMaterial({ color: S.linje[0], side: THREE.BackSide }), stil, { gang: true, blek, kontur: S.linje[1] * 1.4 * (F.linje ?? 1) }), antal));
+    const ytor = [new THREE.InstancedMesh(geo, stila(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), stil, { gang: true, blek: ton }), antal)];
+    if (S.linje[1] && !F.utanLinje) ytor.push(new THREE.InstancedMesh(grov, stila(new THREE.MeshBasicMaterial({ color: S.linje[0], side: THREE.BackSide }), stil, { gang: true, blek: ton, kontur: S.linje[1] * 1.4 * (F.linje ?? 1) }), antal));
     ytor.forEach((m, i) => { m.frustumCulled = false; m.renderOrder = 3 - i; scen.add(m); });
     const plats = Array.from({ length: antal }, (_, k) => ({ p: ((k % n) - (n - 1) / 2) * gap + (r() - 0.5) * gap * (F.oreda ?? 0.24), q: ((rader - 1) / 2 - Math.floor(k / n)) * gap * (F.djup ?? 1.1) + (r() - 0.5) * gap * (F.oreda ?? 0.24), v: (r() - 0.5) * 0.16, s: 0.95 + 0.1 * r(), fas: r() * 1.6, r: r() }));
     const f = new THREE.Sprite(fanor[u.side]); f.renderOrder = 7; f.center.set(0.14, 0); f.scale.set(FANA * 0.9, FANA, 1); scen.add(f); // sidans fana över varje trupp

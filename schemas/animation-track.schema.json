@@ -73,7 +73,7 @@
           "kind": { "enum": ["foot", "bow", "horse", "gun", "cannon", "ship", "plane"] },
           "name": { "$ref": "#/$defs/text", "description": "Bara slagfalt: ett fartygs eget namn, när texten handlar om just det. Aldrig en person." },
           "named": { "$ref": "#/$defs/show", "description": "Bara slagfalt: när namnet visas." },
-          "figure": { "enum": ["roman-foot", "celtic-foot", "iberian-foot", "heavy-horse", "numidian-horse", "crusader-knight", "crusader-foot", "turkish-horse-archer", "panokseon", "turtle-ship", "atakebune", "sekibune", "paddle-steamer", "screw-steamer", "gun-barge", "field-gun"] },
+          "figure": { "enum": ["roman-foot", "celtic-foot", "iberian-foot", "heavy-horse", "numidian-horse", "crusader-knight", "crusader-foot", "turkish-horse-archer", "panokseon", "turtle-ship", "atakebune", "sekibune", "paddle-steamer", "screw-steamer", "gun-barge", "field-gun", "greek-trireme", "persian-trireme", "union-foot", "confederate-foot", "dish-helmet-foot", "steel-helmet-foot", "tall-tank", "low-tank", "round-helmet-foot", "landing-craft", "landing-tractor", "destroyer"] },
           "at": { "$ref": "#/$defs/point" },
           "facing": { "type": "number", "minimum": 0, "maximum": 360 },
           "size": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1, "maximum": 14 } },
