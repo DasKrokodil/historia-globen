@@ -45,7 +45,9 @@ export function kedja(punkter, { k = 0.02, del = 'kropp', n = 4 } = {}) {
   return { p, k, del, lo, hi };
 }
 
-function avstandKedja({ p }, x, y, z) {
+function avstandKedja(c, x, y, z) {
+  if (c.avstand) return c.avstand(x, y, z); // egen form i stället för en kedja (js/figurer-skulpt.js)
+  const { p } = c;
   let min = Infinity;
   for (let i = 0; i < p.length - 1; i++) {
     const a = p[i], b = p[i + 1], bx = b[0] - a[0], by = b[1] - a[1], bz = b[2] - a[2];
