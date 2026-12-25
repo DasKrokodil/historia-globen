@@ -1,18 +1,17 @@
 // Början av nedfall för Tjernobyl (#4904): kraftverket på nära håll, de två explosionerna som tog taket över reaktor 4 och röken som stiger, innan
 // kameran backar. Tiderna står i track.plant (animationens millisekunder). Allt är en ren funktion av ms. Ljuset växer och avtar mjukt och blinkar
 // aldrig, inget annat än taket och väggarna går sönder och inga människor ritas. Rökens form och bitarnas banor är tecknade.
-import { THREE, R, latLonToVec3 } from '../globe.js';
+import { THREE, R } from '../globe.js';
 import { karnkraftverk, skarva } from '../figurer-kraftverk.js';
 import { slumpfro, rokyta, skenyta, moln } from '../figurer-ytor.js';
 import { kl, mjuk } from './bana.js';
+import { luta, naraKamera } from './narbild.js';
 
 const BREDD = 0.085, BITAR = 84, PUFFAR = 44, DAMM = 22; // figurens skala i klotradier, antalet skärvor, rökmoln och dammoln
 
 export function kraftverk({ globe, grupp, at: [lon, lat], tider: { blasts: [forsta, andra], out: [ut, borta] }, farg, smal, fri }) {
-  const fig = new THREE.Group(), upp = latLonToVec3(lat, lon, 1), ost = new THREE.Vector3(0, 1, 0).cross(upp).normalize(), norr = upp.clone().cross(ost);
-  // Figuren lutar mot betraktaren som i provläget 3D-figurer, och lyfts så att bakkanten inte går ner i klotet
-  const y = upp.clone().multiplyScalar(0.62).addScaledVector(norr, 0.8).normalize(), z = ost.clone().cross(y);
-  fig.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(ost, y, z)); fig.rotateY(-0.42);
+  const fig = new THREE.Group(), upp = luta(fig, lat, lon);
+  fig.rotateY(-0.42);
   karnkraftverk(fig);
   grupp.add(fig);
   const { hel, trasig } = fig.userData, mitt = hel.position.clone();
@@ -61,15 +60,7 @@ export function kraftverk({ globe, grupp, at: [lon, lat], tider: { blasts: [fors
     },
     /** Läget nära kraftverket, blandat med scenens vanliga läge { lat, lon, zoom } medan kameran backar. */
     kamera(ms, langt) {
-      const nara = mjuk(600, 2600, ms) * (1 - mjuk(ut, borta, ms));
-      if (nara <= 0) return langt;
-      const under = Math.asin(-globe.camera.position.y / R) * 180 / Math.PI; // kameran sitter lite under klotets mitt (axel)
-      // Hela kraftverket ryms i den fria ytan: bredvid rutan på dator, över hela bredden i mobil. Aldrig så nära att kamerans närplan klipper skorstenen
-      const w = globe.canvas.clientWidth, h = globe.canvas.clientHeight, kant = smal() ? 0 : 404, tan = 2 * Math.tan(globe.camera.fov * Math.PI / 360);
-      const fh = smal() && fri?.() ? fri()[1] - fri()[0] : h * 0.78, hojd = Math.max(0.27, 0.05 + BREDD * h / tan * Math.max(2.9 / (w - kant), 1.95 / fh)), sida = kant / 2 * tan * hojd / h; // sida: hur långt kameran flyttas åt väster
-      const avst = z => globe.baseDist / z - R, a = R + Math.exp(Math.log(avst(langt.zoom)) * (1 - nara) + Math.log(hojd) * nara); // jämn zoom
-      const nLat = lat + (smal() ? 1.3 : 1.9) + under, nLon = lon - sida / Math.cos(lat * Math.PI / 180) * 180 / Math.PI;
-      return { ...langt, lat: langt.lat + (nLat - langt.lat) * nara, lon: langt.lon + (nLon - langt.lon) * nara, zoom: globe.baseDist / a, max: 11, axel: nara > 0.5 };
+      return naraKamera({ globe, lat, lon, smal, fri }, { skala: BREDD, bredd: 2.9, hojd: 1.95, norrut: smal() ? 1.3 : 1.9 }, langt, mjuk(600, 2600, ms) * (1 - mjuk(ut, borta, ms)));
     },
   };
 }

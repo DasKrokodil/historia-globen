@@ -4068,11 +4068,12 @@ async function run(browser, vp) {
     }
   });
   await check('Provläget Animationer (?prova=animationer): klotet går att vrida och zooma efter animationen, och Stäng ger tillbaka vyn (#4901)', async () => {
-    for (const id of ['ibn-battuta-resa', 'slaget-vid-crecy-1346', 'vesuvius-79', 'tjernobylkatastrofen']) { // en resa, en förstorad skiss, ett litet område och en närbild av en 3D-figur
+    for (const id of ['ibn-battuta-resa', 'slaget-vid-crecy-1346', 'vesuvius-79', 'tjernobylkatastrofen', 'slaget-vid-midway']) { // en resa, en förstorad skiss, ett litet område och två närbilder av 3D-figurer (Midway i försöket krig3d)
+      const prov = id === 'slaget-vid-midway' ? 'animationer,krig3d' : 'animationer';
       const { tp, tctx, errs } = await touchPage(vp);
       try {
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
-        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.goto(`${BASE}?prova=${prov}&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).waitFor({ state: 'visible', timeout: T.load });
         /** Kamerans läge när det har stått stilla i en halv sekund. */

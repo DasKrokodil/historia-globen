@@ -18,6 +18,8 @@ En animation över en händelse där människor dog i stort antal får `"tragedy
 | `js/animationer/kropp.js` | Motorn för en kropp i bana: mjuk kurva genom källans punkter, spåret bakom och kroppen med svans. Används av `komet.js`, `meteor.js` och `luftexplosion.js` |
 | `js/animationer/skiss.js` | En förstorad skiss i en mörk ruta på kartan: botten, linjer, skyltar och kamera. Används av `raket.js`, `uppfart.js` och `manfard.js` |
 | `js/animationer/strid.js` | Scenen för slagen; ritar också i skissen från `skiss.js` |
+| `js/animationer/narbild.js` | Ställer upp en 3D-figur på klotet och räknar kamerans läge nära den (`luta`, `naraKamera`); scenen sätter `narbild: true` |
+| `js/animationer/sjoslag.js` | Försöket Midway i 3D, bara med `krig3d` |
 | `js/layers/moments.js` | Vet vilken händelse som har ett ögonblick och om det spelas, och ritar slutbilden i Platt karta |
 
 ## Lägga till en animation
@@ -290,3 +292,6 @@ Ett slag som en schematisk skiss på kartan, ett försök ([beslut 2026-12-24](b
 **Källorna bär ordningen, inte lägena.** Skriv i `notes` vad som är ur källorna (uppställning, ordning, väderstreck, utfall) och vad som är förenklat (avstånd, vägar, takt), och i `caption` vad tecknen betyder, att skissen är schematisk och var källorna är oense.
 
 **Tonen (#436).** Neutrala namn på sidorna, inga hjältar och inga värderingar. Inga människor, inget blod, ingen eld och inga explosioner. Inga dödstal i bilden. Sista steget säger hur det gick och vilka som drabbades. Posten har `tragedy: true`, så att knappen heter **Visa tid och plats**. Folkmord och förintelse görs inte som animation. Granskas av `historiker` och `ux-tillganglighet`.
+
+## Försöket med ett slag i 3D: `sjoslag`
+`?prova=animationer,krig3d&visa=slaget-vid-midway` ([beslut 2026-12-25](beslut/2026-12-25-midway-3d-forsok-4904.md)). Utan `krig3d` spelas den vanliga skissen och varken filen eller scenen hämtas. Posten, texterna och klockslagen (`times`) står i `data/prova-krig3d.json` och ersätter Midways post ur `data/moments.json`; sluttexten ska vara densamma i båda. Varje steg är en egen scen på samma öppna hav, och dis drar förbi vid bytet. Bygg inga fler slag så förrän DasKrokodil har bestämt sig.

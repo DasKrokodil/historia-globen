@@ -88,6 +88,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri }) {
     egenKlocka: true,
     langKlocka: iKm || !!tr.when,
     utanSken: true,
+    narbild: !!verk, // lång bildtext och en figur som ska synas: bildtexten fälls ihop i mobil
     utanKort: !!verk, // faktarutans kort skulle ligga över kraftverket
     platser: tr.places.map((p, i) => { const r = platser[p.row]; return `${i === 1 && tr.reached ? `${text(tr.reached)} ` : ''}${text(p.name)} ${p.time ? text(p.time) : tr.when ? '' : nar(r)}`.trim(); }).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
     platt(ctx, BW, BH, u) {
