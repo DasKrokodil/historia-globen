@@ -3,7 +3,7 @@
 import { THREE } from './globe.js';
 
 export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
-  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, MASSING = 0xd6a844, VITT = 0xf6f3ea, STEN = 0xcfc4ac,
+  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, STEN = 0xcfc4ac,
     JARN = 0x7d7a74, ROTT = 0xb23b2a, VATTEN = 0x3f7fa6, GRONT = 0x5f8a3f;
   /** Ett rör mellan två punkter. */
   const ror = (fig, a, b, r, farg, r2 = r, kant = false) => {
@@ -20,21 +20,8 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
     m.rotation.x = Math.PI / 2;
     return m;
   };
-  const ring = (fig, r, t, farg, x, y, z, bage = Math.PI * 2) => stenDel(fig, new THREE.TorusGeometry(r, t, 6, 24, bage), farg, x, y, z, false);
 
   return {
-    // Universitetet: en uppslagen bok på en pulpet
-    'open-book-lectern'(fig) {
-      sockel(fig, 0.6, 0.45, TRA);
-      stenDel(fig, stolpe(0.07, 0.1, 0.52, 8), TRA, 0, 0.33, 0);
-      const bok = new THREE.Group(); bok.position.set(0, 0.74, 0.02); bok.rotation.x = -0.55; fig.add(bok);
-      stenDel(bok, lada(1.08, 0.66, 0.05), ROTT, 0, 0, -0.03);
-      for (const s of [-1, 1]) {
-        const sida = stenDel(bok, lada(0.48, 0.58, 0.07), VITT, s * 0.245, 0, 0.03); sida.rotation.y = -s * 0.18;
-        for (let i = 0; i < 5; i++) stenDel(sida, lada(0.34, 0.028, 0.005), MORKT, 0, 0.19 - i * 0.095, 0.039, false);
-      }
-      stenDel(fig, lada(0.8, 0.06, 0.12), TRA, 0, 0.49, 0.22);
-    },
     // Algebran: bokstaven x i en kvadrat
     'x-in-square'(fig) {
       sockel(fig, 0.6, 0.3);
@@ -42,20 +29,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       for (const y of [0.11, 1.01]) stenDel(fig, lada(1.02, 0.07, 0.13), 0x2f6f8a, 0, y, 0);
       for (const x of [-0.475, 0.475]) stenDel(fig, lada(0.07, 0.95, 0.13), 0x2f6f8a, x, 0.56, 0);
       for (const v of [0.72, -0.72]) stenDel(fig, lada(0.14, 0.74, 0.04), ROTT, 0, 0.56, 0.07).rotation.z = v;
-    },
-    // Elektriskt gatuljus 1882: båglampa på hög stolpe, gnista mellan två kolstavar
-    'arc-lamp-post'(fig) {
-      sockel(fig, 0.45, 0.35);
-      ror(fig, [-0.22, 0.06, 0], [-0.22, 1.28, 0], 0.035, SVART, 0.025);
-      ror(fig, [-0.22, 1.28, 0], [0.18, 1.28, 0], 0.022, SVART);
-      ror(fig, [-0.22, 1.06, 0], [0, 1.28, 0], 0.014, SVART);
-      stenDel(fig, new THREE.ConeGeometry(0.25, 0.15, 12), SVART, 0.18, 1.19, 0);
-      const glas = stenDel(fig, new THREE.SphereGeometry(0.21, 16, 12), 0xcfefff, 0.18, 0.93, 0, false);
-      Object.assign(glas.material, { transparent: true, opacity: 0.5, depthWrite: false }); glas.material.emissive.set(0x4a7a9a);
-      ror(fig, [0.18, 1.12, 0], [0.18, 0.97, 0], 0.028, SVART);
-      ror(fig, [0.18, 0.74, 0], [0.18, 0.89, 0], 0.028, SVART);
-      const gnista = stenDel(fig, new THREE.OctahedronGeometry(0.075), 0xffffff, 0.18, 0.93, 0, false);
-      gnista.material.emissive.set(0xaaddff);
     },
     // Atlantkabeln: tjock kabel i tvärsnitt under en vågig havsyta
     'sea-cable-section'(fig) {
@@ -68,19 +41,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
         const v = i * Math.PI / 3, r = i < 6 ? 0.075 : 0;
         skiva(snett, 0.036, 0.04, 0xe08a45, Math.cos(v) * r, Math.sin(v) * r, 0.21, false);
       }
-    },
-    // Fonautografen: en stor tratt med ett stift mot en vals
-    'phonautograph-funnel'(fig) {
-      sockel(fig, 1.25, 0.45, TRA);
-      stenDel(fig, new THREE.CylinderGeometry(0.34, 0.07, 0.6, 18, 1, true), MASSING, -0.3, 0.55, 0).rotation.z = Math.PI / 2 + 0.15;
-      stenDel(fig, new THREE.CircleGeometry(0.3, 18), MORKT, -0.53, 0.585, 0, false).rotation.y = -Math.PI / 2;
-      ror(fig, [-0.25, 0.06, 0], [-0.25, 0.45, 0], 0.035, TRA);
-      ror(fig, [0, 0.51, 0], [0.24, 0.56, 0], 0.012, SVART);
-      stenDel(fig, stolpe(0.2, 0.2, 0.48, 20), SVART, 0.42, 0.5, -0.04).rotation.x = Math.PI / 2;
-      ring(fig, 0.203, 0.008, VITT, 0.42, 0.5, 0.05);
-      ring(fig, 0.203, 0.008, VITT, 0.42, 0.5, -0.1);
-      for (const z of [-0.33, 0.25]) stenDel(fig, lada(0.14, 0.46, 0.04), TRA, 0.42, 0.29, z);
-      ror(fig, [0.42, 0.5, -0.34], [0.42, 0.5, 0.34], 0.022, JARN);
     },
     // Oljeborrtorn av trä
     'oil-derrick'(fig) {
@@ -98,16 +58,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       }
       stenDel(fig, lada(0.2, 0.08, 0.2), MORKT, 0, 1.23, 0);
       stenDel(fig, new THREE.ConeGeometry(0.1, 0.22, 8), SVART, 0, 0.18, 0, false);
-    },
-    // Chicago Pile-1: staplade svarta grafitblock i förskjutna lager, med stavar
-    'graphite-pile'(fig) {
-      sockel(fig, 1.15, 0.8, TRA);
-      [6, 6, 5, 4, 3, 2].forEach((n, lager) => {
-        for (let i = 0; i < n; i++) stenDel(fig, lada(0.16, 0.12, 0.62 - lager * 0.05), (i + lager) % 2 ? 0x2b2a2e : 0x4a484f,
-          (i - (n - 1) / 2) * 0.17, 0.13 + lager * 0.125, 0, false).add(new THREE.LineSegments(
-          new THREE.EdgesGeometry(lada(0.16, 0.12, 0.62 - lager * 0.05)), new THREE.LineBasicMaterial({ color: 0xb7ad97 })));
-      });
-      for (const x of [-0.17, 0.17]) ror(fig, [x, 0.6, 0.2], [x, 0.6, 0.55], 0.022, MASSING);
     },
   };
 }

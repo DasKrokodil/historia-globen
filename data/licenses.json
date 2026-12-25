@@ -13,6 +13,14 @@
       ]
     },
     {
+      "license": "Alla rättigheter förbehållna (bara länkad)",
+      "sourceIds": [
+        "britishempire-24th-1879",
+        "hirayama-nagashino-2023",
+        "knight-zulu-army"
+      ]
+    },
+    {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "agmi-armeniska-folkmordet",
@@ -3099,6 +3107,7 @@
         "wp-asatruarfelagid",
         "wp-ascra",
         "wp-asean",
+        "wp-ashigaru",
         "wp-ashikaga-shogunate",
         "wp-ashoka",
         "wp-asian-financial-crisis-1997",
@@ -7049,6 +7058,7 @@
         "wp-nasa-silver-mine",
         "wp-nashtifan",
         "wp-nassau-bahamas",
+        "wp-natal-native-contingent",
         "wp-natalia-republic",
         "wp-nataruk",
         "wp-national-apology",

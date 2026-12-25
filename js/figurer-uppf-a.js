@@ -3,18 +3,7 @@
 import { THREE } from './globe.js';
 
 export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
-  const TRA = 0x6e4a26, MORKT = 0x3b2813, SVART = 0x26221d, VITT = 0xf6f3ea, STEN = 0xcfc4ac, JARN = 0x7d7a74, ROTT = 0xb23b2a, LERA = 0xb9774a, GRONT = 0x5f8a3c;
-  const v3 = p => new THREE.Vector3(...p);
-  /** Ett rör mellan två punkter. */
-  const ror = (fig, a, b, r, farg, r2 = r) => {
-    const fran = v3(a), d = v3(b).sub(fran);
-    const m = stenDel(fig, stolpe(r2, r, d.length(), 8), farg, 0, 0, 0, false);
-    m.position.copy(fran).addScaledVector(d, 0.5);
-    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
-    return m;
-  };
-  /** En mjuk kurva genom punkterna som ett rör. */
-  const bage = (fig, punkter, r, farg) => stenDel(fig, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(punkter.map(v3)), 24, r, 7), farg, 0, 0, 0, false);
+  const MORKT = 0x3b2813, STEN = 0xcfc4ac, JARN = 0x7d7a74, LERA = 0xb9774a, GRONT = 0x5f8a3c;
   /** En platt form i x–y-planet med tjocklek d. */
   const platt = (punkter, d) => {
     const s = new THREE.Shape(); punkter.forEach(([x, y], i) => s[i ? 'lineTo' : 'moveTo'](x, y));
@@ -36,16 +25,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
       const kil = (x, y, v) => stenDel(fig, platt([[-0.12, 0.09], [0.12, 0.09], [0.025, -0.03], [0.012, -0.24], [-0.012, -0.24], [-0.025, -0.03]], 0.035), MORKT, x, y, 0.1, false).rotation.z = v;
       kil(-0.19, 0.76, 0); kil(0.15, 0.72, Math.PI / 2); kil(0.02, 0.38, -0.75);
     },
-    // Järnframställningen: städ på en stubbe
-    anvil(fig) {
-      stenDel(fig, stolpe(0.27, 0.32, 0.34, 10), TRA, 0, 0.17, 0);
-      stenDel(fig, lada(0.46, 0.1, 0.3), 0x55524c, 0, 0.39, 0);
-      stenDel(fig, lada(0.24, 0.2, 0.2), 0x55524c, 0, 0.54, 0);
-      stenDel(fig, lada(0.66, 0.19, 0.3), 0x66635d, 0.07, 0.73, 0);
-      stenDel(fig, new THREE.ConeGeometry(0.11, 0.36, 10), 0x66635d, -0.44, 0.75, 0).rotation.z = Math.PI / 2;
-      ror(fig, [0.02, 0.86, 0.06], [0.42, 1.18, 0.06], 0.028, 0x8a5f32);
-      stenDel(fig, lada(0.14, 0.25, 0.14), SVART, 0.02, 0.87, 0.06).rotation.z = -0.9;
-    },
     // Mynten: oval guldklimp (elektrum) med stämpel
     'electrum-coin'(fig) {
       const guld = 0xe3c15a;
@@ -56,36 +35,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
       klot(fig, 0.15, 0x9a7a24, -0.03, 0.62, 0.14, [1, 1, 0.45]);
       stenDel(fig, lada(0.15, 0.11, 0.06), 0x9a7a24, 0.11, 0.56, 0.17, false);
       stenDel(fig, new THREE.ConeGeometry(0.05, 0.11, 4), 0x9a7a24, -0.07, 0.8, 0.15, false);
-    },
-    // Pil och båge: spänd båge med pil
-    'bow-arrow'(fig) {
-      sockel(fig, 0.5, 0.3, 0xb7a380);
-      ror(fig, [0.05, 0.05, 0], [0.22, 0.66, 0], 0.02, MORKT);
-      bage(fig, [[-0.18, 0.08, 0], [0.12, 0.24, 0], [0.3, 0.5, 0], [0.27, 0.69, 0], [0.3, 0.88, 0], [0.12, 1.14, 0], [-0.18, 1.3, 0]], 0.045, TRA);
-      for (const y of [0.08, 1.3]) ror(fig, [-0.18, y, 0], [-0.36, 0.69, 0], 0.012, VITT);
-      ror(fig, [-0.42, 0.69, 0.02], [0.52, 0.69, 0.02], 0.022, 0x8a5f32);
-      stenDel(fig, new THREE.ConeGeometry(0.075, 0.2, 4), SVART, 0.6, 0.69, 0.02).rotation.z = -Math.PI / 2;
-      for (const x of [-0.4, -0.3]) for (const s of [-1, 1]) stenDel(fig, lada(0.14, 0.04, 0.012), ROTT, x, 0.69 + s * 0.045, 0.02, false).rotation.z = -s * 0.6;
-    },
-    // Kastspjutet: tre korslagda träspjut
-    'crossed-spears'(fig) {
-      sockel(fig, 0.8, 0.4, 0x6d8850);
-      for (const [x0, x1, z] of [[-0.45, 0.45, -0.07], [0.45, -0.45, 0], [-0.04, 0.04, 0.08]]) {
-        const a = [x0, 0.06, z], b = [x1, 1.25, z], m = [x0 + (x1 - x0) * 0.82, 0.06 + 1.19 * 0.82, z];
-        ror(fig, a, m, 0.025, 0x9a6c3f, 0.038);
-        ror(fig, m, [b[0] + (x1 - x0) * 0.08, 1.35, z], 0.038, 0xd9b477, 0.002);
-      }
-      stenDel(fig, new THREE.TorusGeometry(0.075, 0.03, 6, 14), MORKT, 0, 0.66, 0.02, false).rotation.x = Math.PI / 2;
-    },
-    // Slipade stenyxan: blank yxegg i klyvt träskaft
-    'hafted-axe'(fig) {
-      sockel(fig, 0.6, 0.35, 0xb7a380);
-      ror(fig, [0.22, 0.06, 0], [0.0, 1.06, 0], 0.055, TRA);
-      for (const z of [-0.075, 0.075]) ror(fig, [0.01, 1.0, z * 0.3], [-0.04, 1.26, z], 0.035, TRA);
-      const egg = stenDel(fig, platt([[0.25, -0.09], [0.22, 0.09], [-0.18, 0.19], [-0.36, 0.14], [-0.42, 0], [-0.36, -0.16], [-0.18, -0.2]], 0.12), 0x4f6660, -0.07, 1.04, 0);
-      egg.material.flatShading = false; egg.material.emissive.set(0x25342f);
-      stenDel(fig, platt([[-0.36, 0.14], [-0.42, 0], [-0.36, -0.16], [-0.32, 0]], 0.13), 0xbfd4cc, -0.07, 1.04, 0, false);
-      for (const y of [0.9, 1.18]) stenDel(fig, new THREE.TorusGeometry(0.075, 0.025, 6, 14), 0xc9a878, y > 1 ? -0.02 : 0.035, y, 0, false).rotation.x = Math.PI / 2;
     },
   };
 }

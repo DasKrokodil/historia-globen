@@ -1,10 +1,10 @@
-// Slagen i tidsålderns stil (js/animationer/slagfalt.js, #4925): egna prov, bredvid tests/animation-strid.test.mjs
+// Slagen i tidsålderns stil (js/animationer/slagfalt.js, #4925): egna prov, bredvid tests/animationer.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { STILNAMN } from '../js/animationer/tidsstil.js';
 import { FIGURER, truppform } from '../js/figurer-trupper.js';
-import { truppVid } from '../js/animationer/bana.js';
+import { truppVid, skottVid } from '../js/animationer/bana.js';
 
 const text = f => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), las = f => JSON.parse(text(f));
 const slag = las('data/moments.json').moments.filter(m => m.scene === 'slagfalt');
@@ -56,4 +56,16 @@ test('slagens figurer: varje figur står på marken eller flyter, och är lätt 
     assert.ok(Math.abs(max.y / F.matt - 1) < 0.6, `${namn}: höjd ${max.y}, matt ${F.matt}`);
     assert.ok(g.attributes.position.count < 40000, `${namn}: ${g.attributes.position.count} punkter`);
   }
+});
+
+test('slagens räkning: en trupp går, viker och glesnar, och skotten hinner fram före radens slut', () => {
+  const rader = [[0, 0, 1000, 2000, 10, 0, 90], [0, 1, 2000, 4000, 20, 0, 90], [0, 2, 4000, 5000, 0, 0, 270]], start = { at: [0, 0], facing: 90 };
+  assert.deepEqual(truppVid(rader, 0, start, 0), { x: 0, y: 0, riktning: 90, los: 0 });
+  assert.deepEqual(truppVid(rader, 0, start, 3000), { x: 10, y: 0, riktning: 90, los: 0 });
+  const slut = truppVid(rader, 0, start, 9000);
+  assert.deepEqual([slut.x, slut.los, Math.abs(slut.riktning)], [0, 1, 90]); // 270 och -90 är samma håll
+  assert.deepEqual(truppVid(rader, 1, start, 9000), { x: 0, y: 0, riktning: 90, los: 0 });
+  assert.equal(skottVid(2000, 4000, 1999, 9, 850, 750).length, 0);
+  assert.ok(skottVid(2000, 4000, 2500, 9, 850, 750).length > 0);
+  assert.equal(skottVid(2000, 4000, 4000, 9, 850, 750).length, 0);
 });
