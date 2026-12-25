@@ -633,7 +633,7 @@ export function serierA() {
       svarv(fig, [[0.001, 0.005], [0.11, 0], [0.12, 0.015], [0.12, 0.28], [0.1, 0.33], [0.055, 0.36], [0.055, 0.42]], glas(0.5), 0.1, 0, -0.2, 32).renderOrder = 2; cyl(fig, 0.112, 0.112, 0.2, yta('serum', { farg: '#a89c78', korn: 0, flack: 0.05 }), 0.1, 0.11, -0.2, 28); svarv(fig, [[0.064, 0], [0.066, 0.05], [0.001, 0.055]], m, 0.1, 0.4, -0.2, 24);
     },
 
-    // Ulugh Beg: den bevarade nedre delen av meridianbågen, två parallella räcken av marmor i ett dike som stiger brant mellan tegelväggar
+    // Ulugh Beg: meridianbågen visad frilagd ovan mark, två parallella räcken av marmor som stiger brant mellan tegelväggar
     'meridian-sextant'(fig) {
       const t = yta('samarkand', { farg: '#a98a62', rita: mur(24, 10), korn: 0.9, flack: 0.3 }), m = yta('marmor', { farg: '#bdb6a6', korn: 0.4, flack: 0.24, glans: 30, rita: (c, N) => { c.fillStyle = '#484848'; for (let i = 0; i < 8; i++) c.fillRect(i * N / 8, 0, N / 60, N); } });
       const R1 = 1.16, y0 = v => 0.05 + R1 * (1 - Math.cos(v)), x0 = v => -0.56 + R1 * Math.sin(v), v1 = 1.28; // bågen: lodrät tangent uppåt höger
