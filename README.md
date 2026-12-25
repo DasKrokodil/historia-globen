@@ -90,6 +90,7 @@ js/platt-projektion.js   formeln för övergången (yta, markörer och bågar), 
 js/rymden.js              rymdobjekt som rör sig på schematiska banor ovanför klotet, med skylt till händelsen; på som standard från uppsändningsåret, av med valet i Lager (#60, #4670)
 js/uppskjutning.js        uppskjutningar: raket med ljusspår när ett ögonblick av typen launch spelas; döljs av valet Rymdobjekt i rörelse i Lager (#454, #4670)
 js/animationer.js       provläget Animationer (?prova=animationer): uppspelaren för animationer av händelser, scenerna ligger i js/animationer/ (#4739, docs/animationer.md)
+js/animationer/seriefigur.js  3D-figuren vid platsen som senast tändes i en serie; formerna ligger i js/figurer-*.js (#4904)
 js/himlaklot.js          månen och Mars som små klot i rymddialogen, med landningsplatserna; val i Lager (#4685, #4692)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
 js/orbit-track.js     banor runt jorden: vilka objekt som syns ett år och markspåret för ett varv, ren logik (#3742)
