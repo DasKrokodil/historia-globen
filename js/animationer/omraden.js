@@ -18,7 +18,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   const omraden = tr.rows.map(r => ({ at: [r[LON], r[LAT]], radie: r[KM] / JORDRADIE, fran: r[FRAN], till: r[TILL], sist: r[SIST], borta: r[BORTA] }));
   // En art har spann på allt från hundra till tiotusentals år: tonandet räknas därför i tid på skärmen, minst 0,7 sekunder
   const iTid = ar => (ar == null ? ar : tidForAr(tr.years, ar)), tider = omraden.map(o => { const fran = iTid(o.fran), sist = iTid(o.sist); return { fran, till: Math.max(iTid(o.till), fran + 700), sist, borta: sist == null ? sist : Math.max(iTid(o.borta), sist + 700) }; });
-  const ton = tr.tone ? new THREE.Color(tr.tone).multiplyScalar(0.22) : farg('--shelf-ink'), art = !!tr.tone;
+  const ton = tr.tone ? new THREE.Color(tr.tone).multiplyScalar(0.22) : farg('--shelf-ink'), art = !!tr.tone, nara = art && tr.camera[0][3] > 2; // nära: öar i stället för en kontinent, som får plats större på smal skärm och behöver tätare streck
 
   // Land som en liten bild (1 grad är 8 bildpunkter): områdena ritas bara där
   const karta = document.createElement('canvas'), kc = karta.getContext('2d'), land = globe.baseLand();
@@ -29,15 +29,15 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   const plats = Array.from({ length: FLEST }, (_, i) => (omraden[i] ? new THREE.Vector4(...latLonToVec3(omraden[i].at[1], omraden[i].at[0], 1).normalize().toArray(), omraden[i].radie) : new THREE.Vector4(0, 1, 0, 0)));
   const skal = new THREE.Mesh(new THREE.SphereGeometry(R * 1.003, 128, 64), new THREE.ShaderMaterial({
     transparent: true, depthWrite: false,
-    uniforms: { land: { value: landbild }, plats: { value: plats }, styrka: { value: new Float32Array(FLEST) }, ton: { value: ton }, art: { value: art } },
+    uniforms: { land: { value: landbild }, plats: { value: plats }, styrka: { value: new Float32Array(FLEST) }, ton: { value: ton }, art: { value: art }, tathet: { value: nara ? 300 : 100 } },
     vertexShader: 'varying vec3 p; varying vec2 k; void main(){ p = position; k = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `uniform sampler2D land; uniform vec4 plats[${FLEST}]; uniform float styrka[${FLEST}]; uniform vec3 ton; uniform bool art; varying vec3 p; varying vec2 k;
+    fragmentShader: `uniform sampler2D land; uniform vec4 plats[${FLEST}]; uniform float styrka[${FLEST}]; uniform vec3 ton; uniform bool art; uniform float tathet; varying vec3 p; varying vec2 k;
       void main(){ if (texture2D(land, k).a < 0.5) discard;
         vec3 q = normalize(p); float a = 0.0, fri = 1.0;
         for (int i = 0; i < ${FLEST}; i++) { float r = plats[i].w * (0.55 + 0.45 * styrka[i]); if (styrka[i] > 0.0) { float s = styrka[i] * (1.0 - smoothstep(0.45 * r, r, acos(clamp(dot(q, plats[i].xyz), -1.0, 1.0)))); a = max(a, s); fri *= 1.0 - s; } }
         if (art) a = 1.0 - fri; // en arts områden flyter ihop, så att färgen sprider sig i stället för att stå som fläckar
         if (a < 0.01) discard;
-        float streck = smoothstep(0.55, 0.75, abs(fract((k.x * 2.0 + k.y) * 100.0) * 2.0 - 1.0));
+        float streck = smoothstep(0.55, 0.75, abs(fract((k.x * 2.0 + k.y) * tathet) * 2.0 - 1.0));
         gl_FragColor = vec4(ton, a * ${TAT.toFixed(2)} * (0.72 + 0.28 * streck));
         #include <colorspace_fragment>
       }`,
@@ -66,7 +66,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     const a = lage(Math.max(0, ms - 120)), b = lage(ms + 120);
     return [((b.lon - a.lon + 540) % 360 - 180) * Math.cos((a.lat + b.lat) * Math.PI / 360), b.lat - a.lat];
   }, post.duration);
-  const kamera = () => { const { lat, lon, zoom } = art ? kameraVid(tr.camera, arVid(tr.years, ritad)) : { lat: tr.camera[0][1], lon: tr.camera[0][2], zoom: tr.camera[0][3] }; return { lat: lat + (art && lag ? 7 : 0), lon, zoom: zoom * (smal() ? (lag ? 0.6 : 0.74) : 1), utanMarkorer: true }; }; // andra händelsers märken hör inte till berättelsen
+  const kamera = () => { const { lat, lon, zoom } = art ? kameraVid(tr.camera, arVid(tr.years, ritad)) : { lat: tr.camera[0][1], lon: tr.camera[0][2], zoom: tr.camera[0][3] }; return { lat: lat + (nara ? (smal() ? 2.6 : 0) : art && lag ? 7 : 0), lon, zoom: zoom * (smal() ? (lag ? 0.6 : 0.74) * (nara ? 1.25 : 1) : 1), utanMarkorer: true }; }; // andra händelsers märken hör inte till berättelsen
   const figur = tr.figure && stillByggnad({ globe, grupp, form: tr.figure.form, at: [tr.figure.at[1], tr.figure.at[0]], kamera, smal }); // en stilla figur (#4904)
   const api = {
     egenKlocka: true, langKlocka: true, utanSken: true, utanKort: true, // kontinenten behöver bredden
@@ -88,7 +88,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       const allaKvar = art && skyltar.some(p => p.kvar) && skyltar.every(p => !p.kvar || ar >= p.o.fran);
       const senaste = Math.max(...skyltar.filter(p => ar >= p.o.fran).map(p => p.o.fran));
       for (const p of skyltar) { const nadd = ar >= p.o.fran, borta = p.o.borta != null && ar >= p.o.borta && !efter(ms); p.etikett.tand(nadd); p.etikett.visa(nadd && !borta && ((!smal() && !(efter(ms) && !p.kvar)) || (ar >= slutar || allaKvar ? p.kvar : p.o.fran === senaste))); }
-      senast = (art && ar <= -10000 ? formatYear(ar < -100000 ? Math.round(ar / 10000) * 10000 : Math.round(ar)) : arhundrade(ar)) ?? senast; // år 0 finns inte
+      senast = (art && ar > 0 ? formatYear(Math.round(ar / 10) * 10) : art && ar <= -10000 ? formatYear(ar < -100000 ? Math.round(ar / 10000) * 10000 : Math.round(ar)) : arhundrade(ar)) ?? senast; // år 0 finns inte
       return text(tr.clock).replace('{time}', senast);
     },
     kamera,
