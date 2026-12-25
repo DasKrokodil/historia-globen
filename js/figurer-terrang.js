@@ -35,6 +35,7 @@ function nat(fig, rader, varv, sluten, opak) {
  */
 export function mark(fig, { r = 0.62, rader = 46, varv = 112, hojd, ton, kant = 0.68, hav = false, lagen = null }) {
   const n = nat(fig, rader, varv, true, false), c = new THREE.Color(), sparat = new Map(); let forra = null;
+  fig.userData.tonarUt = true; // ingen skugga under (js/figurer-mark.js)
   const berakna = (...tal) => {
     const satt = (k, x, z, d) => {
       const y = hojd(x, z, ...tal), ut = ton(c, x, z, y, ...tal) ?? 1, a = kl(ut) * (kant >= 0.98 ? 1 : 1 - mjuk(kant, 0.98, d + 0.22 * (brus3(x * 5 + 40, z * 5, 3) - 0.5))) * (hav ? mjuk(0, 0.012, y) : 1);

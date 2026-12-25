@@ -109,6 +109,7 @@ js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar oc
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper som spelpjäser utan ansikte (#4695)
 js/figurer-terrang.js     mark som tonar ut i kartan och bolmande askmoln till figurerna i js/figurer-vulkan-och-vag.js (#4904)
 js/figurer-vulkan-och-vag.js  provlägena 3D-figurer och Animationer: vulkaner som får utbrott (#4904); js/animationer/figur.js lägger dem i animationen
+js/figurer-mark.js           provläget 3D-figurer: hur en stilla figur står på marken, lutning och skugga (#4906)
 js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-skulpturer.js       provläget 3D-figurer: statyer och skulpturer (#4695)
