@@ -55,33 +55,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       for (const x of [-0.475, 0.475]) stenDel(fig, lada(0.07, 0.95, 0.13), 0x2f6f8a, x, 0.56, 0);
       for (const v of [0.72, -0.72]) stenDel(fig, lada(0.14, 0.74, 0.04), ROTT, 0, 0.56, 0.07).rotation.z = v;
     },
-    // Soluret: en skiva med timstreck och snedställd visare
-    'sundial-gnomon'(fig) {
-      sockel(fig, 0.7, 0.7, STEN);
-      stenDel(fig, stolpe(0.22, 0.28, 0.28, 10), STEN, 0, 0.21, 0);
-      stenDel(fig, stolpe(0.6, 0.6, 0.09, 28), 0xe4d9bd, 0, 0.39, 0);
-      for (let i = 0; i < 9; i++) {
-        const v = (i - 4) * 0.4;
-        stenDel(fig, lada(0.03, 0.012, 0.16), MORKT, Math.sin(v) * 0.47, 0.44, -Math.cos(v) * 0.47 + 0.02, false).rotation.y = -v;
-      }
-      const form = new THREE.Shape(); form.moveTo(0, 0); form.lineTo(0.75, 0); form.lineTo(0.75, 0.55);
-      const geo = new THREE.ExtrudeGeometry(form, { depth: 0.06, bevelEnabled: false }); geo.translate(0, 0, -0.03);
-      stenDel(fig, geo, 0x8c6a30, 0, 0.43, 0.4).rotation.y = Math.PI / 2;
-    },
-    // Självslående vattenuret: kärl i trappsteg med vatten emellan och en klocka överst
-    'tiered-water-clock'(fig) {
-      sockel(fig, 1.1, 0.4, TRA);
-      for (const [x, y] of [[-0.34, 0.83], [-0.05, 0.54], [0.24, 0.25]]) {
-        stenDel(fig, lada(0.07, y - 0.1, 0.07), TRA, x, (y - 0.1) / 2 + 0.06, -0.1);
-        stenDel(fig, stolpe(0.17, 0.12, 0.21, 12), 0xa9743a, x, y, 0);
-        stenDel(fig, stolpe(0.155, 0.155, 0.015, 12), VATTEN, x, y + 0.11, 0, false);
-      }
-      for (const [x, y] of [[-0.19, 0.76], [0.1, 0.47]]) ror(fig, [x, y, 0.02], [x + 0.06, y - 0.1, 0.02], 0.022, 0x67b7df);
-      ror(fig, [0.46, 0.06, -0.08], [0.46, 1.17, -0.08], 0.028, TRA);
-      ror(fig, [0.46, 1.17, -0.08], [0.22, 1.17, 0], 0.022, TRA);
-      stenDel(fig, halvklot(0.16), MASSING, 0.22, 0.95, 0);
-      stenDel(fig, new THREE.SphereGeometry(0.04, 8, 6), MORKT, 0.22, 0.93, 0, false);
-    },
     // Mysores raketer: järnrör bundet på en lång stång, snett uppåt
     'iron-rocket-pole'(fig) {
       sockel(fig, 0.7, 0.3, TRA);
@@ -91,16 +64,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
       ror(fig, [0.5, 1.135, 0.07], [0.64, 1.255, 0.07], 0.095, ROTT, 0.005);
       for (const t of [0.2, 0.38]) ring(fig, 0.11, 0.018, MASSING, t, 0.88 + (t - 0.2) * 0.85, 0.06).rotation.set(0, Math.PI / 2, 0.7, 'ZYX');
       ror(fig, [0.06, 0.76, 0.07], [-0.2, 0.54, 0.07], 0.1, 0xf29a2e, 0.02);
-    },
-    // Celsius: en stor termometer med röd pelare
-    thermometer(fig) {
-      sockel(fig, 0.6, 0.3, TRA);
-      stenDel(fig, lada(0.42, 1.24, 0.07), 0xb98a55, 0, 0.69, -0.05);
-      stenDel(fig, stolpe(0.075, 0.075, 0.9, 12), VITT, 0, 0.78, 0.04);
-      stenDel(fig, halvklot(0.075), VITT, 0, 1.23, 0.04, false);
-      stenDel(fig, new THREE.SphereGeometry(0.15, 16, 12), ROTT, 0, 0.27, 0.06);
-      stenDel(fig, lada(0.065, 0.56, 0.02), ROTT, 0, 0.62, 0.115, false);
-      for (let i = 0; i < 9; i++) stenDel(fig, lada(i % 2 ? 0.06 : 0.1, 0.022, 0.01), SVART, 0.14, 0.44 + i * 0.09, -0.008, false);
     },
     // Elektriskt gatuljus 1882: båglampa på hög stolpe, gnista mellan två kolstavar
     'arc-lamp-post'(fig) {
