@@ -1056,6 +1056,21 @@
       }
     },
     {
+      "eventId": "argungufestivalen-1934",
+      "eventTitle": "Argungu bjuder sultanen av Sokoto på fiskefest",
+      "file": "images/events/argungufestivalen-1934.webp",
+      "kind": "historisk",
+      "credit": "Alameen.ng / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-argungufestivalen-1934",
+        "title": "1U5A1655 – Alameen.ng (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1U5A1655.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
       "eventId": "ariane-1-forsta-uppskjutningen",
       "eventTitle": "Den första Ariane-raketen skjuts upp",
       "file": "images/events/ariane-1-forsta-uppskjutningen.webp",
@@ -4230,6 +4245,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Haches_et_herminettes_provenant_de_villages_du_Dhar_Tichitt.jpg",
         "license": "CC BY 4.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "dia-de-los-muertos-unesco-2003",
+      "eventTitle": "De dödas dag i Mexiko uppmärksammas av Unesco",
+      "file": "images/events/dia-de-los-muertos-unesco-2003.webp",
+      "kind": "historisk",
+      "credit": "Alejandra Rojas Vera / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-dia-de-los-muertos-unesco-2003",
+        "title": "Altar Amealco de Bonfil – Alejandra Rojas Vera (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Altar_Amealco_de_Bonfil.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-25"
       }
     },
     {
@@ -7740,6 +7770,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Huia_Buller.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "hula-vid-kalakauas-kroning-1883",
+      "eventTitle": "Hula dansas i tre dagar vid Kalākauas kröning",
+      "file": "images/events/hula-vid-kalakauas-kroning-1883.webp",
+      "kind": "historisk",
+      "credit": "James J. Williams / Hawaii State Archives / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-hula-vid-kalakauas-kroning-1883",
+        "title": "Coronation of Kalakaua (PP-36-4-001) – James J. Williams / Hawaii State Archives (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Coronation_of_Kalakaua_(PP-36-4-001).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
       }
     },
     {
@@ -12756,6 +12801,21 @@
       }
     },
     {
+      "eventId": "nauryz-firas-igen-1988",
+      "eventTitle": "Nauryz firas öppet igen i Kazakstan",
+      "file": "images/events/nauryz-firas-igen-1988.webp",
+      "kind": "historisk",
+      "credit": "OlegShalun / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-nauryz-firas-igen-1988",
+        "title": "Nauryz, Kazakh national swings Altybaqan – OlegShalun (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Nauryz,_Kazakh_national_swings_Altybaqan.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
       "eventId": "nazcalinjerna",
       "eventTitle": "Nazcalinjerna",
       "file": "images/events/nazcalinjerna.webp",
@@ -16806,6 +16866,21 @@
       }
     },
     {
+      "eventId": "rydbergs-tomten-1881",
+      "eventTitle": "Viktor Rydberg skriver om gårdstomten",
+      "file": "images/events/rydbergs-tomten-1881.webp",
+      "kind": "historisk",
+      "credit": "Albert Edelfelt / Nationalmuseum / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-rydbergs-tomten-1881",
+        "title": "Albert Edelfelt - Viktor Rydberg, the Author - NM 1458 - Nationalmuseum – Albert Edelfelt / Nationalmuseum (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Albert_Edelfelt_-_Viktor_Rydberg,_the_Author_-_NM_1458_-_Nationalmuseum.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
       "eventId": "rysslands-invasion-av-ukraina",
       "eventTitle": "Rysslands invasion av Ukraina",
       "file": "images/events/rysslands-invasion-av-ukraina.webp",
@@ -17271,6 +17346,21 @@
       }
     },
     {
+      "eventId": "seollal-blir-helg-igen-1989",
+      "eventTitle": "Seollal blir stor helg igen i Sydkorea",
+      "file": "images/events/seollal-blir-helg-igen-1989.webp",
+      "kind": "historisk",
+      "credit": "한국교육방송공사 (EBS) / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-seollal-blir-helg-igen-1989",
+        "title": "Tteokguk (rice cake soup) 02 – 한국교육방송공사 (EBS) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tteokguk_(rice_cake_soup)_02.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
       "eventId": "seongsan-ilchulbong-bildas",
       "eventTitle": "Tuffkonen Seongsan Ilchulbong bildas",
       "file": "images/events/seongsan-ilchulbong-bildas.webp",
@@ -17478,6 +17568,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:SikhoteAlinMeteorite.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "sigd-nationell-helgdag-2008",
+      "eventTitle": "Sigd blir nationell helgdag i Israel",
+      "file": "images/events/sigd-nationell-helgdag-2008.webp",
+      "kind": "historisk",
+      "credit": "Saar Yaacov, Government Press Office (Israel) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-sigd-nationell-helgdag-2008",
+        "title": "Flickr - Government Press Office (GPO) - Pres. Ezer Weizman greeting Ethiopian Jews – Saar Yaacov, Government Press Office (Israel) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_Government_Press_Office_(GPO)_-_Pres._Ezer_Weizman_greeting_Ethiopian_Jews.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-25"
       }
     },
     {
@@ -23244,6 +23349,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Italy-0574_-_National_Monument_of_Victor_Emmanuel_II_(5173533482).jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "vodun-helgdag-i-benin-1996",
+      "eventTitle": "Benin får en helgdag för vodún",
+      "file": "images/events/vodun-helgdag-i-benin-1996.webp",
+      "kind": "historisk",
+      "credit": "Laura Sanders / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-vodun-helgdag-i-benin-1996",
+        "title": "Voodoo king and his entourage leaving the Jan 10 festival on foot, Ouidah, Benin – Laura Sanders (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Voodoo_king_and_his_entourage_leaving_the_Jan_10_festival_on_foot,_Ouidah,_Benin.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-25"
       }
     },
     {
