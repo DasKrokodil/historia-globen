@@ -315,6 +315,8 @@ function hast(fig, x0, farg, man) {
   for (const [z, fram] of [[0.14, -0.2], [-0.14, 0.12]]) tub(g, [[-0.52, 1.08, z, 0.19], [-0.5 + fram * 0.4, 0.72, z, 0.095], [-0.64 + fram, 0.48, z, 0.055], [-0.58 + fram, 0.12, z, 0.042], [-0.54 + fram, 0.01, z, 0.056]], farg);
 }
 
+export { del, spira, linor, nat, mjuka, lada as balk, svarv, tub, kropp, vinge, ekerhjul }; // byggdelar som js/figurer-fordon.js också använder (#4906)
+
 /** Formerna. Namnen är värdena i händelsernas fält figure. */
 export const FARDER = {
   // Columbus: en karavell med råsegel som Niña efter ombyggnaden på Kanarieöarna. Lågt skrov utan högt förkastell, två råsegel, latinsegel akterut

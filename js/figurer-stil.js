@@ -11,7 +11,7 @@ export const MED_GRUND = new Set(['stupa', 'white-dome', 'golden-stupa', 'opera-
   'printing-press', 'telephone', 'steam-engine', 'simple-microscope', 'irrigation-channels', 'coil-magnet', 'glowing-tubes', 'stepped-reservoir',
   'floating-gardens', 'split-river-islet', 'ether-inhaler', 'pendulum-fax', 'phonautograph-funnel', 'tiered-water-clock', 'thermometer', 'open-book-lectern', 'numeral-book-page',
   'eye-pinhole-ray', 'home-computer', 'sphinx', 'monolith', 'poseidon', 'dragon-urn', 'ionic-great-temple', 'stepped-mausoleum', 'alhambra-court', 'graphite-pile', 'sextant-arc',
-  'sundial-gnomon', 'torch-statue', 'king-statue', 'steam-train', 'gundestrup-cauldron', 'crater-lake', 'amphitheatre', 'plank-road']);
+  'sundial-gnomon', 'torch-statue', 'king-statue', 'gundestrup-cauldron', 'crater-lake', 'amphitheatre', 'plank-road']);
 /** Farkoster i rymden: även stolpen de satt på tas bort, så att de hänger fritt ovanför sin skugga. */
 export const FRITT = new Set(['satellite', 'pencil-satellite', 'vostok-sphere', 'drum-comsat', 'top-satellite', 'stage-satellite', 'antenna-ball', 'salyut-station', 'octagon-satellite',
   'polyhedron-satellite', 'mir-core', 'space-telescope', 'zarya-module', 'shenzhou-craft', 'cube-satellite', 'faceted-satellite', 'skylab-station', 'tiangong-station', 'planet-orb']);
