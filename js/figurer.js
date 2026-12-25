@@ -48,6 +48,7 @@ import { farkoster } from './figurer-farkoster.js';
 import { foremal } from './figurer-foremal.js';
 import { satelliter } from './figurer-satelliter.js';
 import { rymdskepp } from './figurer-rymdskepp.js';
+import { batar } from './figurer-batar.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -186,22 +187,6 @@ export const FORMER = {
       fig.add(bit);
     }
     stenDel(fig, stolpe(0.3, 0.3, 0.03, 20), 0x9c8566, 0, 0.015, 0, false).scale.set(1.25, 1, 0.95);
-  },
-  // Osebergsskeppet: öppet skrov med höga stävar som rullar in sig, mast utan segel, på en sockel
-  'viking-ship'(fig) {
-    const tra = 0x4d3018;
-    stenDel(fig, lada(0.5, 0.08, 0.3), 0x8d8478, 0, 0.04, 0);
-    const skrov = new THREE.Shape();
-    skrov.moveTo(-0.6, 0.34); skrov.quadraticCurveTo(0, -0.02, 0.6, 0.34); skrov.quadraticCurveTo(0, 0.2, -0.6, 0.34);
-    const geo = new THREE.ExtrudeGeometry(skrov, { depth: 0.2, bevelEnabled: false });
-    geo.translate(0, 0, -0.1);
-    stenDel(fig, geo, tra, 0, 0.02, 0);
-    for (const s of [-1, 1]) {
-      const stav = new THREE.CatmullRomCurve3([[0.56, 0.34], [0.66, 0.46], [0.67, 0.62], [0.6, 0.68], [0.54, 0.64], [0.57, 0.59]].map(([x, y]) => new THREE.Vector3(s * x, y, 0)));
-      stenDel(fig, new THREE.TubeGeometry(stav, 20, 0.032, 6), 0x6e4a26, 0, 0, 0, false);
-    }
-    stenDel(fig, stolpe(0.015, 0.02, 0.62, 6), 0x3b2813, 0, 0.5, 0, false);
-    stenDel(fig, lada(0.4, 0.035, 0.035), 0xf1e3c0, 0, 0.72, 0);
   },
   // Sydneyoperan: vita skalformade tak i två rader på en sockel
   'opera-shells'(fig) {
@@ -354,7 +339,7 @@ const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad fi
 Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
-Object.assign(FORMER, fordon, farkoster, foremal, satelliter, rymdskepp); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
+Object.assign(FORMER, fordon, farkoster, foremal, satelliter, rymdskepp, batar); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
 Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
@@ -390,7 +375,6 @@ export const VRIDNING = {
   gurkha: 0.15,
   janissary: 0.45,
   'conical-tower': 0,
-  'viking-ship': 0.15,
   biplane: -0.75, // nosen snett mot betraktaren, liksom för de andra fordonen
   painting: 0,
   galleon: 0.25, 'bronze-mask': 0.2, 'terracotta-mask-head': 0.3,
@@ -407,7 +391,7 @@ export const VRIDNING = {
   wheel: 0.95,
   'printing-press': 0.3,
   telescope: 0.25,
-  'vostok-sphere': -0.5, 'mir-core': -0.5, 'salyut-station': -0.5, 'shenzhou-craft': -0.5, 'zarya-module': -0.5, 'glider-shuttle': -0.6, // fören åt +x (#4906)
+  'vostok-sphere': -0.5, 'mir-core': -0.5, 'salyut-station': -0.5, 'shenzhou-craft': -0.5, 'zarya-module': -0.5, 'glider-shuttle': -0.6, 'dugout-canoe': -0.35, 'buried-logboat': -0.35, 'outrigger-logboat': -0.4, 'turtle-waka': -0.3, 'double-hull-canoe': -0.4, 'dhow-wreck': -0.3, 'viking-ship': -0.4, // fören åt +x (#4906)
   'diesel-locomotive': -0.7,
   'bullet-train': -0.8,
   'motor-wagon': 0.25,

@@ -90,6 +90,7 @@ js/figurer-farkoster.js       provläget 3D-figurer: farkoster till sjöss efter
 js/figurer-foremal.js         provläget 3D-figurer: föremål efter riktiga förebilder: radio, telefon, filmkamera, ENIAC, sejdel, bryggeri, bärsäck, surdo (#4906)
 js/figurer-satelliter.js      provläget 3D-figurer: tio små satelliter efter riktiga förebilder, från Sputnik 1 till Omid (#4906)
 js/figurer-rymdskepp.js       provläget 3D-figurer: Vostok, Saljut 1, Mirs kärnmodul, Shenzhou, Zarja och Buran efter riktiga förebilder (#4906)
+js/figurer-batar.js           provläget 3D-figurer: Pesse-, Dufuna-, La Marmotta- och Anawekakanoterna, den polynesiska kanoten, Belitungvraket och Osebergskeppet (#4906)
 js/figurer-fordon.js          provläget 3D-figurer: fordon efter riktiga förebilder, byggda i förebildens mått: Rocket, ånglok, Bugatti, Ariane 1, Shinkansen, diesellok, Wright Flyer (#4906)
 js/figurer-uppf-a.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-serier-b.js       provläget 3D-figurer: former till serie- och samtidighetsanimationerna, andra halvan (#4904)
