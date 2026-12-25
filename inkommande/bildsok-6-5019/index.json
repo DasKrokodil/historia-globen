@@ -1,0 +1,58 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=Kittelsen%20N%C3%B8kken&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=Toriyama%20Sekien%20kappa&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=Kraken%20octopus%20Denys%20de%20Montfort&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=Tarasque%20gravure&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=Jersey%20Devil%20Philadelphia%201909&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ok",
+   "fil": "jerseydevil.json",
+   "bytes": 32128,
+   "sha256": "717e008bce0f03e254bc7af1a4a147d50d1f64774231e62f30f36fdbe2f1841e",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=Jersey%20Devil%20Philadelphia%201909&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=Krampus%20Gruss%20aus&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=Holi%20festival%20painting%20Mughal&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ok",
+   "fil": "holi.json",
+   "bytes": 25084,
+   "sha256": "a49b3959cd5a327df64a5e3acef41a78a4f2ac0a103f2982a84a167097eeeec0",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=Holi%20festival%20painting%20Mughal&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "datum": "2026-12-25"
+  }
+ ],
+ "stoppad": null
+}

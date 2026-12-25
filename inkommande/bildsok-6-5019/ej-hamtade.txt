@@ -1,0 +1,6 @@
+# Ej hämtade av tools/hamta_lokalt.py 2026-12-25; kör igen med --lista
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=Kittelsen%20N%C3%B8kken&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=Toriyama%20Sekien%20kappa&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=Kraken%20octopus%20Denys%20de%20Montfort&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=Tarasque%20gravure&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=Krampus%20Gruss%20aus&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata
