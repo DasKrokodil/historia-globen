@@ -38,6 +38,20 @@ export function closePairs(funfact, byId, isVisible) {
   return pairs;
 }
 
+/**
+ * Datan utan händelserna i exclude (fältet i data/quiz.json, #4981): de blir varken fråga, rätt svar eller felsvar, och en
+ * missuppfattning som hör till en sådan händelse blir ingen Sant eller myt-fråga. Reglerna nedan får bara den här datan.
+ */
+export function quizPool({ events, byId, misconceptions }, exclude = []) {
+  const ute = new Set(exclude);
+  if (!ute.size) return { events, byId, misconceptions };
+  return {
+    events: events.filter(e => !ute.has(e.id)),
+    byId: Object.fromEntries(Object.entries(byId).filter(([id]) => !ute.has(id))),
+    misconceptions: misconceptions?.filter(m => !m.events?.some(id => ute.has(id))),
+  };
+}
+
 /** Kriget som händelsen hör till, eller händelsen själv om den är ett krig. */
 const warOf = e => e.partOf ?? (e.kind === 'war' ? e.id : null);
 

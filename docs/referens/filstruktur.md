@@ -65,7 +65,7 @@ js/figurer-rest-*.js  fler figurformer till provläget 3D-figurer: rymdfarkoster
 js/figurer-rymd-och-teknik.js  3D-figurer till animationerna om rymd och teknik, och deras stilla former i provläget 3D-figurer (#4904)
 js/figurer-kanda.js  figurformer till kända händelser (#4695)
 js/figurer-kraftverk.js   kärnkraftverket i Tjernobyl som 3D-figur, i provläget 3D-figurer och animationen nedfall (#4904)
-js/figurer-sjoslag.js     flygplan med besättning och hangarfartyg som 3D-figurer, i provläget 3D-figurer och försöket krig3d (#4904)
+js/figurer-sjoslag.js     flygplan med besättning och hangarfartyg som 3D-figurer, i provläget 3D-figurer och animationen av Midway (#4904)
 js/figurer-ytor.js        ytor till 3D-figurerna: betong, tak, markskugga och mjuk rök, ritade i en canvas (#4904)
 js/figurer-yta.js  ytor med struktur till figurerna: sten, trä, metall, papper och tegel, ritade i kod (#4904)
 js/figurer-serier-a.js  figurformer till serierna om buddhismen, mynten, tryckkonsten, skriften, observatorierna, fotbollen, olympiska spelen och vaccinen (#4904)
@@ -91,6 +91,7 @@ js/figurer-seder.js           provläget 3D-figurer: seder, högtider och folktr
 js/figurer-landskap.js        provläget 3D-figurer: landskap, berg, vulkaner, vägar och tunnlar (#4906)
 js/figurer-minnen.js         3D-figurer för de stilla minnena och spridningarna: grindbyggnaden i Auschwitz-Birkenau, Berlinmuren, en valurna, vaccinationsnålen mot smittkoppor, ruinen i Hiroshima, stenpelaren i Nagasaki, World Trade Centers torn, skolhuset Tuol Sleng, fortet i Ouidah, galären, influensaviruset och lerkärlet (#4904)
 js/figurer-vandrare.js       vandraren med käpp i Ibn Battutas resa, vald av DasKrokodil (#4901)
+js/figurer-pestdoktorn.js    läkaren med näbbmask efter gravyren från 1656, i animationen av pesten i Rom (#4964)
 js/figurer-mark.js           provläget 3D-figurer: hur en stilla figur står på marken, lutning och skugga (#4906)
 js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
@@ -110,6 +111,7 @@ js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla 
 js/animationer/skugga.js  scenen för Eratosthenes mätning: skuggan av en pinne på två platser (#4739)
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
 js/animationer.js         provläget Animationer (?prova=animationer): uppspelaren för ögonblick av typen animation, med ruta, klocka, stegtexter och etiketter (#4739)
+js/animationer/flygningar.js scenen för några korta flygningar i samma skala: bröderna Wright 1903 (#4964)
 js/animationer/uppfart.js scenen för en uppskjutning som slutar i en olycka: en stilla höjdskala (#4739)
 js/animationer/           en fil per scen (manskugga.js, rutt.js, vag.js, komet.js, meteor.js, minne.js, nedfall.js, raket.js, manfard.js, askmoln.js, balte.js, serie.js, samtidighet.js), motorn för en kropp i bana (kropp.js), en förstorad skiss på kartan (skiss.js), en 3D-figur som rör sig (figur3d.js), kollisionen på nära håll (kollision.js) och rena hjälpfunktioner (bana.js); en scen hämtas när den spelas, se docs/animationer.md
 js/animationer/stjarnfall.js  scenen för en meteorskur sedd från rymden (#4739)
@@ -117,7 +119,7 @@ js/animationer/omraden.js scenen för en långsam spridning som mjuka, ungefärl
 js/animationer/strid.js   scenen för krigsanimationerna: ett slag som schematisk skiss (#4739)
 js/animationer/slagfalt.js scenen för ett slag i tidsålderns bildstil, med skulpterade trupper och skepp (#4925)
 js/animationer/tidsstil.js bildstilarna: väggmålning, handskrift, kopparstick, litografi, foto och färgfilm (#4925)
-js/animationer/sjoslag.js  försöket Midway i 3D (?prova=animationer,krig3d), ur data/prova-krig3d.json (#4904)
+js/animationer/sjoslag.js  slaget vid Midway i 3D, en scen per steg (#4904)
 js/animationer/narbild.js  kameran och uppställningen när en 3D-figur visas på nära håll (#4904)
 js/animationer/spridning.js scenen för spridning från plats till plats, till exempel en smitta (#4739)
 js/animationer/signal.js  scenen för en radiosignal från en plats till en annan (#4739)
@@ -126,6 +128,7 @@ js/musik.js               provläget Musik (?prova=musik): spelaren i faktarutan
 js/skojlatin.js           provläget Skojspråk (?prova=latin): några gränssnittsord på latin ur data/prova-latin.json (#1166)
 js/sprakbord.js           provläget Språklabbet (?prova=sprakbord): samma ord på fem språk trycks fram i ett rotsystem, ur data/ord.json (#4200, #4697)
 js/sprakbord-rot.js       Språklabbets rotsystem: språkens släktträd ritat i SVG och linjerna mellan släktord (#4697)
+js/myten-och-kallorna.js  provläget Myten och källorna (?prova=missforstand): samling, jämförelse med historiska bilder och bild i faktarutan, ur data/missuppfattningar.json (#4977)
 js/sprakhistoria.js       Språkens historia, öppnas i Lager: första texterna, släktingar, möten och ensamma språk, ur data/sprak.json (#4725)
 js/sprakhistoria-klot.js  det mörka klotet i Språkens historia: nattkarta, ljus och trådar (#4725)
 js/spela-par.js           provläget Spela ett par (?prova=par): motorn som spelar ett Visste du?-par med kameran, årtalet och källorna; hämtas bara med provläget (#4224)
@@ -277,7 +280,7 @@ data/overraska.json     fun facts som Överraska mig hoppar över, med skäl (pr
 data/missuppfattningar.json vanliga historiska missuppfattningar: påstående, vad källorna säger och ursprung (#838); visas i faktarutan för händelserna i `events`
 data/platser.json          platser: kort om platsers historia med dagens gräns som kontur, följs i Fokus (#579); gränserna hämtas med tools/platser_gransar.py ur Natural Earth; källfilen: sidan läser listan data/genererat/platser.json och data/platser/gransen/ (#4255)
 data/platser/gransen/  platsernas gränser, en fil per plats (<id>.json), skrivna av tools/dela_platser.py ur data/platser.json (#4255); redigeras inte
-data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal
+data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal; exclude: händelser som aldrig används i quizet (#4981)
 data/resa.json        Tidsresenärens regelvärden och resmål (händelse-id, inga egna fakta, #472)
 data/musik.json       musikutdragen i provläget Musik, ljudfiler i audio/musik/, klipps av tools/musik_in.py (#4723)
 data/resa-ljud.json   språkspelets ljudklipp, fylls av tools/ljud_sprak.py (ljudfiler i audio/resa/, #472)

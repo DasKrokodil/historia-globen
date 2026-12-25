@@ -666,6 +666,32 @@ def bildsok():
         finally:
             os.environ.pop('HISTORIA_GLOBEN_PROV_UT', None)
 
+        # Upptagen sökmotor (#4981): bara de stoppade söks om, med väntan mellan varven, och det som ändå stoppas rapporteras
+        os.environ['HISTORIA_GLOBEN_PROV_UT'] = tmp
+        ladda_modul, hl.bildkandidater_modul = hl.bildkandidater_modul, lambda: bk  # samma modul som klienten, som i skarp drift
+        try:
+            upptagen = {'pa': True}
+
+            def trog(url):
+                if upptagen['pa'] and 'generator=search' in url:
+                    return {'error': {'code': 'cirrussearch-too-busy-error', 'info': 'too busy'}}
+                return opener(url)
+
+            def vila(s):
+                sov.append(s)
+                if len(sov) == 2:
+                    upptagen['pa'] = False
+            sov = []
+            kl = bk.Klient(opener=trog, sleep=lambda s: None, log=lambda m: None)
+            check(hl.bildsok_sok_alla(h, 'tema', om=True, rot=rot, klient=kl, logg=lambda *_: None, sleep=vila) == [] and sov == list(hl.BILDSOK_OMTAG[:2]),
+                  f'bildsok: en upptagen sökmotor väntas ut: {sov}')
+            upptagen['pa'], sov = True, [0, 0, 0]
+            check(hl.bildsok_sok_alla(h, 'tema', om=True, rot=rot, klient=kl, logg=lambda *_: None, sleep=vila) == ['a', 'b'], 'bildsok: det som ändå stoppas returneras')
+            hl.bildsok_sok(h, 'tema', rot, klient=klient, logg=lambda *_: None)
+        finally:
+            hl.bildkandidater_modul = ladda_modul
+            os.environ.pop('HISTORIA_GLOBEN_PROV_UT', None)
+
         # Kandidaterna som hämtas: bara de sökta händelsernas, aldrig avvisade
         ref = hl.bildkandidater(rot, ids={'a', 'b'}, per_handelse=1)  # en fil hämtas en gång: båda händelserna får samma två kandidater i provet
         check(ref and {p['id'] for p in ref} == {'a', 'b'} and all(p['ref'] not in ('File:Slag NC.jpg', 'File:Slag GFDL.jpg') for p in ref),
@@ -1242,6 +1268,10 @@ def prov_sammanfattning():
           and 'rött med avsikt' in text, f'sammanfattning: ny gren är röd, och resten har ett kommando: {kod} {text}')
     kod, text = kor_allt({'ljud': (False, [('File:B.ogg', 'original: HTTP 429 efter 3 försök')])})
     check(kod == 1 and 'Run workflow' in text, 'sammanfattning: 429 utan gren: kör igen')
+    for gren, rubrik in ((False, 'Run workflow'), (True, 'Listan behöver rättas')):
+        rader = hl.stoppade_sokningar({'sokning_stoppad': ['nauryz']}, gren)
+        text = hl.skriv_sammanfattning([{'namn': 'fest', 'arg': [], 'fanns': False, 'gren': gren, 'ej': rader, 'trasig': False}])
+        check('nauryz' in text and rubrik in text and 'Inget saknas' not in text, f'sammanfattning: en stoppad bildsökning syns (gren {gren}): {text}')
     kod, text = kor_allt({'ljud': (False, [('File:A.ogg', None)])})
     check(kod == 1 and 'Gick fel' in text, 'sammanfattning: hämtat men inte pushat är ett fel')
     kod, text = kor_allt({'ljud': (False, [('File:<b>`x`.ogg', 'HTTP 404\n# rubrik')])})
