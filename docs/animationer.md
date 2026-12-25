@@ -54,7 +54,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346, Nagashino 1575, Isandlwana 1879, Midway 1942 |
 | Platser i årsordning, utan vägar (byggd) | `serie` | ingen, se nedan | händelser som redan har källor | Kvinnlig rösträtt 1869–2015 |
 | Samma tid på flera håll (byggd) | `samtidighet` | ingen, se nedan | händelser som redan har källor | 1000–1300, 2700–2300 f.Kr., musik 1916–1917 |
-| Spridning längs vägar | `spridning` | år, latitud, longitud, från vilken rad | belagda platser och årtal | Justinianska pesten, Digerdöden |
+| Spridning från plats till plats (byggd) | `spridning` | månad, latitud, longitud, från vilken rad, precision, föreslaget ursprung | platser med år eller månad, och varifrån smittan kom när det är känt | Digerdöden, Spanska sjukan, Justinianska pesten |
 
 **Mellan två belagda punkter** får scenen dra en rak eller mjuk linje, men då ska `caption` säga att vägen mellan punkterna är förenklad. En våg får ritas som en cirkel bara om `caption` säger det; verkliga tsunamivågor bromsas av havsbottnen och böjer runt land. Finns bara en ungefärlig uppgift visas ett spann, inte ett exakt läge.
 
@@ -153,6 +153,15 @@ Ett utsläpp som vinden för med sig, som en stilla grå slöja över kartan. Tj
 - **Okända dagar.** Med `when` visar rutan när händelsen troligen var ("Troligen maj–oktober 1257") i stället för ett datum. `from` och `to` är då bara ordningen, `places[].time` är skyltens uppgift (för Samalas askans tjocklek) och `caption` säger att takten är ritad. `frame` visar ett litet område, som i `askmoln`.
 - `utanSken: true` i en scen släcker händelsernas färgade sken på kartan, och händelsernas markörer i Platt karta, så länge animationen visas. Använd det för katastrofer.
 - `friKarta({ wide, high })` i `skapa` ger den del av Platt karta som inget täcker, som andelar av kartbilden, och hur stor en skärmpixel är där (`px`, `py`). Den räknas en gång per visning. `strid` ritar sin skiss där, med en linje till platsen; på smal skärm kan platsens märke ligga ovanpå skissen.
+
+## Spridningen: `spridning`
+En sjukdom som når plats efter plats. Digerdöden är förlagan (`data/animationer/digerdoden.json`).
+
+- `columns`: `["month", "lat", "lon", "from", "precision", "proposed"]`. `month` är månader efter `start`. `from` är numret på raden smittan kom ifrån, **bara när källan säger det**, annars −1: då tänds platsen utan båge. `precision` är 9 när källan bara anger år och 10 när den anger månad (samma skala som i händelserna), och styr vad skylten visar. `proposed` 1 är ett föreslaget eller omstritt ursprung: en tom ring utan datum och utan båge.
+- `steps` har `month` i stället för `hour`. Mellan två steg med `month` går tiden jämnt, så varje steg kan få sin egen fart. Varar berättelsen längre än tre år visar klockan bara året.
+- Skenet är lika stort överallt och har ingen kant. Bågen är streckad och går i luften. Skriv i `caption` att skenet inte visar hur långt smittan nådde och att bågen inte är vägen.
+- `camera` har månad, latitud, longitud och zoom. `places` med `wide` får bara en prick på smal skärm, och där visar skyltarna bara året.
+- Inga dödstal i rutan eller på kartan. De står i händelsens kort, med källa.
 
 ## Bältet: `balte`
 Ett moln som driver runt jorden och blir ett bälte, som en jämn grå slöja. Pinatubo 1991 är förlagan.

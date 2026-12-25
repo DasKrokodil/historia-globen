@@ -80,6 +80,7 @@ js/animationer/           en fil per scen (manskugga.js, rutt.js, vag.js, komet.
 js/animationer/stjarnfall.js  scenen för en meteorskur sedd från rymden (#4739)
 js/animationer/omraden.js scenen för en långsam spridning som mjuka, ungefärliga områden (#4739)
 js/animationer/strid.js   scenen för krigsanimationerna: ett slag som schematisk skiss (#4739)
+js/animationer/spridning.js scenen för spridning från plats till plats, till exempel en smitta (#4739)
 js/kallkritik.js          provläget Källkritisk karta (?prova=kallkritik): ringar efter hur säker uppgiften är; hämtas bara med provläget (#365)
 js/musik.js               provläget Musik (?prova=musik): spelaren i faktarutan vid tonsättare, ur data/musik.json; figurerna ritas av js/figurer.js (#4723)
 js/skojlatin.js           provläget Skojspråk (?prova=latin): några gränssnittsord på latin ur data/prova-latin.json (#1166)

@@ -61,6 +61,7 @@
             "stjarnfall",
             "minne",
             "nedfall",
+            "spridning",
             "raket",
             "manfard",
             "satellit",
@@ -83,6 +84,7 @@
                 "at": { "type": "integer", "minimum": 0, "maximum": 30000 },
                 "event": { "type": "string", "pattern": "^[a-z0-9-]+$" },
                 "hour": { "type": "number", "minimum": 0, "description": "Scenen rutt: källans timme (hour i track) när steget börjar. Mellan två steg med hour går tiden jämnt." },
+                "month": { "type": "number", "minimum": 0, "description": "Scenen spridning: månaden (month i track, räknat från start) när steget börjar. Mellan två steg med month går tiden jämnt." },
                 "text": { "$ref": "#/$defs/text" }
               }
             }

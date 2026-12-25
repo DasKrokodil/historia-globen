@@ -4095,6 +4095,7 @@ async function run(browser, vp) {
       { id: 'tambora-1815', scen: 'nedfall' },
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },
+      { id: 'digerdoden', scen: 'spridning', ar: 1346 },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
       { id: 'sputnik', scen: 'satellit', ar: 1957 },
       { id: 'zheng-hes-resor', scen: 'rutt', ar: 1405 },

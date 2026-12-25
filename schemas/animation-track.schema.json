@@ -103,7 +103,7 @@
     "period": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" }, "description": "Bara scenen minne: första och sista året som sluttexten handlar om. Står i rubriken under den, så att antalet offer inte läses som om alla dog samma dag. Saknas den står året i den sista raden." },
     "places": {
       "description": "Scenerna rutt, vag och nedfall: platser som får en skylt. row: numret på raden i rows (första är 0); bara i vag får den saknas, då är det platsen där rörelsen börjar, om inte point finns. wide (vag): bara på bred skärm. time (vag och nedfall): skyltens egen text i stället för klockslaget eller datumet. side: skyltens sida om pricken (over: mitt över den, bara minne). dy: skyltens höjd i pixlar från pricken. reveal reached (rutt): skylten syns först när figuren är framme (annars från början).",
-      "type": "array", "maxItems": 8,
+      "type": "array", "maxItems": 10,
       "items": {
         "type": "object", "required": ["name"], "additionalProperties": false,
         "properties": {
