@@ -25,7 +25,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const olikaAr = har('day') && !tr.period && new Set(tr.rows.map(r => r[kolumn.year])).size > 1; // då räcker året på skylten, och hela datumet står i rubriken
   const [, lat, lon, zoom] = tr.camera?.[0] ?? [], form = !tr.frame && data?.byId[post.event]?.figure;
   const kamera = () => ({ lat, lon: lon + (smal() ? 3.5 : 0), zoom: zoom * (smal() ? 0.8 : 1), utanMarkorer: true }); // står stilla; på mobil lite åt öster så att skyltarna får plats till höger om punkterna
-  const hus = form && stillByggnad({ globe, grupp, form, at: [tr.rows[0][LON], tr.rows[0][LAT]], kamera, smal });
+  const hus = form ? stillByggnad({ globe, grupp, form, at: [tr.rows[0][LON], tr.rows[0][LAT]], kamera, smal }) : null;
   const platser = [];
   for (const p of tr.places) {
     const r = tr.rows[p.row], steg = p.step ?? p.row, egen = sammaDag ? klock(r) : olikaAr ? String(r[kolumn.year]) : tid(r, tr.period ? lang : kort);
