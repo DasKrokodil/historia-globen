@@ -102,7 +102,7 @@ export function* skulptera(f, farg, { steg = 0.006, skrovlig = 0.0012, korn = 95
   yield;
   const pos = [], index = [], nr = new Int32Array(X * Y * Z).fill(-1);
   const kanter = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
-  for (let k = 0; k < Z - 1; k++) for (let j = 0; j < Y - 1; j++) for (let i = 0; i < X - 1; i++) {
+  for (let k = 0; k < Z - 1; k++, yield) for (let j = 0; j < Y - 1; j++) for (let i = 0; i < X - 1; i++) {
     const h = [0, 1, 2, 3, 4, 5, 6, 7].map(c => v[at(i + (c & 1), j + ((c >> 1) & 1), k + (c >> 2))]);
     const neg = h.filter(d => d < 0).length;
     if (!neg || neg === 8) continue;
@@ -115,7 +115,7 @@ export function* skulptera(f, farg, { steg = 0.006, skrovlig = 0.0012, korn = 95
     pos.push(f.lo[0] + (i + x / n) * steg, f.lo[1] + (j + y / n) * steg, f.lo[2] + (k + z / n) * steg);
   }
   const ruta = (a, b, c, d, vand) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (vand) index.push(a, c, b, a, d, c); else index.push(a, b, c, a, c, d); };
-  for (let k = 1; k < Z - 1; k++) for (let j = 1; j < Y - 1; j++) for (let i = 1; i < X - 1; i++) {
+  for (let k = 1; k < Z - 1; k++, yield) for (let j = 1; j < Y - 1; j++) for (let i = 1; i < X - 1; i++) {
     const s = v[at(i, j, k)] < 0;
     if (s !== v[at(i + 1, j, k)] < 0) ruta(nr[at(i, j - 1, k - 1)], nr[at(i, j, k - 1)], nr[at(i, j, k)], nr[at(i, j - 1, k)], !s);
     if (s !== v[at(i, j + 1, k)] < 0) ruta(nr[at(i - 1, j, k - 1)], nr[at(i - 1, j, k)], nr[at(i, j, k)], nr[at(i, j, k - 1)], !s);

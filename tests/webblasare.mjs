@@ -3310,6 +3310,11 @@ async function run(browser, vp) {
       await tp.mouse.click(ruta.x + px, ruta.y + py - 10); // mitt på figuren, inte vid foten
       await tp.locator('#detail').waitFor({ timeout: T.step });
       if (!/Cheops|Khufu/.test(await tp.locator('#detail').innerText())) throw new Error('klicket på pyramiden öppnade inte Cheopspyramiden');
+      // Vikingen (#4906): skulpteras i små steg och ställs på Lindisfarne, med raden om att den inte är en verklig person
+      await tp.goto('about:blank');
+      await ladda(`${BASE}?prova=figurer#y=793&c=55.67,-1.8,3`);
+      await tp.waitForFunction(() => /lindisfarne:/.test(document.getElementById('globe-canvas').dataset.stillaPunkter ?? ''), null, { timeout: T.load });
+      await tp.locator('.prova-figur-info.har-krigare').waitFor({ timeout: T.step });
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`sidledsrullning (${fore})`);
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
