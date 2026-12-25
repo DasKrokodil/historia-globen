@@ -13527,6 +13527,7 @@
     {"id": "wp-march-belts", "title": "March Across the Belts – Wikipedia", "url": "https://en.wikipedia.org/wiki/March_Across_the_Belts", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
     {"id": "wp-sv-taget-over-balt", "title": "Tåget över Bält – svenska Wikipedia", "url": "https://sv.wikipedia.org/wiki/T%C3%A5get_%C3%B6ver_B%C3%A4lt", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
     {"id": "lex-karl-gustav-krigene", "title": "Lex.dk: Karl Gustav-krigene", "url": "https://lex.dk/Karl_Gustav-krigene", "license": "Alla rättigheter förbehållna (bara länkad som källa, ingen text kopierad)", "checked": "2026-12-25"},
-    {"id": "grimberg-1935", "title": "Carl Grimberg: A History of Sweden (1935), Projekt Runeberg", "url": "https://runeberg.org/hisweden/0200.html", "license": "Rättsläget inte kontrollerat (bara länkad som källa, ingen text kopierad)", "checked": "2026-12-25"}
+    {"id": "grimberg-1935", "title": "Carl Grimberg: A History of Sweden (1935), Projekt Runeberg", "url": "https://runeberg.org/hisweden/0200.html", "license": "Rättsläget inte kontrollerat (bara länkad som källa, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "cleveland-holi-1971-83", "title": "Girls Spraying Each Other at Holi – Cleveland Museum of Art, 1971.83", "url": "https://clevelandart.org/art/1971.83", "license": "CC0", "checked": "2026-12-25", "note": "Licens enligt museets öppna API 2026-12-25 (share_license_status: CC0). Upphovspersonen är okänd. Samma verk ligger på Wikimedia Commons som CC0. Utsnitt av målningens nedre del."}
   ]
 }
