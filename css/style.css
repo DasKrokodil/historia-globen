@@ -6666,6 +6666,7 @@ body:has(#prova-relief) .places-here { top: 204px; }
 .prova-myt-samling b { font: 400 19px/1.22 var(--f-display); }
 .prova-myt-samling em { color: var(--parchment-dim); font: italic 400 var(--fs-2)/1.4 var(--f-body); }
 .prova-myt-bild { display: flex; aspect-ratio: 26 / 15; width: 100%; background: var(--night-2); }
+.prova-myt-bild:not(.utan) { flex: none; contain: size; } /* höga bilder ska inte sträcka ut kortet */
 .prova-myt-bild:not(.utan) img { flex: 1; min-width: 0; height: 100%; object-fit: cover; }
 .prova-myt-bild:not(.utan) img + img { border-left: 2px solid var(--brass); }
 .prova-myt-bild.utan { aspect-ratio: auto; height: 56px; display: grid; place-items: center; }
