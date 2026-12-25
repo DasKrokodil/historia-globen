@@ -25,7 +25,7 @@ export function skrov(fig, snitt, farg) {
   return m;
 }
 
-/** Skattflottans skepp: sex master men bara tre satta segel, som på bilden från 1420. Mattsegel med spröt, trubbig för, högt akterskepp och balanserat roder. */
+/** Skattflottans skepp: sex master men bara tre satta segel, som på bilden från omkring 1420. Mattsegel med spröt, trubbig för, högt akterskepp och balanserat roder. */
 export function skattskepp(fig) {
   const TRA = 0x7a4a26, MORKT = 0x3b2813, DACK = 0xb98d55, MATTA = 0xfff4d6;
   skrov(fig, [[-0.5, 0.075, 0.3, 0.12, 0.7], [-0.42, 0.09, 0.27, 0.04, 0.6], [-0.2, 0.1, 0.18, 0, 0.6], [0.15, 0.1, 0.165, 0, 0.6], [0.36, 0.085, 0.2, 0.03, 0.6], [0.5, 0.055, 0.27, 0.13, 0.75]], TRA);
@@ -57,16 +57,16 @@ export function skattskepp(fig) {
 
 /**
  * Titanic i rätt proportioner: 269 m lång, 28 m bred, båtdäcket 18 m och skorstenarna 43 m över vattnet. Mörkt skrov, vita överbyggnader, fyra
- * gulbruna skorstenar med svart topp och två master.
+ * gulbruna skorstenar med svart topp och två master. Utan kant blir en liten figur ljusare.
  */
-export function atlantangare(fig) {
+export function atlantangare(fig, kant = true) {
   const SKROV = 0x3a3d45, VITT = 0xf4efe2, GULBRUN = 0xd9a55a, SVART = 0x1c1a19, DACK = 0xb98d55;
   // Skummet i vattenlinjen skiljer det mörka skrovet från det mörka havet
   const skum = new THREE.Mesh(new THREE.CircleGeometry(1, 32), new THREE.MeshBasicMaterial({ color: 0xa9c4cf }));
   skum.rotation.x = -Math.PI / 2; skum.scale.set(0.515, 0.062, 1); skum.position.y = 0.001; fig.add(skum);
   skrov(fig, [[-0.5, 0.022, 0.047, 0.012, 0.5], [-0.46, 0.04, 0.045, 0, 0.7], [-0.36, 0.052, 0.043, 0, 0.95], [0.25, 0.052, 0.043, 0, 0.95], [0.4, 0.036, 0.047, 0, 0.8], [0.5, 0.003, 0.054, 0, 0.6]], SKROV);
   for (const [b, h, d, farg, x, y] of [[0.7, 0.006, 0.1, VITT, -0.03, 0.046], [0.56, 0.014, 0.088, VITT, -0.01, 0.056], [0.5, 0.012, 0.078, VITT, 0, 0.069], [0.12, 0.012, 0.07, VITT, -0.38, 0.054], [0.49, 0.002, 0.07, DACK, 0, 0.076]])
-    stenDel(fig, lada(b, h, d), farg, x, y, 0, h > 0.01);
+    stenDel(fig, lada(b, h, d), farg, x, y, 0, kant && h > 0.01);
   for (const x of [0.19, 0.065, -0.06, -0.185]) { // skorstenarna lutar lite bakåt
     const s = new THREE.Group(); s.position.set(x, 0.075, 0); s.rotation.z = 0.1; s.scale.z = 0.75; fig.add(s);
     stenDel(s, stolpe(0.014, 0.014, 0.064, 14), GULBRUN, 0, 0.032, 0, false);
@@ -106,8 +106,8 @@ export const skepp = {
   'ocean-liner'(fig) { // höjden är överdriven, så att fartyget syns i den lilla figuren
     stenDel(fig, stolpe(0.6, 0.62, 0.05, 20), 0x2f7fb8, 0, 0.025, 0).scale.z = 0.5;
     const fartyg = new THREE.Group();
-    fartyg.position.y = 0.05; fartyg.scale.set(1.15, 2.3, 1.6);
-    atlantangare(fartyg);
+    fartyg.position.y = 0.05; fartyg.scale.set(1.25, 3, 2);
+    atlantangare(fartyg, false);
     fig.add(fartyg);
   },
 };

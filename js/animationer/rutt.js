@@ -66,10 +66,10 @@ const SILUETTER = {
 };
 /** Figurer i 3D (#4904) i stället för en bricka med siluett: figurens namn i track och funktionen som bygger den, med längden på skärmen (px, bred och smal skärm). */
 const FIGURER_3D = {
-  junk: { bygg: skattskepp, px: [104, 82] },
+  junk: { bygg: skattskepp, px: [104, 76] },
   liner: { bygg: atlantangare, px: [96, 80] },
 };
-const NARA = [430, 235], NARA_AVSTAND = R * 1.32, NARA_VY = Math.PI + 0.9; // en kollision på nära håll: figurens längd på skärmen, och hur den vänds så att styrbords bog syns
+const NARA = [430, 270], NARA_AVSTAND = R * 1.32, NARA_VY = Math.PI + 0.9; // en kollision på nära håll: figurens längd på skärmen, och hur den vänds så att styrbords bog syns
 const VRIDS = new Set(['plane']), TILL_LANDS = new Set(['walker', 'rider', 'train']);
 const STRECK = 0.045; // ett streck och en lucka i en omstridd väg (radianer, cirka 290 km)
 
@@ -145,7 +145,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
   };
 
   return {
-    egenKlocka: true, langKlocka: !start && startYear === undefined, utanSken: !!quiet, utanKort: !!quiet,
+    hogFigur: rutter.some(r => r.figur), egenKlocka: true, langKlocka: !start && startYear === undefined, utanSken: !!quiet, utanKort: !!quiet,
     rita(ms) {
       const timme = timmeVid(takt, ms), px = pixel(), radie = (mots ? 14 : 17) * px, gap = (mots ? 15.5 : 19) * px / R; // gap: brickornas avstånd till en gemensam start eller ett gemensamt mål
       for (const r of rutter) {
@@ -198,8 +198,8 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       if (narhet > 0.1) { for (const s of skyltar) s.lapp.skylt(false); for (const r of rutter) r.figur?.bild(); return; } // på nära håll finns inga orter i bilden
       for (const r of rutter) r.figur?.bild();
       const tak = rutter.filter(r => r.figur?.fig.visible).map(r => ({ ...globe.project(r.figur.fig.position), b: r.figur.px[smal() ? 1 : 0] / 2 }));
-      if (tak.length) for (const s of skyltar) {
-        const p = globe.project(s.lage), x = p.x + s.dx, y = p.y + s.dy, vast = s.dx < 0; // skylten är ungefär 28 px hög, och så bred som namnet är långt
+      if (rutter.some(r => r.figur)) for (const s of skyltar) {
+        const p = globe.project(s.lage), x = p.x + s.dx, f0 = smal() && friYta?.(), y0 = p.y + s.dy, y = f0 ? Math.max(f0[0] + 14, Math.min(f0[1] - 14, y0)) : y0, vast = s.dx < 0; // skylten är ungefär 28 px hög, och så bred som namnet är långt
         s.lapp.skylt(!tak.some(f => (vast ? x - s.bredd : x) < f.x + f.b && (vast ? x : x + s.bredd) > f.x - f.b && y - 14 < f.y + 8 && y + 14 > f.y - f.b * 1.8));
       }
     },
@@ -220,12 +220,20 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       const min = langt ? 0.45 : vag ? 0.7 : 0.8; // en resa över en halv jordglob ryms bara om klotet är lite mindre än annars
       const nara = 2 * Math.tan(fov * Math.PI / 360) * Math.min(aspect * fri, 1.2);
       const zoom = Math.max(min, Math.min(3.2, globe.baseDist / (R + Math.max(bredd / nara, langt))));
-      // Ett 3D-skepp är högt: på nära håll i smal skärm hamnar det lite lägre i bilden, så att masterna går fria från sidhuvudet
-      const hogt = smal() && rutter.find(r => r.figur), upp = hogt ? Math.min(3, hogt.figur.px[1] * 0.4 * 2 * Math.tan(fov * Math.PI / 360) * (globe.baseDist / zoom - R) / globe.canvas.clientHeight / R * 180 / Math.PI) : 0;
       if (krock) { // in till platsen, och ut igen. Kameran sitter lite under klotets mitt: klotet vrids så att platsen ligger mitt i bilden (axel)
         const k = krock.nara(ms), m = mitt.clone().lerp(rutter[0].mitt.clone().normalize(), 1 - (1 - k) ** 3).normalize(), under = Math.asin(-globe.camera.position.y / R) * 180 / Math.PI;
         const at = smal() ? 0 : 90 * k / globe.pxPerR() * 180 / Math.PI; // på bred skärm lite åt höger, bort från rutan
         return { lat: Math.asin(m.y) * 180 / Math.PI + under, lon: lonAv(m) - at, zoom: globe.baseDist / (R + (globe.baseDist / zoom - R) ** (1 - k) * (NARA_AVSTAND - R) ** k), min, max: globe.baseDist / NARA_AVSTAND, axel: true, utanMarkorer: true };
+      }
+      // Ett 3D-skepp är högt: i smal skärm vrids klotet så mycket att masterna går fria från sidhuvudet
+      const hogt = smal() && rutter.find(r => r.figur), f = hogt && friYta?.();
+      let upp = 0;
+      if (f) {
+        const lp = lat(hogt.mitt.clone().normalize()), lm = Math.asin(mitt.y), fokal = globe.canvas.clientHeight / (2 * Math.tan(fov * Math.PI / 360)), dist = globe.baseDist / zoom;
+        const topp = u => fokal * R * Math.sin(lp - lm - u) / (dist - R * Math.cos(lp - lm - u)) + hogt.figur.px[1] * 0.95; // pixlar över mitten av den fria ytan
+        let hog = 0.5;
+        for (let i = 0; i < 16; i++) { const u = (upp + hog) / 2; if (topp(u) > (f[1] - f[0]) / 2) upp = u; else hog = u; }
+        upp *= 180 / Math.PI;
       }
       return { lat: Math.asin(mitt.y) * 180 / Math.PI + upp, lon: lonAv(mitt), zoom, min, utanMarkorer: !!quiet || mots || rutter.some(r => r.figur) }; // händelsernas märken mitt på en bana ser ut som stationer, och skymmer en 3D-figur
     },
