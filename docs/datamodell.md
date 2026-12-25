@@ -943,7 +943,7 @@ När och var språk går att läsa, vilka som är släkt och hur några har föt
   - `event`: händelsens id i `events.json`; händelsen ska ha en punkt (`location`) att rita på.
   - `tragedy` (valfritt, bara `animation`): `true` när många människor dog i händelsen. Knappen heter då **Visa tid och plats** ([beslut 2026-12-24](beslut/2026-12-24-knapptext-vid-katastrofer.md)).
   - `type`: `pulse` (ringar som sprider sig från platsen och en stilla ring efteråt). `animation` är en scen med egen rörelse, se nedan. `reveal` och `portrait` finns inte än.
-  - `duration`: hur länge ringen spelas, i millisekunder (500–4000, för `animation` upp till 20 000). Efter tiden står en stilla markering kvar.
+  - `duration`: hur länge ringen spelas, i millisekunder (500–4000, för `animation` upp till 20 000 och för scenen `rutt` upp till 65 000, [beslut 2026-12-25](beslut/2026-12-25-resornas-tempo.md)). Efter tiden står en stilla markering kvar.
   - `replay`: om ögonblicket går att spela om (knappen heter då Spela om ögonblicket i stället för att vara inaktiv).
 - Prototypens tre händelser, från tre världsdelar: `cheopspyramiden` (Giza, Afrika), `terrakottaarmen` (Lintong vid Xi'an, Asien) och `apollo-11` (Kennedy Space Center, Nordamerika). Apollo 11 har också Visa på månen (`rymd.json`); de två knapparna ligger bredvid varandra.
 - **Typen `animation`** (#4739, [beslut 2026-12-24](beslut/2026-12-24-animationer-ramverk-4739.md), guide i [animationer.md](animationer.md)) spelas bara i provläget `?prova=animationer`. Rörelsen är en faktauppgift och följer källpolicyn. Fälten nedan är obligatoriska för animationer, utom `track`, och får inte finnas på de andra typerna:

@@ -27,7 +27,7 @@ test('Titanic 1912: utredningarnas tider och läge, stegen följer klockan, och 
 test('Kollisionen på nära håll: två streck åt babord, styrbords bog mot isen, och aldrig genom den (#4904)', () => {
   const m = animationer.find(x => x.event === 'titanic-sjunker'), { collision } = las(m.track), HALV = 0.052;
   assert.ok(collision > m.steps[4].at && collision < m.steps[5].at - 4000); // texten säger 23.40 när det händer, och kameran hinner ut igen
-  assert.ok(m.steps[5].at - m.steps[4].at >= 4500 && m.duration <= 30000);
+  assert.ok(m.steps[5].at - m.steps[4].at >= 4500);
   assert.equal(girVid(-10).gir, 0);
   assert.ok(Math.abs(girVid(0).gir * 180 / Math.PI - 22.5) < 1e-9); // två streck
   // Isens närmaste punkt ligger i origo: hur långt fram på fartyget, och hur långt från skrovets styrbordssida
