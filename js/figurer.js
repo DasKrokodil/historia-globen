@@ -605,11 +605,16 @@ export function createFigurer(app, { bara = null } = {}) {
   const knappar = document.createElement('span'); // hålls ihop på en rad på mobil
   valj.append(ui('prova.figurer.wanderer'), knappar);
   const visaForslag = bokstav => {
-    for (const d of forslag?.delar ?? []) slang(d.mesh);
+    for (const d of forslag?.delar ?? []) { slang(d.mesh); slang(d.skugga); }
     const [lon, lat] = VANDRARE_PLATS;
     forslag = bokstav ? { bokstav, delar: [[VANDRARE_PLATS, VANDRARE_PX], [VANDRARE_LITEN_PLATS, VANDRARE_LITEN]].map(([p, px]) => ({ mesh: new THREE.Group(), pos: latLonToVec3(p[1], p[0], R * 1.002), px })) } : null;
     if (forslag) {
-      for (const d of forslag.delar) { VANDRARE[`wanderer-${bokstav}`](d.mesh); grupp.add(d.mesh); }
+      for (const d of forslag.delar) {
+        VANDRARE[`wanderer-${bokstav}`](d.mesh);
+        d.skugga = new THREE.Group(); // ligger platt på klotet under skorna, så att figuren står på marken i stället för att sväva (#4906)
+        for (const [r, styrka] of [[0.42, 0.16], [0.33, 0.2], [0.23, 0.26]]) d.skugga.add(new THREE.Mesh(new THREE.CircleGeometry(r, 28), new THREE.MeshBasicMaterial({ color: 0x05080c, transparent: true, opacity: styrka, depthWrite: false })));
+        grupp.add(d.skugga, d.mesh);
+      }
       globe.flyTo(lat, lon + 1, 700);
     }
     for (const k of valj.querySelectorAll('button')) k.setAttribute('aria-pressed', String(k.dataset.forslag === forslag?.bokstav));
@@ -861,9 +866,12 @@ export function createFigurer(app, { bara = null } = {}) {
     }
     ritaStilla(px, skarmUpp);
     for (const d of forslag?.delar ?? []) {
-      stall(d.mesh, d.pos, skarmUpp, -0.55); // snett från sidan: käppen och packningen syns
-      d.mesh.scale.setScalar(px * d.px);
-      d.mesh.visible = globe.project(d.pos).facing > 0.05;
+      const normal = stall(d.mesh, d.pos, skarmUpp, -0.55), k = px * d.px; // snett från sidan: käppen och packningen syns
+      d.mesh.scale.setScalar(k);
+      d.mesh.position.addScaledVector(normal, 0.12 * k).addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(d.mesh.quaternion), -0.05 * k); // figuren lutar mot betraktaren: så mycket upp att den bakre skon inte skärs av klotet
+      d.skugga.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
+      d.skugga.position.copy(d.pos); d.skugga.scale.setScalar(k);
+      d.mesh.visible = d.skugga.visible = globe.project(d.pos).facing > 0.05;
     }
     for (let i = pulser.length - 1; i >= 0; i--) {
       const p = pulser[i], f = (nu - p.t0) / PULSE_MS;

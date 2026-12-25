@@ -1,11 +1,11 @@
 // Provläget 3D-figurer (#4901): tre förslag på en vandrare med käpp, A, B och C. DasKrokodil väljer ett, och först därefter byts figuren i
-// animationerna. Samma regler som i figurer.js: +y upp, +z fram, basen i y = 0. Spelpjäser utan ansikte, som krigartyperna: en resenär i lång
-// klädnad, inte en verklig person. Kläderna är med flit allmänna och har inga tecken för ett visst folk eller en viss tro
+// animationerna. Samma regler som i figurer.js: +y upp, +z fram. Spelpjäser utan ansikte, som krigartyperna: en resenär i lång
+// klädnad, inte en verklig person. Ingen fotplatta: skorna är lägst, i y = 0,055, och skuggan på marken ritas av den som ställer ut figuren. Kläderna är med flit allmänna och har inga tecken för ett visst folk eller en viss tro
 // (docs/beslut/2026-12-25-vandrarfigur-forslag.md).
 import { THREE } from './globe.js';
 
 export function vandrare({ stenDel, stolpe, halvklot }) {
-  const HUD = 0xb08a5c, KAPP = 0x5a3b1e, SKO = 0x3b2813, LADER = 0x7a4e28, FOT = 0x8d8478;
+  const HUD = 0xb08a5c, KAPP = 0x5a3b1e, SKO = 0x3b2813, LADER = 0x7a4e28;
   /** Ett rör mellan två punkter, r vid a och r2 vid b. */
   const ror = (fig, a, b, r, farg, r2 = r, kant = false) => {
     const fran = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(fran);
@@ -22,13 +22,11 @@ export function vandrare({ stenDel, stolpe, halvklot }) {
     return m;
   };
   const sko = (fig, x, z) => klot(fig, 0.075, SKO, x, 0.1, z, [0.85, 0.6, 1.5]);
-  const platta = fig => stenDel(fig, stolpe(0.38, 0.4, 0.06, 24), FOT, 0, 0.03, 0);
 
   return {
     // A, den stadige: spelpjäsens proportioner, lång klädnad med skärp, väska på en rem över axeln och en rak käpp i manshöjd
     'wanderer-a'(fig) {
       const drakt = 0x3f6f73, ljus = 0xe8d9b4;
-      platta(fig);
       sko(fig, -0.1, 0.17); sko(fig, 0.11, -0.03);
       svarv(fig, [[0.27, 0.12], [0.235, 0.34], [0.17, 0.62], [0.2, 0.86], [0.16, 0.96], [0.06, 1.0]], drakt);
       stenDel(fig, stolpe(0.182, 0.182, 0.055, 18), LADER, 0, 0.63, 0, false); // skärpet
@@ -45,7 +43,6 @@ export function vandrare({ stenDel, stolpe, halvklot }) {
     // B, den långe: smal och framåtlutad i ett långt steg, mantel med uppfälld huva, bylte på ryggen och en lång käpp framför sig
     'wanderer-b'(fig) {
       const mantel = 0x7d3f2c, drakt = 0xd9c394;
-      platta(fig);
       ror(fig, [-0.07, 0.6, 0.02], [-0.1, 0.13, 0.24], 0.07, drakt, 0.05); ror(fig, [0.07, 0.6, 0], [0.1, 0.15, -0.22], 0.07, drakt, 0.05);
       sko(fig, -0.1, 0.28); sko(fig, 0.1, -0.2);
       const kropp = new THREE.Group(); // allt ovanför höften lutar framåt
@@ -65,7 +62,6 @@ export function vandrare({ stenDel, stolpe, halvklot }) {
     // C, den lille: stort huvud och kort kropp, bredbrättad hatt, stor packning med hoprullad filt och en kort käpp med krok
     'wanderer-c'(fig) {
       const drakt = 0x5c7a3c, hatt = 0xe2c27c, filt = 0xb5533a;
-      platta(fig);
       sko(fig, -0.13, 0.16); sko(fig, 0.13, 0.02);
       svarv(fig, [[0.31, 0.12], [0.29, 0.3], [0.23, 0.56], [0.2, 0.68], [0.08, 0.74]], drakt);
       stenDel(fig, stolpe(0.265, 0.275, 0.06, 18), LADER, 0, 0.42, 0, false);
