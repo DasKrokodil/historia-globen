@@ -24,6 +24,7 @@
         "iwm-jutland-timeline",
         "iwm-what-was-jutland",
         "jacar-yalu-1894",
+        "lex-karl-gustav-krigene",
         "natgeo-hittite-chariots",
         "schurger-lutzen-2015",
         "spalinger-kadesh-abydos",
@@ -6762,6 +6763,7 @@
         "wp-maratha-empire",
         "wp-marc-chagall-museum",
         "wp-march-1504-lunar-eclipse",
+        "wp-march-belts",
         "wp-march-first-movement",
         "wp-march-on-washington",
         "wp-marcinelle-mining-disaster",
@@ -8873,6 +8875,7 @@
         "wp-sv-sundsvallsstrejken",
         "wp-sv-sveg",
         "wp-sv-sveriges-jamstalldhetspolitik",
+        "wp-sv-taget-over-balt",
         "wp-sv-takern",
         "wp-sv-teaterkriget",
         "wp-sv-tisselskog",
@@ -14858,6 +14861,12 @@
       "license": "Riksantikvarieämbetet, K-samsök (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "raa-lamning-akermyra"
+      ]
+    },
+    {
+      "license": "Rättsläget inte kontrollerat (bara länkad som källa, ingen text kopierad)",
+      "sourceIds": [
+        "grimberg-1935"
       ]
     },
     {

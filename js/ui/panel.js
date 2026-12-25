@@ -29,9 +29,10 @@ function placeJumpHtml(jump) {
  * (Ögonblicket spelas, knappen är inte tryckbar men behåller fokus) och 'still' (Spela om ögonblicket när posten har replay,
  * annars Ögonblicket är spelat).
  */
-export function momentView(e, { state = 'idle', replay = true, animation = false, tragedy = false } = {}) {
+export function momentView(e, { state = 'idle', replay = true, animation = false, tragedy = false, battle = false } = {}) {
   if (animation && state === 'playing') return { text: ui('animation.stop'), label: ui('animation.stop'), disabled: false }; // en animation (#4739) går att stoppa
   const disabled = state === 'playing' || (state === 'still' && !replay);
+  if (battle && state === 'still' && replay) return { text: ui('moment.again'), label: ui('moment.againLabel', { title: t(e.title) }), disabled }; // ett slag som är slut (beslut 2026-12-25)
   // En animation över en händelse där många dog säger aldrig "Spela" (beslut 2026-12-24)
   if (tragedy) return { text: ui('moment.show'), label: ui('moment.showLabel', { title: t(e.title) }), disabled };
   const text = ui(state === 'playing' ? 'moment.playing' : state === 'still' ? (replay ? 'moment.replay' : 'moment.played') : 'moment.play');
