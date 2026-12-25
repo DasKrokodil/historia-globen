@@ -1216,6 +1216,111 @@
       ],
       "track": "data/animationer/slaget-vid-midway.json"
     },
+    {
+      "event": "diamantsutran-trycks",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "lindahall-diamond-sutra",
+        "bnf-jikji",
+        "mainz-gutenberg",
+        "gutenberg-gesellschaft",
+        "tomin-cetinje-oktoih",
+        "loc-juan-pablos",
+        "jvl-safed-1577",
+        "loc-doctrina-christiana",
+        "loc-eliot-bible",
+        "fenger-1845-trankebar",
+        "ghis-ziegenbalg",
+        "iranica-litografi",
+        "iranica-cap"
+      ],
+      "events": [
+        "diamantsutran-trycks",
+        "jikji",
+        "gutenberg",
+        "cetinje-oktoih-trycks-1494",
+        "forsta-boktryckeriet-i-amerika",
+        "tryckpressen-i-safed-1577",
+        "doctrina-christiana-manila-1593",
+        "eliotbibeln-pa-massachusett-1663",
+        "tamilska-nya-testamentet-tranquebar-1714",
+        "kaghaz-e-akhbar-forsta-tidningen-i-iran-1837"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval. En plats tänds det år då ett tryck är daterat eller en tryckpress börjar arbeta där. Det är ofta inte det tidigaste trycket på orten eller i landet, och äldre tryck utan datum finns. Diamantsutran hittades vid Dunhuang; punkten visar fyndplatsen, inte var den trycktes. För Mainz är 1440 en konvention: källorna visar Gutenberg i Strasbourg till 1444 och hans tryck i Mainz från omkring 1450. I Tranquebar trycktes en del av Nya testamentet 1714 och resten till 1715. I Iran trycktes en bok i Isfahan redan 1638. Åren går olika fort.",
+        "en": "The dots are a selection. A place lights up in the year a printed work is dated or a printing press starts working there. It is often not the earliest printing in the place or country, and there are older undated prints. The Diamond Sutra was found near Dunhuang; the dot shows where it was found, not where it was printed. For Mainz, 1440 is a convention: the sources show Gutenberg in Strasbourg until 1444 and his printing in Mainz from around 1450. In Tranquebar, part of the New Testament was printed in 1714 and the rest by 1715. In Iran, a book was printed in Isfahan as early as 1638. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl. Ein Ort leuchtet in dem Jahr auf, auf das ein Druck datiert ist oder in dem dort eine Druckerpresse zu arbeiten beginnt. Oft ist es nicht der früheste Druck des Ortes oder Landes, und es gibt ältere Drucke ohne Datum. Das Diamant-Sutra wurde bei Dunhuang gefunden; der Punkt zeigt den Fundort, nicht den Druckort. Für Mainz ist 1440 eine Konvention: Die Quellen belegen Gutenberg bis 1444 in Straßburg und seine Drucke in Mainz ab etwa 1450. In Tranquebar wurde ein Teil des Neuen Testaments 1714 gedruckt, der Rest bis 1715. Im Iran wurde schon 1638 in Isfahan ein Buch gedruckt. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección. Un lugar se ilumina el año en que está fechado un impreso o en que empieza a trabajar allí una imprenta. A menudo no es el impreso más temprano del lugar o del país, y hay impresos anteriores sin fecha. El Sutra del diamante se halló cerca de Dunhuang; el punto muestra el lugar del hallazgo, no el de impresión. Para Maguncia, 1440 es una convención: las fuentes sitúan a Gutenberg en Estrasburgo hasta 1444 y sus impresos en Maguncia desde hacia 1450. En Tranquebar, una parte del Nuevo Testamento se imprimió en 1714 y el resto hasta 1715. En Irán se imprimió un libro en Isfahán ya en 1638. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection. Un lieu s’allume l’année où un imprimé est daté ou celle où une presse commence à y fonctionner. Souvent, ce n’est pas l’imprimé le plus précoce du lieu ou du pays, et il existe des imprimés antérieurs non datés. Le Sutra du diamant a été trouvé près de Dunhuang ; le point montre le lieu de la découverte, pas celui de l’impression. Pour Mayence, 1440 est une convention : les sources situent Gutenberg à Strasbourg jusqu’en 1444 et ses imprimés à Mayence à partir d’environ 1450. À Tranquebar, une partie du Nouveau Testament fut imprimée en 1714 et le reste jusqu’en 1715. En Iran, un livre fut imprimé à Ispahan dès 1638. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "År 868 trycks Diamantsutran från träblock. Den hittas vid Dunhuang.",
+            "en": "In 868 the Diamond Sutra is printed from woodblocks. It is found near Dunhuang.",
+            "de": "868 wird das Diamant-Sutra mit Holzblöcken gedruckt. Fundort: Dunhuang.",
+            "es": "En 868 se imprime el Sutra del diamante, hallado cerca de Dunhuang.",
+            "fr": "En 868, on imprime le Sutra du diamant, trouvé près de Dunhuang."
+          }
+        },
+        {
+          "at": 4000,
+          "text": {
+            "sv": "I Cheongju trycks Jikji med lösa metalltyper. Gutenbergs press i Mainz brukar dateras till omkring 1440.",
+            "en": "In Cheongju, Jikji is printed with movable metal type. Gutenberg’s press in Mainz is often dated to about 1440.",
+            "de": "In Cheongju druckt man Jikji mit Metalllettern. Gutenbergs Presse in Mainz wird meist um 1440 datiert.",
+            "es": "En Cheongju se imprime el Jikji con tipos metálicos. La prensa de Gutenberg en Maguncia se fecha hacia 1440.",
+            "fr": "À Cheongju, le Jikji est imprimé en caractères métalliques. La presse de Gutenberg à Mayence est datée vers 1440."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "I Cetinje trycks en kyrkobok med kyrilliska bokstäver. I Mexico City startar Juan Pablos ett tryckeri.",
+            "en": "In Cetinje, a church book is printed in Cyrillic letters. In Mexico City, Juan Pablos starts a printing house.",
+            "de": "In Cetinje druckt man ein kyrillisches Kirchenbuch. In Mexiko-Stadt eröffnet Juan Pablos eine Druckerei.",
+            "es": "En Cetinje se imprime un libro litúrgico en cirílico. En México, Juan Pablos abre una imprenta.",
+            "fr": "À Cetinje, on imprime un livre liturgique en cyrillique. À Mexico, Juan Pablos ouvre une imprimerie."
+          }
+        },
+        {
+          "at": 15200,
+          "text": {
+            "sv": "I Safed trycks en bok på hebreiska. I Manila trycks en katekes på spanska och tagalog.",
+            "en": "In Safed, a book is printed in Hebrew. In Manila, a catechism in Spanish and Tagalog.",
+            "de": "In Safed druckt man ein hebräisches Buch, in Manila einen Katechismus auf Spanisch und Tagalog.",
+            "es": "En Safed se imprime un libro en hebreo; en Manila, un catecismo en español y tagalo.",
+            "fr": "À Safed, on imprime un livre en hébreu ; à Manille, un catéchisme en espagnol et en tagalog."
+          }
+        },
+        {
+          "at": 20000,
+          "text": {
+            "sv": "I Cambridge trycks Bibeln på urfolksspråket massachusett. I Tranquebar trycks Nya testamentet på tamil.",
+            "en": "In Cambridge, the Bible is printed in the Indigenous language Massachusett. In Tranquebar, the New Testament in Tamil.",
+            "de": "In Cambridge druckt man die Bibel in der indigenen Sprache Massachusett, in Tranquebar das Neue Testament auf Tamil.",
+            "es": "En Cambridge se imprime la Biblia en la lengua indígena massachusett; en Tranquebar, el Nuevo Testamento en tamil.",
+            "fr": "À Cambridge, on imprime la Bible en massachusett, langue autochtone ; à Tranquebar, le Nouveau Testament en tamoul."
+          }
+        },
+        {
+          "at": 26000,
+          "text": {
+            "sv": "I Teheran trycks en tidning med litografi, alltså stentryck.",
+            "en": "In Tehran, a newspaper is printed by lithography, that is, from stone.",
+            "de": "In Teheran druckt man eine Zeitung per Lithografie, also Steindruck.",
+            "es": "En Teherán se imprime un periódico con litografía, es decir, sobre piedra.",
+            "fr": "À Téhéran, on imprime un journal en lithographie, c’est-à-dire sur pierre."
+          }
+        }
+      ],
+      "track": "data/animationer/diamantsutran-trycks.json"
+    },
     {"event": "goddards-raket-auburn-1926", "type": "animation", "scene": "raket", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["nasa-goddard-1926", "clark-goddard-1926", "nps-goddard-launching-site"], "caption": {"sv": "Skissen är förstorad tiotusentals gånger. Flyktens höjd, avstånd och längd är skalenliga sinsemellan, men raketen är ritad dubbelt så stor. Bågens form, riktningen, farten, lågan och väntan före starten är förenklade. Flykten går i verklig tid.", "en": "The sketch is enlarged tens of thousands of times. The height, distance and length of the flight are to scale with each other, but the rocket is drawn twice as large. The shape of the arc, the direction, the speed, the flame and the wait before lift-off are simplified. The flight is in real time.", "de": "Die Skizze ist Zehntausende Male vergrößert. Höhe, Weite und Länge des Flugs sind untereinander maßstäblich, die Rakete ist aber doppelt so groß gezeichnet. Bogenform, Richtung, Geschwindigkeit, Flamme und die Wartezeit vor dem Abheben sind vereinfacht. Der Flug läuft in Echtzeit.", "es": "El dibujo está ampliado decenas de miles de veces. La altura, la distancia y la longitud del vuelo guardan la escala entre sí, pero el cohete está dibujado al doble de su tamaño. La forma del arco, la dirección, la velocidad, la llama y la espera antes del despegue están simplificadas. El vuelo va en tiempo real.", "fr": "Le croquis est agrandi des dizaines de milliers de fois. La hauteur, la distance et la longueur du vol sont à l’échelle entre elles, mais la fusée est dessinée deux fois plus grande. La forme de l’arc, la direction, la vitesse, la flamme et l’attente avant le décollage sont simplifiées. Le vol est en temps réel."}, "steps": [{"at": 0, "event": "goddards-raket-auburn-1926", "text": {"sv": "På en gård i Auburn har Robert Goddard ställt upp en drygt tre meter hög raket.", "en": "On a farm in Auburn, Robert Goddard has set up a rocket just over three metres tall.", "de": "Auf einer Farm in Auburn hat Robert Goddard eine gut drei Meter hohe Rakete aufgestellt.", "es": "En una granja de Auburn, Robert Goddard ha montado un cohete de algo más de tres metros.", "fr": "Dans une ferme d’Auburn, Robert Goddard a dressé une fusée d’un peu plus de trois mètres."}}, {"at": 4600, "text": {"sv": "Den drivs med bensin och flytande syre. Motorn sitter överst.", "en": "It runs on petrol and liquid oxygen. The engine is at the top.", "de": "Sie fliegt mit Benzin und flüssigem Sauerstoff. Das Triebwerk sitzt oben.", "es": "Funciona con gasolina y oxígeno líquido. El motor está arriba.", "fr": "Elle marche à l’essence et à l’oxygène liquide. Le moteur est en haut."}}, {"at": 8600, "text": {"sv": "Motorn tänds, men först står raketen kvar.", "en": "The engine lights, but at first the rocket stays put.", "de": "Das Triebwerk zündet, doch erst bleibt die Rakete stehen.", "es": "El motor se enciende, pero al principio el cohete no se mueve.", "fr": "Le moteur s’allume, mais la fusée reste d’abord immobile."}}, {"at": 11900, "text": {"sv": "Så lyfter den!", "en": "Then it lifts off!", "de": "Dann hebt sie ab!", "es": "¡Y despega!", "fr": "Puis elle décolle !"}}, {"at": 14400, "text": {"sv": "Den når 12,5 meters höjd och landar 56 meter bort.", "en": "It climbs 12.5 metres and lands 56 metres away.", "de": "Sie steigt 12,5 Meter hoch und landet 56 Meter weiter.", "es": "Sube 12,5 metros y cae a 56 metros de distancia.", "fr": "Elle monte à 12,5 mètres et retombe 56 mètres plus loin."}}, {"at": 17300, "text": {"sv": "Det är den första kända flygningen med flytande bränsle.", "en": "It is the first known flight of a liquid-fuelled rocket.", "de": "Es ist der erste bekannte Flug mit flüssigem Treibstoff.", "es": "Es el primer vuelo conocido con combustible líquido.", "fr": "C’est le premier vol connu avec un carburant liquide."}}], "track": "data/animationer/goddards-raket-auburn-1926.json"},
     {
       "event": "smittkoppor-utrotas", "type": "animation", "scene": "minne", "duration": 20000, "replay": true,
