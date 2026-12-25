@@ -118,6 +118,8 @@ function slat(fig, geo, struktur, x = 0, y = 0, z = 0) {
   return m;
 }
 const kurva = (punkter, n = 40) => new THREE.SplineCurve(punkter.map(([a, b]) => new THREE.Vector2(a, b))).getPoints(n);
+/** Ett tunt rep, en rå eller en åra mellan två eller flera punkter. */
+const lina = (fig, punkter, r, farg) => slat(fig, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(punkter.map(p => new THREE.Vector3(...p))), 12, r, 6), farg);
 /** En yta spänd över rader av punkter: skrov och segel. rader[i][j] = [x, y, z]. */
 function spand(rader) {
   const geo = new THREE.BufferGeometry(), m = rader[0].length, n = rader.length, plats = [], uv = [], hor = [];
@@ -288,10 +290,66 @@ export const MINNEN = {
     paMarken(fig);
     markskugga(fig, 1.6, 1.25, 0.03, 0.02);
   },
+  // Digerdöden: en galär, lång och låg, med en rad av åror och ett latinsegel. Ingen ombord
+  'galley'(fig) {
+    const TRA = yta('bordlaggning', '#5d4630', 1, (ctx, n, slump) => {
+      for (let y = 0; y < n; y += 26) { ctx.fillStyle = `rgba(${slump() > 0.5 ? '20,12,6' : '176,144,104'},${0.04 + slump() * 0.1})`; ctx.fillRect(0, y, n, 26); ctx.fillStyle = 'rgba(18,11,6,0.5)'; ctx.fillRect(0, y, n, 2); }
+    }), MAST = 0x3f3022, SEGEL = yta('segelduk', '#cdc2a6', 1, (ctx, n, slump) => {
+      flackar(ctx, n, slump, 24, ['rgba(80,66,44,0.05)', 'rgba(255,250,236,0.07)'], 40);
+      ctx.fillStyle = 'rgba(92,78,54,0.34)'; for (let x = 0; x < n; x += 21) ctx.fillRect(x, 0, 1.6, n);
+    });
+    // Skrovet: smalt, med språng i linjerna, spetsig för och uppdragen akter
+    const N = 28, halv = t => 0.088 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.13 + t * 0.87)), 0.62), rel = t => 0.13 + 0.13 * Math.pow(1 - t, 5) + 0.05 * Math.pow(t, 6), kol = t => 0.07 * Math.pow(1 - t, 6) + 0.075 * Math.pow(t, 9), xt = t => -0.72 + 1.4 * t;
+    slat(fig, spand([...Array(N + 1)].map((_, i) => { const t = i / N; return [...Array(13)].map((__, j) => { const v = (j / 12 - 0.5) * Math.PI; return [xt(t), rel(t) - (rel(t) - kol(t)) * Math.pow(Math.cos(v), 0.7), Math.sin(v) * halv(t)]; }); })), TRA);
+    slat(fig, spand([...Array(N + 1)].map((_, i) => { const t = i / N; return [-1, 0, 1].map(s => [xt(t), rel(t) - 0.016, s * halv(t) * 0.96]); })), korn('dack', '#8a7455', 3));
+    for (const s of [-1, 1]) {
+      lina(fig, [0, 0.12, 0.3, 0.5, 0.7, 0.88, 1].map(t => [xt(t), rel(t), s * halv(t)]), 0.006, MAST); // relingen
+      lina(fig, [[-0.47, 0.142, s * 0.118], [0.42, 0.142, s * 0.118]], 0.005, MAST); // utriggaren som årorna vilar på
+      for (let i = 0; i < 22; i++) { const x = -0.44 + i * 0.04; lina(fig, [[x, 0.15, s * 0.1], [x - 0.02, 0.085, s * 0.2], [x - 0.04, 0.01, s * 0.32]], 0.0026, 0x8a7350); }
+    }
+    lina(fig, [[0.64, 0.17, 0], [0.76, 0.185, 0], [0.88, 0.205, 0]], 0.007, MAST); // sporren
+    lina(fig, [[0.02, 0.1, 0], [0.02, 0.72, 0]], 0.009, MAST);
+    lina(fig, [[0.42, 0.1, 0], [0.45, 0.46, 0]], 0.007, MAST); // den mindre förmasten, med hopbundet segel
+    lina(fig, [[0.63, 0.27, 0.02], [0.45, 0.42, 0.02], [0.27, 0.6, 0.02]], 0.011, 0xa99d82);
+    const A = [0.36, 0.29, 0.03], B = [-0.46, 1.0, 0.03], C = [-0.43, 0.33, 0.1]; // latinseglet: rån från för till akter, och skothornet
+    lina(fig, [A, [-0.05, 0.645, 0.03], B], 0.007, MAST);
+    slat(fig, spand([...Array(17)].map((_, i) => { const u = i / 16; return [...Array(11)].map((__, j) => { const w = j / 10, buk = Math.sin(Math.PI * u) * Math.sin(Math.PI * Math.min(1, w * 0.85)); return [0, 1, 2].map(k => A[k] + (B[k] - A[k]) * u + (C[k] - B[k]) * u * w + (k === 2 ? 0.1 * buk : 0)); }); })), SEGEL);
+    for (const [p, q] of [[[0.02, 0.7, 0], [-0.34, 0.16, 0.07]], [[0.02, 0.7, 0], [0.38, 0.15, -0.06]], [C, [-0.58, 0.2, 0.05]]]) lina(fig, [p, q], 0.0018, 0x4b3b2a); // riggen
+    paMarken(fig);
+    markskugga(fig, 1.75, 0.8, 0.02, 0.02);
+  },
+  // Spanska sjukan: ett förenklat influensavirus, en rundad kropp tätt täckt av två sorters taggar
+  'flu-virus'(fig) {
+    const mitt = new THREE.Vector3(0, 0.56, 0), n = 190, upp = new THREE.Vector3(0, 1, 0), m4 = new THREE.Matrix4(), ett = new THREE.Vector3(1, 1, 1);
+    slat(fig, new THREE.SphereGeometry(0.37, 48, 32), korn('hinna', '#77807a', 3), 0, 0.56, 0);
+    const sorter = [[], []];
+    for (let i = 0; i < n; i++) {
+      const y = 1 - 2 * (i + 0.5) / n, r = Math.sqrt(1 - y * y), v = i * 2.39996 + Math.sin(i * 12.9) * 0.05;
+      sorter[i % 5 === 2 ? 1 : 0].push(new THREE.Vector3(Math.cos(v) * r, y, Math.sin(v) * r)); // ungefär var femte tagg är den andra sorten, med bred topp
+    }
+    const profiler = [[[0.007, 0], [0.008, 0.04], [0.016, 0.07], [0.019, 0.1], [0.013, 0.122], [0.001, 0.128]], [[0.005, 0], [0.005, 0.07], [0.022, 0.082], [0.026, 0.098], [0.018, 0.112], [0.001, 0.115]]];
+    sorter.forEach((riktningar, k) => {
+      const mat = new THREE.MeshLambertMaterial({ color: [0x59686a, 0x9a8259][k], emissive: 0x0c0907 }), taggar = new THREE.InstancedMesh(new THREE.LatheGeometry(kurva(profiler[k], 12), 9), mat, riktningar.length);
+      riktningar.forEach((ut, i) => taggar.setMatrixAt(i, m4.compose(mitt.clone().addScaledVector(ut, 0.365), new THREE.Quaternion().setFromUnitVectors(upp, ut), ett)));
+      taggar.computeBoundingSphere(); fig.add(taggar);
+    });
+    paMarken(fig);
+    markskugga(fig, 0.95, 0.6, 0.03, 0.02);
+  },
+  // Bantuexpansionen: lerkärl av urewetyp med avfasad mynning, streckad hals, band på buken och grop i bottnen
+  'dimple-pot'(fig) {
+    // Bränd lera: ojämn färg, mörkare fläckar från elden
+    const LERA = korn('lera', '#85604a', 2), RIST = 0x55392a;
+    slat(fig, new THREE.LatheGeometry([...kurva([[0.01, 0.1], [0.1, 0.055], [0.27, 0.14], [0.4, 0.34], [0.415, 0.5], [0.33, 0.66], [0.255, 0.75], [0.25, 0.8], [0.3, 0.9]], 56), ...[[0.33, 0.95], [0.325, 0.985], [0.3, 0.99], [0.255, 0.93], [0.21, 0.8]].map(p => new THREE.Vector2(...p))], 64), LERA);
+    for (const [r, y] of [[0.4145, 0.43], [0.4175, 0.465], [0.4145, 0.5], [0.404, 0.535]]) slat(fig, new THREE.TorusGeometry(r, 0.0045, 5, 64), RIST, 0, y, 0).rotation.x = Math.PI / 2; // ristade band
+    for (let i = 0; i < 44; i++) { const v = i / 44 * Math.PI * 2; slat(fig, lada(0.006, 0.085, 0.006), RIST, Math.sin(v) * 0.257, 0.79, Math.cos(v) * 0.257).rotation.set(0, v, 0.45, 'YXZ'); }
+    paMarken(fig);
+    markskugga(fig, 1.05, 0.75, 0.04, 0.02);
+  },
 };
 
-const BREDD = { 'camp-gatehouse': 240, 'corner-tower-fort': 130, 'dome-ruin': 145 }, HOJD = 110, HOJD_LAG = 60, LUFT = 15; // figurens största bredd (annars 176, med skuggan) och höjd på skärmen, höjden på en låg mobil, och avståndet från punkten upp till den, px
-const SMAL = { 'camp-gatehouse': 158 / 214 }; // så mycket mindre är figuren på smal skärm (annars 120 / 176)
+const BREDD = { 'camp-gatehouse': 240, 'corner-tower-fort': 130, 'dome-ruin': 145, galley: 105, 'flu-virus': 95, 'dimple-pot': 75 }, HOJD = 110, HOJD_LAG = 60, LUFT = 15; // figurens största bredd (annars 176, med skuggan) och höjd på skärmen, höjden på en låg mobil, och avståndet från punkten upp till den, px
+const SMAL = { 'camp-gatehouse': 158 / 214, galley: 0.5 }; // så mycket mindre är figuren på smal skärm (annars 120 / 176)
 /**
  * Figuren i ett stilla minne, vid platsen at ([lon, lat]), eller dx pixlar bredvid den när den annars skulle täcka en annan plats. Ger funktionen som ställer den (med punkter()), eller null om formen inte finns här. Den är lika stor på
  * skärmen i varje fönster och vänd mot platsen dit scenens kamera ska, inte mot klotets läge just nu, så att den aldrig rör sig.
@@ -302,7 +360,9 @@ export function stillByggnad({ globe, grupp, form, at, dx = 0, kamera, smal }) {
   MINNEN[form](hus);
   grupp.add(hus);
   const { min, max } = new THREE.Box3().setFromObject(hus), topp = max.y, bredd = BREDD[form] ?? 176;
-  const stall = () => {
+  const stall = (synlig = true) => {
+    hus.visible = synlig;
+    if (!synlig) return;
     const { lat, lon } = kamera(), k = smal() ? SMAL[form] ?? 120 / 176 : 1, storlek = Math.min(bredd / (max.x - min.x), (smal() && globe.canvas.clientHeight < 720 ? HOJD_LAG : HOJD) / topp), px = 2 * Math.tan(globe.camera.fov * Math.PI / 360) * (globe.camera.position.z - R) / (globe.canvas.clientHeight || 1);
     const mot = latLonToVec3(lat, lon).normalize(), skarmUpp = new THREE.Vector3(0, 1, 0).addScaledVector(mot, -mot.y).normalize();
     const upp = mot.clone().multiplyScalar(0.3).add(skarmUpp).normalize(), fram = mot.clone().addScaledVector(upp, -mot.dot(upp)).normalize();
@@ -315,6 +375,7 @@ export function stillByggnad({ globe, grupp, form, at, dx = 0, kamera, smal }) {
     hus.scale.setScalar(storlek * k * px * narmare);
     hus.updateMatrix();
   };
+  stall.synlig = () => hus.visible;
   /** Tornets topp och byggnadens fot på klotet, för proven. */
   stall.punkter = () => [topp, 0].map(y => new THREE.Vector3(0, y, 0).applyMatrix4(hus.matrix));
   return stall;

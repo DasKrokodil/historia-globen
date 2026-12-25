@@ -135,6 +135,7 @@ Meteorerna faller som parallella streck över den del av jorden där det är nat
 
 - `rows`: minut i världstid, punkten under radianten (latitud, longitud) och punkten under solen (latitud, longitud). `peak` är första, tätaste och sista minuten: strecken blir fler fram till den tätaste och färre efteråt.
 - Riktningen och natten är räknade. Var strecken faller, hur långa de är och hur många som syns är tecknat, och det ska stå i `caption`.
+- Några meteorer ritas som eldklot i 3D (`stjarna3d` i `js/figurer-himmel.js`). De finns också i slutbilden.
 
 ## Vågen: `vag`
 En våg från händelsens plats, för havet (`"medium": "sea"`) eller luften (`"air"`). En ny våg behöver bara en post och en fil i `data/animationer/`; tsunamin 1960, Indiska oceanen 2004, Tōhoku 2011, Hunga Tonga 2022 och Krakatau 1883 är förlagor.
@@ -217,6 +218,7 @@ För det som inte ska bli en rörelse. En punkt med namn, datum och klockslag t�
 - Vid lugn rörelse och i Platt karta visas alla stegens text på en gång, eftersom inget förlopp visas. På en låg mobil (under 720 px), och på mobil i ett minne med en figur och fler än två steg, visas bara den sista, så att platsen syns. Resten står då under Mer fakta och källor.
 - Lägg inte till ringar, sken, skakningar eller moln här.
 - **En stilla byggnad** ([beslut 2026-12-25](beslut/2026-12-25-stilla-byggnad-i-minnet-4904.md)): har händelsen fältet `figure` med en form ur `js/figurer-minnen.js` står byggnaden vid platsen från första bilden, med punkten framför och skylten under. Den rör sig aldrig. Bara byggnader med öppnad källa, aldrig människor, och bara när DasKrokodil har sagt ja till just det minnet (#4904). Texten om vad figuren är ligger i `animation.figure.<form>` i `data/ui/`. Auschwitz 1945 är förlagan.
+- **En figur i `spridning` och `omraden`** (samma beslut): spårets `figure` ställer en stilla figur på `at` (latitud, longitud) från månaden eller året `from`. Den rör sig inte över kartan, men vänds mot kameran när den glider.
 - **En figur per plats** ([beslut 2026-12-25](beslut/2026-12-25-figurer-stilla-minnen-4904.md)): `figure` på en plats i spårets `places` ställer figuren där i stället för vid den första raden. Behövs när minnet har flera platser, eller när det har `frame`. `figureDx` flyttar figuren åt sidan när den annars skulle täcka en annan plats eller en linje.
 
 Med `frame` i `track` visas ett litet område nära i scenen `minne` i stället för en del av världen, och då kan `line` rita en stilla linje (`js/animationer/linje.js`) och `areas` skriva namn på områden. Berlinmurens fall 1989 är förlagan. `approx` skriver klockslagen med cirka.

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const las = f => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
-const KLARA = ['asokas-inskrifter', 'lydiska-mynt', 'diamantsutran-trycks', 'kilskriften'];
+const KLARA = ['asokas-inskrifter', 'lydiska-mynt', 'diamantsutran-trycks', 'kilskriften', 'ulugh-begs-observatorium', 'forsta-landskampen-i-fotboll', 'olympiska-spelen', 'haffkines-pestvaccin-1897'];
 const byId = Object.fromEntries(JSON.parse(las('data/events.json')).events.map(e => [e.id, e]));
 const former = new Set(fs.readdirSync(new URL('../js/', import.meta.url)).filter(f => /^figurer.*\.js$/.test(f))
   .flatMap(f => [...las(`js/${f}`).matchAll(/^ {2,4}'?([a-z][a-z0-9-]*)'?\(fig[^)]*\) \{/gm)].map(m => m[1])));

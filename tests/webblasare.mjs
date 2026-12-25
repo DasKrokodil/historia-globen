@@ -4026,6 +4026,7 @@ async function run(browser, vp) {
             if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id}: sidledsrullning`);
             // Figuren syns på riktigt: den ligger i den fria ytan (inte under en panel), och där finns både brickans mörka botten och den ljusa siluetten
             // Klockan står still medan bilden tas, så att provet mäter samma bildruta även på en långsam maskin
+            if (skepp3d.has(id)) await tp.waitForTimeout(1000); // skeppet vänder just efter stegbytet och syns då rakt framifrån en kort stund
             await tp.evaluate(() => { window.frysTid = performance.now(); });
             await tp.waitForTimeout(500);
             const [fx, fy] = await tp.evaluate(() => { const c = document.getElementById('globe-canvas'), r = c.getBoundingClientRect(), [x, y] = (c.dataset.figurer || '').split(' ')[0].split(',').map(Number); return [x + r.x, y + r.y]; });
@@ -4282,8 +4283,11 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Provläget Animationer: figurerna i de stilla minnena syns under sidhuvudet också med minskad rörelse, och skyltarna täcker dem inte (#4904)', async () => {
-    for (const id of ['berlinmurens-fall', 'sydafrikas-forsta-fria-val', 'smittkoppor-utrotas', 'atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'folkmordet-i-kambodja', 'atlantiska-slavhandeln']) {
+  for (const [vilka, ids] of [
+    ['figurerna i de stilla minnena', ['berlinmurens-fall', 'sydafrikas-forsta-fria-val', 'smittkoppor-utrotas', 'atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'folkmordet-i-kambodja', 'atlantiska-slavhandeln']],
+    ['figurerna i spridningarna', ['digerdoden', 'spanska-sjukan', 'bantuexpansionen']],
+  ]) await check(`Provläget Animationer: ${vilka} syns under sidhuvudet också med minskad rörelse, och skyltarna täcker dem inte (#4904)`, async () => {
+    for (const id of ids) {
       const { tp, tctx, errs } = await touchPage();
       try {
         await tp.emulateMedia({ reducedMotion: 'reduce' });
