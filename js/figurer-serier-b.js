@@ -286,9 +286,8 @@ export function serierB() {
       };
       murtegel().wrapS = murtegel().wrapT = THREE.RepeatWrapping;
       const T = 0.045;
-      for (const [b, h, d, x, z] of [[0.86, 0.36, T, -0.1, -0.5], [T, 0.24, 0.6, -0.51, -0.2], [T, 0.36, 0.6, 0.31, -0.2], [0.45, 0.24, T, -0.305, 0.08], [0.27, 0.36, T, 0.195, 0.08], [T, 0.32, 0.56, 0.03, -0.21], [0.5, 0.58, 0.28, -0.28, -0.383]]) mur(b, h, d, x, z);
-      mjukDel(fig, lada(0.14, 0.3, 0.02), 0x2d231a, -0.01, 0.15, 0.05); mjukDel(fig, lada(0.2, 0.025, 0.055), TRA, -0.01, 0.312, 0.08); // dörren mot gatan
-      mur(0.18, 0.07, T, -0.01, 0.08).position.y = 0.36 - 0.035;
+      for (const [b, h, d, x, z] of [[0.86, 0.36, T, -0.1, -0.5], [T, 0.24, 0.6, -0.51, -0.2], [T, 0.36, 0.6, 0.31, -0.2], [0.5, 0.24, T, -0.28, 0.08], [0.36, 0.36, T, 0.15, 0.08], [T, 0.32, 0.56, 0.03, -0.21], [0.5, 0.58, 0.28, -0.28, -0.383]]) mur(b, h, d, x, z);
+      mjukDel(fig, lada(0.02, 0.19, 0.12), 0x2d231a, -0.526, 0.095, -0.08); mjukDel(fig, lada(0.055, 0.02, 0.18), TRA, -0.52, 0.2, -0.08); // dörren mot sidogränden
       mjukDel(fig, lada(0.34, 0.025, 0.63), 0x9c8a68, 0.18, 0.37, -0.21); mjukDel(fig, lada(0.54, 0.025, 0.32), 0x9c8a68, -0.28, 0.59, -0.383); // platta tak, två våningar bakom den öppna gården
       for (const x of [-0.4, -0.18]) mjukDel(fig, lada(0.06, 0.09, 0.01), 0x2d231a, x, 0.45, -0.242); // gluggar mot gården
       for (let i = 0; i < 6; i++) ror(fig, [0.345, 0.34, -0.45 + i * 0.09], [0.365, 0.34, -0.45 + i * 0.09], 0.012, TRA);
@@ -296,9 +295,9 @@ export function serierB() {
       for (let i = 0; i < p.count; i++) uv.setXY(i, uv.getX(i) * 2, p.getY(i) / 0.36 + (i % 4 > 1 ? 0.1 : 0));
       mjukDel(fig, brunn, 0, 0.36, 0, 0.33, murtegel()).material.side = THREE.DoubleSide;
       mjukDel(fig, stolpe(0.115, 0.115, 0.01, 24), 0x2a3a3c, 0.36, 0.06, 0.33);
-      for (const z of [0.19, 0.3]) mur(0.7, 0.05, 0.03, -0.2, z); // avloppet längs gatan, med några täckstenar avlyfta
+      for (const z of [0.19, 0.3]) mur(0.7, 0.028, 0.03, -0.2, z); // avloppet längs gatan, med några täckstenar avlyfta
       mjukDel(fig, lada(0.7, 0.012, 0.08), 0x3b352a, -0.2, 0.006, 0.245);
-      for (const [i, x] of [-0.49, -0.38, -0.27, -0.06, 0.05].entries()) mjukDel(fig, lada(0.1, 0.022, 0.16), i % 2 ? 0x94866c : 0x877a62, x, 0.061, 0.245).rotation.y = (i % 3 - 1) * 0.05;
+      for (const [i, x] of [-0.49, -0.38, -0.27, -0.06, 0.05].entries()) mjukDel(fig, lada(0.1, 0.022, 0.16), i % 2 ? 0x94866c : 0x877a62, x, 0.039, 0.245).rotation.y = (i % 3 - 1) * 0.05;
     },
     // Jordbrukets början: några ax av emmervete med smala småax i två rader och långa borst
     'grain-ear'(fig) {
@@ -332,7 +331,7 @@ export function serierB() {
       const obj = mjukDel(fig, new THREE.LatheGeometry([[0.05, 0], [0.05, 0.06], [0.042, 0.065], [0.042, 0.12], [0.052, 0.125], [0.052, 0.15], [0.038, 0.15], [0.034, 0.12]].map(([r, y]) => new THREE.Vector2(r, y)), 28), MASSING, -0.05, Y + 0.24, 0.146); obj.rotation.x = Math.PI / 2; obj.material.side = THREE.DoubleSide;
       mjukDel(fig, new THREE.CircleGeometry(0.036, 20), 0x1f2a30, -0.05, Y + 0.24, 0.27);
       for (const y of [0.1, 0.32]) mjukDel(fig, lada(0.006, 0.035, 0.07), MASSING, 0.213, Y + y, -0.08); // gångjärnen
-      ror(fig, [0.2, Y + 0.2, 0.03], [0.27, Y + 0.2, 0.03], 0.012, MASSING); ror(fig, [0.265, Y + 0.2, 0.03], [0.265, Y + 0.09, 0.1], 0.008, JARN); ror(fig, [0.26, Y + 0.09, 0.1], [0.335, Y + 0.09, 0.1], 0.015, MORKT); // veven
+      ror(fig, [-0.06, Y + 0.17, -0.14], [-0.06, Y + 0.17, -0.2], 0.012, MASSING); ror(fig, [-0.06, Y + 0.17, -0.19], [-0.29, Y + 0.13, -0.19], 0.009, JARN); ror(fig, [-0.29, Y + 0.13, -0.18], [-0.29, Y + 0.13, -0.27], 0.016, MORKT); // veven på baksidan
     },
   };
 }
