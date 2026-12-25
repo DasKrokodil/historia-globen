@@ -57,7 +57,20 @@
           "title": "troll, Store norske leksikon",
           "url": "https://snl.no/troll"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/troll-kittelsen-1906.webp",
+        "width": 671,
+        "height": 960,
+        "caption": {
+          "sv": "Skogstroll. Theodor Kittelsen, 1906.",
+          "en": "Forest troll. Theodor Kittelsen, 1906."
+        },
+        "credit": "Theodor Kittelsen / Nasjonalmuseet, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Theodor_Kittelsen_-_Forest_Troll_-_NG.K%26H.B.03222_-_National_Museum_of_Art,_Architecture_and_Design.jpg",
+        "checked": "2026-12-25"
+      }
     },
     {
       "id": "nacken",
@@ -115,7 +128,20 @@
           "title": "Tomtegubbe, Institutet för språk och folkminnen",
           "url": "https://www.isof.se/folkminnen/kunskapsbanker-och-webbutstallningar/kunskapsbanker-folkminnen/lar-dig-mer-om-vasen-i-folktron/vasengalleriet/tomtegubbe"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/tomtar-nystrom-1899.webp",
+        "width": 657,
+        "height": 960,
+        "caption": {
+          "sv": "Julkort av Jenny Nyström, omkring 1899. Det här är jultomtar och inte gårdstomten.",
+          "en": "Christmas card by Jenny Nyström, about 1899. These are Christmas tomtar, not the farm tomte."
+        },
+        "credit": "Jenny Nyström / Nasjonalbiblioteket, Wikimedia Commons (bearbetning: Adam Cuerden)",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Julemotiv_tegnet_av_Jenny_Nystr%C3%B8m_(24207693358).jpg",
+        "checked": "2026-12-25"
+      }
     },
     {
       "id": "baba-jaga",
@@ -148,7 +174,20 @@
           "title": "Baba Yaga, EBSCO Research Starters",
           "url": "https://www.ebsco.com/research-starters/literature-and-writing/baba-yaga"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/baba-jaga-bilibin-1900.webp",
+        "width": 749,
+        "height": 960,
+        "caption": {
+          "sv": "Baba Jaga i sin mortel. Ivan Bilibins bild till sagan om Vasilisa den vackra, 1900.",
+          "en": "Baba Yaga in her mortar. Ivan Bilibin’s picture for the tale of Vasilisa the Beautiful, 1900."
+        },
+        "credit": "Ivan Bilibin / Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Bilibin._Baba_Yaga.jpg",
+        "checked": "2026-12-25"
+      }
     },
     {
       "id": "kappa",
@@ -243,7 +282,20 @@
           "title": "Simorḡ, Encyclopaedia Iranica",
           "url": "https://www.iranicaonline.org/articles/simorg"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/simorg-shahname-1330.webp",
+        "width": 504,
+        "height": 714,
+        "caption": {
+          "sv": "Zal i Simorgs bo. Målning ur en handskrift av Shahname, omkring 1330–1340. Utsnitt.",
+          "en": "Zal in the Simorgh’s nest. Painting from a manuscript of the Shahnameh, about 1330–1340. Detail."
+        },
+        "credit": "The Metropolitan Museum of Art / Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:%22Zal_in_the_Simurgh%27s_Nest%22,_Folio_from_a_Shahnama_(Book_of_Kings)_MET_DP108551.jpg",
+        "checked": "2026-12-25"
+      }
     },
     {
       "id": "jackalope",
@@ -334,7 +386,20 @@
           "title": "hulder, Store norske leksikon",
           "url": "https://snl.no/hulder"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/huldra-kittelsen-1892.webp",
+        "width": 960,
+        "height": 719,
+        "caption": {
+          "sv": "Huldra. Theodor Kittelsens teckning till boken Troldskab, 1891–1892.",
+          "en": "Huldra. Theodor Kittelsen’s drawing for the book Troldskab, 1891–1892."
+        },
+        "credit": "Theodor Kittelsen / Nasjonalmuseet, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Theodor_Kittelsen_-_Huldra_-_The_Wood_Nymph_-_NG.K%26H.B.06921_-_National_Museum_of_Art,_Architecture_and_Design.jpg",
+        "checked": "2026-12-25"
+      }
     },
     {
       "id": "maran",
@@ -458,7 +523,20 @@
           "title": "Ammut, The Global Egyptian Museum",
           "url": "https://www.globalegyptianmuseum.org/glossary.aspx?id=58"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/ammut-budge-1895.webp",
+        "width": 960,
+        "height": 859,
+        "caption": {
+          "sv": "Ammut väntar under vågen när hjärtat vägs. Teckning ur E. A. Wallis Budges bok The Book of the Dead, 1895.",
+          "en": "Ammut waits beneath the scales as the heart is weighed. Drawing from E. A. Wallis Budge’s The Book of the Dead, 1895."
+        },
+        "credit": "E. A. Wallis Budge / Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Ma_Tho_Am.jpg",
+        "checked": "2026-12-25"
+      }
     },
     {
       "id": "caleuche",

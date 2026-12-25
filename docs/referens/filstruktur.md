@@ -345,6 +345,7 @@ audio/                ljudklipp till händelser, <händelse-id>-<n>.mp3, mono, u
 audio/ord/            uttal till språklabbets ord, <ord>-<språk>.mp3, bara public domain, CC0 och CC BY (#4666)
 images/arter/         bilder till artkorten: <id>-fossil.webp och <id>-tolkning.webp (märkt rekonstruktion) (#3728)
 images/jordens/       bilder till släkten och händelser i jordens historia, <id>.webp, 800 × 600 (#3776); läses inte av appen än
+images/vasen/         gamla bokbilder till provläget Väsen, med licens i data/prova-vasen.json; bara i bygget för dev (#5019)
 images/licenses.json  genererat register över händelsebildernas licenser (#393)
 images/karta/         kartbilder till upptäcktsvyn (public domain, ur gamla kartor) och terrängskivorna terrang-<plats>.webp för platsens karta (Natural Earth, #2703)
 images/lager/         bildlagrens bilder: nattljus 2016 (NASA), istidens kust, en bild per modellsteg 10 000–80 000 år sedan (#1096), odlad mark ur HYDE 3.2.1, en PNG per tidssteg (#3452), och Ortelius världskarta 1570 inpassad på globen, 4096 och 2048 bildpunkter bred (#2694)

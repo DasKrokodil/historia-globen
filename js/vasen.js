@@ -127,11 +127,13 @@ export async function createVasen(app) {
     visa(`${huvud(false)}<div class="prova-myt-text"><p>${esc(u('intro'))}</p><ul>${poster.map(({ b }) => `<li><button type="button" data-id="${esc(b.id)}"><b>${esc(t(b.name))}</b><small>${esc(t(b.place))}</small></button></li>`).join('')}</ul></div>`);
     for (const k of dialog.querySelectorAll('[data-id]')) k.addEventListener('click', () => kort(poster.find(p => p.b.id === k.dataset.id)));
   }
+  /** Den gamla bilden ur en bok eller handskrift, med upphovsperson, licens och länk till filsidan. */
+  const bokbild = p => (p ? `<figure class="prova-vasen-bok"><img src="${esc(p.file)}" width="${p.width}" height="${p.height}" alt="${esc(t(p.caption))}" loading="lazy"><figcaption>${esc(t(p.caption))} <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.credit)}</a>, ${esc(p.license)}</figcaption></figure>` : '');
   function kort({ b }) {
     const rv = REVIEW[b.review] ?? REVIEW.draft;
     oppet = b.id;
     visa(`${huvud(true)}<article class="prova-myt-text"><div class="prova-vasen-bild" data-bild></div><p class="prova-myt-tid">${esc(t(b.place))}</p><h3 tabindex="-1">${esc(t(b.name))}</h3>
-      <h4>${esc(u('tale'))}</h4><p>${esc(t(b.tale))}</p><h4>${esc(u('origin'))}</h4><p>${esc(t(b.origin))}</p>${b.note ? `<p><em>${esc(t(b.note))}</em></p>` : ''}
+      <h4>${esc(u('tale'))}</h4><p>${esc(t(b.tale))}</p><h4>${esc(u('origin'))}</h4><p>${esc(t(b.origin))}</p>${b.note ? `<p><em>${esc(t(b.note))}</em></p>` : ''}${bokbild(b.picture)}
       <p class="prova-myt-kallor">${esc(ui('detail.source'))} ${b.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ')}</p>
       <p><span class="review-badge ${rv.cls}">${esc(reviewLabel(b.review, 'Texten'))}</span></p><button type="button" data-glob>${esc(u('show'))}</button></article>`);
     dialog.querySelector('[data-alla]').addEventListener('click', lista);
