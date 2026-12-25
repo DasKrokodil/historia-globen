@@ -3348,6 +3348,7 @@
         "wp-bidar",
         "wp-bidar-sultanate",
         "wp-bidoup-nui-ba",
+        "wp-bifurcated-needle",
         "wp-big-ben",
         "wp-big-delta",
         "wp-big-hole",
@@ -5251,6 +5252,7 @@
         "wp-hiragana",
         "wp-hirak-rajar-deshe",
         "wp-hiroshima-nagasaki",
+        "wp-hiroshima-peace-memorial",
         "wp-hisar-city",
         "wp-hisarlik",
         "wp-historic-centre-of-riga",
@@ -6880,6 +6882,7 @@
         "wp-nagapattinam",
         "wp-nagarakretagama",
         "wp-nagasaki",
+        "wp-nagasaki-peace-park",
         "wp-nagasaki-prefecture",
         "wp-nagoya",
         "wp-nahal-hemar",
@@ -7916,6 +7919,7 @@
         "wp-santiago",
         "wp-santo-domingo",
         "wp-sanxingdui",
+        "wp-sao-joao-baptista-de-ajuda",
         "wp-sao-paulo",
         "wp-sao-tome-and-principe",
         "wp-sapaean-kingdom",
@@ -9084,6 +9088,7 @@
         "wp-tunis",
         "wp-tunisia",
         "wp-tuntang",
+        "wp-tuol-sleng",
         "wp-tuong-lam",
         "wp-tupac-amaru",
         "wp-tupaia-navigator",
@@ -14445,6 +14450,7 @@
         "nasa-hubble-uppdrag",
         "nasa-iss-construction-20-years",
         "nasa-new-horizons",
+        "nasa-spaceplace-kometer",
         "nasa-sputnik-65-ar",
         "nasa-sputnik-historia",
         "nasa-sts-1",
@@ -14675,8 +14681,11 @@
         "ghp-dandi-march-1930",
         "hawaii-aviation-kingsford-smith",
         "landesdenkmalamt-bornholmer-strasse",
+        "landesdenkmalamt-niederkirchnerstrasse",
+        "nagasaki-atombombsmuseet-hypocentrum",
         "spiegel-jaeger-2009",
         "swopes-southern-cross-1928",
+        "tuol-sleng-museet-omradet",
         "unoosa-borovicka-chelyabinsk-2014"
       ]
     },
@@ -15521,6 +15530,12 @@
         "unesco-sodra-oland",
         "unesco-whc-19",
         "unesco-whc-decision-konso"
+      ]
+    },
+    {
+      "license": "© USHMM, begränsad användning (bara länkad, ingen text eller bild kopierad)",
+      "sourceIds": [
+        "ushmm-birkenau-entre"
       ]
     },
     {

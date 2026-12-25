@@ -9,7 +9,7 @@
 // (7) Stilla figurer (#4681, #4695): händelser med fältet figure får en figur i markörens ställe, högst MAX_STILLA samtidigt.
 // Hur de står på marken (lutning och skugga) ligger i js/figurer-mark.js (#4906).
 import { THREE, R, latLonToVec3 } from './globe.js';
-import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
+import { MINNEN } from './figurer-minnen.js';
 import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { ui } from './i18n.js';
 import { FARDER } from './figurer-farder.js';
@@ -18,13 +18,16 @@ import { uppfinningar } from './figurer-uppfinningar.js';
 import { skulpturer } from './figurer-skulpturer.js';
 import { uppfinningarA } from './figurer-uppf-a.js';
 import { restRymd } from './figurer-rest-rymd.js';
+import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
 import { restBygg } from './figurer-rest-bygg.js';
 import { restOvrigt } from './figurer-rest-ovrigt.js';
 import { restSaknade } from './figurer-rest-saknade.js';
 import { kanda } from './figurer-kanda.js';
 import { restUnder } from './figurer-rest-under.js';
+import { himmel } from './figurer-himmel.js';
 import { uppfinningarB } from './figurer-uppf-b.js';
 import { uppfinningarC } from './figurer-uppf-c.js';
+import { serierB } from './figurer-serier-b.js';
 import { rymdOchTeknik } from './figurer-rymd-och-teknik.js';
 import { krigare } from './figurer-krigare.js';
 import { karnkraftverk } from './figurer-kraftverk.js';
@@ -117,31 +120,6 @@ export const FORMER = {
     for (let i = 0; i < 9; i++) stenDel(fig, lada(0.04, 0.03, 0.09), 0x1d150e, -0.4 + i * 0.1, 0.46, 0.4, false);
     for (const [x, z] of [[-0.42, 0.28], [0.42, 0.28], [-0.28, -0.5]]) stenDel(fig, stolpe(0.045, 0.03, 0.34, 8), lack, x, 0.17, z, false);
   },
-  pyramid(fig) {
-    const geo = new THREE.ConeGeometry(Math.SQRT1_2, 0.64, 4, 1);
-    geo.rotateY(Math.PI / 4);
-    geo.translate(0, 0.32, 0);
-    stenDel(fig, geo, 0xd9bd82);
-  },
-  // Stenring med liggande överstenar
-  'stone-circle'(fig) {
-    for (let i = 0; i < 10; i++) {
-      const v = i / 10 * Math.PI * 2, r = 0.42;
-      stenDel(fig, lada(0.13, 0.34, 0.09), 0xb9b4a6, Math.sin(v) * r, 0.17, Math.cos(v) * r).rotation.y = v;
-      if (i % 3 !== 2) {
-        const m = v + Math.PI / 10;
-        stenDel(fig, lada(0.28, 0.08, 0.1), 0xa9a496, Math.sin(m) * r * 0.97, 0.38, Math.cos(m) * r * 0.97).rotation.y = m;
-      }
-    }
-  },
-  // Fem tempeltorn på en terrass, det högsta i mitten
-  'temple-towers'(fig) {
-    stenDel(fig, lada(1.1, 0.14, 0.8), 0x9c8566, 0, 0.07, 0);
-    for (const [x, z, h] of [[0, 0, 0.66], [-0.33, 0.22, 0.42], [0.33, 0.22, 0.42], [-0.33, -0.22, 0.42], [0.33, -0.22, 0.42]]) {
-      stenDel(fig, stolpe(0.1, 0.11, h * 0.35, 8), 0xa89070, x, 0.14 + h * 0.175, z);
-      stenDel(fig, stolpe(0.015, 0.11, h * 0.65, 8), 0xb59c78, x, 0.14 + h * 0.675, z);
-    }
-  },
   // Kupolbyggnad utan minareter (händelsen gäller bygget på 500-talet)
   'domed-church'(fig) {
     stenDel(fig, lada(0.95, 0.3, 0.7), 0xd39a7c, 0, 0.15, 0);
@@ -161,23 +139,6 @@ export const FORMER = {
     for (const [x, z] of [[-0.46, -0.46], [0.46, -0.46], [-0.46, 0.46], [0.46, 0.46]]) {
       stenDel(fig, stolpe(0.035, 0.05, 0.62, 8), 0xf4efe4, x, 0.41, z);
       stenDel(fig, halvklot(0.055), 0xfbf7ee, x, 0.72, z, false);
-    }
-  },
-  // Moai: en hög stenfigur med framskjutande panna, näsa och haka, på en plattform
-  moai(fig) {
-    stenDel(fig, lada(0.8, 0.1, 0.45), 0x7f7568, 0, 0.05, 0);
-    stenDel(fig, stolpe(0.19, 0.26, 0.38, 6), 0x8f8270, 0, 0.29, 0);
-    stenDel(fig, lada(0.32, 0.46, 0.26), 0x9d8f7b, 0, 0.71, 0);
-    stenDel(fig, lada(0.36, 0.08, 0.12), 0x8a7d6a, 0, 0.86, 0.13);
-    stenDel(fig, lada(0.08, 0.22, 0.12), 0xa89a85, 0, 0.71, 0.16);
-    stenDel(fig, lada(0.22, 0.07, 0.08), 0x8a7d6a, 0, 0.53, 0.14);
-  },
-  // Stora Zimbabwe: koniskt stentorn innanför en böjd mur
-  'conical-tower'(fig) {
-    stenDel(fig, stolpe(0.13, 0.22, 0.7, 12), 0x9a917f, 0, 0.35, 0);
-    for (let i = 0; i < 11; i++) {
-      const v = Math.PI * 0.55 + i / 11 * Math.PI * 1.75; // muren går nästan runt, öppen snett framåt
-      stenDel(fig, lada(0.24, 0.26, 0.09), 0x877e6c, Math.sin(v) * 0.47, 0.13, Math.cos(v) * 0.47).rotation.y = v;
     }
   },
   // Aksum: hög, smal stele med rundad topp och falsk dörr nertill
@@ -546,6 +507,7 @@ for (const f of [
   restOvrigt,
   restUnder,
   restSaknade,
+  serierB,
   kanda,
   rymdOchTeknik,
   serierA,
@@ -554,6 +516,7 @@ const KRIGARE = krigare({ stenDel, lada, stolpe, halvklot }); // krigartyper: ra
 Object.assign(FORMER, KRIGARE);
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
+Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
 // En stor att granska och bredvid en i brickans storlek i resan (34 px), ute på Atlanten, där inga markörer täcker dem. Platsen betyder inget: det är bara där man granskar figuren
 const VANDRARE_PX = 88, VANDRARE_LITEN = 34, VANDRARE_PLATS = [-34, 24], VANDRARE_LITEN_PLATS = [-21, 24], VANDRARE_VRID = -0.55; // snett från sidan: käppen och säcken syns
 
@@ -597,6 +560,11 @@ export const VRIDNING = {
   'steam-engine': 0.2,
   'radio-masts': 0.2,
   'film-projector': 0.3,
+  'ghana-flag': 0.25,
+  'brazil-1822-flag': 0.25,
+  'signed-law': 0.25,
+  'petition-roll': 0.3,
+  cinematographe: 0.35,
   gears: 0.15,
   cow: 0.25,
   'sextant-arc': 0.15,
@@ -606,6 +574,9 @@ export const VRIDNING = {
   'rock-church': 0.6,
   stele: 0.3,
 };
+
+Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
+VRIDNING['camp-gatehouse'] = 0.22;
 
 /** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
 const FIGUR_PX = 34, FIGUR_MIN_PX = 20;
@@ -836,7 +807,8 @@ export function createFigurer(app, { bara = null } = {}) {
       if (aktiv && !s.aktiv) s.t0 = nu; // reser sig när året kommer till händelsen, inte när klotet vrids
       s.aktiv = aktiv;
       if (s.mesh) s.mesh.visible = s.skugga.visible = false;
-      const vand = aktiv ? globe.project(s.e._pos).facing : 0;
+      // En animation som döljer händelsernas märken döljer också figurerna, som står i deras ställe (#4904)
+      const vand = aktiv && globe.markerGroup.visible ? globe.project(s.e._pos).facing : 0;
       if (vand > 0.05) valda.push({ s, markor, vand });
       else if (markor) markor.material.visible = true;
     }
@@ -851,14 +823,15 @@ export function createFigurer(app, { bara = null } = {}) {
       if (!s.mesh) {
         s.mesh = new THREE.Group();
         FORMER[s.e.figure](s.mesh, s.e, () => globe.invalidate());
+        s.mesh.remove(...s.mesh.children.filter(d => d.userData.skugga)); // minnenas egen skugga (#4904): här ligger skuggan på marken i stället
         s.hojd = new THREE.Box3().setFromObject(s.mesh).max.y;
         s.skugga = markskugga(s.mesh, vrid);
         grupp.add(s.skugga, s.mesh);
       }
-      s.mesh.visible = s.skugga.visible = true;
+      s.mesh.visible = true; s.skugga.visible = !s.mesh.userData.iLuften; // det som syns på himlen har ingen skugga på marken (#4904)
       const normal = s.e._pos.clone().normalize();
       // Utzoomat krymper figuren med klotet, så att den inte skymmer kartan (DasKrokodil 2026-12-24)
-      const bredd = px * Math.max(FIGUR_MIN_PX, Math.min(FIGUR_PX, FIGUR_ANDEL * radiePaSkarmen())), f = lugn() ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
+      const bredd = px * Math.max(FIGUR_MIN_PX, Math.min(FIGUR_PX, FIGUR_ANDEL * radiePaSkarmen())), f = lugn() || MINNEN[s.e.figure] ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
       s.bredd = bredd / px;
       // Två figurer på nästan samma plats (till exempel två verk i samma byggnad) ställs bredvid varandra, så att båda går att trycka på
       const hoger = skarmUpp.clone().cross(normal).normalize();
