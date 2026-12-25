@@ -1,0 +1,10 @@
+# 3D-figurer i animationerna om rymd och teknik (#4904)
+
+Datum: 2026-12-25. DasKrokodil: "Så genomgången vill jag ha 3D figurer till animationerna" och "Gå igenom de andra händelserna oxå och skapa 3D figurer för dessa". Gäller bara provlägena `?prova=animationer` och `?prova=figurer` tills han har bedömt dem.
+
+1. **Goddards raket 1926:** raketen (motorn överst, tankarna underst) och dess pyramidformade ställning. Raketen är ritad fyra gånger så stor i skissen, så att den syns på en mobil.
+2. **Challenger 1986:** färjan står hel vid starten, följer med den första biten och har tonats bort innan texten berättar om felet. Därefter stiger bara punkten, som förut. Ingen eld, ingen rök, inget som bryts sönder och inga besättningsfigurer. Det ändrar den tidigare regeln i `docs/animationer.md` att ingen farkost ritas.
+3. **Sputnik 1, Explorer 1 och Early Bird:** varje satellit har sin egen figur i banan i stället för en prick.
+4. **Marconi 1901:** Poldhus tillfälliga antenn (trådar i solfjäderform mellan två master) och draken som höll upp antennen på Signal Hill. Vid händelsen i `?prova=figurer` ersätter den formen `radio-masts`.
+
+Figurerna är förenklade illustrationer. Källorna till formerna står i `notes` i `data/animationer/`.

@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Avsändaren är Poldhu (händelsens punkt, ur Wikidata) och mottagaren Signal Hill i St. John’s (Wikipedia, Signal Hill). Avståndet är cirka 3 500 km (2 200 miles, Wikipedia, Guglielmo Marconi). Klockslaget 12.30 är Newfoundlands tid och kommer ur Marconis anteckning ”Sigs at 12.30, 1.10 and 2.20”, som The Guardian återger den 11 december 2001. Hur länge en signal är på väg i animationen (cirka två sekunder) är valt för att synas. Radiovågor går med ljusets hastighet, 300 000 km i sekunden, och 3 500 km tar då 0,012 sekunder. Bågens höjd är ingen källuppgift.",
+  "notes": "Avsändaren är Poldhu (händelsens punkt, ur Wikidata) och mottagaren Signal Hill i St. John’s (Wikipedia, Signal Hill). Avståndet är cirka 3 500 km (2 200 miles, Wikipedia, Guglielmo Marconi). Klockslaget 12.30 är Newfoundlands tid och kommer ur Marconis anteckning ”Sigs at 12.30, 1.10 and 2.20”, som The Guardian återger den 11 december 2001. Hur länge en signal är på väg i animationen (cirka två sekunder) är valt för att synas. Radiovågor går med ljusets hastighet, 300 000 km i sekunden, och 3 500 km tar då 0,012 sekunder. Bågens höjd är ingen källuppgift. Figurerna: Poldhus tillfälliga antenn efter stormen den 17 september 1901 var omkring 50 trådar i solfjäderform från en lina mellan två 61 meter höga master (Wikipedia, Poldhu, öppnad 2026-12-25; figuren har elva trådar), och på Newfoundland höll en drake upp antennen (Wikipedia, Guglielmo Marconi). Drakens form är förenklad.",
   "source": "wp-guglielmo-marconi",
   "start": "1901-12-12T00:00Z",
   "play": [
@@ -10,9 +10,9 @@
   "camera": [
     [
       0,
-      48,
-      -29,
-      1.9
+      50,
+      -35,
+      1.8
     ]
   ],
   "places": [
@@ -24,8 +24,7 @@
         "de": "Poldhu, England",
         "es": "Poldhu, Inglaterra",
         "fr": "Poldhu, Angleterre"
-      },
-      "dy": -18
+      }
     },
     {
       "row": 1,
@@ -35,9 +34,7 @@
         "de": "Signal Hill, Neufundland",
         "es": "Signal Hill, Terranova",
         "fr": "Signal Hill, Terre-Neuve"
-      },
-      "side": "west",
-      "dy": -18
+      }
     }
   ],
   "columns": [
