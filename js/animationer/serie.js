@@ -96,6 +96,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
       return { lat, lon, zoom: zoom * (smal() ? 0.8 : 1), utanMarkorer: true };
     },
     figurer: () => figurer.mitt(), // var figuren syns, för proven
+    skiljSkyltar: !samtidigt, // slutbildens skyltar flyttas isär om de krockar
     platser: platser.map(p => `${p.namn} ${p.nar}`).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
     utanKort: true, // världskartan behöver bredden, och ingen av scenerna handlar om en enda händelse
     utanSken: true, // andra händelsers sken hör inte till serien

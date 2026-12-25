@@ -24,3 +24,14 @@ test('varje ny form används av en händelse och står i beslutet', () => {
   assert.ok(nya.length > 20);
   for (const f of nya) { assert.ok(anvanda.has(f), f); assert.ok(beslut.includes(`\`${f}\``), `${f} saknas i beslutet`); }
 });
+
+test('skylten täcker inte sin egen punkt och krockar inte med en annan skylt', async () => {
+  const { skyltlage, utanKrock } = await import('../js/animationer/skyltlage.js');
+  for (const x of [20, 60, 200, 340, 380]) for (const dx of [-10, 10]) for (const b of [60, 140, 210]) {
+    const [vx, vy] = skyltlage({ x, y: 100, b, h: 24, dx, dy: -12, hoger: 400 });
+    assert.ok(vx >= 8 && vx + b <= 392, `${x} ${dx} ${b} ryms`);
+    assert.ok(vx > x || vx + b < x || vy + 24 < 100 || vy > 100, `${x} ${dx} ${b} täcker punkten`);
+  }
+  assert.deepEqual(utanKrock([10, 50], 100, 20, [[40, 45, 100, 20]]), [10, 68]);
+  assert.deepEqual(utanKrock([10, 50], 100, 20, [[200, 45, 100, 20]]), [10, 50]);
+});
