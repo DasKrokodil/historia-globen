@@ -8,7 +8,7 @@ import { vasen } from './figurer-vasen.js';
 import { KARTSTEG } from './figurer-vasen-yta.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 
-const STORST = 60, MINST = 34, ANDEL = 0.12, TATT = 0.55, LJUS = 1.5; // figurens bredd i px, och som andel av klotets radie; TATT är minsta avståndet mellan två, i figurbredder; LJUS lyfter färgerna mot kartans dova ljus
+const STORST = 60, MINST = 34, ANDEL = 0.12, TATT = 0.95, LJUS = 1.5; // figurens bredd i px, och som andel av klotets radie; TATT är minsta avståndet mellan två, i figurbredder, annars väntar den ena tills man zoomar in; LJUS lyfter färgerna mot kartans dova ljus
 const TRYCK_MIN = 44, VRID = 0.5;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const u = k => ui(`prova.vasen.${k}`);
@@ -29,7 +29,9 @@ export async function createVasen(app) {
     return fig;
   }
   (async () => {
-    for (const p of poster) {
+    for (const kvar = [...poster]; kvar.length;) {
+      const mitt = globe.camera.position.clone().applyQuaternion(globe.group.getWorldQuaternion(new THREE.Quaternion()).invert()); // det som syns byggs först
+      const p = kvar.sort((a, b) => a.normal.dot(mitt) - b.normal.dot(mitt)).pop();
       let fig;
       try { fig = await bygg(p.b.figure, KARTSTEG); } catch (err) { console.error('Figuren kunde inte byggas', p.b.figure, err); continue; }
       p.hojd = new THREE.Box3().setFromObject(fig).max.y;
@@ -49,15 +51,17 @@ export async function createVasen(app) {
       if (!p.mesh) continue;
       p.mesh.visible = p.skugga.visible = globe.markerGroup.visible && !globe.regionOpen && globe.project(p.normal.clone().multiplyScalar(MARK)).facing > 0.08;
       if (!p.mesh.visible) continue;
-      // Väsen från grannländer får stå tätt. Bara när de skulle täcka varandra flyttas en så kort väg det går, så att den blir kvar i sitt land
+      // Skulle två täcka varandra flyttas den senare i listan en kort väg, så att den blir kvar i sitt land. Finns ingen plats visas den när man zoomar in
       p.plats = p.normal.clone().multiplyScalar(MARK); p.bredd = bredd / px;
       const hoger = skarmUpp.clone().cross(p.normal).normalize();
       let q = globe.project(p.plats);
+      let fick = false;
       const fri = o => tagna.every(a => Math.hypot(a.x - o.x, a.y - o.y) >= p.bredd * TATT);
-      for (const steg of fri(q) ? [] : [0.3, -0.3, 0.6, -0.6]) {
+      for (const steg of [0, 0.3, -0.3, 0.6, -0.6]) {
         const ny = p.normal.clone().multiplyScalar(MARK).addScaledVector(hoger, bredd * steg).setLength(MARK), o = globe.project(ny);
-        if (fri(o)) { p.plats = ny; q = o; break; }
+        if (fri(o)) { p.plats = ny; q = o; fick = true; break; }
       }
+      if (!fick) { p.mesh.visible = p.skugga.visible = false; continue; }
       tagna.push(q);
       stallPaMarken(p.mesh, p.skugga, { plats: p.plats, mot: kamera.clone().sub(p.plats).normalize(), skarmUpp, bredd, hojd: 1, vrid: VRID });
     }
