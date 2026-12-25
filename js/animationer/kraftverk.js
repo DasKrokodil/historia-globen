@@ -6,7 +6,7 @@ import { karnkraftverk, skarva } from '../figurer-kraftverk.js';
 import { slumpfro, rokyta, skenyta, moln } from '../figurer-ytor.js';
 import { kl, mjuk } from './bana.js';
 
-const BREDD = 0.085, LITEN = 0.34, BITAR = 84, PUFFAR = 44, DAMM = 22; // figurens skala i klotradier nära och när kameran har backat, antalet skärvor, rökmoln och dammoln
+const BREDD = 0.085, BITAR = 84, PUFFAR = 44, DAMM = 22; // figurens skala i klotradier, antalet skärvor, rökmoln och dammoln
 
 export function kraftverk({ globe, grupp, at: [lon, lat], tider: { blasts: [forsta, andra], out: [ut, borta] }, farg, smal, fri }) {
   const fig = new THREE.Group(), upp = latLonToVec3(lat, lon, 1), ost = new THREE.Vector3(0, 1, 0).cross(upp).normalize(), norr = upp.clone().cross(ost);
@@ -24,13 +24,13 @@ export function kraftverk({ globe, grupp, at: [lon, lat], tider: { blasts: [fors
   });
   const rokar = [1, 2, 3].map(rokyta), ljusyta = skenyta(), lugga = [...rokar, ljusyta]; fig.children[0].geometry.addEventListener('dispose', () => lugga.forEach(t => t.dispose()));
   const sken = [0, 1].map(k => moln(fig, ljusyta, 6, { blending: THREE.AdditiveBlending, color: k ? 0xffe2b0 : 0xd9803a })); // en varm glöd och en ljusare kärna
-  const gron = farg('--toxic').lerp(new THREE.Color(0x5b6b2a), 0.25), sot = new THREE.Color(0x3d3a35), gra = new THREE.Color(0xa7a196);
+  const gron = farg('--toxic').lerp(new THREE.Color(0x5b6b2a), 0.25), sot = new THREE.Color(0x3d3a35), gra = new THREE.Color(0x837e74);
   const damm = Array.from({ length: DAMM }, (_, i) => moln(fig, rokar[i % 3], 5)), puffar = Array.from({ length: PUFFAR }, (_, i) => moln(fig, rokar[i % 3], 5));
 
   return {
     fig,
     rita(ms) {
-      const liten = 1 - (1 - LITEN) * mjuk(ut, borta, ms), skala = BREDD * liten;
+      const liten = 1 - (1 - (smal() ? 0.55 : 0.42)) * mjuk(ut, borta, ms), skala = BREDD * liten;
       fig.scale.setScalar(skala); fig.position.copy(upp).multiplyScalar(R * 1.002 + skala * 0.5);
       hel.visible = ms < forsta + 60; trasig.visible = !hel.visible;
       for (const { b, x, z, hojd, snurr, sen } of bitar) {
@@ -55,8 +55,8 @@ export function kraftverk({ globe, grupp, at: [lon, lat], tider: { blasts: [fors
         m.visible = tid > 0;
         m.position.set(mitt.x + (0.03 + 0.09 * u) * Math.sin(i * 2.4) - 0.36 * u * u, mitt.y + 0.03 + 0.92 * u ** 0.9, mitt.z + (0.03 + 0.06 * u) * Math.cos(i * 1.7));
         m.scale.setScalar(0.15 + 0.42 * u); m.material.rotation = i * 1.9 + u * (i % 2 ? 0.8 : -0.8);
-        if (u < 0.4) m.material.color.copy(sot).lerp(gra, u / 0.4); else m.material.color.copy(gra).lerp(gron, mjuk(0.4, 0.95, u) * 0.85);
-        m.material.opacity = 0.72 * mjuk(0, 0.06, u) * (1 - mjuk(0.55, 1, u));
+        if (u < 0.4) m.material.color.copy(sot).lerp(gra, u / 0.4); else m.material.color.copy(gra).lerp(gron, mjuk(0.35, 1, u) * 0.65);
+        m.material.opacity = 0.85 * mjuk(0, 0.06, u) * (1 - mjuk(0.55, 1, u));
       });
     },
     /** Läget nära kraftverket, blandat med scenens vanliga läge { lat, lon, zoom } medan kameran backar. */
@@ -66,7 +66,7 @@ export function kraftverk({ globe, grupp, at: [lon, lat], tider: { blasts: [fors
       const under = Math.asin(-globe.camera.position.y / R) * 180 / Math.PI; // kameran sitter lite under klotets mitt (axel)
       // Hela kraftverket ryms i den fria ytan: bredvid rutan på dator, över hela bredden i mobil. Aldrig så nära att kamerans närplan klipper skorstenen
       const w = globe.canvas.clientWidth, h = globe.canvas.clientHeight, kant = smal() ? 0 : 404, tan = 2 * Math.tan(globe.camera.fov * Math.PI / 360);
-      const fh = smal() && fri?.() ? fri()[1] - fri()[0] : h * 0.78, hojd = Math.max(0.27, 0.05 + BREDD * h / tan * Math.max(2.65 / (w - kant), 1.75 / fh)), sida = kant / 2 * tan * hojd / h; // sida: hur långt kameran flyttas åt väster
+      const fh = smal() && fri?.() ? fri()[1] - fri()[0] : h * 0.78, hojd = Math.max(0.27, 0.05 + BREDD * h / tan * Math.max(2.9 / (w - kant), 1.95 / fh)), sida = kant / 2 * tan * hojd / h; // sida: hur långt kameran flyttas åt väster
       const avst = z => globe.baseDist / z - R, a = R + Math.exp(Math.log(avst(langt.zoom)) * (1 - nara) + Math.log(hojd) * nara); // jämn zoom
       const nLat = lat + (smal() ? 1.3 : 1.9) + under, nLon = lon - sida / Math.cos(lat * Math.PI / 180) * 180 / Math.PI;
       return { ...langt, lat: langt.lat + (nLat - langt.lat) * nara, lon: langt.lon + (nLon - langt.lon) * nara, zoom: globe.baseDist / a, max: 11, axel: nara > 0.5 };
