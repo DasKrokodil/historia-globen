@@ -32,7 +32,7 @@ const ring = (r, t) => new THREE.TorusGeometry(r, t, 7, 40);
 
 export function krigare() {
   return {
-    // Viking: tunika till knäna med bälte, lindade vader, mantel fäst på höger axel så att yxarmen är fri, rund järnhjälm utan horn
+    // Viking: tunika till knäna med bälte, lindade vader, mantel hopfäst vid vapenarmens axel, rund järnhjälm utan horn, kort yxa som hänger i handen
     viking(fig) {
       const h = hallning({ bage: [[-0.205, 0.915, 0.02], [0.215, 0.9, 0.0]], hand: [[-0.27, 0.79, 0.19], [0.27, 0.73, 0.14]] });
       return skulpt(fig, {
@@ -54,8 +54,8 @@ export function krigare() {
           const pa = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(m).toArray();
           b.lagg(skalad(0.255, 0.255, 0.014, () => 1, 30, 96), x => (((x + 0.3) / 0.073) % 1 < 0.17 ? 0x57482b : 0x9c8344), s); // plankor, målad gul
           b.lagg(ring(0.255, 0.009), 0x5c4630, s).lagg(kalott(0.052), JARN, { ...s, pos: pa(0, 0, 0.014), rot: [Math.PI / 2 - 0.1, 0, -0.32] }).lagg(ring(0.056, 0.006), JARN_MORK, { ...s, pos: pa(0, 0, 0.016) });
-          b.stav([-0.29, 0.005, 0.235], [-0.275, 1.02, 0.19], 0.0125, SKAFT, 0.011);
-          b.blad([[0.014, 0.03], [-0.04, 0.034], [-0.115, 0.075], [-0.128, 0], [-0.112, -0.085], [-0.05, -0.02], [0.014, -0.024]], 0.022, (x) => (x < -0.09 ? 0xb4b7b5 : JARN), { pos: [-0.276, 0.985, 0.192], rot: [0, 0.35, 0] }, 0.006);
+          b.stav([-0.312, 0.31, 0.2], [-0.268, 0.86, 0.196], 0.0125, SKAFT, 0.0115); // enhandsyxa med bladet nedåt
+          b.blad([[0.014, 0.03], [-0.04, 0.034], [-0.115, 0.075], [-0.128, 0], [-0.112, -0.085], [-0.05, -0.02], [0.014, -0.024]], 0.022, (x) => (x < -0.09 ? 0xb4b7b5 : JARN), { pos: [-0.309, 0.345, 0.2], rot: [Math.PI, 0.35, -0.08] }, 0.006);
           b.lagg(ring(0.018, 0.006), MASSING, { pos: [-0.085, 1.135, 0.075], rot: [0, -0.5, 0] }); // spännet på axeln
         },
       });
@@ -116,7 +116,7 @@ export function krigare() {
         },
       });
     },
-    // Mameluk: ryttare med lans, gul mössa (före 1290 utan turban), blå rock; hästen går åt +x med sadel och schabrak
+    // Mameluk: ryttare med lans, gul mössa (före 1290 utan turban), blå rock; hästen går åt +x med schabrak och stigbyglar
     mamluk(fig) {
       const inre = new THREE.Group(); inre.rotation.y = Math.PI / 2; fig.add(inre); // nosen åt figurens vänstra sida
       const HAST = 0x5f4033, MAN = 0x2f2722;
@@ -145,13 +145,14 @@ export function krigare() {
           kedja([[0.075, 1.115, 0.03, 0.007, 1.8], [0, 1.0, 0.058, 0.007, 1.8], [-0.075, 0.91, 0.045, 0.007, 1.8]], { k: 0.003, del: 'skarp' }), // rem över bröstet
           ...[-1, 1].map(d => kedja([[d * 0.14, 1.035, -0.004, 0.041], [d * 0.148, 1.02, 0, 0.041]], { k: 0.002, del: 'skarp' })), // band på ärmarna
         ],
-        farger: { hast: HAST, man: MAN, hov: 0x2a231d, byxa: LINNE, stovel: LADER, rock: 0x4c5d73, skarp: MASSING, mossa: 0xb89a45,
+        farger: { hast: HAST, man: MAN, hov: 0x2a231d, byxa: LINNE, stovel: 0xa3926f, rock: 0x4c5d73, skarp: MASSING, mossa: 0xb89a45,
           schabrak: q => (q.z < -0.325 || q.z > 0.04 || q.y < 0.49 ? hex(0x3f3529) : ton(0xa08548, Math.sin(q.z * 75) * Math.sin(q.y * 75) > 0.35 ? 0.72 : 1)) },
         foremal(b) {
           b.stav([-0.225, 0.42, 0.085], [-0.21, 1.62, 0.235], 0.0095, SKAFT);
           b.blad([[0, 0.12], [0.016, 0.03], [0.008, 0], [-0.008, 0], [-0.016, 0.03]], 0.014, 0xaeb1af, { pos: [-0.21, 1.615, 0.234], rot: [0.12, 0, 0] }, 0.004);
           for (const d of [-1, 1]) b.stav([d * 0.022, 0.855, 0.64], [d * 0.03, 0.85, 0.18], 0.0045, LADER); // tyglarna
           b.stav([-0.034, 0.865, 0.6], [0.034, 0.865, 0.6], 0.006, LADER);
+          for (const d of [-1, 1]) b.stav([d * 0.186, 0.6, 0.1], [d * 0.176, 0.405, 0.108], 0.006, LADER).lagg(ring(0.036, 0.006), JARN, { pos: [d * 0.17, 0.366, 0.11] }); // stigbyglarna
         },
       });
     },
@@ -225,21 +226,22 @@ export function krigare() {
         },
       });
     },
-    // Gurkha 1815: vit dräkt, rem över bröstet, skärp med khukuri i slida, låg huvudbonad, bara fötter, musköt med kolven i marken
+    // Gurkha 1815: vit dräkt, rem över bröstet, skärp med khukuri i slida, rundad mörkblå mössa med guldkant, bara fötter, musköt med kolven i marken
     gurkha(fig) {
       const h = hallning({ bage: [[-0.21, 0.92, 0.0], [0.225, 0.9, -0.03]], hand: [[-0.27, 0.87, 0.18], [0.145, 0.8, 0.13]] });
       const VIT = 0xc8c1ae;
       return skulpt(fig, {
         former: [
           ...manniska(h, { delar: { bal: 'vit', overarm: 'vit', underarm: 'vit', lar: 'byxa', vad: 'byxa' }, tjock: { overarm: 0.012, underarm: 0.009, lar: 0.016, vad: 0.013 } }),
-          plagg([[0.33, 0.212, 0.168, 0.022, 0.022], [0.6, 0.168, 0.134, 0.008, 0.012], [0.85, 0.12, 0.095]], { veck: { n: 11, djup: 0.017 }, del: 'vit' }),
+          plagg([[0.27, 0.218, 0.172, 0.024, 0.024], [0.6, 0.168, 0.134, 0.008, 0.012], [0.85, 0.12, 0.095]], { veck: { n: 11, djup: 0.017 }, del: 'vit' }),
           plagg([[0.85, 0.122, 0.096], [0.99, 0.143, 0.106, 0, 0.004], [1.1, 0.147, 0.09], [1.175, 0.066, 0.055]], { veck: { n: 6, djup: 0.004 }, k: 0.02, del: 'vit' }),
           plagg([[0.805, 0.134, 0.11], [0.84, 0.138, 0.114], [0.88, 0.132, 0.107]], { ring: { hojd: 0.025, djup: 0.006 }, del: 'skarp' }),
-          kedja([[0.09, 1.145, 0.07, 0.009, 2], [0.03, 1.05, 0.118, 0.009, 2.2], [-0.05, 0.95, 0.114, 0.009, 2.2], [-0.115, 0.87, 0.075, 0.009, 2]], { k: 0.003, del: 'lader' }),
-          kedja([[0.09, 1.145, 0.05, 0.009, 2], [0.07, 1.165, -0.01, 0.009, 2], [0, 1.05, -0.1, 0.009, 2.2], [-0.115, 0.87, -0.06, 0.009, 2]], { k: 0.003, del: 'lader' }),
-          plagg([[1.33, 0.071, 0.081], [1.355, 0.073, 0.083], [1.385, 0.07, 0.079], [1.4, 0.052, 0.058], [1.405, 0.02, 0.022]], { del: 'mossa' }),
+          kedja([[-0.09, 1.145, 0.07, 0.009, 2], [-0.03, 1.05, 0.118, 0.009, 2.2], [0.05, 0.95, 0.114, 0.009, 2.2], [0.115, 0.87, 0.075, 0.009, 2]], { k: 0.003, del: 'lader' }),
+          kedja([[-0.09, 1.145, 0.05, 0.009, 2], [-0.07, 1.165, -0.01, 0.009, 2], [0, 1.05, -0.1, 0.009, 2.2], [0.115, 0.87, -0.06, 0.009, 2]], { k: 0.003, del: 'lader' }),
+          plagg([[1.325, 0.074, 0.084], [1.36, 0.073, 0.082], [1.39, 0.06, 0.067], [1.412, 0.034, 0.038], [1.42, 0.01, 0.011]], { del: 'mossa' }),
+          plagg([[1.318, 0.077, 0.087], [1.336, 0.077, 0.087]], { del: 'kant' }),
         ],
-        farger: { vit: VIT, byxa: 0xb7af9b, skarp: 0x7d4439, lader: LADER, mossa: 0x3c414b },
+        farger: { vit: VIT, byxa: 0xb7af9b, skarp: 0x7d4439, lader: LADER, mossa: 0x35405a, kant: MASSING },
         foremal(b) {
           const k = { pos: [0.012, 0.848, 0.128], rot: [-0.1, 0.05, -0.42] }; // khukuri i slidan: rakt vid skaftet, sedan böjd nedåt och bredare
           b.blad([[-0.055, 0.016], [0.045, 0.02], [0.1, 0.004], [0.17, -0.062], [0.14, -0.078], [0.085, -0.05], [0.04, -0.018], [-0.055, -0.016]], 0.024, 0x3b2c21, k);
