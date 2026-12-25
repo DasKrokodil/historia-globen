@@ -43,15 +43,6 @@ export function restRymd({ stenDel, lada, stolpe, halvklot }) {
   };
 
   return {
-    // Explorer 1: smal pennformad satellit med fyra piskantenner
-    'pencil-satellite'(fig) {
-      const g = stativ(fig, 0.7, 0.55);
-      stenDel(g, stolpe(0.09, 0.09, 0.8, 12), SILVER, 0, 0, 0);
-      stenDel(g, new THREE.ConeGeometry(0.09, 0.22, 12), VITT, 0, 0.51, 0);
-      for (const y of [-0.3, -0.18, 0.16, 0.28]) stenDel(g, stolpe(0.093, 0.093, 0.05, 12), SVART, 0, y, 0, false);
-      stenDel(g, stolpe(0.06, 0.075, 0.08, 10), MORKGRA, 0, -0.44, 0);
-      for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) ror(g, [x * 0.08, 0, z * 0.08], [x * 0.5, -0.12, z * 0.5], 0.01, GULD);
-    },
     // Vostok: klotformad landningskapsel framför en dubbelkonisk utrustningsdel
     'vostok-sphere'(fig) {
       const g = stativ(fig, 0.6, 0.2);
@@ -64,44 +55,6 @@ export function restRymd({ stenDel, lada, stolpe, halvklot }) {
       tunna(g, 0.07, 0.1, 0.07, MORKGRA, 0.52);
       for (const [y, z] of [[1, 0.3], [-1, 0.3], [0.5, -1], [-0.3, -1]]) ror(g, [-0.3, y * 0.15, z * 0.2], [-0.62, y * 0.27, z * 0.36], 0.007, VITT);
     },
-    // Early Bird: trumma klädd med solceller och en antennmast
-    'drum-comsat'(fig) {
-      const g = stativ(fig, 0.6);
-      stenDel(g, stolpe(0.38, 0.38, 0.46, 20), BLATT, 0, 0, 0);
-      for (const y of [-0.23, 0, 0.23]) stenDel(g, stolpe(0.388, 0.388, 0.025, 20), SILVER, 0, y, 0, false);
-      for (let i = 0; i < 12; i++) { const v = i * Math.PI / 6; ror(g, [Math.sin(v) * 0.385, -0.23, Math.cos(v) * 0.385], [Math.sin(v) * 0.385, 0.23, Math.cos(v) * 0.385], 0.006, SILVER); }
-      stenDel(g, stolpe(0.2, 0.3, 0.07, 14), GULD, 0, 0.27, 0);
-      ror(g, [0, 0.3, 0], [0, 0.72, 0], 0.025, VITT);
-      for (const y of [0.45, 0.54, 0.63]) stenDel(g, stolpe(0.055, 0.055, 0.04, 10), MORKGRA, 0, y, 0, false);
-    },
-    // Astérix: snurrformad liten satellit, två stympade koner med fyra antenner
-    'top-satellite'(fig) {
-      const g = stativ(fig, 0.6, 0.15);
-      stenDel(g, stolpe(0.38, 0.16, 0.26, 16), VITT, 0, -0.16, 0);
-      stenDel(g, stolpe(0.39, 0.39, 0.08, 16), SVART, 0, 0.01, 0);
-      stenDel(g, stolpe(0.14, 0.38, 0.28, 16), SILVER, 0, 0.19, 0);
-      stenDel(g, halvklot(0.14), GULD, 0, 0.33, 0, false);
-      for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) ror(g, [x * 0.3, 0.06, z * 0.3], [x * 0.62, 0.34, z * 0.62], 0.01, MORKGRA);
-    },
-    // Ohsumi: instrumentkon ovanpå ett klotformat raketsteg med munstycke och spröt
-    'stage-satellite'(fig) {
-      const g = stativ(fig, 0.55, -0.3);
-      klot(g, 0.25, GRA, 0, 0, 0, true);
-      stenDel(g, stolpe(0.07, 0.15, 0.18, 12), SVART, 0, -0.3, 0);
-      stenDel(g, stolpe(0.19, 0.19, 0.2, 14), SILVER, 0, 0.3, 0);
-      stenDel(g, stolpe(0.07, 0.19, 0.3, 14), VITT, 0, 0.55, 0);
-      stenDel(g, stolpe(0.193, 0.193, 0.04, 14), ROTT, 0, 0.3, 0, false);
-      ror(g, [0, 0.68, 0], [0, 0.88, 0], 0.012, MORKGRA);
-      for (const s of [-1, 1]) { ror(g, [s * 0.18, 0.3, 0], [s * 0.55, 0.12, 0], 0.01, GULD); ror(g, [0, 0.3, s * 0.18], [0, 0.12, s * 0.55], 0.01, GULD); }
-    },
-    // Dong Fang Hong 1: mångkantigt klot med ett bälte och långa piskantenner
-    'antenna-ball'(fig) {
-      const g = stativ(fig, 0.6);
-      stenDel(g, new THREE.IcosahedronGeometry(0.33, 1), SILVER, 0, 0.04, 0);
-      stenDel(g, stolpe(0.34, 0.34, 0.07, 18), GULD, 0, 0.02, 0);
-      stenDel(g, stolpe(0.2, 0.14, 0.12, 12), MORKGRA, 0, -0.33, 0);
-      for (const [x, z] of [[1, 0.3], [-1, -0.3], [-0.3, 1], [0.3, -1]]) ror(g, [x * 0.3, 0.05, z * 0.3], [x * 0.68, 0.62, z * 0.68], 0.009, VITT);
-    },
     // Saljut 1: liggande station i trappsteg med små solpaneler i båda ändar
     'salyut-station'(fig) {
       const g = stativ(fig, 0.63, 0.12);
@@ -112,26 +65,6 @@ export function restRymd({ stenDel, lada, stolpe, halvklot }) {
       tunna(g, 0.12, 0.12, 0.2, GRONT, 0.47);
       tunna(g, 0.05, 0.08, 0.07, SVART, 0.6);
       for (const x of [-0.45, 0.47]) for (const s of [-1, 1]) { ror(g, [x, 0, 0], [x, s * 0.2, 0], 0.012, MORKGRA); panel(g, x, s * 0.38, 0, 0.15, 0.36); }
-    },
-    // Prospero: åttkantig linsformad satellit klädd med solceller, fyra spröt
-    'octagon-satellite'(fig) {
-      const g = stativ(fig, 0.6, -0.15);
-      stenDel(g, stolpe(0.4, 0.4, 0.16, 8), BLATT, 0, 0, 0);
-      stenDel(g, stolpe(0.22, 0.4, 0.2, 8), MORKGRA, 0, 0.18, 0);
-      stenDel(g, stolpe(0.4, 0.22, 0.2, 8), SILVER, 0, -0.18, 0);
-      stenDel(g, stolpe(0.11, 0.11, 0.08, 10), GULD, 0, 0.31, 0);
-      for (const [x, z] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) ror(g, [x * 0.15, 0.25, z * 0.15], [x * 0.48, 0.58, z * 0.48], 0.01, VITT);
-    },
-    // Aryabhata: mångsidig kropp med blå solceller på alla sidor
-    'polyhedron-satellite'(fig) {
-      const g = stativ(fig, 0.6);
-      stenDel(g, stolpe(0.42, 0.42, 0.3, 10), BLATT, 0, 0, 0);
-      for (const s of [-1, 1]) {
-        stenDel(g, stolpe(s > 0 ? 0.24 : 0.42, s > 0 ? 0.42 : 0.24, 0.2, 10), 0x1d3f7d, 0, s * 0.25, 0);
-        stenDel(g, stolpe(0.428, 0.428, 0.022, 10), SILVER, 0, s * 0.15, 0, false);
-        stenDel(g, stolpe(0.12, 0.12, 0.05, 10), GULD, 0, s * 0.37, 0);
-        ror(g, [s * 0.1, 0.39, 0], [s * 0.34, 0.68, 0], 0.01, MORKGRA);
-      }
     },
     // STS-1: rymdfärjan på startplattan med vit bränsletank och två hjälpraketer
     'shuttle-stack'(fig) {
