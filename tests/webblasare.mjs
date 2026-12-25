@@ -4198,6 +4198,10 @@ async function run(browser, vp) {
       { id: 'slaget-vid-midway', scen: 'sjoslag', ar: 1942, figur: true },
       { id: 'slaget-vid-cannae', scen: 'slagfalt', ar: -215, figur: true },
       { id: 'slaget-vid-hattin', scen: 'slagfalt', ar: 1187, figur: true },
+      { id: 'slaget-vid-hastings', scen: 'slagfalt', ar: 1066, figur: true },
+      { id: 'slaget-vid-lutzen-1632', scen: 'slagfalt', ar: 1632, figur: true },
+      { id: 'slaget-vid-somme', scen: 'slagfalt', ar: 1916, figur: true },
+      { id: 'd-dagen', scen: 'slagfalt', ar: 1944, figur: true },
       { id: 'sjoslaget-vid-hansan', scen: 'slagfalt', ar: 1592, figur: true },
       { id: 'slaget-vid-riachuelo', scen: 'slagfalt', ar: 1865, figur: true },
       { id: 'slaget-vid-salamis', scen: 'slagfalt', ar: -479, figur: true },
@@ -4481,9 +4485,9 @@ async function run(browser, vp) {
       const skick = () => d.evaluate(x => ({ bred: x.scrollWidth > x.clientWidth, nycklar: (x.textContent.match(/prova\.myt\.\w+|undefined/g) ?? []).join() }));
       const samling = await skick();
       if (samling.bred || samling.nycklar) throw new Error(`samlingen: ${JSON.stringify(samling)}`);
-      // En myt utan bilder: kortet är bara text
-      await d.locator('[data-myt="cheopspyramiden-byggdes-av-slavar"]').click();
-      if (await d.locator('.prova-myt-scen').count() || !await d.locator('.prova-myt-kropp.utan h3').count()) throw new Error('kortet utan bild visar en jämförelse');
+      // Känsligt ämne: bara källornas bild, ingen mytbild
+      await d.locator('[data-myt="moriori-var-ett-formaoriskt-folk"]').click();
+      if (await d.locator('.prova-myt-par.ensam figure').count() !== 1 || await d.locator('figure[data-sida="myth"]').count()) throw new Error('kortet med en bild visar fel sidor');
       await d.locator('[data-alla]').click();
       const id = 'pestdoktorns-nabbmask';
       await d.locator(`[data-myt="${id}"]`).click();

@@ -17,11 +17,9 @@ import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
 import { uppfinningar } from './figurer-uppfinningar.js';
 import { uppfinningarA } from './figurer-uppf-a.js';
 import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
-import { restBygg } from './figurer-rest-bygg.js';
 import { restOvrigt } from './figurer-rest-ovrigt.js';
 import { restSaknade } from './figurer-rest-saknade.js';
 import { kanda } from './figurer-kanda.js';
-import { restUnder } from './figurer-rest-under.js';
 import { himmel } from './figurer-himmel.js';
 import { uppfinningarB } from './figurer-uppf-b.js';
 import { uppfinningarC } from './figurer-uppf-c.js';
@@ -38,6 +36,7 @@ import { omgang5 } from './figurer-omgang5.js';
 import { omgang6 } from './figurer-omgang6.js';
 import { omgang7 } from './figurer-omgang7.js';
 import { omgang8 } from './figurer-omgang8.js';
+import { omgang11 } from './figurer-omgang11.js';
 import { omgang10 } from './figurer-omgang10.js';
 import { omgang9 } from './figurer-omgang9.js';
 import { skepp as fartyg } from './figurer-skepp.js';
@@ -247,9 +246,7 @@ for (const f of [
   uppfinningarA,
   uppfinningarB,
   uppfinningarC,
-  restBygg,
   restOvrigt,
-  restUnder,
   restSaknade,
   serierB,
   kanda,
@@ -257,7 +254,7 @@ for (const f of [
   serierA,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
-Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, omgang5, omgang6, omgang7, omgang8, omgang10, omgang9, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
+Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, omgang5, omgang6, omgang7, omgang8, omgang11, omgang10, omgang9, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i animationen av Midway (#4904)
 Object.assign(FORMER, pestdoktorn); // läkaren med näbbmask i Rom 1656 (#4964)

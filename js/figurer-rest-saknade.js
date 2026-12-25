@@ -3,11 +3,10 @@
 import { THREE } from './globe.js';
 
 export function restSaknade({ stenDel, lada, stolpe }) {
-  const STEN = 0xcfc4ac, GRA = 0x9b978c, SOCKEL = 0x8d8478, SAND = 0xd9bd82, TEGEL = 0xa9603f, VITT = 0xf6f3ea;
-  const TRA = 0x6e4a26, MORKT = 0x3b2813, GULD = 0xe6b73c, BLA = 0x2457a8, ROTT = 0xa8382a, GRONT = 0x6d8850, VATTEN = 0x2f7fb8;
+  const GRA = 0x9b978c, SOCKEL = 0x8d8478, TEGEL = 0xa9603f, VITT = 0xf6f3ea;
+  const TRA = 0x6e4a26, MORKT = 0x3b2813, GULD = 0xe6b73c, BLA = 0x2457a8, ROTT = 0xa8382a, GRONT = 0x6d8850;
   const SVART = 0x26242a, STAL = 0xc3cbd2;
   const v3 = p => new THREE.Vector3(...p);
-  const bas = (fig, b = 1, d = 0.6, farg = SOCKEL, h = 0.06) => stenDel(fig, lada(b, h, d), farg, 0, h / 2, 0);
   const box = (fig, b, h, d, farg, x, y, z, kant = true) => stenDel(fig, lada(b, h, d), farg, x, y, z, kant);
   const cyl = (fig, rt, rb, h, farg, x, y, z, n = 12, kant = true) => stenDel(fig, stolpe(rt, rb, h, n), farg, x, y, z, kant);
   const kon = (fig, r, h, farg, x, y, z, n = 8, kant = true) => stenDel(fig, new THREE.ConeGeometry(r, h, n), farg, x, y, z, kant);
@@ -53,48 +52,6 @@ export function restSaknade({ stenDel, lada, stolpe }) {
       ror(fig, [0.14, 0.99, -0.17], [0.14, 0.99, 0.17], 0.016, TRA);
       box(fig, 0.14, 0.045, 0.08, TRA, -0.04, 0.9, 0);
       for (const s of [-1, 1]) { ror(fig, [0.17, 0.43, s * 0.06], [0.17 + s * 0.11, 0.43, s * 0.09], 0.012, STAL); box(fig, 0.08, 0.025, 0.06, SVART, 0.17 + s * 0.11, 0.43, s * 0.11, false); }
-    },
-    // Alhambra: Lejongården med arkader på smala pelare och en fontän buren av lejon
-    'alhambra-court'(fig) {
-      const s = 0xd9a878, t = 0xa8503a;
-      bas(fig, 1.2, 0.9, SAND);
-      const arkad = (g, n, b) => {
-        for (let i = 0; i <= n; i++) cyl(g, 0.016, 0.019, 0.3, VITT, -b / 2 + i * b / n, 0.21, 0, 8, false);
-        const steg = b / n;
-        for (let i = 0; i < n; i++) {
-          const x = -b / 2 + (i + 0.5) * steg;
-          bage(g, [[x - steg / 2, 0.36, 0], [x - steg * 0.3, 0.43, 0], [x, 0.46, 0], [x + steg * 0.3, 0.43, 0], [x + steg / 2, 0.36, 0]], 0.014, VITT, 12);
-        }
-        box(g, b + 0.06, 0.13, 0.07, s, 0, 0.525, 0);
-        box(g, b + 0.1, 0.05, 0.13, t, 0, 0.615, 0);
-      };
-      arkad(grupp(fig, 0, 0, -0.36), 6, 1.02);
-      for (const x of [-0.53, 0.53]) { const g = grupp(fig, x, 0, -0.02); g.rotation.y = Math.PI / 2; arkad(g, 4, 0.66); }
-      for (let i = 0; i < 8; i++) {
-        const a = i / 8 * Math.PI * 2, x = Math.sin(a) * 0.15, z = 0.06 + Math.cos(a) * 0.15;
-        box(fig, 0.055, 0.09, 0.09, STEN, x, 0.105, z).rotation.y = a;
-        box(fig, 0.06, 0.065, 0.055, STEN, x * 1.25, 0.17, 0.06 + (z - 0.06) * 1.25).rotation.y = a;
-      }
-      cyl(fig, 0.21, 0.17, 0.07, VITT, 0, 0.185, 0.06, 12);
-      cyl(fig, 0.19, 0.19, 0.01, VATTEN, 0, 0.225, 0.06, 12, false);
-      cyl(fig, 0.02, 0.03, 0.11, VITT, 0, 0.27, 0.06, 8, false);
-      box(fig, 0.05, 0.012, 0.22, VATTEN, 0, 0.067, 0.33, false);
-    },
-    // Golden Gate: röd hängbro med två höga pyloner och bärkablar
-    'red-suspension-bridge'(fig) {
-      const rod = 0xc0452c;
-      box(fig, 1.4, 0.04, 0.5, VATTEN, 0, 0.02, 0, false);
-      box(fig, 1.4, 0.04, 0.17, rod, 0, 0.3, 0);
-      for (const x of [-0.33, 0.33]) {
-        box(fig, 0.13, 0.08, 0.26, STEN, x, 0.08, 0);
-        for (const z of [-0.095, 0.095]) box(fig, 0.045, 0.82, 0.035, rod, x, 0.51, z);
-        for (const y of [0.45, 0.62, 0.77, 0.89]) box(fig, 0.035, 0.035, 0.19, rod, x, y, 0);
-      }
-      for (const z of [-0.095, 0.095]) {
-        const hojd = x => Math.abs(x) <= 0.33 ? 0.36 + 0.55 * (x / 0.33) ** 2 : 0.32 + 0.59 * ((0.7 - Math.abs(x)) / 0.37) ** 2;
-        bage(fig, Array.from({ length: 29 }, (_, i) => { const x = -0.7 + i * 0.05; return [x, hojd(x), z]; }), 0.012, rod, 64);
-        for (let i = 1; i < 28; i++) { const x = -0.7 + i * 0.05; if (hojd(x) > 0.34) ror(fig, [x, 0.3, z], [x, hojd(x), z], 0.004, rod); }
-      }
     },
     // Skylab: cylinderformad station med en stor solpanel åt ena sidan och fyra i kors på teleskopet
     'skylab-station'(fig) {
