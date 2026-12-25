@@ -7,7 +7,7 @@ import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 const doc = las('data/moments.json'), animationer = doc.moments.filter(m => m.type === 'animation');
-const utanSlag = animationer.filter(m => m.scene !== 'strid'); // slagen har egna prov
+const utanSlag = animationer.filter(m => !['strid', 'slagfalt'].includes(m.scene)); // slagen har egna prov
 const byId = Object.fromEntries(las('data/events.json').events.map(e => [e.id, e]));
 const skugga = animationer.find(m => m.event === 'eddingtons-formorkelse-pa-principe'), skuggaTrack = las(skugga.track);
 
