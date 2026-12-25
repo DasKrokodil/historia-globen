@@ -189,7 +189,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
     bild() {
       for (const r of rutter) r.figur?.bild();
       const tak = rutter.filter(r => r.figur?.fig.visible).map(r => ({ ...globe.project(r.figur.fig.position), b: r.figur.px[smal() ? 1 : 0] / 2 }));
-      if (tak.length) for (const s of skyltar) {
+      if (rutter.some(r => r.figur)) for (const s of skyltar) {
         const p = globe.project(s.lage), x = p.x + s.dx, f0 = smal() && friYta?.(), y0 = p.y + s.dy, y = f0 ? Math.max(f0[0] + 14, Math.min(f0[1] - 14, y0)) : y0, vast = s.dx < 0; // skylten är ungefär 28 px hög, och så bred som namnet är långt
         s.lapp.skylt(!tak.some(f => (vast ? x - s.bredd : x) < f.x + f.b && (vast ? x : x + s.bredd) > f.x - f.b && y - 14 < f.y + 8 && y + 14 > f.y - f.b * 1.8));
       }
