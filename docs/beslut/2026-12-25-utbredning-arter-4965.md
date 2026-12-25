@@ -34,7 +34,7 @@
 Gissningen står i animationens ruta. Människofigurernas text börjar med "Tolkning, inte en historisk bild".
 
 ## Källor i rutan
-Har en animation fler än tio källor fälls bildtext och källor ihop under "Om bilden och källan" även på dator. Annars blir de en vägg av länkar bredvid kartan.
+I artanimationerna fälls bildtext och källor ihop under "Om bilden och källan" även på dator. Annars blir de en vägg av länkar bredvid kartan.
 
 ## Varför
 Rörelsen och osäkerheten är desamma som i bantuexpansionen. En egen scen hade dubblerat koden för skuggning, skyltar och Platt karta.

@@ -641,8 +641,8 @@
             "sv": "En tolkning, inga gränser: i Spanien finns en tidig form på neandertalarnas linje.",
             "en": "An interpretation, not borders: Spain has an early form of the Neanderthal line.",
             "de": "Eine Deutung, keine Grenzen: In Spanien lebte eine frühe Form der Neandertalerlinie.",
-            "es": "Una interpretación, no fronteras: en España hay una forma temprana de su linaje.",
-            "fr": "Une interprétation, pas des frontières : en Espagne, une forme ancienne."
+            "es": "Interpretación, no fronteras: en España, una forma temprana del linaje neandertal.",
+            "fr": "Interprétation, pas des frontières : en Espagne, une forme ancienne de leur lignée."
           }
         },
         {
@@ -660,7 +660,7 @@
           "text": {
             "sv": "De nådde Altaj flera gånger. Figuren visar en av dem. Vägen är okänd.",
             "en": "They reached the Altai several times. The figure shows one of them. The route is unknown.",
-            "de": "Sie erreichten den Altai mehrmals. Die Figur zeigt ein Mal davon. Der Weg ist unbekannt.",
+            "de": "Sie erreichten den Altai mehrmals. Die Figur zeigt eine Wanderung. Der Weg ist unbekannt.",
             "es": "Llegaron al Altái varias veces. La figura muestra una de ellas. La ruta se desconoce.",
             "fr": "Ils gagnèrent l’Altaï plusieurs fois. La figure en montre une. Le trajet est inconnu."
           }
@@ -670,9 +670,9 @@
           "text": {
             "sv": "För omkring 50 000 år sedan börjar spåren ta slut, trakt för trakt.",
             "en": "Around 50,000 years ago the traces begin to end, region by region.",
-            "de": "Vor rund 50 000 Jahren enden die Spuren, Region für Region.",
-            "es": "Hace unos 50 000 años los rastros se acaban, región por región.",
-            "fr": "Il y a environ 50 000 ans, les traces cessent, région par région."
+            "de": "Vor rund 50 000 Jahren enden erste Spuren, Region für Region.",
+            "es": "Hace unos 50 000 años empiezan a acabarse los rastros.",
+            "fr": "Il y a environ 50 000 ans, les traces commencent à disparaître."
           }
         },
         {
@@ -728,8 +728,8 @@
       "caption": {
         "sv": "En tolkning av daterade fynd. Områdena är ungefärliga och inga gränser, och storleken har vi valt. Tomma ytor kan sakna fynd, inte människor. Väst- och Centralafrika bygger på en modell. Det var många grupper och flera vågor, men bara en figur visas. Ingen vet exakt hur människorna gick. Flera fynd och dateringar är omstridda, bland dem Apidima, Misliya, Florisbad, Madjedbebe och Cooper’s Ferry, och därmed när människor kom till Australien och Amerika. Det sista året är för 13 000 år sedan, och kusten är dagens.",
         "en": "An interpretation of dated finds. The areas are approximate and are not borders, and we chose their size. Empty areas may lack finds, not people. West and Central Africa are based on a model. There were many groups and several waves, but only one figure is shown. Nobody knows exactly how people travelled. Several finds and dates are disputed, among them Apidima, Misliya, Florisbad, Madjedbebe and Cooper’s Ferry, and so is when people came to Australia and the Americas. The last year shown is 13,000 years ago, and the coastline is today’s.",
-        "de": "Eine Deutung datierter Funde. Die Gebiete sind ungefähr und keine Grenzen, ihre Größe haben wir gewählt. In leeren Flächen fehlen vielleicht Funde, nicht Menschen. West- und Zentralafrika beruhen auf einem Modell. Es waren viele Gruppen und mehrere Wellen, gezeigt wird nur eine Figur. Niemand weiß genau, wie die Menschen zogen. Mehrere Funde und Datierungen sind umstritten, darunter Apidima, Misliya, Florisbad, Madjedbebe und Cooper’s Ferry, und damit auch, wann Menschen nach Australien und Amerika kamen. Das letzte Jahr liegt 13 000 Jahre zurück, und die Küste ist die heutige.",
-        "es": "Una interpretación de hallazgos datados. Las zonas son aproximadas y no son fronteras, y su tamaño lo hemos elegido nosotros. En las zonas vacías pueden faltar hallazgos, no personas. África occidental y central se basan en un modelo. Hubo muchos grupos y varias oleadas, pero solo se muestra una figura. Nadie sabe con exactitud cómo se desplazaron. Varios hallazgos y dataciones se discuten, entre ellos Apidima, Misliya, Florisbad, Madjedbebe y Cooper’s Ferry, y con ello cuándo llegaron a Australia y América. El último año mostrado es hace 13 000 años y la costa es la actual.",
+        "de": "Eine Deutung datierter Funde. Die Gebiete sind ungefähr und keine Grenzen, ihre Größe haben wir gewählt. In leeren Flächen fehlen vielleicht Funde, nicht Menschen. West- und Zentralafrika beruhen auf einem Modell. Es waren viele Gruppen und mehrere Wellen, gezeigt wird nur eine Figur. Niemand weiß genau, wie die Menschen zogen. Mehrere Funde und Datierungen sind umstritten, darunter Apidima, Misliya, Florisbad, Madjedbebe und Cooper’s Ferry, und damit auch, wann Menschen nach Australien und Amerika kamen. Das letzte gezeigte Jahr liegt 13 000 Jahre zurück, und die Küste ist die heutige.",
+        "es": "Una interpretación de hallazgos datados. Las zonas son aproximadas y no son fronteras, y su tamaño lo hemos elegido nosotros. En las zonas vacías pueden faltar hallazgos, no personas. África occidental y central se basan en un modelo. Hubo muchos grupos y varias oleadas, pero solo se muestra una figura. Nadie sabe con exactitud cómo se desplazaron. Varios hallazgos y dataciones se discuten, entre ellos Apidima, Misliya, Florisbad, Madjedbebe y Cooper’s Ferry, y con ello cuándo llegaron a Australia y América. El último año mostrado corresponde a hace 13 000 años y la costa es la actual.",
         "fr": "Une interprétation de vestiges datés. Les zones sont approximatives et ne sont pas des frontières ; nous avons choisi leur taille. Les zones vides manquent peut-être de vestiges, pas d’habitants. L’Afrique de l’Ouest et l’Afrique centrale reposent sur un modèle. Il y eut de nombreux groupes et plusieurs vagues, mais une seule figure est montrée. Nul ne sait exactement comment les humains se sont déplacés. Plusieurs vestiges et datations font débat, dont Apidima, Misliya, Florisbad, Madjedbebe et Cooper’s Ferry, et donc la date d’arrivée en Australie et en Amérique. La dernière année montrée remonte à 13 000 ans, et la côte est celle d’aujourd’hui."
       },
       "steps": [
@@ -738,9 +738,9 @@
           "text": {
             "sv": "En tolkning, inga gränser: vår arts äldsta fynd ligger på flera håll i Afrika.",
             "en": "An interpretation, not borders: our species’ oldest finds lie in several parts of Africa.",
-            "de": "Eine Deutung, keine Grenzen: Die ältesten Funde liegen an mehreren Orten Afrikas.",
-            "es": "Una interpretación, no fronteras: los hallazgos más antiguos son de África.",
-            "fr": "Une interprétation, pas des frontières : les plus anciens vestiges sont en Afrique."
+            "de": "Eine Deutung, keine Grenzen: Älteste Funde unserer Art liegen an mehreren Orten Afrikas.",
+            "es": "Una interpretación, no fronteras: los hallazgos más antiguos son de varias zonas de África.",
+            "fr": "Interprétation, pas des frontières : les plus anciens vestiges sont dispersés en Afrique."
           }
         },
         {
@@ -799,14 +799,15 @@
         "pmc-graham-2016-st-paul-mammutar",
         "pmc-pecnerova-2017",
         "wang-2021-arktis-dna",
-        "miller-simpson-2022-mammut"
+        "miller-simpson-2022-mammut",
+        "wang-2022-svar-mammut"
       ],
       "caption": {
-        "sv": "En tolkning av daterade fynd. Områdena är ungefärliga och inga gränser, och storleken har vi valt. Färgen tänds vid ett av de äldsta fynden i tabellen, inte när djuren kom, och att den lyser mellan fynden är vårt antagande. DNA i sediment kan tyda på att några levde kvar på fastlandet till för cirka 4 000 år sedan, men det är omstritt. Orsaken diskuteras: klimat, människor eller båda. Under hela animationen gäller att kusten är dagens.",
-        "en": "An interpretation of dated finds. The areas are approximate and are not borders, and we chose their size. The colour lights up at one of the oldest finds in the table, not when the animals arrived; that it stays lit between finds is our assumption. DNA in sediment may suggest that some survived on the mainland until about 4,000 years ago, but this is disputed. The cause is debated: climate, humans or both. The coastline is today’s, also during the Ice Age.",
-        "de": "Eine Deutung datierter Funde. Die Gebiete sind ungefähr und keine Grenzen, ihre Größe haben wir gewählt. Die Farbe erscheint bei einem der ältesten Funde der Tabelle, nicht bei der Ankunft der Tiere; dass sie zwischen den Funden leuchtet, ist unsere Annahme. DNA in Sedimenten könnte darauf hindeuten, dass einige auf dem Festland bis vor etwa 4000 Jahren lebten, doch das ist umstritten. Über die Ursache wird diskutiert: Klima, Menschen oder beides. Die Küste ist die heutige, auch während der Eiszeit.",
-        "es": "Una interpretación de hallazgos datados. Las zonas son aproximadas y no son fronteras, y su tamaño lo hemos elegido nosotros. El color se enciende con uno de los hallazgos más antiguos de la tabla, no cuando llegaron los animales; que siga encendido entre hallazgos es una suposición nuestra. El ADN en sedimentos podría indicar que algunos vivieron en el continente hasta hace unos 4000 años, pero se discute. La causa se debate: el clima, los humanos o ambos. La costa es la actual, también durante la glaciación.",
-        "fr": "Une interprétation de vestiges datés. Les zones sont approximatives et ne sont pas des frontières ; nous avons choisi leur taille. La couleur s’allume à l’un des plus anciens vestiges du tableau, non à l’arrivée des animaux ; qu’elle reste allumée entre deux vestiges est notre hypothèse. L’ADN des sédiments pourrait indiquer que certains vécurent sur le continent jusqu’à il y a environ 4 000 ans, mais cela fait débat. La cause est discutée : le climat, les humains ou les deux. La côte est celle d’aujourd’hui, même pendant l’ère glaciaire."
+        "sv": "En tolkning av daterade fynd. Områdena är ungefärliga och inga gränser, och storleken har vi valt. Färgen tänds vid ett av de äldsta fynden i tabellen, inte när djuren kom, och att den lyser mellan fynden är vårt antagande. I Alaska tänds den för sent, för där har vi bara de sista dateringarna. Mörka områden betyder inte att mammutar saknades; fynd finns också bland annat i södra Sibirien. DNA i sediment kan tyda på att några levde kvar på fastlandet till för cirka 4 000 år sedan, men det är omstritt. Orsaken diskuteras: klimat, människor eller båda. Under hela animationen gäller att kusten är dagens.",
+        "en": "An interpretation of dated finds. The areas are approximate and are not borders, and we chose their size. The colour lights up at one of the oldest finds in the table, not when the animals arrived; that it stays lit between finds is our assumption. In Alaska it lights up too late, because there we have only the last dates. Dark areas do not mean that there were no mammoths; there are finds in southern Siberia too, among other places. DNA in sediment may suggest that some survived on the mainland until about 4,000 years ago, but this is disputed. The cause is debated: climate, humans or both. Throughout the animation, the coastline shown is today’s.",
+        "de": "Eine Deutung datierter Funde. Die Gebiete sind ungefähr und keine Grenzen, ihre Größe haben wir gewählt. Die Farbe erscheint bei einem der ältesten Funde der Tabelle, nicht bei der Ankunft der Tiere; dass sie zwischen den Funden leuchtet, ist unsere Annahme. In Alaska erscheint sie zu spät, denn von dort haben wir nur die letzten Datierungen. Dunkle Gebiete bedeuten nicht, dass es dort keine Mammuts gab; Funde gibt es unter anderem auch in Südsibirien. DNA in Sedimenten könnte darauf hindeuten, dass einige auf dem Festland bis vor etwa 4000 Jahren lebten, doch das ist umstritten. Über die Ursache wird diskutiert: Klima, Menschen oder beides. In der gesamten Animation ist die heutige Küste zu sehen.",
+        "es": "Una interpretación de hallazgos datados. Las zonas son aproximadas y no son fronteras, y su tamaño lo hemos elegido nosotros. El color se enciende con uno de los hallazgos más antiguos de la tabla, no cuando llegaron los animales; que siga encendido entre hallazgos es una suposición nuestra. En Alaska se enciende demasiado tarde, porque de allí solo tenemos las últimas dataciones. Las zonas oscuras no significan que no hubiera mamuts; también hay hallazgos, entre otros lugares, en el sur de Siberia. El ADN en sedimentos podría indicar que algunos vivieron en el continente hasta hace unos 4000 años, pero se discute. La causa se debate: el clima, los humanos o ambos. Durante toda la animación se muestra la costa actual.",
+        "fr": "Une interprétation de vestiges datés. Les zones sont approximatives et ne sont pas des frontières ; nous avons choisi leur taille. La couleur s’allume à l’un des plus anciens vestiges du tableau, non à l’arrivée des animaux ; qu’elle reste allumée entre deux vestiges est notre hypothèse. En Alaska, elle s’allume trop tard, car nous n’y avons que les dernières datations. Les zones sombres ne signifient pas qu’il n’y avait pas de mammouths ; il existe aussi des vestiges, entre autres, dans le sud de la Sibérie. L’ADN des sédiments pourrait indiquer que certains vécurent sur le continent jusqu’à il y a environ 4 000 ans, mais cela fait débat. La cause est discutée : le climat, les humains ou les deux. Pendant toute l’animation, la côte montrée est celle d’aujourd’hui."
       },
       "steps": [
         {
@@ -816,17 +817,17 @@
             "en": "An interpretation, not borders: finds of mammoths from the Ice Age.",
             "de": "Eine Deutung, keine Grenzen: Mammutfunde aus der Eiszeit.",
             "es": "Una interpretación, no fronteras: hallazgos de mamuts de la glaciación.",
-            "fr": "Une interprétation, pas des frontières : des mammouths de l’ère glaciaire."
+            "fr": "Interprétation, pas des frontières : des restes de mammouths de l’ère glaciaire."
           }
         },
         {
           "at": 3900,
           "text": {
-            "sv": "De levde från Spanien i väster till Sibirien och Japan i öster.",
-            "en": "They lived from Spain in the west to Siberia and Japan in the east.",
-            "de": "Sie lebten von Spanien im Westen bis Sibirien und Japan im Osten.",
-            "es": "Vivieron desde España, al oeste, hasta Siberia y Japón, al este.",
-            "fr": "Ils vivaient de l’Espagne, à l’ouest, à la Sibérie et au Japon, à l’est."
+            "sv": "De levde från Spanien till Sibirien och Japan, och även i Nordamerika.",
+            "en": "They lived from Spain to Siberia and Japan, and in North America too.",
+            "de": "Sie lebten von Spanien bis Sibirien und Japan und auch in Nordamerika.",
+            "es": "Vivieron desde España hasta Siberia y Japón, y también en Norteamérica.",
+            "fr": "Ils vivaient de l’Espagne à la Sibérie et au Japon, et aussi en Amérique du Nord."
           }
         },
         {
@@ -844,8 +845,8 @@
           "text": {
             "sv": "Efter fastlandets sista fossil finns bara fynd från två öar.",
             "en": "After the last mainland fossils, only two islands have finds.",
-            "de": "Nach den letzten Festlandfossilien gibt es nur noch Funde von zwei Inseln.",
-            "es": "Tras los últimos fósiles del continente solo hay hallazgos en dos islas.",
+            "de": "Nach den letzten Festlandfossilien: Funde nur auf zwei Inseln.",
+            "es": "Tras los últimos fósiles del continente, solo hay en dos islas.",
             "fr": "Après les derniers fossiles du continent, seules deux îles en ont."
           }
         },

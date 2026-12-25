@@ -91,7 +91,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     figurer: sort ? () => (vandrare ? [vandrare.mitt()] : []) : figur ? () => (figur.synlig() ? figur.punkter() : []) : undefined,
     figurText: (sort && ui(`animation.figure.${tr.walk.form}`)) || (figur && ui(`animation.figure.${tr.figure.form}`)),
     bild: sort ? () => vandrare?.bild() : undefined,
-    platser: art ? tr.places.map(p => `${text(p.name)}, ${text(p.time)}`).join('; ') : tr.places.map(p => `${text(p.name)} ${text(p.time)}`).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
+    art: !!art, platser: art ? tr.places.map(p => `${text(p.name)}, ${text(p.time)}`).join('; ') : tr.places.map(p => `${text(p.name)} ${text(p.time)}`).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
     platt(ctx, W, H, u) {
       const rgb = ton.getStyle().match(/\d+/g).slice(0, 3).join(','), xy = ([lo, la]) => [(lo + 180) / 360 * W, (90 - la) / 180 * H];
       ctx.save(); ctx.scale(W / land.width, H / land.height); ctx.clip(new Path2D(land.path)); ctx.scale(land.width / W, land.height / H);

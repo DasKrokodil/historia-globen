@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: kalibrerade BP är 1950 minus BP. from och to är spannet (95 procent) för ett av regionens äldsta fynd, last och gone spannet för ett av de yngsta. Kol-14 når bara cirka 50 000 år bakåt, så from säger inte när mammuten kom. Att ett område lyser mellan fynden är vårt antagande. Rad 0–12 och 15: Nogués-Bravo m.fl. 2008, Dataset S1, kalibrerat med en kurva från 2005, så enstaka spann kan flyttas några hundra år. Rad 0: Pin Hole 54 570–42 850 och Condover 14 580–13 620. Rad 1: Labeko Koba 50 440–41 920 och 27 450–24 850; ett yngre spanskt fynd med stort mätfel är utelämnat. Rad 2: La Chapelle-aux-Saints 60 000–52 000 (daterat med ESR, inte kol-14) och Etiolles 14 700–13 380. Rad 3: Kůlna 55 650–43 210 och Kesslerloch 17 450–17 210. Rad 4: Lockarp, 17 330 till 15 220; äldre skånska fynd (Örsjö, 44 390–24 110) visas inte. Rad 5: Puurmani i Estland, ett enda fynd, 12 150–11 230. Rad 6: Betovo 42 480–40 920 och Zjidikovo 11 510–10 990. Rad 7: Tavda 47 030–43 790 och Lugovskoje 12 550–11 310. Rad 8: Gyda 42 930–38 490 och Juribej 11 390–10 710. Rad 9: Popigaj 55 720–46 720 och Nizjnjaja Tajmyra 11 320–10 720. Rad 10: Bolsjoj Ljachovskij 60 170–48 330 och Berelech 12 660–11 940. Rad 11: Xietian 48 810–39 370 och Xiaonanshan 17 430–13 990. Rad 12: Yuni 50 270–46 110 och Yubari 19 860–19 300, Hokkaido. Rad 15: Wrangelön, 35 890–34 170 och 4 210–3 850. Rad 13: Alaska, Colorado Creek 15 475 ± 835 och Trail Creek 13 236 ± 178 (Emery-Wetherell m.fl. 2017, där arten bara är bestämd till släktet Mammuthus). Mammutar fanns där tidigare också; tabellen har bara de sista dateringarna. Rad 14: Saint Paul, äldsta datering i Dataset S1 9 130–8 610, och borta 5 600 ± 100 år sedan (Graham m.fl. 2016). Källorna skiljer sig om fastlandet: fossilen slutar för cirka 10 700 år sedan i Eurasien, men DNA i sediment har daterats till 3 900 ± 200 år (Wang m.fl. 2021). Miller och Simpson 2022 menar att gammalt DNA läckt ut ur långsamt nedbrutna kroppar. Raderna följer fossilen. walk: figuren går i tidsordning mellan fynd ur raderna (Kůlna, Kesslerloch, Lockarp, Lugovskoje, Nizjnjaja Tajmyra, Wrangelön). Ingen sådan vandring är känd. Året vid Wrangelön är när ön blev avskild, cirka 10 000 BP (Pečnerová m.fl. 2017). Alla källor öppnade 2026-12-25; Graham m.fl. bara som sammanfattning.",
+  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: kalibrerade BP är 1950 minus BP. from och to är spannet (95 procent) för ett av regionens äldsta fynd, last och gone spannet för ett av de yngsta. Kol-14 når bara cirka 50 000 år bakåt, så from säger inte när mammuten kom. Att ett område lyser mellan fynden är vårt antagande. Rad 0–12 och 15: Nogués-Bravo m.fl. 2008, Dataset S1, kalibrerat med en kurva från 2005, så enstaka spann kan flyttas några hundra år. Rad 0: Pin Hole 54 570–42 850 och Kent's Cavern 13 840–13 240. Rad 1: Labeko Koba 50 440–41 920 och 27 450–24 850; ett yngre spanskt fynd med stort mätfel är utelämnat. Rad 2: La Chapelle-aux-Saints 60 000–52 000 (daterat med ESR, inte kol-14) och Etiolles 14 700–13 380. Rad 3: Kůlna 55 650–43 210 och Kesslerloch 17 450–17 210. Rad 4 och 16: Skåne, Örsjö 44 390–37 070 till Arrie 23 870–22 110, och Lockarp 17 330 till 15 220; däremellan fanns inlandsisen. Rad 5: Puurmani i Estland, ett enda fynd, 12 150–11 230. Rad 6: Betovo 42 480–40 920 och Zjidikovo 11 510–10 990. Rad 7: Tavda 47 030–43 790 och Lugovskoje 12 550–11 310. Rad 8: Gyda 42 930–38 490 och Juribej 11 390–10 710. Rad 9: Popigaj 55 720–46 720 och Nizjnjaja Tajmyra 11 320–10 720. Rad 10: Bolsjoj Ljachovskij 60 170–48 330 och Novaja Sibir 11 300–10 700. Rad 11: Xietian 48 810–39 370 och Xiaonanshan 17 430–13 990. Rad 12: Yuni 50 270–46 110 och Yubari 19 860–19 300, Hokkaido. Rad 15: Wrangelön, 35 890–34 170 och 4 210–3 850; tabellen saknar dateringar därifrån mellan 13 600 och 8 600 BP, men området lyser. En del dateringar gäller annat material i fyndlagret, inte mammuten själv. Alla fynd i tabellen ligger inte i något område; flera i södra Sibirien gör det inte. Rad 13: Alaska, Colorado Creek 15 475 ± 835 och Trail Creek 13 236 ± 178 (Emery-Wetherell m.fl. 2017, där arten bara är bestämd till släktet Mammuthus). Mammutar fanns där tidigare också; tabellen har bara de sista dateringarna. Källorna skiljer sig: Wang m.fl. anger cirka 13 800 år för de yngsta skelettfynden i Alaska och 8 600 ± 300 år för DNA i Nordamerika. Rad 14: Saint Paul, äldsta datering i Dataset S1 9 130–8 610, och borta 5 600 ± 100 år sedan (Graham m.fl. 2016). Källorna skiljer sig om fastlandet: fossilen slutar för cirka 10 700 år sedan i Eurasien, men DNA i sediment har daterats till 3 900 ± 200 år (Wang m.fl. 2021). Miller och Simpson 2022 menar att gammalt DNA läckt ut ur långsamt nedbrutna kroppar; Wang m.fl. avvisar det i ett svar 2022. Raderna följer fossilen. walk: figuren tonar ut under det yngsta spannet på Wrangelön, och den går i tidsordning mellan fynd ur raderna (Kůlna, Kesslerloch, Lockarp, Lugovskoje, Nizjnjaja Tajmyra, Wrangelön). Ingen sådan vandring är känd. Året vid Wrangelön är när ön blev avskild, cirka 10 000 BP (Pečnerová m.fl. 2017). Alla källor öppnade 2026-12-25; Graham m.fl. bara som sammanfattning.",
   "source": "nogues-bravo-2008-mammut",
   "tone": "#6f8fd8",
   "clock": {
@@ -16,7 +16,7 @@
     [7200, -16000],
     [8700, -14170],
     [10600, -9980],
-    [12600, -9070],
+    [12200, -8750],
     [14400, -8050],
     [18200, -1900]
   ],
@@ -35,7 +35,8 @@
       [-9980, 61.05, 68.57],
       [-9070, 75.25, 99.73],
       [-8050, 71.0, -179.0]
-    ]
+    ],
+    "gone": [-2260, -1900]
   },
   "places": [
     {
@@ -54,7 +55,7 @@
         "es": "hace unos 16 000 años",
         "fr": "il y a environ 16 000 ans"
       },
-      "dy": -16
+      "dy": 30
     },
     {
       "row": 9,
@@ -72,7 +73,7 @@
         "es": "hasta hace unos 11 000 años",
         "fr": "jusqu’à il y a environ 11 000 ans"
       },
-      "dy": -16
+      "dy": 34
     },
     {
       "row": 13,
@@ -91,7 +92,7 @@
         "fr": "jusqu’à il y a environ 13 200 ans"
       },
       "wide": true,
-      "dy": -18
+      "dy": 18
     },
     {
       "row": 14,
@@ -130,8 +131,8 @@
         "fr": "jusqu’à il y a environ 4 000 ans"
       },
       "keep": true,
-      "side": "west",
-      "dy": 20
+      "dy": 20,
+      "sideSmall": "west"
     }
   ],
   "columns": [
@@ -144,7 +145,7 @@
     "gone"
   ],
   "rows": [
-    [52.64, -2.76, 650, -52620, -40900, -12630, -11670],
+    [52.64, -2.76, 650, -52620, -40900, -11890, -11290],
     [43.07, -2.5, 550, -48490, -39970, -25500, -22900],
     [48.63, 2.47, 700, -58050, -50050, -12750, -11430],
     [47.63, 8.79, 700, -53700, -41260, -15500, -15260],
@@ -154,11 +155,12 @@
     [61.05, 68.57, 900, -45080, -41840, -10600, -9360],
     [68.92, 71.0, 800, -40980, -36540, -9440, -8760],
     [75.25, 99.73, 900, -53770, -44770, -9370, -8770],
-    [70.55, 149.05, 1000, -58220, -46380, -10710, -9990],
+    [70.55, 149.05, 1000, -58220, -46380, -9350, -8750],
     [46.78, 134.03, 750, -46860, -37420, -15480, -12040],
     [43.08, 141.97, 500, -48320, -44160, -17910, -17350],
     [65.8, -163.2, 1000, -14360, -12690, -11464, -11108],
     [57.17, -171.65, 400, -7180, -6660, -3750, -3550],
-    [71.0, -179.0, 500, -33940, -32220, -2260, -1900]
+    [71.0, -179.0, 500, -33940, -32220, -2260, -1900],
+    [55.46, 13.55, 500, -42440, -35120, -21920, -20160]
   ]
 }

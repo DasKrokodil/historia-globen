@@ -38,7 +38,7 @@ for (const { m, tr } of arter) test(`Utbredningen ${m.event}: spannen stämmer, 
     const ar = tr.walk.points.map(p => p[0]); assert.deepEqual(ar, ar.toSorted((a, b) => a - b));
     const ordlista = las('data/ui/sv.json'); assert.ok(ordlista[`animation.figure.${tr.walk.form}`]);
   }
-  for (const [l, ord] of Object.entries({ sv: 'tolkning', en: 'interpretation', de: 'Deutung', es: 'interpretación', fr: 'interprétation' })) for (const s of [m.steps[0].text, m.caption]) assert.ok(s[l].includes(ord), l);
+  for (const [l, ord] of Object.entries({ sv: 'tolkning', en: 'interpretation', de: 'deutung', es: 'interpretación', fr: 'interprétation' })) for (const s of [m.steps[0].text, m.caption]) assert.ok(s[l].toLowerCase().includes(ord), l);
   assert.ok(m.caption.sv.includes('inga gränser') && m.caption.sv.includes('kusten är dagens'));
   const art = las('data/arter.json').species.find(s => s.id === m.event || s.id === { 'jebel-irhoud': 'sapiens' }[m.event]);
   if (art) assert.equal(tr.tone, art.color, 'samma färg som i data/arter.json');
@@ -62,5 +62,5 @@ test('Mammuten: fossilens spann ur Nogués-Bravo m.fl. 2008, öarna sist och ing
   assert.deepEqual(r[14].slice(5), [5700, 5500].map(bp)); // Saint Paul, Graham m.fl. 2016
   assert.deepEqual(r.toSorted((a, b) => b[6] - a[6]).slice(0, 2), [r[15], r[14]]);
   assert.ok(m.caption.sv.includes('omstritt'));
-  assert.ok(las('data/ui/sv.json')['animation.figure.mammoth'].includes('ingen sådan vandring är känd'));
+  assert.ok(las('data/ui/sv.json')['animation.figure.mammoth'].includes('Ingen sådan vandring är känd'));
 });
