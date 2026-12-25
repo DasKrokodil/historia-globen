@@ -13,11 +13,7 @@ export const MED_GRUND = new Set(['stupa', 'golden-stupa', 'opera-shells', 'temp
   'home-computer', 'sphinx', 'monolith', 'poseidon', 'alhambra-court', 'graphite-pile', 'sextant-arc',
   'sundial-gnomon', 'torch-statue', 'king-statue', 'crater-lake', 'amphitheatre']);
 /** Farkoster i rymden: även stolpen de satt på tas bort, så att de hänger fritt ovanför sin skugga. */
-export const FRITT = new Set(['satellite', 'pencil-satellite', 'vostok-sphere', 'drum-comsat', 'top-satellite', 'stage-satellite', 'antenna-ball', 'salyut-station', 'octagon-satellite',
-  'polyhedron-satellite', 'mir-core', 'zarya-module', 'shenzhou-craft', 'cube-satellite', 'faceted-satellite', 'skylab-station', 'tiangong-station']);
-
-/** Figurer vars plana ytor är kännetecknet: där blir bara kanterna av, ytorna jämnas inte ut. */
-const PLANA_YTOR = new Set(['polyhedron-satellite', 'faceted-satellite']);
+export const FRITT = new Set(['vostok-sphere', 'salyut-station', 'mir-core', 'zarya-module', 'shenzhou-craft', 'skylab-station', 'tiangong-station']);
 
 const langd = m => Math.hypot(...m);
 const lika = (a, b) => { const p = a.attributes.position.array, q = b.attributes.position.array; return p.length === q.length && p.every((v, i) => Math.abs(v - q[i]) < 1e-6); };
@@ -109,8 +105,8 @@ export function gemensamStil(fig, form) {
   const golv = FRITT.has(form) ? -1 : 0, v = new THREE.Vector3(), c = new THREE.Color(), t = [];
   fig.traverse(o => { if (o.isMesh && o.material.color && !o.material.map && !o.material.vertexColors) ytor.push(o); });
   for (const o of ytor) {
-    const plan = PLANA_YTOR.has(form), fin = plan ? o.geometry : finare(o.geometry), g = fin.index ? fin.toNonIndexed() : fin.clone(), m = in1.clone().multiply(o.matrixWorld);
-    mjukaNormaler(g, plan ? 0.99 : undefined);
+    const fin = finare(o.geometry), g = fin.index ? fin.toNonIndexed() : fin.clone(), m = in1.clone().multiply(o.matrixWorld);
+    mjukaNormaler(g);
     const p = g.attributes.position, farg = new Float32Array(p.count * 3);
     for (let i = 0; i < p.count; i++) { // lite ojämn ton, och mörkare mot marken
       v.fromBufferAttribute(p, i).applyMatrix4(m);
