@@ -141,6 +141,7 @@ export const MINNEN = {
     for (const [x, h, b] of [[-0.46, 0.3, 0.2], [-0.27, 0.42, 0.18], [0.27, 0.46, 0.18], [0.46, 0.26, 0.2]]) { // ytterväggarna, olika höga
       sten(fig, lada(b, h, 0.3), x < 0 ? VAGG : TEGEL, x, 0.05 + h / 2, 0);
       sten(fig, lada(0.08, 0.13, 0.01), MORKT, x, 0.19, 0.153, false);
+      for (const [dx, dh] of [[-0.32, 0.055], [-0.05, 0.02], [0.3, 0.035]]) sten(fig, lada(b * 0.24, dh, 0.3), x < 0 ? VAGG : TEGEL, x + dx * b * Math.sign(x), 0.05 + h + dh / 2, 0); // murkrönet är avbrutet
     }
     sten(fig, stolpe(0.2, 0.22, 0.68, 12), VAGG, 0, 0.39, 0.03);
     for (const v of [-0.6, 0, 0.6]) for (const y of [0.22, 0.52]) sten(fig, lada(0.07, 0.14, 0.02), MORKT, Math.sin(v) * 0.212, y, 0.03 + Math.cos(v) * 0.212, false).rotation.y = v;
@@ -153,7 +154,7 @@ export const MINNEN = {
   'black-pillar'(fig) {
     sten(fig, stolpe(0.17, 0.17, 1.05, 3), 0x3a3b40, 0, 0.635, 0);
     paMarken(fig);
-    markskugga(fig, 0.7, 0.6, 0.04, 0.02);
+    markskugga(fig, 0.5, 0.42, 0.03, 0.01);
   },
   // World Trade Center före den 11 september 2001: två hela, lika breda torn, antenn bara på det norra
   'square-towers'(fig) {
@@ -184,7 +185,7 @@ export const MINNEN = {
   },
   // Ouidah: det portugisiska fortet, låg fyrkant med ett torn i varje hörn, kyrka och bostadshus, som det är restaurerat
   'corner-tower-fort'(fig) {
-    const KALK = 0xe9e2d0, TAK = 0x9a5a42;
+    const KALK = 0xb5ab97, TAK = 0x6b6055;
     for (const z of [-0.42, 0.42]) sten(fig, lada(0.96, 0.2, 0.06), KALK, 0, 0.14, z);
     for (const x of [-0.5, 0.5]) sten(fig, lada(0.06, 0.2, 0.8), KALK, x, 0.14, 0);
     for (const x of [-0.5, 0.5]) for (const z of [-0.42, 0.42]) {
@@ -203,7 +204,7 @@ export const MINNEN = {
   },
 };
 
-const BREDD = { 'camp-gatehouse': 240 }, HOJD = 110, HOJD_LAG = 60, LUFT = 15; // figurens största bredd (annars 176, med skuggan) och höjd på skärmen, höjden på en låg mobil, och avståndet från punkten upp till den, px
+const BREDD = { 'camp-gatehouse': 240, 'corner-tower-fort': 130, 'dome-ruin': 145 }, HOJD = 110, HOJD_LAG = 60, LUFT = 15; // figurens största bredd (annars 176, med skuggan) och höjd på skärmen, höjden på en låg mobil, och avståndet från punkten upp till den, px
 const SMAL = { 'camp-gatehouse': 158 / 214 }; // så mycket mindre är figuren på smal skärm (annars 120 / 176)
 /**
  * Figuren i ett stilla minne, vid platsen at ([lon, lat]), eller dx pixlar bredvid den när den annars skulle täcka en annan plats. Ger funktionen som ställer den (med punkter()), eller null om formen inte finns här. Den är lika stor på

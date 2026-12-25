@@ -9,6 +9,7 @@
   "places": [
     {
       "row": 0,
+      "dySmall": 6,
       "step": 0,
       "name": {
         "sv": "Luanda",
