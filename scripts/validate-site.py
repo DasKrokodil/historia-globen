@@ -1504,8 +1504,8 @@ if misc_path.is_file():
             # Bilderna i Myten och källorna (#4977) ska följa med i bygget
             for sida in ('myth', 'sources'):
                 bild = ((m.get('compare') or {}).get(sida) or {}).get('image', {}).get('file')
-                if bild and not (ROOT / bild).is_file():
-                    err(f'data/missuppfattningar.json ({mid}): bilden {bild} saknas')
+                if bild and not (DIST / bild).is_file():
+                    err(f'data/missuppfattningar.json ({mid}): bilden {bild} saknas i bygget')
 
 # 8c2. Quizets tidsfrågor (#846): varje fråga pekar på händelser som finns, med rätt antal för sin sort.
 quiz_path = ROOT / 'data' / 'quiz.json'
