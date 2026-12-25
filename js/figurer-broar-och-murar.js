@@ -1,6 +1,6 @@
 // Broar, akvedukter och murar i provläget 3D-figurer (#4906), omritade efter måtten och kännetecknen i källorna: se tabellen i
 // docs/beslut/2026-12-25-figurer-byggnader-4906.md. Långa byggen är avkortade, så att bågar och stenar syns på ett litet märke.
-import { Bygge, PUTS, KVADER, TEGEL, PLAT, TRA, BERG, GLAS } from './figurer-murverk.js';
+import { Bygge, PUTS, KVADER, TEGEL, PLAT, TRA, GLAS } from './figurer-murverk.js';
 import { sten, valvbage } from './figurer-byggdelar.js';
 import { blanda, brus3, mark, mjuk } from './figurer-terrang.js';
 
