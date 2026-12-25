@@ -585,8 +585,8 @@
         "en": "The sea off Norway"
       },
       "tale": {
-        "sv": "Fiskare berättade att havet kunde bli grundare under båten. Då var kraken på väg upp, och det gällde att ro i land fort. Ryggen såg ut som en ö, och när odjuret dök igen kunde virveln suga ner hela skepp.",
-        "en": "Fishermen told of the sea growing shallower beneath the boat. That meant the kraken was rising, and they had to row ashore fast. Its back looked like an island, and when the monster dived again the whirlpool could suck down whole ships."
+        "sv": "Fiskare berättade att havet kunde bli grundare under båten. Då var kraken på väg upp, och det gällde att ro i land fort. Sjöfolk kunde ta ryggen för en ö, och när odjuret dök igen kunde virveln suga ner hela skepp.",
+        "en": "Fishermen told of the sea growing shallower beneath the boat. That meant the kraken was rising, and they had to row ashore fast. Sailors could take its back for an island, and when the monster dived again the whirlpool could suck down whole ships."
       },
       "origin": {
         "sv": "Redan den norska skriften Kongespeilet från mitten av 1200-talet beskriver odjuret och kallar det hafgufa. Prästen Erik Pontoppidan skrev om kraken 1752–1753 efter vad fiskare hade berättat. Från slutet av 1700-talet beskrevs den ofta som en jättebläckfisk, som figuren här. Sägnerna levde kvar vid kusten in på 1900-talet.",
@@ -618,16 +618,24 @@
         "en": "According to the legend, the monster lurked by the river Rhône and sank the boats of those who tried to cross. Its breath was poisonous. It walked on six legs with bear claws, carried a turtle's shell and had a lion's head and a snake's tail."
       },
       "origin": {
-        "sv": "Odjuret finns i den medeltida samlingen Legenda aurea, där helgonet Marta möter det. Omkring 1400-talet fanns det sexfotade djuret med sköldpaddsskal på staden Tarascons sigill. Enligt traditionen lät René av Anjou det vara med vid pingstfesten 1474. Sedan 1946 firar staden en fest med odjuret varje år.",
-        "en": "The monster appears in the medieval collection the Golden Legend, where Saint Martha encounters it. Around the 1400s the six-footed animal with a turtle shell was on the seal of the town of Tarascon. According to tradition, René of Anjou brought it into the Pentecost festival in 1474. Since 1946 the town has held a festival with the monster every year."
+        "sv": "Odjuret finns i den medeltida samlingen Legenda aurea, där helgonet Marta möter det. Ungefär på 1400-talet fanns det sexfotade djuret med sköldpaddsskal på staden Tarascons sigill. Enligt traditionen lät René av Anjou det vara med vid pingstfesten 1474, men enligt Wikipedia har årtalet inte gått att spåra till något underlag.",
+        "en": "The monster appears in the medieval collection the Golden Legend, where Saint Martha encounters it. Around the 1400s the six-footed animal with a turtle shell was on the seal of the town of Tarascon. According to tradition, René of Anjou brought it into the Pentecost festival in 1474, but according to Wikipedia the date has not been traced to any underlying record."
       },
       "review": "source-checked",
       "sources": [
         {
           "title": "Tarasque, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Tarasque"
+        },
+        {
+          "title": "Processional giants and dragons in Belgium and France, UNESCO",
+          "url": "https://ich.unesco.org/en/RL/processional-giants-and-dragons-in-belgium-and-france-00153"
         }
-      ]
+      ],
+      "note": {
+        "sv": "Festen med odjuret är en levande tradition i Tarascon. Den hålls varje år sedan 1946, och Unesco tog upp den 2005 bland processionsjättar och drakar i Belgien och Frankrike.",
+        "en": "The festival with the monster is a living tradition in Tarascon. It has been held every year since 1946, and in 2005 UNESCO included it among the processional giants and dragons of Belgium and France."
+      }
     },
     {
       "id": "alicanto",
@@ -643,12 +651,12 @@
         "en": "The Atacama Desert, Chile"
       },
       "tale": {
-        "sv": "Om natten springer en fågel genom öknen med utbredda vingar som skimrar. Den äter malm: guld ger gyllene vingar och silver ger silverglans. Den som följer efter utan att bli sedd kan hitta en rik malmåder. Märker fågeln förföljaren kan den i stället leda hen mot ett stup.",
-        "en": "After dark a bird races across the desert, its wings held wide and shimmering. It eats ore: gold gives golden wings and silver gives a silver sheen. Anyone who follows it unseen may find a rich vein of ore. If the bird notices its pursuer, it may instead lead them towards a precipice."
+        "sv": "Enligt sägnen springer en fågel genom öknen om natten, och vingarna lyser i mörkret. Fågeln lever av malm: guld gör vingarna gyllene och silver gör dem silvriga. Den som följer efter utan att bli sedd kan hitta en rik malmåder. Märker fågeln förföljaren kan den i stället leda hen mot ett stup.",
+        "en": "According to the legend, a bird races across the desert after dark, its wings lighting up the night. It lives on ore: gold turns the wings golden and silver turns them silvery. Anyone who follows it unseen may find a rich vein of ore. If the bird notices its pursuer, it may instead lead them towards a precipice."
       },
       "origin": {
-        "sv": "Enligt sägnen kan alicanton inte flyga, för malmen i krävan väger för mycket. Folkloristen Julio Vicuña Cifuentes gav ut en beskrivning av den 1914 och igen 1915, och den finns också i den engelska utgåvan av Jorge Luis Borges bok om påhittade väsen från 1969.",
-        "en": "According to the legend, the alicanto cannot fly, because the ore in its crop weighs too much. The folklorist Julio Vicuña Cifuentes published an account of it in 1914 and again in 1915, and it also appears in the 1969 English edition of Jorge Luis Borges's Book of Imaginary Beings."
+        "sv": "Vingarna är det inget fel på, säger sägnen, men fågeln har ätit sig för tung av malm för att lyfta. Folkloristen Julio Vicuña Cifuentes gav ut en beskrivning av den 1914 och igen 1915, och den finns också i den engelska utgåvan av Jorge Luis Borges bok om påhittade väsen från 1969.",
+        "en": "There is nothing wrong with its wings, the legend says, but the bird has eaten so much ore that it is too heavy to take off. The folklorist Julio Vicuña Cifuentes published an account of it in 1914 and again in 1915, and it also appears in the 1969 English edition of Jorge Luis Borges's Book of Imaginary Beings."
       },
       "review": "source-checked",
       "sources": [
@@ -676,8 +684,8 @@
         "en": "Mrs Leeds had her thirteenth child, the legend says. Soon after birth it turned into a winged monster, flew away and hid in the woods and swamps. There it is still said to shriek at night."
       },
       "origin": {
-        "sv": "Sägnen utspelar sig på 1700-talet. Vittnen har beskrivit lång nos, horn, vingar, svans och klövar. År 1909 skrev tidningarna om en mängd iakttagelser och spår, och en affärsman i Philadelphia visade upp en grönmålad känguru med lösa vingar som om den vore odjuret. Poddaren Brian Dunning har inte hittat några källor från familjen Leeds egen tid som styrker berättelsen.",
-        "en": "The legend is set in the 1700s. Witnesses have described a long snout, horns, wings, a tail and hooves. In 1909 newspapers wrote about a wave of sightings and tracks, and a Philadelphia businessman exhibited a kangaroo painted green, with fake wings, as if it were the monster. The podcaster Brian Dunning found no sources from the Leeds family's own time that support the story."
+        "sv": "Källorna är inte överens om när sägnen utspelar sig: Live Science skriver tidigt 1700-tal, EBSCO mitten av 1700-talet. Beskrivningarna varierar också. Ofta har odjuret hästhuvud, horn och klövar, men svansen är omstridd. År 1909 kom en rad rapporter om iakttagelser och klövspår. Folkloristen Angus Kress Gillespie berättar att en affärsman i Philadelphia då målade en känguru grön, satte vingar på den och ställde ut den. Poddaren Brian Dunning skriver att det inte verkar finnas några samtida källor som kopplar Daniel Leeds eller hans fruar till en djävulsliknande gestalt.",
+        "en": "The sources disagree on when the legend is set: Live Science says the early 1700s, EBSCO the mid-1700s. Descriptions vary too. The monster often has a horse's head, horns and hooves, but the tail is disputed. In 1909 there was a string of reports of sightings and hoofprints. The folklorist Angus Kress Gillespie relates that a Philadelphia businessman then painted a kangaroo green, put wings on it and exhibited it. The podcaster Brian Dunning writes that there seem to be no contemporary sources linking Daniel Leeds or his wives to a devil-like figure."
       },
       "review": "source-checked",
       "sources": [
