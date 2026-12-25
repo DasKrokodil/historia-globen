@@ -62,7 +62,7 @@ const VATTEN = 0.05; // skroven skärs här, så att skeppen ligger i vattnet oc
 const BORD = [0, 0.05, -0.04, 0.03, -0.06, 0.02, 0.05, -0.03, 0.04, -0.05, 0.01, 0.04, -0.02, 0.03]; // borden skiftar lite i ton
 /**
  * Ett skrov ur tvärsnitt [x, halva bredden, relingens höjd, kölens höjd] från aktern till fören. Runt midskepps, skarpare mot ändarna, med däck
- * innanför relingen. rak: raka sidor och en vägg förut, för kastell. farg(andel) ger bordets färg vid den andelen av höjden. Returnerar funktionen som ger relingens höjd och bredd vid ett x.
+ * innanför relingen. rak: raka sidor och en vägg förut, för kastell. farg(andel, x) ger bordets färg vid den andelen av höjden. Returnerar funktionen som ger relingens höjd och bredd vid ett x.
  */
 function skrov(fig, snitt, farg, { z = 0, dack = 0.035, reling = LJUS_EK, dackfarg = DACK, rak = false } = {}) {
   const S = mjuka(snitt, 36).map(([x, b, t, k]) => [x, Math.max(0.002, b), t, k]), bmax = Math.max(...S.map(s => s[1])), ROW = 14;
@@ -71,9 +71,9 @@ function skrov(fig, snitt, farg, { z = 0, dack = 0.035, reling = LJUS_EK, dackfa
     const fyllig = Math.min(1, b / bmax), rund = (1 - (1 - s) ** 2.6) ** 0.55 * (1 - 0.07 * Math.max(0, s - 0.6) / 0.4);
     return [x, Math.max(VATTEN, k + (t - k) * s), z + sida * b * blanda(s ** 0.75, rund, fyllig ** 1.5)];
   };
-  for (const sida of [-1, 1]) nat(fig, S.map(s => Array.from({ length: ROW + 1 }, (_, j) => vid(s, j / ROW, sida))), (i, j) => [farg((j + 0.5) / ROW), 1 + BORD[j]]);
+  for (const sida of [-1, 1]) nat(fig, S.map(s => Array.from({ length: ROW + 1 }, (_, j) => vid(s, j / ROW, sida))), (i, j) => [farg((j + 0.5) / ROW, S[i][0]), 1 + BORD[j]]);
   for (const ande of rak ? [S[0], S.at(-1)] : [S[0]]) { // akterspegeln, och kastellets vägg
-    nat(fig, [-1, 1].map(sida => Array.from({ length: ROW + 1 }, (_, j) => vid(ande, j / ROW, sida))), (_, j) => [farg((j + 0.5) / ROW), 0.88 + BORD[j]]);
+    nat(fig, [-1, 1].map(sida => Array.from({ length: ROW + 1 }, (_, j) => vid(ande, j / ROW, sida))), (_, j) => [farg((j + 0.5) / ROW, ande[0]), 0.88 + BORD[j]]);
   }
   if (dack !== null) nat(fig, S.map(s => [-0.94, 0, 0.94].map(d => [s[0], s[2] - dack, z + d * s[1] * 0.93])), i => [dackfarg, i % 2 ? 1 : 0.96]);
   if (reling) for (const sida of [-1, 1]) del(fig, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(S.map(s => V(...vid(s, 1, sida)))), 40, 0.007, 5), reling);
@@ -96,12 +96,25 @@ function rasegel(fig, x, y, b, h, { kors = false, smalare = 0.84, vrid = 0.8, du
   for (const s of [-1, 1]) spira(segel, [0, h / 2 + 0.008, 0], [s * (b * smalare / 2 + 0.03), h / 2 + 0.008, 0], 0.008);
   linor(segel, [[p(-1, 0), [-0.02, -h * 0.75, 0]], [p(1, 0), [0.02, -h * 0.75, 0]], [[-b * smalare / 2, h / 2, 0], [0, h / 2 + b * 0.22, 0]], [[b * smalare / 2, h / 2, 0], [0, h / 2 + b * 0.22, 0]]]);
 }
-/** Ett latinsegel: rån från a (lågt, föröver) till b (högt, akteröver), och seglets hörn c nertill akterut. */
-function latinsegel(fig, a, b, c, { z = 0.02, duk = DUK } = {}) {
+/** Ett latinsegel: rån från a (lågt, föröver) till b (högt, akteröver), och seglets hörn c nertill akterut. kors: mitten av ett kors målat på duken. */
+function latinsegel(fig, a, b, c, { z = 0.02, duk = DUK, kors = null } = {}) {
   const n = 12, p = (u, v) => [0, 1].map(k => blanda(blanda(a[k], b[k], u), c[k], v)).concat(z + 0.09 * Math.sin(Math.PI * Math.min(1, v * 0.8 + 0.12)) * Math.sin(Math.PI * u) ** 0.7);
   nat(fig, Array.from({ length: n + 1 }, (_, i) => Array.from({ length: n + 1 }, (_, j) => p(i / n, j / n))), i => [duk, i % 3 === 0 ? 0.9 : 0.98]);
   const d = [b[0] - a[0], b[1] - a[1]];
   spira(fig, [a[0] - d[0] * 0.06, a[1] - d[1] * 0.06, z], [b[0] + d[0] * 0.08, b[1] + d[1] * 0.08, z], 0.009);
+  if (!kors) return;
+  const ac = [a[0] - c[0], a[1] - c[1]], det = ac[0] * d[1] - ac[1] * d[0];
+  const paDuken = (x, y, ut) => { const q = [x - c[0], y - c[1]], w = (q[0] * d[1] - q[1] * d[0]) / det, wu = (ac[0] * q[1] - ac[1] * q[0]) / det, m = p(wu / w, 1 - w); return [x, y, m[2] + ut]; };
+  for (const ut of [-0.006, 0.006]) for (const [bx, by] of [[0.016, 0.075], [0.052, 0.016]]) {
+    nat(fig, Array.from({ length: 9 }, (_, i) => Array.from({ length: 9 }, (_, j) => paDuken(kors[0] + (i / 4 - 1) * bx, kors[1] + (j / 4 - 1) * by, ut))), () => [ROTT]);
+  }
+}
+/** En låda, för plankor och små delar. */
+function lada(fig, [l, h, b], farg, [x, y, z]) { const m = del(fig, new THREE.BoxGeometry(l, h, b), farg); m.position.set(x, y, z); return m; }
+/** Rodret, hängt på akterspegeln med järnbeslag. */
+function roder(fig, x, topp) {
+  lada(fig, [0.05, topp - VATTEN, 0.016], MORK_EK, [x - 0.027, (topp + VATTEN) / 2, 0]);
+  for (const t of [0.3, 0.7]) lada(fig, [0.056, 0.01, 0.02], LINA, [x - 0.025, blanda(VATTEN, topp, t), 0]);
 }
 /** En vimpel som fladdrar akteröver. */
 function vimpel(fig, x, y, l = 0.16, h = 0.028) {
@@ -132,11 +145,12 @@ const iVattnet = bygg => fig => { bygg(fig); for (const c of fig.children) c.pos
 export const FARDER = {
   // Columbus: en karavell med råsegel som Niña efter ombyggnaden på Kanarieöarna. Lågt skrov utan högt förkastell, två råsegel, latinsegel akterut
   'square-caravel'(fig) {
-    skrov(fig, [[-0.55, 0.075, 0.33, 0.13], [-0.4, 0.115, 0.27, 0.03], [-0.12, 0.135, 0.205, 0], [0.15, 0.13, 0.19, 0], [0.38, 0.085, 0.225, 0.02], [0.52, 0.03, 0.275, 0.09], [0.585, 0.003, 0.31, 0.17]], ekskrov());
-    skrov(fig, [[-0.57, 0.08, 0.375, 0.31], [-0.42, 0.11, 0.335, 0.26], [-0.27, 0.12, 0.3, 0.225]], () => LJUS_EK, { dack: 0.03, rak: true }); // akterdäcket
-    racke(fig, [-0.56, 0.37, 0.075], [-0.3, 0.305, 0.113], 0.035);
+    skrov(fig, [[-0.55, 0.105, 0.33, 0.07], [-0.4, 0.155, 0.27, 0.02], [-0.12, 0.183, 0.205, 0], [0.15, 0.176, 0.19, 0], [0.38, 0.118, 0.225, 0.01], [0.52, 0.045, 0.275, 0.05], [0.585, 0.004, 0.31, 0.1]], ekskrov());
+    skrov(fig, [[-0.57, 0.11, 0.375, 0.31], [-0.42, 0.15, 0.335, 0.26], [-0.27, 0.166, 0.3, 0.225]], () => LJUS_EK, { dack: 0.03, rak: true }); // akterdäcket
+    racke(fig, [-0.56, 0.37, 0.105], [-0.3, 0.305, 0.156], 0.035);
+    roder(fig, -0.55, 0.3);
     spira(fig, [0.33, 0.16, 0], [0.35, 0.78, 0], 0.011); spira(fig, [0, 0.14, 0], [0, 0.99, 0], 0.014); spira(fig, [-0.38, 0.27, 0], [-0.39, 0.76, 0], 0.009);
-    vant(fig, 0, 0.84, 0.2, 0.13, {}); vant(fig, 0.34, 0.68, 0.22, 0.095, { antal: 3 });
+    vant(fig, 0, 0.84, 0.2, 0.176, {}); vant(fig, 0.34, 0.68, 0.22, 0.128, { antal: 3 });
     linor(fig, [[[0, 0.96, 0], [0.34, 0.5, 0]], [[0.35, 0.76, 0], [0.76, 0.43, 0]], [[0, 0.96, 0], [-0.36, 0.33, 0]]]);
     rasegel(fig, 0.35, 0.5, 0.31, 0.29);
     rasegel(fig, 0, 0.6, 0.45, 0.47);
@@ -146,10 +160,11 @@ export const FARDER = {
   },
   // Vasco da Gama: São Gabriel, en karack med tydliga kastell i för och akter, tre master, bogspröt och Kristusordens kors på alla segel
   'castled-carrack'(fig) {
-    skrov(fig, [[-0.5, 0.1, 0.36, 0.15], [-0.36, 0.155, 0.29, 0.03], [-0.1, 0.18, 0.225, 0], [0.15, 0.175, 0.22, 0], [0.35, 0.125, 0.27, 0.02], [0.48, 0.05, 0.33, 0.1], [0.54, 0.004, 0.36, 0.18]], ekskrov());
+    skrov(fig, [[-0.5, 0.1, 0.36, 0.08], [-0.36, 0.155, 0.29, 0.02], [-0.1, 0.18, 0.225, 0], [0.15, 0.175, 0.22, 0], [0.35, 0.125, 0.27, 0.02], [0.48, 0.05, 0.33, 0.1], [0.54, 0.004, 0.36, 0.18]], ekskrov());
     skrov(fig, [[-0.54, 0.115, 0.46, 0.34], [-0.36, 0.145, 0.415, 0.28], [-0.14, 0.165, 0.37, 0.23]], s => (s > 0.8 ? MORK_EK : LJUS_EK), { dack: 0.035, rak: true }); // akterkastellet
     skrov(fig, [[-0.56, 0.1, 0.54, 0.45], [-0.44, 0.115, 0.51, 0.42], [-0.32, 0.12, 0.485, 0.4]], () => EK, { dack: 0.03, rak: true });
     skrov(fig, [[0.27, 0.13, 0.4, 0.27], [0.4, 0.115, 0.42, 0.3], [0.52, 0.07, 0.445, 0.34], [0.62, 0.006, 0.47, 0.4]], s => (s > 0.8 ? MORK_EK : LJUS_EK), { dack: 0.035, rak: true }); // förkastellet skjuter ut över stäven
+    roder(fig, -0.5, 0.335);
     racke(fig, [-0.55, 0.535, 0.095], [-0.33, 0.48, 0.115], 0.035);
     spira(fig, [0.36, 0.3, 0], [0.37, 0.98, 0], 0.013); spira(fig, [0, 0.16, 0], [0, 1.2, 0], 0.018); spira(fig, [-0.38, 0.45, 0], [-0.39, 0.96, 0], 0.01);
     vant(fig, 0, 0.88, 0.23, 0.175, { antal: 5 }); vant(fig, 0.36, 0.78, 0.4, 0.115, { antal: 3 });
@@ -157,23 +172,23 @@ export const FARDER = {
     rasegel(fig, 0.37, 0.63, 0.33, 0.27, { kors: true }); rasegel(fig, 0.37, 0.88, 0.2, 0.14, { kors: true, smalare: 0.7 });
     rasegel(fig, 0, 0.6, 0.5, 0.42, { kors: true }); rasegel(fig, 0, 0.99, 0.28, 0.19, { kors: true, smalare: 0.7 });
     korg(fig, 0, 0.865); korg(fig, 0.37, 0.795, 0.03);
-    latinsegel(fig, [-0.2, 0.56], [-0.55, 1.0], [-0.66, 0.6]);
-    for (const [u, w] of [[[-0.5, 0.63], [-0.5, 0.79]], [[-0.555, 0.715], [-0.445, 0.715]]]) spira(fig, [...u, 0.108], [...w, 0.108], 0.011, ROTT, 1); // korset på latinseglet
+    latinsegel(fig, [-0.2, 0.56], [-0.55, 1.0], [-0.66, 0.6], { kors: [-0.5, 0.71] });
     spira(fig, [0.46, 0.38, 0], [0.86, 0.73, 0], 0.013);
     vimpel(fig, 0, 0.92, 0.18, 0.045); // kaptenens röda flagga vid mastkorgen
   },
   // Magellan och Elcano: Victoria efter Ortelius karta över Stilla havet, med ett stort råsegel, litet toppsegel, latinsegel och röda vimplar
   'ortelius-carrack'(fig) {
-    skrov(fig, [[-0.52, 0.085, 0.42, 0.2], [-0.38, 0.135, 0.34, 0.05], [-0.1, 0.16, 0.24, 0], [0.14, 0.155, 0.225, 0], [0.34, 0.11, 0.27, 0.02], [0.46, 0.045, 0.33, 0.1], [0.52, 0.004, 0.36, 0.18]], ekskrov());
+    skrov(fig, [[-0.52, 0.085, 0.42, 0.09], [-0.38, 0.135, 0.34, 0.02], [-0.1, 0.16, 0.24, 0], [0.14, 0.155, 0.225, 0], [0.34, 0.11, 0.27, 0.02], [0.46, 0.045, 0.33, 0.1], [0.52, 0.004, 0.36, 0.18]], ekskrov());
     skrov(fig, [[-0.58, 0.09, 0.54, 0.41], [-0.4, 0.125, 0.47, 0.34], [-0.16, 0.15, 0.39, 0.25]], s => (s > 0.8 ? MORK_EK : LJUS_EK), { dack: 0.035, rak: true }); // den höga aktern
     skrov(fig, [[0.24, 0.13, 0.36, 0.25], [0.38, 0.11, 0.39, 0.28], [0.5, 0.055, 0.425, 0.34], [0.58, 0.005, 0.455, 0.4]], () => LJUS_EK, { dack: 0.03, rak: true });
+    roder(fig, -0.52, 0.39);
     racke(fig, [-0.575, 0.535, 0.088], [-0.24, 0.41, 0.142], 0.06, 8);
     spira(fig, [0.06, 0.17, 0], [0.06, 1.2, 0], 0.018); spira(fig, [-0.34, 0.42, 0], [-0.35, 1.02, 0], 0.011);
     vant(fig, 0.06, 0.94, 0.24, 0.155, { antal: 5 }); vant(fig, -0.34, 0.84, 0.47, 0.115, { antal: 3 });
     linor(fig, [[[0.06, 1.17, 0], [0.8, 0.52, 0]], [[0.06, 0.95, 0], [0.5, 0.4, 0]], [[-0.35, 1, 0], [0.04, 0.4, 0]]]);
     rasegel(fig, 0.07, 0.63, 0.58, 0.54, { smalare: 0.8 });
     rasegel(fig, 0.07, 1.07, 0.25, 0.18, { smalare: 0.7 });
-    korg(fig, 0.06, 0.95); korg(fig, -0.345, 0.85, 0.028);
+    korg(fig, 0.06, 0.95);
     latinsegel(fig, [-0.16, 0.5], [-0.48, 0.96], [-0.6, 0.66]);
     spira(fig, [0.44, 0.37, 0], [0.82, 0.53, 0], 0.014, LJUS_EK, 0.7); // spröten i fören
     vimpel(fig, 0.06, 1.19, 0.14); vimpel(fig, -0.35, 1.01, 0.3); vimpel(fig, -0.35, 0.92, 0.24);
@@ -182,7 +197,7 @@ export const FARDER = {
   'hokulea-canoe'(fig) {
     const segelduk = 0x96683f, ljust = 0xd8ccb0, brunt = 0x74492a;
     for (const z of [-0.155, 0.155]) {
-      skrov(fig, [[-0.7, 0.004, 0.335, 0.27], [-0.63, 0.014, 0.25, 0.15], [-0.5, 0.036, 0.185, 0.05], [-0.2, 0.05, 0.155, 0], [0.2, 0.05, 0.155, 0], [0.5, 0.036, 0.185, 0.05], [0.64, 0.014, 0.25, 0.15], [0.72, 0.004, 0.345, 0.28]], s => (s > 0.62 ? ljust : brunt), { z, dack: 0.02, reling: ljust });
+      skrov(fig, [[-0.7, 0.004, 0.335, 0.27], [-0.63, 0.014, 0.25, 0.15], [-0.5, 0.036, 0.185, 0.05], [-0.2, 0.05, 0.155, 0], [0.2, 0.05, 0.155, 0], [0.5, 0.036, 0.185, 0.05], [0.64, 0.014, 0.25, 0.15], [0.72, 0.004, 0.345, 0.28]], (s, x) => (s > 0.8 || Math.abs(x) > 0.54 ? ljust : brunt), { z, dack: 0.02, reling: ljust });
     }
     for (let i = 0; i < 8; i++) spira(fig, [-0.4 + i * 0.112, 0.172, -0.215], [-0.4 + i * 0.112, 0.172, 0.215], 0.009, LJUS_EK, 1); // åtta tvärbommar
     const plank = i => [-0.41 + i * 0.041, 0.186]; // däcket av plank på tvären
@@ -190,19 +205,22 @@ export const FARDER = {
     racke(fig, [-0.42, 0.186, 0.14], [0.4, 0.186, 0.14], 0.05, 9);
     const tak = new THREE.CylinderGeometry(0.085, 0.085, 0.24, 16, 1, false, 0, Math.PI); // det täckta skyddet på däck
     const skydd = del(fig, tak, 0x7a4a33); skydd.rotation.z = Math.PI / 2; skydd.position.set(0.04, 0.19, 0); skydd.scale.set(0.8, 1, 1.2);
-    /** Kräftklon: masten i framkanten, bommen i bakkanten och en djupt urringad överkant. */
+    /** Kräftklon: en kort mast, och seglet på en spira i framkanten och en böjd bom i bakkanten, med djupt urringad överkant. */
     const klo = (x, h, b) => {
       const y0 = 0.22, bak = u => [0, 1].map(k => { const q = [[0, 0], [0.62, 0.16], [1.02, 0.97]]; return (1 - u) ** 2 * q[0][k] + 2 * u * (1 - u) * q[1][k] + u * u * q[2][k]; });
       const p = (u, w) => { const [bx, by] = bak(u), fram = [0.02 * Math.sin(Math.PI * u), u], djup = 0.3 * u ** 3 * Math.sin(Math.PI * w); return [x - blanda(fram[0], bx, w) * b, y0 + (blanda(fram[1], by, w) - djup) * h, 0.02 + 0.075 * Math.sin(Math.PI * w) * Math.sin(Math.PI * Math.min(1, u * 0.85))]; };
       nat(fig, Array.from({ length: 15 }, (_, i) => Array.from({ length: 11 }, (_, j) => p(i / 14, j / 10))), (i, j) => [segelduk, j % 3 === 0 ? 0.88 : 1]);
-      spira(fig, [x, 0.18, 0.02], [x, y0 + h * 1.02, 0.02], 0.01);
-      del(fig, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 9 }, (_, i) => V(...p(i / 8, 1)))), 20, 0.008, 6), SPIRA);
-      linor(fig, [-1, 1].flatMap(s => [[[x, y0 + h * 0.8, 0.02], [x - 0.12, 0.18, s * 0.16]], [[x, y0 + h * 0.8, 0.02], [x + 0.1, 0.18, s * 0.16]]]));
+      const mast = y0 + h * 0.66;
+      spira(fig, [x + 0.022, 0.18, 0], [x + 0.022, mast, 0], 0.011); // masten
+      for (const w of [0, 1]) del(fig, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 9 }, (_, i) => V(...p(i / 8 * 1.03, w)))), 20, 0.007, 6), LJUS_EK); // spiran och bommen
+      linor(fig, [...[-1, 1].flatMap(s => [[[x + 0.022, mast, 0], [x - 0.12, 0.18, s * 0.16]], [[x + 0.022, mast, 0], [x + 0.12, 0.18, s * 0.16]]]), [[x + 0.022, mast, 0], p(0.72, 0)], [[x + 0.022, mast, 0], p(0.8, 1)]]);
     };
-    klo(0.26, 0.8, 0.37);
-    klo(-0.15, 0.73, 0.34);
-    linor(fig, [[[0.26, 0.98, 0.02], [0.7, 0.3, 0]], [[-0.15, 0.9, 0.02], [0.26, 0.24, 0.02]]]);
-    spira(fig, [-0.4, 0.25, 0], [-0.74, VATTEN, 0], 0.009, LJUS_EK, 1.6); // styråran
+    klo(0.28, 0.92, 0.42);
+    klo(-0.17, 0.72, 0.34);
+    linor(fig, [[[0.302, 0.827, 0], [0.7, 0.3, 0]], [[-0.148, 0.695, 0], [0.3, 0.24, 0]]]);
+    spira(fig, [-0.36, 0.27, 0], [-0.66, 0.1, 0], 0.008, LJUS_EK, 1.2); // styråran, med bladet nere i vattnet
+    const blad = lada(fig, [0.17, 0.05, 0.012], LJUS_EK, [-0.715, 0.069, 0]);
+    blad.rotation.z = Math.atan2(0.17, 0.3);
   },
 };
 for (const namn of ['square-caravel', 'castled-carrack', 'ortelius-carrack', 'hokulea-canoe']) FARDER[namn] = iVattnet(FARDER[namn]);
