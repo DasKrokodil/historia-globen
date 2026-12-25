@@ -4,7 +4,7 @@
   "source": "wp-jutland",
   "style": "photo",
   "ground": "sea",
-  "scale": 1.7,
+  "scale": 1.5,
   "night": [31400, 37000],
   "frame": [-54, -35, 54, 35],
   "sides": [
