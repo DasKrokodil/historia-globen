@@ -594,6 +594,7 @@ async function start() {
     const lift = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        if (app.liftAnimation?.()) return; // spelarens ruta ligger över arket, och klotet ska stå kvar ovanför den (#4901)
         const route = narrow.matches ? app.routeView?.liftPx() : null; // linjens klickruta ligger längst ner och går före faktarutans lyft (#3463)
         if (route != null) return globe.setViewLift(route);
         const st = narrow.matches && !$('detail').hidden ? detailSheet.state : null;
