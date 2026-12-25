@@ -61,3 +61,20 @@ Lagret "Människans spridning" (`data/spridning.json`) lämnas orört. Det visar
 - **Utelämnat:** Trinil och de andra javanesiska platserna mellan Sangiran och Ngandong, som ligger inom samma område på kartan, Kocabaş och Sima del Elefante, eftersom arten är osäker, och Panxian Dadong, eftersom studien inte är granskad än.
 - **Källor med NC-licens eller utan öppen licens** är bara länkade och använda för årtal och plats, enligt regeln i CLAUDE.md. Ingen text eller datatabell är kopierad.
 - **Grottlejonet väntar.** Tio av elva rader är ett enda djur, så slocknande områden skulle visa var man har letat, inte var arten försvann.
+
+## Omgång 4: moafåglarna
+- **Färgen är en datormodell, inte fynd.** Inga öppna data räcker för hela Nya Zeeland: den stora fyndtabellen saknar licens. Modellen kommer ur en förhandsversion med CC BY (Tomlinson m.fl. 2023). Den granskade artikeln från 2024 är stängd och bara läst som sammanfattning. Åren är avlästa ur kartans färger, med ett fel på ungefär 16–32 år. Det står i steget och i bildtexten.
+- **Fynden är prickar** med skylt, bara från Sydön. Taupo på Nordön är utelämnat, eftersom fyndet inte säger när arten försvann där.
+- **Källorna är oense om slutet:** jaktplatserna slutar omkring 1415, det yngsta naturliga fyndet är från 1396–1442, och modellen räcker till 1567. Alla tre står nu också i händelsens not.
+- **Grottlejonet väntar fortfarande** (se omgång 3), och den ullhåriga noshörningen väntar på öppna data från Europa.
+- **Nära kartor:** när spåret zoomar mer än 2 är strecken tätare och utsnittet större på smal skärm. Det finns ingen ny inställning i datamodellen.
+
+### Figuren: bergsmoa (Megalapteryx didinus)
+| Drag | Stöd |
+|---|---|
+| Inga vingar | inget vingskelett är känt (Huynen m.fl. 2014) |
+| Fjädrarnas färg | ljusbruna vid basen, mörka i spetsen, några vita spetsar (Rawlence m.fl. 2009). Hur tätt de vita satt är okänt |
+| Fjädrar ner på benen | ett torkat ben med fjädrar (Anderson m.fl. 2010) |
+| Tre tår framåt | moaspåren vid Kyeburn, av en annan och mycket äldre moa (Fleury m.fl. 2024) |
+| Huvudet i höjd med ryggen, liten smal näbb | tolkning efter beskrivningar som bara är länkade underlag |
+| Ögonfärg, hudfärg och gång | **gissningar** |
