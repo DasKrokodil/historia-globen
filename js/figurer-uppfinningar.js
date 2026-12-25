@@ -153,27 +153,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, lada(0.15, 0.15, 0.02), SVART, 0, 0.56, 0.26, false);
       for (const y of [1.01, 1.09]) stenDel(fig, lada(0.46, 0.06, 0.46), 0xb7ad97, 0, y, 0);
     },
-    // Su Songs vattenurtorn: smalnande trätorn med tak, stort vattenhjul och en klotformad himmelsmätare överst
-    'water-clock-tower'(fig) {
-      sockel(fig, 0.9, 0.7, 0xb7a380);
-      stenDel(fig, stolpe(0.3, 0.44, 0.72, 4), TRA, 0, 0.43, 0).rotation.y = Math.PI / 4;
-      hjul(fig, 0, 0.32, 0.33, 0.2, 0x2f5d78, 12);
-      for (const y of [0.53, 0.8]) stenDel(fig, stolpe(0.2, 0.42, 0.07, 4), 0x2f4a3a, 0, y, 0).rotation.y = Math.PI / 4;
-      stenDel(fig, lada(0.3, 0.18, 0.3), 0x8a5f32, 0, 0.92, 0);
-      for (const rx of [0, Math.PI / 2, Math.PI / 4]) stenDel(fig, new THREE.TorusGeometry(0.15, 0.015, 5, 20), MASSING, 0, 1.18, 0, false).rotation.x = rx;
-    },
-    // Prags astronomiska ur: gotisk mur med två stora urtavlor
-    'astronomical-clock'(fig) {
-      sockel(fig, 0.7, 0.3, STEN);
-      stenDel(fig, lada(0.6, 1.12, 0.16), STEN, 0, 0.63, -0.02);
-      stenDel(fig, new THREE.ConeGeometry(0.42, 0.28, 4), 0x4c4f55, 0, 1.33, -0.02).rotation.y = Math.PI / 4;
-      for (const [y, r, farg] of [[0.84, 0.25, 0x2457a8], [0.33, 0.21, 0xe0b54a]]) {
-        stenDel(fig, stolpe(r, r, 0.05, 24), farg, 0, y, 0.07, false).rotation.x = Math.PI / 2;
-        stenDel(fig, new THREE.TorusGeometry(r, 0.025, 6, 24), MASSING, 0, y, 0.1, false);
-      }
-      stenDel(fig, new THREE.TorusGeometry(0.11, 0.015, 5, 20), MASSING, 0.05, 0.87, 0.11, false);
-      ror(fig, [0, 0.84, 0.12], [0.16, 0.98, 0.12], 0.012, VITT);
-    },
     // Rundetårn: brett runt tegeltorn med rader av fönster och räcke överst
     'round-tower'(fig) {
       stenDel(fig, stolpe(0.34, 0.36, 1.0, 20), 0xb56a4a, 0, 0.5, 0, false);
@@ -205,15 +184,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
         skal.position.add(new THREE.Vector3(0, 0.34 * s, 0).applyEuler(skal.rotation).negate()).y += 0.02;
         ror(fig, [x, 0.4 * s, z], [x, 0.4 * s + 0.2 * s, z + 0.17 * s], 0.008, JARN);
       }
-    },
-    // SALT: vitt observatorium med silverkupol och smalt torn bredvid
-    'observatory-dome'(fig) {
-      sockel(fig, 1.0, 0.6, 0xb08a5a);
-      stenDel(fig, stolpe(0.34, 0.37, 0.48, 14), VITT, -0.12, 0.31, 0);
-      stenDel(fig, halvklot(0.36), 0xcfd6dc, -0.12, 0.55, 0, false);
-      stenDel(fig, lada(0.11, 0.3, 0.03), SVART, -0.12, 0.74, 0.3, false).rotation.x = -0.6;
-      stenDel(fig, stolpe(0.07, 0.085, 1.0, 10), VITT, 0.4, 0.57, -0.08);
-      stenDel(fig, halvklot(0.085), 0xcfd6dc, 0.4, 1.07, -0.08, false);
     },
     // Andrées ballong: stor gasballong med nät och korg
     balloon(fig) {

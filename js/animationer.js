@@ -118,7 +118,10 @@ export async function createAnimationer(app) {
       const s = ruta.getBoundingClientRect(), d = globe.canvas.getBoundingClientRect();
       tagna.push({ x: s.left - d.left, y: s.top - d.top, b: s.width, h: s.height });
     }
-    for (const l of nu.scen.glesa ? [...nu.lappar].sort((a, b) => b.tand - a.tand || (a.tand ? nu.lappar.indexOf(b) - nu.lappar.indexOf(a) : 0)) : nu.lappar) {
+    // En hög figur framför pricken: skylten får stå intill den. Den platsens namn väljs först, så att det inte trängs undan av grannarnas
+    const tacker = (p, { bredvid, ruta: o }) => bredvid && p.x > o.x - 8 && p.x < o.x + o.b + 8 && p.y > o.y - 8 && p.y < o.y + o.h + 8;
+    const bakom = new Map(prickar.map(p => [p.l, Number(pjaser.some(q => tacker(p, q)))]));
+    for (const l of nu.scen.glesa ? [...nu.lappar].sort((a, b) => b.tand - a.tand || (bakom.get(b) ?? 0) - (bakom.get(a) ?? 0) || (a.tand ? nu.lappar.indexOf(b) - nu.lappar.indexOf(a) : 0)) : nu.lappar) {
       const px = pixel(l.prick), r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = !l.dold && $('flat-view').hidden && (l.rymd || p.facing > 0.12) && p.x > 0 && p.x < bredd;
       l.prick.scale.setScalar(r); l.kant.scale.setScalar(r + 2 * px);
       l.prick.visible = l.kant.visible = !l.dold && !l.tackt; // täckt: en figur står på platsen, och skylten räcker
@@ -136,12 +139,12 @@ export async function createAnimationer(app) {
         // Skylten hör till den prick den står närmast: den egna ska vara både nära och närmast, annars pekar namnet på fel plats
         const till = (v, q) => Math.hypot(Math.max(v.x - q.x, 0, q.x - v.x - b), Math.max(v.y - q.y, 0, q.y - v.y - h));
         // Går en hög figur framför pricken får skylten stå intill figuren: i höjd med pricken, strax över den, under figuren eller ovanför huvudet
-        const tackare = pjaser.find(({ bredvid, ruta: o }) => bredvid && p.x > o.x - 8 && p.x < o.x + o.b + 8 && p.y > o.y - 8 && p.y < o.y + o.h + 8), o = tackare?.ruta;
-        const intill = o ? [[o.x + o.b + 5, p.y - h / 2], [o.x - b - 5, p.y - h / 2], [o.x + o.b + 5, p.y - h], [o.x - b - 5, p.y - h], [p.x - b / 2, o.y + o.h + 5], [o.x + o.b / 2 - b / 2, o.y - h - 5]].map(([x, y]) => ({ x: Math.round(kl(x, 8, hoger - b - 8)), y: Math.round(nu.fri ? kl(y, nu.fri[0], nu.fri[1] - h) : y) })) : [];
-        const egen = v => { const a = till(v, p); return a <= (o ? 60 : 40) && prickar.every(q => q.l === l || till(v, q) > a + 4) && pjaser.every(q => q === tackare || Math.hypot(q.x - p.x, q.y - p.y) < 20 || till(v, q) > a + 8); }; // en figur på en annan plats drar också till sig namnet
+        const framfor = pjaser.filter(q => tacker(p, q)), tackare = framfor[0], o = tackare?.ruta, under = Math.max(...framfor.map(q => q.ruta.y + q.ruta.h)) + 5; // under: nedanför båda när två figurer möts // två figurer som möts täcker båda pricken
+        const intill = o ? [[o.x + o.b + 5, p.y - h / 2], [o.x - b - 5, p.y - h / 2], [o.x + o.b + 5, p.y - h], [o.x - b - 5, p.y - h], [p.x - b / 2, under], [o.x + o.b / 2 - b / 2, o.y - h - 5]].map(([x, y]) => ({ x: Math.round(kl(x, 8, hoger - b - 8)), y: Math.round(nu.fri ? kl(y, nu.fri[0], nu.fri[1] - h) : y) })) : [];
+        const egen = v => { const a = till(v, p); return a <= (o ? 60 : 40) && prickar.every(q => q.l === l || till(v, q) > a + 4) && pjaser.every(q => tacker(p, q) || Math.hypot(q.x - p.x, q.y - p.y) < 20 || till(v, q) > a + 8); }; // en figur på en annan plats drar också till sig namnet
         l.el.dataset.prick = `${Math.round(p.x)},${Math.round(p.y)}`; // för proven
         const lagen = [[l.dx, l.dy], [-l.dx, l.dy], [l.dx, -l.dy], [-l.dx, -l.dy]].map(plats).concat(intill), ledig = v => egen(v) && !tagna.some(o => v.x < o.x + o.b + 4 && o.x < v.x + b + 4 && v.y < o.y + o.h + 4 && o.y < v.y + h + 4);
-        const i = [l.lage ?? (o ? 4 : 0), ...(o ? [4, 5, 6, 7, 8, 9] : []), 0, 1, 2, 3].find(i => lagen[i] && ledig(lagen[i])); // står kvar där den stod, så att den inte hoppar medan klotet vrids
+        const i = [framfor.length > 1 ? 8 : l.lage ?? (o ? 8 : 0), ...(o ? [8, 4, 5, 6, 7, 9] : []), 0, 1, 2, 3].find(i => lagen[i] && ledig(lagen[i])); // står kvar där den stod, så att den inte hoppar medan klotet vrids
         l.lage = i;
         if (i === undefined) { l.el.style.visibility = 'hidden'; continue; }
         val = lagen[i];
