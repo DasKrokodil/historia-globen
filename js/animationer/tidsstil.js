@@ -177,9 +177,6 @@ function vatten(g, S, t, xy, enhet, r, underlag) {
     const ytan = () => { g.beginPath(); t.points.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...xy(q))); g.closePath(); };
     ytan(); g.fillStyle = t.ground ? S.mark[t.ground] : bla; g.fill(); g.strokeStyle = rgba(bl, S.nr < 3 ? 0.7 : 0.3); g.lineWidth = 3; g.stroke();
     if (!t.ground || t.ground !== underlag) { g.save(); ytan(); g.clip(); const X = t.points.map(q => xy(q)[0]), Y = t.points.map(q => xy(q)[1]), x0 = Math.min(...X), y0 = Math.min(...Y); MARK[S.nr](g, { x0, y0, b: Math.max(...X) - x0, d: Math.max(...Y) - y0, r, S, farg: bla, underlag: t.ground ?? 'sea' }); g.restore(); }
-  } else if (t.kind === 'slope') for (let i = 1; i < t.points.length; i++) {
-    const [a, b] = [t.points[i - 1], t.points[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(l * 1.6), [nx, ny] = [(b[1] - a[1]) / l, -(b[0] - a[0]) / l];
-    for (let k = 0; k < n; k++) { const u = (k + r() * 0.6) / n, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, s = 2.2 + 2.6 * r(); linje([[x, y], [x + nx * s, y + ny * s]], S.nr === 2 ? 1.4 : 2.4, rgba(bl, S.nr < 3 ? 0.42 : 0.2)); }
   }
 }
 /** Marginalen per stil. */
