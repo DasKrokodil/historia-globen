@@ -11,6 +11,7 @@ const LUFT = 9;                    // mellan punkten och figuren
 const LANGT = [0, 0.7, 1.5];        // extra avstånd som prövas när platserna närmast punkten är upptagna, i halva figurbredder
 const KANT = 5;                    // luft mot kartans kant uppåt och nedåt
 const HOGT = [0, 0.4];             // och extra höjd uppåt eller nedåt, i figurhöjder
+const HOGT_FLERA = [0, 0.4, 0.8, 1.2, 1.6]; // i samtidigheten är det trängre: figuren får stå under eller över sin egen skylt hellre än på en annan världsdel
 const MINDRE = [1, 0.84, 0.7, 0.58];     // hellre lite mindre än långt från punkten eller över en skylt
 const FLERA = 0.6;                 // i samtidigheten står flera figurer samtidigt på bred skärm: då är de mindre
 const KVAR = 0.75;                 // i slutbilden är figuren mindre, så att den inte täcker de andra platserna
@@ -69,20 +70,28 @@ export function seriefigurer({ globe, grupp, data, smal, s, ruta, platser, slut,
     const [vast, syd, ost, nord] = ruta, tak = smal() ? nord + hojdStor * OVER : Math.min(nord, (mitt.y - knappar - LUFT) * px) - KANT * px, iSlut = f === sista;
     const skyltar = platser.filter((p, k) => (lagda ? true : iSlut ? p.kvar(smal()) : k === i || (!smal() && k === i - 1)));
     const lador = skyltar.map(p => {
-      const [x, y] = s.xy(p.at), [b, h] = p.matt(), [vx, vy] = skyltlage({ x: mitt.x + x / px, y: mitt.y - y / px, b, h, dx: p.vast ? -10 : 10, dy: p.dy, hoger: globe.canvas.clientWidth });
+      const [x, y] = s.xy(p.at), [b, h] = p.matt(), sx = mitt.x + x / px, sy = mitt.y - y / px, dx = p.vast ? -10 : 10, hoger = globe.canvas.clientWidth;
+      // Samma läge som skylten får i js/animationer.js: i samtidigheten (utan skiljSkyltar) skjuts den bara in från skärmens kant
+      const [vx, vy] = flera ? [Math.max(LUFT - 1, Math.min(hoger - b - LUFT + 1, dx < 0 ? sx + dx - b : sx + dx)), sy + p.dy - 14] : skyltlage({ x: sx, y: sy, b, h, dx, dy: p.dy, hoger });
       return [(vx - 3 - mitt.x) * px, (mitt.y - vy - h - 3) * px, (vx + b + 3 - mitt.x) * px, (mitt.y - vy + 3) * px, p.id === f.id];
     });
     const prickar = platser.filter((p, k) => lagda || iSlut || k <= i).map(p => [...s.xy(p.at), p.id === f.id ? 60 : 20]);
     let bast = null;
-    const val = LANGT.flatMap(bort => HOGT.flatMap(lyft => [[f.vast ? 1 : -1, 1], [f.vast ? -1 : 1, 1], [f.vast ? 1 : -1, 0], [f.vast ? -1 : 1, 0]].map(v => [...v, bort, lyft])));
+    const val = LANGT.flatMap(bort => (flera ? HOGT_FLERA : HOGT).flatMap(lyft => [[f.vast ? 1 : -1, 1], [f.vast ? -1 : 1, 1], [f.vast ? 1 : -1, 0], [f.vast ? -1 : 1, 0]].map(v => [...v, bort, lyft])));
     for (const mindre of MINDRE) for (const [n, [sida, upp, bort, lyft]] of val.entries()) {
       const halv = halvStor * mindre, hojd = hojdStor * mindre;
       const mal = [f.xy[0] + sida * (LUFT * px + halv * (1 + bort)), upp ? f.xy[1] - 4 * px + lyft * hojd : f.xy[1] + 4 * px - (1 + lyft) * hojd];
       const x = Math.max(vast + halv, Math.min(ost - halv, mal[0])), y = Math.max(syd + KANT * px, Math.min(tak - hojd, mal[1])), [x0, y0, x1, y1] = [x - halv, y, x + halv, y + hojd];
-      let kostnad = n % 4 + (bort + lyft) * (flera ? 90 : 26) + (1 - mindre) * 70 + (Math.abs(x - mal[0]) + Math.abs(y - mal[1])) / px * 0.9;
+      let kostnad = n % 4 + (flera ? bort * 90 + lyft * 26 : (bort + lyft) * 26) + (1 - mindre) * 70 + (Math.abs(x - mal[0]) + Math.abs(y - mal[1])) / px * 0.9;
       for (const [a0, b0, a1, b1, egen] of lador) { const yta = Math.max(0, Math.min(x1, a1) - Math.max(x0, a0)) * Math.max(0, Math.min(y1, b1) - Math.max(y0, b0)) / (2 * halv * hojd); if (yta > 0) kostnad += (egen ? 70 : 40) + 200 * yta; }
       for (const [a, b, vikt] of prickar) if (a > x0 - 4 * px && a < x1 + 4 * px && b > y0 - 4 * px && b < y1 + 4 * px) kostnad += vikt;
       for (const [a0, b0, a1, b1] of lagda ?? []) kostnad += 260 * Math.max(0, Math.min(x1, a1) - Math.max(x0, a0)) * Math.max(0, Math.min(y1, b1) - Math.max(y0, b0)) / (2 * halv * hojd);
+      if (flera) {
+        // Figuren hör till den punkt den står närmast, och strecket går inte genom en annan plats skylt
+        const till = ([a, b]) => Math.hypot(Math.max(x0 - a, 0, a - x1), Math.max(y0 - b, 0, b - y1)), my = (y0 + y1) / 2;
+        if (platser.some(p => p.id !== f.id && till(s.xy(p.at)) < till(f.xy))) kostnad += 45;
+        for (const [a0, b0, a1, b1, egen] of lador) if (!egen && [0.2, 0.4, 0.6, 0.8].some(d => { const a = f.xy[0] + (x - f.xy[0]) * d, b = f.xy[1] + (my - f.xy[1]) * d; return a > a0 && a < a1 && b > b0 && b < b1; })) kostnad += 60;
+      }
       if (!bast || kostnad < bast[2]) bast = [x, y, kostnad, mindre];
     }
     return bast;
