@@ -55,6 +55,45 @@ export function skattskepp(fig) {
   }
 }
 
+/**
+ * Titanic i rätt proportioner: 269 m lång, 28 m bred, båtdäcket 18 m och skorstenarna 43 m över vattnet. Mörkt skrov, vita överbyggnader, fyra
+ * gulbruna skorstenar med svart topp och två master.
+ */
+export function atlantangare(fig) {
+  const SKROV = 0x3a3d45, VITT = 0xf4efe2, GULBRUN = 0xd9a55a, SVART = 0x1c1a19, DACK = 0xb98d55;
+  // Skummet i vattenlinjen skiljer det mörka skrovet från det mörka havet
+  const skum = new THREE.Mesh(new THREE.CircleGeometry(1, 32), new THREE.MeshBasicMaterial({ color: 0xa9c4cf }));
+  skum.rotation.x = -Math.PI / 2; skum.scale.set(0.515, 0.062, 1); skum.position.y = 0.001; fig.add(skum);
+  skrov(fig, [[-0.5, 0.022, 0.047, 0.012, 0.5], [-0.46, 0.04, 0.045, 0, 0.7], [-0.36, 0.052, 0.043, 0, 0.95], [0.25, 0.052, 0.043, 0, 0.95], [0.4, 0.036, 0.047, 0, 0.8], [0.5, 0.003, 0.054, 0, 0.6]], SKROV);
+  for (const [b, h, d, farg, x, y] of [[0.7, 0.006, 0.1, VITT, -0.03, 0.046], [0.56, 0.014, 0.088, VITT, -0.01, 0.056], [0.5, 0.012, 0.078, VITT, 0, 0.069], [0.12, 0.012, 0.07, VITT, -0.38, 0.054], [0.49, 0.002, 0.07, DACK, 0, 0.076]])
+    stenDel(fig, lada(b, h, d), farg, x, y, 0, h > 0.01);
+  for (const x of [0.19, 0.065, -0.06, -0.185]) { // skorstenarna lutar lite bakåt
+    const s = new THREE.Group(); s.position.set(x, 0.075, 0); s.rotation.z = 0.1; s.scale.z = 0.75; fig.add(s);
+    stenDel(s, stolpe(0.014, 0.014, 0.064, 14), GULBRUN, 0, 0.032, 0, false);
+    stenDel(s, stolpe(0.0145, 0.0145, 0.02, 14), SVART, 0, 0.074, 0, false);
+  }
+  for (const [x, h] of [[0.34, 0.16], [-0.36, 0.16]]) stenDel(fig, stolpe(0.002, 0.003, h, 6), 0x6b4a2b, x, 0.045 + h / 2, 0, false).rotation.z = 0.1;
+}
+
+/** Isberget i samma skala (1 = 269 m): 125 m långt och 26 m högt med två toppar. Långsidan mot fartyget ligger åt -z, med närmaste punkten i origo. */
+export function isberg(fig) {
+  const L = 0.232, H = 0.097, D = 0.15, vid = [], index = [], n = 14;
+  const hojd = (u, v) => Math.max(0.62 * Math.exp(-(((u + 0.32) / 0.26) ** 2) - (v / 0.55) ** 2), Math.exp(-(((u - 0.3) / 0.3) ** 2) - ((v - 0.1) / 0.5) ** 2)) + 0.2;
+  for (const [r, lyft] of [[1, 0], [0.93, 0.3], [0.62, 0.8], [0.3, 1]]) for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2, ojamn = 1 + 0.07 * Math.sin(i * 2.4) * (r < 1 ? 1 : 0.5), u = Math.cos(a) * r * ojamn, v = Math.sin(a) * r * ojamn;
+    vid.push(u * L, lyft * hojd(u, v) * H * (1 + 0.12 * Math.sin(i * 3.7 + r * 9)), v * D / 2 + D / 2 * 1.04);
+  }
+  vid.push(0, hojd(0, 0) * H, D / 2 * 1.04);
+  for (let k = 0; k < 3; k++) for (let i = 0; i < n; i++) { const a = k * n + i, b = k * n + (i + 1) % n; index.push(a, a + n, b, b, a + n, b + n); }
+  for (let i = 0; i < n; i++) index.push(3 * n + i, 4 * n, 3 * n + (i + 1) % n);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(vid, 3)); geo.setIndex(index);
+  const is = new THREE.Mesh(geo.toNonIndexed(), new THREE.MeshLambertMaterial({ color: 0xe6f1f4, emissive: 0x2a3d48, flatShading: true, side: THREE.DoubleSide }));
+  is.geometry.computeVertexNormals(); fig.add(is);
+  const skum = new THREE.Mesh(new THREE.CircleGeometry(1, 32), new THREE.MeshBasicMaterial({ color: 0x5f93a8 }));
+  skum.rotation.x = -Math.PI / 2; skum.scale.set(L * 1.05, D / 2 * 1.06, 1); skum.position.set(0, 0.0005, D / 2 * 1.04); fig.add(skum);
+}
+
 /** Formerna i provläget 3D-figurer (händelsens fält figure). */
 export const skepp = {
   'treasure-junk'(fig) {
@@ -63,5 +102,12 @@ export const skepp = {
     skrovet.position.y = 0.03; skrovet.scale.setScalar(1.15);
     skattskepp(skrovet);
     fig.add(skrovet);
+  },
+  'ocean-liner'(fig) { // höjden är överdriven, så att fartyget syns i den lilla figuren
+    stenDel(fig, stolpe(0.6, 0.62, 0.05, 20), 0x2f7fb8, 0, 0.025, 0).scale.z = 0.5;
+    const fartyg = new THREE.Group();
+    fartyg.position.y = 0.05; fartyg.scale.set(1.15, 2.3, 1.6);
+    atlantangare(fartyg);
+    fig.add(fartyg);
   },
 };

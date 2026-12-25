@@ -286,3 +286,19 @@ export function vridningar(kurs, slut, { steg = 40, mjukt = 260, mest = 0.6 } = 
   const jamn = v.map((_, i) => { let s = 0; for (let k = -bredd; k <= bredd; k++) s += v[Math.max(0, Math.min(n - 1, i + k))]; return s / (2 * bredd + 1); });
   return ms => { const x = Math.min(n - 1, ms / steg), i = Math.min(n - 2, Math.floor(x)); return jamn[i] + (jamn[i + 1] - jamn[i]) * (x - i); };
 }
+
+/**
+ * Ett fartyg som girar åt babord och skrapar styrbords bog mot ett isberg i origo (#4904), s sekunder från att skrovet möter isen. Enheten är
+ * fartygets längd. Giren är två streck (22,5 grader) och klar före träffen; sedan glider skrovet längs isen och fartyget saktar in.
+ */
+export function girVid(s) {
+  const GIR = Math.PI / 8, HALV = 0.052, FORLIG = 0.4, FART = 0.42;
+  const vag = u => (u < 0 ? u * FART : FART * 1.7 * (1 - Math.exp(-u / 1.7))), gir = l => GIR * mjuk(-0.95, -0.3, l);
+  const l = vag(s), c = Math.cos(GIR), si = Math.sin(GIR);
+  // Fartygets mitt när bogen rör isen, och därifrån längs kursen
+  let x = -FORLIG * c - HALV * si, z = FORLIG * si - HALV * c;
+  if (l >= 0) return { x: x + l * c, z: z - l * si, gir: GIR };
+  const n = Math.ceil(-l / 0.01), d = l / n;
+  for (let i = 0; i < n; i++) { const h = gir(d * (i + 0.5)); x += d * Math.cos(h); z -= d * Math.sin(h); }
+  return { x, z, gir: gir(l) };
+}
