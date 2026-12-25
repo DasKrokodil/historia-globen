@@ -46,7 +46,7 @@ export const MINNEN = {
       stenDel(fig, lada(0.26, 0.76, 0.09), BETONG, x, 0.38, 0);
       stenDel(fig, lada(0.26, 0.05, 0.3), BETONG, x, 0.025, 0.12); // elementets fot
     }
-    stenDel(fig, stolpe(0.085, 0.085, 1.1, 14), 0xd2cec3, 0, 0.79, 0, false).rotation.z = Math.PI / 2;
+    stenDel(fig, stolpe(0.052, 0.052, 1.08, 14), 0xd2cec3, 0, 0.775, 0, false).rotation.z = Math.PI / 2;
   },
   // En valurna med springa i locket och en valsedel, utan text och partier. Ingen bestämd urna
   'ballot-box'(fig) {
@@ -72,7 +72,7 @@ export const MINNEN = {
   },
 };
 
-const BREDD = 176, HOJD = 110, SMAL = 120 / 176, LUFT = 15; // figurens största bredd och höjd på skärmen, hur mycket mindre den är på smal skärm, och avståndet från punkten upp till den, px
+const BREDD = 176, HOJD = 110, HOJD_LAG = 60, SMAL = 120 / 176, LUFT = 15; // figurens största bredd och höjd på skärmen, höjden på en låg mobil, hur mycket mindre den är på smal skärm, och avståndet från punkten upp till den, px
 /**
  * Figuren i ett stilla minne, vid platsen at ([lon, lat]), eller dx pixlar bredvid den när den annars skulle täcka en annan plats. Ger funktionen som ställer den (med punkter()), eller null om formen inte finns här. Den är lika stor på
  * skärmen i varje fönster och vänd mot platsen dit scenens kamera ska, inte mot klotets läge just nu, så att den aldrig rör sig.
@@ -82,9 +82,9 @@ export function stillByggnad({ globe, grupp, form, at, dx = 0, kamera, smal }) {
   const hus = new THREE.Group();
   MINNEN[form](hus);
   grupp.add(hus);
-  const { min, max } = new THREE.Box3().setFromObject(hus), topp = max.y, storlek = Math.min(BREDD / (max.x - min.x), HOJD / topp);
+  const { min, max } = new THREE.Box3().setFromObject(hus), topp = max.y;
   const stall = () => {
-    const { lat, lon } = kamera(), k = smal() ? SMAL : 1, px = 2 * Math.tan(globe.camera.fov * Math.PI / 360) * (globe.camera.position.z - R) / (globe.canvas.clientHeight || 1);
+    const { lat, lon } = kamera(), k = smal() ? SMAL : 1, storlek = Math.min(BREDD / (max.x - min.x), (smal() && globe.canvas.clientHeight < 720 ? HOJD_LAG : HOJD) / topp), px = 2 * Math.tan(globe.camera.fov * Math.PI / 360) * (globe.camera.position.z - R) / (globe.canvas.clientHeight || 1);
     const mot = latLonToVec3(lat, lon).normalize(), skarmUpp = new THREE.Vector3(0, 1, 0).addScaledVector(mot, -mot.y).normalize();
     const upp = mot.clone().multiplyScalar(0.3).add(skarmUpp).normalize(), fram = mot.clone().addScaledVector(upp, -mot.dot(upp)).normalize();
     hus.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(upp.clone().cross(fram), upp, fram));

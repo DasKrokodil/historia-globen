@@ -2411,7 +2411,7 @@
   "animation.calm": "El movimiento tranquilo está activado, por eso se muestra directamente la imagen final.",
   "animation.facts": "Más datos y fuentes",
   "animation.figure.camp-gatehouse": "La figura es el edificio de entrada de Auschwitz-Birkenau, simplificado a partir de una fotografía tomada tras la liberación en 1945.",
-  "animation.figure.concrete-wall": "La figura muestra cuatro bloques de hormigón del Muro, del tipo construido desde mediados de los años setenta, con un tubo en la parte superior.",
+  "animation.figure.concrete-wall": "La figura muestra cuatro bloques de hormigón del Muro, del tipo construido desde mediados de los años setenta, con un tubo en la parte superior. No muestra cómo era el Muro en este punto concreto.",
   "animation.figure.ballot-box": "La figura es una urna con una papeleta. No representa una urna concreta de 1994.",
-  "animation.figure.bifurcated-needle": "La figura muestra la aguja de dos puntas usada en las vacunaciones y un frasco de vacuna."
+  "animation.figure.bifurcated-needle": "La figura muestra una aguja de dos puntas como las usadas en la campaña contra la viruela y un frasco de vacuna. La forma del frasco es de libre elección."
 }

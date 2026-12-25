@@ -4261,6 +4261,28 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Animationer: figurerna i de stilla minnena syns under sidhuvudet också med minskad rörelse, och skyltarna täcker dem inte (#4904)', async () => {
+    for (const id of ['berlinmurens-fall', 'sydafrikas-forsta-fria-val', 'smittkoppor-utrotas']) {
+      const { tp, tctx, errs } = await touchPage();
+      try {
+        await tp.emulateMedia({ reducedMotion: 'reduce' });
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).click();
+        await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.figurer && document.querySelector('.animation-etikett.tand'), null, { timeout: T.load });
+        await tp.waitForTimeout(1500);
+        const l = await tp.evaluate(() => {
+          const c = document.getElementById('globe-canvas'), r = c.getBoundingClientRect(), [[x, topp], [, bas]] = c.dataset.figurer.split(' ').map(p => p.split(',').map(Number)).map(([a, b]) => [a + r.x, b + r.y]);
+          const over = [...document.querySelectorAll('.animation-etikett')].filter(e => { const q = e.getBoundingClientRect(); return e.checkVisibility() && q.left < x && q.right > x && q.top < bas - 2 && q.bottom > topp + 2; }).map(e => e.textContent);
+          return { topp, bas, over, huvud: document.querySelector('.masthead').getBoundingClientRect().bottom, ruta: document.querySelector('#animation').getBoundingClientRect().top };
+        });
+        if (vp.width < 760 && (l.topp < l.huvud - 1 || l.bas > l.ruta)) throw new Error(`${id}: figuren skyms: ${JSON.stringify(l)}`);
+        if (l.over.length) throw new Error(`${id}: en skylt täcker figuren: ${JSON.stringify(l)}`);
+        if (errs.length) throw new Error(errs.join(' | '));
+      } finally { await tctx.close(); }
+    }
+  });
   await check('Provläget Ditt år (?prova=dittar): årtal ger ett kort per världsdel, delad länk öppnar det, inget sparas', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
