@@ -4005,7 +4005,7 @@ async function run(browser, vp) {
     const poster = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.scene === 'rutt');
     const { events } = await (await context.request.get(`${BASE}data/events.json`)).json();
     const elapsed = await Promise.all(['sv', 'en', 'de', 'es', 'fr'].map(async l => (await (await context.request.get(`${BASE}data/ui/${l}.json`)).json())['animation.elapsed']));
-    const skepp3d = new Set(['zheng-hes-resor', 'titanic-sjunker']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
+    const skepp3d = new Set(['zheng-hes-resor', 'titanic-sjunker']), vandrare3d = new Set(['ibn-battuta-resa']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
     for (const { event: id, steps } of poster) {
       const ar = events.find(e => e.id === id).start;
       for (const extra of [{}, { reducedMotion: 'reduce' }]) {
@@ -4031,6 +4031,7 @@ async function run(browser, vp) {
             if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${id}: sidledsrullning`);
             // Figuren syns på riktigt: den ligger i den fria ytan (inte under en panel), och där finns både brickans mörka botten och den ljusa siluetten
             // Klockan står still medan bilden tas, så att provet mäter samma bildruta även på en långsam maskin
+            if (skepp3d.has(id)) await tp.waitForTimeout(1000); // skeppet vänder just efter stegbytet och syns då rakt framifrån en kort stund
             await tp.evaluate(() => { window.frysTid = performance.now(); });
             await tp.waitForTimeout(500);
             const [fx, fy] = await tp.evaluate(() => { const c = document.getElementById('globe-canvas'), r = c.getBoundingClientRect(), [x, y] = (c.dataset.figurer || '').split(' ')[0].split(',').map(Number); return [x + r.x, y + r.y]; });
@@ -4046,8 +4047,8 @@ async function run(browser, vp) {
               return n;
             }, bild);
             await tp.evaluate(() => { window.frysTid = null; });
-            // Ett 3D-skepp (#4904) har ingen bricka: där ska träet (skrov eller däck) och det ljusa (segel eller överbyggnad) synas
-            const syns = skepp3d.has(id) ? antal.tra >= antal.alla * 0.04 && antal.matta >= antal.alla * 0.08 : antal.morkt >= antal.alla * 0.08 && antal.ljust >= antal.alla * 0.015;
+            // Ett 3D-skepp (#4904) har ingen bricka: där ska träet (skrov eller däck) och det ljusa (segel eller överbyggnad) synas. Vandraren (#4901) har en brun mantel och ingen ljus siluett
+            const syns = vandrare3d.has(id) ? antal.tra >= antal.alla * 0.12 && antal.ljust < antal.alla * 0.03 : skepp3d.has(id) ? antal.tra >= antal.alla * 0.04 && antal.matta >= antal.alla * 0.08 : antal.morkt >= antal.alla * 0.08 && antal.ljust >= antal.alla * 0.015;
             if (!syns) throw new Error(`${id}: figuren ritas inte synligt: ${JSON.stringify(antal)}`);
             await tp.locator('#animation-spela').click();
           }
@@ -4064,9 +4065,11 @@ async function run(browser, vp) {
             const figurer = (c.dataset.figurer || '').split(' ').filter(Boolean).map(par);
             return alla.flatMap(e => {
               const r = e.getBoundingClientRect(), till = ([x, y]) => Math.hypot(Math.max(r.left - d.left - x, 0, x - r.right + d.left), Math.max(r.top - d.top - y, 0, y - r.bottom + d.top)), a = till(par(e.dataset.prick));
-              return a > 42 || alla.some(o => o !== e && till(par(o.dataset.prick)) < a) || figurer.some(f => till(f) < 10) ? [e.textContent] : [];
+              const p = par(e.dataset.prick), hog = figurer.some(f => Math.hypot(f[0] - p[0], f[1] - p[1]) < 60); // intill en hög figur får skylten stå lite längre bort
+              return a > (hog ? 62 : 42) || alla.some(o => o !== e && till(par(o.dataset.prick)) < a) || figurer.some(f => till(f) < 10) ? [e.textContent] : [];
             }).join(', ');
           });
+          if (id === 'ibn-battuta-resa' && !await tp.evaluate(() => [...document.querySelectorAll('.animation-etikett')].some(e => e.textContent.includes('Tanger') && e.offsetWidth && e.style.visibility !== 'hidden'))) throw new Error('startorten Tanger saknar namn i slutbilden'); // figuren står intill
           if (fel) throw new Error(`${id}: skyltar vid fel prick eller på en figur: ${fel}`);
           const klocka = await tp.locator('.animation-klocka').evaluate((el, texter) => { // ryms på en rad på alla fem språken
             const visas = el.textContent, tal = visas.match(/^[\d.,]+(?= tim)/)?.[0];
@@ -4159,6 +4162,31 @@ async function run(browser, vp) {
       } finally { await tctx.close(); }
     }
   });
+  await check('Provläget Animationer (?prova=animationer): kameran lämnar 3D-figuren även när besökaren har vridit klotet, och Stäng ger tillbaka vyn (#4904)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp);
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=animationer&visa=krakatau-1883&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('#detail[data-event-id="krakatau-1883"] [data-moment]').waitFor({ state: 'visible', timeout: T.load });
+      await tp.waitForTimeout(2500); // inflygningen till händelsen är klar
+      const avstand = () => tp.evaluate(() => Number(document.getElementById('globe-canvas').dataset.camera.split(',')[2]));
+      const fore = await avstand();
+      await tp.locator('#detail [data-moment]').click();
+      await tp.waitForFunction(z => Number(document.getElementById('globe-canvas').dataset.camera.split(',')[2]) < z * 0.6, fore, { timeout: T.load });
+      await tp.evaluate(async x => {
+        const c = document.getElementById('globe-canvas'), y = c.getBoundingClientRect();
+        c.setPointerCapture = () => {}; // påhittade fingrar går inte att fånga
+        for (const [typ, dy] of [['down', 150], ['move', 165], ['move', 165], ['up', 165]]) { c.dispatchEvent(new PointerEvent(`pointer${typ}`, { pointerId: 11, isPrimary: true, pointerType: 'touch', clientX: y.left + x, clientY: y.top + dy, bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 30)); }
+      }, Math.round(vp.width / 2));
+      // Det närmaste läget räknas medan provet väntar: draget kan komma innan kameran är framme
+      await tp.waitForFunction(() => { const z = Number(document.getElementById('globe-canvas').dataset.camera.split(',')[2]); window.narmast = Math.min(window.narmast ?? z, z); return z > window.narmast * 1.4; }, null, { timeout: 15000 }).catch(async () => { throw new Error(`kameran står kvar vid figuren efter ett drag (${await avstand()}, före ${fore})`); });
+      await tp.locator('#animation-stang').click();
+      await tp.waitForFunction(z => Math.abs(Number(document.getElementById('globe-canvas').dataset.camera.split(',')[2]) - z) < 0.02, fore, { timeout: 5000 }).catch(async () => { throw new Error(`Stäng gav inte tillbaka zoomen: ${await avstand()}, före ${fore}`); });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+
   await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739)', async () => {
     // Länken är den som står i pull requesten; knappen på kortet trycks som en besökare gör, och sidan läses som en bild
     const katastrofer = new Set(JSON.parse(fs.readFileSync(new URL('../data/moments.json', import.meta.url), 'utf8')).moments.filter(m => m.tragedy).map(m => m.event)); // listan vaktas i animationer.test.mjs
@@ -4202,14 +4230,14 @@ async function run(browser, vp) {
       { id: 'zhang-qian-sidenvagen', scen: 'rutt', ar: -137 },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
       { id: 'saltmarschen', scen: 'rutt', ar: 1930 },
-      { id: 'pinatubos-utbrott-1991', scen: 'balte' },
+      { id: 'pinatubos-utbrott-1991', scen: 'balte', figur: true },
       { id: 'jordbavningen-i-kaskadiazonen-1700', scen: 'vag' },
       { id: 'tsunamin-365-alexandria', scen: 'vag', ar: 365 },
       { id: 'kvinnlig-rostratt-nya-zeeland', scen: 'serie', ar: 1893 },
       { id: 'angkor-wat', scen: 'samtidighet', ar: 1113 },
       { id: 'la-cumparsita-1916', scen: 'samtidighet' },
     ];
-    for (const { id, scen, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
+    for (const { id, scen, figur, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
       try {
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
@@ -4247,14 +4275,18 @@ async function run(browser, vp) {
         await tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, `${scen}:still`, { timeout: T.load });
         await tp.waitForTimeout(500);
         let efter = await gula();
-        for (let i = 0; i < 5 && efter < fore + 30; i++) { await tp.waitForTimeout(1000); efter = await gula(); } // till ett litet område flyger globen in under några sekunder
+        for (let i = 0; i < 5 && !figur && efter < fore + 30; i++) { await tp.waitForTimeout(1000); efter = await gula(); } // till ett litet område flyger globen in under några sekunder
         await tp.screenshot({ path: path.join(OUT, `${vp.name}-animation-${id}.png`) });
         const ar = await tp.evaluate(() => Number(new URLSearchParams(location.hash.slice(1)).get('y')));
         if (ar !== ratt) throw new Error(`${scen}: länken stannade på år ${ar}`);
+        if (figur) { // figuren täcker platsens gula prick, som är den enda i smal bredd: då ska figurens fot ligga där inget täcker klotet (#4904)
+          const fot = await tp.evaluate(() => { const c = document.getElementById('globe-canvas'), y = c.getBoundingClientRect(), [a, b] = (c.dataset.animationsfigur ?? '').split(',').map(Number); return { a, b, fri: document.elementFromPoint(y.left + a, y.top + b) === c }; });
+          if (!fot.fri) throw new Error(`${id}: figuren syns inte i slutbilden: ${JSON.stringify(fot)}`);
+        }
         await tp.locator('#animation-stang').click();
         await tp.waitForFunction(() => !document.getElementById('globe-canvas').dataset.animation, null, { timeout: T.load });
         if ((await kort.innerText()).trim() !== knapptext) throw new Error(`${id}: efter Stäng heter knappen ${await kort.innerText()}`);
-        if (efter < fore + 30) throw new Error(`${scen} (${id}) syns inte på globen: ${fore} gula punkter före, ${efter} i slutbilden`);
+        if (!figur && efter < fore + 30) throw new Error(`${scen} (${id}) syns inte på globen: ${fore} gula punkter före, ${efter} i slutbilden`);
         if (errs.length) throw new Error(errs.join(' | '));
       } finally { await tctx.close(); }
     }

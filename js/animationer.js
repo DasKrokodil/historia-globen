@@ -11,6 +11,7 @@ import { isProva } from './prova.js';
 import { freeArea, globeFrame } from './region-frame.js';
 import { say } from './ui/status.js';
 import { kl, mjuk, stegVid } from './animationer/bana.js';
+import { RORLIGA } from './figurer-vulkan-och-vag.js';
 
 /** Scenerna, efter fältet scene i data/moments.json. */
 const SCENER = {
@@ -134,10 +135,13 @@ export async function createAnimationer(app) {
       if (nu.scen.glesa && b) { // skyltarna läggs aldrig på varandra eller på en figur: annan sida eller höjd, och får en ingen plats står bara pricken kvar (#4901)
         // Skylten hör till den prick den står närmast: den egna ska vara både nära och närmast, annars pekar namnet på fel plats
         const till = (v, q) => Math.hypot(Math.max(v.x - q.x, 0, q.x - v.x - b), Math.max(v.y - q.y, 0, q.y - v.y - h));
-        const egen = v => { const a = till(v, p); return a <= 40 && prickar.every(q => q.l === l || till(v, q) > a + 4) && pjaser.every(q => Math.hypot(q.x - p.x, q.y - p.y) < 20 || till(v, q) > a + 8); }; // en figur på en annan plats drar också till sig namnet
+        // Går en hög figur framför pricken får skylten stå intill figuren: i höjd med pricken, strax över den, under figuren eller ovanför huvudet
+        const tackare = pjaser.find(({ bredvid, ruta: o }) => bredvid && p.x > o.x - 8 && p.x < o.x + o.b + 8 && p.y > o.y - 8 && p.y < o.y + o.h + 8), o = tackare?.ruta;
+        const intill = o ? [[o.x + o.b + 5, p.y - h / 2], [o.x - b - 5, p.y - h / 2], [o.x + o.b + 5, p.y - h], [o.x - b - 5, p.y - h], [p.x - b / 2, o.y + o.h + 5], [o.x + o.b / 2 - b / 2, o.y - h - 5]].map(([x, y]) => ({ x: Math.round(kl(x, 8, hoger - b - 8)), y: Math.round(nu.fri ? kl(y, nu.fri[0], nu.fri[1] - h) : y) })) : [];
+        const egen = v => { const a = till(v, p); return a <= (o ? 60 : 40) && prickar.every(q => q.l === l || till(v, q) > a + 4) && pjaser.every(q => q === tackare || Math.hypot(q.x - p.x, q.y - p.y) < 20 || till(v, q) > a + 8); }; // en figur på en annan plats drar också till sig namnet
         l.el.dataset.prick = `${Math.round(p.x)},${Math.round(p.y)}`; // för proven
-        const lagen = [[l.dx, l.dy], [-l.dx, l.dy], [l.dx, -l.dy], [-l.dx, -l.dy]].map(plats), ledig = v => egen(v) && !tagna.some(o => v.x < o.x + o.b + 4 && o.x < v.x + b + 4 && v.y < o.y + o.h + 4 && o.y < v.y + h + 4);
-        const i = [l.lage ?? 0, 0, 1, 2, 3].find(i => ledig(lagen[i])); // står kvar där den stod, så att den inte hoppar medan klotet vrids
+        const lagen = [[l.dx, l.dy], [-l.dx, l.dy], [l.dx, -l.dy], [-l.dx, -l.dy]].map(plats).concat(intill), ledig = v => egen(v) && !tagna.some(o => v.x < o.x + o.b + 4 && o.x < v.x + b + 4 && v.y < o.y + o.h + 4 && o.y < v.y + h + 4);
+        const i = [l.lage ?? (o ? 4 : 0), ...(o ? [4, 5, 6, 7, 8, 9] : []), 0, 1, 2, 3].find(i => lagen[i] && ledig(lagen[i])); // står kvar där den stod, så att den inte hoppar medan klotet vrids
         l.lage = i;
         if (i === undefined) { l.el.style.visibility = 'hidden'; continue; }
         val = lagen[i];
@@ -160,7 +164,10 @@ export async function createAnimationer(app) {
     if (globe.lastUserInput > nu.start) {
       // Är kameran inne på nära håll (inne) går den ut som planerat, bara vridningen är besökarens. Var den ute går den aldrig in
       if (k.inne === undefined || nu.slappt) return;
-      if (nu.varInne) globe.setZoom(k.zoom, k.max, k.min); else nu.scen.stannaUte();
+      nu.egenZoom ||= !!k.egenZoom && Math.abs(globe.zoom - nu.zoom) > 1e-3; // egenZoom: den som själv har zoomat behåller sin zoom
+      if (!nu.varInne) nu.scen.stannaUte(); else if (!nu.egenZoom) globe.setZoom(k.zoom, k.max, k.min);
+      nu.zoom = globe.zoom;
+      if (k.egenZoom) globe.markerGroup.visible = !k.utanMarkorer;
       if (!k.inne) nu.slappt = true;
       return;
     }
@@ -170,6 +177,7 @@ export async function createAnimationer(app) {
     const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
     const hopp = Math.abs(zoom / globe.zoom - 1) > 0.1; // slutbilden direkt (lugn rörelse): figurernas storlek räknas om för den nya zoomen
     if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max, k.min); nu.nara = !!k.skiss; nu.axel = !!k.axel; if (nu.nara || nu.axel || nu.scen.stilla) lyft(); } // en stilla scen står på sin plats innan punkten tänds, så att slutbilden inte flyttar något
+    nu.zoom = globe.zoom;
     if (hopp) nu.scen.rita(ms);
     globe.markerGroup.visible = !k.utanMarkorer; // så nära skulle händelsernas märken täcka rörelsen
   }
@@ -256,6 +264,7 @@ export async function createAnimationer(app) {
     if (!nu) return;
     nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
     nu.grupp.removeFromParent();
+    nu.scen?.slut?.();
     globe.foljFinger = false;
     globe.markerGroup.visible = true;
     delete globe.canvas.dataset.figurer;
@@ -299,16 +308,17 @@ export async function createAnimationer(app) {
     const rad = ogonblick.momentFor(e.id);
     if (hamtar || rad?.type !== 'animation') return;
     hamtar = true;
-    const [modul, track] = await Promise.all([SCENER[rad.scene](), rad.track && loadTrack(rad.track), loadSources()]).catch(err => { console.error('Animationen kunde inte laddas', err); return []; });
+    const [modul, track, , figur] = await Promise.all([SCENER[rad.scene](), rad.track && loadTrack(rad.track), loadSources(), RORLIGA.has(e.figure) && import('./animationer/figur.js')]).catch(err => { console.error('Animationen kunde inte laddas', err); return []; });
     hamtar = false;
     if (!modul || $('detail').hidden || $('detail').dataset.eventId !== e.id) return; // faktarutan bytte medan scenen hämtades
     const post = { ...rad, track };
     if (timeline.playing) timeline.pause();
     const forraVy = nu?.forraVy ?? globe.view, forstaGang = ruta.hidden, fokusIKort = kortknapp() === document.activeElement;
     stada();
-    nu = { post, grupp: new THREE.Group(), lappar: [], matt: 1, start: performance.now(), fran: globe.view, forraVy, ar: timeline.year };
+    nu = { post, grupp: new THREE.Group(), lappar: [], matt: 1, start: performance.now(), fran: globe.view, forraVy, ar: timeline.year, zoom: globe.zoom };
     globe.group.add(nu.grupp);
-    nu.scen = modul.skapa({ globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta });
+    const arg = { globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta };
+    nu.scen = figur ? figur.medFigur(modul.skapa, arg) : modul.skapa(arg); // händelsens 3D-figur ovanpå scenen (#4904)
     slack(!!nu.scen.utanSken);
     ruta.setAttribute('aria-label', ui('animation.label', { title: t(e.title) }));
     visaOm(post);
@@ -382,6 +392,7 @@ export async function createAnimationer(app) {
       ruta.hidden = true;
       $('app').classList.remove('animerar', 'utan-kort');
       app.relift?.();
+      app.refresh?.();
     }
     globe.invalidate();
   };
