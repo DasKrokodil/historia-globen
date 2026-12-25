@@ -13,8 +13,7 @@ export const MED_GRUND = new Set(['stupa', 'golden-stupa', 'opera-shells', 'temp
   'home-computer', 'sphinx', 'monolith', 'poseidon', 'ionic-great-temple', 'stepped-mausoleum', 'alhambra-court', 'graphite-pile', 'sextant-arc',
   'sundial-gnomon', 'torch-statue', 'king-statue', 'gundestrup-cauldron', 'crater-lake', 'amphitheatre']);
 /** Farkoster i rymden: även stolpen de satt på tas bort, så att de hänger fritt ovanför sin skugga. */
-export const FRITT = new Set(['vostok-sphere', 'salyut-station', 'mir-core', 'space-telescope',
-  'zarya-module', 'shenzhou-craft', 'skylab-station', 'tiangong-station']);
+export const FRITT = new Set(['space-telescope', 'skylab-station', 'tiangong-station']);
 
 const langd = m => Math.hypot(...m);
 const lika = (a, b) => { const p = a.attributes.position.array, q = b.attributes.position.array; return p.length === q.length && p.every((v, i) => Math.abs(v - q[i]) < 1e-6); };

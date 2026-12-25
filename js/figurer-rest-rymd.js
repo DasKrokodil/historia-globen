@@ -43,78 +43,6 @@ export function restRymd({ stenDel, lada, stolpe, halvklot }) {
   };
 
   return {
-    // Vostok: klotformad landningskapsel framför en dubbelkonisk utrustningsdel
-    'vostok-sphere'(fig) {
-      const g = stativ(fig, 0.6, 0.2);
-      klot(g, 0.29, SILVER, -0.22, 0, 0, true);
-      stenDel(g, new THREE.CircleGeometry(0.07, 14), SVART, -0.22, 0.02, 0.292, false);
-      stenDel(g, new THREE.TorusGeometry(0.29, 0.016, 6, 28), SVART, -0.22, 0, 0, false).rotation.y = Math.PI / 2 - 0.5;
-      tunna(g, 0.16, 0.27, 0.16, GRONT, 0.13);
-      for (let i = 0; i < 8; i++) { const v = i * Math.PI / 4; klot(g, 0.055, GULD, 0.19, Math.cos(v) * 0.25, Math.sin(v) * 0.25); }
-      tunna(g, 0.27, 0.09, 0.28, VITT, 0.35);
-      tunna(g, 0.07, 0.1, 0.07, MORKGRA, 0.52);
-      for (const [y, z] of [[1, 0.3], [-1, 0.3], [0.5, -1], [-0.3, -1]]) ror(g, [-0.3, y * 0.15, z * 0.2], [-0.62, y * 0.27, z * 0.36], 0.007, VITT);
-    },
-    // Saljut 1: liggande station i trappsteg med små solpaneler i båda ändar
-    'salyut-station'(fig) {
-      const g = stativ(fig, 0.63, 0.12);
-      tunna(g, 0.12, 0.12, 0.24, GRA, -0.45);
-      tunna(g, 0.16, 0.16, 0.24, VITT, -0.21);
-      tunna(g, 0.16, 0.23, 0.08, SILVER, -0.05);
-      tunna(g, 0.23, 0.23, 0.38, VITT, 0.18);
-      tunna(g, 0.12, 0.12, 0.2, GRONT, 0.47);
-      tunna(g, 0.05, 0.08, 0.07, SVART, 0.6);
-      for (const x of [-0.45, 0.47]) for (const s of [-1, 1]) { ror(g, [x, 0, 0], [x, s * 0.2, 0], 0.012, MORKGRA); panel(g, x, s * 0.38, 0, 0.15, 0.36); }
-    },
-    // STS-1: rymdfärjan på startplattan med vit bränsletank och två hjälpraketer
-    'shuttle-stack'(fig) {
-      stenDel(fig, lada(0.8, 0.07, 0.6), GRA, 0, 0.035, 0);
-      stenDel(fig, stolpe(0.17, 0.17, 1.05, 14), VITT, 0, 0.67, -0.1);
-      stenDel(fig, new THREE.ConeGeometry(0.17, 0.3, 14), VITT, 0, 1.345, -0.1);
-      for (const x of [-0.25, 0.25]) {
-        stenDel(fig, stolpe(0.072, 0.072, 0.98, 10), SILVER, x, 0.6, -0.1);
-        stenDel(fig, new THREE.ConeGeometry(0.072, 0.18, 10), SILVER, x, 1.18, -0.1);
-        stenDel(fig, stolpe(0.072, 0.09, 0.07, 10), SVART, x, 0.105, -0.1);
-      }
-      stenDel(fig, stolpe(0.11, 0.11, 0.68, 12), VITT, 0, 0.54, 0.14);
-      stenDel(fig, stolpe(0.055, 0.11, 0.17, 12), VITT, 0, 0.965, 0.14);
-      klot(fig, 0.057, SVART, 0, 1.05, 0.14);
-      platt(fig, [[-0.42, 0.22], [0.42, 0.22], [0.42, 0.32], [0.11, 0.72], [-0.11, 0.72], [-0.42, 0.32]], 0.045, VITT, 0.15);
-      stenDel(fig, lada(0.11, 0.05, 0.02), SVART, 0, 0.91, 0.243, false);
-      for (const x of [-0.055, 0.055]) stenDel(fig, stolpe(0.035, 0.055, 0.08, 8), SVART, x, 0.16, 0.14);
-    },
-    // Buran: rymdfärjan ensam, på väg att landa på banan
-    'glider-shuttle'(fig) {
-      const g = new THREE.Group(); g.position.set(0, 0.34, 0); g.rotation.z = 0.12; fig.add(g);
-      tunna(g, 0.13, 0.13, 0.76, VITT, -0.07);
-      tunna(g, 0.13, 0.05, 0.22, VITT, 0.42);
-      klot(g, 0.052, SVART, 0.53, 0, 0);
-      stenDel(g, lada(0.11, 0.05, 0.19), SVART, 0.33, 0.11, 0);
-      const vinge = platt(g, [[-0.47, -0.46], [-0.3, -0.46], [0.22, -0.11], [0.22, 0.11], [-0.3, 0.46], [-0.47, 0.46]], 0.04, SILVER);
-      vinge.rotation.x = Math.PI / 2; vinge.position.y = -0.08;
-      platt(g, [[-0.46, 0.08], [-0.2, 0.1], [-0.43, 0.46], [-0.54, 0.46]], 0.035, VITT);
-      stenDel(g, lada(0.5, 0.025, 0.24), SVART, -0.02, -0.125, 0, false);
-      for (const z of [-0.06, 0.06]) stenDel(g, stolpe(0.03, 0.05, 0.08, 8), SVART, -0.49, 0, z).rotation.z = -Math.PI / 2;
-      for (const [x, z] of [[0.34, 0], [-0.25, 0.14], [-0.25, -0.14]]) { ror(g, [x, -0.1, z], [x, -0.23, z], 0.012, GRA); klot(g, 0.035, SVART, x, -0.24, z); }
-    },
-    // Mir: kärnmodulen med kopplingsklot i ena änden och tre solpaneler
-    'mir-core'(fig) {
-      const g = stativ(fig, 0.55);
-      tunna(g, 0.13, 0.13, 0.32, VITT, -0.22);
-      tunna(g, 0.13, 0.21, 0.08, SILVER, -0.02);
-      tunna(g, 0.21, 0.21, 0.36, VITT, 0.2);
-      tunna(g, 0.212, 0.212, 0.05, ORANGE, 0.2);
-      klot(g, 0.15, GRA, -0.48, 0, 0, true);
-      for (const [y, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) ror(g, [-0.48, y * 0.12, z * 0.12], [-0.48, y * 0.2, z * 0.2], 0.05, MORKGRA);
-      tunna(g, 0.07, 0.07, 0.07, MORKGRA, -0.64);
-      tunna(g, 0.11, 0.08, 0.1, MORKGRA, 0.43);
-      ror(g, [0.02, 0.15, 0], [0.02, 0.3, 0], 0.014, MORKGRA);
-      panel(g, 0.02, 0.56, 0, 0.19, 0.52);
-      for (const s of [-1, 1]) {
-        ror(g, [0.02, 0, s * 0.15], [0.02, 0, s * 0.24], 0.014, MORKGRA);
-        stenDel(g, lada(0.19, 0.02, 0.44), BLATT, 0.02, 0, s * 0.46);
-      }
-    },
     // Hubble: silverrör med öppen lucka och två långa solpaneler
     'space-telescope'(fig) {
       const g = stativ(fig, 0.68, 0.35);
@@ -127,36 +55,6 @@ export function restRymd({ stenDel, lada, stolpe, halvklot }) {
       for (const s of [-1, 1]) {
         ror(g, [0.04, s * 0.15, 0], [0.04, s * 0.3, 0], 0.014, MORKGRA);
         panel(g, 0.04, s * 0.5, 0, 0.56, 0.24, 0x8a5a24);
-      }
-    },
-    // Zarya: modul med konisk framände och två långa smala solpaneler
-    'zarya-module'(fig) {
-      const g = stativ(fig, 0.55);
-      tunna(g, 0.19, 0.19, 0.62, VITT, -0.05);
-      tunna(g, 0.19, 0.11, 0.14, GRA, 0.33);
-      klot(g, 0.12, SILVER, 0.46, 0, 0, true);
-      tunna(g, 0.05, 0.07, 0.1, MORKGRA, 0.6);
-      tunna(g, 0.12, 0.19, 0.08, GRA, -0.4);
-      for (const x of [-0.25, 0.15]) tunna(g, 0.198, 0.198, 0.04, GULD, x);
-      for (const s of [-1, 1]) {
-        ror(g, [-0.05, s * 0.18, 0], [-0.05, s * 0.27, 0], 0.014, MORKGRA);
-        panel(g, -0.05, s * 0.4, 0, 0.82, 0.21);
-        for (const x of [-0.3, 0.2]) tunna(g, 0.05, 0.05, 0.2, SILVER, x).position.set(x, s * 0.05, 0.21);
-      }
-    },
-    // Shenzhou: omloppsmodul, klockformad landningskapsel och servicemodul med fyra solpaneler
-    'shenzhou-craft'(fig) {
-      const g = stativ(fig, 0.72, 0.15);
-      tunna(g, 0.15, 0.15, 0.26, SILVER, 0.37);
-      tunna(g, 0.07, 0.09, 0.08, MORKGRA, 0.54);
-      tunna(g, 0.21, 0.11, 0.26, GRONT, 0.11);
-      tunna(g, 0.2, 0.2, 0.38, VITT, -0.21);
-      tunna(g, 0.205, 0.205, 0.04, ROTT, -0.09);
-      tunna(g, 0.14, 0.09, 0.09, SVART, -0.45);
-      for (const s of [-1, 1]) {
-        panel(g, -0.22, s * 0.44, 0, 0.24, 0.45);
-        panel(g, 0.37, s * 0.33, 0, 0.17, 0.33);
-        for (const x of [-0.22, 0.37]) ror(g, [x, s * 0.12, 0], [x, s * 0.23, 0], 0.012, MORKGRA);
       }
     },
   };
