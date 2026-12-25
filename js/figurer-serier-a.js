@@ -1,4 +1,4 @@
-// Provläget 3D-figurer och serierna i ?prova=animationer (#4904): föremålen och byggnaderna i serierna om buddhismen, mynten, tryckkonsten och skriften.
+// Provläget 3D-figurer och serierna i ?prova=animationer (#4904): föremålen och byggnaderna i serierna om buddhismen, mynten, tryckkonsten, skriften, observatorierna, fotbollen, olympiska spelen och vaccinen.
 // Samma regler som i figurer.js: +y upp, +z fram, basen i y = 0, bredden ungefär 1. Ingen sockel: föremålen står, lutar eller ligger på marken.
 // Formerna följer händelsernas källor och bilder men är illustrationer, inga rekonstruktioner. Skrivtecken är bara streck, aldrig avritade
 // tecken eller påhittad text. Källorna står i docs/beslut/2026-12-25-figurer-i-serierna-4904.md. Ytornas struktur ritas i figurer-yta.js.
@@ -45,10 +45,9 @@ const rund = (c, x, y, r, farg) => { const N = c.canvas.width; c.fillStyle = far
 /** Ryttare till häst i präglad relief, som siluett. */
 function ryttare(c, fana) {
   const H = '#e6e6e6';
-  form(c, [[0.23, 0.47], [0.32, 0.43], [0.46, 0.46], [0.56, 0.42], [0.63, 0.32], [0.69, 0.23], [0.73, 0.24], [0.78, 0.31], [0.85, 0.37], [0.84, 0.42], [0.77, 0.41], [0.73, 0.42], [0.7, 0.52], [0.63, 0.61], [0.46, 0.63], [0.34, 0.61], [0.25, 0.6], [0.21, 0.54]], H); // häst i språng
-  for (const b of [[[0.23, 0.52], [0.34, 0.54], [0.31, 0.64], [0.24, 0.7], [0.17, 0.79], [0.13, 0.78], [0.18, 0.68]], [[0.29, 0.54], [0.39, 0.56], [0.37, 0.68], [0.31, 0.75], [0.27, 0.83], [0.23, 0.82], [0.27, 0.72]], [[0.59, 0.54], [0.69, 0.5], [0.75, 0.57], [0.83, 0.57], [0.85, 0.64], [0.81, 0.65], [0.79, 0.61], [0.71, 0.62]], [[0.55, 0.56], [0.65, 0.56], [0.67, 0.66], [0.74, 0.69], [0.73, 0.76], [0.69, 0.75], [0.67, 0.72], [0.6, 0.69]], [[0.24, 0.47], [0.18, 0.46], [0.11, 0.54], [0.08, 0.66], [0.13, 0.63], [0.18, 0.54]]]) form(c, b, H);
-  form(c, [[0.41, 0.48], [0.4, 0.38], [0.42, 0.28], [0.47, 0.26], [0.52, 0.28], [0.54, 0.36], [0.52, 0.48], [0.47, 0.5]], '#fff'); form(c, [[0.435, 0.2], [0.46, 0.155], [0.5, 0.16], [0.525, 0.2], [0.515, 0.24], [0.48, 0.265], [0.445, 0.245]], '#fff');
-  form(c, [[0.44, 0.45], [0.53, 0.45], [0.55, 0.55], [0.51, 0.65], [0.55, 0.69], [0.49, 0.7], [0.47, 0.64], [0.49, 0.55]], '#fff'); form(c, [[0.5, 0.31], [0.55, 0.35], [0.63, 0.35], [0.63, 0.385], [0.54, 0.4], [0.49, 0.36]], '#fff'); linje(c, [[0.62, 0.37], [0.74, 0.39]], 0.008, '#fff');
+  form(c, [[0.24, 0.5], [0.3, 0.43], [0.52, 0.45], [0.6, 0.4], [0.68, 0.27], [0.76, 0.27], [0.83, 0.38], [0.79, 0.42], [0.72, 0.38], [0.68, 0.5], [0.62, 0.6], [0.4, 0.6], [0.28, 0.62]], H);
+  for (const b of [[[0.29, 0.56], [0.2, 0.66], [0.24, 0.78]], [[0.35, 0.57], [0.36, 0.68], [0.31, 0.79]], [[0.6, 0.56], [0.7, 0.64], [0.66, 0.74]], [[0.57, 0.57], [0.6, 0.7], [0.56, 0.79]], [[0.25, 0.5], [0.16, 0.52], [0.13, 0.64]]]) linje(c, b, 0.032, H);
+  form(c, [[0.42, 0.48], [0.4, 0.3], [0.47, 0.25], [0.53, 0.32], [0.52, 0.48]], '#fff'); rund(c, 0.47, 0.2, 0.048, '#fff'); linje(c, [[0.47, 0.45], [0.51, 0.58], [0.48, 0.66]], 0.035, '#fff'); linje(c, [[0.5, 0.33], [0.6, 0.38]], 0.025, '#fff');
   if (fana) { linje(c, [[0.6, 0.42], [0.56, 0.1]], 0.014, '#fff'); form(c, [[0.56, 0.1], [0.36, 0.1], [0.28, 0.17], [0.4, 0.19], [0.58, 0.2]], '#ddd'); }
 }
 
@@ -120,6 +119,8 @@ export function serierA() {
   const ring = (c, r, tjock, farg) => { const N = c.canvas.width; c.strokeStyle = farg; c.lineWidth = tjock * N; c.beginPath(); c.arc(N / 2, N / 2, r * N, 0, 7); c.stroke(); };
   /** Blad som buktar: y ges av profil(u) med u 0–1 längs x. */
   const blad = (fig, b, d, profil, mat, x = 0, y = 0, z = 0) => { const geo = new THREE.PlaneGeometry(b, d, 24, 1); geo.rotateX(-Math.PI / 2); const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, profil(p.getX(i) / b + 0.5)); geo.computeVertexNormals(); return del(fig, geo, mat, x, y, z); };
+  /** Jämnar ut en svarvad profil. */
+  const mjukprofil = p => new THREE.SplineCurve(p.map(q => new THREE.Vector2(...q))).getPoints(p.length * 5).map(q => [Math.max(0.0005, q.x), q.y]);
   /** Stupa: klockformad kropp, fyrkantig krans och ringar som smalnar av till en spets. */
   const stupa = (fig, r, h, mat, topp, x, y, z) => { svarv(fig, [[r * 1.25, 0], [r * 1.25, h * 0.08], [r * 1.05, h * 0.1], [r * 1.05, h * 0.17], [r * 0.86, h * 0.19], [r, h * 0.3], [r * 0.96, h * 0.42], [r * 0.7, h * 0.52], [r * 0.3, h * 0.56]], mat, x, y, z, 16); box(fig, r * 0.62, h * 0.07, r * 0.62, mat, x, y + h * 0.59, z); svarv(fig, [[r * 0.26, 0], [r * 0.2, h * 0.12], [r * 0.12, h * 0.24], [0.002, h * 0.38]], topp, x, y + h * 0.62, z, 10); };
 
@@ -483,6 +484,226 @@ export function serierA() {
       const list = yta('replist', { farg: '#ad9879', korn: 0.6, djup: 1.6, rita: (c, N) => { for (let i = -2; i < 22; i++) linje(c, [[i / 20, 0], [i / 20 + 0.06, 1]], 0.014, '#303030'); } }); skiva(fig, 1.16, 0.035, list, 0, 0.35, 0.272);
       const lock = new THREE.BoxGeometry(1.22, 0.2, 0.6, 40, 10, 18), p = lock.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getY(i) / 0.2 + 0.5, z = p.getZ(i) / 0.3, x = p.getX(i) / 0.61; p.setY(i, p.getY(i) + 0.012 * u * (1 - z * z) - 0.035 * u * (Math.pow(Math.abs(z), 6) + Math.pow(Math.abs(x), 10))); p.setZ(i, p.getZ(i) * (1 - 0.07 * u * u)); }
       sten(fig, lock, k, 0.011, 6, 0, 0.52, 0, 14); const s = skiva(fig, 1.1, 0.1, rad(1, 61, 'ahiram'), 0, 0.485, 0.313); s.rotation.x = -0.1;
+    },
+
+    // Maragha: murkvadrant av koppar, en båge på en fjärdedels cirkel fäst på en stenmur, med gradstreck och en siktarm
+    'wall-quadrant'(fig) {
+      const k = yta('koppar', { farg: '#8a5a3e', korn: 0.7, flack: 0.34, glans: 30, mala: patina }), mur1 = yta('kvadrantmur', { farg: '#a48a68', rita: mur(9, 5), korn: 1, flack: 0.3 });
+      box(fig, 1.08, 1.0, 0.2, mur1, 0, 0.5, -0.1); box(fig, 1.14, 0.05, 0.26, Y.sandsten(), 0, 1.02, -0.1); box(fig, 1.16, 0.06, 0.3, Y.sandsten(), 0, 0.03, -0.1);
+      const g = grupp(fig, -0.43, 0.93, 0.02), b = new THREE.Shape(); b.absarc(0, 0, 0.84, 0, -Math.PI / 2, true); b.absarc(0, 0, 0.72, -Math.PI / 2, 0, false);
+      const geo = new THREE.ExtrudeGeometry(b, { depth: 0.025, bevelEnabled: false, curveSegments: 40 }); del(g, geo, k); box(g, 0.045, 0.84, 0.03, k, 0, -0.42, 0.012); box(g, 0.84, 0.045, 0.03, k, 0.42, 0, 0.012);
+      for (let i = 0; i <= 45; i++) { const v = -i / 45 * Math.PI / 2, l = i % 5 ? 0.028 : 0.06, r = 0.83 - l / 2, s = box(g, l, 0.005, 0.004, Y.morkt(), Math.cos(v) * r, Math.sin(v) * r, 0.027); s.rotation.z = v; }
+      const arm = grupp(g, 0, 0, 0.045); arm.rotation.z = -0.82; box(arm, 0.92, 0.03, 0.014, Y.brons(), 0.42, 0); for (const x of [0.2, 0.8]) box(arm, 0.02, 0.05, 0.05, Y.brons(), x, 0, 0.025); const n = cyl(g, 0.03, 0.03, 0.07, Y.brons(), 0, 0, 0.04); n.rotation.x = Math.PI / 2;
+    },
+    // Gaocheng: avsmalnande torn av sten och tegel, två små hus överst, en vågrät stång mellan dem och en lång stenskala på marken
+    'gnomon-tower'(fig) {
+      const t = yta('grategel', { farg: '#857a6c', rita: mur(30, 11), korn: 0.9, flack: 0.3 }), s = grupp(fig, 0, 0, -0.2);
+      const kropp = new THREE.CylinderGeometry(0.47, 0.66, 0.66, 4, 1); kropp.rotateY(Math.PI / 4); const u = kropp.toNonIndexed(); u.computeVertexNormals(); const uv = u.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * 4); del(s, u, t, 0, 0.33, 0);
+      box(s, 0.13, 0.66, 0.1, Y.morkt(), 0, 0.34, 0.375).rotation.x = -0.2; box(s, 0.7, 0.05, 0.7, t, 0, 0.68);                                   // spåret i norra sidan
+      for (const x of [-1, 1]) { box(s, 0.22, 0.17, 0.3, yta('rodvagg', { farg: '#7d4a39', korn: 0.6 }), x * 0.2, 0.79, 0.12); skiva(s, 0.08, 0.1, Y.morkt(), x * 0.2, 0.78, 0.272); tak(s, 0.33, 0.42, 0.12, Y.tak(), x * 0.2, 0.87, 0.12, 0.35, 0.5); }
+      const st = cyl(s, 0.013, 0.013, 0.2, Y.brons(), 0, 0.8, 0.24, 10); st.rotation.z = Math.PI / 2;
+      const skala = yta('skala', { farg: '#8f897c', korn: 0.7, rita: (c, N) => { c.fillStyle = '#404040'; for (const x of [0.33, 0.6]) c.fillRect(x * N, 0, N * 0.05, N); for (let i = 0; i < 9; i++) c.fillRect(0, i * N / 9, N, 3); } });
+      del(fig, new THREE.BoxGeometry(0.12, 0.05, 0.78), skala, 0, 0.025, 0.58);
+    },
+    // Jaipur: det stora soluret, en lutande mur med trappa och en liten paviljong överst, mellan två böjda skalor
+    'giant-sundial'(fig) {
+      const s = yta('jaipur', { farg: '#b98a62', korn: 0.7, flack: 0.26 }), v = yta('jaipurljus', { farg: '#cdbb98', korn: 0.5, flack: 0.2 }), m = Y.morkt();
+      platt(fig, [[-0.66, 0], [0.46, 0], [0.46, 0.92], [0.34, 0.92]], 0.16, s, 0, 0, 0, 0.006);
+      for (const z of [-1, 1]) { const k = box(fig, 1.36, 0.022, 0.028, v, -0.16, 0.465, z * 0.068); k.rotation.z = 0.744; }
+      for (let i = 0; i < 24; i++) box(fig, 0.044, 0.03, 0.1, v, -0.62 + i * 0.0405, 0.035 + i * 0.0374, 0);
+      for (const [x, h] of [[-0.24, 0.17], [-0.06, 0.26], [0.12, 0.34], [0.32, 0.46]]) for (const z of [-1, 1]) { const f = new THREE.Shape(); f.moveTo(-0.05, 0); f.lineTo(0.05, 0); f.lineTo(0.05, h - 0.05); f.quadraticCurveTo(0.045, h - 0.01, 0, h); f.quadraticCurveTo(-0.045, h - 0.01, -0.05, h - 0.05); const o = del(fig, new THREE.ShapeGeometry(f), m, x, 0.02, z * 0.0815); if (z < 0) o.rotation.y = Math.PI; }
+      for (const x of [0.345, 0.455]) for (const z of [-0.055, 0.055]) cyl(fig, 0.009, 0.01, 0.13, v, x, 0.98, z, 8); box(fig, 0.17, 0.018, 0.17, v, 0.4, 1.05); svarv(fig, [[0.072, 0], [0.074, 0.03], [0.055, 0.07], [0.02, 0.09], [0.003, 0.13]], v, 0.4, 1.058, 0, 18); // paviljongen
+      for (const z of [-1, 1]) { // skalan böjer upp på var sida, i rät vinkel mot den lutande kanten
+        const f = new THREE.Shape(); f.absarc(0, 0, 0.46, -Math.PI / 2, -0.12, false); f.absarc(0, 0, 0.40, -0.12, -Math.PI / 2, true);
+        const g = grupp(fig, -0.02, 0.5, z * 0.07); g.rotation.set(0, z > 0 ? -Math.PI / 2 : Math.PI / 2, 0); const geo = new THREE.ExtrudeGeometry(f, { depth: 0.17, bevelEnabled: false, curveSegments: 24 }); geo.translate(0, 0, -0.085); del(g, geo, v);
+        for (let i = 0; i < 4; i++) { const a = -1.25 + i * 0.32, h = 0.5 - 0.45 * Math.sin(-a); if (h > 0.05) box(fig, 0.13, h, 0.05, s, -0.02, h / 2, z * (0.07 + Math.cos(a) * 0.45)); }
+      }
+    },
+    // Kap: observatoriets huvudbyggnad från 1828, i grekisk stil med pelare och gavel
+    'temple-observatory'(fig) {
+      const v = yta('kapvagg', { farg: '#cfc8b8', korn: 0.4, flack: 0.16, mala: (c, N) => { c.fillStyle = '#4b5256'; for (const x of [0.08, 0.25, 0.68, 0.85]) c.fillRect(x * N, N * 0.24, N * 0.065, N * 0.42); c.fillStyle = 'rgba(90,82,68,.5)'; c.fillRect(0, N * 0.1, N, N * 0.02); } }), p = Y.puts();
+      del(fig, new THREE.BoxGeometry(1.2, 0.36, 0.4), v, 0, 0.21, -0.1); box(fig, 1.24, 0.04, 0.44, Y.gra(), 0, 0.02, -0.1); box(fig, 1.25, 0.03, 0.45, p, 0, 0.4, -0.1); tak(fig, 1.2, 0.4, 0.07, Y.tak(), 0, 0.415, -0.1, 0.6, 0);
+      for (let i = 0; i < 3; i++) box(fig, 0.56 + (2 - i) * 0.04, 0.02, 0.24 + (2 - i) * 0.05, Y.gra(), 0, 0.01 + i * 0.02, 0.2);
+      for (let i = 0; i < 4; i++) { const x = -0.21 + i * 0.14; svarv(fig, [[0.034, 0], [0.034, 0.012], [0.03, 0.018], [0.029, 0.1], [0.024, 0.29], [0.034, 0.3], [0.036, 0.315]], p, x, 0.06, 0.28, 18); }
+      box(fig, 0.12, 0.24, 0.01, Y.morktra(), 0, 0.18, 0.104); box(fig, 0.54, 0.045, 0.24, p, 0, 0.397, 0.2); platt(fig, [[-0.3, 0], [0.3, 0], [0, 0.12]], 0.27, p, 0, 0.42, 0.2, 0.008); platt(fig, [[-0.22, 0.02], [0.22, 0.02], [0, 0.095]], 0.02, yta('gavel', { farg: '#b5ad9c' }), 0, 0.42, 0.336, 0.004);
+    },
+    // Kodaikanal: kikare på pelare som fotograferar solen, och en glasplåt med solens skiva och fläckar lutad bredvid
+    'sun-camera'(fig) {
+      const j = yta('svartlack', { farg: '#3a3d3e', korn: 0.5, glans: 30 }), m = yta('massing', { farg: '#97804f', korn: 0.3, flack: 0.2, glans: 50 });
+      svarv(fig, [[0.13, 0], [0.13, 0.03], [0.075, 0.07], [0.062, 0.36], [0.085, 0.4], [0.085, 0.44]], j, -0.26, 0, 0, 24); const b = cyl(fig, 0.05, 0.05, 0.2, j, -0.26, 0.5, 0, 18); b.rotation.x = Math.PI / 2;
+      const g = grupp(fig, -0.26, 0.58, 0.06); g.rotation.z = -0.8; cyl(g, 0.066, 0.066, 0.66, m, 0, 0.1, 0, 28); cyl(g, 0.082, 0.082, 0.1, j, 0, 0.45, 0, 28); const l = cyl(g, 0.064, 0.064, 0.012, yta('lins', { farg: '#5d727c', glans: 80, korn: 0 }), 0, 0.502, 0, 28); l.renderOrder = 1;
+      for (const y of [-0.18, 0.2]) cyl(g, 0.072, 0.072, 0.025, j, 0, y, 0, 28); box(g, 0.17, 0.2, 0.17, Y.tra(), 0, -0.32); box(g, 0.19, 0.03, 0.19, m, 0, -0.22); const s = cyl(g, 0.016, 0.016, 0.34, m, 0.1, 0.06, 0, 14); s.scale.set(1, 1, 1);
+      const hjul = del(fig, new THREE.TorusGeometry(0.11, 0.01, 8, 30), m, -0.26, 0.5, -0.11); hjul.scale.z = 1; // hjulet som vrider kikaren
+      const p = grupp(fig, 0.34, 0, 0.1); p.rotation.x = -0.28; box(p, 0.52, 0.52, 0.02, j, 0, 0.27); skiva(p, 0.48, 0.48, yta('solplat', { farg: '#26282a', N: 512, korn: 0.2, flack: 0.1, glans: 20, mala: (c, N) => {
+        const h = c.createRadialGradient(N / 2, N / 2, 0, N / 2, N / 2, N * 0.38); h.addColorStop(0, '#d9d2c0'); h.addColorStop(0.8, '#c4bba6'); h.addColorStop(1, '#8b8372'); c.fillStyle = h; c.beginPath(); c.arc(N / 2, N / 2, N * 0.38, 0, 7); c.fill();
+        for (const [x, y, r] of [[0.4, 0.4, 0.022], [0.44, 0.39, 0.012], [0.6, 0.62, 0.018], [0.63, 0.6, 0.009], [0.36, 0.6, 0.009]]) { rund(c, x, y, r * 1.8, 'rgba(110,100,84,.8)'); rund(c, x, y, r, '#2e2a26'); } } }), 0, 0.27, 0.012);
+    },
+    // H.E.S.S.: stor skål av många små runda speglar i en stålställning, med kameran på armar framför
+    'mirror-telescope'(fig) {
+      const j = yta('stal', { farg: '#7b8184', korn: 0.5, glans: 30 }), ror = (g, a, b, r) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), m = del(g, new THREE.CylinderGeometry(r, r, A.distanceTo(B), 8), j); m.position.copy(A).lerp(B, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.sub(A).normalize()); };
+      const spar = del(fig, new THREE.TorusGeometry(0.46, 0.012, 8, 48), Y.gra(), 0, 0.012, 0); spar.rotation.x = Math.PI / 2; // spåret som ställningen vrids på
+      for (const s of [-1, 1]) { ror(fig, [s * 0.46, 0.6, 0], [s * 0.4, 0.03, 0.26], 0.016); ror(fig, [s * 0.46, 0.6, 0], [s * 0.4, 0.03, -0.26], 0.016); ror(fig, [s * 0.4, 0.03, -0.26], [s * 0.4, 0.03, 0.26], 0.018); ror(fig, [s * 0.44, 0.32, -0.12], [s * 0.44, 0.32, 0.12], 0.01); }
+      for (const z of [-0.26, 0.26]) ror(fig, [-0.4, 0.03, z], [0.4, 0.03, z], 0.018); ror(fig, [-0.4, 0.03, -0.26], [0.4, 0.03, 0.26], 0.012); ror(fig, [-0.46, 0.6, 0], [0.46, 0.6, 0], 0.012);
+      const g = grupp(fig, 0, 0.62, 0); g.rotation.x = -0.5; const sp = yta('spegel', { farg: '#8fa0a8', korn: 0.1, flack: 0.5, glans: 90 }), d = 0.062, z = r => r * r * 0.42 - 0.02;
+      for (let q = -7; q <= 7; q++) for (let r = -7; r <= 7; r++) { const x = (q + r / 2) * d, y = r * d * 0.866, a = Math.hypot(x, y); if (a > 0.42 || a < 0.03) continue; const m = del(g, new THREE.CylinderGeometry(0.029, 0.029, 0.012, 14), sp, x, y, z(a)); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-x * 0.84, -y * 0.84, 1).normalize()); }
+      for (let i = 0; i < 8; i++) { const v = i * Math.PI / 4, w = v + Math.PI / 4; ror(g, [Math.cos(v) * 0.43, Math.sin(v) * 0.43, z(0.43) - 0.02], [0, 0, -0.14], 0.009); ror(g, [Math.cos(v) * 0.43, Math.sin(v) * 0.43, z(0.43) - 0.02], [Math.cos(w) * 0.43, Math.sin(w) * 0.43, z(0.43) - 0.02], 0.01); }
+      for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) ror(g, [x * 0.29, y * 0.29, 0.05], [x * 0.06, y * 0.06, 0.62], 0.009); box(g, 0.14, 0.14, 0.13, yta('kamera', { farg: '#3b3f42', korn: 0.4 }), 0, 0, 0.64);
+    },
+
+    // Copa América: silverpokalen från 1916, utan träsockeln, som är från efter 1979
+    'silver-trophy'(fig) {
+      const s = yta('silver', { farg: '#9b9b97', korn: 0.3, flack: 0.3, glans: 70 }), rand = yta('silverband', { farg: '#9b9b97', glans: 60, djup: 1.2, rita: (c, N) => { for (let i = 0; i < 24; i++) { c.fillStyle = i % 2 ? '#d0d0d0' : '#4c4c4c'; c.beginPath(); c.ellipse((i + 0.5) * N / 24, N / 2, N / 60, N * 0.36, 0, 0, 7); c.fill(); } } });
+      svarv(fig, mjukprofil([[0.2, 0], [0.2, 0.025], [0.15, 0.05], [0.06, 0.11], [0.045, 0.2], [0.07, 0.23], [0.045, 0.26], [0.1, 0.33], [0.21, 0.45], [0.25, 0.6], [0.23, 0.76], [0.16, 0.86], [0.15, 0.92], [0.21, 0.99], [0.2, 1.0], [0.135, 0.92]]), s, 0, 0, 0, 40).material.side = TVA;
+      cyl(fig, 0.252, 0.246, 0.07, rand, 0, 0.6, 0, 40);
+      for (const t of [-1, 1]) del(fig, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.18, 0.88], [0.31, 0.94], [0.37, 0.8], [0.31, 0.62], [0.22, 0.5]].map(([x, y]) => new THREE.Vector3(t * x, y, 0))), 30, 0.016, 10), s);
+    },
+    // Asiatiska mästerskapet: den första pokalen var en skål på rund fot
+    'bowl-trophy'(fig) {
+      const s = yta('silver', { farg: '#9b9b97', korn: 0.3, flack: 0.3, glans: 70 });
+      svarv(fig, [[0.27, 0], [0.27, 0.02], [0.25, 0.03], [0.24, 0.17], [0.25, 0.185], [0.21, 0.2]], yta('svarttra', { farg: '#2f2823', adring: 0.6, glans: 25 }), 0, 0, 0, 40); for (const v of [-0.75, 0, 0.75]) { const l = del(fig, new THREE.CylinderGeometry(0.249, 0.253, 0.07, 10, 1, true, v - 0.18, 0.36), s, 0, 0.1, 0); l.material = s; }
+      svarv(fig, [[0.13, 0], [0.12, 0.02], [0.05, 0.06], [0.045, 0.1], [0.09, 0.135], [0.24, 0.2], [0.36, 0.33], [0.41, 0.48], [0.425, 0.485], [0.42, 0.5], [0.4, 0.49], [0.34, 0.34], [0.22, 0.22], [0.001, 0.17]], s, 0, 0.2, 0, 48).material.side = TVA;
+    },
+    // Afrikanska mästerskapet 1980–2000: cylinder med ringar, trekantiga handtag och fyrkantig fot. Kartan på cylindern är utelämnad
+    'cylinder-trophy'(fig) {
+      const g = yta('pokalguld', { farg: '#a38a52', korn: 0.3, flack: 0.24, glans: 55 }), r = yta('pokalringar', { farg: '#a38a52', glans: 55, djup: 1.4, korn: 0.3, flack: 0.24, rita: (c, N) => { c.strokeStyle = '#f0f0f0'; c.lineWidth = N / 70; for (let k = 0; k < 4; k++) for (const [x, y] of [[-0.045, 0.2], [0, 0.2], [0.045, 0.2], [-0.0225, 0.26], [0.0225, 0.26]]) { c.beginPath(); c.ellipse(((k + 0.5) / 4 + x) * N, y * N, N * 0.019, N * 0.034, 0, 0, 7); c.stroke(); } c.fillStyle = '#d8d8d8'; for (const y of [0.05, 0.36, 0.93]) c.fillRect(0, y * N, N, N / 60); } });
+      box(fig, 0.5, 0.13, 0.5, Y.morktra(), 0, 0.065); box(fig, 0.4, 0.05, 0.4, g, 0, 0.155); del(fig, new THREE.CylinderGeometry(0.18, 0.18, 0.72, 40), r, 0, 0.54, 0); svarv(fig, [[0.18, 0], [0.195, 0.015], [0.195, 0.03], [0.17, 0.035], [0.16, 0.01]], g, 0, 0.9, 0, 40);
+      for (const s of [-1, 1]) { const f = new THREE.Shape([[0, 0], [0.23, 0.44], [0, 0.44]].map(q => new THREE.Vector2(...q))), h = new THREE.Path([[0.02, 0.12], [0.02, 0.405], [0.165, 0.405]].map(q => new THREE.Vector2(...q))); f.holes.push(h); const geo = new THREE.ExtrudeGeometry(f, { depth: 0.026, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 2 }); geo.translate(0, 0, -0.013); const m = del(fig, geo, g, s * 0.172, 0.38, 0); if (s < 0) m.rotation.y = Math.PI; }
+    },
+    // Fotbollsmål med nät och en boll. 1957 är bollen brunt läder, för fälten i svart och vitt är yngre
+    'football-goal'(fig, e) {
+      const gammal = e?.id === 'forsta-afrikanska-mastarskapet-i-fotboll', v = yta('stolpvit', { farg: '#c9c6bc', korn: 0.3, flack: 0.16, glans: 15 }), n = new THREE.LineBasicMaterial({ color: 0x77766d }), p = [];
+      const B = 0.62, H = 0.44, D = 0.26, T = 0.12, L = (a, b) => p.push(...a, ...b);
+      for (const s of [-1, 1]) cyl(fig, 0.019, 0.019, H, v, s * B, H / 2, 0, 14); const r = cyl(fig, 0.019, 0.019, B * 2 + 0.038, v, 0, H, 0, 12); r.rotation.z = Math.PI / 2;
+      const bak = (y) => -(T + (D - T) * (1 - y / H)) - 0.02 * Math.sin(y / H * Math.PI); // nätet hänger lite
+      for (let i = 0; i <= 30; i++) { const x = -B + i * B * 2 / 30; L([x, H, 0], [x, H, bak(H)]); for (let k = 0; k < 8; k++) L([x, H * k / 8, bak(H * k / 8)], [x, H * (k + 1) / 8, bak(H * (k + 1) / 8)]); }
+      for (let k = 0; k <= 10; k++) { const y = H * k / 10; L([-B, y, bak(y)], [B, y, bak(y)]); for (const s of [-1, 1]) L([s * B, y, 0], [s * B, y, bak(y)]); } for (const s of [-1, 1]) for (let q = 1; q < 5; q++) L([s * B, 0, -D * q / 5], [s * B, H, -T * q / 5]);
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); fig.add(new THREE.LineSegments(geo, n));
+      const R = 0.07, boll = new THREE.SphereGeometry(R, 40, 28), f = (1 + Math.sqrt(5)) / 2, h = [[0, 1, f], [0, -1, f], [0, 1, -f], [0, -1, -f], [1, f, 0], [-1, f, 0], [1, -f, 0], [-1, -f, 0], [f, 0, 1], [-f, 0, 1], [f, 0, -1], [-f, 0, -1]].map(q => new THREE.Vector3(...q).normalize());
+      const farger = [], c = new THREE.Vector3(), pos = boll.attributes.position; for (let i = 0; i < pos.count; i++) { c.fromBufferAttribute(pos, i).normalize(); const a = Math.max(...h.map(q => q.dot(c))), t = gammal ? (Math.abs(Math.sin(Math.atan2(c.x, c.z) * 4)) < 0.12 ? 0.28 : 1) : a > 0.94 ? 0.1 : 1; farger.push(...(gammal ? [0.42 * t, 0.26 * t, 0.15 * t] : [0.7 * t, 0.69 * t, 0.65 * t])); }
+      boll.setAttribute('color', new THREE.Float32BufferAttribute(farger, 3)); const m = del(fig, boll, new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 18, specular: 0x333333 }), 0.2, R, 0.2); m.rotation.set(0.5, 0.4, 0);
+    },
+
+    // Olympia: löparbana av packad lera mellan gräsvallar, startlinjer av sten, domarnas plats på södra (främre) vallen och den välvda gången i väster
+    'ancient-stadium'(fig) {
+      const g = grupp(fig, 0, 0.02, 0); g.rotation.x = 0.3; g.position.y = 0.16; const gras = yta('gras', { farg: '#7d7c5a', korn: 1, flack: 0.3 }), lera = yta('lera', { farg: '#b39a72', korn: 0.8, flack: 0.24 }), s = Y.sandsten();
+      const mark = new THREE.PlaneGeometry(1.4, 0.92, 60, 40); mark.rotateX(-Math.PI / 2); const p = mark.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i) / 0.7, z = p.getZ(i) / 0.46, m = Math.max(Math.abs(x), Math.abs(z)), k = m ? m / Math.pow(Math.abs(x) ** 3 + Math.abs(z) ** 3, 1 / 3) : 1, w = 1 + 0.05 * brus3(x * 2, 5, z * 2) * m; p.setX(i, x * k * 0.74 * w); p.setZ(i, z * k * 0.49 * w); } // marken är en yta med vallar runt banan
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = Math.max(0, Math.abs(x) - 0.55) / 0.15, n = Math.max(0, -z - 0.13) / 0.33, f = Math.max(0, z - 0.19) / 0.27, kant = Math.min(1, (1 - Math.pow(Math.abs(x / 0.74) ** 3 + Math.abs(z / 0.49) ** 3, 1 / 3)) * 5); p.setY(i, Math.max(0, kant) * (0.2 * Math.sqrt(n) + 0.09 * Math.sqrt(f) + 0.09 * Math.sqrt(a) + 0.006 * brus3(x * 9, 0, z * 9))); }
+      mark.computeVertexNormals(); const m = del(g, mark, gras); m.material.side = TVA;
+      const bana = skiva(g, 1.1, 0.3, lera, 0, 0.006, 0.03); bana.rotation.x = -Math.PI / 2; for (const x of [-0.46, 0.46]) { box(g, 0.022, 0.012, 0.3, s, x, 0.01, 0.03); }
+      for (const x of [0.02, 0.1, 0.18]) box(g, 0.07, 0.035, 0.05, s, x, 0.105, 0.36);                                    // domarnas plats
+      for (const z of [-0.07, 0.13]) for (let i = 0; i < 4; i++) box(g, 0.16, 0.034, 0.055, s, -0.63, 0.017 + i * 0.036, z); for (let i = 0; i < 9; i++) { const v = (i + 0.5) / 9 * Math.PI, b = box(g, 0.16, 0.05, 0.05, s, -0.63, 0.145 + Math.sin(v) * 0.1, 0.03 + Math.cos(v) * 0.1); b.rotation.x = -v; } // valvet
+    },
+    // Aten 1896: segrarens silvermedalj och olivkvist, som ligger på marken. Medaljens motiv är utelämnat
+    'medal-branch'(fig) {
+      const m = mynt(fig, 'medalj', '#9b9a94', 0.29, { rita: c => { ring(c, 0.45, 0.016, '#f0f0f0'); ring(c, 0.36, 0.01, '#e0e0e0'); for (let i = 0; i < 22; i++) { const v = i / 22 * 6.283, N = c.canvas.width; c.save(); c.translate((0.5 + Math.cos(v) * 0.405) * N, (0.5 + Math.sin(v) * 0.405) * N); c.rotate(v + 1.1); c.fillStyle = '#ddd'; c.beginPath(); c.ellipse(0, 0, 0.008 * N, 0.03 * N, 0, 0, 7); c.fill(); c.restore(); } }, ojamn: 0.004, tjock: 0.05 }); m.position.set(-0.24, 0.28, 0); m.rotation.x = -0.35;
+      const bark = yta('bark', { farg: '#5f523c', korn: 1, adring: 1 }), b1 = yta('olivblad', { farg: '#66714c', korn: 0.4, flack: 0.3, sidor: TVA }), b2 = yta('olivbladljus', { farg: '#87906c', korn: 0.4, flack: 0.3, sidor: TVA });
+      const k = new THREE.CatmullRomCurve3([[-0.5, 0.03, 0.34], [-0.15, 0.06, 0.32], [0.2, 0.12, 0.2], [0.45, 0.3, 0.04], [0.52, 0.52, -0.06]].map(q => new THREE.Vector3(...q))); del(fig, new THREE.TubeGeometry(k, 40, 0.011, 8), bark);
+      const bladgeo = new THREE.SphereGeometry(1, 10, 8); for (let i = 0; i < 30; i++) { const t = 0.1 + i / 30 * 0.9, q = k.getPoint(t), v = i * 2.4, r = new THREE.Vector3(Math.cos(v) * 0.7, 0.55 + Math.sin(v) * 0.35, Math.sin(v) * 0.7).add(k.getTangent(t).multiplyScalar(0.9)).normalize(), m1 = del(fig, bladgeo, i % 3 ? b1 : b2); m1.scale.set(0.02, 0.085, 0.006); m1.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), r); m1.position.copy(q).addScaledVector(r, 0.08); }
+      for (const [t, x, z] of [[0.45, 0.03, 0.05], [0.7, -0.03, 0.05], [0.82, 0.04, 0.03]]) { const q = k.getPoint(t); klot(fig, 0.026, yta('oliv', { farg: '#3d412c', korn: 0.2, glans: 30 }), q.x + x, q.y - 0.02, q.z + z, 0.85, 1.2, 0.85); }
+    },
+    // Antwerpen 1920: flaggan med fem ringar, som vajar från en stång
+    'ring-flag'(fig) {
+      svarv(fig, [[0.018, 0], [0.012, 1.3], [0.02, 1.31], [0.022, 1.33], [0.002, 1.35]], Y.tra(), -0.5, 0, 0, 14); const lina = cyl(fig, 0.003, 0.003, 1.2, Y.papper(), -0.475, 0.7, 0.012, 6); lina.renderOrder = 0;
+      const duk = yta('ringduk', { farg: '#cdc8ba', N: 512, korn: 0.3, flack: 0.12, sidor: TVA, mala: (c, N) => { c.lineWidth = 0.022 * N; for (const [x, y, f] of [[0.28, 0.42, '#2f5f8a'], [0.5, 0.42, '#26241f'], [0.72, 0.42, '#97382f'], [0.39, 0.58, '#b98f35'], [0.61, 0.58, '#3f7350']]) { c.strokeStyle = f; c.beginPath(); c.ellipse(x * N, y * N, 0.092 * N, 0.092 * 1.5 * N, 0, 0, 7); c.stroke(); } } });
+      const geo = new THREE.PlaneGeometry(0.96, 0.64, 40, 20), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getX(i) / 0.96 + 0.5, v = p.getY(i) / 0.64 + 0.5; p.setXYZ(i, p.getX(i) * 0.97, p.getY(i) - 0.07 * u * u - 0.015 * Math.sin(u * 9 + v), 0.075 * Math.sin(u * 8.5 - v * 1.3) * Math.min(1, u * 2.5)); } geo.computeVertexNormals(); del(fig, geo, duk, 0.0, 0.95, 0);
+    },
+    // Den olympiska elden: en smal fackla av metall med handtag av trä och en låga
+    'relay-torch'(fig) {
+      const m = yta('fackelmetall', { farg: '#8d8a82', korn: 0.4, flack: 0.26, glans: 55 }), g = grupp(fig, -0.12, 0.02, 0); g.rotation.z = -0.2;
+      svarv(g, [[0.001, 0], [0.03, 0.005], [0.034, 0.03], [0.036, 0.36], [0.045, 0.38]], Y.tra(), 0, 0, 0, 24); svarv(g, [[0.045, 0], [0.05, 0.02], [0.044, 0.05], [0.06, 0.36], [0.085, 0.5], [0.09, 0.52], [0.08, 0.52], [0.06, 0.44]], m, 0, 0.37, 0, 32).material.side = TVA; for (let i = 0; i < 10; i++) { const v = i * 0.6283; klot(g, 0.008, Y.morkt(), Math.cos(v) * 0.07, 0.79, Math.sin(v) * 0.07); }
+      const eld = (farg, o, r, h, d) => { const geo = new THREE.LatheGeometry(mjukprofil([[0.001, 0], [0.7, 0.08], [1, 0.24], [0.8, 0.46], [0.42, 0.72], [0.14, 0.9], [0.001, 1]]).map(([a, b]) => new THREE.Vector2(Math.max(0.0005, a * r), b * h)), 28), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) / h; p.setX(i, p.getX(i) + d * Math.sin(y * 4.2) * y); p.setZ(i, p.getZ(i) * 0.8); } const e = del(fig, geo, new THREE.MeshBasicMaterial({ color: farg, transparent: true, opacity: o, depthWrite: false }), 0.052, 0.86, 0); return e; };
+      eld(0xb5561f, 0.6, 0.095, 0.4, 0.05); eld(0xd98a35, 0.75, 0.066, 0.28, 0.04); eld(0xf0cf86, 0.85, 0.036, 0.16, 0.02);
+    },
+
+    // Haffkines vaccin: brun medicinflaska med kork och etikett utan läsbar text
+    'vaccine-bottle'(fig) {
+      const glas = yta('brunglas', { farg: '#5a3b22', korn: 0.1, flack: 0.3, glans: 90 }), kork = yta('kork', { farg: '#a5825a', korn: 1.4, flack: 0.4 }), lapp = yta('lapp', { farg: '#cbbd98', korn: 0.3, flack: 0.24, sidor: TVA, mala: (c, N) => { c.strokeStyle = 'rgba(52,40,28,.8)'; c.lineWidth = 4; c.strokeRect(N * 0.05, N * 0.08, N * 0.9, N * 0.84); streck(c, 0.12, 0.2, 0.76, 0.62, 4, 9, 0.012, 71); } });
+      const flaska = (x, z, k, etikett) => { const g = grupp(fig, x, 0, z); g.scale.setScalar(k); svarv(g, [[0.001, 0.01], [0.2, 0], [0.22, 0.02], [0.22, 0.52], [0.205, 0.59], [0.15, 0.65], [0.085, 0.69], [0.075, 0.72], [0.075, 0.82], [0.1, 0.83], [0.1, 0.87], [0.07, 0.875]], glas, 0, 0, 0, 40); svarv(g, [[0.066, 0], [0.074, 0.09], [0.06, 0.1], [0.001, 0.1]], kork, 0, 0.86, 0, 24); if (etikett) del(g, new THREE.CylinderGeometry(0.2225, 0.2225, 0.3, 30, 1, true, -1.05, 2.1), lapp, 0, 0.3, 0); };
+      flaska(-0.16, 0.05, 1, true); flaska(0.28, -0.1, 0.72, true); flaska(0.3, 0.24, 0.5, false);
+    },
+    // Injektionsspruta av glas med metalldelar, liggande, och en liten flaska med vaccin
+    'glass-syringe'(fig) {
+      const m = yta('sprutmetall', { farg: '#8f9190', korn: 0.3, flack: 0.24, glans: 70 }), glas = o => new THREE.MeshPhongMaterial({ color: 0x9fb4b5, transparent: true, opacity: o, shininess: 110, specular: 0xaaaaaa, depthWrite: false, side: TVA }), g = grupp(fig, 0.02, 0.1, 0.16); g.rotation.set(0, 0.12, 1.42);
+      cyl(g, 0.062, 0.062, 0.3, yta('serum', { farg: '#a89c78', korn: 0, flack: 0.05 }), 0, -0.12, 0, 24); const ror = del(g, new THREE.CylinderGeometry(0.075, 0.075, 0.5, 32, 1, true), glas(0.42), 0, -0.02, 0); ror.renderOrder = 2;
+      for (const y of [-0.28, 0.24]) svarv(g, [[0.001, -0.02], [0.082, -0.02], [0.086, 0], [0.082, 0.025], [0.001, 0.025]], m, 0, y, 0, 28); svarv(g, [[0.045, 0], [0.03, -0.04], [0.016, -0.07], [0.006, -0.08], [0.005, -0.32]], m, 0, -0.29, 0, 16); cyl(g, 0.064, 0.064, 0.04, Y.morkt(), 0, 0.05, 0, 24); cyl(g, 0.014, 0.014, 0.4, m, 0, 0.26, 0, 14); svarv(g, [[0.001, 0], [0.07, 0], [0.075, 0.015], [0.07, 0.03], [0.001, 0.03]], m, 0, 0.45, 0, 24); box(g, 0.26, 0.02, 0.07, m, 0, 0.255);
+      for (let i = 0; i < 9; i++) { const s = del(g, new THREE.TorusGeometry(0.0765, 0.0016, 5, 20, 1.4), Y.morkt(), 0, -0.22 + i * 0.05, 0); s.rotation.x = Math.PI / 2; }
+      svarv(fig, [[0.001, 0.005], [0.11, 0], [0.12, 0.015], [0.12, 0.28], [0.1, 0.33], [0.055, 0.36], [0.055, 0.42]], glas(0.5), 0.1, 0, -0.2, 32).renderOrder = 2; cyl(fig, 0.112, 0.112, 0.2, yta('serum', { farg: '#a89c78', korn: 0, flack: 0.05 }), 0.1, 0.11, -0.2, 28); svarv(fig, [[0.064, 0], [0.066, 0.05], [0.001, 0.055]], m, 0.1, 0.4, -0.2, 24);
+    },
+
+    // Ulugh Beg: meridianbågen visad frilagd ovan mark, två parallella räcken av marmor som stiger brant mellan tegelväggar
+    'meridian-sextant'(fig) {
+      const t = yta('samarkand', { farg: '#a98a62', rita: mur(24, 10), korn: 0.9, flack: 0.3 }), m = yta('marmor', { farg: '#bdb6a6', korn: 0.4, flack: 0.24, glans: 30, rita: (c, N) => { c.fillStyle = '#484848'; for (let i = 0; i < 8; i++) c.fillRect(i * N / 8, 0, N / 60, N); } });
+      const R1 = 1.16, y0 = v => 0.05 + R1 * (1 - Math.cos(v)), x0 = v => -0.56 + R1 * Math.sin(v), v1 = 1.28; // bågen: lodrät tangent uppåt höger
+      const vagg = (z, d, mat, hojd) => { const s = new THREE.Shape(); s.moveTo(-0.6, 0); s.lineTo(x0(v1) + 0.08, 0); s.lineTo(x0(v1) + 0.08, y0(v1) + hojd); for (let i = 24; i >= 0; i--) s.lineTo(x0(v1 * i / 24), y0(v1 * i / 24) + hojd); s.lineTo(-0.6, 0.05 + hojd); const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }); g.translate(0, 0, z - d / 2); return del(fig, g, mat); };
+      vagg(0, 0.4, t, 0); for (const z of [-0.23, 0.23]) vagg(z, 0.07, t, z < 0 ? 0.1 : 0.02);
+      for (const z of [-0.09, 0.09]) { const n = 30, geo = new THREE.BufferGeometry(), p = [], u = [], d = 0.035, h = 0.045; const P = (i, a, b) => { const v = v1 * i / n; return [x0(v) - Math.sin(v) * b, y0(v) + Math.cos(v) * b, z + a]; };
+        for (let i = 0; i < n; i++) for (const [a, b, c, e] of [[-d, h, d, h], [d, h, d, 0], [-d, 0, -d, h]]) for (const [q, aa, bb, uu] of [[i, a, b, 0], [i, c, e, 1], [i + 1, a, b, 0], [i, c, e, 1], [i + 1, c, e, 1], [i + 1, a, b, 0]]) { p.push(...P(q, aa, bb)); u.push(q * 0.125 * 2, uu); }
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); geo.computeVertexNormals(); del(fig, geo, m).material.side = TVA; }
+      for (let i = 0; i < 26; i++) { const v = v1 * (i + 0.5) / 26, b = box(fig, 0.045, 0.02, 0.09, Y.sandsten(), x0(v), y0(v) + 0.008, 0); b.rotation.z = v * 0.5; }
+    },
+    // Rundetårn: slätt runt torn av tegel med parvisa fönster i lodräta rader mellan strävpelare, utsiktsplattform med galler och ett litet observatorium
+    'spiral-tower'(fig) {
+      const t = yta('rundetegel', { farg: '#97806a', rita: mur(40, 20), korn: 0.6, flack: 0.24 }), r = 0.3, H = 1.05, f = Y.morkt(), s = yta('rundesten', { farg: '#a39480', korn: 0.6 }), j = yta('jarn', { farg: '#4a4742', korn: 0.8, glans: 25 });
+      cyl(fig, r, r * 1.01, H, t, 0, H / 2, 0, 48); cyl(fig, r * 1.05, r * 1.06, 0.05, s, 0, 0.025, 0, 48); svarv(fig, [[r, 0], [r * 1.09, 0.03], [r * 1.09, 0.055], [r * 0.9, 0.06]], s, 0, H - 0.01, 0, 48);
+      for (let i = 0; i < 8; i++) { const v = i * Math.PI / 4 + 0.12, g = grupp(fig); g.rotation.y = v; box(g, 0.05, H, 0.02, t, 0, H / 2, r + 0.004); // lodräta murband
+        const w = grupp(fig); w.rotation.y = v + Math.PI / 8; for (let k = 0; k < 7; k++) { const y = 0.13 + k * 0.135 + (i % 2) * 0.03; for (const x of [-0.021, 0.021]) { const h = new THREE.Shape(); h.moveTo(-0.016, 0); h.lineTo(0.016, 0); h.lineTo(0.016, 0.05); h.absarc(0, 0.05, 0.016, 0, Math.PI, false); del(w, new THREE.ShapeGeometry(h, 8), f, x, y, r + 0.004); } box(w, 0.09, 0.008, 0.012, s, 0, y - 0.006, r + 0.003); } }
+      for (let i = 0; i < 40; i++) { const v = i / 40 * 6.283; cyl(fig, 0.003, 0.003, 0.075, j, Math.cos(v) * r * 1.03, H + 0.085, Math.sin(v) * r * 1.03, 5); } for (const y of [0.06, 0.122]) { const q = del(fig, new THREE.TorusGeometry(r * 1.03, 0.004, 6, 60), j, 0, H + y, 0); q.rotation.x = Math.PI / 2; }
+      cyl(fig, 0.11, 0.11, 0.1, s, 0, H + 0.1, 0, 24); klot(fig, 0.112, yta('kupol', { farg: '#5f7068', korn: 0.6, flack: 0.3, glans: 15 }), 0, H + 0.15, 0, 1, 0.8, 1);
+    },
+    // Sydney: sandstensbyggnad med en kupol på åttkantig bas och ett torn i fyra våningar med tidskula
+    'time-ball-observatory'(fig) {
+      const s = yta('sydneysten', { farg: '#a98458', rita: mur(12, 7), korn: 0.7, flack: 0.28 }), k = yta('kopparkupol', { farg: '#7f9a86', korn: 0.5, flack: 0.3, rita: (c, N) => { c.fillStyle = '#5c5c5c'; for (let i = 0; i < 16; i++) c.fillRect(i * N / 16, 0, N / 70, N); } }), l = Y.puts(), f = Y.morkt();
+      const fonster = (x, y, z, b, h, ry = 0) => { const q = skiva(fig, b, h, f, x, y, z); q.rotation.y = ry; };
+      box(fig, 0.72, 0.26, 0.34, s, 0.04, 0.13, 0.06); tak(fig, 0.8, 0.42, 0.13, Y.tak(), 0.04, 0.26, 0.06, 0.45, 0); for (let i = 0; i < 4; i++) fonster(-0.22 + i * 0.17, 0.12, 0.232, 0.065, i % 2 ? 0.2 : 0.13);
+      box(fig, 0.3, 0.44, 0.3, s, -0.42, 0.22, 0); box(fig, 0.33, 0.025, 0.33, l, -0.42, 0.44); tak(fig, 0.34, 0.34, 0.09, Y.tak(), -0.42, 0.45, 0, 0.1, 0); for (const y of [0.11, 0.31]) for (const x of [-0.49, -0.35]) fonster(x, y, 0.152, 0.05, 0.11);
+      box(fig, 0.19, 0.86, 0.19, s, -0.18, 0.43, -0.14); for (const y of [0.45, 0.64, 0.84]) box(fig, 0.215, 0.018, 0.215, l, -0.18, y, -0.14); for (const y of [0.55, 0.74]) { fonster(-0.18, y, -0.043, 0.045, 0.09); fonster(-0.083, y, -0.14, 0.045, 0.09, Math.PI / 2); } box(fig, 0.24, 0.02, 0.24, l, -0.18, 0.87, -0.14);
+      for (const x of [-0.29, -0.07]) for (const z of [-0.25, -0.03]) cyl(fig, 0.004, 0.004, 0.07, Y.puts(), x, 0.91, z, 6); for (const z of [-0.25, -0.03]) box(fig, 0.22, 0.007, 0.007, l, -0.18, 0.945, z); for (const x of [-0.29, -0.07]) box(fig, 0.007, 0.007, 0.22, l, x, 0.945, -0.14);
+      cyl(fig, 0.007, 0.009, 0.36, Y.puts(), -0.18, 1.05, -0.14, 8); klot(fig, 0.042, Y.guld(), -0.18, 0.96, -0.14); box(fig, 0.12, 0.006, 0.006, Y.morkt(), -0.18, 1.18, -0.14); box(fig, 0.006, 0.006, 0.12, Y.morkt(), -0.18, 1.18, -0.14);
+      cyl(fig, 0.17, 0.18, 0.4, s, 0.5, 0.2, 0, 8); cyl(fig, 0.185, 0.185, 0.03, l, 0.5, 0.405, 0, 8); del(fig, new THREE.SphereGeometry(0.165, 32, 14, 0, Math.PI * 2, 0, Math.PI / 2), k, 0.5, 0.42, 0); fonster(0.5, 0.22, 0.172, 0.05, 0.12);
+      const sl = del(fig, new THREE.SphereGeometry(0.168, 6, 14, 1.15, 0.28, 0, Math.PI / 2 - 0.1), f, 0.5, 0.42, 0); sl.rotation.y = -0.2;
+    },
+    // Córdoba: ett observatorium med kupol och kikare i springan. Byggnadens utseende står inte i källan, så formen är allmän
+    'domed-observatory'(fig) {
+      const p = yta('ljusputs', { farg: '#c8bda6', korn: 0.5, flack: 0.2, mala: (c, N) => { c.fillStyle = 'rgba(96,84,66,.5)'; c.fillRect(0, N * 0.1, N, N * 0.025); c.fillRect(0, N * 0.93, N, N * 0.07); } }), k = yta('platkupol', { farg: '#87898a', korn: 0.4, flack: 0.26, glans: 25, rita: (c, N) => { c.fillStyle = '#5c5c5c'; for (let i = 0; i < 20; i++) c.fillRect(i * N / 20, 0, N / 80, N); } }), f = Y.morkt(), m = yta('massing', { farg: '#97804f', korn: 0.3, flack: 0.2, glans: 50 });
+      del(fig, new THREE.CylinderGeometry(0.34, 0.35, 0.42, 40), p, 0, 0.21, 0); svarv(fig, [[0.35, 0], [0.375, 0.02], [0.375, 0.04], [0.33, 0.045]], Y.puts(), 0, 0.41, 0, 40); del(fig, new THREE.SphereGeometry(0.335, 44, 20, 0, Math.PI * 2, 0, Math.PI / 2), k, 0, 0.45, 0);
+      for (const s of [-1, 1]) { del(fig, new THREE.BoxGeometry(0.36, 0.27, 0.32), p, s * 0.48, 0.135, 0); box(fig, 0.39, 0.025, 0.35, Y.puts(), s * 0.49, 0.28); for (const x of [-0.08, 0.08]) skiva(fig, 0.06, 0.13, f, s * 0.49 + x, 0.14, 0.162); }
+      box(fig, 0.1, 0.22, 0.02, Y.morktra(), 0, 0.11, 0.35); const sp = del(fig, new THREE.SphereGeometry(0.339, 8, 20, 1.38, 0.38, 0.12, 1.3), f, 0, 0.45, 0); sp.renderOrder = 0; const r = cyl(fig, 0.032, 0.026, 0.3, m, 0, 0.7, 0.26, 18); r.rotation.x = 0.78;
+    },
+    // Glasgow 1872: två stolpar med ett band i stället för ribba, och en brun läderboll
+    'tape-goal'(fig) {
+      const v = yta('stolptra', { farg: '#6f5a40', adring: 0.9, korn: 0.4 }); for (const s of [-1, 1]) cyl(fig, 0.022, 0.026, 0.62, v, s * 0.55, 0.31, -0.08, 14);
+      const band = new THREE.PlaneGeometry(1.1, 0.03, 30, 1), p = band.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) - 0.035 * (1 - Math.pow(p.getX(i) / 0.55, 2))); del(fig, band, yta('band', { farg: '#e3dcc8', korn: 0.3, sidor: TVA }), 0, 0.5, -0.06);
+      const R = 0.085, b = new THREE.SphereGeometry(R, 48, 36), lader = yta('lader', { farg: '#7a5234', korn: 1, flack: 0.34, glans: 18, djup: 1.4, N: 512, rita: (c, N) => { c.strokeStyle = '#242424'; c.lineWidth = N / 110; for (let i = 0; i < 8; i++) { c.beginPath(); c.moveTo(i * N / 8, 0); c.lineTo(i * N / 8, N); c.stroke(); } c.strokeStyle = '#d8d8d8'; c.lineWidth = N / 90; for (let k = 0; k < 5; k++) linje(c, [[0.235, 0.42 + k * 0.035], [0.265, 0.42 + k * 0.035]], 0.009, '#efefef'); } });
+      const m = del(fig, b, lader, 0.12, R, 0.16); m.rotation.set(0.5, -0.1, 0.35);
+    },
+    // Montevideo 1930: Estadio Centenario, ovala läktare i tre ringar kring en rektangulär plan, som på händelsens bild, och tornet
+    'oval-stadium'(fig) {
+      const b = yta('betong', { farg: '#9c9587', korn: 0.8, flack: 0.26 }), l = yta('laktare', { farg: '#8d8576', korn: 1.2, flack: 0.24, djup: 1.2, rita: (c, N) => { for (let i = 0; i < 14; i++) { c.fillStyle = i % 2 ? '#4c4c4c' : '#a8a8a8'; c.fillRect(0, i * N / 14, N, N / 14); } } });
+      const profil = [[0.33, 0.03], [0.40, 0.08], [0.405, 0.115], [0.475, 0.165], [0.48, 0.2], [0.56, 0.265], [0.575, 0.265], [0.565, 0.0]]; const g = del(fig, new THREE.LatheGeometry(profil.map(q => new THREE.Vector2(...q)), 72), l); g.scale.set(1, 0.6, 0.78); g.material.side = TVA; const uv = g.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * 6);
+      for (let i = 0; i < 44; i++) { const v = i / 44 * 6.283; box(fig, 0.014, 0.15, 0.02, b, Math.cos(v) * 0.572, 0.075, Math.sin(v) * 0.572 * 0.78).rotation.y = -v; } for (let i = 0; i < 4; i++) { const v = Math.PI / 4 + i * Math.PI / 2; const q = box(fig, 0.27, 0.012, 0.018, b, Math.cos(v) * 0.455, 0.097, Math.sin(v) * 0.455 * 0.78); q.rotation.set(0, -Math.atan2(Math.sin(v) * 0.78, Math.cos(v)), 0.52, 'YXZ'); }
+      const plan = skiva(fig, 0.5, 0.33, yta('plan', { farg: '#6f7752', N: 512, korn: 0.8, flack: 0.2, mala: (c, N) => { c.strokeStyle = 'rgba(222,216,198,.9)'; c.lineWidth = 4; c.strokeRect(20, 20, N - 40, N - 40); c.beginPath(); c.moveTo(N / 2, 20); c.lineTo(N / 2, N - 20); c.stroke(); c.beginPath(); c.ellipse(N / 2, N / 2, 44, 66, 0, 0, 7); c.stroke(); for (const x of [20, N - 20 - 80]) c.strokeRect(x, N * 0.24, 80, N * 0.52); } }), 0, 0.034, 0); plan.rotation.x = -Math.PI / 2;
+      const m = cyl(fig, 0.4, 0.4, 0.03, yta('stadiongras', { farg: '#7b7a5c', korn: 1, flack: 0.3 }), 0, 0.015, 0, 48); m.scale.z = 0.78;
+      box(fig, 0.05, 0.42, 0.045, b, 0, 0.21, -0.475); for (const s of [-1, 1]) box(fig, 0.018, 0.35, 0.08, b, s * 0.032, 0.175, -0.475); cyl(fig, 0.003, 0.004, 0.1, Y.morkt(), 0, 0.47, -0.475, 6);
+    },
+    // Chamonix 1924: ett par träskidor med uppböjda spetsar och läderbindningar, och två stavar. Skidornas utseende är tecknat
+    'skis-and-poles'(fig) {
+      const t = yta('skidtra', { farg: '#8a6238', adring: 1, korn: 0.3, glans: 25 }), l = Y.skinn(), j = yta('jarn', { farg: '#4a4742', korn: 0.8, glans: 25 });
+      const skida = (x, z, rz, rx) => { const g = grupp(fig, x, 0, z); g.rotation.set(rx, 0, rz); const n = 40, geo = new THREE.BoxGeometry(0.075, 1.28, 0.016, 1, n, 1), p = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) { const u = p.getY(i) / 1.28 + 0.5, w = u > 0.9 ? Math.max(0.12, Math.sqrt(Math.max(0, 1 - Math.pow((u - 0.9) / 0.1, 2)))) : 1 - 0.14 * Math.sin(u / 0.9 * Math.PI); p.setX(i, p.getX(i) * w); p.setZ(i, p.getZ(i) + (u > 0.8 ? 3.1 * Math.pow(u - 0.8, 2) : 0) + 0.02 * Math.sin(u * 3)); uv.setXY(i, u * 2, uv.getX(i) * 0.3); } geo.computeVertexNormals(); del(g, geo, t, 0, 0.64, 0);
+        box(g, 0.088, 0.075, 0.03, l, 0, 0.6, 0.026); box(g, 0.05, 0.13, 0.012, l, 0, 0.5, 0.022); for (const s of [-1, 1]) box(g, 0.012, 0.09, 0.045, j, s * 0.043, 0.6, 0.03); };
+      const stav = (x, z, rz) => { const g = grupp(fig, x, 0, z); g.rotation.set(-0.16, 0, rz); cyl(g, 0.009, 0.011, 1.08, yta('bambu', { farg: '#a48a58', korn: 0.5 }), 0, 0.56, 0, 10); cyl(g, 0.013, 0.013, 0.12, l, 0, 1.06, 0, 10); const r = del(g, new THREE.TorusGeometry(0.06, 0.006, 6, 24), Y.tra(), 0, 0.13, 0); r.rotation.x = Math.PI / 2; for (const a of [0, 1.57]) { const q = box(g, 0.12, 0.006, 0.008, l, 0, 0.13, 0); q.rotation.y = a; } cyl(g, 0.007, 0.002, 0.05, j, 0, 0.0, 0, 8); };
+      skida(-0.13, 0.14, -0.13, -0.17); skida(0.13, 0.1, 0.13, -0.17); stav(-0.36, 0.12, -0.06); stav(0.36, 0.1, 0.07);
+    },
+    // Berkeley: kon Blossom, som mjölkerskan fick kokopporna av. Färgen står inte i källan
+    'dairy-cow'(fig) {
+      const h = yta('kohud', { farg: '#7a4a30', korn: 0.7, flack: 0.3, N: 512, mala: (c, N) => { const g = c.createLinearGradient(0, N * 0.68, 0, N); g.addColorStop(0, 'rgba(190,172,146,0)'); g.addColorStop(1, 'rgba(190,172,146,0.75)'); c.fillStyle = g; c.fillRect(0, 0, N, N); } }), b = yta('koben', { farg: '#80533a', korn: 0.6, flack: 0.26 }), ljus = yta('koljus', { farg: '#bda58c', korn: 0.5, flack: 0.2 }), horn = Y.elfenben(), klov = Y.morkt();
+      const kropp = new THREE.SphereGeometry(1, 48, 36), p = kropp.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = Math.pow(Math.pow(Math.abs(x), 3.2) + Math.pow(Math.hypot(y, z), 3.2), -1 / 3.2), X = x * k, Y1 = y * k, Z = z * k; p.setXYZ(i, X * 0.42, Y1 * (Y1 > 0 ? 0.17 : 0.25 + 0.03 * Math.cos(X * 2.4 - 0.5)) + (Y1 > 0 ? 0.012 * Math.cos(X * 6) : 0), Z * (0.155 + 0.02 * Math.cos(X * 2.4)) * (1 - 0.22 * Math.max(0, Y1))); } kropp.computeVertexNormals(); del(fig, kropp, h, -0.05, 0.56, 0);
+      const ror = (pk, r1, r2, mat) => { const kurva = new THREE.CatmullRomCurve3(pk.map(q => new THREE.Vector3(...q))), geo = new THREE.TubeGeometry(kurva, 18, 1, 12), q = geo.attributes.position; for (let i = 0; i <= 18; i++) { const c = kurva.getPointAt(i / 18), r = r1 + (r2 - r1) * i / 18; for (let k = 0; k <= 12; k++) { const n = i * 13 + k; q.setXYZ(n, c.x + (q.getX(n) - c.x) * r, c.y + (q.getY(n) - c.y) * r, c.z + (q.getZ(n) - c.z) * r); } } geo.computeVertexNormals(); return del(fig, geo, mat); };
+      ror([[0.24, 0.58, 0], [0.37, 0.65, 0], [0.47, 0.74, 0.01]], 0.165, 0.078, b).scale.z = 0.8;                                                    // halsen
+      klot(fig, 0.085, b, 0.5, 0.76, 0.01, 1.05, 0.95, 0.82); ror([[0.5, 0.75, 0.01], [0.58, 0.69, 0.015], [0.65, 0.63, 0.02]], 0.07, 0.046, b); klot(fig, 0.047, ljus, 0.655, 0.625, 0.02, 0.85, 0.9, 1.05); // huvud och mule
+      for (const s of [-1, 1]) { klot(fig, 0.01, klov, 0.685, 0.64, 0.02 + s * 0.022); klot(fig, 0.011, klov, 0.55, 0.755, 0.012 + s * 0.062); const o = klot(fig, 0.05, b, 0.465, 0.785, s * 0.105, 0.42, 0.55, 1.15); o.rotation.x = s * 0.35; ror([[0.49, 0.83, s * 0.035], [0.505, 0.865, s * 0.09], [0.545, 0.905, s * 0.1]], 0.017, 0.004, horn); }
+      for (const [x, bak] of [[0.24, 0], [-0.37, 1]]) for (const s of [-1, 1]) { const z = s * 0.092, d = s * 0.025; ror(bak ? [[x + 0.02, 0.55, z], [x + 0.02, 0.4, z], [x - 0.045, 0.27, z], [x - 0.02, 0.14, z], [x - 0.015 + d, 0.03, z]] : [[x, 0.5, z], [x - 0.005, 0.37, z], [x + 0.014, 0.25, z], [x - 0.004, 0.14, z], [x + d, 0.03, z]], bak ? 0.1 : 0.078, 0.021, b); svarv(fig, [[0.026, 0.04], [0.034, 0], [0.001, 0]], klov, x + (bak ? -0.015 : 0) + d + 0.006, 0, z, 14); }
+      klot(fig, 0.085, ljus, -0.22, 0.375, 0, 1.1, 0.72, 0.95); for (const x of [-0.25, -0.18]) for (const z of [-0.035, 0.035]) cyl(fig, 0.011, 0.008, 0.045, ljus, x, 0.31, z, 8);                                    // juvret
+      ror([[-0.46, 0.69, 0], [-0.5, 0.62, 0.01], [-0.505, 0.42, 0.015], [-0.5, 0.3, 0.015]], 0.016, 0.007, b); klot(fig, 0.024, klov, -0.5, 0.26, 0.015, 0.8, 1.9, 0.8);
     },
   };
 }

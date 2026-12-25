@@ -51,3 +51,35 @@ Formerna är förenklade illustrationer, inte skalenliga. Källorna öppnades 20
 | `threshold-slab` | San José Mogote | Wikipedia om zapotekisk skrift: relief med två tecken | Monument 3 visar en dödad fånge med två tecken mellan benen; mannen är utelämnad och tecknen är inte avritade |
 
 De äldre formerna `electrum-coin`, `wedge-tablet`, `stupa`, `golden-stupa`, `movable-type`, `printing-press` och `letter-shard` ligger kvar i koden men används inte längre av de här serierna. Diamantsutran hade tidigare en tavelram.
+
+## Observatorierna, fotbollen, olympiska spelen och vaccinen
+Källorna öppnades 2026-12-25 och raderna är faktagranskade av historiker.
+
+| Form | Händelse | Underlag | Osäkert eller förenklat |
+|---|---|---|---|
+| `meridian-sextant` | Ulugh Beg | Wikipedia: delvis nedgrävd meridianbåge, tegelbyggnad, väggar klädda med polerad marmor | Bågen visas frilagd ovan mark; i verkligheten låg den nedre delen i ett dike, och marmorn visas bara på räckena. Byggnaden runt om är utelämnad. Trappstegen mellan räckena är tecknade |
+| `wall-quadrant` | Maragha | MacTutor: murkvadrant på 4 meter, av koppar | Murens utseende är tecknat |
+| `gnomon-tower` | Gaocheng | Wikipedia: torn av sten och tegel, två små hus överst, vågrät stång, 31 meter lång skala | Skalan är kraftigt förkortad. Husens färg är tecknad |
+| `spiral-tower` | Rundetårn | Händelsens bild och Wikipedia | Kyrkan bredvid är utelämnad. Kupolen är från 1920-talet och gallret från 1643, alltså yngre än 1642 |
+| `giant-sundial` | Jaipur | Wikipedia: Samrat Yantra, 27 meter, en liten paviljong överst | Bara ett av de nitton instrumenten |
+| `temple-observatory` | Kap | Wikipedia: huvudbyggnad i grekisk stil, klar 1828 | Yngre än grundandet 1820; det står i bildtexten. Ingen kupol: den äldsta kupolbyggnaden i Wikipedias lista är från 1849 |
+| `time-ball-observatory` | Sydney | Wikipedia: sandsten, torn i fyra våningar med tidskula, kupol på åttkantig bas. Händelsens bild | Bara en kupol, för den andra kom på 1870-talet. Kupolen liknar dagens, som är större än den från 1858 |
+| `domed-observatory` | Córdoba | Inget underlag för formen; händelsen saknar bild | Källan beskriver inte byggnaden. Formen är en allmän kupolbyggnad |
+| `sun-camera` | Kodaikanal | Wikipedia: fotografisk solkikare, ombyggd 1898 | Kikarens form är tecknad |
+| `mirror-telescope` | H.E.S.S. | Max Planck-institutet: 382 runda speglar, stålställning, kamera framför skålen | Färre speglar än i verkligheten |
+| `tape-goal` | Glasgow 1872 | Wikipedia: ett band i stället för ribba. Händelsens bild: rund boll med sömmar | Bollens färg och stolparna är tecknade |
+| `silver-trophy` | Sydamerikanska mästerskapet 1916 | Wikipedia: silverpokal, köpt 1916 (en annan sida säger tillverkad 1916–1917) | Formen är tecknad. Träsockeln är från efter 1979 och utelämnad |
+| `oval-stadium` | Montevideo 1930 | Händelsens bild: ovala läktare i ringar. Wikipedia: tornet Torre de los Homenajes | Tornets balkonger är utelämnade och tornet står strax utanför läktaren |
+| `bowl-trophy` | Asian Cup 1956 | Wikipedia: skål på rund fot, i bruk 1956–2015 | Källan anger inte materialet; silverfärgen är tecknad |
+| `football-goal` | Khartoum 1957, Guangzhou 1991, Yokohama 2002, Johannesburg 2010, Libreville 2012 | | Pokalen i Libreville visas inte, för ingen öppnad källa visar dess form. 1957 års pokal var av silver och liknade FA-cupens; här visas mål och boll. Bollen är brun för 1957, eftersom bollar med svarta och vita fält är yngre |
+| `cylinder-trophy` | Abidjan 1984 | Wikipedia: cylinder med ringar och karta, i bruk 1980–2000 | Kartan är utelämnad, färgen är tecknad. Handtagen och foten är tecknade efter foton |
+| `ancient-stadium` | Olympia | Wikipedia och Foundation of the Hellenic World: bana av packad lera, startlinjer, vallar, välvd gång, domarplats i söder | Visar stadion i senare skick, inte 776 f.Kr.; det står i bildtexten. Banan är förkortad och vallarna är tecknade |
+| `medal-branch` | Aten 1896 | Wikipedia: segraren fick silvermedalj och olivkvist | Medaljens motiv är utelämnat |
+| `ring-flag` | Antwerpen 1920 | Händelsens egen källa: flaggan med fem ringar hissades för första gången | |
+| `skis-and-poles` | Chamonix 1924 | Händelsens bild: många bär skidor. Wikipedia: skidåkning och backhoppning ingick | Skidornas, bindningarnas och stavarnas form är tecknad |
+| `relay-torch` | Melbourne, Tokyo, Mexico City, Moskva, Sydney, Peking, Rio | Wikipedia: olympisk eld från 1928, fackelstafett från 1936 | Samma allmänna fackla för alla sju; varje spel hade sin egen |
+| `dairy-cow` | Jenner | Wikipedia: mjölkerskan fick kokoppor av kon Blossom, vars horn är bevarade | Ras och färg står inte i de öppnade källorna; färg och fläckar är tecknade |
+| `glass-syringe` | Paris 1885, Kuba, Bogotá | Rabiesvaccinet gavs under huden (PMC6082082) | Samma allmänna glasspruta för alla tre; 1885 års spruta är inte belagd |
+| `vaccine-bottle` | Haffkine 1892 och 1897 | Wikipedia nämner flaskor för pestvaccinet (Mulkowal 1902) | För koleravaccinet är flaskan ett antagande. Flaskans form är tecknad |
+
+Aten 1896 och Antwerpen 1920 hade tidigare facklan med ringarna, men den olympiska elden kom först 1928. De äldre formerna `sextant-arc`, `round-tower`, `observatory-dome`, `laced-football`, `cup-and-ball`, `trophy-cup`, `olympic-torch`, `ski-pair`, `cow` och `syringe-ampoule` ligger kvar i koden.
