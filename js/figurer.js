@@ -576,6 +576,7 @@ export const VRIDNING = {
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
 VRIDNING['camp-gatehouse'] = 0.22;
 
+Object.assign(VRIDNING, { 'quake-subsidence': 0.3, 'tsunami-seabed': 0.3, 'tsunami-seawall': 0.3, 'undersea-slide': 0.3 }); // skalv och vågor (#4904)
 /** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
 const FIGUR_PX = 34, FIGUR_MIN_PX = 20;
 const MAX_STILLA = 8, MAX_STILLA_NARROW = 4; // tak för antalet figurer samtidigt (#4695); övriga händelser har kvar sin markör
