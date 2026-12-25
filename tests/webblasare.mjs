@@ -4005,7 +4005,7 @@ async function run(browser, vp) {
     const poster = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.scene === 'rutt');
     const { events } = await (await context.request.get(`${BASE}data/events.json`)).json();
     const elapsed = await Promise.all(['sv', 'en', 'de', 'es', 'fr'].map(async l => (await (await context.request.get(`${BASE}data/ui/${l}.json`)).json())['animation.elapsed']));
-    const skepp3d = new Set(['zheng-hes-resor']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
+    const skepp3d = new Set(['zheng-hes-resor', 'titanic-sjunker']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
     for (const { event: id, steps } of poster) {
       const ar = events.find(e => e.id === id).start;
       for (const extra of [{}, { reducedMotion: 'reduce' }]) {
@@ -4046,8 +4046,8 @@ async function run(browser, vp) {
               return n;
             }, bild);
             await tp.evaluate(() => { window.frysTid = null; });
-            // Ett 3D-skepp (#4904) har ingen bricka: där ska skrovets trä och seglens matta synas
-            const syns = skepp3d.has(id) ? antal.tra >= antal.alla * 0.08 && antal.matta >= antal.alla * 0.08 : antal.morkt >= antal.alla * 0.08 && antal.ljust >= antal.alla * 0.015;
+            // Ett 3D-skepp (#4904) har ingen bricka: där ska träet (skrov eller däck) och det ljusa (segel eller överbyggnad) synas
+            const syns = skepp3d.has(id) ? antal.tra >= antal.alla * 0.04 && antal.matta >= antal.alla * 0.08 : antal.morkt >= antal.alla * 0.08 && antal.ljust >= antal.alla * 0.015;
             if (!syns) throw new Error(`${id}: figuren ritas inte synligt: ${JSON.stringify(antal)}`);
             await tp.locator('#animation-spela').click();
           }
@@ -4285,8 +4285,11 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Provläget Animationer: figurerna i de stilla minnena syns under sidhuvudet också med minskad rörelse, och skyltarna täcker dem inte (#4904)', async () => {
-    for (const id of ['berlinmurens-fall', 'sydafrikas-forsta-fria-val', 'smittkoppor-utrotas', 'atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'folkmordet-i-kambodja', 'atlantiska-slavhandeln']) {
+  for (const [vilka, ids] of [
+    ['figurerna i de stilla minnena', ['berlinmurens-fall', 'sydafrikas-forsta-fria-val', 'smittkoppor-utrotas', 'atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'folkmordet-i-kambodja', 'atlantiska-slavhandeln']],
+    ['figurerna i spridningarna', ['digerdoden', 'spanska-sjukan', 'bantuexpansionen']],
+  ]) await check(`Provläget Animationer: ${vilka} syns under sidhuvudet också med minskad rörelse, och skyltarna täcker dem inte (#4904)`, async () => {
+    for (const id of ids) {
       const { tp, tctx, errs } = await touchPage();
       try {
         await tp.emulateMedia({ reducedMotion: 'reduce' });

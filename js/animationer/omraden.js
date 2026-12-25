@@ -2,6 +2,8 @@
 // tonar in under det spann källan anger. Kanten är mjuk och ytan har glesa snedstreck, som antagna områden i js/layers/spread.js: det är ingen gräns,
 // och inget dras mellan områdena, eftersom vägen inte är känd. Havet lämnas fritt. Klockan räknar i hela århundraden.
 import { THREE, R, latLonToVec3 } from '../globe.js';
+import { stillByggnad } from '../figurer-minnen.js';
+import { ui } from '../i18n.js';
 import { t as text, yearParts } from '../model.js';
 import { mjuk, arVid } from './bana.js';
 
@@ -46,10 +48,13 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   const slutar = tr.years.at(-1)[1];
   const arhundrade = ar => { const fore = ar <= 0; const n = Math.round((fore ? 1 - ar : ar) / 100) * 100; return n < 1 ? null : yearParts(fore ? 1 - n : n).join('\u00a0'); };
   let senast = '';
+  const kamera = () => { const [, lat, lon, zoom] = tr.camera[0]; return { lat, lon, zoom: zoom * (smal() ? (lag ? 0.6 : 0.74) : 1), utanMarkorer: true }; }; // andra händelsers märken hör inte till berättelsen
+  const figur = tr.figure && stillByggnad({ globe, grupp, form: tr.figure.form, at: [tr.figure.at[1], tr.figure.at[0]], kamera, smal }); // en stilla figur (#4904)
   return {
     egenKlocka: true, langKlocka: true, utanSken: true, utanKort: true, // kontinenten behöver bredden
     rita(ms) {
       const ar = arVid(tr.years, ms);
+      figur?.(ar >= (tr.figure.from ?? -Infinity));
       omraden.forEach((o, i) => { skal.material.uniforms.styrka.value[i] = styrka(o, ar); });
       // Skyltarna visas när språket har nått dit. På smal skärm ryms bara de senaste, och i slutet den första och den sista
       const senaste = Math.max(...skyltar.filter(p => ar >= p.o.fran).map(p => p.o.fran));
@@ -57,7 +62,9 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
       senast = arhundrade(ar) ?? senast; // år 0 finns inte
       return text(tr.clock).replace('{time}', senast);
     },
-    kamera: () => { const [, lat, lon, zoom] = tr.camera[0]; return { lat, lon, zoom: zoom * (smal() ? (lag ? 0.6 : 0.74) : 1), utanMarkorer: true }; }, // andra händelsers märken hör inte till berättelsen
+    kamera,
+    figurer: figur ? () => (figur.synlig() ? figur.punkter() : []) : undefined,
+    figurText: figur && ui(`animation.figure.${tr.figure.form}`),
     platser: tr.places.map(p => `${text(p.name)} ${text(p.time)}`).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
     platt(ctx, W, H, u) {
       const ton = farg('--shelf-ink').getStyle().match(/\d+/g).slice(0, 3).join(','), xy = ([lo, la]) => [(lo + 180) / 360 * W, (90 - la) / 180 * H];

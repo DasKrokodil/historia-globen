@@ -541,6 +541,7 @@ export const VRIDNING = {
   painting: 0,
   galleon: 0.25,
   'treasure-junk': 0.3,
+  'ocean-liner': 0.35,
   locomotive: 0.25,
   'torch-statue': 0,
   runestone: 0.3,
