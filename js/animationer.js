@@ -156,16 +156,21 @@ export async function createAnimationer(app) {
     if (!$('flat-view').hidden) return;
     const k = nu.scen.kamera(ms);
     if (k.ram) { visaRam(k); return; }
+    globe.foljFinger = k.inne > 0;
     // Den som själv vrider på klotet tar över kameran; animationen fortsätter, fäst vid klotet
-    const tagit = globe.lastUserInput > nu.start;
-    if (tagit && !k.foljZoom) return;
+    if (globe.lastUserInput > nu.start) {
+      // Är kameran inne på nära håll (inne) går den ut som planerat, bara vridningen är besökarens. Var den ute går den aldrig in
+      if (k.inne === undefined || nu.slappt) return;
+      nu.egenZoom ||= !!k.egenZoom && Math.abs(globe.zoom - nu.zoom) > 1e-3; // egenZoom: den som själv har zoomat behåller sin zoom
+      if (!nu.varInne) nu.scen.stannaUte(); else if (!nu.egenZoom) globe.setZoom(k.zoom, k.max, k.min);
+      nu.zoom = globe.zoom;
+      if (k.egenZoom) globe.markerGroup.visible = !k.utanMarkorer;
+      if (!k.inne) nu.slappt = true;
+      return;
+    }
+    nu.varInne = !!k.inne;
     const del = mjuk(0, 1200, ms), { lat, lon } = nu.fran; // glider dit från där klotet stod
-    // En närbild av en figur (foljZoom) glider ut ändå, annars syns inte resten av animationen, om inte besökaren själv har zoomat (#4904)
-    if (tagit) {
-      globe.markerGroup.visible = !k.utanMarkorer;
-      nu.egenZoom ||= Math.abs(globe.zoom - nu.zoom) > 1e-3;
-      if (nu.egenZoom) return;
-    } else globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
+    globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
     const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
     const hopp = Math.abs(zoom / globe.zoom - 1) > 0.1; // slutbilden direkt (lugn rörelse): figurernas storlek räknas om för den nya zoomen
     if (Math.abs(zoom - globe.zoom) > 1e-3) { globe.setZoom(zoom, k.max, k.min); nu.nara = !!k.skiss; nu.axel = !!k.axel; if (nu.nara || nu.axel || nu.scen.stilla) lyft(); } // en stilla scen står på sin plats innan punkten tänds, så att slutbilden inte flyttar något
@@ -257,6 +262,7 @@ export async function createAnimationer(app) {
     nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
     nu.grupp.removeFromParent();
     nu.scen?.slut?.();
+    globe.foljFinger = false;
     globe.markerGroup.visible = true;
     delete globe.canvas.dataset.figurer;
     etiketter.replaceChildren();
