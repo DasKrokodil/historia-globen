@@ -697,6 +697,7 @@ export class Globe {
     const el = this.canvas;
     const pts = new Map();
     let last = null, moved = 0, pinch0 = 0, zoom0 = 1, lastTap = null;
+    const nypBorjar = () => { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = this.region ? this.region.rz : this.zoom; this._vel = { x: 0, y: 0 }; };
     el.addEventListener('pointerdown', e => {
       el.setPointerCapture(e.pointerId);
       // Första fingret i en ny beröring: ett finger vars släpp aldrig kom fram (en systemgest i telefonen) skulle annars göra varje drag till en nypning (#4901)
@@ -705,7 +706,7 @@ export class Globe {
       last = { x: e.clientX, y: e.clientY, t: performance.now() };
       moved = 0;
       this.autoRotate = false; this._fly = null; this.lastUserInput = performance.now();
-      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = this.region ? this.region.rz : this.zoom; this._vel = { x: 0, y: 0 }; }
+      if (pts.size === 2) nypBorjar();
       el.classList.add('dragging');
       this.invalidate();
     });
@@ -733,6 +734,7 @@ export class Globe {
     const end = e => {
       if (!pts.has(e.pointerId)) return;
       pts.delete(e.pointerId);
+      if (pts.size === 2) nypBorjar(); // ett tredje finger lyftes: nypningen räknas om från de två som är kvar, annars hoppar zoomen (#4901)
       // Ett finger kvar efter en nypning: draget fortsätter därifrån. Annars räknas avståndet mellan fingrarna som ett drag, och klotet slår om mot polen (#4901)
       if (pts.size) { last = { ...[...pts.values()].at(-1), t: performance.now() }; return; }
       el.classList.remove('dragging');
