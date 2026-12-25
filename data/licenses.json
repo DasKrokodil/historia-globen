@@ -7712,6 +7712,7 @@
         "wp-rivonia-trial",
         "wp-rizal-memorial-sports-complex",
         "wp-roatan",
+        "wp-robert-goddard",
         "wp-robert-koch",
         "wp-robert-koldewey",
         "wp-robert-william-felkin",
@@ -8069,6 +8070,7 @@
         "wp-shunga-empire",
         "wp-shuowen-jiezi",
         "wp-shushtar-historical-hydraulic-system",
+        "wp-shuttle-external-tank",
         "wp-shwedagon-pagoda",
         "wp-shwezigon-pagoda",
         "wp-si-o-se-pol",
@@ -8276,7 +8278,9 @@
         "wp-soweto-uprising",
         "wp-soyombo-script",
         "wp-space-invaders",
+        "wp-space-shuttle",
         "wp-space-shuttle-challenger-disaster",
+        "wp-space-shuttle-orbiter",
         "wp-spain",
         "wp-spanish-american-wars-independence",
         "wp-spanish-chamorro-wars",
@@ -14394,6 +14398,7 @@
         "nasa-bild-chandrayaan-1-skjuts-upp-2008",
         "nasa-bild-chandrayaan-3-landar-nara-sydpolen",
         "nasa-bild-curiosity-landar-i-galekratern",
+        "nasa-bild-goddard-1926",
         "nasa-bild-hubble-skjuts-upp-1990",
         "nasa-bild-insight-landar-pa-elysium-planitia",
         "nasa-bild-jwst-skjuts-upp-2021",
@@ -14409,7 +14414,8 @@
         "nasa-bild-viking-2-landar-pa-mars",
         "nasa-bild-zarya-forsta-modulen-till-iss-1998",
         "nasa-black-marble-2016",
-        "nasa-media-guidelines"
+        "nasa-media-guidelines",
+        "nasa-ritning-goddard-1926"
       ]
     },
     {

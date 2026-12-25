@@ -85,7 +85,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri }) {
       const vy = { lat, lon, zoom: zoom * (smal() ? (iKm ? 0.86 : 0.72) : 1), utanMarkorer: true };
       return verk ? verk.kamera(ms, vy) : vy; // andra händelsers märken hör inte till berättelsen
     },
-    egenKlocka: true,
+    egenKlocka: true, kortRuta: !!post.track.plant,
     langKlocka: iKm || !!tr.when,
     utanSken: true,
     narbild: !!verk, // lång bildtext och en figur som ska synas: bildtexten fälls ihop i mobil

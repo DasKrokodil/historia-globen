@@ -16,9 +16,9 @@ export function skarva(b, h, d, r) {
 const linjer = (fig, punkter, farg, opacity = 1) => { const l = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(punkter), new THREE.LineBasicMaterial({ color: farg, transparent: opacity < 1, opacity })); fig.add(l); return l; };
 
 /** Kraftverket. userData.hel är taket och de övre väggarna på block 4, userData.trasig det som är kvar när de är borta (dolt från början). */
-export function karnkraftverk(fig) {
+export function karnkraftverk(fig, { mark = true } = {}) {
   const r = slumpfro(7), hel = new THREE.Group(), trasig = new THREE.Group(), slat = (farg, extra) => new THREE.MeshLambertMaterial({ color: farg, emissive: 0x15130f, flatShading: true, ...extra });
-  markskugga(fig, 2.9, 1.42, { z: 0.14, mark: '139,126,101', styrka: 0.6 });
+  if (mark) markskugga(fig, 2.9, 1.42, { z: 0.14, mark: '139,126,101', styrka: 0.6 });
   // Turbinhallen: lång och låg, med platt tak
   hus(fig, 2.15, 0.19, 0.3, 0, 0, 0.31, { fonster: [[0.72, 0.2], [0.34, 0.12]], fro: 21, tak: 78 });
   hus(fig, 2.02, 0.026, 0.11, 0, 0.19, 0.31, { ton: 120, fro: 23, tak: 104 }); // takets ljusinsläpp

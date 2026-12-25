@@ -137,7 +137,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
       return text(stegVid(post.times, ms).text);
     },
     kamera: ms => naraKamera({ globe, lat, lon, smal, fri }, { skala: BREDD, bredd: 2.3, hojd: 1.8, over: LYFT, bas: 0.02, norrut: 0 }, { lat, lon, zoom: smal() ? 1.5 : 2, utanMarkorer: true }, mjuk(500, 2300, ms)),
-    egenKlocka: true, langKlocka: true, utanSken: true, utanKort: true, narbild: true,
+    egenKlocka: true, langKlocka: true, utanSken: true, utanKort: true, narbild: true, kortRuta: true,
     platser: text(post.placeLabel),
     /** Platt karta: slutbilden ritad ovanifrån i den fria ytan, tre brinnande fartyg, med en linje till platsen. */
     platt(ctx, W, H, u) {
