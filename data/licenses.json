@@ -272,6 +272,12 @@
       ]
     },
     {
+      "license": "Bara länkad källa (© Fondation Napoléon), ingen text kopierad",
+      "sourceIds": [
+        "napoleon-org-suez-1869"
+      ]
+    },
+    {
       "license": "Bara länkad källa (© Natural History Museum), ingen text kopierad",
       "sourceIds": [
         "nhm-carolina-parakeet-2021",
@@ -12636,6 +12642,7 @@
         "natural-earth-omstridda",
         "natural-earth-ortnamn",
         "natural-earth-relief",
+        "natural-earth-suez-panama",
         "natural-earth-vatten",
         "nf-lund",
         "nf-lunds-domkyrka",
@@ -12644,6 +12651,7 @@
         "nf-skane",
         "nf-skane-historia",
         "nf-snapphanekrig",
+        "nicole-voyage-des-souverains-1869",
         "nist-2011-dc-historic-site",
         "nist-fall-parity-reversal",
         "nps-goddard-launching-site",
