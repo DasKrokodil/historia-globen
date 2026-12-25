@@ -1990,8 +1990,6 @@
   "prova.figurer.type.zulu-warrior": "guerrero zulú",
   "prova.figurer.type.gurkha": "gurkha",
   "prova.figurer.type.janissary": "jenízaro",
-  "prova.figurer.wanderer": "Propuestas de caminante:",
-  "prova.figurer.wandererOption": "Caminante, propuesta {letter}",
   "prova.musik.heading": "Música",
   "prova.musik.performer": "Interpretación: {performer}",
   "prova.musik.excerpt": "fragmento, {n} segundos",

@@ -61,11 +61,13 @@ js/uppskjutning.js        uppskjutningar: raket med ljusspår när ett ögonblic
 js/himlaklot.js          månen och Mars som små klot i rymddialogen, med landningsplatserna; val i Lager (#4685, #4692)
 js/figurer.js             provläget 3D-figurer (?prova=figurer): skepp ovanpå klotet på belagd sjöfärd, puls, Följ skeppet och pärla längs bågarna; hämtas bara med provläget (#4494)
 js/figurer-rest-*.js  fler figurformer till provläget 3D-figurer: rymdfarkoster, byggnader och övrigt (#4695)
+js/figurer-rymd-och-teknik.js  3D-figurer till animationerna om rymd och teknik, och deras stilla former i provläget 3D-figurer (#4904)
 js/figurer-kanda.js  figurformer till kända händelser (#4695)
 js/figurer-delar.js       byggdelarna till 3D-figurerna (del med mörk kant, låda, stolpe, halvklot), delas av js/figurer.js och scenerna i js/animationer/ (#4904)
+js/figurer-skepp.js       3D-figurer av fartyg, byggda i kod: skattflottans skepp; används av provläget 3D-figurer och av scenen rutt (#4904)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper som spelpjäser utan ansikte (#4695)
-js/figurer-vandrare.js       provläget 3D-figurer: vandraren med käpp, vald av DasKrokodil (#4901)
+js/figurer-vandrare.js       vandraren med käpp i Ibn Battutas resa, vald av DasKrokodil (#4901)
 js/figurer-mark.js           provläget 3D-figurer: hur en stilla figur står på marken, lutning och skugga (#4906)
 js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
@@ -80,7 +82,7 @@ js/animationer/skugga.js  scenen för Eratosthenes mätning: skuggan av en pinne
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
 js/animationer.js         provläget Animationer (?prova=animationer): uppspelaren för ögonblick av typen animation, med ruta, klocka, stegtexter och etiketter (#4739)
 js/animationer/uppfart.js scenen för en uppskjutning som slutar i en olycka: en stilla höjdskala (#4739)
-js/animationer/           en fil per scen (manskugga.js, rutt.js, vag.js, komet.js, meteor.js, minne.js, nedfall.js, raket.js, manfard.js, askmoln.js, balte.js, serie.js, samtidighet.js), motorn för en kropp i bana (kropp.js), en förstorad skiss på kartan (skiss.js) och rena hjälpfunktioner (bana.js); en scen hämtas när den spelas, se docs/animationer.md
+js/animationer/           en fil per scen (manskugga.js, rutt.js, vag.js, komet.js, meteor.js, minne.js, nedfall.js, raket.js, manfard.js, askmoln.js, balte.js, serie.js, samtidighet.js), motorn för en kropp i bana (kropp.js), en förstorad skiss på kartan (skiss.js), en 3D-figur som rör sig (figur3d.js) och rena hjälpfunktioner (bana.js); en scen hämtas när den spelas, se docs/animationer.md
 js/animationer/stjarnfall.js  scenen för en meteorskur sedd från rymden (#4739)
 js/animationer/omraden.js scenen för en långsam spridning som mjuka, ungefärliga områden (#4739)
 js/animationer/strid.js   scenen för krigsanimationerna: ett slag som schematisk skiss (#4739)

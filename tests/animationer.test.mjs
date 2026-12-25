@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, arVid, tidForAr, raknaUt, skuggtid, skurtid, kameraVid } from '../js/animationer/bana.js';
+import { radVid, narmast, stegVid, klockslag, vinkel, riktning, flytta, fartRunt, rackvidd, timmeVid, tidForTimme, ruttVid, ruttLangd, storcirkel, bitarUtanDatumlinje, dagVid, bage, underBanan, arVid, tidForAr, raknaUt, skuggtid, skurtid, kameraVid, vridningar } from '../js/animationer/bana.js';
 import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -429,6 +429,15 @@ test('Zheng Hes sjunde resa: datumen följer källan, vägen är data/routes och
   assert.ok(tr.rows.every((r, i) => !i || r[1] >= tr.rows[i - 1][1]));
   const ben = las('data/routes/zheng-he.json').routes.find(r => r.id === 'zheng-he-resa-7').legs.flatMap(l => l.path.map(p => p.join()));
   assert.ok(tr.rows.every(r => ben.includes([r[3], r[2]].join())));
+});
+
+test('3D-figuren i rutten vänds aldrig så långt att siluetten försvinner, och svänger utan att hoppa (#4904)', () => {
+  const kurs = ms => (ms < 1000 ? [1, 0] : ms < 2000 ? [0, 1] : ms < 3000 ? [-0.1, -1] : ms < 4000 ? [-1, 0] : [0, 0]); // öster, norr, nästan söder, väster, still
+  const v = vridningar(kurs, 5000), nara = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} är inte ${b}`);
+  nara(v(300), 0); nara(v(1500), 0.6); nara(v(3700), Math.PI); nara(v(5000), Math.PI);
+  assert.ok(v(2500) < 0); // nästan rakt söderut: den byter inte sida
+  let forra = v(0);
+  for (let ms = 10; ms <= 5000; ms += 10) { const nu = v(ms); assert.ok(Math.abs(nu - forra) < 0.1, `hopp vid ${ms} ms`); forra = nu; }
 });
 
 test('rutterna går att följa: texterna hinner läsas, figuren går lagom fort och stannar vid platserna (#4901)', () => {
