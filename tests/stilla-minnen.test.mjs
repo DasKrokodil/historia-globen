@@ -49,7 +49,7 @@ test('Figurerna i de stilla minnena (#4904): formen finns, texten finns på fem 
   for (const id of ['atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'folkmordet-i-kambodja', 'atlantiska-slavhandeln']) assert.ok(!byId[id].figure, id); // bara i minnet, inte bland figurerna
   for (const sprak of ['sv', 'en', 'de', 'es', 'fr']) assert.match(las(`data/ui/${sprak}.json`)['animation.figure.school-block'], /1976.*S-21|S-21.*1976/, sprak);
   const sparets = id => las(moments.find(m => m.event === id && m.type === 'animation').track).figure;
-  assert.deepEqual(sparets('digerdoden'), { form: 'galley', at: [33.2, 18.6], from: 117 }); // oktober 1347, när Sicilien nås
+  assert.deepEqual(sparets('digerdoden'), { form: 'galley', at: [33, 21], from: 117 }); // oktober 1347, när Sicilien nås
   assert.equal(sparets('bantuexpansionen').form, 'dimple-pot');
   const virus = sparets('spanska-sjukan'); // ute i havet, långt från alla platser, så att det inte pekar ut ett ursprung
   assert.equal(virus.form, 'flu-virus');
