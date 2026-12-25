@@ -128,6 +128,7 @@ js/figurer-farder.js         3D-figurerna till ruttanimationerna: det som färda
 js/figurer-himmel.js         3D-figurer för himlens händelser: former till provläget och kometen, eldkloten, skogen, förmörkelseinstrumenten, visarna och brunnen i js/animationer/ (#4904)
 js/figurer-trupper.js    trupper, skepp och föremål till slagen i tidsålderns stil (js/animationer/slagfalt.js), lätta nog för hundratals kopior (#4925)
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper, skulpterade i kod, utan ansiktsdrag (#4695, #4906)
+js/figurer-seder.js           provläget 3D-figurer: seder, högtider och folktro som föremål efter riktiga förebilder (#4981)
 js/figurer-landskap.js        provläget 3D-figurer: landskap, berg, vulkaner, vägar och tunnlar (#4906)
 js/figurer-minnen.js         3D-figurer för de stilla minnena och spridningarna: grindbyggnaden i Auschwitz-Birkenau, Berlinmuren, en valurna, vaccinationsnålen mot smittkoppor, ruinen i Hiroshima, stenpelaren i Nagasaki, World Trade Centers torn, skolhuset Tuol Sleng, fortet i Ouidah, galären, influensaviruset och lerkärlet (#4904)
 js/figurer-vandrare.js       vandraren med käpp i Ibn Battutas resa, vald av DasKrokodil (#4901)
