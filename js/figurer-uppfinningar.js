@@ -75,18 +75,6 @@ export function uppfinningar({ stenDel, lada, stolpe, halvklot }) {
       for (let i = 0; i < 12; i++) stenDel(fig, lada(0.012, 0.11, 0.012), SVART, Math.sin(i * Math.PI / 6) * 0.36, 1.09, Math.cos(i * Math.PI / 6) * 0.36, false);
       stenDel(fig, halvklot(0.14), JARN, 0, 1.04, 0, false);
     },
-    // Antikythera: kugghjul av brons
-    gears(fig) {
-      const kugg = (x, y, z, r, n) => {
-        stenDel(fig, new THREE.TorusGeometry(r, r * 0.11, 5, 24), 0x8c7a3e, x, y, z, false);
-        for (let i = 0; i < n; i++) { const v = i / n * Math.PI * 2; stenDel(fig, lada(r * 0.13, r * 0.2, 0.05), 0x8c7a3e, x + Math.sin(v) * r * 1.16, y + Math.cos(v) * r * 1.16, z, false).rotation.z = -v; }
-        for (let i = 0; i < 2; i++) stenDel(fig, lada(r * 2, r * 0.13, 0.04), 0x6f7d4e, x, y, z, false).rotation.z = i * Math.PI / 2;
-      };
-      sockel(fig, 0.7, 0.3);
-      kugg(-0.12, 0.54, 0, 0.36, 28);
-      kugg(0.36, 0.3, 0.05, 0.17, 14);
-      kugg(0.32, 0.82, -0.03, 0.12, 11);
-    },
     // Spirit of St. Louis: enmotorigt silverfärgat högvingat plan
     monoplane(fig) { flygplan(fig, 0xc3cbd2, 0xc3cbd2, [0]); },
     // Southern Cross: tremotorigt, mörkblå kropp och ljus vinge (fotot är svartvitt, färgerna är en tolkning)
