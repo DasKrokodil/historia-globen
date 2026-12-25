@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: kalibrerade BP är 1950 minus BP. Fynd, kol-14-åldrar, medianer och koordinater: Rey-Iglesia m.fl. 2021, tabell S1 och S2 (CC BY 4.0). Spannen (95 procent) har vi räknat fram ur tabellens kol-14-åldrar med kalibreringskurvan IntCal20; tabellens medianer är räknade med IntCal13. Kol-14 når bara cirka 50 000 år bakåt. De flesta raderna är ett enda fynd. Där är last lika med slutet på fyndets spann och gone upp till 5 000 år senare, så att området hinner synas; det är en visning, ingen uppgift om när arten försvann. Rad 0: Settepolesini, median 51 879 och 29 044. Rad 1: Les Plumettes 50 701 och 44 340. Rad 2: Vindija 47 538. Rad 3: Labeko Koba 42 030. Rad 4: Goyet 35 472. Rad 5: Baranica 27 669. Rad 6: Sjulgovka 27 238. Rad 7: Sandalja 17 055. Rad 8: Isle of Man, troligen Ballaugh 15 704, och Glen Wyllin 13 012. Rad 9: Belfast 12 837. Rad 10: Islay 13 844 och River Cree i Galloway 12 359, som saknar koordinat i källan; punkten är Islay. Rad 11: Køge Bugt 13 865 och Fladmosen 12 848. Rad 12: Lübeck 13 902. Rad 13: Uluir 11 508. Rad 14: Tjernigovo 11 577. Rad 15: Preobrazjenka 8 692. Rad 16: Redut 7 879 och Kamysjlov 7 712; punkten är Kamysjlov. Rad 17: Maloarchangelsk 7 658. Rad 18: Mysy 47 479. Tabellerna har småfel: i S2 har Redut och Kamysjlov bytt plats och ålder, och Fladmosen har två olika koordinater. Vi har följt ortnamnet. Få fynd är mellan 25 000 och 17 000 år gamla, vilket studien tolkar som att arten drog sig undan istidens kallaste tid. walk: figuren går i tidsordning mellan Vindija, Sandalja, Uluir, Preobrazjenka och Kamysjlov. Ingen sådan vandring är känd. Källorna öppnade 2026-12-25; artikeln bara som sammanfattning.",
+  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: kalibrerade BP är 1950 minus BP. Fynd, kol-14-åldrar, medianer och koordinater: Rey-Iglesia m.fl. 2021, tabell S1 och S2 (CC BY 4.0). Spannen (95 procent) har vi räknat fram ur tabellens kol-14-åldrar med kalibreringskurvan IntCal20; tabellens medianer är räknade med IntCal13. Kol-14 når bara cirka 50 000 år bakåt. De flesta raderna är ett enda fynd. Där är last lika med slutet på fyndets spann och gone upp till 5 000 år senare, så att området hinner synas; det är en visning, ingen uppgift om när arten försvann. Rad 0: Settepolesini, median 51 879 och 29 044. Rad 1: Les Plumettes 50 701 och 44 340. Rad 2: Vindija 47 538. Rad 3: Labeko Koba 42 030. Rad 4: Goyet 35 472. Rad 5: Baranica 27 669. Rad 6: Sjulgovka 27 238. Rad 7: Sandalja 17 055. Rad 8: Isle of Man, troligen Ballaugh 15 704, och Glen Wyllin 13 012. Rad 9: Belfast 12 837. Rad 10: Islay 13 844 och River Cree i Galloway 12 359, som saknar koordinat i källan; punkten är Islay. Rad 11: Køge Bugt 13 865 och Fladmosen 12 848. Rad 12: Lübeck 13 902. Rad 13: Uluir 11 508. Rad 14: Tjernigovo 11 577. Rad 15: Preobrazjenka 8 692. Rad 16: Redut 7 879 och Kamysjlov 7 712; punkten är Kamysjlov. Rad 17: Maloarchangelsk 7 658. Rad 18: Mysy 47 479 och 42 904. Tabellerna har småfel: provnumren ari170 och ari171 (Redut och Kamysjlov) är omkastade mellan S1 och S2, men ort, labbnummer och ålder är lika; Fladmosen har två olika koordinater. Få fynd är mellan 25 000 och 17 000 år gamla, vilket studien tolkar som att arten drog sig undan istidens kallaste tid. walk: figuren går i tidsordning mellan Vindija, Sandalja, Uluir, Preobrazjenka och Kamysjlov. Ingen sådan vandring är känd. Källorna öppnade 2026-12-25.",
   "source": "rey-iglesia-2021-jattehjort-data",
   "tone": "#d08a4a",
   "clock": {
@@ -12,9 +12,9 @@
   },
   "years": [
     [0, -51000],
-    [6200, -34000],
-    [8000, -24500],
-    [9000, -15600],
+    [5400, -34000],
+    [7000, -24000],
+    [8700, -15700],
     [12600, -10300],
     [15000, -7200],
     [17200, -5850],
@@ -51,7 +51,7 @@
       "time": {
         "sv": "ca 12 800 år sedan",
         "en": "c. 12,800 years ago",
-        "de": "vor ca. 12 800 Jahren",
+        "de": "vor ca. 12.800 Jahren",
         "es": "hace unos 12 800 años",
         "fr": "il y a environ 12 800 ans"
       },
@@ -70,7 +70,7 @@
       "time": {
         "sv": "ca 17 100 år sedan",
         "en": "c. 17,100 years ago",
-        "de": "vor ca. 17 100 Jahren",
+        "de": "vor ca. 17.100 Jahren",
         "es": "hace unos 17 100 años",
         "fr": "il y a environ 17 100 ans"
       },
@@ -88,7 +88,7 @@
       "time": {
         "sv": "ca 8 700 år sedan",
         "en": "c. 8,700 years ago",
-        "de": "vor ca. 8700 Jahren",
+        "de": "vor ca. 8.700 Jahren",
         "es": "hace unos 8700 años",
         "fr": "il y a environ 8 700 ans"
       },
@@ -107,7 +107,7 @@
       "time": {
         "sv": "ca 7 700 år sedan",
         "en": "c. 7,700 years ago",
-        "de": "vor ca. 7700 Jahren",
+        "de": "vor ca. 7.700 Jahren",
         "es": "hace unos 7700 años",
         "fr": "il y a environ 7 700 ans"
       },
@@ -127,7 +127,7 @@
       "time": {
         "sv": "ca 7 700 år sedan",
         "en": "c. 7,700 years ago",
-        "de": "vor ca. 7700 Jahren",
+        "de": "vor ca. 7.700 Jahren",
         "es": "hace unos 7700 años",
         "fr": "il y a environ 7 700 ans"
       },
@@ -165,6 +165,6 @@
     [55.5, 76.958, 500, -7030, -6650, -6650, -5950],
     [56.92, 62.73, 600, -6000, -5870, -5870, -5670],
     [52.395, 36.477, 600, -5770, -5640, -5640, -5530],
-    [52.442, 44.253, 600, -48880, -41140, -41140, -36050]
+    [52.442, 44.253, 600, -48880, -41140, -41134, -39602]
   ]
 }
