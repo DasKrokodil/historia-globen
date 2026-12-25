@@ -1,0 +1,71 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Schematisk skiss i 3D, inga uppmätta lägen. Enheterna är skissens egna och norr är uppåt. Antalet figurer säger inget om antalet soldater. rows: trupp, vad den gör (0 går, 1 skjuter, 2 viker, 3 slås ut), från och till i animationens millisekunder, x, y och riktning (grader från norr). Ur källorna: Babur skriver själv om slaget (Baburnama, Beveridges översättning): 700 vagnar bundna med remmar av rå hud och skyddsvärn mellan dem för musketerarna, staden Panipat till höger, dike och grenar till vänster, öppningar för 100 till 200 ryttare, två grupper längst ut på flyglarna som rider runt till fiendens rygg och skjuter pilar, kanoner från mitten, Ibrahims här som stannar upp, trängs ihop och varken kommer fram eller bort, och slutet vid middagstid. Väderstrecken står inte i texten: Babur kom norrifrån på väg mot Delhi, så höger ritas i väster. Det är en slutsats. Bara sju vagnar visas. Baburs egen flygel förstärktes flera gånger, vilket inte visas. Kanonernas och vagnarnas utseende, dräkterna, turbanerna och elefanternas täcken är antagna, och färgerna visar bara sidorna. Oenigt: datumet (20 april i Beveridges omräkning, 21 april i engelska Wikipedia), Ibrahims styrka (Babur: man uppskattade den till 100 000; engelska Wikipedia 50 000 till 70 000) och de döda (Babur: 5 000 till 6 000 nära Ibrahim och 15 000 till 16 000 på resten av fältet, senare hörde han 40 000 till 50 000; engelska Wikipedia 20 000).",
+  "source": "baburnama-beveridge",
+  "style": "engraving",
+  "ground": "earth",
+  "frame": [-50, -32, 50, 32],
+  "sides": [
+    {"name": {"sv": "Baburs här", "en": "Babur’s army", "de": "Baburs Heer", "es": "Ejército de Babur", "fr": "Armée de Babur"}, "at": [-24, 37]},
+    {"name": {"sv": "Delhisultanens här", "en": "Army of the Sultan of Delhi", "de": "Heer des Sultans von Delhi", "es": "Ejército del sultán de Delhi", "fr": "Armée du sultan de Delhi"}, "at": [25, 37]}
+  ],
+  "terrain": [
+    {"kind": "place", "points": [[-44, 13]], "side": "west", "name": {"sv": "Panipat", "en": "Panipat", "de": "Panipat", "es": "Panipat", "fr": "Panipat"}},
+    {"kind": "line", "points": [[43, 24], [42, 10], [43, -6]], "width": 2.6},
+    {"kind": "prop", "prop": "cart", "points": [[-18, 2, 0, 1], [-12, 2, 0, 1], [-6, 2, 0, 1], [0, 2, 0, 1], [6, 2, 0, 1], [12, 2, 0, 1], [18, 2, 0, 1]]},
+    {"kind": "prop", "prop": "bush", "points": [[44, 20, 0, 0.9], [43, 13, 40, 0.8], [45, 6, 80, 0.9], [44, -2, 20, 0.8], [-46, -22], [46, -26]]},
+    {"kind": "prop", "prop": "tree", "points": [[-46, -10, 0, 0.6], [-45, 27, 60, 0.65], [36, 28, 20, 0.55]]}
+  ],
+  "units": [
+    {"side": 0, "figure": "matchlock-foot", "at": [-13, 9], "facing": 180, "size": [6, 1]},
+    {"side": 0, "figure": "matchlock-foot", "at": [13, 9], "facing": 180, "size": [6, 1]},
+    {"side": 0, "figure": "field-gun", "at": [0, 8], "facing": 180, "size": [3, 1]},
+    {"side": 0, "figure": "turkish-horse-archer", "at": [-30, 15], "facing": 180, "size": [4, 2]},
+    {"side": 0, "figure": "turkish-horse-archer", "at": [30, 15], "facing": 180, "size": [4, 2]},
+    {"side": 0, "figure": "mail-horse", "at": [-15, 19], "facing": 180, "size": [4, 2]},
+    {"side": 0, "figure": "mail-horse", "at": [15, 19], "facing": 180, "size": [4, 2]},
+    {"side": 0, "figure": "mail-horse", "at": [0, 24], "facing": 180, "size": [4, 1]},
+    {"side": 1, "figure": "war-elephant", "at": [0, -20], "facing": 0, "size": [3, 1]},
+    {"side": 1, "figure": "sword-foot", "at": [-14, -27], "facing": 0, "size": [6, 2]},
+    {"side": 1, "figure": "sword-foot", "at": [14, -27], "facing": 0, "size": [6, 2]},
+    {"side": 1, "figure": "mail-horse", "at": [-30, -26], "facing": 0, "size": [3, 2]},
+    {"side": 1, "figure": "mail-horse", "at": [30, -26], "facing": 0, "size": [3, 2]}
+  ],
+  "times": [
+    {"at": 0, "text": {"sv": "April 1526", "en": "April 1526", "de": "April 1526", "es": "Abril de 1526", "fr": "Avril 1526"}},
+    {"at": 9900, "text": {"sv": "Morgonen", "en": "Morning", "de": "Morgen", "es": "Por la mañana", "fr": "Le matin"}},
+    {"at": 34200, "text": {"sv": "Middagstid", "en": "Around noon", "de": "Um die Mittagszeit", "es": "Hacia el mediodía", "fr": "Vers midi"}}
+  ],
+  "columns": ["unit", "action", "from", "to", "x", "y", "facing"],
+  "rows": [
+    [0, 1, 21100, 35200, -13, 9, 180],
+    [1, 1, 21500, 35200, 13, 9, 180],
+    [2, 1, 20600, 35200, 0, 8, 180],
+    [3, 0, 19000, 20850, -34, 0, 180],
+    [3, 0, 20850, 23050, -34, -20, 180],
+    [3, 0, 23050, 25050, -22, -27, 30],
+    [3, 1, 25150, 35500, -22, -27, 30],
+    [4, 0, 19150, 21100, 36, 0, 180],
+    [4, 0, 21100, 23450, 36, -20, 180],
+    [4, 0, 23450, 25300, 21, -27, 330],
+    [4, 1, 25450, 35500, 21, -27, 330],
+    [5, 0, 22000, 25950, -29, 4, 150],
+    [5, 0, 27800, 30800, -28, -8, 100],
+    [6, 0, 22150, 26100, 29, 3, 210],
+    [6, 0, 27800, 30800, 28, -9, 260],
+    [8, 0, 10200, 16500, 0, -8, 0],
+    [8, 0, 23350, 26600, 0, -12, 0],
+    [9, 0, 10200, 16800, -15, -14, 0],
+    [9, 0, 28000, 31300, -6, -19, 200],
+    [9, 3, 34200, 39150, -6, -19, 200],
+    [10, 0, 10200, 16800, 14, -14, 0],
+    [10, 0, 28000, 31300, 6, -19, 160],
+    [10, 3, 34550, 39500, 6, -19, 160],
+    [11, 0, 10050, 16200, -27, -7, 0],
+    [11, 0, 27400, 30800, -13, -10, 320],
+    [11, 3, 34850, 39850, -13, -10, 320],
+    [12, 0, 10200, 16800, 27, -10, 0],
+    [12, 0, 27400, 30800, 13, -10, 40],
+    [12, 2, 34550, 40500, 2, -31, 180]
+  ]
+}
