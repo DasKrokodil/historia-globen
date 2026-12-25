@@ -23,18 +23,6 @@ export function uppfinningarC({ stenDel, lada, stolpe, halvklot }) {
   const ring = (fig, r, t, farg, x, y, z, bage = Math.PI * 2) => stenDel(fig, new THREE.TorusGeometry(r, t, 6, 24, bage), farg, x, y, z, false);
 
   return {
-    // Anjibron: en flack stenbåge med två små valv i vardera änden
-    'segmental-arch-bridge'(fig) {
-      stenDel(fig, lada(1.3, 0.05, 0.55), VATTEN, 0, 0.025, 0);
-      const form = new THREE.Shape();
-      form.moveTo(-0.66, 0); form.lineTo(-0.5, 0); form.quadraticCurveTo(0, 0.62, 0.5, 0); form.lineTo(0.66, 0);
-      form.lineTo(0.66, 0.42); form.quadraticCurveTo(0, 0.66, -0.66, 0.42);
-      for (const s of [-1, 1]) for (const [x, y, r] of [[0.53, 0.25, 0.09], [0.34, 0.37, 0.065]]) {
-        const hal = new THREE.Path(); hal.absarc(s * x, y, r, 0, Math.PI * 2); form.holes.push(hal);
-      }
-      const geo = new THREE.ExtrudeGeometry(form, { depth: 0.26, bevelEnabled: false, curveSegments: 10 }); geo.translate(0, 0, -0.13);
-      stenDel(fig, geo, STEN, 0, 0.05, 0);
-    },
     // Universitetet: en uppslagen bok på en pulpet
     'open-book-lectern'(fig) {
       sockel(fig, 0.6, 0.45, TRA);
