@@ -38,6 +38,7 @@ import { omgang5 } from './figurer-omgang5.js';
 import { omgang6 } from './figurer-omgang6.js';
 import { omgang7 } from './figurer-omgang7.js';
 import { omgang8 } from './figurer-omgang8.js';
+import { omgang11 } from './figurer-omgang11.js';
 import { omgang10 } from './figurer-omgang10.js';
 import { omgang9 } from './figurer-omgang9.js';
 import { skepp as fartyg } from './figurer-skepp.js';
@@ -256,7 +257,7 @@ for (const f of [
   serierA,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
-Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, omgang5, omgang6, omgang7, omgang8, omgang10, omgang9, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
+Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, omgang5, omgang6, omgang7, omgang8, omgang11, omgang10, omgang9, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
 Object.assign(FORMER, fordon, farkoster, foremal, satelliter, rymdskepp, batar); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
