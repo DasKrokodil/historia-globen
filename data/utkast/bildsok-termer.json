@@ -1,6 +1,6 @@
 {
  "schema": "historia-globen/bildsok-termer@1",
- "anmarkning": "Handskrivna söksträngar för Commons, per händelse-id. Läses av tools/bildkandidater.py (en sträng som börjar med Category: hämtar den kategorin). Bara förslag: licens och motiv kontrolleras av den som läser in bilderna (källpolicyn). Fjärde rundan för de två händelser som fortfarande saknar bild (#2655, #436): Maling och tionde kavalleriet.",
+ "anmarkning": "Handskrivna söksträngar för Commons, per händelse-id. Läses av tools/bildkandidater.py (en sträng som börjar med Category: hämtar den kategorin). Bara förslag: licens och motiv kontrolleras av den som läser in bilderna (källpolicyn). Fjärde rundan för de två händelser som fortfarande saknar bild (#2655, #436): Maling och tionde kavalleriet. Seder, omgång A (#4981): kategorierna går inte via Commons sökmotor och fungerar därför också när den är upptagen. Namnen är gissade söktermer: en kategori som inte finns ger inga träffar.",
  "termer": {
   "slaget-vid-maling-342-fkr": [
    "Category:Sun Bin",
@@ -23,6 +23,83 @@
    "Buffalo Soldiers 10th Cavalry Library of Congress",
    "10th Cavalry troopers Fort Concho",
    "Troop 10th Cavalry Montana 1893"
+  ],
+  "mawlid-i-erbil-1207": [
+   "Category:Mawlid",
+   "Category:Erbil Citadel",
+   "Mawlid procession painting",
+   "Erbil citadel old photograph"
+  ],
+  "conti-ser-lampfesten-1420": [
+   "Category:Vittala Temple (Hampi)",
+   "Category:Vijayanagara",
+   "Hampi Vitthala temple 1856 photograph"
+  ],
+  "holi-och-diwali-begransas-1665": [
+   "Category:Holi in art",
+   "Category:Paintings of Holi",
+   "Holi Mughal miniature painting",
+   "Diwali Mughal painting"
+  ],
+  "taziye-takiye-dowlat-1868": [
+   "Category:Tekyeh Dowlat",
+   "Takyeh Dowlat Kamal-ol-molk",
+   "Tekyeh Dowlat Tehran"
+  ],
+  "rydbergs-tomten-1881": [
+   "Category:Viktor Rydberg",
+   "Category:Tomte",
+   "Tomten Rydberg Jenny Nyström",
+   "Viktor Rydberg portrait"
+  ],
+  "hula-vid-kalakauas-kroning-1883": [
+   "Category:Coronation of Kalākaua",
+   "Category:Hula",
+   "Hula dancers 1883 Kalākaua",
+   "Kalakaua coronation 1883 Iolani Palace"
+  ],
+  "soldansen-forbjuds-1883": [
+   "Category:Rosebud Indian Reservation",
+   "Category:Short Bull",
+   "Rosebud Agency South Dakota 1880s",
+   "Short Bull Sicangu Lakota"
+  ],
+  "argungufestivalen-1934": [
+   "Category:Argungu Fishing Festival",
+   "Argungu fishing festival"
+  ],
+  "christkindl-postkontor-1950": [
+   "Category:Wallfahrtskirche Christkindl",
+   "Category:Christkindl (Steyr)",
+   "Christkindl Steyr Postamt"
+  ],
+  "wien-varnar-for-krampus-1953": [
+   "Category:Krampus",
+   "Category:Krampus postcards",
+   "Gruss vom Krampus postcard"
+  ],
+  "nauryz-firas-igen-1988": [
+   "Category:Nowruz in Kazakhstan",
+   "Nauryz Kazakhstan celebration"
+  ],
+  "seollal-blir-helg-igen-1989": [
+   "Category:Seollal",
+   "Category:Tteokguk",
+   "Seollal sebae hanbok"
+  ],
+  "vodun-helgdag-i-benin-1996": [
+   "Category:Vodun in Benin",
+   "Category:West African Vodun",
+   "Ouidah Voodoo festival"
+  ],
+  "dia-de-los-muertos-unesco-2003": [
+   "Category:Day of the Dead in Mexico",
+   "Category:Day of the Dead altars in Mexico",
+   "Ofrenda Día de Muertos altar cempasúchil"
+  ],
+  "sigd-nationell-helgdag-2008": [
+   "Category:Sigd",
+   "Sigd holiday Jerusalem kes umbrella"
   ]
  }
 }

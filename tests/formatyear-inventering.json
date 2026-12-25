@@ -12,6 +12,7 @@
     "js/platsruta.js": "Platsrutan (#4767), bara i människans tid: rubriken är året som rikena ritas för (areaYear).",
     "js/tryck.js": "Provläget ?prova=tryck, bara i dev-bygget: bubblan öppnas av ett tryck på klotet i människans tid och anger det året.",
     "js/himlaklot.js": "klotet i rymddialogen: landningarnas år ur händelserna och tidslinjens år när dialogen öppnas, i människans läge",
+    "js/myten-och-kallorna.js": "Provläget ?prova=missforstand (#4977): året för en missuppfattning utan händelse, alltid i människans tid.",
     "js/sprakhistoria.js": "Provläget Språkens historia (?prova=sprakhistoria, #4725): en egen dialog med eget tidsreglage i människans år; den läser aldrig jordens tid.",
     "js/dittar.js": "Provläget ?prova=dittar, bara i dev-bygget: rutan frågar efter ett år i människans tid (parseYearInput) och visar det.",
     "js/spela-par.js": "Provläget ?prova=par, bara i dev-bygget: startas från Visste du?-kortet, som inte gäller i jordens läge.",

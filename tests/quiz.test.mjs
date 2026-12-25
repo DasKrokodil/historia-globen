@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { MIN_GAP, MAX_SPAN, MIN_PRECISION, HARD_POOL, gapBetween, distance, isSafelyWrong, makeQuestion, nextQuestion, quizFunfacts, shuffle, hardness, pickWrong, wrongAnswers } from '../js/quiz-rules.js';
+import { quizPool, closePairs, MIN_GAP, MAX_SPAN, MIN_PRECISION, HARD_POOL, gapBetween, distance, isSafelyWrong, makeQuestion, nextQuestion, quizFunfacts, shuffle, hardness, pickWrong, wrongAnswers } from '../js/quiz-rules.js';
 
 const json = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const visible = r => r === 'source-checked' || r === 'two-sources';
@@ -345,4 +345,32 @@ test('Sant eller myt: varje trueClaim i datan har alla språk och hör till en s
     assert.ok(m.sources?.length, `${m.id} saknar källor`);
     assert.notEqual(m.trueClaim.sv, m.claim.sv, `${m.id}: trueClaim är samma som myten`);
   }
+});
+
+// Undantagen (#4981): händelserna i exclude används aldrig, varken som fråga, rätt svar eller felsvar
+test('en händelse i exclude blir varken fråga, rätt svar eller felsvar', () => {
+  const events = [ev('a', 1500), ev('b', 1500), ev('c', 1000), ev('d', 2000), ev('helig', 1001)];
+  const byId = Object.fromEntries(events.map(e => [e.id, e]));
+  const data = { events, byId, misconceptions: [{ id: 'm1', events: ['helig'] }, { id: 'm2', events: ['a'] }, { id: 'm3', year: 5 }] };
+  assert.equal(quizPool(data, []).events, events);
+  const pool = quizPool(data, ['helig']);
+  assert.deepEqual(pool.events.map(e => e.id), ['a', 'b', 'c', 'd']);
+  assert.equal(pool.byId.helig, undefined);
+  assert.deepEqual(pool.misconceptions.map(m => m.id), ['m2', 'm3']);
+  const medHelig = { id: 'f', review: 'source-checked', events: ['a', 'helig'] };
+  assert.equal(makeQuestion({ ...medHelig, events: ['a', 'b', 'helig'] }, pool.byId, pool.events, visible, seeded(3)).options.some(e => e.id === 'helig'), false);
+  assert.equal(makeQuestion(medHelig, pool.byId, pool.events, visible), null);
+  assert.equal(timeQuestion({ kind: 'first', events: ['a', 'helig'] }, pool.byId, visible), null);
+});
+
+test('soldansen är undantagen, och ingen annan händelse', () => {
+  const { exclude, questions } = json('data/quiz.json');
+  assert.deepEqual(exclude, ['soldansen-forbjuds-1883']); // fler kräver ett nytt beslut
+  const data = json('data/events.json'), events = Array.isArray(data) ? data : data.events, byId = Object.fromEntries(events.map(e => [e.id, e]));
+  assert.ok(byId[exclude[0]], 'händelsen finns');
+  assert.ok(!questions.some(q => q.events.includes(exclude[0])));
+  const facts = json('data/funfacts.json'), funfacts = Array.isArray(facts) ? facts : facts.funfacts, pool = quizPool({ events, byId }, exclude);
+  const kan = (d, id) => quizFunfacts(funfacts, d.byId, visible).some(f => { const [a, b] = closePairs(f, d.byId, visible)[0]; return wrongAnswers(d.events, a, b, f, visible).some(e => e.id === id); });
+  assert.ok(kan({ events, byId }, exclude[0]), 'utan fältet kan den bli felsvar');
+  assert.ok(!kan(pool, exclude[0]), 'med fältet kan den inte det');
 });

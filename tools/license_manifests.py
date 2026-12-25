@@ -121,6 +121,27 @@ def build_manifests(root):
                     'source': sources_by_id[source_id],
                 })
 
+    # Bilderna i Myten och källorna (compare, #4977)
+    myth_images = []
+    for post in read_json(root, 'data/missuppfattningar.json')['misconceptions']:
+        for side in ('myth', 'sources'):
+            image = (post.get('compare') or {}).get(side, {}).get('image')
+            if image is None:
+                continue
+            where = f'data/missuppfattningar.json ({post["id"]}, {side})'
+            source_id = required_text(image, 'source', where)
+            if source_id not in sources_by_id:
+                raise ValueError(f'{where}: bildkällan {source_id} saknas i sources.json')
+            myth_images.append({
+                'mythId': post['id'],
+                'side': side,
+                'file': required_text(image, 'file', where),
+                'kind': required_text(image, 'kind', where),
+                'credit': image_text(image, 'credit', where),
+                'license': image_text(image, 'license', where),
+                'source': sources_by_id[source_id],
+            })
+
     data_manifest = {
         'schema': 'historia-globen/data-licenses@1',
         'projectDataLicense': DATA_LICENSE,
@@ -131,9 +152,10 @@ def build_manifests(root):
     }
     image_manifest = {
         'schema': 'historia-globen/event-image-licenses@1',
-        'scope': 'data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images',
+        'scope': 'data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images; data/missuppfattningar.json misconceptions[].compare',
         'images': sorted(images, key=lambda image: image['eventId']),
         'tourImages': sorted(tour_images, key=lambda image: (image['tourId'], image['stepId'])),
+        'mythImages': sorted(myth_images, key=lambda image: (image['mythId'], image['side'])),
     }
     return {
         OUTPUTS[0]: data_manifest,
