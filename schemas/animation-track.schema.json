@@ -34,6 +34,7 @@
     "era": { "enum": ["medieval", "gunpowder", "industrial", "modern"], "description": "Scenen strid: tidsåldern, som ger skottens utseende (pilar, salvor, tät eld). I strid och slagfalt är frame skissens kanter i egna enheter, med händelsens plats i nollpunkten." },
     "style": { "enum": ["mural", "manuscript", "engraving", "lithograph", "photo", "film"], "description": "Scenen slagfalt: tidsålderns bildstil (#4925): väggmålning (antiken), handskrift (medeltiden), kopparstick (tidigmodern tid), litografi (1800-talet), svartvitt foto (världskrigen) och blekt färgfilm (efter 1945)." },
     "ground": { "enum": ["grass", "sand", "earth", "snow", "sea"], "description": "Scenen slagfalt: underlaget under trupperna." },
+    "night": { "$ref": "#/$defs/show", "description": "Scenen slagfalt: det är natt i bilden från den första till den andra millisekunden." },
     "scale": { "type": "number", "minimum": 0.4, "maximum": 1.5, "description": "Scenen slagfalt: figurernas storlek, om de annars trängs (1 om fältet saknas)." },
     "sides": {
       "description": "Scenerna strid och slagfalt: de två sidorna, med namnet i teckenförklaringen och dess plats i skissen. Ingen sida är den egna eller fienden.",
@@ -70,6 +71,8 @@
         "properties": {
           "side": { "enum": [0, 1] },
           "kind": { "enum": ["foot", "bow", "horse", "gun", "cannon", "ship", "plane"] },
+          "name": { "$ref": "#/$defs/text", "description": "Bara slagfalt: ett fartygs eget namn, när texten handlar om just det. Aldrig en person." },
+          "named": { "$ref": "#/$defs/show", "description": "Bara slagfalt: när namnet visas." },
           "figure": { "enum": ["roman-foot", "celtic-foot", "iberian-foot", "heavy-horse", "numidian-horse", "crusader-knight", "crusader-foot", "turkish-horse-archer", "panokseon", "turtle-ship", "atakebune", "sekibune", "paddle-steamer", "screw-steamer", "gun-barge", "field-gun"] },
           "at": { "$ref": "#/$defs/point" },
           "facing": { "type": "number", "minimum": 0, "maximum": 360 },

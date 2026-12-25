@@ -7,8 +7,8 @@ import { yta } from '../figurer-ytor.js';
 
 /** papper, blad (bladets kant), linje (konturens färg och bredd, 0 = ingen), rok (rökens två toner), sidor (sidornas färger). */
 export const STILAR = {
-  mural: { nr: 0, papper: '#d9c29a', blad: '#8d7350', linje: ['#3a1f16', 0.011], rok: ['#efe2c4', '#a58c68'], sidor: ['#a4432c', '#2f6470'], mark: { grass: '#a9a06a', sand: '#d3ad6c', earth: '#b98f5c', snow: '#e2dac6', sea: '#5f8f92' } },
-  manuscript: { nr: 1, papper: '#eadcb8', blad: '#c9a85a', linje: ['#2a1a12', 0.012], rok: ['#f3ead2', '#b9a988'], sidor: ['#b3282d', '#24509a'], mark: { grass: '#8fa766', sand: '#dcc083', earth: '#bd9b68', snow: '#ece6d6', sea: '#5b86a8' } },
+  mural: { nr: 0, papper: '#d9c29a', blad: '#8d7350', linje: ['#3a1f16', 0.011], rok: ['#efe2c4', '#a58c68'], sidor: ['#a4432c', '#2f6470'], mark: { grass: '#a9a06a', sand: '#cfa470', earth: '#b98f5c', snow: '#e2dac6', sea: '#5f8f92' } },
+  manuscript: { nr: 1, papper: '#eadcb8', blad: '#c9a85a', linje: ['#2a1a12', 0.012], rok: ['#f3ead2', '#b9a988'], sidor: ['#b3282d', '#24509a'], mark: { grass: '#8fa766', sand: '#e3d3a4', earth: '#bd9b68', snow: '#ece6d6', sea: '#5b86a8' } },
   engraving: { nr: 2, papper: '#e9dfc6', blad: '#d5c8a8', linje: ['#1d1713', 0.007], rok: ['#f0e8d4', '#8f8674'], sidor: ['#b0402f', '#2f659c'], mark: { grass: '#ded8b8', sand: '#e6d8b4', earth: '#dccba6', snow: '#eee8da', sea: '#cdd6cf' } },
   lithograph: { nr: 3, papper: '#e6d9bd', blad: '#efe6d0', linje: ['#2d2620', 0.004], rok: ['#efe7d6', '#8d8577'], sidor: ['#b5402f', '#2c5a92'], mark: { grass: '#9ea877', sand: '#d8bd8a', earth: '#b89a70', snow: '#e8e4da', sea: '#7f9fa6' } },
   photo: { nr: 4, papper: '#d8d3c8', blad: '#ece7da', linje: ['#111111', 0], rok: ['#dcd9d2', '#4b4946'], sidor: ['#bdb7a6', '#59606a'], mark: { grass: '#7c7a70', sand: '#aaa498', earth: '#6f6a60', snow: '#d2d0ca', sea: '#5c6266' } },
@@ -23,11 +23,12 @@ float slb(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
 float slj(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
 vec3 slstil(vec3 b, float l, vec2 p){
 #if STIL == 0
-  float t = l > 0.66 ? 1.06 : (l > 0.42 ? 0.9 : 0.72);
+  float t = l > 0.6 ? 1.02 : (l > 0.36 ? 0.92 : 0.78);
   vec3 c = b * t; float n = slb(p * 0.09) * 0.6 + slb(p * 0.31) * 0.4;
-  return mix(c, vec3(0.86, 0.77, 0.61), 0.1 + 0.42 * smoothstep(0.56, 0.86, n)) * (0.95 + 0.08 * slh(floor(p)));
+  return mix(c, vec3(0.86, 0.77, 0.61), 0.14 + 0.62 * smoothstep(0.54, 0.82, n)) * (0.95 + 0.08 * slh(floor(p)));
 #elif STIL == 1
-  float t = l > 0.52 ? 1.04 : 0.78;
+  float t = l > 0.52 ? 1.06 : 0.74, g = slj(b);
+  b = clamp(mix(vec3(g), b, 1.45), 0.0, 1.0);
   return mix(b * t, vec3(0.92, 0.86, 0.72), 0.06 + 0.12 * slb(p * 0.22));
 #elif STIL == 2
   float g = slj(b), L = clamp(g * 0.55 + l * 0.75 - 0.12, 0.0, 1.0), v = slb(p * 0.05);
@@ -48,12 +49,27 @@ vec3 slstil(vec3 b, float l, vec2 p){
 #endif
 }`;
 
+/** Hur mörkt det är: 0 dag, 1 natt. Scenen sätter värdet, alla material läser det. */
+export const natt = { value: 0 };
+
+/** Sidans fana: en trekant för den första sidan och en fyrkant för den andra, så att de skiljs åt utan färg. x, y är stångens fot och h höjden. */
+function ritaFana(g, stil, sida, x, y, h) {
+  const b = h * 0.62, t = y - h; g.save(); g.lineJoin = 'round';
+  const duk = () => { g.beginPath(); if (sida) g.rect(x, t, b * 0.86, h * 0.5); else { g.moveTo(x, t); g.lineTo(x + b, t + h * 0.27); g.lineTo(x, t + h * 0.54); g.closePath(); } };
+  g.strokeStyle = 'rgba(16,14,12,0.9)'; g.lineWidth = h * 0.16; g.beginPath(); g.moveTo(x, y); g.lineTo(x, t); g.stroke(); duk(); g.stroke();
+  g.strokeStyle = '#f3ead6'; g.lineWidth = h * 0.075; g.beginPath(); g.moveTo(x, y); g.lineTo(x, t); g.stroke(); duk(); g.stroke(); g.fillStyle = STILAR[stil].sidor[sida]; g.fill(); g.restore();
+}
+export function fana(stil, sida, px) {
+  const c = document.createElement('canvas'); c.width = Math.round(px * 0.9); c.height = px; ritaFana(c.getContext('2d'), stil, sida, px * 0.14, px * 0.94, px * 0.84); return c;
+}
+
 /** Lägger stilen på ett material. gang: trupper som går (aGang: fas, steglängd, hur mycket som syns (resten bleknar mot blek, markens färg), ryttare); mark: marken, vars egen textur redan är ritad i stilen. */
 export function stila(material, stil, { gang = false, mark = false, kontur = 0, blek = '#ccbb99' } = {}) {
   const nr = STILAR[stil].nr;
   material.customProgramCacheKey = () => `slag-${nr}-${+gang}-${+mark}-${kontur > 0}`;
   material.onBeforeCompile = s => {
     s.uniforms.uPx = { value: Math.min(2, window.devicePixelRatio || 1) }; s.uniforms.uBlek = { value: new THREE.Color(blek).convertLinearToSRGB() }; s.uniforms.uKontur = { value: kontur };
+    s.uniforms.uNatt = natt;
     if (gang) s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
       attribute vec4 aGang; varying float vSyns; uniform float uKontur;`).replace('#include <begin_vertex>', `#include <begin_vertex>
       vSyns = aGang.z;
@@ -67,13 +83,15 @@ export function stila(material, stil, { gang = false, mark = false, kontur = 0, 
       }`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       #define STIL ${nr}
+      uniform float uNatt;
       ${gang ? 'varying float vSyns;' : ''}${GLSL}`).replace('#include <dithering_fragment>', `
       vec2 slp = gl_FragCoord.xy / uPx;
       ${gang ? 'if (vSyns < 0.02) discard;' : ''}
       ${kontur ? '' : `vec3 slf = pow(max(diffuseColor.rgb, 0.0), vec3(0.4545));
       float sll = dot(normalize(normal), normalize(vec3(-0.5, 0.72, 0.5))) * 0.5 + 0.5;
       ${mark ? `gl_FragColor.rgb = ${nr >= 4 ? 'slstil(slf, 0.62 + (sll - 0.62) * 1.5, slp)' : nr === 2 ? 'mix(slf, slstil(slf, 0.72 + (sll - 0.8) * 1.6, slp), 0.55)' : 'slf * (0.93 + (sll - 0.8) * 0.9)'};` : 'gl_FragColor.rgb = slstil(slf, sll, slp);'}`}
-      ${gang ? 'gl_FragColor.rgb = mix(uBlek, gl_FragColor.rgb, vSyns);' : ''}`);
+      ${gang ? 'gl_FragColor.rgb = mix(uBlek, gl_FragColor.rgb, vSyns);' : ''}
+      gl_FragColor.rgb *= mix(vec3(1.0), vec3(0.36, 0.42, 0.62), uNatt);`);
   };
   return material;
 }

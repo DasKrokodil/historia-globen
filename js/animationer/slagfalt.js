@@ -7,7 +7,7 @@ import { t as text } from '../model.js';
 import { ui } from '../i18n.js';
 import { kl, mjuk, stegVid, truppVid, skottVid } from './bana.js';
 import { luta, naraKamera } from './narbild.js';
-import { STILAR, stila, blad, rok } from './tidsstil.js';
+import { STILAR, stila, blad, rok, natt, fana } from './tidsstil.js';
 import { moln, slumpfro } from '../figurer-ytor.js';
 import { truppform, FIGURER, ting } from '../figurer-trupper.js';
 
@@ -34,6 +34,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
 
   // ---------- Trupperna: en form per sort och sida, många kopior ----------
   const glest = smal() ? 0.62 : 1, STORLEK = (smal() ? 1.28 : 1) * (T.scale ?? 1);
+  const FANA = smal() ? 0.15 : 0.115, fanor = [0, 1].map(i => { const map = new THREE.CanvasTexture(fana(stil, i, 96)); map.colorSpace = THREE.SRGBColorSpace; markgeo.addEventListener('dispose', () => map.dispose()); return new THREE.SpriteMaterial({ map, transparent: true, depthTest: false }); });
   const enheter = T.units.map((u, nr) => {
     const F = FIGURER[u.figure], [bred, djup] = u.size, n = Math.max(1, Math.round(bred * glest)), rader = djup > 1 ? Math.max(1, Math.round(djup * glest)) : 1, r = slumpfro(nr + 3);
     const gap = (u.gap ?? F.gap) / glest, st = F.hojd * STORLEK * E, antal = n * rader, geo = truppform(u.figure, S.sidor[u.side], hav || F.hojd > 9 ? 0.024 : 0.034).clone();
@@ -42,14 +43,16 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
     if (S.linje[1] && !F.utanLinje) ytor.push(new THREE.InstancedMesh(geo, stila(new THREE.MeshBasicMaterial({ color: S.linje[0], side: THREE.BackSide }), stil, { gang: true, blek, kontur: S.linje[1] * 1.4 * (F.linje ?? 1) }), antal));
     ytor.forEach((m, i) => { m.frustumCulled = false; m.renderOrder = 3 - i; scen.add(m); });
     const plats = Array.from({ length: antal }, (_, k) => ({ p: ((k % n) - (n - 1) / 2) * gap + (r() - 0.5) * gap * (F.oreda ?? 0.24), q: ((rader - 1) / 2 - Math.floor(k / n)) * gap * (F.djup ?? 1.1) + (r() - 0.5) * gap * (F.oreda ?? 0.24), v: (r() - 0.5) * 0.16, s: 0.95 + 0.1 * r(), fas: r() * 1.6, r: r() }));
-    return { u, nr, F, ytor, gang, plats, st, bredd: n * gap };
+    const f = new THREE.Sprite(fanor[u.side]); f.renderOrder = 7; f.center.set(0.14, 0); f.scale.set(FANA * 0.9, FANA, 1); scen.add(f); // sidans fana över varje trupp
+    return { u, nr, F, ytor, gang, plats, st, bredd: n * gap, fana: f };
   });
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), SK = new THREE.Vector3(), UPP = new THREE.Vector3(0, 1, 0), LUT = new THREE.Quaternion(), HOGER = new THREE.Vector3(0, 0, 1);
   const syns = (u, ms) => (u.show ? mjuk(u.show[0], u.show[0] + 600, ms) * (1 - mjuk(u.show[1] - 600, u.show[1], ms)) : 1);
   const vid = (e, ms) => truppVid(T.rows, e.nr, e.u, ms);
   function ritaTrupp(e, ms) {
     const nu = vid(e, ms), forr = vid(e, ms - 90), fart = Math.hypot(nu.x - forr.x, nu.y - forr.y) / 0.09, viker = T.rows.some(r => r[TRUPP] === e.nr && r[ART] >= VIK && ms >= r[FRAN]);
-    const syn = syns(e.u, ms) * (1 - (T.rows.some(r => r[TRUPP] === e.nr && r[ART] === UT) ? 0.86 : 0.58) * nu.los), a = nu.riktning * Math.PI / 180, vaxt = 1 + 0.3 * nu.los;
+    const flytt = T.rows.filter(r => r[TRUPP] === e.nr && r[ART] === VIK).at(-1); // den som flyr försvinner helt, den som slås ut lämnar en blek form
+    const syn = syns(e.u, ms) * (1 - (T.rows.some(r => r[TRUPP] === e.nr && r[ART] === UT) ? 0.86 : 0.58) * nu.los) * (flytt ? 1 - mjuk(flytt[TILL] - 600, flytt[TILL] + 900, ms) : 1), a = nu.riktning * Math.PI / 180, vaxt = 1 + 0.3 * nu.los;
     const skjuter = T.rows.some(r => r[TRUPP] === e.nr && r[ART] === SKJUT && ms >= r[FRAN] && ms < r[TILL]);
     e.plats.forEach((s, i) => {
       const p = s.p * vaxt + nu.los * Math.sin(i * 5) * 1.1, q = s.q * vaxt + nu.los * Math.cos(i * 3) * 1.1, x = nu.x + Math.cos(a) * p + Math.sin(a) * q, y = nu.y - Math.sin(a) * p + Math.cos(a) * q;
@@ -62,6 +65,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
       e.gang.setXYZW(i, ms / (e.F.rider ? 92 : 112) + s.fas * 2 + i, steg * (e.F.rider ? 0.85 : 0.75) + (skjuter ? 0.03 : 0), kl(syn + (s.r - 0.5) * 0.24 * nu.los), e.F.rider ? 1 : 0);
     });
     for (const m of e.ytor) { m.instanceMatrix.needsUpdate = true; m.visible = syn > 0.02; }
+    e.fana.visible = syn > 0.45 && nu.x > vanster + 1 && nu.x < hoger - 1 && nu.y > botten + 1 && nu.y < topp - 1; e.fana.position.copy(laga(nu.x, nu.y, e.st * 1.02));
+    if (e.lapp) { const [a0, a1] = e.u.named; e.lapp.visa(ms >= a0 && ms < a1 && e.fana.visible); e.lapp.flytta(varld(laga(nu.x, nu.y, e.st * 1.02 + FANA))); }
     e.gang.needsUpdate = true;
   }
 
@@ -104,11 +109,12 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
   // Rök ur skorstenar, och ur gräs som brinner (terrängen smoke: punkter och show, från och till)
   const plymer = [...enheter.filter(e => e.F.rokare).flatMap(e => e.plats.map((s, i) => ({ e, s, n: 5, i }))), ...T.terrain.filter(t => t.kind === 'smoke').flatMap(t => t.points.map((p, i) => ({ p, t, n: 6, i: i + 40 })))]
     .map(p => ({ ...p, m: Array.from({ length: p.n }, (_, k) => moln(scen, roktextur[k % 3], 5)) }));
+  for (const p of plymer) if (p.t) for (const m of p.m) m.material.color.set(0xa3927a); // gräsrök är gråbrun och låg
   function ritaPlymer(ms) {
     for (const p of plymer) p.m.forEach((m, k) => {
       const tid = 3600, u = ((ms / tid + k / p.n + p.i * 0.37) % 1 + 1) % 1; let x, y, h, styrka, st;
       if (p.e) { const nu = vid(p.e, ms), a = nu.riktning * Math.PI / 180, sk = p.e.st / p.e.F.matt; x = nu.x + Math.cos(a) * p.s.p + Math.sin(a) * p.s.q; y = nu.y - Math.sin(a) * p.s.p + Math.cos(a) * p.s.q; h = p.e.F.rokare[1] * sk; styrka = 0.75 * (1 - nu.los); st = 0.026 + 0.05 * u; } else { [x, y] = p.p; h = 0.01; styrka = 0.85 * mjuk(p.t.show[0], p.t.show[0] + 1200, ms) * (1 - mjuk(p.t.show[1] - 1200, p.t.show[1], ms)); st = 0.05 + 0.12 * u; }
-      m.visible = styrka > 0.02; m.position.copy(laga(x + u * 3.4, y + u * 1.1, h + u * (p.e ? 0.09 : 0.16))); m.scale.setScalar(st * STORLEK); m.material.rotation = k * 1.7 + u; m.material.opacity = styrka * mjuk(0, 0.12, u) * (1 - mjuk(0.45, 1, u));
+      m.visible = styrka > 0.02; m.position.copy(laga(x + u * (p.e ? 3.4 : 8), y + u * 1.1, h + u * (p.e ? 0.09 : 0.06))); m.scale.setScalar(st * STORLEK); m.material.rotation = k * 1.7 + u; m.material.opacity = styrka * mjuk(0, 0.12, u) * (1 - mjuk(0.45, 1, u));
     });
   }
   function ritaRok(ms) {
@@ -127,21 +133,23 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
   vand();
   // ---------- Namnen: sidorna och högst några platser. På mobil bara sidorna ----------
   const norr = etikett([lon, lat], ui('animation.schematic'), null, { dx: 0, dy: 0, mitt: true, ungefar: false }), skyltar = [norr];
-  norr.tack(true); norr.flytta(laga(vanster + (hoger - vanster) * 0.12, botten + 2).multiplyScalar(BREDD).applyQuaternion(scen.quaternion).add(scen.position));
-  const skylt = (x, y, h, namn, dx = 0, dy = -8, mitt = true) => { const l = etikett([lon, lat], namn, null, { dx, dy, mitt, ungefar: false }); l.tack(true); l.flytta(laga(x, y, h).multiplyScalar(BREDD).applyQuaternion(scen.quaternion).add(scen.position)); skyltar.push(l); return l; };
-  T.sides.forEach(s => skylt(...s.at, 0.19, text(s.name)));
-  if (!smal()) for (const t of T.terrain) if (t.name) skylt(...(t.at ?? t.points[0]).slice(0, 2), t.kind === 'hill' ? 0.03 : 0.01, text(t.name), 0, t.dy ?? 0);
+  norr.tack(true); norr.flytta(laga(vanster + (hoger - vanster) * 0.12, botten - 3.5).multiplyScalar(BREDD).applyQuaternion(scen.quaternion).add(scen.position));
+  const varld = v => v.multiplyScalar(BREDD).applyQuaternion(scen.quaternion).add(scen.position);
+  const skylt = (x, y, h, namn, dx = 0, dy = -8, mitt = true, marke = null) => { const l = etikett([lon, lat], namn, null, { dx, dy, mitt, ungefar: false, marke }); l.tack(true); l.flytta(varld(laga(x, y, h))); return l; };
+  const tecken = i => { const c = fana(stil, i, 40); c.className = 'animation-fana'; return c; };
+  T.sides.forEach((s, i) => skyltar.push(skylt(...s.at, 0.02, text(s.name), 0, -8, true, tecken(i))));
+  for (const e of enheter) if (e.u.name) e.lapp = skylt(0, 0, 0, text(e.u.name), 0, -6); // ett fartyg som texten handlar om får sitt namn medan den visas (named)
+  for (const t of T.terrain) if (t.name && !(t.wide && smal())) skyltar.push( skylt(...(t.at ?? t.points[0]).slice(0, 2), t.kind === 'hill' ? 0.03 : 0.01, text(t.name), 0, t.dy ?? 0));
 
-  const rita = ms => { for (const e of enheter) ritaTrupp(e, ms); if (pilrader.length) ritaPilar(ms); ritaRok(ms); ritaPlymer(ms); };
+  const rita = ms => { natt.value = T.night ? mjuk(T.night[0], T.night[0] + 1400, ms) * (1 - mjuk(T.night[1] - 1400, T.night[1], ms)) : 0; for (const e of enheter) ritaTrupp(e, ms); if (pilrader.length) ritaPilar(ms); ritaRok(ms); ritaPlymer(ms); };
   return {
     rita(ms) {
       rita(ms);
       for (const l of skyltar) l.visa(ms > 2000);
-      if (smal()) norr.visa(false);
       return text(stegVid(T.times, ms).text);
     },
     bild() { const m = globe.project(scen.position); globe.canvas.dataset.animationsfigur = `${Math.round(m.x)},${Math.round(m.y)}`; }, // var uppslaget ligger, för proven
-    slut() { delete globe.canvas.dataset.animationsfigur; },
+    slut() { natt.value = 0; delete globe.canvas.dataset.animationsfigur; },
     kamera: ms => naraKamera({ globe, lat, lon, smal, fri }, rutan, { lat, lon, zoom: smal() ? 1.5 : 2, utanMarkorer: true }, mjuk(400, 2300, ms)),
     egenKlocka: true, langKlocka: true, utanSken: true, utanKort: true, narbild: true, kortRuta: true,
     /** Platt karta: uppslaget rakt ovanifrån med trupperna som tecken i sidornas färger, och en linje till platsen. */
@@ -157,6 +165,11 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
           for (const q of enheter) { const nu = vid(q, post.duration), a = nu.riktning * Math.PI / 180, r = 0.021 * (q.F.hojd > 9 ? 2 : 1); if (syns(q.u, post.duration) < 0.5) continue; ctx.globalAlpha = 1 - 0.55 * nu.los;
             for (const s of q.plats) { const x = nu.x + Math.cos(a) * s.p + Math.sin(a) * s.q, y = nu.y - Math.sin(a) * s.p + Math.cos(a) * s.q; ctx.save(); ctx.translate((x - mx) * E, -(y - my) * E); ctx.rotate(a); ctx.beginPath(); if (q.u.side) ctx.rect(-r * 0.8, -r * 0.8, r * 1.6, r * 1.6); else { ctx.moveTo(0, -r * 1.4); ctx.lineTo(r, r); ctx.lineTo(-r, r); ctx.closePath(); } ctx.fillStyle = S.sidor[q.u.side]; ctx.fill(); ctx.strokeStyle = S.linje[0]; ctx.lineWidth = 0.005; ctx.stroke(); ctx.restore(); } }
           ctx.globalAlpha = 1; ctx.restore();
+          // Teckenförklaringen: sidornas namn med fanan, i bladets överkant
+          ctx.save(); ctx.translate(m[0] + varv, m[1]); ctx.scale(sx, sy); ctx.font = '13px "Instrument Sans", sans-serif'; ctx.textBaseline = 'middle';
+          const namn = T.sides.map(s => text(s.name)), b = namn.map(n => ctx.measureText(n).width + 34); let x0 = -(b[0] + b[1] + 8) / 2; const y0 = -DJUP / 2 * e + 18;
+          namn.forEach((n, i) => { ctx.fillStyle = 'rgba(12,20,34,0.9)'; ctx.fillRect(x0, y0 - 12, b[i], 24); ctx.beginPath(); if (i) ctx.rect(x0 + 8, y0 - 5, 10, 10); else { ctx.moveTo(x0 + 13, y0 - 6); ctx.lineTo(x0 + 19, y0 + 5); ctx.lineTo(x0 + 7, y0 + 5); ctx.closePath(); } ctx.fillStyle = S.sidor[i]; ctx.fill(); ctx.strokeStyle = '#f3ead6'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.fillStyle = '#f3ead6'; ctx.fillText(n, x0 + 26, y0 + 1); x0 += b[i] + 8; });
+          ctx.restore();
         }
       }
       for (const varv of [-WW, 0, WW]) for (const [r, c] of [[6, 'rgba(12,24,44,0.85)'], [4, 'rgba(255,226,140,1)']]) { ctx.beginPath(); ctx.arc(ppx + varv, py, r * u, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill(); }
