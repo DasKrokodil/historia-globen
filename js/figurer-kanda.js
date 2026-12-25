@@ -71,19 +71,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       box(fig, 0.94, 0.08, 0.54, VITT, 0, 0.52, 0);
       box(fig, 0.72, 0.14, 0.36, VITT, 0, 0.63, 0);
     },
-    // Ånglok på räls
-    'steam-train'(fig) {
-      bas(fig, 1.15, 0.45, 0x8a7a62, 0.04);
-      for (const z of [-0.11, 0.11]) box(fig, 1.15, 0.025, 0.025, GRA, 0, 0.052, z, false);
-      box(fig, 0.82, 0.07, 0.24, MORKT, 0, 0.2, 0);
-      cyl(fig, 0.13, 0.13, 0.52, 0x2f3b36, 0.13, 0.36, 0, 14).rotation.z = Math.PI / 2;
-      box(fig, 0.27, 0.34, 0.27, ROTT, -0.27, 0.4, 0);
-      box(fig, 0.33, 0.035, 0.31, MORKT, -0.27, 0.59, 0);
-      cyl(fig, 0.065, 0.04, 0.2, MORKT, 0.3, 0.57, 0, 10);
-      kupol(fig, 0.06, GULD, 0.08, 0.48, 0);
-      for (const x of [-0.29, -0.02, 0.2, 0.36]) for (const z of [-0.14, 0.14]) hjul(fig, x < -0.1 ? 0.11 : 0.085, ROTT, x, x < -0.1 ? 0.17 : 0.145, z);
-      klot(fig, 0.07, VITT, 0.24, 0.73, 0); klot(fig, 0.09, VITT, 0.08, 0.8, 0);
-    },
     // Basket: korg med nät, platta och boll
     'basketball-hoop'(fig) {
       bas(fig, 0.6, 0.45, TRA, 0.04);
@@ -207,15 +194,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, new THREE.LatheGeometry([[0.14, 0], [0.05, 0.06], [0.04, 0.2], [0.13, 0.28], [0.22, 0.45], [0.23, 0.6]].map(p => new THREE.Vector2(...p)), 18), GULD, 0, 0.2, 0, false);
       for (const s of [-1, 1]) ring(fig, 0.09, 0.018, GULD, s * 0.25, 0.68, 0, 16);
     },
-    // Tävlingsbil från mellankrigstiden
-    'vintage-racer'(fig) {
-      bas(fig, 1.1, 0.6, 0x55524c, 0.03);
-      cyl(fig, 0.11, 0.13, 0.7, BLA, 0.02, 0.23, 0, 12).rotation.z = Math.PI / 2;
-      box(fig, 0.05, 0.19, 0.2, GRA, 0.39, 0.23, 0);
-      kon(fig, 0.13, 0.22, BLA, -0.44, 0.23, 0, 12).rotation.z = Math.PI / 2;
-      klot(fig, 0.065, VITT, -0.12, 0.39, 0);
-      for (const x of [-0.26, 0.27]) for (const z of [-0.2, 0.2]) { hjul(fig, 0.12, 0x222222, x, 0.15, z); hjul(fig, 0.045, GRA, x, 0.15, z * 1.08); }
-    },
     // Tre roddare i en smal båt
     'rowing-boat': roddbat,
     // Dykfarkosten Trieste: stor flottör med en kula under
@@ -227,16 +205,6 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
       cyl(fig, 0.05, 0.05, 0.12, GRA, 0, 0.37, 0, 8);
       klot(fig, 0.15, 0x777c80, 0, 0.22, 0);
       klot(fig, 0.035, MORKT, 0, 0.22, 0.14);
-    },
-    // Bärraket på startplatta
-    'launch-rocket'(fig) {
-      bas(fig, 0.75, 0.75, GRA);
-      cyl(fig, 0.1, 0.11, 0.8, VITT, 0, 0.51, 0, 14);
-      cyl(fig, 0.101, 0.101, 0.07, MORKT, 0, 0.66, 0, 14, false);
-      kon(fig, 0.1, 0.25, VITT, 0, 1.035, 0, 14);
-      for (let i = 0; i < 4; i++) { const g = new THREE.Group(); g.rotation.y = i * Math.PI / 2; fig.add(g); platt(g, [[0.09, 0.12], [0.22, 0.08], [0.09, 0.36]], 0.02, ROTT); }
-      box(fig, 0.07, 0.95, 0.07, ROTT, -0.28, 0.535, 0);
-      for (const y of [0.4, 0.7, 0.95]) box(fig, 0.18, 0.025, 0.03, ROTT, -0.19, y, 0, false);
     },
     // Planet med ringbana och liten måne
     'planet-orb'(fig) {

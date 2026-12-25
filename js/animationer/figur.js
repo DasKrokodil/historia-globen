@@ -13,11 +13,10 @@ const NARA_PX = 150, NARA_PX_SMAL = 98, LITEN_PX = 46, LITEN_PX_SMAL = 38; // fi
 const AVSTAND = 1.9, UT = 1800, UPP = 5; // kamerans avstånd från jordens mitt (klotradier) när den är nära, hur länge den glider ut (ms), och hur långt norr om platsen den siktar (grader), så att molnet ryms
 const HOJD = 1.35, TRANGT = 130; // figurens höjd mot bredden, med moln, och den fria höjd (px) där slutbilden bara har rum för vulkanens egen skylt
 
-/** Platsen [longitud, latitud] där figuren står: vågens startpunkt, nedfallets första rad eller händelsens egen plats. */
+/** Platsen [longitud, latitud] där figuren står: händelsens egen plats, eller vulkanen (första raden) när askan föll någon annanstans. */
 export function figurPlats(post, handelse) {
-  const { origin, columns, rows } = post.track;
-  if (post.scene === 'nedfall') return [rows[0][columns.indexOf('lon')], rows[0][columns.indexOf('lat')]];
-  return origin ? [origin[1], origin[0]] : handelse.location.coordinates;
+  const { columns, rows } = post.track;
+  return post.scene === 'nedfall' ? [rows[0][columns.indexOf('lon')], rows[0][columns.indexOf('lat')]] : handelse.location.coordinates;
 }
 /** Hur nära kameran är, 1–0, hur långt utbrottet har nått och hur mycket som har rasat, vid ms. start är play[0], och vid är hur långt efter den raset börjar. */
 export function figurVid(ms, start, vid = 0) {

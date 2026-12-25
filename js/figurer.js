@@ -41,6 +41,7 @@ import { landskap } from './figurer-landskap.js';
 import { byggnaderTro } from './figurer-byggnader-tro.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 import { gemensamStil } from './figurer-stil.js';
+import { fordon } from './figurer-fordon.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -140,37 +141,6 @@ export const FORMER = {
   'step-pyramid'(fig) {
     for (const [i, b] of [1.1, 0.86, 0.64, 0.44].entries()) stenDel(fig, lada(b, 0.14, b), i % 2 ? 0xa48a68 : 0x8f7656, 0, 0.07 + i * 0.14, 0);
     for (let i = 0; i < 8; i++) stenDel(fig, lada(0.18, 0.07, 0.07), 0xd8c39a, 0, 0.035 + i * 0.07, 0.57 - i * 0.048, false);
-  },
-  // Dubbeldäckat plan: en förenklad, klassisk form (inte en rekonstruktion av Wright Flyer), så att den läses som ett flygplan
-  // (DasKrokodil 2026-12-24). Två vingpar, kropp, stjärt, hjul och propeller i nosen, på en smal stolpe.
-  biplane(fig) {
-    const duk = 0xf6ead0, kropp = 0xa9432f, tra = 0x3b2813;
-    stenDel(fig, stolpe(0.014, 0.02, 0.3, 6), tra, 0, 0.15, 0, false);
-    const plan = new THREE.Group();
-    plan.position.y = 0.48;
-    plan.rotation.set(0.28, 0, -0.12, 'YXZ'); // nosen lite nedåt och en svag lutning, så att vingarna syns uppifrån
-    fig.add(plan);
-    const vinge = () => { // rundade vingspetsar
-      const form = new THREE.Shape();
-      form.moveTo(-0.52, -0.13); form.lineTo(0.52, -0.13); form.absarc(0.52, 0, 0.13, -Math.PI / 2, Math.PI / 2);
-      form.lineTo(-0.52, 0.13); form.absarc(-0.52, 0, 0.13, Math.PI / 2, Math.PI * 1.5);
-      const geo = new THREE.ExtrudeGeometry(form, { depth: 0.035, bevelEnabled: false, curveSegments: 6 });
-      geo.rotateX(Math.PI / 2);
-      return geo;
-    };
-    stenDel(plan, vinge(), duk, 0, 0.2, 0.1);
-    stenDel(plan, vinge(), duk, 0, -0.07, 0.07);
-    for (const x of [-0.42, 0.42]) stenDel(plan, stolpe(0.014, 0.014, 0.26, 5), tra, x, 0.05, 0.09, false);
-    const skrov = stenDel(plan, stolpe(0.11, 0.035, 0.98, 10), kropp, 0, 0, -0.16); // bred fram, smal bak
-    skrov.rotation.x = Math.PI / 2;
-    stenDel(plan, stolpe(0.095, 0.11, 0.08, 10), 0x8d8478, 0, 0, 0.36).rotation.x = Math.PI / 2; // motorhuven
-    stenDel(plan, lada(0.04, 0.46, 0.025), tra, 0, 0, 0.42, false).rotation.z = 0.6;             // propellern
-    stenDel(plan, lada(0.52, 0.025, 0.17), duk, 0, 0.02, -0.6);                                  // stabilisatorn
-    stenDel(plan, lada(0.025, 0.26, 0.17), kropp, 0, 0.14, -0.62);                               // fenan
-    for (const x of [-0.14, 0.14]) {
-      stenDel(plan, stolpe(0.012, 0.012, 0.16, 4), tra, x * 0.7, -0.14, 0.16, false);
-      stenDel(plan, stolpe(0.075, 0.075, 0.04, 12), tra, x, -0.22, 0.16, false).rotation.z = Math.PI / 2;
-    }
   },
   // Målning (DasKrokodil 2026-12-24): händelsens egen fria bild i en förgylld ram på en liten fot. Bilden är 4:3.
   painting(fig, e, klar) {
@@ -272,20 +242,6 @@ export const FORMER = {
     for (const y of [0.16, 0.56, 0.74]) stenDel(fig, stolpe(y > 0.7 ? 0.098 : 0.133, y > 0.7 ? 0.098 : 0.133, 0.07, 12), 0x26221d, 0, y, 0, false);
     stenDel(fig, stolpe(0.006, 0.012, 0.18, 5), 0x8a2f1f, 0, 1.45, 0, false);
     for (let i = 0; i < 4; i++) { const v = i * Math.PI / 2 + Math.PI / 4; stenDel(fig, lada(0.12, 0.18, 0.02), 0x26221d, Math.cos(v) * 0.17, 0.15, Math.sin(v) * 0.17, false).rotation.y = -v; }
-  },
-  // Tidigt ånglok (Rocket): liggande gul panna, hög skorsten, stora drivhjul fram och små bak, på räls
-  locomotive(fig) {
-    const gul = 0xe0a92e, svart = 0x26221d;
-    for (const z of [-0.14, 0.14]) stenDel(fig, lada(1.2, 0.035, 0.03), 0x6f665a, 0, 0.018, z, false);
-    stenDel(fig, lada(0.9, 0.07, 0.24), 0x5a3b1e, -0.02, 0.3, 0);
-    stenDel(fig, stolpe(0.17, 0.17, 0.52, 14), gul, 0.08, 0.49, 0).rotation.z = Math.PI / 2;
-    stenDel(fig, stolpe(0.05, 0.06, 0.55, 10), 0xf6f3ea, 0.4, 0.86, 0);
-    stenDel(fig, stolpe(0.075, 0.055, 0.08, 10), svart, 0.4, 1.17, 0);
-    stenDel(fig, lada(0.2, 0.3, 0.24), 0x8a2f1f, -0.3, 0.48, 0);
-    for (const z of [-0.16, 0.16]) for (const [x, r] of [[0.27, 0.23], [-0.33, 0.14]]) {
-      stenDel(fig, new THREE.TorusGeometry(r - 0.03, 0.03, 6, 18), gul, x, r + 0.02, z, false);
-      for (let i = 0; i < 4; i++) stenDel(fig, lada(2 * r - 0.08, 0.022, 0.02), gul, x, r + 0.02, z, false).rotation.z = i * Math.PI / 4;
-    }
   },
   // Hadrianus mur: en stenmur med krön som slingrar sig över kullar, med ett torn
   'long-wall'(fig) {
@@ -457,6 +413,7 @@ const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad fi
 Object.assign(FORMER, KRIGARE, fartyg, statyer, djur); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
+Object.assign(FORMER, fordon); // fordon efter riktiga förebilder (#4906)
 Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
@@ -489,12 +446,14 @@ export const VRIDNING = {
   janissary: 0.45,
   'conical-tower': 0,
   'viking-ship': 0.15,
-  biplane: 0.75,
+  biplane: -0.75, // nosen snett mot betraktaren, liksom för de andra fordonen
   painting: 0,
   galleon: 0.25,
   'treasure-junk': 0.3,
   'ocean-liner': 0.35,
-  locomotive: 0.25,
+  locomotive: -0.6,
+  'steam-train': -0.6,
+  'vintage-racer': -0.75,
   'torch-statue': 0,
   runestone: 0.3,
   satellite: 0.2,
@@ -503,7 +462,7 @@ export const VRIDNING = {
   wheel: 0.4,
   'printing-press': 0.3,
   telescope: 0.25,
-  'bullet-train': 0.25,
+  'bullet-train': -0.8,
   'motor-wagon': 0.25,
   'steam-engine': 0.2,
   'radio-masts': 0.2,
@@ -527,6 +486,7 @@ Object.assign(FORMER, byggnaderTro, byggnaderHus, landskap); // byggnader efter 
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
 VRIDNING['camp-gatehouse'] = 0.22;
 
+Object.assign(VRIDNING, { 'quake-subsidence': 0.3, 'tsunami-seabed': 0.3, 'tsunami-seawall': 0.3, 'undersea-slide': 0.3 }); // skalv och vågor (#4904)
 /** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
 const FIGUR_PX = 34, FIGUR_MIN_PX = 20;
 const MAX_STILLA = 8, MAX_STILLA_NARROW = 4; // tak för antalet figurer samtidigt (#4695); övriga händelser har kvar sin markör
