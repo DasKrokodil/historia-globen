@@ -66,7 +66,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     const a = lage(Math.max(0, ms - 120)), b = lage(ms + 120);
     return [((b.lon - a.lon + 540) % 360 - 180) * Math.cos((a.lat + b.lat) * Math.PI / 360), b.lat - a.lat];
   }, post.duration);
-  const kamera = () => { const { lat, lon, zoom } = art ? kameraVid(tr.camera, arVid(tr.years, ritad)) : { lat: tr.camera[0][1], lon: tr.camera[0][2], zoom: tr.camera[0][3] }; return { lat: lat + (art && lag ? 7 : 0), lon, zoom: zoom * (smal() ? (lag ? 0.6 : 0.74) * (nara ? 1.4 : 1) : 1), utanMarkorer: true }; }; // andra händelsers märken hör inte till berättelsen
+  const kamera = () => { const { lat, lon, zoom } = art ? kameraVid(tr.camera, arVid(tr.years, ritad)) : { lat: tr.camera[0][1], lon: tr.camera[0][2], zoom: tr.camera[0][3] }; return { lat: lat + (nara ? (smal() ? 2.6 : 0) : art && lag ? 7 : 0), lon, zoom: zoom * (smal() ? (lag ? 0.6 : 0.74) * (nara ? 1.25 : 1) : 1), utanMarkorer: true }; }; // andra händelsers märken hör inte till berättelsen
   const figur = tr.figure && stillByggnad({ globe, grupp, form: tr.figure.form, at: [tr.figure.at[1], tr.figure.at[0]], kamera, smal }); // en stilla figur (#4904)
   const api = {
     egenKlocka: true, langKlocka: true, utanSken: true, utanKort: true, // kontinenten behöver bredden
