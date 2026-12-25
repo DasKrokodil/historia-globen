@@ -2408,5 +2408,6 @@
   "animation.afterQuake": "{time} nach dem Beben",
   "animation.open": "Animation abspielen: {year}",
   "animation.openShow": "Zeit und Ort anzeigen: {year}",
-  "animation.calm": "Ruhige Bewegung ist eingeschaltet, deshalb erscheint gleich das Schlussbild."
+  "animation.calm": "Ruhige Bewegung ist eingeschaltet, deshalb erscheint gleich das Schlussbild.",
+  "animation.figure.camp-gatehouse": "Die Figur zeigt das Torgebäude von Auschwitz-Birkenau, vereinfacht nach einem Foto von 1945."
 }

@@ -22,6 +22,7 @@ import { restUnder } from './figurer-rest-under.js';
 import { uppfinningarB } from './figurer-uppf-b.js';
 import { uppfinningarC } from './figurer-uppf-c.js';
 import { krigare } from './figurer-krigare.js';
+import { MINNEN } from './figurer-minnen.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -538,14 +539,14 @@ const FORMER = {
 
 for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer, restRymd, restBygg, restOvrigt, restUnder, restSaknade, kanda]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare({ stenDel, lada, stolpe, halvklot }); // krigartyper: raden i provmärkningen säger vad figuren visar
-Object.assign(FORMER, KRIGARE);
+Object.assign(FORMER, KRIGARE, MINNEN);
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
 const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.6,
   'hallristningarna-i-alta': 0.5, 'elisabethfloden-1421': 0.74, 'klodvig-dops-i-reims': 0.5, garimaevangelierna: 0.58 };
 
 // Så många radianer vrids figuren från rakt framifrån, där 0,5 inte passar
-const VRIDNING = { viking: 0.2, legionary: 0.2, samurai: 0.25, mamluk: 0.15, 'jaguar-warrior': 0.2, 'zulu-warrior': 0.15, gurkha: 0.15, janissary: 0.45, 'conical-tower': 0, 'viking-ship': 0.15, biplane: 0.75, painting: 0, galleon: 0.25, locomotive: 0.25, 'torch-statue': 0, runestone: 0.3, satellite: 0.2, trilithon: 0.4, 'long-wall': 0.2, wheel: 0.4, 'printing-press': 0.3, telescope: 0.25, 'bullet-train': 0.25, 'motor-wagon': 0.25, 'steam-engine': 0.2, 'radio-masts': 0.2, 'film-projector': 0.3, gears: 0.15, cow: 0.25, 'sextant-arc': 0.15, 'mobile-phone': 0.35, 'opera-shells': 0.2, columns: 0.3, 'rock-church': 0.6, stele: 0.3 };
+const VRIDNING = { 'camp-gatehouse': 0.22, viking: 0.2, legionary: 0.2, samurai: 0.25, mamluk: 0.15, 'jaguar-warrior': 0.2, 'zulu-warrior': 0.15, gurkha: 0.15, janissary: 0.45, 'conical-tower': 0, 'viking-ship': 0.15, biplane: 0.75, painting: 0, galleon: 0.25, locomotive: 0.25, 'torch-statue': 0, runestone: 0.3, satellite: 0.2, trilithon: 0.4, 'long-wall': 0.2, wheel: 0.4, 'printing-press': 0.3, telescope: 0.25, 'bullet-train': 0.25, 'motor-wagon': 0.25, 'steam-engine': 0.2, 'radio-masts': 0.2, 'film-projector': 0.3, gears: 0.15, cow: 0.25, 'sextant-arc': 0.15, 'mobile-phone': 0.35, 'opera-shells': 0.2, columns: 0.3, 'rock-church': 0.6, stele: 0.3 };
 
 /** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
 const FIGUR_PX = 34, FIGUR_MIN_PX = 20;
@@ -743,7 +744,8 @@ export function createFigurer(app, { bara = null } = {}) {
       if (aktiv && !s.aktiv) s.t0 = nu; // reser sig när året kommer till händelsen, inte när klotet vrids
       s.aktiv = aktiv;
       if (s.mesh) s.mesh.visible = false;
-      const vand = aktiv ? globe.project(s.e._pos).facing : 0;
+      // En animation som döljer händelsernas märken döljer också figurerna, som står i deras ställe (#4904)
+      const vand = aktiv && globe.markerGroup.visible ? globe.project(s.e._pos).facing : 0;
       if (vand > 0.05) valda.push({ s, markor, vand });
       else if (markor) markor.material.visible = true;
     }
@@ -766,7 +768,7 @@ export function createFigurer(app, { bara = null } = {}) {
       s.mesh.rotateY(VRIDNING[s.e.figure] ?? 0.5); // två sidor syns, så att formen går att läsa
       s.mesh.position.copy(s.e._pos);
       // Utzoomat krymper figuren med klotet, så att den inte skymmer kartan (DasKrokodil 2026-12-24)
-      const bredd = px * Math.max(FIGUR_MIN_PX, Math.min(FIGUR_PX, FIGUR_ANDEL * radiePaSkarmen())), f = lugn() ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
+      const bredd = px * Math.max(FIGUR_MIN_PX, Math.min(FIGUR_PX, FIGUR_ANDEL * radiePaSkarmen())), f = lugn() || MINNEN[s.e.figure] ? 1 : Math.min(1, (nu - s.t0) / RISE_MS);
       s.mesh.scale.set(bredd, bredd * Math.max(0.02, 1 - (1 - f) ** 3), bredd);
       s.bredd = bredd / px;
       // Två figurer på nästan samma plats (till exempel två verk i samma byggnad) ställs bredvid varandra, så att båda går att trycka på

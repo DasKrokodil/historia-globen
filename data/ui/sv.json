@@ -2283,5 +2283,6 @@
   "animation.afterQuake": "{time} efter skalvet",
   "animation.open": "Spela animationen: {year}",
   "animation.openShow": "Visa tid och plats: {year}",
-  "animation.calm": "Du har lugn rörelse på, så här visas slutbilden direkt."
+  "animation.calm": "Du har lugn rörelse på, så här visas slutbilden direkt.",
+  "animation.figure.camp-gatehouse": "Figuren är grindbyggnaden i Auschwitz-Birkenau, förenklad efter ett foto från 1945."
 }

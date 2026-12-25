@@ -192,6 +192,7 @@ För det som inte ska bli en rörelse. En punkt med namn, datum och klockslag t�
 - Utan kolumnen `minute` visas bara datumet. Auschwitz 1945 är förlagan för en enda plats.
 - Vid lugn rörelse och i Platt karta visas alla stegens text på en gång, eftersom inget förlopp visas. På en låg mobil (under 720 px) visas bara den sista, så att platsen syns.
 - Lägg inte till ringar, sken, skakningar eller moln här.
+- **En stilla byggnad** ([beslut 2026-12-25](beslut/2026-12-25-stilla-byggnad-i-minnet-4904.md)): har händelsen fältet `figure` med en form ur `js/figurer-minnen.js` står byggnaden vid platsen från första bilden, med punkten framför och skylten under. Den rör sig aldrig. Bara byggnader med öppnad källa, aldrig människor, och bara när DasKrokodil har sagt ja till just det minnet. Texten om vad figuren är ligger i `animation.figure.<form>` i `data/ui/`. Auschwitz 1945 är den enda.
 
 Med `frame` i `track` visas ett litet område nära i scenen `minne` i stället för en del av världen, och då kan `line` rita en stilla linje (`js/animationer/linje.js`) och `areas` skriva namn på områden. Berlinmurens fall 1989 är förlagan. `approx` skriver klockslagen med cirka.
 
