@@ -1,0 +1,142 @@
+{
+  "_om": "Försöket Midway i 3D (#4904), bara provläget ?prova=animationer,krig3d på dev: posten ersätter Midways animation ur data/moments.json. Fälten är samma som där, plus times (rutans klockslag) och placeLabel. Ordningen: start på morgonen; torpedplanen 9.20 och omkring 10.00-10.20; Enterprise-gruppen vände norrut och såg fartygen 10.02; störtbombarna anföll 10.22 och 10.25 (US Navys Combat Narrative, kapitlet om hangarfartygens anfall). Två i besättningen på störtbombplanet: Wikipedia, Douglas SBD Dauntless. Källorna är oense om några klockslag (Wikipedias text har torpedanfallen 9.40 och 10.10); här följs US Navys rapport. Torpedplanen har två ombord: VT-8 hade 30 man i 15 plan. Slutsteget är ordagrant detsamma som i data/moments.json.",
+  "moments": [
+    {
+      "event": "slaget-vid-midway",
+      "type": "animation",
+      "scene": "sjoslag",
+      "duration": 33000,
+      "replay": true,
+      "tragedy": true,
+      "review": "source-checked",
+      "sources": [
+        "usn-combat-narrative-midway",
+        "wp-midway",
+        "wp-sbd-dauntless",
+        "wp-tbd-devastator",
+        "wp-a6m-zero",
+        "lansdale-zero-camouflage",
+        "wp-akagi",
+        "wp-soryu"
+      ],
+      "placeLabel": {
+        "sv": "Midway",
+        "en": "Midway",
+        "de": "Midway",
+        "es": "Midway",
+        "fr": "Midway"
+      },
+      "caption": {
+        "sv": "Ett försök med 3D-figurer. Fartygen och planen är förenklade och mycket större än i verkligheten, och planen är färre. Lägen, färger, rök och ljus är tecknade. Bara de amerikanska hangarfartygens anfall på förmiddagen visas. Tidigare på morgonen bombade japanska plan Midway, och senare samma dag träffades även Yorktown och Hiryu. Källorna skiljer sig om när de senare torpedanfallen kom; här följs US Navys rapport. Slaget varade till 7 juni.",
+        "en": "A trial with 3D figures. The ships and aircraft are simplified and much larger than in reality, and there are fewer aircraft. Positions, colours, smoke and light are drawn. Only the American carriers’ morning attack is shown. Earlier that morning Japanese aircraft bombed Midway, and later that day Yorktown and Hiryu were hit too. The sources differ on when the later torpedo attacks came; the US Navy report is followed here. The battle lasted until 7 June.",
+        "de": "Ein Versuch mit 3D-Figuren. Schiffe und Flugzeuge sind vereinfacht und viel größer als in Wirklichkeit, und es sind weniger Flugzeuge. Positionen, Farben, Rauch und Licht sind gezeichnet. Nur der Angriff der amerikanischen Träger am Vormittag ist zu sehen. Früher am Morgen bombardierten japanische Flugzeuge Midway, und später am selben Tag wurden auch die Yorktown und die Hiryu getroffen. Die Quellen weichen darin voneinander ab, wann die späteren Torpedoangriffe kamen; hier gilt der Bericht der US Navy. Die Schlacht dauerte bis zum 7. Juni.",
+        "es": "Una prueba con figuras en 3D. Los buques y los aviones están simplificados y son mucho más grandes que en la realidad, y hay menos aviones. Las posiciones, los colores, el humo y la luz son un dibujo. Solo se muestra el ataque de los portaaviones estadounidenses por la mañana. Más temprano, aviones japoneses bombardearon Midway, y más tarde ese día también fueron alcanzados el Yorktown y el Hiryu. Las fuentes difieren sobre la hora de los ataques de torpederos posteriores; aquí se sigue el informe de la Marina de Estados Unidos. La batalla duró hasta el 7 de junio.",
+        "fr": "Un essai avec des figures en 3D. Les navires et les avions sont simplifiés et bien plus grands qu’en réalité, et les avions sont moins nombreux. Les positions, les couleurs, la fumée et la lumière sont dessinées. Seule l’attaque des porte-avions américains en matinée est montrée. Plus tôt ce matin-là, des avions japonais bombardèrent Midway, et plus tard ce jour-là, le Yorktown et le Hiryu furent touchés eux aussi. Les sources divergent sur l’heure des attaques de torpilleurs suivantes ; le rapport de l’US Navy est suivi ici. La bataille dura jusqu’au 7 juin."
+      },
+      "times": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "4 juni 1942",
+            "en": "4 June 1942",
+            "de": "4. Juni 1942",
+            "es": "4 de junio de 1942",
+            "fr": "4 juin 1942"
+          }
+        },
+        {
+          "at": 7000,
+          "text": {
+            "sv": "Klockan 9.20–10.20",
+            "en": "9.20–10.20 a.m.",
+            "de": "9.20–10.20 Uhr",
+            "es": "9:20–10:20",
+            "fr": "9 h 20 – 10 h 20"
+          }
+        },
+        {
+          "at": 14000,
+          "text": {
+            "sv": "Omkring klockan 10",
+            "en": "Around 10 a.m.",
+            "de": "Gegen 10 Uhr",
+            "es": "Hacia las 10:00",
+            "fr": "Vers 10 h"
+          }
+        },
+        {
+          "at": 21000,
+          "text": {
+            "sv": "Klockan 10.22–10.25",
+            "en": "10.22–10.25 a.m.",
+            "de": "10.22–10.25 Uhr",
+            "es": "10:22–10:25",
+            "fr": "10 h 22 – 10 h 25"
+          }
+        },
+        {
+          "at": 28500,
+          "text": {
+            "sv": "Efter slaget",
+            "en": "After the battle",
+            "de": "Nach der Schlacht",
+            "es": "Después de la batalla",
+            "fr": "Après la bataille"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "På morgonen startar plan från de amerikanska hangarfartygen för att anfalla den japanska flottan.",
+            "en": "In the morning, aircraft take off from the American carriers to attack the Japanese fleet.",
+            "de": "Am Morgen starten Flugzeuge von den amerikanischen Trägern, um die japanische Flotte anzugreifen.",
+            "es": "Por la mañana despegan aviones de los portaaviones estadounidenses para atacar la flota japonesa.",
+            "fr": "Le matin, des avions décollent des porte-avions américains pour attaquer la flotte japonaise."
+          }
+        },
+        {
+          "at": 7000,
+          "text": {
+            "sv": "De amerikanska torpedplanen anfaller först, lågt över vattnet. De flesta skjuts ned. De drar till sig de japanska jaktplanen.",
+            "en": "The American torpedo planes attack first, low over the water. Most are shot down. They draw the Japanese fighters towards them.",
+            "de": "Die amerikanischen Torpedoflugzeuge greifen zuerst an, tief über dem Wasser. Die meisten werden abgeschossen. Sie ziehen die japanischen Jäger auf sich.",
+            "es": "Los aviones torpederos estadounidenses atacan primero, a poca altura sobre el agua. La mayoría es derribada. Atraen hacia ellos a los cazas japoneses.",
+            "fr": "Les avions-torpilleurs américains attaquent d’abord, au ras de l’eau. La plupart sont abattus. Ils attirent vers eux les chasseurs japonais."
+          }
+        },
+        {
+          "at": 14000,
+          "text": {
+            "sv": "Samtidigt letar störtbombplanen från Enterprise efter fartygen. De vänder norrut och ser dem klockan 10.02. I varje plan sitter en pilot och en skytt.",
+            "en": "Meanwhile, the dive bombers from Enterprise are searching for the ships. They turn north and sight them at 10.02. Each plane carries a pilot and a gunner.",
+            "de": "Gleichzeitig suchen die Sturzbomber der Enterprise nach den Schiffen. Sie drehen nach Norden und sehen sie um 10.02 Uhr. In jedem Flugzeug sitzen ein Pilot und ein Schütze.",
+            "es": "Mientras tanto, los bombarderos en picado del Enterprise buscan los buques. Giran al norte y los ven a las 10:02. En cada avión van un piloto y un artillero.",
+            "fr": "Pendant ce temps, les bombardiers en piqué de l’Enterprise cherchent les navires. Ils virent au nord et les voient à 10 h 02. À bord de chaque avion : un pilote et un mitrailleur."
+          }
+        },
+        {
+          "at": 21000,
+          "text": {
+            "sv": "Klockan 10.22 börjar störtbombplanen dyka. Inom några minuter brinner tre japanska hangarfartyg.",
+            "en": "At 10.22 the dive bombers begin their dive. Within minutes three Japanese carriers are burning.",
+            "de": "Um 10.22 Uhr beginnen die Sturzbomber ihren Sturzflug. Innerhalb weniger Minuten brennen drei japanische Träger.",
+            "es": "A las 10:22 los bombarderos empiezan a lanzarse en picado. En pocos minutos arden tres portaaviones japoneses.",
+            "fr": "À 10 h 22, les bombardiers commencent leur piqué. En quelques minutes, trois porte-avions japonais brûlent."
+          }
+        },
+        {
+          "at": 28500,
+          "text": {
+            "sv": "Fyra japanska hangarfartyg och ett amerikanskt sjunker. 3 057 japaner och 307 amerikaner dör.",
+            "en": "Four Japanese carriers and one American sink. 3,057 Japanese and 307 Americans die.",
+            "de": "Vier japanische Träger und ein amerikanischer sinken. 3.057 Japaner und 307 Amerikaner sterben.",
+            "es": "Se hunden cuatro portaaviones japoneses y uno estadounidense. Mueren 3057 japoneses y 307 estadounidenses.",
+            "fr": "Quatre porte-avions japonais et un américain coulent. 3 057 Japonais et 307 Américains meurent."
+          }
+        }
+      ]
+    }
+  ]
+}

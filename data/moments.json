@@ -566,64 +566,30 @@
       "type": "animation",
       "tragedy": true,
       "scene": "nedfall",
-      "duration": 20000,
+      "duration": 29500,
       "replay": true,
       "review": "source-checked",
       "sources": [
         "osti-hull-1987-tjernobyl",
         "iaea-2006-tjernobyl-miljo",
         "iaea-1991-tjernobyl-oversikt",
+        "grs-1996-tjernobyl",
         "who-2005-tjernobyl",
         "iarc-2006-tjernobyl"
       ],
       "caption": {
-        "sv": "Slöjan visar när molnet först mättes på olika håll, inte hur mycket som föll. Molnet nådde längre än slöjan. Mellan mätningarna är den utjämnad. För Belarus, Litauen, delar av Ryssland och nordöstra Ukraina är tiden beräknad ur vindarna. Tio dygn på femton sekunder.",
-        "en": "The veil shows when the cloud was first measured in different places, not how much fell. The cloud reached further than the veil. It is smoothed between the measurements. For Belarus, Lithuania, parts of Russia and north-eastern Ukraine the time is calculated from the winds. Ten days in fifteen seconds.",
-        "de": "Der Schleier zeigt, wann die Wolke an verschiedenen Orten zuerst gemessen wurde, nicht wie viel niederging. Die Wolke reichte weiter als der Schleier. Zwischen den Messungen ist er geglättet. Für Belarus, Litauen, Teile Russlands und die Nordostukraine ist die Zeit aus den Winden berechnet. Zehn Tage in fünfzehn Sekunden.",
-        "es": "El velo muestra cuándo se midió la nube por primera vez en distintos lugares, no cuánto cayó. La nube llegó más lejos que el velo. Entre las mediciones está suavizado. Para Bielorrusia, Lituania, partes de Rusia y el noreste de Ucrania, el momento se calcula a partir de los vientos. Diez días en quince segundos.",
-        "fr": "Le voile montre quand le nuage a été mesuré pour la première fois à différents endroits, pas la quantité retombée. Le nuage est allé plus loin que le voile. Il est lissé entre les mesures. Pour le Bélarus, la Lituanie, une partie de la Russie et le nord-est de l’Ukraine, le moment est calculé d’après les vents. Dix jours en quinze secondes."
+        "sv": "Den gröna slöjan med mörk kant visar när molnet först mättes på olika håll, inte hur mycket som föll. Molnet nådde längre än slöjan. Mellan mätningarna är den utjämnad. För Belarus, Litauen, delar av Ryssland och nordöstra Ukraina är tiden beräknad ur vindarna. Tio dygn på femton sekunder. Kraftverket är en förenklad figur, mycket större än i verkligheten. Ljuset, röken och de fallande bitarna är tecknade. Färgerna är valda här, även den gröna tonen i röken.",
+        "en": "The green veil with a dark edge shows when the cloud was first measured in different places, not how much fell. The cloud reached further than the veil. It is smoothed between the measurements. For Belarus, Lithuania, parts of Russia and north-eastern Ukraine the time is calculated from the winds. Ten days in fifteen seconds. The power plant is a simplified figure, much larger than in reality. The light, the smoke and the falling pieces are drawn. The colours were chosen here, including the green tint of the smoke.",
+        "de": "Der grüne Schleier mit dunklem Rand zeigt, wann die Wolke an verschiedenen Orten zuerst gemessen wurde, nicht wie viel niederging. Die Wolke reichte weiter als der Schleier. Zwischen den Messungen ist er geglättet. Für Belarus, Litauen, Teile Russlands und die Nordostukraine ist die Zeit aus den Winden berechnet. Zehn Tage in fünfzehn Sekunden. Das Kraftwerk ist eine vereinfachte Figur, viel größer als in Wirklichkeit. Licht, Rauch und herabfallende Teile sind gezeichnet. Die Farben wurden hier gewählt, auch der grüne Ton im Rauch.",
+        "es": "El velo verde con borde oscuro muestra cuándo se midió la nube por primera vez en distintos lugares, no cuánto cayó. La nube llegó más lejos que el velo. Entre las mediciones está suavizado. Para Bielorrusia, Lituania, partes de Rusia y el noreste de Ucrania, el momento se calcula a partir de los vientos. Diez días en quince segundos. La central es una figura simplificada, mucho más grande que en la realidad. La luz, el humo y los fragmentos que caen son un dibujo. Los colores se han elegido aquí, también el tono verde del humo.",
+        "fr": "Le voile vert au bord sombre montre quand le nuage a été mesuré pour la première fois à différents endroits, pas la quantité retombée. Le nuage est allé plus loin que le voile. Il est lissé entre les mesures. Pour le Bélarus, la Lituanie, une partie de la Russie et le nord-est de l’Ukraine, le moment est calculé d’après les vents. Dix jours en quinze secondes. La centrale est une figure simplifiée, bien plus grande qu’en réalité. La lumière, la fumée et les débris qui tombent sont dessinés. Les couleurs ont été choisies ici, y compris la teinte verte de la fumée."
       },
       "steps": [
-        {
-          "at": 0,
-          "text": {
-            "sv": "Natten till den 26 april 1986 exploderar reaktor 4 i Tjernobyl. Utsläppen fortsätter i tio dagar.",
-            "en": "In the early hours of 26 April 1986, reactor 4 at Chernobyl explodes. The releases go on for ten days.",
-            "de": "In der Nacht zum 26. April 1986 explodiert Reaktor 4 in Tschernobyl. Zehn Tage lang tritt Radioaktivität aus.",
-            "es": "En la madrugada del 26 de abril de 1986 explota el reactor 4 de Chernóbil. Las emisiones duran diez días.",
-            "fr": "Dans la nuit du 25 au 26 avril 1986, le réacteur 4 de Tchernobyl explose. Les rejets durent dix jours."
-          }
-        },
-        {
-          "at": 5250,
-          "text": {
-            "sv": "Den 27 april når molnet Polen och Sverige. Först nästa kväll berättar Moskva om olyckan.",
-            "en": "On 27 April the cloud reaches Poland and Sweden. Only the next evening does Moscow report the accident.",
-            "de": "Am 27. April erreicht die Wolke Polen und Schweden. Erst am Abend darauf meldet Moskau den Unfall.",
-            "es": "El 27 de abril la nube llega a Polonia y Suecia. Moscú no informa del accidente hasta la noche siguiente.",
-            "fr": "Le 27 avril, le nuage atteint la Pologne et la Suède. Moscou n’annonce l’accident que le lendemain soir."
-          }
-        },
-        {
-          "at": 10500,
-          "text": {
-            "sv": "Vinden har vänt. Den 29 april nådde molnet Centraleuropa, och nu når det Balkan, Italien och västra Europa. Där det regnar faller mest till marken.",
-            "en": "The wind has turned. On 29 April the cloud reached Central Europe; now it reaches the Balkans, Italy and Western Europe. Most falls to the ground where it rains.",
-            "de": "Der Wind hat gedreht. Am 29. April erreichte die Wolke Mitteleuropa, nun den Balkan, Italien und Westeuropa. Wo es regnet, geht am meisten nieder.",
-            "es": "El viento ha cambiado. El 29 de abril la nube llegó a Europa Central; ahora llega a los Balcanes, Italia y Europa Occidental. Donde llueve cae más al suelo.",
-            "fr": "Le vent a tourné. Le 29 avril, le nuage a atteint l’Europe centrale ; il atteint maintenant les Balkans, l’Italie et l’Europe de l’Ouest. Les retombées sont plus fortes là où il pleut."
-          }
-        },
-        {
-          "at": 18000,
-          "text": {
-            "sv": "Det var en tragedi. 116 000 människor fick lämna sina hem kort efter olyckan. Hur många som till slut dör av strålningen är osäkert: upp till 4 000 bland de mest utsatta (WHO), omkring 16 000 i hela Europa (IARC, spann 6 700–38 000).",
-            "en": "It was a tragedy. 116,000 people had to leave their homes soon after the accident. How many will eventually die from the radiation is uncertain: up to 4,000 among those most exposed (WHO), about 16,000 across Europe (IARC, range 6,700–38,000).",
-            "de": "Es war eine Tragödie. 116.000 Menschen mussten kurz nach dem Unfall ihr Zuhause verlassen. Wie viele am Ende an der Strahlung sterben, ist ungewiss: bis zu 4.000 unter den am stärksten Betroffenen (WHO), rund 16.000 in ganz Europa (IARC, Spanne 6.700–38.000).",
-            "es": "Fue una tragedia. 116 000 personas tuvieron que dejar sus hogares poco después del accidente. Cuántas morirán al final por la radiación es incierto: hasta 4000 entre las más expuestas (OMS), unas 16 000 en toda Europa (IARC, entre 6700 y 38 000).",
-            "fr": "Ce fut une tragédie. 116 000 personnes ont dû quitter leur foyer peu après l’accident. Le nombre final de morts dues aux radiations est incertain : jusqu’à 4 000 parmi les plus exposés (OMS), environ 16 000 dans toute l’Europe (CIRC, fourchette de 6 700 à 38 000)."
-          }
-        }
+        {"at": 0, "text": {"sv": "Strax efter klockan 1.23 Moskvatid natten till den 26 april 1986 river två explosioner bort taket över reaktor 4 i Tjernobyl.", "en": "Just after 1.23 a.m. Moscow time on 26 April 1986, two explosions tear the roof off reactor 4 at Chernobyl.", "de": "Kurz nach 1.23 Uhr Moskauer Zeit am 26. April 1986 reißen zwei Explosionen das Dach über Reaktor 4 in Tschernobyl weg.", "es": "Poco después de la 1:23, hora de Moscú, del 26 de abril de 1986, dos explosiones arrancan el techo del reactor 4 de Chernóbil.", "fr": "Peu après 1 h 23, heure de Moscou, le 26 avril 1986, deux explosions arrachent le toit du réacteur 4 à Tchernobyl."}},
+        {"at": 6000, "text": {"sv": "Het rök med radioaktiva ämnen stiger nästan två kilometer. Utsläppen fortsätter i tio dagar.", "en": "Hot smoke with radioactive material rises almost two kilometres. The releases go on for ten days.", "de": "Heißer Rauch mit radioaktiven Stoffen steigt fast zwei Kilometer hoch. Die Freisetzung dauert zehn Tage.", "es": "Humo caliente con material radiactivo sube casi dos kilómetros. Las emisiones duran diez días.", "fr": "Une fumée chaude chargée de matières radioactives monte à près de deux kilomètres. Les rejets durent dix jours."}},
+        {"at": 11000, "text": {"sv": "Den 27 april når molnet Polen och Sverige. Först nästa kväll berättar Moskva om olyckan.", "en": "On 27 April the cloud reaches Poland and Sweden. Only the next evening does Moscow report the accident.", "de": "Am 27. April erreicht die Wolke Polen und Schweden. Erst am Abend darauf meldet Moskau den Unfall.", "es": "El 27 de abril la nube llega a Polonia y Suecia. Moscú no informa del accidente hasta la noche siguiente.", "fr": "Le 27 avril, le nuage atteint la Pologne et la Suède. Moscou n’annonce l’accident que le lendemain soir."}},
+        {"at": 17000, "text": {"sv": "Vinden har vänt. Den 29 april nådde molnet Centraleuropa, och nu når det Balkan, Italien och västra Europa. Där det regnar faller mest till marken.", "en": "The wind has turned. On 29 April the cloud reached Central Europe; now it reaches the Balkans, Italy and Western Europe. Most falls to the ground where it rains.", "de": "Der Wind hat gedreht. Am 29. April erreichte die Wolke Mitteleuropa, nun den Balkan, Italien und Westeuropa. Wo es regnet, geht am meisten nieder.", "es": "El viento ha cambiado. El 29 de abril la nube llegó a Europa Central; ahora llega a los Balcanes, Italia y Europa Occidental. Donde llueve cae más al suelo.", "fr": "Le vent a tourné. Le 29 avril, le nuage a atteint l’Europe centrale ; il atteint maintenant les Balkans, l’Italie et l’Europe de l’Ouest. Les retombées sont plus fortes là où il pleut."}},
+        {"at": 24500, "text": {"sv": "Det var en tragedi. 116 000 människor fick lämna sina hem kort efter olyckan. Hur många som till slut dör av strålningen är osäkert: upp till 4 000 bland de mest utsatta (WHO), omkring 16 000 i hela Europa (IARC, spann 6 700–38 000).", "en": "It was a tragedy. 116,000 people had to leave their homes soon after the accident. How many will eventually die from the radiation is uncertain: up to 4,000 among those most exposed (WHO), about 16,000 across Europe (IARC, range 6,700–38,000).", "de": "Es war eine Tragödie. 116.000 Menschen mussten kurz nach dem Unfall ihr Zuhause verlassen. Wie viele am Ende an der Strahlung sterben, ist ungewiss: bis zu 4.000 unter den am stärksten Betroffenen (WHO), rund 16.000 in ganz Europa (IARC, Spanne 6.700–38.000).", "es": "Fue una tragedia. 116 000 personas tuvieron que dejar sus hogares poco después del accidente. Cuántas morirán al final por la radiación es incierto: hasta 4000 entre las más expuestas (OMS), unas 16 000 en toda Europa (IARC, entre 6700 y 38 000).", "fr": "Ce fut une tragédie. 116 000 personnes ont dû quitter leur foyer peu après l’accident. Le nombre final de morts dues aux radiations est incertain : jusqu’à 4 000 parmi les plus exposés (OMS), environ 16 000 dans toute l’Europe (CIRC, fourchette de 6 700 à 38 000)."}}
       ],
       "track": "data/animationer/tjernobylkatastrofen.json"
     },
