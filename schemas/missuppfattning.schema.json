@@ -53,6 +53,7 @@
                   "credit": { "type": "string", "pattern": ".+" },
                   "license": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
                   "source": { "type": "string", "pattern": ".+" },
+                  "notice": { "type": "string", "enum": ["deceased"] },
                   "focusY": { "type": "integer", "minimum": 0, "maximum": 100 } } },
                 "caption": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },
                 "alt": { "type": "object", "required": ["sv", "en", "de", "es", "fr"], "properties": { "sv": { "type": "string", "pattern": ".+" } } },

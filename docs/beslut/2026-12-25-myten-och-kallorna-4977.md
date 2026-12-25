@@ -13,6 +13,7 @@ Datum: 2026-12-25. DasKrokodil svarade "Ja" på rekommendationen i [förstudien]
 - Skyltar och bildtext står utanför bilden. Bildtexten säger vad, vem och år.
 - "Det källorna säger" står bara över en bild som visar det. Annars står "Bild från tiden", som över Davids porträtt av Napoleon, och bildtexten säger vad bilden inte visar.
 - En myt med en bra bild på båda sidorna får en jämförelse. Finns bara en bra källbild visas den ensam. Känsliga ämnen (Tasmaniens aboriginer, moriori, Stora Zimbabwe) får ingen mytbild.
+- Fotot av Fanny Cochrane Smith (`image.notice: "deceased"`) har en förvarning, eftersom det visar en avliden aboriginsk person. Bilden visas först när besökaren trycker på "Visa bilden", och aldrig i samlingen eller faktarutan. DasKrokodil sade ja till förvarningen 2026-12-25.
 - "Från platsen" står över en bild av platsen eller ett föremål därifrån som inte själv visar det källorna säger.
 
 ## Följd utanför provläget

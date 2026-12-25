@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { ordnade, sidor } from '../js/myten-och-kallorna.js';
+import { forvarning, ordnade, sidor } from '../js/myten-och-kallorna.js';
 
 const url = f => new URL(`../${f}`, import.meta.url), las = f => JSON.parse(fs.readFileSync(url(f), 'utf8'));
 const poster = las('data/missuppfattningar.json').misconceptions, med = poster.filter(m => m.compare);
@@ -36,6 +36,11 @@ test('mytens bild visas aldrig ensam, och känsliga ämnen har ingen mytbild', (
     assert.deepEqual(sidor(poster.find(m => m.id === id)), ['sources'], id);
   }
   assert.deepEqual(sidor({}), []);
+});
+
+test('fotot av Fanny Cochrane Smith har en förvarning, på fem språk', () => {
+  assert.deepEqual(poster.filter(forvarning).map(m => m.id), ['tasmanska-aboriginer-dog-ut-1876']);
+  for (const l of SPRAK) for (const k of ['deceased', 'showImage']) assert.ok(las(`data/ui/${l}.json`)[`prova.myt.${k}`], `${l}: ${k}`);
 });
 
 test('samlingen ordnas efter händelsens år, annars postens eget', () => {
