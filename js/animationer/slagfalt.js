@@ -100,8 +100,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
   }
 
   // ---------- Skotten: pilar i båge, eller rök vid mynningarna. Inget träffar någon i bild ----------
-  const skottrader = T.rows.filter(r => r[ART] === SKJUT).map(r => ({ r, e: enheter[r[TRUPP]] })), pilrader = skottrader.filter(s => s.e.F.skott === 'arrow' || s.e.F.skott === 'spear');
-  const PILAR = 160, pil = new THREE.InstancedMesh(ting('arrow', S.sidor).geo, new THREE.MeshBasicMaterial({ color: S.linje[0] }), PILAR); pil.frustumCulled = false; pil.renderOrder = 4; if (pilrader.length) scen.add(pil); else pil.geometry.dispose();
+  const skottrader = T.rows.filter(r => r[ART] === SKJUT).map(r => ({ r, e: enheter[r[TRUPP]] })), pilrader = skottrader.filter(s => /^(arrow|spear|stone)$/.test(s.e.F.skott)), stenar = pilrader.some(s => s.e.F.skott === 'stone');
+  const PILAR = 160, pil = new THREE.InstancedMesh(stenar ? new THREE.IcosahedronGeometry(0.2, 1) : ting('arrow', S.sidor).geo, new THREE.MeshBasicMaterial({ color: S.linje[0] }), PILAR); pil.frustumCulled = false; pil.renderOrder = 4; if (pilrader.length) scen.add(pil); else pil.geometry.dispose();
   const Z = new THREE.Vector3(0, 0, 1), V = new THREE.Vector3();
   function ritaPilar(ms) {
     let k = 0;
