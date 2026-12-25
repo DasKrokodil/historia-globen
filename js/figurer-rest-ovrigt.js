@@ -215,18 +215,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
         for (let i = 0; i < 4; i++) klot(fig, 0.038, MASSING, s * (0.26 + i * 0.075), 0.9 - (i % 2) * 0.05, -0.1, [0.8, 1.6, 0.8]);
       }
     },
-    // Madabakartan: mosaikplatta med hav, flod och orter
-    'mosaic-map'(fig) {
-      sockel(fig, 0.9, 0.4, 0x8d8478);
-      stenDel(fig, lada(1.0, 0.85, 0.1), 0xd9bd82, 0, 0.495, 0);
-      platta(fig, [[-0.5, 0.92], [-0.3, 0.92], [-0.26, 0.7], [-0.34, 0.45], [-0.5, 0.36]], 0.015, BLATT, 0.056, false);
-      platta(fig, [[0.17, 0.13], [0.3, 0.16], [0.34, 0.4], [0.24, 0.48], [0.16, 0.34]], 0.015, BLATT, 0.056, false);
-      bage(fig, [[0.24, 0.46, 0.058], [0.18, 0.6, 0.058], [0.28, 0.72, 0.058], [0.2, 0.9, 0.058]], 0.018, BLATT);
-      for (const [x, y] of [[-0.1, 0.75], [-0.14, 0.34], [0.01, 0.5], [0.4, 0.66], [-0.02, 0.2], [0.07, 0.83]]) {
-        stenDel(fig, lada(0.085, 0.065, 0.03), VITT, x, y, 0.062);
-        stenDel(fig, lada(0.095, 0.035, 0.035), ROTT, x, y + 0.045, 0.062, false);
-      }
-    },
     // Överhogdalsbonaderna: väv på en stång med träd, häst och skepp
     'hanging-tapestry'(fig) {
       sockel(fig, 0.9, 0.35);
@@ -278,19 +266,6 @@ export function restOvrigt({ stenDel, lada, stolpe, halvklot }) {
       for (const x of [-0.018, 0.018]) ror(fig, [x, 0.2, 0.11], [x, 1.02, 0.11], 0.004, VITT);
       ror(fig, [0.3, 0.07, 0.08], [0.42, 1.08, 0.08], 0.014, MORKT);
       ror(fig, [0.34, 0.14, 0.08], [0.45, 1.05, 0.08], 0.008, VITT);
-    },
-    // Hubbles lag: galaxer som rör sig utåt från en liten blå jord, längre pil längre bort
-    'receding-galaxies'(fig) {
-      sockel(fig, 0.5, 0.3, SVART);
-      ror(fig, [0, 0.07, 0], [0, 0.32, 0], 0.02, JARN);
-      klot(fig, 0.11, BLATT, 0, 0.4, 0, [1, 1, 1], true);
-      for (const [x, y, langd] of [[-0.24, 0.62, 0.1], [0.34, 0.84, 0.18], [-0.34, 1.02, 0.24]]) {
-        ring(fig, 0.085, 0.022, 0xb9a7e0, x, y, 0).rotation.x = 1.05;
-        klot(fig, 0.045, 0xfff0b0, x, y, 0);
-        const d = v3([x, y - 0.4, 0]).normalize(), a = v3([x, y, 0]).addScaledVector(d, 0.11), b = a.clone().addScaledVector(d, langd);
-        ror(fig, a.toArray(), b.toArray(), 0.012, ROTT);
-        kon(fig, 0.035, 0.08, ROTT, b.x, b.y, 0).quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
-      }
     },
   };
 }

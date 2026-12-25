@@ -164,7 +164,7 @@ export const verk = {
       if (r) { const a = (r - 1) * n + i, b = (r - 1) * n + (i + 1) % n; index.push(a, b, a + n, b, b + n, a + n); }
     }
     const m = new THREE.BufferGeometry(); m.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); m.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); m.setIndex(index); m.computeVertexNormals();
-    const g = grupp(fig, 0, 0.32, 0); g.rotation.x = 0.62; del(g, m, mark).material.side = TVA;
+    const g = grupp(fig, 0, 0.45, 0); g.rotation.x = 0.62; del(g, m, mark).material.side = TVA;
     del(g, ojamn(new THREE.CylinderGeometry(0.6, 0.45, 0.2, 48, 4, true).scale(1, 1, 0.86), 0.025, 5, 1), yta('v-nazcakant', { farg: '#7a5540', korn: 2, flack: 0.45, sidor: TVA }), 0, -0.09, 0);
   },
   // Jiaozi: ett högt, tunt papper med svart tryck, rutor som mynt i rader och en röd stämpel
@@ -228,11 +228,11 @@ export const verk = {
     svarv(fig, [[0, 0], [0.12, 0], [0.125, 0.02], [0.125, 0.27], [0.1, 0.32], [0.05, 0.35], [0.05, 0.42], [0.0, 0.42]], f, 0.27, 0, -0.17); svarv(fig, [[0, 0], [0.055, 0], [0.055, 0.06], [0, 0.06]], Y.svart(), 0.27, 0.41, -0.17);
     del(fig, new THREE.CylinderGeometry(0.127, 0.127, 0.14, 20, 1, true, -0.8, 1.6), et, 0.27, 0.15, -0.17);
   },
-  // Arpanet: ett plåtskåp med panel och lampor (en ombyggd minidator), och en teletyp bredvid. Skåpets färg är antagen
+  // Arpanet: ett plåtskåp med panel och lampor (en ombyggd minidator), och en teletyp bredvid. Skåpet har källans mått, färgen är antagen
   'network-nodes'(fig) {
     const p = Y.gra(), panel = yta('v-panel', { farg: '#5b5b55', korn: 0.2, N: 256, rita: (c, N) => { for (let r = 0; r < 4; r++) for (let i = 0; i < 14; i++) { c.fillStyle = '#c8c8c8'; c.fillRect((0.07 + i * 0.063) * N, (0.14 + r * 0.2) * N, N * 0.034, N * 0.09); } }, mala: (c, N) => { for (let i = 0; i < 14; i++) prick(c, 0.087 + i * 0.063, 0.06, 0.012, i % 3 ? '#8b7a4a' : '#8f4a36'); } });
-    box(fig, 0.5, 1.12, 0.46, p, -0.16, 0.57, -0.08); box(fig, 0.44, 0.24, 0.02, panel, -0.16, 0.86, 0.16);
-    for (const y of [0.24, 0.55]) { box(fig, 0.45, 0.26, 0.012, yta('v-lucka', { farg: '#6c6b64', korn: 0.2, rita: (c, N) => { for (let i = 0; i < 9; i++) { c.fillStyle = '#383838'; c.fillRect(N * 0.12, N * (0.58 + i * 0.035), N * 0.76, N * 0.014); } } }), -0.16, y, 0.156); }
+    box(fig, 0.46, 1.14, 0.4, p, -0.16, 0.57, -0.05); box(fig, 0.4, 0.24, 0.02, panel, -0.16, 0.86, 0.15);
+    for (const y of [0.24, 0.55]) { box(fig, 0.4, 0.26, 0.012, yta('v-lucka', { farg: '#6c6b64', korn: 0.2, rita: (c, N) => { for (let i = 0; i < 9; i++) { c.fillStyle = '#383838'; c.fillRect(N * 0.12, N * (0.58 + i * 0.035), N * 0.76, N * 0.014); } } }), -0.16, y, 0.151); }
     box(fig, 0.34, 0.34, 0.36, p, 0.34, 0.2, 0.18); box(fig, 0.36, 0.09, 0.42, Y.svart(), 0.34, 0.41, 0.19); box(fig, 0.27, 0.05, 0.04, Y.svart(), 0.34, 0.48, 0.1);
     for (let r = 0; r < 3; r++) for (let k = 0; k < 7; k++) klot(fig, 0.014, p, 0.24 + k * 0.034, 0.46, 0.25 + r * 0.045, 1, 0.6, 1);
     const blad = new THREE.PlaneGeometry(0.25, 0.3, 1, 10), q = blad.attributes.position; for (let i = 0; i < q.count; i++) q.setZ(i, -0.5 * (q.getY(i) + 0.15) ** 2); blad.computeVertexNormals(); del(fig, blad, Y.papper(), 0.34, 0.62, 0.09);
@@ -251,7 +251,7 @@ export const verk = {
   },
   // Hubble: spegelteleskopet på Mount Wilson, en öppen tub av fackverk i en stor, lutande ram mellan två pirar
   'receding-galaxies'(fig) {
-    const s = Y.jarn(), g = Y.gra(), b = yta('v-betong', { farg: '#99917f', korn: 1, flack: 0.25 });
+    const s = yta('v-ljusbla', { farg: '#74858a', korn: 0.4, flack: 0.2 }), g = yta('v-gradde', { farg: '#b0a588', korn: 0.4, flack: 0.2 }), b = yta('v-betong', { farg: '#99917f', korn: 1, flack: 0.25 });
     box(fig, 0.34, 0.2, 0.3, b, -0.42, 0.1, 0); box(fig, 0.34, 0.52, 0.3, b, 0.46, 0.26, 0);
     const ram = grupp(fig, 0, 0.48, 0); ram.rotation.z = 0.4; // polaxeln lutar
     for (const z of [-0.25, 0.25]) box(ram, 0.92, 0.09, 0.07, g, 0, 0, z); for (const x of [-0.46, 0.46]) { box(ram, 0.09, 0.11, 0.57, g, x, 0, 0); stav(ram, [x, 0, 0], [x * 1.22, 0, 0], 0.06, s); }

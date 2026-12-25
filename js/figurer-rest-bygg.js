@@ -403,15 +403,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       box(l, 0.1, 0.055, 0.06, ull, 0.12, 0.34, 0);
       box(l, 0.1, 0.06, 0.14, ROTT, -0.01, 0.23, 0);
     },
-    // Nazca: ljus kolibri dragen i den rödbruna marken, på en lutad platta
-    'ground-hummingbird'(fig) {
-      bas(fig, 0.6, 0.35);
-      const g = grupp(fig, 0, 0.45, 0); g.rotation.x = -0.45;
-      box(g, 1.2, 0.8, 0.06, 0x9a5a3a, 0, 0, 0);
-      const p = [[-0.54, 0.02], [-0.1, 0.03], [-0.03, 0.07], [-0.2, 0.33], [-0.1, 0.32], [-0.05, 0.34], [0.09, 0.08], [0.17, 0.07], [0.4, 0.2], [0.42, 0.13], [0.5, 0.11], [0.43, 0.05], [0.52, 0], [0.43, -0.05], [0.5, -0.11], [0.42, -0.13], [0.4, -0.2], [0.17, -0.07], [0.09, -0.08], [-0.05, -0.34], [-0.1, -0.32], [-0.2, -0.33], [-0.03, -0.07], [-0.1, -0.03], [-0.54, -0.02]];
-      p.push(p[0]);
-      for (let i = 0; i < p.length - 1; i++) ror(g, [...p[i], 0.035], [...p[i + 1], 0.035], 0.012, 0xf2e3bd);
-    },
     // Aztekernas solsten: rund skiva med ett ansikte i mitten, fyra fält och taggar runt om
     'aztec-sun-disc'(fig) {
       const s = 0xa89a85, m = 0x6f665a;
@@ -442,21 +433,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
         stenDel(fig, new THREE.SphereGeometry(0.022, 8, 6), MORKT, 0.07, 1.01, z * 0.54, false);
       }
       klot(0.03, 0.15, 0.13, 1.5, 0.5, 1.2);
-    },
-    // Lydenburghuvud: ihåligt huvud av terrakotta med halsringar, reliefögon och bred mun
-    'terracotta-mask-head'(fig) {
-      const t = 0xb8663f, m = 0x8a4a2c;
-      bas(fig, 0.6, 0.5);
-      svarv(fig, [[0.3, 0], [0.26, 0.28], [0.33, 0.45], [0.36, 0.72], [0.31, 0.98], [0.18, 1.12], [0.005, 1.17]], t, 0, 0.06, 0, 20);
-      for (const [y, r] of [[0.12, 0.3], [0.2, 0.285], [0.28, 0.275], [0.36, 0.295]]) stenDel(fig, new THREE.TorusGeometry(r, 0.018, 6, 28), m, 0, y, 0, false).rotation.x = Math.PI / 2;
-      for (const x of [-0.13, 0.13]) {
-        stenDel(fig, new THREE.TorusGeometry(0.065, 0.018, 6, 16), m, x, 0.84, 0.34, false).scale.y = 0.5;
-        box(fig, 0.07, 0.015, 0.02, MORKT, x, 0.84, 0.345, false);
-        box(fig, 0.03, 0.12, 0.03, m, x * 2.35, 0.78, 0.18, false);
-      }
-      box(fig, 0.055, 0.2, 0.06, t, 0, 0.74, 0.37);
-      stenDel(fig, new THREE.TorusGeometry(0.085, 0.025, 6, 20), m, 0, 0.57, 0.335, false).scale.y = 0.45;
-      bage(fig, [[0, 0.96, 0.33], [0, 1.15, 0.2], [0, 1.23, 0], [0, 1.15, -0.2]], 0.02, m, 14);
     },
     // Sjigiridolen: hög smal träplanka med ansikte överst, sicksackmönster och fler ansikten längs kroppen
     'larch-idol'(fig) {

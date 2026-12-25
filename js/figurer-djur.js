@@ -30,17 +30,6 @@ export function roddbat(fig) {
     foremal(b) { [-0.78, 0, 0.78].forEach((x, i) => { const d = i % 2 ? 1 : -1; b.stav([x - 0.25, 0.47, d * 0.02], [x + 0.1, 0.05, d * 1.25], 0.014, 0xa88a5c).blad([[-0.06, 0], [0.06, 0], [0.05, 0.3], [-0.05, 0.3]], 0.015, 0xcfc8b8, { pos: [x + 0.06, 0.1, d * 1.1], rot: [d * 1.2, 0, 0] }); }); },
   });
 }
-/** Kören i sångarbågen: två rader enkla gestalter i kappa. */
-export function sangare(fig) {
-  const g = new THREE.Group(); g.scale.setScalar(0.17); fig.add(g);
-  const former = [];
-  for (let r = 0; r < 2; r++) for (let i = 0; i < 6 - r; i++) {
-    const x = -1.5 + i * 0.6 + r * 0.3, y = 0.94 + r * 0.42, z = 0.5 - r * 0.8;
-    former.push(kedja([[x, y + 0.12, z, 0.16], [x, y + 0.6, z, 0.12, 1.1], [x, y + 0.98, z, 0.09, 1.6]], { k: 0.03, del: r ? 'bak' : 'fram' }), kedja([[x, y + 1.1, z, 0.04], [x, y + 1.24, z, 0.075, 0.9], [x, y + 1.29, z, 0.075, 0.9]], { k: 0.02, del: 'huvud' }));
-  }
-  former.push(platta([1.5, 0.21, 0.35], { pos: [0, 1.15, -0.3], r: 0.02, del: 'trappa' }));
-  return skulpt(g, { former, farger: { fram: 0x74473a, bak: 0x4c5d73, huvud: HUVUD, trappa: 0xa89a7c }, steg: 0.034 });
-}
 
 export const djur = {
   // Kokopporna: en fläckig mjölkko (Jenners vaccin kom från kokoppor)
