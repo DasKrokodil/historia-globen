@@ -58,12 +58,13 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
     const skylt = etikett(at, text(l.name), (samtidigt || ungefar) && smal() ? null : nar, { dx: l.side === 'west' ? -10 : 10, dy: l.dy ?? -12, ungefar: false, punkt });
     skylt.tack(true); skylt.tand(true);
     return { i, start, slut: Math.max(slut, start + TONA), slackt: samtidigt ? Math.max(tidForAr(tr.years, till), start + KVAR) : Infinity, // Infinity: händelsen pågår när fönstret är slut
-      delar, skylt, namn: text(l.name), nar, at, kvar: l.keep };
+      delar, skylt, namn: text(l.name), nar, at, text: ungefar && smal() ? text(l.name) : `${text(l.name)} ${nar}`,
+      kvar: liten => l.keep === 'all' || (l.keep === 'wide' && !liten) || (!samtidigt && id === post.event) }; // seriens egen plats har alltid sin skylt i slutbilden, för där står figuren
   });
   const sist = Math.max(...platser.map(p => p.start), samtidigt ? tr.years.at(-1)[0] - KVAR : 0) + KVAR;
   // 3D-figurerna (#4904): bara i serien, där en plats i taget är den senaste. I samtidighet lyser flera på en gång
   const figurer = samtidigt ? null : seriefigurer({ globe, grupp, data, smal, s, ruta: s && [(vast - ost) / 2, (syd - nord) / 2, (ost - vast) / 2, (nord - syd) / 2], slut: { id: post.event, start: Math.min(sist, post.duration - 900) },
-    platser: platser.map((p, i) => ({ id: post.events[i], at: p.at, start: p.start, vast: namnen[post.events[i]].side === 'west', dy: namnen[post.events[i]].dy ?? -12, text: `${p.namn} ${p.nar}`, kvar: p.kvar })) });
+    platser: platser.map((p, i) => ({ id: post.events[i], at: p.at, start: p.start, vast: namnen[post.events[i]].side === 'west', dy: namnen[post.events[i]].dy ?? -12, text: p.text, kvar: p.kvar })) });
 
   return {
     egenKlocka: true,
@@ -81,7 +82,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
         vag.material.opacity = ms >= p.start ? inne * 0.9 * (1 - ny) : 0;
         // De senaste platserna har skylt; när alla är tända står några få kvar, som årtal att jämföra
         const senaste = tanda.indexOf(p) >= tanda.length - (samtidigt ? tanda.length : smal() ? 1 : SENASTE) && ms >= p.start && ms < (samtidigt && !smal() ? Math.max(p.slackt, p.start + KVAR) : p.start + KVAR); // samtidighet på bred skärm: skylten står så länge händelsen pågår
-        p.skylt.visa(inne > 0.5 && (ms >= sist ? p.kvar === 'all' || (p.kvar === 'wide' && !smal()) : senaste));
+        p.skylt.visa(inne > 0.5 && (ms >= sist ? p.kvar(smal()) : senaste));
       }
       figurer?.rita(ms, px, inne);
       return formatYear(Math.floor(arVid(tr.years, ms) + 1e-6));
