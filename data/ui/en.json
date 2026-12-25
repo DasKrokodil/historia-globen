@@ -1990,6 +1990,8 @@
   "prova.figurer.type.zulu-warrior": "Zulu warrior",
   "prova.figurer.type.gurkha": "Gurkha",
   "prova.figurer.type.janissary": "Janissary",
+  "prova.figurer.wanderer": "Traveller designs:",
+  "prova.figurer.wandererOption": "Traveller, design {letter}",
   "prova.musik.heading": "Music",
   "prova.musik.performer": "Performed by {performer}",
   "prova.musik.excerpt": "excerpt, {n} seconds",
