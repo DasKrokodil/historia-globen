@@ -107,17 +107,6 @@ export function uppfinningarB({ stenDel, lada, stolpe, halvklot }) {
           stenDel(g, lada(b, hh, 0.04), SVART, dx, h - 0.17 + dy, 0.16, false);
       });
     },
-    // Telegrafen: telegrafnyckel på träplatta
-    'telegraph-key'(fig) {
-      stenDel(fig, lada(1.2, 0.14, 0.5), TRA, 0, 0.07, 0);
-      for (const z of [-0.13, 0.13]) stenDel(fig, lada(0.12, 0.3, 0.05), MASSING, -0.05, 0.29, z);
-      ror(fig, [-0.05, 0.38, -0.17], [-0.05, 0.38, 0.17], 0.03, JARN);
-      ror(fig, [-0.48, 0.34, 0], [0.4, 0.48, 0], 0.045, MASSING);
-      stenDel(fig, stolpe(0.045, 0.045, 0.12, 8), JARN, 0.4, 0.55, 0);
-      stenDel(fig, stolpe(0.15, 0.17, 0.11, 14), SVART, 0.4, 0.66, 0);
-      stenDel(fig, stolpe(0.07, 0.08, 0.14, 10), MASSING, 0.3, 0.21, 0);
-      for (const x of [-0.45, 0.52]) stenDel(fig, stolpe(0.06, 0.06, 0.16, 10), MASSING, x, 0.2, 0);
-    },
     // Listers antiseptik: sprayflaska med slang och bälgboll
     'spray-bottle'(fig) {
       sockel(fig, 1.1, 0.4);

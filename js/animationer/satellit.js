@@ -7,6 +7,7 @@ import { t as text, formatDate } from '../model.js';
 import { kl, mjuk, satellitVid, jordvridning, bitarUtanDatumlinje } from './bana.js';
 import { kurva, spar } from './kropp.js';
 import { figur, harFigur } from '../figurer-rymd-och-teknik.js';
+import { satelliter as omritade } from '../figurer-satelliter.js';
 
 const JORD = 6378, LAGT = 600; // jordens radie i km; en bana med kortare varv än så (minuter) räknas som låg
 export const FART = 0.032;     // de låga banornas tidsskala: minuter per millisekund
@@ -22,6 +23,8 @@ export function delar(rows, steps, duration) {
     return { rad, fran, till, fart: varv < LAGT ? FART : varv / (duration - fran - VANTA - 2000) };
   });
 }
+/** En figur ur js/figurer-satelliter.js byggs i steg och hänger högt över marken: bygg den klart och lägg dess mitt i nollpunkten, där satelliten är. */
+const hel = bygg => fig => { for (const _ of bygg(fig)); const mitt = new THREE.Box3().setFromObject(fig).getCenter(new THREE.Vector3()); for (const del of fig.children) del.position.sub(mitt); };
 /** Raden som ett objekt för satellitVid. */
 export const bana = ([, , , lat, lon, lagst, hogst, lutning, varv]) => ({ lat, lon, lagst, hogst, lutning, varv });
 
@@ -39,11 +42,12 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
     const kant = new THREE.Mesh(new THREE.SphereGeometry(1.5, 20, 14), new THREE.MeshBasicMaterial({ color: farg('--lamp'), transparent: true, side: THREE.BackSide }));
     const nr = places.find(p => p.row === i), lod = hog ? new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1, 8), new THREE.MeshBasicMaterial({ color: farg('--lamp'), transparent: true, opacity: 0 })) : null;
     // 3D-figuren ur händelsens fält figure (#4904); saknas den syns en kula
-    const fig = harFigur(handelser[i]?.figure) ? figur(handelser[i].figure) : null;
+    const form = handelser[i]?.figure, fig = harFigur(form) ? figur(form) : Object.hasOwn(omritade, form ?? '') ? figur(form, { bygg: hel(omritade[form]) }) : null;
     grupp.add(ring, ...(fig ? [fig] : [kula, kant]));
     if (lod) grupp.add(lod);
+    const klot = Object.hasOwn(omritade, handelser[i]?.figure ?? ''); // utan långa spröt: ritas mindre
     const prover = Array.from({ length: 61 }, (_, k) => punkt(b, b.varv * k / 60));
-    return { ...d, b, hog, storst, nara, langt, ring, kula, kant, fig, lod, prover, lapp: etikett([b.lon, b.lat], text(nr.name), String(d.rad[0]), { rymd: true, ungefar: false, mitt: true, dy: nr.dy }), upptill: nr.dy < 0 };
+    return { ...d, b, hog, storst, nara, langt, ring, kula, kant, fig, klot, lod, prover, lapp: etikett([b.lon, b.lat], text(nr.name), String(d.rad[0]), { rymd: true, ungefar: false, mitt: true, dy: nr.dy }), upptill: nr.dy < 0 };
   });
   const sista = satelliter.at(-1);
   /** Satellitens tid i minuter vid ms, från dess start. */
@@ -54,7 +58,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
 
   const STORLEK = () => (smal() ? 46 : 58); // figurernas mått i pixlar; de låga har långa, tunna spröt och ritas större
   const scen = {
-    egenKlocka: true, utanSken: true,
+    egenKlocka: true, utanSken: true, kortRuta: satelliter.length === 1,
     rita(ms) {
       const denna = nu(ms), far = ute(ms), px = globe._pxWorld();
       const k = scen.kamera(ms), uppat = latLonToVec3(k.lat + 90, k.lon).normalize(); // uppåt i bilden
@@ -76,7 +80,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
           const [lo2, la2] = satellitVid(s.b, tid + 0.5), fram = latLonToVec3(la2, lo2 - jordvridning(tid), p.length()).sub(p).normalize(), upp = s.hog ? uppat.clone() : p.clone().normalize();
           const x = fram.addScaledVector(upp, -fram.dot(upp)).normalize();
           s.fig.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, upp, x.clone().cross(upp)));
-          s.fig.position.copy(p); s.fig.scale.setScalar(STORLEK() * (s.hog ? 1 : 1.55) * px); s.fig.tona(syns ? kvar : 0);
+          s.fig.position.copy(p); s.fig.scale.setScalar(STORLEK() * (s.hog ? 1 : s.klot ? 0.8 : 1.55) * px); s.fig.tona(syns ? kvar : 0);
         }
         if (s.lod) { // linjen rakt ner till platsen som satelliten står över
           const mark = p.clone().setLength(R), l = p.clone().sub(mark);

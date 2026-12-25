@@ -44,6 +44,10 @@ export function latLonToVec3(lat, lon, r = R) {
 const landPaths = new WeakMap();
 const scaledPaths = new WeakMap(); // landets bana skalad olika i öst–väst och nord–syd (regionvyn, #1641): { kx, ky, path }
 
+/** Extra ritning ovanpå landets fyllning, före kusten: provläget Relief (#4966, js/prov-relief.js). Utan provet är den tom. */
+let landDecor = null;
+export function setLandDecor(draw) { landDecor = draw; }
+
 /**
  * Ritar grundkartan (hav, gradnät, land) på en ekvirektangulär bild som är W × H stor. Delas av hela bilden
  * (Globe.drawBase) och av detaljutsnittet vid inzoomning (globe-detail.js), som ritar samma karta i en mycket
@@ -83,6 +87,7 @@ export function paintBase(ctx, W, H, land, widths = {}) {
     const scaled = cached.path;
     ctx.fillStyle = '#cdb88d';
     ctx.fill(scaled);
+    landDecor?.(ctx, W, H, land, widths);
     ctx.strokeStyle = 'rgba(80,58,25,0.55)'; ctx.lineWidth = coast;
     ctx.stroke(scaled);
     return;
@@ -91,6 +96,12 @@ export function paintBase(ctx, W, H, land, widths = {}) {
   ctx.scale(W / land.width, H / land.height);
   ctx.fillStyle = '#cdb88d';
   ctx.fill(path);
+  if (landDecor) {
+    ctx.save();
+    ctx.scale(land.width / W, land.height / H); // tillbaka till bildpunkterna i W × H
+    landDecor(ctx, W, H, land, widths);
+    ctx.restore();
+  }
   ctx.strokeStyle = 'rgba(80,58,25,0.55)'; ctx.lineWidth = coast * land.width / W;
   ctx.stroke(path);
   ctx.restore();

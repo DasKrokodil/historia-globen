@@ -46,6 +46,8 @@ const HUVUD = {
   keps: () => [plagg([[1.31, 0.081, 0.092], [1.385, 0.079, 0.088], [1.4, 0.06, 0.066]], { del: 'hatt' }), platta([0.05, 0.005, 0.034], { r: 0.004, pos: [0, 1.313, 0.112], rot: [0.25, 0, 0], del: 'rem' })],
   cylinder: () => [plagg([[1.31, 0.079, 0.089], [1.5, 0.088, 0.096], [1.51, 0.08, 0.086]], { del: 'hatt' }), platta([0.05, 0.005, 0.034], { r: 0.004, pos: [0, 1.313, 0.112], rot: [0.25, 0, 0], del: 'rem' })],
   stal: () => [plagg([[1.29, 0.105, 0.125], [1.32, 0.09, 0.104], [1.38, 0.076, 0.086], [1.415, 0.03, 0.034]], { del: 'hatt' })],
+  fat: () => [plagg([[1.315, 0.142, 0.156], [1.332, 0.12, 0.134], [1.345, 0.088, 0.1], [1.39, 0.07, 0.08], [1.415, 0.03, 0.034]], { del: 'hatt' })],
+  rund: () => [plagg([[1.29, 0.094, 0.11], [1.33, 0.09, 0.103], [1.39, 0.072, 0.082], [1.42, 0.03, 0.034]], { del: 'hatt' })],
   har: () => [plagg([[1.3, 0.074, 0.08, 0, -0.012], [1.36, 0.075, 0.08, 0, -0.01], [1.4, 0.04, 0.045]], { del: 'hatt' })],
 };
 const VAPEN = {
@@ -179,6 +181,64 @@ function kanon(b) {
   for (const s of [-1, 1]) { b.lagg(new THREE.TorusGeometry(0.3, 0.032, 6, 22), 0x5a4532, { pos: [s * 0.2, 0.33, 0], rot: [0, Math.PI / 2, 0] }); for (let i = 0; i < 6; i++) { const v = i / 6 * TAU; b.stav([s * 0.2, 0.33, 0], [s * 0.2, 0.33 + Math.cos(v) * 0.29, Math.sin(v) * 0.29], 0.014, 0x5a4532); } }
 }
 
+/** Trirem: smalt skrov med ramm i vattenlinjen, tre rader åror, uppsvängd akter. dack: hela däcket täckt och högre, med sköldar längs relingen. */
+function trirem(b, dack) {
+  const h = dack ? 0.018 : 0;
+  skrov(b, [[-0.5, 0.012, 0.03, 0.17], [-0.42, 0.045, -0.02, 0.12], [-0.2, 0.062, -0.035, 0.105 + h], [0.2, 0.062, -0.035, 0.105 + h], [0.42, 0.036, -0.03, 0.115 + h], [0.5, 0.008, -0.01, 0.13]], (x, y) => (y > 0.075 ? F(SIDA) : y < 0.02 ? 0x3d3129 : TRA), dackton());
+  b.stav([0, 0.005, 0.44], [0, 0.0, 0.6], 0.02, 0x9a7a3a, 0.012); // rammen
+  for (const s of [-1, 1]) b.lagg(new THREE.SphereGeometry(0.012, 8, 6), 0xe9e2d0, { pos: [s * 0.024, 0.085, 0.455] });
+  let q = [0, 0.13, -0.47]; for (const p of [[0, 0.21, -0.53], [0, 0.27, -0.52], [0, 0.3, -0.47]]) { b.stav(q, p, 0.014, TRA2, 0.01); q = p; }
+  if (!dack) b.stav([0, 0.12, 0.49], [0, 0.2, 0.5], 0.012, TRA2, 0.008);
+  for (const [y, ut, fas] of [[0.045, 0.1, 0], [0.07, 0.125, 0.008], [0.095, 0.15, 0.016]]) for (let i = 0; i < 16; i++) for (const s of [-1, 1]) { const z = -0.34 + i * 0.045 + fas; b.stav([s * 0.058, y, z], [s * (0.058 + ut), 0.0, z - 0.035], 0.0032, TRA2, 0.0042); }
+  if (dack) for (let i = 0; i < 9; i++) for (const s of [-1, 1]) b.lagg(new THREE.CylinderGeometry(0.02, 0.02, 0.006, 10), i % 2 ? 0xb9a884 : F(SIDA), { pos: [s * 0.064, 0.14, -0.28 + i * 0.07], rot: [0, 0, Math.PI / 2] });
+  for (const z of [-0.2, 0, 0.2]) { b.stav([0.02, 0.1 + h, z], [0.02, 0.165 + h, z], 0.011, F(SIDA), 0.009); b.lagg(new THREE.SphereGeometry(0.0095, 8, 6), HUD, { pos: [0.02, 0.177 + h, z] }); }
+}
+/** Band med hjul på var sida. l: längd, h: höjd, x: läge i sidled, b0: bredd. */
+function band(b, l, h, x, b0) {
+  for (const s of [-1, 1]) {
+    lada(b, [s * x, h * 0.5, 0], [b0, h, l * 0.76], (px, y, z) => (Math.abs(y) > h * 0.4 ? (((z * 30) % 1 + 1) % 1 < 0.35 ? 0x26241f : 0x45413a) : 0x34312b));
+    for (const e of [-1, 1]) b.lagg(new THREE.CylinderGeometry(h * 0.5, h * 0.5, b0, 12), 0x3a372f, { pos: [s * x, h * 0.5, e * l * 0.38], rot: [0, 0, Math.PI / 2] });
+    for (let i = 0; i < 6; i++) b.lagg(new THREE.CylinderGeometry(h * 0.3, h * 0.3, b0 * 1.08, 10), 0x6d675a, { pos: [s * x, h * 0.32, (i / 5 - 0.5) * l * 0.7], rot: [0, 0, Math.PI / 2] });
+  }
+}
+/** Stridsvagn med nosen mot +z. hog: hög vagn med rundat torn och snedställd front, annars låg med kantigt torn. */
+function stridsvagn(b, hog) {
+  const f = F(SIDA), m = (x, y, z) => (Math.abs(((z * 7) % 1 + 1) % 1 - 0.5) > 0.47 ? 0x3a372f : f);
+  band(b, 1, 0.17, 0.19, 0.075);
+  if (hog) {
+    lada(b, [0, 0.21, -0.06], [0.45, 0.15, 0.76], m); lada(b, [0, 0.2, 0.36], [0.44, 0.03, 0.24], f, [0.85, 0, 0]); lada(b, [0, 0.12, 0.42], [0.3, 0.12, 0.08], f);
+    b.lagg(new THREE.CylinderGeometry(0.135, 0.165, 0.13, 14, 2), f, { pos: [0, 0.35, 0.02] }).lagg(new THREE.SphereGeometry(0.135, 14, 6, 0, TAU, 0, Math.PI / 2).scale(1, 0.3, 1), f, { pos: [0, 0.415, 0.02] });
+    b.stav([0, 0.355, 0.16], [0, 0.365, 0.52], 0.024, 0x4a463c, 0.017); lada(b, [0, 0.35, 0.17], [0.13, 0.09, 0.05], f);
+  } else {
+    lada(b, [0, 0.185, -0.02], [0.43, 0.09, 0.84], m); lada(b, [0, 0.24, -0.02], [0.32, 0.05, 0.56], m); lada(b, [0, 0.13, 0.42], [0.3, 0.1, 0.1], f, [-0.4, 0, 0]);
+    lada(b, [0, 0.325, 0.0], [0.24, 0.12, 0.27], f); lada(b, [0, 0.32, 0.16], [0.18, 0.1, 0.07], f, [-0.25, 0, 0]);
+    b.lagg(new THREE.CylinderGeometry(0.05, 0.055, 0.045, 10), f, { pos: [0, 0.405, -0.07] }).stav([0, 0.325, 0.18], [0, 0.33, 0.48], 0.018, 0x4a463c, 0.013);
+  }
+}
+/** En sittande eller stående rad människor i en båt: hjälm och axlar. */
+const folk = (b, rader, y) => { for (const [x, z] of rader) { b.stav([x, y - 0.05, z], [x, y + 0.02, z], 0.026, F(SIDA), 0.022); b.lagg(new THREE.SphereGeometry(0.021, 8, 6), HUD, { pos: [x, y + 0.04, z] }).lagg(new THREE.SphereGeometry(0.027, 9, 5, 0, TAU, 0, Math.PI / 2), 0x565a44, { pos: [x, y + 0.043, z] }); } };
+/** Landstigningsbåt: öppen låda med ramp i fören. */
+function landstigningsbat(b) {
+  const f = 0x6a7078;
+  skrov(b, [[-0.5, 0.13, 0.0, 0.17], [-0.3, 0.15, -0.04, 0.16], [0.2, 0.15, -0.04, 0.17], [0.46, 0.14, 0.0, 0.2]], f, 0x4f4a40);
+  for (const s of [-1, 1]) lada(b, [s * 0.145, 0.19, 0.0], [0.014, 0.07, 0.92], (x, y) => (y > 0.012 ? F(SIDA) : f)); lada(b, [0, 0.15, 0.47], [0.28, 0.2, 0.02], (x, y) => (Math.abs(((y * 22) % 1 + 1) % 1) < 0.2 ? 0x4c5158 : f), [-0.18, 0, 0]);
+  lada(b, [0, 0.2, -0.38], [0.24, 0.09, 0.16], f); const r = []; for (let i = 0; i < 6; i++) for (const x of [-0.08, 0, 0.08]) r.push([x + 0.01 * (i % 2), 0.32 - i * 0.1]); folk(b, r, 0.2);
+}
+/** Amfibietraktor: hög sluten låda på band som både går i vatten och på land. */
+function amfibietraktor(b) {
+  band(b, 1, 0.24, 0.2, 0.09); lada(b, [0, 0.23, -0.02], [0.36, 0.26, 0.8], (x, y) => (y > 0.07 ? F(SIDA) : 0x60665c)); lada(b, [0, 0.27, 0.42], [0.34, 0.03, 0.24], 0x60665c, [0.75, 0, 0]);
+  const r = []; for (let i = 0; i < 5; i++) for (const x of [-0.09, 0.09]) r.push([x, 0.24 - i * 0.12]); folk(b, r, 0.38);
+}
+/** Örlogsfartyg från mitten av 1900-talet: smalt skrov, två skorstenar, kanontorn för och akter. */
+function jagare(b) {
+  const f = 0x7d858b, m = 0x5a6167;
+  skrov(b, [[-0.5, 0.03, 0.0, 0.05], [-0.35, 0.048, -0.02, 0.055], [0, 0.052, -0.025, 0.06], [0.25, 0.04, -0.02, 0.08], [0.5, 0.004, 0.01, 0.1]], (x, y) => (y < 0.008 ? 0x3d3f42 : f), dackton());
+  lada(b, [0, 0.095, 0.1], [0.07, 0.07, 0.14], f); lada(b, [0, 0.14, 0.12], [0.055, 0.03, 0.07], f); lada(b, [0, 0.08, -0.08], [0.06, 0.04, 0.24], f);
+  for (const z of [0.01, -0.12]) b.stav([0, 0.09, z], [0, 0.18, z - 0.012], 0.02, m);
+  for (const [z, y, s] of [[0.33, 0.1, 1], [0.24, 0.115, 1], [-0.26, 0.075, -1], [-0.35, 0.07, -1]]) { lada(b, [0, y, z], [0.045, 0.03, 0.05], f); for (const x of [-0.01, 0.01]) b.stav([x, y, z + s * 0.02], [x, y + 0.012, z + s * 0.08], 0.005, m); }
+  b.stav([0, 0.15, 0.08], [0, 0.31, 0.06], 0.006, m, 0.004); b.stav([-0.04, 0.26, 0.065], [0.04, 0.26, 0.065], 0.003, m); vimpel(b, [0, 0.31, 0.06], 0.08, 0.045);
+}
+
 /**
  * Typerna. hojd och gap är i skissens enheter (slagets bredd är cirka 100), matt är formens höjd i egna enheter. skott: arrow, spear, musket, rifle,
  * cannon eller gun; rider: hästens ben rör sig; stilla: går aldrig; bygg får (figur) och ger en generator eller fyller ett Foremal.
@@ -204,6 +264,22 @@ export const FIGURER = {
   'paddle-steamer': { ...FARTYG, hojd: 7.4, gap: 11, matt: 0.6, skott: 'cannon', mynning: 0.25, rokare: [0, 0.34], bygg: (f, b) => angare(b, true) },
   'screw-steamer': { ...FARTYG, hojd: 6.6, gap: 10, matt: 0.6, skott: 'cannon', mynning: 0.25, rokare: [0, 0.34], bygg: (f, b) => angare(b, false) },
   'gun-barge': { ...FARTYG, hojd: 2.1, gap: 6, matt: 0.24, skott: 'cannon', mynning: 0.7, bygg: (f, b) => chata(b) },
+  // Salamis
+  'greek-trireme': { ...FARTYG, hojd: 4.4, gap: 6.2, matt: 0.3, bygg: (f, b) => trirem(b, false) },
+  'persian-trireme': { ...FARTYG, hojd: 4.4, gap: 6.2, matt: 0.3, bygg: (f, b) => trirem(b, true) },
+  // Gettysburg
+  'union-foot': { ...SOLD, skott: 'musket', bygg: f => soldat(f, { hatt: 'keps', hattfarg: 0x2c3444, rock: [0.62, 0.165, SIDA], ben: 0x7f93a8, vad: 0x7f93a8, sko: 0x2c2723, vapen: 'gevar', packning: 0x3a332c, sikte: true }) },
+  'confederate-foot': { ...SOLD, skott: 'musket', bygg: f => soldat(f, { hatt: 'brattad', hattfarg: 0x6d5a44, rock: [0.62, 0.165, 0x8d8a7e], balte: SIDA, ben: 0x8a7a60, vad: 0x8a7a60, sko: 0x3a3028, vapen: 'gevar', packning: SIDA, sikte: true }) },
+  // El Alamein
+  'dish-helmet-foot': { ...SOLD, skott: 'rifle', bygg: f => soldat(f, { hatt: 'fat', hattfarg: 0x8d8468, rock: [0.66, 0.155, SIDA], ben: SIDA, vad: 0x9a9072, sko: 0x3a3028, vapen: 'gevar', packning: 0x8a7f62, sikte: true }) },
+  'steel-helmet-foot': { ...SOLD, skott: 'rifle', bygg: f => soldat(f, { hatt: 'stal', hattfarg: 0x5f6250, rock: [0.64, 0.155, SIDA], ben: SIDA, vad: 0x3a342c, sko: 0x2c2723, vapen: 'gevar', packning: 0x6a604a, sikte: true }) },
+  'tall-tank': { hojd: 4.6, gap: 8.5, matt: 0.45, skott: 'gun', mynning: 0.52, bygg: (f, b) => stridsvagn(b, true) },
+  'low-tank': { hojd: 4.2, gap: 8.5, matt: 0.43, skott: 'gun', mynning: 0.48, bygg: (f, b) => stridsvagn(b, false) },
+  // Inchon
+  'round-helmet-foot': { ...SOLD, skott: 'rifle', bygg: f => soldat(f, { hatt: 'rund', hattfarg: 0x5c5f46, rock: [0.66, 0.155, SIDA], ben: SIDA, vad: 0x857b5e, sko: 0x3a3028, vapen: 'gevar', packning: 0x6a6448, sikte: true }) },
+  'landing-craft': { ...FARTYG, hojd: 2.7, gap: 7, matt: 0.26, bygg: (f, b) => landstigningsbat(b) },
+  'landing-tractor': { ...FARTYG, hojd: 3.4, gap: 6.5, matt: 0.42, bygg: (f, b) => amfibietraktor(b) },
+  destroyer: { ...FARTYG, hojd: 5.6, gap: 9, matt: 0.31, skott: 'cannon', mynning: 0.3, bygg: (f, b) => jagare(b) },
   'field-gun': { hojd: 3, gap: 5, matt: 0.7, stilla: true, skott: 'cannon', mynning: 0.8, bygg: (f, b) => kanon(b) },
 };
 

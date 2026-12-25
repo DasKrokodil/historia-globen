@@ -58,11 +58,11 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Skuggan av en pinne på två platser (byggd) | `skugga` | latitud, longitud, del av varvet, avstånd | vinkeln eller delen av varvet, och avståndet | Eratosthenes cirka 240 f.Kr. |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
 | Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346, Nagashino 1575, Isandlwana 1879, Midway 1942 |
-| Slag i tidsålderns bildstil (byggd) | `slagfalt` | samma som `strid` | samma som `strid`, och hur trupperna såg ut | Cannae 216 f.Kr., Hattin 1187, Hansan 1592, Riachuelo 1865 |
+| Slag i tidsålderns bildstil (byggd) | `slagfalt` | samma som `strid` | samma som `strid`, och hur trupperna såg ut | Cannae 216 f.Kr., Salamis 480 f.Kr., Hattin 1187, Hansan 1592, Gettysburg 1863, Riachuelo 1865, El Alamein 1942, Inchon 1950 |
 | Platser i årsordning, utan vägar (byggd) | `serie` | ingen, se nedan | händelser som redan har källor | Kvinnlig rösträtt 1869–2015 |
 | Samma tid på flera håll (byggd) | `samtidighet` | ingen, se nedan | händelser som redan har källor | 1000–1300, 2700–2300 f.Kr., musik 1916–1917 |
 | Spridning från plats till plats (byggd) | `spridning` | månad, latitud, longitud, från vilken rad, precision, föreslaget ursprung | platser med år eller månad, och varifrån smittan kom när det är känt | Digerdöden, Spanska sjukan, Justinianska pesten, papperets väg, de första webbservrarna |
-| Radiosignal mellan två platser (byggd) | `signal` | avsändarens och mottagarens latitud och longitud | båda platserna och dagen | Marconis signal över Atlanten 1901 |
+| Meddelande mellan två platser (byggd) | `signal` | avsändarens och mottagarens latitud och longitud | båda platserna och dagen | Marconis signal över Atlanten 1901, Morse 1844, Chappes optiska telegraf 1794 |
 
 **Mellan två belagda punkter** får scenen dra en rak eller mjuk linje, men då ska `caption` säga att vägen mellan punkterna är förenklad. En våg får ritas som en cirkel bara om `caption` säger det; verkliga tsunamivågor bromsas av havsbottnen och böjer runt land. Finns bara en ungefärlig uppgift visas ett spann, inte ett exakt läge.
 
@@ -205,6 +205,7 @@ Tre ljuspunkter, bokstaven S i morse, går gång på gång från avsändaren til
 - `play` är millisekunderna då den första signalen går och den sista senast är framme. Hur många som hinner gå räknar scenen ut (`signalVid` i `bana.js`).
 - Vägen är alltid streckad: den visar bara varifrån och vart, och hos Marconi är mottagningen dessutom omstridd. Skriv det i `caption`, och att farten är saktad: på riktigt tar det en hundradels sekund över Atlanten.
 - Är det omstritt om signalen togs emot, skriv det i stegen också, inte bara i `caption`.
+- **Andra meddelanden** (#4964): Morse 1844 och Chappe 1794 är förlagorna. `received` när källorna är eniga om att meddelandet kom fram: då är linjen hel och mottagarens skylt tänds. `pulses: 1` är en punkt för hela meddelandet. `reply` är svaret åt andra hållet. `receiver` är mottagarens 3D-figur; avsändarens är händelsens `figure`. `frame` visar ett litet område, som i `rutt`.
 
 ## Bältet: `balte`
 Ett moln som driver runt jorden och blir ett bälte, som en jämn grå slöja. Pinatubo 1991 är förlagan.

@@ -365,6 +365,181 @@
     {"id": "wp-atakebune", "title": "Atakebune – Wikipedia", "url": "https://en.wikipedia.org/wiki/Atakebune", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
     {"id": "wp-turtle-ship", "title": "Turtle ship – Wikipedia", "url": "https://en.wikipedia.org/wiki/Turtle_ship", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
     {"id": "palermo-riachuelo-2023", "title": "Pablo Palermo, La batalla de Riachuelo, Revista de Historia Naval 160 (2023), s. 109–142 – Instituto de Historia y Cultura Naval", "url": "https://armada.defensa.gob.es/archivo/mardigitalrevistas/rhn/2023/160/4art.labatalladelriachuelo.pdf", "license": "Bara länkad, ingen text kopierad", "checked": "2026-12-25"},
+    {
+      "id": "awm-el-alamein-80",
+      "title": "Craig Tibbitts, El Alamein 80 years on, Wartime 101 – Australian War Memorial",
+      "url": "https://www.awm.gov.au/wartime/101/elalamein-80-years-on",
+      "license": "CC BY-NC 3.0 AU, bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "nam-alamein",
+      "title": "Battle of Alamein – National Army Museum",
+      "url": "https://www.nam.ac.uk/explore/battle-alamein",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-m4-sherman",
+      "title": "M4 Sherman – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/M4_Sherman",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-panzer-iii",
+      "title": "Panzer III – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Panzer_III",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-brodie-helmet",
+      "title": "Brodie helmet – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brodie_helmet",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-stahlhelm",
+      "title": "Stahlhelm – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Stahlhelm",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-lcvp",
+      "title": "LCVP (United States) – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/LCVP_(United_States)",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-lvt",
+      "title": "Landing Vehicle Tracked – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Landing_Vehicle_Tracked",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "montross-canzona-inchon",
+      "title": "Lynn Montross och Nicholas Canzona, U.S. Marine Operations in Korea, vol. II: The Inchon-Seoul Operation – Project Gutenberg",
+      "url": "https://www.gutenberg.org/files/65008/65008-h/65008-h.htm",
+      "license": "Public domain i USA (statligt verk), bara länkad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "field-naval-operations-korea",
+      "title": "James A. Field Jr., History of United States Naval Operations: Korea, kap. 7",
+      "url": "https://permanent.fdlp.gov/websites/dodandmilitaryejournals/www.history.navy.mil/books/field/ch7b.htm",
+      "license": "Public domain i USA (statligt verk), bara länkad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ap-wolmido-2008",
+      "title": "Seoul probes civilian ‘massacre’ by U.S. forces – AP via NBC News, 2008",
+      "url": "https://www.nbcnews.com/id/wbna25999745",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "encykorea-incheon-sangnyuk",
+      "title": "인천상륙작전 (landstigningen vid Inchon) – Encyclopedia of Korean Culture",
+      "url": "https://encykorea.aks.ac.kr/Article/E0047085",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "kyeongin-wolmido-2023",
+      "title": "Kyeongin Ilbo om bombningen av Wolmi-do den 10 september 1950 (2023)",
+      "url": "https://www.kyeongin.com/article/1635561",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "segye-incheon-2023",
+      "title": "Segye Ilbo om landstigningen vid Inchon (2023)",
+      "url": "https://www.segye.com/newsView/20230926517731",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "herodotos-historier-bok-8",
+      "title": "Herodotos, Historia, bok 8, kap. 75–95 (Macaulays översättning) – Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/2456",
+      "license": "Public domain",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "aischylos-perserna-morshead",
+      "title": "Aischylos, Perserna, övers. E. D. A. Morshead (Four Plays) – Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/8714",
+      "license": "Public domain",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "diodoros-11-perseus",
+      "title": "Diodoros, Historiskt bibliotek 11.18–19 – Perseus",
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0084%3Abook%3D11%3Achapter%3D19",
+      "license": "CC BY-SA 3.0 US, bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-trireme",
+      "title": "Trireme – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trireme",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "nps-gettysburg-tilberg",
+      "title": "Frederick Tilberg, Gettysburg National Military Park (National Park Service 1954) – Project Gutenberg",
+      "url": "https://www.gutenberg.org/files/56209/56209-h/56209-h.htm",
+      "license": "Public domain",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "nps-gettysburg-background",
+      "title": "Essential Background: The Battle of Gettysburg – National Park Service",
+      "url": "https://www.nps.gov/gett/learn/education/classrooms/essential-background-the-battle-of-gettysburg.htm",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "abt-gettysburg",
+      "title": "Gettysburg – American Battlefield Trust",
+      "url": "https://www.battlefields.org/learn/civil-war/battles/gettysburg",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "abt-reasons-for-secession",
+      "title": "The Reasons for Secession – American Battlefield Trust",
+      "url": "https://www.battlefields.org/learn/articles/reasons-secession",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-picketts-charge",
+      "title": "Pickett’s Charge – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pickett%27s_Charge",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-union-uniforms",
+      "title": "Uniforms of the Union Army – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Uniforms_of_the_Union_Army",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-confederate-uniforms",
+      "title": "Uniforms of the Confederate States Armed Forces – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Uniforms_of_the_Confederate_States_Armed_Forces",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
     {"id": "thompson-war-in-paraguay-1869", "title": "George Thompson, The War in Paraguay (London 1869, s. 72–80) – Internet Archive", "url": "https://archive.org/details/cu31924073798666", "license": "Public domain", "checked": "2026-12-25"},
     { "id": "wp-battle-of-cannae", "title": "Battle of Cannae – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Cannae", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
     { "id": "wp-battle-of-zama", "title": "Battle of Zama – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Zama", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
@@ -13070,6 +13245,12 @@
     {"id": "cnrs-first-french-web-site", "title": "The Web turns 30: the CNRS behind the creation of the first French web site (CNRS)", "url": "https://www.cnrs.fr/en/press/web-turns-30-cnrs-behind-creation-first-french-web-site", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
     {"id": "inwx-first-website-domain", "title": "The Domain of the Very First Website – Domain History Part 3 (INWX)", "url": "https://www.inwx.de/en/blog/first-website-domain", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
     {"id": "wp-fermilab", "title": "Fermilab – Wikipedia", "url": "https://en.wikipedia.org/wiki/Fermilab", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "senate-morse-telegraph-capitol", "title": "“What Hath God Wrought”: Morse’s Telegraph in the Capitol (U.S. Senate)", "url": "https://www.senate.gov/artandhistory/senate-stories/morses-telegraph-in-the-capitol.htm", "license": "Public domain (USA:s federala myndighet)", "checked": "2026-12-25"},
+    {"id": "wp-mount-clare-shops", "title": "Mount Clare Shops – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mount_Clare_Shops", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "morsemad-vail-key", "title": "Vail Lever Correspondent (Morsemad)", "url": "http://www.morsemad.com/vail.htm", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "wp-lille", "title": "Lille – Wikipedia", "url": "https://en.wikipedia.org/wiki/Lille", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "nasa-telstar-era", "title": "Telstar Opened Era of Global Satellite Television (NASA)", "url": "https://www.nasa.gov/history/telstar-opened-era-of-global-satellite-television", "license": "Public domain (NASA)", "checked": "2026-12-25"},
+    {"id": "wp-cape-canaveral-lc-17", "title": "Cape Canaveral Launch Complex 17 – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cape_Canaveral_Launch_Complex_17", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
     {"id": "geonames-indien", "title": "GeoNames: Indien (IN.zip, orternas lägen)", "url": "https://download.geonames.org/export/dump/", "license": "CC BY 4.0", "checked": "2026-12-24"},
     {"id": "fhw-olympia-stadion", "title": "Topography of Ancient Olympia: Stadium – Foundation of the Hellenic World", "url": "https://www.fhw.gr/olympics/ancient/en/topo_stadium.html", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"}
   ]
