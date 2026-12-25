@@ -15,20 +15,30 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
+        "berriah-ain-jalut-2021",
+        "bse-leipzig-1813",
         "dday-story-what-is-d-day",
+        "dhm-lemo-volkerschlacht",
         "eh-battle-abbey-history",
         "historynet-kadesh",
         "hogman-uniformer-1600",
+        "hogman-uniformer-1800",
         "iwm-d-day-10-things",
         "iwm-d-day-beaches",
         "iwm-jutland-timeline",
         "iwm-what-was-jutland",
         "jacar-yalu-1894",
         "lex-karl-gustav-krigene",
+        "napoleon-empire-leipzig",
+        "napolun-infanteri",
         "natgeo-hittite-chariots",
+        "psr-rumanskt-infanteri",
         "schurger-lutzen-2015",
         "spalinger-kadesh-abydos",
-        "tacitus-poltava-1709"
+        "tacitus-poltava-1709",
+        "tepapa-hori-ngatai",
+        "ulanov-uranus",
+        "worldwar2-ro-stalingrad"
       ]
     },
     {
@@ -6916,6 +6926,7 @@
         "wp-mikael-agricola",
         "wp-mikulcice",
         "wp-military-history-of-liechtenstein",
+        "wp-military-mongol-empire",
         "wp-millicent-sa",
         "wp-milne-bay",
         "wp-mimbres-new-mexico",
@@ -7423,6 +7434,7 @@
         "wp-operation-searchlight",
         "wp-operation-solomon",
         "wp-operation-tail-wind",
+        "wp-operation-uranus",
         "wp-operation-uvda",
         "wp-operation-vistula",
         "wp-operation-yoav",
@@ -9043,6 +9055,7 @@
         "wp-tell-es-sultan",
         "wp-tell-fekheriye",
         "wp-tell-leilan",
+        "wp-telogreika",
         "wp-telstar-1",
         "wp-temple-inscriptions",
         "wp-temple-of-artemis",
@@ -11824,6 +11837,16 @@
       ]
     },
     {
+      "license": "Licens inte kontrollerad (bara länkad som källa, ingen text kopierad)",
+      "sourceIds": [
+        "boaru-stalingrad-2025",
+        "hoyer-leipzig-1813",
+        "ngai-te-rangi-deed-2013",
+        "prickett-gate-pa-2004",
+        "whakatau-ngai-te-rangi"
+      ]
+    },
+    {
       "license": "Licensen anges inte på sidan (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
         "harrison-cross-channel-attack-8"
@@ -12060,6 +12083,7 @@
         "breasted-kadesh-1903",
         "britannica-1911-cattaro",
         "brittiska-titanicutredningen-1912",
+        "cathcart-1812-1813",
         "citat-barak-coranderrk",
         "citat-cavendish-egen-varld",
         "citat-dante-skogen",
@@ -12937,6 +12961,7 @@
         "cook-journal-wharton-1893",
         "cook-king-three-voyages-1821",
         "cook-voyage-south-pole-1777",
+        "cowan-nz-wars-1922",
         "denham-1826-narrative-band-1",
         "dnb-bain",
         "dnb-cook",
@@ -13003,6 +13028,8 @@
         "loc-tanner-atlas-1844",
         "loc-wilkes-antarctica-1844",
         "major-select-letters-1870",
+        "maqrizi-quatremere",
+        "marco-polo-yule",
         "md-monumentregister",
         "md-museiregister",
         "md-sjalvstandighetsforklaring",
@@ -13091,7 +13118,8 @@
         "ws-zh-wulingchun-li-qingzhao",
         "wylde-modern-abyssinia",
         "xerez-markham-1872",
-        "yule-1858-mission-ava"
+        "yule-1858-mission-ava",
+        "ziemke-stalingrad-berlin"
       ]
     },
     {

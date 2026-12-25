@@ -88,14 +88,15 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
     e.gang.needsUpdate = e.liv.needsUpdate = e.skugga.instanceMatrix.needsUpdate = true; e.skugga.visible = syn > 0.02;
   }
 
-  // ---------- Föremål på marken: träd, tält, palissader, murar ----------
+  // ---------- Föremål på marken: träd, tält, palissader, murar. Med show finns de bara en del av tiden ----------
+  const tidvis = [];
   for (const t of T.terrain.filter(q => q.kind === 'prop')) {
     const B = ting(t.prop, S.sidor), geo = B.geo, m = new THREE.InstancedMesh(geo, stila(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), stil, {}), t.points.length);
     t.points.forEach(([x, y, v = 0, s = 1], i) => m.setMatrixAt(i, M.compose(laga(x, y), Q.setFromAxisAngle(UPP, -v * Math.PI / 180), SK.setScalar(B.hojd * s * E / B.matt * (/tree|bush|tent|house|cart|windmill/.test(t.prop) ? 0.62 : 0.8)))));
-    m.frustumCulled = false; m.renderOrder = 3; scen.add(m);
+    m.frustumCulled = false; m.renderOrder = 3; scen.add(m); if (t.show) tidvis.push([m, t.show]);
     if (S.linje[1]) { // konturen: samma form, något större, sedd från baksidan
       const k = new THREE.Mesh(), o = new THREE.InstancedMesh(geo.clone(), stila(new THREE.MeshBasicMaterial({ color: S.linje[0], side: THREE.BackSide }), stil, { gang: true, kontur: S.linje[1] * 0.45 * B.matt / 1.4 }), t.points.length);
-      o.geometry.setAttribute('aGang', new THREE.InstancedBufferAttribute(new Float32Array(t.points.flatMap(() => [0, 0, 1, 0])), 4)); o.geometry.setAttribute('aLiv', new THREE.InstancedBufferAttribute(new Float32Array(t.points.length * 4), 4)); o.instanceMatrix.copy(m.instanceMatrix); o.frustumCulled = false; o.renderOrder = 2; scen.add(o); k.geometry.dispose();
+      o.geometry.setAttribute('aGang', new THREE.InstancedBufferAttribute(new Float32Array(t.points.flatMap(() => [0, 0, 1, 0])), 4)); o.geometry.setAttribute('aLiv', new THREE.InstancedBufferAttribute(new Float32Array(t.points.length * 4), 4)); o.instanceMatrix.copy(m.instanceMatrix); o.frustumCulled = false; o.renderOrder = 2; scen.add(o); k.geometry.dispose(); if (t.show) tidvis.push([o, t.show]);
     }
   }
 
@@ -193,7 +194,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri, friK
   const rita = ms => { tid.value = ms / 1000; natt.value = T.night ? mjuk(T.night[0], T.night[0] + 1400, ms) * (1 - mjuk(T.night[1] - 1400, T.night[1], ms)) : 0; for (const e of enheter) ritaTrupp(e, ms); if (pilrader.length) ritaPilar(ms); ritaRok(ms); ritaPlymer(ms); };
   return {
     rita(ms) {
-      rita(ms);
+      rita(ms); for (const [m, [a, b]] of tidvis) m.visible = ms >= a && ms < b;
       const nara = slagvy(), v = nara && blick(ms); for (const l of skyltar) l.visa(ms > 2000 && !(nara && fasta.includes(l)) && !(nara && platser[skyltar.indexOf(l) - 3] !== undefined && Math.abs(platser[skyltar.indexOf(l) - 3] - v.x) > v.b / 2 - 5));
       return text(stegVid(T.times, ms).text);
     },
