@@ -4,18 +4,23 @@
 import { THREE, R } from './globe.js';
 
 export const MARK = R * 1.004;            // strax ovanför kartans lager (det högsta ligger på 1,0035)
-const LUTA = 1.35, MAX_LUTNING = 1.35;    // hur mycket en figur sedd rakt uppifrån reses mot skärmens uppåt, och taket i radianer
+const LUTA = 1.35, MAX_LUTNING = 1.5;     // hur mycket en figur sedd rakt uppifrån reses mot skärmens uppåt, och taket i radianer
+const SNETT = Math.tan(50 * Math.PI / 180); // på skärmen lutar en figur högst 50 grader från lodrätt (DasKrokodil 2026-12-25: 50–60)
 const mjuk = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 /**
- * Figurens uppåt. Vid klotets kant är det rakt ut från marken. Ju mer uppifrån platsen ses, desto mer reses figuren mot skärmens uppåt,
- * annars syns bara hjässan eller taket. Den lutar aldrig mer än MAX_LUTNING från normalen, så den ligger aldrig i marken.
+ * Figurens uppåt. Vid klotets kant är det rakt ut från marken, men på skärmen aldrig snedare än SNETT, så att ett högt torn inte
+ * ligger ner vid höger eller vänster kant. Ju mer uppifrån platsen ses, desto mer reses figuren mot skärmens uppåt,
+ * annars syns bara hjässan eller taket. Den lutar aldrig mer än MAX_LUTNING från
+ * normalen, så den ligger aldrig i marken (längst ner på klotet går det före SNETT).
  */
 export function staUpp(normal, mot, skarmUpp) {
   const snett = Math.sqrt(Math.max(0, 1 - normal.dot(mot) ** 2));
   const b = LUTA * (1 - mjuk(0.45, 1, snett)) + LUTA * Math.max(0, -normal.dot(skarmUpp)); // nedanför mitten pekar marken nedåt på skärmen
-  const upp = normal.clone().addScaledVector(skarmUpp, b).normalize(), v = upp.angleTo(normal);
-  if (v <= MAX_LUTNING) return upp;
+  const upp = normal.clone().addScaledVector(skarmUpp, b).normalize();
+  const y = upp.dot(skarmUpp), x = Math.sqrt(Math.max(0, 1 - y * y - upp.dot(mot) ** 2)); // på skärmen: uppåt och åt sidan
+  upp.addScaledVector(skarmUpp, Math.max(0, x / SNETT - y)).normalize();
+  if (upp.angleTo(normal) <= MAX_LUTNING) return upp;
   return normal.clone().applyAxisAngle(normal.clone().cross(upp).normalize(), MAX_LUTNING);
 }
 
