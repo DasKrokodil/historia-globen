@@ -117,18 +117,6 @@ export function restBygg({ stenDel, lada, stolpe, halvklot }) {
       for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, m = port(t, 0.045, 0.09, MORKT, Math.sin(a) * 0.137, 1.11, Math.cos(a) * 0.137); m.rotation.y = a; }
       cyl(t, 0.15, 0.15, 0.025, VITT, 0, 1.248, 0, 14);
     },
-    // Panamakanalen: ett lastfartyg i en sluss mellan två hav
-    'ship-lock'(fig) {
-      box(fig, 1.3, 0.04, 0.5, VATTEN, 0, 0.02, 0, false);
-      for (const z of [-0.22, 0.22]) { box(fig, 0.95, 0.17, 0.11, STEN, 0, 0.11, z); box(fig, 0.95, 0.03, 0.14, GRONT, 0, 0.21, z * 1.08); }
-      for (const x of [-0.45, 0.45]) for (const s of [-1, 1]) box(fig, 0.035, 0.17, 0.18, TRA, x, 0.11, s * 0.085).rotation.y = -s * Math.sign(x) * 0.45;
-      const skrov = platt(fig, [[-0.34, -0.09], [0.22, -0.09], [0.36, 0], [0.22, 0.09], [-0.34, 0.09]], 0.14, 0x2b2b30, 0, 0.11, 0);
-      skrov.geometry.rotateX(Math.PI / 2);
-      skrov.children.forEach(l => { l.geometry = new THREE.EdgesGeometry(skrov.geometry, 25); });
-      box(fig, 0.2, 0.09, 0.13, VITT, -0.13, 0.225, 0);
-      cyl(fig, 0.035, 0.035, 0.13, ROTT, -0.15, 0.33, 0, 10);
-      for (const x of [-0.27, 0.13]) cyl(fig, 0.008, 0.008, 0.32, MORKT, x, 0.34, 0, 5, false);
-    },
     // Ambumstenen: liten blank mörk stenfigur, sittande med lång nos och armar runt en rund kropp
     'ambum-figure'(fig) {
       const s = 0x4f4a44, m = 0x3b3732;
