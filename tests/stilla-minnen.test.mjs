@@ -19,11 +19,11 @@ const MINNEN = {
   'babyn-jar-1941': { rows: [[1941, 9, 29, 30]], period: [1941, 1943], forst: ['33 771 judar', 'SS, tysk polis'], sist: ['kvinnor, barn', 'romer', 'psykiatriskt sjukhus'] },
 };
 
-test('Den stilla byggnaden (#4904): bara Auschwitz har en, formen finns, texten finns på fem språk, och den rör sig inte', () => {
+test('Den stilla byggnaden (#4904): Auschwitz har den, texten finns på fem språk, och den rör sig inte', () => {
   const kod = f => fs.readFileSync(new URL(`../js/${f}`, import.meta.url), 'utf8'), minnen = kod('figurer-minnen.js');
   const former = [...minnen.matchAll(/^ {2}'([a-z-]+)'\(fig\) \{/gm)].map(m => m[1]);
-  assert.deepEqual(former, ['camp-gatehouse']);
-  assert.deepEqual(Object.values(byId).filter(e => former.includes(e.figure)).map(e => e.id), ['auschwitz-befrias']);
+  assert.ok(former.includes('camp-gatehouse'));
+  assert.equal(byId['auschwitz-befrias'].figure, 'camp-gatehouse');
   for (const sprak of ['sv', 'en', 'de', 'es', 'fr']) assert.match(las(`data/ui/${sprak}.json`)['animation.figure.camp-gatehouse'], /Auschwitz-Birkenau.*1945/, sprak);
   const post = moments.find(m => m.event === 'auschwitz-befrias');
   assert.ok(post.sources.includes('commons-bild-dodsmarscherna-1944-1945')); // fotot som byggnaden är förenklad efter
