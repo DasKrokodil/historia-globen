@@ -1,0 +1,63 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Theodor_Kittelsen_-_Forest_Troll_-_NG.K%26H.B.03222_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg/1280px-Theodor_Kittelsen_-_Forest_Troll_-_NG.K%26H.B.03222_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "troll.jpg",
+   "bytes": 1266896,
+   "sha256": "8e318e42b15bfeabd10ed2030db272f2a85a71fbe75cd0e9713fda34a7b565f4",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Theodor_Kittelsen_-_Forest_Troll_-_NG.K%26H.B.03222_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg/1280px-Theodor_Kittelsen_-_Forest_Troll_-_NG.K%26H.B.03222_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Theodor_Kittelsen_-_Huldra_-_The_Wood_Nymph_-_NG.K%26H.B.06921_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg/1280px-Theodor_Kittelsen_-_Huldra_-_The_Wood_Nymph_-_NG.K%26H.B.06921_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "huldra-2.jpg",
+   "bytes": 474686,
+   "sha256": "6d3d7712e0f2064b0de3d06c801751ebd9d75d1b36226d242c9ef918f8918996",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Theodor_Kittelsen_-_Huldra_-_The_Wood_Nymph_-_NG.K%26H.B.06921_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg/1280px-Theodor_Kittelsen_-_Huldra_-_The_Wood_Nymph_-_NG.K%26H.B.06921_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Ma_Tho_Am.jpg/1280px-Ma_Tho_Am.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "ammut.jpg",
+   "bytes": 238301,
+   "sha256": "09450b6651ccefa73269a64d4f00fe34fa21d86c5fe446a0732eef6da226b227",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Ma_Tho_Am.jpg/1280px-Ma_Tho_Am.jpg",
+   "datum": "2026-12-25"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=Kittelsen%20N%C3%B8kken&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=Sekien%20kappa&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=Skovgaard%20Maren&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=Theseus%20Minotaur%20kylix&prop=imageinfo&iiprop=url%7Csize%7Cmime%7Cextmetadata",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  }
+ ],
+ "stoppad": null
+}
