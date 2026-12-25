@@ -1057,6 +1057,181 @@
       "track": "data/animationer/de-sista-grottbjornarna.json"
     },
     {
+      "event": "homo-erectus-ngandong",
+      "type": "animation",
+      "scene": "omraden",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "rizal-2020-ngandong",
+        "curnoe-2025-gua-dagang",
+        "indriati-2011-solo-terrace",
+        "herries-2020-drimolen",
+        "malherbe-2025-cradle",
+        "hammond-2021-turkana",
+        "hatala-2016-ileret",
+        "berger-2017-naledi-evolution",
+        "ferring-2011-dmanisi",
+        "argue-2025-dmanisi",
+        "tattersall-2023-endokranial",
+        "tu-2026-yunxian",
+        "feng-2025-yunxian",
+        "pan-2022-gongwangling",
+        "finestone-2022-centralasien",
+        "husson-2022-java",
+        "matsuura-2020-sangiran",
+        "semaw-2020-gona",
+        "baab-2025-dan5",
+        "asfaw-2002-bouri",
+        "hublin-2026-casablanca",
+        "shen-2009-zhoukoudian",
+        "fu-2026-erectus-proteiner",
+        "westaway-2026-guangxi",
+        "guo-2019-yiyuan",
+        "xing-2014-hexian",
+        "baab-2013-kranier",
+        "curnoe-2011-kranier",
+        "lacruz-2013-ansikte",
+        "will-2017-kroppslangd",
+        "villmoare-2019-ileret",
+        "bastir-2022-brostkorg"
+      ],
+      "caption": {
+        "sv": "En tolkning av daterade fynd. Områdena är ungefärliga och inga gränser, och storleken har vi valt. Många platser är ett enda fynd, som lyser en stund efter sin tid så att det syns. Tomma ytor kan sakna fynd, inte människor. Figurens väg mellan platserna är en gissning. Forskarna är oense om fynden från Dmanisi och Yunxian hör till arten, om Yunxians ålder och om Java nåddes för cirka 1,8 eller 1,3 miljoner år sedan. Fynden från Casablanca hör troligen till arten. Slutbilden visar var de har funnits (vrid klotet för att se alla områden), inte var de fanns då, och kusten är dagens.",
+        "en": "An interpretation of dated finds. The areas are approximate and are not borders, and we chose their size. Many sites are a single find, which stays lit for a while after its time so that it can be seen. Empty areas may lack finds, not people. The figure’s route between the sites is a guess. Researchers disagree on whether the finds from Dmanisi and Yunxian belong to the species, on the age of Yunxian, and on whether Java was reached about 1.8 or 1.3 million years ago. The finds from Casablanca probably belong to the species. The final image shows where they once lived (turn the globe to see every area), not where they were at that time. The coastline is today’s.",
+        "de": "Eine Deutung aus datierten Funden. Die Gebiete sind nur Näherungen und keine Grenzen, ihre Größe haben wir gewählt. Viele Orte sind ein einziger Fund, der nach seiner Zeit noch kurz leuchtet, damit man ihn sieht. In leeren Flächen fehlen vielleicht Funde, nicht Menschen. Der Weg der Figur zwischen den Orten ist eine Vermutung. Umstritten ist, ob die Funde aus Dmanissi und Yunxian zu dieser Art gehören, wie alt Yunxian ist und ob Java vor etwa 1,8 oder 1,3 Millionen Jahren erreicht wurde. Die Funde aus Casablanca gehören wahrscheinlich zu dieser Art. Das Schlussbild zeigt, wo sie einst lebten (drehen Sie den Globus, um alle Gebiete zu sehen), nicht, wo sie zu dieser Zeit waren. Die Küste ist die heutige.",
+        "es": "Una interpretación a partir de hallazgos datados. Las zonas son aproximadas y no son fronteras, y su tamaño lo hemos elegido nosotros. Muchos lugares son un solo hallazgo, que sigue encendido un poco después de su época para que se vea. En las zonas vacías pueden faltar hallazgos, no personas. La ruta de la figura entre los lugares es una suposición. Se discute si los hallazgos de Dmanisi y Yunxian pertenecen a la especie, qué edad tiene Yunxian y si a Java se llegó hace unos 1,8 o 1,3 millones de años. Los hallazgos de Casablanca pertenecen probablemente a la especie. La imagen final muestra dónde vivieron (gire el globo para ver todas las zonas), no dónde estaban entonces. La costa es la actual.",
+        "fr": "Une interprétation à partir de vestiges datés. Les zones sont approximatives et ne sont pas des frontières, et nous avons choisi leur taille. Beaucoup de sites se résument à une seule découverte, qui reste éclairée un moment après son époque pour être visible. Dans les zones vides, ce sont peut-être les vestiges qui manquent, pas les humains. Le trajet de la figure entre les sites est une supposition. Les chercheurs ne s’accordent ni sur l’appartenance à l’espèce des vestiges de Dmanissi et de Yunxian, ni sur l’âge de Yunxian, ni sur la date d’arrivée à Java : il y a environ 1,8 ou 1,3 million d’années. Les vestiges de Casablanca appartiennent probablement à l’espèce. L’image finale montre où ils ont vécu (faites tourner le globe pour voir toutes les zones), pas où ils étaient alors. La côte est celle d’aujourd’hui."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "En tolkning, inga gränser: ett av de äldsta fynden är från Sydafrika.",
+            "en": "An interpretation, not borders: one of the oldest finds is from South Africa.",
+            "de": "Eine Deutung, keine Grenzen: Einer der ältesten Funde stammt aus Südafrika.",
+            "es": "Una interpretación, no fronteras: uno de los hallazgos más antiguos es de Sudáfrica.",
+            "fr": "Interprétation, pas des frontières : un des plus anciens vestiges est sud-africain."
+          }
+        },
+        {
+          "at": 4000,
+          "text": {
+            "sv": "För 1,8 miljoner år sedan finns människor i Georgien. Vägen är okänd.",
+            "en": "By 1.8 million years ago there are humans in Georgia. The route is unknown.",
+            "de": "Vor 1,8 Millionen Jahren leben Menschen in Georgien. Der Weg ist unbekannt.",
+            "es": "Hace 1,8 millones de años hay humanos en Georgia. La ruta se desconoce.",
+            "fr": "Il y a 1,8 million d’années, des humains vivent en Géorgie. Trajet inconnu."
+          }
+        },
+        {
+          "at": 7600,
+          "text": {
+            "sv": "De når Kina och Java. Källorna är oense om när.",
+            "en": "They reach China and Java. The sources disagree on when.",
+            "de": "Sie erreichen China und Java. Wann, ist umstritten.",
+            "es": "Llegan a China y Java. Las fuentes no coinciden en cuándo.",
+            "fr": "Ils atteignent la Chine et Java. Les sources divergent sur la date."
+          }
+        },
+        {
+          "at": 11600,
+          "text": {
+            "sv": "Fynden är få. En tom yta betyder inte att ingen levde där.",
+            "en": "Finds are few. An empty area does not mean nobody lived there.",
+            "de": "Es gibt wenige Funde. Leere Flächen heißen nicht, dass dort niemand lebte.",
+            "es": "Hay pocos hallazgos. Una zona vacía no significa que nadie viviera allí.",
+            "fr": "Les vestiges sont rares. Une zone vide ne veut pas dire que personne n’y vivait."
+          }
+        },
+        {
+          "at": 16000,
+          "text": {
+            "sv": "Den sista kända platsen är Ngandong på Java.",
+            "en": "The last known site is Ngandong on Java.",
+            "de": "Der letzte bekannte Ort ist Ngandong auf Java.",
+            "es": "El último lugar conocido es Ngandong, en Java.",
+            "fr": "Le dernier site connu est Ngandong, à Java."
+          }
+        }
+      ],
+      "track": "data/animationer/homo-erectus-ngandong.json"
+    },
+    {
+      "event": "denisovaner",
+      "type": "animation",
+      "scene": "omraden",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "jacobs-2025-denisova-chronology",
+        "xia-2024-baishiya",
+        "chen-2019-xiahe",
+        "fu-2025-harbin-mtdna",
+        "fu-2025-harbin-proteome",
+        "tsutaya-2025-penghu",
+        "zhang-2020-baishiya-dna",
+        "xing-2026-xujiayao",
+        "ao-2017-xujiayao",
+        "rao-2026-bianfu",
+        "demeter-2022-laos",
+        "shao-2021-harbin",
+        "chang-2015-penghu"
+      ],
+      "caption": {
+        "sv": "En tolkning av daterade fynd, DNA och proteiner. Områdena är ungefärliga och inga gränser, och storleken har vi valt. Tomma ytor kan sakna fynd, inte människor. Ingen figur går över kartan, eftersom ingen vet hur de flyttade. Tanden från Laos är troligen denisovansk, bestämd på formen och inte på DNA. Åldern är omstridd för Xujiayao i norra Kina och för käken från Taiwansundet. Slutbilden visar alla områden där de har funnits, inte var de fanns då, och kusten är dagens.",
+        "en": "An interpretation of dated finds, DNA and proteins. The areas are approximate and are not borders, and we chose their size. Empty areas may lack finds, not people. No figure crosses the map, because nobody knows how they moved. The tooth from Laos is probably Denisovan, identified by its shape and not by DNA. The age is disputed for Xujiayao in northern China and for the jaw from the Taiwan Strait. The final image shows every area where they once lived, not where they were at that time. The coastline is today’s.",
+        "de": "Eine Deutung aus datierten Funden, DNA und Proteinen. Die Gebiete sind nur Näherungen und keine Grenzen, ihre Größe haben wir gewählt. In leeren Flächen fehlen vielleicht Funde, nicht Menschen. Keine Figur geht über die Karte, denn niemand weiß, wie sie wanderten. Der Zahn aus Laos stammt wahrscheinlich von einem Denisova-Menschen; er wurde anhand seiner Form bestimmt, nicht anhand von DNA. Umstritten ist das Alter von Xujiayao in Nordchina und des Kiefers aus der Taiwanstraße. Das Schlussbild zeigt alle Gebiete, in denen sie einst lebten, nicht, wo sie zu dieser Zeit waren. Die Küste ist die heutige.",
+        "es": "Una interpretación a partir de hallazgos datados, ADN y proteínas. Las zonas son aproximadas y no son fronteras, y su tamaño lo hemos elegido nosotros. En las zonas vacías pueden faltar hallazgos, no personas. Ninguna figura cruza el mapa, porque nadie sabe cómo se desplazaron. El diente de Laos es probablemente denisovano; se identificó por su forma y no por ADN. Se discute la edad de Xujiayao, en el norte de China, y la de la mandíbula del estrecho de Taiwán. La imagen final muestra todas las zonas donde vivieron, no dónde estaban entonces. La costa es la actual.",
+        "fr": "Une interprétation à partir de vestiges datés, d’ADN et de protéines. Les zones sont approximatives et ne sont pas des frontières, et nous avons choisi leur taille. Dans les zones vides, ce sont peut-être les vestiges qui manquent, pas les humains. Aucune figure ne traverse la carte, car personne ne sait comment ils se déplaçaient. La dent du Laos est probablement dénisovienne, identifiée par sa forme et non par l’ADN. L’âge est discuté pour Xujiayao, dans le nord de la Chine, et pour la mâchoire du détroit de Taïwan. L’image finale montre toutes les zones où ils ont vécu, pas où ils étaient alors. La côte est celle d’aujourd’hui."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "En tolkning, inga gränser: denisovanerna är kända från få platser.",
+            "en": "An interpretation, not borders: Denisovans are known from few sites.",
+            "de": "Eine Deutung, keine Grenzen: Denisova-Menschen kennt man von wenigen Orten.",
+            "es": "Una interpretación, no fronteras: los denisovanos se conocen de pocos lugares.",
+            "fr": "Interprétation, pas des frontières : les Dénisoviens sont connus de peu de sites."
+          }
+        },
+        {
+          "at": 4000,
+          "text": {
+            "sv": "I Denisovagrottan finns deras DNA i lager från cirka 250 000 år sedan.",
+            "en": "In Denisova Cave their DNA is in layers from about 250,000 years ago.",
+            "de": "In der Denissowa-Höhle liegt ihre DNA in etwa 250.000 Jahre alten Schichten.",
+            "es": "En la cueva de Denísova, su ADN aparece en capas de hace unos 250 000 años.",
+            "fr": "Dans la grotte de Denisova, des couches d’environ 250 000 ans contiennent leur ADN."
+          }
+        },
+        {
+          "at": 8800,
+          "text": {
+            "sv": "Fynden når från Sibirien till Laos. Ingen vet hur de flyttade.",
+            "en": "The finds reach from Siberia to Laos. Nobody knows how they moved.",
+            "de": "Die Funde reichen von Sibirien bis Laos. Wie sie wanderten, weiß niemand.",
+            "es": "Los hallazgos van de Siberia a Laos. Nadie sabe cómo se desplazaron.",
+            "fr": "Les vestiges vont de la Sibérie au Laos. Nul ne sait comment ils se déplaçaient."
+          }
+        },
+        {
+          "at": 14000,
+          "text": {
+            "sv": "De yngsta fynden är från Tibetanska högplatån och kanske Taiwansundet. Slutet är okänt.",
+            "en": "The youngest finds are from the Tibetan Plateau and possibly the Taiwan Strait. The end is unknown.",
+            "de": "Die jüngsten Funde stammen aus dem Hochland von Tibet und möglicherweise aus der Taiwanstraße. Das Ende ist unbekannt.",
+            "es": "Los hallazgos más recientes son de la meseta tibetana y posiblemente del estrecho de Taiwán. El final se desconoce.",
+            "fr": "Les vestiges les plus récents viennent du plateau tibétain et peut-être du détroit de Taïwan. Fin inconnue."
+          }
+        }
+      ],
+      "track": "data/animationer/denisovaner.json"
+    },
+    {
       "event": "bantuexpansionen",
       "type": "animation",
       "scene": "omraden",

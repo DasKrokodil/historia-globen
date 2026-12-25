@@ -24,6 +24,18 @@
 | Hudton | mellanton, **en gissning**. DNA tyder på att både ljusare och mörkare hud förekom (Dannemann och Kelso 2017) | mörk. Alla typade istida prov i studien utom ett har mörk hud, och det sista en mellanton (Perretti m.fl. 2025). De är från Europa och Sibirien; för Afrika och Amerika har vi ingen egen källa, så där är tonen en gissning |
 | Hårets färg | brun, **en gissning** med samma stöd som hudtonen | mörk (Perretti m.fl. 2025). För Afrika och Amerika är färgen en gissning |
 
+## Homo erectus
+| Drag | Stöd |
+|---|---|
+| Skalle | lång, låg och med flack panna (Baab m.fl. 2013; Curnoe 2011) |
+| Ögonbryn | kraftig, framskjutande valk med en fåra bakom (Baab m.fl. 2013; Curnoe 2011); tunnare hos små skallar som DAN5 (Baab m.fl. 2025) |
+| Ansikte | framskjutande (Lacruz m.fl. 2013, som bygger på ett enda fossil); DAN5 är plattare (Baab m.fl. 2025) |
+| Näsa | bred näsöppning (Baab m.fl. 2025); den yttre näsan är en tolkning |
+| Haka | ingen, indirekt stöd (Hublin m.fl. 2026) |
+| Kropp | bred och djup bröstkorg (Bastir m.fl. 2022), cirka 163 cm (Will m.fl. 2017) eller 154 cm lång (Villmoare m.fl. 2019) |
+| Hållning | upprätt gång, efter fotspåren i Ileret (Hatala m.fl. 2016) |
+| Hud, hår och kläder | **ingen källa hittad.** Hudtonen, håret och höftskynket är gissningar. Skynket finns för att figuren inte ska vara naken. Det står i animationens ruta |
+
 ## Rena gissningar
 Frisyren, ansiktets övriga drag, öronen, ögonfärgen, klädernas snitt och färg och fotbeklädnaden. Skinnet är löst sittande och inte trasigt. Gissningarna i stort står i animationens ruta. Skägg visas inte, eftersom ingen källa säger något om det.
 
@@ -35,4 +47,4 @@ Ett slätt, stengrått huvud såg ut som en docka och dolde det som faktiskt ski
 - **Göra gången genom att byta mellan färdiga poser:** hackar, och kräver flera hela figurer.
 
 ## Berör
-`js/figurer-arter.js`, `js/figurer-skulpt.js`, `js/animationer/omraden.js`, `data/animationer/neandertalare.json`, `data/animationer/jebel-irhoud.json`. *Homo erectus* ska följa samma regler.
+`js/figurer-arter.js`, `js/figurer-skulpt.js`, `js/animationer/omraden.js`, `data/animationer/neandertalare.json`, `data/animationer/jebel-irhoud.json`. *Homo erectus* följer samma regler, och spåret är `data/animationer/homo-erectus-ngandong.json`.

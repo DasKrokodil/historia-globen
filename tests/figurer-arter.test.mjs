@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { THREE } from '../js/globe.js';
 import { ARTER } from '../js/figurer-arter.js';
 
-const byggd = Object.fromEntries(['neanderthal', 'sapiens'].map(namn => { const g = new THREE.Group(); for (const _ of ARTER[namn].bygg(g)); return [namn, g]; }));
+const byggd = Object.fromEntries(['erectus', 'neanderthal', 'sapiens'].map(namn => { const g = new THREE.Group(); for (const _ of ARTER[namn].bygg(g)); return [namn, g]; }));
 const matt = g => { g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(g, true); return { b, s: b.getSize(new THREE.Vector3()) }; };
 const pose = g => { const v = []; g.traverse(o => v.push(...o.rotation.toArray().slice(0, 3), o.position.y)); return v; };
 
