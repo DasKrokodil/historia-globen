@@ -338,4 +338,148 @@ export const seder = {
     svarv(fig, [[0.04, 0], [0.045, 0.02], [0.02, 0.035], [0.028, 0.06], [0.02, 0.085], [0.001, 0.12]], MASSING, [0, topp - 0.005, 0]);
     yield* fardig(ut, fig, 1.36 / 1.42);
   },
+
+  // Bältesplattan av brons från Egtved, här rest på ett enkelt trästöd: rund skiva med spets i mitten och band av spiraler
+  *'spiral-belt-plate'(ut) {
+    const fig = new THREE.Group(), BRONS = 0x8f7440, MORK = 0x55452a, g = new THREE.Group(); g.position.set(0, 0.64, 0); g.rotation.x = PI / 2 - 0.2; fig.add(g);
+    const profil = tata([[0.62, 0], [0.62, 0.022], [0.6, 0.026], [0.3, 0.05], [0.285, 0.062], [0.12, 0.085], [0.1, 0.1], [0.06, 0.13], [0.04, 0.2], [0.032, 0.25], [0.001, 0.26]], 0.0125);
+    const hojd = r => { const i = profil.findIndex(p => p[0] <= r); return profil[max(0, i)][1]; };
+    rund(g, profil, (i, j) => { const r = profil[i][0], rand = [0.59, 0.56, 0.37, 0.335, 0.28, 0.13].some(k => abs(r - k) < 0.007); return [rand ? MORK : BRONS, 0.88 + 0.26 * brus(j * 0.14, i * 0.25, 3)]; }, [0, 0, 0], 96);
+    yield;
+    for (const [R, antal, q] of [[0.465, 19, 0.062], [0.205, 10, 0.05]]) for (let k = 0; k < antal; k++) { // spiralerna, sammanbundna i en rad
+      const a = k / antal * 2 * PI, p = Array.from({ length: 41 }, (_, i) => { const t = i / 40, v = a + t * 5 * PI, r = q * (0.12 + 0.88 * t), x = R * sin(a) + r * sin(v), z = R * cos(a) + r * cos(v); return [x, hojd(hypot(x, z)) + 0.002, z, 0.0042]; });
+      nat(g, [-1, 1].map(s => p.map(([x, y, z], i) => { const q = p[min(40, i + 1)], o = p[max(0, i - 1)], dx = q[0] - o[0], dz = q[2] - o[2], d = hypot(dx, dz); return [x + s * 0.0045 * dz / d, y + 0.0015, z - s * 0.0045 * dx / d]; })), () => [MORK]); if (k % 5 === 4) yield;
+    }
+    for (const s of [-1, 1]) { spira(fig, [s * 0.3, 0, 0.2], [s * 0.2, 0.62, -0.09], 0.02, TRA, 0.9); ror(fig, [s * 0.3, 0.02, 0.24], [s * 0.3, 0.02, -0.3], 0.02, TRA, 1); }
+    ror(fig, [-0.32, 0.05, 0.1], [0.32, 0.05, 0.1], 0.018, TRA, 1); ror(fig, [-0.22, 0.6, -0.09], [0.22, 0.6, -0.09], 0.018, TRA, 1);
+    yield* fardig(ut, fig, 1.2 / 1.27);
+  },
+
+  // Teceremonin i Kitano: järnkittel med bronslock på ett lågt eldfat, svart rakuskål och bambuvisp
+  *'tea-kettle-and-bowl'(ut) {
+    const fig = new THREE.Group(), ROST = 0x5b4337, BRONS = 0x3b322a, BAMBU = 0xc0a468;
+    rund(fig, tata([[0.02, 0], [0.4, 0], [0.42, 0.03], [0.47, 0.14], [0.47, 0.2], [0.43, 0.2], [0.42, 0.16], [0.02, 0.15]], 0.03), (i, j) => [0x6a5c4c, 0.9 + 0.2 * brus(j * 0.2, i, 5)], [-0.2, 0, -0.08]);
+    klump(fig, [-0.2, 0.15, -0.08], 0.36, 0xa9a297, { platt: 0.12, knol: 0.2 });
+    yield;
+    rund(fig, tata([[0.02, 0], [0.18, 0.01], [0.3, 0.08], [0.385, 0.2], [0.4, 0.29], [0.38, 0.37], [0.3, 0.44], [0.25, 0.455], [0.24, 0.475], [0.21, 0.475]], 0.025), (i, j) => [ROST, 0.88 + 0.26 * brus(j * 0.5, i * 0.8, 2)], [-0.2, 0.17, -0.08], 64);
+    svarv(fig, [[0.235, 0], [0.235, 0.012], [0.12, 0.034], [0.03, 0.04], [0.018, 0.06], [0.055, 0.075], [0.05, 0.092], [0.001, 0.1]], BRONS, [-0.2, 0.64, -0.08]);
+    yield;
+    for (const s of [-1, 1]) { const m = del(fig, new THREE.TorusGeometry(0.036, 0.013, 8, 20), ROST); m.rotation.y = PI / 2; m.position.set(-0.2 + s * 0.375, 0.57, -0.08); }
+    rund(fig, tata([[0.02, 0], [0.085, 0], [0.09, 0.02], [0.14, 0.035], [0.18, 0.09], [0.19, 0.16], [0.185, 0.235], [0.176, 0.246], [0.168, 0.236], [0.165, 0.13], [0.1, 0.06], [0.02, 0.05]], 0.018), (i, j) => [0x2b2a29, 0.82 + 0.45 * brus(j * 0.6, i * 0.9, 7)], [0.42, 0, 0.26], 60);
+    const te = del(fig, new THREE.CylinderGeometry(0.155, 0.155, 0.008, 32), 0x7d9150); te.position.set(0.42, 0.115, 0.26);
+    yield;
+    ror(fig, [0.1, 0, 0.5], [0.1, 0.07, 0.5], 0.026, BAMBU, 1); for (const y of [0.002, 0.066]) ror(fig, [0.1, y, 0.5], [0.1, y + 0.01, 0.5], 0.029, 0x4a3a2c, 1);
+    for (let k = 0; k < 28; k++) { const a = k / 28 * 2 * PI, r = k % 2 ? 0.045 : 0.028; tub(fig, [[0.1 + 0.02 * sin(a), 0.07, 0.5 + 0.02 * cos(a), 0.003], [0.1 + r * sin(a), 0.12, 0.5 + r * cos(a), 0.0025], [0.1 + r * 0.8 * sin(a), 0.17, 0.5 + r * 0.8 * cos(a), 0.002]], BAMBU); }
+    yield* fardig(ut, fig, 1.2 / 1.3);
+  },
+
+  // Gelede: snidad hjälmmask av trä, buren uppe på huvudet. Mörk välvd form, ögon med hål, öron och en rund skiva på hjässan
+  *'gelede-helmet-mask'(ut) {
+    const fig = new THREE.Group(), SVART = 0x474139, NOTT = 0x51463b, OGA = 0x8f7a5e, N = 96, M = 50, H = 0.74;
+    const yta = (x, h, ut = 0) => { const k = Math.sqrt(max(0, 1 - (h / H) ** 2)) ** 0.8, q = min(0.98, abs(x) / (0.47 * k)); return [x, h, (0.54 + ut) * k * Math.sqrt(1 - q * q)]; }; // en punkt på framsidan
+    const rader = Array.from({ length: M + 1 }, (_, i) => Array.from({ length: N + 1 }, (_, j) => {
+      const t = i / M * PI / 2, a = -PI + j / N * 2 * PI, h = H * sin(t), k = cos(t) ** 0.8, x = 0.47 * k * sin(a), har = 0.018 / (1 + Math.exp(-(h - (cos(a) > 0 ? 0.52 - 0.7 * x * x : 0.1)) * 90)), kant = 0.03 * Math.exp(-(((h - 0.02) / 0.035) ** 2));
+      return [x + (har + kant) * sin(a), h, 0.54 * k * cos(a) + (har + kant) * cos(a)];
+    }));
+    nat(fig, rader, (i, j) => { const p = rader[i][j], n = brus(p[0] * 9 + 3, p[1] * 9, p[2] * 9); return [SVART, 0.82 + 0.34 * n]; });
+    yield;
+    const drag = (P, farg, bred = 1) => tub(fig, P.map(([x, h, ut, r]) => [...yta(x, h, ut), r]), farg, bred);
+    drag([[0, 0.4, -0.012, 0.02], [0, 0.36, 0.015, 0.034], [0, 0.31, 0.05, 0.045], [0, 0.275, 0.045, 0.042], [0, 0.255, 0, 0.02]], NOTT, 1.1); // näsan
+    for (const s of [-1, 1]) klump(fig, yta(s * 0.042, 0.285, 0.015), 0.036, NOTT, { knol: 0.05, platt: 0.8 });
+    drag([[-0.125, 0.18, -0.01, 0.006], [-0.06, 0.2, 0.01, 0.022], [0, 0.194, 0.02, 0.024], [0.06, 0.2, 0.01, 0.022], [0.125, 0.18, -0.01, 0.006]], NOTT); // läpparna
+    drag([[-0.12, 0.172, -0.01, 0.006], [-0.05, 0.148, 0.01, 0.024], [0, 0.144, 0.015, 0.027], [0.05, 0.148, 0.01, 0.024], [0.12, 0.172, -0.01, 0.006]], NOTT);
+    yield;
+    for (const s of [-1, 1]) { // ögat är en låg mandelform i ytan, med lock över och under och ett litet hål
+      const bage = (d, ut, r) => [0.075, 0.13, 0.19, 0.25, 0.3].map((x, i) => [s * x, 0.355 + d * sin(PI * i / 4) + 0.008 * i / 4, ut, i % 4 ? r : r * 0.5]);
+      nat(fig, Array.from({ length: 7 }, (_, i) => Array.from({ length: 21 }, (_, j) => { const t = j / 20, x = s * (0.078 + 0.22 * t); return yta(x, 0.355 + 0.008 * t + (s * (i / 3 - 1)) * 0.03 * sin(PI * t), 0.008); })), (i, j) => [OGA, 0.9 + 0.18 * brus(j, i, 3)]);
+      drag(bage(0.033, 0.006, 0.013), SVART); drag(bage(-0.03, 0.006, 0.009), SVART); drag(bage(0.075, -0.002, 0.012), SVART);
+      const hal = del(fig, new THREE.SphereGeometry(0.012, 12, 8), 0x14110e); hal.position.set(...yta(s * 0.18, 0.358, 0.008));
+      yield;
+      balk(fig, [0.1, 0.28, 0.06], SVART, [s * 0.47, 0.29, 0]); balk(fig, [0.05, 0.05, 0.16], SVART, [s * 0.5, 0.41, 0]); balk(fig, [0.05, 0.05, 0.14], SVART, [s * 0.5, 0.17, 0]); klump(fig, [s * 0.485, 0.26, 0.06], 0.034, SVART, { knol: 0.1 });
+    }
+    yield;
+    svarv(fig, [[0.13, 0], [0.13, 0.05], [0.115, 0.062], [0.001, 0.066]], NOTT, [0, 0.72, 0.06]);
+    yield* fardig(ut, fig, 1.15 / 1.2);
+  },
+
+  // Kimjang: stor kruka (onggi) med lock, ett fat med kål och en skål med chilikryddning
+  *'kimchi-jar'(ut) {
+    const fig = new THREE.Group(), BRUN = 0x4b3228;
+    const jar = tata([[0.02, 0], [0.21, 0], [0.23, 0.02], [0.33, 0.22], [0.4, 0.46], [0.41, 0.58], [0.38, 0.72], [0.31, 0.81], [0.3, 0.84]], 0.022);
+    rund(fig, jar, (i, j) => { const h = jar[i][1], rand = [0.68, 0.72, 0.76].some(k => abs(h - k) < 0.009); return [h < 0.03 ? 0x7a5a44 : BRUN, rand ? 0.62 : 0.92 + 0.2 * brus(j * 0.07, i * 0.5, 4)]; }, [-0.2, 0, -0.12], 64);
+    svarv(fig, [[0.36, 0], [0.375, 0.02], [0.37, 0.05], [0.33, 0.085], [0.2, 0.12], [0.05, 0.135], [0.03, 0.15], [0.042, 0.175], [0.03, 0.195], [0.001, 0.2]], BRUN, [-0.2, 0.83, -0.12]);
+    yield;
+    rund(fig, tata([[0.02, 0], [0.24, 0], [0.33, 0.1], [0.345, 0.12], [0.325, 0.12], [0.23, 0.02], [0.02, 0.02]], 0.02), (i, j) => [0x9a7448, (i + (j >> 1)) % 2 ? 0.82 : 1.05], [0.4, 0, 0.16]);
+    yield;
+    for (const [x, y, z, v] of [[0.28, 0.12, 0.2, 0.2], [0.52, 0.12, 0.19, -0.4], [0.4, 0.13, 0.01, 1.4], [0.4, 0.25, 0.15, 0.5]]) { // kluven kål: blad utanpå blad
+      const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = v; fig.add(g);
+      for (let k = 0; k < 5; k++) { const q = 1 - k * 0.15, R = Array.from({ length: 13 }, (_, i) => Array.from({ length: 13 }, (_, j) => { const t = i / 12, a = (j / 12 - 0.5) * PI * 1.25, b = 0.115 * q * sin(PI * (0.14 + 0.76 * t)) ** 0.6 * (1 + (t > 0.45 ? 0.16 * t * sin(j * 2.6 + k) : 0)); return [b * sin(a), b * cos(a) * 0.9 - 0.02, (t - 0.45) * 0.3 * (1 - k * 0.06)]; })); const m = nat(g, R, (i, j) => [i > 4 + (j % 3) ? (k ? 0xc9cf80 : 0x93a85c) : 0xe6e6d0, 0.95 + 0.08 * (j % 2)]); m.rotation.z = (k % 2 ? 1 : -1) * 0.12 * k; }
+      klump(g, [0, 0, -0.02], 0.07, 0xd9dc9c, { platt: 0.7 }); yield;
+    }
+    rund(fig, tata([[0.02, 0], [0.1, 0], [0.16, 0.09], [0.165, 0.1], [0.15, 0.1], [0.02, 0.07]], 0.02), () => [0xb9b7ae], [0.02, 0, 0.46]);
+    klump(fig, [0.02, 0.085, 0.46], 0.14, 0xa2392a, { platt: 0.35, knol: 0.35, fint: 3 });
+    yield* fardig(ut, fig, 1.2 / 1.24);
+  },
+
+  // Nsima: högt timglasformat mortelkar av trä med stöt, en vid flätad korg med majs och ett par majskolvar
+  *'maize-mortar'(ut) {
+    const fig = new THREE.Group(), kar = tata([[0.02, 0], [0.2, 0], [0.2, 0.06], [0.155, 0.13], [0.15, 0.17], [0.21, 0.26], [0.235, 0.46], [0.24, 0.58], [0.225, 0.59], [0.21, 0.57], [0.17, 0.42], [0.02, 0.38]], 0.025);
+    rund(fig, kar, (i, j) => [0xa98458, (i > kar.length - 12 ? 0.75 : 0.95) * (0.8 + 0.35 * brus(j * 0.9, i * 0.12, 3))], [-0.2, 0, -0.1], 64);
+    klump(fig, [-0.2, 0.42, -0.1], 0.17, 0xe9e2cf, { platt: 0.3, knol: 0.2 });
+    yield;
+    tub(fig, [[-0.21, 0.42, -0.1, 0.05], [-0.18, 0.62, -0.1, 0.038], [-0.14, 0.86, -0.1, 0.03], [-0.1, 1.1, -0.1, 0.038], [-0.075, 1.27, -0.1, 0.046], [-0.07, 1.31, -0.1, 0.012]], 0xb08a5c);
+    yield;
+    const korg = tata([[0.02, 0], [0.24, 0.005], [0.33, 0.05], [0.35, 0.085], [0.34, 0.095], [0.32, 0.06], [0.02, 0.03]], 0.018);
+    rund(fig, korg, (i, j) => [korg[i][0] > 0.33 ? 0x5e5260 : 0xb8965e, (i + (j >> 1)) % 2 ? 0.84 : 1.04], [0.32, 0, 0.24], 72);
+    yield;
+    for (let k = 0; k < 230; k++) { const r = 0.29 * Math.sqrt((k + 0.5) / 230), a = k * 2.39996, m = del(fig, new THREE.IcosahedronGeometry(0.0185, 0), k % 9 ? 0xe8dfc6 : 0xd9bd72, {}); m.scale.set(1, 0.6, 0.8); m.rotation.y = k; m.position.set(0.32 + r * sin(a), 0.052 + 0.03 * (1 - r / 0.29) + 0.012 * brus(k, 1, 1), 0.24 + r * cos(a)); if (k % 60 === 59) yield; }
+    for (const [x, z, v] of [[-0.22, 0.42, 0.4], [-0.38, 0.3, 1.1]]) { // majskolvarna
+      const g = new THREE.Group(); g.position.set(x, 0.045, z); g.rotation.y = v; fig.add(g);
+      nat(g, Array.from({ length: 21 }, (_, i) => Array.from({ length: 25 }, (_, j) => { const t = i / 20, a = j / 24 * 2 * PI, r = 0.044 * sin(PI * (0.1 + 0.86 * t)) ** 0.45 * (1 + 0.05 * ((i + j) % 2)); return [(t - 0.5) * 0.27, r * cos(a), r * sin(a)]; })), (i, j) => [0xeadfbe, (i + j) % 2 ? 0.88 : 1.02]);
+      for (const s of [-1, 0, 1]) tub(g, [[-0.12, -0.015, s * 0.015, 0.02], [-0.18, -0.02, s * 0.04, 0.03], [-0.25, -0.03, s * 0.075, 0.006]], 0xb9b37c, 1.2);
+      yield;
+    }
+    yield* fardig(ut, fig, 1.35 / 1.31);
+  },
+
+  // Demera: det höga spetsiga bålet av störar och risknippen klätt i grönt gräs, med gula blommor och ett kors i toppen. Inte tänt
+  *'demera-pyre'(ut) {
+    const fig = new THREE.Group(), GRAS = [0x6d7a42, 0x7f8449, 0x59683a, 0x8f8a52], r0 = h => 0.36 * (1 - h / 1.22) ** 0.82 + 0.018;
+    const kon = Array.from({ length: 25 }, (_, i) => [r0(i / 24 * 1.2) * 0.9, i / 24 * 1.2]);
+    rund(fig, kon, (i, j) => [0x55603a, 0.8 + 0.4 * brus(j * 0.6, i * 0.5, 2)]);
+    yield;
+    for (let k = 0; k < 420; k++) { // knippena hänger utanpå varandra som ett tak
+      const h = 1.16 * (1 - Math.sqrt(1 - (k + 0.5) / 420)), a = k * 2.39996, l = 0.13 + 0.07 * brus(k, 3, 1), y1 = max(0.004, h - l * 0.6), r1 = r0(y1) + 0.022 + 0.025 * brus(k, 1, 6), r2 = r0(min(1.19, h + l * 0.4)) * 0.93;
+      spira(fig, [r1 * sin(a), y1, r1 * cos(a)], [r2 * sin(a + 0.08), min(1.2, h + l * 0.4), r2 * cos(a + 0.08)], 0.015, GRAS[k % 4], 0.35); if (k % 70 === 69) yield;
+    }
+    for (let i = 0; i < 14; i++) { const a = i / 14 * 2 * PI + 0.1; ror(fig, [0.4 * sin(a), 0, 0.4 * cos(a)], [0.1 * sin(a), 0.86, 0.1 * cos(a)], 0.009, LJUSTRA, 0.7); }
+    yield;
+    for (let k = 0; k < 90; k++) { const h = 0.04 + 1.06 * (k / 90) ** 1.3, a = k * 2.39996 + 0.7, r = r0(h) + 0.03; klump(fig, [r * sin(a), h, r * cos(a)], 0.015, k % 5 ? 0xd9ae38 : 0xe5c659, { fint: 0, platt: 0.7 }); }
+    klump(fig, [0, 1.2, 0], 0.045, 0xd9ae38, { knol: 0.4 });
+    ror(fig, [0, 1.2, 0], [0, 1.36, 0], 0.009, MASSING, 1); ror(fig, [-0.045, 1.31, 0], [0.045, 1.31, 0], 0.009, MASSING, 1);
+    yield* fardig(ut, fig, 1.38 / 1.36);
+  },
+
+  // Soup joumou: skål på fat med gul pumpasoppa, bitar av grönsaker, kött och makaroner, sked, en bulle och en giraumonpumpa
+  *'pumpkin-soup'(ut) {
+    const fig = new THREE.Group(), VIT = 0xe4e0d4;
+    rund(fig, tata([[0.02, 0], [0.2, 0], [0.38, 0.035], [0.385, 0.045], [0.2, 0.018], [0.02, 0.018]], 0.03), () => [VIT], [0.3, 0, 0.12], 64);
+    rund(fig, tata([[0.02, 0.018], [0.13, 0.018], [0.14, 0.03], [0.24, 0.09], [0.28, 0.17], [0.285, 0.2], [0.27, 0.2], [0.25, 0.13]], 0.025), () => [VIT], [0.3, 0, 0.12], 64);
+    const s = del(fig, new THREE.CylinderGeometry(0.265, 0.265, 0.008, 48), 0xcf922f); s.position.set(0.3, 0.17, 0.12);
+    yield;
+    for (let k = 0; k < 40; k++) { // morot, kål, kött och potatis
+      const r = 0.235 * Math.sqrt((k + 0.5) / 40), a = k * 2.39996, m = k % 4 === 3 ? klump(fig, [0, 0, 0], 0.034, 0x6d4630, { platt: 0.7, fro: k, fint: 1 }) : balk(fig, [0.05, 0.018, 0.034], [0xd0702c, 0x7e9550, 0xe6cf8a][k % 4], [0, 0, 0]); m.rotation.set(0.2, k * 1.3, 0.15); m.position.set(0.3 + r * sin(a), 0.178, 0.12 + r * cos(a));
+    }
+    yield;
+    for (let k = 0; k < 9; k++) { const m = del(fig, new THREE.TorusGeometry(0.03, 0.0095, 7, 14, PI * 1.1), 0xe8cf8e), a = k * 2.2; m.rotation.set(-PI / 2, 0, k); m.position.set(0.3 + 0.16 * sin(a) * (0.4 + 0.6 * brus(k, 2, 2)), 0.19, 0.12 + 0.17 * cos(a)); }
+    const R = Array.from({ length: 33 }, (_, i) => Array.from({ length: 97 }, (_, j) => { const t = i / 32 * PI, a = j / 96 * 2 * PI, faror = 1 - 0.1 * (1 - abs(sin(a * 5))) ** 2 * sin(t), k = sin(t) ** 0.85; return [-0.36 + 0.33 * k * faror * sin(a), 0.235 + 0.235 * cos(t) * (1 - 0.3 * (1 - k) ** 3) , -0.2 + 0.33 * k * faror * cos(a)]; }));
+    nat(fig, R, (i, j) => [abs(sin((j + 0.5) / 96 * 10 * PI)) < 0.45 ? 0xb99a58 : 0x7f8146, 0.9 + 0.16 * brus(j * 0.3, i * 0.3, 1)]);
+    yield;
+    tub(fig, [[-0.36, 0.42, -0.2, 0.05], [-0.355, 0.5, -0.2, 0.026], [-0.33, 0.56, -0.19, 0.024], [-0.29, 0.6, -0.18, 0.028], [-0.28, 0.605, -0.178, 0.008]], 0x8d7a4c);
+    const br = klump(fig, [-0.24, 0.055, 0.36], 0.095, 0xb98145, { platt: 0.62, knol: 0.08, fint: 3 }); br.scale.x = 1.6; br.rotation.y = 0.4;
+    yield;
+    tub(fig, [[0.76, 0.014, -0.12, 0.013], [0.76, 0.022, 0.06, 0.008], [0.76, 0.014, 0.2, 0.01]], SILVER, 1.5);
+    const blad = svarv(fig, [[0.001, 0], [0.03, 0.004], [0.046, 0.016], [0.042, 0.018], [0.001, 0.006]], SILVER, [0.76, 0.002, 0.255]); blad.scale.z = 1.5;
+    yield* fardig(ut, fig, 1.25 / 1.5);
+  },
 };
