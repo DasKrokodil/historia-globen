@@ -29,7 +29,7 @@
 |---|---|
 | Skalle | lång, låg och med flack panna (Baab m.fl. 2013; Curnoe 2011) |
 | Ögonbryn | kraftig, framskjutande valk med en fåra bakom (Baab m.fl. 2013; Curnoe 2011); tunnare hos små skallar som DAN5 (Baab m.fl. 2025) |
-| Ansikte | framskjutande (Lacruz m.fl. 2013); DAN5 är plattare (Baab m.fl. 2025) |
+| Ansikte | framskjutande (Lacruz m.fl. 2013, som bygger på ett enda fossil); DAN5 är plattare (Baab m.fl. 2025) |
 | Näsa | bred näsöppning (Baab m.fl. 2025); den yttre näsan är en tolkning |
 | Haka | ingen, indirekt stöd (Hublin m.fl. 2026) |
 | Kropp | bred och djup bröstkorg (Bastir m.fl. 2022), cirka 163 cm (Will m.fl. 2017) eller 154 cm lång (Villmoare m.fl. 2019) |

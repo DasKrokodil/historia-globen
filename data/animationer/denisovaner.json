@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: X år sedan är 2001 minus X. from och to är spannet då platsen är belagd, last och gone spannet för det sista fyndet. Rad 0: Denisovagrottan, DNA i lager från cirka 250 000 år och fossil från cirka 200 000, sist cirka 55 000 år (Jacobs m.fl. 2025). Rad 1: Baishiya, käken minst 160 000 år (Chen m.fl. 2019), lagret upp till 224 000 och revbenet 48 000–32 000 år (Xia m.fl. 2024). Rad 2: Xujiayao, 199 000–138 000 år (Xing m.fl. 2026); Ao m.fl. 2017 fick 370 000–260 000. Rad 3: Bianfugrottan, 167 000–134 000 år (Rao m.fl. 2026). Rad 4: Tam Ngu Hao 2, 164 000–131 000 år, bestämd på tandens form (Demeter m.fl. 2022). Rad 5: Harbin, lagret 309 000–138 000 och skallen minst 146 000 år (Shao m.fl. 2021; Fu m.fl. 2025). Rad 6: Penghu 1, 190 000–130 000 eller 70 000–10 000 år (Chang m.fl. 2015; Tsutaya m.fl. 2025); raden visar det yngre spannet och slocknar redan för 30 000 år sedan, i spannets mitt, för att klockan inte ska antyda att de levde kvar till dess slut; texten säger att åldern är omstridd. Panxian Dadong är utelämnad, eftersom studien från november 2026 inte är granskad än. Ingen figur går, eftersom ingen vet hur de flyttade. Källorna öppnade 2026-12-25.",
+  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: X år sedan är 2001 minus X. from och to är spannet då platsen är belagd, last och gone spannet för det sista fyndet. Rad 0: Denisovagrottan, DNA i lager från cirka 250 000 år och fossil från cirka 200 000, sist cirka 55 000 år (Jacobs m.fl. 2025). Rad 1: Baishiya, käken minst 160 000 år (Chen m.fl. 2019), revbenet 48 000–32 000 år (Xia m.fl. 2024); lagren är upp till 224 000 år, men området tänds vid käkens minimiålder. Rad 2: Xujiayao, 199 000–138 000 år (Xing m.fl. 2026); Ao m.fl. 2017 fick 370 000–260 000. Rad 3: Bianfugrottan, 167 000–134 000 år (Rao m.fl. 2026). Rad 4: Tam Ngu Hao 2, 164 000–131 000 år, bestämd på tandens form (Demeter m.fl. 2022). Rad 5: Harbin, lagret 309 000–138 000 och skallen minst 146 000 år (Shao m.fl. 2021; Fu m.fl. 2025). Rad 6: Penghu 1, 190 000–130 000 eller 70 000–10 000 år (Chang m.fl. 2015; Tsutaya m.fl. 2025); raden visar det yngre spannet och slocknar redan för 30 000 år sedan, i spannets mitt, för att klockan inte ska antyda att de levde kvar till dess slut; texten säger att åldern är omstridd. Panxian Dadong är utelämnad, eftersom studien från november 2026 inte är granskad än. Ingen figur går, eftersom ingen vet hur de flyttade. Källorna öppnade 2026-12-25.",
   "source": "jacobs-2025-denisova-chronology",
   "tone": "#c4a8e0",
   "clock": {
@@ -13,8 +13,10 @@
   "years": [
     [0, -309999],
     [2500, -252999],
-    [6000, -192999],
-    [11000, -137999],
+    [4400, -197999],
+    [8500, -162999],
+    [10600, -158499],
+    [11800, -137999],
     [14000, -67999],
     [17000, -37999],
     [18200, -26999]
@@ -135,7 +137,7 @@
   ],
   "rows": [
     [51.3976, 84.6762, 600, -247999, -197999, -57999, -47999],
-    [35.4481, 102.5714, 550, -221999, -157999, -45999, -29999],
+    [35.4481, 102.5714, 550, -157999, -157999, -45999, -29999],
     [40.1007, 113.9782, 500, -196999, -166499, -166499, -135999],
     [26.4621, 100.1654, 500, -164999, -158999, -139999, -131999],
     [20.2115, 103.4089, 500, -161999, -145499, -145499, -128999],

@@ -55,6 +55,9 @@ Lagret "Människans spridning" (`data/spridning.json`) lämnas orört. Det visar
 - **Homo erectus** visas som öar, för fynden är få. Ett ensamt fynd lyser upp till 120 000 år efter sin tid så att det hinner synas. Det är en visning och står i bildtexten.
 - **Denisovaner** visas bara som platser som tänds och slocknar. Ingen figur går, för ingen vet hur de flyttade.
 - **Taiwansundet:** käken är antingen 190 000–130 000 eller 70 000–10 000 år. Området följer det yngre spannet men slocknar redan för 30 000 år sedan, och skylten säger att åldern är omstridd.
-- **Utelämnat:** Kocabaş och Sima del Elefante, eftersom arten är osäker, och Panxian Dadong, eftersom studien inte är granskad än.
+- **Figuren** (erectus) tänds när Turkana nås och tonar ut efter det sista spannet för Sangiran. Däremellan och Ngandong finns inga rader, så figuren ska inte se ut att stå kvar där.
+- **Sangiran** har två rader på samma plats: från cirka 1,8 och från cirka 1,3 miljoner år. Området tänds svagt vid den äldre åldern. Skylten kommer vid den yngre, då båda källorna räknar med människor där, så att den inte skymmer Dmanisi och Kina på smal skärm.
+- **Händelsen om Ngandong** sade att Java nåddes för mer än 1,5 miljoner år sedan. Nu står båda åldrarna, 1,8 och 1,3 miljoner år, med källorna Husson m.fl. 2022 och Matsu’ura m.fl. 2020.
+- **Utelämnat:** Trinil och de andra javanesiska platserna mellan Sangiran och Ngandong, som ligger inom samma område på kartan, Kocabaş och Sima del Elefante, eftersom arten är osäker, och Panxian Dadong, eftersom studien inte är granskad än.
 - **Källor med NC-licens eller utan öppen licens** är bara länkade och använda för årtal och plats, enligt regeln i CLAUDE.md. Ingen text eller datatabell är kopierad.
 - **Grottlejonet väntar.** Tio av elva rader är ett enda djur, så slocknande områden skulle visa var man har letat, inte var arten försvann.

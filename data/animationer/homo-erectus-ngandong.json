@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: X år sedan är 2001 minus X. from och to är spannet då fyndplatsen nås, last och gone spannet för det sista fyndet. En ensam datering tänds från spannets äldsta gräns till mitten och slocknar till den yngsta. Rad 0: Drimolen, 2,04–1,95 miljoner år (Herries m.fl. 2020; koordinat Malherbe m.fl. 2025). Rad 1: östra Turkana, äldre än 1,855, tolkat som 1,88–1,9 (Hammond m.fl. 2021), och fotspåren i Ileret cirka 1,5 miljoner år (Hatala m.fl. 2016). Rad 2: Olorgesailie, 970 000–900 000 år (Berger m.fl. 2017). Rad 3: Dmanisi, redskap 1,85–1,78 och människoben cirka 1,77 miljoner år (Ferring m.fl. 2011). Rad 4: Yunxian, 1,77 ± 0,08 (Tu m.fl. 2026); Feng m.fl. 2025 säger cirka 1 miljon år och tidig Homo longi. Rad 5: Gongwangling, 1,63 (Pan m.fl. 2022; Finestone m.fl. 2022). Rad 6: Sangiran, cirka 1,8 (Husson m.fl. 2022) eller cirka 1,3 (Matsu’ura m.fl. 2020), sist cirka 0,78. Rad 7: Ngandong, 117 000–108 000 år (Rizal m.fl. 2020). Rad 8: Gona, DAN5 cirka 1,6–1,5 och BSN12 1,26 (Semaw m.fl. 2020; Baab m.fl. 2025). Rad 9: Bouri, cirka 1,0 (Asfaw m.fl. 2002). Rad 10: Casablanca, 773 000 ± 4 000 år (Hublin m.fl. 2026). Rad 11: Zhoukoudian, 0,77 ± 0,08 (Shen m.fl. 2009), sist cirka 400 000 (Westaway m.fl. 2026) eller 300 000 år (Fu m.fl. 2026). Rad 12: Yiyuan, 0,64 ± 0,08 (Guo m.fl. 2019). Rad 13: Hexian, 412 000 ± 25 000 år (Xing m.fl. 2014). Rad 14: Sunjiadong, omkring 400 000 år (Fu m.fl. 2026), länets punkt. Rad 15: Guangxi, någon gång 324 000–184 000 år (Westaway m.fl. 2026), stadens punkt. Rad 0, 2–5, 9, 10 och 12–14 är ensamma dateringar eller korta spann. Där är gone satt till 120 000 år efter last, så att området hinner synas; det är en visning, ingen uppgift om när arten försvann. walk: figuren går mellan Turkana, Dmanisi, Gongwangling och Sangiran i åldersordning. Vägen är en gissning, slutpunkten ligger strax väster om Sangiran så att pricken syns, och figuren tonar ut när arten försvinner. Kocabaş och Sima del Elefante är utelämnade, eftersom arten inte är säker. Källorna öppnade 2026-12-25.",
+  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: X år sedan är 2001 minus X. from och to är spannet då fyndplatsen nås, last och gone spannet för det sista fyndet. En ensam datering tänds från spannets äldsta gräns till mitten och slocknar till den yngsta. Rad 0: Drimolen, 2,04–1,95 miljoner år (Herries m.fl. 2020; koordinat Malherbe m.fl. 2025). Rad 1: östra Turkana, äldre än 1,855, tolkat som 1,88–1,9 (Hammond m.fl. 2021), och fotspåren i Ileret cirka 1,5 miljoner år (Hatala m.fl. 2016). Rad 2: Olorgesailie, 970 000–900 000 år (Berger m.fl. 2017). Rad 3: Dmanisi, redskap 1,85–1,78 och människoben cirka 1,77 miljoner år (Ferring m.fl. 2011). Rad 4: Yunxian, 1,77 ± 0,08 (Tu m.fl. 2026); Feng m.fl. 2025 säger cirka 1 miljon år och tidig Homo longi. Rad 5: Gongwangling, 1,63 (Pan m.fl. 2022; Finestone m.fl. 2022). Rad 6: Sangiran från cirka 1,8 (Husson m.fl. 2022), och rad 16: samma plats från cirka 1,3 (Matsu’ura m.fl. 2020), då båda källorna räknar med människor där; skylten hör till rad 16. Sist cirka 0,78. Rad 7: Ngandong, 117 000–108 000 år (Rizal m.fl. 2020). Rad 8: Gona, DAN5 cirka 1,6–1,5 och BSN12 1,26 (Semaw m.fl. 2020; Baab m.fl. 2025). Rad 9: Bouri, cirka 1,0 (Asfaw m.fl. 2002). Rad 10: Casablanca, 773 000 ± 4 000 år (Hublin m.fl. 2026). Rad 11: Zhoukoudian, 0,77 ± 0,08 (Shen m.fl. 2009), sist cirka 400 000 (Westaway m.fl. 2026) eller 300 000 år (Fu m.fl. 2026). Rad 12: Yiyuan, 0,64 ± 0,08 (Guo m.fl. 2019). Rad 13: Hexian, 412 000 ± 25 000 år (Xing m.fl. 2014). Rad 14: Sunjiadong, omkring 400 000 år (Fu m.fl. 2026), länets punkt. Rad 15: Guangxi, någon gång 324 000–184 000 år (Westaway m.fl. 2026), stadens punkt. Rad 0, 2–5, 9, 10 och 12–14 är ensamma dateringar eller korta spann. Där är gone satt till 120 000 år efter last, så att området hinner synas; det är en visning, ingen uppgift om när arten försvann. walk: figuren går mellan Turkana, Dmanisi, Gongwangling och Sangiran i åldersordning. Vägen är en gissning, slutpunkten ligger strax väster om Sangiran så att pricken syns, och figuren tonar ut efter det sista spannet för Sangiran, eftersom inget fynd visar vart människorna där tog vägen. Figuren är inte en person utan står för arten. Kocabaş och Sima del Elefante är utelämnade, eftersom arten inte är säker. Källorna öppnade 2026-12-25.",
   "source": "rizal-2020-ngandong",
   "tone": "#e6a558",
   "clock": {
@@ -12,12 +12,14 @@
   },
   "years": [
     [0, -2047999],
-    [2800, -1927999],
-    [4200, -1827999],
+    [2400, -1927999],
+    [3000, -1897999],
+    [4300, -1827999],
     [5800, -1717999],
     [8600, -1517999],
-    [11000, -1247999],
-    [14000, -697999],
+    [10600, -1247999],
+    [12600, -797999],
+    [14200, -637999],
     [16400, -297999],
     [17800, -112999],
     [18400, -104999]
@@ -29,16 +31,18 @@
     [-1697999, 38, 60, 1.1],
     [-1587999, 34, 104, 1.1],
     [-1497999, 28, 106, 1.05],
-    [-1287999, 6, 108, 1.0],
-    [-1097999, 10, 84, 0.95],
-    [-697999, 12, 84, 0.95],
+    [-1197999, 6, 108, 1.0],
+    [-997999, 14, 62, 0.95],
+    [-797999, 18, 48, 0.95],
+    [-757999, 18, 48, 0.95],
+    [-637999, 22, 90, 0.95],
     [-447999, 16, 102, 0.95],
     [-107999, 6, 104, 0.95]
   ],
   "walk": {
     "form": "erectus",
     "points": [
-      [-2027999, 3.9478, 36.1872],
+      [-1897999, 3.9478, 36.1872],
       [-1857999, 3.9478, 36.1872],
       [-1787999, 41.3361, 44.3439],
       [-1717999, 41.3361, 44.3439],
@@ -46,7 +50,7 @@
       [-1517999, 34.185, 109.4894],
       [-1297999, -7.45, 107.8]
     ],
-    "gone": [-110499, -105999]
+    "gone": [-782999, -697999]
   },
   "places": [
     {
@@ -90,9 +94,9 @@
       "name": {
         "sv": "Dmanisi",
         "en": "Dmanisi",
-        "de": "Dmanisi",
+        "de": "Dmanissi",
         "es": "Dmanisi",
-        "fr": "Dmanisi"
+        "fr": "Dmanissi"
       },
       "time": {
         "sv": "ca 1,8 miljoner år sedan",
@@ -124,7 +128,7 @@
       "dySmall": 30
     },
     {
-      "row": 6,
+      "row": 16,
       "name": {
         "sv": "Sangiran",
         "en": "Sangiran",
@@ -136,8 +140,8 @@
         "sv": "ca 1,8 eller 1,3 miljoner år sedan",
         "en": "c. 1.8 or 1.3 million years ago",
         "de": "vor ca. 1,8 oder 1,3 Millionen Jahren",
-        "es": "hace 1,8 o 1,3 millones de años",
-        "fr": "il y a 1,8 ou 1,3 million d’années"
+        "es": "hace unos 1,8 o 1,3 millones de años",
+        "fr": "il y a environ 1,8 ou 1,3 million d’années"
       },
       "dy": 26,
       "dySmall": 30
@@ -224,6 +228,7 @@
     [36.2406, 118.1264, 500, -717999, -637999, -637999, -517999],
     [31.75, 118.3333, 500, -434999, -409999, -409999, -289999],
     [33.7848, 111.6135, 500, -447999, -397999, -397999, -277999],
-    [22.4167, 107.3667, 550, -321999, -251999, -251999, -181999]
+    [22.4167, 107.3667, 550, -321999, -251999, -251999, -181999],
+    [-7.45, 110.85, 550, -1297999, -1297999, -782999, -772999]
   ]
 }
