@@ -106,6 +106,7 @@ js/ui/jordens-tur.js    turen i jordens läge: ett kort som går steg för steg 
 js/musik.js            provläget Musik (?prova=musik): spelaren i faktarutan vid tonsättare, ur data/musik.json (#4723)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper som spelpjäser utan ansikte (#4695)
+js/figurer-vandrare.js       provläget 3D-figurer: tre förslag på en vandrare med käpp, A, B och C (#4901)
 js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-skulpturer.js       provläget 3D-figurer: statyer och skulpturer (#4695)

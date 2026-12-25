@@ -1,0 +1,22 @@
+# Förslag: en vandrare med käpp som 3D-figur (#4901)
+
+**Status: väntar på DasKrokodils val.** Inget är bytt i animationerna. När en bokstav är vald byggs figuren in i en egen pull request och de två andra tas bort.
+
+DasKrokodil gillar inte ikonen i Ibn Battutas resa och vill se förslag på en vandrare med käpp som 3D-figur.
+
+| | Form | Det som syns på håll |
+|---|---|---|
+| **A, den stadige** | samma proportioner som krigartyperna, lång blågrön klädnad med skärp, väska på en rem | den raka käppen och den lugna hållningen |
+| **B, den långe** | smal och framåtlutad i ett långt steg, roströd mantel med huva, bylte på ryggen | rörelsen: figuren är på väg |
+| **C, den lille** | stort huvud och kort kropp, bredbrättad hatt, packning med hoprullad filt, käpp med krok | hatten, även när figuren är liten |
+
+**Rekommendation: B.** Den är den enda som ser ut att gå även när den står stilla, och den passar en resa bäst.
+
+## Vad figurerna är och inte är
+
+- Spelpjäser utan ansikte, som krigartyperna ([2026-12-24-figurer-krigartyper.md](2026-12-24-figurer-krigartyper.md)). De föreställer en resenär i allmänhet, inte Ibn Battuta eller någon annan verklig person.
+- Kläder och packning är fri illustration utan källa, och de påstår inget om hur någon var klädd. Blir figuren kopplad till en viss resa gäller raden om att figurerna är illustrationer även där.
+
+## Så provar man
+
+I provbygget: `?prova=figurer&vandrare=a` (eller `b`, `c`), eller knapparna A, B och C i provlägets ruta. Figuren står på Atlanten bara för att inga markörer ska täcka den. Ett tryck till på samma bokstav tar bort den. Utan `?prova=figurer` syns inget av detta.

@@ -64,6 +64,7 @@ js/figurer-rest-*.js  fler figurformer till provläget 3D-figurer: rymdfarkoster
 js/figurer-kanda.js  figurformer till kända händelser (#4695)
 js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
 js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper som spelpjäser utan ansikte (#4695)
+js/figurer-vandrare.js       provläget 3D-figurer: tre förslag på en vandrare med käpp, A, B och C (#4901)
 js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
 js/figurer-skulpturer.js       provläget 3D-figurer: statyer och skulpturer (#4695)
