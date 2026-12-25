@@ -844,6 +844,95 @@
       ]
     },
     {
+      "event": "babyn-jar-1941",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "ushmm-babyn-yar",
+        "wp-babi-yar"
+      ],
+      "caption": {
+        "sv": "Punkten visar bara tid och plats. 33 771 är förövarnas egen siffra, i en rapport till Berlin. En sovjetisk utredning 1943 uppskattade att omkring 100 000 människor mördades där under hela ockupationen, judar och andra; antalet är osäkert. Monumentet från 1976 nämnde inte att många av de mördade var judar.",
+        "en": "The dot shows only time and place. 33,771 is the perpetrators’ own figure, in a report to Berlin. A Soviet investigation in 1943 estimated that about 100,000 people, Jews and others, were murdered there during the whole occupation; the number is uncertain. The monument from 1976 did not mention that many of the murdered were Jews.",
+        "de": "Der Punkt zeigt nur Zeit und Ort. 33.771 ist die Zahl der Täter selbst, aus einer Meldung nach Berlin. Eine sowjetische Untersuchung schätzte 1943, dass dort während der ganzen Besatzung rund 100.000 Menschen, Juden und andere, ermordet wurden; die Zahl ist unsicher. Das Denkmal von 1976 erwähnte nicht, dass viele der Ermordeten Juden waren.",
+        "es": "El punto muestra solo la fecha y el lugar. 33 771 es la cifra de los propios perpetradores, en un informe a Berlín. Una investigación soviética de 1943 calculó que allí fueron asesinadas unas 100 000 personas, judíos y otros, durante toda la ocupación; la cifra es incierta. El monumento de 1976 no mencionaba que muchos de los asesinados eran judíos.",
+        "fr": "Le point montre seulement la date et le lieu. 33 771 est le chiffre des auteurs du massacre, dans un rapport envoyé à Berlin. Une enquête soviétique de 1943 a estimé qu’environ 100 000 personnes, juives et autres, y ont été assassinées pendant toute l’occupation ; le nombre est incertain. Le monument de 1976 ne mentionnait pas que beaucoup des personnes assassinées étaient juives."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 29–30 september 1941 mördar SS, tysk polis och deras medhjälpare 33 771 judar vid ravinen Babyn Jar utanför Kyiv, i det tyskockuperade Ukraina.",
+            "en": "On 29–30 September 1941 the SS, German police and their auxiliaries murder 33,771 Jews at the Babyn Yar ravine outside Kyiv, in German-occupied Ukraine.",
+            "de": "Am 29. und 30. September 1941 ermorden SS, deutsche Polizei und ihre Helfer 33.771 Juden an der Schlucht Babyn Jar bei Kiew, in der deutsch besetzten Ukraine.",
+            "es": "El 29 y 30 de septiembre de 1941 las SS, la policía alemana y sus auxiliares asesinan a 33 771 judíos en el barranco de Babyn Yar, a las afueras de Kiev, en la Ucrania ocupada por Alemania.",
+            "fr": "Les 29 et 30 septembre 1941, la SS, la police allemande et leurs auxiliaires assassinent 33 771 Juifs au ravin de Babyn Yar, près de Kyiv, dans l’Ukraine occupée par l’Allemagne."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "De flesta judar som var kvar i Kyiv var kvinnor, barn, äldre och sjuka. Fram till 1943 mördades där också romer, sovjetiska krigsfångar, andra civila och patienter från ett psykiatriskt sjukhus.",
+            "en": "Most of the Jews who remained in Kyiv were women, children, elderly or ill. Until 1943, Roma, Soviet prisoners of war, other civilians and patients from a psychiatric hospital were also murdered there.",
+            "de": "Die meisten in Kiew verbliebenen Juden waren Frauen, Kinder, Alte und Kranke. Bis 1943 wurden dort auch Roma, sowjetische Kriegsgefangene, andere Zivilisten und Patienten einer Psychiatrie ermordet.",
+            "es": "Los judíos que quedaban en Kiev eran sobre todo mujeres, niños, ancianos o enfermos. Hasta 1943 asesinaron allí también a romaníes, prisioneros de guerra soviéticos, otros civiles y pacientes psiquiátricos.",
+            "fr": "Les Juifs restés à Kyiv étaient surtout des femmes, enfants, personnes âgées et malades. Jusqu’en 1943, Roms, prisonniers de guerre soviétiques, autres civils et patients psychiatriques y ont été assassinés."
+          }
+        }
+      ],
+      "track": "data/animationer/babyn-jar-1941.json"
+    },
+    {
+      "event": "atlantiska-slavhandeln",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "minne",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "slavevoyages-oversikt",
+        "wp-atlantic-slave-trade",
+        "wp-luanda",
+        "wp-ouidah",
+        "wp-bonny-nigeria"
+      ],
+      "caption": {
+        "sv": "Punkterna visar bara tre av många hamnar. Ingen resa visas. Från de tre fördes omkring 2,2 miljoner människor bort, varav 1,3 miljoner från Luanda. Antalen är SlaveVoyages uppskattningar; en annan är 12,75 miljoner ombord. Den första kända direkta resan gick 1519, den sista 1867; en källa nämner 1873. På ungefär var tionde resa gjorde de fångna ett stort uppror.",
+        "en": "The dots show only three of many ports. No voyage is shown. About 2.2 million people were taken away from these three, 1.3 million of them from Luanda. The numbers are SlaveVoyages’ estimates; another is 12.75 million on board. The first known direct voyage was in 1519, the last in 1867; one source mentions 1873. On about one voyage in ten the captives rose in a major revolt.",
+        "de": "Die Punkte zeigen nur drei von vielen Häfen. Keine Fahrt wird gezeigt. Aus diesen drei wurden rund 2,2 Millionen Menschen verschleppt, davon 1,3 Millionen aus Luanda. Die Zahlen sind Schätzungen von SlaveVoyages; eine andere nennt 12,75 Millionen an Bord. Die erste bekannte direkte Fahrt war 1519, die letzte 1867; eine Quelle nennt 1873. Auf etwa jeder zehnten Fahrt gab es einen großen Aufstand der Gefangenen.",
+        "es": "Los puntos muestran solo tres de muchos puertos. No se muestra ningún viaje. Desde esos tres se llevaron a unos 2,2 millones de personas, 1,3 millones desde Luanda. Las cifras son estimaciones de SlaveVoyages; otra da 12,75 millones a bordo. El primer viaje directo conocido fue en 1519 y el último en 1867; una fuente menciona 1873. En cerca de uno de cada diez viajes hubo una gran rebelión de los cautivos.",
+        "fr": "Les points montrent seulement trois ports parmi beaucoup d’autres. Aucun voyage n’est montré. Environ 2,2 millions de personnes ont été emmenées de ces trois ports, dont 1,3 million de Luanda. Les chiffres sont des estimations de SlaveVoyages ; une autre donne 12,75 millions à bord. Le premier voyage direct connu date de 1519, le dernier de 1867 ; une source cite 1873. Environ un voyage sur dix a connu une grande révolte des captifs."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "I över 300 år för slavhandlare från Europa och Amerika förslavade människor från Afrika till Amerika. Luanda, Bonny och Ouidah är de tre hamnar som flest tvingas lämna.",
+            "en": "For over 300 years, slave traders from Europe and the Americas take enslaved people from Africa to the Americas. Luanda, Bonny and Ouidah are the three largest ports of departure.",
+            "de": "Über 300 Jahre lang verschleppen Sklavenhändler aus Europa und Amerika versklavte Menschen aus Afrika nach Amerika. Luanda, Bonny und Ouidah sind die drei größten Abfahrtshäfen.",
+            "es": "Durante más de 300 años, traficantes de Europa y América llevan a personas esclavizadas de África a América. Luanda, Bonny y Ouidah son los tres mayores puertos de salida.",
+            "fr": "Pendant plus de 300 ans, des négriers d’Europe et d’Amérique déportent des Africains réduits en esclavage vers l’Amérique. Luanda, Bonny et Ouidah sont les trois premiers ports de départ."
+          }
+        },
+        {
+          "at": 9600,
+          "text": {
+            "sv": "Omkring 12,5 miljoner människor tvingades ombord. Nästan två miljoner dog under resan. Omkring 10,7 miljoner kom fram, och nästan alla hölls i slaveri. Mer än var fjärde ombord var barn.",
+            "en": "About 12.5 million people were forced on board. Nearly two million died on the voyage. About 10.7 million arrived, and almost all were held in slavery. More than one in four on board were children.",
+            "de": "Rund 12,5 Millionen Menschen wurden an Bord gezwungen. Fast zwei Millionen starben auf der Fahrt. Rund 10,7 Millionen kamen an, fast alle wurden versklavt. Mehr als jeder Vierte an Bord war ein Kind.",
+            "es": "Unos 12,5 millones de personas fueron obligadas a embarcar. Casi dos millones murieron en el viaje. Llegaron unos 10,7 millones, casi todos a la esclavitud. Más de uno de cada cuatro a bordo era menor.",
+            "fr": "Environ 12,5 millions de personnes ont été embarquées de force. Près de 2 millions sont mortes en mer. Environ 10,7 millions sont arrivées, presque toutes asservies. Plus d’une sur quatre était un enfant."
+          }
+        }
+      ],
+      "track": "data/animationer/atlantiska-slavhandeln.json"
+    },
+    {
       "event": "folkmordet-i-kambodja",
       "type": "animation",
       "tragedy": true,
@@ -1371,6 +1460,7 @@
       ],
       "track": "data/animationer/smittkoppor-utrotas.json"
     },
+    {"event": "sputnik", "type": "animation", "scene": "satellit", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["gcat-mcdowell", "wp-sputnik", "wp-explorer-1", "wp-intelsat-i", "nasa-sputnik-historia", "nasa-sputnik-65-ar"], "caption": {"sv": "Banornas storlek stämmer mot jordens; satelliter och linjer är förstorade. Banornas läge är antaget, och vägen upp är förenklad. För Early Bird går tiden snabbare. Källorna anger mellan 90 och 98 minuter per varv för Sputnik 1.", "en": "The orbits are to scale with the Earth; satellites and lines are enlarged. The position of the orbits is assumed and the way up is simplified. Time runs faster for Early Bird. Sources give between 90 and 98 minutes per orbit for Sputnik 1.", "de": "Die Bahnen sind maßstäblich zur Erde; Satelliten und Linien sind vergrößert. Die Lage der Bahnen ist angenommen, der Aufstieg vereinfacht. Bei Early Bird läuft die Zeit schneller. Die Quellen nennen für Sputnik 1 zwischen 90 und 98 Minuten pro Umlauf.", "es": "Las órbitas están a escala con la Tierra; satélites y líneas, ampliados. La posición de las órbitas es supuesta y el ascenso está simplificado. Con el Early Bird el tiempo va más rápido. Las fuentes dan entre 90 y 98 minutos por vuelta para el Sputnik 1.", "fr": "Les orbites sont à l’échelle de la Terre ; satellites et lignes sont agrandis. La position des orbites est supposée et la montée simplifiée. Le temps va plus vite pour Early Bird. Les sources donnent entre 90 et 98 minutes par tour pour Spoutnik 1."}, "steps": [{"at": 0, "event": "sputnik", "text": {"sv": "Den 4 oktober 1957 skjuts Sputnik 1 upp, den första konstgjorda satelliten.", "en": "On 4 October 1957 Sputnik 1 is launched, the first artificial satellite.", "de": "Am 4. Oktober 1957 startet Sputnik 1, der erste künstliche Satellit der Erde.", "es": "El 4 de octubre de 1957 despega el Sputnik 1, el primer satélite artificial.", "fr": "Le 4 octobre 1957, Spoutnik 1 décolle : c’est le premier satellite artificiel."}}, {"at": 4000, "text": {"sv": "Ett varv tar ungefär 96 minuter. Under tiden vrider sig jorden.", "en": "One orbit takes about 96 minutes. Meanwhile, the Earth turns.", "de": "Ein Umlauf dauert rund 96 Minuten. Derweil dreht sich die Erde.", "es": "Una vuelta dura unos 96 minutos. Mientras tanto, la Tierra gira.", "fr": "Un tour dure environ 96 minutes. Pendant ce temps, la Terre tourne."}}, {"at": 7400, "event": "explorer-1", "text": {"sv": "1958 kommer USA:s första satellit, Explorer 1. Den når över 2 500 km höjd.", "en": "In 1958 comes the first US satellite, Explorer 1. It climbs above 2,500 km.", "de": "1958 folgt Explorer 1, der erste US-Satellit. Er erreicht über 2500 km Höhe.", "es": "En 1958 llega el Explorer 1, el primero de EE. UU. Supera los 2500 km de altura.", "fr": "En 1958, Explorer 1, premier satellite américain, monte à plus de 2 500 km."}}, {"at": 11400, "event": "early-bird-intelsat-i-1965", "text": {"sv": "1965 får Early Bird sin plats nästan 36 000 km ut, över Atlanten.", "en": "In 1965 Early Bird takes its place almost 36,000 km out, over the Atlantic.", "de": "1965 erreicht Early Bird seinen Platz: fast 36.000 km hoch über dem Atlantik.", "es": "En 1965, el Early Bird se sitúa a casi 36 000 km, sobre el Atlántico.", "fr": "En 1965, Early Bird se place à près de 36 000 km, au-dessus de l’Atlantique."}}, {"at": 15300, "text": {"sv": "Där tar varvet ett dygn. Satelliten följer jorden och står nästan still över samma plats.", "en": "There, one orbit takes a day. The satellite stays over almost the same spot.", "de": "Dort dauert ein Umlauf einen Tag. Der Satellit bleibt fast über demselben Ort.", "es": "Allí, una vuelta dura un día. El satélite sigue casi sobre el mismo punto.", "fr": "Là, un tour dure un jour. Le satellite reste presque au-dessus du même point."}}, {"at": 19800, "text": {"sv": "Sputnik 1 brann upp i atmosfären i januari 1958. Explorer 1 stannade i bana till 1970.", "en": "Sputnik 1 burned up in the atmosphere in January 1958. Explorer 1 stayed in orbit until 1970.", "de": "Sputnik 1 verglühte im Januar 1958 in der Atmosphäre. Explorer 1 blieb bis 1970 in der Umlaufbahn.", "es": "El Sputnik 1 se quemó en la atmósfera en enero de 1958. El Explorer 1 siguió en órbita hasta 1970.", "fr": "Spoutnik 1 a brûlé dans l’atmosphère en janvier 1958. Explorer 1 est resté en orbite jusqu’en 1970."}}], "track": "data/animationer/sputnik.json"},
     {"event": "apollo-11", "type": "animation", "scene": "manfard", "duration": 20000, "replay": true, "review": "source-checked", "sources": ["nasa-apollo11-tidslinje", "nasa-apollo-jordbana", "nasa-apollo-tli", "nasa-apollo11-resan", "apollo11-flight-journal", "nasa-nssdca-apollo-landningsplatser", "usgs-lroc-wac-global-100m"], "caption": {"sv": "Men i skissen har jorden, den lilla månen och avståndet samma skala. Banan runt jorden är beräknad och avståndet framme vid månen uppskattat. Farkosten är förstorad, vägen är ritad rak och varven runt månen är färre än i verkligheten.", "en": "But in the sketch, the Earth, the small Moon and the distance share one scale. The orbit around the Earth is calculated and the distance on arrival at the Moon is an estimate. The spacecraft is enlarged, the path is drawn straight and there are fewer laps around the Moon than in reality.", "de": "In der Skizze haben Erde, kleiner Mond und Entfernung jedoch denselben Maßstab. Die Bahn um die Erde ist berechnet, die Entfernung bei der Ankunft am Mond geschätzt. Das Raumschiff ist vergrößert, der Weg gerade gezeichnet, und es gab mehr Mondumläufe als hier gezeigt.", "es": "Pero en el dibujo, la Tierra, la Luna pequeña y la distancia comparten la misma escala. La órbita alrededor de la Tierra está calculada y la distancia al llegar a la Luna es una estimación. La nave está ampliada, el camino se dibuja recto y hay menos vueltas a la Luna que en la realidad.", "fr": "Mais sur le croquis, la Terre, la petite Lune et la distance sont à la même échelle. L’orbite autour de la Terre est calculée et la distance à l’arrivée près de la Lune est estimée. Le vaisseau est agrandi, le trajet est tracé droit et les tours de Lune sont moins nombreux qu’en réalité."}, "steps": [{"at": 0, "event": "apollo-11", "text": {"sv": "En Saturn V-raket lyfter från Florida med tre astronauter.", "en": "A Saturn V rocket lifts off from Florida with three astronauts.", "de": "Eine Saturn-V-Rakete hebt mit drei Astronauten in Florida ab.", "es": "Un cohete Saturno V despega de Florida con tres astronautas.", "fr": "Une fusée Saturn V décolle de Floride avec trois astronautes."}}, {"at": 3600, "text": {"sv": "Först går färden drygt ett och ett halvt varv runt jorden.", "en": "First they circle the Earth a little more than one and a half times.", "de": "Zuerst umkreisen sie die Erde gut eineinhalbmal.", "es": "Primero dan algo más de una vuelta y media a la Tierra.", "fr": "Ils font d’abord un peu plus d’un tour et demi de la Terre."}}, {"at": 7500, "text": {"sv": "Över Stilla havet tänds motorn: kurs mot månen.", "en": "Over the Pacific the engine fires: off to the Moon.", "de": "Über dem Pazifik zündet das Triebwerk: Kurs Mond.", "es": "Sobre el Pacífico se enciende el motor: rumbo a la Luna.", "fr": "Allumage au-dessus du Pacifique : cap sur la Lune."}}, {"at": 10400, "text": {"sv": "Resan tar tre dygn. Farten sjunker, tills månens dragning tar över.", "en": "Three days’ travel: ever slower, until the Moon’s pull takes over.", "de": "Drei Tage Reise: immer langsamer, bis der Mond stärker zieht.", "es": "Tres días de viaje: cada vez más lento, hasta que atrae la Luna.", "fr": "Trois jours : de plus en plus lent, puis la Lune attire plus fort."}}, {"at": 13800, "text": {"sv": "Den 19 juli går farkosten in i bana runt månen.", "en": "On 19 July the spacecraft enters lunar orbit.", "de": "Am 19. Juli erreicht das Raumschiff die Mondumlaufbahn.", "es": "El 19 de julio, la nave entra en órbita lunar.", "fr": "Le 19 juillet, le vaisseau se met en orbite lunaire."}}, {"at": 16500, "text": {"sv": "Den 20 juli landar Armstrong och Aldrin. Collins stannar i banan.", "en": "On 20 July Armstrong and Aldrin land. Collins stays in orbit.", "de": "Am 20. Juli landen Armstrong und Aldrin. Collins bleibt im Orbit.", "es": "El 20 de julio alunizan Armstrong y Aldrin. Collins sigue en órbita.", "fr": "Armstrong et Aldrin se posent le 20 juillet. Collins reste en orbite."}}], "track": "data/animationer/apollo-11.json"},
     {
       "event": "kilskriften",
@@ -1714,6 +1804,73 @@
       ],
       "track": "data/animationer/jordbavningen-i-kaskadiazonen-1700.json"
     },
+    {
+      "event": "tsunamin-365-alexandria",
+      "type": "animation",
+      "tragedy": true,
+      "scene": "vag",
+      "duration": 20000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "ammianus-26-10-yonge",
+        "ohsumi-2018-kreta-365",
+        "ingv-tsumemo-365",
+        "pagnoni-2015-alexandria",
+        "noaa-ncei-365",
+        "wp-365-crete-earthquake"
+      ],
+      "caption": {
+        "sv": "Ingen mätte vågen. Tiderna är beräknade i nutida modeller, som skiljer sig åt: cirka 80 till 95 minuter till Alexandria. Jordbävningens läge är ungefärligt. Linjerna visar varje halvtimme, inte vågens höjd, och fronten är förenklad. Det är osäkert hur svårt själva Alexandria skadades.",
+        "en": "No one measured the wave. The times are calculated in present-day models, which differ: about 80 to 95 minutes to Alexandria. The position of the earthquake is approximate. The lines mark each half hour, not the height of the wave, and the front is simplified. How badly Alexandria itself was damaged is uncertain.",
+        "de": "Niemand hat die Welle gemessen. Die Zeiten stammen aus heutigen Modellrechnungen, die voneinander abweichen: etwa 80 bis 95 Minuten bis Alexandria. Die Lage des Bebens ist nur ungefähr bekannt. Die Linien zeigen jede halbe Stunde, nicht die Höhe der Welle, und die Front ist vereinfacht. Wie schwer Alexandria selbst beschädigt wurde, ist unsicher.",
+        "es": "Nadie midió la ola. Los tiempos están calculados con modelos actuales, que difieren entre sí: entre unos 80 y 95 minutos hasta Alejandría. La posición del terremoto es aproximada. Las líneas marcan cada media hora, no la altura de la ola, y el frente está simplificado. No se sabe con certeza cuánto daño sufrió la propia Alejandría.",
+        "fr": "Personne n’a mesuré la vague. Les temps sont calculés par des modèles actuels, qui diffèrent : environ 80 à 95 minutes jusqu’à Alexandrie. La position du séisme est approximative. Les lignes marquent chaque demi-heure, pas la hauteur de la vague, et le front est simplifié. On ignore à quel point Alexandrie elle-même fut endommagée."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "Den 21 juli 365, i gryningen, skakar en stor jordbävning östra Medelhavet.",
+            "en": "At dawn on 21 July 365, a great earthquake shakes the eastern Mediterranean.",
+            "de": "Am 21. Juli 365, in der Morgendämmerung, erschüttert ein schweres Erdbeben das östliche Mittelmeer.",
+            "es": "Al alba del 21 de julio de 365, un gran terremoto sacude el Mediterráneo oriental.",
+            "fr": "Le 21 juillet 365, à l’aube, un grand séisme secoue la Méditerranée orientale."
+          }
+        },
+        {
+          "at": 5200,
+          "text": {
+            "sv": "Havet drar sig tillbaka, skriver historikern Ammianus Marcellinus. Folk går ut och plockar fisk på bottnen.",
+            "en": "The sea draws back, writes the historian Ammianus Marcellinus. People walk out and gather fish on the seabed.",
+            "de": "Das Meer zieht sich zurück, schreibt der Historiker Ammianus Marcellinus. Menschen gehen hinaus und sammeln dort Fische.",
+            "es": "El mar se retira, escribe el historiador Amiano Marcelino. La gente sale a recoger peces en el fondo del mar.",
+            "fr": "La mer se retire, écrit l’historien Ammien Marcellin. Des gens vont ramasser des poissons sur le fond marin."
+          }
+        },
+        {
+          "at": 12000,
+          "text": {
+            "sv": "Sedan kommer vågorna. I Alexandria hamnar stora fartyg på hustaken, skriver Ammianus.",
+            "en": "Then the waves come. In Alexandria large ships end up on rooftops, Ammianus writes.",
+            "de": "Dann kommen die Wellen. In Alexandria landen Schiffe auf den Hausdächern, schreibt Ammianus.",
+            "es": "Luego llegan las olas. En Alejandría, grandes barcos acaban en los tejados, escribe Amiano.",
+            "fr": "Puis viennent les vagues. À Alexandrie, des navires échouent sur les toits, écrit Ammien."
+          }
+        },
+        {
+          "at": 16500,
+          "text": {
+            "sv": "Det var en tragedi. Många tusen människor drunknade, enligt Ammianus.",
+            "en": "It was a tragedy. Many thousands of people drowned, according to Ammianus.",
+            "de": "Es war eine Tragödie. Laut Ammianus ertranken viele Tausend Menschen.",
+            "es": "Fue una tragedia. Muchos miles de personas se ahogaron, según Amiano.",
+            "fr": "Ce fut une tragédie. Plusieurs milliers de personnes se noyèrent, selon Ammien."
+          }
+        }
+      ],
+      "track": "data/animationer/tsunamin-365-alexandria.json"
+    },
     {"event": "pinatubos-utbrott-1991", "type": "animation", "scene": "balte", "duration": 20000, "replay": true, "tragedy": true, "review": "source-checked", "sources": ["bluth-1992-pinatubo-toms", "guo-2004-pinatubo-so2", "guo-2004-pinatubo-partiklar", "usgs-casadevall-1996-pinatubo-flyg", "usgs-punongbayan-1996-pinatubo", "usgs-fs-113-97-pinatubo", "wp-1991-pinatubo-eruption"], "caption": {"sv": "Slöjan är vulkanens svaveldioxid, mätt av satellit. Den visar var molnet fanns, inte hur tätt det var. Källorna ger läget för sex dagar och när varvet var slutet; däremellan rör sig molnet jämnt, och kanterna är förenklade. Källorna skiljer sig: en senare studie låter molnets täta del nå Afrika först efter fem dagar. 22 dagar på femton sekunder.", "en": "The veil is the volcano’s sulphur dioxide, measured by satellite. It shows where the cloud was, not how dense it was. The sources give its position on six days and when the circuit was complete; in between the cloud moves evenly, and its edges are simplified. The sources differ: a later study has the dense part of the cloud reaching Africa only after five days. 22 days in fifteen seconds.", "de": "Der Schleier ist das Schwefeldioxid des Vulkans, per Satellit gemessen. Er zeigt, wo die Wolke war, nicht wie dicht sie war. Die Quellen nennen die Lage an sechs Tagen und wann die Umrundung vollendet war; dazwischen bewegt sich die Wolke gleichmäßig, und ihre Ränder sind vereinfacht. Die Quellen weichen voneinander ab: Nach einer späteren Studie erreichte der dichte Teil der Wolke Afrika erst nach fünf Tagen. 22 Tage in fünfzehn Sekunden.", "es": "El velo es el dióxido de azufre del volcán, medido por satélite. Muestra dónde estaba la nube, no lo densa que era. Las fuentes dan la posición en seis días y cuándo se completó la vuelta; entre ellos la nube se mueve de forma uniforme y sus bordes están simplificados. Las fuentes difieren: según un estudio posterior, la parte densa de la nube no llegó a África hasta pasados cinco días. 22 días en quince segundos.", "fr": "Le voile est le dioxyde de soufre du volcan, mesuré par satellite. Il montre où se trouvait le nuage, pas sa densité. Les sources donnent sa position pour six jours et la date où le tour fut bouclé ; entre-temps, le nuage avance régulièrement et ses bords sont simplifiés. Les sources divergent : selon une étude ultérieure, la partie dense du nuage n’atteignit l’Afrique qu’après cinq jours. 22 jours en quinze secondes."}, "steps": [{"at": 0, "text": {"sv": "Den 15 juni 1991 får vulkanen Pinatubo ett jättelikt utbrott. Aska och gas når 35 kilometer upp.", "en": "On 15 June 1991 the volcano Pinatubo erupts with enormous force. Ash and gas reach 35 kilometres up.", "de": "Am 15. Juni 1991 bricht der Vulkan Pinatubo gewaltig aus. Asche und Gas steigen 35 Kilometer hoch.", "es": "El 15 de junio de 1991 el volcán Pinatubo sufre una enorme erupción. Ceniza y gas suben 35 km.", "fr": "Le 15 juin 1991, le Pinatubo entre dans une éruption gigantesque. Cendres et gaz montent à 35 km."}}, {"at": 5045, "text": {"sv": "På tre dygn når molnets spets Adenviken. Minst 13 gånger flyger jetplan in i askan.", "en": "In three days the tip of the cloud reaches the Gulf of Aden. Jets fly into the ash at least 13 times.", "de": "In drei Tagen erreicht die Wolkenspitze den Golf von Aden. Mindestens 13-mal fliegen Jets in die Asche.", "es": "En tres días la punta de la nube llega al golfo de Adén. Al menos 13 veces entran aviones en la ceniza.", "fr": "En trois jours, le nuage atteint le golfe d’Aden. Au moins 13 fois, des avions entrent dans les cendres."}}, {"at": 10200, "text": {"sv": "Den fina askan har nästan helt fallit ner. Gasen driver vidare i stratosfären, över Afrika och Atlanten.", "en": "Almost all the fine ash has fallen out. The gas drifts on in the stratosphere, over Africa and the Atlantic.", "de": "Die feine Asche ist fast ganz niedergegangen. Das Gas zieht in der Stratosphäre weiter, über Afrika und den Atlantik.", "es": "Casi toda la ceniza fina ha caído. El gas sigue a la deriva en la estratosfera, sobre África y el Atlántico.", "fr": "Presque toutes les cendres fines sont retombées. Le gaz dérive dans la stratosphère, au-dessus de l’Afrique et de l’Atlantique."}}, {"at": 18000, "text": {"sv": "Efter 22 dagar har molnet gått ett varv runt jorden. För Filippinerna var utbrottet en tragedi. Källorna skiljer sig om hur många som dog: 200–300 av själva utbrottet (USGS), 847 (Wikipedia). Varningar räddade minst 5 000 liv. Jorden blev tillfälligt omkring 0,5 °C svalare.", "en": "After 22 days the cloud has gone once around the Earth. For the Philippines the eruption was a tragedy. The sources differ on how many died: 200–300 from the eruption itself (USGS), 847 (Wikipedia). Warnings saved at least 5,000 lives. The Earth became about 0.5 °C cooler for a time.", "de": "Nach 22 Tagen hat die Wolke die Erde einmal umrundet. Für die Philippinen war der Ausbruch eine Tragödie. Die Quellen nennen verschiedene Zahlen von Toten: 200–300 durch den Ausbruch selbst (USGS), 847 (Wikipedia). Warnungen retteten mindestens 5.000 Menschenleben. Die Erde wurde vorübergehend um etwa 0,5 °C kühler.", "es": "Tras 22 días la nube ha dado una vuelta a la Tierra. Para Filipinas la erupción fue una tragedia. Las fuentes difieren sobre cuántas personas murieron: 200–300 por la erupción misma (USGS), 847 (Wikipedia). Las alertas salvaron al menos 5000 vidas. La Tierra se enfrió temporalmente unos 0,5 °C.", "fr": "Après 22 jours, le nuage a fait le tour de la Terre. Pour les Philippines, l’éruption fut une tragédie. Les sources divergent sur le nombre de morts : 200 à 300 dus à l’éruption elle-même (USGS), 847 (Wikipédia). Les alertes sauvèrent au moins 5 000 vies. La Terre se refroidit temporairement d’environ 0,5 °C."}}], "track": "data/animationer/pinatubos-utbrott-1991.json"},
     {"event": "jordbavningen-och-tsunamin-i-tohoku-2011", "type": "animation", "scene": "vag", "tragedy": true, "duration": 20000, "replay": true, "review": "source-checked", "sources": ["noaa-ncei-tsunami-2011", "ncei-japan-2011"], "caption": {"sv": "Ankomsttiderna (UTC) är uppmätta av tidvattenmätare. Fronten är utjämnad, ritad från epicentrum och avviker högst en timme vid mätarna som används, ibland flera timmar på andra platser. En linje för var femte timme. Vågens höjd visas inte.", "en": "The arrival times (UTC) were measured by tide gauges. The front is smoothed, drawn from the epicentre and at most an hour off at the gauges used, sometimes several hours elsewhere. One line for every five hours. The height of the wave is not shown.", "de": "Die Ankunftszeiten (UTC) wurden an Pegeln gemessen. Die Front ist geglättet, vom Epizentrum aus gezeichnet und weicht an den verwendeten Pegeln höchstens eine Stunde ab, anderswo teils mehrere Stunden. Eine Linie je fünf Stunden. Die Höhe der Welle wird nicht gezeigt.", "es": "Las horas de llegada (UTC) fueron medidas por mareógrafos. El frente está suavizado, trazado desde el epicentro, y se desvía una hora como máximo en los mareógrafos utilizados, a veces varias horas en otros lugares. Una línea cada cinco horas. No se muestra la altura de la ola.", "fr": "Les heures d’arrivée (UTC) ont été mesurées par des marégraphes. Le front est lissé, tracé depuis l’épicentre, et s’écarte d’une heure au plus aux marégraphes utilisés, parfois de plusieurs heures ailleurs. Une ligne toutes les cinq heures. La hauteur de la vague n’est pas représentée."}, "steps": [{"at": 0, "text": {"sv": "Den 11 mars 2011 utlöser ett jordskalv en tsunami utanför nordöstra Japan. Den når kusten inom en halvtimme.", "en": "On 11 March 2011 an earthquake sets off a tsunami off north-eastern Japan. It reaches the coast within half an hour.", "de": "Am 11. März 2011 löst ein Erdbeben vor Nordostjapan einen Tsunami aus. Er erreicht die Küste binnen einer halben Stunde.", "es": "El 11 de marzo de 2011, un terremoto provoca un tsunami frente al noreste de Japón. Llega a la costa en menos de media hora.", "fr": "Le 11 mars 2011, un séisme déclenche un tsunami au large du nord-est du Japon. Il atteint la côte en moins d’une demi-heure."}}, {"at": 6896, "text": {"sv": "Efter knappt åtta timmar når vågen Hilo på Hawaii, efter knappt tio timmar Kalifornien.", "en": "After just under eight hours the wave reaches Hilo in Hawaii, after just under ten hours California.", "de": "Nach knapp acht Stunden erreicht die Welle Hilo auf Hawaii, nach knapp zehn Stunden Kalifornien.", "es": "Tras casi ocho horas, la ola llega a Hilo, en Hawái, y tras casi diez, a California.", "fr": "En près de huit heures, la vague atteint Hilo, à Hawaï, et en près de dix heures, la Californie."}}, {"at": 11000, "text": {"sv": "Stilla havet har ett varningssystem. Varningar tros ha räddat många liv.", "en": "The Pacific has a warning system. Warnings are thought to have saved many lives.", "de": "Der Pazifik hat ein Warnsystem. Warnungen haben vermutlich viele Leben gerettet.", "es": "El Pacífico tiene un sistema de alerta. Se cree que los avisos salvaron muchas vidas.", "fr": "Le Pacifique a un système d’alerte. Les alertes auraient sauvé de nombreuses vies."}}, {"at": 14904, "text": {"sv": "Efter drygt 22 timmar når vågen Coquimbo i Chile.", "en": "After just over 22 hours the wave reaches Coquimbo in Chile.", "de": "Nach gut 22 Stunden erreicht die Welle Coquimbo in Chile.", "es": "Tras algo más de 22 horas, la ola llega a Coquimbo, en Chile.", "fr": "Après un peu plus de 22 heures, la vague atteint Coquimbo, au Chili."}}, {"at": 17600, "text": {"sv": "Det var en tragedi. Nästan alla som dog fanns i Japan.", "en": "It was a tragedy. Almost all of those who died were in Japan.", "de": "Es war eine Tragödie. Fast alle, die starben, waren in Japan.", "es": "Fue una tragedia. Casi todas las personas que murieron estaban en Japón.", "fr": "Ce fut une tragédie. Presque toutes les victimes se trouvaient au Japon."}}], "track": "data/animationer/jordbavningen-och-tsunamin-i-tohoku-2011.json"},
     {
@@ -1823,6 +1980,215 @@
         }
       ],
       "track": "data/animationer/ghanas-sjalvstandighet.json"
+    },
+    {
+      "event": "lei-aurea-1888",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "mjp-sonthonax-1793",
+        "chnm-slaveriet-haiti",
+        "cndh-guerrero-1829",
+        "slavery-abolition-act-1833-lagtext",
+        "unesco-tunisien-slaveriet",
+        "mjp-dekretet-1848",
+        "europaradet-romer-valakiet-moldavien",
+        "nationaal-archief-slavenregisters",
+        "snl-surinams-historie",
+        "nara-13th-amendment",
+        "galvan-patronato-kuba",
+        "planalto-lei-3353-1888",
+        "snl-thailands-historie",
+        "jenne-china-slavery",
+        "fn-obokata-mauretanien-2023",
+        "snl-mauritanias-historie",
+        "hansard-1942-abolition-of-slavery",
+        "snl-slaveri"
+      ],
+      "events": [
+        "slaveriet-avskaffas-1793",
+        "mexiko-bekraftar-slaveriets-avskaffande-1829",
+        "slaveriet-avskaffas-i-brittiska-imperiet-1834",
+        "tunisien-avskaffar-slaveriet-1846",
+        "slaveriet-avskaffas-1848",
+        "romernas-slaveri-avskaffas-1856",
+        "slaveriet-avskaffas-i-surinam-1863",
+        "slaveriet-avskaffas-i-usa",
+        "slaveriet-avskaffas-pa-kuba-1886",
+        "lei-aurea-1888",
+        "siam-slutlag-mot-slaveriet-1905",
+        "kina-avskaffar-slaveriet-1910",
+        "slaveriet-forbjuds-i-etiopien-1942",
+        "mauretanien-avskaffar-slaveriet-1981"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval av händelserna på Historia-globen, inte alla stater. Året är när ett förbud mot slaveriet började gälla. I London och Paris fattades besluten, men de gällde kolonierna, och den brittiska lagen undantog bland annat Ostindiska kompaniets områden. Frankrike beslutade 1802 att återinföra slaveriet. Förbuden kom ofta stegvis, så källorna räknar olika: Store norske leksikon anger 1804 för Haiti och 1980 för Mauretanien. Åren går olika fort.",
+        "en": "The dots are a selection of the events on Historia-globen, not every state. The year is when a ban on slavery took effect. The decisions were made in London and Paris but applied to the colonies, and the British act exempted the East India Company’s territories, among others. In 1802 France decided to restore slavery. Bans often came in stages, so sources count differently: Store norske leksikon gives 1804 for Haiti and 1980 for Mauritania. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen, nicht alle Staaten. Das Jahr nennt, wann ein Verbot der Sklaverei in Kraft trat. In London und Paris fielen die Beschlüsse, sie galten aber den Kolonien, und das britische Gesetz nahm unter anderem die Gebiete der Ostindien-Kompanie aus. 1802 beschloss Frankreich, die Sklaverei wieder einzuführen. Verbote kamen oft in Schritten, daher zählen Quellen verschieden: Store norske leksikon nennt 1804 für Haiti und 1980 für Mauretanien. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de los acontecimientos de Historia-globen, no todos los Estados. El año es cuando entró en vigor una prohibición de la esclavitud. En Londres y París se tomaron las decisiones, pero se aplicaban a las colonias, y la ley británica excluía, entre otros, los territorios de la Compañía de las Indias Orientales. En 1802 Francia decidió restablecer la esclavitud. Las prohibiciones llegaron a menudo por etapas y las fuentes difieren: Store norske leksikon da 1804 para Haití y 1980 para Mauritania. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection des événements de Historia-globen, pas tous les États. L’année est celle où une interdiction de l’esclavage est entrée en vigueur. Les décisions ont été prises à Londres et à Paris, mais visaient les colonies, et la loi britannique excluait notamment les territoires de la Compagnie des Indes orientales. En 1802, la France décida de rétablir l’esclavage. Les interdictions sont souvent venues par étapes, et les sources divergent : Store norske leksikon donne 1804 pour Haïti et 1980 pour la Mauritanie. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "1793: efter de förslavades uppror utropas frihet i Saint-Domingue (Haiti).",
+            "en": "1793: after a revolt by the enslaved, freedom is proclaimed in Saint-Domingue.",
+            "de": "1793: Nach dem Aufstand Versklavter wird in Saint-Domingue Freiheit verkündet.",
+            "es": "1793: tras la rebelión de los esclavizados, libertad en Saint-Domingue (Haití).",
+            "fr": "1793 : après la révolte des personnes asservies, liberté à Saint-Domingue."
+          }
+        },
+        {
+          "at": 3900,
+          "text": {
+            "sv": "1834: brittisk lag gäller, men många är ofria till 1838–1840. Bara ägarna får ersättning.",
+            "en": "1834: British law applies, but many stay unfree until 1838–1840. Only owners are paid.",
+            "de": "1834 gilt das britische Gesetz, viele bleiben bis 1838–1840 unfrei. Geld nur für Besitzer.",
+            "es": "1834: rige la ley británica; muchos no son libres hasta 1838-1840. Solo cobran los dueños.",
+            "fr": "1834 : la loi britannique vaut, la liberté attend 1838-1840. Seuls les maîtres sont payés."
+          }
+        },
+        {
+          "at": 8400,
+          "text": {
+            "sv": "1855–1856 blir de sista förslavade romerna fria. Surinam: förbud 1863, full frihet 1873.",
+            "en": "1855–1856: the last enslaved Roma are freed. Suriname: ban in 1863, full freedom in 1873.",
+            "de": "1855–1856: Die letzten versklavten Roma werden frei. Suriname: Verbot 1863, frei ab 1873.",
+            "es": "1855-1856: libres los últimos romaníes esclavizados. Surinam: ley 1863, libertad 1873.",
+            "fr": "1855-1856 : les derniers Roms asservis sont libres. Suriname : loi 1863, liberté 1873."
+          }
+        },
+        {
+          "at": 12900,
+          "text": {
+            "sv": "Kuba: lag 1880, men ofrihet kvar till 1886. Brasilien förbjuder slaveriet 1888.",
+            "en": "Cuba: a law in 1880, but unfreedom lasts until 1886. Brazil bans slavery in 1888.",
+            "de": "Kuba: Gesetz 1880, doch Unfreiheit bis 1886. Brasilien verbietet die Sklaverei 1888.",
+            "es": "Cuba: ley en 1880, pero sin libertad plena hasta 1886. Brasil prohíbe la esclavitud en 1888.",
+            "fr": "Cuba : loi en 1880, mais pleine liberté en 1886. Le Brésil interdit l’esclavage en 1888."
+          }
+        },
+        {
+          "at": 17400,
+          "text": {
+            "sv": "Kinas förbud 1910 möter motstånd. Etiopien förbjuder slaveriet 1942 och Mauretanien 1981.",
+            "en": "China’s ban of 1910 meets resistance. Ethiopia bans slavery in 1942 and Mauritania in 1981.",
+            "de": "Chinas Verbot von 1910 stößt auf Widerstand. Äthiopien folgt 1942, Mauretanien 1981.",
+            "es": "China prohíbe la esclavitud en 1910, con resistencia. Etiopía, en 1942, y Mauritania, en 1981.",
+            "fr": "L’interdiction chinoise de 1910 rencontre des résistances. Éthiopie : 1942, Mauritanie : 1981."
+          }
+        },
+        {
+          "at": 22300,
+          "text": {
+            "sv": "Förbud och verklig frihet föll inte alltid samman. I Mauretanien blev slaveri ett brott i lagen först 2007, och slaveri finns kvar i världen.",
+            "en": "A ban did not always mean real freedom. In Mauritania slavery became a crime in law only in 2007, and slavery still exists in the world.",
+            "de": "Verbot und wirkliche Freiheit fielen nicht immer zusammen. In Mauretanien ist Sklaverei erst seit 2007 strafbar, und es gibt sie weiterhin.",
+            "es": "Prohibición y libertad real no siempre coincidieron. En Mauritania la esclavitud no fue delito hasta 2007, y aún existe en el mundo.",
+            "fr": "Interdiction et liberté réelle n’ont pas toujours coïncidé. En Mauritanie, l’esclavage n’est puni que depuis 2007, et il existe encore dans le monde."
+          }
+        }
+      ],
+      "track": "data/animationer/lei-aurea-1888.json"
+    },
+    {
+      "event": "brasiliens-sjalvstandighet",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 25000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "hsg-paraguay",
+        "abc-color-paraguay-1842",
+        "hsg-argentina",
+        "hsg-venezuela",
+        "hsg-kuba",
+        "snl-haitis-historie",
+        "snl-venezuelas-historie",
+        "elperuano-trujillo-1820",
+        "snl-perus-historie",
+        "unam-mexiko-1821-1824",
+        "cndh-chilpancingo-1813",
+        "snl-brasils-historie",
+        "snl-cubas-historie",
+        "herodote-kuba-1868"
+      ],
+      "events": [
+        "haitis-sjalvstandighet",
+        "paraguays-sjalvstandighet-1811",
+        "venezuelas-sjalvstandighetsforklaring-1811",
+        "argentinas-sjalvstandighet-1816",
+        "trujillo-forklarar-sig-sjalvstandigt-1820",
+        "sjalvstandigheten-utropas-i-lima-1821",
+        "freden-i-cordoba-1821",
+        "brasiliens-sjalvstandighet",
+        "ropet-i-yara-1868"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval av händelserna på Historia-globen; bland andra Chile, Colombia och Centralamerika saknas. Året är när ett område förklarades självständigt från en kolonialmakt, inte när det blev fritt i praktiken. Källorna skiljer sig om Paraguay: 1811 eller, formellt, 1842. För Mexiko visas fördraget i Córdoba 1821; upprorsmän hade förklarat landet självständigt redan 1813. Venezuela hörde sedan till Colombia fram till 1830. Åren går olika fort.",
+        "en": "The dots are a selection of the events on Historia-globen; Chile, Colombia and Central America are among those missing. The year is when an area was declared independent from a colonial power, not when it became free in practice. Sources differ on Paraguay: 1811 or, formally, 1842. For Mexico the Treaty of Córdoba of 1821 is shown; rebels had declared independence as early as 1813. Venezuela was later part of Colombia until 1830. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen; unter anderem fehlen Chile, Kolumbien und Mittelamerika. Das Jahr nennt, wann ein Gebiet für unabhängig von einer Kolonialmacht erklärt wurde, nicht wann es tatsächlich frei war. Zu Paraguay weichen die Quellen ab: 1811 oder, förmlich, 1842. Für Mexiko ist der Vertrag von Córdoba von 1821 gezeigt; Aufständische hatten die Unabhängigkeit schon 1813 erklärt. Venezuela gehörte danach bis 1830 zu Kolumbien. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de los acontecimientos de Historia-globen; faltan, entre otros, Chile, Colombia y Centroamérica. El año es cuando un territorio fue declarado independiente de una potencia colonial, no cuando fue libre en la práctica. Las fuentes difieren sobre Paraguay: 1811 o, formalmente, 1842. Para México se muestra el Tratado de Córdoba, de 1821; los insurgentes ya habían declarado la independencia en 1813. Venezuela perteneció después a Colombia hasta 1830. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection des événements de Historia-globen ; il manque entre autres le Chili, la Colombie et l’Amérique centrale. L’année est celle où un territoire a été déclaré indépendant d’une puissance coloniale, pas celle où il est devenu libre en pratique. Les sources divergent sur le Paraguay : 1811 ou, officiellement, 1842. Pour le Mexique, on montre le traité de Córdoba de 1821 ; des insurgés avaient déclaré l’indépendance dès 1813. Le Venezuela a ensuite fait partie de la Colombie jusqu’en 1830. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "1804: efter en revolution förklarar sig Haiti självständigt från Frankrike.",
+            "en": "1804: after a revolution, Haiti declares its independence from France.",
+            "de": "1804: Nach einer Revolution erklärt sich Haiti für unabhängig von Frankreich.",
+            "es": "1804: tras una revolución, Haití se declara independiente de Francia.",
+            "fr": "1804 : après une révolution, Haïti se déclare indépendante de la France."
+          }
+        },
+        {
+          "at": 4300,
+          "text": {
+            "sv": "1811 bryter Paraguay och Venezuela med Spanien. I Venezuela fortsätter kriget.",
+            "en": "1811: Paraguay and Venezuela break with Spain. In Venezuela the war goes on.",
+            "de": "1811: Paraguay und Venezuela brechen mit Spanien. In Venezuela weiter Krieg.",
+            "es": "1811: Paraguay y Venezuela rompen con España. En Venezuela sigue la guerra.",
+            "fr": "1811 : le Paraguay et le Venezuela rompent avec l’Espagne. Guerre au Venezuela."
+          }
+        },
+        {
+          "at": 8100,
+          "text": {
+            "sv": "I Peru utropas självständigheten i Trujillo 1820 och i Lima 1821. Kriget avgörs 1824.",
+            "en": "In Peru, independence is proclaimed in Trujillo in 1820 and Lima in 1821. War is decided in 1824.",
+            "de": "In Peru wird die Unabhängigkeit 1820 in Trujillo und 1821 in Lima ausgerufen. Entscheidung: 1824.",
+            "es": "En Perú se proclama la independencia en Trujillo en 1820 y en Lima en 1821. La guerra se decide en 1824.",
+            "fr": "Au Pérou, l’indépendance est proclamée à Trujillo en 1820 et à Lima en 1821. Victoire décisive en 1824."
+          }
+        },
+        {
+          "at": 13300,
+          "text": {
+            "sv": "1822 förklarar prins Pedro Brasilien självständigt från Portugal.",
+            "en": "1822: Prince Pedro declares Brazil independent from Portugal.",
+            "de": "1822 erklärt Prinz Pedro Brasilien für unabhängig von Portugal.",
+            "es": "1822: el príncipe Pedro declara a Brasil independiente de Portugal.",
+            "fr": "1822 : le prince Pedro déclare le Brésil indépendant du Portugal."
+          }
+        },
+        {
+          "at": 16800,
+          "text": {
+            "sv": "Kuba utropas som självständigt 1868, men förblir spanskt. På flera håll fortsatte krigen efter förklaringen. I Brasilien fanns slaveriet kvar till 1888.",
+            "en": "Cuba is proclaimed independent in 1868 but remains Spanish. In several places war went on after the declaration. In Brazil slavery lasted until 1888.",
+            "de": "Kuba wird 1868 für unabhängig erklärt, bleibt aber spanisch. Mancherorts ging der Krieg nach der Erklärung weiter. In Brasilien blieb die Sklaverei bis 1888.",
+            "es": "Cuba se proclama independiente en 1868, pero sigue siendo española. En varios lugares la guerra siguió tras la declaración. En Brasil hubo esclavitud hasta 1888.",
+            "fr": "Cuba est proclamée indépendante en 1868, mais reste espagnole. En plusieurs lieux, la guerre a continué après. Au Brésil, l’esclavage a duré jusqu’en 1888."
+          }
+        }
+      ],
+      "track": "data/animationer/brasiliens-sjalvstandighet.json"
     },
     {
       "event": "kvinnlig-rostratt-nya-zeeland",
@@ -2091,6 +2457,26 @@
       "track": "data/animationer/la-cumparsita-1916.json"
     },
     {
+      "event": "lumiere-forsta-betalda-filmvisning",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 26000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": ["herodote-lumiere-1895", "cgtn-daguanlou-1905", "slv-kelly-gang-1906", "unive-phalke-1913", "cartoonresearch-el-apostol-1917", "satyajitray-pather-panchali-1955", "cenciarelli-fespaco-1969", "prishtina-insight-dokufest-2002", "rtp-dockanema-2006", "buala-dockanema-2010", "gcores-dingjunshan", "wp-raja-harishchandra", "wp-pather-panchali"],
+      "events": ["lumiere-forsta-betalda-filmvisning", "dingjun-mountain-kinas-forsta-film", "the-story-of-the-kelly-gang", "raja-harishchandra-har-premiar", "el-apostol-forsta-animerade-langfilmen", "pather-panchali-har-premiar-1955", "forsta-filmfestivalen-i-ouagadougou-1969", "dokufest-i-prizren", "dockanema-filmfestival"],
+      "caption": {"sv": "Punkterna är ett urval av händelserna på Historia-globen, inte alla länder. Året är när filmen, eller festivalens filmer, visades för publik på platsen. Det säger inte när film visades där för första gången. I Bombay visades filmen för inbjudna i april 1913 och för allmänheten i maj. Uppgiften om Peking 1905 kommer från den kinesiska tv-kanalen CGTN; vissa forskare tvivlar på att filmen har funnits. Pather Panchali hade visats i New York några månader före Calcutta. Åren går olika fort.", "en": "The dots are a selection of the events on Historia-globen, not every country. The year is when the film, or the festival’s films, were shown to an audience in that place. It does not say when film was first shown there. In Bombay the film was shown to invited guests in April 1913 and to the public in May. The claim about Beijing 1905 comes from the Chinese TV channel CGTN; some scholars doubt that the film existed. Pather Panchali had been shown in New York a few months before Calcutta. The years pass at varying speed.", "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen, nicht alle Länder. Das Jahr nennt, wann der Film oder die Filme des Festivals dort vor Publikum liefen, nicht, wann dort erstmals Film gezeigt wurde. In Bombay lief der Film im April 1913 vor geladenen Gästen und im Mai öffentlich. Die Angabe zu Peking 1905 stammt vom chinesischen Sender CGTN; manche Forscher bezweifeln, dass es den Film gab. Pather Panchali lief einige Monate vor Kalkutta in New York. Die Jahre vergehen verschieden schnell.", "es": "Los puntos son una selección de los acontecimientos de Historia-globen, no todos los países. El año indica cuándo se proyectó allí ante el público el filme o los filmes del festival, no cuándo se vio cine por primera vez. En Bombay se proyectó para invitados en abril de 1913 y para el público en mayo. El dato de Pekín 1905 procede de la cadena china CGTN; algunos investigadores dudan de que el filme existiera. Pather Panchali se había visto en Nueva York unos meses antes que en Calcuta. Los años pasan a distinta velocidad.", "fr": "Les points sont une sélection des événements de Historia-globen, pas tous les pays. L’année est celle où le film, ou les films du festival, ont été montrés au public sur place ; elle ne dit pas quand on y a vu du cinéma pour la première fois. À Bombay, le film a été montré à des invités en avril 1913, puis au public en mai. L’indication sur Pékin en 1905 vient de la chaîne chinoise CGTN ; certains chercheurs doutent que le film ait existé. Pather Panchali avait été montré à New York quelques mois avant Calcutta. Les années défilent à vitesse variable."},
+      "steps": [
+        {"at": 0, "text": {"sv": "Paris, december 1895: bröderna Lumière visar korta filmer för betalande.", "en": "Paris, December 1895: the Lumière brothers show short films to a paying audience.", "de": "Paris, Dezember 1895: Die Brüder Lumière zeigen Kurzfilme vor zahlendem Publikum.", "es": "París, diciembre de 1895: los Lumière proyectan cortometrajes a público de pago.", "fr": "Paris, décembre 1895 : les Lumière montrent des courts métrages au public payant."}},
+        {"at": 4100, "text": {"sv": "Peking 1905: en film av pekingopera. Melbourne 1906: en film om Ned Kelly.", "en": "Beijing 1905: a film of Peking opera. Melbourne 1906: a film about Ned Kelly.", "de": "Peking 1905: ein Film einer Pekingoper. Melbourne 1906: ein Film über Ned Kelly.", "es": "Pekín, 1905: un filme de ópera de Pekín. Melbourne, 1906: un filme sobre Ned Kelly.", "fr": "Pékin, 1905 : un film d’opéra de Pékin. Melbourne, 1906 : un film sur Ned Kelly."}},
+        {"at": 8400, "text": {"sv": "Bombay 1913: en berättelse ur mytologin. Buenos Aires 1917: en tecknad satir.", "en": "Bombay 1913: a story from mythology. Buenos Aires 1917: an animated satire.", "de": "Bombay 1913: ein mythologischer Stoff. Buenos Aires 1917: eine Trickfilmsatire.", "es": "Bombay, 1913: un relato mitológico. Buenos Aires, 1917: una sátira de dibujos animados.", "fr": "Bombay, 1913 : un récit mythologique. Buenos Aires, 1917 : une satire en dessin animé."}},
+        {"at": 12800, "text": {"sv": "Calcutta 1955: Pather Panchali. Ouagadougou 1969: en festival för afrikansk film.", "en": "Calcutta 1955: Pather Panchali. Ouagadougou 1969: a festival of African film.", "de": "Kalkutta 1955: Pather Panchali. Ouagadougou 1969: ein Festival für afrikanischen Film.", "es": "Calcuta, 1955: Pather Panchali. Uagadugú, 1969: un festival de cine africano.", "fr": "Calcutta, 1955 : Pather Panchali. Ouagadougou, 1969 : un festival de cinéma africain."}},
+        {"at": 17100, "text": {"sv": "Prizren 2002 och Maputo 2006: festivaler för dokumentärfilm.", "en": "Prizren 2002 and Maputo 2006: festivals of documentary film.", "de": "Prizren 2002 und Maputo 2006: Festivals für Dokumentarfilm.", "es": "Prizren, 2002, y Maputo, 2006: festivales de cine documental.", "fr": "Prizren, 2002, et Maputo, 2006 : des festivals de film documentaire."}},
+        {"at": 21600, "text": {"sv": "Nio platser, från ett källarrum i Paris till visningssalar i Maputo.", "en": "Nine places, from a basement in Paris to screening rooms in Maputo.", "de": "Neun Orte, vom Keller in Paris bis zu Vorführsälen in Maputo.", "es": "Nueve lugares, de un sótano de París a las salas de proyección de Maputo.", "fr": "Neuf lieux, d’un sous-sol parisien aux salles de projection de Maputo."}}
+      ],
+      "track": "data/animationer/lumiere-forsta-betalda-filmvisning.json"
+    },
+    {
       "event": "mohenjo-daro",
       "type": "animation",
       "scene": "samtidighet",
@@ -2263,6 +2649,119 @@
         }
       ],
       "track": "data/animationer/lapitakulturen-i-bismarckarkipelagen.json"
+    },
+    {
+      "event": "jordbrukets-borjan",
+      "type": "animation",
+      "scene": "serie",
+      "duration": 30000,
+      "replay": true,
+      "review": "source-checked",
+      "sources": [
+        "zeder-2008-jordbruk",
+        "lu-2009-cishan-hirs",
+        "martin-2021-hirs",
+        "zheng-2016-ris-huxi",
+        "piperno-2009-xihuatoxtla",
+        "denham-2003-kuk",
+        "wp-kuk-swamp",
+        "diaz-maroto-2021-kamelider",
+        "floridamuseum-andinska-tamdjur",
+        "winchell-2018-durra-parlhirs",
+        "fuller-2021-pearl-millet",
+        "smith-yarnell-2009-riverton"
+      ],
+      "events": [
+        "jordbrukets-borjan",
+        "hirs-i-cishan",
+        "ris-borjar-tamjas-vid-huxi",
+        "majsen-tams-i-balsasdalen",
+        "kuk-jordbruk",
+        "lamor-och-alpackor-tams",
+        "durran-tams-i-ostra-sudan",
+        "parlhirs-tams-i-norra-mali",
+        "odlade-vaxter-vid-riverton"
+      ],
+      "caption": {
+        "sv": "Punkterna är ett urval av platser där odling eller tama djur uppstod på egen hand, inte dit jordbruket spreds. Alla år är ungefärliga: har händelsen ett spann tonas punkten in under hela det. Ofta odlades vilda växter länge innan de förändrades. Hur gammal hirsen i norra Kina är är omstritt. För Nya Guinea skiljer sig källorna: den första odlingen dateras till omkring 8300–8000 eller 7000 f.Kr., och odling på jordkullar till omkring 5000–4500 f.Kr. Ordningen visar vad som har hittats och daterats. Åren går olika fort.",
+        "en": "The dots are a selection of places where farming or herding arose independently, not where it spread to. All years are approximate: if an event has a range, its dot fades in over all of it. Wild plants were often grown long before they changed. The age of the millet in northern China is disputed. For New Guinea the sources differ: the first cultivation is dated to about 8300–8000 or 7000 BC, and planting on mounds to about 5000–4500 BC. The order shows what has been found and dated. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl von Orten, an denen Ackerbau oder Viehhaltung eigenständig entstanden, nicht wohin sie sich ausbreiteten. Alle Jahre sind ungefähr: Hat ein Ereignis eine Zeitspanne, wird sein Punkt über die ganze Spanne eingeblendet. Oft wurden Wildpflanzen lange angebaut, bevor sie sich veränderten. Das Alter der Hirse in Nordchina ist umstritten. Für Neuguinea weichen die Quellen voneinander ab: Der erste Anbau wird auf etwa 8300–8000 oder 7000 v. Chr. datiert, der Anbau auf Erdhügeln auf etwa 5000–4500 v. Chr. Die Reihenfolge zeigt, was gefunden und datiert wurde. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de lugares donde el cultivo o la cría de animales surgieron de forma independiente, no de aquellos a los que se extendieron. Todos los años son aproximados: si un acontecimiento abarca un intervalo, su punto aparece poco a poco a lo largo de él. A menudo se cultivaron plantas silvestres mucho antes de que cambiaran. La antigüedad del mijo del norte de China es objeto de debate. Sobre Nueva Guinea las fuentes difieren: el primer cultivo se data hacia 8300–8000 o 7000 a. C., y el cultivo en montículos hacia 5000–4500 a. C. El orden muestra lo que se ha hallado y datado. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection de lieux où la culture ou l’élevage sont apparus de façon indépendante, et non de ceux où ils se sont répandus. Toutes les dates sont approximatives : si un événement couvre un intervalle, son point apparaît peu à peu sur toute sa durée. Des plantes sauvages ont souvent été cultivées longtemps avant de se modifier. L’âge du millet de Chine du Nord est contesté. Pour la Nouvelle-Guinée, les sources divergent : les premières cultures sont datées d’environ 8300–8000 ou 7000 av. J.-C., et la culture sur buttes d’environ 5000–4500 av. J.-C. L’ordre montre ce qui a été trouvé et daté. Les années défilent à vitesse variable."
+      },
+      "steps": [
+        {
+          "at": 0,
+          "text": {
+            "sv": "I Bördiga halvmånen börjar människor odla vete och korn och hålla får och getter.",
+            "en": "In the Fertile Crescent, people begin to grow wheat and barley and keep sheep and goats.",
+            "de": "Im Fruchtbaren Halbmond beginnen Menschen, Weizen und Gerste anzubauen und Schafe und Ziegen zu halten.",
+            "es": "En el Creciente Fértil se empieza a cultivar trigo y cebada y a criar ovejas y cabras.",
+            "fr": "Dans le Croissant fertile, on commence à cultiver blé et orge et à élever moutons et chèvres."
+          }
+        },
+        {
+          "at": 5300,
+          "text": {
+            "sv": "Omstridd datering: i norra Kina lagras hirs. Vid Yangtze börjar riset förändras av odlingen.",
+            "en": "Disputed date: millet is stored in northern China. Near the Yangtze, cultivation begins to change rice.",
+            "de": "Umstrittene Datierung: In Nordchina wird Hirse gelagert. Am Jangtse verändert der Anbau den Reis.",
+            "es": "Fecha discutida: en el norte de China se guarda mijo. Junto al Yangtsé, el cultivo cambia el arroz.",
+            "fr": "Date contestée : en Chine du Nord, on stocke du millet. Près du Yangtsé, la culture modifie le riz."
+          }
+        },
+        {
+          "at": 10800,
+          "text": {
+            "sv": "I Mexiko finns majs senast omkring 6700 f.Kr. På Nya Guinea odlar man i liten skala.",
+            "en": "Mexico has maize by about 6700 BC. In New Guinea, people grow plants on a small scale.",
+            "de": "In Mexiko gibt es spätestens um 6700 v. Chr. Mais. In Neuguinea baut man in kleinem Maßstab an.",
+            "es": "En México hay maíz hacia 6700 a. C. a más tardar. En Nueva Guinea se cultiva a pequeña escala.",
+            "fr": "Au Mexique, le maïs existe au plus tard vers 6700 av. J.-C. En Nouvelle-Guinée, on cultive un peu."
+          }
+        },
+        {
+          "at": 15700,
+          "text": {
+            "sv": "I Anderna tämjs lamor och alpackor.",
+            "en": "In the Andes, llamas and alpacas are domesticated.",
+            "de": "In den Anden werden Lamas und Alpakas domestiziert.",
+            "es": "En los Andes se domestican llamas y alpacas.",
+            "fr": "Dans les Andes, on domestique lamas et alpagas."
+          }
+        },
+        {
+          "at": 18800,
+          "text": {
+            "sv": "Durra odlas i östra Sudan. Tam pärlhirs dyker upp senare i Mali.",
+            "en": "Sorghum is grown in eastern Sudan; domesticated pearl millet is found later in Mali.",
+            "de": "Im Osten des Sudan wird Sorghum angebaut. Domestizierte Perlhirse folgt in Mali.",
+            "es": "En el este de Sudán se cultiva sorgo; el mijo perla doméstico aparece luego en Malí.",
+            "fr": "On cultive le sorgho dans l’est du Soudan ; le mil domestiqué suit au Mali."
+          }
+        },
+        {
+          "at": 23000,
+          "text": {
+            "sv": "Omkring 1800 f.Kr. odlas flera fröväxter i östra Nordamerika.",
+            "en": "Around 1800 BC, several seed crops are grown in eastern North America.",
+            "de": "Um 1800 v. Chr. baut man im Osten Nordamerikas mehrere Samenpflanzen an.",
+            "es": "Hacia 1800 a. C. se cultivan varias plantas en el este de Norteamérica.",
+            "fr": "Vers 1800 av. J.-C., l’est nord-américain cultive diverses plantes."
+          }
+        },
+        {
+          "at": 26600,
+          "text": {
+            "sv": "Jordbruket uppstod på flera håll i världen, var för sig.",
+            "en": "Farming arose in several parts of the world, independently.",
+            "de": "Die Landwirtschaft entstand in mehreren Weltregionen eigenständig.",
+            "es": "La agricultura surgió por separado en varias partes del mundo.",
+            "fr": "L’agriculture est née séparément dans plusieurs régions du monde."
+          }
+        }
+      ],
+      "track": "data/animationer/jordbrukets-borjan.json"
     }
   ],
   "journeys": [

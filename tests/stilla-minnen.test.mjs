@@ -15,6 +15,8 @@ const MINNEN = {
   'herero-och-nama-folkmordet': { rows: [[1904, 1908]], period: [1904, 1908], forst: ['hererofolket', 'namafolket'], sist: ['100 000', 'herero och nama'] },
   'holodomor': { rows: [[1932, 1933]], period: [1932, 1933], forst: ['sovjetiska Ukraina'], sist: ['Miljontals', '3,9 miljoner', 'bönder'] },
   'folkmordet-i-kambodja': { rows: [[1975, 4, 17]], period: [1975, 1979], forst: ['Röda khmererna', 'Phnom Penh'], sist: ['två miljoner', 'cham', 'vietnameser'] },
+  'atlantiska-slavhandeln': { rows: [[], [], []], period: [1519, 1867], annanPlats: true, forst: ['slavhandlare från Europa och Amerika', 'Luanda, Bonny och Ouidah'], sist: ['12,5 miljoner', 'två miljoner dog', '10,7 miljoner', 'barn'] },
+  'babyn-jar-1941': { rows: [[1941, 9, 29, 30]], period: [1941, 1943], forst: ['33 771 judar', 'SS, tysk polis'], sist: ['kvinnor, barn', 'romer', 'psykiatriskt sjukhus'] },
 };
 
 for (const [id, { rows, period, annanPlats, forst, sist }] of Object.entries(MINNEN)) {

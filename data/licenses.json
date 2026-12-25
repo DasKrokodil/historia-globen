@@ -39,6 +39,7 @@
         "nagasaki-stad-dodstal",
         "nikolov-solnitsata-2016",
         "rerf-faq-dodstal",
+        "slavevoyages-oversikt",
         "thony-2017-eratosthenes",
         "umn-chgs-holodomor",
         "wang-2021-dickinsonia",
@@ -343,7 +344,11 @@
         "biglife-maasai-olympics",
         "biglife-maasai-olympics-2012",
         "bu-maya-toaletter-tamales",
+        "buala-dockanema-2010",
         "bundesregierung-herero-nama",
+        "cartoonresearch-el-apostol-1917",
+        "cenciarelli-fespaco-1969",
+        "cgtn-daguanlou-1905",
         "china-org-cn-shenzhou-5",
         "cmse-shenzhou-5",
         "cnrtl-ours",
@@ -367,7 +372,9 @@
         "fjellstrom-2021-skidfynd",
         "fmreview-cellini-ungern-1956",
         "fpcj-tsunemoto-ainu-2019",
+        "gcores-dingjunshan",
         "hansard-1979-genevekonferensen",
+        "herodote-lumiere-1895",
         "history-state-gov-berlin-airlift",
         "history-state-gov-marshall-plan",
         "history-state-gov-nato",
@@ -419,14 +426,18 @@
         "peo-franchise-act-1902",
         "peo-immigration-restriction-act",
         "peo-uluru-statement",
+        "prishtina-insight-dokufest-2002",
         "pvs-launching-hokulea-emory",
         "reconstruction-agency-great-east-japan-overview",
         "rfds-history",
         "riksdagen-demokratins-utveckling",
+        "rtp-dockanema-2006",
+        "satyajitray-pather-panchali-1955",
         "sbs-nitv-wik",
         "sciam-omid-2009",
         "skyrocket-mir",
         "skyrocket-sputnik-1",
+        "slv-kelly-gang-1906",
         "snowyhydro-history",
         "tacon-2010-djulirri-prau",
         "theelephant-maasai-case-1913",
@@ -438,6 +449,7 @@
         "unesco-coa-866",
         "unesco-douro-1046",
         "unesco-mafra-1573",
+        "unive-phalke-1913",
         "ut-austin-nixtamalisering-san-bartolo",
         "uw-silk-road-shiji-123",
         "valla-2021-alps",
@@ -465,8 +477,25 @@
     {
       "license": "Bara länkad, ingen text kopierad",
       "sourceIds": [
+        "abc-color-paraguay-1842",
+        "chnm-slaveriet-haiti",
+        "cndh-chilpancingo-1813",
+        "cndh-guerrero-1829",
+        "elperuano-trujillo-1820",
+        "europaradet-romer-valakiet-moldavien",
+        "fn-obokata-mauretanien-2023",
+        "galvan-patronato-kuba",
         "geneste-2010-slipad-yxa",
-        "johns-2014-anaweka-waka"
+        "herodote-kuba-1868",
+        "jenne-china-slavery",
+        "johns-2014-anaweka-waka",
+        "mjp-dekretet-1848",
+        "mjp-sonthonax-1793",
+        "nationaal-archief-slavenregisters",
+        "planalto-lei-3353-1888",
+        "slavery-abolition-act-1833-lagtext",
+        "unam-mexiko-1821-1824",
+        "unesco-tunisien-slaveriet"
       ]
     },
     {
@@ -479,15 +508,24 @@
       "license": "Begränsad återanvändning (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
         "snl-avkolonisering",
+        "snl-brasils-historie",
+        "snl-cubas-historie",
         "snl-empire-state-building",
+        "snl-haitis-historie",
         "snl-indonesias-historie",
         "snl-kolossen-pa-rhodos",
+        "snl-mauritanias-historie",
         "snl-mausoleet-halikarnassos",
         "snl-mosambiks-historie",
+        "snl-perus-historie",
         "snl-runebomme",
         "snl-samisk",
         "snl-samisk-religion",
         "snl-samojediske-sprak",
+        "snl-slaveri",
+        "snl-surinams-historie",
+        "snl-thailands-historie",
+        "snl-venezuelas-historie",
         "snl-vietnams-historie"
       ]
     },
@@ -796,6 +834,7 @@
         "ia-warren-field-2013",
         "klein-goldewijk-2017-essd",
         "mdpi-kusters-adamorobe",
+        "pagnoni-2015-alexandria",
         "pleiades-ulpiana",
         "pleiades-vesuvius-79"
       ]
@@ -978,6 +1017,7 @@
         "fregel-2019-kanarieoarna",
         "fuller-2021-pearl-millet",
         "garza-2023-dobs-linn",
+        "gcat-mcdowell",
         "geonames-3183719",
         "geonames-3183875",
         "geonames-3184935",
@@ -1178,6 +1218,7 @@
         "marshall-2018-tambora",
         "marshall-2023-big-five",
         "marti-2016-kampanska-utbrottet",
+        "martin-2021-hirs",
         "martinez-loriente-lissabon-2021",
         "martiniano-2016-york",
         "matthews-bird-2017-quilotoa",
@@ -1328,6 +1369,7 @@
         "wharton-2026-lgm-deep-water",
         "wilken-2024-rungholt",
         "wilmes-2023-tidvatten-rutnat",
+        "winchell-2018-durra-parlhirs",
         "wright-2022-hunga-nature",
         "wurster-2021-girraween",
         "yang-2015-shangshan",
@@ -1562,6 +1604,12 @@
       "license": "CC BY-ND (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "parssinen-2021-tequinho"
+      ]
+    },
+    {
+      "license": "CC BY-ND 4.0 (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ohsumi-2018-kreta-365"
       ]
     },
     {
@@ -3268,6 +3316,7 @@
         "wp-bongaon",
         "wp-bonn-copenhagen-declarations",
         "wp-bonneville-flood",
+        "wp-bonny-nigeria",
         "wp-book-of-optics",
         "wp-boomerang",
         "wp-bora-bora",
@@ -6271,6 +6320,7 @@
         "wp-ltu",
         "wp-lu-state",
         "wp-lu-xun",
+        "wp-luanda",
         "wp-luang-prabang",
         "wp-lucayan-people",
         "wp-lucy",
@@ -11584,6 +11634,7 @@
     {
       "license": "Public domain",
       "sourceIds": [
+        "ammianus-26-10-yonge",
         "banks-endeavour-journal",
         "barbot-1732-guinea",
         "baring-gould-pyrenees-lourdes",
@@ -12469,9 +12520,13 @@
         "hellquist-bjorn",
         "herodotos-historier-bok-9",
         "hirth-1917-chang-kien",
+        "hsg-argentina",
         "hsg-cypern",
         "hsg-erkannanden",
+        "hsg-kuba",
         "hsg-malta",
+        "hsg-paraguay",
+        "hsg-venezuela",
         "ia-bushman-folklore-1911",
         "ia-hultzsch-asoka-1925",
         "jesuit-relations-vol-10",
@@ -12500,6 +12555,7 @@
         "md-monumentregister",
         "md-museiregister",
         "md-sjalvstandighetsforklaring",
+        "nara-13th-amendment",
         "nara-declaration-transcript",
         "nasa-apollo-jordbana",
         "nasa-apollo-tli",
@@ -14197,6 +14253,7 @@
     {
       "license": "Public domain i USA (NOAA, federal myndighet)",
       "sourceIds": [
+        "noaa-ncei-365",
         "noaa-ncei-tsunami-1700"
       ]
     },
@@ -14257,6 +14314,7 @@
         "nasa-iss-construction-20-years",
         "nasa-new-horizons",
         "nasa-sputnik-65-ar",
+        "nasa-sputnik-historia",
         "nasa-sts-1",
         "nasa-tunguska-115-ar",
         "nasa-webb-bana",
@@ -14727,6 +14785,12 @@
       ]
     },
     {
+      "license": "© INGV (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ingv-tsumemo-365"
+      ]
+    },
+    {
       "license": "© Intendencia de Montevideo (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "montevideo-100-ar-la-cumparsita"
@@ -14904,7 +14968,9 @@
       "license": "© National Academy of Sciences (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "burley-dickinson-2001",
-        "pnas-mcgovern-2004-jiahu"
+        "pnas-mcgovern-2004-jiahu",
+        "smith-yarnell-2009-riverton",
+        "zeder-2008-jordbruk"
       ]
     },
     {
