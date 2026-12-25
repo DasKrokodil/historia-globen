@@ -1990,6 +1990,8 @@
   "prova.figurer.type.zulu-warrior": "guerrier zoulou",
   "prova.figurer.type.gurkha": "gurkha",
   "prova.figurer.type.janissary": "janissaire",
+  "prova.figurer.wanderer": "Propositions de voyageur :",
+  "prova.figurer.wandererOption": "Voyageur, proposition {letter}",
   "prova.musik.heading": "Musique",
   "prova.musik.performer": "Interprétation : {performer}",
   "prova.musik.excerpt": "extrait, {n} secondes",

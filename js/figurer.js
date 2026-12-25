@@ -9,6 +9,7 @@
 // (7) Stilla figurer (#4681, #4695): händelser med fältet figure får en figur i markörens ställe, högst MAX_STILLA samtidigt.
 // Hur de står på marken (lutning och skugga) ligger i js/figurer-mark.js (#4906).
 import { THREE, R, latLonToVec3 } from './globe.js';
+import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
 import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { ui } from './i18n.js';
 import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
@@ -25,7 +26,7 @@ import { uppfinningarB } from './figurer-uppf-b.js';
 import { uppfinningarC } from './figurer-uppf-c.js';
 import { rymdOchTeknik } from './figurer-rymd-och-teknik.js';
 import { krigare } from './figurer-krigare.js';
-import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
+import { vandraren } from './figurer-vandrare.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
@@ -529,14 +530,17 @@ export const FORMER = {
   },
 };
 
-for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer, restRymd, restBygg, restOvrigt, restUnder, restSaknade, kanda, vulkanOchVag, rymdOchTeknik]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
+for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer, restRymd, restBygg, restOvrigt, restUnder, restSaknade, kanda, rymdOchTeknik]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare({ stenDel, lada, stolpe, halvklot }); // krigartyper: raden i provmärkningen säger vad figuren visar
 Object.assign(FORMER, KRIGARE);
+// En stor att granska och bredvid en i brickans storlek i resan (34 px), ute på Atlanten, där inga markörer täcker dem. Platsen betyder inget: det är bara där man granskar figuren
+const VANDRARE_PX = 88, VANDRARE_LITEN = 34, VANDRARE_PLATS = [-34, 24], VANDRARE_LITEN_PLATS = [-21, 24], VANDRARE_VRID = -0.55; // snett från sidan: käppen och säcken syns
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
 const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.6,
   'hallristningarna-i-alta': 0.5, 'elisabethfloden-1421': 0.74, 'klodvig-dops-i-reims': 0.5, garimaevangelierna: 0.58 };
 
+Object.assign(FORMER, vulkanOchVag({ stenDel, lada, stolpe, halvklot })); // vulkaner, skalv och vågor (#4904)
 // Så många radianer vrids figuren från rakt framifrån, där 0,5 inte passar
 export const VRIDNING = { viking: 0.2, legionary: 0.2, samurai: 0.25, mamluk: 0.15, 'jaguar-warrior': 0.2, 'zulu-warrior': 0.15, gurkha: 0.15, janissary: 0.45, 'conical-tower': 0, 'viking-ship': 0.15, biplane: 0.75, painting: 0, galleon: 0.25, locomotive: 0.25, 'torch-statue': 0, runestone: 0.3, satellite: 0.2, trilithon: 0.4, 'long-wall': 0.2, wheel: 0.4, 'printing-press': 0.3, telescope: 0.25, 'bullet-train': 0.25, 'motor-wagon': 0.25, 'steam-engine': 0.2, 'radio-masts': 0.2, 'film-projector': 0.3, gears: 0.15, cow: 0.25, 'sextant-arc': 0.15, 'mobile-phone': 0.35, 'opera-shells': 0.2, columns: 0.3, 'rock-church': 0.6, stele: 0.3 };
 
@@ -585,6 +589,39 @@ export function createFigurer(app, { bara = null } = {}) {
   stillaInfo.textContent = ui('prova.figurer.still');
   info.hidden = folj.hidden = resa.hidden = stillaInfo.hidden = true;
   rad?.append(info, stillaInfo, resa, folj);
+  // Vandraren (#4901): ett tryck visar figuren på Atlanten, ett till tar bort den. &vandrare=b i adressen gör samma sak
+  let forslag = null; // { bokstav, delar: [{ mesh, pos, px }] }
+  const valj = document.createElement('span');
+  valj.className = 'prova-vandrare';
+  valj.setAttribute('role', 'group');
+  valj.setAttribute('aria-label', ui('prova.figurer.wanderer').replace(/\s*:$/, ''));
+  const knappar = document.createElement('span'); // hålls ihop på en rad på mobil
+  valj.append(ui('prova.figurer.wanderer'), knappar);
+  const visaForslag = bokstav => {
+    for (const d of forslag?.delar ?? []) { slang(d.mesh); slang(d.skugga); }
+    const [lon, lat] = VANDRARE_PLATS;
+    forslag = bokstav ? { bokstav, delar: [[VANDRARE_PLATS, VANDRARE_PX], [VANDRARE_LITEN_PLATS, VANDRARE_LITEN]].map(([p, px]) => ({ mesh: new THREE.Group(), pos: latLonToVec3(p[1], p[0], R * 1.002), px })) } : null;
+    if (forslag) {
+      for (const d of forslag.delar) {
+        vandraren(d.mesh);
+        d.skugga = markskugga(d.mesh, VANDRARE_VRID);
+        grupp.add(d.skugga, d.mesh);
+      }
+      globe.flyTo(lat, lon + 1, 700);
+    }
+    for (const k of valj.querySelectorAll('button')) k.setAttribute('aria-pressed', String(k.dataset.forslag === forslag?.bokstav));
+    globe.canvas.dataset.vandrare = forslag?.bokstav ?? '';
+    globe.invalidate();
+  };
+  for (const bokstav of ['b']) {
+    const k = document.createElement('button');
+    k.type = 'button'; k.className = 'link-btn'; k.dataset.forslag = bokstav; k.textContent = bokstav.toUpperCase();
+    k.setAttribute('aria-label', ui('prova.figurer.wandererOption', { letter: bokstav.toUpperCase() }));
+    k.setAttribute('aria-pressed', 'false');
+    k.addEventListener('click', () => visaForslag(forslag?.bokstav === bokstav ? null : bokstav));
+    knappar.append(k);
+  }
+  if (!bara) rad?.append(valj);
   const sattFolj = pa => {
     foljer = pa; foljd = '';
     folj.setAttribute('aria-pressed', String(pa));
@@ -822,6 +859,10 @@ export function createFigurer(app, { bara = null } = {}) {
       s.mesh.userData.kol.visible = gunga;
     }
     ritaStilla(px, skarmUpp, globe.camera.position.clone().applyQuaternion(in1));
+    for (const d of forslag?.delar ?? []) {
+      d.mesh.visible = d.skugga.visible = globe.project(d.pos).facing > 0.05;
+      stallPaMarken(d.mesh, d.skugga, { plats: d.pos, mot: globe.camera.position.clone().applyQuaternion(in1).sub(d.pos).normalize(), skarmUpp, bredd: px * d.px, hojd: 1, vrid: VANDRARE_VRID });
+    }
     for (let i = pulser.length - 1; i >= 0; i--) {
       const p = pulser[i], f = (nu - p.t0) / PULSE_MS;
       if (f >= 1 || lugn()) { slang(p.mesh); pulser.splice(i, 1); continue; }
@@ -849,5 +890,7 @@ export function createFigurer(app, { bara = null } = {}) {
   }
   // Fler bilder behövs så länge något rör sig av sig självt
   globe.onFrame(rita, () => reser() && !lugn() || pulser.length > 0 || parlor.length > 0 || (skepp.length > 0 && timeline.playing && !lugn()));
+  const forvalt = new URLSearchParams(location.search).get('vandrare');
+  if (!bara && forvalt === 'b') visaForslag(forvalt);
   globe.invalidate();
 }
