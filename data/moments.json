@@ -1974,7 +1974,7 @@
       "type": "animation",
       "tragedy": true,
       "scene": "rutt",
-      "duration": 48500,
+      "duration": 49100,
       "replay": true,
       "review": "source-checked",
       "sources": [
@@ -1982,14 +1982,15 @@
         "usa-senaten-titanic-1912-resan",
         "usa-senaten-titanic-1912-is",
         "usa-senaten-titanic-1912-kollisionen",
-        "wp-titanic"
+        "wp-titanic",
+        "wp-titanic-iceberg"
       ],
       "caption": {
-        "sv": "Skeppet är förstorat. Vägen följer hamnarna, Fastnet och svängpunkten i den brittiska utredningen, men är förenklad däremellan. Klockslagen är fartygets egen tid. Den amerikanska utredningen anger 23.46 för kollisionen. Platsen är den som utredningarna angav 1912; vraket hittades 1985, ungefär 24 kilometer därifrån, uträknat ur lägena.",
-        "en": "The ship is enlarged. The route follows the ports, Fastnet and the turning point in the British inquiry, but is simplified in between. Times are the ship’s own. The American inquiry gives 11.46 p.m. for the collision. The position is the one the inquiries gave in 1912; the wreck was found in 1985, about 24 kilometres away, calculated from the positions.",
-        "de": "Das Schiff ist vergrößert. Der Weg folgt den Häfen, Fastnet und dem Wendepunkt der britischen Untersuchung, ist dazwischen aber vereinfacht. Die Uhrzeiten sind Bordzeit. Die amerikanische Untersuchung nennt 23.46 Uhr für die Kollision. Die Position ist die von den Untersuchungen 1912 genannte; das Wrack wurde 1985 rund 24 Kilometer entfernt gefunden, berechnet aus den Positionen.",
-        "es": "El barco está ampliado. La ruta sigue los puertos, Fastnet y el punto de giro de la investigación británica, pero está simplificada entre ellos. Las horas son las del propio barco. La investigación estadounidense indica las 23:46 para la colisión. La posición es la que dieron las investigaciones en 1912; el pecio se halló en 1985, a unos 24 kilómetros, según el cálculo a partir de las posiciones.",
-        "fr": "Le navire est agrandi. Le trajet suit les ports, le Fastnet et le point de virage de l’enquête britannique, mais il est simplifié entre eux. Les heures sont celles du bord. L’enquête américaine donne 23 h 46 pour la collision. La position est celle donnée par les enquêtes en 1912 ; l’épave a été trouvée en 1985, à environ 24 kilomètres, distance calculée d’après les positions."
+        "sv": "Skeppet är förstorat. När kameran går in är fartyget och isberget ritade i samma skala, men inte i skala med kartan. Isbergets storlek är forskares uppskattning efter vittnesmål: omkring 125 meter långt och 15–30 meter högt. Hur det såg ut vet ingen säkert. Rörelsen är förenklad och går fortare än i verkligheten. Vägen följer hamnarna, Fastnet och svängpunkten i den brittiska utredningen, men är förenklad däremellan. Klockslagen är fartygets egen tid. Den amerikanska utredningen anger 23.46 för kollisionen. Platsen är den som utredningarna angav 1912; vraket hittades 1985, ungefär 24 kilometer därifrån, uträknat ur lägena.",
+        "en": "The ship is enlarged. When the camera moves in, the ship and the iceberg are drawn to the same scale, but not to the scale of the map. The size of the iceberg is an estimate by researchers based on witness accounts: about 125 metres long and 15–30 metres high. Nobody knows for certain what it looked like. The movement is simplified and faster than in reality. The route follows the ports, Fastnet and the turning point in the British inquiry, but is simplified in between. Times are the ship’s own. The American inquiry gives 11.46 p.m. for the collision. The position is the one the inquiries gave in 1912; the wreck was found in 1985, about 24 kilometres away, calculated from the positions.",
+        "de": "Das Schiff ist vergrößert. Wenn die Kamera näher kommt, haben Schiff und Eisberg denselben Maßstab, aber nicht den der Karte. Die Größe des Eisbergs ist eine Schätzung aus der Forschung nach Zeugenaussagen: rund 125 Meter lang und 15–30 Meter hoch. Wie er aussah, weiß niemand sicher. Die Bewegung ist vereinfacht und schneller als in Wirklichkeit. Der Weg folgt den Häfen, Fastnet und dem Wendepunkt der britischen Untersuchung, ist dazwischen aber vereinfacht. Die Uhrzeiten sind Bordzeit. Die amerikanische Untersuchung nennt 23.46 Uhr für die Kollision. Die Position ist die von den Untersuchungen 1912 genannte; das Wrack wurde 1985 rund 24 Kilometer entfernt gefunden, berechnet aus den Positionen.",
+        "es": "El barco está ampliado. Cuando la cámara se acerca, el barco y el iceberg están a la misma escala, pero no a la del mapa. El tamaño del iceberg es una estimación de investigadores basada en testimonios: unos 125 metros de largo y de 15 a 30 metros de alto. Nadie sabe con certeza qué aspecto tenía. El movimiento está simplificado y es más rápido que en la realidad. La ruta sigue los puertos, Fastnet y el punto de giro de la investigación británica, pero está simplificada entre ellos. Las horas son las del propio barco. La investigación estadounidense indica las 23:46 para la colisión. La posición es la que dieron las investigaciones en 1912; el pecio se halló en 1985, a unos 24 kilómetros, según el cálculo a partir de las posiciones.",
+        "fr": "Le navire est agrandi. Quand la caméra s’approche, le navire et l’iceberg sont à la même échelle, mais pas à celle de la carte. La taille de l’iceberg est une estimation de chercheurs d’après des témoignages : environ 125 mètres de long et 15 à 30 mètres de haut. Nul ne sait avec certitude à quoi il ressemblait. Le mouvement est simplifié et plus rapide que dans la réalité. Le trajet suit les ports, le Fastnet et le point de virage de l’enquête britannique, mais il est simplifié entre eux. Les heures sont celles du bord. L’enquête américaine donne 23 h 46 pour la collision. La position est celle donnée par les enquêtes en 1912 ; l’épave a été trouvée en 1985, à environ 24 kilomètres, distance calculée d’après les positions."
       },
       "steps": [
         {
@@ -2048,7 +2049,7 @@
           }
         },
         {
-          "at": 29300,
+          "at": 29900,
           "hour": 107.42,
           "text": {
             "sv": "Klockan 2.20 den 15 april sjunker fartyget.",
@@ -2059,7 +2060,7 @@
           }
         },
         {
-          "at": 33000,
+          "at": 33600,
           "hour": 110.08,
           "text": {
             "sv": "Det var en tragedi. De flesta ombord omkom, både passagerare och besättning. Livbåtarna hade bara plats för drygt hälften. Fartyget Carpathia tog upp människorna i båtarna på morgonen.",

@@ -155,8 +155,16 @@ export async function createAnimationer(app) {
     if (!$('flat-view').hidden) return;
     const k = nu.scen.kamera(ms);
     if (k.ram) { visaRam(k); return; }
+    globe.foljFinger = k.inne > 0;
     // Den som själv vrider på klotet tar över kameran; animationen fortsätter, fäst vid klotet
-    if (globe.lastUserInput > nu.start) return;
+    if (globe.lastUserInput > nu.start) {
+      // Är kameran inne på nära håll (inne) går den ut som planerat, bara vridningen är besökarens. Var den ute går den aldrig in
+      if (k.inne === undefined || nu.slappt) return;
+      if (nu.varInne) globe.setZoom(k.zoom, k.max, k.min); else nu.scen.stannaUte();
+      if (!k.inne) nu.slappt = true;
+      return;
+    }
+    nu.varInne = !!k.inne;
     const del = mjuk(0, 1200, ms), { lat, lon } = nu.fran; // glider dit från där klotet stod
     globe.turnTo(lat + (k.lat - lat) * del, lon + ((k.lon - lon + 540) % 360 - 180) * del);
     const zoom = nu.fran.zoom + (k.zoom - nu.fran.zoom) * del;
@@ -248,6 +256,7 @@ export async function createAnimationer(app) {
     if (!nu) return;
     nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
     nu.grupp.removeFromParent();
+    globe.foljFinger = false;
     globe.markerGroup.visible = true;
     delete globe.canvas.dataset.figurer;
     etiketter.replaceChildren();
