@@ -1,0 +1,113 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Figur 0 är Anglia, figur 1 Colonia. Start- och slutdatum för varje sträcka ur Telegrams Australia, PC – Route & Construction, öppnad 2026-12-24: Southport–Norfolkön 8–18 mars, Norfolkön–Nya Zeeland (Doubtless Bay) 20–26 mars, Norfolkön–Fiji (Suva) 3–10 april med cyklon natten den 5 april, Fanningön–Vancouver Island (Bamfield) 18 september–6 oktober och Fiji–Fanningön 18–31 oktober 1902. Colonia gick från Vancouver Island till Fanningön (Wikipedia, Pacific Cable Station; Telegrams Australia skriver sträckan omvänt i rubriken); tiden var 17 dygn 21 timmar enligt Telegrams Australia. Sidan anger dagar utan klockslag; timmarna räknas från midnatt världstid. Källans längder är 837, 519, 981, 2 043 och 3 458 sjömil kabel; storcirklarna är kortare. Mellan sträckorna låg Anglia inte still på det sätt som visas: resan från Nya Zeeland tillbaka till Norfolkön (26 mars–3 april) och väntan i Suva (april–oktober) är antagna. Colonia visas vid Bamfield strax före avfärden. Lägena: Pacific Cable Station i Southport, Norfolkön (öns mittpunkt, kabeln landade i Anson Bay), Doubtless Bay, Suva, Tabuaeran (Fanningön) och Bamfield ur Wikipedias artiklar om platserna.",
+  "columns": [
+    "figure",
+    "hour",
+    "lat",
+    "lon"
+  ],
+  "source": "telegrams-australia-pacific-cable",
+  "start": "1902-03-08T00:00Z",
+  "figures": [
+    "ship",
+    "ship"
+  ],
+  "camera": [
+    [
+      0,
+      4,
+      -178,
+      0.86
+    ]
+  ],
+  "places": [
+    {
+      "row": 0,
+      "side": "west",
+      "dy": 30,
+      "name": {
+        "sv": "Southport",
+        "en": "Southport",
+        "de": "Southport",
+        "es": "Southport",
+        "fr": "Southport"
+      }
+    },
+    {
+      "row": 1,
+      "side": "west",
+      "dy": -30,
+      "reveal": "reached",
+      "name": {
+        "sv": "Norfolkön",
+        "en": "Norfolk Island",
+        "de": "Norfolkinsel",
+        "es": "Isla Norfolk",
+        "fr": "Île Norfolk"
+      }
+    },
+    {
+      "row": 3,
+      "dy": 22,
+      "reveal": "reached",
+      "name": {
+        "sv": "Nya Zeeland",
+        "en": "New Zealand",
+        "de": "Neuseeland",
+        "es": "Nueva Zelanda",
+        "fr": "Nouvelle-Zélande"
+      }
+    },
+    {
+      "row": 5,
+      "dy": -40,
+      "side": "west",
+      "reveal": "reached",
+      "name": {
+        "sv": "Fiji",
+        "en": "Fiji",
+        "de": "Fidschi",
+        "es": "Fiyi",
+        "fr": "Fidji"
+      }
+    },
+    {
+      "row": 8,
+      "dy": -24,
+      "name": {
+        "sv": "Bamfield",
+        "en": "Bamfield",
+        "de": "Bamfield",
+        "es": "Bamfield",
+        "fr": "Bamfield"
+      }
+    },
+    {
+      "row": 10,
+      "dy": 24,
+      "reveal": "reached",
+      "name": {
+        "sv": "Fanningön",
+        "en": "Fanning Island",
+        "de": "Fanninginsel",
+        "es": "Isla Fanning",
+        "fr": "Île Fanning"
+      }
+    }
+  ],
+  "rows": [
+    [0, 0, -27.984, 153.429],
+    [0, 240, -29.033, 167.95],
+    [0, 288, -29.033, 167.95],
+    [0, 432, -34.928, 173.443],
+    [0, 624, -29.033, 167.95],
+    [0, 792, -18.142, 178.442],
+    [0, 5376, -18.142, 178.442],
+    [0, 5688, 3.86, -159.364],
+    [1, 0, 48.83, -125.138],
+    [1, 4656, 48.83, -125.138],
+    [1, 5088, 3.86, -159.364],
+    [1, 5688, 3.86, -159.364]
+  ]
+}

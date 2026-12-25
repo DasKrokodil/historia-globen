@@ -223,7 +223,7 @@ Ett kort tidsfönster där kameran står still och händelser lyser upp på fler
 Varje ny scen läggs till i listan `synliga` i webbläsarprovet "animationen syns på den del av globen som inget täcker" (`tests/webblasare.mjs`), med samma länk som står i pull requesten. Provet trycker på knappen på kortet och räknar bildpunkter i färgen `--lamp` på den fria delen av klotet, så slutbilden behöver något i den färgen.
 
 ## Två som möts: `rutt`
-Järnvägen över USA 1863–1869 är förlagan (`data/animationer/transkontinentala-jarnvagen-1869.json`). Har två figurer samma slutpunkt gäller det här utan någon inställning:
+Järnvägen över USA 1863–1869 är förlagan (`data/animationer/transkontinentala-jarnvagen-1869.json`), och Stillahavskabeln 1902 är gjord på samma sätt med två fartyg. Har två figurer samma slutpunkt gäller det här utan någon inställning:
 
 - Kameran visar hela sträckan från början och står still, och händelsernas märken döljs.
 - Figurerna ritas intill varandra där de möts. En av dem som väntar syns först strax innan den ger sig av.
