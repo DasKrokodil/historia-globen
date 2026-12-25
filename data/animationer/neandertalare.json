@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: X tusen år sedan är 2001 minus 1 000 X, och kalibrerade BP är 1950 minus BP. from och to är spannet då området nås, last och gone spannet då de sista är borta. Rad 0: Sima de los Huesos, minst cirka 430 000 år, lagren upp till 460 000 år (Demuro m.fl. 2019); en tidig form på neandertalarnas linje. Rad 1: Apidima 2, äldre än 170 000 år (Harvati m.fl. 2019). Rad 2: Altamura, 172 ± 15 till 130,1 ± 1,9 tusen år (Profico m.fl. 2023). Rad 3: Denisovagrottan, strax efter 200 000 år sedan, de flesta spåren i lager på 150 000–80 000 år (Jacobs m.fl. 2025); den gruppen försvann för 130 000–74 000 år sedan (Heydari-Guran m.fl. 2021). Rad 4: Krapina, 130 000–120 000 år (Cerrito m.fl. 2022); ben i närbelägna Vindija är äldre än 40 000 BP, ett är daterat till 46 200 ± 1 500 BP (Devièse m.fl. 2017). Rad 5: Belgien, Scladina cirka 120 000 år (Peyrégne m.fl. 2019) och Spy, där de försvann 44 200–40 600 kalibrerade BP (Devièse m.fl. 2021); punkten är Spy. Rad 6: Mezmajskaja, 90 000–100 000 år enligt en molekylär klocka (Andreeva m.fl. 2022) och inte kvar efter 39 000 BP (Pinhasi m.fl. 2011). Rad 7: Shanidar, 70 000–75 000 år och andra individer äldre än 50 000 år (Pomeroy m.fl. 2026). Rad 8: Levanten, 'Ein Qashish 71 000–54 000 år, troligen 70 000–60 000 (Ekshtain m.fl. 2019), och de sista lagren i Kebara 49 000–48 000 BP (Heydari-Guran m.fl.). Rad 9: Tjagyrskaja, genomet pekar på cirka 80 000 år (Mafessoni m.fl. 2020) och lagren på 59 000–51 000 år (Pigott m.fl. 2025); borta senast 49 000 BP (Heydari-Guran m.fl.). Rad 10: Starosele, 46 130–44 990 kalibrerade BP (Pigott m.fl.). Rad 11: Bawa Yawan, cirka 43 600–41 500 år, preliminärt (Heydari-Guran m.fl.). Rad 12: södra Spanien, El Salt 60 000–45 000 år (Galván m.fl. 2014) och redskap i Cueva Antón, högst 37 100 år (Zilhão m.fl. 2017). Slutet i Europa, 41 030–39 260 kalibrerade BP, är Higham m.fl. 2014, som anger när redskapskulturen moustérien tog slut; det gäller rad 0, 1, 2, 4, 10 och slutet av rad 11. Att ett område lyser mellan sina fynd är vårt antagande. Peyrégne m.fl. visar att Europas senare neandertalare till en del härstammar från dem som levde där för 120 000 år sedan; för tiden före det finns inget sådant belägg här. Källorna skiljer sig: Galván m.fl. och Wood m.fl. 2013 betvivlar att neandertalare fanns i Spanien så sent som i Cueva Antón. walk: att en grupp rörde sig österut till Altaj 120 000–80 000 år sedan bygger på arvsmassa (Mafessoni m.fl.); arkeologin visar dem där senast för cirka 60 000 år sedan (Coco och Iovita 2025). Vägen är okänd och ritad av oss norr om Svarta havet och Kaspiska havet; punkterna vid latitud 47 och 48 är inga fynd. Lägena är Wikidatas (CC0), utom Cueva Antón (Zilhão m.fl.) och Bawa Yawan (händelsens punkt). Alla källor öppnade 2026-12-25, de stängda bara som sammanfattning.",
+  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: X tusen år sedan är 2001 minus 1 000 X, och kalibrerade BP är 1950 minus BP. from och to är spannet då området nås, last och gone spannet då de sista är borta. Rad 0: Sima de los Huesos, minst cirka 430 000 år, lagren upp till 460 000 år (Demuro m.fl. 2019); en tidig form på neandertalarnas linje. Rad 1: Apidima 2, äldre än 170 000 år (Harvati m.fl. 2019). Rad 2: Altamura, 172 ± 15 till 130,1 ± 1,9 tusen år (Profico m.fl. 2023). Rad 3: Denisovagrottan, strax efter 200 000 år sedan, de flesta spåren i lager på 150 000–80 000 år (Jacobs m.fl. 2025); den gruppen försvann för 130 000–74 000 år sedan (Heydari-Guran m.fl. 2021). Rad 4: Krapina, 130 000–120 000 år (Cerrito m.fl. 2022); ben i närbelägna Vindija är äldre än 40 000 BP, ett är daterat till 46 200 ± 1 500 BP (Devièse m.fl. 2017). Rad 5: Belgien, Scladina cirka 120 000 år (Peyrégne m.fl. 2019) och Spy, där de försvann 44 200–40 600 kalibrerade BP (Devièse m.fl. 2021); punkten är Spy. Rad 6: Mezmajskaja, 90 000–100 000 år enligt en molekylär klocka, med osäkerheten 59 000–134 000 år (Andreeva m.fl. 2022) och inte kvar efter 39 000 BP (Pinhasi m.fl. 2011). Rad 7: Shanidar, 70 000–75 000 år och andra individer äldre än 50 000 år (Pomeroy m.fl. 2026). Rad 8: Levanten, 'Ein Qashish 71 000–54 000 år, troligen 70 000–60 000 (Ekshtain m.fl. 2019), och de sista lagren i Kebara 49 000–48 000 BP (Heydari-Guran m.fl.). Rad 9: Tjagyrskaja, genomet pekar på cirka 80 000 år (Mafessoni m.fl. 2020) och lagren på 59 000–51 000 år (Pigott m.fl. 2025); borta senast 49 000 BP (Heydari-Guran m.fl.). Rad 10: Starosele, 46 130–44 990 kalibrerade BP (Pigott m.fl.). Rad 11: Bawa Yawan, cirka 43 600–41 500 år, preliminärt (Heydari-Guran m.fl.). Rad 12: södra Spanien, El Salt 60 000–45 000 år (Galván m.fl. 2014) och redskap i Cueva Antón, högst 37 100 år (Zilhão m.fl. 2017). Slutet i Europa, 41 030–39 260 kalibrerade BP, är Higham m.fl. 2014, som anger när redskapskulturen moustérien tog slut; det gäller rad 0, 1, 2, 4, 10 och slutet av rad 11. Att ett område lyser mellan sina fynd är vårt antagande. Peyrégne m.fl. visar att Europas senare neandertalare till en del härstammar från dem som levde där för 120 000 år sedan; för tiden före det finns inget sådant belägg här. Källorna skiljer sig: Galván m.fl. och Wood m.fl. 2013 betvivlar att neandertalare fanns i Spanien så sent som i Cueva Antón. walk: neandertalare nådde Altaj minst två, kanske tre gånger (Heydari-Guran m.fl.; Pigott m.fl.). Figuren visar den gång som arvsmassan i Tjagyrskaja vittnar om, 120 000–80 000 år sedan enligt generna (Mafessoni m.fl.) och senast för cirka 60 000 år sedan enligt arkeologin (Coco och Iovita 2025). Vägen är okänd: bågen över Ural följer två datormodeller (Coco och Iovita 2025; Pigott m.fl. 2025), och de tre mellanpunkterna är satta av oss och är inga fynd. Lägena är Wikidatas (CC0), utom Cueva Antón (Zilhão m.fl.) och Bawa Yawan (händelsens punkt). Alla källor öppnade 2026-12-25, de stängda bara som sammanfattning.",
   "source": "higham-2014-neandertal",
   "tone": "#8fc1a9",
   "clock": {
@@ -14,8 +14,9 @@
     [0, -458000],
     [3600, -428000],
     [4800, -200000],
-    [7800, -128000],
-    [12000, -57000],
+    [7400, -128000],
+    [8600, -93000],
+    [12200, -57000],
     [14800, -45000],
     [18200, -35150]
   ],
@@ -28,11 +29,10 @@
   "walk": {
     "form": "neanderthal",
     "points": [
-      [-117999, 46.1654, 15.8632],
-      [-107000, 48, 28],
-      [-98000, 47.5, 38],
       [-92999, 44.1667, 40.0],
-      [-86000, 48, 46],
+      [-84000, 55, 50],
+      [-75000, 56, 60],
+      [-66000, 55, 72],
       [-56999, 51.4429, 83.155]
     ],
     "gone": [-48999, -46999]
@@ -54,7 +54,7 @@
         "es": "hace al menos 430 000 años",
         "fr": "il y a au moins 430 000 ans"
       },
-      "dy": 0,
+      "dy": 14,
       "dySmall": -22
     },
     {
@@ -92,7 +92,8 @@
         "es": "hace 130 000–120 000 años",
         "fr": "il y a 130 000–120 000 ans"
       },
-      "dy": -20
+      "dy": -20,
+      "dySmall": 26
     },
     {
       "row": 9,
@@ -132,7 +133,8 @@
         "fr": "débattu : il y a environ 37 000 ans"
       },
       "keep": true,
-      "dy": 22
+      "dy": 36,
+      "dySmall": 22
     }
   ],
   "columns": [

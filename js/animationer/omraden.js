@@ -18,7 +18,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
   const omraden = tr.rows.map(r => ({ at: [r[LON], r[LAT]], radie: r[KM] / JORDRADIE, fran: r[FRAN], till: r[TILL], sist: r[SIST], borta: r[BORTA] }));
   // En art har spann på allt från hundra till tiotusentals år: tonandet räknas därför i tid på skärmen, minst 0,7 sekunder
   const iTid = ar => (ar == null ? ar : tidForAr(tr.years, ar)), tider = omraden.map(o => { const fran = iTid(o.fran), sist = iTid(o.sist); return { fran, till: Math.max(iTid(o.till), fran + 700), sist, borta: sist == null ? sist : Math.max(iTid(o.borta), sist + 700) }; });
-  const ton = tr.tone ? new THREE.Color(tr.tone).multiplyScalar(0.42) : farg('--shelf-ink'), art = !!tr.tone;
+  const ton = tr.tone ? new THREE.Color(tr.tone).multiplyScalar(0.22) : farg('--shelf-ink'), art = !!tr.tone;
 
   // Land som en liten bild (1 grad är 8 bildpunkter): områdena ritas bara där
   const karta = document.createElement('canvas'), kc = karta.getContext('2d'), land = globe.baseLand();
@@ -66,19 +66,19 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     const a = lage(Math.max(0, ms - 120)), b = lage(ms + 120);
     return [((b.lon - a.lon + 540) % 360 - 180) * Math.cos((a.lat + b.lat) * Math.PI / 360), b.lat - a.lat];
   }, post.duration);
-  const kamera = () => { const { lat, lon, zoom } = art ? kameraVid(tr.camera, arVid(tr.years, ritad)) : { lat: tr.camera[0][1], lon: tr.camera[0][2], zoom: tr.camera[0][3] }; return { lat, lon, zoom: zoom * (smal() ? (lag ? 0.6 : 0.74) : 1), utanMarkorer: true }; }; // andra händelsers märken hör inte till berättelsen
+  const kamera = () => { const { lat, lon, zoom } = art ? kameraVid(tr.camera, arVid(tr.years, ritad)) : { lat: tr.camera[0][1], lon: tr.camera[0][2], zoom: tr.camera[0][3] }; return { lat: lat + (art && lag ? 7 : 0), lon, zoom: zoom * (smal() ? (lag ? 0.6 : 0.74) : 1), utanMarkorer: true }; }; // andra händelsers märken hör inte till berättelsen
   const figur = tr.figure && stillByggnad({ globe, grupp, form: tr.figure.form, at: [tr.figure.at[1], tr.figure.at[0]], kamera, smal }); // en stilla figur (#4904)
   const api = {
     egenKlocka: true, langKlocka: true, utanSken: true, utanKort: true, // kontinenten behöver bredden
     rita(ms) {
       ritad = ms;
-      const ar = arVid(tr.years, ms), kvarglans = 0.5 * efter(ms);
+      const ar = arVid(tr.years, ms), kvarglans = 0.6 * efter(ms);
       figur?.(ar >= (tr.figure.from ?? -Infinity));
       omraden.forEach((o, i) => { skal.material.uniforms.styrka.value[i] = Math.max(art ? omradeStyrka(tider[i], ms) : omradeStyrka(o, ar), kvarglans); });
       if (vandrare) {
         const { lat, lon } = lage(ms), v = vrid(ms);
         vandrare.placera(latLonToVec3(lat, lon, R * 1.001), px[smal() ? 1 : 0], v - 0.35 * Math.cos(v));
-        vandrare.tona(mjuk(steg[0], steg[0] + 700, ms) * Math.max(steg[1] == null ? 1 : 1 - mjuk(steg[1], Math.max(steg[2], steg[1] + 700), ms), efter(ms)));
+        vandrare.tona(mjuk(steg[0], steg[0] + 700, ms) * (steg[1] == null ? 1 : 1 - mjuk(steg[1], Math.max(steg[2], steg[1] + 700), ms)));
       }
 
       // Skyltarna visas när språket har nått dit. På smal skärm ryms bara de senaste, och i slutet den första och den sista
@@ -91,13 +91,13 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     figurer: sort ? () => (vandrare ? [vandrare.mitt()] : []) : figur ? () => (figur.synlig() ? figur.punkter() : []) : undefined,
     figurText: (sort && ui(`animation.figure.${tr.walk.form}`)) || (figur && ui(`animation.figure.${tr.figure.form}`)),
     bild: sort ? () => vandrare?.bild() : undefined,
-    platser: tr.places.map(p => `${text(p.name)} ${text(p.time)}`).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
+    platser: art ? tr.places.map(p => `${text(p.name)}, ${text(p.time)}`).join('; ') : tr.places.map(p => `${text(p.name)} ${text(p.time)}`).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
     platt(ctx, W, H, u) {
       const rgb = ton.getStyle().match(/\d+/g).slice(0, 3).join(','), xy = ([lo, la]) => [(lo + 180) / 360 * W, (90 - la) / 180 * H];
       ctx.save(); ctx.scale(W / land.width, H / land.height); ctx.clip(new Path2D(land.path)); ctx.scale(land.width / W, land.height / H);
       for (const o of omraden) {
         const [x, y] = xy(o.at), r = o.radie / Math.PI * H, g = ctx.createRadialGradient(x, y, r * 0.45, x, y, r);
-        g.addColorStop(0, `rgba(${rgb},${TAT})`); g.addColorStop(1, `rgba(${rgb},0)`);
+        g.addColorStop(0, `rgba(${rgb},${o.borta != null ? 0.35 : TAT})`); g.addColorStop(1, `rgba(${rgb},0)`);
         ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
       }
       ctx.restore();

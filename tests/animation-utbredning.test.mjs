@@ -50,7 +50,17 @@ test('Neandertalarna: spannen är källornas', () => {
   assert.deepEqual(r[0].slice(5), [bp(41030), bp(39260)]); // Higham m.fl. 2014
   assert.deepEqual(r[4].slice(3, 5), [sedan(130000), sedan(120000)]); // Cerrito m.fl. 2022
   assert.deepEqual(r[5].slice(5), [bp(44200), bp(40600)]); // Devièse m.fl. 2021
-  assert.deepEqual(r[10].slice(3, 5), [bp(46130), -43040]); // Pigott m.fl. 2025
+  assert.deepEqual(r[10].slice(3, 5), [bp(46130), bp(44990)]); // Pigott m.fl. 2025
   assert.equal(r[12][6], bp(37100)); // Zilhão m.fl. 2017
   assert.ok(arVid(tr.years, tidForAr(tr.years, -57000)) >= -57001);
+});
+
+test('Mammuten: fossilens spann ur Nogués-Bravo m.fl. 2008, öarna sist och ingen vandring påstås', () => {
+  const tr = spar('mammutar-wrangel'), r = tr.rows, m = arter.find(a => a.m.event === 'mammutar-wrangel').m;
+  assert.deepEqual(r[9].slice(3), [55720, 46720, 11320, 10720].map(bp)); // Tajmyr
+  assert.deepEqual(r[15].slice(3), [35890, 34170, 4210, 3850].map(bp)); // Wrangelön
+  assert.deepEqual(r[14].slice(5), [5700, 5500].map(bp)); // Saint Paul, Graham m.fl. 2016
+  assert.deepEqual(r.toSorted((a, b) => b[6] - a[6]).slice(0, 2), [r[15], r[14]]);
+  assert.ok(m.caption.sv.includes('omstritt'));
+  assert.ok(las('data/ui/sv.json')['animation.figure.mammoth'].includes('ingen sådan vandring är känd'));
 });

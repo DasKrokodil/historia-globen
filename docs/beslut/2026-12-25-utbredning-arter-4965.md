@@ -19,7 +19,7 @@
 - "Sista kända fynd", inte "dog ut", utom där källan daterar försvinnandet.
 - Är källorna oense står båda uppgifterna i texten.
 - Figurens väg är förenklad, och det står i bildtexten. Är ingen riktning belagd (denisovaner) går ingen figur.
-- Slutbilden visar hela den forna utbredningen svagt, annars vore kartan tom när arten är borta.
+- Slutbilden visar hela den forna utbredningen svagt, annars vore kartan tom när arten är borta. Sista steget säger "Svag färg: där de har funnits". Har figuren tonat ut kommer den inte tillbaka.
 - Kartan visar dagens kust, också under istiden.
 
 ## Figurerna av människoarter och beslut #1105
@@ -28,9 +28,13 @@
 | Figur | Vad källan ger | Vad som är en gissning |
 |---|---|---|
 | Neandertalare | bred nedre bröstkorg och höft (Gómez-Olivencia m.fl. 2018), breda kroppar och korta lemmar (Weaver 2009), enkla, osydda kläder som en poncho (Wales 2012, en modell; Gilligan m.fl. 2024) | skinnets snitt och färg, fotbeklädnaden |
-| Homo sapiens | smalare kropp (Weaver 2009), sydda kläder enligt fynd av sylar och nålar (Gilligan m.fl. 2024) | plaggens snitt och färg |
+| Homo sapiens | smalare kropp (Weaver 2009), sydda kläder enligt fynd av sylar (cirka 70 000 år) och nålar (cirka 40 000 år) (Gilligan m.fl. 2024) | plaggens snitt och färg |
+| Ullhårsmammut | figuren som redan finns i `js/figurer-djur.js` | pälsens färg |
 
-Gissningen står i animationens ruta.
+Gissningen står i animationens ruta. Människofigurernas text börjar med "Tolkning, inte en historisk bild".
+
+## Källor i rutan
+Har en animation fler än tio källor fälls bildtext och källor ihop under "Om bilden och källan" även på dator. Annars blir de en vägg av länkar bredvid kartan.
 
 ## Varför
 Rörelsen och osäkerheten är desamma som i bantuexpansionen. En egen scen hade dubblerat koden för skuggning, skyltar och Platt karta.
@@ -42,4 +46,4 @@ Lagret "Människans spridning" (`data/spridning.json`) lämnas orört. Det visar
 - **Exakta kartor över utbredningen:** ser säkrare ut än forskningen är.
 
 ## Berör
-`js/animationer/omraden.js`, `js/animationer/bana.js`, `schemas/animation-track.schema.json`, `docs/datamodell.md`, `docs/animationer.md`. Bygger på [ramverket](2026-12-24-animationer-ramverk-4739.md).
+`js/animationer.js`, `js/animationer/omraden.js`, `js/animationer/bana.js`, `js/figurer-arter.js`, `schemas/animation-track.schema.json`, `docs/datamodell.md`, `docs/animationer.md`. Bygger på [ramverket](2026-12-24-animationer-ramverk-4739.md).

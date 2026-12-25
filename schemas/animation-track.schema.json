@@ -33,10 +33,10 @@
     "camera": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" } }, "description": "Kamerans lägen: timme, latitud, longitud, zoom. Valfritt i rutt, där kameran annars räknas ur det som är ritat. I omraden med tone är första talet året, och kameran glider mellan lägena." },
     "tone": { "type": "string", "pattern": "^#[0-9a-f]{6}$", "description": "Scenen omraden: artens färg (#4965), samma som i data/arter.json när arten finns där. Gör att områdena flyter ihop, att klockan får räkna i tusental år och att slutbilden visar hela den forna utbredningen svagt." },
     "walk": {
-      "description": "Scenen omraden med tone (#4965): en figur ur js/figurer-arter.js som går mellan daterade platser. points: år, latitud, longitud. gone: spannet då gruppen är borta och figuren tonar ut; i slutbilden syns den igen.",
+      "description": "Scenen omraden med tone (#4965): en figur ur js/figurer-arter.js som går mellan daterade platser. points: år, latitud, longitud. gone: spannet då gruppen är borta och figuren tonar ut.",
       "type": "object", "required": ["form", "points"], "additionalProperties": false,
       "properties": {
-        "form": { "enum": ["neanderthal", "sapiens"] },
+        "form": { "enum": ["mammoth", "neanderthal", "sapiens"] },
         "points": { "type": "array", "minItems": 2, "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } } },
         "gone": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
       }

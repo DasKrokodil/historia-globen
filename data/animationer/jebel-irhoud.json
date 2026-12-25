@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: X tusen år sedan är 2001 minus 1 000 X, och kalibrerade BP är 1950 minus BP. last och gone är null där arten finns kvar. Rad 0: Jebel Irhoud, cirka 300 000 år. Rad 1: Omo Kibish, cirka 233 000 år. Rad 2: Florisbad, mer än 180 000 år (alla tre Harvati och Reyes-Centeno 2022); dateringen av Florisbad ifrågasätts (Berger och Hawks 2023). Rad 3: Misliya, 194 000–177 000 år (Hershkovitz m.fl. 2018); Sharp m.fl. 2018 menar att mätningarna bara visar minst 60 000–70 000 år. Rad 4: Skhūl och Qafzeh, 130 000–90 000 år (Harvati och Reyes-Centeno). Rad 5: Al Wusta, cirka 90 000 år (Freidline m.fl. 2023). Rad 3–5 släcks när fyndens spann är slut, för inget i källorna binder dem samman med dem som kom senare; det betyder inte att alla människor försvann just då. Rad 6: Tam Pà Ling, 77 ± 9 och 70 ± 3 tusen år (Freidline m.fl.), kanske en tidig spridning som inte lyckades. Rad 7 och 8: Väst- och Centralafrika är inga fynd utan en modell där området som människor kunde leva i växer från cirka 70 000 år sedan och omfattar det mesta av Afrika för cirka 29 000 år sedan (Hallett m.fl. 2025). Rad 9: Zagros, en hypotes ur gener och klimatmodell, 60 000–40 000 år sedan (Vallini m.fl. 2024); den stora utvandringen var för cirka 50 000 år sedan (Hallett m.fl.). Rad 10: Ranis, 49 540–42 200 BP (Sümer m.fl. 2025). Rad 11: Denisovagrottan, senast för cirka 45 000 år sedan (Jacobs m.fl. 2025). Rad 12: Fa-Hien Lena, 48 000–45 000 BP (Wedage m.fl. 2019). Rad 13: Tianyuan, 42 000–39 000 BP (Shang m.fl. 2007). Rad 14: Madjedbebe, 65 000 år i den långa kronologin och 47 000 i den korta (Gandini m.fl. 2025). Rad 15: Lake Mungo, 50 000–45 000 år (Gandini m.fl.). Rad 16: Cooper's Ferry (Nipéhe), 16 560–15 280 BP (Davis och Madsen 2026, som försvarar dateringen mot kritik). Rad 17: Huaca Prieta, spannet 15 100–14 000 BP gäller Sydamerikas tre äldsta säkra platser tillsammans (Prates m.fl. 2020). Rad 18: Arroyo Seco 2, cirka 14 064–13 068 BP (Politis m.fl. 2016). Fotspåren i White Sands, 23 500–21 700 år (Springer m.fl. 2026), är omstridda och visas inte. walk: vägen är densamma som de kontrollerade vågorna i data/spridning.json (utvandringen, Eurasien och Amerika), med en egen, förenklad sträcka från Altaj över Tianyuan till Berings sund. Bara åren vid platserna är källornas; åren vid Sinai, Berings sund och Centralamerika är satta av oss så att figuren hinner fram. Lägena är Wikidatas (CC0) eller händelsernas i data/events.json.",
+  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: X tusen år sedan är 2001 minus 1 000 X, och kalibrerade BP är 1950 minus BP. last och gone är null där arten finns kvar. Rad 0: Jebel Irhoud, cirka 300 000 år. Rad 1: Omo Kibish, cirka 233 000 år. Rad 2: Florisbad, mer än 180 000 år (alla tre Harvati och Reyes-Centeno 2022); dateringen av Florisbad ifrågasätts (Berger och Hawks 2023). Rad 3: Misliya, 194 000–177 000 år (Hershkovitz m.fl. 2018); Sharp m.fl. 2018 menar att mätningarna bara visar minst 60 000–70 000 år. Rad 4: Skhūl och Qafzeh, 130 000–90 000 år (Harvati och Reyes-Centeno). Rad 5: Al Wusta, cirka 90 000 år (Freidline m.fl. 2023). Rad 3–5 släcks när fyndens spann är slut, för inget i källorna binder dem samman med dem som kom senare; det betyder inte att alla människor försvann just då. Rad 6: Tam Pà Ling, 77 ± 9 och 70 ± 3 tusen år (Freidline m.fl.), kanske en tidig spridning som inte lyckades. Rad 7 och 8: Väst- och Centralafrika är inga fynd utan en modell där området som människor kunde leva i växer från cirka 70 000 år sedan och omfattar det mesta av Afrika för cirka 29 000 år sedan (Hallett m.fl. 2025). Rad 9: Zagros, en hypotes ur gener och klimatmodell, 60 000–40 000 år sedan (Vallini m.fl. 2024); den stora utvandringen var för cirka 50 000 år sedan (Hallett m.fl.) eller 70 000–60 000 år sedan (Vallini m.fl.). Rad 10: Ranis, 49 540–42 200 BP (Sümer m.fl. 2025). Rad 11: Denisovagrottan, senast för cirka 45 000 år sedan (Jacobs m.fl. 2025). Rad 12: Fa-Hien Lena, 48 000–45 000 BP (Wedage m.fl. 2019). Rad 13: Tianyuan, 42 000–39 000 BP (Shang m.fl. 2007). Rad 14: Madjedbebe, 65 000–53 000 år (Clarkson m.fl. enligt Gandini m.fl. 2025); den korta kronologin för hela Sahul är 51 000–47 000 år. Rad 15: Lake Mungo, 50 000–45 000 år (Gandini m.fl.). Rad 16: Cooper's Ferry (Nipéhe), 16 560–15 280 BP (Davis och Madsen 2026, som försvarar dateringen mot kritik). Rad 17: Huaca Prieta, spannet 15 100–14 000 BP gäller Sydamerikas tre äldsta säkra platser tillsammans (Prates m.fl. 2020). Rad 18: Arroyo Seco 2, cirka 14 064–13 068 BP (Politis m.fl. 2016). Rad 19: Apidima 1 i Grekland, mer än 210 000 år, tolkad som en tidig Homo sapiens ur en del av en skalle; på samma plats fanns sedan neandertalare för mer än 170 000 år sedan (Harvati m.fl. 2019). Fotspåren i White Sands, 23 500–21 700 år (Springer m.fl. 2026), är omstridda och visas inte. walk: vägen är densamma som de kontrollerade vågorna i data/spridning.json (utvandringen, Eurasien och Amerika), med en egen, förenklad sträcka från Altaj över Tianyuan till Berings sund. Bara åren vid platserna är källornas; åren vid Sinai, Berings sund och Centralamerika är satta av oss så att figuren hinner fram. Lägena är Wikidatas (CC0) eller händelsernas i data/events.json.",
   "source": "hallett-2025-human-niche",
   "tone": "#eb6473",
   "clock": {
@@ -94,14 +94,14 @@
         "fr": "Florisbad"
       },
       "time": {
-        "sv": "omstritt: ca 180 000 år sedan",
-        "en": "disputed: c. 180,000 years ago",
-        "de": "umstritten: vor ca. 180 000 Jahren",
-        "es": "en disputa: hace unos 180 000 años",
-        "fr": "débattu : il y a environ 180 000 ans"
+        "sv": "omstritt: mer än 180 000 år sedan",
+        "en": "disputed: over 180,000 years ago",
+        "de": "umstritten: vor über 180 000 Jahren",
+        "es": "en disputa: hace más de 180 000 años",
+        "fr": "débattu : il y a plus de 180 000 ans"
       },
       "wide": true,
-      "dy": 14
+      "dy": -20
     },
     {
       "row": 4,
@@ -132,11 +132,11 @@
         "fr": "Ranis"
       },
       "time": {
-        "sv": "49 000–42 000 år sedan",
-        "en": "49,000–42,000 years ago",
-        "de": "vor 49 000–42 000 Jahren",
-        "es": "hace 49 000–42 000 años",
-        "fr": "il y a 49 000–42 000 ans"
+        "sv": "49 500–42 200 år sedan",
+        "en": "49,500–42,200 years ago",
+        "de": "vor 49 500–42 200 Jahren",
+        "es": "hace 49 500–42 200 años",
+        "fr": "il y a 49 500–42 200 ans"
       },
       "dy": -16
     },
@@ -150,13 +150,13 @@
         "fr": "Madjedbebe"
       },
       "time": {
-        "sv": "omstritt: 65 000–47 000 år sedan",
-        "en": "disputed: 65,000–47,000 years ago",
-        "de": "umstritten: vor 65 000–47 000 Jahren",
-        "es": "en disputa: hace 65 000–47 000 años",
-        "fr": "débattu : il y a 65 000–47 000 ans"
+        "sv": "omstritt: 65 000–53 000 år sedan",
+        "en": "disputed: 65,000–53,000 years ago",
+        "de": "umstritten: vor 65 000–53 000 Jahren",
+        "es": "en disputa: hace 65 000–53 000 años",
+        "fr": "débattu : il y a 65 000–53 000 ans"
       },
-      "side": "west",
+      "sideSmall": "west",
       "dy": 16
     },
     {
@@ -241,10 +241,11 @@
     [51.3976, 84.6762, 1100, -42999, -42999, null, null],
     [6.6333, 80.2, 900, -46050, -43050, null, null],
     [39.6578, 115.8714, 1200, -40050, -37050, null, null],
-    [-12.5, 132.8833, 1100, -62999, -44999, null, null],
+    [-12.5, 132.8833, 1100, -62999, -50999, null, null],
     [-33.75, 143.0833, 1200, -47999, -42999, null, null],
     [45.9163, -116.4127, 1400, -14610, -13330, null, null],
     [-7.924, -79.307, 1200, -13150, -12050, null, null],
-    [-38.361, -60.244, 1100, -12114, -11118, null, null]
+    [-38.361, -60.244, 1100, -12114, -11118, null, null],
+    [36.6626, 22.3624, 500, -207999, -207999, -207999, -167999]
   ]
 }

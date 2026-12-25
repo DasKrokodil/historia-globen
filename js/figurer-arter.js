@@ -1,7 +1,7 @@
 // 3D-figurerna i arternas utbredning (#4965): en människoart eller ett utdött djur som går över kartan i scenen omraden. Skulpterade i kod med samma
 // verktyg som krigarna och djuren (#4906). Varje form byggs med nosen eller ansiktet åt +z och fötterna i y = 0. Människan är 1,4 hög och djuret är 1
 // vid manken; byggArt vänder den mot +x och krymper den så att det största måttet är 1. Figuren är en tolkning, inget porträtt: ansiktet har inga drag,
-// hållningen är rak som hos människor i dag, och kroppens ton är samma sten som hos alla andra figurer. Måtten och källorna står i beslutsfilen.
+// hållningen är rak som hos människor i dag, och kroppens ton är samma sten som hos alla andra figurer. Källorna står i beslutsfilen.
 import { THREE } from './globe.js';
 import { brus, kedja } from './jordens-skulptur.js';
 import { hex, plagg, skulpt } from './figurer-skulpt.js';
@@ -23,13 +23,13 @@ export const ARTER = {
   // Inget hår och inga ansiktsdrag: det säger ingen källa något om
   neanderthal: { px: [84, 64], bygg: fig => skulpt(fig, {
     former: [
-      ...gestalt({ hoft: [0, 0.68, 0], brost: [0, 1.05, 0.05], grov: 1.14, delar: { bal: 'skinn', fot: 'fot' },
+      ...gestalt({ hoft: [0, 0.68, 0], brost: [0, 1.05, 0.03], grov: 1.14, delar: { bal: 'skinn', fot: 'fot' },
         ben: [[[-0.085, 0.385, 0.13], [-0.085, 0.085, 0.165]], [[0.085, 0.38, 0.02], [0.085, 0.125, -0.17], [0.085, 0.03, -0.07]]],
         arm: [[[-0.225, 0.82, -0.09], [-0.225, 0.655, 0.03]], [[0.225, 0.82, 0.1], [0.19, 0.7, 0.24]]] }),
-      ...huvud([0, 1.265, 0.115], 1.14),
+      ...huvud([0, 1.265, 0.08], 1.14),
       // Skinnet: ett enda osytt stycke som hänger från axlarna, längre bak än fram, med en vikt kant över bröstet
-      plagg([[0.4, 0.19, 0.25, 0.012, 0.03], [0.54, 0.2, 0.225, 0, 0.03], [0.7, 0.198, 0.172, 0, 0.016], [0.84, 0.195, 0.148, 0, 0.022], [0.98, 0.18, 0.132, 0, 0.038], [1.1, 0.145, 0.1, 0, 0.05], [1.16, 0.075, 0.072, 0, 0.055]], { veck: { n: 7, djup: 0.022 }, del: 'skinn', k: 0.03 }),
-      plagg([[0.8, 0.262, 0.172, 0, -0.012], [0.92, 0.25, 0.168, 0, 0.004], [1.04, 0.226, 0.146, 0, 0.026], [1.12, 0.178, 0.112, 0, 0.042], [1.175, 0.082, 0.078, 0, 0.058]], { veck: { n: 5, djup: 0.024, fas: 2 }, rot: [0, 0, 0.1], pos: [0.1, 0.005, 0], del: 'over', k: 0.02 }),
+      plagg([[0.4, 0.19, 0.25, 0.012, 0.03], [0.54, 0.2, 0.225, 0, 0.03], [0.7, 0.198, 0.172, 0, 0.016], [0.84, 0.195, 0.148, 0, 0.022], [0.98, 0.18, 0.132, 0, 0.022], [1.1, 0.145, 0.1, 0, 0.03], [1.16, 0.075, 0.072, 0, 0.032]], { veck: { n: 7, djup: 0.022 }, del: 'skinn', k: 0.03 }),
+      plagg([[0.8, 0.262, 0.172, 0, -0.012], [0.92, 0.25, 0.168, 0, 0.004], [1.04, 0.226, 0.146, 0, 0.014], [1.12, 0.178, 0.112, 0, 0.024], [1.175, 0.082, 0.078, 0, 0.034]], { veck: { n: 5, djup: 0.024, fas: 2 }, rot: [0, 0, 0.1], pos: [0.1, 0.005, 0], del: 'over', k: 0.02 }),
     ],
     farger: { kropp: HUD, huvud: HUD, skinn: skinn(0x6f5439, 0.6), over: skinn(0x8a6d4a, 0.75), fot: skinn(0x59442f, 0.4) },
   }) },
@@ -46,22 +46,25 @@ export const ARTER = {
   }) },
 };
 
+// Djuren finns redan i js/figurer-djur.js: fram är +x, och de hämtas först när de behövs
+ARTER.mammoth = { px: [96, 74], djur: 'woolly-mammoth' };
+
 /** Bygger figuren i steg om 9 ms, längre när varje bild tar lång tid att rita, så att den hinner bli klar också på en långsam telefon. klar(grupp) får den färdiga gruppen: framåt är +x, fötterna i y = 0 och största måttet 1. lever: false när scenen är stängd. */
-export function byggArt(form, klar, lever = () => true) {
-  const inre = new THREE.Group(), steg = ARTER[form].bygg(inre);
+export async function byggArt(form, klar, lever = () => true) {
+  const { bygg, djur } = ARTER[form], inre = new THREE.Group(), steg = (bygg ?? (await import('./figurer-djur.js')).djur[djur])(inre);
   let forra = performance.now();
   const arbeta = () => {
     if (!lever()) return;
     const nu = performance.now(), slut = nu + Math.min(60, Math.max(9, (nu - forra) * 0.5));
-    for (; performance.now() < slut;) if (steg.next().done) { klar(iMatt(inre)); return; }
+    for (; performance.now() < slut;) if (steg.next().done) { klar(iMatt(inre, !djur)); return; }
     forra = performance.now(); setTimeout(arbeta);
   };
   setTimeout(arbeta);
 }
 /** Vänder figuren mot +x, ställer den på marken mitt över platsen och gör det största måttet till 1. */
-function iMatt(inre) {
-  const { min, max } = new THREE.Box3().setFromObject(inre), k = 1 / Math.max(max.y - min.y, max.z - min.z);
-  inre.position.set(0, -min.y, -(min.z + max.z) / 2);
-  const ut = new THREE.Group(); ut.add(inre); ut.rotation.y = Math.PI / 2; ut.scale.setScalar(k);
+function iMatt(inre, vand) {
+  const { min, max } = new THREE.Box3().setFromObject(inre), k = 1 / Math.max(max.y - min.y, vand ? max.z - min.z : max.x - min.x);
+  inre.position.set(vand ? 0 : -(min.x + max.x) / 2, -min.y, vand ? -(min.z + max.z) / 2 : 0);
+  const ut = new THREE.Group(); ut.add(inre); if (vand) ut.rotation.y = Math.PI / 2; ut.scale.setScalar(k);
   return ut;
 }
