@@ -23,7 +23,7 @@ import { restUnder } from './figurer-rest-under.js';
 import { uppfinningarB } from './figurer-uppf-b.js';
 import { uppfinningarC } from './figurer-uppf-c.js';
 import { krigare } from './figurer-krigare.js';
-import { vandrare } from './figurer-vandrare.js';
+import { vandraren } from './figurer-vandrare.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -529,8 +529,7 @@ const FORMER = {
 for (const f of [uppfinningar, uppfinningarA, uppfinningarB, uppfinningarC, skulpturer, restRymd, restBygg, restOvrigt, restUnder, restSaknade, kanda]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare({ stenDel, lada, stolpe, halvklot }); // krigartyper: raden i provmärkningen säger vad figuren visar
 Object.assign(FORMER, KRIGARE);
-const VANDRARE = vandrare({ stenDel, stolpe, halvklot }); // förslag att välja mellan (#4901), hör inte till någon händelse
-// En stor att granska och bredvid en i brickans storlek i resan (34 px), ute på Atlanten, där inga markörer täcker dem. Platsen betyder inget: det är bara där man jämför förslagen
+// En stor att granska och bredvid en i brickans storlek i resan (34 px), ute på Atlanten, där inga markörer täcker dem. Platsen betyder inget: det är bara där man granskar figuren
 const VANDRARE_PX = 88, VANDRARE_LITEN = 34, VANDRARE_PLATS = [-34, 24], VANDRARE_LITEN_PLATS = [-21, 24];
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
@@ -585,7 +584,7 @@ export function createFigurer(app, { bara = null } = {}) {
   stillaInfo.textContent = ui('prova.figurer.still');
   info.hidden = folj.hidden = resa.hidden = stillaInfo.hidden = true;
   rad?.append(info, stillaInfo, resa, folj);
-  // Tre förslag på en vandrare (#4901): ett tryck visar figuren på Atlanten, ett till tar bort den. &vandrare=a i adressen gör samma sak
+  // Vandraren (#4901): ett tryck visar figuren på Atlanten, ett till tar bort den. &vandrare=b i adressen gör samma sak
   let forslag = null; // { bokstav, delar: [{ mesh, pos, px }] }
   const valj = document.createElement('span');
   valj.className = 'prova-vandrare';
@@ -599,7 +598,7 @@ export function createFigurer(app, { bara = null } = {}) {
     forslag = bokstav ? { bokstav, delar: [[VANDRARE_PLATS, VANDRARE_PX], [VANDRARE_LITEN_PLATS, VANDRARE_LITEN]].map(([p, px]) => ({ mesh: new THREE.Group(), pos: latLonToVec3(p[1], p[0], R * 1.002), px })) } : null;
     if (forslag) {
       for (const d of forslag.delar) {
-        VANDRARE[`wanderer-${bokstav}`](d.mesh);
+        vandraren(d.mesh);
         d.skugga = new THREE.Group(); // ligger platt på klotet under skorna, så att figuren står på marken i stället för att sväva (#4906)
         for (const [r, styrka] of [[0.42, 0.16], [0.33, 0.2], [0.23, 0.26]]) d.skugga.add(new THREE.Mesh(new THREE.CircleGeometry(r, 28), new THREE.MeshBasicMaterial({ color: 0x05080c, transparent: true, opacity: styrka, depthWrite: false })));
         grupp.add(d.skugga, d.mesh);
@@ -610,7 +609,7 @@ export function createFigurer(app, { bara = null } = {}) {
     globe.canvas.dataset.vandrare = forslag?.bokstav ?? '';
     globe.invalidate();
   };
-  for (const bokstav of ['a', 'b', 'c']) {
+  for (const bokstav of ['b']) {
     const k = document.createElement('button');
     k.type = 'button'; k.className = 'link-btn'; k.dataset.forslag = bokstav; k.textContent = bokstav.toUpperCase();
     k.setAttribute('aria-label', ui('prova.figurer.wandererOption', { letter: bokstav.toUpperCase() }));
@@ -890,6 +889,6 @@ export function createFigurer(app, { bara = null } = {}) {
   // Fler bilder behövs så länge något rör sig av sig självt
   globe.onFrame(rita, () => reser() && !lugn() || pulser.length > 0 || parlor.length > 0 || (skepp.length > 0 && timeline.playing && !lugn()));
   const forvalt = new URLSearchParams(location.search).get('vandrare');
-  if (!bara && VANDRARE[`wanderer-${forvalt}`]) visaForslag(forvalt);
+  if (!bara && forvalt === 'b') visaForslag(forvalt);
   globe.invalidate();
 }
