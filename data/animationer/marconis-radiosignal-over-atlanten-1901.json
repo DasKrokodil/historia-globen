@@ -1,0 +1,51 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Avsändaren är Poldhu (Wikipedia, Poldhu) och mottagaren Signal Hill i St. John’s (Wikipedia, Signal Hill). Avståndet är cirka 3 500 km (2 200 miles, Wikipedia, Guglielmo Marconi). Klockslaget 12.30 är Newfoundlands tid och kommer ur Marconis anteckning ”Sigs at 12.30, 1.10 and 2.20”, som The Guardian återger den 11 december 2001. Hur länge en signal är på väg i animationen (cirka två sekunder) är valt för att synas. Radiovågor går med ljusets hastighet, 300 000 km i sekunden, och 3 500 km tar då 0,012 sekunder. Bågens höjd är ingen källuppgift.",
+  "source": "wp-guglielmo-marconi",
+  "start": "1901-12-12T00:00Z",
+  "play": [
+    3600,
+    15300
+  ],
+  "camera": [
+    [
+      0,
+      48,
+      -29,
+      1.9
+    ]
+  ],
+  "places": [
+    {
+      "row": 0,
+      "name": {
+        "sv": "Poldhu, England",
+        "en": "Poldhu, England",
+        "de": "Poldhu, England",
+        "es": "Poldhu, Inglaterra",
+        "fr": "Poldhu, Angleterre"
+      },
+      "dy": -18
+    },
+    {
+      "row": 1,
+      "name": {
+        "sv": "Signal Hill, Newfoundland",
+        "en": "Signal Hill, Newfoundland",
+        "de": "Signal Hill, Neufundland",
+        "es": "Signal Hill, Terranova",
+        "fr": "Signal Hill, Terre-Neuve"
+      },
+      "side": "west",
+      "dy": 20
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon"
+  ],
+  "rows": [
+    [50.029722, -5.265278],
+    [47.573611, -52.683611]
+  ]
+}
