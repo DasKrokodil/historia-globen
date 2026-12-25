@@ -3,12 +3,17 @@
 // Vad varje form bygger på står i docs/beslut/2026-12-25-figurer-stilla-minnen-4904.md.
 import { THREE } from './globe.js';
 
+/** Sänker formen så att den står på marken (lägsta punkten i y = 0): ingen fot, ingen platta (#4906). */
+function paMarken(fig) {
+  const botten = new THREE.Box3().setFromObject(fig).min.y;
+  for (const del of fig.children) del.position.y -= botten;
+}
+
 export function minnen({ stenDel, lada, stolpe, halvklot }) {
-  const BETONG = 0xbdb9ae, SKUGGA = 0x8f8b82, SOCKEL = 0x8d8478, VITT = 0xf6f3ea, STAL = 0xb9c0c4, MORKT = 0x3b2813;
-  return {
+  const BETONG = 0xbdb9ae, SKUGGA = 0x8f8b82, VITT = 0xf6f3ea, STAL = 0xb9c0c4, MORKT = 0x3b2813;
+  const former = {
     // Berlinmuren: fyra betongelement med rör överst, som muren såg ut 1989. Inget klotter och ingen öppning
     'concrete-wall'(fig) {
-      stenDel(fig, lada(1.16, 0.05, 0.56), SKUGGA, 0, 0.025, 0);
       for (let i = 0; i < 4; i++) {
         const x = -0.405 + i * 0.27;
         stenDel(fig, lada(0.26, 0.76, 0.09), BETONG, x, 0.43, 0);
@@ -18,7 +23,6 @@ export function minnen({ stenDel, lada, stolpe, halvklot }) {
     },
     // Valurna: låda med springa i locket och en vikt valsedel på väg ner
     'ballot-box'(fig) {
-      stenDel(fig, lada(0.9, 0.06, 0.66), SOCKEL, 0, 0.03, 0);
       stenDel(fig, lada(0.74, 0.56, 0.5), 0x66706c, 0, 0.34, 0);
       stenDel(fig, lada(0.82, 0.08, 0.58), 0x4c5552, 0, 0.66, 0);
       stenDel(fig, lada(0.44, 0.012, 0.07), 0x1d1b18, 0, 0.705, 0, false);
@@ -30,7 +34,6 @@ export function minnen({ stenDel, lada, stolpe, halvklot }) {
     },
     // Smittkoppsvaccinet: den tvåuddade nålen bredvid en ampull
     'bifurcated-needle'(fig) {
-      stenDel(fig, lada(0.96, 0.06, 0.46), SOCKEL, 0, 0.03, 0);
       const nal = new THREE.Group(); nal.position.set(-0.2, 0.06, 0); nal.rotation.z = 0.12; fig.add(nal);
       stenDel(nal, stolpe(0.05, 0.05, 0.86, 10), STAL, 0, 0.43, 0, false);
       stenDel(nal, stolpe(0.085, 0.05, 0.12, 10), STAL, 0, 0.92, 0, false).scale.z = 0.6; // plattas ut före klykan
@@ -43,7 +46,6 @@ export function minnen({ stenDel, lada, stolpe, halvklot }) {
     // Hiroshima: ruinen av industrihallen som den står bevarad, med kupolens stålskelett. Ingen eld och ingen rök
     'dome-ruin'(fig) {
       const VAGG = 0xb3a48c, TEGEL = 0x93735c, STAL2 = 0x5d5650;
-      stenDel(fig, lada(1.2, 0.05, 0.6), SKUGGA, 0, 0.025, 0);
       for (const [x, h, b] of [[-0.46, 0.3, 0.2], [-0.27, 0.42, 0.18], [0.27, 0.46, 0.18], [0.46, 0.26, 0.2]]) { // ytterväggarna, olika höga
         stenDel(fig, lada(b, h, 0.3), x < 0 ? VAGG : TEGEL, x, 0.05 + h / 2, 0);
         stenDel(fig, lada(0.08, 0.13, 0.01), MORKT, x, 0.19, 0.153, false);
@@ -55,14 +57,11 @@ export function minnen({ stenDel, lada, stolpe, halvklot }) {
     },
     // Nagasaki: den trekantiga svarta stenpelaren som märker ut platsen under explosionen
     'black-pillar'(fig) {
-      stenDel(fig, stolpe(0.5, 0.5, 0.05, 24), 0xa9a498, 0, 0.025, 0, false);
-      stenDel(fig, stolpe(0.34, 0.34, 0.06, 24), 0xc6c0b2, 0, 0.08, 0, false);
       const pelare = stenDel(fig, stolpe(0.17, 0.17, 1.05, 3), 0x2b2c30, 0, 0.635, 0);
       pelare.children[0].material.color.set(0x77787c); // ljus kant, annars syns inte att den är trekantig
     },
     // World Trade Center före den 11 september 2001: två hela, lika breda torn, antenn bara på det norra
     'square-towers'(fig) {
-      stenDel(fig, lada(1, 0.05, 0.62), SOCKEL, 0, 0.025, 0);
       for (const [x, z, h] of [[-0.2, -0.1, 1.2], [0.2, 0.1, 1.195]]) {
         stenDel(fig, lada(0.24, h, 0.24), 0xc9cdcf, x, 0.05 + h / 2, z);
         for (let k = -2; k <= 2; k++) { // de smala fönstren mellan pelarna
@@ -75,7 +74,6 @@ export function minnen({ stenDel, lada, stolpe, halvklot }) {
     // Phnom Penh: ett av skolhusen som blev fängelset S-21, tre våningar med öppna korridorer. Ingen taggtråd, inga fångar
     'school-block'(fig) {
       const PUTS = 0xd8d2c0, KORRIDOR = 0x7a7468;
-      stenDel(fig, lada(1.24, 0.04, 0.5), SKUGGA, 0, 0.02, 0);
       stenDel(fig, lada(1.1, 0.72, 0.26), KORRIDOR, 0, 0.4, -0.05);
       for (let v = 0; v <= 3; v++) stenDel(fig, lada(1.14, 0.035, 0.4), PUTS, 0, 0.06 + v * 0.235, 0);
       for (let v = 0; v < 3; v++) {
@@ -88,7 +86,6 @@ export function minnen({ stenDel, lada, stolpe, halvklot }) {
     // Ouidah: det portugisiska fortet, låg fyrkant med ett torn i varje hörn, kyrka och bostadshus, som det är restaurerat
     'corner-tower-fort'(fig) {
       const KALK = 0xe9e2d0, TAK = 0x9a5a42;
-      stenDel(fig, lada(1.24, 0.04, 1.06), 0xa88d62, 0, 0.02, 0);
       for (const z of [-0.42, 0.42]) stenDel(fig, lada(0.96, 0.2, 0.06), KALK, 0, 0.14, z);
       for (const x of [-0.5, 0.5]) stenDel(fig, lada(0.06, 0.2, 0.8), KALK, x, 0.14, 0);
       for (const x of [-0.5, 0.5]) for (const z of [-0.42, 0.42]) {
@@ -134,11 +131,11 @@ export function minnen({ stenDel, lada, stolpe, halvklot }) {
     'dimple-pot'(fig) {
       const LERA = 0xa8683f, STRECK = 0x4a2a18;
       const punkt = profil => profil.map(([r, y]) => new THREE.Vector2(r, y));
-      stenDel(fig, stolpe(0.42, 0.44, 0.05, 20), SOCKEL, 0, 0.025, 0, false);
       const karl = stenDel(fig, new THREE.LatheGeometry(punkt([[0.02, 0.1], [0.12, 0.06], [0.3, 0.18], [0.42, 0.4], [0.4, 0.58], [0.27, 0.72], [0.25, 0.8], [0.34, 0.98], [0.3, 1], [0.2, 0.82]]), 28), LERA, 0, 0, 0, false);
       karl.material.side = THREE.DoubleSide; karl.material.flatShading = false;
       for (const [r, y] of [[0.425, 0.42], [0.418, 0.5], [0.4, 0.58]]) stenDel(fig, new THREE.TorusGeometry(r, 0.012, 5, 32), STRECK, 0, y, 0, false).rotation.x = Math.PI / 2;
       for (let i = 0; i < 24; i++) { const v = i / 24 * Math.PI * 2, m = stenDel(fig, lada(0.014, 0.13, 0.012), STRECK, Math.sin(v) * 0.262, 0.765, Math.cos(v) * 0.262, false); m.rotation.set(0, v, 0.5, 'YXZ'); }
     },
   };
+  return Object.fromEntries(Object.entries(former).map(([namn, bygg]) => [namn, fig => { bygg(fig); paMarken(fig); }]));
 }
