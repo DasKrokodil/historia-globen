@@ -1,5 +1,5 @@
 // Provläget 3D-figurer (#4695): krigartyper, en figur per typ. Samma regler som i figurer.js: +y upp, +z fram, basen i y = 0.
-// Spelpjäser, inte porträtt: samma kropp och samma träfärg på huvud, händer och ben för alla, inga ansikten, vapnen i vila.
+// Typer, inte porträtt: samma kropp och samma träfärg på huvud, händer och ben för alla, inga ansikten, vapnen i vila.
 // Bara klädsel och utrustning skiljer dem åt. Vad varje drag bygger på, och vad som är utelämnat, står i
 // docs/beslut/2026-12-24-figurer-krigartyper.md. Figurerna är illustrationer, inga rekonstruktioner.
 import { THREE } from './globe.js';
@@ -31,7 +31,6 @@ export function krigare({ stenDel, lada, stolpe, halvklot }) {
    * hoger och vanster är händernas lägen; figurens högra hand är på −x.
    */
   const kropp = (fig, { drakt, kjol = drakt, ben = TRA, fot = TRA, arm = drakt, kjolY = 0.34, kjolR = 0.21, hoger = [-0.33, 0.62, 0.1], vanster = [0.33, 0.62, 0.1] }) => {
-    stenDel(fig, stolpe(0.36, 0.38, 0.06, 20), 0x8d8478, 0, 0.03, 0);
     for (const s of [-1, 1]) {
       ror(fig, [s * 0.1, 0.06, 0], [s * 0.09, 0.5, 0], 0.06, ben, 0.075);
       stenDel(fig, lada(0.11, 0.06, 0.2), fot, s * 0.1, 0.09, 0.04, false);
@@ -43,9 +42,10 @@ export function krigare({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, new THREE.SphereGeometry(0.055, 8, 6), TRA, ...hand, false);
     }
     stenDel(fig, new THREE.SphereGeometry(0.135, 14, 10), TRA, 0, 1.12, 0, false);
+    fig.position.y = -0.06; // sulorna i y = 0
   };
 
-  return {
+  const former = {
     // Viking: rund sköld med järnbuckla, yxa i vila, enkel rund järnhjälm utan horn
     viking(fig) {
       kropp(fig, { drakt: 0x6d7a4a, ben: 0x5a4a3a, fot: MORKT, hoger: [-0.36, 0.66, 0.12], vanster: [0.27, 0.66, 0.14] });
@@ -90,8 +90,7 @@ export function krigare({ stenDel, lada, stolpe, halvklot }) {
     // Mameluk: ryttare med lans, gul mössa (före 1290 utan turban) och blå rock; rock, lans och schabrak efter en handskrift från 1371
     mamluk(fig) {
       const HAST = 0x4a3a2e;
-      stenDel(fig, stolpe(0.5, 0.52, 0.06, 24), 0x8d8478, 0, 0.03, 0).scale.z = 0.7;
-      const h = new THREE.Group(); h.rotation.y = Math.PI / 2; h.position.y = 0.06; fig.add(h); // hästen går åt +x
+      const h = new THREE.Group(); h.rotation.y = Math.PI / 2; fig.add(h); // hästen går åt +x
       const bal = stenDel(h, stolpe(0.15, 0.17, 0.62, 12), HAST, 0, 0.48, 0); bal.rotation.x = Math.PI / 2;
       for (const x of [-0.09, 0.09]) for (const z of [-0.25, 0.25]) ror(h, [x, 0, z], [x, 0.42, z], 0.035, HAST, 0.055);
       ror(h, [0, 0.5, 0.27], [0, 0.88, 0.44], 0.12, HAST, 0.075, true);
@@ -186,4 +185,6 @@ export function krigare({ stenDel, lada, stolpe, halvklot }) {
       ror(fig, [-0.24, 0.62, 0.22], [-0.29, 1.16, -0.05], 0.032, SKAFT);
     },
   };
+  // Varje form byggs i en egen grupp, så att kropp() kan sätta den på marken
+  return Object.fromEntries(Object.entries(former).map(([namn, bygg]) => [namn, fig => { const g = new THREE.Group(); fig.add(g); bygg(g); }]));
 }
