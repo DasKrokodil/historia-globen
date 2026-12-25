@@ -504,10 +504,10 @@ for (const f of [
   restOvrigt,
   restUnder,
   restSaknade,
+  serierB,
   kanda,
   rymdOchTeknik,
   serierA,
-  serierB,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare({ stenDel, lada, stolpe, halvklot }); // krigartyper: raden i provmärkningen säger vad figuren visar
 Object.assign(FORMER, KRIGARE);
@@ -555,6 +555,11 @@ export const VRIDNING = {
   'steam-engine': 0.2,
   'radio-masts': 0.2,
   'film-projector': 0.3,
+  'ghana-flag': 0.25,
+  'brazil-1822-flag': 0.25,
+  'signed-law': 0.25,
+  'petition-roll': 0.3,
+  cinematographe: 0.35,
   gears: 0.15,
   cow: 0.25,
   'sextant-arc': 0.15,
@@ -563,11 +568,6 @@ export const VRIDNING = {
   columns: 0.3,
   'rock-church': 0.6,
   stele: 0.3,
-  'ghana-flag': 0.25,
-  'brazil-1822-flag': 0.25,
-  'signed-law': 0.25,
-  'petition-roll': 0.3,
-  cinematographe: 0.35,
 };
 
 /** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
