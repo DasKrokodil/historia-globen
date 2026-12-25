@@ -6586,6 +6586,7 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-etikett.tand { z-index: 1; border-color: var(--brass); } /* ett klockslag täcks inte av en plats som inte är nådd */
 .animation-etikett span { margin-left: 8px; font-family: var(--f-mono); color: var(--brass-light); }
 .animation-etikett span[hidden] { display: none; }
+.animation-fana { height: 1.35em; width: auto; margin: -0.2em 5px -0.25em -2px; } /* sidans fana före namnet, i slagen (#4925) */
 .app.animerar :is(#labels, #funfact, #ff-tab, #places-here) { visibility: hidden; }
 .app.animerar.utan-kort .detail-card, .app.animerar .borja-har { visibility: hidden; }
 .app.animerar .route-btn { display: none; } /* linjens kort och linje skulle ligga ovanpå animationens */
@@ -6606,8 +6607,17 @@ button.prova-ord-spets { cursor: pointer; }
 @media (max-width: 1200px) { .app.animerar .detail-card { visibility: hidden; } } /* utanKort i js/animationer.js: där ryms inte rutan, faktarutan och rörelsen */
 @media print { .animation-ruta, #animation-etiketter { display: none; } }
 
-/* Provläget Myten och källorna (?prova=missforstand, #4977): finns bara när js/myten-och-kallorna.js har startat. Myten har pergament med
-   snedstreck och kursiv, källsidan är mörkblå: skillnaden bärs alltså inte bara av färgen */
+/* Provläget Relief (#4966): raden "Provläge: …" har knappen Dagens berg, och rutan Länder och landskap här lade sig ovanpå den */
+body:has(#prova-relief) .places-here { top: 204px; }
+@media (max-width: 760px) {
+  body:has(#prova-relief) .places-here { top: 196px; }
+}
+@media (max-height: 480px) {
+  body:has(#prova-relief) .places-here { top: 8px; }
+}
+
+/* Provläget Myten och källorna (?prova=missforstand, #4977): finns bara när js/myten-och-kallorna.js har startat. Mytens bild har randad
+   ram och kursiv skylt, källsidans bild en slät ram: skillnaden bärs alltså inte bara av färg. */
 .prova-myt { --myt-ink: #3a2a16; --myt-text: #f3e6c6; width: min(1040px, calc(100vw - 32px)); max-width: none; height: min(720px, calc(100dvh - 32px)); max-height: none; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--night-2); color: var(--parchment); }
 .prova-myt[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .prova-myt::backdrop { background: rgba(5, 9, 13, .72); }

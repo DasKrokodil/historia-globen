@@ -7,7 +7,7 @@ import { MomentsLayer } from '../js/layers/moments.js';
 
 const las = f => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
 const doc = las('data/moments.json'), animationer = doc.moments.filter(m => m.type === 'animation');
-const utanSlag = animationer.filter(m => m.scene !== 'strid'); // slagen har egna prov
+const utanSlag = animationer.filter(m => !['strid', 'slagfalt'].includes(m.scene)); // slagen har egna prov
 const byId = Object.fromEntries(las('data/events.json').events.map(e => [e.id, e]));
 const skugga = animationer.find(m => m.event === 'eddingtons-formorkelse-pa-principe'), skuggaTrack = las(skugga.track);
 
@@ -738,6 +738,32 @@ test('Smittkopporna: WHO:s datum utan klockslag, Merca som i händelsen, och den
   assert.ok(vinkel(byId[post.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 5);
   assert.match(post.steps[1].text.sv, /laboratorium/);
   assert.match(post.steps.at(-1).text.sv, /smittades naturligt/);
+});
+
+test('meddelandena (#4964): svaret går efter meddelandet, och Telstars varvtid stämmer med banan', () => {
+  for (const id of ['morses-telegraf-washington-baltimore-1844', 'chappes-telegraf-paris-lille']) {
+    const post = animationer.find(m => m.event === id), { play, reply, received, pulses } = las(post.track);
+    assert.ok(received && pulses === 1 && play[1] - play[0] >= 2800, id); // minst ett helt meddelande hinner fram
+    if (reply) assert.ok(play[1] <= reply[0] && reply[1] - reply[0] >= 2800 && reply[1] <= post.duration, id);
+  }
+  const [, , , , , lagst, hogst, , varv] = las(animationer.find(m => m.event === 'telstar-1-1962').track).rows[0];
+  assert.ok(Math.abs(2 * Math.PI * Math.sqrt((6378 + (lagst + hogst) / 2) ** 3 / 398600) / 60 - varv) < 1.5);
+});
+
+test('uppfinningarna (#4964): tiderna stämmer med källorna, och osäkra tider står som spann', () => {
+  const post = id => animationer.find(m => m.event === id), rad = (tr, namn) => tr.rows[tr.places.find(p => p.name.sv === namn).row], ar = r => 105 + r[0] / 12;
+  const fulton = las(post('north-river-steamboat-1807').track).rows.map(r => r[1]);
+  assert.equal(fulton[1] + fulton[3] - fulton[2], 32); // Fultons brev: 24 + 8 timmar under gång
+  const tag = post('forsta-jarnvagen-mellan-stader');
+  assert.ok(tag.steps.find(s => s.text.sv.includes('Huskisson')).hour === las(tag.track).rows[1][1]); // texten kommer när tåget står vid Parkside
+  assert.ok(!las(tag.track).figures.includes('locomotive')); // Rocket visas inte
+  const papper = las(post('cai-lun-papper').track);
+  assert.deepEqual(['Luoyang', 'Japan', 'Nürnberg'].map(n => ar(rad(papper, n))), [105, 610, 1390]);
+  assert.equal(rad(papper, 'Samarkand')[3], -1); // Talas är omstritt: ingen båge från Kina
+  for (const n of ['Korea', 'Samarkand', 'Bagdad', 'Kairo', 'Fès', 'Xàtiva', 'Fabriano']) assert.ok(papper.places.find(p => p.name.sv === n).time, n);
+  const webb = las(post('www').track);
+  for (const n of ['Amsterdam', 'Fermilab']) assert.equal(rad(webb, n)[3], -1, n); // källan säger inte att kontakten kom från CERN
+  for (const [id, sista] of [['cai-lun-papper', 1390], ['www', null]]) { const m = post(id), slut = timmeVid(m.steps, m.duration, 'month'); assert.ok(las(m.track).rows.every(r => r[0] <= slut), id); if (sista) assert.equal(105 + slut / 12, sista); }
 });
 
 test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslut 2026-12-24)', () => {

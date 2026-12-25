@@ -33,6 +33,8 @@ import { djur } from './figurer-djur.js';
 import { verk } from './figurer-verk.js';
 import { omgang3 } from './figurer-omgang3.js';
 import { omgang4 } from './figurer-omgang4.js';
+import { omgang5 } from './figurer-omgang5.js';
+import { omgang6 } from './figurer-omgang6.js';
 import { skepp as fartyg } from './figurer-skepp.js';
 import { karnkraftverk } from './figurer-kraftverk.js';
 import { stortbombplanIFlykt } from './figurer-sjoslag.js';
@@ -40,6 +42,10 @@ import { serierA } from './figurer-serier-a.js';
 import { byggnaderHus } from './figurer-byggnader-hus.js';
 import { landskap } from './figurer-landskap.js';
 import { byggnaderTempel } from './figurer-byggnader-tempel.js';
+import { byggnaderHeligt } from './figurer-byggnader-heligt.js';
+import { stenmonument } from './figurer-stenmonument.js';
+import { broarOchMurar } from './figurer-broar-och-murar.js';
+import { tornOchPalats } from './figurer-torn-och-palats.js';
 import { byggnaderTro } from './figurer-byggnader-tro.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
 import { gemensamStil } from './figurer-stil.js';
@@ -48,6 +54,7 @@ import { farkoster } from './figurer-farkoster.js';
 import { foremal } from './figurer-foremal.js';
 import { satelliter } from './figurer-satelliter.js';
 import { rymdskepp } from './figurer-rymdskepp.js';
+import { batar } from './figurer-batar.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -120,15 +127,6 @@ export const FORMER = {
     for (let i = 0; i < 9; i++) stenDel(fig, lada(0.04, 0.03, 0.09), 0x1d150e, -0.4 + i * 0.1, 0.46, 0.4, false);
     for (const [x, z] of [[-0.42, 0.28], [0.42, 0.28], [-0.28, -0.5]]) stenDel(fig, stolpe(0.045, 0.03, 0.34, 8), lack, x, 0.17, z, false);
   },
-  // Aksum: hög, smal stele med rundad topp och falsk dörr nertill
-  stele(fig) {
-    stenDel(fig, lada(0.66, 0.1, 0.42), 0x8d8478, 0, 0.05, 0);
-    stenDel(fig, lada(0.26, 1.18, 0.14), 0xc9c2b2, 0, 0.69, 0);
-    const topp = stenDel(fig, new THREE.CylinderGeometry(0.13, 0.13, 0.14, 14, 1, false, -Math.PI / 2, Math.PI), 0xc9c2b2, 0, 1.28, 0);
-    topp.rotation.x = -Math.PI / 2;
-    stenDel(fig, lada(0.12, 0.2, 0.02), 0x6f665a, 0, 0.2, 0.075, false);
-    for (const y of [0.5, 0.72, 0.94]) stenDel(fig, lada(0.2, 0.05, 0.02), 0x8d8478, 0, y, 0.075, false);
-  },
   // Målning (DasKrokodil 2026-12-24): händelsens egen fria bild i en förgylld ram på en liten fot. Bilden är 4:3.
   painting(fig, e, klar) {
     const guld = 0xc79a4b, b = 1.3, h = b * 0.75, y = 0.12 + h / 2;
@@ -152,15 +150,6 @@ export const FORMER = {
       klar();
     })).catch(() => {}); // utan bild står ramen med mörk duk
   },
-  // Latte: pelare med halvklotformad toppsten, i två rader
-  'latte-stones'(fig) {
-    for (const z of [-0.22, 0.22]) {
-      for (const x of [-0.36, 0.04, 0.44]) {
-        stenDel(fig, stolpe(0.065, 0.1, 0.42, 6), 0x8f887a, x, 0.21, z);
-        stenDel(fig, halvklot(0.16), 0xb4ad9c, x, 0.56, z).rotation.x = Math.PI;
-      }
-    }
-  },
   // Borobudur: trappade fyrkantiga plattformar, runda plattformar med små stupor och en stor kupol överst
   stupa(fig) {
     for (const [i, b] of [1.15, 0.94, 0.76].entries()) stenDel(fig, lada(b, 0.11, b), i % 2 ? 0x84807a : 0x6f6c66, 0, 0.055 + i * 0.11, 0);
@@ -171,47 +160,6 @@ export const FORMER = {
     stenDel(fig, halvklot(0.13), 0xbbb5aa, 0, 0.49, 0, false).scale.y = 1.2;
     stenDel(fig, stolpe(0.008, 0.035, 0.22, 8), 0xbbb5aa, 0, 0.73, 0, false);
   },
-  // Colosseum som det står i dag: oval med rader av bågöppningar, ena sidan högre
-  amphitheatre(fig) {
-    const n = 22, rx = 0.56, rz = 0.44;
-    for (let i = 0; i < n; i++) {
-      const v = i / n * Math.PI * 2, x = Math.sin(v) * rx, z = Math.cos(v) * rz;
-      const vinkel = Math.atan2(Math.sin(v) / rx, Math.cos(v) / rz), bit = new THREE.Group();
-      const vaningar = i >= 9 && i <= 19 ? 3 : 2; // den höga yttermuren står bara kvar på ena sidan
-      const h = vaningar * 0.15 + 0.04;
-      stenDel(bit, lada(0.15, h, 0.07), 0xd8b98c, 0, h / 2, 0);
-      for (let k = 0; k < vaningar; k++) stenDel(bit, lada(0.06, 0.09, 0.012), 0x4a3320, 0, 0.08 + k * 0.15, 0.037, false);
-      bit.position.set(x, 0, z);
-      bit.rotation.y = vinkel;
-      fig.add(bit);
-    }
-    stenDel(fig, stolpe(0.3, 0.3, 0.03, 20), 0x9c8566, 0, 0.015, 0, false).scale.set(1.25, 1, 0.95);
-  },
-  // Osebergsskeppet: öppet skrov med höga stävar som rullar in sig, mast utan segel, på en sockel
-  'viking-ship'(fig) {
-    const tra = 0x4d3018;
-    stenDel(fig, lada(0.5, 0.08, 0.3), 0x8d8478, 0, 0.04, 0);
-    const skrov = new THREE.Shape();
-    skrov.moveTo(-0.6, 0.34); skrov.quadraticCurveTo(0, -0.02, 0.6, 0.34); skrov.quadraticCurveTo(0, 0.2, -0.6, 0.34);
-    const geo = new THREE.ExtrudeGeometry(skrov, { depth: 0.2, bevelEnabled: false });
-    geo.translate(0, 0, -0.1);
-    stenDel(fig, geo, tra, 0, 0.02, 0);
-    for (const s of [-1, 1]) {
-      const stav = new THREE.CatmullRomCurve3([[0.56, 0.34], [0.66, 0.46], [0.67, 0.62], [0.6, 0.68], [0.54, 0.64], [0.57, 0.59]].map(([x, y]) => new THREE.Vector3(s * x, y, 0)));
-      stenDel(fig, new THREE.TubeGeometry(stav, 20, 0.032, 6), 0x6e4a26, 0, 0, 0, false);
-    }
-    stenDel(fig, stolpe(0.015, 0.02, 0.62, 6), 0x3b2813, 0, 0.5, 0, false);
-    stenDel(fig, lada(0.4, 0.035, 0.035), 0xf1e3c0, 0, 0.72, 0);
-  },
-  // Sydneyoperan: vita skalformade tak i två rader på en sockel
-  'opera-shells'(fig) {
-    stenDel(fig, lada(1.3, 0.12, 0.56), 0xb7957a, 0, 0.06, 0);
-    for (const [x, z, s, r] of [[-0.36, 0.1, 0.62, 1], [-0.08, 0.1, 0.5, 1], [0.16, 0.1, 0.36, 1], [-0.18, -0.14, 0.5, 1], [0.42, 0, 0.34, -1]]) {
-      const form = new THREE.Shape(); form.moveTo(-0.36, 0); form.quadraticCurveTo(-0.22, 0.75, 0.3, 1.0); form.quadraticCurveTo(0.14, 0.5, 0.24, 0);
-      const geo = new THREE.ExtrudeGeometry(form, { depth: 0.22, bevelEnabled: false }); geo.translate(0, 0, -0.11); geo.scale(s * r, s, 1);
-      stenDel(fig, geo, 0xfbf8f0, x, 0.12, z);
-    }
-  },
   // Saturn V: hög vit raket i steg med svarta band och fenor, på en platta
   rocket(fig) {
     stenDel(fig, lada(0.6, 0.06, 0.4), 0x8d8478, 0, 0.03, 0);
@@ -220,28 +168,6 @@ export const FORMER = {
     stenDel(fig, stolpe(0.006, 0.012, 0.18, 5), 0x8a2f1f, 0, 1.45, 0, false);
     for (let i = 0; i < 4; i++) { const v = i * Math.PI / 2 + Math.PI / 4; stenDel(fig, lada(0.12, 0.18, 0.02), 0x26221d, Math.cos(v) * 0.17, 0.15, Math.sin(v) * 0.17, false).rotation.y = -v; }
   },
-  // Hadrianus mur: en stenmur med krön som slingrar sig över kullar, med ett torn
-  'long-wall'(fig) {
-    stenDel(fig, stolpe(0.6, 0.68, 0.08, 10), 0x6d8850, 0, 0.04, 0).scale.z = 0.7;
-    const p = [[-0.6, 0.06], [-0.36, 0.2], [-0.12, -0.06], [0.14, -0.14], [0.36, 0.1], [0.6, 0.02]], h = [0.1, 0.2, 0.14, 0.24, 0.16, 0.1];
-    for (let i = 0; i < p.length - 1; i++) {
-      const [x0, z0] = p[i], [x1, z1] = p[i + 1], l = Math.hypot(x1 - x0, z1 - z0), y = (h[i] + h[i + 1]) / 2;
-      const bit = new THREE.Group(); bit.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); bit.rotation.y = -Math.atan2(z1 - z0, x1 - x0); fig.add(bit);
-      stenDel(bit, lada(l + 0.04, y + 0.12, 0.1), 0xc4bba6, 0, (y + 0.12) / 2 + 0.04, 0);
-      for (const dx of [-l / 4, l / 4]) stenDel(bit, lada(0.07, 0.06, 0.11), 0xc4bba6, dx, y + 0.19, 0);
-    }
-    stenDel(fig, lada(0.18, 0.46, 0.18), 0xb3a98f, 0.14, 0.27, -0.14);
-  },
-  // Persepolis som ruinen står: höga kolonner och en port på en terrass
-  columns(fig) {
-    stenDel(fig, lada(1.15, 0.14, 0.6), 0xa88a62, 0, 0.07, 0);
-    for (const [x, z, h] of [[-0.4, 0.1, 0.72], [-0.17, -0.1, 0.86], [0.05, 0.1, 0.8]]) {
-      stenDel(fig, stolpe(0.038, 0.048, h, 8), 0xdcc39a, x, 0.14 + h / 2, z);
-      stenDel(fig, lada(0.15, 0.08, 0.08), 0xc9ad82, x, 0.18 + h, z);
-    }
-    for (const x of [0.27, 0.51]) stenDel(fig, lada(0.11, 0.55, 0.2), 0xc9ad82, x, 0.415, 0);
-    stenDel(fig, lada(0.38, 0.09, 0.22), 0xc9ad82, 0.39, 0.735, 0);
-  },
   // Shwezigon: förgylld klockformad stupa på avsatser med spetsig topp och små hörnstupor
   'golden-stupa'(fig) {
     const guld = 0xe6b73c;
@@ -249,33 +175,6 @@ export const FORMER = {
     const profil = [[0.3, 0], [0.27, 0.08], [0.18, 0.18], [0.15, 0.3], [0.08, 0.4], [0.07, 0.48], [0.03, 0.62], [0.008, 0.86]];
     stenDel(fig, new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 16), guld, 0, 0.3, 0);
     for (const x of [-0.42, 0.42]) for (const z of [-0.42, 0.42]) stenDel(fig, new THREE.ConeGeometry(0.075, 0.24, 8), guld, x, 0.22, z);
-  },
-  // Haʻamonga: två höga kalkstensblock med en överligger
-  trilithon(fig) {
-    stenDel(fig, lada(0.86, 0.04, 0.4), 0x6d8850, 0, 0.02, 0);
-    for (const x of [-0.27, 0.27]) stenDel(fig, lada(0.2, 0.8, 0.24), 0x9b978c, x, 0.44, 0);
-    stenDel(fig, lada(0.82, 0.17, 0.2), 0x8a867c, 0, 0.82, 0);
-  },
-  // Göbekli Tepe: T-formade pelare i en ring med två höga i mitten
-  't-pillars'(fig) {
-    stenDel(fig, stolpe(0.6, 0.64, 0.07, 14), 0x9c8566, 0, 0.035, 0);
-    const pelare = (x, z, h, v) => {
-      const g = new THREE.Group(); g.position.set(x, 0.07, z); g.rotation.y = v; fig.add(g);
-      stenDel(g, lada(0.09, h, 0.07), 0xe0d3b4, 0, h / 2, 0);
-      stenDel(g, lada(0.24, 0.09, 0.08), 0xe0d3b4, 0, h + 0.045, 0);
-    };
-    for (let i = 0; i < 6; i++) { const v = i / 6 * Math.PI * 2 + 0.5; pelare(Math.sin(v) * 0.45, Math.cos(v) * 0.45, 0.27, v); }
-    for (const x of [-0.14, 0.14]) pelare(x, 0, 0.55, 0.3);
-  },
-  // Faros fyr efter en senare teckning: tre våningar (fyrkantig, åttakantig, rund) på en muromgärdad grund, med eld
-  lighthouse(fig) {
-    const sten = 0xe4d9be;
-    stenDel(fig, lada(0.95, 0.14, 0.7), 0xb7a380, 0, 0.07, 0);
-    stenDel(fig, stolpe(0.22, 0.29, 0.66, 4), sten, 0, 0.47, 0).rotation.y = Math.PI / 4;
-    stenDel(fig, lada(0.38, 0.05, 0.38), 0xc9ad82, 0, 0.82, 0);
-    stenDel(fig, stolpe(0.1, 0.13, 0.36, 8), sten, 0, 1.02, 0);
-    stenDel(fig, stolpe(0.055, 0.07, 0.2, 10), sten, 0, 1.3, 0);
-    stenDel(fig, new THREE.ConeGeometry(0.07, 0.16, 8), 0xf2872a, 0, 1.48, 0, false);
   },
   // Burj Khalifa: smalt torn i avsatser som går runt i en spiral, med en lång spira
   skyscraper(fig) {
@@ -351,10 +250,10 @@ for (const f of [
   serierA,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
 const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
-Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
+Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, omgang5, omgang6, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['dive-bomber'] = stortbombplanIFlykt; // samma plan som i försöket krig3d (#4904)
-Object.assign(FORMER, fordon, farkoster, foremal, satelliter, rymdskepp); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
+Object.assign(FORMER, fordon, farkoster, foremal, satelliter, rymdskepp, batar); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
 Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
@@ -390,7 +289,6 @@ export const VRIDNING = {
   gurkha: 0.15,
   janissary: 0.45,
   'conical-tower': 0,
-  'viking-ship': 0.15,
   biplane: -0.75, // nosen snett mot betraktaren, liksom för de andra fordonen
   painting: 0,
   galleon: 0.25, 'bronze-mask': 0.2, 'terracotta-mask-head': 0.3,
@@ -407,7 +305,7 @@ export const VRIDNING = {
   wheel: 0.95,
   'printing-press': 0.3,
   telescope: 0.25,
-  'vostok-sphere': -0.5, 'mir-core': -0.5, 'salyut-station': -0.5, 'shenzhou-craft': -0.5, 'zarya-module': -0.5, 'glider-shuttle': -0.6, // fören åt +x (#4906)
+  'vostok-sphere': -0.5, 'mir-core': -0.5, 'salyut-station': -0.5, 'shenzhou-craft': -0.5, 'zarya-module': -0.5, 'glider-shuttle': -0.6, 'dugout-canoe': -0.35, 'buried-logboat': -0.35, 'outrigger-logboat': -0.4, 'turtle-waka': -0.3, 'double-hull-canoe': -0.4, 'dhow-wreck': -0.3, 'viking-ship': -0.4, // fören åt +x (#4906)
   'diesel-locomotive': -0.7,
   'bullet-train': -0.8,
   'motor-wagon': 0.25,
@@ -426,10 +324,10 @@ export const VRIDNING = {
   'opera-shells': 0.2,
   columns: 0.3,
   'rock-church': 0.6,
-  stele: 0.3,
+  stele: 0.3, 'izapa-stele': 0.3,
 };
 
-Object.assign(FORMER, byggnaderTro, byggnaderTempel, byggnaderHus, landskap); // byggnader efter mått och foton (#4906)
+Object.assign(FORMER, byggnaderTro, byggnaderTempel, byggnaderHeligt, stenmonument, broarOchMurar, tornOchPalats, byggnaderHus, landskap); // byggnader efter mått och foton (#4906)
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
 VRIDNING['camp-gatehouse'] = 0.22;
 

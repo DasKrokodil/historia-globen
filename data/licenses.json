@@ -19,12 +19,17 @@
         "auschwitz-museet-antalet-offer",
         "auschwitz-museet-befrielsen",
         "aydar-2021-letoon",
+        "bloom-revolution-by-the-ream",
+        "bloom-silk-road-or-paper-road",
         "bluth-1992-pinatubo-toms",
         "bondevik-2005-storegga",
         "brown-leoniderna-kapitel-5",
         "bulletin-2020-dodstal",
         "chatfield-kometen-1861",
+        "cnrs-first-french-web-site",
         "de-jong-boers-1995-tambora",
+        "dickinson-fulton-kap-9",
+        "ebsco-papermaking-spreads",
         "fhw-olympia-stadion",
         "grs-1996-tjernobyl",
         "guo-2004-pinatubo-partiklar",
@@ -35,15 +40,25 @@
         "iaea-1991-tjernobyl-oversikt",
         "iaea-2006-tjernobyl-miljo",
         "iarc-2006-tjernobyl",
+        "inwx-first-website-domain",
         "jungers-2016-body-size",
+        "kek-first-www-japan",
         "klingaman-2013-tambora",
+        "merseytimes-huskisson",
+        "morsemad-vail-key",
         "nagasaki-stad-atombomben",
         "nagasaki-stad-dodstal",
+        "nikhef-and-the-www",
         "nikolov-solnitsata-2016",
+        "physicsworld-going-global",
         "rerf-faq-dodstal",
         "slavevoyages-oversikt",
+        "smithsonian-folklife-paper-2002",
         "thony-2017-eratosthenes",
         "umn-chgs-holodomor",
+        "vanderbilt-papermills",
+        "w3c-little-history-www",
+        "w3c-www-servers-1992",
         "wang-2021-dickinsonia",
         "weninger-2008-storegga",
         "who-2005-tjernobyl",
@@ -563,21 +578,35 @@
       "license": "Bara länkad, ingen text kopierad",
       "sourceIds": [
         "abc-color-paraguay-1842",
+        "abt-gettysburg",
+        "abt-reasons-for-secession",
+        "ap-wolmido-2008",
         "chnm-slaveriet-haiti",
         "cndh-chilpancingo-1813",
         "cndh-guerrero-1829",
         "elperuano-trujillo-1820",
+        "encykorea-hansando-daecheop",
+        "encykorea-incheon-sangnyuk",
         "europaradet-romer-valakiet-moldavien",
         "fn-obokata-mauretanien-2023",
         "galvan-patronato-kuba",
         "geneste-2010-slipad-yxa",
+        "hattin-de-expugnatione",
+        "hattin-ernoul",
         "herodote-kuba-1868",
         "jenne-china-slavery",
         "johns-2014-anaweka-waka",
+        "kyeongin-wolmido-2023",
+        "livius-22-latin",
+        "livius-22-wikisource",
         "mjp-dekretet-1848",
         "mjp-sonthonax-1793",
+        "nam-alamein",
         "nationaal-archief-slavenregisters",
+        "nps-gettysburg-background",
+        "palermo-riachuelo-2023",
         "planalto-lei-3353-1888",
+        "segye-incheon-2023",
         "slavery-abolition-act-1833-lagtext",
         "unam-mexiko-1821-1824",
         "unesco-tunisien-slaveriet"
@@ -635,20 +664,25 @@
     {
       "license": "CC BY (enligt Europe PMC)",
       "sourceIds": [
+        "andreeva-2022-mezmaiskaya",
         "arenas-2020-philippines-mtdna",
         "beyer-2021-climatic-windows",
         "borrell-2019-gava",
         "bradshaw-2021-sahul",
         "clarkson-2020-dhaba",
+        "coco-2025-neandertal-rutter",
         "curnoe-2025-gua-dagang",
         "davis-madsen-2026-coopers-ferry",
         "dillehay-2015-monte-verde",
+        "ekshtain-2019-ein-qashish",
         "florin-2020-madjedbebe",
         "freidline-2023-tam-pa-ling",
         "fu-2025-harbin-mtdna",
         "fuentes-2025-naledi-elife",
         "gandini-2025-sahul",
         "gandini-2025-sahul-genomik",
+        "gilligan-2024-klader",
+        "gomez-olivencia-2018-kebara",
         "hallett-2025-human-niche",
         "harvati-2022-homo-mlp",
         "heydari-guran-2021-bawa-yawan",
@@ -656,11 +690,15 @@
         "kaifu-2024-mata-menge",
         "kennedy-2026-mustatil-khaybar",
         "louys-2022-lida-ajer",
+        "miller-simpson-2022-mammut",
         "petrovic-2025-zvejnieki",
+        "pigott-2025-krim",
         "pmc-oleni-ostrov-paleodiet-2026",
         "politis-2016-arroyo-seco",
+        "pomeroy-2026-shanidar",
         "posth-2023-hunter-gatherers",
         "prates-2020-sydamerika",
+        "profico-2023-altamura",
         "shipton-2024-timor",
         "shipton-2026-miniaturization",
         "shriner-keita-2016-route-unresolved",
@@ -668,9 +706,12 @@
         "sumer-2025-ranis-genomes",
         "vallini-2024-persian-plateau",
         "vidal-2022-omo-kibish",
+        "wang-2021-arktis-dna",
+        "wang-2022-svar-mammut",
         "wedage-2019-fa-hien-lena",
         "wooller-2018-bering",
-        "xia-2024-baishiya"
+        "xia-2024-baishiya",
+        "zilhao-2017-cueva-anton"
       ]
     },
     {
@@ -1326,6 +1367,7 @@
         "nhess-kofelsskredet-2021",
         "niari-koppar-2022",
         "nimmo-2024-moon-age",
+        "nogues-bravo-2008-mammut",
         "nomikou-2016-santorini",
         "norgaard-2021-metaller",
         "ogundiran-yoruba-parlor",
@@ -1499,6 +1541,7 @@
         "chatters-2024-anzick-mammut",
         "haas-2020-wilamaya-patjxa",
         "magnavita-2020-tie",
+        "peyregne-2019-neandertal",
         "richards-2015-leluh",
         "salazar-2022-atacama-tsunami",
         "seidensticker-2021-kongo"
@@ -1508,6 +1551,12 @@
       "license": "CC BY-NC (enligt Europe PMC), länkad källa: ingen text kopierad (beslut 2026-10-29)",
       "sourceIds": [
         "gousset-2026-homo-luzonensis"
+      ]
+    },
+    {
+      "license": "CC BY-NC 3.0 AU, bara länkad, ingen text kopierad",
+      "sourceIds": [
+        "awm-el-alamein-80"
       ]
     },
     {
@@ -1560,6 +1609,7 @@
       "license": "CC BY-NC-ND (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "logan-2024-ile-ife",
+        "mafessoni-2020-chagyrskaya",
         "magnavita-2023-tie-parlor"
       ]
     },
@@ -2154,6 +2204,12 @@
       "license": "CC BY-SA 3.0 RO",
       "sourceIds": [
         "commons-bild-trajanus-bro-over-donau"
+      ]
+    },
+    {
+      "license": "CC BY-SA 3.0 US, bara länkad, ingen text kopierad",
+      "sourceIds": [
+        "diodoros-11-perseus"
       ]
     },
     {
@@ -2800,6 +2856,7 @@
         "wp-alaska-purchase",
         "wp-albania",
         "wp-albanian-declaration-of-independence",
+        "wp-albany-new-york",
         "wp-albert-park-victoria",
         "wp-albert-szent-gyorgyi",
         "wp-alcantara-space-center",
@@ -3037,6 +3094,7 @@
         "wp-aswan-dam",
         "wp-aswan-low-dam",
         "wp-atahualpa",
+        "wp-atakebune",
         "wp-atbara",
         "wp-athabaskan-languages",
         "wp-athens",
@@ -3472,6 +3530,7 @@
         "wp-bringing-them-home",
         "wp-british-empire",
         "wp-broad-street-cholera-1854",
+        "wp-brodie-helmet",
         "wp-bromsebro-1645",
         "wp-bronze-head-ife",
         "wp-broom-bridge",
@@ -3570,6 +3629,7 @@
         "wp-cao-wei",
         "wp-caodaism",
         "wp-cap-haitien",
+        "wp-cape-canaveral-lc-17",
         "wp-cape-canaveral-space-force-station",
         "wp-cape-canaveral-space-launch-complex-40",
         "wp-cape-canaveral-space-launch-complex-41",
@@ -3805,6 +3865,7 @@
         "wp-clear-script",
         "wp-cleisthenes",
         "wp-cleopatra",
+        "wp-clermont-state-historic-site",
         "wp-cliff-palace",
         "wp-climate-of-ancient-rome",
         "wp-cloggs-cave",
@@ -3879,6 +3940,7 @@
         "wp-comrades-marathon",
         "wp-conakry",
         "wp-confederate-states",
+        "wp-confederate-uniforms",
         "wp-confederation-of-the-rhine",
         "wp-confessions-augustine",
         "wp-confucius",
@@ -4519,6 +4581,7 @@
         "wp-fedons-rebellion",
         "wp-fefan",
         "wp-fela-kuti",
+        "wp-fermilab",
         "wp-fertile-crescent",
         "wp-fespaco",
         "wp-festac-77",
@@ -6307,6 +6370,7 @@
         "wp-lazio",
         "wp-lazzarettos-of-dubrovnik",
         "wp-lc-39b",
+        "wp-lcvp",
         "wp-le-chambon-sur-lignon",
         "wp-le-dynasty",
         "wp-le-quattro-stagioni",
@@ -6365,6 +6429,7 @@
         "wp-lightning-rod",
         "wp-ligo",
         "wp-liliuokalani",
+        "wp-lille",
         "wp-lima",
         "wp-lima-culture",
         "wp-lincoln",
@@ -6450,6 +6515,7 @@
         "wp-luxembourgish",
         "wp-luxembourgish-art",
         "wp-luxmanda",
+        "wp-lvt",
         "wp-lyab-i-hauz",
         "wp-lydda-ramle-1948",
         "wp-lydenburg-heads",
@@ -6458,6 +6524,7 @@
         "wp-lysimachia-thrace",
         "wp-lyuba",
         "wp-m-pesa",
+        "wp-m4-sherman",
         "wp-ma-chu",
         "wp-mabo-v-queensland",
         "wp-mabuiag-island",
@@ -6800,6 +6867,7 @@
         "wp-mount-aso",
         "wp-mount-batur",
         "wp-mount-churchill",
+        "wp-mount-clare-shops",
         "wp-mount-elizabeth-station",
         "wp-mount-everest",
         "wp-mount-fuji",
@@ -7099,6 +7167,7 @@
         "wp-northern-yuan",
         "wp-northern-zhou",
         "wp-northumbria",
+        "wp-northumbrian-locomotive",
         "wp-norton-tradition",
         "wp-norway",
         "wp-noryang",
@@ -7195,6 +7264,7 @@
         "wp-onondaga-nation",
         "wp-ontario",
         "wp-opec",
+        "wp-opening-liverpool-manchester-railway",
         "wp-operation-anaconda",
         "wp-operation-badr-1973",
         "wp-operation-condor",
@@ -7313,10 +7383,13 @@
         "wp-panjakent",
         "wp-pannonhalma-archabbey",
         "wp-pannonian-avars",
+        "wp-panokseon",
         "wp-pantheon-rome",
+        "wp-panzer-iii",
         "wp-paoay-church",
         "wp-papal-states",
         "wp-papeete",
+        "wp-paper-mill",
         "wp-papua-new-guinea",
         "wp-papunya-tula",
         "wp-paracas-culture",
@@ -7423,6 +7496,7 @@
         "wp-phrygia",
         "wp-phu-xuan",
         "wp-pichincha",
+        "wp-picketts-charge",
         "wp-pico-do-fogo",
         "wp-pierre-janssen",
         "wp-pieta-michelangelo",
@@ -7741,6 +7815,7 @@
         "wp-rodrigues",
         "wp-rodrigues-solitaire",
         "wp-roi-mata",
+        "wp-roman-army-mid-republic",
         "wp-roman-circus",
         "wp-roman-cyprus",
         "wp-roman-empire",
@@ -8341,6 +8416,7 @@
         "wp-st-marys-hospital-london",
         "wp-st-peters-basilica",
         "wp-st-thomas-mount",
+        "wp-stahlhelm",
         "wp-stalingrad",
         "wp-stallings-island",
         "wp-stand-watie",
@@ -9069,6 +9145,7 @@
         "wp-trinity-college-dublin",
         "wp-tripitaka-koreana",
         "wp-tripoli-libya",
+        "wp-trireme",
         "wp-tromso",
         "wp-trondheim",
         "wp-trou-au-natron",
@@ -9115,6 +9192,7 @@
         "wp-turkistan-city",
         "wp-turkmenistan",
         "wp-turku-cathedral",
+        "wp-turtle-ship",
         "wp-tuscany",
         "wp-tushpa",
         "wp-tuvalu",
@@ -9177,6 +9255,7 @@
         "wp-union-of-south-africa",
         "wp-union-of-utrecht",
         "wp-union-sweden-norway",
+        "wp-union-uniforms",
         "wp-united-arab-emirates",
         "wp-united-kingdom",
         "wp-united-kingdom-of-the-netherlands",
@@ -9777,6 +9856,7 @@
         "commons-midsommardans",
         "commons-musik-fur-elise",
         "commons-ord-bjorn-en",
+        "emery-wetherell-2017-megafauna",
         "lantmateriet-distriktsindelning",
         "met-bild-fajansflodhasten-william-fran-meir",
         "pbdb",
@@ -11462,6 +11542,25 @@
       ]
     },
     {
+      "license": "Ingen öppen licens (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "cerrito-2022-krapina",
+        "demuro-2019-sima",
+        "deviese-2017-vindija",
+        "deviese-2021-belgien",
+        "galvan-2014-el-salt",
+        "harvati-2019-apidima",
+        "hershkovitz-2018-misliya",
+        "higham-2014-neandertal",
+        "pinhasi-2011-mezmaiskaya",
+        "shang-2007-tianyuan",
+        "sharp-2018-misliya",
+        "wales-2012-neandertal-klader",
+        "weaver-2009-neandertal",
+        "wood-2013-iberia"
+      ]
+    },
+    {
       "license": "Inte upphovsrättsskyddat (NASA); kredit: courtesy of Fred Espenak, NASA/Goddard Space Flight Center, from eclipse.gsfc.nasa.gov",
       "sourceIds": [
         "nasa-espenak-lehistory",
@@ -11763,7 +11862,9 @@
     {
       "license": "Public domain",
       "sourceIds": [
+        "aischylos-perserna-morshead",
         "ammianus-26-10-yonge",
+        "baha-al-din-saladin",
         "banks-endeavour-journal",
         "barbot-1732-guinea",
         "baring-gould-pyrenees-lourdes",
@@ -12647,6 +12748,7 @@
         "gutenberg-jane-eyre",
         "gutenberg-julian-revelations",
         "hellquist-bjorn",
+        "herodotos-historier-bok-8",
         "herodotos-historier-bok-9",
         "hirth-1917-chang-kien",
         "hsg-argentina",
@@ -12714,6 +12816,7 @@
         "nicole-voyage-des-souverains-1869",
         "nist-2011-dc-historic-site",
         "nist-fall-parity-reversal",
+        "nps-gettysburg-tilberg",
         "nps-goddard-launching-site",
         "nps-new-colossus",
         "olmsted-1834-meteorer-25",
@@ -12728,12 +12831,14 @@
         "pigafetta-blair-robertson-33",
         "pigafetta-blair-robertson-34",
         "plinius-naturalis-historia-2-eratosthenes",
+        "polybios-shuckburgh-cannae",
         "prokopios-persiska-kriget-dewing",
         "raffles-1830-tambora",
         "ravenstein-da-gama-1898",
         "rink-1875-tales-eskimo",
         "rockhill-1915-toung-pao",
         "symons-1888-krakatoa",
+        "thompson-war-in-paraguay-1869",
         "us-historian-kosovo",
         "usa-911-kommissionen-kap1",
         "usa-911-kommissionen-kap9",
@@ -12793,7 +12898,8 @@
     {
       "license": "Public domain (NASA)",
       "sourceIds": [
-        "nasa-sts-47"
+        "nasa-sts-47",
+        "nasa-telstar-era"
       ]
     },
     {
@@ -14138,7 +14244,8 @@
         "nasa-nssdca-viking-2",
         "nasa-nssdca-voyager-2",
         "nasa-octavia-e-butler-landing",
-        "nlm-kejsarsnitt-historia"
+        "nlm-kejsarsnitt-historia",
+        "senate-morse-telegraph-capitol"
       ]
     },
     {
@@ -14404,6 +14511,13 @@
       "sourceIds": [
         "noaa-ncei-365",
         "noaa-ncei-tsunami-1700"
+      ]
+    },
+    {
+      "license": "Public domain i USA (statligt verk), bara länkad",
+      "sourceIds": [
+        "field-naval-operations-korea",
+        "montross-canzona-inchon"
       ]
     },
     {

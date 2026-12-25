@@ -18,6 +18,7 @@ En animation över en händelse där människor dog i stort antal får `"tragedy
 | `js/animationer/kropp.js` | Motorn för en kropp i bana: mjuk kurva genom källans punkter, spåret bakom och kroppen med svans (`manfard.js`). `komet.js`, `meteor.js` och `luftexplosion.js` använder kurvan och spåret och hämtar kroppen i `js/figurer-himmel.js` |
 | `js/animationer/skiss.js` | En förstorad skiss i en mörk ruta på kartan: botten, linjer, skyltar och kamera. Används av `raket.js`, `uppfart.js` och `manfard.js` |
 | `js/animationer/strid.js` | Scenen för slagen; ritar också i skissen från `skiss.js` |
+| `js/animationer/slagfalt.js` | Scenen för slagen i tidsålderns stil; `tidsstil.js` äger stilarna och `js/figurer-trupper.js` trupperna och skeppen |
 | `js/animationer/narbild.js` | Ställer upp en 3D-figur på klotet och räknar kamerans läge nära den (`luta`, `naraKamera`); scenen sätter `narbild: true` och `kortRuta: true` |
 | `js/animationer/sjoslag.js` | Försöket Midway i 3D, bara med `krig3d` |
 | `js/figurer-rymd-och-teknik.js` | 3D-figurerna i `raket`, `uppfart`, `satellit`, `signal`, `manfard` och `spridning`, se nedan |
@@ -37,7 +38,7 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 
 `manskugga`, `rutt`, `vag`, `komet`, `meteor`, `raket`, `uppfart`, `manfard`, `askmoln`, `balte`, `serie` och `samtidighet` är byggda. Tabellen är ett förslag för de övriga; den som bygger den första av en sort bestämmer kolumnerna och skriver in dem här.
 
-`strid` (ett slag som schematisk skiss) är också byggd, se "Slaget: strid" längre ned.
+`strid` (ett slag som schematisk skiss) och `slagfalt` (ett slag i tidsålderns stil) är också byggda, se avsnitten längre ned.
 
 | Rörelsetyp | Förslag på `scene` | En rad i `track` | Källan måste ge | Händelser i #4739 |
 |---|---|---|---|---|
@@ -52,14 +53,16 @@ En scen är en rörelsetyp, inte en händelse. Döp den efter rörelsen och låt
 | Uppskjutning som slutar i en olycka (byggd) | `uppfart` | sekund, höjd (meter) | tid och höjd för starten och slutet | Challenger 1986 |
 | Bara tid och plats, ingen rörelse (byggd) | `minne` | latitud, longitud, år, månad, dag, valfri minut | datum, gärna klockslag, på platsen | Hiroshima och Nagasaki 1945, den 11 september 2001, smittkopporna 1977–1980 |
 | Långsam spridning utan känd väg (byggd) | `omraden` | latitud, longitud, radie i km, från och till vilket år området nås | ungefärliga områden och årtal, helst med spann | Bantuexpansionen |
+| En arts utbredning (byggd) | `omraden` med `tone` | som ovan, och från och till vilket år arten försvinner ur området | daterade fynd, och helst ett daterat slut | Neandertalare, Homo sapiens, ullhårsmammut |
 | Kort raketflykt från sidan (byggd) | `raket` | sekund, höjd, avstånd, väglängd, raketens längd (meter) | flykttid, höjd och avstånd | Goddards raket 1926 |
 | Skuggan av en pinne på två platser (byggd) | `skugga` | latitud, longitud, del av varvet, avstånd | vinkeln eller delen av varvet, och avståndet | Eratosthenes cirka 240 f.Kr. |
 | Från jorden till månen (byggd) | `manfard` | timme, avstånd från jorden i km, latitud, longitud | banan runt jorden, avstånd vid klockslag, landningsplats | Apollo 11 |
 | Slag som schematisk skiss (byggd, försök) | `strid` | trupp, vad den gör, från, till, läge och riktning i skissen | uppställningen, ordningen i slaget och utfallet | Crécy 1346, Nagashino 1575, Isandlwana 1879, Midway 1942 |
+| Slag i tidsålderns bildstil (byggd) | `slagfalt` | samma som `strid` | samma som `strid`, och hur trupperna såg ut | Cannae 216 f.Kr., Salamis 480 f.Kr., Hattin 1187, Hansan 1592, Gettysburg 1863, Riachuelo 1865, El Alamein 1942, Inchon 1950 |
 | Platser i årsordning, utan vägar (byggd) | `serie` | ingen, se nedan | händelser som redan har källor | Kvinnlig rösträtt 1869–2015 |
 | Samma tid på flera håll (byggd) | `samtidighet` | ingen, se nedan | händelser som redan har källor | 1000–1300, 2700–2300 f.Kr., musik 1916–1917 |
-| Spridning från plats till plats (byggd) | `spridning` | månad, latitud, longitud, från vilken rad, precision, föreslaget ursprung | platser med år eller månad, och varifrån smittan kom när det är känt | Digerdöden, Spanska sjukan, Justinianska pesten |
-| Radiosignal mellan två platser (byggd) | `signal` | avsändarens och mottagarens latitud och longitud | båda platserna och dagen | Marconis signal över Atlanten 1901 |
+| Spridning från plats till plats (byggd) | `spridning` | månad, latitud, longitud, från vilken rad, precision, föreslaget ursprung | platser med år eller månad, och varifrån smittan kom när det är känt | Digerdöden, Spanska sjukan, Justinianska pesten, papperets väg, de första webbservrarna |
+| Meddelande mellan två platser (byggd) | `signal` | avsändarens och mottagarens latitud och longitud | båda platserna och dagen | Marconis signal över Atlanten 1901, Morse 1844, Chappes optiska telegraf 1794 |
 
 **Mellan två belagda punkter** får scenen dra en rak eller mjuk linje, men då ska `caption` säga att vägen mellan punkterna är förenklad. En våg får ritas som en cirkel bara om `caption` säger det; verkliga tsunamivågor bromsas av havsbottnen och böjer runt land. Finns bara en ungefärlig uppgift visas ett spann, inte ett exakt läge.
 
@@ -186,13 +189,14 @@ Ett utsläpp som vinden för med sig, som en stilla grå slöja över kartan. Tj
 - `friKarta({ wide, high })` i `skapa` ger den del av Platt karta som inget täcker, som andelar av kartbilden, och hur stor en skärmpixel är där (`px`, `py`). Den räknas en gång per visning. `strid` ritar sin skiss där, med en linje till platsen; på smal skärm kan platsens märke ligga ovanpå skissen.
 
 ## Spridningen: `spridning`
-En sjukdom som når plats efter plats. Digerdöden är förlagan (`data/animationer/digerdoden.json`), och justinianska pesten 541 (`justinianska-pesten-541.json`) använder samma scen.
+En sjukdom eller en uppfinning som når plats efter plats. Digerdöden är förlagan (`data/animationer/digerdoden.json`), och justinianska pesten 541 (`justinianska-pesten-541.json`) använder samma scen.
 
 - `columns`: `["month", "lat", "lon", "from", "precision", "proposed"]`. `month` är månader efter `start`. `from` är numret på raden smittan kom ifrån, **bara när källan säger det**, annars −1: då tänds platsen utan båge. `precision` är 9 när källan bara anger år och 10 när den anger månad (samma skala som i händelserna), och styr vad skylten visar. `proposed` 1 är ett föreslaget eller omstritt ursprung: en tom ring utan datum och utan båge.
 - `steps` har `month` i stället för `hour`. Mellan två steg med `month` går tiden jämnt, så varje steg kan få sin egen fart. Varar berättelsen längre än tre år visar klockan bara året.
 - Skenet är lika stort överallt och har ingen kant. Bågen är streckad och går i luften. Skriv i `caption` att skenet inte visar hur långt smittan nådde och att bågen inte är vägen.
 - `camera` har månad, latitud, longitud och zoom. `places` med `wide` får bara en prick på smal skärm, och där visar skyltarna bara året (kort månad om berättelsen ryms inom tre år).
 - Inga dödstal i rutan eller på kartan. De står i händelsens kort, med källa.
+- **Uppfinningar** (#4964, [beslut](beslut/2026-12-25-animationer-uppfinningar-4964.md)): papperet (`cai-lun-papper`) och webben (`www`) är förlagorna. Platser vars tid är ett spann, ett sekel eller osäker får `time` i `places`: skylten visar den texten i stället för månaden eller året, och `month` styr bara ordningen. Utan `tragedy` är bildtexten hopfälld i mobil. En figur ur `js/figurer-verk.js` läggs till i `UR_VERK` i scenen.
 
 ## Signalen: `signal`
 Tre ljuspunkter, bokstaven S i morse, går gång på gång från avsändaren till mottagaren. Marconis radiosignal över Atlanten 1901 (`marconis-radiosignal-over-atlanten-1901`) är förlagan.
@@ -201,6 +205,7 @@ Tre ljuspunkter, bokstaven S i morse, går gång på gång från avsändaren til
 - `play` är millisekunderna då den första signalen går och den sista senast är framme. Hur många som hinner gå räknar scenen ut (`signalVid` i `bana.js`).
 - Vägen är alltid streckad: den visar bara varifrån och vart, och hos Marconi är mottagningen dessutom omstridd. Skriv det i `caption`, och att farten är saktad: på riktigt tar det en hundradels sekund över Atlanten.
 - Är det omstritt om signalen togs emot, skriv det i stegen också, inte bara i `caption`.
+- **Andra meddelanden** (#4964): Morse 1844 och Chappe 1794 är förlagorna. `received` när källorna är eniga om att meddelandet kom fram: då är linjen hel och mottagarens skylt tänds. `pulses: 1` är en punkt för hela meddelandet. `reply` är svaret åt andra hållet. `receiver` är mottagarens 3D-figur; avsändarens är händelsens `figure`. `frame` visar ett litet område, som i `rutt`.
 
 ## Bältet: `balte`
 Ett moln som driver runt jorden och blir ett bälte, som en jämn grå slöja. Pinatubo 1991 är förlagan.
@@ -319,6 +324,20 @@ Ett slag som en schematisk skiss på kartan, ett försök ([beslut 2026-12-24](b
 **Källorna bär ordningen, inte lägena.** Skriv i `notes` vad som är ur källorna (uppställning, ordning, väderstreck, utfall) och vad som är förenklat (avstånd, vägar, takt), och i `caption` vad tecknen betyder, att skissen är schematisk och var källorna är oense.
 
 **Tonen (#436).** Neutrala namn på sidorna, inga hjältar och inga värderingar. Inga människor, inget blod, ingen eld och inga explosioner. Inga dödstal i bilden. Sista steget säger hur det gick och vilka som drabbades. Posten har `tragedy: true`, så att knappen heter **Visa tid och plats**. Folkmord och förintelse görs inte som animation. Granskas av `historiker` och `ux-tillganglighet`.
+
+## Slaget i tidsålderns stil: `slagfalt`
+Ett slag som ett uppslag på klotet, med skulpterade trupper och skepp, ritat i tidsålderns bildteknik (#4925, [beslut 2026-12-25](beslut/2026-12-25-slag-stil-efter-tidsalder-4925.md)). Filen har samma fält som `strid` (`frame`, `sides`, `terrain`, `units`, `rows`, `times`), men i stället för `era` och `kind`:
+
+- `style`: `mural` (väggmålning, antiken), `manuscript` (handskrift, medeltiden), `engraving` (kopparstick, tidigmodern tid), `lithograph` (litografi, 1800-talet), `photo` (svartvitt foto, världskrigen) och `film` (blekt färgfilm, efter 1945). En stil per tidsålder i hela världen; `js/animationer/tidsstil.js` äger färger, linjer, papper och ram.
+- `ground`: `grass`, `sand`, `earth`, `snow` eller `sea`. På `sea` blir en `area` med eget `ground` land.
+- `figure` för varje trupp: figuren i `js/figurer-trupper.js`. Där står också om den skjuter pilar, kastar spjut eller ger rök. En ny figur läggs till där och i `figure` i `schemas/animation-track.schema.json`.
+- **Fanorna:** varje trupp har en fana, trekantig för den första sidan och fyrkantig för den andra, så att sidorna skiljs åt utan färg. Samma tecken står i skylten med sidans namn och i Platt karta. Lägg skyltarna (`at` i `sides`) strax norr om skissen, så att de aldrig täcker en trupp.
+- `night`: från och till vilken millisekund det är natt i bilden.
+- `name` och `named` på en trupp: ett fartygs eget namn och när det visas, när texten handlar om just det. Aldrig en person.
+- `scale`: mindre figurer när de annars går in i varandra.
+- `terrain` har också `hill` (`size` är radien i två led, `height` höjden), `prop` (`tree`, `bush`, `tent`, `palisade`; varje punkt är x, y, vridning och storlek) och `smoke` (rök ur gräs under `show`).
+
+En trupp som börjar eller slutar utanför `frame` syns inte där: så kommer och går skepp. Reglerna för källorna och tonen är samma som för `strid`, utom att trupperna är människor utan ansikten. Ingen skadas i bild: den som viker bleknar och försvinner, och den som slås ut lämnar en svag form. Texterna följer måttet för en rutt (minst en sekund plus en per 17 tecken) och slaget får ta högst 45 sekunder, och `caption` säger att bilden är ritad som tidens bilder men att ingen verklig bild är förlaga.
 
 ## Försöket med ett slag i 3D: `sjoslag`
 `?prova=animationer,krig3d&visa=slaget-vid-midway` ([beslut 2026-12-25](beslut/2026-12-25-midway-3d-forsok-4904.md)). Utan `krig3d` spelas den vanliga skissen och varken filen eller scenen hämtas. Posten, texterna och klockslagen (`times`) står i `data/prova-krig3d.json` och ersätter Midways post ur `data/moments.json`; sluttexten ska vara densamma i båda. Varje steg är en egen scen på samma öppna hav, och dis drar förbi vid bytet. Bygg inga fler slag så förrän DasKrokodil har bestämt sig.

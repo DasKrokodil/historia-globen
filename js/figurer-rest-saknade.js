@@ -2,7 +2,7 @@
 // basen i y = 0, bredden ungefär 1. Mycket förenklade former för att kännas igen i litet format; illustrationer, inga rekonstruktioner.
 import { THREE } from './globe.js';
 
-export function restSaknade({ stenDel, lada, stolpe, halvklot }) {
+export function restSaknade({ stenDel, lada, stolpe }) {
   const STEN = 0xcfc4ac, GRA = 0x9b978c, SOCKEL = 0x8d8478, SAND = 0xd9bd82, TEGEL = 0xa9603f, VITT = 0xf6f3ea;
   const TRA = 0x6e4a26, MORKT = 0x3b2813, GULD = 0xe6b73c, BLA = 0x2457a8, ROTT = 0xa8382a, GRONT = 0x6d8850, VATTEN = 0x2f7fb8;
   const SVART = 0x26242a, STAL = 0xc3cbd2;
@@ -11,7 +11,6 @@ export function restSaknade({ stenDel, lada, stolpe, halvklot }) {
   const box = (fig, b, h, d, farg, x, y, z, kant = true) => stenDel(fig, lada(b, h, d), farg, x, y, z, kant);
   const cyl = (fig, rt, rb, h, farg, x, y, z, n = 12, kant = true) => stenDel(fig, stolpe(rt, rb, h, n), farg, x, y, z, kant);
   const kon = (fig, r, h, farg, x, y, z, n = 8, kant = true) => stenDel(fig, new THREE.ConeGeometry(r, h, n), farg, x, y, z, kant);
-  const kupol = (fig, r, farg, x, y, z, hojd = 1) => { const m = stenDel(fig, halvklot(r), farg, x, y, z, false); m.scale.y = hojd; return m; };
   const ring = (fig, r, tjock, farg, x, y, z) => stenDel(fig, new THREE.TorusGeometry(r, tjock, 6, 28), farg, x, y, z, false);
   /** En profil [radie, höjd] svarvad runt y-axeln. */
   const svarv = (fig, profil, farg, x = 0, y = 0, z = 0, n = 16) => stenDel(fig, new THREE.LatheGeometry(profil.map(([r, h]) => new THREE.Vector2(r, h)), n), farg, x, y, z, false);
@@ -44,28 +43,6 @@ export function restSaknade({ stenDel, lada, stolpe, halvklot }) {
   };
 
   return {
-    // Tidig tv: träskåp med rundad bildskärm, rattar och antenn
-    'crt-television'(fig) {
-      for (const x of [-0.34, 0.34]) for (const z of [-0.18, 0.18]) cyl(fig, 0.03, 0.018, 0.14, MORKT, x, 0.07, z, 8, false);
-      box(fig, 0.92, 0.64, 0.5, TRA, 0, 0.46, 0);
-      box(fig, 0.6, 0.5, 0.03, SVART, -0.11, 0.47, 0.255);
-      const skarm = stenDel(fig, new THREE.SphereGeometry(0.24, 16, 10), 0x9fb8b4, -0.11, 0.47, 0.255, false); skarm.scale.set(1.12, 0.9, 0.22);
-      for (const y of [0.64, 0.51]) cyl(fig, 0.045, 0.045, 0.04, GULD, 0.33, y, 0.265, 12).rotation.x = Math.PI / 2;
-      for (let i = 0; i < 4; i++) box(fig, 0.18, 0.018, 0.012, MORKT, 0.33, 0.24 + i * 0.045, 0.255, false);
-      kupol(fig, 0.07, SVART, 0, 0.78, 0);
-      for (const s of [-1, 1]) ror(fig, [0, 0.82, 0], [s * 0.3, 1.12, 0], 0.008, STAL);
-    },
-    // Glasögon: två runda linser i en båge med skalmar
-    spectacles(fig) {
-      bas(fig, 0.7, 0.45);
-      box(fig, 0.12, 0.2, 0.12, TRA, 0, 0.16, 0);
-      for (const s of [-1, 1]) {
-        ring(fig, 0.21, 0.028, GULD, s * 0.27, 0.45, 0.1);
-        stenDel(fig, new THREE.CircleGeometry(0.2, 24), 0xbfe0e8, s * 0.27, 0.45, 0.1, false).material.side = THREE.DoubleSide;
-        bage(fig, [[s * 0.48, 0.47, 0.1], [s * 0.52, 0.48, -0.15], [s * 0.5, 0.45, -0.38], [s * 0.48, 0.32, -0.46]], 0.016, GULD, 16);
-      }
-      bage(fig, [[-0.08, 0.49, 0.1], [0, 0.57, 0.1], [0.08, 0.49, 0.1]], 0.022, GULD, 12);
-    },
     // Tidig cykel: stort framhjul och litet bakhjul (höghjuling)
     'early-bicycle'(fig) {
       hjul(fig, 0.4, 0.17, 0.43, 0, SVART, 0.028, 8);
@@ -93,20 +70,6 @@ export function restSaknade({ stenDel, lada, stolpe, halvklot }) {
       ror(fig, [-0.02, 0.4, 0], [-0.13, 0.64, 0], 0.012, SVART);
       ring(fig, 0.07, 0.012, SVART, -0.13, 0.64, 0).rotation.set(Math.PI / 2, 0.45, 0, 'YXZ');
     },
-    // Symaskin: svart maskin med guldränder, handhjul och nål över ett träbord
-    'sewing-machine'(fig) {
-      box(fig, 1.05, 0.08, 0.45, TRA, 0, 0.3, 0);
-      for (const x of [-0.45, 0.45]) for (const z of [-0.17, 0.17]) box(fig, 0.045, 0.26, 0.045, SVART, x, 0.13, z);
-      box(fig, 0.75, 0.06, 0.2, SVART, 0, 0.37, 0);
-      platt(fig, [[0.17, 0], [0.33, 0], [0.33, 0.3], [0.27, 0.39], [-0.22, 0.39], [-0.22, 0.4], [-0.36, 0.4], [-0.36, 0.17], [-0.22, 0.17], [-0.22, 0.25], [0.15, 0.25], [0.19, 0.18]], 0.13, SVART, 0, 0.4, 0);
-      box(fig, 0.34, 0.025, 0.01, GULD, -0.02, 0.72, 0.07, false);
-      const g = grupp(fig, 0.37, 0.69, 0); g.rotation.y = Math.PI / 2;
-      hjul(g, 0.12, 0, 0, 0, SVART, 0.025, 3);
-      ror(fig, [-0.3, 0.57, 0], [-0.3, 0.4, 0], 0.01, STAL);
-      box(fig, 0.09, 0.012, 0.09, STAL, -0.3, 0.41, 0, false);
-      cyl(fig, 0.035, 0.035, 0.09, ROTT, 0.04, 0.835, 0, 10);
-      platt(fig, [[-0.52, 0], [-0.2, 0], [-0.24, 0.02], [-0.5, 0.02]], 0.3, 0xd8c8e0, 0, 0.34, 0.08);
-    },
     // Kylskåp: vitt skåp med rundade hörn, frysfack överst och handtag
     refrigerator(fig) {
       bas(fig, 0.75, 0.55);
@@ -128,21 +91,6 @@ export function restSaknade({ stenDel, lada, stolpe, halvklot }) {
       box(fig, 0.82, 0.07, 0.27, beige, 0, 0.035, 0.27);
       for (let r = 0; r < 3; r++) for (let i = 0; i < 11; i++) box(fig, 0.052, 0.025, 0.05, 0x5a5348, -0.33 + i * 0.066, 0.082, 0.19 + r * 0.063, false);
       box(fig, 0.32, 0.025, 0.035, 0x5a5348, 0, 0.082, 0.378, false);
-    },
-    // Väderkvarn: avsmalnande torn med hätta och fyra vingar
-    windmill(fig) {
-      bas(fig, 0.85, 0.75, GRONT);
-      cyl(fig, 0.2, 0.3, 0.72, STEN, 0, 0.42, 0, 10);
-      kon(fig, 0.25, 0.24, TEGEL, 0, 0.9, 0, 10);
-      port(fig, 0.13, 0.21, MORKT, 0, 0.06, 0.3);
-      const g = grupp(fig, 0, 0.82, 0.32); g.rotation.z = 0.35;
-      ror(fig, [0, 0.82, 0.16], [0, 0.82, 0.34], 0.035, MORKT);
-      for (let k = 0; k < 4; k++) {
-        const v = grupp(g); v.rotation.z = k * Math.PI / 2;
-        ror(v, [0, 0, 0], [0, 0.56, 0], 0.016, MORKT);
-        box(v, 0.13, 0.4, 0.015, VITT, 0.075, 0.34, 0);
-        for (let i = 0; i < 4; i++) box(v, 0.14, 0.012, 0.022, TRA, 0.075, 0.19 + i * 0.1, 0, false);
-      }
     },
     // Alhambra: Lejongården med arkader på smala pelare och en fontän buren av lejon
     'alhambra-court'(fig) {
@@ -169,30 +117,6 @@ export function restSaknade({ stenDel, lada, stolpe, halvklot }) {
       cyl(fig, 0.19, 0.19, 0.01, VATTEN, 0, 0.225, 0.06, 12, false);
       cyl(fig, 0.02, 0.03, 0.11, VITT, 0, 0.27, 0.06, 8, false);
       box(fig, 0.05, 0.012, 0.22, VATTEN, 0, 0.067, 0.33, false);
-    },
-    // Vasilijkatedralen: högt tälttorn omgivet av lökkupoler i olika färger
-    'onion-dome-cathedral'(fig) {
-      bas(fig, 1.15, 0.85);
-      box(fig, 0.9, 0.22, 0.6, TEGEL, 0, 0.17, 0);
-      for (let i = 0; i < 6; i++) port(fig, 0.08, 0.14, MORKT, -0.35 + i * 0.14, 0.09, 0.302);
-      const lok = (x, z, h, r, farg, rand) => {
-        cyl(fig, r * 0.7, r * 0.75, h, TEGEL, x, 0.28 + h / 2, z, 8);
-        const y = 0.28 + h, profil = [[r * 0.65, 0], [r, r * 0.45], [r * 0.95, r * 0.9], [r * 0.55, r * 1.4], [r * 0.15, r * 1.75], [0.004, r * 2.1]];
-        cyl(fig, r * 0.82, r * 0.82, 0.03, VITT, x, y, z, 12, false);
-        svarv(fig, profil, farg, x, y, z, 14);
-        for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; bage(fig, profil.slice(0, 5).map(([rr, yy], k) => [x + Math.sin(a + k * 0.3) * rr, y + yy, z + Math.cos(a + k * 0.3) * rr]), r * 0.07, rand, 10); }
-        ror(fig, [x, y + r * 2.05, z], [x, y + r * 2.5, z], 0.006, GULD);
-      };
-      cyl(fig, 0.15, 0.17, 0.42, TEGEL, 0, 0.49, 0, 8);
-      cyl(fig, 0.17, 0.17, 0.035, VITT, 0, 0.71, 0, 8, false);
-      kon(fig, 0.15, 0.42, 0xb9774a, 0, 0.93, 0, 8);
-      svarv(fig, [[0.035, 0], [0.065, 0.045], [0.05, 0.095], [0.004, 0.15]], GULD, 0, 1.12, 0, 10);
-      lok(-0.36, 0.06, 0.34, 0.11, GRONT, GULD);
-      lok(0.36, 0.06, 0.34, 0.11, BLA, VITT);
-      lok(-0.19, 0.22, 0.2, 0.1, ROTT, GRONT);
-      lok(0.19, 0.22, 0.2, 0.1, GULD, GRONT);
-      lok(-0.22, -0.2, 0.46, 0.09, BLA, ROTT);
-      lok(0.22, -0.2, 0.46, 0.09, 0x2f7a55, VITT);
     },
     // Golden Gate: röd hängbro med två höga pyloner och bärkablar
     'red-suspension-bridge'(fig) {

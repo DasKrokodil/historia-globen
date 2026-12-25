@@ -36,26 +36,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
       for (const [x, y, b, h, v, farg] of [[-0.12, 0.45, 0.2, 0.36, 0.3, 0xa7a196], [0.14, 0.55, 0.19, 0.3, -0.4, 0x6f6a60], [0.02, 0.84, 0.13, 0.28, 0.1, 0xa7a196], [0.05, 0.25, 0.26, 0.18, -0.2, 0x9b958a]])
         stenDel(fig, platt([[-b / 2, 0], [0, -h / 2], [b / 2, 0], [0, h / 2]], 0.02), farg, x, y, 0.078, false).rotation.z = v;
     },
-    // Keramiken: bukig kruka med sicksackband
-    'zigzag-pot'(fig) {
-      const profil = [[0, 0], [0.22, 0], [0.4, 0.18], [0.47, 0.4], [0.42, 0.6], [0.26, 0.76], [0.25, 0.86], [0.32, 0.96]];
-      stenDel(fig, new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 20), LERA, 0, 0, 0, false).material.side = THREE.DoubleSide;
-      stenDel(fig, new THREE.TorusGeometry(0.32, 0.03, 6, 24), 0x8a4f2c, 0, 0.96, 0, false).rotation.x = Math.PI / 2;
-      for (let i = 0; i < 16; i++) {
-        const a = i / 16 * Math.PI * 2, b = (i + 1) / 16 * Math.PI * 2, r = 0.485;
-        const y0 = i % 2 ? 0.52 : 0.32, y1 = i % 2 ? 0.32 : 0.52;
-        ror(fig, [Math.sin(a) * r, y0, Math.cos(a) * r], [Math.sin(b) * r, y1, Math.cos(b) * r], 0.025, MORKT);
-      }
-    },
-    // Båten: lång urholkad stam med uppböjda ändar
-    'dugout-canoe'(fig) {
-      stenDel(fig, stolpe(0.6, 0.64, 0.05, 14), BLATT, 0, 0.025, 0).scale.z = 0.6;
-      stenDel(fig, platt([[-0.68, 0.48], [-0.42, 0.3], [0.42, 0.3], [0.68, 0.48], [0.46, 0.08], [-0.46, 0.08]], 0.3), TRA);
-      stenDel(fig, lada(0.82, 0.015, 0.2), MORKT, 0, 0.306, 0, false);
-      for (const x of [-0.2, 0.2]) stenDel(fig, lada(0.07, 0.05, 0.28), 0x8a5f32, x, 0.31, 0);
-      ror(fig, [-0.2, 0.34, 0.08], [0.24, 0.72, 0.08], 0.022, 0x8a5f32);
-      klot(fig, 0.09, 0x8a5f32, 0.3, 0.77, 0.08, [1.5, 0.7, 0.3]).rotation.z = 0.71;
-    },
     // Skriften: lertavla med tre kilar
     'wedge-tablet'(fig) {
       sockel(fig, 0.8, 0.4, 0xb7a380);
@@ -107,15 +87,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
       stenDel(fig, lada(0.15, 0.11, 0.06), 0x9a7a24, 0.11, 0.56, 0.17, false);
       stenDel(fig, new THREE.ConeGeometry(0.05, 0.11, 4), 0x9a7a24, -0.07, 0.8, 0.15, false);
     },
-    // Elektromagnetismen: spole av koppartråd kring en järnstav
-    'coil-magnet'(fig) {
-      sockel(fig, 1.0, 0.45, TRA);
-      for (const x of [-0.48, 0.48]) stenDel(fig, lada(0.09, 0.5, 0.2), 0x8a5f32, x, 0.3, 0);
-      ror(fig, [-0.66, 0.54, 0], [0.66, 0.54, 0], 0.085, JARN);
-      for (let i = 0; i < 7; i++) stenDel(fig, new THREE.TorusGeometry(0.21, 0.043, 7, 20), 0xc8702f, -0.3 + i * 0.1, 0.54, 0, false).rotation.y = Math.PI / 2 - 0.18;
-      bage(fig, [[-0.3, 0.33, 0.03], [-0.36, 0.12, 0.18], [-0.24, 0.08, 0.2]], 0.025, 0xc8702f);
-      bage(fig, [[0.3, 0.33, 0.03], [0.36, 0.12, 0.18], [0.24, 0.08, 0.2]], 0.025, 0xc8702f);
-    },
     // Narkosen: glaskula med slang och mask
     'ether-inhaler'(fig) {
       sockel(fig, 1.0, 0.45, TRA);
@@ -137,16 +108,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
       stenDel(g, stolpe(0.11, 0.11, 0.03, 9), VITT, -0.14, 0.065, -0.16, false);
       for (const [x, z] of [[0.3, 0.05], [0.18, 0.3], [-0.12, 0.34], [0.36, -0.2], [-0.37, 0.19], [0.08, 0.14], [0.3, 0.25]]) stenDel(g, stolpe(0.042, 0.042, 0.03, 8), 0xa8742c, x, 0.055, z, false);
       stenDel(fig, lada(0.1, 0.4, 0.08), 0x8a5f32, 0, 0.24, -0.12);
-    },
-    // Transistorn: liten hatt med tre ben
-    transistor(fig) {
-      for (const [x, z] of [[-0.19, 0], [0, 0.14], [0.19, 0]]) {
-        ror(fig, [x, 0.62, z], [x * 1.9, 0.3, z * 1.5], 0.032, 0xc9ccd0);
-        ror(fig, [x * 1.9, 0.3, z * 1.5], [x * 1.9, 0, z * 1.5], 0.032, 0xc9ccd0);
-      }
-      stenDel(fig, stolpe(0.4, 0.4, 0.07, 20), 0x55585e, 0, 0.64, 0);
-      stenDel(fig, stolpe(0.34, 0.34, 0.45, 20), 0x6d737c, 0, 0.9, 0);
-      stenDel(fig, lada(0.12, 0.07, 0.14), 0x55585e, 0.42, 0.64, 0);
     },
     // Pil och båge: spänd båge med pil
     'bow-arrow'(fig) {
@@ -188,67 +149,6 @@ export function uppfinningarA({ stenDel, lada, stolpe, halvklot }) {
       egg.material.flatShading = false; egg.material.emissive.set(0x25342f);
       stenDel(fig, platt([[-0.36, 0.14], [-0.42, 0], [-0.36, -0.16], [-0.32, 0]], 0.13), 0xbfd4cc, -0.07, 1.04, 0, false);
       for (const y of [0.9, 1.18]) stenDel(fig, new THREE.TorusGeometry(0.075, 0.025, 6, 14), 0xc9a878, y > 1 ? -0.02 : 0.035, y, 0, false).rotation.x = Math.PI / 2;
-    },
-    // Bumerangen: vinkelformat blad
-    boomerang(fig) {
-      sockel(fig, 0.5, 0.3, 0xb08a5a);
-      ror(fig, [0, 0.05, -0.04], [0, 0.82, -0.04], 0.022, MORKT);
-      const form = new THREE.Shape();
-      form.moveTo(-0.66, 0.35); form.quadraticCurveTo(-0.2, 1.22, 0.08, 1.2); form.quadraticCurveTo(0.32, 1.18, 0.66, 0.35);
-      form.quadraticCurveTo(0.56, 0.25, 0.46, 0.35); form.quadraticCurveTo(0.16, 0.9, 0.02, 0.89); form.quadraticCurveTo(-0.14, 0.88, -0.46, 0.35); form.quadraticCurveTo(-0.56, 0.25, -0.66, 0.35);
-      const geo = new THREE.ExtrudeGeometry(form, { depth: 0.09, bevelEnabled: false, curveSegments: 10 }); geo.translate(0, 0, -0.045);
-      stenDel(fig, geo, 0x8a4f2c);
-      for (const s of [-1, 1]) for (const d of [0, 0.09]) stenDel(fig, lada(0.2, 0.03, 0.01), 0xe8d9b0, s * (0.43 - d * 0.7), 0.55 + d * 1.6, 0.05, false).rotation.z = -s * 0.55;
-    },
-    // Skidan: två långa spetsiga brädor med uppböjda spetsar, i kors
-    'wooden-skis'(fig) {
-      stenDel(fig, stolpe(0.55, 0.62, 0.07, 12), VITT, 0, 0.035, 0).scale.z = 0.6;
-      for (const [v, z, farg] of [[-0.36, -0.035, TRA], [0.36, 0.035, 0x9a6c3f]]) {
-        const g = new THREE.Group(); g.position.set(0, 0.7, z); g.rotation.z = v; fig.add(g);
-        stenDel(g, platt([[0, -0.68], [0.075, -0.52], [0.075, 0.42], [0.06, 0.56], [0, 0.72], [-0.06, 0.56], [-0.075, 0.42], [-0.075, -0.52]], 0.05), farg);
-        stenDel(g, lada(0.17, 0.11, 0.03), MORKT, 0, -0.06, z > 0 ? 0.035 : -0.035, false);
-      }
-    },
-    // Potatisodlingen: tre knölar med grodd
-    potatoes(fig) {
-      stenDel(fig, stolpe(0.58, 0.64, 0.07, 12), 0x6e5236, 0, 0.035, 0);
-      const knol = 0xc49456;
-      klot(fig, 0.3, knol, -0.25, 0.3, 0.06, [1.15, 0.85, 0.9]).rotation.z = 0.2;
-      klot(fig, 0.27, 0xb4804a, 0.28, 0.27, 0.08, [1.2, 0.82, 0.9]).rotation.z = -0.25;
-      klot(fig, 0.27, 0xd3a766, 0.02, 0.62, -0.08, [1.15, 0.85, 0.9]).rotation.z = 0.35;
-      for (const [x, y, z] of [[-0.34, 0.36, 0.31], [-0.14, 0.22, 0.32], [0.36, 0.31, 0.31], [0.1, 0.62, 0.16]]) klot(fig, 0.03, MORKT, x, y, z);
-      bage(fig, [[0.02, 0.82, -0.08], [-0.01, 0.98, -0.05], [0.07, 1.1, -0.05]], 0.028, 0xd9d6b0);
-      for (const s of [-1, 1]) klot(fig, 0.09, GRONT, 0.07 + s * 0.09, 1.14, -0.05, [1.3, 0.55, 0.7], true).rotation.z = s * 0.5;
-    },
-    // Majsodlingen: kolv med två blad
-    'corn-cob'(fig) {
-      sockel(fig, 0.5, 0.3, 0x6e5236);
-      stenDel(fig, stolpe(0.04, 0.05, 0.25, 8), 0x7f9a44, 0, 0.18, 0);
-      const profil = [[0.08, 0], [0.19, 0.1], [0.22, 0.38], [0.19, 0.68], [0.1, 0.9], [0, 0.98]];
-      stenDel(fig, new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 14), 0xf2c02c, 0, 0.28, 0, false);
-      for (let j = 0; j < 7; j++) for (let i = -2; i <= 2; i++) {
-        const v = i * 0.48 + (j % 2) * 0.18, r = j > 4 ? 0.19 - (j - 5) * 0.045 : 0.215;
-        klot(fig, 0.047, 0xffd84a, Math.sin(v) * r, 0.46 + j * 0.105, Math.cos(v) * r);
-      }
-      for (const s of [-1, 1]) {
-        const form = new THREE.Shape(); form.moveTo(0, 0.14); form.quadraticCurveTo(s * 0.46, 0.34, s * 0.48, 1.0); form.quadraticCurveTo(s * 0.18, 0.66, 0, 0.5);
-        const geo = new THREE.ExtrudeGeometry(form, { depth: 0.07, bevelEnabled: false, curveSegments: 10 }); geo.translate(0, 0, -0.035);
-        stenDel(fig, geo, s > 0 ? 0x6d9a3c : GRONT, s * 0.03, 0.06, 0.02);
-      }
-    },
-    // Risodlingen: hängande risvippa
-    'rice-panicle'(fig) {
-      sockel(fig, 0.7, 0.4, BLATT);
-      bage(fig, [[-0.3, 0.05, 0], [-0.26, 0.6, 0], [-0.14, 1.05, 0], [0.04, 1.22, 0]], 0.03, 0x8a9a3a);
-      bage(fig, [[-0.3, 0.1, 0], [-0.4, 0.5, 0.04], [-0.56, 0.66, 0.08]], 0.035, 0x7f9a44);
-      for (const [dx, y1, z] of [[0.22, 0.58, 0.06], [0.42, 0.66, -0.04], [0.56, 0.86, 0.04], [0.06, 0.62, -0.08]]) {
-        const kurva = new THREE.CatmullRomCurve3([v3([-0.1, 1.11, 0]), v3([dx * 0.6, 1.24 - (1.1 - y1) * 0.15, z]), v3([dx, y1, z])]);
-        stenDel(fig, new THREE.TubeGeometry(kurva, 16, 0.014, 5), 0xc89b38, 0, 0, 0, false);
-        for (let i = 3; i <= 7; i++) {
-          const p = kurva.getPoint(i / 7);
-          klot(fig, 0.055, i % 2 ? 0xf0cd62 : 0xdcb244, p.x + (i % 2 ? 0.03 : -0.03), p.y, p.z, [0.75, 1.4, 0.75]).rotation.z = i % 2 ? 0.3 : -0.3;
-        }
-      }
     },
   };
 }

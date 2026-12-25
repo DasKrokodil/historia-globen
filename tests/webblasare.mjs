@@ -4005,7 +4005,7 @@ async function run(browser, vp) {
     const poster = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.scene === 'rutt');
     const { events } = await (await context.request.get(`${BASE}data/events.json`)).json();
     const elapsed = await Promise.all(['sv', 'en', 'de', 'es', 'fr'].map(async l => (await (await context.request.get(`${BASE}data/ui/${l}.json`)).json())['animation.elapsed']));
-    const skepp3d = new Set(['zheng-hes-resor', 'titanic-sjunker', 'columbus', 'vasco-da-gama-nar-indien', 'magellans-jordenruntsegling', 'hokulea-seglar-till-tahiti-1976']), vandrare3d = new Set(['ibn-battuta-resa']), farger3d = new Set(['atlantkabeln-1858', 'stillahavskabeln-blir-klar-1902', 'suezkanalen-oppnas', 'panamakanalen-oppnas', 'transkontinentala-jarnvagen-1869', 'zhang-qian-sidenvagen', 'lindberghs-flygning-new-york-paris-1927', 'southern-cross-over-stilla-havet-1928']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
+    const skepp3d = new Set(['zheng-hes-resor', 'titanic-sjunker', 'columbus', 'vasco-da-gama-nar-indien', 'magellans-jordenruntsegling', 'hokulea-seglar-till-tahiti-1976']), vandrare3d = new Set(['ibn-battuta-resa']), farger3d = new Set(['atlantkabeln-1858', 'north-river-steamboat-1807', 'forsta-jarnvagen-mellan-stader', 'stillahavskabeln-blir-klar-1902', 'suezkanalen-oppnas', 'panamakanalen-oppnas', 'transkontinentala-jarnvagen-1869', 'zhang-qian-sidenvagen', 'lindberghs-flygning-new-york-paris-1927', 'southern-cross-over-stilla-havet-1928']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
     for (const { event: id, steps } of poster) {
       const ar = events.find(e => e.id === id).start;
       for (const extra of [{}, { reducedMotion: 'reduce' }]) {
@@ -4197,6 +4197,14 @@ async function run(browser, vp) {
       { id: 'slaget-vid-nagashino-1575', scen: 'strid' },
       { id: 'slaget-vid-isandlwana', scen: 'strid', ar: 1879 },
       { id: 'slaget-vid-midway', scen: 'strid', ar: 1942 },
+      { id: 'slaget-vid-cannae', scen: 'slagfalt', ar: -215, figur: true },
+      { id: 'slaget-vid-hattin', scen: 'slagfalt', ar: 1187, figur: true },
+      { id: 'sjoslaget-vid-hansan', scen: 'slagfalt', ar: 1592, figur: true },
+      { id: 'slaget-vid-riachuelo', scen: 'slagfalt', ar: 1865, figur: true },
+      { id: 'slaget-vid-salamis', scen: 'slagfalt', ar: -479, figur: true },
+      { id: 'slaget-vid-gettysburg', scen: 'slagfalt', ar: 1863, figur: true },
+      { id: 'andra-slaget-vid-el-alamein', scen: 'slagfalt', ar: 1942, figur: true },
+      { id: 'landstigningen-vid-inchon', scen: 'slagfalt', ar: 1950, figur: true },
       { id: 'halleys-komet-over-england-1066', scen: 'komet' },
       { id: 'tebbutts-komet-1861', scen: 'komet' },
       { id: 'leoniderna-1833', scen: 'stjarnfall' },
@@ -4206,6 +4214,9 @@ async function run(browser, vp) {
       { id: 'storeggaskredet', scen: 'vag', ar: -6224 },
       { id: 'tjernobylkatastrofen', scen: 'nedfall', ar: 1986 },
       { id: 'bantuexpansionen', scen: 'omraden', ar: -3999 },
+      { id: 'neandertalare', scen: 'omraden', ar: -99999 },
+      { id: 'jebel-irhoud', scen: 'omraden', ar: -99999 },
+      { id: 'mammutar-wrangel', scen: 'omraden', ar: -2999 },
       { id: 'samalas-utbrottet-1257', scen: 'nedfall', ar: 1257 },
       { id: 'askan-fran-campi-flegrei-nar-don', scen: 'nedfall', ar: -37440 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },
@@ -4219,7 +4230,12 @@ async function run(browser, vp) {
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },
       { id: 'digerdoden', scen: 'spridning', ar: 1346 },
+      { id: 'cai-lun-papper', scen: 'spridning', ar: 105 },
+      { id: 'www', scen: 'spridning', ar: 1989 },
       { id: 'justinianska-pesten-541', scen: 'spridning', ar: 541 },
+      { id: 'morses-telegraf-washington-baltimore-1844', scen: 'signal' },
+      { id: 'chappes-telegraf-paris-lille', scen: 'signal', ar: 1794 },
+      { id: 'telstar-1-1962', scen: 'satellit' },
       { id: 'marconis-radiosignal-over-atlanten-1901', scen: 'signal' },
       { id: 'apollo-11', scen: 'manfard', ar: 1969 },
       { id: 'sputnik', scen: 'satellit', ar: 1957 },
@@ -4229,6 +4245,8 @@ async function run(browser, vp) {
       { id: 'formorkelsen-i-sobral-1919', scen: 'manskugga' },
       { id: 'hokulea-seglar-till-tahiti-1976', scen: 'rutt' },
       { id: 'ibn-battuta-resa', scen: 'rutt', ar: 1325 },
+      { id: 'north-river-steamboat-1807', scen: 'rutt' },
+      { id: 'forsta-jarnvagen-mellan-stader', scen: 'rutt', ar: 1830 },
       { id: 'zhang-qian-sidenvagen', scen: 'rutt', ar: -137 },
       { id: 'southern-cross-over-stilla-havet-1928', scen: 'rutt' },
       { id: 'saltmarschen', scen: 'rutt', ar: 1930 },

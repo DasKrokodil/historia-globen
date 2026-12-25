@@ -353,6 +353,194 @@
     { "id": "wp-battle-of-aegates", "title": "Battle of the Aegates – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_the_Aegates", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
     { "id": "wp-siege-of-saguntum", "title": "Siege of Saguntum – Wikipedia", "url": "https://en.wikipedia.org/wiki/Siege_of_Saguntum", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
     { "id": "wp-hannibal-alps", "title": "Hannibal's crossing of the Alps – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hannibal%27s_crossing_of_the_Alps", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
+    {"id": "polybios-shuckburgh-cannae", "title": "The Histories of Polybius, vol. 1, övers. E. S. Shuckburgh (bok 3, kap. 110–117) – Project Gutenberg", "url": "https://www.gutenberg.org/files/44125/44125-h/44125-h.htm", "license": "Public domain", "checked": "2026-12-25"},
+    {"id": "livius-22-latin", "title": "Livius, Ab urbe condita, bok 22 (kap. 45–52, på latin) – The Latin Library", "url": "https://www.thelatinlibrary.com/livy/liv.22.shtml", "license": "Bara länkad, ingen text kopierad", "checked": "2026-12-25"},
+    {"id": "livius-22-wikisource", "title": "Livius, From the Founding of the City, bok 22 (kap. 45–52, på engelska) – Wikisource", "url": "https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_22", "license": "Bara länkad, ingen text kopierad", "checked": "2026-12-25"},
+    {"id": "wp-roman-army-mid-republic", "title": "Roman army of the mid-Republic – Wikipedia", "url": "https://en.wikipedia.org/wiki/Roman_army_of_the_mid-Republic", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "hattin-de-expugnatione", "title": "De Expugnatione Terrae Sanctae per Saladinum, övers. J. Brundage 1962 – Internet Medieval Sourcebook, Fordham University", "url": "https://sourcebooks.fordham.edu/source/1187hattin.asp", "license": "Bara länkad, ingen text kopierad", "checked": "2026-12-25"},
+    {"id": "hattin-ernoul", "title": "Ernoul: The Battle of Hattin, 1187 – Internet Medieval Sourcebook, Fordham University", "url": "https://sourcebooks.fordham.edu/source/1187ernoul.asp", "license": "Bara länkad, ingen text kopierad", "checked": "2026-12-25"},
+    {"id": "baha-al-din-saladin", "title": "Baha al-Din, The Life of Saladin (Palestine Pilgrims’ Text Society 1897, s. 110–114) – Internet Archive", "url": "https://archive.org/details/lifesaladin00condgoog", "license": "Public domain", "checked": "2026-12-25"},
+    {"id": "encykorea-hansando-daecheop", "title": "한산도대첩 (slaget vid Hansan), Encyclopedia of Korean Culture – Academy of Korean Studies", "url": "https://encykorea.aks.ac.kr/Article/E0061676", "license": "Bara länkad, ingen text kopierad", "checked": "2026-12-25"},
+    {"id": "wp-panokseon", "title": "Panokseon – Wikipedia", "url": "https://en.wikipedia.org/wiki/Panokseon", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "wp-atakebune", "title": "Atakebune – Wikipedia", "url": "https://en.wikipedia.org/wiki/Atakebune", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "wp-turtle-ship", "title": "Turtle ship – Wikipedia", "url": "https://en.wikipedia.org/wiki/Turtle_ship", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "palermo-riachuelo-2023", "title": "Pablo Palermo, La batalla de Riachuelo, Revista de Historia Naval 160 (2023), s. 109–142 – Instituto de Historia y Cultura Naval", "url": "https://armada.defensa.gob.es/archivo/mardigitalrevistas/rhn/2023/160/4art.labatalladelriachuelo.pdf", "license": "Bara länkad, ingen text kopierad", "checked": "2026-12-25"},
+    {
+      "id": "awm-el-alamein-80",
+      "title": "Craig Tibbitts, El Alamein 80 years on, Wartime 101 – Australian War Memorial",
+      "url": "https://www.awm.gov.au/wartime/101/elalamein-80-years-on",
+      "license": "CC BY-NC 3.0 AU, bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "nam-alamein",
+      "title": "Battle of Alamein – National Army Museum",
+      "url": "https://www.nam.ac.uk/explore/battle-alamein",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-m4-sherman",
+      "title": "M4 Sherman – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/M4_Sherman",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-panzer-iii",
+      "title": "Panzer III – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Panzer_III",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-brodie-helmet",
+      "title": "Brodie helmet – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Brodie_helmet",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-stahlhelm",
+      "title": "Stahlhelm – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Stahlhelm",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-lcvp",
+      "title": "LCVP (United States) – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/LCVP_(United_States)",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-lvt",
+      "title": "Landing Vehicle Tracked – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Landing_Vehicle_Tracked",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "montross-canzona-inchon",
+      "title": "Lynn Montross och Nicholas Canzona, U.S. Marine Operations in Korea, vol. II: The Inchon-Seoul Operation – Project Gutenberg",
+      "url": "https://www.gutenberg.org/files/65008/65008-h/65008-h.htm",
+      "license": "Public domain i USA (statligt verk), bara länkad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "field-naval-operations-korea",
+      "title": "James A. Field Jr., History of United States Naval Operations: Korea, kap. 7",
+      "url": "https://permanent.fdlp.gov/websites/dodandmilitaryejournals/www.history.navy.mil/books/field/ch7b.htm",
+      "license": "Public domain i USA (statligt verk), bara länkad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "ap-wolmido-2008",
+      "title": "Seoul probes civilian ‘massacre’ by U.S. forces – AP via NBC News, 2008",
+      "url": "https://www.nbcnews.com/id/wbna25999745",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "encykorea-incheon-sangnyuk",
+      "title": "인천상륙작전 (landstigningen vid Inchon) – Encyclopedia of Korean Culture",
+      "url": "https://encykorea.aks.ac.kr/Article/E0047085",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "kyeongin-wolmido-2023",
+      "title": "Kyeongin Ilbo om bombningen av Wolmi-do den 10 september 1950 (2023)",
+      "url": "https://www.kyeongin.com/article/1635561",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "segye-incheon-2023",
+      "title": "Segye Ilbo om landstigningen vid Inchon (2023)",
+      "url": "https://www.segye.com/newsView/20230926517731",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "herodotos-historier-bok-8",
+      "title": "Herodotos, Historia, bok 8, kap. 75–95 (Macaulays översättning) – Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/2456",
+      "license": "Public domain",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "aischylos-perserna-morshead",
+      "title": "Aischylos, Perserna, övers. E. D. A. Morshead (Four Plays) – Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/8714",
+      "license": "Public domain",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "diodoros-11-perseus",
+      "title": "Diodoros, Historiskt bibliotek 11.18–19 – Perseus",
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0084%3Abook%3D11%3Achapter%3D19",
+      "license": "CC BY-SA 3.0 US, bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-trireme",
+      "title": "Trireme – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Trireme",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "nps-gettysburg-tilberg",
+      "title": "Frederick Tilberg, Gettysburg National Military Park (National Park Service 1954) – Project Gutenberg",
+      "url": "https://www.gutenberg.org/files/56209/56209-h/56209-h.htm",
+      "license": "Public domain",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "nps-gettysburg-background",
+      "title": "Essential Background: The Battle of Gettysburg – National Park Service",
+      "url": "https://www.nps.gov/gett/learn/education/classrooms/essential-background-the-battle-of-gettysburg.htm",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "abt-gettysburg",
+      "title": "Gettysburg – American Battlefield Trust",
+      "url": "https://www.battlefields.org/learn/civil-war/battles/gettysburg",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "abt-reasons-for-secession",
+      "title": "The Reasons for Secession – American Battlefield Trust",
+      "url": "https://www.battlefields.org/learn/articles/reasons-secession",
+      "license": "Bara länkad, ingen text kopierad",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-picketts-charge",
+      "title": "Pickett’s Charge – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pickett%27s_Charge",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-union-uniforms",
+      "title": "Uniforms of the Union Army – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Uniforms_of_the_Union_Army",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-confederate-uniforms",
+      "title": "Uniforms of the Confederate States Armed Forces – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Uniforms_of_the_Confederate_States_Armed_Forces",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {"id": "thompson-war-in-paraguay-1869", "title": "George Thompson, The War in Paraguay (London 1869, s. 72–80) – Internet Archive", "url": "https://archive.org/details/cu31924073798666", "license": "Public domain", "checked": "2026-12-25"},
     { "id": "wp-battle-of-cannae", "title": "Battle of Cannae – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Cannae", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
     { "id": "wp-battle-of-zama", "title": "Battle of Zama – Wikipedia", "url": "https://en.wikipedia.org/wiki/Battle_of_Zama", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
     { "id": "wp-siege-of-carthage-146", "title": "Siege of Carthage (Third Punic War) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Siege_of_Carthage_(Third_Punic_War)", "license": "CC BY-SA 4.0", "checked": "2026-10-30" },
@@ -2681,6 +2869,36 @@
     { "id": "indriati-2011-solo-terrace", "title": "Indriati m.fl. 2011: The Age of the 20 Meter Solo River Terrace, Java, Indonesia and the Survival of Homo erectus in Asia, PLOS ONE (PMC3126814), med kartan i figur 1", "url": "https://doi.org/10.1371/journal.pone.0021562", "license": "CC BY (enligt artikeln och Europe PMC)", "checked": "2026-11-14" },
     { "id": "arenas-2020-philippines-mtdna", "title": "Arenas m.fl. 2020: The Early Peopling of the Philippines based on mtDNA, Sci. Rep. (PMC7078265)", "url": "https://doi.org/10.1038/s41598-020-61793-7", "license": "CC BY (enligt Europe PMC)", "checked": "2026-11-12" },
     { "id": "heydari-guran-2021-bawa-yawan", "title": "Heydari-Guran m.fl. 2021: The discovery of an in situ Neanderthal remain in the Bawa Yawan Rockshelter, PLOS ONE (PMC8389444)", "url": "https://doi.org/10.1371/journal.pone.0253708", "license": "CC BY (enligt Europe PMC)", "checked": "2026-11-12" },
+    {"id": "demuro-2019-sima", "title": "Demuro m.fl. 2019: New bracketing luminescence ages constrain the Sima de los Huesos hominin fossils (Atapuerca, Spain) to MIS 12, Journal of Human Evolution (sammanfattningen i Europe PMC)", "url": "https://doi.org/10.1016/j.jhevol.2018.12.003", "license": "Ingen öppen licens (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "harvati-2019-apidima", "title": "Harvati m.fl. 2019: Apidima Cave fossils provide earliest evidence of Homo sapiens in Eurasia, Nature (sammanfattningen i Europe PMC)", "url": "https://doi.org/10.1038/s41586-019-1376-z", "license": "Ingen öppen licens (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "profico-2023-altamura", "title": "Profico m.fl. 2023: Virtual excavation and analysis of the early Neanderthal cranium from Altamura (Italy), Communications Biology", "url": "https://doi.org/10.1038/s42003-023-04644-1", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
+    {"id": "cerrito-2022-krapina", "title": "Cerrito m.fl. 2022: Dental cementum virtual histology of Neanderthal teeth from Krapina (Croatia, 130-120 kyr), Journal of the Royal Society Interface", "url": "https://doi.org/10.1098/rsif.2021.0820", "license": "Ingen öppen licens (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "deviese-2017-vindija", "title": "Devièse m.fl. 2017: Direct dating of Neanderthal remains from the site of Vindija Cave, PNAS (sammanfattningen i Europe PMC)", "url": "https://doi.org/10.1073/pnas.1709235114", "license": "Ingen öppen licens (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "andreeva-2022-mezmaiskaya", "title": "Andreeva m.fl. 2022: Genomic analysis of a novel Neanderthal from Mezmaiskaya Cave, Scientific Reports", "url": "https://doi.org/10.1038/s41598-022-16164-9", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
+    {"id": "pinhasi-2011-mezmaiskaya", "title": "Pinhasi m.fl. 2011: Revised age of late Neanderthal occupation and the end of the Middle Paleolithic in the northern Caucasus, PNAS", "url": "https://doi.org/10.1073/pnas.1018938108", "license": "Ingen öppen licens (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "pomeroy-2026-shanidar", "title": "Pomeroy m.fl. 2026: Evidence for funerary behaviour and lethal trauma in a new Neanderthal individual from Shanidar Cave, Scientific Reports", "url": "https://doi.org/10.1038/s41598-026-69193-z", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
+    {"id": "ekshtain-2019-ein-qashish", "title": "Ekshtain m.fl. 2019: Persistent Neanderthal occupation of the open-air site of 'Ein Qashish, Israel, PLOS ONE", "url": "https://doi.org/10.1371/journal.pone.0215668", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
+    {"id": "pigott-2025-krim", "title": "Pigott m.fl. 2025: A new late Neanderthal from Crimea reveals long-distance connections across Eurasia, PNAS", "url": "https://doi.org/10.1073/pnas.2518974122", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
+    {"id": "mafessoni-2020-chagyrskaya", "title": "Mafessoni m.fl. 2020: A high-coverage Neandertal genome from Chagyrskaya Cave, PNAS (sammanfattningen i Europe PMC)", "url": "https://doi.org/10.1073/pnas.2004944117", "license": "CC BY-NC-ND (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "deviese-2021-belgien", "title": "Devièse m.fl. 2021: Reevaluating the timing of Neanderthal disappearance in Northwest Europe, PNAS (sammanfattningen i Europe PMC)", "url": "https://doi.org/10.1073/pnas.2022466118", "license": "Ingen öppen licens (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "galvan-2014-el-salt", "title": "Galván m.fl. 2014: New evidence of early Neanderthal disappearance in the Iberian Peninsula, Journal of Human Evolution (sammanfattningen i Europe PMC)", "url": "https://doi.org/10.1016/j.jhevol.2014.06.002", "license": "Ingen öppen licens (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "zilhao-2017-cueva-anton", "title": "Zilhão m.fl. 2017: Precise dating of the Middle-to-Upper Paleolithic transition in Murcia (Spain) supports late Neandertal persistence in Iberia, Heliyon", "url": "https://doi.org/10.1016/j.heliyon.2017.e00435", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
+    {"id": "wood-2013-iberia", "title": "Wood m.fl. 2013: Radiocarbon dating casts doubt on the late chronology of the Middle to Upper Palaeolithic transition in southern Iberia, PNAS", "url": "https://doi.org/10.1073/pnas.1207656110", "license": "Ingen öppen licens (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "higham-2014-neandertal", "title": "Higham m.fl. 2014: The timing and spatiotemporal patterning of Neanderthal disappearance, Nature (sammanfattningen i Europe PMC)", "url": "https://doi.org/10.1038/nature13621", "license": "Ingen öppen licens (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "coco-2025-neandertal-rutter", "title": "Coco och Iovita 2025: Agent-based simulations reveal the possibility of multiple rapid northern routes for the second Neanderthal dispersal, PLOS ONE", "url": "https://doi.org/10.1371/journal.pone.0325693", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
+    {"id": "peyregne-2019-neandertal", "title": "Peyrégne m.fl. 2019: Nuclear DNA from two early Neandertals reveals 80,000 years of genetic continuity in Europe, Science Advances (sammanfattningen i Europe PMC)", "url": "https://doi.org/10.1126/sciadv.aaw5873", "license": "CC BY-NC (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "gomez-olivencia-2018-kebara", "title": "Gómez-Olivencia m.fl. 2018: 3D virtual reconstruction of the Kebara 2 Neandertal thorax, Nature Communications (PMC6207772)", "url": "https://doi.org/10.1038/s41467-018-06803-z", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
+    {"id": "weaver-2009-neandertal", "title": "Weaver 2009: The meaning of Neandertal skeletal morphology, PNAS (PMC2752516)", "url": "https://doi.org/10.1073/pnas.0903864106", "license": "Ingen öppen licens (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "wales-2012-neandertal-klader", "title": "Wales 2012: Modeling Neanderthal clothing using ethnographic analogues, Journal of Human Evolution (sammanfattningen)", "url": "https://doi.org/10.1016/j.jhevol.2012.08.006", "license": "Ingen öppen licens (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "hershkovitz-2018-misliya", "title": "Hershkovitz m.fl. 2018: The earliest modern humans outside Africa, Science (sammanfattningen i Europe PMC)", "url": "https://doi.org/10.1126/science.aap8369", "license": "Ingen öppen licens (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "sharp-2018-misliya", "title": "Sharp och Paces 2018: Comment on \"The earliest modern humans outside Africa\", Science (sammanfattningen i Europe PMC)", "url": "https://doi.org/10.1126/science.aat6598", "license": "Ingen öppen licens (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "shang-2007-tianyuan", "title": "Shang m.fl. 2007: An early modern human from Tianyuan Cave, Zhoukoudian, China, PNAS (sammanfattningen i Europe PMC)", "url": "https://doi.org/10.1073/pnas.0702169104", "license": "Ingen öppen licens (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "gilligan-2024-klader", "title": "Gilligan m.fl. 2024: Paleolithic eyed needles and the evolution of dress, Science Advances (PMC11212769)", "url": "https://doi.org/10.1126/sciadv.adp2887", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
+    {"id": "nogues-bravo-2008-mammut", "title": "Nogués-Bravo m.fl. 2008: Climate change, humans, and the extinction of the woolly mammoth, PLoS Biology, med tabellen Dataset S1 (PMC2276529)", "url": "https://doi.org/10.1371/journal.pbio.0060079", "license": "CC BY 4.0", "checked": "2026-12-25"},
+    {"id": "wang-2021-arktis-dna", "title": "Wang m.fl. 2021: Late Quaternary dynamics of Arctic biota from ancient environmental genomics, Nature (PMC8636272)", "url": "https://doi.org/10.1038/s41586-021-04016-x", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
+    {"id": "wang-2022-svar-mammut", "title": "Wang m.fl. 2022: Reply to: When did mammoths go extinct?, Nature (PMC9712097)", "url": "https://doi.org/10.1038/s41586-022-05417-2", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
+    {"id": "miller-simpson-2022-mammut", "title": "Miller och Simpson 2022: When did mammoths go extinct?, Nature (PMC9712083)", "url": "https://doi.org/10.1038/s41586-022-05416-3", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
+    {"id": "emery-wetherell-2017-megafauna", "title": "Emery-Wetherell, McHorse och Davis 2017: Data from: Spatially explicit analysis sheds new light on the Pleistocene megafaunal extinction in North America, Dryad (tabell S3)", "url": "https://doi.org/10.5061/dryad.5s3b1", "license": "CC0", "checked": "2026-12-25"},
     { "id": "sumer-2025-ranis-genomes", "title": "Sümer m.fl. 2025: Earliest modern human genomes constrain timing of Neanderthal admixture, Nature (PMC11839475)", "url": "https://doi.org/10.1038/s41586-024-08420-x", "license": "CC BY (enligt Europe PMC)", "checked": "2026-11-12" },
     { "id": "wp-before-present", "title": "Before Present – Wikipedia (1 januari 1950 som tidsskalans början)", "url": "https://en.wikipedia.org/wiki/Before_Present", "license": "CC BY-SA 4.0", "checked": "2026-11-22" },
     { "id": "vidal-2022-omo-kibish", "title": "Vidal m.fl. 2022: Age of the oldest known Homo sapiens from eastern Africa, Nature (Europe PMC PMC8791829)", "url": "https://doi.org/10.1038/s41586-021-04275-8", "license": "CC BY (enligt Europe PMC)", "checked": "2026-11-13" },
@@ -13007,6 +13225,32 @@
     {"id": "wp-tiangong-space-station", "title": "Tiangong space station – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tiangong_space_station", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "wp-wenchang-space-launch-site", "title": "Wenchang Space Launch Site – Wikipedia", "url": "https://en.wikipedia.org/wiki/Wenchang_Space_Launch_Site", "license": "CC BY-SA 4.0", "checked": "2026-12-24"},
     {"id": "ghp-dandi-march-1930", "title": "Gandhi Heritage Portal: The March, dag för dag 12 mars–6 april 1930 (Sabarmati Ashram Preservation and Memorial Trust)", "url": "https://www.gandhiheritageportal.org/dandi-march-details", "license": "Upphovsrättsskyddat (bara länkad, ingen text kopierad)", "checked": "2026-12-24"},
+    {"id": "dickinson-fulton-kap-9", "title": "H. W. Dickinson: Robert Fulton, Engineer and Artist, kapitel 9 (Illinois State Museum)", "url": "https://www.museum.state.il.us/RiverWeb/landings/Ambot/Archives/dickinson/chapter9.html", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "wp-clermont-state-historic-site", "title": "Clermont State Historic Site – Wikipedia", "url": "https://en.wikipedia.org/wiki/Clermont_State_Historic_Site", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "wp-albany-new-york", "title": "Albany, New York – Wikipedia", "url": "https://en.wikipedia.org/wiki/Albany,_New_York", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "wp-opening-liverpool-manchester-railway", "title": "Opening of the Liverpool and Manchester Railway – Wikipedia", "url": "https://en.wikipedia.org/wiki/Opening_of_the_Liverpool_and_Manchester_Railway", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "wp-northumbrian-locomotive", "title": "Northumbrian (locomotive) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Northumbrian_(locomotive)", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "merseytimes-huskisson", "title": "First railway accident (Old Mersey Times)", "url": "https://old-merseytimes.co.uk/huskisson.html", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "bloom-revolution-by-the-ream", "title": "Jonathan M. Bloom: Revolution by the Ream: A History of Paper (Saudi Aramco World, 1999)", "url": "https://archive.aramcoworld.com/issue/199903/revolution.by.the.ream-a.history.of.paper.htm", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "bloom-silk-road-or-paper-road", "title": "Jonathan M. Bloom: Silk Road or Paper Road? (The Silk Road)", "url": "https://edspace.american.edu/silkroadjournal/wp-content/uploads/sites/984/2017/09/Silk-Road-or-Paper-Road.pdf", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "smithsonian-folklife-paper-2002", "title": "Paper (Smithsonian Folklife Festival 2002, The Silk Road)", "url": "https://festival.si.edu/2002/the-silk-road/paper/smithsonian", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "ebsco-papermaking-spreads", "title": "Papermaking Spreads to Korea, Japan, and Central Asia (EBSCO Research Starters)", "url": "https://www.ebsco.com/research-starters/technology/papermaking-spreads-korea-japan-and-central-asia", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "vanderbilt-papermills", "title": "Papermills – Papermaking in Europe and America (Vanderbilt Libraries)", "url": "https://exhibitions.library.vanderbilt.edu/papermaking/section/papermills/", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "wp-paper-mill", "title": "Paper mill – Wikipedia", "url": "https://en.wikipedia.org/wiki/Paper_mill", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "w3c-little-history-www", "title": "A Little History of the World Wide Web (W3C)", "url": "https://www.w3.org/History.html", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "w3c-www-servers-1992", "title": "World Wide Web servers, sidan som den såg ut den 3 november 1992 (W3C)", "url": "https://www.w3.org/History/19921103-hypertext/hypertext/DataSources/WWW/Servers.html", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "physicsworld-going-global", "title": "Going global: the world the Web has wrought (Physics World)", "url": "https://physicsworld.com/a/going-global-the-world-the-web-has-wrought/", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "nikhef-and-the-www", "title": "Nikhef and the www (Nikhef)", "url": "https://www.nikhef.nl/en/nikhef-and-the-www/", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "kek-first-www-japan", "title": "Japans första webbsida (KEK, på japanska)", "url": "https://www2.kek.jp/ja/newskek/2002/sepoct/3w.html", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "cnrs-first-french-web-site", "title": "The Web turns 30: the CNRS behind the creation of the first French web site (CNRS)", "url": "https://www.cnrs.fr/en/press/web-turns-30-cnrs-behind-creation-first-french-web-site", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "inwx-first-website-domain", "title": "The Domain of the Very First Website – Domain History Part 3 (INWX)", "url": "https://www.inwx.de/en/blog/first-website-domain", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "wp-fermilab", "title": "Fermilab – Wikipedia", "url": "https://en.wikipedia.org/wiki/Fermilab", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "senate-morse-telegraph-capitol", "title": "“What Hath God Wrought”: Morse’s Telegraph in the Capitol (U.S. Senate)", "url": "https://www.senate.gov/artandhistory/senate-stories/morses-telegraph-in-the-capitol.htm", "license": "Public domain (USA:s federala myndighet)", "checked": "2026-12-25"},
+    {"id": "wp-mount-clare-shops", "title": "Mount Clare Shops – Wikipedia", "url": "https://en.wikipedia.org/wiki/Mount_Clare_Shops", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "morsemad-vail-key", "title": "Vail Lever Correspondent (Morsemad)", "url": "http://www.morsemad.com/vail.htm", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
+    {"id": "wp-lille", "title": "Lille – Wikipedia", "url": "https://en.wikipedia.org/wiki/Lille", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
+    {"id": "nasa-telstar-era", "title": "Telstar Opened Era of Global Satellite Television (NASA)", "url": "https://www.nasa.gov/history/telstar-opened-era-of-global-satellite-television", "license": "Public domain (NASA)", "checked": "2026-12-25"},
+    {"id": "wp-cape-canaveral-lc-17", "title": "Cape Canaveral Launch Complex 17 – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cape_Canaveral_Launch_Complex_17", "license": "CC BY-SA 4.0", "checked": "2026-12-25"},
     {"id": "geonames-indien", "title": "GeoNames: Indien (IN.zip, orternas lägen)", "url": "https://download.geonames.org/export/dump/", "license": "CC BY 4.0", "checked": "2026-12-24"},
     {"id": "fhw-olympia-stadion", "title": "Topography of Ancient Olympia: Stadium – Foundation of the Hellenic World", "url": "https://www.fhw.gr/olympics/ancient/en/topo_stadium.html", "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)", "checked": "2026-12-25"},
     {"id": "uni-muenster-pestdoktorn", "title": "Pia Claudia Doering: The extraordinary career of the Plague Doctor – Universität Münster", "url": "https://www.uni-muenster.de/Religion-und-Politik/en/aktuelles/schwerpunkte/epidemien/03_Thema_Masken.shtml", "license": "Bara länkad källa, ingen text kopierad", "checked": "2026-12-25"},
