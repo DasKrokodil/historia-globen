@@ -12,7 +12,7 @@ const nar = id => tidForAr(tr.years, edtfSpan(byId[id])[0]); // samma tid som sc
 
 test('serien om observatorier: varje årtal är det som källan i track.notes anger', () => {
   const ar = Object.fromEntries(m.events.map(id => [tr.labels.find(l => l.event === id).name.en, byId[id].start]));
-  assert.deepEqual(ar, { 'Maragheh, Iran': 1259, 'Gaocheng, China': 1276, Samarkand: 1420, Copenhagen: 1642, Jaipur: 1728, 'Cape Town': 1820, Sydney: 1858, 'Córdoba': 1871, Kodaikanal: 1899, 'Khomas Highland, Namibia': 2002 });
+  assert.deepEqual(ar, { 'Maragheh, Iran': 1259, 'Gaocheng, China': 1276, Samarkand: 1420, Copenhagen: 1642, Jaipur: 1728, 'Cape Town': 1820, Sydney: 1858, 'Córdoba': 1871, Kodaikanal: 1899, Namibia: 2002 });
   assert.equal(byId['jantar-mantar-jaipur'].end, 1734);
 });
 
@@ -24,7 +24,7 @@ test('serien om observatorier: varje plats får minst 1,1 sekund, och stegen byt
 });
 
 test('serien om observatorier: texten säger att det är ett urval, vad året betyder och var källorna skiljer sig, och rangordnar aldrig', () => {
-  assert.match(m.caption.sv, /urval.*grundades eller började byggas.*Köpenhamn, Sydney och Namibia.*1276 eller 1279.*1728.*1734/);
+  assert.match(m.caption.sv, /urval.*grundades eller började byggas.*Köpenhamn, Sydney, Kodaikanal och Namibia.*1276 eller 1279.*1420 eller 1428.*1728.*1734/);
   for (const s of [m.caption, ...m.steps.map(x => x.text)]) {
     assert.doesNotMatch(s.sv, /äldst|störst|främst|\bförst/i);
     assert.doesNotMatch(s.en, /oldest|largest|leading|\bfirst\b/i);
