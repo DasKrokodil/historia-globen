@@ -1,7 +1,7 @@
 // Provläget Väsen (#5019): varje väsen har figur, plats, texter och källa, och figurerna står på marken och byggs i små steg.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { THREE } from '../js/globe.js';
 import { vasen } from '../js/figurer-vasen.js';
 import { KARTSTEG } from '../js/figurer-vasen-yta.js';
@@ -31,5 +31,15 @@ test('figurerna står på marken och byggs i små steg', () => {
     assert.ok(steg > 5 && n > 1000 && n < 62000, `${namn}: ${steg} steg, ${n} trianglar`);
     assert.ok(Math.abs(b.min.y) < 1e-3, `${namn}: ${b.min.y}`);
     assert.ok(s.y > 0.7 && Math.max(s.x, s.y, s.z) < 2.1, `${namn}: ${s.toArray()}`);
+  }
+});
+
+test('varje gammal bokbild finns, har bildtext, upphovsperson, fri licens och filsida, och ingen bildfil saknar post', () => {
+  const bilder = beings.filter(b => b.picture).map(b => b.picture);
+  assert.deepEqual(readdirSync(new URL('../images/vasen', import.meta.url)).map(f => `images/vasen/${f}`).sort(), bilder.map(p => p.file).sort());
+  for (const p of bilder) {
+    assert.ok(p.caption.sv && p.caption.en && p.credit && p.width && p.height, p.file);
+    assert.ok(['Public domain', 'CC0'].includes(p.license), p.file);
+    assert.match(p.url, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
   }
 });
