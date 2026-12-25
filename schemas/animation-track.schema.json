@@ -40,28 +40,27 @@
       "description": "Scenen omraden med tone (#4965): en figur ur js/figurer-arter.js som går mellan daterade platser. points: år, latitud, longitud. gone: spannet då gruppen är borta och figuren tonar ut.",
       "type": "object", "required": ["form", "points"], "additionalProperties": false,
       "properties": {
-        "form": { "enum": ["mammoth", "neanderthal", "sapiens"] },
+        "form": { "enum": ["cave-bear", "giant-deer", "mammoth", "neanderthal", "sapiens"] },
         "points": { "type": "array", "minItems": 2, "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } } },
         "gone": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
       }
     },
-    "era": { "enum": ["medieval", "gunpowder", "industrial", "modern"], "description": "Scenen strid: tidsåldern, som ger skottens utseende (pilar, salvor, tät eld). I strid och slagfalt är frame skissens kanter i egna enheter, med händelsens plats i nollpunkten." },
     "style": { "enum": ["mural", "manuscript", "engraving", "lithograph", "photo", "film"], "description": "Scenen slagfalt: tidsålderns bildstil (#4925): väggmålning (antiken), handskrift (medeltiden), kopparstick (tidigmodern tid), litografi (1800-talet), svartvitt foto (världskrigen) och blekt färgfilm (efter 1945)." },
     "ground": { "enum": ["grass", "sand", "earth", "snow", "sea"], "description": "Scenen slagfalt: underlaget under trupperna." },
     "night": { "$ref": "#/$defs/show", "description": "Scenen slagfalt: det är natt i bilden från den första till den andra millisekunden." },
     "scale": { "type": "number", "minimum": 0.4, "maximum": 1.5, "description": "Scenen slagfalt: figurernas storlek, om de annars trängs (1 om fältet saknas)." },
     "sides": {
-      "description": "Scenerna strid och slagfalt: de två sidorna, med namnet i teckenförklaringen och dess plats i skissen. Ingen sida är den egna eller fienden.",
+      "description": "Scenen slagfalt: de två sidorna, med namnet i teckenförklaringen och dess plats i skissen. Ingen sida är den egna eller fienden.",
       "type": "array", "minItems": 2, "maxItems": 2,
       "items": { "type": "object", "required": ["name", "at"], "additionalProperties": false, "properties": { "name": { "$ref": "#/$defs/text" }, "at": { "$ref": "#/$defs/point" } } }
     },
     "terrain": {
-      "description": "Scenerna strid och slagfalt: schematisk terräng. slope är en sluttning med streck nedför (åt höger om linjen), area en vattenyta (konvex), place en ort. at: skyltens plats, annars första punkten. wide: visas bara på bred skärm. Bara slagfalt: hill (en kulle med size, radie i två led, och height, höjden), prop (föremål; punkten är x, y, vridning och storlek), smoke (rök ur gräs under show) och ground på en area (land i vatten); width är flodens bredd.",
+      "description": "Scenen slagfalt: schematisk terräng. area en vattenyta (konvex), place en ort. at: skyltens plats, annars första punkten. wide: visas bara på bred skärm. hill (en kulle med size, radie i två led, och height, höjden), prop (föremål; punkten är x, y, vridning och storlek), smoke (rök ur gräs under show) och ground på en area (land i vatten); width är flodens bredd.",
       "type": "array", "maxItems": 12,
       "items": {
         "type": "object", "required": ["kind", "points"], "additionalProperties": false,
         "properties": {
-          "kind": { "enum": ["river", "line", "fence", "slope", "area", "place", "hill", "prop", "smoke"] },
+          "kind": { "enum": ["river", "line", "area", "place", "hill", "prop", "smoke"] },
           "points": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "number" } } },
           "size": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } },
           "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 12 },
@@ -78,16 +77,15 @@
       }
     },
     "units": {
-      "description": "Scenerna strid och slagfalt: trupperna, i nummerordning (kolumnen unit). size: tecken eller figurer i bredd och djup; de säger inget om antalet. facing: grader från norr. strid har kind (tecknet), slagfalt figure (figuren i js/figurer-trupper.js).",
+      "description": "Scenen slagfalt: trupperna, i nummerordning (kolumnen unit). size: figurer i bredd och djup; de säger inget om antalet. facing: grader från norr. figure är figuren i js/figurer-trupper.js.",
       "type": "array", "minItems": 2, "maxItems": 24,
       "items": {
-        "type": "object", "required": ["side", "at", "facing", "size"], "oneOf": [{ "required": ["kind"] }, { "required": ["figure"] }], "additionalProperties": false,
+        "type": "object", "required": ["side", "figure", "at", "facing", "size"], "additionalProperties": false,
         "properties": {
           "side": { "enum": [0, 1] },
-          "kind": { "enum": ["foot", "bow", "horse", "gun", "cannon", "ship", "plane"] },
-          "name": { "$ref": "#/$defs/text", "description": "Bara slagfalt: ett fartygs eget namn, när texten handlar om just det. Aldrig en person." },
-          "named": { "$ref": "#/$defs/show", "description": "Bara slagfalt: när namnet visas." },
-          "figure": { "enum": ["roman-foot", "celtic-foot", "iberian-foot", "heavy-horse", "numidian-horse", "crusader-knight", "crusader-foot", "turkish-horse-archer", "panokseon", "turtle-ship", "atakebune", "sekibune", "paddle-steamer", "screw-steamer", "gun-barge", "field-gun", "greek-trireme", "persian-trireme", "matchlock-foot", "sword-foot", "mail-horse", "war-elephant", "sun-helmet-foot", "fez-foot", "shawl-foot", "shawl-horse", "union-foot", "confederate-foot", "dish-helmet-foot", "steel-helmet-foot", "tall-tank", "low-tank", "round-helmet-foot", "landing-craft", "landing-tractor", "destroyer"] },
+          "name": { "$ref": "#/$defs/text", "description": "Ett fartygs eget namn, när texten handlar om just det. Aldrig en person." },
+          "named": { "$ref": "#/$defs/show", "description": "När namnet visas." },
+          "figure": { "enum": ["longbow-foot", "mail-foot", "crossbow-foot", "lance-horse", "cone-hat-gunner", "cone-hat-spear", "plate-skirt-foot", "red-coat-foot", "red-band-foot", "carbine-horse", "pale-shield-foot", "dark-shield-foot", "roman-foot", "celtic-foot", "iberian-foot", "heavy-horse", "numidian-horse", "crusader-knight", "crusader-foot", "turkish-horse-archer", "panokseon", "turtle-ship", "atakebune", "sekibune", "paddle-steamer", "screw-steamer", "gun-barge", "field-gun", "greek-trireme", "persian-trireme", "matchlock-foot", "sword-foot", "mail-horse", "war-elephant", "sun-helmet-foot", "fez-foot", "shawl-foot", "shawl-horse", "union-foot", "confederate-foot", "dish-helmet-foot", "steel-helmet-foot", "tall-tank", "low-tank", "round-helmet-foot", "landing-craft", "landing-tractor", "destroyer"] },
           "at": { "$ref": "#/$defs/point" },
           "facing": { "type": "number", "minimum": 0, "maximum": 360 },
           "size": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1, "maximum": 14 } },
@@ -97,7 +95,7 @@
       }
     },
     "times": {
-      "description": "Scenerna strid, slagfalt och sjoslag: texten i rutans klocka från millisekunden at. Klockslag bara när källan har dem, annars dygnets del.",
+      "description": "Scenerna slagfalt och sjoslag: texten i rutans klocka från millisekunden at. Klockslag bara när källan har dem, annars dygnets del.",
       "type": "array", "minItems": 1, "maxItems": 8,
       "items": { "type": "object", "required": ["at", "text"], "additionalProperties": false, "properties": { "at": { "type": "integer", "minimum": 0, "maximum": 45000 }, "text": { "$ref": "#/$defs/text" } } }
     },

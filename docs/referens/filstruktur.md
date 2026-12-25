@@ -116,7 +116,6 @@ js/animationer/uppfart.js scenen för en uppskjutning som slutar i en olycka: en
 js/animationer/           en fil per scen (manskugga.js, rutt.js, vag.js, komet.js, meteor.js, minne.js, nedfall.js, raket.js, manfard.js, askmoln.js, balte.js, serie.js, samtidighet.js), motorn för en kropp i bana (kropp.js), en förstorad skiss på kartan (skiss.js), en 3D-figur som rör sig (figur3d.js), kollisionen på nära håll (kollision.js) och rena hjälpfunktioner (bana.js); en scen hämtas när den spelas, se docs/animationer.md
 js/animationer/stjarnfall.js  scenen för en meteorskur sedd från rymden (#4739)
 js/animationer/omraden.js scenen för en långsam spridning som mjuka, ungefärliga områden (#4739)
-js/animationer/strid.js   scenen för krigsanimationerna: ett slag som schematisk skiss (#4739)
 js/animationer/slagfalt.js scenen för ett slag i tidsålderns bildstil, med skulpterade trupper och skepp (#4925)
 js/animationer/tidsstil.js bildstilarna: väggmålning, handskrift, kopparstick, litografi, foto och färgfilm (#4925)
 js/animationer/sjoslag.js  slaget vid Midway i 3D, en scen per steg (#4904)
@@ -152,6 +151,7 @@ js/figurer-gestalt.js        provläget 3D-figurer: statyernas byggdelar: en kro
 js/figurer-murverk.js        provläget 3D-figurer: byggdelar, material och skuggor till byggnaderna (#4906)
 js/figurer-statyer.js        provläget 3D-figurer: statyer och skulpturer, skulpterade i kod, utan sockel (#4906)
 js/figurer-arter.js          3D-figurerna i arternas utbredning: människoarter och utdöda djur som går över kartan i scenen omraden (#4965)
+js/figurer-istidsdjur.js     jättehjort och grottbjörn, skulpterade i kod, till animationerna om arters utbredning (#4965)
 js/figurer-djur.js           provläget 3D-figurer: djur, kolosser, masker och små scener med människor, skulpterade i kod (#4906)
 js/figurer-verk.js           provläget 3D-figurer: skrifter, stenar, instrument och andra föremål som ersätter äldre symboler (#4906)
 js/figurer-omgang3.js        provläget 3D-figurer: Stora Buddhan, solstenen, Sjigiridolen, Hubble och andra omgjorda äldre figurer (#4906)
@@ -160,6 +160,8 @@ js/figurer-omgang5.js        provläget 3D-figurer: verktyg och instrument, till
 js/figurer-omgang6.js        provläget 3D-figurer: kärl, grödor och maskiner, till exempel krukan från Xianrendong, Göranssons ugn och Bairds tv (#4906)
 js/figurer-omgang7.js        provläget 3D-figurer: medicin och teknik, till exempel Mortons eterinhalator, stenarna från Lomekwi och Froelichs traktor (#4906)
 js/figurer-omgang8.js        provläget 3D-figurer: sport, mat och växter, till exempel persikokorgen från 1891 och nätet från Antrea (#4906)
+js/figurer-omgang10.js       provläget 3D-figurer: elva äldre föremål, till exempel Ambumstenen, Altair 8800 och Antikytheramekanismen (#4906)
+js/figurer-omgang9.js        provläget 3D-figurer: tio äldre föremål till, till exempel stridsvagnen från Sintashta, Överhogdalsbonaderna och papyrusrullarna (#4906)
 js/figurer-stil.js           provläget 3D-figurer: gemensam stil för alla figurer av kantiga delar: dämpade färger, jämna ytor, ingen platta (#4906)
 js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: asteroiden, explosionen, ringarna och dammet; en illustration, bara i ?prova=jorden (#4719)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet (#1517); bara i förhandsvisningen

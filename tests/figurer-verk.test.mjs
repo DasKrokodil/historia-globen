@@ -10,6 +10,8 @@ import { omgang5 } from '../js/figurer-omgang5.js';
 import { omgang6 } from '../js/figurer-omgang6.js';
 import { omgang7 } from '../js/figurer-omgang7.js';
 import { omgang8 } from '../js/figurer-omgang8.js';
+import { omgang10 } from '../js/figurer-omgang10.js';
+import { omgang9 } from '../js/figurer-omgang9.js';
 import { vasa } from '../js/figurer-farder.js';
 
 // Ytorna ritas på en canvas, som inte finns i Node: en attrapp räcker för att mäta formerna
@@ -19,7 +21,7 @@ globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} });
 const { FORMER } = await import('../js/figurer.js');
 
 test('varje figur står på marken, har rimliga mått och saknar konturlinjer', () => {
-  for (const [namn, bygg] of Object.entries({ ...verk, ...omgang3, ...omgang4, ...omgang5, ...omgang6, ...omgang7, ...omgang8 })) {
+  for (const [namn, bygg] of Object.entries({ ...verk, ...omgang3, ...omgang4, ...omgang5, ...omgang6, ...omgang7, ...omgang8, ...omgang10, ...omgang9 })) {
     const g = new THREE.Group();
     const steg = bygg(g); if (steg?.next) for (const _ of steg); // de skulpterade byggs i små steg
     let delar = 0;
@@ -32,9 +34,9 @@ test('varje figur står på marken, har rimliga mått och saknar konturlinjer', 
 });
 
 test('formerna används i provläget, och de äldre med samma namn är borttagna', () => {
-  const nya = { ...verk, ...omgang3, ...omgang4, ...omgang5, ...omgang6, ...omgang7, ...omgang8, galleon: vasa };
+  const nya = { ...verk, ...omgang3, ...omgang4, ...omgang5, ...omgang6, ...omgang7, ...omgang8, ...omgang10, ...omgang9, galleon: vasa };
   for (const [namn, bygg] of Object.entries(nya)) assert.equal(FORMER[namn], bygg, namn);
-  for (const fil of readdirSync(new URL('../js/', import.meta.url)).filter(f => /^figurer.*\.js$/.test(f) && !['figurer-verk.js', 'figurer-omgang3.js', 'figurer-omgang4.js', 'figurer-omgang5.js', 'figurer-omgang6.js', 'figurer-omgang7.js', 'figurer-omgang8.js'].includes(f))) {
+  for (const fil of readdirSync(new URL('../js/', import.meta.url)).filter(f => /^figurer.*\.js$/.test(f) && !['figurer-verk.js', 'figurer-omgang3.js', 'figurer-omgang4.js', 'figurer-omgang5.js', 'figurer-omgang6.js', 'figurer-omgang7.js', 'figurer-omgang8.js', 'figurer-omgang10.js', 'figurer-omgang9.js'].includes(f))) {
     const t = readFileSync(new URL(`../js/${fil}`, import.meta.url), 'utf8');
     for (const namn of Object.keys(nya)) assert.ok(!new RegExp(`^\\s+'?${namn}'?\\(fig`, 'm').test(t), `${namn} i ${fil}`);
   }

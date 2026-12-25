@@ -64,3 +64,12 @@ test('Mammuten: fossilens spann ur Nogués-Bravo m.fl. 2008, öarna sist och ing
   assert.ok(m.caption.sv.includes('omstritt'));
   assert.ok(las('data/ui/sv.json')['animation.figure.mammoth'].includes('Ingen sådan vandring är känd'));
 });
+
+test('Jättehjort och grottbjörn: de yngsta fynden ur Rey-Iglesia m.fl. 2021, Baca m.fl. 2016 och Gretzinger m.fl. 2019', () => {
+  const h = spar('de-sista-jattehjortarna').rows, b = spar('de-sista-grottbjornarna').rows, sist = r => r.toSorted((x, y) => y[5] - x[5]).map(x => [x[0], x[1]]);
+  assert.deepEqual(sist(h).slice(0, 2), [[52.395, 36.477], [56.92, 62.73]]); // Maloarchangelsk och Kamysjlov
+  assert.deepEqual(b[2].slice(5), [23907, 23461].map(bp)); // Trene
+  assert.deepEqual(b[1].slice(5), [25648, 24807].map(bp)); // Stajnia
+  const p = spar('de-sista-grottbjornarna').walk.points;
+  assert.deepEqual(p[0].slice(1), p[1].slice(1)); // björnen står still: ingen vandring är känd
+});

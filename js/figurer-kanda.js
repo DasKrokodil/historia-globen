@@ -4,10 +4,9 @@ import { THREE } from './globe.js';
 import { roddbat } from './figurer-djur.js';
 
 export function kanda({ stenDel, lada, stolpe, halvklot }) {
-  const STEN = 0xcfc4ac, GRA = 0x9b978c, SOCKEL = 0x8d8478, SAND = 0xd9bd82, TEGEL = 0xa9603f;
-  const TRA = 0x6e4a26, GULD = 0xe6b73c, TURKOS = 0x2f9a9a, BLA = 0x2457a8, ROTT = 0xa8382a, VATTEN = 0x2f7fb8;
+  const STEN = 0xcfc4ac, GRA = 0x9b978c, SOCKEL = 0x8d8478, TEGEL = 0xa9603f;
+  const GULD = 0xe6b73c, TURKOS = 0x2f9a9a, BLA = 0x2457a8, ROTT = 0xa8382a, VATTEN = 0x2f7fb8;
   const bas = (fig, b = 1, d = 0.6, farg = SOCKEL, h = 0.06) => stenDel(fig, lada(b, h, d), farg, 0, h / 2, 0);
-  const box = (fig, b, h, d, farg, x, y, z, kant = true) => stenDel(fig, lada(b, h, d), farg, x, y, z, kant);
   const cyl = (fig, rt, rb, h, farg, x, y, z, n = 12, kant = true) => stenDel(fig, stolpe(rt, rb, h, n), farg, x, y, z, kant);
   const kon = (fig, r, h, farg, x, y, z, n = 8, kant = true) => stenDel(fig, new THREE.ConeGeometry(r, h, n), farg, x, y, z, kant);
   const kupol = (fig, r, farg, x, y, z, hojd = 1) => { const m = stenDel(fig, halvklot(r), farg, x, y, z, false); m.scale.y = hojd; return m; };
@@ -40,13 +39,5 @@ export function kanda({ stenDel, lada, stolpe, halvklot }) {
     },
     // Tre roddare i en smal båt
     'rowing-boat': roddbat,
-    // Pekskrift och lertavlor i hyllor: ett forntida bibliotek
-    'scroll-shelves'(fig) {
-      bas(fig, 0.95, 0.45);
-      box(fig, 0.8, 0.7, 0.05, TRA, 0, 0.41, -0.12);
-      for (const y of [0.08, 0.3, 0.52, 0.76]) box(fig, 0.84, 0.035, 0.26, TRA, 0, y, 0);
-      for (const x of [-0.41, 0.41]) box(fig, 0.035, 0.72, 0.26, TRA, x, 0.42, 0);
-      for (let r = 0; r < 3; r++) for (let i = 0; i < 7; i++) cyl(fig, 0.047, 0.047, 0.2, (i + r) % 3 ? 0xe8d8ae : SAND, -0.31 + i * 0.103, 0.145 + r * 0.22, 0.02, 10).rotation.x = Math.PI / 2;
-    },
   };
 }

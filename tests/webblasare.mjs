@@ -4192,9 +4192,9 @@ async function run(browser, vp) {
     // Länken är den som står i pull requesten; knappen på kortet trycks som en besökare gör, och sidan läses som en bild
     const katastrofer = new Set(JSON.parse(fs.readFileSync(new URL('../data/moments.json', import.meta.url), 'utf8')).moments.filter(m => m.tragedy).map(m => m.event)); // listan vaktas i animationer.test.mjs
     const synliga = [
-      { id: 'slaget-vid-crecy-1346', scen: 'strid' },
-      { id: 'slaget-vid-nagashino-1575', scen: 'strid' },
-      { id: 'slaget-vid-isandlwana', scen: 'strid', ar: 1879 },
+      { id: 'slaget-vid-crecy-1346', scen: 'slagfalt', figur: true },
+      { id: 'slaget-vid-nagashino-1575', scen: 'slagfalt', figur: true },
+      { id: 'slaget-vid-isandlwana', scen: 'slagfalt', ar: 1879, figur: true },
       { id: 'slaget-vid-midway', scen: 'sjoslag', ar: 1942, figur: true },
       { id: 'slaget-vid-cannae', scen: 'slagfalt', ar: -215, figur: true },
       { id: 'slaget-vid-hattin', scen: 'slagfalt', ar: 1187, figur: true },
@@ -4218,6 +4218,8 @@ async function run(browser, vp) {
       { id: 'neandertalare', scen: 'omraden', ar: -99999 },
       { id: 'jebel-irhoud', scen: 'omraden', ar: -99999 },
       { id: 'mammutar-wrangel', scen: 'omraden', ar: -2999 },
+      { id: 'de-sista-jattehjortarna', scen: 'omraden', ar: -5708 },
+      { id: 'de-sista-grottbjornarna', scen: 'omraden', ar: -21957 },
       { id: 'samalas-utbrottet-1257', scen: 'nedfall', ar: 1257 },
       { id: 'askan-fran-campi-flegrei-nar-don', scen: 'nedfall', ar: -37440 },
       { id: 'atombomberna-hiroshima-nagasaki', scen: 'minne', ar: 1945 },

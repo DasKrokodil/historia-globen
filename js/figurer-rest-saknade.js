@@ -54,28 +54,6 @@ export function restSaknade({ stenDel, lada, stolpe }) {
       box(fig, 0.14, 0.045, 0.08, TRA, -0.04, 0.9, 0);
       for (const s of [-1, 1]) { ror(fig, [0.17, 0.43, s * 0.06], [0.17 + s * 0.11, 0.43, s * 0.09], 0.012, STAL); box(fig, 0.08, 0.025, 0.06, SVART, 0.17 + s * 0.11, 0.43, s * 0.11, false); }
     },
-    // Kylskåp: vitt skåp med rundade hörn, frysfack överst och handtag
-    refrigerator(fig) {
-      bas(fig, 0.75, 0.55);
-      for (const x of [-0.22, 0.22]) for (const z of [-0.14, 0.14]) cyl(fig, 0.03, 0.025, 0.08, SVART, x, 0.1, z, 8, false);
-      platt(fig, [[-0.3, 0], [0.3, 0], [0.3, 1.02], [0.27, 1.09], [0.2, 1.12], [-0.2, 1.12], [-0.27, 1.09], [-0.3, 1.02]], 0.42, VITT, 0, 0.14, 0);
-      box(fig, 0.54, 0.68, 0.035, 0xeceae2, 0, 0.53, 0.22);
-      box(fig, 0.54, 0.28, 0.035, 0xeceae2, 0, 1.04, 0.22);
-      for (const [y, h] of [[0.68, 0.22], [1.0, 0.14]]) box(fig, 0.03, h, 0.035, STAL, 0.2, y, 0.255);
-      box(fig, 0.13, 0.035, 0.01, GULD, -0.08, 0.8, 0.242, false);
-    },
-    // Hemdator: skärm på en låda med tangentbord framför
-    'home-computer'(fig) {
-      const beige = 0xd9cfb4;
-      box(fig, 0.78, 0.14, 0.45, beige, 0, 0.07, -0.16);
-      for (const x of [0.1, 0.27]) box(fig, 0.14, 0.022, 0.012, SVART, x, 0.08, 0.07, false);
-      box(fig, 0.62, 0.5, 0.36, beige, 0, 0.39, -0.19);
-      box(fig, 0.5, 0.37, 0.02, SVART, 0, 0.41, -0.005);
-      for (let i = 0; i < 4; i++) box(fig, [0.3, 0.2, 0.36, 0.1][i], 0.028, 0.008, 0x6fe08a, -0.2 + [0.3, 0.2, 0.36, 0.1][i] / 2, 0.53 - i * 0.07, 0.009, false);
-      box(fig, 0.82, 0.07, 0.27, beige, 0, 0.035, 0.27);
-      for (let r = 0; r < 3; r++) for (let i = 0; i < 11; i++) box(fig, 0.052, 0.025, 0.05, 0x5a5348, -0.33 + i * 0.066, 0.082, 0.19 + r * 0.063, false);
-      box(fig, 0.32, 0.025, 0.035, 0x5a5348, 0, 0.082, 0.378, false);
-    },
     // Alhambra: Lejongården med arkader på smala pelare och en fontän buren av lejon
     'alhambra-court'(fig) {
       const s = 0xd9a878, t = 0xa8503a;

@@ -1,0 +1,137 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Ungefärliga områden kring daterade fynd, inga gränser. Radien är vald för att synas och är ingen uppgift ur källorna. År med astronomisk årsräkning: kalibrerade BP är 1950 minus BP. from och to är spannet för det äldsta fyndet med slutet spann i de två tabellerna, inte när björnen kom; Perspektywiczna, Casamène och Bärenloch har även äldre fynd med öppet spann. Spannen är 95 procent i Baca m.fl. 2016 och 1 sigma (68 procent) i Gretzinger m.fl. 2019, båda med IntCal13. Där två spann går i varandra är de avkortade så att området inte släcks innan det tänts. Rad 0: Prokosjevgrottan i Ural, 53 375 ± 765 kol-14-år, okalibrerat (se händelsen grottbjornarna-i-prokosjevgrottan); yngsta fyndet från Ural är 35 773 år enligt Baca m.fl., som hänvisar till en äldre studie. Rad 1: Perspektywiczna 46 176–43 715 och Stajnia 25 648–24 807; samma ben från Stajnia gav också 26 360–25 905, och de två spannen överlappar inte. Punkten är Stajnia. Rad 2: Broion 33 597–32 844 och Trene 23 907–23 461; punkten är Colli Berici. Rad 3: Sopra Fontana Marella, 27 122–26 102 och 26 516–25 712, arten inte bekräftad med DNA; punkten är berget Campo dei Fiori. Rad 4: Vindija, 28 103–27 624 och 26 516–25 985. Rad 5: Istállós-kő 30 305–29 060 och Szeleta 26 681–26 006; punkten är Szeleta. Rad 6: Gamssulzen, 31 480–28 537 och 30 696–28 002. Rad 7: Sirgenstein 30 199–29 310, ett enda fynd; gone är satt för visningen. Rad 8: Casamène 48 188–46 071 och Rochedane 28 231–27 701; punkten är orten Villars-sous-Dampjoux. Rad 9: Bärenloch, 33 033–31 602 och 28 956–27 634. Rad 10: Galicien, Cova Eirós 30 959–28 622 och Rebolal 27 886–26 202, det senare utan bekräftad DNA; punkten är orten Triacastela. Koordinater ur Wikidata, utom Stajnia och Bärenloch som står i artiklarna. Fynd från bland annat Serbien och Slovakien saknas, och Kaukasus och Altaj är inte undersökta. Källorna skiljer sig om slutet: 26 100–24 300 år sedan (Baca m.fl.) eller senare än så (Trene, Gretzinger m.fl.). walk: figuren står kvar vid Stajnia och tonar ut under det yngsta spannet där; ingen vandring visas. Källorna öppnade 2026-12-25.",
+  "source": "baca-2016-grottbjorn",
+  "tone": "#b07ac0",
+  "clock": {
+    "sv": "ca {time}",
+    "en": "c. {time}",
+    "de": "ca. {time}",
+    "es": "hacia {time}",
+    "fr": "vers {time}"
+  },
+  "years": [
+    [0, -53000],
+    [3400, -46500],
+    [6000, -42000],
+    [9000, -30500],
+    [13000, -26000],
+    [17000, -22600],
+    [18200, -21500]
+  ],
+  "camera": [
+    [-53000, 52, 28, 1.35],
+    [-42000, 50, 22, 1.45],
+    [-26000, 47, 13, 1.75]
+  ],
+  "walk": {
+    "form": "cave-bear",
+    "points": [
+      [-43500, 50.616, 19.484],
+      [-23698, 50.616, 19.484]
+    ],
+    "gone": [-23698, -22857]
+  },
+  "places": [
+    {
+      "row": 0,
+      "name": {
+        "sv": "Prokosjevgrottan",
+        "en": "Prokoshev Cave",
+        "de": "Prokoschew-Höhle",
+        "es": "Cueva de Prokóshev",
+        "fr": "Grotte Prokochev"
+      },
+      "time": {
+        "sv": "mer än 50 000 år sedan",
+        "en": "more than 50,000 years ago",
+        "de": "vor mehr als 50.000 Jahren",
+        "es": "hace más de 50 000 años",
+        "fr": "il y a plus de 50 000 ans"
+      },
+      "wide": true,
+      "dy": 16
+    },
+    {
+      "row": 8,
+      "name": {
+        "sv": "Casamène",
+        "en": "Casamène",
+        "de": "Casamène",
+        "es": "Casamène",
+        "fr": "Casamène"
+      },
+      "time": {
+        "sv": "ca 47 000 år sedan",
+        "en": "c. 47,000 years ago",
+        "de": "vor ca. 47.000 Jahren",
+        "es": "hace unos 47 000 años",
+        "fr": "il y a environ 47 000 ans"
+      },
+      "wide": true,
+      "side": "west",
+      "dy": -16
+    },
+    {
+      "row": 1,
+      "name": {
+        "sv": "Stajnia",
+        "en": "Stajnia",
+        "de": "Stajnia",
+        "es": "Stajnia",
+        "fr": "Stajnia"
+      },
+      "time": {
+        "sv": "till ca 25 200 år sedan",
+        "en": "until c. 25,200 years ago",
+        "de": "bis vor ca. 25.200 Jahren",
+        "es": "hasta hace unos 25 200 años",
+        "fr": "jusqu’à il y a environ 25 200 ans"
+      },
+      "keep": true,
+      "dy": 26
+    },
+    {
+      "row": 2,
+      "name": {
+        "sv": "Trene",
+        "en": "Trene",
+        "de": "Trene",
+        "es": "Trene",
+        "fr": "Trene"
+      },
+      "time": {
+        "sv": "till ca 23 700 år sedan",
+        "en": "until c. 23,700 years ago",
+        "de": "bis vor ca. 23.700 Jahren",
+        "es": "hasta hace unos 23 700 años",
+        "fr": "jusqu’à il y a environ 23 700 ans"
+      },
+      "keep": true,
+      "dy": 26,
+      "sideSmall": "west"
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "km",
+    "from",
+    "to",
+    "last",
+    "gone"
+  ],
+  "rows": [
+    [58.217, 58.2, 650, -52190, -50660, -34350, -33823],
+    [50.616, 19.484, 450, -44226, -41765, -23698, -22857],
+    [45.4333, 11.5167, 300, -31647, -30894, -21957, -21511],
+    [45.864, 8.781, 250, -25172, -24566, -24566, -23762],
+    [46.299, 16.071, 300, -26153, -25674, -24566, -24035],
+    [48.108, 20.632, 350, -28355, -27110, -24731, -24056],
+    [47.68, 14.296, 300, -29530, -28746, -28746, -26052],
+    [48.387, 9.761, 300, -28249, -27360, -27360, -26750],
+    [47.349, 6.757, 300, -46238, -44121, -26281, -25751],
+    [46.633, 7.267, 250, -31083, -29652, -27006, -25684],
+    [42.757, -7.24, 350, -29009, -26672, -25936, -24252]
+  ]
+}

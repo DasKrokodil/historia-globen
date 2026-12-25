@@ -13,6 +13,14 @@
       ]
     },
     {
+      "license": "Alla rättigheter förbehållna (bara länkad)",
+      "sourceIds": [
+        "britishempire-24th-1879",
+        "hirayama-nagashino-2023",
+        "knight-zulu-army"
+      ]
+    },
+    {
       "license": "Alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "agmi-armeniska-folkmordet",
@@ -1034,6 +1042,7 @@
         "apics-zamboanga-chabacano",
         "armada-ar-triple-alianza",
         "b4a1a1-2025-stilla-havet",
+        "baca-2016-grottbjorn",
         "baker-2024-damhjort",
         "barham-2023-kalambo",
         "batchelor-2019-ice-sheets",
@@ -1314,6 +1323,7 @@
         "gowan-2021-paleomist",
         "gowan-2021-paleomist-kartor",
         "grathwol-2023-adulis",
+        "gretzinger-2019-grottbjorn",
         "grossmann-2023-centraleuropa-klimat",
         "guillet-2020-1108-1110",
         "guld-great-zimbabwe-2023",
@@ -1491,6 +1501,7 @@
         "polo-llaiko-vima",
         "polynesian-outliers-2023",
         "prieto-2019-huanchaquito",
+        "rey-iglesia-2021-jattehjort-data",
         "rifkin-2023-ballito",
         "rift-valley-bibliography",
         "roberts-2022-oceanien",
@@ -3098,6 +3109,7 @@
         "wp-asatruarfelagid",
         "wp-ascra",
         "wp-asean",
+        "wp-ashigaru",
         "wp-ashikaga-shogunate",
         "wp-ashoka",
         "wp-asian-financial-crisis-1997",
@@ -7048,6 +7060,7 @@
         "wp-nasa-silver-mine",
         "wp-nashtifan",
         "wp-nassau-bahamas",
+        "wp-natal-native-contingent",
         "wp-natalia-republic",
         "wp-nataruk",
         "wp-national-apology",
@@ -10018,6 +10031,7 @@
         "wd-cincinnati-zoo",
         "wd-classic-veracruz-culture",
         "wd-colchis",
+        "wd-colli-berici",
         "wd-cologne",
         "wd-commagene",
         "wd-confederate-states",
@@ -14930,6 +14944,7 @@
         "jvl-operation-solomon",
         "lansdale-zero-camouflage",
         "loc-law-abolition-slavery-ethiopia",
+        "rey-iglesia-2021-jattehjort",
         "saho-oau",
         "saho-smallpox-cape-1713",
         "snl-addis-abeba",

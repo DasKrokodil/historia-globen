@@ -7,16 +7,16 @@ import { gestalt, anlete, vinge, flytta } from './figurer-gestalt.js';
 
 const STEN = 0x8f8b80, BRONS = 0x6e5334, GULD = 0xb7944a, MORKT = 0x2c2520, GRON = 0x6d8c7d, BEN = 0xcdbf9f, ELFENBEN = 0xd8ccb0;
 /** Djuret byggs med nosen åt +z och vrids så att det syns från sidan. */
-const profil = fig => { const g = new THREE.Group(); g.rotation.y = Math.PI / 2; fig.add(g); return g; };
-const par = f => [-1, 1].flatMap(f);
+export const profil = fig => { const g = new THREE.Group(); g.rotation.y = Math.PI / 2; fig.add(g); return g; };
+export const par = f => [-1, 1].flatMap(f);
 /** Ett ben: punkter [höjd, z, radie] uppifrån och ned, på avståndet x från mitten. */
-const ben = (x, punkter, del = 'kropp', fot = 'hov', r = 0.03) => {
+export const ben = (x, punkter, del = 'kropp', fot = 'hov', r = 0.03) => {
   const [, z] = punkter[punkter.length - 1];
   return [kedja(punkter.map(([y, zz, rr], i) => [x * (i ? 1 : 0.8), y, zz, rr, i ? 1 : 0.75]), { k: 0.035, del }), kedja([[x, 0.05, z + 0.004, r * 0.9], [x, 0.02, z + r * 0.7, r]], { k: 0.008, del: fot })];
 };
-const prick = (x, y, z, r, del = 'mork') => kedja([[x, y, z, r], [x, y + 0.001, z, r]], { k: 0.003, del });
+export const prick = (x, y, z, r, del = 'mork') => kedja([[x, y, z, r], [x, y + 0.001, z, r]], { k: 0.003, del });
 /** Päls: ljusare och mörkare slingor längs kroppen. */
-const pals = (farg, styrka = 0.22, tat = 24) => q => hex(farg).map(v => v * (1 - styrka / 2 + styrka * brus(q.x * tat, q.y * tat * 0.45, q.z * tat)));
+export const pals = (farg, styrka = 0.22, tat = 24) => q => hex(farg).map(v => v * (1 - styrka / 2 + styrka * brus(q.x * tat, q.y * tat * 0.45, q.z * tat)));
 
 const HUVUD = 0x989590; // samma stenton som på krigarnas huvuden, ingen hudfärg
 /** Tre roddare i en smal båt: båten går åt +x och roddarna sitter med ryggen i färdriktningen. */

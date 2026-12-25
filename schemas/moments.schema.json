@@ -71,7 +71,6 @@
             "satellit",
             "askmoln",
             "balte",
-            "strid",
             "serie",
             "samtidighet"
           ], "description": "Bara animation: filen i js/animationer/ som ritar rörelsen. Nya scener läggs till här och i SCENER i js/animationer.js." },

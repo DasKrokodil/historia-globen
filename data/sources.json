@@ -478,6 +478,41 @@
       "checked": "2026-12-25"
     },
     {
+      "id": "wp-ashigaru",
+      "title": "Ashigaru – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ashigaru",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "hirayama-nagashino-2023",
+      "title": "平山優, 武田三代 (utdrag om slaget vid Nagashino, 2023) – PRESIDENT WOMAN Online",
+      "url": "https://president.jp/articles/-/70505",
+      "license": "Alla rättigheter förbehållna (bara länkad)",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "knight-zulu-army",
+      "title": "Ian Knight, The Zulu Army 1879 – Anglo Zulu War Historical Society",
+      "url": "https://www.anglozuluwar.com/images/Journal_2/8_The_Zulu_Army_-_IK.pdf",
+      "license": "Alla rättigheter förbehållna (bara länkad)",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "britishempire-24th-1879",
+      "title": "24th Regiment of Foot, Officer and Colour Sergeant 1879 – britishempire.co.uk",
+      "url": "https://www.britishempire.co.uk/forces/armyuniforms/britishinfantry/24thfoot1879a.htm",
+      "license": "Alla rättigheter förbehållna (bara länkad)",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "wp-natal-native-contingent",
+      "title": "Natal Native Contingent – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Natal_Native_Contingent",
+      "license": "CC BY-SA 4.0",
+      "checked": "2026-12-25"
+    },
+    {
       "id": "wylde-modern-abyssinia",
       "title": "Augustus B. Wylde, Modern Abyssinia (1901), kap. om slaget vid Adwa – Internet Archive",
       "url": "https://archive.org/details/modernabyssinia00wyld",
@@ -2932,6 +2967,11 @@
     {"id": "gilligan-2024-klader", "title": "Gilligan m.fl. 2024: Paleolithic eyed needles and the evolution of dress, Science Advances (PMC11212769)", "url": "https://doi.org/10.1126/sciadv.adp2887", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
     {"id": "nogues-bravo-2008-mammut", "title": "Nogués-Bravo m.fl. 2008: Climate change, humans, and the extinction of the woolly mammoth, PLoS Biology, med tabellen Dataset S1 (PMC2276529)", "url": "https://doi.org/10.1371/journal.pbio.0060079", "license": "CC BY 4.0", "checked": "2026-12-25"},
     {"id": "wang-2021-arktis-dna", "title": "Wang m.fl. 2021: Late Quaternary dynamics of Arctic biota from ancient environmental genomics, Nature (PMC8636272)", "url": "https://doi.org/10.1038/s41586-021-04016-x", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
+    {"id": "rey-iglesia-2021-jattehjort", "title": "Rey-Iglesia m.fl. 2021: Exploring the phylogeography and population dynamics of the giant deer, Proceedings of the Royal Society B (PMC8114472)", "url": "https://doi.org/10.1098/rspb.2020.1864", "license": "bara länkad, ingen text kopierad", "checked": "2026-12-25"},
+    {"id": "rey-iglesia-2021-jattehjort-data", "title": "Rey-Iglesia m.fl. 2021: tabell S1 och S2 med dateringar och koordinater för jättehjort, figshare", "url": "https://doi.org/10.6084/m9.figshare.14531403.v1", "license": "CC BY 4.0", "checked": "2026-12-25"},
+    {"id": "baca-2016-grottbjorn", "title": "Baca m.fl. 2016: Retreat and extinction of the Late Pleistocene cave bear, The Science of Nature (PMC5059403)", "url": "https://doi.org/10.1007/s00114-016-1414-8", "license": "CC BY 4.0", "checked": "2026-12-25"},
+    {"id": "gretzinger-2019-grottbjorn", "title": "Gretzinger m.fl. 2019: Large-scale mitogenomic analysis of the phylogeography of the Late Pleistocene cave bear, Scientific Reports (PMC6695494)", "url": "https://doi.org/10.1038/s41598-019-47073-z", "license": "CC BY 4.0", "checked": "2026-12-25"},
+    {"id": "wd-colli-berici", "title": "Colli Berici (Wikidata Q1109384)", "url": "https://www.wikidata.org/wiki/Q1109384", "license": "CC0", "checked": "2026-12-25"},
     {"id": "wang-2022-svar-mammut", "title": "Wang m.fl. 2022: Reply to: When did mammoths go extinct?, Nature (PMC9712097)", "url": "https://doi.org/10.1038/s41586-022-05417-2", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
     {"id": "miller-simpson-2022-mammut", "title": "Miller och Simpson 2022: When did mammoths go extinct?, Nature (PMC9712083)", "url": "https://doi.org/10.1038/s41586-022-05416-3", "license": "CC BY (enligt Europe PMC)", "checked": "2026-12-25"},
     {"id": "emery-wetherell-2017-megafauna", "title": "Emery-Wetherell, McHorse och Davis 2017: Data from: Spatially explicit analysis sheds new light on the Pleistocene megafaunal extinction in North America, Dryad (tabell S3)", "url": "https://doi.org/10.5061/dryad.5s3b1", "license": "CC0", "checked": "2026-12-25"},
