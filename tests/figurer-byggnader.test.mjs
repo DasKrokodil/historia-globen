@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { THREE } from '../js/globe.js';
 import { Bygge, hojdkarta, oppning } from '../js/figurer-murverk.js';
+import { byggnaderHus } from '../js/figurer-byggnader-hus.js';
 import { byggnaderTro } from '../js/figurer-byggnader-tro.js';
 
-const alla = { ...byggnaderTro };
+const alla = { ...byggnaderTro, ...byggnaderHus };
 const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
 test('varje byggnad är hel, står på marken och har rimliga mått', () => {
