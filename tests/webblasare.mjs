@@ -32820,6 +32820,38 @@ async function runCategoryShapes(browser) {
 }
 
 // Grafisk symbol (#3654): en händelse utan bild får en liten märkt symbol vid rubriken, aldrig en bild eller ett foto
+// #5050 (F-03, F-12): startfel ger ett översatt besked med Försök igen, aldrig "Laddar globen…" för evigt eller rå teknisk text
+async function runStartFel(browser) {
+  const results = [];
+  const run = async (name, { lang = 'sv', block, hang = false }, check) => {
+    const context = await newTestContext(browser, { viewport: { width: 400, height: 800 }, locale: lang === 'sv' ? 'sv-SE' : lang });
+    await context.addInitScript(() => { window.__hgStartGrans = 2500; });
+    const page = await context.newPage();
+    let blocked = true;
+    if (THREE_LOCAL) {
+      const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+      await page.route(THREE_URL, r => (hang && blocked ? r.abort() : r.fulfill({ status: 200, contentType: 'application/javascript', body })));
+      await page.route(u => isFont(u.href), r => r.abort());
+    } else if (hang) await page.route(u => /three\.module\.min\.js$/.test(u.pathname), r => (blocked ? r.abort() : r.continue()));
+    await page.route(u => block && block.test(u.pathname), r => (blocked ? r.abort() : r.continue()));
+    try {
+      await page.goto(`${BASE}${lang === 'sv' ? '' : `?lang=${lang}`}`, { waitUntil: 'domcontentloaded', timeout: T.load });
+      await page.waitForSelector('#loading-fel:not([hidden])', { timeout: 15000 });
+      const info = await page.evaluate(() => ({ text: document.getElementById('loading').innerText, tech: /Failed to fetch|Kunde inte läsa|Expected|data\//.test(document.getElementById('loading').innerText), btn: document.getElementById('loading-retry').innerText }));
+      const why = await check(info, page);
+      if (why) { results.push({ name, ok: false, note: why }); return; }
+      blocked = false;
+      await page.click('#loading-retry');
+      await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+      results.push({ name, ok: true });
+    } catch (e) { results.push({ name, ok: false, note: String(e.message).split('\n')[0] }); } finally { await context.close(); }
+  };
+  await run('startfel: en grunddatafil som inte laddas ger svenskt besked utan teknisk text, och Försök igen startar globen', { block: /genererat\/handelser\.json$/ }, info => (info.tech ? `teknisk text: ${info.text}` : /Försök igen/.test(info.btn) ? '' : `knapptext ${info.btn}`));
+  await run('startfel: samma besked på engelska', { lang: 'en', block: /genererat\/riken\.json$/ }, info => (/Try again/.test(info.btn) && !info.tech ? '' : `fel text: ${info.text}`));
+  await run('startfel: blockerad three.js ger besked efter tidsgränsen i stället för att stå på Laddar för evigt', { lang: 'de', hang: true }, info => (/Erneut versuchen/.test(info.btn) ? '' : `fel text: ${info.text}`));
+  return results;
+}
+
 // #5050 (F-01): Kom igång med Gammal karta på får inte låsa sidan (förut 25-60 s; dimman byggdes om för varje rikesfil som kom)
 async function runGammalKartaKomIgang(browser) {
   const name = 'Gammal karta: Kom igång låser inte sidan (sidan svarar inom 18 s)';
@@ -33067,6 +33099,12 @@ try {
   console.log('\ngrafisk symbol');
   if (MED_AVSNITT && wanted('grafisk symbol')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('grafisk symbol') ? await runGraphicSymbol(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\nstartfel');
+  if (MED_AVSNITT && wanted('startfel')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('startfel') ? await runStartFel(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
