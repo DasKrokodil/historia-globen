@@ -1,0 +1,242 @@
+[
+ {
+  "sprak": "sv",
+  "nyckel": "ui:lineage.followLabel",
+  "text": "Följ {name} i Fokus",
+  "problem": "Ordet \"Fokus\" i gränssnittet; beslut 2026-11-11 tog bort det, läget heter Följ."
+ },
+ {
+  "sprak": "en",
+  "nyckel": "ui:lineage.legend",
+  "text": "Solid frame with an arrow: can be followed in Focus. Dashed frame: only a name in our data. The links are those the sources give and carry no dates.",
+  "problem": "\"followed in Focus\": förbjudet ord enligt ordlistan; ska vara Follow/following."
+ },
+ {
+  "sprak": "de",
+  "nyckel": "ui:lineage.followLabel",
+  "text": "{name} im Fokus verfolgen",
+  "problem": "\"im Fokus verfolgen\": Fokus är borttaget ur gränssnittet."
+ },
+ {
+  "sprak": "es",
+  "nyckel": "ui:lineage.followLabel",
+  "text": "Seguir {name} en Enfoque",
+  "problem": "\"en Enfoque\": förbjudet ord, ska vara Seguir."
+ },
+ {
+  "sprak": "fr",
+  "nyckel": "ui:lineage.followLabel",
+  "text": "Suivre {name} en Focus",
+  "problem": "\"en Focus\": förbjudet ord; läget heter Suivre/vous suivez."
+ },
+ {
+  "sprak": "sv",
+  "nyckel": "ui:area.kind.city-states",
+  "text": "stadsstäder",
+  "problem": "\"stadsstäder\" är fel ord; svenska säger stadsstater."
+ },
+ {
+  "sprak": "es",
+  "nyckel": "ui:sourcesSummary.filter",
+  "text": "Estado",
+  "problem": "\"Estado\" betyder här Status men också Stat och Delstat på samma skärm."
+ },
+ {
+  "sprak": "es",
+  "nyckel": "ui:place.type.state",
+  "text": "Estado",
+  "problem": "\"Estado\" för Delstat men samma ord för Stat (facts.kind.empire) och Status (facts.card.status)."
+ },
+ {
+  "sprak": "en",
+  "nyckel": "ui:place.type.state",
+  "text": "State",
+  "problem": "\"State\" för Delstat är samma ord som Stat (facts.kind.empire)."
+ },
+ {
+  "sprak": "fr",
+  "nyckel": "ui:place.type.state",
+  "text": "État",
+  "problem": "\"État\" för Delstat är samma ord som Stat."
+ },
+ {
+  "sprak": "de",
+  "nyckel": "d:turer/ming-fall/steps/nar-foll-det/question",
+  "text": "Was soll als Ende eines Reiches gelten: wenn die Hauptstadt fällt, wenn der letzte Kaiser stirbt oder wenn der letzte Anhänger aufgibt? Welches Datum würdest du wählen, und warum?",
+  "problem": "du-form (\"würdest du\") i en tur för vuxna/7-9 där resten är Sie."
+ },
+ {
+  "sprak": "fr",
+  "nyckel": "d:turer/abbasidkalifatet-fall/steps/nar-foll-det/question",
+  "text": "Un empire doit-il être considéré comme fini quand son pouvoir a disparu, quand sa ville tombe ou quand son titre disparaît ? Quelle année choisirais-tu pour le califat abbasside, et pourquoi ?",
+  "problem": "tu-form (\"choisirais-tu\") i en tur där övriga rikes-fall-turer har vous."
+ },
+ {
+  "sprak": "es",
+  "nyckel": "d:turer/mongolvaldet-fall/steps/nar-foll-det/question",
+  "text": "¿Cómo definirías tú que un imperio cae cuando se divide en varias partes que siguen viviendo durante siglos? ¿Qué año elegirías y por qué?",
+  "problem": "\"definirías tú\": tú i en tur där de och fr har Sie/vous."
+ },
+ {
+  "sprak": "es",
+  "nyckel": "d:turer/mongolvaldet-fall/steps/ett-rike-eller-fyra-1304/question",
+  "text": "¿Era un imperio que se había dividido en cuatro, o cuatro reinos que antes habían sido uno? ¿En qué te fijarías para decidirlo?",
+  "problem": "\"¿En qué te fijarías ...\": te/tú i en tur där de och fr har Sie/vous."
+ },
+ {
+  "sprak": "de",
+  "nyckel": "ui:top.huntTitle",
+  "text": "Finden Sie Ereignisse auf verschiedenen Kontinenten zur gleichen Zeit",
+  "problem": "\"Finden Sie\": Samtidighetsjakten är för elever upp till 13 år (du-form enligt beslut 2026-11-08); es och fr har du-form."
+ },
+ {
+  "sprak": "de",
+  "nyckel": "d:teman/themes/utbildning/intro",
+  "text": "Eine handverlesene Auswahl (keine vollständige Liste) von Bibliotheken, Akademien und Lehrstätten unter den Ereignissen des Globus: von den Bibliotheken in Alexandria und Pergamon und Nalanda bis Padua, Timbuktu, Quito, Kapstadt und Christchurch. Verfolgen Sie sie zeitlich und sehen Sie, wo gleichzeitig in verschiedenen Teilen der Welt Bücher gesammelt und unterrichtet wurde. Viele Jahreszahlen sind unsicher, und bei mehreren weichen die Quellen voneinander ab.",
+  "problem": "Grammatik: \"Bücher gesammelt und unterrichtet wurde\" ska vara wurden."
+ },
+ {
+  "sprak": "sv",
+  "nyckel": "ui:help.s6",
+  "text": "Tonade markörer",
+  "problem": "\"Tonade markörer\": jargong för åk 4-6."
+ },
+ {
+  "sprak": "sv",
+  "nyckel": "ui:help.s6t",
+  "text": "De hände en tid före eller efter året: nära i tid men inte samtida. Samtidigt-listan visar hur många år det skiljer.",
+  "problem": "\"De hände ... nära i tid men inte samtida\": oklar referens, samtida/Samtidigt tätt."
+ },
+ {
+  "sprak": "sv",
+  "nyckel": "ui:sources.funfact",
+  "text": "Fun fact: {text}",
+  "problem": "\"Fun fact\" på svenska, medan kortet heter \"Visste du?\"; samma sak har fyra namn."
+ },
+ {
+  "sprak": "fr",
+  "nyckel": "ui:review.subject.Fun facten",
+  "text": "Anecdote",
+  "problem": "\"Anecdote\" medan ui:sources.funfact skriver \"Fait insolite\" och kortet \"Le saviez-vous ?\"."
+ },
+ {
+  "sprak": "sv",
+  "nyckel": "ui:focus.exit",
+  "text": "Lämna Följ",
+  "problem": "\"Lämna Följ\": ett lägesnamn som verb-objekt; ovant för ett barn."
+ },
+ {
+  "sprak": "fr",
+  "nyckel": "ui:focus.exit",
+  "text": "Quitter Suivre",
+  "problem": "\"Quitter Suivre\": infinitiv som egennamn, otydligt."
+ },
+ {
+  "sprak": "sv",
+  "nyckel": "ui:theme.huntImpossible",
+  "text": "Temat har för få världsdelar kring uppdragets år. Lämna Följ om du vill fortsätta jakten.",
+  "problem": "\"Lämna Följ om du vill fortsätta jakten\": för barn (jakten) men lägesnamnet är svårt."
+ },
+ {
+  "sprak": "es",
+  "nyckel": "ui:focus.note.empires",
+  "text": "Fronteras de Cliopatria (datos de investigación sobre imperios). Los años muestran cuándo hay datos del mapa y pueden diferir de los años históricos del imperio. Un imperio colonial tiene el mismo color en todas partes; la estrella y el borde grueso muestran la metrópoli. Un borde suave y difuminado significa que las fuentes dicen que la frontera es incierta. Los puntos dispersos con borde discontinuo son influencia: estados tributarios y vasallos según Cliopatria. Los países que ya no existen aparecen en Países desaparecidos.",
+  "problem": "Cirka 530 tecken i en kartnot; för lång för en liten ruta."
+ },
+ {
+  "sprak": "sv",
+  "nyckel": "ui:focus.note.empires",
+  "text": "Gränser ur Cliopatria (forskningsdata om riken). Årtalen visar när kartdata finns och kan skilja sig från rikets historiska årtal. Ett kolonialvälde har samma färg överallt; stjärnan och den kraftiga kanten visar huvudlandet. En mjuk, utsuddad kant betyder att källorna säger att gränsen är osäker. Glesa prickar med streckad kant är inflytande: lydriken och vasaller enligt Cliopatria. Länder som inte finns längre står under Försvunna länder.",
+  "problem": "444 tecken, nämner Cliopatria, lydriken och vasaller utan förklaring."
+ },
+ {
+  "sprak": "fr",
+  "nyckel": "d:teman/themes/kvinnor/intro",
+  "text": "Une sélection choisie à la main, et non une liste exhaustive, de l’histoire des femmes parmi les événements du globe : reines et dirigeantes, écrivaines et artistes, scientifiques, droit de vote et droits, sport et vols spatiaux. Cinquante-trois femmes décédées du thème Personnages y figurent. La sélection penche vers l’Europe et le XXe siècle, et beaucoup de femmes manquent.",
+  "problem": "Hårdkodat tal \"Cinquante-trois femmes\" i en text som ska följa datan."
+ },
+ {
+  "sprak": "sv",
+  "nyckel": "d:teman/themes/kvinnor/intro",
+  "text": "Ett handplockat urval, inte en heltäckande lista, av kvinnors historia bland globens händelser: drottningar och ledare, författare och konstnärer, forskare, rösträtt och rättigheter, idrott och rymdfärder. Femtiotre avlidna kvinnor ur temat Personer ingår. Urvalet har slagsida mot Europa och 1900-talet, och många kvinnor saknas.",
+  "problem": "Hårdkodat tal \"Femtiotre avlidna kvinnor\" i en text som ska följa datan."
+ },
+ {
+  "sprak": "sv",
+  "nyckel": "d:teman/themes/seder-och-ritualer/intro",
+  "text": "Ett urval, inte en heltäckande lista, av händelser om hur människor har begravt sina döda, firat, ätit och samlats: från gravar i förhistorien till högtider som lever i dag. Många av sederna är äldre än året på globen, som visar när de först beskrevs, förbjöds, togs upp igen eller uppmärksammades.",
+  "problem": "\"äldre än året på globen\" är otydligt."
+ },
+ {
+  "sprak": "es",
+  "nyckel": "d:teman/themes/seder-och-ritualer/intro",
+  "text": "Una selección, no una lista exhaustiva, de acontecimientos sobre cómo las personas han enterrado a sus muertos, celebrado y comido, y cómo se han reunido: desde tumbas prehistóricas hasta fiestas vivas hoy. Muchas costumbres son más antiguas que el año del globo, que indica cuándo se describieron por primera vez, se prohibieron, se recuperaron o se reconocieron.",
+  "problem": "\"fiestas vivas hoy\", \"el año del globo\": otympligt/otydligt."
+ },
+ {
+  "sprak": "en",
+  "nyckel": "ui:sources.urval.p3",
+  "text": "What is included should be documented in an open source and be significant according to established reference works. Ideally it also shows an unexpected connection, fills a gap in time or place, or belongs to school subjects.",
+  "problem": "\"documented in an open source\" kan läsas som open source-programvara."
+ },
+ {
+  "sprak": "fr",
+  "nyckel": "ui:range.same",
+  "text": "Du et au sont la même année. Choisissez deux années différentes ou utilisez le saut d’année pour une seule année.",
+  "problem": "\"Du et au sont la même année\": fältnamnen läses som pronomen."
+ },
+ {
+  "sprak": "sv",
+  "nyckel": "ui:tour.endTrip",
+  "text": "Lämna resan",
+  "problem": "\"Lämna resan\" medan tour.close heter \"Avsluta turen\": tur och resa är samma funktion med olika verb."
+ },
+ {
+  "sprak": "de",
+  "nyckel": "ui:tour.resume.began",
+  "text": "Du hast diese Reise schon begonnen.",
+  "problem": "\"Reise\" medan resten av turfunktionen heter \"Tour\": två ord för samma sak."
+ },
+ {
+  "sprak": "sv",
+  "nyckel": "d:turer/manniskans-vandring/steps/blombosgrottan/question",
+  "text": "Varför tror forskarna att de ristade ockrabitarna och pärlorna visar att människorna tänkte symboliskt?",
+  "problem": "Turen är märkt F-3 men frågan har \"ristade ockrabitarna\", \"symboliskt\"."
+ },
+ {
+  "sprak": "sv",
+  "nyckel": "d:turer/manniskans-vandring/steps/chauvetgrottan/text",
+  "text": "Chauvetgrottan i södra Frankrike har några av världens bäst bevarade figurativa grottmålningar, med hundratals djurbilder. Där finns ovanligt många rovdjur, till exempel grottlejon, leoparder och björnar. Enligt en modell byggd på 259 radiokoldateringar besökte människor grottan under två perioder, och de flesta svarta teckningarna hör till den äldre.",
+  "problem": "Turen är märkt F-3; \"figurativa\", \"259 radiokoldateringar\" är för svårt för åk 1-3 (LIX 58)."
+ },
+ {
+  "sprak": "fr",
+  "nyckel": "ui:focus.label",
+  "text": "Vous suivez",
+  "problem": "\"Vous suivez\" (11 tecken) mot \"Följer\" (6): gör fokusraden trängre (F-30)."
+ },
+ {
+  "sprak": "es",
+  "nyckel": "ui:time.metreFirst",
+  "text": "En una línea del tiempo de un metro, estos son los primeros {n} cm aproximadamente.",
+  "problem": "83 tecken mot 62 i svenskan; klipps på mobil (F-33)."
+ },
+ {
+  "sprak": "es",
+  "nyckel": "ui:focus.placeholder",
+  "text": "Acontecimiento, guerra, Estado, país, religión o viaje",
+  "problem": "54 tecken mot 47 i sv; platshållaren klipps (F-34)."
+ },
+ {
+  "sprak": "de",
+  "nyckel": "ui:search.hint",
+  "text": "Geben Sie den Namen eines Ereignisses, eines Reiches, einer Reise oder eines Ortes ein.",
+  "problem": "87 tecken mot 62; längst av hjälptexterna i sökrutan."
+ },
+ {
+  "sprak": "fr",
+  "nyckel": "ui:hunt.reflect",
+  "text": "À méditer :",
+  "problem": "\"À méditer\" är högtravande för barn; sv har \"Att fundera på\", de \"Zum Nachdenken\"."
+ }
+]

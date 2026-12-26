@@ -1,0 +1,1034 @@
+{
+ "revisor": "fas 2, revision av k1..k16 och urvalet (u1, u7) mot arbetskopia av main 0aeb1e00 (main 0aeb1e00)",
+ "datum": "2026-12-26",
+ "metod": "Egen omräkning ur wt/data, wt/css, wt/js; egna webbläsarkörningar (Playwright, Chromium, port 8830) för tabbordning, fokusfälla, Tillbaka, Hoppa till år, rombmått, URL-år, tyska årtalsrutan; omräknade filer ur kritikernas bevismappar; egen hämtning av seterra.com.",
+ "sammanfattning": {
+  "antal_stickprov": 74,
+  "utfall": {
+   "bekräftad": 57,
+   "bekräftad delvis": 10,
+   "rättad": 4,
+   "motsagd": 3
+  },
+  "kritiker_med_minst_3": 19,
+  "totalt_antal_fynd_i_k_filer": 301,
+  "art_fordelning": {
+   "sett": 141,
+   "uppmätt": 135,
+   "uppmatt (stavfel, 6)": 6,
+   "gissat": 19
+  },
+  "urval_omraknade_siffror": 16
+ },
+ "stickprov": [
+  {
+   "id": "k10-slaktaren-001",
+   "utfall": "bekräftad",
+   "kommentar": "33/14 under 44 px (m1-json), 82/102 (m2 huvudsiffror), 57/69 romber, procent -73/-89/-91 stämmer",
+   "kritiker": "k10",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k10-slaktaren-002",
+   "utfall": "bekräftad delvis",
+   "kommentar": "302 filer, 60 850 rader, 4 620 298 B stämmer exakt; PROVLAGE=false (prova-bygge.js:3), GEOLOGIC_ENABLED=false (state.js:125), build-site.sh:103 kopierar alla js stämmer. 173 nåbara/130 ej nåbara inte exakt reproducerat: statisk importgraf från main.js ger 168 filer/35 986 rader, dynamiska importer bakom provlägesgrind avgör resten.",
+   "kritiker": "k10",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k10-slaktaren-003",
+   "utfall": "bekräftad",
+   "kommentar": "22 teman, 33 turer, 8 förval (views i data/vyer.json), 12 bildlager i bildlager.json stämmer",
+   "kritiker": "k10",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k10-slaktaren-004",
+   "utfall": "bekräftad",
+   "kommentar": "Meny i index.html: 4+3+3+5+3 poster + Börja om = 19 i 5 grupper",
+   "kritiker": "k10",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k10-slaktaren-005",
+   "utfall": "bekräftad delvis",
+   "kommentar": "Filstorlekar sources 3 451 665 B, routes 820 604 B (15 filer), moments 748 906, bildlager 694 630, citat 203 333, upptackt 92 680, uppdrag 33 000 stämmer; summan 6,03 MB stämmer. 14,47 MB (serverlogg) ej omräknad.",
+   "kritiker": "k10",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k10-slaktaren-007",
+   "utfall": "rättad",
+   "kommentar": "images/lager 8 157 738 B + skog-* 69 721 346 B = 77,9 MB, inte 78,6; 243 skog-, 400 terrang-, 63 lager-filer och 122,1 MB terräng stämmer",
+   "kritiker": "k10",
+   "utfall_detalj": "rättad (liten)"
+  },
+  {
+   "id": "k10-slaktaren-010",
+   "utfall": "bekräftad",
+   "kommentar": "22 teman, 20 saknar sources (fältet tomt); alla 22 är source-checked",
+   "kritiker": "k10",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k10-slaktaren-012",
+   "utfall": "bekräftad delvis",
+   "kommentar": "1 609 händelser med bild, images/events 141 271 538 B stämmer; 572/1 037-uppdelningen ej omräknad",
+   "kritiker": "k10",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k1-grafik-002",
+   "utfall": "bekräftad",
+   "kommentar": "audit-json summerad: mobil Mono 673/1082, Instrument 345, Fell 64; dator 794/1390, 475, 121",
+   "kritiker": "k1",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k1-grafik-004",
+   "utfall": "bekräftad delvis",
+   "kommentar": "725/1082=67 % på 12 px, 73 % under 14 px stämmer, 14 storlekar mobil, 75 font-size-deklarationer i style.css stämmer. Men påståendet \"inget under 12 px utom en 9,5-pixels rubrik\" gäller inte datorn: audit-dator har 15 textnoder under 12 px (11 px x8, 11,5 x2, 10,5 x2, 9,5 x3)",
+   "kritiker": "k1",
+   "utfall_detalj": "bekräftad, med en brist"
+  },
+  {
+   "id": "k1-grafik-006",
+   "utfall": "rättad",
+   "kommentar": "Kontrast 5,12-13,4 / 1,06-2,78 / 1,02-1,81 och ΔE-värdena stämmer exakt (egen omräkning ur model.js), men det finns nio par under ΔE 26, inte sex (utöver de sex nämnda även natur/upptackter 24,9, klimat/rymden 25,2 och vetenskap/rymden 25,98)",
+   "kritiker": "k1",
+   "utfall_detalj": "rättad (liten)"
+  },
+  {
+   "id": "k1-grafik-007",
+   "utfall": "bekräftad",
+   "kommentar": "style.css 578 930 B, 32 radier, 56 box-shadow, 24 keyframes, 75 font-size stämmer; färgvariabler 122 med strängare regex (127 påstått), hexvärden 241 (234 påstått)",
+   "kritiker": "k1",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k1-grafik-001",
+   "utfall": "bekräftad",
+   "kommentar": "16 frame-*-klasser i style.css; bildbeviset (8 år i en montage) visar pergament, svart med guldram, marinblå och randig luftpostram",
+   "kritiker": "k1",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k1-grafik-005",
+   "utfall": "bekräftad",
+   "kommentar": "Bilden visar axeletiketten \"1000 f.Kr.\" tätt över raden \"Tecken ● händelse\"; överlappet är litet, \"delvis täcks\" något starkt",
+   "kritiker": "k1",
+   "utfall_detalj": "bekräftad (mild)"
+  },
+  {
+   "id": "k1-grafik-008",
+   "utfall": "bekräftad",
+   "kommentar": "Stillbilden visar likadana grå fotsoldater och stridsvagnar på sandfärgat bord; värderingen \"leksak\" är subjektiv men bilden stöder den",
+   "kritiker": "k1",
+   "utfall_detalj": "bekräftad (omdöme)"
+  },
+  {
+   "id": "k2-interaktion-002",
+   "utfall": "bekräftad",
+   "kommentar": "Egen körning port 8830: 1280x800 Källor 23 utanför, Hjälp 32, Inställningar 0 (exakt som påstått); mobil Källor 21-23 utanför (fokus lämnar dialogen efter 22 Tab)",
+   "kritiker": "k2",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k2-interaktion-001",
+   "utfall": "bekräftad",
+   "kommentar": "Egen körning: robots.txt -> index -> Meny -> Hjälp (history.length oförändrad 3->3) -> goBack lämnar till robots.txt",
+   "kritiker": "k2",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k2-interaktion-003",
+   "utfall": "bekräftad",
+   "kommentar": "Egen mätning 1280x800: 125 synliga varav 97 tff-romber (kritikern 124/97); mobil 34 (kritikern 33), 12 romber",
+   "kritiker": "k2",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k3-rorelse-002",
+   "utfall": "bekräftad",
+   "kommentar": "Egen omräkning ur k3 jsonl: 24 slag, median 4,25 bilder/s, lägsta Poltava 3,3, alla 24 har bildglapp över 1 s (min 1 031 ms). Mätt i programvaru-GL (kritikern säger det själv); gäller dev-läget ?prova=animationer, inte produktion",
+   "kritiker": "k3",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k3-rorelse-003",
+   "utfall": "bekräftad delvis",
+   "kommentar": "Alla nio glapp över 2 s (6 286 ... 2 028 ms) stämmer mot jsonl; slump i js/figurer-yta.js rad 7 stämmer. \"403 anrop yta()\" kunde inte återskapas: grep ger 538 anrop (499 unika namn)",
+   "kritiker": "k3",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k3-rorelse-004",
+   "utfall": "bekräftad",
+   "kommentar": "Omräknat ur data/moments.json: 126 animationer, 3 601 s, median 25,5, 78 över 20 s, 42 över 30 s, 24 på 40 s eller mer, längst 61,5 s - exakt",
+   "kritiker": "k3",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k3-rorelse-001",
+   "utfall": "bekräftad",
+   "kommentar": "Montaget visar textpanelen över halva mobilskärmen på Halley, Leoniderna och Tunguska; men animationerna finns bara med ?prova=animationer (isProva i main.js:1406), alltså inte i produktion",
+   "kritiker": "k3",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k4-formsprak-002",
+   "utfall": "bekräftad",
+   "kommentar": "Omräknat ur data/handelser: image.kind historisk 1 576, illustration 33 - exakt",
+   "kritiker": "k4",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k4-formsprak-003",
+   "utfall": "bekräftad delvis",
+   "kommentar": "Färgliteraler i figurkoden: egen räkning 4 162 (3 270 unika) mot 4 276 (3 377) påstått - samma storleksordning; \"övrig JS\" 183 unika mot påstått 72 (annan filavgränsning), kvoten 15-45x gäller i båda. Figurerna syns inte i produktion (kritikern säger det själv)",
+   "kritiker": "k4",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k5-nykomlingar-a-002",
+   "utfall": "rättad",
+   "kommentar": "Kritikern anger \"ca 17 tryck\" till första kriget för 11-åringen; hennes eget stegloggfil k5a-steg-p1.log visar att Meny>Visa>Sök>Krig(66) nås på tryck 28 och Mongolernas erövringar på tryck 29. 15-åringens \"4 tryck via lektionstur\" stämmer mot p2-loggen. Fyndet (ingen väg) står, men tryckantalet är underskattat. Personan är en agent som spelar 11-åring, inte ett användartest.",
+   "kritiker": "k5",
+   "utfall_detalj": "rättad (siffra)"
+  },
+  {
+   "id": "k5-nykomlingar-a-003",
+   "utfall": "bekräftad",
+   "kommentar": "Loggen visar 8 tryck till sökfältet (Kom igång, Nästa, Nästa, Utforska fritt, Meny, Visa, Sök, fält) och att Sök ligger i Meny > Visa",
+   "kritiker": "k5",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k6-nykomlingar-b-002",
+   "utfall": "bekräftad",
+   "kommentar": "Bild k6-b-pensionar-31-zoom150-hastings.png: -100/+100 klippta, Turer/Meny flyter över händelsekortet och täcker stängknappen vid 267 px",
+   "kritiker": "k6",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k6-nykomlingar-b-003",
+   "utfall": "bekräftad",
+   "kommentar": "js/ui-scale.js: MANUAL_MIN_WIDTH=900, under 900 px blir skalan 1; inställningstexten säger \"Gäller skärmar från 900 px bredd\". Avsiktligt designval, men fyndet beskriver det riktigt",
+   "kritiker": "k6",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k7-nykomlingar-c-001",
+   "utfall": "bekräftad delvis",
+   "kommentar": "Skärmtexten stämmer och räkneexemplen (4 493+2 074+67+52=6 686 mot 5 944; 1 064+176=1 240 mot 1 116) är riktiga, men slutsatsen \"motsäger sig själva\" är för stark: sidan säger själv att en källa kan höra till flera grupper, så grupperna kan överlappa. \"Religioner 0 källor · 67 uppgifter\" är däremot en verklig oklarhet. Orsaken är märkt GISSAD av kritikern.",
+   "kritiker": "k7",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k8-ux-tillganglighet-001",
+   "utfall": "bekräftad",
+   "kommentar": "Egen körning: Hoppa till år (#jump-pop) y=163 h=431 bottom=594 mot 390 (844x390) och y=85 h=431 bottom=516 mot 400 (640x400), ingen rullning (overflow visible, scrollHeight=clientHeight) - exakt",
+   "kritiker": "k8",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k8-ux-tillganglighet-004",
+   "utfall": "bekräftad delvis",
+   "kommentar": "Egen körning: med #y=1325 i adressen (Händelser på) kommer år-rutan som Tab-stopp 20 och Meny som 25 (som påstått), men på en ren start (?lang=sv, Händelser av) är årtalet stopp 2 och Meny stopp 7: markörerna ligger bara före när markörlagret är på. Kritikern beskriver det som \"från sidans början\" utan att nämna villkoret. Inget main-landmärke (0) stämmer.",
+   "kritiker": "k8",
+   "utfall_detalj": "bekräftad med förbehåll"
+  },
+  {
+   "id": "k9-formgivaren-001",
+   "utfall": "bekräftad",
+   "kommentar": "style.css 6 725 rader, 16 frame-klasser, 32 radier, 56 skuggor stämmer. Antal typstorlekar varierar med räknesätt: 19 (font-size i px), 32-33 (inkl. font-shorthand och calc), 30 (k9), 36 (k4) - alla tre kritikerna anger olika tal utan att det motsäger fyndet",
+   "kritiker": "k9",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k9-formgivaren-005",
+   "utfall": "bekräftad",
+   "kommentar": "Egen omräkning ur model.js: minsta ΔE76 för de 15 kategorifärgerna är 15,6 normalt och 8,9 för deuteranopi (Machado, upptackter/kultur) - exakt; Bastiljen-bilden och källposten commons-bild-stormningen-av-bastiljen (Public domain) finns",
+   "kritiker": "k9",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k11-001",
+   "utfall": "bekräftad",
+   "kommentar": "Summan 22+8+15+22+33+11 = 111 stämmer; 22 teman, 33 turer, 8 förval, 15 kategorier verifierade ur data. 169 ingångar (dubbelräkning) är kritikerns tolkning och inte omräknad",
+   "kritiker": "k11",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k11-002",
+   "utfall": "bekräftad",
+   "kommentar": "Omräknat ur data/teman.json mot events.json: unionen av temana 906 av 4 366 (20,8 %); krig 10,1 %, hälsa 6,7 %, katastrofer 6,8 %, sport 4,9 %, barn 0 %; Människoarter 0 händelser - exakt",
+   "kritiker": "k11",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k11-003",
+   "utfall": "bekräftad",
+   "kommentar": "Omräknat med kritikerns egen mappning kategori->8 teman mot data/funfacts.json: 106 kort, 69 korsar minst två teman, 37 inom ett, 70 korsar två av 15 kategorier - exakt",
+   "kritiker": "k11",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k12-redaktoren-002",
+   "utfall": "bekräftad",
+   "kommentar": "Omräknat ur data/ui/sv.json: prova.* 187/874, resa.* 218/1 148, animation.* 46/566, mapPrototype.* 7/41 = 458 nycklar, 2 629 ord = 19,7 % av 13 360 ord - exakt",
+   "kritiker": "k12",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k12-redaktoren-003",
+   "utfall": "bekräftad",
+   "kommentar": "190 037 ord, 43,5 i snitt, median 43, 538 över 55 ord, 129 över 70 - exakt; meningsandelen 62 % (egen meningsdelare) mot 61 %",
+   "kritiker": "k12",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k12-redaktoren-004",
+   "utfall": "bekräftad",
+   "kommentar": "2 038 anteckningar, 81 548 ord, 285 över 60 ord (23 117 ord), 43 över 100 (5 532), störst 205, och 20,2 % av orden ligger över 40 per anteckning - exakt (titeln är tvetydig: 42 % av anteckningarna är över 40 ord)",
+   "kritiker": "k12",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k12-redaktoren-005",
+   "utfall": "bekräftad",
+   "kommentar": "312 steg, 17 154 ord, median 49, 108 över 60, 46 över 80, störst 129 - exakt (titelns \"i snitt 55\" är medel 55,0 = 17 154/312; median 49)",
+   "kritiker": "k12",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k13-001",
+   "utfall": "bekräftad",
+   "kommentar": "22 lager (egen räkning ej gjord för lager), 8 förval, 22 teman, 33 turer verifierade ur data; konkurrentjämförelsen bygger på beskrivande sidor, ingen är körd",
+   "kritiker": "k13",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k13-006",
+   "utfall": "bekräftad",
+   "kommentar": "Egen hämtning av seterra.com: 12 gränssnittsspråk inkl. Svenska och \"+400 Map Quizzes\" (rubriken säger 300-400, brödtexten \"300+\": appbutikslistor oense, kritikern säger det). Omdömet \"klen kopia\" och \"116 härledda quizrader\" ej belagt: data/quiz.json har 38 frågor",
+   "kritiker": "k13",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k13-003",
+   "utfall": "motsagd",
+   "kommentar": "Rubriken \"ingen jämförd tjänst gör det\" är ett negativt allmänpåstående; kritikern öppnade bara 8 sidor, Chronas, GeaCron och Timelapse gav tomma JS-skal och bedömdes ur tredjepartstext, och inget konkurrerande gränssnitt har körts. Siffran \"37 procent av globen\" (Visste du?-kortet) kunde inte spåras i fas 0-filerna (m1 anger fri glob 53,4 % med tryckprov, 74,5 % rektangelunion, 49,7 % med paneler)",
+   "kritiker": "k13",
+   "utfall_detalj": "överdriven"
+  },
+  {
+   "id": "k14-larare-002",
+   "utfall": "bekräftad",
+   "kommentar": "Omräknat ur data/turer: 21 lektioner, alla 21 har \"Presentationsläge\" i lesson.teacher.sv, 0 nämner \"Visa på duken\"; teacher.js:93-95 returnerar när lesson.active - exakt",
+   "kritiker": "k14",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k14-larare-005",
+   "utfall": "bekräftad",
+   "kommentar": "Förintelsen 20 steg/45 min, Kolonierna 19 steg/45 min ur data/turer - exakt",
+   "kritiker": "k14",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k15-001",
+   "utfall": "bekräftad",
+   "kommentar": "data/ui/sprak.json: en unreviewed, de/es/fr reviewed av \"Codex (DasKrokodil)\", translatedBy Claude Code, Codex; 2 231 nycklar i en/de/es/fr (sv 2 151 + 80 cat.* ur model.js)",
+   "kritiker": "k15",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k15-006",
+   "utfall": "bekräftad",
+   "kommentar": "lineage.followLabel/legend innehåller Fokus/Focus/Enfoque/Focus i alla språk och focus.exit = \"Lämna Följ\"/\"Folgen verlassen\"/\"Salir de Seguir\" - exakt citerade",
+   "kritiker": "k15",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k15-009",
+   "utfall": "rättad",
+   "kommentar": "Saknade citatöversättningar stämmer (en 33, de 2, es 7, fr 4) men nämnaren \"321\" är fel: data/citat.json har 83 citat, så 33 saknade engelska = 40 %, inte ~10 %. Fyndet är alltså allvarligare än framställt",
+   "kritiker": "k15",
+   "utfall_detalj": "rättad (nämnare)"
+  },
+  {
+   "id": "k15-015",
+   "utfall": "bekräftad delvis",
+   "kommentar": "fr: 531 krulliga/8 raka och en: 63/16 (påstått 15) stämmer; sv: ” i 30 texter, inte 89 (kan vara teckenräkning); raka \" i focus.noMatch, print.detectiveIntro, print.detectiveTeacher, teacher.prehist.p2 stämmer; tysk rak apostrof finns inte i data/ui/de.json (finns eventuellt i turdata)",
+   "kritiker": "k15",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k16-de-001",
+   "utfall": "bekräftad",
+   "kommentar": "focus.exit de = \"Folgen verlassen\" (data/ui/de.json); lineage.followLabel/legend de använder \"im Fokus\"",
+   "kritiker": "k16-de",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k16-de-002",
+   "utfall": "bekräftad",
+   "kommentar": "place.type.state de = \"Bundesstaat\" (och place.types.state \"Bundesstaaten\") för alla stater, inklusive delstater och schweiziska kantoner",
+   "kritiker": "k16-de",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k16-de-003",
+   "utfall": "bekräftad",
+   "kommentar": "Egen körning (?lang=de, 400x800): fältet \"Hoppa till år\" avvisar \"44 v. Chr.\", \"800 n. Chr.\" och \"44 v.Chr.\" med \"Geben Sie ein Jahr oder ein gültiges Datum ein.\" medan \"1066\" tas emot - trots att time.bce = \"v. Chr.\"",
+   "kritiker": "k16-de",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k16-en-001",
+   "utfall": "bekräftad",
+   "kommentar": "en play.pausesAt och teacher.shareText hänvisar till \"More › Settings\"/\"Share under More\", men menyn heter \"Menu\". Rotorsaken ligger i svenskan: sv play.pausesAt säger \"Mer › Inställningar\" men menyn heter Meny, så felet är inte en översättningsbrist",
+   "kritiker": "k16-en",
+   "utfall_detalj": "bekräftad, med rotorsak"
+  },
+  {
+   "id": "k16-en-002",
+   "utfall": "bekräftad",
+   "kommentar": "en lineage.followLabel \"Follow {name} in Focus\", lineage.legend \"can be followed in Focus\"",
+   "kritiker": "k16-en",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k16-en-006",
+   "utfall": "bekräftad",
+   "kommentar": "en jump.bceTitle och range.bceTitle = \"The year is before the Common Era (BC)\" - exakt",
+   "kritiker": "k16-en",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k16-es-001",
+   "utfall": "bekräftad",
+   "kommentar": "es lineage.followLabel \"en Enfoque\", focus.exit \"Salir de Seguir\"",
+   "kritiker": "k16-es",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k16-es-004",
+   "utfall": "bekräftad",
+   "kommentar": "es teacher.metre.p6 innehåller \"coge una cinta métrica\" (att \"coger\" är vulgärt i delar av Latinamerika är ett språkomdöme, inte kontrollerat)",
+   "kritiker": "k16-es",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k16-es-006",
+   "utfall": "bekräftad",
+   "kommentar": "es play.pausesAt \"Se cambia en Más › Ajustes\" medan menyn heter Menú och Ajustes är en post i den (se även en-001, samma rotorsak i sv)",
+   "kritiker": "k16-es",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k16-fr-001",
+   "utfall": "bekräftad",
+   "kommentar": "fr start.line \"Lisez la carte ci-dessous.\" och start.lineTap \"Touchez la carte ci-dessous.\" (rubrikraden syftar på kartan/kortet)",
+   "kritiker": "k16-fr",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k16-fr-011",
+   "utfall": "bekräftad",
+   "kommentar": "fr: 8 UI-texter med rak apostrof, 2 med raka citattecken - exakt (och 531 med krullig)",
+   "kritiker": "k16-fr",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k16-fr-012",
+   "utfall": "bekräftad",
+   "kommentar": "fr resa.won \"Il te reste {n} pièces\" och hunt.progress \"{n} continents sur {count}\" saknar pluralhantering för n=1",
+   "kritiker": "k16-fr",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k16-fr-010",
+   "utfall": "bekräftad",
+   "kommentar": "Schöningen-spannet \"337 000 ... 300 000\" står i teacher.prehist.p3 (sv och fr) och händelsen spjuten-fran-schoningen har start -334999, end -297999; kritikern flaggar rätt till historikern i stället för att ändra",
+   "kritiker": "k16-fr",
+   "utfall_detalj": "bekräftad som observation"
+  },
+  {
+   "id": "k4-formsprak-001",
+   "utfall": "bekräftad",
+   "kommentar": "16 frame-*-klasser i css/style.css (egen räkning)",
+   "kritiker": "k4",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k8-ux-tillganglighet-012",
+   "utfall": "motsagd",
+   "kommentar": "Egen körning: #y=2300 -> 2026 och #y=-999999 -> 100 000 f.Kr. utan besked stämmer. Men #y=abc blir \"Före 1325\" (startåret), inte \"1 f.Kr.\", och en rad \"Året ”abc” i länken är inte ett tal, så länken kunde inte öppnas. Globen visar startläget.\" visas (js/controllers/link-notice.js, link.badYear). Med ?y=abc (frågesträng) visas inget besked. Påståendet \"ingen notering, 1 f.Kr.\" gäller inte main",
+   "kritiker": "k8",
+   "utfall_detalj": "delvis motsagd"
+  },
+  {
+   "id": "k8-ux-tillganglighet-010",
+   "utfall": "bekräftad",
+   "kommentar": "CSS-deklarationer med typstorlek under 12 px: egen räkning 75 (font-size + font-shorthand) mot påstådda 67 - samma storleksordning",
+   "kritiker": "k8",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k5-nykomlingar-a-012",
+   "utfall": "bekräftad",
+   "kommentar": "js/controllers/labels.js:141 har hårdkodad svensk text `${n} händelser nära varandra: … Zooma in.` (aria-label) i stället för ui(); en.json har nyckeln flat.clusterLabel/cluster.listLabel för andra vägar",
+   "kritiker": "k5",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k7-nykomlingar-c-002",
+   "utfall": "bekräftad delvis",
+   "kommentar": "data/sources.json: 13 323 källposter, 7 199 med Wikipedia, 1 452 med Wikidata (kritikern 15 129/7 397/1 457 ur källregistret); av 1 034 händelser med two-sources har 749 Wikidata som ena källan, 319 exakt Wikipedia+Wikidata. Poängen (andra källan ofta Wikidata) stöds; procenttalet 62 % bygger på annan nämnare (54 % mot sources.json)",
+   "kritiker": "k7",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k9-formgivaren-001 (tillägg)",
+   "utfall": "bekräftad",
+   "kommentar": "Mono används 240 av 503 var(--f-*)-användningar (body 185, display 75) - exakt som påstått",
+   "kritiker": "k9",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k14-larare-007",
+   "utfall": "bekräftad",
+   "kommentar": "101 stegfrågor i 21 lektioner, 32 med answer (4-6: 24/25, F-3: 0/8, 7-9: 8/68) - exakt",
+   "kritiker": "k14",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k14-larare-011",
+   "utfall": "bekräftad",
+   "kommentar": "data/uppdrag.json: 12 uppdrag, 11 med lesson; teacher.huntText säger \"inte kopplat till lektionerna\" - exakt",
+   "kritiker": "k14",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k6-nykomlingar-b-010",
+   "utfall": "bekräftad",
+   "kommentar": "Egen mätning: Visste du?-romberna är 18x16 px på mobil (12 st); på dator är de 13x13 px (97 st)",
+   "kritiker": "k6",
+   "utfall_detalj": "bekräftad med nyans"
+  },
+  {
+   "id": "k7-nykomlingar-c-003",
+   "utfall": "bekräftad",
+   "kommentar": "Egen mätning: 12 romber på 18x16 px på 400x800 - exakt som påstått (Visste du?-kortets handtag 36 px h ej separat mätt)",
+   "kritiker": "k7",
+   "utfall_detalj": "bekräftad"
+  },
+  {
+   "id": "k10-slaktaren-013",
+   "utfall": "bekräftad",
+   "kommentar": "Rombstorlek: 18x16 på mobil, 13x13 på dator (egen mätning); brödtexten \"alla 18x16\" stämmer bara på mobil, rubriken säger rätt \"13x13 till 18x16\"",
+   "kritiker": "k10",
+   "utfall_detalj": "bekräftad med nyans"
+  },
+  {
+   "id": "k10-slaktaren-001 / k2-interaktion-003 (konflikt mellan kritiker)",
+   "utfall": "motsagd",
+   "kommentar": "k10 (via fas 0 m2) räknar 82/102 kontroller varav 57/69 romber vid 1280/1920 (bara ej skymda enligt elementFromPoint). k2 och egen mätning (port 8830) ger 124-125/129-130 varav 97 romber (alla synliga i fönstret; 40 av 97 skyms av en granne). Båda stämmer med sin definition, men k10:s \"-89 %/-91 %\" bygger på den smalare definitionen. Mobil 33/34 stämmer i båda.",
+   "kritiker": "k10",
+   "utfall_detalj": "motsagd i definition"
+  }
+ ],
+ "rattade": [
+  {
+   "id": "k10-slaktaren-007",
+   "utfall": "rättad",
+   "kommentar": "images/lager 8 157 738 B + skog-* 69 721 346 B = 77,9 MB, inte 78,6; 243 skog-, 400 terrang-, 63 lager-filer och 122,1 MB terräng stämmer",
+   "kritiker": "k10",
+   "utfall_detalj": "rättad (liten)"
+  },
+  {
+   "id": "k1-grafik-006",
+   "utfall": "rättad",
+   "kommentar": "Kontrast 5,12-13,4 / 1,06-2,78 / 1,02-1,81 och ΔE-värdena stämmer exakt (egen omräkning ur model.js), men det finns nio par under ΔE 26, inte sex (utöver de sex nämnda även natur/upptackter 24,9, klimat/rymden 25,2 och vetenskap/rymden 25,98)",
+   "kritiker": "k1",
+   "utfall_detalj": "rättad (liten)"
+  },
+  {
+   "id": "k5-nykomlingar-a-002",
+   "utfall": "rättad",
+   "kommentar": "Kritikern anger \"ca 17 tryck\" till första kriget för 11-åringen; hennes eget stegloggfil k5a-steg-p1.log visar att Meny>Visa>Sök>Krig(66) nås på tryck 28 och Mongolernas erövringar på tryck 29. 15-åringens \"4 tryck via lektionstur\" stämmer mot p2-loggen. Fyndet (ingen väg) står, men tryckantalet är underskattat. Personan är en agent som spelar 11-åring, inte ett användartest.",
+   "kritiker": "k5",
+   "utfall_detalj": "rättad (siffra)"
+  },
+  {
+   "id": "k15-009",
+   "utfall": "rättad",
+   "kommentar": "Saknade citatöversättningar stämmer (en 33, de 2, es 7, fr 4) men nämnaren \"321\" är fel: data/citat.json har 83 citat, så 33 saknade engelska = 40 %, inte ~10 %. Fyndet är alltså allvarligare än framställt",
+   "kritiker": "k15",
+   "utfall_detalj": "rättad (nämnare)"
+  }
+ ],
+ "motsagda": [
+  {
+   "id": "k13-003",
+   "utfall": "motsagd",
+   "kommentar": "Rubriken \"ingen jämförd tjänst gör det\" är ett negativt allmänpåstående; kritikern öppnade bara 8 sidor, Chronas, GeaCron och Timelapse gav tomma JS-skal och bedömdes ur tredjepartstext, och inget konkurrerande gränssnitt har körts. Siffran \"37 procent av globen\" (Visste du?-kortet) kunde inte spåras i fas 0-filerna (m1 anger fri glob 53,4 % med tryckprov, 74,5 % rektangelunion, 49,7 % med paneler)",
+   "kritiker": "k13",
+   "utfall_detalj": "överdriven"
+  },
+  {
+   "id": "k8-ux-tillganglighet-012",
+   "utfall": "motsagd",
+   "kommentar": "Egen körning: #y=2300 -> 2026 och #y=-999999 -> 100 000 f.Kr. utan besked stämmer. Men #y=abc blir \"Före 1325\" (startåret), inte \"1 f.Kr.\", och en rad \"Året ”abc” i länken är inte ett tal, så länken kunde inte öppnas. Globen visar startläget.\" visas (js/controllers/link-notice.js, link.badYear). Med ?y=abc (frågesträng) visas inget besked. Påståendet \"ingen notering, 1 f.Kr.\" gäller inte main",
+   "kritiker": "k8",
+   "utfall_detalj": "delvis motsagd"
+  },
+  {
+   "id": "k10-slaktaren-001 / k2-interaktion-003 (konflikt mellan kritiker)",
+   "utfall": "motsagd",
+   "kommentar": "k10 (via fas 0 m2) räknar 82/102 kontroller varav 57/69 romber vid 1280/1920 (bara ej skymda enligt elementFromPoint). k2 och egen mätning (port 8830) ger 124-125/129-130 varav 97 romber (alla synliga i fönstret; 40 av 97 skyms av en granne). Båda stämmer med sin definition, men k10:s \"-89 %/-91 %\" bygger på den smalare definitionen. Mobil 33/34 stämmer i båda.",
+   "kritiker": "k10",
+   "utfall_detalj": "motsagd i definition"
+  }
+ ],
+ "bekraftade_delvis": [
+  {
+   "id": "k10-slaktaren-002",
+   "utfall": "bekräftad delvis",
+   "kommentar": "302 filer, 60 850 rader, 4 620 298 B stämmer exakt; PROVLAGE=false (prova-bygge.js:3), GEOLOGIC_ENABLED=false (state.js:125), build-site.sh:103 kopierar alla js stämmer. 173 nåbara/130 ej nåbara inte exakt reproducerat: statisk importgraf från main.js ger 168 filer/35 986 rader, dynamiska importer bakom provlägesgrind avgör resten.",
+   "kritiker": "k10",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k10-slaktaren-005",
+   "utfall": "bekräftad delvis",
+   "kommentar": "Filstorlekar sources 3 451 665 B, routes 820 604 B (15 filer), moments 748 906, bildlager 694 630, citat 203 333, upptackt 92 680, uppdrag 33 000 stämmer; summan 6,03 MB stämmer. 14,47 MB (serverlogg) ej omräknad.",
+   "kritiker": "k10",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k10-slaktaren-012",
+   "utfall": "bekräftad delvis",
+   "kommentar": "1 609 händelser med bild, images/events 141 271 538 B stämmer; 572/1 037-uppdelningen ej omräknad",
+   "kritiker": "k10",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k1-grafik-004",
+   "utfall": "bekräftad delvis",
+   "kommentar": "725/1082=67 % på 12 px, 73 % under 14 px stämmer, 14 storlekar mobil, 75 font-size-deklarationer i style.css stämmer. Men påståendet \"inget under 12 px utom en 9,5-pixels rubrik\" gäller inte datorn: audit-dator har 15 textnoder under 12 px (11 px x8, 11,5 x2, 10,5 x2, 9,5 x3)",
+   "kritiker": "k1",
+   "utfall_detalj": "bekräftad, med en brist"
+  },
+  {
+   "id": "k3-rorelse-003",
+   "utfall": "bekräftad delvis",
+   "kommentar": "Alla nio glapp över 2 s (6 286 ... 2 028 ms) stämmer mot jsonl; slump i js/figurer-yta.js rad 7 stämmer. \"403 anrop yta()\" kunde inte återskapas: grep ger 538 anrop (499 unika namn)",
+   "kritiker": "k3",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k4-formsprak-003",
+   "utfall": "bekräftad delvis",
+   "kommentar": "Färgliteraler i figurkoden: egen räkning 4 162 (3 270 unika) mot 4 276 (3 377) påstått - samma storleksordning; \"övrig JS\" 183 unika mot påstått 72 (annan filavgränsning), kvoten 15-45x gäller i båda. Figurerna syns inte i produktion (kritikern säger det själv)",
+   "kritiker": "k4",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k7-nykomlingar-c-001",
+   "utfall": "bekräftad delvis",
+   "kommentar": "Skärmtexten stämmer och räkneexemplen (4 493+2 074+67+52=6 686 mot 5 944; 1 064+176=1 240 mot 1 116) är riktiga, men slutsatsen \"motsäger sig själva\" är för stark: sidan säger själv att en källa kan höra till flera grupper, så grupperna kan överlappa. \"Religioner 0 källor · 67 uppgifter\" är däremot en verklig oklarhet. Orsaken är märkt GISSAD av kritikern.",
+   "kritiker": "k7",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k8-ux-tillganglighet-004",
+   "utfall": "bekräftad delvis",
+   "kommentar": "Egen körning: med #y=1325 i adressen (Händelser på) kommer år-rutan som Tab-stopp 20 och Meny som 25 (som påstått), men på en ren start (?lang=sv, Händelser av) är årtalet stopp 2 och Meny stopp 7: markörerna ligger bara före när markörlagret är på. Kritikern beskriver det som \"från sidans början\" utan att nämna villkoret. Inget main-landmärke (0) stämmer.",
+   "kritiker": "k8",
+   "utfall_detalj": "bekräftad med förbehåll"
+  },
+  {
+   "id": "k15-015",
+   "utfall": "bekräftad delvis",
+   "kommentar": "fr: 531 krulliga/8 raka och en: 63/16 (påstått 15) stämmer; sv: ” i 30 texter, inte 89 (kan vara teckenräkning); raka \" i focus.noMatch, print.detectiveIntro, print.detectiveTeacher, teacher.prehist.p2 stämmer; tysk rak apostrof finns inte i data/ui/de.json (finns eventuellt i turdata)",
+   "kritiker": "k15",
+   "utfall_detalj": "bekräftad delvis"
+  },
+  {
+   "id": "k7-nykomlingar-c-002",
+   "utfall": "bekräftad delvis",
+   "kommentar": "data/sources.json: 13 323 källposter, 7 199 med Wikipedia, 1 452 med Wikidata (kritikern 15 129/7 397/1 457 ur källregistret); av 1 034 händelser med two-sources har 749 Wikidata som ena källan, 319 exakt Wikipedia+Wikidata. Poängen (andra källan ofta Wikidata) stöds; procenttalet 62 % bygger på annan nämnare (54 % mot sources.json)",
+   "kritiker": "k7",
+   "utfall_detalj": "bekräftad delvis"
+  }
+ ],
+ "urval_omrakning": [
+  {
+   "dokument": "Måttstocken",
+   "siffra": "Händelser som visas: 4 365 (4 366 minus en draft)",
+   "pastatt": "4 365",
+   "egen_omrakning": "4 365",
+   "dom": "stämmer"
+  },
+  {
+   "dokument": "Måttstocken",
+   "siffra": "Krig 661 = 15,1 % av alla",
+   "pastatt": "661 / 15,1 %",
+   "egen_omrakning": "661 / 15,1 %",
+   "dom": "stämmer"
+  },
+  {
+   "dokument": "Måttstocken",
+   "siffra": "major 501, top 54, unionen 508, significance 123, båda 41, union 590",
+   "pastatt": "501/54/508/123/41/590",
+   "egen_omrakning": "501/54/508/123/41/590",
+   "dom": "stämmer"
+  },
+  {
+   "dokument": "Måttstocken",
+   "siffra": "reach local 125; med bild 1 609; med wikidata-fält 1 615",
+   "pastatt": "125/1 609/1 615",
+   "egen_omrakning": "125/1 609/1 615",
+   "dom": "stämmer"
+  },
+  {
+   "dokument": "Måttstocken",
+   "siffra": "Krigsandel av de markerade (major/top): 33,9 %",
+   "pastatt": "33,9 %",
+   "egen_omrakning": "33,9 % (172 av 508)",
+   "dom": "stämmer"
+  },
+  {
+   "dokument": "Måttstocken",
+   "siffra": "Händelser med significance/major/top per kategori (krig 202, civilisationer 202, kultur 47, religion 43, människan 30, ekonomi 16, vetenskap 16, hälsa 11, katastrofer 10, upptäckter 8, klimat 2, rymden 2, natur 1, sport 0, barn 0)",
+   "pastatt": "som angivet",
+   "egen_omrakning": "identiskt för alla 15",
+   "dom": "stämmer"
+  },
+  {
+   "dokument": "Måttstocken",
+   "siffra": "Antal källor per händelse: 1 källa 907, 2 källor 2 142",
+   "pastatt": "907 / 2 142",
+   "egen_omrakning": "907 / 2 142",
+   "dom": "stämmer"
+  },
+  {
+   "dokument": "Måttstocken",
+   "siffra": "Wikipedia-mått finns för 1 512 händelser; median språk alla 31; significance 74; major/top 36; krig 24; kultur 39",
+   "pastatt": "1 512/31/74/36/24/39",
+   "egen_omrakning": "1 512/31/74,5/36/24/39 (ur wd_sitelinks.json)",
+   "dom": "stämmer (74,5 avrundat)"
+  },
+  {
+   "dokument": "Måttstocken",
+   "siffra": "Spearman major/top mot antal Wikipedia-språk: 0,042",
+   "pastatt": "0,042",
+   "egen_omrakning": "0,042 (egen rangkorrelation på 1 512 par)",
+   "dom": "stämmer"
+  },
+  {
+   "dokument": "Måttstocken",
+   "siffra": "Krig som enheter: 66 paraplyer, 378 delhändelser (partOf), 217 fristående = 283 enheter",
+   "pastatt": "66/378/217/283",
+   "egen_omrakning": "66/378/217/283",
+   "dom": "stämmer"
+  },
+  {
+   "dokument": "Utslaget",
+   "siffra": "Markörer på globen: 3 893 = 4 365 - 324 dolda delhändelser - 148 personer",
+   "pastatt": "3 893",
+   "egen_omrakning": "3 893 (regel: partOf dolt utom top; kind person dolt)",
+   "dom": "stämmer"
+  },
+  {
+   "dokument": "Utslaget",
+   "siffra": "Krigsmarkörer 336 = 8,6 % av 3 893",
+   "pastatt": "336",
+   "egen_omrakning": "337 enligt datan, 336 när den ena händelsen utan location räknas bort",
+   "dom": "stämmer (±1 förklarat)"
+  },
+  {
+   "dokument": "Utslaget",
+   "siffra": "Krig, världsdelsfördelning i datan 28/34/13/17/7 % och på globen 31/32/15/17/5 %",
+   "pastatt": "28/34/13/17/7 och 31/32/15/17/5",
+   "egen_omrakning": "28/34/13/17/7 och 31/32/15/17/5 (tools/tackningsrapport.py region())",
+   "dom": "stämmer"
+  },
+  {
+   "dokument": "Utslaget",
+   "siffra": "Vid ett exakt år: median 49 markörer, högst 81 (1350); 68 vid 1066 och 80 vid 1325 enligt webbläsaren",
+   "pastatt": "49 / 81 (1350) / 68 / 80",
+   "egen_omrakning": "49 / 82 (1350) / 68 / 80 (enkel modell: start<=år<=slut på synliga händelser)",
+   "dom": "stämmer (82 mot 81 = en händelse utan location)"
+  },
+  {
+   "dokument": "Utslaget",
+   "siffra": "Visste du?-kort: 106, varav 69 korsar minst två av åtta teman (kritikerns mappning)",
+   "pastatt": "69 av 106",
+   "egen_omrakning": "69 av 106 (70 av 15 kategorier)",
+   "dom": "stämmer"
+  },
+  {
+   "dokument": "Utslaget",
+   "siffra": "Kategorin Människans ursprung / klimat etc.: antal per kategori (t.ex. 908, 772, 661, 333, 304, 298, 167, 165, 150, 148, 131, 122, 112, 80, 14)",
+   "pastatt": "som angivet",
+   "egen_omrakning": "identiskt",
+   "dom": "stämmer"
+  }
+ ],
+ "tackning": {
+  "metod": "Fas 0:s täckningslista = rader i f0/a1..a8 (3 168). Jag räknade bort 1 134 mallrader (614 kartskivor, 483+16 3D-figurer, 21 väsen) och fick 2 034 substantiva rader. Matchade rad mot alla kritikers fynd, täckning, provat och md-text. Matchningen är mekanisk och därför bara en indikator: LÖS = något distinkt ord ur radens namn, filnamn ur finns_i eller radens id förekommer; STRIKT = bara radens id eller filnamn ur finns_i förekommer.",
+  "rader_totalt": 3168,
+  "mallrader_bortraknade": 1134,
+  "substantiva_rader": 2034,
+  "los_traffade": 1836,
+  "los_ej_traffade": 198,
+  "strikt_traffade": 1138,
+  "strikt_ej_traffade": 896,
+  "per_omrade_los_ej": {
+   "a1": 1,
+   "a2": 24,
+   "a3": 34,
+   "a4": 41,
+   "a5": 0,
+   "a6": 2,
+   "a7": 90,
+   "a8": 6
+  },
+  "per_omrade_strikt_ej": {
+   "a1": 105,
+   "a2": 136,
+   "a3": 244,
+   "a4": 189,
+   "a5": 6,
+   "a6": 28,
+   "a7": 134,
+   "a8": 54
+  },
+  "js_filer": 302,
+  "js_filer_namnda_av_nagon_kritiker": 93,
+  "bevisreferenser": 853,
+  "bevisreferenser_som_saknar_fil": 3
+ },
+ "ej_tackta_rader_lost_exempel": [
+  "a3 T-017..T-022 snabbhoppsknapparna (500 f.Kr.-1000 ... Idag), T-137/T-138 skalknapparna, T-165..T-173 spelknappens lägen och fartvalen (1/5/25/100 år/s), T-175..T-177 stegupplösning: bedömda globalt av k2 och k3 (uppspelning 1, 25, 100 år/s) men ingen rad har egen bedömning; ingen mätte 100 år/s på riktig GPU",
+  "a4 Samtidigt-knappen, Händelser-växeln, Stäng (x) i Samtidigt, världsdelsflikarna, \"Visa N till\", Börja här-lapp, händelsemarkörens medalj: täcks i praktiken av k2/k5/k6 men utan egen bedömning per kontroll",
+  "a2 kategoriknapparna (Natur, Krig, Sport, Hälsa, Barn), lagertyp tur, mek.z-ordning, mek.tända-släcka: ingen kritiker bedömde ritordning (Z) eller att barn-kategorin (14 händelser) går att välja",
+  "a6 ?ar= (Ditt år-länk), ?lang= i adressen; a4 URL-tillstånd (hash) som helhet: bara k8 provade tre y-värden",
+  "a7 75 UI-ikoner (ikon: anchor, ankh, aquila ... ) och 4 bildstilar: k1 tittade på sprite-filen (26 ikoner) men ingen granskade de 75 kart- och rikesikonerna var för sig (igenkännbarhet, 12 px)"
+ ],
+ "tunna_rutor": [
+  {
+   "ruta": "Service worker, cache, offline, installerbarhet (PWA)",
+   "kritiker": 0,
+   "skal": "Ingen kritiker nämner det; sidan har ingen offlinebedömning alls",
+   "prioritet": "hög"
+  },
+  {
+   "ruta": "Riktig GPU, riktig telefon och projektor (3D, animation, bildfrekvens, laddtid)",
+   "kritiker": 0,
+   "skal": "Alla rörelse- och prestandamätningar är gjorda i programvaru-GL i molnet (k3, k4, k9 säger det själva). Ingen siffra om bildfrekvens eller laddtid kan tas som mått på verkligheten",
+   "prioritet": "hög"
+  },
+  {
+   "ruta": "Skärmläsare (VoiceOver, TalkBack, NVDA) och tangentbord med riktig hjälpmedelsprogramvara",
+   "kritiker": 1,
+   "skal": "k8 (och k2 delvis) provade bara DOM, aria och Tab; alla övriga skriver \"ej provat\"; 31 aria-live-regioner nämns men ingen lyssnade",
+   "prioritet": "hög"
+  },
+  {
+   "ruta": "Översatta händelsetexter (summary, note) på de, es, fr, en",
+   "kritiker": 1,
+   "skal": "Cirka 76 400 textobjekt per språk i data/; k16-kritikerna läste gränssnittet (2 231 nycklar) och k16-de sökte bara känsliga ord i händelsedata. Ingen läste en slumpmässig uppsättning översatta händelser mot svenskan",
+   "prioritet": "hög"
+  },
+  {
+   "ruta": "Händelsebilder (1 609 st, 141 MB) och bildtexter, licensrader",
+   "kritiker": 2,
+   "skal": "k10 mätte vikten och k4 räknade bildslag (1 576 historiska, 33 AI); ingen tittade på ett urval bilder för passform mot texten, kvalitet på mobil eller bildtexternas kvalitet",
+   "prioritet": "medel"
+  },
+  {
+   "ruta": "Månvy, QR-dialog, Dagens fråga, Affisch (affisch-a.html), Regionvy (#1641), Släktträd, Artjämförelse",
+   "kritiker": "3-5 (mest som listrader i k10/k11)",
+   "skal": "Nämns i hänvisningar men saknar egen skärmbild och interaktionsprov hos någon granskare utom k4 (affisch) och k8 (QR/Quiz)",
+   "prioritet": "medel"
+  },
+  {
+   "ruta": "Lektionsläge genomspelat som elev och som lärare (projektor 1920x1080, platt skola)",
+   "kritiker": "k14 (text), k7 (1280x720 telefon+projektor)",
+   "skal": "Ingen spelade en hel lektion (14-20 steg) igenom med stegfrågor, exit ticket och svarsblad på projektor och mobil och mätte tiden mot de angivna 30/45 minuterna",
+   "prioritet": "medel"
+  },
+  {
+   "ruta": "Felvägar: tomma vyer, trasiga länkar, tomt sökresultat, nätverksfel, JS avstängt, långsamt nät",
+   "kritiker": "k8 (länkar), k5 (sökrutan)",
+   "skal": "a4 har 15 tomvy- och 4 trasig-vy-rader och a7 18 till; fas 1:s t5 tog slump/trasigt, men i fas 2 är bara 12 av 19 kritiker nära. Ingen testade fel när data/*.json inte hämtas",
+   "prioritet": "medel"
+  },
+  {
+   "ruta": "Serverfunktionen functions/api/feedback.js och Skicka förslag från början till slut",
+   "kritiker": 1,
+   "skal": "Bara k8 provade formuläret (liggande telefon); ingen skickade ett förslag, kontrollerade felmeddelanden eller tillståndet efter sändning (CLAUDE.md: dirigenten granskar functions/)",
+   "prioritet": "låg (granskas av dirigenten)"
+  },
+  {
+   "ruta": "Jordens läge (geologisk tid, avstängt i produktion) och 26 provlägen",
+   "kritiker": "k10, k4, k12, k3",
+   "skal": "Bedömda som kod/dev, inte som produkt; i produktion är de av (GEOLOGIC_ENABLED=false, PROVLAGE=false), så de bör prioriteras lägre än ytor som visas",
+   "prioritet": "låg"
+  },
+  {
+   "ruta": "Äldre webbläsare och språk i webbläsaren (Safari iOS, Firefox, auto-språkval)",
+   "kritiker": 0,
+   "skal": "Alla prov i Chromium/Playwright (k5 provade en engelsk locale). Safari/iOS och Firefox är inte provade av någon",
+   "prioritet": "medel"
+  },
+  {
+   "ruta": "Ljud, musik och Tidsresenärens ljudeffekter",
+   "kritiker": "k3 nämner, ingen bedömer",
+   "skal": "k3 skriver själv \"kan inte bedömas av agent\"",
+   "prioritet": "låg"
+  }
+ ],
+ "tunna_kritiker": [
+  {
+   "kritiker": "k5, k6, k7 (Nykomlingarna A/B/C) och k12 (Redaktören)",
+   "problem": "tackning-fältet har bara yta och bedomt/bedomd: \"ja\" (i k5 \"ja (sett)\"), alltså ett kryss utan omdöme per yta (medianlängd 2-7 tecken på bedömningen). Det går inte att se vad som sågs bra eller dåligt på en yta utan att läsa fynden",
+   "atgard": "Låt dem fylla i \"bedömt: vad, resultat: bra/fynd-id\" i uppföljningen"
+  },
+  {
+   "kritiker": "k16-en",
+   "problem": "tackning är bara en lista med strängar (inget bedömt- eller bevisfält); formatet avviker från övriga 18",
+   "atgard": "normalisera schemat"
+  },
+  {
+   "kritiker": "k16-en, k9, k10 (fyndlistor)",
+   "problem": "k16-en-019 är ett \"fynd\" som säger \"inga fynd\", k9-007 är en lista över sådant som inte provats, k9-002/003/004 är designförslag och k10-027 en metarad: sex poster i fyndlistorna är inga fynd",
+   "atgard": "flytta bort icke-fynd före syntesen så att de inte räknas som brister"
+  },
+  {
+   "kritiker": "ingen enskild kritiker skrev bara \"ser bra ut\"",
+   "problem": "Alla 19 har fyllt tackning (11-21 rutor), men ingen har separat fält för funktioner: ytor och funktioner ligger blandade i samma lista",
+   "atgard": "lägg till \"funktioner\" som eget fält vid uppföljning"
+  }
+ ],
+ "icke_fynd_i_fyndlistor": [
+  "k16-en-019",
+  "k9-007",
+  "k9-002",
+  "k9-003",
+  "k9-004",
+  "k10-027"
+ ],
+ "pa_lasbarhet": {
+  "art_stavfel": "6 fynd har art \"uppmatt\" i stället för \"uppmätt\" (k14 x5, k16-es x1); ett filter på \"uppmätt\" tappar dem",
+  "saknade_bevisfiler": [
+   "k12-redaktoren-004 (m5.txt)",
+   "k12-redaktoren-012 (m17.txt)",
+   "k3-rorelse-011 (css-rorelse.txt)"
+  ],
+  "dubbletter": "Samma fynd står hos flera kritiker: Sök tre nivåer ned (k2-006, k5-003, k6-001, k8-005, k11-005, k13-002), fokusfälla (k2-002, k8-002), Fokus-ordet (k15-006, k16-de/en/es/fr), kortskinn (k1-001, k4-001, k9-001), romber (k6-010, k7-003, k10-013). De 301 fynden är alltså inte 301 olika brister"
+ },
+ "palitlighet": [
+  {
+   "kritiker": "k1 Grafik",
+   "betyg": "HÖG",
+   "skal": "Sju av sju stickprov stämmer på siffran (audit-summor, CSS-räkningar, kontraster, ΔE exakt). Två små brister: nio, inte sex, kategoripar under ΔE 26, och \"inget under 12 px\" gäller bara mobilen (15 textnoder under 12 px på dator). Värderingar (\"leksak\") är omdömen, inte mätning."
+  },
+  {
+   "kritiker": "k2 Interaktion",
+   "betyg": "HÖG",
+   "skal": "Tre av tre reproducerade i egen körning, tabellerna (23/32/0 utanför dialog) exakt lika. Tillbaka-bugg bekräftad."
+  },
+  {
+   "kritiker": "k3 Rörelse",
+   "betyg": "HÖG på siffror, MEDEL på relevans",
+   "skal": "Alla fyra stickprov stämmer (126 animationer, 3 601 s, 24 slag median 4,25 bilder/s). Men allt gäller dev-läget ?prova=animationer och är mätt i programvaru-GL, vilket kritikern själv säger. En siffra (403 anrop yta()) gick inte att återskapa (538)."
+  },
+  {
+   "kritiker": "k4 Formspråk",
+   "betyg": "HÖG",
+   "skal": "Tre av tre stämmer; färgliteralerna i figurkoden avviker 3-4 % mellan egen räkning och påstående, kvoten mot övrig kod håller. Säger själv att 3D-figurerna inte syns i produktion."
+  },
+  {
+   "kritiker": "k5 Nykomlingar A",
+   "betyg": "MEDEL",
+   "skal": "Personorna är en agent som spelar 11- och 15-åring, inte användartest. Ett tryckantal är fel (17 mot 28-29 enligt egen logg). Övrigt stämmer; en bugg (hårdkodad svensk aria-text) bekräftad i koden."
+  },
+  {
+   "kritiker": "k6 Nykomlingar B",
+   "betyg": "MEDEL-HÖG",
+   "skal": "Zoom 150 %-bilden och Stor text-gränsen (900 px) bekräftade; rombstorlek stämmer på mobil. Agent-persona."
+  },
+  {
+   "kritiker": "k7 Nykomlingar C",
+   "betyg": "MEDEL-HÖG",
+   "skal": "Siffrorna är avlästa riktigt, men slutsatsen \"motsäger sig själva\" är för stark (grupper kan överlappa) och 62 %-andelen bygger på annan nämnare än sources.json."
+  },
+  {
+   "kritiker": "k8 UX/tillgänglighet",
+   "betyg": "HÖG, med ett felaktigt fynd",
+   "skal": "Fyra stickprov: 001 exakt, 004 stämmer bara med markörlagret på (ej \"från sidans början\"), 010 stämmer i storleksordning, 012 delvis fel: #y=abc blir startåret 1325 med ett besked i dag, inte 1 f.Kr. utan besked."
+  },
+  {
+   "kritiker": "k9 Formgivaren",
+   "betyg": "HÖG",
+   "skal": "Mätningar exakta (6 725 rader, 240 mono av 503, ΔE 15,6/8,9); skisserna ger 0 knappar under 44 px och ingen sidoscroll. Förslagen A/B/C är design, inte fynd. Före-sidan är en efterbildning (säger det själv)."
+  },
+  {
+   "kritiker": "k10 Slaktaren",
+   "betyg": "HÖG på räkning, förslagen är omdömen",
+   "skal": "Nio stickprov: nästan allt stämmer (302/60 850/4,62 MB, 22/33/8 teman/turer/förval, 12 bildlager). Fel: 77,9 MB, inte 78,6; 173-nåbara-filerna gick inte att återskapa exakt; 82/102 kontroller bygger på en smalare definition än k2:s 124/129."
+  },
+  {
+   "kritiker": "k11 Informationsarkitekten",
+   "betyg": "HÖG",
+   "skal": "Tre av tre exakta (111 val, 20,8 % täckning, 69 av 106 kort)."
+  },
+  {
+   "kritiker": "k12 Redaktören",
+   "betyg": "HÖG",
+   "skal": "Fyra av fyra exakta på ord- och nyckeltal; tre bevisfiler hänvisas till men saknas (m5, m17, css-rorelse). Rubriken \"20 procent över 40 ord\" är tvetydig men siffran stämmer."
+  },
+  {
+   "kritiker": "k13 Benchmarkaren",
+   "betyg": "LÅG-MEDEL",
+   "skal": "Ingen konkurrent kördes; Chronas, GeaCron och Timelapse gav tomma skal. 4 av 10 fynd är gissat. Rubriken \"ingen jämförd tjänst gör det\" är ett negativt allmänpåstående utan stöd; \"37 %\" och \"116 quizrader\" gick inte att spåra. Seterra-uppgiften (12 språk, 400+ quiz) stämde."
+  },
+  {
+   "kritiker": "k14 Läraren",
+   "betyg": "HÖG",
+   "skal": "Fyra av fyra exakta (21 lektioner, 101 frågor, 32 med facit, 11 av 12 uppdrag)."
+  },
+  {
+   "kritiker": "k15 Språkgranskaren",
+   "betyg": "MEDEL-HÖG",
+   "skal": "Kärnfynden stämmer (Fokus, Följ, sprak.json, apostrofer). Två felaktiga siffror: nämnaren 321 (verkligen 83 citat, vilket gör luckan 40 % i stället för ~10 %) och 89 svenska ” (30)."
+  },
+  {
+   "kritiker": "k16-de Tyska",
+   "betyg": "HÖG",
+   "skal": "Tre av tre reproducerade, inklusive årtalsrutan som avvisar \"44 v. Chr.\" i egen körning."
+  },
+  {
+   "kritiker": "k16-en Engelska",
+   "betyg": "HÖG",
+   "skal": "Tre av tre stämmer; rotorsaken till \"More\" är att den svenska källsträngen själv säger \"Mer\" medan menyn heter Meny (ingen översättningsbrist)."
+  },
+  {
+   "kritiker": "k16-es Spanska",
+   "betyg": "MEDEL-HÖG",
+   "skal": "Textfynden bekräftade; omdömen om språkbruk (coger, regionala ord) kan jag inte avgöra och de är obelagda utan modersmålsläsare."
+  },
+  {
+   "kritiker": "k16-fr Franska",
+   "betyg": "HÖG",
+   "skal": "Fyra av fyra textfynd stämmer; språkomdömen (idiom, tu/vous-bruk) ej verifierade av mig."
+  }
+ ],
+ "slutsats": "Siffrorna är genomgående pålitliga: av 74 stickprov stämde 57 exakt, 10 delvis, 4 hade en rättningsbar siffra och 3 var motsagda eller överdrivna. Inget stickprov visade påhittade siffror eller bevis som saknas, men tre fynd (k8-012, k13-003, k5-002) bör rättas före syntes och k13 bör inte användas som underlag för \"unikt\" utan ny körning. Täckningen är bred på ytor men tunn på verkliga enheter (GPU, skärmläsare, Safari), översatta händelsetexter och felvägar."
+}

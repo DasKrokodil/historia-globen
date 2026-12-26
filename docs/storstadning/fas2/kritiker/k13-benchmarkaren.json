@@ -1,0 +1,313 @@
+{
+ "fynd": [
+  {
+   "id": "k13-001",
+   "titel": "Fyra parallella ingångar (22 lager, 8 förval, 22 teman, 33 turer) mot konkurrenternas en eller två",
+   "allvar": 2,
+   "omrade": "Innehållsval, teman, turer",
+   "beskrivning": "Jämförda tjänster ger besökaren ett enda sätt att styra: OpenHistoricalMap ett datumreglage, Gapminder ett reglage plus play och val av länder, Google Earth Timelapse en sökruta plus fem guidade turer. Vi har fyra överlappande sätt att välja vad man ser, och 33 turer och 22 teman mot Timelapses fem noga gjorda turer. Fas 0 uppmätte att listorna är långa (turlistan 2 052 px mot 686 synliga). Det är sannolikt det som gör att en ny besökare inte vet var man börjar.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "art": "sett",
+   "forslag": "Slå ihop teman och turer till en enda lista 'Berättelser' med högst 6-8 flaggskeppsturer, och ta lager och förval ur första nivån (de blir 'Egen vy' för den som vill). Låt en ny besökare mötas av en berättelse, inte av en meny. Vilka turer som behålls väljs på kvalitet och källtäckning, inte på antal.",
+   "tar_bort_tva": [
+    "Temapanelen som egen meny (innehållet går in i berättelserna)",
+    "De 8 förvalen som egen meny (de blir tre-fyra berättelsestarter eller tas bort)"
+   ]
+  },
+  {
+   "id": "k13-002",
+   "titel": "Sök ligger tre nivåer ner; konkurrenterna har sökruta eller reglage synligt",
+   "allvar": 2,
+   "omrade": "Start, sök, kontroller",
+   "beskrivning": "Timelapse har en sökruta för att hoppa till plats direkt (öppnad: Googles blogg). OpenHistoricalMap har tidsreglaget synligt nere till höger och minns senaste datum. Histography visar all historia som en stapel. Hos oss ligger sök tre nivåer ner (Meny > Visa > Sök), 82 synliga kontroller på dator och 33 på mobil varav 14 under 44 px (fas 0, uppmätt), och sök på 'Rom' ger Rumänien före staden.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "art": "sett",
+   "forslag": "Gör sök till en synlig ruta på första nivån på alla skärmstorlekar, och sortera träffar efter hur nära namnet ligger sökordet. Minska startvyn till glob, tidsreglage, sök och en knapp för berättelser; allt annat bakom en enda meny.",
+   "tar_bort_tva": [
+    "Undermenyn Visa som mellannivå",
+    "Minst fem synliga kontroller på startskärmen (kandidater: de som ligger i fas 0:s lista över dubbla vägar)"
+   ]
+  },
+  {
+   "id": "k13-003",
+   "titel": "Det unika (samtidighet) är gömt i 106 fun facts och ett kort; ingen jämförd tjänst gör det",
+   "allvar": 1,
+   "omrade": "Produktens kärna: Samtidigt, Visste du?",
+   "beskrivning": "Ingen av de öppnade eller sökta tjänsterna (Histography, Chronas, OpenHistoricalMap, ORBIS, Timelapse, Gapminder, OWID) lyfter fram oväntad samtidighet över platser. Histography visar täthet över tid utan geografi; Chronas och OpenHistoricalMap visar läget vid ett år men ger ingen berättelse om det oväntade; ORBIS svarar på en praktisk fråga. Det är därför vår enda riktigt egna sak. Hos oss tar den sig uttryck som 106 fun facts, ett Samtidigt-panel och ett Visste du?-kort som täcker 37 procent av globen och stoppar uppspelningen (fas 0, uppmätt). Gissat: att besökare inte uppfattar detta som produktens poäng.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-sokresultat.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "art": "sett",
+   "forslag": "Gör samtidighet till huvudgesten: peka på en händelse och få 'samtidigt i världen' som en kort, källbelagd rad på globen (ORBIS-lik: en fråga, ett svar), utan att täcka globen. Mät i en pilot om första besöket förstår poängen.",
+   "tar_bort_tva": [
+    "Visste du?-kortet som helskärmsliknande kort som pausar uppspelningen (ersätts av en rad)",
+    "Minst två av de lager som inte bidrar till samtidighet (se k13-005)"
+   ]
+  },
+  {
+   "id": "k13-004",
+   "titel": "Källpolicyn är unik men syns inte som funktion; OWID visar källa och citering på varje vy",
+   "allvar": 3,
+   "omrade": "Källor, delning",
+   "beskrivning": "Histography bygger på Wikipedia utan egen kontroll ('Based on Wikipedia'), Chronas bygger på användarbidrag där noggrannheten beror på bidragsgivare (outilstice). Hos oss har alla 4 366 händelser minst en källa (3 331 source-checked, 1 034 two-sources; uppmätt ur data/events.json). OWID visar källa under varje diagram och en länk 'Learn more about this data' med citeringsanvisning samt delning av en arkiverad, oföränderlig version. Hos oss ligger källorna i en helskärmsdialog med lång statistik före själva källorna (fas 0).",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "art": "sett",
+   "forslag": "Visa källan som en rad i detaljvyn (en klickbar länk) och lägg till 'Citera den här vyn' som kopierar en stabil länk med år, plats och händelse samt källorna. Korta Om källorna till källlistan; statistiken in i en fotnot.",
+   "tar_bort_tva": [
+    "Statistikavsnittet före källorna i Om källorna",
+    "En av de två vägarna till källor (detaljvy och helskärmsdialog visar samma sak)"
+   ]
+  },
+  {
+   "id": "k13-005",
+   "titel": "Gränser, riken och Gammal karta konkurrerar med projekt som har större gemenskap och som kostar oss krasch",
+   "allvar": 2,
+   "omrade": "Lager: riken, gränser, Gammal karta, Upptäcktsresor",
+   "beskrivning": "Chronas, OpenHistoricalMap och GeaCron arbetar med politiska gränser över tid; OHM har ett datumreglage från 4000 f.Kr. och en gemenskap som underhåller data, Chronas anger över 50 miljoner datapunkter och cirka 6 000 bidragsgivare (outilstice, ej verifierat av mig). Vår Gammal karta och Upptäcktsresor fryser sidan i 50-60 s (F-01, uppmätt i fas 1) och 735 rikesfiler är dyra att källbelägga. Gissat: att våra gränser är sämre än deras; jag har inte jämfört vyerna sida vid sida (ej provat, ingen webbläsare).",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-sokresultat.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "art": "gissat",
+   "forslag": "Pröva att ta bort Gammal karta och Upptäcktsresor som lager (de orsakar F-01) och länka i stället till OpenHistoricalMap för gränser. Behåll riken bara där de behövs för samtidighet och berättelser. Kräver ett beslut om vad globen ska vara: samtidighet, inte atlas.",
+   "tar_bort_tva": [
+    "Lagret Gammal karta",
+    "Lagret Upptäcktsresor"
+   ]
+  },
+  {
+   "id": "k13-006",
+   "titel": "Quiz och spel är en klen kopia av Seterra som har 300-400 quiz på 12 språk",
+   "allvar": 3,
+   "omrade": "Quiz, lektioner, spel",
+   "beskrivning": "Seterra (öppnad) har kartquiz i många regioner, 12 gränssnittsspråk inklusive svenska, utskrivbara versioner och appar; enligt sökresultat 300+ quiz, lär- och quizläge och egna quiz. Vår quiz.json har 116 härledda quizrader (fas 0). Vi kan inte vinna på bredd i geografiquiz. Gissat: att besökare använder vårt quiz; ingen användningsdata finns.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-sokresultat.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "art": "sett",
+   "forslag": "Ta bort fristående quiz och spel; behåll bara en enda fråga i varje berättelse ('Vad hände samtidigt?') eftersom det är det Seterra inte kan. Länka till Seterra för geografiträning.",
+   "tar_bort_tva": [
+    "Fristående quizpanel och quiz.json",
+    "Spel och provlägen som inte stöder berättelser"
+   ]
+  },
+  {
+   "id": "k13-007",
+   "titel": "Två skilda tidsdomäner och två reglage mot en enda skalbar tidsaxel hos Histography och OHM",
+   "allvar": 3,
+   "omrade": "Tid, tidslinje",
+   "beskrivning": "Histography har en nedre stapel vars storlek ändras för att gå från decennier till miljoner år (öppnad) och OHM ett reglage med justerbart intervall, minne av senaste datum och animering i synligt intervall (öppnad). Vi har två domäner (år i människans läge, miljoner år i jordens läge) som byter ut tur, lektion, fokus och intervall vid byte, två tidsreglage, ett tidsintervall och Hoppa till år (F-02: 431 px hög i liggande telefon). Gissat: att besökare uppfattar dubbla reglage som förvirrande; ej provat med användare.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "art": "gissat",
+   "forslag": "Undersök en enda zoombar tidsaxel i stället för två domäner. Kostnaden är stor eftersom arkitekturbeslut 3 ändras; ta därför först bort intervallet och de två reglagen och mät om något saknas. Behåll Hoppa till år som en enkel ruta.",
+   "tar_bort_tva": [
+    "Det andra tidsreglaget",
+    "Tidsintervallet som separat funktion"
+   ]
+  },
+  {
+   "id": "k13-008",
+   "titel": "Uppspelningen stannar själv; Gapminder låter spela och tona ut det som inte är valt",
+   "allvar": 3,
+   "omrade": "Uppspelning, fokus",
+   "beskrivning": "Gapminders bubbeldiagram har ett reglage och play, och man kan välja länder så att övriga tonas ned (sökresultat, ej öppnat i sig). Hos oss pausar uppspelningen själv vid Visste du?-kort och kortet täcker 37 procent av globen; ikonen visar play medan en andra knapp Fortsätt finns (fas 0). Dessutom har vi 126 animationer och 483 3D-figurformer, och riktig bildfrekvens går inte att bedöma i programvaru-GL.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-sokresultat.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "art": "sett",
+   "forslag": "Låt uppspelningen aldrig stanna av sig själv; visa fun facts som en rad som glider förbi. Lägg till 'följ en plats': välj en region så tonas resten ned medan tiden går. Det stöder samtidighet utan nya paneler.",
+   "tar_bort_tva": [
+    "Automatisk paus vid Visste du?-kort",
+    "Knappen Fortsätt (finns bara på grund av pausen)"
+   ]
+  },
+  {
+   "id": "k13-009",
+   "titel": "Fem gränssnittsspråk med 2 151 nycklar var kostar mer än de jämförda tjänsterna lägger ned",
+   "allvar": 4,
+   "omrade": "Språk",
+   "beskrivning": "Chronas är engelska med franska i inställningar (outilstice), Histography och ORBIS är engelskspråkiga (öppnade) och har ändå en publik; Seterra har 12 språk men innehållet är enkelt namnlistor. Vi har 2 151 gränssnittsnycklar på fem språk och fas 1 hittade åtta fynd om hårdkodad svenska. Kostnaden är löpande översättning av varje ny text. Gissat: antalet användare per språk (ingen användningsdata).",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "art": "gissat",
+   "forslag": "Besluta om språkkostnaden: svenska och engelska fullt ut, de övriga bara för berättelserna och källorna. Annars kräver varje ny text fem versioner.",
+   "tar_bort_tva": [
+    "Tyska, spanska och franska för funktioner som inte rör berättelser",
+    "Regeln att varje ny text översätts till alla fyra i samma pull request"
+   ]
+  },
+  {
+   "id": "k13-010",
+   "titel": "Vägen till fysisk glob: Science On a Sphere och Magic Planet kräver en jämnrektangulär bild; vi ritar redan en",
+   "allvar": 4,
+   "omrade": "Fysisk glob, rendering",
+   "beskrivning": "NOAA:s Science On a Sphere projicerar dataset på en sfär med 600+ dataset och 175+ installationer; SOS Explorer är en plattskärmsversion (öppnad). Enligt sökutdrag kräver sfärinnehåll en bild som täcker hela klotet, minst 2048x1024 (NOAA-riktlinje; Paul Bourke för Magic Planet). Vår renderingsväg ritar redan allt på en ekvirektangulär 4096x2048-canvas, så turerna skulle kunna exporteras som film till en sfär utan ny hårdvara. Ett lokalt vittnesmål om en Magic Planet som sällan fungerade är en varning (ett enda exempel). Ej provat: att exportera en bildruta och mata en sfär; ingen sfär finns.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-sokresultat.txt"
+   ],
+   "art": "gissat",
+   "forslag": "Behåll den ekvirektangulära ritvägen (arkitekturbeslut 4) och skriv en kort notering om att en tur kan renderas som bildserie för SOS-liknande utrustning. Bygg ingen hårdvara nu.",
+   "tar_bort_tva": []
+  }
+ ],
+ "tackning": [
+  {
+   "yta": "Innehållsval: lager, förval, teman, turer",
+   "bedomd": "mot Timelapse (fem turer), OHM, Gapminder",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "fynd": [
+    "k13-001"
+   ]
+  },
+  {
+   "yta": "Start och sök",
+   "bedomd": "mot Timelapse sökruta, OHM synligt reglage",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "fynd": [
+    "k13-002"
+   ]
+  },
+  {
+   "yta": "Samtidigt och fun facts",
+   "bedomd": "mot alla; ingen gör samtidighet",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-sokresultat.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "fynd": [
+    "k13-003"
+   ]
+  },
+  {
+   "yta": "Källor och citering",
+   "bedomd": "mot OWID, Histography, Chronas",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "fynd": [
+    "k13-004"
+   ]
+  },
+  {
+   "yta": "Riken, gränser, Gammal karta",
+   "bedomd": "mot Chronas, OHM, GeaCron (GeaCron ej nåbar)",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-sokresultat.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "fynd": [
+    "k13-005"
+   ]
+  },
+  {
+   "yta": "Quiz och spel",
+   "bedomd": "mot Seterra",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-sokresultat.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "fynd": [
+    "k13-006"
+   ]
+  },
+  {
+   "yta": "Tidslinje och tidsdomäner",
+   "bedomd": "mot Histography, OHM",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "fynd": [
+    "k13-007"
+   ]
+  },
+  {
+   "yta": "Uppspelning och fokus",
+   "bedomd": "mot Gapminder (sökutdrag)",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-sokresultat.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "fynd": [
+    "k13-008"
+   ]
+  },
+  {
+   "yta": "Språk",
+   "bedomd": "mot Chronas, Histography, ORBIS, Seterra",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-egna-siffror.txt"
+   ],
+   "fynd": [
+    "k13-009"
+   ]
+  },
+  {
+   "yta": "Fysisk glob och ekvirektangulär rendering",
+   "bedomd": "mot Science On a Sphere, Magic Planet",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt",
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-sokresultat.txt"
+   ],
+   "fynd": [
+    "k13-010"
+   ]
+  },
+  {
+   "yta": "Mobil 400 px och tangentbord",
+   "bedomd": "Inte jämfört i körning; Chronas rekommenderar stor skärm och ORBIS Chrome/Safari (öppnade) vilket tyder på att mobil inte är deras fokus",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k13-kallor-oppnade.txt"
+   ],
+   "fynd": []
+  }
+ ],
+ "provat": [
+  "Öppnade och läste sidtext (WebFetch) för ORBIS, Histography, Google-bloggen om Timelapse, Chronas-recension (outilstice), Science On a Sphere, Seterra, OpenHistoricalMap-wikin och OWID:s hjälpsida",
+  "Sökte med WebSearch efter Chronas, Timelapse, Science On a Sphere, Seterra, OpenHistoricalMap, Histography, OWID, Civilization VII, Magic Planet, Pelagios/Peripleo, Gapminder och Wikidata-visualisering",
+  "Räknade egna siffror ur data/events.json, funfacts.json och sources.json i arbetskopian",
+  "Läste fas 0 och fas 1:s fellista för jämförelsepunkter"
+ ],
+ "ej_provat": [
+  "Ingen av de jämförda tjänsterna är körd i webbläsare (jag har ingen); allt om deras användargränssnitt kommer från beskrivande sidor och recensioner, inte från egen användning",
+  "chronas.org, geacron.com och earthengine.google.com/timelapse gav bara skal utan innehåll; Chronas och GeaCron är därför bedömda ur tredjepartsbeskrivningar",
+  "Histography är bedömd från startsidans text, inte från rörelsen",
+  "Rörelse och riktig bildfrekvens går inte att bedöma i programvaru-GL i molnet och är inte jämförda",
+  "Civilization VII, Humankind och fysiska glober med skärm (annat än NOAA:s) bedömdes bara ur recensioner; ingen egen användning",
+  "Ingen användardata finns för vår egen publik, så påståenden om vad besökare förstår är gissat",
+  "Wikipedia-kartor och Wikidata-verktyg endast via sökutdrag"
+ ],
+ "utslag": "Det vi har som ingen jämförd tjänst har är samtidighet över platser och en källpolicy som gör att alla visade uppgifter har källa. Det är gömt bakom för många ingångar (22 lager, 8 förval, 22 teman, 33 turer), ett Visste du?-kort som stoppar uppspelningen och funktioner som konkurrerar med större projekt (quiz mot Seterra, gränser mot Chronas och OpenHistoricalMap). Rangordning: 1 gör samtidighet till huvudgesten, 2 slå ihop ingångarna till några få berättelser, 3 ta bort det som konkurrerar sämre (Gammal karta, quiz). Nästan allt bygger på beskrivningar och recensioner, inte egen körning."
+}
