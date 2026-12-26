@@ -2454,5 +2454,19 @@
   "prova.vasen.show": "Show on the globe",
   "prova.vasen.tale": "The story",
   "prova.vasen.origin": "Where it comes from",
-  "prova.vasen.alt": "{name} as a 3D figure, an interpretation"
+  "prova.vasen.alt": "{name} as a 3D figure, an interpretation",
+  "amnen.hemvy.besked": "We start at {year}: a moment when two things were going on at the same time.",
+  "amnen.kallor.label": "Sources",
+  "amnen.kallor.saknas": "source missing",
+  "amnen.skiljer": "The sources differ",
+  "amnen.andra": "At the same time in other subjects: {namn}",
+  "amnen.sok.annat": "Other subject: {namn}",
+  "amnen.spela.start": "Play the subject",
+  "amnen.spela.paus": "Pause",
+  "amnen.spela.forts": "Continue",
+  "amnen.spela.om": "Play again",
+  "amnen.spela.npm": "{n} of {m}",
+  "amnen.spela.slut": "End of the subject",
+  "amnen.spela.tragedi": "Paused at a difficult event. Continue when you wish to move on.",
+  "amnen.spela.tom": "Nothing more in this subject from this year on."
 }

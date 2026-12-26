@@ -2329,5 +2329,19 @@
   "prova.vasen.show": "Visa på globen",
   "prova.vasen.tale": "Berättelsen",
   "prova.vasen.origin": "Varifrån den kommer",
-  "prova.vasen.alt": "{name} som 3D-figur, en tolkning"
+  "prova.vasen.alt": "{name} som 3D-figur, en tolkning",
+  "amnen.hemvy.besked": "Vi börjar vid {year}: ett ögonblick där två saker pågick samtidigt.",
+  "amnen.kallor.label": "Källor",
+  "amnen.kallor.saknas": "källa saknas",
+  "amnen.skiljer": "Källorna skiljer sig",
+  "amnen.andra": "Samtidigt i andra ämnen: {namn}",
+  "amnen.sok.annat": "Annat ämne: {namn}",
+  "amnen.spela.start": "Spela ämnet",
+  "amnen.spela.paus": "Pausa",
+  "amnen.spela.forts": "Fortsätt",
+  "amnen.spela.om": "Spela om",
+  "amnen.spela.npm": "{n} av {m}",
+  "amnen.spela.slut": "Slut på ämnet",
+  "amnen.spela.tragedi": "Pausad vid en svår händelse. Fortsätt när du vill gå vidare.",
+  "amnen.spela.tom": "Inget mer i ämnet från det här året."
 }

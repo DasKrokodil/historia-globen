@@ -6723,3 +6723,16 @@ body:has(#prova-relief) .places-here { top: 204px; }
 .prova-vasen-bok img { display: block; width: auto; max-width: 100%; height: auto; max-height: 70dvh; margin: 0 auto; border-radius: 6px; }
 .prova-vasen-bok figcaption { margin-top: 8px; color: var(--parchment-dim); font: 400 var(--fs-2)/1.4 var(--f-body); }
 .prova-vasen-bok a { color: var(--brass-light); }
+
+/* Ämnena, spår 2C (#5056, bara ?prova=amnen): källan på Visste du?-kortet, Spela ämne */
+.ff-amnen { margin: 6px 0 2px; font: 400 var(--fs-2)/1.45 var(--f-body); color: var(--parchment-dim); overflow-wrap: anywhere; }
+.ff-kallor { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.ff-kalla-led { color: var(--parchment); }
+.ff-amnen a { color: var(--brass-light); }
+.ff-skiljer, .ff-andra-amnen { margin: 4px 0 0; }
+.ff-skiljer { color: var(--brass-light); font-weight: 600; }
+.ff-skiljer-badge { margin-left: 6px; border-color: var(--brass); color: var(--brass-light); }
+.amnen-spela { position: relative; z-index: var(--z-meny); pointer-events: auto; display: flex; align-items: center; gap: 10px; width: fit-content; max-width: calc(100vw - 24px); box-sizing: border-box; margin: 8px 0 0; padding: 4px 12px 4px 4px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); font: 500 var(--fs-2)/1.3 var(--f-body); }
+.amnen-spela[hidden] { display: none; }
+.amnen-spela-knapp { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--brass); border-radius: var(--r); background: transparent; color: var(--brass-light); font: inherit; cursor: pointer; }
+.amnen-spela-rad { min-width: 0; }

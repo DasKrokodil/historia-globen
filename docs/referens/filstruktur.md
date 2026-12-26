@@ -104,6 +104,8 @@ js/lander.js              knappen Länder i menyn Visa (?prova=lander, av som st
 js/platsruta.js           platsrutan (?prova=platsruta, av som standard): ett tryck på kartan visar riket då och platsen i dag, med knappar (#4767)
 js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)
 js/animationer/skugga.js  scenen för Eratosthenes mätning: skuggan av en pinne på två platser (#4739)
+js/amnen-hemvy.js        provläget Ämnen (?prova=amnen, #5056): regler för hemvy, "något led", källrad, Sök på årtal och ämne, Spela ämne; testad i node
+js/ui/amnen-kort.js      provläget Ämnen (#5056): kopplar reglerna till Visste du?-kortet, Sök, Spela ämne och långt tryck
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
 js/animationer.js         provläget Animationer (?prova=animationer): uppspelaren för ögonblick av typen animation, med ruta, klocka, stegtexter och etiketter (#4739)
 js/animationer/flygningar.js scenen för några korta flygningar i samma skala: bröderna Wright 1903 (#4964)
