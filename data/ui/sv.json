@@ -1677,7 +1677,7 @@
   "review.subject.Platsen på Mars": "Platsen på Mars",
   "focus.speciesCount": "{count} arter",
   "theme.species.list": "Arter",
-  "theme.species.note": "Temat visar arter, inte händelser: globen visar inga händelsemarkörer här. Kartan visar Människans spridning.",
+  "theme.species.note": "Temat visar arter, inte händelser: globen visar inga händelsemarkörer här.",
   "theme.species.when": "Fynd: {span}",
   "theme.species.goYear": "Visa året för fyndet ({year})",
   "theme.species.goStart": "Gå till tidslinjens början ({year})",

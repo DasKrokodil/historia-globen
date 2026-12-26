@@ -1802,7 +1802,7 @@
   "review.subject.Platsen på Mars": "Site on Mars",
   "focus.speciesCount": "{count} species",
   "theme.species.list": "Species",
-  "theme.species.note": "This theme shows species, not events: the globe shows no event markers here. The map shows Human dispersal.",
+  "theme.species.note": "This theme shows species, not events: the globe shows no event markers here.",
   "theme.species.when": "Find: {span}",
   "theme.species.goYear": "Show the year of the find ({year})",
   "theme.species.goStart": "Go to the start of the timeline ({year})",

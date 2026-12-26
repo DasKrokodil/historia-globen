@@ -640,6 +640,7 @@ body {
 .layer-note.pad { padding: 6px 10px; }
 .focus-search { display: block; width: calc(100% - 20px); margin: 4px 10px 6px; padding: 8px 10px; background: var(--night); color: var(--parchment); border: 1px solid var(--control-line); border-radius: 8px; font: 400 14px/1.2 var(--f-body); }
 .focus-search:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.focus-search::placeholder { text-overflow: ellipsis; } /* platshållaren klipps med tre punkter i stället för mitt i ordet (#5051, F-34) */
 /* Fokus (#311): huvudet (sökruta, flikar, sortering) ligger still och listan rullar under det */
 .focus-menu { width: min(400px, calc(100vw - 32px)); display: flex; flex-direction: column; overflow: hidden; padding: 6px 0 0; }
 .focus-menu[hidden] { display: none; }
@@ -5668,6 +5669,8 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #map-gap-note, #y
 .events-toggle.is-waiting { color: var(--parchment-dim); border-color: var(--line); cursor: default; }
 .events-toggle.is-waiting:hover { border-color: var(--line); }
 .events-toggle.is-waiting .count { background: var(--parchment-dim); }
+/* Väntande men tryckt knapp (Samtidigt i lektionsläge, #5051, F-43): dämpad text på guldbakgrund gav kontrast 1,27:1. Bakgrunden dämpas med texten. */
+.events-toggle.is-waiting[aria-pressed="true"], .panel-toggle.is-waiting[aria-pressed="true"] { background: var(--night-2); color: var(--parchment-dim); }
 .events-toggle .ev-short { display: none; }
 @media (max-width: 1000px) {
   .top-actions .split-btn > .events-toggle { flex-direction: column; justify-content: center; gap: 1px; min-width: 44px; padding: 0 6px; }
