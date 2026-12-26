@@ -10485,6 +10485,25 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  // #5052 (F-05, F-21): temakortet har en källrad vid första visningen: temats källor, eller Källa: saknas när temat inte har någon.
+  await check('temakort: källraden syns vid första visningen, med källor eller Källa: saknas (#5052)', async () => {
+    const { tp, tctx } = await touchPage(vp);
+    try {
+      const themes = (await (await tctx.request.get(`${BASE}data/teman.json`)).json()).themes;
+      const rows = [];
+      for (const id of ['mat', 'spel']) {
+        const theme = themes.find(t => t.id === id);
+        await tp.goto(`${BASE}?ny=${id}5052#y=1325&f=theme:${id}`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(() => document.querySelector('#detail .detail-theme-book .src, #detail.detail-theme-book .src'), null, { timeout: T.step });
+        const line = await tp.evaluate(() => document.querySelector('#detail .src').textContent.trim());
+        if (theme.sources.length ? !/^Källa:.*\S/.test(line) || /saknas/.test(line) : !/^Källa:\s*saknas/.test(line)) throw new Error(`${id}: källraden säger "${line}" men temat har ${theme.sources.length} källor`);
+        rows.push(`${id}: ${line.slice(0, 40)}`);
+      }
+      return rows.join(' | ');
+    } finally { await tctx.close(); }
+  });
+
   // #4608: Kom igångs "Gör ett uppdrag" öppnar ett uppdrag.
   await check('Kom igång: Gör ett uppdrag öppnar ett uppdrag (#4608)', async () => {
     const { tp, tctx, errs } = await touchPage(vp.width > 760 ? { width: 810, height: 1080 } : vp, vp.width > 760 ? {} : { isMobile: true });
