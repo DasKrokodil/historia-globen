@@ -312,6 +312,7 @@ data/platser/gransen/  platsernas gränser, en fil per plats, skrivna av tools/d
 data/ortnamn/              ortnamn för regionvyn (#1643): en fil per plats med orter, grannländer och hav på fem språk ur Natural Earth; skrivs av tools/ortnamn.py
 data/bildlager.json   bildlager: tidsstyrda rasterbilder och deras källor, bland annat nattljus och istidens kust (#54, #1325)
 data/teman.json            teman: namngivna urval av händelser som följs i Fokus (#398); innehåller temat Teknik (#105)
+data/amnen.json            åtta Ämnen: visningsgruppering av kategorierna (#5054); schema schemas/amnen.schema.json, modul js/amnen.js
 data/perioder.json         epoker i sju indelningar: människans förhistoria, Lgr22 (fem perioder), Nordens forntid (stenålder, bronsålder, järnålder enligt Historiska museet), antiken, industrialiseringen, jordbrukets början och tidiga högkulturer (sju regioner, #971), med årtal, källa och förenklingstext; epokknapparna i intervallformuläret läser den (#845, #965)
 data/geologi.json          den geologiska tidsskalan: eon, era och period ur ICS-tabellen (2026-06), ålder som spann i miljoner år före nutid; läses inte av appen än (#1514)
 data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, 81 steg, byggd av tools/forntida_rotation.py --kartsteg-ut; läses inte av appen än (#3778)
