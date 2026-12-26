@@ -1518,7 +1518,7 @@ export class Panel {
       ${emblemHtml}
       ${scopeMeta}${scopeStart}${bookSwitch}${countryCard ? countryIntro : introHtml}${historyHtml}
       ${bookBody}</div>
-      ${!placeCard && srcs.length ? srcLine(srcs, false) : ''}`;
+      ${!placeCard && (srcs.length || scope || species) ? srcLine(srcs, false) : ''}`; // temakortet (scope, species) visar alltid källraden: utan egen källa står Källa: saknas (#5052)
     this.detail.scrollTop = 0;
     this.setDetailOpen(true, ariaLabel);
     this.detail.querySelector('[data-close]').addEventListener('click', () => this.onSelect(null));
