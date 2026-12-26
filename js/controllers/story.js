@@ -3,6 +3,7 @@
 // de läser bara det de får och ändrar inget tillstånd.
 import { t, edtfSpan, isVisibleReview } from '../model.js';
 import { markerInfo } from '../layers/events.js';
+import { ui } from '../i18n.js';
 
 /**
  * Kapitel och markeringar på tidslinjen när man följer ett krig (#244). Allt kommer ur datan:
@@ -30,11 +31,11 @@ export function warStory(war, { timeline, focus, end }) {
     let from = focus.from;
     bands = [];
     for (const e of majors) {
-      if (at(e) > from) bands.push({ from, to: at(e), label: `Fram till ${t(e.title)}`, title: `Fram till ${t(e.title)} (${timeline.format(at(e))})` });
+      if (at(e) > from) bands.push({ from, to: at(e), label: ui('story.band.until', { title: t(e.title) }), title: ui('story.band.untilTitle', { title: t(e.title), time: timeline.format(at(e)) }) });
       from = Math.max(from, at(e));
     }
     const last = majors.at(-1);
-    if (last && end > from) bands.push({ from, to: end, label: `Efter ${t(last.title)}`, title: `Efter ${t(last.title)} (${timeline.format(at(last))}) till krigets slut` });
+    if (last && end > from) bands.push({ from, to: end, label: ui('story.band.after', { title: t(last.title) }), title: ui('story.band.afterTitle', { title: t(last.title), time: timeline.format(at(last)) }) });
   }
   // Händelser på samma ställe (samma år, i korta krig samma dag) blir en markering med alla namn
   const groups = new Map();
@@ -45,13 +46,13 @@ export function warStory(war, { timeline, focus, end }) {
   }
   const marks = [...groups].map(([k, es]) => {
     const infos = es.map(e => markerInfo(e));
-    const label = es.map((e, i) => `${t(e.title)}, ${timeline.format(at(e))}${infos[i].major ? ', stor händelse' : ''}${infos[i].unsure ? ', osäkert datum' : ''}`).join(' · ');
+    const label = es.map((e, i) => `${t(e.title)}, ${timeline.format(at(e))}${infos[i].major ? `, ${ui('story.mark.major')}` : ''}${infos[i].unsure ? `, ${ui('story.mark.unsure')}` : ''}`).join(' · ');
     const until = es.length === 1 ? timeline.spanOf(es[0])[1] : null;
     return { at: k, until: until != null && timeline.focus?.fine ? until : null, major: infos.some(i => i.major), unsure: infos.some(i => i.unsure), label };
   });
   // Slutpunkten: ligger en händelse där (till exempel freden) blir den en del av slutpunkten
   if (war.story) {
-    const label = `${war.ongoing ? 'Läget i dag' : 'Slutkort: hur kriget slutade'}, ${timeline.format(end)}`;
+    const label = `${ui(war.ongoing ? 'story.today' : 'story.mark.end')}, ${timeline.format(end)}`;
     const same = marks.find(m => m.at >= end);
     if (same) Object.assign(same, { end: true, label: `${same.label} · ${label}` });
     else marks.push({ at: end, end: true, label });
