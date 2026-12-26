@@ -1,0 +1,40 @@
+{
+ "nyckel": "p4-allt-ar-spel",
+ "titel": "Dimman: Historia-globen som spel",
+ "mening": "Jorden ligger i dimma. Varje bana är ett tema: du gissar när det hände och hur säker du är, och poängen belönar ödmjukhet lika mycket som kunskap.",
+ "det_vilda": "Spelet straffar säkerhet och belönar ödmjukhet: osäkra händelser ger högst 20 poäng, en säker gissning som missar kostar -50 och lämnar rött moln över platsen, och slutskärmen ritar din okunnighet som väder på jordklotet.",
+ "forsvinner": [
+  "Tidsreglaget, årtalet i sidhuvudet, uppspelning, hoppknappar, Hoppa till år, tidsintervallet och de två tidsreglagen",
+  "Lager-panelen (22 lager) och alla kartlager som egna val",
+  "De 8 förvalen",
+  "De ungefär 30 kategoriknapparna som filter (kategorin blir en bana)",
+  "Turer som egen toppknapp och egen lista (33)",
+  "Teman som egen lista vid sidan av de andra vägarna (blir banor i en enda lista)",
+  "De elva Sök-flikarna (ersätts av ett sökfält på start)",
+  "Hela menyn (19 poster i 5 grupper) och menygruppen Visa",
+  "Platt vy, Gammal karta, Jämför två tider och Jordens läge som egna lägen",
+  "Quiz, Dagens fråga, Samtidighetsjakten och spel.html som skilda spelsidor",
+  "Visste du?-romberna och kortet som stoppar uppspelningen",
+  "De 21 lektionerna och lärarmaterialet i appen",
+  "Eventbilderna på korten och three.js på startvägen i prototypen",
+  "Ordet och läget Följ/Fokus"
+ ],
+ "tryck": {
+  "hastings": 3,
+  "samtidighet": 3,
+  "tema": 3
+ },
+ "kontroller_start_mobil": 5,
+ "fri_yta_procent": 44.1,
+ "mb": 2.73,
+ "risker": [
+  "Tidens gest (dra i tiden och se) finns inte längre; samtidighet blir något man slår upp",
+  "Banlistan är fortfarande 37 poster (15 kategorier + 22 teman); temana täcker bara 20,7 % av händelserna så kategorierna behövs; sammanslagning till 8 banor ej gjord och ej granskad av historiker",
+  "Poäng på krig, epidemier och andra mörka händelser kan kännas fel (Förintelsen och Katastrofer spärrade); beslut för DasKrokodil",
+  "Spelreglerna (poäng, tre bredder, marginal runt osäkra händelser) är nya antaganden utan speltest och utan historikergranskning",
+  "Första källvisningen hämtar hela sources.json (3,45 MB okomprimerat, ungefär 0,68 MB gzip): Hastings 6,88 MB totalt uppmätt",
+  "Bara svenska; ny text saknar de fyra andra språken",
+  "Lärare och lektioner betjänas inte",
+  "Per-pixel-ritad 2D-glob: bildfrekvens på riktig telefon okänd; ingen skärmläsare, riktig telefon, Safari eller Firefox provad"
+ ]
+}

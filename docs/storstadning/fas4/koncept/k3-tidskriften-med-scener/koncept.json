@@ -1,0 +1,111 @@
+{
+ "nyckel": "k3-tidskriften-med-scener",
+ "titel": "Tidskriften: ett tema är ett nummer med kapitel och slut",
+ "mening": "Ett tema är ett nummer: du väljer ett av åtta nummer, läser kort i kapitel med källan under varje text, ser samtidigheten som remsor ur Visste du?-kortets eget fönster och spelar en scen i en ruta på tryck, tills numret slutar med Slut på numret.",
+ "det_vilda": "Inget tidsreglage, ingen dragbar glob och inga kartlager: skrollen och kapitlen är ordningen, årtalet i toppen är en avläsning, globen är ett frimärke som vrids dit du läser, och ett nummer har ett slut. Ljust tryckt papper i stället för det mörka temat (ägarbeslut).",
+ "forsvinner": [
+  "Tidsreglaget, Hoppa till år, stegknapparna och tidsintervallet",
+  "Uppspelningen (25 år per sekund) och auto-pausen",
+  "Lager-panelen med 22 lager",
+  "De 8 förvalen",
+  "De cirka 30 kategoriknapparna som filter",
+  "Hela menyn med undermenyer",
+  "Globen som kontrollyta (dra, zooma, markörer, bågar); three.js i startvägen",
+  "Turerna som eget läge (33 turer)",
+  "Fokusläget för korta krig, de två tidsreglagen, Platt vy och affisch",
+  "Alla dialoger med fokusfälla (ersatta av sidor med adress)",
+  "De elva Sök-flikarna",
+  "Kom igång, Börja här, Gammal karta, bildlagren",
+  "Lektioner och Quiz som egna lägen",
+  "Det mörka temat som enda tema",
+  "Fem av sex ingångar till Källor och det upprepade statusmärket",
+  "Visste du?-romberna och Jämför-läget",
+  "p5:s egna samtidighetsregel (simul) och raden Samtidigt på andra håll"
+ ],
+ "tryck": {
+  "hastings": 2,
+  "samtidighet": 1,
+  "tema": 1,
+  "hastings_anm": "2 tryck + 1 skrivning (3 tangenttryck + skrivning med bara tangentbord); källorna 1,65 skärmhöjder ned; dagens 9",
+  "samtidighet_anm": "1 tryck på Visste du?-kortet; källrad och remsor på första skärmen; scenerna 1 tryck till; dagens 4",
+  "tema_anm": "1 tryck för aktuellt nummer (Mat och grödor), 2 för ett annat (Byt nummer, raden); dagens 4"
+ },
+ "kontroller_start_mobil": 4,
+ "fri_yta_procent": 77.7,
+ "fri_yta_anm": "100 minus kontrollernas rutor, rastrering 1 px; inte jämförbart med k1 och k2",
+ "mb": 1.11,
+ "mb_anm": {
+  "start": 1.11,
+  "hastings_totalt": 7.55,
+  "hastings_scen_extra": 4.25,
+  "samtidighet_totalt": 7.69,
+  "scenpar_extra": 3.96,
+  "tema_mat_totalt": 9,
+  "krig_forsta_vyn": 6.46,
+  "krig_alla_kort": 8.96,
+  "dagens": 10.88,
+  "okomprimerat": true
+ },
+ "lanade_ideer": [
+  "p8-scenen: F1 scen i ruta på kortet, F2 två scener i samtidighetsuppslaget, F3 platsnål (p5:s frimärke)",
+  "p0-forsiktig: V1 åtta kategoriteman med antal och prickar, Sök som tar årtal",
+  "p6-rummet: S1 mammuten och pyramiden som omslagets Visste du?-kort och flaggskepp",
+  "p7-utomstaende: L3 kapitelskenan som role=slider, noter öppet på kortet",
+  "p3-ingen-glob: S3 remsor på gemensam axel med markerat överlapp"
+ ],
+ "figurer_animationer": {
+  "byggt_pa_riktigt": true,
+  "montage": false,
+  "scener_med_data": "590 av 4365 (13,5 %)",
+  "provat": [
+   "Hastings (animation, tragedy, knappen Visa tid och plats)",
+   "De sista ullhårsmammutarna (animation)",
+   "Cheopspyramiden (stilla figur)"
+  ],
+  "inte_provat": "övriga 587 scener, Förintelsekort, bildfrekvens"
+ },
+ "golv": {
+  "sidoscroll_400_320_267_liggande": false,
+  "min_text_px": 14,
+  "mal_under_44px": 0,
+  "omslagets_kontroller_synliga_utan_scroll": {
+   "400x800": "4 av 4",
+   "320x568": "1 av 4",
+   "267x533": "0 av 4",
+   "800x390": "4 av 4"
+  },
+  "konsolfel": 0
+ },
+ "risker": [
+  "Ingen fri tid och inget reglage: enskilda händelser nås mest via Sök",
+  "Stora nummer är hundratals skärmar (Krig och fred 744 skärmhöjder); kapitelindelningen är min egen och ogranskad",
+  "De åtta numren är p0:s indelning, ogranskad av historiker (H3); Mat och grödor nås bara via omslaget",
+  "Inledningar som hänvisar till kartlager klipps i klienten (H5 förbjuder klientredigering av text)",
+  "Alt-text saknas på bilderna (alt tom); H8 ej gjort",
+  "Wikidata-länk till startsidan och etiketten Två källor oförändrade (H6)",
+  "Förintelsen: förvarning men ingen grind; historikerbatch av scenerna (S6) saknas",
+  "Fönstren i uppslaget är kortets egna men bara mammut och pyramid är sedda",
+  "Scenmotorn kostar ca 4 MB, två WebGL-renderare på telefon och bildfrekvens är inte provade",
+  "Ljust papper bryter det mörka temat; mörk variant inte gjord",
+  "Skenan tar 44 px av skärmhöjden",
+  "Årtalsrankningen i Sök är min regel; bara 1066 och 2550 f.Kr. är provade"
+ ],
+ "ej_provat": [
+  "Mörk variant",
+  "Språkbyte (en, de, es, fr)",
+  "Riktig telefon, GPU, bildfrekvens, skärmläsare, Safari, Firefox, användartest",
+  "200 % zoom och systemets stora text",
+  "Övriga 587 scener och scener på Förintelsekort",
+  "Alla 4 365 händelsers årsformat och alla 106 Visste du?-fönster"
+ ],
+ "bevis": [
+  "start-mobil.png",
+  "hastings-mobil.png",
+  "samtidighet-mobil.png",
+  "tema-mobil.png",
+  "figur-mobil.png",
+  "start-dator.png",
+  "hastings-dator.png"
+ ],
+ "art": "Alla tal UPPMÄTT av byggaren med skript i skript/ (Playwright, Chromium, programvaru-GL); skärmbilder SETT; GISSAT markerat i texten."
+}
