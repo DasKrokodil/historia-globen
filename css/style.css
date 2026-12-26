@@ -6723,3 +6723,8 @@ body:has(#prova-relief) .places-here { top: 204px; }
 .prova-vasen-bok img { display: block; width: auto; max-width: 100%; height: auto; max-height: 70dvh; margin: 0 auto; border-radius: 6px; }
 .prova-vasen-bok figcaption { margin-top: 8px; color: var(--parchment-dim); font: 400 var(--fs-2)/1.4 var(--f-body); }
 .prova-vasen-bok a { color: var(--brass-light); }
+
+/* Storstädning spår 1A (#5049, F-02): Hoppa till år-rutan i låg liggande yta (telefon 800x380) ryms i skärmen och rullar */
+@media (max-height: 480px) and (orientation: landscape) {
+  .jump-pop { box-sizing: border-box; position: fixed; top: 8px; margin-top: 0; max-height: calc(100dvh - 16px); overflow-y: auto; overscroll-behavior: contain; }
+}
