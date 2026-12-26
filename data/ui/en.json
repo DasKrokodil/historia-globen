@@ -2477,5 +2477,19 @@
   "curve.aria": "The empire’s area over time, largest {area} in {year}",
   "curve.ariaMulti": "The empire’s area over time (sum of its parts), largest {area} in {year}",
   "curve.noData": "{year}: no map data",
-  "curve.million": "{n} million km²"
+  "curve.million": "{n} million km²",
+  "amne.open": "Choose a subject",
+  "amne.now": "Subject: {name}",
+  "amne.nowOwn": "Subject: custom selection",
+  "amne.own": "Custom selection of categories",
+  "amne.all": "Simultaneous: all subjects",
+  "amne.allSub": "All events, all subjects",
+  "amne.sheetTitle": "Choose a subject",
+  "amne.sheetNote": "The number is events in the data. Every event has a source; open an event and press Sources.",
+  "amne.count": "{n} events",
+  "amne.nearby": "{n} events in the subject near this year",
+  "amne.nearNone": "No events in the subject near this year",
+  "amne.goNearest": "Go to the nearest: {year}",
+  "amne.themes": "Themes in the subject",
+  "amne.chosen": "Subject: {name}"
 }

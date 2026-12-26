@@ -1,0 +1,180 @@
+{
+ "version": 1,
+ "amnen": [
+  {
+   "id": "makt",
+   "namn": {
+    "sv": "Makt och riken",
+    "en": "Power and empires",
+    "de": "Power and empires",
+    "es": "Power and empires",
+    "fr": "Power and empires"
+   },
+   "beskrivning": {
+    "sv": "Fixtur: Makt och riken",
+    "en": "Fixture: Power and empires",
+    "de": "Fixtur: Power and empires",
+    "es": "Fixtur: Power and empires",
+    "fr": "Fixtur: Power and empires"
+   },
+   "kategorier": [
+    "civilisationer"
+   ],
+   "farg": "#efa536"
+  },
+  {
+   "id": "krig",
+   "namn": {
+    "sv": "Krig och konflikter",
+    "en": "War and conflict",
+    "de": "War and conflict",
+    "es": "War and conflict",
+    "fr": "War and conflict"
+   },
+   "beskrivning": {
+    "sv": "Fixtur: Krig och konflikter",
+    "en": "Fixture: War and conflict",
+    "de": "Fixtur: War and conflict",
+    "es": "Fixtur: War and conflict",
+    "fr": "Fixtur: War and conflict"
+   },
+   "kategorier": [
+    "krig"
+   ],
+   "farg": "#e5675a"
+  },
+  {
+   "id": "tro",
+   "namn": {
+    "sv": "Tro och berättelser",
+    "en": "Belief and stories",
+    "de": "Belief and stories",
+    "es": "Belief and stories",
+    "fr": "Belief and stories"
+   },
+   "beskrivning": {
+    "sv": "Fixtur: Tro och berättelser",
+    "en": "Fixture: Belief and stories",
+    "de": "Fixtur: Belief and stories",
+    "es": "Fixtur: Belief and stories",
+    "fr": "Fixtur: Belief and stories"
+   },
+   "kategorier": [
+    "religion"
+   ],
+   "farg": "#bc8af1"
+  },
+  {
+   "id": "handel",
+   "namn": {
+    "sv": "Handel, resor och upptäckter",
+    "en": "Trade, travel and discovery",
+    "de": "Trade, travel and discovery",
+    "es": "Trade, travel and discovery",
+    "fr": "Trade, travel and discovery"
+   },
+   "beskrivning": {
+    "sv": "Fixtur: Handel, resor och upptäckter",
+    "en": "Fixture: Trade, travel and discovery",
+    "de": "Fixtur: Trade, travel and discovery",
+    "es": "Fixtur: Trade, travel and discovery",
+    "fr": "Fixtur: Trade, travel and discovery"
+   },
+   "kategorier": [
+    "ekonomi",
+    "upptackter"
+   ],
+   "farg": "#b6c56f"
+  },
+  {
+   "id": "manniskan",
+   "namn": {
+    "sv": "Människan: ursprung, vardag och lek",
+    "en": "People: origins, everyday life and play",
+    "de": "People: origins, everyday life and play",
+    "es": "People: origins, everyday life and play",
+    "fr": "People: origins, everyday life and play"
+   },
+   "beskrivning": {
+    "sv": "Fixtur: Människan: ursprung, vardag och lek",
+    "en": "Fixture: People: origins, everyday life and play",
+    "de": "Fixtur: People: origins, everyday life and play",
+    "es": "Fixtur: People: origins, everyday life and play",
+    "fr": "Fixtur: People: origins, everyday life and play"
+   },
+   "kategorier": [
+    "manniskan",
+    "sport",
+    "barn"
+   ],
+   "farg": "#c2956f"
+  },
+  {
+   "id": "jorden",
+   "namn": {
+    "sv": "Jorden och himlen",
+    "en": "Earth and sky",
+    "de": "Earth and sky",
+    "es": "Earth and sky",
+    "fr": "Earth and sky"
+   },
+   "beskrivning": {
+    "sv": "Fixtur: Jorden och himlen",
+    "en": "Fixture: Earth and sky",
+    "de": "Fixtur: Earth and sky",
+    "es": "Fixtur: Earth and sky",
+    "fr": "Fixtur: Earth and sky"
+   },
+   "kategorier": [
+    "natur",
+    "klimat",
+    "katastrofer",
+    "rymden"
+   ],
+   "farg": "#98c692"
+  },
+  {
+   "id": "ideer",
+   "namn": {
+    "sv": "Idéer, konst och språk",
+    "en": "Ideas, art and language",
+    "de": "Ideas, art and language",
+    "es": "Ideas, art and language",
+    "fr": "Ideas, art and language"
+   },
+   "beskrivning": {
+    "sv": "Fixtur: Idéer, konst och språk",
+    "en": "Fixture: Ideas, art and language",
+    "de": "Fixtur: Ideas, art and language",
+    "es": "Fixtur: Ideas, art and language",
+    "fr": "Fixtur: Ideas, art and language"
+   },
+   "kategorier": [
+    "kultur"
+   ],
+   "farg": "#f4aac4"
+  },
+  {
+   "id": "uppfinn",
+   "namn": {
+    "sv": "Uppfinningar och hälsa",
+    "en": "Inventions and health",
+    "de": "Inventions and health",
+    "es": "Inventions and health",
+    "fr": "Inventions and health"
+   },
+   "beskrivning": {
+    "sv": "Fixtur: Uppfinningar och hälsa",
+    "en": "Fixture: Inventions and health",
+    "de": "Fixtur: Inventions and health",
+    "es": "Fixtur: Inventions and health",
+    "fr": "Fixtur: Inventions and health"
+   },
+   "kategorier": [
+    "vetenskap",
+    "halsa"
+   ],
+   "farg": "#7bbbdc"
+  }
+ ]
+}

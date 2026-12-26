@@ -2477,5 +2477,19 @@
   "curve.aria": "Superficie de l’empire au fil du temps, maximum de {area} en {year}",
   "curve.ariaMulti": "Superficie de l’empire au fil du temps (somme de ses parties), maximum de {area} en {year}",
   "curve.noData": "{year} : pas de données cartographiques",
-  "curve.million": "{n} millions de km²"
+  "curve.million": "{n} millions de km²",
+  "amne.open": "Choisir un domaine",
+  "amne.now": "Domaine : {name}",
+  "amne.nowOwn": "Domaine : sélection personnelle",
+  "amne.own": "Sélection personnelle de catégories",
+  "amne.all": "En même temps : tous les domaines",
+  "amne.allSub": "Tous les événements, tous les domaines",
+  "amne.sheetTitle": "Choisir un domaine",
+  "amne.sheetNote": "Le nombre indique les événements dans les données. Chaque événement a une source ; ouvrez-en un et touchez Sources.",
+  "amne.count": "{n} événements",
+  "amne.nearby": "{n} événements du domaine près de cette année",
+  "amne.nearNone": "Aucun événement du domaine près de cette année",
+  "amne.goNearest": "Aller au plus proche : {year}",
+  "amne.themes": "Thèmes du domaine",
+  "amne.chosen": "Domaine : {name}"
 }

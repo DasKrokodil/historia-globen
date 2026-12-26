@@ -14,6 +14,7 @@
     "js/himlaklot.js": "klotet i rymddialogen: landningarnas år ur händelserna och tidslinjens år när dialogen öppnas, i människans läge",
     "js/myten-och-kallorna.js": "Provläget ?prova=missforstand (#4977): året för en missuppfattning utan händelse, alltid i människans tid.",
     "js/sprakhistoria.js": "Provläget Språkens historia (?prova=sprakhistoria, #4725): en egen dialog med eget tidsreglage i människans år; den läser aldrig jordens tid.",
+    "js/amnen-ark.js": "Provläget ?prova=amnen, bara i dev-bygget: raden \"Gå till närmaste: <år>\" döljs i jordens läge (store.state.domain === geologic), där ämnena inte gäller.",
     "js/dittar.js": "Provläget ?prova=dittar, bara i dev-bygget: rutan frågar efter ett år i människans tid (parseYearInput) och visar det.",
     "js/spela-par.js": "Provläget ?prova=par, bara i dev-bygget: startas från Visste du?-kortet, som inte gäller i jordens läge.",
     "js/svarar.js": "Provläget ?prova=svarar, bara i dev-bygget: skyltarna ritas när människans år byts (timeline change); i jordens läge byts inget människoår.",
