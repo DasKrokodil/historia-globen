@@ -50,6 +50,7 @@ import { ViewMenu } from './ui/viewmenu.js';
 import { ViewMode } from './ui/viewmode.js';
 import { createStore, toJSON, timeLock } from './state.js';
 import { visaProvMarkning, isProva } from './prova.js';
+import { startaAmnen } from './ui/amnen-kort.js';
 import { LayerRegistry } from './layers/registry.js';
 import { createSelection } from './controllers/selection.js';
 import { createOlderFinds } from './controllers/older-finds.js';
@@ -941,6 +942,16 @@ async function start() {
     timeline.year = e.start;
     app.select(e.id, false);
   };
+
+  // Ämnena, spår 2C (#5056): hemvy, källa på kortet, Sök som följer ämnet, Spela ämne. Bara ?prova=amnen
+  if (isProva('amnen')) {
+    startaAmnen({
+      $, data, ff, panel, focusMenu: app.focusMenu, timeline, globe, shared: sharedStart, buildIndex, visible: isVisibleReview,
+      beskriv: e => [formatEventTime(e), t(e.place) || (isGlobal(e) ? ui('global.place') : '')].filter(Boolean).join(' · '),
+      farg: e => CAT[e.category]?.color ?? 'var(--brass)',
+      visaHandelse: e => app.focusMenu.onPick(`event:${e.id}`),
+    }).catch(err => console.error(err));
+  }
 
   labels.start();
 
