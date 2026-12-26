@@ -105,6 +105,8 @@ js/platsruta.js           platsrutan (?prova=platsruta, av som standard): ett tr
 js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)
 js/animationer/skugga.js  scenen för Eratosthenes mätning: skuggan av en pinne på två platser (#4739)
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
+js/amnen-ark.js          ämnesarket och ämnesraden (?prova=amnen, #5055): Välj ett ämne, platt Meny; hämtas bara med provläget
+js/amnen-ark-rules.js    ämnesarkets rena delar (räkning, aktivt ämne, tema till ämne, närmaste år)
 js/animationer.js         provläget Animationer (?prova=animationer): uppspelaren för ögonblick av typen animation, med ruta, klocka, stegtexter och etiketter (#4739)
 js/animationer/flygningar.js scenen för några korta flygningar i samma skala: bröderna Wright 1903 (#4964)
 js/animationer/uppfart.js scenen för en uppskjutning som slutar i en olycka: en stilla höjdskala (#4739)

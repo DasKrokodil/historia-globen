@@ -6728,3 +6728,39 @@ body:has(#prova-relief) .places-here { top: 204px; }
 .prova-vasen-bok img { display: block; width: auto; max-width: 100%; height: auto; max-height: 70dvh; margin: 0 auto; border-radius: 6px; }
 .prova-vasen-bok figcaption { margin-top: 8px; color: var(--parchment-dim); font: 400 var(--fs-2)/1.4 var(--f-body); }
 .prova-vasen-bok a { color: var(--brass-light); }
+
+/* ===== Ämnesarket och ämnesraden (#5055, storstädningen k1; bara med ?prova=amnen, klassen prova-amnen på body sätts av js/amnen-ark.js) =====
+   Allt som k1 döljer göms här och finns kvar i koden och utan provläget. Raderna sist i filen, så att konflikterna med andra pull requests blir små. */
+body.prova-amnen :is(#btn-events, #btn-layers, #btn-themes, #btn-tour, #btn-intro, #btn-quote, #btn-share, #btn-support, #quote-strip, #borja-har, #track-ff,
+  #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, .menu-end, [data-group="map"], .step[data-step]) { display: none !important; }
+body.prova-amnen .more-menu .menu-group-btn, body.prova-amnen .more-menu .menu-label { display: none !important; }
+body.prova-amnen .more-menu .menu-group-body, body.prova-amnen .more-menu .menu-group-body[hidden] { display: flex !important; padding: 0; }
+body.prova-amnen .more-menu .menu-group { border-top: 0; margin: 0; }
+.amne-rad { position: absolute; z-index: var(--z-tidslinje); left: var(--gut); right: var(--gut-r); bottom: calc(var(--timebar-top, 104px) + 6px); display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.amne-rad > * { pointer-events: auto; }
+.amne-knapp { align-self: flex-start; min-height: 44px; max-width: 100%; padding: 0 18px; box-sizing: border-box; background: var(--night-2); border: 1px solid var(--brass); border-radius: 22px; color: var(--parchment); font: 600 var(--fs-3, 16px)/1.2 var(--f-body); cursor: pointer; }
+.amne-knapp:hover { border-color: var(--brass-bright, var(--brass)); }
+.amne-knapp:focus-visible, .amne-val:focus-visible, .amne-tema:focus-visible, .amne-ark-stang:focus-visible, .amne-narmaste:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.amne-status { margin: 0; padding: 2px 4px; font: 400 var(--fs-2, 14px)/1.3 var(--f-body); color: var(--parchment); text-shadow: 0 1px 3px var(--night); }
+.amne-status[hidden] { display: none; }
+.amne-narmaste { min-height: 44px; margin-left: 6px; color: var(--brass); text-decoration: underline; cursor: pointer; background: none; border: 0; font: inherit; }
+body.prova-amnen .ff-tab, body.prova-amnen .funfact { bottom: calc(var(--timebar-top, 104px) + 74px); }
+.amne-ark { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-sizing: border-box; padding: 16px; margin: auto; background: var(--night-2); color: var(--parchment); border: 1px solid var(--brass-deep, var(--line)); border-radius: var(--r, 12px); overflow-y: auto; }
+.amne-ark::backdrop { background: rgba(5, 9, 14, .7); }
+.amne-ark-rubrik { margin: 0 44px 6px 0; font: 400 24px/1.2 var(--f-head, 'IM Fell English', serif); }
+.amne-ark-stang { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; background: none; border: 0; color: var(--parchment); font-size: 28px; cursor: pointer; }
+.amne-ark-nota { margin: 0 0 10px; font-size: var(--fs-2, 14px); color: var(--muted, var(--parchment)); }
+.amne-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.amne-post { margin: 0; }
+.amne-val { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; box-sizing: border-box; padding: 8px 12px; text-align: left; background: var(--night); border: 1px solid var(--line); border-radius: 10px; color: var(--parchment); font: 400 var(--fs-3, 16px)/1.25 var(--f-body); cursor: pointer; }
+.amne-val[aria-pressed="true"] { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 14%, var(--night)); }
+.amne-pr { display: inline-flex; gap: 3px; min-width: 14px; }
+.amne-prick { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.amne-txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.amne-namn { font-weight: 600; overflow-wrap: anywhere; }
+.amne-sub { font-size: var(--fs-1, 12px); opacity: .8; overflow-wrap: anywhere; }
+.amne-ant { font: 400 var(--fs-1, 12px)/1 var(--f-mono); white-space: nowrap; }
+.amne-under { margin: 2px 0 0 24px; font-size: var(--fs-2, 14px); }
+.amne-under summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--brass); }
+.amne-under-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.amne-tema { min-height: 44px; padding: 0 12px; background: none; border: 1px solid var(--line); border-radius: 22px; color: var(--parchment); font: inherit; cursor: pointer; }

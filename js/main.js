@@ -1388,6 +1388,11 @@ async function start() {
     try { (await import('./tryck.js')).createTryck(app); }
     catch (err) { console.error('Provläget Tryck var som helst kunde inte startas', err); }
   }
+  // Ämnesarket (#5055, storstädningen k1): bara med ?prova=amnen i dev-bygget; annars hämtas inte ens modulen
+  if (isProva('amnen')) {
+    try { app.amnen = await (await import('./amnen-ark.js')).createAmnenArk(app); }
+    catch (err) { console.error('Ämnesarket kunde inte startas', err); }
+  }
   // Provläget Ditt år (#4496): bara med ?prova=dittar i dev-bygget
   if (isProva('dittar')) {
     try { (await import('./dittar.js')).createDittAr(app); }
