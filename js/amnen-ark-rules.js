@@ -1,29 +1,5 @@
 // Ämnesarket (#5055, provläget ?prova=amnen): de rena delarna utan DOM, så att de går att prova i node (tests/amnen-ark.test.mjs).
-// Ett ämne är en visningsgruppering av kategorierna (data/amnen.json, spår 2A). Det ändrar inga kategorier och flyttar aldrig tiden.
-
-/** Ämnen ur datafilen: bara poster med id, namn och minst en kategori. Resten hoppas över. */
-export function giltigaAmnen(doc) {
-  const lista = Array.isArray(doc?.amnen) ? doc.amnen : [];
-  return lista.filter(a => a && typeof a.id === 'string' && a.namn && Array.isArray(a.kategorier) && a.kategorier.length);
-}
-
-/** Antal synliga händelser per ämne: Map(ämnes-id → antal). events = [{ category }]. */
-export function raknaPerAmne(events, amnen) {
-  const perKat = new Map();
-  for (const e of events) perKat.set(e.category, (perKat.get(e.category) ?? 0) + 1);
-  return new Map(amnen.map(a => [a.id, a.kategorier.reduce((n, k) => n + (perKat.get(k) ?? 0), 0)]));
-}
-
-/**
- * Aktivt ämne ur kategorierna som syns (state.filters). Ett ämne är aktivt när filtret är exakt dess kategorier; alla kategorier
- * på ger null ("Samtidigt: alla ämnen"), och allt annat ger 'eget' ("Eget urval", så att gamla länkar med k= fortsätter fungera).
- */
-export function aktivtAmne(filters, amnen, alla) {
-  const f = new Set(filters);
-  if (alla.size && f.size === alla.size && [...alla].every(k => f.has(k))) return null;
-  for (const a of amnen) if (a.kategorier.length === f.size && a.kategorier.every(k => f.has(k))) return a.id;
-  return 'eget';
-}
+// Datan, härledningen av aktivt ämne och tillämpningen ligger i js/amnen.js (spår 2A, #5054). Här: tema → ämne och närmaste år.
 
 /** Det ämne ett tema hör till: den kategori som flest av temats händelser har, och ämnet som äger den. null om ingen träff. */
 export function amneForTema(tema, byId, amnen) {

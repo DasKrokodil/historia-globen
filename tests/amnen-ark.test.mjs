@@ -1,35 +1,11 @@
-// Ämnesarkets rena delar (#5055): räkning per ämne, aktivt ämne ur kategorierna, tema → ämne och närmaste år. Fixtur: tests/fixtur/amnen.json.
+// Ämnesarkets rena delar (#5055): tema → ämne och närmaste år. Datan är den riktiga data/amnen.json (spår 2A); härledningen testas i tests/amnen.test.mjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { giltigaAmnen, raknaPerAmne, aktivtAmne, amneForTema, narmasteAr, iAmnetNara } from '../js/amnen-ark-rules.js';
+import { parseAmnen } from '../js/amnen.js';
+import { amneForTema, narmasteAr, iAmnetNara } from '../js/amnen-ark-rules.js';
 
-const amnen = giltigaAmnen(JSON.parse(fs.readFileSync(new URL('./fixtur/amnen.json', import.meta.url), 'utf8')));
-const alla = new Set(amnen.flatMap(a => a.kategorier));
-
-test('fixturen har åtta ämnen och varje kategori i exakt ett ämne', () => {
-  assert.equal(amnen.length, 8);
-  assert.equal(alla.size, amnen.flatMap(a => a.kategorier).length);
-});
-
-test('giltigaAmnen hoppar över poster utan namn eller kategorier och tål fel form', () => {
-  assert.deepEqual(giltigaAmnen(null), []);
-  assert.deepEqual(giltigaAmnen({ amnen: [{ id: 'x', namn: { sv: 'X' }, kategorier: [] }, null, { id: 'y' }] }), []);
-});
-
-test('raknaPerAmne summerar kategorierna', () => {
-  const ev = [{ category: 'krig' }, { category: 'krig' }, { category: 'ekonomi' }, { category: 'upptackter' }, { category: 'kultur' }];
-  const n = raknaPerAmne(ev, amnen);
-  assert.equal(n.get('krig'), 2); assert.equal(n.get('handel'), 2); assert.equal(n.get('ideer'), 1); assert.equal(n.get('tro'), 0);
-});
-
-test('aktivtAmne: alla kategorier ger null, exakt ett ämne ger ämnet, annat ger eget urval (gamla länkar)', () => {
-  assert.equal(aktivtAmne(alla, amnen, alla), null);
-  assert.equal(aktivtAmne(['krig'], amnen, alla), 'krig');
-  assert.equal(aktivtAmne(['upptackter', 'ekonomi'], amnen, alla), 'handel');
-  assert.equal(aktivtAmne(['krig', 'religion'], amnen, alla), 'eget');
-  assert.equal(aktivtAmne([], amnen, alla), 'eget');
-});
+const amnen = parseAmnen(JSON.parse(fs.readFileSync(new URL('../data/amnen.json', import.meta.url), 'utf8')));
 
 test('amneForTema väljer ämnet för temats vanligaste kategori, med Map eller objekt', () => {
   const byId = { a: { category: 'krig' }, b: { category: 'krig' }, c: { category: 'religion' } };

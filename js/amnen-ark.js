@@ -6,7 +6,8 @@
 import { CATEGORIES, CAT, t, formatYear, isVisibleReview, loadThemes } from './model.js';
 import { ui } from './i18n.js';
 import { say } from './ui/status.js';
-import { giltigaAmnen, raknaPerAmne, aktivtAmne, amneForTema, narmasteAr, iAmnetNara } from './amnen-ark-rules.js';
+import { parseAmnen, aktivtAmne, tillampaAmne, styrdaLager, antalPerAmne } from './amnen.js'; // spår 2A (#5054): datan och härledningen
+import { amneForTema, narmasteAr, iAmnetNara } from './amnen-ark-rules.js';
 
 const el = (tag, klass, text) => { const n = document.createElement(tag); if (klass) n.className = klass; if (text !== undefined) n.textContent = text; return n; };
 
@@ -14,13 +15,15 @@ export async function createAmnenArk(app) {
   const { data, timeline, panel, store } = app;
   let doc;
   try { doc = await (await fetch('data/amnen.json')).json(); } catch { doc = null; }
-  const amnen = giltigaAmnen(doc);
+  let amnen = [];
+  try { amnen = parseAmnen(doc); } catch { amnen = []; }
   if (!amnen.length) { console.warn('Ämnesarket: data/amnen.json saknas eller är tomt, provläget ?prova=amnen gör inget'); return null; }
   const events = data.events.filter(e => isVisibleReview(e.review));
   const alla = new Set(CATEGORIES.map(c => c.id));
-  const antal = raknaPerAmne(events, amnen);
+  const antal = new Map(Object.entries(antalPerAmne(events, amnen)));
   const namnAv = a => t(a.namn);
   const prickar = a => a.kategorier.map(k => `<span class="amne-prick" style="background:${CAT[k]?.color ?? '#999'}"></span>`).join('');
+  const allaKategorier = () => { const f = new Set(store.state.filters); return f.size === alla.size && [...alla].every(k => f.has(k)); };
 
   document.body.classList.add('prova-amnen');
 
@@ -74,7 +77,8 @@ export async function createAmnenArk(app) {
 
   // Alla läsare av tillståndet ritas om en gång per bildruta
   let aktivt = null, vantar = 0;
-  const alltid = () => aktivtAmne(store.state.filters, amnen, alla);
+  // 2A:s härledning ger ett id eller null; null med alla kategorier på är hemvyn, annars Eget urval
+  const alltid = () => aktivtAmne({ filters: store.state.filters, layers: app.layers?.on }, amnen) ?? (allaKategorier() ? null : 'eget');
   const rita = () => {
     vantar = 0;
     rad.hidden = store.state.domain === 'geologic'; // ämnena gäller människans år, inte jordens läge (miljoner år före nutid)
@@ -117,9 +121,12 @@ export async function createAmnenArk(app) {
 
   // Ett ämne ersätter det förra och lägger aldrig ovanpå; tiden rörs inte. Händelserna tänds om de var släckta.
   const valj = id => {
-    if (app.layers?.on && app.layers.on.events === false) { app.layers.set('events', true); app.layers.onChange('events', true); }
-    if (id === 'alla') panel.setFilters(alla);
-    else panel.setFilters(amnen.find(a => a.id === id).kategorier);
+    if (id === 'alla') {
+      // Hemvyn nollställer: alla kategorier, händelserna på, och lagren som något ämne styr av
+      if (app.layers?.on && app.layers.on.events === false) { app.layers.set('events', true); app.layers.onChange?.('events', true); }
+      for (const l of styrdaLager(amnen)) if (l in (app.layers?.on ?? {}) && app.layers.on[l]) { app.layers.set(l, false); app.layers.onChange?.(l, false); }
+      panel.setFilters(alla);
+    } else tillampaAmne(app, amnen, id);
     ritaSnart();
     say(id === 'alla' ? ui('amne.all') : ui('amne.chosen', { name: namnAv(amnen.find(a => a.id === id)) }), 'amne', { priority: 1, immediate: true });
     stangArk();

@@ -32374,13 +32374,11 @@ async function run(browser, vp) {
     return `engelska: ${label}`;
   });
 
-  // Ämnesarket (#5055, storstädningen k1): bara med ?prova=amnen. Utan provläget är sajten oförändrad. Datan (data/amnen.json, spår 2A) ersätts här av en fixtur.
+  // Ämnesarket (#5055, storstädningen k1): bara med ?prova=amnen. Utan provläget är sajten oförändrad. Datan är data/amnen.json (spår 2A).
   await check('Ämnesarket (#5055): bakom ?prova=amnen, åtta ämnen, ämnet flyttar aldrig tiden, Gå till närmaste, platt Meny, fokusfälla och Esc', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      const fixtur = fs.readFileSync(new URL('./fixtur/amnen.json', import.meta.url), 'utf8');
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
-      await tp.route(u => u.pathname.endsWith('/data/amnen.json'), r => r.fulfill({ status: 200, contentType: 'application/json', body: fixtur }));
       const ladda = async (sok, hash = '') => {
         await tp.goto('about:blank');
         await tp.goto(`${BASE}${sok}&lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
@@ -32431,7 +32429,7 @@ async function run(browser, vp) {
       await ark.waitFor({ state: 'hidden', timeout: T.step });
       if (!(await tp.evaluate(() => document.activeElement?.id === 'amne-knapp'))) throw new Error('fokus gick inte tillbaka efter Esc');
       // Tomt nära året: raden säger det och Gå till närmaste flyttar tiden först när man trycker
-      await ladda('?prova=amnen', '#y=-100000&k=krig');
+      await ladda('?prova=amnen', '#y=-100000&k=krig&l=events,wars');
       const narmaste = tp.locator('#amne-narmaste');
       await narmaste.waitFor({ state: 'visible', timeout: T.step });
       const startAr = await ar(); // reglaget avrundar -100000 till -99999: det som räknas är att ämnet inte rör året
