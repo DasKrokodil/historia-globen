@@ -1802,7 +1802,7 @@
   "review.subject.Platsen på Mars": "Site sur Mars",
   "focus.speciesCount": "{count} espèces",
   "theme.species.list": "Espèces",
-  "theme.species.note": "Ce thème présente des espèces, pas des événements : le globe n’affiche ici aucun marqueur d’événement. La carte montre la dispersion humaine.",
+  "theme.species.note": "Ce thème présente des espèces, pas des événements : le globe n’affiche ici aucun marqueur d’événement.",
   "theme.species.when": "Découverte : {span}",
   "theme.species.goYear": "Afficher l’année de la découverte ({year})",
   "theme.species.goStart": "Aller au début de la frise ({year})",

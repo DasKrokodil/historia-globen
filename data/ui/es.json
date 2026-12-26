@@ -1802,7 +1802,7 @@
   "review.subject.Platsen på Mars": "Lugar en Marte",
   "focus.speciesCount": "{count} especies",
   "theme.species.list": "Especies",
-  "theme.species.note": "Este tema muestra especies, no acontecimientos: el globo no muestra marcadores de acontecimientos aquí. El mapa muestra la dispersión humana.",
+  "theme.species.note": "Este tema muestra especies, no acontecimientos: el globo no muestra marcadores de acontecimientos aquí.",
   "theme.species.when": "Hallazgo: {span}",
   "theme.species.goYear": "Mostrar el año del hallazgo ({year})",
   "theme.species.goStart": "Ir al inicio de la línea de tiempo ({year})",
