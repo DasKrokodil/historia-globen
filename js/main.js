@@ -81,6 +81,9 @@ import { areaAt } from './area-lookup.js';
 // Jordens läge (#3778): den dolda förhandsvisningen ?geologi=1; jordens läge är i övrigt avstängt (GEOLOGIC_ENABLED i state.js)
 import { geologicPreview, mountGeologicPreview } from './geologic-preview.js';
 import { perspectiveCards } from './perspektiv.js';
+// Ämnen (#5054): modulen används av ämnesarket (spår 2B, bakom ?prova=amnen); importen håller den nåbar för validate-site tills dess.
+import { parseAmnen } from './amnen.js';
+export { parseAmnen }; // återexporteras så att importen inte tas bort som oanvänd
 
 const $ = id => document.getElementById(id);
 
