@@ -139,6 +139,11 @@ export class Feedback {
     const anchor = wide ? document.querySelector('.masthead') : document.querySelector('.top-actions');
     const top = Math.round((anchor?.getBoundingClientRect().bottom ?? 80) + 10);
     this.root.classList.toggle('fb-left', wide);
+    if (innerHeight < 500) { // låg liggande yta (#5049, F-18): modalt kort från toppen i stället för en 67 px remsa under rubriken
+      this.root.style.top = '8px';
+      this.root.style.maxHeight = 'calc(100dvh - 16px)';
+      return;
+    }
     this.root.style.top = `${top}px`;
     this.root.style.maxHeight = `calc(100dvh - ${top + (wide ? 150 : 130)}px)`;
   }

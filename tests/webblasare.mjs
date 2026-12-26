@@ -2982,6 +2982,27 @@ async function run(browser, vp) {
     }
     return { tp, tctx, errs };
   };
+  // Storstädning spår 1A (#5049, fas 2 nr 8): Sök är en synlig knapp i toppraden som öppnar Sök-rutan med fokus i fältet, också med pekskärm; Escape lämnar fokus på knappen
+  await check('Sök som knapp i toppraden öppnar rutan med fokus i sökfältet (#5049)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
+    try {
+      tp.setDefaultTimeout(T.step);
+      await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
+      await tp.goto(`${BASE}?lang=sv#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (await tp.isVisible('#intro')) await tp.click('#intro-close');
+      if (!(await tp.isVisible('#btn-search'))) throw new Error('Sök-knappen syns inte i toppraden');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
+      await tp.locator('#btn-search').tap();
+      await tp.waitForSelector('#focus-menu', { state: 'visible' });
+      if (await tp.evaluate(() => !document.activeElement?.classList.contains('focus-search'))) throw new Error('fokus hamnade inte i sökfältet');
+      if (await tp.getAttribute('#btn-search', 'aria-expanded') !== 'true') throw new Error('aria-expanded är inte true på Sök-knappen');
+      await tp.keyboard.press('Escape');
+      await tp.waitForSelector('#focus-menu', { state: 'hidden' });
+      if (await tp.evaluate(() => document.activeElement?.id) !== 'btn-search') throw new Error('fokus gick inte tillbaka till Sök-knappen');
+      if (errs.length) throw new Error(errs[0]);
+    } finally { await stangSida(tctx); }
+  });
   await check('Provläget ?prova= (#4458): av i standardvyn och i produktionsbygget, märkt och avstängbart i dev', async () => {
     // Källträdet och det vanliga bygget har PROVLAGE = false (js/prova-bygge.js): precis som produktionen. Dev-bygget stubbas här.
     const { tp, tctx, errs } = await touchPage();
@@ -29248,6 +29269,36 @@ async function run(browser, vp) {
     });
   }
 
+  // Storstädning spår 1A (#5049, F-02, F-18): Hoppa till år-rutan och Skicka förslag-dialogen ryms i låg liggande telefon och rullar i stället för att klippas
+  await check('Liggande telefon: Hoppa till år och Skicka förslag ryms i skärmen (#5049, F-02, F-18)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    for (const [bredd, hojd] of [[800, 380], [568, 320]]) {
+      const { tp, tctx, errs } = await touchPage({ width: bredd, height: hojd }, { isMobile: bredd < 800 });
+      try {
+        tp.setDefaultTimeout(T.step);
+        await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
+        await tp.goto(`${BASE}?lang=sv#y=1325`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        if (await tp.isVisible('#intro')) await tp.click('#intro-close');
+        const mat = id => tp.evaluate(i => { const e = document.getElementById(i), r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, rullbar: e.scrollHeight > e.clientHeight, ok: getComputedStyle(e).overflowY !== 'visible' }; }, id);
+        await tp.locator('#year-jump').tap();
+        await tp.waitForSelector('#jump-pop', { state: 'visible' });
+        let m = await mat('jump-pop');
+        if (m.top < 0 || m.bottom > hojd + 0.5) throw new Error(`${bredd}x${hojd}: Hoppa till år går ut ur skärmen (${m.top}–${m.bottom})`);
+        if (!m.ok) throw new Error(`${bredd}x${hojd}: Hoppa till år rullar inte`);
+        await tp.keyboard.press('Escape');
+        await tp.evaluate(() => document.getElementById('btn-feedback').click());
+        await tp.waitForSelector('#feedback', { state: 'visible' });
+        m = await mat('feedback');
+        const h = m.bottom - m.top;
+        if (m.top < 0 || m.bottom > hojd + 0.5) throw new Error(`${bredd}x${hojd}: Skicka förslag går ut ur skärmen (${m.top}–${m.bottom})`);
+        if (h < hojd * 0.8) throw new Error(`${bredd}x${hojd}: Skicka förslag är bara ${Math.round(h)} px hög`);
+        if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${bredd}x${hojd}: horisontell scroll`);
+        if (errs.length) throw new Error(errs[0]);
+      } finally { await stangSida(tctx); }
+    }
+  });
+
   await check('stängregler: varje anmäld yta har synligt kryss eller stängknapp, Escape stänger och inget täcker ett kryss, på dator, iPad och mobil (#3495)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 1280, 810 och 400 px)';
     const marker = '  // Tillståndet i adressen (#501) och knappen Dela (#64).';
@@ -32769,6 +32820,30 @@ async function runCategoryShapes(browser) {
 }
 
 // Grafisk symbol (#3654): en händelse utan bild får en liten märkt symbol vid rubriken, aldrig en bild eller ett foto
+// #5050 (F-01): Kom igång med Gammal karta på får inte låsa sidan (förut 25-60 s; dimman byggdes om för varje rikesfil som kom)
+async function runGammalKartaKomIgang(browser) {
+  const name = 'Gammal karta: Kom igång låser inte sidan (sidan svarar inom 18 s)';
+  const context = await newTestContext(browser, { viewport: { width: 1280, height: 800 }, locale: 'sv-SE' });
+  const page = await context.newPage();
+  try {
+    if (THREE_LOCAL) {
+      const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+      await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      await page.route(u => isFont(u.href), r => r.abort());
+    }
+    await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    await page.evaluate(() => document.getElementById('btn-discovery').click());
+    await page.waitForTimeout(3000);
+    await page.evaluate(() => document.getElementById('btn-intro').click());
+    const t0 = Date.now();
+    await page.waitForTimeout(300); // låset kommer i bildrutorna efter klicket
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const ms = Date.now() - t0;
+    return [{ name, ok: ms < 18000, note: ms < 18000 ? '' : `sidan svarade först efter ${(ms / 1000).toFixed(1)} s`, ms }];
+  } catch (e) { return [{ name, ok: false, note: String(e.message).split('\n')[0] }]; } finally { await context.close(); }
+}
+
 async function runGraphicSymbol(browser) {
   const context = await newTestContext(browser, { viewport: { width: 1280, height: 800 } });
   await context.addInitScript(() => { try { sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); } catch { /* utan lagring */ } });
@@ -32994,6 +33069,12 @@ try {
   for (const r of MED_AVSNITT && wanted('grafisk symbol') ? await runGraphicSymbol(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\ngammal karta kom igång');
+  if (MED_AVSNITT && wanted('gammal karta kom igång')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('gammal karta kom igång') ? await runGammalKartaKomIgang(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}${r.ms ? ` (${(r.ms / 1000).toFixed(1)} s)` : ''}`);
   }
   // #4239: anrop till andra domäner i avsnitten och kontrollerna efter de två bredderna
   console.log('\ninga anrop till andra domäner');
