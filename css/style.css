@@ -6733,6 +6733,10 @@ body:has(#prova-relief) .places-here { top: 204px; }
 .loading-fel { display: grid; gap: 14px; justify-items: center; max-width: 30em; padding: 0 20px; text-align: center; font: 400 var(--fs-3, 16px)/1.5 var(--f-body); color: var(--parchment); pointer-events: auto; }
 .loading-fel p { margin: 0; }
 .loading[hidden], .loading-fel[hidden], #loading-text[hidden] { display: none; }
+/* Storstädning spår 1A (#5049, F-02): Hoppa till år-rutan i låg liggande yta (telefon 800x380) ryms i skärmen och rullar */
+@media (max-height: 480px) and (orientation: landscape) {
+  .jump-pop { box-sizing: border-box; position: fixed; top: 8px; margin-top: 0; max-height: calc(100dvh - 16px); overflow-y: auto; overscroll-behavior: contain; }
+}
 /* ===== Ämnesarket och ämnesraden (#5055, storstädningen k1; bara med ?prova=amnen, klassen prova-amnen på body sätts av js/amnen-ark.js) =====
    Allt som k1 döljer göms här och finns kvar i koden och utan provläget. Raderna sist i filen, så att konflikterna med andra pull requests blir små. */
 body.prova-amnen :is(#btn-events, #btn-layers, #btn-themes, #btn-tour, #btn-intro, #btn-quote, #btn-share, #btn-support, #quote-strip, #borja-har, #track-ff,

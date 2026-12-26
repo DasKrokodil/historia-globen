@@ -116,7 +116,7 @@ export class FocusMenu {
     menu.addEventListener('keydown', e => this.key(e));
     button.addEventListener('click', () => (menu.hidden ? this.open() : this.close()));
     document.addEventListener('pointerdown', e => {
-      if (!menu.hidden && !menu.contains(e.target) && !button.contains(e.target)) this.close();
+      if (!menu.hidden && !menu.contains(e.target) && !button.contains(e.target) && !this.opener?.contains(e.target)) this.close();
     });
     // Escape stänger menyn centralt (stängregistret i js/main.js, #3495), före lägena Platt vy, Fokus och regionvyn
   }
@@ -520,7 +520,8 @@ export class FocusMenu {
     this.input.setAttribute('aria-label', ui(on ? 'prova.lander.search' : 'focus.searchLabel'));
   }
 
-  open(opener = this.button) {
+  /** `skriv`: fokus i sökfältet också med pekskärm (Sök-knappen i toppraden, #5049); annars fokus i menyn på pekskärm. */
+  open(opener = this.button, { skriv = false } = {}) {
     this.opener = opener;
     const r = (this.button.closest('.top-actions') ?? this.button).getBoundingClientRect();
     // Låg skärm (liggande telefon, 800 × 360, #1947, #1951): under knapparna rymdes bara huvudet, och ingen rad syntes. Där läggs menyn
@@ -537,7 +538,7 @@ export class FocusMenu {
     this.onOpen();
     // Fokus in i menyn (#246). På dator i sökrutan, så att man kan skriva direkt. Med pekskärm menyn själv,
     // så att tangentbordet på skärmen inte fälls upp och täcker listan.
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) this.input.focus({ preventScroll: true });
+    if (skriv || matchMedia('(hover: hover) and (pointer: fine)').matches) this.input.focus({ preventScroll: true });
     else { this.menu.tabIndex = -1; this.menu.focus({ preventScroll: true }); }
   }
   close() {

@@ -333,6 +333,9 @@ export function createFocus(app) {
   const focusMenu = new FocusMenu({ button: $('btn-focus'), menu: $('focus-menu'), texts: {
     groupByAge: views?.focus?.groupByAge, showAll: views?.focus?.showAll, showNearest: views?.focus?.showNearest,
   }, ages: focusAges });
+  // Sök som knapp i toppraden (#5049): samma ruta som Sök i Meny, med fokus i sökfältet (också med pekskärm)
+  const searchTop = $('btn-search');
+  searchTop?.addEventListener('click', () => (focusMenu.menu.hidden ? focusMenu.open(searchTop, { skriv: true }) : focusMenu.close()));
   // Varje post ger sin grupp, och varje rad har sitt tidsspann (from–to), så att menyn kan visa det som hör till
   // tiden man står i (#121). title är gruppens id (samma som flikarna i focusmenu.js); namnet hämtas där med ui() (#671)
   focusMenu.setGroups(types.menu());
