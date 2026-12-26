@@ -2982,6 +2982,27 @@ async function run(browser, vp) {
     }
     return { tp, tctx, errs };
   };
+  // Storstädning spår 1A (#5049, fas 2 nr 8): Sök är en synlig knapp i toppraden som öppnar Sök-rutan med fokus i fältet, också med pekskärm; Escape lämnar fokus på knappen
+  await check('Sök som knapp i toppraden öppnar rutan med fokus i sökfältet (#5049)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
+    try {
+      tp.setDefaultTimeout(T.step);
+      await tp.addInitScript(() => localStorage.setItem('hg-year-tip', '1'));
+      await tp.goto(`${BASE}?lang=sv#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (await tp.isVisible('#intro')) await tp.click('#intro-close');
+      if (!(await tp.isVisible('#btn-search'))) throw new Error('Sök-knappen syns inte i toppraden');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
+      await tp.locator('#btn-search').tap();
+      await tp.waitForSelector('#focus-menu', { state: 'visible' });
+      if (await tp.evaluate(() => !document.activeElement?.classList.contains('focus-search'))) throw new Error('fokus hamnade inte i sökfältet');
+      if (await tp.getAttribute('#btn-search', 'aria-expanded') !== 'true') throw new Error('aria-expanded är inte true på Sök-knappen');
+      await tp.keyboard.press('Escape');
+      await tp.waitForSelector('#focus-menu', { state: 'hidden' });
+      if (await tp.evaluate(() => document.activeElement?.id) !== 'btn-search') throw new Error('fokus gick inte tillbaka till Sök-knappen');
+      if (errs.length) throw new Error(errs[0]);
+    } finally { await stangSida(tctx); }
+  });
   await check('Provläget ?prova= (#4458): av i standardvyn och i produktionsbygget, märkt och avstängbart i dev', async () => {
     // Källträdet och det vanliga bygget har PROVLAGE = false (js/prova-bygge.js): precis som produktionen. Dev-bygget stubbas här.
     const { tp, tctx, errs } = await touchPage();
