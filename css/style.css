@@ -2908,8 +2908,8 @@ body:has(.prova-figur-info.har-krigare:not([hidden])) .places-here { display: no
 .prova-valknapp { min-height: 44px; padding: 6px 10px; border: 2px solid var(--night); border-radius: 12px; background: transparent; color: var(--night); font: 600 var(--fs-2)/1.2 var(--f-body); cursor: pointer; }
 .prova-gissar :is(.year-big, .year-era, #year-segment) { filter: blur(10px); }
 #funfact.ff-s-closed .prova-streck { display: none; }
-/* Bred skärm: kortet rullar, så knappraden står fast längst ned och Överraska mig syns direkt (i smal skärm gör halvt läge redan det) */
-@media (min-width: 761px) { .prova-overraska .funfact .ff-foot { position: sticky; bottom: -14px; z-index: 1; margin: 10px -16px -14px; padding: 8px 16px 12px; background: var(--parchment); } }
+/* Samma för alla kort (#5051, F-19): på vanliga bärbara skärmar (1280 × 800) rullar kortet, och Källor, Visa mer och Dela låg annars under kortets synliga del */
+@media (min-width: 761px) { .funfact .ff-foot { position: sticky; bottom: -14px; z-index: 1; margin: 10px -16px -14px; padding: 8px 16px 12px; background: var(--parchment); } }
 #prova-slumpa-rubrik { display: none; }
 #prova-slumpa-flik[hidden] { display: none; }
 .app.prova-overraska #prova-slumpa-flik { position: fixed; z-index: 4; left: calc(var(--gut) + var(--prova-flik, 130px) + 10px); bottom: 182px; min-height: 44px; }

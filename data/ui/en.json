@@ -2491,5 +2491,11 @@
   "amne.nearNone": "No events in the subject near this year",
   "amne.goNearest": "Go to the nearest: {year}",
   "amne.themes": "Themes in the subject",
-  "amne.chosen": "Subject: {name}"
+  "amne.chosen": "Subject: {name}",
+  "detail.sheetName": "Fact box",
+  "detail.handle.closed": "{name}, collapsed. {action}, or use the up and down arrows.",
+  "detail.handle.half": "{name}, half open. {action}, or use the up and down arrows.",
+  "detail.handle.full": "{name}, fully open. {action}, or use the up and down arrows.",
+  "detail.handle.more": "Tap to show more",
+  "detail.handle.less": "Tap to make it smaller"
 }

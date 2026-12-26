@@ -2491,5 +2491,11 @@
   "amne.nearNone": "No hay acontecimientos del ámbito cerca de este año",
   "amne.goNearest": "Ir al más cercano: {year}",
   "amne.themes": "Temas del ámbito",
-  "amne.chosen": "Ámbito: {name}"
+  "amne.chosen": "Ámbito: {name}",
+  "detail.sheetName": "Ficha",
+  "detail.handle.closed": "{name}, reducida. {action}, o use las flechas arriba y abajo.",
+  "detail.handle.half": "{name}, a media altura. {action}, o use las flechas arriba y abajo.",
+  "detail.handle.full": "{name}, completa. {action}, o use las flechas arriba y abajo.",
+  "detail.handle.more": "Toque para ver más",
+  "detail.handle.less": "Toque para reducirla"
 }

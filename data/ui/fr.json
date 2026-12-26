@@ -1094,9 +1094,9 @@
   ],
   "ff.distance": "environ {n} km entre les lieux",
   "ff.ruler.label": "Frise : quand les événements ont eu lieu",
-  "ff.sheet.closed": "fermé",
-  "ff.sheet.half": "à moitié ouvert",
-  "ff.sheet.full": "entièrement ouvert",
+  "ff.sheet.closed": "fermée",
+  "ff.sheet.half": "à moitié ouverte",
+  "ff.sheet.full": "entièrement ouverte",
   "ff.handle": "La carte « Le saviez-vous ? », {state}. {action}, ou utilisez les flèches haut et bas.",
   "ff.handle.close": "Touchez pour fermer",
   "ff.handle.open": "Touchez pour afficher plus",
@@ -2491,5 +2491,11 @@
   "amne.nearNone": "Aucun événement du domaine près de cette année",
   "amne.goNearest": "Aller au plus proche : {year}",
   "amne.themes": "Thèmes du domaine",
-  "amne.chosen": "Domaine : {name}"
+  "amne.chosen": "Domaine : {name}",
+  "detail.sheetName": "Fiche",
+  "detail.handle.closed": "{name}, réduite. {action}, ou utilisez les flèches haut et bas.",
+  "detail.handle.half": "{name}, à moitié ouverte. {action}, ou utilisez les flèches haut et bas.",
+  "detail.handle.full": "{name}, entièrement ouverte. {action}, ou utilisez les flèches haut et bas.",
+  "detail.handle.more": "Touchez pour afficher plus",
+  "detail.handle.less": "Touchez pour la réduire"
 }

@@ -2491,5 +2491,11 @@
   "amne.nearNone": "Keine Ereignisse im Bereich in der Nähe dieses Jahres",
   "amne.goNearest": "Zum nächsten springen: {year}",
   "amne.themes": "Themen im Bereich",
-  "amne.chosen": "Bereich: {name}"
+  "amne.chosen": "Bereich: {name}",
+  "detail.sheetName": "Faktenfeld",
+  "detail.handle.closed": "{name}, klein. {action}, oder nutzen Sie die Pfeiltasten nach oben und unten.",
+  "detail.handle.half": "{name}, halb offen. {action}, oder nutzen Sie die Pfeiltasten nach oben und unten.",
+  "detail.handle.full": "{name}, ganz offen. {action}, oder nutzen Sie die Pfeiltasten nach oben und unten.",
+  "detail.handle.more": "Tippen Sie, um mehr zu zeigen",
+  "detail.handle.less": "Tippen Sie, um es zu verkleinern"
 }
