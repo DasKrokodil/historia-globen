@@ -32790,6 +32790,30 @@ async function runCategoryShapes(browser) {
 }
 
 // Grafisk symbol (#3654): en händelse utan bild får en liten märkt symbol vid rubriken, aldrig en bild eller ett foto
+// #5050 (F-01): Kom igång med Gammal karta på får inte låsa sidan (förut 25-60 s; dimman byggdes om för varje rikesfil som kom)
+async function runGammalKartaKomIgang(browser) {
+  const name = 'Gammal karta: Kom igång låser inte sidan (sidan svarar inom 18 s)';
+  const context = await newTestContext(browser, { viewport: { width: 1280, height: 800 }, locale: 'sv-SE' });
+  const page = await context.newPage();
+  try {
+    if (THREE_LOCAL) {
+      const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+      await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      await page.route(u => isFont(u.href), r => r.abort());
+    }
+    await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    await page.evaluate(() => document.getElementById('btn-discovery').click());
+    await page.waitForTimeout(3000);
+    await page.evaluate(() => document.getElementById('btn-intro').click());
+    const t0 = Date.now();
+    await page.waitForTimeout(300); // låset kommer i bildrutorna efter klicket
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const ms = Date.now() - t0;
+    return [{ name, ok: ms < 18000, note: ms < 18000 ? '' : `sidan svarade först efter ${(ms / 1000).toFixed(1)} s`, ms }];
+  } catch (e) { return [{ name, ok: false, note: String(e.message).split('\n')[0] }]; } finally { await context.close(); }
+}
+
 async function runGraphicSymbol(browser) {
   const context = await newTestContext(browser, { viewport: { width: 1280, height: 800 } });
   await context.addInitScript(() => { try { sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); } catch { /* utan lagring */ } });
@@ -33015,6 +33039,12 @@ try {
   for (const r of MED_AVSNITT && wanted('grafisk symbol') ? await runGraphicSymbol(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\ngammal karta kom igång');
+  if (MED_AVSNITT && wanted('gammal karta kom igång')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('gammal karta kom igång') ? await runGammalKartaKomIgang(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}${r.ms ? ` (${(r.ms / 1000).toFixed(1)} s)` : ''}`);
   }
   // #4239: anrop till andra domäner i avsnitten och kontrollerna efter de två bredderna
   console.log('\ninga anrop till andra domäner');
