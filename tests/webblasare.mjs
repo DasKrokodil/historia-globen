@@ -32383,6 +32383,97 @@ async function runCategoryShapes(browser) {
 }
 
 // Grafisk symbol (#3654): en händelse utan bild får en liten märkt symbol vid rubriken, aldrig en bild eller ett foto
+// #5050 (F-04): en faktaruta vars detaljfil inte laddas visar besked och Försök igen, aldrig "0 källor" med "källkontrollerad"
+async function runFaktarutaFel(browser) {
+  const results = [];
+  const name = 'faktaruta: misslyckad inläsning av texten ger besked och Försök igen, utan källuppgift, och knappen hämtar texten';
+  const context = await newTestContext(browser, { viewport: { width: 400, height: 800 }, locale: 'sv-SE' });
+  const page = await context.newPage();
+  let blocked = false;
+  if (THREE_LOCAL) {
+    const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+    await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+    await page.route(u => isFont(u.href), r => r.abort());
+  }
+  await page.route(u => /genererat\/handelser-1900-1945\.json$/.test(u.pathname), r => (blocked ? r.abort() : r.continue()));
+  try {
+    await page.goto(`${BASE}#y=1914`, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    blocked = true;
+    await page.waitForSelector('.event-btn[data-id="forsta-varldskriget"]', { state: 'attached', timeout: T.step });
+    await page.evaluate(() => document.querySelector('.event-btn[data-id="forsta-varldskriget"]').click());
+    await page.waitForSelector('#detail:not([hidden]) [data-load-retry]', { timeout: T.step });
+    const info = await page.evaluate(() => ({ about: !!document.querySelector('#detail .detail-about'), text: document.getElementById('detail').innerText }));
+    if (info.about || /0 källor|källkontrollerad/i.test(info.text)) { results.push({ name, ok: false, note: `visar källuppgift utan text: ${info.text.slice(0, 120)}` }); return results; }
+    blocked = false;
+    await page.click('#detail [data-load-retry]');
+    await page.waitForSelector('#detail .detail-about', { timeout: T.step });
+    results.push({ name, ok: true });
+  } catch (e) { results.push({ name, ok: false, note: String(e.message).split('\n')[0] }); } finally { await context.close(); }
+  return results;
+}
+
+// #5050 (F-13, F-14, F-15): ett rike, en lagerbild och en tur som inte går att läsa ger ett synligt besked med Försök igen, och inte upprepad konsolspam
+async function runLasFel(browser) {
+  const results = [];
+  const open = async (hash, { rule, offline = false }) => {
+    const context = await newTestContext(browser, { viewport: { width: 400, height: 800 }, locale: 'sv-SE' });
+    const page = await context.newPage();
+    const state = { blocked: false, errors: [] };
+    page.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url || '')) state.errors.push(m.text()); });
+    if (THREE_LOCAL) {
+      const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+      await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      await page.route(u => isFont(u.href), r => r.abort());
+    }
+    if (rule) await page.route(u => rule.test(u.pathname), r => (state.blocked ? r.abort() : r.continue()));
+    state.blocked = !offline;
+    await page.goto(`${BASE}${hash}`, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    return { context, page, state };
+  };
+  const rad = async (name, fn) => {
+    try { results.push({ name, ok: true, note: (await fn()) || '' }); } catch (e) { results.push({ name, ok: false, note: String(e.message).split('\n')[0] }); }
+    results[results.length - 1].ok = !results[results.length - 1].note;
+  };
+  await rad('rike som inte laddas (Romarriket): synligt besked, högst ett felmeddelande för riket, och Försök igen ritar riket', async () => {
+    const { context, page, state } = await open('#y=100', { rule: /data\/empires\/romarriket\.json$/ });
+    try {
+      await page.waitForSelector('#data-fel:not([hidden]) [data-fel-retry], #data-fel:not([hidden]) .link-btn', { timeout: T.step });
+      await page.waitForTimeout(1500);
+      const text = await page.evaluate(() => document.getElementById('data-fel').innerText);
+      const n = state.errors.filter(x => /romarriket|loadEmpire|Failed to fetch|ERR_/.test(x)).length;
+      if (!/Rom/.test(text)) return `besked saknar rikets namn: ${text}`;
+      if (n > 3) return `${n} felrader i konsolen`;
+      state.blocked = false;
+      await page.click('#data-fel .link-btn');
+      await page.waitForSelector('#data-fel', { state: 'hidden', timeout: T.step });
+      return '';
+    } finally { await context.close(); }
+  });
+  await rad('bildlager vars bild saknas (Nattljus): synligt besked i stället för ett tyst påslaget lager', async () => {
+    const { context, page } = await open('#y=2016&l=events,nattljus', { rule: /images\/lager\// });
+    try {
+      await page.waitForSelector('#data-fel:not([hidden])', { timeout: T.step });
+      const text = await page.evaluate(() => document.getElementById('data-fel').innerText);
+      return /Nattljus|natt/i.test(text) ? '' : `fel text: ${text}`;
+    } finally { await context.close(); }
+  });
+  await rad('turstart utan nät: synligt besked och Försök igen', async () => {
+    const { context, page } = await open('#y=1914', {});
+    try {
+      await context.setOffline(true);
+      await page.evaluate(() => document.getElementById('btn-tour').click());
+      await page.waitForSelector('#tour-list details.tour-row > summary', { state: 'attached', timeout: T.step });
+      await page.evaluate(() => document.querySelector('#tour-list details.tour-row > summary').click());
+      await page.evaluate(() => document.querySelector('#tour-list .tour-start-btn').click());
+      await page.waitForSelector('#data-fel:not([hidden])', { timeout: T.step });
+      return '';
+    } finally { await context.close(); }
+  });
+  return results;
+}
+
 async function runGraphicSymbol(browser) {
   const context = await newTestContext(browser, { viewport: { width: 1280, height: 800 } });
   await context.addInitScript(() => { try { sessionStorage.setItem('prov2559', '1'); localStorage.setItem('hg-vy', 'standard'); } catch { /* utan lagring */ } });
@@ -32606,6 +32697,18 @@ try {
   console.log('\ngrafisk symbol');
   if (MED_AVSNITT && wanted('grafisk symbol')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('grafisk symbol') ? await runGraphicSymbol(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\nfaktaruta vid fel');
+  if (MED_AVSNITT && wanted('faktaruta vid fel')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('faktaruta vid fel') ? await runFaktarutaFel(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\nläsfel (rike, lagerbild, tur)');
+  if (MED_AVSNITT && wanted('läsfel')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('läsfel') ? await runLasFel(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }

@@ -2408,5 +2408,10 @@
   "animation.afterQuake": "{time} after the earthquake",
   "animation.open": "Play the animation: {year}",
   "animation.openShow": "Show time and place: {year}",
-  "animation.calm": "Calm motion is on, so the final image is shown straight away."
+  "animation.calm": "Calm motion is on, so the final image is shown straight away.",
+  "common.retry": "Try again",
+  "detail.loadFailed": "The text could not be loaded. Check your connection and try again.",
+  "fel.empire": "The state {name} could not be loaded and is missing from the map.",
+  "fel.layerImage": "The image for the layer {name} could not be loaded, so the layer shows nothing right now.",
+  "fel.tour": "The tour could not be opened because it could not be fetched. Check your connection and try again."
 }

@@ -2408,5 +2408,10 @@
   "animation.afterQuake": "{time} après le séisme",
   "animation.open": "Lancer l’animation : {year}",
   "animation.openShow": "Afficher la date et le lieu : {year}",
-  "animation.calm": "Le mouvement calme est activé : l’image finale s’affiche directement."
+  "animation.calm": "Le mouvement calme est activé : l’image finale s’affiche directement.",
+  "common.retry": "Réessayer",
+  "detail.loadFailed": "Le texte n’a pas pu être chargé. Vérifiez votre connexion et réessayez.",
+  "fel.empire": "L’État {name} n’a pas pu être chargé et manque donc sur la carte.",
+  "fel.layerImage": "L’image de la couche {name} n’a pas pu être chargée, la couche n’affiche donc rien pour le moment.",
+  "fel.tour": "La visite n’a pas pu être ouverte, car elle n’a pas pu être récupérée. Vérifiez votre connexion et réessayez."
 }

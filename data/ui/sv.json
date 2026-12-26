@@ -2283,5 +2283,10 @@
   "animation.afterQuake": "{time} efter skalvet",
   "animation.open": "Spela animationen: {year}",
   "animation.openShow": "Visa tid och plats: {year}",
-  "animation.calm": "Du har lugn rörelse på, så här visas slutbilden direkt."
+  "animation.calm": "Du har lugn rörelse på, så här visas slutbilden direkt.",
+  "common.retry": "Försök igen",
+  "detail.loadFailed": "Texten kunde inte laddas. Kontrollera nätverket och försök igen.",
+  "fel.empire": "Riket {name} kunde inte läsas in och saknas därför på kartan.",
+  "fel.layerImage": "Bilden för lagret {name} kunde inte läsas in, så lagret visar inget just nu.",
+  "fel.tour": "Turen kunde inte öppnas eftersom den inte gick att hämta. Kontrollera nätverket och försök igen."
 }

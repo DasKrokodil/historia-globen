@@ -2408,5 +2408,10 @@
   "animation.afterQuake": "{time} nach dem Beben",
   "animation.open": "Animation abspielen: {year}",
   "animation.openShow": "Zeit und Ort anzeigen: {year}",
-  "animation.calm": "Ruhige Bewegung ist eingeschaltet, deshalb erscheint gleich das Schlussbild."
+  "animation.calm": "Ruhige Bewegung ist eingeschaltet, deshalb erscheint gleich das Schlussbild.",
+  "common.retry": "Erneut versuchen",
+  "detail.loadFailed": "Der Text konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+  "fel.empire": "Der Staat {name} konnte nicht geladen werden und fehlt daher auf der Karte.",
+  "fel.layerImage": "Das Bild für die Ebene {name} konnte nicht geladen werden, die Ebene zeigt daher derzeit nichts.",
+  "fel.tour": "Die Tour konnte nicht geöffnet werden, weil sie nicht abgerufen werden konnte. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
 }
