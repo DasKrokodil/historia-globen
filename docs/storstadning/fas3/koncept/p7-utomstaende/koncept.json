@@ -1,0 +1,42 @@
+{
+ "nyckel": "p7-utomstaende",
+ "titel": "Historielinjen",
+ "fält": "tunnelbanekartor",
+ "mening": "Varje tema är en färgad tunnelbanelinje, händelser är stationer, samtidigt på andra linjer är byten, och du åker en linje i taget.",
+ "det_vilda": "Tiden är avskaffad som axel: ingen glob, ingen tidslinje, inget årtalsreglage; stationerna ligger med jämna avstånd (ett stopp per händelse, Becks princip), och tåget har redan börjat rulla av sig självt på Dagens linje när sidan öppnas.",
+ "forsvinner": [
+  "Jordgloben (three.js) och alla kartvyer: Platt vy, regionvy, Gammal karta, Jämför två tider, affischen",
+  "Tidslinjen och alla tidsreglage: årtalsfält, Hoppa till år, stegknapparna, fartvalet, tidsintervall, de två reglagen, fokusläget",
+  "De 22 kartlagren, Lager-panelen, de 8 förvalen och Behåll mina lager",
+  "Cirka 30 kategoriknappar (blir 15 linjer i en lista)",
+  "Turer-knappen och de 33 guidade turerna",
+  "Menyn med grupper, Kom igång, Börja här-kortet, Hjälp och onboarding",
+  "De elva Sök-flikarna och lägena Följ och Fokus (blir en sökruta)",
+  "Visste du?-romberna på tidslinjen, Samtidigt-knappen och Händelser av/på (blir en Samtidigt-knapp på kortet)",
+  "Rikena, religionerna, färderna och animationerna som kartlager samt figurer-*.js",
+  "Lär-delen: lektioner, Quiz, Dagens fråga, Samtidighetsjakten, lärarverktyg",
+  "Det mörka observatorietemat, mässingen och IM Fell English",
+  "Uppspelningens auto-paus vid Visste du?-kort och de sju pausvalen"
+ ],
+ "tryck": {
+  "hastings": 2,
+  "samtidighet": 2,
+  "tema": 2
+ },
+ "tryck_notering": "Hastings: +8 tecken skrivna. Samtidighet: +6 tecken, 3 tryck för hela bytelistan. Tema: därefter åker tåget av sig självt. Dagens: 9, 4, 4.",
+ "kontroller_start_mobil": 5,
+ "kontroller_dagens_samma_skript": 34,
+ "fri_yta_procent": 80.1,
+ "mb": 6.07,
+ "mb_notering": "Uppmätt okomprimerat från Pythons server, 12 anrop; gzip-uppskattning ca 1,4 MB. Dagens app uppmätt 10,8 MB, 236 anrop.",
+ "risker": [
+  "Platsen är borta som bild: samtidighet i rum syns inte, bara i tid",
+  "Tiden som axel är borta: djuptid och historisk tid får samma stopp, hur lång tid som gått syns bara som siffror",
+  "Att välja ny linje i listan flyttar tiden tyst (kritikens villkor ej löst)",
+  "Långa linjer (Krig 661, Kultur 772 stationer) är ingen tunnelbanelinje längre; Hoppa till år saknas",
+  "Lean-back-start och 22 s per kort är gissningar, ingen har testat dem; nya ord (Linje, Samtidigt, Åk med, Zon) kan bli nya Följ/Fokus",
+  "Lär-delen och lärarna ersätts inte; översättningarna till fyra språk är inte gjorda",
+  "Laddvikt 6 MB okomprimerat, hälften är sources.json",
+  "Byten-regeln (±2 % av avståndet till nutid, minst 25 år) är min och ogranskad av historiker"
+ ]
+}

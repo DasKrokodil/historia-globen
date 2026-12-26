@@ -1,0 +1,89 @@
+{
+ "nyckel": "k2-foremalet-med-klotet",
+ "titel": "Föremålet: ett klot, ett vred och källan på en skärm",
+ "mening": "Historia-globen blir ett föremål: appens riktiga klot, ett vred och två knappar, med källan alltid på skärmen bredvid. Pyramiden och mammutarna är startbilden; scenerna spelas på sidoskärmen.",
+ "det_vilda": "Produkten är föremålet och sajten är dess skärmdubbel: vredet väljer rum, epok och händelse, Samtidigt tänder världens samma stund och startbilden är samtidighet i stället för en tom glob. Nytt i den här prototypen: appens egen three.js-glob, en årsruta och synlig Sök, notiser öppet vid källraden och appens egen scenmotor körd på sidoskärmen.",
+ "forsvinner": [
+  "Lager-panelen med 22 lager och Behåll mina lager",
+  "De 8 förvalen",
+  "De 22 teman som egen lista (blir kapitel i åtta rum)",
+  "De 15 kategorifiltren som synligt val (cirka 30 knappar)",
+  "De 33 turerna som egen toppknapp och lista",
+  "Tidsreglaget, +/- 1, 10 och 100, uppspelningsfarterna, Hoppa till år, tidsintervallet och Jämför två tider (ersätts av 14 epoker och en årsruta)",
+  "Menyn och menygrupperna Visa, Om och Dela",
+  "De elva Sök-flikarna (en ruta på skärmdubbeln)",
+  "Lektionsläget, de 21 lektionerna, Quiz, Dagens fråga, Samtidighetsjakten och För lärare",
+  "Platt vy, Gammal karta och regionvyn",
+  "Rikena, gränserna, religionerna och krigsområdena som egna kartlager",
+  "De 12 bildlagren",
+  "Börja här-bubblan, Kom igång och Visste du?-romberna på tidslinjen",
+  "Händelsebilderna i gränssnittet",
+  "Fokusläget för korta krig",
+  "Personer och Kvinnors historia som egna teman (blir filter i Sök, ej byggt)"
+ ],
+ "lanade_ideer": [
+  {
+   "fran": "p8-scenen",
+   "vad": "Scenmotorn på sidoskärmen (stilla 3D-figur och Spela ögonblick)",
+   "status": "byggd och körd i prototypen med appens egna moduler (inte montage)"
+  },
+  {
+   "fran": "p0-forsiktig",
+   "vad": "Årsruta och Sök som synlig knapp med ord och ikon",
+   "status": "byggd"
+  },
+  {
+   "fran": "p5-berattaren",
+   "vad": "Notisen Källorna skiljer sig och övriga noter öppet intill källraden",
+   "status": "byggd"
+  }
+ ],
+ "tryck": {
+  "hastings": 2,
+  "samtidighet": 0,
+  "tema": 2
+ },
+ "tryck_notering": "UPPMÄTT med skript. Hastings med vredet: 2 tryck + 3 vridtag (9 vridsteg), källraden och notisen syns utan tryck; via Sök 2 tryck + text; via årsrutan 1 tryck + text. Samtidighet: 0 på startbilden, mammutarna 2 tryck + 1 vridtag, från annat rum 3 tryck + 3 vridtag. Tema Mat och grödor: 2 tryck + 2 vridtag. Dagens sajt (LÄST): 9, 4, 4.",
+ "kontroller_start_mobil": 6,
+ "kontroller_notering": "6 synliga (årsruta, Sök, Spela ögonblick, Källa, ratt, Samtidigt); 5 utan Spela ögonblick, som bara finns när händelsen har en scen. 7 tabbstopp. Dagens 33.",
+ "fri_yta_procent": 83.9,
+ "fri_yta_notering": "1 minus reglagepanelen (16,2 % av 400x800); dator 89,8 %. Kortet är 31 % av mobilskärmen. Inte jämförbart med k1 och k3.",
+ "mb": 8.8,
+ "mb_notering": "8,82 MB vid start (tom cache, 30 adresser, CDP); 9,50 efter Hastings; 10,46 efter temat Mat och grödor; 17,86 efter Hastings med scen (+8,4, varav land-10m.json 5,15). Dagens 10,86.",
+ "golv": {
+  "sidoscroll_400": 0,
+  "sidoscroll_320_liggande_720": 0,
+  "minsta_pekyta_px": 44,
+  "minsta_text_px": 12,
+  "tangentbord": "Tab-ordning och Enter/Esc för scen provade; skärmläsare, zoom 200 och 400 procent ej provade"
+ },
+ "figurer_animationer": "Appens scenmotor körs på riktigt på sidoskärmen (Hastings animation, Cheopspyramiden stilla figur). Scenen kostar +8,4 MB första gången och en andra WebGL-renderare; förvarning, samtidighetsscen och historikerbatch saknas.",
+ "risker": [
+  "Kortet blir trångt när notisen flyttar in vid källraden; långa notiser (596 av 2 038 över 300 tecken) kräver rullning",
+  "Scenen är tung på mobil (+8,4 MB, två WebGL-renderare); bildfrekvens och riktig telefon ej provade",
+  "Ratten sämre än lista för den som vet vad den söker (Hastings 9 vridsteg, Krig 661 händelser)",
+  "Bryter beslut 3 (ett tidsläge styr allt) i bokstaven; kräver beslutsfil och DasKrokodils ok",
+  "Förvarning (Förintelsen, tragedy-scener) är inte byggd; p6:s kodfel kvar",
+  "Mammuten visas som till cirka 2000 f.Kr.; visningsgränsen 2999 f.Kr. står bara i en notis när den är vald",
+  "Rumsindelning och Samtidigt-regel ogranskade av historiker; Samtidigt-listans markerade rad syns inte utan rullning på 400 px",
+  "Bara svenska; en, de, es, fr saknas",
+  "En fysisk glob utan sidoskärm saknar källa och scener; QR-rutan är en modell"
+ ],
+ "vad_hanns_inte": [
+  "Förvarning",
+  "Samtidighetsscen med två scener",
+  "Fyra språk",
+  "Prov av årsformatet över alla 4 365 händelser",
+  "Appens klass() i kallkritik.js för notisernas märkning",
+  "Riktig telefon, skärmläsare, zoom, andra webbläsare, bildfrekvens"
+ ],
+ "bevis": [
+  "start-mobil.png",
+  "hastings-mobil.png",
+  "samtidighet-mobil.png",
+  "tema-mobil.png",
+  "figur-mobil.png",
+  "start-dator.png",
+  "hastings-dator.png"
+ ]
+}

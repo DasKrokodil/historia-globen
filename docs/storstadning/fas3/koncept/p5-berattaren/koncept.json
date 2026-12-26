@@ -1,0 +1,49 @@
+{
+ "nyckel": "p5-berattaren",
+ "titel": "Berättaren: Historia-globen som tidskrift",
+ "mening": "Historia-globen blir en tidskrift: ett tema i taget läses som ett skrollat nummer i kapitel, där parallella spår visar samtidigt och en liten glob vrids dit du läser.",
+ "det_vilda": "Ingen tidsreglage och inga kartlager: skrollen är tiden, årtalet i toppen byter sig medan du läser, globen är ett frimärke som själv vrids till platsen för kortet du läser, och ett nummer har ett slut. Ytan blir ljust tryckt papper i stället för mörkt observatorietema.",
+ "forsvinner": [
+  "Tidsreglaget, hoppa till år, +/- knapparna och tidsintervallet",
+  "Uppspelningen (play, 25 år/s, auto-paus)",
+  "Kartlager-panelen med 22 lager och Behåll mina lager",
+  "De 8 förvalen (data/vyer.json)",
+  "De ungefär 30 kategoriknapparna som filter",
+  "Hela menyn med undermenyer (Visa, Lager, Teman, Sök, Hjälp)",
+  "Globen som kontrollyta (dra, zooma, markörer, bågar, three.js i startvägen)",
+  "Turerna som eget läge (33 turer och tur-spelaren)",
+  "Fokusläget för korta krig, de två tidsreglagen och Platt vy/affisch som läge",
+  "Alla dialoger med fokusfälla (Källor, Hjälp, Lager, Samtidigt-panelen)",
+  "De elva Sök-flikarna",
+  "Kom igång/Börja här, Gammal karta-läget och bildlagren",
+  "Lektioner och Quiz som egna lägen",
+  "Mörka temat som enda tema",
+  "Fem av sex ingångar till Källor och det upprepade statusmärket"
+ ],
+ "tryck": {
+  "hastings": 3,
+  "samtidighet": 1,
+  "tema": 1,
+  "anmarkning": "hastings = 2 tryck + 1 skrivning (3 handlingar); tema = 1 tryck plus skrollning, cirka 42 skärmhöjder på mobil; dagens 9, 4, 4"
+ },
+ "kontroller_start_mobil": 4,
+ "fri_yta_procent": 80,
+ "mb": {
+  "start": 1.13,
+  "hastings": 7.77,
+  "samtidighet": 7.37,
+  "tema_mat": 9.54,
+  "dagens_start": 12.2,
+  "anmarkning": "okomprimerat, tom cache, uppmätt med CDP; med byggsteg beräknat 14 kB gzip för Mat och grödor"
+ },
+ "risker": [
+  "Samtidighetsurvalet är min egen regel (>=1500 km, fönster som växer, max två per kategori) och ogranskat av historiker; samtidigt kan läsas som samband",
+  "Teman täcker bara 906 av 4366 händelser (20,8 %); Hastings ligger i inget tema och nås bara via sök; kategorinumren är bara major-händelser (501 av 4366)",
+  "Texter i teman.json hänvisar till kartlager som inte finns; prototypen klipper bort meningarna med ett reguljärt uttryck, riktig version kräver omskrivna texter",
+  "Laddvikten i prototypen är 7 till 10 MB okomprimerat eftersom den läser appens data direkt; kräver ett byggsteg per nummer",
+  "Ingen fri tid: går inte att välja ett år eller jämföra två tider",
+  "Långt flöde: cirka 42 skärmhöjder på mobil för 30 händelser; bilder utan mått flyttar sidan",
+  "Staplarna kan överdriva spann där datans startår bara är en visningsgräns (mammutarna)",
+  "Bara svenska i prototypen; skärmläsare, riktig telefon och användartest ej prövade"
+ ]
+}

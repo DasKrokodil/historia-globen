@@ -1,0 +1,44 @@
+{
+ "nyckel": "p1-temat-egen-varld",
+ "titel": "Fem världar",
+ "mening": "Sajten är fem dörrar; du väljer en värld (Krig, Mat, Himlen, Människoarter, Samtidigt) och den tar över hela skärmen med eget utseende, egen karta eller form och egen rörelse.",
+ "det_vilda": "Globen är borta och det finns inget gemensamt tidsreglage, ingen meny och ingen tidslinje. Himlen spelar upp cirka 2 800 år som en natt där hela skärmen mörknar vid varje solförmörkelse, och Människoarter är ett borrprov där man rullar nedåt för att gå bakåt i tiden.",
+ "forsvinner": [
+  "Globen (3D, three.js) i startvyn",
+  "Det gemensamma tidsreglaget, tidslinjen, Hoppa till år och de två tidsdomänerna (24 av dagens 33 startkontroller)",
+  "Lager-panelen (22 lager) och Behåll mina lager",
+  "De 8 förvalen",
+  "De 22 teman som lista",
+  "De cirka 30 kategoriknapparna",
+  "Turer som egen toppknapp och lista (33 turer)",
+  "Menyn med 19 poster i 5 grupper",
+  "Sök med elva flikar (ersatt av sökfält i två världar)",
+  "Platt vy, Jämför två tider, Gammal karta och rikeslagren",
+  "Lektioner, Lärarverktyg, Quiz, Dagens fråga och Samtidighetsjakten (ej med i prototypen)",
+  "Visste du?-korten och romberna som egen ström (går upp i världen Samtidigt)",
+  "Uppspelning med 25 år/s och de sju pausvalen",
+  "Kom igång, Börja här och introt",
+  "Det enhetliga mörka temat (Mat är ljus)",
+  "Språkvalet i startvyn (inte byggt i prototypen)"
+ ],
+ "tryck": {
+  "hastings": 3,
+  "samtidighet": 2,
+  "tema": 2
+ },
+ "kontroller_start_mobil": 5,
+ "fri_yta_procent": 74,
+ "mb": 0.14,
+ "risker": [
+  "Täckning: fem världar når 917 av 4 366 händelser (21,0 %); 79 % saknar dörr och 15 kategorivärldar går inte under 5 kontroller vid start",
+  "Ingen global sökning och ingen gemensam tid: man kan inte be om ett år eller hitta en händelse utan att veta vilken värld den bor i",
+  "Bara svenska i prototypen; språkval blir en sjätte kontroll och översättningarna är olösta",
+  "Lektioner och lärarverktyg saknar hem",
+  "Samtidighet korsar teman (69 av 106 Visste du?-kort enligt fas 2) och bärs bara av en egen dörr och en länk",
+  "Tunna världar: Människoarter 8 fynd, Himlen 35, Mat 30; källor och grupperingar ej granskade av historiker",
+  "Källregistret på 3,4 MB gör första kortet tungt på mobilnät (6,5 MB till Hastings)",
+  "Mörkläggning vid solförmörkelse är en ljus- och rörelserisk, ej provad med människor",
+  "Mat har bara 29 % fri yta för kartan på mobil",
+  "Prövat bara i emulerad Chromium: ingen riktig telefon, skärmläsare eller användartest"
+ ]
+}
