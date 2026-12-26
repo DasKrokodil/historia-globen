@@ -377,6 +377,12 @@ export class LayerMenu {
     if (restored && this.actionStatus) this.actionStatus.textContent = this.views.layerActions.standardRestored;
     if (tagChanged) this.onTag(this.tag);
     for (const [name, on] of changed) this.onChange(name, on);
+    // Bara kartan och Stäng av alla stänger också Rymdobjekt i rörelse (#5051, F-10): raden hör till Lager men styrs inte av vyerna,
+    // så "Alla lager är avstängda" stämde inte medan prickarna gick runt klotet. Samma val som att klicka rutan (sparas till nästa besök).
+    if (id === 'bara-kartan') {
+      const rymd = document.getElementById('rymd-val');
+      if (rymd?.checked) { rymd.checked = false; rymd.dispatchEvent(new Event('change')); }
+    }
   }
 
   /** Markerar vyn som stämmer, eller visar Anpassad. */

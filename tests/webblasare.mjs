@@ -10485,6 +10485,25 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  // #5052 (F-05, F-21): temakortet har en källrad vid första visningen: temats källor, eller Källa: saknas när temat inte har någon.
+  await check('temakort: källraden syns vid första visningen, med källor eller Källa: saknas (#5052)', async () => {
+    const { tp, tctx } = await touchPage(vp);
+    try {
+      const themes = (await (await tctx.request.get(`${BASE}data/teman.json`)).json()).themes;
+      const rows = [];
+      for (const id of ['mat', 'spel']) {
+        const theme = themes.find(t => t.id === id);
+        await tp.goto(`${BASE}?ny=${id}5052#y=1325&f=theme:${id}`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(() => document.querySelector('#detail .detail-theme-book .src, #detail.detail-theme-book .src'), null, { timeout: T.step });
+        const line = await tp.evaluate(() => document.querySelector('#detail .src').textContent.trim());
+        if (theme.sources.length ? !/^Källa:.*\S/.test(line) || /saknas/.test(line) : !/^Källa:\s*saknas/.test(line)) throw new Error(`${id}: källraden säger "${line}" men temat har ${theme.sources.length} källor`);
+        rows.push(`${id}: ${line.slice(0, 40)}`);
+      }
+      return rows.join(' | ');
+    } finally { await tctx.close(); }
+  });
+
   // #4608: Kom igångs "Gör ett uppdrag" öppnar ett uppdrag.
   await check('Kom igång: Gör ett uppdrag öppnar ett uppdrag (#4608)', async () => {
     const { tp, tctx, errs } = await touchPage(vp.width > 760 ? { width: 810, height: 1080 } : vp, vp.width > 760 ? {} : { isMobile: true });
@@ -32372,6 +32391,78 @@ async function run(browser, vp) {
     if (label === 'Lager') throw new Error('knappen Lager står kvar på svenska efter byte till engelska');
     await pick('sv');
     return `engelska: ${label}`;
+  });
+
+  // Ämnesarket (#5055, storstädningen k1): bara med ?prova=amnen. Utan provläget är sajten oförändrad. Datan är data/amnen.json (spår 2A).
+  await check('Ämnesarket (#5055): bakom ?prova=amnen, åtta ämnen, ämnet flyttar aldrig tiden, Gå till närmaste, platt Meny, fokusfälla och Esc', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async (sok, hash = '') => {
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}${sok}&lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(1500);
+      };
+      const ar = () => tp.evaluate(() => Number(location.hash.match(/y=(-?\d+)/)?.[1]));
+      // Utan provläget finns inget ämnesark och menyn är som förut
+      await ladda('?prova=av', '#y=1066');
+      if (await tp.locator('#amne-knapp').count()) throw new Error('knappen Välj ett ämne finns utan ?prova=amnen');
+      if (await tp.evaluate(() => document.body.classList.contains('prova-amnen'))) throw new Error('klassen prova-amnen sattes utan ?prova=amnen');
+      // Med provläget: knappen, platt Meny med åtta poster
+      await ladda('?prova=amnen', '#y=1066');
+      const knapp = tp.locator('#amne-knapp');
+      await knapp.waitFor({ state: 'visible', timeout: T.step });
+      if ((await knapp.innerText()).trim() !== 'Välj ett ämne') throw new Error(`knappen heter "${await knapp.innerText()}"`);
+      const synliga = await tp.evaluate(() => [...document.querySelectorAll('button, a[href], input, summary, canvas[tabindex]')].filter(n => { const r = n.getBoundingClientRect(); const s = getComputedStyle(n); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && !n.closest('[hidden]'); }).length);
+      await tp.locator('#more-toggle').click();
+      const poster = await tp.evaluate(() => [...document.querySelectorAll('#more-menu .menu-group-body > *')].filter(n => n.getBoundingClientRect().height > 0).length);
+      if (poster !== 8) throw new Error(`Meny har ${poster} poster, väntade 8`);
+      await tp.keyboard.press('Escape');
+      if (await tp.locator('#more-toggle').getAttribute('aria-expanded') === 'true') await tp.locator('#more-toggle').click();
+      // Arket: nio rader, ett val flyttar inte tiden och sätter kategorierna
+      await knapp.click();
+      const ark = tp.locator('#amne-ark');
+      await ark.waitFor({ state: 'visible', timeout: T.step });
+      const antalRader = await ark.locator('.amne-val').count();
+      if (antalRader !== 9) throw new Error(`arket har ${antalRader} rader, väntade 9 (alla ämnen + åtta)`);
+      // Fokusfälla: tjugo Tab stannar i arket
+      for (let i = 0; i < 20; i++) { await tp.keyboard.press('Tab'); if (!(await tp.evaluate(() => !!document.activeElement.closest('#amne-ark')))) throw new Error(`fokus lämnade arket efter ${i + 1} Tab`); }
+      const fore = await ar();
+      await ark.locator('[data-amne="krig"]').click();
+      await tp.waitForTimeout(800);
+      if (await ark.isVisible()) throw new Error('arket stängdes inte av valet');
+      if ((await knapp.innerText()).trim() !== 'Ämne: Krig och konflikter') throw new Error(`knappen säger "${await knapp.innerText()}"`);
+      await tp.waitForFunction(() => location.hash.includes('k=krig'), null, { timeout: T.step }).catch(() => { throw new Error('kategorin krig fanns inte i adressen (k=)'); });
+      if (await ar() !== fore) throw new Error(`ämnet flyttade tiden: ${fore} → ${await ar()}`);
+      if (!(await tp.evaluate(() => document.activeElement?.id === 'amne-knapp'))) throw new Error('fokus gick inte tillbaka till knappen');
+      // Ett ämne ersätter det förra
+      await knapp.click();
+      await ark.locator('[data-amne="tro"]').click();
+      await tp.waitForFunction(() => location.hash.includes('k=religion'), null, { timeout: T.step }).catch(() => { throw new Error('Tro kom inte in i adressen (k=religion)'); });
+      const hash = await tp.evaluate(() => location.hash);
+      if (hash.includes('krig')) throw new Error(`Tro lade sig ovanpå Krig: ${hash}`);
+      // Esc stänger arket och fokus går tillbaka
+      await knapp.click();
+      await tp.keyboard.press('Escape');
+      await ark.waitFor({ state: 'hidden', timeout: T.step });
+      if (!(await tp.evaluate(() => document.activeElement?.id === 'amne-knapp'))) throw new Error('fokus gick inte tillbaka efter Esc');
+      // Tomt nära året: raden säger det och Gå till närmaste flyttar tiden först när man trycker
+      await ladda('?prova=amnen', '#y=-100000&k=krig&l=events,wars');
+      const narmaste = tp.locator('#amne-narmaste');
+      await narmaste.waitFor({ state: 'visible', timeout: T.step });
+      const startAr = await ar(); // reglaget avrundar -100000 till -99999: det som räknas är att ämnet inte rör året
+      await tp.waitForTimeout(1000);
+      if (await ar() !== startAr) throw new Error(`året flyttades av ämnet: ${startAr} → ${await ar()}`);
+      await narmaste.click();
+      await tp.waitForFunction(a => Number(location.hash.match(/y=(-?\d+)/)?.[1]) !== a, startAr, { timeout: T.step }).catch(() => { throw new Error('Gå till närmaste flyttade inte året'); });
+      // Ingen sidscroll med arket öppet
+      await knapp.click();
+      const scroll = await tp.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      if (scroll > 0) throw new Error(`sidscroll ${scroll} px med arket öppet`);
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${synliga} synliga kontroller vid start, Meny 8 poster, arket 9 rader`;
+    } finally { await tctx.close(); }
   });
 
   for (const m of pageWatch.settle()) errors.push(`sidfel: ${m}`);

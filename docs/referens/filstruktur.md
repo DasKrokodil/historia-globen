@@ -105,6 +105,8 @@ js/platsruta.js           platsrutan (?prova=platsruta, av som standard): ett tr
 js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla med närmaste händelser vid ett tryck; hämtas bara med provläget (#4495)
 js/animationer/skugga.js  scenen för Eratosthenes mätning: skuggan av en pinne på två platser (#4739)
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
+js/amnen-ark.js          ämnesarket och ämnesraden (?prova=amnen, #5055): Välj ett ämne, platt Meny; hämtas bara med provläget
+js/amnen-ark-rules.js    ämnesarkets rena delar (räkning, aktivt ämne, tema till ämne, närmaste år)
 js/animationer.js         provläget Animationer (?prova=animationer): uppspelaren för ögonblick av typen animation, med ruta, klocka, stegtexter och etiketter (#4739)
 js/animationer/flygningar.js scenen för några korta flygningar i samma skala: bröderna Wright 1903 (#4964)
 js/animationer/uppfart.js scenen för en uppskjutning som slutar i en olycka: en stilla höjdskala (#4739)
@@ -289,6 +291,7 @@ data/upptackt-europa.json Europa som hemregion i upptäcktsvyn, lyft från börj
 data/perspektiv.json  I perspektiv: jämförelser med två led, värde och källa; kvoten räknas i js/perspektiv.js (#128)
 data/bildlager.json   bildlager: tidsstyrda rasterbilder och deras källor, bland annat nattljus och istidens kust (#54, #1325)
 data/teman.json        teman: namngivna urval av händelser som följs i Fokus (#398); innehåller temat Teknik (#105)
+data/amnen.json        åtta Ämnen: visningsgruppering av kategorierna (#5054); schema schemas/amnen.schema.json, modul js/amnen.js
 data/perioder.json    epoker i sju indelningar: människans förhistoria, Lgr22 (fem perioder), Nordens forntid (stenålder, bronsålder, järnålder enligt Historiska museet), antiken, industrialiseringen, jordbrukets början och tidiga högkulturer (sju regioner, #971), med årtal, källa och förenklingstext; epokknapparna i intervallformuläret läser den (#845, #965)
 data/geologi.json     den geologiska tidsskalan: eon, era och period ur ICS-tabellen (2026-06), ålder som spann i miljoner år före nutid; läses inte av appen än (#1514)
 data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, byggd av tools/forntida_rotation.py --kartsteg-ut (#3778); läses inte av appen än

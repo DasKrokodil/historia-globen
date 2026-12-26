@@ -66,10 +66,10 @@ export function markerInfo(e, when = 'now') {
 
 /** Samma betydelse som medaljen, i ord (för aria-label och title). */
 export function describeMarker(info) {
-  const parts = [{ now: 'pågår vid året du står på', past: 'har redan hänt', future: 'kommer senare' }[info.when]];
-  if (info.major) parts.push('viktig händelse');
-  if (info.unsure) parts.push('osäker uppgift');
-  if (info.person) parts.push('person');
+  const parts = [ui({ now: 'marker.now', past: 'marker.past', future: 'marker.future' }[info.when])];
+  if (info.major) parts.push(ui('marker.major'));
+  if (info.unsure) parts.push(ui('marker.unsure'));
+  if (info.person) parts.push(ui('marker.person'));
   return parts.join(', ');
 }
 

@@ -8,7 +8,9 @@
 # ligga i noll eller flera jobb. Firefox och WebKit körs med samma elva jobb som Chromium (#2171, beslutet
 # docs/beslut/2026-11-22-firefox-webkit-delas-2171.md); före det tog dator-omgången ensam i WebKit över 60 minuter.
 # Playwright används bara här i testerna (Rikards godkännande 2026-10-31); sidan själv får inga nya beroenden.
-# Körs varje natt, på begäran och vid release-PR mot production (docs/beslut/2026-12-24-webblasartest-inte-pa-varje-pr.md).
+# Körs varje natt, söndagar och på begäran med hela sviten som varning, och vid release-PR mot production med bara ett
+# rökprov (docs/beslut/2026-12-26-rokprov-vid-release.md, #5053; före det docs/beslut/2026-12-24-webblasartest-inte-pa-varje-pr.md).
+# Ingen kontroll är raderad: hela sviten ligger kvar i tests/jobb.json och körs som förut utom på release-PR:en.
 name: Webbläsartest
 
 # Färre körningar (beslut 2026-11-23, docs/beslut/2026-11-23-farre-granskningar-sparar-tokens.md): varje
@@ -46,6 +48,10 @@ concurrency:
 env:
   PLAYWRIGHT_VERSION: '1.63.0' # exakt version, ändras bara medvetet
   PORT: '8000'
+  # Rökprovet på release-PR mot production (#5053): ENDAST-lista (delar av kontrollnamn i tests/webblasare.mjs) i datorbredd
+  # och mobilbredd (400 px). Skälen per kontroll står i docs/beslut/2026-12-26-rokprov-vid-release.md.
+  ROKPROV: >-
+    ingen horisontell scroll|tidslinjen går att flytta|årshopp vrider bara globen vid behov|årshoppet accepterar år, datum och felmeddelanden|Lager öppnas|Platt vy öppnas|ett rike syns|en väg syns|Fokus öppnas och följer ett rike|Källor öppnas|Sök och följ hittar händelser och riken|en händelse öppnas från Samtidigt|Samtidigt-kortet går till nästa händelse|språkbytet laddar om sidan på det nya språket (#63)|tidslinjen, årshoppet, Platt vy, affischen och källorna på fem språk (#672)|det publicerade temat Teknik startar via länk och visar bara sitt urval (#105)|en länk startar en guidad tur vid rätt steg (#736)|menyn samlar knapparna: Samtidigt, Turer, Meny och språk uppe|språkknappen i översta raden (#1167)|hjälpen öppnas bara på begäran
 
 jobs:
   # Bygger jobblistan ur tests/jobb.json och kontrollerar att varje kontroll ligger i exakt ett jobb (#864).
@@ -65,6 +71,8 @@ jobs:
       - name: Bygg jobblistan
         id: plan
         env:
+          EVENT: ${{ github.event_name }}
+          ROKPROV: ${{ env.ROKPROV }}
           ALLA: ${{ (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'alla-webbläsare')) || (github.event_name == 'workflow_dispatch' && inputs.alla-webblasare) || (github.event_name == 'schedule' && github.event.schedule == '47 4 * * 0') }}
         run: |
           # Ett jobb per post i tests/jobb.json, för Chromium alltid och för Firefox och WebKit när ALLA är true (#2171).
@@ -73,7 +81,11 @@ jobs:
             const m = [];
             const motorer = [["chromium", "Chromium", 25]];
             if (process.env.ALLA === "true") motorer.push(["firefox", "Firefox", 45], ["webkit", "WebKit", 45]);
-            for (const [id, name, timeout] of motorer) for (const j of jobb) m.push({ browser: id, browserName: name, jobb: j.id, label: `${name}, ${j.namn}`, bredd: j.bredd, endast: j.endast, utan: j.utan, timeout });
+            // Pull request mot production (release-PR): bara rökprovet i Chromium (#5053). Med etiketten alla-webbläsare körs hela sviten i alla tre motorerna som förut.
+            // Det är en egen körning med ENDAST, så ingen kontroll flyttas ur sitt jobb och kontrolltäckningen gäller som förut.
+            const roktest = process.env.EVENT === "pull_request" && process.env.ALLA !== "true";
+            if (roktest) m.push({ browser: "chromium", browserName: "Chromium", jobb: "rokprov", label: "Chromium, rökprov", bredd: "", endast: process.env.ROKPROV, utan: "", timeout: 10 });
+            else for (const [id, name, timeout] of motorer) for (const j of jobb) m.push({ browser: id, browserName: name, jobb: j.id, label: `${name}, ${j.namn}`, bredd: j.bredd, endast: j.endast, utan: j.utan, timeout });
             console.log(JSON.stringify(m));
           ')
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"

@@ -7,13 +7,14 @@
 // berättelse visas. Handtaget är ett och samma element som läggs tillbaka överst när innehållet byts
 // (MutationObserver), och ett nytt innehåll öppnar arket halvt, så att globen och markören syns ovanför.
 // I datorn (bredare än 760 px) syns handtaget inte och rutan är oförändrad.
+import { ui } from '../i18n.js';
+
 const STATES = ['closed', 'half', 'full'];
-const LABEL = { closed: 'litet', half: 'halvt', full: 'helt' };
 const narrow = matchMedia('(max-width: 760px)');
 
 export class Sheet {
   /** root: rutan (#detail). name: rutans namn för skärmläsare. */
-  constructor(root, { name = 'Faktarutan' } = {}) {
+  constructor(root, { name = ui('detail.sheetName') } = {}) {
     this.root = root; this.name = name;
     this.state = 'half';
     this.onChange = () => {}; // (state) när läget ändras, rutan visas eller döljs
@@ -54,7 +55,7 @@ export class Sheet {
     const st = this.state;
     if (this.root.dataset.sheet !== st) this.root.dataset.sheet = st;
     this.handle.setAttribute('aria-expanded', String(st !== 'closed'));
-    this.handle.setAttribute('aria-label', `${this.name}, ${LABEL[st]}. ${st === 'full' ? 'Tryck för att göra den liten' : 'Tryck för att visa mer'}, eller använd pil upp och ner.`);
+    this.handle.setAttribute('aria-label', ui(`detail.handle.${st}`, { name: this.name, action: ui(st === 'full' ? 'detail.handle.less' : 'detail.handle.more') }));
     if (st !== 'full') this.root.scrollTop = 0;
     this.onChange(narrow.matches && !this.root.hidden ? st : null);
   }

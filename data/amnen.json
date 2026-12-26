@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "about": "De åtta Ämnena (storstädningen, #5054; beslut 2026-12-26-amnen-som-forsta-val): en visningsgruppering av de 15 kategorierna, ingen kategori ändras. Varje kategori i js/model.js CATEGORIES ligger i exakt ett ämne. lager är de lager som ämnet tänder utöver händelselagret; alla andra styrda lager släcks. Härledning och tillämpning: js/amnen.js.",
+  "amnen": [
+    {
+      "id": "makt",
+      "namn": {
+        "sv": "Makt och riken",
+        "en": "Power and empires",
+        "de": "Macht und Reiche",
+        "es": "Poder e imperios",
+        "fr": "Pouvoir et empires"
+      },
+      "beskrivning": {
+        "sv": "Riken och civilisationer: statsbildningar, härskare och makt, även många fredsslut och fördrag.",
+        "en": "Empires and civilisations: states, rulers and power, including many peace treaties.",
+        "de": "Reiche und Zivilisationen: Staatsbildung, Herrscher und Macht, darunter viele Friedensschlüsse und Verträge.",
+        "es": "Imperios y civilizaciones: formación de estados, gobernantes y poder, incluidos muchos tratados de paz.",
+        "fr": "Empires et civilisations : formation d’États, souverains et pouvoir, y compris de nombreux traités de paix."
+      },
+      "kategorier": [
+        "civilisationer"
+      ],
+      "lager": [
+        "areas"
+      ],
+      "farg": "#efa536"
+    },
+    {
+      "id": "krig",
+      "namn": {
+        "sv": "Krig och konflikter",
+        "en": "War and conflict",
+        "de": "Krieg und Konflikte",
+        "es": "Guerra y conflictos",
+        "fr": "Guerre et conflits"
+      },
+      "beskrivning": {
+        "sv": "Krig, slag och andra väpnade konflikter. En del fredsslut finns här, andra under Makt och riken.",
+        "en": "Wars, battles and other armed conflicts. Some peace treaties are here, others under Power and empires.",
+        "de": "Kriege, Schlachten und andere bewaffnete Konflikte. Manche Friedensschlüsse stehen hier, andere unter Macht und Reiche.",
+        "es": "Guerras, batallas y otros conflictos armados. Algunos tratados de paz están aquí y otros en Poder e imperios.",
+        "fr": "Guerres, batailles et autres conflits armés. Certains traités de paix figurent ici, d’autres sous Pouvoir et empires."
+      },
+      "kategorier": [
+        "krig"
+      ],
+      "lager": [
+        "wars"
+      ],
+      "farg": "#e5675a"
+    },
+    {
+      "id": "tro",
+      "namn": {
+        "sv": "Religion",
+        "en": "Religion",
+        "de": "Religion",
+        "es": "Religión",
+        "fr": "Religion"
+      },
+      "beskrivning": {
+        "sv": "Religioners uppkomst och spridning samt andra religiösa händelser.",
+        "en": "The origins and spread of religions, and other religious events.",
+        "de": "Entstehung und Verbreitung von Religionen sowie andere religiöse Ereignisse.",
+        "es": "Origen y expansión de las religiones, y otros hechos religiosos.",
+        "fr": "Origine et diffusion des religions, et autres événements religieux."
+      },
+      "kategorier": [
+        "religion"
+      ],
+      "lager": [
+        "religions"
+      ],
+      "farg": "#bc8af1"
+    },
+    {
+      "id": "handel",
+      "namn": {
+        "sv": "Handel och upptäcktsresor",
+        "en": "Trade and exploration",
+        "de": "Handel und Entdeckungsreisen",
+        "es": "Comercio y exploración",
+        "fr": "Commerce et explorations"
+      },
+      "beskrivning": {
+        "sv": "Ekonomi och handel samt upptäcktsresor.",
+        "en": "Economy and trade, and voyages of exploration.",
+        "de": "Wirtschaft und Handel sowie Entdeckungsreisen.",
+        "es": "Economía y comercio, y viajes de exploración.",
+        "fr": "Économie et commerce, et voyages d’exploration."
+      },
+      "kategorier": [
+        "ekonomi",
+        "upptackter"
+      ],
+      "lager": [
+        "routes"
+      ],
+      "farg": "#b6c56f"
+    },
+    {
+      "id": "manniskan",
+      "namn": {
+        "sv": "Människan: ursprung, sport och barn",
+        "en": "People: origins, sport and children",
+        "de": "Der Mensch: Ursprung, Sport und Kinder",
+        "es": "El ser humano: orígenes, deporte e infancia",
+        "fr": "L’être humain : origines, sport et enfance"
+      },
+      "beskrivning": {
+        "sv": "Människans ursprung, sport samt barns och familjers liv. Barn och familjeliv är än så länge en liten del.",
+        "en": "Human origins, sport, and the lives of children and families. Children and family life is still a small part.",
+        "de": "Ursprung des Menschen, Sport sowie das Leben von Kindern und Familien. Kinder und Familienleben sind bisher nur ein kleiner Teil.",
+        "es": "Orígenes humanos, deporte y vida de niños y familias. La infancia y la vida familiar son por ahora una parte pequeña.",
+        "fr": "Origines de l’humanité, sport, et vie des enfants et des familles. L’enfance et la vie de famille ne forment encore qu’une petite part."
+      },
+      "kategorier": [
+        "manniskan",
+        "sport",
+        "barn"
+      ],
+      "lager": [
+        "spread"
+      ],
+      "farg": "#c2956f"
+    },
+    {
+      "id": "jorden",
+      "namn": {
+        "sv": "Jorden och himlen",
+        "en": "Earth and sky",
+        "de": "Erde und Himmel",
+        "es": "La Tierra y el cielo",
+        "fr": "La Terre et le ciel"
+      },
+      "beskrivning": {
+        "sv": "Natur och djur, klimat, katastrofer och rymden.",
+        "en": "Nature and animals, climate, disasters and space.",
+        "de": "Natur und Tiere, Klima, Katastrophen und Weltraum.",
+        "es": "Naturaleza y animales, clima, catástrofes y espacio.",
+        "fr": "Nature et animaux, climat, catastrophes et espace."
+      },
+      "kategorier": [
+        "natur",
+        "klimat",
+        "katastrofer",
+        "rymden"
+      ],
+      "lager": [],
+      "farg": "#98c692"
+    },
+    {
+      "id": "ideer",
+      "namn": {
+        "sv": "Kultur och arkitektur",
+        "en": "Culture and architecture",
+        "de": "Kultur und Architektur",
+        "es": "Cultura y arquitectura",
+        "fr": "Culture et architecture"
+      },
+      "beskrivning": {
+        "sv": "Konst, litteratur, musik, arkitektur och andra kulturhändelser.",
+        "en": "Art, literature, music, architecture and other cultural events.",
+        "de": "Kunst, Literatur, Musik, Architektur und andere kulturelle Ereignisse.",
+        "es": "Arte, literatura, música, arquitectura y otros hechos culturales.",
+        "fr": "Art, littérature, musique, architecture et autres événements culturels."
+      },
+      "kategorier": [
+        "kultur"
+      ],
+      "lager": [],
+      "farg": "#f4aac4"
+    },
+    {
+      "id": "uppfinn",
+      "namn": {
+        "sv": "Vetenskap och hälsa",
+        "en": "Science and health",
+        "de": "Wissenschaft und Gesundheit",
+        "es": "Ciencia y salud",
+        "fr": "Science et santé"
+      },
+      "beskrivning": {
+        "sv": "Vetenskap och uppfinningar samt hälsa och epidemier.",
+        "en": "Science and inventions, health and epidemics.",
+        "de": "Wissenschaft und Erfindungen sowie Gesundheit und Epidemien.",
+        "es": "Ciencia e inventos, salud y epidemias.",
+        "fr": "Sciences et inventions, santé et épidemias."
+      },
+      "kategorier": [
+        "vetenskap",
+        "halsa"
+      ],
+      "lager": [],
+      "farg": "#7bbbdc"
+    }
+  ]
+}

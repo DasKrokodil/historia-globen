@@ -2246,6 +2246,41 @@ if exists('data/version.json', 'Versionsuppgifter'):
     elif version_data is not None:
         err('data/version.json: roten ska vara ett objekt')
 
+# 13. Ämnen (#5054): data/amnen.json följer schemat, varje kategori i js/model.js ligger i exakt ett ämne,
+# alla synliga händelser täcks, texterna finns på alla fem språk och lagren finns i data/vyer.json.
+amnen_doc = load('data/amnen.json') if (DIST / 'data/amnen.json').is_file() else None
+if amnen_doc is not None:
+    validate_schema_file('data/amnen.json', amnen_doc, 'amnen.schema.json')
+    model_src = (DIST / 'js/model.js').read_text(encoding='utf-8') if (DIST / 'js/model.js').is_file() else ''
+    all_cats = re.findall(r"\{ id: '(\w+)',\s+name: \{", model_src)
+    if not all_cats:
+        err('js/model.js: hittar inte CATEGORIES (ändrad kod? uppdatera validate-site.py)')
+    views_for_amnen = load('data/vyer.json') if (DIST / 'data/vyer.json').is_file() else {}
+    known_layers = {l for v in (views_for_amnen or {}).get('views', []) for l in v.get('layers', [])}
+    cat_owner = {}
+    seen_amnen = set()
+    for a in amnen_doc.get('amnen', []) if isinstance(amnen_doc, dict) else []:
+        aid = a.get('id', '?')
+        where = f'data/amnen.json ({aid})'
+        if aid in seen_amnen:
+            err(f'{where}: id finns två gånger')
+        seen_amnen.add(aid)
+        for c in a.get('kategorier', []):
+            if all_cats and c not in all_cats:
+                err(f'{where}: kategorin {c} finns inte i js/model.js')
+            elif c in cat_owner:
+                err(f'{where}: kategorin {c} ligger redan i ämnet {cat_owner[c]}')
+            cat_owner.setdefault(c, aid)
+        for l in a.get('lager', []):
+            if known_layers and l not in known_layers:
+                err(f'{where}: lagret {l} finns inte i data/vyer.json')
+    for c in all_cats:
+        if c not in cat_owner:
+            err(f'data/amnen.json: kategorin {c} ligger inte i något ämne')
+    for e in events['events']:
+        if e.get('review') != 'draft' and e.get('category') not in cat_owner:
+            err(f"data/amnen.json: händelsen {e.get('id')} (kategori {e.get('category')}) täcks inte av något ämne")
+
 if errors:
     print(f'validate-site: {len(errors)} fel', file=sys.stderr)
     for e in errors:
