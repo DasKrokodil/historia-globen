@@ -1,0 +1,591 @@
+{
+ "fynd": [
+  {
+   "id": "k10-slaktaren-001",
+   "titel": "Start: 33 synliga kontroller på mobil och 82/102 på dator, ska bli 9",
+   "allvar": 1,
+   "omrade": "Start, toppraden, tidsstyrning, tidslinje",
+   "beskrivning": "UPPMÄTT av m1/m2 i fas 0: 33 synliga kontroller på 400x800 (14 under 44 px), 82 på 1280x800 (57 Visste du?-romber), 102 på 1920x1080 (69 romber). Fördelning på mobil: årtal 1, toppknappar 5 (Språk, Samtidigt, Händelser, Turer, Meny), startkort 2 (Kom igång, Stäng), Visste du?-kort 1, tid steg/spela/hastighet 8, skalval 2, reglage 1, Visste du?-klungor 12, Tecken 1. Förslaget (räknat ur listan, inte byggt): Årtal, Samtidigt, Tema, Meny, steg bakåt, Spela, steg framåt, tidslinjens reglage, Visste du?-kortet = 9. Det är minus 73 % på mobil, minus 89 % på 1280x800 och minus 91 % på 1920x1080. Kontroller under 44 px går från 14 till 1 (Visste du?-handtaget, 36 px, höjs till 44). Kostnad för besökaren: språkbyte ligger ett tryck djupare (i Meny > Inställningar; webbläsarens språk väljs redan automatiskt), steg om 10 och 100 år och hastighetsknappen försvinner som egna knappar (steget följer i stället skalan), startkortet Börja här försvinner (Hjälp finns i Meny).",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-kontroller-start.txt",
+    "(arbetsmapp fas 0, ej incheckad) m1-mobil-start.json",
+    "(arbetsmapp fas 0, ej incheckad) m2-dator-start.json",
+    "(arbetsmapp fas 0, ej incheckad) bevis/m1-mobil-start-01-start.png"
+   ],
+   "art": "uppmätt",
+   "forslag": "Bygg koncepten mot taket 9 kontroller vid start. Börja med att ta bort Visste du?-klungorna, Börja här-kortet, skalvalet och stegen om 10 och 100 år, och slå ihop Samtidigt och Händelser till en knapp. Språk flyttas till Inställningar.",
+   "tar_bort_tva": [
+    "Knapparna Händelser (växeln, ihopslagen med Samtidigt)",
+    "Knapparna Turer och Språk i toppraden (ersätts av Tema och Meny > Inställningar)"
+   ]
+  },
+  {
+   "id": "k10-slaktaren-002",
+   "titel": "130 JS-filer och 24 205 rader levereras men hämtas aldrig i produktion",
+   "allvar": 1,
+   "omrade": "Provlägen, 3D-figurer, animationer, jordens läge, tidsresenär",
+   "beskrivning": "UPPMÄTT med importgrafen: av 302 JS-filer (60 850 rader, 4,62 MB) nås 173 från produktionssidan; 130 filer med 24 205 rader (2,39 MB, 40 % av alla rader) hämtas aldrig i produktion. Skälet (SETT i koden): provlägen ignoreras helt i produktion (js/prova-bygge.js:3, PROVLAGE = false) och jordens läge är avstängt (js/state.js:125, GEOLOGIC_ENABLED = false), men scripts/build-site.sh:103 kopierar ändå alla js/**/*.js till dist/. Största posterna: 3D-figurer 13 220 rader i 58 filer (js/figurer*.js), animationer 4 362 rader i 37 filer, övriga provlägen och affisch 3 118, tidsresenär 2 275, jordens läge 1 230. Besökaren märker ingenting av dem, vilket är poängen: kostnaden är utvecklarens (bygge, test, läsning, översättning) och hostingens, inte besökarens.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-prod-graf.txt",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt",
+    "arbetskopia av main 0aeb1e00/js/prova-bygge.js:3",
+    "arbetskopia av main 0aeb1e00/js/state.js:125",
+    "arbetskopia av main 0aeb1e00/scripts/build-site.sh:103"
+   ],
+   "art": "uppmätt",
+   "forslag": "Steg 1 (kostar ingenting, kan göras direkt efter valet): kopiera inte provlägesfilerna till produktionsbygget. Steg 2: flytta koden till en arkivgren (`arkiv/prov-2026-12`) och ta bort den från main. Git bevarar historiken, så inget går förlorat. 3D-figurerna (483 figurformer, 545 händelser med figurfält) och animationerna (126) är de dyraste: de har aldrig visats för en besökare i produktion.",
+   "tar_bort_tva": [
+    "js/figurer*.js (58 filer, 13 220 rader)",
+    "js/animationer.js och js/animationer/ (37 filer, 4 362 rader)"
+   ]
+  },
+  {
+   "id": "k10-slaktaren-003",
+   "titel": "Fyra sätt att välja vad man ser: 85 val, ska bli ett val med 12 poster",
+   "allvar": 1,
+   "omrade": "Lager, förval, teman, turer",
+   "beskrivning": "UPPMÄTT ur data: 22 lagerrader (23 med Behåll mina lager), 8 förval (data/vyer.json), 22 teman (data/teman.json), 33 turer (data/turer/index.json) = 85 poster att välja bland, i fyra olika menyer med fyra olika beteenden (förvalet Visste du? är det enda som tänder ett lager vid start; sök och tema flyttar tiden tyst, enligt fas 0). Förslag: ett enda val, Tema, med 12 poster (se fynd 10). Turerna blir inte en egen meny utan en valfri berättelse inne i ett tema (17 turer kvar, se fynd 11). Fri blandning av lager försvinner. Kostnad: den som vill se religion, riken och krig samtidigt på egen hand kan inte längre göra det; ett tema som 'Makt' kan ändå tända de tre samtidigt. Sparar: js/ui/layers.js (457 rader), förvalen, Lager-panelens 33 gränssnittsnycklar och 22 rader i en meny.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-teman-turer-lager.txt",
+    "(arbetsmapp fas 0, ej incheckad) a5-teman-turer.json",
+    "arbetskopia av main 0aeb1e00/data/vyer.json"
+   ],
+   "art": "uppmätt",
+   "forslag": "Ersätt Lager, Förval, Teman och Turer med en Tema-väljare. Lagren finns kvar som delar av teman (9 lagermoduler av 15), men besökaren väljer aldrig ett lager.",
+   "tar_bort_tva": [
+    "Lager-panelen (js/ui/layers.js) och dess 22 rader",
+    "Förvalen (8 st i data/vyer.json) och Turer-knappen"
+   ]
+  },
+  {
+   "id": "k10-slaktaren-004",
+   "titel": "Menyn har 19 poster i 5 grupper, ska ha 6",
+   "allvar": 1,
+   "omrade": "Menyer",
+   "beskrivning": "SETT i index.html:280-355: Meny rymmer Karta (Glob, Platt karta, Gammal karta, Jämför två tider), Visa (Lager, Teman, Sök), Hjälp (Hjälp, Kom igång, För lärare), Om (Om projektet, Källor, Inställningar, Om dina uppgifter, Dagens citat), Dela (Dela, Skicka förslag, Bjud på en kaffe) och Börja om = 19 poster, plus 5 grupprubriker som själva är knappar = 24 trycksaker. Förslag: Sök, Källor, Hjälp (med Kom igång och Tecken), Inställningar (språk, Lugn rörelse, textstorlek, Om dina uppgifter), Dela, Om (Om projektet, Skicka förslag, Bjud på en kaffe) = 6 poster utan grupprubriker. Bort: Gammal karta, Jämför två tider, Platt karta (se fynd 6 och 16), Lager och Teman (ersätts av Tema utanför menyn), För lärare, Dagens citat, Kom igång som egen post. Källor och Om dina uppgifter bevaras (heligt).",
+   "bevis": [
+    "arbetskopia av main 0aeb1e00/index.html:280-355",
+    "(arbetsmapp fas 0, ej incheckad) a1-sidhuvud-menyer.json"
+   ],
+   "art": "sett",
+   "forslag": "Meny med 6 poster, inga grupper, en kolumn. Fri glob med öppen meny på mobil var 29 % (uppmätt av m1) och bör gå upp när listan är en fjärdedel så lång (gissat).",
+   "tar_bort_tva": [
+    "De fem grupprubrikerna (Karta, Visa, Hjälp, Om, Dela)",
+    "Menyposterna Gammal karta och Jämför två tider"
+   ]
+  },
+  {
+   "id": "k10-slaktaren-005",
+   "titel": "Första besöket hämtar cirka 14,5 MB; 8,0 MB är rimligt",
+   "allvar": 2,
+   "omrade": "Laddvikt, data vid start",
+   "beskrivning": "UPPMÄTT av m1: 235 resurser och 10,76 MB överfört (lokalt, utan komprimering, programvaru-GL). Min rekonstruktion ur serverloggen för första besöket: 238 förfrågningar och 14,47 MB summerade filstorlekar (skillnaden mot m1 är ej utredd; jag redovisar båda). Av dem är 6,0 MB data för sådant som är av vid start eller sällan används: data/sources.json 3,45 MB (13 323 källposter, hämtas av js/controllers/flow.js:47 för en länk i teckenförklaringen), data/routes 15 filer 0,82 MB (js/main.js:892, lagret Linjer är av), data/moments.json 0,75 MB (js/main.js:1317), data/bildlager.json 0,69 MB, data/citat.json 0,20 MB, data/upptackt.json 0,09 MB, data/uppdrag.json 0,03 MB. Dessutom ligger 45 JS-filer (8 517 rader, 454 KB) för borttagna funktioner i startgrafen. Efter slakten: cirka 172 förfrågningar och 8,0 MB (minus 45 %), räknat som 14,47 minus 1,76 (borttagna data) minus 4,27 (sources.json och routes hämtas först vid behov) minus 0,45 (JS). Källpolicyn bevaras: sources.json hämtas vid första tryck på Källor eller en faktaruta; delas helst per period som händelserna så att 'källa inom ett tryck' inte blir en väntan på 3,4 MB.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-startvikt.txt",
+    "(arbetsmapp fas 0, ej incheckad) m1-mobil-start.json",
+    "arbetskopia av main 0aeb1e00/js/controllers/flow.js:47",
+    "arbetskopia av main 0aeb1e00/js/main.js:892"
+   ],
+   "art": "uppmätt",
+   "forslag": "Lazy-ladda sources.json och routes; ta bort moments, bildlager, citat, upptäckt och uppdrag ur startvägen. Mät om på långsamt nät: det jag inte har mätt är tiden till glob på 3G eller riktig telefon.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k10-slaktaren-006",
+   "titel": "Gammal karta och Jämför två tider: bort, och Gammal karta fryser dessutom sidan",
+   "allvar": 2,
+   "omrade": "Provlägen/kartlägen i Meny",
+   "beskrivning": "SETT i koden och i fas 1: Gammal karta (js/layers/discovery.js 574 rader, js/layers/origins.js, data/upptackt.json och upptackt-europa.json, 0,31 MB) är orsaken till kraschfyndet F-01 (sidan hänger i 50-60 s, huvudtråden blockerad av canvas-ritning i layers/area-style.js:71,80 och discovery.js:100). Jämför två tider (js/ui/comparebar.js, js/controllers/compare.js, js/compare-rules.js, 407 rader) är en andra tidsmodell bredvid den enda tidsreglaget (arkitekturbeslut 3: ett tidsläge styr allt). Kostnad: besökaren förlorar den gamla kartan med dimma och möjligheten att ställa två år bredvid varandra. Sparar 1 066 rader, 2 menyposter, 17 gränssnittsnycklar plus 6 för Gammal karta, och ett krasch-fynd.",
+   "bevis": [
+    "(arbetsmapp fas 1, ej incheckad) fellista.md",
+    "(arbetsmapp fas 1, ej incheckad) bevis/t1-lager-forval-discovery-2000-400.png",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt"
+   ],
+   "art": "sett",
+   "forslag": "Ta bort båda. Om DasKrokodil vill behålla idén om en gammal karta: gör den som en tur med en förberäknad bild, inte som ett lager med dimma som ritas om.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k10-slaktaren-007",
+   "titel": "Bildlager: 12 blir 1; 78,6 MB bild och en hel modul",
+   "allvar": 2,
+   "omrade": "Bildlager",
+   "beskrivning": "UPPMÄTT: 12 bildlager i data/bildlager.json (619 skivor, enligt fas 0), varav 9 är valbara i Lager (Nattljus, Istidens kust, Ortelius 1570, Odlad mark, Klimatzoner, Skog förr, BIOME 6000, Terräng i dag, Skog i dag) och 3 är grund (Terräng, Skog, Forntida kust). På disk i dist/: images/karta/skog-* 243 filer 69,7 MB, images/karta/terrang-* 400 filer 122,1 MB, images/lager 63 filer 8,1 MB. Förslag: behåll bara Terräng som grund för platsens karta; ta bort resten (images/lager och skog-skivorna = 78,6 MB, 307 filer, 15 % av hela bygget). Kostnad: nattljus, odlad mark, klimatzoner och pollen-vegetation (forskningsdata) försvinner som bakgrundsbilder. Fynd som försvinner: F-14 (Nattljus påslaget men tomt) och delar av F-40 (Terräng och Skog ger ingen synlig effekt). 63 filer i images/lager saknar rad i images/licenses.json (kan täckas av data/licenses.json, ej kontrollerat).",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-dist-slakt.txt",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-teman-turer-lager.txt",
+    "(arbetsmapp fas 1, ej incheckad) fellista.md"
+   ],
+   "art": "uppmätt",
+   "forslag": "Ta bort 9 valbara bildlager, grunden Skog och Forntida kust. Behåll Terräng.",
+   "tar_bort_tva": [
+    "js/layers/images.js (utom grundkartan Terräng) och js/layers/basemap.js",
+    "data/bildlager.json (680 KB, hämtas vid start) och images/lager"
+   ]
+  },
+  {
+   "id": "k10-slaktaren-008",
+   "titel": "Quiz, Samtidighetsjakt, Dagens fråga, lärarruta, lektionsläge, utskrift och QR: sju saker, ska bli ett läge",
+   "allvar": 2,
+   "omrade": "Quiz, lektioner, lärare, spel",
+   "beskrivning": "UPPMÄTT: 13 filer med 2 358 rader (123 KB) importeras statiskt av js/main.js och hämtas därför av alla besökare vid start: ui/quiz.js 446, ui/teacher.js 99, ui/lesson.js 259, ui/duk.js 172, ui/uppdrag.js 187, ui/print-sheet.js 308, ui/qr.js 301, ui/qr-sheet.js 59, plus regelfiler. Data: 38 quizfrågor (data/quiz.json), 12 elevuppdrag (data/uppdrag.json), 21 lektioner (turer med lektionsfält). 192 gränssnittsnycklar (teacher 62, print 39, quiz 33, hunt 18, lesson 13, duk 12, qr 6, daily 5, grades 4). Fyndet F-43 (oläslig Händelser-knapp i lektionsläge) hör hit. Förslag: bort med allt utom EN fråge-form: 'Gissa först' (provläge gissa, redan påslaget på dev, js/overraska.js) blir standard. Kostnad, och den är verklig: lärare förlorar utskriftsbladet, QR-koden, lektionsläget och elevjakten. Plan B om DasKrokodil väljer skolan före slimning: behåll bara lektionsläget (lesson.js 259 rader) och ta bort resten (quiz, jakt, Dagens fråga, utskrift, QR), vilket ger 2 099 rader bort i stället för 2 358.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-strangar.txt",
+    "arbetskopia av main 0aeb1e00/js/main.js:37-43"
+   ],
+   "art": "uppmätt",
+   "forslag": "Bort: Quiz, Jakt, Dagens fråga, lärarruta, utskrift, QR, Presentationsläge. Kvar: Gissa först. Lektionerna ligger kvar som turer.",
+   "tar_bort_tva": [
+    "Quiz (js/ui/quiz.js) och Samtidighetsjakten (js/ui/uppdrag.js)",
+    "Lärarrutan, utskriftsbladet och QR-arken (js/ui/teacher.js, print-sheet.js, qr.js, qr-sheet.js)"
+   ]
+  },
+  {
+   "id": "k10-slaktaren-009",
+   "titel": "26 provlägen: 3 blir standard, 1 parkeras, 22 tas bort",
+   "allvar": 2,
+   "omrade": "Provlägen (?prova=)",
+   "beskrivning": "UPPMÄTT: 26 olika namn i isProva()-anrop i js/ (fas 0 räknade 25); fyra är påslagna som standard på dev (js/prova.js:19: overraska, gissa, svarar, medaljer). Inget av dem finns i produktion. Plan punkt 1 kräver ett förslag per läge. Mitt förslag: standard = gissa och overraska (samma modul js/overraska.js, ersätter Quiz, Jakt och Dagens fråga, fynd 8) och teman (en enda startruta, hör till temakonceptet); parkerad till konceptvalet = medaljer; bort/arkiv = animationer, dittar, figurer, foljder, humor, jorden, kallkritik, lander, latin, missforstand, musik, par, platsruta, platt, relief, resa, sprakbord, sprakhistoria, svarar, tryck, vasen och namn (22). Kostnad: DasKrokodils senaste experiment (3D-figurer #4494, animationer #4739, väsen #5019) läggs i arkiv. 187 gränssnittsnycklar för 'prova' och 218 för 'resa' försvinner. Fynd F-20 (provnoteringen skymmer kontroller) försvinner.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-teman-turer-lager.txt",
+    "(arbetsmapp fas 0, ej incheckad) a6-provlagen.json",
+    "arbetskopia av main 0aeb1e00/js/prova.js:19"
+   ],
+   "art": "uppmätt",
+   "forslag": "Besluta efter konceptvalet. Ge dessutom varje nytt prov en livslängd på 14 dagar, annars raderas det (se fynd 26).",
+   "tar_bort_tva": [
+    "22 av 26 provlägen",
+    "Provnoteringen #prova-note och Stäng av-länken (js/prova.js:44-60, när inga prov finns kvar)"
+   ]
+  },
+  {
+   "id": "k10-slaktaren-010",
+   "titel": "Teman: 22 blir 12, och 20 av 22 saknar källa på temat",
+   "allvar": 2,
+   "omrade": "Teman",
+   "beskrivning": "UPPMÄTT ur data/teman.json: 22 teman; 20 har noll poster i fältet sources (bara Teknik har 1 och Människoarter 11), fast inledningarna innehåller sakpåståenden. Det är fynd F-05 (faktafel mot källpolicyn) och F-21. Förslag: sammanslagning till 12, vilket halverar källskulden: Politisk historia; Personer (Kvinnors historia blir ett filter); Förintelsen; Människoarter; Teknik och medicin (med Transport och kommunikation); Språk och skrift; Myter och gudaberättelser (med Seder, ritualer och högtider); Krigare och vapen; Miljö; Mat och grödor; Himlen; Kultur (Bildkonst, Litteratur, Musik, Teater/dans/film, Filosofi, Byggnadsverk, Utbildning och Spelens historia, 8 teman som har 10-44 händelser vardera). Kostnad: smalare ingångar; man kan inte längre välja 'Musik' direkt utan filtrerar inom Kultur. Sparar 10 temadefinitioner som alla behöver en källa, 10 ikoner (13 av 22 saknar ikon, F-36) och temarader i listan (23 rader, 1 487 px mot 359 synliga på mobil enligt fas 0).",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-teman-turer-lager.txt",
+    "arbetskopia av main 0aeb1e00/data/teman.json"
+   ],
+   "art": "uppmätt",
+   "forslag": "Slå ihop 22 till 12 och ge varje kvarvarande tema minst en källa innan det visas. Historiker prövar balans och att inget självklart ämne försvinner.",
+   "tar_bort_tva": [
+    "10 temadefinitioner i data/teman.json",
+    "Temalistan som egen meny (js/ui/thememenu.js, 89 rader) när Tema-väljaren tar över"
+   ]
+  },
+  {
+   "id": "k10-slaktaren-011",
+   "titel": "Turer: 33 blir 17",
+   "allvar": 2,
+   "omrade": "Turer och lektioner",
+   "beskrivning": "UPPMÄTT: 33 turer, 312 steg, 1,57 MB (data/turer), varav 21 har lektionsfält; 5 ytterligare förhandsturer för jordens läge (data/turer/jordens) som ingen besökare når. Regeln: ta bort de 12 turer som saknar lektion utom Mammuten och pyramiden (11 st: hur-vet-vi-det-har, det-har-har-du-hort, vad-vet-vi-egentligen, osmanska-riket-fall, mongolvaldet-fall, mogulriket-fall, ming-fall, abbasidkalifatet-fall, tre-platser-1325, indiska-oceanens-handel, over-stilla-havet) och 5 turer som upprepar ett tema eller är svensk lokalhistoria med eget lektionsupplägg (manniskans-vandring, stockholm-hansan-och-varlden, tag-kanaler-och-emigranter, vasa-och-varlden, historiebruk-1911-1938). Då återstår 17. Varning (SETT, inte prövat): de 11 borttagna turerna utan lektion omfattar fem av de nio rikesturerna utanför Västeuropa (Osmansk, Mongol, Mogul, Ming, Abbasid; kvar blir Han, Songhai, Aztek och Inka), så balansen mellan världsdelar försämras; historiker och geograf måste pröva listan innan något tas bort. Fynden F-31, F-32, F-37 och F-46 (turkort, slutkort, saknade bilder, små tryckytor) krymper med antalet.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-teman-turer-lager.txt",
+    "arbetskopia av main 0aeb1e00/data/turer/index.json"
+   ],
+   "art": "uppmätt",
+   "forslag": "Tur 33 till 17; turerna blir 'Följ en berättelse' inne i temat, inte en egen toppknapp. Ersätt gärna de borttagna imperietur-mallarna med EN tur om samtidiga riken (Mammuten och pyramiden är förebilden).",
+   "tar_bort_tva": [
+    "16 turfiler (cirka 0,8 MB)",
+    "Knappen Turer i toppraden och turlistan som egen meny"
+   ]
+  },
+  {
+   "id": "k10-slaktaren-012",
+   "titel": "1 037 av 1 609 händelsebilder (91,5 MB) pekas ut av inget tema, Visste du?-kort eller tur",
+   "allvar": 2,
+   "omrade": "Bilder",
+   "beskrivning": "UPPMÄTT med skript: 1 609 händelser har en bild (141,3 MB i images/events). Bara 572 av dem (49,8 MB) ingår i ett tema, ett Visste du?-kort eller en tur (matchning mot id-fält, turerna approximativt). De övriga 1 037 bilderna (91,5 MB, 18 % av hela bygget) syns bara om man råkar öppna just den händelsen. Varje bild är också en licensrad att hålla rätt (heligt: förenlig licens). Kostnad: en liten del händelser får text men ingen bild. Källa och text påverkas inte.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-bilder.txt"
+   ],
+   "art": "uppmätt",
+   "forslag": "Behåll bilder för händelser i teman, Visste du?-kort och turer (572). Parkera övriga 1 037 i en arkivmapp utanför bygget; de kan komma tillbaka när ett tema behöver dem.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k10-slaktaren-013",
+   "titel": "Visste du?-romberna på tidslinjen: 57-69 på dator, 12 klungor på mobil, 13x13 till 18x16 px",
+   "allvar": 2,
+   "omrade": "Tidslinje, Visste du?",
+   "beskrivning": "UPPMÄTT: romberna är 68-70 % av alla klickbara saker vid start på dator (57 av 82 vid 1280x800, 69 av 102 vid 1920x1080) och 12 av 33 på mobil, alla 18x16 px (under tryckytan på 44 px; golvet). Fynd F-44 (diamanter 13x13 px som överlappar tätt). Modulerna js/ui/clusters.js, cluster-list.js och ff-cluster.js är 372 rader. Kostnad: man ser inte längre var på tidslinjen de 106 korten ligger. Förslag: ett räknat märke ('106 Visste du?') och Nästa/Föregående på kortet; kortets huvudtanke (oväntad samtidighet) ändras inte.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-kontroller-start.txt",
+    "(arbetsmapp fas 0, ej incheckad) m2-dator-start.json"
+   ],
+   "art": "uppmätt",
+   "forslag": "Ta bort romber och klungor från tidslinjen. Behåll kortet och Nästa/Föregående.",
+   "tar_bort_tva": [
+    "Romb- och klungmodulerna (js/ui/clusters.js, cluster-list.js, ff-cluster.js)",
+    "Teckenförklaringen vid start (knappen Tecken)"
+   ]
+  },
+  {
+   "id": "k10-slaktaren-027",
+   "titel": "Slakten rör inte de fel som bryter golvet; de måste rättas oavsett koncept",
+   "allvar": 2,
+   "omrade": "Golv: 400 px, tangentbord, läsbarhet, källor",
+   "beskrivning": "SETT i fellistan: F-02 (Hoppa till år-rutan 431 px hög i liggande telefon, går inte att rulla), F-03 (evig 'Laddar globen...'), F-04 (faktaruta 'källkontrollerad' med 0 källor när texten inte laddas: källpolicyn), F-16 (Om källorna saknar fokusfälla: tangentbord), F-18 (Skicka förslag blir 67 px remsa i liggande telefon), F-15 (offline: tyst fel). De ligger i kärnan (årshopp, start, faktaruta, källor, förslag) som slakten behåller. Slakten ger därför inget skäl att vänta med dem.",
+   "bevis": [
+    "(arbetsmapp fas 1, ej incheckad) fellista.json"
+   ],
+   "art": "sett",
+   "forslag": "Rätta F-02, F-03, F-04, F-16 och F-18 i alla koncept; de är golv och källpolicy, inte smak.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k10-slaktaren-014",
+   "titel": "Jordens läge är avstängt men hämtas vid start; 7,4 MB data levereras",
+   "allvar": 3,
+   "omrade": "Jordens läge (version 8)",
+   "beskrivning": "UPPMÄTT/SETT: GEOLOGIC_ENABLED = false (js/state.js:125), nås bara med ?geologi=1 eller ?prova=jorden. 11 filer med 2 462 rader (145 KB) ingår i slakten; 1 232 av raderna (65 KB) hämtas ändå av alla besökare eftersom js/main.js:82 importerar js/geologic-preview.js statiskt. Data i dist/: 116 filer, 7,39 MB (data/forntida-kust 6 MB, geologi.json, forntida-kartsteg.json, jordens-bergskedjor.json, 5 turer, images/jordens). 20 bilder i images/jordens saknar rad i images/licenses.json (kan täckas på annat håll, ej kontrollerat). Tester: 8 filer, 906 rader. Kostnad: version 8 'Jordens historia' skjuts upp eller görs om från noll. Det är ett strategiskt beslut för DasKrokodil, inte ett tekniskt.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-dist-slakt.txt",
+    "arbetskopia av main 0aeb1e00/js/state.js:125"
+   ],
+   "art": "uppmätt",
+   "forslag": "Flytta jordens läge till en arkivgren. Ta tillbaka det bara om ett valt koncept bygger på det.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k10-slaktaren-015",
+   "titel": "Rymden: banor, raketen, månvyn och himlakloten: 1 004 rader och två fynd",
+   "allvar": 3,
+   "omrade": "Rymdobjekt, Banor runt jorden",
+   "beskrivning": "UPPMÄTT: js/rymden.js, uppskjutning.js, layers/orbits.js, orbit-track.js, ui/moon.js, himlaklot.js = 1 004 rader, 746 hämtas vid start; data rymd.json, rymd-banor.json, moments.json (journeys) och images/rymd = 1,36 MB. Fynd F-10 (rymdobjekt syns när alla lager är av) och F-42 (satellitnamn skiner igenom panelen) försvinner. 'Rymden' finns kvar som kategori (113 händelser). Kostnad: ingen visuell rymd; månvyn och banorna blir bara text i händelsekort.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt",
+    "(arbetsmapp fas 1, ej incheckad) fellista.md"
+   ],
+   "art": "uppmätt",
+   "forslag": "Ta bort rymdvisualiseringarna. Behåll rymdhändelserna.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k10-slaktaren-016",
+   "titel": "Platt karta och affisch: tre ritvägar blir två",
+   "allvar": 3,
+   "omrade": "Karta: glob, platt, platsens karta",
+   "beskrivning": "SETT i koden: js/ui/flatmap.js 949 rader, flat-kx.js, ui/poster.js, poster-a.js och affisch-a.js = 1 551 rader (1 104 hämtas vid start), plus affisch-a.html och data/affisch-a.json. Arkitektur punkt 4 beskriver redan globen och platsens karta (regionvy, 2 976 rader) som egna ritvägar; Platt karta är en tredje. I tester finns 474 träffar på 'flat' i tests/webblasare.mjs (grep, ej bedömt). Kostnad: man kan inte se hela världen i ett plan på en gång, vilket är det bästa sättet att se samtidighet; jag väger ändå bort det eftersom regionvyn redan ger en platt karta för ett område och globen är varumärket. Alternativ som DasKrokodil bör få se: ta bort globen i stället och behåll Platt karta (det halverar också tredimensionsberoendet three.js, 0,67 MB). Jag föreslår inte det eftersom namnet är Historia-globen.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt",
+    "arbetskopia av main 0aeb1e00/js/ui/flatmap.js"
+   ],
+   "art": "sett",
+   "forslag": "Ta bort Platt karta och affischen. Behåll globen och platsens karta.",
+   "tar_bort_tva": [
+    "js/ui/flatmap.js, flat-kx.js och Platt-karta-knappen",
+    "Affischen (ui/poster.js, poster-a.js, affisch-a.html, affisch-a.js)"
+   ]
+  },
+  {
+   "id": "k10-slaktaren-017",
+   "titel": "Dagens citat och startkorten (Kom igång, Börja här) tas bort",
+   "allvar": 3,
+   "omrade": "Citat, intro, hjälp",
+   "beskrivning": "UPPMÄTT: ui/citat.js och citat-rules.js 377 rader, data/citat.json 0,20 MB hämtas vid start, 83 citat som alla är uppgifter med källkrav; 29 gränssnittsnycklar. Kom igång (ui/intro.js 133 rader) och Börja här (ui/borjahar.js 166 rader) = 299 rader, 2 av 33 startkontroller (Kom igång, Stäng) och 12 nycklar. Hjälp finns redan. Kostnad: en daglig 'kul sak' och en guidad start försvinner. Börja här täcker idag 2 av 33 startkontroller.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-kontroller-start.txt"
+   ],
+   "art": "uppmätt",
+   "forslag": "Ta bort Dagens citat, Kom igång och Börja här. Hjälp blir en enda dialog.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k10-slaktaren-018",
+   "titel": "Samtidigt och Händelser är två knappar och två lägen för ett och samma",
+   "allvar": 3,
+   "omrade": "Paneler: Samtidigt, Händelser",
+   "beskrivning": "SETT i index.html:275-276 och fas 0 (a1, a4, m1): Samtidigt öppnar listan, Händelser tänder markörerna; Händelser är 'av' vid start fast lagerregistret säger 'på', och en tom lista på mobil hänvisar till kategorier 'ovan' som saknas (F-29). Det är den centrala idén (vad hände samtidigt) som gömmer sig bakom två knappar. Panelen js/ui/panel.js (2 065 rader, största filen) rörs inte här. Förslag: en knapp, Samtidigt, som alltid visar markörerna och öppnar listan.",
+   "bevis": [
+    "arbetskopia av main 0aeb1e00/index.html:275",
+    "(arbetsmapp fas 0, ej incheckad) m1-mobil-start.json"
+   ],
+   "art": "sett",
+   "forslag": "Slå ihop till en knapp. Markörer på alltid; filter i listan.",
+   "tar_bort_tva": [
+    "Växelknappen Händelser (btn-events)",
+    "Läget 'Händelser av' och dess tomvy-text"
+   ]
+  },
+  {
+   "id": "k10-slaktaren-019",
+   "titel": "Ögonblick: 0,75 MB hämtas vid start för en knapp som sällan trycks",
+   "allvar": 3,
+   "omrade": "Animation: Ögonblick",
+   "beskrivning": "UPPMÄTT: js/layers/moments.js 166 rader; data/moments.json 0,75 MB hämtas vid start (js/main.js:1317) och data/animationer 126 filer 0,52 MB levereras (bara för provläget animationer); knappen 'Spela ögonblick' i faktarutan startar en ring som sprider sig, enligt filens egen kommentar 'inget startar av sig självt'. 12 gränssnittsnycklar. Rörelse och bildfrekvens går inte att bedöma i programvaru-GL i molnet (Rörelsegranskaren har tidigare mätt cirka 6 bilder/s i en animation på mobil; ej återmätt av mig). Kostnad: ringen runt en händelse försvinner; Lugn rörelse gäller redan.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt",
+    "arbetskopia av main 0aeb1e00/js/main.js:1317"
+   ],
+   "art": "uppmätt",
+   "forslag": "Ta bort Ögonblick och moments.json. Behåll Lugn rörelse.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k10-slaktaren-020",
+   "titel": "Tre av fem språk (de, es, fr) kostar 13,9 MB och två tredjedelar av översättningsarbetet",
+   "allvar": 3,
+   "omrade": "Språk",
+   "beskrivning": "UPPMÄTT: dist/ har 40 språkfiler (.de/.en/.es/.fr.json, 18,1 MB varav de/es/fr 13,9 MB) och data/ui har fem språkfiler om 0,80 MB. Gränssnittet har 2 151 nycklar per språk, det vill säga 10 755 strängar att hålla i takt. Hårdkodad svenska i andra språk (fas 1: F-06, F-07, F-08, F-09, F-24, F-25, F-26, F-27) är åtta av 46 fynd, ett av dem franskt genusfel (F-27). Förslag: sv och en som stödda språk. Kostnad: tyska, spanska och franska besökare får engelska i stället för sitt språk; beslutet 2026-11-06 om att översätta samtidigt hävs. Med slaktlistan i övrigt (fynd 24) blir det 1 204 nycklar x 2 språk = 2 408 strängar, minus 78 %. Det här är det fynd där jag är minst säker på att kostnaden är värd det.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-strangar.txt",
+    "(arbetsmapp fas 1, ej incheckad) fellista.md"
+   ],
+   "art": "uppmätt",
+   "forslag": "Alternativ för DasKrokodil: stöd för sv och en nu, de/es/fr tillbaka först när ett koncept är valt och gränssnittsnycklarna är låsta.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k10-slaktaren-025",
+   "titel": "Av fas 1:s 46 fynd försvinner 8 helt och 12 krymper om slakten görs",
+   "allvar": 3,
+   "omrade": "Fellistan",
+   "beskrivning": "SETT (min tolkning av fellista.json, ej återskapat): försvinner helt: F-01 (Gammal karta fryser), F-10 (rymdobjekt), F-11 (förval Människans spridning), F-14 (Nattljus tomt), F-20 (provnotering), F-42 (satellitnamn), F-43 (lektionsläge), F-44 (romber). Krymper: teman F-05, F-17, F-21, F-30, F-35, F-36, F-38; turer F-31, F-32, F-37, F-46; lager F-40. Alltså 20 av 46 (43 %), och bland de 15 värsta är F-01 och F-04/F-05 sådana där borttagning är det billigaste botemedlet.",
+   "bevis": [
+    "(arbetsmapp fas 1, ej incheckad) fellista.json",
+    "/home/user/historia-globen/docs/storstadning/fas1/fellista.md"
+   ],
+   "art": "sett",
+   "forslag": "Rätta inte dessa 20 före konceptvalet; många försvinner av sig själva.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k10-slaktaren-026",
+   "titel": "Provlägen har ingen livslängd: 26 har blivit kvar",
+   "allvar": 3,
+   "omrade": "Arbetssätt: prov",
+   "beskrivning": "SETT: js/prova.js beskriver provläge som 'nya idéer byggs på main men ligger bakom ?prova=<namn>', utan slutdatum. Resultat: 26 namn, 24 205 rader som inte når produktion, och fyra på som standard på dev (PA_PA_DEV). Det är orsaken till att det saknas ett 'tas bort'-steg (planen: 'varje granskning har lagt till något och nästan inget har tagits bort'). GISSAT att fler tillkommer om inget ändras. Förslag (nytt, kräver DasKrokodils ok): varje provläge får en rad med slutdatum; efter 14 dagar blir det standard eller raderas.",
+   "bevis": [
+    "arbetskopia av main 0aeb1e00/js/prova.js:1-3",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-teman-turer-lager.txt"
+   ],
+   "art": "gissat",
+   "forslag": "Inför slutdatum för provlägen, och ta bort ramverket när bara 3 återstår.",
+   "tar_bort_tva": [
+    "Listan PA_PA_DEV i js/prova.js",
+    "Dev-byggets provläges-steg (scripts/provlage.py) när inga prov finns kvar"
+   ]
+  },
+  {
+   "id": "k10-slaktaren-021",
+   "titel": "Vapen och flaggor: 148 vapen-SVG på 30,7 MB, 51 filer över 200 KB",
+   "allvar": 4,
+   "omrade": "Bilder, flaggor",
+   "beskrivning": "UPPMÄTT: img/flags har 435 SVG-filer, 31,8 MB; de 148 'arms'-filerna är 30,7 MB, och 51 filer över 200 KB är 23,7 MB (jamaica-arms.svg 1,0 MB, monaco-arms.svg 0,97 MB). Används i rikeskort (js/model.js:1143 flagUrl) och som textur på globen (js/layers/events.js:44). Kostnad: statsvapen försvinner ur korten. Flaggor (cirka 1,1 MB) behålls. 6 % av bygget.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-dist-slakt.txt",
+    "arbetskopia av main 0aeb1e00/js/model.js:1143"
+   ],
+   "art": "uppmätt",
+   "forslag": "Ta bort vapnen. Alternativt förminska dem till under 40 KB var (det jag inte provat är hur de ser ut i 400 px).",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k10-slaktaren-022",
+   "titel": "CSS: en fil på 6 726 rader och 592 KB, cirka en femtedel hör till borttagna ytor",
+   "allvar": 4,
+   "omrade": "CSS",
+   "beskrivning": "UPPMÄTT: css/style.css 6 726 rader, 592 KB, hämtas före första ritningen. GISSAT (nyckelord i väljare, ej matchat mot DOM): cirka 1 480 rader hör till ytor som tas bort (3D-figurer/prov/animation 480, quiz/lektion/jakt/lärare/utskrift 469, jordens läge 189, tidsresenär 188, citat/intro/hjälp 151). Fas 0 såg också troligen död CSS (#speed-btn, style.css:6274; kodläst, ej provat). Kostnad: ingen för besökaren.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-css.txt"
+   ],
+   "art": "gissat",
+   "forslag": "Ta bort CSS för borttagna ytor i samma steg som koden; kör sedan en oanvänd-CSS-kontroll mot det som återstår.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k10-slaktaren-023",
+   "titel": "Tester: 314 filer och 69 105 rader; minst 93 filer (7 221 rader) hör till borttagna ytor",
+   "allvar": 4,
+   "omrade": "Tester och CI",
+   "beskrivning": "UPPMÄTT: tests/ har 314 filer, 69 105 rader. Filer vars namn träffar borttagna ytor (figur, anim, jordens, quiz, duk, uppdrag, citat, poster, resa, musik, vasen, compare, flatmap, moon, rymd m.fl.): 93 filer, 7 221 rader. Dessutom är tests/webblasare.mjs 32 921 rader i en fil (grep-träffar: lesson 340, flat 474, animation 173, resa 155, teacher 145, figur 139, quiz 96; ej omräknat till kontroller). Det är rimligen den största enskilda källan till röda kontroller och långsam CI; planen (tillägg 5) nämner att ett rött typografiprov kom till main trots grön kontroll. Kostnad: ingen för besökaren; färre tester att tappa täckningen i.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt"
+   ],
+   "art": "uppmätt",
+   "forslag": "Ta bort testerna för borttagna ytor i samma steg som koden. Dela webblasare.mjs per yta.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k10-slaktaren-024",
+   "titel": "947 av 2 151 gränssnittsnycklar (44 %) hör till borttagna ytor, 4 735 strängar över fem språk",
+   "allvar": 4,
+   "omrade": "Gränssnittstexter",
+   "beskrivning": "UPPMÄTT ur data/ui/sv.json: nycklar med prefix för borttagna ytor: prova/resa/animation/speciesCompare/humor/mapPrototype/posterA/geo/klot 583, quiz/lärare/lektion/utskrift/jakt/QR 192, jämför/gammal karta/rymd/ögonblick 88, lager 33, citat 29, Kom igång 12, affisch 10 = 947 (44 %), 38 392 svenska tecken. Gånger fem språk = 4 735 strängar som inte längre behöver skrivas, granskas eller hållas i takt.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-strangar.txt"
+   ],
+   "art": "uppmätt",
+   "forslag": "Ta bort nycklarna i samma steg som ytorna. Antalet oöversatta texter får inte öka (CLAUDE.md), så detta är ett sätt att få siffran ner utan att översätta något.",
+   "tar_bort_tva": []
+  }
+ ],
+ "tackning": [
+  {
+   "yta": "Start och toppraden (mobil 400, dator 1280/1920)",
+   "bedomt": "33/82/102 kontroller, 14 under 44 px; efter 9",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-kontroller-start.txt"
+   ]
+  },
+  {
+   "yta": "Lager (22 rader, 15 lagermoduler, Behåll mina lager)",
+   "bedomt": "Moduler, vad som hämtas vid start; 6 moduler bort, 9 kvar",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-teman-turer-lager.txt",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt"
+   ]
+  },
+  {
+   "yta": "Förval (8 st)",
+   "bedomt": "Ersätts av Tema; data/vyer.json",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-teman-turer-lager.txt"
+   ]
+  },
+  {
+   "yta": "Teman (22 st)",
+   "bedomt": "Källor, händelseantal, sammanslagning 22 till 12",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-teman-turer-lager.txt"
+   ]
+  },
+  {
+   "yta": "Turer (33) och lektioner (21)",
+   "bedomt": "Steg, storlek, lektionsfält; 33 till 17",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-teman-turer-lager.txt"
+   ]
+  },
+  {
+   "yta": "Menyer (19 poster, 5 grupper)",
+   "bedomt": "Kodläst i index.html; 19 till 6",
+   "bevis": [
+    "arbetskopia av main 0aeb1e00/index.html:280-355"
+   ]
+  },
+  {
+   "yta": "Provlägen (26)",
+   "bedomt": "Beslut per läge: 3 standard, 1 parkeras, 22 bort",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-teman-turer-lager.txt",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-prod-graf.txt"
+   ]
+  },
+  {
+   "yta": "Paneler (Samtidigt, Händelser, Visste du?-kort, romber)",
+   "bedomt": "Knappar och moduler; panel.js rörs inte",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-kontroller-start.txt"
+   ]
+  },
+  {
+   "yta": "Spel (Tidsresenären, 16 småspel)",
+   "bedomt": "Bara dev; 2 133 rader, 0 hämtas i produktion",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-prod-graf.txt"
+   ]
+  },
+  {
+   "yta": "Quiz, jakt, Dagens fråga, lärare, utskrift, QR",
+   "bedomt": "2 358 rader hämtas vid start; ersätts av Gissa först",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt"
+   ]
+  },
+  {
+   "yta": "Animationer (126) och 3D-figurer (483 former)",
+   "bedomt": "Bara dev; 17 582 rader hämtas aldrig i produktion; rörelse ej bedömd",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-prod-graf.txt",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt"
+   ]
+  },
+  {
+   "yta": "Bildlager (12) och grundkartor",
+   "bedomt": "MB och filer per lager; 12 till 1",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-dist-slakt.txt",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-teman-turer-lager.txt"
+   ]
+  },
+  {
+   "yta": "Laddvikt vid första besök",
+   "bedomt": "Serverlogg för första besöket, filer per kategori",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-startvikt.txt"
+   ]
+  },
+  {
+   "yta": "Hela bygget (dist/)",
+   "bedomt": "Körde scripts/build-site.sh i scratchpad: 5 107 filer, 509,7 MB",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-dist-slakt.txt"
+   ]
+  },
+  {
+   "yta": "Kod: JS, CSS, tester",
+   "bedomt": "Rader, filer, startgraf, berörda tester",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-css.txt",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-startgraf.txt"
+   ]
+  },
+  {
+   "yta": "Språk och gränssnittstexter",
+   "bedomt": "2 151 nycklar, 947 borta; 3 av 5 språk valbart",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-strangar.txt"
+   ]
+  },
+  {
+   "yta": "Händelsebilder",
+   "bedomt": "1 609 bilder; 1 037 utanför teman, kort och turer",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-bilder.txt"
+   ]
+  },
+  {
+   "yta": "Det heliga som bevaras (källor, 400 px, tangentbord, text)",
+   "bedomt": "Källor-knappen, sources.json, Inställningar, Om dina uppgifter, Förintelsen-varningen, Sök är kvar i förslaget",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-kontroller-start.txt",
+    "arbetskopia av main 0aeb1e00/index.html:280-355"
+   ]
+  }
+ ],
+ "provat": [
+  "Körde scripts/build-site.sh med DIST_DIR i scratchpad (rörde inte repot) och mätte filer och MB i dist/: 5 107 filer, 509,7 MB.",
+  "Byggde en importgraf över alla 302 JS-filer (statiska och dynamiska import) och räknade startgraf (168 filer, 35 986 rader) och produktionsgraf (173 filer); skillnaden är 130 filer, 24 205 rader som aldrig hämtas i produktion.",
+  "Rekonstruerade första besökets förfrågningar ur f0/server-m1.log (238 förfrågningar, 14,47 MB) och jämförde med m1:s uppmätta 235/10,76 MB.",
+  "Räknade rader, KB och startgrafens andel för 16 slaktområden med glob-listor (js-slakt.json).",
+  "Räknade gränssnittsnycklar per prefix i data/ui/sv.json (947 av 2 151).",
+  "Räknade teman (källor, händelser), turer (steg, lektion), förval, bildlager och provlägesnamn direkt ur data och kod.",
+  "Matchade händelsebilder mot teman, Visste du?-kort och turer (572 av 1 609 ingår).",
+  "Gick igenom m1:s 33 startkontroller en och en och angav åtgärd.",
+  "Kopplade slaktlistan mot fas 1:s 46 fynd.",
+  "Grov CSS-fördelning per väljarnyckelord."
+ ],
+ "ej_provat": [
+  "Ingen webbläsare kördes (min roll har ingen). Inga skärmbilder av efter-läget: efter-siffrorna är räknade ur koden och fas 0:s kontrolllista, inte byggda och inte mätta.",
+  "Rörelse, bildfrekvens och Lugn rörelse går inte att bedöma i programvaru-GL i molnet. Jag säger inget om huruvida animationerna flyter eller är leksaksaktiga.",
+  "Hur mycket av main.js, controllers och gemensamma filer som måste ändras när en yta tas bort (referenser till de borttagna modulerna). Jag räknar bara hela filer som tas bort; nettoraderna blir lägre. Ett nytt Tema-val kräver ny kod (gissat 300-500 rader) som inte är avräknad.",
+  "Riktigt nät och riktig telefon: tid till glob på 3G/4G är inte mätt, bara storlek. Skillnaden 14,47 MB (min summa) mot 10,76 MB (m1) är inte utredd.",
+  "Turmatchningen mot händelser (fynd 12) är approximativ (id-fält i turstegen); temamatchningen är exakt.",
+  "CSS-fördelningen (fynd 22) bygger på väljarnyckelord, inte på DOM-träffar.",
+  "Om balansen mellan världsdelar och kön i de 12 temana och 17 turerna håller: det prövar historiker, geograf och antropolog, inte jag.",
+  "Licensläget för images/lager, images/jordens, images/resa utan rad i images/licenses.json (kan täckas av data/licenses.json eller bildlager.json); ej kontrollerat.",
+  "Vad besökare faktiskt använder: inga användarmätningar finns. Kostnaden för besökaren är min bedömning (gissat) utom där den framgår ur koden.",
+  "Tidsregleskalorna (två skal-knappar) och en adaptiv stegknapp är designförslag som inte är provade mot användare.",
+  "Källpolicyn på de borttagna ytorna (83 citat, 38 quizfrågor): jag har inte öppnat några källor; de tas bort, inte granskas."
+ ],
+ "utslag": "Hälften går att ta bort utan att källor, 400 px, tangentbord eller läsbar text offras: 178 av 302 JS-filer (33 147 av 60 850 rader, 54,5 %), 2 114 av 5 107 filer i bygget och 227 av 510 MB (44 %), 44 % av gränssnittsnycklarna och starten från 33 till 9 kontroller på mobil (82 och 102 till 9 på dator). Det som tar mest är det som besökaren aldrig ser: 24 205 rader som levereras men inte hämtas i produktion (3D-figurer, animationer, provlägen, tidsresenär, jordens läge). Det som tas bort från besökaren är Lager-panelen och förvalen (ersätts av ett Tema-val med 12 teman), 16 turer, lärarverktygen (Quiz, jakt, utskrift, QR), Gammal karta, Jämför, Platt karta, Dagens citat, rymdvisualiseringarna, 9 bildlager och cirka 1 000 bilder. Värst kostnad: lärare och elever (fynd 8), version 8 Jordens historia (fynd 14), tre språk (fynd 20) och att de borttagna turerna gör urvalet mer europeiskt (fynd 11). Golvfelen (F-02, F-03, F-04, F-16, F-18) försvinner inte med slakten och måste rättas oavsett koncept."
+}

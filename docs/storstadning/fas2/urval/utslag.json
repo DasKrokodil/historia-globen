@@ -1,0 +1,1040 @@
+{
+ "nyckel": "u7-utslag",
+ "fil": "(arbetsmapp, ej incheckad) urval/utslag.md",
+ "datum": "2026-12-26",
+ "roll": "Utslaget: ett utslag (A, B eller C) per ämne efter Måttstocken, Nedskäraren, Försvararen och de tre experterna",
+ "utslag_kort": "A i 20 av 21 ämnen (alla 15 kategorier, riken, lager, bildlager, Visste du?, textmängd), B bara för turer (handplockad startrad, ingen tur raderas), C i inget. Krig: A. Ingen kärna införs; kärnlistorna är mekaniska och ogranskade, och trängselmotivet vederläggs av mätning (högst 81 markörer vid ett exakt år, aldrig över 21 per kategori).",
+ "regel": [
+  "V1 Uppmätt trängsel: finns en mätt olägenhet av för många synliga händelser i ämnet? (mått: markörer vid ett exakt år, modell kontrollerad mot två webbläsarmätningar 68/68 och 79/80; sajtens egen gräns är cirka 250)",
+  "V2 Bär måttstocken ämnet: har minst hälften av händelserna något mått (poäng över 0) så att en kärna är mer än tie-break?",
+  "V3 Balans: blir ingen världsdel eller cell tom och ingen epok skevare i kärnan än i datan?",
+  "V4 Granskad: har en historiker (och geograf eller förhistoriker vid behov) granskat den exakta kärnlistan?"
+ ],
+ "regel_utfall": "V1 uppfylls i inget ämne (högst 21 markörer per kategori och år; totalt högst 81 mot sajtens egen gräns 250). V2 uppfylls bara marginellt i civilisationer (50 %) och krig (55 % av enheterna). V3 uppfylls i inget alternativ (Oceanien 0 i krig; 56 av 456 celler tomma; 19 landskort tomma). V4 uppfylls i inget ämne (ingen kärnlista är granskad). B kräver alla fyra; C kräver dessutom att det som försvinner är fel eller saknar källa, inte att det är mindre viktigt.",
+ "totalt": {
+  "handelser_i_data": 4365,
+  "markorer_pa_globen_idag": 3893,
+  "balans_pa_globen_idag_pct": {
+   "Europa": 32,
+   "Asien": 26,
+   "Afrika": 16,
+   "Amerika": 17,
+   "Oceanien": 9
+  },
+  "balans_i_data_pct": {
+   "Europa": 32,
+   "Asien": 27,
+   "Afrika": 16,
+   "Amerika": 17,
+   "Oceanien": 8
+  },
+  "alternativ_forkastat": {
+   "blandning_B50_sex_amnen_A_nio": {
+    "markorer": 1538,
+    "pct": {
+     "Europa": 27,
+     "Asien": 25,
+     "Afrika": 17,
+     "Amerika": 20,
+     "Oceanien": 11
+    }
+   },
+   "tidstak_T10": {
+    "markorer": 1492,
+    "pct": {
+     "Europa": 32,
+     "Asien": 29,
+     "Afrika": 15,
+     "Amerika": 16,
+     "Oceanien": 8
+    }
+   },
+   "karna25": {
+    "markorer": 372,
+    "pct": {
+     "Europa": 30,
+     "Asien": 27,
+     "Afrika": 13,
+     "Amerika": 19,
+     "Oceanien": 10
+    }
+   },
+   "karna50": {
+    "markorer": 708,
+    "pct": {
+     "Europa": 27,
+     "Asien": 26,
+     "Afrika": 19,
+     "Amerika": 19,
+     "Oceanien": 9
+    }
+   }
+  },
+  "ordningslista_union_significance_major_top": 590,
+  "significance": 123,
+  "major_eller_top": 508,
+  "bada": 41,
+  "handelser_med_poang_0_pa_globen": 2369
+ },
+ "amnen": [
+  {
+   "amne": "krig",
+   "namn": "Krig och konflikter",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 202,
+    "plats": "fälten significance, major, top i data/events.json (union: 202 händelser, varav significance 31, major eller top 172); reserv: urval/kernlistor/krig.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 661,
+   "n_pa_globen": 336,
+   "balans_fore_pct": {
+    "Europa": 31,
+    "Asien": 32,
+    "Afrika": 15,
+    "Amerika": 17,
+    "Oceanien": 5
+   },
+   "balans_efter_pct": {
+    "Europa": 31,
+    "Asien": 32,
+    "Afrika": 15,
+    "Amerika": 17,
+    "Oceanien": 5
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 50 + fäst",
+    "kvar_pa_globen": 101,
+    "bort": 235,
+    "bort_pct": 70,
+    "balans_pct": {
+     "Europa": 31,
+     "Asien": 33,
+     "Afrika": 18,
+     "Amerika": 19,
+     "Oceanien": 0
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 17,
+    "andel_med_matt": "55 % av krigen (156 av 283 enheter)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren: B med 50 krig. Försvararen: A (50 skär mitt i en platå och tar Vietnamkriget, Qins enande, Chu-Han ur Lgr22/Vital). Historikern: A, B först efter handbyggd enhetstabell (Förintelsen 29 händelser utan paraply; 22 av Wikipedias 40 dödligaste krig saknar enhet). Geografen: A (enhetens världsdel är en koordinat; Oceanien 0). Förhistoriker: ej bedömt.",
+   "osakerhet": "Världsdel räknas ur en koordinat (Spanska inbördeskriget = Afrika via Tetouan, Pearl Harbor = Oceanien via Hawaii); om Hawaii räknas som Nordamerika ändras Oceaniens siffra. Antal krig som enheter (283) bygger på att 217 fristående är riktiga enheter, vilket Historikern visar att de inte alltid är. Hur 336 krigsmarkörer ser ut på en 400 px-skärm är ej provat (ingen bild)."
+  },
+  {
+   "amne": "civilisationer",
+   "namn": "Civilisationer och riken",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 202,
+    "plats": "fälten significance, major, top i data/events.json (union: 202 händelser, varav significance 46, major eller top 179); reserv: urval/kernlistor/civilisationer.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 908,
+   "n_pa_globen": 845,
+   "balans_fore_pct": {
+    "Europa": 41,
+    "Asien": 18,
+    "Afrika": 16,
+    "Amerika": 18,
+    "Oceanien": 7
+   },
+   "balans_efter_pct": {
+    "Europa": 41,
+    "Asien": 18,
+    "Afrika": 16,
+    "Amerika": 18,
+    "Oceanien": 7
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 50 + fäst",
+    "kvar_pa_globen": 117,
+    "bort": 728,
+    "bort_pct": 86,
+    "balans_pct": {
+     "Europa": 37,
+     "Asien": 15,
+     "Afrika": 20,
+     "Amerika": 21,
+     "Oceanien": 9
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 19,
+    "andel_med_matt": "50 % (456 av 908)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren: B. Försvararen: A (kategorin har fel i sig: Kubakrisen, Bastiljen, personer, 38 delade Wikidata-id). Historikern: A tills K2-felen rättats; Kyros/Perserriket, Rom blir republik, Tangdynastin faller i B. Geografen: B bara som sortering, inget dolt (landskort lovar alla händelser inom gränsen).",
+   "osakerhet": "Kategorigränsen är inte rättad (Kubakrisen, Bastiljen); K2 mäter landet i 38 fall, inte händelsen. Alternativets siffror vilar därför på ett skevt mått."
+  },
+  {
+   "amne": "kultur",
+   "namn": "Kultur och arkitektur",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 47,
+    "plats": "fälten significance, major, top i data/events.json (union: 47 händelser, varav significance 8, major eller top 45); reserv: urval/kernlistor/kultur.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 772,
+   "n_pa_globen": 720,
+   "balans_fore_pct": {
+    "Europa": 37,
+    "Asien": 28,
+    "Afrika": 16,
+    "Amerika": 13,
+    "Oceanien": 6
+   },
+   "balans_efter_pct": {
+    "Europa": 37,
+    "Asien": 28,
+    "Afrika": 16,
+    "Amerika": 13,
+    "Oceanien": 6
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 50 + fäst",
+    "kvar_pa_globen": 65,
+    "bort": 655,
+    "bort_pct": 91,
+    "balans_pct": {
+     "Europa": 37,
+     "Asien": 28,
+     "Afrika": 14,
+     "Amerika": 17,
+     "Oceanien": 5
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 21,
+    "andel_med_matt": "36 % (280 av 772)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren: B. Försvararen: A (18 av 50 i kärnan är personer som globen inte ritar). Förhistorikern: A före 500, B efter med granskad fäst (52 av 72 förhistoriska kultur- och religionshändelser faller i blandningen; Amerika 8 av 8 och Oceanien 7 av 7). Geografen: A.",
+   "osakerhet": "Personer (18 av 50 i alternativet) ritas inte på globen; alternativets 65 är därför räknat på det globen ritar, men rangen vilar på Wikipedia-språk (28 % av händelserna har mått)."
+  },
+  {
+   "amne": "vetenskap",
+   "namn": "Vetenskap och uppfinningar",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 16,
+    "plats": "fälten significance, major, top i data/events.json (union: 16 händelser, varav significance 7, major eller top 10); reserv: urval/kernlistor/vetenskap.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 333,
+   "n_pa_globen": 319,
+   "balans_fore_pct": {
+    "Europa": 30,
+    "Asien": 30,
+    "Afrika": 17,
+    "Amerika": 15,
+    "Oceanien": 8
+   },
+   "balans_efter_pct": {
+    "Europa": 30,
+    "Asien": 30,
+    "Afrika": 17,
+    "Amerika": 15,
+    "Oceanien": 8
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 50 + fäst",
+    "kvar_pa_globen": 61,
+    "bort": 258,
+    "bort_pct": 81,
+    "balans_pct": {
+     "Europa": 36,
+     "Asien": 21,
+     "Afrika": 18,
+     "Amerika": 16,
+     "Oceanien": 8
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 13,
+    "andel_med_matt": "35 % (118 av 333)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren: B. Försvararen: A (7 av 50 personer). Historikern: A, ev. handlista om 60 vändpunkter (ENIAC, transistorn, kärnklyvningen, Mendel, magnetkompassen, noll har poäng 0 och faller). Geografen: A.",
+   "osakerhet": "242 av 333 saknar wikidata; alternativet vilar på 35 % med mått."
+  },
+  {
+   "amne": "ekonomi",
+   "namn": "Ekonomi och handel",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 16,
+    "plats": "fälten significance, major, top i data/events.json (union: 16 händelser, varav significance 6, major eller top 10); reserv: urval/kernlistor/ekonomi.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 304,
+   "n_pa_globen": 304,
+   "balans_fore_pct": {
+    "Europa": 37,
+    "Asien": 25,
+    "Afrika": 16,
+    "Amerika": 14,
+    "Oceanien": 7
+   },
+   "balans_efter_pct": {
+    "Europa": 37,
+    "Asien": 25,
+    "Afrika": 16,
+    "Amerika": 14,
+    "Oceanien": 7
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 50 + fäst",
+    "kvar_pa_globen": 61,
+    "bort": 243,
+    "bort_pct": 80,
+    "balans_pct": {
+     "Europa": 38,
+     "Asien": 23,
+     "Afrika": 23,
+     "Amerika": 13,
+     "Oceanien": 3
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 12,
+    "andel_med_matt": "33 % (101 av 304)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren: B (gränsfall, 50 % av dem med mått). Försvararen: A (27 av 50 saknar lista och egen markering). Historikern: A (Nintendo, IKEA, Pilsner före första sedlarna, Potosí-silvret). Geografen: A (Oceanien 0 vid N=25).",
+   "osakerhet": "Gränsfall: 50 % av dem med mått ryms i kärnan. En historiker har inte valt vändpunkterna."
+  },
+  {
+   "amne": "religion",
+   "namn": "Religion",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 43,
+    "plats": "fälten significance, major, top i data/events.json (union: 43 händelser, varav significance 11, major eller top 38); reserv: urval/kernlistor/religion.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 298,
+   "n_pa_globen": 289,
+   "balans_fore_pct": {
+    "Europa": 33,
+    "Asien": 34,
+    "Afrika": 17,
+    "Amerika": 12,
+    "Oceanien": 4
+   },
+   "balans_efter_pct": {
+    "Europa": 33,
+    "Asien": 34,
+    "Afrika": 17,
+    "Amerika": 12,
+    "Oceanien": 4
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 50 + fäst",
+    "kvar_pa_globen": 53,
+    "bort": 236,
+    "bort_pct": 82,
+    "balans_pct": {
+     "Europa": 40,
+     "Asien": 28,
+     "Afrika": 25,
+     "Amerika": 6,
+     "Oceanien": 2
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 13,
+    "andel_med_matt": "42 % (125 av 298)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren: B. Försvararen: A (17 tomma celler). Förhistorikern: A före 500, B efter med granskad fäst (kärna 25 saknar Hinduismen, förhistorisk ritual, kvinnor; dubbletter Luther/Jesus). Geografen: A (Amerika 12 till 6 %, Oceanien 4 till 2 %: sämre geografi).",
+   "osakerhet": "Nyckelordsindelningen i religionsfrågan (kristendom 33 %, hinduism 4 %) är GISSAD och grov; Pew-sidan kunde inte öppnas."
+  },
+  {
+   "amne": "manniskan",
+   "namn": "Människans ursprung",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 30,
+    "plats": "fälten significance, major, top i data/events.json (union: 30 händelser, varav significance 1, major eller top 30); reserv: urval/kernlistor/manniskan.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 167,
+   "n_pa_globen": 167,
+   "balans_fore_pct": {
+    "Europa": 29,
+    "Asien": 20,
+    "Afrika": 22,
+    "Amerika": 20,
+    "Oceanien": 8
+   },
+   "balans_efter_pct": {
+    "Europa": 29,
+    "Asien": 20,
+    "Afrika": 22,
+    "Amerika": 20,
+    "Oceanien": 8
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 25 + fäst",
+    "kvar_pa_globen": 36,
+    "bort": 131,
+    "bort_pct": 78,
+    "balans_pct": {
+     "Europa": 25,
+     "Asien": 25,
+     "Afrika": 17,
+     "Amerika": 28,
+     "Oceanien": 6
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 17,
+    "andel_med_matt": "41 % (69 av 167)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren, Försvararen, Förhistorikern, Geografen: A (Historikern ej bedömt). Förhistorikern: måttstocken ser inte forskningsbaserade poster; ingen afrikansk hominidfossil utom Jebel Irhoud i kärna 50; Lucy rang 89 av 167.",
+   "osakerhet": "Sahelanthropus och Naledi daterade till upptäcktsåret (2001, 2013), inte artens ålder: tidsplacering sviker poster som saknar Wikidata. 22 av 37 pleistocena saknar Wikipedia-källa."
+  },
+  {
+   "amne": "natur",
+   "namn": "Natur och djur",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 1,
+    "plats": "fälten significance, major, top i data/events.json (union: 1 händelser, varav significance 0, major eller top 1); reserv: urval/kernlistor/natur.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 165,
+   "n_pa_globen": 164,
+   "balans_fore_pct": {
+    "Europa": 25,
+    "Asien": 20,
+    "Afrika": 23,
+    "Amerika": 15,
+    "Oceanien": 17
+   },
+   "balans_efter_pct": {
+    "Europa": 25,
+    "Asien": 20,
+    "Afrika": 23,
+    "Amerika": 15,
+    "Oceanien": 17
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 25 + fäst",
+    "kvar_pa_globen": 28,
+    "bort": 136,
+    "bort_pct": 83,
+    "balans_pct": {
+     "Europa": 14,
+     "Asien": 32,
+     "Afrika": 18,
+     "Amerika": 14,
+     "Oceanien": 21
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 6,
+    "andel_med_matt": "24 % (39 av 165)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren, Försvararen, Förhistorikern, Geografen: A (Historikern ej bedömt). Förhistorikern: kärna 10 är 70 % efter 1900 mot 40 % i kategorin; megafaunans utdöende och mammutarna på Wrangelön faller. Nedskäraren: måttet slumpar (39 av 165 har mått).",
+   "osakerhet": "Bara 39 av 165 har mått; kärnan vore slump. Alternativets 28 vilar på lektion, tur och kort, alltså på redaktionens egna val (cirkulärt)."
+  },
+  {
+   "amne": "halsa",
+   "namn": "Hälsa och epidemier",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 11,
+    "plats": "fälten significance, major, top i data/events.json (union: 11 händelser, varav significance 5, major eller top 6); reserv: urval/kernlistor/halsa.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 150,
+   "n_pa_globen": 150,
+   "balans_fore_pct": {
+    "Europa": 24,
+    "Asien": 25,
+    "Afrika": 19,
+    "Amerika": 23,
+    "Oceanien": 9
+   },
+   "balans_efter_pct": {
+    "Europa": 24,
+    "Asien": 25,
+    "Afrika": 19,
+    "Amerika": 23,
+    "Oceanien": 9
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 25 + fäst",
+    "kvar_pa_globen": 26,
+    "bort": 124,
+    "bort_pct": 83,
+    "balans_pct": {
+     "Europa": 31,
+     "Asien": 31,
+     "Afrika": 12,
+     "Amerika": 19,
+     "Oceanien": 8
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 7,
+    "andel_med_matt": "23 % (34 av 150)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren, Försvararen, Geografen: A (övriga ej bedömt). Nedskäraren: bara 34 av 150 har mått.",
+   "osakerhet": "Wikipedia-mått för 11 %; kärnan vore slump."
+  },
+  {
+   "amne": "katastrofer",
+   "namn": "Katastrofer",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 10,
+    "plats": "fälten significance, major, top i data/events.json (union: 10 händelser, varav significance 0, major eller top 10); reserv: urval/kernlistor/katastrofer.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 148,
+   "n_pa_globen": 148,
+   "balans_fore_pct": {
+    "Europa": 24,
+    "Asien": 31,
+    "Afrika": 7,
+    "Amerika": 26,
+    "Oceanien": 11
+   },
+   "balans_efter_pct": {
+    "Europa": 24,
+    "Asien": 31,
+    "Afrika": 7,
+    "Amerika": 26,
+    "Oceanien": 11
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 25 + fäst",
+    "kvar_pa_globen": 26,
+    "bort": 122,
+    "bort_pct": 82,
+    "balans_pct": {
+     "Europa": 27,
+     "Asien": 27,
+     "Afrika": 0,
+     "Amerika": 23,
+     "Oceanien": 23
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 3,
+    "andel_med_matt": "44 % (65 av 148)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren, Försvararen, Geografen: A (övriga ej bedömt). Afrika 0 i kärna 10 och 25.",
+   "osakerhet": "83 av 148 saknar mått."
+  },
+  {
+   "amne": "upptackter",
+   "namn": "Upptäcktsresor",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 8,
+    "plats": "fälten significance, major, top i data/events.json (union: 8 händelser, varav significance 5, major eller top 5); reserv: urval/kernlistor/upptackter.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 131,
+   "n_pa_globen": 124,
+   "balans_fore_pct": {
+    "Europa": 11,
+    "Asien": 22,
+    "Afrika": 10,
+    "Amerika": 20,
+    "Oceanien": 36
+   },
+   "balans_efter_pct": {
+    "Europa": 11,
+    "Asien": 22,
+    "Afrika": 10,
+    "Amerika": 20,
+    "Oceanien": 36
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 25 + fäst",
+    "kvar_pa_globen": 32,
+    "bort": 92,
+    "bort_pct": 74,
+    "balans_pct": {
+     "Europa": 12,
+     "Asien": 12,
+     "Afrika": 22,
+     "Amerika": 19,
+     "Oceanien": 34
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 8,
+    "andel_med_matt": "42 % (55 av 131)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren, Försvararen, Historikern, Geografen: A. Historikern: 5 av 9 europeiska kärnplatser är personkort som dubbletter (Columbus, Magellan, Vasco da Gama); Dias och Ibn Battuta faller.",
+   "osakerhet": "Kategorin rymmer arkeologi (Tutankhamons grav, Laetoli); Oceanien 34 % av kategorin gör \"Europa 11 %\" till en egenhet av gränsdragningen."
+  },
+  {
+   "amne": "sport",
+   "namn": "Sport",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 0,
+    "plats": "fälten significance, major, top i data/events.json (union: 0 händelser, varav significance 0, major eller top 0); reserv: urval/kernlistor/sport.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 122,
+   "n_pa_globen": 122,
+   "balans_fore_pct": {
+    "Europa": 22,
+    "Asien": 29,
+    "Afrika": 19,
+    "Amerika": 19,
+    "Oceanien": 11
+   },
+   "balans_efter_pct": {
+    "Europa": 22,
+    "Asien": 29,
+    "Afrika": 19,
+    "Amerika": 19,
+    "Oceanien": 11
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 25 + fäst",
+    "kvar_pa_globen": 25,
+    "bort": 97,
+    "bort_pct": 80,
+    "balans_pct": {
+     "Europa": 32,
+     "Asien": 24,
+     "Afrika": 12,
+     "Amerika": 20,
+     "Oceanien": 12
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 3,
+    "andel_med_matt": "26 % (32 av 122)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren, Försvararen, Geografen: A (övriga ej bedömt). Nedskäraren: 70 utanför kärna 50 har poäng 0 och väljs av tie-break.",
+   "osakerhet": "Mått för 16 % av händelserna (Wikipedia-språk); sport och nutid gynnas av måttet."
+  },
+  {
+   "amne": "rymden",
+   "namn": "Rymden",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 2,
+    "plats": "fälten significance, major, top i data/events.json (union: 2 händelser, varav significance 2, major eller top 1); reserv: urval/kernlistor/rymden.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 112,
+   "n_pa_globen": 111,
+   "balans_fore_pct": {
+    "Europa": 17,
+    "Asien": 33,
+    "Afrika": 9,
+    "Amerika": 35,
+    "Oceanien": 5
+   },
+   "balans_efter_pct": {
+    "Europa": 17,
+    "Asien": 33,
+    "Afrika": 9,
+    "Amerika": 35,
+    "Oceanien": 5
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 25 + fäst",
+    "kvar_pa_globen": 24,
+    "bort": 87,
+    "bort_pct": 78,
+    "balans_pct": {
+     "Europa": 25,
+     "Asien": 33,
+     "Afrika": 8,
+     "Amerika": 21,
+     "Oceanien": 12
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 5,
+    "andel_med_matt": "41 % (46 av 112)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren, Försvararen, Geografen: A (övriga ej bedömt). Afrika och Oceanien 0 i kärna 10; 92,5 % av åren utan en enda markör redan nu (Försvararen).",
+   "osakerhet": "Vinsten på globen är liten (111 markörer, i de flesta år 0)."
+  },
+  {
+   "amne": "klimat",
+   "namn": "Klimat",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 2,
+    "plats": "fälten significance, major, top i data/events.json (union: 2 händelser, varav significance 1, major eller top 1); reserv: urval/kernlistor/klimat.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 80,
+   "n_pa_globen": 80,
+   "balans_fore_pct": {
+    "Europa": 20,
+    "Asien": 26,
+    "Afrika": 16,
+    "Amerika": 20,
+    "Oceanien": 16
+   },
+   "balans_efter_pct": {
+    "Europa": 20,
+    "Asien": 26,
+    "Afrika": 16,
+    "Amerika": 20,
+    "Oceanien": 16
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 25 + fäst",
+    "kvar_pa_globen": 25,
+    "bort": 55,
+    "bort_pct": 69,
+    "balans_pct": {
+     "Europa": 24,
+     "Asien": 20,
+     "Afrika": 12,
+     "Amerika": 24,
+     "Oceanien": 20
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 5,
+    "andel_med_matt": "26 % (21 av 80)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren, Försvararen, Förhistorikern, Geografen: A (Historikern ej bedömt). Förhistorikern: tidstaket tar IPCC, Kyoto, Montreal, Rio 1992 (38 av 80 kvar). Kärna 25 vore större än mängden med mått.",
+   "osakerhet": "80 händelser; mätningen av alternativet (25 kvar) är mekanisk och ogranskad."
+  },
+  {
+   "amne": "barn",
+   "namn": "Barn och familjeliv",
+   "grupp": "kategori",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 0,
+    "plats": "fälten significance, major, top i data/events.json (union: 0 händelser, varav significance 0, major eller top 0); reserv: urval/kernlistor/barn.csv (mekanisk, ogranskad, används inte)",
+    "anvandning": "bara som ordning i listor (Samtidigt, sök); ingen kärna införs och inget döljs"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 14,
+   "n_pa_globen": 14,
+   "balans_fore_pct": {
+    "Europa": 71,
+    "Asien": 14,
+    "Afrika": 0,
+    "Amerika": 14,
+    "Oceanien": 0
+   },
+   "balans_efter_pct": {
+    "Europa": 71,
+    "Asien": 14,
+    "Afrika": 0,
+    "Amerika": 14,
+    "Oceanien": 0
+   },
+   "alternativ_forkastat": {
+    "namn": "kärna 25 + fäst",
+    "kvar_pa_globen": 14,
+    "bort": 0,
+    "bort_pct": 0,
+    "balans_pct": {
+     "Europa": 71,
+     "Asien": 14,
+     "Afrika": 0,
+     "Amerika": 14,
+     "Oceanien": 0
+    }
+   },
+   "prov": {
+    "max_markorer_vid_ett_ar": 1,
+    "andel_med_matt": "29 % (4 av 14)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren, Försvararen, Geografen: A (kategorin undantas från varje mekanik; 14 händelser, 71 % Europa, ingen före 1800, ingen i Afrika eller Oceanien: lucka, inte urvalsfråga).",
+   "osakerhet": "Inget mått att tala om (4 av 14 har poäng, 1 har Wikipedia-mått)."
+  },
+  {
+   "amne": "riken",
+   "namn": "Riken (data/empires)",
+   "grupp": "ovrigt",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 0,
+    "plats": "ingen; regeln minst 200 år eller nämnd (327 av 742 kvar) prövad i u2 och förkastad",
+    "anvandning": "inget urval"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 742,
+   "n_pa_globen": 742,
+   "balans_fore_pct": {
+    "text": "742 grupper efter huvudstad: Europa 124, Asien 312, Afrika 112, Amerika 47, Oceanien 15, okänd 132 (huvudstad saknas)"
+   },
+   "balans_efter_pct": {
+    "text": "oförändrat"
+   },
+   "alternativ_forkastat": {
+    "namn": "minst 200 år eller nämnd",
+    "kvar": 327,
+    "bort": 415,
+    "balans": "Afrika 112 till 29, Amerika 47 till 20, Oceanien 15 till 2 (u2, huvudstadsmetoden); geografens etikettpunkt-metod: Oceanien 12 av 13 efter 1945 faller"
+   },
+   "prov": {
+    "andel_med_matt": "0 av 742 har wikidata på gruppen",
+    "filstorlek": "7,9 MB, laddas först när året närmar sig (js/layers/areas.js:55-65, SETT)",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren: A. Försvararen: A. Historikern: A (regeln tar Akkad 199 år, Kushan 194, Ashanti 195 på tumbredd; alla 62 handmatchade Vital-4-riken finns). Geografen: A (regeln stryker Bolivia, Belgien, Kanada, nästan alla nya stater utanför Europa). Förhistorikern: ej bedömt.",
+   "osakerhet": "Rikesmått saknas helt (ingen yttre rangordning). Världsdel efter huvudstad saknas för 132 grupper; geografens etikettpunkt ger andra siffror. Cliopatria-tröskeln (5000 km2, 50 år) kan förklara luckor (Oceanien före 1791): GISSAT."
+  },
+  {
+   "amne": "lager",
+   "namn": "Kartlager (22)",
+   "grupp": "ovrigt",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 8,
+    "plats": "förvalet slår redan på 8 lager (SETT); övriga ligger bakom \"Fler val\" (fas 0)",
+    "anvandning": "ingen ny lista"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 22,
+   "n_pa_globen": 22,
+   "balans_fore_pct": {
+    "text": "ej tillämpligt (lager är inte händelser)"
+   },
+   "balans_efter_pct": {
+    "text": "ej tillämpligt"
+   },
+   "alternativ_forkastat": {
+    "namn": "C för de 13 lager som turer, teman, förval och ögonblick inte hänvisar till",
+    "bort": 13,
+    "skal": "måttet mäter fel: lagren ritar egna datamängder (ögonblick 188 händelser, platser 105); Istidens kust används av spridningslagret (js/layers/spread.js:54-56, SETT)"
+   },
+   "prov": {
+    "andel_med_matt": "inget mått",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren: A (kandidater för C kräver bild). Försvararen: A (hans fynd 014 vederlägger \"0 hänvisningar\"). Geografen: A (geografiskt balanserade; Upptäcktsvyn uttryckligen europeisk). Historikern, Förhistorikern: ej bedömt.",
+   "osakerhet": "Om de 13 lagren tillför något går inte att bedöma utan bild: ej provat. Lagerkritikerns och grafikkritikerns utslag avgör, inte det här."
+  },
+  {
+   "amne": "bildlager",
+   "namn": "Bildlager (12, 619 skivor, 167 MB)",
+   "grupp": "ovrigt",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 0,
+    "plats": "ingen",
+    "anvandning": "inget urval"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 12,
+   "n_pa_globen": 12,
+   "balans_fore_pct": {
+    "text": "skivor per världsdel i kartbottnarna: Europa 88, Afrika 55, Asien 50, Amerika 39, Oceanien 11 (u6); 42 av 45 europeiska landsplatser har terrängskiva mot 8 av 14 i Oceanien"
+   },
+   "balans_efter_pct": {
+    "text": "oförändrat"
+   },
+   "alternativ_forkastat": {
+    "namn": "C för skogsgrunden (69,7 MB) och/eller hela de två grundkartorna (155 MB, 93 % av vikten)",
+    "skal": "kandidat, men bara grafikkritikern kan bedöma vad den tillför på bild; inte avgjort här"
+   },
+   "prov": {
+    "andel_med_matt": "inget mått",
+    "granskad_lista": "nej"
+   },
+   "experter_invande": "Nedskäraren: A, skogsgrunden första C-kandidat. Försvararen: A (Istidens kust används). Geografen: A; om något ska bort är det bottnarnas dubblering, sist Skog förr; fyll hellre de 38 saknade länderna. Historikern, Förhistorikern: ej bedömt.",
+   "osakerhet": "Att grundkartorna laddas per plats och inte vid start är GISSAT (filerna ligger per plats). Ortelius-passningens noggrannhet mättes inte. Vad lagren tillför visuellt är ej provat. Vikten för terrängbottnen skiljer: Nedskäraren 84,9 MB, Geografen 122 MB (ej avstämt)."
+  },
+  {
+   "amne": "turer",
+   "namn": "Turer (33 i index, 38 turfiler, 21 med lektionsplan, 312 steg)",
+   "grupp": "ovrigt",
+   "utslag": "B",
+   "karnlista": {
+    "antal": "ca 9-12 (väljs för hand)",
+    "plats": "finns inte än; skapas av historiker, ska täcka minst en tur per världsdel och minst en tur utanför Europa med lektionsplan (Han, Songhai, Aztek, Inka finns). Nedskärarens mekaniska startrad (u2_ovrigt.json) används inte: den lägger 10 av 38 turfiler om Asien, Afrika, Amerika och Stilla havet bakom \"Fler turer\"",
+    "anvandning": "startrad överst, resten en knapptryckning bort; ingen tur raderas, ingen länk bryts"
+   },
+   "forsvinner": "inget (ingen tur raderas; 0 av 38 turfiler)",
+   "n_i_data": 38,
+   "n_pa_globen": 38,
+   "balans_fore_pct": {
+    "text": "turstegens händelser: Europa 47 % mot 32 % i datan; 31 % krig mot 15 %"
+   },
+   "balans_efter_pct": {
+    "text": "ej beräknad: förutsätter att raden är vald. Krav: ingen världsdel under 1 tur; Europa högst 4 av 9 (mål, GISSAT värde)"
+   },
+   "alternativ_forkastat": {
+    "namn": "Nedskärarens regel (lektionsplan + minst 4 världsdelar via händelse-id)",
+    "skal": "räknar händelse-id, och rikestur har 0-5 id; tre av nio i hans rad har Sverige eller Norden i titeln"
+   },
+   "prov": {
+    "andel_med_matt": "mått tunt för turer (6 turer har högst 1 händelse-id)",
+    "mattlig_nodvandighet": "turlistan 2 052 px mot 686 synliga (fas 0, UPPMÄTT)",
+    "granskad_lista": "nej, tills historiker valt"
+   },
+   "experter_invande": "Nedskäraren: B med mekanisk startrad. Försvararen: bara ordning, inget döljs, och aldrig med hans regel. Geografen, Historikern, Förhistorikern: ej bedömda för turer.",
+   "osakerhet": "Enda ämnet där utslaget är B, och det bärs inte av måttstocken utan av en uppmätt listlängd och en handplockad rad. Om befintligt \"Fler val\"-mönster kan återanvändas utan ny kod är ej provat (ingen webbläsare). Försvararen anser att inget ska döljas: öppet."
+  },
+  {
+   "amne": "visstedu",
+   "namn": "Visste du?-kort (106)",
+   "grupp": "ovrigt",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 106,
+    "plats": "data/funfacts.json (alla 106 är redan kärnan)",
+    "anvandning": "korten är sajtens idé och bestämmer fästen; de rangordnas inte"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 106,
+   "n_pa_globen": 106,
+   "balans_fore_pct": {
+    "text": "14 kort har alla händelser i en världsdel, 92 i minst två, 5 i minst tre; kort per kategori: civilisationer 46, kultur 35, vetenskap 24, religion 15, upptäckter 15, ekonomi 10, sport 8, natur 7, människan 6, rymden 5, hälsa 4, krig 3, katastrofer 3, klimat 2, barn 0"
+   },
+   "balans_efter_pct": {
+    "text": "oförändrat"
+   },
+   "alternativ_forkastat": {
+    "namn": "korten som yta under en kärna",
+    "skal": "vid kärna 25 är bara 38 av 106 kort hela; 29,6 % av händelserna bakom korten har poäng 0 (Försvararen)"
+   },
+   "prov": {
+    "andel_med_matt": "58 av 196 händelser (29,6 %) har 0 poäng utan K4",
+    "granskad_lista": "redaktionen"
+   },
+   "experter_invande": "Nedskäraren: A (luckor i krig, katastrofer, klimat, barn). Försvararen: A, tyngsta skälet: måttet ser inte det som gör korten värda att visa (samtidighet). Övriga: ej bedömda.",
+   "osakerhet": "Luckor snarare än överskott: kort för krig (3), katastrofer (3), klimat (2) och barn (0) är datafrågor, inte urval."
+  },
+  {
+   "amne": "textmangd",
+   "namn": "Textmängd (sammanfattningar, källnoter, berättelser)",
+   "grupp": "ovrigt",
+   "utslag": "A",
+   "karnlista": {
+    "antal": 0,
+    "plats": "ingen",
+    "anvandning": "texterna kortas inte"
+   },
+   "forsvinner": "inget",
+   "n_i_data": 189990,
+   "n_pa_globen": 189990,
+   "balans_fore_pct": {
+    "text": "189 990 ord i svenska sammanfattningar, median 43 ord, p90 58, max 103 (en över 100); källnoter 87 224 ord i 2 037 händelser; berättelser 17 558 ord i 53"
+   },
+   "balans_efter_pct": {
+    "text": "oförändrat"
+   },
+   "alternativ_forkastat": {
+    "namn": "korta sammanfattningarna till första meningen",
+    "skal": "sparar 38 % av orden men ändrar fakta; källnoterna (\"Källorna skiljer sig\") krävs av källpolicyn"
+   },
+   "prov": {
+    "andel_med_matt": "ej tillämpligt",
+    "granskad_lista": "ej tillämpligt"
+   },
+   "experter_invande": "Nedskäraren och Försvararen: A (problemet är antal, inte längd). Övriga: ej bedömda.",
+   "osakerhet": "Att läsa allt = ca 16 timmar vid 200 ord per minut: tempot är GISSAT. Om källnoterna visas uppfällda eller hopfällda är ej provat. Språkgranskarna (k15, k16) bedömer ordens kvalitet, inte mängd."
+  }
+ ],
+ "experter_invande_samlat": [
+  "Följt: Försvarare, Historiker och Geograf landar i A för alla sina ämnen och Förhistorikern i A utom religion och kultur efter 500; Nedskärarens slutförslag (B50 i sex ämnen, A i nio) förkastas alltså helt av tre och delvis av en. Han säger själv att C inte går att försvara (fynd 002) och att måttet inte bär de nio små (fynd 004).",
+  "Följt: Nedskärarens \"trängsel är störst i nya tider\" (2 mot 224 per fönster) bygger på ett fast ±10-årsfönster som han själv märkte GISSAT; Försvararens exakta-år-modell (49 median, högst 81) reproducerar webbläsarens 68 och 80.",
+  "Följt: Historikern, ingen kärna för krig före en handbyggd enhetstabell; ingen kärna före granskad golvlista; Geografen, bestäm \"balans\" från yttre bas (landyta, befolkning), inte från datans egen andel (bal() bevarar index Europa 3,3-4,3 mot 4,1 i dag).",
+  "Inte följt: Förhistorikern föreslog B för religion och kultur efter 500 med granskad fäst per världsdel och epok. Här A: ingen sådan granskad fäst finns, trängsel saknas (högst 13 respektive 21 markörer vid ett år) och 34 filer kontrollerar synlighet (Försvarare fynd 011).",
+  "Inte följt: Geografen ville ha civilisationer som \"B bara som sortering\". Sorteringen (top, major, övriga) finns redan; sortering utan döljning är A i den här definitionen.",
+  "Inte följt: Nedskäraren (B för turer med mekanisk startrad). Följt i sak (B för turer), men med handplockad rad, enligt Försvararen, som annars ville ha bara ordning."
+ ],
+ "osakerhet": [
+  "Ingen webbläsare och ingen bild i den här rollen: hur 70-80 markörer (modell; sajtens egen fönsterkurva ger upp till 212 synliga med blekning) ser ut på globen, särskilt på 400 px och med 28 px stora markörer (k2-014), är ej provat. Utslaget A betyder att bevisbördan för att minska inte uppfylls, inte att trängsel är bevisat obefintlig.",
+  "Rörelse och bildfrekvens går inte att bedöma i programvaru-GL i molnet.",
+  "Måttstocken täcker bara 1 886 av 4 365 händelser (43 %); 2 369 av 3 893 markörer på globen har poäng 0. Alla alternativsiffror (blandning, tak, kärna) är räknade på detta skeva mått och är därför bara siffror om vad som skulle ha tappats, inte om vad som är viktigast.",
+  "Världsdel räknas ur händelsens koordinat (region()); 142 av 4 364 händelser byter världsdel med Natural Earth, 118 av dem avsiktliga gränsfall (Ryssland, Turkiet, Cypern, Hawaii).",
+  "100 av 1 595 Wikidata-id kunde inte hämtas (429); kön, dödstal och religionsfördelning vilar delvis på heuristik eller sekundärkällor (Wikipedia-listor, Vital articles).",
+  "Utslaget gäller händelsernas synlighet, inte kvaliteten: fel i data (Kubakrisen i civilisationer, personer och dubbletter, 38 delade Wikidata-id) och luckor (22 av 40 dödligaste krig utan enhet) kvarstår."
+ ],
+ "siffror_beraknade": [
+  "Alla antal per kategori, på globen (3 893), världsdelsandelar före och efter alternativ, significance, major, top och unionen (590): räknade ur data/events.json och urval/u2_faller.csv med skripten f2/skript-u7-utslag/01_siffror.py (kontroll: summan 3 893 och 4 365 stämmer med u1, u2 och u3).",
+  "Kvarvarande och bortfallna händelser i kärna 25 och 50, blandning, tidstak: ur u2_faller.csv (mekanisk, Nedskärarens kolumner).",
+  "Markörer vid ett exakt år, median 49, p90 64, högst 81 (år 1350), högst per kategori: Försvararens modell (u3 02b_exakt_ar.py, 13_kategori_exakt.py), kontrollerad mot k2:s webbläsarmätning, 68 mot 68 och 79 mot 80.",
+  "Krig 283 enheter (66 paraplyer, 217 fristående): u1/u2-skript; 66 paraplyer ur krig-enheter.csv.",
+  "Europas andel 8 % av landytan och 9,7 % av befolkningen (Geografen, Natural Earth 1:50m)."
+ ],
+ "siffror_uppskattade": [
+  "Fönsterbredd ±10 år (Nedskärarens trängselmått): GISSAT, och vederlagt som bas.",
+  "Läsetid 15,8 timmar (200 ord per minut): GISSAT tempo.",
+  "Kön i personkärnor (Historiker: 35 % kvinnor via svensk text; Geograf: 36 % via Wikidata P21): heuristik respektive delvis hämtat.",
+  "Religionsfördelning, Wikipedias dödstalslista och Vital articles-matchningen: sekundärkälla, handmatchat (Historikern), inte källa för appen.",
+  "Mål för turernas startrad (ca 9-12 turer, Europa högst 4 av 9): mitt förslag, inte mätt.",
+  "Att grundkartorna laddas per plats och inte vid start: GISSAT."
+ ],
+ "ej_provat": [
+  "Utslag på bild (före och efter) på dator och 400 px.",
+  "Rörelse och bildfrekvens.",
+  "Sidvisningar, inkommande länkar, Google Trends, utländska läroplaner som alternativt mått (u1: ej provat).",
+  "Granskad kärnlista av historiker, geograf och förhistoriker (ingen lista är granskad; de tre prövade de mekaniska listorna).",
+  "Vad lager och bildlager tillför på bild.",
+  "Om \"Fler val\"-mönstret kan återanvändas för \"Fler turer\" utan ny kod."
+ ],
+ "omprovning_villkor": [
+  "Ett A kan bli B först när V1-V4 alla uppfylls för ämnet: (1) en mätning i webbläsare visar att antalet synliga markörer är ett verkligt problem på 400 px och dator, (2) måttet täcker minst hälften eller ersätts av en handbyggd golvlista, (3) världsdel och cell hålls med golv per cell och inte med tak, (4) historiker och geograf har granskat exakt den lista som ska gälla.",
+  "Krig: dessutom en handbyggd enhetstabell (Förintelsen, Hundraårskriget, Kinesiska inbördeskriget, Balkankrigen m.fl.), med öppnad källa per ny paraply och världsdel per krig ur kriget, inte en koordinat.",
+  "Människans ursprung, förhistoria, urfolk, seder och kvinnotema: aldrig mekaniskt urval (Förhistorikern)."
+ ],
+ "tar_bort_tva": [],
+ "tar_bort_tva_kommentar": "Utslaget lägger inte till något: A rör ingenting. B för turer omordnar en befintlig lista och återanvänder, om det går, befintligt \"Fler val\"-mönster (ej provat), så ingen ny funktion tillkommer. Skulle det kräva ny kod gäller regeln: ta bort två saker (kandidater, inte avgjorda här: den ena av de två knapparna Samtidigt och Händelser, k2-interaktion-005, och ett av de tio namnen på Källor, k11-007) eller stanna på A.",
+ "filer": [
+  "(arbetsmapp, ej incheckad) urval/utslag.md",
+  "(arbetsmapp, ej incheckad) urval/utslag.json",
+  "(arbetsmapp, ej incheckad) urval/u7_siffror.json",
+  "(arbetsmapp, ej incheckad) urval/u7_karna25_fast_per_kategori.json",
+  "(arbetsmapp, ej incheckad) skript-u7-utslag/01_siffror.py",
+  "(arbetsmapp, ej incheckad) skript-u7-utslag/02_skriv.py"
+ ]
+}

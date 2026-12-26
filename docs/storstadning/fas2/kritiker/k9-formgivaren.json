@@ -1,0 +1,241 @@
+{
+ "fynd": [
+  {
+   "id": "k9-formgivaren-001",
+   "titel": "Formspråket har ingen regel: samma sak ritas på 16, 41 eller 30 olika sätt",
+   "allvar": 1,
+   "omrade": "Formspråk, tokens",
+   "art": "uppmätt",
+   "beskrivning": "Egen mätning av css/style.css (6 725 rader, skript matt_css.py): 16 frame-klasser för faktarutan, 30 olika px-värden i font/font-size, 32 olika border-radius-värden, 56 olika box-shadow, 140 hexvärden, 146 CSS-variabler, 41 selektorer med btn/button/chip/pill i namnet, 12 stäng-selektorer. Typsnittsfamiljen mono används 240 gånger av 500, alltså mest av alla trots att den bara borde bära siffror. Tre ikonfamiljer (ikonbladet, kategoriikoner med fast färg, textsymboler). Mina siffror stämmer med k4 utom typstorlekarna (30 mot 36: min regex tar bara font/font-size i px). Före-sidan (skisser/fore.html) visar det som en sida: samma kort i sex ramar, fem knappformer, sex stäng-varianter, 30 storlekar, 15 kategorifärger.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-matt-css.txt",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-fore-blad.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-fore-dator.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-fore-mobil.png",
+    "(arbetsmapp, ej incheckad) skisser/fore.html"
+   ],
+   "forslag": "Välj ETT formspråk och skriv det som tokens (fem storlekar, två radier, en skugga, högst tio ytfärger) i stället för att rätta enskilda klasser. Tre riktningar föreslås nedan (A, B, C); min rekommendation är A, med B som alternativ om skolsal och projektor väger tyngst.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k9-formgivaren-002",
+   "titel": "Riktning A, Observatoriet rensat: behåll mörkt och mässing, men en komponent per roll",
+   "allvar": 2,
+   "omrade": "Formspråk, riktning A",
+   "art": "sett",
+   "beskrivning": "Princip: samma stil som i dag, men med en regel per sak. Mörkblå panel, mässing som enda accent, Fell för rubriker, Instrument Sans för all text, IBM Plex Mono bara för siffror (årtal, tidsskala). Typskala 14/16/20/28 plus årtalet (56); 12 px försvinner. Färgsystem: 4 ytor, 2 textfärger, 2 mässingstoner, 8 kategorifärger; uppmätt kontrast text/panel 13,0:1, dämpad text 6,6:1, mässing 8,4:1, natt på mässing 9,2:1, kantlinje 3,5:1. Knappar: primär (mässing, pill), sekundär (kantad pill), text (understruken), en ikonknapp (cirkel); alla minst 44 px (uppmätt i skissen, 0 under 44 px på både 400 och 1000 px). Ett kort: mörk panel, 8 px hörn, en linje, en skugga; tidsåldern står som text, inte som ram. Ikoner: ikonbladet (1,5 px, runda ändar) och åtta kategorisymboler; 3D-figurer och AI-bilder bort. Skiss: skisser/a-observatoriet.html. Provat i skissen: ingen sidoscroll vid 400 px (scrollWidth 400/400), tabb når alla 12 knappar med synlig fokusring (2 px mässing), 0 konsolfel.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-a-observatoriet-dator.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-a-observatoriet-mobil.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-a-observatoriet-blad.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-kontrast.txt",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-matt.json",
+    "(arbetsmapp, ej incheckad) skisser/a-observatoriet.html"
+   ],
+   "forslag": "Genomför A: (1) ta bort de 16 ramvarianterna och deras färgvariabler, (2) slå ihop knappar till fyra och stäng till en, (3) tvinga typskalan och låt mono bara gälla siffror, (4) ersätt 56 skuggor och 32 radier med variabler, (5) ta bort 3D-figurer och AI-bilder. Lägst risk: ser fortfarande ut som Historia-globen, mest av arbetet är att ta bort kod. Kostnad (gissat): mellan en och två veckor för CSS, kort och knappar; ingen ändring av arkitekturen.",
+   "tar_bort_tva": [
+    "De 16 frame-klasserna i faktarutan (css/style.css rad 3079-3163) och deras cirka 40 färgvariabler",
+    "De cirka 12 stäng-klasserna och cirka 35 av 41 knappklasserna, ersatta av fyra komponenter"
+   ]
+  },
+  {
+   "id": "k9-formgivaren-003",
+   "titel": "Riktning B, Atlasbladet: ljus tryckt kartblad med bläck och rubricerat rött",
+   "allvar": 2,
+   "omrade": "Formspråk, riktning B",
+   "art": "sett",
+   "beskrivning": "Princip: appen är ett tryckt kartblad, inte ett observatorium. Papper (#f4ecd8) som bakgrund, bläck (#22190c) som text, rubricerat rött (#9c2a1e, finns redan som --rubric) som enda accent. Globen blir en planschkarta: ljusblått hav, papper som land, hårfin bläcklinje, kustlinjer. Typsnitt: Fell för titlar, Instrument Sans för allt annat inklusive årtalet (som i dag, #4211); Plex Mono tas bort helt, siffror står tabulära i Instrument Sans (provat: tabulära siffror stöds, 1111 och 0000 är lika breda). Knappar: kantad ruta 3 px hörn (sekundär), bläckfylld (vald), röd (primär). Kort: papper-2, 1,5 px bläckram, hård skugga (en skugga); samma kort för alla tidsåldrar. Ikoner: samma ikonblad men med fyrkantiga ändar och 1,75 px linje (gravyr). Kategorisymboler: 8, mörka färger valda för papper (lägsta kontrast 3,9:1 mot papper; minsta ΔE 32,5 normalt, 21,3 deuteranopi). Uppmätt kontrast: bläck/kort 13,2:1, dämpad 6,5:1, rött 5,8:1, vit på rött 7,1:1, papper på bläck 14,7:1, kantlinje 4,5:1. Skiss: skisser/b-atlasbladet.html; ingen sidoscroll vid 400 px, 0 knappar under 44 px, fokusring 2 px röd på alla 12 knappar. Fördel (gissat): läsbart i ljus skolsal och på projektor, passar affischen och en tryckt fysisk glob. Nackdel: byter ytsystem; DasKrokodil har uttryckligen sagt att mörkt tema var avsiktligt (CLAUDE.md, Utseende), och kartlagrens egna paletter (odling, zoner, skog, biom, istid) är avstämda mot mörkt hav.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-b-atlasbladet-dator.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-b-atlasbladet-mobil.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-b-atlasbladet-blad.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-kontrast.txt",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-kategorifarger-sok2.txt",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-matt.json",
+    "(arbetsmapp, ej incheckad) skisser/b-atlasbladet.html"
+   ],
+   "forslag": "Genomför B bara om DasKrokodil vill ha skol- och projektorläge som huvudsak. Kräver: ny kartbotten och ny färgsättning av alla lager, ny kontrastmätning, ny gränssnittspalett. Kostnad (gissat): två till fyra veckor, mest för kartlager och omritning av canvasen (4096x2048), eftersom varje lagerpalett måste prövas mot ljust hav.",
+   "tar_bort_tva": [
+    "IBM Plex Mono (fyra fontfiler i fonts/ och alla 240 användningar i CSS)",
+    "Det mörka observatorietemat: mässingspaletten och de cirka tio egna kartpalettsystemen (32 färgvariabler) slås ihop till ett ljust system"
+   ]
+  },
+  {
+   "id": "k9-formgivaren-004",
+   "titel": "Riktning C, Tyst text: ett typsnitt, nästan inga linjer, ord i stället för ikoner",
+   "allvar": 3,
+   "omrade": "Formspråk, riktning C",
+   "art": "sett",
+   "beskrivning": "Princip: minst möjligt gränssnitt, kartan och tidslinjen bär allt. Mörk som i dag, men ett enda typsnitt (Instrument Sans, vikt 400/500/600; Fell och Plex Mono tas bort, sex av åtta fontfiler) och en enda form (pill 999 och kort med 12 px hörn). Huvudmenyn är fyra textflikar utan ram; vald flik har en mässingslinje. Fyllda piller bara för primär och vald. Ikoner bara för spela, stäng och de åtta kategorisymbolerna; resten är ord. Skiss: skisser/c-tyst-text.html; ingen sidoscroll vid 400 px, 0 knappar under 44 px, 0 konsolfel. Uppmätta risker: (1) flikraden (Samtidigt, Händelser 31, Turer, Meny, språk) behöver 350 px på svenska, 335 engelska, 381 tyska, 443 franska och 495 spanska, men bara 368 px finns vid 400 px: på spanska och franska bryts raden, som skissen inte löser; (2) tonknappens botten mot bakgrunden är 1,25:1, långt under 3:1 för komponentgräns (etiketten får identifiera knappen, men det är sämre än dagens kantade knappar, #406); (3) en användare kan ta borderlösa knappar för text (gissat, ej provat med människor). Gissat: appen tappar mycket av det observatoriekaraktär DasKrokodil gillar.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-c-tyst-text-dator.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-c-tyst-text-mobil.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-c-tyst-text-blad.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-matt.json",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-kontrast.txt",
+    "(arbetsmapp, ej incheckad) skisser/c-tyst-text.html"
+   ],
+   "forslag": "Prova C som experiment på en gren bara om riktning A i praktiken blir för tungt att underhålla; annars inte. Om den väljs: lös flikraden för es/fr (två rader eller kortare ord) och behåll en kantlinje på kontrollerna.",
+   "tar_bort_tva": [
+    "IBM Plex Mono och IM Fell English (sex fontfiler)",
+    "Alla kantlinjer på knappar och chips samt ikonerna i huvudmenyn, Teman och Turer"
+   ]
+  },
+  {
+   "id": "k9-formgivaren-005",
+   "titel": "Gemensam grund i alla riktningar: åtta kategorigrupper, ett kort, en bildregel",
+   "allvar": 2,
+   "omrade": "Formspråk, gemensamt",
+   "art": "uppmätt",
+   "beskrivning": "Tre saker är lika i A, B och C och bör göras oavsett val. (1) Åtta färggrupper för visning (natur och klimat; människan; riken och makt; krig och katastrofer; tro, kultur och sport; vetenskap och rymd; resor och handel; hälsa och familj) i stället för 15 färger. Det är en visningsgruppering, 15 kategorier i datan kan finnas kvar; en ändring av kategorierna kräver ändå DasKrokodils ok. Uppmätt (färgblindsimulering Machado, ΔE76, skript farg.py och sok_farger2.py): dagens 15 färger har minsta skillnad 15,6 normalt och 8,9 vid deuteranopi; mina åtta för mörk bakgrund har 40,3 och 27,1; för ljus bakgrund 32,5 och 21,3. Symbolen är fortfarande andra kodningen. (2) Ett faktakort för alla tidsåldrar. (3) Bara riktiga bilder med källa (Bastiljen-bilden i skisserna är public domain, images/events/stormningen-av-bastiljen.webp, källa commons-bild-stormningen-av-bastiljen); inga AI-bilder och inga 3D-figurer. Källpolicyn bevaras: i alla skisser visas Källor (2) och Källkontrollerad på kortet, texten är ur appens egen data (data/handelser/1500-1799.json).",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-kategorifarger-sok.txt",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-kategorifarger-sok2.txt",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-fore-blad.png",
+    "(arbetsmapp, ej incheckad) skisser/fore.html"
+   ],
+   "forslag": "Besluta de tre punkterna separat från valet av riktning. Åtta färggrupper kräver DasKrokodils ok och en ny teckenförklaring (45 symboler i dag enligt k1).",
+   "tar_bort_tva": [
+    "De sju kategorifärger som slås ihop (15 blir 8)",
+    "33 AI-illustrationer ur images/events och data (se k4-formsprak-002)"
+   ]
+  },
+  {
+   "id": "k9-formgivaren-006",
+   "titel": "Sidhuvudets knappar är 36 px och mono tar över texten: dagens utseende klarar inte egna regler",
+   "allvar": 3,
+   "omrade": "Knappar, text",
+   "art": "uppmätt",
+   "beskrivning": "I den efterbildade före-sidan har 14 av 14 knappar på dator och 12 av 12 på mobil mindre än 44 px (36 px höga; efterbildade mått från skärmbilderna, inte kodens egna), medan alla knappar i A, B och C är minst 44x44 px (uppmätt med getBoundingClientRect, skript ta.js). Fas 0 mätte dessutom 14 av 33 kontroller under 44 px i den riktiga appen på mobil. Typstorlek: före-sidan använder 12 px mono på etiketter; skisserna har 14 px som minsta, förutom 6 px i SVG-markörernas siffror (dekor i globen, inte löptext).",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-matt.json",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-fore-mobil.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-a-observatoriet-mobil.png"
+   ],
+   "forslag": "Gör 44 px till knappregeln i tokens och 14 px till minsta textstorlek. Markörsiffror på globen bör prövas separat (6 px i skissen är för litet om de ska läsas).",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k9-formgivaren-007",
+   "titel": "Det som inte är provat: rörelse, riktig GPU, riktiga användare, övriga språk",
+   "allvar": 4,
+   "omrade": "Förbehåll",
+   "art": "gissat",
+   "beskrivning": "Skisserna är statiska HTML/SVG-sidor med en glob projicerad ur data/land.json (Natural Earth, public domain) och inga rörelser. Ej provat: övergångar och animationer, bildfrekvens (programvaru-GL i molnet), riktiga telefoner, projektor, användartest av borderlösa knappar (C) och ljus kartbotten (B), tyska/franska/spanska etiketter i sidhuvudet i A och B (bara C:s fliktext är mätt), skärmläsare, färgblindhet med människor, tryck av affisch i B. Kategorifärgerna är framtagna med ett slumpsökande skript (sok_farger2.py) och bedömda med ΔE76, inte med en riktig färgblinds blick. Kostnadsuppskattningarna (veckor) är gissningar.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-kategorifarger-sok2.txt",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-matt.json"
+   ],
+   "forslag": "Innan val: låt DasKrokodil titta på de tre skisserna på en riktig telefon och en projektor; prova sedan den valda riktningen på en gren med 2 till 3 skärmar (sidhuvud, faktakort, Lager) innan allt görs om.",
+   "tar_bort_tva": []
+  }
+ ],
+ "tackning": [
+  {
+   "yta": "Hela nuläget som formspråk (före-sida)",
+   "bedomt": "16 ramar, 30 storlekar, 32 radier, 56 skuggor, 140 hexvärden, knapp- och stängvarianter, ikonfamiljer, 15 kategorifärger",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-matt-css.txt",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-fore-blad.png"
+   ]
+  },
+  {
+   "yta": "Sidhuvud och huvudmeny, dator 1000x640",
+   "bedomt": "layout, knappar, årtal, i alla fyra sidor",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-fore-dator.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-a-observatoriet-dator.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-b-atlasbladet-dator.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-c-tyst-text-dator.png"
+   ]
+  },
+  {
+   "yta": "Sidhuvud och huvudmeny, mobil 400x800",
+   "bedomt": "ingen sidoscroll (scrollWidth 400), knappstorlek, radbrytning",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-fore-mobil.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-a-observatoriet-mobil.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-b-atlasbladet-mobil.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-c-tyst-text-mobil.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-matt.json"
+   ]
+  },
+  {
+   "yta": "Faktakortet (Bastiljen) med källrad",
+   "bedomt": "ett kort per riktning, källa och status kvar",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-a-observatoriet-dator.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-b-atlasbladet-dator.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-c-tyst-text-dator.png"
+   ]
+  },
+  {
+   "yta": "Tidskontroller och tidslinje",
+   "bedomt": "knappar, rail, markörer, etiketter, mobilens förenklade rad",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-a-observatoriet-mobil.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-b-atlasbladet-dator.png"
+   ]
+  },
+  {
+   "yta": "Komponentblad: knappar, stäng, ikoner, typskala, färger, kategorisymboler",
+   "bedomt": "en uppsättning per riktning",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-a-observatoriet-blad.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-b-atlasbladet-blad.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-c-tyst-text-blad.png"
+   ]
+  },
+  {
+   "yta": "Kontrast (WCAG) och färgblindhet",
+   "bedomt": "14 kontrastpar och kategorifärger i tre varianter",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-kontrast.txt",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-kategorifarger-sok.txt",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-kategorifarger-sok2.txt"
+   ]
+  },
+  {
+   "yta": "Tangentbord",
+   "bedomt": "tabb genom 12 till 14 knappar, fokusring synlig, i alla fyra sidor",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-matt.json"
+   ]
+  },
+  {
+   "yta": "Språkbredd i huvudmenyn (C)",
+   "bedomt": "fem språk, 16 px vikt 500, tabulära siffror stöds",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-matt.json"
+   ]
+  },
+  {
+   "yta": "Globens och kartans färg",
+   "bedomt": "tre globutseenden (mörk A/C, ljus B) med riktig kartdata",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-a-observatoriet-dator.png",
+    "(arbetsmapp, ej incheckad) bevis/k9-formgivaren-skarm-b-atlasbladet-dator.png"
+   ]
+  }
+ ],
+ "provat": [
+  "Mätning av css/style.css (matt_css.py): 16 ramar, 30 storlekar, 32 radier, 56 skuggor, 140 hexvärden, 41 knappselektorer, 12 stäng-selektorer",
+  "Fyra skisser (före, A, B, C) i Chromium (Playwright), 1000x640 och 400x800, full sida",
+  "scrollWidth mot clientWidth på 400 och 1000 px (inga sidoscroll)",
+  "getBoundingClientRect på alla knappar i skisserna (44 px)",
+  "Tabb genom 16 steg per skiss med fokusringens stil",
+  "WCAG-kontrast för 14 par och ΔE76 med Machado-simulering (deuteranopi, protanopi) för kategorifärger",
+  "Etikettbredd i fem språk för C:s flikrad, tabulära siffror i Instrument Sans",
+  "Konsol: 0 fel i alla åtta sidvisningar"
+ ],
+ "ej_provat": [
+  "Rörelse och bildfrekvens (programvaru-GL i molnet)",
+  "Riktig telefon, projektor, utskrift",
+  "Användartest (borderlösa knappar i C, ljus karta i B)",
+  "Hur riktningarna ser ut med riktiga lager, teman, turer och lektioner (bara sidhuvud, kort, tidslinje är skissade)",
+  "Tyska, spanska och franska i sidhuvudet för A och B",
+  "Skärmläsare",
+  "Kartlagrens paletter mot ljust hav (B): bedömt bara som kostnad, inte provat"
+ ],
+ "utslag": "Tre riktningar för ett enhetligt formspråk, med körbara skisser. Nuläget saknar regel (16 ramar, 30 storlekar, 32 radier, 56 skuggor, 41 knappselektorer). Rekommenderat: A (behåll mörkt och mässing, en komponent per roll), som är minst riskabelt och mest handlar om att ta bort kod; B (ljust atlasblad) om skolsal och projektor ska väga tyngst, men byter ytsystem och kräver omritad karta; C (ett typsnitt, nästan inga linjer) är mest radikalt och har uppmätta problem för spanska och franska och för kontrastgränser. Inget är rättat eller bortplockat. Rörelse, riktig GPU och användartest är inte bedömda."
+}

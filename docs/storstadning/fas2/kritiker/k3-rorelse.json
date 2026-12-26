@@ -1,0 +1,359 @@
+{
+ "fynd": [
+  {
+   "id": "k3-rorelse-001",
+   "titel": "Animationsrutan på mobil: texten täcker rörelsen",
+   "allvar": 2,
+   "omrade": "Animationer (126), mobil 400x800",
+   "beskrivning": "När en animation spelas på 400x800 tar rutan med klocka, steg-text, \"Illustration, inte skalenlig\", källistan och knapparna ungefär 55 procent av skärmen. Själva scenen får de övre ca 35 procent, delvis under sidhuvudet och provmärkningen. På Halley, Leoniderna, Tunguska, Krakatau, Tjernobyl, Goddard, Challenger, Wright och Apollo är det samma bild: en textvägg med en liten karta ovanför. I Platt karta och liggande telefon (800x380) gick animationen att fortsätta men jag bedömde inte läsbarheten där. Mobilen är enda skärmen som räknas i golvet, så det här avgör om rörelsen alls syns.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-montage-himlakroppar.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-montage-teknik.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-montage-natur.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p6-montage.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-film-halleys-komet-over-england-1066-mob.png"
+   ],
+   "art": "sett",
+   "forslag": "Scenen först: högst två rader text under (steget som pågår), resten bakom \"Om bilden och källan\". Rutan får högst 30 procent av höjden. En enda märkning i stället för två. Skärmbilden ska vara minst 60 procent scen.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k3-rorelse-002",
+   "titel": "Slagen (24 + Midway) är tyngst: 3,3 till 4,3 bilder/s och glapp över 1 s i alla 24",
+   "allvar": 2,
+   "omrade": "Animationer: scenen slagfalt/sjoslag",
+   "beskrivning": "Alla 126 animationer spelades en gång var på mobilstorlek (28 med tidtagning x4, 98 med x8; tiden komprimerad via performance.now, så mätet är kostnad per bildruta, inte verklig tid). Medianen över scener är 6,8-15,7 bilder/s; slagfalt ligger på median 4,2 (lägsta Poltava 3,3, Cannae 3,5) och alla 24 slag har minst ett glapp mellan bilder över 1 s (högst D-dagen 1 781 ms, El Alamein 1 729 ms). CPU-profilen för Cannae (22,6 s): 75 procent \"(program)\" (renderingen i programvaru-GL), bara ca 15 procent är sidans egen JS. Alltså GPU-bundet i den här miljön: jag kan inte säga hur det går på en riktig telefon (se checklistan). Slagen är samtidigt de längsta (median 43,8 s, totalt 999 s = 16,6 min av 60) och har flest sidor, terräng och trupper att källbelägga.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-anim-K8-mob.jsonl",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-anim-K4-mob.jsonl",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-anim-sammanfattning.txt",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-anim-stopp-over-1s.txt",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-prof-cannae.json",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-montage-slag.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-slutbild-slag.png"
+   ],
+   "art": "uppmätt",
+   "forslag": "Behåll fem flaggskepp (Cannae, Hastings, Salamis, D-dagen, Kadesh) och gör resten till en stilla slagplan med tre tryck-steg (före, under, efter). Färre trupper på svaga enheter (isWeakDevice finns redan för texturer). Mät på riktig telefon först (checklistan, punkt 1-2).",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k3-rorelse-003",
+   "titel": "Serie-scenerna (16) och Cai Lun hänger sig 2-6 s: ytor med brus byggs synkront",
+   "allvar": 2,
+   "omrade": "Animationer: scenen serie, spridning; js/figurer-yta.js",
+   "beskrivning": "9 av 126 animationer har ett enskilt bildglapp över 2 s: Kilskriften 6 286 ms, Diamantsutran 4 975, Asoka 4 299, San Marcos 4 267, Ulugh Begs observatorium 4 086, Olympiska spelen 2 817, Första landskampen 2 614, Lydiska mynt 2 623 (alla serie) och Cai Luns papper 2 028 (spridning). CPU-profil av Kilskriften (32,3 s): \"slump\" i js/figurer-yta.js:7 ensam 5 066 ms (15,7 procent), tillsammans med h, yta och brus ca 7,4 s (23 procent). Orsaken (SETT): yta() ritar en 256x256-höjdkarta med brus per pixel och räknar belysning pixel för pixel, synkront på huvudtråden, första gången varje yta behövs (403 anrop yta('...') i figurbiblioteket). Samma kod står i raden \"så att figurerna inte ser ut som leksaker\": kostnaden för att slippa leksaksutseendet tas som hack. JS-tid är den del av mätet som går att tro på något så när även utan GPU, men telefonens CPU är långsammare än dess GPU-fria motsvarighet här: kontrollera på telefon.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-prof-anim-kilskriften.json",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-anim-stopp-over-1s.txt",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-anim-K8-mob.jsonl",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-film-olympiska-spelen-mob.png"
+   ],
+   "art": "uppmätt",
+   "forslag": "Bygg ytorna en gång i förväg (idle-tid efter första bilden, eller i en worker med OffscreenCanvas) eller ersätt per-pixel-bruset med en förberäknad liten textur som upprepas. Ladda inte figurbiblioteket för en scen som bara tänder prickar.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k3-rorelse-004",
+   "titel": "78 av 126 animationer är längre än 20 s och det går varken att pausa eller hoppa",
+   "allvar": 3,
+   "omrade": "Animationer: längd och kontroller",
+   "beskrivning": "Uppmätt ur data/moments.json (alla 126): total speltid 3 601 s (60 min), median 25,5 s, 78 över 20 s, 42 över 30 s, 24 på 40 s eller mer, längst Ibn Battuta 61,5 s. Beslutet 2026-12-24 (animationer-ramverk-4739.md) sa högst 20 s; schemat tillåter nu 65 s (rutt), 45 s (slag) och 30 s (serie/stilla). Spelaren har bara Spela, Stoppa (= hoppa till slutbilden: stoppa() anropar ogonblick.finish) och Stäng. Ingen paus, ingen skrubba, ingen hastighet. Den som missar ett steg i ett 45-sekundersslag får starta om.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-anim-sammanfattning.txt",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-anim-K8-mob.jsonl",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p6-animation-tryck.json"
+   ],
+   "art": "uppmätt",
+   "forslag": "Tak 30 s för allt utom rutt. Slag och långa rutter som steg: Nästa/Föregående och varje steg spelas 3-6 s. Tar bort Spela om (Nästa från början ersätter) och autouppspelning över 30 s.",
+   "tar_bort_tva": [
+    "Autouppspelningen av slag och rutter över 30 s",
+    "Knappen \"Spela om ögonblicket\" efter slutbilden (Nästa/Föregående ersätter)"
+   ]
+  },
+  {
+   "id": "k3-rorelse-005",
+   "titel": "Vilka rörelser behövs: 78 behövs, 48 bör bli stilla eller tas bort",
+   "allvar": 3,
+   "omrade": "Animationer: urval (126)",
+   "beskrivning": "Måttstock: rörelsen behövs bara när den visar förändring över tid och rum (huvudtanken, samtidighet). BEHÖVS (78): rutt 19, serie 16, våg 9, områden 9, spridning 8, nedfall 5, samtidighet 3, askmoln 1, bälte 1 (=71) plus fem slag och Eddington 1919 och Halley. GÖR OM TILL STILLA KORT ELLER TA BORT (48): minne 13 (scenens egen kommentar: \"ett stilla ögonblick ... ingen rörelse på kartan\", alltså 13 x 18-26 s väntan på prickar), 15 punktscener där en kropp rör sig i ett diagram (komet 1, meteor 2, stjärnfall 1, skugga 1, satellit 2, raket 1, uppfart 1, flygningar 1, månfärd 1, signal 3, månskugga 1) och 20 slag. Filmremsorna visar att raket, uppfart, flygningar, månfärd och satellit är linjediagram med mycket text, inte rörelse som bär en poäng.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-montage-teknik.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-montage-natur.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-montage-himlakroppar.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-montage-slag.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-montage-spridning.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-montage-ovrigt.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-anim-sammanfattning.txt"
+   ],
+   "art": "sett",
+   "forslag": "Gör de 48 till ett stilla kort (slutbilden som de redan har) med rubrik och källa. Animationer finns kvar där rörelsen visar spridning, rutt, våg och samtidighet. Det halverar mängden spårfiler som ska källkontrolleras.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k3-rorelse-006",
+   "titel": "moments.json (731 KiB) hämtas vid start i produktion men 99 procent är animationer som inte visas",
+   "allvar": 3,
+   "omrade": "Prestanda vid start (produktion)",
+   "beskrivning": "Animationerna finns bara i dev-bygget (js/prova-bygge.js: PROVLAGE = false i produktion). Ändå hämtar produktionssidan data/moments.json vid start: 731 KiB av 6,86 MB okomprimerad JSON (236 anrop, 170 js-filer, 35 json-filer). Av 709 229 byte i filen är 699 072 (99 procent) de 126 animationsposterna (bildtexter på fem språk). De tio som produktion använder (pulse och launch) är några kB. Spårfilerna data/animationer/ (509 KiB) och js/animationer/ hämtas däremot inte. Mätt 1x, okomprimerat i localhost; på riktigt nät komprimeras filen men parsningen på telefonen kvarstår.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p10-start-reduce-vilande.json",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p10-start.png"
+   ],
+   "art": "uppmätt",
+   "forslag": "Dela filen: moments.json med de tio, animationsposter i egen fil som bara hämtas i provläget (eller när en animation öppnas).",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k3-rorelse-007",
+   "titel": "Vilande globen ritas om hela tiden så länge en händelse är vald (pulsen)",
+   "allvar": 3,
+   "omrade": "Globen: markörpuls",
+   "beskrivning": "Med en händelse vald och kortet öppet ritade globen 11,9 bilder/s i 6 s utan att man rör något, huvudtråden 99 procent upptagen (långa uppgifter 5 906 av 5 957 ms). Med Lugn rörelse: 0 bilder och 0 ms. Orsak (SETT): layers/events.js frame() pulserar vald markör med 1+0,12*sin(t/240) och frameAnimating() håller renderingen vid liv. På en telefon betyder det full ritning varje bildruta så länge kortet står kvar: värme och batteri. Idle utan vald händelse: 0 bilder (uppmätt i alla fyra miljöer).",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p10-start-reduce-vilande.json",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-baslinje.json"
+   ],
+   "art": "uppmätt",
+   "forslag": "Pulsera tre gånger (ca 2 s) och stå sedan stilla, eller använd en CSS-ring. Då kan den stå still-bilden utan ritloop.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k3-rorelse-008",
+   "titel": "Utrullningen efter svep räknas per bildruta, inte per sekund",
+   "allvar": 3,
+   "omrade": "Globen: svep och tröghet",
+   "beskrivning": "js/globe.js rad 925-927 minskar farten med 0,92 för varje bildruta (_vel *= 0.92) tills den är under 1e-5. Med startfart 0,05 rad/ruta tar det ca 100 bildrutor: ca 1,7 s på 60 Hz, ca 0,85 s på 120 Hz, ca 5 s på 20 bilder/s, ca 12 s på 8 bilder/s. Uppmätt: efter ett svep på 6 steg ritades 39 bilder under 4,6 s i programvaru-GL (därför lång rullning). Samma bildrutekoppling finns i den automatiska snurren (+0,0009 rad per ruta, 3,1 grader/s vid 60 Hz men 6,2 vid 120 Hz), men den är död kod eftersom main.js:1042 sätter autoRotate = false vid start. Flygningar (flyTo) är däremot tidsbaserade och mäter 1,10-1,19 s oavsett bildfrekvens.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p12-tum.json",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p12-svep.png"
+   ],
+   "art": "uppmätt",
+   "forslag": "Räkna dt (millisekunder sedan förra bilden) och låt farten avta med exp(-dt/tau). Ta bort autoRotate-koden.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k3-rorelse-009",
+   "titel": "Spela upp tiden stannar efter några år i startvyn (paus vid Visste du?)",
+   "allvar": 4,
+   "omrade": "Tidslinje: uppspelning",
+   "beskrivning": "I startvyn (1345, Händelser på, 25 år/s) stannade uppspelningen efter 6 år (1345 till 1351) på 6,7 s eftersom ett Visste du?-kort pausar (standard: data-pause=\"funfacts\" på). Klustret 1120-1540 har 25 kort. Med pauserna avstängda gick året 139 år på 10,3 s (25 år/s) och 464 år på 10,7 s (100 år/s) men det är mätt i programvaru-GL där dt-taket 0,1 s per ruta sänker farten, så siffran visar inte telefonens fart.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p2-ar-spela-paneler.json",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p2c-spela.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p3-uppspelning.json",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p3-spela25.png"
+   ],
+   "art": "uppmätt",
+   "forslag": "Låt första tryck på Spela gå minst 10 år innan en paus, eller visa kortet utan att stanna (ett litet märke som blinkar en gång).",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k3-rorelse-010",
+   "titel": "Under uppspelning går en femtedel av huvudtråden till DOM-mätning",
+   "allvar": 3,
+   "omrade": "Tidslinje: uppspelning, Händelser på",
+   "beskrivning": "CPU-profil, uppspelning 25 år/s med Händelser på (8,3 s): \"(program)\" 56,6 procent; get clientHeight 938 ms (11,3 procent), labels.js:84 312 ms (3,8), fitYear i controllers/render.js:36 253 ms (3,1), getClientRects 206 ms (2,5), groupDigits 149 ms (1,8): ca 22 procent är mätning av layout som sidan själv ritat om (SETT: fitYear skriver big.style.fontSize = \"\" varje gång, events.js:592 läser canvas.clientHeight varje bildruta). Tvingad layout i en loop är det som gör uppspelning seg på telefon.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p3-uppspelning.json",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-prof-spela.json"
+   ],
+   "art": "uppmätt",
+   "forslag": "Läs måtten en gång vid resize (ResizeObserver), skriv inte stil varje år, och låt fitYear bara köra när årtalets längd ändras.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k3-rorelse-011",
+   "titel": "Tidsresenären och resa-rörelsen är lekfull: studsar, stämplar, skakar",
+   "allvar": 3,
+   "omrade": "Spelet Tidsresenären (spel.html, resa-turer)",
+   "beskrivning": "CSS (style.css:6063-6270, spel.css) har resa-slam (skala 3,5 till 1 på 0,45 s), resa-drop med överstyrning cubic-bezier(.3,1.4,.5,1), resa-shake (±6 px), resa-thud, resa-pop, resa-warp som går i oändlighet, och spel-bob som får maskoten att guppa i 3,2 s-slinga. Sidan spel.html säger i sidfoten att illustrationerna är AI-genererade (Gemini). Det är ett barnspelsregister bredvid observatoriet. Spelet nås bara via ?prova=resa i dev (spel.js skickar annars till globen: uppmätt, spel.html i produktion visar globen). Koden är ca 2 130 rader JS (resa.js, resa-games.js, resa-scen.js, resa-ljudfx.js, resa-rules.js, spel.js) och ca 230 rader CSS. Turen \"Mammuten och pyramiden\" i produktion använder samma resa-stil (kort med uppgift: \"Tryck på knappen med biljettens år\"). Jag fick bara första steget att köra.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p9-resa-slut.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p8-resa-spel.json",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-css-rorelse.txt"
+   ],
+   "art": "sett",
+   "forslag": "Ta bort Tidsresenären (spel.html, resa*.js, resa-CSS, ljudfx) och gör Mammuten och pyramiden till en vanlig tur med en uppgift. Eller behåll men utan studs och stämpel (ease-out 0,2 s).",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k3-rorelse-012",
+   "titel": "Vad ser ut som leksaker? Spelet, medaljerna och pilen. Trupperna och karavellen gör inte det.",
+   "allvar": 4,
+   "omrade": "Figurer och animationer, utseende",
+   "beskrivning": "SETT på 400 px och 4x-förstoring: (1) Tidsresenären och resa-turen: ja, leksaksspråk (se k3-rorelse-011). (2) Medaljerna i ?prova=medaljer: de svävar (prova-svav, 4 s, tre i oändlighet i dev-standard) som mobil på barnrum; dekorativt. (3) \"Börja här\"-pilen som nickar tre gånger (borja-nick 1,1 s): milt barnslig. (4) Trupperna i slagen: nej, de ser ut som strategispelsminiatyrer med textur och skuggor, ej leksaker. (5) Karavellen (Columbus): modellbåt, men inte leksak; enkel skiss vore stilrentare. (6) Diagramscenerna (Goddard, Wright, Challenger, Apollo): enkla linjer, inte leksaker. EJ BEDÖMT på nära håll: väsen (21 st) och de 483 figurformerna (Formspråksgranskaren): jag såg bara drake-figuren på 400 px och den hann inte bedömas.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-forstoring-figurer.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-slutbild-skepp.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-slutbild-slag.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-vasen-narbild.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-prova-vasen.png",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p11-dev-standard-medaljer.json"
+   ],
+   "art": "sett",
+   "forslag": "Ta bort Tidsresenären och medaljernas svävning. Rita om karavellen som skiss när illustrationerna gås igenom. Behåll trupperna.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k3-rorelse-013",
+   "titel": "Ändras prefers-reduced-motion under sessionen följer globen inte med",
+   "allvar": 4,
+   "omrade": "Lugn rörelse",
+   "beskrivning": "Uppmätt: sidan laddad normalt, emulateMedia reducedMotion=reduce, sedan en flygning: 1 152 ms (ska hoppa direkt). CSS följde (animationstid 1e-06 s), men kryssrutan Lugn rörelse stod kvar av och globen flög. layers.js:97 läser matchMedia en gång vid start. Vid laddning med reduce eller sparat val fungerar allt (tur: 27-45 ms per flygning mot 1 127-1 179 ms; animation: slutbilden direkt; vilande ritning: 0).",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p10-start-reduce-vilande.json",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p7-tur-resa.json",
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-p6-animation-tryck.json"
+   ],
+   "art": "uppmätt",
+   "forslag": "Lyssna på matchMedia change i layers.js och uppdatera kryssrutan och globe.setCalm.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k3-rorelse-014",
+   "titel": "Texten för Lugn rörelse lovar något som inte finns (globen snurrar aldrig av sig själv)",
+   "allvar": 5,
+   "omrade": "Lugn rörelse: text",
+   "beskrivning": "data/ui/sv.json layers.calmNote: \"Globen snurrar inte av sig själv ...\". Men main.js:1042 sätter globe.autoRotate = false vid start och inget slår på den igen (uppmätt: 0 ritade bilder i vila, alla fyra miljöer). globe.js:921-923 och autoRotate = true på rad 174 är död kod.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-baslinje.json"
+   ],
+   "art": "sett",
+   "forslag": "Stryk meningen i fem språkfiler och död kod i globe.js.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k3-rorelse-015",
+   "titel": "Rad över provlägets märkning vid inzoomning (dev)",
+   "allvar": 5,
+   "omrade": "Provlägets märkning",
+   "beskrivning": "Efter inzoomning på USA i ?prova=vasen läggs raden \"Länder och landskap här | Följ USA\" över \"Provläge: väsen Stäng av / Visa listan över väsen\" så att texterna syns genom varandra.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k3-rorelse-vasen-narbild.png"
+   ],
+   "art": "sett",
+   "forslag": "Stapla raderna eller dölj provmärkningen när zoom är över 2. Bara dev.",
+   "tar_bort_tva": []
+  }
+ ],
+ "tackning": [
+  {
+   "yta": "Alla 126 animationer (23 scener), mobil 400x800",
+   "bedomt": "Spelade i sin helhet, bildrutetakt, glapp, långa uppgifter, konsol (inga fel)",
+   "bevis": "anim-K4-mob.jsonl, anim-K8-mob.jsonl, anim-sammanfattning.txt",
+   "art": "uppmätt"
+  },
+  {
+   "yta": "23 animationsscener (en film per scen)",
+   "bedomt": "Filmremsa 6 rutor per scen via CDP-skärmfilm; utseende bedömt för komet, stjärnfall, meteor, månskugga, nedfall, våg, askmoln, bälte, rutt, serie, områden, spridning, signal, minne, raket, uppfart, flygningar, månfärd, satellit, sjöslag, slagfält, samtidighet, skugga",
+   "bevis": "film-*-mob.png, montage-*.png",
+   "art": "sett"
+  },
+  {
+   "yta": "Animationsspelaren (ruta, klocka, steg-text, märkning, Spela/Stoppa/Stäng, kortknapp, direktlänk, skyltar, lugn, kamera)",
+   "bedomt": "Tryck mitt i: +10 år, Escape (stoppar, andra stänger), Stäng, Stoppa/Spela om, Meny, liggande telefon, dra på globen, dubbelstart, Lugn rörelse vid start, prefers-reduced-motion vid start, Lugn rörelse slås på mitt i; allt landade rätt",
+   "bevis": "p6-animation-tryck.json, p6-montage.png",
+   "art": "uppmätt"
+  },
+  {
+   "yta": "Kameraflygningar (Samtidigt-lista till händelse)",
+   "bedomt": "Tre i rad, ny flygning efter 120 ms, drag mitt i, +100 år mitt i, Meny mitt i; tid 1 104-1 182 ms",
+   "bevis": "p1-flyg.json, p1a-flyg.png",
+   "art": "uppmätt"
+  },
+  {
+   "yta": "Startflygningen (1 600 ms)",
+   "bedomt": "Film från navigering: vit ruta, Ladder globen, globe, flygning 1 657 ms; långa uppgifter 2,1 s",
+   "bevis": "p10-start-reduce-vilande.json, p10-start.png",
+   "art": "uppmätt"
+  },
+  {
+   "yta": "Årsbyten (steg +10, tio tryck på +1), reglagedrag",
+   "bedomt": "Tid till första ritade bild 19 ms; tio snabba tryck ger 1345; drag 1325 till 1975",
+   "bevis": "p2-ar-spela-paneler.json, p12-tum.json",
+   "art": "uppmätt"
+  },
+  {
+   "yta": "Uppspelning 1, 25 och 100 år/s",
+   "bedomt": "Med och utan pauser, CPU-profil, film; tryck mitt i uppspelning (fyra tryck: paus slutar av)",
+   "bevis": "p2-ar-spela-paneler.json, p3-uppspelning.json, p2c-spela.png, p3-spela25.png",
+   "art": "uppmätt"
+  },
+  {
+   "yta": "Paneler och ark: Meny, Samtidigt, Kom igång-dialog",
+   "bedomt": "Film och getAnimations: Meny och Samtidigt öppnas utan övergång; Kom igång 0,24 s. Dragen i bottenarken (sheet.js) ej provad",
+   "bevis": "p2-ar-spela-paneler.json",
+   "art": "uppmätt"
+  },
+  {
+   "yta": "Turer: Tre platser (flygning och årshopp per steg), Mammuten och pyramiden (resa)",
+   "bedomt": "Normalt, Lugn rörelse och reducerad rörelse: 1 127-1 179 ms mot 27-45 ms; film",
+   "bevis": "p7-tur-resa.json, p7-tur.png, p9-resa-slut.png",
+   "art": "uppmätt"
+  },
+  {
+   "yta": "Vilande rendering (idle, vald händelse, Lugn)",
+   "bedomt": "0 bilder idle; 11,9 bilder/s med vald händelse; 0 med Lugn",
+   "bevis": "baslinje.json, p10-start-reduce-vilande.json",
+   "art": "uppmätt"
+  },
+  {
+   "yta": "Svep, nyp, dubbeltryck på globen (riktiga pekhändelser via CDP)",
+   "bedomt": "Utrullning, zoom 6,98 till 2,39, dubbeltryck startar flygning",
+   "bevis": "p12-tum.json, p12-svep.png",
+   "art": "uppmätt"
+  },
+  {
+   "yta": "CSS-animationer (32 @keyframes, 5 oändliga)",
+   "bedomt": "Läst: css-rorelse.txt; körd: borja-nick (3 iterationer), prova-svav 3 oändliga i dev, noll i Lugn",
+   "bevis": "css-rorelse.txt, p11-dev-standard-medaljer.json, baslinje.json",
+   "art": "sett"
+  },
+  {
+   "yta": "Tidsresenären (spel.html, resa-turen)",
+   "bedomt": "Kod och CSS lästa; spel.html leder till globen i produktion; första steget av Mammuten och pyramiden körd",
+   "bevis": "p8-resa-spel.json, p9-resa-slut.png, css-rorelse.txt",
+   "art": "sett"
+  },
+  {
+   "yta": "Figurer och väsen (3D)",
+   "bedomt": "Karavell, trupper, drake sedda; bara på 400 px",
+   "bevis": "forstoring-figurer.png, prova-vasen.png",
+   "art": "sett"
+  },
+  {
+   "yta": "Prestanda vid första laddning (produktion)",
+   "bedomt": "236 anrop, 170 js, 35 json (6,86 MB okomprimerat), moments.json 731 KiB",
+   "bevis": "p10-start-reduce-vilande.json",
+   "art": "uppmätt"
+  },
+  {
+   "yta": "Prestandaprofil (CDP): Cannae, Kilskriften, uppspelning, vila",
+   "bedomt": "Var huvudtråden går",
+   "bevis": "prof-cannae.json, prof-anim-kilskriften.json, prof-spela.json",
+   "art": "uppmätt"
+  }
+ ],
+ "provat": [
+  "Alla 126 animationer spelade i sin helhet på 400x800 med touch, mätta med requestAnimationFrame-intervall, drawcalls per bildruta och long-task; 28 med tid x4 och 98 med x8",
+  "Skärmfilm via CDP Page.startScreencast (kompositorns rutor med tidsstämpel, inte var 100 ms): 28 animationsfilmer, flygningar, uppspelning, paneler, tur, start",
+  "CPU-profil med CDP Profiler (0,5 ms) för Cannae, Kilskriften och uppspelning",
+  "Tryck mitt i rörelse: 12 fall i animationsspelaren, 5 i flygningar, 3 i uppspelning",
+  "Två rörelser samtidigt: flygning + årsknapp, flygning + meny, flygning + drag, uppspelning + +100 + paus, animation + liggande + språkbyte, två animationer",
+  "Lugn rörelse (sparad), prefers-reduced-motion (emulerad vid start och efter laddning): tur, animation, vila",
+  "Idle-baslinje i fyra miljöer (mobil, mobil Lugn, mobil reduce, dator)",
+  "Produktionsläge utan ?prova= för allt utom animationer; animationer och provlägen med ett skrivet svar på js/prova-bygge.js (PROVLAGE = true), repot orört"
+ ],
+ "ej_provat": [
+  "Riktig bildfrekvens och mjukhet: programvaru-GL (SwiftShader) på en delad 4-kärnig maskin med andra agenters webbläsare igång (lastsnitt 0,5-5,9, median 2,9 under animationskörningen). Absoluta bilder/s är inte jämförbara med en telefon; bara rangordning och stopp.",
+  "Animationer på dator (1280x800): ej körda, bara mobil. Reducerad rörelse provades på en animation (Halley) plus koden (lugn() är gemensam), inte alla 126.",
+  "Drag i bottenarken (sheet.js, Visste du?-kortets handtag): ej provat, bara läst.",
+  "Platt karta (viewmode.js animate, ?prova=platt), jordens läge (jordens-tur.js, sprakhistoria rAF, ?prova=jorden, ?prova=relief, ?prova=sprakbord): ej provade, kodens rörelse ej mätt.",
+  "Ljud (resa-ljudfx, musik): kan inte bedömas av agent.",
+  "Väsen (21) och de 483 figurformerna på nära håll: ej bedömda; Formspråksgranskaren har stilla bilder.",
+  "Tidsresenärens fortsättning efter första steget (lås, valv, hoppvalv): ej körd.",
+  "Långsamt nät och avbruten laddning (Återvändaren): ej mitt område.",
+  "Minnesanvändning och tid-till-interaktiv på riktig telefon: ej mätt."
+ ],
+ "utslag": "Själva sidans rörelser är i stort sett rätt: flygningar tar 1,1 s och tål avbrott, årsbyten ritar om inom 19 ms, vila kostar noll, Lugn rörelse hoppar. Det som är fel ligger i det som inte syns i produktion: de 126 animationerna (60 min, 4 362 rader, 699 KiB data som ändå laddas vid start) är för långa, för textiga på mobil, och slagen och serie-scenerna hackar mest (kan inte avgöras här: programvaru-GL). Rörelse behövs för rutt, spridning, våg, område, serie och samtidighet (78); 48 bör bli stilla kort. Ta bort Tidsresenärens leksaksrörelse, pulsen som håller globen vaken, och gör tröghet och uppspelning tidsbaserade."
+}
