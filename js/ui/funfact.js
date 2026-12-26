@@ -88,6 +88,9 @@ export class FunFacts {
     this.active = []; this.index = 0; this.shownKey = '';
     this.story = []; // rikets berättelse i fokus (#171), sätts av main.js
     this.pre = this.root.querySelector('.ff-pre');
+    // En bild som inte laddas visar annars webbläsarens trasiga-bild-ikon (#5051, F-22): bilden döljs, ramen och bildtexten står kvar.
+    // error bubblar inte, därför fångas den på vägen ner. Egenskapen display (inte hidden), eftersom .ff-pic img sätter display: block.
+    for (const box of [this.pics, this.events]) box?.addEventListener('error', ev => { if (ev.target?.tagName === 'IMG') ev.target.style.display = 'none'; }, true);
     this.enabled = true; // fun facts är ett eget lager som kan slås av
     this.onArcs = () => {};
     this.linkAll = () => false; // provläget Överraska mig (js/overraska.js)
