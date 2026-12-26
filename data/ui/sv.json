@@ -2329,5 +2329,19 @@
   "prova.vasen.show": "Visa på globen",
   "prova.vasen.tale": "Berättelsen",
   "prova.vasen.origin": "Varifrån den kommer",
-  "prova.vasen.alt": "{name} som 3D-figur, en tolkning"
+  "prova.vasen.alt": "{name} som 3D-figur, en tolkning",
+  "amne.open": "Välj ett ämne",
+  "amne.now": "Ämne: {name}",
+  "amne.nowOwn": "Ämne: eget urval",
+  "amne.own": "Eget urval av kategorier",
+  "amne.all": "Samtidigt: alla ämnen",
+  "amne.allSub": "Alla händelser, alla ämnen",
+  "amne.sheetTitle": "Välj ett ämne",
+  "amne.sheetNote": "Antalet är händelser i datan. Varje händelse har en källa; öppna en händelse och tryck Källor.",
+  "amne.count": "{n} händelser",
+  "amne.nearby": "{n} händelser i ämnet nära det här året",
+  "amne.nearNone": "Inga händelser i ämnet nära det här året",
+  "amne.goNearest": "Gå till närmaste: {year}",
+  "amne.themes": "Teman i ämnet",
+  "amne.chosen": "Ämne: {name}"
 }

@@ -2454,5 +2454,19 @@
   "prova.vasen.show": "Montrer sur le globe",
   "prova.vasen.tale": "Le récit",
   "prova.vasen.origin": "D’où il vient",
-  "prova.vasen.alt": "{name} en figure 3D, une interprétation"
+  "prova.vasen.alt": "{name} en figure 3D, une interprétation",
+  "amne.open": "Choisir un domaine",
+  "amne.now": "Domaine : {name}",
+  "amne.nowOwn": "Domaine : sélection personnelle",
+  "amne.own": "Sélection personnelle de catégories",
+  "amne.all": "En même temps : tous les domaines",
+  "amne.allSub": "Tous les événements, tous les domaines",
+  "amne.sheetTitle": "Choisir un domaine",
+  "amne.sheetNote": "Le nombre indique les événements dans les données. Chaque événement a une source ; ouvrez-en un et touchez Sources.",
+  "amne.count": "{n} événements",
+  "amne.nearby": "{n} événements du domaine près de cette année",
+  "amne.nearNone": "Aucun événement du domaine près de cette année",
+  "amne.goNearest": "Aller au plus proche : {year}",
+  "amne.themes": "Thèmes du domaine",
+  "amne.chosen": "Domaine : {name}"
 }

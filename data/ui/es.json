@@ -2454,5 +2454,19 @@
   "prova.vasen.show": "Mostrar en el globo",
   "prova.vasen.tale": "El relato",
   "prova.vasen.origin": "De dónde viene",
-  "prova.vasen.alt": "{name} como figura 3D, una interpretación"
+  "prova.vasen.alt": "{name} como figura 3D, una interpretación",
+  "amne.open": "Elegir un ámbito",
+  "amne.now": "Ámbito: {name}",
+  "amne.nowOwn": "Ámbito: selección propia",
+  "amne.own": "Selección propia de categorías",
+  "amne.all": "A la vez: todos los ámbitos",
+  "amne.allSub": "Todos los acontecimientos, todos los ámbitos",
+  "amne.sheetTitle": "Elegir un ámbito",
+  "amne.sheetNote": "La cifra es el número de acontecimientos en los datos. Cada acontecimiento tiene una fuente; abra uno y pulse Fuentes.",
+  "amne.count": "{n} acontecimientos",
+  "amne.nearby": "{n} acontecimientos del ámbito cerca de este año",
+  "amne.nearNone": "No hay acontecimientos del ámbito cerca de este año",
+  "amne.goNearest": "Ir al más cercano: {year}",
+  "amne.themes": "Temas del ámbito",
+  "amne.chosen": "Ámbito: {name}"
 }

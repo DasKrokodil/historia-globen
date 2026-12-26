@@ -2454,5 +2454,19 @@
   "prova.vasen.show": "Auf dem Globus zeigen",
   "prova.vasen.tale": "Die Erzählung",
   "prova.vasen.origin": "Woher sie kommt",
-  "prova.vasen.alt": "{name} als 3D-Figur, eine Deutung"
+  "prova.vasen.alt": "{name} als 3D-Figur, eine Deutung",
+  "amne.open": "Bereich wählen",
+  "amne.now": "Bereich: {name}",
+  "amne.nowOwn": "Bereich: eigene Auswahl",
+  "amne.own": "Eigene Auswahl von Kategorien",
+  "amne.all": "Gleichzeitig: alle Bereiche",
+  "amne.allSub": "Alle Ereignisse, alle Bereiche",
+  "amne.sheetTitle": "Bereich wählen",
+  "amne.sheetNote": "Die Zahl gibt die Ereignisse in den Daten an. Jedes Ereignis hat eine Quelle; öffnen Sie ein Ereignis und tippen Sie auf Quellen.",
+  "amne.count": "{n} Ereignisse",
+  "amne.nearby": "{n} Ereignisse im Bereich in der Nähe dieses Jahres",
+  "amne.nearNone": "Keine Ereignisse im Bereich in der Nähe dieses Jahres",
+  "amne.goNearest": "Zum nächsten springen: {year}",
+  "amne.themes": "Themen im Bereich",
+  "amne.chosen": "Bereich: {name}"
 }
