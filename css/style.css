@@ -6723,3 +6723,8 @@ body:has(#prova-relief) .places-here { top: 204px; }
 .prova-vasen-bok img { display: block; width: auto; max-width: 100%; height: auto; max-height: 70dvh; margin: 0 auto; border-radius: 6px; }
 .prova-vasen-bok figcaption { margin-top: 8px; color: var(--parchment-dim); font: 400 var(--fs-2)/1.4 var(--f-body); }
 .prova-vasen-bok a { color: var(--brass-light); }
+
+/* Startvakten (#5050): besked och knapp när globen inte startar; rutan släpper igenom tryck bara på knappen */
+.loading-fel { display: grid; gap: 14px; justify-items: center; max-width: 30em; padding: 0 20px; text-align: center; font: 400 var(--fs-3, 16px)/1.5 var(--f-body); color: var(--parchment); pointer-events: auto; }
+.loading-fel p { margin: 0; }
+.loading[hidden], .loading-fel[hidden], #loading-text[hidden] { display: none; }

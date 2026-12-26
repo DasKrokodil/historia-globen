@@ -942,6 +942,7 @@ async function start() {
   labels.start();
 
   $('loading').hidden = true;
+  window.hgStartKlar?.();
   // Hjälpen öppnas bara från knappen Hjälp (#245, #527).
   let intro = null;
   const help = new Help({
@@ -1555,5 +1556,6 @@ for (const type of ['gesturestart', 'gesturechange']) {
 
 start().catch(err => {
   console.error(err);
-  $('loading').textContent = `Globen kunde inte starta: ${err.message}`;
+  // Ett begripligt, översatt besked med Försök igen (#5050, F-12); det tekniska felet står bara i konsolen
+  window.hgStartFel?.('data');
 });

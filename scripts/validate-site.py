@@ -852,7 +852,7 @@ for p in sorted(DIST.rglob('*.js')):
             err(f'{rel(p)}: importen {m.group(1) or m.group(2)} saknas')
         else:
             graph[rel(p)].append(rel(target))
-seen, todo = set(), ['js/main.js', 'js/affisch-a.js', 'js/spel.js']
+seen, todo = set(), ['js/main.js', 'js/affisch-a.js', 'js/spel.js', 'js/start-vakt.js']  # start-vakt.js är ett vanligt skript i index.html (#5050)
 while todo:
     f = todo.pop()
     if f in seen or f not in graph:
@@ -860,7 +860,7 @@ while todo:
     seen.add(f)
     todo += graph[f]
 for f in sorted(set(graph) - seen):
-    err(f'{f} importeras inte från js/main.js eller js/affisch-a.js (onödig fil i dist/, eller saknas importen?)')
+    err(f'{f} importeras inte från js/main.js, js/affisch-a.js, js/spel.js eller index.html (onödig fil i dist/, eller saknas importen?)')
 
 # 6. Datafiler som laddas med getJSON('…'). Valfria filer (sidan klarar sig utan dem) får saknas: data/rymd.json (#1527)
 OPTIONAL_DATA = {'data/rymd.json', 'data/moments.json'}
