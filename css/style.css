@@ -2836,8 +2836,10 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Provläge på dev (#4458): märkningen under årtalet. Finns bara när ?prova= är påslaget, aldrig i standardvyn. */
 .prova-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; width: fit-content; margin: 4px 0 0; padding: 0 8px; border: 1px dashed var(--brass); border-radius: 6px; background: var(--night); pointer-events: auto; font: 400 var(--fs-1)/1.4 var(--f-mono); color: var(--parchment); }
 .prova-note .prova-off { min-height: 32px; font: inherit; }
-@media (max-width: 760px) { .prova-note { margin-top: 16px; } .prova-note .prova-off { min-height: 44px; } } /* under turknappen (#4929) */
+@media (max-width: 760px) { .prova-note { margin-top: 30px; } .prova-note .prova-off { min-height: 44px; } } /* under turknappen (#4929, #5051: 16 px räckte inte, knappen är cirka 97 px ned) */
 .app.duk .prova-note { display: none; }
+/* Jordens historia (#5051, F-20): årtalet är dolt, så noteringen flyttade upp bakom Språk-, Samtidigt- och Turer-knapparna och Stäng av gick inte att trycka. Den läggs under knapparna. */
+@media (max-width: 760px) { .masthead:has(> .geo-big) .prova-note { margin-top: 68px; } }
 /* Provläget Tryck var som helst (#4495) */
 .prova-tryck[hidden] { display: none; }
 .prova-tryck { position: fixed; z-index: var(--z-dialog); width: min(300px, calc(100vw - 16px)); max-height: 60vh; overflow: auto; box-sizing: border-box; padding: 12px; border: 1px solid var(--brass); border-radius: 12px; background: var(--parchment); color: var(--night); box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
