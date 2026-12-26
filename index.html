@@ -1200,9 +1200,14 @@
     </div>
   </div>
 
-  <div id="loading" class="loading" data-i18n="common.loading">Laddar globen…</div>
+  <div id="loading" class="loading">
+    <span id="loading-text" data-i18n="common.loading">Laddar globen…</span>
+    <!-- Startvakten (js/start-vakt.js, #5050): visas om globen inte startar inom 25 s eller en grunddatafil inte går att läsa -->
+    <div id="loading-fel" class="loading-fel" role="alert" hidden><p></p><button id="loading-retry" class="chip-btn" type="button"></button></div>
+  </div>
 </div>
 
+<script src="js/start-vakt.js"></script>
 <script type="module" src="js/main.js"></script>
   <!-- Utskriften av en lektionstur (#738): js/ui/print-sheet.js ritar elevbladet och lärarbladet här, och bara
        utskriften visar dem (@media print i css/style.css) -->
