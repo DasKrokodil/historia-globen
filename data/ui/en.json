@@ -2477,5 +2477,11 @@
   "curve.aria": "The empire’s area over time, largest {area} in {year}",
   "curve.ariaMulti": "The empire’s area over time (sum of its parts), largest {area} in {year}",
   "curve.noData": "{year}: no map data",
-  "curve.million": "{n} million km²"
+  "curve.million": "{n} million km²",
+  "detail.sheetName": "Fact box",
+  "detail.handle.closed": "{name}, collapsed. {action}, or use the up and down arrows.",
+  "detail.handle.half": "{name}, half open. {action}, or use the up and down arrows.",
+  "detail.handle.full": "{name}, fully open. {action}, or use the up and down arrows.",
+  "detail.handle.more": "Tap to show more",
+  "detail.handle.less": "Tap to make it smaller"
 }

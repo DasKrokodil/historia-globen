@@ -2352,5 +2352,11 @@
   "curve.aria": "Rikets yta över tid, störst {area} år {year}",
   "curve.ariaMulti": "Rikets yta över tid (summa av rikets delar), störst {area} år {year}",
   "curve.noData": "{year}: ingen kartdata",
-  "curve.million": "{n} milj. km²"
+  "curve.million": "{n} milj. km²",
+  "detail.sheetName": "Faktarutan",
+  "detail.handle.closed": "{name}, litet. {action}, eller använd pil upp och ner.",
+  "detail.handle.half": "{name}, halvt. {action}, eller använd pil upp och ner.",
+  "detail.handle.full": "{name}, helt. {action}, eller använd pil upp och ner.",
+  "detail.handle.more": "Tryck för att visa mer",
+  "detail.handle.less": "Tryck för att göra den liten"
 }

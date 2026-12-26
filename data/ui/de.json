@@ -2477,5 +2477,11 @@
   "curve.aria": "Fläche des Reichs im Zeitverlauf, am größten mit {area} im Jahr {year}",
   "curve.ariaMulti": "Fläche des Reichs im Zeitverlauf (Summe seiner Teile), am größten mit {area} im Jahr {year}",
   "curve.noData": "{year}: keine Kartendaten",
-  "curve.million": "{n} Mio. km²"
+  "curve.million": "{n} Mio. km²",
+  "detail.sheetName": "Faktenfeld",
+  "detail.handle.closed": "{name}, klein. {action}, oder nutzen Sie die Pfeiltasten nach oben und unten.",
+  "detail.handle.half": "{name}, halb offen. {action}, oder nutzen Sie die Pfeiltasten nach oben und unten.",
+  "detail.handle.full": "{name}, ganz offen. {action}, oder nutzen Sie die Pfeiltasten nach oben und unten.",
+  "detail.handle.more": "Tippen Sie, um mehr zu zeigen",
+  "detail.handle.less": "Tippen Sie, um es zu verkleinern"
 }

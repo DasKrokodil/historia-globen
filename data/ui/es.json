@@ -2477,5 +2477,11 @@
   "curve.aria": "Superficie del imperio a lo largo del tiempo, máxima de {area} en el año {year}",
   "curve.ariaMulti": "Superficie del imperio a lo largo del tiempo (suma de sus partes), máxima de {area} en el año {year}",
   "curve.noData": "{year}: sin datos de mapa",
-  "curve.million": "{n} millones de km²"
+  "curve.million": "{n} millones de km²",
+  "detail.sheetName": "Ficha",
+  "detail.handle.closed": "{name}, reducida. {action}, o use las flechas arriba y abajo.",
+  "detail.handle.half": "{name}, a media altura. {action}, o use las flechas arriba y abajo.",
+  "detail.handle.full": "{name}, completa. {action}, o use las flechas arriba y abajo.",
+  "detail.handle.more": "Toque para ver más",
+  "detail.handle.less": "Toque para reducirla"
 }
