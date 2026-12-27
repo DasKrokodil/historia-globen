@@ -5,6 +5,7 @@ import { t, formatYear, needDetails } from '../model.js';
 import { ui, langAttr } from '../i18n.js';
 import { say } from './status.js';
 import * as A from '../amnen-hemvy.js';
+import { aktivtAmne } from '../amnen.js';
 import { amneForTema } from '../amnen-ark-rules.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -35,7 +36,9 @@ export async function startaAmnen(ctx) {
   const amnen = await laddaAmnen();
   const tragedier = await laddaTragedier();
   const amneNamn = id => t(amnen.find(a => a.id === id)?.namn) || id;
-  const getAmne = () => A.amneFranKategorier(amnen, [...panel.filters]);
+  // Samma härledning som ämnesarket (js/amnen.js): kategorierna ur adressens k= och lagren ur l=, så att en omladdning eller en delad länk
+  // ger samma ämne i raden, på kortet, i Sök och i Spela ämne. Bara kategorier utan ämnets lager är "Eget urval" (null).
+  const getAmne = () => aktivtAmne({ filters: panel.filters, layers: ctx.app?.layers?.on }, amnen);
 
   // Hemvyn: en stillbild utan uppspelning (beslut 2026-12-24 punkt 4); året och platsen ur datan
   if (!shared) {

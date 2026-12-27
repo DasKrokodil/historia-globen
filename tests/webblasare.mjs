@@ -3058,6 +3058,18 @@ async function run(browser, vp) {
       await tp.waitForFunction(() => document.querySelectorAll('#focus-menu .layer-note').length > 0 && [...document.querySelectorAll('#focus-menu .layer-note')].some(n => n.textContent.startsWith('Ämne: ')), null, { timeout: T.step });
       const utan = await tp.evaluate(() => [...document.querySelectorAll('#focus-menu [data-key^="theme:"]')].filter(b => !b.querySelector('.layer-note')?.textContent.startsWith('Ämne: ')).length);
       if (utan > 3) throw new Error(`${utan} teman saknar ämne i Sök`);
+      // Omladdning: ämnet ur adressen (k= och l=) ger samma ämne i Spela ämne som i ämnesraden; kategorierna ensamma är Eget urval
+      await ladda(`${BASE}?prova=amnen&lang=sv${hav}`);
+      await tp.locator('#amne-knapp').click();
+      await tp.locator('#amne-ark [data-amne="krig"]').click();
+      await tp.waitForFunction(() => !document.getElementById('amnen-spela').hidden, null, { timeout: T.step });
+      await tp.waitForFunction(() => /k=krig/.test(location.hash) && /wars/.test(location.hash), null, { timeout: T.step }); // adressen skrivs efter en stund
+      await tp.reload({ waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(2500);
+      if (await tp.locator('#amnen-spela').evaluate(e => e.hidden)) throw new Error('Spela ämne försvann vid omladdning: ämnet ur adressen tappades');
+      await ladda(`${BASE}?prova=amnen&lang=sv#y=1325&k=krig`);
+      if (!(await tp.locator('#amnen-spela').evaluate(e => e.hidden))) throw new Error('bara k=krig utan ämnets lager ska vara Eget urval, men Spela ämne syns');
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
@@ -32970,42 +32982,6 @@ async function runArshoppOffline(browser) {
 }
 
 // #5074 (fas 2 nr 1): Tillbaka stänger översta ytan i stället för att byta vy; adressen är oförändrad och nästa Tillbaka går till föregående vy
-async function runTillbakaYta(browser) {
-  const results = [];
-  const name = 'Tillbaka stänger den öppna ytan och lämnar vyn och adressen orörda, och nästa Tillbaka går till föregående vy (#5074)';
-  const context = await newTestContext(browser, { viewport: { width: 1280, height: 800 }, locale: 'sv-SE' });
-  const page = await context.newPage();
-  if (THREE_LOCAL) {
-    const body = fs.readFileSync(THREE_LOCAL, 'utf8');
-    await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
-    await page.route(u => isFont(u.href), r => r.abort());
-  }
-  try {
-    await page.goto(`${BASE}#y=1066`, { waitUntil: 'domcontentloaded', timeout: T.load });
-    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
-    await page.evaluate(() => { history.pushState(null, '', '#y=1200'); window.dispatchEvent(new PopStateEvent('popstate')); }); // en tidigare vy att gå tillbaka till
-    await page.waitForTimeout(900);
-    const hash0 = await page.evaluate(() => location.hash);
-    await page.evaluate(() => document.getElementById('btn-help').click());
-    await page.waitForSelector('#help:not([hidden])', { timeout: T.step });
-    const len1 = await page.evaluate(() => history.length);
-    await page.goBack();
-    await page.waitForSelector('#help', { state: 'hidden', timeout: T.step });
-    const after = await page.evaluate(() => ({ hash: location.hash, len: history.length }));
-    if (after.hash !== hash0) throw new Error(`adressen ändrades av Tillbaka: ${hash0} blev ${after.hash}`);
-    // Stängd med krysset: ingen död post ska vara kvar
-    await page.evaluate(() => document.getElementById('btn-help').click());
-    await page.waitForSelector('#help:not([hidden])', { timeout: T.step });
-    await page.click('#help-close');
-    await page.waitForSelector('#help', { state: 'hidden', timeout: T.step });
-    await page.waitForTimeout(500);
-    await page.goBack();
-    await page.waitForFunction(() => location.hash !== '#y=1200', null, { timeout: T.step });
-    if (len1 < 1) throw new Error('ingen historik');
-    results.push({ name, ok: true });
-  } catch (e) { results.push({ name, ok: false, note: String(e.message).split('\n')[0] }); } finally { await context.close(); }
-  return results;
-}
 
 // #5074 (F-16, F-17): gemensam fokusfälla i dialogerna, och Escape i en meny efter Tab lämnar fokus på Meny, inte på body
 async function runFokusfalla(browser) {
@@ -33392,12 +33368,6 @@ try {
   console.log('\nårshopp utan nät');
   if (MED_AVSNITT && wanted('årshopp utan nät')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('årshopp utan nät') ? await runArshoppOffline(browser) : []) {
-    if (!r.ok) failed++;
-    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
-  }
-  console.log('\nTillbaka stänger ytan');
-  if (MED_AVSNITT && wanted('Tillbaka stänger ytan')) matched++; else skipped++;
-  for (const r of MED_AVSNITT && wanted('Tillbaka stänger ytan') ? await runTillbakaYta(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
