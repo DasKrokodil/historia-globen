@@ -337,6 +337,18 @@ async function newTestContext(browser, opts) {
   const nySida = c.newPage.bind(c);
   c.newPage = async (...a) => tystaOfarligaSidfel(await nySida(...a));
   await c.addInitScript(textifyConsoleErrors);
+  // AMNEN=1 (#5123): kör hela sviten med ämnesvyn påslagen. Varje sida i huvudramen får ?prova=amnen i adressen innan sidans skript läser den,
+  // utom när kontrollen själv anger ?prova=. Ingen kontroll ändras; utan AMNEN är det här ett no-op.
+  if (process.env.AMNEN === '1') await c.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' })); // som dev-bygget (scripts/provlage.py)
+  if (process.env.AMNEN === '1') await c.addInitScript(() => {
+    try {
+      if (window !== window.top || !/^https?:$/.test(location.protocol)) return;
+      const q = new URLSearchParams(location.search);
+      if (q.has('prova')) return;
+      q.set('prova', 'amnen');
+      history.replaceState(history.state, '', `${location.pathname}?${q}${location.hash}`);
+    } catch { /* ingen adress att ändra */ }
+  });
   // Förslagsformuläret laddar Cloudflare Turnstile när det öppnas. Provsidorna når inte Cloudflare på riktigt: widgeten fick 400 gång på gång och
   // de felen syntes i konsolkontrollen under alla kontroller som körde efteråt i samma kontext. Ingen kontroll prövar Turnstile självt (det görs i
   // tests/feedback.test.mjs), så alla provsidor får samma stub som de kontroller som öppnar formuläret redan hade.
@@ -32885,6 +32897,104 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
       return 'källraderna ≥ 4,5:1, inga källänkar i hopfällt kort, Spela ämnet döljs under Sök';
     } finally { await tctx.close(); }
+  });
+
+  // Täckningsluckor i ämnesvyn mot fas 4-konceptet (#5123). Körs bara i datorjobbet när de har egna fönsterstorlekar; kontrollerna med
+  // (#5123) i namnet ligger i jobbet amnen (tests/jobb.json) och utesluts ur dator och mobil.
+  const amnenSida = async (viewport, sok, hash = '') => {
+    const { tp, tctx, errs } = await touchPage(viewport);
+    await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+    await tp.goto('about:blank');
+    await tp.goto(`${BASE}${sok}&lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
+    await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+    await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
+    await tp.waitForTimeout(1200);
+    return { tp, tctx, errs };
+  };
+
+  await check('Ämnesvyn (#5123): Spela ämnet startar först vid tryck, visar "n av m", pausar och fortsätter', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
+    try {
+      await tp.locator('#amne-knapp').click();
+      await tp.locator('#amne-ark [data-amne="krig"]').click();
+      const bar = tp.locator('#amnen-spela');
+      await bar.waitFor({ state: 'visible', timeout: T.step });
+      const knapp = bar.locator('button'), rad = bar.locator('.amnen-spela-rad');
+      const ar = () => tp.evaluate(() => document.getElementById('year-big').textContent.trim());
+      const fore = await ar();
+      if ((await knapp.innerText()).trim() !== 'Spela ämnet') throw new Error(`knappen heter "${await knapp.innerText()}", väntade Spela ämnet`);
+      await tp.waitForTimeout(2500);
+      if (await ar() !== fore || (await rad.innerText()).trim() !== '') throw new Error('Spela ämnet startade av sig självt');
+      await knapp.click();
+      await tp.waitForFunction(() => /^\d+ av \d+$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
+      if ((await knapp.innerText()).trim() !== 'Pausa') throw new Error(`knappen heter "${await knapp.innerText()}" under uppspelning, väntade Pausa`);
+      if (await tp.locator('#funfact:visible, #detail:visible').count() === 0) throw new Error('inget kort visades för första steget');
+      await knapp.click();
+      if ((await knapp.innerText()).trim() !== 'Fortsätt') throw new Error('Pausa gav inte Fortsätt');
+      const stopp = (await rad.innerText()).trim();
+      await tp.waitForTimeout(5000);
+      if ((await rad.innerText()).trim() !== stopp) throw new Error('uppspelningen gick vidare under paus');
+      await knapp.click();
+      if ((await knapp.innerText()).trim() !== 'Pausa') throw new Error('Fortsätt återupptog inte uppspelningen');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${stopp} → pausad → återupptagen`;
+    } finally { await tctx.close(); }
+  });
+
+  await check('Ämnesvyn (#5123): hemvyn visar Visste du?-kortet med pyramiderna och mammutarna utan delad adress, men inte med en delad adress', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen');
+    try {
+      if (!(await tp.locator('#funfact').isVisible())) throw new Error('hemvyn saknar Visste du?-kortet');
+      const text = await tp.locator('#ff-text').innerText();
+      if (!/mammut/i.test(text)) throw new Error(`hemvykortet handlar inte om mammutarna: "${text.slice(0, 80)}"`);
+      if (await tp.evaluate(() => document.getElementById('year-big').textContent.trim()) === '1325') throw new Error('hemvyn la inte året på ögonblicket ur datan');
+      await tctx.close();
+      const b = await amnenSida(vp, '?prova=amnen', '#y=1325&c=0,-150');
+      try {
+        if (await b.tp.evaluate(() => document.getElementById('year-big').textContent.trim()) !== '1325') throw new Error('en delad adress med år bytte år (hemvyn ska inte köras)');
+        if (b.errs.length) throw new Error(b.errs.join(' | '));
+      } finally { await b.tctx.close(); }
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'hemvykortet med mammut utan delad adress, orört år med delad adress';
+    } finally { await tctx.close().catch(() => {}); }
+  });
+
+  await check('Ämnesvyn (#5123): ämnesarket och Meny ryms på 400 px och i liggande telefon (852 × 393) utan sidoscroll, med knapparna nåbara och Esc som stänger', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv de två storlekarna)';
+    const out = [];
+    for (const [width, height] of [[400, 800], [852, 393]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?prova=amnen', '#y=1066');
+      try {
+        await tp.locator('#amne-knapp').click();
+        const ark = tp.locator('#amne-ark');
+        await ark.waitFor({ state: 'visible', timeout: T.step });
+        const m = await tp.evaluate(() => {
+          const a = document.getElementById('amne-ark').getBoundingClientRect();
+          return { scroll: document.documentElement.scrollWidth - innerWidth, left: a.left, right: a.right, top: a.top, bottom: a.bottom, w: innerWidth, h: innerHeight };
+        });
+        if (m.scroll > 0) throw new Error(`${width} × ${height}: sidoscroll ${m.scroll} px med arket öppet`);
+        if (m.left < -1 || m.right > m.w + 1 || m.top < -1 || m.bottom > m.h + 1) throw new Error(`${width} × ${height}: arket ligger utanför fönstret (${JSON.stringify(m)})`);
+        // sista raden går att nå (arket rullar) och trycks med fingret
+        const sista = ark.locator('.amne-val').last();
+        await sista.scrollIntoViewIfNeeded();
+        const r = await sista.boundingBox();
+        if (!r || r.y < 0 || r.y + r.height > height + 1) throw new Error(`${width} × ${height}: sista raden i arket nås inte (${JSON.stringify(r)})`);
+        if (r.height < 44) throw new Error(`${width} × ${height}: sista raden är ${Math.round(r.height)} px hög, kravet är 44`);
+        await tp.keyboard.press('Escape');
+        await ark.waitFor({ state: 'hidden', timeout: T.step });
+        await tp.locator('#more-toggle').click();
+        await tp.locator('#more-menu').waitFor({ state: 'visible', timeout: T.step });
+        const scroll2 = await tp.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        if (scroll2 > 0) throw new Error(`${width} × ${height}: sidoscroll ${scroll2} px med Meny öppen`);
+        const nederst = await tp.evaluate(() => { const items = [...document.querySelectorAll('#more-menu .menu-group-body > *')].filter(n => n.getBoundingClientRect().height > 0); const l = items[items.length - 1]; l.scrollIntoView({ block: 'nearest' }); const r = l.getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top >= 0; });
+        if (!nederst) throw new Error(`${width} × ${height}: sista posten i Meny nås inte`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} × ${height} ok`);
+      } finally { await tctx.close(); }
+    }
+    return out.join(', ');
   });
 
   for (const m of pageWatch.settle()) errors.push(`sidfel: ${m}`);
