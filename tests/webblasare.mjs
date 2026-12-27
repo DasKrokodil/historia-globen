@@ -8611,7 +8611,7 @@ async function run(browser, vp) {
       };
       await openSettings();
       const box = lp.locator('#settings input[data-big-text]');
-      if ((await lp.textContent('#settings label:has(input[data-big-text])')).indexOf('Stor text (projektor)') < 0) throw new Error('kryssrutan heter inte Stor text (projektor)');
+      if ((await lp.textContent('#settings label:has(input[data-big-text])')).indexOf('Större text') < 0) throw new Error('kryssrutan heter inte Större text');
       await box.check();
       await lp.waitForFunction(() => document.getElementById('app').classList.contains('ui-big'), null, { timeout: T.step });
       const on1280 = await read();
@@ -32694,6 +32694,44 @@ async function run(browser, vp) {
       if ((await tp.locator('#lang-menu .lang-item').count()) < 5) throw new Error('språklistan har färre än fem språk');
       if (errs.length) throw new Error(errs.join(' | '));
       return 'Språk och Större text som rader i Meny';
+    } finally { await tctx.close(); }
+  });
+
+  await check('Ämnesvyn UX-batch A (#5098): läsbara källor på kortet, hopfällt kort utan källänkar, Spela ämnet döljs under Sök, "1 händelse", Större text', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto('about:blank');
+      await tp.goto(`${BASE}?prova=amnen&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
+      // 1. källänkarna och källedet når 4,5:1 mot kortets pergament (var 1,2:1 och 1,0:1)
+      const kontrast = await tp.evaluate(() => {
+        const lum = c => { const m = c.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * m[0] + .7152 * m[1] + .0722 * m[2]; };
+        const px = c => { const cv = document.createElement('canvas'); cv.width = cv.height = 1; const g = cv.getContext('2d'); g.fillStyle = c; g.fillRect(0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data; return `rgb(${d[0]},${d[1]},${d[2]})`; };
+        const bg = px(getComputedStyle(document.getElementById('funfact')).backgroundColor);
+        return [...document.querySelectorAll('#funfact .ff-kallor a, #funfact .ff-kalla-led, #funfact .ff-andra-amnen')].map(e => { const a = lum(px(getComputedStyle(e).color)), b = lum(bg); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); });
+      });
+      if (!kontrast.length) throw new Error('inga källrader på Visste du?-kortet');
+      if (Math.min(...kontrast) < 4.5) throw new Error(`källraderna har kontrast ${Math.min(...kontrast).toFixed(2)}:1, kravet är 4,5:1`);
+      // 2. hopfällt kort: inga källänkar (inte heller som tabbstopp)
+      await tp.locator('#funfact .ff-min').click();
+      if (await tp.evaluate(() => [...document.querySelectorAll('#funfact .ff-kallor a, #funfact .ff-andra-amnen')].some(e => e.offsetParent !== null))) throw new Error('källänkar syns i det hopfällda kortet');
+      // 3. Spela ämnet döljs när Sök är öppet
+      await tp.locator('#amne-knapp').click();
+      await tp.locator('.amne-lista .amne-post:nth-child(3) .amne-val').click();
+      if (await tp.evaluate(() => document.querySelector('dialog.amne-ark')?.open)) await tp.keyboard.press('Escape');
+      if (!(await tp.locator('#amnen-spela').isVisible())) throw new Error('Spela ämnet syns inte med ett valt ämne');
+      await tp.locator('#btn-search').click();
+      if (await tp.locator('#amnen-spela').isVisible()) throw new Error('Spela ämnet ligger över Sök');
+      await tp.keyboard.press('Escape');
+      // 3b. "1 händelse" i singular, "2 händelser" i plural (ur språkfilen, som ämnesraden och arket använder)
+      const sv = await tp.evaluate(async () => (await (await fetch('data/ui/sv.json')).json()));
+      if (sv['amne.count'][0] !== '{n} händelse' || sv['amne.nearby'][0] !== '{n} händelse i ämnet nära det här året') throw new Error('singularformen saknas');
+      // 5. samma ord på båda ställena
+      if (sv['settings.bigText'] !== sv['amne.bigText']) throw new Error('Större text heter olika i Inställningar och Meny');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'källraderna ≥ 4,5:1, inga källänkar i hopfällt kort, Spela ämnet döljs under Sök';
     } finally { await tctx.close(); }
   });
 

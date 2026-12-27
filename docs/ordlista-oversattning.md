@@ -110,6 +110,7 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Linjer och resor (förvalet `resor`, #3468) | Lines and journeys | Líneas y viajes | Lignes et voyages |
 | Vy (gruppen Glob / Platt karta, bara den; #3468) | View (de: *Ansicht*) | Vista | Vue |
 | Jämför två tider (knappen i Meny, #4261; läget och jämförelsen heter Jämför, #3485) | Compare two points in time (de: *Zwei Zeitpunkte vergleichen*) | Comparar dos momentos | Comparer deux moments |
+| Större text (valet i Inställningar och i Meny, samma ord på båda ställena, #5098) | Larger text | Größere Schrift | Texto más grande | Texte plus grand | |
 | Just nu (raden med det du valt; inte *Samtidigt*) | Right now (de: *Gerade jetzt*) | Ahora mismo | En ce moment |
 | Dagens citat (#3485-raden; ett nytt citat varje dag) | Quote of the day (de: *Zitat des Tages*) | Cita del día | Citation du jour |
 | Dagens fråga (#2666, en fråga per kalenderdag utan poäng) | Question of the day (de: *Frage des Tages*) | Pregunta del día | Question du jour |
