@@ -6849,3 +6849,5 @@ body.prova-amnen :is(.jump-go, #fb-cancel) { min-height: 44px; min-width: 44px; 
 
 /* Stor text på 400 px (#5099, UX-fynd 16): "1300-TALET" bryts inte vid bindestrecket, raden tar den bredd texten behöver (inom sidhuvudets bredd) */
 .app:is(.ui-big, .ui-huge):not(.duk) .masthead .segment-note { width: max-content; max-width: 100%; }
+/* Startfelet (#5099): Försök igen är en tryckyta på minst 44 px */
+.loading-fel .chip-btn { min-height: 44px; min-width: 44px; padding: 12px 20px; font-size: var(--fs-3, 16px); }
