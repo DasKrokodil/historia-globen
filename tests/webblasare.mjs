@@ -2318,6 +2318,8 @@ async function run(browser, vp) {
       if (await fresh.isVisible('#jump-back')) throw new Error('raden ligger kvar efter Tillbaka');
       // Stängs introt med korset, och står året kvar på introts år, visas raden på samma sätt
       await openIntro();
+      await fresh.waitForFunction(t => document.getElementById('year-big')?.textContent.trim() === t, target, { timeout: T.step }); // året flyttas strax efter att dialogen ritats (#5117)
+      await fresh.waitForTimeout(600);
       await fresh.click('#intro-close');
       await fresh.waitForSelector('#intro', { state: 'hidden', timeout: T.step });
       await fresh.waitForSelector('#jump-back', { state: 'visible', timeout: T.step });

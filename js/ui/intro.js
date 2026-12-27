@@ -45,14 +45,19 @@ export class Intro {
   open(opener = null) {
     if (!this.ready) return;
     this.opener = opener;
-    this.onStart?.(this.data.year);
     this.root.hidden = false;
     this.showStep(0);
+    // Året sätts efter att dialogen har ritats (#5117): med Gammal karta på tar omritningen flera sekunder, och dialogen ska synas först
+    // Stängs dialogen innan dess flyttas inte året alls (close() avbryter)
+    const start = () => { if (this.pendingStart !== start) return; this.pendingStart = null; this.onStart?.(this.data.year); };
+    this.pendingStart = start;
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => setTimeout(start, 0)); else start();
     requestAnimationFrame(() => this.closeBtn.focus({ preventScroll: true }));
   }
 
   close(refocus = true) {
     if (this.root.hidden) return;
+    this.pendingStart = null;
     this.root.hidden = true;
     if (refocus) {
       const fallback = typeof this.fallbackFocus === 'function' ? this.fallbackFocus() : this.fallbackFocus;

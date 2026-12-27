@@ -309,8 +309,20 @@ export class DiscoveryLayer {
         for (const q of e.periods) if (q.start <= now) this.lifted.push(q.geometry);
       }
       this.fades = new Map((this.doc.decorations ?? []).filter(d => d.fade).map(d => [d.id, this._fade(d)]));
-      this.fogDirty = true;
+      // Dimman byggs bara om när det den visar har ändrats (#5117): ett årsbyte som varken lyfter ett nytt område eller flyttar
+      // en resas spets ger samma bild, och ombyggnaden är det dyra (flera sekunder med Gammal karta på)
+      const sig = this._fogSignature();
+      if (sig !== this.fogSig || !this.fogCanvas) { this.fogSig = sig; this.fogDirty = true; }
     }
+  }
+
+  /** Det dimman ritas av: vilka områden som är lyfta (och hur mycket), resornas spetsar och om typsnittet är laddat. */
+  _fogSignature() {
+    this.geomIds ??= new WeakMap();
+    const id = g => { if (!this.geomIds.has(g)) this.geomIds.set(g, (this.geomIdN = (this.geomIdN ?? 0) + 1)); return this.geomIds.get(g); };
+    const lifted = this.lifted.map((g, i) => `${id(g)}:${this.partialLevels.get(i) ?? 1}`).join(',');
+    const reached = JSON.stringify(this.reached);
+    return `${this.fonts}|${lifted}|${reached}`;
   }
 
   /** Papperskornen som mönster; brickan görs en gång. */
