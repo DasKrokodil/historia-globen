@@ -103,6 +103,7 @@ const GAMLA_YTOR = JSON.parse(fs.readFileSync(new URL('./gamla-ytor.json', impor
 const GAMLA_NAMN = new Set(GAMLA_YTOR.namn);
 export const arGammalYta = namn => process.env.VY === 'dagens' || GAMLA_NAMN.has(namn) || (GAMLA_YTOR.borjar.some(b => namn.startsWith(b)) && !GAMLA_YTOR.utom.some(u => namn.startsWith(u)));
 let gammalYtaNu = false;
+const PROVLAGE_AV = 'export const PROVLAGE = false;';
 const provlageKod = () => `export const PROVLAGE = true;${gammalYtaNu ? `
 try { if (window === window.top && !new URLSearchParams(location.search).has('vy')) { const q = new URLSearchParams(location.search); q.set('vy', 'dagens'); history.replaceState(history.state, '', location.pathname + '?' + q + location.hash); } } catch { /* ingen adress att ändra */ }` : ''}`;
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com']; // avbrutna typsnitt är tillåtna
@@ -349,7 +350,9 @@ async function newTestContext(browser, opts) {
   // Nya sidan som standard (#5127, #5123): dev-bygget har PROVLAGE = true och ämnesvyn som standard, men källträdet och CI:s bygge har PROVLAGE = false.
   // Sviten kör därför som dev-bygget: js/prova-bygge.js ersätts med PROVLAGE = true. Kontroller som provar gamla ytor (Lager, Teman, stegknappar, Karta-gruppen
   // m.fl.; tests/gamla-ytor.json) får dessutom ?vy=dagens satt av samma modul innan prova.js läser adressen. Beslutet tas när sidan begär filen, så det följer
-  // den kontroll som körs. PROVLAGE=av kör som produktionsbygget (inget provläge); VY=dagens tvingar gamla läget för alla kontroller.
+  // den kontroll som körs. Gamla ytor kör som produktionsbygget (PROVLAGE = false, som sviten gjorde före nya sidan): ?vy=dagens i dev har dev-standarderna kvar
+  // (Överraska, Gissa, Globen svarar, Medaljer i PA_PA_DEV) och de ändrar gamla ytor (Medaljer tar bort stegknapparna), så en gammal kontroll kan inte provas där. Provläges-kontroller
+  // med egen sida får PROVLAGE = true och ?vy=dagens (provlageKod). PROVLAGE=av kör som produktionsbygget (inget provläge); VY=dagens tvingar gamla läget för alla kontroller.
   // CI:s bygge (scripts/build-site.sh utan INKLUDERA_PROVLAGE) har inte filerna som bara dev-bygget kopierar (provläget Väsen: data/prova-vasen.json, bilderna, spel.html).
   // Saknas en av dem i bygget (404) hämtas den ur källträdet, så att sviten ser samma filer som dev-bygget (#5127).
   if (process.env.PROVLAGE !== 'av') await c.route(u => /\/(data\/prova-vasen\.json|images\/(vasen|resa)\/[^/]+\.webp|spel\.html|css\/spel\.css)$/.test(u.pathname), async r => {
@@ -360,7 +363,7 @@ async function newTestContext(browser, opts) {
     const typ = { '.json': 'application/json', '.webp': 'image/webp', '.html': 'text/html; charset=utf-8', '.css': 'text/css' }[path.extname(fil)];
     return r.fulfill({ status: 200, contentType: typ, body: fs.readFileSync(fil) });
   });
-  if (process.env.PROVLAGE !== 'av') await c.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+  if (process.env.PROVLAGE !== 'av') await c.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: gammalYtaNu && process.env.VY !== 'dagens' ? PROVLAGE_AV : provlageKod() }));
   // Förslagsformuläret laddar Cloudflare Turnstile när det öppnas. Provsidorna når inte Cloudflare på riktigt: widgeten fick 400 gång på gång och
   // de felen syntes i konsolkontrollen under alla kontroller som körde efteråt i samma kontext. Ingen kontroll prövar Turnstile självt (det görs i
   // tests/feedback.test.mjs), så alla provsidor får samma stub som de kontroller som öppnar formuläret redan hade.
