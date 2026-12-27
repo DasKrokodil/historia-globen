@@ -7,3 +7,9 @@
 **Ordning:** ett område per pull request (animationer först, sedan figurer, väsen, musik, relief), som ändrar en rad i listan. Kartläggning, mätning och ingångar: [uppflyttning-provlagen.md](../storstadning/fas5/uppflyttning-provlagen.md).
 
 **Spärr:** uppflyttnings-PR:erna slås inte ihop före licensrevisionen (#5125) och faktagranskningen (#5126) är klara utan blockerande fynd.
+
+## DasKrokodils svar 2026-12-27 (#4572, ordagrant)
+
+- **Standard:** "Alla standard." Figurer, animationer, väsen, musik och relief är på för alla besökare utan `?prova=`. Flaggan `UPPFLYTTADE_I_PRODUKTION` är bara släppbrytaren: den sätts till `true` vid releasen och därefter finns ingen provgrind för de fem områdena. `provlage.py` skyddar fortfarande mot alla andra provlägen.
+- **Granskningens A-frågor:** "1. Släpp den 2. Ja 3. Undantag 4. Ja". Tolkning (tillsynen): soldansfiguren följer med; beslutet 2026-12-25 om människofigurer gäller; **slagens trupper lämnar provläget med ett uttryckligt undantag** från kravet i `2026-12-25-krigarfigurer-ny-design.md` (DasKrokodil: "Undantag"); tragedy-flaggan för Suez, Panama och transkontinentala görs i #5133.
+- Lugn rörelse och `prefers-reduced-motion` stänger av rörelse; musik startar aldrig av sig självt. Lata laddningar och mätning: #5140.
