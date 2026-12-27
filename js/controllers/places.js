@@ -174,7 +174,7 @@ export function createPlaces(app) {
     await loadAt(centre());
     const place = at(centre());
     if (place) open(place, centre());
-    else say(ui('place.noneHere'), 'plats', { priority: 1 });
+    else if (!app.ingenPlatsMedKort?.()) say(ui('place.noneHere'), 'plats', { priority: 1 }); // krok för ?prova=amnen: Enter öppnar då Samtidigt
   }
   globe.onActivate = flatMap.onActivate = activate;
 

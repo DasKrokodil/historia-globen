@@ -2466,6 +2466,7 @@
   "amnen.skiljer": "Die Quellen weichen voneinander ab",
   "amnen.andra": "Gleichzeitig in anderen Themen: {namn}",
   "amnen.sok.annat": "Anderes Thema: {namn}",
+  "amnen.sok.tema": "Thema: {namn}",
   "amnen.spela.start": "Thema abspielen",
   "amnen.spela.paus": "Pause",
   "amnen.spela.forts": "Weiter",
@@ -2517,5 +2518,6 @@
   "detail.handle.half": "{name}, halb offen. {action}, oder nutzen Sie die Pfeiltasten nach oben und unten.",
   "detail.handle.full": "{name}, ganz offen. {action}, oder nutzen Sie die Pfeiltasten nach oben und unten.",
   "detail.handle.more": "Tippen Sie, um mehr zu zeigen",
-  "detail.handle.less": "Tippen Sie, um es zu verkleinern"
+  "detail.handle.less": "Tippen Sie, um es zu verkleinern",
+  "fel.year": "Die Ereignisse dieses Jahres konnten nicht geladen werden, weil sie nicht abgerufen werden konnten. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
 }

@@ -2466,6 +2466,7 @@
   "amnen.skiljer": "Les sources divergent",
   "amnen.andra": "En même temps dans d’autres sujets : {namn}",
   "amnen.sok.annat": "Autre sujet : {namn}",
+  "amnen.sok.tema": "Sujet : {namn}",
   "amnen.spela.start": "Lire le sujet",
   "amnen.spela.paus": "Pause",
   "amnen.spela.forts": "Continuer",
@@ -2517,5 +2518,6 @@
   "detail.handle.half": "{name}, à moitié ouverte. {action}, ou utilisez les flèches haut et bas.",
   "detail.handle.full": "{name}, entièrement ouverte. {action}, ou utilisez les flèches haut et bas.",
   "detail.handle.more": "Touchez pour afficher plus",
-  "detail.handle.less": "Touchez pour la réduire"
+  "detail.handle.less": "Touchez pour la réduire",
+  "fel.year": "Les événements de cette année n’ont pas pu être chargés, car ils n’ont pas pu être récupérés. Vérifiez votre connexion et réessayez."
 }

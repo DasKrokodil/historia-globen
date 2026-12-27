@@ -11,6 +11,7 @@ import { empireStory } from '../ui/funfact.js';
 import { rangeParts, rangeText } from './range.js';
 import { PREHISTORY_LAST } from '../time-scale.js';
 import { placeStateLine } from '../focus/place.js';
+import { reportFailure, clearFailure, hasFailure } from '../ui/data-fel.js';
 
 /**
  * Yngre läsare (#1191): en lektion för årskurs F-3 eller 4-6, eller Samtidighetsjakten, som riktar sig till elever upp till
@@ -49,6 +50,9 @@ export function createRender(app) {
   const capital = s => (s ? s[0].toLocaleUpperCase(LANG) + s.slice(1) : s);
   function announceYear() {
     statusTimer = 0;
+    // Texterna för året är inte inlästa än (eller gick inte att läsa): inget "0 händelser" före svaret (#5079, F-15)
+    if (detailsPending) { statusTimer = setTimeout(announceYear, 300); return; }
+    if (hasFailure('ar')) return; // beskedet om felet lästes redan upp av data-fel.js
     if (state.domain === 'geologic') return; // människoåret hör inte till jordens läge (#3779); reglaget där läser upp sin egen tid
     if (timeline.playing || state.range || app.tour?.active || !$('pause-note').hidden) return;
     const year = timeline.year, fine = !!state.focus?.fine;
@@ -140,12 +144,22 @@ export function createRender(app) {
 
   // Händelsernas långa fält (sammanfattning, bild, källor) för det som syns laddas strax efter att man har dragit
   // dit (#337), så att faktarutan och Samtidigt-kortets bilder oftast redan finns när man klickar
-  let prefetchTimer = 0;
+  let prefetchTimer = 0, detailsPending = null;
   function prefetchDetails() {
     clearTimeout(prefetchTimer);
     prefetchTimer = setTimeout(() => {
       const evs = [...visible.map(v => v.e), ...ff.active.flatMap(f => f.events.map(id => data.byId[id]))];
-      if (evs.some(e => e && !e._full)) loadEventDetails(evs).catch(err => console.warn('Händelsernas texter kunde inte laddas', err));
+      if (!evs.some(e => e && !e._full)) { clearFailure('ar'); return; }
+      // Utan nät (#5079, F-15): synligt besked med Försök igen i stället för tystnad; statusraden väntar på inläsningen
+      const load = () => {
+        const p = loadEventDetails(evs).then(() => clearFailure('ar'), err => {
+          console.warn('Händelsernas texter kunde inte laddas', err);
+          reportFailure('ar', ui('fel.year'), load);
+        });
+        detailsPending = p.finally(() => { if (detailsPending === p) detailsPending = null; });
+        return p;
+      };
+      load();
     }, 400);
   }
 
