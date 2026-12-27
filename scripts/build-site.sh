@@ -116,6 +116,8 @@ done
 copy data/watch-kanaler.json
 # Provläget Överraska mig (#4459): urvalet som hoppas över; läses bara med ?prova=overraska
 copy data/overraska.json
+# Provläget Skojspråk (#1166, #4920): ordlistan som läses med ?prova=latin
+copy data/prova-latin.json
 # Dagens citat (#2617): citaten som kortet under Mer laddar när det öppnas (js/ui/citat.js)
 copy data/citat.json
 # Språkens historia (#4725): läses bara med ?prova=sprakhistoria
