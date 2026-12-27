@@ -6912,3 +6912,6 @@ body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot .revi
 
 /* Granskning 2026-12-28, fynd 4: Visste du?-kortet låg cirka 6 px från "Välj ett ämne" på mobil; minst 16 px luft */
 @media (max-width: 760px) { body.prova-amnen .app:not(.lesson):not(.touring) :is(#funfact, .ff-tab) { margin-bottom: 12px; } }
+
+/* Granskning 2026-12-28, fynd 15: Presentationsläget gör faktatexten på korten större (sista bänken), inte bara knapparna */
+.presentation-mode :is(.funfact .ff-text, .detail p) { font-size: 20px; line-height: 1.45; }
