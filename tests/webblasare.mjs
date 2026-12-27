@@ -3088,6 +3088,32 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Tryckytor (#5099): källraden, Skicka förslag, Avbryt, Gå och årsfältet är minst 44 px höga', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1066`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      const hojd = sel => tp.evaluate(s => { const e = document.querySelector(s); const r = e?.getBoundingClientRect(); return r && r.width ? Math.round(r.height) : null; }, sel);
+      const fel = [];
+      await tp.evaluate(() => document.getElementById('btn-panel').click());
+      await tp.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: T.step });
+      await tp.evaluate(() => [...document.querySelectorAll('#event-list .event-btn')].find(e => e.getClientRects().length).click());
+      await tp.waitForSelector('#detail:not([hidden]) [data-source-row]', { timeout: T.step });
+      const kall = await hojd('#detail [data-source-row]');
+      if (!(kall >= 44)) fel.push(`källraden ${kall} px`);
+      await tp.evaluate(() => document.getElementById('year-jump').click());
+      await tp.waitForSelector('#jump-pop:not([hidden])', { timeout: T.step });
+      for (const s of ['#jump-input', '#jump-pop .jump-go']) { const h = await hojd(s); if (!(h >= 44)) fel.push(`${s} ${h} px`); }
+      await tp.keyboard.press('Escape');
+      await tp.evaluate(() => document.getElementById('btn-menu')?.click());
+      await tp.evaluate(() => document.getElementById('btn-feedback').click());
+      await tp.waitForSelector('#feedback:not([hidden])', { timeout: T.step });
+      for (const s of ['#fb-submit', '#fb-cancel']) { const h = await hojd(s); if (!(h >= 44)) fel.push(`${s} ${h} px`); }
+      if (fel.length) throw new Error(fel.join(', '));
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Stor text (#5099): århundradet under årtalet står på en rad och ingen sidoscroll', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
