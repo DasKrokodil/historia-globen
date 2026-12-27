@@ -1927,7 +1927,7 @@
   "feedback.privacyLink": "Read the full About your data page",
   "humor.label": "Humorous texts",
   "humor.note": "Show satire next to the facts. It is always marked as satire.",
-  "settings.bigText": "Large text (projector)",
+  "settings.bigText": "Larger text",
   "settings.bigTextNote": "Enlarges the interface to 125–150%, for example for a projector. On smaller screens, such as a phone, it becomes 125%.",
   "humor.locked": "Humorous texts are off in lessons and the Same-time Hunt.",
   "humor.langOnly": "Humour versions exist only in Swedish and English.",
@@ -2509,8 +2509,14 @@
   "amne.allSub": "All events, all subjects",
   "amne.sheetTitle": "Choose a subject",
   "amne.sheetNote": "The number shows how many events are in the data. Every event has a source: open an event and press Sources.",
-  "amne.count": "{n} events",
-  "amne.nearby": "{n} events in the subject near this year",
+  "amne.count": [
+    "{n} event",
+    "{n} events"
+  ],
+  "amne.nearby": [
+    "{n} event in the subject near this year",
+    "{n} events in the subject near this year"
+  ],
   "amne.nearNone": "No events in the subject near this year",
   "amne.goNearest": "Go to the nearest event: {year}",
   "amne.themes": "Themes in the subject",

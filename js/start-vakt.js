@@ -29,6 +29,7 @@
     const tx = TEXT[lang()];
     const fail = document.getElementById('loading-fel');
     if (!fail) return;
+    clearTimeout(timer); // en datafil som saknas får inte skrivas över av tidsgränstexten (#5099)
     fail.querySelector('p').textContent = kind === 'data' ? tx.data : tx.slow;
     fail.querySelector('button').textContent = tx.retry;
     const spin = document.getElementById('loading-text');
@@ -36,11 +37,17 @@
     fail.hidden = false;
     box.hidden = false;
     box.dataset.fel = kind;
+    // Resten av gränssnittet ligger kvar bakom rutan men ska inte gå att trycka på eller tabba till (#5099)
+    for (const el of box.parentNode.children) if (el !== box && !el.dataset.inertFore) { el.dataset.inertFore = el.inert ? '1' : '0'; el.inert = true; }
   }
 
   window.hgStartFel = show;
   const timer = setTimeout(() => show('slow'), LIMIT_MS);
-  window.hgStartKlar = () => { clearTimeout(timer); };
+  window.hgStartKlar = () => {
+    clearTimeout(timer);
+    const box = document.getElementById('loading');
+    if (box) for (const el of box.parentNode.children) if (el.dataset.inertFore) { el.inert = el.dataset.inertFore === '1'; delete el.dataset.inertFore; } // globen kom ändå: gränssnittet är åter tryckbart
+  };
   document.addEventListener('DOMContentLoaded', () => {
     const btn = document.getElementById('loading-retry');
     if (btn) btn.addEventListener('click', () => location.reload());
