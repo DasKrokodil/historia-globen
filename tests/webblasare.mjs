@@ -32606,6 +32606,35 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('Ämnesarket (#5055): Sök är en ruta utan flikar och Ordna i ämnesvyn, träffarna står i grupper (#5089)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async sok => {
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}${sok}&lang=sv#y=1066`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(1500);
+        await tp.locator('#btn-search').click();
+        await tp.locator('#focus-menu').waitFor({ state: 'visible', timeout: T.step });
+      };
+      await ladda('?prova=av');
+      if (!(await tp.locator('#focus-menu .focus-tabs').isVisible())) throw new Error('utan provläget saknas flikarna i Sök');
+      await ladda('?prova=amnen');
+      await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
+      if (await tp.locator('#focus-menu .focus-tabs').isVisible()) throw new Error('flikarna syns i ämnesvyn');
+      if (await tp.locator('#focus-menu .focus-sort').isVisible()) throw new Error('Ordna och Gruppera syns i ämnesvyn');
+      if (await tp.evaluate(() => !document.activeElement?.classList.contains('focus-search'))) throw new Error('fokus hamnade inte i sökfältet');
+      await tp.fill('#focus-menu .focus-search', 'rom');
+      await tp.waitForSelector('#focus-menu .focus-group', { timeout: T.step });
+      const grupper = await tp.locator('#focus-menu .focus-group-toggle').count();
+      if (grupper < 2) throw new Error(`träffarna står i ${grupper} grupp(er), väntade minst två`);
+      if (!(await tp.locator('#focus-menu .focus-item').first().isVisible())) throw new Error('inga träffar syns i den utfällda gruppen');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${grupper} grupper, inga flikar`;
+    } finally { await tctx.close(); }
+  });
+
   await check('Ämnesarket (#5055): ett faktakort för alla tidsåldrar, skinnen är av i ämnesvyn men kvar utan provläget (#5089)', async () => {
     const styles = JSON.parse(fs.readFileSync(new URL('../data/styles.json', import.meta.url), 'utf8'));
     const frames = [...new Set(styles.styles.map(style => style.frame).filter(Boolean))];
