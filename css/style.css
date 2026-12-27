@@ -6823,3 +6823,7 @@ body.prova-amnen .lang-wrap { display: contents; }
 body.prova-amnen #btn-lang { display: none !important; }
 body.prova-amnen .lang-menu { position: fixed; top: 56px; right: 16px; left: auto; z-index: var(--z-meny, 60); }
 body.prova-amnen #menu-big-text[aria-pressed="true"] { border-color: var(--brass); }
+
+/* Provlägesnotisen (#5099, UX-fynd 8, F-20; bara dev) täcker inte längre en etikett på globen: genomskinlig bakgrund och trycket går igenom, bara Stäng av tar emot tryck */
+.prova-note { background: rgba(8, 14, 28, .55); pointer-events: none; }
+.prova-note .prova-off { pointer-events: auto; }
