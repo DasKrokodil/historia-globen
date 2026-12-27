@@ -4,6 +4,7 @@
 import { setLandDecor } from './globe.js';
 import { SMALL_GLOBE_TEXTURE } from './texture-size.js';
 import { ui } from './i18n.js';
+import { provaRad } from './prova.js';
 
 const BILD = 'images/lager/terrang-2026.webp';
 const LITEN = 'images/lager/terrang-2026-2048.webp';
@@ -49,7 +50,7 @@ export async function createRelief(app) {
   const varning = document.createElement('span');
   varning.className = 'prova-relief-warn';
   varning.textContent = ` ${ui('prova.relief.warn')}`;
-  document.getElementById('prova-note')?.append(knapp, varning);
+  provaRad()?.append(knapp, varning);
   const visa = () => { varning.hidden = state.domain === 'geologic'; };
   store.subscribe(({ type }) => { if (type === 'domain') visa(); });
   visa();

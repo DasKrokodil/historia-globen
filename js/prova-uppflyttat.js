@@ -13,5 +13,5 @@ export const UPPFLYTTADE = {
   // musik
   musik: true,
   // relief
-  relief: false,
+  relief: true,
 };
