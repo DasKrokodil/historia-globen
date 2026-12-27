@@ -490,6 +490,7 @@ async function start() {
   ff.onSurprise = fact => jumpBack.run(() => {
     timeline.pause();
     timeline.year = fact.show[0];
+    ff.minimized = false; ff.autoClosed = false; // kortet för det man hoppade till ska öppnas, även när det var ihopfällt (granskning 2026-12-28, fynd 11); valet sparas inte
     app.refresh();
     app.orientToPanelHighlight();
   }, $('ff-surprise'));
