@@ -44,12 +44,13 @@ export function utanProva(search, pa = valda.size > 0) {
   return s ? `?${s}` : '';
 }
 
+let ankare = null;
+
 /** Raden "Provläge: <namn> · Stäng av" under årtalet, så att ett prov aldrig tas för standardvyn. Gör inget utan provläge. */
 export function visaProvMarkning(efter) {
+  ankare = efter || null;
   if (!valda.size || !efter) return;
-  const rad = document.createElement('p');
-  rad.id = 'prova-note';
-  rad.className = 'prova-note';
+  const rad = skapaRad(efter);
   const text = document.createElement('span');
   text.textContent = ui('prova.label', { name: [...valda].join(', ') });
   const av = document.createElement('button');
@@ -58,5 +59,18 @@ export function visaProvMarkning(efter) {
   av.textContent = ui('prova.off');
   av.addEventListener('click', () => location.assign(`${location.pathname}${utanProva(location.search)}${location.hash}`));
   rad.append(text, av);
+}
+
+function skapaRad(efter) {
+  const rad = document.createElement('p');
+  rad.id = 'prova-note';
+  rad.className = 'prova-note';
   efter.after(rad);
+  return rad;
+}
+
+/** Raden under årtalet där ett område lägger sin knapp. Uppflyttade områden (js/prova-uppflyttat.js) har ingen provmärkning, så raden
+ *  skapas då här, utan text, första gången något ber om den. Utan ankare (sidan är inte uppbyggd) ges ingen rad. */
+export function provaRad() {
+  return document.getElementById('prova-note') || (ankare ? skapaRad(ankare) : null);
 }
