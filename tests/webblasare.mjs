@@ -3058,6 +3058,18 @@ async function run(browser, vp) {
       await tp.waitForFunction(() => document.querySelectorAll('#focus-menu .layer-note').length > 0 && [...document.querySelectorAll('#focus-menu .layer-note')].some(n => n.textContent.startsWith('Ämne: ')), null, { timeout: T.step });
       const utan = await tp.evaluate(() => [...document.querySelectorAll('#focus-menu [data-key^="theme:"]')].filter(b => !b.querySelector('.layer-note')?.textContent.startsWith('Ämne: ')).length);
       if (utan > 3) throw new Error(`${utan} teman saknar ämne i Sök`);
+      // Omladdning: ämnet ur adressen (k= och l=) ger samma ämne i Spela ämne som i ämnesraden; kategorierna ensamma är Eget urval
+      await ladda(`${BASE}?prova=amnen&lang=sv${hav}`);
+      await tp.locator('#amne-knapp').click();
+      await tp.locator('#amne-ark [data-amne="krig"]').click();
+      await tp.waitForFunction(() => !document.getElementById('amnen-spela').hidden, null, { timeout: T.step });
+      await tp.waitForFunction(() => /k=krig/.test(location.hash) && /wars/.test(location.hash), null, { timeout: T.step }); // adressen skrivs efter en stund
+      await tp.reload({ waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(2500);
+      if (await tp.locator('#amnen-spela').evaluate(e => e.hidden)) throw new Error('Spela ämne försvann vid omladdning: ämnet ur adressen tappades');
+      await ladda(`${BASE}?prova=amnen&lang=sv#y=1325&k=krig`);
+      if (!(await tp.locator('#amnen-spela').evaluate(e => e.hidden))) throw new Error('bara k=krig utan ämnets lager ska vara Eget urval, men Spela ämne syns');
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
@@ -32498,7 +32510,7 @@ async function run(browser, vp) {
       const synliga = await tp.evaluate(() => [...document.querySelectorAll('button, a[href], input, summary, canvas[tabindex]')].filter(n => { const r = n.getBoundingClientRect(); const s = getComputedStyle(n); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && !n.closest('[hidden]'); }).length);
       await tp.locator('#more-toggle').click();
       const poster = await tp.evaluate(() => [...document.querySelectorAll('#more-menu .menu-group-body > *')].filter(n => n.getBoundingClientRect().height > 0).length);
-      if (poster !== 7) throw new Error(`Meny har ${poster} poster, väntade 7 (Sök är toppknapp, #5080)`);
+      if (poster !== 9) throw new Error(`Meny har ${poster} poster, väntade 9 (Sök är toppknapp, #5080; Språk och Större text är rader, #5089)`);
       await tp.keyboard.press('Escape');
       if (await tp.locator('#more-toggle').getAttribute('aria-expanded') === 'true') await tp.locator('#more-toggle').click();
       // Arket: nio rader, ett val flyttar inte tiden och sätter kategorierna
@@ -32623,6 +32635,36 @@ async function run(browser, vp) {
       if (olika.size !== 1) throw new Error(`i ämnesvyn ska alla ${frames.length} ramar se likadana ut, ${olika.size} olika: ${JSON.stringify(med.slice(0, 3))}`);
       if (errs.length) throw new Error(errs.join(' | '));
       return `${frames.length} skinn blir ett kort i ämnesvyn, ${utan.size} olika utan`;
+    } finally { await tctx.close(); }
+  });
+
+  await check('Ämnesarket (#5055): Språk och Större text är rader i Meny, toppknappen Språk är dold (#5089)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto('about:blank');
+      await tp.goto(`${BASE}?prova=amnen&lang=sv#y=1950`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
+      if (await tp.locator('#btn-lang').isVisible()) throw new Error('toppknappen Språk syns i ämnesvyn');
+      await tp.locator('#more-toggle').click();
+      if (!(await tp.locator('#menu-lang').isVisible()) || !(await tp.locator('#menu-big-text').isVisible())) throw new Error('raderna Språk och Större text saknas i Meny');
+      if (!/Språk/.test(await tp.locator('#menu-lang').innerText())) throw new Error('raden Språk heter fel');
+      // Större text slår på 125 % (ui-big), sparas och ligger kvar i Meny
+      await tp.locator('#menu-big-text').click();
+      if (await tp.locator('#menu-big-text').getAttribute('aria-pressed') !== 'true') throw new Error('Större text blev inte tryckt');
+      if (!(await tp.evaluate(() => document.getElementById('app').classList.contains('ui-big')))) throw new Error('klassen ui-big sattes inte');
+      if (await tp.evaluate(() => localStorage.getItem('hg-stor-text')) !== '1') throw new Error('valet sparades inte');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidled scroll med större text');
+      await tp.locator('#menu-big-text').click();
+      if (await tp.evaluate(() => document.getElementById('app').classList.contains('ui-big'))) throw new Error('Större text gick inte att stänga av');
+      // Språk öppnar språklistan och stänger Meny
+      await tp.locator('#menu-lang').click();
+      await tp.locator('#lang-menu').waitFor({ state: 'visible', timeout: T.step });
+      if (await tp.locator('#more-menu').isVisible()) throw new Error('Meny låg kvar när språklistan öppnades');
+      if ((await tp.locator('#lang-menu .lang-item').count()) < 5) throw new Error('språklistan har färre än fem språk');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'Språk och Större text som rader i Meny';
     } finally { await tctx.close(); }
   });
 

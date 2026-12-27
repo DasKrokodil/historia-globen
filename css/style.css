@@ -6815,3 +6815,8 @@ body.prova-amnen .detail-card[class*="frame-"] h3 { letter-spacing: normal; }
 body.prova-amnen .detail-card[class*="frame-"] h3::first-letter { color: inherit; }
 body.prova-amnen .detail-card[class*="frame-"] .detail-note > summary { color: var(--card-accent); }
 body.prova-amnen .detail-card[class*="frame-"] .detail-fig img { border-bottom: 0; }
+/* Språk och Större text som rader i Meny (#5089, storstädningen k1): toppknappen göms i ämnesvyn, listan öppnas av raden i Meny och ligger fast under toppraden */
+body.prova-amnen .lang-wrap { display: contents; }
+body.prova-amnen #btn-lang { display: none !important; }
+body.prova-amnen .lang-menu { position: fixed; top: 56px; right: 16px; left: auto; z-index: var(--z-meny, 60); }
+body.prova-amnen #menu-big-text[aria-pressed="true"] { border-color: var(--brass); }
