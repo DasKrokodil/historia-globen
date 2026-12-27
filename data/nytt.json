@@ -2,6 +2,54 @@
   "schema": "historia-globen/nytt@1",
   "releases": [
     {
+      "version": "7.0.0",
+      "date": "2026-12-27",
+      "points": [
+        {
+          "sv": "Över 700 nya händelser: globen har nu mer än 4 300 händelser, en ny kategori, Barn och familjeliv, och nio nya teman, till exempel Litteratur, Musik och Politisk historia.",
+          "en": "Over 700 new events: the globe now has more than 4,300 events, a new category, Children and family life, and nine new themes, including Literature, Music and Political history.",
+          "de": "Über 700 neue Ereignisse: Der Globus zeigt jetzt mehr als 4.300 Ereignisse, dazu eine neue Kategorie, Kinder und Familienleben, und neun neue Themen, darunter Literatur, Musik und Politische Geschichte.",
+          "es": "Más de 700 acontecimientos nuevos: el globo ya cuenta con más de 4300 acontecimientos, una categoría nueva, Infancia y vida familiar, y nueve temas nuevos, entre ellos Literatura, Música e Historia política.",
+          "fr": "Plus de 700 nouveaux événements : le globe en compte désormais plus de 4 300, une nouvelle catégorie, Enfance et vie de famille, et neuf nouveaux thèmes, notamment Littérature, Musique et Histoire politique."
+        },
+        {
+          "sv": "Slavhandeln över Atlanten visas nu som prickar mellan Afrika och Amerika när lagret Linjer är på, ett årtionde i taget 1650–1849. Varje prick står för tusen människor som kom fram, och källan står i teckenförklaringen.",
+          "en": "The Atlantic slave trade is now shown as dots between Africa and the Americas when the Lines layer is on, one decade at a time from 1650 to 1849. Each dot stands for a thousand people who arrived, and the source is given in the map key.",
+          "de": "Der Sklavenhandel über den Atlantik erscheint jetzt als Punkte zwischen Afrika und Amerika, wenn die Ebene Linien eingeschaltet ist, jeweils ein Jahrzehnt von 1650 bis 1849. Jeder Punkt steht für tausend Menschen, die ankamen, und die Quelle steht in der Zeichenerklärung.",
+          "es": "La trata a través del Atlántico se muestra ahora con puntos entre África y América cuando la capa Líneas está activada, una década cada vez, de 1650 a 1849. Cada punto representa a mil personas que llegaron, y la fuente figura en la leyenda.",
+          "fr": "La traite à travers l’Atlantique apparaît désormais sous forme de points entre l’Afrique et l’Amérique lorsque le calque Lignes est activé, une décennie à la fois, de 1650 à 1849. Chaque point représente mille personnes arrivées à destination, et la source figure dans la légende."
+        },
+        {
+          "sv": "Satelliter och rymdstationer kretsar nu runt globen från året de sköts upp, och en illustrerad raket kan lyfta vid sju uppskjutningar. Det går att stänga av under Lager, där också Månen och Mars finns som små klot.",
+          "en": "Satellites and space stations now circle the globe from the year they were launched, and an illustrated rocket can lift off at seven launches. You can turn this off under Layers, where the Moon and Mars are also available as small globes.",
+          "de": "Satelliten und Raumstationen kreisen jetzt ab dem Jahr ihres Starts um den Globus, und bei sieben Starts kann eine illustrierte Rakete abheben. Das lässt sich unter Ebenen ausschalten, wo auch der Mond und der Mars als kleine Globen zu finden sind.",
+          "es": "Los satélites y las estaciones espaciales giran ahora alrededor del globo desde el año de su lanzamiento, y en siete lanzamientos puede despegar un cohete ilustrado. Se puede desactivar en Capas, donde también están la Luna y Marte como pequeños globos.",
+          "fr": "Les satellites et les stations spatiales tournent désormais autour du globe depuis l’année de leur lancement, et une fusée illustrée peut décoller lors de sept lancements. Vous pouvez le désactiver sous Calques, où la Lune et Mars sont aussi proposées en petits globes."
+        },
+        {
+          "sv": "Nytt i Lager: Språkens historia, en mörk glob som visar när och var språk först går att läsa, vilka som är släkt, hur nya språk föddes ur möten och vilka som står ensamma.",
+          "en": "New under Layers: the History of languages, a dark globe that shows when and where languages can first be read, which ones are related, how new languages arose from encounters and which stand alone.",
+          "de": "Neu unter Ebenen: Geschichte der Sprachen, ein dunkler Globus, der zeigt, wann und wo Sprachen erstmals lesbar sind, welche miteinander verwandt sind, wie neue Sprachen aus Begegnungen entstanden und welche allein stehen.",
+          "es": "Novedad en Capas: Historia de las lenguas, un globo oscuro que muestra cuándo y dónde se pueden leer por primera vez las lenguas, cuáles están emparentadas, cómo nacieron nuevas lenguas de los encuentros y cuáles están aisladas.",
+          "fr": "Nouveau dans Calques : Histoire des langues, un globe sombre qui montre quand et où les langues deviennent lisibles pour la première fois, lesquelles sont apparentées, comment de nouvelles langues sont nées de rencontres et lesquelles sont isolées."
+        },
+        {
+          "sv": "Lättare att hitta: Sök har en egen knapp överst och förstår årtal som 1066. Webbläsarens Tillbaka stänger öppna rutor, och om något inte går att ladda får du ett tydligt besked med Försök igen.",
+          "en": "Easier to find your way: Search has its own button at the top and understands years such as 1066. The browser’s Back button closes open panels, and if something cannot be loaded you now get a clear message with Try again.",
+          "de": "Leichter zurechtzufinden: Die Suche hat oben eine eigene Schaltfläche und versteht Jahreszahlen wie 1066. Die Zurück-Taste des Browsers schließt geöffnete Fenster, und wenn etwas nicht geladen werden kann, erhalten Sie jetzt eine klare Meldung mit Erneut versuchen.",
+          "es": "Más fácil de usar: la búsqueda tiene su propio botón arriba y entiende años como 1066. El botón Atrás del navegador cierra los paneles abiertos, y si algo no se puede cargar, ahora aparece un aviso claro con Reintentar.",
+          "fr": "Plus facile à utiliser : la recherche a son propre bouton en haut et comprend les années comme 1066. Le bouton Retour du navigateur ferme les fenêtres ouvertes, et si quelque chose ne se charge pas, un message clair avec Réessayer s’affiche désormais."
+        },
+        {
+          "sv": "Mer för skolan: två nya lektioner för åk 4–6, om hur Norden blev kristet och om tro och makt på 1500- och 1600-talen. Tolv turer slutar nu med ett slutkort som skiljer det vi vet från det som är omtvistat.",
+          "en": "More for the classroom: two new lessons for ages 10–12, on how the Nordic region became Christian and on faith and power in the 1500s and 1600s. Twelve tours now end with a closing card that separates what we know from what is disputed.",
+          "de": "Mehr für den Unterricht: zwei neue Lektionen für 10- bis 12-Jährige über die Christianisierung des Nordens und über Glaube und Macht im 16. und 17. Jahrhundert. Zwölf Touren enden jetzt mit einer Schlusskarte, die trennt, was wir wissen und was umstritten ist.",
+          "es": "Más para el aula: dos lecciones nuevas para alumnos de 10 a 12 años, sobre cómo los países nórdicos se hicieron cristianos y sobre la fe y el poder en los siglos XVI y XVII. Doce recorridos terminan ahora con una tarjeta final que separa lo que sabemos de lo que se discute.",
+          "fr": "Plus pour la classe : deux nouvelles leçons pour les 10–12 ans, sur la christianisation des pays nordiques et sur la foi et le pouvoir aux XVIe et XVIIe siècles. Douze visites se terminent désormais par une carte de fin qui distingue ce que nous savons de ce qui est débattu."
+        }
+      ]
+    },
+    {
       "version": "6.9.0",
       "date": "2026-12-22",
       "points": [
