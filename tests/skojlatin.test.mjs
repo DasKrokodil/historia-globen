@@ -11,3 +11,8 @@ test('varje latinskt ord har en ordbokssida och pekar på texter som finns', () 
     for (const k of o.keys) assert.ok(k in sv, `okänd nyckel ${k}`);
   }
 });
+
+test('bygget kopierar ordlistan till dist (#4920)', () => {
+  const bygg = fs.readFileSync(new URL('../scripts/build-site.sh', import.meta.url), 'utf8');
+  assert.match(bygg, /^copy data\/prova-latin\.json$/m, 'scripts/build-site.sh måste kopiera data/prova-latin.json');
+});
