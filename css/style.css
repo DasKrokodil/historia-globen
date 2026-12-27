@@ -6757,7 +6757,7 @@ body:has(#prova-relief) .places-here { top: 204px; }
 /* ===== Ämnesarket och ämnesraden (#5055, storstädningen k1; bara med ?prova=amnen, klassen prova-amnen på body sätts av js/amnen-ark.js) =====
    Allt som k1 döljer göms här och finns kvar i koden och utan provläget. Raderna sist i filen, så att konflikterna med andra pull requests blir små. */
 body.prova-amnen :is(#btn-events, #btn-layers, #btn-themes, #btn-tour, #btn-intro, #btn-quote, #btn-share, #btn-support, #quote-strip, #borja-har, #track-ff,
-  #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, .menu-end, [data-group="map"], .step[data-step]) { display: none !important; }
+  #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, [data-group="map"], .step[data-step]) { display: none !important; }
 body.prova-amnen .more-menu .menu-group-btn, body.prova-amnen .more-menu .menu-label { display: none !important; }
 body.prova-amnen .more-menu .menu-group-body, body.prova-amnen .more-menu .menu-group-body[hidden] { display: flex !important; padding: 0; }
 body.prova-amnen .more-menu .menu-group { border-top: 0; margin: 0; }
@@ -6919,3 +6919,8 @@ body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot .revi
 /* Granskning 2026-12-28, fynd 7: källraden stod tre gånger i faktakortet (överst, i "Källor och osäkerhet" och som länken "Källor" längst ned). På nya sidan står den
    bara i det hopfällbara avsnittet "Källor och osäkerhet"; raden överst och länken längst ned döljs (kvar i koden och i gamla läget). */
 body.prova-amnen .detail :is(button.detail-source-row, .detail-foot-sources) { display: none; }
+/* Granskning 2026-12-28, fynd 21: × som släpper det valda ämnet, bredvid pillret */
+.amne-hel { display: flex; align-items: center; gap: 6px; max-width: 100%; }
+.amne-klar { flex: none; min-width: 44px; min-height: 44px; border: 1px solid var(--brass); border-radius: 50%; background: var(--night-2); color: var(--parchment); font: 400 20px/1 var(--f-body); cursor: pointer; }
+.amne-klar[hidden] { display: none; }
+.amne-klar:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
