@@ -6846,3 +6846,7 @@ body.prova-amnen .info-btn::after { inset: -10px; }
 body.prova-amnen .focus-clear { min-height: 44px; min-width: 44px; font-size: 12px; }
 body.prova-amnen .focus-active-text { font-size: 12px; }
 body.prova-amnen :is(.jump-go, #fb-cancel) { min-height: 44px; min-width: 44px; }
+
+/* Provlägesnotisen (#5099, UX-fynd 8, F-20; bara dev) täcker inte längre en etikett på globen: genomskinlig bakgrund och trycket går igenom, bara Stäng av tar emot tryck */
+.prova-note { background: rgba(8, 14, 28, .55); pointer-events: none; }
+.prova-note .prova-off { pointer-events: auto; }
