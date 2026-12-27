@@ -148,6 +148,7 @@ for (const lang of ['sv', 'en', 'de', 'es', 'fr']) test(`${lang}: dagens gräns 
 // #2149: endast dessa nycklar får avsiktligt vara lika svenska, på angivna språk.
 // Listan omfattar även gemensamma ord; att de råkar stavas lika är inget översättningsfel.
 const identicalUiExceptions = {
+  'lic.publicDomain': ['en'], // "Public domain" är det engelska uttrycket (licensrader, #5078).
   'review.line': ['en', 'de', 'es'], // Bara platshållare och skiljetecken.
   'duk.tipStepKeys': ['en'], // Tangentnamnen PageDown och PageUp är engelska på tangentbordet (#4364); de andra språken har egna tangentnamn.
   'duk.tipEscKeys': ['en', 'de', 'es'], // Tangenten heter Esc på tangentbordet (franskt tangentbord: Échap) (#4364).

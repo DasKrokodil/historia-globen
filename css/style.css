@@ -6824,5 +6824,25 @@ body.prova-amnen #btn-lang { display: none !important; }
 body.prova-amnen .lang-menu { position: fixed; top: 56px; right: 16px; left: auto; z-index: var(--z-meny, 60); }
 body.prova-amnen #menu-big-text[aria-pressed="true"] { border-color: var(--brass); }
 
-/* Stor text på 400 px (#5099, UX-fynd 16): "1300-TALET" bryts inte vid bindestrecket, raden tar den bredd texten behöver (inom sidhuvudets bredd) */
-.app:is(.ui-big, .ui-huge):not(.duk) .masthead .segment-note { width: max-content; max-width: 100%; }
+/* Storstädning UX-batch A (#5098, bara ?prova=amnen): läsbart källed, hopfällt kort utan källänkar, flytande kontroller som inte krockar, 44 px tryckytor */
+/* 1. Visste du?-kortet är ljust: källänkar, källedets etikett och "Samtidigt i andra ämnen" använder kortets mörka bläck (var ljusa temafärger, 1,0–1,9:1) */
+body.prova-amnen .ff-amnen { color: var(--vellum-ink); }
+body.prova-amnen .ff-amnen a { color: var(--ff-brass-deep); }
+body.prova-amnen .ff-kalla-led { color: #22190c; }
+body.prova-amnen .ff-skiljer, body.prova-amnen .ff-skiljer-badge { color: var(--ff-brass-deep); }
+body.prova-amnen .ff-skiljer-badge { border-color: var(--ff-brass-deep); }
+/* 2. Ett hopfällt kort visar bara rubrikraden: inga källänkar (och inga tabbstopp) på någon bredd */
+#funfact.ff-s-closed :is(.ff-amnen, .ff-kallor) { display: none; }
+/* 3. Spela ämnet ligger under sidhuvudet och döljs när en yta ovanpå är öppen (Sök, Meny, Samtidigt, ämnesarket); Hoppa till år-raden "time-fold" finns inte i ämnesvyn */
+body:has(#btn-search[aria-expanded="true"], #more-toggle[aria-expanded="true"], #btn-panel[aria-expanded="true"], dialog.amne-ark[open]) #amnen-spela { display: none; }
+body.prova-amnen .time-fold { display: none !important; }
+@media (max-width: 760px) {
+  /* faktarutan slutar ovanför "Ämne: …"-raden (knapp + statusrad), så att knappen inte täcker rutans nederkant */
+  body.prova-amnen #app:not(.touring) #detail.detail-card { bottom: calc(var(--timebar-top, 104px) + 6px + 70px + 8px); }
+}
+/* 4. Tryckytor på minst 44 px och text på minst 12 px i ämnesvyns nya delar */
+body.prova-amnen .detail-card .detail-source-row { min-height: 44px; display: flex; align-items: center; }
+body.prova-amnen .info-btn::after { inset: -10px; }
+body.prova-amnen .focus-clear { min-height: 44px; min-width: 44px; font-size: 12px; }
+body.prova-amnen .focus-active-text { font-size: 12px; }
+body.prova-amnen :is(.jump-go, #fb-cancel) { min-height: 44px; min-width: 44px; }
