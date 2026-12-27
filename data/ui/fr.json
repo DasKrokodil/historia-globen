@@ -2460,7 +2460,7 @@
   "prova.vasen.tale": "Le récit",
   "prova.vasen.origin": "D’où il vient",
   "prova.vasen.alt": "{name} en figure 3D, une interprétation",
-  "amnen.hemvy.besked": "Nous commençons en {year} : un moment où deux choses se passaient en même temps.",
+  "amnen.hemvy.besked": "Nous commençons vers {year} : un moment où deux choses se passaient en même temps.",
   "amnen.kallor.label": "Sources",
   "amnen.kallor.saknas": "source manquante",
   "amnen.skiljer": "Les sources divergent",

@@ -2460,7 +2460,7 @@
   "prova.vasen.tale": "El relato",
   "prova.vasen.origin": "De dónde viene",
   "prova.vasen.alt": "{name} como figura 3D, una interpretación",
-  "amnen.hemvy.besked": "Empezamos en {year}: un momento en el que dos cosas ocurrían a la vez.",
+  "amnen.hemvy.besked": "Empezamos hacia {year}: un momento en el que dos cosas ocurrían a la vez.",
   "amnen.kallor.label": "Fuentes",
   "amnen.kallor.saknas": "falta la fuente",
   "amnen.skiljer": "Las fuentes difieren",

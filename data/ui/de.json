@@ -2460,7 +2460,7 @@
   "prova.vasen.tale": "Die Erzählung",
   "prova.vasen.origin": "Woher sie kommt",
   "prova.vasen.alt": "{name} als 3D-Figur, eine Deutung",
-  "amnen.hemvy.besked": "Wir beginnen im Jahr {year}: ein Moment, in dem zwei Dinge gleichzeitig im Gange waren.",
+  "amnen.hemvy.besked": "Wir beginnen um {year}: ein Moment, in dem zwei Dinge gleichzeitig im Gange waren.",
   "amnen.kallor.label": "Quellen",
   "amnen.kallor.saknas": "Quelle fehlt",
   "amnen.skiljer": "Die Quellen weichen voneinander ab",
