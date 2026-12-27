@@ -90,7 +90,7 @@ export function createAddress(app) {
    */
   function announce(hash, search, found = []) {
     const all = [...found, ...decodeProblems(hash, search)];
-    const order = ['tour', 'focus', 'year', 'compare'];
+    const order = ['tour', 'focus', 'mission', 'tag', 'year', 'compare'];
     app.linkNotice?.show(order.flatMap(kind => all.filter(p => p.kind === kind).slice(0, 1)));
   }
 
@@ -116,6 +116,7 @@ export function createAddress(app) {
       }
       // Urvalet hör till den förinställda vyn och måste sättas efter lagren: varje enskilt lagerval lämnar annars vyn.
       layers.setTag(views?.tags?.[s.tag] ? s.tag : null);
+      if (s.tag && views?.tags && !views.tags[s.tag]) found.push({ kind: 'tag', why: 'missing', value: s.tag }); // urvalet i länken finns inte (#5108, F-39)
       if (s.filters) panel.setFilters(s.filters.filter(c => allCategories.includes(c)));
       timeline.pause();
       // Jordens läge (#3777, #3778): en länk med d=geologic sätter domänen och tiden (ma) och rör inget i människans läge; en länk i
@@ -265,6 +266,7 @@ export function createAddress(app) {
     // Ett elevuppdrag i länken (u, #741) startar efter vyn, så att uppdragets år gäller
     const missionId = read && !geoLink ? decodeMission(location.hash) : null;
     const hunting = !!missionId && !!app.hunt?.start(missionId);
+    if (missionId && !hunting && app.hunt?.missions && !app.hunt.missions.some(m => m.id === missionId)) found.push({ kind: 'mission', why: 'missing', value: missionId }); // uppdraget i länken finns inte (#5108, F-39)
     // Startläget får också en adress, så att Bakåt efter första steget kommer tillbaka hit
     settle();
     history.replaceState(null, '', `${location.pathname}${search()}${writtenHash}`);

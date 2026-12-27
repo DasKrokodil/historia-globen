@@ -20,6 +20,9 @@ export function noticeKey({ kind, why }) {
   if (kind === 'compare') return `compare.blocked.${why}`; // jämförelsen i länken fick inte börja (#3550): 'narrow', 'flat' eller 'mode'
   if (kind === 'tour') return why === 'fetch' ? 'link.tourFetch' : 'link.noTour';
   if (kind === 'focus') return 'link.noFocus';
+  if (kind === 'mission') return 'link.noMission'; // elevuppdraget u= finns inte (#5108, F-39)
+  if (kind === 'tag') return 'link.noTag'; // urvalet g= finns inte (#5108, F-39)
+  if (kind === 'year' && why === 'missing') return 'link.noYear'; // adressen har andra delar men inget år (#5108, F-38)
   return 'link.badYear';
 }
 
