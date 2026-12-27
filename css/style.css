@@ -6803,3 +6803,7 @@ body.prova-amnen .ff-tab, body.prova-amnen .funfact { bottom: calc(var(--timebar
 
 /* Sök är en synlig toppknapp (#5073); i ämnesvyn ligger den inte också som första post i Meny (#5080) */
 body.prova-amnen #btn-focus { display: none !important; }
+
+/* Sök är en ruta i ämnesvyn (#5089, V2 i kombination.md): de elva flikarna, Ordna och Gruppera efter tid döljs; fältet har fokus och träffarna står i grupper efter slag
+   (Linjer, Händelser, Teman, Länder …) som fälls ut av sökningen. Koden för flikarna ligger kvar och utan provläget är Sök som förut. */
+body.prova-amnen .focus-menu :is(.focus-tabs, .focus-sort) { display: none !important; }
