@@ -11,7 +11,7 @@ export const UPPFLYTTADE = {
   // vasen
   vasen: true,
   // musik
-  musik: false,
+  musik: true,
   // relief
   relief: false,
 };
