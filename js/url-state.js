@@ -162,6 +162,7 @@ export function decodeTour(hash, search = '') {
  *   tour   t (eller ?tur=) med tecken som inget tur-id kan ha        why 'missing'
  *   focus  f som inte är <typ>:<id> med en känd typ (FOCUS_TYPES)    why 'missing'
  *   year   y som inte är ett tal (y= utan värde räknas som saknat)   why 'format'
+ *   year   inget y men f, l, k, g, c eller y2 (utan t, u, m, d)      why 'missing' (#5108)
  * Ren funktion utan DOM som aldrig kastar. Att ett id följer formen men saknas i datan avgörs där registren finns
  * (js/controllers/address.js), som lägger till { kind, why: 'missing' | 'fetch', value } i samma lista.
  */
@@ -174,6 +175,9 @@ export function decodeProblems(hash, search = '') {
   if (focus != null && focus !== '' && !parseFocusKey(focus)) problems.push({ kind: 'focus', why: 'missing', value: focus });
   const year = params.get('y');
   if (year != null && year.trim() !== '' && !Number.isFinite(Number(year))) problems.push({ kind: 'year', why: 'format', value: year });
+  // En adress med fokus, lager, urval eller kamera men utan år kan inte öppnas som den är (#5108, F-38): ett besked i stället för tyst omskrivning.
+  // En tur (t), ett uppdrag (u), en lektion (m) och jordens läge (d) har eget år eller andra regler och räknas inte.
+  if ((year == null || year.trim() === '') && !['t', 'u', 'm', 'd'].some(k => params.has(k)) && ['f', 'l', 'k', 'g', 'c', 'y2'].some(k => (params.get(k) ?? '').trim() !== '')) problems.push({ kind: 'year', why: 'missing', value: '' });
   return problems;
 }
 

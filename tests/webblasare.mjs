@@ -3186,6 +3186,28 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Storstädning 1E (#5108): okänt uppdrag (u=), okänt urval (g=) och en adress med fokus men utan år ger ett besked i stället för tyst omskrivning', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      for (const [hash, vantat] of [['#y=1325&u=finns-inte', /Uppdraget ”finns-inte” finns inte/], ['#y=1325&g=finns-inte', /Urvalet ”finns-inte” i länken finns inte/], ['#f=theme:teknik', /Länken saknar ett år/]]) {
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}?lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(2500);
+        const text = await tp.evaluate(() => (document.getElementById('link-notice-card').hidden ? '' : document.getElementById('link-notice-text').textContent));
+        if (!vantat.test(text)) throw new Error(`${hash}: fel besked: "${text}"`);
+      }
+      // Ett giltigt urval och en tur utan år ger inget besked
+      for (const hash of ['#y=1325&g=oversikt', '#t=kolonierna']) {
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}?lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(2500);
+        if (!(await tp.evaluate(() => document.getElementById('link-notice-card').hidden))) throw new Error(`${hash}: oväntat besked`);
+      }
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget teman (#4611): med ?prova=teman vrids globen till temats händelse vid Nästa och Föregående', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
