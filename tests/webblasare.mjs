@@ -3031,6 +3031,36 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget ämnen (#5067): Enter på globen utan plats med kort öppnar Samtidigt, temana i Sök märks med ämne, allt av utan ?prova=amnen', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => {
+        await tp.goto('about:blank');
+        await tp.goto(url, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(2500);
+      };
+      const panelOppen = () => tp.evaluate(() => document.getElementById('btn-panel').getAttribute('aria-expanded') === 'true');
+      const enter = async () => { await tp.locator('#globe-canvas').focus(); await tp.keyboard.press('Enter'); await tp.waitForTimeout(1200); };
+      // Mitt i Stilla havet (en delad adress rör varken år eller kamera) finns ingen plats med kort
+      const hav = '#y=1325&c=0,-150';
+      await ladda(`${BASE}?prova=av&lang=sv${hav}`);
+      await enter();
+      if (await panelOppen()) throw new Error('Enter öppnade Samtidigt utan provläget');
+      await ladda(`${BASE}?prova=amnen&lang=sv${hav}`);
+      await enter();
+      if (!(await panelOppen())) throw new Error('Enter på globen öppnade inte Samtidigt med ?prova=amnen');
+      // Sök: fliken Teman, varje rad med ett tema har "Ämne: …" i raden under namnet
+      await tp.evaluate(() => document.getElementById('btn-focus').click());
+      await tp.locator('#focus-menu').waitFor({ state: 'visible', timeout: T.step });
+      await tp.locator('#focus-menu [data-tab="Teman"]').click();
+      await tp.waitForFunction(() => document.querySelectorAll('#focus-menu .layer-note').length > 0 && [...document.querySelectorAll('#focus-menu .layer-note')].some(n => n.textContent.startsWith('Ämne: ')), null, { timeout: T.step });
+      const utan = await tp.evaluate(() => [...document.querySelectorAll('#focus-menu [data-key^="theme:"]')].filter(b => !b.querySelector('.layer-note')?.textContent.startsWith('Ämne: ')).length);
+      if (utan > 3) throw new Error(`${utan} teman saknar ämne i Sök`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget teman (#4611): med ?prova=teman vrids globen till temats händelse vid Nästa och Föregående', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
@@ -32876,6 +32906,31 @@ async function runFaktarutaFel(browser) {
   return results;
 }
 
+// #5079 (F-15): årshopp utan nät ger ett synligt, översatt besked med Försök igen, aldrig "0 händelser" som enda svar
+async function runArshoppOffline(browser) {
+  const name = 'årshopp utan nät: synligt besked med Försök igen (inte "0 händelser"), och beskedet försvinner när nätet är tillbaka';
+  const context = await newTestContext(browser, { viewport: { width: 400, height: 800 }, locale: 'sv-SE' });
+  const page = await context.newPage();
+  try {
+    if (THREE_LOCAL) {
+      const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+      await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      await page.route(u => isFont(u.href), r => r.abort());
+    }
+    await page.goto(`${BASE}#y=-500`, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    await context.setOffline(true);
+    await page.evaluate(() => { location.hash = '#y=1914'; });
+    await page.waitForFunction(() => [...document.querySelectorAll('#data-fel .data-fel-rad')].some(r => /Årets händelser/.test(r.innerText) && r.querySelector('button.link-btn')), null, { timeout: T.step });
+    const text = await page.evaluate(() => document.getElementById('data-fel').innerText);
+    if (!/Årets händelser kunde inte läsas in/.test(text) || /0 händelser/.test(text)) return [{ name, ok: false, note: `fel besked: ${text.slice(0, 120)}` }];
+    await context.setOffline(false);
+    await page.evaluate(() => [...document.querySelectorAll('#data-fel .data-fel-rad')].find(r => /Årets händelser/.test(r.innerText)).querySelector('button.link-btn').click());
+    await page.waitForFunction(() => ![...document.querySelectorAll('#data-fel .data-fel-rad')].some(r => /Årets händelser/.test(r.innerText)), null, { timeout: T.step });
+    return [{ name, ok: true }];
+  } catch (e) { return [{ name, ok: false, note: String(e.message).split('\n')[0] }]; } finally { await context.close(); }
+}
+
 // #5074 (fas 2 nr 1): Tillbaka stänger översta ytan i stället för att byta vy; adressen är oförändrad och nästa Tillbaka går till föregående vy
 async function runTillbakaYta(browser) {
   const results = [];
@@ -33287,6 +33342,12 @@ try {
   console.log('\nfaktaruta vid fel');
   if (MED_AVSNITT && wanted('faktaruta vid fel')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('faktaruta vid fel') ? await runFaktarutaFel(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\nårshopp utan nät');
+  if (MED_AVSNITT && wanted('årshopp utan nät')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('årshopp utan nät') ? await runArshoppOffline(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
