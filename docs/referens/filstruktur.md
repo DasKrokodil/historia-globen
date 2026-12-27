@@ -49,6 +49,7 @@ js/globe-detail.js    skarpt utsnitt av kartan vid inzoomning: samma ritning i h
 js/year-clamp.js      gemensam klampning av år mot anroparens gränser (#1512)
 js/prova.js             provläget ?prova=<namn> på dev: isProva(), märkningen "Provläge: …" och Stäng av; ignoreras i produktion (#4458)
 js/prova-bygge.js       PROVLAGE = false i källträdet; bygget för dev sätter true i dist/ (scripts/provlage.py)
+js/prova-uppflyttat.js  områden som flyttats upp ur provläge (#5127): på i dev, i produktion först när växeln sätts
 js/overraska.js         provläget Överraska mig (?prova=overraska): knappen, det korta kortet, Visa mer och Dela, och frågan i Gissa först (?prova=gissa); hämtas bara med provläget (#4459)
 js/overraska-urval.js   vilka fun facts som får överraska, första meningen i kortet och när det går att gissa vad som kom först (rena funktioner)
 js/svarar.js            provläget Globen svarar (?prova=svarar): ringar med namnskyltar där något börjar när året byts, årtalsräkneverk och himmel per epok; hämtas bara med provläget (#4456)

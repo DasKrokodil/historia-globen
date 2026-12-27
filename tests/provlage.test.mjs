@@ -5,11 +5,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { provaNamn, utanProva, isProva, aktivaNamn, PA_PA_DEV } from '../js/prova.js';
+import { provaNamn, utanProva, isProva, aktivaNamn, PA_PA_DEV, uppflyttade } from '../js/prova.js';
+import { UPPFLYTTADE_I_PRODUKTION } from '../js/prova-uppflyttat.js';
 import { PROVLAGE } from '../js/prova-bygge.js';
 
 const SKRIPT = new URL('../scripts/provlage.py', import.meta.url).pathname;
 const KALLA = new URL('../js/prova-bygge.js', import.meta.url);
+const UPP = new URL('../js/prova-uppflyttat.js', import.meta.url);
 
 function kor(kommando, env, dist) {
   const miljo = { ...process.env, CF_PAGES_BRANCH: '', INKLUDERA_PROVLAGE: '', ...env };
@@ -19,6 +21,7 @@ function nyDist() {
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'provlage-'));
   fs.mkdirSync(path.join(dist, 'js'));
   fs.copyFileSync(KALLA, path.join(dist, 'js', 'prova-bygge.js'));
+  fs.copyFileSync(UPP, path.join(dist, 'js', 'prova-uppflyttat.js'));
   return dist;
 }
 const flagga = dist => /PROVLAGE = (\w+);/.exec(fs.readFileSync(path.join(dist, 'js', 'prova-bygge.js'), 'utf8'))[1];
@@ -77,4 +80,31 @@ test('godkända prov är på utan parameter bara i dev-bygget, och ?prova= går 
   assert.equal(aktivaNamn('', false).size, 0);
   assert.equal(aktivaNamn('?prova=medaljer', false).size, 0);
   assert.deepEqual([...aktivaNamn('?prova=av', true)], ['av']);
+});
+
+test('uppflyttade områden (#5127): på i dev utan parameter, av i produktion tills släppet, ?prova=av stänger dem i dev', () => {
+  assert.equal(UPPFLYTTADE_I_PRODUKTION, false);
+  assert.ok(uppflyttade.includes('animationer'));
+  const upp = ['animationer', 'figurer'];
+  assert.deepEqual([...aktivaNamn('', true, upp)], [...PA_PA_DEV, ...upp]);
+  assert.deepEqual([...aktivaNamn('?prova=gissa', true, upp)], ['gissa', ...upp]);
+  assert.deepEqual([...aktivaNamn('?prova=av', true, upp)], ['av']);
+  assert.deepEqual([...aktivaNamn('?prova=av', false, upp)], upp); // produktion ignorerar parametern
+  assert.equal(aktivaNamn('', false).size, 0); // utan uppflyttade i listan (källträdet) är produktion tom
+  assert.equal(isProva('animationer'), false); // källträdet: PROVLAGE och släppet är av
+});
+
+test('produktionskontrollen godkänner bara de fem områdena i prova-uppflyttat.js', () => {
+  const dist = nyDist();
+  assert.equal(kor('kontrollera', { CF_PAGES_BRANCH: 'production' }, dist).status, 0);
+  const fil = path.join(dist, 'js', 'prova-uppflyttat.js');
+  const text = fs.readFileSync(fil, 'utf8');
+  fs.writeFileSync(fil, text.replace('  relief: false,', '  relief: false,\n  hemligt: true,'));
+  const r = kor('kontrollera', { CF_PAGES_BRANCH: 'production' }, dist);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /får flyttas upp/);
+  fs.writeFileSync(fil, text.replace('UPPFLYTTADE_I_PRODUKTION = false;', 'UPPFLYTTADE_I_PRODUKTION = maybe;'));
+  assert.equal(kor('kontrollera', { CF_PAGES_BRANCH: 'production' }, dist).status, 1);
+  fs.rmSync(fil);
+  assert.equal(kor('kontrollera', { CF_PAGES_BRANCH: 'production' }, dist).status, 1);
 });
