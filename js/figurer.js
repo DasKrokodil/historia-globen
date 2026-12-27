@@ -274,6 +274,13 @@ export function createFigurer(app, { bara = null } = {}) {
   stillaInfo.className = 'prova-figur-info';
   stillaInfo.textContent = ui('prova.figurer.still');
   info.hidden = folj.hidden = resa.hidden = stillaInfo.hidden = true;
+  // I nya sidan (raden utan eget provläge, .prova-tyst) är noten en rad som viks ut vid tryck, så att den inte tar plats överst (css: .prova-tyst .prova-figur-info)
+  stillaInfo.tabIndex = 0;
+  stillaInfo.setAttribute('role', 'button');
+  stillaInfo.setAttribute('aria-expanded', 'false');
+  const vikUt = () => { const oppen = stillaInfo.classList.toggle('oppen'); stillaInfo.setAttribute('aria-expanded', String(oppen)); };
+  stillaInfo.addEventListener('click', vikUt);
+  stillaInfo.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); vikUt(); } });
   rad?.append(info, stillaInfo, resa, folj);
   const sattFolj = pa => {
     foljer = pa; foljd = '';
