@@ -32516,6 +32516,32 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('Ämnesarket (#5055): turerna är underrader i ämnena och en tur startar från arket (#5080)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto('about:blank');
+      await tp.goto(`${BASE}?prova=amnen&lang=sv#y=1950`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      await tp.locator('#amne-knapp').click();
+      const ark = tp.locator('#amne-ark');
+      await ark.waitFor({ state: 'visible', timeout: T.step });
+      const antal = await ark.locator('.amne-tur').count();
+      if (antal !== 33) throw new Error(`arket har ${antal} turer som underrader, väntade 33`);
+      const krig = ark.locator('li:has([data-amne="krig"]) details[data-art="tur"]');
+      await krig.locator('summary').click();
+      if (!(await krig.locator('.amne-tur').first().isVisible())) throw new Error('turerna under Krig syns inte när raden är öppen');
+      const scroll = await tp.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      if (scroll > 0) throw new Error(`sidscroll ${scroll} px med turerna öppna`);
+      await krig.locator('.amne-tur[data-tur="kalla-kriget"]').click();
+      await ark.waitFor({ state: 'hidden', timeout: T.step });
+      await tp.locator('#tour-card').waitFor({ state: 'visible', timeout: T.step }).catch(() => { throw new Error('turkortet öppnades inte av turen i ämnesarket'); });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return '33 turer som underrader, Kalla kriget startar från Krig';
+    } finally { await tctx.close(); }
+  });
+
   for (const m of pageWatch.settle()) errors.push(`sidfel: ${m}`);
   results.push({ name: 'inga fel i konsolen', ok: errors.length === 0, ms: 0, note: errors.slice(0, 10).join(' | ') || undefined });
   // #4239: start och alla flöden ovan (Visste du?, turer, Platt vy, Källor …) hämtar inget från andra domäner
