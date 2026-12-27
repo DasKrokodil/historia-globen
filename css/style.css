@@ -6847,6 +6847,8 @@ body.prova-amnen .focus-clear { min-height: 44px; min-width: 44px; font-size: 12
 body.prova-amnen .focus-active-text { font-size: 12px; }
 body.prova-amnen :is(.jump-go, #fb-cancel) { min-height: 44px; min-width: 44px; }
 
+/* Stor text på 400 px (#5099, UX-fynd 16): "1300-TALET" bryts inte vid bindestrecket, raden tar den bredd texten behöver (inom sidhuvudets bredd) */
+.app:is(.ui-big, .ui-huge):not(.duk) .masthead .segment-note { width: max-content; max-width: 100%; }
 /* Provlägesnotisen (#5099, UX-fynd 8, F-20; bara dev) täcker inte längre en etikett på globen: genomskinlig bakgrund och trycket går igenom, bara Stäng av tar emot tryck */
 .prova-note { background: rgba(8, 14, 28, .55); pointer-events: none; }
 .prova-note .prova-off { pointer-events: auto; }

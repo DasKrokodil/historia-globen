@@ -3002,6 +3002,21 @@ async function run(browser, vp) {
     return { tp, tctx, errs };
   };
   // Storstädning spår 1A (#5049, fas 2 nr 8): Sök är en synlig knapp i toppraden som öppnar Sök-rutan med fokus i fältet, också med pekskärm; Escape lämnar fokus på knappen
+  await check('Stor text (#5099): århundradet under årtalet står på en rad och ingen sidoscroll', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      if (tp.viewportSize().width > 760) return;
+      await tp.addInitScript(() => localStorage.setItem('hg-stor-text', '1'));
+      await tp.goto(`${BASE}?lang=sv#y=1350`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      const m = await tp.evaluate(() => ({ big: /ui-big|ui-huge/.test(document.getElementById('app').className), h: Math.round(document.querySelector('#year-segment').getBoundingClientRect().height), sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+      if (!m.big) throw new Error('Större text gäller inte');
+      if (m.h > 26) throw new Error(`"1300-talet" bryts: raden är ${m.h} px hög`);
+      if (m.sw > m.cw) throw new Error('sidoscroll');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Sök som knapp i toppraden öppnar rutan med fokus i sökfältet (#5049)', async () => {
     const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
     try {
