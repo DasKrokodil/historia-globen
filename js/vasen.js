@@ -4,6 +4,7 @@
 import { THREE, R, latLonToVec3 } from './globe.js';
 import { t, REVIEW, reviewLabel } from './model.js';
 import { ui } from './i18n.js';
+import { provaRad } from './prova.js';
 import { vasen } from './figurer-vasen.js';
 import { KARTSTEG } from './figurer-vasen-yta.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
@@ -147,7 +148,7 @@ export async function createVasen(app) {
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   app.surfaces.register('prova-vasen', 'dialog', () => dialog.close(), { isOpen: () => dialog.open, modal: true });
   const knapp = Object.assign(document.createElement('button'), { type: 'button', className: 'link-btn prova-off', textContent: u('open'), onclick: lista });
-  document.getElementById('prova-note')?.append(knapp);
+  provaRad()?.append(knapp);
   globe.invalidate();
   return { lista, kort: id => kort(poster.find(p => p.b.id === id)) };
 }
