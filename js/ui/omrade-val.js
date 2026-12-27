@@ -1,6 +1,8 @@
 // Valet i Lager för de fem uppflyttade områdena (#5127, #5140): figurer, animationer, väsen, musik och relief. På som standard (DasKrokodil
 // 2026-12-27: "Alla standard"), av med kryssrutan, sparas till nästa besök. Samma form som raden Rymdobjekt i rörelse (js/rymden.js).
 import { ui } from '../i18n.js';
+import { arNyaSidan } from '../prova.js';
+import { AV_VID_START_NYA_SIDAN } from '../prova-uppflyttat.js';
 
 const nyckel = id => `hg-omrade-${id}`;
 
@@ -9,8 +11,8 @@ const nyckel = id => `hg-omrade-${id}`;
  * layer.area.<id> och layer.area.<id>Note. En adress med tom lagerlista (`l=`) startar området av, utan att spara valet.
  */
 export function omradeVal(app, id, vid = () => {}) {
-  let pa = true;
-  try { pa = localStorage.getItem(nyckel(id)) !== '0'; } catch { /* utan lagring */ }
+  let pa = !(arNyaSidan && AV_VID_START_NYA_SIDAN.includes(id)); // nya sidan: väsen, musik och relief är AV vid start
+  try { const s = localStorage.getItem(nyckel(id)); if (s !== null) pa = s !== '0'; } catch { /* utan lagring */ }
   if (new URLSearchParams(location.hash.slice(1)).get('l') === '') pa = false;
   const rad = document.createElement('label');
   rad.className = `layer-row omrade-val omrade-val-${id}`;

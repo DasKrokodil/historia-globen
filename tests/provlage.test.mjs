@@ -109,3 +109,11 @@ test('produktionskontrollen godkänner bara de fem områdena i prova-uppflyttat.
   fs.rmSync(fil);
   assert.equal(kor('kontrollera', { CF_PAGES_BRANCH: 'production' }, dist).status, 1);
 });
+
+test('nya sidan är standard i dev men aldrig i produktion, ?vy=dagens och ?prova=av ger gamla läget (#5127)', async () => {
+  const { nyaSidan } = await import('../js/prova.js');
+  assert.equal(nyaSidan('', true), true);
+  assert.equal(nyaSidan('?vy=dagens', true), false);
+  assert.equal(nyaSidan('?prova=av', true), false);
+  assert.equal(nyaSidan('', false), false);
+});
