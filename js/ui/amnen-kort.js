@@ -138,7 +138,7 @@ export async function startaAmnen(ctx) {
         if (a && !it._amneMarkerat) { it.sub = [ui('amnen.sok.tema', { namn: amneNamn(a) }), it.sub].filter(Boolean).join(' · '); it._amneMarkerat = true; }
       } };
       const sattGrupper = focusMenu.setGroups.bind(focusMenu);
-      focusMenu.setGroups = grupper => { sattGrupper(grupper); markera(focusMenu.groups); };
+      focusMenu.setGroups = grupper => { sattGrupper(grupper); markera(focusMenu.groups); focusMenu.render?.(); }; // ritar om efter märkningen (#5150)
       if (focusMenu.groups?.length) { markera(focusMenu.groups); focusMenu.render?.(); }
     } catch (err) { console.warn('Ämnen: temana kunde inte märkas med ämne', err); }
   }

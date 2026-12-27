@@ -4,6 +4,7 @@
 import { t, settings, loadReligions, loadForSources, spaceKey } from '../model.js';
 import { LANG, ui } from '../i18n.js';
 import { makeLicenseText } from '../license-text.js';
+import { isProva } from '../prova.js';
 import { releaseNotes } from '../release-notes.js';
 import { imageRows } from '../layers/images.js';
 import { FIRST_ROWS, nextLimit, visibleRows, progress, formatCount, totalText } from './sources-batches.js';
@@ -102,6 +103,8 @@ function collect({ sources, events, funfacts, polities, empireGroups = [], land,
   }
   if (land?.source) add('maps', [land.source], ui('sources.baseMap'), null);
   if (borders?.source) add('maps', [borders.source], ui('sources.modernBorders'), null);
+  // Provläget Relief (#4966): dagens relief ur Natural Earth, märkt som dagens och inte årets landskap (granskning 2026-12-27, A1)
+  if (isProva('relief')) add('maps', ['natural-earth-relief'], ui('sources.relief'), null, false);
   // Månkartan i månvyn (#1527): en kartbild utan egen granskningsnivå, som upptäcktsvyns bilder
   for (const [body, m] of Object.entries(space?.maps ?? {})) if (m.source) add('maps', [m.source], ui(body === 'moon' ? 'sources.moonMap' : `sources.${body}Map`), null, false);
   // Upptäcktsvyns kartbilder (#101): havsmonster och kompassrosor ur gamla kartor, public domain
