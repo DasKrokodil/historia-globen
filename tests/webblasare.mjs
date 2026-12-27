@@ -3073,6 +3073,21 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Hjälp (#5099): rutan är en dialog med rubriken som namn, och Escape stänger den', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1066`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      const attr = await tp.evaluate(() => { const h = document.getElementById('help'); return { role: h.getAttribute('role'), by: h.getAttribute('aria-labelledby'), titel: document.getElementById(h.getAttribute('aria-labelledby'))?.textContent.trim(), modal: h.getAttribute('aria-modal') }; });
+      if (attr.role !== 'dialog' || !attr.titel || attr.modal === null) throw new Error(`Hjälp saknar dialogattribut: ${JSON.stringify(attr)}`);
+      await tp.evaluate(() => document.getElementById('btn-help').click());
+      await tp.waitForSelector('#help:not([hidden])', { timeout: T.step });
+      await tp.keyboard.press('Escape');
+      await tp.waitForSelector('#help', { state: 'hidden', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Standardvyn (#5099): Tillbaka stänger sidopanelen och ångrar inte året', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
@@ -3089,18 +3104,6 @@ async function run(browser, vp) {
       await tp.waitForTimeout(400);
       const hash = await tp.evaluate(() => location.hash);
       if (!hash.includes('y=1326')) throw new Error(`Tillbaka ångrade året: ${hash}`);
-  await check('Hjälp (#5099): rutan är en dialog med rubriken som namn, och Escape stänger den', async () => {
-    const { tp, tctx, errs } = await touchPage();
-    try {
-      await tp.goto(`${BASE}?lang=sv#y=1066`, { waitUntil: 'domcontentloaded' });
-      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
-      await tp.waitForTimeout(1500);
-      const attr = await tp.evaluate(() => { const h = document.getElementById('help'); return { role: h.getAttribute('role'), by: h.getAttribute('aria-labelledby'), titel: document.getElementById(h.getAttribute('aria-labelledby'))?.textContent.trim(), modal: h.getAttribute('aria-modal') }; });
-      if (attr.role !== 'dialog' || !attr.titel || attr.modal === null) throw new Error(`Hjälp saknar dialogattribut: ${JSON.stringify(attr)}`);
-      await tp.evaluate(() => document.getElementById('btn-help').click());
-      await tp.waitForSelector('#help:not([hidden])', { timeout: T.step });
-      await tp.keyboard.press('Escape');
-      await tp.waitForSelector('#help', { state: 'hidden', timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
