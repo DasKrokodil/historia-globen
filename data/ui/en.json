@@ -2519,5 +2519,6 @@
   "detail.handle.full": "{name}, fully open. {action}, or use the up and down arrows.",
   "detail.handle.more": "Tap to show more",
   "detail.handle.less": "Tap to make it smaller",
-  "fel.year": "This year’s events could not be loaded because they could not be fetched. Check your connection and try again."
+  "fel.year": "This year’s events could not be loaded because they could not be fetched. Check your connection and try again.",
+  "amne.bigText": "Larger text"
 }

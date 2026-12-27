@@ -6803,3 +6803,9 @@ body.prova-amnen .ff-tab, body.prova-amnen .funfact { bottom: calc(var(--timebar
 
 /* Sök är en synlig toppknapp (#5073); i ämnesvyn ligger den inte också som första post i Meny (#5080) */
 body.prova-amnen #btn-focus { display: none !important; }
+
+/* Språk och Större text som rader i Meny (#5089, storstädningen k1): toppknappen göms i ämnesvyn, listan öppnas av raden i Meny och ligger fast under toppraden */
+body.prova-amnen .lang-wrap { display: contents; }
+body.prova-amnen #btn-lang { display: none !important; }
+body.prova-amnen .lang-menu { position: fixed; top: 56px; right: 16px; left: auto; z-index: var(--z-meny, 60); }
+body.prova-amnen #menu-big-text[aria-pressed="true"] { border-color: var(--brass); }
