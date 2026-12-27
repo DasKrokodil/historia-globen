@@ -32510,7 +32510,7 @@ async function run(browser, vp) {
       const synliga = await tp.evaluate(() => [...document.querySelectorAll('button, a[href], input, summary, canvas[tabindex]')].filter(n => { const r = n.getBoundingClientRect(); const s = getComputedStyle(n); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && !n.closest('[hidden]'); }).length);
       await tp.locator('#more-toggle').click();
       const poster = await tp.evaluate(() => [...document.querySelectorAll('#more-menu .menu-group-body > *')].filter(n => n.getBoundingClientRect().height > 0).length);
-      if (poster !== 8) throw new Error(`Meny har ${poster} poster, väntade 8`);
+      if (poster !== 7) throw new Error(`Meny har ${poster} poster, väntade 7 (Sök är toppknapp, #5080)`);
       await tp.keyboard.press('Escape');
       if (await tp.locator('#more-toggle').getAttribute('aria-expanded') === 'true') await tp.locator('#more-toggle').click();
       // Arket: nio rader, ett val flyttar inte tiden och sätter kategorierna
@@ -32554,7 +32554,7 @@ async function run(browser, vp) {
       const scroll = await tp.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (scroll > 0) throw new Error(`sidscroll ${scroll} px med arket öppet`);
       if (errs.length) throw new Error(errs.join(' | '));
-      return `${synliga} synliga kontroller vid start, Meny 8 poster, arket 9 rader`;
+      return `${synliga} synliga kontroller vid start, Meny 7 poster, arket 9 rader`;
     } finally { await tctx.close(); }
   });
 
@@ -32581,6 +32581,28 @@ async function run(browser, vp) {
       await tp.locator('#tour-card').waitFor({ state: 'visible', timeout: T.step }).catch(() => { throw new Error('turkortet öppnades inte av turen i ämnesarket'); });
       if (errs.length) throw new Error(errs.join(' | '));
       return '33 turer som underrader, Kalla kriget startar från Krig';
+    } finally { await tctx.close(); }
+  });
+
+  await check('Ämnesarket (#5055): Tillbaka stänger arket utan att byta vy, och Sök syns som toppknapp men inte i Meny (#5080)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto('about:blank');
+      await tp.goto(`${BASE}?prova=amnen&lang=sv#y=1950`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      if (!(await tp.locator('#btn-search').isVisible())) throw new Error('Sök syns inte som toppknapp');
+      if (await tp.locator('#btn-focus').isVisible()) throw new Error('Sök ligger kvar som post i Meny');
+      const hash = await tp.evaluate(() => location.hash);
+      await tp.locator('#amne-knapp').click();
+      await tp.locator('#amne-ark').waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(700); // markeringen läggs av registrets vakt (300 ms)
+      await tp.goBack();
+      await tp.locator('#amne-ark').waitFor({ state: 'hidden', timeout: T.step }).catch(() => { throw new Error('Tillbaka stängde inte ämnesarket'); });
+      if (await tp.evaluate(() => location.hash) !== hash) throw new Error(`Tillbaka bytte vy i stället för att stänga arket: ${hash} → ${await tp.evaluate(() => location.hash)}`);
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'Tillbaka stänger arket, Sök är toppknapp';
     } finally { await tctx.close(); }
   });
 
@@ -32981,7 +33003,6 @@ async function runArshoppOffline(browser) {
   } catch (e) { return [{ name, ok: false, note: String(e.message).split('\n')[0] }]; } finally { await context.close(); }
 }
 
-// #5074 (fas 2 nr 1): Tillbaka stänger översta ytan i stället för att byta vy; adressen är oförändrad och nästa Tillbaka går till föregående vy
 
 // #5074 (F-16, F-17): gemensam fokusfälla i dialogerna, och Escape i en meny efter Tab lämnar fokus på Meny, inte på body
 async function runFokusfalla(browser) {
