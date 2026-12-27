@@ -3114,6 +3114,26 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Storstädning 1E (#5108): krigets kapitelnamn sätter titeln inom citattecken på tyska, och en adress med l= startar utan Rymdobjekt i rörelse utan att spara valet', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?lang=de#y=-200&f=war:puniska-krigen`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(2500);
+      const band = await tp.evaluate(() => [...document.querySelectorAll('[title^="Bis „"],[aria-label^="Bis „"],[title^="Bis die"],[title^="Bis Die"]')].map(e => e.getAttribute('title') || e.getAttribute('aria-label')));
+      if (!band.length) throw new Error('inga kapitelnamn med „Bis“ hittades');
+      const fel = band.filter(s => !/^Bis „[^“]+“/.test(s));
+      if (fel.length) throw new Error(`kapitelnamn utan citattecken: ${fel.slice(0, 2).join(' | ')}`);
+      await tp.goto('about:blank');
+      await tp.goto(`${BASE}#y=2000&l=`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(2500);
+      const rymd = await tp.evaluate(() => ({ antal: document.getElementById('globe-canvas').dataset.rymdobjekt, ruta: document.getElementById('rymd-val')?.checked, sparat: localStorage.getItem('hg-rymdobjekt') }));
+      if (rymd.antal !== '0' || rymd.ruta) throw new Error(`Rymdobjekt står på med l=: ${JSON.stringify(rymd)}`);
+      if (rymd.sparat === '0') throw new Error('valet sparades av adressen');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget teman (#4611): med ?prova=teman vrids globen till temats händelse vid Nästa och Föregående', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
