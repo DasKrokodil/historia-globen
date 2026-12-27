@@ -2840,7 +2840,7 @@ details.used-by summary:hover { color: var(--parchment); }
 @media (max-width: 760px) { .prova-note { margin-top: 30px; } .prova-note .prova-off { min-height: 44px; } } /* under turknappen (#4929, #5051: 16 px räckte inte, knappen är cirka 97 px ned) */
 .app.duk .prova-note { display: none; }
 /* Jordens historia (#5051, F-20): årtalet är dolt, så noteringen flyttade upp bakom Språk-, Samtidigt- och Turer-knapparna och Stäng av gick inte att trycka. Den läggs under knapparna. */
-@media (max-width: 760px) { .masthead:has(> .geo-big) .prova-note { margin-top: 68px; } }
+@media (max-width: 760px) { .masthead:has(> .geo-big) .prova-note { margin-top: 82px; } }
 /* Provläget Tryck var som helst (#4495) */
 .prova-tryck[hidden] { display: none; }
 .prova-tryck { position: fixed; z-index: var(--z-dialog); width: min(300px, calc(100vw - 16px)); max-height: 60vh; overflow: auto; box-sizing: border-box; padding: 12px; border: 1px solid var(--brass); border-radius: 12px; background: var(--parchment); color: var(--night); box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
@@ -6849,6 +6849,9 @@ body.prova-amnen :is(.jump-go, #fb-cancel) { min-height: 44px; min-width: 44px; 
 
 /* Stor text på 400 px (#5099, UX-fynd 16): "1300-TALET" bryts inte vid bindestrecket, raden tar den bredd texten behöver (inom sidhuvudets bredd) */
 .app:is(.ui-big, .ui-huge):not(.duk) .masthead .segment-note { width: max-content; max-width: 100%; }
+/* Provlägesnotisen (#5099, UX-fynd 8, F-20; bara dev) täcker inte längre en etikett på globen: genomskinlig bakgrund och trycket går igenom, bara Stäng av tar emot tryck */
+.prova-note { background: rgba(8, 14, 28, .55); pointer-events: none; }
+.prova-note .prova-off { pointer-events: auto; }
 /* Startfelet (#5099): Försök igen är en tryckyta på minst 44 px */
 .loading-fel .chip-btn { min-height: 44px; min-width: 44px; padding: 12px 20px; font-size: var(--fs-3, 16px); }
 
@@ -6860,3 +6863,5 @@ body.prova-amnen :is(.jump-go, #fb-cancel) { min-height: 44px; min-width: 44px; 
 .jump-input { height: 44px; }
 .jump-go { min-height: 44px; }
 .range-actions .jump-go { min-height: 44px; }
+/* Storstädning 1E (#5108): raden under årtalet ska inte gå in under Turer/Meny på mobil (andra radens knappar slutar cirka 84 px ned). */
+@media (max-width: 760px) { .map-gap-note { margin-top: 16px; } }
