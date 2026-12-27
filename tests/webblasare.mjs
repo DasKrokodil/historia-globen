@@ -3073,6 +3073,47 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Hjälp (#5099): rutan är en dialog med rubriken som namn, och Escape stänger den', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1066`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      const attr = await tp.evaluate(() => { const h = document.getElementById('help'); return { role: h.getAttribute('role'), by: h.getAttribute('aria-labelledby'), titel: document.getElementById(h.getAttribute('aria-labelledby'))?.textContent.trim(), modal: h.getAttribute('aria-modal') }; });
+      if (attr.role !== 'dialog' || !attr.titel || attr.modal === null) throw new Error(`Hjälp saknar dialogattribut: ${JSON.stringify(attr)}`);
+      await tp.evaluate(() => document.getElementById('btn-help').click());
+      await tp.waitForSelector('#help:not([hidden])', { timeout: T.step });
+      await tp.keyboard.press('Escape');
+      await tp.waitForSelector('#help', { state: 'hidden', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+  await check('Tryckytor (#5099): källraden, Skicka förslag, Avbryt, Gå och årsfältet är minst 44 px höga', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1066`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      const hojd = sel => tp.evaluate(s => { const e = document.querySelector(s); const r = e?.getBoundingClientRect(); return r && r.width ? Math.round(r.height) : null; }, sel);
+      const fel = [];
+      await tp.evaluate(() => document.getElementById('btn-panel').click());
+      await tp.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: T.step });
+      await tp.evaluate(() => [...document.querySelectorAll('#event-list .event-btn')].find(e => e.getClientRects().length).click());
+      await tp.waitForSelector('#detail:not([hidden]) [data-source-row]', { timeout: T.step });
+      const kall = await hojd('#detail [data-source-row]');
+      if (!(kall >= 44)) fel.push(`källraden ${kall} px`);
+      await tp.evaluate(() => document.getElementById('year-jump').click());
+      await tp.waitForSelector('#jump-pop:not([hidden])', { timeout: T.step });
+      for (const s of ['#jump-input', '#jump-pop .jump-go']) { const h = await hojd(s); if (!(h >= 44)) fel.push(`${s} ${h} px`); }
+      await tp.keyboard.press('Escape');
+      await tp.evaluate(() => document.getElementById('btn-menu')?.click());
+      await tp.evaluate(() => document.getElementById('btn-feedback').click());
+      await tp.waitForSelector('#feedback:not([hidden])', { timeout: T.step });
+      for (const s of ['#fb-submit', '#fb-cancel']) { const h = await hojd(s); if (!(h >= 44)) fel.push(`${s} ${h} px`); }
+      if (fel.length) throw new Error(fel.join(', '));
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Storstädning 1E (#5108): skalraden om metern och sökrutans platshållare ryms på 400 px på alla språk, tomma kategorier hänvisar inte till kategorier "ovan"', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
@@ -8629,7 +8670,7 @@ async function run(browser, vp) {
       };
       await openSettings();
       const box = lp.locator('#settings input[data-big-text]');
-      if ((await lp.textContent('#settings label:has(input[data-big-text])')).indexOf('Stor text (projektor)') < 0) throw new Error('kryssrutan heter inte Stor text (projektor)');
+      if ((await lp.textContent('#settings label:has(input[data-big-text])')).indexOf('Större text') < 0) throw new Error('kryssrutan heter inte Större text');
       await box.check();
       await lp.waitForFunction(() => document.getElementById('app').classList.contains('ui-big'), null, { timeout: T.step });
       const on1280 = await read();
@@ -32715,6 +32756,44 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('Ämnesvyn UX-batch A (#5098): läsbara källor på kortet, hopfällt kort utan källänkar, Spela ämnet döljs under Sök, "1 händelse", Större text', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto('about:blank');
+      await tp.goto(`${BASE}?prova=amnen&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
+      // 1. källänkarna och källedet når 4,5:1 mot kortets pergament (var 1,2:1 och 1,0:1)
+      const kontrast = await tp.evaluate(() => {
+        const lum = c => { const m = c.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * m[0] + .7152 * m[1] + .0722 * m[2]; };
+        const px = c => { const cv = document.createElement('canvas'); cv.width = cv.height = 1; const g = cv.getContext('2d'); g.fillStyle = c; g.fillRect(0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data; return `rgb(${d[0]},${d[1]},${d[2]})`; };
+        const bg = px(getComputedStyle(document.getElementById('funfact')).backgroundColor);
+        return [...document.querySelectorAll('#funfact .ff-kallor a, #funfact .ff-kalla-led, #funfact .ff-andra-amnen')].map(e => { const a = lum(px(getComputedStyle(e).color)), b = lum(bg); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); });
+      });
+      if (!kontrast.length) throw new Error('inga källrader på Visste du?-kortet');
+      if (Math.min(...kontrast) < 4.5) throw new Error(`källraderna har kontrast ${Math.min(...kontrast).toFixed(2)}:1, kravet är 4,5:1`);
+      // 2. hopfällt kort: inga källänkar (inte heller som tabbstopp)
+      await tp.locator('#funfact .ff-min').click();
+      if (await tp.evaluate(() => [...document.querySelectorAll('#funfact .ff-kallor a, #funfact .ff-andra-amnen')].some(e => e.offsetParent !== null))) throw new Error('källänkar syns i det hopfällda kortet');
+      // 3. Spela ämnet döljs när Sök är öppet
+      await tp.locator('#amne-knapp').click();
+      await tp.locator('.amne-lista .amne-post:nth-child(3) .amne-val').click();
+      if (await tp.evaluate(() => document.querySelector('dialog.amne-ark')?.open)) await tp.keyboard.press('Escape');
+      if (!(await tp.locator('#amnen-spela').isVisible())) throw new Error('Spela ämnet syns inte med ett valt ämne');
+      await tp.locator('#btn-search').click();
+      if (await tp.locator('#amnen-spela').isVisible()) throw new Error('Spela ämnet ligger över Sök');
+      await tp.keyboard.press('Escape');
+      // 3b. "1 händelse" i singular, "2 händelser" i plural (ur språkfilen, som ämnesraden och arket använder)
+      const sv = await tp.evaluate(async () => (await (await fetch('data/ui/sv.json')).json()));
+      if (sv['amne.count'][0] !== '{n} händelse' || sv['amne.nearby'][0] !== '{n} händelse i ämnet nära det här året') throw new Error('singularformen saknas');
+      // 5. samma ord på båda ställena
+      if (sv['settings.bigText'] !== sv['amne.bigText']) throw new Error('Större text heter olika i Inställningar och Meny');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'källraderna ≥ 4,5:1, inga källänkar i hopfällt kort, Spela ämnet döljs under Sök';
+    } finally { await tctx.close(); }
+  });
+
   for (const m of pageWatch.settle()) errors.push(`sidfel: ${m}`);
   results.push({ name: 'inga fel i konsolen', ok: errors.length === 0, ms: 0, note: errors.slice(0, 10).join(' | ') || undefined });
   // #4239: start och alla flöden ovan (Visste du?, turer, Platt vy, Källor …) hämtar inget från andra domäner
@@ -33216,6 +33295,19 @@ async function runStartFel(browser) {
     } catch (e) { results.push({ name, ok: false, note: String(e.message).split('\n')[0] }); } finally { await context.close(); }
   };
   await run('startfel: en grunddatafil som inte laddas ger svenskt besked utan teknisk text, och Försök igen startar globen', { block: /genererat\/handelser\.json$/ }, info => (info.tech ? `teknisk text: ${info.text}` : /Försök igen/.test(info.btn) ? '' : `knapptext ${info.btn}`));
+  await run('startfel (#5099): datafilens text står kvar efter tidsgränsen, Försök igen är minst 44 px och resten av gränssnittet är inert', { block: /genererat\/handelser\.json$/ }, async (info, page) => {
+    await page.waitForTimeout(4000); // förbi __hgStartGrans (2500 ms): tidsgränstexten får inte skriva över
+    const nu = await page.evaluate(() => {
+      const b = document.getElementById('loading-retry').getBoundingClientRect();
+      const lo = document.getElementById('loading');
+      return { text: document.querySelector('#loading-fel p').textContent, h: b.height, w: b.width, fel: lo.dataset.fel,
+        tryckbara: [...lo.parentNode.children].filter(el => el !== lo && !el.inert).map(el => el.id || el.tagName) };
+    });
+    if (nu.fel !== 'data' || !/datafil/.test(nu.text)) return `texten skrevs över: ${nu.fel}: ${nu.text}`;
+    if (nu.h < 44 || nu.w < 44) return `Försök igen är ${Math.round(nu.w)}x${Math.round(nu.h)} px`;
+    if (nu.tryckbara.length) return `inte inert: ${nu.tryckbara.join(', ')}`;
+    return '';
+  });
   await run('startfel: samma besked på engelska', { lang: 'en', block: /genererat\/riken\.json$/ }, info => (/Try again/.test(info.btn) && !info.tech ? '' : `fel text: ${info.text}`));
   await run('startfel: blockerad three.js ger besked efter tidsgränsen i stället för att stå på Laddar för evigt', { lang: 'de', hang: true }, info => (/Erneut versuchen/.test(info.btn) ? '' : `fel text: ${info.text}`));
   return results;
