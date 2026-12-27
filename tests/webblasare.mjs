@@ -3031,6 +3031,36 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget ämnen (#5067): Enter på globen utan plats med kort öppnar Samtidigt, temana i Sök märks med ämne, allt av utan ?prova=amnen', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const ladda = async url => {
+        await tp.goto('about:blank');
+        await tp.goto(url, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(2500);
+      };
+      const panelOppen = () => tp.evaluate(() => document.getElementById('btn-panel').getAttribute('aria-expanded') === 'true');
+      const enter = async () => { await tp.locator('#globe-canvas').focus(); await tp.keyboard.press('Enter'); await tp.waitForTimeout(1200); };
+      // Mitt i Stilla havet (en delad adress rör varken år eller kamera) finns ingen plats med kort
+      const hav = '#y=1325&c=0,-150';
+      await ladda(`${BASE}?prova=av&lang=sv${hav}`);
+      await enter();
+      if (await panelOppen()) throw new Error('Enter öppnade Samtidigt utan provläget');
+      await ladda(`${BASE}?prova=amnen&lang=sv${hav}`);
+      await enter();
+      if (!(await panelOppen())) throw new Error('Enter på globen öppnade inte Samtidigt med ?prova=amnen');
+      // Sök: fliken Teman, varje rad med ett tema har "Ämne: …" i raden under namnet
+      await tp.evaluate(() => document.getElementById('btn-focus').click());
+      await tp.locator('#focus-menu').waitFor({ state: 'visible', timeout: T.step });
+      await tp.locator('#focus-menu [data-tab="Teman"]').click();
+      await tp.waitForFunction(() => document.querySelectorAll('#focus-menu .layer-note').length > 0 && [...document.querySelectorAll('#focus-menu .layer-note')].some(n => n.textContent.startsWith('Ämne: ')), null, { timeout: T.step });
+      const utan = await tp.evaluate(() => [...document.querySelectorAll('#focus-menu [data-key^="theme:"]')].filter(b => !b.querySelector('.layer-note')?.textContent.startsWith('Ämne: ')).length);
+      if (utan > 3) throw new Error(`${utan} teman saknar ämne i Sök`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget teman (#4611): med ?prova=teman vrids globen till temats händelse vid Nästa och Föregående', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
