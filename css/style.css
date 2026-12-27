@@ -6804,6 +6804,17 @@ body.prova-amnen .ff-tab, body.prova-amnen .funfact { bottom: calc(var(--timebar
 /* Sök är en synlig toppknapp (#5073); i ämnesvyn ligger den inte också som första post i Meny (#5080) */
 body.prova-amnen #btn-focus { display: none !important; }
 
+/* Ett faktakort för alla tidsåldrar i ämnesvyn (#5089, G3 i kombination.md): de 16 tidsåldersskinnen (.frame-*) stängs av, kortet får en kant och en skugga.
+   Klassen frame-* sitter kvar på kortet (data och övrig kod är orörda); utan provläget är skinnen som förut. Typsnittet är oförändrat (ändrad typsnittsregel kräver DasKrokodils beslut). */
+body.prova-amnen .detail-card[class*="frame-"] {
+  --card-bg: color-mix(in srgb, var(--night-2) 96%, transparent);
+  --card-ink: var(--parchment); --card-dim: var(--parchment-dim); --card-accent: var(--brass); --card-line: var(--line);
+  background: var(--card-bg); border: 1px solid var(--card-line); border-image: none; border-radius: var(--r); box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+body.prova-amnen .detail-card[class*="frame-"] h3 { letter-spacing: normal; }
+body.prova-amnen .detail-card[class*="frame-"] h3::first-letter { color: inherit; }
+body.prova-amnen .detail-card[class*="frame-"] .detail-note > summary { color: var(--card-accent); }
+body.prova-amnen .detail-card[class*="frame-"] .detail-fig img { border-bottom: 0; }
 /* Språk och Större text som rader i Meny (#5089, storstädningen k1): toppknappen göms i ämnesvyn, listan öppnas av raden i Meny och ligger fast under toppraden */
 body.prova-amnen .lang-wrap { display: contents; }
 body.prova-amnen #btn-lang { display: none !important; }

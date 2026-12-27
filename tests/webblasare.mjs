@@ -32606,6 +32606,38 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('Ämnesarket (#5055): ett faktakort för alla tidsåldrar, skinnen är av i ämnesvyn men kvar utan provläget (#5089)', async () => {
+    const styles = JSON.parse(fs.readFileSync(new URL('../data/styles.json', import.meta.url), 'utf8'));
+    const frames = [...new Set(styles.styles.map(style => style.frame).filter(Boolean))];
+    if (frames.length < 10) throw new Error(`bara ${frames.length} ramar i data/styles.json`);
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      const matt = (flaggor, utanProv) => tp.evaluate(frames => {
+        const el = document.createElement('section'); document.body.append(el);
+        const ut = frames.map(f => {
+          el.className = `detail-card frame-${f}`;
+          const c = getComputedStyle(el);
+          return { f, rad: `${c.borderTopWidth}|${c.borderImageSource}|${c.boxShadow}|${c.borderRadius}|${c.backgroundImage}|${c.getPropertyValue('--card-accent')}` };
+        });
+        el.remove(); return ut;
+      }, frames);
+      await tp.goto('about:blank');
+      await tp.goto(`${BASE}?prova=av&lang=sv#y=1950`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const utan = new Set((await matt()).map(x => x.rad));
+      if (utan.size < 8) throw new Error(`utan provläget borde skinnen skilja sig åt (${utan.size} olika)`);
+      await tp.goto('about:blank');
+      await tp.goto(`${BASE}?prova=amnen&lang=sv#y=1950`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
+      const med = await matt();
+      const olika = new Set(med.map(x => x.rad));
+      if (olika.size !== 1) throw new Error(`i ämnesvyn ska alla ${frames.length} ramar se likadana ut, ${olika.size} olika: ${JSON.stringify(med.slice(0, 3))}`);
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${frames.length} skinn blir ett kort i ämnesvyn, ${utan.size} olika utan`;
+    } finally { await tctx.close(); }
+  });
+
   await check('Ämnesarket (#5055): Språk och Större text är rader i Meny, toppknappen Språk är dold (#5089)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
