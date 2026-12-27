@@ -6850,3 +6850,5 @@ body.prova-amnen :is(.jump-go, #fb-cancel) { min-height: 44px; min-width: 44px; 
 /* Provlägesnotisen (#5099, UX-fynd 8, F-20; bara dev) täcker inte längre en etikett på globen: genomskinlig bakgrund och trycket går igenom, bara Stäng av tar emot tryck */
 .prova-note { background: rgba(8, 14, 28, .55); pointer-events: none; }
 .prova-note .prova-off { pointer-events: auto; }
+/* Startfelet (#5099): Försök igen är en tryckyta på minst 44 px */
+.loading-fel .chip-btn { min-height: 44px; min-width: 44px; padding: 12px 20px; font-size: var(--fs-3, 16px); }
