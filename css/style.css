@@ -6823,3 +6823,12 @@ body.prova-amnen .lang-wrap { display: contents; }
 body.prova-amnen #btn-lang { display: none !important; }
 body.prova-amnen .lang-menu { position: fixed; top: 56px; right: 16px; left: auto; z-index: var(--z-meny, 60); }
 body.prova-amnen #menu-big-text[aria-pressed="true"] { border-color: var(--brass); }
+
+/* Tryckytor på minst 44 px i standardvyn (#5099, UX-fynd 10): källraden under datumet, Skicka förslag och Avbryt, Gå och årsfältet i Hoppa till år.
+   (i)-knappen har redan en osynlig yta på 44 px (.review-info::after) och rörs inte. */
+.detail-card .detail-source-row { display: flex; align-items: center; min-height: 44px; margin: 0 0 2px; padding: 0; }
+.fb-submit { min-height: 44px; }
+.fb-actions .link-btn { min-height: 44px; padding: 4px 10px; }
+.jump-input { height: 44px; }
+.jump-go { min-height: 44px; }
+.range-actions .jump-go { min-height: 44px; }
