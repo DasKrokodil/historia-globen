@@ -2,6 +2,7 @@
 // tidsreglaget skickar ut året → lagret väljer händelser → globen och panelen ritar om.
 // Ansvaret ligger i js/controllers/ (#402): val av händelse, fokusläget, faktarutor om riken och religioner,
 // omritningen, uppspelningens pauser, krigets berättelse och etiketterna. Här skapas delarna och kopplas ihop.
+import { arUrFraga, traffarPaAr } from './ar-sokning.js';
 import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, isPerson, CAT } from './model.js';
 import { decisiveCapitalPoints, nearestCapitalPoint, isCapitalPointGroup, capitalPointSpan, STATE_HIT_MOUSE_PX, STATE_HIT_TOUCH_PX } from './capital-point.js';
 import { buildIndex, search as searchIndex, isGroupQuery } from './search-index.js';
@@ -886,7 +887,8 @@ async function start() {
   app.focusMenu.searchEvents = q => {
     // Globala händelser (#3386) går att söka; platsen är då Hela jorden
     eventIndex ??= buildIndex({ events: [...data.events, ...data.globalEvents] }, { t, visible: isVisibleReview }).filter(it => it.type === 'event');
-    return searchIndex(eventIndex, q, 30).map(it => ({
+    const ar = arUrFraga(q); // ett årtal ger händelserna som täcker året (#5099)
+    return (ar !== null ? traffarPaAr(eventIndex, ar, 30) : searchIndex(eventIndex, q, 30)).map(it => ({
       key: `event:${it.id}`, label: it.title, from: it.start, to: it.end,
       sub: [formatEventTime(it.ref), it.place || (isGlobal(it.ref) ? ui('global.place') : '')].filter(Boolean).join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
     }));
