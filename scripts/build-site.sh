@@ -325,13 +325,16 @@ python3 -I "$ROOT/scripts/flodesprov.py" kopiera "$DIST"
 # Provläget ?prova=<namn> (#4458): bara i bygget för dev (CF_PAGES_BRANCH=main) eller med INKLUDERA_PROVLAGE=1, aldrig i produktion.
 python3 -I "$ROOT/scripts/provlage.py" skriv "$DIST"
 
-# Tidsresenärens egna sida (#472) med sina AI-illustrationer, och texterna och bokbilderna till provläget Väsen (#5019): bara i bygget för dev, aldrig i produktion.
+# Texterna och bokbilderna till Väsen (#5019) följer med i alla bygget: området är uppflyttat (UPPFLYTTADE i js/prova-uppflyttat.js) och
+# js/vasen.js hämtar data/prova-vasen.json vid start, så utan filen blev det ett 404 och ett konsolfel i produktionsbygget (#5164, fynd 16).
+copy data/prova-vasen.json
+for f in images/vasen/*.webp; do copy "$f"; done
+
+# Tidsresenärens egna sida (#472) med sina AI-illustrationer: bara i bygget för dev, aldrig i produktion.
 if grep -q '^export const PROVLAGE = true;' "$DIST/js/prova-bygge.js"; then
   copy spel.html
   copy css/spel.css
   for f in images/resa/*.webp; do copy "$f"; done
-  copy data/prova-vasen.json
-  for f in images/vasen/*.webp; do copy "$f"; done
 fi
 
 python3 -I "$ROOT/scripts/validate-site.py" "$DIST"

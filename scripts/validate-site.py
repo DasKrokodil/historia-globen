@@ -797,6 +797,14 @@ if _prova.returncode != 0:
     for _rad in _prova.stderr.strip().splitlines():
         err(_rad)
 
+# 2d. Uppflyttade områden (js/prova-uppflyttat.js): datafilerna de hämtar vid start måste finnas i dist/ (fynd 16, #5164: prova-vasen.json 404)
+_UPP_DATA = {'vasen': 'data/prova-vasen.json', 'musik': 'data/musik.json'}
+_upp_src = (ROOT / 'js' / 'prova-uppflyttat.js').read_text(encoding='utf-8')
+if re.search(r'^export const UPPFLYTTADE_I_PRODUKTION = true;$', _upp_src, re.M):
+    for _namn, _fil in _UPP_DATA.items():
+        if re.search(rf'^\s*{_namn}: true,', _upp_src, re.M) and not (DIST / _fil).is_file():
+            err(f'{_fil} saknas i dist/ men området "{_namn}" är uppflyttat i produktion (js/prova-uppflyttat.js); kopiera filen i scripts/build-site.sh')
+
 # 3. JSON-syntax
 for p in sorted(DIST.rglob('*.json')):
     load(rel(p))
