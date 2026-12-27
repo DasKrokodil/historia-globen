@@ -2,8 +2,8 @@
 // (tests/ui-scale.test.mjs); BigText kopplar dem till sidan.
 //
 // Från 1 600 px bredd förstoras hela gränssnittet till 125 % av sig självt (en projektor, en stor bildskärm). Inställningarna har valet
-// "Stor text (projektor)": 150 % på de stora skärmarna och 125 % på skärmar från 900 px. På mindre skärmar förstoras inget (telefonens och
-// webbläsarens egen textstorlek räcker där, och sidan ska ryms i 400 px utan sidled). Valet är besökarens eget och sparas bara i webbläsaren
+// "Stor text (projektor)": 150 % på de stora skärmarna och 125 % på skärmar från 900 px. På mindre skärmar förstoras inget av sig självt, men med valet blir det 125 % också på
+// telefon (#5074; sidan ska ryms i 400 px utan sidled). Valet är besökarens eget och sparas bara i webbläsaren
 // (hg-stor-text); det står aldrig i en delad länk.
 //
 // Förstoringen är en CSS-variabel, --ui-scale (css/style.css), som klasserna ui-big (125 %) och ui-huge (150 %) på #app sätter. Den
@@ -22,7 +22,7 @@ export function scaleFor({ width, pref = false } = {}) {
   const w = Number(width);
   if (!Number.isFinite(w)) return SCALES.normal;
   if (w >= AUTO_MIN_WIDTH) return pref ? SCALES.huge : SCALES.big;
-  if (w >= MANUAL_MIN_WIDTH && pref) return SCALES.big;
+  if (pref) return SCALES.big; // också på telefon (#5074, Större text): 125 %, och 400 px ska ändå ryms utan sidled
   return SCALES.normal;
 }
 

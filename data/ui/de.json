@@ -1925,7 +1925,7 @@
   "humor.label": "Scherztexte",
   "humor.note": "Zeigt Satire neben den Fakten an. Sie ist immer als Satire gekennzeichnet.",
   "settings.bigText": "Große Schrift (Projektor)",
-  "settings.bigTextNote": "Vergrößert die Oberfläche auf 125–150 %, zum Beispiel für einen Projektor. Gilt für Bildschirme ab 900 px Breite.",
+  "settings.bigTextNote": "Vergrößert die Oberfläche auf 125–150 %, zum Beispiel für einen Projektor. Auf kleineren Bildschirmen, etwa am Handy, sind es 125 %.",
   "humor.locked": "Scherztexte sind in Unterrichtsstunden und in der Gleichzeitigkeitsjagd ausgeschaltet.",
   "humor.langOnly": "Humorvarianten gibt es nur auf Schwedisch und Englisch.",
   "humor.badge": "SATIRE – kein Quellentext",

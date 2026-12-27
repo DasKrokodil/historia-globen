@@ -18,9 +18,10 @@ test('Stor text på en dator under 1 600 px ger 125 %, utan valet ingenting', ()
   assert.equal(scaleFor({ width: 900, pref: true }), 1.25);
 });
 
-test('under 900 px förstoras aldrig något, inte ens med valet (400 px ska ryms utan sidled)', () => {
-  assert.equal(scaleFor({ width: 899, pref: true }), 1);
-  assert.equal(scaleFor({ width: 400, pref: true }), 1);
+test('under 900 px förstoras inget av sig självt, men med valet blir det 125 % också på telefon (#5074)', () => {
+  assert.equal(scaleFor({ width: 899, pref: true }), 1.25);
+  assert.equal(scaleFor({ width: 400, pref: true }), 1.25);
+  assert.equal(scaleFor({ width: 899 }), 1);
   assert.equal(scaleFor({ width: 400 }), 1);
   assert.equal(scaleFor({ width: NaN, pref: true }), 1);
   assert.equal(scaleFor(), 1);

@@ -32953,6 +32953,43 @@ async function runFokusfalla(browser) {
   return results;
 }
 
+// #5074 (fas 2 nr 5): Större text på telefon utan sidoscroll vid 400 px, och källraden direkt under datumet i faktarutan öppnar Källor och osäkerhet
+async function runStorTextKallrad(browser) {
+  const results = [];
+  const name = 'Större text på 400 px: 125 %, ingen sidoscroll, och källraden under datumet öppnar Källor och osäkerhet (#5074)';
+  const context = await newTestContext(browser, { viewport: { width: 400, height: 800 }, locale: 'sv-SE', hasTouch: true, isMobile: true });
+  await context.addInitScript(() => localStorage.setItem('hg-stor-text', '1'));
+  const page = await context.newPage();
+  if (THREE_LOCAL) {
+    const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+    await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+    await page.route(u => isFont(u.href), r => r.abort());
+  }
+  try {
+    await page.goto(`${BASE}#y=1066`, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    const sida = async () => page.evaluate(() => ({ cls: document.getElementById('app').className, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+    let m = await sida();
+    if (!/ui-big/.test(m.cls)) throw new Error(`Större text gäller inte på 400 px: ${m.cls}`);
+    if (m.sw > m.cw) throw new Error(`sidoscroll vid start: ${m.sw} > ${m.cw}`);
+    await page.click('#btn-panel');
+    await page.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: T.step });
+    await page.evaluate(() => [...document.querySelectorAll('#event-list .event-btn')].find(e => e.getClientRects().length).click());
+    await page.waitForSelector('#detail:not([hidden]) [data-source-row]', { timeout: T.step });
+    m = await sida();
+    if (m.sw > m.cw) throw new Error(`sidoscroll med faktarutan: ${m.sw} > ${m.cw}`);
+    const rad = await page.evaluate(() => {
+      const w = document.querySelector('#detail .meta-when').getBoundingClientRect(), r = document.querySelector('#detail [data-source-row]').getBoundingClientRect();
+      return { under: r.top >= w.bottom - 1 && r.top - w.bottom < 60, text: document.querySelector('#detail [data-source-row]').innerText };
+    });
+    if (!rad.under) throw new Error('källraden ligger inte direkt under datumet');
+    await page.click('#detail [data-source-row]');
+    if (!(await page.evaluate(() => document.querySelector('#detail details.detail-about').open))) throw new Error('källraden öppnade inte Källor och osäkerhet');
+    results.push({ name, ok: true, note: rad.text });
+  } catch (e) { results.push({ name, ok: false, note: String(e.message).split('\n')[0] }); } finally { await context.close(); }
+  return results;
+}
+
 // #5050 (F-03, F-12): startfel ger ett översatt besked med Försök igen, aldrig "Laddar globen…" för evigt eller rå teknisk text
 async function runStartFel(browser) {
   const results = [];
@@ -33262,6 +33299,12 @@ try {
   console.log('\nfokusfälla');
   if (MED_AVSNITT && wanted('fokusfälla')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('fokusfälla') ? await runFokusfalla(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\nStörre text och källrad');
+  if (MED_AVSNITT && wanted('Större text och källrad')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('Större text och källrad') ? await runStorTextKallrad(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }

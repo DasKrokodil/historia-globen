@@ -1800,7 +1800,7 @@
   "humor.label": "Skämttexter",
   "humor.note": "Visa satir bredvid fakta. Den märks alltid som satir.",
   "settings.bigText": "Stor text (projektor)",
-  "settings.bigTextNote": "Förstorar gränssnittet till 125–150 %, till exempel för en projektor. Gäller skärmar från 900 px bredd.",
+  "settings.bigTextNote": "Förstorar gränssnittet till 125–150 %, till exempel för en projektor. På mindre skärmar, till exempel telefon, blir det 125 %.",
   "humor.locked": "Skämttexter är av i lektioner och Samtidighetsjakten.",
   "humor.langOnly": "Humorvarianter finns bara på svenska och engelska.",
   "humor.badge": "SATIR – inte källtext",

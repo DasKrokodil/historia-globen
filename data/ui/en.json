@@ -1925,7 +1925,7 @@
   "humor.label": "Humorous texts",
   "humor.note": "Show satire next to the facts. It is always marked as satire.",
   "settings.bigText": "Large text (projector)",
-  "settings.bigTextNote": "Enlarges the interface to 125–150 %, for example for a projector. Applies to screens at least 900 px wide.",
+  "settings.bigTextNote": "Enlarges the interface to 125–150 %, for example for a projector. On smaller screens, such as a phone, it is 125 %.",
   "humor.locked": "Humorous texts are off in lessons and the Same-time Hunt.",
   "humor.langOnly": "Humour versions exist only in Swedish and English.",
   "humor.badge": "SATIRE – not source text",
