@@ -164,6 +164,12 @@ export function createLabels(app) {
           const r = el.getBoundingClientRect();
           if (r.width) blocked.push({ x0: r.left - c.left - 4, x1: r.right - c.left + 4, y0: r.top - c.top - 4, y1: r.bottom - c.top + 4 });
         }
+        // Medaljerna ovanpå klotet (js/medaljer.js) får ingen etikett under sig (granskningen 2026-12-28, fynd 8: etiketter låg bakom bilderna och klipptes)
+        for (const el of document.querySelectorAll('.prova-medalj')) {
+          if (el.closest('[hidden]')) continue;
+          const r = el.getBoundingClientRect();
+          if (r.width) blocked.push({ x0: r.left - c.left - 4, x1: r.right - c.left + 4, y0: r.top - c.top - 4, y1: r.bottom - c.top + 4 });
+        }
       }
       const soft = globeEmpireBlocks(areas, globe); // rikesnamn och medaljer (#358): etiketterna viker, de pågående krigen i nödfall inte (#1022)
       const seen = new Set();
