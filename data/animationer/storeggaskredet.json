@@ -6,7 +6,7 @@
   "hours": 2,
   "iso": 0.5,
   "clock": {"sv": "{time} efter skredets början", "en": "{time} after the slide began", "de": "{time} nach der Rutschung", "es": "{time} tras el deslizamiento", "fr": "{time} après le glissement"},
-  "play": [2500, 16000],
+  "play": [5500, 19000],
   "camera": [
     [0, 63, 0, 1.65],
     [2, 63, 0, 1.6]

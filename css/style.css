@@ -47,6 +47,7 @@
   --bio-7: #d55e00;       /* BIOME 6000 (#3803): öken, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
   --bio-8: #bbbbbb;       /* BIOME 6000 (#3803): tundra, Okabe-Itos färgblindsäkra palett, samma som i images/lager/biome6000-6ka.webp (tools/biome_bild.py) */
   --lamp: #ffcf6b;          /* Tidsresenären (#472): lampvakternas sken i Ljusarkivet */
+  --toxic: #b6f03c;         /* Tjernobyl (#4904): radioaktiviteten i animationen, ljust giftgrön. Formen har dessutom en mörk kantlinje och en skylt */
   --danger: #e0675a;
   --ok: #8fc48e;
   --medal: #10202c;        /* markörernas botten (#242), samma som GROUND i layers/events.js */
@@ -639,6 +640,7 @@ body {
 .layer-note.pad { padding: 6px 10px; }
 .focus-search { display: block; width: calc(100% - 20px); margin: 4px 10px 6px; padding: 8px 10px; background: var(--night); color: var(--parchment); border: 1px solid var(--control-line); border-radius: 8px; font: 400 14px/1.2 var(--f-body); }
 .focus-search:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.focus-search::placeholder { text-overflow: ellipsis; } /* platshållaren klipps med tre punkter i stället för mitt i ordet (#5051, F-34) */
 /* Fokus (#311): huvudet (sökruta, flikar, sortering) ligger still och listan rullar under det */
 .focus-menu { width: min(400px, calc(100vw - 32px)); display: flex; flex-direction: column; overflow: hidden; padding: 6px 0 0; }
 .focus-menu[hidden] { display: none; }
@@ -2835,8 +2837,10 @@ details.used-by summary:hover { color: var(--parchment); }
 /* Provläge på dev (#4458): märkningen under årtalet. Finns bara när ?prova= är påslaget, aldrig i standardvyn. */
 .prova-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; width: fit-content; margin: 4px 0 0; padding: 0 8px; border: 1px dashed var(--brass); border-radius: 6px; background: var(--night); pointer-events: auto; font: 400 var(--fs-1)/1.4 var(--f-mono); color: var(--parchment); }
 .prova-note .prova-off { min-height: 32px; font: inherit; }
-@media (max-width: 760px) { .prova-note .prova-off { min-height: 44px; } }
+@media (max-width: 760px) { .prova-note { margin-top: 30px; } .prova-note .prova-off { min-height: 44px; } } /* under turknappen (#4929, #5051: 16 px räckte inte, knappen är cirka 97 px ned) */
 .app.duk .prova-note { display: none; }
+/* Jordens historia (#5051, F-20): årtalet är dolt, så noteringen flyttade upp bakom Språk-, Samtidigt- och Turer-knapparna och Stäng av gick inte att trycka. Den läggs under knapparna. */
+@media (max-width: 760px) { .masthead:has(> .geo-big) .prova-note { margin-top: 68px; } }
 /* Provläget Tryck var som helst (#4495) */
 .prova-tryck[hidden] { display: none; }
 .prova-tryck { position: fixed; z-index: var(--z-dialog); width: min(300px, calc(100vw - 16px)); max-height: 60vh; overflow: auto; box-sizing: border-box; padding: 12px; border: 1px solid var(--brass); border-radius: 12px; background: var(--parchment); color: var(--night); box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
@@ -2907,8 +2911,8 @@ body:has(.prova-figur-info.har-krigare:not([hidden])) .places-here { display: no
 .prova-valknapp { min-height: 44px; padding: 6px 10px; border: 2px solid var(--night); border-radius: 12px; background: transparent; color: var(--night); font: 600 var(--fs-2)/1.2 var(--f-body); cursor: pointer; }
 .prova-gissar :is(.year-big, .year-era, #year-segment) { filter: blur(10px); }
 #funfact.ff-s-closed .prova-streck { display: none; }
-/* Bred skärm: kortet rullar, så knappraden står fast längst ned och Överraska mig syns direkt (i smal skärm gör halvt läge redan det) */
-@media (min-width: 761px) { .prova-overraska .funfact .ff-foot { position: sticky; bottom: -14px; z-index: 1; margin: 10px -16px -14px; padding: 8px 16px 12px; background: var(--parchment); } }
+/* Samma för alla kort (#5051, F-19): på vanliga bärbara skärmar (1280 × 800) rullar kortet, och Källor, Visa mer och Dela låg annars under kortets synliga del */
+@media (min-width: 761px) { .funfact .ff-foot { position: sticky; bottom: -14px; z-index: 1; margin: 10px -16px -14px; padding: 8px 16px 12px; background: var(--parchment); } }
 #prova-slumpa-rubrik { display: none; }
 #prova-slumpa-flik[hidden] { display: none; }
 .app.prova-overraska #prova-slumpa-flik { position: fixed; z-index: 4; left: calc(var(--gut) + var(--prova-flik, 130px) + 10px); bottom: 182px; min-height: 44px; }
@@ -5665,6 +5669,8 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #map-gap-note, #y
 .events-toggle.is-waiting { color: var(--parchment-dim); border-color: var(--line); cursor: default; }
 .events-toggle.is-waiting:hover { border-color: var(--line); }
 .events-toggle.is-waiting .count { background: var(--parchment-dim); }
+/* Väntande men tryckt knapp (Samtidigt i lektionsläge, #5051, F-43): dämpad text på guldbakgrund gav kontrast 1,27:1. Bakgrunden dämpas med texten. */
+.events-toggle.is-waiting[aria-pressed="true"], .panel-toggle.is-waiting[aria-pressed="true"] { background: var(--night-2); color: var(--parchment-dim); }
 .events-toggle .ev-short { display: none; }
 @media (max-width: 1000px) {
   .top-actions .split-btn > .events-toggle { flex-direction: column; justify-content: center; gap: 1px; min-width: 44px; padding: 0 6px; }
@@ -6563,7 +6569,7 @@ button.prova-ord-spets { cursor: pointer; }
 
 /* Provläget Animationer (#4739): allt här finns bara när js/animationer.js har startat. Rutan står nere till vänster, ovanför tidsraden;
    i smal skärm över hela bredden, och faktarutan bakom den döljs tills man trycker Stäng. Kartans namn och knappar viker medan rutan är öppen. */
-.animation-ruta { position: absolute; z-index: var(--z-kort); left: var(--gut); bottom: calc(var(--timebar-top, 104px) + 8px); width: min(380px, calc(100vw - 32px)); box-sizing: border-box; padding: 12px 16px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); }
+.animation-ruta { position: absolute; z-index: var(--z-kort); left: var(--gut); bottom: calc(var(--timebar-top, 104px) + 8px); width: min(380px, calc(100vw - 32px)); box-sizing: border-box; padding: 12px 16px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); overflow-y: auto; } /* höjden sätts i js/animationer.js */
 .animation-ruta[hidden] { display: none; }
 .animation-ruta p { margin: 0; }
 .animation-klocka { white-space: nowrap; font: 500 clamp(18px, 5.2vw, var(--fs-5))/1.2 var(--f-mono); color: var(--brass-light); font-variant-numeric: tabular-nums; }
@@ -6573,7 +6579,10 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-om strong { font-weight: 600; color: var(--parchment); }
 .animation-om a { color: var(--brass); overflow-wrap: anywhere; }
 .animation-om summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; } /* bara på en låg mobil */
-.animation-knappar { display: flex; gap: 8px; margin-top: 10px; }
+.animation-om.kort { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; margin-top: 0 !important; } /* rutter i mobil: klotet får platsen (#4901) */
+.animation-om.kort details[open] { flex-basis: 100%; max-height: 30vh; overflow-y: auto; }
+.animation-om.kort + .animation-knappar { margin-top: 0; }
+.animation-knappar { display: flex; gap: 8px; margin: 10px -16px -12px; padding: 4px 16px 12px; position: sticky; bottom: -12px; background: var(--night-2); } /* syns också när texten rullar */
 .animation-knappar button { min-height: 44px; margin: 0; }
 .animation-knappar button[hidden] { display: none; }
 #animation-etiketter { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -6582,6 +6591,7 @@ button.prova-ord-spets { cursor: pointer; }
 .animation-etikett.tand { z-index: 1; border-color: var(--brass); } /* ett klockslag täcks inte av en plats som inte är nådd */
 .animation-etikett span { margin-left: 8px; font-family: var(--f-mono); color: var(--brass-light); }
 .animation-etikett span[hidden] { display: none; }
+.animation-fana { height: 1.35em; width: auto; margin: -0.2em 5px -0.25em -2px; } /* sidans fana före namnet, i slagen (#4925) */
 .app.animerar :is(#labels, #funfact, #ff-tab, #places-here) { visibility: hidden; }
 .app.animerar.utan-kort .detail-card, .app.animerar .borja-har { visibility: hidden; }
 .app.animerar .route-btn { display: none; } /* linjens kort och linje skulle ligga ovanpå animationens */
@@ -6600,9 +6610,182 @@ button.prova-ord-spets { cursor: pointer; }
   .app.animerar #jump-back { display: none; }
 }
 @media (max-width: 1200px) { .app.animerar .detail-card { visibility: hidden; } } /* utanKort i js/animationer.js: där ryms inte rutan, faktarutan och rörelsen */
+/* Ett slag på mobil (#4925): fältet fyller skärmen, klockan och Stäng ligger överst, texten som undertext längst ned. visibility och inte display, så att sidans mått står kvar */
+.animation-sidor, .animation-norr { display: none; }
+.app.animerar.slagvy :is(.masthead, .masthead *, .top-actions, .top-actions *, .timebar, .timebar *, .link-notice, .focus-notice) { visibility: hidden !important; }
+.slagvy .animation-ruta { left: 0; right: 0; bottom: 0; width: auto; max-height: 52dvh; padding: 8px 16px calc(6px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; }
+.slagvy .animation-klocka { position: fixed; z-index: 1; top: calc(env(safe-area-inset-top) + 10px); left: calc(env(safe-area-inset-left) + 12px); padding: 2px 8px; border-radius: 4px; background: color-mix(in srgb, var(--night-2) 88%, transparent); }
+.slagvy .animation-knappar #animation-stang { position: fixed; z-index: 1; top: calc(env(safe-area-inset-top) + 4px); right: calc(env(safe-area-inset-right) + 8px); min-width: 72px; flex: none; background: color-mix(in srgb, var(--night-2) 92%, transparent); }
+.slagvy .animation-sidor { position: fixed; top: calc(env(safe-area-inset-top) + 54px); left: 8px; right: 8px; display: flex; justify-content: space-between; gap: 8px; font: 600 14px/1.25 var(--f-body); pointer-events: none; }
+.slagvy .animation-sidor span { padding: 4px 9px; background: color-mix(in srgb, var(--night-2) 88%, transparent); border-radius: 4px; }
+.slagvy .animation-norr { position: fixed; left: 8px; bottom: calc(var(--ruta-hojd, 200px) + 8px); display: block; padding: 3px 8px; font: 400 var(--fs-1)/1.3 var(--f-body); background: color-mix(in srgb, var(--night-2) 88%, transparent); border-radius: 4px; pointer-events: none; }
+.slagvy .animation-text { margin-top: 0 !important; font-size: 16px; }
+.slagvy .animation-om.kort { min-height: 44px; }
+.slagvy .animation-knappar { margin: 0; padding: 0; bottom: 0; }
+.slagvy .animation-knappar button { flex: 1; justify-content: center; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .slagvy .animation-ruta { right: auto; top: 0; width: calc(300px + env(safe-area-inset-left)); max-height: none; padding: 52px 14px 8px calc(14px + env(safe-area-inset-left)); border-width: 0 1px 0 0; }
+  .slagvy .animation-sidor { top: 6px; left: calc(312px + env(safe-area-inset-left)); right: calc(96px + env(safe-area-inset-right)); justify-content: flex-start; }
+  .slagvy .animation-norr { left: calc(312px + env(safe-area-inset-left)); bottom: 8px; }
+}
 @media print { .animation-ruta, #animation-etiketter { display: none; } }
 /* Beskedet när något inte gick att läsa in (#5050, js/ui/data-fel.js) */
 .data-fel { position: absolute; z-index: var(--z-kort); left: var(--gut); bottom: calc(var(--timebar-top, 104px) + 8px); width: min(380px, calc(100vw - 32px)); box-sizing: border-box; padding: 8px 12px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); font-size: var(--fs-2); line-height: 1.45; }
 .data-fel[hidden] { display: none; }
 .data-fel-rad { margin: 4px 0; padding-right: 28px; position: relative; }
 .data-fel-stang { position: absolute; top: -4px; right: -6px; min-width: 32px; min-height: 32px; background: none; border: 0; color: var(--parchment-dim); font-size: 18px; cursor: pointer; }
+
+/* Provläget Relief (#4966): raden "Provläge: …" har knappen Dagens berg, och rutan Länder och landskap här lade sig ovanpå den */
+body:has(#prova-relief) .places-here { top: 204px; }
+@media (max-width: 760px) {
+  body:has(#prova-relief) .places-here { top: 196px; }
+}
+@media (max-height: 480px) {
+  body:has(#prova-relief) .places-here { top: 8px; }
+}
+
+/* Provläget Myten och källorna (?prova=missforstand, #4977): finns bara när js/myten-och-kallorna.js har startat. Mytens bild har randad
+   ram och kursiv skylt, källsidans bild en slät ram: skillnaden bärs alltså inte bara av färg. */
+.prova-myt { --myt-ink: #3a2a16; --myt-text: #f3e6c6; width: min(1040px, calc(100vw - 32px)); max-width: none; height: min(720px, calc(100dvh - 32px)); max-height: none; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--night-2); color: var(--parchment); }
+.prova-myt[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.prova-myt::backdrop { background: rgba(5, 9, 13, .72); }
+.prova-myt header { display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 20px; border-bottom: 1px solid var(--line); }
+.prova-myt h2 { flex: 1; margin: 0; font: 400 22px/1.15 var(--f-display); }
+.prova-myt :is(header, .prova-myt-text, .prova-myt-forvarning) button { min-height: 44px; padding: 0 14px; border: 1px solid var(--control-line); border-radius: 8px; background: none; color: inherit; font: 600 var(--fs-2)/1.2 var(--f-body); cursor: pointer; }
+.prova-myt :is(button, a):focus-visible, .prova-myt-mini:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.prova-myt h3:focus { outline: none; }
+.prova-myt-kropp { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); min-height: 0; }
+.prova-myt-kropp.utan { grid-template-columns: minmax(0, 1fr); }
+.prova-myt-kropp.utan .prova-myt-text { max-width: 68ch; }
+.prova-myt-scen { display: flex; flex-direction: column; gap: 14px; min-height: 0; padding: 16px; overflow-y: auto; background: var(--night); }
+.prova-myt-par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.prova-myt-par figure { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 8px; margin: 0; }
+.prova-myt-skylt { align-self: end; margin: 0; font: 400 19px/1.15 var(--f-display); color: var(--brass-light); }
+[data-sida="myth"] > .prova-myt-skylt { font-style: italic; color: var(--myt-text); }
+.prova-myt-ram { aspect-ratio: 11 / 15; padding: 9px; border: 1px solid var(--brass); border-radius: 6px; background: var(--night-2); }
+[data-sida="myth"] > .prova-myt-ram { border-color: var(--myt-text); border-style: dashed; background: repeating-linear-gradient(-52deg, rgba(243, 230, 198, .5) 0 3px, transparent 3px 9px), var(--myt-ink); }
+.prova-myt-ram img { display: block; width: 100%; height: 100%; object-fit: contain; }
+[data-sida="myth"] > .prova-myt-ram img { object-fit: cover; }
+.prova-myt-par:is(.liggande, .ensam) { grid-template-columns: minmax(0, 1fr); }
+.prova-myt-par:is(.liggande, .ensam) .prova-myt-ram { aspect-ratio: auto; }
+.prova-myt-par:is(.liggande, .ensam) .prova-myt-ram img { height: auto; max-height: 46dvh; object-fit: contain; }
+.prova-myt-forvarning { display: grid; justify-items: start; gap: 12px; padding: 16px; }
+.prova-myt-forvarning p { margin: 0; font: 400 var(--fs-3)/1.5 var(--f-body); }
+.prova-myt-ram img:focus { outline: none; }
+.prova-myt-par figcaption { font: 400 var(--fs-2)/1.45 var(--f-body); }
+.prova-myt-par small { display: block; margin-top: 4px; color: var(--parchment-dim); font-size: var(--fs-1, 12px); }
+.prova-myt-par small a { color: inherit; }
+.prova-myt-matt p { margin: 0 0 8px; font: 600 var(--fs-2)/1.4 var(--f-body); }
+.prova-myt-matt i { display: block; height: 10px; margin-bottom: 4px; border-radius: 2px; background: var(--brass); }
+.prova-myt-matt [data-sida="myth"] i { background: repeating-linear-gradient(-52deg, #f3e6c6 0 3px, #6b5230 3px 9px); }
+.prova-myt-text { overflow-y: auto; padding: 20px 24px; font: 400 var(--fs-3)/1.55 var(--f-body); }
+.prova-myt-text p { margin: 0; }
+.prova-myt-text h3 { margin: 0 0 10px; font: 400 27px/1.2 var(--f-display); text-wrap: balance; }
+.prova-myt-text h4 { margin: 16px 0 4px; font: 600 var(--fs-2)/1.3 var(--f-body); color: var(--brass); }
+.prova-myt-text .prova-myt-tror { padding: 9px 12px; border-radius: 7px; background: repeating-linear-gradient(-52deg, rgba(214, 176, 106, .1) 0 2px, transparent 2px 11px), var(--myt-ink); color: var(--myt-text); }
+.prova-myt-tid { color: var(--parchment-dim); font: 400 var(--fs-2)/1.4 var(--f-mono); }
+.prova-myt-text .prova-myt-tid { margin-bottom: 8px; }
+.prova-myt-text .prova-myt-kallor { margin: 16px 0 8px; color: var(--parchment-dim); font-size: var(--fs-2); }
+.prova-myt-kallor a { color: var(--brass-light); }
+.prova-myt-text button { margin-top: 16px; }
+.prova-myt-samling { overflow-y: auto; padding: 16px 20px 22px; }
+.prova-myt-samling > p { max-width: 62ch; margin: 0 0 14px; font: 400 var(--fs-3)/1.5 var(--f-body); }
+.prova-myt-samling ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.prova-myt-samling li button { display: flex; flex-direction: column; gap: 8px; width: 100%; height: 100%; padding: 0 0 14px; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--night-3); color: inherit; text-align: left; cursor: pointer; }
+.prova-myt-samling li button:hover { border-color: var(--brass); }
+.prova-myt-samling li button > :not(.prova-myt-bild) { padding: 0 14px; }
+.prova-myt-samling b { font: 400 19px/1.22 var(--f-display); }
+.prova-myt-samling em { color: var(--parchment-dim); font: italic 400 var(--fs-2)/1.4 var(--f-body); }
+.prova-myt-bild { display: flex; aspect-ratio: 26 / 15; width: 100%; background: var(--night-2); }
+.prova-myt-bild:not(.utan) { flex: none; contain: size; } /* höga bilder ska inte sträcka ut kortet */
+.prova-myt-bild:not(.utan) img { flex: 1; min-width: 0; height: 100%; object-fit: cover; }
+.prova-myt-bild:not(.utan) img + img { border-left: 2px solid var(--brass); }
+.prova-myt-bild.utan { aspect-ratio: auto; height: 56px; display: grid; place-items: center; }
+.prova-myt-bild.utan img { width: 24px; height: 24px; padding: 8px; border: 2px solid var(--brass); border-radius: 50%; background: var(--night-2); }
+.prova-myt-mini { display: block; width: 100%; margin: 10px 0; padding: 0; overflow: hidden; border: 1px solid var(--brass-deep); border-radius: 8px; background: var(--night-2); color: var(--parchment); text-align: left; cursor: pointer; }
+.prova-myt-mini > span:last-child { display: flex; align-items: center; min-height: 44px; padding: 0 12px; font: 600 var(--fs-2)/1.3 var(--f-body); }
+@media (max-width: 760px) {
+  .prova-myt { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+  .prova-myt h2 { font-size: 20px; }
+  .prova-myt header { gap: 8px; padding-left: 14px; }
+  .prova-myt-kropp { display: block; overflow-y: auto; }
+  .prova-myt-scen { overflow: visible; padding: 12px; }
+  .prova-myt-par { gap: 10px; }
+  .prova-myt-ram { padding: 6px; }
+  .prova-myt-skylt { font-size: 17px; }
+  .prova-myt-text { overflow: visible; padding: 14px 16px 24px; }
+  .prova-myt-text h3 { font-size: 23px; }
+  .prova-myt-samling { padding: 14px 12px; }
+  .prova-myt-samling ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .prova-myt-samling li button > :not(.prova-myt-bild) { padding: 0 11px; }
+  .prova-myt-samling b { font-size: 17px; }
+}
+
+/* Provläget Väsen (?prova=vasen, #5019): samma ruta som Myten och källorna, men så hög som texten kräver */
+.prova-vasen { width: min(620px, calc(100vw - 32px)); height: fit-content; max-height: calc(100dvh - 32px); }
+.prova-vasen .prova-myt-text { max-height: calc(100dvh - 110px); }
+.prova-vasen ul { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.prova-vasen .prova-myt-text li button { display: grid; gap: 2px; width: 100%; margin: 0; padding: 8px 14px; text-align: left; }
+.prova-vasen li small { color: var(--parchment-dim); font: 400 var(--fs-2)/1.4 var(--f-body); }
+.prova-vasen-bild { aspect-ratio: 25 / 16; margin-bottom: 14px; border-radius: 8px; background: radial-gradient(ellipse at 50% 45%, #d9c79c, #a78f62 75%, #7f6a45); }
+.prova-vasen-bild img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.prova-vasen-bok { margin: 18px 0; }
+.prova-vasen-bok img { display: block; width: auto; max-width: 100%; height: auto; max-height: 70dvh; margin: 0 auto; border-radius: 6px; }
+.prova-vasen-bok figcaption { margin-top: 8px; color: var(--parchment-dim); font: 400 var(--fs-2)/1.4 var(--f-body); }
+.prova-vasen-bok a { color: var(--brass-light); }
+
+/* Ämnena, spår 2C (#5056, bara ?prova=amnen): källan på Visste du?-kortet, Spela ämne */
+.ff-amnen { margin: 6px 0 2px; font: 400 var(--fs-2)/1.45 var(--f-body); color: var(--parchment-dim); overflow-wrap: anywhere; }
+.ff-kallor { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.ff-kalla-led { color: var(--parchment); }
+.ff-amnen a { color: var(--brass-light); }
+.ff-skiljer, .ff-andra-amnen { margin: 4px 0 0; }
+.ff-skiljer { color: var(--brass-light); font-weight: 600; }
+.ff-skiljer-badge { margin-left: 6px; border-color: var(--brass); color: var(--brass-light); }
+.amnen-spela { position: relative; z-index: var(--z-meny); pointer-events: auto; display: flex; align-items: center; gap: 10px; width: fit-content; max-width: calc(100vw - 24px); box-sizing: border-box; margin: 8px 0 0; padding: 4px 12px 4px 4px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); font: 500 var(--fs-2)/1.3 var(--f-body); }
+.amnen-spela[hidden] { display: none; }
+.amnen-spela-knapp { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--brass); border-radius: var(--r); background: transparent; color: var(--brass-light); font: inherit; cursor: pointer; }
+.amnen-spela-rad { min-width: 0; }
+/* Startvakten (#5050): besked och knapp när globen inte startar; rutan släpper igenom tryck bara på knappen */
+.loading-fel { display: grid; gap: 14px; justify-items: center; max-width: 30em; padding: 0 20px; text-align: center; font: 400 var(--fs-3, 16px)/1.5 var(--f-body); color: var(--parchment); pointer-events: auto; }
+.loading-fel p { margin: 0; }
+.loading[hidden], .loading-fel[hidden], #loading-text[hidden] { display: none; }
+/* Storstädning spår 1A (#5049, F-02): Hoppa till år-rutan i låg liggande yta (telefon 800x380) ryms i skärmen och rullar */
+@media (max-height: 480px) and (orientation: landscape) {
+  .jump-pop { box-sizing: border-box; position: fixed; top: 8px; margin-top: 0; max-height: calc(100dvh - 16px); overflow-y: auto; overscroll-behavior: contain; }
+}
+/* ===== Ämnesarket och ämnesraden (#5055, storstädningen k1; bara med ?prova=amnen, klassen prova-amnen på body sätts av js/amnen-ark.js) =====
+   Allt som k1 döljer göms här och finns kvar i koden och utan provläget. Raderna sist i filen, så att konflikterna med andra pull requests blir små. */
+body.prova-amnen :is(#btn-events, #btn-layers, #btn-themes, #btn-tour, #btn-intro, #btn-quote, #btn-share, #btn-support, #quote-strip, #borja-har, #track-ff,
+  #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, .menu-end, [data-group="map"], .step[data-step]) { display: none !important; }
+body.prova-amnen .more-menu .menu-group-btn, body.prova-amnen .more-menu .menu-label { display: none !important; }
+body.prova-amnen .more-menu .menu-group-body, body.prova-amnen .more-menu .menu-group-body[hidden] { display: flex !important; padding: 0; }
+body.prova-amnen .more-menu .menu-group { border-top: 0; margin: 0; }
+.amne-rad { position: absolute; z-index: var(--z-tidslinje); left: var(--gut); right: var(--gut-r); bottom: calc(var(--timebar-top, 104px) + 6px); display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.amne-rad > * { pointer-events: auto; }
+.amne-knapp { align-self: flex-start; min-height: 44px; max-width: 100%; padding: 0 18px; box-sizing: border-box; background: var(--night-2); border: 1px solid var(--brass); border-radius: 22px; color: var(--parchment); font: 600 var(--fs-3, 16px)/1.2 var(--f-body); cursor: pointer; }
+.amne-knapp:hover { border-color: var(--brass-bright, var(--brass)); }
+.amne-knapp:focus-visible, .amne-val:focus-visible, .amne-tema:focus-visible, .amne-ark-stang:focus-visible, .amne-narmaste:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.amne-status { margin: 0; padding: 2px 4px; font: 400 var(--fs-2, 14px)/1.3 var(--f-body); color: var(--parchment); text-shadow: 0 1px 3px var(--night); }
+.amne-status[hidden] { display: none; }
+.amne-narmaste { min-height: 44px; margin-left: 6px; color: var(--brass); text-decoration: underline; cursor: pointer; background: none; border: 0; font: inherit; }
+body.prova-amnen .ff-tab, body.prova-amnen .funfact { bottom: calc(var(--timebar-top, 104px) + 74px); }
+.amne-ark { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-sizing: border-box; padding: 16px; margin: auto; background: var(--night-2); color: var(--parchment); border: 1px solid var(--brass-deep, var(--line)); border-radius: var(--r, 12px); overflow-y: auto; }
+.amne-ark::backdrop { background: rgba(5, 9, 14, .7); }
+.amne-ark-rubrik { margin: 0 44px 6px 0; font: 400 24px/1.2 var(--f-head, 'IM Fell English', serif); }
+.amne-ark-stang { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; background: none; border: 0; color: var(--parchment); font-size: 28px; cursor: pointer; }
+.amne-ark-nota { margin: 0 0 10px; font-size: var(--fs-2, 14px); color: var(--muted, var(--parchment)); }
+.amne-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.amne-post { margin: 0; }
+.amne-val { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; box-sizing: border-box; padding: 8px 12px; text-align: left; background: var(--night); border: 1px solid var(--line); border-radius: 10px; color: var(--parchment); font: 400 var(--fs-3, 16px)/1.25 var(--f-body); cursor: pointer; }
+.amne-val[aria-pressed="true"] { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 14%, var(--night)); }
+.amne-pr { display: inline-flex; gap: 3px; min-width: 14px; }
+.amne-prick { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.amne-txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.amne-namn { font-weight: 600; overflow-wrap: anywhere; }
+.amne-sub { font-size: var(--fs-1, 12px); opacity: .8; overflow-wrap: anywhere; }
+.amne-ant { font: 400 var(--fs-1, 12px)/1 var(--f-mono); white-space: nowrap; }
+.amne-under { margin: 2px 0 0 24px; font-size: var(--fs-2, 14px); }
+.amne-under summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--brass); }
+.amne-under-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.amne-tema { min-height: 44px; padding: 0 12px; background: none; border: 1px solid var(--line); border-radius: 22px; color: var(--parchment); font: inherit; cursor: pointer; }

@@ -1,0 +1,20 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Timmar från den 15 september 1830 kl. 11 lokal tid (start är skriven som om den vore UTC). Wikipedia, Opening of the Liverpool and Manchester Railway (öppnad 2026-12-25): avgång från Crown Street kl. 11, stopp vid Parkside cirka 11.55 för vatten, vidare kl. 13.30, framme vid Liverpool Road i Manchester strax före kl. 15; åter mot Liverpool 16.37 och framme 22.30. Huskisson dog kl. 21 enligt sekreterarens brev, tjugo minuter över nio enligt Old Mersey Times. Åtta lok drog åtta tåg. Efter olyckan körde Northumbrian Huskisson mot Manchester (han bars av vid Eccles), och Phoenix och North Star drog hertigens vagnar från Parkside, med en lång kedja från spåret intill, till Chat Moss omkring 25 miles från Liverpool. Där mötte de Northumbrian, som kom tillbaka från Manchester och drog vagnarna sista biten. Farten mellan platserna är ritad jämn. Lägena är Wikipedias och Wikidatas för Crown Street, Parkside och Manchester Liverpool Road (Q801156). Olyckan visas bara i text, aldrig i bild.",
+  "columns": ["figure", "hour", "lat", "lon"],
+  "source": "wp-opening-liverpool-manchester-railway",
+  "start": "1830-09-15T11:00Z",
+  "figures": ["northumbrian-locomotive"],
+  "frame": [-3.2, 53.15, -2.05, 53.75],
+  "places": [
+    {"row": 0, "side": "west", "name": {"sv": "Liverpool", "en": "Liverpool", "de": "Liverpool", "es": "Liverpool", "fr": "Liverpool"}},
+    {"row": 1, "name": {"sv": "Parkside", "en": "Parkside", "de": "Parkside", "es": "Parkside", "fr": "Parkside"}},
+    {"row": 3, "name": {"sv": "Manchester", "en": "Manchester", "de": "Manchester", "es": "Mánchester", "fr": "Manchester"}}
+  ],
+  "rows": [
+    [0, 0, 53.4004, -2.9572],
+    [0, 0.9, 53.456, -2.5895],
+    [0, 2.5, 53.456, -2.5895],
+    [0, 3.95, 53.4772, -2.2583]
+  ]
+}

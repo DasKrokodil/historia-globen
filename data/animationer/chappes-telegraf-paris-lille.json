@@ -1,0 +1,23 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Wikipedia, Chappe telegraph och Optical telegraph (öppnade 2026-12-25): linjen var 230 km lång och nyheten om Condé-sur-l’Escaut kom den 30 augusti 1794. Källorna skiljer sig om stationerna (15 eller 22) och om tiden: 2 minuter för ett tecken genom 22 stationer, 9 minuter genom 15 stationer (för det första tecknet enligt Optical telegraph, för ett kort meddelande enligt Chappe telegraph), och omkring 32 minuter för ett helt meddelande på 36 tecken. Tornens lägen är inte belagda här och ritas inte. Meddelandet ritas från Lille till Paris, eftersom nyheten kom norrifrån; ingen av källorna säger från vilken station den sändes. Lilles läge är Wikipedias, Paris är händelsens punkt. Robert Hooke beskrev en optisk telegraf 1684 och Richard Lovell Edgeworth prövade en 1767 (Optical telegraph).",
+  "columns": ["lat", "lon"],
+  "source": "wp-optical-telegraph",
+  "start": "1794-08-30T00:00Z",
+  "play": [6050, 16600],
+  "receiver": "semaphore-tower",
+  "received": true,
+  "pulses": 1,
+  "frame": [0.9, 48.2, 4.5, 52.0],
+  "camera": [
+    [0, 49.75, 2.7, 3]
+  ],
+  "places": [
+    {"row": 0, "name": {"sv": "Lille", "en": "Lille", "de": "Lille", "es": "Lille", "fr": "Lille"}},
+    {"row": 1, "name": {"sv": "Paris", "en": "Paris", "de": "Paris", "es": "París", "fr": "Paris"}}
+  ],
+  "rows": [
+    [50.6278, 3.0583],
+    [48.856667, 2.352222]
+  ]
+}

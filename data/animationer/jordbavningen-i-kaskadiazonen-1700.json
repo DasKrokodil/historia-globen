@@ -6,7 +6,7 @@
   "start": "1700-01-27T05:00Z",
   "clock": {"sv": "{time} tim efter skalvet", "en": "{time} h after the quake", "de": "{time} Std. nach dem Beben", "es": "{time} h tras el terremoto", "fr": "{time} h après le séisme"},
   "hours": 10.5,
-  "play": [3800, 14300],
+  "play": [4800, 14800],
   "camera": [[0, 42, -144, 1.25], [2, 40, -152, 1.15], [6, 34, -170, 1.0], [10.5, 34, -176, 0.98]],
   "places": [
     {"name": {"sv": "Kaskadiazonen", "en": "Cascadia", "de": "Cascadia", "es": "Cascadia", "fr": "Cascadia"}, "time": {"sv": "26 jan., ca kl. 21", "en": "26 Jan., about 9 pm", "de": "26. Jan., ca. 21 Uhr", "es": "26 ene., hacia las 21 h", "fr": "26 janv., vers 21 h"}, "side": "west"},

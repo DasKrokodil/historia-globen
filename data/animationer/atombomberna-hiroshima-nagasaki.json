@@ -3,11 +3,14 @@
   "notes": "Två platser med datum och klockslag i japansk tid, minuter efter midnatt: Hiroshima den 6 augusti 1945 kl. 8.15 (Hiroshima prefektur) och Nagasaki den 9 augusti kl. 11.02 (Nagasaki stad), öppnade 2026-12-24. Båda lägena är bombernas platser (Wikipedia, 34°23′41″N 132°27′17″Ö och 32°46′25″N 129°51′48″Ö), jämförda samma dag. Inget annat mäts eller ritas: animationen har med avsikt ingen rörelse.",
   "source": "hiroshima-prefektur-atombomben",
   "camera": [
-    [0, 35, 133, 3.4]
+    [0, 36.8, 132, 3.4]
   ],
   "places": [
     {
       "row": 0,
+      "figure": "dome-ruin",
+      "figureDx": 65,
+      "dy": 28,
       "name": {
         "sv": "Hiroshima",
         "en": "Hiroshima",
@@ -15,10 +18,13 @@
         "es": "Hiroshima",
         "fr": "Hiroshima"
       },
-      "dy": -18
+      "dySmall": 14
     },
     {
       "row": 1,
+      "figure": "black-pillar",
+      "figureDx": -24,
+      "dy": 28,
       "name": {
         "sv": "Nagasaki",
         "en": "Nagasaki",
@@ -26,7 +32,7 @@
         "es": "Nagasaki",
         "fr": "Nagasaki"
       },
-      "dy": 18
+      "dySmall": 28
     }
   ],
   "columns": [

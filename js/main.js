@@ -50,6 +50,7 @@ import { ViewMenu } from './ui/viewmenu.js';
 import { ViewMode } from './ui/viewmode.js';
 import { createStore, toJSON, timeLock } from './state.js';
 import { visaProvMarkning, isProva } from './prova.js';
+import { startaAmnen } from './ui/amnen-kort.js';
 import { LayerRegistry } from './layers/registry.js';
 import { createSelection } from './controllers/selection.js';
 import { createOlderFinds } from './controllers/older-finds.js';
@@ -81,6 +82,9 @@ import { areaAt } from './area-lookup.js';
 // Jordens läge (#3778): den dolda förhandsvisningen ?geologi=1; jordens läge är i övrigt avstängt (GEOLOGIC_ENABLED i state.js)
 import { geologicPreview, mountGeologicPreview } from './geologic-preview.js';
 import { perspectiveCards } from './perspektiv.js';
+// Ämnen (#5054): modulen används av ämnesarket (spår 2B, bakom ?prova=amnen); importen håller den nåbar för validate-site tills dess.
+import { parseAmnen } from './amnen.js';
+export { parseAmnen }; // återexporteras så att importen inte tas bort som oanvänd
 
 const $ = id => document.getElementById(id);
 
@@ -594,6 +598,7 @@ async function start() {
     const lift = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        if (app.liftAnimation?.()) return; // spelarens ruta ligger över arket, och klotet ska stå kvar ovanför den (#4901)
         const route = narrow.matches ? app.routeView?.liftPx() : null; // linjens klickruta ligger längst ner och går före faktarutans lyft (#3463)
         if (route != null) return globe.setViewLift(route);
         const st = narrow.matches && !$('detail').hidden ? detailSheet.state : null;
@@ -938,9 +943,20 @@ async function start() {
     app.select(e.id, false);
   };
 
+  // Ämnena, spår 2C (#5056): hemvy, källa på kortet, Sök som följer ämnet, Spela ämne. Bara ?prova=amnen
+  if (isProva('amnen')) {
+    startaAmnen({
+      $, data, ff, panel, focusMenu: app.focusMenu, timeline, globe, shared: sharedStart, buildIndex, visible: isVisibleReview,
+      beskriv: e => [formatEventTime(e), t(e.place) || (isGlobal(e) ? ui('global.place') : '')].filter(Boolean).join(' · '),
+      farg: e => CAT[e.category]?.color ?? 'var(--brass)',
+      visaHandelse: e => app.focusMenu.onPick(`event:${e.id}`),
+    }).catch(err => console.error(err));
+  }
+
   labels.start();
 
   $('loading').hidden = true;
+  window.hgStartKlar?.();
   // Hjälpen öppnas bara från knappen Hjälp (#245, #527).
   let intro = null;
   const help = new Help({
@@ -1355,6 +1371,16 @@ async function start() {
     try { (await import('./figurer.js')).createFigurer(app, { bara: isProva('figurer') ? null : musik }); app.refresh(); }
     catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
   }
+  // Väsen (#5019): figurer ur folktro och sägner som står på klotet. Bara med ?prova=vasen i dev-bygget
+  if (isProva('vasen')) {
+    try { await (await import('./vasen.js')).createVasen(app); }
+    catch (err) { console.error('Provläget Väsen kunde inte startas', err); }
+  }
+  // Myten och källorna (#4977): samling, jämförelse med historiska bilder och en bild i faktarutan. Bara med ?prova=missforstand i dev-bygget
+  if (isProva('missforstand')) {
+    try { await (await import('./myten-och-kallorna.js')).createMytenOchKallorna(app); }
+    catch (err) { console.error('Provläget Myten och källorna kunde inte startas', err); }
+  }
   // Platsrutan (#4767): ett tryck på kartan visar riket då och platsen i dag i stället för att öppna platsen. Av som standard
   if (isProva('platsruta')) {
     try {
@@ -1374,6 +1400,11 @@ async function start() {
     try { (await import('./tryck.js')).createTryck(app); }
     catch (err) { console.error('Provläget Tryck var som helst kunde inte startas', err); }
   }
+  // Ämnesarket (#5055, storstädningen k1): bara med ?prova=amnen i dev-bygget; annars hämtas inte ens modulen
+  if (isProva('amnen')) {
+    try { app.amnen = await (await import('./amnen-ark.js')).createAmnenArk(app); }
+    catch (err) { console.error('Ämnesarket kunde inte startas', err); }
+  }
   // Provläget Ditt år (#4496): bara med ?prova=dittar i dev-bygget
   if (isProva('dittar')) {
     try { (await import('./dittar.js')).createDittAr(app); }
@@ -1386,6 +1417,10 @@ async function start() {
   if (isProva('par')) {
     try { (await import('./spela-par.js')).createSpelaPar(app); }
     catch (err) { console.error('Provläget Spela ett par kunde inte startas', err); }
+  }
+  // Provläget Relief (#4966): bara med ?prova=relief i dev-bygget. Väntas inte in, så att bergen hämtas vid sidan om starten
+  if (isProva('relief')) {
+    import('./prov-relief.js').then(m => m.createRelief(app)).catch(err => console.error('Provläget Relief kunde inte startas', err));
   }
   // Provläget Animationer (#4739): bara med ?prova=animationer i dev-bygget
   if (isProva('animationer')) {
@@ -1540,5 +1575,6 @@ for (const type of ['gesturestart', 'gesturechange']) {
 
 start().catch(err => {
   console.error(err);
-  $('loading').textContent = `Globen kunde inte starta: ${err.message}`;
+  // Ett begripligt, översatt besked med Försök igen (#5050, F-12); det tekniska felet står bara i konsolen
+  window.hgStartFel?.('data');
 });

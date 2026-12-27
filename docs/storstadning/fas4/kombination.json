@@ -1,0 +1,2465 @@
+{
+ "nyckel": "kombinator",
+ "roll": "Kombinatören, fas 4 (Domstolen), Storstädningen #4572",
+ "datum": "2026-12-26",
+ "art": "UPPMÄTT = en siffra som någon mätt eller räknat i en körning eller ur datan (anges vem). LÄST = hämtat ur en annan rapport eller en beslutsfil utan att kombinatören kontrollerat det. GISSAT = kombinatörens egen bedömning. Kombinatören har ingen webbläsare och har inte sett någon prototyp: alla tryck, kontroller, MB och 'provat utan fel' är LÅNADE ur konceptfilerna, f3-översikten och fas 4-rapporterna och är märkta med vem som mätte. De enda siffror kombinatören räknat själv är räkningarna ur datafilerna (scener per tema, Visste du?-kort per tema), se kombination-uppmatning.json.",
+ "iakttagelser": [
+  "Inget av de tio koncepten visar att ETT tema kan vara det ENDA valet. Alla behåller Sök och en samtidighetsingång, och de som behåller globen behåller också tiden. Det som är visat är att ett tema kan ersätta de många sätten att VÄLJA URVAL (22 lager, 8 förval, 22 teman, ~30 kategoriknappar, temalistan, turlistan, de elva sökflikarna). Tid, Sök och Samtidigt består som egna axlar.",
+  "Sju krav överlever alla attacker och är gemensamma för varje kombination: (1) åtta kategoriteman som täcker 4 365 av 4 365 händelser; (2) samtidighet med eget hem och Visste du?-kort som inte försvinner i temat (i p0 försvinner 69 av 106 kort under varje tema); (3) Sök som ett tryck och med årtal; (4) källan under texten och oenigheten öppen; (5) förvarning på alla ingångar; (6) adress som bär temat; (7) golvet (400 px, tangentbord, fokusfälla).",
+  "Figurer och animationer täcker 590 av 4 366 händelser (13,5 %), från 2,6 % av Makt och riken till 26,5 % av Uppfinningar och hälsa (kombinatörens räkning). De är en förbättring av detaljvyn, samtidighetsrutan och facit, inte en väg in. De kan bo i varje koncept som behåller three.js-klotet och i inget som tar bort det (p1, p3, p7) utan en hybrid.",
+  "Idéerna som bär mest kommer ur ett brett spann: golvet och sök från den försiktiga p0, startbilden och källraden från p6, kortet och noterna från p5 och p7, scenmotorn från p8, ögonblickskortet från p3, osäkerhetsremsan från p4. Det vildaste i varje koncept (ratten, gesterna, Lyssna, byten, poäng på dimman, autostart, automatisk regissör) överlever som genväg eller tillägg, eller inte alls.",
+  "Ju mer en kombination tar bort tid och glob, desto fler egna regler måste den uppfinna för det känsligaste (samtidighet, region, urval), och desto fler av de historikerblockerande felen återkommer (konstruerade årtal, visningsgränser som spann, förlorade noter). A är den enda som inte behöver uppfinna något nytt om samtidighet."
+ ],
+ "idebank": {
+  "antal": 44,
+  "ideer": [
+   {
+    "id": "V1",
+    "namn": "Åtta kategoriteman som det första valet",
+    "fran": "p0 (även p3 'åtta grupper', p6 'åtta rum', p7 '15 linjer = 100 %')",
+    "vad": "Ett ark med åtta teman byggda på de 15 kategorierna, tillsammans alla 4 365 visade händelser, med antal och kategoriprickar; 'Samtidigt: alla teman' överst; ett tema ersätter det förra.",
+    "advokat": "Räddas av p0, p3 och p6. Men rubrikerna lovar mer än datan ('Krig och fred' är kategorin krig, bara 19 av 661 har fred eller avtal i titeln); Sök innehåller kvar de 22 gamla temana; temaknappen kapas på 400 px för två av åtta; arkets 4 364 mot datans 4 365.",
+    "arkitekt": "Temana ligger i JS och ska in i data; ordet 'tema' kolliderar med data/teman.json och fokustyp theme (beslutet 2026-11-08); visningsgruppering, ändrar inte datamodellen; beslutsfil krävs (ark-p0). Rum i p6 kräver data/rum.json.",
+    "historiker": "Krav K5 (his-p0): neutrala, granskade namn (23 fredsslut ligger i Makt; 'Tro och berättelser'; 'vardag' har 14 händelser). p6: rumsindelningen ogranskad och kapitlen läcker (Människan = ursprung 167 + sport 122 + barn 14). p3: grupperingen kräver DasKrokodils ok.",
+    "kostnad": "1-2 d temadata + 2 d temaark med fem språk + 1 d historiker och översättning (p0-konceptets uppskattning); arkitektens helhet för p0 är 14-18 d.",
+    "status": "villkor"
+   },
+   {
+    "id": "V2",
+    "namn": "Sök som synlig toppknapp, ruta med fokus i fältet",
+    "fran": "p0, p3, p4, p5, p7, p8 (valruta som <dialog>)",
+    "vad": "En knapp med ord och ikon på första skärmen öppnar en ruta: fokus i fältet, grupperade träffar, Enter väljer första träffen, Esc stänger och fokus går tillbaka till knappen.",
+    "advokat": "Räddas av sex advokater. Villkor: måste ta årtal (p5: '1066' gav 0 träffar), böjningsformer, e.Kr., engelska och flera ord (p3, p4, p8); under ett tema bryter Sök temat (p0: krigsmarkörer under 'Jorden och himlen') och måste följa temat eller lämna det tydligt.",
+    "arkitekt": "Återanvänd search-index.js och focusmenu.js (ark-p0, ark-p8). Ingen arkitekturkonflikt.",
+    "historiker": "Ingen invändning. Hastings ligger i inget av de 22 temana och nås bara via sök (his-p4), så sökens träffkvalitet är en faktafråga, inte bara bekvämlighet.",
+    "kostnad": "1 d (p0, Sök som toppknapp); 2-3 d för valruta med fokusfälla (ark-p8).",
+    "status": "villkor"
+   },
+   {
+    "id": "V3",
+    "namn": "Stora temadörrar på startskärmen",
+    "fran": "p1 (Hallen)",
+    "vad": "Temana som stora knappar med ikon och en rad text i stället för ett ark; hela datan hämtas först efter valet (0,14 MB vid start, UPPMÄTT av f3-översikten).",
+    "advokat": "Räddas som startval i ett annat koncept, med ett tema per kategori och Sök som synlig sjätte kontroll. p1 som helhet slås ut (79 % av händelserna saknar dörr).",
+    "arkitekt": "Liten komponent. Helheten p1 är 56-66 d och upphäver beslut 3, 4, 5 (ark-p0); dörrarna ensamma gör det inte.",
+    "historiker": "K3 (his-p0): antingen en dörr per kategori (15) med global sökning, eller bygg inte; mät att varje källkontrollerad händelse når fram inom två tryck.",
+    "kostnad": "GISSAT (kombinatören) 1-2 d ovanpå V1 (samma data, annan presentation).",
+    "status": "villkor"
+   },
+   {
+    "id": "V4",
+    "namn": "Ett dagligt ögonblick som förslag på startskärmen",
+    "fran": "p4 (Dagens bana), p7 (Dagens linje), p6 (startbilden)",
+    "vad": "Startskärmen föreslår ett kuraterat ögonblick (ett Visste du?-kort med två källor) som besökaren själv startar.",
+    "advokat": "p7: 'Dagens linje som förslag, inte autostart'. p4: 'Dagens bana som ett enda knapptryck'.",
+    "arkitekt": "Ej särskilt granskad som egen idé; dagens linje är data i teman, banindelning är Opus-arbete (ark-p4).",
+    "historiker": "his-p6: redaktören måste lista vilka teman som får väljas; autoplay vid första besöket kräver DasKrokodils beslut; Förintelsen och tragedier får inte komma som dagens.",
+    "kostnad": "GISSAT (kombinatören) 1 d om urvalet bara görs ur funfacts med two-sources.",
+    "status": "villkor"
+   },
+   {
+    "id": "V5",
+    "namn": "En mening om vad sajten är",
+    "fran": "p0 (appens egen tagline vid första besöket), p8 (rad under namnet), p5 (omslaget)",
+    "vad": "En mening vid första besöket: 'Dra i tiden och se vad som hände samtidigt i världen.' Den försvinner när man gör något.",
+    "advokat": "Räddas av p0. p2: 'ingen text säger vad sajten är' (fas 2 nr 16).",
+    "arkitekt": "Ej särskilt granskad; ny UI-text som ska ligga i data/ui i fem språk.",
+    "historiker": "Ej särskilt granskad.",
+    "kostnad": "Under 1 d plus översättning (i p0 finns texten bara på svenska).",
+    "status": "ja"
+   },
+   {
+    "id": "V6",
+    "namn": "De 22 handplockade temana som underrader inom de åtta",
+    "fran": "p6 (kapitel inom rum), p3 ('Smalare teman (21)')",
+    "vad": "Mat och grödor, Seder och ritualer med flera ligger kvar som underrader i sitt kategoritema, inte som egen lista.",
+    "advokat": "p3 och p6 räddar den. Fas 1 F-05: 20 av 22 teman saknar källa i sources.json; skulden följer med.",
+    "arkitekt": "Kräver en datafil (rum.json i p6) i stället för hårdkodat i JS (ark-p6).",
+    "historiker": "Kapitlen läcker över gränserna (his-p6: Seder 43 av 55, Mytologi 26 av 33, Mat 17 av 30 kommer från andra rum; Personer 148 och Kvinnors historia 90 utan kapitel).",
+    "kostnad": "GISSAT (kombinatören) 2-3 d datamodell plus historikerpass.",
+    "status": "villkor"
+   },
+   {
+    "id": "S1",
+    "namn": "Samtidigt som hemvy, med flaggskeppet som startbild",
+    "fran": "p6 (pyramiden och mammutarna är startbilden, 0 tryck), p9 (startvyn är den scenen), p5 (omslagets Visste du?-kort, 1 tryck)",
+    "vad": "Första bilden är ett kuraterat samtidigt-ögonblick i stället för en tom glob.",
+    "advokat": "p6: 'Hem som startbild: 0 tryck till flaggskeppet' räddas. p0 brott 1: p0:s hemvy är en tom glob (noll markörer på 1066) och 'alla teman' visar mindre än något enskilt tema; konceptet har tagit bort Händelser-växeln.",
+    "arkitekt": "p9:s 'Samtidigt: utvalda' som hemvy är i praktiken ett 23:e tema utan intro: nya teman kräver Rikards ok (ark-p8).",
+    "historiker": "K1 (his-p0): samtidighet måste få ett eget hem jämställt med teman. Mammutarnas startår 2999 f.Kr. är en visningsgräns, inte en källuppgift (adv-p0 brist 2; his-p4): kortet måste säga 'cirka' och respektera notens text.",
+    "kostnad": "GISSAT (kombinatören) 2-3 d: hemvy = en kuraterad lista ur de 106 fun facts.",
+    "status": "villkor"
+   },
+   {
+    "id": "S2",
+    "namn": "Visste du?-kortet syns när NÅGOT led ligger i temat, plus raden 'Samtidigt i andra teman'",
+    "fran": "his-p0 K1 och fas 2 avsnitt H (k11-003); p0 brott 2",
+    "vad": "Ett tema döljer inte längre sambanden: kortet visas om minst en av dess händelser ligger i temat och de andra leden visas som 'hände samtidigt i ett annat tema'.",
+    "advokat": "p0 brott 2 (UPPMÄTT): 69 av 106 kort (65 %) försvinner under varje tema; mammut och pyramid ligger i inget tema.",
+    "arkitekt": "Små kodändringar (funfact.js rad 189 'every', render.js rad 192, enligt his-p0); berör testerna.",
+    "historiker": "K1 blockerar att tema blir enda val. 'Mät efteråt hur många av de 106 korten som syns per tema.'",
+    "kostnad": "GISSAT (kombinatören) 1-2 d. Kombinatörens räkning ur datan: med regeln 'något led' syns korten i 3 (Krig och fred) till 46 (Makt och riken) av 106 per tema; med dagens 'alla led' syns 37 i något tema.",
+    "status": "ja"
+   },
+   {
+    "id": "S3",
+    "namn": "Samtidighetsremsor på en gemensam axel med markerat överlapp",
+    "fran": "p1 (två-tre remsor), p3 (diagram, fem rader), p5 (parallella staplar)",
+    "vad": "Två eller flera förlopp ritas som remsor på samma tidsaxel; överlappet markeras; 'cirka' ritas som spann.",
+    "advokat": "p1: 'den tydligaste bilden av produktens idé i hela konceptet'. p5: om staplarna ritas ur datans kuraterade fönster (funfacts.show) med noten vid sidan. p3: 'ca' ritat som spann, inte punkt.",
+    "arkitekt": "Liten komponent (SVG/CSS), ingen arkitekturkonflikt. p3:s egen världsdelsregel är ogranskad (ark-p2: region måste bli data).",
+    "historiker": "Öppna och grova datum ritas som exakta (p1: geom() rad 427; mammutarna startar vid platshållaren -2999); visningsgränser får inte bli staplar (his-p4 krav 2).",
+    "kostnad": "GISSAT (kombinatören) 2-3 d inklusive edtf-hantering.",
+    "status": "villkor"
+   },
+   {
+    "id": "S4",
+    "namn": "Samtidighet bara ur kuraterade fun facts, med relationens egna ord",
+    "fran": "p2 ('Samtidigt · ±N år'), p4 ('beräknat'-märkning), p8/p9 (reservvägen som föll)",
+    "vad": "together = samtidigt, near = nära i tid, apart = jämförelse av avstånd i tid. Allt annat visas som 'händelser med överlappande årtal i datan', märkt, med trösklar i data, aldrig som påstått samband.",
+    "advokat": "p8: märk redaktionella och beräknade par olika. p9 brott: automatiska par upp till 7 000 år isär. p2: 'påhittat mittvärde' i årsfönstret.",
+    "arkitekt": "Bara kuraterade par ger samtidighetsscener (ark-p8: 28 par med scen i båda led och 71 med scen i minst ett led; kombinatörens egen räkning ger 25 kort där ALLA led har scen och 71 där minst ett har). Egna regler strider mot beslutet 2026-11-13: använd js/samtidighet.js oförändrad (ark-p2).",
+    "historiker": "K5 (his-p8): reservvägen bort eller byggd om med exakta datum, trösklar i data och en historikergranskad lista över förbjudna par (tragedy mot icke-tragedy, folkmord mot annat). P2 (his-p8, p9): ta bort temaregissören. his-p2: använd #1311.",
+    "kostnad": "Nästan 0 om js/samtidighet.js används oförändrad; kuraterade par finns redan (106 kort: 57 together, 37 near, 12 apart, UPPMÄTT ur data av kombinatören).",
+    "status": "ja"
+   },
+   {
+    "id": "S5",
+    "namn": "Ögonblickskort: ett år, fem rader (en per världsdel)",
+    "fran": "p3",
+    "vad": "Ett år, ett kort, en rad per världsdel; tom rad säger 'Inget i vår data inom ±N år' i stället för att tiga.",
+    "advokat": "p3 räddar kortet och den ärliga tomraden. p3 brott: kortets årtal var mitten av ett visningsintervall, inte någon händelses år.",
+    "arkitekt": "p3 saknar region som data, samtidighetsregel och länkadapter (ark-p2: 12-18 d blir 26-38 d som ersättning).",
+    "historiker": "Blockerar: 33 av 57 together-kort visar ett konstruerat år (Eiffeltornet 1889 som 1890; Mansa Musa 1324 som 1331); världsdelsregeln ur koordinater är ogranskad (Natural Earth, geograf); WWII syns bara i Europa-raden (his-p2).",
+    "kostnad": "GISSAT (kombinatören) 3-5 d, förutsatt granskat regionunderlag.",
+    "status": "villkor"
+   },
+   {
+    "id": "S6",
+    "namn": "Långt tryck eller Enter för 'Samtidigt', med synlig knapp som alternativ",
+    "fran": "p2",
+    "vad": "Håll kvar på en händelse (eller tryck Enter) och sambandet visas, bara på kort som fun facts pekar ut.",
+    "advokat": "p2 räddar den med etiketten 'Samtidigt · ±N år' som öppet visar fönstret. Fas 2 nr 17: samtidighet har i dag ingen egen gest.",
+    "arkitekt": "Timeline är DOM-bunden (ark-p2); själva gesten är liten.",
+    "historiker": "his-p2: fun facts hamnar under rubriken Samtidigt oavsett relation (69 near och 19 apart av 196 händelsers första fakta, 45 %); visa bara together under Samtidigt.",
+    "kostnad": "GISSAT (kombinatören) 1 d.",
+    "status": "villkor"
+   },
+   {
+    "id": "S7",
+    "namn": "Lyssna på samtidigheten (ton per världsdel)",
+    "fran": "p3",
+    "vad": "Varje världsdel har en tonhöjd; ögonblickets händelser blir ett ackord (7 s).",
+    "advokat": "Inte med på p3:s lista över vad som ska räddas. Knappen ligger överst i Källor-arket före någon källa och kan inte stoppas (adv-p3 brott 5).",
+    "arkitekt": "Ej granskad.",
+    "historiker": "Mappar världsdel till tonhöjd, inget sakpåstående, 'ska inte räknas som källbelagd framställning' (his-p2).",
+    "kostnad": "Okänd. Ingen har hört den (programmerad och körd, men ej provad med öra).",
+    "status": "osäker"
+   },
+   {
+    "id": "K1",
+    "namn": "Källraden alltid synlig under texten, noll tryck",
+    "fran": "alla koncept: p1, p2, p5, p6, p7, p8, p9 under texten; p3 med första källan på kortet och resten i arket; p4 som källknappar på kortet",
+    "vad": "Titel, licens, kontrolldatum och granskningsstatus står direkt under varje text.",
+    "advokat": "Räddas av alla. Villkor: i ett skrollbart blad, aldrig avklippt (p2); 'Källorna skiljer sig' in i raden (p6); länkar på 44 px (p1). p0: Visste du?-kortet visar status men ingen källa i stängt läge.",
+    "arkitekt": "p0 flyttar källraden med JS (details:has); ändras markup slutar flytten fungera (ark-p0). Återanvänd appens källdata, inte en egen lista (ark-p8).",
+    "historiker": "Formellt ja, men noter och 'cirka' tappas i p7 (1 079 av 4 365 händelser har en not som aldrig visas; 1 163 visas utan 'cirka'). Återanvänd formatEventTime.",
+    "kostnad": "Under 1 d per yta; flytten i p0 ingår i arkitektens 14-18 d.",
+    "status": "ja"
+   },
+   {
+    "id": "K2",
+    "namn": "'Källorna skiljer sig' och alla andra noter öppet på kortet",
+    "fran": "p7 (röd ruta), p5, p4 (facit), his-p6 och his-p8 som krav",
+    "vad": "Noten visas på kortet som en synlig märkning i samma ögonkast som statusraden, med fulltext ett tryck bort; alla sex notetyper, inte bara oenighet.",
+    "advokat": "p7: räddas ('röd ruta öppet'). p2: noter avkortas till 3/2/1 rader (959 oenighetsnoter, median 253 tecken). p8: 253 av 294 noter visas inte. p9: aldrig.",
+    "arkitekt": "Återanvänd js/kallkritik.js (klass, sourcesDisagree, uncertainDate), inte egen logik (his-p8 K1).",
+    "historiker": "958 av 4 365 händelser (22 %) har 'disagreement'. Dessutom har 35 two-sources-poster en oenighetsnot, vilket CLAUDE.md punkt 4 inte tillåter: historikern går igenom dem (his-p0 K4).",
+    "kostnad": "GISSAT (kombinatören) 1-2 d.",
+    "status": "ja"
+   },
+   {
+    "id": "K3",
+    "namn": "Ärliga fel: ingen händelse utan läst källa, 'Försök igen' i stället för tyst fel",
+    "fran": "p2, p3, p5",
+    "vad": "Misslyckas inläsningen av källor visas ingen granskningsstatus och inget 'kontrollerad'; det står vad som hände och ett Försök igen.",
+    "advokat": "p2: stäng hålet när hämtningen misslyckas. p3 har det mest genomarbetade felhanteringsprovet av alla (offline, aldrig 'kontrollerad' utan läst källa). Hänger ihop med fas 1 F-03, F-04, F-12 och F-15.",
+    "arkitekt": "Ej särskilt granskad.",
+    "historiker": "Ej särskilt granskad.",
+    "kostnad": "GISSAT (kombinatören) 2-3 d.",
+    "status": "ja"
+   },
+   {
+    "id": "K4",
+    "namn": "Källregistret i bitar, hämtat vid behov",
+    "fran": "p1, p3, p4, p7, p8",
+    "vad": "sources.json (3,45 MB) delas per period eller som litet index per händelse, så att första källan kostar under 100 kB.",
+    "advokat": "p4: under 100 kB. p7: 1,34 MB gz vid start mot 10,8 MB i dagens app, 'gäller oavsett koncept'. p0: Hastings-uppgiften går från 10,9 till 19,5 MB (UPPMÄTT av adv-p0: sources 3,45, religions 2,53, platser 1,56, handelser-fkr 0,69).",
+    "arkitekt": "'Måste delas som genererad skugga; 52 filer nämner den' (ark-p4); 5-7 d inklusive schema (ark-p6).",
+    "historiker": "Ej särskilt granskad.",
+    "kostnad": "4-7 d (ark-p4 och ark-p6).",
+    "status": "ja"
+   },
+   {
+    "id": "K5",
+    "namn": "Ärlig etikett för 'två källor' och Wikidata-länk via Q-id",
+    "fran": "p4 (varningen); his-p4",
+    "vad": "Etiketten 'två källor' förklaras; Wikidata-länken pekar på händelsens post, inte på startsidan.",
+    "advokat": "p4: 'den ärliga varningen att två källor ofta är Wikipedia + Wikidata' (fas 2 nr 25).",
+    "arkitekt": "Gäller data och generator.",
+    "historiker": "67 % av two-sources (695 av 1 034) är Wikipedia plus Wikidata; Wikidata-länken pekar på startsidan för 1 227 händelser, 1 147 har Q-id (his-p4). Projektets definition tillåter det: beslut för DasKrokodil.",
+    "kostnad": "GISSAT (kombinatören) 1-2 d.",
+    "status": "beslut"
+   },
+   {
+    "id": "K6",
+    "namn": "Osäkerhetsremsa: källornas spann mot en markerad marginal",
+    "fran": "p4 (även p3: 'cirka' som spann)",
+    "vad": "Ett streck visar källornas spann och den ruta där 'cirka' eller oenighet gäller.",
+    "advokat": "p4: räddas 'även utan poäng som sätt att visa cirka och oenighet'.",
+    "arkitekt": "Ej särskilt granskad.",
+    "historiker": "p4:s egen 'osäker'-motor är fel: den blandar källoenighet om dödstal med datumosäkerhet (142 säkra perioder stämplas osäkra, 220 med datumnot räknas säkra). Bygg på edtf, precision och note, inte på egen regel (his-p4).",
+    "kostnad": "GISSAT (kombinatören) 2-3 d.",
+    "status": "villkor"
+   },
+   {
+    "id": "K7",
+    "namn": "Innehållsförvarning (Fortsätt/Tillbaka) på alla ingångar till känsligt innehåll",
+    "fran": "beslut 2026-12-20 (#4183); krav i his-p6, his-p8, his-p4",
+    "vad": "Fråga först, på varje väg in: lista, sök, direktlänk, kategori, dagens förslag.",
+    "advokat": "p4: Förintelsen och katastrofer får inte ge poäng. p5: innehållsvarning räddas.",
+    "arkitekt": "Fältet contentWarning finns i data och kan återanvändas (ark-p4).",
+    "historiker": "Blockerar i fyra koncept: p6 visar aldrig varningen (kodfel; temat ligger i tre rum), p7 saknar den, p8 ignorerar den, p5:s är svagare än appens. 35 Förintelsehändelser ligger i krig (25), civilisationer (8) och religion (2): spärren måste sitta på händelsenivå, inte på tema.",
+    "kostnad": "GISSAT (kombinatören) 1-2 d per yta; datan finns.",
+    "status": "ja"
+   },
+   {
+    "id": "L1",
+    "namn": "Läsvy: ett tema som ett nummer med kapitel och slut",
+    "fran": "p5 (även p4:s 'Läs hela banan')",
+    "vad": "Omslag, innehållslista, kort i tidsordning inom kapitel, källor under varje kort, en slutsida 'Slut på numret'.",
+    "advokat": "p5: 'som läge i appen, inte som enda ingång'. 42 skärmhöjder för 30 händelser; Hastings nås bara via sök; mammutstapeln överdriver spann.",
+    "arkitekt": "Lätt tekniskt som sida; kapitlen är id-regex i JS och ska bli data (ark-p4).",
+    "historiker": "p5 får 4/5, bäst. Krav: samtidighetsregeln granskad; kategorinummer inte via 'major' (Europa 48 % mot 34 % av alla); visningsgränser inte som staplar; inledningar utan klientredigering; innehållsvarning som i appen.",
+    "kostnad": "GISSAT (kombinatören) 8-12 d som läge; p5 som helhet är 30-45 d.",
+    "status": "villkor"
+   },
+   {
+    "id": "L2",
+    "namn": "Spela tema med synligt slut, läsfartstakt och paus; startar aldrig av sig självt",
+    "fran": "p1 (5-22 s efter textlängd), p6, p7 (5 s + 55 ms per tecken, tak 22 s), p8",
+    "vad": "Ett tema spelas i ordning med 'N av M' och slutkort; väntan följer textlängden; synlig paus.",
+    "advokat": "p1 räddar läsfartsuppspelningen; p7 'utan autostart och med paus vid fokus'; p6 'med notisen i väntetiden och varning för Förintelsen'. Fas 2 nr 10 (uppspelningen stannar, två Fortsätt).",
+    "arkitekt": "Beslutet 2026-12-20 om Spela rullar (#4181) och beslutet 2026-12-24 punkt 4 ('Inget startar av sig självt') gäller.",
+    "historiker": "Autoplay på krigs- och Förintelselinjer kräver förvarning och DasKrokodils beslut (his-p6); vid tragedy aldrig automatiskt vidare till nästa akt (his-p8 K4).",
+    "kostnad": "GISSAT (kombinatören) 2-3 d. Hela temat Mat tar 8,6-10 minuter att spela (UPPMÄTT av f3-översikten).",
+    "status": "villkor"
+   },
+   {
+    "id": "L3",
+    "namn": "Skena eller spår som riktig reglage (role=slider)",
+    "fran": "p7 (spåret), p3 (skenan), p2 (remsan)",
+    "vad": "Position i temat som reglage med aria-valuetext 'Station N av M: titel, år' och Home, End, PageUp, PageDown.",
+    "advokat": "p7 och p3 räddar den. p3 brott: End på skenan når inte sista kortet.",
+    "arkitekt": "Ej särskilt granskad.",
+    "historiker": "p7: jämna stationsavstånd tar bort tidsproportionen (djuptid och historia får samma stopp). Skenan ska vara ordning med synligt år, inte låtsas vara en tidsaxel.",
+    "kostnad": "GISSAT (kombinatören) 1-2 d.",
+    "status": "villkor"
+   },
+   {
+    "id": "L4",
+    "namn": "Följ en resa eller gröda inom temat, med numrerade punkter och utan bågar",
+    "fran": "p1",
+    "vad": "'Följ kaffets resa': de händelser som hör till en gröda i ordning, utan ritade förbindelser.",
+    "advokat": "p1: räddas men utan bågar och med källa per steg.",
+    "arkitekt": "Grödgrupperingen är ett reguljärt uttryck på händelse-id i p1 och ska bli data.",
+    "historiker": "Blockerar som byggd: Mat-bågarna är påhittade (ris: Guam, Nigerdeltat och Japan, där två har samma år och ordningen blir slumpmässig, och datan kallar dessutom afrikanskt ris en egen art); krigsrutten ritar 52 krig som numrerad linje (WWII: 26 punkter, 18 487 km längsta led). Bara riktiga ruttposter (data/routes/ har egna källor).",
+    "kostnad": "GISSAT (kombinatören) 2 d.",
+    "status": "villkor"
+   },
+   {
+    "id": "L5",
+    "namn": "Adress per vy och händelse, så att Tillbaka och delning fungerar",
+    "fran": "p1, p2, p5, p8 (direktlänkar ?e=...&tema=...)",
+    "vad": "Tema, vy och händelse bor i adressen; Tillbaka går ett steg inom sajten och lämnar den inte; delad länk bär temat.",
+    "advokat": "Räddas av fyra. p0 brott 3 och 4: temat finns inte i adressen, så Tillbaka och omladdning ljuger (knappen säger 'Tema: Krig och fred' medan globen är tom). Fas 2 nr 1.",
+    "arkitekt": "Gamla länkar (#y=&l=...) och utskrivna QR-koder måste fortsätta fungera: länkadapter; ändrar beslutet 2026-11-05 om adress (ark-p0, ark-p6).",
+    "historiker": "Ej särskilt granskad.",
+    "kostnad": "GISSAT (kombinatören) 3-5 d inklusive länkadapter; Tillbaka-delen ingår i p0:s etapp 1.",
+    "status": "ja"
+   },
+   {
+    "id": "L6",
+    "namn": "'Var är jag'-raden: Tema > period > 3/19",
+    "fran": "p6 (lägeslamporna)",
+    "vad": "En rad som visar tema, period och position.",
+    "advokat": "p6 räddar den. p6 brott: lamporna är aria-hidden och positionen dold för skärmläsare.",
+    "arkitekt": "Ej särskilt granskad.",
+    "historiker": "Ej särskilt granskad.",
+    "kostnad": "GISSAT (kombinatören) under 1 d.",
+    "status": "ja"
+   },
+   {
+    "id": "L7",
+    "namn": "'Nästa station'-remsa: förhandsvisning av nästa händelse",
+    "fran": "p7",
+    "vad": "Nästa händelse i temat syns i en remsa under kortet.",
+    "advokat": "p7 räddar den.",
+    "arkitekt": "Ej särskilt granskad.",
+    "historiker": "Ej särskilt granskad (p7:s byten, som skulle bära metaforen, ger brus och räddas inte).",
+    "kostnad": "GISSAT (kombinatören) under 1 d.",
+    "status": "ja"
+   },
+   {
+    "id": "F1",
+    "namn": "Scenmotorn: animationer och figurer som bilden när man öppnar en händelse",
+    "fran": "p8",
+    "vad": "De 126 animationerna och 545 figurhändelserna (590 scener ur 4 366 händelser, 13,5 %) spelas där händelsens kort öppnas.",
+    "advokat": "p8: 'valfri vinnare'; provat utan fel: Hastings, Terrakottaarmén, Lindisfarne, Isandlwana, mammut och pyramid, 60 slumpade scenbyten. Men 86,5 % av händelserna saknar scen och kraschade tyst i prototypen.",
+    "arkitekt": "Scenkärnan (107 filer, 21 088 rader) återanvänds oförändrad. Värd utdragen ur animationer.js 4-5 d, lätt Globe 2-3 d, scenindex 4-6 d (590 händelser, 1 720 källor = 444 KB av 3,51 MB). Provläge till standard är Rikards beslut (ark-p8).",
+    "historiker": "K1 not synlig, K2 bildtext alltid synlig, K3 förvarning, K4 ingen autoplay utan DasKrokodils ja, K6 figurförbehåll, K7 historikerbatch av 126 animationer (56 tragedy, 24 slag, 17 katastrofer) och 464 stilla figurer. Sju minnen utan figur (Babyn Jar, Holodomor, herero och nama, Armenien, Rwanda m.fl.) förblir utan.",
+    "kostnad": "Cirka 10-15 d för värd, lätt Globe och scenindex (ark-p8:s delposter).",
+    "status": "villkor"
+   },
+   {
+    "id": "F2",
+    "namn": "Samtidighetsscen: två (högst fyra) scener bredvid varandra ur kuraterade par",
+    "fran": "p8 (tvåscen), p9 (2-4 rutor), samt den befintliga scenen 'samtidighet' (beslut 2026-12-24)",
+    "vad": "Två scener med fun factens egen text mellan sig och båda leds källor; en liten glob visar var.",
+    "advokat": "p9: 'samtidighetsscenen som enhet' är den naturliga kärnan (35 together och 25 near i hemvyn). p9 brott: rubrikens år var ett visningsfönster; 200 % zoom lämnar 6 px scen; liggande 70 px höga rutor; förbehållsraden klipps på mobil.",
+    "arkitekt": "Flera samtidiga WebGL-renderare är 'störst risk i hela uppsättningen' (ark-p8): sannolikt tak på två rutor på mobil, ej provat på riktig telefon. Kuraterade par med scen i båda led: 28 (ark-p8) eller 25 (kombinatörens räkning).",
+    "historiker": "P1 (his-p8): tid ur formatEventTime, aldrig show-fönstret; P4: inga par som blandar tragedy med icke-tragedy; near och apart får egna etiketter, inte 'samtidigt'.",
+    "kostnad": "p8: Samtidigt 3-4 d. p9: rutvärd 5-6 d plus renderarbudget 3-8 d.",
+    "status": "villkor"
+   },
+   {
+    "id": "F3",
+    "namn": "Platsnål: en liten glob som visar var",
+    "fran": "p5 (frimärke 44/196 px, 2D), p8 (64 px), p9 (stödglob 84 px)",
+    "vad": "En liten glob med färgade prickar som platsangivelse och scenens golv.",
+    "advokat": "p8: fungerar som platsangivelse i en tidsbaserad produkt.",
+    "arkitekt": "Lätt Globe: ingen GlobeDetail, inga markörer, 2048-textur, paus utanför bild, dispose (2-3 d, ark-p8).",
+    "historiker": "Platsen blir en textrad i p3 och p7, så slagsidan syns inte (his-p6). p9: region eller land ska ritas som ungefärlig plats, inte som exakt prick (hasExactPoint, locationPrecision).",
+    "kostnad": "2-3 d (ark-p8).",
+    "status": "villkor"
+   },
+   {
+    "id": "F4",
+    "namn": "'Ingen scen ännu' i träfflistan",
+    "fran": "p8",
+    "vad": "Sökträffar och temarader säger öppet om en scen finns.",
+    "advokat": "p8 räddar den: 'rätt idé, men träffen måste leda till något'.",
+    "arkitekt": "Kräver scenindex (ingår i F1).",
+    "historiker": "Ej särskilt granskad.",
+    "kostnad": "Under 1 d efter scenindex.",
+    "status": "ja"
+   },
+   {
+    "id": "F5",
+    "namn": "Förbehållsrad och bildtext alltid synliga; reducerad rörelse som slutbild med Spela om",
+    "fran": "p8, p9; beslutet 2026-12-24 punkt 5 och 6",
+    "vad": "'Illustration, inte skalenlig', animationens bildtext och 'Schematisk skiss' står i rutan hela tiden, även i Samtidigt och på mobil.",
+    "advokat": "p8 räddar den men förbehållen klipps bort i Samtidigt på mobil. p9 skriver aldrig ut animationens bildtext.",
+    "arkitekt": "Ingår i scenvärden.",
+    "historiker": "K2 och K6 (his-p8); riktlinjesökningen om zulu-, nahua- och nepalesisk avbildning (beslut 2026-12-25) görs före utgång ur provläge.",
+    "kostnad": "Ingår i F1.",
+    "status": "ja"
+   },
+   {
+    "id": "I1",
+    "namn": "Tangentbordsgrammatik",
+    "fran": "p2, p6, p8, p9",
+    "vad": "/ sök, k källor, t tema, s samtidigt, pil för steg, Skift för tio, Home och End, ? hjälp, Esc stänger.",
+    "advokat": "p2, p6, p8 räddar den; p9: 'fungerar och är bra, om de görs avstängningsbara och arket får fokusfälla'.",
+    "arkitekt": "Ej särskilt granskad.",
+    "historiker": "Ej särskilt granskad.",
+    "kostnad": "GISSAT (kombinatören) 1-2 d.",
+    "status": "villkor"
+   },
+   {
+    "id": "I2",
+    "namn": "Gester och ratt som extra genvägar, aldrig som enda väg",
+    "fran": "p2 (svep, långt tryck, dubbeltryck, spöket), p6 (ratten)",
+    "vad": "Svep byter tema, långt tryck ger samtidigt, ratten vrider; alla har en synlig knapp som alternativ.",
+    "advokat": "p2: 'när gesterna får synlig hjälp, sök och tillgänglig väg har konceptet blivit p0-forsiktig med gester ovanpå'; gestspöket räddas som engångsintro. p6: 'ratten som extra drag-sätt bredvid vanliga reglage, inte i stället'; 'ratten är sämre än en lista för den som vet vad den söker'.",
+    "arkitekt": "Timeline är DOM-bunden (ark-p2). Ratt och tillståndsmaskin 4-6 d (ark-p6).",
+    "historiker": "p6: tiden blir grov (14 epoker, ingen årtalssök).",
+    "kostnad": "GISSAT (kombinatören) 3-5 d för gester; 4-6 d för ratt (ark-p6).",
+    "status": "villkor"
+   },
+   {
+    "id": "I3",
+    "namn": "Ljuset byter ton med tiden",
+    "fran": "p6",
+    "vad": "Blått i djup tid, bärnsten i nutid.",
+    "advokat": "p6: 'kostar nästan inget'.",
+    "arkitekt": "Ej särskilt granskad.",
+    "historiker": "Ej särskilt granskad. Kontrasten är inte mätt.",
+    "kostnad": "GISSAT (kombinatören) under 1 d.",
+    "status": "osäker"
+   },
+   {
+    "id": "P1",
+    "namn": "Apparatläge: ingen text på klotet, text och källa på en sidoskärm",
+    "fran": "p6 (?apparat=1)",
+    "vad": "Klotet visas rent; all text och källraden ligger bredvid. För projektor och en framtida fysisk glob.",
+    "advokat": "p6 räddar det för projektion och fysisk glob; principen 'inget ovanpå globen, text bredvid' är rätt för små skärmar. Men 'hårdvaran är spekulativ'.",
+    "arkitekt": "Beslut 4 stöder en fysisk glob; 3D-objekten (figurer, animationer) följer inte med på en fysisk glob (ark-p6).",
+    "historiker": "En fysisk glob utan sidoskärm saknar källa i dag (his-p6).",
+    "kostnad": "GISSAT (kombinatören) 2-4 d.",
+    "status": "villkor"
+   },
+   {
+    "id": "P2",
+    "namn": "QR till källan",
+    "fran": "p6",
+    "vad": "En QR-ruta på sidoskärmen leder till händelsens källa.",
+    "advokat": "p6 räddar idén; prototypens ruta är en modell som inte går att skanna.",
+    "arkitekt": "ark-p6: js/ui/qr.js finns, riktig QR i steg D.",
+    "historiker": "his-p6: riktig QR kräver bibliotek (nytt beroende, DasKrokodils ok). Arkitekt och historiker är oense om vad som finns; kombinatören har inte kontrollerat koden.",
+    "kostnad": "Okänd.",
+    "status": "osäker"
+   },
+   {
+    "id": "P3",
+    "namn": "Ögonblickspost för en fysisk glob med fem lampor",
+    "fran": "p3",
+    "vad": "Ögonblicket (år, fönster, fem platser med färg) som gränssnitt mot en glob med fem lampor, en färg per världsdel.",
+    "advokat": "p3 räddar den som idé.",
+    "arkitekt": "Ej granskad.",
+    "historiker": "Beror på världsdelsregeln (se S5).",
+    "kostnad": "Okänd.",
+    "status": "osäker"
+   },
+   {
+    "id": "T1",
+    "namn": "'Hur säker är du?' och kalibreringstabell som tillägg i Gissa först",
+    "fran": "p4",
+    "vad": "Man väljer ett år och hur säker man är; en tabell visar vad man sa mot vad man träffade.",
+    "advokat": "p4: räddas som tillägg i det befintliga spelet Gissa först. p4 som helhet slås ut (Förintelse och folkmord spelbara med poäng).",
+    "arkitekt": "Spelreglerna är nya antaganden utan speltest; Opus för poängregler (ark-p4).",
+    "historiker": "Blockerar som byggd: 35 Förintelsehändelser och minst 16 andra folkmords- och massakerhändelser kan dras som poängkort via kategorierna; poängen bestraffar den som träffar den andra källan; år 0-fällan kvar (his-p4).",
+    "kostnad": "GISSAT (kombinatören) 3-5 d i det befintliga spelet.",
+    "status": "villkor"
+   },
+   {
+    "id": "T2",
+    "namn": "Dimman som frivillig framstegsbild",
+    "fran": "p4",
+    "vad": "En dimma över globen lättar där man har varit eller gissat rätt.",
+    "advokat": "p4: räddas som frivillig. p4:s globen ritas per pixel i 2D (okänd bildfrekvens på telefon).",
+    "arkitekt": "Dimman kan bli ett lager på overlayCanvas (ark-p4); prototypens 2D-glob får inte skeppas.",
+    "historiker": "Rött moln över platser för 'övermod' på krig och folkmord är en tonfråga (his-p4).",
+    "kostnad": "GISSAT (kombinatören) 3-4 d.",
+    "status": "villkor"
+   },
+   {
+    "id": "G1",
+    "namn": "Golvpaketet",
+    "fran": "p0 (provat), p4, p5, p7 (0 av 30 Tab utanför), p8 (<dialog>)",
+    "vad": "Tillbaka stänger översta ytan; fokusfälla och Esc i varje ruta; Hoppa till år ryms i liggande; alla tryckytor minst 44 px; text minst 13 px; ingen sidoscroll vid 320, 400 och 200 px.",
+    "advokat": "Fungerar på 400x800 i alla. Brister kvar: p0 på 320x256 (400 % zoom), p8 och p9 vid 200 % zoom och liggande, p5 på 200 % zoom. p0: efter Hastings stänger första Tillbaka kortet OCH backar året, andra gör inget synligt.",
+    "arkitekt": "p0:s etapp 1 (Tillbaka, fokusfälla, popstate-ordning) är ett arkitekturbeslut: Opus eller Sonnet high; ändrar beslutet 2026-11-05 om adress.",
+    "historiker": "Ej aktuellt.",
+    "kostnad": "GISSAT (kombinatören) 4-6 d; ingår i p0:s 14-18 d.",
+    "status": "ja"
+   },
+   {
+    "id": "G2",
+    "namn": "Regeln 'nytt tar bort minst två', med tabell",
+    "fran": "p1",
+    "vad": "Varje ny sak i produkten skrivs upp mot de två saker den tar bort.",
+    "advokat": "p1: räddas ('Regeln').",
+    "arkitekt": "Processregel, ingen kod.",
+    "historiker": "Ej aktuellt.",
+    "kostnad": "0.",
+    "status": "ja"
+   },
+   {
+    "id": "G3",
+    "namn": "Ett faktakort för alla tidsåldrar och ett textsnitt",
+    "fran": "p0",
+    "vad": "De 16 tidsåldersskinnen stängs av; en kant och en skugga; Instrument Sans för text, IBM Plex Mono bara för tal.",
+    "advokat": "Ej angripen som egen idé; p0: 'Större text' förstorar nästan ingenting (16 till 20 px, nio textnoder på 12 px).",
+    "arkitekt": "Typsnittsregeln kräver DasKrokodils beslut (ark-p0 punkt 3); beslutet 2026-12-21 om Plex Mono för årtalet gäller.",
+    "historiker": "Ej aktuellt.",
+    "kostnad": "Ingår i p0:s 14-18 d.",
+    "status": "beslut"
+   },
+   {
+    "id": "U1",
+    "namn": "Ljust tryckt papper som läge",
+    "fran": "p5",
+    "vad": "En ljus yta i stället för det mörka observatorietemat.",
+    "advokat": "adv-p5: 'det mörka temat byts, vilket är ett ägarbeslut'.",
+    "arkitekt": "Kräver att DasKrokodil friger CLAUDE.md 'Utseende' (ark-p4).",
+    "historiker": "Ej aktuellt.",
+    "kostnad": "Okänd. En dragbar glob på ljus yta är inte provad.",
+    "status": "beslut"
+   }
+  ],
+  "foll_i_attackerna": [
+   {
+    "id": "X-poang",
+    "namn": "Poäng och rött moln på krig, folkmord och epidemier (p4)",
+    "skal": "his-p4: blockerar, 35 Förintelsehändelser och minst 16 andra kan dras som poängkort; ark-p4: tonfråga för 56 tragedy-animationer. Poäng på tragedier faller; 'hur säker är du' (T1) överlever."
+   },
+   {
+    "id": "X-byten",
+    "namn": "Byten: stationer där andra linjer 'har något på gång' (p7)",
+    "skal": "his-p6: 'Samtidigt (N)' räknar kategorier och mättar (0 av 4 242 stationer saknar byte); 'byte' antyder samband; adv-p7: ger brus. S3 och S4 bär samtidigheten i stället."
+   },
+   {
+    "id": "X-regissor",
+    "namn": "Automatisk regissör som bygger scener ur data (p9)",
+    "skal": "his-p8 P2: egna fönster och egna sambandspåståenden utan källa; ark-p8: går emot källpolicy 5. Bara kuraterade par (S4)."
+   },
+   {
+    "id": "X-reservvag",
+    "namn": "Reservvägen 'enligt årtalen i datan' i Samtidigt (p8)",
+    "skal": "his-p8: 91 % av paren är ett eget ogranskat samband; tragedier är partner i 29 % mot 9,5 % bas."
+   },
+   {
+    "id": "X-urval40",
+    "namn": "Mekaniskt urval om 40 ögonblick per tema (p3)",
+    "skal": "his-p2: tappar Hastings, världskrigen och Napoleonkrigen men tar med Kauffmannavtalet; 78 % two-sources mot 24 % av alla; texten 'jämnt fördelat i tiden' är fel."
+   },
+   {
+    "id": "X-rutt",
+    "namn": "Krigsrutter och Mat-bågar som ritas mellan händelser (p1)",
+    "skal": "his-p0: påhittade förbindelser, blockerar. L4 överlever utan bågar."
+   },
+   {
+    "id": "X-arter",
+    "namn": "Människoarter som artlager i en borrkärna (p1)",
+    "skal": "his-p0: fyndets datering visas som artens livstid, blockerar; ska visas som fynd med spann."
+   },
+   {
+    "id": "X-autostart",
+    "namn": "Tåget eller föreställningen startar av sig själv (p7, p8)",
+    "skal": "Strider mot beslutet 2026-12-24 punkt 4; his-p6 och his-p8: kräver DasKrokodils beslut och aldrig över förvarnat innehåll. L2 överlever utan autostart."
+   },
+   {
+    "id": "X-bara-gester",
+    "namn": "Gester eller ratt som enda ingång (p2, p6)",
+    "skal": "adv-p2 och adv-p6: WCAG 2.5.7, ingen hjälp, ingen sök på pekskärm; som genvägar överlever de (I2)."
+   },
+   {
+    "id": "X-ingen-tid",
+    "namn": "Tiden helt borta som axel i en produkt som heter Historia-globen (p7, p8, p9)",
+    "skal": "adv-p7, adv-p8, adv-p9: platsen och tiden är produktens kärna; skenan (L3) ger ordning, inte tid."
+   }
+  ]
+ },
+ "kompatibilitet": {
+  "forklaring": "'+' går ihop, '~' går ihop med villkor, 'x' kolliderar, '.' ingen känd koppling (inte 'går ihop': ingen har provat paret). Bedömning på papper.",
+  "poster": [
+   {
+    "id": "V1",
+    "namn": "Åtta kategoriteman som det första valet"
+   },
+   {
+    "id": "V2",
+    "namn": "Sök som synlig toppknapp, ruta med fokus i fältet"
+   },
+   {
+    "id": "S1",
+    "namn": "Samtidigt som hemvy, med flaggskeppet som startbild"
+   },
+   {
+    "id": "S2",
+    "namn": "Visste du?-kortet syns när NÅGOT led ligger i temat, plus raden 'Samtidigt i andra teman'"
+   },
+   {
+    "id": "S3",
+    "namn": "Samtidighetsremsor på en gemensam axel med markerat överlapp"
+   },
+   {
+    "id": "S4",
+    "namn": "Samtidighet bara ur kuraterade fun facts, med relationens egna ord"
+   },
+   {
+    "id": "K1",
+    "namn": "Källraden alltid synlig under texten, noll tryck"
+   },
+   {
+    "id": "L1",
+    "namn": "Läsvy: ett tema som ett nummer med kapitel och slut"
+   },
+   {
+    "id": "L2",
+    "namn": "Spela tema med synligt slut, läsfartstakt och paus; startar aldrig av sig självt"
+   },
+   {
+    "id": "L3",
+    "namn": "Skena eller spår som riktig reglage (role=slider)"
+   },
+   {
+    "id": "L5",
+    "namn": "Adress per vy och händelse, så att Tillbaka och delning fungerar"
+   },
+   {
+    "id": "F1",
+    "namn": "Scenmotorn: animationer och figurer som bilden när man öppnar en händelse"
+   },
+   {
+    "id": "F2",
+    "namn": "Samtidighetsscen: två (högst fyra) scener bredvid varandra ur kuraterade par"
+   },
+   {
+    "id": "F3",
+    "namn": "Platsnål: en liten glob som visar var"
+   },
+   {
+    "id": "I2",
+    "namn": "Gester och ratt som extra genvägar, aldrig som enda väg"
+   },
+   {
+    "id": "P1",
+    "namn": "Apparatläge: ingen text på klotet, text och källa på en sidoskärm"
+   },
+   {
+    "id": "T1",
+    "namn": "'Hur säker är du?' och kalibreringstabell som tillägg i Gissa först"
+   },
+   {
+    "id": "X1",
+    "namn": "Fri tid kvar: årtal, Hoppa till år, tidslinje (p0, p2, dagens sajt)"
+   },
+   {
+    "id": "X2",
+    "namn": "Ingen fri tidsaxel: ordning, skroll, akt eller epok är tiden (p1, p3, p5, p6, p7, p8, p9)"
+   },
+   {
+    "id": "X3",
+    "namn": "Dragbar glob som huvudvy (p0, p2, p4, p6 med three.js)"
+   },
+   {
+    "id": "X4",
+    "namn": "Ingen glob alls, ingen three.js (p1, p3, p5 som byggd, p7)"
+   },
+   {
+    "id": "X5",
+    "namn": "Jämför två tider (dagens funktion under Tid; p0 döljer den)"
+   },
+   {
+    "id": "X6",
+    "namn": "Tåget eller föreställningen startar av sig själv (p7 Dagens linje, p8)"
+   },
+   {
+    "id": "U1",
+    "namn": "Ljust tryckt papper som läge"
+   }
+  ],
+  "struktur": [
+   {
+    "id": "X1",
+    "namn": "Fri tid kvar: årtal, Hoppa till år, tidslinje (p0, p2, dagens sajt)"
+   },
+   {
+    "id": "X2",
+    "namn": "Ingen fri tidsaxel: ordning, skroll, akt eller epok är tiden (p1, p3, p5, p6, p7, p8, p9)"
+   },
+   {
+    "id": "X3",
+    "namn": "Dragbar glob som huvudvy (p0, p2, p4, p6 med three.js)"
+   },
+   {
+    "id": "X4",
+    "namn": "Ingen glob alls, ingen three.js (p1, p3, p5 som byggd, p7)"
+   },
+   {
+    "id": "X5",
+    "namn": "Jämför två tider (dagens funktion under Tid; p0 döljer den)"
+   },
+   {
+    "id": "X6",
+    "namn": "Tåget eller föreställningen startar av sig själv (p7 Dagens linje, p8)"
+   }
+  ],
+  "antal_par_med_status": {
+   "+": 42,
+   "~": 25,
+   "x": 9
+  },
+  "par": [
+   {
+    "a": "V1",
+    "b": "V2",
+    "status": "~",
+    "skal": "Sök bryter temat: under 'Jorden och himlen' gav Hastings krigsmarkörer medan knappen sa 'Tema: Jorden och himlen' (adv-p0 brott 6); Sök innehåller dessutom kvar de 22 gamla temana (brott 7). Sök måste följa temat eller tydligt lämna det."
+   },
+   {
+    "a": "V1",
+    "b": "S1",
+    "status": "+",
+    "skal": "'Samtidigt: alla teman' överst i arket ÄR hemvyn. Men p0:s hemvy var en tom glob (adv-p0 brott 1), så hemvyn måste visa det kuraterade ögonblicket."
+   },
+   {
+    "a": "V1",
+    "b": "S2",
+    "status": "+",
+    "skal": "Krävs: utan S2 försvinner 69 av 106 Visste du?-kort under varje tema (adv-p0 brott 2, his-p0 K1)."
+   },
+   {
+    "a": "V1",
+    "b": "K1",
+    "status": "+",
+    "skal": "Temat är ett filter; varje händelse behåller sina källor, så källraden följer med oförändrad."
+   },
+   {
+    "a": "V1",
+    "b": "L1",
+    "status": "+",
+    "skal": "Åtta kategorier ger nummer och kapitel. Villkor: kategorinumren får inte byggas på 'major' (Europa 48 % mot 34 %, his-p4)."
+   },
+   {
+    "a": "V1",
+    "b": "L2",
+    "status": "+",
+    "skal": "Ett tema är det som spelas; slutet är 'N av M'."
+   },
+   {
+    "a": "V1",
+    "b": "F1",
+    "status": "+",
+    "skal": "Med åtta kategoriteman når ett tema alla 590 scener (kombinatörens räkning); med de 22 gamla temana låg 414 av 590 utanför alla teman (ark-p8). Tätheten är dock ojämn: 2,6 % av Makt och riken har scen mot 26,5 % av Uppfinningar och hälsa."
+   },
+   {
+    "a": "V1",
+    "b": "X1",
+    "status": "~",
+    "skal": "Temat får inte flytta tiden tyst (fas 2 avsnitt H, k2-004). p0 löser det med raden '17 händelser i temat nära det här året' och 'Gå till närmaste'."
+   },
+   {
+    "a": "V1",
+    "b": "X2",
+    "status": "+",
+    "skal": "p6 (rum plus 14 epoker) och p7 (15 linjer) visar att kategorier bär en ordning utan fri tid."
+   },
+   {
+    "a": "S1",
+    "b": "S2",
+    "status": "+",
+    "skal": "Samma problem från två håll: samtidighet måste ha ett hem och får inte försvinna i temat."
+   },
+   {
+    "a": "S1",
+    "b": "S4",
+    "status": "+",
+    "skal": "Flaggskeppet (mammut och pyramid) är en kuraterad two-sources-post."
+   },
+   {
+    "a": "S1",
+    "b": "F2",
+    "status": "+",
+    "skal": "Startbilden kan vara tvåscenen mammut och pyramid (p9:s startvy); p6 gör samma sak med klotet."
+   },
+   {
+    "a": "S1",
+    "b": "X1",
+    "status": "~",
+    "skal": "Hemvyn står på ett visst år (2550 f.Kr.); tiden flyttas dit med besked, inte tyst."
+   },
+   {
+    "a": "S1",
+    "b": "X2",
+    "status": "+",
+    "skal": "p6 och p9 visar att startbilden fungerar utan fri tid."
+   },
+   {
+    "a": "S1",
+    "b": "X6",
+    "status": "~",
+    "skal": "Startbilden får vara en stillbild; om den börjar spela själv strider det mot beslutet 2026-12-24 punkt 4."
+   },
+   {
+    "a": "S2",
+    "b": "S4",
+    "status": "+",
+    "skal": "Visste du?-korten ÄR de kuraterade paren."
+   },
+   {
+    "a": "S3",
+    "b": "S4",
+    "status": "~",
+    "skal": "Remsorna måste ritas ur datans kuraterade fönster (funfacts.show) och edtf, inte ur egen regel; annars samma fel som i p1, p3 och p5 (his-p0, his-p2, his-p4)."
+   },
+   {
+    "a": "S3",
+    "b": "F2",
+    "status": "~",
+    "skal": "Två sätt att visa samma samtidighet. På 400 px är en ruta ungefär 190 px bred (arkitektens p9-läsning): välj remsa under scenerna eller ersätt den, inte båda i första bilden."
+   },
+   {
+    "a": "S3",
+    "b": "X2",
+    "status": "+",
+    "skal": "Remsorna bär tiden åt en produkt utan tidsaxel."
+   },
+   {
+    "a": "S3",
+    "b": "X3",
+    "status": "+",
+    "skal": "Globen visar var, remsan visar när."
+   },
+   {
+    "a": "S3",
+    "b": "X4",
+    "status": "+",
+    "skal": "Ren SVG eller CSS; p1, p3 och p5 har alla provat den utan three.js."
+   },
+   {
+    "a": "K1",
+    "b": "L1",
+    "status": "+",
+    "skal": "Källan under varje kort är p5:s kärna."
+   },
+   {
+    "a": "K1",
+    "b": "F1",
+    "status": "+",
+    "skal": "Källor-knapp ett tryck bort, tangent k, hela texten, licens, kontrolldatum och 'Om bilden' (p8)."
+   },
+   {
+    "a": "K1",
+    "b": "F2",
+    "status": "~",
+    "skal": "Källor per ruta; på mobil klipps förbehållsraden bort i p8:s Samtidigt (adv-p8 brott 3). Raden måste få plats."
+   },
+   {
+    "a": "K1",
+    "b": "P1",
+    "status": "~",
+    "skal": "Källan ligger på sidoskärmen; en fysisk glob utan sidoskärm saknar källa (his-p6)."
+   },
+   {
+    "a": "L1",
+    "b": "L2",
+    "status": "~",
+    "skal": "Två sätt att gå igenom ett tema. Ett nummer skrollas, Spela rullar; välj ett per yta."
+   },
+   {
+    "a": "L1",
+    "b": "L3",
+    "status": "+",
+    "skal": "Innehållslista eller skena som översikt: en remsa på cirka 40 skärmar saknar annars överblick (adv-p3)."
+   },
+   {
+    "a": "L1",
+    "b": "F1",
+    "status": "~",
+    "skal": "Scenen kräver en WebGL-kontext: montera bara vid tryck, en i taget (ark-p8, ark-p4)."
+   },
+   {
+    "a": "L1",
+    "b": "F3",
+    "status": "+",
+    "skal": "p5:s globfrimärke finns redan som 2D (44 px på mobil)."
+   },
+   {
+    "a": "L1",
+    "b": "X1",
+    "status": "~",
+    "skal": "'Skrollen är tiden' är falskt när kapitlen nollställer tiden (adv-p5); fri tid saknas."
+   },
+   {
+    "a": "L1",
+    "b": "X3",
+    "status": "~",
+    "skal": "Läsvyn ersätter globen som huvudyta; den kan bara vara ett läge bredvid en dragbar glob (adv-p5: 'som läge, inte enda ingång')."
+   },
+   {
+    "a": "L1",
+    "b": "X4",
+    "status": "+",
+    "skal": "p5 som byggd har ingen three.js och startar på 1,08 MB (UPPMÄTT i f3-översikten)."
+   },
+   {
+    "a": "L2",
+    "b": "X6",
+    "status": "x",
+    "skal": "Beslutet 2026-12-24 punkt 4: 'Inget startar av sig självt'. his-p6: autoplay vid första besöket kräver DasKrokodils beslut. Spela får finnas, men aldrig starta självt och aldrig gå vidare över tragedier."
+   },
+   {
+    "a": "L2",
+    "b": "F1",
+    "status": "~",
+    "skal": "24 animationer är över 40 s (ark-p8); 56 av 126 är tragedy (knapp 'Visa tid och plats', inget autoplay); scen finns för 2,6-26,5 % av ett tema."
+   },
+   {
+    "a": "L2",
+    "b": "L3",
+    "status": "+",
+    "skal": "Spela och skena delar position 'N av M'."
+   },
+   {
+    "a": "L2",
+    "b": "X1",
+    "status": "~",
+    "skal": "Spela flyttar tiden; dagens Spela rullar (beslut 2026-12-20, #4181). Ett tema spelas i ordning, inte i år per sekund."
+   },
+   {
+    "a": "L3",
+    "b": "X1",
+    "status": "~",
+    "skal": "En skena (position i temat) och ett årsreglage är två olika tidssystem på samma yta; välj ett."
+   },
+   {
+    "a": "L3",
+    "b": "X2",
+    "status": "+",
+    "skal": "Skenan är ordningen."
+   },
+   {
+    "a": "L5",
+    "b": "V2",
+    "status": "+",
+    "skal": "Sökträffen blir en adress."
+   },
+   {
+    "a": "L5",
+    "b": "L1",
+    "status": "+",
+    "skal": "Tillbaka lämnar läsvyn och inte sajten (adv-p5)."
+   },
+   {
+    "a": "L5",
+    "b": "L2",
+    "status": "+",
+    "skal": "En historikpost per akt (ark-p8)."
+   },
+   {
+    "a": "L5",
+    "b": "F1",
+    "status": "+",
+    "skal": "?e=...&tema=... överlever omladdning (p8); replaceState byts mot pushState så att Tillbaka går en akt bakåt."
+   },
+   {
+    "a": "V2",
+    "b": "F1",
+    "status": "+",
+    "skal": "Träfflistan kan märka 'ingen scen ännu' (F4)."
+   },
+   {
+    "a": "V2",
+    "b": "X1",
+    "status": "+",
+    "skal": "Sök kan ersätta Hoppa till år ('Hela världen år N', p3)."
+   },
+   {
+    "a": "V2",
+    "b": "X2",
+    "status": "~",
+    "skal": "Sök måste ta årtal: i p5 gav '1066' 0 träffar, och utan fri tid är Sök enda vägen till en given händelse."
+   },
+   {
+    "a": "V2",
+    "b": "P1",
+    "status": "~",
+    "skal": "En fysisk glob har inget tangentbord och därmed ingen sök (p6): sök finns bara på skärmdubbeln."
+   },
+   {
+    "a": "V2",
+    "b": "I2",
+    "status": "~",
+    "skal": "p2 har ingen sök på pekskärm; ratten tar Enter i sökrutan i stället för sökfältet (adv-p6 brott 1)."
+   },
+   {
+    "a": "F1",
+    "b": "F2",
+    "status": "+",
+    "skal": "Samma motor; en ruta eller två."
+   },
+   {
+    "a": "F1",
+    "b": "F3",
+    "status": "+",
+    "skal": "Nålen är scenens golv (p8)."
+   },
+   {
+    "a": "F1",
+    "b": "X3",
+    "status": "+",
+    "skal": "p0 (ark-p0): figurer och animationer är orörda och oberoende och ritas som 3D-objekt på den befintliga globen."
+   },
+   {
+    "a": "F1",
+    "b": "X4",
+    "status": "x",
+    "skal": "Utan three.js kan scenerna inte ritas: p1 15-25 d för en ny 2D-spelare (ark-p0), p3 8-12 d för 'Visa på globen' som dialog (ark-p2, gör konceptet till hybrid), p5 +6-10 d för en lat 3D-visare (ark-p4), p7 ingen väg alls (ark-p6)."
+   },
+   {
+    "a": "F1",
+    "b": "P1",
+    "status": "~",
+    "skal": "3D-objekten följer inte med till en fysisk glob (ark-p6); sidoskärmen kan spela dem men inte klotet."
+   },
+   {
+    "a": "F1",
+    "b": "X6",
+    "status": "x",
+    "skal": "56 av 126 animationer är tragedy (knappen heter 'Visa tid och plats'); Förintelsetemat och tragedier får aldrig gå vidare automatiskt (his-p8 K4)."
+   },
+   {
+    "a": "F1",
+    "b": "T1",
+    "status": "~",
+    "skal": "Animation efter svaret, aldrig före (texterna avslöjar år; ark-p4); 56 tragedy-animationer: poäng och animation av en katastrof är en tonfråga."
+   },
+   {
+    "a": "F2",
+    "b": "X3",
+    "status": "~",
+    "skal": "Huvudglob plus 2-4 WebGL-kontexter är 'störst risk' (ark-p8): troligen tak på två rutor på mobil, ej provat på telefon."
+   },
+   {
+    "a": "F2",
+    "b": "X6",
+    "status": "x",
+    "skal": "Automatiskt scenbyte; p9:s egna lösning är paus som utgångsläge och byte först vid tryck (adv-p9, his-p8)."
+   },
+   {
+    "a": "F3",
+    "b": "X3",
+    "status": "~",
+    "skal": "Om en stor dragbar glob redan finns behövs ingen nål; två glober på en skärm förvirrar."
+   },
+   {
+    "a": "F3",
+    "b": "X4",
+    "status": "~",
+    "skal": "Ett 2D-frimärke går (p5), men en 3D-nål för scenerna kräver three.js."
+   },
+   {
+    "a": "I2",
+    "b": "X1",
+    "status": "~",
+    "skal": "Gester kräver enpekaralternativ (WCAG 2.5.7, adv-p2); ratten gör tiden grov (14 epoker, his-p6): behåll årsrutan bredvid."
+   },
+   {
+    "a": "I2",
+    "b": "X2",
+    "status": "+",
+    "skal": "Gest och ratt passar en ordningsbaserad tid."
+   },
+   {
+    "a": "I2",
+    "b": "X3",
+    "status": "+",
+    "skal": "p2 gör hela produkten på klotet med tumme."
+   },
+   {
+    "a": "I2",
+    "b": "P1",
+    "status": "+",
+    "skal": "Ratten är apparatens styrning."
+   },
+   {
+    "a": "P1",
+    "b": "X3",
+    "status": "+",
+    "skal": "Apparatläget kräver ett klot att visa rent."
+   },
+   {
+    "a": "P1",
+    "b": "X4",
+    "status": "x",
+    "skal": "'Ingen text på klotet' kräver ett klot."
+   },
+   {
+    "a": "T1",
+    "b": "V1",
+    "status": "+",
+    "skal": "En bana är ett tema (p4: 15 plus 22 banor)."
+   },
+   {
+    "a": "X1",
+    "b": "X2",
+    "status": "x",
+    "skal": "Direkta motsatser: fri tid mot ordning som tid."
+   },
+   {
+    "a": "X1",
+    "b": "X3",
+    "status": "+",
+    "skal": "Dragbar tid och dragbar glob hör ihop."
+   },
+   {
+    "a": "X1",
+    "b": "X5",
+    "status": "+",
+    "skal": "Jämför två tider kräver två fria tider."
+   },
+   {
+    "a": "X2",
+    "b": "X5",
+    "status": "x",
+    "skal": "Jämför två tider kräver en tidsaxel att ställa två punkter på (kombinatörens exempel i uppdraget)."
+   },
+   {
+    "a": "X2",
+    "b": "X3",
+    "status": "+",
+    "skal": "p6 är epoker plus glob."
+   },
+   {
+    "a": "X2",
+    "b": "X4",
+    "status": "+",
+    "skal": "p1, p3, p5 och p7 har ingen fri tid och ingen glob."
+   },
+   {
+    "a": "X3",
+    "b": "X4",
+    "status": "x",
+    "skal": "Definitionen: det ena är en glob, det andra saknar den."
+   },
+   {
+    "a": "X3",
+    "b": "X5",
+    "status": "+",
+    "skal": "Jämför två tider är en kartfunktion: samma plats, två tider."
+   },
+   {
+    "a": "X4",
+    "b": "X5",
+    "status": "x",
+    "skal": "Utan karta finns ingen 'samma plats, två tider'."
+   },
+   {
+    "a": "U1",
+    "b": "X3",
+    "status": "~",
+    "skal": "Ljust papper mot mörkt hav och mässing; en glob på ljus yta är inte provad; CLAUDE.md 'Utseende' är ett ägarbeslut."
+   },
+   {
+    "a": "U1",
+    "b": "X4",
+    "status": "+",
+    "skal": "p5:s ljusa läsvy har ingen glob som ska stämma."
+   }
+  ],
+  "matris": {
+   "V1": {
+    "V1": "-",
+    "V2": "~",
+    "S1": "+",
+    "S2": "+",
+    "S3": ".",
+    "S4": ".",
+    "K1": "+",
+    "L1": "+",
+    "L2": "+",
+    "L3": ".",
+    "L5": ".",
+    "F1": "+",
+    "F2": ".",
+    "F3": ".",
+    "I2": ".",
+    "P1": ".",
+    "T1": "+",
+    "X1": "~",
+    "X2": "+",
+    "X3": ".",
+    "X4": ".",
+    "X5": ".",
+    "X6": ".",
+    "U1": "."
+   },
+   "V2": {
+    "V1": "~",
+    "V2": "-",
+    "S1": ".",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": ".",
+    "L1": ".",
+    "L2": ".",
+    "L3": ".",
+    "L5": "+",
+    "F1": "+",
+    "F2": ".",
+    "F3": ".",
+    "I2": "~",
+    "P1": "~",
+    "T1": ".",
+    "X1": "+",
+    "X2": "~",
+    "X3": ".",
+    "X4": ".",
+    "X5": ".",
+    "X6": ".",
+    "U1": "."
+   },
+   "S1": {
+    "V1": "+",
+    "V2": ".",
+    "S1": "-",
+    "S2": "+",
+    "S3": ".",
+    "S4": "+",
+    "K1": ".",
+    "L1": ".",
+    "L2": ".",
+    "L3": ".",
+    "L5": ".",
+    "F1": ".",
+    "F2": "+",
+    "F3": ".",
+    "I2": ".",
+    "P1": ".",
+    "T1": ".",
+    "X1": "~",
+    "X2": "+",
+    "X3": ".",
+    "X4": ".",
+    "X5": ".",
+    "X6": "~",
+    "U1": "."
+   },
+   "S2": {
+    "V1": "+",
+    "V2": ".",
+    "S1": "+",
+    "S2": "-",
+    "S3": ".",
+    "S4": "+",
+    "K1": ".",
+    "L1": ".",
+    "L2": ".",
+    "L3": ".",
+    "L5": ".",
+    "F1": ".",
+    "F2": ".",
+    "F3": ".",
+    "I2": ".",
+    "P1": ".",
+    "T1": ".",
+    "X1": ".",
+    "X2": ".",
+    "X3": ".",
+    "X4": ".",
+    "X5": ".",
+    "X6": ".",
+    "U1": "."
+   },
+   "S3": {
+    "V1": ".",
+    "V2": ".",
+    "S1": ".",
+    "S2": ".",
+    "S3": "-",
+    "S4": "~",
+    "K1": ".",
+    "L1": ".",
+    "L2": ".",
+    "L3": ".",
+    "L5": ".",
+    "F1": ".",
+    "F2": "~",
+    "F3": ".",
+    "I2": ".",
+    "P1": ".",
+    "T1": ".",
+    "X1": ".",
+    "X2": "+",
+    "X3": "+",
+    "X4": "+",
+    "X5": ".",
+    "X6": ".",
+    "U1": "."
+   },
+   "S4": {
+    "V1": ".",
+    "V2": ".",
+    "S1": "+",
+    "S2": "+",
+    "S3": "~",
+    "S4": "-",
+    "K1": ".",
+    "L1": ".",
+    "L2": ".",
+    "L3": ".",
+    "L5": ".",
+    "F1": ".",
+    "F2": ".",
+    "F3": ".",
+    "I2": ".",
+    "P1": ".",
+    "T1": ".",
+    "X1": ".",
+    "X2": ".",
+    "X3": ".",
+    "X4": ".",
+    "X5": ".",
+    "X6": ".",
+    "U1": "."
+   },
+   "K1": {
+    "V1": "+",
+    "V2": ".",
+    "S1": ".",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": "-",
+    "L1": "+",
+    "L2": ".",
+    "L3": ".",
+    "L5": ".",
+    "F1": "+",
+    "F2": "~",
+    "F3": ".",
+    "I2": ".",
+    "P1": "~",
+    "T1": ".",
+    "X1": ".",
+    "X2": ".",
+    "X3": ".",
+    "X4": ".",
+    "X5": ".",
+    "X6": ".",
+    "U1": "."
+   },
+   "L1": {
+    "V1": "+",
+    "V2": ".",
+    "S1": ".",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": "+",
+    "L1": "-",
+    "L2": "~",
+    "L3": "+",
+    "L5": "+",
+    "F1": "~",
+    "F2": ".",
+    "F3": "+",
+    "I2": ".",
+    "P1": ".",
+    "T1": ".",
+    "X1": "~",
+    "X2": ".",
+    "X3": "~",
+    "X4": "+",
+    "X5": ".",
+    "X6": ".",
+    "U1": "."
+   },
+   "L2": {
+    "V1": "+",
+    "V2": ".",
+    "S1": ".",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": ".",
+    "L1": "~",
+    "L2": "-",
+    "L3": "+",
+    "L5": "+",
+    "F1": "~",
+    "F2": ".",
+    "F3": ".",
+    "I2": ".",
+    "P1": ".",
+    "T1": ".",
+    "X1": "~",
+    "X2": ".",
+    "X3": ".",
+    "X4": ".",
+    "X5": ".",
+    "X6": "x",
+    "U1": "."
+   },
+   "L3": {
+    "V1": ".",
+    "V2": ".",
+    "S1": ".",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": ".",
+    "L1": "+",
+    "L2": "+",
+    "L3": "-",
+    "L5": ".",
+    "F1": ".",
+    "F2": ".",
+    "F3": ".",
+    "I2": ".",
+    "P1": ".",
+    "T1": ".",
+    "X1": "~",
+    "X2": "+",
+    "X3": ".",
+    "X4": ".",
+    "X5": ".",
+    "X6": ".",
+    "U1": "."
+   },
+   "L5": {
+    "V1": ".",
+    "V2": "+",
+    "S1": ".",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": ".",
+    "L1": "+",
+    "L2": "+",
+    "L3": ".",
+    "L5": "-",
+    "F1": "+",
+    "F2": ".",
+    "F3": ".",
+    "I2": ".",
+    "P1": ".",
+    "T1": ".",
+    "X1": ".",
+    "X2": ".",
+    "X3": ".",
+    "X4": ".",
+    "X5": ".",
+    "X6": ".",
+    "U1": "."
+   },
+   "F1": {
+    "V1": "+",
+    "V2": "+",
+    "S1": ".",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": "+",
+    "L1": "~",
+    "L2": "~",
+    "L3": ".",
+    "L5": "+",
+    "F1": "-",
+    "F2": "+",
+    "F3": "+",
+    "I2": ".",
+    "P1": "~",
+    "T1": "~",
+    "X1": ".",
+    "X2": ".",
+    "X3": "+",
+    "X4": "x",
+    "X5": ".",
+    "X6": "x",
+    "U1": "."
+   },
+   "F2": {
+    "V1": ".",
+    "V2": ".",
+    "S1": "+",
+    "S2": ".",
+    "S3": "~",
+    "S4": ".",
+    "K1": "~",
+    "L1": ".",
+    "L2": ".",
+    "L3": ".",
+    "L5": ".",
+    "F1": "+",
+    "F2": "-",
+    "F3": ".",
+    "I2": ".",
+    "P1": ".",
+    "T1": ".",
+    "X1": ".",
+    "X2": ".",
+    "X3": "~",
+    "X4": ".",
+    "X5": ".",
+    "X6": "x",
+    "U1": "."
+   },
+   "F3": {
+    "V1": ".",
+    "V2": ".",
+    "S1": ".",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": ".",
+    "L1": "+",
+    "L2": ".",
+    "L3": ".",
+    "L5": ".",
+    "F1": "+",
+    "F2": ".",
+    "F3": "-",
+    "I2": ".",
+    "P1": ".",
+    "T1": ".",
+    "X1": ".",
+    "X2": ".",
+    "X3": "~",
+    "X4": "~",
+    "X5": ".",
+    "X6": ".",
+    "U1": "."
+   },
+   "I2": {
+    "V1": ".",
+    "V2": "~",
+    "S1": ".",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": ".",
+    "L1": ".",
+    "L2": ".",
+    "L3": ".",
+    "L5": ".",
+    "F1": ".",
+    "F2": ".",
+    "F3": ".",
+    "I2": "-",
+    "P1": "+",
+    "T1": ".",
+    "X1": "~",
+    "X2": "+",
+    "X3": "+",
+    "X4": ".",
+    "X5": ".",
+    "X6": ".",
+    "U1": "."
+   },
+   "P1": {
+    "V1": ".",
+    "V2": "~",
+    "S1": ".",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": "~",
+    "L1": ".",
+    "L2": ".",
+    "L3": ".",
+    "L5": ".",
+    "F1": "~",
+    "F2": ".",
+    "F3": ".",
+    "I2": "+",
+    "P1": "-",
+    "T1": ".",
+    "X1": ".",
+    "X2": ".",
+    "X3": "+",
+    "X4": "x",
+    "X5": ".",
+    "X6": ".",
+    "U1": "."
+   },
+   "T1": {
+    "V1": "+",
+    "V2": ".",
+    "S1": ".",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": ".",
+    "L1": ".",
+    "L2": ".",
+    "L3": ".",
+    "L5": ".",
+    "F1": "~",
+    "F2": ".",
+    "F3": ".",
+    "I2": ".",
+    "P1": ".",
+    "T1": "-",
+    "X1": ".",
+    "X2": ".",
+    "X3": ".",
+    "X4": ".",
+    "X5": ".",
+    "X6": ".",
+    "U1": "."
+   },
+   "X1": {
+    "V1": "~",
+    "V2": "+",
+    "S1": "~",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": ".",
+    "L1": "~",
+    "L2": "~",
+    "L3": "~",
+    "L5": ".",
+    "F1": ".",
+    "F2": ".",
+    "F3": ".",
+    "I2": "~",
+    "P1": ".",
+    "T1": ".",
+    "X1": "-",
+    "X2": "x",
+    "X3": "+",
+    "X4": ".",
+    "X5": "+",
+    "X6": ".",
+    "U1": "."
+   },
+   "X2": {
+    "V1": "+",
+    "V2": "~",
+    "S1": "+",
+    "S2": ".",
+    "S3": "+",
+    "S4": ".",
+    "K1": ".",
+    "L1": ".",
+    "L2": ".",
+    "L3": "+",
+    "L5": ".",
+    "F1": ".",
+    "F2": ".",
+    "F3": ".",
+    "I2": "+",
+    "P1": ".",
+    "T1": ".",
+    "X1": "x",
+    "X2": "-",
+    "X3": "+",
+    "X4": "+",
+    "X5": "x",
+    "X6": ".",
+    "U1": "."
+   },
+   "X3": {
+    "V1": ".",
+    "V2": ".",
+    "S1": ".",
+    "S2": ".",
+    "S3": "+",
+    "S4": ".",
+    "K1": ".",
+    "L1": "~",
+    "L2": ".",
+    "L3": ".",
+    "L5": ".",
+    "F1": "+",
+    "F2": "~",
+    "F3": "~",
+    "I2": "+",
+    "P1": "+",
+    "T1": ".",
+    "X1": "+",
+    "X2": "+",
+    "X3": "-",
+    "X4": "x",
+    "X5": "+",
+    "X6": ".",
+    "U1": "~"
+   },
+   "X4": {
+    "V1": ".",
+    "V2": ".",
+    "S1": ".",
+    "S2": ".",
+    "S3": "+",
+    "S4": ".",
+    "K1": ".",
+    "L1": "+",
+    "L2": ".",
+    "L3": ".",
+    "L5": ".",
+    "F1": "x",
+    "F2": ".",
+    "F3": "~",
+    "I2": ".",
+    "P1": "x",
+    "T1": ".",
+    "X1": ".",
+    "X2": "+",
+    "X3": "x",
+    "X4": "-",
+    "X5": "x",
+    "X6": ".",
+    "U1": "+"
+   },
+   "X5": {
+    "V1": ".",
+    "V2": ".",
+    "S1": ".",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": ".",
+    "L1": ".",
+    "L2": ".",
+    "L3": ".",
+    "L5": ".",
+    "F1": ".",
+    "F2": ".",
+    "F3": ".",
+    "I2": ".",
+    "P1": ".",
+    "T1": ".",
+    "X1": "+",
+    "X2": "x",
+    "X3": "+",
+    "X4": "x",
+    "X5": "-",
+    "X6": ".",
+    "U1": "."
+   },
+   "X6": {
+    "V1": ".",
+    "V2": ".",
+    "S1": "~",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": ".",
+    "L1": ".",
+    "L2": "x",
+    "L3": ".",
+    "L5": ".",
+    "F1": "x",
+    "F2": "x",
+    "F3": ".",
+    "I2": ".",
+    "P1": ".",
+    "T1": ".",
+    "X1": ".",
+    "X2": ".",
+    "X3": ".",
+    "X4": ".",
+    "X5": ".",
+    "X6": "-",
+    "U1": "."
+   },
+   "U1": {
+    "V1": ".",
+    "V2": ".",
+    "S1": ".",
+    "S2": ".",
+    "S3": ".",
+    "S4": ".",
+    "K1": ".",
+    "L1": ".",
+    "L2": ".",
+    "L3": ".",
+    "L5": ".",
+    "F1": ".",
+    "F2": ".",
+    "F3": ".",
+    "I2": ".",
+    "P1": ".",
+    "T1": ".",
+    "X1": ".",
+    "X2": ".",
+    "X3": "~",
+    "X4": "+",
+    "X5": ".",
+    "X6": ".",
+    "U1": "-"
+   }
+  }
+ },
+ "figurer_och_animationer": {
+  "namn": "Scenmodulen (SceneHost)",
+  "vad": "En enda modul som tar en händelse (och ibland en partner) och en behållare och monterar en lätt Globe med appens egna animationer och figurer. Alla koncept kan anropa den från olika platser. Den bor i js/ bredvid scenkärnan och ersätter inget.",
+  "kontrakt": [
+   "Indata: händelse-id (och valfritt partner-id), behållare, läge 'stilla' eller 'spela'. Utdata: en ruta med scen, förbehållsrad, bildtext och en Källor-knapp.",
+   "Bygger på det befintliga animationskontraktet skapa({globe, grupp, post, ...}) (ark-p8) och på 'Spela ögonblick' i faktarutan; ny kod är värden och den lätta Globe, inte scenerna.",
+   "Lätt Globe: ingen GlobeDetail, inga markörer, 2048-textur, paus utanför bild, dispose vid stängning (ark-p8 2-3 d).",
+   "Scenindex: en genererad fil med de 590 scenhändelserna, deras 1 720 källor (444 KB av 3,51 MB) och moments, så att en scen inte drar hela sources.json; figurerna delas per familj med import() i stället för en statisk import av 66 filer, 1,62 MB (ark-p8 4-6 d)."
+  ],
+  "invarianter": [
+   "Inget startar av sig självt (beslutet 2026-12-24 punkt 4); besökaren trycker, kan stoppa, spela om och stänga med Esc.",
+   "'Illustration, inte skalenlig', animationens bildtext och eventuell 'Schematisk skiss' står i rutan hela tiden, även i samtidighetsruta och på mobil (beslut 2026-12-24 punkt 6; adv-p8 brott 3).",
+   "Händelsens not (särskilt 'Källorna skiljer sig') visas vid scenen (his-p8 K1).",
+   "Tragedy: knappen heter 'Visa tid och plats', aldrig automatiskt vidare, Förintelsetemat bakom förvarning (his-p8 K3 och K4).",
+   "Lugn rörelse och Platt karta visar slutbilden med Spela om (beslut 2026-12-24 punkt 5).",
+   "Saknas scen: 'ingen scen ännu', aldrig ett tomt fel (86,5 % av händelserna saknar scen).",
+   "Inga nya påståenden: rörelse och bildtext ligger i data/animationer med egna källor."
+  ],
+  "platser": [
+   {
+    "id": "Plats 1",
+    "namn": "Faktarutan eller kortet",
+    "vad": "Knappen 'Spela ögonblick' eller 'Visa tid och plats' och en stilla figur vid markören. Det är så de är tänkta i appen i dag (bakom ?prova=)."
+   },
+   {
+    "id": "Plats 2",
+    "namn": "Ett tema, som akter",
+    "vad": "'Spela tema' spelar scen för de händelser som har en och visar övriga som text. Scen finns för 2,6 % (Makt och riken) till 26,5 % (Uppfinningar och hälsa) av ett kategoritema (kombinatörens räkning), så en föreställning blir ojämn."
+   },
+   {
+    "id": "Plats 3",
+    "namn": "Samtidighetsruta",
+    "vad": "Två scener med fun factens text mellan sig och båda leds källor. Kuraterade par: 25 kort där alla led har scen, 71 där minst ett har (kombinatörens räkning). Den befintliga scenen 'samtidighet' (tre fönster, beslut 2026-12-24) är ett färdigt, källbelagt förstasteg."
+   },
+   {
+    "id": "Plats 4",
+    "namn": "Platsnål",
+    "vad": "En liten glob (44-84 px) som platsangivelse och scenens golv i en produkt där klotet inte är huvudvy."
+   },
+   {
+    "id": "Plats 5",
+    "namn": "Sökträffen",
+    "vad": "Träffen märks 'scen finns' eller 'ingen scen ännu' (p8)."
+   },
+   {
+    "id": "Plats 6",
+    "namn": "Facit i ett spel",
+    "vad": "Scenen visas efter svaret, aldrig före (ark-p4)."
+   }
+  ],
+  "tackning": {
+   "uppmatt_av": "kombinatören, ur data/events.json, data/moments.json och data/funfacts.json i den rena kopian (kombinatorskript rakna_scener.py; ingen webbläsare)",
+   "scener_totalt": 590,
+   "handelser_synliga": 4365,
+   "animationer": 126,
+   "figurhandelser": 545,
+   "tragedy_animationer": 56,
+   "per_kategoritema": {
+    "Makt och riken": [
+     908,
+     24,
+     2.6
+    ],
+    "Krig och fred": [
+     661,
+     37,
+     5.6
+    ],
+    "Handel, resor och upptäckter": [
+     435,
+     55,
+     12.6
+    ],
+    "Jorden och himlen": [
+     505,
+     66,
+     13.1
+    ],
+    "Tro och berättelser": [
+     298,
+     43,
+     14.4
+    ],
+    "Människan": [
+     303,
+     50,
+     16.5
+    ],
+    "Idéer, konst och språk": [
+     772,
+     187,
+     24.2
+    ],
+    "Uppfinningar och hälsa": [
+     483,
+     128,
+     26.5
+    ]
+   },
+   "anm": "Varje händelse ligger i exakt ett av de åtta temana, så alla 590 scener är nåbara via ett tema (med de 22 gamla temana låg 414 av 590 utanför alla teman, ark-p8). Men scen är en förbättring av en detaljvy, aldrig en väg in: den täcker 13,5 % och är mest utbyggd där figurer gjorts (kultur och vetenskap).",
+   "kallregel": "Kombinatörens siffror är räkningar ur datafilerna; hur de ser ut i en webbläsare har kombinatören inte sett."
+  },
+  "koncept": [
+   {
+    "k": "p0-forsiktig",
+    "kan": "ja",
+    "platser": "1, 2, 3 (befintliga scenen och en ruta), 5",
+    "kostnad": "Orörda och oberoende (ark-p0): 0-3 d kod (GISSAT, kombinatören); scenindex 4-6 d om laddvikten ska ner; utgång ur provläge är DasKrokodils beslut plus historikerbatch av 126 animationer och 464 figurer.",
+    "skal": "Globen, three.js och 4096x2048-ritvägen finns kvar; animationer.js hänger redan på faktarutan. p0 rör dem inte, 'så p0 varken hjälper eller stör' (ark-p0)."
+   },
+   {
+    "k": "p1-temat-egen-varld",
+    "kan": "nej",
+    "platser": "ingen",
+    "kostnad": "Ny 2D-spelare 15-25 d (ark-p0, GISSAT) eller släpp dem.",
+    "skal": "Figurer och animationer är three.js-objekt på globen (84 av 101 filer nämner three); utan glob 'oanvändbara'. Strider mot DasKrokodils önskemål (adv-p1)."
+   },
+   {
+    "k": "p2-inga-knappar",
+    "kan": "ja",
+    "platser": "1 (efter långt tryck), 2 (dubbeltryck 'film'), 3 ej designad",
+    "kostnad": "5-8 d för tunt app-kontrakt och byte av 26 DOM-ankare (ark-p2); 36-52 d totalt med figurer.",
+    "skal": "Klotet och 3D-markörerna finns kvar; figurerna kan ligga kvar (ark-p2). Samtidighet via långt tryck med scener är inte designat: ej provat."
+   },
+   {
+    "k": "p3-ingen-glob",
+    "kan": "nej",
+    "platser": "ingen (2D-kartan 'Var?' i källarket)",
+    "kostnad": "'Visa på globen' som <dialog> 8-12 d (ark-p2): gör p3 till en hybrid och stoppar raderingen av klotet.",
+    "skal": "'Passar INTE' (ark-p2): inget klot att rita på; 94-95 filer, 17 582 rader skulle tas bort eller monteras på begäran."
+   },
+   {
+    "k": "p4-allt-ar-spel",
+    "kan": "ja, med three.js-klotet",
+    "platser": "6 (facit), 3 (samtidighetsblock med streckad båge), 1",
+    "kostnad": "3-5 d adapter för de nio app-medlemmar animationer.js använder (ark-p4).",
+    "skal": "Klotet i three.js behålls (ark-p4). Prototypens 2D-per-pixel-glob får inte skeppas. 56 tragedy-animationer: poäng plus animation är en tonfråga; animationen får aldrig synas före svaret."
+   },
+   {
+    "k": "p5-berattaren",
+    "kan": "nej som byggd; ja efter +6-10 d",
+    "platser": "1 (i kort-dialog), 4 (frimärke)",
+    "kostnad": "Lat 3D-visare +6-10 d (ark-p4).",
+    "skal": "p5 har ett 2D-frimärke och raderar 95 % av js; 126 animationer och 58 figurer 'utan scen' som byggd (ark-p4)."
+   },
+   {
+    "k": "p6-rummet",
+    "kan": "nej i prototypen; ja om three.js-globen behålls",
+    "platser": "1 (på sidoskärmen), 2 (Spela), 3 ej designad",
+    "kostnad": "3-6 d för stilla 3D-figur och 'Spela ögonblick' från sidoskärmen; kräver beslut om en sjätte kontroll (ark-p6).",
+    "skal": "Prototypens egen 2D-per-pixel-projektion kan inte visa dem; ark-p6 rekommenderar att behålla js/globe.js. På en fysisk glob följer 3D-objekten inte med."
+   },
+   {
+    "k": "p7-utomstaende",
+    "kan": "nej",
+    "platser": "ingen",
+    "kostnad": "Ingen väg: 'figurer och animationer försvinner helt' (ark-p6).",
+    "skal": "Ingen glob, ingen three.js; slaktlistan punkt 9 tar bort dem uttryckligen. DasKrokodils önskemål uppfylls inte (adv-p7)."
+   },
+   {
+    "k": "p8-scenen",
+    "kan": "ja, är värden",
+    "platser": "1, 2, 3, 4, 5",
+    "kostnad": "Värd 4-5 d, lätt Globe 2-3 d, scenindex 4-6 d, Samtidigt 3-4 d (ark-p8).",
+    "skal": "Scenkärnan återanvänds oförändrad. Men täckningen är 13,5 %, fyra av 22 teman har noll scener, och i prototypen kraschade 86,5 % av händelserna tyst."
+   },
+   {
+    "k": "p9-samtidighetsteatern",
+    "kan": "ja, är värden",
+    "platser": "3 (kärnan), 4, 1, 2",
+    "kostnad": "Rutvärd 5-6 d plus renderarbudget 3-8 d (ark-p8).",
+    "skal": "2-4 samtidiga renderare på telefon är 'störst risk'; 200 % zoom lämnar 6 px scen (adv-p9). Mammut och pyramid som startscen är den bästa enskilda bilden av projektets idé (adv-p9)."
+   }
+  ],
+  "kan_inte": [
+   "p1 (Fem världar): nej. Ingen glob, ingen three.js; 15-25 d för en ny 2D-spelare (GISSAT, arkitekten) eller släpp dem.",
+   "p3 (Världsremsan): nej utan en hybrid ('Visa på globen' som dialog, 8-12 d), vilket stoppar raderingen av klotet.",
+   "p7 (Historielinjen): nej. De försvinner helt.",
+   "p5 (Berättaren): nej som byggd; ja först efter +6-10 d för en lat 3D-visare.",
+   "p6 (Rummet) och p4 (Dimman) som PROTOTYPER: nej, båda ritar klotet per pixel i 2D. Med three.js-klotet kvar (arkitektens rekommendation för båda) ja."
+  ],
+  "slutsats": "Figurer och animationer kan bo i alla koncept som behåller three.js-klotet (p0, p2, p4, p6 med klotet, p8, p9) och i inget som tar bort det (p1, p3, p7) utan en hybrid. Eftersom bara 13,5 % av händelserna har en scen, och det är ojämnt fördelat, bör modulen vara en förbättring av detaljvyn, samtidighetsruta och facit, aldrig en väg in och aldrig hela produkten (därför överlever p8 och p9 här bara som delar). Det som är avgörande är inte var de bor utan tre beslut: provläge till standard (DasKrokodil), historikerbatch av 126 animationer och 464 figurer, och att autoplay inte införs."
+ },
+ "kombinationer": [
+  {
+   "id": "A",
+   "namn": "Rensad sajt med scener",
+   "bas": "p0-forsiktig",
+   "vildhet": "nära dagens sajt",
+   "verb": "utforskar",
+   "mening": "Dagens glob och tidslinje med ett enda första val (åtta teman), en synlig sök-knapp, en hemvy som börjar med flaggskeppet mammut och pyramid, källan alltid under texten, och figurerna och animationerna ute ur provläget som 'Spela ögonblick' i faktarutan och en samtidighetsscen.",
+   "ideer": [
+    "V1",
+    "V2",
+    "V5",
+    "V6",
+    "S1",
+    "S2",
+    "S4",
+    "S6",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K7",
+    "L2",
+    "L5",
+    "L6",
+    "F1",
+    "F2",
+    "F4",
+    "F5",
+    "G1",
+    "G2",
+    "G3",
+    "I1"
+   ],
+   "strukturval": [
+    "X1 fri tid kvar",
+    "X3 dragbar glob",
+    "X5 Jämför två tider: dold, inte raderad (DasKrokodils val)"
+   ],
+   "forsvinner": [
+    "Händelser-växeln (ersätts av att ett tema alltid visar sina händelser och att hemvyn visar händelser)",
+    "Lager-panelen med 22 lager och de 8 förvalen",
+    "De 22 teman som egen lista och de cirka 30 kategoriknapparna (de 22 blir underrader, V6)",
+    "Stegknapparna -100 till +100, hastighetsknappen, skalvalet och Tecken-raden",
+    "De 12 Visste du?-romberna på tidslinjen (sambandet nås i stället via hemvy, S2 och S6)",
+    "De elva Sök-flikarna, Börja här-lappen, Dagens citat, Kom igång, Bjud på en kaffe",
+    "Platt karta, Gammal karta och Jämför två tider som ingångar (dolda; borttagning är ett senare val)",
+    "Språkknappen i toppraden (blir en rad i Meny)"
+   ],
+   "tillagg_mot_p0": [
+    "Hemvyn visar det kuraterade ögonblicket i stället för en tom glob (S1; adv-p0 brott 1)",
+    "Visste du?-kortet syns när något led ligger i temat, plus 'Samtidigt i andra teman' (S2; adv-p0 brott 2)",
+    "Tema och vy i adressen så att Tillbaka och omladdning inte ljuger (L5; adv-p0 brott 3 och 4)",
+    "Turerna och lärarmaterialet får en ingång: turer som underrader i temaarket, 'För lärare' som en meny-post (adv-p0: 'måste ha ett hem')",
+    "Källa och oenighetsnot på Visste du?-kortet och 'Källorna skiljer sig' intill statusraden (K1, K2; his-p0 K2 och K3)",
+    "Scenerna (F1, F2, F4, F5) ut ur provläget, efter DasKrokodils beslut och historikerbatch"
+   ],
+   "loser_fas2": [
+    "nr 1 Tillbaka lämnar sidan (p0 provat; adressen kräver L5)",
+    "nr 2 Hoppa till år i liggande (p0 provat); Skicka förslag-remsan (F-18) är inte rörd",
+    "nr 3 fokusfälla i Källor, Hjälp, Lager (p0 provat för Källor och Hjälp)",
+    "nr 5 tio namn på Källor: ett ord och statusraden under datumet",
+    "nr 6 för många sätt att välja (22 lager, 8 förval, 22 teman, ~30 knappar blir ett temaark)",
+    "nr 8 Sök gömd tre nivåer ned: synlig toppknapp",
+    "nr 9 globen börjar tom: bara med S1",
+    "nr 12 start med för många kontroller (33 blir 7)",
+    "nr 15 menyn med 19 poster (8 poster)",
+    "nr 16 sidan säger aldrig vad den är (V5)",
+    "nr 17 samtidighet har ingen gest och korsar teman (S1, S2, S6)",
+    "nr 19 levereras men visas aldrig (126 animationer och 3D-figurer ute ur provläget)",
+    "nr 20 faktarutan med 16 skinn (G3)"
+   ],
+   "loser_fas1": [
+    "F-02 Hoppa till år i liggande (löst i p0)",
+    "F-16 och F-17 fokusfälla och Esc (löst i p0)",
+    "F-03, F-04, F-12, F-15 tysta datafel: bara med K3",
+    "F-05 temakort utan källa (20 av 22): de åtta temana är en ny indelning utan egen källa, så skulden halveras men löses inte",
+    "F-01 Gammal karta fryser: göms men rättas inte"
+   ],
+   "loser_inte": [
+    "Laddvikten: p0 mätte 10,77 MB (UPPMÄTT, adv-p0 10,88) och 19,5 MB för en Hastings-källa; bara K4 (4-7 d) och en senare radering (8-10 d till) sänker den",
+    "Nr 13 lärarmaterialet bara delvis (en ingång, inte ett lärarläge)",
+    "Nr 23 och 24 tilltal och AI-översatta språk; F-06 till F-09 hårdkodad svenska"
+   ],
+   "risker": [
+    "p0:s sju villkor från advokaten och historikern (hemvy, samtidighet, adress, Sök, lärare, översättning, källa på Visste du?-kortet) är det som kostar; utan dem 'slå ut' (adv-p0).",
+    "Prototypens hakar (window.__koncept, setInterval 500 ms, MutationObserver) måste bli en riktig modul; testerna: 107-148 av 556 webbläsarkontroller skrivs om (ark-p0).",
+    "Temaindelningen är ogranskad och dess namn lovar för mycket ('Krig och fred', 'Tro och berättelser'); historiker och språkpass krävs (his-p0 K5).",
+    "Scenerna: provläge till standard är DasKrokodils beslut; 126 animationer (56 tragedy) och 464 figurer är inte batchgranskade (his-p8 K7).",
+    "Kontrollerna vid start: p0 mätte 7; en egen ingång till Samtidigt och till lärare kan göra dem 8-9 (GISSAT)."
+   ],
+   "figurer": "Plats 1 (faktarutan: Spela ögonblick, Visa tid och plats, stilla figur vid markören, exakt som de är tänkta i appen), Plats 2 (Spela tema där scen finns), Plats 3 (den befintliga scenen 'samtidighet' och en dialog med två scener, högst två på mobil), Plats 5 (träffar märkta). Globen finns redan: scenmodulen behöver ingen egen glob.",
+   "svar_huvudfragan": "Tema är det enda valet av URVAL; tid, Sök och Samtidigt kvar som egna ingångar. Det är vad p0 visade; advokaten (BEHÅLL MED ÄNDRING), arkitekten (betyg 4) och historikern (betyg 4) sade alla ja med villkor.",
+   "lanade_tal": {
+    "kontroller_start": "7 (p0, UPPMÄTT av p0 och adv-p0: 8 med globens canvas)",
+    "tryck": "Hastings 5, samtidighet 4 (0-1 med S1, GISSAT), tema 2 (p0, UPPMÄTT)",
+    "mb": "10,77 MB start (p0, UPPMÄTT)",
+    "fri_yta": "58,1 % (p0, UPPMÄTT)"
+   },
+   "kostnad": "28-42 d (GISSAT: p0 14-18 d enligt ark-p0 + källregister 4-7 + hemvy och S2 2-4 + notvisning och fel 3-5 + scenindex 4-6 + förvarning 1-2). Radering av död kod är 8-10 d ytterligare och inte med.",
+   "sammre_an_delarna": "Nej som helhet, men en ärlig invändning: A tar tillbaka flera saker som p0 hade tagit bort (hemvy, samtidighetsregel, adress, turer, lärare, källa på kortet), och p0:s poäng var just att rensa. Varje sak som kommer tillbaka kostar en kontroll eller en yta. Och A löser inte laddvikten (10,77 MB oförändrad), som p0 inte angrep.",
+   "bildark": "Startskärm på 400 px med hemvyn (flaggskeppet), temaarket, ett kort med källrad och en scen i faktarutan; samma på 1280 px.",
+   "beslut": [
+    "Ordet och indelningen för de åtta temana",
+    "Lärarmaterialets och turernas hem",
+    "Provläge till standard för scener, med historikerbatch",
+    "Om Jämför två tider och Gammal karta ska tas bort på riktigt"
+   ]
+  },
+  {
+   "id": "B",
+   "namn": "Föremålet på riktiga globen",
+   "bas": "p6-rummet (med three.js-klotet, inte prototypens 2D-projektion)",
+   "vildhet": "medel",
+   "verb": "vrider",
+   "mening": "Ett föremål: en glob, ett vred och två knappar; åtta rum, pyramiden och mammutarna som startbild, källan alltid på en sidoskärm, sidoskärmen spelar scenerna, och samma sida kan köras som apparat för projektor och en framtida fysisk glob.",
+   "ideer": [
+    "V1",
+    "V6",
+    "V2",
+    "S1",
+    "S4",
+    "K1",
+    "K2",
+    "K7",
+    "L2",
+    "L5",
+    "L6",
+    "F1",
+    "I1",
+    "I2",
+    "I3",
+    "P1",
+    "P2",
+    "G1",
+    "K4"
+   ],
+   "strukturval": [
+    "X2 epoker och rum är tiden",
+    "X3 dragbar glob (three.js, enligt ark-p6)",
+    "en liten årsruta bredvid epokerna (kombinatörens tillägg, X1 lätt)"
+   ],
+   "forsvinner": [
+    "Tidsreglaget och det stora årtalet (ersätts av 14 epoker plus en årsruta)",
+    "Menyn med dess 19 poster (Hjälp, Om, Integritet och Skicka förslag saknar hem; p6 designade dem inte)",
+    "Lager-panelen och de 8 förvalen; riken, religioner och krigsområden som egna lager",
+    "De 22 teman som lista (blir kapitel i rum); turerna; lektionerna och lärarverktygen",
+    "Platt karta, Gammal karta, Jämför två tider; de 12 bildlagren och händelsebilderna",
+    "Fritt drag, zoom och nyp på globen i prototypen"
+   ],
+   "tillagg_mot_p6": [
+    "Riktiga klotet (js/globe.js) i stället för per-pixel-projektion (ark-p6: 28 ms per ritning vid 380 px på molnets CPU)",
+    "Årsruta så att tiden inte blir enbart grov (his-p6: ingen årtalssök)",
+    "Förvarning och formatEventTime ur appen i stället för p6:s egna (his-p6: förvarningen visas aldrig; egen årsformatering felvisar öppna intervall)",
+    "Adress per rum och händelse (L5) och en länkadapter"
+   ],
+   "loser_fas2": [
+    "nr 6 för många sätt att välja (ratten väljer rum, epok, händelse)",
+    "nr 12 start med för många kontroller (33 blir 4 i p6; 5-6 med årsruta och Sök, GISSAT)",
+    "nr 9 globen börjar tom (startbilden är mammutarna och pyramiden)",
+    "nr 17 samtidighet (knappen Samtidigt och startbilden)",
+    "nr 15 menyn (borta, men ersatt av ett hemlöst problem)",
+    "nr 3 dialoger utan fokusfälla (nästan inga dialoger kvar)",
+    "nr 19 scener ut ur provläget (3-6 d)"
+   ],
+   "loser_fas1": [
+    "F-01 Gammal karta (borta)",
+    "F-02 Hoppa till år (borta)",
+    "F-16 och F-17 (dialogerna borta)",
+    "F-05 temakort utan källa: rum utan egen källa, skulden kvarstår"
+   ],
+   "loser_inte": [
+    "Nr 13 lärarmaterialet: faller helt",
+    "Nr 23 och 24 språk: prototypen är bara svenska",
+    "Nr 1 Tillbaka: bara med L5",
+    "Hårdvaran: 'spekulativ' (adv-p6); QR är en modell, och arkitekt och historiker är oense om huruvida riktig QR kräver ett nytt bibliotek"
+   ],
+   "risker": [
+    "Bryter beslut 3 (ett tidsläge styr allt) i bokstaven; kräver beslutsfil och DasKrokodils ok (ark-p6).",
+    "Ratten är sämre än en lista för den som vet vad den söker: Hastings tog 9 vridsteg plus 2 tryck i f3-översikten (UPPMÄTT); Krig har 661 och Idéer 772 händelser.",
+    "Skärmläsare, tangentbord (Enter på Sök styr ratten), liggande och 320 px brister i p6 (adv-p6).",
+    "Rumsindelningen läcker (his-p6) och Samtidigt-regeln är egen (720 av 4 364 fönster krymper till mitten).",
+    "En fysisk glob visar inte 3D-figurer och animationer (ark-p6): scenerna lever bara på sidoskärmen."
+   ],
+   "figurer": "Plats 1 på sidoskärmen: stilla 3D-figur och 'Spela ögonblick' (3-6 d, ark-p6; kräver beslut om en sjätte kontroll). Plats 2: Spela spelar scenerna. Plats 3 är inte designad. På en fysisk glob utan skärm följer de inte med.",
+   "svar_huvudfragan": "Tema (rum) är det enda valet av urval; Sök finns bara på skärmdubbeln, och tiden är grov epok plus en årsruta. 'Enda val' håller bara för den som inte söker och inte behöver ett visst år.",
+   "lanade_tal": {
+    "kontroller_start": "4 (p6, UPPMÄTT i f3-översikten)",
+    "tryck": "Hastings 2 tryck + 3 vridtag, samtidighet 0 från startbilden, tema 2 + håll in (p6, UPPMÄTT i f3-översikten)",
+    "mb": "6,56 MB start (p6, f3-översikten; konceptets egen 6,9)",
+    "fri_yta": "83 % (p6, konceptet)"
+   },
+   "kostnad": "32-48 d (GISSAT: p6 28-40 d enligt ark-p6 + scener 3-6 + årsruta 1-2).",
+   "sammre_an_delarna": "Delvis. p6:s styrka var renheten: fyra kontroller. Årsruta, Sök och L5 gör att 'ett vred och två knappar' blir ett vred, två knappar, en sök och en årsruta. Och en framtida fysisk glob utan sidoskärm saknar både källa och figurer, så föremålet är sämre än sajten på precis det DasKrokodil bad om att få behålla.",
+   "bildark": "Rummet på 1280 px (glob, vred, sidoskärm med källrad) och apparatläget (?apparat=1) bredvid mobilvyn.",
+   "beslut": [
+    "Bryta beslut 3 (tid) i bokstaven",
+    "Vad som händer med lärarläget, menyposterna och gamla länkar",
+    "Om fysisk glob är ett mål som styr designen",
+    "Rumsindelningen och namnen"
+   ]
+  },
+  {
+   "id": "C",
+   "namn": "Tidskriften med levande bilder",
+   "bas": "p5-berattaren",
+   "vildhet": "medel till vild",
+   "verb": "läser",
+   "mening": "Ett tema läses som ett nummer med kapitel och slut; Visste du?-uppslaget visar samtidigheten som parallella remsor och två scener; scener spelas på tryck i en ruta; en liten glob visar var.",
+   "ideer": [
+    "V1",
+    "V2",
+    "V5",
+    "S1",
+    "S3",
+    "S4",
+    "K1",
+    "K2",
+    "K7",
+    "L1",
+    "L3",
+    "L5",
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "G1",
+    "K4",
+    "U1"
+   ],
+   "strukturval": [
+    "X2 ordning och kapitel är tiden",
+    "lat three.js bara när en scen spelas (ark-p4: +6-10 d)",
+    "U1 ljust papper är ett ägarbeslut och kan väljas bort"
+   ],
+   "forsvinner": [
+    "Globen som kontrollyta (dra, zooma, markörer, bågar) och fri tid: årtalet i toppen blir en avläsning; Hoppa till år saknas",
+    "Tidsreglaget, uppspelningen, Lager-panelen, de 8 förvalen, de ~30 kategoriknapparna, menyn",
+    "Turer (blir kapitel), lektionerna, Platt karta, Gammal karta, Jämför två tider, bildlagren",
+    "Det mörka temat (om U1 väljs)"
+   ],
+   "tillagg_mot_p5": [
+    "Åtta kategoriteman som nummer (p5 hade 22 handplockade och Hastings låg i inget)",
+    "Sök som tar årtal (p5: '1066' gav 0 träffar)",
+    "Samtidighetsremsor ur datans kuraterade fönster (S3), inte p5:s egen regel (76 % major, 45 % spann över 500 år, his-p4)",
+    "Scen på tryck (F1, F2) med lat 3D-visare",
+    "Innehållsförvarning som i appen och noter öppet (K7, K2)"
+   ],
+   "loser_fas2": [
+    "nr 6 för många sätt att välja",
+    "nr 12 start (33 blir 4)",
+    "nr 1 Tillbaka (varje vy har adress)",
+    "nr 3 dialoger (nästan inga)",
+    "nr 5 källor (en källrad under varje kort)",
+    "nr 8 Sök (på omslaget)",
+    "nr 16 sidan säger vad den är (omslaget)",
+    "nr 17 samtidighet (uppslaget)",
+    "nr 19 scener ut ur provläget"
+   ],
+   "loser_fas1": [
+    "F-01 Gammal karta (borta)",
+    "F-02 Hoppa till år (borta)",
+    "F-16 och F-17 (dialogerna borta)",
+    "F-05 temaintroar utan källa: p5 visar dem inte; skulden kvarstår"
+   ],
+   "loser_inte": [
+    "Nr 13 lärarmaterialet (lektioner 'hör inte hemma i en tidskrift')",
+    "Nr 23 och 24 språk (p5 är bara svenska)",
+    "Fri jämförelse av två tider och att dra i tiden"
+   ],
+   "risker": [
+    "Ingen fri tid: 'skrollen är tiden' är falskt när kapitlen nollställer tiden (adv-p5); 69 % av händelserna nås bara via sök.",
+    "Cirka 42 skärmhöjder för 30 händelser; en remsa utan översikt (adv-p3).",
+    "Scenerna finns för 13,5 % av händelserna: de flesta kort saknar scen, så modulen syns sällan i läsvyn.",
+    "Ljust papper bryter det mörka observatorietemat (ägarbeslut).",
+    "Förintelsetemat: p5:s förvarning är svagare än appens, och samma händelser når läsaren via kategorin Krig utan varning (his-p4)."
+   ],
+   "figurer": "Plats 1 (kortet: 'Spela' öppnar en ruta med scenen), Plats 3 (uppslaget med två scener för kuraterade par), Plats 4 (globfrimärket blir den lätta Globen), Plats 5 (träffar märkta). 126 animationer och 58 figurer 'utan scen' i p5 som byggd; +6-10 d för att ge dem ett hem.",
+   "svar_huvudfragan": "Tema är det enda valet av urval OCH den enda vägen genom innehållet (ett nummer är ett tema), men Sök är en andra väg och Samtidigt en tredje. Tid och plats blir avläsningar.",
+   "lanade_tal": {
+    "kontroller_start": "4 (p5, UPPMÄTT i f3-översikten)",
+    "tryck": "Hastings 2 tryck + skrivning, samtidighet 1, tema 1 (p5, UPPMÄTT i f3-översikten; en scen lägger till 1)",
+    "mb": "1,08 MB start, 9,09 MB värsta uppgiften (p5, f3-översikten)",
+    "fri_yta": "ej uppmätt för C"
+   },
+   "kostnad": "38-58 d (GISSAT: p5 30-45 d enligt ark-p4 + lat 3D-visare 6-10 + remsor och ny temaindelning 2-3).",
+   "sammre_an_delarna": "Delvis. p5 vann på att vara lätt (1,08 MB start, fyra kontroller, ett slut). Att lägga WebGL-scener och en 3D-nål i en läsvy gör den tyngre, och scenerna tillför lite i en lässida där 87 av 100 kort ändå saknar scen; i A:s faktaruta kostar samma scen mindre och syns på samma ställe som källan.",
+   "bildark": "Omslag (fyra kontroller), ett uppslag med två remsor och ett Visste du?-kort, och en scen i en ruta; en ljus och en mörk variant om U1 ska avgöras.",
+   "beslut": [
+    "Ljust eller mörkt tema",
+    "Att tiden blir en avläsning och inte en axel",
+    "Lärarmaterialets hem",
+    "Provläge till standard för scener"
+   ]
+  },
+  {
+   "id": "D",
+   "namn": "Ögonblicket",
+   "bas": "p3-ingen-glob + p9-samtidighetsteatern",
+   "vildhet": "riktigt vild",
+   "verb": "tittar",
+   "mening": "Sajten är ett ögonblick i taget: ett kuraterat samtidigt-ögonblick som en scen med två till fyra rutor, fem rader per världsdel under, en skena att gå vidare med, och ett tema som bestämmer genom vilka ögonblick skenan går.",
+   "ideer": [
+    "S1",
+    "S5",
+    "S4",
+    "S3",
+    "F2",
+    "F3",
+    "F5",
+    "K1",
+    "K2",
+    "K6",
+    "K7",
+    "L3",
+    "L2",
+    "V1",
+    "V2",
+    "L5",
+    "G1",
+    "K4"
+   ],
+   "strukturval": [
+    "X2 skenan är ordningen",
+    "en liten stödglob (84 px) i stället för huvudglob",
+    "S7 Lyssna är valfritt och ohört"
+   ],
+   "forsvinner": [
+    "Globen som huvudvy, fri tid och Hoppa till år (Sök tar 'Hela världen år N')",
+    "Tidslinjen med cirka 4 000 markörer, tidsreglagen, uppspelningen",
+    "Lager, förval, riken som områden, religioner, bildlager, Platt karta, Gammal karta, Jämför två tider",
+    "Menyn (p9:s 'Mer' är inte designad), lektioner, de 22 teman som lista"
+   ],
+   "tillagg_mot_delarna": [
+    "Ögonblickets årtal ur formatEventTime, aldrig ur show-fönstret (his-p2 blockerar, his-p8 P1)",
+    "Bara kuraterade par: ingen temaregissör (his-p8 P2)",
+    "Världsdelsrader ur ett granskat dataunderlag (his-p2)",
+    "Scen eller plats i varje ruta, märkt 'ingen scen ännu' i stället för tom"
+   ],
+   "loser_fas2": [
+    "nr 17 samtidighet (ÄR produkten)",
+    "nr 6 för många sätt att välja",
+    "nr 12 start (33 blir 5)",
+    "nr 16 sidan säger vad den är (startbilden)",
+    "nr 19 scener ut ur provläget (de är produkten)",
+    "nr 5 källor (källark per ruta)",
+    "nr 9 globen börjar tom"
+   ],
+   "loser_fas1": [
+    "F-01 Gammal karta (borta)",
+    "F-02 Hoppa till år (borta)",
+    "F-05 temaintroar (inga i p3: 'ingen temaintro utan källa')"
+   ],
+   "loser_inte": [
+    "Nr 8 Sök och Hastings: p3:s mekaniska urval tappar Hastings och hela krigsgenren; sök hittar inte 'pyramiderna'",
+    "Nr 2 och nr 18: vid 200 % zoom lämnar rutorna 6 px scen och liggande ger 70 px höga rutor (adv-p9)",
+    "Nr 13 lärarmaterialet, nr 23 och 24 språk (bara svenska i båda)"
+   ],
+   "risker": [
+    "Konstruerade årtal: 33 av 57 samtidighetskort i p3 visade mitten av ett visningsintervall som år (his-p2 blockerar); p9 visade ett visningsfönster som scenens klocka (his-p8).",
+    "2-4 WebGL-renderare på en telefon är 'störst risk i hela uppsättningen' (ark-p8); ingen bildfrekvens bedömd av någon (programvaru-GL).",
+    "Scen finns för 13,5 % av händelserna: de flesta ögonblick har ingen, och his-p8 P6 säger att en ruta utan scen inte ska vara huvudbilden om ett samband påstås.",
+    "Regionregeln, urvalet och fönsterregeln är egna ogranskade regler på just det känsligaste, samtidigheten.",
+    "Produkten byter namn och idé: tid och plats blir rader."
+   ],
+   "figurer": "Plats 3 är kärnan (två till fyra rutor med scen eller platskarta), Plats 4 (stödglob 84 px), Plats 1 (källark per ruta), Plats 2 (Spela tema = nästa ögonblick, aldrig automatiskt). Det enda konceptet där scenmodulen är produkten och inte ett tillägg.",
+   "svar_huvudfragan": "Tema väljer vilka ögonblick skenan går genom (urval), men ögonblicket är det som visas och Sök är en andra väg. 'Ett tema som enda val' är inte prövat: Hastings nås bara via sök.",
+   "lanade_tal": {
+    "kontroller_start": "5 (p9, UPPMÄTT i f4-rapporten och konceptet; p3 har 4)",
+    "tryck": "p3: Hastings 3, samtidighet 2, tema 2; p9: Hastings 3, samtidighet 1 (0 för att se), tema 4 (UPPMÄTT av respektive koncept och f3-översikten)",
+    "mb": "p3 5,86 MB start (f3-översikten); p9 11,5 MB mobil och 16,4 MB dator (konceptet)",
+    "fri_yta": "p9: rutorna 69,1 % av 400x800 (konceptet)"
+   },
+   "kostnad": "55-80 d (GISSAT: p3 26-38 d som ersättning och p9 37-53 d enligt ark-p2 och ark-p8, minus ungefär 8-12 d överlapp i scenindex, region och språk).",
+   "sammre_an_delarna": "Ja, i ett avseende. p3 hade bäst källredovisning (4/5) och p9 sämst (2/5). Kombinationen ärver p9:s renderrisk och p3:s urvalsproblem och lägger egna regler för region, fönster och par på det känsligaste. Idén att samtidighet är enheten är bättre än den produkt som blir av den; i A bär samma idé S1, S2 och en scenruta utan att tiden och globen går förlorade.",
+   "bildark": "Det kuraterade ögonblicket (mammut och pyramid) som två rutor plus fem världsdelsrader, och samma ögonblick vid 200 % zoom och liggande, eftersom det är där p9 föll.",
+   "beslut": [
+    "Att tiden och globen tonas ner",
+    "Källpolicy för samtidighet (S4) och för 'cirka' i diagrammet",
+    "Region ur ett granskat underlag (geograf)",
+    "Lärarläge, språk och 'Mer'-sidan"
+   ]
+  },
+  {
+   "id": "E",
+   "namn": "Gissa först, sedan se",
+   "bas": "p4-allt-ar-spel (med three.js-klotet, inte prototypens 2D-glob)",
+   "vildhet": "vild",
+   "verb": "gissar",
+   "mening": "Jorden ligger i dimma; varje tema är en bana där man gissar årtal och hur säker man är, och efter facit ser man scenen, källorna och samtidigheten; 'Läs hela banan' är ett lugnt alternativ för den som inte vill gissa.",
+   "ideer": [
+    "V1",
+    "V2",
+    "V4",
+    "T1",
+    "T2",
+    "K1",
+    "K2",
+    "K5",
+    "K6",
+    "K7",
+    "L1",
+    "F1",
+    "F2",
+    "S4",
+    "G1",
+    "L5",
+    "K4"
+   ],
+   "strukturval": [
+    "X3 three.js-klot (ark-p4)",
+    "X2 ingen fri tid",
+    "spärr på händelsenivå: inga poäng på tragedier (his-p4)"
+   ],
+   "forsvinner": [
+    "Tidsreglaget, årtalet i sidhuvudet, uppspelningen och Hoppa till år: 'dra i tiden och se' finns inte längre",
+    "Lager-panelen, de 8 förvalen, de elva Sök-flikarna, menyn, Platt karta, Gammal karta, Jämför två tider",
+    "Quiz, Dagens fråga, Gissa först och Samtidighetsjakten som skilda ytor (blir spelet)",
+    "Visste du?-romberna (samtidigheten flyttar till 'Samtidigt!' och till facit)"
+   ],
+   "tillagg_mot_p4": [
+    "Händelsenivå-spärr i data (contentWarning och tragedy) i stället för p4:s handlistade tema-spärr (his-p4 blockerar; ark-p4)",
+    "'Osäker' ur edtf, precision och note i stället för p4:s egen motor",
+    "Scen efter facit, aldrig före (ark-p4: texterna avslöjar år)",
+    "Samtidigt!-block bara med kuraterade par (S4) och avståndskrav",
+    "Läs hela banan med globen kvar och navigering (adv-p4)"
+   ],
+   "loser_fas2": [
+    "nr 6 för många sätt att välja",
+    "nr 12 start (33 blir 5)",
+    "nr 8 Sök (sökfält på startskärmen)",
+    "nr 5 källor (en källdialog)",
+    "nr 17 samtidighet (Samtidigt!-knappen)",
+    "nr 19 scener ut ur provläget (som belöning)",
+    "nr 1 Tillbaka (historik-shim, om den görs som stack)",
+    "nr 10 uppspelningen (finns inte längre)"
+   ],
+   "loser_fas1": [
+    "F-01 Gammal karta (borta)",
+    "F-02 Hoppa till år (borta)",
+    "F-16 och F-17 (en dialog med fokusfälla)",
+    "F-05 temaintroar utan källa: p4 visar dem utan källa (adv-p4 brott 3)"
+   ],
+   "loser_inte": [
+    "Dra-i-tiden-gesten: borta, och den är den största förlusten (p4 slaktlista 1)",
+    "Nr 13 lärarmaterialet; nr 23 och 24 språk (bara svenska)",
+    "Banlistan är fortfarande 37 poster bredvid sök, dagens bana och Samtidigt! (adv-p4)"
+   ],
+   "risker": [
+    "Spelet byter produkt från utforskande till frågesport; 56 av 126 animationer är tragedy, och poäng på krig, folkmord och epidemier är en tonfråga för DasKrokodil (ark-p4).",
+    "Spelreglerna är nya antaganden utan speltest; 'ödmjukhet belönas' är inte prövat på någon besökare.",
+    "p4:s egen 'osäker'-motor var fel (142 säkra perioder stämplades osäkra; his-p4): måste byggas om.",
+    "p4:s 2D-per-pixel-glob får inte skeppas (bryter beslut 4, bildfrekvens okänd på telefon).",
+    "Förintelsetemat och 16 andra händelser kunde dras som poängkort: spärren måste sitta på händelsen."
+   ],
+   "figurer": "Plats 6 (facit: scenen efter svaret, 3-5 d adapter enligt ark-p4), Plats 3 (Samtidigt!-blocket med två scener och en streckad båge på klotet), Plats 1 (kortet). Tragedy-animationer visas efter svaret utan poäng.",
+   "svar_huvudfragan": "Tema (bana) är det enda valet av urval, men sök, dagens bana, Samtidigt! och en lista med 37 banor finns bredvid: konceptet visar 'ett tema i taget' som en lista, inte som ett enda val.",
+   "lanade_tal": {
+    "kontroller_start": "5 (p4, UPPMÄTT i f3-översikten)",
+    "tryck": "Hastings 3, samtidighet 2 (konceptet 3), tema 3 (p4, UPPMÄTT i f3-översikten)",
+    "mb": "2,60 MB start, 8,12 MB värsta uppgiften (p4, f3-översikten; per-pixel-glob utan three.js, så siffran gäller inte E)",
+    "fri_yta": "ej uppmätt för E"
+   },
+   "kostnad": "36-55 d (GISSAT: p4 34-50 d enligt ark-p4, varav figurerna 3-5 d, + händelsespärr, avståndskrav och 'osäker' ur edtf 2-5).",
+   "sammre_an_delarna": "Ja. Det är den kombination där helheten har mest att förlora mot delarna: osäkerhetsremsan, 'läs hela banan', Samtidigt!-blocket och scenen efter facit är bättre som delar i A än som en spelram, och spelramen tar bort 'dra i tiden' och inför poängregler som historikern redan blockerade. Det som skulle behållas är T1 som tillägg i det befintliga spelet Gissa först (adv-p4).",
+   "bildark": "Banlistan, en gissning med säkerhetsval, facit med osäkerhetsremsa och scen, och dimman över globen efter en omgång.",
+   "beslut": [
+    "Poäng, ton och spärr på tragedier",
+    "Att dra-i-tiden tas bort som huvudsak",
+    "Spelreglerna (Opus)",
+    "Om quiz och lärarmaterial ska leva som egna ytor"
+   ]
+  }
+ ],
+ "gemensamt": {
+  "beslut": [
+   "Indelningen och ordet för de åtta temana (visningsgruppering, inte kategoriändring) och historikerns granskning av namnen: gäller A, B, C, D, E.",
+   "Provläge till standard för 126 animationer och 464 stilla figurer, med historikerbatch (56 tragedy; 7 minnen förblir utan figur): gäller A, C, D, E och B på sidoskärmen.",
+   "Om autoplay får finnas (beslutet 2026-12-24 punkt 4 säger nej): ingen kombination här kräver det; L2 (Spela tema) är byggd utan autostart.",
+   "Källpolicy för härledd samtidighet (S4): alla kombinationer förutsätter bara kuraterade par.",
+   "Lärarmaterialets och turernas hem: A ger en ingång, B, C, D och E förlorar dem.",
+   "Gamla länkar och utskrivna QR-koder: alla kombinationer kräver en länkadapter (L5)."
+  ],
+  "sju_krav": [
+   "Temana täcker alla händelser (åtta kategoriteman, 4 365 av 4 365).",
+   "Samtidighet har ett eget hem och korten försvinner inte i temat (S1, S2).",
+   "Sök finns kvar som ett tryck och tar årtal.",
+   "Källan står under texten och oenigheten syns öppet (K1, K2).",
+   "Förvarning på alla ingångar till känsligt innehåll (K7).",
+   "Adressen bär temat och Tillbaka lämnar inte sajten (L5).",
+   "400 px, tangentbord och fokusfälla (G1)."
+  ]
+ },
+ "ej_provat": [
+  "Ingen kombination är byggd, ritad eller mätt. Alla kombinationer är papper.",
+  "Ingen webbläsare: kombinatören har inte sett eller kört någon prototyp. Allt 'provat utan fel', alla tryck, kontroller och MB är lånade.",
+  "Bildfrekvens (programvaru-GL), riktig telefon, skärmläsare, andra webbläsare, användare och en riktig fysisk glob: ej provat av någon i underlaget.",
+  "Dagar är GISSAT och summerade ur arkitekternas delposter; ingen arkitekt har räknat någon kombination som helhet.",
+  "Kombinationernas inbördes passform (t.ex. S3 och F2 i samma bild på 400 px) är inte provad: matrisen är en bedömning.",
+  "Ingen historiker har granskat någon kombination; temaindelningen, samtidighetsurvalet och regionregeln är ogranskade överallt.",
+  "Arkitekt och historiker är oense om QR (js/ui/qr.js finns enligt ark-p6; riktig QR kräver ett bibliotek enligt his-p6): kombinatören har inte kontrollerat koden.",
+  "Kombinatören har inte öppnat någon extern källsida och påstår inga historiska fakta; faktapåståenden i rapporten är de som advokaterna, arkitekterna och historikerna redan gjort."
+ ],
+ "uppmatning_fil": "(arbetsmapp fas 4, ej incheckad) kombination-uppmatning.json",
+ "filer": {
+  "json": "(arbetsmapp fas 4, ej incheckad) kombination.json",
+  "md": "(arbetsmapp fas 4, ej incheckad) kombination.md",
+  "uppmatning": "(arbetsmapp fas 4, ej incheckad) kombination-uppmatning.json",
+  "skript": "(arbetsmapp fas 4, ej incheckad) kombinator-skript"
+ }
+}

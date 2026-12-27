@@ -1,0 +1,51 @@
+{
+ "nyckel": "p0-forsiktig",
+ "titel": "Dagens sajt, rensad",
+ "mening": "Samma glob och tidslinje som i dag, men med ett enda första val: åtta teman byggda på kategorierna, en platt meny, Sök överst och golvfelen rättade.",
+ "det_vilda": "Lager, förval, kategoriknappar, Turer och de 22 gamla temana försvinner som val och ersätts av åtta teman byggda på kategorierna, och Visste du?-kortet pausar inte längre uppspelningen på mobil.",
+ "forsvinner": [
+  "Händelser-växeln och Samtidigt-knappen i toppraden",
+  "Turer-knappen och turmenyn (33 turer)",
+  "Lager-panelen och de 8 förvalen",
+  "Teman-menyn med 22 teman (ersatt av åtta kategoriteman)",
+  "De 15 kategoriknapparna",
+  "Menygruppen Karta (Glob/Platt karta, Gammal karta, Jämför två tider)",
+  "Menyposterna Kom igång, För lärare, Dagens citat, Dela, Bjud på en kaffe, Börja om och alla grupprubriker",
+  "Dagens citat-raden under årtalet",
+  "Startlappen Börja här",
+  "Tidsreglagets steg (-100, -10, -1, +1, +10, +100), hastighetsknappen och skalvalet",
+  "Alla Visste du?-romber och klungor på tidslinjen och teckenraden",
+  "Sök-flikarna samt raderna Ordna och Gruppera",
+  "Språkknappen i toppraden (flyttad in i Meny)",
+  "De 16 ramarna för faktarutan (ett mörkt kort för alla tidsåldrar)"
+ ],
+ "tryck": {
+  "hastings": 5,
+  "samtidighet": 4,
+  "tema": 2
+ },
+ "kontroller_start_mobil": 7,
+ "fri_yta_procent": 58.1,
+ "mb": 10.77,
+ "risker": [
+  "Tillägget lutar sig mot appens inre delar (window.__koncept, ff.minimized, layers.set, panel.setFilters); en riktig bygge bör göra temat till en egen modul",
+  "Tillbaka-hanteringen bygger på historikposter, adressens flush och popstate-ordningen; kantfall inte uttömmande provade",
+  "Faktarutans källrad flyttas med JS och är beroende av markupen",
+  "Uppspelningen pausar inte längre vid Visste du?-kort på mobil; samtidighetsögonblicket kan upplevas flyga förbi",
+  "Laddvikten är oförändrad eftersom ingen kod eller data raderats, bara dolts",
+  "Visste du?-kortet är kvar som pergamentkort, så Formgivarens ett-kort-regel gäller bara faktarutan",
+  "Lärarverktygen, turerna och Platt karta/Gammal karta är nåbara inte längre: verklig kostnad för lärare",
+  "Ny UI-text bara på svenska; de, es och fr ej provade"
+ ],
+ "extra": {
+  "kontroller_start_dator_1280x800": 13,
+  "tryck_hastings_till_kort_med_kallstatus": 3,
+  "tryck_tema_tur_och_retur": 4,
+  "fri_yta_baslinje_procent": 53.4,
+  "mb_baslinje": 10.76,
+  "konsolfel_400x800": 0,
+  "konsolfel_1280x800": 0,
+  "sidoscroll_400": false,
+  "kostnad_dagar_gissat": "8-12 dagar utan radering av kod, plus cirka 8-10 dagar för Slaktarens fulla radering"
+ }
+}

@@ -1252,3 +1252,11 @@ I texter som besökaren ser heter kortet *Visste du?-kort* (inte *fun fact*); K�
 |---|---|---|---|---|
 | förslavade människor (inte "slavar") | enslaved people | versklavte Menschen | personas esclavizadas | personnes réduites en esclavage |
 | Windward Coast | the Windward Coast | die Windward Coast | la Costa de Barlovento | la Côte au Vent (Windward Coast) |
+
+## Ämne (#5055, provläget ?prova=amnen)
+
+Svenskans "ämne" är en grupp av kategorier (data/amnen.json). "Tema" betyder fortfarande de 22 handplockade temana i `data/teman.json`, så orden hålls isär även på de andra språken.
+
+| Svenska | Engelska | Tyska | Spanska | Franska | Nyckel |
+|---|---|---|---|---|---|
+| ämne | subject | Bereich (inte Thema) | ámbito (inte tema) | domaine (inte thème) | `amne.*` |

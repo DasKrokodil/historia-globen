@@ -852,7 +852,7 @@ for p in sorted(DIST.rglob('*.js')):
             err(f'{rel(p)}: importen {m.group(1) or m.group(2)} saknas')
         else:
             graph[rel(p)].append(rel(target))
-seen, todo = set(), ['js/main.js', 'js/affisch-a.js', 'js/spel.js']
+seen, todo = set(), ['js/main.js', 'js/affisch-a.js', 'js/spel.js', 'js/start-vakt.js']  # start-vakt.js är ett vanligt skript i index.html (#5050)
 while todo:
     f = todo.pop()
     if f in seen or f not in graph:
@@ -860,7 +860,7 @@ while todo:
     seen.add(f)
     todo += graph[f]
 for f in sorted(set(graph) - seen):
-    err(f'{f} importeras inte från js/main.js eller js/affisch-a.js (onödig fil i dist/, eller saknas importen?)')
+    err(f'{f} importeras inte från js/main.js, js/affisch-a.js, js/spel.js eller index.html (onödig fil i dist/, eller saknas importen?)')
 
 # 6. Datafiler som laddas med getJSON('…'). Valfria filer (sidan klarar sig utan dem) får saknas: data/rymd.json (#1527)
 OPTIONAL_DATA = {'data/rymd.json', 'data/moments.json'}
@@ -1144,8 +1144,10 @@ if moments:
         serie = m.get('events', [])
         if (m.get('scene') in ('serie', 'samtidighet')) != bool(serie):
             err(f'data/moments.json: animationen {mid}: events hör till scenerna serie och samtidighet')
-        if m.get('duration', 0) > 20000 and not (serie or m.get('scene') == 'minne' or m.get('tragedy')):
-            err(f'data/moments.json: animationen {mid}: bara en serie eller samtidighet, en stilla scen eller en katastrof får vara längre än 20 000 millisekunder')
+        if m.get('duration', 0) > (45000 if m.get('scene') in ('slagfalt', 'sjoslag') else 30000) and m.get('scene') != 'rutt':
+            err(f'data/moments.json: animationen {mid}: bara en rutt får vara längre än 30 000 millisekunder (#4901), och ett slag i scenerna slagfalt och sjoslag högst 45 000 (#4925)')
+        if m.get('duration', 0) > 20000 and not (serie or m.get('scene') == 'rutt' or m.get('scene') == 'minne' or m.get('tragedy')):
+            err(f'data/moments.json: animationen {mid}: bara en rutt, en serie eller samtidighet, en stilla scen eller en katastrof får vara längre än 20 000 millisekunder')
         if serie:
             starts = [(events_by_id.get(i) or {}).get('start') for i in serie]
             if None in starts or any(not isinstance((events_by_id.get(i) or {}).get('location', {}).get('coordinates'), list) for i in serie):
@@ -1499,6 +1501,11 @@ if misc_path.is_file():
             for s in m.get('sources', []):
                 if s not in src_ids:
                     err(f'data/missuppfattningar.json ({mid}): källan {s} finns inte i sources.json')
+            # Bilderna i Myten och källorna (#4977) ska följa med i bygget
+            for sida in ('myth', 'sources'):
+                bild = ((m.get('compare') or {}).get(sida) or {}).get('image', {}).get('file')
+                if bild and not (DIST / bild).is_file():
+                    err(f'data/missuppfattningar.json ({mid}): bilden {bild} saknas i bygget')
 
 # 8c2. Quizets tidsfrågor (#846): varje fråga pekar på händelser som finns, med rätt antal för sin sort.
 quiz_path = ROOT / 'data' / 'quiz.json'
@@ -1509,6 +1516,10 @@ if quiz_path.is_file():
         quiz = None
         err(f'data/quiz.json: går inte att läsa ({e})')
     if quiz is not None:
+        validate_schema_file('data/quiz.json', quiz, 'quiz.schema.json')
+        ute = set(quiz.get('exclude', []))
+        for i in sorted(ute - set(ev_ids)):
+            err(f'data/quiz.json (exclude): händelsen {i} finns inte i events.json')
         seen = set()
         for q in quiz.get('questions', []):
             qid = q.get('id', '?')
@@ -1525,6 +1536,8 @@ if quiz_path.is_file():
             for i in q.get('events', []):
                 if i not in ev_ids:
                     err(f'data/quiz.json ({qid}): händelsen {i} finns inte i events.json')
+                if i in ute:
+                    err(f'data/quiz.json ({qid}): händelsen {i} står i exclude och får inte användas i quizet')
             if 'minGap' in q:
                 mg = q['minGap']
                 if q.get('kind') not in ('first', 'order') or not isinstance(mg, int) or isinstance(mg, bool) or not 2 <= mg <= 49:
@@ -2232,6 +2245,41 @@ if exists('data/version.json', 'Versionsuppgifter'):
             err('data/version.json: releases ska vara en HTTPS-länk')
     elif version_data is not None:
         err('data/version.json: roten ska vara ett objekt')
+
+# 13. Ämnen (#5054): data/amnen.json följer schemat, varje kategori i js/model.js ligger i exakt ett ämne,
+# alla synliga händelser täcks, texterna finns på alla fem språk och lagren finns i data/vyer.json.
+amnen_doc = load('data/amnen.json') if (DIST / 'data/amnen.json').is_file() else None
+if amnen_doc is not None:
+    validate_schema_file('data/amnen.json', amnen_doc, 'amnen.schema.json')
+    model_src = (DIST / 'js/model.js').read_text(encoding='utf-8') if (DIST / 'js/model.js').is_file() else ''
+    all_cats = re.findall(r"\{ id: '(\w+)',\s+name: \{", model_src)
+    if not all_cats:
+        err('js/model.js: hittar inte CATEGORIES (ändrad kod? uppdatera validate-site.py)')
+    views_for_amnen = load('data/vyer.json') if (DIST / 'data/vyer.json').is_file() else {}
+    known_layers = {l for v in (views_for_amnen or {}).get('views', []) for l in v.get('layers', [])}
+    cat_owner = {}
+    seen_amnen = set()
+    for a in amnen_doc.get('amnen', []) if isinstance(amnen_doc, dict) else []:
+        aid = a.get('id', '?')
+        where = f'data/amnen.json ({aid})'
+        if aid in seen_amnen:
+            err(f'{where}: id finns två gånger')
+        seen_amnen.add(aid)
+        for c in a.get('kategorier', []):
+            if all_cats and c not in all_cats:
+                err(f'{where}: kategorin {c} finns inte i js/model.js')
+            elif c in cat_owner:
+                err(f'{where}: kategorin {c} ligger redan i ämnet {cat_owner[c]}')
+            cat_owner.setdefault(c, aid)
+        for l in a.get('lager', []):
+            if known_layers and l not in known_layers:
+                err(f'{where}: lagret {l} finns inte i data/vyer.json')
+    for c in all_cats:
+        if c not in cat_owner:
+            err(f'data/amnen.json: kategorin {c} ligger inte i något ämne')
+    for e in events['events']:
+        if e.get('review') != 'draft' and e.get('category') not in cat_owner:
+            err(f"data/amnen.json: händelsen {e.get('id')} (kategori {e.get('category')}) täcks inte av något ämne")
 
 if errors:
     print(f'validate-site: {len(errors)} fel', file=sys.stderr)

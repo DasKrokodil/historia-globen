@@ -1,0 +1,70 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Schematisk skiss i 3D, inga uppmätta lägen. Enheterna är skissens egna och norr är uppåt. Antalet figurer säger inget om hur många de var. rows: trupp, vad den gör (0 går, 1 skjuter, 2 viker, 3 slås ut), från och till i animationens millisekunder, x, y och riktning (grader från norr, medsols). Ur källorna (USA:s marinkårs och flottas historiker, Encyclopedia of Korean Culture och koreansk press): Wolmi-do väster om staden och vägbanken däremellan, beskjutningen i gryningen, landstigningen på ön omkring kl. 6.30 vid högvatten, uppehållet när vattnet drog sig undan, och landstigningarna vid kajmuren i norr och på stranden i söder omkring kl. 17.30, i norr också av sydkoreanska marinsoldater. Bara en liten del av de 261 fartygen visas. Byn på Wolmi-do är inte ritad, och bombningen den 10 september visas inte men nämns i texten. Förenklat: kustens form, avstånden, antalet båtar och uniformerna. Landstigningsbåten och amfibietraktorn följer grunddragen hos LCVP och LVT på Wikipedia.",
+  "source": "montross-canzona-inchon",
+  "style": "film",
+  "ground": "sea",
+  "frame": [-50, -32, 50, 32],
+  "sides": [
+    {"name": {"sv": "FN-styrkor", "en": "UN forces", "de": "UN-Truppen", "es": "Fuerzas de la ONU", "fr": "Forces de l’ONU"}, "at": [-27, 37]},
+    {"name": {"sv": "Nordkoreanska styrkor", "en": "North Korean forces", "de": "Nordkoreanische Truppen", "es": "Fuerzas norcoreanas", "fr": "Forces nord-coréennes"}, "at": [27, 37]}
+  ],
+  "terrain": [
+    {"kind": "area", "ground": "grass", "points": [[51, 33], [17, 33], [14, 24], [14, 14], [19, 5], [17, -8], [21, -18], [20, -33], [51, -33]], "name": {"sv": "Inchon", "en": "Inchon", "de": "Incheon", "es": "Inchon", "fr": "Inchon"}, "at": [36, 3]},
+    {"kind": "area", "ground": "grass", "points": [[-15, 14], [-7, 13], [-3, 6], [-6, -2], [-13, -4], [-18, 2], [-18, 9]], "name": {"sv": "Wolmi-do", "en": "Wolmi-do", "de": "Wolmi-do", "es": "Wolmi-do", "fr": "Wolmi-do"}, "at": [-10, -7]},
+    {"kind": "area", "ground": "earth", "points": [[-6, 12], [15, 18], [15, 16], [-5, 10]]},
+    {"kind": "hill", "points": [[-10, 6]], "size": [9, 9], "height": 4.2},
+    {"kind": "hill", "points": [[34, 24]], "size": [12, 8], "height": 3.6},
+    {"kind": "hill", "points": [[42, -22]], "size": [12, 11], "height": 3.2},
+    {"kind": "prop", "prop": "tree", "points": [[44, 28, 0, 0.55], [47, 12, 30, 0.55], [41, -28, 0, 0.55], [46, -4, 60, 0.6], [-4, 2, 0, 0.4]]}
+  ],
+  "units": [
+    {"side": 0, "figure": "destroyer", "at": [-39, 12], "facing": 70, "size": [1, 1]},
+    {"side": 0, "figure": "destroyer", "at": [-38, -6], "facing": 70, "size": [1, 1]},
+    {"side": 0, "figure": "destroyer", "at": [-30, -24], "facing": 50, "size": [1, 1]},
+    {"side": 0, "figure": "landing-craft", "at": [-41, 22], "facing": 95, "size": [3, 1]},
+    {"side": 0, "figure": "landing-craft", "at": [-46, 2], "facing": 90, "size": [4, 1]},
+    {"side": 0, "figure": "landing-tractor", "at": [-46, -16], "facing": 90, "size": [4, 1]},
+    {"side": 0, "figure": "round-helmet-foot", "at": [-17, 8], "facing": 100, "size": [5, 2], "show": [11850, 46000]},
+    {"side": 0, "figure": "round-helmet-foot", "at": [11, 19], "facing": 90, "size": [5, 2], "show": [28700, 46000]},
+    {"side": 0, "figure": "round-helmet-foot", "at": [19, -21], "facing": 90, "size": [5, 2], "show": [29700, 46000]},
+    {"side": 1, "figure": "round-helmet-foot", "at": [-9, 6], "facing": 280, "size": [4, 2]},
+    {"side": 1, "figure": "field-gun", "at": [-13, -1], "facing": 260, "size": [2, 1], "gap": 5},
+    {"side": 1, "figure": "round-helmet-foot", "at": [25, 17], "facing": 270, "size": [4, 2]},
+    {"side": 1, "figure": "round-helmet-foot", "at": [34, -17], "facing": 270, "size": [4, 2]}
+  ],
+  "times": [
+    {"at": 0, "text": {"sv": "Gryningen den 15 september 1950", "en": "Dawn, 15 September 1950", "de": "Morgengrauen, 15. September 1950", "es": "Amanecer del 15 de septiembre de 1950", "fr": "Aube du 15 septembre 1950"}},
+    {"at": 9300, "text": {"sv": "Cirka kl. 6.30", "en": "About 6.30 a.m.", "de": "Gegen 6.30 Uhr", "es": "Hacia las 6.30", "fr": "Vers 6 h 30"}},
+    {"at": 17400, "text": {"sv": "Mitt på dagen", "en": "Midday", "de": "Mittags", "es": "Mediodía", "fr": "Midi"}},
+    {"at": 24500, "text": {"sv": "Cirka kl. 17.30", "en": "About 5.30 p.m.", "de": "Gegen 17.30 Uhr", "es": "Hacia las 17.30", "fr": "Vers 17 h 30"}},
+    {"at": 33300, "text": {"sv": "Kvällen", "en": "Evening", "de": "Abend", "es": "Noche", "fr": "Soir"}}
+  ],
+  "columns": ["unit", "action", "from", "to", "x", "y", "facing"],
+  "rows": [
+    [0, 1, 1400, 8600, -39, 12, 70],
+    [0, 1, 24700, 27900, -39, 12, 75],
+    [1, 1, 1850, 8600, -38, -6, 70],
+    [2, 1, 24900, 28100, -30, -24, 75],
+    [3, 0, 6500, 12050, -21, 11, 100],
+    [3, 0, 13800, 17400, -41, 22, 280],
+    [4, 0, 24700, 27500, -24, 24, 60],
+    [4, 0, 27500, 29100, 7, 20, 95],
+    [5, 0, 24700, 29900, 13, -21, 95],
+    [6, 0, 12300, 15050, -13, 8, 100],
+    [6, 1, 12700, 15050, -13, 8, 100],
+    [6, 0, 15700, 18700, -11, 7, 120],
+    [7, 0, 29500, 33100, 18, 18, 90],
+    [7, 1, 29700, 33100, 18, 18, 90],
+    [7, 0, 34950, 39850, 24, 20, 95],
+    [8, 0, 30500, 34950, 27, -19, 90],
+    [8, 1, 30900, 34950, 27, -19, 90],
+    [9, 3, 13150, 15500, -5, 2, 280],
+    [10, 1, 3000, 7200, -13, -1, 260],
+    [10, 3, 7200, 9300, -13, -1, 260],
+    [11, 1, 27500, 31100, 25, 17, 270],
+    [11, 3, 31500, 35350, 33, 14, 270],
+    [12, 1, 29100, 32500, 34, -17, 270],
+    [12, 2, 32700, 39050, 47, -10, 60]
+  ]
+}

@@ -80,16 +80,22 @@ js/globe-detail.js    skarpt utsnitt av kartan vid inzoomning
 js/year-clamp.js      gemensam klampning av år mot anroparens gränser (#1512)
 js/prova.js             provläget ?prova=<namn> på dev: isProva(), märkningen "Provläge: …" och Stäng av; ignoreras i produktion (#4458)
 js/prova-bygge.js       PROVLAGE = false i källträdet; bygget för dev sätter true i dist/ (scripts/provlage.py)
+js/amnen-ark.js         ämnesarket och ämnesraden (?prova=amnen, #5055): "Välj ett ämne", platt Meny; hämtas bara med provläget
+js/amnen-ark-rules.js   ämnesarkets rena delar (räkning, aktivt ämne, tema → ämne, närmaste år); prov i tests/amnen-ark.test.mjs
 js/overraska.js         provläget Överraska mig (?prova=overraska): knappen, det korta kortet, Visa mer och Dela, och frågan i Gissa först (?prova=gissa); hämtas bara med provläget (#4459)
 js/overraska-urval.js   vilka fun facts som får överraska, första meningen i kortet och när det går att gissa vad som kom först (rena funktioner)
 js/svarar.js            provläget Globen svarar (?prova=svarar): ringar med namnskyltar där något börjar när året byts, årtalsräkneverk och himmel per epok; hämtas bara med provläget (#4456)
 js/svarar-urval.js      vilka händelser som ringas in (rena funktioner)
 js/medaljer.js          provläget Medaljer med trådar (?prova=medaljer): kortets händelser som medaljer över globen med trådar till platserna; hämtas bara med provläget (#4456)
 js/platt-prov.js         provläget Mjuk övergång (?prova=platt): klotet rullas ut till Platt karta med markörer, etiketter och bågar; hämtas bara med provläget (#3817)
+js/prov-relief.js        provläget Relief (?prova=relief): dagens skuggade relief i grundkartan, bara i människans läge; hämtas bara med provläget (#4966)
 js/platt-projektion.js   formeln för övergången (yta, markörer och bågar), utan three.js; provas i tests/platt-projektion.test.mjs (#3817)
 js/rymden.js              rymdobjekt som rör sig på schematiska banor ovanför klotet, med skylt till händelsen; på som standard från uppsändningsåret, av med valet i Lager (#60, #4670)
 js/uppskjutning.js        uppskjutningar: raket med ljusspår när ett ögonblick av typen launch spelas; döljs av valet Rymdobjekt i rörelse i Lager (#454, #4670)
 js/animationer.js       provläget Animationer (?prova=animationer): uppspelaren för animationer av händelser, scenerna ligger i js/animationer/ (#4739, docs/animationer.md)
+js/animationer/seriefigur.js  3D-figuren vid platsen som senast tändes i en serie; formerna ligger i js/figurer-*.js (#4904)
+js/animationer/skyltlage.js  var platsens skylt står, samma uträkning för skylten och för 3D-figuren (#4904)
+js/figurer-yta.js        ytor med struktur till 3D-figurerna (sten, trä, metall, papper), ritade i kod (#4904)
 js/himlaklot.js          månen och Mars som små klot i rymddialogen, med landningsplatserna; val i Lager (#4685, #4692)
 js/period-range.js    epok som intervall: periodToRange klipper vid tidslinjens början och går till i dag för öppna perioder (#965)
 js/orbit-track.js     banor runt jorden: vilka objekt som syns ett år och markspåret för ett varv, ren logik (#3742)
@@ -104,15 +110,62 @@ js/ui/jordens-reglage.js jordens tidsreglage: segment, brödsmula i nivåer, tid
 js/ui/jordens-oversikt.js översiktsraden: hela jordens historia på en rad i ärlig skala (#1519)
 js/ui/jordens-tur.js    turen i jordens läge: ett kort som går steg för steg genom miljoner år, med frågor och lärarfält; bara i provläget ?prova=jorden (#1520)
 js/musik.js            provläget Musik (?prova=musik): spelaren i faktarutan vid tonsättare, ur data/musik.json (#4723)
-js/figurer-uppfinningar.js  provläget 3D-figurer: formerna för uppfinningar och teknik (#4695), används av js/figurer.js
-js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper som spelpjäser utan ansikte (#4695)
-js/figurer-uppf-c.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
-js/figurer-uppf-b.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
-js/figurer-skulpturer.js       provläget 3D-figurer: statyer och skulpturer (#4695)
-js/figurer-uppf-a.js         provläget 3D-figurer: fler uppfinningsformer (#4695)
+js/figurer-kraftverk.js   kärnkraftverket i Tjernobyl som 3D-figur, i provläget 3D-figurer och animationen nedfall (#4904)
+js/figurer-sjoslag.js     flygplan med besättning och hangarfartyg som 3D-figurer, i provläget 3D-figurer och animationen av Midway (#4904)
+js/figurer-ytor.js        ytor till 3D-figurerna: betong, tak, markskugga och mjuk rök, ritade i en canvas (#4904)
+js/figurer-delar.js       byggdelarna till 3D-figurerna (del med mörk kant, låda, stolpe, halvklot), delas av js/figurer.js och scenerna i js/animationer/ (#4904)
+js/figurer-skepp.js       3D-figurer av fartyg, byggda i kod: skattflottans skepp, Titanic och isberget; används av provläget 3D-figurer och av scenen rutt (#4904)
+js/figurer-rymd-och-teknik.js  3D-figurer till animationerna om rymd och teknik (#4904)
+js/figurer-byggdelar.js  provläget 3D-figurer: naturstenar, klippa, pelare och trappor som flera byggnader delar (#4906)
+js/figurer-byggnader-hus.js  provläget 3D-figurer: palats, hus, broar och torn efter mått och foton (#4906)
+js/figurer-byggnader-tempel.js  provläget 3D-figurer: tempel, pyramider och heliga platser efter mått och foton (#4906)
+js/figurer-byggnader-heligt.js  moskéer, kyrkor och mausoleer i provläget 3D-figurer (#4906)
+js/figurer-stenmonument.js  gravar och stenmonument i provläget 3D-figurer (#4906)
+js/figurer-broar-och-murar.js  broar, akvedukter och murar i provläget 3D-figurer (#4906)
+js/figurer-torn-och-palats.js  torn, fyrar, palats och andra kända hus i provläget 3D-figurer (#4906)
+js/figurer-anlaggningar.js  vatten, gruvor och andra anläggningar i provläget 3D-figurer (#4906)
+js/figurer-byggnader-tro.js  provläget 3D-figurer: kyrkor, moskéer och gravmonument efter mått och foton (#4906)
+js/figurer-farder.js         3D-figurerna till ruttanimationerna: det som färdas, en form per resa; används av js/figurer.js och scenerna i js/animationer/ (#4904)
+js/figurer-himmel.js         3D-figurer för himlens händelser: former till provläget och kometen, eldkloten, skogen, förmörkelseinstrumenten, visarna och brunnen i js/animationer/ (#4904)
+js/figurer-trupper.js    trupper, skepp och föremål till slagen i tidsålderns stil (js/animationer/slagfalt.js), lätta nog för hundratals kopior (#4925)
+js/figurer-krigare.js        provläget 3D-figurer: åtta krigartyper, skulpterade i kod, utan ansiktsdrag (#4695, #4906)
+js/figurer-seder.js           provläget 3D-figurer: seder, högtider och folktro som föremål efter riktiga förebilder (#4981)
+js/figurer-landskap.js        provläget 3D-figurer: landskap, berg, vulkaner, vägar och tunnlar (#4906)
+js/figurer-minnen.js         3D-figurer för de stilla minnena och spridningarna: grindbyggnaden i Auschwitz-Birkenau, Berlinmuren, en valurna, vaccinationsnålen mot smittkoppor, ruinen i Hiroshima, stenpelaren i Nagasaki, World Trade Centers torn, skolhuset Tuol Sleng, fortet i Ouidah, galären, influensaviruset och lerkärlet (#4904)
+js/figurer-vandrare.js       vandraren med käpp i Ibn Battutas resa, vald av DasKrokodil (#4901)
+js/figurer-pestdoktorn.js    läkaren med näbbmask efter gravyren från 1656, i animationen av pesten i Rom (#4964)
+js/figurer-mark.js           provläget 3D-figurer: hur en stilla figur står på marken, lutning och skugga (#4906)
+js/figurer-farkoster.js       provläget 3D-figurer: farkoster till sjöss efter riktiga förebilder: Trieste, Endeavour, egyptiskt skepp, Fultons ångbåt (#4906)
+js/figurer-foremal.js         provläget 3D-figurer: föremål efter riktiga förebilder: radio, telefon, filmkamera, ENIAC, sejdel, bryggeri, bärsäck, surdo (#4906)
+js/figurer-satelliter.js      provläget 3D-figurer: tio små satelliter efter riktiga förebilder, från Sputnik 1 till Omid (#4906)
+js/figurer-rymdskepp.js       provläget 3D-figurer: Vostok, Saljut 1, Mirs kärnmodul, Shenzhou, Zarja och Buran efter riktiga förebilder (#4906)
+js/figurer-batar.js           provläget 3D-figurer: Pesse-, Dufuna-, La Marmotta- och Anawekakanoterna, den polynesiska kanoten, Belitungvraket och Osebergskeppet (#4906)
+js/figurer-fordon.js          provläget 3D-figurer: fordon efter riktiga förebilder, byggda i förebildens mått: Rocket, ånglok, Bugatti, Ariane 1, Shinkansen, diesellok, Wright Flyer (#4906)
+js/figurer-serier-b.js       provläget 3D-figurer: former till serie- och samtidighetsanimationerna, andra halvan (#4904)
 js/jordens-figurer.js   3D-figurerna i turen Dinosaurernas tid: elva dinosaurier på fyndplatsen, skulpterade i kod; bara i provläget ?prova=jorden (#4709)
+js/figurer-terrang.js     mark som tonar ut i kartan och bolmande askmoln till figurerna i js/figurer-vulkan-och-vag.js (#4904)
+js/figurer-vulkan-och-vag.js  provlägena 3D-figurer och Animationer: vulkaner som får utbrott (#4904); js/animationer/figur.js lägger dem i animationen
 js/jordens-bergskedjor.js bergskedjornas tecknade toppar i turen Bergskedjorna: växer med tiden längs linjen i data/jordens-bergskedjor.json; illustration, bara i provläget ?prova=jorden (#4720)
 js/jordens-skulptur.js  formar en djurkropp ur kedjor av rundade segment till en yta med normaler, färg och skuggning; ren matematik (#4709)
+js/figurer-skulpt.js         provläget 3D-figurer: byggdelar för skulpterade människor och hästar: kropp, plagg med veck, plattor och hårda föremål (#4906)
+js/figurer-gestalt.js        provläget 3D-figurer: statyernas byggdelar: en kropp ur ledernas lägen, stora huvuden med drag, vingar (#4906)
+js/figurer-murverk.js        provläget 3D-figurer: byggdelar, material och skuggor till byggnaderna (#4906)
+js/figurer-statyer.js        provläget 3D-figurer: statyer och skulpturer, skulpterade i kod, utan sockel (#4906)
+js/figurer-arter.js          3D-figurerna i arternas utbredning: människoarter och utdöda djur som går över kartan i scenen omraden (#4965)
+js/figurer-istidsdjur.js     jättehjort och grottbjörn, skulpterade i kod, till animationerna om arters utbredning (#4965)
+js/figurer-djur.js           provläget 3D-figurer: djur, kolosser, masker och små scener med människor, skulpterade i kod (#4906)
+js/figurer-verk.js           provläget 3D-figurer: skrifter, stenar, instrument och andra föremål som ersätter äldre symboler (#4906)
+js/figurer-omgang3.js        provläget 3D-figurer: Stora Buddhan, solstenen, Sjigiridolen, Hubble och andra omgjorda äldre figurer (#4906)
+js/figurer-omgang4.js        provläget 3D-figurer: Rosettastenen, Gundestrupkitteln, Benz vagn, Watts maskin och andra omgjorda äldre figurer (#4906)
+js/figurer-omgang5.js        provläget 3D-figurer: verktyg och instrument, till exempel Galileis kikare, vattenuret i Seoul och den första transistorn (#4906)
+js/figurer-omgang6.js        provläget 3D-figurer: kärl, grödor och maskiner, till exempel krukan från Xianrendong, Göranssons ugn och Bairds tv (#4906)
+js/figurer-omgang7.js        provläget 3D-figurer: medicin och teknik, till exempel Mortons eterinhalator, stenarna från Lomekwi och Froelichs traktor (#4906)
+js/figurer-omgang8.js        provläget 3D-figurer: sport, mat och växter, till exempel persikokorgen från 1891 och nätet från Antrea (#4906)
+js/figurer-omgang12.js       provläget 3D-figurer: de åtta sista äldre figurerna och flygeln, till exempel Drais springcykel, Skylab och Tianhe (#4906)
+js/figurer-omgang11.js       provläget 3D-figurer: åtta äldre byggnader och broar, till exempel El Castillo, tornet i Pisa och Golden Gate-bron (#4906)
+js/figurer-omgang10.js       provläget 3D-figurer: elva äldre föremål, till exempel Ambumstenen, Altair 8800 och Antikytheramekanismen (#4906)
+js/figurer-omgang9.js        provläget 3D-figurer: tio äldre föremål till, till exempel stridsvagnen från Sintashta, Överhogdalsbonaderna och papyrusrullarna (#4906)
+js/figurer-stil.js           provläget 3D-figurer: gemensam stil för alla figurer av kantiga delar: dämpade färger, jämna ytor, ingen platta (#4906)
 js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: asteroiden, explosionen, ringarna och dammet; en illustration, bara i ?prova=jorden (#4719)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet; bara i förhandsvisningen (#1517)
 js/layers/events.js   lager: händelser som punkter
@@ -252,7 +305,7 @@ data/watch-kanaler.json godkända kanal-id:n för valfria filmtips på händelse
 data/funfacts.json    fun facts, kopplade till händelser
 data/overraska.json     fun facts som Överraska mig hoppar över, med skäl (provläge, #4459)
 data/missuppfattningar.json  vanliga historiska missuppfattningar och var de kom ifrån (#838); visas i faktarutan för händelserna i events och i quizet (Sant eller myt?, #846)
-data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal
+data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal; exclude: händelser som aldrig används i quizet (#4981)
 data/resa.json        Tidsresenärens regelvärden och resmål (händelse-id, inga egna fakta, #472)
 data/resa-ljud.json   språkspelets ljudklipp, fylls av tools/ljud_sprak.py (ljudfiler i audio/resa/, #472)
 tools/ljud_sprak.py   hämtar språkspelets ljudklipp, körs av arbetsflödet Hämta språkljud (#472)
@@ -261,6 +314,7 @@ data/platser/gransen/  platsernas gränser, en fil per plats, skrivna av tools/d
 data/ortnamn/              ortnamn för regionvyn (#1643): en fil per plats med orter, grannländer och hav på fem språk ur Natural Earth; skrivs av tools/ortnamn.py
 data/bildlager.json   bildlager: tidsstyrda rasterbilder och deras källor, bland annat nattljus och istidens kust (#54, #1325)
 data/teman.json            teman: namngivna urval av händelser som följs i Fokus (#398); innehåller temat Teknik (#105)
+data/amnen.json            åtta Ämnen: visningsgruppering av kategorierna (#5054); schema schemas/amnen.schema.json, modul js/amnen.js
 data/perioder.json         epoker i sju indelningar: människans förhistoria, Lgr22 (fem perioder), Nordens forntid (stenålder, bronsålder, järnålder enligt Historiska museet), antiken, industrialiseringen, jordbrukets början och tidiga högkulturer (sju regioner, #971), med årtal, källa och förenklingstext; epokknapparna i intervallformuläret läser den (#845, #965)
 data/geologi.json          den geologiska tidsskalan: eon, era och period ur ICS-tabellen (2026-06), ålder som spann i miljoner år före nutid; läses inte av appen än (#1514)
 data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, 81 steg, byggd av tools/forntida_rotation.py --kartsteg-ut; läses inte av appen än (#3778)
@@ -506,6 +560,10 @@ Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna]
 - **Animationen av Leoniderna 1833** (`data/animationer/leoniderna-1833.json`, #4739) bygger på Denison Olmsteds rapporter i American Journal of Science 1834 (public domain), solens läge och stjärntiden ur NASA/JPL Horizons (inte upphovsrättsskyddat) och tider och uppskattningar ur Peter Browns kapitel om Leoniderna (bara länkad). Uppgiften om lakotafolkets vinterräkningar kommer från Wikipedia (CC BY-SA). Texterna är projektets egna.
 - **Animationen av vågen från Storeggaskredet** (`data/animationer/storeggaskredet.json`, #4739) hämtar vågens tider och platsernas lägen ur Bondevik m.fl. (2005, bara länkad) och datering och volym ur Bondevik m.fl. (2024, CC BY 4.0). Uppskattningen av antalet drabbade kommer från Weninger m.fl. (2008, bara länkad). Texterna är projektets egna.
 - **Animationen av Atlantkabeln 1858** (`data/animationer/atlantkabeln-1858.json`, #4739) bygger på Cyrus Fields dagbok och The Times reportage i Henry M. Field, *The Story of the Atlantic Telegraph* (1892, public domain, [Project Gutenberg](https://www.gutenberg.org/ebooks/34765)). Landningsplatsens läge i Newfoundland är hämtat ur Wikipedia (CC BY-SA). Bara lägen och datum används; ingen text är kopierad.
+- **Animationen av Suezkanalens invigning 1869** (`data/animationer/suezkanalen-oppnas.json`, #4739) använder datum och klockslag ur G. Nicole, *Voyage des souverains: Inauguration du canal de Suez* (public domain, [Project Gutenberg](https://www.gutenberg.org/ebooks/53805)), kanalens linje ur [Natural Earth](https://www.naturalearthdata.com/) (public domain) och uppgifter ur Wikipedia (CC BY-SA) och [napoleon.org](https://www.napoleon.org/) (bara länkad källa). Ingen text är kopierad.
+- **Animationen av justinianska pesten 541–544** (`data/animationer/justinianska-pesten-541.json`, #4739) använder [Prokopios i H. B. Dewings översättning](https://www.gutenberg.org/ebooks/16764) (public domain), [Keller m.fl. 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6589673/) (CC BY 4.0) och Wikipedia (CC BY-SA). Ingen text är kopierad.
+- **Animationen av Marconis radiosignal över Atlanten 1901** (`data/animationer/marconis-radiosignal-over-atlanten-1901.json`, #4739) bygger på uppgifter ur Wikipedia (CC BY-SA). [The Guardian](https://www.theguardian.com/education/2001/dec/11/highereducation.news) och [Marconis Nobelföreläsning](https://www.nobelprize.org/uploads/2018/06/marconi-lecture.pdf) är bara länkade källor. Ingen text är kopierad.
+- **Animationen av Panamakanalens öppning 1914** (`data/animationer/panamakanalen-oppnas.json`, #4739) använder slussarnas klockslag ur kanalguvernörens [årsrapport 1915](https://archive.org/details/annualreportofgo1915cana) (public domain), kanalens linje ur [Natural Earth](https://www.naturalearthdata.com/) (public domain) och uppgifter ur Wikipedia (CC BY-SA). [Panama Canal Authority](https://pancanal.com/en/panama-canal-turns-90/) och [University of Florida](https://pcmc.domains.uflib.ufl.edu/historic-events/110-years-ago-this-month/) är bara länkade källor. Ingen text är kopierad.
 - **Animationen av järnvägen över USA 1863–1869** (`data/animationer/transkontinentala-jarnvagen-1869.json`, #4739) använder datum och koordinater ur Wikipedias artiklar om banan, bolagen och orterna (CC BY-SA), Sacramentos läge ur Wikidata (CC0) och uppgifterna om de kinesiska arbetarna från [National Park Service](https://www.nps.gov/gosp/learn/historyculture/chinese-labor-and-the-iron-road.htm) (public domain). Ingen text är kopierad.
 - **Animationen av Stillahavskabeln 1902** (`data/animationer/stillahavskabeln-blir-klar-1902.json`, #4739) använder datum och kabellängder som är kontrollerade mot [Telegrams Australia](https://www.telegramsaustralia.com/Forms/Overseas/Pacific%20Cable%20Board/PC%20-%20route%20&%20construction.html) (bara länkad källa) och platsernas lägen ur Wikipedia (CC BY-SA). Ingen text är kopierad.
 - **Animationen om tsunamin 365** (`data/animationer/tsunamin-365-alexandria.json`, #4739) bygger på Ammianus Marcellinus (Yonges översättning, public domain) och på restider ur Ohsumi m.fl. 2018 (CC BY-ND 4.0) och INGV, med NOAA NCEI, Pagnoni m.fl. 2015 (CC BY 3.0) och Wikipedia som stöd. Alla används bara som länkade källor; ingen text eller bild är kopierad.
@@ -545,7 +603,7 @@ Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna]
 - **Serien om slaveriets avskaffande 1793–1981** (`data/animationer/lei-aurea-1888.json`, #4739) visar händelserna i `data/events.json`. Årtalen är jämförda med lagtexter, arkiv, FN, Unesco, Europarådet och uppslagsverk, en källa per rad i `data/moments.json`. Källorna är bara länkade och ingen text är kopierad.
 - **Serien om avkoloniseringen 1945–1980** (`data/animationer/ghanas-sjalvstandighet.json`, #4739) visar händelserna i `data/events.json`. Årtalen är jämförda med amerikanska utrikesdepartementets Office of the Historian (public domain) och fyra artiklar i Store norske leksikon; antalet länder under Afrikas år kommer från Wikipedia (CC BY-SA). Källorna är bara länkade och ingen text är kopierad.
 - **Serien om kvinnlig rösträtt** (`data/animationer/kvinnlig-rostratt-nya-zeeland.json`, #4739) visar händelserna i `data/events.json`. Årtalen är jämförda med Inter-Parliamentary Unions kronologi, lagtexter från Australien (1902) och Storbritannien (1918), WyoHistory.org, Sveriges riksdag, U.S. National Archives, nippon.com och Human Rights Watch. Källorna är bara länkade och ingen text är kopierad.
-- **Serien om de olympiska spelen** (`data/animationer/olympiska-spelen.json`, #4739) visar händelserna i `data/events.json`. Årtalen är jämförda med Olympedia och Perseus Project (Tufts University). Källorna är bara länkade och ingen text är kopierad.
+- **Serien om de olympiska spelen** (`data/animationer/olympiska-spelen.json`, #4739) visar händelserna i `data/events.json`. Årtalen är jämförda med Olympedia och Perseus Project (Tufts University), och stadion i Olympia med Foundation of the Hellenic World. Källorna är bara länkade och ingen text är kopierad.
 - **Serien om fotbollen** (`data/animationer/forsta-landskampen-i-fotboll.json`, #4739) visar händelserna i `data/events.json`. Årtalen är jämförda med West of Scotland Cricket Club, RSSSF och Al Jazeera. Källorna är bara länkade och ingen text är kopierad.
 - **Serien om mynten** (`data/animationer/lydiska-mynt.json`, #4739) visar händelserna i `data/events.json`. Årtalen är jämförda med Sardisexpeditionen, British Museum, Seton Hall University, Slovakiska nationalmuseets årsbok, Smarthistory, Vincent West, Treccani, Münzkabinett i Berlin, Reserve Bank of India och Kunsthistorisches Museum. Källorna är bara länkade och ingen text är kopierad.
 - **Serien om filmen** (`data/animationer/lumiere-forsta-betalda-filmvisning.json`, #4739) visar händelserna i `data/events.json`. Årtalen är jämförda med Herodote.net, CGTN, State Library Victoria, Ca’ Foscari i Venedig, Cartoon Research, SatyajitRay.org, Il Cinema Ritrovato, Prishtina Insight, RTP och BUALA. Källorna är bara länkade och ingen text är kopierad.
@@ -564,7 +622,7 @@ Se också [licenssammanställningen](CONTENT-LICENSE.md), [tredjepartsnotiserna]
 - **Turen om Mogulrikets fall** (`data/turer/mogulriket-fall.json`, del av #531) är egna korta sammanfattningar av Wikipedias artiklar [Deccan wars](https://en.wikipedia.org/wiki/Deccan_wars), [Aurangzeb](https://en.wikipedia.org/wiki/Aurangzeb), [Decline of the Mughal Empire](https://en.wikipedia.org/wiki/Decline_of_the_Mughal_Empire), [Nader Shah's invasion of India](https://en.wikipedia.org/wiki/Nader_Shah%27s_invasion_of_India), [Battle of Buxar](https://en.wikipedia.org/wiki/Battle_of_Buxar), [Shah Alam II](https://en.wikipedia.org/wiki/Shah_Alam_II), [Bahadur Shah II](https://en.wikipedia.org/wiki/Bahadur_Shah_II) och [Mughal Empire](https://en.wikipedia.org/wiki/Mughal_Empire) (CC BY-SA, öppnade 2026-12-19) samt de redan kontrollerade händelserna om Plassey, tredje slaget vid Panipat och belägringen av Delhi 1857. Där artiklarna är oense om år eller datum står det öppet i texten. Ingen text är kopierad.
 - **Turen om Mingdynastins fall** (`data/turer/ming-fall.json`, del av #531) är egna korta sammanfattningar av Wikipedias artiklar [Ming dynasty](https://en.wikipedia.org/wiki/Ming_dynasty), [Tumu Crisis](https://en.wikipedia.org/wiki/Tumu_Crisis), [Chongzhen Emperor](https://en.wikipedia.org/wiki/Chongzhen_Emperor), [Late Ming peasant rebellions](https://en.wikipedia.org/wiki/Late_Ming_peasant_rebellions), [Transition from Ming to Qing](https://en.wikipedia.org/wiki/Transition_from_Ming_to_Qing), [Battle of Shanhai Pass](https://en.wikipedia.org/wiki/Battle_of_Shanhai_Pass), [Southern Ming](https://en.wikipedia.org/wiki/Southern_Ming), [Little Ice Age](https://en.wikipedia.org/wiki/Little_Ice_Age) och [The General Crisis](https://en.wikipedia.org/wiki/The_General_Crisis) (CC BY-SA, öppnade 2026-12-19) samt de redan kontrollerade händelserna om Imjin-kriget, torkan i Shaanxi 1627, Qingdynastin i Peking och Tungningriket. Ingen text är kopierad.
 - **Turen om Abbasidkalifatets fall** (`data/turer/abbasidkalifatet-fall.json`, del av #531) är egna korta sammanfattningar av Wikipedias artiklar [Abbasid Caliphate](https://en.wikipedia.org/wiki/Abbasid_Caliphate), [Fourth Fitna](https://en.wikipedia.org/wiki/Fourth_Fitna), [Anarchy at Samarra](https://en.wikipedia.org/wiki/Anarchy_at_Samarra), [Zanj Rebellion](https://en.wikipedia.org/wiki/Zanj_Rebellion), [Buyid dynasty](https://en.wikipedia.org/wiki/Buyid_dynasty), [Seljuk Empire](https://en.wikipedia.org/wiki/Seljuk_Empire), [Al-Nasir](https://en.wikipedia.org/wiki/Al-Nasir) och [Siege of Baghdad (1258)](https://en.wikipedia.org/wiki/Siege_of_Baghdad) (CC BY-SA, öppnade 2026-12-19). Ingen text är kopierad, och de är bara länkade. Turen når högst `source-checked`.
-- **Missuppfattningarna** (`data/missuppfattningar.json`, #838) är egna korta sammanfattningar av Wikipedias artiklar (CC BY-SA). Posterna på nivån `two-sources` är dessutom kontrollerade mot en andra källa: NASA (public domain), HISTORY, Smithsonian Magazine, Snopes, Mount Vernon och National Post. De är bara länkade, ingen text är kopierad, och de står i källregistret med licensen "bara länkad".
+- **Missuppfattningarna** (`data/missuppfattningar.json`, #838) är egna korta sammanfattningar av Wikipedias artiklar (CC BY-SA). Posterna på nivån `two-sources` är dessutom kontrollerade mot en andra källa: NASA (public domain), HISTORY, Smithsonian Magazine, Snopes, Mount Vernon och National Post. Posten om pestdoktorn bygger på Universität Münster, The BS Historian och sammanfattningen av Mattie 2023. De är bara länkade, ingen text är kopierad, och de står i källregistret med licensen "bara länkad".
 - **Grönlands historia** (platser-piloten, #579) är kontrollerad mot Lex (Den Store Danske och Trap Grønland, [lex.dk](https://lex.dk/)), [Store norske leksikon](https://snl.no/) och Internationella domstolens arkiv över Fasta mellanfolkliga domstolens domar ([icj-cij.org](https://icj-cij.org/pcij-series-ab)). De är bara länkade källor, även de Lex-artiklar som är märkta CC BY-SA, och ingen text är kopierad; sammanfattningarna är egna.
 - **Finlands landskort** (#1809) bygger på engelska Wikipedia (CC BY-SA), med koordinater ur Wikipedia, och på [Store norske leksikon](https://snl.no/) som andra källa; Store norske leksikon är bara länkad källa (begränsad återanvändning), och ingen text är kopierad. Flaggan är Wikimedia Commons fil (public domain).
 - **Estlands landskort** (#1811) bygger på engelska Wikipedia (CC BY-SA), med koordinater ur Wikipedia, och på [Store norske leksikon](https://snl.no/) som andra källa; Store norske leksikon är bara länkad källa (begränsad återanvändning), och ingen text är kopierad. Flaggan är Wikimedia Commons fil (public domain).

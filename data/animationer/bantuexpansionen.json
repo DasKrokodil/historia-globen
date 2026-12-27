@@ -47,9 +47,11 @@
       1.35
     ]
   ],
+  "figure": {"form": "dimple-pot", "at": [-2, 30.5], "from": -549},
   "places": [
     {
       "row": 0,
+      "dySmall": -52,
       "name": {
         "sv": "Kamerun och Nigeria",
         "en": "Cameroon and Nigeria",
@@ -69,6 +71,7 @@
     },
     {
       "row": 1,
+      "side": "west",
       "name": {
         "sv": "Regnskogen",
         "en": "The rainforest",

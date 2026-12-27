@@ -1,0 +1,40 @@
+{
+ "nyckel": "p9-samtidighetsteatern",
+ "titel": "Samtidighetsteatern",
+ "mening": "Ett tema i taget visas som en scen med två till fyra rutor där appens egna figurer och animationer spelar upp det som hände samtidigt, och en liten glob visar var.",
+ "det_vilda": "Tidslinjen och årtalsvalet är borta helt: ingen kan dra, skriva eller hoppa till ett år, tiden är något man tittar på. Globen krymper till en cirkel på 84 px. En automatisk regissör bygger scener ur data (kurerade samband först, annars händelser med bild inom ett öppet tidsfönster).",
+ "forsvinner": [
+  "Lagermenyn med 22 kartlager",
+  "De 8 förvalen",
+  "Temalistan som egen meny och ca 30 kategoriknappar (ett temaval i stället)",
+  "Turerna som egen toppknapp (33 turer)",
+  "Lektionsläget som eget läge",
+  "Tidslinjen med ca 4000 markörer, Hoppa till år och de sju tidsstegsknapparna",
+  "Händelsemarkörer, kluster och Samtidigt-bågarna på globen",
+  "Fokusläge, tidsintervall, Jämför två år, Gammal karta/Upptäcktsvyn och Platt vy som lägen",
+  "Faktarutan som separat panel (rutans text + ett källark)",
+  "Huvudmenyn med 19 poster från startskärmen (inte omdesignad)",
+  "Provlägesbegreppet: figurer och animationer blir standard",
+  "Sökflikarna (11 st) blir ett fält",
+  "Globen som huvudvy med dra-, zoom- och vridgester"
+ ],
+ "tryck": {
+  "hastings": 3,
+  "samtidighet": 1,
+  "tema": 4
+ },
+ "kontroller_start_mobil": 5,
+ "fri_yta_procent": 69.1,
+ "mb": 11.48,
+ "risker": [
+  "Prestanda: 4-5 WebGL-kontexter och egna 4096x2048-kartor per ruta; mätt bara i programvaru-GL, ingen riktig telefon",
+  "Menyn med Hjälp, Lärare, Inställningar, Integritet, Förslag, Om är inte designad",
+  "Prototypen är bara svenskspråkig; fyra språk och tilltal ogjort",
+  "Fokusfälla i arken och Tillbaka-knappen är inte lösta (fas 2 plats 1 och 3)",
+  "Automatisk uppspelning avancerar medan man läser (fas 2 plats 10)",
+  "Regissörens automatiska urval kan ställa ihop händelser som är samtida men inte historiskt meningsfulla; en historiker måste granska regeln",
+  "Teman täcker bara ca 21 % av händelserna och många händelser saknar figur/animation (Plats-rutor är tråkiga); Saknas-listan blir förutsättning",
+  "Figurerna läses fortfarande som modeller snarare än människor och djur; mer människolikt kräver konstnär eller mycket kod",
+  "Tid som egen axel försvinner: ingen väg till ett valfritt år"
+ ]
+}

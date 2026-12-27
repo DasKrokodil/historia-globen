@@ -1,16 +1,24 @@
-// Animationen spridning (#4739): en sjukdom som når plats efter plats. Varje rad i track är en plats, månaden då källan säger att den nåddes och, bara när
-// källan anger det, raden den kom ifrån. Skenet runt en plats har ingen kant och visar inte hur långt smittan nådde. Den streckade bågen går i luften:
-// den visar varifrån smittan kom, inte vägen. Ett föreslaget ursprung är en tom ring. Scenen är till för katastrofer: inga siffror över döda och inget som blinkar.
+// Animationen spridning (#4739, #4964): en sjukdom eller en uppfinning som når plats efter plats. Varje rad i track är en plats, månaden då källan säger att den nåddes och, bara när
+// källan anger det, raden den kom ifrån. Skenet runt en plats har ingen kant och visar inte hur långt den nådde. Den streckade bågen går i luften:
+// den visar varifrån den kom, inte vägen. Ett föreslaget ursprung är en tom ring. För katastrofer: inga siffror över döda. Inget blinkar. Har platsen time i places visar skylten den texten, för ett spann eller cirka.
 import { THREE, R, latLonToVec3 } from '../globe.js';
+import { stillByggnad } from '../figurer-minnen.js';
 import { t as text } from '../model.js';
 import { LANG, ui } from '../i18n.js';
+import { figur, harFigur, stall } from '../figurer-rymd-och-teknik.js';
+import { pestdoktorn } from '../figurer-pestdoktorn.js';
+import { serierA } from '../figurer-serier-a.js';
+import { verk } from '../figurer-verk.js';
+import { omgang8 } from '../figurer-omgang8.js';
 import { mjuk, timmeVid, tidForTimme, storcirkel, vinkel, bitarUtanDatumlinje } from './bana.js';
 
 const TON = 700, LINJE = 900; // millisekunder: så länge tonar en plats fram, och så länge växer bågen dit
 const NARA = 0.065; // radianer: så nära får en daterad skylt ersätta skylten för ett föreslaget ursprung
+// Figurer i andra figurfiler som scenen också får visa. Papperet flyttas fram, för figuren lutar här och ramarna längst bak hamnar annars i klotet
+const UR_ANDRA = { ...pestdoktorn, 'wooden-press': serierA()['wooden-press'], 'hyperlink-screen': verk['hyperlink-screen'], 'paper-sheets': fig => { const g = new THREE.Group(); g.position.set(0, 0.14, 0.42); fig.add(g); omgang8['paper-sheets'](g); } };
 const SKEN = 0.06, STRECK = 0.03; // skenets radie och ett strecks längd, i radianer (samma för alla platser)
 
-export function skapa({ globe, grupp, post, farg, etikett, smal }) {
+export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
   const tr = post.track, k = Object.fromEntries(tr.columns.map((c, i) => [c, i])), [startar, startman] = tr.start.split('-').map(Number);
   const platser = tr.rows.map(r => ({ at: [r[k.lon], r[k.lat]], fran: tr.rows[r[k.from]] && [tr.rows[r[k.from]][k.lon], tr.rows[r[k.from]][k.lat]], forslag: r[k.proposed] === 1,
     ms: tidForTimme(post.steps, r[k.month], 'month'), manad: r[k.month], precision: r[k.precision] }));
@@ -57,35 +65,53 @@ export function skapa({ globe, grupp, post, farg, etikett, smal }) {
     });
     return { p, sken, bage };
   });
+  // 3D-figuren (#4904), när händelsens fält figure har en: den står stilla vid händelsens plats och tonas fram när texten kommer dit
+  const e = data.byId[post.event], fig = Object.hasOwn(UR_ANDRA, e.figure ?? '') ? figur(e.figure, { bygg: UR_ANDRA[e.figure] }) : harFigur(e.figure) ? figur(e.figure) : null, [flon, flat] = e.location.coordinates, figMs = post.steps.find(s => s.event === post.event)?.at ?? 0;
+  const figPlats = fig && platser.find(p => vinkel(p.at, [flon, flat]) < 0.01); // platsens skylt står under figuren
+  // På smal skärm får skylten för platsen före plats för figurens skylt bara tills nästa steg börjar
+  const forre = figPlats && platser[tr.rows[platser.indexOf(figPlats)][k.from]], nasta = post.steps.find(s => s.at > figMs)?.at ?? Infinity;
+  if (fig) grupp.add(fig);
   const skyltar = tr.places.map(s => {
     const p = platser[s.row];
-    return { p, sen: s.reveal === 'reached', bred: !!s.wide, lapp: etikett(p.at, text(s.name), p.forslag ? null : nar(p, smal()), { dx: (smal() && s.sideSmall ? s.sideSmall : s.side) === 'west' ? -12 : 12, dy: s.dy ?? -14, ungefar: false, overst: true }) };
+    return { p, sen: s.reveal === 'reached', bred: !!s.wide, lapp: etikett(p.at, text(s.name), p.forslag ? null : s.time ? text(s.time) : nar(p, smal()), { dx: (smal() && s.sideSmall ? s.sideSmall : s.side) === 'west' ? -12 : 12, dy: p === figPlats ? 24 : s.dy ?? -14, ungefar: false, overst: true }) };
   });
   const forsta = Math.min(...platser.filter(p => !p.forslag).map(p => p.ms)); // i smal skärm lämnar de föreslagna ursprungen plats när sjukdomen är daterad
   // Platserna utan skylt får bara en prick
   const prickar = platser.flatMap((p, i) => (p.forslag || tr.places.some(s => s.row === i) ? [] : [{ p, lapp: etikett(p.at, '', null, { overst: true }) }]));
   for (const { p, lapp } of [...skyltar, ...prickar]) if (p.forslag) lapp.tack(true);
 
+  /** Kameran glider mellan lägena i track.camera: [månad, latitud, longitud, zoom]. */
+  const kamera = ms => {
+    const m = timmeVid(post.steps, ms, 'month'), c = tr.camera, i = Math.max(0, c.findLastIndex(r => r[0] <= m)), a = c[i], b = c[i + 1] ?? a, del = b === a ? 0 : mjuk(a[0], b[0], m);
+    const lo = a[2] + ((b[2] - a[2] + 540) % 360 - 180) * del, [, la, , zoom] = a.map((x, j) => x + (b[j] - x) * del);
+    return { lat: la, lon: lo, zoom: zoom * (smal() ? 0.9 : 1), utanMarkorer: true };
+  };
+  let ritad = 0; // tiden som visas, så att figuren (#4904) står rakt mot kameran när den glider
+  const stilla = tr.figure && stillByggnad({ globe, grupp, form: tr.figure.form, at: [tr.figure.at[1], tr.figure.at[0]], kamera: () => kamera(ritad), smal }), stillaMs = tr.figure?.from === undefined ? 0 : tidForTimme(post.steps, tr.figure.from, 'month');
+
   return {
-    egenKlocka: true, utanSken: true, utanKort: true,
-    platser: [...tr.places].sort((a, b) => platser[a.row].manad - platser[b.row].manad).map(s => (platser[s.row].forslag ? ui('animation.proposed', { place: text(s.name) }) : `${text(s.name)} ${nar(platser[s.row])}`)).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
+    egenKlocka: true, utanSken: true, utanKort: true, kortRuta: !post.tragedy, // katastrofernas bildtext står alltid öppen
+    platser: [...tr.places].sort((a, b) => platser[a.row].manad - platser[b.row].manad).map(s => (platser[s.row].forslag ? ui('animation.proposed', { place: text(s.name) }) : `${text(s.name)} ${s.time ? text(s.time) : nar(platser[s.row])}`)).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
     rita(ms) {
+      ritad = ms;
+      stilla?.(ms >= stillaMs);
       for (const { p, sken, bage, ring } of delar) {
         if (ring) { ring.scale.setScalar(8 * globe._pxWorld()); for (const m of ring.children) m.material.opacity = mjuk(p.ms - 1, p.ms + TON, ms); continue; }
         sken.material.uniforms.u.value = mjuk(p.ms, p.ms + TON, ms);
         if (bage) for (const m of bage) m.material.uniforms.u.value = ms >= post.duration ? 1 : mjuk(p.ms - LINJE, p.ms, ms);
       }
-      for (const { p, lapp, sen, bred } of skyltar) { lapp.skylt(!(smal() && (bred || (p.forslag && ms > forsta))) && !(p.forslag && skyltar.some(o => !o.p.forslag && ms >= o.p.ms && vinkel(o.p.at, p.at) < NARA))); lapp.visa(!sen || ms >= p.ms); lapp.tand(ms >= p.ms); }
+      for (const { p, lapp, sen, bred } of skyltar) { lapp.skylt(!(smal() && (bred || (forre && p === forre && ms >= nasta) || (p.forslag && ms > forsta))) && !(p.forslag && skyltar.some(o => !o.p.forslag && ms >= o.p.ms && vinkel(o.p.at, p.at) < NARA))); lapp.visa(!sen || ms >= p.ms); lapp.tand(ms >= p.ms); }
       for (const { p, lapp } of prickar) { lapp.visa(ms >= p.ms); lapp.tand(ms >= p.ms); }
+      if (fig) {
+        const k = kamera(ms), uppat = latLonToVec3(k.lat + 90, k.lon).normalize();
+        stall(fig, latLonToVec3(flat, flon, R * 1.004), uppat, (smal() ? 40 : 54) * globe._pxWorld(), 0.1); fig.tona(mjuk(figMs, figMs + TON, ms));
+      }
       const m = timmeVid(post.steps, ms, 'month');
       return lang ? String(datum(m).getUTCFullYear()) : manadsnamn.format(datum(m));
     },
-    /** Kameran glider mellan lägena i track.camera: [månad, latitud, longitud, zoom]. */
-    kamera(ms) {
-      const m = timmeVid(post.steps, ms, 'month'), c = tr.camera, i = Math.max(0, c.findLastIndex(r => r[0] <= m)), a = c[i], b = c[i + 1] ?? a, del = b === a ? 0 : mjuk(a[0], b[0], m);
-      const lo = a[2] + ((b[2] - a[2] + 540) % 360 - 180) * del, [, la, , zoom] = a.map((x, j) => x + (b[j] - x) * del);
-      return { lat: la, lon: lo, zoom: zoom * (smal() ? 0.9 : 1), utanMarkorer: true };
-    },
+    kamera,
+    figurer: stilla ? () => (stilla.synlig() ? stilla.punkter() : []) : undefined,
+    figurText: stilla && ui(`animation.figure.${tr.figure.form}`),
     platt(ctx, W, H, u) {
       const x = lo => (lo + 180) / 360 * W, y = la => (90 - la) / 180 * H, [r, g, b] = farg('--ice-edge').getStyle().match(/\d+/g);
       for (const { p, sken } of delar) if (sken) {

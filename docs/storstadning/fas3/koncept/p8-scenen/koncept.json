@@ -1,0 +1,82 @@
+{
+ "nyckel": "p8-scenen",
+ "titel": "Scenen",
+ "mening": "Varje händelse är en liten levande scen med figurer och rörelse, ett tema är en föreställning i akter, och samtidighet är två scener sida vid sida; globen krymper till en nål.",
+ "det_vilda": "Du kan varken snurra på globen eller dra i tiden: ingen tidslinje och ingen karta att dra i. Globen är en 64 px nål och scenens golv, du är publik, och föreställningen (ett tema) spelar sig själv, en akt i taget.",
+ "forsvinner": [
+  "Tidslinjen och alla åtta sätten att ändra tid (reglage, årtalsruta, -100...+100, Spela 25 år/s, Hoppa till år, tidsintervall, Jämför två tider)",
+  "Globen som man snurrar, zoomar och nyper i, Platt karta/Platt vy och regionvyn",
+  "Lager-panelen (22 kartlager), Behåll mina lager, Gammal karta och Upptäcktsresor",
+  "De 8 förvalen",
+  "De cirka 30 kategoriknapparna i två paneler",
+  "Teman som egen lista, de 33 turerna som egen toppknapp, fokusläget för korta krig",
+  "Lektionsläget och de 21 lektionerna",
+  "Menyn (19 poster i 5 grupper), menygruppen Visa, Hjälp och Inställningar som egna ytor",
+  "De elva Sök-flikarna (ersatta av ett sökfält i samma ruta som temavalet)",
+  "Faktarutan med 16 tidsåldersskinn, Visste du?-kortet, Överraska mig och Dagens fråga",
+  "Markörer, kluster, klusterlistan, händelsernas sken och puls på globen",
+  "Riken-, religions- och gränslagren, Följ/Fokus och Samtidigt-panelen som egen lista",
+  "Spel, Quiz, Gissa, Tidsresenär, affisch och jordens läge",
+  "Sidhuvudets sex knappar och Börja här-bubblan"
+ ],
+ "tryck": {
+  "hastings": 3,
+  "samtidighet": 3,
+  "tema": 2
+ },
+ "tryck_dagens": {
+  "hastings": 9,
+  "samtidighet": 4,
+  "tema": 4
+ },
+ "kontroller_start_mobil": 5,
+ "kontroller_start_mobil_dagens": 33,
+ "fri_yta_procent": 69,
+ "fri_yta_procent_dator": 73.4,
+ "mb": 11.84,
+ "tackning": {
+  "handelser_med_scen": 590,
+  "handelser_totalt": 4366,
+  "andel_procent": 13.5,
+  "animationer_korda_utan_fel": "126 av 126",
+  "figurer_byggda_utan_fel": "464 av 464"
+ },
+ "golv": {
+  "sidoscroll_400": false,
+  "sidoscroll_320x568": false,
+  "sidoscroll_844x390": false,
+  "minsta_text_px": 13,
+  "tangentbord": "Tab i ordning, genvagar t k s piltangenter Esc, native dialog med fokusfalla",
+  "minskad_rorelse": "slutbild direkt"
+ },
+ "risker": [
+  "Bara 13,5 % av händelserna har en scen; sökning landar ofta i en tom scen och 9 av 22 teman har färre än 5 scener",
+  "Tiden är borta: ingen kan hoppa till ett år eller jämföra två tider, och kritiken (k11) kräver tid som egen axel",
+  "Lärarna förlorar lektionsläget, lektionerna och elevlänkarna",
+  "Figurerna är manekänger (släta ansikten, stela poser, ingen egen rörelse) och måste bli mer människolika och levande: konstnärligt arbete 8-15 dagar för en liten uppsättning",
+  "Bildfrekvens och minne på riktig telefon är obedömda (programvaru-GL); Samtidigt kör två Globe med egna texturer",
+  "Temaintron och urvalsreservationerna saknas i prototypen; Tillbaka-knappen lämnar sidan (replaceState); laddvikten blev inte lägre (11,84 MB)"
+ ],
+ "bygge_dagar_kod": "20-25",
+ "bevis": [
+  "p8-scenen-figur-lindisfarne-mobil.png",
+  "p8-scenen-figur-terrakottaarmen-mobil.png",
+  "p8-scenen-figur-zulukrigare-mobil.png",
+  "p8-scenen-hastings-kalla-dator.png",
+  "p8-scenen-hastings-kalla-mobil.png",
+  "p8-scenen-hastings-scen-dator.png",
+  "p8-scenen-hastings-scen-mobil.png",
+  "p8-scenen-samtidigt-dator.png",
+  "p8-scenen-samtidigt-kalla-dator.png",
+  "p8-scenen-samtidigt-kalla-mobil.png",
+  "p8-scenen-samtidigt-mobil.png",
+  "p8-scenen-start-dator.png",
+  "p8-scenen-start-mobil.png",
+  "p8-scenen-tema-akt1-dator.png",
+  "p8-scenen-tema-akt1-mobil.png",
+  "p8-scenen-tema-akt7-dator.png",
+  "p8-scenen-tema-akt7-mobil.png",
+  "p8-scenen-tema-slut-dator.png",
+  "p8-scenen-tema-slut-mobil.png"
+ ]
+}

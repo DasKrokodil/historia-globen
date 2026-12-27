@@ -4,6 +4,7 @@
 // illustration; hur tätt de kommer följer peak i track: första, tätaste och sista minuten. Inget blinkar: varje streck glider och tonar ut.
 import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text } from '../model.js';
+import { stjarna3d } from '../figurer-himmel.js';
 import { kameraKurva, kl, klockslag, mjuk, radVid, skurtid } from './bana.js';
 
 const [MINUT, LAT, LON, SOLLAT, SOLLON] = [0, 1, 2, 3, 4]; // kolumnerna i track
@@ -61,6 +62,12 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
   };
   kvar.forEach((m, i) => lagg(star, i, m, 0, LANGD(i), BREDD * 0.8));
 
+  // Olmsted skiljer på streck och stora eldklot med spår: ungefär var femtionde meteor ritas som en 3D-figur som faller långsammare
+  const franPlatser = ({ p }) => tr.places.every(q => p.angleTo(latLonToVec3(q.point[0], q.point[1], 1)) > 0.12); // eldkloten ska inte förväxlas med platsernas prickar
+  const stora = meteorer.filter(franPlatser).filter((_, i) => i % 50 === 25).map(m => ({ ...m, fig: stjarna3d({ radie: smal() ? 0.021 : 0.017, langd: 0.4 }) })), sista5 = kvar.filter(franPlatser).filter((_, i) => i % 10 === 5).map(m => ({ ...m, fig: stjarna3d({ radie: smal() ? 0.021 : 0.017, langd: 0.4 }) }));
+  grupp.add(...stora.map(s => s.fig), ...sista5.map(s => s.fig));
+  const lyft = ({ p, fran }, d) => P.copy(p).multiplyScalar(YTA + 0.012).addScaledVector(fran, d);
+
   const platser = tr.places.map(({ name, point: [lat, lon, minut], side, dy }) => ({ minut, namn: name, lapp: etikett([lon, lat], text(name), '', { dx: side === 'west' ? -12 : 12, dy: dy ?? -14 }) }));
 
   return {
@@ -74,6 +81,8 @@ export function skapa({ grupp, post, farg, etikett, smal }) {
       });
       faller.instanceMatrix.needsUpdate = true;
       star.material.opacity = 0.75 * mjuk(SLUT - 200, SLUT + 1200, ms); star.visible = ms > SLUT - 200;
+      for (const s of stora) { const u = (ms - s.ms) / (FALL * 2.6); s.fig.flytta(lyft(s, 0.42 * (1 - u)), s.fran, u > 0 && u < 1 ? mjuk(0, 0.2, u) * (1 - mjuk(0.75, 1, u)) : 0); }
+      for (const s of sista5) s.fig.flytta(lyft(s, 0), s.fran, mjuk(SLUT - 200, SLUT + 1200, ms));
       platser.forEach(p => p.lapp.tand(minut >= p.minut));
       return klockslag(Math.floor(minut / 5) * 5);
     },

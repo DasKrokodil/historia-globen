@@ -1,0 +1,20 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Timmar från måndagen den 17 augusti 1807 kl. 13 lokal tid i New York (start är skriven som om den vore UTC, så att klockan visar rätt datum). Tiderna är Fultons brev i Dickinson, Robert Fulton: Engineer and Artist, kapitel 9 (öppnad 2026-12-25): framme vid Clermont, kansler Livingstons gods, kl. 13 på tisdagen (24 timmar, 110 miles), avfärd onsdag kl. 9 och framme i Albany kl. 17 (8 timmar, 40 miles). Tillbaka: avfärd torsdag kl. 9, Clermont kl. 18, avfärd kl. 19 och New York fredag kl. 16 (30 timmar). Återresan visas inte, bara dess timmar. Vinden låg emot åt båda hållen. En passagerare anger avgången till strax efter kl. 9 och ankomsten till Albany till omkring kl. 17. Platserna: New York är händelsens punkt, Clermont är Wikipedias läge för Clermont State Historic Site och Albany Wikipedias läge för staden. Linjen är rak mellan dem; Hudsonflodens lopp är inte ritat.",
+  "columns": ["figure", "hour", "lat", "lon"],
+  "source": "dickinson-fulton-kap-9",
+  "start": "1807-08-17T13:00Z",
+  "figures": ["paddle-steamer"],
+  "frame": [-75.1, 40.45, -72.7, 42.95],
+  "places": [
+    {"row": 0, "name": {"sv": "New York", "en": "New York", "de": "New York", "es": "Nueva York", "fr": "New York"}},
+    {"row": 1, "side": "west", "name": {"sv": "Clermont", "en": "Clermont", "de": "Clermont", "es": "Clermont", "fr": "Clermont"}},
+    {"row": 3, "side": "west", "name": {"sv": "Albany", "en": "Albany", "de": "Albany", "es": "Albany", "fr": "Albany"}}
+  ],
+  "rows": [
+    [0, 0, 40.7128, -74.0061],
+    [0, 24, 42.0858, -73.9194],
+    [0, 44, 42.0858, -73.9194],
+    [0, 52, 42.6525, -73.7572]
+  ]
+}

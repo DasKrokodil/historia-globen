@@ -12,6 +12,7 @@
     [8, 16, -20, 1.0],
     [10, 11, -31, 0.9]
   ],
+  "figure": {"form": "flu-virus", "at": [-36, -33], "from": 8},
   "places": [
     {"row": 0, "side": "west", "dy": 30, "name": {"sv": "Norra Kina?", "en": "Northern China?", "de": "Nordchina?", "es": "¿Norte de China?", "fr": "Nord de la Chine ?"}},
     {"row": 1, "wide": true, "name": {"sv": "Österrike?", "en": "Austria?", "de": "Österreich?", "es": "¿Austria?", "fr": "Autriche ?"}},
@@ -24,7 +25,7 @@
     {"row": 11, "dy": 24, "reveal": "reached", "wide": true, "name": {"sv": "Boston", "en": "Boston", "de": "Boston", "es": "Boston", "fr": "Boston"}},
     {"row": 12, "side": "west", "reveal": "reached", "name": {"sv": "Freetown", "en": "Freetown", "de": "Freetown", "es": "Freetown", "fr": "Freetown"}},
     {"row": 13, "reveal": "reached", "name": {"sv": "Sydafrika", "en": "South Africa", "de": "Südafrika", "es": "Sudáfrica", "fr": "Afrique du Sud"}},
-    {"row": 14, "reveal": "reached", "name": {"sv": "Lima", "en": "Lima", "de": "Lima", "es": "Lima", "fr": "Lima"}},
+    {"row": 14, "sideSmall": "west", "dySmall": 30, "reveal": "reached", "name": {"sv": "Lima", "en": "Lima", "de": "Lima", "es": "Lima", "fr": "Lima"}},
     {"row": 15, "reveal": "reached", "name": {"sv": "Nairobi", "en": "Nairobi", "de": "Nairobi", "es": "Nairobi", "fr": "Nairobi"}}
   ],
   "rows": [

@@ -1,7 +1,7 @@
 // Fokustypen tema (#398): ett namngivet urval av händelser, valt med en händelselista (data/teman.json).
 // Temats linjer (#3465) räknas ur route.event mot temats händelser (js/theme-lines.js); temat visar dem i full styrka och dämpar övriga
 // linjer (js/layers/lines.js, emphasis) tills besökaren väljer Visa alla linjer i temakortet.
-import { loadThemes, loadRoutes, loadSpecies, loadSpeciesReference, loadEventDetails, t, isVisibleReview } from '../model.js';
+import { loadThemes, loadRoutes, loadSpecies, loadSpeciesReference, loadEventDetails, loadSources, t, isVisibleReview } from '../model.js';
 import { MIN_YEAR, MAX_YEAR } from '../state.js';
 import { clampYear } from '../year-clamp.js';
 import { PREHISTORY_SCALE } from '../time-scale.js';
@@ -172,7 +172,9 @@ export function entry(app) {
     selectsBy: 'events',
     empty: { year: 'theme.emptyYear', next: 'theme.emptyYearNext' },
     async load(id) {
-      const theme = (await loadThemes()).find(x => x.id === id);
+      // Källregistret laddas först nu: temakortets källrad ritas vid första visningen, inte först när en händelse har öppnats (#5052, F-21)
+      const [themes] = await Promise.all([loadThemes(), loadSources().catch(err => console.warn(err))]);
+      const theme = themes.find(x => x.id === id);
       if (theme?.species) return loadSpeciesTheme(theme);
       const evs = theme ? visible(theme) : [];
       // Saknas alla händelser börjar inget tema

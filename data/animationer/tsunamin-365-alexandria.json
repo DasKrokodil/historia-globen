@@ -9,10 +9,7 @@
   "medium": "sea",
   "quiet": true,
   "hours": 1.8,
-  "play": [
-    4600,
-    13000
-  ],
+  "play": [5400, 13800],
   "iso": 0.5,
   "stop": [
     [

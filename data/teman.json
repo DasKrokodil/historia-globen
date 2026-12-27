@@ -228,7 +228,9 @@
         "eichmannrattegangen-1961",
         "frankfurter-auschwitzrattegangen-1963"
       ],
-      "sources": [],
+      "sources": [
+        "wp-aktion-t4"
+      ],
       "review": "source-checked"
     },
     {
@@ -241,11 +243,11 @@
         "fr": "Personnages"
       },
       "intro": {
-        "sv": "Ett urval av 148 personer ur världshistorien, från Tutankhamon till Michael Jackson. Varje person syns med sitt liv, från födelse till död, på platsen där livsverket gjordes eller där personen föddes. Personerna visas bara i det här temat. Några årtal är osäkra.",
-        "en": "A selection of 148 people from world history, from Tutankhamun to Michael Jackson. Each person is shown with their life, from birth to death, at the place where their life’s work was done or where they were born. The people are shown only in this theme. Some dates are uncertain.",
-        "de": "Eine Auswahl von 148 Personen der Weltgeschichte, von Tutanchamun bis Michael Jackson. Jede Person erscheint mit ihrem Leben von der Geburt bis zum Tod, an dem Ort, an dem ihr Lebenswerk entstand oder an dem sie geboren wurde. Die Personen werden nur in diesem Thema gezeigt. Einige Jahreszahlen sind unsicher.",
-        "es": "Una selección de 148 personas de la historia universal, de Tutankamón a Michael Jackson. Cada persona aparece con su vida, del nacimiento a la muerte, en el lugar donde realizó la obra de su vida o donde nació. Las personas solo se muestran en este tema. Algunas fechas son inciertas.",
-        "fr": "Une sélection de 148 personnages de l’histoire mondiale, de Toutânkhamon à Michael Jackson. Chaque personne est représentée sur la durée de sa vie, de sa naissance à sa mort, à l’endroit où elle a accompli l’œuvre de sa vie ou là où elle est née. Les personnages ne sont montrés que dans ce thème. Certaines dates sont incertaines."
+        "sv": "Ett urval av 148 personer ur världshistorien, från Hatshepsut till Michael Jackson. Varje person syns med sitt liv, från födelse till död, på platsen där livsverket gjordes eller där personen föddes. Personerna visas bara i det här temat. Några årtal är osäkra.",
+        "en": "A selection of 148 people from world history, from Hatshepsut to Michael Jackson. Each person is shown with their life, from birth to death, at the place where their life’s work was done or where they were born. The people are shown only in this theme. Some dates are uncertain.",
+        "de": "Eine Auswahl von 148 Personen der Weltgeschichte, von Hatshepsut bis Michael Jackson. Jede Person erscheint mit ihrem Leben von der Geburt bis zum Tod, an dem Ort, an dem ihr Lebenswerk entstand oder an dem sie geboren wurde. Die Personen werden nur in diesem Thema gezeigt. Einige Jahreszahlen sind unsicher.",
+        "es": "Una selección de 148 personas de la historia universal, de Hatshepsut a Michael Jackson. Cada persona aparece con su vida, del nacimiento a la muerte, en el lugar donde realizó la obra de su vida o donde nació. Las personas solo se muestran en este tema. Algunas fechas son inciertas.",
+        "fr": "Une sélection de 148 personnages de l’histoire mondiale, de Hatshepsut à Michael Jackson. Chaque personne est représentée sur la durée de sa vie, de sa naissance à sa mort, à l’endroit où elle a accompli l’œuvre de sa vie ou là où elle est née. Les personnages ne sont montrés que dans ce thème. Certaines dates sont incertaines."
       },
       "events": [
         "person-tutankhamon",
@@ -932,7 +934,13 @@
         "murchisonmeteoriten-faller",
         "tjeljabinskmeteoren-2013"
       ],
-      "sources": [],
+      "sources": [
+        "nasa-espenak-sehistory",
+        "nasa-espenak-se-1801-1900",
+        "chandra-sn-1006",
+        "jpl-fireball-2013",
+        "wp-1769-transit-of-venus-tahiti"
+      ],
       "review": "source-checked"
     },
     {
@@ -1095,7 +1103,22 @@
         "ceebu-jen-unesco-2021",
         "durga-puja-unesco-2021",
         "soup-joumou-unesco-2021",
-        "matariki-helgdag-2022"
+        "matariki-helgdag-2022",
+        "mawlid-i-erbil-1207",
+        "conti-ser-lampfesten-1420",
+        "holi-och-diwali-begransas-1665",
+        "taziye-takiye-dowlat-1868",
+        "rydbergs-tomten-1881",
+        "hula-vid-kalakauas-kroning-1883",
+        "soldansen-forbjuds-1883",
+        "argungufestivalen-1934",
+        "christkindl-postkontor-1950",
+        "wien-varnar-for-krampus-1953",
+        "nauryz-firas-igen-1988",
+        "seollal-blir-helg-igen-1989",
+        "vodun-helgdag-i-benin-1996",
+        "dia-de-los-muertos-unesco-2003",
+        "sigd-nationell-helgdag-2008"
       ],
       "sources": [],
       "review": "source-checked"
@@ -1149,7 +1172,10 @@
         "forsta-teodlingen-pa-ceylon-1867",
         "tetteh-quarshie-planterar-kakao-1879"
       ],
-      "sources": [],
+      "sources": [
+        "wp-tetteh-quarshie",
+        "wp-history-of-coffee"
+      ],
       "review": "source-checked"
     },
     {
@@ -1267,7 +1293,11 @@
         "benguelabanan-byggs",
         "tokaido-vagen-under-edoperioden"
       ],
-      "sources": [],
+      "sources": [
+        "wp-diolkos",
+        "wp-sat-3-wasc",
+        "itinere"
+      ],
       "review": "source-checked"
     },
     {
@@ -1376,7 +1406,10 @@
         "black-summer-australien-2019",
         "forsta-kalenderaret-over-1-5-grader-2024"
       ],
-      "sources": [],
+      "sources": [
+        "wp-golden-toad",
+        "wp-four-pests-campaign"
+      ],
       "review": "source-checked"
     },
     {

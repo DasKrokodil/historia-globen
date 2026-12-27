@@ -44,6 +44,10 @@ export function latLonToVec3(lat, lon, r = R) {
 const landPaths = new WeakMap();
 const scaledPaths = new WeakMap(); // landets bana skalad olika i öst–väst och nord–syd (regionvyn, #1641): { kx, ky, path }
 
+/** Extra ritning ovanpå landets fyllning, före kusten: provläget Relief (#4966, js/prov-relief.js). Utan provet är den tom. */
+let landDecor = null;
+export function setLandDecor(draw) { landDecor = draw; }
+
 /**
  * Ritar grundkartan (hav, gradnät, land) på en ekvirektangulär bild som är W × H stor. Delas av hela bilden
  * (Globe.drawBase) och av detaljutsnittet vid inzoomning (globe-detail.js), som ritar samma karta i en mycket
@@ -83,6 +87,7 @@ export function paintBase(ctx, W, H, land, widths = {}) {
     const scaled = cached.path;
     ctx.fillStyle = '#cdb88d';
     ctx.fill(scaled);
+    landDecor?.(ctx, W, H, land, widths);
     ctx.strokeStyle = 'rgba(80,58,25,0.55)'; ctx.lineWidth = coast;
     ctx.stroke(scaled);
     return;
@@ -91,6 +96,12 @@ export function paintBase(ctx, W, H, land, widths = {}) {
   ctx.scale(W / land.width, H / land.height);
   ctx.fillStyle = '#cdb88d';
   ctx.fill(path);
+  if (landDecor) {
+    ctx.save();
+    ctx.scale(land.width / W, land.height / H); // tillbaka till bildpunkterna i W × H
+    landDecor(ctx, W, H, land, widths);
+    ctx.restore();
+  }
   ctx.strokeStyle = 'rgba(80,58,25,0.55)'; ctx.lineWidth = coast * land.width / W;
   ctx.stroke(path);
   ctx.restore();
@@ -497,8 +508,11 @@ export class Globe {
   /** Besökarens zoom med faktorn f: regionvyns zoom när den är öppen, annars globens. */
   zoomBy(f) {
     if (this.region) this._regionZoomTo(this.region.rz * f);
-    else this.setZoom(this.zoom * f);
+    else this._userZoom(this.zoom * f);
   }
+
+  /** Besökarens zoom utgår från där en animation har ställt kameran (#4739), också utanför de vanliga gränserna, så att bilden inte hoppar (#4901). */
+  _userZoom(z) { this.setZoom(z, Math.max(MAX_ZOOM, this.zoom), Math.min(0.8, this.zoom)); }
 
   /** Tid (performance.now) då användaren senast vred, zoomade eller tryckte på globen (#165). */
   lastUserInput = -Infinity;
@@ -694,13 +708,16 @@ export class Globe {
     const el = this.canvas;
     const pts = new Map();
     let last = null, moved = 0, pinch0 = 0, zoom0 = 1, lastTap = null;
+    const nypBorjar = () => { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = this.region ? this.region.rz : this.zoom; this._vel = { x: 0, y: 0 }; };
     el.addEventListener('pointerdown', e => {
       el.setPointerCapture(e.pointerId);
+      // Första fingret i en ny beröring: ett finger vars släpp aldrig kom fram (en systemgest i telefonen) skulle annars göra varje drag till en nypning (#4901)
+      if (e.isPrimary) pts.clear();
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       last = { x: e.clientX, y: e.clientY, t: performance.now() };
       moved = 0;
       this.autoRotate = false; this._fly = null; this.lastUserInput = performance.now();
-      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = this.region ? this.region.rz : this.zoom; }
+      if (pts.size === 2) nypBorjar();
       el.classList.add('dragging');
       this.invalidate();
     });
@@ -710,13 +727,13 @@ export class Globe {
       if (pts.size === 2) {
         const [a, b] = [...pts.values()];
         const f = Math.hypot(a.x - b.x, a.y - b.y) / (pinch0 || 1);
-        if (this.region) this._regionZoomTo(zoom0 * f); else this.setZoom(zoom0 * f); // från nypningens början, inte stegvis
+        if (this.region) this._regionZoomTo(zoom0 * f); else this._userZoom(zoom0 * f); // från nypningens början, inte stegvis
         moved += 10; return;
       }
       const dx = e.clientX - last.x, dy = e.clientY - last.y;
       moved += Math.abs(dx) + Math.abs(dy);
-      // I regionvyn följer klotet fingret: en skärmpixel är 1 / pxPerR radianer mitt i bilden (#1644)
-      const k = this.region ? 1 / this.pxPerR() : 0.0042 / this.zoom;
+      // I regionvyn, och när en animation är inne på nära håll (foljFinger), följer klotet fingret: en skärmpixel är 1 / pxPerR radianer mitt i bilden (#1644)
+      const k = this.region || this.foljFinger ? 1 / this.pxPerR() : 0.0042 / this.zoom;
       if (this.region) this.region.moved = true;
       this.group.rotation.y += dx * k;
       this.group.rotation.x = this._tilt(this.group.rotation.x + dy * k);
@@ -728,6 +745,9 @@ export class Globe {
     const end = e => {
       if (!pts.has(e.pointerId)) return;
       pts.delete(e.pointerId);
+      if (pts.size === 2) nypBorjar(); // ett tredje finger lyftes: nypningen räknas om från de två som är kvar, annars hoppar zoomen (#4901)
+      // Ett finger kvar efter en nypning: draget fortsätter därifrån. Annars räknas avståndet mellan fingrarna som ett drag, och klotet slår om mot polen (#4901)
+      if (pts.size) { last = { ...[...pts.values()].at(-1), t: performance.now() }; return; }
       el.classList.remove('dragging');
       if (moved < 6 && e.type === 'pointerup') {
         // Dubbeltryck med finger eller penna (#233): zooma in ett steg mot punkten. Sidan zoomas inte (touch-action och gesturestart-skyddet finns kvar).

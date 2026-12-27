@@ -1,0 +1,42 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Timmar från den 30 januari 1658 kl. 6 i den julianska kalendern, som gällde i Sverige och Danmark; gregorianskt tio dagar senare. Datum ur engelska och svenska Wikipedias artiklar om tåget, som följer svensk och dansk forskning; den 30 januari, öarnas ordning, vattnet på isen och freden den 26 februari också ur Lex.dk och Grimberg. Klockslag i källan: striden vid Tybrind Vig slut omkring kl. 10, Nyborg den 5 februari kl. 2, Svendborg samma kväll. Övriga klockslag är antagna och visas inte. Vägen är kungens och rytteriets. De flesta fotsoldaterna, kanonerna och en del ryttare gick en nordligare väg över Langeland och kom ikapp på Falster den 11 februari; hela hären gick över till Själland den 12. Att danska soldater dödades eller gav sig vid Lilla Bält och att svenska soldater plundrade på Fyn står i engelska Wikipedia; dödade bönder nämns där men visas inte. Lägena är orternas mitt, inte platserna där hären gick ut på isen; mellan dem är vägen rak. Var hären nådde Lolland saknar läge och är inte med. Hären stannar här vid Køge den 13 februari, fast den gick vidare mot Köpenhamn till den 15. Isen är ritad 16 km åt var sida om vägen för att visa att sunden var frusna; hur långt isen låg är inte känt i detalj och är schematiskt. Figuren är en grupp ryttare och fotsoldater med tidens hattar och hjälmar; färgerna är valda här. Källorna skiljer sig: härens storlek (6 000–12 000), om Lolland nåddes vid middag eller i skymningen och när tåget var över.",
+  "source": "wp-march-belts",
+  "start": "1658-01-30T06:00Z",
+  "frame": [9.2, 54.55, 12.75, 55.8],
+  "figures": ["winter-army"],
+  "gone": 655,
+  "ice": 16,
+  "pace": [[0, 0], [8700, 0], [15600, 4], [17100, 4], [18300, 34], [20000, 134], [24300, 154], [25000, 160], [26500, 160], [28000, 170], [29500, 170], [33400, 196], [35100, 196], [37700, 284], [39000, 298], [41900, 298], [44000, 340], [45500, 340], [46700, 654], [51100, 654]],
+  "places": [
+    {"row": 0, "side": "west", "name": {"sv": "Hejls", "en": "Hejls", "de": "Hejls", "es": "Hejls", "fr": "Hejls"}},
+    {"row": 3, "name": {"sv": "Odense", "en": "Odense", "de": "Odense", "es": "Odense", "fr": "Odense"}},
+    {"row": 7, "side": "west", "name": {"sv": "Svendborg", "en": "Svendborg", "de": "Svendborg", "es": "Svendborg", "fr": "Svendborg"}},
+    {"row": 9, "side": "west", "name": {"sv": "Rudkøbing", "en": "Rudkøbing", "de": "Rudkøbing", "es": "Rudkøbing", "fr": "Rudkøbing"}},
+    {"row": 11, "name": {"sv": "Nakskov", "en": "Nakskov", "de": "Nakskov", "es": "Nakskov", "fr": "Nakskov"}},
+    {"row": 16, "name": {"sv": "Vordingborg", "en": "Vordingborg", "de": "Vordingborg", "es": "Vordingborg", "fr": "Vordingborg"}},
+    {"row": 17, "name": {"sv": "Køge", "en": "Køge", "de": "Køge", "es": "Køge", "fr": "Køge"}}
+  ],
+  "columns": ["figure", "hour", "lat", "lon"],
+  "rows": [
+    [0, 0, 55.383, 9.576],
+    [0, 2, 55.35, 9.717],
+    [0, 4, 55.39, 9.834],
+    [0, 34, 55.396, 10.389],
+    [0, 134, 55.396, 10.389],
+    [0, 140, 55.312, 10.79],
+    [0, 154, 55.312, 10.79],
+    [0, 160, 55.059, 10.608],
+    [0, 164, 55.0, 10.6],
+    [0, 170, 54.937, 10.71],
+    [0, 173, 54.926, 10.826],
+    [0, 196, 54.83, 11.136],
+    [0, 220, 54.8, 11.633],
+    [0, 232, 54.93, 11.778],
+    [0, 284, 54.93, 11.778],
+    [0, 292, 54.933, 12.033],
+    [0, 298, 55.0, 11.9],
+    [0, 340, 55.456, 12.18],
+    [0, 654, 55.456, 12.18]
+  ]
+}

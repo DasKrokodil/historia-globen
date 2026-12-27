@@ -551,6 +551,7 @@ def kor(handelser, klient, idag=None, log=None, termer=None):
             k, hur = fler_satt(klient, e, p373.get(e.get('wikidata')))
         except Hamtningsfel as ex:
             log(f'  andra försöket för {e["id"]} gav inget svar ({ex}); går vidare')
+            ej(e['id'], ex.kod)  # stoppad är inte detsamma som utan träff: händelsen söks om nästa gång
             continue
         if k:
             post['kandidater'].extend(k)

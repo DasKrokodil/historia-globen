@@ -1,0 +1,2573 @@
+{
+ "meta": {
+  "fas": 2,
+  "issue": 4572,
+  "datum": "2026-12-26",
+  "roll": "Syntesen fas 2",
+  "rattat_i_repot": "ingenting",
+  "underlag": [
+   "f2/k*.json (19 kritiker, 301 fynd)",
+   "f2/urval/utslag.md",
+   "f2/revision/revision.md",
+   "docs/storstadning/fas1/fellista.md"
+  ],
+  "fynd_totalt": 301,
+  "art": {
+   "sett": 141,
+   "uppmätt": 141,
+   "gissat": 19
+  },
+  "allvar_skala": "1 = värst, 5 = smärre (kritikernas egen skala)"
+ },
+ "kritiker": [
+  {
+   "id": "k1-grafik",
+   "namn": "Grafik",
+   "roll": "mätt i DOM/CSS, stillbilder, programvaru-GL",
+   "antal_fynd": 22,
+   "allvar": {
+    "1": 2,
+    "2": 7,
+    "3": 8,
+    "4": 4,
+    "5": 1
+   },
+   "art": {
+    "sett": 13,
+    "uppmätt": 9
+   },
+   "helhetsutslag": "Tekniskt ren (inga verkliga kontrastbrott i den mätbara delen, en ikonsprite, tre typsnitt) men spretar i formspråket: faktarutan har 16 skinn, två ytspråk utan regel, IBM Plex Mono står för 57-62 % av textnoderna och 67 % av texten på mobil är 12 px, 75-78 olika knappar, 32 hörnradier, fem kartstilar och bildstilar från arkivfoto till AI-fantasi. Leksaksintryck finns mest i slagfältsanimationerna, klusterringarna och Börja här-bubblan.",
+   "tillforlitlighet": "HÖG (7 av 7 stickprov stämmer; två små rättelser: nio, inte sex, kategoripar under ΔE 26, och 'inget under 12 px' gäller bara mobilen)",
+   "tunnast": "Text på halvtransparent bakgrund (652 mobil, 781 dator noder) kunde inte kontrastberäknas; ingen rörelse; ingen riktig telefon"
+  },
+  {
+   "id": "k2-interaktion",
+   "namn": "Interaktion",
+   "roll": "mätt i webbläsare (emulerad touch), 17 fynd",
+   "antal_fynd": 17,
+   "allvar": {
+    "1": 1,
+    "2": 5,
+    "3": 6,
+    "4": 4,
+    "5": 1
+   },
+   "art": {
+    "uppmätt": 13,
+    "sett": 3,
+    "gissat": 1
+   },
+   "helhetsutslag": "Fungerar i det man ser men är för djup, för dubblerad och olik sig själv. Värst: Tillbaka lämnar sidan med öppet ark, tre fullskärmsdialoger fångar inte fokus, tid har åtta vägar och 73 % av startkontrollerna, Sök och Kom igång hoppar tyst i tiden, Samtidigt/Händelser är en halv koppling, nio vägar att välja vad globen visar.",
+   "tillforlitlighet": "HÖG (3 av 3 reproducerade i egen körning)",
+   "tunnast": "Riktiga gester, förslagsformuläret avsändning, lärarverktyg, provlägen, långsamt nät"
+  },
+  {
+   "id": "k3-rorelse",
+   "namn": "Rörelse",
+   "roll": "mätt i programvaru-GL, delvis dev-läge",
+   "antal_fynd": 15,
+   "allvar": {
+    "2": 3,
+    "3": 7,
+    "4": 3,
+    "5": 2
+   },
+   "art": {
+    "sett": 6,
+    "uppmätt": 9
+   },
+   "helhetsutslag": "Själva sidans rörelser är i stort sett rätt (flygning 1,1 s och tål avbrott, årsbyte inom 19 ms, vila kostar noll). Det som är fel ligger i sådant som inte visas i produktion: 126 animationer (60 min, 699 KiB data som ändå laddas vid start) är för långa och textiga på mobil. 78 behövs för tidens idé, 48 bör bli stilla kort. Vilande globen ritas om hela tiden med vald händelse (pulsen).",
+   "tillforlitlighet": "HÖG på siffror, MEDEL på relevans (allt animationsmätt gäller ?prova=animationer i dev; en siffra, 403 anrop, gick inte att återskapa: 538)",
+   "tunnast": "Riktig bildfrekvens och GPU (alla bildfrekvenser är programvaru-GL), animationer på dator, ljud, jordens läge"
+  },
+  {
+   "id": "k4-formsprak",
+   "namn": "Formspråk",
+   "roll": "mätt i CSS/figurkod och bildväggar",
+   "antal_fynd": 14,
+   "allvar": {
+    "1": 1,
+    "2": 3,
+    "3": 5,
+    "4": 4,
+    "5": 1
+   },
+   "art": {
+    "sett": 7,
+    "uppmätt": 7
+   },
+   "helhetsutslag": "Huvudgränssnittet har ett sammanhängande formspråk (mörkblå yta, 10 px hörn, mässing, IM Fell/mono). Det som får appen att se ut som flera produkter är fem saker: faktarutans 16 ramar, tre till fyra bildspråk för samma händelse (33 AI-bilder i 14 efterhärmade stilar, 3D-figurer), 3D-figurer utan gemensam stil som dessutom inte syns i produktion, fem knappformer och nio stäng-varianter, samt jordens läge/spel/affisch som egna produkter.",
+   "tillforlitlighet": "HÖG (3 av 3; färgliteraler 4 162 mot påstådda 4 276, samma storleksordning)",
+   "tunnast": "Sex av sexton ramar och flera bildstilar ej sedda, animationer ej renderade, produktionsbygget ej verifierat"
+  },
+  {
+   "id": "k5-nykomlingar-a",
+   "namn": "Nykomlingar A (11-åring och 15-åring som agent-personor)",
+   "roll": "AGENT SOM SPELAR MÄNNISKA",
+   "antal_fynd": 17,
+   "allvar": {
+    "2": 3,
+    "3": 10,
+    "4": 4
+   },
+   "art": {
+    "sett": 13,
+    "uppmätt": 4
+   },
+   "helhetsutslag": "De kommer in och gillar innehållet (Hastings hittas, sökträffen hoppar direkt till 1066, turerna och Visste du?-korten fungerar) men gränssnittet förklarar inte vad sajten är, gömmer krig och Sök, och lagerval/legender stör kartan på 400 px. Personbetyg (förstå/lust/förtroende/komma tillbaka): 11-åring 2/4/4/3, 15-åring 3/2/3/2.",
+   "tillforlitlighet": "MEDEL (ett tryckantal fel: 28-29 tryck till första kriget, inte 17; en bugg, hårdkodad svensk aria-text, bekräftad i koden)",
+   "tunnast": "Verkliga barn, tangentbord, pinch-zoom, liggande, Dela, Inställningar, Hjälp; genomtrycket 'Följ Libyen' sågs en gång"
+  },
+  {
+   "id": "k6-nykomlingar-b",
+   "namn": "Nykomlingar B (förälder och pensionär som agent-personor)",
+   "roll": "AGENT SOM SPELAR MÄNNISKA",
+   "antal_fynd": 12,
+   "allvar": {
+    "1": 2,
+    "2": 3,
+    "3": 5,
+    "4": 2
+   },
+   "art": {
+    "sett": 8,
+    "uppmätt": 4
+   },
+   "helhetsutslag": "Globen och innehållet gav båda det de ville ha (svaret om mammutar och pyramider; Hastings med två källor och ärlig osäkerhet) men vägen dit var för lång: Sök gömd tre nivåer ned, textstorlek kan inte höjas på mobil, uppspelningen är snabb och fortsätter medan man läser, och vid 150 % zoom täcker knapparna innehållet.",
+   "tillforlitlighet": "MEDEL-HÖG (zoom 150 %-bilden och Stor text-gränsen på 900 px bekräftade; rombstorlek stämmer på mobil)",
+   "tunnast": "Riktiga människor, OS-textstorlek, skärmläsare, fr/de/es, tid på riktigt nät"
+  },
+  {
+   "id": "k7-nykomlingar-c",
+   "namn": "Nykomlingar C (lärare åk 4-6 och skeptiker som agent-personor)",
+   "roll": "AGENT SOM SPELAR MÄNNISKA",
+   "antal_fynd": 14,
+   "allvar": {
+    "2": 3,
+    "3": 5,
+    "4": 5,
+    "5": 1
+   },
+   "art": {
+    "uppmätt": 3,
+    "sett": 11
+   },
+   "helhetsutslag": "Läraren hittade till sist mycket bra material (lektionsläget Vikingatiden, krigsläget, elevlänken) men först efter ca 40-52 tryck; introts 'Följ en berättelse' ledde till en sökpanel, startglobens 'Händelser: av' gav en tom glob och 'För lärare' ligger tre tryck in utan årskursfilter. Skeptikern blev vunnen av hur källor och osäkerhet redovisas men ser att 'två källor' ofta är Wikipedia + Wikidata och att siffrorna i Om källorna inte går ihop. Läraren: förstå 3, lust 4, förtroende 4, komma tillbaka 4. Skeptikern: 4/3/4/4.",
+   "tillforlitlighet": "MEDEL-HÖG (siffrorna avlästa riktigt; slutsatsen 'motsäger sig själva' är för stark, grupper kan överlappa; 62 %-andelen bygger på annan nämnare)",
+   "tunnast": "Tangentbord/skärmläsare, riktig iOS/Android-delning, Quiz, utskrift, Förintelsen-lektionerna, historisk riktighet (kontrollerades inte)"
+  },
+  {
+   "id": "k8-ux-tillganglighet",
+   "namn": "UX och tillgänglighet",
+   "roll": "mätt i webbläsare, DOM/ARIA, ingen skärmläsare",
+   "antal_fynd": 16,
+   "allvar": {
+    "1": 1,
+    "2": 2,
+    "3": 8,
+    "4": 4,
+    "5": 1
+   },
+   "art": {
+    "uppmätt": 11,
+    "sett": 5
+   },
+   "helhetsutslag": "Grunden är bra: 0 namnlösa kontroller, fokusmarkering på alla 45 stopp, Escape stänger 19 av 19 ytor, ingen horisontell scroll vid 320 px eller 200 % zoom, turkortet fungerar stående och liggande, reducerad rörelse respekteras. De värsta felen är ytor som inte ryms eller fångar fokus (Hoppa till år, Källor/Hjälp, Skicka förslag), därefter komplexitet (tre tryck till Lager/Sök/Teman på mobil, fyra mekanismer för vad kartan visar).",
+   "tillforlitlighet": "HÖG med ett felaktigt fynd (k8-012: #y=abc blir startåret 1325 med besked i dag, inte 1 f.Kr. utan besked; k8-004 stämmer bara med markörlagret på)",
+   "tunnast": "Riktig skärmläsare (NVDA, VoiceOver, TalkBack), riktig pekskärm, Safari och Firefox, språken en/de/es/fr på ytorna"
+  },
+  {
+   "id": "k9-formgivaren",
+   "namn": "Formgivaren",
+   "roll": "tre körbara skisser, ingen användartest",
+   "antal_fynd": 7,
+   "allvar": {
+    "1": 1,
+    "2": 3,
+    "3": 2,
+    "4": 1
+   },
+   "art": {
+    "uppmätt": 3,
+    "sett": 3,
+    "gissat": 1
+   },
+   "helhetsutslag": "Tre riktningar för ett enhetligt formspråk med skisser. Nuläget saknar regel (16 ramar, 30 storlekar, 32 radier, 56 skuggor, 41 knappselektorer). Rekommenderat A (behåll mörkt och mässing, en komponent per roll; minst risk, mest borttagning av kod); B (ljust atlasblad) om skolsal/projektor ska väga tyngst; C (ett typsnitt, nästan inga linjer) har uppmätta problem för es/fr och kontrastgränser.",
+   "tillforlitlighet": "HÖG (mätningar exakta: 6 725 rader, mono 240 av 503, ΔE 15,6/8,9; skisserna ger 0 knappar under 44 px)",
+   "tunnast": "Hur riktningarna ser ut med riktiga lager, teman, turer och lektioner; riktiga användare; de/es/fr i sidhuvudet. Före-sidan är en efterbildning"
+  },
+  {
+   "id": "k10-slaktaren",
+   "namn": "Slaktaren (vad kan tas bort)",
+   "roll": "räknat ur kod, data och bygge; ingen webbläsare",
+   "antal_fynd": 27,
+   "allvar": {
+    "1": 4,
+    "2": 10,
+    "3": 9,
+    "4": 4
+   },
+   "art": {
+    "uppmätt": 19,
+    "sett": 6,
+    "gissat": 2
+   },
+   "helhetsutslag": "Hälften går att ta bort utan att källor, 400 px, tangentbord eller läsbar text offras: 178 av 302 JS-filer (33 147 av 60 850 rader, 54,5 %), 2 114 av 5 107 filer i bygget, 227 av 510 MB (44 %), 44 % av gränssnittsnycklarna, starten från 33 till 9 kontroller på mobil. Det som tar mest är det besökaren aldrig ser (24 205 rader som levereras men inte hämtas). Värst kostnad: lärare och elever, version 8 Jordens historia, tre språk, och att färre turer gör urvalet mer europeiskt. Golvfelen måste rättas oavsett koncept.",
+   "tillforlitlighet": "HÖG på räkning, förslagen är omdömen (302/60 850/4,62 MB exakt; 77,9 MB, inte 78,6; 173 nåbara kunde inte återskapas exakt, statisk graf ger 168; 82/102 kontroller gäller en smalare definition än k2:s 124/129)",
+   "tunnast": "Efter-läget är inte byggt eller mätt; ingen webbläsare; användningsdata saknas; 14,47 MB mot 10,76 MB oförklarat"
+  },
+  {
+   "id": "k11-informationsarkitekten",
+   "namn": "Informationsarkitekten",
+   "roll": "räknat ur data och fas 0-bilder; kortsortering i huvudet",
+   "antal_fynd": 18,
+   "allvar": {
+    "1": 3,
+    "2": 8,
+    "3": 4,
+    "4": 3
+   },
+   "art": {
+    "uppmätt": 12,
+    "sett": 6
+   },
+   "helhetsutslag": "Hittar man det man söker? Idag mest av en slump: sex sätt att välja vad man ser (111 val, 169 ingångar) och menyn är ordnad efter funktion (Visa, Om, Dela), inte efter mål. Bara gruppen Karta känns igen av alla tre besökartyper. Huvudfrågan besvaras ja som val, nej som enda axel, med tre villkor (se avsnitt 8).",
+   "tillforlitlighet": "HÖG (3 av 3 exakta: 111 val, 20,8 % täckning, 69 av 106 kort)",
+   "tunnast": "Alla förstaval och djup är gissade/räknade på träd, inget användartest, ingen webbläsare, ingen skiss av 8 temaformer"
+  },
+  {
+   "id": "k12-redaktoren",
+   "namn": "Redaktören (textmängd)",
+   "roll": "räknat ur data/ui och data/handelser",
+   "antal_fynd": 16,
+   "allvar": {
+    "1": 2,
+    "2": 5,
+    "3": 6,
+    "4": 2,
+    "5": 1
+   },
+   "art": {
+    "uppmätt": 15,
+    "sett": 1
+   },
+   "helhetsutslag": "Textmängden är inte svår men dubblerad och spridd: LIX 30 i gränssnittet och 42 i händelser, startskärmen har ca 35 ord, Visste du?-korten 29. Bristen är upprepning och död vikt: 19 % av UI-texten (2 629 av 13 785 ord) är provlägen som är av i produktion, statusen förklaras upp till fyra gånger i en faktaruta, bruksanvisningen står i 21 lektioner, 61 % av händelsetexten ligger i mening 2-3.",
+   "tillforlitlighet": "HÖG (4 av 4 exakta; tre hänvisade bevisfiler saknas: m5, m17, css-rorelse)",
+   "tunnast": "Översättningarna är inte lästa; efter-siffrorna är antaganden; ingen användningsdata; vilka av 53 'döda' nycklar som byggs dynamiskt"
+  },
+  {
+   "id": "k13-benchmarkaren",
+   "namn": "Benchmarkaren (jämförelse med andra tjänster)",
+   "roll": "beskrivande sidor och recensioner; ingen konkurrent kördes",
+   "antal_fynd": 10,
+   "allvar": {
+    "1": 1,
+    "2": 3,
+    "3": 4,
+    "4": 2
+   },
+   "art": {
+    "sett": 6,
+    "gissat": 4
+   },
+   "helhetsutslag": "Det vi har som ingen jämförd tjänst har är samtidighet över platser och en källpolicy som gör att alla visade uppgifter har källa. Det är gömt bakom för många ingångar, ett Visste du?-kort som stoppar uppspelningen och funktioner som konkurrerar med större projekt (quiz mot Seterra, gränser mot Chronas/OHM).",
+   "tillforlitlighet": "LÅG-MEDEL (ingen konkurrent körd, Chronas/GeaCron/Timelapse gav tomma skal; 4 av 10 fynd gissade; 'ingen jämförd tjänst gör det' är ett negativt allmänpåstående utan stöd; '37 procent av globen' gick inte att spåra; Seterra-uppgiften stämde)",
+   "tunnast": "Nästan allt bygger på beskrivningar. Använd inte som underlag för 'unikt' utan ny körning"
+  },
+  {
+   "id": "k14-larare",
+   "namn": "Läraren",
+   "roll": "läst i kod och data; ingen webbläsare",
+   "antal_fynd": 13,
+   "allvar": {
+    "2": 3,
+    "3": 6,
+    "4": 3,
+    "5": 1
+   },
+   "art": {
+    "sett": 5,
+    "uppmätt": 5,
+    "gissat": 3
+   },
+   "helhetsutslag": "Lektionerna fungerar tekniskt och är genomtänkta för åk 4-6 (LIX 28-40, svar på 24 av 25 frågor) men lärarens material är bundet till papper, rörigt kring tre projektorvägar, och de två F-3-lektionerna och Förintelsen/Kolonierna (45 min, 20/19 steg) stämmer inte med sina egna märkningar. Inget blockerar klassrummet.",
+   "tillforlitlighet": "HÖG (4 av 4 exakta: 21 lektioner, 101 frågor, 32 med facit, 11 av 12 uppdrag)",
+   "tunnast": "Riktig utskrift, duken/QR i körning, elevlänkens laddtid i skolnät, riktiga lärare, en hel lektion genomspelad"
+  },
+  {
+   "id": "k15-sprakgranskaren",
+   "namn": "Språkgranskaren (alla språk, stickprov)",
+   "roll": "AI-läsare, 150 stickprov",
+   "antal_fynd": 17,
+   "allvar": {
+    "2": 1,
+    "3": 8,
+    "4": 4,
+    "5": 4
+   },
+   "art": {
+    "uppmätt": 11,
+    "sett": 6
+   },
+   "helhetsutslag": "Texterna är i stort sett läsbara; stickproven fann få fel (2 fel och 20 tveksamma av 150). Det stora problemet är att fyra översatta språk, 2 231 gränssnittstexter och ca 76 400 textobjekt per språk i data/, hålls vid liv av AI utan mänsklig granskning, och att översättningarna är 17-21 % längre än svenskan så att texter klipps. Värst konkret: ord som betyder tre saker (Stat/Delstat/Status), blandat tilltal, för svåra ord i F-3-texter.",
+   "tillforlitlighet": "MEDEL-HÖG (kärnfynden stämmer; nämnaren 321 är fel: 83 citat, alltså 33 saknade en-översättningar = 40 %, inte ~10 %; sv ” i 30 texter, inte 89)",
+   "tunnast": "Pixelbredd, uppläsning, händelsetexter i data/ (104 253 textobjekt, bara en del lästa), spanska och franska lärartexter"
+  },
+  {
+   "id": "k16-de",
+   "namn": "Tyska",
+   "roll": "AI-läsare",
+   "antal_fynd": 16,
+   "allvar": {
+    "2": 3,
+    "3": 8,
+    "4": 4,
+    "5": 1
+   },
+   "art": {
+    "sett": 9,
+    "uppmätt": 5,
+    "gissat": 2
+   },
+   "helhetsutslag": "Tyskan är i stort sett korrekt, naturlig och konsekvent i Sie-tilltalet; 0 oöversatta, rätt typografi, känsliga ämnen hanteras med omsorg. Tre brister: 'Folgen verlassen' (läses som konsekvenser), 'Bundesstaat' för Bayern/Wien/Kanton Genf, och årtalsrutan avvisar 'v. Chr.'. Därefter blandat tilltal, översatta svenska bilder på förstasidan, fyra ord för faktarutan, Tour/Reise.",
+   "tillforlitlighet": "HÖG (3 av 3 reproducerade, inklusive årtalsrutan i egen körning)",
+   "tunnast": "Ingen människa från DE/AT/CH har läst; ca 76 000 textobjekt i data/ ej genomlästa; dataskyddsbedömning är en flagga, inte ett utlåtande"
+  },
+  {
+   "id": "k16-en",
+   "namn": "Engelska",
+   "roll": "AI-läsare",
+   "antal_fynd": 20,
+   "allvar": {
+    "2": 2,
+    "3": 8,
+    "4": 6,
+    "5": 4
+   },
+   "art": {
+    "sett": 14,
+    "uppmätt": 4,
+    "gissat": 2
+   },
+   "helhetsutslag": "Engelskan är genomgående brittisk, komplett och mestadels naturlig men har sex strukturella fel: stale 'More'-hänvisningar, kvarlevande 'Focus'/'Leave Follow', tre namn på jakten, 'Meanwhile' som namn, 'Common Era (BC)' och oförklarade svenska årskurser/rättsbegrepp. Inga blockerare.",
+   "tillforlitlighet": "HÖG (3 av 3; rotorsaken till 'More' ligger i den svenska källsträngen)",
+   "tunnast": "Ingen textfit i 400 px; händelsetexter bara 5 stickprov; schemat i tackning avviker (bara en stränglista)"
+  },
+  {
+   "id": "k16-es",
+   "namn": "Spanska",
+   "roll": "AI-läsare",
+   "antal_fynd": 15,
+   "allvar": {
+    "2": 4,
+    "3": 6,
+    "4": 5
+   },
+   "art": {
+    "sett": 12,
+    "uppmätt": 1,
+    "gissat": 2
+   },
+   "helhetsutslag": "Spanskan är begriplig, rätt tilltal (usted) i det mesta och rätt typografi; inga sakfel, inga svenska rester, inga oöversatta nycklar. Tre brister: 'Estado' för stat, delstat, status och granskningsstatus på samma skärm; tilltal fel eller blandat på fyra ställen; Spanien-spanska (inkl. 'coge' i lärartexten) som blir främmande eller anstötligt i Latinamerika. Kvarvarande 'Enfoque' och hänvisning till en meny 'Más' som inte finns. 'reviewed' trots att ingen modersmålsläsare läst.",
+   "tillforlitlighet": "MEDEL-HÖG (textfynden bekräftade; omdömen om regionala ord kan revisorn inte avgöra)",
+   "tunnast": "Ingen latinamerikansk läsare; es i data/ bara tre rader och temaintro"
+  },
+  {
+   "id": "k16-fr",
+   "namn": "Franska",
+   "roll": "AI-läsare",
+   "antal_fynd": 15,
+   "allvar": {
+    "2": 1,
+    "3": 3,
+    "4": 6,
+    "5": 5
+   },
+   "art": {
+    "uppmätt": 6,
+    "sett": 7,
+    "gissat": 2
+   },
+   "helhetsutslag": "Franskan är korrekt och läsbar nästan överallt: inga fel i hårda mellanrum, inga saknade nycklar, inga grammatikfel i de 40 slumpurvalen och de 60 första nycklarna. Värst: ordval som krockar (carte = karta och kort, Faits = Händelser och Fakta, visite/voyage, anecdote/fait insolite, État = Stat/Delstat), tilltal som sticker ut i två turer och elevbladet, rester av 'Focus'. De 15 fynden går att rätta på en eftermiddag, men svenskan måste ändras först där svenskan har skälet.",
+   "tillforlitlighet": "HÖG (4 av 4 textfynd stämmer; språkomdömen om idiom och tu/vous ej verifierade)",
+   "tunnast": "Ingen fransk läsare; känsliga turer (kolonier, Förintelsen, Vichy, Algeriet) skummades bara på titlar; 76 437 textobjekt ej lästa"
+  }
+ ],
+ "amnen": [
+  {
+   "amne": "Grafik",
+   "kritiker": [
+    "k1 (k9 ger mätningar)"
+   ],
+   "utslag": "Tekniskt ren men spretig: ingen regel för vad som är kort, knapp eller bild. Tyngdpunkten är att det finns för många sätt att göra samma sak, inte att något är fult.",
+   "uppmatt": "Mono 673/1 082 textnoder på mobil (62 %) och 794/1 390 på dator (57 %); 67 % av texten är 12 px på mobil, 73 % under 14 px; 14 renderade storlekar på mobil, 19 på dator; 75 font-size-deklarationer, 32 hörnradier, 56 skuggor, 24 keyframes, 127 färgvariabler i en CSS-fil på 578 930 B; kategorifärgernas närmaste ΔE76 15,6 (vetenskap/klimat), 8,9 vid deuteranopi (Machado). Kontrast mot natt 5,1-13,4, mot pergament 1,06-2,78, mot land 1,02-1,81. Inga verkliga WCAG-brott i den mätbara delen (0 av 430 mobil, 609 dator, 319 projektor).",
+   "sett": "Faktarutan har 16 skinn och i åtta provade år syns pergament, svart med guldram, marinblått och en randig luftpostram (451 f.Kr.); pergamentkort och mörka kort blandas i samma flöde; AI-bilden (Lindisfarne) har annan mättnad och detaljnivå än övriga foton; slagfältsanimationerna liknar miniatyrkrigsspel; Börja här-bubblan, klusterringarna och kategorifärgerna som 'spelmarker'.",
+   "gissat": "Ingenting i k1 är märkt gissat. Det som inte kunde bedömas: text på halvtransparent bakgrund (60 % av noderna), riktig färgåtergivning på telefon/projektor, rörelse.",
+   "varsta": [
+    "k1-grafik-001",
+    "k1-grafik-002",
+    "k1-grafik-003",
+    "k1-grafik-004",
+    "k1-grafik-006"
+   ],
+   "bra": "Enhetlig UI-ikonsprite, tre typsnittsfamiljer, inga verkliga kontrastbrott i mätbar del. Projektorn: 15 px brödtext vid 1920x1080, globen 17 % av skärmen (k1-021, uppmätt)."
+  },
+  {
+   "amne": "Interaktion (inklusive tillgänglighet)",
+   "kritiker": [
+    "k2",
+    "k8"
+   ],
+   "utslag": "Det man ser fungerar och grunden är bra, men ytorna är för djupa, för dubblerade och olika varandra, och några fel hindrar: Tillbaka lämnar sidan, tre dialoger släpper ut tangentbordsfokus, Hoppa till år går ut ur skärmen liggande och vid 200 % zoom. Åtta sätt att ändra tiden och nio vägar att välja vad globen visar.",
+   "uppmatt": "16 av 16 provade menyval ändrar inte history.length utom Kom igång och Jämför (revisorn bekräftade i egen körning). Fokus utanför dialogen: Källor 23 Tab-tryck, Hjälp 32, Lager 31 (1280x800, k2) och 8/20/15/15 av 30 (400x800, k8); Inställningar och Förslag fångar rätt. Hoppa till år 431 px hög, nederkant 594 mot 390 (844x390) och 516 mot 400 (200 % zoom). 24 av 33 synliga kontroller på mobil gäller tid (73 %). Sex 'Källor'-ingångar. Escape stänger 19 av 19 ytor, 0 namnlösa kontroller, fokusmarkering på 45 stopp, ingen sidoscroll vid 320 px eller 200 %.",
+   "sett": "Tre olika regler för tyst hopp i tiden (Sök, Kom igång, Teman); Samtidigt och Händelser är en halv koppling; stäng-knappen i Turer aktiverade 'Följ Libyen' (k5-008, en gång, orsak GISSAD).",
+   "gissat": "Riktiga gester på iOS/Android, skärmläsarupplevelse, liggande/pekskärm, lärarverktyg, formuläret skickat: ej provat. Pekytor på riktig telefon: ej provat.",
+   "varsta": [
+    "k2-interaktion-001",
+    "k2-interaktion-002",
+    "k8-ux-tillganglighet-001",
+    "k2-interaktion-003",
+    "k2-interaktion-006"
+   ],
+   "bra": "k8: grunden bra (se uppmätt). Tur och sök fungerar bra med Tillbaka (k2-001)."
+  },
+  {
+   "amne": "Rörelse",
+   "kritiker": [
+    "k3 (k1, k4 om leksaksintryck)"
+   ],
+   "utslag": "Sidans egna rörelser är i stort sett rätt. Det som är fel är mest sådant som inte visas för besökare i produktion (126 animationer finns bara med ?prova=animationer), plus en puls som håller globen vaken.",
+   "uppmatt": "126 animationer, 3 601 s (60 min), median 25,5 s, 78 över 20 s, 42 över 30 s, 24 på 40 s eller mer, längst 61,5 s (revisorn: exakt). 731 KiB moments.json hämtas vid start, 99 % animationsbildtexter. Vald händelse + öppet kort: globen ritar 11,9 bilder/s i 6 s utan att man rör något, 99 % huvudtråd; Lugn rörelse: 0. Slagen (24): median 4,2 bilder/s, lägsta 3,3 (Poltava), glapp över 1 s i alla 24 (programvaru-GL). Flygningar 1,1 s, årsbyte inom 19 ms.",
+   "sett": "Textpanelen täcker rörelsen över halva mobilskärmen på Halley, Leoniderna och Tunguska (men bara i dev). Tidsresenärens studsar, stämplar och skakningar läses som lek. Texten för Lugn rörelse lovar något som inte finns (globen snurrar aldrig av sig själv).",
+   "gissat": "Bildfrekvens och jämnhet på riktig telefon eller GPU kan INTE sägas: all bildfrekvensmätning är gjord i programvaru-GL på en delad maskin (lastsnitt 0,5-5,9). Ljud ej bedömt.",
+   "varsta": [
+    "k3-rorelse-007",
+    "k3-rorelse-004",
+    "k3-rorelse-005",
+    "k3-rorelse-006",
+    "k3-rorelse-002"
+   ],
+   "bra": "Flygningar tål avbrott, vila kostar noll, Lugn rörelse hoppar."
+  },
+  {
+   "amne": "Formspråk",
+   "kritiker": [
+    "k4",
+    "k9 (k1 delvis)"
+   ],
+   "utslag": "Huvudgränssnittet är sammanhängande; det som får appen att se ut som flera produkter är faktarutans 16 skinn, tre till fyra bildspråk, 3D-figurerna (syns inte i produktion), fem knappformer och nio stäng-varianter, och tre sidoprodukter (jordens läge, spel.html, affisch-a.html). k9: spretigheten kan lösas genom att ta bort, inte lägga till (riktning A).",
+   "uppmatt": "16 frame-klasser (revisorn räknade 16); 1 576 historiska bilder och 33 AI-bilder (exakt, revisorn); 482 3D-former, 3 377 färger, hörnantal 12-196 287; 36 px-storlekar mot en skala på fem (k9 räknar 30, annan avgränsning); 32 radier, 56 skuggor; mono 240 av 503 var(--f-*)-användningar (exakt); färgliteraler i figurkoden 4 162 (revisorn) mot 4 276 (k4).",
+   "sett": "Fyra till fem kartstilar, fyra formspråk på kartans markörer, jordens läge ser ut som en annan app, länkar i Kom igång i webbläsarens standardblå (#9e9eff). Tre riktningar i skiss (k9): A rensat observatorium, B ljust atlasblad, C ett typsnitt utan linjer.",
+   "gissat": "Hur riktningarna ser ut med riktigt innehåll (lager, teman, turer, lektioner) och för användare: ej provat. B kräver omritad karta, C har uppmätta problem för es/fr (k9).",
+   "varsta": [
+    "k4-formsprak-001",
+    "k9-formgivaren-001",
+    "k4-formsprak-002",
+    "k4-formsprak-003",
+    "k4-formsprak-005"
+   ],
+   "bra": "Ytor i 19 datorvyer använder bara tre radier och fem skuggor (k4, uppmätt)."
+  },
+  {
+   "amne": "Språk",
+   "kritiker": [
+    "k15",
+    "k16-de",
+    "k16-en",
+    "k16-es",
+    "k16-fr"
+   ],
+   "utslag": "Texterna är läsbara och hänger ihop (få fel i stickproven), men fyra översatta språk hålls vid liv av AI utan mänsklig granskning, och samma fyra fel upprepas oberoende i alla språk: ordet Fokus/Följ, Stat/Delstat/Status, hänvisningar till en meny 'Mer' som inte finns, blandat tilltal. Flera rötter ligger i svenskan, inte i översättningen.",
+   "uppmatt": "2 231 nycklar i en/de/es/fr (sv 2 151 + 80 cat.*); sprak.json: en unreviewed, de/es/fr reviewed av 'Codex (DasKrokodil)' (exakt, revisorn). Översättningar 17-21 % längre än svenskan (korta etiketter median 1,04 en, 1,17 de, 1,18 es, 1,21 fr; teckenantal, inte pixlar). 33 av 83 citat saknar en-översättning (40 %). Årtalsrutan avvisar '44 v. Chr.', '800 n. Chr.' men tar '1066' (egen körning, revisorn). 8 franska nycklar med rak apostrof, 2 med raka citattecken; 531 med krullig.",
+   "sett": "'Folgen verlassen', 'Quitter Suivre', 'Salir de Seguir', 'Leave Follow'; 'Bundesstaat' för Bayern, Wien, Kanton Genf; 'coge una cinta métrica' (vulgärt i delar av Latinamerika, ej kontrollerat av revisorn); 'Il te reste 1 pièces'; engelska hänvisningar till 'More › Settings'.",
+   "gissat": "Idiom, stelhet, tu/vous och regionala ord är bedömda av AI-läsare och kunde revisorn inte kontrollera. Dataskydd/Impressum för DE/AT/CH är en flagga, inte ett utlåtande. De ca 76 400 textobjekten per språk i data/ är i stort sett OLÄSTA (händelser, turer, riken).",
+   "varsta": [
+    "k15-001",
+    "k15-006",
+    "k16-de-001",
+    "k16-de-002",
+    "k16-es-002"
+   ],
+   "bra": "k16-de: Sie konsekvent, 0 oöversatta, rätt typografi; k16-fr: inga fel i hårda mellanrum; k16-es: rätt tilltal i det mesta, ¿ ¡ « »."
+  },
+  {
+   "amne": "Texter (mängd, upprepning, svårighet)",
+   "kritiker": [
+    "k12",
+    "k14 (lärartexter)",
+    "k15 (längd)"
+   ],
+   "utslag": "Mängden är inte svår att läsa men dubblerad och spridd. Problemet är antal och upprepning, inte ordens svårighet.",
+   "uppmatt": "Händelsesammanfattningar 190 037 ord, snitt 43,5, median 43; 61 % ligger i mening 2-3; 85 % upprepar startåret som redan står i rubrikraden (exakt, revisorn). Anteckningar 2 038 st, 81 548 ord, 285 över 60 ord, störst 205. Tursteg 312, 17 154 ord, median 49, 108 över 60. UI: 13 360-13 785 ord varav 2 629 (19,7 %) i provlägen som är av i produktion. Statusen förklaras upp till 4 gånger; stödtext 62 ord mot händelsens 43,5. Alla 21 lärartexter pekar på Presentationsläge, 0 nämner duken (exakt).",
+   "sett": "Hjälpen och teckenförklaringen beskriver samma symboler två gånger; samma myter berättas på tre ställen; 13 av 22 temaintron börjar med samma förbehåll.",
+   "gissat": "Efter-siffrorna (händelsekort 190 037 till 73 700 ord med första meningen först, UI 13 785 till ca 9 100, anteckningar ca 59 500, tursteg ca 11 600, riksanteckningar ca 29 200) är ANTAGANDEN på uppmätta grundtal; om första meningen räcker som kortversion för alla 4 366 händelser är provat på sex. Ingen användningsdata.",
+   "varsta": [
+    "k12-redaktoren-001",
+    "k12-redaktoren-002",
+    "k12-redaktoren-003",
+    "k12-redaktoren-004",
+    "k14-larare-002"
+   ],
+   "bra": "LIX 30 (UI) och 42 (händelser); startskärmen ca 35 ord; Visste du?-korten 29 ord; elevtexterna för 4-6 har svar på 24 av 25 frågor."
+  },
+  {
+   "amne": "Nykomlingarna (och läraren)",
+   "kritiker": [
+    "k5",
+    "k6",
+    "k7",
+    "k14"
+   ],
+   "utslag": "Alla tre agent-nybörjarpar gillade innehållet (Hastings med två källor och ärlig osäkerhet, sökträff som hoppar rakt dit, turer och Visste du?-kort) men gränssnittet säger aldrig vad sajten är, gömmer Sök och krig, och startar med en tom glob. De är agenter som spelar människor, inte användartest; betygen är rollspel.",
+   "uppmatt": "Hastings: 8 tryck för 11-åringen via Meny > Visa > Sök (loggen), 17 tryck för förälder via Hjälp och Turer, 11 gester för att dra i globen. Första kriget: 28-29 tryck (revisorns rättning av k5:s '17'). Läraren ca 40-52 tryck (k7 anger båda). Textstorlek: 12 px markörsiffror/tidslinje, 14 px knappar, 16 px brödtext; Stor text bara från 900 px. Romber 18x16 px på mobil (12 st), 13x13 på dator (97 st). Zoom 150 % (267 px): -100/+100 klipps, Turer/Meny täcker stängknappen.",
+   "sett": "'Händelser av' läses som status, 15-åringen: 'inget händer, är det trasigt?'; introts 'Följ en berättelse' öppnar en sökpanel; Om projektet börjar med licens och urval, inte 'dra i tiden och se vad som hände samtidigt'; Dela-knappen ger ingen synlig respons utan urklippsbehörighet; sökrutan behåller gammal text och ger '0 resultat'.",
+   "gissat": "Betyg 1-5 (förstå/lust/förtroende/komma tillbaka) är rollspelsbedömningar. Verklig mänsklig tid, riktiga barns beteende, tangentbord och skärmläsare provades inte.",
+   "varsta": [
+    "k5-nykomlingar-a-003",
+    "k6-nykomlingar-b-001",
+    "k6-nykomlingar-b-002",
+    "k7-nykomlingar-c-005",
+    "k14-larare-002"
+   ],
+   "bra": "Innehållet och källredovisningen fick förtroende 4 av 5 hos fem av sex personor (15-åringen 3); lektionerna beskrivs som 'gulddetaljen men göms' (k7)."
+  },
+  {
+   "amne": "Informationsarkitekturen",
+   "kritiker": [
+    "k11",
+    "k13 (låg pålitlighet)",
+    "k10 (för förslaget)"
+   ],
+   "utslag": "Idag hittar man mest av en slump. Sex mekanismer för vad man ska se, menyn sorterad efter funktion, tio namn på Källor, interna ord (Lager, Förval, Följ). Ett tema i taget kan ersätta fyra av de sex sätten att välja, om temana byggs om, hemvyn Samtidigt behålls och tid/plats förblir egna axlar (avsnitt 8).",
+   "uppmatt": "22 lagerrader (23 med Behåll mina lager), 8 förval, 22 teman, 33 turer = 85 poster i fyra menyer; sex mekanismer, 111 val, 169 ingångar (111 exakt, 169 är k11:s tolkning, ej omräknad); teman täcker 906 av 4 366 händelser (20,8 %: krig 10,1 %, hälsa 6,7 %, katastrofer 6,8 %, sport 4,9 %, barn 0 %); 69 av 106 Visste du?-kort korsar minst två teman; 20 av 22 teman har 0 källposter i fältet sources; Meny har 19 poster i 5 grupper; medeldjup för åtta uppgifter 3,88 tryck idag (räknat på träd 2,5 efter).",
+   "sett": "Sök hamnar bredvid en lupp som inte finns i toppraden; 'Resa' betyder sju saker; sex namn för färgade ytor (Rike, Stat, Stater och områden, Försvunna länder, Länder och landskap, Områden); tolv lägen med tolv utgångsetiketter och inget hem.",
+   "gissat": "Kortsorteringen och alla förstaval (22 celler) är gjorda i huvudet av en läsare. Efter-trycken är räknade på ett träd, inte mätta. 8 temaformer är inte skissade. k13: konkurrenternas gränssnitt kommer från beskrivande sidor.",
+   "varsta": [
+    "k11-informationsarkitekten-001",
+    "k11-informationsarkitekten-002",
+    "k11-informationsarkitekten-003",
+    "k10-slaktaren-003",
+    "k2-interaktion-006"
+   ],
+   "bra": "Tid och plats är redan egna axlar; Källor och Om dina uppgifter bevaras som 'heliga' (k10, k11)."
+  }
+ ],
+ "urvalet": {
+  "regel": [
+   "V1 Uppmätt trängsel: finns en mätt olägenhet av för många synliga händelser i ämnet? (mått: markörer vid ett exakt år, modell kontrollerad mot två webbläsarmätningar 68/68 och 79/80; sajtens egen gräns är cirka 250)",
+   "V2 Bär måttstocken ämnet: har minst hälften av händelserna något mått (poäng över 0) så att en kärna är mer än tie-break?",
+   "V3 Balans: blir ingen världsdel eller cell tom och ingen epok skevare i kärnan än i datan?",
+   "V4 Granskad: har en historiker (och geograf eller förhistoriker vid behov) granskat den exakta kärnlistan?"
+  ],
+  "utslag_kort": "A i 20 av 21 ämnen (alla 15 kategorier, riken, lager, bildlager, Visste du?, textmängd), B bara för turer (handplockad startrad, ingen tur raderas), C i inget. Krig: A. Ingen kärna införs; kärnlistorna är mekaniska och ogranskade, och trängselmotivet vederläggs av mätning (högst 81 markörer vid ett exakt år, aldrig över 21 per kategori).",
+  "amnen": [
+   {
+    "namn": "Krig och konflikter",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 661,
+    "n_pa_globen": 336,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Civilisationer och riken",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 908,
+    "n_pa_globen": 845,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Kultur och arkitektur",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 772,
+    "n_pa_globen": 720,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Vetenskap och uppfinningar",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 333,
+    "n_pa_globen": 319,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Ekonomi och handel",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 304,
+    "n_pa_globen": 304,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Religion",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 298,
+    "n_pa_globen": 289,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Människans ursprung",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 167,
+    "n_pa_globen": 167,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Natur och djur",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 165,
+    "n_pa_globen": 164,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Hälsa och epidemier",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 150,
+    "n_pa_globen": 150,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Katastrofer",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 148,
+    "n_pa_globen": 148,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Upptäcktsresor",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 131,
+    "n_pa_globen": 124,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Sport",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 122,
+    "n_pa_globen": 122,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Rymden",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 112,
+    "n_pa_globen": 111,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Klimat",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 80,
+    "n_pa_globen": 80,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Barn och familjeliv",
+    "grupp": "kategori",
+    "utslag": "A",
+    "n_i_data": 14,
+    "n_pa_globen": 14,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Riken (data/empires)",
+    "grupp": "ovrigt",
+    "utslag": "A",
+    "n_i_data": 742,
+    "n_pa_globen": 742,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Kartlager (22)",
+    "grupp": "ovrigt",
+    "utslag": "A",
+    "n_i_data": 22,
+    "n_pa_globen": 22,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Bildlager (12, 619 skivor, 167 MB)",
+    "grupp": "ovrigt",
+    "utslag": "A",
+    "n_i_data": 12,
+    "n_pa_globen": 12,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Turer (33 i index, 38 turfiler, 21 med lektionsplan, 312 steg)",
+    "grupp": "ovrigt",
+    "utslag": "B",
+    "n_i_data": 38,
+    "n_pa_globen": 38,
+    "forsvinner": "inget (ingen tur raderas; 0 av 38 turfiler)"
+   },
+   {
+    "namn": "Visste du?-kort (106)",
+    "grupp": "ovrigt",
+    "utslag": "A",
+    "n_i_data": 106,
+    "n_pa_globen": 106,
+    "forsvinner": "inget"
+   },
+   {
+    "namn": "Textmängd (sammanfattningar, källnoter, berättelser)",
+    "grupp": "ovrigt",
+    "utslag": "A",
+    "n_i_data": 189990,
+    "n_pa_globen": 189990,
+    "forsvinner": "inget"
+   }
+  ]
+ },
+ "varsta25": [
+  {
+   "rang": 1,
+   "niva": 1,
+   "rubrik": "Tillbaka-knappen lämnar sidan när en ruta, meny eller Platt vy är öppen",
+   "vad": "Paneler, menyer, dialoger och kartlägen skapar inga poster i webbläsarens historik. På en telefon är Tillbaka det man trycker för att stänga ett ark, så besökaren kastas ut ur globen och tappar läget.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "16 provade menyval lämnade history.length oförändrad (2) utom Kom igång och Jämför (k2-001); med Hjälp öppen efter ett besök på robots.txt gav Tillbaka robots.txt, alltså lämnade sidan"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Revisorn körde om: robots.txt -> index -> Meny -> Hjälp (history.length 3 -> 3) -> goBack lämnar till robots.txt"
+    },
+    {
+     "art": "SETT",
+     "text": "Tur och sök fungerar bra (Tillbaka stegar tur-stegen), så mönstret finns men gäller bara tid och fokus"
+    }
+   ],
+   "kritiker": [
+    "k2"
+   ],
+   "antal_kritiker": 1,
+   "fynd": [
+    "k2-interaktion-001"
+   ],
+   "bast_allvar_kritiker": 1,
+   "revision": "Bekräftad i egen körning (k2 pålitlighet HÖG).",
+   "osakert": "Riktig telefon och iOS-svep ej provade (emulerad webbläsare).",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-bakat-lamnar-sidan.txt",
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-menyval-bakat-esc-dubbel.jsonl",
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-tur-bakat.txt"
+   ]
+  },
+  {
+   "rang": 2,
+   "niva": 1,
+   "rubrik": "Ytor ryms inte på låg eller zoomad skärm: Hoppa till år, Skicka förslag, 150 % zoom",
+   "vad": "Rutan Hoppa till år är 431 px hög och går ut under skärmen utan rullning; tidsintervallknapparna finns bara där. Skicka förslag blir en 77 px remsa. Vid 150 % zoom täcker Turer/Meny händelsekortets stängknapp. Samma sak som fas 1 F-02 och F-18, nu återskapad och utvidgad till 200 % zoom på dator.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "Hoppa till år: y=163, höjd 431, nederkant 594 mot skärmens 390 (844x390); 200 % zoom (640x400): nederkant 516 mot 400, tre intervallknappar utanför, ingen rullning (k8-001; revisorn: exakt)"
+    },
+    {
+     "art": "SETT",
+     "text": "Skicka förslag 77 px hög liggande, formuläret ligger under det synliga (k8-003, bild)"
+    },
+    {
+     "art": "SETT",
+     "text": "Liggande: sidhuvud och tidsreglage ca 40 % av höjden, globen ca 220 px (k8-015)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "150 % zoom (267 CSS-px): -100/+100 klipps, Visste du?-kortet nästan dolt, Turer/Meny täcker stängknappen vid 267 px (k6-002; revisorn: bild bekräftad)"
+    }
+   ],
+   "kritiker": [
+    "k8",
+    "k6"
+   ],
+   "antal_kritiker": 2,
+   "fynd": [
+    "k8-ux-tillganglighet-001",
+    "k8-ux-tillganglighet-003",
+    "k8-ux-tillganglighet-015",
+    "k6-nykomlingar-b-002"
+   ],
+   "bast_allvar_kritiker": 1,
+   "revision": "k8-001 exakt, k6-002 bekräftad.",
+   "osakert": "Ryms på 320x568 och 400x800; felet gäller liggande telefon och 150-200 % zoom, inte standardmobilen.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k8-hoppa-zoom200.png",
+    "(arbetsmapp, ej incheckad) bevis/k8-hoppa-till-ar-liggande-sv.png",
+    "(arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-smal.json"
+   ]
+  },
+  {
+   "rang": 3,
+   "niva": 1,
+   "rubrik": "Dialogerna Källor, Hjälp och Lager fångar inte tangentbordsfokus",
+   "vad": "Tab tar fokus bakom dialogen där det blir osynligt. Samma slags ruta beter sig olika (Inställningar och Förslag fångar rätt). Gäller tangentbords- och skärmläsaranvändare. Samma som fas 1 F-16.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "1280x800: 32 av 45 Tab-tryck utanför Hjälp, 23 Källor, 31 Lager; Inställningar 0 (k2-002; revisorn: exakt)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "400x800, 30 Tab: Källor 8 utanför, Hjälp 20, Samtidigt 15, Lager 15, Teman 6, Sök 6; Om, Inställningar, För lärare m.fl. fångar rätt (k8-002); Källor har bara en Escape-lyssnare, aria-modal=true trots det (sources.js:143)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Escape i Teman efter Tab lämnar fokus på BODY (k8-009)"
+    }
+   ],
+   "kritiker": [
+    "k2",
+    "k8"
+   ],
+   "antal_kritiker": 2,
+   "fynd": [
+    "k2-interaktion-002",
+    "k8-ux-tillganglighet-002",
+    "k8-ux-tillganglighet-009"
+   ],
+   "bast_allvar_kritiker": 2,
+   "revision": "k2-002 bekräftad; k8-002 ej stickprovad.",
+   "osakert": "Ingen skärmläsare lyssnade; bara DOM, ARIA och Tab.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-fokus-fangas-inte.txt",
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-kallor-fokus-bakom.txt",
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-kallor-fokus-bakom.png"
+   ]
+  },
+  {
+   "rang": 4,
+   "niva": 1,
+   "rubrik": "Gammal karta fryser sidan i 40-60 sekunder (Upptäcktsresor)",
+   "vad": "Fas 1:s enda krasch (F-01): tung canvasritning i layers/area-style.js och layers/discovery.js blockerar huvudtråden när Gammal karta är på och man öppnar Kom igång. Tre fas 2-kritiker pekar på ytan som kostnad, men ingen körde om kraschen i fas 2.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "Fas 1: 51 s och 60 s (dator), fas 1-syntesen återskapade 41,8 s; mobil över 4 s två gånger (F-01)"
+    },
+    {
+     "art": "SETT",
+     "text": "k10-006: Gammal karta 574 rader + Jämför två tider 407 rader; borttagning sparar 1 066 rader, 2 menyposter, 23 nycklar och kraschfyndet"
+    },
+    {
+     "art": "GISSAT",
+     "text": "k13-005: Gammal karta och Upptäcktsresor konkurrerar med projekt som har större gemenskap (bedömt ur beskrivande sidor)"
+    }
+   ],
+   "kritiker": [
+    "k10",
+    "k13",
+    "k1"
+   ],
+   "antal_kritiker": 3,
+   "fynd": [
+    "k10-slaktaren-006",
+    "k13-005",
+    "k1-grafik-009"
+   ],
+   "bast_allvar_kritiker": 2,
+   "revision": "Ej omkörd av revisorn eller av k2/k8 ('ej körd igen'); k1 nämner hängningen men bedömde ytan från fas 0-bild.",
+   "osakert": "Gäller bara när Gammal karta är påslagen; kostnaden av att ta bort ytan är att man förlorar den gamla kartan med dimma (k10).",
+   "bevisfiler": [
+    "(arbetsmapp fas 1, ej incheckad) fellista.md",
+    "(arbetsmapp fas 1, ej incheckad) bevis/t1-lager-forval-discovery-2000-400.png",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt"
+   ]
+  },
+  {
+   "rang": 5,
+   "niva": 2,
+   "rubrik": "Källor och granskningsstatus: tio namn på samma ingång, upprepad och svår att nå",
+   "vad": "Källpolicyn kräver en källa 'inom ett tryck'; i dag är det 2 tryck från ett öppet kort, 3 från start och 7 tryck med skrivning från sökning till källlänk. Samma uppgift om granskning förklaras upp till fyra gånger i faktarutan medan själva källraden är hopfälld och kryptisk. Åtta kritiker hittade olika delar av detta.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "Sex 'Källor'-ingångar med samma ord för olika saker; Hastings till källlänk: 7 tryck + skrivning (k2-012)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Tio namn och 32 etiketter för samma ingång (k11-007)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Status upp till 4 gånger; stödtexten ca 62 ord mot händelsens 43,5; 20 UI-strängar, 246 ord förklarar nivåerna (k12-001)"
+    },
+    {
+     "art": "SETT",
+     "text": "Källraden för Hastings hopfälld och 'Källor'-länken leder till fel sak (k5-014); källan kräver rullning och två tryck och visar Q-nummer (k6-008); brödtexten står som fakta medan osäkerheten ligger hopfälld (k7-013); två olika 'Källor' i samma faktaruta (k8-007); källpolicyn syns inte som funktion (k13-004, G)"
+    }
+   ],
+   "kritiker": [
+    "k2",
+    "k5",
+    "k6",
+    "k7",
+    "k8",
+    "k11",
+    "k12",
+    "k13"
+   ],
+   "antal_kritiker": 8,
+   "fynd": [
+    "k2-interaktion-012",
+    "k11-007",
+    "k12-redaktoren-001",
+    "k5-nykomlingar-a-014",
+    "k6-nykomlingar-b-008",
+    "k7-nykomlingar-c-013",
+    "k8-ux-tillganglighet-007",
+    "k13-004"
+   ],
+   "bast_allvar_kritiker": 1,
+   "revision": "k12-001 och k2-012 av samma kritikertyper pålitliga; k12 4 av 4 exakta.",
+   "osakert": "Persona-kritikerna är agenter; 'Källor är den heliga ingången' (k10/k11) gör att åtgärden är att slå ihop och förenkla, inte att ta bort.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-hastings-efter-resultat.png",
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-hastings-kallor.png",
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-kallor-oppen.png"
+   ]
+  },
+  {
+   "rang": 6,
+   "niva": 2,
+   "rubrik": "För många och olika sätt att välja vad globen visar",
+   "vad": "Lager (22), förval (8), teman (22), turer (33) och kategorier (15) är fem olika vägar med olika beteende och olika plats i menyn (Turer en knapp överst, Teman/Lager/Sök tre tryck ned). Förval kan visa ingenting eller motsäga sig själva.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "85 poster i fyra menyer: 22 lagerrader (23 med Behåll mina lager), 8 förval, 22 teman, 33 turer (k10-003); 111 val och 169 ingångar, sex mekanismer (k11-001; revisorn: 111 exakt, 169 tolkning)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Nio vägar att få krig på kartan; Turer 1 tryck, Teman/Lager/Sök 3 tryck (k2-006)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "14 av 22 lager ingår i inget förval och ingen tur men ligger bakom sex tryck (k11-013)"
+    },
+    {
+     "art": "SETT",
+     "text": "Fyra mekanismer styr vad kartan visar, och förvalen kan visa ingenting eller motsäga sig själva (k8-006); Lagerval tar tyst bort Visste du?-kortet och tidslinjens hexagoner (k5-005)"
+    },
+    {
+     "art": "GISSAT",
+     "text": "Konkurrenterna har en eller två ingångar (k13-001; k13 märker det 'sett' men ingen konkurrent kördes, revisorn)"
+    }
+   ],
+   "kritiker": [
+    "k10",
+    "k11",
+    "k2",
+    "k8",
+    "k13",
+    "k5",
+    "k6",
+    "k7"
+   ],
+   "antal_kritiker": 8,
+   "fynd": [
+    "k10-slaktaren-003",
+    "k11-001",
+    "k2-interaktion-006",
+    "k8-ux-tillganglighet-006",
+    "k13-001"
+   ],
+   "bast_allvar_kritiker": 1,
+   "revision": "k10-003 (22/33/8/12) och k11-001 (111) bekräftade.",
+   "osakert": "Huvudfrågan i avsnitt 8 bygger på detta.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-teman-turer-lager.txt",
+    "(arbetsmapp fas 0, ej incheckad) a5-teman-turer.json",
+    "arbetskopia av main 0aeb1e00/data/vyer.json"
+   ]
+  },
+  {
+   "rang": 7,
+   "niva": 2,
+   "rubrik": "Följ/Fokus: ordet och lägets namn fungerar inte i något språk",
+   "vad": "Det förbjudna ordet Fokus (beslut 2026-11-11) finns kvar i alla fem språk, och utgången 'Lämna Följ' blir en verbfras med ett läge som objekt. På tyska läses 'Folgen verlassen' som 'lämna konsekvenserna'. Sex språkkritiker och informationsarkitekten hittade det oberoende.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "focus.exit: 'Lämna Följ' / 'Leave Follow' / 'Folgen verlassen' / 'Salir de Seguir' / 'Quitter Suivre'; lineage.followLabel/legend innehåller Fokus/Focus/Enfoque i alla språk (k15-006; revisorn: exakt citerat)"
+    },
+    {
+     "art": "SETT",
+     "text": "Tyska: 'Folgen verlassen' på fyra ställen, 'im Fokus verfolgen' (k16-de-001)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "en lineage.followLabel 'Follow {name} in Focus', lineage.legend 'can be followed in Focus' (k16-en-002; nyckelrader 1787 och 1790)"
+    },
+    {
+     "art": "SETT",
+     "text": "'Seguir {name} en Enfoque' (es), 'Focus' kvar i släktträdet och 'Quitter Suivre' (fr) (k16-es-001, k16-fr-002)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Sök består av elva flikar och heter Följ som läge (k11-005)"
+    },
+    {
+     "art": "SETT",
+     "text": "'Följ' är ett internt ord (k11-008); 'Förval ändrat', 'Lämna Följ' som jargong för en nybörjare (k6-009)"
+    }
+   ],
+   "kritiker": [
+    "k15",
+    "k16-de",
+    "k16-en",
+    "k16-es",
+    "k16-fr",
+    "k11",
+    "k6"
+   ],
+   "antal_kritiker": 7,
+   "fynd": [
+    "k15-006",
+    "k16-de-001",
+    "k16-en-002",
+    "k16-en-003",
+    "k16-es-001",
+    "k16-fr-002",
+    "k11-008"
+   ],
+   "bast_allvar_kritiker": 2,
+   "revision": "k15-006, k16-de-001, en-002, es-001 bekräftade.",
+   "osakert": "Roten ligger i det svenska lägesnamnet 'Följ'; åtgärden är därför ett svenskt ordbeslut först.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k15-kontroll-termer-platshallare-langd.txt",
+    "(arbetsmapp, ej incheckad) bevis/k16-de-stickprov40.txt",
+    "(arbetsmapp, ej incheckad) bevis/k16-de-skanning.txt"
+   ]
+  },
+  {
+   "rang": 8,
+   "niva": 2,
+   "rubrik": "Sök är gömd tre nivåer ned och har ingen knapp på startskärmen",
+   "vad": "Den som vill hitta något bestämt (Hastings, pyramiderna) måste via Meny > Visa > Sök. Hjälpen säger 'Sök' men ordet finns inte på skärmen. Själva sökningen är snabb och bra när man väl är där. Fas 0/1:s mönster, nu hittat av sex kritiker.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "11-åringen: 8 tryck (Kom igång, Nästa, Nästa, Utforska fritt, Meny, Visa, Sök, fältet) (k5-003; revisorn: loggen bekräftar)"
+    },
+    {
+     "art": "SETT",
+     "text": "Föräldern öppnade Hjälp, hittade inte Sök och var framme efter 17 tryck via Turer; pensionären hittade Sök bara för att onboardingens 'Följ en berättelse' råkar öppna den (k6-001)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Mobil: Meny, grupp, post = tre tryck; dator två (k8-005); Sök består av elva flikar och heter Följ som läge (k11-005)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Första kriget: 28-29 tryck, ingen knapp heter 'Krig' (k5-002; revisorn rättade från 17)"
+    },
+    {
+     "art": "GISSAT",
+     "text": "Konkurrenterna har sökruta eller reglage synligt (k13-002; k13 märker det 'sett' men ingen konkurrent kördes)"
+    }
+   ],
+   "kritiker": [
+    "k5",
+    "k6",
+    "k8",
+    "k11",
+    "k13",
+    "k2"
+   ],
+   "antal_kritiker": 6,
+   "fynd": [
+    "k5-nykomlingar-a-003",
+    "k6-nykomlingar-b-001",
+    "k8-ux-tillganglighet-005",
+    "k11-005",
+    "k13-002",
+    "k5-nykomlingar-a-002"
+   ],
+   "bast_allvar_kritiker": 1,
+   "revision": "k5-003 bekräftad (loggen), k5-002 tryckantal rättat.",
+   "osakert": "Persona-testen är agenter.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-06-meny.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-07-visa.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-08-sok.png"
+   ]
+  },
+  {
+   "rang": 9,
+   "niva": 2,
+   "rubrik": "Globen börjar tom ('Händelser av') och Samtidigt/Händelser är två knappar för samma markörer",
+   "vad": "Efter introt och efter hopp står 'Händelser av' och globen är tom; etiketten ser ut som en räknare, inte en knapp. Tryck på Samtidigt tänder markörerna men släcker dem inte igen.",
+   "bevis": [
+    {
+     "art": "SETT",
+     "text": "15-åringen skrev 1066 och sa 'inget händer, är det trasigt?' (k5-004); 'År 1889: 0 händelser' hos läraren (k7-007); startskärmen svarar inte på 'vad vill jag veta?' (k6-005)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Sekvensmätt: Samtidigt öppnar listan och tänder Händelser (80 markörer); Samtidigt igen stänger listan, markörerna står kvar; Händelser medan Samtidigt är öppen släcker markörerna men listan står kvar (k2-005)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Händelser och Samtidigt betyder flera saker (18 etiketter) (k11-010)"
+    },
+    {
+     "art": "SETT",
+     "text": "Två knappar och två lägen för ett och samma; 'Händelser' är 'av' vid start fast lagerregistret säger 'på' (k10-018)"
+    }
+   ],
+   "kritiker": [
+    "k5",
+    "k6",
+    "k7",
+    "k11",
+    "k2",
+    "k10"
+   ],
+   "antal_kritiker": 6,
+   "fynd": [
+    "k5-nykomlingar-a-004",
+    "k6-nykomlingar-b-005",
+    "k7-nykomlingar-c-007",
+    "k11-010",
+    "k2-interaktion-005",
+    "k10-slaktaren-018"
+   ],
+   "bast_allvar_kritiker": 2,
+   "revision": "Ej stickprovad.",
+   "osakert": "Persona-kritikerna är agenter. Fas 1 F-29 (tom lista hänvisar till kategorier 'ovan') hör hit.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-05-fritt.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-04-1066.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-05-handelser.png"
+   ]
+  },
+  {
+   "rang": 10,
+   "niva": 2,
+   "rubrik": "Uppspelningen stannar, har två Fortsätt, och fortsätter medan man läser",
+   "vad": "Fartvalet är 25 år/s men uppspelningen pausar vid varje Visste du?-kort i 6-13 s, banderollen stämmer inte alltid med kortet, och året ändras medan man läser en meny. k2 mäter den för långsam, k5/k6 för snabb; rapporterna beskriver samma sak: hög nominell fart, ryckig verklig.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "1325 till 1419 på 37 s = ca 2,5 år/s mot 25 angivna; pausar vid 1351, 1367, 1405, 1419 i 6-13 s; två knappar 'Fortsätt'; de sju pausvalen ligger fyra tryck ned i Inställningar (k2-008)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "26 år på 1 s (1066 till 1092); året tickade vidare 1202 > 1211 > 1214 medan föräldern läste Samtidigt, Meny och Sök (k6-004)"
+    },
+    {
+     "art": "SETT",
+     "text": "Pausad vid ett nytt Visste du?-kort men det öppnade kortet är en vanlig händelse (k5-009); 35 händelser kräver ca 70 tryck (k7-011)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Uppspelningen stannar efter några år i startvyn (paus vid Visste du?) (k3-009)"
+    },
+    {
+     "art": "GISSAT",
+     "text": "Gapminder låter spela och tona ut det som inte är valt (k13-008, sökresultat; k13 märker det 'sett')"
+    }
+   ],
+   "kritiker": [
+    "k2",
+    "k3",
+    "k5",
+    "k6",
+    "k7",
+    "k13"
+   ],
+   "antal_kritiker": 6,
+   "fynd": [
+    "k2-interaktion-008",
+    "k3-rorelse-009",
+    "k5-nykomlingar-a-009",
+    "k6-nykomlingar-b-004",
+    "k7-nykomlingar-c-011",
+    "k13-008"
+   ],
+   "bast_allvar_kritiker": 2,
+   "revision": "Ej stickprovad.",
+   "osakert": "Bildfrekvens ej bedömbar (programvaru-GL).",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-uppspelning-paus.txt",
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-uppspelning-effektiv-hastighet.txt",
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-spela-paus.png"
+   ]
+  },
+  {
+   "rang": 11,
+   "niva": 2,
+   "rubrik": "Stat, Delstat och Status är samma ord i flera språk",
+   "vad": "Svenskan skiljer dem; engelska, spanska och franska gör det inte, och tyskan kallar Bayern, Wien och Kanton Genf för 'Bundesstaat'. En spansk läsare tror att filtret 'Estado' i Källor gäller stater.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "es 'Estado' för stat, delstat, status och granskningsstatus på samma skärm; en 'State' för Stat och Delstat; fr 'État' för Stat och Delstat (k15-002, k16-es-002, k16-en-012, k16-fr-008)"
+    },
+    {
+     "art": "SETT",
+     "text": "de place.type.state = 'Bundesstaat' för alla stater inklusive delstater och schweiziska kantoner (k16-de-002; revisorn: bekräftat)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Oenighet: k15 påstår att Status också krockar på franska, k16-fr visar att fr har 'Statut' för Status (slås upp i nycklarna)"
+    }
+   ],
+   "kritiker": [
+    "k15",
+    "k16-de",
+    "k16-en",
+    "k16-es",
+    "k16-fr"
+   ],
+   "antal_kritiker": 5,
+   "fynd": [
+    "k15-002",
+    "k16-de-002",
+    "k16-en-012",
+    "k16-es-002",
+    "k16-fr-008"
+   ],
+   "bast_allvar_kritiker": 2,
+   "revision": "k16-de-002 bekräftad.",
+   "osakert": "Roten ligger i svenska skillnaden Stat/Delstat/Status, så fixen beror på ordvalet i svenskan.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k15-saknade-versioner-och-termer.txt",
+    "(arbetsmapp, ej incheckad) bevis/k15-stickprov-150.json",
+    "arbetskopia av main 0aeb1e00/js/focus/place.js"
+   ]
+  },
+  {
+   "rang": 12,
+   "niva": 2,
+   "rubrik": "Start: för många kontroller och åtta sätt att ändra tiden",
+   "vad": "Mobilen visar 33 kontroller vid start varav 24 gäller tid (73 %), mest tidslinjens Visste du?-romber. Tid ändras på minst åtta sätt.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "400x800: 33 kontroller (14 under 44 px); 12 tidskontroller + 12 romber = 24 av 33 (k2-003, k10-001; revisorn: 33/34 stämmer i båda)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "1280x800: 124-125 synliga varav 97 romber (k2, revisorn) mot 82 (57 romber) enligt k10:s snävare definition (bara ej skymda); k10:s -89 % bygger på den smalare definitionen"
+    },
+    {
+     "art": "GISSAT",
+     "text": "Två skilda tidsdomäner och två reglage mot en enda skalbar tidsaxel hos Histography/OHM (k13-007)"
+    }
+   ],
+   "kritiker": [
+    "k2",
+    "k10",
+    "k13"
+   ],
+   "antal_kritiker": 3,
+   "fynd": [
+    "k10-slaktaren-001",
+    "k2-interaktion-003",
+    "k13-007"
+   ],
+   "bast_allvar_kritiker": 1,
+   "revision": "k10-001/k2-003 definitionskonflikt, båda stämmer med sin definition; mobil stämmer i båda.",
+   "osakert": "k10:s mål (9 kontroller) är ett räknat förslag, inte byggt.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-kontroller-start.txt",
+    "(arbetsmapp fas 0, ej incheckad) m1-mobil-start.json",
+    "(arbetsmapp fas 0, ej incheckad) m2-dator-start.json"
+   ]
+  },
+  {
+   "rang": 13,
+   "niva": 2,
+   "rubrik": "Lärarmaterialet: bara på papper, pekar på en knapp som inte nås, gömt",
+   "vad": "Lärarens instruktion visas ingenstans på skärmen; alla 21 lärartexter pekar på Presentationsläge som inte går att nå i lektionen och nämner aldrig duken; Förintelsen och Kolonierna är märkta 45 min men har 20 och 19 steg.",
+   "bevis": [
+    {
+     "art": "SETT",
+     "text": "lesson.teacher läses bara i print-sheet.js:225; allt skrivs ut i ett jobb; elevbladet saknar länk/QR (k14-001, kod)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "21 av 21 lesson.teacher.sv säger 'Presentationsläge', 0 nämner duken; teacher.js:93-95 returnerar under aktiv lektion (k14-002; revisorn: exakt)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Förintelsen 20 steg/45 min, Kolonierna 19 steg/45 min (k14-005; revisorn: exakt)"
+    },
+    {
+     "art": "SETT",
+     "text": "Läraren hittade lektionerna efter ca 40-52 tryck; 'För lärare' tre tryck in utan årskursfilter (k7-006); lektioner och lärarverktyg som 'sopkorg' i Hjälp (k11-006)"
+    }
+   ],
+   "kritiker": [
+    "k14",
+    "k7",
+    "k11",
+    "k10"
+   ],
+   "antal_kritiker": 4,
+   "fynd": [
+    "k14-larare-001",
+    "k14-larare-002",
+    "k14-larare-005",
+    "k7-nykomlingar-c-006"
+   ],
+   "bast_allvar_kritiker": 2,
+   "revision": "k14 4 av 4 exakta.",
+   "osakert": "Ingen riktig lärare eller utskrift; k10-008 vill ta bort lärarverktygen, k14/k11 vill ordna dem (konflikt).",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k14-larare-kodbevis.txt",
+    "arbetskopia av main 0aeb1e00/js/ui/print-sheet.js:225",
+    "arbetskopia av main 0aeb1e00/js/ui/print-sheet.js:289"
+   ]
+  },
+  {
+   "rang": 14,
+   "niva": 2,
+   "rubrik": "Texter hänvisar till knappar som inte finns (Mer, Inställningar, Sök)",
+   "vad": "play.pausesAt och teacher.shareText säger 'Mer › Inställningar' och 'Dela under Mer' i alla fem språk men menyn heter Meny. Rotorsaken ligger i den svenska källsträngen. Hjälpen säger 'Sök' men ingen sökknapp syns.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "10 strängar i fem språk (k11-016); 13 döda sök-texter ligger kvar i fem språk (45 översatta strängar som aldrig visas)"
+    },
+    {
+     "art": "SETT",
+     "text": "en 'Change it under More › Settings', es 'Más › Ajustes' (k16-en-001, k16-es-006; revisorn: bekräftat, rotorsak sv)"
+    },
+    {
+     "art": "SETT",
+     "text": "Hjälpen säger 'Sök' men ordet finns inte på skärmen (k6-001)"
+    }
+   ],
+   "kritiker": [
+    "k16-en",
+    "k16-es",
+    "k11",
+    "k6"
+   ],
+   "antal_kritiker": 4,
+   "fynd": [
+    "k16-en-001",
+    "k16-es-006",
+    "k11-016",
+    "k6-nykomlingar-b-001"
+   ],
+   "bast_allvar_kritiker": 1,
+   "revision": "Bekräftade.",
+   "osakert": "",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k16-en-keyrefs.txt",
+    "(arbetsmapp, ej incheckad) bevis/k16-en-dump2.txt",
+    "(arbetsmapp, ej incheckad) bevis/k16-en-dump3.txt"
+   ]
+  },
+  {
+   "rang": 15,
+   "niva": 2,
+   "rubrik": "Menyn: 19 poster i 5 grupper sorterade efter funktion, olika på mobil och dator",
+   "vad": "Grupperna Karta, Visa, Hjälp, Om, Dela säger inte vad besökaren vill göra; Inställningar (med Lugn rörelse och Stor text) ligger under Om; mobil har dragspel, dator tre kolumner.",
+   "bevis": [
+    {
+     "art": "SETT",
+     "text": "Meny i index.html: 4+3+3+5+3 poster + Börja om = 19 i 5 grupper; 24 trycksaker med grupprubrikerna (k10-004 märker det 'sett' i koden; revisorn räknade om: 19 stämmer)"
+    },
+    {
+     "art": "GISSAT",
+     "text": "Kortsortering i huvudet: bara gruppen Karta känns igen av alla tre besökartyper (k11-004; kortsorteringen är GISSAD av k11 själv)"
+    },
+    {
+     "art": "SETT",
+     "text": "Inställningar under Om, pausreglerna tar mer än halva ytan (k11-011); dragspel med extra tryck på mobil, tre kolumner på dator (k2-016)"
+    }
+   ],
+   "kritiker": [
+    "k10",
+    "k11",
+    "k2"
+   ],
+   "antal_kritiker": 3,
+   "fynd": [
+    "k10-slaktaren-004",
+    "k11-004",
+    "k2-interaktion-016",
+    "k11-011"
+   ],
+   "bast_allvar_kritiker": 1,
+   "revision": "k10-004 bekräftad.",
+   "osakert": "Sorteringsresultatet är GISSAT (en läsare).",
+   "bevisfiler": [
+    "arbetskopia av main 0aeb1e00/index.html:280-355",
+    "(arbetsmapp fas 0, ej incheckad) a1-sidhuvud-menyer.json",
+    "(arbetsmapp, ej incheckad) bevis/k11-meny-visa-mobil.png"
+   ]
+  },
+  {
+   "rang": 16,
+   "niva": 2,
+   "rubrik": "Sidan säger aldrig vad den är, och introt leder inte till innehåll",
+   "vad": "Om projektet börjar med licens och urval; Om källorna med statistik. Ingenstans står 'dra i tiden och se vad som hände samtidigt'. Introts 'Följ en berättelse' öppnar en allmän sökpanel, inte en berättelse.",
+   "bevis": [
+    {
+     "art": "SETT",
+     "text": "11-åringen återgav bara 'ett hobbyprojekt med urval'; 15-åringen gav upp efter första stycket (k5-001)"
+    },
+    {
+     "art": "SETT",
+     "text": "Introt (Eiffeltornet, Nintendo) visar idén bättre än något textavsnitt men leder inte till uppgiften man kom för (k5-001); pensionären: Kom igång fungerade bra (k6-005)"
+    },
+    {
+     "art": "SETT",
+     "text": "'Följ en berättelse' gav panelen Sök med sju rubriker (Teman 22, Länder 310, Krig 66, Stater 731) (k7-005); 'Om projektet' säger inte med en mening vad sajten är (k7-012, k6-007)"
+    }
+   ],
+   "kritiker": [
+    "k5",
+    "k6",
+    "k7"
+   ],
+   "antal_kritiker": 3,
+   "fynd": [
+    "k5-nykomlingar-a-001",
+    "k6-nykomlingar-b-007",
+    "k7-nykomlingar-c-012",
+    "k7-nykomlingar-c-005"
+   ],
+   "bast_allvar_kritiker": 2,
+   "revision": "Ej stickprovad; alla tre är agent-personor.",
+   "osakert": "k10 vill ta bort Kom igång och Börja här (motstridigt: två personor tyckte Kom igång fungerade bra).",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-39-omprojektet.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-40-omtopp.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-23-about-en.png"
+   ]
+  },
+  {
+   "rang": 17,
+   "niva": 2,
+   "rubrik": "Samtidighet, produktens idé, har ingen egen gest och korsar teman",
+   "vad": "Idén bärs av 106 Visste du?-kort, listan Samtidigt och en tur (Mammuten och pyramiden). Ett tema-val som inte rymmer korsande kort tappar idén.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "69 av 106 Visste du?-kort har händelser från minst två av åtta teman; flaggskeppet mammut-pyramid ligger i två (k11-003; revisorn: exakt)"
+    },
+    {
+     "art": "SETT",
+     "text": "Samtidigheten är den enda egna saken jämfört med Histography, OHM, Gapminder m.fl. (k13-003)"
+    },
+    {
+     "art": "GISSAT",
+     "text": "Att besökare inte uppfattar detta som produktens poäng (k13-003 egen markering; k13 märker fyndet 'sett')"
+    }
+   ],
+   "kritiker": [
+    "k11",
+    "k13"
+   ],
+   "antal_kritiker": 2,
+   "fynd": [
+    "k11-003",
+    "k13-003"
+   ],
+   "bast_allvar_kritiker": 1,
+   "revision": "k11-003 exakt; k13-003 överdriven (negativt allmänpåstående, 8 sidor öppnade, '37 %' ej spårbart).",
+   "osakert": "Använd bara k11-delen som belägg.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k11-mat-funfacts.txt",
+    "(arbetsmapp, ej incheckad) bevis/k11-mat-ff-per-tema.txt",
+    "(arbetsmapp, ej incheckad) bevis/k11-mat-namn.txt"
+   ]
+  },
+  {
+   "rang": 18,
+   "niva": 3,
+   "rubrik": "Pekytor under 44 px (Visste du?-romberna, rikessymboler, Sök-brickor, källänkar)",
+   "vad": "Tidslinjens Visste du?-romber är 18x16 px på mobil och 13x13 på dator och utgör 68-70 % av allt klickbart vid start; kluster ligger tätt. Fas 1 F-44, F-46.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "Romber 18x16 px (12 st) på mobil, 13x13 (97 st) på dator; 57 av 82 klickbara vid 1280x800 (k10-013; k6-010, k7-003, k10-013: revisorn bekräftade)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "31 av 50 kontroller under 44 px på mobil; 13 händelseklungor (28x28, 34x28) ofarliga (osynlig träffyta), verkligt små: 12 romber (0 av 4 träffar vid 22 px), 3 rikessymboler 26x26; 14 av 24 Sök-kontroller 40 px; källänkar 18 px (k8-008)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Markörer 28x28, chips 40 px, språkmeny 40 px, Tecken 49x14 (k2-014); tryckytor i Tillbaka, länkraden, hexagonerna (k5-013)"
+    }
+   ],
+   "kritiker": [
+    "k2",
+    "k5",
+    "k6",
+    "k7",
+    "k8",
+    "k10"
+   ],
+   "antal_kritiker": 6,
+   "fynd": [
+    "k2-interaktion-014",
+    "k5-nykomlingar-a-013",
+    "k6-nykomlingar-b-010",
+    "k7-nykomlingar-c-003",
+    "k8-ux-tillganglighet-008",
+    "k10-slaktaren-013"
+   ],
+   "bast_allvar_kritiker": 2,
+   "revision": "Bekräftade (k6-010, k7-003, k10-013).",
+   "osakert": "Riktig telefon och riktiga fingrar ej provade.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-tryckytor.txt",
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-romb-kluster.png",
+    "(arbetsmapp, ej incheckad) bevis/k2-interaktion-marker-tryck.png"
+   ]
+  },
+  {
+   "rang": 19,
+   "niva": 3,
+   "rubrik": "Levereras men visas aldrig i produktion: 130 JS-filer, 126 animationer, 3D-figurer, provlägestexter",
+   "vad": "Provlägen (PROVLAGE=false) och jordens läge (GEOLOGIC_ENABLED=false) är avstängda men kopieras ändå till bygget; delar hämtas vid start. Besökaren märker ingenting; kostnaden är utvecklarens (bygge, test, läsning, översättning) och hostingens.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "302 JS-filer, 60 850 rader, 4 620 298 B; 130 filer/24 205 rader (2,39 MB, 40 %) hämtas aldrig (k10-002; revisorn: 302/60 850/4,62 MB exakt; 173 nåbara inte reproducerat, statisk graf ger 168 filer/35 986 rader, alltså 134 filer/24 864 rader (BERÄKNAT här ur revisorns tal))"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "moments.json 731 KiB hämtas vid start, 99 % animationsbildtexter (k3-006); 2 629 ord/458 nycklar (19,7 % av UI-texten) hör till provlägen (k12-002; revisorn: exakt)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Jordens läge: 1 232 rader hämtas ändå av alla, 7,39 MB data i dist/ (k10-014)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Första besöket ca 14,5 MB enligt serverlogg (k10-005; revisorn omräknade inte), m1 10,76 MB överfört"
+    }
+   ],
+   "kritiker": [
+    "k10",
+    "k3",
+    "k12",
+    "k4",
+    "k1"
+   ],
+   "antal_kritiker": 5,
+   "fynd": [
+    "k10-slaktaren-002",
+    "k10-slaktaren-005",
+    "k3-rorelse-006",
+    "k12-redaktoren-002",
+    "k10-slaktaren-014"
+   ],
+   "bast_allvar_kritiker": 1,
+   "revision": "Siffrorna stämmer i huvudsak.",
+   "osakert": "Efter-läget är räknat, inte byggt.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-prod-graf.txt",
+    "(arbetsmapp, ej incheckad) bevis/k10-slaktaren-js-slakt.txt",
+    "arbetskopia av main 0aeb1e00/js/prova-bygge.js:3"
+   ]
+  },
+  {
+   "rang": 20,
+   "niva": 3,
+   "rubrik": "Faktarutan har 16 tidsåldersskinn och två ytspråk",
+   "vad": "Samma komponent byter utseende efter epok (pergament, svart sten med guldram, marinblått, en randig luftpostram). Besökaren får tolka varje kort på nytt. Tre kritiker kallar det den tydligaste sprickan i formspråket.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "16 frame-*-klasser, 127 färgvariabler (k1-001; revisorn: 16 frame, 122 strängare regex), 41 knappselektorer, 30 storlekar, 32 radier (k9-001; exakt)"
+    },
+    {
+     "art": "SETT",
+     "text": "Åtta provade år: pergament (1066, 1500, 2011), svart med guldram (1789, Stonehenge), marinblått med guldram (1929), turkos ram (1969), randig luftpostram (451 f.Kr.) (k1-001, bild)"
+    },
+    {
+     "art": "SETT",
+     "text": "Ljus pergament i en mörk app: två ytsystem med två fokusfärger (k4-013); pergament och mörka kort i samma flöde (k1-003)"
+    }
+   ],
+   "kritiker": [
+    "k1",
+    "k4",
+    "k9"
+   ],
+   "antal_kritiker": 3,
+   "fynd": [
+    "k1-grafik-001",
+    "k4-formsprak-001",
+    "k9-formgivaren-001",
+    "k1-grafik-003",
+    "k4-formsprak-013"
+   ],
+   "bast_allvar_kritiker": 1,
+   "revision": "Bekräftade.",
+   "osakert": "Sex av sexton ramar sågs inte (k4).",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k1-grafik-faktaruta-skinn-eror.png",
+    "(arbetsmapp, ej incheckad) bevis/k1-grafik-dator-tur-lindisfarne.png",
+    "(arbetsmapp, ej incheckad) bevis/k4-vagg-faktarutans-ramar.png"
+   ]
+  },
+  {
+   "rang": 21,
+   "niva": 3,
+   "rubrik": "Text för liten och för mycket mono; ingen textstorlek på mobil",
+   "vad": "Två tredjedelar av texten är 12 px och IBM Plex Mono bär över hälften av all synlig text, även löpande text. 'Stor text' gäller bara från 900 px; den som behöver större text på mobil har bara webbläsarzoom.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "Mobil: 725 av 1 082 textnoder 12,0 px (67 %), 785 under 14 px (73 %); mono 673/1 082 (62 %); dator mono 794/1 390 (57 %) (k1-002, k1-004; revisorn: bekräftat; 'inget under 12 px' gäller inte datorn, 15 noder under 12 px)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "Stor text kryssad på 400 px: html 16 px/body 14 px oförändrade (k6-003; revisorn: MANUAL_MIN_WIDTH=900, avsiktligt designval)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "75 font-size-deklarationer i style.css (revisorn; k8 anger 67); 21 rader på 11 px i Turer-menyn (k8-010)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "36 px-storlekar mot en skala på fem (k4-006)"
+    }
+   ],
+   "kritiker": [
+    "k1",
+    "k4",
+    "k6",
+    "k8"
+   ],
+   "antal_kritiker": 4,
+   "fynd": [
+    "k1-grafik-002",
+    "k1-grafik-004",
+    "k6-nykomlingar-b-003",
+    "k8-ux-tillganglighet-010",
+    "k4-formsprak-006"
+   ],
+   "bast_allvar_kritiker": 1,
+   "revision": "Bekräftade med små rättelser.",
+   "osakert": "Riktig typrendering på telefon/projektor ej provad. Tidigare beslut (CLAUDE.md) anger mono för årtal och metadata; kritikerna mäter att den används mer än så.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k1-grafik-mobil-temakort.png",
+    "(arbetsmapp, ej incheckad) bevis/k1-grafik-analys.json",
+    "(arbetsmapp, ej incheckad) bevis/k1-grafik-audit-mobil.json"
+   ]
+  },
+  {
+   "rang": 22,
+   "niva": 3,
+   "rubrik": "Texter klipps, är för långa för rutan eller täcker kartan på 400 px",
+   "vad": "Översättningar är 17-21 % längre än svenskan och ingen text är skriven för 400 px; legender och kartnoter täcker halva kartan. Fas 1 F-30..F-34.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "Korta etiketter median 1,04 (en), 1,17 (de), 1,18 (es), 1,21 (fr) gånger svenskan; 6/12/18/20 % minst 1,5 gånger längre (k15-007; teckenantal, pixelbredd ej mätt)"
+    },
+    {
+     "art": "SETT",
+     "text": "Religionslegenden ca 15 rader täcker vänstra tredjedelen och når ned till tidskontrollerna (k5-006); teckenförklaringar täcker upp till 45 % av höjden (k7-009); kartnoter 530 tecken i en liten ruta (k16-es-013)"
+    },
+    {
+     "art": "SETT",
+     "text": "Rubrikraden under årtalet klipps vid 320 px (k8-014)"
+    }
+   ],
+   "kritiker": [
+    "k15",
+    "k5",
+    "k7",
+    "k8",
+    "k16-de",
+    "k16-es"
+   ],
+   "antal_kritiker": 6,
+   "fynd": [
+    "k15-007",
+    "k15-008",
+    "k5-nykomlingar-a-006",
+    "k7-nykomlingar-c-009",
+    "k8-ux-tillganglighet-014",
+    "k16-es-012"
+   ],
+   "bast_allvar_kritiker": 3,
+   "revision": "Ej stickprovad.",
+   "osakert": "Allt språkmått är teckenantal; avklippning kan inte avgöras utan renderad bredd.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k15-kontroll-termer-platshallare-langd.txt",
+    "(arbetsmapp, ej incheckad) bevis/k15-kontroll-tilltal-ident-langd.txt",
+    "(arbetsmapp, ej incheckad) bevis/k15-langa-etiketter-1.7x.txt"
+   ]
+  },
+  {
+   "rang": 23,
+   "niva": 3,
+   "rubrik": "Blandat tilltal (du/Sie/vous/usted) trots beslutet efter ålder",
+   "vad": "Spanska mongolvaldet-fall har 'tú' där tyskan har Sie; tyska/franska ming-fall och abbasidkalifatet-fall slutfrågan är du/tu medan övriga rikesturer har Sie/vous; tyska Samtidighetsjaktens rubrik har Sie fast jakten ska ha du; franska elevbladet har vous där svenskan har du.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "Mönstersökning över turer och UI (k15-003)"
+    },
+    {
+     "art": "SETT",
+     "text": "Tyska: slutfrågan i ming-fall, jaktens rubrik, lärarpanelens metertext (k16-de-005); spanska: fyra ställen (k16-es-003); franska: två rikes-fall-turer och elevbladet (k16-fr-003)"
+    }
+   ],
+   "kritiker": [
+    "k15",
+    "k16-de",
+    "k16-es",
+    "k16-fr"
+   ],
+   "antal_kritiker": 4,
+   "fynd": [
+    "k15-003",
+    "k16-de-005",
+    "k16-es-003",
+    "k16-fr-003"
+   ],
+   "bast_allvar_kritiker": 2,
+   "revision": "Ej stickprovad (tu/vous-bruk ej verifierat av revisorn).",
+   "osakert": "Beslut 2026-11-08 (tilltal efter ålder) är grunden.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k15-tilltal-tur.txt",
+    "(arbetsmapp, ej incheckad) bevis/k15-tilltal-tur-exempel.json",
+    "(arbetsmapp, ej incheckad) bevis/k15-tilltal-ui-du.txt"
+   ]
+  },
+  {
+   "rang": 24,
+   "niva": 3,
+   "rubrik": "Tre av fem språk är AI-översatta och bara AI-granskade, men märkta reviewed/complete",
+   "vad": "sprak.json: en unreviewed (men reservspråk för allt som saknas), de/es/fr reviewed av 'Codex (DasKrokodil)'. Ingen människa från Tyskland/Österrike/Schweiz, Latinamerika eller Frankrike har läst. 'Reviewed' ger ett sken av granskning.",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "sprak.json: en unreviewed, de/es/fr reviewed av 'Codex (DasKrokodil)', translatedBy Claude Code, Codex; 2 231 nycklar (k15-001; revisorn: exakt)"
+    },
+    {
+     "art": "SETT",
+     "text": "es complete: true och 'reviewed' trots 13 fynd, sex av dem sådant en modersmålsläsare ser direkt (k16-es-015); engelskans status unreviewed men auto-vald (k16-en-015)"
+    },
+    {
+     "art": "GISSAT",
+     "text": "De ca 76 400 textobjekten per språk i data/ är OLÄSTA; stickproven fann 2 fel och 20 tveksamma av 150 (k15)"
+    }
+   ],
+   "kritiker": [
+    "k15",
+    "k16-es",
+    "k16-en",
+    "k16-de",
+    "k16-fr"
+   ],
+   "antal_kritiker": 5,
+   "fynd": [
+    "k15-001",
+    "k16-es-015",
+    "k16-en-015"
+   ],
+   "bast_allvar_kritiker": 2,
+   "revision": "k15-001 exakt.",
+   "osakert": "k10-020 och k13-009 vill ta bort de/es/fr; k16-kritikerna rättar i stället (konflikt, avsnitt 5).",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k15-saknade-versioner-och-termer.txt",
+    "(arbetsmapp, ej incheckad) bevis/k15-stickprov-150.json",
+    "arbetskopia av main 0aeb1e00/data/ui/sprak.json"
+   ]
+  },
+  {
+   "rang": 25,
+   "niva": 3,
+   "rubrik": "Källräknarna i Om källorna går inte ihop, och 'två källor' är ofta Wikipedia + Wikidata",
+   "vad": "Skeptikern räknade på panelen och fick andra summor än 'Läget just nu'. Märket 'två källor stämmer' kan läsas som två oberoende källor när den andra ofta är Wikidata. Sidan är öppen om att Wikipedia är sekundärkälla; problemet är märkets namn, inte ärligheten (k7).",
+   "bevis": [
+    {
+     "art": "UPPMÄTT",
+     "text": "'Läget just nu' 5 944 kontrollerade och 1 116 med andra källa mot gruppernas 4 493+2 074+67+52 = 6 686 och 1 064+176 = 1 240 (k7-001; revisorn: räkneexemplen riktiga, slutsatsen för stark, grupper kan överlappa; 'Religioner 0 källor · 67 uppgifter' är en verklig oklarhet)"
+    },
+    {
+     "art": "UPPMÄTT",
+     "text": "data/sources.json: 13 323 källposter, 7 199 med Wikipedia, 1 452 med Wikidata; av 1 034 händelser med two-sources har 749 Wikidata som ena källan (319 exakt Wikipedia+Wikidata) (k7-002; revisorn omräknade: poängen stöds, 62 % bygger på annan nämnare)"
+    }
+   ],
+   "kritiker": [
+    "k7"
+   ],
+   "antal_kritiker": 1,
+   "fynd": [
+    "k7-nykomlingar-c-001",
+    "k7-nykomlingar-c-002"
+   ],
+   "bast_allvar_kritiker": 2,
+   "revision": "Delvis bekräftade (förbehåll).",
+   "osakert": "Persona-skeptiker (agent). Orsaken till differensen är GISSAD av k7.",
+   "bevisfiler": [
+    "(arbetsmapp, ej incheckad) bevis/k7-nykomlingar-c-S-03-kallor.png",
+    "(arbetsmapp, ej incheckad) bevis/k7-nykomlingar-c-S-04-alla-kallor.png",
+    "(arbetsmapp, ej incheckad) bevis/k7-nykomlingar-c-S-33-tur-kallor.png"
+   ]
+  }
+ ],
+ "nasta_i_ko": [
+  {
+   "kluster": "S25",
+   "text": "Nio stäng-varianter, tolv lägen utan hem (k4-004, k2-010, k11-009, k8-013; 4 kritiker, uppmätt/sett)"
+  },
+  {
+   "kluster": "S33",
+   "text": "Turlistan lång och oordnad, 21 lektioner listade två gånger (k11-012, k10-011, k5-015, k6-011; 4 kritiker)"
+  },
+  {
+   "kluster": "S31",
+   "text": "Textmängd: 61 % av händelsetexten i mening 2-3, 81 548 ord anteckningar, 312 tursteg median 49 ord (k12-003..007, k12 ensam, 4 av 4 stickprov exakta)"
+  },
+  {
+   "kluster": "S28",
+   "text": "Svenska läroplansbegrepp (Lgr22, Klassen 1-3) och interna ord för barn/andra länder (k16-de-011, en-007, en-014, es-014, k15-011, k15-016; 4 kritiker, sett)"
+  },
+  {
+   "kluster": "S27",
+   "text": "Språkbyte laddar om sidan 4,7 s och stänger det öppna (k2-007); hårdkodad svensk aria-text i andra språk (k5-012, k6-012; fas 1 F-06..09)"
+  },
+  {
+   "kluster": "S30",
+   "text": "Årtalsrutan avvisar 'v. Chr.' på tyska/spanska/franska (k16-de-003; egen körning, revisorn bekräftade; koden i model.js rad 430)"
+  },
+  {
+   "kluster": "S24",
+   "text": "Bildspråket spretar: 33 AI-bilder i 14 stilar, 3D-figurer, leksaksintryck (k1-013, k4-002, k1-008, k4-003; sett)"
+  },
+  {
+   "kluster": "S23",
+   "text": "15 kategorifärger: ΔE 15,6 (vetenskap/klimat), 8,9 vid deuteranopi; nio par under ΔE 26 (k1-006, k9-005; uppmätt, revisorn exakt)"
+  },
+  {
+   "kluster": "S29",
+   "text": "Sökrutan minns gammal text: 'JesusHastingsHastinHastingsgs', 0 träffar (k5-016, k7-004; två personor, sett)"
+  },
+  {
+   "kluster": "S34",
+   "text": "Vilande globen ritas om 11,9 bilder/s med vald händelse; 99 % huvudtråd (k3-007; uppmätt, programvaru-GL)"
+  },
+  {
+   "kluster": "S32",
+   "text": "Tabbordning: 18 (mobil) respektive 27 (dator) markörer före årtal och Meny, ingen hopplänk, inget main-landmärke (k8-004; gäller med markörlagret på)"
+  }
+ ],
+ "monster": [
+  {
+   "monster": "Sök gömd tre nivåer ned",
+   "antal_kritiker": "6",
+   "vilka": "k5, k6, k8, k11, k13 (+k2)",
+   "bast_allvar": "1",
+   "art": "U/S",
+   "revision": "Bekräftad (k5-003)"
+  },
+  {
+   "monster": "Källor: tio namn, sex ingångar, status upprepad och svårfunnen",
+   "antal_kritiker": "8",
+   "vilka": "k2, k5, k6, k7, k8, k11, k12, k13",
+   "bast_allvar": "1",
+   "art": "U/S",
+   "revision": "k12 exakta; k2-012 pålitlig"
+  },
+  {
+   "monster": "För många sätt att välja vad globen visar",
+   "antal_kritiker": "8",
+   "vilka": "k2, k5, k6, k7, k8, k10, k11, k13",
+   "bast_allvar": "1",
+   "art": "U/S",
+   "revision": "k10-003, k11-001 bekräftade"
+  },
+  {
+   "monster": "Tom glob vid start och två knappar för samma markörer",
+   "antal_kritiker": "6",
+   "vilka": "k2, k5, k6, k7, k10, k11",
+   "bast_allvar": "2",
+   "art": "S/U",
+   "revision": "Ej stickprovad"
+  },
+  {
+   "monster": "Pekytor under 44 px (Visste du?-romberna)",
+   "antal_kritiker": "6",
+   "vilka": "k2, k5, k6, k7, k8, k10",
+   "bast_allvar": "2",
+   "art": "U",
+   "revision": "Bekräftade"
+  },
+  {
+   "monster": "Uppspelningen: auto-paus, två Fortsätt, fel hastighet",
+   "antal_kritiker": "6",
+   "vilka": "k2, k3, k5, k6, k7, k13",
+   "bast_allvar": "2",
+   "art": "U/S",
+   "revision": "Ej stickprovad"
+  },
+  {
+   "monster": "Följ/Fokus: ordet och lägets namn",
+   "antal_kritiker": "7",
+   "vilka": "k6, k11, k15, k16-de, k16-en, k16-es, k16-fr",
+   "bast_allvar": "2",
+   "art": "U/S",
+   "revision": "Bekräftade"
+  },
+  {
+   "monster": "Stat/Delstat/Status",
+   "antal_kritiker": "5",
+   "vilka": "k15, k16-de, k16-en, k16-es, k16-fr",
+   "bast_allvar": "2",
+   "art": "U/S",
+   "revision": "k16-de-002 bekräftad; k15/k16-fr oense om franskan"
+  },
+  {
+   "monster": "Texter klipps eller täcker kartan på 400 px",
+   "antal_kritiker": "6",
+   "vilka": "k5, k7, k8, k15, k16-de, k16-es",
+   "bast_allvar": "3",
+   "art": "U/S",
+   "revision": "Ej stickprovad"
+  },
+  {
+   "monster": "Blandat tilltal trots beslut",
+   "antal_kritiker": "4",
+   "vilka": "k15, k16-de, k16-es, k16-fr",
+   "bast_allvar": "2",
+   "art": "U/S",
+   "revision": "Ej stickprovad"
+  },
+  {
+   "monster": "Faktarutans 16 skinn och två ytspråk",
+   "antal_kritiker": "3",
+   "vilka": "k1, k4, k9",
+   "bast_allvar": "1",
+   "art": "S/U",
+   "revision": "Bekräftade"
+  },
+  {
+   "monster": "Text under 14 px, mono över hälften av texten",
+   "antal_kritiker": "4",
+   "vilka": "k1, k4, k6, k8",
+   "bast_allvar": "1",
+   "art": "U",
+   "revision": "Bekräftade med små rättelser"
+  },
+  {
+   "monster": "Hänvisningar till knappar som inte finns (Mer, Sök)",
+   "antal_kritiker": "4",
+   "vilka": "k6, k11, k16-en, k16-es",
+   "bast_allvar": "1",
+   "art": "S/U",
+   "revision": "Bekräftade; rot i svenskan"
+  },
+  {
+   "monster": "Kod och data som levereras men aldrig visas",
+   "antal_kritiker": "5",
+   "vilka": "k1, k3, k4, k10, k12",
+   "bast_allvar": "1",
+   "art": "U",
+   "revision": "Bekräftade i huvudsak"
+  },
+  {
+   "monster": "Många stäng- och lämna-sätt, tolv lägen utan hem",
+   "antal_kritiker": "5",
+   "vilka": "k2, k4, k5, k8, k11",
+   "bast_allvar": "2",
+   "art": "U/S",
+   "revision": "Ej stickprovad"
+  },
+  {
+   "monster": "Tangentbordsfokus fångas inte",
+   "antal_kritiker": "2 (+ fas 1 F-16)",
+   "vilka": "k2, k8",
+   "bast_allvar": "2",
+   "art": "U",
+   "revision": "k2-002 bekräftad"
+  },
+  {
+   "monster": "Översättningar utan mänsklig granskning",
+   "antal_kritiker": "5",
+   "vilka": "k15, k16-de, k16-en, k16-es, k16-fr (+k10, k13 som kostnad)",
+   "bast_allvar": "2",
+   "art": "U/S",
+   "revision": "k15-001 exakt"
+  }
+ ],
+ "kan_tas_bort": [
+  {
+   "grupp": "A. Osynligt för besökaren (kostnad för besökaren: ingen)",
+   "rader": [
+    {
+     "vad": "130 JS-filer/24 205 rader som levereras men aldrig hämtas i produktion (3D-figurer 13 220 rader/58 filer, animationer 4 362/37, övriga prov+affisch 3 118, tidsresenär 2 275, jordens läge 1 230)",
+     "art": "U",
+     "besparing": "2,39 MB, 40 % av alla rader; build-site.sh:103 kopierar allt; steg 1 kostar ingenting (kopiera inte provlägesfilerna)",
+     "kostnad_for_besokaren": "ingen; DasKrokodils senaste experiment (3D-figurer #4494, animationer #4739, väsen #5019) läggs i arkivgren, historiken bevaras",
+     "foreslas_av": "k10-002, k3-006, k4-003, k1-012",
+     "motstand_eller_notering": "revisorn: totalerna exakta, 173 nåbara inte exakt; k1 vill behålla 30 av 483 figurer"
+    },
+    {
+     "vad": "26 provlägen: 22 tas bort, 3 blir standard, 1 parkeras; ge nya prov en livslängd",
+     "art": "U",
+     "besparing": "187 'prova'- och 218 'resa'-nycklar, provnotisen (F-20), dev-bygget",
+     "kostnad_for_besokaren": "DasKrokodils experiment arkiveras",
+     "foreslas_av": "k10-009, k10-026 (G om att fler tillkommer)",
+     "motstand_eller_notering": "besluta efter konceptvalet"
+    },
+    {
+     "vad": "moments.json (0,75 MB) och 126 animationsfiler hämtas/levereras för ett provläge",
+     "art": "U",
+     "besparing": "731 KiB vid start; 99 % är animationsbildtexter; 8 089 ord bildtexter",
+     "kostnad_for_besokaren": "knappen 'Spela ögonblick' (ringen runt en händelse)",
+     "foreslas_av": "k3-006, k10-019, k12-002",
+     "motstand_eller_notering": "k3: 78 animationer behövs för tidens idé, 48 bör bli stilla kort"
+    },
+    {
+     "vad": "2 629 ord/458 UI-nycklar för provlägen (prova.* 187, resa.* 218, animation.* 46, mapPrototype.* 7)",
+     "art": "U",
+     "besparing": "19,7 % av UI-texten; 13 145 ord över fem språk",
+     "kostnad_for_besokaren": "ingen",
+     "foreslas_av": "k12-002 (revisorn: exakt)",
+     "motstand_eller_notering": ""
+    },
+    {
+     "vad": "947 av 2 151 UI-nycklar (44 %) hör till borttagna ytor, 4 735 strängar över fem språk",
+     "art": "U",
+     "besparing": "4 735 strängar att skriva, granska och hålla i takt",
+     "kostnad_for_besokaren": "ingen; är en följd av övriga borttagningar",
+     "foreslas_av": "k10-024",
+     "motstand_eller_notering": "revisorn omräknade inte hela 947"
+    },
+    {
+     "vad": "Tester: 93 filer/7 221 rader hör till borttagna ytor (av 314 filer/69 105 rader)",
+     "art": "U",
+     "besparing": "färre tester som kan bli röda och sakta ned kontrollen",
+     "kostnad_for_besokaren": "ingen",
+     "foreslas_av": "k10-023",
+     "motstand_eller_notering": "tests/webblasare.mjs 32 921 rader i en fil"
+    },
+    {
+     "vad": "CSS för borttagna ytor: ca 1 480 av 6 726 rader",
+     "art": "G",
+     "besparing": "ca en femtedel av CSS-filen",
+     "kostnad_for_besokaren": "ingen",
+     "foreslas_av": "k10-022 (nyckelord i väljare, ej matchat mot DOM)",
+     "motstand_eller_notering": "gissat"
+    },
+    {
+     "vad": "53 döda UI-nycklar (322 ord) och 9+4 döda sök-nycklar i fem språk",
+     "art": "U",
+     "besparing": "minst 45 översatta strängar som aldrig visas",
+     "kostnad_for_besokaren": "ingen",
+     "foreslas_av": "k12-015, k11-016",
+     "motstand_eller_notering": "vilka som byggs dynamiskt ej alla kontrollerade"
+    },
+    {
+     "vad": "Fas 1:s F-01, F-10, F-11, F-14, F-20, F-42, F-43, F-44 försvinner helt, 12 krymper (20 av 46) om slakten görs",
+     "art": "S",
+     "besparing": "20 av 46 fas 1-fynd; k10 tolkar fellistan, inte återskapat",
+     "kostnad_for_besokaren": "",
+     "foreslas_av": "k10-025",
+     "motstand_eller_notering": "tolkning"
+    }
+   ]
+  },
+  {
+   "grupp": "B. Funktioner besökaren ser (kostnad uppgiven av kritikern)",
+   "rader": [
+    {
+     "vad": "Lager-panelen och de 8 förvalen (ersätts av Tema-val)",
+     "art": "U",
+     "besparing": "js/ui/layers.js 457 rader, 33 nycklar, 22 rader i menyn",
+     "kostnad_for_besokaren": "fri blandning av lager, Behåll mina lager, Bara kartan; nattljus/klimatzoner-kombinationer",
+     "foreslas_av": "k10-003, k11-001, k13-001",
+     "motstand_eller_notering": "k11: 4 av 6 sätt ersätts; behåller Tid och Sök"
+    },
+    {
+     "vad": "Gammal karta och Jämför två tider",
+     "art": "U",
+     "besparing": "1 066 rader, 2 menyposter, 23 nycklar och kraschfyndet F-01",
+     "kostnad_for_besokaren": "gamla kartan med dimma; två år bredvid varandra",
+     "foreslas_av": "k10-006, k13-005",
+     "motstand_eller_notering": "k11 behåller Gammal karta (under Teman); k1-009 tar bort som eget kartläge"
+    },
+    {
+     "vad": "Platt karta och affisch (tre ritvägar blir två)",
+     "art": "U",
+     "besparing": "1 551 rader (1 104 hämtas vid start)",
+     "kostnad_for_besokaren": "hela världen i ett plan på en gång (k10: 'bästa sättet att se samtidighet')",
+     "foreslas_av": "k10-016, k4-011",
+     "motstand_eller_notering": "k11 gör Platt till en ikon på kartan"
+    },
+    {
+     "vad": "Quiz, Samtidighetsjakt, Dagens fråga, lärarruta, utskrift, QR, Presentationsläge (kvar: Gissa först)",
+     "art": "U",
+     "besparing": "13 filer/2 358 rader (2 099 med Plan B: behåll lektionsläget), 192 UI-nycklar",
+     "kostnad_for_besokaren": "lärare förlorar utskriftsblad, QR, lektionsläge, elevjakt ('verklig kostnad')",
+     "foreslas_av": "k10-008, k13-006",
+     "motstand_eller_notering": "k14 vill ordna dem, k11 lägger dem under Lär; k13-006 ('klen kopia av Seterra') är delvis ogrundad"
+    },
+    {
+     "vad": "Dagens citat, Kom igång och Börja här",
+     "art": "U",
+     "besparing": "ui/citat.js 377 rader + intro.js 133 + borjahar.js 166; 83 citat; 41 nycklar",
+     "kostnad_for_besokaren": "en daglig 'kul sak' och en guidad start; Börja här täcker 2 av 33 startkontroller",
+     "foreslas_av": "k10-017",
+     "motstand_eller_notering": "k5/k6: introt visar idén bäst och 'Kom igång fungerade bra'; samtidigt leder det inte till innehåll"
+    },
+    {
+     "vad": "Rymdvisualiseringar: banor, raket, månvy, himlaklot",
+     "art": "U",
+     "besparing": "1 004 rader (746 vid start), 1,36 MB data",
+     "kostnad_for_besokaren": "ingen visuell rymd; rymdhändelserna (113) och kategorin behålls",
+     "foreslas_av": "k10-015",
+     "motstand_eller_notering": "F-10, F-42 försvinner"
+    },
+    {
+     "vad": "Visste du?-romber och klungor på tidslinjen",
+     "art": "U",
+     "besparing": "372 rader; romberna är 68-70 % av allt klickbart vid start",
+     "kostnad_for_besokaren": "man ser inte var på tidslinjen de 106 korten ligger; ersätts av räknat märke + Nästa/Föregående",
+     "foreslas_av": "k10-013, k1-015, k2-003, k7-003",
+     "motstand_eller_notering": "k6/k5 använde dem"
+    },
+    {
+     "vad": "Knappen Händelser (slås ihop med Samtidigt; markörer på alltid)",
+     "art": "S",
+     "besparing": "en av fem toppknappar; läget 'Händelser av'",
+     "kostnad_for_besokaren": "växeln att släcka markörerna",
+     "foreslas_av": "k10-018, k2-005, k11-010, k7-007",
+     "motstand_eller_notering": "motsägs inte"
+    },
+    {
+     "vad": "Automatisk paus vid Visste du?-kort som standard (och de sju pausvalen)",
+     "art": "S",
+     "besparing": "Pauskortet, pause-go, sju kryssrutor i Inställningar",
+     "kostnad_for_besokaren": "uppspelningen stannar inte själv",
+     "foreslas_av": "k13-008, k5-009, k6-004, k2-008",
+     "motstand_eller_notering": "motsägs inte"
+    },
+    {
+     "vad": "Teman 22 blir 12 (k10) eller 8 (k11)",
+     "art": "U",
+     "besparing": "10 temadefinitioner som alla behöver källa, 10 ikoner (13 av 22 saknar ikon), Temalistan som egen meny",
+     "kostnad_for_besokaren": "smalare ingångar; 'Musik' blir filter i Kultur",
+     "foreslas_av": "k10-010, k11-001",
+     "motstand_eller_notering": "k10 12 mot k11 8 (oense); historiker ska pröva balans"
+    },
+    {
+     "vad": "Turer 33 blir 17 (k10) eller turer som berättelser inne i teman (k11)",
+     "art": "U",
+     "besparing": "16 turfiler (ca 0,8 MB), knappen Turer och turlistan som egen meny",
+     "kostnad_for_besokaren": "5 av 9 rikesturer utanför Västeuropa (Osmansk, Mongol, Mogul, Ming, Abbasid) faller; Europa blir tyngre (k10 varnar själv)",
+     "foreslas_av": "k10-011, k11-012",
+     "motstand_eller_notering": "urvalet (utslag.md) väljer B för turer med handplockad rad om 9-12, inte k10:s regel"
+    },
+    {
+     "vad": "Bildlager: 9 av 12 valbara + grunderna Skog och Forntida kust (behåll Terräng)",
+     "art": "U",
+     "besparing": "78,6 MB/307 filer, 15 % av bygget (revisorn rättade: 77,9 MB; 243 skog-, 400 terräng-, 63 lager-filer och 122,1 MB terräng exakta); js/layers/images.js, basemap.js",
+     "kostnad_for_besokaren": "nattljus, odlad mark, klimatzoner och pollen-vegetation försvinner som bakgrund",
+     "foreslas_av": "k10-007, k1-009",
+     "motstand_eller_notering": "URVALET: A (alla 12 bildlager behålls); skogsgrunden är första C-kandidat men grafikkritikern avgör"
+    },
+    {
+     "vad": "1 037 av 1 609 händelsebilder (91,5 MB) pekas ut av inget tema, kort eller tur",
+     "art": "U",
+     "besparing": "91,5 MB, 18 % av bygget; 1 037 licensrader",
+     "kostnad_for_besokaren": "händelser får text men ingen bild; källa och text påverkas inte",
+     "foreslas_av": "k10-012",
+     "motstand_eller_notering": "revisorn: 1 609 och 141 271 538 B exakta; 572/1 037-uppdelningen ej omräknad"
+    },
+    {
+     "vad": "Vapen-SVG: 148 filer, 30,7 MB (51 över 200 KB)",
+     "art": "U",
+     "besparing": "6 % av bygget",
+     "kostnad_for_besokaren": "statsvapen ur rikeskort (flaggor ca 1,1 MB behålls)",
+     "foreslas_av": "k10-021",
+     "motstand_eller_notering": "alternativ: förminska till under 40 KB"
+    },
+    {
+     "vad": "Jordens läge (arkivgren)",
+     "art": "U",
+     "besparing": "7,4 MB data (116 filer), 2 462 rader, 8 testfiler/906 rader",
+     "kostnad_for_besokaren": "version 8 Jordens historia skjuts upp eller görs om från noll ('strategiskt beslut', inte tekniskt)",
+     "foreslas_av": "k10-014",
+     "motstand_eller_notering": "fas 1:s fem Jorden-turer nås inte av besökare"
+    },
+    {
+     "vad": "3D-figurer: 483 former i 58 filer, 13 220 rader (visas som 20-30 px siluetter i medaljer)",
+     "art": "U",
+     "besparing": "se A",
+     "kostnad_for_besokaren": "ingen i produktion",
+     "foreslas_av": "k1-012 (behåll 30), k4-003, k10-002",
+     "motstand_eller_notering": "k1: behåll 30 av 483"
+    },
+    {
+     "vad": "33 AI-genererade illustrationer (märkta, CC BY 4.0)",
+     "art": "U",
+     "besparing": "33 bilder, 14 efterhärmade stilar; ger enhetligare bildspråk",
+     "kostnad_for_besokaren": "33 händelser tappar bild",
+     "foreslas_av": "k1-013, k4-002, k9-005",
+     "motstand_eller_notering": "källmärkningen är hederlig (k1); handlar om stil, inte lov"
+    },
+    {
+     "vad": "Tyska, spanska och franska (behåll sv och en)",
+     "art": "U",
+     "besparing": "13,9 MB av 18,1 MB språkfiler; 10 755 strängar (2 151 nycklar x 5); två tredjedelar av översättningsarbetet; 4 735 strängar följer av övriga borttagningar",
+     "kostnad_for_besokaren": "tyska/spanska/franska besökare får engelska; beslutet 2026-11-06 hävs",
+     "foreslas_av": "k10-020 ('minst säker på att kostnaden är värd det'), k13-009, k15 (som ytterligare skäl)",
+     "motstand_eller_notering": "k16-de/en/es/fr rättar i stället; sprak.json 'reviewed' är en motsägelse (S12)"
+    },
+    {
+     "vad": "Menyn 19 poster i 5 grupper blir 6 poster",
+     "art": "S",
+     "besparing": "24 trycksaker med grupprubrikerna",
+     "kostnad_for_besokaren": "Gammal karta, Jämför, Platt karta, Lager, Teman, För lärare, Dagens citat, Kom igång som menyposter",
+     "foreslas_av": "k10-004, k11-004",
+     "motstand_eller_notering": "Källor och Om dina uppgifter bevaras (heliga)"
+    },
+    {
+     "vad": "Faktarutans 16 skinn (frame-*) och ca 40 färgvariabler",
+     "art": "U",
+     "besparing": "16 CSS-klasser; en luftpostram",
+     "kostnad_for_besokaren": "tidsålderskänsla per kort",
+     "foreslas_av": "k1-001, k4-001, k9-002",
+     "motstand_eller_notering": "k9 behåller mörkt och mässing"
+    },
+    {
+     "vad": "Nio stäng-varianter, 97 knappstilar för ungefär tre roller, 20+ stäng-klasser, 123 inbyggda ×-tecken",
+     "art": "U",
+     "besparing": "19 av 20+ stäng-klasser; 22 regelblock; ca 35 av 41 knappklasser",
+     "kostnad_for_besokaren": "ingen",
+     "foreslas_av": "k4-004, k4-005, k9-002",
+     "motstand_eller_notering": ""
+    },
+    {
+     "vad": "15 kategorier blir 8 (sju sammanslagna)",
+     "art": "U",
+     "besparing": "ett synligt filter i två paneler (30 knappar); färgpaletten",
+     "kostnad_for_besokaren": "kategorifärg som bär information (8 teman bär 100 % av händelserna)",
+     "foreslas_av": "k1-006, k9-005, k11-002",
+     "motstand_eller_notering": "urvalet: alla 15 kategorier A (inget döljs)"
+    }
+   ]
+  },
+  {
+   "grupp": "C. Text (visningsändring, inga fakta ändras enligt k12)",
+   "rader": [
+    {
+     "vad": "Händelsekort: första meningen först, resten bakom 'läs mer'",
+     "art": "G",
+     "besparing": "190 037 till 73 700 ord (-61 %), ingen datändring",
+     "kostnad_for_besokaren": "mening 2-3 bär 61 % av texten",
+     "foreslas_av": "k12-003",
+     "motstand_eller_notering": "efter-siffran är ANTAGEN; urvalet: textmängd A (att korta ändrar fakta)"
+    },
+    {
+     "vad": "UI-text 13 785 till ca 9 100 ord (-34 %) med textändringar; ca 6 300 om provlägen/måne/arter/släkt/quiz/Jordens tidsreglage/lektionsmaterialet också tas bort (-55 %, funktionsbeslut)",
+     "art": "G",
+     "besparing": "",
+     "kostnad_for_besokaren": "",
+     "foreslas_av": "k12-001, k12-002",
+     "motstand_eller_notering": "antagande"
+    },
+    {
+     "vad": "Anteckningar 81 548 till ca 59 500 ord; tursteg 17 154 till ca 11 600; riksanteckningar 45 619 till ca 29 200",
+     "art": "G",
+     "besparing": "-27 %, -32 %, -36 %",
+     "kostnad_for_besokaren": "",
+     "foreslas_av": "k12-004..012",
+     "motstand_eller_notering": "antaganden; allt som kortas måste följas i fyra språk till (sammanfattningar 1 094 245 ord över fem språk)"
+    },
+    {
+     "vad": "Statusförklaringen i faktarutan: fyra förklaringar till en",
+     "art": "U",
+     "besparing": "stödtext ca 62 ord per händelse; 20 UI-strängar, 246 ord",
+     "kostnad_for_besokaren": "ingen",
+     "foreslas_av": "k12-001",
+     "motstand_eller_notering": "källpolicyn kräver att status syns, inte att den förklaras fyra gånger"
+    }
+   ]
+  }
+ ],
+ "kan_tas_bort_sammanfattning": "k10 sammanfattar: 178 av 302 JS-filer (33 147 av 60 850 rader, 54,5 %), 2 114 av 5 107 filer i bygget, 227 av 510 MB (44 %), 44 % av UI-nycklarna, mobilstart 33 till 9 kontroller (dator 82 och 102 till 9). Revisorn bekräftade 302 filer, 60 850 rader och 4 620 298 B, men inte 173 nåbara filer exakt, inte 14,47 MB och inte 227 av 510 MB; 78,6 MB blev 77,9 MB. Efter-siffrorna är räknade ur kod och fas 0-listor, inte byggda eller mätta.",
+ "revision": {
+  "stickprov": 74,
+  "bekraftade": 57,
+  "delvis": 10,
+  "rattade": 4,
+  "motsagda_eller_overdrivna": 3,
+  "urvalet_siffror_omraknade": 16,
+  "urvalet_stammer": 16,
+  "fynd_att_rätta_före_syntes": [
+   "k8-012",
+   "k13-003",
+   "k5-002"
+  ],
+  "tackning_otackta_los": 198,
+  "tackning_otackta_strikt": 896,
+  "substantiva_fas0_rader": 2034
+ },
+ "ej_provat": [
+  {
+   "ruta": "Riktig GPU, riktig telefon, projektor och bildfrekvens",
+   "prioritet": "hög",
+   "skal": "Alla rörelse- och prestandamätningar är gjorda i programvaru-GL (SwiftShader) på en delad maskin; ingen siffra om bildfrekvens, laddtid eller värme kan tas som verklig (k1, k3, k4, k9 säger det själva; revisorn)."
+  },
+  {
+   "ruta": "Skärmläsare (VoiceOver, TalkBack, NVDA) och tangentbord med riktig hjälpmedelsprogramvara",
+   "prioritet": "hög",
+   "skal": "Bara DOM, ARIA och Tab provades (k8, k2 delvis); 31 aria-live-regioner nämns men ingen lyssnade."
+  },
+  {
+   "ruta": "Service worker, cache, offline, installerbarhet (PWA)",
+   "prioritet": "hög",
+   "skal": "Ingen kritiker nämner det (revisorn)."
+  },
+  {
+   "ruta": "Översatta händelsetexter (summary, note) på de, es, fr, en",
+   "prioritet": "hög",
+   "skal": "Ca 76 400 textobjekt per språk i data/; k16-kritikerna läste gränssnittet (2 231 nycklar) och k16-de sökte bara känsliga ord i händelsedata."
+  },
+  {
+   "ruta": "Riktiga människor (användartest)",
+   "prioritet": "hög",
+   "skal": "k5, k6, k7 är agenter som spelar människor; k11 och k13 bygger på läsarens huvud och beskrivande sidor; inga betyg är mätningar av riktiga användare. k14: ingen pilot med riktiga lärare."
+  },
+  {
+   "ruta": "Andra webbläsare och språkval i webbläsaren",
+   "prioritet": "medel",
+   "skal": "Allt är Chromium/Playwright (k5 provade en engelsk locale); Safari/iOS och Firefox provades av ingen."
+  },
+  {
+   "ruta": "Händelsebilder (1 609 st, 141 MB), bildtexter och licensrader",
+   "prioritet": "medel",
+   "skal": "k10 mätte vikten och k4 räknade bildslag; ingen tittade på ett urval bilder för passform mot texten eller kvalitet på mobil."
+  },
+  {
+   "ruta": "Månvy, QR-dialog, Dagens fråga, Affisch, Regionvy (#1641), Släktträd, Artjämförelse",
+   "prioritet": "medel",
+   "skal": "Nämns i hänvisningar men saknar egen skärmbild och interaktionsprov hos de flesta (k4 affisch, k8 QR/Quiz)."
+  },
+  {
+   "ruta": "Lektionsläge genomspelat (14-20 steg) som elev och lärare på projektor och mobil, med tid mot 30/45 min",
+   "prioritet": "medel",
+   "skal": "k14 läste text och kod; k7 körde 1280x720; ingen spelade en hel lektion med stegfrågor, exit ticket och svarsblad."
+  },
+  {
+   "ruta": "Felvägar: tomma vyer, trasiga länkar, tomt sökresultat, nätverksfel, JS avstängt, långsamt nät",
+   "prioritet": "medel",
+   "skal": "Bara k8 (länkar) och k5 (sökrutan); k8 körde inte om fas 1:s F-03, F-12 till F-15; ingen testade fel när data/*.json inte hämtas."
+  },
+  {
+   "ruta": "Fas 1-fynd som fas 2 inte prövade om",
+   "prioritet": "medel",
+   "skal": "F-01 (krasch: ingen körde om den; k1 nämner hängningen men bedömde ur fas 0-bild), F-03, F-12-F-15 (k8: ej körda på nytt), F-06-F-09 (språk på ytorna: k8 'bara sv granskades visuellt')."
+  },
+  {
+   "ruta": "Kartans ritordning (Z), kategorin Barn (14 händelser går att välja?), 75 kart- och rikesikoner var för sig, ?ar=-länkar, URL-tillstånd som helhet",
+   "prioritet": "medel",
+   "skal": "a2/a4/a6/a7 i fas 0 (revisorns lista över otäckta rader); bara k8 provade tre y-värden."
+  },
+  {
+   "ruta": "Serverfunktionen functions/api/feedback.js och Skicka förslag från början till slut",
+   "prioritet": "låg",
+   "skal": "Bara k8 provade formuläret (liggande telefon); ingen skickade ett förslag (dirigenten granskar functions/)."
+  },
+  {
+   "ruta": "Jordens läge (avstängt) och 26 provlägen",
+   "prioritet": "låg",
+   "skal": "Bedömda som kod/dev, inte som produkt (k10, k4, k12, k3)."
+  },
+  {
+   "ruta": "Ljud, musik och Tidsresenärens ljudeffekter",
+   "prioritet": "låg",
+   "skal": "k3 skriver själv 'kan inte bedömas av agent'."
+  },
+  {
+   "ruta": "Datakvalitet och historiska fakta",
+   "prioritet": "-",
+   "skal": "Ingen kritiker bedömde fakta (k7, k12, k14, k15, k16 anger det uttryckligen); urvalet täcker bara synlighet, inte kvalitet (utslag.md: Kubakrisen i civilisationer, 38 delade Wikidata-id, 22 av 40 dödligaste krig utan enhet kvarstår)."
+  }
+ ],
+ "tunna_rutor_i_underlaget": [
+  "k5, k6, k7 och k12: tackning-fältet har bara yta och 'bedömt: ja' (medianlängd 2-7 tecken på bedömningen); det går inte att se vad som sågs bra eller dåligt per yta utan att läsa fynden (revisorn).",
+  "k16-en: tackning är bara en stränglista utan bedömt- eller bevisfält; formatet avviker från övriga 18 (revisorn).",
+  "Sex poster i fyndlistorna är inga fynd: k16-en-019 ('inga fynd'), k9-007 (ej provat), k9-002/003/004 (designförslag), k10-027 (metarad). De räknas med i de 301 men bör inte räknas som brister.",
+  "Ytor och funktioner ligger blandade i samma tackning-lista hos alla 19; ingen har separat fält för funktioner (revisorn).",
+  "Mekanisk matchning mot fas 0:s 2 034 substantiva rader: 198 helt otäckta (10 %, lös matchning) eller 896 (44 %, strikt, en undre gräns). Mest otäckt: a3 snabbhoppsknapparna, skalknapparna, spelknappens lägen och fartvalen (1/5/25/100 år/s: ingen mätte 100 år/s på riktig GPU), a4 Samtidigt-knappen/världsdelsflikarna/'Visa N till', a7 de 75 ikonerna.",
+  "93 av 302 JS-filer nämns vid namn av någon kritiker; 3 av 853 bevisreferenser pekar på filer som saknas (k12-004 m5.txt, k12-012 m17.txt, k3-011 css-rorelse.txt).",
+  "6 fynd har art 'uppmatt' (utan ä) i stället för 'uppmätt'; ett filter på 'uppmätt' tappar dem (revisorn). I den här syntesen är de räknade som uppmätt: sett 141, uppmätt 141 (135 + 6), gissat 19."
+ ],
+ "huvudfragan": {
+  "fraga": "Kan 'ett tema i taget' ersätta de många sätten att välja vad globen visar, och vad skulle det i så fall ersätta?",
+  "kallor": "k11 (huvudsvar), k10 (12 teman), k13 (berättelser), k2 (ett val), k9 (åtta kategorigrupper), k8 (fyra mekanismer), urval/utslag.md (alla 15 kategorier A)",
+  "svar": "Ja som val, nej som enda axel, och bara om temana byggs om. Det är k11:s slutsats; k10, k13, k2 och k9 pekar åt samma håll utan att ha prövat det. Ingen kritiker har provat temana med besökare eller låtit en historiker pröva indelningen.",
+  "ersatter": [
+   [
+    "Lager-panelen (22 lagerrader, 23 med Behåll mina lager)",
+    "U",
+    "k10-003, k11-001, k13-001"
+   ],
+   [
+    "De 8 förvalen (data/vyer.json)",
+    "U",
+    "k10-003, k11-001"
+   ],
+   [
+    "De 22 teman som egen lista (blir 8 teman som kapitel eller 12 teman enligt k10)",
+    "U",
+    "k10-010, k11-001"
+   ],
+   [
+    "De 15 kategorierna som synligt filter (30 knappar i två paneler); färg och symbol på markören kvarstår",
+    "U",
+    "k11-001, k11-002"
+   ],
+   [
+    "Turer som egen toppknapp och egen lista (33): berättelser inne i temat; 4 källkritikturer och 21 lektioner flyttas till Lär",
+    "S",
+    "k11-012, k10-011, k10-003"
+   ],
+   [
+    "De elva Sök-flikarna: en ruta med träffgrupper (Händelser, Platser, Riken, Krig, Teman)",
+    "S",
+    "k11-005, k2-011"
+   ],
+   [
+    "Menygruppen Visa (extra nivå före Lager, Teman, Sök)",
+    "S",
+    "k5-003, k6-001, k8-005, k11-004"
+   ]
+  ],
+  "ersatter_inte": [
+   [
+    "Tid (reglaget, årtal, spela, hoppa, intervall)",
+    "k11: egen axel, Jämför två tider under Tid"
+   ],
+   [
+    "Plats och sökning (Sök blir en toppnivå)",
+    "k11: Tid och Sök förblir egna axlar"
+   ],
+   [
+    "Hemvyn Samtidigt som förstaval: 69 av 106 Visste du?-kort korsar teman",
+    "k11-003 (U, revisorn: exakt)"
+   ],
+   [
+    "Källor (ett tryck från varje kort) och Om dina uppgifter",
+    "k10, k11: 'heliga'"
+   ],
+   [
+    "Lär (lektioner, Quiz, Dagens fråga, Samtidighetsjakten)",
+    "k11; k10 vill ta bort allt utom Gissa först"
+   ]
+  ],
+  "villkor": [
+   [
+    "Temana måste täcka alla händelser. De 22 nuvarande innehåller 906 av 4 366 (20,8 %); kategorin är den enda totala indelningen och åtta teman byggda på de 15 kategorierna ger 100 %.",
+    "U",
+    "k11-002 (revisorn: exakt; krig 10,1 %, hälsa 6,7 %, katastrofer 6,8 %, sport 4,9 %, barn 0 %)"
+   ],
+   [
+    "Hemvyn Samtidigt måste finnas kvar och varje tema behöver en rad 'Samtidigt i andra teman': 69 av 106 Visste du?-kort (65 %) har händelser från minst två av åtta teman; flaggskeppet mammut-pyramid ligger i två.",
+    "U",
+    "k11-003 (revisorn: exakt)"
+   ],
+   [
+    "En tur får lägga ett enda underlägg: 29 av 33 turer använder bara lager som hör till sitt eget tema; fyra (första och andra världskriget, Indiska oceanens handel, Över Stilla havet) behöver riken under.",
+    "U",
+    "k11 (räknat ur de 312 stegen)"
+   ],
+   [
+    "Varje kvarvarande tema ska ha minst en källa innan det visas: 20 av 22 teman har noll poster i sources trots sakpåståenden (fas 1 F-05). Sammanslagning till 8 eller 12 halverar skulden men kräver öppnade källor, inte minnet.",
+    "U",
+    "k10-010 (revisorn: 22 teman, 20 saknar sources, alla 22 source-checked)"
+   ],
+   [
+    "Temat bör inte flytta tiden tyst: k2 mätte att Teman hoppar 1325 till 3400 f.Kr. (Språk och skrift) med besked och Tillbaka-knapp, medan Sök (1325 till 1066) och Kom igång (1325 till 1889) hoppar utan besked; k11 skriver att Teknik och medicin hoppar tyst till 7051 f.Kr. (oenighet mellan k2 och k11 om huruvida Teman ger besked).",
+    "U",
+    "k2-004, k11"
+   ]
+  ],
+  "kostnad": [
+   [
+    "Bara kartan, Behåll mina lager och fri blandning av lager (religion, krigsområden och riken samtidigt) försvinner; ett tema som 'Makt' kan ändå tända tre samtidigt",
+    "S",
+    "k10-003, k11"
+   ],
+   [
+    "Fyra av åtta teman (Tro, Jorden, Idéer, Uppfinningar) har ingen tur; två av åtta (Idéer, Uppfinningar) har inget kartlager som form, så 'temat som egen form' kräver ny gestaltning",
+    "G",
+    "k11 (ur lagerlistan)"
+   ],
+   [
+    "Gammal karta blir svårare att hitta (flyttas under Handel, resor och upptäckter) om den behålls; k10 tar bort den",
+    "S",
+    "k11, k10-006"
+   ],
+   [
+    "Smalare ingångar: man kan inte längre välja 'Musik' direkt utan filtrerar inom Kultur (k10)",
+    "S",
+    "k10-010"
+   ]
+  ],
+  "effekt": [
+   [
+    "Val: 85 poster i fyra menyer blir ett val med 12 poster (k10) respektive 111 val/169 ingångar blir 9 (8 teman + hemvy) (k11)",
+    "U/S",
+    "k10-003, k11-001"
+   ],
+   [
+    "Tryck till ett tema: 2 i stället för 4-7 (förval 4, enskilt lager 6-7, Sök 4)",
+    "S",
+    "k11 (räknat på träd), k2-006"
+   ],
+   [
+    "Medeldjup för åtta uppgifter: 3,88 tryck i dag mot 2,5 efter",
+    "G",
+    "k11 (efter-siffran räknad, inte mätt)"
+   ],
+   [
+    "Mobilstart: 33 kontroller kan bli 9 om även tid, Visste du?-romber och Händelsevalet förenklas",
+    "S",
+    "k10-001 (räknat ur listan, inte byggt)"
+   ],
+   [
+    "Källskuld: 20 av 22 teman utan källa blir 8-12 teman som alla ska ha minst en",
+    "U",
+    "k10-010"
+   ]
+  ],
+  "oense": [
+   "Antal teman: k10 säger 12 (sammanslagning av de 22 temana), k11 säger 8 (byggda på kategorierna). Det är två olika konstruktioner: k10 bevarar temana, k11 bygger om dem så att de täcker allt. k9 (åtta kategorigrupper) och k1-006 (sju kategorier slås ihop) landar oberoende i åtta.",
+   "Turer: k10 tar bort 16 av 33 (och varnar själv för att fem av nio rikesturer utanför Västeuropa faller), k11 behåller alla som berättelser inne i temana, urvalets utslag B (turer) vill ha en handplockad startrad på 9-12 och ingen raderad.",
+   "Lager: k10 slår ihop 12 bildlager till 1; urvalet behåller alla 12 (A); k11 lägger dem som skikt inne i Jorden/Handel."
+  ],
+  "saknas": [
+   "Inget användartest: kortsorteringen och förstavalen (22 celler) är gjorda i huvudet av en läsare (k11, GISSAT); förslagets tryck är räknade på ett träd.",
+   "Ingen historiker eller geograf har prövat temaindelningen (k10 kräver det; urvalets V4: ingen lista är granskad).",
+   "Ingen skiss av 8 temaformer finns (k11: ligger hos Formgivaren/fas 3).",
+   "k13:s jämförelse med andra tjänster är inte körd och ska inte användas som stöd (revisorn).",
+   "Det går inte att säga vilka lager/teman besökare faktiskt använder: ingen användningsdata finns (k10, k11, k12)."
+  ]
+ }
+}

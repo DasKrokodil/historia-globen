@@ -1,0 +1,68 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Schematisk skiss i 3D, inga uppmätta lägen. Enheterna är skissens egna och norr är uppåt. Antalet figurer säger inget om hur många de var. rows: trupp, vad den gör (0 går, 1 skjuter, 2 viker, 3 slås ut), från och till i animationens millisekunder, x, y och riktning (grader från norr, medsols). Ur källorna (Herodotos bok 8, Aischylos Perserna, Diodoros bok 11 och engelska Wikipedia): perserna spärrar sundet på natten, fenicierna på flygeln inåt sundet och jonerna mot utloppet, grekerna mot Salamis; grekerna backar först och rammar sedan; persernas skepp pressas ihop och bryter varandras åror; de flyende möter skepp från Egina vid utloppet och tar sig till Faleron. Kusterna, Psyttaleias läge i detalj och antalet skepp är förenklade. Trirem följer grunddragen på Wikipedia: tre rader åror, ramm och hög akter. Att den persiska sidans skepp är högre med sköldar längs däcket är valt för att skilja sidorna åt. Herodotos låter perserna anfalla när grekerna lägger ut (8.84); Aischylos låter grekerna ro fram först.",
+  "source": "herodotos-historier-bok-8",
+  "style": "mural",
+  "ground": "sea",
+  "scale": 0.6,
+  "night": [0, 9000],
+  "frame": [-50, -32, 50, 32],
+  "sides": [
+    {"name": {"sv": "Grekernas flotta", "en": "The Greek fleet", "de": "Flotte der Griechen", "es": "La flota griega", "fr": "La flotte grecque"}, "at": [-27, 37]},
+    {"name": {"sv": "Persernas flotta", "en": "The Persian fleet", "de": "Flotte der Perser", "es": "La flota persa", "fr": "La flotte perse"}, "at": [27, 37]}
+  ],
+  "terrain": [
+    {"kind": "area", "ground": "sand", "points": [[-51, 20], [-38, 14], [-30, 2], [-20, -5], [-8, -11], [4, -17], [-2, -21], [-14, -20], [-22, -33], [-51, -33]], "name": {"sv": "Salamis", "en": "Salamis", "de": "Salamis", "es": "Salamina", "fr": "Salamine"}, "at": [-38, -12]},
+    {"kind": "area", "ground": "sand", "points": [[-30, 33], [-22, 30], [0, 27], [20, 18], [36, 11], [51, 7], [51, 33]], "name": {"sv": "Attika", "en": "Attica", "de": "Attika", "es": "Ática", "fr": "Attique"}, "at": [36, 23], "wide": true},
+    {"kind": "area", "ground": "sand", "points": [[17, -13], [25, -15], [27, -19], [19, -18]], "name": {"sv": "Psyttaleia", "en": "Psyttaleia", "de": "Psyttaleia", "es": "Psitalea", "fr": "Psyttalie"}, "at": [24, -26], "wide": true},
+    {"kind": "hill", "points": [[-42, -14]], "size": [13, 16], "height": 4.5},
+    {"kind": "hill", "points": [[28, 28]], "size": [20, 10], "height": 6},
+    {"kind": "prop", "prop": "tree", "points": [[-46, 4, 0, 0.55], [-28, -14, 40, 0.5], [-34, -27, 0, 0.6], [44, 14, 70, 0.5], [8, 28, 0, 0.5]]}
+  ],
+  "units": [
+    {"side": 0, "figure": "greek-trireme", "at": [-25, 10], "facing": 40, "size": [4, 1], "gap": 4.6},
+    {"side": 0, "figure": "greek-trireme", "at": [-12, 1], "facing": 40, "size": [4, 1], "gap": 4.6},
+    {"side": 0, "figure": "greek-trireme", "at": [2, -7], "facing": 40, "size": [4, 1], "gap": 4.6},
+    {"side": 0, "figure": "greek-trireme", "at": [13, -22], "facing": 40, "size": [3, 1], "gap": 4.6},
+    {"side": 1, "figure": "persian-trireme", "at": [34, -4], "facing": 310, "size": [4, 1], "gap": 4.6},
+    {"side": 1, "figure": "persian-trireme", "at": [42, -12], "facing": 310, "size": [4, 1], "gap": 4.6},
+    {"side": 1, "figure": "persian-trireme", "at": [43, -26], "facing": 320, "size": [4, 1], "gap": 4.6},
+    {"side": 1, "figure": "persian-trireme", "at": [56, -16], "facing": 290, "size": [4, 1], "gap": 4.6}
+  ],
+  "times": [
+    {"at": 0, "text": {"sv": "Natten, september 480 f.Kr.", "en": "Night, September 480 BC", "de": "Nacht, September 480 v. Chr.", "es": "Noche, septiembre del 480 a. C.", "fr": "Nuit, septembre 480 av. J.-C."}},
+    {"at": 9000, "text": {"sv": "Gryningen", "en": "Dawn", "de": "Morgengrauen", "es": "Amanecer", "fr": "Aube"}},
+    {"at": 18800, "text": {"sv": "Under dagen", "en": "During the day", "de": "Im Laufe des Tages", "es": "Durante el día", "fr": "Dans la journée"}}
+  ],
+  "columns": ["unit", "action", "from", "to", "x", "y", "facing"],
+  "rows": [
+    [0, 0, 9350, 12150, -27, 8, 40],
+    [0, 0, 13200, 18450, -18, 11, 40],
+    [0, 0, 23600, 27400, -5, 14, 60],
+    [1, 0, 9350, 12150, -14, -1, 40],
+    [1, 0, 13200, 18450, -1, 4, 40],
+    [1, 0, 24100, 27950, 9, 7, 60],
+    [2, 0, 9350, 12150, 1, -10, 40],
+    [2, 0, 13200, 18450, 16, -7, 40],
+    [2, 0, 28200, 32400, 30, -3, 100],
+    [3, 0, 21950, 26900, 31, -13, 40],
+    [4, 0, 300, 6850, -10, 20, 300],
+    [4, 0, 6950, 8150, -10, 20, 220],
+    [4, 0, 9200, 12150, -12, 17, 220],
+    [4, 0, 18800, 21600, -6, 21, 200],
+    [4, 3, 21850, 25650, -6, 21, 200],
+    [5, 0, 850, 7050, 8, 14, 300],
+    [5, 0, 7200, 8350, 8, 14, 220],
+    [5, 0, 9350, 12300, 6, 11, 220],
+    [5, 0, 19050, 22600, 5, 16, 190],
+    [5, 3, 23600, 27950, 5, 16, 190],
+    [6, 0, 1500, 7400, 25, 3, 310],
+    [6, 0, 7500, 8550, 25, 3, 220],
+    [6, 0, 9500, 12500, 23, 0, 220],
+    [6, 0, 19050, 22600, 22, 6, 190],
+    [6, 2, 27150, 33200, 49, -16, 120],
+    [7, 0, 3200, 8550, 40, -2, 300],
+    [7, 0, 18100, 23350, 30, 3, 300],
+    [7, 2, 27700, 33450, 49, -6, 110]
+  ]
+}

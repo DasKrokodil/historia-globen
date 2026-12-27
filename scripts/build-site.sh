@@ -24,6 +24,7 @@
 #   data/ui/              gränssnittets texter: sprak.json och en fil per språk (#63)
 #   images/events/        bilderna som events.json pekar på (image.file)
 #   audio/                ljudklippen som events.json pekar på (audio[].file, #2407)
+#   images/myter/         bilderna i Myten och källorna som data/missuppfattningar.json pekar på (compare, #4977)
 #   images/karta/         upptäcktsvyns bilder som data/upptackt.json pekar på (decorations[].file, #101)
 #   images/rymd/          månkartan och Mars-kartan som data/rymd.json pekar på (maps.<himlakropp>.file, #1527)
 #   js/prova-bygge.js     sätts till provlägen på i bygget för dev (scripts/provlage.py, #4458), aldrig i produktion
@@ -108,7 +109,7 @@ ls img/flags/*.svg >/dev/null 2>&1 || fail "inga flaggor i img/flags/"
 for f in img/flags/*.svg; do copy "$f"; done
 
 # Datafiler som js/model.js och UI-modulerna laddar, inklusive introduktionen (#363), elevuppdragen (#741), människans spridning (#1094) och rymden (#1527)
-for f in events funfacts missuppfattningar quiz resa resa-ljud perioder teman arter platser intro uppdrag sources land land-10m vatten borders styles religions religions-polities upptackt upptackt-europa bildlager perspektiv vyer version nytt spridning; do
+for f in events funfacts missuppfattningar quiz resa resa-ljud perioder teman arter platser intro uppdrag sources land land-10m vatten borders styles religions religions-polities upptackt upptackt-europa bildlager perspektiv vyer version nytt spridning amnen; do
   copy "data/$f.json"
 done
 # Videokanalernas register kontrolleras av validate-site.py (#2619); det används inte i gränssnittet ännu.
@@ -190,6 +191,12 @@ copy data/turer/jordens/rekordjattarna.json
 copy data/turer/jordens/bergskedjorna.json
 # Bergskedjornas läge per kartsteg (#4720)
 copy data/jordens-bergskedjor.json
+# Bilderna i Myten och källorna (#4977): misconceptions[].compare.{myth,sources}.image.file
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+print('\n'.join(sorted({s['image']['file'] for m in json.load(open('data/missuppfattningar.json'))['misconceptions'] for s in m.get('compare', {}).values() if isinstance(s, dict)})))
+PY
+)
 # Bilderna i jordens turer (#4709): steps[].images[].file
 while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
 import glob, json
@@ -316,11 +323,13 @@ python3 -I "$ROOT/scripts/flodesprov.py" kopiera "$DIST"
 # Provläget ?prova=<namn> (#4458): bara i bygget för dev (CF_PAGES_BRANCH=main) eller med INKLUDERA_PROVLAGE=1, aldrig i produktion.
 python3 -I "$ROOT/scripts/provlage.py" skriv "$DIST"
 
-# Tidsresenärens egna sida (#472) med sina AI-illustrationer: bara i bygget för dev, aldrig i produktion.
+# Tidsresenärens egna sida (#472) med sina AI-illustrationer, och texterna och bokbilderna till provläget Väsen (#5019): bara i bygget för dev, aldrig i produktion.
 if grep -q '^export const PROVLAGE = true;' "$DIST/js/prova-bygge.js"; then
   copy spel.html
   copy css/spel.css
   for f in images/resa/*.webp; do copy "$f"; done
+  copy data/prova-vasen.json
+  for f in images/vasen/*.webp; do copy "$f"; done
 fi
 
 python3 -I "$ROOT/scripts/validate-site.py" "$DIST"

@@ -7,6 +7,7 @@ import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text, formatYear, formatEventTime, edtfSpan } from '../model.js';
 import { kl, mjuk, arVid, tidForAr } from './bana.js';
 import { skiss } from './skiss.js';
+import { seriefigurer } from './seriefigur.js';
 
 const RUTA = [-180, -57, 180, 80]; // världskartan utan polerna: väst, syd, öst, nord
 const PUNKT = 4.6, SMAL = 3.4, KANT = 1.6; // pricken, pricken på smal skärm och den mörka kanten, i bildpunkter
@@ -57,9 +58,14 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
     const skylt = etikett(at, text(l.name), (samtidigt || ungefar) && smal() ? null : nar, { dx: l.side === 'west' ? -10 : 10, dy: l.dy ?? -12, ungefar: false, punkt });
     skylt.tack(true); skylt.tand(true);
     return { i, start, slut: Math.max(slut, start + TONA), slackt: samtidigt ? Math.max(tidForAr(tr.years, till), start + KVAR) : Infinity, // Infinity: händelsen pågår när fönstret är slut
-      delar, skylt, namn: text(l.name), nar, at, kvar: l.keep };
+      delar, skylt, namn: text(l.name), nar, at,
+      kvar: liten => l.keep === 'all' || (l.keep === 'wide' && !liten) || id === post.event }; // den egna platsen har alltid sin skylt i slutbilden, för där står figuren
   });
   const sist = Math.max(...platser.map(p => p.start), samtidigt ? tr.years.at(-1)[0] - KVAR : 0) + KVAR;
+  const styrkan = (p, ms) => ms > p.slackt ? 1 - (1 - SVAG) * mjuk(p.slackt, p.slackt + TONA, ms) * (1 - mjuk(sist, sist + TONA, ms)) : 1; // en händelse som är över lyser svagare till slutbilden
+  // 3D-figurerna (#4904): i serien en i taget, i samtidigheten flera på en gång på bred skärm
+  const figurer = seriefigurer({ flera: samtidigt, globe, grupp, data, smal, s, ruta: s && [(vast - ost) / 2, (syd - nord) / 2, (ost - vast) / 2, (nord - syd) / 2], slut: { id: post.event, start: Math.min(sist, post.duration - 900) },
+    platser: platser.map((p, i) => ({ id: post.events[i], at: p.at, start: p.start, vast: namnen[post.events[i]].side === 'west', dy: namnen[post.events[i]].dy ?? -12, matt: p.skylt.matt, kvar: p.kvar, styrka: ms => styrkan(p, ms) })) });
 
   return {
     egenKlocka: true,
@@ -70,15 +76,16 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
       const px = s ? s.enhet() : 1.3 * globe._pxWorld() * (globe.camera.position.z - R) / globe.camera.position.z;
       const punkt = smal() ? SMAL : PUNKT, tanda = platser.filter(p => ms >= p.start);
       for (const p of platser) {
-        const u = mjuk(p.start, p.slut, ms), ny = kl((ms - p.start) / (TONA * 1.6)), styrka = ms > p.slackt ? 1 - (1 - SVAG) * mjuk(p.slackt, p.slackt + TONA, ms) * (1 - mjuk(sist, sist + TONA, ms)) : 1;
+        const u = mjuk(p.start, p.slut, ms), ny = kl((ms - p.start) / (TONA * 1.6)), styrka = styrkan(p, ms);
         const r = punkt * px * (0.6 + 0.4 * u) * (0.5 + 0.5 * styrka), [kant, prick, vag] = p.delar;
         prick.scale.setScalar(r); kant.scale.setScalar(r + KANT * px); vag.scale.setScalar((punkt + 16 * ny) * px);
         prick.material.opacity = inne * u * styrka; kant.material.opacity = inne * Math.min(1, u * 1.4);
         vag.material.opacity = ms >= p.start ? inne * 0.9 * (1 - ny) : 0;
         // De senaste platserna har skylt; när alla är tända står några få kvar, som årtal att jämföra
         const senaste = tanda.indexOf(p) >= tanda.length - (samtidigt ? tanda.length : smal() ? 1 : SENASTE) && ms >= p.start && ms < (samtidigt && !smal() ? Math.max(p.slackt, p.start + KVAR) : p.start + KVAR); // samtidighet på bred skärm: skylten står så länge händelsen pågår
-        p.skylt.visa(inne > 0.5 && (ms >= sist ? p.kvar === 'all' || (p.kvar === 'wide' && !smal()) : senaste));
+        p.skylt.visa(inne > 0.5 && (ms >= sist ? p.kvar(smal()) : senaste));
       }
+      figurer.rita(ms, px, inne);
       return formatYear(Math.floor(arVid(tr.years, ms) + 1e-6));
     },
     kamera(ms) {
@@ -88,6 +95,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
       const lon = a[2] + ((b[2] - a[2] + 540) % 360 - 180) * del, [lat, zoom] = [1, 3].map(j => a[j] + (b[j] - a[j]) * del);
       return { lat, lon, zoom: zoom * (smal() ? 0.8 : 1), utanMarkorer: true };
     },
+    figurer: () => figurer.mitt(), // var figuren syns, för proven
+    skiljSkyltar: !samtidigt, // slutbildens skyltar flyttas isär om de krockar
     platser: platser.map(p => `${p.namn} ${p.nar}`).join(', '), // för skärmläsare och Platt karta, där skyltarna inte syns
     utanKort: true, // världskartan behöver bredden, och ingen av scenerna handlar om en enda händelse
     utanSken: true, // andra händelsers sken hör inte till serien

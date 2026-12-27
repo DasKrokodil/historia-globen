@@ -110,6 +110,7 @@ export class FlatMap {
     canvas.addEventListener('pointerdown', e => {
       canvas.setPointerCapture(e.pointerId);
       const at = this._local(e);
+      if (e.isPrimary) this._pointers.clear(); // ett finger vars släpp aldrig kom fram, som på globen (#4901)
       this._pointers.set(e.pointerId, at);
       // Ett klick är en tryckning med ett finger eller musen som inte flyttas mer än CLICK_PX
       this._down = this._pointers.size === 1 ? { moved: 0 } : null;

@@ -19,6 +19,48 @@ const MINNEN = {
   'babyn-jar-1941': { rows: [[1941, 9, 29, 30]], period: [1941, 1943], forst: ['33 771 judar', 'SS, tysk polis'], sist: ['kvinnor, barn', 'romer', 'psykiatriskt sjukhus'] },
 };
 
+test('Den stilla byggnaden (#4904): Auschwitz har den, texten finns på fem språk, och den rör sig inte', () => {
+  const kod = f => fs.readFileSync(new URL(`../js/${f}`, import.meta.url), 'utf8'), minnen = kod('figurer-minnen.js');
+  const former = [...minnen.matchAll(/^ {2}'([a-z-]+)'\(fig\) \{/gm)].map(m => m[1]);
+  assert.ok(former.includes('camp-gatehouse'));
+  assert.equal(byId['auschwitz-befrias'].figure, 'camp-gatehouse');
+  for (const sprak of ['sv', 'en', 'de', 'es', 'fr']) assert.match(las(`data/ui/${sprak}.json`)['animation.figure.camp-gatehouse'], /Auschwitz-Birkenau.*1945/, sprak);
+  const post = moments.find(m => m.event === 'auschwitz-befrias');
+  assert.ok(post.sources.includes('commons-bild-dodsmarscherna-1944-1945')); // fotot som byggnaden är förenklad efter
+  assert.match(kod('animationer/minne.js'), /for \(const stall of hus\) stall\(\);/); // inget ms: samma läge i varje bildruta
+  assert.doesNotMatch(minnen, /performance\.now|Date\.now|\bms\b/);
+  assert.match(kod('figurer.js'), /lugn\(\) \|\| MINNEN\[s\.e\.figure\] \? 1/); // reser sig inte i ?prova=figurer
+});
+
+test('Figurerna i de stilla minnena (#4904): formen finns, texten finns på fem språk, och minnena utan figur har ingen', () => {
+  const minnen = fs.readFileSync(new URL('../js/figurer-minnen.js', import.meta.url), 'utf8');
+  const former = [...minnen.matchAll(/^ {2}'([a-z-]+)'\(fig\) \{/gm)].map(m => m[1]), egenskaper = las('schemas/animation-track.schema.json').properties;
+  const schema = [...egenskaper.places.items.properties.figure.enum, ...egenskaper.figure.properties.form.enum];
+  assert.deepEqual([...schema].sort(), [...former].sort());
+  for (const form of former) for (const sprak of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(las(`data/ui/${sprak}.json`)[`animation.figure.${form}`], `${form} ${sprak}`);
+  const platsen = id => las(moments.find(m => m.event === id && m.type === 'animation').track).places.map(p => p.figure ?? null);
+  assert.deepEqual(platsen('berlinmurens-fall'), [null, 'concrete-wall']);
+  assert.deepEqual(platsen('sydafrikas-forsta-fria-val'), ['ballot-box', null]);
+  assert.deepEqual(platsen('smittkoppor-utrotas'), ['bifurcated-needle', null, null, null]);
+  assert.deepEqual(platsen('atombomberna-hiroshima-nagasaki'), ['dome-ruin', 'black-pillar']);
+  assert.deepEqual(platsen('attackerna-11-september-2001'), ['square-towers', null, null, null]); // Pentagon och Shanksville har bara sina punkter
+  assert.deepEqual(platsen('folkmordet-i-kambodja'), ['school-block']);
+  assert.deepEqual(platsen('atlantiska-slavhandeln'), [null, null, 'corner-tower-fort']); // ett fort, inget skepp
+  for (const id of ['atombomberna-hiroshima-nagasaki', 'attackerna-11-september-2001', 'folkmordet-i-kambodja', 'atlantiska-slavhandeln']) assert.ok(!byId[id].figure, id); // bara i minnet, inte bland figurerna
+  for (const sprak of ['sv', 'en', 'de', 'es', 'fr']) assert.match(las(`data/ui/${sprak}.json`)['animation.figure.school-block'], /1976.*S-21|S-21.*1976/, sprak);
+  const sparets = id => las(moments.find(m => m.event === id && m.type === 'animation').track).figure;
+  assert.deepEqual(sparets('digerdoden'), { form: 'galley', at: [33, 21], from: 117 }); // oktober 1347, när Sicilien nås
+  assert.equal(sparets('bantuexpansionen').form, 'dimple-pot');
+  const virus = sparets('spanska-sjukan'); // ute i havet, långt från alla platser, så att det inte pekar ut ett ursprung
+  assert.equal(virus.form, 'flu-virus');
+  for (const r of las('data/animationer/spanska-sjukan.json').rows) assert.ok(vinkel([virus.at[1], virus.at[0]], [r[2], r[1]]) * 6371 > 2500);
+  for (const id of ['digerdoden', 'spanska-sjukan', 'bantuexpansionen']) assert.ok(!byId[id].figure, id);
+  // DasKrokodils ja 2026-12-25 gäller också att de här fem inte får någon figur
+  for (const id of ['babyn-jar-1941', 'holodomor', 'herero-och-nama-folkmordet', 'armeniska-folkmordet', 'folkmordet-i-rwanda']) {
+    assert.ok(!byId[id].figure && platsen(id).every(f => !f), id);
+  }
+});
+
 for (const [id, { rows, period, annanPlats, forst, sist }] of Object.entries(MINNEN)) {
   test(`Stilla minne, ${id}: händelsens plats, källans tid, inget klockslag, och offren står under åren, inte under dagen`, () => {
     const post = moments.find(m => m.event === id && m.type === 'animation'), tr = las(post.track), sv = post.steps.map(s => s.text.sv.replaceAll('\u00a0', ' '));

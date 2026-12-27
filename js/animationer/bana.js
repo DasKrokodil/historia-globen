@@ -143,6 +143,25 @@ export function dagVid(platser, at, nara = 250, borta = 600) {
   return { dag: summa / vikt, tat: 1 - mjuk(nara, borta, minst) };
 }
 
+/** Dagen då en slöja som drar från källan mot platserna i mal ({ at, dag }) senast har nått [lon, lat]: den växer sammanhängande längs vägen, och senare vid sidan av den. Utanför stråken ett stort tal. */
+export function strakVid(kalla, mal, [lon, lat]) {
+  const bredd = Math.cos(kalla.at[1] * RAD), km = 6371 * RAD, plan = ([lo, la]) => [(lo - kalla.at[0]) * bredd * km, (la - kalla.at[1]) * km], [px, py] = plan([lon, lat]);
+  return Math.min(...mal.map(m => {
+    const [x, y] = plan(m.at), u = kl((px * x + py * y) / (x * x + y * y)), bort = Math.hypot(px - x * u, py - y * u);
+    return kalla.dag + (m.dag - kalla.dag) * u + Math.max(0, bort - 30 - 70 * u) / 12;
+  }));
+}
+/** Var slöjans kant ska dras (1) och inte (0): små hål i mitten, där det bara saknas en mätplats i närheten, får ingen linje, för de ser annars ut som märkta platser. tat är rutornas täthet, W rutor per rad. */
+export function kantVid(tat, W, grans) {
+  const H = tat.length / W, ute = new Uint8Array(tat.length), ko = [], ta = (x, y) => { const i = y * W + x; if (x >= 0 && y >= 0 && x < W && y < H && !ute[i] && tat[i] < grans) { ute[i] = 1; ko.push(i); } };
+  for (let x = 0; x < W; x++) { ta(x, 0); ta(x, H - 1); }
+  for (let y = 0; y < H; y++) { ta(0, y); ta(W - 1, y); }
+  while (ko.length) { const i = ko.pop(), x = i % W, y = (i - x) / W; ta(x + 1, y); ta(x - 1, y); ta(x, y + 1); ta(x, y - 1); }
+  const kant = new Uint8Array(tat.length).fill(1), RUNT = 4;
+  tat.forEach((q, i) => { if (q >= grans || ute[i]) return; const x = i % W, y = (i - x) / W; for (let b = Math.max(0, y - RUNT); b <= Math.min(H - 1, y + RUNT); b++) for (let a = Math.max(0, x - RUNT); a <= Math.min(W - 1, x + RUNT); a++) kant[b * W + a] = 0; });
+  return kant;
+}
+
 // ---------- Skuggan av en pinne på en rund jord (skugga.js), i ett snitt med jordens mitt i origo och solen rakt uppåt ----------
 /** Pinnen står vinkeln v (radianer) åt vänster från platsen där solen står rakt över. Ger dess fot, topp och punkten på marken där skuggan slutar. */
 export function pinnen(v, radie, langd) {
@@ -186,7 +205,7 @@ export function skurtid([forsta, topp, sista], u) {
   return u < fore ? forsta + Math.sqrt(u * hela * (topp - forsta)) : sista - Math.sqrt((1 - u) * hela * (sista - topp));
 }
 
-// ---------- Ett slag som skiss (js/animationer/strid.js). En rad i track: trupp, vad den gör (0 går, 1 skjuter, 2 viker, 3 slås ut), från, till (ms), x, y, riktning ----------
+// ---------- Ett slag (js/animationer/slagfalt.js). En rad i track: trupp, vad den gör (0 går, 1 skjuter, 2 viker, 3 slås ut), från, till (ms), x, y, riktning ----------
 /** Truppens läge vid ms: { x, y, riktning (grader från norr), los (0 ordnad, 1 slagen) }. start: { at: [x, y], facing } */
 export function truppVid(rader, nr, start, ms) {
   let [x, y] = start.at, riktning = start.facing, los = 0;
@@ -248,10 +267,76 @@ export function arVid(klocka, ms) {
   const a = klocka[i], b = klocka[i + 1];
   return b ? a[1] + (b[1] - a[1]) * (ms - a[0]) / (b[0] - a[0]) : a[1];
 }
+/** Hur starkt ett område i scenen omraden lyser ett visst år (0–1): in under spannet fran–till, och ut under sist–borta om arten försvinner därifrån (#4965). */
+export const omradeStyrka = ({ fran, till, sist, borta }, ar) => mjuk(fran, Math.max(till, fran + 100), ar) * (sist === undefined || sist === null ? 1 : 1 - mjuk(sist, Math.max(borta, sist + 100), ar));
+/** Var en vandrande figur är ett visst år, ur punkterna [år, latitud, longitud]: jämnt längs storcirkeln mellan två platser, stilla före den första och efter den sista. */
+export function vandringVid(punkter, ar) {
+  const i = Math.max(0, punkter.findLastIndex(p => p[0] <= ar)), a = punkter[i], b = punkter[i + 1];
+  if (!b || ar <= a[0]) return { lat: a[1], lon: a[2] };
+  const [lon, lat] = storcirkel([a[2], a[1]], [b[2], b[1]], (ar - a[0]) / (b[0] - a[0]));
+  return { lat, lon };
+}
 /** Den första tiden (ms) då klockan når året, Infinity om den aldrig gör det. */
 export function tidForAr(klocka, ar) {
   const i = klocka.findIndex(k => k[1] >= ar);
   if (i <= 0) return i ? Infinity : klocka[0][0];
   const a = klocka[i - 1], b = klocka[i];
   return a[0] + (b[0] - a[0]) * (ar - a[1]) / (b[1] - a[1]);
+}
+/**
+ * Scenen signal: var de tre korta tecknen (S i morse) är på vägen, 0 till 1, eller null när de inte är ute. En ny signal går när den förra är framme,
+ * och alla hinner fram före slutet av play. framme: millisekunden då det första tecknet är framme.
+ */
+export function signalVid([start, slut], ms = start, { resa = 2200, lucka = 200 } = {}) {
+  const varv = resa + 3 * lucka, antal = Math.max(1, Math.floor((slut - start) / varv)), nr = Math.floor((ms - start) / varv);
+  const lagen = [0, 1, 2].map(i => { const u = (ms - start - nr * varv - i * lucka) / resa; return nr < 0 || nr >= antal || u < 0 || u > 1 ? null : u; });
+  return { lagen, framme: start + resa };
+}
+
+/**
+ * Figurens vridning (radianer, 0 = åt öster i bilden, moturs) för varje ögonblick, räknad en gång ur kursen. Figuren vänds högst en dryg tredjedel in i
+ * eller ut ur bilden, så att siluetten alltid går att läsa, byter sida först när kursen tydligt har gjort det och håller i sig (hall, ms), och vänder lugnt (vandning, ms åt var sida) i stället för att hoppa.
+ * kurs(ms) ger [mot öster, mot norr].
+ */
+export function vridningar(kurs, slut, { steg = 40, mjukt = 450, mest = 0.6, hall = 1500, vandning = 650 } = {}) {
+  const n = Math.ceil(slut / steg) + 1, lut = [], sida = [], vast = [];
+  for (let i = 0; i < n; i++) {
+    const [ost, norr] = kurs(Math.min(slut, i * steg)), langd = Math.hypot(ost, norr);
+    lut.push(langd > 1e-9 ? Math.atan2(norr, Math.abs(ost)) / (Math.PI / 2) * mest : lut[i - 1] ?? 0);
+    sida.push(langd > 1e-9 && Math.abs(ost) / langd > 0.3 ? Number(ost < 0) : null); // null: nästan rakt norr- eller söderut, eller still
+  }
+  let nu = sida.find(s => s !== null) ?? 0;
+  for (let i = 0; i < n; i++) { // byter sida bara om den nya håller i sig: en kort krök får inte figuren att snurra
+    if (sida[i] !== null && sida[i] !== nu && !sida.slice(i, i + Math.max(1, Math.round(hall / steg))).includes(nu)) nu = sida[i];
+    vast.push(nu);
+  }
+  const jamna = (v, ms) => { const b = Math.round(ms / steg); return v.map((_, i) => { let s = 0; for (let k = -b; k <= b; k++) s += v[Math.max(0, Math.min(n - 1, i + k))]; return s / (2 * b + 1); }); };
+  const l = jamna(lut, mjukt), s = jamna(vast, vandning), jamn = l.map((x, i) => x * (1 - s[i]) + (Math.PI - x) * s[i]); // från väst till öst svänger den alltid med samma sida mot betraktaren
+  return ms => { const x = Math.min(n - 1, ms / steg), i = Math.min(n - 2, Math.floor(x)); return jamn[i] + (jamn[i + 1] - jamn[i]) * (x - i); };
+}
+
+/**
+ * Ett fartyg som girar åt babord och skrapar styrbords bog mot ett isberg i origo (#4904), s sekunder från att skrovet möter isen. Enheten är
+ * fartygets längd. Giren är två streck (22,5 grader) och klar före träffen; sedan glider skrovet längs isen och fartyget saktar in.
+ */
+export function girVid(s) {
+  const GIR = Math.PI / 8, HALV = 0.052, FORLIG = 0.4, FART = 0.42;
+  const vag = u => (u < 0 ? u * FART : FART * 1.2 * (1 - Math.exp(-u / 1.2))), gir = l => GIR * mjuk(-0.95, -0.3, l);
+  const l = vag(s), c = Math.cos(GIR), si = Math.sin(GIR);
+  // Fartygets mitt när bogen rör isen, och därifrån längs kursen
+  let x = -FORLIG * c - HALV * si, z = FORLIG * si - HALV * c;
+  if (l >= 0) return { x: x + l * c, z: z - l * si, gir: GIR };
+  const n = Math.ceil(-l / 0.01), d = l / n;
+  for (let i = 0; i < n; i++) { const h = gir(d * (i + 0.5)); x += d * Math.cos(h); z -= d * Math.sin(h); }
+  return { x, z, gir: gir(l) };
+}
+
+/**
+ * Kollisionen vid tiden ms, när skrovet möter isen vid traff: k är hur nära kameran är (0–1), x, z och gir fartygets läge i den nära bilden och syns
+ * hur mycket av isberget som syns. Fartyget är på sin rätta plats innan berget syns, så att det aldrig seglar genom isen.
+ */
+export const naraVid = (ms, traff) => mjuk(traff - 3300, traff - 900, ms) * (1 - mjuk(traff + 2000, traff + 4300, ms));
+export function krockVid(ms, traff, k = naraVid(ms, traff)) {
+  const UTE = 0.55, { x, z, gir } = girVid((ms - traff) / 1000), p = mjuk(0, UTE, k);
+  return { k, x: x * p, z: z * p, gir: gir * p, p, syns: mjuk(UTE, 0.85, k) };
 }

@@ -935,8 +935,9 @@ export function loadMisconceptions() {
 /** Quizets frågor om tid (data/quiz.json, #846), första gången quizet öppnas. Går filen inte att läsa blir listan tom. */
 let quizPostsPromise = null;
 export function loadQuizPosts() {
-  quizPostsPromise ??= getJSON('data/quiz.json').then(doc => { DATA.quizPosts = doc.questions ?? []; })
-    .catch(err => { console.warn('Quizets tidsfrågor kunde inte laddas', err); DATA.quizPosts = []; });
+  // quizExclude är händelserna som aldrig används i quizet (#4981). Utan filen är den null, och då ställs inga frågor; nästa anrop försöker igen
+  quizPostsPromise ??= getJSON('data/quiz.json').then(doc => { DATA.quizPosts = doc.questions ?? []; DATA.quizExclude = doc.exclude ?? []; })
+    .catch(err => { console.warn('Quizets data kunde inte laddas', err); DATA.quizPosts = []; DATA.quizExclude = null; quizPostsPromise = null; });
   return quizPostsPromise;
 }
 /** Missuppfattningarna som hör till en händelse (tom lista innan de har laddats). */

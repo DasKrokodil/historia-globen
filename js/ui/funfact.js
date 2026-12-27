@@ -88,6 +88,9 @@ export class FunFacts {
     this.active = []; this.index = 0; this.shownKey = '';
     this.story = []; // rikets berättelse i fokus (#171), sätts av main.js
     this.pre = this.root.querySelector('.ff-pre');
+    // En bild som inte laddas visar annars webbläsarens trasiga-bild-ikon (#5051, F-22): bilden döljs, ramen och bildtexten står kvar.
+    // error bubblar inte, därför fångas den på vägen ner. Egenskapen display (inte hidden), eftersom .ff-pic img sätter display: block.
+    for (const box of [this.pics, this.events]) box?.addEventListener('error', ev => { if (ev.target?.tagName === 'IMG') ev.target.style.display = 'none'; }, true);
     this.enabled = true; // fun facts är ett eget lager som kan slås av
     this.onArcs = () => {};
     this.linkAll = () => false; // provläget Överraska mig (js/overraska.js)
@@ -96,6 +99,7 @@ export class FunFacts {
     this.onReveal = () => {}; // stänger faktarutan när fliken trycks medan rutan täcker kortet
     this.onSources = () => {};
     this.onNew = () => {};
+    this.ledRegel = null; // (f, filters, themeIds) → sant, falskt eller null (som förut); provläget ?prova=amnen (#5056)
     this.onShown = () => {}; // efter att kortet ritats, före uppläsningen (provläget Överraska mig, #4459)
     this.onSynced = () => {}; // efter att fliken och kortet fått sina lägen
     this._announcedKey = '';
@@ -186,7 +190,7 @@ export class FunFacts {
     const active = [...story, ...(!this.enabled ? [] : this.all.filter(f =>
       year >= f.show[0] && year <= f.show[1] &&
       isVisibleReview(f.review) &&
-      f.events.every(id => this.byId[id] && (themeIds ? themeIds.has(id) : filters.has(this.byId[id].category))))
+      (this.ledRegel?.(f, filters, themeIds) ?? f.events.every(id => this.byId[id] && (themeIds ? themeIds.has(id) : filters.has(this.byId[id].category))))) // ledRegel: provläget ?prova=amnen (#5056), något led i ämnet; null = som förut
       // Kort som jämför flera händelser (samtidighet) först, sedan det som började senast, så att det nya syns
       .sort((a, b) => (b.events.length > 1) - (a.events.length > 1) || b.show[0] - a.show[0]))];
     this.year = year;

@@ -7,6 +7,7 @@ import { LANG, ui } from '../i18n.js';
 import { kl, mjuk, storcirkel, underBanan } from './bana.js';
 import { kurva, spar, kropp } from './kropp.js';
 import { skiss } from './skiss.js';
+import { figur, stall } from '../figurer-rymd-och-teknik.js';
 
 const [TIMME, KM, LAT, LON] = [0, 1, 2, 3]; // kolumnerna i track; lat och lon bara för de tre första raderna
 /** Millisekunder i animationen och källans timme då. Mellan två rader går tiden jämnt. LYFT: uppskjutning, MOT: motorstoppet på väg mot månen, RESA: resan börjar i skissen, FRAMME: vid månen, NER: landaren på väg ner. */
@@ -52,7 +53,10 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   const punkter = varven(rader).map(([lo, la, km]) => latLonToVec3(la, lo, R * (1.004 + km / JORD))), bana = kurva(punkter), n = punkter.length - 1;
   const vag = spar(bana, { color: farg('--lamp'), radie: smal() ? 0.006 : 0.004, opacity: 0.9, delar: 720 });
   const farkost = kropp({ karna: farg('--parchment'), glod: farg('--lamp'), svans: farg('--brass-light'), radie: smal() ? 0.02 : 0.014, langd: 0.12, bredd: 0.02 });
-  grupp.add(vag, farkost);
+  // 3D-figurerna (#4904): bara farkosterna, inga astronauter och ingen ritad månyta (beslut 2026-12-23)
+  const raket = figur('rocket'), iBana = figur('apollo-parking'), farden = figur('apollo-craft', { ordning: 15 }), collins = figur('apollo-csm', { ordning: 15 }), landaren = figur('lunar-module', { ordning: 16 });
+  const startplats = latLonToVec3(lat, lon, R * 1.004);
+  grupp.add(vag, farkost, raket, iBana);
   const lyftskylt = etikett([lon, lat], text(e.place).split(' (')[0].split(',')[0], '', { dx: -12, dy: -26, ungefar: false });
 
   // ---------- Skissen ----------
@@ -64,7 +68,6 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   yta(cirkel(JORD * skala, X0, STRECK), '--brass-light', 11);
   yta(cirkel(MANE * skala, X1, STRECK), '--parchment', 11);
   const resa = s.band(Array.from({ length: 201 }, (_, i) => [X0 + JORD * skala + (X1 - X0 - (JORD + MANE) * skala) * i / 200, STRECK]), '--lamp', 12, 0.3);
-  const prick = yta(cirkel(0.7, 0, 0), '--lamp', 13);
   // Månen förstorad: linjerna från den lilla månen till den stora, och kartan på en halvklotsform med mitten av framsidan mot betraktaren
   for (const sida of [-1, 1]) s.band([[X1 + sida * MANE * skala, STRECK], [SKIVA.x + sida * SKIVA.r * 0.93, SKIVA.y + SKIVA.r * 0.36]], '--brass-light', 10, 0.1, 0.9);
   yta(cirkel(SKIVA.r + 0.25, SKIVA.x, SKIVA.y), '--brass', 11, 1);
@@ -82,7 +85,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   // Varven runt månen är förenklade: en ellips där farkosten är skymd bakom månen halva varvet, sedan ner till landningsplatsen
   const RUNT = SKIVA.r * 1.16, ellips = v => [SKIVA.x + RUNT * Math.cos(v), SKIVA.y + RUNT * 0.16 * Math.sin(v)];
   const ringen = s.band(Array.from({ length: 121 }, (_, i) => ellips(-Math.PI * i / 120)), '--lamp', 13, 0.13, 0.8);
-  const landare = yta(cirkel(0.75, 0, 0), '--lamp', 15);
+  plan.add(farden, collins, landaren);
+  landaren.rotation.set(0.2, 0.4, 0);
   const mark = yta(new THREE.RingGeometry(1.1, 1.6, 40).translate(...mal2, 0), '--lamp', 14);
 
   const FASTE = [SKIVA.x - RUNT - 1, SKIVA.y + 5]; // skylten för havet står bredvid månen, med en linje till ringen
@@ -94,26 +98,39 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
   const stor = s.skylt(SKIVA.x - SKIVA.r * 0.8, SKIVA.y - SKIVA.r * 0.75, ui('animation.moonEnlarged'), '', -4, 0);
   const havet = s.skylt(...FASTE, text(plats.name), '', -2, 0);
 
-  return {
+  const scen = {
     langKlocka: true,
     rita(ms) {
       const h = timme(ms, rader, landad), inne = mjuk(MOT + 1100, RESA - 300, ms), klot = 1 - mjuk(MOT + 500, MOT + 1100, ms), i = kl(h / rader[2][TIMME]) * n;
       // Klotet
       const p = bana.vid(i), bak = bana.vid(Math.max(0, i - 1)).sub(bana.vid(Math.min(n, i + 1))).normalize();
-      farkost.flytta(p, bak, mjuk(LYFT - 300, LYFT, ms) * klot);
+      const upp = 1 - mjuk(LYFT + 600, LYFT + 1300, ms), px = globe._pxWorld(), k = scen.kamera(ms), uppat = latLonToVec3(k.lat + 90, k.lon).normalize();
+      farkost.flytta(p, bak, mjuk(LYFT + 200, LYFT + 700, ms) * klot);
+      // Raketen står i Florida, lyfter rakt upp i bilden och tonas bort när farkosten i banan tar vid
+      stall(raket, startplats, uppat, (smal() ? 44 : 58) * px);
+      raket.position.addScaledVector(uppat, 0.3 * mjuk(LYFT, LYFT + 1300, ms)); raket.tona(upp * klot);
+      const fram = bak.clone().negate(), ut = p.clone().normalize(), hojd = ut.addScaledVector(fram, -ut.dot(fram)).normalize();
+      iBana.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(fram, hojd, fram.clone().cross(hojd)));
+      iBana.position.copy(p); iBana.scale.setScalar((smal() ? 42 : 54) * px); iBana.tona(mjuk(LYFT + 700, LYFT + 1200, ms) * klot);
       vag.fram(ms <= LYFT ? 0 : i / n); vag.material.opacity = 0.9 * klot; vag.visible = klot > 0;
-      lyftskylt.visa(klot > 0.5); lyftskylt.tand(ms >= LYFT);
+      lyftskylt.visa(klot > 0.5 && ms < LYFT + 1300); // sedan går farkosten förbi just där lyftskylt.tand(ms >= LYFT);
       // Resan
       s.tona(inne);
       const vid = kl((x(avstand(rader, Math.max(h, rader[2][TIMME]))) - X0 - JORD * skala) / (X1 - X0 - (JORD + MANE) * skala));
-      resa.fram(vid); prick.position.set(X0 + JORD * skala + vid * (X1 - X0 - (JORD + MANE) * skala), STRECK, 0); prick.visible = ms < FRAMME;
+      resa.fram(vid);
       mane.material.opacity = inne;
-      // Runt månen och ner: ett och ett halvt varv, sedan rakt till platsen från höger kant av ellipsen
-      const runt = mjuk(FRAMME, FRAMME + 300, ms), v = -Math.PI * 3 * kl((ms - FRAMME) / (NER - FRAMME)) - Math.PI, ner = kl((ms - NER) / (LANDAD - NER));
-      const [ex, ey] = ellips(v), framfor = Math.sin(v) <= 0.001;
+      // Runt månen och ner: två varv med början på framsidan, sedan rakt till platsen från höger kant av ellipsen
+      const runt = mjuk(FRAMME, FRAMME + 300, ms), v = -Math.PI * 4 * kl((ms - FRAMME) / (NER - FRAMME)), ner = kl((ms - NER) / (LANDAD - NER));
+      const [ex, ey] = ellips(v);
       const q = ner ** 0.8;
-      landare.position.set(ex + (mal2[0] - ex) * q, ey + (mal2[1] - ey) * q, 0);
-      landare.visible = ms >= FRAMME && (framfor || ner > 0 || Math.abs(ex - SKIVA.x) > SKIVA.r);
+      // Farkosten: först längs resan, sedan runt månen med nosen åt färdriktningen, svag på baksidan. Månlandaren skiljs av och går ner, och resten blir kvar i banan
+      const stor1 = smal() ? 12 : 10, stor2 = smal() ? 9 : 7;
+      if (ms < FRAMME) { farden.position.set(X0 + JORD * skala + vid * (X1 - X0 - (JORD + MANE) * skala), STRECK, 0); farden.scale.setScalar(stor1); } else { farden.position.set(ex, ey, 0); farden.scale.setScalar(stor2); }
+      const skild = ms >= NER, syns = inne * (ms < FRAMME ? 1 : 1 - 0.75 * mjuk(0.05, 0.35, Math.sin(v))), vand = ms < FRAMME ? 0 : runt * mjuk(0.3, -0.3, Math.sin(v)) * (1 - mjuk(NER, NER + 400, ms));
+      farden.rotation.set(0.25, -0.35 - Math.PI * vand + 0.7 * vand, 0);
+      collins.position.copy(farden.position); collins.scale.copy(farden.scale); collins.rotation.copy(farden.rotation);
+      farden.tona(skild ? 0 : syns); collins.tona(skild ? syns : 0);
+      landaren.position.set(ex + (mal2[0] - ex) * q, ey + (mal2[1] - ey) * q, 0); landaren.scale.setScalar(stor2 * (0.58 + 0.42 * q)); landaren.tona(skild ? inne : 0); // lika stor som den dockade, och växer mot marken
       ringen.material.opacity = 0.8 * inne * runt;
       mark.material.opacity = visare.material.opacity = inne * mjuk(NER, LANDAD, ms);
       for (const l of [jord, luna, langd, stor]) l.visa(inne > 0.9);
@@ -146,4 +163,5 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
       ctx.textAlign = 'center'; ctx.fillText(km, x0 + bredd / 2, my - 10 * u);
     },
   };
+  return scen;
 }

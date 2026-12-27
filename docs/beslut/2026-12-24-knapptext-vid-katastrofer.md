@@ -9,3 +9,4 @@ DasKrokodil 2026-12-24: "Ja, byt namn på knappen vid katastrofer" (#4739, #4810
 - Tillägg 2026-12-24: även Samalas 1257, eftersom krönikan Babad Lombok säger att många människor dog.
 - Vilka fem händelser som räknas är tillsynens tolkning av svaret.
 - Samma ord används på knappen under årtalet och när kortet eller rutan erbjuder att visa igen, så att det aldrig står "Spela" för dessa händelser. "Stoppa ögonblicket" och skärmläsarens statusrader är oförändrade.
+- Tillägg 2026-12-25: när ett slag (scenen `slagfalt`) är slut heter knappen **Visa igen**, se [beslutet om Visa igen](2026-12-25-visa-igen-och-tag-over-balt-4925.md).

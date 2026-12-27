@@ -116,7 +116,8 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
 
   --allt-kvar    ETT kommando för allt som ännu väntar på en nedladdning (beslut 2026-12-10, skript för stora hämtningar): kör en
                  omgång i taget enligt ALLT_KVAR (i dag artbilder #3728, huvudstäderna som saknas #3074 och ljudklippen #2628) och dessutom varje
-                 fil *.txt i data/utkast/hamta-kvar/ som en --urls-lista (filnamnet blir omgångens namn). En omgång vars gren
+                 fil *.txt i data/utkast/hamta-kvar/ som en --urls-lista (filnamnet blir omgångens namn), och varje *.bildsok där (ett händelse-id per rad)
+                 som en --bildsok-omgång. En omgång vars gren
                  inkommande/<namn> redan finns på GitHub hoppas över, så att det som redan är hämtat aldrig hämtas om, även i en
                  ny kopia av repot. Står ensamt (ingen --namn): till exempel
                      python3 tools/hamta_lokalt.py --allt-kvar --push
@@ -529,6 +530,24 @@ def bildsok_sok(handelser, val, rot=None, klient=None, logg=print):
     klient = klient or bk.Klient(cache_dir=bk.cache_katalog(), log=logg)
     poster, _ = bk.kor_och_spara(handelser, klient, rot / 'data' / 'utkast' / 'bildkandidater', f'bildsok={val}', log=logg)
     return poster
+
+
+# Sekunder före varje nytt varv när Commons sökmotor är överbelastad (cirrussearch-too-busy-error) eller stoppar oss
+BILDSOK_OMTAG = (60, 180, 300, 600)
+
+
+def bildsok_sok_alla(handelser, val, om=False, rot=None, klient=None, logg=print, sleep=time.sleep):
+    """Söker händelserna och tar sedan om bara dem som stoppades, med längre och längre väntan. Returnerar id:n som ändå stoppades."""
+    kvar = bildsok_att_soka(handelser, rot, om=om)
+    for vanta in (0, *BILDSOK_OMTAG):
+        if not kvar:
+            break
+        if vanta:
+            logg(f'Commons sökning stoppades för {len(kvar)} händelser. Väntar {vanta} s och söker om dem.')
+            sleep(vanta)
+        bildsok_sok(kvar, val, rot, klient=klient, logg=logg)
+        kvar = bildsok_att_soka(kvar, rot)  # bara de som stoppades (ej_hamtad)
+    return [h['id'] for h in kvar]
 
 
 def skriv_bildsok_manifest(mapp, val, handelser, index=None, rot=None, idag=None):
@@ -2432,8 +2451,17 @@ ALLT_KVAR = [
 ]
 
 
+BILDSOK_PER_HANDELSE = 8
+
+
+def las_bildsok_lista(fil):
+    """Händelse-id ur en *.bildsok-lista: ett id per rad, # är kommentar (även efter id:t)."""
+    rader = (rad.split('#', 1)[0].strip() for rad in Path(fil).read_text(encoding='utf-8').splitlines())
+    return list(dict.fromkeys(rad for rad in rader if rad))
+
+
 def allt_kvar_steg(rot=None):
-    """Alla omgångar som ska köras: den fasta listan och en --urls-lista per *.txt i data/utkast/hamta-kvar/."""
+    """Alla omgångar som ska köras: den fasta listan, en --urls-lista per *.txt och en --bildsok-omgång per *.bildsok i data/utkast/hamta-kvar/."""
     rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
     steg = [(n, list(arg), text) for n, arg, text in ALLT_KVAR]
     mapp = rot / ALLT_KVAR_MAPP
@@ -2441,6 +2469,11 @@ def allt_kvar_steg(rot=None):
         for f in sorted(mapp.glob('*.txt')):
             namn = sakert_filnamn(f.stem)
             steg.append((namn, ['--urls', str(f)], f'adresserna i {ALLT_KVAR_MAPP}/{f.name}'))
+        for f in sorted(mapp.glob('*.bildsok')):
+            ids = las_bildsok_lista(f)
+            if ids:
+                steg.append((sakert_filnamn(f.stem), ['--bildsok', ','.join(ids), '--per-handelse', str(BILDSOK_PER_HANDELSE)],
+                             f'bilder till {len(ids)} händelser i {ALLT_KVAR_MAPP}/{f.name}'))
     return steg
 
 
@@ -2636,6 +2669,13 @@ def saknas_orsak(skal):
     return 'agent'
 
 
+def stoppade_sokningar(index, gren):
+    """Händelserna vars bildsökning stoppades, som rader i sammanfattningen. Utan gren tas de av samma knapp igen (HTTP 429 ger orsaken
+    'igen'); finns en gren hoppas omgången över, och då behövs en ny lista med bara dem."""
+    skal = 'sökningen på Commons stoppades, en ny lista behövs' if gren else 'sökningen på Commons avbröts: sökmotorn var upptagen'
+    return [{'ref': i, 'status': 'ej sökt', 'skal': skal} for i in (index or {}).get('sokning_stoppad', [])]
+
+
 def _md(text):
     """Text från nätet i en punktlista: ingen Markdown, HTML eller radbrytning slinker igenom."""
     return re.sub(r'[`<>|\[\]*\s]+', ' ', str(text)).strip()[:300]
@@ -2765,7 +2805,7 @@ def _indata_kor(env, kor, frag_gren, idag, logg, las, sida):
             index = None if fanns else las(n)
             filer = (index or {}).get('filer', [])
             omgangar.append({'namn': n, 'arg': arg, 'fanns': fanns, 'gren': gren,
-                             'ej': [f for f in filer if f.get('status') != 'ok'],
+                             'ej': [f for f in filer if f.get('status') != 'ok'] + stoppade_sokningar(index, gren),
                              # hämtat men inte pushat, eller ett fel utan register: något annat än en fil som saknas
                              'trasig': not gren and (any(f.get('status') == 'ok' for f in filer) or (index is None and kod != 0))})
         pushade = [f'inkommande/{o["namn"]}' for o in omgangar if o['gren'] and not o['fanns']]
@@ -2863,7 +2903,7 @@ def main(argv=None):
         poster += bildbacklogg()
     if a.bildkandidater:
         poster += bildkandidater(region=a.region, per_handelse=a.per_handelse, hoppa_over=redan_hamtade(a.ut))
-    sokta = []
+    sokta, stoppade = [], []
     if a.bildsok:
         if a.push:
             try:
@@ -2879,7 +2919,7 @@ def main(argv=None):
         print(f'{len(sokta)} händelser saknar bild ({a.bildsok}); {len(att_soka)} behöver sökas på Commons.')
         if att_soka:
             try:
-                bildsok_sok(att_soka, a.bildsok)
+                stoppade = bildsok_sok_alla(att_soka, a.bildsok, om=a.sok_om)
             except KeyboardInterrupt:
                 print('\nAvbrutet. Det som redan är sökt är sparat; kör samma kommando igen för att fortsätta.')
                 return 130
@@ -2976,6 +3016,10 @@ def main(argv=None):
         skriv_bildsok_manifest(mapp, a.bildsok, sokta)
         print(f'Inga kandidater att hämta för {a.bildsok}: antingen saknar händelserna fria kandidater eller så har sökningen stoppats (ej_hamtad). '
               f'Läget står i {mapp / BILDSOK_MANIFEST}; kör samma kommando igen senare om sökningen stoppades.')
+        if stoppade:
+            skriv_index(mapp, dict(las_index(mapp), sokning_stoppad=stoppade))
+            print(f'Sökningen stoppades för {len(stoppade)} händelser: {", ".join(stoppade)}.')
+            return 1
         return 0
     if not poster:
         ap.error('ange vad som ska hämtas: --lista, --fil, --urls, --huvudstader, --huvudstader-sedan, --teman, --lander, --regionkort, --jordens-historia, --jordens-arter, --bildbacklogg, --bildkandidater, --bildsok eller --artbilder (eller så finns inget kvar att hämta)')
@@ -3058,6 +3102,8 @@ def main(argv=None):
             skriv_jord_manifest(mapp, index)
         if a.bildsok:
             skriv_bildsok_manifest(mapp, a.bildsok, sokta, index)
+            index['sokning_stoppad'] = stoppade
+            skriv_index(mapp, index)
         if a.artbilder:
             skriv_artbilder_manifest(mapp, artsok, index)
         if a.lander:
@@ -3123,7 +3169,7 @@ def main(argv=None):
             return 2
     elif a.push:
         print('Inget hämtades, så inget pushades.')
-    return 0 if not index['filer'] or all(f.get('status') == 'ok' for f in index['filer']) else 1
+    return 0 if not index.get('sokning_stoppad') and all(f.get('status') == 'ok' for f in index['filer']) else 1
 
 
 if __name__ == '__main__':

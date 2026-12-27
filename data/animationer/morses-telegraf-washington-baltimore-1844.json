@@ -1,0 +1,24 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Dagen, orden, Annie Ellsworths val, Vails svar strax efteråt och trådens längd (38 miles, 61 km) är USA:s senats historiesida (öppnad 2026-12-25). Den säger att det rum i senatens flygel där utrustningen stod är den troligaste platsen, medan en plakett från 1944 pekar ut den gamla högsta domstolens sal; Wikipedia (Baltimore–Washington telegraph line) anger salen. Avsändarens läge är händelsens punkt, Kapitolium. Mottagaren är Mount Clare-stationen (Wikipedia, samma artikel; läget ur Mount Clare Shops). Tråden gick på kastanjestolpar längs järnvägen Baltimore and Ohio, efter förebild av Cooke och Wheatstones linjer i England (Wikipedia). Bara varifrån och vart är belagt på kartan. Hur länge punkten är på väg är valt för att synas. Nyckeln: formen följer foton hos morsemad.com av en nyckel av den modell som Vail byggde till linjen; sidan säger inte om den på bilderna är ett original eller en kopia. Mått och träslag är antagna.",
+  "columns": ["lat", "lon"],
+  "source": "senate-morse-telegraph-capitol",
+  "start": "1844-05-24T00:00Z",
+  "play": [6500, 11100],
+  "reply": [12900, 17100],
+  "receiver": "telegraph-key",
+  "received": true,
+  "pulses": 1,
+  "frame": [-77.35, 38.66, -76.3, 39.5],
+  "camera": [
+    [0, 39.08, -76.82, 3]
+  ],
+  "places": [
+    {"row": 0, "name": {"sv": "Washington", "en": "Washington", "de": "Washington", "es": "Washington", "fr": "Washington"}},
+    {"row": 1, "name": {"sv": "Baltimore", "en": "Baltimore", "de": "Baltimore", "es": "Baltimore", "fr": "Baltimore"}}
+  ],
+  "rows": [
+    [38.889722, -77.009167],
+    [39.285457, -76.633437]
+  ]
+}
