@@ -124,6 +124,8 @@ export function createSurfaces(closes = CLOSES) {
      * med Escape, och en dialog som stängs av egen kod kallar sync() själv när fokus ska tillbaka till en knapp i det blockerade (Feedback.close).
      */
     onStateChange: null,
+    /** Fylls i av js/controllers/back.js (#5074): anropas när en yta öppnas eller märks öppnad eller stängd (sync), så att Tillbaka-posten hålls i takt. */
+    onChange: null,
     /**
      * Anmäl en yta: `close(refocus)` stänger den och måste tåla att anropas när ytan redan är stängd. En ny dialog som
      * öppnas anropar close(false) på de andra, Escape close(true). Valfritt (#1323): `isOpen()` säger om ytan är öppen, `opener` är knappen som fokus går tillbaka till vid Escape (element eller
@@ -165,6 +167,7 @@ export function createSurfaces(closes = CLOSES) {
     },
     /** Räkna om dialog och modal och meddela onStateChange om något ändrats (#4336). Billig och tål att anropas ofta. */
     sync() {
+      this.onChange?.();
       const next = { dialog: this.anyOpen('dialog'), modal: this.modalOpen() };
       if (next.dialog === state.dialog && next.modal === state.modal) return;
       Object.assign(state, next);
@@ -237,6 +240,23 @@ export function createSurfaces(closes = CLOSES) {
       // En knapp i den stängda menyn är dold; Meny har då bytt ut dess focus() mot sin egen knapp (js/ui/viewmenu.js, #4261), så anropet görs också för den när fokus annars blivit utan plats
       const tappat = typeof document !== 'undefined' && (!document.activeElement || document.activeElement === document.body);
       if (opener?.isConnected && (opener.offsetParent !== null || tappat)) opener.focus({ preventScroll: true });
+      return true;
+    },
+    /**
+     * Är någon yta öppen som Escape stänger (#5074)? Besked och uppdrag räknas inte: de stänger inget och ska inte få en post i historiken.
+     * Det är dessa ytor som Tillbaka stänger (js/controllers/back.js).
+     */
+    escapable() {
+      for (const m of members.values()) if (m.central && m.isOpen?.() && ESCAPE_ORDER.includes(m.group) && m.group !== 'besked' && m.group !== 'uppdrag') return true;
+      return false;
+    },
+    /** Tillbaka (#5074): stänger den översta ytan som escapable() räknar, som Escape men utan att flytta fokus. Ger true om något stängdes. */
+    closeTop() {
+      let top = null;
+      for (const m of members.values()) if (m.central && m.isOpen?.() && ESCAPE_ORDER.includes(m.group) && m.group !== 'besked' && m.group !== 'uppdrag' && (!top || before(m, top))) top = m;
+      if (!top) return false;
+      top.close(false);
+      this.sync();
       return true;
     },
     /** Stäng en hel grupp, utom möjligen `except`. */

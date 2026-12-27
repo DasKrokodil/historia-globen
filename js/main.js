@@ -67,6 +67,7 @@ import { createPlaces } from './controllers/places.js';
 import { createRegion } from './controllers/region.js';
 import { createGround } from './controllers/ground.js';
 import { createAddress } from './controllers/address.js';
+import { createBack } from './controllers/back.js';
 import { createJumpBack } from './controllers/jump-back.js';
 import { createRestart } from './controllers/restart.js';
 import { createDomain } from './controllers/domain.js';
@@ -1342,6 +1343,7 @@ async function start() {
   app.linkNotice = createLinkNotice(app); // raden om en trasig länk (#1324); adressen fyller i den
   createDomain(app); // domänvakten (#3779): jordens läge stänger av det som hör till människans år; före adressen, som kan byta domän
   createOlderFinds(app);
+  app.back = createBack({ surfaces: app.surfaces }); // Tillbaka stänger översta ytan (#5074); adressen frågar den först i popstate
   const address = createAddress(app);
   app.address = address;
   await address.start();
