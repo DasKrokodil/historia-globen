@@ -1364,22 +1364,27 @@ async function start() {
     try { (await import('./medaljer.js')).createMedaljer(app); }
     catch (err) { console.error('Provläget Medaljer kunde inte startas', err); }
   }
-  // Provläget Musik (#4723): bara med ?prova=musik i dev-bygget. Figurerna för stycken visas också utan ?prova=figurer
-  let musik = null;
-  if (isProva('musik')) {
-    try { musik = await (await import('./musik.js')).createMusik(app); }
-    catch (err) { console.error('Provläget Musik kunde inte startas', err); }
-  }
-  // Provläget 3D-figurer (#4494): bara med ?prova=figurer (eller ?prova=musik, då bara musikens figurer) i dev-bygget
-  if (isProva('figurer') || musik) {
-    try { (await import('./figurer.js')).createFigurer(app, { bara: isProva('figurer') ? null : musik }); app.refresh(); }
-    catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
-  }
-  // Väsen (#5019): figurer ur folktro och sägner som står på klotet. Bara med ?prova=vasen i dev-bygget
-  if (isProva('vasen')) {
-    try { await (await import('./vasen.js')).createVasen(app); }
-    catch (err) { console.error('Provläget Väsen kunde inte startas', err); }
-  }
+  // Uppflyttade områden (#5127, #5140): musik, figurer och väsen startar när webbläsaren är ledig efter första bilden, så att deras
+  // moduler och data (1,6 MB JS) inte räknas in i startmängden. Väntas inte in.
+  (async () => {
+    await new Promise(klar => setTimeout(() => (typeof requestIdleCallback === 'function' ? requestIdleCallback(klar, { timeout: 2000 }) : klar()), 2000)); // 2 s efter start, sedan när webbläsaren är ledig
+    // Provläget Musik (#4723): bara med ?prova=musik i dev-bygget. Figurerna för stycken visas också utan ?prova=figurer
+    let musik = null;
+    if (isProva('musik')) {
+      try { musik = await (await import('./musik.js')).createMusik(app); }
+      catch (err) { console.error('Provläget Musik kunde inte startas', err); }
+    }
+    // Provläget 3D-figurer (#4494): bara med ?prova=figurer (eller ?prova=musik, då bara musikens figurer) i dev-bygget
+    if (isProva('figurer') || musik) {
+      try { (await import('./figurer.js')).createFigurer(app, { bara: isProva('figurer') ? null : musik }); app.refresh(); }
+      catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
+    }
+    // Väsen (#5019): figurer ur folktro och sägner som står på klotet. Bara med ?prova=vasen i dev-bygget
+    if (isProva('vasen')) {
+      try { await (await import('./vasen.js')).createVasen(app); }
+      catch (err) { console.error('Provläget Väsen kunde inte startas', err); }
+    }
+  })();
   // Myten och källorna (#4977): samling, jämförelse med historiska bilder och en bild i faktarutan. Bara med ?prova=missforstand i dev-bygget
   if (isProva('missforstand')) {
     try { await (await import('./myten-och-kallorna.js')).createMytenOchKallorna(app); }
