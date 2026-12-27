@@ -340,15 +340,15 @@ async function newTestContext(browser, opts) {
   // AMNEN=1 (#5123): kör hela sviten med ämnesvyn påslagen. Varje sida i huvudramen får ?prova=amnen i adressen innan sidans skript läser den,
   // utom när kontrollen själv anger ?prova=. Ingen kontroll ändras; utan AMNEN är det här ett no-op.
   if (process.env.AMNEN === '1') await c.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' })); // som dev-bygget (scripts/provlage.py)
-  if (process.env.AMNEN === '1') await c.addInitScript(() => {
+  if (process.env.AMNEN === '1') await c.addInitScript(vard => {
     try {
-      if (window !== window.top || !/^https?:$/.test(location.protocol)) return;
+      if (window !== window.top || !/^https?:$/.test(location.protocol) || location.host !== vard) return; // bara sidans egen domän (en ny flik mot example.org får ingen ?prova=)
       const q = new URLSearchParams(location.search);
       if (q.has('prova')) return;
       q.set('prova', 'amnen');
       history.replaceState(history.state, '', `${location.pathname}?${q}${location.hash}`);
     } catch { /* ingen adress att ändra */ }
-  });
+  }, SIDANS_VARD);
   // Förslagsformuläret laddar Cloudflare Turnstile när det öppnas. Provsidorna når inte Cloudflare på riktigt: widgeten fick 400 gång på gång och
   // de felen syntes i konsolkontrollen under alla kontroller som körde efteråt i samma kontext. Ingen kontroll prövar Turnstile självt (det görs i
   // tests/feedback.test.mjs), så alla provsidor får samma stub som de kontroller som öppnar formuläret redan hade.
