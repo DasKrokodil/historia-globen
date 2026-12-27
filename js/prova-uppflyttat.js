@@ -7,7 +7,7 @@ export const UPPFLYTTADE_I_PRODUKTION = false;
 export const UPPFLYTTADE = {
   animationer: true,
   // figurer
-  figurer: false,
+  figurer: true,
   // vasen
   vasen: false,
   // musik
