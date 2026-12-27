@@ -247,7 +247,7 @@ test('Storeggaskredet: tiden räknas från skredet, inget klockslag ges och steg
   assert.deepEqual(post.steps.slice(1).map(s => s.at), [at(35), at(90), at(120)]);
   const fart = tr.rows.map(([lat, lon, min]) => vinkel(fran, [lon, lat]) * 6371 / (min / 60)); // km/h: en rimlig fart för en våg i öppet hav och på sockeln
   assert.ok(fart.every(v => v > 200 && v < 800), fart.map(Math.round).join());
-  assert.match(post.steps.at(-1).text.sv, /tragedi.*uppskattning/);
+  assert.match(post.steps.at(-1).text.sv, /tragedi.*modell/);
 });
 
 test('tsunamin 1960: källans restider, och stegen vid Hilo och Kamaishi börjar när vågen är framme', () => {
@@ -770,7 +770,7 @@ test('tryckpressen och vaccinet (#4964): åren följer källorna, bågarna går 
   };
   ar('gutenberg', [['Strasbourg', 1460], ['Subiaco', 1465], ['Venice', 1469], ['Paris', 1470], ['Kraków', 1473], ['Westminster', 1476], ['Stockholm', 1483], ['Constantinople', 1493]]);
   const vaccin = ar('jenners-vaccin', [['Berkeley, England', 1796], ['A Coruña', 1803], ['Venezuela', 1804], ['Cuba', 1804], ['Mexico', 1804], ['Manila', 1805], ['Canton', 1805], ['Lima', 1806]]);
-  assert.match(vaccin.steps.map(s => s.text.sv).join(' '), /föräldralösa pojkar.*förslavade flickor.*mexikanska pojkar/);
+  assert.match(vaccin.steps.map(s => s.text.sv).join(' '), /föräldralösa pojkar.*förslavade kvinnor eller flickor.*mexikanska pojkar/);
 });
 
 test('uppfinningarna (#4964): tiderna stämmer med källorna, och osäkra tider står som spann', () => {
@@ -814,6 +814,9 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'pinatubos-utbrott-1991',
     'samalas-utbrottet-1257',
     'spanska-sjukan',
+    'suezkanalen-oppnas',
+    'panamakanalen-oppnas',
+    'transkontinentala-jarnvagen-1869',
     'storeggaskredet',
     'taget-over-balt-1658',
     'tambora-1815',
