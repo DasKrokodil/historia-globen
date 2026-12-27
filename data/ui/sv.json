@@ -2332,6 +2332,8 @@
   "animation.figure.dimple-pot": "Figuren är ett lerkärl av urewetyp, från trakten kring Victoriasjön. Kopplingen till bantuspråken är en tolkning, och kärlet står inte för alla som talade dem.",
   "prova.relief.on": "Dagens berg: på",
   "prova.relief.off": "Dagens berg: av",
+  "prova.relief.warn": "Dagens relief (provläge): skuggad relief ur modern höjddata, Natural Earth, inte landskapet vid årets tid. Istidens inlandsisar syns inte.",
+  "sources.relief": "Dagens relief",
   "prova.vasen.title": "Väsen",
   "prova.vasen.open": "Visa listan över väsen",
   "prova.vasen.intro": "Väsen ur folktro och sägner. Det här är berättelser, inte händelser. Figurerna är tolkningar. Zooma in på kartan för att se fler där de står tätt.",

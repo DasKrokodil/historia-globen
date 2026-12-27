@@ -2457,6 +2457,8 @@
   "animation.figure.dimple-pot": "La figure est un pot de type Urewe, de la région du lac Victoria. Le lien avec les langues bantoues est une interprétation, et le pot ne représente pas toutes les personnes qui les parlaient.",
   "prova.relief.on": "Montagnes actuelles : oui",
   "prova.relief.off": "Montagnes actuelles : non",
+  "prova.relief.warn": "Relief actuel (mode d’essai) : ombrage issu de données d’altitude modernes, Natural Earth, et non le paysage de l’année affichée. Les inlandsis des glaciations ne sont pas visibles.",
+  "sources.relief": "Relief actuel",
   "prova.vasen.title": "Créatures",
   "prova.vasen.open": "Voir la liste des créatures",
   "prova.vasen.intro": "Créatures du folklore et des légendes. Ce sont des récits, pas des événements. Les figures sont des interprétations. Zoomez sur la carte pour en voir plus là où ils sont serrés.",

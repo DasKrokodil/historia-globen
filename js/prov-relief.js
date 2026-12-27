@@ -46,7 +46,13 @@ export async function createRelief(app) {
     knapp.hidden = state.domain === 'geologic';
   };
   knapp.addEventListener('click', () => { pa = !pa; mark(); ritaOm(); });
-  document.getElementById('prova-note')?.append(knapp);
+  const varning = document.createElement('span');
+  varning.className = 'prova-relief-warn';
+  varning.textContent = ` ${ui('prova.relief.warn')}`;
+  document.getElementById('prova-note')?.append(knapp, varning);
+  const visa = () => { varning.hidden = state.domain === 'geologic'; };
+  store.subscribe(({ type }) => { if (type === 'domain') visa(); });
+  visa();
 
   // Domänbytet ritar om även när grundkartan är densamma (jordens läge kan stå kvar på dagens kust)
   store.subscribe(({ type }) => { if (type === 'domain') { mark(); ritaOm(); } });
