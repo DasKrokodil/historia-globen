@@ -1091,7 +1091,8 @@ function applyLabelAt(group, polities) {
 }
 
 export function loadEmpire(group) {
-  if (!empireFiles.has(group.id)) empireFiles.set(group.id, group.file ? getJSON(group.file).then(d => applyLabelAt(group, d.polities)) : Promise.resolve([]));
+  // En fil som inte gick att läsa sparas inte: nästa försök hämtar den igen (Försök igen, #5050)
+  if (!empireFiles.has(group.id)) empireFiles.set(group.id, group.file ? getJSON(group.file).then(d => applyLabelAt(group, d.polities)).catch(err => { empireFiles.delete(group.id); throw err; }) : Promise.resolve([]));
   return empireFiles.get(group.id);
 }
 

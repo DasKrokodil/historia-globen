@@ -6,6 +6,7 @@
 // - faktarutan för en befintlig händelse (select).
 // Fortsätt och spelknappen går till nästa steg. Ligger nästa steg nära i tiden spelas tiden fram dit och pausar;
 // annars hoppar tidslinjen. Avsluta återställer besökarens lager, fokus och kamera och lämnar året där turen var.
+import { reportFailure, clearFailure } from './data-fel.js';
 import { t, isVisibleReview, formatYear, needDetails, loadSources } from '../model.js';
 import { tourProblems, playedTour, LOW_WINDOW } from '../tour-format.js';
 import { isProva } from '../prova.js';
@@ -226,6 +227,12 @@ export class TourPlayer {
   /** Startar turen id när turfilerna är hämtade (menyn, krigskorten); annars hämtas de först. Ger som start om turen började. */
   async open(id, opener = null, stepId = null) {
     if (!this.loaded) await this.load();
+    // Går turfilen inte att läsa (offline) blir det ett synligt besked med Försök igen, inte en tur som tyst aldrig börjar (#5050, F-15)
+    if (!this.tours.some(x => x.id === id) && this.data.ids?.includes(id)) {
+      reportFailure('tur', ui('fel.tour'), () => this.open(id, opener, stepId));
+      return false;
+    }
+    clearFailure('tur');
     return this.start(id, opener, stepId);
   }
 

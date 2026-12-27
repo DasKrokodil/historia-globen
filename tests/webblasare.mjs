@@ -32820,6 +32820,36 @@ async function runCategoryShapes(browser) {
 }
 
 // Grafisk symbol (#3654): en händelse utan bild får en liten märkt symbol vid rubriken, aldrig en bild eller ett foto
+// #5050 (F-04): en faktaruta vars detaljfil inte laddas visar besked och Försök igen, aldrig "0 källor" med "källkontrollerad"
+async function runFaktarutaFel(browser) {
+  const results = [];
+  const name = 'faktaruta: misslyckad inläsning av texten ger besked och Försök igen, utan källuppgift, och knappen hämtar texten';
+  const context = await newTestContext(browser, { viewport: { width: 400, height: 800 }, locale: 'sv-SE' });
+  const page = await context.newPage();
+  let blocked = false;
+  if (THREE_LOCAL) {
+    const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+    await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+    await page.route(u => isFont(u.href), r => r.abort());
+  }
+  await page.route(u => /genererat\/handelser-1900-1945\.json$/.test(u.pathname), r => (blocked ? r.abort() : r.continue()));
+  try {
+    await page.goto(`${BASE}#y=1914`, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    blocked = true;
+    await page.waitForSelector('.event-btn[data-id="forsta-varldskriget"]', { state: 'attached', timeout: T.step });
+    await page.evaluate(() => document.querySelector('.event-btn[data-id="forsta-varldskriget"]').click());
+    await page.waitForSelector('#detail:not([hidden]) [data-load-retry]', { timeout: T.step });
+    const info = await page.evaluate(() => ({ about: !!document.querySelector('#detail .detail-about'), text: document.getElementById('detail').innerText }));
+    if (info.about || /0 källor|källkontrollerad/i.test(info.text)) { results.push({ name, ok: false, note: `visar källuppgift utan text: ${info.text.slice(0, 120)}` }); return results; }
+    blocked = false;
+    await page.click('#detail [data-load-retry]');
+    await page.waitForSelector('#detail .detail-about', { timeout: T.step });
+    results.push({ name, ok: true });
+  } catch (e) { results.push({ name, ok: false, note: String(e.message).split('\n')[0] }); } finally { await context.close(); }
+  return results;
+}
+
 // #5050 (F-03, F-12): startfel ger ett översatt besked med Försök igen, aldrig "Laddar globen…" för evigt eller rå teknisk text
 async function runStartFel(browser) {
   const results = [];
@@ -33113,6 +33143,12 @@ try {
   for (const r of MED_AVSNITT && wanted('gammal karta kom igång') ? await runGammalKartaKomIgang(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}${r.ms ? ` (${(r.ms / 1000).toFixed(1)} s)` : ''}`);
+  }
+  console.log('\nfaktaruta vid fel');
+  if (MED_AVSNITT && wanted('faktaruta vid fel')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('faktaruta vid fel') ? await runFaktarutaFel(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
   // #4239: anrop till andra domäner i avsnitten och kontrollerna efter de två bredderna
   console.log('\ninga anrop till andra domäner');

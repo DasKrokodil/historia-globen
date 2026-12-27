@@ -1285,7 +1285,16 @@ export class Panel {
    */
   _whenLoaded(pending, redraw) {
     const token = this.shown = {};
-    pending?.then(() => { if (this.shown === token && !this.detail.hidden) redraw(); }).catch(err => console.error(err));
+    pending?.then(() => { if (this.shown === token && !this.detail.hidden) redraw(); }).catch(err => {
+      console.error(err);
+      // Misslyckades laddningen får rutan inte stå kvar på Laddar… (#5050, F-04): ett besked och Försök igen, som hämtar filen på nytt
+      if (this.shown !== token || this.detail.hidden) return;
+      const wait = this.detail.querySelector('.detail-loading');
+      if (!wait) return;
+      wait.innerHTML = `${esc(ui('detail.loadFailed'))} <button type="button" class="link-btn" data-load-retry>${esc(ui('common.retry'))}</button>`;
+      wait.setAttribute('role', 'alert');
+      wait.querySelector('[data-load-retry]').addEventListener('click', () => { wait.textContent = ui('detail.loading'); wait.setAttribute('role', 'status'); redraw(); });
+    });
     return !!pending;
   }
 
@@ -1984,7 +1993,7 @@ export class Panel {
         `<li><button type="button" class="link-btn" data-goto="${esc(b.id)}">${esc(t(b.title))}</button> <span class="meta">${esc(formatEventTime(b))}</span></li>`).join('')}</ol></div>` : ''}
       ${empireList(e._empires ?? e._war?._empires)}
       ${(() => { const h = this.huntFor?.(e); return h ? `<button type="button" class="chip-btn hunt-add" data-hunt${h.disabled ? ' disabled' : ''}>${esc(h.label)}</button>` : ''; })()}
-      <details class="detail-about"${aboutOpen ? ' open' : ''}><summary>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(reviewLabel(e.review, 'Händelsen'))}</summary>
+      ${loading ? '' : `<details class="detail-about"${aboutOpen ? ' open' : ''}><summary>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(reviewLabel(e.review, 'Händelsen'))}</summary>
         ${unc}
         ${placeLong ? `<p class="detail-place-full"><b>${esc(ui('place.label'))}:</b> ${esc(placeText)}</p>` : ''}
         ${ago ? `<p class="scale-note ago-explain" id="detail-ago-help">${esc(ui('detail.yearsAgo', { year: formatYear(agoYear), n: agoN }))}</p>` : ''}
@@ -1997,7 +2006,7 @@ export class Panel {
           ${reviewRow(e.review, 'Händelsen')}
           ${loading ? '' : `<button type="button" class="link-btn" data-citation>${esc(ui('citation.copy'))}</button><span data-citation-status role="status" aria-live="polite"></span>`}
         </div>
-      </details>
+      </details>`}
       ${this.onReport ? reportRow(reportBtn({ type: 'event', id: e.id, label: t(e.title) })) : ''}`;
     // En källhänvisning [n] i texten pekar på en rad i Om uppgifterna: öppna avsnittet först, så att länken har något att hoppa till
     for (const a of this.detail.querySelectorAll('.evidence-ref a')) a.addEventListener('click', () => { this.detail.querySelector('details.detail-about')?.setAttribute('open', ''); });
