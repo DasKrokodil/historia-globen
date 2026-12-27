@@ -7,6 +7,7 @@ import { skyltlage, utanKrock } from './animationer/skyltlage.js';
 import { THREE, R, latLonToVec3 } from './globe.js';
 import { loadMoments, loadSources, loadTrack, isVisibleReview, formatYear, t } from './model.js';
 import { ui } from './i18n.js';
+import { provaRad } from './prova.js';
 import { freeArea, globeFrame } from './region-frame.js';
 import { say } from './ui/status.js';
 import { kl, mjuk, stegVid } from './animationer/bana.js';
@@ -469,5 +470,5 @@ export async function createAnimationer(app) {
   timeline.addEventListener('change', synkaOppna);
   store.subscribe(synkaOppna);
   synkaOppna();
-  $('prova-note')?.append(oppna);
+  provaRad()?.append(oppna); // raden under årtalet; utan provläge utan text (uppflyttat område, #5127)
 }

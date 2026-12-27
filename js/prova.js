@@ -3,6 +3,7 @@
 // utan parametern gäller bara de prov som står i PA_PA_DEV nedan. Ett provläge frågar isProva('namn') och gör inget annat när svaret är nej.
 import { PROVLAGE } from './prova-bygge.js';
 import { ui } from './i18n.js';
+import { UPPFLYTTADE, UPPFLYTTADE_I_PRODUKTION } from './prova-uppflyttat.js';
 
 export const PROVA_PARAM = 'prova';
 const NAMN = /^[a-z0-9-]{1,30}$/;
@@ -17,14 +18,19 @@ export function provaNamn(search, byggt) {
 /** Prov som DasKrokodil har godkänt för vanliga dev: på utan parameter i dev-bygget, fortfarande aldrig i produktion. */
 export const PA_PA_DEV = ['overraska', 'gissa', 'svarar', 'medaljer'];
 
-/** Påslagna namn. Med ?prova= gäller exakt det som står där (?prova=av stänger allt); utan parametern de godkända. */
-export function aktivaNamn(search, byggt) {
+/** Områden som flyttats upp ur provläge (js/prova-uppflyttat.js): på i dev, i produktion först när DasKrokodil släpper dem. */
+export const uppflyttade = Object.entries(UPPFLYTTADE).filter(([, pa]) => pa).map(([namn]) => namn);
+
+/** Påslagna namn. Med ?prova= gäller exakt det som står där (?prova=av stänger allt); utan parametern de godkända. De uppflyttade
+ *  områdena är alltid på när bygget får ha dem (dev, eller produktion efter släppet), utom med ?prova=av i dev. */
+export function aktivaNamn(search, byggt, upp = []) {
   const valt = new URLSearchParams(String(search ?? '')).has(PROVA_PARAM);
-  return valt ? provaNamn(search, byggt) : new Set(byggt ? PA_PA_DEV : []);
+  const bas = valt ? provaNamn(search, byggt) : new Set(byggt ? PA_PA_DEV : []);
+  return bas.has('av') ? bas : new Set([...bas, ...upp]);
 }
 
 const sok = typeof location === 'undefined' ? '' : location.search;
-const aktiva = aktivaNamn(sok, PROVLAGE);
+const aktiva = aktivaNamn(sok, PROVLAGE, PROVLAGE || UPPFLYTTADE_I_PRODUKTION ? uppflyttade : []);
 const valda = new Set([...provaNamn(sok, PROVLAGE)].filter(n => n !== 'av')); // bara de man själv har skrivit i adressen märks på sidan
 
 export const isProva = namn => aktiva.has(namn);
@@ -38,12 +44,13 @@ export function utanProva(search, pa = valda.size > 0) {
   return s ? `?${s}` : '';
 }
 
+let ankare = null;
+
 /** Raden "Provläge: <namn> · Stäng av" under årtalet, så att ett prov aldrig tas för standardvyn. Gör inget utan provläge. */
 export function visaProvMarkning(efter) {
+  ankare = efter || null;
   if (!valda.size || !efter) return;
-  const rad = document.createElement('p');
-  rad.id = 'prova-note';
-  rad.className = 'prova-note';
+  const rad = skapaRad(efter);
   const text = document.createElement('span');
   text.textContent = ui('prova.label', { name: [...valda].join(', ') });
   const av = document.createElement('button');
@@ -52,5 +59,18 @@ export function visaProvMarkning(efter) {
   av.textContent = ui('prova.off');
   av.addEventListener('click', () => location.assign(`${location.pathname}${utanProva(location.search)}${location.hash}`));
   rad.append(text, av);
+}
+
+function skapaRad(efter) {
+  const rad = document.createElement('p');
+  rad.id = 'prova-note';
+  rad.className = 'prova-note';
   efter.after(rad);
+  return rad;
+}
+
+/** Raden under årtalet där ett område lägger sin knapp. Uppflyttade områden (js/prova-uppflyttat.js) har ingen provmärkning, så raden
+ *  skapas då här, utan text, första gången något ber om den. Utan ankare (sidan är inte uppbyggd) ges ingen rad. */
+export function provaRad() {
+  return document.getElementById('prova-note') || (ankare ? skapaRad(ankare) : null);
 }
