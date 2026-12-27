@@ -13,6 +13,7 @@ import { MINNEN } from './figurer-minnen.js';
 import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { ui } from './i18n.js';
 import { provaRad } from './prova.js';
+import { omradeVal } from './ui/omrade-val.js';
 import { FARDER, vasa } from './figurer-farder.js';
 import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
 import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
@@ -245,6 +246,7 @@ export function createFigurer(app, { bara = null } = {}) {
   const grupp = new THREE.Group();
   globe.group.add(grupp);
   const lugn = () => layers.calm || reducerad.matches;
+  const val = bara ? { pa: () => true } : omradeVal(app, 'figurer', pa => { grupp.visible = pa; }); // raden i Lager (#5140); musikens figurer följer inte valet
   let skepp = [];          // [{ mesh, lat, lon, pos, riktning }]
   let senast = null;       // linjer.active som skeppen byggdes ur
   let klara = new Map();   // ruttens id → antal färdiga sjöetapper, för ankomstpulsen
@@ -464,7 +466,7 @@ export function createFigurer(app, { bara = null } = {}) {
       if (s.mesh) s.mesh.visible = s.skugga.visible = false;
       // En animation som döljer händelsernas märken döljer också figurerna, som står i deras ställe (#4904)
       const vand = aktiv && globe.markerGroup.visible ? globe.project(s.e._pos).facing : 0;
-      if (vand > 0.05) valda.push({ s, markor, vand });
+      if (vand > 0.05 && val.pa()) valda.push({ s, markor, vand });
       else if (markor) markor.material.visible = true;
     }
     valda.sort((a, b) => b.vand - a.vand);

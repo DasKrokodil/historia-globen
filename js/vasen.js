@@ -5,6 +5,7 @@ import { THREE, R, latLonToVec3 } from './globe.js';
 import { t, REVIEW, reviewLabel } from './model.js';
 import { ui } from './i18n.js';
 import { provaRad } from './prova.js';
+import { omradeVal } from './ui/omrade-val.js';
 import { vasen } from './figurer-vasen.js';
 import { KARTSTEG } from './figurer-vasen-yta.js';
 import { MARK, markskugga, stallPaMarken } from './figurer-mark.js';
@@ -20,6 +21,8 @@ export async function createVasen(app) {
   const poster = (await svar.json()).beings.filter(b => vasen[b.figure]).map(b => ({ b, normal: latLonToVec3(b.lat, b.lon).normalize(), mesh: null }));
   const grupp = new THREE.Group();
   globe.group.add(grupp);
+  let knapp = null;
+  const val = omradeVal(app, 'vasen', pa => { if (knapp) knapp.hidden = !pa; globe.invalidate(); }); // raden i Lager (#5140)
 
   /** Bygger en figur i små steg, så att kartan inte hackar. steg: nätets täthet, utan värde den fina. Ger null när lever() säger nej. */
   async function bygg(form, steg = null, lever = () => true) {
@@ -50,7 +53,7 @@ export async function createVasen(app) {
     const px = 2 * tan * Math.max(0.3, z - R) / h, bredd = px * Math.max(MINST, Math.min(STORST, ANDEL * R * h / (2 * tan * z))), tagna = [];
     for (const p of poster) {
       if (!p.mesh) continue;
-      p.mesh.visible = p.skugga.visible = globe.markerGroup.visible && !globe.regionOpen && globe.project(p.normal.clone().multiplyScalar(MARK)).facing > 0.08;
+      p.mesh.visible = p.skugga.visible = val.pa() && globe.markerGroup.visible && !globe.regionOpen && globe.project(p.normal.clone().multiplyScalar(MARK)).facing > 0.08;
       if (!p.mesh.visible) continue;
       // Skulle två täcka varandra flyttas den senare i listan en kort väg, så att den blir kvar i sitt land. Finns ingen plats visas den när man zoomar in
       p.plats = p.normal.clone().multiplyScalar(MARK); p.bredd = bredd / px;
@@ -147,7 +150,8 @@ export async function createVasen(app) {
   dialog.addEventListener('close', () => { oppet = null; dialog.replaceChildren(); globe.setPaused(false); if (oppnare?.isConnected) oppnare.focus({ preventScroll: true }); oppnare = null; });
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   app.surfaces.register('prova-vasen', 'dialog', () => dialog.close(), { isOpen: () => dialog.open, modal: true });
-  const knapp = Object.assign(document.createElement('button'), { type: 'button', className: 'link-btn prova-off', textContent: u('open'), onclick: lista });
+  knapp = Object.assign(document.createElement('button'), { type: 'button', className: 'link-btn prova-off', textContent: u('open'), onclick: lista });
+  knapp.hidden = !val.pa();
   provaRad()?.append(knapp);
   globe.invalidate();
   return { lista, kort: id => kort(poster.find(p => p.b.id === id)) };
