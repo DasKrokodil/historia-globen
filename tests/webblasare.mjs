@@ -3073,6 +3073,21 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Stor text (#5099): århundradet under årtalet står på en rad och ingen sidoscroll', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      if (tp.viewportSize().width > 760) return;
+      await tp.addInitScript(() => localStorage.setItem('hg-stor-text', '1'));
+      await tp.goto(`${BASE}?lang=sv#y=1350`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      const m = await tp.evaluate(() => ({ big: /ui-big|ui-huge/.test(document.getElementById('app').className), h: Math.round(document.querySelector('#year-segment').getBoundingClientRect().height), sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+      if (!m.big) throw new Error('Större text gäller inte');
+      if (m.h > 26) throw new Error(`"1300-talet" bryts: raden är ${m.h} px hög`);
+      if (m.sw > m.cw) throw new Error('sidoscroll');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget teman (#4611): med ?prova=teman vrids globen till temats händelse vid Nästa och Föregående', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
