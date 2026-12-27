@@ -65,7 +65,7 @@ export class Help {
     if (!input) {
       const label = document.createElement('label'); label.className = 'help-history-date';
       label.append(document.createTextNode(ui('history.chooseDate')));
-      input = document.createElement('input'); input.type = 'date'; input.dataset.historyDate = '';
+      input = document.createElement('input'); input.type = 'date'; input.lang = LANG; input.dataset.historyDate = ''; // datumfältet följer webbläsarens språk; lang hjälper där det stöds (fynd 20)
       input.min = '0001-01-01'; input.max = '9999-12-31';
       input.addEventListener('change', () => {
         this.historyDate = input.value || null;
