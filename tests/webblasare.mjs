@@ -3089,6 +3089,18 @@ async function run(browser, vp) {
       await tp.waitForTimeout(400);
       const hash = await tp.evaluate(() => location.hash);
       if (!hash.includes('y=1326')) throw new Error(`Tillbaka ångrade året: ${hash}`);
+  await check('Hjälp (#5099): rutan är en dialog med rubriken som namn, och Escape stänger den', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1066`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      const attr = await tp.evaluate(() => { const h = document.getElementById('help'); return { role: h.getAttribute('role'), by: h.getAttribute('aria-labelledby'), titel: document.getElementById(h.getAttribute('aria-labelledby'))?.textContent.trim(), modal: h.getAttribute('aria-modal') }; });
+      if (attr.role !== 'dialog' || !attr.titel || attr.modal === null) throw new Error(`Hjälp saknar dialogattribut: ${JSON.stringify(attr)}`);
+      await tp.evaluate(() => document.getElementById('btn-help').click());
+      await tp.waitForSelector('#help:not([hidden])', { timeout: T.step });
+      await tp.keyboard.press('Escape');
+      await tp.waitForSelector('#help', { state: 'hidden', timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
@@ -33255,6 +33267,19 @@ async function runStartFel(browser) {
     } catch (e) { results.push({ name, ok: false, note: String(e.message).split('\n')[0] }); } finally { await context.close(); }
   };
   await run('startfel: en grunddatafil som inte laddas ger svenskt besked utan teknisk text, och Försök igen startar globen', { block: /genererat\/handelser\.json$/ }, info => (info.tech ? `teknisk text: ${info.text}` : /Försök igen/.test(info.btn) ? '' : `knapptext ${info.btn}`));
+  await run('startfel (#5099): datafilens text står kvar efter tidsgränsen, Försök igen är minst 44 px och resten av gränssnittet är inert', { block: /genererat\/handelser\.json$/ }, async (info, page) => {
+    await page.waitForTimeout(4000); // förbi __hgStartGrans (2500 ms): tidsgränstexten får inte skriva över
+    const nu = await page.evaluate(() => {
+      const b = document.getElementById('loading-retry').getBoundingClientRect();
+      const lo = document.getElementById('loading');
+      return { text: document.querySelector('#loading-fel p').textContent, h: b.height, w: b.width, fel: lo.dataset.fel,
+        tryckbara: [...lo.parentNode.children].filter(el => el !== lo && !el.inert).map(el => el.id || el.tagName) };
+    });
+    if (nu.fel !== 'data' || !/datafil/.test(nu.text)) return `texten skrevs över: ${nu.fel}: ${nu.text}`;
+    if (nu.h < 44 || nu.w < 44) return `Försök igen är ${Math.round(nu.w)}x${Math.round(nu.h)} px`;
+    if (nu.tryckbara.length) return `inte inert: ${nu.tryckbara.join(', ')}`;
+    return '';
+  });
   await run('startfel: samma besked på engelska', { lang: 'en', block: /genererat\/riken\.json$/ }, info => (/Try again/.test(info.btn) && !info.tech ? '' : `fel text: ${info.text}`));
   await run('startfel: blockerad three.js ger besked efter tidsgränsen i stället för att stå på Laddar för evigt', { lang: 'de', hang: true }, info => (/Erneut versuchen/.test(info.btn) ? '' : `fel text: ${info.text}`));
   return results;
