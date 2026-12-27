@@ -42,7 +42,6 @@
     {
       "id": "beethoven-fur-elise",
       "events": [
-        "beethovens-nionde-symfoni",
         "person-ludwig-van-beethoven"
       ],
       "figure": "grand-piano",
@@ -740,11 +739,11 @@
         "fr": "Yangguan Sandie, pour guqin"
       },
       "about": {
-        "sv": "Stycket bygger på Wang Weis dikt från Tangtiden om att ta farväl av en vän som ska resa västerut förbi Yangpasset. Dikten återkommer tre gånger med variationer, därav namnet Sandie. Den spridda versionen bygger på en melodi från slutet av Qingdynastin och trycktes för guqin 1864.",
-        "en": "The piece is based on a Tang dynasty poem by Wang Wei about parting from a friend who is to travel west beyond the Yang Pass. The poem returns three times with variations, hence the name Sandie. The popular version rests on a late Qing tune and was published for guqin in 1864.",
-        "de": "Das Stück beruht auf einem Gedicht von Wang Wei aus der Tang-Zeit über den Abschied von einem Freund, der über den Yang-Pass hinaus nach Westen reist. Das Gedicht kehrt dreimal in Variationen wieder, daher der Name Sandie. Die verbreitete Fassung geht auf eine Melodie der späten Qing-Zeit zurück und erschien 1864 für Guqin.",
-        "es": "La pieza se basa en un poema de la dinastía Tang, de Wang Wei, sobre la despedida de un amigo que va a viajar al oeste, más allá del paso de Yang. El poema vuelve tres veces con variaciones, de ahí el nombre Sandie. La versión más difundida se basa en una melodía de finales de la dinastía Qing y se publicó para guqin en 1864.",
-        "fr": "Ce morceau s’inspire d’un poème de Wang Wei, sous les Tang, sur les adieux à un ami qui part vers l’ouest au-delà de la passe de Yang. Le poème revient trois fois avec des variations, d’où le nom Sandie. La version la plus répandue repose sur une mélodie de la fin des Qing et fut publiée pour le guqin en 1864."
+        "sv": "Stycket bygger på Wang Weis dikt från Tangtiden om att ta farväl av en vän som ska resa västerut förbi Yangpasset. Dikten återkommer tre gånger med variationer, därav namnet Sandie. Den spridda versionen bygger på en melodi från slutet av Qingdynastin och trycktes för guqin på 1860-talet (källorna anger 1864 och 1867).",
+        "en": "The piece is based on a Tang dynasty poem by Wang Wei about parting from a friend who is to travel west beyond the Yang Pass. The poem returns three times with variations, hence the name Sandie. The popular version rests on a late Qing tune and was published for guqin in the 1860s (sources give 1864 and 1867).",
+        "de": "Das Stück beruht auf einem Gedicht von Wang Wei aus der Tang-Zeit über den Abschied von einem Freund, der über den Yang-Pass hinaus nach Westen reist. Das Gedicht kehrt dreimal in Variationen wieder, daher der Name Sandie. Die verbreitete Fassung geht auf eine Melodie der späten Qing-Zeit zurück und erschien in den 1860er-Jahren für Guqin (die Quellen nennen 1864 und 1867).",
+        "es": "La pieza se basa en un poema de la dinastía Tang, de Wang Wei, sobre la despedida de un amigo que va a viajar al oeste, más allá del paso de Yang. El poema vuelve tres veces con variaciones, de ahí el nombre Sandie. La versión más difundida se basa en una melodía de finales de la dinastía Qing y se publicó para guqin en la década de 1860 (las fuentes dan 1864 y 1867).",
+        "fr": "Ce morceau s’inspire d’un poème de Wang Wei, sous les Tang, sur les adieux à un ami qui part vers l’ouest au-delà de la passe de Yang. Le poème revient trois fois avec des variations, d’où le nom Sandie. La version la plus répandue repose sur une mélodie de la fin des Qing et fut publiée pour le guqin dans les années 1860 (les sources donnent 1864 et 1867)."
       },
       "sources": [
         "wp-yang-pass"
@@ -872,9 +871,9 @@
         "fr": "Gamelan de cour javanais"
       },
       "about": {
-        "sv": "Vid hoven i Yogyakarta och Surakarta på Java spelas gamelan vid ceremonier i palatsen. Den största uppsättningen har gonger, metallofoner och trummor, men också stråk- och blåsinstrument och sångare. Vissa särskilda hovensembler betraktas som heliga och spelas vid till exempel kröningar och kungliga bröllop.",
-        "en": "At the courts of Yogyakarta and Surakarta on Java, gamelan is played at palace ceremonies. The largest set has gongs, metallophones and drums, but also string and wind instruments and singers. Certain special court ensembles are regarded as sacred and are played at coronations and royal weddings, among other occasions.",
-        "de": "An den Höfen von Yogyakarta und Surakarta auf Java wird Gamelan bei Zeremonien in den Palästen gespielt. Der größte Satz umfasst Gongs, Metallophone und Trommeln, dazu Streich- und Blasinstrumente sowie Gesang. Bestimmte besondere Hofensembles gelten als heilig und erklingen etwa bei Krönungen und königlichen Hochzeiten.",
+        "sv": "Vid hoven i Yogyakarta och Surakarta på Java spelas gamelan vid ceremonier i palatsen. Den mest kompletta uppsättningen har gonger, metallofoner och trummor, men också stråk- och blåsinstrument och sångare. Vissa särskilda hovensembler betraktas som heliga och spelas vid till exempel kröningar och kungliga bröllop.",
+        "en": "At the courts of Yogyakarta and Surakarta on Java, gamelan is played at palace ceremonies. The most complete set has gongs, metallophones and drums, but also string and wind instruments and singers. Certain special court ensembles are regarded as sacred and are played at coronations and royal weddings, among other occasions.",
+        "de": "An den Höfen von Yogyakarta und Surakarta auf Java wird Gamelan bei Zeremonien in den Palästen gespielt. Der vollständigste Satz umfasst Gongs, Metallophone und Trommeln, dazu Streich- und Blasinstrumente sowie Gesang. Bestimmte besondere Hofensembles gelten als heilig und erklingen etwa bei Krönungen und königlichen Hochzeiten.",
         "es": "En las cortes de Yogyakarta y Surakarta, en Java, el gamelán se toca en ceremonias de palacio. El conjunto más completo tiene gongs, metalófonos y tambores, además de instrumentos de cuerda y viento y cantantes. Algunos conjuntos especiales de la corte se consideran sagrados y suenan, por ejemplo, en coronaciones y bodas reales.",
         "fr": "Aux cours de Yogyakarta et de Surakarta, à Java, le gamelan accompagne les cérémonies des palais. L’ensemble le plus complet réunit gongs, métallophones et tambours, mais aussi des instruments à cordes et à vent et des chanteurs. Certains ensembles particuliers de la cour sont tenus pour sacrés et jouent notamment lors des couronnements et des mariages royaux."
       },
