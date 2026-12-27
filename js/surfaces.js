@@ -123,6 +123,16 @@ function trapTab(ev, members) {
   else if (!ev.shiftKey && (ute || document.activeElement === last)) { ev.preventDefault(); first.focus(); }
 }
 
+/**
+ * Stänger Tillbaka ytan `m` (#5074, #5099)? De centrala ytorna som Escape stänger (utom besked och uppdrag), och en yta som anmälts med `backable`
+ * när den funktionen ger sant: Samtidigt-panelen i smal skärm (öppnas där med en knapp; i bred skärm står den öppen från start och får ingen post).
+ */
+function backTarget(m) {
+  if (!m.isOpen?.()) return false;
+  if (m.central && ESCAPE_ORDER.includes(m.group) && m.group !== 'besked' && m.group !== 'uppdrag') return true;
+  return !!m.backable?.();
+}
+
 /** Stänger Escape `a` före `b`? (#4336) En bekräftelse först, annars den senast öppnade, vid lika den i den tidigare gruppen i ESCAPE_ORDER och i samma grupp den som anmäldes sist. */
 function before(a, b) {
   if ((a.group === 'bekraftelse') !== (b.group === 'bekraftelse')) return a.group === 'bekraftelse';
@@ -157,9 +167,9 @@ export function createSurfaces(closes = CLOSES) {
      * funktion), och `central` (standard sant för dialog, popover och uppdrag) tar med ytan i det centrala Escape.
      * `modal: true` (#4336, förslagsformuläret) gör ytan modal: medan den är öppen är modalOpen() sann och toppraden blockeras (main.js).
      */
-    register(id, group, close, { isOpen = null, opener = null, central = group !== 'meny' && group !== 'sidopanel', modal = false } = {}) {
+    register(id, group, close, { isOpen = null, opener = null, central = group !== 'meny' && group !== 'sidopanel', modal = false, backable = null } = {}) {
       if (!closes[group]) throw new Error(`Okänd ytgrupp: ${group}`);
-      members.set(id, { group, close, isOpen, opener, central, modal, openedAt: 0 });
+      members.set(id, { group, close, isOpen, opener, central, modal, backable, openedAt: 0 });
     },
     /** Ytan `id` har öppnats: stäng alla andra ytor i de grupper som dess grupp stänger. */
     opened(id) {
@@ -275,13 +285,13 @@ export function createSurfaces(closes = CLOSES) {
      * Det är dessa ytor som Tillbaka stänger (js/controllers/back.js).
      */
     escapable() {
-      for (const m of members.values()) if (m.central && m.isOpen?.() && ESCAPE_ORDER.includes(m.group) && m.group !== 'besked' && m.group !== 'uppdrag') return true;
+      for (const m of members.values()) if (backTarget(m)) return true;
       return false;
     },
     /** Tillbaka (#5074): stänger den översta ytan som escapable() räknar, som Escape men utan att flytta fokus. Ger true om något stängdes. */
     closeTop() {
       let top = null;
-      for (const m of members.values()) if (m.central && m.isOpen?.() && ESCAPE_ORDER.includes(m.group) && m.group !== 'besked' && m.group !== 'uppdrag' && (!top || before(m, top))) top = m;
+      for (const m of members.values()) if (backTarget(m) && (!top || before(m, top))) top = m;
       if (!top) return false;
       top.close(false);
       this.sync();

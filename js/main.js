@@ -833,7 +833,7 @@ async function start() {
 
   // Menyerna uppe till höger och sidopanelen: en öppnad yta stänger sin grupp (js/surfaces.js, #894)
   const { surfaces } = app;
-  surfaces.register('panel', 'sidopanel', () => panel.setOpen(false), { isOpen: () => panel.root.classList.contains('open') });
+  surfaces.register('panel', 'sidopanel', () => panel.setOpen(false), { isOpen: () => panel.root.classList.contains('open'), backable: () => narrow.matches }); // Tillbaka stänger Samtidigt i smal skärm (#5099)
   const mapOpener = () => !$('flat-view').hidden ? $('flat-canvas') : $('globe-canvas');
   empireAreaPop.onClose = () => { empireAreaPop.hide(); mapOpener().focus({ preventScroll: true }); };
   surfaces.watch('empire-pop', $('empire-pop'), 'popover', () => empireAreaPop.hide(), { opener: mapOpener });

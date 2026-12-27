@@ -62,3 +62,16 @@ test('ett uppdrag räknas inte, och en ändrad adress gör att Tillbaka inte st�
   stack.pop(); loc.hash = '#y=1000'; // vyn byttes: posten ligger inte längre överst
   assert.equal(back.consume({ state: null }), false);
 });
+
+test('en yta med backable (Samtidigt i smal skärm) stänger Tillbaka, och en med backable som ger falskt (bred skärm) ger ingen post (#5099)', t => {
+  const { stack, surfaces, back } = setup(t);
+  let smal = true, oppen = false;
+  surfaces.register('panel', 'sidopanel', () => { oppen = false; }, { isOpen: () => oppen, backable: () => smal });
+  oppen = true; surfaces.opened('panel');
+  assert.equal(stack.length, 2);
+  stack.pop();
+  assert.equal(back.consume({ state: null }), true);
+  assert.equal(oppen, false);
+  smal = false; oppen = true; surfaces.opened('panel');
+  assert.equal(stack.length, 1); // bred skärm: ingen markering
+});
