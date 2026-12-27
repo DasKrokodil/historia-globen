@@ -46,6 +46,7 @@ import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { list, urval, bredder, ALLTID } from './urval.mjs';
 import { skapaAbortWatch, ABORTED_FETCH, textifyConsoleErrors, tystaOfarligaSidfel } from './avbrutna-hamtningar.mjs';
 import { kontrast, blanda } from './farg-berakning.mjs';
@@ -96,6 +97,15 @@ const timelineBounds = page => page.evaluate(async () => {
   const { MIN_YEAR, MAX_YEAR } = await import('./js/timeline.js');
   return { min: MIN_YEAR, max: MAX_YEAR };
 });
+// Gamla ytor i nya sidans tid (#5127): namnen i tests/gamla-ytor.json (hela namn, eller början på ett namn) körs mot ?vy=dagens.
+const KALLTRAD = fileURLToPath(new URL('..', import.meta.url)); // repots rot (källträdet), för filer som dev-bygget har men CI:s bygge saknar
+const GAMLA_YTOR = JSON.parse(fs.readFileSync(new URL('./gamla-ytor.json', import.meta.url), 'utf8'));
+const GAMLA_NAMN = new Set(GAMLA_YTOR.namn);
+export const arGammalYta = namn => process.env.VY === 'dagens' || GAMLA_NAMN.has(namn) || (GAMLA_YTOR.borjar.some(b => namn.startsWith(b)) && !GAMLA_YTOR.utom.some(u => namn.startsWith(u)));
+let gammalYtaNu = false;
+const PROVLAGE_AV = 'export const PROVLAGE = false;';
+const provlageKod = () => `export const PROVLAGE = true;${gammalYtaNu ? `
+try { if (window === window.top && !new URLSearchParams(location.search).has('vy')) { const q = new URLSearchParams(location.search); q.set('vy', 'dagens'); history.replaceState(history.state, '', location.pathname + '?' + q + location.hash); } } catch { /* ingen adress att ändra */ }` : ''}`;
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com']; // avbrutna typsnitt är tillåtna
 const ROUTE_YEAR = 1420; // år med vägar och resor (Zheng He, handelsvägar) och riken
 const T = { load: 90000, step: 15000 };
@@ -337,32 +347,23 @@ async function newTestContext(browser, opts) {
   const nySida = c.newPage.bind(c);
   c.newPage = async (...a) => tystaOfarligaSidfel(await nySida(...a));
   await c.addInitScript(textifyConsoleErrors);
-  // AMNEN=1 (#5123): kör hela sviten med ämnesvyn påslagen. Varje sida i huvudramen får ?prova=amnen i adressen innan sidans skript läser den,
-  // utom när kontrollen själv anger ?prova=. Ingen kontroll ändras; utan AMNEN är det här ett no-op.
-  if (process.env.AMNEN === '1') await c.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' })); // som dev-bygget (scripts/provlage.py)
-  if (process.env.AMNEN === '1') await c.addInitScript(vard => {
-    try {
-      if (window !== window.top || !/^https?:$/.test(location.protocol) || location.host !== vard) return; // bara sidans egen domän (en ny flik mot example.org får ingen ?prova=)
-      const q = new URLSearchParams(location.search);
-      if (q.has('prova')) return;
-      q.set('prova', 'amnen');
-      history.replaceState(history.state, '', `${location.pathname}?${q}${location.hash}`);
-    } catch { /* ingen adress att ändra */ }
-  }, SIDANS_VARD);
-  // VY=dagens (#5127): kör gamla kontroller mot gamla läget i dev-bygget, där den nya sidan är standard. PROVLAGE=true som dev-bygget och ?vy=dagens
-  // på varje sida i huvudramen (om kontrollen inte själv anger vy). Utan VY är det här ett no-op.
-  if (process.env.VY === 'dagens') {
-    if (process.env.AMNEN !== '1') await c.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
-    await c.addInitScript(vard => {
-      try {
-        if (window !== window.top || !/^https?:$/.test(location.protocol) || location.host !== vard) return;
-        const q = new URLSearchParams(location.search);
-        if (q.has('vy')) return;
-        q.set('vy', 'dagens');
-        history.replaceState(history.state, '', `${location.pathname}?${q}${location.hash}`);
-      } catch { /* ingen adress att ändra */ }
-    }, SIDANS_VARD);
-  }
+  // Nya sidan som standard (#5127, #5123): dev-bygget har PROVLAGE = true och ämnesvyn som standard, men källträdet och CI:s bygge har PROVLAGE = false.
+  // Sviten kör därför som dev-bygget: js/prova-bygge.js ersätts med PROVLAGE = true. Kontroller som provar gamla ytor (Lager, Teman, stegknappar, Karta-gruppen
+  // m.fl.; tests/gamla-ytor.json) får dessutom ?vy=dagens satt av samma modul innan prova.js läser adressen. Beslutet tas när sidan begär filen, så det följer
+  // den kontroll som körs. Gamla ytor kör som produktionsbygget (PROVLAGE = false, som sviten gjorde före nya sidan): ?vy=dagens i dev har dev-standarderna kvar
+  // (Överraska, Gissa, Globen svarar, Medaljer i PA_PA_DEV) och de ändrar gamla ytor (Medaljer tar bort stegknapparna), så en gammal kontroll kan inte provas där. Provläges-kontroller
+  // med egen sida får PROVLAGE = true och ?vy=dagens (provlageKod). PROVLAGE=av kör som produktionsbygget (inget provläge); VY=dagens tvingar gamla läget för alla kontroller.
+  // CI:s bygge (scripts/build-site.sh utan INKLUDERA_PROVLAGE) har inte filerna som bara dev-bygget kopierar (provläget Väsen: data/prova-vasen.json, bilderna, spel.html).
+  // Saknas en av dem i bygget (404) hämtas den ur källträdet, så att sviten ser samma filer som dev-bygget (#5127).
+  if (process.env.PROVLAGE !== 'av') await c.route(u => /\/(data\/prova-vasen\.json|images\/(vasen|resa)\/[^/]+\.webp|spel\.html|css\/spel\.css)$/.test(u.pathname), async r => {
+    const svar = await r.fetch().catch(() => null);
+    if (svar && svar.status() !== 404) return r.fulfill({ response: svar });
+    const fil = path.join(KALLTRAD, new URL(r.request().url()).pathname.replace(/^\//, ''));
+    if (!fs.existsSync(fil)) return svar ? r.fulfill({ response: svar }) : r.abort();
+    const typ = { '.json': 'application/json', '.webp': 'image/webp', '.html': 'text/html; charset=utf-8', '.css': 'text/css' }[path.extname(fil)];
+    return r.fulfill({ status: 200, contentType: typ, body: fs.readFileSync(fil) });
+  });
+  if (process.env.PROVLAGE !== 'av') await c.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: gammalYtaNu && process.env.VY !== 'dagens' ? PROVLAGE_AV : provlageKod() }));
   // Förslagsformuläret laddar Cloudflare Turnstile när det öppnas. Provsidorna når inte Cloudflare på riktigt: widgeten fick 400 gång på gång och
   // de felen syntes i konsolkontrollen under alla kontroller som körde efteråt i samma kontext. Ingen kontroll prövar Turnstile självt (det görs i
   // tests/feedback.test.mjs), så alla provsidor får samma stub som de kontroller som öppnar formuläret redan hade.
@@ -477,10 +478,19 @@ async function run(browser, vp) {
     return row;
   };
   let currentCheck = '';
+  let sidansLage = false; // sidan laddades som gammal yta (?vy=dagens) eller som nya sidan
   const check = async (name, fn) => {
     if (!wanted(name)) { skipped++; return; }
     if (!ALLTID.includes(name)) matched++;
     currentCheck = name;
+    gammalYtaNu = arGammalYta(name);
+    // Den delade sidan laddades i det läge som förra kontrollen hade. Byter läget (nya sidan eller ?vy=dagens) laddas den om, annars ligger en sida kvar
+    // som en kontroll bara går vidare på med #-byten (ingen omladdning) i fel läge.
+    if (!ALLTID.includes(name) && gammalYtaNu !== sidansLage) {
+      sidansLage = gammalYtaNu;
+      await page.goto(`${BASE}?lang=sv`, { waitUntil: 'domcontentloaded', timeout: T.load }).catch(() => {});
+      await page.waitForSelector('#loading', { state: 'hidden', timeout: T.load }).catch(() => {});
+    }
     console.log(`  … ${name}`); // en rad när kontrollen börjar: ett hängande jobb visar då vilken kontroll det stod i (#2171)
     abortedFiltered = 0;
     kontrollensBevakningar.length = 0;
@@ -3082,6 +3092,8 @@ async function run(browser, vp) {
     // Källträdet och det vanliga bygget har PROVLAGE = false (js/prova-bygge.js): precis som produktionen. Dev-bygget stubbas här.
     const { tp, tctx, errs } = await touchPage();
     try {
+      // Sviten kör som dev-bygget (PROVLAGE = true, nya sidan som standard); den här kontrollen börjar som produktionsbygget (#5127)
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = false;' }));
       const lage = () => tp.evaluate(() => ({ note: document.getElementById('prova-note')?.textContent ?? null,
         rad: document.querySelector('.masthead').childElementCount, lagrat: Object.keys(localStorage).filter(k => k.includes('prova')) }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
@@ -3090,7 +3102,7 @@ async function run(browser, vp) {
       await ladda(`${BASE}?prova=overraska`);
       const produktion = await lage();
       if (standard.note !== null || produktion.note !== null || produktion.rad !== standard.rad) throw new Error(`provläget syns utan byggflaggan: ${JSON.stringify({ standard, produktion })}`);
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await ladda(BASE);
       const utanParameter = await lage();
       if (utanParameter.note !== null || utanParameter.rad !== standard.rad) throw new Error(`dev utan parameter skiljer sig från standard: ${JSON.stringify(utanParameter)}`);
@@ -3109,7 +3121,7 @@ async function run(browser, vp) {
   await check('Provläget ämnen (#5067): Enter på globen utan plats med kort öppnar Samtidigt, temana i Sök märks med ämne, allt av utan ?prova=amnen', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const ladda = async url => {
         await tp.goto('about:blank');
         await tp.goto(url, { waitUntil: 'domcontentloaded' });
@@ -3255,7 +3267,7 @@ async function run(browser, vp) {
   await check('Provläget teman (#4611): med ?prova=teman vrids globen till temats händelse vid Nästa och Föregående', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const kamera = () => tp.evaluate(() => location.hash.match(/c=([-\d.]+),([-\d.]+)/)?.slice(1).map(Number));
       const nara = (a, b) => a && Math.abs(a[0] - b[0]) < 0.5 && Math.abs(a[1] - b[1]) < 0.5;
       // Enter i stället för klick: knapparna ska gå att använda med tangentbordet
@@ -3295,7 +3307,7 @@ async function run(browser, vp) {
   await check('Provläget teman (#4611): temat börjar med en enda ruta, och Nästa, Mer om temat och Stäng tar tillbaka resten', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const ladda = async () => {
         await tp.goto('about:blank');
         await tp.goto(`${BASE}?prova=teman&lang=sv#y=-7999&f=theme:mat`, { waitUntil: 'domcontentloaded' });
@@ -3328,7 +3340,7 @@ async function run(browser, vp) {
   await check('Provläget Överraska mig (#4459): bara med ?prova=overraska, kort med en mening, Visa mer och Dela', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       const knapp = tp.locator('#prova-slumpa:visible, #prova-slumpa-rubrik:visible, #prova-slumpa-flik:visible').first();
       // ?prova=av stänger också de godkända proven, som annars är på i dev-bygget
@@ -3378,7 +3390,7 @@ async function run(browser, vp) {
   await check('Provläget Gissa först (?prova=gissa): svaret göms tills man har gissat, sedan visas facit och tidsstaplarna', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto(`${BASE}?prova=gissa&kort=kleopatra-manen`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.locator('.prova-valknapp').first().waitFor({ timeout: T.step });
@@ -3406,7 +3418,7 @@ async function run(browser, vp) {
   await check('Provläget Globen svarar (?prova=svarar): ringar när året byts, som sedan försvinner, och himmel per epok', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto(`${BASE}?prova=svarar#y=1968`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.locator('#app.prova-svarar[data-epok="samtid"]').waitFor({ timeout: T.step });
@@ -3425,7 +3437,7 @@ async function run(browser, vp) {
   await check('Provläget Mjuk övergång (?prova=platt): markörer, etiketter och båge följer med, tryck går till rätt yta, direkt byte med minskad rörelse', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       // Långsam klocka för rörelsen: bildrutornas tid går tjugo gånger saktare, så att proven hinner titta mitt i
       await tp.addInitScript(() => {
         const raf = window.requestAnimationFrame.bind(window);
@@ -3525,7 +3537,7 @@ async function run(browser, vp) {
   await check('Provläget 3D-figurer (?prova=figurer): skepp på belagd sjöfärd, Följ skeppet, inget utan parametern', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(`${BASE}#y=1521&l=routes`);
       if (await tp.locator('#prova-folj').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /figurer/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
@@ -3564,7 +3576,7 @@ async function run(browser, vp) {
   await check('Provläget Musik (?prova=musik, #4723): spelare och källknapp på tonsättarens kort, inget ljud av sig självt, tyst när kortet stängs, inget utan parametern', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const ladda = async url => { await tp.goto('about:blank'); await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       const hamtat = m => tp.evaluate(x => performance.getEntriesByType('resource').some(e => new RegExp(x).test(e.name)), m);
       const vy = '#y=1824&c=48.208,16.372,3';
@@ -3737,7 +3749,7 @@ async function run(browser, vp) {
   await check('Provläget Tryck var som helst (?prova=tryck): bubbla vid ett tryck, faktaruta vid nästa, inget utan parametern', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(`${BASE}#y=1521`);
       if (await tp.locator('#prova-tryck').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /tryck\.js/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
@@ -3774,7 +3786,7 @@ async function run(browser, vp) {
   const animKor = async (prova, extra, prov, hash = '#y=1919&l=events,moments') => {
     const { tp, tctx, errs } = await touchPage(vp, extra);
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto(`${BASE}?prova=${prova}&lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       const lage = l => tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, l && `manskugga:${l}`, { timeout: T.load });
@@ -3794,7 +3806,7 @@ async function run(browser, vp) {
   await check('Platsrutan (?prova=platsruta): ett tryck och Enter visar riket då och platsen i dag utan att ändra år, zoom eller läge, och Lämna Följ återställer (#4767)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       const lage = () => tp.evaluate(() => {
         const [la, lo, z] = (/[#&]c=([^&]+)/.exec(location.hash)?.[1] ?? '').split(',').map(Number);
@@ -3853,7 +3865,7 @@ async function run(browser, vp) {
     const del = async prov => {
       const { tp, tctx, errs } = await touchPage();
       try {
-        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
         const svar = await prov(tp, tp.locator('#platsruta'));
         if (errs.length) throw new Error(errs.join(' | '));
         return svar;
@@ -3981,7 +3993,7 @@ async function run(browser, vp) {
   await check('Länder (?prova=lander): knappen i menyn öppnar listan med hopfällda världsdelar, ett land går att välja och Escape ger fokus tillbaka (#4767)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto(`${BASE}?prova=lander#y=1700`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.locator('#btn-lander').waitFor({ state: 'attached', timeout: T.step });
@@ -4094,7 +4106,7 @@ async function run(browser, vp) {
     const steg = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps;
     const { tp, tctx, errs } = await touchPage(vp);
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
@@ -4133,7 +4145,7 @@ async function run(browser, vp) {
     const steg = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps;
     const { tp, tctx, errs } = await touchPage(vp);
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
@@ -4161,7 +4173,7 @@ async function run(browser, vp) {
   await check('Provläget Animationer: utbrottet vid Vesuvius visar Neapelbukten nära, når Pompeji dag 2 och lämnar tillbaka globen (#4739)', async () => {
     const id = 'vesuvius-79', { tp, tctx, errs } = await touchPage(vp);
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
@@ -4253,7 +4265,7 @@ async function run(browser, vp) {
       for (const extra of [{}, { reducedMotion: 'reduce' }]) {
         const { tp, tctx, errs } = await touchPage(vp, extra);
         try {
-          await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+          await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
           await tp.addInitScript(() => { const nu = performance.now.bind(performance); performance.now = () => window.frysTid ?? nu(); });
           // Länken som står i pull requesten: vanliga inställningar, och händelsens kort öppnas med en synlig spelknapp
           await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
@@ -4341,7 +4353,7 @@ async function run(browser, vp) {
     for (const id of ['ibn-battuta-resa', 'slaget-vid-crecy-1346', 'vesuvius-79', 'tjernobylkatastrofen', 'slaget-vid-midway']) { // en resa, en förstorad skiss, ett litet område och två närbilder av 3D-figurer (Midway i 3D)
       const { tp, tctx, errs } = await touchPage(vp);
       try {
-        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
         await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).waitFor({ state: 'visible', timeout: T.load });
@@ -4408,7 +4420,7 @@ async function run(browser, vp) {
   await check('Provläget Animationer (?prova=animationer): kameran lämnar 3D-figuren även när besökaren har vridit klotet, och Stäng ger tillbaka vyn (#4904)', async () => {
     const { tp, tctx, errs } = await touchPage(vp);
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto(`${BASE}?prova=animationer&visa=krakatau-1883&lang=sv`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.locator('#detail[data-event-id="krakatau-1883"] [data-moment]').waitFor({ state: 'visible', timeout: T.load });
@@ -4524,7 +4536,7 @@ async function run(browser, vp) {
     for (const { id, scen, figur, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga) {
       const { tp, tctx, errs } = await touchPage();
       try {
-        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
         await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.addStyleTag({ content: '#labels, #animation-etiketter { visibility: hidden !important }' }); // bara det som ritas på klotet räknas
@@ -4581,7 +4593,7 @@ async function run(browser, vp) {
       try {
         await tp.setViewportSize({ width: bredd, height: hojd });
         if (lugn) await tp.emulateMedia({ reducedMotion: 'reduce' });
-        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
         await tp.goto(`${BASE}?prova=animationer&visa=slaget-vid-hastings&lang=sv`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         const kort = tp.locator('#detail[data-event-id="slaget-vid-hastings"] [data-moment]');
@@ -4611,7 +4623,7 @@ async function run(browser, vp) {
   await check('Provläget Animationer: den stilla byggnaden i minnet av Auschwitz rör sig inte och täcks inte av skylten eller en andra figur (#4904)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto(`${BASE}?prova=figurer,animationer&visa=auschwitz-befrias&lang=sv`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.stillaPunkter?.startsWith('auschwitz-befrias:'), null, { timeout: T.load });
@@ -4642,7 +4654,7 @@ async function run(browser, vp) {
       const { tp, tctx, errs } = await touchPage();
       try {
         await tp.emulateMedia({ reducedMotion: 'reduce' });
-        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
         await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).click();
@@ -4662,7 +4674,7 @@ async function run(browser, vp) {
   await check('Provläget Ditt år (?prova=dittar): årtal ger ett kort per världsdel, delad länk öppnar det, inget sparas', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(BASE);
       if (await tp.locator('#prova-dittar').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /dittar/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
@@ -4690,7 +4702,7 @@ async function run(browser, vp) {
   await check('Provläget Språklabbet (?prova=sprakbord): orden trycks fram i rotspetsarna och binds ihop efter ursprung med källa, bara i provläget, utan sidledsrullning', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(BASE);
       if (await tp.locator('#prova-ord').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /sprakbord|ord\.json/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
@@ -4762,7 +4774,7 @@ async function run(browser, vp) {
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(BASE);
       if (await tp.locator('#btn-myter').count()) throw new Error('vyn finns utan provläget');
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await ladda(`${BASE}?prova=missforstand`);
       const oppna = tp.locator('#prova-note .prova-off').last(), d = tp.locator('#prova-myt');
       await tp.locator('#btn-myter').waitFor({ state: 'attached', timeout: T.load });
@@ -4844,7 +4856,7 @@ async function run(browser, vp) {
   await check('Välj en väg (#4463): introduktionens sista steg erbjuder Överraska mig och en berättelse, bara med ?prova=overraska', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const val = async url => {
         await tp.goto(url, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
@@ -4870,7 +4882,7 @@ async function run(browser, vp) {
   await check('Provläget Spela ett par (?prova=par): platserna i tur och ordning, poängen och källorna, inget utan parametern', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const ladda = async url => { await tp.goto(url, { waitUntil: 'domcontentloaded' }); await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); };
       await ladda(BASE);
       if (await tp.locator('#prova-par').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /spela-par/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
@@ -4892,7 +4904,7 @@ async function run(browser, vp) {
   await check('Provläget Medaljer (?prova=medaljer): kortets händelser som medaljer med trådar, tidsstaplar kvar och inga stegknappar', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto(`${BASE}?prova=medaljer`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.locator('.prova-medalj').first().waitFor({ state: 'visible', timeout: T.step });
@@ -32671,7 +32683,7 @@ async function run(browser, vp) {
   await check('Ämnesarket (#5055): bakom ?prova=amnen, åtta ämnen, ämnet flyttar aldrig tiden, Gå till närmaste, platt Meny, fokusfälla och Esc', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const ladda = async (sok, hash = '') => {
         await tp.goto('about:blank');
         await tp.goto(`${BASE}${sok}&lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
@@ -32742,7 +32754,7 @@ async function run(browser, vp) {
   await check('Ämnesarket (#5055): turerna är underrader i ämnena och en tur startar från arket (#5080)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto('about:blank');
       await tp.goto(`${BASE}?prova=amnen&lang=sv#y=1950`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
@@ -32768,7 +32780,7 @@ async function run(browser, vp) {
   await check('Ämnesarket (#5055): Tillbaka stänger arket utan att byta vy, och Sök syns som toppknapp men inte i Meny (#5080)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto('about:blank');
       await tp.goto(`${BASE}?prova=amnen&lang=sv#y=1950`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
@@ -32790,7 +32802,7 @@ async function run(browser, vp) {
   await check('Ämnesarket (#5055): Sök är en ruta utan flikar och Ordna i ämnesvyn, träffarna står i grupper (#5089)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const ladda = async sok => {
         await tp.goto('about:blank');
         await tp.goto(`${BASE}${sok}&lang=sv#y=1066`, { waitUntil: 'domcontentloaded' });
@@ -32822,7 +32834,7 @@ async function run(browser, vp) {
     if (frames.length < 10) throw new Error(`bara ${frames.length} ramar i data/styles.json`);
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       const matt = (flaggor, utanProv) => tp.evaluate(frames => {
         const el = document.createElement('section'); document.body.append(el);
         const ut = frames.map(f => {
@@ -32851,7 +32863,7 @@ async function run(browser, vp) {
   await check('Ämnesarket (#5055): Språk och Större text är rader i Meny, toppknappen Språk är dold (#5089)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto('about:blank');
       await tp.goto(`${BASE}?prova=amnen&lang=sv#y=1950`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
@@ -32881,7 +32893,7 @@ async function run(browser, vp) {
   await check('Ämnesvyn UX-batch A (#5098): läsbara källor på kortet, hopfällt kort utan källänkar, Spela ämnet döljs under Sök, "1 händelse", Större text', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto('about:blank');
       await tp.goto(`${BASE}?prova=amnen&lang=sv`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
@@ -32921,7 +32933,7 @@ async function run(browser, vp) {
   // (#5123) i namnet ligger i jobbet amnen (tests/jobb.json) och utesluts ur dator och mobil.
   const amnenSida = async (viewport, sok, hash = '') => {
     const { tp, tctx, errs } = await touchPage(viewport);
-    await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+    await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
     await tp.goto('about:blank');
     await tp.goto(`${BASE}${sok}&lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
     await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
@@ -33828,78 +33840,91 @@ try {
     }
   }
   console.log('\nzoom och omflödning');
+  gammalYtaNu = arGammalYta('zoom och omflödning');
   if (MED_AVSNITT && wanted('zoom och omflödning')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('zoom och omflödning') ? await runReflow(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}${r.ms ? ` (${(r.ms / 1000).toFixed(1)} s)` : ''}`);
   }
   console.log('\nreducerad rörelse');
+  gammalYtaNu = arGammalYta('reducerad rörelse');
   if (MED_AVSNITT && wanted('reducerad rörelse')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('reducerad rörelse') ? await runReducedMotion(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
   console.log('\npresentationsläge');
+  gammalYtaNu = arGammalYta('presentationsläge');
   if (MED_AVSNITT && wanted('presentationsläge')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('presentationsläge') ? await runPresentation(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}${r.ms ? ` (${(r.ms / 1000).toFixed(1)} s)` : ''}`);
   }
   console.log('\nhumorläge');
+  gammalYtaNu = arGammalYta('humorläge');
   if (MED_AVSNITT && wanted('humorläge')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('humorläge') ? await runHumor(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
   console.log('\nkategoriformer');
+  gammalYtaNu = arGammalYta('kategoriformer');
   if (MED_AVSNITT && wanted('kategoriformer')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('kategoriformer') ? await runCategoryShapes(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
   console.log('\ngrafisk symbol');
+  gammalYtaNu = arGammalYta('grafisk symbol');
   if (MED_AVSNITT && wanted('grafisk symbol')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('grafisk symbol') ? await runGraphicSymbol(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
   console.log('\nstartfel');
+  gammalYtaNu = arGammalYta('startfel');
   if (MED_AVSNITT && wanted('startfel')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('startfel') ? await runStartFel(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
   console.log('\ngammal karta kom igång');
+  gammalYtaNu = arGammalYta('gammal karta kom igång');
   if (MED_AVSNITT && wanted('gammal karta kom igång')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('gammal karta kom igång') ? await runGammalKartaKomIgang(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}${r.ms ? ` (${(r.ms / 1000).toFixed(1)} s)` : ''}`);
   }
   console.log('\nfaktaruta vid fel');
+  gammalYtaNu = arGammalYta('faktaruta vid fel');
   if (MED_AVSNITT && wanted('faktaruta vid fel')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('faktaruta vid fel') ? await runFaktarutaFel(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
   console.log('\nTillbaka stänger ytan');
+  gammalYtaNu = arGammalYta('Tillbaka stänger ytan');
   if (MED_AVSNITT && wanted('Tillbaka stänger ytan')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('Tillbaka stänger ytan') ? await runTillbakaYta(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
   console.log('\nårshopp utan nät');
+  gammalYtaNu = arGammalYta('årshopp utan nät');
   if (MED_AVSNITT && wanted('årshopp utan nät')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('årshopp utan nät') ? await runArshoppOffline(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
   console.log('\nfokusfälla');
+  gammalYtaNu = arGammalYta('fokusfälla');
   if (MED_AVSNITT && wanted('fokusfälla')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('fokusfälla') ? await runFokusfalla(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
   console.log('\nStörre text och källrad');
+  gammalYtaNu = arGammalYta('Större text och källrad');
   if (MED_AVSNITT && wanted('Större text och källrad')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('Större text och källrad') ? await runStorTextKallrad(browser) : []) {
     if (!r.ok) failed++;
