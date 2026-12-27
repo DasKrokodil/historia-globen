@@ -6870,3 +6870,10 @@ body.prova-amnen :is(.jump-go, #fb-cancel) { min-height: 44px; min-width: 44px; 
 
 /* Källraden på temakortet står direkt under rubriken (#5099, UX-fynd 11), inte sist efter listan */
 .detail > .src { margin: 2px 0 10px; }
+
+/* Ämnesvyn, rättningar (#5150, del av #5123) */
+/* Sök i toppraden krymper inte under 44 px (var 33 px bred på 400 px) */
+.search-top { flex: none; min-width: 44px; }
+/* Medan en plats, ett rike eller ett krig följs ligger fokusfältet (och i liggande telefon Stater och områden) där ämnesraden annars står;
+   raden är tillbaka när man lämnar Följ (js/ui/amnen-kort.js rör inte klassen focusing) */
+body.prova-amnen:has(#app.focusing) .amne-rad { display: none; }
