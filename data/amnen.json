@@ -12,11 +12,11 @@
         "fr": "Pouvoir et empires"
       },
       "beskrivning": {
-        "sv": "Riken och civilisationer: statsbildningar, härskare och makt, även många fredsslut och fördrag.",
-        "en": "Empires and civilisations: states, rulers and power, including many peace treaties.",
-        "de": "Reiche und Zivilisationen: Staatsbildung, Herrscher und Macht, darunter viele Friedensschlüsse und Verträge.",
-        "es": "Imperios y civilizaciones: formación de estados, gobernantes y poder, incluidos muchos tratados de paz.",
-        "fr": "Empires et civilisations : formation d’États, souverains et pouvoir, y compris de nombreux traités de paix."
+        "sv": "Riken och civilisationer: statsbildningar, härskare och makt, även många fredsslut och fördrag samt politik, rättigheter och våld mot civila i politikens namn.",
+        "en": "Empires and civilisations: states, rulers and power, including many peace treaties, plus politics, rights and violence against civilians for political ends.",
+        "de": "Reiche und Zivilisationen: Staatsbildung, Herrscher und Macht, darunter viele Friedensschlüsse und Verträge, außerdem Politik, Rechte und politisch motivierte Gewalt gegen Zivilisten.",
+        "es": "Imperios y civilizaciones: formación de estados, gobernantes y poder, incluidos muchos tratados de paz, además de política, derechos y violencia política contra civiles.",
+        "fr": "Empires et civilisations : formation d’États, souverains et pouvoir, y compris de nombreux traités de paix, ainsi que politique, droits et violences politiques contre des civils."
       },
       "kategorier": [
         "civilisationer"
@@ -25,7 +25,7 @@
         "areas"
       ],
       "farg": "#efa536",
-      "turer": ["inkariket-fall", "songhairikets-fall", "abbasidkalifatet-fall", "aztekriket-fall", "hanrikets-fall", "osmanska-riket-fall", "ming-fall", "vastroms-fall", "mongolvaldet-fall", "mogulriket-fall", "kungar-tro-och-riken", "tro-makt-och-fyra-stand", "vasa-och-varlden", "valfard-och-demokrati", "kolonierna", "vikingatiden-och-varlden", "tre-platser-1325"]
+      "turer": ["inkariket-fall", "songhairikets-fall", "abbasidkalifatet-fall", "aztekriket-fall", "hanrikets-fall", "osmanska-riket-fall", "ming-fall", "vastroms-fall", "mongolvaldet-fall", "mogulriket-fall", "kungar-tro-och-riken", "tro-makt-och-fyra-stand", "vasa-och-varlden", "valfard-och-demokrati", "kolonierna", "vikingatiden-och-varlden", "flykt-och-migration", "tre-platser-1325"]
     },
     {
       "id": "krig",
@@ -37,11 +37,11 @@
         "fr": "Guerre et conflits"
       },
       "beskrivning": {
-        "sv": "Krig, slag och andra väpnade konflikter. En del fredsslut finns här, andra under Makt och riken.",
-        "en": "Wars, battles and other armed conflicts. Some peace treaties are here, others under Power and empires.",
-        "de": "Kriege, Schlachten und andere bewaffnete Konflikte. Manche Friedensschlüsse stehen hier, andere unter Macht und Reiche.",
-        "es": "Guerras, batallas y otros conflictos armados. Algunos tratados de paz están aquí y otros en Poder e imperios.",
-        "fr": "Guerres, batailles et autres conflits armés. Certains traités de paix figurent ici, d’autres sous Pouvoir et empires."
+        "sv": "Krig, slag och andra väpnade konflikter, även våld mot civila i krig och ockupation. En del fredsslut finns här, andra under Makt och riken.",
+        "en": "Wars, battles and other armed conflicts, including violence against civilians in war and occupation. Some peace treaties are here, others under Power and empires.",
+        "de": "Kriege, Schlachten und andere bewaffnete Konflikte, auch Gewalt gegen Zivilisten in Krieg und Besatzung. Manche Friedensschlüsse stehen hier, andere unter Macht und Reiche.",
+        "es": "Guerras, batallas y otros conflictos armados, también la violencia contra civiles en la guerra y la ocupación. Algunos tratados de paz están aquí y otros en Poder e imperios.",
+        "fr": "Guerres, batailles et autres conflits armés, y compris les violences contre des civils pendant la guerre et l’occupation. Certains traités de paix figurent ici, d’autres sous Pouvoir et empires."
       },
       "kategorier": [
         "krig"
@@ -62,11 +62,11 @@
         "fr": "Religion"
       },
       "beskrivning": {
-        "sv": "Religioners uppkomst och spridning samt andra religiösa händelser.",
-        "en": "The origins and spread of religions, and other religious events.",
-        "de": "Entstehung und Verbreitung von Religionen sowie andere religiöse Ereignisse.",
-        "es": "Origen y expansión de las religiones, y otros hechos religiosos.",
-        "fr": "Origine et diffusion des religions, et autres événements religieux."
+        "sv": "Religioners uppkomst och spridning samt andra religiösa händelser, även förföljelse av religiösa grupper.",
+        "en": "The origins and spread of religions, and other religious events, including persecution of religious groups.",
+        "de": "Entstehung und Verbreitung von Religionen sowie andere religiöse Ereignisse, auch die Verfolgung religiöser Gruppen.",
+        "es": "Origen y expansión de las religiones, y otros hechos religiosos, también la persecución de grupos religiosos.",
+        "fr": "Origine et diffusion des religions, et autres événements religieux, y compris la persécution de groupes religieux."
       },
       "kategorier": [
         "religion"
@@ -79,18 +79,18 @@
     {
       "id": "handel",
       "namn": {
-        "sv": "Handel och upptäcktsresor",
-        "en": "Trade and exploration",
-        "de": "Handel und Entdeckungsreisen",
-        "es": "Comercio y exploración",
-        "fr": "Commerce et explorations"
+        "sv": "Handel och resor",
+        "en": "Trade and journeys",
+        "de": "Handel und Reisen",
+        "es": "Comercio y viajes",
+        "fr": "Commerce et voyages"
       },
       "beskrivning": {
-        "sv": "Ekonomi och handel samt upptäcktsresor.",
-        "en": "Economy and trade, and voyages of exploration.",
-        "de": "Wirtschaft und Handel sowie Entdeckungsreisen.",
-        "es": "Economía y comercio, y viajes de exploración.",
-        "fr": "Économie et commerce, et voyages d’exploration."
+        "sv": "Ekonomi och handel samt upptäcktsresor och hur människor når och befolkar nya platser.",
+        "en": "Economy and trade, voyages of exploration, and how people reach and settle new places.",
+        "de": "Wirtschaft und Handel sowie Entdeckungsreisen und die Besiedlung neuer Orte.",
+        "es": "Economía y comercio, viajes de exploración y cómo las personas llegan a nuevos lugares y los pueblan.",
+        "fr": "Économie et commerce, voyages d’exploration, et la façon dont les gens atteignent et peuplent de nouveaux lieux."
       },
       "kategorier": [
         "ekonomi",
@@ -105,18 +105,18 @@
     {
       "id": "manniskan",
       "namn": {
-        "sv": "Människan: ursprung, sport och barn",
-        "en": "People: origins, sport and children",
-        "de": "Der Mensch: Ursprung, Sport und Kinder",
-        "es": "El ser humano: orígenes, deporte e infancia",
-        "fr": "L’être humain : origines, sport et enfance"
+        "sv": "Människan och samhället",
+        "en": "People and society",
+        "de": "Mensch und Gesellschaft",
+        "es": "El ser humano y la sociedad",
+        "fr": "L’être humain et la société"
       },
       "beskrivning": {
-        "sv": "Människans ursprung, sport samt barns och familjers liv. Barn och familjeliv är än så länge en liten del.",
-        "en": "Human origins, sport, and the lives of children and families. Children and family life is still a small part.",
-        "de": "Ursprung des Menschen, Sport sowie das Leben von Kindern und Familien. Kinder und Familienleben sind bisher nur ein kleiner Teil.",
-        "es": "Orígenes humanos, deporte y vida de niños y familias. La infancia y la vida familiar son por ahora una parte pequeña.",
-        "fr": "Origines de l’humanité, sport, et vie des enfants et des familles. L’enfance et la vie de famille ne forment encore qu’une petite part."
+        "sv": "Människans ursprung, jordbruk och tämjning, folkvandringar, sport samt barns och familjers liv. Barn och familjeliv är än så länge en liten del.",
+        "en": "Human origins, farming and domestication, migrations, sport, and the lives of children and families. Children and family life is still a small part.",
+        "de": "Ursprung des Menschen, Landwirtschaft und Domestikation, Wanderungen, Sport sowie das Leben von Kindern und Familien. Kinder und Familienleben sind bisher nur ein kleiner Teil.",
+        "es": "Orígenes humanos, agricultura y domesticación, migraciones, deporte y vida de niños y familias. La infancia y la vida familiar son por ahora una parte pequeña.",
+        "fr": "Origines de l’humanité, agriculture et domestication, migrations, sport, et vie des enfants et des familles. L’enfance et la vie de famille ne forment encore qu’une petite part."
       },
       "kategorier": [
         "manniskan",
@@ -127,7 +127,7 @@
         "spread"
       ],
       "farg": "#c2956f",
-      "turer": ["manniskans-vandring", "flykt-och-migration", "stenaldern-i-norden", "mammuten-och-pyramiden"]
+      "turer": ["manniskans-vandring", "stenaldern-i-norden"]
     },
     {
       "id": "jorden",
@@ -139,11 +139,11 @@
         "fr": "La Terre et le ciel"
       },
       "beskrivning": {
-        "sv": "Natur och djur, klimat, katastrofer och rymden.",
-        "en": "Nature and animals, climate, disasters and space.",
-        "de": "Natur und Tiere, Klima, Katastrophen und Weltraum.",
-        "es": "Naturaleza y animales, clima, catástrofes y espacio.",
-        "fr": "Nature et animaux, climat, catastrophes et espace."
+        "sv": "Natur och djur, klimat, katastrofer (även sådana som människor orsakat) och rymden.",
+        "en": "Nature and animals, climate, disasters (including ones caused by people) and space.",
+        "de": "Natur und Tiere, Klima, Katastrophen (auch von Menschen verursachte) und Weltraum.",
+        "es": "Naturaleza y animales, clima, catástrofes (también las causadas por personas) y espacio.",
+        "fr": "Nature et animaux, climat, catastrophes (y compris celles causées par des humains) et espace."
       },
       "kategorier": [
         "natur",
@@ -152,6 +152,7 @@
         "rymden"
       ],
       "lager": [],
+      "turer": ["mammuten-och-pyramiden"],
       "farg": "#98c692"
     },
     {
@@ -191,7 +192,7 @@
         "en": "Science and inventions, health and epidemics.",
         "de": "Wissenschaft und Erfindungen sowie Gesundheit und Epidemien.",
         "es": "Ciencia e inventos, salud y epidemias.",
-        "fr": "Sciences et inventions, santé et épidemias."
+        "fr": "Sciences et inventions, santé et épidémies."
       },
       "kategorier": [
         "vetenskap",
