@@ -2517,5 +2517,6 @@
   "detail.handle.half": "{name}, à moitié ouverte. {action}, ou utilisez les flèches haut et bas.",
   "detail.handle.full": "{name}, entièrement ouverte. {action}, ou utilisez les flèches haut et bas.",
   "detail.handle.more": "Touchez pour afficher plus",
-  "detail.handle.less": "Touchez pour la réduire"
+  "detail.handle.less": "Touchez pour la réduire",
+  "fel.year": "Les événements de cette année n’ont pas pu être chargés, car ils n’ont pas pu être récupérés. Vérifiez votre connexion et réessayez."
 }
