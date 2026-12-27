@@ -4,7 +4,7 @@
 // händelser ämnet har nära det här året, och "Gå till närmaste" är ett eget val. De 22 gamla temana ligger som underrader i det ämne de mest hör till.
 // Utan provläget hämtas inte ens modulen. Rena delar: js/amnen-ark-rules.js.
 import { CATEGORIES, CAT, t, formatYear, isVisibleReview, loadThemes } from './model.js';
-import { ui } from './i18n.js';
+import { ui, LANG_INFO } from './i18n.js';
 import { say } from './ui/status.js';
 import { parseAmnen, aktivtAmne, tillampaAmne, styrdaLager, antalPerAmne } from './amnen.js'; // spår 2A (#5054): datan och härledningen
 import { amneForTema, narmasteAr, iAmnetNara } from './amnen-ark-rules.js';
@@ -26,6 +26,24 @@ export async function createAmnenArk(app) {
   const allaKategorier = () => { const f = new Set(store.state.filters); return f.size === alla.size && [...alla].every(k => f.has(k)); };
 
   document.body.classList.add('prova-amnen');
+
+  // Språk och Större text som rader i Meny (#5089): toppknappen #btn-lang göms i provläget (CSS), raden öppnar samma språklista; Större text är samma val som
+  // Stor text i Inställningar (app.bigText, sparas som hg-stor-text) och blir en växlingsrad. Båda står i gruppen Om, före Inställningar.
+  const omRader = document.getElementById('mg-about-body');
+  if (omRader) {
+    const meny = (id, text) => { const b = el('button', 'chip-btn'); b.type = 'button'; b.id = id; b.textContent = text; return b; };
+    const sprak = meny('menu-lang', `${ui('lang.label')}: ${LANG_INFO.name}`);
+    sprak.setAttribute('aria-haspopup', 'true');
+    sprak.addEventListener('click', () => document.getElementById('btn-lang')?.click()); // språklistan öppnas och tar fokus; Meny stängs av raden själv
+    const stor = meny('menu-big-text', ui('amne.bigText'));
+    stor.setAttribute('data-keep-open', ''); // valet syns direkt, menyn ligger kvar
+    const synk = () => stor.setAttribute('aria-pressed', String(!!app.bigText?.pref));
+    stor.addEventListener('click', () => { app.bigText?.setPref(!app.bigText.pref); synk(); });
+    document.querySelector('#settings input[data-big-text]')?.addEventListener('change', synk);
+    document.getElementById('more-toggle')?.addEventListener('click', synk);
+    synk();
+    omRader.prepend(sprak, stor);
+  }
 
   // Raden: knappen som öppnar arket, och under den vad ämnet ger nära det här året
   const rad = el('section', 'amne-rad');

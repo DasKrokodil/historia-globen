@@ -2394,5 +2394,6 @@
   "detail.handle.full": "{name}, helt. {action}, eller använd pil upp och ner.",
   "detail.handle.more": "Tryck för att visa mer",
   "detail.handle.less": "Tryck för att göra den liten",
-  "fel.year": "Årets händelser kunde inte läsas in eftersom de inte gick att hämta. Kontrollera nätverket och försök igen."
+  "fel.year": "Årets händelser kunde inte läsas in eftersom de inte gick att hämta. Kontrollera nätverket och försök igen.",
+  "amne.bigText": "Större text"
 }
