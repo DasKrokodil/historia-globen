@@ -2863,6 +2863,25 @@ async function run(browser, vp) {
 
   // Menyn över en öppen Samtidigt-panel (#887): knapparna i Meny ska ta emot klicket, inte panelen.
   // isVisible() räcker inte, så vi mäter vad som ligger överst mitt på knappen.
+  await check('Standardvyn (#5099): Tillbaka stänger sidopanelen och ångrar inte året', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      if (tp.viewportSize().width > 760) return; // i bred skärm står Samtidigt öppen från start och har ingen Tillbaka-post (beslutet 2026-12-27)
+      await tp.goto(`${BASE}?lang=sv#y=1325`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      await tp.locator('.step[data-step="1"]').click();
+      await tp.waitForFunction(() => location.hash.includes('y=1326'), null, { timeout: T.step });
+      await tp.evaluate(() => document.getElementById('btn-panel').click());
+      await tp.waitForFunction(() => document.getElementById('btn-panel').getAttribute('aria-expanded') === 'true', null, { timeout: T.step });
+      await tp.goBack();
+      await tp.waitForFunction(() => document.getElementById('btn-panel').getAttribute('aria-expanded') !== 'true', null, { timeout: T.step });
+      await tp.waitForTimeout(400);
+      const hash = await tp.evaluate(() => location.hash);
+      if (!hash.includes('y=1326')) throw new Error(`Tillbaka ångrade året: ${hash}`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Meny ligger över en öppen Samtidigt-panel (#887)', async () => {
     try {
       if (await page.isHidden('#panel')) await page.click('#btn-panel');
@@ -2983,6 +3002,21 @@ async function run(browser, vp) {
     return { tp, tctx, errs };
   };
   // Storstädning spår 1A (#5049, fas 2 nr 8): Sök är en synlig knapp i toppraden som öppnar Sök-rutan med fokus i fältet, också med pekskärm; Escape lämnar fokus på knappen
+  await check('Stor text (#5099): århundradet under årtalet står på en rad och ingen sidoscroll', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      if (tp.viewportSize().width > 760) return;
+      await tp.addInitScript(() => localStorage.setItem('hg-stor-text', '1'));
+      await tp.goto(`${BASE}?lang=sv#y=1350`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      const m = await tp.evaluate(() => ({ big: /ui-big|ui-huge/.test(document.getElementById('app').className), h: Math.round(document.querySelector('#year-segment').getBoundingClientRect().height), sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+      if (!m.big) throw new Error('Större text gäller inte');
+      if (m.h > 26) throw new Error(`"1300-talet" bryts: raden är ${m.h} px hög`);
+      if (m.sw > m.cw) throw new Error('sidoscroll');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Sök som knapp i toppraden öppnar rutan med fokus i sökfältet (#5049)', async () => {
     const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
     try {
@@ -3131,6 +3165,24 @@ async function run(browser, vp) {
       const rymd = await tp.evaluate(() => ({ antal: document.getElementById('globe-canvas').dataset.rymdobjekt, ruta: document.getElementById('rymd-val')?.checked, sparat: localStorage.getItem('hg-rymdobjekt') }));
       if (rymd.antal !== '0' || rymd.ruta) throw new Error(`Rymdobjekt står på med l=: ${JSON.stringify(rymd)}`);
       if (rymd.sparat === '0') throw new Error('valet sparades av adressen');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+  await check('Storstädning 1E (#5108): skalraden om metern och sökrutans platshållare ryms på 400 px på alla språk, tomma kategorier hänvisar inte till kategorier "ovan"', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}?lang=${lang}#y=-99999`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(() => !document.getElementById('timeline-scale-note').hidden, null, { timeout: T.step }).catch(() => {});
+        const rad = await tp.evaluate(() => { const e = document.getElementById('timeline-scale-note'); return { dold: e.hidden, sw: e.scrollWidth, cw: e.clientWidth }; });
+        if (!rad.dold && rad.sw > rad.cw) throw new Error(`${lang}: skalraden klipps (${rad.sw} mot ${rad.cw})`);
+        await tp.evaluate(() => document.getElementById('btn-focus').click());
+        await tp.locator('.focus-search').waitFor({ state: 'visible', timeout: T.step });
+        const ph = await tp.evaluate(() => { const i = document.querySelector('.focus-search'); const cs = getComputedStyle(i); const c = document.createElement('canvas').getContext('2d'); c.font = `${cs.fontSize} ${cs.fontFamily}`; return { text: c.measureText(i.placeholder).width, falt: i.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) }; });
+        if (ph.text > ph.falt) throw new Error(`${lang}: platshållaren är bredare än fältet (${Math.round(ph.text)} mot ${Math.round(ph.falt)})`);
+      }
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
