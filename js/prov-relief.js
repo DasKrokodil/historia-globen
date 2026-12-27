@@ -4,6 +4,7 @@
 import { setLandDecor } from './globe.js';
 import { SMALL_GLOBE_TEXTURE } from './texture-size.js';
 import { ui } from './i18n.js';
+import { provaRad } from './prova.js';
 
 const BILD = 'images/lager/terrang-2026.webp';
 const LITEN = 'images/lager/terrang-2026-2048.webp';
@@ -46,7 +47,7 @@ export async function createRelief(app) {
     knapp.hidden = state.domain === 'geologic';
   };
   knapp.addEventListener('click', () => { pa = !pa; mark(); ritaOm(); });
-  document.getElementById('prova-note')?.append(knapp);
+  provaRad()?.append(knapp);
 
   // Domänbytet ritar om även när grundkartan är densamma (jordens läge kan stå kvar på dagens kust)
   store.subscribe(({ type }) => { if (type === 'domain') { mark(); ritaOm(); } });
