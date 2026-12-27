@@ -10695,6 +10695,8 @@ async function run(browser, vp) {
         await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
         await tp.waitForFunction(() => document.querySelector('#detail .detail-theme-book .src, #detail.detail-theme-book .src'), null, { timeout: T.step });
         const line = await tp.evaluate(() => document.querySelector('#detail .src').textContent.trim());
+        const overst = await tp.evaluate(() => { const src = document.querySelector('#detail .src'), story = document.querySelector('#detail .story'); return !!(src.compareDocumentPosition(story) & Node.DOCUMENT_POSITION_FOLLOWING); });
+        if (!overst) throw new Error(`${id}: källraden ligger inte direkt under rubriken, före innehållet (#5099)`); // fynd 11: Källa: saknas ska inte gömmas sist
         if (theme.sources.length ? !/^Källa:.*\S/.test(line) || /saknas/.test(line) : !/^Källa:\s*saknas/.test(line)) throw new Error(`${id}: källraden säger "${line}" men temat har ${theme.sources.length} källor`);
         rows.push(`${id}: ${line.slice(0, 40)}`);
       }

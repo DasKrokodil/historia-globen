@@ -6867,3 +6867,6 @@ body.prova-amnen :is(.jump-go, #fb-cancel) { min-height: 44px; min-width: 44px; 
 @media (max-width: 760px) { .map-gap-note { margin-top: 16px; } }
 /* Under en tur på mobil ligger årsraden ("1700-talet · 30 år före, 20 år efter") under Turer och Meny i fyra av stegen i Kolonierna (#5108, F-31): den läggs under knapparnas rad (de slutar cirka 84 px ned). */
 @media (max-width: 760px) { .app.touring .masthead #year-segment { margin-top: 38px; } }
+
+/* Källraden på temakortet står direkt under rubriken (#5099, UX-fynd 11), inte sist efter listan */
+.detail > .src { margin: 2px 0 10px; }
