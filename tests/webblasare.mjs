@@ -349,6 +349,20 @@ async function newTestContext(browser, opts) {
       history.replaceState(history.state, '', `${location.pathname}?${q}${location.hash}`);
     } catch { /* ingen adress att ändra */ }
   }, SIDANS_VARD);
+  // VY=dagens (#5127): kör gamla kontroller mot gamla läget i dev-bygget, där den nya sidan är standard. PROVLAGE=true som dev-bygget och ?vy=dagens
+  // på varje sida i huvudramen (om kontrollen inte själv anger vy). Utan VY är det här ett no-op.
+  if (process.env.VY === 'dagens') {
+    if (process.env.AMNEN !== '1') await c.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+    await c.addInitScript(vard => {
+      try {
+        if (window !== window.top || !/^https?:$/.test(location.protocol) || location.host !== vard) return;
+        const q = new URLSearchParams(location.search);
+        if (q.has('vy')) return;
+        q.set('vy', 'dagens');
+        history.replaceState(history.state, '', `${location.pathname}?${q}${location.hash}`);
+      } catch { /* ingen adress att ändra */ }
+    }, SIDANS_VARD);
+  }
   // Förslagsformuläret laddar Cloudflare Turnstile när det öppnas. Provsidorna når inte Cloudflare på riktigt: widgeten fick 400 gång på gång och
   // de felen syntes i konsolkontrollen under alla kontroller som körde efteråt i samma kontext. Ingen kontroll prövar Turnstile självt (det görs i
   // tests/feedback.test.mjs), så alla provsidor får samma stub som de kontroller som öppnar formuläret redan hade.

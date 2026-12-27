@@ -15,3 +15,12 @@ export const UPPFLYTTADE = {
   // relief
   relief: true,
 };
+
+/** Den nya sidan (storstädningens k1: ämnesvyn med Ämnen, ämnesark, ämnesrad och Spela ämnet) är standard i dev-bygget utan ?prova=amnen.
+ *  Det gamla läget finns kvar med ?vy=dagens (eller ?prova=av). Produktionsbygget berörs inte: PROVLAGE=false där, så flaggan gör ingenting
+ *  förrän DasKrokodil har gett besked och produktionen får en egen växel i en egen pull request (docs/beslut/2026-12-27-ny-sida-som-standard.md). */
+export const AMNEN_STANDARD = true;
+
+/** I den nya sidan hör figurer och animationer hemma (scener i faktarutan, konceptet k1); de tre andra har ingen plats i konceptet och
+ *  ligger som val i Lager, AV vid start. Ett sparat val (hg-omrade-<id>) gäller före detta. */
+export const AV_VID_START_NYA_SIDAN = ['vasen', 'musik', 'relief'];

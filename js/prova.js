@@ -3,7 +3,7 @@
 // utan parametern gäller bara de prov som står i PA_PA_DEV nedan. Ett provläge frågar isProva('namn') och gör inget annat när svaret är nej.
 import { PROVLAGE } from './prova-bygge.js';
 import { ui } from './i18n.js';
-import { UPPFLYTTADE, UPPFLYTTADE_I_PRODUKTION } from './prova-uppflyttat.js';
+import { UPPFLYTTADE, UPPFLYTTADE_I_PRODUKTION, AMNEN_STANDARD } from './prova-uppflyttat.js';
 
 export const PROVA_PARAM = 'prova';
 const NAMN = /^[a-z0-9-]{1,30}$/;
@@ -30,7 +30,14 @@ export function aktivaNamn(search, byggt, upp = []) {
 }
 
 const sok = typeof location === 'undefined' ? '' : location.search;
-const aktiva = aktivaNamn(sok, PROVLAGE, PROVLAGE || UPPFLYTTADE_I_PRODUKTION ? uppflyttade : []);
+/** Den nya sidan (ämnesvyn) som standard: bara i dev-bygget, aldrig med ?vy=dagens eller ?prova=av. */
+export function nyaSidan(search, byggt = PROVLAGE) {
+  if (!byggt || !AMNEN_STANDARD) return false;
+  const q = new URLSearchParams(String(search ?? ''));
+  return q.get('vy') !== 'dagens' && !provaNamn(search, byggt).has('av');
+}
+export const arNyaSidan = nyaSidan(sok);
+const aktiva = aktivaNamn(sok, PROVLAGE, [...(PROVLAGE || UPPFLYTTADE_I_PRODUKTION ? uppflyttade : []), ...(arNyaSidan ? ['amnen'] : [])]);
 const valda = new Set([...provaNamn(sok, PROVLAGE)].filter(n => n !== 'av')); // bara de man själv har skrivit i adressen märks på sidan
 
 export const isProva = namn => aktiva.has(namn);
@@ -64,7 +71,7 @@ export function visaProvMarkning(efter) {
 function skapaRad(efter) {
   const rad = document.createElement('p');
   rad.id = 'prova-note';
-  rad.className = 'prova-note';
+  rad.className = valda.size ? 'prova-note' : 'prova-note prova-tyst'; // utan eget provläge ingen streckad ruta (nya sidan, #5127)
   efter.after(rad);
   return rad;
 }

@@ -6877,3 +6877,8 @@ body.prova-amnen :is(.jump-go, #fb-cancel) { min-height: 44px; min-width: 44px; 
 /* Medan en plats, ett rike eller ett krig följs ligger fokusfältet (och i liggande telefon Stater och områden) där ämnesraden annars står;
    raden är tillbaka när man lämnar Följ (js/ui/amnen-kort.js rör inte klassen focusing) */
 body.prova-amnen:has(#app.focusing) .amne-rad { display: none; }
+
+/* Nya sidan som standard (#5127): raden under årtalet för uppflyttade områden har ingen streckad provruta, och animationen startas från faktarutan, inte från en knapp på klotet. */
+.prova-note.prova-tyst { border: 0; background: none; padding: 0; margin: 0; }
+.prova-note.prova-tyst:empty { display: none; }
+body.prova-amnen #animation-oppna { display: none; }
