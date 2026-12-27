@@ -99,7 +99,7 @@ test('produktionskontrollen godkänner bara de fem områdena i prova-uppflyttat.
   assert.equal(kor('kontrollera', { CF_PAGES_BRANCH: 'production' }, dist).status, 0);
   const fil = path.join(dist, 'js', 'prova-uppflyttat.js');
   const text = fs.readFileSync(fil, 'utf8');
-  fs.writeFileSync(fil, text.replace('  relief: false,', '  relief: false,\n  hemligt: true,'));
+  fs.writeFileSync(fil, text.replace('export const UPPFLYTTADE = {', 'export const UPPFLYTTADE = {\n  hemligt: true,'));
   const r = kor('kontrollera', { CF_PAGES_BRANCH: 'production' }, dist);
   assert.equal(r.status, 1);
   assert.match(r.stderr, /får flyttas upp/);
