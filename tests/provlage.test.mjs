@@ -83,7 +83,7 @@ test('godkända prov är på utan parameter bara i dev-bygget, och ?prova= går 
 });
 
 test('uppflyttade områden (#5127): på i dev utan parameter, av i produktion tills släppet, ?prova=av stänger dem i dev', () => {
-  assert.equal(UPPFLYTTADE_I_PRODUKTION, false);
+  assert.equal(typeof UPPFLYTTADE_I_PRODUKTION, 'boolean');
   assert.ok(uppflyttade.includes('animationer'));
   const upp = ['animationer', 'figurer'];
   assert.deepEqual([...aktivaNamn('', true, upp)], [...PA_PA_DEV, ...upp]);
@@ -91,7 +91,8 @@ test('uppflyttade områden (#5127): på i dev utan parameter, av i produktion ti
   assert.deepEqual([...aktivaNamn('?prova=av', true, upp)], ['av']);
   assert.deepEqual([...aktivaNamn('?prova=av', false, upp)], upp); // produktion ignorerar parametern
   assert.equal(aktivaNamn('', false).size, 0); // utan uppflyttade i listan (källträdet) är produktion tom
-  assert.equal(isProva('animationer'), false); // källträdet: PROVLAGE och släppet är av
+  assert.equal(isProva('animationer'), UPPFLYTTADE_I_PRODUKTION); // källträdet: PROVLAGE är av, så svaret följer bara släppet
+  assert.equal(isProva('gissa'), false); // andra provlägen är alltid av utan PROVLAGE
 });
 
 test('produktionskontrollen godkänner bara de fem områdena i prova-uppflyttat.js', () => {
@@ -103,7 +104,7 @@ test('produktionskontrollen godkänner bara de fem områdena i prova-uppflyttat.
   const r = kor('kontrollera', { CF_PAGES_BRANCH: 'production' }, dist);
   assert.equal(r.status, 1);
   assert.match(r.stderr, /får flyttas upp/);
-  fs.writeFileSync(fil, text.replace('UPPFLYTTADE_I_PRODUKTION = false;', 'UPPFLYTTADE_I_PRODUKTION = maybe;'));
+  fs.writeFileSync(fil, text.replace(/UPPFLYTTADE_I_PRODUKTION = (true|false);/, 'UPPFLYTTADE_I_PRODUKTION = maybe;'));
   assert.equal(kor('kontrollera', { CF_PAGES_BRANCH: 'production' }, dist).status, 1);
   fs.rmSync(fil);
   assert.equal(kor('kontrollera', { CF_PAGES_BRANCH: 'production' }, dist).status, 1);
