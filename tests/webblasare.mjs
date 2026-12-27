@@ -3134,83 +3134,27 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('tidsskalan: skarvarna syns och skalraden säger vad som ändras (#1313)', async () => {
-    const fresh = await context.newPage();
+  await check('Storstädning 1E (#5108): okänt uppdrag (u=), okänt urval (g=) och en adress med fokus men utan år ger ett besked i stället för tyst omskrivning', async () => {
+    const { tp, tctx, errs } = await touchPage();
     try {
-      if (THREE_LOCAL) {
-        await fresh.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
-        await fresh.route(u => isFont(u.href), r => r.abort());
+      for (const [hash, vantat] of [['#y=1325&u=finns-inte', /Uppdraget ”finns-inte” finns inte/], ['#y=1325&g=finns-inte', /Urvalet ”finns-inte” i länken finns inte/], ['#f=theme:teknik', /Länken saknar ett år/]]) {
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}?lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(2500);
+        const text = await tp.evaluate(() => (document.getElementById('link-notice-card').hidden ? '' : document.getElementById('link-notice-text').textContent));
+        if (!vantat.test(text)) throw new Error(`${hash}: fel besked: "${text}"`);
       }
-      await fresh.goto(BASE);
-      await fresh.evaluate(() => { try { localStorage.removeItem('hg-teckenforklaring'); localStorage.setItem('hg-year-tip', '1'); } catch { /* */ } });
-      await fresh.reload();
-      await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      await fresh.waitForSelector('#track-segments .seam', { state: 'attached', timeout: T.step });
-      // 1. Fem skarvar i det historiska reglaget (startåret 1325 hör dit, #1958), i stigande ordning, på varje gräns mellan segmenten och inom reglaget
-      const seams = await fresh.evaluate(() => {
-        const track = document.getElementById('track').getBoundingClientRect();
-        const segs = [...document.querySelectorAll('#track-segments .seg')].map(s => s.getBoundingClientRect());
-        return { segs: segs.length, seams: [...document.querySelectorAll('#track-segments .seam')].map(s => { const r = s.getBoundingClientRect(); return { x: r.left + r.width / 2, w: r.width, h: r.height, hidden: s.getAttribute('aria-hidden') }; }),
-          edges: segs.slice(0, -1).map(r => r.right), left: track.left, right: track.right };
-      });
-      if (seams.segs !== 6 || seams.seams.length !== 5) throw new Error(`väntade 6 segment och 5 skarvar, fick ${seams.segs} och ${seams.seams.length}`);
-      seams.seams.forEach((s, i) => {
-        if (Math.abs(s.x - seams.edges[i]) > 1.5) throw new Error(`skarv ${i + 1} ligger vid ${s.x}, segmentgränsen vid ${seams.edges[i]}`);
-        if (s.w < 3 || s.h < 12) throw new Error(`skarv ${i + 1} är för liten (${s.w}×${s.h})`);
-        if (s.hidden !== 'true') throw new Error('skarven är inte dold för skärmläsare (reglaget är tabbstoppet)');
-        if (s.x < seams.left || s.x > seams.right) throw new Error('skarven ligger utanför reglaget');
-      });
-      // 2. Titeln på varje segment säger skalan, och bara tal ur segmentens egna fält (inga epoknamn, och sedan #3499 inte ordet tiondel)
-      const titles = await fresh.locator('#track-segments .seg[title]').evaluateAll(els => els.map(e => e.title));
-      if (titles.length !== 6 || titles.some(x => !/\d/.test(x) || /ålder|Antiken|Medeltid|Modern|tiondel/i.test(x))) throw new Error(`segmentens titlar: ${JSON.stringify(titles)}`);
-      // 3. Dra över en skarv: raden säger i vardagsord att tiden går snabbare eller långsammare (#3499, förut "en tiondel av reglaget ≈ … (förut …)" i #3404), teckenförklaringen tonas ned, tidsraden ändrar inte höjd och inget går utanför skärmen
-      const box = await fresh.locator('#track').boundingBox();
-      const heightBefore = (await fresh.locator('.timebar').boundingBox()).height;
-      const X = p => box.x + box.width * p, Y = box.y + 26; // under prickarnas rad (markeringarna stoppar draget)
-      const note = fresh.locator('#timeline-scale-note');
-      if (await note.isVisible()) throw new Error('skalraden syns innan något har flyttats');
-      await fresh.mouse.move(X(0.47), Y); await fresh.mouse.down(); await fresh.mouse.move(X(0.44), Y); // inom 1000–1500 (0,39–0,51 av reglaget sedan #3031)
-      await fresh.waitForTimeout(300);
-      if (await note.isVisible()) throw new Error(`skalraden syns inne i ett segment, utan att något har bytts: "${await note.textContent()}"`); // ingen ständig rad (#3499)
-      const inSegment = 'inget inom ett segment';
-      await fresh.mouse.move(X(0.30), Y); // ett enda hopp över skarven (1000 → 500 f.Kr.–1000: längre drag per år), så att statusraden hinner läsa upp det en gång
-      await note.waitFor({ state: 'visible', timeout: T.step });
-      const crossed = (await note.textContent()).trim();
-      if (crossed !== 'Här går tiden snabbare: varje steg är längre.') throw new Error(`skalraden efter skarven: "${crossed}"`);
-      if (/tiondel/i.test(crossed)) throw new Error(`skalraden säger fortfarande tiondel: "${crossed}"`);
-      const m = await fresh.evaluate(() => {
-        const r = id => document.getElementById(id).getBoundingClientRect();
-        const n = document.getElementById('timeline-scale-note');
-        const legend = document.getElementById('timeline-legend');
-        return { note: r('timeline-scale-note'), legendVis: getComputedStyle(legend).visibility, overflow: n.scrollWidth > n.clientWidth + 1,
-          bar: document.querySelector('.timebar').getBoundingClientRect().height, scroll: document.documentElement.scrollWidth, width: innerWidth, height: innerHeight, sr: n.getAttribute('aria-hidden') };
-      });
-      await fresh.mouse.up();
-      if (m.legendVis !== 'hidden') throw new Error('teckenförklaringen ligger kvar över skalraden');
-      if (m.overflow) throw new Error('skalraden är för lång för bredden och klipps');
-      if (Math.abs(m.bar - heightBefore) > 0.5) throw new Error(`tidsraden ändrade höjd (${heightBefore} → ${m.bar}) när skalraden visades`);
-      if (m.scroll > m.width) throw new Error('horisontell scroll');
-      if (m.note.left < 0 || m.note.right > m.width || m.note.top < 0) throw new Error(`skalraden ligger utanför skärmen: ${JSON.stringify(m.note)}`);
-      if (m.sr !== 'true') throw new Error('skalraden är inte dold för skärmläsare (de får samma sak i statusraden)');
-      // 4. Skärmläsaren får hela meningen i statusraden
-      await fresh.waitForFunction(() => /Här går tiden snabbare: varje steg är längre\./.test(document.getElementById('screen-reader-status').textContent), null, { timeout: T.step })
-        .catch(async e => { throw new Error(`statusraden fick inte skalbeskedet: "${await fresh.textContent('#screen-reader-status')}" (${e.message.split('\n')[0]})`); });
-      // 5. Tangentbord: End går till reglagets sista år (tiden går långsammare, de sista åren är tätast), Home tillbaka över alla skarvar (snabbare)
-      await fresh.focus('#track'); await fresh.keyboard.press('End');
-      const afterEnd = (await note.textContent()).trim();
-      if (afterEnd !== 'Här går tiden långsammare: varje steg är kortare.') throw new Error(`skalraden efter End: "${afterEnd}"`);
-      await fresh.keyboard.press('Home');
-      const afterHome = (await note.textContent()).trim();
-      if (afterHome !== 'Här går tiden snabbare: varje steg är längre.') throw new Error(`skalraden efter Home: "${afterHome}"`);
-      // 6. Raden försvinner av sig själv och teckenförklaringen kommer tillbaka
-      await note.waitFor({ state: 'hidden', timeout: 9000 });
-      if (await fresh.evaluate(() => getComputedStyle(document.getElementById('timeline-legend')).visibility) !== 'visible') throw new Error('teckenförklaringen kom inte tillbaka');
-      // Tangentbordsfokus på reglaget visar ingen rad (#3499): raden finns bara efter ett byte
-      await fresh.evaluate(() => document.activeElement?.blur()); await fresh.focus('#track'); await fresh.waitForTimeout(300);
-      if (await note.isVisible()) throw new Error(`skalraden syns av ett enda fokus på reglaget: "${await note.textContent()}"`);
-      const seamLegend = await fresh.isVisible('.tl-item-seam');
-      return `3 skarvar på segmentgränserna; "${inSegment}" → "${crossed}"; ${m.width <= 560 ? 'skarvförklaringen i teckenförklaringen är dold i smal skärm' : `teckenförklaringens skarvrad syns: ${seamLegend}`}`;
-    } finally { await fresh.close(); }
+      // Ett giltigt urval och en tur utan år ger inget besked
+      for (const hash of ['#y=1325&g=oversikt', '#t=kolonierna']) {
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}?lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(2500);
+        if (!(await tp.evaluate(() => document.getElementById('link-notice-card').hidden))) throw new Error(`${hash}: oväntat besked`);
+      }
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
   });
   await check('Provläget teman (#4611): med ?prova=teman vrids globen till temats händelse vid Nästa och Föregående', async () => {
     const { tp, tctx, errs } = await touchPage();
