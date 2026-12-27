@@ -1924,7 +1924,7 @@
   "feedback.privacyLink": "Leer todo el texto Sobre sus datos",
   "humor.label": "Textos de humor",
   "humor.note": "Muestra sátira junto a los hechos. Siempre está señalada como sátira.",
-  "settings.bigText": "Texto grande (proyector)",
+  "settings.bigText": "Texto más grande",
   "settings.bigTextNote": "Agranda la interfaz al 125–150 %, por ejemplo para un proyector. En pantallas más pequeñas, como las de un teléfono, es el 125 %.",
   "humor.locked": "Los textos de humor están desactivados en las lecciones y en la Caza de la simultaneidad.",
   "humor.langOnly": "Las versiones con humor solo existen en sueco e inglés.",
@@ -2506,8 +2506,14 @@
   "amne.allSub": "Todos los acontecimientos, todos los ámbitos",
   "amne.sheetTitle": "Elegir un ámbito",
   "amne.sheetNote": "La cifra es el número de acontecimientos en los datos. Cada acontecimiento tiene una fuente; abra uno y pulse Fuentes.",
-  "amne.count": "{n} acontecimientos",
-  "amne.nearby": "{n} acontecimientos del ámbito cerca de este año",
+  "amne.count": [
+    "{n} acontecimiento",
+    "{n} acontecimientos"
+  ],
+  "amne.nearby": [
+    "{n} acontecimiento del ámbito cerca de este año",
+    "{n} acontecimientos del ámbito cerca de este año"
+  ],
   "amne.nearNone": "No hay acontecimientos del ámbito cerca de este año",
   "amne.goNearest": "Ir al más cercano: {year}",
   "amne.themes": "Temas del ámbito",
