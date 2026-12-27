@@ -32914,6 +32914,45 @@ async function runTillbakaYta(browser) {
   return results;
 }
 
+// #5074 (F-16, F-17): gemensam fokusfälla i dialogerna, och Escape i en meny efter Tab lämnar fokus på Meny, inte på body
+async function runFokusfalla(browser) {
+  const results = [];
+  for (const width of [1280, 400]) {
+    const name = `fokusfälla: Tab stannar i Källor-dialogen och Escape i Teman-menyn efter Tab lämnar fokus på Meny, ${width} px (#5074)`;
+    const context = await newTestContext(browser, { viewport: { width, height: 800 }, locale: 'sv-SE' });
+    const page = await context.newPage();
+    if (THREE_LOCAL) {
+      const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+      await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      await page.route(u => isFont(u.href), r => r.abort());
+    }
+    try {
+      await page.goto(`${BASE}#y=1066`, { waitUntil: 'domcontentloaded', timeout: T.load });
+      await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+      await oppnaMenyval(page, '#btn-sources');
+      await page.click('#btn-sources', { timeout: T.step });
+      await page.waitForSelector('#sources-dialog:not([hidden])', { timeout: T.step });
+      for (let i = 0; i < 40; i++) await page.keyboard.press('Tab');
+      const inside = await page.evaluate(() => document.getElementById('sources-dialog').contains(document.activeElement));
+      if (!inside) throw new Error('Tab lämnade Källor-dialogen');
+      await page.keyboard.press('Shift+Tab');
+      if (!(await page.evaluate(() => document.getElementById('sources-dialog').contains(document.activeElement)))) throw new Error('Shift+Tab lämnade Källor-dialogen');
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('#sources-dialog', { state: 'hidden', timeout: T.step });
+      await oppnaMenyval(page, '#btn-themes');
+      await page.click('#btn-themes', { timeout: T.step });
+      await page.waitForSelector('#theme-menu:not([hidden])', { timeout: T.step });
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('#theme-menu', { state: 'hidden', timeout: T.step });
+      const aktiv = await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
+      if (aktiv === 'BODY') throw new Error('fokus hamnade på body efter Escape i Teman-menyn');
+      results.push({ name, ok: true, note: `fokus på ${aktiv}` });
+    } catch (e) { results.push({ name, ok: false, note: String(e.message).split('\n')[0] }); } finally { await context.close(); }
+  }
+  return results;
+}
+
 // #5050 (F-03, F-12): startfel ger ett översatt besked med Försök igen, aldrig "Laddar globen…" för evigt eller rå teknisk text
 async function runStartFel(browser) {
   const results = [];
@@ -33217,6 +33256,12 @@ try {
   console.log('\nTillbaka stänger ytan');
   if (MED_AVSNITT && wanted('Tillbaka stänger ytan')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('Tillbaka stänger ytan') ? await runTillbakaYta(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\nfokusfälla');
+  if (MED_AVSNITT && wanted('fokusfälla')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('fokusfälla') ? await runFokusfalla(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
