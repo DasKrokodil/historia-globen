@@ -6792,3 +6792,11 @@ body.prova-amnen .ff-tab, body.prova-amnen .funfact { bottom: calc(var(--timebar
 
 /* Turerna som underrader i ämnesarket (#5080): långa rubriker bryts på flera rader i stället för att bli en bred pill */
 .amne-tur { padding: 8px 12px; text-align: left; line-height: 1.3; }
+
+/* Källraden direkt under datumet i faktarutan (#5074, fas 2 nr 5): samma text som Källor och osäkerhet längre ned, en rad, ett tryck bort. Tillägg sist. */
+.detail-card .detail-source-row { display: block; margin: 2px 0 6px; padding: 4px 0; min-height: 28px; text-align: left; font: 600 var(--fs-1, 12px)/1.3 var(--f-body); }
+
+/* Större text på telefon (#5074): årtalet blir mindre än vanligt i smal skärm, annars ligger det under knapparna i toppraden (som blir större med valet) */
+@media (max-width: 760px) {
+  .app:is(.ui-big, .ui-huge):not(.duk):not(.touring):not(.comparing) .year-big { font-size: 34px; }
+}

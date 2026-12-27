@@ -1962,6 +1962,7 @@ export class Panel {
       <h3${chapter ? ' tabindex="-1"' : ''}${langAttr(e.title)}>${e.image ? '' : symbolMark(e)}${esc(t(e.title))}</h3>
       <p class="detail-year-note" data-year-note hidden></p>
       <div class="meta meta-when">${esc(formatEventTime(e))}${evidence.marker('date')}${mark}${ago ? ` · <span class="meta-ago">${esc(ago)}</span>` : ''}</div>
+      ${loading ? '' : `<button type="button" class="link-btn detail-source-row" data-source-row>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(reviewLabel(e.review, 'Händelsen'))}</button>`}
       <div class="meta meta-where"><span class="meta-place">${esc(placeLine(placeText))}</span>${evidence.marker('location')} · ${esc(t(CAT[e.category]?.name))}</div>
       ${tagMarks(e, this.tags)}
       ${this.onShowPlace && !global ? `<button type="button" class="place-row" data-show-place aria-label="${esc(ui('detail.showPlaceLabel', { place: t(e.place) }))}"><span class="place-pin" aria-hidden="true"></span><span class="place-go">${esc(ui('detail.showPlace'))}</span></button>` : ''}
@@ -2008,6 +2009,14 @@ export class Panel {
         </div>
       </details>`}
       ${this.onReport ? reportRow(reportBtn({ type: 'event', id: e.id, label: t(e.title) })) : ''}`;
+    // Källraden direkt under datumet (#5074, fas 2 nr 5): samma ord och samma status som raden Källor och osäkerhet längre ned, som öppnas och rullas fram (ingen DOM flyttas)
+    this.detail.querySelector('[data-source-row]')?.addEventListener('click', () => {
+      const about = this.detail.querySelector('details.detail-about');
+      if (!about) return;
+      about.setAttribute('open', '');
+      about.scrollIntoView?.({ block: 'nearest' });
+      about.querySelector('summary')?.focus({ preventScroll: true });
+    });
     // En källhänvisning [n] i texten pekar på en rad i Om uppgifterna: öppna avsnittet först, så att länken har något att hoppa till
     for (const a of this.detail.querySelectorAll('.evidence-ref a')) a.addEventListener('click', () => { this.detail.querySelector('details.detail-about')?.setAttribute('open', ''); });
     for (const name of keepNames) this.detail.querySelector(`[data-name="${name}"]`)?.setAttribute('open', '');

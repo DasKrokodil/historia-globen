@@ -1925,7 +1925,7 @@
   "humor.label": "Textes humoristiques",
   "humor.note": "Affiche de la satire à côté des faits. Elle est toujours signalée comme satire.",
   "settings.bigText": "Grand texte (projecteur)",
-  "settings.bigTextNote": "Agrandit l’interface à 125–150 %, par exemple pour un projecteur. S’applique aux écrans d’au moins 900 px de large.",
+  "settings.bigTextNote": "Agrandit l’interface à 125–150 %, par exemple pour un projecteur. Sur les écrans plus petits, comme un téléphone, c’est 125 %.",
   "humor.locked": "Les textes humoristiques sont désactivés dans les leçons et dans la Chasse au même moment.",
   "humor.langOnly": "Les versions humoristiques n’existent qu’en suédois et en anglais.",
   "humor.badge": "SATIRE – pas un texte source",

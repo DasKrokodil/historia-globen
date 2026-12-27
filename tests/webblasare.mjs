@@ -32969,6 +32969,120 @@ async function runArshoppOffline(browser) {
   } catch (e) { return [{ name, ok: false, note: String(e.message).split('\n')[0] }]; } finally { await context.close(); }
 }
 
+// #5074 (fas 2 nr 1): Tillbaka stänger översta ytan i stället för att byta vy; adressen är oförändrad och nästa Tillbaka går till föregående vy
+async function runTillbakaYta(browser) {
+  const results = [];
+  const name = 'Tillbaka stänger den öppna ytan och lämnar vyn och adressen orörda, och nästa Tillbaka går till föregående vy (#5074)';
+  const context = await newTestContext(browser, { viewport: { width: 1280, height: 800 }, locale: 'sv-SE' });
+  const page = await context.newPage();
+  if (THREE_LOCAL) {
+    const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+    await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+    await page.route(u => isFont(u.href), r => r.abort());
+  }
+  try {
+    await page.goto(`${BASE}#y=1066`, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    await page.evaluate(() => { history.pushState(null, '', '#y=1200'); window.dispatchEvent(new PopStateEvent('popstate')); }); // en tidigare vy att gå tillbaka till
+    await page.waitForTimeout(900);
+    const hash0 = await page.evaluate(() => location.hash);
+    await page.evaluate(() => document.getElementById('btn-help').click());
+    await page.waitForSelector('#help:not([hidden])', { timeout: T.step });
+    const len1 = await page.evaluate(() => history.length);
+    await page.goBack();
+    await page.waitForSelector('#help', { state: 'hidden', timeout: T.step });
+    const after = await page.evaluate(() => ({ hash: location.hash, len: history.length }));
+    if (after.hash !== hash0) throw new Error(`adressen ändrades av Tillbaka: ${hash0} blev ${after.hash}`);
+    // Stängd med krysset: ingen död post ska vara kvar
+    await page.evaluate(() => document.getElementById('btn-help').click());
+    await page.waitForSelector('#help:not([hidden])', { timeout: T.step });
+    await page.click('#help-close');
+    await page.waitForSelector('#help', { state: 'hidden', timeout: T.step });
+    await page.waitForTimeout(500);
+    await page.goBack();
+    await page.waitForFunction(() => location.hash !== '#y=1200', null, { timeout: T.step });
+    if (len1 < 1) throw new Error('ingen historik');
+    results.push({ name, ok: true });
+  } catch (e) { results.push({ name, ok: false, note: String(e.message).split('\n')[0] }); } finally { await context.close(); }
+  return results;
+}
+
+// #5074 (F-16, F-17): gemensam fokusfälla i dialogerna, och Escape i en meny efter Tab lämnar fokus på Meny, inte på body
+async function runFokusfalla(browser) {
+  const results = [];
+  for (const width of [1280, 400]) {
+    const name = `fokusfälla: Tab stannar i Källor-dialogen och Escape i Teman-menyn efter Tab lämnar fokus på Meny, ${width} px (#5074)`;
+    const context = await newTestContext(browser, { viewport: { width, height: 800 }, locale: 'sv-SE' });
+    const page = await context.newPage();
+    if (THREE_LOCAL) {
+      const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+      await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      await page.route(u => isFont(u.href), r => r.abort());
+    }
+    try {
+      await page.goto(`${BASE}#y=1066`, { waitUntil: 'domcontentloaded', timeout: T.load });
+      await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+      await oppnaMenyval(page, '#btn-sources');
+      await page.click('#btn-sources', { timeout: T.step });
+      await page.waitForSelector('#sources-dialog:not([hidden])', { timeout: T.step });
+      for (let i = 0; i < 40; i++) await page.keyboard.press('Tab');
+      const inside = await page.evaluate(() => document.getElementById('sources-dialog').contains(document.activeElement));
+      if (!inside) throw new Error('Tab lämnade Källor-dialogen');
+      await page.keyboard.press('Shift+Tab');
+      if (!(await page.evaluate(() => document.getElementById('sources-dialog').contains(document.activeElement)))) throw new Error('Shift+Tab lämnade Källor-dialogen');
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('#sources-dialog', { state: 'hidden', timeout: T.step });
+      await oppnaMenyval(page, '#btn-themes');
+      await page.click('#btn-themes', { timeout: T.step });
+      await page.waitForSelector('#theme-menu:not([hidden])', { timeout: T.step });
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('#theme-menu', { state: 'hidden', timeout: T.step });
+      const aktiv = await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
+      if (aktiv === 'BODY') throw new Error('fokus hamnade på body efter Escape i Teman-menyn');
+      results.push({ name, ok: true, note: `fokus på ${aktiv}` });
+    } catch (e) { results.push({ name, ok: false, note: String(e.message).split('\n')[0] }); } finally { await context.close(); }
+  }
+  return results;
+}
+
+// #5074 (fas 2 nr 5): Större text på telefon utan sidoscroll vid 400 px, och källraden direkt under datumet i faktarutan öppnar Källor och osäkerhet
+async function runStorTextKallrad(browser) {
+  const results = [];
+  const name = 'Större text på 400 px: 125 %, ingen sidoscroll, och källraden under datumet öppnar Källor och osäkerhet (#5074)';
+  const context = await newTestContext(browser, { viewport: { width: 400, height: 800 }, locale: 'sv-SE', hasTouch: true, isMobile: true });
+  await context.addInitScript(() => localStorage.setItem('hg-stor-text', '1'));
+  const page = await context.newPage();
+  if (THREE_LOCAL) {
+    const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+    await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+    await page.route(u => isFont(u.href), r => r.abort());
+  }
+  try {
+    await page.goto(`${BASE}#y=1066`, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    const sida = async () => page.evaluate(() => ({ cls: document.getElementById('app').className, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+    let m = await sida();
+    if (!/ui-big/.test(m.cls)) throw new Error(`Större text gäller inte på 400 px: ${m.cls}`);
+    if (m.sw > m.cw) throw new Error(`sidoscroll vid start: ${m.sw} > ${m.cw}`);
+    await page.click('#btn-panel');
+    await page.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: T.step });
+    await page.evaluate(() => [...document.querySelectorAll('#event-list .event-btn')].find(e => e.getClientRects().length).click());
+    await page.waitForSelector('#detail:not([hidden]) [data-source-row]', { timeout: T.step });
+    m = await sida();
+    if (m.sw > m.cw) throw new Error(`sidoscroll med faktarutan: ${m.sw} > ${m.cw}`);
+    const rad = await page.evaluate(() => {
+      const w = document.querySelector('#detail .meta-when').getBoundingClientRect(), r = document.querySelector('#detail [data-source-row]').getBoundingClientRect();
+      return { under: r.top >= w.bottom - 1 && r.top - w.bottom < 60, text: document.querySelector('#detail [data-source-row]').innerText };
+    });
+    if (!rad.under) throw new Error('källraden ligger inte direkt under datumet');
+    await page.click('#detail [data-source-row]');
+    if (!(await page.evaluate(() => document.querySelector('#detail details.detail-about').open))) throw new Error('källraden öppnade inte Källor och osäkerhet');
+    results.push({ name, ok: true, note: rad.text });
+  } catch (e) { results.push({ name, ok: false, note: String(e.message).split('\n')[0] }); } finally { await context.close(); }
+  return results;
+}
+
 // #5050 (F-03, F-12): startfel ger ett översatt besked med Försök igen, aldrig "Laddar globen…" för evigt eller rå teknisk text
 async function runStartFel(browser) {
   const results = [];
@@ -33278,6 +33392,24 @@ try {
   console.log('\nårshopp utan nät');
   if (MED_AVSNITT && wanted('årshopp utan nät')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('årshopp utan nät') ? await runArshoppOffline(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\nTillbaka stänger ytan');
+  if (MED_AVSNITT && wanted('Tillbaka stänger ytan')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('Tillbaka stänger ytan') ? await runTillbakaYta(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\nfokusfälla');
+  if (MED_AVSNITT && wanted('fokusfälla')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('fokusfälla') ? await runFokusfalla(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\nStörre text och källrad');
+  if (MED_AVSNITT && wanted('Större text och källrad')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('Större text och källrad') ? await runStorTextKallrad(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }

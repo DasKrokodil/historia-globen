@@ -99,6 +99,30 @@ function focusInto(el) {
   (first ?? el).focus?.({ preventScroll: true });
 }
 
+/** Kontrollerna i `el` som Tab når (synliga, inte avstängda). */
+function tabbable(el) {
+  return [...el.querySelectorAll('button, a[href], input, select, textarea, summary, [tabindex]')]
+    .filter(c => c.tabIndex >= 0 && !c.matches(':disabled') && c.getClientRects().length && getComputedStyle(c).visibility !== 'hidden');
+}
+
+/**
+ * Gemensam fokusfälla (#5074, F-16): Tab stannar i den översta öppna dialogen (en yta anmäld med watch() i gruppen dialog), från sista
+ * kontrollen till första och tvärtom, och utifrån in till första eller sista. Förut hade bara Skicka förslag, Hjälp-korten, månvyn,
+ * släktträdet och QR-rutan en egen fälla; Källor och andra dialoger släppte ut Tab i bakgrundssidan. De egna fällorna får stå kvar:
+ * de ger samma resultat, och en tangent som någon redan har hanterat (defaultPrevented) rörs inte.
+ */
+function trapTab(ev, members) {
+  if (ev.key !== 'Tab' || ev.defaultPrevented || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+  let top = null;
+  for (const m of members.values()) if (m.group === 'dialog' && m.el && m.isOpen?.() && (!top || m.openedAt >= top.openedAt)) top = m;
+  if (!top) return;
+  const items = tabbable(top.el), first = items[0], last = items.at(-1);
+  if (!first) return;
+  const ute = !top.el.contains(document.activeElement);
+  if (ev.shiftKey && (ute || document.activeElement === first)) { ev.preventDefault(); last.focus(); }
+  else if (!ev.shiftKey && (ute || document.activeElement === last)) { ev.preventDefault(); first.focus(); }
+}
+
 /** Stänger Escape `a` före `b`? (#4336) En bekräftelse först, annars den senast öppnade, vid lika den i den tidigare gruppen i ESCAPE_ORDER och i samma grupp den som anmäldes sist. */
 function before(a, b) {
   if ((a.group === 'bekraftelse') !== (b.group === 'bekraftelse')) return a.group === 'bekraftelse';
@@ -110,6 +134,7 @@ export function createSurfaces(closes = CLOSES) {
   const members = new Map(); // id -> { group, close, isOpen, opener, central, openedAt }
   let counter = 0;
   const state = { dialog: false, modal: false }; // senast meddelat till onStateChange
+  if (typeof document !== 'undefined') document.addEventListener('keydown', ev => trapTab(ev, members));
   const surfaces = {
     /** Fylls i av main.js: anropas när en dialog öppnas (pausar uppspelningen och nedräkningen, #1323). */
     onDialogOpen: null,
@@ -154,6 +179,7 @@ export function createSurfaces(closes = CLOSES) {
      */
     watch(id, el, group, close, opts = {}) {
       this.register(id, group, close, { ...opts, isOpen: () => !el.hidden });
+      members.get(id).el = el; // för fokusfällan (trapTab)
       if (typeof MutationObserver === 'undefined') return;
       new MutationObserver(() => {
         if (!el.hidden) { this.opened(id); if (group === 'dialog') focusInto(el); }
@@ -238,7 +264,9 @@ export function createSurfaces(closes = CLOSES) {
       this.sync(); // en stängd modal dialog släpper toppraden innan fokus går tillbaka till en knapp där (#4336)
       const opener = typeof top.opener === 'function' ? top.opener() : top.opener;
       // En knapp i den stängda menyn är dold; Meny har då bytt ut dess focus() mot sin egen knapp (js/ui/viewmenu.js, #4261), så anropet görs också för den när fokus annars blivit utan plats
-      const tappat = typeof document !== 'undefined' && (!document.activeElement || document.activeElement === document.body);
+      // Fokus kan också stå kvar på en kontroll som just blivit dold (Tab inne i en meny, sedan Escape, F-17): webbläsaren flyttar det först vid nästa ritning
+      const ae = typeof document !== 'undefined' ? document.activeElement : null;
+      const tappat = typeof document !== 'undefined' && (!ae || ae === document.body || !ae.getClientRects().length);
       if (opener?.isConnected && (opener.offsetParent !== null || tappat)) opener.focus({ preventScroll: true });
       return true;
     },
