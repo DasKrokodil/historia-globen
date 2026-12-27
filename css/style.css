@@ -6823,3 +6823,6 @@ body.prova-amnen .lang-wrap { display: contents; }
 body.prova-amnen #btn-lang { display: none !important; }
 body.prova-amnen .lang-menu { position: fixed; top: 56px; right: 16px; left: auto; z-index: var(--z-meny, 60); }
 body.prova-amnen #menu-big-text[aria-pressed="true"] { border-color: var(--brass); }
+
+/* Startfelet (#5099): Försök igen är en tryckyta på minst 44 px */
+.loading-fel .chip-btn { min-height: 44px; min-width: 44px; padding: 12px 20px; font-size: var(--fs-3, 16px); }
