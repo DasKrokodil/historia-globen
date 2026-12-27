@@ -1520,14 +1520,14 @@ export class Panel {
       <div class="story-label">${esc(label)}</div>
       ${placeCard ? `<div class="place-head"><h3 tabindex="-1">${esc(t(name))}</h3>${headEmblems}${countryCard ? actionHtml : ''}</div>` : `<h3>${themeIcon(icon)}${esc(t(name))}</h3>`}
       ${banner ? `<p class="theme-filter-note place-banner">${esc(banner)}</p>` : ''}
+      ${!placeCard && (srcs.length || scope || species) ? srcLine(srcs, false) : ''}
       <div class="story">${lead ? `<p class="place-type">${esc(lead)}</p>` : ''}
       ${placeCard && caps.length ? placeCapitalHtml(caps) : ''}
       ${placeCard ? `<p class="place-state" data-place-state${state || stateJump ? '' : ' hidden'}>${esc(state)}${placeJumpHtml(stateJump)}</p>` : ''}
       ${countryCard ? '' : mapNoteHtml}
       ${emblemHtml}
       ${scopeMeta}${scopeStart}${bookSwitch}${countryCard ? countryIntro : introHtml}${historyHtml}
-      ${bookBody}</div>
-      ${!placeCard && (srcs.length || scope || species) ? srcLine(srcs, false) : ''}`; // temakortet (scope, species) visar alltid källraden: utan egen källa står Källa: saknas (#5052)
+      ${bookBody}</div>`;
     this.detail.scrollTop = 0;
     this.setDetailOpen(true, ariaLabel);
     this.detail.querySelector('[data-close]').addEventListener('click', () => this.onSelect(null));
