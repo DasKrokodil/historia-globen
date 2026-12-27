@@ -702,7 +702,9 @@ export class Timeline extends EventTarget {
   _metreNote(sc) {
     if (this.scales.length !== 2) return '';
     const m = metreFacts();
-    return sc === this.scales[0] ? ui('time.metreFirst', { n: m.beforeCm }) : ui('time.metreLast', { n: m.recentCm });
+    // Smal skärm (#5108, F-33): raden är en enda rad och den långa meningen klipptes; då används en kortare med samma innehåll
+    const short = typeof matchMedia === 'function' && matchMedia('(max-width: 520px)').matches ? 'Short' : '';
+    return sc === this.scales[0] ? ui(`time.metreFirst${short}`, { n: m.beforeCm }) : ui(`time.metreLast${short}`, { n: m.recentCm });
   }
   /** Reglagets namn efter tid: "före 3000 f.Kr." och "3000 f.Kr.–i dag" (språkfilens text med årtalet från skalposten, #1958). */
   _trackName(sc) {

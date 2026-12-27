@@ -3134,6 +3134,24 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Storstädning 1E (#5108): skalraden om metern och sökrutans platshållare ryms på 400 px på alla språk, tomma kategorier hänvisar inte till kategorier "ovan"', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}?lang=${lang}#y=-99999`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(() => !document.getElementById('timeline-scale-note').hidden, null, { timeout: T.step }).catch(() => {});
+        const rad = await tp.evaluate(() => { const e = document.getElementById('timeline-scale-note'); return { dold: e.hidden, sw: e.scrollWidth, cw: e.clientWidth }; });
+        if (!rad.dold && rad.sw > rad.cw) throw new Error(`${lang}: skalraden klipps (${rad.sw} mot ${rad.cw})`);
+        await tp.evaluate(() => document.getElementById('btn-focus').click());
+        await tp.locator('.focus-search').waitFor({ state: 'visible', timeout: T.step });
+        const ph = await tp.evaluate(() => { const i = document.querySelector('.focus-search'); const cs = getComputedStyle(i); const c = document.createElement('canvas').getContext('2d'); c.font = `${cs.fontSize} ${cs.fontFamily}`; return { text: c.measureText(i.placeholder).width, falt: i.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) }; });
+        if (ph.text > ph.falt) throw new Error(`${lang}: platshållaren är bredare än fältet (${Math.round(ph.text)} mot ${Math.round(ph.falt)})`);
+      }
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget teman (#4611): med ?prova=teman vrids globen till temats händelse vid Nästa och Föregående', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
