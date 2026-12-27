@@ -6909,3 +6909,6 @@ body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot .revi
 .prova-note.prova-tyst .prova-figur-info[hidden] { display: none; }
 .prova-note.prova-tyst .prova-figur-info.oppen { white-space: normal; overflow: visible; background: rgba(8, 14, 28, .78); border-radius: 6px; padding: 6px 8px; }
 @media (max-width: 760px) { .prova-note.prova-tyst .prova-figur-info:not(.oppen) { line-height: 44px; padding: 0; min-height: 44px; } } /* 44 px att trycka på */
+
+/* Granskning 2026-12-28, fynd 4: Visste du?-kortet låg cirka 6 px från "Välj ett ämne" på mobil; minst 16 px luft */
+@media (max-width: 760px) { body.prova-amnen .app:not(.lesson):not(.touring) :is(#funfact, .ff-tab) { margin-bottom: 12px; } }
