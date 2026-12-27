@@ -61,19 +61,21 @@ export async function createAmnenArk(app) {
   rad1('alla', ui('amne.all'), ui('amne.allSub'), String(events.length), '');
   for (const a of amnen) rad1(a.id, namnAv(a), t(a.beskrivning), ui('amne.count', { n: antal.get(a.id) }), prickar(a));
 
-  // Underrader: de gamla temana (data/teman.json) under det ämne de mest hör till; inget raderas. Turerna är kvar i sin egen ingång (se pull requesten).
-  const antalTema = id => rader.get(id)?.closest('li').querySelectorAll('.amne-tema').length ?? 0;
+  // Underrader: de gamla temana (data/teman.json) under det ämne de mest hör till, och turerna under det ämne data/amnen.json listar dem i (fältet turer;
+  // titlarna kommer ur turregistret som redan är laddat, ingen turfil läses). Inget raderas.
+  const underrad = (amneId, art, text, klass, id, namn) => {
+    const li = rader.get(amneId)?.closest('li');
+    if (!li) return;
+    let d = li.querySelector(`details[data-art="${art}"]`);
+    if (!d) { d = el('details', 'amne-under'); d.dataset.art = art; d.append(el('summary')); d.append(el('ul', 'amne-under-lista')); li.append(d); }
+    const u = el('li'); const b = el('button', klass, namn); b.type = 'button'; b.dataset[art] = id; u.append(b); d.querySelector('ul').append(u);
+    d.querySelector('summary').textContent = `${text} (${d.querySelectorAll('li').length})`;
+  };
   loadThemes().then(teman => {
-    for (const th of teman) {
-      const id = amneForTema(th, data.byId, amnen);
-      const li = rader.get(id)?.closest('li');
-      if (!li) continue;
-      let d = li.querySelector('details');
-      if (!d) { d = el('details', 'amne-under'); d.append(el('summary')); d.append(el('ul', 'amne-under-lista')); li.append(d); }
-      const u = el('li'); const b = el('button', 'amne-tema', t(th.name)); b.type = 'button'; b.dataset.tema = th.id; u.append(b); d.querySelector('ul').append(u);
-    }
-    for (const a of amnen) { const sm = rader.get(a.id)?.closest('li').querySelector('summary'); if (sm) sm.textContent = `${ui('amne.themes')} (${antalTema(a.id)})`; }
+    for (const th of teman) underrad(amneForTema(th, data.byId, amnen), 'tema', ui('amne.themes'), 'amne-tema', th.id, t(th.name));
   });
+  const turPost = new Map((app.tour?.entries ?? []).map(x => [x.id, x]));
+  for (const a of amnen) for (const id of a.turer ?? []) { const x = turPost.get(id); if (x) underrad(a.id, 'tur', ui('amne.tours'), 'amne-tur', id, t(x.title)); }
 
   // Alla läsare av tillståndet ritas om en gång per bildruta
   let aktivt = null, vantar = 0;
@@ -132,6 +134,8 @@ export async function createAmnenArk(app) {
     stangArk();
   };
   lista.addEventListener('click', e => {
+    const tur = e.target.closest('.amne-tur');
+    if (tur) { stangArk(); app.tour?.open(tur.dataset.tur, knapp); return; }
     const tema = e.target.closest('.amne-tema');
     if (tema) { stangArk(); app.startFocus?.(`theme:${tema.dataset.tema}`); return; }
     const v = e.target.closest('.amne-val');

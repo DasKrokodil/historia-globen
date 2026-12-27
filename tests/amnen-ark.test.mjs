@@ -30,3 +30,10 @@ test('iAmnetNara räknar händelser vars spann når in i fönstret', () => {
   assert.equal(iAmnetNara(ev, ['krig'], 100, 5), 1);
   assert.equal(iAmnetNara(ev, ['krig'], 100, 60), 2);
 });
+
+test('varje tur i turregistret ligger i exakt ett ämne (#5080) och bara i ämnen som finns', () => {
+  const index = JSON.parse(fs.readFileSync(new URL('../data/turer/index.json', import.meta.url), 'utf8'));
+  const lista = amnen.flatMap(a => a.turer ?? []);
+  assert.equal(new Set(lista).size, lista.length, 'en tur ligger i två ämnen');
+  assert.deepEqual([...lista].sort(), [...index.tours].sort());
+});

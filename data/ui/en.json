@@ -2510,6 +2510,7 @@
   "amne.nearNone": "No events in the subject near this year",
   "amne.goNearest": "Go to the nearest: {year}",
   "amne.themes": "Themes in the subject",
+  "amne.tours": "Tours in the subject",
   "amne.chosen": "Subject: {name}",
   "detail.sheetName": "Fact box",
   "detail.handle.closed": "{name}, collapsed. {action}, or use the up and down arrows.",

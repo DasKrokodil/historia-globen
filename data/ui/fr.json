@@ -2510,6 +2510,7 @@
   "amne.nearNone": "Aucun événement du domaine près de cette année",
   "amne.goNearest": "Aller au plus proche : {year}",
   "amne.themes": "Thèmes du domaine",
+  "amne.tours": "Visites du domaine",
   "amne.chosen": "Domaine : {name}",
   "detail.sheetName": "Fiche",
   "detail.handle.closed": "{name}, réduite. {action}, ou utilisez les flèches haut et bas.",

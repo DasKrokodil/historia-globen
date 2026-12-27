@@ -24,7 +24,8 @@
       "lager": [
         "areas"
       ],
-      "farg": "#efa536"
+      "farg": "#efa536",
+      "turer": ["inkariket-fall", "songhairikets-fall", "abbasidkalifatet-fall", "aztekriket-fall", "hanrikets-fall", "osmanska-riket-fall", "ming-fall", "vastroms-fall", "mongolvaldet-fall", "mogulriket-fall", "kungar-tro-och-riken", "tro-makt-och-fyra-stand", "vasa-och-varlden", "valfard-och-demokrati", "kolonierna", "vikingatiden-och-varlden", "tre-platser-1325"]
     },
     {
       "id": "krig",
@@ -48,7 +49,8 @@
       "lager": [
         "wars"
       ],
-      "farg": "#e5675a"
+      "farg": "#e5675a",
+      "turer": ["andra-varldskriget", "forsta-varldskriget", "forintelsen", "kalla-kriget"]
     },
     {
       "id": "tro",
@@ -97,7 +99,8 @@
       "lager": [
         "routes"
       ],
-      "farg": "#b6c56f"
+      "farg": "#b6c56f",
+      "turer": ["indiska-oceanens-handel", "stockholm-hansan-och-varlden", "over-stilla-havet", "tag-kanaler-och-emigranter"]
     },
     {
       "id": "manniskan",
@@ -123,7 +126,8 @@
       "lager": [
         "spread"
       ],
-      "farg": "#c2956f"
+      "farg": "#c2956f",
+      "turer": ["manniskans-vandring", "flykt-och-migration", "stenaldern-i-norden", "mammuten-och-pyramiden"]
     },
     {
       "id": "jorden",
@@ -170,7 +174,8 @@
         "kultur"
       ],
       "lager": [],
-      "farg": "#f4aac4"
+      "farg": "#f4aac4",
+      "turer": ["hur-vet-vi-det-har", "det-har-har-du-hort", "historiebruk-1911-1938", "vad-vet-vi-egentligen"]
     },
     {
       "id": "uppfinn",

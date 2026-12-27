@@ -6765,7 +6765,7 @@ body.prova-amnen .more-menu .menu-group { border-top: 0; margin: 0; }
 .amne-rad > * { pointer-events: auto; }
 .amne-knapp { align-self: flex-start; min-height: 44px; max-width: 100%; padding: 0 18px; box-sizing: border-box; background: var(--night-2); border: 1px solid var(--brass); border-radius: 22px; color: var(--parchment); font: 600 var(--fs-3, 16px)/1.2 var(--f-body); cursor: pointer; }
 .amne-knapp:hover { border-color: var(--brass-bright, var(--brass)); }
-.amne-knapp:focus-visible, .amne-val:focus-visible, .amne-tema:focus-visible, .amne-ark-stang:focus-visible, .amne-narmaste:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.amne-knapp:focus-visible, .amne-val:focus-visible, .amne-tema:focus-visible, .amne-tur:focus-visible, .amne-ark-stang:focus-visible, .amne-narmaste:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .amne-status { margin: 0; padding: 2px 4px; font: 400 var(--fs-2, 14px)/1.3 var(--f-body); color: var(--parchment); text-shadow: 0 1px 3px var(--night); }
 .amne-status[hidden] { display: none; }
 .amne-narmaste { min-height: 44px; margin-left: 6px; color: var(--brass); text-decoration: underline; cursor: pointer; background: none; border: 0; font: inherit; }
@@ -6788,4 +6788,7 @@ body.prova-amnen .ff-tab, body.prova-amnen .funfact { bottom: calc(var(--timebar
 .amne-under { margin: 2px 0 0 24px; font-size: var(--fs-2, 14px); }
 .amne-under summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--brass); }
 .amne-under-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.amne-tema { min-height: 44px; padding: 0 12px; background: none; border: 1px solid var(--line); border-radius: 22px; color: var(--parchment); font: inherit; cursor: pointer; }
+.amne-tema, .amne-tur { min-height: 44px; padding: 0 12px; background: none; border: 1px solid var(--line); border-radius: 22px; color: var(--parchment); font: inherit; cursor: pointer; }
+
+/* Turerna som underrader i ämnesarket (#5080): långa rubriker bryts på flera rader i stället för att bli en bred pill */
+.amne-tur { padding: 8px 12px; text-align: left; line-height: 1.3; }
