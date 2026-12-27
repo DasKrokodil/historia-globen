@@ -6800,3 +6800,6 @@ body.prova-amnen .ff-tab, body.prova-amnen .funfact { bottom: calc(var(--timebar
 @media (max-width: 760px) {
   .app:is(.ui-big, .ui-huge):not(.duk):not(.touring):not(.comparing) .year-big { font-size: 34px; }
 }
+
+/* Sök är en synlig toppknapp (#5073); i ämnesvyn ligger den inte också som första post i Meny (#5080) */
+body.prova-amnen #btn-focus { display: none !important; }
