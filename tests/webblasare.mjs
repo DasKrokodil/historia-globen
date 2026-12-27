@@ -32850,6 +32850,31 @@ async function runFaktarutaFel(browser) {
   return results;
 }
 
+// #5079 (F-15): årshopp utan nät ger ett synligt, översatt besked med Försök igen, aldrig "0 händelser" som enda svar
+async function runArshoppOffline(browser) {
+  const name = 'årshopp utan nät: synligt besked med Försök igen (inte "0 händelser"), och beskedet försvinner när nätet är tillbaka';
+  const context = await newTestContext(browser, { viewport: { width: 400, height: 800 }, locale: 'sv-SE' });
+  const page = await context.newPage();
+  try {
+    if (THREE_LOCAL) {
+      const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+      await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      await page.route(u => isFont(u.href), r => r.abort());
+    }
+    await page.goto(`${BASE}#y=-500`, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    await context.setOffline(true);
+    await page.evaluate(() => { location.hash = '#y=1914'; });
+    await page.waitForFunction(() => [...document.querySelectorAll('#data-fel .data-fel-rad')].some(r => /Årets händelser/.test(r.innerText) && r.querySelector('button.link-btn')), null, { timeout: T.step });
+    const text = await page.evaluate(() => document.getElementById('data-fel').innerText);
+    if (!/Årets händelser kunde inte läsas in/.test(text) || /0 händelser/.test(text)) return [{ name, ok: false, note: `fel besked: ${text.slice(0, 120)}` }];
+    await context.setOffline(false);
+    await page.evaluate(() => [...document.querySelectorAll('#data-fel .data-fel-rad')].find(r => /Årets händelser/.test(r.innerText)).querySelector('button.link-btn').click());
+    await page.waitForFunction(() => ![...document.querySelectorAll('#data-fel .data-fel-rad')].some(r => /Årets händelser/.test(r.innerText)), null, { timeout: T.step });
+    return [{ name, ok: true }];
+  } catch (e) { return [{ name, ok: false, note: String(e.message).split('\n')[0] }]; } finally { await context.close(); }
+}
+
 // #5050 (F-03, F-12): startfel ger ett översatt besked med Försök igen, aldrig "Laddar globen…" för evigt eller rå teknisk text
 async function runStartFel(browser) {
   const results = [];
@@ -33147,6 +33172,12 @@ try {
   console.log('\nfaktaruta vid fel');
   if (MED_AVSNITT && wanted('faktaruta vid fel')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('faktaruta vid fel') ? await runFaktarutaFel(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\nårshopp utan nät');
+  if (MED_AVSNITT && wanted('årshopp utan nät')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('årshopp utan nät') ? await runArshoppOffline(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }

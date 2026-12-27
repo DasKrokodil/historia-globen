@@ -2516,5 +2516,6 @@
   "detail.handle.half": "{name}, a media altura. {action}, o use las flechas arriba y abajo.",
   "detail.handle.full": "{name}, completa. {action}, o use las flechas arriba y abajo.",
   "detail.handle.more": "Toque para ver más",
-  "detail.handle.less": "Toque para reducirla"
+  "detail.handle.less": "Toque para reducirla",
+  "fel.year": "No se pudieron cargar los hechos de este año porque no se pudieron obtener. Compruebe su conexión e inténtelo de nuevo."
 }
