@@ -5,6 +5,7 @@ import { t, formatYear, needDetails } from '../model.js';
 import { ui, langAttr } from '../i18n.js';
 import { say } from './status.js';
 import * as A from '../amnen-hemvy.js';
+import { amneForTema } from '../amnen-ark-rules.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LONG_PRESS_MS = 600, LONG_PRESS_SLOP = 8;
@@ -122,6 +123,23 @@ export async function startaAmnen(ctx) {
     return [...iAmnet, ...andra];
   };
 
+  // Sök: de 22 handplockade temana står kvar i fliken Teman men märks med sitt ämne ("Ämne: Krig och konflikter"), så att de syns som underrader
+  // under ämnena (advokatens brott 7). Ämnet är det som flest av temats händelser ligger i (samma regel som i ämnesarket).
+  if (amnen.length) {
+    try {
+      const tr = await fetch('data/teman.json');
+      const teman = tr.ok ? (await tr.json()).themes ?? [] : [];
+      const perTema = new Map(teman.map(th => [`theme:${th.id}`, amneForTema(th, data.byId, amnen)]));
+      const markera = grupper => { for (const g of grupper) if (g.title === 'Teman') for (const it of g.items) {
+        const a = perTema.get(it.key);
+        if (a && !it._amneMarkerat) { it.sub = [ui('amnen.sok.tema', { namn: amneNamn(a) }), it.sub].filter(Boolean).join(' · '); it._amneMarkerat = true; }
+      } };
+      const sattGrupper = focusMenu.setGroups.bind(focusMenu);
+      focusMenu.setGroups = grupper => { sattGrupper(grupper); markera(focusMenu.groups); };
+      if (focusMenu.groups?.length) { markera(focusMenu.groups); focusMenu.render?.(); }
+    } catch (err) { console.warn('Ämnen: temana kunde inte märkas med ämne', err); }
+  }
+
   // Långt tryck på globen öppnar Samtidigt; den synliga knappen Samtidigt (btn-panel) är alternativet och finns alltid
   const duk = $('globe-canvas');
   let tryck = null;
@@ -133,6 +151,13 @@ export async function startaAmnen(ctx) {
   const avbryt = () => { if (tryck) { clearTimeout(tryck.timer); tryck = null; } };
   duk.addEventListener('pointerup', avbryt);
   duk.addEventListener('pointercancel', avbryt);
+  // Enter på globen öppnar Samtidigt (S6) när ingen plats i mitten har kort (js/controllers/places.js anropar kroken); har en plats kort gäller Enter kortet
+  ctx.app.ingenPlatsMedKort = () => {
+    if ($('panel').classList.contains('open') || $('btn-panel').getAttribute('aria-expanded') === 'true') return false;
+    $('btn-panel').click();
+    return true;
+  };
+
   duk.addEventListener('pointermove', ev => { if (tryck && Math.hypot(ev.clientX - tryck.x0, ev.clientY - tryck.y0) > LONG_PRESS_SLOP) avbryt(); });
 
   // Spela ämne: syns bara med ett valt ämne, startar aldrig av sig självt

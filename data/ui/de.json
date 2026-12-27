@@ -2466,6 +2466,7 @@
   "amnen.skiljer": "Die Quellen weichen voneinander ab",
   "amnen.andra": "Gleichzeitig in anderen Themen: {namn}",
   "amnen.sok.annat": "Anderes Thema: {namn}",
+  "amnen.sok.tema": "Thema: {namn}",
   "amnen.spela.start": "Thema abspielen",
   "amnen.spela.paus": "Pause",
   "amnen.spela.forts": "Weiter",

@@ -946,7 +946,7 @@ async function start() {
   // Ämnena, spår 2C (#5056): hemvy, källa på kortet, Sök som följer ämnet, Spela ämne. Bara ?prova=amnen
   if (isProva('amnen')) {
     startaAmnen({
-      $, data, ff, panel, focusMenu: app.focusMenu, timeline, globe, shared: sharedStart, buildIndex, visible: isVisibleReview,
+      app, $, data, ff, panel, focusMenu: app.focusMenu, timeline, globe, shared: sharedStart, buildIndex, visible: isVisibleReview,
       beskriv: e => [formatEventTime(e), t(e.place) || (isGlobal(e) ? ui('global.place') : '')].filter(Boolean).join(' · '),
       farg: e => CAT[e.category]?.color ?? 'var(--brass)',
       visaHandelse: e => app.focusMenu.onPick(`event:${e.id}`),

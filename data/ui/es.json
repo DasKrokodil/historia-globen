@@ -2466,6 +2466,7 @@
   "amnen.skiljer": "Las fuentes difieren",
   "amnen.andra": "A la vez en otros temas: {namn}",
   "amnen.sok.annat": "Otro tema: {namn}",
+  "amnen.sok.tema": "Tema: {namn}",
   "amnen.spela.start": "Reproducir el tema",
   "amnen.spela.paus": "Pausar",
   "amnen.spela.forts": "Continuar",
