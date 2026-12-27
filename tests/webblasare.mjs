@@ -3115,10 +3115,13 @@ async function run(browser, vp) {
       // Sök: fliken Teman, varje rad med ett tema har "Ämne: …" i raden under namnet
       await tp.evaluate(() => document.getElementById('btn-focus').click());
       await tp.locator('#focus-menu').waitFor({ state: 'visible', timeout: T.step });
-      await tp.locator('#focus-menu [data-tab="Teman"]').click();
-      await tp.waitForFunction(() => document.querySelectorAll('#focus-menu .layer-note').length > 0 && [...document.querySelectorAll('#focus-menu .layer-note')].some(n => n.textContent.startsWith('Ämne: ')), null, { timeout: T.step });
-      const utan = await tp.evaluate(() => [...document.querySelectorAll('#focus-menu [data-key^="theme:"]')].filter(b => !b.querySelector('.layer-note')?.textContent.startsWith('Ämne: ')).length);
-      if (utan > 3) throw new Error(`${utan} teman saknar ämne i Sök`);
+      // Flikarna är dolda sedan #5089 och temana ligger i gruppen Teman i träfflistan. Frågan "tema" (hela gruppen) märks inte med ämne (#5150): en fråga
+      // på ett temas namn gör det, och varje träffad temarad ska säga "Ämne: …".
+      for (const fraga of ['filosofi', 'himlen', 'musik']) {
+        await tp.fill('#focus-menu .focus-search', fraga);
+        await tp.waitForFunction(() => [...document.querySelectorAll('#focus-menu .focus-group')].filter(g => g.textContent.trim().startsWith('Teman')).some(g => [...g.querySelectorAll('.layer-note')].some(n => n.textContent.startsWith('Ämne: '))), null, { timeout: T.step })
+          .catch(() => { throw new Error(`temat "${fraga}" saknar ämne i Sök`); });
+      }
       // Omladdning: ämnet ur adressen (k= och l=) ger samma ämne i Spela ämne som i ämnesraden; kategorierna ensamma är Eget urval
       await ladda(`${BASE}?prova=amnen&lang=sv${hav}`);
       await tp.locator('#amne-knapp').click();
