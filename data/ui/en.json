@@ -2460,7 +2460,7 @@
   "prova.vasen.tale": "The story",
   "prova.vasen.origin": "Where it comes from",
   "prova.vasen.alt": "{name} as a 3D figure, an interpretation",
-  "amnen.hemvy.besked": "We start in {year}: a moment when two things were going on at the same time.",
+  "amnen.hemvy.besked": "We start around {year}: a moment when two things were going on at the same time.",
   "amnen.kallor.label": "Sources",
   "amnen.kallor.saknas": "source missing",
   "amnen.skiljer": "The sources differ",
