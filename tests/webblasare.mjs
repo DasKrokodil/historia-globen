@@ -3073,6 +3073,25 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Standardvyn (#5099): Tillbaka stänger sidopanelen och ångrar inte året', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      if (tp.viewportSize().width > 760) return; // i bred skärm står Samtidigt öppen från start och har ingen Tillbaka-post (beslutet 2026-12-27)
+      await tp.goto(`${BASE}?lang=sv#y=1325`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      await tp.locator('.step[data-step="1"]').click();
+      await tp.waitForFunction(() => location.hash.includes('y=1326'), null, { timeout: T.step });
+      await tp.evaluate(() => document.getElementById('btn-panel').click());
+      await tp.waitForFunction(() => document.getElementById('btn-panel').getAttribute('aria-expanded') === 'true', null, { timeout: T.step });
+      await tp.goBack();
+      await tp.waitForFunction(() => document.getElementById('btn-panel').getAttribute('aria-expanded') !== 'true', null, { timeout: T.step });
+      await tp.waitForTimeout(400);
+      const hash = await tp.evaluate(() => location.hash);
+      if (!hash.includes('y=1326')) throw new Error(`Tillbaka ångrade året: ${hash}`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget teman (#4611): med ?prova=teman vrids globen till temats händelse vid Nästa och Föregående', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
