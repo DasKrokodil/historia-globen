@@ -46,6 +46,7 @@ import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { list, urval, bredder, ALLTID } from './urval.mjs';
 import { skapaAbortWatch, ABORTED_FETCH, textifyConsoleErrors, tystaOfarligaSidfel } from './avbrutna-hamtningar.mjs';
 import { kontrast, blanda } from './farg-berakning.mjs';
@@ -97,6 +98,7 @@ const timelineBounds = page => page.evaluate(async () => {
   return { min: MIN_YEAR, max: MAX_YEAR };
 });
 // Gamla ytor i nya sidans tid (#5127): namnen i tests/gamla-ytor.json (hela namn, eller början på ett namn) körs mot ?vy=dagens.
+const KALLTRAD = fileURLToPath(new URL('..', import.meta.url)); // repots rot (källträdet), för filer som dev-bygget har men CI:s bygge saknar
 const GAMLA_YTOR = JSON.parse(fs.readFileSync(new URL('./gamla-ytor.json', import.meta.url), 'utf8'));
 const GAMLA_NAMN = new Set(GAMLA_YTOR.namn);
 export const arGammalYta = namn => process.env.VY === 'dagens' || GAMLA_NAMN.has(namn) || (GAMLA_YTOR.borjar.some(b => namn.startsWith(b)) && !GAMLA_YTOR.utom.some(u => namn.startsWith(u)));
@@ -348,6 +350,16 @@ async function newTestContext(browser, opts) {
   // Sviten kör därför som dev-bygget: js/prova-bygge.js ersätts med PROVLAGE = true. Kontroller som provar gamla ytor (Lager, Teman, stegknappar, Karta-gruppen
   // m.fl.; tests/gamla-ytor.json) får dessutom ?vy=dagens satt av samma modul innan prova.js läser adressen. Beslutet tas när sidan begär filen, så det följer
   // den kontroll som körs. PROVLAGE=av kör som produktionsbygget (inget provläge); VY=dagens tvingar gamla läget för alla kontroller.
+  // CI:s bygge (scripts/build-site.sh utan INKLUDERA_PROVLAGE) har inte filerna som bara dev-bygget kopierar (provläget Väsen: data/prova-vasen.json, bilderna, spel.html).
+  // Saknas en av dem i bygget (404) hämtas den ur källträdet, så att sviten ser samma filer som dev-bygget (#5127).
+  if (process.env.PROVLAGE !== 'av') await c.route(u => /\/(data\/prova-vasen\.json|images\/(vasen|resa)\/[^/]+\.webp|spel\.html|css\/spel\.css)$/.test(u.pathname), async r => {
+    const svar = await r.fetch().catch(() => null);
+    if (svar && svar.status() !== 404) return r.fulfill({ response: svar });
+    const fil = path.join(KALLTRAD, new URL(r.request().url()).pathname.replace(/^\//, ''));
+    if (!fs.existsSync(fil)) return svar ? r.fulfill({ response: svar }) : r.abort();
+    const typ = { '.json': 'application/json', '.webp': 'image/webp', '.html': 'text/html; charset=utf-8', '.css': 'text/css' }[path.extname(fil)];
+    return r.fulfill({ status: 200, contentType: typ, body: fs.readFileSync(fil) });
+  });
   if (process.env.PROVLAGE !== 'av') await c.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
   // Förslagsformuläret laddar Cloudflare Turnstile när det öppnas. Provsidorna når inte Cloudflare på riktigt: widgeten fick 400 gång på gång och
   // de felen syntes i konsolkontrollen under alla kontroller som körde efteråt i samma kontext. Ingen kontroll prövar Turnstile självt (det görs i
