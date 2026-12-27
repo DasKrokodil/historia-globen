@@ -213,7 +213,7 @@ export function createAddress(app) {
     if (!force && !newTour && !timeline.playing && hash !== seenHash) { seenHash = hash; return; }
     const url = `${location.pathname}${search()}${hash}`;
     if (newTour || push || isNewStep(written, cur, { playing: timeline.playing })) history.pushState(null, '', url);
-    else history.replaceState(null, '', url);
+    else history.replaceState(history.state, '', url); // history.state kvar: Tillbaka-markeringen (js/controllers/back.js) skrivs inte över
     written = cur; writtenHash = seenHash = hash;
   }
 
@@ -221,7 +221,8 @@ export function createAddress(app) {
   async function start({ read = true } = {}) {
     // Bakåt, Framåt och en ändrad hash lyssnas på före startens egen inställning: ett fokus i länken kan ta tid att
     // ladda, och en vy som byts under tiden ska gälla (fyndet från #888 i #893)
-    addEventListener('popstate', async () => {
+    addEventListener('popstate', async ev => {
+      if (app.back?.consume(ev)) return; // Tillbaka stängde en yta (js/controllers/back.js, #5074): vyn läses inte in igen
       // Turen och lektionsläget först, sedan elevuppdraget: i en lektion (#795) avgör låset om jakten får börja, och
       // Bakåt ut ur lektionen ska kunna öppna jakten igen
       const followMission = () => {

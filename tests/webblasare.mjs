@@ -32906,6 +32906,44 @@ async function runFaktarutaFel(browser) {
   return results;
 }
 
+// #5074 (fas 2 nr 1): Tillbaka stänger översta ytan i stället för att byta vy; adressen är oförändrad och nästa Tillbaka går till föregående vy
+async function runTillbakaYta(browser) {
+  const results = [];
+  const name = 'Tillbaka stänger den öppna ytan och lämnar vyn och adressen orörda, och nästa Tillbaka går till föregående vy (#5074)';
+  const context = await newTestContext(browser, { viewport: { width: 1280, height: 800 }, locale: 'sv-SE' });
+  const page = await context.newPage();
+  if (THREE_LOCAL) {
+    const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+    await page.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+    await page.route(u => isFont(u.href), r => r.abort());
+  }
+  try {
+    await page.goto(`${BASE}#y=1066`, { waitUntil: 'domcontentloaded', timeout: T.load });
+    await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+    await page.evaluate(() => { history.pushState(null, '', '#y=1200'); window.dispatchEvent(new PopStateEvent('popstate')); }); // en tidigare vy att gå tillbaka till
+    await page.waitForTimeout(900);
+    const hash0 = await page.evaluate(() => location.hash);
+    await page.evaluate(() => document.getElementById('btn-help').click());
+    await page.waitForSelector('#help:not([hidden])', { timeout: T.step });
+    const len1 = await page.evaluate(() => history.length);
+    await page.goBack();
+    await page.waitForSelector('#help', { state: 'hidden', timeout: T.step });
+    const after = await page.evaluate(() => ({ hash: location.hash, len: history.length }));
+    if (after.hash !== hash0) throw new Error(`adressen ändrades av Tillbaka: ${hash0} blev ${after.hash}`);
+    // Stängd med krysset: ingen död post ska vara kvar
+    await page.evaluate(() => document.getElementById('btn-help').click());
+    await page.waitForSelector('#help:not([hidden])', { timeout: T.step });
+    await page.click('#help-close');
+    await page.waitForSelector('#help', { state: 'hidden', timeout: T.step });
+    await page.waitForTimeout(500);
+    await page.goBack();
+    await page.waitForFunction(() => location.hash !== '#y=1200', null, { timeout: T.step });
+    if (len1 < 1) throw new Error('ingen historik');
+    results.push({ name, ok: true });
+  } catch (e) { results.push({ name, ok: false, note: String(e.message).split('\n')[0] }); } finally { await context.close(); }
+  return results;
+}
+
 // #5079 (F-15): årshopp utan nät ger ett synligt, översatt besked med Försök igen, aldrig "0 händelser" som enda svar
 async function runArshoppOffline(browser) {
   const name = 'årshopp utan nät: synligt besked med Försök igen (inte "0 händelser"), och beskedet försvinner när nätet är tillbaka';
@@ -33228,6 +33266,12 @@ try {
   console.log('\nfaktaruta vid fel');
   if (MED_AVSNITT && wanted('faktaruta vid fel')) matched++; else skipped++;
   for (const r of MED_AVSNITT && wanted('faktaruta vid fel') ? await runFaktarutaFel(browser) : []) {
+    if (!r.ok) failed++;
+    console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
+  }
+  console.log('\nTillbaka stänger ytan');
+  if (MED_AVSNITT && wanted('Tillbaka stänger ytan')) matched++; else skipped++;
+  for (const r of MED_AVSNITT && wanted('Tillbaka stänger ytan') ? await runTillbakaYta(browser) : []) {
     if (!r.ok) failed++;
     console.log(`  ${r.ok ? 'OK  ' : 'FEL '} ${r.name}${r.note ? `: ${r.note}` : ''}`);
   }
