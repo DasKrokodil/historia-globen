@@ -6847,5 +6847,17 @@ body.prova-amnen .focus-clear { min-height: 44px; min-width: 44px; font-size: 12
 body.prova-amnen .focus-active-text { font-size: 12px; }
 body.prova-amnen :is(.jump-go, #fb-cancel) { min-height: 44px; min-width: 44px; }
 
+/* Provlägesnotisen (#5099, UX-fynd 8, F-20; bara dev) täcker inte längre en etikett på globen: genomskinlig bakgrund och trycket går igenom, bara Stäng av tar emot tryck */
+.prova-note { background: rgba(8, 14, 28, .55); pointer-events: none; }
+.prova-note .prova-off { pointer-events: auto; }
 /* Startfelet (#5099): Försök igen är en tryckyta på minst 44 px */
 .loading-fel .chip-btn { min-height: 44px; min-width: 44px; padding: 12px 20px; font-size: var(--fs-3, 16px); }
+
+/* Tryckytor på minst 44 px i standardvyn (#5099, UX-fynd 10): källraden under datumet, Skicka förslag och Avbryt, Gå och årsfältet i Hoppa till år.
+   (i)-knappen har redan en osynlig yta på 44 px (.review-info::after) och rörs inte. */
+.detail-card .detail-source-row { display: flex; align-items: center; min-height: 44px; margin: 0 0 2px; padding: 0; }
+.fb-submit { min-height: 44px; }
+.fb-actions .link-btn { min-height: 44px; padding: 4px 10px; }
+.jump-input { height: 44px; }
+.jump-go { min-height: 44px; }
+.range-actions .jump-go { min-height: 44px; }
