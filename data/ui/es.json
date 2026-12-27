@@ -2457,6 +2457,8 @@
   "animation.figure.dimple-pot": "La figura es una vasija de tipo Urewe, de la zona del lago Victoria. El vínculo con las lenguas bantúes es una interpretación, y la vasija no representa a todas las personas que las hablaban.",
   "prova.relief.on": "Montañas actuales: sí",
   "prova.relief.off": "Montañas actuales: no",
+  "prova.relief.warn": "Relieve actual (modo de prueba): relieve sombreado a partir de datos de elevación modernos, Natural Earth, no el paisaje del año mostrado. No se ven los casquetes glaciares de las glaciaciones.",
+  "sources.relief": "Relieve actual",
   "prova.vasen.title": "Criaturas",
   "prova.vasen.open": "Ver la lista de criaturas",
   "prova.vasen.intro": "Criaturas del folclore y las leyendas. Son relatos, no acontecimientos. Las figuras son interpretaciones. Acerca el mapa para ver más donde están muy juntos.",
