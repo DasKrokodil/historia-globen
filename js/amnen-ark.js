@@ -3,7 +3,7 @@
 // förvalen: panel.setFilters, så att adressen (k=) och gamla länkar är oförändrade. Ämnet flyttar aldrig tiden: raden under knappen säger hur många
 // händelser ämnet har nära det här året, och "Gå till närmaste" är ett eget val. De 22 gamla temana ligger som underrader i det ämne de mest hör till.
 // Utan provläget hämtas inte ens modulen. Rena delar: js/amnen-ark-rules.js.
-import { CATEGORIES, CAT, t, formatYear, isVisibleReview, loadThemes } from './model.js';
+import { CATEGORIES, CAT, t, formatYear, isVisibleReview, loadThemes, pluralUi } from './model.js';
 import { ui, LANG_INFO } from './i18n.js';
 import { say } from './ui/status.js';
 import { parseAmnen, aktivtAmne, tillampaAmne, styrdaLager, antalPerAmne } from './amnen.js'; // spår 2A (#5054): datan och härledningen
@@ -77,7 +77,7 @@ export async function createAmnenArk(app) {
     return li;
   };
   rad1('alla', ui('amne.all'), ui('amne.allSub'), String(events.length), '');
-  for (const a of amnen) rad1(a.id, namnAv(a), t(a.beskrivning), ui('amne.count', { n: antal.get(a.id) }), prickar(a));
+  for (const a of amnen) rad1(a.id, namnAv(a), t(a.beskrivning), pluralUi('amne.count', antal.get(a.id)), prickar(a));
 
   // Underrader: de gamla temana (data/teman.json) under det ämne de mest hör till, och turerna under det ämne data/amnen.json listar dem i (fältet turer;
   // titlarna kommer ur turregistret som redan är laddat, ingen turfil läses). Inget raderas.
@@ -113,7 +113,7 @@ export async function createAmnenArk(app) {
     const ar = Math.round(timeline.year);
     const fonster = Math.max(1, timeline.windowYears(ar));
     const n = iAmnetNara(events, a.kategorier, ar, fonster);
-    if (n > 0) { nara.textContent = ui('amne.nearby', { n }); return; }
+    if (n > 0) { nara.textContent = pluralUi('amne.nearby', n); return; }
     nara.textContent = ui('amne.nearNone');
     const dit = narmasteAr(events, a.kategorier, ar);
     if (dit != null) { narmaste.hidden = false; narmaste.textContent = ui('amne.goNearest', { year: formatYear(dit) }); narmaste.dataset.ar = String(dit); }
