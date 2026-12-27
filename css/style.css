@@ -6823,3 +6823,6 @@ body.prova-amnen .lang-wrap { display: contents; }
 body.prova-amnen #btn-lang { display: none !important; }
 body.prova-amnen .lang-menu { position: fixed; top: 56px; right: 16px; left: auto; z-index: var(--z-meny, 60); }
 body.prova-amnen #menu-big-text[aria-pressed="true"] { border-color: var(--brass); }
+
+/* Stor text på 400 px (#5099, UX-fynd 16): "1300-TALET" bryts inte vid bindestrecket, raden tar den bredd texten behöver (inom sidhuvudets bredd) */
+.app:is(.ui-big, .ui-huge):not(.duk) .masthead .segment-note { width: max-content; max-width: 100%; }
