@@ -6915,3 +6915,7 @@ body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot .revi
 
 /* Granskning 2026-12-28, fynd 15: Presentationsläget gör faktatexten på korten större (sista bänken), inte bara knapparna */
 .presentation-mode :is(.funfact .ff-text, .detail p) { font-size: 20px; line-height: 1.45; }
+
+/* Granskning 2026-12-28, fynd 7: källraden stod tre gånger i faktakortet (överst, i "Källor och osäkerhet" och som länken "Källor" längst ned). På nya sidan står den
+   bara i det hopfällbara avsnittet "Källor och osäkerhet"; raden överst och länken längst ned döljs (kvar i koden och i gamla läget). */
+body.prova-amnen .detail :is(button.detail-source-row, .detail-foot-sources) { display: none; }
