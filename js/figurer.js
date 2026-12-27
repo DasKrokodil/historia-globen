@@ -12,6 +12,7 @@ import { THREE, R, latLonToVec3 } from './globe.js';
 import { MINNEN } from './figurer-minnen.js';
 import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { ui } from './i18n.js';
+import { provaRad } from './prova.js';
 import { FARDER, vasa } from './figurer-farder.js';
 import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
 import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
@@ -252,7 +253,7 @@ export function createFigurer(app, { bara = null } = {}) {
   let foljer = false, foljd = '', bagar = '';
 
   // ---------- Raden i provmärkningen: Illustration och Följ skeppet ----------
-  const rad = document.getElementById('prova-note');
+  const rad = provaRad(); // raden under årtalet; utan provläge utan text (uppflyttat område, #5127)
   const info = document.createElement('span');
   info.className = 'prova-figur-info';
   info.textContent = ui('prova.figurer.note');
