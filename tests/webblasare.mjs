@@ -3115,10 +3115,13 @@ async function run(browser, vp) {
       // Sök: fliken Teman, varje rad med ett tema har "Ämne: …" i raden under namnet
       await tp.evaluate(() => document.getElementById('btn-focus').click());
       await tp.locator('#focus-menu').waitFor({ state: 'visible', timeout: T.step });
-      await tp.locator('#focus-menu [data-tab="Teman"]').click();
-      await tp.waitForFunction(() => document.querySelectorAll('#focus-menu .layer-note').length > 0 && [...document.querySelectorAll('#focus-menu .layer-note')].some(n => n.textContent.startsWith('Ämne: ')), null, { timeout: T.step });
-      const utan = await tp.evaluate(() => [...document.querySelectorAll('#focus-menu [data-key^="theme:"]')].filter(b => !b.querySelector('.layer-note')?.textContent.startsWith('Ämne: ')).length);
-      if (utan > 3) throw new Error(`${utan} teman saknar ämne i Sök`);
+      // Flikarna är dolda sedan #5089 och temana ligger i gruppen Teman i träfflistan. Frågan "tema" (hela gruppen) märktes inte med ämne första gången
+      // (#5150); varje träffad temarad ska säga "Ämne: …", både för hela gruppen och för ett temas namn.
+      for (const fraga of ['tema', 'filosofi', 'himlen', 'musik']) {
+        await tp.fill('#focus-menu .focus-search', fraga);
+        await tp.waitForFunction(() => [...document.querySelectorAll('#focus-menu .focus-group')].filter(g => g.textContent.trim().startsWith('Teman')).some(g => [...g.querySelectorAll('.layer-note')].some(n => n.textContent.startsWith('Ämne: '))), null, { timeout: T.step })
+          .catch(() => { throw new Error(`temat "${fraga}" saknar ämne i Sök`); });
+      }
       // Omladdning: ämnet ur adressen (k= och l=) ger samma ämne i Spela ämne som i ämnesraden; kategorierna ensamma är Eget urval
       await ladda(`${BASE}?prova=amnen&lang=sv${hav}`);
       await tp.locator('#amne-knapp').click();
@@ -32907,7 +32910,7 @@ async function run(browser, vp) {
     await tp.goto('about:blank');
     await tp.goto(`${BASE}${sok}&lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
     await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
-    await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
+    if (!hash.includes('f=')) await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step }); // medan något följs är knappen dold (#5150)
     await tp.waitForTimeout(1200);
     return { tp, tctx, errs };
   };
@@ -32995,6 +32998,34 @@ async function run(browser, vp) {
       } finally { await tctx.close(); }
     }
     return out.join(', ');
+  });
+
+  await check('Ämnesvyn (#5150): Sök i toppraden är minst 44 px bred på 400 px, och ämnesknappen ligger inte under fokusfältet medan ett rike följs', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv de två storlekarna)';
+    const out = [];
+    for (const [width, height] of [[400, 800], [800, 360]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?prova=amnen', '#y=1200&f=empire:khmerriket');
+      try {
+        const sok = await tp.locator('#btn-search').boundingBox();
+        if (!sok || sok.width < 43.5 || sok.height < 43.5) throw new Error(`${width} × ${height}: Sök i toppraden är ${sok && Math.round(sok.width)} × ${sok && Math.round(sok.height)} px, kravet är 44 × 44`);
+        // medan Khmerriket följs täcker inget ämnesknappen: den är dold, så att fokusfältet och Stater och områden inte ligger över den
+        const synlig = await tp.locator('#amne-knapp').isVisible();
+        if (synlig) {
+          const r = await tp.locator('#amne-knapp').boundingBox();
+          const traff = await tp.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('#amne-knapp') != null, { x: r.x + r.width / 2, y: r.y + r.height / 2 });
+          if (!traff) throw new Error(`${width} × ${height}: ämnesknappen syns men något ligger över den mitt på knappen`);
+        }
+        // lämnar man Följ är knappen tillbaka och går att trycka på
+        await tp.locator('#focus-exit').click();
+        await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
+        const r2 = await tp.locator('#amne-knapp').boundingBox();
+        const traff2 = await tp.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('#amne-knapp') != null, { x: r2.x + r2.width / 2, y: r2.y + r2.height / 2 });
+        if (!traff2) throw new Error(`${width} × ${height}: ämnesknappen tar inte trycket efter Lämna Följ`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} × ${height}: Sök ${Math.round(sok.width)} px, knappen ${synlig ? 'synlig och oövertäckt' : 'dold'} under Följ, tillbaka efter Lämna`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
   });
 
   for (const m of pageWatch.settle()) errors.push(`sidfel: ${m}`);
