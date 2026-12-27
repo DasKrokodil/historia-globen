@@ -1,0 +1,128 @@
+{
+ "slaget-vid-marathon": {
+  "titel": "Slaget vid Marathon",
+  "text": "Enligt artikeln hade ett nederlag vid Marathon inneburit Atens fullständiga nederlag, eftersom ingen annan atensk armé fanns, och atenarna var troligen i underläge med minst två mot en.",
+  "kallor": [
+   {
+    "titel": "Battle of Marathon – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Marathon"
+   }
+  ],
+  "roster": [
+   [
+    "Artikeln",
+    "Ett nederlag vid Marathon hade inneburit Atens fullständiga nederlag, eftersom ingen annan atensk armé fanns, och atenarna var troligen i underläge med minst två mot en."
+   ]
+  ],
+  "villkor": [
+   [
+    "Ett nederlag vid Marathon",
+    "Atens fullständiga nederlag"
+   ]
+  ],
+  "vem": ""
+ },
+ "slaget-vid-salamis": {
+  "titel": "Slaget vid Salamis",
+  "text": "Enligt artikeln behövde Xerxes förstöra den allierade flottan för att kunna kringgå försvaret vid Korinthiska näset; lyckades det hade han goda utsikter att tvinga Grekland att ge upp, men undgick grekerna förstörelse kunde de i praktiken stoppa invasionen.",
+  "kallor": [
+   {
+    "titel": "Battle of Salamis – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Salamis"
+   }
+  ],
+  "roster": [
+   [
+    "Artikeln",
+    "Xerxes behövde förstöra den allierade flottan för att kunna kringgå försvaret vid Korinthiska näset; lyckades det hade han goda utsikter att tvinga Grekland att ge upp, men undgick grekerna förstörelse kunde de i praktiken stoppa invasionen."
+   ]
+  ],
+  "villkor": [
+   [
+    "Förstöra den allierade flottan",
+    "goda utsikter att tvinga Grekland att ge upp"
+   ],
+   [
+    "Undgick grekerna förstörelse",
+    "kunde de i praktiken stoppa invasionen"
+   ]
+  ],
+  "vem": ""
+ },
+ "slaget-vid-waterloo": {
+  "titel": "Slaget vid Waterloo",
+  "text": "Enligt artikeln anser Roger Parkinson att det är svårt att se hur Wellington kunde ha undvikit nederlag utan preussarna, medan Clausewitz menade att slaget, om Napoleon hade anfallit på morgonen, sannolikt hade avgjorts innan preussarna kom.",
+  "kallor": [
+   {
+    "titel": "Battle of Waterloo – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+   }
+  ],
+  "roster": [
+   [
+    "Roger Parkinson",
+    "anser att det är svårt att se hur Wellington kunde ha undvikit nederlag utan preussarna."
+   ],
+   [
+    "Clausewitz",
+    "menade att slaget, om Napoleon hade anfallit på morgonen, sannolikt hade avgjorts innan preussarna kom."
+   ]
+  ],
+  "villkor": [
+   [
+    "Utan preussarna",
+    "svårt att se hur Wellington kunde ha undvikit nederlag"
+   ],
+   [
+    "Om Napoleon hade anfallit på morgonen",
+    "sannolikt avgjorts innan preussarna kom"
+   ]
+  ],
+  "vem": "Roger Parkinson och Clausewitz"
+ },
+ "slaget-vid-adwa": {
+  "titel": "Etiopien besegrar Italien vid Adwa",
+  "text": "Enligt artikeln kunde den etiopiska armén, som beskrivs som nästan slut på krafter, inte fortsätta kriget i Eritrea efter slaget, och historikern Carlo Conti Rossini menade att etiopierna skulle ha besegrats om kriget hade pågått två veckor till.",
+  "kallor": [
+   {
+    "titel": "Battle of Adwa – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Adwa"
+   }
+  ],
+  "roster": [
+   [
+    "Artikeln",
+    "Den etiopiska armén, som beskrivs som nästan slut på krafter, kunde inte fortsätta kriget i Eritrea efter slaget."
+   ],
+   [
+    "Historikern Carlo Conti Rossini",
+    "menade att etiopierna skulle ha besegrats om kriget hade pågått två veckor till."
+   ]
+  ],
+  "villkor": [
+   [
+    "Om kriget hade pågått två veckor till",
+    "etiopierna skulle ha besegrats"
+   ]
+  ],
+  "vem": "Carlo Conti Rossini"
+ },
+ "kubakrisen": {
+  "titel": "Kubakrisen",
+  "text": "Enligt artikeln skrev Graham Allison 2012 att president Kennedy under krisen bedömde risken för att det skulle eskalera till krig som mellan en på tre och fifty-fifty.",
+  "kallor": [
+   {
+    "titel": "Cuban Missile Crisis – Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis"
+   }
+  ],
+  "roster": [
+   [
+    "Graham Allison, 2012",
+    "skrev att president Kennedy under krisen bedömde risken för att det skulle eskalera till krig som mellan en på tre och fifty-fifty."
+   ]
+  ],
+  "villkor": [],
+  "vem": "Graham Allison, 2012"
+ }
+}

@@ -1,0 +1,363 @@
+{
+ "nyckel": "revisor-fas4",
+ "fas": 4,
+ "datum": "2026-12-26",
+ "roll": "revisor",
+ "inget_rattat": true,
+ "metod": "Egen Playwright/Chromium (programvaru-GL, sv-SE, tom cache), mobil 400x800 touch och dator 1280x800, egen server port 8874 (stoppad). UPPMÄTT/SETT/LÄST/GISSAT. MB i decimal (1e6 byte) för jämförelse med dagens 10,86; k3 anger MiB.",
+ "dagens_sajt_min_mating": {
+  "kontroller_mobil": 33,
+  "mb": 10.86,
+  "stammer_med_fas0": true,
+  "tryck_9_4_4": "ej omkört"
+ },
+ "huvudfynd": [
+  "k2: dragning på ratten kastar ReferenceError RAD is not defined (touch och mus); ratten vrids bara med tangentbord/mushjul. Byggarens vridtag är tangentbordskörda. Tema från start till slut omöjligt på telefon.",
+  "k3: scenens laddvikt för låg: +4,25 MB mättes före land-10m.json (4,91 MiB) hunnit ladda; verkligt +8,95 MiB (Hastings) och +8,87 MiB (två scener).",
+  "k2 och k3: scenmotorn hämtar om sex filer; k2:s 17,86 MB är unika adresser, faktisk överföring 25,2 MB i min körning (GISSAT för produktion).",
+  "k1: Cannae visar 'två källor stämmer' i bild medan 'Källorna skiljer sig' ligger utanför bild (H3 ej uppfyllt).",
+  "k1: tema från startläget (2550 f.Kr.) ger tom glob; byggarens 2 tryck mättes efter att året satts till 1066 med skript."
+ ],
+ "tabell": {
+  "k1-forsiktig-med-figurer": [
+   {
+    "matt": "kontroller start mobil",
+    "egen": "7 (0 under 44 px)",
+    "min": "7 (8 med canvas), 0 under 44 px; 320x568: 7; 844x390: 8",
+    "stammer": "ja"
+   },
+   {
+    "matt": "kontroller start dator",
+    "egen": 13,
+    "min": "13",
+    "stammer": "ja"
+   },
+   {
+    "matt": "tryck Hastings med källa",
+    "egen": "4 (Domstolen 5)",
+    "min": "4 enligt fas 0-regeln; fokus hamnar inte i sökfältet så 5 på riktig telefon",
+    "stammer": "ja, med reservation"
+   },
+   {
+    "matt": "tryck samtidighet",
+    "egen": "0 text / 2 källrader (Domstolen 4)",
+    "min": "0 text; efter 1 tryck är källraderna utanför kortets synliga del (SETT), 2 tryck till källa",
+    "stammer": "ja; bryter källa inom ett tryck på hemkortet"
+   },
+   {
+    "matt": "tryck tema",
+    "egen": "2",
+    "min": "2 men tom glob från startläget; Spela tema ej byggt",
+    "stammer": "delvis"
+   },
+   {
+    "matt": "fri yta mobil",
+    "egen": "58 % (dagens 53,4)",
+    "min": "58,1 % (dagens 53,8)",
+    "stammer": "ja"
+   },
+   {
+    "matt": "MB start",
+    "egen": "13,26 (Domstolen 10,9)",
+    "min": "13,36 MB (12,74 MiB)",
+    "stammer": "ja; Domstolens 10,9 gäller basen"
+   },
+   {
+    "matt": "MB efter Hastings och scen",
+    "egen": 28.07,
+    "min": 28.15,
+    "stammer": "ja"
+   },
+   {
+    "matt": "konsolfel",
+    "egen": 0,
+    "min": 0,
+    "stammer": "ja"
+   },
+   {
+    "matt": "sidoscroll",
+    "egen": 0,
+    "min": "0 vid 400x800, 320x568, 844x390",
+    "stammer": "ja"
+   },
+   {
+    "matt": "figurer/animationer",
+    "egen": "synliga på globen, i faktarutan, samtidighetsscen",
+    "min": "SETT och körda; ej byggt: två scener, Spela tema, scen finns, Platt vy",
+    "stammer": "ja, 2 av 5 platser"
+   },
+   {
+    "matt": "antal i temaarket",
+    "egen": "4 364 / Jorden 504",
+    "min": "datan 4 365 / Jorden 505",
+    "stammer": "nej, en händelse"
+   }
+  ],
+  "k2-foremalet-med-klotet": [
+   {
+    "matt": "kontroller start mobil",
+    "egen": "6 (5 utan Spela ögonblick) (Domstolen 4)",
+    "min": "6, alla minst 44 px; 320x568 och 844x390: 6",
+    "stammer": "ja; Domstolens 4 gäller p6"
+   },
+   {
+    "matt": "tryck Hastings",
+    "egen": "2 + 3 vridtag (vred); 2 + text (Sök); 1 + text (år)",
+    "min": "Sök 2 + text, källa i bild utan tryck; vred stämmer med tangentbord men fungerar inte med finger",
+    "stammer": "delvis"
+   },
+   {
+    "matt": "tryck samtidighet",
+    "egen": 0,
+    "min": 0,
+    "stammer": "ja"
+   },
+   {
+    "matt": "tryck tema",
+    "egen": "2 tryck, 2 vridtag, 6 vridsteg",
+    "min": "2 tryck, 2 vridtag med tangentbord; vridsteg 20 (5+15); 30 kort, 0 utan källa; omöjligt med finger",
+    "stammer": "delvis; vridsteg stämde inte"
+   },
+   {
+    "matt": "fri yta mobil",
+    "egen": "83,9 % (1 minus panel)",
+    "min": "panel 16,1 % => 83,9; klotet 14,6 % av ytan",
+    "stammer": "ja men säger lite"
+   },
+   {
+    "matt": "MB start",
+    "egen": 8.82,
+    "min": "8,83 MB (8,42 MiB)",
+    "stammer": "ja"
+   },
+   {
+    "matt": "MB efter Hastings",
+    "egen": 9.5,
+    "min": 9.5,
+    "stammer": "ja"
+   },
+   {
+    "matt": "MB efter Hastings med scen",
+    "egen": "17,86 (+8,4)",
+    "min": "17,86 unika adresser; faktisk överföring 25,2 MB (+15,7)",
+    "stammer": "ja som mått"
+   },
+   {
+    "matt": "konsolfel",
+    "egen": 0,
+    "min": "0 vanligt; 19 sidfel RAD is not defined per dragförsök",
+    "stammer": "nej (drag)"
+   },
+   {
+    "matt": "sidoscroll",
+    "egen": 0,
+    "min": "0 vid 400, 320, 844x390",
+    "stammer": "ja"
+   },
+   {
+    "matt": "tangentbord",
+    "egen": "Tab-ordning, Enter/Esc för scen",
+    "min": "stämmer; Esc stänger scen och fokus tillbaka (ej provat av byggaren); mushjul över kortet vrider ratten i stället för att rulla",
+    "stammer": "ja + nytt fynd"
+   },
+   {
+    "matt": "figurer/animationer",
+    "egen": "körs på riktigt på sidoskärmen",
+    "min": "SETT och körda (pyramid stilla, Hastings animation); ej byggt: samtidighetsscen, Spela temat, förvarning",
+    "stammer": "ja, 1 av 3 platser"
+   }
+  ],
+  "k3-tidskriften-med-scener": [
+   {
+    "matt": "kontroller start mobil",
+    "egen": 4,
+    "min": "4, 0 under 44 px; 320x568: 2 i bild",
+    "stammer": "ja"
+   },
+   {
+    "matt": "tryck Hastings",
+    "egen": "2 + skrivning, källa 1,65 skärmhöjder ned",
+    "min": "2 + skrivning; källor y 1347 (1,68 skärmhöjder); Wikidata-länk till startsidan",
+    "stammer": "ja"
+   },
+   {
+    "matt": "tryck samtidighet",
+    "egen": 1,
+    "min": "1; källrad y 344/389 på första skärmen",
+    "stammer": "ja"
+   },
+   {
+    "matt": "tryck tema",
+    "egen": "1 (aktuellt), 2 (annat)",
+    "min": "1: 30 kort, 30 med källa, 5 med scen, Slut på numret; Krig och fred 2 tryck, 661",
+    "stammer": "ja"
+   },
+   {
+    "matt": "fri yta mobil",
+    "egen": "77,7 %",
+    "min": "78,0 %",
+    "stammer": "ja (annat mått)"
+   },
+   {
+    "matt": "MB start",
+    "egen": "1,11 (MiB)",
+    "min": "1,16 MB (1,11 MiB)",
+    "stammer": "ja, annan enhet än k1/k2"
+   },
+   {
+    "matt": "MB Hastings",
+    "egen": 7.55,
+    "min": "7,92 MB (7,55 MiB)",
+    "stammer": "ja"
+   },
+   {
+    "matt": "MB scen Hastings",
+    "egen": "+4,25",
+    "min": "+9,38 MB (+8,95 MiB)",
+    "stammer": "nej, hälften"
+   },
+   {
+    "matt": "MB två scener",
+    "egen": "+3,96",
+    "min": "+8,87 MiB",
+    "stammer": "nej"
+   },
+   {
+    "matt": "MB tema Mat och grödor",
+    "egen": 9.0,
+    "min": "9,00 MiB",
+    "stammer": "ja"
+   },
+   {
+    "matt": "MB Krig och fred första vyn",
+    "egen": 6.46,
+    "min": "7,57 MiB via Byt nummer",
+    "stammer": "ej återskapat"
+   },
+   {
+    "matt": "konsolfel",
+    "egen": 0,
+    "min": 0,
+    "stammer": "ja"
+   },
+   {
+    "matt": "sidoscroll",
+    "egen": 0,
+    "min": "0 vid 400, 320, 844x390",
+    "stammer": "ja"
+   },
+   {
+    "matt": "sök på årtal",
+    "egen": "1066 ger 70, Hastings först",
+    "min": "stämmer; 2550 f.Kr. 52; 1492 67; Black Death och pyramiderna: Inga träffar",
+    "stammer": "ja"
+   },
+   {
+    "matt": "figurer/animationer",
+    "egen": "kortets ruta, två scener, Ingen scen ännu",
+    "min": "SETT och körda; 5 av 30 med scen",
+    "stammer": "ja, 3 av 4"
+   }
+  ]
+ },
+ "bildark": {
+  "alla_sju_vyer_finns": {
+   "k1": true,
+   "k2": true,
+   "k3": true
+  },
+  "anmarkningar": [
+   "k3 hastings-mobil visar kortets mitt; toppen finns i hastings-topp-mobil.png",
+   "k3 samtidighet-mobil visar remsorna, kortets källrad ligger i samtidighet-topp-mobil.png",
+   "k3 tema-mobil visar kapitellistan; Slut på numret i tema-slut-mobil.png",
+   "k1 hastings-mobil: noten Om kalendern syns inte i bild (sluten dragspelsrad)",
+   "k2 vredsbilder är tangentbordskörda",
+   "k2/k3 visar notisen Startåret 2999 f.Kr. bredvid stapel märkt cirka 3000: befintlig datafråga (start -2999 = 3000 f.Kr.)",
+   "datorbilderna är 1280 px breda (över 1000 px-gränsen)"
+  ]
+ },
+ "stickprov_domstolen": [
+  {
+   "pastaende": "p0: bevisar bara FÖRSTA valet, inte ENDA (citat)",
+   "fil": "adv-p0-forsiktig.md rad 7",
+   "stammer": true
+  },
+  {
+   "pastaende": "p1: 917 av 4 366, 79 % utan dörr",
+   "fil": "adv-p1-temat-egen-varld.md rad 21, 75",
+   "stammer": true
+  },
+  {
+   "pastaende": "p2: 74 % utan tema, 8 påhittade spann",
+   "fil": "adv-p2-inga-knappar.md rad 30-31",
+   "stammer": true
+  },
+  {
+   "pastaende": "p3: 33 av 57 samtidighetskort med konstruerat årtal",
+   "fil": "his-p2-inga-knappar.md rad 12, 62",
+   "stammer": true
+  },
+  {
+   "pastaende": "p4: 35 Förintelsehändelser + minst 16",
+   "fil": "his-p4-allt-ar-spel.md rad 7, 17",
+   "stammer": true
+  },
+  {
+   "pastaende": "p5: 69 % bara via sök som inte tar år",
+   "fil": "adv-p5-berattaren.md rad 7, 29",
+   "stammer": true
+  },
+  {
+   "pastaende": "p7: 0 av 4 242 stationer saknar byte; 25 % not; 27 % cirka",
+   "fil": "his-p6-rummet.md rad 56, 59, 66",
+   "stammer": true
+  },
+  {
+   "pastaende": "p8: 253 av 294 noter, 86,5 %; p9: 42 % tappar cirka",
+   "fil": "adv-p8-scenen.md rad 7, 36; adv-p9-samtidighetsteatern.md rad 7, 34",
+   "stammer": true
+  },
+  {
+   "pastaende": "4 365 synliga, åtta teman täcker alla (egen räkning)",
+   "fil": "wt/data/genererat/handelser.json",
+   "stammer": true
+  },
+  {
+   "pastaende": "69 av 106 kort över minst två teman; 590 av 4 365 (13,5 %) med figur/animation; 57 together (egen räkning)",
+   "fil": "wt/data",
+   "stammer": true
+  }
+ ],
+ "siffror_som_inte_stammer": [
+  "k1 MB vid start 10,9 i Domstolen; byggt 13,3",
+  "k1 tryck Hastings 5 / samtidighet 4 i Domstolen; byggt 4 (5 med fältfokus) / 0 text, 2 källa",
+  "k2 kontroller 4 i Domstolen; byggt 6",
+  "k2 MB 6,9 i Domstolen; byggt 8,8",
+  "k2 vridsteg 6 (tema); verkligt 20",
+  "k3 scen +4,25 MB; verkligt +9,4 MB; k3 +3,96 MB för två scener; verkligt +9,3",
+  "k3 enhet MiB mot k1/k2 decimal-MB",
+  "k1 4 364 i temaarket mot 4 365 i datan",
+  "k1 tema 2 tryck gäller efter skriptsatt år 1066"
+ ],
+ "ej_provat": [
+  "dagens väg till samtidighet i k1",
+  "tur och retur tema k1",
+  "dagens 9/4/4 omkört",
+  "skärmläsare",
+  "riktig telefon",
+  "Safari/Firefox",
+  "200 %/400 % zoom",
+  "reducerad rörelse",
+  "kontrast",
+  "bildfrekvens",
+  "mörk variant k3",
+  "andra språk",
+  "produktionscache för duplicerade scenfiler"
+ ],
+ "filer": {
+  "md": "(arbetsmapp fas 4, ej incheckad) revision.md",
+  "json": "(arbetsmapp fas 4, ej incheckad) revision.json",
+  "skript": "(arbetsmapp fas 4, ej incheckad) revisor-skript/",
+  "bilder": "(arbetsmapp fas 4, ej incheckad) revisor-bevis/"
+ }
+}

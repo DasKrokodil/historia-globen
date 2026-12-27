@@ -68,6 +68,98 @@
       "de": "Wer war an der Eroberung des Aztekenreichs beteiligt, und worüber sind die Quellen uneins? Nennen Sie ein Beispiel aus der Tour.",
       "es": "¿Quiénes participaron en la conquista del Imperio azteca y en qué no coinciden las fuentes? Dé un ejemplo del recorrido."
     },
+    "exitAnswer": {
+      "text": {
+        "sv": "Spanjorerna under Hernán Cortés och tiotusentals förbundna krigare, de flesta från Tlaxcala. Källorna är oense till exempel om hur Moctezuma dog, om belägringen började den 10 eller den 26 maj 1521 och om hur många som dog.",
+        "en": "The Spaniards under Hernán Cortés and tens of thousands of allied warriors, most of them from Tlaxcala. The sources disagree, for example, on how Moctezuma died, on whether the siege began on 10 or 26 May 1521, and on how many people died.",
+        "de": "Die Spanier unter Hernán Cortés und Zehntausende verbündete Krieger, die meisten aus Tlaxcala. Die Quellen sind sich zum Beispiel nicht einig, wie Moctezuma starb, ob die Belagerung am 10. oder am 26. Mai 1521 begann und wie viele Menschen starben.",
+        "es": "Los españoles al mando de Hernán Cortés y decenas de miles de guerreros aliados, la mayoría de Tlaxcala. Las fuentes no coinciden, por ejemplo, en cómo murió Moctezuma, en si el asedio empezó el 10 o el 26 de mayo de 1521 y en cuánta gente murió.",
+        "fr": "Les Espagnols d’Hernán Cortés et des dizaines de milliers de guerriers alliés, la plupart de Tlaxcala. Les sources ne s’accordent pas, par exemple, sur la mort de Moctezuma, sur le début du siège, le 10 ou le 26 mai 1521, et sur le nombre de morts."
+      },
+      "sources": [
+        "wp-fall-tenochtitlan",
+        "wp-conquest-aztec",
+        "wp-moctezuma-ii"
+      ]
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "mexica",
+          "en": "Mexica",
+          "de": "Mexica",
+          "es": "mexicas",
+          "fr": "Mexicas"
+        },
+        "text": {
+          "sv": "Folket som styrde Tenochtitlan. De kallas ofta azteker.",
+          "en": "The people who ruled Tenochtitlan. They are often called Aztecs.",
+          "de": "Das Volk, das Tenochtitlan beherrschte. Oft werden sie Azteken genannt.",
+          "es": "El pueblo que gobernaba Tenochtitlan. A menudo se los llama aztecas.",
+          "fr": "Le peuple qui dirigeait Tenochtitlan. On les appelle souvent Aztèques."
+        },
+        "sources": [
+          "wp-conquest-aztec"
+        ]
+      },
+      {
+        "term": {
+          "sv": "belägring",
+          "en": "siege",
+          "de": "Belagerung",
+          "es": "asedio",
+          "fr": "siège"
+        },
+        "text": {
+          "sv": "När en armé omringar en stad och stänger vägarna in, för att tvinga den att ge upp.",
+          "en": "When an army surrounds a town and closes the ways in, to force it to surrender.",
+          "de": "Wenn ein Heer eine Stadt umstellt und die Zugänge sperrt, um sie zur Aufgabe zu zwingen.",
+          "es": "Cuando un ejército rodea una ciudad y cierra los accesos para obligarla a rendirse.",
+          "fr": "Quand une armée encercle une ville et ferme les accès pour la forcer à se rendre."
+        },
+        "sources": [
+          "wp-fall-tenochtitlan"
+        ]
+      },
+      {
+        "term": {
+          "sv": "brigantin",
+          "en": "brigantine",
+          "de": "Brigantine",
+          "es": "bergantín",
+          "fr": "brigantin"
+        },
+        "text": {
+          "sv": "Ett litet segelfartyg. Spanjorerna använde tretton stycken på sjön runt staden.",
+          "en": "A small sailing ship. The Spaniards used thirteen of them on the lake around the city.",
+          "de": "Ein kleines Segelschiff. Die Spanier setzten dreizehn davon auf dem See um die Stadt ein.",
+          "es": "Un pequeño barco de vela. Los españoles usaron trece en el lago que rodeaba la ciudad.",
+          "fr": "Un petit voilier. Les Espagnols en utilisèrent treize sur le lac autour de la ville."
+        },
+        "sources": [
+          "wp-fall-tenochtitlan"
+        ]
+      },
+      {
+        "term": {
+          "sv": "kodex",
+          "en": "codex",
+          "de": "Kodex",
+          "es": "códice",
+          "fr": "codex"
+        },
+        "text": {
+          "sv": "En handskriven bok. Florentinska kodexen är skriven på nahuatl, nahuafolkets språk, och spanska.",
+          "en": "A handwritten book. The Florentine Codex is written in Nahuatl, the language of the Nahua, and Spanish.",
+          "de": "Ein handgeschriebenes Buch. Der Codex Florentinus ist auf Nahuatl, der Sprache der Nahua, und auf Spanisch geschrieben.",
+          "es": "Un libro escrito a mano. El Códice Florentino está escrito en náhuatl, la lengua de los nahuas, y en español.",
+          "fr": "Un livre écrit à la main. Le codex de Florence est écrit en nahuatl, la langue des Nahuas, et en espagnol."
+        },
+        "sources": [
+          "wp-florentine-codex"
+        ]
+      }
+    ],
     "sourceDetective": [
       {
         "event": "tenochtitlans-fall",

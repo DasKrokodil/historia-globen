@@ -1,0 +1,761 @@
+{
+  "note": "Provet Väsen (?prova=vasen, #5019). Läses bara i provläget. Beslut och källor per figur: docs/beslut/2026-12-25-vasen-prov-5019.md.",
+  "beings": [
+    {
+      "id": "loch-ness",
+      "figure": "loch-ness-monster",
+      "lat": 57.3,
+      "lon": -4.45,
+      "name": {
+        "sv": "Loch Ness-odjuret",
+        "en": "The Loch Ness Monster"
+      },
+      "place": {
+        "sv": "Loch Ness, Skottland",
+        "en": "Loch Ness, Scotland"
+      },
+      "tale": {
+        "sv": "Något stort och okänt sägs gömma sig i sjön och ibland visa sig vid ytan.",
+        "en": "Something large and unknown is said to hide in the lake and now and then show itself."
+      },
+      "origin": {
+        "sv": "Den moderna sägnen är från 1933. Då blev en väg längs stranden klar, och ett par som körde där berättade att de hade sett ett enormt djur. Lokaltidningen kallade det ett monster. Redan i en berättelse om helgonet Columba, som ska utspela sig år 565, hejdar han ett stort odjur vid sjön.",
+        "en": "The modern legend dates from 1933. A road along the shore had just been finished, and a couple driving there said they had seen a huge creature. The local paper called it a monster. In a much older story, set in AD 565, Saint Columba stops a large beast by the lake."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "The Legend of Loch Ness, NOVA, PBS",
+          "url": "https://www.pbs.org/wgbh/nova/article/legend-loch-ness/"
+        }
+      ]
+    },
+    {
+      "id": "troll",
+      "figure": "troll",
+      "lat": 61.8,
+      "lon": 8.6,
+      "name": {
+        "sv": "Troll",
+        "en": "Trolls"
+      },
+      "place": {
+        "sv": "Norge",
+        "en": "Norway"
+      },
+      "tale": {
+        "sv": "Troll bor ofta uppe i fjällen eller djupt inne i skogen. En del är snälla och andra farliga, och storleken växlar. I Norge tänker man sig dem helst stora och skräckinjagande.",
+        "en": "Trolls often live up in the mountains or deep in the forest. Some are kind and others dangerous, and their size varies. In Norway people mostly picture them as huge and frightening."
+      },
+      "origin": {
+        "sv": "Ordet har troligen norrönt ursprung, men forskarna är osäkra på vad det först betydde. Bilden av det norska trollet formades på 1800-talet, framför allt av konstnären Theodor Kittelsen. Troll finns också i svensk och dansk tradition.",
+        "en": "The word is probably Old Norse, but scholars are unsure what it first meant. The image of the Norwegian troll took shape in the 1800s, above all through the artist Theodor Kittelsen. Trolls also appear in Swedish and Danish tradition."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "troll, Store norske leksikon",
+          "url": "https://snl.no/troll"
+        }
+      ],
+      "picture": {
+        "file": "images/vasen/troll-kittelsen-1906.webp",
+        "width": 671,
+        "height": 960,
+        "caption": {
+          "sv": "Skogstroll. Theodor Kittelsen, 1906.",
+          "en": "Forest troll. Theodor Kittelsen, 1906."
+        },
+        "credit": "Theodor Kittelsen / Nasjonalmuseet, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Theodor_Kittelsen_-_Forest_Troll_-_NG.K%26H.B.03222_-_National_Museum_of_Art,_Architecture_and_Design.jpg",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "id": "nacken",
+      "figure": "nacken",
+      "lat": 57.6,
+      "lon": 14.0,
+      "name": {
+        "sv": "Näcken",
+        "en": "Näcken, the water spirit"
+      },
+      "place": {
+        "sv": "Sverige",
+        "en": "Sweden"
+      },
+      "tale": {
+        "sv": "Näcken höll till i vattnet och var både musikalisk och farlig. Den som ville lära sig spela fiol kunde gå till honom och ge ett offer, till exempel en svart katt eller tre droppar blod. Men han kunde också locka ner folk i djupet. Ofta såg han ut som en gammal gubbe med långt grönt eller vitt hår, grå kläder och röd luva. Han kunde också bli en häst, en hund eller en timmerstock.",
+        "en": "Näcken lived in the water and was both musical and dangerous. Anyone who wanted to learn the fiddle could go to him with a sacrifice, such as a black cat or three drops of blood. But he could also lure people into the depths. He often looked like an old man with long green or white hair, grey clothes and a red cap. He could also turn into a horse, a dog or a log."
+      },
+      "origin": {
+        "sv": "Berättelserna finns i Isofs folkminnesarkiv. Han hade många namn, till exempel strömkarlen i Småland och forskarl längre norrut. Den vackre nakne spelmannen är framför allt konstens och litteraturens bild.",
+        "en": "The stories are kept in the Swedish folklore archives. He had many names in different parts of the country. The handsome naked fiddler is mainly an image from art and literature."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Näcken, Institutet för språk och folkminnen",
+          "url": "https://www.isof.se/folkminnen/kunskapsbanker-och-webbutstallningar/kunskapsbanker-folkminnen/lar-dig-mer-om-vasen-i-folktron/vasengalleriet/nacken"
+        }
+      ]
+    },
+    {
+      "id": "tomten",
+      "figure": "farm-tomte",
+      "lat": 63.4,
+      "lon": 16.0,
+      "name": {
+        "sv": "Gårdstomten",
+        "en": "The farm tomte"
+      },
+      "place": {
+        "sv": "Sverige",
+        "en": "Sweden"
+      },
+      "tale": {
+        "sv": "Tomten höll till på gården, hjälpte till med arbetet och skötte om folk och djur. Han var oftast osynlig. När han syntes var han liten som ett barn men gammal i ansiktet, i grova arbetskläder och röd eller grå luva. Nymodigheter tyckte han inte om.",
+        "en": "The tomte lived on the farm, helped with the work and looked after people and animals. He was mostly invisible. When seen he was as small as a child but old in the face, in coarse work clothes and a red or grey cap. He disliked new ways."
+      },
+      "origin": {
+        "sv": "Den heliga Birgitta skrev om tomtar redan på 1300-talet, och tron är troligen äldre. I arkiven finns över tusen berättelser. Gårdstomten är inte samma figur som jultomten.",
+        "en": "Saint Bridget wrote about tomtar in the 1300s, and the belief is probably older. The archives hold more than a thousand stories. The farm tomte is not the same figure as the Swedish Santa."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Tomtegubbe, Institutet för språk och folkminnen",
+          "url": "https://www.isof.se/folkminnen/kunskapsbanker-och-webbutstallningar/kunskapsbanker-folkminnen/lar-dig-mer-om-vasen-i-folktron/vasengalleriet/tomtegubbe"
+        }
+      ],
+      "picture": {
+        "file": "images/vasen/tomtar-nystrom-1899.webp",
+        "width": 657,
+        "height": 960,
+        "caption": {
+          "sv": "Julkort av Jenny Nyström, omkring 1899. Bilden visar jultomtar, inte gårdstomten.",
+          "en": "Christmas card by Jenny Nyström, about 1899. The picture shows Christmas tomtar, not the farm tomte."
+        },
+        "credit": "Jenny Nyström / Nasjonalbiblioteket, Wikimedia Commons (bearbetning: Adam Cuerden)",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Julemotiv_tegnet_av_Jenny_Nystr%C3%B8m_(24207693358).jpg",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "id": "baba-jaga",
+      "figure": "hut-on-chicken-legs",
+      "lat": 53.2,
+      "lon": 33.5,
+      "name": {
+        "sv": "Baba Jaga",
+        "en": "Baba Yaga"
+      },
+      "place": {
+        "sv": "Östslaviska sagor",
+        "en": "East Slavic tales"
+      },
+      "tale": {
+        "sv": "Baba Jagas hus går på hönsben och vrider sig när någon ber om det. Själv åker hon i en mortel. Stöten driver den framåt, och med en kvast gömmer hon spåren efter sig. En del besökare hotar hon att äta, andra får hennes hjälp.",
+        "en": "Baba Yaga’s hut has the legs of a hen and turns when someone asks it to. She herself travels in a mortar. The pestle drives it forward, and a broom hides the trail behind her. Some visitors she threatens to eat, others get her help."
+      },
+      "origin": {
+        "sv": "Hon finns i folksagor, gåtor och ramsor i flera länder i Central- och Östeuropa. Sagorna hör inte till en bestämd plats, så punkten på kartan är vald. Baba betyder gammal kvinna eller mormor. Var ordet Jaga kommer ifrån vet ingen säkert. Figuren på kartan är hennes hus.",
+        "en": "She appears in folk tales, riddles and rhymes in several countries of central and eastern Europe. The tales do not belong to one particular place, so the point on the map is a choice. Baba means old woman or grandmother. Nobody knows for certain where the word Yaga comes from. The figure on the map is her hut."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Baba Yaga, undervisningsmaterial, University of Florida",
+          "url": "https://ces.ufl.edu/wp-content/uploads/sites/162/Baba-Yaga-informational-material.pdf"
+        },
+        {
+          "title": "Baba Yaga, EBSCO Research Starters",
+          "url": "https://www.ebsco.com/research-starters/literature-and-writing/baba-yaga"
+        }
+      ],
+      "picture": {
+        "file": "images/vasen/baba-jaga-bilibin-1900.webp",
+        "width": 749,
+        "height": 960,
+        "caption": {
+          "sv": "Baba Jaga i sin mortel. Ivan Bilibins bild till sagan om Vasilisa den vackra, 1900.",
+          "en": "Baba Yaga in her mortar. Ivan Bilibin’s picture for the tale of Vasilisa the Beautiful, 1900."
+        },
+        "credit": "Ivan Bilibin / Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Bilibin._Baba_Yaga.jpg",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "id": "kappa",
+      "figure": "kappa",
+      "lat": 35.9,
+      "lon": 138.6,
+      "name": {
+        "sv": "Kappa",
+        "en": "Kappa"
+      },
+      "place": {
+        "sv": "Japan",
+        "en": "Japan"
+      },
+      "tale": {
+        "sv": "Kappan lever i vatten, har sköld på ryggen och älskar gurka. På huvudet har den en skål med vatten. Rinner vattnet ut blir den svag.",
+        "en": "The kappa lives in water, has a shell on its back and loves cucumber. On its head is a dish of water. If the water spills out, it grows weak."
+      },
+      "origin": {
+        "sv": "Bilden vävdes ihop av många sägner om vattenväsen från olika delar av Japan. Mot slutet av Edoperioden såg kappan ungefär likadan ut i tryck och böcker. Ashmolean Museum har en snidad kappa på en gurka från omkring 1840.",
+        "en": "The image grew out of many legends about water creatures from all over Japan. By the late Edo period the kappa looked much the same in prints and books. The Ashmolean Museum has a carved kappa sitting on a cucumber from about 1840."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Kappa, Yōkai Senjafuda, University of Oregon",
+          "url": "https://glam.uoregon.edu/yokaisenjafuda/page/kappa"
+        },
+        {
+          "title": "Manjū netsuke, Ashmolean Museum",
+          "url": "https://jameelcentre.ashmolean.org/collection/6980/15260/0/16189"
+        }
+      ]
+    },
+    {
+      "id": "ananse",
+      "figure": "ananse-spider",
+      "lat": 6.9,
+      "lon": -1.5,
+      "name": {
+        "sv": "Ananse, spindeln",
+        "en": "Ananse the spider"
+      },
+      "place": {
+        "sv": "Akanfolket i Västafrika",
+        "en": "The Akan people of West Africa"
+      },
+      "tale": {
+        "sv": "Ananse är både lurig och klok. En gång försökte han samla världens visdom i en enda kruka, men orkade inte få med sig den. Då kom sonen med ett gott råd: bär den på ryggen! Så förstod Ananse att det fanns klokhet utanför krukan också.",
+        "en": "Ananse is both a trickster and wise. Once he tried to gather the world’s wisdom in a single pot, but could not manage to take it with him. Then his son had good advice: put it on your back! That is how Ananse understood that there was wisdom outside the pot too."
+      },
+      "origin": {
+        "sv": "Ananse, eller Anansi, kommer ur akanfolkets berättelser och är en folkhjälte också i den västafrikanska diasporan. Ofta beskrivs han som hälften människa och hälften spindel. Här är han en spindel med krukan på ryggen.",
+        "en": "Ananse, or Anansi, comes from the stories of the Akan people and is a folk hero in the West African diaspora too. He is often described as half human and half spider. Here he is a spider with the pot on his back."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ananse, Natural History Museum, London",
+          "url": "https://nhm.ac.uk/discover/ananse.html"
+        },
+        {
+          "title": "Spiders in West Africa, Australian Museum (berättelsen om krukan)",
+          "url": "https://australian.museum/learn/animals/spiders/spiders-in-west-africa/"
+        }
+      ]
+    },
+    {
+      "id": "simorg",
+      "figure": "simorg",
+      "lat": 35.9,
+      "lon": 52.1,
+      "name": {
+        "sv": "Simorg",
+        "en": "Simorgh"
+      },
+      "place": {
+        "sv": "Alborzbergen, Iran",
+        "en": "The Alborz mountains, Iran"
+      },
+      "tale": {
+        "sv": "I eposet Shahname hittar jättefågeln Simorg den övergivna pojken Zal i bergen och föder upp honom med sina egna ungar. När han lämnar boet får han en fjäder. Bränner han den kommer hon till hans hjälp.",
+        "en": "In the epic Shahnameh the great bird Simorgh finds the abandoned boy Zal in the mountains and raises him with her own young. When he leaves the nest she gives him a feather. If he burns it, she will come to his aid."
+      },
+      "origin": {
+        "sv": "Namnet kommer av en fågel i Avesta, zoroastrismens gamla texter. Den satt i ett träd med läkande kraft och alla växters frön. Shahname skrevs av Ferdousi.",
+        "en": "The name comes from a bird in the Avesta, the ancient texts of Zoroastrianism. Its tree had healing power and held the seeds of all plants. The Shahnameh was written by Ferdowsi."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Simorḡ, Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/simorg"
+        }
+      ],
+      "picture": {
+        "file": "images/vasen/simorg-shahname-1330.webp",
+        "width": 504,
+        "height": 714,
+        "caption": {
+          "sv": "Zal i Simorgs bo. Målning ur en handskrift av Shahname, omkring 1330–1340. Konstnären är okänd. Utsnitt.",
+          "en": "Zal in the Simorgh’s nest. Painting from a manuscript of the Shahnameh, about 1330–1340. The artist is unknown. Detail."
+        },
+        "credit": "The Metropolitan Museum of Art / Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:%22Zal_in_the_Simurgh%27s_Nest%22,_Folio_from_a_Shahnama_(Book_of_Kings)_MET_DP108551.jpg",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "id": "jackalope",
+      "figure": "jackalope",
+      "lat": 42.76,
+      "lon": -105.38,
+      "name": {
+        "sv": "Jackalopen",
+        "en": "The jackalope"
+      },
+      "place": {
+        "sv": "Douglas, Wyoming, USA",
+        "en": "Douglas, Wyoming, USA"
+      },
+      "tale": {
+        "sv": "En hare med horn, som sägs kunna härma människors röst. Staden Douglas delar ut jaktlicenser på den till turister, men jakten är bara tillåten den 31 juni.",
+        "en": "A hare with antlers, said to be able to imitate the human voice. The town of Douglas hands out hunting licences to tourists, but hunting is only allowed on 31 June."
+      },
+      "origin": {
+        "sv": "Djuret är påhittat. Enligt Ralph Herrick, som stoppade upp djur i Douglas, skapade han och brodern Doug det 1934. En kväll hamnade en nyss dödad kanin bredvid ett par horn på verkstadsgolvet, och då satte de ihop dem.",
+        "en": "The animal is made up. According to Ralph Herrick, a taxidermist in Douglas, he and his brother Doug created it in 1934. One evening a freshly killed rabbit ended up next to a pair of antlers on the workshop floor, and so they put them together."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "The Legend of the Jackalope, City of Douglas",
+          "url": "https://cityofdouglas.org/255/The-Legend-of-the-Jackalope"
+        }
+      ]
+    },
+    {
+      "id": "drop-bear",
+      "figure": "drop-bear",
+      "lat": -33.7,
+      "lon": 150.3,
+      "name": {
+        "sv": "Drop bear",
+        "en": "The drop bear"
+      },
+      "place": {
+        "sv": "Sydöstra Australien",
+        "en": "South-eastern Australia"
+      },
+      "tale": {
+        "sv": "En rovlysten släkting till koalan, stor som en leopard, som släpper sig ner från träden över den som går under.",
+        "en": "A predatory relative of the koala, as big as a leopard, that drops from the trees onto whoever walks below."
+      },
+      "origin": {
+        "sv": "Det är en skämtsam vandringssägen. Australian Museum har en egen sida om djuret, skriven nästan som om det vore på riktigt.",
+        "en": "It is a tongue-in-cheek urban legend. The Australian Museum has a page about the animal, written almost as if it were real."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Drop Bear, Australian Museum",
+          "url": "https://australian.museum/learn/animals/mammals/drop-bear/"
+        }
+      ]
+    },
+    {
+      "id": "skogsraet",
+      "figure": "skogsra",
+      "lat": 60.2,
+      "lon": 14.2,
+      "name": {
+        "sv": "Skogsrået (huldran)",
+        "en": "The skogsrå (huldra)"
+      },
+      "place": {
+        "sv": "Sverige och Norge",
+        "en": "Sweden and Norway"
+      },
+      "tale": {
+        "sv": "Hon bestämmer över skogen och djuren där. Framifrån är hon en vacker kvinna, men vänder hon sig om syns det att ryggen är ihålig, som om hon vore gjord av gammalt trä. Ibland har hon svans. Hon kan få män att gå vilse. En jägare kan få hennes hjälp, eller hennes straff.",
+        "en": "She rules the forest and its animals. From the front she is a beautiful woman, but when she turns around you see that her back is hollow, as if she were made of old wood. Sometimes she has a tail. She can make men lose their way. A hunter may get her help, or her punishment."
+      },
+      "origin": {
+        "sv": "I Sverige berättades det mest om henne i söder och i mitten av landet. Ett rå är ett väsen som har makt över en plats, och även berg, sjöar och gruvor kunde ha sina egna. I Norge finns ett liknande väsen, hulder (huldra). Hon kan bergta folk: den som lockas med kan bli kvar hos henne för alltid. Klänningen är påhittad.",
+        "en": "In Sweden most stories about her come from the south and the middle of the country. A rå is a being with power over a place, and mountains, lakes and mines could have their own. Norway has a similar being, the hulder (huldra). She can lure people into the forest or the mountain, and they may have to stay for ever. The dress is made up."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Skogsrå, Isof",
+          "url": "https://www.isof.se/folkminnen/kunskapsbanker-och-webbutstallningar/kunskapsbanker-folkminnen/lar-dig-mer-om-vasen-i-folktron/vasengalleriet/skogsra"
+        },
+        {
+          "title": "hulder, Store norske leksikon",
+          "url": "https://snl.no/hulder"
+        }
+      ],
+      "picture": {
+        "file": "images/vasen/huldra-kittelsen-1892.webp",
+        "width": 960,
+        "height": 719,
+        "caption": {
+          "sv": "Huldra. Theodor Kittelsens teckning till boken Troldskab, 1891–1892.",
+          "en": "Huldra. Theodor Kittelsen’s drawing for the book Troldskab, 1891–1892."
+        },
+        "credit": "Theodor Kittelsen / Nasjonalmuseet, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Theodor_Kittelsen_-_Huldra_-_The_Wood_Nymph_-_NG.K%26H.B.06921_-_National_Museum_of_Art,_Architecture_and_Design.jpg",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "id": "maran",
+      "figure": "mara",
+      "lat": 56.4,
+      "lon": 14.2,
+      "name": {
+        "sv": "Maran",
+        "en": "The Mara"
+      },
+      "place": {
+        "sv": "Sverige",
+        "en": "Sweden"
+      },
+      "tale": {
+        "sv": "På natten smiter Maran in genom nyckelhålet och sätter sig på bröstet på den som sover. Då går det varken att röra sig eller ropa. Hon rider hästarna också, och på morgonen står de svettiga med tovor i manen.",
+        "en": "At night the Mara slips in through the keyhole and sits on the chest of someone asleep, who can then neither move nor call out. She rides the horses too, and in the morning they stand sweating with tangles in their manes."
+      },
+      "origin": {
+        "sv": "Ordet mardröm kommer av henne. Känslan att inte kunna röra sig kallas i dag sömnparalys. I berättelserna är hon ofta en ung kvinna, men hon kan också visa sig som ett lurvigt djur, och så ser hon ut här.",
+        "en": "She has given her name to the Swedish word for nightmare, mardröm. The feeling of not being able to move is now called sleep paralysis. In the stories she is often a young woman, but she can also appear as a shaggy animal, as she does here."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Mara, Isof",
+          "url": "https://www.isof.se/folkminnen/kunskapsbanker-och-webbutstallningar/kunskapsbanker-folkminnen/lar-dig-mer-om-vasen-i-folktron/vasengalleriet/mara"
+        }
+      ]
+    },
+    {
+      "id": "leprechaun",
+      "figure": "leprechaun",
+      "lat": 53.2,
+      "lon": -7.8,
+      "name": {
+        "sv": "Leprechaun",
+        "en": "The leprechaun"
+      },
+      "place": {
+        "sv": "Irland",
+        "en": "Ireland"
+      },
+      "tale": {
+        "sv": "En liten skäggig skomakare som helst vill vara i fred och gärna lurar folk. Han sägs ha en egen kruka med guld, ofta där regnbågen slutar.",
+        "en": "A small bearded shoemaker who would rather be left alone and likes to play tricks on people. He is said to have his own pot of gold, often where the rainbow ends."
+      },
+      "origin": {
+        "sv": "Väsen som liknar honom finns i berättelser från 700-talet. I dag ritas han oftast i grönt. Enligt Live Science var tidiga varianter klädda i rött, medan EBSCO beskriver en grön dräkt. Figuren här är en tolkning och har röd rock efter Live Science.",
+        "en": "Beings like him appear in stories from the 700s. Today he is mostly drawn in green. According to Live Science, early versions were dressed in red, while EBSCO describes a green outfit. The figure here is an interpretation, with a red coat after Live Science."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Leprechauns (folklore), EBSCO",
+          "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/leprechauns-folklore"
+        },
+        {
+          "title": "Leprechauns: Facts About the Irish Trickster Fairy, Live Science",
+          "url": "https://www.livescience.com/37626-leprechauns.html"
+        }
+      ],
+      "note": {
+        "sv": "Källorna skiljer sig om färgen på kläderna.",
+        "en": "The sources differ on the colour of his clothes."
+      }
+    },
+    {
+      "id": "minotauros",
+      "figure": "minotaur",
+      "lat": 35.3,
+      "lon": 25.16,
+      "name": {
+        "sv": "Minotauros",
+        "en": "The Minotaur"
+      },
+      "place": {
+        "sv": "Knossos, Kreta",
+        "en": "Knossos, Crete"
+      },
+      "tale": {
+        "sv": "Drottning Pasifaë på Kreta fick en son med tjurhuvud. Kung Minos stängde in honom i en labyrint, och Aten tvingades skicka människor dit som offer. Till slut dödade hjälten Theseus honom.",
+        "en": "Queen Pasiphaë of Crete had a son with the head of a bull. King Minos shut him in a labyrinth, and Athens was forced to send people there as victims. In the end the hero Theseus killed him."
+      },
+      "origin": {
+        "sv": "Berättelsen hör till den grekiska mytologin och finns hos flera antika författare. Kampen med Theseus målades ofta på grekiska kärl, till exempel på 500-talet f.Kr. Namnet betyder Minos tjur.",
+        "en": "The story belongs to Greek mythology and is told by several ancient writers. The fight with Theseus was often painted on Greek pottery, for example in the 500s BC. The name means the bull of Minos."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Minotauros, Theoi Greek Mythology",
+          "url": "https://www.theoi.com/Ther/Minotauros.html"
+        }
+      ]
+    },
+    {
+      "id": "ammut",
+      "figure": "ammut",
+      "lat": 25.7,
+      "lon": 32.6,
+      "name": {
+        "sv": "Ammut",
+        "en": "Ammut"
+      },
+      "place": {
+        "sv": "Forntidens Egypten",
+        "en": "Ancient Egypt"
+      },
+      "tale": {
+        "sv": "Efter döden vägdes hjärtat mot sanningen. Bredvid vågen väntade Ammut. Hon var delvis krokodil, delvis lejon och delvis flodhäst. Den som inte klarade provet blev uppslukad.",
+        "en": "After death the heart was weighed against truth. Beside the scales waited Ammut. She was part crocodile, part lion and part hippopotamus. Anyone who failed the test was swallowed."
+      },
+      "origin": {
+        "sv": "Hon finns på bilder i Dödsboken, till det som kallas formel 125. Namnet betyder ungefär den som slukar de döda. Föreställningarna skiftade: i senare tid kunde hon i stället straffa med kniv eller spruta eld. Platsen på kartan, vid Luxor, är vald.",
+        "en": "She appears in pictures in the Book of the Dead, with what is called spell 125. The name means roughly the one who swallows the dead. Beliefs varied: in later times she could instead punish with a knife or spit fire. The place on the map, near Luxor, is a choice."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ammut, The Global Egyptian Museum",
+          "url": "https://www.globalegyptianmuseum.org/glossary.aspx?id=58"
+        }
+      ],
+      "picture": {
+        "file": "images/vasen/ammut-budge-1895.webp",
+        "width": 960,
+        "height": 859,
+        "caption": {
+          "sv": "Ammut vid vågen i Dödsboken. Teckning efter en egyptisk papyrus, ur E. A. Wallis Budges The Book of the Dead, 1895.",
+          "en": "Ammut by the scales in the Book of the Dead. Drawing after an Egyptian papyrus, from E. A. Wallis Budge’s The Book of the Dead, 1895."
+        },
+        "credit": "E. A. Wallis Budge / Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Ma_Tho_Am.jpg",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "id": "caleuche",
+      "figure": "caleuche",
+      "lat": -42.6,
+      "lon": -74.6,
+      "name": {
+        "sv": "Caleuche",
+        "en": "The Caleuche"
+      },
+      "place": {
+        "sv": "Chiloé, Chile",
+        "en": "Chiloé, Chile"
+      },
+      "tale": {
+        "sv": "Enligt sägnen far ett spökskepp med trollkarlar ombord fram i dimman om natten, med ljus och festmusik. Det sägs att skeppet kan förvandla sig till en klippa, en stock eller tång om någon jagar det.",
+        "en": "According to the legend, a ghost ship crewed by sorcerers sails through the fog at night, with lights and party music. It is said that the ship can turn into a rock, a log or seaweed if anyone chases it."
+      },
+      "origin": {
+        "sv": "Sägnen kommer från öarna i Chiloé i södra Chile och återges här efter Chile Travel. Blev en köpman plötsligt rik sades det att han gjorde affärer med skeppet. Enligt Memoria Chilena skrev författaren Magdalena Petit en roman om det, som fick Premio Municipal 1946. Vi har inte kontrollerat om den är levande tro i dag.",
+        "en": "The legend comes from the islands of Chiloé in southern Chile and is retold here from Chile Travel. If a merchant suddenly grew rich, people said he was doing business with the ship. According to Memoria Chilena, the writer Magdalena Petit wrote a novel about it, which won the Premio Municipal in 1946. We have not checked whether it is living belief today."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Mitos y leyendas de Chiloé, Chile Travel",
+          "url": "https://www.chile.travel/blog/descubre-los-fantasticos-mitos-y-leyendas-de-chiloe-un-lugar-lleno-de-misterios/"
+        },
+        {
+          "title": "El Caleuche, Memoria Chilena",
+          "url": "https://www.memoriachilena.gob.cl/602/w3-article-96776.html"
+        }
+      ]
+    },
+    {
+      "id": "kraken",
+      "figure": "kraken",
+      "lat": 65.6,
+      "lon": 9.6,
+      "name": {
+        "sv": "Kraken",
+        "en": "The Kraken"
+      },
+      "place": {
+        "sv": "Havet utanför Norge",
+        "en": "The sea off Norway"
+      },
+      "tale": {
+        "sv": "Fiskare berättade att havet kunde bli grundare under båten. Då var kraken på väg upp, och det gällde att ro i land fort. Sjöfolk kunde ta ryggen för en ö, och när odjuret dök igen kunde virveln suga ner hela skepp.",
+        "en": "Fishermen told of the sea growing shallower beneath the boat. That meant the kraken was rising, and they had to row ashore fast. Sailors could take its back for an island, and when the monster dived again the whirlpool could suck down whole ships."
+      },
+      "origin": {
+        "sv": "Redan den norska skriften Kongespeilet från mitten av 1200-talet beskriver odjuret och kallar det hafgufa. Prästen Erik Pontoppidan skrev om kraken 1752–1753 efter vad fiskare hade berättat. Från slutet av 1700-talet beskrevs den ofta som en jättebläckfisk, som figuren här. Sägnerna levde kvar vid kusten in på 1900-talet.",
+        "en": "The Norwegian text Kongespeilet from the mid-1200s already describes the monster and calls it the hafgufa. The clergyman Erik Pontoppidan wrote about the kraken in 1752–1753, based on what fishermen had told him. From the late 1700s it was often described as a giant octopus, like the figure here. The legends lived on along the coast into the 1900s."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "kraken, Store norske leksikon",
+          "url": "https://snl.no/kraken"
+        }
+      ]
+    },
+    {
+      "id": "yeti",
+      "figure": "yeti",
+      "lat": 28.2,
+      "lon": 85.6,
+      "name": {
+        "sv": "Yeti",
+        "en": "The Yeti"
+      },
+      "place": {
+        "sv": "Himalaya",
+        "en": "The Himalayas"
+      },
+      "tale": {
+        "sv": "I sherpafolkets sägner är yetin en apliknande varelse som anfaller byarna. Byarnas äldste försöker göra slut på yetierna, men några klarar sig och gömmer sig i grottor uppe i bergen. Därifrån kommer de ner ibland.",
+        "en": "In the legends of the Sherpa people, the yeti is an ape-like creature that attacks the villages. The village elders try to wipe the yetis out, but a few survive and hide in caves high in the mountains. From there they come down now and then."
+      },
+      "origin": {
+        "sv": "Yetin kommer från gamla sägner bland folken i Himalaya, där den ofta är en varning för farliga djur. I väst blev den något annat: ett mysterium att lösa. Spår och fynd har fått vanliga förklaringar. En påstådd skalp, som Edmund Hillary fann 1960, var gjord av skinn från en serov, ett getliknande djur. Bergsbestigaren Reinhold Messner menade att björnar och deras spår ofta hade tagits för yetin. Namnet \"den avskyvärda snömannen\" är västerländskt och kom 1921. Journalisten Henry Newman skrev då om fotspår som en brittisk Everestexpedition hade sett, och översatte guidernas ord för varelsen fel. Beskrivningarna av hur yetin ser ut varierar.",
+        "en": "The yeti comes from old legends among the peoples of the Himalayas, where it is often a warning about dangerous animals. In the West it became something else: a mystery to solve. Tracks and finds have been given ordinary explanations. A supposed scalp, found by Edmund Hillary in 1960, was made from the hide of a serow, a goat-like animal. The mountaineer Reinhold Messner held that bears and their tracks had often been taken for the yeti. The name \"Abominable Snowman\" is Western and dates from 1921. The journalist Henry Newman was writing about footprints seen by a British Everest expedition, and mistranslated the guides' word for the creature. Descriptions of what the yeti looks like vary."
+      },
+      "note": {
+        "sv": "I tibetanska religioner har yetin religiösa roller i berättelser, konst och ritualer. Forskaren Daniel Capper beskriver fyra: som buddhistisk utövare, som hjälpare åt människor i deras religion, som vänlig och som bergsgudom. Yetin kan alltså vara vänlig, inte bara farlig. Figuren visar sägnens yeti, inte någon av dessa.",
+        "en": "In Tibetan religions the yeti has religious roles in stories, art and rituals. The scholar Daniel Capper describes four: as a Buddhist practitioner, as a helper of humans in their religion, as friendly, and as a mountain deity. So the yeti can be friendly, not only dangerous. The figure shows the yeti of legend, not any of these."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Sherpa people, EBSCO",
+          "url": "https://www.ebsco.com/research-starters/ethnic-and-cultural-studies/sherpa-people"
+        },
+        {
+          "title": "Yeti: The Abominable Snowman, Live Science",
+          "url": "https://www.livescience.com/25072-yeti-abominable-snowman.html"
+        },
+        {
+          "title": "Daniel Capper, The Friendly Yeti (2012), Journal for the Study of Religion, Nature and Culture",
+          "url": "https://doi.org/10.1558/jsrnc.v6i1.71"
+        }
+      ]
+    },
+    {
+      "id": "tarasque",
+      "figure": "tarasque",
+      "lat": 43.8,
+      "lon": 4.66,
+      "name": {
+        "sv": "Tarasque",
+        "en": "The Tarasque"
+      },
+      "place": {
+        "sv": "Tarascon, Frankrike",
+        "en": "Tarascon, France"
+      },
+      "tale": {
+        "sv": "Enligt legenden höll odjuret till vid floden Rhône och sänkte båtar för dem som ville över. Andedräkten var giftig. Det gick på sex ben med björnklor, bar sköldpaddsskal och hade lejonhuvud och ormsvans.",
+        "en": "According to the legend, the monster lurked by the river Rhône and sank the boats of those who tried to cross. Its breath was poisonous. It walked on six legs with bear claws, carried a turtle's shell and had a lion's head and a snake's tail."
+      },
+      "origin": {
+        "sv": "Odjuret finns i den medeltida samlingen Legenda aurea, där helgonet Marta möter det. Ungefär på 1400-talet fanns det sexfotade djuret med sköldpaddsskal på staden Tarascons sigill. Enligt traditionen lät René av Anjou det vara med vid pingstfesten 1474, men enligt Wikipedia har årtalet inte gått att spåra till något underlag.",
+        "en": "The monster appears in the medieval collection the Golden Legend, where Saint Martha encounters it. Around the 1400s the six-footed animal with a turtle shell was on the seal of the town of Tarascon. According to tradition, René of Anjou brought it into the Pentecost festival in 1474, but according to Wikipedia the date has not been traced to any underlying record."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Tarasque, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tarasque"
+        },
+        {
+          "title": "Processional giants and dragons in Belgium and France, UNESCO",
+          "url": "https://ich.unesco.org/en/RL/processional-giants-and-dragons-in-belgium-and-france-00153"
+        }
+      ],
+      "note": {
+        "sv": "Festen med odjuret är en levande tradition i Tarascon. Den hålls varje år sedan 1946, och Unesco tog upp den 2005 bland processionsjättar och drakar i Belgien och Frankrike.",
+        "en": "The festival with the monster is a living tradition in Tarascon. It has been held every year since 1946, and in 2005 UNESCO included it among the processional giants and dragons of Belgium and France."
+      }
+    },
+    {
+      "id": "alicanto",
+      "figure": "alicanto",
+      "lat": -24.5,
+      "lon": -69.25,
+      "name": {
+        "sv": "Alicanto",
+        "en": "The Alicanto"
+      },
+      "place": {
+        "sv": "Atacamaöknen, Chile",
+        "en": "The Atacama Desert, Chile"
+      },
+      "tale": {
+        "sv": "Enligt sägnen springer en fågel genom öknen om natten, och vingarna lyser i mörkret. Fågeln lever av malm: guld gör vingarna gyllene och silver gör dem silvriga. Den som följer efter utan att bli sedd kan hitta en rik malmåder. Märker fågeln förföljaren kan den i stället leda hen mot ett stup.",
+        "en": "According to the legend, a bird races across the desert after dark, its wings lighting up the night. It lives on ore: gold turns the wings golden and silver turns them silvery. Anyone who follows it unseen may find a rich vein of ore. If the bird notices its pursuer, it may instead lead them towards a precipice."
+      },
+      "origin": {
+        "sv": "Vingarna är det inget fel på, säger sägnen, men fågeln har ätit sig för tung av malm för att lyfta. Folkloristen Julio Vicuña Cifuentes gav ut en beskrivning av den 1914 och igen 1915, och den finns också i den engelska utgåvan av Jorge Luis Borges bok om påhittade väsen från 1969.",
+        "en": "There is nothing wrong with its wings, the legend says, but the bird has eaten so much ore that it is too heavy to take off. The folklorist Julio Vicuña Cifuentes published an account of it in 1914 and again in 1915, and it also appears in the 1969 English edition of Jorge Luis Borges's Book of Imaginary Beings."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Alicanto, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Alicanto"
+        }
+      ]
+    },
+    {
+      "id": "jersey-devil",
+      "figure": "jersey-devil",
+      "lat": 39.75,
+      "lon": -74.6,
+      "name": {
+        "sv": "Jersey Devil",
+        "en": "The Jersey Devil"
+      },
+      "place": {
+        "sv": "Pine Barrens, New Jersey, USA",
+        "en": "Pine Barrens, New Jersey, USA"
+      },
+      "tale": {
+        "sv": "Mrs Leeds fick sitt trettonde barn, säger sägnen. Strax efter födseln förvandlades det till ett odjur med vingar, flög sin väg och gömde sig i skogarna och träsken. Där ska det fortfarande skrika om nätterna.",
+        "en": "Mrs Leeds had her thirteenth child, the legend says. Soon after birth it turned into a winged monster, flew away and hid in the woods and swamps. There it is still said to shriek at night."
+      },
+      "origin": {
+        "sv": "Källorna är inte överens om när sägnen utspelar sig: Live Science skriver tidigt 1700-tal, EBSCO mitten av 1700-talet. Beskrivningarna varierar också. Ofta har odjuret hästhuvud, horn och klövar, men svansen är omstridd. År 1909 kom en rad rapporter om iakttagelser och klövspår. Folkloristen Angus Kress Gillespie berättar att en affärsman i Philadelphia då målade en känguru grön, satte vingar på den och ställde ut den. Poddaren Brian Dunning skriver att det inte verkar finnas några samtida källor som kopplar Daniel Leeds eller hans fruar till en djävulsliknande gestalt.",
+        "en": "The sources disagree on when the legend is set: Live Science says the early 1700s, EBSCO the mid-1700s. Descriptions vary too. The monster often has a horse's head, horns and hooves, but the tail is disputed. In 1909 there was a string of reports of sightings and hoofprints. The folklorist Angus Kress Gillespie relates that a Philadelphia businessman then painted a kangaroo green, put wings on it and exhibited it. The podcaster Brian Dunning writes that there seem to be no contemporary sources linking Daniel Leeds or his wives to a devil-like figure."
+      },
+      "picture": {
+        "file": "images/vasen/jersey-devil-1909.webp",
+        "width": 614,
+        "height": 863,
+        "caption": {
+          "sv": "Jersey Devil i en tidning i Philadelphia, 1909. Upphovsperson okänd.",
+          "en": "The Jersey Devil in a Philadelphia newspaper, 1909. Artist unknown."
+        },
+        "credit": "Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Jersey_Devil_Philadelphia_Post_1909.jpg",
+        "checked": "2026-12-25"
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Jersey Devil (cryptozoology), EBSCO",
+          "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/jersey-devil-cryptozoology"
+        },
+        {
+          "title": "Jersey Devil: Impossible Animal of Story & Legend, Live Science",
+          "url": "https://www.livescience.com/28167-jersey-devil.html"
+        },
+        {
+          "title": "The Jersey Devil and Folklore, Pinelands Alliance",
+          "url": "https://pinelandsalliance.org/learn-about-the-pinelands/pinelands-history-and-culture/the-jersey-devil-and-folklore/"
+        }
+      ]
+    }
+  ]
+}

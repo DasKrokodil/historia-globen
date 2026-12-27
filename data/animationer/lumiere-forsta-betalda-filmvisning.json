@@ -1,0 +1,17 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Serien om filmen. Plats och år kommer ur händelserna i data/events.json: years säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Definitionen är att filmen, eller filmerna på festivalen, visades för publik på platsen det året. Utelämnat: Alam Ara 1931 (samma stad som Raja Harishchandra), Borom Sarret 1963 och La Noire 1966 (platsen är där filmen utspelas, inte där den visades), Star Wars 1977 (platsen är hela USA), Studio Misr 1935 (en studio), Living in Bondage (videofilm) och Godzilla 1954 (bara Wikipedia och en fansida hittades för visningen i Nagoya).",
+  "view": "world",
+  "years": [[900, 1895.99], [4200, 1905], [6000, 1906.98], [8500, 1913.3], [10300, 1917.86], [12900, 1955.65], [14800, 1969], [17200, 2002], [19000, 2006]],
+  "labels": [
+    {"event": "lumiere-forsta-betalda-filmvisning", "name": {"sv": "Paris", "en": "Paris", "de": "Paris", "es": "París", "fr": "Paris"}, "side": "west", "keep": "all"},
+    {"event": "dingjun-mountain-kinas-forsta-film", "name": {"sv": "Peking", "en": "Beijing", "de": "Peking", "es": "Pekín", "fr": "Pékin"}, "side": "west", "dy": -28, "keep": "all"},
+    {"event": "the-story-of-the-kelly-gang", "name": {"sv": "Melbourne", "en": "Melbourne", "de": "Melbourne", "es": "Melbourne", "fr": "Melbourne"}, "side": "west", "dy": -16, "keep": "wide"},
+    {"event": "raja-harishchandra-har-premiar", "name": {"sv": "Bombay (Mumbai)", "en": "Bombay (Mumbai)", "de": "Bombay (Mumbai)", "es": "Bombay (Mumbai)", "fr": "Bombay (Mumbai)"}, "side": "west", "dy": 14},
+    {"event": "el-apostol-forsta-animerade-langfilmen", "name": {"sv": "Buenos Aires", "en": "Buenos Aires", "de": "Buenos Aires", "es": "Buenos Aires", "fr": "Buenos Aires"}, "keep": "all"},
+    {"event": "pather-panchali-har-premiar-1955", "name": {"sv": "Calcutta (Kolkata)", "en": "Calcutta (Kolkata)", "de": "Kalkutta (Kolkata)", "es": "Calcuta (Kolkata)", "fr": "Calcutta (Kolkata)"}},
+    {"event": "forsta-filmfestivalen-i-ouagadougou-1969", "name": {"sv": "Ouagadougou", "en": "Ouagadougou", "de": "Ouagadougou", "es": "Uagadugú", "fr": "Ouagadougou"}, "side": "west", "dy": 12, "keep": "wide"},
+    {"event": "dokufest-i-prizren", "name": {"sv": "Prizren, Kosovo", "en": "Prizren, Kosovo", "de": "Prizren, Kosovo", "es": "Prizren, Kosovo", "fr": "Prizren, Kosovo"}, "dy": 8},
+    {"event": "dockanema-filmfestival", "name": {"sv": "Maputo", "en": "Maputo", "de": "Maputo", "es": "Maputo", "fr": "Maputo"}, "dy": 8}
+  ]
+}

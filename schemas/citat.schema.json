@@ -29,6 +29,8 @@
       "type": "object",
       "required": ["id", "original", "year", "sources", "rights", "review"],
       "additionalProperties": false,
+      "if": { "properties": { "rights": { "const": "short-quote" } } },
+      "then": { "required": ["context"] },
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
         "original": {
@@ -66,8 +68,9 @@
         },
         "rights": {
           "enum": ["public-domain", "short-quote"],
-          "description": "public-domain: verket är fritt. short-quote: kort citat med källhänvisning enligt citaträtten (högst 300 tecken i original.text)."
+          "description": "public-domain: verket är fritt. short-quote: kort citat med källhänvisning enligt citaträtten (högst 300 tecken i original.text, låttexter högst 2 rader och 100 tecken, context krävs). Omfattas inte av CC BY 4.0."
         },
+        "song": { "const": true, "description": "Citatet är ur en låttext: lägre gräns för short-quote (validate-site.py)." },
         "attributed": {
           "type": "object",
           "required": ["reason"],
@@ -78,7 +81,7 @@
           }
         },
         "note": { "$ref": "#/$defs/text", "description": "Öppen not om osäker ordalydelse eller datum, till exempel att källorna skiljer sig." },
-        "context": { "$ref": "#/$defs/text", "description": "Kort kontextrad, krävs för citat från en omstridd person." },
+        "context": { "$ref": "#/$defs/text", "description": "Kort kontextrad, krävs för short-quote och för citat från en omstridd person." },
         "review": { "enum": ["draft", "source-checked", "two-sources"] }
       }
     }

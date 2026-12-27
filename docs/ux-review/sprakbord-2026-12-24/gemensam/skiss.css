@@ -1,0 +1,7 @@
+/* Gemensam grund för skisserna (#4697). Färger och typsnitt kommer från sajtens css/style.css; här nollställs bara sidans egen layout. */
+html, body { height: auto; min-height: 100%; overflow: visible; }
+html { overflow-y: auto; }
+body { position: static; margin: 0; background: radial-gradient(120% 80% at 50% 0, var(--night-2), var(--night) 70%); color: var(--parchment); font-family: var(--f-body); touch-action: auto; }
+*, *::before, *::after { box-sizing: border-box; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,172 @@
+{
+ "enhet": "ipad",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 12,
+ "handlingar": 20,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 90,
+ "sista_mått": {
+  "vyn": "810×1080",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 43,
+  "tidslinjemarkeringar": {
+   "antal": 97,
+   "minsta": "13×13"
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"16 händelser nära varandra: 4 kulturhänd\"",
+    "tacks_av": "img",
+    "rutor": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "img",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "span.ff-persp-measure \"Mått: Höjd\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"7 händelser nära varandra: 2 händelser i\"",
+    "tacks_av": "span.ff-persp-src \"Källa: Eiffel Tower – Wikipedia\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "li.ff-persp-side \"Cheopspyramiden, ursprunglig höjd 146,6 \"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"14 händelser nära varandra: 5 riken och \"",
+    "tacks_av": "img",
+    "rutor": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 katastrof, \"",
+    "tacks_av": "img",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "tacks_av": "span.ff-persp-head \"Cheopspyramiden och Eiffeltornet\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 krigshändel\"",
+    "tacks_av": "button#ff-min.ff-min \"Dölj Visste du?-kortet\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rymdhändels\"",
+    "tacks_av": "span.ff-cap \"Eiffeltornet står klart\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Gill fotograferar den stora kometen och \"",
+    "tacks_av": "span.ff-persp-calc \"Uträkning: 300 m ÷ 146,6 m ≈ 2 gånger (a\"",
+    "rutor": "407×24"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.gcluster \"16 händelser nära varandra: 4 kulturhänd\"",
+    "storlek": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"7 händelser nära varandra: 2 händelser i\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 1 upptäcktsre\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"14 händelser nära varandra: 5 riken och \"",
+    "storlek": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 katastrof, \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rike eller \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 vetenskapli\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 krigshändel\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 vetenskapli\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 rymdhändels\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.glabel.glabel-near \"Gill fotograferar den stora kometen och \"",
+    "storlek": "407×24"
+   },
+   {
+    "knapp": "button#ff-min.ff-min \"Dölj Visste du?-kortet\"",
+    "storlek": "44×26"
+   },
+   {
+    "knapp": "a \"Great Pyramid of Giza – Wikipedia\"",
+    "storlek": "201×18"
+   },
+   {
+    "knapp": "a \"Eiffel Tower – Wikipedia\"",
+    "storlek": "143×18"
+   },
+   {
+    "knapp": "button.level-btn.is-door \"←Före 3000 f.Kr.\"",
+    "storlek": "127×32"
+   },
+   {
+    "knapp": "button.level-btn \"3000 f.Kr.–i dag\"",
+    "storlek": "113×32"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "button.glabel.glabel-near \"Gill fotograferar den stora kometen och \"",
+    "b": "section#funfact.funfact.ff-has-pics \"Visste du?-kortet\"",
+    "yta": 6484
+   }
+  ],
+  "fri_glob_procent": 49
+ }
+}

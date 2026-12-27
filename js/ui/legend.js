@@ -24,19 +24,25 @@ const LOW_LANDSCAPE = '(max-height: 480px) and (orientation: landscape)'; // sam
  * Lägger förklaringen under rubriken uppe till vänster och ger dess topp i px. I låg liggande yta (liggande telefon, #3606) kan stegknapparna eller, medan
  * ett land följs, följarket ligga över knappen (css/style.css lägger den då 110 px över kanten): då flyttas den överst till vänster, ovanför rubriken,
  * om det ryms (data-low-top, som css läser). Bara när något täcker den, så att alla andra ytor ligger som förut.
+ * Med raden som alltid syns (flödets enhet och källa, #3750) är rutan högre och ryms inte där: då läggs den till höger, under knapparna (data-low-right).
  */
 function legendTop(lg) {
   const mast = document.querySelector('.masthead');
   let top = Math.round((mast ? mast.getBoundingClientRect().bottom : 56) + 8);
-  delete lg.dataset.lowTop;
+  delete lg.dataset.lowTop; delete lg.dataset.lowRight;
   lg.style.top = `${top}px`;
   if (!matchMedia(LOW_LANDSCAPE).matches) return top;
   const me = lg.getBoundingClientRect(); // där den hamnar nu: css har en egen plats medan ett land följs
-  const h = (lg.querySelector('.rl-toggle')?.offsetHeight ?? 40) + 10;
+  const h = (lg.querySelector('.rl-toggle')?.offsetHeight ?? 40) + (lg.querySelector('.rl-pinned')?.offsetHeight ?? 0) + 10;
   const bar = document.querySelector(document.querySelector('.app.focusing.focus-var') ? '#focus-bar' : '.controls');
   const r = bar && !bar.hidden && bar.getClientRects().length ? bar.getBoundingClientRect() : null;
   const covered = r && me.top + h > r.top + 8 && me.top < r.bottom - 8;
   if (covered && (mast ? mast.getBoundingClientRect().top : Infinity) >= h + 16) { lg.dataset.lowTop = '1'; lg.style.top = '8px'; top = 8; }
+  else if (covered && lg.querySelector('.rl-pinned')) {
+    lg.dataset.lowRight = '1';
+    top = Math.round((document.querySelector('.top-actions')?.getBoundingClientRect().bottom ?? 62) + 8);
+    lg.style.top = `${top}px`;
+  }
   return top;
 }
 
@@ -139,7 +145,7 @@ export class ReligionLegend {
    * theme (#3467) = { layers: [namn] } medan man följer ett tema, annars null: rutan Lager medan du följer visas då alltid, med lagren som temat visar,
    * knappen Välj lager (öppnar Lager) och att lagren och kartans läge blir som innan när temat avslutas. Samma ruta och samma rad om dämpade
    * lager (Visa som vanligt) som platsen och de andra fokusen har; de får inte raderna om temat.
-   * images (bildlagren, #1096) = [{ id, title, text, keys: [{ swatch, text }], sources: [{ title, url }] }] eller null: skivor med en text om
+   * images (bildlagren, #1096) = [{ id, title, text, keys: [{ swatch, text }], sources: [{ title, url }], pinned }] (pinned = { swatch, text, source: { url, text } }: raden som syns även när listan är hopfälld) eller null: skivor med en text om
    * osäkerheten, till exempel istidens kust, som annars bara syns som färg.
    * Finns inget att förklara döljs rutan.
    */
@@ -187,12 +193,16 @@ export class ReligionLegend {
     // När bara bildlagret förklaras står skivans rubrik i knappen (så att "modell" syns hopfälld i mobil) och upprepas inte.
     // Har raden keys (#1564) står ett tecken per ytstil på egen rad, och rubriken och texten står utan tecken.
     const imagesHtml = !images ? '' : images.map(n => { const keyed = !!n.keys?.length; return `<div class="rl-images" data-image-note="${esc(n.id)}">
-      ${n.title === title ? '' : `<p class="rl-note rl-row">${keyed ? '' : '<span class="swatch rl-shelf" aria-hidden="true"></span>'}<strong>${esc(n.title)}</strong></p>`}
+      ${n.title === title ? '' : `<p class="rl-note rl-row">${keyed || n.pinned ? '' : '<span class="swatch rl-shelf" aria-hidden="true"></span>'}<strong>${esc(n.title)}</strong></p>`}
       ${keyed ? n.keys.map(k => `<p class="rl-note rl-row" data-image-key="${esc(k.swatch)}"><span class="swatch rl-${esc(k.swatch)}" aria-hidden="true"></span>${esc(k.text)}</p>`).join('') : ''}
       ${n.fixed ? `<p class="rl-image-fixed" data-image-fixed>${esc(n.fixed)}</p>` : ''}
-      <p class="rl-image-text">${n.title === title && !keyed && !n.fixed ? '<span class="swatch rl-shelf" aria-hidden="true"></span> ' : ''}${esc(n.text)}${n.sources.length ? ` ${esc(ui('legend.spreadSources'))} ${
+      <p class="rl-image-text">${n.title === title && !keyed && !n.fixed && !n.pinned ? '<span class="swatch rl-shelf" aria-hidden="true"></span> ' : ''}${esc(n.text)}${n.sources.length ? ` ${esc(ui('legend.spreadSources'))} ${
         n.sources.map((src, k) => `<a class="rl-spread-src" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${k + 1}<span class="sr-only"> ${esc(src.title)} ${esc(ui('legend.newTab'))}</span></a>`).join(', ')}.` : ''}</p>
       ${n.credit ? `<p class="rl-note rl-image-credit" data-image-credit>${esc(n.credit)}</p>` : ''}</div>`; }).join('');
+    // Flödets enhet och källa (#399, #3750) står utanför den hopfällbara listan: de ska synas så länge prickarna syns, även i mobil
+    const pinned = images?.find(n => n.pinned)?.pinned;
+    const pinnedHtml = !pinned ? '' : `<div class="rl-pinned" data-pinned-note><p class="rl-note rl-row"><span class="swatch rl-${esc(pinned.swatch)}" aria-hidden="true"></span><span>${esc(pinned.text)}</span></p>${
+      pinned.source ? `<p class="rl-note"><a class="rl-spread-src" href="${esc(pinned.source.url)}" target="_blank" rel="noopener noreferrer">${esc(pinned.source.text)}<span class="sr-only"> ${esc(ui('legend.newTab'))}</span></a></p>` : ''}</div>`;
     // Vad symbolerna betyder (#271)
     const symbolsHtml = !items.length ? '' : `<p class="rl-note rl-sym-note">${esc(ui('legend.symbolsNote'))}</p>`;
     // Faktarutan på begäran (#308), när någon religion som syns har en
@@ -231,17 +241,22 @@ export class ReligionLegend {
       shown.map(({ religion: r, sure }) => `<span class="rl-dot${sure ? '' : ' rl-dot-pale'}" style="background:${esc(r.color)}" title="${esc(t(r.name))}"></span>`).join('')}${
       items.length > shown.length ? `<span class="rl-more">+${items.length - shown.length}</span>` : ''}${
       war ? `<span class="rl-dot rl-hatch" style="--war:${esc(CAT.krig.color)}" title="${esc(ui('legend.warTheatre'))}"></span>` : ''}</span>`;
-    const html = `<button type="button" class="rl-toggle" aria-expanded="${open}" aria-controls="rl-body"><span class="rl-title">${esc(title)}</span><span class="rl-chev" aria-hidden="true"></span>${dotsHtml}</button>${hintHtml}
+    const html = `<button type="button" class="rl-toggle" aria-expanded="${open}" aria-controls="rl-body"><span class="rl-title">${esc(title)}</span><span class="rl-chev" aria-hidden="true"></span>${dotsHtml}</button>${hintHtml}${pinnedHtml}
       <div id="rl-body" class="rl-body" ${open ? '' : 'hidden'}>${coverageHtml}${levelHtml}${discHtml}${noKnowledge}${aboutHtml}${religionsHtml}${symbolsHtml}${areasHtml}${warHtml}${spreadHtml}${imagesHtml}${creditHtml}${themeHtml}${fadeHtml}</div>`;
     // Samma innehåll ritas inte om, så att musen och tangentbordets fokus ligger kvar på raden (#271)
     if (html !== this._html) {
       const focused = this.legend.contains(document.activeElement) && document.activeElement.dataset.religion;
+      // Knappen och källänkarna (#399): uppspelningen byter innehåll, och fokus får inte tappas
+      const here = this.legend.contains(document.activeElement) ? document.activeElement : null;
+      const focusedToggle = here?.matches('.rl-toggle'), focusedLink = here?.matches('a.rl-spread-src') ? here.href : null;
       const focusedMore = this.legend.contains(document.activeElement) ? document.activeElement.dataset?.spreadToggle : undefined;
       const scroll = this.legend.querySelector('.rl-body')?.scrollTop ?? 0;
       this.legend.innerHTML = this._html = html;
       const body = this.legend.querySelector('.rl-body'); if (body) body.scrollTop = scroll;
       if (focused) this.legend.querySelector(`[data-religion="${focused}"]`)?.focus({ preventScroll: true });
       if (focusedMore !== undefined) [...this.legend.querySelectorAll('[data-spread-toggle]')].find(b => b.dataset.spreadToggle === focusedMore)?.focus({ preventScroll: true });
+      if (focusedToggle) this.legend.querySelector('.rl-toggle')?.focus({ preventScroll: true });
+      if (focusedLink) [...this.legend.querySelectorAll('a.rl-spread-src')].find(a => a.href === focusedLink)?.focus({ preventScroll: true });
     }
     this.legend.hidden = false;
   }
@@ -272,7 +287,7 @@ export class ReligionLegend {
       const r = el.getBoundingClientRect();
       if (r.width && r.left < me.right && r.right > me.left && r.bottom > top) limit = Math.min(limit, r.top);
     }
-    const head = lg.querySelector('.rl-toggle').offsetHeight + (lg.querySelector('.rl-hint')?.offsetHeight ?? 0);
+    const head = lg.querySelector('.rl-toggle').offsetHeight + (lg.querySelector('.rl-hint')?.offsetHeight ?? 0) + (lg.querySelector('.rl-pinned')?.offsetHeight ?? 0);
     const room = limit - GAP - top - head - 14; // 14 = rutans utfyllnad
     if (room < 56) body.hidden = true; // för lite plats: bara knappen syns
     else body.style.maxHeight = `${Math.floor(room)}px`;

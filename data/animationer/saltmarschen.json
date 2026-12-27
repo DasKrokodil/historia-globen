@@ -1,0 +1,96 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Timmar från avmarschen den 12 mars 1930 kl. 6.30 indisk tid (UTC+5.30, 01.00 världstid). Dagarna och platserna är Gandhi Heritage Portals dagslista (Sabarmati-ashramets arkivwebbplats), öppnad 2026-12-24. Listan ger klockslag bara för starten den 12 mars och för saltet den 6 april, båda kl. 6.30. Källorna skiljer sig om klockslaget den 6 april: Wikipedia och mkgandhi.org anger 8.30. Därför står inget klockslag i texten. För övriga dagar står bara vila mitt på dagen (day halt) eller kvällsrast (evening halt); här används kl. 12 och kl. 18 för dem, och för framkomsten till Dandi på morgonen den 5 april kl. 8.30. De klockslagen är antaganden och visas inte för besökaren, bara datum. Vilodagarna den 17, 24 och 31 mars (Anand, Samni, Delad) är med som stillastående rader fram till kl. 6.30 dagen efter; annars är nätterna inte utritade, utan figuren går i jämn fart. Raderna: Sabarmati, Aslali, Bareja (dag), Navagam, Matar, Nadiad, Boriavi (dag), Anand (två), Napa/Nahapa (dag), Borsad, Ankhi, Jambusar (dag), Amod, Samni (två), Tralsa (dag), Broach/Bharuch (dag), Ankleshwar, Sajod (dag), Delad (två), Surat, Vanz, Navsari, Vijalpur (dag), Matwad, Dandi. Utelämnade rastplatser, vars läge inte hittades i GeoNames eller Wikidata: Kankapura och Kareli (19-20 mars), Derol (25 mars), Mangrol, Umrachi och Bhatgam (27-29 mars), och dagrasterna i Wasna, Dabhan, Ras, Gajera, Buva, Rayma, Ertham, Sandhier, Chhaprabhatha, Dindoli och Dhaman. Där är vägen rak. Den raka linjen är därför kortare än den gångna vägen, och avviker mest mellan Sajod och Delad, där marschen gick längre västerut. Portalens dagsetapper summerar till 255 miles, cirka 410 km; Wikipedia anger 385 km. Lägen: GeoNames (Aslali 12195588, Bareja 1277012, Boriavi 11184276, Nahapa 1262150, Jambusar 1269350, Vijalpor 13157141, Navagam 1261624, Matar 1263387, Nadiad 1262292, Anand 1278685, Borsad 1275230, Ankhi 1278558 och Samni 1257515 är järnvägsstationerna, Amod 1278742, Tralsa 8477243, Bharuch 1276100, Ankleshwar 1278553, Sajod 1257726, Surat 1255364, Navsari 1261653, Matwad 1263319) och Wikidata (Sabarmati-ashramet Q1410702; Delad och Vanz saknar egen plats med läge och har fått läget för bankkontoret i byn, Q66646408 och Q70090014). Dandi är händelsens egen plats.",
+  "source": "ghp-dandi-march-1930",
+  "start": "1930-03-12T01:00Z",
+  "frame": [
+    72.1,
+    20.75,
+    73.5,
+    23.2
+  ],
+  "figures": [
+    "walker"
+  ],
+  "places": [
+    {
+      "row": 0,
+      "name": {
+        "sv": "Sabarmati",
+        "en": "Sabarmati",
+        "de": "Sabarmati",
+        "es": "Sabarmati",
+        "fr": "Sabarmati"
+      }
+    },
+    {
+      "row": 17,
+      "side": "west",
+      "name": {
+        "sv": "Broach (Bharuch)",
+        "en": "Broach (Bharuch)",
+        "de": "Broach (Bharuch)",
+        "es": "Broach (Bharuch)",
+        "fr": "Broach (Bharuch)"
+      }
+    },
+    {
+      "row": 22,
+      "dy": -4,
+      "name": {
+        "sv": "Surat",
+        "en": "Surat",
+        "de": "Surat",
+        "es": "Surat",
+        "fr": "Surat"
+      }
+    },
+    {
+      "row": 27,
+      "side": "west",
+      "name": {
+        "sv": "Dandi",
+        "en": "Dandi",
+        "de": "Dandi",
+        "es": "Dandi",
+        "fr": "Dandi"
+      }
+    }
+  ],
+  "columns": [
+    "figure",
+    "hour",
+    "lat",
+    "lon"
+  ],
+  "rows": [
+    [0, 0, 23.06, 72.5808],
+    [0, 11.5, 22.9199, 72.5956],
+    [0, 29.5, 22.8486, 72.5914],
+    [0, 35.5, 22.7979, 72.5787],
+    [0, 59.5, 22.7067, 72.6611],
+    [0, 83.5, 22.6939, 72.8616],
+    [0, 101.5, 22.6112, 72.9328],
+    [0, 107.5, 22.5525, 72.9552],
+    [0, 144, 22.5525, 72.9552],
+    [0, 149.5, 22.4768, 72.9154],
+    [0, 155.5, 22.4079, 72.8982],
+    [0, 227.5, 22.0765, 72.8539],
+    [0, 245.5, 22.0524, 72.8007],
+    [0, 251.5, 21.9932, 72.8705],
+    [0, 275.5, 21.8666, 72.9221],
+    [0, 312, 21.8666, 72.9221],
+    [0, 317.5, 21.8038, 72.962],
+    [0, 341.5, 21.6948, 72.9805],
+    [0, 347.5, 21.6324, 72.99],
+    [0, 365.5, 21.6193, 72.904],
+    [0, 443.5, 21.3076, 72.8671],
+    [0, 480, 21.3076, 72.8671],
+    [0, 491.5, 21.1959, 72.8302],
+    [0, 515.5, 21.0919, 72.9036],
+    [0, 539.5, 20.9424, 72.9247],
+    [0, 557.5, 20.9221, 72.9095],
+    [0, 563.5, 20.923, 72.8307],
+    [0, 578, 20.8865, 72.8009]
+  ]
+}

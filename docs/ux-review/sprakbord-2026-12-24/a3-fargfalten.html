@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skiss a3: Färgfälten</title>
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../css/style.css">
+<link rel="stylesheet" href="gemensam/skiss.css">
+<style>
+/* Affisch: ett enda fält delat i liggande band. Bandet är gruppen, storleken är rangordningen. */
+.f3 { max-width: 1120px; margin: 28px auto; background: var(--night-2); color: var(--parchment); font-size: 15px; line-height: 1.5; }
+.f3 p, .f3 h1, .f3 h2, .f3 h3, .f3 ul { margin: 0; padding: 0; } .f3 ul { list-style: none; }
+.f3 a { color: inherit; text-underline-offset: 3px; }
+.f3 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.f3-topp { display: flex; align-items: center; justify-content: space-between; padding: 14px 26px 10px 40px; }
+.f3-topp h1 { font: 400 20px/1.2 var(--f-display); }
+.f3-topp button { width: 44px; height: 44px; font-size: 24px; }
+.f3-val { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 40px; }
+.f3-val button { min-height: 60px; font: 400 25px/1 var(--f-display); }
+.f3-val button:hover { background: var(--night-3); }
+.f3-val button[aria-pressed=true] { background: var(--brass); color: var(--night); }
+.f3-band { display: grid; grid-template-columns: 1fr 340px; gap: 14px 48px; padding: 30px 40px 32px; }
+.f3-band h2 { grid-column: 1 / 3; font: italic 400 22px/1.2 var(--f-display); }
+.f3-band :focus-visible { outline-color: currentColor; }
+.f3-samma, .f3-lan { color: var(--night); }
+.f3-samma :focus-visible, .f3-lan :focus-visible { outline: 3px solid var(--night); }
+.f3-samma { background: var(--brass); }
+.f3-lan { padding-top: 50px; background: repeating-linear-gradient(135deg, var(--brass) 0 12px, transparent 12px 24px) top / 100% 24px no-repeat, var(--parchment); }
+.f3-annat { background: var(--night-3); } .f3-annat + .f3-annat { background: var(--night-2); } .f3-annat + .f3-annat + .f3-annat { background: var(--night); }
+.f3-ord { display: flex; flex-wrap: wrap; gap: 18px 60px; align-content: start; }
+.f3-ord b { display: block; font: 400 68px/1 var(--f-display); white-space: nowrap; }
+.f3-samma .f3-ord b { font-size: 104px; letter-spacing: -.01em; margin-left: -4px; }
+.f3-samma .f3-ord.manga b { font-size: 76px; } .f3-ord.manga { column-gap: 44px; }
+.f3-ord.fyra { display: grid; grid-template-columns: max-content 1fr; row-gap: 22px; }
+/* Kyrilliska och devanagari: systemets antikva, cirka fyra femtedelar av storleken, tätare spärrning i de största graderna */
+.f3-ord b:lang(ru) { font: 400 54px/1.26 "PT Serif", "Noto Serif", Georgia, "Times New Roman", serif; }
+.f3-ord b:lang(hi) { font: 400 52px/1.31 "Noto Serif Devanagari", "Kohinoor Devanagari", "Nirmala UI", serif; }
+.f3-samma .f3-ord.manga b:is(:lang(ru), :lang(hi)) { font-size: 59px; line-height: 1.29; margin-left: 0; }
+.f3-namn { display: block; margin-top: 6px; font: 400 14px/1.4 var(--f-mono); }
+.f3-hor { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; min-width: 44px; font: 600 14px/1 var(--f-body) !important; }
+.f3-hor::before { content: ""; width: 0; height: 0; border: 7px solid transparent; border-left: 12px solid currentColor; border-right: 0; }
+.f3-hor[aria-pressed=true]::before { width: 11px; height: 13px; border: solid currentColor; border-width: 0 4px; }
+.f3-hor:hover { text-decoration: underline; text-underline-offset: 4px; }
+.f3-tyst { display: flex; align-items: center; min-height: 44px; font: italic 400 17px/1 var(--f-display); }
+.f3-talare { display: block; padding-top: 10px; background: linear-gradient(90deg, currentColor 40%, color-mix(in srgb, currentColor 28%, transparent) 40%) top / 100% 4px no-repeat; font: 400 13px/1.45 var(--f-mono); }
+.f3-band .kalla { margin-top: 8px; font-size: 13px; line-height: 1.45; }
+.f3-not { display: grid; grid-template-columns: 1fr 340px; gap: 8px 48px; padding: 22px 40px; background: var(--night); font-size: 14px; }
+.f3 .mono { font: 400 13px/1.5 var(--f-mono); color: var(--parchment-dim); }
+.f3-vik { display: flex !important; width: 100%; min-height: 68px; align-items: center; justify-content: space-between; padding: 0 40px !important; background: var(--ocean) !important; font: 400 26px/1.1 var(--f-display) !important; text-align: left; }
+.f3-vik::after { content: ""; width: 12px; height: 12px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-4px) rotate(45deg); }
+.f3-vik[aria-expanded=true]::after { transform: translateY(3px) rotate(225deg); }
+/* Trädet: samma fält, delade uppifrån och ned. Bredden är antalet språk här, inget annat. */
+.f3 .f3-trad { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: auto auto auto; background: var(--night); gap: 2px; padding: 2px 40px 0; }
+.f3-trad :is(ul, li) { display: contents; }
+.f3-cell { padding: 14px 14px 16px; min-width: 0; }
+.f3-cell.fam { grid-row: 1; background: var(--ocean); font: 400 27px/1.1 var(--f-display); }
+.f3-cell.gren { grid-row: 2; background: color-mix(in srgb, var(--ocean) 60%, var(--night-2)); font: italic 400 21px/1.15 var(--f-display); }
+.f3-cell.lov { grid-row: 3; min-height: 148px; }
+.f3-cell.lov b { display: block; margin: 12px 0 10px; font: 400 36px/1.1 var(--f-display); }
+.f3-cell.lov b:lang(ru), .f3-cell.lov b:lang(hi) { font: 400 28px/1.4 "PT Serif", "Noto Serif", "Noto Serif Devanagari", Georgia, serif; }
+.f3-cell.lov span { display: block; font: 400 13px/1.35 var(--f-mono); }
+.f3-cell.samma { background: var(--brass); color: var(--night); } .f3-cell.annat { background: var(--night-3); }
+.f3-cell.lan { color: var(--night); background: repeating-linear-gradient(135deg, var(--brass) 0 7px, transparent 7px 14px) top / 100% 10px no-repeat, var(--parchment); }
+.f3-cell.utan { background: var(--night); color: var(--parchment-dim); }
+@media (max-width: 980px) {
+  .f3 { margin: 12px; } .f3-topp { padding: 8px 4px 6px 16px; }
+  .f3-val { padding: 0; } .f3-val button { min-height: 52px; font-size: 16.5px; }
+  .f3-band { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px 22px; } .f3-band h2 { grid-column: 1; font-size: 20px; } .f3-lan { padding-top: 36px; background-size: 100% 16px, auto; }
+  .f3-ord, .f3-ord.manga { gap: 10px 28px; } .f3-ord b { font-size: 54px; } .f3-samma .f3-ord b { font-size: 66px; margin-left: -2px; } .f3-samma .f3-ord.manga b { font-size: 48px; }
+  .f3-ord.fyra { grid-template-columns: 1fr 1fr; }
+  .f3-ord.manga li { min-width: calc(50% - 14px); }
+  .f3-ord b:lang(ru) { font-size: 43px; } .f3-ord b:lang(hi) { font-size: 41px; } .f3-samma .f3-ord.manga b:is(:lang(ru), :lang(hi)) { font-size: 38px; }
+  .f3-not { grid-template-columns: 1fr; padding: 18px 16px; } .f3-vik { padding: 0 20px 0 16px !important; font-size: 23px !important; }
+  /* På mobil vrids trädet: familj, gren och språk från vänster till höger */
+  .f3 .f3-trad { padding: 2px 0 0; grid-template-columns: 44px 104px 1fr; grid-template-rows: none; grid-auto-rows: minmax(98px, auto); }
+  .f3-cell { grid-column: auto !important; padding: 10px; }
+  .f3-cell.fam { grid-area: var(--r) / 1 / span var(--n) / 2 !important; writing-mode: vertical-rl; transform: rotate(180deg); text-align: right; padding: 10px; font-size: 22px; }
+  .f3-cell.gren { grid-area: var(--r) / 2 / span var(--n) / 3 !important; font-size: 18px; }
+  .f3-cell.lov { grid-area: var(--r) / 3 / span 1 / 4 !important; min-height: 0; } .f3-cell.lov b { margin: 2px 0 4px; font-size: 32px; } .f3-cell.lov b:lang(ru), .f3-cell.lov b:lang(hi) { font-size: 26px; line-height: 1.3; }
+  .f3-cell.lan { background-size: 100% 6px, auto; padding-top: 14px; }
+}
+</style>
+</head>
+<body>
+<main class="f3" aria-labelledby="f3-r">
+  <div class="f3-topp"><h1 id="f3-r">Språklabbet: samma sak, olika ord</h1><button type="button" aria-label="Stäng (gör inget i skissen)">×</button></div>
+  <div class="f3-val" role="group" aria-label="Välj ord"></div>
+  <div class="f3-falt"></div>
+  <div class="f3-not"></div>
+  <div class="f3-slakt"></div>
+  <p class="sr" aria-live="polite"></p>
+</main>
+<script type="module">
+import { hamta, SPRAK, TRAD, KIND, NOT, h } from './gemensam/skiss.js';
+const $ = s => document.querySelector(s);
+const ORD = await hamta();
+// gemensam/skiss.js läser sources.json som en uppslagsbok, men "sources" är en lista, så källorna blir tomma där. Fylls i här tills det är rättat.
+if (ORD.some(o => o.grupper.some(g => !g.kallor.length))) {
+  const [w, k] = await Promise.all(['ord', 'sources'].map(f => fetch(`../../../data/${f}.json`).then(r => r.json())));
+  const reg = new Map(k.sources.map(x => [x.id, x]));
+  for (const o of ORD) for (const g of o.grupper) g.kallor = w.words.find(x => x.id === o.id).groups.find(x => x.id === g.id).sources.map(id => reg.get(id)).filter(Boolean);
+}
+const UTAN_LJUD = new Set(['es', 'fi']); // de språk som saknar inspelning enligt uppdraget
+const SORT = ['samma', 'lan', 'annat'];
+const GLOTTOLOG = () => h('a', { href: 'https://glottolog.org/', target: '_blank', rel: 'noopener' }, 'Glottolog, CC BY 4.0');
+let ord = ORD.find(o => o.id === 'hund'), spelar = null, trad = false;
+const gruppAv = f => ord.grupper.find(g => g.id === f.group);
+const formPa = kod => ord.former.find(f => f.lang === kod);
+const sorterade = () => [...ord.grupper].sort((a, b) => SORT.indexOf(a.kind) - SORT.indexOf(b.kind));
+const sag = t => { $('[aria-live]').textContent = t; };
+const kallrad = g => h('p', { class: 'kalla' }, 'Källa: ', g.kallor.flatMap((k, i) => [i ? '; ' : '', h('a', { href: k.url, target: '_blank', rel: 'noopener' }, k.title)]));
+const valj = o => () => { ord = o; spelar = null; rita(); sag(`Visar ${o.betydelse}: ${o.former.length} språk.`); };
+const spela = kod => () => { spelar = spelar === kod ? null : kod; rita(); };
+function form(f) {
+  const pa = spelar === f.lang, namn = SPRAK[f.lang].namn;
+  return h('li', {}, h('b', { lang: f.lang }, f.word), h('span', { class: 'f3-namn' }, namn, f.translit && `, ${f.translit}`),
+    UTAN_LJUD.has(f.lang) ? h('span', { class: 'f3-tyst' }, 'Ingen inspelning')
+      : h('button', { type: 'button', class: 'f3-hor', 'data-nyckel': `l-${f.lang}`, 'aria-pressed': String(pa), 'aria-label': `${pa ? 'Stoppa' : 'Lyssna'}: ${f.word} på ${namn} (skiss, inget ljud ännu)`, onclick: spela(f.lang) }, pa ? 'Stoppa' : 'Lyssna'),
+    pa && h('span', { class: 'f3-talare' }, 'Skiss, inget ljud ännu', h('br'), 'Talare: [platshållare]', h('br'), 'Licens: [platshållare]'));
+}
+function tradfalt() {
+  let k = 1;
+  return h('ul', { class: 'f3-trad', 'aria-label': 'Språkträd: familj, gren, språk' }, TRAD.map(f => {
+    const n = f.grenar.flatMap(g => g.sprak).length, cell = (klass, start, span, ...b) => h('div', { class: `f3-cell ${klass}`, style: `grid-column:${start}/span ${span};--r:${start};--n:${span}` }, ...b);
+    return h('li', {}, cell('fam', k, n, f.familj), h('ul', {}, f.grenar.map(g => h('li', {}, cell('gren', k, g.sprak.length, g.gren), h('ul', {}, g.sprak.map(s => {
+      const o = formPa(s), kind = o && gruppAv(o).kind;
+      return h('li', {}, cell(`lov ${kind ?? 'utan'}`, k++, 1, h('span', {}, SPRAK[s].namn), o && h('b', { lang: s }, o.word), h('span', {}, kind ? KIND[kind].toLowerCase() : 'inte med här')));
+    }))))));
+  }));
+}
+function rita() {
+  const nyckel = document.activeElement?.dataset?.nyckel;
+  $('.f3-val').replaceChildren(...ORD.map(o => h('button', { type: 'button', 'data-nyckel': `o-${o.id}`, 'aria-pressed': String(o === ord), onclick: valj(o) }, o.betydelse)));
+  $('.f3-falt').replaceChildren(...sorterade().map(g => h('section', { class: `f3-band f3-${g.kind}` }, h('h2', {}, KIND[g.kind]),
+    h('ul', { class: `f3-ord${g.former.length > 2 ? ' manga' : ''}${g.former.length === 4 ? ' fyra' : ''}` }, g.former.map(form)), h('div', {}, h('p', {}, g.forklaring), kallrad(g)))));
+  $('.f3-not').replaceChildren(h('p', {}, NOT), h('p', { class: 'mono' }, 'Skiss a3. Lyssna är ett exempel: inget ljud ännu.'));
+  $('.f3-slakt').replaceChildren(h('button', { type: 'button', class: 'f3-vik', 'data-nyckel': 'vik', 'aria-expanded': String(trad), onclick: () => { trad = !trad; rita(); } }, 'Så är språken släkt'),
+    ...(trad ? [tradfalt(), h('div', { class: 'f3-not' }, h('p', {}, 'Trädet är förenklat till familj och en gren. Glottolog har fler led emellan, och trädet visar inte hur grenarna är släkt inbördes. Fältens storlek betyder bara hur många av språken här som hör dit. Källa: ', GLOTTOLOG(), '.'), h('p', { class: 'mono' }, 'Omstritt: [platshållare, skrivs när en källa är öppnad]'))] : []));
+  if (nyckel) document.querySelector(`[data-nyckel="${nyckel}"]`)?.focus({ preventScroll: true });
+}
+rita();
+const lage = (t, s) => async () => { ord = ORD.find(o => o.id === 'hund'); trad = t; spelar = s; rita(); scrollTo(0, 0); };
+window.LAGEN = { ord: lage(false, null), trad: lage(true, null), ljud: lage(false, 'fr') };
+</script>
+</body>
+</html>

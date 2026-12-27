@@ -1,0 +1,654 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "tro-makt-och-fyra-stand",
+  "group": "tid",
+  "title": {
+    "sv": "Tro, makt och fyra stånd, 1517–1691",
+    "en": "Faith, power and four estates, 1517–1691",
+    "de": "Glaube, Macht und vier Stände, 1517–1691",
+    "es": "Fe, poder y cuatro estamentos, 1517–1691",
+    "fr": "Foi, pouvoir et quatre états, 1517–1691"
+  },
+  "summary": {
+    "sv": "Vad hände när kungen tog makten över kyrkan? Möt bönder som gör uppror, flickor som ska lära sig läsa och samer som tvingas arbeta, och se vad som hände samtidigt i Japan, Brasilien och Mexiko.",
+    "en": "What happened when the king took power over the Church? Meet farmers who revolt, girls who have to learn to read and Sami who are forced to work, and see what happened at the same time in Japan, Brazil and Mexico.",
+    "de": "Was geschah, als der König die Macht über die Kirche übernahm? Triff Bauern, die einen Aufstand machen, Mädchen, die lesen lernen sollen, und Samen, die zur Arbeit gezwungen werden, und sieh, was gleichzeitig in Japan, Brasilien und Mexiko geschah.",
+    "es": "¿Qué pasó cuando el rey tomó el poder sobre la Iglesia? Conoce a campesinos que se rebelan, a niñas que deben aprender a leer y a samis obligados a trabajar, y mira qué pasaba al mismo tiempo en Japón, Brasil y México.",
+    "fr": "Que s’est-il passé quand le roi a pris le pouvoir sur l’Église ? Rencontre des paysans qui se révoltent, des filles qui doivent apprendre à lire et des Samis forcés de travailler, et vois ce qui se passait au même moment au Japon, au Brésil et au Mexique."
+  },
+  "review": "source-checked",
+  "lesson": {
+    "grades": "4-6",
+    "minutes": 30,
+    "curriculum": [
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 4–6, Maktförhållanden och levnadsvillkor i Norden, cirka 1500–1800: reformationen, framväxten av en stark kungamakt och uppror mot den, och hur livet skilde sig mellan olika grupper i ståndssamhället.",
+          "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), history in Swedish school years 4–6, Power relations and living conditions in the Nordic region, c. 1500–1800: the Reformation, the rise of a strong monarchy and revolts against it, and how life differed between groups in the society of estates.",
+          "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geschichte in den Klassen 4–6, Machtverhältnisse und Lebensbedingungen im Norden, ca. 1500–1800: die Reformation, der Aufstieg einer starken Königsmacht und Aufstände dagegen sowie die Unterschiede im Leben der Gruppen in der Ständegesellschaft.",
+          "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), historia en los cursos 4–6, Relaciones de poder y condiciones de vida en los países nórdicos, c. 1500–1800: la Reforma, el surgimiento de un poder real fuerte y las rebeliones contra él, y cómo se diferenciaba la vida de los grupos en la sociedad estamental.",
+          "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), histoire en classes 4 à 6 (numérotation suédoise), Rapports de pouvoir et conditions de vie dans le Nord, v. 1500–1800 : la Réforme, l’essor d’un pouvoir royal fort et les révoltes contre lui, et les différences de vie entre les groupes de la société d’ordres."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      },
+      {
+        "text": {
+          "sv": "Kopplad till samma del av Lgr22: vad historiska källor från tiden, till exempel brev, kan berätta om det förflutna. Lektionen tar också upp kyrkböcker.",
+          "en": "Linked to the same part of Lgr22: what historical sources from the time, for example letters, can tell us about the past. The lesson also covers parish registers.",
+          "de": "Bezogen auf denselben Teil von Lgr22: was historische Quellen aus der Zeit, zum Beispiel Briefe, über die Vergangenheit erzählen können. Auch Kirchenbücher kommen vor.",
+          "es": "Vinculado a la misma parte de Lgr22: qué pueden contar sobre el pasado las fuentes históricas de la época, por ejemplo las cartas. La lección trata también los registros parroquiales.",
+          "fr": "En lien avec la même partie de Lgr22 : ce que les sources historiques de l’époque, par exemple les lettres, peuvent raconter du passé. La leçon aborde aussi les registres paroissiaux."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "sv": "Eleverna vet att de flesta i Norden var katoliker på medeltiden. Det hjälper om de har mött Gustav Vasa.",
+      "en": "The students know that most people in the Nordic region were Catholics in the Middle Ages. It helps if they have come across Gustav Vasa.",
+      "de": "Die Schülerinnen und Schüler wissen, dass die meisten Menschen im Norden im Mittelalter katholisch waren. Es hilft, wenn sie Gustav Vasa schon kennen.",
+      "es": "El alumnado sabe que la mayoría de la gente de los países nórdicos era católica en la Edad Media. Ayuda que ya conozca a Gustavo Vasa.",
+      "fr": "Les élèves savent que la plupart des gens du Nord étaient catholiques au Moyen Âge. Il est utile qu’ils connaissent déjà Gustave Vasa."
+    },
+    "teacher": {
+      "sv": "Syfte: eleverna ska kunna ge exempel på vad reformationen och den starkare kungamakten betydde för olika grupper, och använda brev och kyrkböcker som källor. Öppna För lärare, välj Starta som lektion och välj Tro, makt och fyra stånd, 1517–1691. Visa turen med Presentationsläge eller låt eleverna arbeta två och två. Turen har 9 steg i tre kapitel. Fem steg har en fråga att fundera på (Wittenberg, Västerås, Småland, Örebro och Stockholm). Tala om katoliker och lutheraner med samma respekt. Stegen om Palmares och Nasafjäll handlar om slaveri och tvångsarbete; säg det i förväg, och säg hellre människor i slaveri än slavar. Låt ingen elev behöva tala för en hel grupp. Fråga gärna vilka som saknas i salen 1617. Förslag på tid: 5 minuter start, 20 minuter tur och 5 minuter för sista frågan (exit ticket). Är tiden knapp, gå snabbt förbi Japan och ta bara frågorna i Småland, Örebro och Stockholm. Källdetektiven handlar om Palmares och om varför kartans punkt för Dackefejden är en förenkling, och kan göras efteråt. Förväntade svar och ordförklaringar står på bladen. Källan om Palmares berättar också att människor som togs vid räder ofta hölls i slaveri där. Svar till Källdetektiven: Wikipedia anger 1694 och Wikidata 1710; Dackefejdens punkt är Kronobergs slott, som Dacke styrde från.",
+      "en": "Aim: the students should be able to give examples of what the Reformation and a stronger monarchy meant for different groups, and use letters and parish registers as sources. Open “For teachers”, choose “Start as a lesson” and choose “Faith, power and four estates, 1517–1691”. Use “Presentation mode” or let the students work in pairs. The tour has 9 steps in three chapters. Five steps have a question to think about (Wittenberg, Västerås, Småland, Örebro and Stockholm). Speak of Catholics and Lutherans with equal respect. The steps about Palmares and Nasafjäll are about slavery and forced labour; say so beforehand, and say people in slavery rather than slaves. Do not let any student have to speak for a whole group. You may like to ask who is missing from the hall in 1617. Suggested timing: 5 minutes to start, 20 minutes for the tour and 5 minutes for the last question (exit ticket). If time is short, pass quickly over Japan and take only the questions in Småland, Örebro and Stockholm. The source detective is about Palmares and about why the point on the map for the Dacke War is a simplification, and can be done afterwards. Expected answers and word explanations are on the sheets. The source on Palmares also says that people captured in raids were often held in slavery there. Answers to the source detective: Wikipedia gives 1694 and Wikidata 1710; the point for the Dacke War is Kronoberg Castle, from which Dacke ruled.",
+      "de": "Ziel: Die Schülerinnen und Schüler können an Beispielen zeigen, was die Reformation und die stärkere Königsmacht für verschiedene Gruppen bedeuteten, und Briefe und Kirchenbücher als Quellen nutzen. Öffnen Sie „Für Lehrkräfte“, wählen Sie „Als Unterricht starten“ und dann „Glaube, Macht und vier Stände, 1517–1691“. Verwenden Sie den „Präsentationsmodus“ oder lassen Sie zu zweit arbeiten. Die Tour hat 9 Schritte in drei Kapiteln. Fünf Schritte haben eine Frage zum Nachdenken (Wittenberg, Västerås, Småland, Örebro und Stockholm). Sprechen Sie über Katholiken und Lutheraner mit gleichem Respekt. In den Schritten zu Palmares und Nasafjäll geht es um Sklaverei und Zwangsarbeit; sagen Sie das vorher, und sagen Sie lieber versklavte Menschen als Sklaven. Niemand soll für eine ganze Gruppe sprechen müssen. Fragen Sie gern, wer 1617 im Saal fehlt. Zeitvorschlag: 5 Minuten Einstieg, 20 Minuten Tour, 5 Minuten für die letzte Frage (Exit Ticket). Ist die Zeit knapp, gehen Sie schnell über Japan hinweg und nehmen Sie nur die Fragen zu Småland, Örebro und Stockholm. Beim Quellendetektiv geht es um Palmares und darum, warum der Punkt auf der Karte für den Dacke-Aufstand eine Vereinfachung ist; er passt danach. Erwartete Antworten und Worterklärungen stehen auf den Blättern. Die Quelle zu Palmares berichtet auch, dass bei Überfällen verschleppte Menschen dort oft in Sklaverei gehalten wurden. Antworten zum Quellendetektiv: Wikipedia nennt 1694 und Wikidata 1710; der Punkt zum Dacke-Aufstand ist die Burg Kronoberg, von der aus Dacke regierte.",
+      "es": "Objetivo: que el alumnado pueda dar ejemplos de lo que significaron la Reforma y un poder real más fuerte para distintos grupos, y usar cartas y registros parroquiales como fuentes. Abra Para docentes, elija Empezar como lección y elija Fe, poder y cuatro estamentos, 1517–1691. Use el Modo presentación o deje que el alumnado trabaje en parejas. El recorrido tiene 9 pasos en tres capítulos. Cinco pasos tienen una pregunta para pensar (Wittenberg, Västerås, Småland, Örebro y Estocolmo). Hable de católicos y luteranos con el mismo respeto. Los pasos sobre Palmares y Nasafjäll tratan de la esclavitud y el trabajo forzado; avíselo antes, y diga personas esclavizadas mejor que esclavos. Que nadie tenga que hablar por todo un grupo. Puede preguntar quiénes faltan en la sala en 1617. Tiempo sugerido: 5 minutos de inicio, 20 minutos de recorrido y 5 minutos para la última pregunta. Si falta tiempo, pase rápido por Japón y haga solo las preguntas de Småland, Örebro y Estocolmo. El detective de fuentes trata de Palmares y de por qué el punto del mapa de la rebelión de Dacke es una simplificación, y puede hacerse después. Las respuestas esperadas y las explicaciones de palabras están en las hojas. La fuente sobre Palmares cuenta también que a las personas capturadas en incursiones a menudo se las mantenía allí en la esclavitud. Respuestas del detective de fuentes: Wikipedia da 1694 y Wikidata 1710; el punto de la rebelión de Dacke es el castillo de Kronoberg, desde donde gobernaba Dacke.",
+      "fr": "Objectif : les élèves peuvent donner des exemples de ce que la Réforme et un pouvoir royal plus fort ont signifié pour différents groupes, et utiliser des lettres et des registres paroissiaux comme sources. Ouvrez Pour les enseignants, choisissez Commencer comme leçon puis Foi, pouvoir et quatre états, 1517–1691. Utilisez le Mode présentation ou laissez les élèves travailler en binômes. La visite compte 9 étapes en trois chapitres. Cinq étapes ont une question à méditer (Wittemberg, Västerås, le Småland, Örebro et Stockholm). Parlez des catholiques et des luthériens avec le même respect. Les étapes sur Palmares et Nasafjäll parlent d’esclavage et de travail forcé ; prévenez-en les élèves, et dites personnes réduites en esclavage plutôt qu’esclaves. Qu’aucun élève n’ait à parler au nom de tout un groupe. Vous pouvez demander qui manque dans la salle en 1617. Durée suggérée : 5 minutes de démarrage, 20 minutes de visite et 5 minutes pour la dernière question. Si le temps manque, passez vite sur le Japon et ne prenez que les questions du Småland, d’Örebro et de Stockholm. Le détective des sources porte sur Palmares et sur le point de la carte pour la révolte de Dacke, qui est une simplification ; il peut se faire ensuite. Les réponses attendues et l’explication des mots figurent sur les fiches. La source sur Palmares raconte aussi que les personnes capturées lors de raids y étaient souvent tenues en esclavage. Réponses au détective des sources : Wikipédia donne 1694 et Wikidata 1710 ; le point de la révolte de Dacke est le château de Kronoberg, d’où Dacke gouvernait."
+    },
+    "exitTicket": {
+      "sv": "Välj en person eller grupp från turen. Vem hade makt över den, och vad kunde den själv göra?",
+      "en": "Choose a person or group from the tour. Who had power over them, and what could they do themselves?",
+      "de": "Wähle eine Person oder Gruppe aus der Tour. Wer hatte Macht über sie, und was konnte sie selbst tun?",
+      "es": "Elige una persona o un grupo del recorrido. ¿Quién tenía poder sobre ellos y qué podían hacer por sí mismos?",
+      "fr": "Choisis une personne ou un groupe de la visite. Qui avait du pouvoir sur eux, et que pouvaient-ils faire eux-mêmes ?"
+    },
+    "exitAnswer": {
+      "text": {
+        "sv": "Till exempel: Kungen höjde skatterna för bönderna i Småland, och de gjorde uppror 1542. Eller: Samerna tvingades frakta malm från Nasafjäll, och många lämnade området. Eller: En biskop kritiserade Sor Juana, och hon svarade med ett brev om kvinnors rätt till utbildning. Eller: Människor i slaveri i Brasilien flydde och byggde Palmares, som stod emot i nästan 90 år.",
+        "en": "For example: The king raised taxes for the farmers in Småland, and they revolted in 1542. Or: The Sami were forced to transport ore from Nasafjäll, and many left the area. Or: A bishop criticised Sor Juana, and she answered with a letter about women’s right to an education. Or: People in slavery in Brazil escaped and built Palmares, which held out for almost 90 years.",
+        "de": "Zum Beispiel: Der König erhöhte die Steuern für die Bauern in Småland, und sie machten 1542 einen Aufstand. Oder: Die Samen mussten Erz vom Nasafjäll befördern, und viele verließen die Gegend. Oder: Ein Bischof kritisierte Sor Juana, und sie antwortete mit einem Brief über das Recht der Frauen auf Bildung. Oder: Versklavte Menschen in Brasilien flohen und bauten Palmares auf, das fast 90 Jahre standhielt.",
+        "es": "Por ejemplo: El rey subió los impuestos a los campesinos de Småland, y ellos se rebelaron en 1542. O bien: Obligaron a los sami a transportar mineral de Nasafjäll, y muchos dejaron la zona. O bien: Un obispo criticó a Sor Juana, y ella respondió con una carta sobre el derecho de las mujeres a la educación. O bien: Personas esclavizadas en Brasil huyeron y construyeron Palmares, que resistió casi 90 años.",
+        "fr": "Par exemple : Le roi a augmenté les impôts des paysans du Småland, et ils se sont révoltés en 1542. Ou : Les Samis ont été forcés de transporter le minerai de Nasafjäll, et beaucoup ont quitté la région. Ou : Un évêque a critiqué Sor Juana, et elle a répondu par une lettre sur le droit des femmes à l’instruction. Ou : Des personnes réduites en esclavage au Brésil se sont enfuies et ont construit Palmares, qui a résisté près de 90 ans."
+      },
+      "sources": [
+        "wp-sv-dackefejden",
+        "wp-nasa-silver-mine",
+        "wp-respuesta-sor-filotea",
+        "wp-palmares",
+        "wp-sv-nasafjalls-silververk"
+      ]
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "reformationen",
+          "en": "the Reformation",
+          "de": "Reformation",
+          "es": "la Reforma",
+          "fr": "la Réforme"
+        },
+        "text": {
+          "sv": "När en del kristna bröt med påven på 1500-talet och bildade egna kyrkor, till exempel den lutherska. I Sverige fick kungen då makt över kyrkan.",
+          "en": "When some Christians broke with the Pope in the 16th century and formed churches of their own, for example the Lutheran Church. In Sweden the king then gained power over the Church.",
+          "de": "Als ein Teil der Christen im 16. Jahrhundert mit dem Papst brach und eigene Kirchen bildete, zum Beispiel die lutherische. In Schweden bekam der König dadurch Macht über die Kirche.",
+          "es": "Cuando una parte de los cristianos rompió con el papa en el siglo XVI y formó iglesias propias, por ejemplo la luterana. En Suecia el rey obtuvo entonces poder sobre la Iglesia.",
+          "fr": "Quand une partie des chrétiens a rompu avec le pape au XVIe siècle et a formé ses propres Églises, par exemple l’Église luthérienne. En Suède, le roi a alors obtenu du pouvoir sur l’Église."
+        },
+        "sources": [
+          "wp-ninety-five-theses",
+          "wp-sv-reformationen-i-sverige"
+        ]
+      },
+      {
+        "term": {
+          "sv": "katolik och lutheran",
+          "en": "Catholic and Lutheran",
+          "de": "katholisch und lutherisch",
+          "es": "católico y luterano",
+          "fr": "catholique et luthérien"
+        },
+        "text": {
+          "sv": "Två sorters kristna. Katolikernas kyrka leds av påven. Lutheranerna följer Martin Luthers lära.",
+          "en": "Two kinds of Christians. The Catholics’ Church is led by the Pope. Lutherans follow the teachings of Martin Luther.",
+          "de": "Zwei Gruppen von Christen. Die katholische Kirche wird vom Papst geleitet. Lutheraner folgen der Lehre Martin Luthers.",
+          "es": "Dos tipos de cristianos. La Iglesia católica está dirigida por el papa. Los luteranos siguen las enseñanzas de Martín Lutero.",
+          "fr": "Deux sortes de chrétiens. L’Église catholique est dirigée par le pape. Les luthériens suivent l’enseignement de Martin Luther."
+        },
+        "sources": [
+          "wp-ninety-five-theses",
+          "wp-sv-reformationen-i-sverige"
+        ]
+      },
+      {
+        "term": {
+          "sv": "avlat",
+          "en": "indulgence",
+          "de": "Ablass",
+          "es": "indulgencia",
+          "fr": "indulgence"
+        },
+        "text": {
+          "sv": "Ett papper som kyrkan sålde. Det sades minska straffet för synder.",
+          "en": "A paper that the Church sold. It was said to reduce the punishment for sins.",
+          "de": "Ein Papier, das die Kirche verkaufte. Es sollte die Strafe für Sünden verringern.",
+          "es": "Un papel que vendía la Iglesia. Se decía que reducía el castigo por los pecados.",
+          "fr": "Un papier que l’Église vendait. Il était censé réduire la punition des péchés."
+        },
+        "sources": [
+          "wp-ninety-five-theses"
+        ]
+      },
+      {
+        "term": {
+          "sv": "stånd",
+          "en": "estate",
+          "de": "Stand",
+          "es": "estamento",
+          "fr": "état"
+        },
+        "text": {
+          "sv": "En av de fyra grupperna på riksdagen: adel, präster, borgare i städerna och bönder.",
+          "en": "One of the four groups at the Riksdag: nobles, priests, burghers in the towns and farmers.",
+          "de": "Eine der vier Gruppen auf dem Riksdag: Adel, Geistliche, Bürger in den Städten und Bauern.",
+          "es": "Uno de los cuatro grupos del Riksdag: nobles, clérigos, burgueses de las ciudades y campesinos.",
+          "fr": "L’un des quatre groupes du Riksdag : nobles, prêtres, bourgeois des villes et paysans."
+        },
+        "sources": [
+          "wp-sv-riksdagsordningen-1617"
+        ]
+      },
+      {
+        "term": {
+          "sv": "riksdag",
+          "en": "Riksdag",
+          "de": "Riksdag",
+          "es": "Riksdag",
+          "fr": "Riksdag"
+        },
+        "text": {
+          "sv": "Ett möte som kungen kallade till, där folk från olika delar av riket var med och tog beslut.",
+          "en": "A meeting called by the king, where people from different parts of the kingdom took part and made decisions.",
+          "de": "Eine Versammlung, die der König einberief. Menschen aus verschiedenen Teilen des Reiches berieten und beschlossen dort.",
+          "es": "Una reunión convocada por el rey, en la que gente de distintas partes del reino participaba y tomaba decisiones.",
+          "fr": "Une assemblée convoquée par le roi, où des gens de différentes parties du royaume prenaient des décisions."
+        },
+        "sources": [
+          "wp-sv-riksdagen-1527",
+          "wp-sv-riksdagsordningen-1617"
+        ]
+      },
+      {
+        "term": {
+          "sv": "husförhör",
+          "en": "household examination",
+          "de": "Hausprüfung",
+          "es": "examen en las casas",
+          "fr": "examen dans les foyers"
+        },
+        "text": {
+          "sv": "När prästen varje år kontrollerade vad alla i hushållen kunde om Bibeln och katekesen, och om de kunde läsa.",
+          "en": "When the priest checked every year what everyone in the households knew about the Bible and the catechism, and whether they could read.",
+          "de": "Der Pfarrer prüfte jedes Jahr, was alle im Haushalt über Bibel und Katechismus wussten und ob sie lesen konnten.",
+          "es": "Cuando el pastor comprobaba cada año qué sabían todos los de la casa sobre la Biblia y el catecismo, y si sabían leer.",
+          "fr": "Quand le pasteur vérifiait chaque année ce que chacun savait de la Bible et du catéchisme, et s’il savait lire."
+        },
+        "sources": [
+          "wp-sv-husforhor",
+          "wp-church-law-1686"
+        ]
+      },
+      {
+        "term": {
+          "sv": "quilombo",
+          "en": "quilombo",
+          "de": "Quilombo",
+          "es": "quilombo",
+          "fr": "quilombo"
+        },
+        "text": {
+          "sv": "Ett samhälle i Brasilien som byggdes av människor som hade flytt från slaveri.",
+          "en": "A community in Brazil built by people who had escaped from slavery.",
+          "de": "Eine Gemeinschaft in Brasilien, die von Menschen aufgebaut wurde, die aus der Sklaverei geflohen waren.",
+          "es": "Una comunidad de Brasil construida por personas que habían huido de la esclavitud.",
+          "fr": "Une communauté du Brésil construite par des personnes qui avaient fui l’esclavage."
+        },
+        "sources": [
+          "wp-palmares"
+        ]
+      }
+    ],
+    "sourceDetective": [
+      {
+        "event": "palmares-quilombo",
+        "questions": [
+          {
+            "sv": "Den extra rutan i faktarutan nämner två olika år för när Palmares tog slut. Vilka?",
+            "en": "The extra box in the fact box mentions two different years for the end of Palmares. Which ones?",
+            "de": "Der zusätzliche Kasten im Faktenfeld nennt zwei verschiedene Jahre für das Ende von Palmares. Welche?",
+            "es": "El recuadro adicional de la ficha menciona dos años distintos para el final de Palmares. ¿Cuáles?",
+            "fr": "L’encadré supplémentaire de la fiche mentionne deux années différentes pour la fin de Palmares. Lesquelles ?"
+          },
+          {
+            "sv": "Vilken källa anger vilket år?",
+            "en": "Which source gives which year?",
+            "de": "Welche Quelle nennt welches Jahr?",
+            "es": "¿Qué fuente da cada año?",
+            "fr": "Quelle source donne quelle année ?"
+          }
+        ]
+      },
+      {
+        "event": "dackefejden",
+        "questions": [
+          {
+            "sv": "Punkten på kartan visar bara en plats, fast upproret spreds. Vilken plats är det, och varför valdes den?",
+            "en": "The point on the map shows only one place, although the revolt spread. Which place is it, and why was it chosen?",
+            "de": "Der Punkt auf der Karte zeigt nur einen Ort, obwohl sich der Aufstand ausbreitete. Welcher Ort ist es, und warum wurde er gewählt?",
+            "es": "El punto del mapa muestra un solo lugar, aunque la rebelión se extendió. ¿Qué lugar es y por qué se eligió?",
+            "fr": "Le point sur la carte ne montre qu’un seul lieu, alors que la révolte s’est étendue. Quel est ce lieu, et pourquoi a-t-il été choisi ?"
+          }
+        ]
+      }
+    ],
+    "lock": {
+      "years": [
+        1517,
+        1691
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "wittenberg",
+      "at": 1517,
+      "camera": {
+        "lat": 51.86,
+        "lon": 12.64,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "1517–1543: tron och kungen",
+        "en": "1517–1543: faith and the king",
+        "de": "1517–1543: der Glaube und der König",
+        "es": "1517–1543: la fe y el rey",
+        "fr": "1517–1543 : la foi et le roi"
+      },
+      "title": {
+        "sv": "Wittenberg, 1517",
+        "en": "Wittenberg, 1517",
+        "de": "Wittenberg, 1517",
+        "es": "Wittenberg, 1517",
+        "fr": "Wittemberg, 1517"
+      },
+      "text": {
+        "sv": "Kyrkan säljer avlat, ett papper som sägs minska straffet för människors synder. Professorn Martin Luther tycker att det är fel. Den 31 oktober 1517 skickar han 95 teser, alltså påståenden att diskutera, till en ärkebiskop. I efterhand räknas de som början på reformationen, när en del kristna bröt med påven. Att han också spikade upp dem på en kyrkdörr är omstritt.",
+        "en": "The Church sells indulgences, papers that are said to reduce the punishment for people’s sins. Professor Martin Luther thinks this is wrong. On 31 October 1517 he sends 95 theses, that is, statements to discuss, to an archbishop. Looking back, they are counted as the start of the Reformation, when some Christians broke with the Pope. Whether he also nailed them to a church door is disputed.",
+        "de": "Die Kirche verkauft Ablassbriefe, Papiere, die angeblich die Strafe für Sünden verringern. Der Professor Martin Luther findet das falsch. Am 31. Oktober 1517 schickt er 95 Thesen, also Behauptungen zum Diskutieren, an einen Erzbischof. Im Rückblick gelten sie als Beginn der Reformation, als ein Teil der Christen mit dem Papst brach. Ob er sie auch an eine Kirchentür nagelte, ist umstritten.",
+        "es": "La Iglesia vende indulgencias, papeles que, según se dice, reducen el castigo por los pecados. Al profesor Martín Lutero le parece mal. El 31 de octubre de 1517 envía 95 tesis, es decir, afirmaciones para discutir, a un arzobispo. Vistas desde hoy, se consideran el comienzo de la Reforma, cuando una parte de los cristianos rompió con el papa. Que también las clavara en la puerta de una iglesia es discutido.",
+        "fr": "L’Église vend des indulgences, des papiers censés réduire la punition des péchés. Le professeur Martin Luther trouve que c’est mal. Le 31 octobre 1517, il envoie 95 thèses, c’est-à-dire des affirmations à discuter, à un archevêque. Avec le recul, elles marquent le début de la Réforme, quand une partie des chrétiens a rompu avec le pape. Qu’il les ait aussi clouées sur la porte d’une église est contesté."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "luthers-teser",
+      "sources": [
+        "wp-ninety-five-theses",
+        "wp-all-saints-church-wittenberg"
+      ]
+    },
+    {
+      "id": "vasteras",
+      "at": 1527,
+      "camera": {
+        "lat": 59.62,
+        "lon": 16.54,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Västerås, 1527",
+        "en": "Västerås, 1527",
+        "de": "Västerås, 1527",
+        "es": "Västerås, 1527",
+        "fr": "Västerås, 1527"
+      },
+      "text": {
+        "sv": "Kung Gustav Vasa behöver pengar, och kyrkor och kloster äger en femtedel av Sveriges mark. På riksdagen i Västerås får kungen makt att ta över kyrkans egendom. Det blir starten för reformationen i Sverige, och steg för steg blir kyrkan luthersk. Samma höst skriver kungen ett argt brev till Sko kloster. Hans systerdotter Brita, nio år, får utbildning där, och en gång har hon blivit klädd i nunnekläder. Kungen skriver att inga kläder är heligare än andra.",
+        "en": "King Gustav Vasa needs money, and churches and monasteries own a fifth of Sweden’s land. At the Riksdag in Västerås the king is given the power to take over the Church’s property. It becomes the start of the Reformation in Sweden, and step by step the Church becomes Lutheran. That same autumn the king writes an angry letter to Sko convent. His niece Brita, nine years old, is being educated there, and once she has been dressed in a nun’s clothes. The king writes that no clothes are holier than others.",
+        "de": "König Gustav Vasa braucht Geld, und Kirchen und Klöster besitzen ein Fünftel des Landes in Schweden. Auf dem schwedischen Reichstag (Riksdag) in Västerås bekommt der König die Macht, den Besitz der Kirche zu übernehmen. Damit beginnt die Reformation in Schweden, und nach und nach wird die Kirche lutherisch. Im selben Herbst schreibt der König einen wütenden Brief an das Kloster Sko. Seine Nichte Brita, neun Jahre alt, wird dort ausgebildet, und einmal hat man ihr Nonnenkleider angezogen. Der König schreibt, dass keine Kleider heiliger sind als andere.",
+        "es": "El rey Gustavo Vasa necesita dinero, y las iglesias y los conventos poseen una quinta parte de la tierra de Suecia. En el Riksdag de Västerås el rey recibe el poder de quedarse con los bienes de la Iglesia. Así empieza la Reforma en Suecia, y poco a poco la Iglesia se hace luterana. Ese mismo otoño el rey escribe una carta furiosa al convento de Sko. Su sobrina Brita, de nueve años, se educa allí, y una vez la han vestido de monja. El rey escribe que ninguna ropa es más sagrada que otra.",
+        "fr": "Le roi Gustave Vasa a besoin d’argent, et les églises et les couvents possèdent un cinquième des terres de Suède. Au Riksdag de Västerås, le roi obtient le pouvoir de prendre les biens de l’Église. C’est le début de la Réforme en Suède, et peu à peu l’Église devient luthérienne. Le même automne, le roi écrit une lettre furieuse au couvent de Sko. Sa nièce Brita, neuf ans, y reçoit une éducation, et une fois on l’a habillée en religieuse. Le roi écrit qu’aucun vêtement n’est plus saint qu’un autre."
+      },
+      "question": {
+        "sv": "Vad kan kungens brev om Brita berätta, och vems röst saknas?",
+        "en": "What can the king’s letter about Brita tell us, and whose voice is missing?",
+        "de": "Was kann der Brief des Königs über Brita erzählen, und wessen Stimme fehlt?",
+        "es": "¿Qué puede contarnos la carta del rey sobre Brita y qué voz falta?",
+        "fr": "Que peut nous apprendre la lettre du roi sur Brita, et quelle voix manque ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Brevet visar vad kungen tyckte: att inga kläder är heligare än andra. Det visar också att en flicka i kungens släkt kunde få utbildning i ett kloster. Men brevet är skrivet av en arg kung. Vad Brita och nunnorna tyckte får vi inte veta av det.",
+          "en": "The letter shows what the king thought: that no clothes are holier than others. It also shows that a girl in the king’s family could be educated in a convent. But the letter was written by an angry king. It does not tell us what Brita and the nuns thought.",
+          "de": "Der Brief zeigt, was der König dachte: dass keine Kleider heiliger sind als andere. Er zeigt auch, dass ein Mädchen aus der Familie des Königs in einem Kloster ausgebildet werden konnte. Aber den Brief schrieb ein wütender König. Was Brita und die Nonnen dachten, erfahren wir daraus nicht.",
+          "es": "La carta muestra lo que pensaba el rey: que ninguna ropa es más sagrada que otra. También muestra que una niña de la familia del rey podía educarse en un convento. Pero la escribió un rey enfadado. No nos dice qué pensaban Brita y las monjas.",
+          "fr": "La lettre montre ce que pensait le roi : aucun vêtement n’est plus saint qu’un autre. Elle montre aussi qu’une fille de la famille du roi pouvait recevoir une éducation dans un couvent. Mais elle a été écrite par un roi en colère. Elle ne nous dit pas ce que pensaient Brita et les religieuses."
+        },
+        "sources": [
+          "wp-sv-reformationen-i-sverige"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "riksdagen-i-vasteras-1527",
+      "sources": [
+        "wp-sv-riksdagen-1527",
+        "wp-sv-reformationen-i-sverige"
+      ]
+    },
+    {
+      "id": "smaland",
+      "at": 1542,
+      "camera": {
+        "lat": 56.94,
+        "lon": 14.79,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Småland, 1542–1543",
+        "en": "Småland, 1542–1543",
+        "de": "Småland, 1542–1543",
+        "es": "Småland, 1542–1543",
+        "fr": "Småland, 1542–1543"
+      },
+      "text": {
+        "sv": "Många bönder i Småland är arga på kungen. Skatterna höjs, de får inte längre sälja sina oxar till Danmark, och kungen tar silver från kyrkorna. De vill också ha gudstjänsten på latin, som förr. Bonden Nils Dacke leder ett uppror. En tid styr han det inre Småland från Kronobergs slott. Våren 1543 vinner kungens soldater, och i augusti dödas Dacke.",
+        "en": "Many farmers in Småland are angry with the king. Taxes go up, they may no longer sell their oxen to Denmark, and the king takes silver from the churches. They also want church services in Latin, as before. The farmer Nils Dacke leads a revolt. For a time he rules inner Småland from Kronoberg Castle. In the spring of 1543 the king’s soldiers win, and in August Dacke is killed.",
+        "de": "Viele Bauern in Småland sind wütend auf den König. Die Steuern steigen, sie dürfen ihre Ochsen nicht mehr nach Dänemark verkaufen, und der König nimmt Silber aus den Kirchen. Sie wollen auch den Gottesdienst wie früher auf Latein. Der Bauer Nils Dacke führt einen Aufstand an. Eine Zeit lang herrscht er von der Burg Kronoberg aus über das innere Småland. Im Frühjahr 1543 siegen die Soldaten des Königs, und im August wird Dacke getötet.",
+        "es": "Muchos campesinos de Småland están enfadados con el rey. Suben los impuestos, ya no pueden vender sus bueyes a Dinamarca y el rey se lleva plata de las iglesias. También quieren la misa en latín, como antes. El campesino Nils Dacke encabeza una rebelión. Durante un tiempo gobierna el interior de Småland desde el castillo de Kronoberg. En la primavera de 1543 ganan los soldados del rey, y en agosto matan a Dacke.",
+        "fr": "Beaucoup de paysans du Småland sont en colère contre le roi. Les impôts augmentent, ils n’ont plus le droit de vendre leurs bœufs au Danemark, et le roi prend de l’argenterie dans les églises. Ils veulent aussi la messe en latin, comme avant. Le paysan Nils Dacke mène une révolte. Pendant un temps, il gouverne l’intérieur du Småland depuis le château de Kronoberg. Au printemps 1543, les soldats du roi gagnent, et en août Dacke est tué."
+      },
+      "question": {
+        "sv": "Varför gjorde bönderna uppror? Vilka skäl handlade om pengar, och vilka handlade om tro?",
+        "en": "Why did the farmers revolt? Which reasons were about money, and which were about faith?",
+        "de": "Warum machten die Bauern einen Aufstand? Bei welchen Gründen ging es um Geld, bei welchen um den Glauben?",
+        "es": "¿Por qué se rebelaron los campesinos? ¿Qué motivos tenían que ver con el dinero y cuáles con la fe?",
+        "fr": "Pourquoi les paysans se sont-ils révoltés ? Quelles raisons concernaient l’argent, et lesquelles la foi ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Pengar: skatterna höjdes, och de fick inte sälja oxar till Danmark. Tro: kungen tog silver från kyrkorna, och bönderna ville ha gudstjänsten på latin som förr. För dem hängde det ihop: de ville ha det som det hade varit.",
+          "en": "Money: taxes went up, and they were not allowed to sell oxen to Denmark. Faith: the king took silver from the churches, and the farmers wanted church services in Latin as before. For them it belonged together: they wanted things to be the way they had been.",
+          "de": "Geld: Die Steuern stiegen, und sie durften keine Ochsen nach Dänemark verkaufen. Glaube: Der König nahm Silber aus den Kirchen, und die Bauern wollten den Gottesdienst wie früher auf Latein. Für sie gehörte das zusammen: Alles sollte so sein wie vorher.",
+          "es": "Dinero: subieron los impuestos y no podían vender bueyes a Dinamarca. Fe: el rey se llevó plata de las iglesias, y los campesinos querían la misa en latín, como antes. Para ellos todo iba unido: querían que las cosas fueran como habían sido.",
+          "fr": "L’argent : les impôts ont augmenté, et ils ne pouvaient plus vendre de bœufs au Danemark. La foi : le roi a pris l’argenterie des églises, et les paysans voulaient la messe en latin, comme avant. Pour eux, tout était lié : ils voulaient que les choses restent comme avant."
+        },
+        "sources": [
+          "wp-sv-dackefejden"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "dackefejden",
+      "sources": [
+        "wp-sv-dackefejden",
+        "lex-nils-dacke",
+        "lex-dackefejden"
+      ]
+    },
+    {
+      "id": "japan",
+      "at": 1549,
+      "camera": {
+        "lat": 31.6,
+        "lon": 130.56,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "1549–1617: världen och de fyra stånden",
+        "en": "1549–1617: the world and the four estates",
+        "de": "1549–1617: die Welt und die vier Stände",
+        "es": "1549–1617: el mundo y los cuatro estamentos",
+        "fr": "1549–1617 : le monde et les quatre états"
+      },
+      "title": {
+        "sv": "Kagoshima i Japan, 1549",
+        "en": "Kagoshima in Japan, 1549",
+        "de": "Kagoshima in Japan, 1549",
+        "es": "Kagoshima, en Japón, 1549",
+        "fr": "Kagoshima, au Japon, 1549"
+      },
+      "text": {
+        "sv": "Den katolska tron sprids samtidigt till nya länder. I augusti 1549 går prästen Francis Xavier i land i Kagoshima i Japan. Han stannar i mer än två år, och på flera platser bildas kristna församlingar. Härskaren i Satsuma, området där Kagoshima ligger, är först vänlig. Men året därpå förbjuder han folket att bli kristna. Straffet är döden.",
+        "en": "At the same time the Catholic faith spreads to new countries. In August 1549 the priest Francis Xavier goes ashore at Kagoshima in Japan. He stays for more than two years, and Christian congregations form in several places. The ruler of Satsuma, the region where Kagoshima lies, is friendly at first. But the next year he forbids his people to become Christian. The punishment is death.",
+        "de": "Der katholische Glaube breitet sich gleichzeitig in neuen Ländern aus. Im August 1549 geht der Priester Franz Xaver in Kagoshima in Japan an Land. Er bleibt mehr als zwei Jahre, und an mehreren Orten entstehen christliche Gemeinden. Der Herrscher von Satsuma, dem Gebiet, in dem Kagoshima liegt, ist zuerst freundlich. Aber im Jahr darauf verbietet er den Menschen dort, Christen zu werden. Die Strafe ist der Tod.",
+        "es": "Al mismo tiempo la fe católica llega a nuevos países. En agosto de 1549 el sacerdote Francisco Javier desembarca en Kagoshima, en Japón. Se queda más de dos años, y en varios lugares se forman comunidades cristianas. El gobernante de Satsuma, la región donde está Kagoshima, es amable al principio. Pero al año siguiente prohíbe a su gente hacerse cristiana. El castigo es la muerte.",
+        "fr": "Au même moment, la foi catholique se répand dans de nouveaux pays. En août 1549, le prêtre François Xavier débarque à Kagoshima, au Japon. Il reste plus de deux ans, et des communautés chrétiennes se forment dans plusieurs lieux. Le souverain de Satsuma, la région où se trouve Kagoshima, est d’abord aimable. Mais l’année suivante, il interdit aux gens de devenir chrétiens. La punition est la mort."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "francis-xavier-i-japan",
+      "sources": [
+        "wp-francis-xavier"
+      ]
+    },
+    {
+      "id": "palmares",
+      "at": 1605,
+      "camera": {
+        "lat": -9.17,
+        "lon": -36.08,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Palmares i Brasilien, från 1605",
+        "en": "Palmares in Brazil, from 1605",
+        "de": "Palmares in Brasilien, ab 1605",
+        "es": "Palmares, en Brasil, desde 1605",
+        "fr": "Palmares, au Brésil, à partir de 1605"
+      },
+      "text": {
+        "sv": "I Brasilien, som styrs av Portugal, hålls människor från Afrika i slaveri och tvingas arbeta. Många flyr och bygger egna samhällen, quilombos. Det mest kända heter Palmares och växer fram från 1605. Där bor också ursprungsfolk och fattiga portugiser. I nästan 90 år står Palmares emot, tills portugisiska styrkor slår ned det 1694.",
+        "en": "In Brazil, which is ruled by Portugal, people from Africa are held in slavery and forced to work. Many escape and build their own communities, quilombos. The best known is called Palmares and grows from 1605. Indigenous people and poor Portuguese live there too. For almost 90 years Palmares holds out, until Portuguese forces crush it in 1694.",
+        "de": "In Brasilien, das von Portugal beherrscht wird, werden Menschen aus Afrika in Sklaverei gehalten und zur Arbeit gezwungen. Viele fliehen und bauen eigene Gemeinschaften, Quilombos. Der bekannteste heißt Palmares und entsteht ab 1605. Auch Indigene und arme Portugiesen leben dort. Fast 90 Jahre lang hält Palmares stand, bis portugiesische Truppen es 1694 zerschlagen.",
+        "es": "En Brasil, gobernado por Portugal, mantienen en la esclavitud a personas de África y las obligan a trabajar. Muchas huyen y construyen sus propias comunidades, los quilombos. El más conocido se llama Palmares y nace a partir de 1605. También viven allí indígenas y portugueses pobres. Durante casi 90 años Palmares resiste, hasta que las fuerzas portuguesas lo aplastan en 1694.",
+        "fr": "Au Brésil, dirigé par le Portugal, des personnes venues d’Afrique sont tenues en esclavage et forcées de travailler. Beaucoup s’enfuient et construisent leurs propres communautés, les quilombos. Le plus connu s’appelle Palmares et naît à partir de 1605. Des autochtones et des Portugais pauvres y vivent aussi. Pendant près de 90 ans, Palmares résiste, jusqu’à ce que les forces portugaises l’écrasent en 1694."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "palmares-quilombo",
+      "sources": [
+        "wp-palmares"
+      ]
+    },
+    {
+      "id": "orebro",
+      "at": 1617,
+      "camera": {
+        "lat": 59.27,
+        "lon": 15.2,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Örebro, 1617",
+        "en": "Örebro, 1617",
+        "de": "Örebro, 1617",
+        "es": "Örebro, 1617",
+        "fr": "Örebro, 1617"
+      },
+      "text": {
+        "sv": "På riksdagen i Örebro får Sverige sina första skrivna regler för hur en riksdag ska gå till. Fyra grupper, stånd, är med: adel, präster, borgare i städerna och bönder. I rikssalen i Stockholm ska adeln sitta till höger och prästerna till vänster, med borgarna bakom sig. Bönderna ska sitta mitt i salen, längst ner. Varje stånd svarar kungen för sig. Om de inte kommer överens bestämmer kungen. Samma riksdag bestämmer att den som blir katolik kan tvingas lämna landet.",
+        "en": "At the Riksdag in Örebro Sweden gets its first written rules for how a Riksdag shall work. Four groups, called estates, take part: nobles, priests, burghers in the towns and farmers. In the Hall of State in Stockholm the nobles shall sit on the right and the priests on the left, with the burghers behind them. The farmers shall sit in the middle of the hall, at the far end. Each estate answers the king on its own. If they cannot agree, the king decides. The same Riksdag decides that anyone who becomes a Catholic can be forced to leave the country.",
+        "de": "Auf dem Riksdag in Örebro bekommt Schweden seine ersten schriftlichen Regeln dafür, wie ein Riksdag abläuft. Vier Gruppen, die Stände, sind dabei: Adel, Geistliche, Bürger in den Städten und Bauern. Im Reichssaal in Stockholm soll der Adel rechts sitzen und die Geistlichen links, hinter ihnen die Bürger. Die Bauern sollen in der Mitte sitzen, ganz hinten im Saal. Jeder Stand antwortet dem König einzeln. Wenn sie sich nicht einigen, entscheidet der König. Derselbe Riksdag beschließt, dass man gezwungen werden kann, das Land zu verlassen, wenn man katholisch wird.",
+        "es": "En el Riksdag de Örebro, Suecia recibe sus primeras reglas escritas sobre cómo debe funcionar un Riksdag. Participan cuatro grupos, los estamentos: nobles, clérigos, burgueses de las ciudades y campesinos. En el Salón del Reino de Estocolmo, los nobles se sentarán a la derecha y los clérigos a la izquierda, con los burgueses detrás. Los campesinos se sentarán en medio de la sala, al fondo. Cada estamento responde al rey por separado. Si no se ponen de acuerdo, decide el rey. El mismo Riksdag decide que quien se haga católico puede ser expulsado del país.",
+        "fr": "Au Riksdag d’Örebro, la Suède reçoit ses premières règles écrites sur le déroulement d’un Riksdag. Quatre groupes, les états, y participent : nobles, prêtres, bourgeois des villes et paysans. Dans la salle du royaume, à Stockholm, les nobles seront assis à droite et les prêtres à gauche, avec les bourgeois derrière eux. Les paysans seront assis au milieu de la salle, tout au fond. Chaque état répond au roi séparément. S’ils ne sont pas d’accord, c’est le roi qui décide. Le même Riksdag décide que celui qui devient catholique peut être forcé de quitter le pays."
+      },
+      "question": {
+        "sv": "Vad säger platserna i salen om de fyra stånden? Hur mycket fick de vara med och bestämma?",
+        "en": "What do the places in the hall say about the four estates? How much say did they have?",
+        "de": "Was sagen die Plätze im Saal über die vier Stände? Wie viel durften sie mitbestimmen?",
+        "es": "¿Qué dicen los lugares de la sala sobre los cuatro estamentos? ¿Cuánto podían decidir?",
+        "fr": "Que disent les places dans la salle sur les quatre états ? Jusqu’où pouvaient-ils décider ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "Adeln och prästerna skulle sitta på var sin sida, borgarna bakom prästerna och bönderna längst ner. Det tyder på att stånden inte räknades som lika viktiga. Men bönderna var ändå med och fick svara kungen. Om stånden inte kom överens var det kungen som bestämde.",
+          "en": "The nobles and the priests were to sit on either side, the burghers behind the priests and the farmers at the far end. This suggests that the estates were not counted as equally important. But the farmers still took part and could answer the king. If the estates could not agree, it was the king who decided.",
+          "de": "Der Adel und die Geistlichen sollten auf den beiden Seiten sitzen, die Bürger hinter den Geistlichen und die Bauern ganz hinten. Das deutet darauf hin, dass die Stände nicht als gleich wichtig galten. Aber die Bauern waren trotzdem dabei und durften dem König antworten. Wenn sich die Stände nicht einig wurden, entschied der König.",
+          "es": "Los nobles y los clérigos debían sentarse a cada lado, los burgueses detrás de los clérigos y los campesinos al fondo. Esto indica que los estamentos no se consideraban igual de importantes. Pero los campesinos también participaban y podían responder al rey. Si los estamentos no se ponían de acuerdo, decidía el rey.",
+          "fr": "Les nobles et les prêtres devaient s’asseoir de chaque côté, les bourgeois derrière les prêtres et les paysans tout au fond. Cela laisse penser que les états n’étaient pas considérés comme aussi importants les uns que les autres. Mais les paysans étaient quand même là et pouvaient répondre au roi. Si les états n’étaient pas d’accord, c’était le roi qui décidait."
+        },
+        "sources": [
+          "wp-sv-riksdagsordningen-1617"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "riksdagsordningen-1617",
+      "sources": [
+        "wp-sv-riksdagsordningen-1617",
+        "wp-sv-riksdagen-1617"
+      ]
+    },
+    {
+      "id": "nasafjall",
+      "at": 1635,
+      "camera": {
+        "lat": 66.47,
+        "lon": 15.4,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "1635–1691: arbete, läsning och brev",
+        "en": "1635–1691: work, reading and letters",
+        "de": "1635–1691: Arbeit, Lesen und Briefe",
+        "es": "1635–1691: trabajo, lectura y cartas",
+        "fr": "1635–1691 : travail, lecture et lettres"
+      },
+      "title": {
+        "sv": "Nasafjäll, 1635–1659",
+        "en": "Nasafjäll, 1635–1659",
+        "de": "Nasafjäll, 1635–1659",
+        "es": "Nasafjäll, 1635–1659",
+        "fr": "Nasafjäll, 1635–1659"
+      },
+      "text": {
+        "sv": "Högt uppe i fjällen, vid gränsen till Norge, bryts silver. Samen Peder Olofsson har hittat malmen. Samerna, som är ett urfolk, tvingas inte arbeta i själva gruvan. Men de tvingas frakta malmen med renar och pulkor, omkring sex mil. Arbetet är hårt för både människor och djur, och många lämnar området. En del flyr till Norge. År 1659 stoppas gruvan av ett norskt anfall.",
+        "en": "High up in the mountains, near the border with Norway, silver is mined. A Sami man, Peder Olofsson, found the ore. The Sami, an Indigenous people, are not forced to work in the mine itself. But they are forced to transport the ore with reindeer and sledges, about 60 kilometres. The work is hard for both people and animals, and many leave the area. Some flee to Norway. In 1659 a Norwegian attack stops the mine.",
+        "de": "Hoch oben im Gebirge, nahe der Grenze zu Norwegen, wird Silber abgebaut. Der Same Peder Olofsson hat das Erz gefunden. Die Samen, ein indigenes Volk, werden nicht gezwungen, in der Grube selbst zu arbeiten. Aber sie werden gezwungen, das Erz mit Rentieren und Schlitten zu befördern, etwa 60 Kilometer weit. Die Arbeit ist hart für Menschen und Tiere, und viele verlassen die Gegend. Manche fliehen nach Norwegen. 1659 beendet ein norwegischer Angriff den Betrieb.",
+        "es": "En lo alto de las montañas, cerca de la frontera con Noruega, se extrae plata. Un sami, Peder Olofsson, encontró el mineral. Los sami, un pueblo indígena, no están obligados a trabajar en la propia mina. Pero los obligan a transportar el mineral con renos y trineos, unos 60 kilómetros. El trabajo es duro para las personas y los animales, y muchos dejan la zona. Algunos huyen a Noruega. En 1659 un ataque noruego detiene la mina.",
+        "fr": "Tout en haut des montagnes, près de la frontière norvégienne, on extrait de l’argent. Un Sami, Peder Olofsson, a trouvé le minerai. Les Samis, un peuple autochtone, ne sont pas forcés de travailler dans la mine elle-même. Mais on les force à transporter le minerai avec des rennes et des traîneaux, sur environ 60 kilomètres. Le travail est dur pour les gens et les bêtes, et beaucoup quittent la région. Certains fuient en Norvège. En 1659, une attaque norvégienne arrête la mine."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "nasafjall-silvergruva-1635",
+      "sources": [
+        "wp-nasa-silver-mine",
+        "wp-sv-nasafjalls-silververk"
+      ]
+    },
+    {
+      "id": "stockholm",
+      "at": 1686,
+      "camera": {
+        "lat": 59.33,
+        "lon": 18.07,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Stockholm, 1686",
+        "en": "Stockholm, 1686",
+        "de": "Stockholm, 1686",
+        "es": "Estocolmo, 1686",
+        "fr": "Stockholm, 1686"
+      },
+      "text": {
+        "sv": "En ny kyrkolag bestämmer att prästen ska hålla husförhör varje år. Då frågar han alla i hushållen om Bibeln och Luthers lilla katekes, en bok om den kristna tron. Därför behöver alla lära sig läsa, både flickor och pojkar, kvinnor och män. Prästen ska också skriva upp alla som föds, gifter sig och dör.",
+        "en": "A new church law says that the priest shall hold a household examination every year. He then asks everyone in the households about the Bible and Luther’s Small Catechism, a book about the Christian faith. So everyone needs to learn to read, both girls and boys, women and men. The priest shall also write down everyone who is born, marries and dies.",
+        "de": "Ein neues Kirchengesetz bestimmt, dass der Pfarrer jedes Jahr eine Hausprüfung abhält. Dabei befragt er alle im Haushalt zur Bibel und zu Luthers Kleinem Katechismus, einem Buch über den christlichen Glauben. Deshalb müssen alle lesen lernen, Mädchen und Jungen, Frauen und Männer. Der Pfarrer soll auch alle aufschreiben, die geboren werden, heiraten und sterben.",
+        "es": "Una nueva ley de la Iglesia dice que el pastor debe hacer un examen en las casas cada año. Entonces pregunta a todos los de la casa sobre la Biblia y el Catecismo menor de Lutero, un libro sobre la fe cristiana. Por eso todos necesitan aprender a leer, niñas y niños, mujeres y hombres. El pastor también debe anotar a todos los que nacen, se casan y mueren.",
+        "fr": "Une nouvelle loi de l’Église dit que le pasteur doit faire un examen dans les foyers chaque année. Il interroge alors tout le monde sur la Bible et le Petit Catéchisme de Luther, un livre sur la foi chrétienne. Tout le monde doit donc apprendre à lire, filles et garçons, femmes et hommes. Le pasteur doit aussi noter tous ceux qui naissent, se marient et meurent."
+      },
+      "question": {
+        "sv": "Varför är prästernas böcker så viktiga för historiker i dag?",
+        "en": "Why are the priests’ books so important to historians today?",
+        "de": "Warum sind die Bücher der Pfarrer heute für die Geschichtsforschung so wichtig?",
+        "es": "¿Por qué son tan importantes hoy los libros de los pastores para quienes estudian la historia?",
+        "fr": "Pourquoi les registres des pasteurs sont-ils si importants pour les historiens d’aujourd’hui ?"
+      },
+      "answer": {
+        "text": {
+          "sv": "I dem står när vanliga människor föddes, gifte sig och dog, inte bara kungar och adel. I husförhörsböckerna kan man också se vilka som bodde i samma hushåll och vart de flyttade. Men böckerna skrevs av prästen, inte av människorna själva.",
+          "en": "They tell when ordinary people were born, married and died, not just kings and nobles. The household examination books also show who lived in the same household and where they moved. But the books were written by the priest, not by the people themselves.",
+          "de": "Darin steht, wann gewöhnliche Menschen geboren wurden, heirateten und starben, nicht nur Könige und Adlige. In den Büchern der Hausprüfungen sieht man auch, wer im selben Haushalt lebte und wohin die Menschen zogen. Aber die Bücher schrieb der Pfarrer, nicht die Menschen selbst.",
+          "es": "En ellos se lee cuándo nació, se casó y murió la gente corriente, no solo los reyes y los nobles. En los libros de los exámenes también se ve quiénes vivían en la misma casa y adónde se mudaron. Pero los libros los escribía el pastor, no la propia gente.",
+          "fr": "On y lit quand les gens ordinaires sont nés, se sont mariés et sont morts, pas seulement les rois et les nobles. Les registres des examens montrent aussi qui vivait dans le même foyer et où ils ont déménagé. Mais ces registres étaient écrits par le pasteur, pas par les gens eux-mêmes."
+        },
+        "sources": [
+          "wp-sv-kyrkolagen-1686",
+          "wp-sv-husforhor"
+        ]
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "kyrkolagen-1686",
+      "sources": [
+        "wp-sv-kyrkolagen-1686",
+        "wp-church-law-1686",
+        "wp-sv-husforhor"
+      ]
+    },
+    {
+      "id": "mexico",
+      "at": 1691,
+      "camera": {
+        "lat": 19.43,
+        "lon": -99.13,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Mexico City, 1691",
+        "en": "Mexico City, 1691",
+        "de": "Mexiko-Stadt, 1691",
+        "es": "Ciudad de México, 1691",
+        "fr": "Mexico, 1691"
+      },
+      "text": {
+        "sv": "Sor Juana är nunna i Mexico City. I klostret studerar hon, skriver och samlar ett stort bibliotek. En biskop kritiserar henne, men han skriver under med ett påhittat kvinnonamn, Sor Filotea. Sor Juana svarar med ett långt brev. Där försvarar hon kvinnors rätt till utbildning.",
+        "en": "Sor Juana is a nun in Mexico City. In the convent she studies, writes and collects a large library. A bishop criticises her, but he signs with a made-up woman’s name, Sor Filotea. Sor Juana answers with a long letter. In it she defends women’s right to an education.",
+        "de": "Sor Juana ist Nonne in Mexiko-Stadt. Im Kloster studiert sie, schreibt und sammelt eine große Bibliothek. Ein Bischof kritisiert sie, aber er unterschreibt mit einem erfundenen Frauennamen, Sor Filotea. Sor Juana antwortet mit einem langen Brief. Darin verteidigt sie das Recht der Frauen auf Bildung.",
+        "es": "Sor Juana es monja en la Ciudad de México. En el convento estudia, escribe y reúne una gran biblioteca. Un obispo la critica, pero firma con un nombre de mujer inventado, Sor Filotea. Sor Juana responde con una larga carta. En ella defiende el derecho de las mujeres a la educación.",
+        "fr": "Sor Juana est religieuse à Mexico. Au couvent, elle étudie, écrit et réunit une grande bibliothèque. Un évêque la critique, mais il signe d’un nom de femme inventé, Sor Filotea. Sor Juana répond par une longue lettre. Elle y défend le droit des femmes à l’instruction."
+      },
+      "layers": [
+        "events",
+        "routes"
+      ],
+      "open": "sor-juana-respuesta-1691",
+      "sources": [
+        "wp-respuesta-sor-filotea",
+        "wp-sor-juana"
+      ]
+    }
+  ]
+}

@@ -24,7 +24,7 @@ import { t, loadSources, formatYear } from '../model.js';
 import { TEACHER_ROLE } from '../url-state.js';
 import { YOUNG_GRADES } from '../tour-format.js';
 import { ui, LANG } from '../i18n.js';
-import { reachesDeepTime, paperFacts, questionAnswer } from '../time-metaphor.js';
+import { reachesDeepTime, paperFacts, questionAnswer, longQuestionAnswer } from '../time-metaphor.js';
 import { PREHISTORY_LAST } from '../time-scale.js';
 
 const el = (tag, cls, text) => {
@@ -177,7 +177,9 @@ const nf = n => new Intl.NumberFormat(LANG).format(n);
 /** Mätfrågan på elevbladet (#1103, del 4): en räkneuppgift med meterremsans skala, bara i lektioner som når före 3000 f.Kr. Svaret står i lärarens Tidsbild. */
 function timeQuestion() {
   const box = el('div', 'print-time-q print-exit');
-  box.append(el('h2', null, ui('print.timeline')), el('p', 'print-q', ui('print.timeQuestion', { years: nf(questionAnswer().years) })), lines(1));
+  // Svaret är ett tal: raden ligger direkt efter frågan i stället för på en egen rad, så att två frågor får plats på elevbladet
+  const row = text => { const p = el('p', 'print-q print-measure', `${text} `), blank = el('span', 'print-blank'); blank.setAttribute('aria-hidden', 'true'); p.append(blank); return p; };
+  box.append(el('h2', null, ui('print.timeline')), row(ui('print.timeQuestion', { years: nf(questionAnswer().years) })), row(ui('print.timeQuestionLong', { years: nf(longQuestionAnswer().years) })));
   return box;
 }
 
@@ -187,7 +189,7 @@ function timeQuestion() {
  * Talen räknas ur tidslinjens gränser (js/time-metaphor.js), aldrig hårdkodade.
  */
 function timeBox(tour) {
-  const f = paperFacts(tour), a = questionAnswer();
+  const f = paperFacts(tour), a = questionAnswer(), b = longQuestionAnswer();
   const box = el('div', 'print-block print-time');
   box.append(el('h2', null, ui('print.timeline')));
   box.append(el('p', null, ui('print.timelineIntro', { cm: nf(f.cm), recentCm: nf(f.recentCm), paperMm: nf(f.paperMm) })));
@@ -200,6 +202,7 @@ function timeBox(tour) {
   box.append(el('p', null, ui('print.timelineMarks', { split: formatYear(PREHISTORY_LAST + 1), before: nf(f.paperMm - f.paperRecentMm), mm: nf(f.paperMm) }).replace(/\.\.(?=\s|$)/g, '.'))); // årtalet slutar redan på punkt
   box.append(el('p', null, ui('print.timelineLesson', { from: nf(f.firstCm), to: nf(f.lastCm) })));
   box.append(el('p', null, ui('print.timelineAnswer', { years: nf(a.years), mm: nf(a.mm), cm: nf(a.cm) })));
+  box.append(el('p', null, ui('print.timelineAnswerLong', { years: nf(b.years), mm: nf(b.mm), m: nf(b.m) })));
   return box;
 }
 

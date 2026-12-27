@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/event-image-licenses@1",
-  "scope": "data/events.json events[].image; data/turer/*.json steps[].image",
+  "scope": "data/events.json events[].image; data/turer/*.json steps[].image; data/turer/jordens/*.json steps[].images; data/missuppfattningar.json misconceptions[].compare",
   "images": [
     {
       "eventId": "228-handelsen",
@@ -921,6 +921,81 @@
       "source": null
     },
     {
+      "eventId": "apollo-12",
+      "eventTitle": "Apollo 12 landar på månen",
+      "file": "images/events/apollo-12.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-12",
+        "title": "NASA Image and Video Library: Astronaut Charles Conrad stands at Modular Equipment Stowage Assemble (as12-47-6988)",
+        "url": "https://images.nasa.gov/details/as12-47-6988",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-14",
+      "eventTitle": "Apollo 14 landar på månen",
+      "file": "images/events/apollo-14.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-14",
+        "title": "NASA Image and Video Library: View of Apollo 14 Lunar Module on the Moon (as14-66-09277)",
+        "url": "https://images.nasa.gov/details/as14-66-09277",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-15",
+      "eventTitle": "Apollo 15 landar på månen",
+      "file": "images/events/apollo-15.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-15",
+        "title": "NASA Image and Video Library: Astronaut James Irwin gives salute beside U.S. flag during EVA (as15-88-11866)",
+        "url": "https://images.nasa.gov/details/as15-88-11866",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-16",
+      "eventTitle": "Apollo 16 landar på månen",
+      "file": "images/events/apollo-16.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-16",
+        "title": "NASA Image and Video Library: Astronaut John Young leaps from lunar surface to salute flag (as16-113-18339)",
+        "url": "https://images.nasa.gov/details/as16-113-18339",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "apollo-17",
+      "eventTitle": "Apollo 17 landar på månen",
+      "file": "images/events/apollo-17.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-apollo-17",
+        "title": "NASA Image and Video Library: Astronaut Eugene Cernan drives the Lunar Roving Vehicle during first EVA (as17-147-22527)",
+        "url": "https://images.nasa.gov/details/as17-147-22527",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "arabforbundet-grundas-1945",
       "eventTitle": "Arabförbundet grundas",
       "file": "images/events/arabforbundet-grundas-1945.webp",
@@ -981,6 +1056,21 @@
       }
     },
     {
+      "eventId": "argungufestivalen-1934",
+      "eventTitle": "Argungu bjuder sultanen av Sokoto på fiskefest",
+      "file": "images/events/argungufestivalen-1934.webp",
+      "kind": "historisk",
+      "credit": "Alameen.ng / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-argungufestivalen-1934",
+        "title": "1U5A1655 – Alameen.ng (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1U5A1655.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
       "eventId": "ariane-1-forsta-uppskjutningen",
       "eventTitle": "Den första Ariane-raketen skjuts upp",
       "file": "images/events/ariane-1-forsta-uppskjutningen.webp",
@@ -1008,6 +1098,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mesrop_Mashtots_by_Francesco_Maggiotto.jpg",
         "license": "Public domain",
         "checked": "2026-12-03"
+      }
+    },
+    {
+      "eventId": "arnolfinis-trolovning-1434",
+      "eventTitle": "Jan van Eyck målar Arnolfiniporträttet",
+      "file": "images/events/arnolfinis-trolovning-1434.webp",
+      "kind": "historisk",
+      "credit": "Jan van Eyck / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-arnolfinis-trolovning-1434",
+        "title": "Van Eyck - Arnolfini Portrait – Jan van Eyck (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Van_Eyck_-_Arnolfini_Portrait.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -2979,6 +3084,21 @@
       }
     },
     {
+      "eventId": "carl-larssons-midvinterblot-1915",
+      "eventTitle": "Carl Larsson målar Midvinterblot",
+      "file": "images/events/carl-larssons-midvinterblot-1915.webp",
+      "kind": "historisk",
+      "credit": "Carl Larsson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-carl-larssons-midvinterblot-1915",
+        "title": "Midvinterblot (Carl Larsson) - Nationalmuseum - 32534 – Carl Larsson (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Midvinterblot_(Carl_Larsson)_-_Nationalmuseum_-_32534.tif",
+        "license": "Public domain",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "carlisle-indian-industrial-school-1879",
       "eventTitle": "Carlisle Indian Industrial School öppnar",
       "file": "images/events/carlisle-indian-industrial-school-1879.webp",
@@ -3201,6 +3321,36 @@
         "url": "https://commons.wikimedia.org/wiki/File:Chan_Chan,_2023_(32).jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-07"
+      }
+    },
+    {
+      "eventId": "chandrayaan-1-skjuts-upp-2008",
+      "eventTitle": "Chandrayaan-1, Indiens första månsond, skjuts upp",
+      "file": "images/events/chandrayaan-1-skjuts-upp-2008.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL/Brown",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-chandrayaan-1-skjuts-upp-2008",
+        "title": "NASA Image and Video Library: Moon Mapper Looks Homeward (PIA12158)",
+        "url": "https://images.nasa.gov/details/PIA12158",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "chandrayaan-3-landar-nara-sydpolen",
+      "eventTitle": "Chandrayaan-3 landar nära månens sydpol",
+      "file": "images/events/chandrayaan-3-landar-nara-sydpolen.webp",
+      "kind": "historisk",
+      "credit": "NASA Goddard Space Flight Center / Arizona State University",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-chandrayaan-3-landar-nara-sydpolen",
+        "title": "NASA: NASA’s LRO Observes Chandrayaan-3 Landing Site (M1447750764LR)",
+        "url": "https://www.nasa.gov/image-article/nasas-lro-observes-chandrayaan-3-landing-site/",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -3633,6 +3783,21 @@
       }
     },
     {
+      "eventId": "curiosity-landar-i-galekratern",
+      "eventTitle": "Curiosity landar i Gale-kratern",
+      "file": "images/events/curiosity-landar-i-galekratern.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL-Caltech/MSSS",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-curiosity-landar-i-galekratern",
+        "title": "NASA Image and Video Library: Looking Up at Mars Rover Curiosity in Buckskin Selfie (PIA19808)",
+        "url": "https://images.nasa.gov/details/PIA19808",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "cyklonen-idai-2019",
       "eventTitle": "Cyklonen Idai drabbar Moçambique, Zimbabwe och Malawi",
       "file": "images/events/cyklonen-idai-2019.webp",
@@ -3948,6 +4113,21 @@
       }
     },
     {
+      "eventId": "den-sarade-angeln-1903",
+      "eventTitle": "Hugo Simberg målar Den sårade ängeln",
+      "file": "images/events/den-sarade-angeln-1903.webp",
+      "kind": "historisk",
+      "credit": "Hugo Simberg; foto: Hannu Aaltonen, Finlands nationalgalleri (CC BY 4.0) / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-den-sarade-angeln-1903",
+        "title": "The Wounded Angel - Hugo Simberg – Hugo Simberg (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Wounded_Angel_-_Hugo_Simberg.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "den-sista-pungvargen-dor",
       "eventTitle": "Den sista kända pungvargen dör",
       "file": "images/events/den-sista-pungvargen-dor.webp",
@@ -4065,6 +4245,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Haches_et_herminettes_provenant_de_villages_du_Dhar_Tichitt.jpg",
         "license": "CC BY 4.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "dia-de-los-muertos-unesco-2003",
+      "eventTitle": "De dödas dag i Mexiko uppmärksammas av Unesco",
+      "file": "images/events/dia-de-los-muertos-unesco-2003.webp",
+      "kind": "historisk",
+      "credit": "Alejandra Rojas Vera / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-dia-de-los-muertos-unesco-2003",
+        "title": "Altar Amealco de Bonfil – Alejandra Rojas Vera (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Altar_Amealco_de_Bonfil.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-25"
       }
     },
     {
@@ -5016,6 +5211,21 @@
       }
     },
     {
+      "eventId": "flicka-med-parlorhange",
+      "eventTitle": "Vermeer målar Flicka med pärlörhänge",
+      "file": "images/events/flicka-med-parlorhange.webp",
+      "kind": "historisk",
+      "credit": "Johannes Vermeer / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-flicka-med-parlorhange",
+        "title": "1665 Girl with a Pearl Earring – Johannes Vermeer (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "flimsskredet",
       "eventTitle": "Flimsskredet, Alpernas största bergskred",
       "file": "images/events/flimsskredet.webp",
@@ -5811,6 +6021,21 @@
       }
     },
     {
+      "eventId": "friheten-pa-barrikaderna",
+      "eventTitle": "Delacroix målar Friheten på barrikaderna",
+      "file": "images/events/friheten-pa-barrikaderna.webp",
+      "kind": "historisk",
+      "credit": "Eugène Delacroix / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-friheten-pa-barrikaderna",
+        "title": "La Liberté guidant le peuple - Eugène Delacroix - Musée du Louvre Peintures RF 129 - après restauration 2024 – Eugène Delacroix (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "frihetsgudinnan-invigs",
       "eventTitle": "Frihetsgudinnan invigs",
       "file": "images/events/frihetsgudinnan-invigs.webp",
@@ -6333,6 +6558,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:G%C3%B6ta_kanal_-_KMB_-_16001000013273.jpg",
         "license": "CC BY 2.5",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "goya-3-maj-1808",
+      "eventTitle": "Goya målar 3 maj 1808",
+      "file": "images/events/goya-3-maj-1808.webp",
+      "kind": "historisk",
+      "credit": "Francisco de Goya / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-goya-3-maj-1808",
+        "title": "El Tres de Mayo, by Francisco de Goya, from Prado thin black margin (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_thin_black_margin.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -7383,6 +7623,21 @@
       }
     },
     {
+      "eventId": "holi-och-diwali-begransas-1665",
+      "eventTitle": "Aurangzeb begränsar Holi och Diwali i Gujarat",
+      "file": "images/events/holi-och-diwali-begransas-1665.webp",
+      "kind": "historisk",
+      "credit": "Cleveland Museum of Art",
+      "license": "CC0",
+      "source": {
+        "id": "cleveland-holi-1971-83",
+        "title": "Girls Spraying Each Other at Holi – Cleveland Museum of Art, 1971.83",
+        "url": "https://clevelandart.org/art/1971.83",
+        "license": "CC0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
       "eventId": "homo-erectus-ngandong",
       "eventTitle": "Homo erectus vid Ngandong på Java",
       "file": "images/events/homo-erectus-ngandong.webp",
@@ -7488,6 +7743,21 @@
       }
     },
     {
+      "eventId": "hubble-skjuts-upp-1990",
+      "eventTitle": "Rymdteleskopet Hubble skjuts upp",
+      "file": "images/events/hubble-skjuts-upp-1990.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-hubble-skjuts-upp-1990",
+        "title": "NASA Image and Video Library: Hubble Space Telescope (HST) grappled by OV-103's RMS during STS-31 checkout (s31-10-019)",
+        "url": "https://images.nasa.gov/details/s31-10-019",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "hudiksvall-grundas",
       "eventTitle": "Hudiksvall grundas",
       "file": "images/events/hudiksvall-grundas.webp",
@@ -7515,6 +7785,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Huia_Buller.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "hula-vid-kalakauas-kroning-1883",
+      "eventTitle": "Hula dansas i tre dagar vid Kalākauas kröning",
+      "file": "images/events/hula-vid-kalakauas-kroning-1883.webp",
+      "kind": "historisk",
+      "credit": "James J. Williams / Hawaii State Archives / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-hula-vid-kalakauas-kroning-1883",
+        "title": "Coronation of Kalakaua (PP-36-4-001) – James J. Williams / Hawaii State Archives (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Coronation_of_Kalakaua_(PP-36-4-001).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
       }
     },
     {
@@ -7758,6 +8043,21 @@
       }
     },
     {
+      "eventId": "impression-soluppgang-1872",
+      "eventTitle": "Monet målar Impression, soluppgång",
+      "file": "images/events/impression-soluppgang-1872.webp",
+      "kind": "historisk",
+      "credit": "Claude Monet / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-impression-soluppgang-1872",
+        "title": "Monet - Impression, Sunrise – Claude Monet (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "incas-sista-karolinaparakiten-dor-1918",
       "eventTitle": "Incas, den sista karolinaparakiten, dör",
       "file": "images/events/incas-sista-karolinaparakiten-dor-1918.webp",
@@ -7860,6 +8160,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_and_Mikhail_Gorbachev_at_The_Signing_Ceremony_for_The_Ratification_of_Intermediate_Range_Nuclear_Forces_Inf_Treaty_-_DPLA_-_89e01a0ab9d3e5bc7ba3a74672cea285.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "insight-landar-pa-elysium-planitia",
+      "eventTitle": "InSight landar på Elysium Planitia",
+      "file": "images/events/insight-landar-pa-elysium-planitia.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL-Caltech",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-insight-landar-pa-elysium-planitia",
+        "title": "NASA Image and Video Library: InSight's First Selfie (PIA22876)",
+        "url": "https://images.nasa.gov/details/PIA22876",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -8535,6 +8850,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Yersinia_pestis_wayson.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "jwst-skjuts-upp-2021",
+      "eventTitle": "Rymdteleskopet James Webb skjuts upp",
+      "file": "images/events/jwst-skjuts-upp-2021.webp",
+      "kind": "historisk",
+      "credit": "NASA/Bill Ingalls",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-jwst-skjuts-upp-2021",
+        "title": "NASA Image and Video Library: James Webb Space Telescope Launch (NHQ202112250010)",
+        "url": "https://images.nasa.gov/details/NHQ202112250010",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -9334,6 +9664,21 @@
       "credit": "AI-genererad med ChatGPT, 2026-10-29",
       "license": "CC BY 4.0",
       "source": null
+    },
+    {
+      "eventId": "klimts-kyssen",
+      "eventTitle": "Klimt målar Kyssen",
+      "file": "images/events/klimts-kyssen.webp",
+      "kind": "historisk",
+      "credit": "Gustav Klimt / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-klimts-kyssen",
+        "title": "The Kiss - Gustav Klimt - Google Cultural Institute – Gustav Klimt (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
+      }
     },
     {
       "eventId": "klippkonsten-vid-ubirr",
@@ -10215,6 +10560,21 @@
       }
     },
     {
+      "eventId": "laika-sputnik-2-1957",
+      "eventTitle": "Laika, första djuret i omloppsbana",
+      "file": "images/events/laika-sputnik-2-1957.webp",
+      "kind": "historisk",
+      "credit": "Colectivul Dumitrana / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-laika-sputnik-2-1957",
+        "title": "Posta Romana - 1959 - Laika 120 B – rumänskt frimärke, Colectivul Dumitrana (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Posta_Romana_-_1959_-_Laika_120_B.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "lakekonst-i-mawangdui",
       "eventTitle": "Läkekonst i gravarna vid Mawangdui",
       "file": "images/events/lakekonst-i-mawangdui.webp",
@@ -10422,6 +10782,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Tombouctou-La_mosqu%C3%A9e_de_Sankore_(AOF).jpg",
         "license": "Public domain",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "las-meninas-1656",
+      "eventTitle": "Velázquez målar Las Meninas",
+      "file": "images/events/las-meninas-1656.webp",
+      "kind": "historisk",
+      "credit": "Diego Velázquez / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-las-meninas-1656",
+        "title": "Las Meninas, by Diego Velázquez, from Prado in Google Earth – Diego Velázquez (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Las_Meninas,_by_Diego_Vel%C3%A1zquez,_from_Prado_in_Google_Earth.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -10869,6 +11244,21 @@
       }
     },
     {
+      "eventId": "lustarnas-tradgard",
+      "eventTitle": "Bosch målar Lustarnas trädgård",
+      "file": "images/events/lustarnas-tradgard.webp",
+      "kind": "historisk",
+      "credit": "Hieronymus Bosch / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-lustarnas-tradgard",
+        "title": "El jardín de las Delicias, de El Bosco – Hieronymus Bosch (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:El_jard%C3%ADn_de_las_Delicias,_de_El_Bosco.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "luthers-teser",
       "eventTitle": "Luthers 95 teser",
       "file": "images/events/luthers-teser.webp",
@@ -11265,6 +11655,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Djemaa_el_Fna,_evening.JPG",
         "license": "CC BY 3.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "mars-pathfinder-landar",
+      "eventTitle": "Mars Pathfinder landar på Mars",
+      "file": "images/events/mars-pathfinder-landar.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-mars-pathfinder-landar",
+        "title": "NASA Image and Video Library: Sojourner & Yogi (PIA00766)",
+        "url": "https://images.nasa.gov/details/PIA00766",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -11667,6 +12072,21 @@
       "source": null
     },
     {
+      "eventId": "mir-skjuts-upp-1986",
+      "eventTitle": "Rymdstationen Mir skjuts upp",
+      "file": "images/events/mir-skjuts-upp-1986.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-mir-skjuts-upp-1986",
+        "title": "NASA Image and Video Library: Mir space station as seen from shuttle Atlantis (sts074-716-021)",
+        "url": "https://images.nasa.gov/details/sts074-716-021",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "misliya",
       "eventTitle": "Misliya: ett möjligt tidigt fynd av Homo sapiens utanför Afrika",
       "file": "images/events/misliya.webp",
@@ -11784,6 +12204,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:State_University_of_Moldova_(cropped).jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "mona-lisa-1503",
+      "eventTitle": "Leonardo målar Mona Lisa",
+      "file": "images/events/mona-lisa-1503.webp",
+      "kind": "historisk",
+      "credit": "Leonardo da Vinci / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-mona-lisa-1503",
+        "title": "Mona Lisa, by Leonardo da Vinci, from C2RMF retouched – Leonardo da Vinci (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -12363,6 +12798,36 @@
         "url": "https://commons.wikimedia.org/wiki/File:La_ronda_de_noche,_por_Rembrandt_van_Rijn.jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "nattvarden-1495",
+      "eventTitle": "Leonardo målar Nattvarden",
+      "file": "images/events/nattvarden-1495.webp",
+      "kind": "historisk",
+      "credit": "Leonardo da Vinci / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-nattvarden-1495",
+        "title": "Leonardo da Vinci (1452-1519) - The Last Supper (1495-1498) – Leonardo da Vinci (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_(1452-1519)_-_The_Last_Supper_(1495-1498).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "nauryz-firas-igen-1988",
+      "eventTitle": "Nauryz firas öppet igen i Kazakstan",
+      "file": "images/events/nauryz-firas-igen-1988.webp",
+      "kind": "historisk",
+      "credit": "OlegShalun / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-nauryz-firas-igen-1988",
+        "title": "Nauryz, Kazakh national swings Altybaqan – OlegShalun (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Nauryz,_Kazakh_national_swings_Altybaqan.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-25"
       }
     },
     {
@@ -13074,6 +13539,21 @@
       }
     },
     {
+      "eventId": "opportunity-landar-pa-meridiani-planum",
+      "eventTitle": "Opportunity landar på Meridiani Planum",
+      "file": "images/events/opportunity-landar-pa-meridiani-planum.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-opportunity-landar-pa-meridiani-planum",
+        "title": "NASA Image and Video Library: Opportunity Catches its Shadow on Sol 180 (PIA06739)",
+        "url": "https://images.nasa.gov/details/PIA06739",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "orakelben-skrift",
       "eventTitle": "Orakelbenen, Kinas äldsta bevarade skrift",
       "file": "images/events/orakelben-skrift.webp",
@@ -13569,6 +14049,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Gate_of_All_Nations,_Persepolis.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "perseverance-landar-i-jezero",
+      "eventTitle": "Perseverance landar i Jezero-kratern",
+      "file": "images/events/perseverance-landar-i-jezero.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL-Caltech",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-perseverance-landar-i-jezero",
+        "title": "NASA Image and Video Library: High-Resolution Still Image of Perseverance's Landing (PIA24428)",
+        "url": "https://images.nasa.gov/details/PIA24428",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -15312,6 +15807,21 @@
       }
     },
     {
+      "eventId": "phoenix-landar-vid-nordpolen",
+      "eventTitle": "Phoenix landar i Mars norra polartrakt",
+      "file": "images/events/phoenix-landar-vid-nordpolen.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL-Caltech/University of Arizona/Texas A&M University",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-phoenix-landar-vid-nordpolen",
+        "title": "NASA Image and Video Library: Panorama of Phoenix Solar Panel and Robotic Arm (PIA10793)",
+        "url": "https://images.nasa.gov/details/PIA10793",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "piilani-enar-maui",
       "eventTitle": "Piʻilani enar Maui",
       "file": "images/events/piilani-enar-maui.webp",
@@ -16371,6 +16881,21 @@
       }
     },
     {
+      "eventId": "rydbergs-tomten-1881",
+      "eventTitle": "Viktor Rydberg skriver om gårdstomten",
+      "file": "images/events/rydbergs-tomten-1881.webp",
+      "kind": "historisk",
+      "credit": "Albert Edelfelt / Nationalmuseum / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-rydbergs-tomten-1881",
+        "title": "Albert Edelfelt - Viktor Rydberg, the Author - NM 1458 - Nationalmuseum – Albert Edelfelt / Nationalmuseum (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Albert_Edelfelt_-_Viktor_Rydberg,_the_Author_-_NM_1458_-_Nationalmuseum.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
       "eventId": "rysslands-invasion-av-ukraina",
       "eventTitle": "Rysslands invasion av Ukraina",
       "file": "images/events/rysslands-invasion-av-ukraina.webp",
@@ -16836,6 +17361,21 @@
       }
     },
     {
+      "eventId": "seollal-blir-helg-igen-1989",
+      "eventTitle": "Seollal blir stor helg igen i Sydkorea",
+      "file": "images/events/seollal-blir-helg-igen-1989.webp",
+      "kind": "historisk",
+      "credit": "한국교육방송공사 (EBS) / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-seollal-blir-helg-igen-1989",
+        "title": "Tteokguk (rice cake soup) 02 – 한국교육방송공사 (EBS) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tteokguk_(rice_cake_soup)_02.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
       "eventId": "seongsan-ilchulbong-bildas",
       "eventTitle": "Tuffkonen Seongsan Ilchulbong bildas",
       "file": "images/events/seongsan-ilchulbong-bildas.webp",
@@ -17043,6 +17583,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:SikhoteAlinMeteorite.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "sigd-nationell-helgdag-2008",
+      "eventTitle": "Sigd blir nationell helgdag i Israel",
+      "file": "images/events/sigd-nationell-helgdag-2008.webp",
+      "kind": "historisk",
+      "credit": "Saar Yaacov, Government Press Office (Israel) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-sigd-nationell-helgdag-2008",
+        "title": "Flickr - Government Press Office (GPO) - Pres. Ezer Weizman greeting Ethiopian Jews – Saar Yaacov, Government Press Office (Israel) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_Government_Press_Office_(GPO)_-_Pres._Ezer_Weizman_greeting_Ethiopian_Jews.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-25"
       }
     },
     {
@@ -17421,6 +17976,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:DC-1914-27-d-Sarajevo-cropped.jpg",
         "license": "Public domain",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "skriet-1893",
+      "eventTitle": "Edvard Munch målar Skriet",
+      "file": "images/events/skriet-1893.webp",
+      "kind": "historisk",
+      "credit": "Edvard Munch / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-skriet-1893",
+        "title": "Edvard Munch, 1893, The Scream, oil, tempera and pastel on cardboard, 91 x 73 cm, National Gallery of Norway – Edvard Munch (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -19137,9 +19707,9 @@
       }
     },
     {
-      "eventId": "slaget-vid-vertieres-1803",
+      "eventId": "slaget-vid-vertieres",
       "eventTitle": "Slaget vid Vertières",
-      "file": "images/events/slaget-vid-vertieres-1803.webp",
+      "file": "images/events/slaget-vid-vertieres.webp",
       "kind": "historisk",
       "credit": "Kitanago / Wikimedia Commons",
       "license": "CC BY-SA 4.0",
@@ -19710,6 +20280,21 @@
       }
     },
     {
+      "eventId": "spirit-landar-i-gusevkratern",
+      "eventTitle": "Spirit landar i Gusevkratern",
+      "file": "images/events/spirit-landar-i-gusevkratern.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL-Caltech/Cornell Univ.",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-spirit-landar-i-gusevkratern",
+        "title": "NASA Image and Video Library: NASA Mars Rover Spirit View Southward from Husband Hill (PIA17760)",
+        "url": "https://images.nasa.gov/details/PIA17760",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "spjuten-fran-schoningen",
       "eventTitle": "Spjuten från Schöningen",
       "file": "images/events/spjuten-fran-schoningen.webp",
@@ -19881,6 +20466,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Southport_Cable_Hut.jpg",
         "license": "CC0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "stjarnenatten-1889",
+      "eventTitle": "Van Gogh målar Stjärnenatten",
+      "file": "images/events/stjarnenatten-1889.webp",
+      "kind": "historisk",
+      "credit": "Vincent van Gogh / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-stjarnenatten-1889",
+        "title": "VanGogh-starry night ballance1 – Vincent van Gogh (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:VanGogh-starry_night_ballance1.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -20136,6 +20736,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Latrun-Police-Building.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "sts-1-columbia-forsta-rymdfarjan-1981",
+      "eventTitle": "Rymdfärjan Columbia gör den första färden",
+      "file": "images/events/sts-1-columbia-forsta-rymdfarjan-1981.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-sts-1-columbia-forsta-rymdfarjan-1981",
+        "title": "NASA Image and Video Library: Space Shuttle Projects (uppskjutningen av STS-1) (8111969)",
+        "url": "https://images.nasa.gov/details/8111969",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -21030,6 +21645,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Hydraulic-Powdered_Trip_Hammers.jpg",
         "license": "Public domain",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "tianwen-1-landar-i-utopia-planitia",
+      "eventTitle": "Tianwen-1 landar i Utopia Planitia",
+      "file": "images/events/tianwen-1-landar-i-utopia-planitia.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL-Caltech/University of Arizona",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-tianwen-1-landar-i-utopia-planitia",
+        "title": "NASA Image and Video Library: The Zhurong Rover Explores Utopia Planitia (PIA24914)",
+        "url": "https://images.nasa.gov/details/PIA24914",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
       }
     },
     {
@@ -22437,6 +23067,21 @@
       }
     },
     {
+      "eventId": "venus-fodelse-1485",
+      "eventTitle": "Botticelli målar Venus födelse",
+      "file": "images/events/venus-fodelse-1485.webp",
+      "kind": "historisk",
+      "credit": "Sandro Botticelli / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-venus-fodelse-1485",
+        "title": "Sandro Botticelli - La nascita di Venere - Google Art Project - edited – Sandro Botticelli (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "venus-fran-dolni-vestonice",
       "eventTitle": "Venus från Dolní Věstonice",
       "file": "images/events/venus-fran-dolni-vestonice.webp",
@@ -22587,6 +23232,36 @@
       }
     },
     {
+      "eventId": "viking-1-landar-pa-mars",
+      "eventTitle": "Viking 1 landar på Mars",
+      "file": "images/events/viking-1-landar-pa-mars.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-viking-1-landar-pa-mars",
+        "title": "NASA Image and Video Library: First Photograph Taken On Mars Surface (PIA00381)",
+        "url": "https://images.nasa.gov/details/PIA00381",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "eventId": "viking-2-landar-pa-mars",
+      "eventTitle": "Viking 2 landar på Mars",
+      "file": "images/events/viking-2-landar-pa-mars.webp",
+      "kind": "historisk",
+      "credit": "NASA/JPL",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-viking-2-landar-pa-mars",
+        "title": "NASA Image and Video Library: First Color Image of the Viking Lander 2 Site (PIA00568)",
+        "url": "https://images.nasa.gov/details/PIA00568",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "vikramashila-grundas",
       "eventTitle": "Klosteruniversitetet Vikramashila grundas",
       "file": "images/events/vikramashila-grundas.webp",
@@ -22689,6 +23364,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Italy-0574_-_National_Monument_of_Victor_Emmanuel_II_(5173533482).jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "vodun-helgdag-i-benin-1996",
+      "eventTitle": "Benin får en helgdag för vodún",
+      "file": "images/events/vodun-helgdag-i-benin-1996.webp",
+      "kind": "historisk",
+      "credit": "Laura Sanders / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-vodun-helgdag-i-benin-1996",
+        "title": "Voodoo king and his entourage leaving the Jan 10 festival on foot, Ouidah, Benin – Laura Sanders (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Voodoo_king_and_his_entourage_leaving_the_Jan_10_festival_on_foot,_Ouidah,_Benin.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-25"
       }
     },
     {
@@ -23130,6 +23820,21 @@
       }
     },
     {
+      "eventId": "zarya-forsta-modulen-till-iss-1998",
+      "eventTitle": "Zarya, första modulen till Internationella rymdstationen, skjuts upp",
+      "file": "images/events/zarya-forsta-modulen-till-iss-1998.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-zarya-forsta-modulen-till-iss-1998",
+        "title": "NASA Image and Video Library: Zenith (-ZA/Plane III) side of the FGB/Zarya (sts088-719-059)",
+        "url": "https://images.nasa.gov/details/sts088-719-059",
+        "license": "Public domain i USA enligt NASA:s riktlinjer för bilder",
+        "checked": "2026-12-24"
+      }
+    },
+    {
       "eventId": "zemene-mesafint",
       "eventTitle": "Furstarnas tid, Zemene Mesafint",
       "file": "images/events/zemene-mesafint.webp",
@@ -23218,6 +23923,21 @@
         "license": "Public domain",
         "checked": "2026-11-26"
       }
+    },
+    {
+      "eventId": "zorns-midsommardans-1897",
+      "eventTitle": "Zorn målar Midsommardans",
+      "file": "images/events/zorns-midsommardans-1897.webp",
+      "kind": "historisk",
+      "credit": "Anders Zorn / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-zorns-midsommardans-1897",
+        "title": "Midsommardans – Anders Zorn (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Midsommardans.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-24"
+      }
     }
   ],
   "tourImages": [
@@ -23234,6 +23954,1058 @@
         "url": "https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_July_2006.JPG",
         "license": "CC0 1.0",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "archaeopteryx",
+      "file": "images/jordens/archaeopteryx-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Pedro José Salas Fontelles / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-archaeopteryx-rekonstruktion",
+        "title": "Archaeopteryx lithographica (flipped) – Pedro José Salas Fontelles (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Archaeopteryx_lithographica_-_Pedro_Jos%C3%A9_Salas_Fontelles_(flipped).jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "archaeopteryx",
+      "file": "images/jordens/archaeopteryx.webp",
+      "kind": "historisk",
+      "credit": "Emily Willoughby / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-archaeopteryx",
+        "title": "Berlin Archaeopteryx – Emily Willoughby (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Berlin_Archaeopteryx.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "herrerasaurus",
+      "file": "images/jordens/herrerasaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Fred Wierum / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-herrerasaurus-rekonstruktion",
+        "title": "Herrerasaurus ischigualastensis Illustration – Fred Wierum (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Herrerasaurus_ischigualastensis_Illustration.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "mamenchisaurus",
+      "file": "images/jordens/mamenchisaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Steveoc 86 / Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-bild-mamenchisaurus-rekonstruktion",
+        "title": "Mamenchisaurus youngi steveoc 86 – Steveoc 86 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mamenchisaurus_youngi_steveoc_86.jpg",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "mamenchisaurus",
+      "file": "images/jordens/mamenchisaurus.webp",
+      "kind": "historisk",
+      "credit": "James St. John / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-mamenchisaurus",
+        "title": "Mamenchisaurus hochuanensis sauropod dinosaur (Shangshaximiao Formation, Upper Jurassic; Gushushan, NW of Hechuan, southwestern Chongqing Municipality, south-central China) 2 (15407361402) – James St. John (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mamenchisaurus_hochuanensis_sauropod_dinosaur_(Shangshaximiao_Formation,_Upper_Jurassic;_Gushushan,_NW_of_Hechuan,_southwestern_Chongqing_Municipality,_south-central_China)_2_(15407361402).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "muttaburrasaurus",
+      "file": "images/jordens/muttaburrasaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Nobu Tamura / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-muttaburrasaurus-rekonstruktion",
+        "title": "Muttaburrasaurus NT – Nobu Tamura (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Muttaburrasaurus_NT.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "muttaburrasaurus",
+      "file": "images/jordens/muttaburrasaurus.webp",
+      "kind": "historisk",
+      "credit": "Casliber (antagen upphovsperson enligt Commons) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-muttaburrasaurus",
+        "title": "Muttaburrasaurus skel QM email (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Muttaburrasaurus_skel_QM_email.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "plateosaurus",
+      "file": "images/jordens/plateosaurus.webp",
+      "kind": "historisk",
+      "credit": "Eduard Solà / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-plateosaurus",
+        "title": "Plateo Leiden – Eduard Solà (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Plateo_Leiden.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "psittacosaurus",
+      "file": "images/jordens/psittacosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Nobu Tamura / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-psittacosaurus-rekonstruktion",
+        "title": "Psittacosaurus mongoliensis whole BW – Nobu Tamura (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Psittacosaurus_mongoliensis_whole_BW.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "psittacosaurus",
+      "file": "images/jordens/psittacosaurus.webp",
+      "kind": "historisk",
+      "credit": "Rauantiques / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-psittacosaurus",
+        "title": "Psittacosaurus Dinosaur Fossil Skeleton – Rauantiques (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Psittacosaurus_Dinosaur_Fossil_Skeleton.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "spinosaurus",
+      "file": "images/jordens/spinosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Steveoc 86 / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-spinosaurus-rekonstruktion",
+        "title": "Spinosaurus skull steveoc – Steveoc 86 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Spinosaurus_skull_steveoc.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "spinosaurus",
+      "file": "images/jordens/spinosaurus.webp",
+      "kind": "historisk",
+      "credit": "Mike Bowler from Canada / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-spinosaurus",
+        "title": "Spinosaurus new skull – Mike Bowler from Canada (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Spinosaurus_new_skull.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "stegosaurus",
+      "file": "images/jordens/stegosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Fred Wierum / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-stegosaurus-rekonstruktion",
+        "title": "Stegosaurus stenops Life Reconstruction – Fred Wierum (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "stegosaurus",
+      "file": "images/jordens/stegosaurus.webp",
+      "kind": "historisk",
+      "credit": "Susannah Maidment et al. & Natural History Museum, London / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-stegosaurus",
+        "title": "Journal.pone.0138352.g001A – Susannah Maidment et al. & Natural History Museum, London (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Journal.pone.0138352.g001A.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "tyrannosaurus-triceratops",
+      "file": "images/jordens/tyrannosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Ddinodan / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-tyrannosaurus-rekonstruktion",
+        "title": "Tyrannosaurus mcraeensis – Ddinodan (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_mcraeensis.png",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "tyrannosaurus-triceratops",
+      "file": "images/jordens/triceratops.webp",
+      "kind": "historisk",
+      "credit": "Allie Caulfield (original), User:MathKnight (bearbetning) / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-triceratops",
+        "title": "LA-Triceratops mount-2 – Allie Caulfield, bearbetning User:MathKnight (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:LA-Triceratops_mount-2.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "velociraptor",
+      "file": "images/jordens/velociraptor-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Durbed / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-velociraptor-rekonstruktion",
+        "title": "Velociraptor restraining an oviraptorosaur – Durbed (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Velociraptor_restraining_an_oviraptorosaur_by_durbed.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "dinosaurernas-tid",
+      "stepId": "velociraptor",
+      "file": "images/jordens/velociraptor.webp",
+      "kind": "historisk",
+      "credit": "Eduard Solà Vázquez / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-velociraptor",
+        "title": "Velociraptor skeleton white background – Eduard Solà Vázquez (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "archaeopteryx",
+      "file": "images/jordens/archaeopteryx-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Pedro José Salas Fontelles / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-archaeopteryx-rekonstruktion",
+        "title": "Archaeopteryx lithographica (flipped) – Pedro José Salas Fontelles (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Archaeopteryx_lithographica_-_Pedro_Jos%C3%A9_Salas_Fontelles_(flipped).jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "archaeopteryx",
+      "file": "images/jordens/archaeopteryx.webp",
+      "kind": "historisk",
+      "credit": "Emily Willoughby / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-archaeopteryx",
+        "title": "Berlin Archaeopteryx – Emily Willoughby (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Berlin_Archaeopteryx.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "psittacosaurus",
+      "file": "images/jordens/psittacosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Nobu Tamura / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-psittacosaurus-rekonstruktion",
+        "title": "Psittacosaurus mongoliensis whole BW – Nobu Tamura (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Psittacosaurus_mongoliensis_whole_BW.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "psittacosaurus",
+      "file": "images/jordens/psittacosaurus.webp",
+      "kind": "historisk",
+      "credit": "Rauantiques / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-psittacosaurus",
+        "title": "Psittacosaurus Dinosaur Fossil Skeleton – Rauantiques (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Psittacosaurus_Dinosaur_Fossil_Skeleton.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "tyrannosaurus",
+      "file": "images/jordens/tyrannosaurus.webp",
+      "kind": "historisk",
+      "credit": "ScottRobertAnselmo / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-tyrannosaurus",
+        "title": "Tyrannosaurus Rex Holotype – ScottRobertAnselmo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "velociraptor",
+      "file": "images/jordens/velociraptor-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Durbed / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-velociraptor-rekonstruktion",
+        "title": "Velociraptor restraining an oviraptorosaur – Durbed (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Velociraptor_restraining_an_oviraptorosaur_by_durbed.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "velociraptor",
+      "file": "images/jordens/velociraptor.webp",
+      "kind": "historisk",
+      "credit": "Eduard Solà Vázquez / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-velociraptor",
+        "title": "Velociraptor skeleton white background – Eduard Solà Vázquez (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "yutyrannus",
+      "file": "images/jordens/yutyrannus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Tomopteryx / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-yutyrannus-rekonstruktion",
+        "title": "Yutyrannus huali – Tomopteryx (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Yutyrannus_huali.png",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "tourId": "fjaderdinosaurierna",
+      "stepId": "yutyrannus",
+      "file": "images/jordens/yutyrannus.webp",
+      "kind": "historisk",
+      "credit": "Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-yutyrannus",
+        "title": "Fig 6 yutyrannus – Zhiheng Li, Zhonghe Zhou, and Julia A. Clarke (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Fig_6_yutyrannus.png",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "argentinosaurus",
+      "file": "images/jordens/argentinosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Nobu Tamura / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-argentinosaurus-rekonstruktion",
+        "title": "Argentinosaurus BW – Nobu Tamura (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Argentinosaurus_BW.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "argentinosaurus",
+      "file": "images/jordens/argentinosaurus.webp",
+      "kind": "historisk",
+      "credit": "Beatrice Murch from Buenos Aires, Argentina / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-argentinosaurus",
+        "title": "Museo de La Plata - Argentinosaurus (fémur) – Beatrice Murch from Buenos Aires, Argentina (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Museo_de_La_Plata_-_Argentinosaurus_(f%C3%A9mur).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "giganotosaurus",
+      "file": "images/jordens/giganotosaurus-skelett.webp",
+      "kind": "historisk",
+      "credit": "Jonathan Chen / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-giganotosaurus-skelett",
+        "title": "Giganotosaurus at Fernbank – Jonathan Chen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Giganotosaurus_at_Fernbank.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "giganotosaurus",
+      "file": "images/jordens/giganotosaurus.webp",
+      "kind": "historisk",
+      "credit": "Barracuda1983 (antagen upphovsperson enligt Commons) / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-giganotosaurus",
+        "title": "Giganotosaurus skull (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Giganotosaurus_skull.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "giraffatitan",
+      "file": "images/jordens/giraffatitan.webp",
+      "kind": "illustration",
+      "credit": "Dmitry Bogdanov / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-giraffatitan",
+        "title": "Giraffatitan DB – Dmitry Bogdanov (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Giraffatitan_DB.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "spinosaurus",
+      "file": "images/jordens/spinosaurus-rekonstruktion.webp",
+      "kind": "illustration",
+      "credit": "Steveoc 86 / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-spinosaurus-rekonstruktion",
+        "title": "Spinosaurus skull steveoc – Steveoc 86 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Spinosaurus_skull_steveoc.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-18"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "spinosaurus",
+      "file": "images/jordens/spinosaurus.webp",
+      "kind": "historisk",
+      "credit": "Mike Bowler from Canada / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-spinosaurus",
+        "title": "Spinosaurus new skull – Mike Bowler from Canada (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Spinosaurus_new_skull.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "rekordjattarna",
+      "stepId": "tyrannosaurus",
+      "file": "images/jordens/tyrannosaurus.webp",
+      "kind": "historisk",
+      "credit": "ScottRobertAnselmo / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-tyrannosaurus",
+        "title": "Tyrannosaurus Rex Holotype – ScottRobertAnselmo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-19"
+      }
+    }
+  ],
+  "mythImages": [
+    {
+      "mythId": "cheopspyramiden-byggdes-av-slavar",
+      "side": "myth",
+      "file": "images/myter/pyramid-poynter-1867.webp",
+      "kind": "historisk",
+      "credit": "Edward Poynter / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-poynter-israel",
+        "title": "Israel in Egypt – Edward Poynter, 1867 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1867_Edward_Poynter_-_Israel_in_Egypt.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "cheopspyramiden-byggdes-av-slavar",
+      "side": "sources",
+      "file": "images/events/cheopspyramiden.webp",
+      "kind": "historisk",
+      "credit": "Gary Todd / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-cheopspyramiden",
+        "title": "Giza Great Pyramid of Khufu (9793898043) – Gary Todd (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Giza_Great_Pyramid_of_Khufu_(9793898043).jpg",
+        "license": "CC0",
+        "checked": "2026-12-22"
+      }
+    },
+    {
+      "mythId": "el-dorado-var-en-riktig-guldstad",
+      "side": "myth",
+      "file": "images/myter/guyana-hondius-1599.webp",
+      "kind": "historisk",
+      "credit": "Jodocus Hondius / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-hondius-guyana",
+        "title": "Nieuwe caerte van ... Guiana – Jodocus Hondius, 1599 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1599_Guyana_Hondius.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "el-dorado-var-en-riktig-guldstad",
+      "side": "sources",
+      "file": "images/myter/muiscaflotten.webp",
+      "kind": "historisk",
+      "credit": "Pedro Szekely / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-muiscaflotten",
+        "title": "Gold Museum, Bogota (36145671394) – Pedro Szekely (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gold_Museum,_Bogota_(36145671394).jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "haxor-brandes-i-salem",
+      "side": "myth",
+      "file": "images/myter/salem-derenburg-1555.webp",
+      "kind": "historisk",
+      "credit": "Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-derenburg-1555",
+        "title": "Zeitung Derenburg 1555 – ettbladstryck om häxbränningen i Derenburg (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Zeitung_Derenburg_1555_crop.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "haxor-brandes-i-salem",
+      "side": "sources",
+      "file": "images/myter/salem-rattegang-1876.webp",
+      "kind": "historisk",
+      "credit": "Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-salem-1876",
+        "title": "Witchcraft at Salem Village, 1876 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Witchcraft_at_Salem_Village.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "kinesiska-muren-syns-fran-manen",
+      "side": "sources",
+      "file": "images/myter/muren-iss-2004.webp",
+      "kind": "historisk",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": {
+        "id": "nasa-bild-iss010-e-8497",
+        "title": "Astronaut Photo ISS010-E-8497 – Leroy Chiao, 2004 (NASA, Gateway to Astronaut Photography of Earth)",
+        "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS010&roll=E&frame=8497",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "machu-picchu-upptacktes-av-bingham",
+      "side": "myth",
+      "file": "images/myter/machu-picchu-bingham-1912.webp",
+      "kind": "historisk",
+      "credit": "Hiram Bingham / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-machu-picchu-1912",
+        "title": "Machu Picchu – Hiram Bingham, 1912 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Machu_Picchu.png",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "machu-picchu-upptacktes-av-bingham",
+      "side": "sources",
+      "file": "images/myter/machu-picchu-tempel-1911.webp",
+      "kind": "historisk",
+      "credit": "Hiram Bingham / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-lizarraga-1911",
+        "title": "Agustín Lizárraga signature on Temple of Three Windows of Machu Picchu enhanced – Hiram Bingham, 1911 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Agust%C3%ADn_Liz%C3%A1rraga_signature_on_Temple_of_Three_Windows_of_Machu_Picchu_enhanced.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "marco-polo-tog-med-pasta-fran-kina",
+      "side": "myth",
+      "file": "images/myter/storkhanen-1410.webp",
+      "kind": "historisk",
+      "credit": "Maître de la Mazarine / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-storkhanen-1410",
+        "title": "Storkhanen av Cathay, BNF Fr. 2810, fol. 136v – Mazarinmästaren, omkring 1410–1412 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:BNF_Fr2810_f136v_Frontispice_Grant_Kaan_de_Cathay.jpeg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "marco-polo-tog-med-pasta-fran-kina",
+      "side": "sources",
+      "file": "images/myter/pasta-tacuinum.webp",
+      "kind": "historisk",
+      "credit": "Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-pasta-tacuinum",
+        "title": "Pasta, Tacuinum sanitatis, Casanatense 4182, 1300-talet (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:6-alimenti,_pasta,Taccuino_Sanitatis,_Casanatense_4182..jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "marie-antoinette-lat-dem-ata-kakor",
+      "side": "myth",
+      "file": "images/myter/marie-antoinette-1775.webp",
+      "kind": "historisk",
+      "credit": "Jean-Baptiste Gautier-Dagoty / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-marie-antoinette-1775",
+        "title": "Marie-Antoinette – Jean-Baptiste Gautier-Dagoty, 1775 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Marie-Antoinette_cropped.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "marie-antoinette-lat-dem-ata-kakor",
+      "side": "sources",
+      "file": "images/myter/rousseau-ramsay-1766.webp",
+      "kind": "historisk",
+      "credit": "Allan Ramsay / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-rousseau-ramsay",
+        "title": "Jean-Jacques Rousseau – Allan Ramsay, 1766 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Allan_Ramsay_-_Jean-Jacques_Rousseau_(1712_-_1778)_-_Google_Art_Project.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "medeltidens-manniskor-trodde-jorden-var-platt",
+      "side": "myth",
+      "file": "images/myter/flammarion-1888.webp",
+      "kind": "historisk",
+      "credit": "Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-flammarion",
+        "title": "Flammarion woodcut – ur Camille Flammarion, L’atmosphère, 1888 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:FlammarionWoodcut.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "medeltidens-manniskor-trodde-jorden-var-platt",
+      "side": "sources",
+      "file": "images/myter/rund-jord-gossuin.webp",
+      "kind": "historisk",
+      "credit": "Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gossuin-rund-jord",
+        "title": "Gossuin de Metz, L’image du monde, BNF Fr. 574, fol. 42 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gossuin_de_Metz_-_L'image_du_monde_-_BNF_Fr._574_fo42_-_miniature.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "moai-ar-bara-huvuden",
+      "side": "myth",
+      "file": "images/myter/moai-rano-raraku.webp",
+      "kind": "historisk",
+      "credit": "Artemio Urbina / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-moai-rano-raraku",
+        "title": "Moai at Rano Raraku – Artemio Urbina, 2004 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Moai_Rano_raraku.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "moai-ar-bara-huvuden",
+      "side": "sources",
+      "file": "images/myter/moai-routledge-1919.webp",
+      "kind": "historisk",
+      "credit": "Katherine Routledge, The Mystery of Easter Island / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-moai-routledge",
+        "title": "Rano Raraku Moai body – ur Katherine Routledge, The Mystery of Easter Island, 1919 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rano_Raraku_Moai_body.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "moriori-var-ett-formaoriskt-folk",
+      "side": "sources",
+      "file": "images/myter/moriori-tradristning.webp",
+      "kind": "historisk",
+      "credit": "T Reid / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-moriori-tradristning",
+        "title": "Chatham Island Tree Carving – T Reid, 2005 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Chatham_Island_Tree_Carving.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "napoleon-var-kort",
+      "side": "myth",
+      "file": "images/myter/napoleon-gillray-1803.webp",
+      "kind": "historisk",
+      "credit": "James Gillray / Library of Congress",
+      "license": "Inga kända publiceringsrestriktioner",
+      "source": {
+        "id": "loc-bild-gillray-little-boney",
+        "title": "Maniac-raving's-or-Little Boney in a strong fit – James Gillray, 1803 (Library of Congress)",
+        "url": "https://www.loc.gov/pictures/item/94509079/",
+        "license": "No known restrictions on publication",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "napoleon-var-kort",
+      "side": "sources",
+      "file": "images/myter/napoleon-david-1812.webp",
+      "kind": "historisk",
+      "credit": "Jacques-Louis David / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-napoleon-i",
+        "title": "Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project – Jacques-Louis David (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
+      "mythId": "pestdoktorns-nabbmask",
+      "side": "myth",
+      "file": "images/myter/pestdoktor-akvarell-1910.webp",
+      "kind": "historisk",
+      "credit": "Wellcome Collection",
+      "license": "Public domain",
+      "source": {
+        "id": "wellcome-bild-pestdoktor-akvarell",
+        "title": "A physician wearing a seventeenth century plague preventive costume. Watercolour, ca. 1910 (Wellcome Collection)",
+        "url": "https://wellcomecollection.org/works/zp9y5w9w",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "pestdoktorns-nabbmask",
+      "side": "sources",
+      "file": "images/myter/pestlakare-ketham-1529.webp",
+      "kind": "historisk",
+      "credit": "Johannes de Ketham / Library of Congress",
+      "license": "Inga kända publiceringsrestriktioner",
+      "source": {
+        "id": "loc-bild-ketham-pestscen",
+        "title": "[Death-bed scene] – ur Joannes de Ketham, Fasciule medicine, Antwerpen 1529 (Library of Congress)",
+        "url": "https://www.loc.gov/pictures/item/2005692097/",
+        "license": "No known restrictions on publication",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "quechua-var-inkarnas-sprak",
+      "side": "sources",
+      "file": "images/myter/quechua-grammatik-1560.webp",
+      "kind": "historisk",
+      "credit": "Domingo de Santo Tomás / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-quechua-1560",
+        "title": "Grammatica, o Arte de la lengua general de los Indios de los reynos del Peru – Domingo de Santo Tomás, 1560 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Grammatica,_o_Arte_de_la_lengua_general_de_los_Indios_de_los_reynos_del_Peru_Domingo_de_Santo_Tom%C3%A1s_1560_first_page_chapter_one.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "romarnas-fanor-med-spqr",
+      "side": "myth",
+      "file": "images/myter/spqr-fana-teckning.webp",
+      "kind": "historisk",
+      "credit": "Ssolbergj / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-flag-roman-empire",
+        "title": "Flag of the Roman Empire.svg (Wikimedia Commons, filsida; märkt som fiktiv flagga)",
+        "url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Roman_Empire.svg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-04"
+      }
+    },
+    {
+      "mythId": "romarnas-fanor-med-spqr",
+      "side": "sources",
+      "file": "images/myter/vexillum-pusjkin.webp",
+      "kind": "historisk",
+      "credit": "Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-vexillum-pusjkin",
+        "title": "Vexillum, Pusjkinmuseet i Moskva (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vexillum-Pushkin_Museum_of_Fine_Arts.png",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "sfinxens-nasa-skots-av-napoleon",
+      "side": "myth",
+      "file": "images/myter/sfinxen-gerome-1886.webp",
+      "kind": "historisk",
+      "credit": "Jean-Léon Gérôme / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gerome-sfinxen",
+        "title": "Bonaparte ante la Esfinge – Jean-Léon Gérôme, 1886 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bonaparte_ante_la_Esfinge,_por_Jean-L%C3%A9on_G%C3%A9r%C3%B4me.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "sfinxens-nasa-skots-av-napoleon",
+      "side": "sources",
+      "file": "images/myter/sfinxen-norden-1755.webp",
+      "kind": "historisk",
+      "credit": "Frederic Louis Norden / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-norden-sfinxen",
+        "title": "Sfinxens huvud i profil – ur Frederic Louis Norden, Voyage d’Égypte et de Nubie, 1755 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Norden,_1755_(2).png",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "stora-zimbabwe-byggdes-av-utomstaende",
+      "side": "sources",
+      "file": "images/myter/zimbabwe-faglar-1892.webp",
+      "kind": "historisk",
+      "credit": "James Theodore Bent, The Ruined Cities of Mashonaland / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-zimbabwe-faglar",
+        "title": "Soapstone birds on pedestals – ur James Theodore Bent, The Ruined Cities of Mashonaland, 1892 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Soapstone_birds_on_pedestals.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "svarta-taj-mahal",
+      "side": "myth",
+      "file": "images/myter/tavernier-largilliere-1678.webp",
+      "kind": "historisk",
+      "credit": "Nicolas de Largillière / Dguendel / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-tavernier",
+        "title": "Jean-Baptiste Tavernier – Nicolas de Largillière, omkring 1678, foto Dguendel (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Herzog_Anton_Ulrich-Museum,_Nicolas_de_Largilli%C3%A8re,_Bildnis_von_Jean-Baptiste_Tavernier.jpg",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "svarta-taj-mahal",
+      "side": "sources",
+      "file": "images/myter/mehtab-bagh-2011.webp",
+      "kind": "historisk",
+      "credit": "Andrew Gray / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-mehtab-bagh",
+        "title": "Mehtab Bagh on the river bank opposite the Taj Mahal, 2011 – Andrew Gray (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mehtab_Bagh_on_the_river_bank_opposite_the_Taj_Mahal,_2011-12-28.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "tasmanska-aboriginer-dog-ut-1876",
+      "side": "sources",
+      "file": "images/myter/fanny-cochrane-smith-1903.webp",
+      "kind": "historisk",
+      "credit": "Albert Archer Rollings / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-fanny-cochrane-smith",
+        "title": "Fanny Cochrane Smith recording songs for Horace Watson – Albert Archer Rollings, 1903 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Fanny_Cochrane_Smith_recording_songs_for_Horace_Watson_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "vikingar-hade-horn-pa-hjalmen",
+      "side": "myth",
+      "file": "images/myter/viking-horn-1908.webp",
+      "kind": "historisk",
+      "credit": "Monro Orr / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-viking-horn-1908",
+        "title": "Leif Ericson on the shore of Vinland – Monro Orr, ur Mary MacGregor, Stories of the Vikings, 1908 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Leif_Ericson_on_the_shore_of_Vinland.gif",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "vikingar-hade-horn-pa-hjalmen",
+      "side": "sources",
+      "file": "images/myter/viking-gjermundbu.webp",
+      "kind": "historisk",
+      "credit": "John Erling Blad / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-viking-gjermundbu",
+        "title": "Vikinghjelm, Gjermundbu – John Erling Blad (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Vikinghjelm,_Gjermundbu.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "washingtons-tander-var-av-tra",
+      "side": "myth",
+      "file": "images/myter/washington-stuart-1796.webp",
+      "kind": "historisk",
+      "credit": "Gilbert Stuart / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-washington-athenaeum",
+        "title": "George Washington (The Athenaeum Portrait) – Gilbert Stuart, 1796 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_-_George_Washington_(The_Athenaeum_Portrait)_-_Google_Art_Project.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
+      }
+    },
+    {
+      "mythId": "washingtons-tander-var-av-tra",
+      "side": "sources",
+      "file": "images/myter/washington-tander.webp",
+      "kind": "historisk",
+      "credit": "Gabi Hernandez / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-washington-tander",
+        "title": "Washington’s teeth – Gabi Hernandez, Mount Vernon, 2010 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Washington's_teeth.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-25"
       }
     }
   ]

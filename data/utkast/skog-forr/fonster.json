@@ -1,9 +1,9 @@
 {
  "ruta": [
-  -25,
-  30,
+  -165,
+  10,
   60,
-  75
+  80
  ],
  "faktor": 12,
  "klasser": [
@@ -24,7 +24,9 @@
    "bild": "skog-forr-01.png",
    "rutorMedData": 303,
    "varavRandiga": 157,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 311,
+   "nordamerikaRandiga": 177
   },
   {
    "fonster": 2,
@@ -37,7 +39,9 @@
    "bild": "skog-forr-02.png",
    "rutorMedData": 321,
    "varavRandiga": 158,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 425,
+   "nordamerikaRandiga": 239
   },
   {
    "fonster": 3,
@@ -50,7 +54,9 @@
    "bild": "skog-forr-03.png",
    "rutorMedData": 356,
    "varavRandiga": 167,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 464,
+   "nordamerikaRandiga": 248
   },
   {
    "fonster": 4,
@@ -63,7 +69,9 @@
    "bild": "skog-forr-04.png",
    "rutorMedData": 357,
    "varavRandiga": 157,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 478,
+   "nordamerikaRandiga": 261
   },
   {
    "fonster": 5,
@@ -76,7 +84,9 @@
    "bild": "skog-forr-05.png",
    "rutorMedData": 370,
    "varavRandiga": 161,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 486,
+   "nordamerikaRandiga": 267
   },
   {
    "fonster": 6,
@@ -89,7 +99,9 @@
    "bild": "skog-forr-06.png",
    "rutorMedData": 368,
    "varavRandiga": 160,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 485,
+   "nordamerikaRandiga": 273
   },
   {
    "fonster": 7,
@@ -102,7 +114,9 @@
    "bild": "skog-forr-07.png",
    "rutorMedData": 362,
    "varavRandiga": 160,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 463,
+   "nordamerikaRandiga": 255
   },
   {
    "fonster": 8,
@@ -115,7 +129,9 @@
    "bild": "skog-forr-08.png",
    "rutorMedData": 362,
    "varavRandiga": 156,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 458,
+   "nordamerikaRandiga": 266
   },
   {
    "fonster": 9,
@@ -128,7 +144,9 @@
    "bild": "skog-forr-09.png",
    "rutorMedData": 361,
    "varavRandiga": 163,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 462,
+   "nordamerikaRandiga": 264
   },
   {
    "fonster": 10,
@@ -141,7 +159,9 @@
    "bild": "skog-forr-10.png",
    "rutorMedData": 352,
    "varavRandiga": 156,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 460,
+   "nordamerikaRandiga": 258
   },
   {
    "fonster": 11,
@@ -154,7 +174,9 @@
    "bild": "skog-forr-11.png",
    "rutorMedData": 346,
    "varavRandiga": 156,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 453,
+   "nordamerikaRandiga": 250
   },
   {
    "fonster": 12,
@@ -167,7 +189,9 @@
    "bild": "skog-forr-12.png",
    "rutorMedData": 344,
    "varavRandiga": 155,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 453,
+   "nordamerikaRandiga": 255
   },
   {
    "fonster": 13,
@@ -180,7 +204,9 @@
    "bild": "skog-forr-13.png",
    "rutorMedData": 345,
    "varavRandiga": 155,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 441,
+   "nordamerikaRandiga": 247
   },
   {
    "fonster": 14,
@@ -193,7 +219,9 @@
    "bild": "skog-forr-14.png",
    "rutorMedData": 334,
    "varavRandiga": 145,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 432,
+   "nordamerikaRandiga": 236
   },
   {
    "fonster": 15,
@@ -206,7 +234,9 @@
    "bild": "skog-forr-15.png",
    "rutorMedData": 322,
    "varavRandiga": 135,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 422,
+   "nordamerikaRandiga": 236
   },
   {
    "fonster": 16,
@@ -219,7 +249,9 @@
    "bild": "skog-forr-16.png",
    "rutorMedData": 310,
    "varavRandiga": 136,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 422,
+   "nordamerikaRandiga": 232
   },
   {
    "fonster": 17,
@@ -232,7 +264,9 @@
    "bild": "skog-forr-17.png",
    "rutorMedData": 303,
    "varavRandiga": 131,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 406,
+   "nordamerikaRandiga": 227
   },
   {
    "fonster": 18,
@@ -245,7 +279,9 @@
    "bild": "skog-forr-18.png",
    "rutorMedData": 297,
    "varavRandiga": 137,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 396,
+   "nordamerikaRandiga": 222
   },
   {
    "fonster": 19,
@@ -258,7 +294,9 @@
    "bild": "skog-forr-19.png",
    "rutorMedData": 289,
    "varavRandiga": 141,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 376,
+   "nordamerikaRandiga": 215
   },
   {
    "fonster": 20,
@@ -271,7 +309,9 @@
    "bild": "skog-forr-20.png",
    "rutorMedData": 281,
    "varavRandiga": 131,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 384,
+   "nordamerikaRandiga": 219
   },
   {
    "fonster": 21,
@@ -284,7 +324,9 @@
    "bild": "skog-forr-21.png",
    "rutorMedData": 269,
    "varavRandiga": 129,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 357,
+   "nordamerikaRandiga": 207
   },
   {
    "fonster": 22,
@@ -297,7 +339,9 @@
    "bild": "skog-forr-22.png",
    "rutorMedData": 258,
    "varavRandiga": 127,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 351,
+   "nordamerikaRandiga": 212
   },
   {
    "fonster": 23,
@@ -310,7 +354,9 @@
    "bild": "skog-forr-23.png",
    "rutorMedData": 241,
    "varavRandiga": 112,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 337,
+   "nordamerikaRandiga": 201
   },
   {
    "fonster": 24,
@@ -323,7 +369,9 @@
    "bild": "skog-forr-24.png",
    "rutorMedData": 221,
    "varavRandiga": 110,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 319,
+   "nordamerikaRandiga": 200
   },
   {
    "fonster": 25,
@@ -336,7 +384,9 @@
    "bild": "skog-forr-25.png",
    "rutorMedData": 203,
    "varavRandiga": 108,
-   "utanKoordinater": 6
+   "utanKoordinater": 6,
+   "nordamerikaRutor": 307,
+   "nordamerikaRandiga": 188
   }
  ]
 }

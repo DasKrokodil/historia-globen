@@ -110,6 +110,7 @@ export class FlatMap {
     canvas.addEventListener('pointerdown', e => {
       canvas.setPointerCapture(e.pointerId);
       const at = this._local(e);
+      if (e.isPrimary) this._pointers.clear(); // ett finger vars släpp aldrig kom fram, som på globen (#4901)
       this._pointers.set(e.pointerId, at);
       // Ett klick är en tryckning med ett finger eller musen som inte flyttas mer än CLICK_PX
       this._down = this._pointers.size === 1 ? { moved: 0 } : null;
@@ -186,6 +187,8 @@ export class FlatMap {
     // Ytan mäts om när fönstret, knapparna, rubrikytan eller tidslinjen ändrar storlek (#2696)
     const ro = new ResizeObserver(() => { if (!this.hidden) this._layout(); });
     for (const sel of ['#app', '.top-actions', '.masthead', '.timebar']) ro.observe(document.querySelector(sel));
+    // Rutan blir bredare när hjälpraderna fälls ut och kan då möta en knapp på andra raden
+    new ResizeObserver(() => { if (!this.hidden) this.clearTopButtons(); }).observe(document.getElementById('flat-region'));
   }
 
   get hidden() { return this.root.hidden; }
@@ -292,7 +295,10 @@ export class FlatMap {
     const free = getComputedStyle(actions).visibility === 'hidden' && !!actions.closest('.app.region-view');
     // I datorns platskarta når årtal och tidsrad ibland längre ned än knapparna (#2696).
     const headingBottom = this._region && innerWidth > 760 ? document.querySelector('.masthead').getBoundingClientRect().bottom : 0;
-    let top = free ? 0 : Math.max(actions.getBoundingClientRect().bottom, headingBottom) + 8;
+    // Platsens karta i telefonbredd börjar under knapparnas första rad, så att andra raden (#4261) inte tar 46 px av kartan;
+    // det som står överst i kartan går undan för den (clearTopButtons).
+    const buttonsBottom = (this._region && innerWidth <= 760 && firstButtonRowBottom()) || actions.getBoundingClientRect().bottom;
+    let top = free ? 0 : Math.max(buttonsBottom, headingBottom) + 8;
     // I mobilens platskarta ligger rutan en bit under kartans överkant (css: .flat-region { top }). Den ska ligga minst en teckenstorlek under
     // tidsraden, så kartan flyttas bara ned så mycket som saknas, inte hela rubrikytan (#2720; hela rubrikytan bröt regionvyns ramning, #1713).
     if (this._region && !free && innerWidth <= 760) {
@@ -307,6 +313,21 @@ export class FlatMap {
     return { top: Math.round(top), height: Math.max(120, Math.round(bottom - top)) };
   }
 
+  /**
+   * Platsens karta i telefonbredd: rutan och zoomknapparna flyttas ned under en knapp på andra raden (#4261) bara när de möts i
+   * sidled. Annars står de kvar där css/style.css har dem.
+   */
+  clearTopButtons() {
+    for (const el of [document.getElementById('flat-region'), this.box.querySelector('.flat-zoom')]) {
+      el.style.top = '';
+      if (!this._region || innerWidth > 760) continue;
+      const r = el.getBoundingClientRect();
+      if (!r.width) continue;
+      const hit = topButtons().filter(b => b.left < r.right && b.right > r.left && b.bottom + 8 > r.top);
+      if (hit.length) el.style.top = `${el.offsetTop + Math.ceil(Math.max(...hit.map(b => b.bottom)) + 8 - r.top)}px`;
+    }
+  }
+
   /** Mät ytan mellan knapparna uppe och tidslinjens knappar nere. Pausraden och fokusraden ligger
    *  ovanpå kartan, så att kartan inte hoppar när de visas. */
   _layout() {
@@ -314,6 +335,7 @@ export class FlatMap {
     this._span = `${top},${height}`;
     this.box.style.top = `${top}px`;
     this.box.style.height = `${height}px`;
+    this.clearTopButtons(); // före ramen: rutans och zoomknapparnas läge räknas bort från den fria ytan
     const r = this.box.getBoundingClientRect();
     const keep = this._region && this.w ? this.scale : 0; // regionvyns skala före, för en karta man har flyttat själv
     this.dpr = Math.min(3, window.devicePixelRatio || 1);
@@ -338,6 +360,9 @@ export class FlatMap {
 
   /** Grader per skärmpixel ({ lon, lat }), för träffytor som räknas i skärmpixlar, till exempel stater utan känd gräns (#2930). */
   degPerPx() { return { lon: 360 / (IMG_W * this.sx), lat: 180 / (IMG_H * this.scale) }; }
+
+  /** Kartans mitt i ytan, som andelar av kartbilden (0–1), för det som ska ritas där inget täcker (#4739). */
+  get center() { return { x: this.cx / IMG_W, y: this.cy / IMG_H }; }
 
   /** Markörens storlek på skärmen i Platt vy (px), som när den ritas (#616: huvudstädernas namn viker för den). */
   markerPx(u) { return medalSize(u, u.baseScale * WORLD * this.scale).px; }
@@ -479,6 +504,7 @@ export class FlatMap {
     const before = this._region;
     this._region = { id, bounds, free, fitScale: 0, moved: false };
     this.relayout();
+    this.clearTopButtons(); // också när ytan var densamma och inte mättes om
     if (!this.w || !this.h) { this._region = before; return; }
     this._sharp = null;
     this.fitRegion();
@@ -532,6 +558,7 @@ export class FlatMap {
     this.onZoom?.();
     this.onRegion?.(null, id, { quiet });
     this.relayout(); // klassen region-view är borta nu: kartan går tillbaka till sin vanliga yta (#1952)
+    this.clearTopButtons(); // zoomknapparna tillbaka till sin vanliga plats
   }
 
   _scheduleSharp() {
@@ -640,7 +667,7 @@ export class FlatMap {
     const ll = this._lonLat(at);
     this._setHover(hit?.id ?? null);
     // Handen över en plats med kort (#1161), när ingen markör ligger under pekaren
-    const place = !hit && !!this.placeAt?.(ll);
+    const place = !hit && !this.stateAt?.(ll) && !!this.placeAt?.(ll); // romben går före landet (#4129)
     const empire = !hit && !place && !!this.empireAt?.(ll);
     this.canvas.classList.toggle('on-place', place);
     this.canvas.classList.toggle('on-empire', empire);
@@ -701,8 +728,8 @@ export class FlatMap {
 
   /**
    * Ritar flödesbilden i kartans vy. on = om det finns ett flöde (annars töms ytan); utan argument som senast. Ytan har en bildpunkt
-   * per CSS-pixel, inte skärmens upplösning: flödesbilden är bara 1024 bred, så fler bildpunkter blir inte skarpare men kostar
-   * mer varje bildruta (i mobilen med devicePixelRatio 2 fyra gånger så många).
+   * per CSS-pixel, inte skärmens upplösning, när flödesbilden är 1024 bred (mobil): fler bildpunkter blir inte skarpare men kostar
+   * mer varje bildruta. Med den större flödesbilden (dator, js/controllers/flow.js) är det högst två per CSS-pixel.
    */
   drawFlow(on = this._flow?.on) {
     const f = this._flow;
@@ -710,7 +737,7 @@ export class FlatMap {
     f.on = !!on;
     if (this.hidden || !this.w) return;
     const { canvas: c, ctx } = f;
-    const k = Math.min(1, 1 / this.dpr), w = Math.round(this.canvas.width * k), h = Math.round(this.canvas.height * k);
+    const k = Math.min(1, (f.source.width > 1024 ? 2 : 1) / this.dpr), w = Math.round(this.canvas.width * k), h = Math.round(this.canvas.height * k);
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, w, h);
@@ -750,7 +777,8 @@ export class FlatMap {
     const s = this.scale;
     ctx.save();
     ctx.lineCap = 'round';
-    for (const [[la, lo], [lb, lob]] of this._arcs) {
+    for (const [[la, lo], [lb, lob], dashed] of this._arcs) {
+      ctx.setLineDash(dashed ? [7, 8] : []);
       let dLon = lob - lo;
       if (dLon > 180) dLon -= 360; else if (dLon < -180) dLon += 360;
       const a = this._toScreen(la, lo, this.w);
@@ -817,7 +845,7 @@ export class FlatMap {
         ctx.beginPath(); ctx.arc(p.x, p.y, px / 2 + 3, 0, Math.PI * 2); ctx.stroke();
       }
       ctx.drawImage(tex.image, p.x - px / 2, p.y - px / 2, px, px);
-      this._hits.unshift({ id: e.id, x: p.x, y: p.y, r: px / 2 });
+      this._hits.unshift({ id: e.id, x: p.x, y: p.y, r: px / 2, event: e, image: tex.image, opacity: ctx.globalAlpha }); // de tre sista för övergången (platt-prov.js)
     }
     ctx.globalAlpha = 1;
 
@@ -880,6 +908,7 @@ export class FlatMap {
         el = document.createElement('button');
         el.type = 'button'; el.className = 'glabel';
         el.addEventListener('click', () => this.onSelect?.(e.id));
+        el._event = e;
         this.labels.append(el); this._labelPool.set(e.id, el);
       }
       this.fillLabel(el, e, text);
@@ -890,6 +919,22 @@ export class FlatMap {
     }
     for (const [id, el] of this._labelPool) if (!seen.has(id)) el.hidden = true;
   }
+}
+
+/**
+ * Rutorna för knapparna överst som syns. I telefonbredd står de på två rader (#4261): första raden bredvid årtalet, andra raden
+ * (Meny, på några språk också Turer) längst till höger.
+ */
+export function topButtons() {
+  return ['btn-lang', 'btn-panel', 'btn-events', 'btn-tour', 'more-toggle'].map(id => document.getElementById(id))
+    .filter(el => el && getComputedStyle(el).visibility !== 'hidden')
+    .map(el => el.getBoundingClientRect()).filter(r => r.width && r.height);
+}
+/** Underkanten på knapparnas första rad, eller 0 när ingen syns. */
+function firstButtonRowBottom() {
+  const rects = topButtons();
+  const top = Math.min(...rects.map(r => r.top));
+  return Math.max(0, ...rects.filter(r => r.top < top + r.height / 2).map(r => r.bottom));
 }
 
 // Färgerna hämtas ur CSS-variablerna i :root (en gång per namn)

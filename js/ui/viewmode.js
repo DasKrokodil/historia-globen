@@ -5,11 +5,17 @@ export class ViewMode {
   /** buttons: { globe, flat, discovery }. flatMap: Platt vy. layers: Lager-menyn (set och onChange). */
   constructor(buttons, { flatMap, layers }) {
     Object.assign(this, { buttons, flatMap, layers });
-    buttons.globe.addEventListener('click', () => this.setSurface('globe'));
-    buttons.flat.addEventListener('click', () => this.setSurface(this.flatMap.hidden ? 'flat' : 'globe'));
+    this.animate = null; // provläget ?prova=platt (#3817): knapparnas byte går via en övergång
+    this.pending = null; // ytan som övergången är på väg till ('globe' eller 'flat'), annars null
+    const choose = surface => (this.animate ?? (s => this.setSurface(s)))(surface);
+    buttons.globe.addEventListener('click', () => choose('globe'));
+    buttons.flat.addEventListener('click', () => choose(this.flat ? 'globe' : 'flat'));
     buttons.discovery.addEventListener('click', () => this.setDiscovery(!this.layers.on.discovery));
     this.sync();
   }
+
+  /** Är Platt karta vald? Under en övergång räknas ytan den är på väg till. */
+  get flat() { return this.pending ? this.pending === 'flat' : !this.flatMap.hidden; }
 
   layer(name, on) {
     if (!!this.layers.on[name] === on) return;
@@ -32,8 +38,8 @@ export class ViewMode {
 
   /** Markerar den valda ytan och stilen oberoende av varandra. */
   sync() {
-    this.buttons.globe.setAttribute('aria-pressed', String(this.flatMap.hidden));
-    this.buttons.flat.setAttribute('aria-pressed', String(!this.flatMap.hidden));
+    this.buttons.globe.setAttribute('aria-pressed', String(!this.flat));
+    this.buttons.flat.setAttribute('aria-pressed', String(this.flat));
     this.buttons.discovery.setAttribute('aria-pressed', String(!!this.layers.on.discovery));
   }
 }

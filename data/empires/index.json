@@ -93675,7 +93675,35 @@
      "wp-golden-horde"
     ],
     "review": "source-checked"
-   }
+   },
+   "capitals": [
+    {
+     "name": {
+      "sv": "Sighnaq",
+      "en": "Sighnaq",
+      "de": "Sighnaq",
+      "es": "Sighnaq",
+      "fr": "Sighnaq"
+     },
+     "wikidata": "Q3826507",
+     "at": [
+      66.964,
+      44.157
+     ],
+     "sources": [
+      "wp-white-horde",
+      "wikidata"
+     ],
+     "review": "source-checked",
+     "note": {
+      "sv": "Bara Wikipedia anger huvudstaden: först vid Balchasjsjön, senare Sighnaq. Året för flytten anges inte.",
+      "en": "Only Wikipedia gives the capital: first at Lake Balkhash, later Sighnaq. The year of the move is not given.",
+      "de": "Nur Wikipedia nennt die Hauptstadt: zuerst am Balchaschsee, später Sighnaq. Das Jahr der Verlegung wird nicht genannt.",
+      "es": "Solo Wikipedia indica la capital: primero junto al lago Baljash, después Sighnaq. No se indica el año del traslado.",
+      "fr": "Seule Wikipédia indique la capitale : d’abord au bord du lac Balkhach, puis Sighnaq. L’année du transfert n’est pas indiquée."
+     }
+    }
+   ]
   },
   {
    "id": "bla-horden",

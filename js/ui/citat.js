@@ -2,8 +2,8 @@
 // Vilket citat som visas avgör js/citat-rules.js (samma citat för alla samma datum, aldrig samma två dagar i rad).
 // Originalet visas alltid exakt som i källan; översättningen är Historia-globens egen och märks så (beslut 2026-12-03).
 import { formatEventTime, loadSources, region, t } from '../model.js';
-import { LANG, textLang, ui } from '../i18n.js';
-import { dayNumber, quoteForDay } from '../citat-rules.js';
+import { hasUi, LANG, textLang, ui } from '../i18n.js';
+import { dayNumber, isShortQuote, quoteForDay } from '../citat-rules.js';
 import { explainEl } from './explain.js';
 
 async function getJSON(path) {
@@ -38,6 +38,8 @@ const storeOpen = open => { try { sessionStorage.setItem(OPEN_KEY, open ? '1' : 
 
 /** Språket som originalet står på, skrivet på sidans språk ("engelska"), eller '' när webbläsaren inte kan namnet. */
 function languageName(code) {
+  const own = `quote.lang.${code.split('-')[0]}`; // webbläsaren saknar namn på gamla språk och skulle visa koden (grc, non)
+  if (hasUi(own)) return ui(own);
   try { return new Intl.DisplayNames([LANG], { type: 'language' }).of(code) ?? ''; } catch { return ''; }
 }
 
@@ -187,8 +189,7 @@ export class QuoteCard {
       orig.lang = quote.original.lang;
       orig.id = 'quote-strip-original';
       orig.hidden = true;
-      let language = '';
-      try { language = new Intl.DisplayNames([LANG], { type: 'language' }).of(quote.original.lang) ?? ''; } catch { /* okänd språkkod: knappen säger bara Visa originalet */ }
+      const language = languageName(quote.original.lang); // okänd språkkod: knappen säger bara Visa originalet
       const labels = { show: ui(language ? 'quote.strip.originalLang' : 'quote.strip.original', { lang: language }), hide: ui('quote.strip.hideOriginal') };
       const toggle = el('button', 'qs-toggle', labels.show);
       toggle.type = 'button';
@@ -267,6 +268,8 @@ export class QuoteCard {
       src.append(`, ${s.locator}`);
     });
     out.push(src);
+    // Korta citat ur skyddade verk omfattas inte av datans licens (beslut 2026-12-24): säg det där citatet visas
+    if (isShortQuote(q)) out.push(el('p', 'quote-rights', ui('quote.rights')));
     // Källnoten (vilken utgåva, vad som är utelämnat) och regeln om dagens citat ligger bakom en fällbar rad (#4360, T-21): kortet visar citatet, vem och källan
     out.push(explainEl('quote-explain', [...(q.note ? [el('p', 'quote-note', t(q.note))] : []), el('p', 'quote-rule', ui('quote.rule'))], ui('quote.about')));
     // Osäkert datum (spann eller ~ i edtf): knappen säger "cirka", så att året inte ser exakt ut

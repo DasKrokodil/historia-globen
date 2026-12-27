@@ -28,7 +28,7 @@ const check = async (name, fn) => {
 };
 
 async function open(year, { holdLand = false } = {}) {
-  const context = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+  const context = await browser.newContext({ locale: 'sv-SE', viewport: { width: 1400, height: 900 } });
   if (process.env.THREE_LOCAL) {
     await context.route('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js', route => route.fulfill({
       contentType: 'application/javascript', body: fs.readFileSync(process.env.THREE_LOCAL, 'utf8') }));

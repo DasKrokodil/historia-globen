@@ -1,6 +1,7 @@
 {
   "schema": "historia-globen/quiz@1",
   "note": "Quizets frågor om tid (#846, beslut 2026-11-12). En fråga pekar bara på befintliga, källkontrollerade händelser i data/handelser/ med id; inga årtal står här. Svaret och avståndet räknas fram ur händelsernas årtal (js/quiz-rules.js, timeQuestion), och ungefärliga årtal (edtf med ~ eller ?, eller precision grövre än år) ger 'cirka' och ett tal avrundat till tiotal. kind 'first': vilken av två händelser kom först (minst 50 år emellan, räknat på starten). kind 'closer': låg den första händelsen närmast den andra eller den tredje i tid (avstånden måste skilja minst 100 år). kind 'order' (#3539): tre eller fyra händelser som ska läggas i tidsordning, äldst först, räknat på starten; minst 50 år mellan två grannar i ordningen. En post av sorten first eller order får ha minGap (heltal 2–49, #3541, kalla kriget) för ett kortare avstånd än 50 år; då får inga händelser i frågan ha ungefärligt årtal. Facit visar händelsernas källor och en fun fact om någon handlar om just de händelserna.",
+  "exclude": ["soldansen-forbjuds-1883"],
   "questions": [
     { "id": "oxford-tenochtitlan", "kind": "first", "events": ["tenochtitlan", "oxford"] },
     { "id": "qarawiyyin-oxford", "kind": "first", "events": ["oxford", "al-qarawiyyin-grundas"] },

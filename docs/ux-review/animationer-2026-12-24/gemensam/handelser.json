@@ -1,0 +1,800 @@
+{
+ "handelser": {
+  "rodriguessolitaren-dor-ut": {
+   "title": "Rodriguessolitären dör ut",
+   "summary": "Rodriguessolitären, en flygoförmögen fågel i duvfamiljen som bara fanns på ön Rodrigues öster om Madagaskar, dör troligen ut någon gång mellan 1730- och 1760-talet. Det sammanföll med handeln med sköldpaddor 1730–1750: handlarna brände växtligheten, jagade fåglarna och förde in katter och grisar som åt ägg och ungar. När den franske astronomen Pingré besökte ön 1761 såg han inga solitärer.",
+   "place": "Rodrigues i Indiska oceanen (Mauritius)",
+   "start": 1730,
+   "edtf": "1730~/1769~",
+   "category": "natur",
+   "review": "source-checked",
+   "sources": [
+    "wp-rodrigues-solitaire",
+    "wp-rodrigues"
+   ],
+   "at": [
+    63.41667,
+    -19.71667
+   ]
+  },
+  "krakatau-1883": {
+   "title": "Vulkanen Krakatau får sitt stora utbrott",
+   "summary": "Den 27 augusti 1883 har vulkanön Krakatau sitt kraftigaste utbrott. Den tredje explosionen är det starkaste ljud som man känner till. Utbrottet och tsunamierna som det orsakar dödar minst 36 417 människor. Året efter är somrarna på norra halvklotet i genomsnitt 0,4 °C kallare.",
+   "place": "Krakatau i Sundasundet, Nederländska Ostindien (i dag Indonesien)",
+   "start": 1883,
+   "edtf": "1883-08-27",
+   "category": "katastrofer",
+   "review": "two-sources",
+   "sources": [
+    "wp-1883-krakatoa",
+    "wikidata"
+   ],
+   "at": [
+    105.423,
+    -6.102
+   ]
+  },
+  "atlantkabeln-1858": {
+   "title": "Första telegrafkabeln över Atlanten",
+   "summary": "Den 16 augusti 1858 går de första meddelandena genom en kabel på Atlantens botten, från Valentia Island vid Irlands västkust till Newfoundland. Ett av dem är drottning Victorias gratulation till president James Buchanan. Signalen blev snabbt sämre, och efter tre veckor var kabeln förstörd.",
+   "place": "Valentia Island, Irland – Newfoundland",
+   "start": 1858,
+   "edtf": "1858-08-16",
+   "category": "vetenskap",
+   "review": "source-checked",
+   "sources": [
+    "wp-transatlantic-telegraph-cable",
+    "wikidata"
+   ],
+   "at": [
+    -10.35,
+    51.9
+   ]
+  },
+  "eddingtons-formorkelse-pa-principe": {
+   "title": "Eddington prövar Einsteins teori under en solförmörkelse",
+   "summary": "Den 29 maj 1919 fotograferade Arthur Eddington och Edwin Cottingham stjärnor nära solen på Príncipe, en annan expedition i Sobral i Brasilien, för att mäta om solens tyngdkraft böjer ljuset, som Einstein förutsagt. Resultaten gjorde honom världsberömd. Ytan är totalitetsbandet, 179–244 km brett.",
+   "place": "Príncipe, São Tomé och Príncipe",
+   "start": 1919,
+   "edtf": "1919-05-29",
+   "category": "rymden",
+   "review": "source-checked",
+   "sources": [
+    "wp-eddington-experiment",
+    "wp-solar-eclipse-1919",
+    "nasa-espenak-sehistory",
+    "nasa-espenak-se1919-bantabell",
+    "nasa-espenak-se-dekad-1911",
+    "wp-principe",
+    "wikidata"
+   ],
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -75.4,
+       -18.9467
+      ],
+      [
+       -71.7967,
+       -17.455
+      ],
+      [
+       -67.37,
+       -15.5367
+      ],
+      [
+       -62.74,
+       -13.4333
+      ],
+      [
+       -58.27,
+       -11.3167
+      ],
+      [
+       -54.9467,
+       -9.6967
+      ],
+      [
+       -52.2217,
+       -8.345
+      ],
+      [
+       -49.875,
+       -7.1717
+      ],
+      [
+       -47.7933,
+       -6.1267
+      ],
+      [
+       -45.91,
+       -5.1817
+      ],
+      [
+       -44.18,
+       -4.3167
+      ],
+      [
+       -42.575,
+       -3.5217
+      ],
+      [
+       -41.0683,
+       -2.7833
+      ],
+      [
+       -39.6483,
+       -2.0983
+      ],
+      [
+       -38.2983,
+       -1.4567
+      ],
+      [
+       -37.0083,
+       -0.8567
+      ],
+      [
+       -35.77,
+       -0.295
+      ],
+      [
+       -34.5783,
+       0.235
+      ],
+      [
+       -33.425,
+       0.73
+      ],
+      [
+       -32.3067,
+       1.1983
+      ],
+      [
+       -31.2167,
+       1.6367
+      ],
+      [
+       -30.155,
+       2.0483
+      ],
+      [
+       -29.115,
+       2.4367
+      ],
+      [
+       -28.0967,
+       2.7983
+      ],
+      [
+       -27.095,
+       3.1383
+      ],
+      [
+       -26.1083,
+       3.455
+      ],
+      [
+       -25.135,
+       3.75
+      ],
+      [
+       -24.1733,
+       4.025
+      ],
+      [
+       -23.2217,
+       4.2783
+      ],
+      [
+       -22.2767,
+       4.5117
+      ],
+      [
+       -21.3383,
+       4.7233
+      ],
+      [
+       -20.405,
+       4.9167
+      ],
+      [
+       -19.475,
+       5.0917
+      ],
+      [
+       -18.5483,
+       5.245
+      ],
+      [
+       -17.6217,
+       5.38
+      ],
+      [
+       -16.6933,
+       5.4967
+      ],
+      [
+       -15.765,
+       5.5933
+      ],
+      [
+       -14.8317,
+       5.67
+      ],
+      [
+       -13.895,
+       5.7283
+      ],
+      [
+       -12.9533,
+       5.7683
+      ],
+      [
+       -12.0033,
+       5.7867
+      ],
+      [
+       -11.0467,
+       5.785
+      ],
+      [
+       -10.0783,
+       5.7633
+      ],
+      [
+       -9.1,
+       5.7217
+      ],
+      [
+       -8.1083,
+       5.6583
+      ],
+      [
+       -7.1017,
+       5.5733
+      ],
+      [
+       -6.0783,
+       5.4667
+      ],
+      [
+       -5.0367,
+       5.3367
+      ],
+      [
+       -3.9733,
+       5.1833
+      ],
+      [
+       -2.8867,
+       5.0033
+      ],
+      [
+       -1.7733,
+       4.7983
+      ],
+      [
+       -0.63,
+       4.5667
+      ],
+      [
+       0.5467,
+       4.3067
+      ],
+      [
+       1.76,
+       4.015
+      ],
+      [
+       3.0183,
+       3.6917
+      ],
+      [
+       4.3233,
+       3.3317
+      ],
+      [
+       5.685,
+       2.935
+      ],
+      [
+       7.1117,
+       2.495
+      ],
+      [
+       8.6133,
+       2.0083
+      ],
+      [
+       10.205,
+       1.47
+      ],
+      [
+       11.9017,
+       0.8717
+      ],
+      [
+       13.73,
+       0.2017
+      ],
+      [
+       15.7217,
+       -0.5517
+      ],
+      [
+       17.925,
+       -1.4117
+      ],
+      [
+       20.415,
+       -2.4067
+      ],
+      [
+       23.3233,
+       -3.595
+      ],
+      [
+       26.915,
+       -5.085
+      ],
+      [
+       31.955,
+       -7.1917
+      ],
+      [
+       34.425,
+       -8.2233
+      ],
+      [
+       38.2817,
+       -9.82
+      ],
+      [
+       42.7617,
+       -11.6467
+      ],
+      [
+       42.2283,
+       -13.1783
+      ],
+      [
+       35.175,
+       -10.3633
+      ],
+      [
+       32.335,
+       -9.2133
+      ],
+      [
+       26.9433,
+       -7.0217
+      ],
+      [
+       23.2283,
+       -5.5217
+      ],
+      [
+       20.2583,
+       -4.3417
+      ],
+      [
+       17.7333,
+       -3.36
+      ],
+      [
+       15.51,
+       -2.5183
+      ],
+      [
+       13.51,
+       -1.78
+      ],
+      [
+       11.6783,
+       -1.1283
+      ],
+      [
+       9.9817,
+       -0.5467
+      ],
+      [
+       8.3967,
+       -0.025
+      ],
+      [
+       6.9017,
+       0.445
+      ],
+      [
+       5.4867,
+       0.87
+      ],
+      [
+       4.1367,
+       1.2517
+      ],
+      [
+       2.8467,
+       1.5967
+      ],
+      [
+       1.605,
+       1.9083
+      ],
+      [
+       0.4083,
+       2.1867
+      ],
+      [
+       -0.75,
+       2.435
+      ],
+      [
+       -1.8733,
+       2.6567
+      ],
+      [
+       -2.9667,
+       2.8517
+      ],
+      [
+       -4.0333,
+       3.0217
+      ],
+      [
+       -5.075,
+       3.1667
+      ],
+      [
+       -6.0933,
+       3.29
+      ],
+      [
+       -7.095,
+       3.39
+      ],
+      [
+       -8.0783,
+       3.47
+      ],
+      [
+       -9.0467,
+       3.5283
+      ],
+      [
+       -10.0017,
+       3.5667
+      ],
+      [
+       -10.945,
+       3.585
+      ],
+      [
+       -11.88,
+       3.585
+      ],
+      [
+       -12.805,
+       3.565
+      ],
+      [
+       -13.7233,
+       3.5267
+      ],
+      [
+       -14.6367,
+       3.47
+      ],
+      [
+       -15.545,
+       3.3933
+      ],
+      [
+       -16.4517,
+       3.3
+      ],
+      [
+       -17.3567,
+       3.1883
+      ],
+      [
+       -18.26,
+       3.0567
+      ],
+      [
+       -19.1667,
+       2.9083
+      ],
+      [
+       -20.0733,
+       2.74
+      ],
+      [
+       -20.9867,
+       2.5533
+      ],
+      [
+       -21.9033,
+       2.3483
+      ],
+      [
+       -22.8283,
+       2.1233
+      ],
+      [
+       -23.7617,
+       1.88
+      ],
+      [
+       -24.705,
+       1.615
+      ],
+      [
+       -25.66,
+       1.33
+      ],
+      [
+       -26.63,
+       1.0233
+      ],
+      [
+       -27.6167,
+       0.695
+      ],
+      [
+       -28.6217,
+       0.345
+      ],
+      [
+       -29.6467,
+       -0.03
+      ],
+      [
+       -30.6967,
+       -0.43
+      ],
+      [
+       -31.775,
+       -0.855
+      ],
+      [
+       -32.885,
+       -1.3083
+      ],
+      [
+       -34.03,
+       -1.7917
+      ],
+      [
+       -35.215,
+       -2.305
+      ],
+      [
+       -36.4483,
+       -2.8533
+      ],
+      [
+       -37.7367,
+       -3.44
+      ],
+      [
+       -39.0867,
+       -4.065
+      ],
+      [
+       -40.51,
+       -4.7367
+      ],
+      [
+       -42.0217,
+       -5.46
+      ],
+      [
+       -43.6383,
+       -6.2417
+      ],
+      [
+       -45.3817,
+       -7.0917
+      ],
+      [
+       -47.2883,
+       -8.025
+      ],
+      [
+       -49.4017,
+       -9.06
+      ],
+      [
+       -51.795,
+       -10.2267
+      ],
+      [
+       -54.5917,
+       -11.5767
+      ],
+      [
+       -58.0383,
+       -13.21
+      ],
+      [
+       -62.7867,
+       -15.3933
+      ],
+      [
+       -68.09,
+       -17.72
+      ],
+      [
+       -74.8133,
+       -20.485
+      ],
+      [
+       -75.4,
+       -18.9467
+      ]
+     ]
+    ]
+   },
+   "at": [
+    7.4,
+    1.617
+   ]
+  },
+  "formorkelsen-i-sobral-1919": {
+   "title": "Förmörkelsen 1919 fotograferas i Sobral",
+   "summary": "Andrew Crommelin och Charles Davidson från Greenwichobservatoriet fotograferade stjärnorna kring den förmörkade solen i Sobral i Brasilien den 29 maj 1919, medan Eddington var på Príncipe. Morgonen var molnig, men himlen klarnade och totaliteten varade 5 minuter och 13 sekunder.",
+   "place": "Sobral, Ceará, Brasilien",
+   "start": 1919,
+   "edtf": "1919-05-29",
+   "category": "rymden",
+   "review": "source-checked",
+   "sources": [
+    "wp-eddington-experiment",
+    "wp-solar-eclipse-1919",
+    "nasa-espenak-sehistory",
+    "wp-sobral"
+   ],
+   "at": [
+    -40.2389,
+    -3.6739
+   ]
+  },
+  "lindberghs-flygning-new-york-paris-1927": {
+   "title": "Lindbergh flyger ensam över Atlanten",
+   "summary": "Charles Lindbergh flyger som förste ensam och utan mellanlandning över Atlanten, i planet Spirit of St. Louis. Han startar från Roosevelt Field i New York den 20 maj 1927 och landar på Le Bourget i Paris 33 timmar och 30 minuter senare, efter cirka 5 800 km. Han vinner Orteigpriset, 25 000 dollar.",
+   "place": "New York, USA – Le Bourget, Paris, Frankrike",
+   "start": 1927,
+   "edtf": "1927-05-20/1927-05-21",
+   "category": "upptackter",
+   "review": "source-checked",
+   "sources": [
+    "wp-spirit-of-st-louis",
+    "wikidata"
+   ],
+   "at": [
+    2.435,
+    48.96
+   ]
+  },
+  "tjeljabinskmeteoren-2013": {
+   "title": "Meteoren över Tjeljabinsk",
+   "summary": "Strax efter soluppgången den 15 februari 2013 lyste en meteor över södra Ural en stund starkare än solen. Den sprängdes cirka 30 km upp, och tryckvågen krossade fönster: 1 491 personer skadades och omkring 7 200 byggnader skadades. Den var det största föremålet i atmosfären sedan Tunguska 1908.",
+   "place": "Tjeljabinsk, Ryssland",
+   "start": 2013,
+   "edtf": "2013-02-15",
+   "category": "rymden",
+   "review": "two-sources",
+   "sources": [
+    "wp-chelyabinsk-meteor",
+    "jpl-fireball-2013",
+    "wikidata"
+   ],
+   "at": [
+    61.3803,
+    55.1547
+   ]
+  }
+ },
+ "linjer": {
+  "atlantkabeln-1858-linje": {
+   "path": [
+    [
+     -10.35,
+     51.9
+    ],
+    [
+     -53.93333,
+     47.86667
+    ]
+   ],
+   "review": "source-checked",
+   "sources": [
+    "wp-transatlantic-telegraph-cable",
+    "wikidata"
+   ]
+  },
+  "lindberghs-flygning-linje": {
+   "path": [
+    [
+     -73.61333,
+     40.74028
+    ],
+    [
+     2.435,
+     48.96
+    ]
+   ],
+   "review": "source-checked",
+   "sources": [
+    "wp-spirit-of-st-louis",
+    "wikidata"
+   ]
+  }
+ },
+ "kallor": {
+  "wikidata": {
+   "title": "Wikidata – en post per händelse, används som andra källa för datum och plats",
+   "url": "https://www.wikidata.org/"
+  },
+  "wp-1883-krakatoa": {
+   "title": "1883 eruption of Krakatoa – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+  },
+  "wp-rodrigues-solitaire": {
+   "title": "Rodrigues solitaire – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rodrigues_solitaire"
+  },
+  "wp-rodrigues": {
+   "title": "Rodrigues – Wikipedia (platsens koordinater)",
+   "url": "https://en.wikipedia.org/wiki/Rodrigues"
+  },
+  "nasa-espenak-sehistory": {
+   "title": "NASA, Fred Espenak (NASA/GSFC): Solar Eclipses of Historical Interest",
+   "url": "https://eclipse.gsfc.nasa.gov/SEhistory/SEhistory.html"
+  },
+  "nasa-espenak-se1919-bantabell": {
+   "title": "NASA, Fred Espenak (NASA/GSFC): Path of the Total Solar Eclipse of 1919 May 29 (bantabell med mittlinje, Path Width och varaktighet)",
+   "url": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath1901/SE1919May29Tpath.html"
+  },
+  "nasa-espenak-se-dekad-1911": {
+   "title": "NASA, Fred Espenak (NASA/GSFC): Solar Eclipses 1911–1920 (dekadtabell, längsta totalitet)",
+   "url": "https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade1911.html"
+  },
+  "wp-eddington-experiment": {
+   "title": "Eddington experiment – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Eddington_experiment"
+  },
+  "wp-solar-eclipse-1919": {
+   "title": "Solar eclipse of May 29, 1919 – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Solar_eclipse_of_May_29,_1919"
+  },
+  "wp-principe": {
+   "title": "Príncipe – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pr%C3%ADncipe"
+  },
+  "wp-transatlantic-telegraph-cable": {
+   "title": "Transatlantic telegraph cable – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+  },
+  "wp-sobral": {
+   "title": "Sobral, Ceará – Wikipedia (platsens koordinater)",
+   "url": "https://en.wikipedia.org/wiki/Sobral,_Cear%C3%A1"
+  },
+  "wp-chelyabinsk-meteor": {
+   "title": "Chelyabinsk meteor – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chelyabinsk_meteor"
+  },
+  "jpl-fireball-2013": {
+   "title": "NASA/JPL Fireball Data API: eldklotet 2013-02-15 03:20:26 UT (54,8° N, 61,1° O, 23,3 km höjd)",
+   "url": "https://ssd-api.jpl.nasa.gov/fireball.api?date-min=2013-02-15&date-max=2013-02-16"
+  },
+  "wp-spirit-of-st-louis": {
+   "title": "Spirit of St. Louis – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spirit_of_St._Louis"
+  }
+ }
+}

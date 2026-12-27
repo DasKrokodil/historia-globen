@@ -3,15 +3,19 @@
 // kejsardöme, Väst och Öst) läggs ytorna ihop per år, så att kurvan visar hela riket. År utan någon period
 // (uppehåll, till exempel mellan Egyptens riken) ritas som glapp, inte som noll.
 import { formatYear } from '../model.js';
+import { ui, LANG } from '../i18n.js';
+
+// Talen skrivs enligt språket (svenska med mellanslag som tusentalsavgränsare, #5051)
+const LOCALE = { sv: 'sv-SE', en: 'en-GB' }[LANG] ?? LANG;
 
 const W = 320, H = 88, PAD_L = 4, PAD_R = 4, TOP = 16, BASE = 72; // viewBox; kurvan ligger mellan TOP och BASE, årtalen under
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-/** Ytan i läsbar form: "5,3 milj. km²" eller "694 000 km²". */
+/** Ytan i läsbar form på valt språk: "5,3 milj. km²" eller "694 000 km²". */
 export function formatArea(km2) {
-  if (km2 >= 1e6) return `${(km2 / 1e6).toLocaleString('sv-SE', { maximumFractionDigits: 1 })} milj. km²`;
-  if (km2 < 10000) return `${Math.round(km2).toLocaleString('sv-SE')} km²`;
-  return `${(Math.round(km2 / 1000) * 1000).toLocaleString('sv-SE')} km²`;
+  if (km2 >= 1e6) return ui('curve.million', { n: (km2 / 1e6).toLocaleString(LOCALE, { maximumFractionDigits: 1 }) });
+  const n = km2 < 10000 ? Math.round(km2) : Math.round(km2 / 1000) * 1000;
+  return `${n.toLocaleString(LOCALE)} km²`;
 }
 
 /**
@@ -65,15 +69,15 @@ export function buildAreaCurve(polities, { from, to, color, multi = polities.len
   }).join('');
   const px = X(peak.a + (peak.b - peak.a) / 2), peakAnchor = px < 100 ? 'start' : px > W - 100 ? 'end' : 'middle';
   const peakX = peakAnchor === 'start' ? Math.max(px - 2, PAD_L) : peakAnchor === 'end' ? Math.min(px + 2, W - PAD_R) : px;
-  const peakText = `Störst ${formatArea(peak.area)}, ${peak.b - peak.a > 1 ? 'från ' : ''}år ${formatYear(peak.a)}`;
-  const label = `Rikets yta över tid${multi ? ' (summa av rikets delar)' : ''}, störst ${formatArea(peak.area)} år ${formatYear(peak.a)}`;
+  const peakText = ui(peak.b - peak.a > 1 ? 'curve.peakFrom' : 'curve.peakAt', { area: formatArea(peak.area), year: formatYear(peak.a) });
+  const label = ui(multi ? 'curve.ariaMulti' : 'curve.aria', { area: formatArea(peak.area), year: formatYear(peak.a) });
   const svg = `<svg class="ac-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" style="--ac:${esc(color)}">
     <line class="ac-base" x1="${PAD_L}" x2="${W - PAD_R}" y1="${BASE}" y2="${BASE}"/>${paths}${tk}
     <circle class="ac-peak" cx="${fmt(px)}" cy="${fmt(Y(peak.area))}" r="2.5"/>
     <text class="ac-peak-t" x="${fmt(peakX)}" y="9" text-anchor="${peakAnchor}">${esc(peakText)}</text>
     <line class="ac-now" y1="${TOP - 2}" y2="${BASE}" hidden/><circle class="ac-dot" r="3.5" hidden/></svg>`;
   return {
-    html: `<div class="ac-head"><span${multi ? ' title="Ytan för alla delar av riket på kartan, ihoplagd per år"' : ''}>${multi ? 'Total yta över tid' : 'Yta över tid'}</span><b class="ac-read"></b></div>${svg}<figcaption class="ac-note">Ytan enligt kartdatan (Cliopatria). Källornas siffror kan skilja sig, se faktarutan.</figcaption>`,
+    html: `<div class="ac-head"><span${multi ? ` title="${esc(ui('curve.totalTip'))}"` : ''}>${esc(ui(multi ? 'curve.total' : 'curve.area'))}</span><b class="ac-read"></b></div>${svg}<figcaption class="ac-note">${esc(ui('curve.note'))}</figcaption>`,
     /** Flyttar markören till året (decimaltal går bra) och skriver ytan det året. */
     setYear(root, year) {
       const y = Math.floor(year), now = root.querySelector('.ac-now'), dot = root.querySelector('.ac-dot'), read = root.querySelector('.ac-read');
@@ -83,7 +87,7 @@ export function buildAreaCurve(polities, { from, to, color, multi = polities.len
       show(now, inside); show(dot, !!seg);
       if (inside) { const x = X(y + 0.5).toFixed(1); now.setAttribute('x1', x); now.setAttribute('x2', x); }
       if (seg) { dot.setAttribute('cx', X(y + 0.5).toFixed(1)); dot.setAttribute('cy', Y(seg.area).toFixed(1)); }
-      read.textContent = seg ? `${formatYear(y)}: ${formatArea(seg.area)}` : `${formatYear(y)}: ingen kartdata`;
+      read.textContent = seg ? `${formatYear(y)}${LANG === 'fr' ? '\u00a0' : ''}: ${formatArea(seg.area)}` : ui('curve.noData', { year: formatYear(y) });
     },
   };
 }

@@ -1,0 +1,40 @@
+{
+  "nyckel": "p2-inga-knappar",
+  "titel": "Globen är knappen",
+  "mening": "Hela sajten är en glob och en tumme: svep upp och ned byter tema, sidledes går i tiden, håll fingret kvar för allt som hände samtidigt.",
+  "det_vilda": "Ingen lista, meny eller tidslinje syns, och man får aldrig veta hur många teman som finns: man faller genom ett löp av teman med svep, gesterna lär ett ord-löst spöke ut, och ett långt tryck vänder globen till allt som hände samtidigt med den källbelagda jämförelsen överst.",
+  "forsvinner": [
+    "Tidsreglaget/tidslinjen och alla stegknappar (-100…+100, spela, 25/s) samt Före 3000 f.Kr./3000 f.Kr. till idag",
+    "Pennan och rutan Hoppa till år, tidsintervallet",
+    "Menyn (Visa/Om/Dela) och dialogerna Hjälp, Inställningar, Dela, Skicka förslag",
+    "Lager-panelen med 22 kartlager och Behåll mina lager",
+    "De 8 förvalen",
+    "Teman som egen lista (22) och Turer som egen knapp och lista (33): blir svepbara teman",
+    "Ca 30 kategoriknappar (färg och symbol på prickarna kvarstår)",
+    "Sök med elva flikar (ersatt av osynlig sökruta vid tangenttryck; saknas på mobil)",
+    "Samtidigt-knappen och Händelser på/av (ersatta av långt tryck)",
+    "Kom igång, Börja här-bubblan och introkorten (ersatta av ett ordlöst spöke)",
+    "Lektionsläget (21 lektioner), lärarverktyg, Quiz, Dagens fråga, Samtidighetsjakten",
+    "Platt vy, regionvy, fokusläge, Jämför två tider, Gammal karta och kartstilar",
+    "Språkväljaren (prototypen bara svenska)"
+  ],
+  "tryck": {
+    "hastings": 3,
+    "samtidighet": 2,
+    "tema": 3
+  },
+  "kontroller_start_mobil": 4,
+  "fri_yta_procent": 54,
+  "mb": 7.56,
+  "risker": [
+    "Ingen förstår att man kan svepa efter att spöket försvunnit; ingen hjälp synlig på mobil och inget som säger vad sajten är",
+    "Ingen sökning på pekskärm (sök kräver tangentbord); Hastings nås bara om man vet tema och ungefärlig tid",
+    "Temaset täcker inte alla händelser (prototypen: 8 teman ur teman.json plus 2 kategorier); ingen historiker har prövat indelningen",
+    "Temabyte flyttar tiden tyst till temats början (strider mot kritiken k2-004)",
+    "Drag och knip saknar enpekaralternativ (WCAG 2.5.7); röststyrning och strömbrytare får bara kanttryck och temanamnet",
+    "Långa noter kortas med ellipsis på 400x800 trots att de kan innehålla källkonflikter",
+    "Alla mätningar gjorda med skriptade pekarhändelser i programvaru-GL; inga riktiga fingrar, telefoner eller skärmläsare",
+    "Laddvikt 7,56 MB utan komprimering; sources.json 3,45 MB måste delas upp",
+    "Lärare och elever förlorar lektionerna helt"
+  ]
+}

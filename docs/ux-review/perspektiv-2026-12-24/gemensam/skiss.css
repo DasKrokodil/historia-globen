@@ -1,0 +1,95 @@
+/* Skissernas egen form. Färger, typsnitt och typskala kommer ur appens css/style.css och fonts/fonts.css. */
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--night); color: var(--parchment); font: var(--fs-3)/1.5 'Instrument Sans', sans-serif; --kort: 400px; }
+body.bred { --kort: 640px; }
+[hidden] { display: none !important; }
+.sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; margin: 0; }
+#glob { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+:is(button, select, input, a, canvas):focus-visible { outline: 3px solid var(--brass-light); outline-offset: 2px; }
+#glob:focus-visible { outline-offset: -4px; }
+.topp { position: fixed; z-index: 3; left: 0; top: 0; padding: 12px 20px 12px 16px; pointer-events: none; }
+.topp .namn { font: 24px/1.2 'IM Fell English', serif; }
+.topp .ar { font: 400 72px/1 'IBM Plex Mono', monospace; margin: 8px 0 0; letter-spacing: -.02em; }
+.val { position: fixed; z-index: 4; right: 16px; top: 16px; display: flex; gap: 8px; align-items: center; }
+.val label { font-size: var(--fs-2); color: var(--parchment-dim); }
+.val select, .knapp { box-sizing: border-box; min-height: 44px; min-width: 44px; border-radius: 22px; border: 1px solid var(--control-line); background: var(--night-2); color: var(--parchment); font: 500 var(--fs-3)/1.2 'Instrument Sans', sans-serif; padding: 0 16px; cursor: pointer; }
+.knapp.fylld { background: var(--brass); border-color: var(--brass); color: var(--night); font-weight: 600; }
+.knapp:disabled { opacity: .45; cursor: default; }
+.knappar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.kort { position: fixed; z-index: 3; right: 16px; top: 76px; width: var(--kort); max-height: calc(100% - 196px); overflow: auto; box-sizing: border-box; padding: 18px 20px 20px; background: var(--night-2); border: 1px solid var(--line); border-radius: 14px; }
+.kort h1 { font: 400 26px/1.2 'IM Fell English', serif; margin: 0; text-wrap: balance; }
+.kort h2 { font: 400 var(--fs-4)/1.25 'IM Fell English', serif; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--brass-light); }
+.kort p { margin: 6px 0 0; }
+.liten { font-size: var(--fs-2); line-height: 1.45; color: var(--parchment-dim); }
+.siffra { white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+/* Originalskriften: upprätt, i systemets seriff, eftersom sajtens typsnitt saknar tecknen */
+.original { font: normal 400 var(--fs-3)/1.4 Georgia, 'Noto Serif', 'DejaVu Serif', serif; color: var(--parchment); }
+.original:lang(zh) { font-family: 'Songti SC', SimSun, 'Noto Serif CJK SC', 'WenQuanYi Zen Hei', serif; }
+.kallor { list-style: none; margin: 6px 0 0; padding: 0; font-size: var(--fs-2); }
+.kallor a { display: block; padding: 5px 0; color: var(--brass); overflow-wrap: anywhere; }
+/* Namnspåret: en rad per namn, alla på samma skala 1931–1945 */
+.spar { list-style: none; margin: 10px 0 0; padding: 0; }
+.spar > li { border-top: 1px solid var(--line); }
+.spar > li:first-child { border-top: 0; }
+.rad { display: block; box-sizing: border-box; width: 100%; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+button.rad { cursor: pointer; } .rad.tat { padding: 5px 0 6px; } .kort h1:focus { outline: none; }
+.rad .overst { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.rad .titel { font: 400 var(--fs-4)/1.2 'IM Fell English', serif; }
+.rad .lage { flex: none; font: 400 var(--fs-2)/1.3 'IBM Plex Mono', monospace; color: var(--parchment-dim); }
+.rad[data-lage=pagar] .lage { color: var(--brass-light); }
+.rad .mer { display: block; margin-top: 2px; }
+.band { position: relative; display: block; height: 10px; margin: 8px 0 0; background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat; }
+.band i { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border: 2px solid var(--brass-deep); border-radius: 3px; background: var(--night-2); }
+.rad[data-lage=pagar] .band i, .band.full i { background: var(--brass); border-color: var(--brass); }
+.band b { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--parchment); box-shadow: 0 0 0 2px var(--night-2); }
+.axel { position: relative; height: 20px; font: 400 var(--fs-2)/20px 'IBM Plex Mono', monospace; color: var(--parchment-dim); }
+.axel span { position: absolute; transform: translateX(-50%); } .axel span:first-child { transform: none; } .axel span:last-child { transform: translateX(-100%); }
+.utfallt { padding: 0 0 14px; }
+.tid { position: fixed; z-index: 3; left: 16px; right: 16px; bottom: 16px; box-sizing: border-box; padding: 6px 16px 8px; background: color-mix(in srgb, var(--night-2) 94%, transparent); border: 1px solid var(--line); border-radius: 14px; }
+.tid label { display: block; font-size: var(--fs-2); color: var(--parchment-dim); }
+.tid input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--brass); cursor: pointer; }
+.etikett { position: fixed; z-index: 2; left: 0; top: 0; pointer-events: none; font-size: var(--fs-2); line-height: 1.35; padding: 5px 10px; border-radius: 8px; background: color-mix(in srgb, var(--night) 90%, transparent); border: 1px solid var(--line); max-width: 250px; box-sizing: border-box; }
+/* 3: Visste du?-kortet på pergament */
+.kort.pergament { background: var(--parchment); color: #22190c; border-color: var(--brass-deep); --focus: var(--focus-ring); }
+.pergament :is(button, a):focus-visible { outline-color: var(--focus-ring); }
+.pergament .ogon { font: 500 var(--fs-2)/1.3 'IBM Plex Mono', monospace; color: var(--ff-brass-deep); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; }
+.pergament .stor { font: 400 32px/1.15 'IM Fell English', serif; margin: 0; }
+.pergament .svar { list-style: none; margin: 12px 0 0; padding: 0; }
+.pergament .svar li { display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--ff-track); }
+.pergament .svar .jn { font: 500 var(--fs-3)/1.3 'IBM Plex Mono', monospace; text-align: center; border: 2px solid var(--ff-brass-deep); border-radius: 6px; padding: 2px 0; }
+.pergament .svar .ja { background: var(--ff-brass-deep); color: var(--parchment); }
+.pergament .svar strong { font: 400 var(--fs-4)/1.2 'IM Fell English', serif; display: block; }
+.pergament .svar small { font-size: var(--fs-2); color: var(--ff-brass-deep); }
+.pergament .liten { color: var(--ff-brass-deep); }
+.pergament .knapp { background: var(--night-2); }
+/* 4: sida vid sida */
+.jamfor { width: 100%; border-collapse: collapse; margin-top: 10px; table-layout: fixed; }
+.jamfor :is(th, td) { text-align: left; vertical-align: top; padding: 9px 10px 9px 0; border-top: 1px solid var(--line); font-weight: 400; overflow-wrap: break-word; }
+.jamfor thead :is(th, td) { border-top: 0; } .jamfor thead select { width: 100%; min-height: 44px; border-radius: 8px; border: 1px solid var(--control-line); background: var(--night); color: var(--parchment); font: 500 var(--fs-2)/1.2 'Instrument Sans', sans-serif; padding: 0 6px; }
+.jamfor tbody th { width: 104px; font-size: var(--fs-2); color: var(--parchment-dim); }
+.jamfor thead td { width: 104px; }
+.jamfor .stort { font: 400 var(--fs-4)/1.2 'IM Fell English', serif; }
+.jamfor .dom { display: block; font: 500 var(--fs-2)/1.4 'IBM Plex Mono', monospace; color: var(--brass-light); }
+.fast { margin-top: 14px; padding: 10px 14px; border: 1px solid var(--brass-deep); border-radius: 10px; }
+.fast h2 { margin: 0; padding: 0; border: 0; }
+/* 5: namnen på globen */
+.bubbla { max-width: 270px; padding: 8px 12px; background: var(--parchment); color: #22190c; border: 0; border-radius: 12px; }
+.bubbla em { font-style: normal; display: block; font-size: var(--fs-2); color: var(--ff-brass-deep); }
+.bubbla strong { display: block; font: 400 var(--fs-4)/1.2 'IM Fell English', serif; }
+.bubbla.vantar { background: var(--night-2); color: var(--parchment); box-shadow: inset 0 0 0 1px var(--control-line); } .bubbla.vantar em { color: var(--parchment-dim); }
+.lista { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.lista .knapp { width: 100%; text-align: left; border-radius: 10px; padding: 8px 14px; } .lista .knapp[aria-pressed=true] { border: 2px solid var(--brass); }
+.lista small { display: block; font-size: var(--fs-2); color: var(--parchment-dim); font-weight: 400; }
+.fraga { margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--brass); background: var(--night-3); }
+@media (max-width: 760px) {
+  .topp { padding: 10px 12px; } .topp .namn { display: none; } .topp .ar { font-size: 40px; margin: 0; }
+  .val { right: 12px; top: 10px; } .val label { display: none; } .val select { max-width: 230px; }
+  .kort { left: 0; right: 0; top: auto; bottom: 84px; width: auto; height: 56%; max-height: none; border-radius: 18px 18px 0 0; border-width: 1px 0 0; padding: 14px 16px 18px; }
+  .kort.pergament { height: auto; max-height: 66%; }
+  .tid { left: 0; right: 0; bottom: 0; height: 84px; border-radius: 0; border-width: 1px 0 0; }
+  .jamfor tbody th, .jamfor thead td { width: 72px; }
+  .etikett { max-width: 220px; } .jamfor .stort { font-size: 17px; } .jamfor .siffra { white-space: normal; }
+  .rad { padding: 7px 0; } .band { margin-top: 6px; } .kort h2 { margin-top: 8px; padding-top: 8px; } .spar { margin-top: 4px; } .ingress { display: none; }
+  .kort.pergament .liten { display: none; } .kort.pergament .stor { font-size: 28px; } .pergament .svar li { padding: 7px 0; }
+}
+.bubbla .siffra { white-space: normal; }

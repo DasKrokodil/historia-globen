@@ -40,6 +40,8 @@ export const CATEGORIES = [
   // Violett, eftersom den skiljer sig från krig och de andra färgerna även vid simulerad färgblindhet.
   { id: 'katastrofer',    name: { sv: 'Katastrofer' },                    color: '#c256f5', count: { sv: ['katastrof', 'katastrofer'] } },
   { id: 'rymden',         name: { sv: 'Rymden' },                         color: '#cfcbff', count: { sv: ['rymdhändelse', 'rymdhändelser'] } },
+  // Barn och familjeliv (#4492, beslut 2026-12-23): barns och familjers vardag, skola, lek, barnarbete och barns rättigheter. Inte krig där barn drabbas.
+  { id: 'barn',           name: { sv: 'Barn och familjeliv' },            color: '#bc6c94', count: { sv: ['händelse om barn och familj', 'händelser om barn och familj'] } },
 ];
 // Kategorierna på andra språk (#63): svenskan står ovan, övriga språk i data/ui/<språk>.json (cat.<id> och cat.<id>.count)
 for (const c of CATEGORIES) {
@@ -54,6 +56,7 @@ export const CAT = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 export const CAT_ICON = {
   natur: 'leaf', manniskan: 'footprint', civilisationer: 'crown', religion: 'dome', vetenskap: 'scroll', upptackter: 'ship', krig: 'swords',
   kultur: 'columns', sport: 'trophy', ekonomi: 'scales', halsa: 'heart-pulse', klimat: 'mountain-city', katastrofer: 'flame', rymden: 'rocket',
+  barn: 'family',
 };
 
 // Egen form för färgblinda (#1931, docs/beslut/2026-12-18-form-per-kategori-1931.md): händelser utan egen ikon har en prick
@@ -99,6 +102,8 @@ export const isLocal = e => e?.reach === 'local';
 export const worldTier = e => (e.top ? 0 : isLocal(e) ? (e.major ? 3 : 4) : e.major ? 1 : 2);
 /** Sorteringsnyckel som bara flyttar ner lokala händelser: 0 för alla andra, så att deras inbördes ordning är orörd. */
 export const localDemotion = e => (isLocal(e) && !e.top ? worldTier(e) : 0);
+/** Världshändelser (top) före viktiga (major) före övriga (#4435). Fälten saknas oftast, därför jämförs de som ja eller nej, aldrig som tal. */
+export const importanceOrder = (a, b) => (Number(!!b.top) - Number(!!a.top)) || (Number(!!b.major) - Number(!!a.major));
 /** Listan med de lokala händelserna sist (stabil sortering, #4437). exempt(item): väger som vanligt. Utan något att flytta ges samma lista tillbaka. */
 export function localLast(items, eventOf, exempt = () => false) {
   const demotion = it => (exempt(it) ? 0 : localDemotion(eventOf(it)));
@@ -438,7 +443,10 @@ function isValidDate(y, m, d) {
   return d >= 1 && d <= maxDays[m - 1];
 }
 
-export function parseYearInput(text, defaultEra = 'ce', now = new Date()) {
+/** Språk där snedstreck skrivs dag före månad (14/07/1789). Engelskan har inget: 07/04/1776 betyder olika dagar i Storbritannien och USA (#4612). */
+const SLASH_DATE_LANGS = ['fr', 'es'];
+
+export function parseYearInput(text, defaultEra = 'ce', now = new Date(), lang = LANG) {
   const value = String(text ?? '').trim();
   if (!value) return { type: 'invalid', year: null, date: null, error: ui('time.error.input') };
   // Ett inledande minustecken (#4265, ändrar #1075) betyder f.Kr., som besökaren menar: −2500 är 2500 f.Kr. (astronomiskt 1 − 2500 = −2499),
@@ -461,6 +469,15 @@ export function parseYearInput(text, defaultEra = 'ce', now = new Date()) {
     const [y, mo, d] = value.split('-').map(Number);
     if (!isValidDate(y, mo, d)) return { type: 'invalid', year: null, date: null, error: ui('time.error.date') };
     return { type: 'date', year: y, date: value };
+  }
+
+  // Dag.månad.år på alla språk och dag/månad/år på franska och spanska (#4612). Året skrivs med fyra siffror, som i ISO-datumet.
+  const dmy = /^(\d{1,2})([./])(\d{1,2})\2(\d{4})$/.exec(value);
+  if (dmy) {
+    if (dmy[2] === '/' && !SLASH_DATE_LANGS.includes(lang)) return { type: 'invalid', year: null, date: null, error: ui('time.error.slashDate') };
+    const d = Number(dmy[1]), mo = Number(dmy[3]), y = Number(dmy[4]);
+    if (!isValidDate(y, mo, d)) return { type: 'invalid', year: null, date: null, error: ui('time.error.date') };
+    return { type: 'date', year: y, date: `${dmy[4]}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}` };
   }
 
   const full = /^\d{8}$/.exec(value);
@@ -738,6 +755,11 @@ export async function loadAll() {
   return DATA;
 }
 
+/** Tidsresenärens regler och resmål (#472), bara när spelet öppnas. */
+export const loadResa = () => getJSON('data/resa.json');
+export const loadResaLjud = () => getJSON('data/resa-ljud.json').then(doc => doc.klipp ?? []);
+export const loadQuotes = () => getJSON('data/citat.json').then(doc => doc.citat ?? []);
+
 /** Källregistret (data/sources.json), första gången en faktaruta, Om källorna eller en källrad behöver det. */
 let sourcesPromise = null;
 export const sourcesReady = () => !!DATA?.sourcesLoaded;
@@ -913,8 +935,9 @@ export function loadMisconceptions() {
 /** Quizets frågor om tid (data/quiz.json, #846), första gången quizet öppnas. Går filen inte att läsa blir listan tom. */
 let quizPostsPromise = null;
 export function loadQuizPosts() {
-  quizPostsPromise ??= getJSON('data/quiz.json').then(doc => { DATA.quizPosts = doc.questions ?? []; })
-    .catch(err => { console.warn('Quizets tidsfrågor kunde inte laddas', err); DATA.quizPosts = []; });
+  // quizExclude är händelserna som aldrig används i quizet (#4981). Utan filen är den null, och då ställs inga frågor; nästa anrop försöker igen
+  quizPostsPromise ??= getJSON('data/quiz.json').then(doc => { DATA.quizPosts = doc.questions ?? []; DATA.quizExclude = doc.exclude ?? []; })
+    .catch(err => { console.warn('Quizets data kunde inte laddas', err); DATA.quizPosts = []; DATA.quizExclude = null; quizPostsPromise = null; });
   return quizPostsPromise;
 }
 /** Missuppfattningarna som hör till en händelse (tom lista innan de har laddats). */
@@ -994,9 +1017,14 @@ export function loadSpread() {
 }
 
 /** Schematiska banor runt jorden (data/rymd-banor.json, #3742) och källregistret, när lagret slås på eller Om källorna öppnas. */
-let orbitsPromise = null;
+let orbitsPromise = null, orbitDocPromise = null;
+/** Bara bandatan, utan källregistret: rymdobjekten i rörelse (#4670) hämtar den direkt efter starten. */
+export function loadOrbitObjects() {
+  orbitDocPromise ??= getJSON('data/rymd-banor.json').catch(err => { orbitDocPromise = null; throw err; });
+  return orbitDocPromise;
+}
 export function loadOrbits() {
-  orbitsPromise ??= Promise.all([getJSON('data/rymd-banor.json'), loadSources()]).then(([doc]) => (DATA.orbits = doc))
+  orbitsPromise ??= Promise.all([loadOrbitObjects(), loadSources()]).then(([doc]) => (DATA.orbits = doc))
     .catch(err => { orbitsPromise = null; throw err; });
   return orbitsPromise;
 }
@@ -1022,6 +1050,8 @@ export function loadMoments() {
     .then(doc => (DATA.moments = doc));
   return momentsPromise;
 }
+/** En animations mätvärden (data/animationer/, fältet track i moments.json, #4739). Hämtas när animationen spelas; går det fel går det att försöka igen. */
+export const loadTrack = path => getJSON(path);
 
 /**
  * Händelsens post för en himlakropp (#1527), eller null. Bara poster som inte är utkast visas, som för händelserna. Utan body
@@ -1061,7 +1091,8 @@ function applyLabelAt(group, polities) {
 }
 
 export function loadEmpire(group) {
-  if (!empireFiles.has(group.id)) empireFiles.set(group.id, group.file ? getJSON(group.file).then(d => applyLabelAt(group, d.polities)) : Promise.resolve([]));
+  // En fil som inte gick att läsa sparas inte: nästa försök hämtar den igen (Försök igen, #5050)
+  if (!empireFiles.has(group.id)) empireFiles.set(group.id, group.file ? getJSON(group.file).then(d => applyLabelAt(group, d.polities)).catch(err => { empireFiles.delete(group.id); throw err; }) : Promise.resolve([]));
   return empireFiles.get(group.id);
 }
 

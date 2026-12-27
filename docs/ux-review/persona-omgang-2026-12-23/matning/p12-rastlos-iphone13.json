@@ -1,0 +1,58 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 8,
+ "handlingar": 57,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 0,
+ "tid_s": 283,
+ "sista_mått": {
+  "vyn": "390×664",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 20,
+  "tidslinjemarkeringar": {
+   "antal": 12,
+   "minsta": "18×16"
+  },
+  "tackta": [],
+  "sma": [
+   {
+    "knapp": "button#ff-handle.ff-handle \"Visste du?-kortet, stängt. Tryck för att\"",
+    "storlek": "358×36"
+   },
+   {
+    "knapp": "button.step \"100 år bakåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"10 år bakåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 år bakåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 år framåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"10 år framåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"100 år framåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 50
+ }
+}

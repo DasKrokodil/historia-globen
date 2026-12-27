@@ -68,6 +68,27 @@
       "es": "Elige dos acontecimientos del recorrido que ocurrieron más o menos al mismo tiempo en continentes distintos. ¿Qué pasó y cómo lo sabemos?",
       "fr": "Choisis deux événements de la visite qui se sont produits à peu près au même moment sur des continents différents. Que s’est-il passé, et comment le savons-nous ?"
     },
+    "sourceDetective": [
+      {
+        "event": "stockholm-namns-1252",
+        "questions": [
+          {
+            "sv": "Den extra rutan i faktarutan nämner ett annat år för när Stockholm grundades. Vilket år är det, och vilken gammal text kommer det från?",
+            "en": "The extra box in the fact box mentions another year for the founding of Stockholm. Which year is it, and which old text does it come from?",
+            "de": "Der zusätzliche Kasten im Faktenfeld nennt ein anderes Jahr für die Gründung Stockholms. Welches Jahr ist es, und aus welchem alten Text stammt es?",
+            "es": "El recuadro adicional de la ficha menciona otro año para la fundación de Estocolmo. ¿Qué año es y de qué texto antiguo procede?",
+            "fr": "L’encadré supplémentaire de la fiche mentionne une autre année pour la fondation de Stockholm. Quelle est cette année, et de quel texte ancien vient-elle ?"
+          },
+          {
+            "sv": "Varför litar man inte helt på den texten?",
+            "en": "Why is that text not fully trusted?",
+            "de": "Warum vertraut man diesem Text nicht ganz?",
+            "es": "¿Por qué no se confía del todo en ese texto?",
+            "fr": "Pourquoi ne fait-on pas entièrement confiance à ce texte ?"
+          }
+        ]
+      }
+    ],
     "exitAnswer": {
       "text": {
         "sv": "Till exempel: Stockholm nämns för första gången i två brev från 1252 (Europa), och enligt templets egna anteckningar görs den stora Buddhan i brons i Kamakura omkring samma år (Asien). Eller: Hansan får ett kontor på Bryggen i Bergen omkring 1350 (Europa), och polynesier bosätter sig på Aotearoa omkring 1320–1350 (Oceanien). Det vet forskarna genom ett lager vulkanaska från omkring 1314, DNA och släkttavlor som berättats muntligt.",

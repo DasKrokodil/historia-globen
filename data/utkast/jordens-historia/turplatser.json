@@ -1,0 +1,182 @@
+{
+ "schema": "historia-globen/jordens-turplatser@1",
+ "status": "underlag: läses inte av appen, bara av tests/jordens-tur.test.mjs (#4732)",
+ "regler": [
+  "Platser är [longitud, latitud]. \"da\" är \"nu\" vriden med tools/forntida_rotation.py --punkt till kartsteget (paleocoastlines-v7-3).",
+  "Fynden är PBDB:s poster, hämtade 2026-12-24."
+ ],
+ "platser": [
+  {
+   "form": "psittacosaurus",
+   "fynd": "occ:498848",
+   "om": "Psittacosaurus sp., Liaoning, Kina",
+   "spann": {
+    "oldest": 125.77,
+    "youngest": 119.57
+   },
+   "nu": [
+    120.8722,
+    41.601398
+   ],
+   "platta": 604,
+   "kartsteg": 125,
+   "da": [
+    122.04,
+    43.92
+   ],
+   "turer": [
+    "fjaderdinosaurierna",
+    "dinosaurernas-tid"
+   ]
+  },
+  {
+   "form": "tyrannosaurus",
+   "fynd": "occ:487593",
+   "om": "Tyrannosaurus rex, typfyndet, Montana, USA",
+   "spann": {
+    "oldest": 72.2,
+    "youngest": 66
+   },
+   "nu": [
+    -105.839996,
+    48.286839
+   ],
+   "platta": 101,
+   "kartsteg": 70,
+   "da": [
+    -77.26,
+    55.16
+   ],
+   "turer": [
+    "fjaderdinosaurierna",
+    "rekordjattarna"
+   ]
+  },
+  {
+   "form": "plateosaurus",
+   "fynd": "occ:486402",
+   "om": "Plateosaurus, Baden-Württemberg, Tyskland",
+   "spann": {
+    "oldest": 205.7,
+    "youngest": 201.4
+   },
+   "nu": [
+    9.05,
+    48.533329
+   ],
+   "platta": 305,
+   "kartsteg": 205,
+   "da": [
+    10.6,
+    35.36
+   ],
+   "turer": [
+    "dinosaurernas-tid"
+   ]
+  },
+  {
+   "form": "stegosaurus",
+   "fynd": "occ:408082",
+   "om": "Stegosaurus stenops, typfyndet, Colorado, USA",
+   "spann": {
+    "oldest": 152.21,
+    "youngest": 145.06
+   },
+   "nu": [
+    -105.224701,
+    38.539501
+   ],
+   "platta": 101,
+   "kartsteg": 150,
+   "da": [
+    -53.63,
+    34.62
+   ],
+   "turer": [
+    "dinosaurernas-tid"
+   ]
+  },
+  {
+   "form": "giganotosaurus",
+   "fynd": null,
+   "om": "Giganotosaurus carolinii, Argentina: PBDB visar inte koordinaterna; punkten är fyndplatsen i data/jordens/slakten.json",
+   "spann": {
+    "oldest": 113.2,
+    "youngest": 106.3
+   },
+   "nu": [
+    -68.75,
+    -39.5164
+   ],
+   "platta": 265,
+   "kartsteg": 95,
+   "da": [
+    -46.07,
+    -46.45
+   ],
+   "turer": [
+    "rekordjattarna"
+   ]
+  },
+  {
+   "form": "argentinosaurus",
+   "fynd": "occ:513500",
+   "om": "Argentinosaurus huinculensis, Neuquén, Argentina: PBDB visar inte koordinaterna; punkten är fyndplatsen i data/jordens/slakten.json",
+   "spann": {
+    "oldest": 110.1,
+    "youngest": 106.3
+   },
+   "nu": [
+    -69.06,
+    -38.9167
+   ],
+   "platta": 265,
+   "kartsteg": 90,
+   "da": [
+    -47.84,
+    -44.97
+   ],
+   "turer": [
+    "rekordjattarna"
+   ]
+  }
+ ],
+ "anteckningar": [
+  {
+   "form": "giganotosaurus",
+   "text": "PBDB 113,2–106,3; NHM 100–95; Wikidata 98–97. Kartan står på 100, mellan källorna. Vikt: 13,8 t (NHM), 6,1 t (Benson m.fl. 2014).",
+   "sources": [
+    "pbdb",
+    "nhm-dino-giganotosaurus",
+    "wikidata",
+    "benson-2014-dinosaur-mass"
+   ]
+  },
+  {
+   "form": "argentinosaurus",
+   "text": "PBDB 110,1–106,3; NHM 90. Huinculformationen räknas till yngre krita (Canale m.fl. 2022), så kartan står på 90. Wikidata har 9,6–9,2 miljoner år, ett uppenbart skrivfel som inte visas. 35 m och 70 t (NHM), 39,7 m och 83 t (Sellers m.fl. 2013), cirka 90 t (Benson m.fl. 2014).",
+   "sources": [
+    "pbdb",
+    "nhm-dino-argentinosaurus",
+    "canale-2022-meraxes",
+    "sellers-2013-argentinosaurus",
+    "benson-2014-dinosaur-mass"
+   ]
+  },
+  {
+   "form": "deinonychus",
+   "text": "Eget steg saknas: inga belägg för fjädrar (NHM), bara att det är mycket troligt.",
+   "sources": [
+    "nhm-dino-deinonychus"
+   ]
+  },
+  {
+   "form": "psittacosaurus",
+   "text": "Borsten: inga övertygande belägg för samma ursprung som rovdinosauriernas fjädrar (Mayr m.fl. 2002); en studie från 2016 tolkar dem som omvandlade fjäll (via Wikipedia, artikeln själv gick inte att öppna).",
+   "sources": [
+    "mayr-2002-psittacosaurus",
+    "wp-psittacosaurus"
+   ]
+  }
+ ]
+}

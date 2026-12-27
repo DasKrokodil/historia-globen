@@ -16,7 +16,7 @@ const cases = [
 const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 try {
   for (const width of [1400, 400]) for (const [lang, date, eventDate] of cases) {
-    const context = await browser.newContext({ viewport: { width, height: width === 400 ? 800 : 900 }, timezoneId: 'America/Los_Angeles' });
+    const context = await browser.newContext({ locale: 'sv-SE', viewport: { width, height: width === 400 ? 800 : 900 }, timezoneId: 'America/Los_Angeles' });
     const errors = [];
     try {
       if (process.env.THREE_LOCAL) {

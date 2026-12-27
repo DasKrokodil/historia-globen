@@ -2,6 +2,7 @@
 // som syns (beslut 2), ritar lagerbilden (beslut 1) och uppdaterar listan, teckenförklaringarna och årtalet.
 // Sist får uppspelningen (playback.js) se om något ska pausa. Här finns också namnens storlek efter zoom
 // (#154, #271, #301, #358) och rikets berättelse för Samtidigt-kortet (#171).
+import { showsGapNote } from '../map-gap-note.js';
 import { loadEventDetails, formatWindowYear, formatEventTime, formatYear, pluralUi, roundWindow, roundWindowSpan, groupDigits, t, isVisibleReview, eventTags } from '../model.js';
 import { globalEventsFor } from '../global-events.js';
 import { LANG, ui } from '../i18n.js';
@@ -10,6 +11,7 @@ import { empireStory } from '../ui/funfact.js';
 import { rangeParts, rangeText } from './range.js';
 import { PREHISTORY_LAST } from '../time-scale.js';
 import { placeStateLine } from '../focus/place.js';
+import { reportFailure, clearFailure, hasFailure } from '../ui/data-fel.js';
 
 /**
  * Yngre läsare (#1191): en lektion för årskurs F-3 eller 4-6, eller Samtidighetsjakten, som riktar sig till elever upp till
@@ -48,6 +50,9 @@ export function createRender(app) {
   const capital = s => (s ? s[0].toLocaleUpperCase(LANG) + s.slice(1) : s);
   function announceYear() {
     statusTimer = 0;
+    // Texterna för året är inte inlästa än (eller gick inte att läsa): inget "0 händelser" före svaret (#5079, F-15)
+    if (detailsPending) { statusTimer = setTimeout(announceYear, 300); return; }
+    if (hasFailure('ar')) return; // beskedet om felet lästes redan upp av data-fel.js
     if (state.domain === 'geologic') return; // människoåret hör inte till jordens läge (#3779); reglaget där läser upp sin egen tid
     if (timeline.playing || state.range || app.tour?.active || !$('pause-note').hidden) return;
     const year = timeline.year, fine = !!state.focus?.fine;
@@ -117,8 +122,9 @@ export function createRender(app) {
   // annars ritas inget mellan refresh.
   // Regionvyn på globen (#1644): som i Platt vys regionvy ritas bara lagren som räknar i skärmpixlar (platsens linje med omgivningen
   // nedtonad); world-lagren kommer tillbaka när vyn lämnas. Utan den är allt som förut
+  // En animation av ett litet område (js/animationer.js) döljer dem på samma sätt
   // px (#3027): bildpunkter per skärmpixel i det skarpa utsnittet, så att rikenas kanter inte växer med zoomen; saknas i helbilden
-  const globeView = px => (app.region?.globeOpen ? { region: true, px } : px ? { px } : null);
+  const globeView = px => (app.region?.globeOpen || app.animationNara ? { region: true, px } : px ? { px } : null);
   globe.detail.setLayers((ctx, W, H, drawFaded, px) => registry.draw(ctx, W, H, state, drawFaded, globeView(px)));
   // Regionvyns skarpa karta i Platt vy (#1641): bara lagren som räknar i skärmpixlar (`region` i posten), unit = bildpunkter per skärmpixel
   flatMap.setRegionLayers((ctx, W, H, drawFaded, unit) => registry.draw(ctx, W, H, state, drawFaded, { region: true, unit }));
@@ -138,12 +144,22 @@ export function createRender(app) {
 
   // Händelsernas långa fält (sammanfattning, bild, källor) för det som syns laddas strax efter att man har dragit
   // dit (#337), så att faktarutan och Samtidigt-kortets bilder oftast redan finns när man klickar
-  let prefetchTimer = 0;
+  let prefetchTimer = 0, detailsPending = null;
   function prefetchDetails() {
     clearTimeout(prefetchTimer);
     prefetchTimer = setTimeout(() => {
       const evs = [...visible.map(v => v.e), ...ff.active.flatMap(f => f.events.map(id => data.byId[id]))];
-      if (evs.some(e => e && !e._full)) loadEventDetails(evs).catch(err => console.warn('Händelsernas texter kunde inte laddas', err));
+      if (!evs.some(e => e && !e._full)) { clearFailure('ar'); return; }
+      // Utan nät (#5079, F-15): synligt besked med Försök igen i stället för tystnad; statusraden väntar på inläsningen
+      const load = () => {
+        const p = loadEventDetails(evs).then(() => clearFailure('ar'), err => {
+          console.warn('Händelsernas texter kunde inte laddas', err);
+          reportFailure('ar', ui('fel.year'), load);
+        });
+        detailsPending = p.finally(() => { if (detailsPending === p) detailsPending = null; });
+        return p;
+      };
+      load();
     }, 400);
   }
 
@@ -223,7 +239,7 @@ export function createRender(app) {
     // Etiketten "Områden visas för år N" (#756) när riken eller religioner syns, och hur många markörer gränsen döljer
     app.range?.render(visible.filter(v => v.inside).length, { areasYear: areas.enabled || religions.enabled ? areaYear : null, capped: layer.capped });
     // Samma markörer i Platt vy (#313): de som syns på klotet, de i listan får klustras och etikett
-    flatMap.setMarkers({ list: layer.sprites.filter(sp => sp.userData.active).map(sp => sp.userData),
+    flatMap.setMarkers({ list: layer.utanSken ? [] : layer.sprites.filter(sp => sp.userData.active).map(sp => sp.userData),
       labeled: new Set(visible.map(v => v.e.id)),
       quiet: app.lesson?.active ? new Set(visible.filter(v => !v.inside && v.e.id !== state.selectedId).map(v => v.e.id)) : null, keep: ff.highlightIds(), selectedId: state.selectedId,
       equal: state.focus?.type === 'place' }); // quiet: lektion (#4180), ingen etikett på det som bara är nära i tid
@@ -238,9 +254,14 @@ export function createRender(app) {
     panel.setDetailYear(wholeYear); // ett öppet händelsekort märks "Från …" när året flyttats (#3413)
     if (routePop.route && !routes.active.some(a => a.route === routePop.route)) routePop.hide(); // vägen syns inte längre
     const legend = registry.legend(state);
-    // Flödet (#399): hur många människor en prick står för, och i provläget att siffrorna är påhittade. Står med bildlagrens rader
-    const flowNotes = legend.flow ? [{ id: 'flow', title: ui('legend.flowTitle'), text: legend.flow.prov ? ui('legend.flowProv') : '', sources: [],
-      keys: legend.flow.units.map(n => ({ swatch: 'flow', text: ui('legend.flowUnit', { n: groupDigits(n) }) })) }] : [];
+    // Flödet (#399, #3750): hur många människor en prick står för, att siffrorna är uppskattningar och källan med namn och länk. I provläget
+    // med provdata står i stället att siffrorna är påhittade. Står med bildlagrens rader
+    const flow = app.flow?.hidden() ? null : legend.flow, flowSources = (flow?.sources ?? []).map(id => data.srcById[id]).filter(Boolean);
+    const flowNotes = flow ? [{ id: 'flow', title: ui(flow.prov ? 'legend.flowTitle' : 'legend.flowTitleReal'),
+      text: flow.prov ? ui('legend.flowProv') : ui('legend.flowNote'), sources: flowSources.map(s => ({ title: s.title, url: s.url })),
+      // Enheten och källan syns även när teckenförklaringen är hopfälld (#3750)
+      pinned: { swatch: 'flow', text: ui('legend.flowUnit', { n: flow.units.map(groupDigits).join(' / ') }),
+        source: flowSources.length ? { url: flowSources[0].url, text: ui('legend.flowSource') } : null } }] : [];
     // Märkningen av en annan grundkarta (#1420) står först och alltid, före bildlagrens egna noter
     const images = [...(legend.baseNote ? [legend.baseNote] : []), ...(legend.orbits ?? []), ...(legend.images ?? []), ...flowNotes];
     relLegend.update(legend.items ?? [], { areas: !!legend.areas, war: !!legend.war, fadable: registry.fadable(state).map(e => e.name), keep: !!layers.on.keep,
@@ -253,7 +274,7 @@ export function createRender(app) {
     if (!religions.enabled || state.faded.has('religions')) relLegend.hidePop();
     registry.markers(state);
     drawOverlay();
-    app.flow?.update(); // flödesbilden (#399), bara i provläget; lagerbilden ovan ritas inte om för flödets skull
+    app.flow?.update(); // flödesbilden (#399), när året har ett flöde; lagerbilden ovan ritas inte om för flödets skull
 
     // Korta krig: "22 jan" stort och året där tideräkningen annars står (#204)
     const [num, era] = range ? rangeParts(range.from, range.to) : timeline.formatParts(year);
@@ -278,6 +299,8 @@ export function createRender(app) {
     const windowNote = range || focus ? '' : asym ? ui('time.windowNoteAsym', spanVars)
       : pluralUi('time.windowNote', roundWindow(window), { n: groupDigits(roundWindow(window)) });
     $('year-segment').title = windowNote;
+    // Kartnoten (#4493): tom yta på kartan är ofta källbrist
+    $('map-gap-note').hidden = !showsGapNote({ year: wholeYear, areasOn: layers.on.areas, focus, range });
     $('year-window-note').textContent = windowNote;
     // Pauserna i uppspelningen: krigets och resans stopp, grundanden, rikets nyckelår och krig som bryter ut
     app.playback.check({ year, fine, span, playing, eventsOn });

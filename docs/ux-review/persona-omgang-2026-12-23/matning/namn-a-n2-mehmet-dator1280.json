@@ -1,0 +1,30 @@
+{
+ "enhet": "dator1280",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 0,
+ "handlingar": 15,
+ "möjliga_döda_klick": 0,
+ "konsolfel": 0,
+ "tid_s": 76,
+ "sista_mått": {
+  "vyn": "1280×800",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 18,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [],
+  "sma": [
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 79
+ }
+}

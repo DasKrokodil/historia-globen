@@ -1,0 +1,17 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Serien om mynten. Plats, år och spann kommer ur händelserna i data/events.json: years säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Definitionen är att mynten i händelsen gavs ut på platsen under tiden som anges, från det år eller spann då de började ges ut. Utelämnat: Titelberg (året gäller staden, inte myntningen), Kremnica 1328 (ett myntverk, inget visst mynt), euron och sedlarna i Chengdu 1024 (inte mynt av metall från en plats). Mynt i Kina, äldre mynt i Indien och mynt i kalifatet saknas som händelser (se #4875).",
+  "view": "world",
+  "frame": [-14, 2, 92, 58],
+  "years": [[900, -699], [4000, -549], [5200, -499], [7600, -400], [9600, -99], [12000, 1], [14000, 270], [17500, 1252], [19300, 1300], [21500, 1330], [24800, 1486]],
+  "labels": [
+    {"event": "lydiska-mynt", "name": {"sv": "Lydien", "en": "Lydia", "de": "Lydien", "es": "Lidia", "fr": "Lydie"}, "side": "west", "dy": 26, "keep": "all"},
+    {"event": "delfinmynt-i-olbia", "name": {"sv": "Olbia", "en": "Olbia", "de": "Olbia", "es": "Olbia", "fr": "Olbia"}, "dy": -14, "keep": "wide"},
+    {"event": "biatec-mynten", "name": {"sv": "Bojerna (Bratislava)", "en": "The Boii (Bratislava)", "de": "Boier (Bratislava)", "es": "Boyos (Bratislava)", "fr": "Boïens (Bratislava)"}, "dy": -16},
+    {"event": "aksums-mynt", "name": {"sv": "Aksum", "en": "Aksum", "de": "Aksum", "es": "Aksum", "fr": "Aksoum"}, "side": "west", "dy": 0, "keep": "all"},
+    {"event": "florinen-praglas", "name": {"sv": "Florens", "en": "Florence", "de": "Florenz", "es": "Florencia", "fr": "Florence"}, "side": "west", "dy": 12, "keep": "wide"},
+    {"event": "pragergroschen", "name": {"sv": "Kutná Hora", "en": "Kutná Hora", "de": "Kutná Hora", "es": "Kutná Hora", "fr": "Kutná Hora"}, "dy": -18},
+    {"event": "tughluq-tokenvaluta-1330", "name": {"sv": "Delhi", "en": "Delhi", "de": "Delhi", "es": "Delhi", "fr": "Delhi"}, "side": "west", "dy": 24, "keep": "all"},
+    {"event": "guldengroschen-myntas-i-hall-1486", "name": {"sv": "Hall, Tyrolen", "en": "Hall, Tyrol", "de": "Hall in Tirol", "es": "Hall, Tirol", "fr": "Hall, Tyrol"}, "side": "west", "dy": -12}
+  ]
+}

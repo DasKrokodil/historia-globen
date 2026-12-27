@@ -16,6 +16,12 @@
     "contentWarning": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "review": { "type": "string", "enum": ["draft", "source-checked", "two-sources"] },
     "lesson": { "$ref": "#/$defs/lesson" },
+    "story": {
+      "type": "object",
+      "required": ["prova", "layers"],
+      "additionalProperties": false,
+      "properties": { "prova": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "layers": { "type": "array", "minItems": 1, "items": { "type": "string" } } }
+    },
     "steps": { "type": "array", "items": { "$ref": "#/$defs/step" } }
   },
   "$defs": {
@@ -198,6 +204,8 @@
           }
         },
         "title": { "$ref": "#/$defs/text" },
+        "prova": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "storyStatus": { "type": "string", "enum": ["belagt", "omtvistat", "okant"] },
         "chapter": { "$ref": "#/$defs/text" },
         "question": { "$ref": "#/$defs/text" },
         "answer": { "$ref": "#/$defs/answer" },

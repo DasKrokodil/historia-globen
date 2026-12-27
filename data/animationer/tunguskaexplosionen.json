@@ -1,0 +1,17 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Tunguskaexplosionen 30 juni 1908. Ingen mätte banan, så raderna är en beräknad modell: en rät linje mot explosionens plats med lutningen 30 grader (NASA 2023), från hållet 115 grader (Wikipedia, efter Zotkins och Tsikulins modellförsök) och med farten 15,3 km/s (55 000 km i timmen, Wikipedia). Explosionens höjd är satt till 10 km (NASA 2023: omkring 6 miles). NASA:s seminarierapport från 2018 ger 6–8 km i ryska modeller och 8–13 km i nyare, och Wikipedia 5–10 km. Modellerna i rapporten räknade oftast med 45 graders lutning. Farten är en uppgift ur modeller från 2013. Starten vid 80 km är vald för bilden. burst.from: hållen som olika undersökningar ger, från 95 grader (brännskadorna) över 99 och 114 grader (den fällda skogen) till 135 grader (Krinov, efter vittnen), enligt Vasiljev 1992 och 1994, citerade i Olchovatov 2021 (arXiv 2110.15193). De äldsta tolkningarna hade kroppen från söder; de ritas inte. burst.radius: 26,2 km ger en cirkel på 2 150 km², den fällda skogens yta enligt NASA. I verkligheten var ytan formad som en fjäril och nådde 14 till 35 km från mitten. Vanavaras läge är 60°20' N, 102°17' O (Olchovatov 2023, arXiv 2310.14917). Berättelsen av bröderna Chuchancha och Chekaren upptecknades av Innokentij Suslov 1926 och är läst i engelsk översättning (Olchovatov 2024, arXiv 2402.10900); bara vittnesmålet används, inte författarens egna slutsatser. Alla källor öppnade 2026-12-24.",
+  "source": "nasa-tunguska-115-ar",
+  "burst": {"from": [95, 135], "radius": 26.2},
+  "columns": ["time", "lon", "lat", "heightKm", "velocityKmS"],
+  "places": [
+    {"point": [60.333, 102.283, 0], "name": {"sv": "Vanavara", "en": "Vanavara", "de": "Wanawara", "es": "Vanavara", "fr": "Vanavara"}, "side": "west", "dy": 14}
+  ],
+  "rows": [
+    [0.0, 103.953, 60.441, 80, 15.3],
+    [2.61, 103.387, 60.58, 60, 15.3],
+    [5.23, 102.816, 60.717, 40, 15.3],
+    [7.84, 102.24, 60.851, 20, 15.3],
+    [9.15, 101.95, 60.917, 10, 15.3]
+  ]
+}

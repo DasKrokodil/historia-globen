@@ -12,6 +12,11 @@
 //  - Rörelsen (en kort ingång och en liten nick med pilen) stängs av med Lugn rörelse och prefers-reduced-motion (CSS); då står lappen still.
 export const KEY = 'hg-borja-har';
 
+/** Är kortet hopfällt (mobilens ark) eller bara en flik? Då finns inget att läsa, och lappen ber om ett tryck i stället (#4571). */
+export function isCollapsed(anchor) {
+  return !!anchor && (anchor.id === 'ff-tab' || !!anchor.classList?.contains('ff-s-closed'));
+}
+
 /** Lägesklasser på #app där lappen inte ska ligga kvar: en tur, lektion, ett fokus, presentationsläget, duken och platskartan har egna ytor. */
 export const HIDING_CLASSES = ['lesson', 'lesson-notice', 'lesson-confirming', 'lesson-teacher', 'touring', 'focusing', 'presentation-mode', 'duk', 'region-view'];
 
@@ -128,6 +133,9 @@ export class StartHint {
     });
     if (!want) { if (this.visible) this.hide(); return; }
     if (this.introBtn) { this.introLink.hidden = this.introBtn.hidden; this.introLink.textContent = this.introBtn.querySelector('.btn-label')?.textContent ?? ''; }
+    const tap = isCollapsed(anchor);
+    const read = this.root.querySelector('#borja-har-read'), press = this.root.querySelector('#borja-har-tap');
+    if (read && press) { read.hidden = tap; press.hidden = !tap; }
     this.root.hidden = false; // mäts först när den syns
     const pos = placement({
       anchor: anchor.getBoundingClientRect(), view: { width: this.win.innerWidth, height: this.win.innerHeight },

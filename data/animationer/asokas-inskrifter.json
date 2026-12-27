@@ -1,0 +1,21 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Serien om buddhismens väg. Plats och år kommer ur händelserna i data/events.json; years säger bara hur fort åren går. Definition: en plats tänds när ett daterat buddhistiskt verk där tidigast började göras (inskrift, stupa, tempel, kloster, statyer eller text), ett verk per nuvarande land. Utelämnat: Vita hästens tempel i Luoyang år 68, som forskning beskriver som en legend (Shmushko 2023), Tandtemplet i Kandy 1595 och Sigiriya, som skulle ge fel bild av Sri Lanka, där buddhismen är mycket äldre, och Angkor Wat, som byggdes åt Vishnu. Fler platser i samma länder är inte med: Amaravati, Ajanta, Nalanda, Vikramashila, Todai-ji, Byodo-in och Ananda.",
+  "view": "world",
+  "frame": [56, -16, 146, 64],
+  "years": [[1200, -267], [3600, -231], [6000, 101], [9000, 200], [10800, 544], [12800, 607], [15000, 780], [16400, 781], [18300, 868], [21000, 1059], [22900, 1237], [24600, 1566], [25900, 1585], [27100, 1692]],
+  "labels": [
+    {"event": "asokas-inskrifter", "name": {"sv": "Girnar", "en": "Girnar", "de": "Girnar", "es": "Girnar", "fr": "Girnar"}, "side": "west", "dy": 14, "keep": "wide"},
+    {"event": "kanishkas-stupa-peshawar", "name": {"sv": "Peshawar", "en": "Peshawar", "de": "Peschawar", "es": "Peshawar", "fr": "Peshawar"}, "dy": 8},
+    {"event": "bamiyans-buddhastatyer-huggs-ut", "name": {"sv": "Bamiyan", "en": "Bamiyan", "de": "Bamiyan", "es": "Bamiyán", "fr": "Bamiyan"}, "dy": -16, "keep": "wide"},
+    {"event": "horyu-ji-byggs-607", "name": {"sv": "Horyu-ji", "en": "Horyu-ji", "de": "Horyu-ji", "es": "Horyu-ji", "fr": "Horyu-ji"}, "side": "west", "dy": 18, "keep": "all"},
+    {"event": "borobudur-byggs", "name": {"sv": "Borobudur", "en": "Borobudur", "de": "Borobudur", "es": "Borobudur", "fr": "Borobudur"}, "side": "west", "dy": 0, "keep": "all"},
+    {"event": "somapura-mahavihara", "name": {"sv": "Somapura", "en": "Somapura", "de": "Somapura", "es": "Somapura", "fr": "Somapura"}, "dy": 14},
+    {"event": "diamantsutran-trycks", "name": {"sv": "Dunhuang", "en": "Dunhuang", "de": "Dunhuang", "es": "Dunhuang", "fr": "Dunhuang"}},
+    {"event": "shwezigonpagoden", "name": {"sv": "Bagan", "en": "Bagan", "de": "Bagan", "es": "Bagan", "fr": "Bagan"}, "dy": 14},
+    {"event": "tripitaka-koreana", "name": {"sv": "Haeinsa", "en": "Haeinsa", "de": "Haeinsa", "es": "Haeinsa", "fr": "Haeinsa"}, "side": "west", "dy": -16},
+    {"event": "pha-that-luang-1566", "name": {"sv": "Vientiane", "en": "Vientiane", "de": "Vientiane", "es": "Vientián", "fr": "Vientiane"}, "dy": 8},
+    {"event": "erdene-zuu-klostret-1585", "name": {"sv": "Erdene Zuu", "en": "Erdene Zuu", "de": "Erdene Zuu", "es": "Erdene Zuu", "fr": "Erdene Zuu"}, "dy": 6, "keep": "all"},
+    {"event": "klostret-taktsang-1692", "name": {"sv": "Tigernästet", "en": "Tiger’s Nest", "de": "Tigernest", "es": "Nido del Tigre", "fr": "Nid du Tigre"}, "side": "west", "dy": -14}
+  ]
+}

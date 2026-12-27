@@ -11,6 +11,7 @@
 #   img/                  sidans ikoner, delningsbilden (img/delningsbild.png, #4358), markörernas symboler och rikesflaggor (img/icons/ och img/flags/,
 #                         namnen kommer ur data och hämtas med fetch)
 #   data/*.json           filerna (perioder.json för epokknapparna, #965, teman.json för temana i Fokus, #398, platser.json för platserna i Fokus, #579) (inklusive land-10m.json för det skarpa utsnittet och vatten.json för platsens karta, #2699) som js/model.js och js/ui/layers.js (vyer.json, #357) laddar med getJSON (events.json läses också av functions/api/feedback.js)
+#   data/forntida-kust/   kustskivorna för raden forntida-kust i data/bildlager.json (#51), osynliga tills jordens läge byggs
 #   data/licenses.json    licensuppgifter ur sources.json, genererad av tools/license_manifests.py (#393)
 #   data/platser/gransen/ platsernas gränser, en fil per plats (#4255), som tools/dela_platser.py skriver ur data/platser.json
 #   data/genererat/       händelser och riken uppdelade i mindre filer (#337), som tools/dela_data.py skriver ur
@@ -18,12 +19,15 @@
 #   data/empires/         index.json och rikesfilerna som index.json pekar på (fältet file)
 #   data/routes/          index.json och filerna med vägar och resor som index.json listar (fältet files, #38)
 #   data/turer/           index.json och en fil per guidad tur som index.json listar (#47)
+#   data/turer/jordens/   turerna i jordens läge (#1520), bara i provläget ?prova=jorden
 #   images/turer/, data/turer/linjer/  bilderna och linjerna som turernas steg pekar på (image.file, line.file, #1794, #1785)
 #   data/ui/              gränssnittets texter: sprak.json och en fil per språk (#63)
 #   images/events/        bilderna som events.json pekar på (image.file)
 #   audio/                ljudklippen som events.json pekar på (audio[].file, #2407)
+#   images/myter/         bilderna i Myten och källorna som data/missuppfattningar.json pekar på (compare, #4977)
 #   images/karta/         upptäcktsvyns bilder som data/upptackt.json pekar på (decorations[].file, #101)
 #   images/rymd/          månkartan och Mars-kartan som data/rymd.json pekar på (maps.<himlakropp>.file, #1527)
+#   js/prova-bygge.js     sätts till provlägen på i bygget för dev (scripts/provlage.py, #4458), aldrig i produktion
 #   data/prov/flodesprov.json  PROVDATA för flödesmotorn (#3868), bara i bygget för dev (scripts/flodesprov.py), aldrig i produktion
 #   data/rymd-banor.json  schematiska banor runt jorden (#3742), laddas när lagret slås på
 #   data/geologi.json, data/forntida-kartsteg.json  jordens skala och kartsteg för den dolda förhandsvisningen ?geologi=1 (#3778, #4100)
@@ -105,24 +109,44 @@ ls img/flags/*.svg >/dev/null 2>&1 || fail "inga flaggor i img/flags/"
 for f in img/flags/*.svg; do copy "$f"; done
 
 # Datafiler som js/model.js och UI-modulerna laddar, inklusive introduktionen (#363), elevuppdragen (#741), människans spridning (#1094) och rymden (#1527)
-for f in events funfacts missuppfattningar quiz perioder teman arter platser intro uppdrag sources land land-10m vatten borders styles religions religions-polities upptackt upptackt-europa bildlager perspektiv vyer version nytt spridning; do
+for f in events funfacts missuppfattningar quiz resa resa-ljud perioder teman arter platser intro uppdrag sources land land-10m vatten borders styles religions religions-polities upptackt upptackt-europa bildlager perspektiv vyer version nytt spridning amnen; do
   copy "data/$f.json"
 done
 # Videokanalernas register kontrolleras av validate-site.py (#2619); det används inte i gränssnittet ännu.
 copy data/watch-kanaler.json
+# Provläget Överraska mig (#4459): urvalet som hoppas över; läses bara med ?prova=overraska
+copy data/overraska.json
+# Provläget Skojspråk (#1166, #4920): ordlistan som läses med ?prova=latin
+copy data/prova-latin.json
 # Dagens citat (#2617): citaten som kortet under Mer laddar när det öppnas (js/ui/citat.js)
 copy data/citat.json
+# Språkens historia (#4725): läses bara med ?prova=sprakhistoria
+copy data/sprak.json
+# Språklabbet (#4200): orden och deras uttal; läses bara med ?prova=sprakbord
+copy data/ord.json
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+for word in json.load(open('data/ord.json'))['words']:
+    for form in word['forms']:
+        if form.get('audio'):
+            print(form['audio']['file'])
+PY
+)
 # Humorläget (#924, #2623): satirvarianterna som js/ui/humor.js laddar när humor är på
 copy data/humor/humor.json
 copy data/licenses.json
 # Jordens läge (#3778): skalan och kartstegen som den dolda förhandsvisningen ?geologi=1 (js/geologic-preview.js) hämtar. De saknades
 # i dist/ och gav 404 i CI (webbläsartestet serverar dist/, #4100); utan flaggan hämtas de aldrig.
 copy data/geologi.json
+copy data/geologi-forklaringar.json
 copy data/forntida-kartsteg.json
 
 # Ortnamn för regionvyn (#1643): en fil per plats, skriven av tools/ortnamn.py
 for f in data/ortnamn/*.json; do [ -f "$f" ] && copy "$f"; done
 copy images/licenses.json
+
+# Forntida kustlinjer (#51): skivorna som raden forntida-kust i data/bildlager.json pekar på (osynliga tills jordens läge byggs), skrivna av tools/forntida_kust_in.py
+for f in data/forntida-kust/*.json; do [ -f "$f" ] && copy "$f"; done
 
 # Gränssnittets språk (#63): sprak.json och en fil per språk som js/i18n.js laddar
 copy data/ui/sprak.json
@@ -162,6 +186,25 @@ PY
 
 # Guidade turer (#47): index.json och en fil per tur som index.json listar
 copy data/turer/index.json
+copy data/turer/jordens/pangea.json
+copy data/turer/jordens/dinosaurernas-tid.json
+copy data/turer/jordens/fjaderdinosaurierna.json
+copy data/turer/jordens/rekordjattarna.json
+copy data/turer/jordens/bergskedjorna.json
+# Bergskedjornas läge per kartsteg (#4720)
+copy data/jordens-bergskedjor.json
+# Bilderna i Myten och källorna (#4977): misconceptions[].compare.{myth,sources}.image.file
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+print('\n'.join(sorted({s['image']['file'] for m in json.load(open('data/missuppfattningar.json'))['misconceptions'] for s in m.get('compare', {}).values() if isinstance(s, dict)})))
+PY
+)
+# Bilderna i jordens turer (#4709): steps[].images[].file
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import glob, json
+print('\n'.join(sorted({i['file'] for p in glob.glob('data/turer/jordens/*.json') for s in json.load(open(p))['steps'] for i in s.get('images', [])})))
+PY
+)
 while IFS= read -r f; do copy "data/turer/$f.json"; done < <(python3 -I - <<'PY'
 import json
 for t in json.load(open('data/turer/index.json')).get('tours', []):
@@ -195,6 +238,34 @@ import json
 for e in json.load(open('data/events.json'))['events']:
     for clip in e.get('audio') or []:
         print(clip['file'])
+PY
+)
+
+# Språkspelets ljudklipp (#472): audio/resa/ enligt data/resa-ljud.json
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+for clip in json.load(open('data/resa-ljud.json'))['klipp']:
+    print(clip['file'])
+PY
+)
+
+# Provläget Musik (#4723): styckena läses bara med ?prova=musik; ljudfilerna i audio/musik/ enligt pieces[].file
+copy data/musik.json
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+for piece in json.load(open('data/musik.json'))['pieces']:
+    if piece.get('file'):
+        print(piece['file'])
+PY
+)
+
+# Människoarternas bilder i artkorten (#3728): image.file (fossil eller fyndplats) och interpretation.file (tolkning)
+while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
+import json
+for a in json.load(open('data/arter.json'))['species']:
+    for key in ('image', 'interpretation'):
+        if (a.get(key) or {}).get('file'):
+            print(a[key]['file'])
 PY
 )
 
@@ -239,12 +310,28 @@ copy data/rymd-banor.json
 
 # Ögonblick (#2605): data/moments.json är liten och valfri. Tas filen bort försvinner knappen Spela ögonblick, och bygget och
 # kontrollen fungerar som förut (docs/datamodell.md)
-[ -f data/moments.json ] && copy data/moments.json
+if [ -f data/moments.json ]; then
+  copy data/moments.json
+  # Animationernas mätvärden (#4739): en fil per animation, hämtas när den spelas
+  for f in data/animationer/*.json; do copy "$f"; done
+fi
 
 echo "build-site: $(find "$DIST" -type f | wc -l) filer i dist/ ($(du -sh "$DIST" | cut -f1))"
 
 # Provdata för flödesmotorn (#3868): bara i bygget för dev (CF_PAGES_BRANCH=main) eller med INKLUDERA_FLODESPROV=1, aldrig i produktion.
 # scripts/flodesprov.py kopierar filen; validate-site.py kör samma skripts kontroll.
 python3 -I "$ROOT/scripts/flodesprov.py" kopiera "$DIST"
+
+# Provläget ?prova=<namn> (#4458): bara i bygget för dev (CF_PAGES_BRANCH=main) eller med INKLUDERA_PROVLAGE=1, aldrig i produktion.
+python3 -I "$ROOT/scripts/provlage.py" skriv "$DIST"
+
+# Tidsresenärens egna sida (#472) med sina AI-illustrationer, och texterna och bokbilderna till provläget Väsen (#5019): bara i bygget för dev, aldrig i produktion.
+if grep -q '^export const PROVLAGE = true;' "$DIST/js/prova-bygge.js"; then
+  copy spel.html
+  copy css/spel.css
+  for f in images/resa/*.webp; do copy "$f"; done
+  copy data/prova-vasen.json
+  for f in images/vasen/*.webp; do copy "$f"; done
+fi
 
 python3 -I "$ROOT/scripts/validate-site.py" "$DIST"

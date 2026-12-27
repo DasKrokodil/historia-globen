@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { KEY, HIDING_CLASSES, START_KEYS, isSeen, markSeen, shouldShow, placement } from '../js/ui/borjahar.js';
+import { KEY, HIDING_CLASSES, START_KEYS, isSeen, markSeen, shouldShow, placement, isCollapsed } from '../js/ui/borjahar.js';
 
 const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const html = read('index.html');
@@ -77,13 +77,20 @@ test('rörelsen står still med Lugn rörelse och prefers-reduced-motion, och la
   assert.match(css, /\.borja-har-x\s*\{[^}]*width:\s*44px[^}]*height:\s*44px|\.borja-har-x\s*\{[^}]*height:\s*44px[^}]*width:\s*44px/);
 });
 
-test('texterna finns i alla fem språken, och tipset nämner årtalet', () => {
+test('texterna finns i alla fem språken, och tidslinjetipset är borta (#4460)', () => {
   for (const l of LANGS) {
-    for (const k of ['start.here', 'start.line', 'tip.year']) assert.ok(dicts[l][k]?.trim(), `${l}: ${k}`);
-    assert.ok(dicts[l]['tip.year'].length <= 60, `${l}: tipset är kort nog för en rad på 400 px`);
+    for (const k of ['start.here', 'start.line']) assert.ok(dicts[l][k]?.trim(), `${l}: ${k}`);
+    assert.ok(!('tip.year' in dicts[l]), `${l}: tip.year står redan i help.s2t`);
   }
-  assert.equal(dicts.sv['tip.year'], 'Dra i tidslinjen eller tryck på årtalet för att hoppa');
-  assert.match(html, /Dra i tidslinjen eller tryck på årtalet för att hoppa/);
+  assert.doesNotMatch(html, /id="year-tip"/);
   assert.match(html, /data-i18n="start\.line">Läs kortet nedanför\.</);
   assert.equal(dicts.sv['start.here'], 'Börja här!');
+});
+
+test('hopfällt kort eller flik: lappen ber om ett tryck (#4571)', () => {
+  const card = cls => ({ id: 'funfact', classList: { contains: c => cls.includes(c) } });
+  assert.equal(isCollapsed(card(['ff-s-closed'])), true);
+  assert.equal(isCollapsed(card(['ff-scrolls'])), false);
+  assert.equal(isCollapsed({ id: 'ff-tab' }), true);
+  assert.equal(isCollapsed(null), false);
 });

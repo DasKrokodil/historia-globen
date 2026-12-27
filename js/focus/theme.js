@@ -1,7 +1,7 @@
 // Fokustypen tema (#398): ett namngivet urval av händelser, valt med en händelselista (data/teman.json).
 // Temats linjer (#3465) räknas ur route.event mot temats händelser (js/theme-lines.js); temat visar dem i full styrka och dämpar övriga
 // linjer (js/layers/lines.js, emphasis) tills besökaren väljer Visa alla linjer i temakortet.
-import { loadThemes, loadRoutes, loadSpecies, loadSpeciesReference, t, isVisibleReview } from '../model.js';
+import { loadThemes, loadRoutes, loadSpecies, loadSpeciesReference, loadEventDetails, loadSources, t, isVisibleReview } from '../model.js';
 import { MIN_YEAR, MAX_YEAR } from '../state.js';
 import { clampYear } from '../year-clamp.js';
 import { PREHISTORY_SCALE } from '../time-scale.js';
@@ -11,6 +11,8 @@ import { hasPoint } from '../global-events.js';
 import { langs, pointCenter, selectionSpan, warnHuntImpossible } from './util.js';
 import { themeKeywords } from '../search-index.js';
 import { themeRouteIds } from '../theme-lines.js';
+import { isProva } from '../prova.js';
+import { figure } from '../ui/panel.js';
 
 export function entry(app) {
   const { $, data, panel, layers } = app;
@@ -39,7 +41,7 @@ export function entry(app) {
   }
   /** Arternas rader som kortet ritar (js/ui/panel.js): märke, namn, fyndets tid, plats, fynd, datering, not och källor, och om fyndet ligger före tidslinjens början (#3723). */
   const speciesRows = f => f.species.map(s => ({ id: s.id, name: s.name, marker: s.marker, color: s.color, place: s.place,
-    start: s.start, end: s.end ?? s.start, find: s.find, dating: s.dating, note: s.note, size: s.size, sources: s.sources ?? [],
+    start: s.start, end: s.end ?? s.start, find: s.find, dating: s.dating, note: s.note, size: s.size, image: s.image, interpretation: s.interpretation, sources: s.sources ?? [],
     span: formatYearSpan(s.start, s.end ?? s.start), year: clampYear(s.start, { from: MIN_YEAR, to: MAX_YEAR }), before: s.start < MIN_YEAR }));
   // Samma axel för hela temat, oberoende av urval. Äldsta fyndet avrundas uppåt till en gällande siffra;
   // högra kanten är minst förhistoriens befintliga skalbyte. Med dagens data: 400 000–10 000 f.Kr. (#3724; äldsta fyndet är H. naledi, cirka 335 000 år).
@@ -109,6 +111,38 @@ export function entry(app) {
     app.surfaces.closeAll({ narrow: app.narrow.matches });
     $('app').classList.add('has-detail');
   }
+  /**
+   * Provläget teman (#4611): när temat börjar visas en enda ruta med rubrik, inledningens första mening, en bild och Nästa; resten ligger
+   * hopfällt under Mer om temat, och raden Följer, Lager medan du följer, raden Tillbaka till och märkena under Just nu döljs så länge rutan
+   * är öppen (css/style.css, .theme-start). Stäng (×), Nästa och Mer om temat tar tillbaka dem. Om temat öppnar det vanliga kortet.
+   */
+  function startBox(f) {
+    const detail = $('detail'), story = detail.querySelector('.story'), intro = story?.querySelector('.place-intro');
+    const next = story?.querySelector('[data-scope-start]');
+    if (!intro || !next) return;
+    detail.classList.add('theme-start');
+    const lead = document.createElement('p');
+    lead.className = 'theme-start-lead';
+    lead.textContent = t(f.theme.intro).split(/(?<=[.!?])\s+(?=\p{Lu})/u)[0];
+    const picture = document.createElement('div');
+    picture.className = 'theme-start-picture';
+    const more = document.createElement('details');
+    more.className = 'theme-event-list theme-start-more';
+    const summary = document.createElement('summary');
+    summary.textContent = ui('theme.start.more');
+    more.append(summary, ...story.childNodes);
+    next.setAttribute('aria-label', `${ui('focus.nextShort').replace(/\s*›$/, '')}: ${next.textContent}`);
+    next.textContent = ui('focus.nextShort');
+    next.classList.add('focus-action');
+    story.append(lead, picture, next, more);
+    next.focus({ preventScroll: true });
+    // Bilden hör till de långa fälten: den första av temats första händelser som har en visas, med sin bildtext och kredit
+    const candidates = f.themeEvents.slice(0, 12);
+    loadEventDetails(candidates).then(() => {
+      const e = candidates.find(row => row.image);
+      if (e && picture.isConnected) picture.innerHTML = figure(e, panel.srcById);
+    }).catch(err => console.error(err));
+  }
   /** Raderna om linjerna i det öppna kortet ritas om (växeln eller lagret har ändrats) utan att kortet ritas om. */
   function syncScope(f) {
     if (app.state.focus === f) panel.setSelectionScope(scopeOf(f));
@@ -138,7 +172,9 @@ export function entry(app) {
     selectsBy: 'events',
     empty: { year: 'theme.emptyYear', next: 'theme.emptyYearNext' },
     async load(id) {
-      const theme = (await loadThemes()).find(x => x.id === id);
+      // Källregistret laddas först nu: temakortets källrad ritas vid första visningen, inte först när en händelse har öppnats (#5052, F-21)
+      const [themes] = await Promise.all([loadThemes(), loadSources().catch(err => console.warn(err))]);
+      const theme = themes.find(x => x.id === id);
       if (theme?.species) return loadSpeciesTheme(theme);
       const evs = theme ? visible(theme) : [];
       // Saknas alla händelser börjar inget tema
@@ -171,6 +207,7 @@ export function entry(app) {
     start(f) {
       watchLayers();
       showCard(f);
+      if (isProva('teman') && !f.species) startBox(f);
       if (f.species) return; // ingen jakt att varna för: temat har inga händelser
       // En jakt pågår samtidigt med temat (#893). Temat begränsar vad som syns, så säg det när uppdraget inte går att klara
       warnHuntImpossible(app.hunt, f.themeEvents, 'theme.huntImpossible');

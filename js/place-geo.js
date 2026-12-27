@@ -110,12 +110,27 @@ function boundsOf(geometry, centerLon = 0) {
 }
 
 /**
+ * Den del av gränsen som styr platskartans ram (#4574): utan de polygoner vars första punkt ligger i en ruta i `boundary.frameExclude`
+ * ([väst, syd, öst, nord]). Öarna ligger kvar i gränsen, så deras händelser räknas; bara ramen bortser från dem (Aldabra, Bikini).
+ * Samma regel finns i tools/dela_platser.py, tools/ortnamn.py och tools/terrang.py (frame_geometry).
+ */
+export function frameGeometry(place) {
+  const { geometry, frameExclude } = place.boundary;
+  if (!frameExclude?.length) return geometry;
+  const polys = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+  return { type: 'MultiPolygon', coordinates: polys.filter(([ring]) => {
+    const [lon, lat] = ring[0];
+    return !frameExclude.some(([w, s, e, n]) => lon >= w && lon <= e && lat >= s && lat <= n);
+  }) };
+}
+
+/**
  * Rutan runt platsens yttre gräns, för att rama in den i Platt vy (#1161). Longituderna viks upp kring centerLon
  * (platsens `view.center`), så att Aotearoa med Chathamöarna (över datumgränsen) blir 18 grader bred och inte 340.
  */
 export function placeBounds(place, centerLon) {
   if (centerLon === undefined && place.bounds) return { ...place.bounds }; // räknad av tools/dela_platser.py (#4255)
-  return boundsOf(place.boundary.geometry, centerLon ?? place.view?.center?.[1] ?? 0);
+  return boundsOf(frameGeometry(place), centerLon ?? place.view?.center?.[1] ?? 0);
 }
 
 const boxCache = new WeakMap();
@@ -257,12 +272,16 @@ export function placeEvents(place, events) {
  * Knyter ihop platsernas `includeEvents` (#2333): varje plats av typen `country` får `_claimedElsewhere`, id för händelser som ett
  * annat land listar, så att placeEvents inte räknar dem till det här landet. Landskap får ingen sådan lista, men `_siblings`
  * (#1847): de andra landskapen med samma `partOf`, som inPlace använder så att kustmarginalen inte tar land i ett syskonlandskap.
+ * En region (`region` med `partOf`, #4768) får samma lista som sitt land, så att Vatikanstatens händelser inte räknas till Lazio.
  * Andra typer får ingenting och påverkas inte. Anropas av loadPlaces i js/model.js (och av testerna) med alla platser; ger samma lista tillbaka.
  */
 export function linkIncludeEvents(places) {
   const countries = places.filter(p => p?.type === 'country');
   for (const p of countries) {
     p._claimedElsewhere = new Set(countries.filter(q => q !== p).flatMap(q => q.includeEvents ?? []));
+  }
+  for (const p of places.filter(p => p?.type === 'region' && p.partOf)) {
+    p._claimedElsewhere = new Set(countries.filter(q => q.id !== p.partOf).flatMap(q => q.includeEvents ?? []));
   }
   for (const p of places.filter(p => p?.type === 'landskap')) {
     p._siblings = places.filter(q => q !== p && q?.type === 'landskap' && q.partOf === p.partOf && hasBoundary(q));

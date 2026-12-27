@@ -285,6 +285,9 @@ export function placeNames(cands, { W, H, blocked = [], marks = [], measure, cro
       ? [{ x0: x + 6, y0: y - h / 2, align: 'left', tx: x + 7 }, { x0: x - 6 - w, y0: y - h / 2, align: 'right', tx: x - 7 },
         { x0: x - w / 2, y0: y - 5 - h, align: 'center', tx: x }, { x0: x - w / 2, y0: y + 5, align: 'center', tx: x }]
       : [{ x0: x - w / 2, y0: y - h / 2, align: 'center', tx: x }];
+    // Ett land långt över havet (far) har en stor yta och ingen prick: täcks dess punkt, till exempel av rutan uppe till vänster,
+    // prövas också en, två och tre rader längre ned (Australien vid Aotearoa i dator, #1690)
+    if (c.far) opts.push(...[1, 2, 3].map(n => ({ x0: x - w / 2, y0: y - h / 2 + n * h, align: 'center', tx: x })));
     for (const o of opts) {
       const box = { x0: o.x0, y0: o.y0, x1: o.x0 + w, y1: o.y0 + h };
       // Ortens prick hör till namnet: den får inte heller ligga på något

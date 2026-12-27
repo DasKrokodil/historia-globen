@@ -1,0 +1,46 @@
+{
+ "nyckel": "p6-rummet",
+ "titel": "Rummet: Historia-globen som ett föremål med ett vred",
+ "mening": "Historia-globen blir ett fysiskt föremål: en glob, ett vred och två knappar. Vrid för att välja tema, tid och händelse; en sidoskärm visar alltid källan.",
+ "det_vilda": "Produkten är föremålet, inte sajten: sajten är bara dess skärmdubbel. Ingen meny, ingen tidslinje, inget tangentbord och ingen text på klotet; hela produkten är ett vred med tre lägen. Knappen Samtidigt släcker temat och tänder världens samma stund, startbilden är pyramiden och mammutarna som lyser samtidigt, och rummets ljus byter färg med tiden.",
+ "forsvinner": [
+  "Lager-panelen (22 lager) och Behåll mina lager",
+  "De 8 förvalen",
+  "De 22 teman som egen lista (blir kapitel i 8 rum)",
+  "De 15 kategorifiltren som synligt val (cirka 30 knappar)",
+  "De 33 turerna som egen toppknapp och lista",
+  "Tidsreglaget: årtalsfält, ±1/10/100, uppspelningsfarter, Hoppa till år, tidsintervall, jämför två tider (ersätts av 14 epoker)",
+  "Menyn och menygrupperna Visa, Om, Dela",
+  "De elva Sök-flikarna (en ruta, bara på skärmdubbeln)",
+  "Lektionsläget, 21 lektioner, Quiz, Dagens fråga, Samtidighetsjakten, För lärare",
+  "Platt vy, Gammal karta, regionvyn och fritt drag/zoom/pinch på globen",
+  "Riken, gränser, religioner och krigsområden som egna kartlager",
+  "De 12 bildlagren",
+  "Börja här-bubblan, Kom igång och Visste du?-romberna på tidslinjen",
+  "Händelsebilderna i gränssnittet (prototypen visar inga)",
+  "Språkväljaren i prototypen (bara svenska)",
+  "Jordens läge, Spel, Affisch och de 26 provlägena",
+  "Fokusläget för korta krig",
+  "Personer och Kvinnors historia som egna teman (filter i Sök, ej byggt)"
+ ],
+ "tryck": {
+  "hastings": 3,
+  "samtidighet": 3,
+  "tema": 2
+ },
+ "tryck_notering": "Tryck = ratt och knappar. Vridtag (sammanhängande vridrörelser) är 3, 3 och 2. Samtidighet är 0 tryck på startbilden (Hem) och 3 från ett annat rum. Hastings via Sök på skärmdubbeln: 2 tryck och en skriven text. Dagens: 9, 4, 4.",
+ "kontroller_start_mobil": 4,
+ "fri_yta_procent": 83,
+ "mb": 6.9,
+ "mb_notering": "Start 6,87 MB okomprimerat (nätverkslogg via CDP), 7,55 efter Hastings, 9,49 efter hela temat Mat och grödor. Dagens sajt: minst 12,2 MB.",
+ "risker": [
+  "Rumsindelningen (8 rum, kapitelmappning) är ogranskad av historiker",
+  "Tiden blir grov: 14 epoker, inget årtal, ingen jämförelse av två tider",
+  "Långa listor kräver många vridsteg (Idéer, konst och språk har 772 händelser); den fysiska globen har ingen sökning",
+  "Lärare och lektioner får ingenting; Personer och Kvinnors historia förlorar sin plats",
+  "Laddvikt 6,9 MB vid start (sources.json 3,4 MB hämtas hel)",
+  "Ingen riktig telefon, skärmläsare, annan webbläsare, användartest eller fysisk hårdvara är provad",
+  "QR-rutan är en modell som inte går att skanna",
+  "Samtidigt-urvalet är en egen heuristik, inte en historikers avgränsning"
+ ]
+}

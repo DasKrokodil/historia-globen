@@ -313,7 +313,7 @@ def markstorlek(plats):
         else:
             for d in c:
                 gå(d)
-    gå(plats['boundary']['geometry']['coordinates'])
+    gå(ortnamn.frame_geometry(plats)['coordinates'])
     lat0 = (min(ys) + max(ys)) / 2
     return max((max(xs) - min(xs)) * math.cos(math.radians(lat0)), max(ys) - min(ys))
 

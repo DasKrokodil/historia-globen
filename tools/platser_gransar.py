@@ -11,12 +11,13 @@ skriver en GeoJSON-geometri till standardutmatningen utan att ändra platser.jso
 Ett län eller en delstat väljs med adm1_code (boundary.admin1, till exempel SWE-3429 för Skåne län) ur Natural Earth 1:10m admin 1
 version 5.1.2; koordinaterna avrundas där till tre decimaler (cirka 100 m). Filen är cirka 40 MB; en nedladdad kopia kan ges som
 argument: python3 tools/platser_gransar.py ne_10m_admin_1_states_provinces.geojson
+En sammanslagen region (#4768) skrivs som LAND:region i samma fält (boundary.admin1, till exempel ITA:Lazio) och måste finnas i REGION_COUNTS.
 Ett landskap (#1847, beslut 2026-11-27) väljs med namnet i boundary.landskap (till exempel "Uppland") ur svenska-landskap.geo.json i
 perliedman/svenska-landskap (Lantmäteriets Distriktsindelning, CC0), fastlåst till en commit (LANDSKAP_URL); filen är cirka 1 MB och en
 nedladdad kopia kan ges med --landskap=<fil>. Landskapet klipps mot Natural Earth 1:10m (data/land-10m.json, public domain),
 förenklas till LANDSKAP_FORENKLA grader och avrundas till tre decimaler; delar mindre än LANDSKAP_MIN_DEL grader² tas bort.
 Kör bara de platser som anges med --plats=<id>[,<id>] (annars alla); övriga platser rörs inte. Kräver shapely, som de andra verktygen.
-Ett land som saknas i 50m-filen (Tuvalu) läses i stället ur 1:10m i samma paket.
+Ett land som saknas i 50m-filen (Tuvalu), eller saknar öar där (BARA_10M: Tonga, #4448), läses i stället ur 1:10m i samma paket.
 Ringar som korsar datumlinjen (±180°, till exempel Ryssland och Fiji) delas vid 180° med nya sömpunkter, så att varje delring ligger
 på ena sidan och ingen ring har ett hopp större än 180° i längdgrad (#1268). Delningen är data: schemat är oförändrat, och
 js/place-geo.js och scripts/validate-site.py skyddar ändå mot en ring som hoppar.
@@ -31,6 +32,10 @@ from pathlib import Path
 URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json'
 # Reserv: ett land som saknas i 50m-filen (hittills bara Tuvalu, ISO 798) läses ur samma paket i 1:10m. Ingen ny datakälla.
 URL_10M = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-10m.json'
+# Länder vars 50m-polygoner saknar öar som har händelser, och därför läses ur 1:10m: Tonga, där 50m saknar Haʻapai (#4448), och
+# Kiribati (Phoenixöarna), Belize (revet), Palau (Eil Malk), Seychellerna (Aldabra) och Marshallöarna (Bikini) (#4574). De två sista har
+# boundary.frameExclude, så att de avlägsna öarna räknas men inte styr platskartans ram.
+BARA_10M = {'776', '296', '084', '585', '690', '584'}
 # Län och delstater (boundary.admin1 = adm1_code): Natural Earth 1:10m admin 1, version 5.1.2, public domain.
 # Skåne finns bara i 1:10m. Koordinaterna avrundas till tre decimaler (cirka 100 m).
 ADMIN1_URL = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson'
@@ -343,7 +348,18 @@ def region_geometry(collection, key):
     return mapping(shapely.normalize(merged))
 
 
+def region_members(collection, code):
+    """adm1_code för enheterna i en sammanslagen region ('ITA:Lazio'), eller bara koden själv för en enskild enhet ('SWE-3429')."""
+    if ':' not in code:
+        return {code}
+    country, region = code.split(':', 1)
+    return {f['properties'].get('adm1_code') for f in collection['features']
+            if f['properties'].get('adm0_a3') == country and f['properties'].get('region') == region}
+
+
 def admin1_geometry(collection, code):
+    if ':' in code:   # sammanslagen region (#3760, #4768): tupler blir listor, som i de andra gränserna
+        return json.loads(json.dumps(region_geometry(collection, code)))
     f = next(f for f in collection['features'] if f['properties'].get('adm1_code') == code)
     g = f['geometry']
     polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
@@ -504,9 +520,10 @@ def nearby_regions(collection, code):
     """Samma lands övriga admin 1-ytor, även när de ännu saknar kort (#3751).
     Klipps i clip_neighbours så att kustmarginalen inte tar punkter på andra sidan en landgräns.
     """
+    own = region_members(collection, code)
     for feature in collection['features']:
         props = feature['properties']
-        if props['adm0_a3'] != code.split('-')[0] or props['adm1_code'] == code:
+        if props['adm0_a3'] != code[:3] or props['adm1_code'] in own:
             continue
         geometry = feature['geometry']
         polygons = geometry['coordinates'] if geometry['type'] == 'MultiPolygon' else [geometry['coordinates']]
@@ -558,10 +575,10 @@ def main():
             sys.exit('Använd --region=LAND:region följt av den lokala admin 1-filen.')
         try:
             collection = json.loads(Path(sys.argv[2]).read_text(encoding='utf-8'))
-            geometry = region_geometry(collection, sys.argv[1].split('=', 1)[1])
+            region = region_geometry(collection, sys.argv[1].split('=', 1)[1])
         except (ValueError, OSError) as exc:
             sys.exit(str(exc))
-        print(json.dumps(geometry, separators=(',', ':')))
+        print(json.dumps(region, separators=(',', ':')))
         return
     only, landskap_fil, rest = None, None, []
     for a in sys.argv[1:]:
@@ -612,12 +629,14 @@ def main():
             b['geometry'] = admin1_geometry(admin1, b['admin1'])
         else:
             try:
+                if b['ne'] in BARA_10M:
+                    raise StopIteration
                 b['geometry'] = geometry(topo, plats_arcs, b['ne'], b.get('exclude', []))
-            except StopIteration:   # landet finns inte i 50m (Tuvalu): samma land ur 1:10m
+            except StopIteration:   # landet finns inte i 50m (Tuvalu) eller saknar öar där (BARA_10M): samma land ur 1:10m
                 with urllib.request.urlopen(URL_10M, timeout=120) as r:
                     topo10 = json.load(r)
                 b['geometry'] = geometry(topo10, decode(topo10), b['ne'], b.get('exclude', []))
-                print(f"  (1:10m: {place['id']} saknas i 50m)")
+                print(f"  (1:10m: {place['id']})")
         n = sum(len(p[0]) for p in b['geometry']['coordinates'])
         print(f"{place['id']}: {len(b['geometry']['coordinates'])} polygoner, {n} punkter")
         b['neighbourKm'] = NEIGHBOUR_KM

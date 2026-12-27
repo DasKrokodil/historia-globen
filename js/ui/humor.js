@@ -5,14 +5,15 @@
 import { LANG, ui } from '../i18n.js';
 import { HUMOR_KEY, effectiveHumor, humorLocked, humorText, parsePref } from '../humor-policy.js';
 import { say } from './status.js';
+import { isProva } from '../prova.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /** Satirrutan: rubriken SATIR – inte källtext och texten i samma inramade block, efter faktatexten. */
-export function humorBlockHtml(eventId, text, lang = LANG) {
+export function humorBlockHtml(eventId, text, lang = LANG, draft = false) {
   const id = `humor-h-${eventId}`;
   return `<section class="detail-humor" data-humor-block aria-labelledby="${esc(id)}">
-    <h3 class="detail-humor-head" id="${esc(id)}">${esc(ui('humor.badge'))}</h3>
+    <h3 class="detail-humor-head" id="${esc(id)}">${esc(ui(draft ? 'humor.draftBadge' : 'humor.badge'))}</h3>
     <p lang="${esc(lang)}">${esc(text)}</p>
   </section>`;
 }
@@ -71,12 +72,12 @@ export class Humor {
 
   /** Texten som visas för händelsen just nu, eller null (humor av, spärrad, fel språk, ingen godkänd variant). */
   textFor(e) {
-    return this.effective.on && this.doc ? humorText(this.doc, e.id, this.lang) : null;
+    return this.effective.on && this.doc ? humorText(this.doc, e.id, this.lang, { drafts: isProva('humor') }) : null;
   }
 
   /** Satirrutan som HTML, eller tom sträng. Faktarutan anropar den (panel.humorFor). */
   blockFor(e) {
     const text = this.textFor(e);
-    return text ? humorBlockHtml(e.id, text, this.lang) : '';
+    return text ? humorBlockHtml(e.id, text, this.lang, this.doc.humor[e.id].approved !== true) : '';
   }
 }

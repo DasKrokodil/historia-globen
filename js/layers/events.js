@@ -66,10 +66,10 @@ export function markerInfo(e, when = 'now') {
 
 /** Samma betydelse som medaljen, i ord (för aria-label och title). */
 export function describeMarker(info) {
-  const parts = [{ now: 'pågår vid året du står på', past: 'har redan hänt', future: 'kommer senare' }[info.when]];
-  if (info.major) parts.push('viktig händelse');
-  if (info.unsure) parts.push('osäker uppgift');
-  if (info.person) parts.push('person');
+  const parts = [ui({ now: 'marker.now', past: 'marker.past', future: 'marker.future' }[info.when])];
+  if (info.major) parts.push(ui('marker.major'));
+  if (info.unsure) parts.push(ui('marker.unsure'));
+  if (info.person) parts.push(ui('marker.person'));
   return parts.join(', ');
 }
 
@@ -521,6 +521,7 @@ export class EventsLayer {
    * radien i skärmpixlar och svagare sken; view.unit = bildpunkter per skärmpixel i Platt kartas skarpa karta.
    */
   drawOverlay(ctx, W, H, view = null, heat = null) {
+    if (this.utanSken) return; // en stilla animation av en katastrof (#4739, js/animationer.js): inget färgat sken på platsen
     const k = W / 2048; // skenet blir lika stort oavsett bildens upplösning
     // Största radien i bildpunkter: skärmpixlar gånger bildpunkter per skärmpixel (i 4096-bilden 1 / pxPerImg, skalat till W)
     const rMax = heat ? heat.maxPx * (view?.unit ?? W / 4096 / heat.pxPerImg) : Infinity, a = heat?.alpha ?? 1;

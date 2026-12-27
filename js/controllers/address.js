@@ -29,6 +29,7 @@ import { encodeHash, decodeHash, decodeProblems, decodeTour, decodeMission, deco
 import { ui } from '../i18n.js';
 import { t, formatYear, formatMa } from '../model.js';
 import { imageAliases } from '../layers/images.js';
+import { utanProva } from '../prova.js';
 
 const POLL_MS = 700;
 /** En länk med d=geologic (#3779): jordens läge har varken tur, lektion, uppdrag eller jämförelse, så de fälten i hashen läses inte. */
@@ -89,7 +90,7 @@ export function createAddress(app) {
    */
   function announce(hash, search, found = []) {
     const all = [...found, ...decodeProblems(hash, search)];
-    const order = ['tour', 'focus', 'year', 'compare'];
+    const order = ['tour', 'focus', 'mission', 'tag', 'year', 'compare'];
     app.linkNotice?.show(order.flatMap(kind => all.filter(p => p.kind === kind).slice(0, 1)));
   }
 
@@ -115,6 +116,7 @@ export function createAddress(app) {
       }
       // Urvalet hör till den förinställda vyn och måste sättas efter lagren: varje enskilt lagerval lämnar annars vyn.
       layers.setTag(views?.tags?.[s.tag] ? s.tag : null);
+      if (s.tag && views?.tags && !views.tags[s.tag]) found.push({ kind: 'tag', why: 'missing', value: s.tag }); // urvalet i länken finns inte (#5108, F-39)
       if (s.filters) panel.setFilters(s.filters.filter(c => allCategories.includes(c)));
       timeline.pause();
       // Jordens läge (#3777, #3778): en länk med d=geologic sätter domänen och tiden (ma) och rör inget i människans läge; en länk i
@@ -212,7 +214,7 @@ export function createAddress(app) {
     if (!force && !newTour && !timeline.playing && hash !== seenHash) { seenHash = hash; return; }
     const url = `${location.pathname}${search()}${hash}`;
     if (newTour || push || isNewStep(written, cur, { playing: timeline.playing })) history.pushState(null, '', url);
-    else history.replaceState(null, '', url);
+    else history.replaceState(history.state, '', url); // history.state kvar: Tillbaka-markeringen (js/controllers/back.js) skrivs inte över
     written = cur; writtenHash = seenHash = hash;
   }
 
@@ -220,7 +222,8 @@ export function createAddress(app) {
   async function start({ read = true } = {}) {
     // Bakåt, Framåt och en ändrad hash lyssnas på före startens egen inställning: ett fokus i länken kan ta tid att
     // ladda, och en vy som byts under tiden ska gälla (fyndet från #888 i #893)
-    addEventListener('popstate', async () => {
+    addEventListener('popstate', async ev => {
+      if (app.back?.consume(ev)) return; // Tillbaka stängde en yta (js/controllers/back.js, #5074): vyn läses inte in igen
       // Turen och lektionsläget först, sedan elevuppdraget: i en lektion (#795) avgör låset om jakten får börja, och
       // Bakåt ut ur lektionen ska kunna öppna jakten igen
       const followMission = () => {
@@ -263,6 +266,7 @@ export function createAddress(app) {
     // Ett elevuppdrag i länken (u, #741) startar efter vyn, så att uppdragets år gäller
     const missionId = read && !geoLink ? decodeMission(location.hash) : null;
     const hunting = !!missionId && !!app.hunt?.start(missionId);
+    if (missionId && !hunting && app.hunt?.missions && !app.hunt.missions.some(m => m.id === missionId)) found.push({ kind: 'mission', why: 'missing', value: missionId }); // uppdraget i länken finns inte (#5108, F-39)
     // Startläget får också en adress, så att Bakåt efter första steget kommer tillbaka hit
     settle();
     history.replaceState(null, '', `${location.pathname}${search()}${writtenHash}`);
@@ -272,9 +276,9 @@ export function createAddress(app) {
     return touring || hunting || !!s;
   }
 
-  /** Länken till vyn som den ser ut nu. */
+  /** Länken till vyn som den ser ut nu. ?prova= (#4458) följer inte med i det som delas. */
   function link() {
-    return `${location.origin}${location.pathname}${search()}${hashOf(current(), position())}`;
+    return `${location.origin}${location.pathname}${utanProva(search())}${hashOf(current(), position())}`;
   }
 
   /**
@@ -294,7 +298,7 @@ export function createAddress(app) {
   /** Länken till vyn nu och raden om vart den leder, för QR-rutan i lektionsläget (#4185). Skriver länken i adressen, som Dela. */
   function describe() {
     const url = link();
-    history.replaceState(null, '', url);
+    history.replaceState(null, '', `${location.pathname}${search()}${hashOf(current(), position())}`); // adressraden behåller ?prova=
     settle();
     return { url, opens: opens() };
   }

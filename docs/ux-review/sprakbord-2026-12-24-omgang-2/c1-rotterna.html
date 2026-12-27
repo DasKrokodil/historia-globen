@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C1 Rötterna, skiss till Språklabbet</title>
+<link rel="stylesheet" href="../../../fonts/fonts.css"><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../sprakbord-2026-12-24/gemensam/skiss.css">
+<style>
+:root {
+  --rot: color-mix(in srgb, var(--land) 19%, var(--night));        /* rotens kropp */
+  --rot-ljus: color-mix(in srgb, var(--land) 74%, var(--night));   /* gravyrens linjer */
+  --rot-vald: color-mix(in srgb, var(--brass) 42%, var(--night));  /* vägen till valt språk */
+  --stjarna: var(--brass-light);
+  --bas: Georgia, 'Noto Serif', 'Noto Serif Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', 'Times New Roman', serif;
+}
+html { scroll-padding-bottom: 110px; }
+body { background: var(--night); overflow-x: clip; }
+.c1 { font: 400 var(--fs-3)/1.5 var(--f-body); }
+.c1 :is(h1, h2, h3, p, ul, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.c1 ul { list-style: none; }
+.c1 button { font: inherit; color: inherit; cursor: pointer; }
+.c1 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.c1 a:hover { color: var(--stjarna); }
+.c1 :is(a, button, summary, label):focus-visible, .c1 label:has(:focus-visible) { outline: 2px solid var(--stjarna); outline-offset: 2px; border-radius: 3px; }
+.mitt { max-width: 1264px; margin: 0 auto; padding-inline: 32px; }
+.mono { font: 400 13px/1.4 var(--f-mono); }
+
+/* Ovan jord */
+.ovan { background: linear-gradient(var(--night), var(--night-2)); }
+.ovan .mitt { display: grid; grid-template-columns: 1fr auto; gap: 0 40px; align-items: center; padding-top: 16px; }
+.c1 h1 { font: 400 30px/1.15 var(--f-display); }
+.val { display: flex; flex-wrap: wrap; gap: 0 24px; justify-content: flex-end; }
+.val label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font: 400 22px/1 var(--f-display); cursor: pointer; }
+.val input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+.val label:hover, .val label:has(:checked) { color: var(--stjarna); }
+.val label:has(:checked)::after { content: ''; position: absolute; inset: auto 0 4px; height: 2px; background: var(--brass); }
+.gor { display: flex; justify-content: flex-end; align-items: center; gap: 0 24px; }
+.gor button { min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; font-size: var(--fs-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.gor button:hover { color: var(--stjarna); }
+.gor button[disabled] { color: var(--parchment-dim); text-decoration: none; cursor: default; }
+
+/* Jorden som är natthimlen */
+.jord { position: relative; overflow: hidden; }
+.jord > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.k { stroke: var(--rot-ljus); stroke-width: 2.4; stroke-linejoin: round; fill: var(--rot-ljus); }
+.f { fill: var(--rot); }
+.g { fill: none; stroke: var(--rot-ljus); stroke-linecap: round; }
+.g.fin { stroke-width: .7; opacity: .62; } .g.lang { stroke-width: .6; opacity: .5; }
+.har { fill: none; stroke: var(--rot-ljus); stroke-linecap: round; opacity: .8; }
+.k.pa { stroke: var(--stjarna); fill: var(--stjarna); } .f.pa { fill: var(--rot-vald); } .g.pa { stroke: var(--stjarna); opacity: .75; }
+.krans path { fill: none; stroke: var(--stjarna); stroke-width: .9; stroke-linecap: round; opacity: .75; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.krans.ute path { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease-out .35s; }
+.sken { fill: none; stroke: var(--stjarna); stroke-width: 2.5; stroke-linecap: round; opacity: 0; }
+.mark { fill: none; stroke: var(--rot-ljus); stroke-linecap: round; }
+.damm { fill: var(--parchment); }
+.namn { fill: var(--parchment); paint-order: stroke; stroke: var(--night-2); stroke-width: 5px; stroke-linejoin: round; }
+.namn.familj { font: 400 25px var(--f-display); } .namn.gren { font: italic 400 20px var(--f-display); }
+.band { stroke: var(--stjarna); stroke-width: 1.8; stroke-linecap: round; }
+.band.lan { stroke-dasharray: 1 8; stroke-width: 3.2; }
+.knut { fill: var(--night); stroke: var(--stjarna); stroke-width: 1.8; }
+.lantagg { fill: var(--stjarna); font: italic 400 18px var(--f-display); paint-order: stroke; stroke: var(--night); stroke-width: 7px; stroke-linejoin: round; text-anchor: middle; }
+
+.sprak { position: absolute; padding: 0; border: 0; background: none; text-align: center; }
+.sprak .tecken { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; overflow: visible; }
+.sprak .rad { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+.sprak .sp { font: 400 13px/18px var(--f-mono); white-space: nowrap; color: var(--parchment); }
+.sprak .ord { font: 400 var(--ordstorlek)/1.15 var(--f-display); white-space: nowrap; }
+.sprak .ord:is([lang=ru], [lang=hi]) { font-family: var(--bas); font-size: calc(var(--ordstorlek) * .8); line-height: calc(var(--ordstorlek) * 1.15); }
+.sprak .lucka { width: 62px; height: calc(var(--ordstorlek) * 1.15); background: radial-gradient(circle at 2px 2px, var(--parchment-dim) 1.1px, transparent 1.6px) 0 72% / 7px 4px repeat-x; }
+.sprak.upp .rad { flex-direction: column-reverse; }
+.sprak.sida .rad { flex-direction: column-reverse; align-items: flex-start; text-align: left; }
+button.sprak:hover .ord, .sprak[aria-pressed=true] .ord { color: var(--stjarna); }
+button.sprak:hover .lucka { filter: brightness(1.5); }
+.sprak[aria-pressed=true] .sp { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.sprak.utan .sp { color: var(--parchment-dim); }
+.knopp { fill: color-mix(in srgb, var(--brass) 55%, var(--night)); stroke: var(--stjarna); stroke-width: 1.5; stroke-linejoin: round; } .knopp.blad { fill: var(--brass); stroke-width: 1; }
+.stjarna { fill: var(--stjarna); stroke: var(--night); stroke-width: 1; }
+.stjarna.lan { fill: var(--night); stroke: var(--stjarna); stroke-width: 1.7; }
+.prick { fill: var(--parchment); } .prickring { fill: none; stroke: var(--parchment); stroke-width: 1.1; }
+.halo { fill: var(--stjarna); opacity: .16; }
+.vald { fill: none; stroke: var(--stjarna); stroke-width: 1.3; }
+.tom { fill: var(--rot); stroke: var(--rot-ljus); stroke-width: 1.2; }
+
+.tecken-lista { display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: var(--fs-2); }
+.tecken-lista li { display: flex; align-items: center; gap: 9px; }
+.tecken-lista svg { flex: none; overflow: visible; }
+
+/* Under trädet */
+.remsa { position: sticky; bottom: 0; z-index: 3; background: var(--night); border-top: 1px solid var(--brass-deep); }
+.remsa .mitt { display: flex; align-items: center; gap: 4px 22px; min-height: 72px; }
+.remsa h2 { font: 400 38px/1.15 var(--f-display); color: var(--stjarna); }
+.remsa h2:is([lang=ru], [lang=hi]) { font-family: var(--bas); font-size: 31px; }
+.remsa .slakt { font-weight: 600; }
+.remsa .nasta { margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--fs-2); white-space: nowrap; }
+.under { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 28px 56px; padding-block: 24px 30px; }
+.under h3 { font: 400 22px/1.25 var(--f-display); margin-bottom: 6px; }
+.under .forst { font-size: 18px; line-height: 1.5; }
+.under p + p { margin-top: 10px; }
+.liten { font-size: var(--fs-2); }
+.ljud { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; }
+.ljud i { width: 30px; height: 30px; flex: none; border: 1.5px solid currentColor; border-radius: 50%; display: grid; place-items: center; }
+.ljud i::before { content: ''; border: solid transparent; border-width: 5.5px 0 5.5px 9px; border-left-color: currentColor; margin-left: 3px; }
+.ljud[data-spelar] { color: var(--stjarna); } .ljud[data-spelar] i { background: var(--stjarna); } .ljud[data-spelar] i::before { border: 0; width: 9px; height: 9px; background: var(--night); margin: 0; }
+.ljud span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.ljudrad { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 8px; }
+.c1 details { border-top: 1px solid var(--line); }
+.c1 summary { min-height: 56px; display: flex; align-items: center; gap: 12px; font: 400 22px/1.2 var(--f-display); cursor: pointer; list-style: none; }
+.c1 summary::-webkit-details-marker { display: none; }
+.c1 summary::before { content: '+'; width: 14px; font: 400 20px/1 var(--f-mono); color: var(--brass); } .c1 details[open] > summary::before { content: '−'; }
+.text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 56px; padding-bottom: 28px; }
+.text ul ul { padding-left: 20px; } .text .grupper { columns: 2; column-gap: 56px; } .text section { break-inside: avoid; margin-bottom: 20px; }
+.text h3 { font: 400 20px/1.3 var(--f-display); }
+.fot { border-top: 1px solid var(--line); padding-block: 18px 44px; display: grid; gap: 8px; font-size: var(--fs-2); }
+.fot p { max-width: 86ch; }
+
+@media (max-width: 1039px) {
+  .mitt { max-width: 640px; padding-inline: 16px; }
+  .ovan .mitt { display: block; padding-top: 14px; } .c1 h1 { font-size: 25px; } .ovan p { margin-top: 4px; }
+  .val { justify-content: flex-start; gap: 0 21px; margin-top: 6px; } .val label { font-size: 21px; }
+  .gor { justify-content: flex-start; }
+  .c1 .tecken-lista { padding: 4px 16px 16px; flex-direction: column; }
+  .remsa .mitt { flex-wrap: wrap; padding-block: 8px; gap: 0 12px; align-items: baseline; }
+  .remsa h2 { font-size: 30px; } .remsa h2:is([lang=ru], [lang=hi]) { font-size: 25px; }
+  .remsa .slakt { order: 3; flex: 1 1 100%; font-size: var(--fs-2); line-height: 1.4; }
+  .under, .text { grid-template-columns: minmax(0, 1fr); } .text .grupper { columns: 1; }
+}
+@media (min-width: 1040px) { .jord .tecken-lista { position: absolute; bottom: 16px; right: max(32px, calc(50% - 600px)); } }
+</style>
+</head>
+<body>
+<main class="c1">
+  <header class="ovan"><div class="mitt">
+    <h1>Språklabbet: samma sak, olika ord</h1>
+    <fieldset class="val" id="val"><legend class="sr">Välj betydelse</legend></fieldset>
+    <p>Rötterna visar hur språken är släkt. Tryck på en knopp så växer ordet fram.</p>
+    <div class="gor"><span class="mono" id="antal"></span><button type="button" id="alla">Visa alla</button><button type="button" id="om">Börja om</button></div>
+  </div></header>
+  <section class="jord" id="jord" aria-label="Språkens rötter"></section>
+  <div class="remsa"><div class="mitt" id="remsa"></div></div>
+  <div class="mitt">
+    <section class="under" id="under" aria-label="Om ordet" tabindex="-1"></section>
+    <details><summary id="textrubrik"></summary><div class="text" id="text"></div></details>
+    <footer class="fot" id="fot"></footer>
+  </div>
+  <p class="sr" role="status" id="sag"></p>
+</main>
+<script type="module">
+import { SPRAK, TRAD, KIND, NOT, hamta, h as el } from '../sprakbord-2026-12-24/gemensam/skiss.js';
+const h = (t, a, ...b) => el(t, a, ...b.flat(9));
+const S = (t, a = {}, ...b) => { const n = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) if (a[k] !== undefined) n.setAttribute(k, a[k]); n.append(...b); return n; };
+const $ = s => document.querySelector(s);
+const ORD = await hamta();
+const TYSTA = ['es', 'fi'];
+// Ordningen inom en gren betyder inget. Engelska står ytterst så att ordens linjer aldrig behöver gå genom ett annat ord.
+const FOLJD = ['en', 'sv', 'fr', 'es', 'ru', 'hi', 'fi'];
+const lugn = matchMedia('(prefers-reduced-motion: reduce)'), bred = matchMedia('(min-width: 1040px)');
+const rakna = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} och ${a.at(-1)}`;
+const varva = a => a.map((x, i) => [i ? (i === a.length - 1 ? ' och ' : ', ') : '', x]);
+const stor = s => s[0].toUpperCase() + s.slice(1);
+const ordet = f => h('span', { lang: f.lang }, f.word);
+const TAL = ['Inga', 'Ett', 'Två', 'Tre', 'Fyra', 'Fem'];
+
+/* ---------- Kompositionen: en för bred skärm, en för smal. Koordinater i px. ---------- */
+function dator(vy) {
+  const s = Math.min(1, (vy - 48) / 1200), ox = (vy - 1200 * s) / 2, X = x => ox + x * s, P = a => a.map(([x, y]) => [X(x), y]);
+  return { hojd: 632, mark: [72], ord: s < .92 ? 33 : 40, familjer: [{ namn: 'indoeuropeiska', x: X(602), y: 60 }, { namn: 'uraliska', x: X(1112), y: 60 }],
+    grenar: {
+      germanska: { p: P([[478, -10], [476, 62], [428, 122], [310, 142], [214, 160], [170, 208]]), w: [44, 11], namn: [X(146), 212, 'end'], sys: 0 },
+      romanska: { p: P([[504, -10], [506, 80], [514, 148], [506, 208]]), w: [40, 12], namn: [X(480), 222, 'end'], sys: 0 },
+      slaviska: { p: P([[530, -10], [536, 72], [586, 130], [656, 160], [692, 214]]), w: [34, 9], namn: [X(714), 212, 'start'], sys: 0 },
+      indoariska: { p: P([[552, -10], [562, 58], [642, 104], [790, 122], [882, 158], [926, 222]]), w: [36, 9], namn: [X(948), 222, 'start'], sys: 0 },
+      'finska språk': { p: P([[1080, -10], [1082, 74], [1070, 140], [1088, 214]]), w: [42, 10], namn: [X(1110), 218, 'start'], sys: 1 },
+    },
+    sprak: {
+      en: { p: P([[142, 280], [116, 370], [104, 470]]) }, sv: { p: P([[172, 262], [188, 310], [234, 338], [280, 316]]), upp: 1 },
+      fr: { p: P([[478, 290], [446, 400], [440, 526]]) }, es: { p: P([[548, 272], [600, 350], [604, 440]]) },
+      ru: { p: P([[686, 266], [698, 312], [738, 338], [782, 316]]), upp: 1 }, hi: { p: P([[940, 300], [914, 390], [922, 474]]) },
+      fi: { p: P([[1112, 290], [1090, 370], [1106, 452]]) },
+    },
+    granser: [[X(0) - 10, X(1010), 632], [X(1022), X(1200) + 10, 632]] };
+}
+function mobil(vy) {
+  const ox = Math.max(0, (vy - 460) / 2), R = 83, m2 = 654, y = [132, 216, 299, 382, 465, 548, m2 + 74], P = a => a.map(([x, b]) => [ox + x, b]);
+  const gren = (x0, x1, yy, w, over = 34) => ({ p: P([[x0, -10], [x0, 60], [x1, (60 + yy) / 2], [x1 + 1, yy - 74], [x1 + 14, yy - 40], [82, yy - 12]]), w: [w, 8], namn: [ox + 66, yy - over, 'start'], sys: 0 });
+  const germ = { p: P([[51, -10], [50, 50], [56, 88], [84, 118]]), w: [24, 9], namn: [ox + 91, 101, 'start'], sys: 0 };
+  return { hojd: m2 + 128, mark: [62, m2], ord: 31, sida: 1, familjer: [{ namn: 'indoeuropeiska', x: ox + 76, y: 50 }, { namn: 'uraliska', x: ox + 76, y: m2 - 12 }],
+    grenar: { germanska: germ, romanska: gren(41, 40, y[2], 22), slaviska: gren(32, 28, y[4], 18),
+      indoariska: { ...gren(22, 18, y[5], 20), p: P([[22, -10], [22, 60], [17, 280], [15, 470], [28, 516], [52, y[5] - 10]]), namn: [ox + 40, y[5] + 43, 'start'] },
+      'finska språk': { p: P([[36, m2 - 46], [38, m2 + 4], [50, m2 + 34], [82, y[6] - 12]]), w: [28, 8], namn: [ox + 76, m2 + 38, 'start'], sys: 1 } },
+    sprak: { en: { p: P([[128, 138], [178, y[0]]]) }, sv: { p: P([[88, 160], [104, 206], [146, y[1]]]) },
+      fr: { p: P([[136, y[2] + 5], [203, y[2]]]) }, es: { p: P([[88, 330], [120, 374], [201, y[3]]]) },
+      ru: { p: P([[118, y[4] + 4], [160, y[4]]]) }, hi: { p: P([[84, y[5]]]) }, fi: { p: P([[122, y[6] + 5], [168, y[6]]]) } },
+    granser: [[ox - 8, ox + 400, m2 - 34], [ox - 8, ox + 400, m2 + 126]] };
+}
+
+/* ---------- Rotsystemet. Fast slumpfrö, så bilden blir likadan varje gång. ---------- */
+const slump = fro => () => { fro |= 0; fro = fro + 0x6D2B79F5 | 0; let t = Math.imul(fro ^ fro >>> 15, 1 | fro); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const n1 = v => v.toFixed(1);
+const linje = p => 'M' + p.map(q => `${n1(q[0])} ${n1(q[1])}`).join('L');
+/** Mjuk kurva genom punkterna, jämnt samplad, med en svag krökning som dör ut i ändarna. */
+function kurva(p, r, sving) {
+  const ra = [];
+  for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] ?? p[i], b = p[i], c = p[i + 1], d = p[i + 2] ?? c;
+    for (let k = 0; k < 40; k++) { const t = k / 40, t2 = t * t, t3 = t2 * t; ra.push([0, 1].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t2 + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t3))); } }
+  ra.push(p.at(-1));
+  const L = [0]; for (let i = 1; i < ra.length; i++) L.push(L[i - 1] + Math.hypot(ra[i][0] - ra[i - 1][0], ra[i][1] - ra[i - 1][1]));
+  const n = Math.max(6, Math.round(L.at(-1) / 3)), ut = [], f1 = r() * 6, f2 = r() * 6; let j = 0;
+  for (let i = 0; i <= n; i++) { const m = L.at(-1) * i / n; while (j < L.length - 2 && L[j + 1] < m) j++; const u = (m - L[j]) / (L[j + 1] - L[j] || 1); ut.push([ra[j][0] + (ra[j + 1][0] - ra[j][0]) * u, ra[j][1] + (ra[j + 1][1] - ra[j][1]) * u]); }
+  const N = normaler(ut);
+  return ut.map((q, i) => { const s = i * 3, e = Math.min(1, i / 9, (n - i) / 9), a = sving * e * (Math.sin(s / 19 + f1) + .6 * Math.sin(s / 8.5 + f2)); return [q[0] + N[i][0] * a, q[1] + N[i][1] * a]; });
+}
+const normaler = c => c.map((_, i) => { const a = c[Math.max(0, i - 1)], b = c[Math.min(c.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; });
+
+/** En avsmalnande rot: kontur, kopparstickets skuggstreck och ådring längs med. */
+function rot(p, w0, w1, r, sving = 1.7, { kapa = 1, form = 1.25 } = {}) {
+  let c = kurva(p, r, sving); const n0 = c.length - 1; c = c.slice(0, Math.round(c.length * kapa) + 2); const N = normaler(c), n = c.length - 1, fas = r() * 9;
+  const w = c.map((_, i) => (w1 + (w0 - w1) * (1 - i / n0) ** form) * (1 + Math.min(1, i / 9, kapa < 1 ? (n - i) / 9 : 1) * (.09 * Math.sin(i / 5.5 + fas) + .06 * Math.sin(i / 2.3 + fas * 2))) / 2);
+  const kant = s => c.map((q, i) => [q[0] + N[i][0] * w[i] * s, q[1] + N[i][1] * w[i] * s]);
+  let fin = '', lang = '';
+  for (let i = 3; i < n; i++) { if (w[i] < 1.7) continue;
+    const sida = N[i][0] * .8 + N[i][1] * .6 > 0 ? 1 : -1, d = w[i] * (.75 + .55 * r()), a = w[i] * .96, T = [N[i][1], -N[i][0]], b = w[i] * .4;
+    const q = (o, f) => `${n1(c[i][0] + N[i][0] * sida * o + T[0] * f)} ${n1(c[i][1] + N[i][1] * sida * o + T[1] * f)}`;
+    fin += `M${q(a, 0)}Q${q(a - d * .5, b)} ${q(a - d, b * .9)}`;
+    if (w[i] > 7 && r() < .4) fin += `M${q(-a, 0)}L${q(-a + w[i] * .3, b * .5)}`; }
+  for (const o of [-.62, -.3, 0, .32]) { let pa = [];
+    for (let i = 2; i < n; i++) { if (w[i] < 4.5 || r() < .045) { if (pa.length > 5) lang += linje(pa); pa = []; if (w[i] < 4.5) continue; } const u = o + .1 * Math.sin(i / 7 + fas + o * 9); pa.push([c[i][0] + N[i][0] * w[i] * u, c[i][1] + N[i][1] * w[i] * u]); }
+    if (pa.length > 5) lang += linje(pa); }
+  return { c, w, N, d: linje([...kant(1), ...kant(-1).reverse()]) + 'Z', fin, lang };
+}
+/** Fina sidorötter och hårrötter. En rot som skulle nå text, stjärnor eller den andra familjen växer inte alls. */
+function harrot(x, y, v, langd, tjock, r, fri, djup, ut) {
+  const p = [[x, y]]; let a = v, boj = (r() - .5) * .16;
+  for (let s = 0; s < langd; s += 4) { boj += (r() - .5) * .13; boj *= .9; a += boj + Math.sin(Math.PI / 2 - a) * .025; x += Math.cos(a) * 4; y += Math.sin(a) * 4; if (!fri(x, y)) return false; p.push([x, y]); }
+  const n = p.length, k = Math.ceil(n / 4);
+  for (let i = 0; i < 4 && i * k < n - 1; i++) ut.push([tjock * (1 - i * .23), p.slice(i * k, (i + 1) * k + 1)]);
+  if (djup) for (let i = 2; i < n - 2; i++) if (r() < .27) harrot(p[i][0], p[i][1], Math.atan2(p[i + 1][1] - p[i][1], p[i + 1][0] - p[i][0]) + (r() < .5 ? -1 : 1) * (.45 + r() * .7), langd * (.25 + r() * .35) * (1 - i / n * .5), tjock * .55, r, fri, djup - 1, ut);
+  return true;
+}
+function sidor(R, r, fri, ut, fran, tathet, langd) {
+  for (let i = Math.round(R.c.length * fran); i < R.c.length - 3; i++) { if (r() > tathet) continue;
+    const s = r() < .5 ? -1 : 1, t = Math.atan2(-R.N[i][0], R.N[i][1]), w = R.w[i];
+    for (let f = 0; f < 3; f++) if (harrot(R.c[i][0] + R.N[i][0] * w * s * .8, R.c[i][1] + R.N[i][1] * w * s * .8, t + s * (.5 + r() * .7), langd * (.3 + r() * .8), Math.min(3.2, .8 + w * .3), r, fri, 2, ut)) break; }
+}
+
+let K, ram = {}, bandlag, fore = 0;
+function ritaJord() {
+  const vy = $('#jord').clientWidth; if (vy === fore) return; fore = vy;
+  K = bred.matches ? dator(vy) : mobil(vy);
+  const r = slump(4697), svg = S('svg', { 'aria-hidden': 'true' });
+  const jord = $('#jord'); jord.style.height = ''; jord.style.setProperty('--ordstorlek', `${K.ord}px`);
+  const m = K.mark[0];
+  // Textytor som rötter och ordens linjer ska gå fria från
+  K.rutor = {};
+  for (const l of FOLJD) { const [x, y] = K.sprak[l].p.at(-1), b = K.ord * 1.6; K.sprak[l].s = [x, y];
+    K.rutor[l] = K.sida ? [x + 19, y - 27, x + 165, y + 26] : K.sprak[l].upp ? [x - b, y - 82, x + b, y - 14] : [x - b, y + 14, x + b, y + 82]; }
+  const namnrutor = Object.entries(K.grenar).map(([g, { namn: [x, y, a] }]) => { const b = g.length * (K.sida ? 7.8 : 8.6); return a === 'end' ? [x - b - 4, y - 19, x + 5, y + 8] : [x - 5, y - 19, x + b + 4, y + 8]; });
+  K.namnrutor = namnrutor;
+  const allaRutor = [...Object.values(K.rutor), ...namnrutor], iRuta = (x, y, m = 3) => allaRutor.some(q => x > q[0] - m && x < q[2] + m && y > q[1] - m && y < q[3] + m);
+
+  // Marken: glesnande streck som på en gravyr, och under dem stjärnor i jorden
+  const mork = S('g');
+  for (const [i, my] of K.mark.entries()) {
+    if (i) mork.append(S('rect', { x: 0, y: my - 44, width: vy, height: 44, fill: 'url(#ovan2)' }), S('rect', { x: 0, y: my, width: vy, height: K.hojd - my, fill: 'url(#djup)' }));
+    let yta = [], gras = '', skikt = ['', '', ''];
+    const Y = x => my + 2.2 * Math.sin(x / 47) + 1.3 * Math.sin(x / 13 + 2);
+    for (let x = -4; x <= vy + 4; x += 6) { yta.push([x, Y(x) + (r() - .5) * 1.1]);
+      const kl = Math.sin(x / 61) + Math.sin(x / 23);
+      if (r() < .3 + kl * .2) for (let k = 0; k < 3; k++) { const g = 3 + r() * 9, b = (r() - .5) * 8; gras += `M${n1(x + k * 1.6)} ${n1(Y(x))}q${n1(b * .2)} ${n1(-g * .6)} ${n1(b)} ${n1(-g)}`; } }
+    for (let j = 0; j < 9; j++) for (let x = r() * 30; x < vy; x += 14 + r() * (14 + j * 16)) { const l = 5 + r() * (20 - j); skikt[Math.floor(j / 3)] += `M${n1(x)} ${n1(Y(x) + 5 + j * 4.2)}q${n1(l / 2)} ${n1(r() * 2)} ${n1(l)} 0`; }
+    mork.append(S('path', { class: 'mark', d: linje(yta), 'stroke-width': 1.6 }), S('path', { class: 'mark', d: gras, 'stroke-width': .8, opacity: .75 }), ...skikt.map((d, k) => S('path', { class: 'mark', d, 'stroke-width': .8, opacity: .5 - k * .15 })));
+  }
+  for (let i = 0; i < vy * K.hojd / 3600; i++) { const x = r() * vy, y = m + 60 + (K.hojd - m - 66) * r() ** .8, z = r(); if (iRuta(x, y) || (!K.sida && y > K.hojd - 48)) continue; mork.append(S('circle', { class: 'damm', cx: n1(x), cy: n1(y), r: n1(.5 + z * z * .9), opacity: n1(.2 + z * .4) })); }
+
+  const nytt = () => ({ k: S('g'), f: S('g'), g: S('g'), har: S('g') }), lager = [nytt(), nytt()], krans = S('g'), sken = S('g'); ram = {};
+  const har = [[], []];
+  const lagg = (R, nyckel, sys) => { const e = [S('path', { class: 'k', d: R.d }), S('path', { class: 'f', d: R.d }), S('path', { class: 'g fin', d: R.fin }), S('path', { class: 'g lang', d: R.lang })];
+    lager[sys].k.append(e[0]); lager[sys].f.append(e[1]); lager[sys].g.append(e[2], e[3]); ram[nyckel] = e; return R; };
+  const fria = K.granser.map(([a, b, c], i) => (x, y) => x > a && x < b && y < c && y > K.mark[K.sida ? i : 0] + 9 && !iRuta(x, y) && FOLJD.every(l => Math.hypot(x - K.sprak[l].s[0], y - K.sprak[l].s[1]) > 22));
+  for (const [g, G] of Object.entries(K.grenar)) {
+    const R = lagg(rot(G.p, G.w[0], G.w[1], r, K.sida ? 1 : 2, { kapa: .87 }), g, G.sys), i = R.c.length - 3;
+    G.c = R.c; sidor(R, r, fria[G.sys], har[G.sys], .32, K.sida ? .1 : .17, K.sida ? 34 : 74);
+    for (const l of FOLJD.filter(l => SPRAK[l].gren === g)) {
+      const Q = K.sprak[l];
+      const T = lagg(rot([R.c[i], G.p.at(-1), ...Q.p], R.w[i] * 2, 2.4, r, K.sida ? 1.1 : 2, { form: 1.7 }), l, G.sys);
+      Q.c = [...R.c.slice(0, i), ...T.c]; sidor(T, r, fria[G.sys], har[G.sys], .2, K.sida ? .13 : .2, K.sida ? 30 : 62);
+      // Kransen av hårrötter som slår ut runt stjärnan när ordet kommer fram
+      const kr = S('g', { class: 'krans' }), [x, y] = Q.s, in0 = T.c.at(-5), v0 = Math.atan2(y - in0[1], x - in0[0]);
+      for (let k = 0; k < 13; k++) { const v = v0 + Math.PI + (k < 7 ? -1 : 1) * (.35 + (k % 7) * .21), s = 5 + r() * 5, L = 13 + r() * 12, p = [[x + Math.cos(v) * s, y + Math.sin(v) * s]]; let a = v, o = p[0]; for (let q = 0; q < L; q += 3) { a += (r() - .5) * .5; o = [o[0] + Math.cos(a) * 3, o[1] + Math.sin(a) * 3]; if (iRuta(o[0], o[1], -2)) break; p.push(o); } if (p.length > 2) kr.append(S('path', { d: linje(p), pathLength: 1 })); }
+      krans.append(kr); Q.krans = kr; Q.sken = S('path', { class: 'sken', d: linje(Q.c), pathLength: 1 }); sken.append(Q.sken);
+    }
+  }
+  har.forEach((h1, sys) => { const grupper = {}; for (const [w, p] of h1) (grupper[Math.max(.4, w).toFixed(1)] ??= []).push(linje(p));
+    for (const w in grupper) lager[sys].har.append(S('path', { class: 'har', d: grupper[w].join(''), 'stroke-width': w })); });
+  const ton = (id, stopp) => S('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }, ...stopp.map(([o, c, a = 1]) => S('stop', { offset: o, style: `stop-color:${c};stop-opacity:${a}` })));
+  const mask = (id, a, b) => [S('linearGradient', { id: id + 't', gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: a, y2: b }, S('stop', { offset: 0, 'stop-color': '#000' }), S('stop', { offset: 1, 'stop-color': '#fff' })), S('mask', { id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: vy, height: K.hojd }, S('rect', { width: vy, height: K.hojd, fill: `url(#${id}t)` }))];
+  const djup = [[0, 'color-mix(in srgb, var(--ocean) 88%, var(--night))'], [.45, 'color-mix(in srgb, var(--ocean) 48%, var(--night))'], [1, 'var(--night)']];
+  svg.append(S('defs', {}, ton('djup', djup), ton('ovan2', [[0, 'var(--night-2)', 0], [1, 'var(--night-2)']]), ...mask('topp0', 0, m - 6), ...mask('topp1', K.sida ? K.mark[1] - 46 : 0, K.mark.at(-1) - 6)),
+    S('rect', { width: vy, height: m, fill: 'var(--night-2)' }), S('rect', { y: m, width: vy, height: (K.sida ? K.mark[1] : K.hojd) - m, fill: 'url(#djup)' }), mork);
+  bandlag = S('g');
+  svg.append(...lager.map((g, i) => S('g', { mask: `url(#topp${i})` }, g.har, g.k, g.f, g.g)), krans, sken,
+    ...K.familjer.map(f => S('text', { class: 'namn familj', x: f.x, y: f.y }, f.namn)),
+    ...Object.entries(K.grenar).map(([g, { namn: [x, y, a] }]) => S('text', { class: 'namn gren', x, y, 'text-anchor': a }, g)), bandlag);
+  jord.querySelector(':scope > svg')?.remove(); jord.prepend(svg);
+  $('#falt').style.height = `${K.hojd}px`;
+}
+
+/* ---------- Knopparna och orden ---------- */
+const TECKEN = {
+  knopp: () => [S('circle', { class: 'halo', r: 15 }), S('path', { class: 'knopp', d: 'M0 -12C3 -7 8 -4 7.5 3C7 8 3.5 10 0 10C-3.5 10 -7 8 -7.5 3C-8 -4 -3 -7 0 -12Z' }), S('path', { class: 'knopp blad', d: 'M0 -12C-4 -5 -4 3 0 10M0 -12C4 -5 4 3 0 10' })],
+  samma: () => [S('circle', { class: 'halo', r: 17 }), S('path', { class: 'stjarna', d: 'M0 -14L2.7 -4.6L7 -7L4.6 -2.7L14 0L4.6 2.7L7 7L2.7 4.6L0 14L-2.7 4.6L-7 7L-4.6 2.7L-14 0L-4.6 -2.7L-7 -7L-2.7 -4.6Z' })],
+  lan: () => [S('path', { class: 'stjarna lan', d: 'M0 -13L3.2 -3.2L13 0L3.2 3.2L0 13L-3.2 3.2L-13 0L-3.2 -3.2Z' })],
+  annat: () => [S('circle', { class: 'prick', r: 4.2 }), S('circle', { class: 'prickring', r: 8.5 })],
+  tom: () => [S('circle', { class: 'tom', r: 3.4 })],
+};
+let ord, framme = new Set(), valt = null, alltid = false, rorlig = 'sv';
+const form = l => ord.former.find(f => f.lang === l);
+const grupp = f => ord.grupper.find(g => g.id === f.group);
+const finns = () => FOLJD.filter(form);
+const gruppnamn = g => ({ samma: 'samma', lan: 'lan', annat: 'annat' })[g.kind];
+
+function ritaSprak() {
+  for (const l of FOLJD) {
+    const Q = K.sprak[l], [x, y] = Q.s, f = form(l), ute = framme.has(l); let b = $(`[data-l=${l}]`);
+    if (!b || (b.tagName === 'BUTTON') !== !!f) { const ny = h(f ? 'button' : 'div', { 'data-l': l, ...(f && { type: 'button', onclick: () => tryck(l), onfocus: () => { rorlig = l; tabbar(); } }) }); b ? b.replaceWith(ny) : $('#falt').append(ny); b = ny; }
+    b.className = `sprak ${K.sida ? 'sida' : Q.upp ? 'upp' : 'ner'} ${f ? '' : 'utan'}`;
+    const br = K.sida ? Math.min(188, innerWidth - x + 22 - 8) : K.ord * 3.2, sty = K.sida ? [x - 22, y - 30, br, 60, 22, 30] : Q.upp ? [x - br / 2, y - 88, br, 110, br / 2, 88] : [x - br / 2, y - 22, br, 110, br / 2, 22];
+    Object.assign(b.style, { left: `${sty[0]}px`, top: `${sty[1]}px`, width: `${sty[2]}px`, height: `${sty[3]}px` });
+    const t = S('svg', { class: 'tecken', viewBox: '-22 -22 44 44', style: `left:${sty[4]}px;top:${sty[5]}px`, 'aria-hidden': 'true' }), g = f && grupp(f);
+    t.append(...(ute && valt === l ? [S('circle', { class: 'vald', r: 19 })] : []), S('g', { class: 'inre' }, ...TECKEN[!f ? 'tom' : ute ? gruppnamn(g) : 'knopp']()));
+    const rad = h('span', { class: 'rad', 'aria-hidden': f ? 'true' : undefined, style: K.sida ? 'left:47px;top:1px' : Q.upp ? 'bottom:38px' : 'top:39px' },
+      h('span', { class: 'sp' }, SPRAK[l].namn, f && ute && f.translit ? `, ${f.translit}` : '', !f && h('br'), !f && 'inget ord här'), f && (ute ? h('span', { class: 'ord', lang: l }, f.word) : h('span', { class: 'lucka' })));
+    b.replaceChildren(t, rad);
+    if (f) { b.setAttribute('aria-label', ute ? `${f.word}${f.translit ? ` (${f.translit})` : ''}, ${SPRAK[l].namn}, ${KIND[g.kind].toLowerCase()}` : `Visa ordet på ${SPRAK[l].namn}`); ute ? b.setAttribute('aria-pressed', String(valt === l)) : b.removeAttribute('aria-pressed'); }
+    Q.krans.classList.toggle('ute', ute);
+  }
+  for (const n in ram) ram[n].forEach(e => e.classList.toggle('pa', !!valt && (n === valt || n === SPRAK[valt].gren)));
+  tabbar();
+}
+function tabbar() { if (!form(rorlig)) rorlig = finns()[0]; document.querySelectorAll('button.sprak').forEach(b => { b.tabIndex = b.dataset.l === rorlig ? 0 : -1; }); }
+
+/* ---------- Ordens stjärnbild ---------- */
+const korsar = ([x1, y1], [x2, y2], [a, b, c, d]) => { for (let i = 1; i < 60; i++) { const t = i / 60, x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t; if (x > a && x < c && y > b && y < d) return true; } return false; };
+/** Kortaste träd mellan de framtagna orden i en grupp. En linje som skulle gå genom en text dras inte. */
+function kanter(sprak) {
+  const par = sprak.flatMap((a, i) => sprak.slice(i + 1).map(b => { const p = K.sprak[a].s, q = K.sprak[b].s; return { a, b, p, q, l: Math.hypot(p[0] - q[0], p[1] - q[1]) }; }))
+    .filter(k => ![...Object.values(K.rutor), ...K.namnrutor].some(r => korsar(k.p, k.q, r)) && FOLJD.every(l => l === k.a || l === k.b || !korsar(k.p, k.q, [K.sprak[l].s[0] - 13, K.sprak[l].s[1] - 13, K.sprak[l].s[0] + 13, K.sprak[l].s[1] + 13]))).sort((x, y) => x.l - y.l);
+  const hop = Object.fromEntries(sprak.map(l => [l, l]));
+  return par.filter(k => { if (hop[k.a] === hop[k.b]) return false; const f = hop[k.b]; for (const l in hop) if (hop[l] === f) hop[l] = hop[k.a]; return true; });
+}
+const kort = (p, q, a, b = a) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), u = [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; return [[p[0] + u[0] * a, p[1] + u[1] * a], [q[0] - u[0] * b, q[1] - u[1] * b]]; };
+let gamla = new Set();
+function ritaBand(ror) {
+  const ut = [], nycklar = new Set();
+  const drag = (id, p, q, klass) => { const L = S('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], class: `band ${klass}` }); ut.push(L); nycklar.add(id); if (ror && !gamla.has(id)) L.animate(klass ? [{ opacity: 0 }, { opacity: 1 }] : [{ strokeDasharray: '1 2000', opacity: 0 }, { strokeDasharray: '1 2000', opacity: 1, offset: .05 }, { strokeDasharray: '900 2000', opacity: 1 }], { duration: klass ? 400 : 700, delay: 750, fill: 'backwards', easing: 'ease-in-out' }); return L; };
+  for (const g of ord.grupper) {
+    const ls = FOLJD.filter(l => form(l)?.group === g.id && framme.has(l));
+    if (g.kind === 'samma') for (const k of kanter(ls)) drag(`${ord.id}${k.a}${k.b}`, ...kort(k.p, k.q, 18), '');
+    if (g.loanFrom && ls.length) {
+      // Lånet pekar på gruppens linje, aldrig på ett enskilt ord. Linjen väntar tills hela gruppen är framme.
+      const mal = FOLJD.filter(l => form(l)?.group === g.loanFrom), ks = mal.every(l => framme.has(l)) ? kanter(mal) : [], s = K.sprak[ls[0]].s;
+      const m = ks.map(k => [(k.p[0] + k.q[0]) / 2, (k.p[1] + k.q[1]) / 2]).sort((a, b) => Math.hypot(a[0] - s[0], a[1] - s[1]) - Math.hypot(b[0] - s[0], b[1] - s[1]))[0];
+      if (m) { const [p, q] = kort(s, m, 20, 11), t = K.sida ? .27 : .3; drag(`${ord.id}${ls[0]}lan`, p, q, 'lan'); ut.push(S('circle', { class: 'knut', cx: m[0], cy: m[1], r: 5.5 }), S('text', { class: 'lantagg', x: p[0] + (q[0] - p[0]) * t, y: p[1] + (q[1] - p[1]) * t + 5 }, 'lån')); }
+    }
+  }
+  gamla = nycklar; bandlag.replaceChildren(...ut);
+}
+
+/* ---------- Texten under ---------- */
+const kallor = g => h('p', { class: 'liten' }, g.kallor.length > 1 ? 'Källor: ' : 'Källa: ', g.kallor.map((k, i) => [i ? ', ' : '', h('a', { href: k.url, target: '_blank', rel: 'noopener' }, k.title)]));
+const medSprak = f => [ordet(f), ` (${SPRAK[f.lang].namn})`];
+function slaktrad(f) {
+  const g = grupp(f), andra = g.former.filter(x => x !== f), ute = andra.filter(x => framme.has(x.lang)), kvar = andra.length - ute.length;
+  if (g.kind === 'lan') return [KIND.lan, ' med ', varva(ord.grupper.find(x => x.id === g.loanFrom).former.map(ordet))];
+  if (g.kind === 'annat') return [KIND.annat];
+  return [KIND.samma, ' som ', varva([...ute.map(medSprak), ...(kvar ? [[ute.length ? `${TAL[kvar].toLowerCase()} till` : `${TAL[kvar].toLowerCase()} ord till`, ' som inte är framme']] : [])])];
+}
+/** Vad bilden visar när allt är framme. Räknas fram ur grupperna och grenarna, inget skrivs för hand. */
+function monster() {
+  const ut = [];
+  for (const g of ord.grupper.filter(g => g.kind === 'samma')) { const gr = [...new Set(g.former.map(f => SPRAK[f.lang].gren))];
+    ut.push(h('p', {}, 'Orden ', varva(g.former.map(ordet)), gr.length > 1 ? ` hör ihop över grengränserna: ${rakna(gr)}.` : ` hör ihop inom en och samma gren, den ${gr[0]}.`)); }
+  for (const t of TRAD) for (const { sprak } of t.grenar) { const [a, b] = sprak.map(form); if (a && b && a.group !== b.group) ut.push(h('p', {}, `${stor(SPRAK[a.lang].namn)} och ${SPRAK[b.lang].namn} hör till samma gren, men `, ordet(a), ' och ', ordet(b), ' räknas inte till samma grupp.')); }
+  return ut;
+}
+function ritaText() {
+  const n = framme.size, alla = finns().length, f = valt && form(valt);
+  $('#antal').textContent = `${n} av ${alla} ord framme`; $('#alla').disabled = n === alla; $('#om').disabled = n <= 1 && valt === 'sv';
+  const g = grupp(f);
+  $('#remsa').replaceChildren(h('h2', { lang: f.lang }, f.word), h('span', { class: 'mono' }, SPRAK[f.lang].namn, f.translit && `, ${f.translit}`), h('span', { class: 'slakt' }, slaktrad(f)), h('a', { class: 'nasta', href: '#under' }, 'Läs förklaringen'));
+  const lan = ord.grupper.find(x => x.loanFrom === g.id);
+  const spela = e => { const b = e.currentTarget, pa = b.toggleAttribute('data-spelar'); sag(pa ? `Skiss, inget ljud ännu. Här skulle ${f.word} spelas.` : 'Stoppat.'); };
+  $('#under').replaceChildren(
+    h('div', {}, h('h3', {}, KIND[g.kind]), h('p', { class: 'forst' }, g.forklaring), lan && h('p', {}, 'Släkt genom lån: ', varva(lan.former.map(medSprak)), '.'), kallor(g),
+      h('div', { class: 'ljudrad' }, TYSTA.includes(f.lang) ? h('span', { class: 'mono' }, `Uttal: ingen inspelning på ${SPRAK[f.lang].namn}`) : [h('button', { type: 'button', class: 'ljud', onclick: spela, 'aria-label': `Hör ${f.word} på ${SPRAK[f.lang].namn} (skiss, inget ljud ännu)` }, h('i', { 'aria-hidden': 'true' }), h('span', {}, 'Hör ordet')), h('span', { class: 'mono' }, 'skiss, inget ljud ännu')])),
+    h('div', {}, n === alla ? [h('h3', {}, 'Det här syns i bilden'), monster()] : [h('h3', {}, 'Vilka ord hör ihop?'), h('p', {}, `${alla - n === 1 ? 'Ett ord' : `${TAL[alla - n]} ord`} är kvar i jorden. Ord med samma ursprung binds ihop med en rak, ljus linje.`)], h('p', { class: 'liten' }, NOT)),
+    h('div', {}, h('h3', {}, 'Så läser du bilden'), h('p', { class: 'liten' }, 'Följ roten från familjen vid ytan till grenen och språket. Den ljusare roten leder till språket du har valt.'), h('p', { class: 'liten' }, 'Djup, avstånd och tjocklek betyder inget. De visar varken tid eller hur nära släkt språken är. Smårötterna är dekoration.')));
+  $('#textrubrik').textContent = `Trädet och alla ord för ${ord.betydelse} i text`;
+  $('#text').replaceChildren(h('ul', {}, TRAD.map(t => h('li', {}, `${stor(t.familj)}, språkfamilj`, h('ul', {}, t.grenar.map(b => h('li', {}, `${stor(b.gren)}, gren`, h('ul', {}, b.sprak.map(l => h('li', {}, `${stor(SPRAK[l].namn)}: `, form(l) ? [ordet(form(l)), form(l).translit && ` (${form(l).translit})`] : 'inget ord här'))))))))),
+    h('div', { class: 'grupper' }, ord.grupper.map(x => h('section', {}, h('h3', {}, varva(x.former.map(ordet))), h('p', { class: 'mono' }, KIND[x.kind]), h('p', {}, x.forklaring), kallor(x)))));
+}
+$('#fot').append(h('p', {}, 'Språkens indelning: ', h('a', { href: 'https://glottolog.org/', target: '_blank', rel: 'noopener' }, 'Glottolog'), ', ', h('a', { href: 'https://creativecommons.org/licenses/by/4.0/', target: '_blank', rel: 'noopener' }, 'CC BY 4.0'), '. Trädet är förenklat: Glottolog har fler led emellan. Det visar inte hur grenarna är släkt inbördes.'),
+  h('p', {}, 'Omstridda fall: [platshållare i skissen, en notis skrivs först när en källa är öppnad].'));
+
+/* ---------- Händelser ---------- */
+let sagt; const sag = t => { clearTimeout(sagt); $('#sag').textContent = ''; sagt = setTimeout(() => { $('#sag').textContent = t; }, 40); };
+const text = n => { const s = document.createElement('span'); s.append(...[n].flat(9).filter(x => x || x === 0)); return s.textContent; };
+/** Ljuset går ned genom roten, knoppen slår ut och ordet kommer fram. Bara som svar på ett tryck. */
+function vaxFram(l, vanta = 0) {
+  const Q = K.sprak[l], b = $(`[data-l=${l}]`), o = { fill: 'backwards', easing: 'ease-out' };
+  Q.sken.animate([{ strokeDasharray: '.12 2', strokeDashoffset: .12, opacity: .9 }, { strokeDasharray: '.12 2', strokeDashoffset: -.88, opacity: .9, offset: .9 }, { strokeDasharray: '.12 2', strokeDashoffset: -1, opacity: 0 }], { duration: 480, delay: vanta, easing: 'ease-in' });
+  b.querySelector('.inre').animate([{ transform: 'scale(.2) rotate(-40deg)', opacity: 0 }, { transform: 'scale(1.35)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: vanta + 380, ...o });
+  b.querySelector('.ord').animate([{ opacity: 0, transform: `translateY(${Q.upp ? 12 : -12}px)` }, { opacity: 1, transform: 'none' }], { duration: 380, delay: vanta + 480, ...o });
+}
+function rita(nya = []) { ritaSprak(); const ror = nya.length && !lugn.matches; ritaBand(ror); ritaText(); if (ror) nya.forEach((l, i) => vaxFram(l, i * 90)); }
+function tryck(l) {
+  const ny = !framme.has(l), f = form(l); framme.add(l); valt = rorlig = l; rita(ny ? [l] : []);
+  sag(`${f.word}, ${SPRAK[l].namn}. ${text(slaktrad(f))}. ${framme.size} av ${finns().length} ord framme.`);
+}
+function borja(id, { alla = alltid, tala } = {}) {
+  ord = ORD.find(o => o.id === id); $(`#val input[value=${id}]`).checked = true; alltid = alla;
+  framme = new Set(alla ? finns() : ['sv']); valt = rorlig = 'sv'; gamla = new Set(); rita();
+  if (tala) sag(`${stor(ord.betydelse)}. ${framme.size} av ${finns().length} ord framme.`);
+}
+$('#jord').append(h('div', { id: 'falt', role: 'group', 'aria-label': 'Ord i rotspetsarna. Pilarna flyttar mellan språken.' }),
+  h('ul', { class: 'mitt tecken-lista', 'aria-label': 'Teckenförklaring' }, [['samma', 'Samma ursprung', S('line', { x1: 20, y1: 0, x2: 48, y2: 0, class: 'band' })], ['lan', 'Släkt genom lån', S('line', { x1: 20, y1: 0, x2: 48, y2: 0, class: 'band lan' })], ['annat', 'Annat ursprung, ingen linje']].map(([k, t, l]) => h('li', {}, S('svg', { 'aria-hidden': 'true', width: l ? 56 : 24, height: 26, viewBox: `-14 -13 ${l ? 66 : 28} 26` }, ...(l ? [l] : []), ...TECKEN[k]()), t))));
+$('#falt').addEventListener('keydown', e => {
+  const a = finns(), i = a.indexOf(rorlig), j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: a.length - 1 }[e.key]; if (j === undefined) return;
+  e.preventDefault(); rorlig = a[(j + a.length) % a.length]; tabbar(); $(`[data-l=${rorlig}]`).focus();
+});
+$('#val').append(...ORD.map(o => h('label', {}, h('input', { type: 'radio', name: 'ord', value: o.id, onchange: () => borja(o.id, { tala: true }) }), o.betydelse)));
+$('#alla').onclick = () => { const nya = finns().filter(l => !framme.has(l)); alltid = true; nya.forEach(l => framme.add(l)); rita(nya); $(`[data-l=${rorlig}]`).focus({ preventScroll: true }); sag(`Alla ${framme.size} ord är framme. ${text(monster().map(p => p.textContent + ' '))}`); };
+$('#om').onclick = () => { borja(ord.id, { alla: false, tala: true }); $('[data-l=sv]').focus({ preventScroll: true }); };
+
+ritaJord(); borja('hund');
+new ResizeObserver(() => { const f = fore; ritaJord(); if (f !== fore) { gamla = new Set(); rita(); } }).observe($('#jord'));
+// Fasta lägen för skärmbilder: remsan ligger då still i flödet, annars hamnar den mitt i en helsidesbild.
+const lage = (id, ls, v) => { $('.remsa').style.position = 'static'; borja(id, { alla: false }); (ls ?? finns()).forEach(l => framme.add(l)); valt = rorlig = v; rita(); scrollTo(0, 0); };
+window.LAGEN = {
+  start: async () => lage('hund', [], 'sv'),
+  delvis: async () => lage('hund', ['sv', 'en', 'fr'], 'fr'),
+  allt: async () => lage('hund', null, 'sv'),
+  lan: async () => lage('hund', null, 'ru'),
+  ljud: async () => { lage('hund', null, 'fr'); $('.ljud').setAttribute('data-spelar', ''); },
+  stjarna: async () => lage('stjarna', null, 'hi'),
+};
+</script>
+</body>
+</html>

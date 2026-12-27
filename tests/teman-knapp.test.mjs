@@ -113,12 +113,12 @@ test('texterna för knappen Teman och temakortet finns på alla fem språk med s
   assert.equal(dicts.sv['top.themes'], 'Teman');
 });
 
-test('Kom igång och Hjälp nämner knappen Teman på alla fem språk', () => {
-  const WORD = { sv: /knappen Teman/, en: /Themes button/, de: /Schaltfläche Themen/, es: /botón Temas/, fr: /bouton Thèmes/ };
+test('Kom igång och Hjälp säger att Teman finns i Meny under Visa på alla fem språk (#4608)', () => {
+  const WORD = { sv: /Teman.*i Meny under Visa/, en: /Themes.*Menu under Show/, de: /Themen.*Menü unter Anzeigen/, es: /Temas.*Menú, en Mostrar/, fr: /Thèmes.*Menu, sous Afficher/ };
   const intro = json('data/intro.json').steps.find(s => s.kind === 'choices');
   for (const l of LANGS) {
-    assert.match(intro.text[l], WORD[l], `${l}: Kom igång nämner inte knappen`);
-    assert.match(dicts[l]['help.s3t'], WORD[l], `${l}: Hjälp nämner inte knappen`);
+    assert.match(intro.text[l], WORD[l], `${l}: Kom igång säger inte var Teman finns`);
+    assert.match(dicts[l]['help.s3t'], WORD[l], `${l}: Hjälp säger inte var Teman finns`);
   }
   assert.ok(read('index.html').includes(`>${dicts.sv['help.s3t']}</span>`), 'reservtexten i index.html är samma som sv.json');
 });
@@ -138,7 +138,7 @@ test('knappen Teman står mellan Lager och Sök i gruppen Visa i Meny, och menyn
 test('temaikonerna finns lokalt och lämnar Förintelsen utan dekoration (#3653)', () => {
   const { themes } = JSON.parse(read('data/teman.json'));
   const icons = themes.filter(th => th.icon);
-  assert.equal(icons.length, 8); // sju händelseteman och artstemat (#3722)
+  assert.equal(icons.length, 9); // åtta händelseteman (det åttonde: politisk historia, #4798) och artstemat (#3722)
   assert.equal(themes.find(th => th.id === 'forintelsen').icon, undefined);
   assert.equal(themes.find(th => th.id === 'teknik').icon, 'press');
   for (const { icon } of icons) {

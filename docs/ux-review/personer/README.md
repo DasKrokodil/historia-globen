@@ -10,4 +10,6 @@ Följ en plats och spela (#3577, uppföljning av #3557): `p13-folj-plats-telefon
 
 Gnällpass om teman (2026-12-14, uppföljning av #3633): `g7-gunnar-dator`, `g8-elsa-iphone13`, `g9-tore-ipad`, `g10-wilma-android`. Del A är ett gnällpass med uppgifter om teman (Teknik och medicin, Spela, temakortet, Himlen), Del B ber personan reagera på förslagen i `docs/ux-review/gnallpass-2026-12-14/forslag-till-personorna.md` först när loggen är sparad. Rapport: [2026-12-14-gnallpass-teman.md](../2026-12-14-gnallpass-teman.md).
 
+Användarstudie 2 (2026-12-23, #4103): `n1-karin`, `n2-mehmet` och `n3-lova` prövar namn på knappar och paneler, samma kort mot två varianter av sidan; `t1-amira` och `t2-stig` följer teman. Korten är skrivna av Claude och är hypoteser om användarna. Rapport: [2026-12-23-anvandarstudie-2.md](../2026-12-23-anvandarstudie-2.md).
+
 **Alla personor är gnälliga (DasKrokodil 2026-12-12, #3394).** Regel 7b i `.claude/agents/anvandare.md` gäller varje persona i varje framtida granskning, inte bara gnällpassen (g1–g10): klaga konkret på allt som stör, sålla inget bort för att det är litet.

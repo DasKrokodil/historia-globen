@@ -1,0 +1,246 @@
+{
+ "namn": [
+  {
+   "id": "arkivet",
+   "sida": "USA (National Archives)",
+   "kort": "USA:s nationalarkiv",
+   "titel": "Andra världskriget (World War II)",
+   "namn": "Andra världskriget",
+   "original": [],
+   "sprak": "",
+   "start": 1939,
+   "slut": 1945,
+   "fran": "1 september 1939",
+   "till": "2 september 1945",
+   "omfattar": "hela världskriget",
+   "borjar": "anfallet-pa-polen",
+   "not": "Arkivet räknar kriget från Tysklands anfall på Polen den 1 september 1939 till Japans kapitulation den 2 september 1945. USA:s eget inträde daterar arkivet till den 8 december 1941, dagen efter anfallet på Pearl Harbor, då kongressen förklarade krig.",
+   "kallor": [
+    "nara-ve-day-2025",
+    "nara-japanese-surrender",
+    "nara-day-of-infamy-1941"
+   ]
+  },
+  {
+   "id": "ryssland",
+   "sida": "Ryssland (och tidigare Sovjetunionen)",
+   "kort": "Ryssland",
+   "titel": "Stora fosterländska kriget (Великая Отечественная война)",
+   "namn": "Stora fosterländska kriget",
+   "original": [
+    "Великая Отечественная война"
+   ],
+   "sprak": "ru",
+   "start": 1941,
+   "slut": 1945,
+   "fran": "22 juni 1941",
+   "till": "9 maj 1945",
+   "omfattar": "bara östfronten",
+   "borjar": "operation-barbarossa",
+   "not": "Namnet gäller östfronten, kriget mellan Sovjetunionen och Nazityskland, från 22 juni 1941 till 9 maj 1945. För vissa rättsliga ändamål förlängs perioden till 11 maj 1945. Namnet omfattar inte Sovjetunionens andra krig under andra världskriget, till exempel kriget mot Japan 1945. Källorna skiljer sig om slutdagen: Wikipedias engelska artikel om östfronten anger 8 maj 1945.",
+   "kallor": [
+    "wp-great-patriotic-war-term",
+    "wp-ru-velikaya-otechestvennaya",
+    "wp-eastern-front-ww2"
+   ]
+  },
+  {
+   "id": "kina-1937",
+   "sida": "Kina (traditionell syn)",
+   "kort": "Kina, traditionell syn",
+   "titel": "Motståndskriget mot Japan (抗日战争), ”åttaårskriget” (八年抗战)",
+   "namn": "Motståndskriget mot Japan, ”åttaårskriget”",
+   "original": [
+    "抗日战争",
+    "八年抗战"
+   ],
+   "sprak": "zh-Hans",
+   "start": 1937,
+   "slut": 1945,
+   "fran": "7 juli 1937",
+   "till": "2 september 1945",
+   "omfattar": "kriget mot Japan",
+   "borjar": "andra-kinesisk-japanska-kriget",
+   "not": "Den traditionella synen räknar kriget från incidenten vid Marco Polo-bron den 7 juli 1937. Slutet är undertecknandet av Japans kapitulation den 2 september 1945; Kinas folkkongress fastställde 2014 den 3 september, dagen efter, som minnesdag för segern.",
+   "kallor": [
+    "wp-second-sino-japanese-war",
+    "npc-victory-day-2014"
+   ]
+  },
+  {
+   "id": "kina-1931",
+   "sida": "Kina (partiets officiella syn sedan 2017)",
+   "kort": "Kina, partiets syn sedan 2017",
+   "titel": "Det fjortonåriga motståndskriget (十四年抗战)",
+   "namn": "Det fjortonåriga motståndskriget",
+   "original": [
+    "十四年抗战"
+   ],
+   "sprak": "zh-Hans",
+   "start": 1931,
+   "slut": 1945,
+   "fran": "18 september 1931",
+   "till": "2 september 1945",
+   "omfattar": "kriget mot Japan",
+   "borjar": "mukdenincidenten-1931",
+   "not": "Enligt Wikipedia räknar Kinas kommunistparti sedan 2017 den japanska invasionen av Manchuriet den 18 september 1931 som krigets början. Åren 1931–1937 ses då som det ”partiella” kriget och åren 1937–1945 som det ”totala” kriget. Slutet är detsamma som i den traditionella synen.",
+   "kallor": [
+    "wp-second-sino-japanese-war"
+   ]
+  }
+ ],
+ "handelser": {
+  "andra-varldskriget": {
+   "titel": "Andra världskriget",
+   "text": "Det dödligaste kriget i historien, mellan de allierade och axelmakterna. Nästan alla världens länder deltog, och striderna gick i Europa, Asien, Nordafrika och på världshaven. Uppskattningsvis 60–75 miljoner människor dog, de flesta civila.",
+   "at": [
+    18.671,
+    54.408
+   ],
+   "kallor": [
+    "wp-world-war-ii",
+    "wp-invasion-poland",
+    "wp-westerplatte",
+    "wp-japanese-surrender",
+    "nara-ve-day-2025",
+    "nara-japanese-surrender",
+    "nara-day-of-infamy-1941",
+    "wp-great-patriotic-war-term",
+    "wp-ru-velikaya-otechestvennaya",
+    "wp-eastern-front-ww2",
+    "npc-victory-day-2014",
+    "wp-second-sino-japanese-war"
+   ]
+  },
+  "anfallet-pa-polen": {
+   "titel": "Tyskland anfaller Polen",
+   "text": "Den 1 september 1939 anfaller Tyskland, tillsammans med Slovakien, Polen. Bland de första striderna är beskjutningen av Westerplatte vid Danzig. Storbritannien och Frankrike förklarar krig mot Tyskland den 3 september, och den 17 september anfaller Sovjetunionen Polen från öster. Den 6 oktober är Polen delat mellan Tyskland och Sovjetunionen.",
+   "at": [
+    18.671,
+    54.408
+   ],
+   "kallor": [
+    "wp-invasion-poland",
+    "wp-westerplatte"
+   ]
+  },
+  "operation-barbarossa": {
+   "titel": "Operation Barbarossa",
+   "text": "Den 22 juni 1941 anfaller Tyskland och flera av dess europeiska förbundna Sovjetunionen med mer än 3,8 miljoner soldater. Det är den största militära offensiven i historien och öppnar östfronten. Operationen pågår till den 5 december 1941 men når inte sina mål, och Sovjetunionen ansluter sig till de allierade.",
+   "at": [
+    23.658,
+    52.082
+   ],
+   "kallor": [
+    "wp-barbarossa",
+    "wp-defense-brest-fortress",
+    "wp-brest-fortress"
+   ]
+  },
+  "andra-kinesisk-japanska-kriget": {
+   "titel": "Andra kinesisk-japanska kriget",
+   "text": "Kriget mellan Republiken Kina och Kejsardömet Japan började den 7 juli 1937 med incidenten vid Marco Polo-bron nära Peking och blev en fullskalig japansk invasion. Japan intog Shanghai och huvudstaden Nanjing 1937 och Wuhan 1938, och den kinesiska regeringen flyttade till Chongqing. Japan kapitulerade formellt den 2 september 1945. Enligt källan dog omkring 20 miljoner människor, de flesta kinesiska civila.",
+   "at": [
+    116.213,
+    39.8492
+   ],
+   "kallor": [
+    "wp-second-sino-japanese-war",
+    "wp-marco-polo-bridge-incident"
+   ]
+  },
+  "mukdenincidenten-1931": {
+   "titel": "Mukdenincidenten",
+   "text": "Den 18 september 1931 sprängde japansk militär en liten laddning dynamit vid en järnväg nära Mukden. Explosionen var för svag för att förstöra rälsen. Japanska armén skyllde på kinesiska motståndare och svarade med en invasion som ledde till ockupationen av Manchuriet.",
+   "at": [
+    123.466,
+    41.8346
+   ],
+   "kallor": [
+    "wp-mukden-incident"
+   ]
+  },
+  "japans-kapitulation": {
+   "titel": "Japan kapitulerar, kriget slutar",
+   "text": "Den 15 augusti 1945 meddelar kejsar Hirohito i radio att Japan godtar de allierades villkor. Den 2 september skriver Japan och nio allierade länder under kapitulationen ombord på USS Missouri i Tokyobukten. Andra världskriget är slut.",
+   "at": [
+    139.76,
+    35.355
+   ],
+   "kallor": [
+    "wp-japanese-surrender",
+    "wp-world-war-ii"
+   ]
+  }
+ },
+ "kallor": {
+  "nara-day-of-infamy-1941": {
+   "titel": "U.S. National Archives: Joint Address to Congress Leading to a Declaration of War Against Japan (1941)",
+   "url": "https://www.archives.gov/milestone-documents/joint-address-to-congress-declaration-of-war-against-japan"
+  },
+  "nara-japanese-surrender": {
+   "titel": "U.S. National Archives: Japanese Instrument of Surrender",
+   "url": "https://www.archives.gov/college-park/highlights/japanese-surrender"
+  },
+  "nara-ve-day-2025": {
+   "titel": "U.S. National Archives: 80th Anniversary of VE Day, End of WWII in Europe",
+   "url": "https://visit.archives.gov/whats-on/explore-exhibits/80th-anniversary-ve-day-end-wwii-europe"
+  },
+  "npc-victory-day-2014": {
+   "titel": "Beslut av Kinas folkkongresss ständiga utskott om segerdagen för motståndskriget mot Japan, 27 februari 2014 (publicerat av Hengqin)",
+   "url": "https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3524033.html"
+  },
+  "wp-barbarossa": {
+   "titel": "Operation Barbarossa – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Operation_Barbarossa"
+  },
+  "wp-brest-fortress": {
+   "titel": "Brest Fortress – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brest_Fortress"
+  },
+  "wp-defense-brest-fortress": {
+   "titel": "Defense of Brest Fortress – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Defense_of_Brest_Fortress"
+  },
+  "wp-eastern-front-ww2": {
+   "titel": "Eastern Front (World War II) – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Eastern_Front_(World_War_II)"
+  },
+  "wp-great-patriotic-war-term": {
+   "titel": "Great Patriotic War (term) – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Great_Patriotic_War_(term)"
+  },
+  "wp-invasion-poland": {
+   "titel": "Invasion of Poland – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Invasion_of_Poland"
+  },
+  "wp-japanese-surrender": {
+   "titel": "Japanese Instrument of Surrender – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Japanese_Instrument_of_Surrender"
+  },
+  "wp-marco-polo-bridge-incident": {
+   "titel": "Marco Polo Bridge incident – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marco_Polo_Bridge_incident"
+  },
+  "wp-mukden-incident": {
+   "titel": "Mukden incident – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mukden_incident"
+  },
+  "wp-ru-velikaya-otechestvennaya": {
+   "titel": "Великая Отечественная война – Wikipedia (ryska)",
+   "url": "https://ru.wikipedia.org/wiki/Великая_Отечественная_война"
+  },
+  "wp-second-sino-japanese-war": {
+   "titel": "Second Sino-Japanese War – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Second_Sino-Japanese_War"
+  },
+  "wp-westerplatte": {
+   "titel": "Westerplatte – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Westerplatte"
+  },
+  "wp-world-war-ii": {
+   "titel": "World War II – Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/World_War_II"
+  }
+ }
+}

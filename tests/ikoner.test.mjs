@@ -43,7 +43,7 @@ test('ikonregeln i CSS: 18 px, linje 1,5, textfärg, rundade ändar och ingen fy
   assert.match(css, /--icon-size:\s*18px/);
   assert.match(css, /--icon-stroke:\s*1\.5/);
   assert.match(css, /--btn-big-h:\s*44px/);
-  const icon = css.match(/\.icon\s*\{[^}]*\}/)?.[0] ?? '';
+  const icon = css.match(/^\.icon\s*\{[^}]*\}/m)?.[0] ?? '';
   assert.match(icon, /fill:\s*none/);
   assert.match(icon, /stroke:\s*currentColor/);
   assert.match(icon, /stroke-width:\s*var\(--icon-stroke\)/);

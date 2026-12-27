@@ -22,7 +22,7 @@ const FLYTTADE = /^#btn-(layers|themes|focus|flat|globe|discovery|compare|help|i
  * gruppen, som en besökare gör, om knappen inte redan syns. Det håller proven om vad knapparna gör oförändrade; vägen dit prövas av kontrollen för menyn.
  */
 export async function installeraMenyklick(browser) {
-  const ctx = await browser.newContext();
+  const ctx = await browser.newContext({ locale: 'sv-SE' });
   const page = await ctx.newPage();
   const P = Object.getPrototypeOf(page), Lc = Object.getPrototypeOf(page.locator('body'));
   const pageClick = P.click, locClick = Lc.click;

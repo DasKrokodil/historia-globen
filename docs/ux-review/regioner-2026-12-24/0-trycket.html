@@ -1,0 +1,12 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skiss 0: trycket frågar först</title><link rel="stylesheet" href="skiss.css"><style>
+.bub{position:absolute;width:min(300px,calc(100% - 24px));padding:12px;box-shadow:0 8px 30px #0009;border-color:var(--brass)}
+.bub .rike{font:var(--fs-4)/1.2 var(--f-d)}.bub .idag{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.bub .k{margin:8px 6px 0 0;font-size:var(--fs-2);padding:0 12px}
+.hj{position:absolute;left:12px;bottom:12px;padding:10px 12px;max-width:360px;font-size:var(--fs-2)}
+</style></head><body><div class=app>
+<header class="topp"><span class="ar">1700</span><button class="k">Länder och regioner</button><button class="k">Meny</button></header>
+<div class="scen"><canvas id="c" aria-label="Klot, tryck på ett land"></canvas><p class="hj panel dim">Ett tryck på land visar rutan. Globen, året och zoomen står kvar.</p><div id="b" class="bub panel" role="dialog" aria-label="Här" hidden></div></div></div><script src="skiss-data.js"></script><script src="skiss.js"></script><script>
+const k=new Karta($('#c'),{lon:13,lat:56,skala:4,visa:p=>p.typ==='country'?{fyll:'#c8b48a',kant:'#7d6c48'}:null,tryck(l,x,y){const b=$('#b');const p=l&&P.filter(q=>q.byggd&&iPlats(q,...l));const land=p?.find(q=>q.typ==='country'),del=p?.find(q=>q.land);b.hidden=!land;if(!land)return;
+b.innerHTML=`<p class="mono dim">HÄR ÅR 1700</p><p class="rike">${esc(land.r1700||'Inget rike i kartans data')}</p>${land.r1700?'<button class="k">Om riket</button>':''}<div class="idag"><span class="mono dim">I DAG</span> ${esc(land.namn)}${del?', '+esc(del.namn):''}<br>${del?`<button class="k">Öppna ${esc(del.namn)}</button>`:''}<button class="k">Öppna ${esc(land.namn)}</button></div>`;
+const w=b.offsetWidth,h=b.offsetHeight,W=$('#c').clientWidth,Hh=$('#c').clientHeight;b.style.left=Math.max(12,Math.min(W-w-12,x-w/2))+'px';b.style.top=(y+h+20>Hh?Math.max(12,y-h-14):y+14)+'px'}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#b').hidden=true});
+</script></body></html>

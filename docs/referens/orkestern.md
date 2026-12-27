@@ -97,7 +97,7 @@ gemensamma standardvärdena. Arbetssättet är permanent sedan 2026-10-29 (#159)
   vid ändringar i utseendet. Molnmiljön kan inte ladda upp bilder till GitHub. Pull requesten beskriver därför vad
   skärmbilderna visar, med mått där det hjälper (till exempel "etiketten ligger på x 17–167"), och dirigenten
   skickar de viktigaste bilderna till Rikard i chatten.
-- **Webbläsartestet i GitHub (#339):** varje pull request mot `main` och `production` får jobbet "Öppna sidan i
+- **Webbläsartestet i GitHub (#339):** release-PR mot `production` (och nattens körning, inte vanliga pull requests mot `main`, beslut 2026-12-24) får jobbet "Öppna sidan i
   Chromium" (`.github/workflows/browser-test.yml`), som kör `tests/webblasare.mjs` i dator- och mobilbredd: inga
   konsolfel, globen startar, tidslinjen, Lager, Fokus, Platt vy och Källor, ett rike och en väg syns, ingen horisontell
   scroll. Orkestern kan lita på att jobbet fångar trasiga grundfunktioner och läsa skärmbilderna i artefakten

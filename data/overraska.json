@@ -1,0 +1,18 @@
+{
+  "schema": "historia-globen/overraska@1",
+  "note": "Provläget Överraska mig (#4459): fun facts i data/funfacts.json som slumpen hoppar över. Inga fakta, bara ett urval; skälet står per rad. Kort om djup förhistoria (datering på årtusenden eller grövre), kort med frågetecken i edtf och kort utan bild hoppas över automatiskt (js/overraska-urval.js).",
+  "hoppa": {
+    "wright-herero": "känsligt: folkmord",
+    "lei-aurea-kongo": "känsligt: slaveri och tvångsarbete",
+    "giljotin-starwars": "känsligt: avrättning",
+    "smittkoppor-sydney-jenner": "känsligt: epidemi med många döda bland urfolk",
+    "kolera-kopenhamn-london": "känsligt: epidemi med många döda",
+    "forsta-flottan-bastiljen": "känsligt: koloniseringen av urfolkens land",
+    "nystad-egede": "känsligt: krig och kolonisering",
+    "ordens-vandring-kakao": "känsligt: erövringskrig",
+    "kuwae-konstantinopel": "osäker datering",
+    "solpyramiden-taupo": "omstridd datering",
+    "djenne-magna-carta": "brett dateringsspann",
+    "moa-ife": "källorna är oense om årtalen"
+  }
+}

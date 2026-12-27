@@ -16,6 +16,7 @@ import { EmpireMarkers } from './empiremarks.js';
 import { Z } from './registry.js';
 import { ZOOM_LEVELS } from '../ui/zoomlevels.js';
 import { ui } from '../i18n.js';
+import { reportFailure, clearFailure } from '../ui/data-fel.js';
 import { spanOf } from '../layer-coverage.js';
 import { groupsToPrefetch } from '../area-prefetch.js';
 import { isCapitalPointGroup, activeCapitalPoints, capitalPointSpan, drawRhombus, STATE_R, STATE_FLAT_MIN_PX, STATE_MIN_PX_TOUCH } from '../capital-point.js';
@@ -60,12 +61,18 @@ export function entry({ globe, data, labelsEl, refreshSoon, showEmpireFacts }) {
   // lektion, ett tema, en sökträff) inte hämtar hundratals filer på en gång (Andra världskriget: 274 filer med ±100 år, 156 med ±25).
   // Under uppspelning är marginalen längre, PLAY_PAD (högsta hastighet 100 år/s), så att filerna hinner komma före året: de hämtas
   // då steg för steg med tiden, bara de som året närmar sig.
+  // Ett rike som inte går att läsa in försöks inte om av sig självt vid varje omritning (det gav femton felrader i konsolen, #5050, F-13):
+  // besökaren får ett synligt besked med Försök igen, och raden försvinner när riket har kommit
+  const loadGroup = g => loadEmpire(g).then(ps => { clearFailure(`rike:${g.id}`); layer.add(ps); refreshSoon(); }).catch(err => {
+    console.error(err);
+    reportFailure(`rike:${g.id}`, ui('fel.empire', { name: t(g.name) }), () => loadGroup(g));
+  });
   const ensure = (year, playing = false) => {
     if (!layer.enabled) return;
     for (const g of groupsToPrefetch(data.empireGroups, year, playing)) {
       if (loads.has(g.id)) continue;
       loads.add(g.id);
-      loadEmpire(g).then(ps => { layer.add(ps); refreshSoon(); }).catch(err => { console.error(err); loads.delete(g.id); });
+      loadGroup(g);
     }
   };
   // Minnet mellan omritningar (förra året, förra listan, övergången #78) ligger per vy (#3484): vanliga vyn och den andra tiden i

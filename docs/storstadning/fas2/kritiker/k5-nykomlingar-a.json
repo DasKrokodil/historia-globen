@@ -1,0 +1,422 @@
+{
+ "fynd": [
+  {
+   "id": "k5-nykomlingar-a-001",
+   "titel": "Sajten säger aldrig vad den ÄR",
+   "allvar": 2,
+   "omrade": "Om/Källor, första intryck",
+   "beskrivning": "Båda personorna fick frågan 'förklara vad sajten är'. Om projektet (sv och en) börjar med 'Globen visar ett urval, inte allt som har hänt', fortsätter med licens (GPL-3.0, CC BY 4.0), 'ställningstagande', 'redaktion', 'referensverk'. Ingenstans står den enkla meningen: dra i tiden och se vad som hände samtidigt på olika håll. Om källorna börjar med statistik (5 944 uppgifter, 7 283 källor). 11-åringen kunde bara återge 'ett hobbyprojekt med urval'; 15-åringen gav upp efter första stycket. Introturen (Eiffeltornet/Nintendo 1889) visar idén bättre än något textavsnitt, men leder inte till uppgiften man faktiskt kom för.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-39-omprojektet.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-40-omtopp.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-23-about-en.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-42-kallor.png"
+   ],
+   "art": "sett",
+   "forslag": "Lägg en mening överst i Om projektet ('Dra i tiden och se vad som hände samtidigt runt om i världen. Allt har en källa.') och låt licens/urvalstext ligga bakom en länk. Samma mening kan stå på startkortet.",
+   "tar_bort_tva": [
+    "Licensavsnittet i Om projektet (flytta till Källor, där det redan nämns)",
+    "Avsnittet 'Sparade val' i Om projektet (finns redan under Inställningar)"
+   ]
+  },
+  {
+   "id": "k5-nykomlingar-a-002",
+   "titel": "Det finns ingen väg till 'krigen på kartan' för en nybörjare",
+   "allvar": 2,
+   "omrade": "Navigation/lager/krig",
+   "beskrivning": "11-åringen behövde ca 17 tryck och flera felspår (Samtidigt-panelen, Lager > 'Makt och gränser') innan hon såg ett krig; lagret som lovar 'krigsområden' gav en religionslegend och ett rödstreckat område som visade sig vara 'Islam · Rumsultanatet'. Det som till slut fungerade var Meny > Visa > Sök > gruppen Krig (66) > Mongolernas erövringar, vilket sätter appen i Följ-läge. Ingen knapp eller flik heter 'Krig' på huvudskärmen. 15-åringen kom till krig bara via en lektionstur (Andra världskriget, 4 tryck).",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-17-lager.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-18-makt.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-20-rod.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-24-krig3.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-18-ww2.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-steg-p1.log",
+    "(arbetsmapp, ej incheckad) bevis/k5a-steg-p2.log"
+   ],
+   "art": "uppmätt",
+   "forslag": "Ge Krig en egen ingång på huvudskärmen (till exempel ett filter bredvid Händelser, eller en snabbknapp i Sök-ikonen) och ge lagernamnen vad-de-visar-namn ('Krigsområden', 'Religioner', 'Riken').",
+   "tar_bort_tva": [
+    "Lager-kortet 'Makt och gränser' (blandar tre saker)",
+    "Menynivån 'Visa' (extra klick före Lager/Teman/Sök)"
+   ]
+  },
+  {
+   "id": "k5-nykomlingar-a-003",
+   "titel": "Sök är gömd tre nivåer ned och saknar ikon",
+   "allvar": 2,
+   "omrade": "Sök/navigation",
+   "beskrivning": "Uppgift 1 (Hastings) tog 8 tryck för 11-åringen: Kom igång, Nästa, Nästa, Utforska fritt, Meny, Visa, Sök, sökfältet. Ingen sökikon finns i sidhuvudet. 15-åringen sökte inte alls utan gick via årtalsrutan, 'Händelser'-knappen, svep och tre klustertryck (ca 12 beröringar). Sökningen själv var snabb och bra: 1 träff, tryck hoppar till 1066 och öppnar kortet.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-06-meny.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-07-visa.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-08-sok.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-09-hastings.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-09-kluster3.png"
+   ],
+   "art": "uppmätt",
+   "forslag": "Sätt en sökikon (förstoringsglas) i sidhuvudet som öppnar samma panel direkt.",
+   "tar_bort_tva": [
+    "Menyraden 'Visa' som mellannivå",
+    "Texten 'Vad är det här?' i Sök-panelen (flytta in som placeholder)"
+   ]
+  },
+  {
+   "id": "k5-nykomlingar-a-004",
+   "titel": "Globen börjar tom: 'Händelser av' läses som status, inte som knapp",
+   "allvar": 3,
+   "omrade": "Första intryck/markörer",
+   "beskrivning": "Efter introturen och efter år-hopp står 'Händelser  av' och globen är tom. 15-åringen skrev 1066 och sa 'inget händer, är det trasigt?'; först efter att ha tryckt på 'Händelser av' (som blir 'Händelser 68') kom markörerna. 11-åringen gjorde samma resa och märkte det aldrig. Etiketten ser ut som en räknare, inte en av/på-knapp.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-05-fritt.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-04-1066.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-05-handelser.png"
+   ],
+   "art": "sett",
+   "forslag": "Starta med markörerna på, eller byt etikett till en tydlig reglage-form (ikon + 'Visa händelser').",
+   "tar_bort_tva": [
+    "Hint-rutan 'Börja här! Tryck på kortet nedanför' (försvinner ändå vid första svepet)",
+    "Introturens steg 2 (Nintendo, liknar steg 1)"
+   ]
+  },
+  {
+   "id": "k5-nykomlingar-a-005",
+   "titel": "Lagerval tar tyst bort Visste du?-kortet och tidslinjens hexagoner",
+   "allvar": 3,
+   "omrade": "Lager/tillstånd",
+   "beskrivning": "Efter att 11-åringen valt 'Makt och gränser' försvann 'Visste du?'-kortet och hexagonerna med siffror på tidslinjen, även efter en guidad tur. Hon förstod inte varför och tryckte på tom plats. Först Meny > Visa > Lager > 'Visste du?' (som i sin tur tömde globen på allt utom en markör) gav tillbaka kortet.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-43-visste.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-45-visste-lager.png"
+   ],
+   "art": "sett",
+   "forslag": "Visa aktivt lager som en synlig chip i sidhuvudet med × för att återställa, och låt Visste du? vara oberoende av lagret.",
+   "tar_bort_tva": [
+    "Lagret 'Bara kartan'",
+    "Lagret 'Översikt' (nästan identiskt med 'Alla händelser')"
+   ]
+  },
+  {
+   "id": "k5-nykomlingar-a-006",
+   "titel": "Religionslegenden tar halva skärmen och klipps",
+   "allvar": 3,
+   "omrade": "Lager/legend, 400 px",
+   "beskrivning": "Legenden 'Religioner' har ca 15 rader, täcker vänstra tredjedelen av globen och når ned till tidskontrollerna; sista raderna ('Ljus med streckad kant', 'Utan färg...') klipps vid underkanten. Den ligger kvar över turer, paneler och menyer (menyn är halvgenomskinlig så legendtexten skymtar igenom). På en 400 px-skärm blir kartan nästan oanvändbar.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-19-krig.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-21-meny2.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-36-efter-tur.png"
+   ],
+   "art": "sett",
+   "forslag": "Fäll ihop legenden som standard till en rad med 'Religioner ⌄' och visa full förklaring först vid tryck.",
+   "tar_bort_tva": [
+    "Förklaringsraderna 'Ljus med streckad kant / prickad kant / utan färg' (flytta till 'Läs om religionerna')",
+    "Den dubbla hint-rutan 'Klicka på ett färgat område'"
+   ]
+  },
+  {
+   "id": "k5-nykomlingar-a-007",
+   "titel": "Följ-läget för krig: kortet täcker kartan, kameran visar fel plats, Lämna Följ missade",
+   "allvar": 3,
+   "omrade": "Följ krig",
+   "beskrivning": "Mongolernas erövringar: kortet 'Bakgrund: varför kriget började' (mycket text) täcker det mesta av kartan; efter stängning är kameran på Indien medan krigsområdet ligger delvis bakom legenden vid vänsterkanten. Sex lager av UI samtidigt (Just nu, Krig-chip, Makt-chip, legend, spelare, tidsreglage). Spelarens titel bryts mitt i ordet ('Mongolerna / s erövring...'). Första trycket på 'Lämna Följ' hände ingenting (följläget fortsatte ett år-spann), andra trycket fungerade. 11-åringen: 'var är kriget? jag ser Indien'.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-25-mongoler.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-26-krigkarta.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-28-krigspela2.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-29-lamnat.png"
+   ],
+   "art": "sett",
+   "forslag": "Starta Följ med kortet hopfällt, centrera på krigsområdets mitt och dölj legender som inte hör till kriget.",
+   "tar_bort_tva": [
+    "Chipen 'Makt och gränser' i Följ-läge",
+    "Legenden 'Krigsområden' (förklaringen 'Krigsskådeplats...' kan vara en tooltip)"
+   ]
+  },
+  {
+   "id": "k5-nykomlingar-a-008",
+   "titel": "Misstänkt genomtryck: stäng-knappen i Turer aktiverade 'Följ Libyen'",
+   "allvar": 3,
+   "omrade": "Paneler/touch",
+   "beskrivning": "15-åringen stängde Turer-panelen med ×; i nästa bild var appen i Följ-läge för Libyen (chips 'Plats: Libyen', 'Förval ändrat', Händelser 0) fast hon aldrig tryckt Följ. Sannolik orsak (GISSAT, ej reproducerat): panelen stängs på tryckets första del och det efterföljande 'click' landar på chipen 'Följ <land>' under (chipen låg precis under × vid (355,132)). Ledde till ett oönskat tillstånd och 0 händelser.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-15-turer.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-16-etter-turer.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-14-play2.png"
+   ],
+   "art": "sett",
+   "forslag": "Undersök pekhändelser vid stängning av paneler (stäng på click, inte pointerdown) och lägg chipen 'Följ land' utanför panelers stängyta.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k5-nykomlingar-a-009",
+   "titel": "Uppspelningen stannar själv och banderollen stämmer inte med kortet",
+   "allvar": 3,
+   "omrade": "Uppspelning",
+   "beskrivning": "Play 1066 -> pausar efter ca 5 s vid 1096 ('Pausad vid ett nytt Visste du?-kort. Fortsätter om 4...'); vid 1120 pausar den igen men det öppnade kortet är en vanlig händelse (Banu Hilal) med banderollen fortfarande 'Visste du?'. 15-åringen: 'den stannar hela tiden, jag ville bara se det rulla'. Hastighet kan inte bedömas i programvaru-GL, men 1066->1210 tog ca 6 s (uppmätt) utan autopaus när lagret var 'Alla'.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-13-play.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-14-play2.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-13-play.png"
+   ],
+   "art": "sett",
+   "forslag": "Gör autopaus valfri (standard av), och visa korrekt kortförklaring i banderollen.",
+   "tar_bort_tva": [
+    "Autopaus vid Visste du?-kort (standard)",
+    "Texten 'Fortsätter om N...' (räknaren)"
+   ]
+  },
+  {
+   "id": "k5-nykomlingar-a-010",
+   "titel": "Detaljkortet ligger kvar och visar fel tid under uppspelning",
+   "allvar": 4,
+   "omrade": "Detaljkort/tid",
+   "beskrivning": "Hastings-kortet förblev öppet medan årtalet gick 1066 -> 1114 -> 1210 (11-åringens uppspelning). Kortet säger 14 oktober 1066 medan sidhuvudet säger 1210. Förvirrande för en nybörjare, och kortet skymmer globen under hela uppspelningen.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-13-play.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-14-pausa.png"
+   ],
+   "art": "sett",
+   "forslag": "Stäng eller dämpa detaljkortet när uppspelningen startar.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k5-nykomlingar-a-011",
+   "titel": "En textremsa lika bred som skärmen ligger kvar över kartan och är klippt i båda ändar",
+   "allvar": 3,
+   "omrade": "Rendering/etiketter, 400 px",
+   "beskrivning": "En tydligt trasig band ('...eller civilisation, 1 kulturhändelse, 1 händ... ekonomin, 1 religiös händelse') ligger vid y≈540 i många bilder (efter fokus på ett kluster) och försvinner inte. Ser ut som en tooltip/skärmläsartext som blivit synlig. Etiketter för händelser (Hubble..., Senegal's fish dish..., Madagaskar...) staplas, överlappar markörer (ISS-etiketten ovanpå en '2'-markör) och kapas vid högerkanten.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-15-karta.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-16-samtidigt.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-19-krig.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-43-visste.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-25-mash.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-28-r1.png"
+   ],
+   "art": "sett",
+   "forslag": "Begränsa etikettbredd till skärmen (max 70 % med ellips) och dölj klusterbeskrivningen utanför skärmläsare.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k5-nykomlingar-a-012",
+   "titel": "Engelska läget: skärmläsaretiketterna är blandade med svenska",
+   "allvar": 3,
+   "omrade": "Språk/tillgänglighet",
+   "beskrivning": "Efter byte till English (och efter omladdning, html lang='en') är aria-etiketterna för klustermarkörer 'N händelser nära varandra: 16 war events ... Zooma in.' och för bågar '...: pågår vid året du står på, osäker uppgift'. Synlig text är översatt men det tillgängliga namnet är halvsvenskt. Strider mot regeln att oöversatta texter inte får öka.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-engelska-aria.txt",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-engelska-aria-efter-omladdning.txt",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-21-engelska.png"
+   ],
+   "art": "uppmätt",
+   "forslag": "Lägg in de tre strängarna ('händelser nära varandra', 'Zooma in', 'pågår vid året du står på') i data/ui för alla fem språk.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k5-nykomlingar-a-013",
+   "titel": "Små tryckytor: Tillbaka, länkraden i Om, tidslinjens hexagoner",
+   "allvar": 3,
+   "omrade": "Touch/400 px",
+   "beskrivning": "Uppmätt: introns 'Tillbaka' 45x24 px; länkraden längst ned i Om projektet ('Stöd ↗' 41x16, 'Källkod ↗' 57x16, övriga 24 px höga); tidslinjens 12 hexagoner 18x16 px; 'Tecken' 49x14 px. Kluster-markörerna är 28x28. Under 44 px för finger. Tryckte ändå rätt i testet, men 11-åringens finger är mindre precist.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-02-komigang.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-41-omnere.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-01-start.png"
+   ],
+   "art": "uppmätt",
+   "forslag": "Höj tryckytor till minst 44 px (osynlig utökad träffyta räcker).",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k5-nykomlingar-a-014",
+   "titel": "Källraden för Hastings är hopfälld och 'Källor'-länken leder till fel sak",
+   "allvar": 3,
+   "omrade": "Källa/förtroende",
+   "beskrivning": "Detaljkortet för Slaget vid Hastings är två textstycken + 'Om kalendern'; källan ('Battle of Hastings – Wikipedia, Wikidata Q83224', 'två källor stämmer') finns först efter scroll i en hopfälld rad. Länken 'Källor' bredvid öppnar hela källregistret (statistik), inte Hastings källa. 15-åringen tryckte 'Källor' och fick siffervägg. 11-åringen hittade källan, men 'Wikidata Q83224' och 'Händelsen: två källor stämmer' betydde inget för henne.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-10-hastings-vald.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-12-kalla2.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-11-kalla.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-12-kallor.png"
+   ],
+   "art": "sett",
+   "forslag": "Visa källraden uppfälld som standard med en klickbar källa; byt länktext 'Källor' till 'Hela källregistret'; skriv '2 källor stämmer' utan Q-nummer i rubriken.",
+   "tar_bort_tva": [
+    "Länken 'Källor' i kortet (dubblerar raden)",
+    "Rapportera faktafel-länken ur kortets bottenrad (flytta till menyn Dela)"
+   ]
+  },
+  {
+   "id": "k5-nykomlingar-a-015",
+   "titel": "Turlistan är mest för åk 7–9 och gymnasiet; 'Starta turen' vs 'Starta som lektion' oförklarat",
+   "allvar": 4,
+   "omrade": "Turer",
+   "beskrivning": "Av ca 25 turer är 6 märkta åk 4–6 (Vikingatiden, Kungar tro och riken, Stockholm Hansan, Tro makt och fyra stånd, Tåg kanaler, Samtidigt i världen), resten 7–9, gymnasiet eller vuxna. 11-åringen hittade Vikingatiden (bra: 9 steg, korta stycken, 'Att fundera på'). Tur-etiketten 'Starta som lektion' förstås inte av en elev. Turen själv fick bra betyg: kort text, tydligt 'Steg 3 av 9', avslut 'Turen är slut. Du står kvar på år 868'.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-30-turer.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-31-turer2.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-32-viking.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-35-tur3.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-36-efter-tur.png"
+   ],
+   "art": "sett",
+   "forslag": "Sortera 'För dig' efter vald ålder överst och dölj 'Starta som lektion' bakom lärarläge.",
+   "tar_bort_tva": [
+    "Knappen 'Starta som lektion' i elevens turlista",
+    "Tur-etiketterna 'Gymnasiet/Vuxna' i första vyn"
+   ]
+  },
+  {
+   "id": "k5-nykomlingar-a-016",
+   "titel": "Sökrutan minns gammal sökning och ger '0 resultat'",
+   "allvar": 4,
+   "omrade": "Sök",
+   "beskrivning": "Efter Hastings låg söktexten kvar; tryck på filter 'Krig' gav '0 resultat · Inget namn innehåller Hastings' (fel förväntan). 'Rensa allt' rensade även filtret. Filterchipsraden (Alla, Länder, Händelser, Krig, Stater) ryms inte på 400 px och 'Alla' klipps till vänster.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-22-krig-lista.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-23-krig-lista2.png"
+   ],
+   "art": "sett",
+   "forslag": "Nollställ söktexten när panelen stängs eller visa en tydlig 'Rensa sökning'-knapp i fältet.",
+   "tar_bort_tva": []
+  },
+  {
+   "id": "k5-nykomlingar-a-017",
+   "titel": "Halvgenomskinliga paneler: kartan lyser igenom texten",
+   "allvar": 4,
+   "omrade": "Paneler/läsbarhet",
+   "beskrivning": "Om projektet och menyn har genomskinlig bakgrund; kartmarkörer och legendtext syns bakom brödtexten (bland annat '2'-markörer genom Om-stycket och legendrader genom menyn). Försämrar läsbarheten för texttunga användare.",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-21-meny2.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-23-about-en.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-39-omprojektet.png"
+   ],
+   "art": "sett",
+   "forslag": "Gör bakgrunden opak i läspaneler.",
+   "tar_bort_tva": []
+  }
+ ],
+ "tackning": [
+  {
+   "yta": "Första start 400x800 touch (hinttext, Kom igång, 3-stegs intro)",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-01-start.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-02-komigang.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-03-steg2.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-04-steg3.png"
+   ],
+   "bedomt": "ja (sett)"
+  },
+  {
+   "yta": "Uppgift 1 Hastings + källa, via Sök (P1) och via karta/kluster (P2)",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-09-hastings.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-12-kalla2.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-09-kluster3.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-11-kalla.png"
+   ],
+   "bedomt": "ja (uppmätt tryckantal)"
+  },
+  {
+   "yta": "Uppgift 2 hoppa till 1066 (gratis via sökträff, årtalsruta)",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-10-hastings-vald.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-03-ar.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-04-1066.png"
+   ],
+   "bedomt": "ja"
+  },
+  {
+   "yta": "Uppgift 3 spela upp tiden (+autopaus, +mosa +100)",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-13-play.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-13-play.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-14-play2.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-25-mash.png"
+   ],
+   "bedomt": "funktion ja; bildfrekvens ej bedömd"
+  },
+  {
+   "yta": "Uppgift 4 krig på kartan (Lager, Sök>Krig, Följ-läge, WW2-tur)",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-17-lager.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-24-krig3.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-25-mongoler.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-19-ww2tur.png"
+   ],
+   "bedomt": "ja"
+  },
+  {
+   "yta": "Uppgift 5 guidad tur (Vikingatiden P1, WW2 P2) inkl. slutskärm",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-33-tur1.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-35-tur3.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-36-efter-tur.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-20-ww2tur3.png"
+   ],
+   "bedomt": "ja"
+  },
+  {
+   "yta": "Uppgift 6 språkbyte (sv->en; P2 på riktigt, P1 provade menyn)",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-37-sprak.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-21-engelska.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-engelska-aria.txt"
+   ],
+   "bedomt": "ja"
+  },
+  {
+   "yta": "Uppgift 7 Om/Källor och förklara sajten",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-38-om.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-39-omprojektet.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-42-kallor.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-23-about-en.png"
+   ],
+   "bedomt": "ja"
+  },
+  {
+   "yta": "Uppgift 8 fritt: Visste du?-kort, Samtidigt-panelen, Meanwhile, Lager",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-46-fun.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p1-16-samtidigt.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-24-meanwhile.png"
+   ],
+   "bedomt": "ja"
+  },
+  {
+   "yta": "Globen: svep med finger (touch) och klusterzoom",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-02-dra.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-06-europa.png",
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-07-kluster.png"
+   ],
+   "bedomt": "ja (funktion), rörelse ej bedömd"
+  },
+  {
+   "yta": "Sidoscroll 400 px, konsolfel, minsta text",
+   "bevis": [
+    "(arbetsmapp, ej incheckad) bevis/k5a-p2-fontstorlekar.txt",
+    "(arbetsmapp, ej incheckad) bevis/k5a-steg-p1.log",
+    "(arbetsmapp, ej incheckad) bevis/k5a-steg-p2.log"
+   ],
+   "bedomt": "uppmätt: scrollWidth 400=innerWidth, inga konsolfel förutom GL-prestandavarning, minsta text 12 px"
+  }
+ ],
+ "provat": [
+  "Persona A: 11-åring i åk 5, 400x800 touch (hasTouch, isMobile), ren kontext, 55 tryck, ca 301 s skriptklocka (inkl. mina väntetider, så ej mänsklig tid). Alla åtta uppgifterna.",
+  "Persona B: 15-åring, 400x800 touch, ren kontext, ca 30 handlingar inkl. riktiga fingersvep via CDP-touch. Alla åtta uppgifterna.",
+  "Hela flödet på svenska och engelska (språkbyte, Om, Meanwhile).",
+  "Skärmbilder och synlig text/DOM-etiketter lästes; ingen kod eller dokument lästes."
+ ],
+ "ej_provat": [
+  "Rörelse, jämnhet och verklig bildfrekvens (programvaru-GL i molnet, GL stall-varningar syns men betyder inget för riktig enhet).",
+  "Verklig mänsklig tid per uppgift och verkliga barns beteende (agenterna spelar personor; sekunder är skriptklocka).",
+  "Tangentbordsanvändning och skärmläsare som persona (täcks av andra roller).",
+  "Pinch-zoom, liggande läge, Dela, Inställningar, Hjälp, Dagens citat, Gör ett uppdrag/quiz, Starta som lektion.",
+  "Reproduktion av genomtrycket Följ Libyen (observerad en gång; orsak gissad).",
+  "Långsamt nät och första laddtid (bara localhost)."
+ ],
+ "utslag": "Nykomlingar kommer in och gillar innehållet (Hastings hittas på 9-12 handlingar, sökträffen hoppar direkt till 1066, turerna och Visste du?-korten med bild fungerar), men gränssnittet förklarar inte vad sajten är, gömmer krig och sök, och lagerval/legender/etiketter stör kartan på 400 px. Personbetyg 1-5 (förstå/lust/förtroende/komma tillbaka): 11-åring 2/4/4/3, 15-åring 3/2/3/2."
+}

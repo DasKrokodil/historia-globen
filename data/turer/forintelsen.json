@@ -69,6 +69,18 @@
       "es": "Elija un paso del recorrido. Escriba una frase sobre lo que sabemos del hecho y otra sobre lo que no sabemos, y diga qué tipo de fuente podría responderlo.",
       "fr": "Choisissez une étape de la visite. Écrivez une phrase sur ce que nous savons de l’événement et une phrase sur ce que nous ne savons pas, et dites quel type de source pourrait y répondre."
     },
+    "exitAnswer": {
+      "text": {
+        "sv": "Till exempel Le Chambon-sur-Lignon. Vi vet att byn tog emot judiska barn och vuxna från 1941. Vi vet inte säkert hur många som räddades; 800–1 000 är en vanlig uppskattning. Brev, listor från barnhemmen eller berättelser från överlevande skulle kunna ge mer kunskap.",
+        "en": "For example Le Chambon-sur-Lignon. We know that the village took in Jewish children and adults from 1941. We do not know for certain how many were saved; 800–1,000 is a common estimate. Letters, lists from the children’s homes or survivors’ accounts could tell us more.",
+        "de": "Zum Beispiel Le Chambon-sur-Lignon. Wir wissen, dass das Dorf ab 1941 jüdische Kinder und Erwachsene aufnahm. Wir wissen nicht sicher, wie viele gerettet wurden; 800–1000 ist eine übliche Schätzung. Briefe, Listen der Kinderheime oder Berichte von Überlebenden könnten mehr darüber sagen.",
+        "es": "Por ejemplo, Le Chambon-sur-Lignon. Sabemos que el pueblo acogió a niños y adultos judíos desde 1941. No sabemos con seguridad cuántos se salvaron; 800–1000 es una estimación habitual. Cartas, listas de los hogares infantiles o relatos de supervivientes podrían decirnos más.",
+        "fr": "Par exemple Le Chambon-sur-Lignon. Nous savons que le village a accueilli des enfants et des adultes juifs dès 1941. Nous ne savons pas avec certitude combien furent sauvés ; 800–1 000 est une estimation courante. Des lettres, des listes des maisons d’enfants ou des récits de survivants pourraient en dire plus."
+      },
+      "sources": [
+        "wp-le-chambon-sur-lignon"
+      ]
+    },
     "glossary": [
       {
         "term": {

@@ -47,7 +47,7 @@ from pathlib import Path
 
 # Fälten som flyttas till periodfilerna. note stannar med bara sin typ (kind) och rubrik i indexet, eftersom markören
 # visar "osäker" när typen är disagreement (js/layers/events.js, #613); hela noten ligger i periodfilen.
-DETAIL = ['summary', 'note', 'story', 'image', 'sources', 'wikidata', 'evidence', 'watch', 'turningPoint', 'perspectives', 'audio']  # watch: filmtipsen (#2620), turningPoint: vändpunkten (#2612) och perspectives: krigets andra namn (#2610) visas bara i faktarutan
+DETAIL = ['summary', 'note', 'story', 'image', 'sources', 'wikidata', 'evidence', 'watch', 'turningPoint', 'perspectives', 'audio', 'ledTo']  # watch: filmtipsen (#2620), turningPoint: vändpunkten (#2612) och perspectives: krigets andra namn (#2610) visas bara i faktarutan
 
 # Perioderna efter händelsens start (astronomiskt år). from = första året i perioden, None = från början.
 # Gränserna är valda så att filerna blir ungefär lika stora (40–120 kB). Samma perioder används för

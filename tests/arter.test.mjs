@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const read = file => JSON.parse(readFileSync(new URL('../data/' + file + '.json', import.meta.url), 'utf8'));
 const { schema, timeScope, species } = read('arter');
@@ -88,4 +88,18 @@ test('Homo naledi: längd och vikt ur Berger m.fl. 2015 (eLife, CC BY) och ett f
   assert.deepEqual(n.sources, ['elife-berger-2015', 'will-2017-body-size', 'dirks-2017-dinaledi']);
   assert.equal(read('sources').sources.find(s => s.id === 'elife-berger-2015').license, 'CC BY 4.0');
   assert.ok(read('teman').themes?.find?.(t => t.id === 'manniskoarter')?.species.includes('homo-naledi') ?? JSON.stringify(read('teman')).includes('"homo-naledi"'));
+});
+
+test('artbilderna har fil, mått, licens, källa och text på fem språk, och en tolkning visas aldrig utan riktig bild (#3728)', () => {
+  const sources = new Map(read('sources').sources.map(s => [s.id, s]));
+  for (const s of species) {
+    if (s.interpretation) assert.ok(s.image, s.id + ': tolkning utan riktig bild');
+    for (const img of [s.image, s.interpretation].filter(Boolean)) {
+      assert.ok(existsSync(new URL('../' + img.file, import.meta.url)), img.file);
+      assert.ok(img.width > 0 && img.height > 0 && img.credit, img.file);
+      assert.equal(sources.get(img.source)?.license, img.license, img.file);
+      for (const lang of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(img.caption[lang]?.trim(), img.file + ': ' + lang);
+    }
+  }
+  assert.deepEqual(species.filter(s => s.interpretation).map(s => s.id), ['homo-floresiensis']);
 });

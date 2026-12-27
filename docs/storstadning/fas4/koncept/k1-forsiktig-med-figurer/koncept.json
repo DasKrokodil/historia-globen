@@ -1,0 +1,73 @@
+{
+ "nyckel": "k1-forsiktig-med-figurer",
+ "titel": "Dagens sajt, rensad, med scener",
+ "mening": "Samma glob, tidslinje och drag som i dag, men med ett enda första val (åtta teman), en synlig Sök-knapp, en startbild som visar mammuten och pyramiden samtidigt, källan under texten och figurerna och animationerna ute ur provläget.",
+ "det_vilda": "Scenerna (3D-figurer och animationer) blir synliga i vanliga sajten utan adress, och sajten börjar med samtidighet (pyramiden och mammutarna vid 2550 f.Kr.) i stället för en slumpad dag; allt annat är avskalat.",
+ "forsvinner": [
+  "Händelser-växeln",
+  "Lager-panelen med 22 lager",
+  "De 8 förvalen",
+  "De 22 teman som egen lista (blir de åtta)",
+  "De cirka 30 kategoriknapparna",
+  "Turknappen och turlistan (33 turer)",
+  "Menyn med 19 poster (blir 8)",
+  "Stegknapparna, hastighetsknappen, skalvalet och teckenraden",
+  "De 12 Visste du?-romberna på tidslinjen",
+  "Sök-flikarna och Ordna/Gruppera",
+  "Börja här, Dagens citat, Kom igång, Bjud på en kaffe",
+  "Platt karta, Gammal karta och Jämför två tider som ingångar (döljs)",
+  "Språknappen i toppraden (flyttad till Meny)",
+  "De 16 tidsåldersskinnen i faktarutan (ett faktakort)"
+ ],
+ "tryck": {
+  "hastings": 4,
+  "samtidighet": 0,
+  "tema": 2
+ },
+ "tryck_anmarkning": "Hastings 4 = Sök, skriv, träff, källänk (källraden syns efter 3). Samtidighet 0 tryck till texten (hemvyn), 2 tryck till källraderna per led. Tema 2 till aktivt tema. UPPMÄTT med skript i den här kopian; dagens 9/4/4 är lästa ur Domstolens underlag.",
+ "kontroller_start_mobil": 7,
+ "kontroller_start_dator": 13,
+ "fri_yta_procent": 58,
+ "fri_yta_anmarkning": "andel av 80 000 träffprov där globens canvas är överst, 400x800; p0 53,4 % i dag (läst)",
+ "mb": 13.26,
+ "mb_anmarkning": "okomprimerat, lokal server, tom cache, 300 resurser vid start (resursbufferten höjd; Chromiums standard 250 klipper räkningen); scener 61 filer 2,29 MB; efter Hastings och spelad scen 28,07 MB i 422 resurser; p0 10,77 MB",
+ "lanade_ideer": {
+  "S1_hemvy": "byggd enkelt (start 2550 f.Kr.)",
+  "F1_F2_scener": "appens egen motor påslagen; ruta med två scener ej byggd",
+  "K1_K2_kallrader": "K1 byggd, K2 bara sedd på Hastings (Om kalendern)",
+  "S6": "synlig knapp och Enter på handtag; långt tryck ej byggt"
+ },
+ "figurer_animationer": "På som standard i kopian (PROVLAGE=true, PA_PA_DEV animationer+figurer): stilla 3D-figurer på globen, knappen Visa tid och plats / Spela ögonblick i faktarutan, befintlig samtidighetsscen (Mohenjo-daro: Caral och Cheopspyramiden). Sett i bild, 0 konsolfel.",
+ "risker": [
+  "Scener som standard: +2,5 MB vid start (13,26 MB) och 28 MB efter en spelad scen; tung 3D på riktig telefon ej provad (programvaru-GL)",
+  "Källregistret 3,45 MB laddas när Visste du?-kortet öppnas på mobil, direkt på dator",
+  "Hemvyn är en förenkling: 'Samtidigt: alla teman' tar inte tillbaka dit, kameran mot Egypten döljer Wrangelön",
+  "86,5 % av händelserna har ingen scen, så knappen saknas oftast",
+  "Ny UI-text bara på svenska",
+  "Provläge som standard är DasKrokodils beslut och kräver historikerbatch",
+  "Laddvikten sjunker inte, ingen kod raderad",
+  "p0:s kända luckor gäller (lärarverktyg dolda, rymdbanornas not, översättning)"
+ ],
+ "ej_provat": [
+  "dagens väg till samtidighet i k1",
+  "tur och retur för tema i k1",
+  "K2 med disagreement-anteckning",
+  "långt tryck, ruta med två scener",
+  "andra språk, riktig mobil, skärmläsare, 200 % zoom, kontrast, reducerad rörelse",
+  "bildfrekvens"
+ ],
+ "bevis": [
+  "start-mobil.png",
+  "hastings-mobil.png",
+  "samtidighet-mobil.png",
+  "tema-mobil.png",
+  "figur-mobil.png",
+  "start-dator.png",
+  "hastings-dator.png"
+ ],
+ "extra_bevis": [
+  "tema-mobil-2-krig.png",
+  "figur-mobil-2-faktaruta.png",
+  "figur-mobil-3-samtidighet.png"
+ ]
+}

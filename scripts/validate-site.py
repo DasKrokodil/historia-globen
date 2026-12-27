@@ -45,6 +45,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 DIST = Path(sys.argv[1] if len(sys.argv) > 1 else 'dist').resolve()
+# Bara för tests/validate-schema-test.py (#4581): --hoppa=platser,genererat hoppar över de två långsamma stegen (8f och 10),
+# som de medvetna felen inte rör. Bygget (scripts/build-site.sh) och CI:s kontroll av dist/ anger aldrig flaggan.
+SKIP = {name for a in sys.argv[2:] if a.startswith('--hoppa=') for name in a.split('=', 1)[1].split(',')}
 ROOT = Path(__file__).resolve().parent.parent
 
 # Får aldrig publiceras. Mappar anges med / på slutet.
@@ -300,6 +303,24 @@ def turning_point_problems(event, src_ids):
     return found
 
 
+def led_to_problems(event, src_ids, starts):
+    """Följder (#927): den senare händelsen finns och börjar inte före den här, och varje källa står också i händelsens sources."""
+    found = []
+    where = f"data/events.json ({event.get('id', '?')}, ledTo)"
+    for item in event.get('ledTo') or []:
+        if not isinstance(item, dict):
+            continue
+        target = item.get('event')
+        if target not in starts:
+            found.append(f"{where}: händelsen {target} finns inte")
+        elif starts[target] < event.get('start', 0):
+            found.append(f"{where}: händelsen {target} börjar före den här")
+        for s in item.get('sources') or []:
+            if s not in src_ids or s not in (event.get('sources') or []):
+                found.append(f"{where}: källan {s} saknas i sources.json eller i händelsens sources")
+    return found
+
+
 AUDIO_MAX_BYTES = 110 * 1024  # "under cirka 100 kB per klipp" (beslut 2026-12-19, #2627)
 AUDIO_LICENSE_OK = re.compile(r'^(CC0|CC BY(?:-SA)? \d(?:\.\d)?(?: [A-Za-z]{2,3})?|Public domain|PD)\b', re.I)
 
@@ -353,6 +374,45 @@ def audio_problems(event, sources_by_id, audio_root=None):
     return found
 
 
+MUSIC_MAX_BYTES = 500 * 1024  # ett utdrag på högst 60 sekunder i 64 kbit/s
+
+
+def musik_problems(doc, sources_by_id, event_ids, audio_root=None):
+    """Provläget Musik (#4723): händelserna finns, inspelningens källa (filsidan) finns och har en tillåten
+    licens (PD, CC0, CC BY, CC BY-SA, aldrig NC eller ND), och ljudfilen finns och är inte för stor."""
+    found, seen = [], set()
+    for index, p in enumerate((doc or {}).get('pieces') or []):
+        if not isinstance(p, dict):
+            continue  # JSON Schema ger ett tydligare formfel.
+        where = f"data/musik.json ({p.get('id', f'[{index}]')})"
+        for key in [('id', p.get('id'))]:
+            if key in seen:
+                found.append(f'{where}: {key[0]} {key[1]} finns flera gånger')
+            seen.add(key)
+        for e in p.get('events') or []:
+            if e not in event_ids:
+                found.append(f'{where}: händelsen {e} finns inte i events.json')
+        for sid in p.get('sources') or []:
+            if sid not in sources_by_id:
+                found.append(f'{where}: källan {sid} finns inte i sources.json')
+        if not p.get('file'):
+            if not p.get('about') or not p.get('sources'):
+                found.append(f'{where}: ett stycke utan inspelning behöver about och sources')
+            continue
+        record = sources_by_id.get(p.get('source'))
+        lic = str((record or {}).get('license', '')).strip()
+        if record is None:
+            found.append(f"{where}: källan {p.get('source')} finns inte i sources.json")
+        elif not AUDIO_LICENSE_OK.match(lic) or re.search(r'\bNC\b|\bND\b|-NC|-ND|rights reserved', lic, re.I):
+            found.append(f'{where}: licensen {lic!r} är inte tillåten för musik (PD, CC0, CC BY, CC BY-SA)')
+        path = audio_root / str(p.get('file')) if audio_root is not None else None
+        if path is not None and not path.is_file():
+            found.append(f"{where}: {p.get('file')} saknas i dist/")
+        elif path is not None and path.stat().st_size > MUSIC_MAX_BYTES:
+            found.append(f"{where}: {p.get('file')} är över gränsen på cirka 500 kB")
+    return found
+
+
 HUMOR_FORBIDDEN_CATEGORIES = {'krig', 'halsa', 'katastrofer'}  # krig, sjukdom, död och katastrofer får aldrig en humorvariant (#924)
 
 
@@ -369,7 +429,9 @@ def humor_problems(doc, events_by_id):
     return found
 
 
-QUOTE_SHORT_MAX = 300  # tecken i original.text för rights short-quote (citaträtten, #566)
+QUOTE_SHORT_MAX = 300  # tecken i original.text för rights short-quote (citaträtten, #566); samma gränser i js/citat-rules.js
+QUOTE_SONG_MAX = 100  # låttexter (song) med short-quote, beslut 2026-12-24
+QUOTE_SONG_LINES = 2
 
 
 def perspektiv_problems(doc, src_ids, event_ids):
@@ -440,6 +502,12 @@ def citat_problems(doc, src_ids, event_ids):
         text = original.get('text')
         if q.get('rights') == 'short-quote' and isinstance(text, str) and len(text) > QUOTE_SHORT_MAX:
             found.append(f'{where}: ett kort citat (short-quote) får vara högst {QUOTE_SHORT_MAX} tecken, är {len(text)}')
+        if q.get('rights') == 'short-quote':
+            work = q.get('work').get('sv') if isinstance(q.get('work'), dict) else None
+            if q.get('song') is True and isinstance(text, str) and (len(text) > QUOTE_SONG_MAX or len(text.strip().splitlines()) > QUOTE_SONG_LINES):
+                found.append(f'{where}: ett kort citat ur en låttext får vara högst {QUOTE_SONG_LINES} rader och {QUOTE_SONG_MAX} tecken')
+            if q.get('song') is not True and isinstance(work, str) and re.search(r'\b(sång|låt)\b', work, re.I):
+                found.append(f'{where}: work säger sång eller låt, då krävs song: true')
         lang = original.get('lang')
         translation = q.get('translation')
         if isinstance(lang, str) and isinstance(translation, dict) and lang.split('-')[0] in translation:
@@ -447,6 +515,110 @@ def citat_problems(doc, src_ids, event_ids):
         attributed = q.get('attributed')
         if isinstance(attributed, dict) and q.get('review') == 'two-sources':
             found.append(f'{where}: ett tillskrivet citat kan inte ha two-sources')
+    return found
+
+
+def sprak_problems(doc, sources_by_id):
+    """Språkens historia (#4725): det som schemakontrollen inte kan uttrycka i data/sprak.json. Id är unika, språk och källor finns,
+    platserna ligger på jorden, åren går framåt, och ett år visas alltid med sin etikett (som bär "cirka")."""
+    found = []
+    doc = doc if isinstance(doc, dict) else {}
+    rows = {k: [x for x in doc.get(k) or [] if isinstance(x, dict)] for k in ('languages', 'links', 'meetings', 'isolates', 'dark')}
+    known = [x.get('id') for x in rows['languages']]
+    for kind, entries in rows.items():
+        keys = [x.get('id', x.get('language')) for x in entries]
+        for key in sorted({str(k) for k in keys if keys.count(k) > 1}):
+            found.append(f'data/sprak.json ({kind}): {key} finns flera gånger')
+        for x in entries:
+            where = f"data/sprak.json ({kind}: {x.get('id', x.get('language'))})"
+            for ref in ('language', 'from', 'to'):
+                if ref in x and x[ref] not in known:
+                    found.append(f'{where}: språket {x[ref]} finns inte')
+            parts = [p for p in x.get('parts') or [] if isinstance(p, dict)]
+            for s in [s for y in [x, *parts] for s in y.get('sources') or []]:
+                if s not in sources_by_id:
+                    found.append(f'{where}: källan {s} finns inte i sources.json')
+            for place in [y['place'] for y in [x, *parts] if 'place' in y]:
+                if not (isinstance(place, list) and len(place) == 2 and all(isinstance(n, (int, float)) for n in place) and abs(place[1]) <= 90):
+                    found.append(f'{where}: place ska vara [longitud, latitud]')
+            for a, b in (('textsFrom', 'textsTo'), ('yearFrom', 'yearTo')):
+                if x.get(a) is not None and x.get(b) is not None and x[a] > x[b]:
+                    found.append(f'{where}: {a} är senare än {b}')
+            if kind == 'languages':
+                silent = [k in x for k in ('silentFrom', 'silentTo', 'silentLabel')]
+                if any(silent) and not all(silent) or all(silent) and (x['silentFrom'] >= x['silentTo'] or x.get('spokenTo') is not None):
+                    found.append(f'{where}: silentFrom, silentTo och silentLabel hör ihop, går framåt och kräver att språket talas i dag')
+                for year in ('textsFrom', 'textsTo', 'spokenTo'):
+                    if (x.get(year) is None) != (f'{year}Label' not in x):
+                        found.append(f'{where}: {year} och {year}Label ska finnas tillsammans')
+    for ref in (doc.get('swedish') or {}).get('sources') or []:
+        if ref not in sources_by_id:
+            found.append(f'data/sprak.json (swedish): källan {ref} finns inte i sources.json')
+    return found
+
+
+ORD_AUDIO_LICENSE_OK = re.compile(r'^(CC0|CC BY \d(?:\.\d)?(?: [A-Za-z]{2,3})?|Public domain|PD)\b', re.I)  # snävare än händelsernas ljud: inte CC BY-SA
+
+
+def ord_problems(doc, sources_by_id, audio_root=None):
+    """Språklabbet (#4200): det som den lilla schemakontrollen inte kan uttrycka i data/ord.json. Grupperna finns och används,
+    ett lån pekar på en annan grupp, källorna finns, inget ord är ett utkast, och ljudet har tillåten licens och en fil."""
+    found = []
+    seen = set()
+    # Släktträdet (#4698): varje språk står på en enda gren, med källa, och varje ordform hör till ett språk i trädet
+    in_tree = []
+    for family in (doc or {}).get('tree') or []:
+        for branch in (family.get('branches') or []) if isinstance(family, dict) else []:
+            for language in (branch.get('languages') or []) if isinstance(branch, dict) else []:
+                in_tree.append(language.get('lang'))
+                if language.get('source') not in sources_by_id:
+                    found.append(f"data/ord.json (tree): källan {language.get('source')} finns inte i sources.json")
+    for lang in sorted({x for x in in_tree if in_tree.count(x) > 1}):
+        found.append(f'data/ord.json (tree): språket {lang} står på flera grenar')
+    for index, w in enumerate((doc or {}).get('words') or []):
+        if not isinstance(w, dict):
+            continue  # JSON Schema ger ett tydligare formfel.
+        where = f"data/ord.json ({w.get('id', f'[{index}]')})"
+        if w.get('id') in seen:
+            found.append(f'{where}: id finns flera gånger')
+        seen.add(w.get('id'))
+        if w.get('review') == 'draft':
+            found.append(f'{where}: draft får inte visas; lägg utkast i data/utkast/')
+        groups = [g for g in w.get('groups') or [] if isinstance(g, dict)]
+        forms = [f for f in w.get('forms') or [] if isinstance(f, dict)]
+        ids = [g.get('id') for g in groups]
+        if len(ids) != len(set(ids)):
+            found.append(f'{where}: samma grupp-id finns flera gånger')
+        langs = [f.get('lang') for f in forms]
+        if len(langs) != len(set(langs)):
+            found.append(f'{where}: samma språk finns flera gånger')
+        for lang in langs:
+            if lang not in in_tree:
+                found.append(f'{where}: språket {lang} saknas i tree')
+        for g in groups:
+            if g.get('id') not in {f.get('group') for f in forms}:
+                found.append(f"{where}: gruppen {g.get('id')} används inte av någon ordform")
+            if 'loanFrom' in g and (g['loanFrom'] not in ids or g['loanFrom'] == g.get('id')):
+                found.append(f"{where}: loanFrom {g['loanFrom']} ska vara en annan grupp i samma ord")
+            for s in g.get('sources') or []:
+                if s not in sources_by_id:
+                    found.append(f'{where}: källan {s} finns inte i sources.json')
+        for f in forms:
+            if f.get('group') not in ids:
+                found.append(f"{where}: gruppen {f.get('group')} finns inte")
+            audio = f.get('audio')
+            if not isinstance(audio, dict):
+                continue
+            record = sources_by_id.get(audio.get('source'))
+            if record is None:
+                found.append(f"{where}: ljudkällan {audio.get('source')} finns inte i sources.json")
+            elif not ORD_AUDIO_LICENSE_OK.match(str(record.get('license', '')).strip()):
+                found.append(f"{where}: licensen {record.get('license')!r} är inte tillåten för ordens uttal (public domain, CC0, CC BY)")
+            path = audio_root / str(audio.get('file')) if audio_root is not None else None
+            if path is not None and not path.is_file():
+                found.append(f"{where}: {audio.get('file')} saknas i dist/")
+            elif path is not None and path.stat().st_size > AUDIO_MAX_BYTES:
+                found.append(f"{where}: {audio.get('file')} är över gränsen på cirka 100 kB")
     return found
 
 
@@ -618,6 +790,13 @@ if _prov.returncode != 0:
     for _rad in _prov.stderr.strip().splitlines():
         err(_rad)
 
+# 2c. Provläget ?prova= (#4458): får bara vara påslaget i bygget för dev
+_prova = subprocess.run([sys.executable, '-I', str(ROOT / 'scripts' / 'provlage.py'), 'kontrollera', str(DIST)],
+                        capture_output=True, text=True)
+if _prova.returncode != 0:
+    for _rad in _prova.stderr.strip().splitlines():
+        err(_rad)
+
 # 3. JSON-syntax
 for p in sorted(DIST.rglob('*.json')):
     load(rel(p))
@@ -636,7 +815,7 @@ class Refs(HTMLParser):
 
 
 # Sidor utöver startsidan med egna ingångar: prototypen av affisch A (#2582), som har js/affisch-a.js som ingång
-PAGES = ['index.html', 'affisch-a.html']
+PAGES = ['index.html', 'affisch-a.html', 'spel.html']  # spel.html bara i dev-bygget (#472)
 for page in PAGES:
     if (DIST / page).is_file():
         parser = Refs()
@@ -673,7 +852,7 @@ for p in sorted(DIST.rglob('*.js')):
             err(f'{rel(p)}: importen {m.group(1) or m.group(2)} saknas')
         else:
             graph[rel(p)].append(rel(target))
-seen, todo = set(), ['js/main.js', 'js/affisch-a.js']
+seen, todo = set(), ['js/main.js', 'js/affisch-a.js', 'js/spel.js', 'js/start-vakt.js']  # start-vakt.js är ett vanligt skript i index.html (#5050)
 while todo:
     f = todo.pop()
     if f in seen or f not in graph:
@@ -681,7 +860,7 @@ while todo:
     seen.add(f)
     todo += graph[f]
 for f in sorted(set(graph) - seen):
-    err(f'{f} importeras inte från js/main.js eller js/affisch-a.js (onödig fil i dist/, eller saknas importen?)')
+    err(f'{f} importeras inte från js/main.js, js/affisch-a.js, js/spel.js eller index.html (onödig fil i dist/, eller saknas importen?)')
 
 # 6. Datafiler som laddas med getJSON('…'). Valfria filer (sidan klarar sig utan dem) får saknas: data/rymd.json (#1527)
 OPTIONAL_DATA = {'data/rymd.json', 'data/moments.json'}
@@ -801,8 +980,10 @@ for row, part in image_slices:
 # 8. Källor och fun facts
 sources = load('data/sources.json') or {'sources': []}
 src_ids = {s['id'] for s in sources['sources']}
+
 sources_by_id = {s['id']: s for s in sources['sources']}
 ev_ids = {e['id'] for e in events['events']}
+event_starts = {e['id']: e.get('start', 0) for e in events['events']}
 evidence_fields = {'summary', 'date', 'location', 'image', 'uncertainty'}
 for e in events['events']:
     # Hela platsen (#1674): scope "place" betyder att händelsen gäller hela den minsta platsen i data/platser.json som den ligger i,
@@ -823,6 +1004,8 @@ for e in events['events']:
     for problem in watch_problems(e['id'], e.get('watch'), watch_channel_ids):
         err(problem)
     for problem in perspective_problems(e, src_ids):
+        err(problem)
+    for problem in led_to_problems(e, src_ids, event_starts):
         err(problem)
     for problem in turning_point_problems(e, src_ids):
         err(problem)
@@ -922,16 +1105,73 @@ if space:
 moments = load('data/moments.json') if (DIST / 'data/moments.json').is_file() else None  # valfri: utan filen finns ingen knapp Spela ögonblick
 if moments:
     seen_moments = set()
+    tracks_used = set()
     events_by_id = {e.get('id'): e for e in events['events']}
     for m in moments.get('moments', []):
         mid = m.get('event')
-        if mid in seen_moments:
-            err(f'data/moments.json: händelsen {mid} har flera ögonblick')
-        seen_moments.add(mid)
+        if (mid, m.get('type')) in seen_moments:
+            err(f'data/moments.json: händelsen {mid} har flera ögonblick av samma typ')
+        seen_moments.add((mid, m.get('type')))
         if mid not in ev_ids:
             err(f'data/moments.json: händelsen {mid} finns inte i events.json')
         elif not isinstance((events_by_id.get(mid) or {}).get('location', {}).get('coordinates'), list):
             err(f'data/moments.json: händelsen {mid} saknar punkt (location) att rita ögonblicket på')
+        if 'from' in m and not isinstance((events_by_id.get(m['from']) or {}).get('location', {}).get('coordinates'), list):
+            err(f'data/moments.json: händelsen {mid} hämtar platsen från {m["from"]}, som saknas i events.json eller saknar punkt')
+        # Animationer (#4739): fakta med källor, till skillnad från ringen och raketen
+        extra = ('scene', 'review', 'sources', 'caption', 'steps')
+        if m.get('type') != 'animation':
+            if any(k in m for k in (*extra, 'track', 'tragedy', 'events')) or m.get('duration', 0) > 4000:
+                err(f'data/moments.json: {mid} ({m.get("type")}) har fält eller en längd som bara typen animation får ha')
+            continue
+        if missing := [k for k in extra if k not in m]:
+            err(f'data/moments.json: animationen {mid} saknar {", ".join(missing)}')
+        # Mätvärdena ligger i en egen fil (data/animationer/) som hämtas när animationen spelas
+        track = {}
+        if tfil := m.get('track'):
+            tracks_used.add(tfil)
+            if exists(tfil, f'data/moments.json ({mid}, track)') and (track := load(tfil) or {}):
+                validate_schema_file(tfil, track, 'animation-track.schema.json')
+        for sid in [*m.get('sources', []), *([track['source']] if 'source' in track else [])]:
+            if sid not in src_ids:
+                err(f'data/moments.json: animationen {mid} har källan {sid}, som inte finns i sources.json')
+        if 'source' in track and track['source'] not in m.get('sources', []):
+            err(f'data/moments.json: animationen {mid} visar inte källan till track ({track["source"]}) i sources')
+        ats = [s.get('at', 0) for s in m.get('steps', [])]
+        if ats and (ats[0] != 0 or ats != sorted(set(ats)) or ats[-1] > m.get('duration', 0)):
+            err(f'data/moments.json: animationen {mid}: stegens at ska börja på 0, stiga och rymmas i duration')
+        # Scenerna serie och samtidighet: händelserna finns, står i årsordning, har varsin skylt och tänds medan klockan går
+        serie = m.get('events', [])
+        if (m.get('scene') in ('serie', 'samtidighet')) != bool(serie):
+            err(f'data/moments.json: animationen {mid}: events hör till scenerna serie och samtidighet')
+        if m.get('duration', 0) > (45000 if m.get('scene') in ('slagfalt', 'sjoslag') else 30000) and m.get('scene') != 'rutt':
+            err(f'data/moments.json: animationen {mid}: bara en rutt får vara längre än 30 000 millisekunder (#4901), och ett slag i scenerna slagfalt och sjoslag högst 45 000 (#4925)')
+        if m.get('duration', 0) > 20000 and not (serie or m.get('scene') == 'rutt' or m.get('scene') == 'minne' or m.get('tragedy')):
+            err(f'data/moments.json: animationen {mid}: bara en rutt, en serie eller samtidighet, en stilla scen eller en katastrof får vara längre än 20 000 millisekunder')
+        if serie:
+            starts = [(events_by_id.get(i) or {}).get('start') for i in serie]
+            if None in starts or any(not isinstance((events_by_id.get(i) or {}).get('location', {}).get('coordinates'), list) for i in serie):
+                err(f'data/moments.json: serien {mid} har en händelse som saknas i events.json eller saknar punkt')
+            elif starts != sorted(starts) or len(set(serie)) != len(serie) or mid not in serie:
+                err(f'data/moments.json: serien {mid}: events ska stå i årsordning, utan dubbletter, och innehålla händelsen själv')
+            if any((events_by_id.get(i) or {}).get('review') not in ('source-checked', 'two-sources') for i in serie):
+                err(f'data/moments.json: serien {mid} har en händelse som inte är källkontrollerad')
+            if [l.get('event') for l in track.get('labels', [])] != serie:
+                err(f'data/moments.json: serien {mid}: labels i track ska ha samma händelser i samma ordning som events')
+            years = track.get('years', [])
+            if years != sorted(years) or any(b[1] < a[1] for a, b in zip(years, years[1:])) or (years and years[-1][0] > m.get('duration', 0)):
+                err(f'data/moments.json: serien {mid}: years i track ska stiga och rymmas i duration')
+            # Samtidighet: tiden går lika fort hela vägen, och varje händelse pågår någon gång i fönstret
+            if m.get('scene') == 'samtidighet' and (len(years) != 2 or any(not (events_by_id.get(i) or {}).get('start', years[1][1] + 1) <= years[1][1] or (events_by_id[i].get('end', events_by_id[i]['start']) < years[0][1]) for i in serie)):
+                err(f'data/moments.json: samtidigheten {mid}: years ska ha två hållpunkter, och varje händelse ska pågå någon gång i fönstret')
+        for s in m.get('steps', []):
+            if 'event' in s and not isinstance((events_by_id.get(s['event']) or {}).get('location', {}).get('coordinates'), list):
+                err(f'data/moments.json: animationen {mid} märker ut {s["event"]}, som saknas i events.json eller saknar punkt')
+        if any(len(r) != len(track.get('columns', [])) for r in track.get('rows', [])):
+            err(f'data/moments.json: animationen {mid}: en rad i track har inte lika många tal som columns')
+    for p in sorted((ROOT / 'data/animationer').glob('*.json')):
+        if f'data/animationer/{p.name}' not in tracks_used:
+            err(f'data/animationer/{p.name}: används inte av någon animation i data/moments.json')
     # Schematiska färder (#2607): händelsen finns, varje källa finns, ett steg har en unik id och en tid i stigande ordning
     seen_journeys = set()
     for jn in moments.get('journeys', []):
@@ -1056,6 +1296,8 @@ if orbits:
         if oid in seen_orbits:
             err(f'data/rymd-banor.json: id {oid} förekommer flera gånger')
         seen_orbits.add(oid)
+        if o.get('event') is not None and o['event'] not in ev_ids:
+            err(f"data/rymd-banor.json ({oid}): händelsen {o['event']} finns inte i events.json")
         own = set(o.get('sources', []))
         for s in own:
             if s not in src_ids:
@@ -1077,6 +1319,24 @@ quotes = load('data/citat.json')
 if quotes is not None:
     validate_schema_file('data/citat.json', quotes, 'citat.schema.json')
     for problem in citat_problems(quotes, src_ids, ev_ids):
+        err(problem)
+# Språklabbet (#4200): data/ord.json läses av js/sprakbord.js i provläget ?prova=sprakbord
+words_doc = load('data/ord.json')
+if words_doc is not None:
+    validate_schema_file('data/ord.json', words_doc, 'ord.schema.json')
+    for problem in ord_problems(words_doc, sources_by_id, DIST):
+        err(problem)
+# Provläget Musik (#4723): data/musik.json läses av js/musik.js bara med ?prova=musik
+music_doc = load('data/musik.json')
+if music_doc is not None:
+    validate_schema_file('data/musik.json', music_doc, 'musik.schema.json')
+    for problem in musik_problems(music_doc, sources_by_id, ev_ids, DIST):
+        err(problem)
+# Språkens historia (#4725): data/sprak.json läses av js/sprakhistoria.js i provläget ?prova=sprakhistoria
+languages_doc = load('data/sprak.json')
+if languages_doc is not None:
+    validate_schema_file('data/sprak.json', languages_doc, 'sprak.schema.json')
+    for problem in sprak_problems(languages_doc, sources_by_id):
         err(problem)
 # Humorläget (#924, #2623): data/humor/humor.json läses av js/ui/humor.js bara när besökaren har slagit på humor
 humor_doc = load('data/humor/humor.json')
@@ -1241,6 +1501,11 @@ if misc_path.is_file():
             for s in m.get('sources', []):
                 if s not in src_ids:
                     err(f'data/missuppfattningar.json ({mid}): källan {s} finns inte i sources.json')
+            # Bilderna i Myten och källorna (#4977) ska följa med i bygget
+            for sida in ('myth', 'sources'):
+                bild = ((m.get('compare') or {}).get(sida) or {}).get('image', {}).get('file')
+                if bild and not (DIST / bild).is_file():
+                    err(f'data/missuppfattningar.json ({mid}): bilden {bild} saknas i bygget')
 
 # 8c2. Quizets tidsfrågor (#846): varje fråga pekar på händelser som finns, med rätt antal för sin sort.
 quiz_path = ROOT / 'data' / 'quiz.json'
@@ -1251,6 +1516,10 @@ if quiz_path.is_file():
         quiz = None
         err(f'data/quiz.json: går inte att läsa ({e})')
     if quiz is not None:
+        validate_schema_file('data/quiz.json', quiz, 'quiz.schema.json')
+        ute = set(quiz.get('exclude', []))
+        for i in sorted(ute - set(ev_ids)):
+            err(f'data/quiz.json (exclude): händelsen {i} finns inte i events.json')
         seen = set()
         for q in quiz.get('questions', []):
             qid = q.get('id', '?')
@@ -1267,6 +1536,8 @@ if quiz_path.is_file():
             for i in q.get('events', []):
                 if i not in ev_ids:
                     err(f'data/quiz.json ({qid}): händelsen {i} finns inte i events.json')
+                if i in ute:
+                    err(f'data/quiz.json ({qid}): händelsen {i} står i exclude och får inte användas i quizet')
             if 'minGap' in q:
                 mg = q['minGap']
                 if q.get('kind') not in ('first', 'order') or not isinstance(mg, int) or isinstance(mg, bool) or not 2 <= mg <= 49:
@@ -1330,6 +1601,25 @@ if geo_path.is_file():
             for problem in geologi_ics.kontrollera_skala(geo):
                 err(f'data/geologi.json: {problem}')
 
+# 8d2b. Förklaringarna av tidsåldrarna (#4677): en per enhet i tidsskalan, på alla fem språk, källkontrollerad och med källor som finns
+words_path = ROOT / 'data' / 'geologi-forklaringar.json'
+if words_path.is_file() and geo_path.is_file():
+    try:
+        words, unit_ids = json.loads(words_path.read_text(encoding='utf-8'))['units'], {u['id'] for u in json.loads(geo_path.read_text(encoding='utf-8'))['units']}
+    except (ValueError, KeyError, TypeError) as e:
+        err(f'data/geologi-forklaringar.json: går inte att läsa ({e!r})')
+    else:
+        for uid in sorted(unit_ids ^ set(words)):
+            err(f'data/geologi-forklaringar.json: {uid} finns inte i både förklaringarna och data/geologi.json')
+        for uid, w in words.items():
+            if any(not str(w.get('text', {}).get(lang, '')).strip() for lang in ('sv', 'en', 'de', 'es', 'fr')):
+                err(f'data/geologi-forklaringar.json ({uid}): text saknas på något språk')
+            if w.get('review') not in ('source-checked', 'two-sources') or not w.get('sources'):
+                err(f'data/geologi-forklaringar.json ({uid}): inte källkontrollerad eller utan källa')
+            for src in w.get('sources', []):
+                if src not in src_ids:
+                    err(f'data/geologi-forklaringar.json ({uid}): källan {src} finns inte i sources.json')
+
 # 8d3. Händelser och släkten i jordens historia (#3773, #53): data/jordens/*.json läses inte av appen än och publiceras inte;
 # de kontrolleras ur repot mot schemas/jordens-historia.schema.json. Spannet är Ma (äldst före yngst) och gäller samma tabellversion
 # som data/geologi.json; varje källa finns i sources.json och ett id förekommer bara en gång per fil.
@@ -1356,6 +1646,15 @@ for jp in sorted((ROOT / 'data' / 'jordens').glob('*.json')):
         for src in it.get('sources', []):
             if src not in src_ids:
                 err(f'{jrel} ({iid}): källan {src} finns inte i sources.json')
+        img = it.get('image')
+        if img is not None:
+            if not (ROOT / str(img.get('file', ''))).is_file():
+                err(f'{jrel} ({iid}): bildfilen {img.get("file")} finns inte')
+            if img.get('source') not in src_ids:
+                err(f'{jrel} ({iid}): bildkällan {img.get("source")} finns inte i sources.json')
+            for fält in ('kind', 'caption', 'credit', 'license'):
+                if not img.get(fält):
+                    err(f'{jrel} ({iid}): image.{fält} saknas')
 
 # 8e. Teman (#398): filen publiceras (scripts/build-site.sh) och Fokus läser den. Ett tema är ett urval av befintliga
 # händelser; regler och format står i docs/datamodell.md (teman.json). Varningar stoppar inte bygget.
@@ -1509,7 +1808,7 @@ def country_warnings(inside):
 
 # 8f. Platser (#579): kurerade kort om platsers historia med dagens gräns som kontur. Händelserna ligger inom gränsen
 # (räknas vid körning i js/place-geo.js), så här kontrolleras källor, gräns och att det finns något att visa.
-if places_doc is not None:
+if places_doc is not None and 'platser' not in SKIP:
     validate_schema_file('data/platser.json', places_doc, 'platser.schema.json')
     # partOf är landets id (#1947, beslut 2026-11-18): landet finns, är ett land, har nameIn (frasen på kortet) och pekar inte vidare
     places_by_id = {p.get('id'): p for p in places_doc.get('places', [])}
@@ -1721,8 +2020,10 @@ if places_doc is not None:
                 err(f"{where}: includeEvents: {eid} står i flera länders lista ({', '.join(owners)}); en händelse hör till ett land (#2333)")
         listed = set(listed)
         # Som linkIncludeEvents i js/place-geo.js: händelser som ett annat land (som får visas) listar räknas inte till det här landet
-        claimed = {eid for q in places_doc.get('places', []) if q is not pl and q.get('type') == 'country' and q.get('review') in VISIBLE
-                   for eid in q.get('includeEvents', [])} if pl.get('type') == 'country' else set()
+        # En region räknas som sitt land (#4768)
+        own_id = pl.get('partOf') if pl.get('type') == 'region' else pl.get('id')
+        claimed = {eid for q in places_doc.get('places', []) if q.get('id') != own_id and q.get('type') == 'country' and q.get('review') in VISIBLE
+                   for eid in q.get('includeEvents', [])} if own_id and pl.get('type') in ('country', 'region') else set()
         # Som _siblings i js/place-geo.js (#1847): ett landskaps syskon är de andra landskapen med samma partOf; land i ett syskon tas inte via marginalen
         sib_polys = []
         for q in (places_doc.get('places', []) if pl.get('type') == 'landskap' else []):
@@ -1898,7 +2199,7 @@ for e in events['events']:
 TOOL = ROOT / 'tools' / 'dela_data.py'
 if not TOOL.is_file():
     err(f'{TOOL} saknas: data/events.json och de uppdelade filerna i data/genererat/ kan inte kontrolleras')
-elif (ROOT / 'data/empires/index.json').is_file():
+elif 'genererat' not in SKIP and (ROOT / 'data/empires/index.json').is_file():
     import importlib.util
     spec = importlib.util.spec_from_file_location('dela_data', TOOL)
     dela_data = importlib.util.module_from_spec(spec)
@@ -1944,6 +2245,41 @@ if exists('data/version.json', 'Versionsuppgifter'):
             err('data/version.json: releases ska vara en HTTPS-länk')
     elif version_data is not None:
         err('data/version.json: roten ska vara ett objekt')
+
+# 13. Ämnen (#5054): data/amnen.json följer schemat, varje kategori i js/model.js ligger i exakt ett ämne,
+# alla synliga händelser täcks, texterna finns på alla fem språk och lagren finns i data/vyer.json.
+amnen_doc = load('data/amnen.json') if (DIST / 'data/amnen.json').is_file() else None
+if amnen_doc is not None:
+    validate_schema_file('data/amnen.json', amnen_doc, 'amnen.schema.json')
+    model_src = (DIST / 'js/model.js').read_text(encoding='utf-8') if (DIST / 'js/model.js').is_file() else ''
+    all_cats = re.findall(r"\{ id: '(\w+)',\s+name: \{", model_src)
+    if not all_cats:
+        err('js/model.js: hittar inte CATEGORIES (ändrad kod? uppdatera validate-site.py)')
+    views_for_amnen = load('data/vyer.json') if (DIST / 'data/vyer.json').is_file() else {}
+    known_layers = {l for v in (views_for_amnen or {}).get('views', []) for l in v.get('layers', [])}
+    cat_owner = {}
+    seen_amnen = set()
+    for a in amnen_doc.get('amnen', []) if isinstance(amnen_doc, dict) else []:
+        aid = a.get('id', '?')
+        where = f'data/amnen.json ({aid})'
+        if aid in seen_amnen:
+            err(f'{where}: id finns två gånger')
+        seen_amnen.add(aid)
+        for c in a.get('kategorier', []):
+            if all_cats and c not in all_cats:
+                err(f'{where}: kategorin {c} finns inte i js/model.js')
+            elif c in cat_owner:
+                err(f'{where}: kategorin {c} ligger redan i ämnet {cat_owner[c]}')
+            cat_owner.setdefault(c, aid)
+        for l in a.get('lager', []):
+            if known_layers and l not in known_layers:
+                err(f'{where}: lagret {l} finns inte i data/vyer.json')
+    for c in all_cats:
+        if c not in cat_owner:
+            err(f'data/amnen.json: kategorin {c} ligger inte i något ämne')
+    for e in events['events']:
+        if e.get('review') != 'draft' and e.get('category') not in cat_owner:
+            err(f"data/amnen.json: händelsen {e.get('id')} (kategori {e.get('category')}) täcks inte av något ämne")
 
 if errors:
     print(f'validate-site: {len(errors)} fel', file=sys.stderr)

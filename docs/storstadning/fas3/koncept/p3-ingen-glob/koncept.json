@@ -1,0 +1,42 @@
+{
+ "nyckel": "p3-ingen-glob",
+ "titel": "Världsremsan",
+ "mening": "Välj ett tema; sidan blir en lodrät remsa av ögonblick där varje kort visar hela världen, en rad per världsdel, vid samma år.",
+ "det_vilda": "Ögonblicket kan lyssnas på: varje världsdel är en tonhöjd, varje händelse i tidsfönstret en ton och mitten är nu, så att samtidighet blir ett ackord (provat att det kör, ej provat med öra). Dessutom ingen karta alls i huvudvyn: geografin är fem rader.",
+ "forsvinner": [
+  "Globen som huvudvy (three.js, 4096x2048-canvas, 3D-markörer, bågar, regionvyn)",
+  "Dra-i-tiden-reglaget, de två tidsreglagen, tidsintervallet, uppspelningen och Hoppa till år-rutan",
+  "Lager-panelen (22 lager) och Behåll mina lager",
+  "De 8 förvalen",
+  "De 22 teman som egen lista och de cirka 30 kategoriknapparna (blir 9 poster plus en hopfälld rad)",
+  "Turerna (33) som toppknapp och egen lista",
+  "Hela hamburgermenyn Meny med gruppen Visa och de elva Sök-flikarna",
+  "Platt vy och affischen",
+  "Meanwhile/Samtidigt som eget läge, fokusläget för korta krig, Jämför två tider och Gammal karta (och kraschen F-01)",
+  "Startkortet Start here, Kom igång-introt, Did-you-know-fliken och Dagens citat",
+  "Lektionsläget, Quiz, Dagens fråga, Samtidighetsjakten, lärarruta, utskrift och QR",
+  "De 26 provlägena, animationerna och 3D-figurerna",
+  "Rikena som områden på karta och bildlagren",
+  "Fem språk i prototypen (bara svenska är byggt)"
+ ],
+ "tryck": {
+  "hastings": 3,
+  "samtidighet": 2,
+  "tema": 2
+ },
+ "kontroller_start_mobil": 4,
+ "fri_yta_procent": 82.8,
+ "mb": 6.15,
+ "risker": [
+  "Globen i produktens namn och idé ersätts; bör prövas som ett av två lägen, inte som ersättning",
+  "Mekaniskt urval av 40 ögonblick per tema tappar kända händelser (Hastings är inte med i Krig, uppmätt); en historiker måste kurera",
+  "Regionreglerna är grova (egeiska öarna, Kaukasus, västra Papua fel); en rad väljer en händelse per världsdel, inte den viktigaste",
+  "Rikena som områden och bildlagren försvinner, den dyraste förlusten i en produkt om platser",
+  "Lärare förlorar lektionsläge, utskrift och QR",
+  "En lång sida: ca 31 900 px på mobil per tema, utan översikt",
+  "6 MB okomprimerad första laddning (sources.json 3,45 MB), ej provad på riktig telefon eller 3G",
+  "Bara svenska byggt; ca 30 UI-strängar i fyra språk återstår",
+  "Lyssna är inte hört i örat och kan vara en gimmick",
+  "Gruppering av de 15 kategorierna i 8 är mitt förslag och kräver DasKrokodils ok; inget användartest, ingen historiker har prövat det"
+ ]
+}

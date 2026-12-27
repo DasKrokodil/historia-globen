@@ -551,6 +551,38 @@
       "geometry": {"type": "MultiPolygon", "coordinates": [
         [[[-106.5,26.5],[-97.3,26.5],[-97.3,28.3],[-95.5,28.8],[-96.5,31],[-96.5,35],[-96,39],[-95.5,42.5],[-94,46],[-106.5,46],[-106.5,26.5]]]
       ]}
+    },
+    {
+      "id": "kongo-angola-1657",
+      "from": 1657,
+      "level": 0.5,
+      "sources": ["loc-blaeu-visscher-africa-1657"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Willem Blaeus väggkarta över Afrika, utgiven av Nicolaes Visscher i Amsterdam omkring 1657 (Library of Congress sätter frågetecken för året), återger Kongo och Angola med många ortnamn, landskap som Pango, Batta och Pemba och floderna Zaire och Caanza. Ytan har halv dimma (nivå 0,5, grovt känd), eftersom flodernas lopp inåt landet är osäkra; den är ingen gräns. Den säger inget om vad de folk som bodde där kände till.",
+        "en": "Interpretation of European cartography: Willem Blaeu’s wall map of Africa, published by Nicolaes Visscher in Amsterdam around 1657 (the Library of Congress puts a question mark after the year), shows Kongo and Angola with many place names, provinces such as Pango, Batta and Pemba and the rivers Zaire and Caanza. The area has half fog (level 0.5, roughly known), because the courses of the rivers inland are uncertain; it is not a border. It says nothing about what the peoples who lived there knew.",
+        "de": "Deutung europäischer Kartografie: Willem Blaeus Wandkarte von Afrika, um 1657 von Nicolaes Visscher in Amsterdam herausgegeben (die Library of Congress versieht das Jahr mit einem Fragezeichen), zeigt Kongo und Angola mit vielen Ortsnamen, Landschaften wie Pango, Batta und Pemba und den Flüssen Zaire und Caanza. Das Gebiet hat halben Nebel (Stufe 0,5, grob bekannt), weil der Lauf der Flüsse im Binnenland unsicher ist; es ist keine Grenze. Die Karte sagt nichts darüber, was die dort lebenden Völker wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa mural de África de Willem Blaeu, publicado por Nicolaes Visscher en Ámsterdam hacia 1657 (la Library of Congress pone un signo de interrogación tras el año), muestra el Congo y Angola con muchos topónimos, provincias como Pango, Batta y Pemba y los ríos Zaire y Caanza. La zona tiene media niebla (nivel 0,5, conocida a grandes rasgos), porque el curso de los ríos hacia el interior es incierto; no es una frontera. No dice nada sobre lo que sabían los pueblos que vivían allí.",
+        "fr": "Interprétation de la cartographie européenne : la carte murale de l’Afrique de Willem Blaeu, publiée par Nicolaes Visscher à Amsterdam vers 1657 (la Library of Congress met un point d’interrogation après l’année), montre le Kongo et l’Angola avec de nombreux noms de lieux, des provinces comme Pango, Batta et Pemba et les fleuves Zaire et Caanza. La zone a un demi-brouillard (niveau 0,5, connue dans les grandes lignes), car le cours des fleuves vers l’intérieur est incertain ; ce n’est pas une frontière. Elle ne dit rien de ce que savaient les peuples qui y vivaient."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[11.5,-4],[15,-4],[17.5,-5],[17.5,-10],[16.5,-12.5],[13.3,-12.5],[13,-9],[12,-6],[11.5,-4]]]
+      ]}
+    },
+    {
+      "id": "sodra-afrika-inland-1657",
+      "from": 1657,
+      "level": 0.3,
+      "sources": ["loc-blaeu-visscher-africa-1657"],
+      "note": {
+        "sv": "Tolkning av europeisk kartografi: Willem Blaeus väggkarta över Afrika, utgiven av Nicolaes Visscher i Amsterdam omkring 1657, skriver Monomotapa över södra Afrikas inland, med Butua, orten Zimbaos, floden Cuama och en guldgruva vid Manica. Mycket är spekulativt: berg och floder ligger fel, och i en stor sjö längre norrut sägs tritoner och sirener bo. Dimman är därför bara lite tunnare (nivå 0,3, otillräckligt belagd), och Kongobäckenet lämnas i dimma. Ytan är ingen gräns och säger inget om vad de folk som bodde där kände till.",
+        "en": "Interpretation of European cartography: Willem Blaeu’s wall map of Africa, published by Nicolaes Visscher in Amsterdam around 1657, writes Monomotapa across the interior of southern Africa, with Butua, the place Zimbaos, the river Cuama and a gold mine at Manica. Much is speculative: mountains and rivers are misplaced, and tritons and sirens are said to live in a large lake further north. The fog is therefore only slightly thinner (level 0.3, insufficiently attested), and the Congo Basin is left in fog. The area is not a border and says nothing about what the peoples who lived there knew.",
+        "de": "Deutung europäischer Kartografie: Willem Blaeus Wandkarte von Afrika, um 1657 von Nicolaes Visscher in Amsterdam herausgegeben, schreibt Monomotapa über das Binnenland des südlichen Afrika, mit Butua, dem Ort Zimbaos, dem Fluss Cuama und einer Goldmine bei Manica. Vieles ist spekulativ: Berge und Flüsse liegen falsch, und in einem großen See weiter nördlich sollen Tritonen und Sirenen leben. Der Nebel ist daher nur wenig dünner (Stufe 0,3, unzureichend belegt), und das Kongobecken bleibt im Nebel. Das Gebiet ist keine Grenze und sagt nichts darüber, was die dort lebenden Völker wussten.",
+        "es": "Interpretación de la cartografía europea: el mapa mural de África de Willem Blaeu, publicado por Nicolaes Visscher en Ámsterdam hacia 1657, escribe Monomotapa sobre el interior del África austral, con Butua, el lugar de Zimbaos, el río Cuama y una mina de oro en Manica. Mucho es especulativo: montañas y ríos están mal situados, y se dice que en un gran lago más al norte viven tritones y sirenas. Por eso la niebla es solo un poco más tenue (nivel 0,3, insuficientemente documentada), y la cuenca del Congo queda en la niebla. La zona no es una frontera y no dice nada sobre lo que sabían los pueblos que vivían allí.",
+        "fr": "Interprétation de la cartographie européenne : la carte murale de l’Afrique de Willem Blaeu, publiée par Nicolaes Visscher à Amsterdam vers 1657, inscrit Monomotapa sur l’intérieur de l’Afrique australe, avec Butua, le lieu de Zimbaos, le fleuve Cuama et une mine d’or à Manica. Beaucoup est spéculatif : montagnes et fleuves sont mal placés, et des tritons et des sirènes vivraient dans un grand lac plus au nord. Le brouillard n’est donc qu’un peu plus mince (niveau 0,3, insuffisamment attesté), et le bassin du Congo reste dans le brouillard. La zone n’est pas une frontière et ne dit rien de ce que savaient les peuples qui y vivaient."
+      },
+      "geometry": {"type": "MultiPolygon", "coordinates": [
+        [[[18,-17],[24,-15],[30,-14.5],[35,-15],[36,-18],[34.5,-21],[34,-25],[31,-29],[27,-31.5],[21,-31.5],[18.5,-28],[17.5,-22],[18,-17]]]
+      ]}
     }
   ],
   "fog": {

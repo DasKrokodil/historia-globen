@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Prov för tools/hamta_lokalt.py och --lokal-mapp i tools/bild_hamta.py. Inget nätverk används: transporten är falsk
 och sömnen är falsk, så 429, Retry-After, omförsök och stopp går att prova utan väntetid. git-delen provas i en tillfällig kopia."""
+import contextlib
 import importlib.util
 import io
 import json
@@ -9,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.parse
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -664,6 +666,32 @@ def bildsok():
         finally:
             os.environ.pop('HISTORIA_GLOBEN_PROV_UT', None)
 
+        # Upptagen sökmotor (#4981): bara de stoppade söks om, med väntan mellan varven, och det som ändå stoppas rapporteras
+        os.environ['HISTORIA_GLOBEN_PROV_UT'] = tmp
+        ladda_modul, hl.bildkandidater_modul = hl.bildkandidater_modul, lambda: bk  # samma modul som klienten, som i skarp drift
+        try:
+            upptagen = {'pa': True}
+
+            def trog(url):
+                if upptagen['pa'] and 'generator=search' in url:
+                    return {'error': {'code': 'cirrussearch-too-busy-error', 'info': 'too busy'}}
+                return opener(url)
+
+            def vila(s):
+                sov.append(s)
+                if len(sov) == 2:
+                    upptagen['pa'] = False
+            sov = []
+            kl = bk.Klient(opener=trog, sleep=lambda s: None, log=lambda m: None)
+            check(hl.bildsok_sok_alla(h, 'tema', om=True, rot=rot, klient=kl, logg=lambda *_: None, sleep=vila) == [] and sov == list(hl.BILDSOK_OMTAG[:2]),
+                  f'bildsok: en upptagen sökmotor väntas ut: {sov}')
+            upptagen['pa'], sov = True, [0, 0, 0]
+            check(hl.bildsok_sok_alla(h, 'tema', om=True, rot=rot, klient=kl, logg=lambda *_: None, sleep=vila) == ['a', 'b'], 'bildsok: det som ändå stoppas returneras')
+            hl.bildsok_sok(h, 'tema', rot, klient=klient, logg=lambda *_: None)
+        finally:
+            hl.bildkandidater_modul = ladda_modul
+            os.environ.pop('HISTORIA_GLOBEN_PROV_UT', None)
+
         # Kandidaterna som hämtas: bara de sökta händelsernas, aldrig avvisade
         ref = hl.bildkandidater(rot, ids={'a', 'b'}, per_handelse=1)  # en fil hämtas en gång: båda händelserna får samma två kandidater i provet
         check(ref and {p['id'] for p in ref} == {'a', 'b'} and all(p['ref'] not in ('File:Slag NC.jpg', 'File:Slag GFDL.jpg') for p in ref),
@@ -984,6 +1012,28 @@ def jordens_arter():
             check('inga släkten' in str(e), f'arter: tom lista ger fel: {e}')
     check('--jordens-arter' in hl.__doc__, 'arter: lägesraden finns i hjälptexten')
     prov_allt_kvar()
+    prov_ljud_i_urls()
+
+
+def prov_ljud_i_urls():
+    """#4666: en --urls-lista (hamta-kvar) med ljudfiler och en API-fråga, utan --original."""
+    api = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=File%3AA.ogg'
+    check(hl.ar_api_fraga(api), 'ljud: en API-fråga känns igen')
+    for url in ('https://example.com/w/api.php?format=json', 'https://commons.wikimedia.org/wiki/A?format=json',
+                'https://commons.wikimedia.org/w/api.php?action=query'):
+        check(not hl.ar_api_fraga(url), f'ljud: {url} är ingen JSON-fråga')
+    ogg = b'OggS' + b'0' * 100
+    original = hl.filepath_url('File:A.ogg')
+    with tempfile.TemporaryDirectory() as tmp:
+        lista = Path(tmp) / 'l.txt'
+        lista.write_text(f'{api}\tlicenser.json\nFile:A.ogg\ta-sv.ogg\nFile:B.ogg\tb-sv.ogg\n', encoding='utf-8')
+        h, t, _ = hamtare({api: (200, {}, b'{"query": {}}'), original: (200, {}, ogg), hl.filepath_url('File:B.ogg'): (200, {}, PNG)})
+        index = hl.kor(hl.las_urls(lista), Path(tmp) / 'ut', h, paus=0, logg=lambda *a: None)
+        filer = {f['ref']: f for f in index['filer']}
+        check(filer[api].get('fil') == 'licenser.json', f'ljud: API-svaret sparas som JSON: {filer[api]}')
+        check(filer['File:A.ogg'].get('fil') == 'a-sv.ogg', f'ljud: ljudfilen sparas: {filer["File:A.ogg"]}')
+        check(filer['File:B.ogg']['status'] == 'ej hämtad', 'ljud: en bild i stället för ljud räknas inte som hämtad')
+        check(not any('width=' in u for u, _ in t.anrop), 'ljud: ljud hämtas aldrig som miniatyr')
 
 
 def prov_allt_kvar():
@@ -1003,7 +1053,24 @@ def prov_allt_kvar():
         (rot / hl.ALLT_KVAR_MAPP / 'README.md').write_text('inte en lista', encoding='utf-8')
         steg = hl.allt_kvar_steg(rot)
         check(len(steg) == len(fasta) + 1, 'allt-kvar: bara *.txt räknas')
+        (rot / hl.ALLT_KVAR_MAPP / 'tom.bildsok').write_text('# inget än\n', encoding='utf-8')
+        (rot / hl.ALLT_KVAR_MAPP / 'fest-1.bildsok').write_text('# rubrik\nhandelse-a  # notis\n\nhandelse-b\nhandelse-a\n', encoding='utf-8')
+        bild = hl.allt_kvar_steg(rot)[len(steg):]
+        check([n for n, _, _ in bild] == ['fest-1'] and bild[0][1][:2] == ['--bildsok', 'handelse-a,handelse-b'],
+              f'allt-kvar: varje .bildsok blir en --bildsok-omgång, en tom lista hoppas över: {bild}')
         check(steg[-1][0] == 'kartor-loc' and steg[-1][1][0] == '--urls', f'allt-kvar: varje .txt blir en --urls-omgång: {steg[-1]}')
+    listor = sorted((ROOT / hl.ALLT_KVAR_MAPP).glob('*.bildsok'))
+    for f in listor:
+        ids = hl.las_bildsok_lista(f)
+        check(bool(hl.INDATA_NAMN.fullmatch(f.stem)) and bool(ids), f'allt-kvar: {f.name} har ett namn som går att använda och minst ett id')
+        try:
+            hl.bildsok_handelser(','.join(ids))
+            fel = None
+        except ValueError as e:
+            fel = e
+        check(fel is None, f'allt-kvar: alla händelser i {f.name} finns: {fel}')
+    namn = [n for n, _, _ in hl.allt_kvar_steg()]
+    check(len(set(namn)) == len(namn), 'allt-kvar: ingen lista har samma namn som en annan omgång')
     korda = []
 
     def falsk_kor(argv2):
@@ -1032,9 +1099,183 @@ def prov_allt_kvar():
     check([k[1] for k in korda if k[1] in fasta] == fasta and 'Kunde inte fråga GitHub' in text, 'allt-kvar: går grenen inte att fråga körs alla omgångar, med varning')
     check('--allt-kvar' in hl.__doc__, 'allt-kvar: läget finns i hjälptexten')
 
+    prov_indata()
+
     # ljud_in.py (#2628) provas här, så att det körs i samma CI-steg
     r = subprocess.run([sys.executable, '-I', str(ROOT / 'tests' / 'ljud-in-test.py')], capture_output=True, text=True)
     check(r.returncode == 0, f'ljud-in-test: {r.stdout.strip()} {r.stderr.strip()}')
+
+
+def prov_indata():
+    """Indatakontrollen för arbetsflödet "Hämta allt kvar" (#4498)."""
+    for url in ('https://commons.wikimedia.org/wiki/File:A.jpg', 'https://upload.wikimedia.org/wikipedia/commons/a/ab/A.jpg',
+                'https://www.wikidata.org/wiki/Q1', 'https://query.wikidata.org/sparql?query=x', 'https://sv.wikipedia.org/wiki/A',
+                'https://en.m.wikipedia.org/wiki/A', 'https://zh-yue.wikipedia.org/wiki/A', 'https://wikipedia.org/wiki/A'):
+        check(hl.tillaten_adress(url), f'indata: {url} ska tillåtas')
+    for url in ('http://commons.wikimedia.org/a.jpg', 'https://example.com/a.jpg', 'https://commons.wikimedia.org.example.com/a',
+                'https://evilwikipedia.org/a', 'https://user@commons.wikimedia.org/a', 'https://commons.wikimedia.org:8443/a',
+                'https://example.com\\@commons.wikimedia.org/a', 'https://example.com#@commons.wikimedia.org',
+                'https://commons.wikimedia.org\n.example.com/a', 'file:///etc/passwd', 'https://169.254.169.254/x', 'https://[::1/a'):
+        check(not hl.tillaten_adress(url), f'indata: {url!r} ska avvisas')
+
+    u = 'https://upload.wikimedia.org/x/A.jpg'
+    check(hl.tolka_adresser(f'{u} a File:B.jpg\n{u}?2\tc.jpg') == [(u, 'a'), ('File:B.jpg', None), (f'{u}?2', 'c.jpg')],
+          'indata: adresser delas vid blanksteg, med valfritt filnamn')
+    for text in ('namn-utan-adress', f'{u} a b', f'{u} ../a', f'{u} $(id)', f'{u} --push', 'https://example.com/a',
+                 'http://upload.wikimedia.org/a', 'ftp://upload.wikimedia.org/a', ' '.join([u] * 201)):
+        try:
+            hl.tolka_adresser(text)
+        except ValueError:
+            pass
+        else:
+            check(text.startswith(f'{u} --push'), f'indata: adresser {text[:60]!r} ska avvisas')
+
+    def fel(env):
+        try:
+            hl.tolka_indata(env)
+        except ValueError:
+            return True
+        return False
+
+    for env in ({'LAGE': 'x'}, {'LAGE': 'artbilder', 'NAMN': 'a b'}, {'LAGE': 'artbilder', 'NAMN': '../a'},
+                {'LAGE': 'artbilder', 'NAMN': '-a'}, {'LAGE': 'artbilder', 'NAMN': '_cache'}, {'LAGE': 'artbilder', 'NAMN': 'main'},
+                {'LAGE': 'artbilder', 'NAMN': 'a$(id)'}, {'LAGE': 'artbilder', 'URVAL': 'alla'}, {'LAGE': 'allt-kvar', 'NAMN': 'a'},
+                {'LAGE': 'artbilder', 'ADRESSER': u}, {'LAGE': 'urls'}, {'LAGE': 'bildsok'}, {'LAGE': 'bildsok', 'URVAL': '--push'},
+                {'LAGE': 'huvudstader', 'URVAL': 'data/sources.json'}, {'LAGE': 'bildkandidater', 'URVAL': 'Mars'}):
+        check(fel(env), f'indata: {env} ska avvisas')
+    check(hl.tolka_indata({})['torr'] and hl.tolka_indata({'TORR': 'true'})['torr'] and not hl.tolka_indata({'TORR': 'false'})['torr'],
+          'indata: bara TORR=false hämtar')
+
+    def kor_indata(env, finns=()):
+        korda, rader, grenar = [], [], set(finns)
+
+        def kor(argv):
+            korda.append(argv)
+            if '--urls' in argv:
+                korda.append(Path(argv[argv.index('--urls') + 1]).read_text(encoding='utf-8'))
+            if '--push' in argv and '--namn' in argv:
+                grenar.add(argv[argv.index('--namn') + 1])
+            return 0
+        kod = hl.indata_main(env, kor=kor, frag_gren=lambda n: n in grenar, logg=rader.append)
+        return kod, korda, '\n'.join(rader)
+
+    kod, korda, text = kor_indata({'LAGE': 'urls', 'NAMN': 'prov', 'ADRESSER': f'{u} a', 'TORR': 'false'})
+    check(kod == 1 and '--bara-wikimedia' in korda[0] and '--push' in korda[0] and korda[1] == f'{u}\ta\n',
+          f'indata: urls kör --urls med värdkontroll: {korda}')
+    check('Pushade grenar: inkommande/prov' in text and 'git fetch origin inkommande/prov' in text, f'indata: sammanfattningen: {text}')
+    for env in ({'LAGE': 'urls', 'ADRESSER': u}, {'LAGE': 'artbilder'}, {'LAGE': 'huvudstader'},
+                {'LAGE': 'bildsok', 'URVAL': 'alla'}, {'LAGE': 'bildkandidater', 'URVAL': 'Asien'}):
+        kod, korda, text = kor_indata(dict(env, TORR='true'))
+        check(kod == 0 and not korda and 'Torr körning' in text, f'indata: torr körning av {env} hämtar inget: {kod} {text[:200]}')
+    kod, korda, text = kor_indata({'LAGE': 'artbilder', 'NAMN': 'prov', 'TORR': 'false'}, finns=['prov'])
+    check(kod == 0 and not korda and 'hoppas över' in text, 'indata: en gren som finns hoppas över')
+    kod, korda, text = kor_indata({'TORR': 'true'})
+    check(korda == [['--allt-kvar', '--torr']], f'indata: allt-kvar torr: {korda}')
+    kod, korda, text = kor_indata({'LAGE': 'urls', 'ADRESSER': 'https://example.com/a', 'TORR': 'false'})
+    check(kod == 2 and not korda and 'Sammanfattning:' in text, 'indata: fel indata kör ingenting')
+
+    # --bara-wikimedia: en omdirigering utanför listan följs inte, och en lista med andra värdar avvisas
+    omdir = hl._BaraTillatnaOmdirigeringar()
+    req = urllib.request.Request(u)
+    check(omdir.redirect_request(req, None, 302, '', {}, 'https://example.com/a') is None, 'indata: omdirigering utåt följs inte')
+    check(omdir.redirect_request(req, None, 302, '', {}, u + '?x') is not None, 'indata: omdirigering inom listan följs')
+    with tempfile.TemporaryDirectory() as tmp:
+        fil = Path(tmp) / 'u.txt'
+        fil.write_text('https://example.com/a.jpg\n', encoding='utf-8')
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                hl.main(['--namn', 'prov', '--urls', str(fil), '--bara-wikimedia', '--ut', tmp])
+        except SystemExit as e:
+            check(e.code == 2, 'indata: --bara-wikimedia avvisar andra värdar')
+        else:
+            check(False, 'indata: --bara-wikimedia avvisar andra värdar')
+
+    prov_webbsida_och_mp3()
+    prov_sammanfattning()
+
+    # arbetsflödet: fälten får bara nå skalet som miljövariabler, och bara workflow_dispatch
+    flode = (ROOT / '.github' / 'workflows' / 'hamta-kvar.yml').read_text(encoding='utf-8')
+    kod_ = flode.split('        run: |\n', 1)[1].split('\n  sprakljud:\n', 1)[0]
+    check('${{' not in kod_, 'indata: ingen ${{ }} i run-blocket')
+    check('pull_request_target:' not in flode and 'schedule:' not in flode and 'secrets.' not in flode,
+          'indata: bara workflow_dispatch, inga hemligheter')
+    check("github.ref == 'refs/heads/main' || inputs.torr" in flode, 'flöde: från en annan gren än main går bara en torr körning')
+    ljudjobb = flode.split('\n  sprakljud:\n', 1)[1]
+    check('needs: hamta' in ljudjobb and "github.ref == 'refs/heads/main'" in ljudjobb and '!inputs.torr' in ljudjobb
+          and 'uses: ./.github/workflows/hamta-sprakljud.yml' in ljudjobb, 'flöde: språkljuden tas efter omgångarna, i samma knapptryck')
+    ljudflode = (ROOT / '.github' / 'workflows' / 'hamta-sprakljud.yml').read_text(encoding='utf-8')
+    check('  workflow_call:\n' in ljudflode, 'flöde: språkljuden går att köra från Hämta allt kvar')
+
+
+def prov_webbsida_och_mp3():
+    """#3204: webbsidor sparas när listan säger .html, en webbläsarkontroll gör det aldrig. #4723: en för stor ljudfil tas som mp3."""
+    sida = b'<!DOCTYPE html>\n<html lang="en"><head><title>Pomare</title></head></html>'
+    kontroll = b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title>'
+    check(hl.htmltyp(sida) == 'html' and hl.htmltyp(kontroll) is None and hl.htmltyp(PNG) is None, 'webbsida: känns igen, kontrollsidan avvisas')
+    ok, nekad, utan = 'https://example.org/a', 'https://teara.govt.nz/b', 'https://example.org/c'
+    flac = 'File:Chopin - Nocturne (Frank Levy).flac'
+    mp3 = hl.mp3_url(flac)
+    check(mp3.startswith('https://upload.wikimedia.org/wikipedia/commons/transcoded/') and mp3.endswith('.flac.mp3'), f'mp3: {mp3}')
+    check(hl.tillaten_adress(mp3), 'mp3: adressen är tillåten')
+    with tempfile.TemporaryDirectory() as tmp:
+        lista = Path(tmp) / 'l.txt'
+        lista.write_text(f'{ok}\ta.html\n{nekad}\tb.html\n{utan}\tc\n{flac}\tchopin.flac\n', encoding='utf-8')
+        h, t, _ = hamtare({ok: (200, {}, sida), nekad: (403, {'cf-mitigated': 'challenge'}, b''), utan: (200, {}, sida),
+                           hl.filepath_url(flac): (200, {'content-length': '61000000'}, b'fLaC' + b'0' * 2_000_000),
+                           mp3: (200, {}, b'ID3' + b'0' * 100)})
+        h.max_mb = 1
+        filer = {f['ref']: f for f in hl.kor(hl.las_urls(lista), Path(tmp) / 'ut', h, paus=0, logg=lambda *a: None)['filer']}
+        huvuden = {u: hu for u, hu in t.anrop}
+    check(filer[ok].get('fil') == 'a.html', f'webbsida: sparas: {filer[ok]}')
+    check('webbläsarkontroll' in filer[nekad]['skal'] and hl.saknas_orsak(filer[nekad]['skal']) == 'hemifran', f'webbsida: 403: {filer[nekad]}')
+    check(filer[utan]['status'] == 'ej hämtad', 'webbsida: utan .html i listan sparas ingen webbsida')
+    check(filer[flac].get('fil') == 'chopin.mp3' and 'mp3-version' in filer[flac]['hamtad_som'], f'mp3: för stort original ger mp3: {filer[flac]}')
+    check('text/html' in huvuden[ok].get('Accept', '') and huvuden[ok]['User-Agent'] == hl.USER_AGENT, 'webbsida: ärlig User-Agent och Accept')
+    check('Accept' not in huvuden[mp3], 'webbsida: Accept skickas bara för webbsidor')
+
+
+def prov_sammanfattning():
+    """Körningens sida: grenar, orsaker och kommandon, och kod 0 när inget nytt finns att läsa in."""
+    for skal, vantat in (('adress: HTTP 403', 'hemifran'), ('original: HTTP 429 efter 3 försök', 'igen'), ('avbröts: HTTP 429', 'igen'),
+                         ('nätfel (URLError) efter 3 försök', 'igen'), ('adress: HTTP 404', 'agent'), ('filen är större än 50 MB', 'agent')):
+        check(hl.saknas_orsak(skal) == vantat, f'sammanfattning: {skal} är {vantat}')
+
+    def kor_allt(utfall, finns=()):
+        """utfall: {omgång: (pushas, [(ref, skäl eller None)])}; alla andra omgångar finns redan."""
+        namn = [n for n, _, _ in hl.allt_kvar_steg()]
+        grenar = set(namn) - set(utfall) | set(finns)
+
+        def kor(argv):
+            grenar.update(n for n, (pushas, _) in utfall.items() if pushas)
+            return int(any(s for _, filer in utfall.values() for _, s in filer))
+
+        def las(n):
+            return {'filer': [{'ref': a, 'status': 'ej hämtad' if s else 'ok', 'skal': s} for a, s in utfall[n][1]]}
+        with tempfile.TemporaryDirectory() as tmp:
+            sida = Path(tmp) / 's.md'
+            kod = hl.indata_main({'TORR': 'false', 'GITHUB_STEP_SUMMARY': str(sida)}, kor=kor, frag_gren=lambda n: n in grenar,
+                                 logg=lambda *a: None, las=las)
+            return kod, sida.read_text(encoding='utf-8')
+
+    kod, text = kor_allt({})
+    check(kod == 0 and 'Inga nya grenar' in text and 'Inget saknas' in text, f'sammanfattning: inget nytt är grönt: {kod} {text}')
+    te = 'https://teara.govt.nz/en/x'
+    kod, text = kor_allt({'ljud': (False, [(te, 'adress: HTTP 403')])})
+    check(kod == 0 and 'python3 tools/hamta_lokalt.py --allt-kvar --push' in text and f'\n{te}\n' in text and 'teara.govt.nz (stoppar alltid' in text,
+          f'sammanfattning: bara 403 är grönt, med kommando och adress: {kod} {text}')
+    kod, text = kor_allt({'ljud': (True, [('File:A.ogg', None), ('File:B.ogg', 'original: HTTP 429 efter 3 försök')])})
+    check(kod == 1 and '```\ninkommande/ljud\n```' in text and '--namn ljud-rest --original --lista data/utkast/ljud/hamta.txt --push' in text
+          and 'rött med avsikt' in text, f'sammanfattning: ny gren är röd, och resten har ett kommando: {kod} {text}')
+    kod, text = kor_allt({'ljud': (False, [('File:B.ogg', 'original: HTTP 429 efter 3 försök')])})
+    check(kod == 1 and 'Run workflow' in text, 'sammanfattning: 429 utan gren: kör igen')
+    for gren, rubrik in ((False, 'Run workflow'), (True, 'Listan behöver rättas')):
+        rader = hl.stoppade_sokningar({'sokning_stoppad': ['nauryz']}, gren)
+        text = hl.skriv_sammanfattning([{'namn': 'fest', 'arg': [], 'fanns': False, 'gren': gren, 'ej': rader, 'trasig': False}])
+        check('nauryz' in text and rubrik in text and 'Inget saknas' not in text, f'sammanfattning: en stoppad bildsökning syns (gren {gren}): {text}')
+    kod, text = kor_allt({'ljud': (False, [('File:A.ogg', None)])})
+    check(kod == 1 and 'Gick fel' in text, 'sammanfattning: hämtat men inte pushat är ett fel')
+    kod, text = kor_allt({'ljud': (False, [('File:<b>`x`.ogg', 'HTTP 404\n# rubrik')])})
+    check(kod == 1 and '<b>' not in text and '\n# rubrik' not in text and 'Listan behöver rättas' in text, 'sammanfattning: text från nätet blir ofarlig')
 
 
 if __name__ == '__main__':

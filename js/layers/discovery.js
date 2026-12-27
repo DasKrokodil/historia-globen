@@ -57,12 +57,17 @@ export function entry({ data, refresh, registry }) {
   layer.onCoverage = scheduleRefresh;
   // Rikenas gränser (#377) laddas när vyn är på och riket har börjat; filerna delas med rikeslagret
   const loads = new Set();
+  // Hundratals rikesfiler kan komma efter varandra vid ett hopp (Kom igång, ett tema). Varje fil som kom gjorde att hela dimbilden byggdes om
+  // vid nästa omritning, och sidan låstes i 20-60 s (#5050, F-01). Medan filer väntar bygger lagret därför om dimman högst en gång per sekund
+  // (DiscoveryLayer.update), och en sista gång när den sista filen har kommit.
+  let waiting = 0;
   const ensureEmpires = year => {
     for (const g of data.empireGroups ?? []) {
       if (!g.file || loads.has(g.id) || year < g.from) continue;
       loads.add(g.id);
-      loadEmpire(g).then(ps => { layer.addEmpire(g.id, ps); layer.onImage(); })
-        .catch(err => { console.error(err); loads.delete(g.id); });
+      waiting++; layer.loadingEmpires = true;
+      loadEmpire(g).then(ps => { layer.addEmpire(g.id, ps); layer.loadingEmpires = --waiting > 0; layer.onImage(); })
+        .catch(err => { console.error(err); loads.delete(g.id); layer.loadingEmpires = --waiting > 0; });
     }
   };
   // Kartbildernas källor kommer ur källregistret, som laddas när vyn slås på (#337)
@@ -91,6 +96,8 @@ export function entry({ data, refresh, registry }) {
 
 const SCALE = 0.5;           // dimbildens upplösning i förhållande till lagerbilden
 const COVERAGE_DELAY_MS = 400; // dimman ska ha stått stilla så här länge innan täckningen mäts
+const FOG_REBUILD_MS = 3000; // medan rikesfiler laddas byggs dimman om högst så ofta, eller sex gånger så sällan som en ombyggnad tar, högst FOG_REBUILD_MAX_MS (#5050)
+const FOG_REBUILD_MAX_MS = 10000;
 const FINE_STEP = 0.01;      // i fokusläget för korta krig görs dimman om högst var hundradels år
 const cssVar = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 const clamp01 = v => Math.max(0, Math.min(1, v));
@@ -205,7 +212,7 @@ export class DiscoveryLayer {
       else if (!e.home && o.home) e.neighbor = Math.min(e.neighbor, this._neighbor(o, e));
     }
     this.empires.set(id, e);
-    this.fogKey = null;
+    this.empiresDirty = true; // dimman byggs om vid nästa update, högst en gång per FOG_REBUILD_MS medan fler riken laddas (#5050)
   }
 
   /**
@@ -272,6 +279,11 @@ export class DiscoveryLayer {
     if (!this.enabled || !this.doc) return;
     this._loadImages();
     this._loadRegions();
+    if (this.empiresDirty) {
+      const wait = this.loadingEmpires ? (this.lastFogBuild ?? 0) + Math.min(FOG_REBUILD_MAX_MS, Math.max(FOG_REBUILD_MS, 6 * (this.fogMs ?? 0))) - performance.now() : 0;
+      if (wait <= 0) { this.empiresDirty = false; this.fogKey = null; }
+      else if (!this._fogTrailing) this._fogTrailing = setTimeout(() => { this._fogTrailing = 0; this.onImage(); }, wait);
+    }
     const now = fine ? Math.floor(year / FINE_STEP) * FINE_STEP : Math.floor(year);
     const key = `${now}|${fine}|${lines?.routes.length ?? 0}|${this.fonts}`;
     if (key !== this.fogKey) {
@@ -297,8 +309,20 @@ export class DiscoveryLayer {
         for (const q of e.periods) if (q.start <= now) this.lifted.push(q.geometry);
       }
       this.fades = new Map((this.doc.decorations ?? []).filter(d => d.fade).map(d => [d.id, this._fade(d)]));
-      this.fogDirty = true;
+      // Dimman byggs bara om när det den visar har ändrats (#5117): ett årsbyte som varken lyfter ett nytt område eller flyttar
+      // en resas spets ger samma bild, och ombyggnaden är det dyra (flera sekunder med Gammal karta på)
+      const sig = this._fogSignature();
+      if (sig !== this.fogSig || !this.fogCanvas) { this.fogSig = sig; this.fogDirty = true; }
     }
+  }
+
+  /** Det dimman ritas av: vilka områden som är lyfta (och hur mycket), resornas spetsar och om typsnittet är laddat. */
+  _fogSignature() {
+    this.geomIds ??= new WeakMap();
+    const id = g => { if (!this.geomIds.has(g)) this.geomIds.set(g, (this.geomIdN = (this.geomIdN ?? 0) + 1)); return this.geomIds.get(g); };
+    const lifted = this.lifted.map((g, i) => `${id(g)}:${this.partialLevels.get(i) ?? 1}`).join(',');
+    const reached = JSON.stringify(this.reached);
+    return `${this.fonts}|${lifted}|${reached}`;
   }
 
   /** Papperskornen som mönster; brickan görs en gång. */
@@ -549,7 +573,11 @@ export class DiscoveryLayer {
 
   drawOverlay(ctx, W, H) {
     if (!this.enabled || !this.doc) return;
-    if (this.fogDirty || !this.fogCanvas) this._drawFog(W, H);
+    if (this.fogDirty || !this.fogCanvas) {
+      const t0 = performance.now();
+      this._drawFog(W, H);
+      this.lastFogBuild = performance.now(); this.fogMs = this.lastFogBuild - t0; // mäts för hur ofta dimman får byggas om under laddning (#5050)
+    }
     ctx.save();
     ctx.imageSmoothingEnabled = true;
     ctx.globalAlpha = clamp01(this.doc.fog?.opacity ?? 0.95);

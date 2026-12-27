@@ -51,9 +51,9 @@ with tempfile.TemporaryDirectory() as tmp:
     kv = {'1': (-24.5, 74.5, [1] * 25), '2': (59.5, 30.5, [1] * 25), '3': (0.5, 50.5, [1] * 25)}
     grid, utan, med_data, randiga = sf.rakna_fonster(1, a, {}, kv)
     kolla(len(grid) == sf.HOG and len(grid[0]) == sf.BRED, 'rutnätets storlek')
-    kolla(grid[0][0] == 1, f'nordvästra hörnet (74,5° N, 24,5° V) ska vara rad 0, kolumn 0 och klass 1: {grid[0][0]}')
-    kolla(grid[sf.HOG - 1][sf.BRED - 1] == 4, f'sydöstra hörnet (70 % träd) ska vara klass 4: {grid[sf.HOG - 1][sf.BRED - 1]}')
-    kolla(grid[24][25] == 4, f'ruta 3 (60 % träd) ska hämta koordinater (0,5° Ö, 50,5° N) ur kvalitetsbladet: {grid[24][25]}')
+    kolla(grid[5][140] == 1, f'74,5° N, 24,5° V ska vara rad 5, kolumn 140 och klass 1: {grid[5][140]}')
+    kolla(grid[49][sf.BRED - 1] == 4, f'30,5° N, 59,5° Ö (70 % träd) ska vara klass 4: {grid[49][sf.BRED - 1]}')
+    kolla(grid[29][165] == 4, f'ruta 3 (60 % träd) ska hämta koordinater (0,5° Ö, 50,5° N) ur kvalitetsbladet: {grid[29][165]}')
     kolla(utan == 1 and med_data == 3 and randiga == 0, f'utan={utan}, med_data={med_data}, randiga={randiga}')
     try:
         sf.rakna_fonster(1, {'9': (61.5, 40.5, 1.0, 1.0, 1.0)}, {}, {})
@@ -76,6 +76,21 @@ try:
 except (ValueError, Exception):
     pass
 
+# Nordamerika (#3799): medelvärde per plats och sedan per ruta, tidsfönstret ur medelåldern, prov utan träd hoppas över, och osäkerhetsregeln
+def prov(lon, lat, alder, trad, spridning='1', stor='FALSE'):
+    return {'Longitude': str(lon), 'Latitude': str(lat), 'Age_mean [yrs BP]': str(alder), 'forest [mean of cover in %]': str(trad),
+            'forest [sd of cover in %]': spridning, 'valid_as_site': stor}
+
+
+na = sf.sammandrag_nordamerika([prov(-80.1, 47.2, 50, 60), prov(-80.1, 47.2, 99, 80), prov(-80.9, 47.9, 0, 10), prov(-80.1, 47.2, 100, 30),
+                                prov(-80.1, 47.2, 20, 'NA'), prov(-80.1, 47.2, 12000, 50), prov(-60.5, 50.5, 20, 90, stor='TRUE')])
+kolla(na == [(1, -80.5, 47.5, 40.0, 1.0, 2, 0), (1, -60.5, 50.5, 90.0, 1.0, 1, 1), (2, -80.5, 47.5, 30.0, 1.0, 1, 0)], f'sammandraget: {na}')
+grid = [[0] * sf.BRED for _ in range(sf.HOG)]
+kolla(sf.lagg_in_nordamerika(grid, [r[1:] for r in na if r[0] == 1]) == (2, 0), 'två platser eller en stor sjö ska vara säkra')
+kolla(grid[32][84] == 3 and grid[29][104] == 4, 'rutorna i Nordamerika ligger fel')
+grid = [[0] * sf.BRED for _ in range(sf.HOG)]
+kolla(sf.lagg_in_nordamerika(grid, [(-80.5, 47.5, 30.0, 1.0, 1, 0), (-70.5, 47.5, 5.0, 6.0, 3, 1)]) == (2, 2), 'en enda liten sjö, eller spridning över värdet, ska vara randig')
+
 # De riktiga filerna
 mapp = sf.IN_DIR
 kv = sf.las_kvalitet(mapp / 'landclim2-kvalitet.xlsx')
@@ -94,7 +109,7 @@ for nr in range(1, 26):
 # Hela körningen: 25 bilder och fonster.json
 with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as ut:
     import shutil
-    for f in mapp.glob('landclim2-*'):
+    for f in [*mapp.glob('landclim2-*'), mapp / sf.NA_FIL]:
         shutil.copy(f, tmp)
     import contextlib, io
     with contextlib.redirect_stdout(io.StringIO()):

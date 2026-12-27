@@ -1,0 +1,154 @@
+# k8-ux-tillganglighet: UX och tillgänglighet (Storstädningen #4572, fas 2)
+
+Utslag: Grunden är bra: 0 namnlösa kontroller, fokusmarkering på alla 45 stopp, Escape stänger 19 av 19 ytor, ingen horisontell scroll vid 320 px eller 200 % zoom, turkortet fungerar bra stående och liggande, reducerad rörelse respekteras. De värsta felen är inte utseende utan ytor som inte ryms eller fångar fokus: Hoppa till år går ut ur skärmen liggande och vid 200 % zoom (001, F-02 utvidgat), Källor och Hjälp släpper ut fokus bakom sig (002, F-16), Skicka förslag är 77 px hög liggande (003, F-18). Därefter komplexitet: mobilmenyn är tre tryck djup, fyra mekanismer styr kartan och flera ytor öppnar flera ytor (005, 006, 013). Stängmätningen som skulle ha fångat det når bara 18 av 39 ytor på mobil och mäter varken Tab-fälla, liggande eller zoom (011). Rörelse och riktig bildfrekvens går inte att bedöma här.
+
+## Fynd (värst först)
+
+### k8-ux-tillganglighet-001 [allvar 1, uppmätt] Hoppa till år-rutan är 431 px hög och går ut ur skärmen i liggande telefon och vid 200 % zoom på dator, utan rullning
+- Område: Hoppa till år (#year-jump > #jump-pop)
+- Bekräftar och utvidgar F-02. Steg: tryck på årtalet. Liggande telefon 844x390: rutan ligger på y=163 med höjd 431, nederkant 594 mot skärmens 390; rullbar=false (tre tidsintervallknappar ligger utanför skärmen, bland dem 1000–1500). 200 % zoom på dator (640x400 CSS-px, mus): rutan y=85, höjd 431, nederkant 516 mot 400; tre knappar (1800–1950, sedan 1950, Idag) utanför, ingen rullning, sidan har overflow hidden. Alltså inte bara ett liggande-telefonsfel: en lågsynt dator-användare som zoomar 200 % (WCAG 1.4.4 och 1.4.10) når inte de nedre tidsintervallen. Ingen annan väg: intervallknapparna finns bara här (tidslinjens nivåknappar ger bara två nivåer). På 320x568 och 400x800 ryms rutan (431 av 568 respektive 800). Sidan kan inte rullas, så det går inte att nå dem med tangentbord heller (fokus hamnar utanför bild).
+- Bevis: (arbetsmapp, ej incheckad) bevis/k8-hoppa-zoom200.png; (arbetsmapp, ej incheckad) bevis/k8-hoppa-till-ar-liggande-sv.png; (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-smal.json; (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-ytor-liggande-sv.json
+- Förslag: Gör rutan max-height: calc(100dvh - topp) med overflow-y: auto; eller ta bort listan med tioarton tidsintervall ur rutan (de dubblerar nivåknapparna "←Före 3000 f.Kr." och "3000 f.Kr.–i dag" och intervallväljaren "Välj ett tidsintervall") så att rutan bara är fältet, f.Kr./e.Kr. och Gå (cirka 200 px). Samma regel borde gälla alla ytor: max-height i dvh med inre rullning (se k8-ux-tillganglighet-003).
+- Tar bort (om något nytt föreslås): (inget nytt föreslås)
+
+### k8-ux-tillganglighet-002 [allvar 2, uppmätt] Källor-dialogen (aria-modal=true) har ingen fokusfälla; Hjälp och flera menyer släpper ut fokus bakom sig på mobil
+- Område: Källor, Hjälp, Lager, Teman, Sök, Samtidigt (tangentbord)
+- Bekräftar F-16 med kod och mätning och visar att det är bredare. Kod: js/ui/sources.js:143 har bara en Escape-lyssnare, ingen Tab-hantering, trots role=dialog aria-modal="true" (index.html:1146). Mätt (30 Tab-tryck inne i ytan, 400x800): Källor 8 av 30 hamnar utanför (BODY, globen, rikesmarkörer), Hjälp 20 av 30 (fokus går till Visste du?-kortets handtag och tidsreglagets steg-knappar som ligger BAKOM dialogen, som är 686 px hög av 800 och därmed täcker dem; fokus blir osynligt), Samtidigt 15, Lager 15, Teman 6, Sök 6. Hjälp har varken role=dialog eller aria-modal (index.html:355, en aside) men fyller i praktiken skärmen. Dialogerna Om, Inställningar, Integritet, För lärare, Citat, Skicka förslag, Kom igång, Quiz fångar fokus rätt (0 av 25–30 ut). Den som tabbar i Hjälp eller Källor på mobil tappar alltså var fokus är.
+- Bevis: (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-ytor-mobil400-sv.json; (arbetsmapp, ej incheckad) bevis/k8-hjalp-mobil400-sv.png; (arbetsmapp, ej incheckad) bevis/k8-kallor-mobil400-sv.png; arbetskopia av main 0aeb1e00/js/ui/sources.js
+- Förslag: Ett enda gemensamt sätt för fullbredds-ytor: sätt inert på allt bakom (finns redan i js/main.js:1237 för Skicka förslag) när en yta täcker mer än halva skärmen eller har aria-modal. Ta samtidigt bort de egna Tab-fällorna i ui/intro.js (rad 72) och ui/feedback.js (rad 74) och använd det gemensamma. Ge Hjälp role=dialog.
+- Tar bort (om något nytt föreslås): js/ui/intro.js egen Tab-fälla (rad 72); js/ui/feedback.js egen trapTab (rad 74)
+
+### k8-ux-tillganglighet-003 [allvar 2, sett] Skicka förslag blir en 77 px hög remsa i liggande telefon, Visste du?-pillret ligger bredvid
+- Område: Skicka förslag (#feedback), liggande telefon
+- Bekräftar F-18 med bild. 844x390 touch: dialogen y=163..240, höjd 77 px (rullbar=true inuti, men bara en rad syns: rubriken och första stycket). Formuläret (kategori, beskrivning, källa, e-post, Skicka) ligger under det synliga. Kroppen på 390 px höjd ger bara plats åt en fjärdedel. Kvarvarande knappar när dialogen är öppen: Visste du?-pillret (Visste du? 5) och de bakomliggande tidsknapparna syns tydligt, så skärmen ser upptagen ut men är oanvändbar. Samtidigt fungerar dialogerna Hjälp, Om, Inställningar, Källor, Quiz och Hunt rimligt liggande (324–390 px höga med inre rullning).
+- Bevis: (arbetsmapp, ej incheckad) bevis/k8-forslag-liggande-sv.png; (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-ytor-liggande-sv.json
+- Förslag: Låt dialogens höjd följa skärmen (max-height: 100dvh minus marginal, flex-kolumn med rullande mitt och fast Skicka) i stället för den nuvarande beräkningen. Liggande telefon kan i övrigt visa formuläret som helskärm utan bakgrundspill. Överväg om formuläret behövs i liggande alls (öppna det fullskärm).
+- Tar bort (om något nytt föreslås): (inget nytt föreslås)
+
+### k8-ux-tillganglighet-004 [allvar 3, uppmätt] Tabbordningen: 18 (mobil) respektive 27 (dator) markörer kommer före årtalet och Meny, ingen hopplänk
+- Område: Start, tangentbord
+- Bekräftar delvis och preciserar F-28. Mätt med Tab från sidans början (45 tryck, 2 skärmar): stopp 1 globen, sedan 18 markörer (mobil) eller 27 (dator) i DOM-ordning, och först därefter Årtal (stopp 20 mobil, 29 dator), Språk, Samtidigt, Händelser, Turer och Meny (stopp 25 mobil, 34 dator). Det finns ingen hopplänk och inget main-landmärke (0 main i DOM; bara header/footer). Förmildring: globens aria-label förklarar att Escape flyttar fokus till årskontrollen, och det fungerar (mätt: Escape från globen går till #year-jump). Men en skärmläsar- eller tangentbordsanvändare som inte läser den 300 tecken långa etiketten får 18–27 stopp utan struktur ("2 händelser nära varandra") innan menyerna. F-28:s observation (Före 3000 f.Kr. får fokus efter hastighet) gäller bara dator: där ligger knappen längst till vänster (x=16) men får fokus efter hastighetsknappen (x=787). På mobil står den på egen rad och ordningen är läsordning, så F-28 är en dator-iakttagelse.
+- Bevis: (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-misc.json; (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/dbg7.js
+- Förslag: Lägg toppraden och tidsreglaget före markörerna i tabbordningen (eller ge markörerna tabindex=-1 och låt listan Samtidigt vara tangentbordsvägen till händelserna, som globens etikett redan säger). Ge sidan ett main-landmärke. Flytta nivåknapparna i DOM så att läsordningen vänster till höger stämmer på dator.
+- Tar bort (om något nytt föreslås): (inget nytt föreslås)
+
+### k8-ux-tillganglighet-005 [allvar 3, uppmätt] På mobil ligger Lager, Sök, Teman, Källor och Hjälp tre tryck bort (Meny, grupp, post); på dator två
+- Område: Meny, mobil
+- Uppmätt: Meny öppnar fem hopfällda grupper (Karta, Visa, Hjälp, Om, Dela) och bara 6 synliga kontroller; Lager, Teman, Sök ligger under Visa (3 poster), Hjälp/Kom igång/För lärare under Hjälp, Källor/Inställningar/Om/Integritet/Citat under Om, Platt karta, Jämför och Gammal karta under Karta. Mätt med riktiga tryck: Lager 3 tryck, Sök 3, Teman 3, Källor 3, Platt karta 3 (dator: 2, där alla 19 poster syns direkt, och liggande 844 bred: 2). Dessutom säger Hjälp själv att "Teman … finns i Meny under Visa" och att krig/rike/religion ligger under Sök, så strukturen behöver en förklaring. Sök (krig, riken, religioner, resor, teman, länder: sidans huvuddjup) är alltså det djupast gömda på just den skärm där de flesta besökare är. Produktbeslut: kräver DasKrokodils ja.
+- Bevis: (arbetsmapp, ej incheckad) bevis/k8-meny-mobil400-sv.png; (arbetsmapp, ej incheckad) bevis/k8-meny-dator-sv.png; (arbetsmapp, ej incheckad) bevis/k8-hjalp-mobil400-sv.png; (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/dbg1.js
+- Förslag: Platta ut menyn på mobil: visa de 19 posterna som en enda lista med rubriker (ingen hopfällning) eller lyft Sök (och Lager) till toppraden. Kräver DasKrokodils ja eftersom det ändrar vägen till huvudfunktionerna. Ta bort de fem hopfällbara grupperna och deras aria-expanded-logik i stället.
+- Tar bort (om något nytt föreslås): (inget nytt föreslås)
+
+### k8-ux-tillganglighet-006 [allvar 3, sett] Fyra mekanismer styr vad kartan visar, och förvalen kan visa ingenting eller motsäga sig själva
+- Område: Lager, förval, Händelser-knappen, kategorier
+- Hierarki och upprepning. Det som visas på kartan styrs av (1) toppknappen Händelser (80), (2) åtta förval i Lager (Visste du?, Översikt, Alla händelser, Bara kartan, Makt och gränser, Linjer och resor, Människans spridning, Framsteg), (3) 23 lagerrader under Fler val, (4) 15 kategoriknappar. Lagerpanelens första skärm på mobil (360 px hög) visar bara 6 av 8 förvalskort med 2–3 raders beskrivning vardera och ingen av de 23 lagerraderna. F-10 (Bara kartan visar fortfarande Rymdobjekt), F-11 (Människans spridning ritar inget efter 10 000 f.Kr.) och F-40 (tre lager syns inte alls ensamma) är konsekvenser: för många lägen, varav flera kan vara tomma i ett givet år. Ingen av dem blockerar, men besökaren kan inte förutse vad ett tryck ger. Produktbeslut: kräver DasKrokodils ja.
+- Bevis: (arbetsmapp, ej incheckad) bevis/k8-lager-mobil400-sv.png; (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-ytor-mobil400-sv.json
+- Förslag: Behåll tre förval (Visste du?, Översikt, Alla händelser) och ta bort Bara kartan, Linjer och resor, Makt och gränser, Människans spridning och Framsteg som egna kort (de är kombinationer av lagerraderna). Låt förval som saknar data för året vara gråa med en rad "ingen data före …" i kortet. Fråga DasKrokodil först.
+- Tar bort (om något nytt föreslås): (inget nytt föreslås)
+
+### k8-ux-tillganglighet-007 [allvar 3, sett] Två olika "Källor" i samma faktaruta: kortets egna källor och hela registret
+- Område: Faktaruta (event-card), Källor
+- Fråga 3 (ordet betyder två saker). Mätt och sett på mobil: faktarutan har raden "Källor och osäkerhet · 2 källor · Händelsen: två källor stämmer" (öppnar kortets egna källor, ett tryck) och i fotraden en länk "Källor" (34x33 px) som enligt js/ui/panel.js:516 (data-foot-sources, aria-controls=sources-dialog) öppnar hela källregistret (5 944 uppgifter, 7 283 källor i grupper). Den som vill se var uppgiften kommer från och trycker på den bekväma, tydligt märkta fotlänken "Källor" hamnar i registret, inte hos sin händelse. Källpolicyn (en uppgift ska ha sin källa inom ett tryck) hålls tekniskt av raden ovanför, men fotlänken lovar samma sak och levererar något annat.
+- Bevis: (arbetsmapp, ej incheckad) bevis/k8-faktaruta-mobil400-sv.png; arbetskopia av main 0aeb1e00/js/ui/panel.js
+- Förslag: Byt fotlänkens text till "Alla källor" eller ta bort den ur faktarutan och behåll länken under Om > Källor och i Om-dialogen (där den redan finns). Behåll Rapportera faktafel i fotraden.
+- Tar bort (om något nytt föreslås): fotlänken "Källor" i faktarutans fotrad (panel.js:516)
+
+### k8-ux-tillganglighet-008 [allvar 3, uppmätt] Tryckytor under 44 px: tidslinjens Visste du?-markörer 18×16, rikessymboler 26×26, Sök-brickor 40 px, källänkar 18 px
+- Område: Start, Sök, Källor, Faktaruta, mobil
+- Bekräftar och kvantifierar F-44 och F-46. Mobil 400x800 start: 31 av 50 kontroller under 44 px mätt på själva elementet. Av dem är de 13 händelseklungorna (28×28 och 34×28) ofarliga: de har en osynlig träffyta (sondade 22 px från mitten: 3–4 av 4 träffar). Kvar som verkligt små: 12 Visste du?-markörer på tidslinjen (18×16, 0 av 4 träffar vid 22 px) och 3 rikessymboler (26×26, 0 av 4). Sök: 14 av 24 kontroller (brickor "Alla", "Krig", "Relevans"... ) är 40 px höga. Källor-dialogen: länkarna "Källkod", "releaser", "Stöd Historia-globen" 18 px höga; faktarutans källänkar ("Eiffel Tower – Wikipedia", "Wikidata Q243") 18 px höga och "Vad betyder granskningsstatus?" 24×24; Samtidigt-listans handtag 366×28 och regionflikarna 36 px. På dator (24 px-gräns) är 98 av 144 startkontroller under 24 px mätt på elementet (i huvudsak markörer, tidslinjens diamanter 13×13). Inställningar visar 11 kryssrutor på 16×16, men raderna är stora; jag har inte provat om hela raden är träffyta (gissat OK). Turkortet: Läs om händelsen och Källor 44 px på 400x800 men 24 px höga på liggande 844x390.
+- Bevis: (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-ytor-mobil400-sv.json; (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/dbg5.js; (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-tur-liggande.json; (arbetsmapp, ej incheckad) bevis/k8-start-mobil400-sv.png; (arbetsmapp, ej incheckad) bevis/k8-kallor-mobil400-sv.png
+- Förslag: Ge Visste du?-markörerna och rikessymbolerna samma osynliga ::after-träffyta som klungorna redan har (en regel). Höj Sök-brickorna från 40 till 44 px. Gör källänkarna i listor till rader med minst 44 px. Se även k8-ux-tillganglighet-006 för färre markörer.
+- Tar bort (om något nytt föreslås): (inget nytt föreslås)
+
+### k8-ux-tillganglighet-009 [allvar 3, uppmätt] Escape i Teman efter Tab lämnar fokus på BODY; Teman och Sök öppnas med fokus på rutan, inte på knappen
+- Område: Teman, Sök, tangentbord
+- Bekräftar F-17. Mobil: Meny, Visa, Teman; fokus vid öppning hamnar på DIV#theme-menu; två Tab flyttar till "Vad är det här?"; Escape stänger menyn och fokus är BODY (aktiv: BODY, ej Meny-knappen). I Hjälp, Lager, Sök och Källor går fokus däremot tillbaka till Meny-knappen (mätt). Teman och Sök är de enda som öppnas med fokus på själva rutan (Lager, Hjälp, Källor och Quiz: på kryssknappen eller första kontrollen). Förutsägbarheten är alltså olika per meny.
+- Bevis: (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-fokus.json; (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/fokus.js
+- Förslag: Låt Teman och Sök bygga på samma kod som Lager (fokus i ytan, tillbaka på Meny efter Escape). Det tar bort två egna fokushanteringar.
+- Tar bort (om något nytt föreslås): Teman-menyns egen fokus- och Escape-hantering i ui/thememenu.js; Sök-menyns egen fokushantering i ui/focusmenu.js
+
+### k8-ux-tillganglighet-011 [allvar 3, uppmätt] Stängmätningen når bara 18 av 39 ytor på mobil och mäter inte Tab-fällor, liggande eller zoom
+- Område: tools/anvandartest (UX-process)
+- Körd i sin nuvarande form mot kopian av main: dator1280 nådde 30 av 38 ytor, mobil400 18 av 39 (baslinjen 2026-12-12 nådde 28 av 28). Orsak: recepten trycker direkt på #btn-layers m.fl., men mobilmenyn har sedan dess hopfällda grupper (se 005), så 13 ytor får "locator.tap timeout" och staplingsprovet (A öppen, sedan B) misslyckas på de flesta av 20 par på mobil (efter B står inga ytor öppna). Jämförelsen med föregående mätning enligt instruktionen går därför inte att göra. Dessutom mäter verktyget inte det som F-02, F-16 och F-18 handlar om: ingen kolumn för Tab-fälla, ingen liggande telefon och ingen 200 % zoom. De fynden hittades av Storstädningens testare, inte av regressionsmätningen. Verktygen är 12 .mjs-filer i tools/anvandartest plus två prov (2 537 rader) och docs/ux-review har 144 filer (119 MB).
+- Bevis: (arbetsmapp, ej incheckad) bevis/k8-stangmatning-rapport-2026-12-26.md; (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/stang.log
+- Förslag: Ersätt matrisen med tre kontroller i tests/webblasare.mjs som körs i CI: (a) varje yta ryms i 844x390 och 640x400, (b) varje aria-modal-yta fångar Tab, (c) minst 44 px för kontroller med touch. Ta bort stängmatningen och de äldre mätverktygen när det finns.
+- Tar bort (om något nytt föreslås): tools/anvandartest/kollisionskarta.mjs (överlappar med (a)); tools/anvandartest/tathet.mjs (överlappar med (c); ej granskad i detalj, gissat)
+
+### k8-ux-tillganglighet-013 [allvar 3, uppmätt] Ett platskort öppnar tre ytor på en gång; Följ-bandet saknar stängsätt; Escape stänger inte platsens karta på dator; fyra dialoger kan ligga över varandra
+- Område: Platskort, Följ plats, Månen/Släktträd (#3489 fråga 6)
+- Uppmätt (stangmatning 2026-12-26 mot kopian): place-card öppnar 3 ytor (platskort + Följ-band + religionsförklaring) på både dator och mobil; event-card + Samtidigt-panelen ligger öppna samtidigt på dator; moon-dialog 2 och lineage-dialog 3 (mobil) respektive 4 (dator) dialoger öppna i en stapel. foljband, folj-smaland-paus och folj-kazakstan-paus har "SAKNAS" som stängsätt (3 av 3, båda skärmarna, problemkod saknar-stangsatt); platsens-karta på dator: Escape stänger inte (esc-stanger-inte; på mobil gör den det); mobil: stängkrysset i Samtidigt-intervallet (range) är 43 px bredd. 5 ytor är "texttunga" (range 5 216 tecken, teacher 3 556, sources 2 820, moon 2 201, tours 1 920). Följ-bandet har undantag från Escape (stängregel del 3) men det betyder inte att det saknar ett synligt kryss.
+- Bevis: (arbetsmapp, ej incheckad) bevis/k8-stangmatning-rapport-2026-12-26.md
+- Förslag: Låt platskortet öppna bara sig självt (Följ-bandet och förklaringen som rader inne i kortet). Ge Följ-bandet ett synligt kryss (Lämna följ finns redan som åtgärd). Låt Escape stänga platsens karta även på dator. Ta bort släktträds-dialogen som egen stapel (öppna den som ett läge i Månen-dialogen).
+- Tar bort (om något nytt föreslås): Religionsförklaringen (religion-pop) som egen yta när platskortet öppnas; lineage-dialog som separat dialog
+
+### k8-ux-tillganglighet-010 [allvar 4, uppmätt] 67 CSS-deklarationer sätter text under 12 px; 21 rader på 11 px i Turer-menyn på dator och liggande telefon
+- Område: Typografi, Turer-menyn (dator och liggande)
+- Regeln är minst 12 px. Uppmätt: i Turer-menyn på dator 1280x800 och liggande 844x390 är 21 textrader (Lektion · årskurs 7–9 · 30 min) 11 px; Lager och Hjälp har ett 9,5 px stort tal (css har 9,5 px för .chap-label rad 2190 och .hm-num rad 1450; vilken av dem det är har jag inte bestämt); För lärare har 11 px (linjalen). Statisk räkning i css/style.css: 67 font-shorthand med storlek under 12 px (python-räkning), medan --fs-1 redan är 12 px; fler än så kan inte avgöras utan att räkna deklarationerna i medieregler. På mobil stående är värdena ≥ 12 (medieregel), så felet syns bara på dator och liggande. Kontrast: DOM-beräkning och pixelmätning av start, Samtidigt, Lager, Sök, Källor, Hjälp, Inställningar och Faktaruta gav inga brister i löptext (inga under 4,5:1 efter att gömda lager räknats bort); jag stöder därför inte ett kontrastfynd, bara F-43 (utanför det jag provade).
+- Bevis: (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-ytor-dator-sv.json; (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-ytor-liggande-sv.json; arbetskopia av main 0aeb1e00/css/style.css; (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/kontrast.py
+- Förslag: Sätt ett golv: ersätt de 67 font:-deklarationerna med variablerna --fs-1…--fs-5 (minst 12 px) och höj 9,5 px-texten. En sökning räcker.
+- Tar bort (om något nytt föreslås): (inget nytt föreslås)
+
+### k8-ux-tillganglighet-012 [allvar 4, uppmätt] Ogiltigt eller utanför-intervall år i länken tolkas tyst: #y=abc blir 1 f.Kr., 2300 blir 2026, -999999 blir 100 000 f.Kr.
+- Område: Länkar, tillstånd (konstiga kombinationer)
+- Bekräftar och utvidgar F-38 och F-39. Mobil 400x800: #y=abc: årtalet visar "1 f.Kr." (år 0) och Samtidigt 48 händelser: ingen notering, trots att sidans standardår är 1325. #y=2300 visar 2026, #y=-999999 visar 100 000 f.Kr., utan "Tolkat som …"-besked som Hoppa till år ger vid inmatning. Besökaren som följer en gammal eller trasig länk får ett år hen inte bad om och en felaktig förutsägbarhet vid hopp mellan år.
+- Bevis: (arbetsmapp, ej incheckad) bevis/k8-tillstand-ar-fore-forsta.png; (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-tillstand.json
+- Förslag: Ogiltigt y ska ge standardåret (inte år 0) och ett kort besked (länkbeskedet finns redan för krig/rike/tur: återanvänd det). Värden utanför intervallet kläms och får samma besked.
+- Tar bort (om något nytt föreslås): (inget nytt föreslås)
+
+### k8-ux-tillganglighet-014 [allvar 4, sett] Rubrikraden under årtalet ("Tom yta är ofta källbrist, inte tomt land") står på samma plats i alla år 3000 f.Kr.–1880 och klipps vid 320 px
+- Område: Sidhuvud, upprepning (fråga 3)
+- Sett i alla mina skärmbilder 1325 (mobil, 320, 400, liggande): en fast mening under årtalet och 1300-TALET, oförändrad så länge Stater och områden är på och året är mellan 3000 f.Kr. och 1880 (js/map-gap-note.js:5–11). Den säger något som redan syns (tomma ytor) och upprepar sig i ett fält där besökaren söker årtalet; på 320x568 klipps den med ellips ("Tom yta är ofta källbrist, in…"). Beslutad 2026-12-23 (#4493), så det är ett produktbeslut: kräver DasKrokodils ja.
+- Bevis: (arbetsmapp, ej incheckad) bevis/k8-start-smal320.png; (arbetsmapp, ej incheckad) bevis/k8-start-mobil400-sv.png; arbetskopia av main 0aeb1e00/js/map-gap-note.js
+- Förslag: Flytta meningen till Lager-raden Stater och områden (där förklaringen hör hemma) och ta bort den ur sidhuvudet.
+- Tar bort (om något nytt föreslås): #map-gap-note i sidhuvudet; js/map-gap-note.js showsGapNote (när noten flyttas till lagerraden räcker texten)
+
+### k8-ux-tillganglighet-015 [allvar 4, sett] Liggande telefon: sidhuvud och tidsreglage tar cirka 40 % av höjden och globen blir cirka 220 px
+- Område: Start, liggande telefon
+- Sett i bild 844x390: topprad till y≈50, tidsreglagets knappar och Före/i dag-knappar y≈283–325, tidslinje och teckenrad y≈335–390. Globen får cirka 225 av 390 px höjd (cirka 58 %), och Visste du?-pillret (y≈237–280) ligger ovanpå globens nederkant. 116 av 135 kontroller är under 44 px (främst tidslinjens markörer). Turkortet fungerar bra liggande (kortet på högra halvan, Nästa 44 px, men Läs om händelsen och Källor 24 px). F-02 och F-18 är de som blockerar i detta läge.
+- Bevis: (arbetsmapp, ej incheckad) bevis/k8-start-liggande-sv.png; (arbetsmapp, ej incheckad) bevis/k8-turkort-steg1-liggande.png
+- Förslag: Dölj teckenraden ("Tecken ● händelse ◆ Visste du? ▌resa") och dölj Visste du?-pillret när höjden är under 450 px (det finns redan en hjälpnivå för symboler).
+- Tar bort (om något nytt föreslås): teckenraden under tidslinjen i liggande
+
+### k8-ux-tillganglighet-016 [allvar 5, uppmätt] Smärre: etikett i namn (25/s), brusten referens (moon-year), svagt tonad zoom ut-knapp, legendtext avklippt
+- Område: Namn och tillstånd, Platt karta, Tidslinje
+- (1) Tidsreglagets knapp visar "25/s" men tillgängligt namn börjar "Uppspelningshastighet: 25 år/s": synlig text ingår inte som delsträng (WCAG 2.5.3; talstyrning "tryck 25/s" fungerar inte). (2) #moon-dialog aria-describedby pekar på #moon-year som inte finns förrän dialogen byggs (1 av 138 referenser). (3) Zoom ut i Platt karta har opacity 0,42 vid minsta zoom och ser ut som en tom ruta (bild). (4) Bekräftar F-33: legendtexten under tidslinjen vid 40 000 f.Kr. klipps ("…är det här de första ci"). Positivt: 0 namnlösa kontroller i 50 (start), 0 dubbla id, 0 tabindex>0, 21 av 21 bilder har alt, alla 45 Tab-stopp i startvyn har synlig fokusmarkering, prefers-reduced-motion sätter klassen calm och inga CSS-animationer körs, 320 px och 200 % zoom ger ingen horisontell scroll, Escape stänger 19 av 19 ytor, fokus går tillbaka till öppnarknappen i Hjälp, Lager, Sök och Källor.
+- Bevis: (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-lint.json; (arbetsmapp, ej incheckad) bevis/k8-platt-zoomknappar-mobil400.png; (arbetsmapp, ej incheckad) bevis/k8-tillstand-ar-fore-forsta.png
+- Förslag: Låt knappnamnet börja med den synliga texten ("25/s: uppspelningshastighet, 25 år per sekund"). Skapa #moon-year vid bygget eller ta bort aria-describedby. Visa inaktiv zoom ut som gråad men läsbar.
+- Tar bort (om något nytt föreslås): (inget nytt föreslås)
+
+## Täckning
+
+- Start (mobil 400x800, liggande 844x390, dator 1280x800, 320x568, zoom 200 %): Kontroller, storlek, namn, täckning, text<12 px, kontrast, Tab-ordning (45 stopp), fokusmarkering, rörelse, landmärken, reflow (bevis: (arbetsmapp, ej incheckad) bevis/k8-start-mobil400-sv.png, (arbetsmapp, ej incheckad) bevis/k8-start-liggande-sv.png, (arbetsmapp, ej incheckad) bevis/k8-start-smal320.png, (arbetsmapp, ej incheckad) bevis/k8-start-zoom200.png, (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-misc.json, (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-lint.json)
+- Meny (mobil, liggande, dator, 320, zoom 200): Djup (tryck till varje post), storlek, fokus in/ut, Escape (bevis: (arbetsmapp, ej incheckad) bevis/k8-meny-mobil400-sv.png, (arbetsmapp, ej incheckad) bevis/k8-meny-dator-sv.png, (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-ytor-mobil400-sv.json)
+- Lager: Första skärmen, förval, storlek, Tab, Escape, fokus tillbaka (mobil, liggande, dator) (bevis: (arbetsmapp, ej incheckad) bevis/k8-lager-mobil400-sv.png, (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-fokus.json)
+- Teman: Fokus in/ut, Escape, Tab (mobil, liggande, dator) (bevis: (arbetsmapp, ej incheckad) bevis/k8-teman-mobil400-sv.png, (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-fokus.json)
+- Turer (meny) och turkort (första steg, sista steg, slutkort, Escape): Storlek, fokus, 6 steg, slutkort, Escape, liggande och stående (bevis: (arbetsmapp, ej incheckad) bevis/k8-turkort-steg1-mobil400.png, (arbetsmapp, ej incheckad) bevis/k8-turkort-slutkort-mobil400.png, (arbetsmapp, ej incheckad) bevis/k8-turkort-steg1-liggande.png, (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-tur-mobil400.json, (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-tur-liggande.json)
+- Sök (Sök och följ): Storlek (40 px-brickor), platshållare, Tab, fokus, duplicering med Teman (bevis: (arbetsmapp, ej incheckad) bevis/k8-sok-mobil400-sv.png, (arbetsmapp, ej incheckad) bevis/k8-sok-smal320.png)
+- Källor (dialog) och faktaruta: Fokusfälla, storlekar, länkar, Källor-ordet, tillstånd (konstiga år) (bevis: (arbetsmapp, ej incheckad) bevis/k8-kallor-mobil400-sv.png, (arbetsmapp, ej incheckad) bevis/k8-faktaruta-mobil400-sv.png, (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-ytor-mobil400-sv.json)
+- Hjälp, Om, Inställningar, Integritet, För lärare, Citat, Skicka förslag, Kom igång, Språk, Hoppa till år (mobil, liggande, dator): Storlek, fokusfälla, Escape, liggande, zoom 200 % (för Hoppa till år) (bevis: (arbetsmapp, ej incheckad) bevis/k8-hjalp-mobil400-sv.png, (arbetsmapp, ej incheckad) bevis/k8-installningar-mobil400-sv.png, (arbetsmapp, ej incheckad) bevis/k8-forslag-liggande-sv.png, (arbetsmapp, ej incheckad) bevis/k8-hoppa-zoom200.png, (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-ytor-liggande-sv.json)
+- Samtidigt-panelen och Visste du?-kortet: Första synfältet (en rad syns av 9 i kompakt läge), öppet samtidigt, Tab, storlekar (bevis: (arbetsmapp, ej incheckad) bevis/k8-samtidigt-mobil400-sv.png)
+- Quiz och uppdrag (Hunt): Storlek, fokusfälla, Escape, liggande rullning (tredje svarsalternativet nås med rullning) (bevis: (arbetsmapp, ej incheckad) bevis/k8-quiz-liggande.png, (arbetsmapp, ej incheckad) bevis/k8-quiz-liggande-efter-rullning.png, (arbetsmapp, ej incheckad) bevis/k8-hunt-mobil400.png, (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-quiz.json)
+- Platt karta och Jämför två tider (mobil): Knappar, storlek, namn. Obs: Gammal karta-bilden är förorenad (Jämför låg kvar), därför ej bedömd (bevis: (arbetsmapp, ej incheckad) bevis/k8-lage-platt-mobil400.png, (arbetsmapp, ej incheckad) bevis/k8-lage-jamfor-mobil400.png, (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-lagen.json)
+- Stängmätningen (#3489 fråga 6): 38 ytor dator, 39 ytor mobil (kopia av main): Stängsätt, Escape, tryck utanför, fokus, stapling, namnlista. Mobil nådde 18 av 39 (bevis: (arbetsmapp, ej incheckad) bevis/k8-stangmatning-rapport-2026-12-26.md, (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/stang.log)
+- Länktillstånd: y utanför intervall och ogiltigt: 5 hash-värden på mobil (bevis: (arbetsmapp, ej incheckad) bevis/k8-tillstand-ar-fore-forsta.png, (arbetsmapp, ej incheckad) skript-k8-ux-tillganglighet/ut-tillstand.json)
+
+## Provat
+
+- Playwright/Chromium (programvaru-GL) på egen server 8828 mot kopian av main: 400x800 touch, 844x390 touch (liggande), 1280x800 mus, 320x568 touch, 640x400 mus (200 % zoom på 1280x800).
+- Egna DOM-kontroller (skript i skript-k8-ux-tillganglighet/): per yta kontrollstorlek mot 44 px (touch) och 24 px (mus), täckning via elementFromPoint, namn, text under 12 px, kontrast (DOM-beräkning och pixelmätning ur skärmbild), yta utanför skärmen, rullning, 30 Tab-tryck för fokusfälla, Escape, fokus tillbaka, antal ytor öppna samtidigt.
+- Nuvarande stängmätning (tools/anvandartest/stangmatning.mjs) mot kopian: dator 38 ytor, mobil 39 ytor, 20 par per enhet.
+- Tab från sidans början 45 tryck på mobil och dator, och Escape från globen; prefers-reduced-motion; DOM-lint (dubbla id, aria-referenser, tabindex>0, alt, etikett i namn, landmärken).
+- Tur: start, 6 steg, slutkort och Escape i en tur, stående och liggande; Quiz och Hunt stående och liggande.
+- Platt karta, Jämför två tider på mobil. Fem hash-värden för år.
+- Bekräftade F-nummer: F-02 (och utvidgat till 200 % zoom), F-16 (kod och mätning), F-17, F-18 (bild), F-28 (bara dator), F-33 (bild), F-44 och F-46 (siffror), F-38 och F-39 (utvidgade med ogiltigt år). Ej bekräftat: F-31 (jag såg inget överlapp under tur på 400 px).
+
+## Ej provat
+
+- Riktig skärmläsare (NVDA, VoiceOver, TalkBack): inte provat, saknas i miljön; bara DOM-namn och ARIA kontrollerat.
+- Riktig pekskärm och verkliga fingrar: bara Playwrights touch-emulering. Riktig bildfrekvens och rörelse: går inte att bedöma i programvaru-GL i molnet.
+- Språken en, de, es och fr på ytorna (bara sv granskades visuellt; F-06 till F-09 från fas 1 står).
+- Gammal karta på mobil (provet förorenades: Jämför låg kvar), regionvyn, Jordens läge, lektionsläge och duk, spel.html, affischen, Följ plats utanför stängmätningen.
+- Laddning och fel: F-03, F-12 till F-15 inte körda på nytt.
+- Safari och Firefox: bara Chromium.
+- Om hela raden i Inställningar är träffyta för de 16 px stora kryssrutorna (gissat OK).
+- Hovertext, utskrift, ljud.

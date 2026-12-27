@@ -1,0 +1,776 @@
+{
+ "schema": "historia-globen/resa-ljud@1",
+ "note": "Ljudklipp till språkspelet i Tidsresenären (#472). Fylls av tools/ljud_sprak.py; filsida, licens och kontrolldatum finns i data/sources.json.",
+ "klipp": [
+  {
+   "file": "audio/resa/swe-a2026c84a2.mp3",
+   "source": "commons-ll-swe-a2026c84a2",
+   "speaker": "Salgo60",
+   "lang": "sv",
+   "text": "sjuksköterska"
+  },
+  {
+   "file": "audio/resa/swe-30a561a12b.mp3",
+   "source": "commons-ll-swe-30a561a12b",
+   "speaker": "Moonhouse",
+   "lang": "sv",
+   "text": "fredag"
+  },
+  {
+   "file": "audio/resa/swe-55fd96afc6.mp3",
+   "source": "commons-ll-swe-55fd96afc6",
+   "speaker": "Ainali",
+   "lang": "sv",
+   "text": "sover"
+  },
+  {
+   "file": "audio/resa/eng-6ea1b063a4.mp3",
+   "source": "commons-ll-eng-6ea1b063a4",
+   "speaker": "Back ache",
+   "lang": "en",
+   "text": "dog"
+  },
+  {
+   "file": "audio/resa/eng-1f973b426c.mp3",
+   "source": "commons-ll-eng-1f973b426c",
+   "speaker": "Nattes à chat",
+   "lang": "en",
+   "text": "science"
+  },
+  {
+   "file": "audio/resa/eng-6f667a9e66.mp3",
+   "source": "commons-ll-eng-6f667a9e66",
+   "speaker": "Wodencafe",
+   "lang": "en",
+   "text": "unicorn"
+  },
+  {
+   "file": "audio/resa/deu-4ae8cc5944.mp3",
+   "source": "commons-ll-deu-4ae8cc5944",
+   "speaker": "Sebastian Wallroth",
+   "lang": "de",
+   "text": "Wasser"
+  },
+  {
+   "file": "audio/resa/deu-248729368b.mp3",
+   "source": "commons-ll-deu-248729368b",
+   "speaker": "Sebastian Wallroth",
+   "lang": "de",
+   "text": "Sonne"
+  },
+  {
+   "file": "audio/resa/deu-2a23694d39.mp3",
+   "source": "commons-ll-deu-2a23694d39",
+   "speaker": "Sebastian Wallroth",
+   "lang": "de",
+   "text": "Brot"
+  },
+  {
+   "file": "audio/resa/spa-bf9675b551.mp3",
+   "source": "commons-ll-spa-bf9675b551",
+   "speaker": "Nicolas Lopez de Silanes WMFr",
+   "lang": "es",
+   "text": "hola"
+  },
+  {
+   "file": "audio/resa/spa-e0dc486015.mp3",
+   "source": "commons-ll-spa-e0dc486015",
+   "speaker": "Eavqwiki",
+   "lang": "es",
+   "text": "agua"
+  },
+  {
+   "file": "audio/resa/spa-caa898dda6.mp3",
+   "source": "commons-ll-spa-caa898dda6",
+   "speaker": "Eavqwiki",
+   "lang": "es",
+   "text": "pan"
+  },
+  {
+   "file": "audio/resa/fra-f213340ee6.mp3",
+   "source": "commons-ll-fra-f213340ee6",
+   "speaker": "LoquaxFR",
+   "lang": "fr",
+   "text": "bonjour"
+  },
+  {
+   "file": "audio/resa/fra-60073c427a.mp3",
+   "source": "commons-ll-fra-60073c427a",
+   "speaker": "0x010C",
+   "lang": "fr",
+   "text": "eau"
+  },
+  {
+   "file": "audio/resa/fra-b6e07db3e3.mp3",
+   "source": "commons-ll-fra-b6e07db3e3",
+   "speaker": "0x010C",
+   "lang": "fr",
+   "text": "maison"
+  },
+  {
+   "file": "audio/resa/ita-32dd351fbd.mp3",
+   "source": "commons-ll-ita-32dd351fbd",
+   "speaker": "Ciampix",
+   "lang": "it",
+   "text": "casa"
+  },
+  {
+   "file": "audio/resa/ita-6bb07ddf29.mp3",
+   "source": "commons-ll-ita-6bb07ddf29",
+   "speaker": "LangPao",
+   "lang": "it",
+   "text": "sole"
+  },
+  {
+   "file": "audio/resa/ita-67b00b7faf.mp3",
+   "source": "commons-ll-ita-67b00b7faf",
+   "speaker": "Brian (Sciking)",
+   "lang": "it",
+   "text": "gatto"
+  },
+  {
+   "file": "audio/resa/por-47ca363fea.mp3",
+   "source": "commons-ll-por-47ca363fea",
+   "speaker": "Santamarcanda",
+   "lang": "pt",
+   "text": "casa"
+  },
+  {
+   "file": "audio/resa/por-975480949f.mp3",
+   "source": "commons-ll-por-975480949f",
+   "speaker": "Santamarcanda",
+   "lang": "pt",
+   "text": "sol"
+  },
+  {
+   "file": "audio/resa/por-c1e83e08f8.mp3",
+   "source": "commons-ll-por-c1e83e08f8",
+   "speaker": "Santamarcanda",
+   "lang": "pt",
+   "text": "gato"
+  },
+  {
+   "file": "audio/resa/nld-9f4fa166aa.mp3",
+   "source": "commons-ll-nld-9f4fa166aa",
+   "speaker": "Robin van der Vliet",
+   "lang": "nl",
+   "text": "hond"
+  },
+  {
+   "file": "audio/resa/nld-b8104f02d9.mp3",
+   "source": "commons-ll-nld-b8104f02d9",
+   "speaker": "Procrastineur49",
+   "lang": "nl",
+   "text": "Marathontoren"
+  },
+  {
+   "file": "audio/resa/nld-efe9acee9d.mp3",
+   "source": "commons-ll-nld-efe9acee9d",
+   "speaker": "Frank Geerlings",
+   "lang": "nl",
+   "text": "Langgerekt dwarshuis"
+  },
+  {
+   "file": "audio/resa/pol-91fa76e45f.mp3",
+   "source": "commons-ll-pol-91fa76e45f",
+   "speaker": "Gower",
+   "lang": "pl",
+   "text": "dom"
+  },
+  {
+   "file": "audio/resa/pol-93b1ffebf4.mp3",
+   "source": "commons-ll-pol-93b1ffebf4",
+   "speaker": "Gower",
+   "lang": "pl",
+   "text": "kot"
+  },
+  {
+   "file": "audio/resa/pol-52b446869c.mp3",
+   "source": "commons-ll-pol-52b446869c",
+   "speaker": "Gower",
+   "lang": "pl",
+   "text": "pies"
+  },
+  {
+   "file": "audio/resa/rus-9b9d48f986.mp3",
+   "source": "commons-ll-rus-9b9d48f986",
+   "speaker": "Lvova",
+   "lang": "ru",
+   "text": "вода"
+  },
+  {
+   "file": "audio/resa/rus-6ac4769d1e.mp3",
+   "source": "commons-ll-rus-6ac4769d1e",
+   "speaker": "Infovarius",
+   "lang": "ru",
+   "text": "дом"
+  },
+  {
+   "file": "audio/resa/rus-d7335912c3.mp3",
+   "source": "commons-ll-rus-d7335912c3",
+   "speaker": "Lvova",
+   "lang": "ru",
+   "text": "кот"
+  },
+  {
+   "file": "audio/resa/eus-a226416011.mp3",
+   "source": "commons-ll-eus-a226416011",
+   "speaker": "Xabier Cañas",
+   "lang": "eu",
+   "text": "etxe"
+  },
+  {
+   "file": "audio/resa/eus-031684e4a7.mp3",
+   "source": "commons-ll-eus-031684e4a7",
+   "speaker": "Xabier Cañas",
+   "lang": "eu",
+   "text": "katu"
+  },
+  {
+   "file": "audio/resa/eus-c86dc2078a.mp3",
+   "source": "commons-ll-eus-c86dc2078a",
+   "speaker": "Xabier Cañas",
+   "lang": "eu",
+   "text": "txakur"
+  },
+  {
+   "file": "audio/resa/bre-3d108edceb.mp3",
+   "source": "commons-ll-bre-3d108edceb",
+   "speaker": "ThonyVezbe",
+   "lang": "br",
+   "text": "dour"
+  },
+  {
+   "file": "audio/resa/bre-ffc4e7b024.mp3",
+   "source": "commons-ll-bre-ffc4e7b024",
+   "speaker": "ThonyVezbe",
+   "lang": "br",
+   "text": "heol"
+  },
+  {
+   "file": "audio/resa/bre-b1afc1ad16.mp3",
+   "source": "commons-ll-bre-b1afc1ad16",
+   "speaker": "Nadej Roudour",
+   "lang": "br",
+   "text": "kazh"
+  },
+  {
+   "file": "audio/resa/cym-432de6f85d.mp3",
+   "source": "commons-ll-cym-432de6f85d",
+   "speaker": "Jason.nlw",
+   "lang": "cy",
+   "text": "Ewenni"
+  },
+  {
+   "file": "audio/resa/cym-8401742978.mp3",
+   "source": "commons-ll-cym-8401742978",
+   "speaker": "Jason.nlw",
+   "lang": "cy",
+   "text": "Ceinewydd"
+  },
+  {
+   "file": "audio/resa/cym-921a593c8e.mp3",
+   "source": "commons-ll-cym-921a593c8e",
+   "speaker": "Jason.nlw",
+   "lang": "cy",
+   "text": "Crymlyn"
+  },
+  {
+   "file": "audio/resa/ara-454e0b350d.mp3",
+   "source": "commons-ll-ara-454e0b350d",
+   "speaker": "Spotless Mind1988",
+   "lang": "ar",
+   "text": "سلام"
+  },
+  {
+   "file": "audio/resa/ara-151c704df8.mp3",
+   "source": "commons-ll-ara-151c704df8",
+   "speaker": "Spotless Mind1988",
+   "lang": "ar",
+   "text": "سحر"
+  },
+  {
+   "file": "audio/resa/heb-6ff7efdcc8.mp3",
+   "source": "commons-ll-heb-6ff7efdcc8",
+   "speaker": "YaronSh",
+   "lang": "he",
+   "text": "שלום"
+  },
+  {
+   "file": "audio/resa/heb-7f8fcadfec.mp3",
+   "source": "commons-ll-heb-7f8fcadfec",
+   "speaker": "Ijon",
+   "lang": "he",
+   "text": "אוקיינוס"
+  },
+  {
+   "file": "audio/resa/heb-6f67efadf3.mp3",
+   "source": "commons-ll-heb-6f67efadf3",
+   "speaker": "Ijon",
+   "lang": "he",
+   "text": "סיפור"
+  },
+  {
+   "file": "audio/resa/fas-372b18f57c.mp3",
+   "source": "commons-ll-fas-372b18f57c",
+   "speaker": "Darafsh",
+   "lang": "fa",
+   "text": "آب"
+  },
+  {
+   "file": "audio/resa/fas-527fe2f37e.mp3",
+   "source": "commons-ll-fas-527fe2f37e",
+   "speaker": "Darafsh",
+   "lang": "fa",
+   "text": "خانه"
+  },
+  {
+   "file": "audio/resa/fas-a55a00775b.mp3",
+   "source": "commons-ll-fas-a55a00775b",
+   "speaker": "Darafsh",
+   "lang": "fa",
+   "text": "نان"
+  },
+  {
+   "file": "audio/resa/tur-81df65c4fc.mp3",
+   "source": "commons-ll-tur-81df65c4fc",
+   "speaker": "Basak",
+   "lang": "tr",
+   "text": "kedi"
+  },
+  {
+   "file": "audio/resa/tur-caa335d311.mp3",
+   "source": "commons-ll-tur-caa335d311",
+   "speaker": "ToprakM",
+   "lang": "tr",
+   "text": "anne"
+  },
+  {
+   "file": "audio/resa/tur-9f41a936bb.mp3",
+   "source": "commons-ll-tur-9f41a936bb",
+   "speaker": "Basak",
+   "lang": "tr",
+   "text": "kuş"
+  },
+  {
+   "file": "audio/resa/hin-31e2c117ba.mp3",
+   "source": "commons-ll-hin-31e2c117ba",
+   "speaker": "AryamanA",
+   "lang": "hi",
+   "text": "पानी"
+  },
+  {
+   "file": "audio/resa/hin-db20c26c12.mp3",
+   "source": "commons-ll-hin-db20c26c12",
+   "speaker": "AryamanA",
+   "lang": "hi",
+   "text": "कुत्ता"
+  },
+  {
+   "file": "audio/resa/hin-c2705980d0.mp3",
+   "source": "commons-ll-hin-c2705980d0",
+   "speaker": "AryamanA",
+   "lang": "hi",
+   "text": "हवा"
+  },
+  {
+   "file": "audio/resa/ben-a0f1693728.mp3",
+   "source": "commons-ll-ben-a0f1693728",
+   "speaker": "Titodutta",
+   "lang": "bn",
+   "text": "নমস্কার"
+  },
+  {
+   "file": "audio/resa/ben-87af234cdd.mp3",
+   "source": "commons-ll-ben-87af234cdd",
+   "speaker": "Titodutta",
+   "lang": "bn",
+   "text": "ধন্যবাদ"
+  },
+  {
+   "file": "audio/resa/ben-f6cdf1e56b.mp3",
+   "source": "commons-ll-ben-f6cdf1e56b",
+   "speaker": "Titodutta",
+   "lang": "bn",
+   "text": "জল"
+  },
+  {
+   "file": "audio/resa/tam-bd1590a08c.mp3",
+   "source": "commons-ll-tam-bd1590a08c",
+   "speaker": "Sriveenkat",
+   "lang": "ta",
+   "text": "பூனை"
+  },
+  {
+   "file": "audio/resa/tam-0a48317029.mp3",
+   "source": "commons-ll-tam-0a48317029",
+   "speaker": "Sriveenkat",
+   "lang": "ta",
+   "text": "தீவு"
+  },
+  {
+   "file": "audio/resa/tam-3b5f1f8891.mp3",
+   "source": "commons-ll-tam-3b5f1f8891",
+   "speaker": "Sriveenkat",
+   "lang": "ta",
+   "text": "தாத்தா"
+  },
+  {
+   "file": "audio/resa/mal-589e01d0c7.mp3",
+   "source": "commons-ll-mal-589e01d0c7",
+   "speaker": "Netha Hussain",
+   "lang": "ml",
+   "text": "നമസ്കാരം"
+  },
+  {
+   "file": "audio/resa/mal-4ff7fe819c.mp3",
+   "source": "commons-ll-mal-4ff7fe819c",
+   "speaker": "Vis M",
+   "lang": "ml",
+   "text": "നന്ദി"
+  },
+  {
+   "file": "audio/resa/mal-ba7b2c7143.mp3",
+   "source": "commons-ll-mal-ba7b2c7143",
+   "speaker": "Vis M",
+   "lang": "ml",
+   "text": "വെള്ളം"
+  },
+  {
+   "file": "audio/resa/sat-fea5e59646.mp3",
+   "source": "commons-ll-sat-fea5e59646",
+   "speaker": "R Ashwani Banjan Murmu",
+   "lang": "sat",
+   "text": "ᱚᱲᱟᱜ"
+  },
+  {
+   "file": "audio/resa/sat-a5b8b41e81.mp3",
+   "source": "commons-ll-sat-a5b8b41e81",
+   "speaker": "Ramjit Tudu",
+   "lang": "sat",
+   "text": "ᱯᱩᱥᱤ"
+  },
+  {
+   "file": "audio/resa/sat-56242d4efc.mp3",
+   "source": "commons-ll-sat-56242d4efc",
+   "speaker": "Joy sagar Murmu",
+   "lang": "sat",
+   "text": "ᱥᱮᱛᱟ"
+  },
+  {
+   "file": "audio/resa/jpn-cabe1d11d4.mp3",
+   "source": "commons-ll-jpn-cabe1d11d4",
+   "speaker": "葵心",
+   "lang": "ja",
+   "text": "家"
+  },
+  {
+   "file": "audio/resa/jpn-22479a674b.mp3",
+   "source": "commons-ll-jpn-22479a674b",
+   "speaker": "葵心",
+   "lang": "ja",
+   "text": "太陽"
+  },
+  {
+   "file": "audio/resa/jpn-e9b4077623.mp3",
+   "source": "commons-ll-jpn-e9b4077623",
+   "speaker": "葵心",
+   "lang": "ja",
+   "text": "犬"
+  },
+  {
+   "file": "audio/resa/cmn-0736abe8ff.mp3",
+   "source": "commons-ll-cmn-0736abe8ff",
+   "speaker": "Levi Highway (列维劳德)",
+   "lang": "cmn",
+   "text": "耕者有其田"
+  },
+  {
+   "file": "audio/resa/cmn-8b96aaa267.mp3",
+   "source": "commons-ll-cmn-8b96aaa267",
+   "speaker": "Jouketou",
+   "lang": "cmn",
+   "text": "中央广场"
+  },
+  {
+   "file": "audio/resa/cmn-836b0783e4.mp3",
+   "source": "commons-ll-cmn-836b0783e4",
+   "speaker": "Levi Highway (列维劳德)",
+   "lang": "cmn",
+   "text": "土地改革紀念館"
+  },
+  {
+   "file": "audio/resa/tha-6eb4bc8b4b.mp3",
+   "source": "commons-ll-tha-6eb4bc8b4b",
+   "speaker": "Lim Natee",
+   "lang": "th",
+   "text": "หมู"
+  },
+  {
+   "file": "audio/resa/tha-9fb63c8feb.mp3",
+   "source": "commons-ll-tha-9fb63c8feb",
+   "speaker": "Patsagorn Y.",
+   "lang": "th",
+   "text": "ควัน"
+  },
+  {
+   "file": "audio/resa/tha-0d2d18c6f1.mp3",
+   "source": "commons-ll-tha-0d2d18c6f1",
+   "speaker": "Patsagorn Y.",
+   "lang": "th",
+   "text": "สมมาตร"
+  },
+  {
+   "file": "audio/resa/vie-24500cf229.mp3",
+   "source": "commons-ll-vie-24500cf229",
+   "speaker": "Jessica Nguyen (Pamputt)",
+   "lang": "vi",
+   "text": "nhảy"
+  },
+  {
+   "file": "audio/resa/vie-4910c3387a.mp3",
+   "source": "commons-ll-vie-4910c3387a",
+   "speaker": "Jessica Nguyen (Pamputt)",
+   "lang": "vi",
+   "text": "xanh"
+  },
+  {
+   "file": "audio/resa/vie-7ab3be5239.mp3",
+   "source": "commons-ll-vie-7ab3be5239",
+   "speaker": "Jessica Nguyen (Pamputt)",
+   "lang": "vi",
+   "text": "gặp"
+  },
+  {
+   "file": "audio/resa/tgl-32f6b5ba8f.mp3",
+   "source": "commons-ll-tgl-32f6b5ba8f",
+   "speaker": "Kunokuno",
+   "lang": "tl",
+   "text": "Oo"
+  },
+  {
+   "file": "audio/resa/tgl-21395ce6c5.mp3",
+   "source": "commons-ll-tgl-21395ce6c5",
+   "speaker": "Mateo Ferranco (Matthew Relucio)",
+   "lang": "tl",
+   "text": "Pansit"
+  },
+  {
+   "file": "audio/resa/tgl-5b029bf775.mp3",
+   "source": "commons-ll-tgl-5b029bf775",
+   "speaker": "Kunokuno",
+   "lang": "tl",
+   "text": "Kaugalian"
+  },
+  {
+   "file": "audio/resa/ban-2f02bb8528.mp3",
+   "source": "commons-ll-ban-2f02bb8528",
+   "speaker": "Bayu Gita",
+   "lang": "ban",
+   "text": "céléng"
+  },
+  {
+   "file": "audio/resa/ban-f459a04a43.mp3",
+   "source": "commons-ll-ban-f459a04a43",
+   "speaker": "Bayu Gita",
+   "lang": "ban",
+   "text": "Semut"
+  },
+  {
+   "file": "audio/resa/ban-88bf92716f.mp3",
+   "source": "commons-ll-ban-88bf92716f",
+   "speaker": "Carma citrawati",
+   "lang": "ban",
+   "text": "Kambing"
+  },
+  {
+   "file": "audio/resa/ibo-109948bce0.mp3",
+   "source": "commons-ll-ibo-109948bce0",
+   "speaker": "Iwuala chisom",
+   "lang": "ig",
+   "text": "ụlọ"
+  },
+  {
+   "file": "audio/resa/ibo-07cc09eabc.mp3",
+   "source": "commons-ll-ibo-07cc09eabc",
+   "speaker": "Iwuala chisom",
+   "lang": "ig",
+   "text": "ewu"
+  },
+  {
+   "file": "audio/resa/ibo-5cebf65fe1.mp3",
+   "source": "commons-ll-ibo-5cebf65fe1",
+   "speaker": "Sayvhior",
+   "lang": "ig",
+   "text": "akwa"
+  },
+  {
+   "file": "audio/resa/yor-d0c65905ff.mp3",
+   "source": "commons-ll-yor-d0c65905ff",
+   "speaker": "Pet002",
+   "lang": "yo",
+   "text": "Òṣogbo"
+  },
+  {
+   "file": "audio/resa/yor-4896e12bc1.mp3",
+   "source": "commons-ll-yor-4896e12bc1",
+   "speaker": "Olaturn123",
+   "lang": "yo",
+   "text": "Sápẹ́lẹ́"
+  },
+  {
+   "file": "audio/resa/yor-fad190b49e.mp3",
+   "source": "commons-ll-yor-fad190b49e",
+   "speaker": "Olaturn123",
+   "lang": "yo",
+   "text": "Ìlá-Ọ̀ràngún"
+  },
+  {
+   "file": "audio/resa/hau-907a7fcef2.mp3",
+   "source": "commons-ll-hau-907a7fcef2",
+   "speaker": "HausaDictionary",
+   "lang": "ha",
+   "text": "kai"
+  },
+  {
+   "file": "audio/resa/hau-9c36b8fbe6.mp3",
+   "source": "commons-ll-hau-9c36b8fbe6",
+   "speaker": "HausaDictionary",
+   "lang": "ha",
+   "text": "wannan"
+  },
+  {
+   "file": "audio/resa/hau-282b0a316b.mp3",
+   "source": "commons-ll-hau-282b0a316b",
+   "speaker": "HausaDictionary",
+   "lang": "ha",
+   "text": "shi"
+  },
+  {
+   "file": "audio/resa/swa-461078cdef.mp3",
+   "source": "commons-ll-swa-461078cdef",
+   "speaker": "Byera04",
+   "lang": "sw",
+   "text": "Pikipiki"
+  },
+  {
+   "file": "audio/resa/swa-beb174903c.mp3",
+   "source": "commons-ll-swa-beb174903c",
+   "speaker": "Byera04",
+   "lang": "sw",
+   "text": "Morogoro"
+  },
+  {
+   "file": "audio/resa/swa-ebf2bf5d90.mp3",
+   "source": "commons-ll-swa-ebf2bf5d90",
+   "speaker": "Byera04",
+   "lang": "sw",
+   "text": "Singida"
+  },
+  {
+   "file": "audio/resa/kin-f397350f97.mp3",
+   "source": "commons-ll-kin-f397350f97",
+   "speaker": "Adygrafix250",
+   "lang": "rw",
+   "text": "imbwa"
+  },
+  {
+   "file": "audio/resa/kin-840edd26f1.mp3",
+   "source": "commons-ll-kin-840edd26f1",
+   "speaker": "Adygrafix250",
+   "lang": "rw",
+   "text": "Inzovu"
+  },
+  {
+   "file": "audio/resa/kin-9ff487757b.mp3",
+   "source": "commons-ll-kin-9ff487757b",
+   "speaker": "Adygrafix250",
+   "lang": "rw",
+   "text": "Ingagi"
+  },
+  {
+   "file": "audio/resa/bci-1ade500f80.mp3",
+   "source": "commons-ll-bci-1ade500f80",
+   "speaker": "Franckk1",
+   "lang": "bci",
+   "text": "sua"
+  },
+  {
+   "file": "audio/resa/bci-213a0eeff2.mp3",
+   "source": "commons-ll-bci-213a0eeff2",
+   "speaker": "N'guess ange",
+   "lang": "bci",
+   "text": "fluwa"
+  },
+  {
+   "file": "audio/resa/bci-2fdb8691a2.mp3",
+   "source": "commons-ll-bci-2fdb8691a2",
+   "speaker": "N'guess ange",
+   "lang": "bci",
+   "text": "jaba"
+  },
+  {
+   "file": "audio/resa/que-f98cc1b370.mp3",
+   "source": "commons-ll-que-f98cc1b370",
+   "speaker": "Eavq",
+   "lang": "qu",
+   "text": "allqu"
+  },
+  {
+   "file": "audio/resa/que-17e00aec1c.mp3",
+   "source": "commons-ll-que-17e00aec1c",
+   "speaker": "Elwinlhq",
+   "lang": "qu",
+   "text": "sisay"
+  },
+  {
+   "file": "audio/resa/que-bdcc959c78.mp3",
+   "source": "commons-ll-que-bdcc959c78",
+   "speaker": "Elwinlhq",
+   "lang": "qu",
+   "text": "usay"
+  },
+  {
+   "file": "audio/resa/hat-ebd8e94881.mp3",
+   "source": "commons-ll-hat-ebd8e94881",
+   "speaker": "Jnermano",
+   "lang": "ht",
+   "text": "Istwa"
+  },
+  {
+   "file": "audio/resa/hat-be8de1c65d.mp3",
+   "source": "commons-ll-hat-be8de1c65d",
+   "speaker": "Jnermano",
+   "lang": "ht",
+   "text": "Lavalas"
+  },
+  {
+   "file": "audio/resa/hat-db76a57ef6.mp3",
+   "source": "commons-ll-hat-db76a57ef6",
+   "speaker": "Jnermano",
+   "lang": "ht",
+   "text": "Gwo dekouvèt"
+  },
+  {
+   "file": "audio/resa/atj-8b178639b6.mp3",
+   "source": "commons-ll-atj-8b178639b6",
+   "speaker": "Bilbo40",
+   "lang": "atj",
+   "text": "Manawan"
+  },
+  {
+   "file": "audio/resa/atj-138ab868e7.mp3",
+   "source": "commons-ll-atj-138ab868e7",
+   "speaker": "Missatikamekw",
+   "lang": "atj",
+   "text": "Opictikweak"
+  },
+  {
+   "file": "audio/resa/atj-680fb74a86.mp3",
+   "source": "commons-ll-atj-680fb74a86",
+   "speaker": "Missatikamekw",
+   "lang": "atj",
+   "text": "Moriak"
+  }
+ ]
+}

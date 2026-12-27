@@ -79,7 +79,98 @@
       "de": "Nennen Sie ein Beispiel aus der Tour für etwas, bei dem die Quellen sicher sind, und eines für etwas, worüber die Forschung uneins ist.",
       "es": "Dé un ejemplo del recorrido de algo sobre lo que las fuentes están seguras y otro de algo en lo que los investigadores no están de acuerdo.",
       "fr": "Donnez un exemple tiré de la visite de quelque chose dont les sources sont sûres et un exemple de quelque chose sur quoi les chercheurs ne sont pas d’accord."
-    }
+    },
+    "exitAnswer": {
+      "text": {
+        "sv": "Säkert: till exempel att Odoaker tvingade Romulus Augustulus att abdikera 476, eller att Alarik plundrade Rom i tre dagar 410. Inte överens: varför Västrom föll (Demandt räknade upp 210 teorier), om det var ett fall eller en förvandling, och om armén hade blivit svagare redan före 376.",
+        "en": "Certain: for example that Odoacer forced Romulus Augustulus to abdicate in 476, or that Alaric plundered Rome for three days in 410. Not agreed: why the Western Empire fell (Demandt listed 210 theories), whether it was a fall or a transformation, and whether the army had already grown weaker before 376.",
+        "de": "Sicher: zum Beispiel, dass Odoaker 476 Romulus Augustulus zum Abdanken zwang oder dass Alarich 410 Rom drei Tage lang plünderte. Umstritten: warum Westrom fiel (Demandt zählte 210 Theorien auf), ob es ein Untergang oder ein Wandel war und ob das Heer schon vor 376 schwächer geworden war.",
+        "es": "Seguro: por ejemplo, que Odoacro obligó a Rómulo Augústulo a abdicar en 476, o que Alarico saqueó Roma durante tres días en 410. Sin acuerdo: por qué cayó el Imperio de Occidente (Demandt enumeró 210 teorías), si fue una caída o una transformación, y si el ejército ya se había debilitado antes de 376.",
+        "fr": "Sûr : par exemple, qu’Odoacre a forcé Romulus Augustule à abdiquer en 476, ou qu’Alaric a pillé Rome pendant trois jours en 410. Pas d’accord : pourquoi l’Empire d’Occident est tombé (Demandt a dénombré 210 théories), si ce fut une chute ou une transformation, et si l’armée s’était déjà affaiblie avant 376."
+      },
+      "sources": [
+        "wp-fall-western-roman-empire",
+        "wp-romulus-augustulus"
+      ]
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "abdikera",
+          "en": "abdicate",
+          "de": "abdanken",
+          "es": "abdicar",
+          "fr": "abdiquer"
+        },
+        "text": {
+          "sv": "När en härskare lämnar tronen, frivilligt eller för att någon tvingar fram det.",
+          "en": "When a ruler gives up the throne, by choice or because someone forces it.",
+          "de": "Wenn ein Herrscher auf den Thron verzichtet, freiwillig oder unter Zwang.",
+          "es": "Cuando un gobernante deja el trono, por voluntad propia o porque alguien lo obliga.",
+          "fr": "Quand un souverain quitte le trône, de son plein gré ou sous la contrainte."
+        },
+        "sources": [
+          "wp-romulus-augustulus"
+        ]
+      },
+      {
+        "term": {
+          "sv": "Västrom",
+          "en": "the Western Roman Empire",
+          "de": "Westrom",
+          "es": "el Imperio romano de Occidente",
+          "fr": "l’Empire romain d’Occident"
+        },
+        "text": {
+          "sv": "Den västra delen av Romarriket. Den östra delen styrdes från Konstantinopel.",
+          "en": "The western part of the Roman Empire. The eastern part was ruled from Constantinople.",
+          "de": "Der westliche Teil des Römischen Reiches. Der östliche Teil wurde von Konstantinopel aus regiert.",
+          "es": "La parte occidental del Imperio romano. La parte oriental se gobernaba desde Constantinopla.",
+          "fr": "La partie occidentale de l’Empire romain. La partie orientale était dirigée depuis Constantinople."
+        },
+        "sources": [
+          "wp-fall-western-roman-empire"
+        ]
+      },
+      {
+        "term": {
+          "sv": "insignier",
+          "en": "insignia",
+          "de": "Insignien",
+          "es": "insignias",
+          "fr": "insignes"
+        },
+        "text": {
+          "sv": "Föremål och kläder som visar att någon är kejsare, till exempel krona och mantel.",
+          "en": "Objects and clothes that show that someone is emperor, for example a crown and a cloak.",
+          "de": "Gegenstände und Kleider, die zeigen, dass jemand Kaiser ist, zum Beispiel Krone und Mantel.",
+          "es": "Objetos y ropas que muestran que alguien es emperador, por ejemplo una corona y un manto.",
+          "fr": "Objets et vêtements qui montrent que quelqu’un est empereur, par exemple une couronne et un manteau."
+        },
+        "sources": [
+          "wp-romulus-augustulus"
+        ]
+      },
+      {
+        "term": {
+          "sv": "krönika",
+          "en": "chronicle",
+          "de": "Chronik",
+          "es": "crónica",
+          "fr": "chronique"
+        },
+        "text": {
+          "sv": "En text där någon skriver upp händelser år för år. Den kan innehålla fel, till exempel ett datum som har skrivits av fel.",
+          "en": "A text in which someone records events year by year. It can contain mistakes, for example a date that was copied wrongly.",
+          "de": "Ein Text, in dem jemand Ereignisse Jahr für Jahr aufschreibt. Er kann Fehler enthalten, zum Beispiel ein falsch abgeschriebenes Datum.",
+          "es": "Un texto en el que alguien anota los hechos año por año. Puede contener errores, por ejemplo una fecha mal copiada.",
+          "fr": "Un texte où quelqu’un note les événements année par année. Il peut contenir des erreurs, par exemple une date mal recopiée."
+        },
+        "sources": [
+          "wp-romulus-augustulus"
+        ]
+      }
+    ]
   },
   "steps": [
     {

@@ -149,9 +149,10 @@ const overlaps = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b
  * markörerna (singles i ordning, viktigast först) får etikett ovanför markören, eller under den om det är upptaget ovanför. En etikett får inte hamna
  * utanför ytan eller ovanpå andra etiketter, markörer (markers: [{ id, box }]) eller klungor (badges: [box]).
  * Markören under muspekaren (hoverId) får alltid sin etikett. pxOf(e) är markörens storlek på skärmen.
+ * lift(e) är höjden på en 3D-figur i markörens ställe (provläget, #4695): etiketten ställs ovanför den, inte över den.
  * Returnerar [{ e, p, text, x, y }] där (x, y) är etikettens nedre mittpunkt.
  */
-export function placeLabels(singles, { W, H, hoverId, markers, badges, blocked = [], soft = [], priority = () => false, text, pxOf }) {
+export function placeLabels(singles, { W, H, hoverId, markers, badges, blocked = [], soft = [], priority = () => false, text, pxOf, lift = () => 0 }) {
   // blocked: rutor där etiketter inte får hamna, till exempel knappar över globen i smal skärm (#289)
   // soft: rutor som etiketter viker för (rikesnamn och medaljer, #358), men som de pågående krigen får lägga sin etikett över om
   // ingen annan plats finns (priority(singel), högst WAR_LABELS). Annars täckte rikesnamnen all plats över Europa 1914–1918 och
@@ -175,7 +176,8 @@ export function placeLabels(singles, { W, H, hoverId, markers, badges, blocked =
       badges.some(b => overlaps(box, b)) || (mark && markers.some(m => m.id !== e.id && overlaps(box, m.box))) ||
       (strict && soft.some(b => overlaps(box, b)))));
     // Ovanför markören, eller under den om platsen ovanför är upptagen (#358, till exempel av ett rikes namn)
-    const above = { x0: cx - w / 2, x1: cx + w / 2, y0: p.y - off - h, y1: p.y - off };
+    const up = Math.max(off, lift(e) + 3);
+    const above = { x0: cx - w / 2, x1: cx + w / 2, y0: p.y - up - h, y1: p.y - up };
     const below = { x0: cx - w / 2, x1: cx + w / 2, y0: p.y + off, y1: p.y + off + h };
     let box = [above, below].find(b => free(b));
     if (!box && urgent.has(it)) {

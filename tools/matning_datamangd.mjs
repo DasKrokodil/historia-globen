@@ -85,7 +85,7 @@ for (const f of VARIANTS) {
 const frames = n => `new Promise(r => { let i = 0; const f = () => ++i >= ${n} ? r() : requestAnimationFrame(f); requestAnimationFrame(f); })`;
 
 async function measure(browser, factor, vp) {
-  const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+  const context = await browser.newContext({ locale: 'sv-SE', viewport: { width: vp.width, height: vp.height } });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));

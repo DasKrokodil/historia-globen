@@ -38,6 +38,7 @@ test('en variant visas bara när den är godkänd och finns på språket, utan r
   assert.equal(humorText(d, 'a', 'sv'), 'Svenska');
   assert.equal(humorText(d, 'a', 'en'), 'English');
   assert.equal(humorText(d, 'b', 'sv'), null, 'ej godkänd');
+  assert.ok(humorText(d, 'b', 'sv', { drafts: true }), 'utkast visas i provläget');
   assert.equal(humorText(d, 'c', 'en'), null, 'ingen engelsk reservtext, ingen svensk för en');
   assert.equal(humorText(d, 'c', 'de'), null);
   assert.equal(humorText(d, 'd', 'sv'), null, 'tom text');

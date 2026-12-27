@@ -87,6 +87,7 @@ export class RoutePop {
     this.route = route; this.leg = leg;
     // Ordning (#1571): rubrik, tid, sammanfattning, noten som en hopfälld rad (oenigheten syns alltid som en rad), Läs mer,
     // och sist en hopfälld rad med källor och status. Osäkerhet göms inte: noten har sin rubrik synlig.
+    const hadFocus = this.pop.contains(document.activeElement); // ritas rutan om ska fokus stanna i den (#3621)
     this.pop.innerHTML = `<button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <div class="rp-head"><span class="swatch" style="background:${esc(col)}"></span><strong>${esc(t(route.title))}</strong></div>
       <p class="rp-note">${esc(kindLabel(route.kind))} · ${esc(formatEventTime(route))}</p>
@@ -102,6 +103,7 @@ export class RoutePop {
     this.pop.setAttribute('aria-label', t(route.title));
     this.pop.hidden = false;
     this.pop.scrollTop = 0;
+    if (hadFocus) this.pop.querySelector('[data-close]').focus({ preventScroll: true });
     const host = this.pop.offsetParent?.getBoundingClientRect() ?? { left: 0, top: 0, width: innerWidth, height: innerHeight };
     // Rutan hålls mellan knapparna uppe och tidslinjen nere, och rullar inuti när texten är lång
     const minTop = Math.max(8, (document.querySelector('.top-actions')?.getBoundingClientRect().bottom ?? 0) - host.top + 8);

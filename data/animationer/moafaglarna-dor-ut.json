@@ -1,0 +1,124 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Ungefärliga områden, inga gränser. År e.Kr. Rad 0–13 är en datormodell, inte fynd: Tomlinson m.fl. 2023, figur 4A, en förhandsversion; den granskade artikeln från 2024 är stängd och bara läst som sammanfattning. Åren är avlästa för hand ur kartans färger, med ett fel på ungefär 16–32 år, och mittpunkterna och radierna är våra. Rad 10 (Sydalperna) är 1502–1517 i kartan; 1535 är modellens slutår för bergsmoan, ur tillägget till artikeln. Rad 4 och 5 är 1550–1565 i kartan; 1567 är modellens sista slutår på Nordön, ur tillägget. Modellen täcker sex arter tillsammans. from och to 1200 är klockans början: moafåglar fanns på båda öarna långt innan. Rad 14–16 är daterade fynd från Sydön, små så att de skiljs från modellen. De tänds när spannet för platsens sista fynd börjar och slocknar när det slutar. Rad 14: Euphrates Cave, 1287–1391 (663–559 cal BP, Wood m.fl. 2012). Rad 15: Dart River-dalen, där dyngan slutar i sent 1300-tal, här 1370–1400 (Wood och Wilmshurst 2019). Rad 16: inre Otago, 1300–1420 (Anderson m.fl. 2010); punkten är orten Waikaia, eftersom artikeln inte ger någon koordinat. Taupo på Nordön är utelämnat, eftersom fyndet bara visar att moafåglar fanns där efter 232. Inget öppet, daterat sista fynd från Nordön har hittats. walk: figuren är en bergsmoa, som bara fanns på Sydön. Den går från Euphrates Cave mot Dart River-dalen, två platser där arten är belagd. Vägen är en gissning. Den tonar ut 1502–1535, då modellen låter arten försvinna. Källorna öppnade 2026-12-25.",
+  "source": "tomlinson-2023-moamodell",
+  "tone": "#5fd0b0",
+  "clock": {
+    "sv": "ca {time}",
+    "en": "c. {time}",
+    "de": "ca. {time}",
+    "es": "hacia {time}",
+    "fr": "vers {time}"
+  },
+  "years": [
+    [0, 1200],
+    [3900, 1250],
+    [7600, 1318],
+    [11600, 1400],
+    [15600, 1490],
+    [18400, 1570]
+  ],
+  "camera": [
+    [1200, -40.7, 172.8, 2.6],
+    [1570, -40.7, 172.8, 2.6]
+  ],
+  "walk": {
+    "form": "moa",
+    "points": [
+      [1225, -41.5, 172.6],
+      [1385, -41.5, 172.6],
+      [1480, -44.0, 170.1]
+    ],
+    "gone": [1502, 1535]
+  },
+  "places": [
+    {
+      "row": 14,
+      "name": {
+        "sv": "Euphrates Cave",
+        "en": "Euphrates Cave",
+        "de": "Euphrates Cave",
+        "es": "Euphrates Cave",
+        "fr": "Euphrates Cave"
+      },
+      "time": {
+        "sv": "1287–1391",
+        "en": "1287–1391",
+        "de": "1287–1391",
+        "es": "1287–1391",
+        "fr": "1287–1391"
+      },
+      "keep": true,
+      "side": "west",
+      "sideSmall": "west",
+      "dy": -6,
+      "dySmall": -6
+    },
+    {
+      "row": 15,
+      "name": {
+        "sv": "Dart River-dalen",
+        "en": "Dart River valley",
+        "de": "Tal des Dart River",
+        "es": "Valle del río Dart",
+        "fr": "Vallée de la Dart River"
+      },
+      "time": {
+        "sv": "slutet av 1300-talet",
+        "en": "late 14th century",
+        "de": "spätes 14. Jahrhundert",
+        "es": "finales del siglo XIV",
+        "fr": "fin du XIVe siècle"
+      },
+      "wide": true,
+      "dy": -14
+    },
+    {
+      "row": 16,
+      "name": {
+        "sv": "Inre Otago",
+        "en": "Inland Otago",
+        "de": "Inneres Otago",
+        "es": "Interior de Otago",
+        "fr": "Otago intérieur"
+      },
+      "time": {
+        "sv": "1300–1420",
+        "en": "1300–1420",
+        "de": "1300–1420",
+        "es": "1300–1420",
+        "fr": "1300–1420"
+      },
+      "keep": true,
+      "dy": 24
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "km",
+    "from",
+    "to",
+    "last",
+    "gone"
+  ],
+  "rows": [
+    [-35.5, 173.9, 110, 1200, 1200, 1325, 1340],
+    [-36.9, 175.1, 85, 1200, 1200, 1325, 1340],
+    [-37.7, 175.6, 110, 1200, 1200, 1502, 1517],
+    [-38.2, 177.9, 100, 1200, 1200, 1502, 1517],
+    [-39.0, 175.9, 150, 1200, 1200, 1550, 1567],
+    [-40.4, 175.9, 125, 1200, 1200, 1550, 1567],
+    [-39.3, 174.2, 75, 1200, 1200, 1502, 1517],
+    [-41.6, 173.7, 85, 1200, 1200, 1438, 1453],
+    [-42.3, 172.3, 140, 1200, 1200, 1471, 1485],
+    [-43.6, 171.7, 130, 1200, 1200, 1471, 1485],
+    [-44.2, 169.6, 115, 1200, 1200, 1502, 1535],
+    [-45.3, 170.1, 125, 1200, 1200, 1438, 1453],
+    [-46.2, 168.6, 120, 1200, 1200, 1438, 1453],
+    [-45.4, 167.5, 105, 1200, 1200, 1471, 1485],
+    [-41.238, 172.43, 30, 1287, 1287, 1287, 1391],
+    [-44.542, 168.385, 30, 1370, 1370, 1370, 1400],
+    [-45.725, 168.848, 30, 1300, 1300, 1300, 1420]
+  ]
+}

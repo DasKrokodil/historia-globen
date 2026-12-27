@@ -1,0 +1,31 @@
+/* Gemensamt för skisserna. Variablerna är kopierade ur css/style.css (:root); typsnitten är sajtens egna. */
+@import url("../../../fonts/fonts.css");
+:root{color-scheme:dark;--fs-1:12px;--fs-2:14px;--fs-3:16px;--fs-4:20px;--fs-5:28px;--night:#0b1219;--night-2:#121c26;--night-3:#1b2833;--line:#2b3a46;--control-line:#5e7485;--parchment:#ecdfc2;--parchment-dim:#a9a08c;--brass:#d6b06a;--brass-deep:#9c7a3c;--brass-light:color-mix(in srgb,var(--brass) 70%,#fff);--ocean:#13324a;--land:#c8b48a;--f-d:"IM Fell English",Georgia,serif;--f-b:"Instrument Sans",system-ui,sans-serif;--f-m:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--night);color:var(--parchment);font:var(--fs-3)/1.45 var(--f-b);overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brass-light);outline-offset:2px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+.app{position:relative;height:100%;display:flex;flex-direction:column}
+.topp{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--night-2);min-height:61px}
+.topp .ar{font:500 26px var(--f-m);margin-right:auto}
+.k{min-height:44px;padding:0 16px;border:1px solid var(--control-line);border-radius:22px;background:var(--night-2);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.k:hover{background:var(--night-3)}
+.k.p,.k[aria-pressed=true]{background:var(--brass);color:#1a1408;border-color:var(--brass);font-weight:600}
+.scen{position:relative;flex:1;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.dim{color:var(--parchment-dim)}.mono{font-family:var(--f-m);font-size:var(--fs-1)}.liten{font-size:var(--fs-2)}
+.rub{font-family:var(--f-d);font-weight:400;font-size:var(--fs-5);line-height:1.15}
+.sok{width:100%;height:48px;background:var(--night);border:1px solid var(--control-line);border-radius:8px;padding:0 14px}
+.rad{width:100%;min-height:48px;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:6px 12px}
+button.rad:hover,.rad.vald{background:var(--night-3)}.rad.vald{box-shadow:inset 3px 0 var(--brass)}
+.rad .n{margin-left:auto;text-align:right;white-space:nowrap;font:var(--fs-1) var(--f-m);color:var(--parchment-dim)}
+.panel{background:var(--night-2);border:1px solid var(--line);border-radius:10px}
+.rulla{overflow:auto;overscroll-behavior:contain}
+.ev{display:grid;grid-template-columns:124px 1fr;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:var(--fs-2)}
+.ev b{font:500 var(--fs-1)/1.7 var(--f-m);color:var(--brass)}
+.pk{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.notis{border:1px dashed var(--control-line);border-radius:8px;padding:10px 12px;font-size:var(--fs-2)}
+@media(max-width:700px){.topp{gap:6px;padding:8px}.topp .ar{font-size:22px}.topp .k{padding:0 12px;font-size:var(--fs-2)}.ev{grid-template-columns:116px 1fr}}

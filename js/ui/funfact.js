@@ -88,12 +88,20 @@ export class FunFacts {
     this.active = []; this.index = 0; this.shownKey = '';
     this.story = []; // rikets berättelse i fokus (#171), sätts av main.js
     this.pre = this.root.querySelector('.ff-pre');
+    // En bild som inte laddas visar annars webbläsarens trasiga-bild-ikon (#5051, F-22): bilden döljs, ramen och bildtexten står kvar.
+    // error bubblar inte, därför fångas den på vägen ner. Egenskapen display (inte hidden), eftersom .ff-pic img sätter display: block.
+    for (const box of [this.pics, this.events]) box?.addEventListener('error', ev => { if (ev.target?.tagName === 'IMG') ev.target.style.display = 'none'; }, true);
     this.enabled = true; // fun facts är ett eget lager som kan slås av
     this.onArcs = () => {};
+    this.linkAll = () => false; // provläget Överraska mig (js/overraska.js)
+    this.quiet = () => false; // provläget Gissa först: kortet läses inte upp före gissningen, svaret står i texten
     this.onSelect = () => {}; // öppnar hela faktarutan ("Läs mer")
     this.onReveal = () => {}; // stänger faktarutan när fliken trycks medan rutan täcker kortet
     this.onSources = () => {};
     this.onNew = () => {};
+    this.ledRegel = null; // (f, filters, themeIds) → sant, falskt eller null (som förut); provläget ?prova=amnen (#5056)
+    this.onShown = () => {}; // efter att kortet ritats, före uppläsningen (provläget Överraska mig, #4459)
+    this.onSynced = () => {}; // efter att fliken och kortet fått sina lägen
     this._announcedKey = '';
     this.announcementsEnabled = true;
     this.surprise = surprise;
@@ -182,7 +190,7 @@ export class FunFacts {
     const active = [...story, ...(!this.enabled ? [] : this.all.filter(f =>
       year >= f.show[0] && year <= f.show[1] &&
       isVisibleReview(f.review) &&
-      f.events.every(id => this.byId[id] && (themeIds ? themeIds.has(id) : filters.has(this.byId[id].category))))
+      (this.ledRegel?.(f, filters, themeIds) ?? f.events.every(id => this.byId[id] && (themeIds ? themeIds.has(id) : filters.has(this.byId[id].category))))) // ledRegel: provläget ?prova=amnen (#5056), något led i ämnet; null = som förut
       // Kort som jämför flera händelser (samtidighet) först, sedan det som började senast, så att det nya syns
       .sort((a, b) => (b.events.length > 1) - (a.events.length > 1) || b.show[0] - a.show[0]))];
     this.year = year;
@@ -400,7 +408,7 @@ export class FunFacts {
       return `<button type="button" class="ff-pic frame-${st.frame}${reserve ? ' ff-reserve' : ''}" data-id="${esc(e.id)}" aria-label="${esc(`${reserve ? `${category}, ${year}, ${t(e.title)}` : ui('ff.pictureCard')}: ${ui('ff.readMoreAbout', { title: t(e.title) })}`)}"${reserve ? ` style="--ff-reserve-color:${esc(CAT[e.category]?.color || 'var(--brass)')}"` : ''}>
         ${img ? `<img src="${esc(img.file)}" alt="" width="800" height="600">` : `<span class="ff-reserve-top" aria-hidden="true"><img class="ff-reserve-icon" src="img/icons/${esc(icon)}.svg" alt="" width="40" height="40"><span class="ff-reserve-year">${esc(year)}</span></span><span class="ff-reserve-category" aria-hidden="true">${esc(category)}</span>`}
         ${label ? `<span class="ff-badge">${esc(label)}</span>` : ''}
-        <span class="ff-cap">${shown.length > 1 || reserve ? `<span class="ff-name">${esc(t(e.title))}</span>` : ''}<span class="ff-more">${esc(ui('ff.readMore'))}</span></span>
+        <span class="ff-cap${shown.length > 1 || reserve ? '' : ' ff-cap-reserve'}"><span class="ff-name">${esc(t(e.title))}</span></span>
       </button>`;
     }).join('');
     for (const b of this.pics.querySelectorAll('.ff-pic')) b.addEventListener('click', () => this.onSelect(b.dataset.id));
@@ -423,7 +431,7 @@ export class FunFacts {
       <span class="ff-reserve-top" aria-hidden="true"><img class="ff-reserve-icon" src="img/icons/${esc(icon)}.svg" alt="" width="40" height="40"><span class="ff-reserve-year">${esc(year)}</span></span>
       <span class="ff-reserve-category" aria-hidden="true">${esc(category)}</span>
       <span class="ff-badge">${esc(ui('ff.symbol'))}</span>
-      <span class="ff-cap"><span class="ff-name">${esc(t(e.title))}</span><span class="ff-more">${esc(ui('ff.readMore'))}</span></span>
+      <span class="ff-cap"><span class="ff-name">${esc(t(e.title))}</span></span>
     </button>`;
     this.pics.querySelector('.ff-pic').addEventListener('click', ev => this.onSelect(ev.currentTarget.dataset.id));
   }
@@ -451,7 +459,7 @@ export class FunFacts {
   }
 
   _announce(f) {
-    if (!this.announcementsEnabled) return;
+    if (!this.announcementsEnabled || this.quiet?.(f)) return;
     const text = this.announcement();
     const key = `${f.id}:${this.index}:${text}`;
     if (key === this._announcedKey) return;
@@ -521,19 +529,24 @@ export class FunFacts {
    */
   _syncArcs(force = false) {
     const f = this.active[this.index];
-    const hidden = !f || f.kind === 'empire' || this.root.hidden || (narrow.matches && this.sheetState === 'closed');
+    const hidden = !f || f.kind === 'empire' || this.root.hidden || (narrow.matches && this.sheetState === 'closed' && !this.linkAll(f));
     const [a, ...rest] = hidden ? [] : f.events.map(id => this.byId[id]);
     const lit = rest.filter(b => arcLit(a, b, this.year));
-    const key = lit.map(b => b.id).join('|') + (hidden ? '!' : '');
+    // Provläget Överraska mig binder ihop alla kortets händelser: de som inte pågår samtidigt får ett streckat streck
+    const dashed = rest.length && this.linkAll(f) ? rest.filter(b => !lit.includes(b)) : [];
+    const key = lit.map(b => b.id).join('|') + '/' + dashed.map(b => b.id).join('|') + (hidden ? '!' : '');
     if (!force && key === this._arcKey) return;
     this._arcKey = key;
     this.root.dataset.arcs = String(lit.length); // hur många bågar som lyser nu (för proven och för stilen)
-    this.onArcs(lit.map(b => [[a._lat, a._lon], [b._lat, b._lon]]));
+    this.root.dataset.dashed = String(dashed.length);
+    const par = b => [[a._lat, a._lon], [b._lat, b._lon]];
+    this.onArcs([...lit.map(par), ...dashed.map(b => [...par(b), true])]);
   }
 
   _syncYear() {
     this._moveRuler();
     this._syncArcs();
+    this.onSynced();
   }
 
   /**
@@ -579,6 +592,7 @@ export class FunFacts {
     if (this.peekCount) this.peekCount.textContent = count;
     this.tab.setAttribute('aria-label', ui('ff.show', { n: count }));
     this._syncSheet();
+    this.onSynced();
     if (!f || (this.minimized && !asSheet) || (this.detailOpen && !asSheet)) { this.root.hidden = true; this.root.dataset.funfactId = ''; if (!(f && this.detailOpen && !asSheet)) this._announcedKey = ''; /* faktarutan som täcker kortet ska inte få det uppläst igen när den stängs (#1138) */ this._arcKey = ''; this.onArcs([]); return; }
     this.root.dataset.funfactId = f.id;
     const story = f.kind === 'empire';
@@ -621,6 +635,7 @@ export class FunFacts {
     this.pager.textContent = this.active.length > 1 ? ui('ff.pager', { n: this.index + 1, total: this.active.length }) : '';
     this.next.hidden = this.active.length < 2;
     this.root.hidden = false;
+    this.onShown(f);
     this._announce(f);
     this._maybeHint();
     // Bågar från första händelsen till de övriga som pågår samtidigt med den vid det valda året (inte när panelen är stängd)

@@ -63,6 +63,19 @@
       "es": "Elija uno de los siete hechos del recorrido. Escriba primero: ¿qué fue lo nuevo y para quién valía? Después, si da tiempo: ¿qué dicen las fuentes con certeza y qué consta solo en una fuente o es incierto (véase la nota de la pensión popular o del parlamentarismo)?",
       "fr": "Choisissez l’un des sept événements de la visite. Écrivez d’abord : qu’y avait-il de nouveau, et pour qui cela valait-il ? Puis, si le temps le permet : que disent les sources avec certitude, et que ne dit qu’une seule source ou qu’est-ce qui est incertain (voir la note de la retraite populaire ou du parlementarisme) ?"
     },
+    "exitAnswer": {
+      "text": {
+        "sv": "Till exempel barnbidraget 1948: nytt var att det betalades ut oavsett inkomst, och det gällde barnfamiljer. Eller folkpensionen 1913: den omfattade i stort sett hela befolkningen. Att den var först i världen står bara på en källas sida och har inte jämförts med någon annan.",
+        "en": "For example child benefit in 1948: what was new was that it was paid regardless of income, and it applied to families with children. Or the state pension in 1913: it covered almost the whole population. That it was the first in the world is stated by only one source and has not been compared with any other.",
+        "de": "Zum Beispiel das Kindergeld 1948: Neu war, dass es unabhängig vom Einkommen gezahlt wurde, und es galt für Familien mit Kindern. Oder die Volksrente 1913: Sie umfasste fast die ganze Bevölkerung. Dass sie die erste der Welt war, steht nur in einer Quelle und wurde mit keiner anderen verglichen.",
+        "es": "Por ejemplo, el subsidio por hijo de 1948: lo nuevo era que se pagaba sin importar los ingresos, y valía para las familias con hijos. O la pensión popular de 1913: abarcaba a casi toda la población. Que fuera la primera del mundo lo dice una sola fuente y no se ha comparado con ninguna otra.",
+        "fr": "Par exemple les allocations familiales de 1948 : la nouveauté était qu’elles étaient versées quel que soit le revenu, et elles concernaient les familles avec enfants. Ou la retraite populaire de 1913 : elle couvrait presque toute la population. Qu’elle ait été la première au monde ne figure que dans une source et n’a pas été comparé à une autre."
+      },
+      "sources": [
+        "wp-sv-barnbidrag-i-sverige",
+        "wp-sv-folkpension"
+      ]
+    },
     "glossary": [
       {
         "term": {

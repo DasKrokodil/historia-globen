@@ -63,6 +63,21 @@
       "es": "Elija uno de los siete acontecimientos del recorrido. Escriba primero: ¿quién usó la historia y cómo? Luego, si da tiempo, escriba: ¿qué fin tenía según las fuentes del recorrido y qué no se puede saber con certeza (vea la nota de la Mostra Augustea, del Curso breve o del Kigensetsu)?",
       "fr": "Choisissez l’un des sept événements de la visite. Écrivez d’abord : qui a utilisé l’histoire, et comment ? Écrivez ensuite, si le temps le permet : dans quel but selon les sources de la visite, et que ne peut-on pas savoir avec certitude (voir la note de la Mostra Augustea, du Précis ou du Kigensetsu) ?"
     },
+    "exitAnswer": {
+      "text": {
+        "sv": "Till exempel Hermannsdenkmal 1875: monumentet använde hövdingen Arminius som symbol för tysk enhet. Syftet var att visa ett enat Tyskland, men uppgifter om strider mellan stammarna lämnades utanför. Osäkert är till exempel, i Mostra Augustea, vilken dag utställningen stängde; besökssiffran finns bara i en källa.",
+        "en": "For example the Hermannsdenkmal in 1875: the monument used the chieftain Arminius as a symbol of German unity. The aim was to show a united Germany, but accounts of fighting between the tribes were left out. Uncertain, for example, in the Mostra Augustea, is which day the exhibition closed; the visitor figure is found in only one source.",
+        "de": "Zum Beispiel das Hermannsdenkmal 1875: Das Denkmal nutzte den Fürsten Arminius als Symbol deutscher Einheit. Es sollte ein geeintes Deutschland zeigen, doch Angaben über Kämpfe zwischen den Stämmen ließ man weg. Unsicher ist zum Beispiel bei der Mostra Augustea, an welchem Tag die Ausstellung schloss; die Besucherzahl steht nur in einer Quelle.",
+        "es": "Por ejemplo, el Hermannsdenkmal de 1875: el monumento usó al caudillo Arminio como símbolo de la unidad alemana. El objetivo era mostrar una Alemania unida, pero se dejaron fuera los datos sobre luchas entre las tribus. No es seguro, por ejemplo, en la Mostra Augustea, qué día cerró la exposición; la cifra de visitantes aparece en una sola fuente.",
+        "fr": "Par exemple le Hermannsdenkmal en 1875 : le monument a fait du chef Arminius un symbole de l’unité allemande. Le but était de montrer une Allemagne unie, mais on a laissé de côté les luttes entre les tribus. Ce qui reste incertain, par exemple pour la Mostra Augustea, c’est le jour de clôture de l’exposition ; le nombre de visiteurs ne figure que dans une source."
+      },
+      "sources": [
+        "wp-en-hermannsdenkmal",
+        "dhm-bandel-hermannsdenkmal",
+        "wp-it-mostra-augustea-della-romanita",
+        "cambridge-marcello-2011-augustan-exhibition"
+      ]
+    },
     "glossary": [
       {
         "term": {

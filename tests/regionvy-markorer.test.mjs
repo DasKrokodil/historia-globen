@@ -271,6 +271,16 @@ test('ortnamnen: prioritet, inga krockar med varandra eller markörerna, och ald
   assert.equal(out[0].align, 'left');
 });
 
+test('ett land långt över havet (far) får namnet en bit längre ned när punkten är täckt, andra länder inte (#1690)', () => {
+  const chip = { x0: 16, y0: 171, x1: 296, y1: 337 };
+  const land = { id: 'nb-036', kind: 'neighbour', text: 'Australien', far: true, p: { x: 297, y: 315 } };
+  const run = c => placeNames([c], { W: 1400, H: 900, blocked: [chip, { x0: 316, y0: 308, x1: 702, y1: 345 }], measure: t => t.length * 8 });
+  const [out] = run(land);
+  assert.ok(out && out.box.y0 >= chip.y1 && out.box.y0 < land.p.y + 45, JSON.stringify(out));
+  assert.equal(out.x, land.p.x);
+  assert.deepEqual(run({ ...land, far: false }), []);
+});
+
 test('en ort med händelser under en enskild markör får sitt namn bredvid markören, utan prick (#1682)', () => {
   const mark = { x0: 85, y0: 85, x1: 115, y1: 115 };
   const cand = { id: 'a', kind: 'place', text: 'Vordingborg', hasEvents: true, p: { x: 100, y: 100 } };

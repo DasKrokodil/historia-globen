@@ -17,6 +17,63 @@
     "es": "Del mar Rojo a Malaca: ciudades portuarias que crecen, oro y marfil del interior de África y porcelana de Asia, 300–1414.",
     "fr": "De la mer Rouge à Malacca : des villes portuaires qui grandissent, l’or et l’ivoire de l’intérieur de l’Afrique et la porcelaine d’Asie, 300–1414."
   },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Arkeologer har hittat glaspärlor och porslin från Kina och Persien i Stora Zimbabwe, och även mynt från Kilwa. Staden hade alltså kontakt med handeln på Indiska oceanen.",
+        "en": "Archaeologists have found glass beads and porcelain from China and Persia at Great Zimbabwe, and also coins from Kilwa. So the city was in contact with the Indian Ocean trade.",
+        "de": "In Groß-Simbabwe wurden Glasperlen und Porzellan aus China und Persien gefunden, und auch Münzen aus Kilwa. Die Stadt stand also mit dem Handel auf dem Indischen Ozean in Verbindung.",
+        "es": "En Gran Zimbabue se han encontrado cuentas de vidrio y porcelana de China y Persia, y también monedas de Kilwa. La ciudad estaba, pues, en contacto con el comercio del océano Índico.",
+        "fr": "Des perles de verre et de la porcelaine de Chine et de Perse ont été retrouvées au Grand Zimbabwe, ainsi que des pièces de Kilwa. La ville était donc en contact avec le commerce de l’océan Indien."
+      },
+      "sources": ["wp-great-zimbabwe", "wp-kilwa-kisiwani"]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Shonafolkets förfäder byggde Stora Zimbabwe. Kolonialstyret pressade arkeologer att förneka att afrikaner hade byggt staden, och först på 1950-talet var forskarna överens.",
+        "en": "The ancestors of the Shona people built Great Zimbabwe. The colonial government pressured archaeologists to deny that Africans had built the city, and only by the 1950s did scholars agree.",
+        "de": "Die Vorfahren der Shona bauten Groß-Simbabwe. Die Kolonialregierung drängte Archäologen, zu leugnen, dass Afrikaner die Stadt gebaut hatten. Erst in den 1950er-Jahren war sich die Forschung einig.",
+        "es": "Los antepasados del pueblo shona construyeron Gran Zimbabue. El gobierno colonial presionó a los arqueólogos para que negaran que la ciudad era obra de africanos, y solo en la década de 1950 hubo acuerdo entre los investigadores.",
+        "fr": "Les ancêtres du peuple shona ont bâti le Grand Zimbabwe. Le gouvernement colonial a fait pression sur les archéologues pour qu’ils nient que des Africains avaient construit la ville, et les chercheurs ne se sont accordés que dans les années 1950."
+      },
+      "sources": ["wp-great-zimbabwe"]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Hur många bodde i Stora Zimbabwe? Äldre uppskattningar säger omkring 20 000 människor när staden var som störst. En nyare studie säger högst 10 000.",
+        "en": "How many people lived in Great Zimbabwe? Older estimates say around 20,000 people when the city was at its largest. A more recent study says no more than 10,000.",
+        "de": "Wie viele Menschen lebten in Groß-Simbabwe? Ältere Schätzungen nennen rund 20.000 Menschen in der Blütezeit der Stadt. Eine neuere Studie nennt höchstens 10.000.",
+        "es": "¿Cuántas personas vivían en Gran Zimbabue? Las estimaciones más antiguas hablan de unas 20 000 personas en el momento de mayor tamaño de la ciudad. Un estudio más reciente habla de 10 000 como máximo.",
+        "fr": "Combien de personnes vivaient au Grand Zimbabwe ? Les estimations anciennes parlent d’environ 20 000 personnes quand la ville était la plus grande. Une étude plus récente parle de 10 000 au maximum."
+      },
+      "sources": ["wp-great-zimbabwe"]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Hur stora var Zheng Hes största skepp? Vissa källor anger upp till 183 meter, men forskare är oense om ifall så stora skepp har funnits.",
+        "en": "How big were Zheng He’s largest ships? Some sources say up to 183 metres, but scholars disagree about whether ships that large ever existed.",
+        "de": "Wie groß waren die größten Schiffe von Zheng He? Manche Quellen nennen bis zu 183 Meter, doch die Forschung ist sich uneinig, ob es so große Schiffe gab.",
+        "es": "¿Qué tamaño tenían los barcos más grandes de Zheng He? Algunas fuentes hablan de hasta 183 metros, pero los investigadores no se ponen de acuerdo sobre si existieron barcos tan grandes.",
+        "fr": "Quelle taille avaient les plus grands navires de Zheng He ? Certaines sources parlent de 183 mètres au maximum, mais les chercheurs ne s’accordent pas sur l’existence de navires aussi grands."
+      },
+      "sources": ["wp-zheng-he"]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Varför riket Mapungubwe gick under omkring 1300 vet vi inte. Den gamla förklaringen, att klimatet förändrades kraftigt, har visat sig vara fel.",
+        "en": "We do not know why the kingdom of Mapungubwe collapsed around 1300. The old explanation, that the climate changed drastically, has turned out to be wrong.",
+        "de": "Warum das Reich Mapungubwe um 1300 unterging, wissen wir nicht. Die alte Erklärung, ein starker Klimawandel, hat sich als falsch erwiesen.",
+        "es": "No sabemos por qué desapareció el reino de Mapungubwe hacia 1300. La antigua explicación, un cambio drástico del clima, ha resultado ser errónea.",
+        "fr": "Nous ne savons pas pourquoi le royaume de Mapungubwe a disparu vers 1300. L’ancienne explication, un changement brutal du climat, s’est révélée fausse."
+      },
+      "sources": ["wp-kingdom-of-mapungubwe"]
+    }
+  ],
   "review": "source-checked",
   "steps": [
     {

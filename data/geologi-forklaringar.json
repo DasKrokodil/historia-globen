@@ -1,0 +1,482 @@
+{
+ "schema": "historia-globen/geologi-forklaringar@1",
+ "note": "Korta förklaringar av enheterna i data/geologi.json (#4677). Bara vad namnet betyder och vad som kännetecknar tiden; nivå och årtal läses ur data/geologi.json (ICS). Egna formuleringar ur källorna i varje post, ingen text kopierad. Källorna är oense om varifrån namnet Kambrium kommer (NPS: forntida walesiska stammar, Wikipedia: det latinska namnet på Wales), så det sägs inte. Se docs/datamodell.md.",
+ "units": {
+  "hadean": {
+   "text": {
+    "sv": "Uppkallad efter Hades, underjordens gud i grekisk myt. Jorden var nybildad, och ytan tros ha varit smält.",
+    "en": "Named after Hades, god of the underworld in Greek myth. The Earth was newly formed, and its surface is thought to have been molten.",
+    "de": "Benannt nach Hades, dem Gott der Unterwelt im griechischen Mythos. Die Erde war gerade entstanden, ihre Oberfläche war vermutlich geschmolzen.",
+    "es": "Lleva el nombre de Hades, dios del inframundo en el mito griego. La Tierra acababa de formarse y se cree que su superficie estaba fundida.",
+    "fr": "Du nom d’Hadès, dieu des enfers dans le mythe grec. La Terre venait de se former et sa surface était sans doute en fusion."
+   },
+   "sources": [
+    "wp-hadean"
+   ],
+   "review": "source-checked"
+  },
+  "archean": {
+   "text": {
+    "sv": "Namnet kommer av grekiskans ord för början. De äldsta kända spåren av liv, mattor av mikrober, är från den här eonen.",
+    "en": "The name comes from the Greek word for beginning. The oldest known traces of life, mats of microbes, date from this eon.",
+    "de": "Der Name kommt vom griechischen Wort für Anfang. Die ältesten bekannten Spuren von Leben, Matten aus Mikroben, stammen aus diesem Äon.",
+    "es": "El nombre viene de la palabra griega para comienzo. Los rastros de vida más antiguos que se conocen, tapetes de microbios, son de este eón.",
+    "fr": "Le nom vient du mot grec pour commencement. Les plus anciennes traces de vie connues, des tapis de microbes, datent de cet éon."
+   },
+   "sources": [
+    "wp-archean"
+   ],
+   "review": "source-checked"
+  },
+  "eoarchean": {
+   "text": {
+    "sv": "Arkeikums första era. En del forskare placerar livets början här, andra tidigare.",
+    "en": "The first era of the Archean. Some researchers place the beginning of life here, others earlier.",
+    "de": "Die erste Ära des Archaikums. Manche Forschende setzen den Beginn des Lebens hier an, andere früher.",
+    "es": "La primera era del Arcaico. Algunos investigadores sitúan aquí el comienzo de la vida; otros, antes.",
+    "fr": "La première ère de l’Archéen. Certains chercheurs y placent le début de la vie, d’autres le situent plus tôt."
+   },
+   "sources": [
+    "wp-eoarchean"
+   ],
+   "review": "source-checked"
+  },
+  "paleoarchean": {
+   "text": {
+    "sv": "Namnets första del är grekiska för gammal. De äldsta bekräftade spåren av liv är från den här eran.",
+    "en": "The first part of the name is Greek for ancient. The oldest confirmed traces of life are from this era.",
+    "de": "Der erste Teil des Namens ist griechisch für alt. Die ältesten bestätigten Spuren von Leben stammen aus dieser Ära.",
+    "es": "La primera parte del nombre significa antiguo en griego. Los rastros de vida más antiguos confirmados son de esta era.",
+    "fr": "La première partie du nom signifie ancien en grec. Les plus anciennes traces de vie confirmées datent de cette ère."
+   },
+   "sources": [
+    "wp-paleoarchean"
+   ],
+   "review": "source-checked"
+  },
+  "mesoarchean": {
+   "text": {
+    "sv": "Härifrån kommer de första beläggen för att jordens plattor gled ner under varandra på samma sätt som i dag.",
+    "en": "From this era comes the first evidence of the Earth’s plates sliding beneath one another as they do today.",
+    "de": "Aus dieser Ära stammen die ersten Belege dafür, dass Erdplatten wie heute untereinander abtauchten.",
+    "es": "De esta era son los primeros indicios de que las placas de la Tierra se hundían unas bajo otras como hoy.",
+    "fr": "De cette ère datent les premiers indices de plaques terrestres glissant les unes sous les autres comme aujourd’hui."
+   },
+   "sources": [
+    "wp-mesoarchean"
+   ],
+   "review": "source-checked"
+  },
+  "neoarchean": {
+   "text": {
+    "sv": "Arkeikums sista era. Mikrober gav ifrån sig syre, som började öka i luften.",
+    "en": "The last era of the Archean. Microbes gave off oxygen, which began to increase in the air.",
+    "de": "Die letzte Ära des Archaikums. Mikroben gaben Sauerstoff ab, der in der Luft zuzunehmen begann.",
+    "es": "La última era del Arcaico. Los microbios desprendían oxígeno, que empezó a aumentar en el aire.",
+    "fr": "La dernière ère de l’Archéen. Des microbes rejetaient de l’oxygène, qui a commencé à augmenter dans l’air."
+   },
+   "sources": [
+    "wp-neoarchean"
+   ],
+   "review": "source-checked"
+  },
+  "proterozoic": {
+   "text": {
+    "sv": "Namnet betyder tidigare liv. Luften fick fritt syre, och mot slutet fanns många flercelliga varelser med mjuka kroppar.",
+    "en": "The name means earlier life. The air gained free oxygen, and towards the end there were many soft-bodied creatures made of many cells.",
+    "de": "Der Name bedeutet früheres Leben. Die Luft erhielt freien Sauerstoff, und gegen Ende gab es viele vielzellige Lebewesen mit weichem Körper.",
+    "es": "El nombre significa vida anterior. El aire adquirió oxígeno libre y hacia el final había muchos seres pluricelulares de cuerpo blando.",
+    "fr": "Le nom signifie vie antérieure. L’air s’est enrichi en oxygène libre et, vers la fin, il existait de nombreux êtres pluricellulaires au corps mou."
+   },
+   "sources": [
+    "wp-proterozoic"
+   ],
+   "review": "source-checked"
+  },
+  "paleoproterozoic": {
+   "text": {
+    "sv": "Den längsta eran i jordens historia. Syret ökade kraftigt i luften.",
+    "en": "The longest era in the Earth’s history. Oxygen increased greatly in the air.",
+    "de": "Die längste Ära der Erdgeschichte. Der Sauerstoff in der Luft nahm stark zu.",
+    "es": "La era más larga de la historia de la Tierra. El oxígeno del aire aumentó mucho.",
+    "fr": "La plus longue ère de l’histoire de la Terre. L’oxygène a fortement augmenté dans l’air."
+   },
+   "sources": [
+    "wp-paleoproterozoic"
+   ],
+   "review": "source-checked"
+  },
+  "siderian": {
+   "text": {
+    "sv": "Namnet kommer av grekiskans ord för järn och syftar på järnrika bergarter i band som bildades då.",
+    "en": "The name comes from the Greek word for iron and refers to the banded, iron-rich rocks formed at the time.",
+    "de": "Der Name kommt vom griechischen Wort für Eisen und bezieht sich auf gebänderte, eisenreiche Gesteine, die damals entstanden.",
+    "es": "El nombre viene de la palabra griega para hierro y alude a las rocas en bandas ricas en hierro que se formaron entonces.",
+    "fr": "Le nom vient du mot grec pour fer et évoque les roches rubanées, riches en fer, formées à cette époque."
+   },
+   "sources": [
+    "wp-siderian"
+   ],
+   "review": "source-checked"
+  },
+  "rhyacian": {
+   "text": {
+    "sv": "Namnet kommer av ett grekiskt ord för lavaström och syftar på lager av stelnad magma i Sydafrika.",
+    "en": "The name comes from a Greek word for a stream of lava and refers to layers of solidified magma in South Africa.",
+    "de": "Der Name kommt von einem griechischen Wort für Lavastrom und bezieht sich auf Schichten erstarrten Magmas in Südafrika.",
+    "es": "El nombre viene de una palabra griega para corriente de lava y alude a capas de magma solidificado en Sudáfrica.",
+    "fr": "Le nom vient d’un mot grec pour coulée de lave et évoque des couches de magma solidifié en Afrique du Sud."
+   },
+   "sources": [
+    "wp-rhyacian"
+   ],
+   "review": "source-checked"
+  },
+  "orosirian": {
+   "text": {
+    "sv": "Namnet är grekiska för bergskedja. Under periodens senare del bildades berg på nästan alla kontinenter.",
+    "en": "The name is Greek for mountain range. In the later part of the period, mountains formed on almost every continent.",
+    "de": "Der Name ist griechisch für Gebirgskette. Im späteren Teil der Periode entstanden auf fast allen Kontinenten Gebirge.",
+    "es": "El nombre significa cordillera en griego. En la segunda parte del periodo se formaron montañas en casi todos los continentes.",
+    "fr": "Le nom signifie chaîne de montagnes en grec. Dans la seconde partie de la période, des montagnes se sont formées sur presque tous les continents."
+   },
+   "sources": [
+    "wp-orosirian"
+   ],
+   "review": "source-checked"
+  },
+  "statherian": {
+   "text": {
+    "sv": "Namnet kommer av grekiskans ord för stabil. På de flesta kontinenter blev berggrunden stadigare.",
+    "en": "The name comes from the Greek word for stable. On most continents the bedrock became steadier.",
+    "de": "Der Name kommt vom griechischen Wort für stabil. Auf den meisten Kontinenten festigte sich der Gesteinsuntergrund.",
+    "es": "El nombre viene de la palabra griega para estable. En la mayoría de los continentes el basamento rocoso se volvió más firme.",
+    "fr": "Le nom vient du mot grec pour stable. Sur la plupart des continents, le socle rocheux s’est consolidé."
+   },
+   "sources": [
+    "wp-statherian"
+   ],
+   "review": "source-checked"
+  },
+  "mesoproterozoic": {
+   "text": {
+    "sv": "Superkontinenten Columbia bröts upp och en ny, Rodinia, bildades. Livet började föröka sig sexuellt.",
+    "en": "The supercontinent Columbia broke up and a new one, Rodinia, formed. Life began to reproduce sexually.",
+    "de": "Der Superkontinent Columbia zerbrach, und ein neuer, Rodinia, entstand. Das Leben begann, sich geschlechtlich fortzupflanzen.",
+    "es": "El supercontinente Columbia se fragmentó y se formó otro nuevo, Rodinia. La vida empezó a reproducirse sexualmente.",
+    "fr": "Le supercontinent Columbia s’est fragmenté et un nouveau, la Rodinia, s’est formé. La vie a commencé à se reproduire de façon sexuée."
+   },
+   "sources": [
+    "wp-mesoproterozoic"
+   ],
+   "review": "source-checked"
+  },
+  "calymmian": {
+   "text": {
+    "sv": "Namnet kommer av grekiskans ord för täcke. Lager av bergarter bredde ut sig över kontinenternas äldre grund.",
+    "en": "The name comes from the Greek word for cover. Layers of rock spread over the older base of the continents.",
+    "de": "Der Name kommt vom griechischen Wort für Decke. Gesteinsschichten breiteten sich über den älteren Sockel der Kontinente aus.",
+    "es": "El nombre viene de la palabra griega para cubierta. Capas de roca se extendieron sobre la base más antigua de los continentes.",
+    "fr": "Le nom vient du mot grec pour couverture. Des couches de roches se sont étendues sur le socle plus ancien des continents."
+   },
+   "sources": [
+    "wp-calymmian"
+   ],
+   "review": "source-checked"
+  },
+  "ectasian": {
+   "text": {
+    "sv": "Namnet är grekiska för utvidgning: lagren som täckte kontinenternas grund fortsatte att breda ut sig.",
+    "en": "The name is Greek for extension: the layers covering the base of the continents went on spreading.",
+    "de": "Der Name ist griechisch für Ausdehnung: Die Schichten über dem Sockel der Kontinente breiteten sich weiter aus.",
+    "es": "El nombre significa extensión en griego: las capas que cubrían la base de los continentes siguieron extendiéndose.",
+    "fr": "Le nom signifie extension en grec : les couches qui couvraient le socle des continents ont continué de s’étendre."
+   },
+   "sources": [
+    "wp-ectasian"
+   ],
+   "review": "source-checked"
+  },
+  "stenian": {
+   "text": {
+    "sv": "Namnet kommer av grekiskans ord för smal och syftar på smala stråk av omvandlade bergarter. Superkontinenten Rodinia blev färdig.",
+    "en": "The name comes from the Greek word for narrow and refers to narrow belts of altered rock. The supercontinent Rodinia was completed.",
+    "de": "Der Name kommt vom griechischen Wort für schmal und bezieht sich auf schmale Gürtel umgewandelter Gesteine. Der Superkontinent Rodinia war vollständig.",
+    "es": "El nombre viene de la palabra griega para estrecho y alude a franjas estrechas de rocas transformadas. El supercontinente Rodinia quedó completo.",
+    "fr": "Le nom vient du mot grec pour étroit et évoque d’étroites bandes de roches transformées. Le supercontinent Rodinia était achevé."
+   },
+   "sources": [
+    "wp-stenian"
+   ],
+   "review": "source-checked"
+  },
+  "neoproterozoic": {
+   "text": {
+    "sv": "Proterozoikums sista era. Superkontinenten Rodinia bröts upp, och inlandsisar kan ha nått ända till ekvatorn.",
+    "en": "The last era of the Proterozoic. The supercontinent Rodinia broke up, and ice sheets may have reached the equator.",
+    "de": "Die letzte Ära des Proterozoikums. Der Superkontinent Rodinia zerbrach, und Eisschilde reichten vielleicht bis zum Äquator.",
+    "es": "La última era del Proterozoico. El supercontinente Rodinia se fragmentó y los mantos de hielo quizá llegaron hasta el ecuador.",
+    "fr": "La dernière ère du Protérozoïque. Le supercontinent Rodinia s’est fragmenté et des calottes glaciaires ont peut-être atteint l’équateur."
+   },
+   "sources": [
+    "wp-neoproterozoic"
+   ],
+   "review": "source-checked"
+  },
+  "tonian": {
+   "text": {
+    "sv": "Namnet kommer av grekiskans ord för sträckning och syftar på att superkontinenten Rodinia drogs isär.",
+    "en": "The name comes from the Greek word for stretch and refers to the supercontinent Rodinia being pulled apart.",
+    "de": "Der Name kommt vom griechischen Wort für Dehnung und bezieht sich darauf, dass der Superkontinent Rodinia auseinandergezogen wurde.",
+    "es": "El nombre viene de la palabra griega para estiramiento y alude a que el supercontinente Rodinia se fue separando.",
+    "fr": "Le nom vient du mot grec pour étirement et évoque l’écartèlement du supercontinent Rodinia."
+   },
+   "sources": [
+    "wp-tonian"
+   ],
+   "review": "source-checked"
+  },
+  "cryogenian": {
+   "text": {
+    "sv": "Namnet är grekiska för köld och födelse. Isen bredde ut sig enormt; forskarna är oense om den täckte hela jorden.",
+    "en": "The name is Greek for cold and birth. Ice spread enormously; researchers disagree on whether it covered the whole Earth.",
+    "de": "Der Name ist griechisch für Kälte und Geburt. Das Eis breitete sich gewaltig aus; ob es die ganze Erde bedeckte, ist umstritten.",
+    "es": "El nombre significa frío y nacimiento en griego. El hielo se extendió enormemente; los investigadores discrepan sobre si cubrió toda la Tierra.",
+    "fr": "Le nom signifie froid et naissance en grec. La glace s’est énormément étendue ; les chercheurs ne s’accordent pas sur le fait qu’elle ait couvert toute la Terre."
+   },
+   "sources": [
+    "wp-cryogenian"
+   ],
+   "review": "source-checked"
+  },
+  "ediacaran": {
+   "text": {
+    "sv": "Uppkallad efter Ediacarakullarna i Australien. Då blev komplexa flercelliga djur för första gången vanliga på många håll.",
+    "en": "Named after the Ediacara Hills in Australia. Complex animals made of many cells became widespread for the first time.",
+    "de": "Benannt nach den Ediacara-Hügeln in Australien. Komplexe vielzellige Tiere waren erstmals weit verbreitet.",
+    "es": "Lleva el nombre de las colinas de Ediacara, en Australia. Por primera vez se extendieron los animales pluricelulares complejos.",
+    "fr": "Du nom des collines d’Ediacara, en Australie. Des animaux pluricellulaires complexes se sont répandus pour la première fois."
+   },
+   "sources": [
+    "wp-ediacaran"
+   ],
+   "review": "source-checked"
+  },
+  "phanerozoic": {
+   "text": {
+    "sv": "Namnet betyder synligt liv. Det är eonen vi lever i, då djur och växter har spritt sig över jorden.",
+    "en": "The name means visible life. It is the eon we live in, during which animals and plants have spread across the Earth.",
+    "de": "Der Name bedeutet sichtbares Leben. Es ist das Äon, in dem wir leben und in dem sich Tiere und Pflanzen über die Erde verbreitet haben.",
+    "es": "El nombre significa vida visible. Es el eón en que vivimos, en el que animales y plantas se han extendido por la Tierra.",
+    "fr": "Le nom signifie vie visible. C’est l’éon où nous vivons, au cours duquel animaux et plantes se sont répandus sur la Terre."
+   },
+   "sources": [
+    "wp-phanerozoic"
+   ],
+   "review": "source-checked"
+  },
+  "paleozoic": {
+   "text": {
+    "sv": "Namnet betyder gammalt liv. Livet i havet blev rikt och tog sig upp på land. Eran slutade med det största massutdöendet man känner till.",
+    "en": "The name means ancient life. Life in the sea grew rich and moved onto land. The era ended with the greatest mass extinction known.",
+    "de": "Der Name bedeutet altes Leben. Das Leben im Meer wurde vielfältig und eroberte das Land. Die Ära endete mit dem größten bekannten Massenaussterben.",
+    "es": "El nombre significa vida antigua. La vida en el mar se diversificó y pasó a tierra firme. La era terminó con la mayor extinción masiva conocida.",
+    "fr": "Le nom signifie vie ancienne. La vie marine s’est diversifiée et a gagné la terre ferme. L’ère s’est terminée par la plus grande extinction de masse connue."
+   },
+   "sources": [
+    "wp-paleozoic",
+    "nps-paleozoic-era"
+   ],
+   "review": "source-checked"
+  },
+  "cambrian": {
+   "text": {
+    "sv": "Många djurgrupper dyker upp på kort tid, den kambriska explosionen. Livet fanns nästan bara i vatten.",
+    "en": "Many groups of animals appear within a short time, the Cambrian explosion. Life was found almost only in water.",
+    "de": "In kurzer Zeit tauchen viele Tiergruppen auf, die kambrische Explosion. Leben gab es fast nur im Wasser.",
+    "es": "Muchos grupos de animales aparecen en poco tiempo: la explosión cámbrica. La vida estaba casi solo en el agua.",
+    "fr": "De nombreux groupes d’animaux apparaissent en peu de temps : l’explosion cambrienne. La vie se trouvait presque uniquement dans l’eau."
+   },
+   "sources": [
+    "nps-cambrian-period"
+   ],
+   "review": "source-checked"
+  },
+  "ordovician": {
+   "text": {
+    "sv": "Uppkallad efter ordovikerna, en stam i Wales. Livet i havet blev mycket rikare. Perioden slutade med ett massutdöende.",
+    "en": "Named after the Ordovices, a tribe in Wales. Life in the sea became much richer. The period ended with a mass extinction.",
+    "de": "Benannt nach den Ordovikern, einem Stamm in Wales. Das Leben im Meer wurde viel reicher. Die Periode endete mit einem Massenaussterben.",
+    "es": "Lleva el nombre de los ordovicos, una tribu de Gales. La vida marina se hizo mucho más rica. El periodo terminó con una extinción masiva.",
+    "fr": "Du nom des Ordovices, une tribu du pays de Galles. La vie marine s’est beaucoup enrichie. La période s’est terminée par une extinction de masse."
+   },
+   "sources": [
+    "nps-ordovician-period"
+   ],
+   "review": "source-checked"
+  },
+  "silurian": {
+   "text": {
+    "sv": "Uppkallad efter silurerna, en stam i Wales. Fiskarna blev fler och fick käkar.",
+    "en": "Named after the Silures, a tribe in Wales. Fish grew more varied, and fish with jaws appeared.",
+    "de": "Benannt nach den Silurern, einem Stamm in Wales. Die Fische wurden vielfältiger, und es gab nun Fische mit Kiefern.",
+    "es": "Lleva el nombre de los siluros, una tribu de Gales. Los peces se diversificaron y aparecieron peces con mandíbulas.",
+    "fr": "Du nom des Silures, une tribu du pays de Galles. Les poissons se sont diversifiés et des poissons à mâchoires sont apparus."
+   },
+   "sources": [
+    "nps-silurian-period"
+   ],
+   "review": "source-checked"
+  },
+  "devonian": {
+   "text": {
+    "sv": "Uppkallad efter Devon i England. Kallas fiskarnas tidsålder. De första skogarna växte upp.",
+    "en": "Named after Devon in England. Known as the Age of Fishes. The first forests grew.",
+    "de": "Benannt nach Devon in England. Gilt als Zeitalter der Fische. Die ersten Wälder wuchsen.",
+    "es": "Lleva el nombre de Devon, en Inglaterra. Se la conoce como la era de los peces. Crecieron los primeros bosques.",
+    "fr": "Du nom du Devon, en Angleterre. On l’appelle l’âge des poissons. Les premières forêts ont poussé."
+   },
+   "sources": [
+    "wp-devonian",
+    "nps-geologic-time-scale"
+   ],
+   "review": "source-checked"
+  },
+  "carboniferous": {
+   "text": {
+    "sv": "Namnet betyder kolförande. Växter från vidsträckta sumpskogar blev med tiden till kol.",
+    "en": "The name means coal-bearing. Plants from vast swamp forests turned into coal over time.",
+    "de": "Der Name bedeutet kohleführend. Aus Pflanzen ausgedehnter Sumpfwälder wurde mit der Zeit Kohle.",
+    "es": "El nombre significa que contiene carbón. Las plantas de extensos bosques pantanosos se convirtieron con el tiempo en carbón.",
+    "fr": "Le nom signifie qui contient du charbon. Les plantes de vastes forêts marécageuses se sont peu à peu changées en charbon."
+   },
+   "sources": [
+    "nps-mississippian-period",
+    "nps-pennsylvanian-period"
+   ],
+   "review": "source-checked"
+  },
+  "permian": {
+   "text": {
+    "sv": "Uppkallad efter Perm i Ryssland. Landmassorna satt ihop i superkontinenten Pangea. Perioden slutade med det största massutdöendet man känner till.",
+    "en": "Named after Perm in Russia. The landmasses were joined in the supercontinent Pangaea. The period ended with the greatest mass extinction known.",
+    "de": "Benannt nach Perm in Russland. Die Landmassen bildeten zusammen den Superkontinent Pangäa. Die Periode endete mit dem größten bekannten Massenaussterben.",
+    "es": "Lleva el nombre de Perm, en Rusia. Las masas de tierra estaban unidas en el supercontinente Pangea. El periodo terminó con la mayor extinción masiva conocida.",
+    "fr": "Du nom de Perm, en Russie. Les terres étaient réunies dans le supercontinent Pangée. La période s’est terminée par la plus grande extinction de masse connue."
+   },
+   "sources": [
+    "nps-permian-period"
+   ],
+   "review": "source-checked"
+  },
+  "mesozoic": {
+   "text": {
+    "sv": "Namnet betyder mellersta livet. Kallas dinosauriernas tidsålder. Superkontinenten Pangea började delas upp i dagens kontinenter.",
+    "en": "The name means middle life. Known as the Age of the Dinosaurs. The supercontinent Pangaea began to split into today’s continents.",
+    "de": "Der Name bedeutet mittleres Leben. Gilt als Zeitalter der Dinosaurier. Der Superkontinent Pangäa begann, in die heutigen Kontinente zu zerfallen.",
+    "es": "El nombre significa vida media. Se la conoce como la era de los dinosaurios. El supercontinente Pangea empezó a dividirse en los continentes actuales.",
+    "fr": "Le nom signifie vie du milieu. On l’appelle l’âge des dinosaures. Le supercontinent Pangée a commencé à se diviser en continents actuels."
+   },
+   "sources": [
+    "wp-mesozoic",
+    "nps-mesozoic-era"
+   ],
+   "review": "source-checked"
+  },
+  "triassic": {
+   "text": {
+    "sv": "De första dinosaurierna och de första däggdjuren dyker upp. Superkontinenten Pangea började spricka.",
+    "en": "The first dinosaurs and the first mammals appear. The supercontinent Pangaea began to break apart.",
+    "de": "Die ersten Dinosaurier und die ersten Säugetiere tauchen auf. Der Superkontinent Pangäa begann zu zerbrechen.",
+    "es": "Aparecen los primeros dinosaurios y los primeros mamíferos. El supercontinente Pangea empezó a romperse.",
+    "fr": "Les premiers dinosaures et les premiers mammifères apparaissent. Le supercontinent Pangée a commencé à se rompre."
+   },
+   "sources": [
+    "nps-triassic-period",
+    "nps-geologic-time-scale"
+   ],
+   "review": "source-checked"
+  },
+  "jurassic": {
+   "text": {
+    "sv": "Uppkallad efter Jurabergen. En storhetstid för dinosaurierna, med jättelika växtätare.",
+    "en": "Named after the Jura Mountains. A golden age for the dinosaurs, with gigantic plant-eaters.",
+    "de": "Benannt nach dem Juragebirge. Eine Blütezeit der Dinosaurier, mit riesigen Pflanzenfressern.",
+    "es": "Lleva el nombre de las montañas del Jura. Una época dorada de los dinosaurios, con herbívoros gigantescos.",
+    "fr": "Du nom du massif du Jura. Un âge d’or pour les dinosaures, avec de gigantesques herbivores."
+   },
+   "sources": [
+    "nps-jurassic-period"
+   ],
+   "review": "source-checked"
+  },
+  "cretaceous": {
+   "text": {
+    "sv": "Namnet kommer av latinets ord för krita, som det finns tjocka lager av från den tiden. De första blommande växterna dyker upp.",
+    "en": "The name comes from the Latin word for chalk, which was laid down in thick beds at the time. The first flowering plants appear.",
+    "de": "Der Name kommt vom lateinischen Wort für Kreide, die sich damals in dicken Schichten ablagerte. Die ersten Blütenpflanzen tauchen auf.",
+    "es": "El nombre viene de la palabra latina para creta, una roca que se depositó en gruesas capas en esa época. Aparecen las primeras plantas con flores.",
+    "fr": "Le nom vient du mot latin pour craie, déposée à l’époque en couches épaisses. Les premières plantes à fleurs apparaissent."
+   },
+   "sources": [
+    "nps-cretaceous-period"
+   ],
+   "review": "source-checked"
+  },
+  "cenozoic": {
+   "text": {
+    "sv": "Namnet betyder nytt liv. Kallas däggdjurens tidsålder. Det är eran vi lever i.",
+    "en": "The name means new life. Known as the Age of Mammals. It is the era we live in.",
+    "de": "Der Name bedeutet neues Leben. Gilt als Zeitalter der Säugetiere. Es ist die Ära, in der wir leben.",
+    "es": "El nombre significa vida nueva. Se la conoce como la era de los mamíferos. Es la era en que vivimos.",
+    "fr": "Le nom signifie vie nouvelle. On l’appelle l’âge des mammifères. C’est l’ère où nous vivons."
+   },
+   "sources": [
+    "wp-cenozoic",
+    "nps-cenozoic-era"
+   ],
+   "review": "source-checked"
+  },
+  "paleogene": {
+   "text": {
+    "sv": "Efter det stora utdöendet tog däggdjur och fåglar allt större plats. Tidiga primater fanns redan.",
+    "en": "After the great extinction, mammals and birds became ever more prominent. Early primates already existed.",
+    "de": "Nach dem großen Aussterben gewannen Säugetiere und Vögel immer mehr an Bedeutung. Frühe Primaten gab es bereits.",
+    "es": "Tras la gran extinción, los mamíferos y las aves cobraron cada vez más importancia. Ya existían primates primitivos.",
+    "fr": "Après la grande extinction, mammifères et oiseaux ont pris de plus en plus de place. Des primates primitifs existaient déjà."
+   },
+   "sources": [
+    "nps-cenozoic-era",
+    "nps-geologic-time-scale"
+   ],
+   "review": "source-checked"
+  },
+  "neogene": {
+   "text": {
+    "sv": "Gräsmarker bredde ut sig över jorden.",
+    "en": "Grasslands spread across the Earth.",
+    "de": "Graslandschaften breiteten sich auf der Erde aus.",
+    "es": "Las praderas se extendieron por la Tierra.",
+    "fr": "Les prairies se sont étendues sur la Terre."
+   },
+   "sources": [
+    "nps-geologic-time-scale"
+   ],
+   "review": "source-checked"
+  },
+  "quaternary": {
+   "text": {
+    "sv": "Perioden vi lever i. Istider har kommit och gått, och den moderna människan uppträder.",
+    "en": "The period we live in. Ice ages have come and gone, and modern humans appear.",
+    "de": "Die Periode, in der wir leben. Eiszeiten kamen und gingen, und der moderne Mensch tritt auf.",
+    "es": "El periodo en que vivimos. Las glaciaciones han ido y venido, y aparece el ser humano moderno.",
+    "fr": "La période où nous vivons. Des glaciations se sont succédé et l’humain moderne apparaît."
+   },
+   "sources": [
+    "nps-quaternary-period",
+    "nps-geologic-time-scale"
+   ],
+   "review": "source-checked"
+  }
+ }
+}

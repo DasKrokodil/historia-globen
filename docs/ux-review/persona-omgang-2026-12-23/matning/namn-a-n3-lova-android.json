@@ -1,0 +1,364 @@
+{
+ "enhet": "android",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 8,
+ "handlingar": 13,
+ "möjliga_döda_klick": 1,
+ "konsolfel": 0,
+ "tid_s": 77,
+ "sista_mått": {
+  "vyn": "360×740",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 63,
+  "tidslinjemarkeringar": {
+   "antal": 0,
+   "minsta": null
+  },
+  "tackta": [
+   {
+    "knapp": "button.gcluster \"8 händelser nära varandra: 3 kulturhände\"",
+    "tacks_av": "li \"Manikeism (ärvt)\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"10 händelser nära varandra: 5 kulturhänd\"",
+    "tacks_av": "button.gorigin \"Buddhism uppstod här: Buddha grundar bud\"",
+    "rutor": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 2 religiösa h\"",
+    "tacks_av": "button.info-btn.rl-about \"Läs om religionerna\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 händelser i\"",
+    "tacks_av": "span.rl-name \"Kristendom\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 3 kulturhände\"",
+    "tacks_av": "span.rl-name \"Manikeism (ärvt)\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 religiös hä\"",
+    "tacks_av": "aside#religion-legend.religion-legend \"Teckenförklaring: religioner\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"46 händelser nära varandra: 9 kulturhänd\"",
+    "tacks_av": "p.rl-hint \"Klicka på ett färgat område för att se r\"",
+    "rutor": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "em \"(osäkert)\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 1 händelse i \"",
+    "tacks_av": "aside#religion-legend.religion-legend \"Teckenförklaring: religioner\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 upptäcktsre\"",
+    "tacks_av": "button.info-btn.rl-about \"Läs om religionerna\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"8 händelser nära varandra: 2 riken och c\"",
+    "tacks_av": "button.info-btn.rl-about \"Läs om religionerna\"",
+    "rutor": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Sultanatet Kilwa, stat utan känd gräns, \"",
+    "tacks_av": "aside#religion-legend.religion-legend \"Teckenförklaring: religioner\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Kungariket Benin, stat utan känd gräns, \"",
+    "tacks_av": "span.rl-name \"Manikeism (ärvt)\"",
+    "rutor": "44×44"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Tysk-romerska riket: rikets symbol. Öppn\"",
+    "tacks_av": "span \"Klicka på ett färgat område för att se r\"",
+    "rutor": "26×26"
+   },
+   {
+    "knapp": "button.gorigin \"Kristendom uppstod här: Jesus korsfästs,\"",
+    "tacks_av": "button.info-btn.rl-about \"Läs om religionerna\"",
+    "rutor": "26×26"
+   },
+   {
+    "knapp": "button.gorigin \"Islam uppstod här: Islams början: Muhamm\"",
+    "tacks_av": "aside#religion-legend.religion-legend \"Teckenförklaring: religioner\"",
+    "rutor": "26×26"
+   },
+   {
+    "knapp": "li \"Mesoamerikansk religion\"",
+    "tacks_av": "h2#layer-menu-title.panel-title \"Lager\"",
+    "rutor": "158×34"
+   },
+   {
+    "knapp": "li \"Traditionell afrikansk religion (vilken \"",
+    "tacks_av": "div#layer-views-title.layer-heading.first \"Förval: vad vill du se på kartan?\"",
+    "rutor": "158×51"
+   },
+   {
+    "knapp": "li \"Övriga traditionella religioner (olika t\"",
+    "tacks_av": "button.view-chip \"Visste du?\"",
+    "rutor": "158×51"
+   },
+   {
+    "knapp": "button.step \"100 år bakåt\"",
+    "tacks_av": "button.view-chip \"Alla händelser\"",
+    "rutor": "37×44"
+   },
+   {
+    "knapp": "button.step \"10 år bakåt\"",
+    "tacks_av": "button.view-chip \"Alla händelser\"",
+    "rutor": "37×44"
+   },
+   {
+    "knapp": "button.step \"1 år bakåt\"",
+    "tacks_av": "button.view-chip \"Alla händelser\"",
+    "rutor": "37×44"
+   },
+   {
+    "knapp": "button#btn-play.play \"Spela upp tiden\"",
+    "tacks_av": "button.view-chip \"Alla händelser\"",
+    "rutor": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 år framåt\"",
+    "tacks_av": "button.view-chip \"Bara kartan\"",
+    "rutor": "37×44"
+   },
+   {
+    "knapp": "button.step \"10 år framåt\"",
+    "tacks_av": "button.view-chip \"Bara kartan\"",
+    "rutor": "37×44"
+   },
+   {
+    "knapp": "button.step \"100 år framåt\"",
+    "tacks_av": "button.view-chip \"Bara kartan\"",
+    "rutor": "37×44"
+   },
+   {
+    "knapp": "button#btn-speed.step.speed \"Uppspelningshastighet: 25 år/s. Tryck fö\"",
+    "tacks_av": "button.view-chip \"Bara kartan\"",
+    "rutor": "48×44"
+   },
+   {
+    "knapp": "button.level-btn.is-door \"←Före 3000 f.Kr.\"",
+    "tacks_av": "button.view-chip \"Alla händelser\"",
+    "rutor": "114×44"
+   },
+   {
+    "knapp": "button.level-btn \"3000 f.Kr.–i dag\"",
+    "tacks_av": "button.view-chip \"Bara kartan\"",
+    "rutor": "101×44"
+   },
+   {
+    "knapp": "div#track.track \"År, 3000 f.Kr.–i dag\"",
+    "tacks_av": "div.view-chips \"Visste du?Bara Visste du?-korten och der\"",
+    "rutor": "328×48"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "tacks_av": "button.view-chip \"Makt och gränser\"",
+    "rutor": "49×14"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button.gcluster \"8 händelser nära varandra: 3 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"10 händelser nära varandra: 5 kulturhänd\"",
+    "storlek": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"6 händelser nära varandra: 2 religiösa h\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 2 händelser i\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 3 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 religiös hä\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"46 händelser nära varandra: 9 kulturhänd\"",
+    "storlek": "34×28"
+   },
+   {
+    "knapp": "button.gcluster \"4 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"5 händelser nära varandra: 3 kulturhände\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 1 händelse i \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"2 händelser nära varandra: 1 upptäcktsre\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"3 händelser nära varandra: 1 upptäcktsre\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster \"8 händelser nära varandra: 2 riken och c\"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gcluster.gcluster-list \"2 händelser nära varandra: 1 rike eller \"",
+    "storlek": "28×28"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Ilkhanatet: rikets symbol. Öppnar faktar\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Chagatai-khanatet: rikets symbol. Öppnar\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Gyllene horden: rikets symbol. Öppnar fa\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin.gempire \"Tysk-romerska riket: rikets symbol. Öppn\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin \"Kristendom uppstod här: Jesus korsfästs,\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin \"Islam uppstod här: Islams början: Muhamm\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.gorigin \"Buddhism uppstod här: Buddha grundar bud\"",
+    "storlek": "26×26"
+   },
+   {
+    "knapp": "button.rl-hint-close \"Stäng\"",
+    "storlek": "36×36"
+   },
+   {
+    "knapp": "button.info-btn.rl-about \"Läs om religionerna\"",
+    "storlek": "147×25"
+   },
+   {
+    "knapp": "li \"Kristendom\"",
+    "storlek": "158×18"
+   },
+   {
+    "knapp": "li \"Islam\"",
+    "storlek": "158×18"
+   },
+   {
+    "knapp": "li \"Manikeism (ärvt)\"",
+    "storlek": "158×18"
+   },
+   {
+    "knapp": "li \"Buddhism\"",
+    "storlek": "158×18"
+   },
+   {
+    "knapp": "li \"Hinduism\"",
+    "storlek": "158×18"
+   },
+   {
+    "knapp": "li \"Jainism (osäkert)\"",
+    "storlek": "158×18"
+   },
+   {
+    "knapp": "li \"Shinto (osäkert)\"",
+    "storlek": "158×18"
+   },
+   {
+    "knapp": "li \"Tengrism (osäkert)\"",
+    "storlek": "158×18"
+   },
+   {
+    "knapp": "li \"Mesoamerikansk religion\"",
+    "storlek": "158×34"
+   },
+   {
+    "knapp": "button.step \"100 år bakåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"10 år bakåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"1 år bakåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button#btn-play.play \"Spela upp tiden\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 år framåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"10 år framåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "button.step \"100 år framåt\"",
+    "storlek": "37×44"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [
+   {
+    "var": "span \"Klicka på ett färgat område för att se r\"",
+    "storlek": "11.5 px",
+    "text": "Klicka på ett färgat område fö"
+   },
+   {
+    "var": "button.info-btn.rl-about \"Läs om religionerna\"",
+    "storlek": "11 px",
+    "text": "Läs om religionerna"
+   }
+  ],
+  "utanfor": [],
+  "overlapp": [
+   {
+    "a": "aside#religion-legend.religion-legend \"Teckenförklaring: religioner\"",
+    "b": "div#layer-menu.layer-menu \"Lager\"",
+    "yta": 30111
+   },
+   {
+    "a": "div#layer-menu.layer-menu \"Lager\"",
+    "b": "footer.timebar \"Står still tills du trycker Fortsätt. Sp\"",
+    "yta": 52808
+   }
+  ],
+  "fri_glob_procent": 22
+ }
+}

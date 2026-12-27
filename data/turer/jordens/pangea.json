@@ -1,0 +1,297 @@
+{
+ "schema": "historia-globen/jordens-tur@1",
+ "version": 1,
+ "id": "pangea",
+ "domain": "geologic",
+ "title": {
+  "sv": "Pangea: när kontinenterna satt ihop",
+  "en": "Pangea: when the continents were joined",
+  "de": "Pangäa: als die Kontinente zusammenhingen",
+  "es": "Pangea: cuando los continentes estaban unidos",
+  "fr": "La Pangée : quand les continents étaient réunis"
+ },
+ "start": {
+  "sv": "Tur: Pangea",
+  "en": "Tour: Pangea",
+  "de": "Tour: Pangäa",
+  "es": "Recorrido: Pangea",
+  "fr": "Visite : la Pangée"
+ },
+ "summary": {
+  "sv": "Sex steg från 300 miljoner år sedan till i dag: Pangea, tre massutdöenden och hur kontinenterna gled isär.",
+  "en": "Six steps from 300 million years ago to today: Pangea, three mass extinctions and how the continents drifted apart.",
+  "de": "Sechs Schritte von vor 300 Millionen Jahren bis heute: Pangäa, drei Massenaussterben und wie die Kontinente auseinanderdrifteten.",
+  "es": "Seis pasos desde hace 300 millones de años hasta hoy: Pangea, tres extinciones masivas y cómo se separaron los continentes.",
+  "fr": "Six étapes, d’il y a 300 millions d’années à aujourd’hui : la Pangée, trois extinctions massives et l’éloignement des continents."
+ },
+ "audience": {
+  "sv": "Årskurs 7–9",
+  "en": "Swedish school years 7–9",
+  "de": "Klassen 7–9",
+  "es": "Cursos 7–9",
+  "fr": "Classes 7 à 9 (numérotation suédoise)"
+ },
+ "review": "source-checked",
+ "lesson": {
+  "grades": "7-9",
+  "minutes": 20,
+  "curriculum": [
+   {
+    "text": {
+     "sv": "Kopplad till Lgr22, geografi i årskurs 7–9: hur processer i jordens inre och på dess yta formar och förändrar landskapet, och hur kartor är uppbyggda.",
+     "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), geography in Swedish school years 7–9: how processes inside the Earth and on its surface shape and change the landscape, and how maps are constructed.",
+     "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geografie in den Klassen 7–9: wie Vorgänge im Erdinneren und an der Erdoberfläche die Landschaft formen und verändern und wie Karten aufgebaut sind.",
+     "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), geografía en los cursos 7–9: cómo los procesos del interior y de la superficie de la Tierra forman y transforman el paisaje, y cómo se construyen los mapas.",
+     "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), géographie en classes 7 à 9 (numérotation suédoise) : comment les processus internes et de surface de la Terre façonnent et modifient le paysage, et comment les cartes sont construites."
+    },
+    "sources": [
+     "skolverket-lgr22-geografi"
+    ]
+   }
+  ],
+  "prerequisites": {
+   "sv": "Eleverna känner igen dagens kontinenter på en karta.",
+   "en": "The students can recognise today’s continents on a map.",
+   "de": "Die Schülerinnen und Schüler erkennen die heutigen Kontinente auf einer Karte.",
+   "es": "El alumnado reconoce los continentes actuales en un mapa.",
+   "fr": "Les élèves reconnaissent les continents actuels sur une carte."
+  },
+  "teacher": {
+   "sv": "Gå igenom turen tillsammans, och låt klassen se kartan röra sig mellan stegen. Två steg har en fråga som besvaras genom att läsa kartan. Prata om skillnaden mellan ett fynd och en rekonstruktion: ingen har sett Pangea, och kartan är en modells uppskattning som kan ändras. Orsakerna till massutdöendena är föreslagna förklaringar. Förslag på tid: 5 minuter start, 10 minuter tur med frågor och 5 minuter för den avslutande frågan.",
+   "en": "Go through the tour together and let the class watch the map move between the steps. Two steps have a question that is answered by reading the map. Talk about the difference between a find and a reconstruction: no one has seen Pangea, and the map is a model’s estimate that may change. The causes of the mass extinctions are proposed explanations. Suggested time: 5 minutes to start, 10 minutes for the tour with questions and 5 minutes for the final question.",
+   "de": "Die Tour gemeinsam durchgehen und die Klasse beobachten lassen, wie sich die Karte zwischen den Schritten bewegt. Zwei Schritte haben eine Frage, die sich durch Lesen der Karte beantworten lässt. Über den Unterschied zwischen einem Fund und einer Rekonstruktion sprechen: Niemand hat Pangäa gesehen, und die Karte ist die Schätzung eines Modells, die sich ändern kann. Die Ursachen der Massenaussterben sind vorgeschlagene Erklärungen. Zeitvorschlag: 5 Minuten Einstieg, 10 Minuten Tour mit Fragen und 5 Minuten für die Abschlussfrage.",
+   "es": "Recorrer la visita en grupo y dejar que la clase vea cómo se mueve el mapa entre los pasos. Dos pasos tienen una pregunta que se responde leyendo el mapa. Hablar de la diferencia entre un hallazgo y una reconstrucción: nadie ha visto Pangea, y el mapa es la estimación de un modelo que puede cambiar. Las causas de las extinciones masivas son explicaciones propuestas. Tiempo sugerido: 5 minutos de introducción, 10 minutos de recorrido con preguntas y 5 minutos para la pregunta final.",
+   "fr": "Parcourir la visite ensemble et laisser la classe regarder la carte bouger entre les étapes. Deux étapes comportent une question à laquelle on répond en lisant la carte. Parler de la différence entre une découverte et une reconstitution : personne n’a vu la Pangée, et la carte est l’estimation d’un modèle qui peut changer. Les causes des extinctions massives sont des explications proposées. Durée suggérée : 5 minutes d’introduction, 10 minutes de visite avec les questions et 5 minutes pour la question finale."
+  },
+  "exitTicket": {
+   "sv": "Vad på globen är en modells uppskattning, och vad bygger forskarna den på? Ge ett exempel från turen.",
+   "en": "What on the globe is a model’s estimate, and what do researchers base it on? Give an example from the tour.",
+   "de": "Was auf dem Globus ist die Schätzung eines Modells, und worauf stützen sich die Forschenden dabei? Ein Beispiel aus der Tour nennen.",
+   "es": "¿Qué parte del globo es la estimación de un modelo y en qué se basan los investigadores? Dar un ejemplo del recorrido.",
+   "fr": "Qu’est-ce qui, sur le globe, est l’estimation d’un modèle, et sur quoi les chercheurs se fondent-ils ? Donner un exemple tiré de la visite."
+  },
+  "exitAnswer": {
+   "text": {
+    "sv": "Kusterna och kontinenternas lägen i äldre tid är en modells uppskattning. Ett exempel på underlag är växtfossil från Iberiska halvön och Nordamerika, som användes för att pröva hur Pangea satt ihop.",
+    "en": "The coastlines and the positions of the continents in the distant past are a model’s estimate. One example of evidence is plant fossils from the Iberian Peninsula and North America, which were used to test how Pangea was joined.",
+    "de": "Die Küsten und die Lage der Kontinente in früherer Zeit sind die Schätzung eines Modells. Ein Beispiel für Belege sind Pflanzenfossilien von der Iberischen Halbinsel und aus Nordamerika, mit denen geprüft wurde, wie Pangäa zusammenhing.",
+    "es": "Las costas y la posición de los continentes en épocas antiguas son la estimación de un modelo. Un ejemplo de prueba son los fósiles de plantas de la península ibérica y de Norteamérica, que se usaron para comprobar cómo estaba unida Pangea.",
+    "fr": "Les côtes et la position des continents aux époques anciennes sont l’estimation d’un modèle. Les plantes fossiles de la péninsule Ibérique et d’Amérique du Nord, utilisées pour vérifier comment la Pangée était assemblée, en sont un exemple de preuve."
+   },
+   "sources": [
+    "correia-2020-pangaea-a",
+    "paleocoastlines-v7-3"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "id": "en-enda-kontinent",
+   "ma": 300,
+   "camera": {
+    "lat": 0,
+    "lon": 10
+   },
+   "status": "omtvistat",
+   "title": {
+    "sv": "Nästan allt land sitter ihop",
+    "en": "Almost all land is joined together",
+    "de": "Fast alles Land hängt zusammen",
+    "es": "Casi toda la tierra está unida",
+    "fr": "Presque toutes les terres sont réunies"
+   },
+   "text": {
+    "sv": "Den här stora kontinenten kallas Pangea. Den fanns för cirka 325–200 miljoner år sedan. I söder låg Gondwana, i norr Laurasia. Forskare har varit oense om hur de två satt ihop från början. En studie från 2020 jämförde bland annat växtfossil från Iberiska halvön och Nordamerika och drog slutsatsen att de redan för 307–299 miljoner år sedan låg som i Wegeners modell av Pangea.",
+    "en": "This large continent is called Pangea. It existed about 325–200 million years ago. Gondwana lay in the south, Laurasia in the north. Researchers have disagreed about how the two were first joined. A study from 2020 compared plant fossils from the Iberian Peninsula and North America, among other evidence, and concluded that 307–299 million years ago they already lay as in Wegener’s model of Pangea.",
+    "de": "Dieser große Kontinent heißt Pangäa. Es gab ihn vor etwa 325 bis 200 Millionen Jahren. Im Süden lag Gondwana, im Norden Laurasia. In der Forschung war umstritten, wie die beiden anfangs zusammenhingen. Eine Studie von 2020 verglich unter anderem Pflanzenfossilien von der Iberischen Halbinsel und aus Nordamerika und kam zu dem Schluss, dass sie schon vor 307 bis 299 Millionen Jahren so lagen wie in Wegeners Modell von Pangäa.",
+    "es": "Este gran continente se llama Pangea. Existió hace unos 325–200 millones de años. Al sur estaba Gondwana y al norte, Laurasia. Los investigadores han discrepado sobre cómo se unieron al principio. Un estudio de 2020 comparó, entre otras pruebas, fósiles de plantas de la península ibérica y de Norteamérica, y concluyó que hace 307–299 millones de años ya estaban como en el modelo de Pangea de Wegener.",
+    "fr": "Ce grand continent s’appelle la Pangée. Il a existé il y a environ 325 à 200 millions d’années. Le Gondwana se trouvait au sud, la Laurasie au nord. Les chercheurs ne s’accordaient pas sur la façon dont les deux étaient réunis au départ. Une étude de 2020 a comparé, entre autres, des plantes fossiles de la péninsule Ibérique et d’Amérique du Nord. Elle conclut qu’il y a 307 à 299 millions d’années, ils étaient déjà placés comme dans le modèle de la Pangée de Wegener."
+   },
+   "sources": [
+    "nance-2022-supercontinent-cycle",
+    "correia-2020-pangaea-a",
+    "paleocoastlines-v7-3"
+   ]
+  },
+  {
+   "id": "perm-trias",
+   "ma": 250,
+   "camera": {
+    "lat": 0,
+    "lon": 15
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Det största massutdöendet",
+    "en": "The largest mass extinction",
+    "de": "Das größte Massenaussterben",
+    "es": "La mayor extinción masiva",
+    "fr": "La plus grande extinction massive"
+   },
+   "text": {
+    "sv": "För cirka 252 miljoner år sedan, medan Pangea fanns, skedde det största av de fem stora massutdöendena. Föreslagen orsak: enorma vulkanutbrott i det som i dag är Sibirien, de sibiriska trapparna.",
+    "en": "About 252 million years ago, while Pangea existed, the largest of the “Big Five” mass extinctions took place. Proposed cause: enormous volcanic eruptions in what is now Siberia, the Siberian Traps.",
+    "de": "Vor etwa 252 Millionen Jahren, als es Pangäa gab, ereignete sich das größte der fünf großen Massenaussterben. Vorgeschlagene Ursache: gewaltige Vulkanausbrüche im heutigen Sibirien, die Sibirischen Trappe.",
+    "es": "Hace unos 252 millones de años, cuando existía Pangea, se produjo la mayor de las cinco grandes extinciones masivas. Causa propuesta: enormes erupciones volcánicas en la actual Siberia, los traps de Siberia.",
+    "fr": "Il y a environ 252 millions d’années, alors que la Pangée existait, s’est produite la plus importante des cinq grandes extinctions massives. Cause proposée : d’énormes éruptions volcaniques dans l’actuelle Sibérie, les trapps de Sibérie."
+   },
+   "sources": [
+    "burgess-2017-siberian-traps",
+    "marshall-2023-big-five",
+    "ics-chart-2026-06",
+    "nance-2022-supercontinent-cycle",
+    "paleocoastlines-v7-3"
+   ]
+  },
+  {
+   "id": "pangeas-slut",
+   "ma": 200,
+   "camera": {
+    "lat": 15,
+    "lon": 5
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Pangeas tid tar slut",
+    "en": "The time of Pangea comes to an end",
+    "de": "Die Zeit Pangäas geht zu Ende",
+    "es": "Termina la época de Pangea",
+    "fr": "La fin de l’époque de la Pangée"
+   },
+   "text": {
+    "sv": "För cirka 200 miljoner år sedan slutar tiden då Pangea räknas som en sammanhållen superkontinent. Uppbrottet var ett långt förlopp, inte ett ögonblick. Ungefär samtidigt, för cirka 201,5 miljoner år sedan, skedde ännu ett av de fem stora massutdöendena. Föreslagen orsak: vulkanism i ett stort område kring det som i dag är Atlanten.",
+    "en": "The time when Pangea is counted as one single supercontinent ends about 200 million years ago. The breakup was a long process, not a moment. At about the same time, about 201.5 million years ago, another of the “Big Five” mass extinctions took place. Proposed cause: volcanism in a large area around what is now the Atlantic Ocean.",
+    "de": "Vor etwa 200 Millionen Jahren endet die Zeit, in der Pangäa als zusammenhängender Superkontinent gilt. Das Auseinanderbrechen war ein langer Vorgang, kein Augenblick. Etwa zur gleichen Zeit, vor rund 201,5 Millionen Jahren, ereignete sich ein weiteres der fünf großen Massenaussterben. Vorgeschlagene Ursache: Vulkanismus in einem großen Gebiet rund um den heutigen Atlantik.",
+    "es": "Hace unos 200 millones de años termina la época en que Pangea se considera un solo supercontinente. La ruptura fue un proceso largo, no un instante. Más o menos al mismo tiempo, hace unos 201,5 millones de años, se produjo otra de las cinco grandes extinciones masivas. Causa propuesta: el vulcanismo en una extensa zona alrededor del actual océano Atlántico.",
+    "fr": "Il y a environ 200 millions d’années s’achève la période où la Pangée est considérée comme un seul supercontinent. La fragmentation a été un long processus, pas un instant. À peu près au même moment, il y a environ 201,5 millions d’années, s’est produite une autre des cinq grandes extinctions massives. Cause proposée : un volcanisme dans une vaste région autour de l’actuel océan Atlantique."
+   },
+   "sources": [
+    "nance-2022-supercontinent-cycle",
+    "oliveira-2023-camp-ete",
+    "marshall-2023-big-five",
+    "paleocoastlines-v7-3"
+   ]
+  },
+  {
+   "id": "gondwana-spricker",
+   "ma": 180,
+   "camera": {
+    "lat": -35,
+    "lon": 5
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Gondwana börjar spricka",
+    "en": "Gondwana begins to split",
+    "de": "Gondwana beginnt zu zerbrechen",
+    "es": "Gondwana empieza a romperse",
+    "fr": "Le Gondwana commence à se fragmenter"
+   },
+   "text": {
+    "sv": "I sydvästra Gondwana började en mindre platta röra sig bort från resten för cirka 182–177 miljoner år sedan. Senare delades Gondwana i en västlig del med Sydamerika och Afrika och en östlig del med Antarktis, Indien och Australien.",
+    "en": "In southwestern Gondwana, a smaller plate began to move away from the rest about 182–177 million years ago. Later, Gondwana split into a western part with South America and Africa and an eastern part with Antarctica, India and Australia.",
+    "de": "Im Südwesten Gondwanas begann sich vor etwa 182 bis 177 Millionen Jahren eine kleinere Platte vom Rest zu entfernen. Später teilte sich Gondwana in einen westlichen Teil mit Südamerika und Afrika und einen östlichen Teil mit der Antarktis, Indien und Australien.",
+    "es": "En el suroeste de Gondwana, una placa más pequeña empezó a alejarse del resto hace unos 182–177 millones de años. Más tarde, Gondwana se dividió en una parte occidental, con Sudamérica y África, y una parte oriental, con la Antártida, la India y Australia.",
+    "fr": "Dans le sud-ouest du Gondwana, une plaque plus petite a commencé à s’éloigner du reste il y a environ 182 à 177 millions d’années. Plus tard, le Gondwana s’est divisé en une partie occidentale, avec l’Amérique du Sud et l’Afrique, et une partie orientale, avec l’Antarctique, l’Inde et l’Australie."
+   },
+   "sources": [
+    "eagles-2020-skytrain-gondwana",
+    "paleocoastlines-v7-3"
+   ],
+   "question": {
+    "sv": "Var på kartan syns en vik som håller på att öppna sig i söder?",
+    "en": "Where on the map can a bay be seen opening up in the south?",
+    "de": "Wo auf der Karte ist im Süden eine Bucht zu sehen, die sich öffnet?",
+    "es": "¿En qué parte del mapa se ve una bahía que se abre en el sur?",
+    "fr": "Où voit-on sur la carte une baie qui s’ouvre dans le sud ?"
+   },
+   "answer": {
+    "text": {
+     "sv": "Mellan Sydamerikas södra spets och Antarktis, söder om Afrika. Kartan är en rekonstruktion: en modells uppskattning.",
+     "en": "Between the southern tip of South America and Antarctica, south of Africa. The map is a reconstruction: a model’s estimate.",
+     "de": "Zwischen der Südspitze Südamerikas und der Antarktis, südlich von Afrika. Die Karte ist eine Rekonstruktion: die Schätzung eines Modells.",
+     "es": "Entre el extremo sur de Sudamérica y la Antártida, al sur de África. El mapa es una reconstrucción: la estimación de un modelo.",
+     "fr": "Entre la pointe sud de l’Amérique du Sud et l’Antarctique, au sud de l’Afrique. La carte est une reconstitution : l’estimation d’un modèle."
+    },
+    "sources": [
+     "paleocoastlines-v7-3"
+    ]
+   }
+  },
+  {
+   "id": "krita-paleogen",
+   "ma": 65,
+   "camera": {
+    "lat": 0,
+    "lon": 20
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Kontinenterna har glidit isär",
+    "en": "The continents have drifted apart",
+    "de": "Die Kontinente sind auseinandergedriftet",
+    "es": "Los continentes se han separado",
+    "fr": "Les continents se sont éloignés"
+   },
+   "text": {
+    "sv": "För cirka 66 miljoner år sedan skedde det senaste av de fem stora massutdöendena. Föreslagen orsak: ett asteroidnedslag. Kratern ligger vid Chicxulub i Mexiko. På kartan ligger det nu hav mellan Sydamerika och Afrika.",
+    "en": "About 66 million years ago the most recent of the “Big Five” mass extinctions took place. Proposed cause: an asteroid impact. The crater is at Chicxulub in Mexico. On the map there is now sea between South America and Africa.",
+    "de": "Vor etwa 66 Millionen Jahren ereignete sich das jüngste der fünf großen Massenaussterben. Vorgeschlagene Ursache: ein Asteroideneinschlag. Der Krater liegt bei Chicxulub in Mexiko. Auf der Karte liegt jetzt Meer zwischen Südamerika und Afrika.",
+    "es": "Hace unos 66 millones de años se produjo la más reciente de las cinco grandes extinciones masivas. Causa propuesta: el impacto de un asteroide. El cráter está en Chicxulub, en México. En el mapa ya hay mar entre Sudamérica y África.",
+    "fr": "Il y a environ 66 millions d’années s’est produite la plus récente des cinq grandes extinctions massives. Cause proposée : l’impact d’un astéroïde. Le cratère se trouve à Chicxulub, au Mexique. Sur la carte, il y a maintenant la mer entre l’Amérique du Sud et l’Afrique."
+   },
+   "sources": [
+    "marshall-2023-big-five",
+    "pickersgill-2026-chicxulub-hydrothermal",
+    "ics-chart-2026-06",
+    "paleocoastlines-v7-3"
+   ],
+   "question": {
+    "sv": "Vilken del av dagens Asien ligger som en egen ö på kartan?",
+    "en": "Which part of today’s Asia lies as an island of its own on the map?",
+    "de": "Welcher Teil des heutigen Asiens liegt auf der Karte als eigene Insel?",
+    "es": "¿Qué parte de la Asia actual aparece en el mapa como una isla aparte?",
+    "fr": "Quelle partie de l’Asie actuelle forme une île à part sur la carte ?"
+   },
+   "answer": {
+    "text": {
+     "sv": "Indien. Enligt modellen låg Indien då i havet öster om Afrika, långt söder om resten av Asien.",
+     "en": "India. According to the model, India then lay in the ocean east of Africa, far south of the rest of Asia.",
+     "de": "Indien. Nach dem Modell lag Indien damals im Meer östlich von Afrika, weit südlich vom übrigen Asien.",
+     "es": "La India. Según el modelo, la India estaba entonces en el océano, al este de África y muy al sur del resto de Asia.",
+     "fr": "L’Inde. Selon le modèle, l’Inde se trouvait alors dans l’océan à l’est de l’Afrique, loin au sud du reste de l’Asie."
+    },
+    "sources": [
+     "paleocoastlines-v7-3"
+    ]
+   }
+  },
+  {
+   "id": "i-dag",
+   "ma": 0,
+   "camera": {
+    "lat": 10,
+    "lon": 10
+   },
+   "status": "omtvistat",
+   "title": {
+    "sv": "I dag, och före Pangea",
+    "en": "Today, and before Pangea",
+    "de": "Heute, und vor Pangäa",
+    "es": "Hoy, y antes de Pangea",
+    "fr": "Aujourd’hui, et avant la Pangée"
+   },
+   "text": {
+    "sv": "Så här ligger kontinenterna i dag. Pangea var inte den första superkontinenten utan den senaste i en rad. En tidigare kallas Rodinia och dateras till cirka 950–800 miljoner år sedan. Hur många de var och exakt när de fanns är osäkert.",
+    "en": "This is where the continents lie today. Pangea was not the first supercontinent but the most recent in a series. An earlier one is called Rodinia and is dated to about 950–800 million years ago. How many there were, and exactly when they existed, is uncertain.",
+    "de": "So liegen die Kontinente heute. Pangäa war nicht der erste Superkontinent, sondern der jüngste in einer Reihe. Ein früherer heißt Rodinia und wird auf die Zeit vor etwa 950 bis 800 Millionen Jahren datiert. Wie viele es waren und wann genau es sie gab, ist unsicher.",
+    "es": "Así están los continentes hoy. Pangea no fue el primer supercontinente, sino el más reciente de una serie. Uno anterior se llama Rodinia y se data hace unos 950–800 millones de años. No se sabe con certeza cuántos hubo ni cuándo existieron exactamente.",
+    "fr": "Voici la position des continents aujourd’hui. La Pangée n’était pas le premier supercontinent, mais le plus récent d’une série. Un supercontinent plus ancien s’appelle Rodinia et est daté d’il y a environ 950 à 800 millions d’années. Leur nombre et leurs dates exactes restent incertains."
+   },
+   "sources": [
+    "nance-2022-supercontinent-cycle",
+    "paleocoastlines-v7-3"
+   ]
+  }
+ ]
+}

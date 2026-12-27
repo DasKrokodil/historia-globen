@@ -1,0 +1,16 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Eratosthenes metod så som Kleomedes återger den (Om himlakropparnas kretsgång, i Botsford och Sihler 1915, s. 636–637), öppnad 2026-12-24: vid sommarsolståndet mitt på dagen kastar visaren i Syene ingen skugga, i Alexandria motsvarar skuggan en femtiondel av cirkeln, och avståndet är 5 000 stadier. part är den delen (50 = en femtiondel av varvet, 0 = ingen skugga) och stadia avståndet från Syene. Första raden är Syene (i dag Assuan), den andra Alexandria. Kleomedes anger inte vinkeln i grader; 360/50 = 7,2 grader är uträknat. exaggerate är hur många gånger större vinkeln ritas i början av skissen, så att den går att se; innan sträckorna läggs runt jorden krymper den till sin rätta storlek. Orternas lägen är Natural Earths (public domain) och används inte i skissen: Kleomedes förenklar och låter städerna ligga på samma meridian och Syene exakt på kräftans vändkrets.",
+  "source": "kleomedes-botsford-sihler-1915",
+  "exaggerate": 3.5,
+  "columns": ["lat", "lon", "part", "stadia"],
+  "places": [
+    { "row": 0, "name": { "sv": "Syene (Assuan)", "en": "Syene (Aswan)", "de": "Syene (Assuan)", "es": "Syene (Asuán)", "fr": "Syène (Assouan)" } },
+    { "row": 1, "name": { "sv": "Alexandria", "en": "Alexandria", "de": "Alexandria", "es": "Alejandría", "fr": "Alexandrie" } },
+    { "name": { "sv": "Solstrålar", "en": "Sunlight", "de": "Sonnenstrahlen", "es": "Rayos del sol", "fr": "Rayons du soleil" } }
+  ],
+  "rows": [
+    [24.088, 32.899, 0, 0],
+    [31.202, 29.948, 50, 5000]
+  ]
+}

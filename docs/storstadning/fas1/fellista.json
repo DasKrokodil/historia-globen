@@ -1,0 +1,1505 @@
+[
+ {
+  "id": "F-01",
+  "allvar": "krasch",
+  "ursprungligt_allvar": [
+   "krasch",
+   "stör"
+  ],
+  "titel": "Kom igång fryser sidan i 50-60 sekunder när kartläget Gammal karta är på",
+  "omrade": "Meny > Hjälp > Kom igång, Gammal karta",
+  "orsaksgrupp": "Gammal karta / Upptäcktsresor",
+  "rattas_direkt_enligt_planen": true,
+  "steg": [
+   "Öppna index.html på dator (1280x800), vänta tills globen visas",
+   "Tryck Meny, välj Gammal karta (#btn-discovery), vänta 2,5 s",
+   "Tryck Meny, tryck Kom igång (#btn-intro)",
+   "Försök göra något på sidan (provat med att fråga sidan om tid var 5:e sekund)"
+  ],
+  "skarm": "1280x800 dator (samma sak vid 400x800 mobil: sidan svarar inte inom 4 s, två gånger)",
+  "url": "http://localhost:8813/index.html (sedan Meny > Gammal karta)",
+  "forvantat": "Kom igång-dialogen öppnas på ungefär en halv sekund, som i globläget (302 ms).",
+  "utfall": "Huvudtråden är blockerad: sidan svarade först efter 51 s (körning 1) och 60 s (körning 2); globläget svarade efter 0,3 s. Profil (CDP, 1280x800): cirka 23 s canvas fill och 17,5 s drawImage, mest i layers/area-style.js rad 71 och 80 och inRings i layers/discovery.js rad 100. Mobil 400x800: två körningar hänger över 4 s var. Menyrundan hade samma klicktimeout för kom-igang i Gammal karta vid både 400x800 och 1280x800. Inga konsolfel. Skärmbild saknas eftersom skärmbilden själv hängde.",
+  "bevis": [
+   "(arbetsmapp, ej incheckad) bevis/t1-lager-forval-alla-1280x800.json",
+   "(arbetsmapp, ej incheckad) bevis/t1-lager-forval-alla-400x800.json",
+   "bevis/t1-lager-forval-discovery-2000-400.png",
+   "(bevisbild finns bara i arbetsmappen: t1-lager-forval-discovery-ensam-efter-spela-400.png)",
+   "(arbetsmapp, ej incheckad) bevis/t1-lager-forval-tung-1280x800.json",
+   "(arbetsmapp, ej incheckad) bevis/t1-lager-forval-tung-400x800.json",
+   "(arbetsmapp, ej incheckad) bevis/t3-kom-igang-gammal-karta-profil.log",
+   "(arbetsmapp, ej incheckad) bevis/t3-kom-igang-gammal-karta.log",
+   "(arbetsmapp, ej incheckad) skript-t3-menyer-provlagen/kor-expl4-mobil.log",
+   "(arbetsmapp, ej incheckad) skript-t3-menyer-provlagen/ut-menyer-1280x800-gammal-sv.json",
+   "(arbetsmapp, ej incheckad) skript-t3-menyer-provlagen/ut-menyer-400x800-gammal-sv.json"
+  ],
+  "kalla_fynd": [
+   "t3-menyer-provlagen-001",
+   "t1-lager-forval-001"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "återskapad (egen körning: Kom igång i Gammal karta 41,8 s, dator 1280x800)",
+  "anmarkning": "Sammanslaget från t3-001 (krasch) och t1-001 (stör): samma orsak, tung ritning av Gammal karta/Upptäcktsresor (layers/area-style.js, layers/discovery.js). Högsta allvar behålls. Rättas direkt enligt planen (krasch), men kräver prestandaarbete, inte en enradsändring.",
+  "flera_platser": [
+   {
+    "fynd": "t3-menyer-provlagen-001",
+    "omrade": "Meny > Hjälp > Kom igång, Gammal karta",
+    "titel": "Kom igång fryser sidan i 50-60 sekunder när kartläget Gammal karta är på",
+    "steg": [
+     "Öppna index.html på dator (1280x800), vänta tills globen visas",
+     "Tryck Meny, välj Gammal karta (#btn-discovery), vänta 2,5 s",
+     "Tryck Meny, tryck Kom igång (#btn-intro)",
+     "Försök göra något på sidan (provat med att fråga sidan om tid var 5:e sekund)"
+    ],
+    "utfall": "Huvudtråden är blockerad: sidan svarade först efter 51 s (körning 1) och 60 s (körning 2); globläget svarade efter 0,3 s. Profil (CDP, 1280x800): cirka 23 s canvas fill och 17,5 s drawImage, mest i layers/area-style.js rad 71 och 80 och inRings i layers/discovery.js rad 100. Mobil 400x800: två körningar hänger över 4 s var. Menyrundan hade samma klicktimeout för kom-igang i Gammal karta vid både 400x800 och 1280x800. Inga konsolfel. Skärmbild saknas eftersom skärmbilden själv hängde."
+   },
+   {
+    "fynd": "t1-lager-forval-001",
+    "omrade": "Lager > Historiskt perspektiv > Upptäcktsresor (och Meny > Karta > Gammal karta); Hoppa till år; Spela",
+    "titel": "Upptäcktsresor (Gammal karta) låser sidan i upp till 1,5 minut när året byts, ensamt eller med övriga lager",
+    "steg": [
+     "Öppna sidan med #y=1066&l= (inga lager), mobil 400×800, programvaru-GL",
+     "Meny > Visa > Lager > Fler val > Historiskt perspektiv, tänd Upptäcktsresor",
+     "Tryck på årtalet, skriv 1950, Enter, och mät tiden tills årtalet har bytts och huvudtråden svarar",
+     "Upprepa med 1500, 3001 f.Kr. och 1066, och tryck sedan Spela i 5 s",
+     "Upprepa med alla 23 lager tända och med alla utom Upptäcktsresor, samt på 1280×800"
+    ],
+    "utfall": "UPPMÄTT med Upptäcktsresor ensamt (mobil): hopp till 1500 tog 8 610 ms, hopp till 1950 tog 84 502 ms (huvudtråden svarade först efter 91 530 ms), hopp till 3001 f.Kr. 523 ms och till 1066 2 065 ms; utan lager 252–442 ms. Spela i 5 s: 3,4 bildrutor per sekund och en frysning på 3 575 ms (utan lager 12,2 per sekund, 377 ms). Dator: 7 755 ms till 1500 och 75 014 ms till 1950. Med alla 23 lager tända: 113 203 ms till 1950 (mobil) och 101 180 ms (dator); spela gav 3,6 bildrutor per sekund och en frysning på 5 886 ms. Med alla lager utom Upptäcktsresor: 2 045 ms respektive 2 437 ms till 1950. Att tända Upptäcktsresor ensamt tog 161,6 s (mobil) och 168,3 s (dator) per lagerkörning mot 36–56 s för övriga lager. Konsolen loggar varje gång 'Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true'. Tiderna är med programvaru-GL och med andra processer som körde samtidigt på maskinen (belastning cirka 4,5), så jämför relativt: skillnaden mot övriga lager är 30 till 300 gånger. GISSAT: orsaken är getImageData-läsningarna som konsolvarningen pekar på; hoppet till 1950 (78 % täckning, 31 kartblad) är tyngst. På riktig grafikmaskin kan absoluta tider bli annorlunda."
+   }
+  ]
+ },
+ {
+  "id": "F-02",
+  "allvar": "stänger-ute",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Hoppa till år-rutan är 431 px hög, går ut ur skärmen i liggande telefon och går inte att rulla",
+  "omrade": "Hoppa till år (#year-jump > #jump-pop)",
+  "orsaksgrupp": "Liggande telefon / låg skärm",
+  "rattas_direkt_enligt_planen": true,
+  "steg": [
+   "Öppna index.html med telefon i liggande läge (till exempel 740x360 med touch)",
+   "Tryck på det stora årtalet",
+   "Försök nå tidsintervallknapparna under \"Välj ett tidsintervall\""
+  ],
+  "skarm": "800x380, 740x360, 667x375, 568x320 (liggande telefon); 844x390 ingår i körningen",
+  "url": "http://localhost:8813/index.html",
+  "forvantat": "Rutan ryms i skärmen eller går att rulla så att alla knappar går att nå.",
+  "utfall": "UPPMÄTT: rutan är [6, y, 386, 431] i alla storlekar och går ut under skärmens nederkant (till exempel 740x360: nederkant 516 mot 360); ingen rullningsyta inuti (rull=[]). De nedre intervallknapparna är avskurna. 2 körningar per storlek, samma resultat varje gång.",
+  "bevis": [
+   "bevis/t3-liggande-740x360-ar-hoppa-1.png",
+   "(arbetsmapp, ej incheckad) skript-t3-menyer-provlagen/kor-liggande.log",
+   "(arbetsmapp, ej incheckad) skript-t3-menyer-provlagen/ut-liggande.json"
+  ],
+  "kalla_fynd": [
+   "t3-menyer-provlagen-003"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "återskapad (egen körning 740x360: rutan 431 px hög, y=85, ingen rullning)",
+  "anmarkning": "Omklassad av Syntesen från stör: knapparna under \"Välj ett tidsintervall\" går inte att nå alls."
+ },
+ {
+  "id": "F-03",
+  "allvar": "stänger-ute",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Laddas three.js eller main.js inte står \"Laddar globen…\" för evigt, utan fel eller tidsgräns",
+  "omrade": "Start / modulinläsning (index.html, js/main.js)",
+  "orsaksgrupp": "Tysta datafel / inläsning",
+  "rattas_direkt_enligt_planen": true,
+  "steg": [
+   "Blockera vendor/three/0.160.0/three.module.min.js (eller js/main.js) med route.abort",
+   "Öppna / på 400×800",
+   "Vänta 6 s"
+  ],
+  "skarm": "mobil 400×800",
+  "url": "http://localhost:8815/",
+  "forvantat": "Efter en rimlig tid ett meddelande med möjlighet att försöka igen. noscript-texten räcker inte här eftersom JavaScript är på.",
+  "utfall": "\"Laddar globen…\" står kvar (vid 6 s, ingen ändring) och inget meddelande eller omladdningsknapp visas; bara en konsolrad \"Failed to load resource: net::ERR_FAILED\". Sidhuvud och tidslinjens knappar syns men gör ingenting. Uppmätt: loading-rutan synlig, 1 konsolfel, 1 nätfel, båda körningarna.",
+  "bevis": [
+   "bevis/t5-slump-trasigt-tangentbord-g4-three-avbruten-o1.png"
+  ],
+  "kalla_fynd": [
+   "t5-slump-trasigt-tangentbord-002"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": "Omklassad från stör: besökaren ser \"Laddar globen…\" för evigt utan besked eller väg ut. Orsaken är utanför appen (blockerat skript), så värdet är i ett tidsgräns-besked."
+ },
+ {
+  "id": "F-04",
+  "allvar": "faktafel",
+  "ursprungligt_allvar": [
+   "faktafel"
+  ],
+  "titel": "Faktaruta som inte får sin text står kvar på \"Laddar…\" med \"0 källor\" men \"källkontrollerad\"",
+  "omrade": "Faktarutan (detaljfil per period, js/model.js loadPeriod/loadEventDetails)",
+  "orsaksgrupp": "Tysta datafel / inläsning",
+  "rattas_direkt_enligt_planen": true,
+  "steg": [
+   "Öppna / på 400×800, vänta tills sidan är inläst",
+   "Sätt webbläsaren offline (eller blockera data/genererat/handelser-1900-1945.json)",
+   "Gå till #y=1914, öppna Samtidigt och tryck på händelsen \"Ett elektriskt kylskåp för hemmet börjar tillverkas\"",
+   "Vänta 2,5 s"
+  ],
+  "skarm": "mobil 400×800",
+  "url": "http://localhost:8815/#y=1914",
+  "forvantat": "Ett felbesked i rutan, och ingen uppgift utan källa (källpolicyn: en uppgift utan källa inom ett tryck är ett faktafel).",
+  "utfall": "Rutan visar titel, år 1914, plats Chicago och kategori men texten är \"Laddar…\" kvar (ingen tidsgräns), raden säger \"Källor och osäkerhet · 0 källor · Händelsen: källkontrollerad\" och en trasig bildikon står vid rubriken. Alltså en uppgift utan en enda källa med påståendet källkontrollerad. Verkar fel eftersom 0 källor och statusen källkontrollerad motsäger varandra; hur det ska se ut avgör ägaren. Uppmätt (alerts \"detail-loading: Laddar…\") i två körningar.",
+  "bevis": [
+   "bevis/t5-slump-trasigt-tangentbord-i1-offline-detalj.png"
+  ],
+  "kalla_fynd": [
+   "t5-slump-trasigt-tangentbord-006"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "kodgenomgång: fel loggas bara med console.warn (render.js:148); inte återskapad i egen körning",
+  "anmarkning": "Påstår \"källkontrollerad\" med 0 källor medan texten laddas/misslyckas. Fakta i sig är inte fel, men uppgiften visas utan källa."
+ },
+ {
+  "id": "F-05",
+  "allvar": "faktafel",
+  "ursprungligt_allvar": [
+   "faktafel"
+  ],
+  "titel": "Temakortet har ingen källa eller källknapp för 20 av 22 teman, fast inledningen innehåller sakpåståenden",
+  "omrade": "Teman (kort, källpolicy)",
+  "orsaksgrupp": "Teman: källor",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna Meny > Visa > Teman (mobil) eller Teman (dator)",
+   "Välj till exempel Mat och grödor eller Himlen",
+   "Läs temakortet till slutet (rulla ned) och leta efter Källor/Källa"
+  ],
+  "skarm": "400×800 och 1280×800",
+  "url": "http://localhost:8812/index.html#y=-7999&f=theme:mat",
+  "forvantat": "Källpolicyn: en uppgift ska ha en källa inom ett tryck. Inledningen i temakortet ska ha en källknapp (koden stödjer det: panel.showSelection tar emot sources).",
+  "utfall": "UPPMÄTT i data/teman.json: bara teknik (1 källa) och manniskoarter (via artraderna) har källor; de 20 övriga har inget sources-fält. Temakortet för t.ex. Mat nämner 'Tetteh Quarshies kakaoträd på Guldkusten 1879' och Himlen nämner 'NASA:s förmörkelsekataloger (Fred Espenak)' utan länk. Kortet slutar med 'Kartlager … Alla händelser i temat visas oavsett dina kategorival' och ingen källrad. SETT i kortets DOM (22 av 22 teman, mobil). Jag påstår inte att något är fel i texterna, bara att källan inte nås inom ett tryck; varje händelse i listan har egna källor ett tryck längre in.",
+  "bevis": [
+   "bevis/t2-dator-temakort-botten-himlen.png",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/data-kontroll.json",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/fokustitel-mobil.json"
+  ],
+  "kalla_fynd": [
+   "t2-teman-turer-001"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "återskapad (data/teman.json: 2 av 22 teman har sources)",
+  "anmarkning": "Källpolicy: kräver att källor öppnas och läggs till, får inte skrivas ur minnet. Rättas därför INTE direkt; föreslås som eget issue med beslut-krävs. Siffran 20 av 22 stämmer."
+ },
+ {
+  "id": "F-06",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Svensk text i aria-label och title på globens händelseetiketter i en, de, es och fr",
+  "omrade": "Språk / etiketter på globen",
+  "orsaksgrupp": "Hårdkodad svenska i andra språk",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna http://localhost:8814/index.html?lang=en#y=100 (samma med de, es, fr)",
+   "Läs attributen aria-label och title på button.glabel (etiketterna vid markörerna på globen), även efter Samtidigt-panelen och i rike-, krig- och temafokus",
+   "Mät samma sak på 400×800 och 1280×800"
+  ],
+  "skarm": "400×800 och 1280×800 (768×1024 inte mätt separat; samma kod)",
+  "url": "http://localhost:8814/index.html?lang=en#y=100 (och lang=de, es, fr)",
+  "forvantat": "Hela etiketten på valt språk, till exempel \"The Thule people reach Greenland, c. 1200–1299: ongoing in the year you are at, major event, uncertain data\"",
+  "utfall": "Händelsens namn är översatt men svansen är svensk: \"…: pågår vid året du står på, viktig händelse, osäker uppgift\" / \"har redan hänt\" / \"kommer senare\". title visas som hovertext och aria-label läses av skärmläsare. Koden: js/layers/events.js rad 69 (hårdkodad svenska). Uppmätt i 4 språk × 2 skärmar över 13 flöden, återskapad i två separata körningar (probe5 och probe6).",
+  "bevis": [
+   "(arbetsmapp, ej incheckad) skript-t4-sprak-skarm/probe5-ut.json",
+   "(arbetsmapp, ej incheckad) skript-t4-sprak-skarm/probe6-ut.json"
+  ],
+  "kalla_fynd": [
+   "t4-sprak-skarm-001"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "återskapad (kod: js/layers/events.js:69 describeMarker)",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-07",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Svensk text i etiketterna på krigets tidslinje (stor händelse, osäkert datum, Slutkort, Läget i dag)",
+  "omrade": "Språk / krigsfokus",
+  "orsaksgrupp": "Hårdkodad svenska i andra språk",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna ?lang=en#y=100, Meny > Visa > Sök, flik Krig, välj Puniska krigen",
+   "Läs aria-label och title på div.wmark i tidslinjen under",
+   "Upprepa med de, es, fr och på 400×800 och 1280×800"
+  ],
+  "skarm": "400×800 och 1280×800",
+  "url": "http://localhost:8814/index.html?lang=en#y=100 (Sök > Krig)",
+  "forvantat": "Etiketter som \"The Battle of Zama, 202 BC, major event\" på valt språk",
+  "utfall": "\"The Battle of Zama, 202 BC, stor händelse\", \"The Battle of Cannae, 216 BC, osäkert datum\", \"Carthage is destroyed, 146 BC, stor händelse · Slutkort: hur kriget slutade, 146 BC\" (samma mönster i de, es, fr). Koden: js/controllers/story.js rad 48 och 54. Uppmätt, återskapad på två skärmar (probe6 på 400 och 1280).",
+  "bevis": [
+   "(arbetsmapp, ej incheckad) skript-t4-sprak-skarm/probe6-ut.json"
+  ],
+  "kalla_fynd": [
+   "t4-sprak-skarm-002"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "återskapad (kod: js/controllers/story.js:48 och 54)",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-08",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "\"Fram till\" (svenska) står kvar som synligt prefix på krigets kapitelnamn i en, de, es och fr",
+  "omrade": "Språk / krigsfokus",
+  "orsaksgrupp": "Hårdkodad svenska i andra språk",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna ?lang=de#y=100, Meny > Visa > Sök, flik Kriege, välj Die Punischen Kriege",
+   "Titta på kapitelnamnen längs tidslinjens överkant"
+  ],
+  "skarm": "1280×800 (samma text i DOM på 400×800)",
+  "url": "http://localhost:8814/index.html?lang=de#y=100 (Sök > Krig)",
+  "forvantat": "Kapitelnamn på tyska, till exempel \"Bis zur Schlacht bei Zama\"",
+  "utfall": "Synligt i bild: \"Fram till Die Schlacht bei den Ägatische…\", \"Fram till Die Schlacht bei Zama\", \"Fram till Karthago wird zerstört\". Samma i en (\"Fram till The Battle of Zama\"), es och fr. Koden: js/controllers/story.js rad 33 (label och title byggs med hårdkodad \"Fram till\"). Mätt i alla fyra språk (probe9) och i en andra körning (probe6).",
+  "bevis": [
+   "bevis/t4-sprak-skarm-de-1280-krig-fram-till.png"
+  ],
+  "kalla_fynd": [
+   "t4-sprak-skarm-003"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "återskapad (kod: js/controllers/story.js:33 \"Fram till\")",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-09",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Rikets ytkurva i faktarutan är på svenska i en, de, es och fr (rubrik, topptext, bildtext, aria-label)",
+  "omrade": "Språk / faktaruta för stater och områden",
+  "orsaksgrupp": "Hårdkodad svenska i andra språk",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna ?lang=en#y=100, Meny > Visa > Sök, flik States and areas, välj första träffen (Anuradhapura Kingdom)",
+   "Fäll ut \"How the empire changed\" i faktarutan",
+   "Läs kurvans rubrik, toppnotering och bildtext; läs aria-label på svg.ac-svg"
+  ],
+  "skarm": "400×800 (bild) och 1280×800 (mätt)",
+  "url": "http://localhost:8814/index.html?lang=en#y=100 (Sök > Stater och områden)",
+  "forvantat": "Kurvan med rubrik, topptext och källnotering på valt språk, och tal formaterade efter språket",
+  "utfall": "Rubrik \"YTA ÖVER TID\", topptext \"Störst 74 000 km², från år 291 BC\", bildtext \"Ytan enligt kartdata (Cliopatria). Källornas siffror kan skilja sig, se faktarutan.\" och aria-label \"Rikets yta över tid, störst 74 000 km² år 291 BC\" i engelskan; samma på tyska (\"Störst 40 000 km², från år 371\"), spanska och franska (\"Störst 75 000 km², från år 439\"). Talen formateras alltid med sv-SE (mellanslag som tusentalsavgränsare, \"milj. km²\"). Koden: js/ui/areacurve.js rad 11-16, 68-76. Återskapad i probe4, probe6 (400 och 1280) och i bild.",
+  "bevis": [
+   "bevis/t4-sprak-skarm-en-400-rike-storst-fran-ar.png"
+  ],
+  "kalla_fynd": [
+   "t4-sprak-skarm-004"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "återskapad (kod: js/ui/areacurve.js:12-14, 68, 76)",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-10",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Rymdobjekt i rörelse syns när alla lager är avstängda, och 'Alla lager är avstängda.' stämmer inte",
+  "omrade": "Lager: förvalet Bara kartan, knappen Stäng av alla, raden Rymdobjekt i rörelse (utanför de 23 lagerraderna)",
+  "orsaksgrupp": "Lager och förval",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna index.html#y=2000&l= (inga lager)",
+   "Meny > Visa > Lager > Fler val, tryck Bara kartan, sedan Stäng av alla",
+   "Läs statusraden och titta på globen och på raden under årtalet",
+   "Stäng sedan av rutan Rymdobjekt i rörelse längst ned i Lager, ladda om sidan och titta igen"
+  ],
+  "skarm": "400×800 och 1280×800",
+  "url": "index.html#y=2000&l=",
+  "forvantat": "Bara kartan ('Bara kartan, utan lager') och Stäng av alla ('Alla lager är avstängda.') visar ingenting utom grundkartan.",
+  "utfall": "UPPMÄTT (båda storlekarna): globens dataattribut rymdobjekt = 3 före och efter både Bara kartan och Stäng av alla, rutan Rymdobjekt i rörelse förblir ikryssad, tre banor med satelliter och raden 'Schematiska banor, inte verkliga positioner eller höjder' + 'Stanna banorna' syns, och statusraden säger 'Alla lager är avstängda.'. Även Ögonblick förblir på (adressen blir l=moments). Rutan har ingen koppling till förvalen: att stänga den ändrar inte vyn (Bara kartan fortsätter vara tryckt), ändras inte i adressen utan sparas i localStorage (hg-rymdobjekt) och gäller efter omladdning. Raden är den 24:e raden i Lager men saknar data-layer och finns inte i de 23.",
+  "bevis": [
+   "(arbetsmapp, ej incheckad) bevis/t1-lager-forval-rymd-1280x800.json",
+   "(arbetsmapp, ej incheckad) bevis/t1-lager-forval-rymd-400x800.json",
+   "bevis/t1-lager-forval-rymd-barakartan-2000-1280.png",
+   "(bevisbild finns bara i arbetsmappen: t1-lager-forval-rymd-barakartan-2000-400.png)"
+  ],
+  "kalla_fynd": [
+   "t1-lager-forval-002"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "återskapad (egen körning: Rymdobjekt kvar = 3 och ikryssad efter Bara kartan och Stäng av alla; status \"Alla lager är avstängda.\")",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-11",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Förvalet Människans spridning visar ingenting av spridningen vid startåret och förklarar det inte där man väljer",
+  "omrade": "Lager > förvalet Människans spridning",
+  "orsaksgrupp": "Lager och förval",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna index.html#y=1066&l=",
+   "Meny > Visa > Lager, tryck förvalet Människans spridning",
+   "Stäng Lager och titta på globen vid 1066 och vid 1500 och 3001 f.Kr."
+  ],
+  "skarm": "400×800 och 1280×800",
+  "url": "index.html#y=1066&l=",
+  "forvantat": "Förvalet visar människans spridning, eller säger tydligt i förvalsraden att datat bara finns före cirka 10 000 f.Kr.",
+  "utfall": "UPPMÄTT/SETT: förvalet tänder Händelser (68) och Människans spridning, men spridningslagret ritar ingenting vid 1066, 1500 och 3001 f.Kr. (uppmätt när lagret tänds ensamt: skillnad mot baslinjen 0 px, förutom 530/622 px fokusring vid 1066). Bilden ser ut som vanliga händelser. Förklaringen 'Ingen data för året · data till cirka 10 000 f.Kr.' och 'Rörelser och handel: 2 av 2 på · 1 saknar data här' finns bara inne i den hopfällda Fler val, inte vid förvalsknappen, och förvalet flyttar inte året. Förvalets beskrivning säger bara 'Hur människan spreds över jorden (förhistoria).'",
+  "bevis": [
+   "(arbetsmapp, ej incheckad) bevis/t1-lager-forval-forval-1280x800.json",
+   "(arbetsmapp, ej incheckad) bevis/t1-lager-forval-forval-400x800.json",
+   "bevis/t1-lager-forval-forval-spridning-1066-400.png",
+   "(bevisbild finns bara i arbetsmappen: t1-lager-forval-forval-spridning-panel-1280.png)"
+  ],
+  "kalla_fynd": [
+   "t1-lager-forval-003"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": "Beteendet (inget syns vid startåret) kan vara avsiktligt täckningsbegränsning; kräver beslut om hur det ska förklaras."
+ },
+ {
+  "id": "F-12",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Fel i en grunddatafil visar rå teknisk text (\"Failed to fetch\"), oöversatt, utan väg vidare",
+  "omrade": "Start / datainläsning (js/main.js:1556-1559, js/model.js:650-653)",
+  "orsaksgrupp": "Tysta datafel / inläsning",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Starta en webbläsare på 400×800 med sv-SE och blockera en grunddatafil med Playwright route (data/genererat/handelser.json, data/genererat/riken.json, data/funfacts.json, data/land.json eller data/styles.json)",
+   "Öppna /",
+   "Vänta 6 s och läs Laddar-rutan och skärmbilden",
+   "Upprepa med svar 500 och med trasig JSON för handelser.json, samt med ?lang=en och ?lang=de"
+  ],
+  "skarm": "mobil 400×800",
+  "url": "http://localhost:8815/",
+  "forvantat": "Ett begripligt, översatt meddelande på sidans språk med en knapp Försök igen (eller omladdning), utan tekniska felord eller filvägar.",
+  "utfall": "Mitt på den tomma skärmen står \"Globen kunde inte starta: Failed to fetch\". Meningen är hårdkodad på svenska och är exakt densamma på ?lang=en och ?lang=de (uppmätt), efterföljd av webbläsarens engelska felord. Vid svar 500 står \"Kunde inte läsa data/genererat/handelser.json (500)\" (filvägen visas) och vid trasig JSON \"Expected property name or '}' in JSON at position 14 …\". Sidhuvudet, åtgärdsknapparna och tidslinjen ritas som vanligt (13 knappar syns) så sidan ser levande ut men globen saknas och inget går att göra. Ingen omladdningsknapp. Uppmätt för alla fem filerna: handelser.json och funfacts.json i två körningar var, riken.json, land.json och styles.json i en körning vardera.",
+  "bevis": [
+   "bevis/t5-slump-trasigt-tangentbord-b1-handelser-avbruten-o1.png"
+  ],
+  "kalla_fynd": [
+   "t5-slump-trasigt-tangentbord-001"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "återskapad (kod: js/main.js:1556-1559 hårdkodad svenska + err.message)",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-13",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "En rikesfil som inte laddas (Romarriket) lämnar riket tyst saknat på kartan, med 11–15 upprepade konsolfel",
+  "omrade": "Lagret Stater och områden / data/empires/<rike>.json (js/model.js loadEmpire)",
+  "orsaksgrupp": "Tysta datafel / inläsning",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Blockera data/empires/romarriket.json med route.abort",
+   "Öppna /#y=100&c=41,12,3 på 400×800",
+   "Jämför med samma adress utan blockering"
+  ],
+  "skarm": "mobil 400×800",
+  "url": "http://localhost:8815/#y=100&c=41,12,3",
+  "forvantat": "Riket ritas, eller en synlig anmärkning att ett rike inte kunde läsas in; ett enda felmeddelande.",
+  "utfall": "Romarrikets färgade yta och gräns över Medelhavet saknas helt jämfört med körningen utan blockering (sett i två jämförbara skärmbilder), och ingen text förklarar varför. Konsolen fylls med upprepade \"TypeError: Failed to fetch at loadEmpire\": 15, 14 och 11 fel i tre körningar, mot 0 utan blockering (uppmätt).",
+  "bevis": [
+   "bevis/t5-slump-trasigt-tangentbord-h3-bas-rike-ej-avbruten.png",
+   "(bevisbild finns bara i arbetsmappen: t5-slump-trasigt-tangentbord-h3-rike-avbruten-vy.png)"
+  ],
+  "kalla_fynd": [
+   "t5-slump-trasigt-tangentbord-003"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-14",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Bildlager vars bild saknas (Nattljus) står som påslaget men visar inget och säger inget",
+  "omrade": "Bildlager (js/layers/images.js)",
+  "orsaksgrupp": "Tysta datafel / inläsning",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Blockera images/lager/** med route.abort",
+   "Öppna /#y=2016&l=events,nattljus på 400×800",
+   "Vänta 6 s och titta på globen"
+  ],
+  "skarm": "mobil 400×800",
+  "url": "http://localhost:8815/#y=2016&l=events,nattljus",
+  "forvantat": "Ett synligt besked i lagermenyn eller som en rad att bilden inte kunde läsas, eller att lagret slås av.",
+  "utfall": "Inget syns på globen (ingen nattbelysning) och ingen text visas för besökaren; enda spåret är konsolvarningen \"Bildlagret kunde inte läsa images/lager/nattljus-2016.jpg\" och ett nätfel. alerts-listan i sidan är tom (uppmätt, två körningar).",
+  "bevis": [
+   "bevis/t5-slump-trasigt-tangentbord-h1-lagerbild-avbruten-o1.png"
+  ],
+  "kalla_fynd": [
+   "t5-slump-trasigt-tangentbord-004"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-15",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Offline: turstart och årshopp misslyckas tyst, 109 konsolfel och inget besked om nätet",
+  "omrade": "Hela sidan utan nät (turer, årshopp, platt vy)",
+  "orsaksgrupp": "Tysta datafel / inläsning",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna / på 400×800, vänta tills allt är inläst",
+   "Sätt context.setOffline(true)",
+   "Gå till #y=1914, öppna Turer och tryck på första turen, byt till Platt karta"
+  ],
+  "skarm": "mobil 400×800",
+  "url": "http://localhost:8815/#y=1914",
+  "forvantat": "Ett tydligt besked att nätet saknas (en rad) och att turen inte kunde öppnas.",
+  "utfall": "Turen öppnas inte och inget besked visas (data/turer/hur-vet-vi-det-har.json misslyckas, tur-kortet uppstår aldrig); vid årshoppet till 1914 står skärmläsarmeddelandet \"År 1914: 0 händelser\" och listan fylls först när andra anrop svarar. Sammanlagt 109 konsolfel och 61 misslyckade anrop under de fem stegen, 0 synliga besked (alerts tom) i två körningar. Offlinestart (sidan helt utan nät) är inte provad eftersom ingen service worker finns (grep): webbläsarens egen felsida gäller.",
+  "bevis": [
+   "bevis/t5-slump-trasigt-tangentbord-i1-offline-tur.png",
+   "(arbetsmapp, ej incheckad) skript-t5-slump-trasigt-tangentbord/ut-trasigt2-h4-handelsebild-avbr-o1.json"
+  ],
+  "kalla_fynd": [
+   "t5-slump-trasigt-tangentbord-007"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-16",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Dialogen Om källorna (aria-modal=true) har ingen fokusfälla: Tab lämnar dialogen och går ut i bakgrundssidan",
+  "omrade": "Dialog Om källorna (#sources-dialog)",
+  "orsaksgrupp": "Tangentbord och fokus",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna / på 1280×800",
+   "Fokusera Meny (#more-toggle), tryck Enter, fokusera Källor (#btn-sources), tryck Enter",
+   "Tryck Tab 45 gånger och notera var fokus hamnar"
+  ],
+  "skarm": "dator 1280×800",
+  "url": "http://localhost:8815/",
+  "forvantat": "Fokus stannar i dialogen (som i Skicka förslag och Kom igång, där 45 av 45 Tab stannade inne) eller bakgrunden är inert.",
+  "utfall": "Efter 22 Tab inne i dialogen går fokus ut ur webbläsarens innehåll (steg 23 = body) och fortsätter sedan på globen, Språk, Samtidigt, Visste du?-kortet och tidslinjen bakom dialogen: 23 av 45 Tab hamnar utanför, trots role=dialog och aria-modal=\"true\". Uppmätt i två körningar. Escape stänger och fokus går tillbaka till Meny.",
+  "bevis": [
+   "bevis/t5-slump-trasigt-tangentbord-dlg-källor-1280.png"
+  ],
+  "kalla_fynd": [
+   "t5-slump-trasigt-tangentbord-009"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "återskapad (egen körning: första Tab utanför dialogen är nr 23, 8 av 30 utanför, som testaren)",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-17",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Escape i Teman-menyn efter Tab inne i menyn lämnar fokus på body i stället för på Meny",
+  "omrade": "Menyn Teman (#theme-menu)",
+  "orsaksgrupp": "Tangentbord och fokus",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna / på 1280×800",
+   "Meny (Enter), Teman (Enter)",
+   "Tryck Tab två gånger",
+   "Tryck Escape",
+   "Läs document.activeElement"
+  ],
+  "skarm": "dator 1280×800",
+  "url": "http://localhost:8815/",
+  "forvantat": "Menyn stängs och fokus går till knappen som öppnade den (Meny), som för Lager, Sök, Turer, Språk och Källor (alla provade, fokus tillbaka).",
+  "utfall": "Menyn stängs men activeElement är BODY: tangentbordsanvändaren förlorar sin plats och börjar om uppifrån. Utan Tab före Escape går fokus rätt (Meny). Uppmätt två gånger med samma utfall.",
+  "bevis": [
+   "(arbetsmapp, ej incheckad) skript-t5-slump-trasigt-tangentbord/ut-tangent-esc-1280x800-o1.json"
+  ],
+  "kalla_fynd": [
+   "t5-slump-trasigt-tangentbord-010"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "återskapad (egen körning: activeElement = BODY efter Escape)",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-18",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Skicka förslag-dialogen blir en 67 px hög remsa i liggande telefon (800x380) och formuläret går knappt att använda",
+  "omrade": "Meny > Dela > Skicka förslag (#feedback)",
+  "orsaksgrupp": "Liggande telefon / låg skärm",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna index.html vid 800x380 med touch",
+   "Tryck Meny, Dela, Skicka förslag"
+  ],
+  "skarm": "800x380 (liggande telefon)",
+  "url": "http://localhost:8813/index.html",
+  "forvantat": "Dialogen får en rimlig höjd som vid 740x360 (170 px) och formuläret går att fylla i.",
+  "utfall": "UPPMÄTT: dialogen är [16,163,380,67] med en rullningsyta på 65 px för 875 px innehåll; bara rubriken och en halv rad syns, väljare, textruta och Skicka förslag-knappen kräver rullning i ett 65 px fönster. Vid 740x360 är den 170 px hög. I menyrundan gick × inte att trycka (klicktimeout) på samma storlek. 2 körningar.",
+  "bevis": [
+   "bevis/t3-blad-800x380.png",
+   "(bevisbild finns bara i arbetsmappen: t3-liggande-800x380-forslag-1.png)",
+   "(arbetsmapp, ej incheckad) skript-t3-menyer-provlagen/kor-menyer-liggande.log"
+  ],
+  "kalla_fynd": [
+   "t3-menyer-provlagen-004"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-19",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Visste du?-kortets fot (Källor, Visa mer, Dela) ligger under kortets synliga del på vanliga bärbara skärmar",
+  "omrade": "Visste du?-kortet vid första inläsning",
+  "orsaksgrupp": "Liggande telefon / låg skärm",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna index.html på dator vid 1280x800 eller 1366x768",
+   "Titta på Visste du?-kortet nere till vänster",
+   "Leta efter Källor-länken"
+  ],
+  "skarm": "1280x800 och 1366x768",
+  "url": "http://localhost:8813/index.html",
+  "forvantat": "Källor syns utan att man behöver rulla inne i kortet (källa nära inom ett tryck).",
+  "utfall": "UPPMÄTT: kortet är 313 px (304 vid 768 px höjd) och innehållet 569 px; texten är avskuren med toning mitt i en mening (\"grundas Tenochtitlan.\") och Källor (ff-sources) ligger på y=876 respektive 852, utanför både kortet och skärmen. Efter att ha rullat kortet 256 px syns den. Källan nås alltså bara genom att rulla i kortet, vilket inget annat än toningen antyder. Samma i ?prova=par (där ligger även Spela paret under kanten, y=879). 2 körningar per storlek. Inte provat om pekplattor visar rullningsfältet.",
+  "bevis": [
+   "bevis/t3-kort-utan-prova-1280x800-efter.png",
+   "(bevisbild finns bara i arbetsmappen: t3-kort-utan-prova-1280x800-fore.png)",
+   "(arbetsmapp, ej incheckad) skript-t3-menyer-provlagen/kor-prova3.log"
+  ],
+  "kalla_fynd": [
+   "t3-menyer-provlagen-005"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen (CSS finns: style.css:1193 max-height + overflow-y)",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-20",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Provnoteringen (#prova-note) skymmer eller skymmes av andra kontroller och dess Stäng av går inte alltid att trycka",
+  "omrade": "Provlägen (bara dev-bygget): jorden, dittar, sprakbord, sprakhistoria, relief, vasen, missforstand, animationer, latin, kallkritik, platsruta, overraska, medaljer, par, figurer",
+  "orsaksgrupp": "Provlägen (bara dev-bygget)",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Starta dev-bygget (PROVLAGE=true) och öppna ?prova=jorden vid 320, 360, 400 och 414 px bredd",
+   "Försök trycka på Stäng av i noteringen uppe till vänster",
+   "Öppna ?prova=dittar (eller sprakbord, sprakhistoria) vid valfri bredd inklusive 1280 px"
+  ],
+  "skarm": "320x568, 360x640, 400x800, 414x896 (jorden); 320-414 px (övriga, 10-11 px överlapp); 1024x768 och 1280x800 (dittar, sprakbord, sprakhistoria)",
+  "url": "http://localhost:8813/index.html?prova=jorden (dev-bygge)",
+  "forvantat": "Noteringen ligger fritt från Språk-, Samtidigt-, Turer- och Meny-knapparna och Stäng av går att trycka.",
+  "utfall": "UPPMÄTT: jorden vid 400 px: noteringen [16,22,199,46] överlappar btn-lang (44x28) och btn-panel (11x28); elementFromPoint på Stäng av ger btn-lang. Samma vid 320 (btn-panel), 360 (btn-lang) och 414 (btn-panel); inte vid 375. Övriga provlägen: noteringen täcker 9-12 px av Turer-knappen (och Meny) vid 320-414 px; relief har klippt notering (scrollHeight > clientHeight); dittar, sprakbord, sprakhistoria: Stäng av skyms av provlägets egen dialog eller canvas även vid 1280 px. Alla körningar utan konsolfel. Provlägen finns bara i dev-bygge (PROVLAGE=false i källträdet), så ingen besökare påverkas.",
+  "bevis": [
+   "bevis/t3-prova-dittar-400x800.png",
+   "(bevisbild finns bara i arbetsmappen: t3-prova-jorden-400x800.png)",
+   "(bevisbild finns bara i arbetsmappen: t3-prova-relief-400x800.png)",
+   "(bevisbild finns bara i arbetsmappen: t3-prova2-jorden-400x800.png)",
+   "(arbetsmapp, ej incheckad) skript-t3-menyer-provlagen/ut-prova2-400x800.json",
+   "(arbetsmapp, ej incheckad) skript-t3-menyer-provlagen/ut-prova3.json"
+  ],
+  "kalla_fynd": [
+   "t3-menyer-provlagen-002"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": "Gäller bara provlägen i dev-bygget, inte besökare."
+ },
+ {
+  "id": "F-21",
+  "allvar": "stör",
+  "ursprungligt_allvar": [
+   "stör"
+  ],
+  "titel": "Temakortets enda källa (Teknik: Sintashta) visas inte vid första visningen, bara efter att en händelse har öppnats",
+  "omrade": "Teman (kort, källregistret)",
+  "orsaksgrupp": "Teman: källor",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna adressen med temat Teknik och medicin (eller välj det i Teman-menyn)",
+   "Läs temakortet till slutet: ingen källa",
+   "Tryck Nästa händelse (öppnar händelsens kort och laddar källregistret)",
+   "Tryck Fakta i fokusraden (tillbaka till temakortet)"
+  ],
+  "skarm": "1280×800",
+  "url": "http://localhost:8812/index.html#y=-7050&f=theme:teknik",
+  "forvantat": "Samma temakort ska visa 'Källa: Sintashta culture – Wikipedia' från första stund, eftersom data/teman.json har den källan.",
+  "utfall": "UPPMÄTT (2 av 2 körningar): före första händelsen saknar kortet källorden helt (kallord=false) men Sintashta nämns; efter Nästa händelse och Fakta slutar kortet med 'Källa: Sintashta culture – Wikipedia'. SETT i kod: panel.showSelection slår upp source-id i srcById, som är tom tills källregistret laddats (loadSources); focus/theme.js laddar det inte före kortet ritas. Källan visas alltså beroende på vad besökaren gjort innan.",
+  "bevis": [
+   "bevis/t2-dator-temakort-kallor-efter-handelse.png",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/kalla2.json"
+  ],
+  "kalla_fynd": [
+   "t2-teman-turer-002"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-22",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Faktakort och händelsebilder visar trasiga bildikoner när bilden inte laddas",
+  "omrade": "Visste du?-kortet (bildkort), faktarutan",
+  "orsaksgrupp": "Tysta datafel / inläsning",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Blockera images/events/** med route.abort",
+   "Öppna /#y=1325 på 400×800",
+   "Tryck på Visste du?-kortet"
+  ],
+  "skarm": "mobil 400×800",
+  "url": "http://localhost:8815/#y=1325",
+  "forvantat": "En stilla platshållare eller bara bildtexten utan trasig-bildikon.",
+  "utfall": "I de tre bildkorten (Mansa Musa, Ibn Battuta, Tenochtitlan) syns webbläsarens trasiga-bild-ikon ovanför bildtexten. 3 img-element med naturalWidth 0 och alt=\"\" är synliga (uppmätt, två körningar).",
+  "bevis": [
+   "bevis/t5-slump-trasigt-tangentbord-h5-visste-du-kort.png"
+  ],
+  "kalla_fynd": [
+   "t5-slump-trasigt-tangentbord-005"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-23",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Misslyckas data/ui/sv.json blir gränssnittet tyst engelskt och blandat med svenska",
+  "omrade": "Språk (js/i18n.js, data/ui/sv.json)",
+  "orsaksgrupp": "Tysta datafel / inläsning",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Blockera data/ui/sv.json med route.abort",
+   "Öppna / med sv-SE på 400×800"
+  ],
+  "skarm": "mobil 400×800",
+  "url": "http://localhost:8815/",
+  "forvantat": "Svenska, eller ett besked om att språket inte kunde läsas.",
+  "utfall": "Knapparna blir engelska (\"Before 3000 BC\", \"3000 BC to today\", \"14TH CENTURY\", skärmläsartext \"Did you know? · Close in time: about 1 year apart. 1324 når Mansa Musa Kairo på väg till Mecka\") medan HTML-grundtexter förblir svenska (\"Börja här!\", \"Kom igång\", \"Visa mer\", \"VISSTE DU?\", \"Tecken\") och datan är svensk: blandade språk på samma skärm, utan besked. Uppmätt och sett i två körningar. (Att data/ui/sprak.json saknas ger däremot inga synliga följder, och trasig sv.json ger samma engelska utfall.)",
+  "bevis": [
+   "bevis/t5-slump-trasigt-tangentbord-f1-ui-sv-avbruten-o2.png"
+  ],
+  "kalla_fynd": [
+   "t5-slump-trasigt-tangentbord-008"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-24",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Faktarutans bottenarks-handtag har svensk aria-label i en, de, es och fr",
+  "omrade": "Språk / tillgänglighet (mobil)",
+  "orsaksgrupp": "Hårdkodad svenska i andra språk",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna ?lang=fr på 400×800 (pekskärm)",
+   "Läs aria-label på #detail-handle (finns i DOM från start, syns när faktarutan visas)"
+  ],
+  "skarm": "400×800 (handtaget finns även i DOM på 1280×800 men är dolt)",
+  "url": "http://localhost:8814/index.html?lang=fr",
+  "forvantat": "Etikett på valt språk, till exempel \"Faktenfeld, halb offen. Tippen Sie, um mehr zu zeigen, oder nutzen Sie die Pfeiltasten.\"",
+  "utfall": "\"Faktarutan, halvt. Tryck för att visa mer, eller använd pil upp och ner.\" i alla fyra språken. Koden: js/ui/sheet.js rad 11, 16 och 57 (LABEL och texten byggs med hårdkodad svenska). Visste-du-kortets handtag (#ff-handle) är däremot översatt. Uppmätt i flera körningar (probe4, probe5, probe6, probe8).",
+  "bevis": [
+   "(arbetsmapp, ej incheckad) skript-t4-sprak-skarm/probe5-ut.json"
+  ],
+  "kalla_fynd": [
+   "t4-sprak-skarm-005"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-25",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Källregistrets titlar och licensrader är på svenska i alla språk (Källor och källistorna i faktarutor)",
+  "omrade": "Språk / källor (data)",
+  "orsaksgrupp": "Hårdkodad svenska i andra språk",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna ?lang=en, Meny > Om > Källor, fäll ut grupperna",
+   "Läs källtitlarna och licensraderna; öppna också en religions faktaruta (Buddhism) och läs källistan"
+  ],
+  "skarm": "1280×800 och 400×800",
+  "url": "http://localhost:8814/index.html?lang=en (Meny > Om > Källor)",
+  "forvantat": "Källornas rubriker utan svenska inslag på ett annat språk",
+  "utfall": "Svenska inslag i data/sources.json visas orörda i en, de, es och fr: \"Wikidata – en post per händelse, används som andra källa för datum och plats\", \"Historical Conflict Event Dataset (Miller 2022, Harvard Dataverse V3) i World Historical Gazetteer…\", \"CC0 1.0 (WHG:s tillägg CC BY 4.0)\", \"Buddhism – Wikipedia (antal troende enligt Pew Research Center, uppgift för 2020)\", \"Pečnerová m.fl. 2017: …\". Titlarna är data (en sträng, inte per språk), därför ett fynd. Mätt i probe6 och probe10.",
+  "bevis": [
+   "(arbetsmapp, ej incheckad) skript-t4-sprak-skarm/probe10-ut.json"
+  ],
+  "kalla_fynd": [
+   "t4-sprak-skarm-006"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": "Källregistrets titlar är data, översättning kräver beslut."
+ },
+ {
+  "id": "F-26",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Delningstaggar (og:title, og:description, twitter:title, og:locale) är svenska i alla språk",
+  "omrade": "Språk / metadata",
+  "orsaksgrupp": "Hårdkodad svenska i andra språk",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna ?lang=en, läs meta property=\"og:title\", og:description, twitter:title och og:locale i DOM"
+  ],
+  "skarm": "400×800 (mätt)",
+  "url": "http://localhost:8814/index.html?lang=en",
+  "forvantat": "Flikens titel och beskrivning byts (gör de), och delningsuppgifterna följer språket eller är neutrala",
+  "utfall": "document.title och meta description byts till språket, men og:title = \"Historia-globen – se vad som hände samtidigt i världen\", og:description \"Utforska världshistorien på en snurrbar jordglob…\", twitter:title (svenska) och og:locale = sv_SE står kvar i en, de, es och fr. Delningsrobotar kör inte JS och ser svenskan i vilket fall. Känt sedan fas 0 (a1-meta-delning), nu mätt två gånger.",
+  "bevis": [],
+  "kalla_fynd": [
+   "t4-sprak-skarm-010"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-27",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Franska: \"La carte … fermé\" (genusfel) i Visste-du-handtagets aria-label",
+  "omrade": "Språk / franska",
+  "orsaksgrupp": "Hårdkodad svenska i andra språk",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna ?lang=fr på 400×800",
+   "Läs aria-label på #ff-handle"
+  ],
+  "skarm": "400×800",
+  "url": "http://localhost:8814/index.html?lang=fr",
+  "forvantat": "Kongruens med \"La carte\": \"fermée\"",
+  "utfall": "aria-label är \"La carte « Le saviez-vous ? », fermé. Touchez pour afficher plus, …\". Strängen ff.sheet.closed = \"fermé\" i data/ui/fr.json rad 1097. Bedömning ur språkregeln (carte är feminint), inte kontrollerad mot en ordbok i den här körningen.",
+  "bevis": [],
+  "kalla_fynd": [
+   "t4-sprak-skarm-008"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "sett",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": "Franskt genusfel."
+ },
+ {
+  "id": "F-28",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Tabbordningen hoppar: \"← Före 3000 f.Kr.\" (längst till vänster) får fokus efter stegknapparna och hastighet (längst till höger)",
+  "omrade": "Tidslinjens kontrollrad, dator",
+  "orsaksgrupp": "Tangentbord och fokus",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna / på 1280×800",
+   "Tryck Tab 30 gånger från sidans början och läs x-positionerna"
+  ],
+  "skarm": "dator 1280×800",
+  "url": "http://localhost:8815/",
+  "forvantat": "Visuell ordning vänster till höger: ← Före 3000 f.Kr. först, sedan steg, spela, hastighet.",
+  "utfall": "Fokus går steg (x=429), spela (579), hastighet (x=787) och först därefter \"← Före 3000 f.Kr.\" (x=16, samma rad y=692), sedan \"3000 f.Kr.–i dag\" (x=1151). Uppmätt i två körningar; på mobil (400×800) ligger knappen på en egen rad och ordningen stämmer.",
+  "bevis": [
+   "(arbetsmapp, ej incheckad) skript-t5-slump-trasigt-tangentbord/ut-tangent-start-1280x800-o1.json"
+  ],
+  "kalla_fynd": [
+   "t5-slump-trasigt-tangentbord-011"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-29",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Tom lista på mobil: texten hänvisar till kategorier \"ovan\" men det finns varken kategoriknappar eller Visa alla",
+  "omrade": "Panelen Samtidigt i världen, mobil (panel.filtersOffHelp)",
+  "orsaksgrupp": "Tomma och avklippta tillstånd",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna /#y=1325&k=finns-inte på 400×800 (alla kategorier avstängda)",
+   "Tryck Samtidigt"
+  ],
+  "skarm": "mobil 400×800",
+  "url": "http://localhost:8815/#y=1325&k=finns-inte",
+  "forvantat": "Som på dator: raden \"Alla kategorier är avstängda…\", väljaren \"Kategorier: 0 av 15\" och knappen \"Visa alla kategorier\".",
+  "utfall": "På mobil står bara \"Slå på en eller flera kategorier ovan, eller visa alla igen.\" i en annars tom ruta; väljaren och knappen saknas (sett i skärmbilden i två körningar; i ett vanligt mobilt läge är väljaren panel-filter-toggle dold, uppmätt). På dator 1280×800 finns både \"Kategorier: 0 av 15 ▾\" och \"Visa alla kategorier\" (uppmätt, en körning). Tillståndet nås här via adressen; hur en besökare på mobil annars stänger av alla kategorier är inte provat.",
+  "bevis": [
+   "bevis/t5-slump-trasigt-tangentbord-n2-alla-kategorier-bort-o1-panel.png",
+   "(bevisbild finns bara i arbetsmappen: t5-slump-trasigt-tangentbord-n2-dator-panel.png)"
+  ],
+  "kalla_fynd": [
+   "t5-slump-trasigt-tangentbord-012"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "sett",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-30",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Fokusradens titel (Följer …) klipps eller bryts mitt i ord för 14 av 22 teman på mobil",
+  "omrade": "Teman (fokusrad)",
+  "orsaksgrupp": "Avklippt text på mobil",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Meny > Visa > Teman > välj ett tema med långt namn, t.ex. Bildkonst och konsthantverk, Människoarter eller Myter och gudaberättelser",
+   "Titta på raden under temakortet (Följer)"
+  ],
+  "skarm": "400×800",
+  "url": "http://localhost:8812/index.html#y=-49199&f=theme:bildkonst",
+  "forvantat": "Temats namn och tidsspann syns hela eller kortas på ett läsbart sätt (ellips vid ordgräns).",
+  "utfall": "UPPMÄTT i två körningar med samma resultat: #focus-title är 34 px hög men texten behöver upp till 101 px (scrollHeight 101 > clientHeight 34) för Bildkonst, 67 px för Myter och Transport. 14 av 22 teman klipps (teknik, sprak-skrift, kvinnor, bildkonst, byggnadsverk, politisk-historia, mytologi, seder-och-ritualer, mat, scenkonst-och-film, transport-kommunikation, spel, manniskoarter, krigare-och-vapen). Orden bryts mitt i: 'Människoar-ter', 'konsthantverk', 'gudaberättelser', 'kommunikation'; tidsspannet ('· 333 000–30 000 f.Kr.') faller bort. På dator (1280 px) rymmer raden titeln.",
+  "bevis": [
+   "bevis/t2-mobil-tema-bildkonst-sv-start.png",
+   "bevis/t2-mobil-tema-manniskoarter-sv-start.png",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/fokustitel-mobil.json",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/fokustitel-mobil2.json"
+  ],
+  "kalla_fynd": [
+   "t2-teman-turer-003"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-31",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Årsnotisen under det stora årtalet ('1900-talet · 10 år före, 5 år efter') ligger under knapparna Turer och Meny under turer på mobil",
+  "omrade": "Turer (sidhuvud, årsnotis)",
+  "orsaksgrupp": "Avklippt text på mobil",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Turer > Förintelsen (eller Kolonierna, Mongolväldets fall) > Starta turen",
+   "Gå till ett steg vars år ligger nära kanten av ett sekel: Förintelsen steg 20 (1948), Kolonierna steg 1, 7, 8, 16, Mongolväldets fall steg 10, 11, 13",
+   "Titta på raden under årtalet uppe till vänster"
+  ],
+  "skarm": "400×800",
+  "url": "http://localhost:8812/index.html#t=forintelsen&s=folkmordskonventionen",
+  "forvantat": "Notisen ryms vänster om knapparna eller bryts till två rader som utan tur (där den är 194 px bred).",
+  "utfall": "UPPMÄTT (Range-rektanglar): under en tur är #year-segment 358 px bred och texten löper till x=289–297, där knappen Turer ligger; överlapp 54–62 × 15 px. Texten ' … 5 år efter' skärs av bakom knappen. 8 av 8 långa notiser i 3 turer överlappar; utan tur (samma år i vanligt läge) bryts notisen och överlappar inte (3 av 3). Korta notiser ('1900-talet') påverkas inte.",
+  "bevis": [
+   "bevis/t2-mobil-arsnotis-forintelsen-folkmordskonventionen.png",
+   "(bevisbild finns bara i arbetsmappen: t2-mobil-arsnotis-kolonierna-goa-1510.png)",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/arsnotis.json"
+  ],
+  "kalla_fynd": [
+   "t2-teman-turer-004"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-32",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Slutkortets punktlista ('Det här gick vi igenom') läcker ut vid fotraden för de två längsta turerna",
+  "omrade": "Turer (slutkort)",
+  "orsaksgrupp": "Avklippt text på mobil",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Turer > Förintelsen (20 steg) eller Kolonierna (19 steg) > Starta turen",
+   "Tryck Nästa till sista steget och sedan Klar",
+   "Titta längst ned på slutkortet, vid raden Föregående/Stäng och Starta om turen"
+  ],
+  "skarm": "400×800",
+  "url": "http://localhost:8812/index.html#t=forintelsen&s=folkmordskonventionen",
+  "forvantat": "Listan rullar under den fastklistrade raden och syns inte utanför den.",
+  "utfall": "SETT och UPPMÄTT (2 körningar, elementFromPoint): punktlistans nummer och text ('8.', '9.', '10', '11' halvt avskurna) syns till vänster om 'Starta om turen' och mellan knapparna; träffen vid foten är en LI i listan i stället för kortets fot. Gäller Förintelsen och Kolonierna; de 30 övriga turerna med slutkort (5–9 punkter) har ingen läcka.",
+  "bevis": [
+   "bevis/t2-mobil-slutkort-lacka-forintelsen.png",
+   "(bevisbild finns bara i arbetsmappen: t2-mobil-slutkort-lacka-kolonierna.png)",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/slutkort.json"
+  ],
+  "kalla_fynd": [
+   "t2-teman-turer-005"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-33",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Tidslinjens skalanmärkning är avklippt mitt i ordet i mobilbredd för år före cirka 10 000 f.Kr.",
+  "omrade": "Tidslinjen, #timeline-scale-note",
+  "orsaksgrupp": "Avklippt text på mobil",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna index.html#y=-99999 vid 400x800",
+   "Läs noteringen \"På en tidslinje på en meter är det här de första ci...\" under tidslinjen"
+  ],
+  "skarm": "400x800",
+  "url": "http://localhost:8813/index.html#y=-99999",
+  "forvantat": "Texten ryms eller bryts på flera rader.",
+  "utfall": "UPPMÄTT: scrollWidth 439 mot clientWidth 368, overflow hidden; texten klipps mitt i ordet. Samma för y=-999999, y2+p, u=samtidighetsjakten-10000-fkr och y2=-99999 (2 körningar).",
+  "bevis": [
+   "bevis/t3-url-400x800-y=-99999.png",
+   "(arbetsmapp, ej incheckad) skript-t3-menyer-provlagen/kor-url-400-del2.log"
+  ],
+  "kalla_fynd": [
+   "t3-menyer-provlagen-006"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-34",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Sökfältets platshållartext är avskuren (sv, de, fr)",
+  "omrade": "Meny > Visa > Sök (#focus-menu)",
+  "orsaksgrupp": "Avklippt text på mobil",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna index.html vid 400x800",
+   "Meny > Visa > Sök",
+   "Läs platshållaren i fältet"
+  ],
+  "skarm": "400x800",
+  "url": "http://localhost:8813/index.html",
+  "forvantat": "Platshållaren ryms eller kortas.",
+  "utfall": "SETT: \"Händelse, krig, stat, land, religion eller res\" avskuren i kanten (sv); \"Ereignis, Krieg, Staat, Land, Religion oder\" (de) och \"Événement, guerre, État, pays, religion ou\" (fr) likaså. Syns i två separata körningar (globläge och jämförläge).",
+  "bevis": [
+   "bevis/t3-400x800-glob-sv-sok.png",
+   "(bevisbild finns bara i arbetsmappen: t3-blad-400-sprak-de-fr.png)",
+   "(bevisbild finns bara i arbetsmappen: t4-sprak-skarm-es-400x800-exp-sok.png)"
+  ],
+  "kalla_fynd": [
+   "t3-menyer-provlagen-007",
+   "t4-sprak-skarm-007"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "sett",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": "Sammanslaget: sökfältets platshållare klipps (t3-007 sv/de/fr, t4-007 alla fem språk).",
+  "flera_platser": [
+   {
+    "fynd": "t3-menyer-provlagen-007",
+    "omrade": "Meny > Visa > Sök (#focus-menu)",
+    "titel": "Sökfältets platshållartext är avskuren (sv, de, fr)",
+    "steg": [
+     "Öppna index.html vid 400x800",
+     "Meny > Visa > Sök",
+     "Läs platshållaren i fältet"
+    ],
+    "utfall": "SETT: \"Händelse, krig, stat, land, religion eller res\" avskuren i kanten (sv); \"Ereignis, Krieg, Staat, Land, Religion oder\" (de) och \"Événement, guerre, État, pays, religion ou\" (fr) likaså. Syns i två separata körningar (globläge och jämförläge)."
+   },
+   {
+    "fynd": "t4-sprak-skarm-007",
+    "omrade": "Layout / Sök",
+    "titel": "Sökfältets platshållartext klipps av på 400 px i alla fem språk (värst spanska och franska)",
+    "steg": [
+     "Öppna ?lang=es på 400×800",
+     "Meny > Visa > Sök",
+     "Läs platshållartexten i sökfältet"
+    ],
+    "utfall": "Texten är bredare än fältet och slutar mitt i ordet (\"Acontecimiento, guerra, Estado, país, reli\"). Uppmätt med två metoder (canvas-bredd mot fältets innerbredd, och scrollWidth med värdet satt): fältet rymmer 312 px, texten kräver sv 324, en 335, de 357, fr 372, es 392 px, alltså 12, 23, 45, 60 och 80 px för mycket. Funktionen går att använda, men tipset om vad man kan söka efter syns inte helt."
+   }
+  ]
+ },
+ {
+  "id": "F-35",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Temat Människoarter säger 'Kartan visar Människans spridning.' två gånger i samma kort",
+  "omrade": "Teman (Människoarter)",
+  "orsaksgrupp": "Teman och turer: innehåll",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Meny > Visa > Teman > Människoarter",
+   "Läs inledningen och raden under den"
+  ],
+  "skarm": "400×800, 1280×800 (sv och en)",
+  "url": "http://localhost:8812/index.html#y=-99999&f=theme:manniskoarter",
+  "forvantat": "Varje mening står en gång.",
+  "utfall": "UPPMÄTT i kortets text (3 av 3 körningar: mobil sv, dator sv, mobil en 'The map shows Human dispersal.'): inledningen slutar med meningen, och noten 'Temat visar arter, inte händelser: … Kartan visar Människans spridning.' upprepar den.",
+  "bevis": [
+   "bevis/t2-mobil-tema-manniskoarter-sv-start.png",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/teman-dator-sv.json",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/teman-mobil-en.json",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/teman-mobil-sv.json"
+  ],
+  "kalla_fynd": [
+   "t2-teman-turer-007"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-36",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "13 av 22 teman saknar ikon i Teman-menyn och temakortet; 9 har",
+  "omrade": "Teman (meny, kort)",
+  "orsaksgrupp": "Teman och turer: innehåll",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Meny > Visa > Teman",
+   "Rulla förbi Människoarter, Teknik och Språk (har ikon) till Litteratur, Förintelsen, Personer …"
+  ],
+  "skarm": "400×800 och 1280×800",
+  "url": "http://localhost:8812/index.html",
+  "forvantat": "Alla teman ser likadana ut i listan (ikon + namn).",
+  "utfall": "UPPMÄTT: data/teman.json saknar fältet icon för litteratur, forintelsen, personer, kvinnor, bildkonst, filosofi, musik, mytologi, seder-och-ritualer, mat, scenkonst-och-film, spel, krigare-och-vapen; menyn visar 9 ikoner av 22 rader (mobil och dator). Raderna utan ikon har namnet längst till vänster, raderna med ikon är indragna. Samma sak i temakortets rubrik.",
+  "bevis": [
+   "bevis/t2-dator-temameny-ikoner.png",
+   "(bevisbild finns bara i arbetsmappen: t2-mobil-temameny-ikoner.png)",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/samspel-mobil.json"
+  ],
+  "kalla_fynd": [
+   "t2-teman-turer-006"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": "Ikoner kräver bilder/beslut."
+ },
+ {
+  "id": "F-37",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Inget stegkort i någon tur visar en bild, och 81 av 307 steg har varken Läs om händelsen eller markör med namn",
+  "omrade": "Turer (stegkort)",
+  "orsaksgrupp": "Teman och turer: innehåll",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Starta valfri tur på mobil och stega igenom",
+   "Titta på varje stegkort: bild, Läs om händelsen, markör med namn på kartan",
+   "Särskilt fall-turerna (Hanriket, Västroms fall, Songhai, Mongolväldet, Abbasidkalifatet, Osmanska riket, Mogul, Ming)"
+  ],
+  "skarm": "400×800",
+  "url": "http://localhost:8812/index.html#t=hanrikets-fall",
+  "forvantat": "Steg med bild eller plats som kan läsas om, i alla fall där data finns.",
+  "utfall": "UPPMÄTT (307 steg körda): #tour-figure syns i 0 steg (data/turer/*.json har inget image-fält i något steg; bilden nås bara via Läs om händelsen). 81 steg (13 turer) saknar dessutom Läs om händelsen och markör: Hanriket 6 av 6, Mongolväldet 12 av 13, Abbasidkalifatet 11 av 12, Osmanska riket 10 av 13, Mogul 10 av 13, Ming 8 av 13, Songhai 7 av 8, Västroms fall 6 av 7, Aztekriket 4 av 7, Inkariket 4 av 8, samt 1 steg i Det här har du hört, Vikingatiden och Mammuten. Dessa steg är bara text och en kamerarörelse. Ingen bild, plats eller text saknas som fel; det är en uppmätt observation.",
+  "bevis": [
+   "bevis/t2-mobil-tur-hanrikets-fall-s01.png",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/data-kontroll.json",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/turer-mobil.json"
+  ],
+  "kalla_fynd": [
+   "t2-teman-turer-008"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": "Bilder i stegkort kräver beslut."
+ },
+ {
+  "id": "F-38",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Länk till tema utan år (#f=theme:teknik) ger det vanliga startläget utan något besked",
+  "omrade": "Teman (länkar)",
+  "orsaksgrupp": "Länkfel utan besked",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna adressen med bara f=theme:teknik, utan y",
+   "Titta på vad som visas"
+  ],
+  "skarm": "400×800",
+  "url": "http://localhost:8812/index.html#f=theme:teknik",
+  "forvantat": "Antingen startar temat, eller så sägs att länken inte kunde läsas.",
+  "utfall": "UPPMÄTT (2 av 2): adressen skrivs om till #y=1325&…&g=oversikt, inget fokus, inget kort, inget besked. Med y i adressen (#y=1325&f=theme:teknik, och den form appen själv skriver) startar temat. Länken %3A-kodad beter sig likadant. Troligen avsett (hashen kräver y), men tyst.",
+  "bevis": [
+   "bevis/t2-mobil-url-tema-form0.png",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/url-tema.json"
+  ],
+  "kalla_fynd": [
+   "t2-teman-turer-010"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": "Hör ihop med t3-008 (samma kanal #link-notice-card)."
+ },
+ {
+  "id": "F-39",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Okända id i länkar för tema, plats, uppdrag och tagg ger inget besked, medan krig, rike, religion, resa och tur gör det",
+  "omrade": "Länkfelkanalen (#link-notice-card)",
+  "orsaksgrupp": "Länkfel utan besked",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna index.html#y=1325&f=theme:finns-inte vid 400x800 och vänta 8 s",
+   "Upprepa med f=place:finns-inte, u=finns-inte, u=BAD!, g=finns-inte och jämför med f=war:finns-inte, f=empire:finns-inte, f=route:finns-inte, f=religion:finns-inte, t=finns-inte"
+  ],
+  "skarm": "400x800",
+  "url": "http://localhost:8813/index.html#y=1325&f=theme:finns-inte",
+  "forvantat": "Samma felbesked (\"... finns inte och går inte att följa\") för alla slags länkar.",
+  "utfall": "UPPMÄTT: krig, rike, religion, resa och tur visar beskedet. Tema, plats, uppdrag (u=) och tagg (g=) visar inget besked; länken ignoreras tyst, och för plats, u och g ligger den ogiltiga nyckeln kvar i adressfältet. 2 körningar, 11 fall var, inga konsolfel.",
+  "bevis": [
+   "bevis/t3-besked-f-theme-finns-inte.png",
+   "(arbetsmapp, ej incheckad) skript-t3-menyer-provlagen/kor-besked.log"
+  ],
+  "kalla_fynd": [
+   "t3-menyer-provlagen-008"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-40",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Krigsområden, Terräng (modern relief) och Skog (modern, med relief) ger ingen synlig effekt när de tänds ensamma på globen",
+  "omrade": "Lager > Makt, tro och gränser > Krigsområden; Historiskt perspektiv > Terräng, Skog",
+  "orsaksgrupp": "Lager och förval",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna index.html#y=1066&l=",
+   "Tänd Krigsområden (eller Terräng, eller Skog) ensamt i Lager > Fler val",
+   "Titta på globen vid 1066, 1500, 3001 f.Kr., 1950 (och 2000)"
+  ],
+  "skarm": "400×800 och 1280×800",
+  "url": "index.html#y=1066&l=",
+  "forvantat": "Något ritas, eller raden förklarar direkt varför inte.",
+  "utfall": "UPPMÄTT: skillnaden mot baslinjen är bara brus: 0 px vid 1500, 3001 f.Kr. och 1950, 530 respektive 622 px (fokusringen på Meny-knappen) vid 1066 och 116–2 273 px (rörliga satelliter) vid 2000, på båda storlekarna, och likadant med kameran över Gamla världen vid 3001 f.Kr. och 1066, konsolen är tom och rutan går att släcka igen. Raderna förklarar det i sin anteckning (Krigsområden: 'syns när Händelser är på'; Terräng och Skog: 'under platsens karta'), så det är sannolikt avsett. Men tänder man Terräng eller Skog på globen ser det ut som att trycket inte gjorde något, och ingen rad uppe eller i täckningsraden säger det.",
+  "bevis": [
+   "bevis/t1-lager-forval-baslinje-1066-400.png",
+   "(arbetsmapp, ej incheckad) bevis/t1-lager-forval-ensam-1280x800-diff.json",
+   "(arbetsmapp, ej incheckad) bevis/t1-lager-forval-ensam-400x800-diff.json",
+   "(bevisbild finns bara i arbetsmappen: t1-lager-forval-terrang-ensam-1066-400.png)",
+   "(bevisbild finns bara i arbetsmappen: t1-lager-forval-wars-ensam-1066-400.png)"
+  ],
+  "kalla_fynd": [
+   "t1-lager-forval-004"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": "Kan vara avsiktligt (rena täckningslager)."
+ },
+ {
+  "id": "F-41",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Dagens gränser är nästan osynliga på 400 px",
+  "omrade": "Lager > Makt, tro och gränser > Dagens gränser",
+  "orsaksgrupp": "Lager och förval",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna index.html#y=1500&l=",
+   "Tänd Dagens gränser ensamt",
+   "Titta på globen utan att zooma, på mobil 400×800 och dator"
+  ],
+  "skarm": "400×800 (dator 1280×800 ser tunna men synliga streck)",
+  "url": "index.html#y=1500&l=",
+  "forvantat": "Gränserna syns tydligt nog att man ser att lagret är på.",
+  "utfall": "UPPMÄTT/SETT: skillnaden mot baslinjen är 175 px av 320 000 i mobil vid 1500, 3001 f.Kr. och 1950 (705 inklusive fokusringen vid 1066); på dator 1 804 px. I mobil är de prickade ljusa linjerna på det ljusa landet nästan omöjliga att se utan förstoring; lagret ser avstängt ut.",
+  "bevis": [
+   "bevis/t1-lager-forval-borders-1500-400-forstorad.png",
+   "(bevisbild finns bara i arbetsmappen: t1-lager-forval-borders-1500-400.png)",
+   "(arbetsmapp, ej incheckad) bevis/t1-lager-forval-ensam-400x800-diff.json"
+  ],
+  "kalla_fynd": [
+   "t1-lager-forval-005"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-42",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Satellitnamnet Hubbleteleskopet skiner igenom panelen i Upptäcktsresor på mobil",
+  "omrade": "Upptäcktsresor-panelen (religion-legend) och Rymdobjekt i rörelse vid år 2000",
+  "orsaksgrupp": "Lager och förval",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna index.html#y=2000&l=",
+   "Tänd Upptäcktsresor ensamt",
+   "Titta på panelens nederkant ('Kartbilder · 31 filsidor') på 400×800"
+  ],
+  "skarm": "400×800",
+  "url": "index.html#y=2000&l=",
+  "forvantat": "Namnskylten ligger inte ovanpå eller genom förklaringsrutans text.",
+  "utfall": "SETT: skylten 'Hubbleteleskopet' syns suddigt genom den genomskinliga rutan bakom raden 'Kartbilder · 31 filsidor'. På dator 1280×800 ligger inget skyltöverlapp (sett i bild), så det återskapades inte i den storleken.",
+  "bevis": [
+   "bevis/t1-lager-forval-discovery-2000-1280.png",
+   "bevis/t1-lager-forval-discovery-2000-400.png"
+  ],
+  "kalla_fynd": [
+   "t1-lager-forval-006"
+  ],
+  "aterskapad_av_testare": false,
+  "art": "sett",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-43",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Avstängd Händelser-knapp i lektionsläge är nästan oläslig (ljusgrå text på guldbakgrund)",
+  "omrade": "Lektionsläge, knappen Händelser",
+  "orsaksgrupp": "Tillgänglighet: kontrast och tryckytor",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna index.html#t=forsta-varldskriget&m=lektion vid 400x800 (eller någon annan lektion)",
+   "Titta på Händelser-knappen uppe till höger"
+  ],
+  "skarm": "400x800",
+  "url": "http://localhost:8813/index.html#t=forsta-varldskriget&m=lektion",
+  "forvantat": "Knappens text går att läsa även när den är avstängd.",
+  "utfall": "SETT i bild och uppmätt ur pixlar i en körning: text (169,160,140) på (214,176,106), kontrast cirka 1,27:1. Samma i andra världskriget och i lektion+lärare. Knappen är avstängd med avsikt, så det gäller bara läsbarhet.",
+  "bevis": [
+   "bevis/t3-crop-handelser-lektion.png",
+   "(bevisbild finns bara i arbetsmappen: t3-url-400x800-lektion_forsta-varldskriget.png)"
+  ],
+  "kalla_fynd": [
+   "t3-menyer-provlagen-009"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-44",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Tidslinjens Visste-du-markörer (diamanter) är 13×13 px och överlappar varandra tätt på 768 och 1280 px",
+  "omrade": "Layout / tidslinje",
+  "orsaksgrupp": "Tillgänglighet: kontrast och tryckytor",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna startsidan på 768×1024 eller 1280×800 (valfritt språk)",
+   "Titta på diamanterna längs tidslinjen och mät button.tff"
+  ],
+  "skarm": "768×1024 och 1280×800 (på 400×800: 18×16 px och inga överlapp)",
+  "url": "http://localhost:8814/index.html?lang=de",
+  "forvantat": "Knappar som går att välja var för sig",
+  "utfall": "97 markörer, alla 13×13 px; 167 överlappande par på 768 och 95 på 1280 (lika i alla fem språk, alltså språkoberoende). Många går inte att träffa var för sig med pekfinger. Lågt värde enligt kriterierna, inte fel. Bilden visar starten på 768 (tyska).",
+  "bevis": [
+   "bevis/t4-sprak-skarm-de-768x1024-start.png"
+  ],
+  "kalla_fynd": [
+   "t4-sprak-skarm-009"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": "Lågt värde enligt testaren."
+ },
+ {
+  "id": "F-45",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Pilen \"↗\" hamnar ensam på en egen rad i Om-dialogens länkrad (svenska, 768 px)",
+  "omrade": "Layout / Om",
+  "orsaksgrupp": "Avklippt text på mobil",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Öppna ?lang=sv på 768×1024",
+   "Meny > Om > Om projektet",
+   "Titta på länkraden längst ned"
+  ],
+  "skarm": "768×1024 (svenska; de, en, es radbryter annorlunda och visar det inte i de bilder som togs)",
+  "url": "http://localhost:8814/index.html?lang=sv (Meny > Om)",
+  "forvantat": "\"Källkod ↗\" hålls ihop",
+  "utfall": "\"Källkod\" står sist på raden och \"↗\" kommer ensam på nästa rad. Sett i bild i två körningar (vanlig och med utfällda delar).",
+  "bevis": [
+   "bevis/t4-sprak-skarm-sv-768x1024-om.png"
+  ],
+  "kalla_fynd": [
+   "t4-sprak-skarm-011"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "sett",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": ""
+ },
+ {
+  "id": "F-46",
+  "allvar": "kosmetiskt",
+  "ursprungligt_allvar": [
+   "kosmetiskt"
+  ],
+  "titel": "Små tryckytor i turkortet och fokusraden (lågt värde, ej fel)",
+  "omrade": "Turer och Teman (tryckytor)",
+  "orsaksgrupp": "Tillgänglighet: kontrast och tryckytor",
+  "rattas_direkt_enligt_planen": false,
+  "steg": [
+   "Starta en tur på mobil: knappen Källor i stegkortet",
+   "Starta ett tema på mobil: fokusradens Spola tiden, Fakta och Lämna Följ"
+  ],
+  "skarm": "400×800",
+  "url": "http://localhost:8812/index.html#t=hur-vet-vi-det-har",
+  "forvantat": "Tryckytor på minst 44 px.",
+  "utfall": "UPPMÄTT: 'Källor' i turkortet är 34×44 px i 116 av 307 steg (bredden under 44). Fokusradens Spola tiden 85×34, Fakta 78×34 och Lämna Följ 83×34 (höjd 34) i 22 av 22 teman. Allt är nåbart och trycks utan problem; räknas som lågt värde.",
+  "bevis": [
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/teman-mobil-sv.json",
+   "(arbetsmapp, ej incheckad) skript-t2-teman-turer/ut/turer-mobil.json"
+  ],
+  "kalla_fynd": [
+   "t2-teman-turer-009",
+   "t4-sprak-skarm-012"
+  ],
+  "aterskapad_av_testare": true,
+  "art": "uppmätt",
+  "stickprov_syntes": "ej provad av Syntesen",
+  "anmarkning": "Sammanslaget: små tryckytor (t2-009 och t4-012), lågt värde, inget fel.",
+  "flera_platser": [
+   {
+    "fynd": "t2-teman-turer-009",
+    "omrade": "Turer och Teman (tryckytor)",
+    "titel": "Små tryckytor i turkortet och fokusraden (lågt värde, ej fel)",
+    "steg": [
+     "Starta en tur på mobil: knappen Källor i stegkortet",
+     "Starta ett tema på mobil: fokusradens Spola tiden, Fakta och Lämna Följ"
+    ],
+    "utfall": "UPPMÄTT: 'Källor' i turkortet är 34×44 px i 116 av 307 steg (bredden under 44). Fokusradens Spola tiden 85×34, Fakta 78×34 och Lämna Följ 83×34 (höjd 34) i 22 av 22 teman. Allt är nåbart och trycks utan problem; räknas som lågt värde."
+   },
+   {
+    "fynd": "t4-sprak-skarm-012",
+    "omrade": "Layout / tryckytor",
+    "titel": "Kontroller under 44 px (lågt värde, inte fel): chips, länkknappar och formulärfält",
+    "steg": [
+     "Mät alla synliga knappar, länkar och fält på varje yta i alla språk och skärmar",
+     "Räkna dem under 44 px i någon riktning (inline-länkar i löptext borträknade)"
+    ],
+    "utfall": "På 400 px 29-33 olika kontroller (utöver tidslinjens markörer): till exempel #fb-cancel 39×24, #ff-min 44×26, länkknappar (\"Källor\", \"Skicka förslag\") 24 px höga, chips i Sök 40 px höga, #panel-tab-* 36 px, #range-open 24 px, kryssrutor 16×16, review-info 24×24. På 768 och 1280: 65-70 olika. Samma i alla språk (±4), alltså språkoberoende."
+   }
+  ]
+ }
+]

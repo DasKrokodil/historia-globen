@@ -105,11 +105,12 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Framsteg (vy och tagg, #555; förklaringsraden #1379 skriver samma ord, de: *Fortschritt*) | Progress | Progreso | Progrès |
 | Upptäcktsresor (lagret; inte kategorin) | Voyages of discovery | Viajes de descubrimiento | Grandes découvertes |
 | Gammal karta (kartstilen som hette Upptäcktsresor, #4261) | Old map (de: *Alte Karte*) | Mapa antiguo | Carte ancienne |
-| Förval (de åtta knapparna överst i Lager, #3468; inte *Vy*) | Presets (de: *Voreinstellungen*) | Preajustes | Préréglages |
+| Förval (de åtta knapparna överst i Lager, #3468; inte *Vy*; raden ovanför dem är *Välj vad kartan ska visa*, #4356) | Presets (de: *Voreinstellungen*) | Preajustes | Préréglages |
 | Linjer (lagret `routes`: resor, handelsvägar, kablar, järnvägar, #3468; samma ord som fliken Linjer i sökningen) | Lines | Líneas | Lignes |
 | Linjer och resor (förvalet `resor`, #3468) | Lines and journeys | Líneas y viajes | Lignes et voyages |
 | Vy (gruppen Glob / Platt karta, bara den; #3468) | View (de: *Ansicht*) | Vista | Vue |
 | Jämför två tider (knappen i Meny, #4261; läget och jämförelsen heter Jämför, #3485) | Compare two points in time (de: *Zwei Zeitpunkte vergleichen*) | Comparar dos momentos | Comparer deux moments |
+| Större text (valet i Inställningar och i Meny, samma ord på båda ställena, #5098) | Larger text | Größere Schrift | Texto más grande | Texte plus grand | |
 | Just nu (raden med det du valt; inte *Samtidigt*) | Right now (de: *Gerade jetzt*) | Ahora mismo | En ce moment |
 | Dagens citat (#3485-raden; ett nytt citat varje dag) | Quote of the day (de: *Zitat des Tages*) | Cita del día | Citation du jour |
 | Dagens fråga (#2666, en fråga per kalenderdag utan poäng) | Question of the day (de: *Frage des Tages*) | Pregunta del día | Question du jour |
@@ -1245,3 +1246,18 @@ Beslut: [2026-12-22-kortare-texter-och-platskortet-4360](beslut/2026-12-22-korta
 | Om citatet (raden som fäller ut källa och regel) | About the quote | Über das Zitat | Sobre la cita | À propos de la citation | |
 
 I texter som besökaren ser heter kortet *Visste du?-kort* (inte *fun fact*); Källor-sidan följer i #4340.
+
+## 26. Slavhandeln (#399, 2026-12-24)
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| förslavade människor (inte "slavar") | enslaved people | versklavte Menschen | personas esclavizadas | personnes réduites en esclavage |
+| Windward Coast | the Windward Coast | die Windward Coast | la Costa de Barlovento | la Côte au Vent (Windward Coast) |
+
+## Ämne (#5055, provläget ?prova=amnen)
+
+Svenskans "ämne" är en grupp av kategorier (data/amnen.json). "Tema" betyder fortfarande de 22 handplockade temana i `data/teman.json`, så orden hålls isär även på de andra språken.
+
+| Svenska | Engelska | Tyska | Spanska | Franska | Nyckel |
+|---|---|---|---|---|---|
+| ämne | subject | Bereich (inte Thema) | ámbito (inte tema) | domaine (inte thème) | `amne.*` |

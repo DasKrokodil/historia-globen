@@ -25,6 +25,7 @@ import { Z } from './registry.js';
 import { t, loadSources, sourcesReady, formatYear } from '../model.js';
 import { spanOf } from '../layer-coverage.js';
 import { ui } from '../i18n.js';
+import { reportFailure, clearFailure } from '../ui/data-fel.js';
 
 /** Smal skärm, samma gräns som resten av sidan: där laddas skivans mindre bild (small, #2694). */
 const narrowScreen = () => typeof matchMedia === 'function' && matchMedia('(max-width: 760px)').matches;
@@ -168,6 +169,9 @@ function imageEntries({ data, refreshSoon }) {
   return imageRows(data.imageLayers).map(row => {
     const layer = new ImageLayer(row.slices, undefined, narrowScreen);
     layer.onLoad = refreshSoon;
+    // En bild som inte går att läsa ger ett synligt besked med Försök igen, i stället för ett lager som står som påslaget men inte visar något (#5050, F-14)
+    layer.onFail = (file, retry) => reportFailure(`bild:${row.id}`, ui('fel.layerImage', { name: t(row.name) }), retry);
+    layer.onOk = () => clearFailure(`bild:${row.id}`);
     built.push({ row, layer });
     // En fast skiva (#2694) säger i raden att kartan har ett eget år och inte följer tidsreglaget
     const fixed = fixedYearText(row.slices.find(x => x.fixed));
@@ -234,7 +238,7 @@ export class ImageLayer {
    */
   constructor(slices = [], makeImage = () => new Image(), narrow = () => false) {
     this.slices = slices; this.enabled = false; this.active = null; this.images = new Map();
-    this.onLoad = () => {}; this.makeImage = makeImage; this.narrow = narrow; this.file = null; this.opacity = null;
+    this.onLoad = () => {}; this.onFail = () => {}; this.onOk = () => {}; this.makeImage = makeImage; this.narrow = narrow; this.file = null; this.opacity = null;
   }
   update(year) {
     this.active = this.enabled ? sliceAt(this.slices, year) : null;
@@ -256,8 +260,8 @@ export class ImageLayer {
   _load(file) {
     if (this.images.has(file)) return;
     const image = this.makeImage();
-    image.onload = () => this.onLoad();
-    image.onerror = () => console.warn(`Bildlagret kunde inte läsa ${file}`);
+    image.onload = () => { this.onOk(file); this.onLoad(); };
+    image.onerror = () => { console.warn(`Bildlagret kunde inte läsa ${file}`); this.onFail(file, () => { this.images.delete(file); this._load(file); }); };
     image.src = file;
     this.images.set(file, image);
   }

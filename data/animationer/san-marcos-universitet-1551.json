@@ -1,0 +1,25 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Serien om högre lärosäten. Plats och år kommer ur händelserna i data/events.json, aldrig härifrån: years säger bara hur fort åren går i animationen ([millisekund, år], rät linje däremellan), och labels hur skyltarna skrivs och placeras. Definitionen är året då lärosätet grundades, enligt det självt eller en etablerad källa, även när det började som moské, skola eller college. Källa per år: Fès (qantara-al-qarawiyyin, 856–857 eller 877), Changsha (hnu-yuelu-akademin), Bagdad (makdisi-1961-bagdad), Padua (unipd-profil), Prag (cuni-grundningsbrevet-1348), Uppsala (uu-historia), Lima (unmsm-historia), Manila (hmdb-santo-tomas-manila), Harvard (harvard-historia), Freetown (unesco-fourah-bay-college), Kapstaden (uct-historia-introduktion), Calcutta (banglapedia-calcuttauniversitetet), Beirut (aub-historia), Christchurch (uc-historia), Kairo (ebsco-kairouniversitetet-1908), Dhaka (banglapedia-dhakauniversitetet), Nsukka (unn-om-universitetet; lagen kom 1955, invigningen 1960). Utelämnat: Nalanda och Gladzor (spannet i händelsen är hela verksamhetstiden, så platsen skulle tonas in för länge), Oxford (grundningsåret är okänt), al-Mustansiriya (samma stad som Nizamiyya) och flera europeiska universitet, för att Europa inte ska dominera urvalet.",
+  "view": "world",
+  "years": [[1300, 857], [3000, 877], [3500, 976], [4950, 1065], [6400, 1222.67], [7850, 1348.27], [9300, 1477], [10750, 1551.36], [12200, 1611.33], [13650, 1636], [15100, 1827.14], [16550, 1829.75], [18000, 1857.07], [19450, 1866.93], [20900, 1873], [22350, 1908.97], [23800, 1921.5], [25250, 1960.77]],
+  "labels": [
+    {"event": "al-qarawiyyin-grundas", "name": {"sv": "Fès", "en": "Fez", "de": "Fès", "es": "Fez", "fr": "Fès"}, "side": "west", "dy": 8},
+    {"event": "yuelu-akademin-976", "name": {"sv": "Changsha", "en": "Changsha", "de": "Changsha", "es": "Changsha", "fr": "Changsha"}, "side": "west"},
+    {"event": "nizamiyya-i-bagdad", "name": {"sv": "Bagdad", "en": "Baghdad", "de": "Bagdad", "es": "Bagdad", "fr": "Bagdad"}, "keep": "wide"},
+    {"event": "universitetet-i-padua-grundas", "name": {"sv": "Padua", "en": "Padua", "de": "Padua", "es": "Padua", "fr": "Padoue"}, "side": "west", "dy": -4},
+    {"event": "karlsuniversitetet-grundas", "name": {"sv": "Prag", "en": "Prague", "de": "Prag", "es": "Praga", "fr": "Prague"}, "dy": -10},
+    {"event": "uppsala-universitet-grundas", "name": {"sv": "Uppsala", "en": "Uppsala", "de": "Uppsala", "es": "Uppsala", "fr": "Uppsala"}, "dy": -14},
+    {"event": "san-marcos-universitet-1551", "name": {"sv": "Lima", "en": "Lima", "de": "Lima", "es": "Lima", "fr": "Lima"}, "side": "west", "keep": "all"},
+    {"event": "universitetet-santo-tomas-1611", "name": {"sv": "Manila", "en": "Manila", "de": "Manila", "es": "Manila", "fr": "Manille"}, "dy": 16, "keep": "all"},
+    {"event": "harvard", "name": {"sv": "Harvard, USA", "en": "Harvard, USA", "de": "Harvard, USA", "es": "Harvard, EE. UU.", "fr": "Harvard, États-Unis"}, "side": "west", "keep": "wide"},
+    {"event": "fourah-bay-college-grundas", "name": {"sv": "Freetown", "en": "Freetown", "de": "Freetown", "es": "Freetown", "fr": "Freetown"}, "side": "west"},
+    {"event": "south-african-college-1829", "name": {"sv": "Kapstaden", "en": "Cape Town", "de": "Kapstadt", "es": "Ciudad del Cabo", "fr": "Le Cap"}, "dy": 12, "keep": "all"},
+    {"event": "calcuttauniversitetet-grundas", "name": {"sv": "Calcutta", "en": "Calcutta", "de": "Kalkutta", "es": "Calcuta", "fr": "Calcutta"}},
+    {"event": "syrian-protestant-college-oppnar-1866", "name": {"sv": "Beirut", "en": "Beirut", "de": "Beirut", "es": "Beirut", "fr": "Beyrouth"}, "dy": -14},
+    {"event": "canterbury-college-1873", "name": {"sv": "Christchurch", "en": "Christchurch", "de": "Christchurch", "es": "Christchurch", "fr": "Christchurch"}, "side": "west"},
+    {"event": "egyptiska-universitetet-1908", "name": {"sv": "Kairo", "en": "Cairo", "de": "Kairo", "es": "El Cairo", "fr": "Le Caire"}, "side": "west", "dy": 14},
+    {"event": "universitetet-i-dhaka-1921", "name": {"sv": "Dhaka", "en": "Dhaka", "de": "Dhaka", "es": "Daca", "fr": "Dacca"}, "dy": 14},
+    {"event": "universitetet-i-nsukka-1960", "name": {"sv": "Nsukka", "en": "Nsukka", "de": "Nsukka", "es": "Nsukka", "fr": "Nsukka"}, "side": "west", "dy": 14}
+  ]
+}

@@ -99,6 +99,40 @@ function focusInto(el) {
   (first ?? el).focus?.({ preventScroll: true });
 }
 
+/** Kontrollerna i `el` som Tab når (synliga, inte avstängda). */
+function tabbable(el) {
+  return [...el.querySelectorAll('button, a[href], input, select, textarea, summary, [tabindex]')]
+    .filter(c => c.tabIndex >= 0 && !c.matches(':disabled') && c.getClientRects().length && getComputedStyle(c).visibility !== 'hidden');
+}
+
+/**
+ * Gemensam fokusfälla (#5074, F-16): Tab stannar i den översta öppna dialogen (en yta anmäld med watch() i gruppen dialog), från sista
+ * kontrollen till första och tvärtom, och utifrån in till första eller sista. Förut hade bara Skicka förslag, Hjälp-korten, månvyn,
+ * släktträdet och QR-rutan en egen fälla; Källor och andra dialoger släppte ut Tab i bakgrundssidan. De egna fällorna får stå kvar:
+ * de ger samma resultat, och en tangent som någon redan har hanterat (defaultPrevented) rörs inte.
+ */
+function trapTab(ev, members) {
+  if (ev.key !== 'Tab' || ev.defaultPrevented || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+  let top = null;
+  for (const m of members.values()) if (m.group === 'dialog' && m.el && m.isOpen?.() && (!top || m.openedAt >= top.openedAt)) top = m;
+  if (!top) return;
+  const items = tabbable(top.el), first = items[0], last = items.at(-1);
+  if (!first) return;
+  const ute = !top.el.contains(document.activeElement);
+  if (ev.shiftKey && (ute || document.activeElement === first)) { ev.preventDefault(); last.focus(); }
+  else if (!ev.shiftKey && (ute || document.activeElement === last)) { ev.preventDefault(); first.focus(); }
+}
+
+/**
+ * Stänger Tillbaka ytan `m` (#5074, #5099)? De centrala ytorna som Escape stänger (utom besked och uppdrag), och en yta som anmälts med `backable`
+ * när den funktionen ger sant: Samtidigt-panelen i smal skärm (öppnas där med en knapp; i bred skärm står den öppen från start och får ingen post).
+ */
+function backTarget(m) {
+  if (!m.isOpen?.()) return false;
+  if (m.central && ESCAPE_ORDER.includes(m.group) && m.group !== 'besked' && m.group !== 'uppdrag') return true;
+  return !!m.backable?.();
+}
+
 /** Stänger Escape `a` före `b`? (#4336) En bekräftelse först, annars den senast öppnade, vid lika den i den tidigare gruppen i ESCAPE_ORDER och i samma grupp den som anmäldes sist. */
 function before(a, b) {
   if ((a.group === 'bekraftelse') !== (b.group === 'bekraftelse')) return a.group === 'bekraftelse';
@@ -110,6 +144,7 @@ export function createSurfaces(closes = CLOSES) {
   const members = new Map(); // id -> { group, close, isOpen, opener, central, openedAt }
   let counter = 0;
   const state = { dialog: false, modal: false }; // senast meddelat till onStateChange
+  if (typeof document !== 'undefined') document.addEventListener('keydown', ev => trapTab(ev, members));
   const surfaces = {
     /** Fylls i av main.js: anropas när en dialog öppnas (pausar uppspelningen och nedräkningen, #1323). */
     onDialogOpen: null,
@@ -124,15 +159,17 @@ export function createSurfaces(closes = CLOSES) {
      * med Escape, och en dialog som stängs av egen kod kallar sync() själv när fokus ska tillbaka till en knapp i det blockerade (Feedback.close).
      */
     onStateChange: null,
+    /** Fylls i av js/controllers/back.js (#5074): anropas när en yta öppnas eller märks öppnad eller stängd (sync), så att Tillbaka-posten hålls i takt. */
+    onChange: null,
     /**
      * Anmäl en yta: `close(refocus)` stänger den och måste tåla att anropas när ytan redan är stängd. En ny dialog som
      * öppnas anropar close(false) på de andra, Escape close(true). Valfritt (#1323): `isOpen()` säger om ytan är öppen, `opener` är knappen som fokus går tillbaka till vid Escape (element eller
      * funktion), och `central` (standard sant för dialog, popover och uppdrag) tar med ytan i det centrala Escape.
      * `modal: true` (#4336, förslagsformuläret) gör ytan modal: medan den är öppen är modalOpen() sann och toppraden blockeras (main.js).
      */
-    register(id, group, close, { isOpen = null, opener = null, central = group !== 'meny' && group !== 'sidopanel', modal = false } = {}) {
+    register(id, group, close, { isOpen = null, opener = null, central = group !== 'meny' && group !== 'sidopanel', modal = false, backable = null } = {}) {
       if (!closes[group]) throw new Error(`Okänd ytgrupp: ${group}`);
-      members.set(id, { group, close, isOpen, opener, central, modal, openedAt: 0 });
+      members.set(id, { group, close, isOpen, opener, central, modal, backable, openedAt: 0 });
     },
     /** Ytan `id` har öppnats: stäng alla andra ytor i de grupper som dess grupp stänger. */
     opened(id) {
@@ -152,6 +189,7 @@ export function createSurfaces(closes = CLOSES) {
      */
     watch(id, el, group, close, opts = {}) {
       this.register(id, group, close, { ...opts, isOpen: () => !el.hidden });
+      members.get(id).el = el; // för fokusfällan (trapTab)
       if (typeof MutationObserver === 'undefined') return;
       new MutationObserver(() => {
         if (!el.hidden) { this.opened(id); if (group === 'dialog') focusInto(el); }
@@ -165,6 +203,7 @@ export function createSurfaces(closes = CLOSES) {
     },
     /** Räkna om dialog och modal och meddela onStateChange om något ändrats (#4336). Billig och tål att anropas ofta. */
     sync() {
+      this.onChange?.();
       const next = { dialog: this.anyOpen('dialog'), modal: this.modalOpen() };
       if (next.dialog === state.dialog && next.modal === state.modal) return;
       Object.assign(state, next);
@@ -212,7 +251,9 @@ export function createSurfaces(closes = CLOSES) {
       const left = others.slice(), drop = [];
       const take = pick => { const i = left.findIndex(pick); if (i < 0) return false; drop.push(left.splice(i, 1)[0][1]); return true; };
       if (las(self)) while (left.filter(([, m]) => las(m)).length + 1 > rule.las && take(([, m]) => las(m)));
-      while (left.length + 1 > rule.max && take(() => true));
+      // En modal dialog (förslagsformuläret) stängs aldrig för att något annat öppnas ovanpå den (S-01, #4656): det ifyllda skulle gå förlorat.
+      // En yta som öppnas av sig själv (passive) viker däremot för den som förut.
+      while (left.length + 1 > rule.max && take(([, m]) => passive || !m.modal));
       if (passive && drop.length) self.close(false, id);
       else for (const m of drop) m.close(false, id);
     },
@@ -233,8 +274,27 @@ export function createSurfaces(closes = CLOSES) {
       this.sync(); // en stängd modal dialog släpper toppraden innan fokus går tillbaka till en knapp där (#4336)
       const opener = typeof top.opener === 'function' ? top.opener() : top.opener;
       // En knapp i den stängda menyn är dold; Meny har då bytt ut dess focus() mot sin egen knapp (js/ui/viewmenu.js, #4261), så anropet görs också för den när fokus annars blivit utan plats
-      const tappat = typeof document !== 'undefined' && (!document.activeElement || document.activeElement === document.body);
+      // Fokus kan också stå kvar på en kontroll som just blivit dold (Tab inne i en meny, sedan Escape, F-17): webbläsaren flyttar det först vid nästa ritning
+      const ae = typeof document !== 'undefined' ? document.activeElement : null;
+      const tappat = typeof document !== 'undefined' && (!ae || ae === document.body || !ae.getClientRects().length);
       if (opener?.isConnected && (opener.offsetParent !== null || tappat)) opener.focus({ preventScroll: true });
+      return true;
+    },
+    /**
+     * Är någon yta öppen som Escape stänger (#5074)? Besked och uppdrag räknas inte: de stänger inget och ska inte få en post i historiken.
+     * Det är dessa ytor som Tillbaka stänger (js/controllers/back.js).
+     */
+    escapable() {
+      for (const m of members.values()) if (backTarget(m)) return true;
+      return false;
+    },
+    /** Tillbaka (#5074): stänger den översta ytan som escapable() räknar, som Escape men utan att flytta fokus. Ger true om något stängdes. */
+    closeTop() {
+      let top = null;
+      for (const m of members.values()) if (backTarget(m) && (!top || before(m, top))) top = m;
+      if (!top) return false;
+      top.close(false);
+      this.sync();
       return true;
     },
     /** Stäng en hel grupp, utom möjligen `except`. */

@@ -268,15 +268,15 @@ Skriptet godkänner ingen bild. Agenten öppnar varje filsida, kontrollerar lice
 
 ## Utseendebilder till artkorten (#3728, del av #1877)
 
-Artkortens steg "Visa tolkning av utseende" behöver riktiga bilder: öppna, gråa, omålade approximationer med fri licens och foton av skulpturer där skulptörens tillstånd är dokumenterat. `--artbilder` söker Commons efter fasta söktexter för neandertalare, tidig sapiens (Jebel Irhoud), Harbin och LB1 (`ARTBILDER_SOK` i skriptet) och hämtar de främsta träffarna per art:
+Artkortens steg "Visa tolkning av utseende" behöver riktiga bilder: öppna, gråa, omålade approximationer med fri licens och foton av skulpturer där skulptörens tillstånd är dokumenterat. `--artbilder` söker Commons efter fasta söktexter för neandertalare och Harbin (`ARTBILDER_SOK` i skriptet; tidig sapiens och LB1 fick bilder i #4580) och hämtar de främsta träffarna per art:
 
 ```bash
-python3 tools/hamta_lokalt.py --namn artbilder-1 --artbilder --push
+python3 tools/hamta_lokalt.py --namn artbilder-2 --artbilder --push
 ```
 
 - **Resultat:** `artbilder.json` har per art alla kandidater med licensklass, upphovsperson, kredit, beskrivning och filsida, och vilka som hämtades (`--per-art N`, standard 6). Hittades inget, står arten där utan kandidater, och det betyder inte att en fri bild saknas; en sökning som stoppades står under `ej_sokt` och tas om nästa gång.
 - **Skriptet godkänner ingen bild.** Agenten öppnar varje filsida och kontrollerar både fotografens licens och **skulptörens rätt** (uppladdad av skulptören själv, en VRTS-bekräftelse som namnger skulptören och täcker verket, eller fritt av ålder; fotografens licens räcker inte), att motivet är en grå omålad approximation och vilken skalle den bygger på. `forhistoriker` granskar varje bild före release.
-- Skriv sedan till Claude Code: "Grenen `inkommande/artbilder-1` finns".
+- Skriv sedan till Claude Code: "Grenen `inkommande/artbilder-2` finns".
 
 ## Terräng till platsens karta (#3018)
 
@@ -329,11 +329,63 @@ python3 tools/hamta_lokalt.py --allt-kvar --push
 ```
 
 - Omgångarna står i `ALLT_KVAR` i `tools/hamta_lokalt.py` (i dag artbilderna #3728, de huvudstäder som saknas #3074 och ljudklippen till ljudpiloten #2628, som `ljud-2` (meningsklippet till luxemburgskan, #4199; pilotens första omgång `ljud` är inläst): originalfiler ur `data/utkast/ljud/hamta-2.txt`, inlästa med `tools/ljud_in.py`). Ta bort en rad när omgången är inläst.
-- Varje fil `*.txt` i `data/utkast/hamta-kvar/` körs som en `--urls`-lista (`adress<TAB>filnamn` per rad); filnamnet blir omgångens namn. Så läggs kartor, citat och andra enstaka källor till utan att koden ändras.
+- Varje fil `*.txt` i `data/utkast/hamta-kvar/` körs som en `--urls`-lista (`adress<TAB>filnamn` per rad); filnamnet blir omgångens namn. Så läggs kartor, citat och andra enstaka källor till utan att koden ändras. Ljudfiler (ogg, wav, mp3, flac, opus) hämtas alltid som originalfil, och en fråga till Wikimedias `api.php` med `format=json` sparas som JSON (#4666). En webbsida sparas bara när filnamnet i listan slutar på `.html` (#3204). Är originalet till en flac- eller wav-fil större än 50 MB hämtas Commons mp3-version i stället (#4723).
+- Varje fil `*.bildsok` i samma mapp (ett händelse-id per rad) körs som en `--bildsok`-omgång: fria bilder söks på Commons till de händelser som saknar bild, högst åtta kandidater per händelse. Är Commons sökmotor upptagen väntar skriptet och söker om, sammanlagt i cirka 20 minuter; det som ändå stoppas står i sammanfattningen. Kategorier i `data/utkast/bildsok-termer.json` (`Category:…`) går inte via sökmotorn. Så får en ny omgång händelser sina bilder med samma knapp (#4981).
 - En omgång vars gren `inkommande/<namn>` redan finns på GitHub hoppas över, även i en ny kopia av repot. Det som redan är hämtat hämtas alltså inte om.
 - `--torr` visar bara vad som skulle köras. Ett fel i en omgång stoppar inte de andra; sammanfattningen sist visar vad som är klart. Stoppar Wikimedia (429) kör du samma kommando igen.
-- **Från telefonen, utan dator:** arbetsflödet `.github/workflows/hamta-kvar.yml` kör samma kommando på GitHubs servrar. Öppna GitHub-appen, repot, fliken Actions, "Hämta allt kvar", "Run workflow" (kryssa i "Bara visa" först om du vill se planen). Det kan bara startas från `main` och pushar bara till `inkommande/<namn>`.
-- Kräver bara Python 3 och git. Skriv sedan till Claude Code: "Grenarna är pushade", så läser en agent in dem enligt beskrivningarna ovan.
+- **Från telefonen, utan dator:** se "Starta en hämtning från GitHub-appen" nedan.
+
+## Starta en hämtning från GitHub-appen (utan dator, #4498)
+
+Arbetsflödet `.github/workflows/hamta-kvar.yml` hämtar på GitHubs servrar. Öppna GitHub-appen, repot, fliken Actions, "Hämta allt kvar", "Run workflow" (grenen ska vara `main`). Kryssa gärna i **torr** först: då visas bara vad som skulle hämtas.
+
+**Ett tryck räcker** (beslut 2026-12-24, [en-knapp-for-hamtning](beslut/2026-12-24-en-knapp-for-hamtning-3204.md)): `allt-kvar` tar alla omgångar och listor, även musiken, och hämtar därefter språkljuden. Språkljuden får en egen pull request, och hoppas över om en tidigare hämtning ännu inte är sammanslagen.
+
+Så här startar du från telefonen:
+
+1. Öppna GitHub-appen och repot `historia-globen`.
+2. Tryck på **Actions** och sedan **Hämta allt kvar**.
+3. Tryck på **Run workflow**. Grenen ska vara `main`.
+4. Låt fälten stå så här (det är de förvalda värdena) och tryck på **Run workflow** igen:
+
+| Fält | Värde |
+|---|---|
+| `lage` | `allt-kvar` |
+| `namn` | tomt |
+| `urval` | tomt |
+| `adresser` | tomt |
+| `torr` | av |
+
+Då hämtas också bilderna till händelserna i listorna `*.bildsok`, till exempel `seder-omgang-a`. Du behöver aldrig skriva in några händelse-id själv.
+
+Öppna körningen när den är klar. Sammanfattningen säger vilka grenar som skapades, vad som saknas och varför, och vad du ska köra hemifrån.
+
+| Färg | Betyder |
+|---|---|
+| Grön | Inget nytt att läsa in. Det som bara går att hämta hemifrån kan ändå stå i sammanfattningen. |
+| Röd | Oftast: nya grenar finns att läsa in (så är det tänkt). Annars saknas något som går att åtgärda; sammanfattningen säger vad. |
+
+**Webbplatser som alltid stoppar GitHubs servrar:** `teara.govt.nz` och `nzhistory.govt.nz` svarar 403 med en kontroll av att besökaren är en webbläsare. Vi försöker inte komma runt den. Kör kommandot i sammanfattningen hemifrån; blir det 403 där också, spara sidorna i webbläsaren och ladda upp dem på GitHub.
+
+| Fält | Vad du skriver |
+|---|---|
+| `lage` | `allt-kvar` (allt som väntar, förvalt), `artbilder`, `huvudstader`, `bildsok`, `bildkandidater` eller `urls` |
+| `namn` | Omgångens namn, blir grenen `inkommande/<namn>`: små bokstäver, siffror, `-` och `_`. Tomt ger läge och tid. Lämnas tomt för `allt-kvar`. |
+| `urval` | `bildsok`: ett tema, händelse-id med komma emellan, eller `alla` (måste fyllas i). `huvudstader`: `kvar` (förvalt) eller rikenas id. `bildkandidater`: tomt eller en världsdel. Övriga lägen: tomt. |
+| `adresser` | Bara läget `urls`: en adress per fil, med valfritt filnamn efter, åtskilda med mellanslag (appens fält har bara en rad). |
+| `torr` | Visa bara, hämta ingenting. |
+
+Exempel för fältet `adresser`:
+
+```
+https://upload.wikimedia.org/wikipedia/commons/a/ab/Exempel.jpg exempel File:Annan_bild.png
+```
+
+- **Tillåtna adresser** är `https` hos Wikimedia Commons (`commons.wikimedia.org`, `upload.wikimedia.org`), Wikidata (`www.wikidata.org`, `query.wikidata.org`) och Wikipedia. Allt annat avvisas, även en omdirigering dit. Högst 200 per körning. Bara filer (bilder, ljud, SVG, PDF, zip) sparas, och en webbsida bara om filnamnet slutar på `.html`. Andra källor lägger du som förut i `data/utkast/hamta-kvar/` eller hämtar hemifrån.
+- **Stora körningar:** `bildsok` med `alla` och `bildkandidater` utan världsdel kan ta längre än körningens gräns (cirka fem och en halv timme), och då sparas ingenting. Välj hellre ett tema eller en världsdel.
+- **Efteråt** står de pushade grenarna och kommandot som läser in dem i körningens sammanfattning. Säg till Claude Code "Grenarna är pushade". Licens och motiv bedöms då av en agent.
+- **Stoppades körningen (429):** det som hann hämtas finns på grenen, och en gren som finns hoppas över. Sammanfattningen har kommandot som tar resten under ett nytt namn (`<namn>-rest`).
+- Flödet startas bara för hand och hämtar bara från `main` (från en annan gren går bara **torr**), använder inga hemligheter och pushar aldrig till `main` eller med force.
 
 ## Om något går fel
 

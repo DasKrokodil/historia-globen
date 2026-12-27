@@ -1,0 +1,955 @@
+{
+ "schema": "historia-globen/jordens-tur@1",
+ "version": 1,
+ "id": "dinosaurernas-tid",
+ "domain": "geologic",
+ "title": {
+  "sv": "Dinosaurernas tid",
+  "en": "The age of the dinosaurs",
+  "de": "Die Zeit der Dinosaurier",
+  "es": "La época de los dinosaurios",
+  "fr": "Le temps des dinosaures"
+ },
+ "start": {
+  "sv": "Tur: Dinosaurernas tid",
+  "en": "Tour: The age of the dinosaurs",
+  "de": "Tour: Die Zeit der Dinosaurier",
+  "es": "Recorrido: La época de los dinosaurios",
+  "fr": "Visite : le temps des dinosaures"
+ },
+ "summary": {
+  "sv": "Elva steg genom trias, jura och krita: elva dinosaurier, var deras fossil har hittats och hur kontinenterna låg.",
+  "en": "Eleven steps through the Triassic, Jurassic and Cretaceous: eleven dinosaurs, where their fossils have been found and how the continents lay.",
+  "de": "Elf Schritte durch Trias, Jura und Kreide: elf Dinosaurier, wo ihre Fossilien gefunden wurden und wie die Kontinente lagen.",
+  "es": "Once pasos por el Triásico, el Jurásico y el Cretácico: once dinosaurios, dónde se han encontrado sus fósiles y cómo estaban situados los continentes.",
+  "fr": "Onze étapes à travers le Trias, le Jurassique et le Crétacé : onze dinosaures, les lieux où leurs fossiles ont été trouvés et la position des continents."
+ },
+ "audience": {
+  "sv": "Årskurs 7–9",
+  "en": "Swedish school years 7–9",
+  "de": "Klassen 7–9",
+  "es": "Cursos 7–9",
+  "fr": "Classes 7 à 9 (numérotation suédoise)"
+ },
+ "review": "source-checked",
+ "lesson": {
+  "grades": "7-9",
+  "minutes": 25,
+  "curriculum": [
+   {
+    "text": {
+     "sv": "Kopplad till Lgr22, geografi i årskurs 7–9: hur processer i jordens inre och på dess yta formar och förändrar landskapet, och hur kartor är uppbyggda.",
+     "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), geography in Swedish school years 7–9: how processes inside the Earth and on its surface shape and change the landscape, and how maps are constructed.",
+     "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geografie in den Klassen 7–9: wie Vorgänge im Erdinneren und an der Erdoberfläche die Landschaft formen und verändern und wie Karten aufgebaut sind.",
+     "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), geografía en los cursos 7–9: cómo los procesos del interior y de la superficie de la Tierra forman y transforman el paisaje, y cómo se construyen los mapas.",
+     "fr": "En lien avec Lgr22 (le programme suédois de l’école obligatoire), géographie en classes 7 à 9 (numérotation suédoise) : comment les processus internes et de surface de la Terre façonnent et modifient le paysage, et comment les cartes sont construites."
+    },
+    "sources": [
+     "skolverket-lgr22-geografi"
+    ]
+   }
+  ],
+  "prerequisites": {
+   "sv": "Eleverna känner igen dagens kontinenter på en karta.",
+   "en": "The students can recognise today’s continents on a map.",
+   "de": "Die Schülerinnen und Schüler erkennen die heutigen Kontinente auf einer Karte.",
+   "es": "El alumnado reconoce los continentes actuales en un mapa.",
+   "fr": "Les élèves reconnaissent les continents actuels sur une carte."
+  },
+  "teacher": {
+   "sv": "Gå igenom turen tillsammans och låt klassen följa hur kartan ändras. Två steg har en fråga som besvaras genom att läsa kartan. Prata om vad en fyndplats säger: den visar var någon har hittat fossil. Prata också om varför två källor kan ange olika tid för samma dinosaurie. Tiderna gäller hela släktet och är spann, inte exakta år. Förslag på tid: 5 minuter start, 15 minuter tur med frågor och 5 minuter för den avslutande frågan.",
+   "en": "Go through the tour together and let the class follow how the map changes. Two steps have a question that is answered by reading the map. Talk about what a find site tells us: it shows where someone has found fossils. Also talk about why two sources can give different times for the same dinosaur. The times apply to the whole genus and are spans, not exact years. Suggested time: 5 minutes to start, 15 minutes for the tour with questions and 5 minutes for the final question.",
+   "de": "Die Tour gemeinsam durchgehen und die Klasse verfolgen lassen, wie sich die Karte verändert. Zwei Schritte haben eine Frage, die sich durch Lesen der Karte beantworten lässt. Darüber sprechen, was ein Fundort aussagt: Er zeigt, wo jemand Fossilien gefunden hat. Auch darüber sprechen, warum zwei Quellen für denselben Dinosaurier verschiedene Zeiten nennen können. Die Zeiten gelten für die ganze Gattung und sind Zeitspannen, keine genauen Jahre. Zeitvorschlag: 5 Minuten Einstieg, 15 Minuten Tour mit Fragen und 5 Minuten für die Abschlussfrage.",
+   "es": "Recorrer la visita en grupo y dejar que la clase siga cómo cambia el mapa. Dos pasos tienen una pregunta que se responde leyendo el mapa. Hablar de lo que dice un yacimiento: muestra dónde alguien ha encontrado fósiles. Hablar también de por qué dos fuentes pueden dar épocas distintas para el mismo dinosaurio. Las épocas corresponden a todo el género y son intervalos, no años exactos. Tiempo sugerido: 5 minutos de introducción, 15 minutos de recorrido con preguntas y 5 minutos para la pregunta final.",
+   "fr": "Parcourir la visite ensemble et laisser la classe suivre l’évolution de la carte. Deux étapes comportent une question à laquelle on répond en lisant la carte. Parler de ce que dit un site de découverte : il montre où quelqu’un a trouvé des fossiles. Parler aussi des raisons pour lesquelles deux sources peuvent donner des époques différentes pour le même dinosaure. Les époques valent pour tout le genre et sont des intervalles, pas des années exactes. Durée suggérée : 5 minutes d’introduction, 15 minutes de visite avec les questions et 5 minutes pour la question finale."
+  },
+  "exitTicket": {
+   "sv": "Vad kan fyndplatserna berätta om var dinosaurierna fanns, och vad kan de inte berätta?",
+   "en": "What can the find sites tell us about where the dinosaurs were, and what can they not tell us?",
+   "de": "Was können die Fundorte darüber aussagen, wo es die Dinosaurier gab, und was nicht?",
+   "es": "¿Qué pueden decirnos los yacimientos sobre dónde había dinosaurios y qué no pueden decirnos?",
+   "fr": "Que peuvent nous dire les sites de découverte sur les endroits où se trouvaient les dinosaures, et que ne peuvent-ils pas nous dire ?"
+  },
+  "exitAnswer": {
+   "text": {
+    "sv": "De visar var fossil har hittats. De visar inte hela området där djuren fanns, och en plats utan fynd kan ha haft dinosaurier ändå. Fynden i databasen är ojämnt fördelade: Nordamerika är överrepresenterat.",
+    "en": "They show where fossils have been found. They do not show the whole area where the animals existed, and a place without finds may still have had dinosaurs. The finds in the database are unevenly distributed: North America is over-represented.",
+    "de": "Sie zeigen, wo Fossilien gefunden wurden. Sie zeigen nicht das ganze Gebiet, in dem es die Tiere gab, und auch an einem Ort ohne Funde kann es Dinosaurier gegeben haben. Die Funde in der Datenbank sind ungleich verteilt: Nordamerika ist überrepräsentiert.",
+    "es": "Muestran dónde se han encontrado fósiles. No muestran toda la zona donde existieron los animales, y en un lugar sin hallazgos pudo haber dinosaurios de todos modos. Los hallazgos de la base de datos están repartidos de forma desigual: Norteamérica está sobrerrepresentada.",
+    "fr": "Ils montrent où des fossiles ont été trouvés. Ils ne montrent pas toute la zone où les animaux existaient, et un lieu sans découverte a pu abriter des dinosaures malgré tout. Les découvertes de la base de données sont inégalement réparties : l’Amérique du Nord est surreprésentée."
+   },
+   "sources": [
+    "pbdb"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "id": "herrerasaurus",
+   "ma": 230,
+   "camera": {
+    "lat": -47,
+    "lon": -36
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Herrerasaurus, i trias",
+    "en": "Herrerasaurus, in the Triassic",
+    "de": "Herrerasaurus, in der Trias",
+    "es": "Herrerasaurus, en el Triásico",
+    "fr": "Herrerasaurus, au Trias"
+   },
+   "text": {
+    "sv": "Turen börjar i trias, när kontinenterna satt ihop i Pangea. Dinosaurien Herrerasaurus är känd från cirka 237–227,3 miljoner år sedan. Fossil har hittats i San Juan i Argentina. Vid varje dinosaurie vänds globen mot en fyndplats, där kartans modell lägger den, och där står en 3D-figur. Platsen visar var fossil har hittats, inte hela området där djuren fanns. Tiderna i turen är fossildatabasen PBDB:s spann för alla fynd som förs till släktet, också osäkra.",
+    "en": "The tour begins in the Triassic, when the continents were joined in Pangea. The dinosaur Herrerasaurus is known from about 237–227.3 million years ago. Fossils have been found in San Juan in Argentina. For each dinosaur, the globe turns to a place where fossils have been found, in the position given by the map’s model, and a 3D figure stands there. The place shows where fossils have been found, not the whole area where the animals existed. The times in this tour are the spans in the fossil database PBDB for all finds assigned to the genus, including uncertain ones.",
+    "de": "Die Tour beginnt in der Trias, als die Kontinente in Pangäa zusammenhingen. Der Dinosaurier Herrerasaurus ist von vor etwa 237 bis 227,3 Millionen Jahren bekannt. Fossilien wurden in San Juan in Argentinien gefunden. Bei jedem Dinosaurier dreht sich der Globus zu einem Fundort, an der Stelle, die das Modell der Karte angibt, und dort steht eine 3D-Figur. Der Ort zeigt, wo Fossilien gefunden wurden, nicht das ganze Gebiet, in dem es die Tiere gab. Die Zeiten in dieser Tour sind die Zeitspannen der Fossildatenbank PBDB für alle Funde, die der Gattung zugeordnet werden, auch unsichere.",
+    "es": "El recorrido empieza en el Triásico, cuando los continentes estaban unidos en Pangea. El dinosaurio Herrerasaurus se conoce de hace unos 237–227,3 millones de años. Se han encontrado fósiles en San Juan, en Argentina. Con cada dinosaurio, el globo gira hacia un yacimiento, en la posición que le da el modelo del mapa, y allí hay una figura en 3D. El lugar muestra dónde se han encontrado fósiles, no toda la zona donde existieron los animales. Las épocas de este recorrido son los intervalos de la base de datos de fósiles PBDB para todos los hallazgos atribuidos al género, también los dudosos.",
+    "fr": "La visite commence au Trias, quand les continents étaient réunis dans la Pangée. Le dinosaure Herrerasaurus est connu d’il y a environ 237 à 227,3 millions d’années. Des fossiles ont été trouvés à San Juan, en Argentine. Pour chaque dinosaure, le globe se tourne vers un site de découverte, à la position donnée par le modèle de la carte, et une figure en 3D s’y dresse. Le lieu montre où des fossiles ont été trouvés, pas toute la zone où les animaux existaient. Les époques de cette visite sont les intervalles de la base de données de fossiles PBDB pour toutes les découvertes attribuées au genre, même incertaines."
+   },
+   "sources": [
+    "pbdb",
+    "paleocoastlines-v7-3",
+    "ics-chart-2026-06",
+    "nance-2022-supercontinent-cycle"
+   ],
+   "figures": [
+    {
+     "form": "herrerasaurus",
+     "lat": -46.77,
+     "lon": -36.05
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/herrerasaurus-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av Herrerasaurus: en konstnärs tolkning, ingen avbildning. Illustration: Fred Wierum. Licens: CC BY-SA 4.0.",
+      "en": "Reconstruction of Herrerasaurus: an artist’s interpretation, not a likeness. Illustration: Fred Wierum. Licence: CC BY-SA 4.0.",
+      "de": "Rekonstruktion von Herrerasaurus: die Deutung eines Künstlers, kein Abbild. Illustration: Fred Wierum. Lizenz: CC BY-SA 4.0.",
+      "es": "Reconstrucción de Herrerasaurus: la interpretación de un artista, no un retrato. Ilustración: Fred Wierum. Licencia: CC BY-SA 4.0.",
+      "fr": "Reconstitution d’Herrerasaurus : l’interprétation d’un artiste, pas un portrait. Illustration : Fred Wierum. Licence : CC BY-SA 4.0."
+     },
+     "credit": "Fred Wierum / Wikimedia Commons",
+     "license": "CC BY-SA 4.0",
+     "source": "commons-bild-herrerasaurus-rekonstruktion"
+    }
+   ]
+  },
+  {
+   "id": "plateosaurus",
+   "ma": 205,
+   "camera": {
+    "lat": 35,
+    "lon": 11
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Plateosaurus, från Europa",
+    "en": "Plateosaurus, from Europe",
+    "de": "Plateosaurus, aus Europa",
+    "es": "Plateosaurus, de Europa",
+    "fr": "Plateosaurus, d’Europe"
+   },
+   "text": {
+    "sv": "Växtätaren Plateosaurus är främst känd från Europa. PBDB har också enstaka poster från Grönland, Sydafrika och Argentina, men fossilen från Grönland räknas sedan 2021 till ett eget släkte, Issi, och de två andra är märkta som osäkra. Globen är vänd mot en fyndplats i Baden-Württemberg i Tyskland. Källorna skiljer sig om tiden: PBDB anger cirka 227,3–199,5 miljoner år sedan, Wikidata 214–204.",
+    "en": "The plant-eater Plateosaurus is known mainly from Europe. PBDB also has single records from Greenland, South Africa and Argentina, but since 2021 the fossils from Greenland have been assigned to a genus of their own, Issi, and the other two are marked as uncertain. The globe is turned to a find site in Baden-Württemberg in Germany. The sources differ on the time: PBDB gives about 227.3–199.5 million years ago, Wikidata 214–204.",
+    "de": "Der Pflanzenfresser Plateosaurus ist vor allem aus Europa bekannt. Die PBDB hat auch einzelne Einträge aus Grönland, Südafrika und Argentinien, die Fossilien aus Grönland werden aber seit 2021 einer eigenen Gattung, Issi, zugeordnet, und die beiden anderen sind als unsicher gekennzeichnet. Der Globus ist auf einen Fundort in Baden-Württemberg in Deutschland gerichtet. Die Quellen weichen bei der Zeit voneinander ab: Die PBDB nennt etwa 227,3–199,5 Millionen Jahre vor heute, Wikidata 214–204.",
+    "es": "El herbívoro Plateosaurus se conoce sobre todo en Europa. La PBDB también tiene registros aislados de Groenlandia, Sudáfrica y Argentina, pero desde 2021 los fósiles de Groenlandia se asignan a un género propio, Issi, y los otros dos registros están marcados como dudosos. El globo está orientado hacia un yacimiento de Baden-Wurtemberg, en Alemania. Las fuentes discrepan sobre la época: la PBDB indica hace unos 227,3–199,5 millones de años, Wikidata 214–204.",
+    "fr": "L’herbivore Plateosaurus est surtout connu en Europe. La PBDB contient aussi quelques mentions isolées au Groenland, en Afrique du Sud et en Argentine, mais les fossiles du Groenland sont attribués depuis 2021 à un genre distinct, Issi, et les deux autres mentions sont signalées comme incertaines. Le globe est tourné vers un site du Bade-Wurtemberg, en Allemagne. Les sources divergent sur l’époque : la PBDB indique il y a environ 227,3 à 199,5 millions d’années, Wikidata 214 à 204."
+   },
+   "sources": [
+    "wp-issi",
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3",
+    "nance-2022-supercontinent-cycle"
+   ],
+   "question": {
+    "sv": "Hur ligger Europa, Afrika och Sydamerika i förhållande till varandra på kartan?",
+    "en": "How do Europe, Africa and South America lie in relation to each other on the map?",
+    "de": "Wie liegen Europa, Afrika und Südamerika auf der Karte zueinander?",
+    "es": "¿Cómo están situadas Europa, África y Sudamérica entre sí en el mapa?",
+    "fr": "Comment l’Europe, l’Afrique et l’Amérique du Sud sont-elles placées les unes par rapport aux autres sur la carte ?"
+   },
+   "answer": {
+    "text": {
+     "sv": "De sitter ihop i Pangea. Kartan är en rekonstruktion: en modells uppskattning.",
+     "en": "They are joined in Pangea. The map is a reconstruction: a model’s estimate.",
+     "de": "Sie hängen in Pangäa zusammen. Die Karte ist eine Rekonstruktion: die Schätzung eines Modells.",
+     "es": "Están unidos en Pangea. El mapa es una reconstrucción: la estimación de un modelo.",
+     "fr": "Ils sont réunis dans la Pangée. La carte est une reconstitution : l’estimation d’un modèle."
+    },
+    "sources": [
+     "paleocoastlines-v7-3",
+     "nance-2022-supercontinent-cycle"
+    ]
+   },
+   "figures": [
+    {
+     "form": "plateosaurus",
+     "lat": 35.36,
+     "lon": 10.6
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/plateosaurus.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Skelett",
+      "en": "Skeleton",
+      "de": "Skelett",
+      "es": "Esqueleto",
+      "fr": "Squelette"
+     },
+     "caption": {
+      "sv": "Skelettuppställning av Plateosaurus. Foto: Eduard Solà. Licens: CC BY-SA 3.0.",
+      "en": "Mounted skeleton of Plateosaurus. Photo: Eduard Solà. Licence: CC BY-SA 3.0.",
+      "de": "Skelettmontage von Plateosaurus. Foto: Eduard Solà. Lizenz: CC BY-SA 3.0.",
+      "es": "Esqueleto montado de Plateosaurus. Foto: Eduard Solà. Licencia: CC BY-SA 3.0.",
+      "fr": "Squelette monté de Plateosaurus. Photo : Eduard Solà. Licence : CC BY-SA 3.0."
+     },
+     "credit": "Eduard Solà / Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-bild-plateosaurus"
+    }
+   ]
+  },
+  {
+   "id": "mamenchisaurus",
+   "ma": 160,
+   "camera": {
+    "lat": 47,
+    "lon": 93
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Mamenchisaurus, i jura",
+    "en": "Mamenchisaurus, in the Jurassic",
+    "de": "Mamenchisaurus, im Jura",
+    "es": "Mamenchisaurus, en el Jurásico",
+    "fr": "Mamenchisaurus, au Jurassique"
+   },
+   "text": {
+    "sv": "Nu är det jura. Växtätaren Mamenchisaurus är känd från cirka 168,2–113,2 miljoner år sedan, så spannet räcker in i nästa period, krita. De flesta fynden är från Kina. PBDB har också poster från Mongoliet och Thailand, men flera av dem är märkta som osäkra. Globen är vänd mot en fyndplats i Xinjiang i Kina.",
+    "en": "Now it is the Jurassic. The plant-eater Mamenchisaurus is known from about 168.2–113.2 million years ago, so the span reaches into the next period, the Cretaceous. Most of the finds are from China. PBDB also has records from Mongolia and Thailand, but several of them are marked as uncertain. The globe is turned to a find site in Xinjiang in China.",
+    "de": "Jetzt ist Jurazeit. Der Pflanzenfresser Mamenchisaurus ist von vor etwa 168,2 bis 113,2 Millionen Jahren bekannt, die Zeitspanne reicht also bis in die nächste Periode, die Kreide. Die meisten Funde stammen aus China. Die PBDB hat auch Einträge aus der Mongolei und Thailand, mehrere davon sind aber als unsicher gekennzeichnet. Der Globus ist auf einen Fundort in Xinjiang in China gerichtet.",
+    "es": "Ahora estamos en el Jurásico. El herbívoro Mamenchisaurus se conoce de hace unos 168,2–113,2 millones de años, así que el intervalo llega hasta el período siguiente, el Cretácico. La mayoría de los hallazgos son de China. La PBDB también tiene registros de Mongolia y Tailandia, pero varios están marcados como dudosos. El globo está orientado hacia un yacimiento de Xinjiang, en China.",
+    "fr": "Nous voici au Jurassique. L’herbivore Mamenchisaurus est connu d’il y a environ 168,2 à 113,2 millions d’années : l’intervalle s’étend donc jusqu’à la période suivante, le Crétacé. La plupart des découvertes viennent de Chine. La PBDB contient aussi des mentions en Mongolie et en Thaïlande, mais plusieurs sont signalées comme incertaines. Le globe est tourné vers un site du Xinjiang, en Chine."
+   },
+   "sources": [
+    "pbdb",
+    "paleocoastlines-v7-3",
+    "ics-chart-2026-06"
+   ],
+   "figures": [
+    {
+     "form": "mamenchisaurus",
+     "lat": 46.6,
+     "lon": 92.55
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/mamenchisaurus-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av Mamenchisaurus: en konstnärs tolkning, ingen avbildning. Illustration: Steveoc 86. Licens: CC BY-SA 2.5.",
+      "en": "Reconstruction of Mamenchisaurus: an artist’s interpretation, not a likeness. Illustration: Steveoc 86. Licence: CC BY-SA 2.5.",
+      "de": "Rekonstruktion von Mamenchisaurus: die Deutung eines Künstlers, kein Abbild. Illustration: Steveoc 86. Lizenz: CC BY-SA 2.5.",
+      "es": "Reconstrucción de Mamenchisaurus: la interpretación de un artista, no un retrato. Ilustración: Steveoc 86. Licencia: CC BY-SA 2.5.",
+      "fr": "Reconstitution de Mamenchisaurus : l’interprétation d’un artiste, pas un portrait. Illustration : Steveoc 86. Licence : CC BY-SA 2.5."
+     },
+     "credit": "Steveoc 86 / Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "source": "commons-bild-mamenchisaurus-rekonstruktion"
+    },
+    {
+     "file": "images/jordens/mamenchisaurus.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Skelett",
+      "en": "Skeleton",
+      "de": "Skelett",
+      "es": "Esqueleto",
+      "fr": "Squelette"
+     },
+     "caption": {
+      "sv": "Avgjutning: skelettuppställning av Mamenchisaurus. Foto: James St. John. Licens: CC BY 2.0.",
+      "en": "Cast: mounted skeleton of Mamenchisaurus. Photo: James St. John. Licence: CC BY 2.0.",
+      "de": "Abguss: Skelettmontage von Mamenchisaurus. Foto: James St. John. Lizenz: CC BY 2.0.",
+      "es": "Molde: esqueleto montado de Mamenchisaurus. Foto: James St. John. Licencia: CC BY 2.0.",
+      "fr": "Moulage : squelette monté de Mamenchisaurus. Photo : James St. John. Licence : CC BY 2.0."
+     },
+     "credit": "James St. John / Wikimedia Commons",
+     "license": "CC BY 2.0",
+     "source": "commons-bild-mamenchisaurus"
+    }
+   ]
+  },
+  {
+   "id": "stegosaurus",
+   "ma": 150,
+   "camera": {
+    "lat": 35,
+    "lon": -54
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Stegosaurus: källorna skiljer sig mycket",
+    "en": "Stegosaurus: the sources differ widely",
+    "de": "Stegosaurus: Die Quellen weichen stark ab",
+    "es": "Stegosaurus: las fuentes discrepan mucho",
+    "fr": "Stegosaurus : les sources divergent nettement"
+   },
+   "text": {
+    "sv": "Växtätaren Stegosaurus är främst känd från Nordamerika. Enstaka poster finns från Portugal och Kina. Globen är vänd mot en fyndplats i Colorado i USA. PBDB anger cirka 161,5–93,9 miljoner år sedan, Wikidata bara 155–150. Av databasens 86 fynd ligger 84 inom 161,5–143,1; två yngre fynd gör spannet så långt (december 2026).",
+    "en": "The plant-eater Stegosaurus is known mainly from North America. There are single records from Portugal and China. The globe is turned to a find site in Colorado in the USA. PBDB gives about 161.5–93.9 million years ago, Wikidata only 155–150. Of the database’s 86 finds, 84 fall within 161.5–143.1; two younger finds make the span so long (December 2026).",
+    "de": "Der Pflanzenfresser Stegosaurus ist vor allem aus Nordamerika bekannt. Einzelne Einträge gibt es aus Portugal und China. Der Globus ist auf einen Fundort in Colorado in den USA gerichtet. Die PBDB nennt etwa 161,5–93,9 Millionen Jahre vor heute, Wikidata nur 155–150. Von den 86 Funden der Datenbank liegen 84 innerhalb von 161,5–143,1; zwei jüngere Funde machen die Zeitspanne so lang (Dezember 2026).",
+    "es": "El herbívoro Stegosaurus se conoce sobre todo en Norteamérica. Hay registros aislados de Portugal y China. El globo está orientado hacia un yacimiento de Colorado, en Estados Unidos. La PBDB indica hace unos 161,5–93,9 millones de años, Wikidata solo 155–150. De los 86 hallazgos de la base de datos, 84 están entre 161,5 y 143,1; dos hallazgos más recientes hacen que el intervalo sea tan largo (diciembre de 2026).",
+    "fr": "L’herbivore Stegosaurus est surtout connu en Amérique du Nord. Il existe quelques mentions isolées au Portugal et en Chine. Le globe est tourné vers un site du Colorado, aux États-Unis. La PBDB indique il y a environ 161,5 à 93,9 millions d’années, Wikidata seulement 155 à 150. Sur les 86 découvertes de la base, 84 se situent entre 161,5 et 143,1 ; deux découvertes plus récentes rendent l’intervalle aussi long (décembre 2026)."
+   },
+   "sources": [
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "stegosaurus",
+     "lat": 34.62,
+     "lon": -53.63
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/stegosaurus-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av Stegosaurus: en konstnärs tolkning, ingen avbildning. Illustration: Fred Wierum. Licens: CC BY-SA 4.0.",
+      "en": "Reconstruction of Stegosaurus: an artist’s interpretation, not a likeness. Illustration: Fred Wierum. Licence: CC BY-SA 4.0.",
+      "de": "Rekonstruktion von Stegosaurus: die Deutung eines Künstlers, kein Abbild. Illustration: Fred Wierum. Lizenz: CC BY-SA 4.0.",
+      "es": "Reconstrucción de Stegosaurus: la interpretación de un artista, no un retrato. Ilustración: Fred Wierum. Licencia: CC BY-SA 4.0.",
+      "fr": "Reconstitution de Stegosaurus : l’interprétation d’un artiste, pas un portrait. Illustration : Fred Wierum. Licence : CC BY-SA 4.0."
+     },
+     "credit": "Fred Wierum / Wikimedia Commons",
+     "license": "CC BY-SA 4.0",
+     "source": "commons-bild-stegosaurus-rekonstruktion"
+    },
+    {
+     "file": "images/jordens/stegosaurus.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Skelett",
+      "en": "Skeleton",
+      "de": "Skelett",
+      "es": "Esqueleto",
+      "fr": "Squelette"
+     },
+     "caption": {
+      "sv": "Skelettuppställning av Stegosaurus. Foto: Susannah Maidment et al. & Natural History Museum, London. Licens: CC BY 4.0.",
+      "en": "Mounted skeleton of Stegosaurus. Photo: Susannah Maidment et al. & Natural History Museum, London. Licence: CC BY 4.0.",
+      "de": "Skelettmontage von Stegosaurus. Foto: Susannah Maidment et al. & Natural History Museum, London. Lizenz: CC BY 4.0.",
+      "es": "Esqueleto montado de Stegosaurus. Foto: Susannah Maidment et al. & Natural History Museum, London. Licencia: CC BY 4.0.",
+      "fr": "Squelette monté de Stegosaurus. Photo : Susannah Maidment et al. & Natural History Museum, London. Licence : CC BY 4.0."
+     },
+     "credit": "Susannah Maidment et al. & Natural History Museum, London / Wikimedia Commons",
+     "license": "CC BY 4.0",
+     "source": "commons-bild-stegosaurus"
+    }
+   ]
+  },
+  {
+   "id": "archaeopteryx",
+   "ma": 145,
+   "camera": {
+    "lat": 40,
+    "lon": 19
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Archaeopteryx: en dinosaurie med vingar",
+    "en": "Archaeopteryx: a dinosaur with wings",
+    "de": "Archaeopteryx: ein Dinosaurier mit Flügeln",
+    "es": "Archaeopteryx: un dinosaurio con alas",
+    "fr": "Archaeopteryx : un dinosaure ailé"
+   },
+   "text": {
+    "sv": "Forskare vet inte om Archaeopteryx kunde flyga ordentligt eller bara glida. I PBDB står den bland dinosaurierna. Fossilen kommer från Bayern i Tyskland; ett enda osäkert fynd är från Spanien. Det gör PBDB:s spann långt: cirka 149,2–121,4 miljoner år sedan. Wikidata anger 150,8–148,5.",
+    "en": "Researchers do not know whether Archaeopteryx could truly fly or only glide. In PBDB it is listed among the dinosaurs. The fossils come from Bavaria in Germany; a single uncertain find is from Spain. That makes the PBDB span long: about 149.2–121.4 million years ago. Wikidata gives 150.8–148.5.",
+    "de": "Die Forschenden wissen nicht, ob Archaeopteryx richtig fliegen oder nur gleiten konnte. In der PBDB steht er bei den Dinosauriern. Die Fossilien stammen aus Bayern in Deutschland; ein einziger unsicherer Fund ist aus Spanien. Das macht die Zeitspanne der PBDB lang: etwa 149,2–121,4 Millionen Jahre vor heute. Wikidata nennt 150,8–148,5.",
+    "es": "Los investigadores no saben si Archaeopteryx podía volar de verdad o solo planear. En la PBDB figura entre los dinosaurios. Los fósiles proceden de Baviera, en Alemania; un único hallazgo dudoso es de España. Eso alarga el intervalo de la PBDB: hace unos 149,2–121,4 millones de años. Wikidata indica 150,8–148,5.",
+    "fr": "Les chercheurs ne savent pas si Archaeopteryx pouvait vraiment voler ou seulement planer. Dans la PBDB, il figure parmi les dinosaures. Les fossiles viennent de Bavière, en Allemagne ; une seule découverte incertaine vient d’Espagne. C’est ce qui allonge l’intervalle de la PBDB : il y a environ 149,2 à 121,4 millions d’années. Wikidata indique 150,8 à 148,5."
+   },
+   "sources": [
+    "nhm-dino-archaeopteryx",
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "archaeopteryx",
+     "lat": 40.29,
+     "lon": 19.14
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/archaeopteryx-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av Archaeopteryx: en konstnärs tolkning, ingen avbildning. Illustration: Pedro José Salas Fontelles. Licens: CC BY-SA 3.0.",
+      "en": "Reconstruction of Archaeopteryx: an artist’s interpretation, not a likeness. Illustration: Pedro José Salas Fontelles. Licence: CC BY-SA 3.0.",
+      "de": "Rekonstruktion von Archaeopteryx: die Deutung eines Künstlers, kein Abbild. Illustration: Pedro José Salas Fontelles. Lizenz: CC BY-SA 3.0.",
+      "es": "Reconstrucción de Archaeopteryx: la interpretación de un artista, no un retrato. Ilustración: Pedro José Salas Fontelles. Licencia: CC BY-SA 3.0.",
+      "fr": "Reconstitution d’Archaeopteryx : l’interprétation d’un artiste, pas un portrait. Illustration : Pedro José Salas Fontelles. Licence : CC BY-SA 3.0."
+     },
+     "credit": "Pedro José Salas Fontelles / Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-bild-archaeopteryx-rekonstruktion"
+    },
+    {
+     "file": "images/jordens/archaeopteryx.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Fossil",
+      "en": "Fossil",
+      "de": "Fossil",
+      "es": "Fósil",
+      "fr": "Fossile"
+     },
+     "caption": {
+      "sv": "Fossil av Archaeopteryx. Foto: Emily Willoughby. Licens: CC BY-SA 4.0.",
+      "en": "Fossil of Archaeopteryx. Photo: Emily Willoughby. Licence: CC BY-SA 4.0.",
+      "de": "Fossil von Archaeopteryx. Foto: Emily Willoughby. Lizenz: CC BY-SA 4.0.",
+      "es": "Fósil de Archaeopteryx. Foto: Emily Willoughby. Licencia: CC BY-SA 4.0.",
+      "fr": "Fossile d’Archaeopteryx. Photo : Emily Willoughby. Licence : CC BY-SA 4.0."
+     },
+     "credit": "Emily Willoughby / Wikimedia Commons",
+     "license": "CC BY-SA 4.0",
+     "source": "commons-bild-archaeopteryx"
+    }
+   ]
+  },
+  {
+   "id": "psittacosaurus",
+   "ma": 125,
+   "camera": {
+    "lat": 44,
+    "lon": 122
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Psittacosaurus, i krita",
+    "en": "Psittacosaurus, in the Cretaceous",
+    "de": "Psittacosaurus, in der Kreide",
+    "es": "Psittacosaurus, en el Cretácico",
+    "fr": "Psittacosaurus, au Crétacé"
+   },
+   "text": {
+    "sv": "Nu har krita börjat. Växtätaren Psittacosaurus har hittats i Kina, Mongoliet, Ryssland och Thailand. Globen är vänd mot en fyndplats i Liaoning i Kina. PBDB anger cirka 137,05–100,5 miljoner år sedan, Wikidata 126–101.",
+    "en": "The Cretaceous has now begun. The plant-eater Psittacosaurus has been found in China, Mongolia, Russia and Thailand. The globe is turned to a find in Liaoning in China. PBDB gives about 137.05–100.5 million years ago, Wikidata 126–101.",
+    "de": "Jetzt hat die Kreide begonnen. Der Pflanzenfresser Psittacosaurus wurde in China, der Mongolei, Russland und Thailand gefunden. Der Globus ist auf einen Fundort in Liaoning in China gerichtet. Die PBDB nennt etwa 137,05–100,5 Millionen Jahre vor heute, Wikidata 126–101.",
+    "es": "Ya ha empezado el Cretácico. El herbívoro Psittacosaurus se ha encontrado en China, Mongolia, Rusia y Tailandia. El globo está orientado hacia un yacimiento de Liaoning, en China. La PBDB indica hace unos 137,05–100,5 millones de años, Wikidata 126–101.",
+    "fr": "Le Crétacé a maintenant commencé. L’herbivore Psittacosaurus a été trouvé en Chine, en Mongolie, en Russie et en Thaïlande. Le globe est tourné vers un site du Liaoning, en Chine. La PBDB indique il y a environ 137,05 à 100,5 millions d’années, Wikidata 126 à 101."
+   },
+   "sources": [
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3",
+    "ics-chart-2026-06"
+   ],
+   "figures": [
+    {
+     "form": "psittacosaurus",
+     "lat": 43.92,
+     "lon": 122.04
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/psittacosaurus-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av Psittacosaurus: en konstnärs tolkning, ingen avbildning. Borsten på svansen är belagda i ett fossil, men hur de såg ut och satt är tolkat. Illustration: Nobu Tamura. Licens: CC BY 3.0.",
+      "en": "Reconstruction of Psittacosaurus: an artist’s interpretation, not a likeness. The bristles on the tail are known from a fossil, but how they looked and were placed is interpreted. Illustration: Nobu Tamura. Licence: CC BY 3.0.",
+      "de": "Rekonstruktion von Psittacosaurus: die Deutung eines Künstlers, kein Abbild. Die Borsten am Schwanz sind durch ein Fossil belegt, ihr Aussehen und ihre Anordnung sind gedeutet. Illustration: Nobu Tamura. Lizenz: CC BY 3.0.",
+      "es": "Reconstrucción de Psittacosaurus: la interpretación de un artista, no un retrato. Las cerdas de la cola se conocen por un fósil, pero su aspecto y su disposición son una interpretación. Ilustración: Nobu Tamura. Licencia: CC BY 3.0.",
+      "fr": "Reconstitution de Psittacosaurus : l’interprétation d’un artiste, pas un portrait. Les soies de la queue sont attestées par un fossile, mais leur aspect et leur disposition sont interprétés. Illustration : Nobu Tamura. Licence : CC BY 3.0."
+     },
+     "credit": "Nobu Tamura / Wikimedia Commons",
+     "license": "CC BY 3.0",
+     "source": "commons-bild-psittacosaurus-rekonstruktion"
+    },
+    {
+     "file": "images/jordens/psittacosaurus.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Skelett",
+      "en": "Skeleton",
+      "de": "Skelett",
+      "es": "Esqueleto",
+      "fr": "Squelette"
+     },
+     "caption": {
+      "sv": "Skelettuppställning av Psittacosaurus. Foto: Rauantiques. Licens: CC BY-SA 4.0.",
+      "en": "Mounted skeleton of Psittacosaurus. Photo: Rauantiques. Licence: CC BY-SA 4.0.",
+      "de": "Skelettmontage von Psittacosaurus. Foto: Rauantiques. Lizenz: CC BY-SA 4.0.",
+      "es": "Esqueleto montado de Psittacosaurus. Foto: Rauantiques. Licencia: CC BY-SA 4.0.",
+      "fr": "Squelette monté de Psittacosaurus. Photo : Rauantiques. Licence : CC BY-SA 4.0."
+     },
+     "credit": "Rauantiques / Wikimedia Commons",
+     "license": "CC BY-SA 4.0",
+     "source": "commons-bild-psittacosaurus"
+    }
+   ]
+  },
+  {
+   "id": "muttaburrasaurus",
+   "ma": 105,
+   "camera": {
+    "lat": -54,
+    "lon": 133
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Muttaburrasaurus, från Australien",
+    "en": "Muttaburrasaurus, from Australia",
+    "de": "Muttaburrasaurus, aus Australien",
+    "es": "Muttaburrasaurus, de Australia",
+    "fr": "Muttaburrasaurus, d’Australie"
+   },
+   "text": {
+    "sv": "Växtätaren Muttaburrasaurus är känd från Australien för cirka 106,3–93,9 miljoner år sedan. PBDB har bara tre poster av släktet (december 2026), men en av dem är ett delvis bevarat skelett med skalle. Få poster behöver alltså inte betyda att vi vet lite. Globen är vänd mot en fyndplats i Queensland.",
+    "en": "The plant-eater Muttaburrasaurus is known from Australia about 106.3–93.9 million years ago. PBDB has only three records of the genus (December 2026), but one of them is a partial skeleton with a skull. So few records do not have to mean that we know little. The globe is turned to a find site in Queensland.",
+    "de": "Der Pflanzenfresser Muttaburrasaurus ist aus Australien von vor etwa 106,3 bis 93,9 Millionen Jahren bekannt. Die PBDB hat nur drei Einträge zur Gattung (Dezember 2026), einer davon ist aber ein teilweise erhaltenes Skelett mit Schädel. Wenige Einträge müssen also nicht heißen, dass wir wenig wissen. Der Globus ist auf einen Fundort in Queensland gerichtet.",
+    "es": "El herbívoro Muttaburrasaurus se conoce en Australia de hace unos 106,3–93,9 millones de años. La PBDB solo tiene tres registros del género (diciembre de 2026), pero uno de ellos es un esqueleto parcial con cráneo. Así que pocos registros no significan necesariamente que sepamos poco. El globo está orientado hacia un yacimiento de Queensland.",
+    "fr": "L’herbivore Muttaburrasaurus est connu en Australie d’il y a environ 106,3 à 93,9 millions d’années. La PBDB ne compte que trois mentions du genre (décembre 2026), mais l’une d’elles est un squelette partiel avec son crâne. Peu de mentions ne veut donc pas forcément dire que nous en savons peu. Le globe est tourné vers un site du Queensland."
+   },
+   "sources": [
+    "wp-muttaburrasaurus",
+    "pbdb",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "muttaburrasaurus",
+     "lat": -53.53,
+     "lon": 132.69
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/muttaburrasaurus-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av Muttaburrasaurus: en konstnärs tolkning, ingen avbildning. Illustration: Nobu Tamura. Licens: CC BY-SA 3.0.",
+      "en": "Reconstruction of Muttaburrasaurus: an artist’s interpretation, not a likeness. Illustration: Nobu Tamura. Licence: CC BY-SA 3.0.",
+      "de": "Rekonstruktion von Muttaburrasaurus: die Deutung eines Künstlers, kein Abbild. Illustration: Nobu Tamura. Lizenz: CC BY-SA 3.0.",
+      "es": "Reconstrucción de Muttaburrasaurus: la interpretación de un artista, no un retrato. Ilustración: Nobu Tamura. Licencia: CC BY-SA 3.0.",
+      "fr": "Reconstitution de Muttaburrasaurus : l’interprétation d’un artiste, pas un portrait. Illustration : Nobu Tamura. Licence : CC BY-SA 3.0."
+     },
+     "credit": "Nobu Tamura / Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-bild-muttaburrasaurus-rekonstruktion"
+    },
+    {
+     "file": "images/jordens/muttaburrasaurus.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Skelett",
+      "en": "Skeleton",
+      "de": "Skelett",
+      "es": "Esqueleto",
+      "fr": "Squelette"
+     },
+     "caption": {
+      "sv": "Skelettuppställning av Muttaburrasaurus. Foto: Casliber (antagen upphovsperson enligt Commons). Licens: Public domain.",
+      "en": "Mounted skeleton of Muttaburrasaurus. Photo: Casliber (assumed author according to Commons). Licence: Public domain.",
+      "de": "Skelettmontage von Muttaburrasaurus. Foto: Casliber (laut Commons vermuteter Urheber). Lizenz: Public domain.",
+      "es": "Esqueleto montado de Muttaburrasaurus. Foto: Casliber (autor supuesto según Commons). Licencia: Public domain.",
+      "fr": "Squelette monté de Muttaburrasaurus. Photo : Casliber (auteur présumé selon Commons). Licence : Public domain."
+     },
+     "credit": "Casliber (antagen upphovsperson enligt Commons) / Wikimedia Commons",
+     "license": "Public domain",
+     "source": "commons-bild-muttaburrasaurus"
+    }
+   ]
+  },
+  {
+   "id": "spinosaurus",
+   "ma": 95,
+   "camera": {
+    "lat": 18,
+    "lon": -5
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Spinosaurus: köttätare i Afrika",
+    "en": "Spinosaurus: a meat-eater in Africa",
+    "de": "Spinosaurus: ein Fleischfresser in Afrika",
+    "es": "Spinosaurus: un carnívoro en África",
+    "fr": "Spinosaurus : un carnivore en Afrique"
+   },
+   "text": {
+    "sv": "Den köttätande dinosaurien Spinosaurus har hittats i bland annat Marocko, Algeriet, Tunisien, Egypten och Niger. Forskare är oense om hur mycket den levde i vattnet, så figuren visar en av flera tolkningar. Globen är vänd mot en fyndplats i Marocko. PBDB anger cirka 125,77–72,2 miljoner år sedan, men de flesta fynden ligger i 100,5–93,9. Wikidata anger 130,03–93,5.",
+    "en": "The meat-eating dinosaur Spinosaurus has been found in Morocco, Algeria, Tunisia, Egypt and Niger, among other countries. Researchers disagree on how much it lived in the water, so the figure shows one of several interpretations. The globe is turned to a find site in Morocco. PBDB gives about 125.77–72.2 million years ago, but most of the finds fall within 100.5–93.9. Wikidata gives 130.03–93.5.",
+    "de": "Der fleischfressende Dinosaurier Spinosaurus wurde unter anderem in Marokko, Algerien, Tunesien, Ägypten und Niger gefunden. Die Forschenden sind sich uneinig, wie viel er im Wasser lebte, die Figur zeigt also eine von mehreren Deutungen. Der Globus ist auf einen Fundort in Marokko gerichtet. Die PBDB nennt etwa 125,77–72,2 Millionen Jahre vor heute, die meisten Funde liegen aber in 100,5–93,9. Wikidata nennt 130,03–93,5.",
+    "es": "El dinosaurio carnívoro Spinosaurus se ha encontrado en Marruecos, Argelia, Túnez, Egipto y Níger, entre otros países. Los investigadores no se ponen de acuerdo sobre cuánto vivía en el agua, así que la figura muestra una de varias interpretaciones. El globo está orientado hacia un yacimiento de Marruecos. La PBDB indica hace unos 125,77–72,2 millones de años, pero la mayoría de los hallazgos están entre 100,5 y 93,9. Wikidata indica 130,03–93,5.",
+    "fr": "Le dinosaure carnivore Spinosaurus a été trouvé notamment au Maroc, en Algérie, en Tunisie, en Égypte et au Niger. Les chercheurs ne s’accordent pas sur le temps qu’il passait dans l’eau, la figure montre donc une interprétation parmi d’autres. Le globe est tourné vers un site du Maroc. La PBDB indique il y a environ 125,77 à 72,2 millions d’années, mais la plupart des découvertes se situent entre 100,5 et 93,9. Wikidata indique 130,03 à 93,5."
+   },
+   "sources": [
+    "sereno-2022-spinosaurus",
+    "ibrahim-2014-spinosaurus",
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ],
+   "question": {
+    "sv": "Vad har hänt mellan Afrika och Sydamerika sedan Plateosaurus steg?",
+    "en": "What has happened between Africa and South America since the Plateosaurus step?",
+    "de": "Was ist zwischen Afrika und Südamerika seit dem Schritt mit Plateosaurus geschehen?",
+    "es": "¿Qué ha pasado entre África y Sudamérica desde el paso de Plateosaurus?",
+    "fr": "Que s’est-il passé entre l’Afrique et l’Amérique du Sud depuis l’étape de Plateosaurus ?"
+   },
+   "answer": {
+    "text": {
+     "sv": "De har glidit isär, och på kartan ligger det hav mellan dem. Kartan är en rekonstruktion: en modells uppskattning.",
+     "en": "They have drifted apart, and on the map there is sea between them. The map is a reconstruction: a model’s estimate.",
+     "de": "Sie sind auseinandergedriftet, und auf der Karte liegt Meer zwischen ihnen. Die Karte ist eine Rekonstruktion: die Schätzung eines Modells.",
+     "es": "Se han separado, y en el mapa hay mar entre ellos. El mapa es una reconstrucción: la estimación de un modelo.",
+     "fr": "Ils se sont éloignés, et sur la carte la mer les sépare. La carte est une reconstitution : l’estimation d’un modèle."
+    },
+    "sources": [
+     "paleocoastlines-v7-3"
+    ]
+   },
+   "figures": [
+    {
+     "form": "spinosaurus",
+     "lat": 18.13,
+     "lon": -5.32
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/spinosaurus-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av huvudet på Spinosaurus: en konstnärs tolkning, ingen avbildning. Illustration: Steveoc 86. Licens: CC BY-SA 3.0.",
+      "en": "Reconstruction of the head of Spinosaurus: an artist’s interpretation, not a likeness. Illustration: Steveoc 86. Licence: CC BY-SA 3.0.",
+      "de": "Rekonstruktion von dem Kopf von Spinosaurus: die Deutung eines Künstlers, kein Abbild. Illustration: Steveoc 86. Lizenz: CC BY-SA 3.0.",
+      "es": "Reconstrucción de la cabeza de Spinosaurus: la interpretación de un artista, no un retrato. Ilustración: Steveoc 86. Licencia: CC BY-SA 3.0.",
+      "fr": "Reconstitution de la tête de Spinosaurus : l’interprétation d’un artiste, pas un portrait. Illustration : Steveoc 86. Licence : CC BY-SA 3.0."
+     },
+     "credit": "Steveoc 86 / Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-bild-spinosaurus-rekonstruktion"
+    },
+    {
+     "file": "images/jordens/spinosaurus.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Skalle",
+      "en": "Skull",
+      "de": "Schädel",
+      "es": "Cráneo",
+      "fr": "Crâne"
+     },
+     "caption": {
+      "sv": "Skalle av Spinosaurus. Foto: Mike Bowler from Canada. Licens: CC BY 2.0.",
+      "en": "Skull of Spinosaurus. Photo: Mike Bowler from Canada. Licence: CC BY 2.0.",
+      "de": "Schädel von Spinosaurus. Foto: Mike Bowler from Canada. Lizenz: CC BY 2.0.",
+      "es": "Cráneo de Spinosaurus. Foto: Mike Bowler from Canada. Licencia: CC BY 2.0.",
+      "fr": "Crâne de Spinosaurus. Photo : Mike Bowler from Canada. Licence : CC BY 2.0."
+     },
+     "credit": "Mike Bowler from Canada / Wikimedia Commons",
+     "license": "CC BY 2.0",
+     "source": "commons-bild-spinosaurus"
+    }
+   ]
+  },
+  {
+   "id": "velociraptor",
+   "ma": 75,
+   "camera": {
+    "lat": 42,
+    "lon": 92
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Velociraptor: fynd i Asien",
+    "en": "Velociraptor: finds in Asia",
+    "de": "Velociraptor: Funde in Asien",
+    "es": "Velociraptor: hallazgos en Asia",
+    "fr": "Velociraptor : des découvertes en Asie"
+   },
+   "text": {
+    "sv": "Rovdjuret Velociraptor är känt främst från Mongoliet, men också från Kina. PBDB har dessutom en post vardera från Kazakstan och Kanada; ingen av dem är säkert bestämd till art. Globen är vänd mot en fyndplats i södra Mongoliet. PBDB anger cirka 89,8–66 miljoner år sedan, Wikidata 75–71.",
+    "en": "The predator Velociraptor is known mainly from Mongolia, but also from China. PBDB also has one record each from Kazakhstan and Canada; neither is securely identified to species. The globe is turned to a find site in southern Mongolia. PBDB gives about 89.8–66 million years ago, Wikidata 75–71.",
+    "de": "Das Raubtier Velociraptor ist vor allem aus der Mongolei bekannt, aber auch aus China. Die PBDB hat außerdem je einen Eintrag aus Kasachstan und Kanada; keiner davon ist sicher einer Art zugeordnet. Der Globus ist auf einen Fundort in der südlichen Mongolei gerichtet. Die PBDB nennt etwa 89,8–66 Millionen Jahre vor heute, Wikidata 75–71.",
+    "es": "El depredador Velociraptor se conoce sobre todo en Mongolia, pero también en China. La PBDB tiene además un registro de Kazajistán y otro de Canadá; ninguno está atribuido con seguridad a una especie. El globo está orientado hacia un yacimiento del sur de Mongolia. La PBDB indica hace unos 89,8–66 millones de años, Wikidata 75–71.",
+    "fr": "Le prédateur Velociraptor est surtout connu en Mongolie, mais aussi en Chine. La PBDB contient en outre une mention au Kazakhstan et une au Canada ; aucune n’est attribuée avec certitude à une espèce. Le globe est tourné vers un site du sud de la Mongolie. La PBDB indique il y a environ 89,8 à 66 millions d’années, Wikidata 75 à 71."
+   },
+   "sources": [
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "velociraptor",
+     "lat": 41.96,
+     "lon": 92.1
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/velociraptor-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Rekonstruktion",
+      "en": "Reconstruction",
+      "de": "Rekonstruktion",
+      "es": "Reconstrucción",
+      "fr": "Reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av Velociraptor: en konstnärs tolkning, ingen avbildning. Den håller fast ett byte. Illustration: Durbed. Licens: CC BY-SA 3.0.",
+      "en": "Reconstruction of Velociraptor: an artist’s interpretation, not a likeness. It is holding down its prey. Illustration: Durbed. Licence: CC BY-SA 3.0.",
+      "de": "Rekonstruktion von Velociraptor: die Deutung eines Künstlers, kein Abbild. Er hält eine Beute fest. Illustration: Durbed. Lizenz: CC BY-SA 3.0.",
+      "es": "Reconstrucción de Velociraptor: la interpretación de un artista, no un retrato. Sujeta a una presa. Ilustración: Durbed. Licencia: CC BY-SA 3.0.",
+      "fr": "Reconstitution de Velociraptor : l’interprétation d’un artiste, pas un portrait. Il maintient une proie. Illustration : Durbed. Licence : CC BY-SA 3.0."
+     },
+     "credit": "Durbed / Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-bild-velociraptor-rekonstruktion"
+    },
+    {
+     "file": "images/jordens/velociraptor.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Skelett",
+      "en": "Skeleton",
+      "de": "Skelett",
+      "es": "Esqueleto",
+      "fr": "Squelette"
+     },
+     "caption": {
+      "sv": "Skelettuppställning av Velociraptor. Foto: Eduard Solà Vázquez. Licens: CC BY 3.0.",
+      "en": "Mounted skeleton of Velociraptor. Photo: Eduard Solà Vázquez. Licence: CC BY 3.0.",
+      "de": "Skelettmontage von Velociraptor. Foto: Eduard Solà Vázquez. Lizenz: CC BY 3.0.",
+      "es": "Esqueleto montado de Velociraptor. Foto: Eduard Solà Vázquez. Licencia: CC BY 3.0.",
+      "fr": "Squelette monté de Velociraptor. Photo : Eduard Solà Vázquez. Licence : CC BY 3.0."
+     },
+     "credit": "Eduard Solà Vázquez / Wikimedia Commons",
+     "license": "CC BY 3.0",
+     "source": "commons-bild-velociraptor"
+    }
+   ]
+  },
+  {
+   "id": "tyrannosaurus-triceratops",
+   "ma": 70,
+   "camera": {
+    "lat": 46,
+    "lon": -82
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Tyrannosaurus och Triceratops",
+    "en": "Tyrannosaurus and Triceratops",
+    "de": "Tyrannosaurus und Triceratops",
+    "es": "Tyrannosaurus y Triceratops",
+    "fr": "Tyrannosaurus et Triceratops"
+   },
+   "text": {
+    "sv": "Rovdjuret Tyrannosaurus och växtätaren Triceratops har båda hittats i Nordamerika. Tyrannosaurus står vid en fyndplats i Sonora i Mexiko, Triceratops vid en i North Dakota i USA. PBDB har samma spann för båda, cirka 83,6–66 miljoner år sedan. Wikidata anger 68–66 för Tyrannosaurus och 68–65 för Triceratops. Kartan visar 70, strax före Wikidatas tider.",
+    "en": "The predator Tyrannosaurus and the plant-eater Triceratops have both been found in North America. Tyrannosaurus stands at a find site in Sonora in Mexico, Triceratops at one in North Dakota in the USA. PBDB has the same span for both, about 83.6–66 million years ago. Wikidata gives 68–66 for Tyrannosaurus and 68–65 for Triceratops. The map shows 70, just before the Wikidata times.",
+    "de": "Das Raubtier Tyrannosaurus und der Pflanzenfresser Triceratops wurden beide in Nordamerika gefunden. Tyrannosaurus steht an einem Fundort in Sonora in Mexiko, Triceratops an einem in North Dakota in den USA. Die PBDB hat für beide dieselbe Zeitspanne, etwa 83,6–66 Millionen Jahre vor heute. Wikidata nennt 68–66 für Tyrannosaurus und 68–65 für Triceratops. Die Karte zeigt 70, kurz vor den Zeiten von Wikidata.",
+    "es": "El depredador Tyrannosaurus y el herbívoro Triceratops se han encontrado en Norteamérica. Tyrannosaurus está en un yacimiento de Sonora, en México, y Triceratops en uno de Dakota del Norte, en Estados Unidos. La PBDB tiene el mismo intervalo para ambos, hace unos 83,6–66 millones de años. Wikidata indica 68–66 para Tyrannosaurus y 68–65 para Triceratops. El mapa muestra 70, justo antes de las fechas de Wikidata.",
+    "fr": "Le prédateur Tyrannosaurus et l’herbivore Triceratops ont tous deux été trouvés en Amérique du Nord. Tyrannosaurus se dresse sur un site du Sonora, au Mexique, et Triceratops sur un site du Dakota du Nord, aux États-Unis. La PBDB donne le même intervalle pour les deux, il y a environ 83,6 à 66 millions d’années. Wikidata indique 68 à 66 pour Tyrannosaurus et 68 à 65 pour Triceratops. La carte montre 70, juste avant les dates de Wikidata."
+   },
+   "sources": [
+    "wp-tyrannosaurus",
+    "pbdb",
+    "wikidata",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "tyrannosaurus",
+     "lat": 39.05,
+     "lon": -87.28
+    },
+    {
+     "form": "triceratops",
+     "lat": 53.06,
+     "lon": -76.18
+    }
+   ],
+   "images": [
+    {
+     "file": "images/jordens/tyrannosaurus-rekonstruktion.webp",
+     "kind": "illustration",
+     "label": {
+      "sv": "Tyrannosaurus: rekonstruktion",
+      "en": "Tyrannosaurus: reconstruction",
+      "de": "Tyrannosaurus: Rekonstruktion",
+      "es": "Tyrannosaurus: reconstrucción",
+      "fr": "Tyrannosaurus : reconstitution"
+     },
+     "caption": {
+      "sv": "Rekonstruktion av Tyrannosaurus mcraeensis: en konstnärs tolkning, ingen avbildning. Arten föreslogs 2024, och forskare är oense om den skiljer sig från Tyrannosaurus rex. Illustration: Ddinodan. Licens: CC BY 4.0.",
+      "en": "Reconstruction of Tyrannosaurus mcraeensis: an artist’s interpretation, not a likeness. The species was proposed in 2024, and researchers disagree on whether it differs from Tyrannosaurus rex. Illustration: Ddinodan. Licence: CC BY 4.0.",
+      "de": "Rekonstruktion von Tyrannosaurus mcraeensis: die Deutung eines Künstlers, kein Abbild. Die Art wurde 2024 vorgeschlagen, und die Forschenden sind uneinig, ob sie sich von Tyrannosaurus rex unterscheidet. Illustration: Ddinodan. Lizenz: CC BY 4.0.",
+      "es": "Reconstrucción de Tyrannosaurus mcraeensis: la interpretación de un artista, no un retrato. La especie se propuso en 2024 y los investigadores no se ponen de acuerdo sobre si es distinta de Tyrannosaurus rex. Ilustración: Ddinodan. Licencia: CC BY 4.0.",
+      "fr": "Reconstitution de Tyrannosaurus mcraeensis : l’interprétation d’un artiste, pas un portrait. L’espèce a été proposée en 2024, et les chercheurs ne s’accordent pas sur le fait qu’elle soit distincte de Tyrannosaurus rex. Illustration : Ddinodan. Licence : CC BY 4.0."
+     },
+     "credit": "Ddinodan / Wikimedia Commons",
+     "license": "CC BY 4.0",
+     "source": "commons-bild-tyrannosaurus-rekonstruktion"
+    },
+    {
+     "file": "images/jordens/triceratops.webp",
+     "kind": "historisk",
+     "label": {
+      "sv": "Triceratops: skelett",
+      "en": "Triceratops: skeleton",
+      "de": "Triceratops: Skelett",
+      "es": "Triceratops: esqueleto",
+      "fr": "Triceratops : squelette"
+     },
+     "caption": {
+      "sv": "Skelettuppställning av Triceratops. Foto: Allie Caulfield (original), User:MathKnight (bearbetning). Licens: CC BY-SA 3.0.",
+      "en": "Mounted skeleton of Triceratops. Photo: Allie Caulfield (original), User:MathKnight (adaptation). Licence: CC BY-SA 3.0.",
+      "de": "Skelettmontage von Triceratops. Foto: Allie Caulfield (original), User:MathKnight (Bearbeitung). Lizenz: CC BY-SA 3.0.",
+      "es": "Esqueleto montado de Triceratops. Foto: Allie Caulfield (original), User:MathKnight (adaptación). Licencia: CC BY-SA 3.0.",
+      "fr": "Squelette monté de Triceratops. Photo : Allie Caulfield (original), User:MathKnight (adaptation). Licence : CC BY-SA 3.0."
+     },
+     "credit": "Allie Caulfield (original), User:MathKnight (bearbetning) / Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "source": "commons-bild-triceratops"
+    }
+   ],
+   "fact": {
+    "text": {
+     "sv": "Alla dinosaurier levde inte samtidigt. Stegosaurus hade varit utdöd i cirka 80 miljoner år när Tyrannosaurus dök upp, enligt den amerikanska geologimyndigheten USGS och Wikidatas tider. Från Tyrannosaurus till oss är det kortare, cirka 66 miljoner år.",
+     "en": "Not all dinosaurs lived at the same time. Stegosaurus had been extinct for about 80 million years when Tyrannosaurus appeared, according to the US Geological Survey and the Wikidata times. From Tyrannosaurus to us is shorter, about 66 million years.",
+     "de": "Nicht alle Dinosaurier lebten zur selben Zeit. Stegosaurus war schon seit etwa 80 Millionen Jahren ausgestorben, als Tyrannosaurus auftauchte, so die US-Geologiebehörde USGS und die Zeiten von Wikidata. Von Tyrannosaurus bis zu uns ist es kürzer, etwa 66 Millionen Jahre.",
+     "es": "No todos los dinosaurios vivieron al mismo tiempo. Stegosaurus llevaba unos 80 millones de años extinguido cuando apareció Tyrannosaurus, según el Servicio Geológico de Estados Unidos y las fechas de Wikidata. De Tyrannosaurus a nosotros hay menos, unos 66 millones de años.",
+     "fr": "Tous les dinosaures n’ont pas vécu en même temps. Stegosaurus avait disparu depuis environ 80 millions d’années quand Tyrannosaurus est apparu, selon l’Institut d’études géologiques des États-Unis et les dates de Wikidata. De Tyrannosaurus à nous, l’écart est plus court, environ 66 millions d’années."
+    },
+    "sources": [
+     "usgs-dinosaurs-together",
+     "wikidata"
+    ]
+   }
+  },
+  {
+   "id": "nedslaget",
+   "ma": 65,
+   "camera": {
+    "lat": 18,
+    "lon": -68
+   },
+   "status": "belagt",
+   "title": {
+    "sv": "Nedslaget och slutet på krita",
+    "en": "The impact and the end of the Cretaceous",
+    "de": "Der Einschlag und das Ende der Kreide",
+    "es": "El impacto y el final del Cretácico",
+    "fr": "L’impact et la fin du Crétacé"
+   },
+   "text": {
+    "sv": "För cirka 66 miljoner år sedan, vid slutet av krita, skedde ett av de fem stora massutdöendena. Dinosaurierna dog ut, utom fåglarna, som också är dinosaurier. Föreslagen orsak: ett asteroidnedslag. Globen är vänd mot kratern vid Chicxulub i Mexiko, som är cirka 200 km bred. Forskare har också diskuterat stora vulkanutbrott i dagens Indien, men en studie från 2020 stöder nedslaget som huvudorsak.",
+    "en": "About 66 million years ago, at the end of the Cretaceous, one of the “Big Five” mass extinctions took place. The dinosaurs died out, except for the birds, which are also dinosaurs. Proposed cause: an asteroid impact. The globe is turned to the crater at Chicxulub in Mexico, which is about 200 km wide. Researchers have also discussed huge volcanic eruptions in what is now India, but a study from 2020 supports the impact as the main cause.",
+    "de": "Vor etwa 66 Millionen Jahren, am Ende der Kreide, ereignete sich eines der fünf großen Massenaussterben. Die Dinosaurier starben aus, bis auf die Vögel, die ebenfalls Dinosaurier sind. Vorgeschlagene Ursache: ein Asteroideneinschlag. Der Globus ist auf den Krater bei Chicxulub in Mexiko gerichtet, der etwa 200 km breit ist. Diskutiert wurden auch gewaltige Vulkanausbrüche im heutigen Indien, doch eine Studie von 2020 stützt den Einschlag als Hauptursache.",
+    "es": "Hace unos 66 millones de años, al final del Cretácico, se produjo una de las cinco grandes extinciones masivas. Los dinosaurios se extinguieron, salvo las aves, que también son dinosaurios. Causa propuesta: el impacto de un asteroide. El globo está orientado hacia el cráter de Chicxulub, en México, que mide unos 200 km de ancho. Los investigadores también han debatido sobre enormes erupciones volcánicas en la actual India, pero un estudio de 2020 respalda el impacto como causa principal.",
+    "fr": "Il y a environ 66 millions d’années, à la fin du Crétacé, s’est produite l’une des cinq grandes extinctions massives. Les dinosaures ont disparu, sauf les oiseaux, qui sont eux aussi des dinosaures. Cause proposée : l’impact d’un astéroïde. Le globe est tourné vers le cratère de Chicxulub, au Mexique, large d’environ 200 km. Les chercheurs ont aussi évoqué d’énormes éruptions volcaniques dans l’Inde actuelle, mais une étude de 2020 soutient l’impact comme cause principale."
+   },
+   "sources": [
+    "chiarenza-2020-kpg",
+    "hull-2020-kpg",
+    "nhm-dino-archaeopteryx",
+    "marshall-2023-big-five",
+    "pickersgill-2026-chicxulub-hydrothermal",
+    "ics-chart-2026-06",
+    "pbdb",
+    "paleocoastlines-v7-3"
+   ],
+   "figures": [
+    {
+     "form": "asteroid",
+     "lat": 26.59,
+     "lon": -70.47
+    }
+   ],
+   "figureNote": {
+    "sv": "Illustration, inte skalenlig. Asteroidens storlek, väg och fart, explosionen och hur dammet sprids är påhittade för bilden.",
+    "en": "Illustration, not to scale. The asteroid’s size, path and speed, the explosion and the way the dust spreads are invented for the picture.",
+    "de": "Illustration, nicht maßstabsgetreu. Größe, Bahn und Tempo des Asteroiden, die Explosion und die Ausbreitung des Staubs sind für das Bild erfunden.",
+    "es": "Ilustración, no a escala. El tamaño, la trayectoria y la velocidad del asteroide, la explosión y la forma en que se extiende el polvo están inventados para la imagen.",
+    "fr": "Illustration, pas à l’échelle. La taille, la trajectoire et la vitesse de l’astéroïde, l’explosion et la façon dont la poussière se répand sont inventées pour l’image."
+   }
+  }
+ ],
+ "figureNote": {
+  "sv": "3D-figuren är en förenklad illustration. Färger, hudmönster och låga ryggtaggar är påhittade. Alla figurer visas ungefär lika stora, så storlekarna går inte att jämföra.",
+  "en": "The 3D figure is a simplified illustration. Colours, skin patterns and low spines along the back are invented. All figures are shown at about the same size, so their sizes cannot be compared.",
+  "de": "Die 3D-Figur ist eine vereinfachte Illustration. Farben, Hautmuster und niedrige Rückenstacheln sind erfunden. Alle Figuren werden etwa gleich groß gezeigt, ihre Größen lassen sich also nicht vergleichen.",
+  "es": "La figura en 3D es una ilustración simplificada. Los colores, los dibujos de la piel y las púas bajas del lomo son inventados. Todas las figuras se muestran con un tamaño parecido, así que no se pueden comparar los tamaños.",
+  "fr": "La figure en 3D est une illustration simplifiée. Les couleurs, les motifs de la peau et les petites épines du dos sont inventés. Toutes les figures ont à peu près la même taille, leurs tailles ne sont donc pas comparables."
+ }
+}

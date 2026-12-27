@@ -1,0 +1,73 @@
+{
+ "enhet": "iphone13",
+ "språk": "sv",
+ "frö": 1,
+ "jitter": 8,
+ "handlingar": 43,
+ "möjliga_döda_klick": 2,
+ "konsolfel": 0,
+ "tid_s": 219,
+ "sista_mått": {
+  "vyn": "390×664",
+  "horisontell_scroll": false,
+  "antal_interaktiva": 28,
+  "tidslinjemarkeringar": {
+   "antal": 12,
+   "minsta": "18×16"
+  },
+  "tackta": [
+   {
+    "knapp": "button.ff-chip.ff-row \"Mansa Musa i Kairo1324\"",
+    "tacks_av": "div.ff-foot \"Två källor stämmer Källor Nästa kort Hop\"",
+    "rutor": "330×44"
+   },
+   {
+    "knapp": "button.ff-chip.ff-row \"Ibn Battuta ger sig av14 juni 1325\"",
+    "tacks_av": "button#ff-surprise.link-btn \"Hoppa till 491 f.Kr.\"",
+    "rutor": "330×44"
+   }
+  ],
+  "sma": [
+   {
+    "knapp": "button#ff-handle.ff-handle \"Visste du?-kortet, halvt. Tryck för att \"",
+    "storlek": "358×36"
+   },
+   {
+    "knapp": "button#ff-min.ff-min \"Dölj Visste du?-kortet\"",
+    "storlek": "44×26"
+   },
+   {
+    "knapp": "button.step \"100 år bakåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"10 år bakåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 år bakåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"1 år framåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"10 år framåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "button.step \"100 år framåt\"",
+    "storlek": "41×44"
+   },
+   {
+    "knapp": "summary \"Tecken\"",
+    "storlek": "49×14"
+   }
+  ],
+  "litenText": [],
+  "utanfor": [],
+  "overlapp": [],
+  "fri_glob_procent": 25
+ }
+}

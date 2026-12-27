@@ -1243,10 +1243,9 @@
     "yngst": "Cretaceous"
    },
    "varldsdelar": {
-    "Europa": 82,
+    "Europa": 83,
     "Nordamerika": 9,
-    "Sydamerika": 9,
-    "Asien": 1
+    "Sydamerika": 9
    },
    "lander": {
     "UK": 59,
@@ -2541,8 +2540,8 @@
    },
    "varldsdelar": {
     "Nordamerika": 63,
-    "Europa": 31,
-    "Asien": 16,
+    "Europa": 34,
+    "Asien": 13,
     "Afrika": 8,
     "Oceanien": 4,
     "Sydamerika": 3,

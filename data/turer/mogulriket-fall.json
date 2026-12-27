@@ -16,6 +16,63 @@
   "es": "Del apogeo de Aurangzeb hacia 1690 a la deposición del último emperador en 1857–1858, y por qué los historiadores discrepan sobre cuándo cayó el imperio.",
   "fr": "Du sommet d’Aurangzeb vers 1690 à la déposition du dernier empereur en 1857–1858, et pourquoi les historiens ne s’accordent pas sur la date de la chute de l’empire."
  },
+ "takeaways": [
+  {
+   "status": "belagt",
+   "text": {
+    "sv": "Mogulriket var som störst under Aurangzeb, som regerade 1658–1707.",
+    "en": "The Mughal Empire was at its largest under Aurangzeb, who ruled 1658–1707.",
+    "de": "Am größten war das Mogulreich unter Aurangzeb, der von 1658 bis 1707 regierte.",
+    "es": "El Imperio mogol alcanzó su mayor extensión con Aurangzeb, que gobernó de 1658 a 1707.",
+    "fr": "L’Empire moghol a atteint sa plus grande étendue sous Aurangzeb, qui a régné de 1658 à 1707."
+   },
+   "sources": ["wp-aurangzeb", "wp-mughal-empire"]
+  },
+  {
+   "status": "belagt",
+   "text": {
+    "sv": "Efter upproret 1857 avsattes den siste kejsaren, Bahadur Shah Zafar. Han förvisades till Rangoon och dog där 1862.",
+    "en": "After the uprising of 1857 the last emperor, Bahadur Shah Zafar, was deposed. He was exiled to Rangoon and died there in 1862.",
+    "de": "Nach dem Aufstand von 1857 wurde der letzte Kaiser, Bahadur Shah Zafar, abgesetzt. Er wurde nach Rangun verbannt und starb dort 1862.",
+    "es": "Tras la rebelión de 1857, el último emperador, Bahadur Shah Zafar, fue depuesto. Fue desterrado a Rangún y murió allí en 1862.",
+    "fr": "Après la révolte de 1857, le dernier empereur, Bahadur Shah Zafar, a été déposé. Il a été exilé à Rangoun, où il est mort en 1862."
+   },
+   "sources": ["wp-bahadur-shah-ii", "wp-decline-of-the-mughal-empire"]
+  },
+  {
+   "status": "omtvistat",
+   "text": {
+    "sv": "Varför föll riket? Historiker är överens om att det fanns många orsaker, men inte om vilka som vägde tyngst.",
+    "en": "Why did the empire fall? Historians agree that there were many causes, but not on which weighed most.",
+    "de": "Warum fiel das Reich? Die Forschung ist sich einig, dass es viele Ursachen gab, aber nicht darüber, welche am schwersten wogen.",
+    "es": "¿Por qué cayó el imperio? Los historiadores coinciden en que hubo muchas causas, pero no en cuáles pesaron más.",
+    "fr": "Pourquoi l’empire est-il tombé ? Les historiens s’accordent à dire que les causes étaient nombreuses, mais pas sur celles qui ont pesé le plus."
+   },
+   "sources": ["wp-decline-of-the-mughal-empire"]
+  },
+  {
+   "status": "omtvistat",
+   "text": {
+    "sv": "Hur stor roll spelade Aurangzebs religionspolitik? Vissa historiker lägger stor vikt vid den. Andra menar att bilden av hans förtryck är överdriven.",
+    "en": "How big a part did Aurangzeb’s religious policy play? Some historians put great weight on it. Others argue that the picture of his oppression is exaggerated.",
+    "de": "Welche Rolle spielte Aurangzebs Religionspolitik? Manche in der Forschung messen ihr großes Gewicht bei. Andere halten das Bild seiner Unterdrückung für übertrieben.",
+    "es": "¿Qué papel tuvo la política religiosa de Aurangzeb? Algunos historiadores le dan mucho peso. Otros sostienen que la imagen de su opresión es exagerada.",
+    "fr": "Quel rôle la politique religieuse d’Aurangzeb a-t-elle joué ? Certains historiens lui accordent un grand poids. D’autres estiment que l’image de son oppression est exagérée."
+   },
+   "sources": ["wp-decline-of-the-mughal-empire", "wp-aurangzeb"]
+  },
+  {
+   "status": "okant",
+   "text": {
+    "sv": "Vi vet inte exakt hur många som dödades när Nader Shahs soldater massakrerade invånarna i Delhi 1739. Uppskattningen är 20 000–30 000 människor.",
+    "en": "We do not know exactly how many people were killed when Nader Shah’s soldiers massacred the inhabitants of Delhi in 1739. The estimate is 20,000–30,000 people.",
+    "de": "Wir wissen nicht genau, wie viele Menschen getötet wurden, als Nader Shahs Soldaten 1739 die Einwohner Delhis massakrierten. Geschätzt werden 20.000 bis 30.000 Menschen.",
+    "es": "No sabemos exactamente cuántas personas murieron cuando los soldados de Nader Shah masacraron a los habitantes de Delhi en 1739. Se calcula que fueron entre 20 000 y 30 000.",
+    "fr": "Nous ne savons pas exactement combien de personnes ont été tuées quand les soldats de Nader Shah ont massacré les habitants de Delhi en 1739. On estime leur nombre entre 20 000 et 30 000."
+   },
+   "sources": ["wp-nader-shahs-invasion-of-india"]
+  }
+ ],
  "empire": "mogulriket",
  "review": "source-checked",
  "steps": [

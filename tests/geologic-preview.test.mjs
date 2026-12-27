@@ -1,7 +1,7 @@
 // Den dolda förhandsvisningen av jordens läge (#3778): flaggan ?geologi=1 och tiden ur &ma=. Själva monteringen prövas i webbläsaren.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { geologicPreview, previewMa, startsInGeologic, DEFAULT_PREVIEW_MA } from '../js/geologic-preview.js';
+import { geologicPreview, previewMa, startsInGeologic, DEFAULT_PREVIEW_MA, PROVA_START } from '../js/geologic-preview.js';
 import { geologicAllowed, GEOLOGIC_ENABLED } from '../js/state.js';
 
 test('förhandsvisningen kräver ?geologi=1 i adressen', () => {
@@ -43,4 +43,13 @@ test('förhandsvisningen startar i människans läge om adressen inte ber om en 
   assert.equal(startsInGeologic('?geologi=1&ma=252'), true);
   assert.equal(startsInGeologic('?geologi=1&ma=0'), true);
   assert.equal(startsInGeologic(null), false);
+});
+
+test('provläget ?prova=jorden (#397) släpper in jordens läge bara i dev-bygget', () => {
+  assert.equal(geologicAllowed('?prova=jorden', true), true);
+  assert.equal(geologicAllowed('?prova=dittar,jorden', true), true);
+  assert.equal(geologicAllowed('?prova=jorden', false), GEOLOGIC_ENABLED);
+  assert.equal(geologicAllowed('?prova=jordens', true), GEOLOGIC_ENABLED);
+  assert.equal(previewMa('?prova=jorden', PROVA_START.ma), PROVA_START.ma);
+  assert.equal(previewMa('?prova=jorden&ma=90', PROVA_START.ma), 90);
 });

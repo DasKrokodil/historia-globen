@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skiss c3: Följ tråden</title>
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../css/style.css">
+<link rel="stylesheet" href="../sprakbord-2026-12-24/gemensam/skiss.css">
+<link rel="stylesheet" href="gemensam/c-delat.css">
+<style>
+/* Trädkronan sedd uppifrån, som en stjärnkarta. Man står i ett ord och följer trådar därifrån. */
+.c3-yta { display: grid; grid-template-columns: minmax(0, 1fr) 310px; grid-template-rows: auto auto 1fr; gap: 0 26px; margin-top: 12px; }
+.c3-karta { grid-row: 1 / 3; align-self: start; position: relative; height: 640px; }
+.c3-karta > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.c3-skiva { fill: url(#c3-djup); stroke: var(--brass-deep); stroke-width: 1; }
+.c3-kant { fill: none; stroke: var(--brass-deep); stroke-width: 1; opacity: .55; }
+.c3-gren { fill: color-mix(in srgb, var(--parchment-dim) 42%, var(--night)); } .c3-gren.pa { fill: color-mix(in srgb, var(--parchment-dim) 82%, var(--night)); }
+.c3-fara { fill: none; stroke: var(--night); stroke-width: .8; opacity: .6; }
+.c3-trad { fill: none; stroke: var(--brass-light); stroke-width: 2.4; stroke-linecap: round; }
+.c3-lan { fill: none; stroke: var(--brass-light); stroke-width: 2.2; stroke-dasharray: 5 7; }
+.c3-dis { fill: none; stroke: var(--brass); stroke-width: 26; stroke-linecap: round; stroke-linejoin: round; opacity: .32; filter: blur(10px); }
+.c3-gang { fill: none; stroke: var(--parchment); stroke-width: 3; stroke-linecap: round; }
+.c3-lantext { fill: var(--parchment); font: italic 400 17px var(--f-display); paint-order: stroke; stroke: var(--night); stroke-width: 6px; stroke-linejoin: round; }
+.c3-etikett { position: absolute; transform: translate(-50%, -50%); font: italic 400 18px/1.1 var(--f-display); white-space: nowrap; text-shadow: 0 0 5px var(--night), 0 0 5px var(--night), 0 0 9px var(--night); }
+.c3-etikett.fam { font: 400 23px/1.1 var(--f-display); }
+.c .c3-ord { position: absolute; display: flex; flex-direction: column; justify-content: center; min-width: 48px; min-height: 48px; white-space: nowrap; }
+.c .c3-ord.v { align-items: flex-end; text-align: right; } .c .c3-ord.m { align-items: center; text-align: center; }
+.c3-ord b { font: 400 44px/1 var(--f-display); } .c3-ord:hover b, .c3-ord[aria-current] b { color: var(--brass-light); }
+.c3-ord b:lang(ru) { font: 400 33px/1.2 "PT Serif", "Noto Serif", Georgia, serif !important; } .c3-ord b:lang(hi) { font: 400 33px/1.35 "Noto Serif Devanagari", "Kohinoor Devanagari", "Nirmala UI", serif !important; }
+.c3-ord span { font: 400 14px/1.4 var(--f-mono); } button.c3-ord:not(.pa) span { border-bottom: 1px solid var(--brass-deep); } button.c3-ord:hover span { color: var(--brass-light); }
+.c3-ord.tom { color: var(--dov); } .c3-ord.tom em { font: italic 400 15px/1.1 var(--f-display); }
+.c3-karta .tecken { position: absolute; transform: translate(-50%, -50%); overflow: visible; pointer-events: none; }
+.c3-karta .tecken:not(.slackt) { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--brass) 80%, transparent)); }
+.c3-har { fill: none; stroke: var(--brass-light); stroke-width: 1.4; }
+.c3-status { min-height: 58px; font: 400 21px/1.32 var(--f-display); } .c3-status :lang(ru), .c3-status :lang(hi) { font-size: .84em; }
+.c3-las { grid-column: 2; grid-row: 2 / 4; margin-top: 12px; } .c3-las > * + * { margin-top: 12px; } .c3-las .stort + .meta { margin-top: 0; }
+.c-fork .kalla { margin-top: 8px; }
+.c3-vagar { padding: 6px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.c3-vagar h3 { font: 400 14px/1.4 var(--f-mono); color: var(--parchment); padding: 6px 0 2px; }
+.c .c3-vag { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; width: 100%; min-height: 48px; padding: 4px 0; }
+.c3-vag:hover { color: var(--brass-light); } .c3-vag strong { font: 400 20px/1.2 var(--f-display); display: block; } .c3-vag small { font-size: 14px; line-height: 1.35; display: block; }
+.c3-vag svg { overflow: visible; }
+.c3-ingen { padding: 6px 0; }
+.c3-slut { grid-column: 1; grid-row: 3; align-self: start; margin-top: 18px; } .c3-slut > div { columns: 2; column-gap: 40px; } .c3-slut p { break-inside: avoid; }
+.c3-tecken { margin-top: 18px !important; }
+@media (max-width: 1120px) {
+  .c3-yta { display: block; margin-top: 4px; }
+  .c3-karta { height: 540px; margin: 0 -16px; overflow: hidden; }
+  .c3-slut { margin-top: 22px; } .c3-slut > div { columns: 1; }
+  .c3-ord b { font-size: 31px; } .c3-ord b:lang(ru) { font-size: 25px !important; } .c3-ord b:lang(hi) { font-size: 25px !important; } .c3-ord span { font-size: 13px; }
+  .c3-etikett { font-size: 15px; } .c3-etikett.fam { font-size: 18px; } .c3-lantext { font-size: 15px; }
+  .c .c3-status { padding-top: 10px; min-height: 58px; font-size: 19px; border-top: 1px solid var(--brass-deep); }
+  .c3-las { margin-top: 6px; display: flex; flex-direction: column; } .c3-vagar { order: -1; border-top: 0; padding-top: 0; margin-bottom: 14px; }
+}
+</style>
+</head>
+<body>
+<main class="c c3">
+  <h1>Språklabbet: samma sak, olika ord</h1>
+  <div class="c-topp"><div class="c-gor"><button type="button" id="alla">Visa alla</button><button type="button" id="om">Börja om</button></div></div>
+  <div class="c3-yta">
+    <div class="c3-karta" role="group" aria-label="Språkträdet uppifrån, ett ord per språk"></div>
+    <p class="c3-status" role="status"></p>
+    <div class="c3-las"></div>
+    <div class="c3-slut" hidden></div>
+  </div>
+  <ul class="c-tecken c3-tecken" aria-label="Teckenförklaring"></ul>
+</main>
+<script type="module">
+import { SPRAK, TRAD, KIND, ORD, KODER, TAL, $, S, h, formI, gruppAv, stor, ordet, rad, relation, slakt, gren, stjarna, rorelse, himmel, ordval, forklaring, ljud, insikter, metarad, under, sag } from './gemensam/c-delat.js';
+
+const tanda = {}; const nolla = () => ORD.forEach(o => { tanda[o.id] = new Set(['sv']); }); nolla();
+let ord = ORD.find(o => o.id === 'hund'), har = 'sv', last = false, G;
+const karta = $('.c3-karta'), status = $('.c3-status'), las = $('.c3-las');
+const kindAv = l => gruppAv(ord, formI(ord, l)).kind, t = () => tanda[ord.id];
+
+const val = ordval(id => { byt(id); sag(status, inbjudan()); });
+$('.c-topp').prepend(val);
+const fot = under('Du ser trädkronan uppifrån. Grenarna visar hur språken är släkt, trådarna hur orden är det. Plats, längd, tjocklek och ordning betyder ingenting. De visar inte tid.');
+$('main').append(fot); const damm = himmel($('main'));
+
+/* Geometrin: varje familj är en egen skiva. Skivorna rör aldrig varandra. Vinklar i grader medurs från höger. */
+const BRED = { hojd: 646, familjer: { indoeuropeiska: { c: [410, 302], r: [238, 238], namn: [-96, 44] }, uraliska: { c: [86, 552], r: [82, 82], namn: [0, -34] } },
+  vinkel: { sv: 192, en: 240, fr: 298, es: 346, ru: 398, hi: 453, fi: 360 }, grenR: .46,
+  gren: { germanska: [-46, 24], romanska: [24, 44], slaviska: [-28, 26], indoariska: [-54, 14], 'finska språk': [-32, 26] } };
+const SMAL = { hojd: 556, familjer: { indoeuropeiska: { c: [-6, 240], r: [206, 216], namn: [76, -34] }, uraliska: { c: [-6, 510], r: [118, 42], namn: [44, -19] } },
+  vinkel: { sv: -66, en: -40, fr: -13.5, es: 13.5, ru: 40, hi: 66, fi: 0 }, grenR: .43,
+  gren: { germanska: [36, 10], romanska: [-14, 15], slaviska: [34, -8], indoariska: [36, 25], 'finska språk': [6, 15] } };
+const rada = g => g * Math.PI / 180;
+const P = (fam, v, r) => { const f = G.familjer[fam]; return [f.c[0] + f.r[0] * r * Math.cos(rada(v)), f.c[1] + f.r[1] * r * Math.sin(rada(v))]; };
+const tipp = l => P(SPRAK[l].familj, G.vinkel[l], 1);
+const nod = g => { const s = TRAD.flatMap(f => f.grenar).find(x => x.gren === g).sprak; return P(SPRAK[s[0]].familj, s.reduce((a, l) => a + G.vinkel[l], 0) / s.length, G.grenR); };
+const D = p => 'M' + p.map(q => q.map(x => x.toFixed(1)).join(' ')).join('L');
+/** En gren som smalnar av från tjock till smal. */
+const avsmalnande = (p, w0, w1) => { const v = [], h2 = []; p.forEach((q, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, w = (w0 + (w1 - w0) * i / (p.length - 1)) / 2, n = [-(b[1] - a[1]) / d * w, (b[0] - a[0]) / d * w]; v.push([q[0] + n[0], q[1] + n[1]]); h2.unshift([q[0] - n[0], q[1] - n[1]]); }); return D([...v, ...h2]) + 'Z'; };
+const hermite = (a, ta, b, tb) => Array.from({ length: 25 }, (_, i) => { const k = i / 24, k2 = k * k, k3 = k2 * k; return [0, 1].map(j => (2 * k3 - 3 * k2 + 1) * a[j] + (k3 - 2 * k2 + k) * ta[j] + (3 * k2 - 2 * k3) * b[j] + (k3 - k2) * tb[j]); });
+const vrid = (v, g, s) => [(v[0] * Math.cos(rada(g)) - v[1] * Math.sin(rada(g))) * s, (v[0] * Math.sin(rada(g)) + v[1] * Math.cos(rada(g))) * s];
+/** Stam till gren till språk, utan hörn i förgreningen: båda delarna har samma riktning i noden. */
+const fara = (p, w0, w1, o) => D(p.map((q, i) => { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, w = (w0 + (w1 - w0) * i / (p.length - 1)) * o; return [q[0] - (b[1] - a[1]) / d * w, q[1] + (b[0] - a[0]) / d * w]; }));
+const grenvag = l => { const c = G.familjer[SPRAK[l].familj].c, n = nod(gren(l)), e = tipp(l), r = [n[0] - c[0], n[1] - c[1]], u = [e[0] - n[0], e[1] - n[1]], sid = G.vinkel[l] % 2 ? -1 : 1;
+  return { ut: hermite(c, vrid(r, -38, 1.1), n, vrid(r, 14, 1)), kvist: hermite(n, vrid(r, 14, 1), e, vrid(u, 16 * sid, 1.05)) }; };
+/** Tråden mellan två ord går i en båge innanför stjärnorna, tvärs över grenarna men aldrig genom mitten. */
+const trad = (a, b) => { const v0 = G.vinkel[a], v1 = G.vinkel[b], f = Math.abs(v1 - v0) / (G === SMAL ? 200 : 260), djup = Math.min(G === SMAL ? .26 : .36, .05 + f * .62); return Array.from({ length: 41 }, (_, i) => { const k = i / 40; return P('indoeuropeiska', v0 + (v1 - v0) * k, 1 - djup * Math.sin(Math.PI * k)); }); };
+const tradordning = m => [...m].sort((a, b) => G.vinkel[a] - G.vinkel[b]);
+/** Lånet pekar på hela gruppen: det slutar mitt på gruppens tråd, eller vid diset runt det enda ordet som är framme. */
+const lanvag = (l, m) => { const [a, b] = m, mitt = b ? (G.vinkel[a] + G.vinkel[b]) / 2 : G.vinkel[a], f = b && Math.abs(G.vinkel[b] - G.vinkel[a]) / (G === SMAL ? 200 : 260), slut = b ? 1 - Math.min(G === SMAL ? .26 : .36, .05 + f * .62) - .055 : .9;
+  return Array.from({ length: 41 }, (_, i) => { const k = i / 40, v = G.vinkel[l] + (mitt - G.vinkel[l]) * k; return P('indoeuropeiska', v, (1 + (slut - 1) * k) - (b ? .1 : .34) * Math.sin(Math.PI * k)); }); };
+const del = (p, a, b) => p.slice(Math.round(a * (p.length - 1)), Math.round(b * (p.length - 1)) + 1);
+
+function bygg() {
+  G = innerWidth <= 1120 ? SMAL : BRED;
+  const djup = S('radialGradient', { id: 'c3-djup' }, S('stop', { offset: 0, 'stop-color': 'color-mix(in srgb, var(--ocean) 92%, var(--night))' }), S('stop', { offset: 1, 'stop-color': 'color-mix(in srgb, var(--ocean) 34%, var(--night))' }));
+  const svg = S('svg', { 'aria-hidden': 'true' }, S('defs', {}, djup));
+  for (const f of TRAD) { const g = G.familjer[f.familj]; svg.append(S('ellipse', { cx: g.c[0], cy: g.c[1], rx: g.r[0], ry: g.r[1], class: 'c3-skiva' }), S('ellipse', { cx: g.c[0], cy: g.c[1], rx: g.r[0] - 8, ry: g.r[1] - 8, class: 'c3-kant' }), S('path', { class: 'c3-kant', d: Array.from({ length: 72 }, (_, i) => D([P(f.familj, i * 5, 1), P(f.familj, i * 5, 1 - (i % 3 ? 4 : 8) / g.r[0])])).join('') })); }
+  const grenar = S('g'), k = G === SMAL ? .7 : 1;
+  for (const f of TRAD) for (const g of f.grenar) { grenar.append(S('path', { d: avsmalnande(grenvag(g.sprak[0]).ut, 15 * k, 7 * k), class: 'c3-gren', 'data-g': g.gren })); for (const l of g.sprak) grenar.append(S('path', { d: avsmalnande(grenvag(l).kvist, 7 * k, 2), class: 'c3-gren', 'data-k': l })); }
+  for (const f of TRAD) for (const g of f.grenar) { for (const o of [-.27, 0, .27]) grenar.append(S('path', { d: fara(grenvag(g.sprak[0]).ut, 15 * k, 7 * k, o), class: 'c3-fara' })); for (const l of g.sprak) for (const o of [-.17, .17]) grenar.append(S('path', { d: fara(grenvag(l).kvist.slice(0, 19), 7 * k, 3, o), class: 'c3-fara' })); }
+  for (const f of TRAD) { const c = G.familjer[f.familj].c; grenar.append(S('circle', { cx: c[0], cy: c[1], r: 9 * k, class: 'c3-gren' })); }
+  svg.append(grenar, S('g', { class: 'c3-tradar' }));
+  const et = (p, d, x, kl = '') => h('span', { class: `c3-etikett ${kl}`, 'aria-hidden': 'true', style: `left:${p[0] + d[0]}px;top:${p[1] + d[1]}px` }, x);
+  karta.style.height = `${G.hojd}px`;
+  karta.replaceChildren(svg, ...TRAD.flatMap(f => [et(G.familjer[f.familj].c, G.familjer[f.familj].namn, f.familj, 'fam'), ...f.grenar.map(g => et(nod(g.gren), G.gren[g.gren], g.gren))]),
+    ...KODER.flatMap(l => {
+      const [x, y] = tipp(l), f = formI(ord, l), c = Math.cos(rada(G.vinkel[l])), sin = Math.sin(rada(G.vinkel[l])), w = karta.clientWidth, a = G === SMAL ? 21 : 27;
+      const sida = G === SMAL || c > .3 ? 'h' : c < -.3 ? 'v' : 'm', stil = sida === 'h' ? `left:${x + a}px;` : sida === 'v' ? `right:${w - x + a}px;` : `left:${x}px;`;
+      const lyft = sida === 'm' ? 50 : G === SMAL ? 0 : sin * 26, tr = `translate(${sida === 'm' ? '-50%' : '0'}, -50%)`, st = `${stil}top:${y + lyft}px;transform:${tr}`;
+      return [f ? h('button', { type: 'button', class: `c3-ord ${sida}`, style: st, 'data-l': l, onclick: () => ga(l) }) : h('p', { class: `c3-ord tom ${sida}`, style: `position:absolute;${st}` }, h('span', {}, SPRAK[l].namn), h('em', {}, 'inget ord här')), h('span', { 'data-s': l, 'aria-hidden': 'true' })];
+    }));
+}
+
+const knapp = l => karta.querySelector(`button[data-l=${l}]`);
+function uppdatera() {
+  for (const f of ord.former) {
+    const b = knapp(f.lang), pa = t().has(f.lang), k = kindAv(f.lang), s = karta.querySelector(`[data-s=${f.lang}]`), [x, y] = tipp(f.lang);
+    b.classList.toggle('pa', pa);
+    b.replaceChildren(...(pa ? [h('b', { lang: f.lang }, f.word)] : []), h('span', {}, SPRAK[f.lang].namn, pa && f.translit ? `, ${f.translit}` : ''), ...(pa ? [h('span', { class: 'sr' }, `, ${KIND[k].toLowerCase()}`)] : []));
+    if (pa) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', `Visa ordet på ${SPRAK[f.lang].namn}`);
+    if (har === f.lang) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    const n = stjarna(pa ? k : 'slackt', G === SMAL ? 26 : 30); n.style.left = `${x}px`; n.style.top = `${y}px`; s.replaceChildren(n);
+  }
+  karta.querySelectorAll('[data-k]').forEach(n => n.classList.toggle('pa', t().has(n.dataset.k)));
+  karta.querySelectorAll('[data-g]').forEach(n => n.classList.toggle('pa', [...t()].some(l => gren(l) === n.dataset.g)));
+  val.uppdatera(ord.id, tanda); fot.uppdatera(ord);
+  $('#alla').setAttribute('aria-disabled', String(t().size === ord.former.length)); $('#om').setAttribute('aria-disabled', String(t().size === 1 && har === 'sv'));
+  lasruta();
+}
+function byt(id) { ord = ORD.find(o => o.id === id); har = 'sv'; last = false; bygg(); uppdatera(); tradar(1); }
+
+/** Vart man kan gå härifrån. Trådarna först, sedan grannen på grenen, sedan de andra grenarna. */
+function vagar() {
+  const f = formI(ord, har), kvar = ord.former.filter(x => !t().has(x.lang)), ny = k => kvar.filter(x => relation(ord, f, x) === k);
+  const nara = (a, b) => Math.abs(G.vinkel[a.lang] - G.vinkel[har]) - Math.abs(G.vinkel[b.lang] - G.vinkel[har]);
+  return { samma: ny('samma').sort(nara), lan: ny('samma').length ? [] : ny('lan'), granne: kvar.filter(x => gren(x.lang) === gren(har)), ovriga: kvar.filter(x => gren(x.lang) !== gren(har) && SPRAK[x.lang].familj === SPRAK[har].familj && relation(ord, f, x) === 'annat'), annan: kvar.filter(x => SPRAK[x.lang].familj !== SPRAK[har].familj) };
+}
+const inbjudan = () => { const v = vagar(), n = v.samma.length + v.lan.length; return [h('span', { lang: 'sv' }, formI(ord, 'sv').word), t().size > 1 ? `. ${stor(TAL[t().size])} av ${TAL[ord.former.length]} ord är framme.` : n ? ' är framme. Härifrån går en tråd ut i mörkret. Följ den.' : ' är framme.']; };
+
+const ikon = kl => kl === 'gren' ? S('svg', { width: 34, height: 18, 'aria-hidden': 'true' }, S('path', { d: 'M2 14 Q14 12 18 9 Q24 3 32 3 M18 9 Q25 10 32 15', fill: 'none', stroke: 'var(--parchment-dim)', 'stroke-width': 3, 'stroke-linecap': 'round' }))
+  : S('svg', { width: 34, height: 14, 'aria-hidden': 'true' }, S('path', { d: 'M2 11 Q17 -5 32 11', class: kl }));
+const vag = (i, x, y, l) => h('button', { type: 'button', class: 'c3-vag', onclick: () => { ga(l); (las.querySelector('.c3-vag') ?? las.querySelector('.stort')).focus({ preventScroll: true }); } }, ikon(i), h('span', {}, h('strong', {}, x), h('small', {}, y)));
+
+function lasruta() {
+  const f = formI(ord, har), v = vagar(), klart = t().size === ord.former.length, nasta = ORD[(ORD.indexOf(ord) + 1) % ORD.length], ut = [], s = slakt(ord, f);
+  if (!klart) {
+    if (v.samma.length) ut.push(vag('c3-trad', 'Följ tråden', `${stor(TAL[v.samma.length])} ord till har samma ursprung som ${f.translit ?? f.word}.`, v.samma[0].lang));
+    if (v.lan.length) ut.push(vag('c3-lan', 'Följ den streckade tråden', `${stor(TAL[v.lan.length])} ord är släkt genom lån.`, v.lan[0].lang));
+    if (!v.samma.length && !v.lan.length) ut.push(h('p', { class: 'c3-ingen' }, s.length ? 'Du har följt alla trådar härifrån.' : ['Härifrån går ingen tråd. Inget annat ord här räknas till samma grupp som ', ordet(f), '.']));
+    const g = v.granne[0]; if (g) ut.push(vag('gren', `Gå till ${SPRAK[g.lang].namn}`, `Samma gren: ${gren(har)}.`, g.lang));
+    for (const x of v.ovriga) ut.push(vag('gren', `Gå till ${SPRAK[x.lang].namn}`, `Samma språkfamilj, annan gren: ${gren(x.lang)}.`, x.lang));
+    for (const x of v.annan) ut.push(vag('gren', `Hoppa till ${SPRAK[x.lang].namn}`, `Annan språkfamilj: ${SPRAK[x.lang].familj}. Ingen gren leder dit.`, x.lang));
+  }
+  las.replaceChildren(h('h2', { class: 'stort', tabindex: '-1' }, ordet(f)), metarad(ord, f, t()),
+    klart ? '' : h('div', { class: 'c3-vagar', role: 'group', 'aria-label': `Vägar från ${f.word}` }, ut),
+    forklaring(ord, f, t(), last, () => { last = true; lasruta(); las.querySelector('.c-fork').focus({ preventScroll: true }); }), ljud(f));
+  const slut = $('.c3-slut'); slut.hidden = !klart;
+  if (klart) slut.replaceChildren(h('div', {}, insikter(ord)), h('button', { type: 'button', class: 'lank', onclick: () => { byt(nasta.id); sag(status, inbjudan()); (las.querySelector('.c3-vag') ?? knapp('sv')).focus({ preventScroll: true }); } }, `Nästa ord: ${nasta.betydelse}`));
+  damm();
+}
+
+function ga(l) {
+  if (l === har) return;
+  const fran = har, a = formI(ord, fran), b = formI(ord, l), rel = relation(ord, a, b), ny = !t().has(l); t().add(l); har = l; last = false; uppdatera();
+  const sg = gren(fran) === gren(l), sf = SPRAK[fran].familj === SPRAK[l].familj;
+  sag(status, ordet(b), rel === 'samma' ? [' har samma ursprung som ', ordet(a), sg ? ', på samma gren.' : ', fast på en annan gren.'] : rel === 'lan' ? [' är släkt med ', gruppAv(ord, b).kind === 'lan' ? rad(gruppAv(ord, a).former.filter(f => t().has(f.lang)).map(ordet)) : ordet(a), ' genom lån.']
+    : [' och ', ordet(a), ' räknas inte till samma grupp', sg ? ', fast språken sitter på samma gren.' : sf ? '.' : '. Språken hör till olika familjer.']);
+  if (ny) rorelse(rel === 'annat' ? (sf ? 700 : 350) : 900, k => tradar(k, fran, l, rel)); else tradar(1);
+}
+
+/** Trådar mellan ord som är framme, och en början av tråden från ordet man står i. */
+function tradar(k, fran, till, rel) {
+  const ut = [], g = karta.querySelector('.c3-tradar'), bas = ord.grupper.find(x => x.kind === 'samma'), m = bas ? tradordning(bas.former.map(f => f.lang).filter(l => t().has(l))) : [];
+  const ta = (p, kl, extra = {}) => ut.push(S('path', { d: D(p), class: kl, ...extra }));
+  if (m.length > 1) ta(m.slice(1).flatMap((l, i) => trad(m[i], l)), 'c3-dis', { style: `opacity:${m.includes(till) ? .32 * k : .32}` });
+  m.slice(1).forEach((l, i) => { const a = m[i], nyA = a === till, nyB = l === till, p = del(trad(a, l), .04, .96); ta(k < 1 && (nyA || nyB) ? (nyB ? del(p, 0, k) : del(p, 1 - k, 1)) : p, 'c3-trad'); });
+  const lan = ord.grupper.filter(x => x.kind === 'lan').flatMap(x => x.former.map(f => f.lang));
+  if (m.length) for (const l of lan.filter(l => t().has(l))) {
+    const p = del(lanvag(l, m), .05, 1), rorlig = k < 1 && (l === till || m.includes(till)); ta(rorlig ? (l === till ? del(p, 1 - k, 1) : del(p, 0, k)) : p, 'c3-lan');
+    if (k === 1) { const q = p[Math.round(p.length * .17)], x = S('text', { x: q[0], y: q[1] + 5, class: 'c3-lantext', 'text-anchor': 'middle' }); x.textContent = 'lån'; ut.push(x); }
+  }
+  if (k < 1 && rel === 'annat' && SPRAK[fran].familj === SPRAK[till].familj) {
+    const a = grenvag(fran), b = grenvag(till), bak = p => [...p].reverse(), p = gren(fran) === gren(till) ? [...bak(a.kvist), ...b.kvist] : [...bak(a.kvist), ...bak(a.ut), ...b.ut, ...b.kvist];
+    ta(del(p, 0, k), 'c3-gang', { style: `opacity:${Math.min(1, (1 - k) * 3)}` });
+  }
+  if (k === 1) {
+    const v = vagar(), stump = (p, kl) => { let gatt = 0; for (let i = 0; i < 6; i++) { const q = p.slice(2 + i * 2, 5 + i * 2); ta(q, kl, { style: `opacity:${1 - i / 6.5};stroke-dashoffset:${gatt}`, 'stroke-linecap': 'butt' }); gatt += Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) + Math.hypot(q[2][0] - q[1][0], q[2][1] - q[1][1]); } };
+    if (v.samma.length) stump(trad(har, v.samma[0].lang), 'c3-trad');
+    if (v.lan.length) lan.includes(har) ? stump(lanvag(har, m.length ? m : [v.lan[0].lang]), 'c3-lan') : m.length > 1 ? stump(lanvag(v.lan[0].lang, m).reverse(), 'c3-lan') : stump(lanvag(v.lan[0].lang, m).reverse(), 'c3-lan');
+  }
+  const [x, y] = tipp(har); ut.push(S('circle', { cx: x, cy: y, r: G === SMAL ? 16 : 20, class: 'c3-har', style: `opacity:${k}` }));
+  g.replaceChildren(...ut);
+  if (till) { const b = knapp(till).querySelector('b'); if (b) b.style.opacity = k === 1 ? '' : Math.max(0, (k - .5) * 2); }
+}
+
+$('.c-tecken').append(h('li', {}, ikon('gren'), 'Språken är släkt'), h('li', {}, stjarna('samma', 20), ikon('c3-trad'), KIND.samma), h('li', {}, stjarna('lan', 20), ikon('c3-lan'), KIND.lan), h('li', {}, stjarna('annat', 20), 'Utan tråd: annat ursprung'), h('li', {}, stjarna('slackt', 20), 'Inte framme än'));
+const av = e => e.target.getAttribute('aria-disabled') === 'true';
+$('#alla').onclick = e => { if (av(e)) return; ord.former.forEach(f => t().add(f.lang)); uppdatera(); tradar(1); sag(status, `Alla ${TAL[ord.former.length]} ord för ${ord.betydelse} är framme.`); };
+$('#om').onclick = e => { if (av(e)) return; tanda[ord.id] = new Set(['sv']); byt(ord.id); sag(status, inbjudan()); };
+
+byt('hund'); status.replaceChildren(...inbjudan().flat());
+await document.fonts.ready;
+let bredd = innerWidth; addEventListener('resize', () => { if (innerWidth !== bredd) { bredd = innerWidth; const f = document.activeElement?.dataset?.l; bygg(); uppdatera(); tradar(1); if (f) knapp(f)?.focus({ preventScroll: true }); } });
+const lage = (id, sprak, efter) => async () => { nolla(); byt(id); status.replaceChildren(...inbjudan().flat()); for (const l of sprak) ga(l); efter?.(); rorelse(0, () => {}); tradar(1); await new Promise(r => setTimeout(r, 50)); scrollTo(0, 0); };
+window.LAGEN = {
+  start: lage('hund', []), delvis: lage('hund', ['en', 'sv', 'fr']), allt: lage('hund', ['en', 'sv', 'es', 'fr', 'ru']),
+  ljud: lage('hund', ['fr'], () => $('.c-ljud').click()), byte: lage('stjarna', ['en', 'fr']),
+};
+window.PROVA = (id, sprak) => lage(id, sprak ?? ORD.find(o => o.id === id).former.map(f => f.lang))();
+</script>
+</body>
+</html>

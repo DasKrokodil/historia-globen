@@ -13,6 +13,7 @@
 
 const BASE = 'sv';
 const ATTRS = ['aria-label', 'title', 'placeholder', 'aria-roledescription'];
+const OG_LOCALE = { sv: 'sv_SE', en: 'en_GB', de: 'de_DE', es: 'es_ES', fr: 'fr_FR' };
 
 // Sökvägen räknas från den här filen (js/), så att det fungerar oavsett sidans adress. I node (testerna) läses
 // filen från disk, eftersom fetch inte kan läsa file:-adresser där. I formulärets Cloudflare Pages Function
@@ -45,7 +46,7 @@ const known = id => LANGUAGES.some(l => l.id === id);
 function chooseLang() {
   const chosen = storedLang();
   if (chosen && known(chosen)) return chosen;
-  const nav = typeof navigator === 'undefined' ? {} : navigator;
+  const nav = typeof window === 'undefined' ? {} : navigator; // utanför webbläsaren (Node har en egen engelsk navigator) gäller svenska
   for (const tag of nav.languages ?? [nav.language]) {
     const id = String(tag || '').slice(0, 2).toLowerCase();
     if (LANGUAGES.some(l => l.id === id && l.auto)) return id;
@@ -81,6 +82,11 @@ function lookup(key) {
   for (const d of DICTS) if (d && d[key] != null) return d[key];
   return null;
 }
+/**
+ * Gick det valda språkets fil inte att läsa (#5051, F-23)? Då visas reservspråket, och sidans fasta texter i index.html står kvar
+ * på svenska; applyStatic visar ett besked om det, så att blandningen inte kommer tyst.
+ */
+export const UI_LOAD_FAILED = known(LANG) && !DICTS[0];
 /** Har det valda språket en egen text för nyckeln (inte en reserv)? */
 export const hasUi = key => DICTS[0]?.[key] != null;
 
@@ -98,10 +104,17 @@ export function ui(key, vars) {
 /** Byter sidans fasta texter (index.html) till valt språk. Gör inget på svenska. */
 export function applyStatic(root = document) {
   document.documentElement.lang = LANG;
+  if (UI_LOAD_FAILED) showLoadFailed();
   if (LANG === BASE) return;
   if (hasUi('meta.title')) document.title = ui('meta.title');
   const desc = document.querySelector('meta[name="description"]');
   if (desc && hasUi('meta.description')) desc.content = ui('meta.description');
+  // Delningstaggarna följer språket (#5051, F-26). Delningsrobotar kör inte JS och ser svenskan, men en förhandsvisning i webbläsaren och
+  // verktyg som läser DOM får rätt språk.
+  const meta = (sel, value) => { const el = document.querySelector(sel); if (el && value) el.content = value; };
+  if (hasUi('meta.title')) { meta('meta[property="og:title"]', ui('meta.title')); meta('meta[name="twitter:title"]', ui('meta.title')); }
+  if (hasUi('meta.description')) { meta('meta[property="og:description"]', ui('meta.description')); meta('meta[name="twitter:description"]', ui('meta.description')); }
+  meta('meta[property="og:locale"]', OG_LOCALE[LANG]);
   for (const el of root.querySelectorAll('[data-i18n]')) {
     const key = el.dataset.i18n;
     if (!hasUi(key)) continue;
@@ -112,6 +125,24 @@ export function applyStatic(root = document) {
       const key = el.getAttribute(`data-i18n-${attr}`);
       if (hasUi(key)) el.setAttribute(attr, ui(key));
     }
+  }
+}
+
+// Beskedet när språkfilen inte gick att läsa. Texten kan inte hämtas ur språkfilen (det är den som saknas), så den står här på svenska och engelska.
+function showLoadFailed() {
+  if (document.getElementById('ui-load-failed')) return;
+  const el = document.createElement('div');
+  el.id = 'ui-load-failed'; el.setAttribute('role', 'status');
+  el.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;padding:8px 12px;border:1px solid var(--brass);border-radius:6px;background:var(--night-2);color:var(--parchment);font:var(--fs-2)/1.4 var(--f-body, sans-serif);text-align:center';
+  el.textContent = 'Texterna kunde inte läsas, så en del visas på fel språk. Ladda om sidan. / The interface texts could not be loaded, so some text appears in the wrong language. Please reload the page.';
+  document.body.append(el);
+}
+
+/** Skriver över några texter i minnet (provläget skojspråk, #1166) och byter dem på sidan, även på svenska. */
+export function skrivOver(texter, root = document) {
+  for (const [key, text] of Object.entries(texter)) {
+    if (DICTS[0]) DICTS[0][key] = text;
+    for (const el of root.querySelectorAll(`[data-i18n="${key}"]`)) setText(el, text);
   }
 }
 

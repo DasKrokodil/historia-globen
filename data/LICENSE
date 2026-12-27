@@ -1,3 +1,17 @@
+Historia-globen: vad licensen omfattar / scope of this license
+
+Datan i data/ är licensierad under Creative Commons Attribution 4.0 International, vars fullständiga och oförändrade text följer nedan.
+
+Undantag: Poster med "rights": "short-quote" i data/citat.json (originaltext och översättning) omfattas inte av CC BY 4.0. De återges enligt citaträtten, och den som återanvänder dem måste göra en egen bedömning.
+
+The data in data/ is licensed under Creative Commons Attribution 4.0 International. Its full, unmodified text follows below.
+
+Exception: Entries with "rights": "short-quote" in data/citat.json (original text and translation) are not covered by CC BY 4.0. They are reproduced under the right of quotation, and anyone reusing them must make their own assessment.
+
+This notice is not part of the license text.
+
+=======================================================================
+
 Creative Commons Attribution 4.0 International
 
  Creative Commons Corporation (“Creative Commons”) is not a law firm and does not provide legal services or legal advice. Distribution of Creative Commons public licenses does not create a lawyer-client or other relationship. Creative Commons makes its licenses and related information available on an “as-is” basis. Creative Commons gives no warranties regarding its licenses, any material licensed under their terms and conditions, or any related information. Creative Commons disclaims all liability for damages resulting from their use to the fullest extent possible.

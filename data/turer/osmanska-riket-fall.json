@@ -16,6 +16,63 @@
   "es": "Del asedio de Viena en 1683 a la abolición del califato en 1924, y por qué los historiadores ya no hablan de una decadencia continua.",
   "fr": "Du siège de Vienne en 1683 à l’abolition du califat en 1924, et pourquoi les historiens ne parlent plus d’un déclin continu."
  },
+ "takeaways": [
+  {
+   "status": "belagt",
+   "text": {
+    "sv": "Förr sa man att riket bara gick utför efter Süleyman den store. I dag är forskare som är specialister på osmansk historia överens om att det var en livskraftig stat långt efter hans död.",
+    "en": "It used to be said that the empire simply went downhill after Suleiman the Magnificent. Today specialists in Ottoman history agree that it was a vigorous state long after his death.",
+    "de": "Früher hieß es, nach Süleyman dem Prächtigen sei es mit dem Reich nur noch bergab gegangen. Heute sind sich Fachleute für osmanische Geschichte einig, dass es noch lange nach seinem Tod ein lebendiger Staat war.",
+    "es": "Antes se decía que el imperio no hizo más que decaer después de Solimán el Magnífico. Hoy los especialistas en historia otomana coinciden en que siguió siendo un Estado vigoroso mucho después de su muerte.",
+    "fr": "On disait autrefois que l’empire n’avait fait que décliner après Soliman le Magnifique. Aujourd’hui, les spécialistes de l’histoire ottomane s’accordent à dire qu’il est resté un État vigoureux longtemps après sa mort."
+   },
+   "sources": ["wp-ottoman-decline-thesis"]
+  },
+  {
+   "status": "belagt",
+   "text": {
+    "sv": "Under första världskriget utsattes armenierna i riket för ett folkmord. Nästan alla historiker utanför Turkiet är överens om det. Turkiets regering förnekar att det var ett folkmord.",
+    "en": "During the First World War the Armenians in the empire were the victims of a genocide. Almost all historians outside Turkey agree on this. The Turkish government denies that it was a genocide.",
+    "de": "Während des Ersten Weltkriegs wurde an den Armeniern im Reich ein Völkermord verübt. Darin sind sich fast alle Historiker außerhalb der Türkei einig. Die türkische Regierung bestreitet, dass es ein Völkermord war.",
+    "es": "Durante la Primera Guerra Mundial, los armenios del imperio fueron víctimas de un genocidio. Casi todos los historiadores fuera de Turquía coinciden en ello. El Gobierno turco niega que fuera un genocidio.",
+    "fr": "Pendant la Première Guerre mondiale, les Arméniens de l’empire ont été victimes d’un génocide. Presque tous les historiens hors de Turquie s’accordent sur ce point. Le gouvernement turc nie qu’il s’agisse d’un génocide."
+   },
+   "sources": ["wp-armenian-genocide"]
+  },
+  {
+   "status": "belagt",
+   "text": {
+    "sv": "Turkiets nationalförsamling avskaffade sultanatet den 1 november 1922 och kalifatet den 3 mars 1924.",
+    "en": "The National Assembly of Turkey abolished the sultanate on 1 November 1922 and the caliphate on 3 March 1924.",
+    "de": "Die Nationalversammlung der Türkei schaffte am 1. November 1922 das Sultanat und am 3. März 1924 das Kalifat ab.",
+    "es": "La Asamblea Nacional de Turquía abolió el sultanato el 1 de noviembre de 1922 y el califato el 3 de marzo de 1924.",
+    "fr": "L’Assemblée nationale de Turquie a aboli le sultanat le 1er novembre 1922 et le califat le 3 mars 1924."
+   },
+   "sources": ["wp-abolition-ottoman-sultanate", "wp-abolition-of-the-caliphate"]
+  },
+  {
+   "status": "omtvistat",
+   "text": {
+    "sv": "Vilket år tog riket slut? En källa säger 1922, när sultanatet avskaffades. En annan säger 1923, samma år som Turkiet blev republik.",
+    "en": "In which year did the empire end? One source says 1922, when the sultanate was abolished. Another says 1923, the same year that Turkey became a republic.",
+    "de": "In welchem Jahr endete das Reich? Eine Quelle nennt 1922, als das Sultanat abgeschafft wurde. Eine andere nennt 1923, das Jahr, in dem die Türkei Republik wurde.",
+    "es": "¿En qué año terminó el imperio? Una fuente dice 1922, cuando se abolió el sultanato. Otra dice 1923, el mismo año en que Turquía se convirtió en república.",
+    "fr": "En quelle année l’empire a-t-il pris fin ? Une source donne 1922, quand le sultanat a été aboli. Une autre donne 1923, l’année où la Turquie est devenue une république."
+   },
+   "sources": ["wp-abolition-ottoman-sultanate", "wp-ottoman-decline-thesis"]
+  },
+  {
+   "status": "okant",
+   "text": {
+    "sv": "Vi vet inte exakt hur många armenier som dog i folkmordet. Uppskattningarna går från 600 000 till 1,5 miljoner, och många landar på omkring en miljon.",
+    "en": "We do not know exactly how many Armenians died in the genocide. Estimates range from 600,000 to 1.5 million, and many settle on around one million.",
+    "de": "Wir wissen nicht genau, wie viele Armenier bei dem Völkermord starben. Die Schätzungen reichen von 600.000 bis 1,5 Millionen, viele liegen bei etwa einer Million.",
+    "es": "No sabemos exactamente cuántos armenios murieron en el genocidio. Las estimaciones van de 600 000 a 1,5 millones, y muchas se sitúan en torno a un millón.",
+    "fr": "Nous ne savons pas exactement combien d’Arméniens sont morts dans le génocide. Les estimations vont de 600 000 à 1,5 million, et beaucoup se situent autour d’un million."
+   },
+   "sources": ["wp-armenian-genocide"]
+  }
+ ],
  "empire": "osmanska-riket",
  "review": "source-checked",
  "steps": [
@@ -242,11 +299,11 @@
    },
    "status": "belagt",
    "text": {
-    "sv": "I november 1914 går riket in i första världskriget på centralmakternas sida. De allierade försöker ta kontroll över sunden till Konstantinopel. Flottan misslyckas i mars 1915, och trupperna som landstiger på halvön i april dras tillbaka i januari 1916 efter cirka 250 000 döda, sårade och tillfångatagna på vardera sidan. Landstigningsdagen 25 april är i dag Anzac Day i Australien och Nya Zeeland.",
-    "en": "In November 1914 the empire enters the First World War on the side of the Central Powers. The Allies try to take control of the straits to Constantinople. The fleet fails in March 1915, and the troops who land on the peninsula in April are withdrawn in January 1916 after about 250,000 killed, wounded and captured on each side. The day of the landing, 25 April, is today Anzac Day in Australia and New Zealand.",
-    "de": "Im November 1914 tritt das Reich auf der Seite der Mittelmächte in den Ersten Weltkrieg ein. Die Alliierten versuchen, die Kontrolle über die Meerengen nach Konstantinopel zu gewinnen. Die Flotte scheitert im März 1915, und die Truppen, die im April auf der Halbinsel landen, werden im Januar 1916 abgezogen, nach etwa 250.000 Toten, Verwundeten und Gefangenen auf jeder Seite. Der Tag der Landung, der 25. April, ist heute der Anzac Day in Australien und Neuseeland.",
-    "es": "En noviembre de 1914 el imperio entra en la Primera Guerra Mundial del lado de las Potencias Centrales. Los Aliados intentan controlar los estrechos que llevan a Constantinopla. La flota fracasa en marzo de 1915 y las tropas que desembarcan en la península en abril se retiran en enero de 1916, tras unos 250 000 muertos, heridos y prisioneros en cada bando. El día del desembarco, el 25 de abril, es hoy el Día de Anzac en Australia y Nueva Zelanda.",
-    "fr": "En novembre 1914, l’empire entre dans la Première Guerre mondiale aux côtés des Puissances centrales. Les Alliés tentent de prendre le contrôle des détroits menant à Constantinople. La flotte échoue en mars 1915, et les troupes qui débarquent sur la péninsule en avril sont retirées en janvier 1916, après environ 250 000 morts, blessés et prisonniers de chaque côté. Le jour du débarquement, le 25 avril, est aujourd’hui l’Anzac Day en Australie et en Nouvelle-Zélande."
+    "sv": "Den 29 oktober 1914 anfaller den osmanska flottan ryska hamnar i Svarta havet. Några dagar senare är riket i krig med Ryssland, Storbritannien och Frankrike, på centralmakternas sida. De allierade försöker ta kontroll över sunden till Konstantinopel. De allierades flotta misslyckas i mars 1915, och trupperna som landstiger på halvön i april dras tillbaka i januari 1916 efter cirka 250 000 döda, sårade och tillfångatagna på vardera sidan. Landstigningsdagen 25 april är i dag Anzac Day i Australien och Nya Zeeland.",
+    "en": "On 29 October 1914 the Ottoman fleet attacks Russian ports in the Black Sea. A few days later the empire is at war with Russia, Britain and France, on the side of the Central Powers. The Allies try to take control of the straits to Constantinople. The Allied fleet fails in March 1915, and the troops who land on the peninsula in April are withdrawn in January 1916 after about 250,000 killed, wounded and captured on each side. The day of the landing, 25 April, is today Anzac Day in Australia and New Zealand.",
+    "de": "Am 29. Oktober 1914 greift die osmanische Flotte russische Häfen am Schwarzen Meer an. Wenige Tage später steht das Reich auf der Seite der Mittelmächte im Krieg mit Russland, Großbritannien und Frankreich. Die Alliierten versuchen, die Kontrolle über die Meerengen nach Konstantinopel zu gewinnen. Die alliierte Flotte scheitert im März 1915, und die Truppen, die im April auf der Halbinsel landen, werden im Januar 1916 abgezogen, nach etwa 250.000 Toten, Verwundeten und Gefangenen auf jeder Seite. Der Tag der Landung, der 25. April, ist heute der Anzac Day in Australien und Neuseeland.",
+    "es": "El 29 de octubre de 1914 la flota otomana ataca puertos rusos del mar Negro. Pocos días después el imperio está en guerra con Rusia, Gran Bretaña y Francia, del lado de las Potencias Centrales. Los Aliados intentan controlar los estrechos que llevan a Constantinopla. La flota aliada fracasa en marzo de 1915 y las tropas que desembarcan en la península en abril se retiran en enero de 1916, tras unos 250 000 muertos, heridos y prisioneros en cada bando. El día del desembarco, el 25 de abril, es hoy el Día de Anzac en Australia y Nueva Zelanda.",
+    "fr": "Le 29 octobre 1914, la flotte ottomane attaque des ports russes de la mer Noire. Quelques jours plus tard, l’empire est en guerre contre la Russie, la Grande-Bretagne et la France, aux côtés des Puissances centrales. Les Alliés tentent de prendre le contrôle des détroits menant à Constantinople. La flotte alliée échoue en mars 1915, et les troupes qui débarquent sur la péninsule en avril sont retirées en janvier 1916, après environ 250 000 morts, blessés et prisonniers de chaque côté. Le jour du débarquement, le 25 avril, est aujourd’hui l’Anzac Day en Australie et en Nouvelle-Zélande."
    },
    "layers": [
     "events",
@@ -255,7 +312,8 @@
    "open": "gallipolifalttaget",
    "sources": [
     "wp-gallipoli",
-    "wp-abolition-ottoman-sultanate"
+    "wp-abolition-ottoman-sultanate",
+    "wp-ottoman-entry-ww1"
    ]
   },
   {

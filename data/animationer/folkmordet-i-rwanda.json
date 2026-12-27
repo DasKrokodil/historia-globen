@@ -1,0 +1,32 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "En plats och ett datum: Kigali den 7 april 1994, dagen som FN:s generalförsamling har gjort till minnesdag (resolution 74/273, öppnad 2026-12-24). Läget är händelsens i data/handelser/. Resolutionen återger tribunalens konstaterande att folkmordet pågick mellan den 6 april och den 17 juli 1994. Inget annat mäts eller ritas: animationen har med avsikt ingen rörelse.",
+  "source": "un-a-res-74-273",
+  "camera": [
+    [0, -2, 30, 1.9]
+  ],
+  "period": [1994, 1994],
+  "places": [
+    {
+      "row": 0,
+      "side": "over",
+      "name": {
+        "sv": "Kigali",
+        "en": "Kigali",
+        "de": "Kigali",
+        "es": "Kigali",
+        "fr": "Kigali"
+      }
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "year",
+    "month",
+    "day"
+  ],
+  "rows": [
+    [-1.9525, 30.115, 1994, 4, 7]
+  ]
+}

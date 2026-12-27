@@ -1,0 +1,31 @@
+{
+  "schema": "historia-globen/animation-track@1",
+  "notes": "Ett land och år, inte en dag: folkmordet på herero och nama 1904–1908 (Bundesregierung, öppnad 2026-12-24). Läget är händelsens i data/handelser/, i dagens Namibia. year och toYear är åren som den tyska regeringen anger. Inget annat mäts eller ritas: animationen har med avsikt ingen rörelse.",
+  "source": "bundesregierung-herero-nama",
+  "camera": [
+    [0, -20, 17, 2]
+  ],
+  "period": [1904, 1908],
+  "places": [
+    {
+      "row": 0,
+      "side": "over",
+      "name": {
+        "sv": "Namibia",
+        "en": "Namibia",
+        "de": "Namibia",
+        "es": "Namibia",
+        "fr": "Namibie"
+      }
+    }
+  ],
+  "columns": [
+    "lat",
+    "lon",
+    "year",
+    "toYear"
+  ],
+  "rows": [
+    [-21.9833, 16.9167, 1904, 1908]
+  ]
+}

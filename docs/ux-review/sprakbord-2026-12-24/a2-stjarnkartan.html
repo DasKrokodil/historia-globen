@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skiss a2: Stjärnkartan</title>
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../css/style.css">
+<link rel="stylesheet" href="gemensam/skiss.css">
+<style>
+/* Mörk stjärnkarta: varje ord är en stjärna, släktskapet är strecken mellan dem. */
+.s2 { position: relative; max-width: 1120px; margin: 28px auto; padding: 24px 40px 32px; background: var(--night); border: 1px solid var(--line); color: var(--parchment); font-size: 15px; line-height: 1.5; }
+.s2 p, .s2 h1, .s2 h2, .s2 h3, .s2 ul { margin: 0; padding: 0; } .s2 ul { list-style: none; }
+.s2 a { color: var(--brass-light); text-underline-offset: 3px; }
+.s2 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.s2-topp { display: flex; align-items: center; justify-content: space-between; }
+.s2-topp h1 { font: 400 20px/1.2 var(--f-display); }
+.s2-topp button { width: 44px; height: 44px; margin-right: -14px; font-size: 24px; }
+/* Ordvalet: samma skala som tidslinjen, en stjärna per ord */
+.s2-val { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); margin: 10px 0 0; }
+.s2-val::before { content: ""; position: absolute; left: 0; right: 0; bottom: 9px; height: 1px; background: var(--control-line); }
+.s2-val button { position: relative; min-height: 58px; padding-bottom: 20px; font: 400 23px/1.2 var(--f-display); color: var(--parchment-dim); }
+.s2-val button::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--night); border: 1px solid var(--parchment-dim); }
+.s2-val button:hover { color: var(--parchment); }
+.s2-val button[aria-pressed=true] { color: var(--brass-light); }
+.s2-val button[aria-pressed=true]::after { bottom: -2px; width: 24px; height: 24px; margin-left: -12px; border: 0; border-radius: 0; background: var(--brass); clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%); }
+.s2-uppslag { display: grid; grid-template-columns: 1.62fr 1fr; gap: 0 40px; margin-top: 18px; }
+.s2-himmel { position: relative; min-height: 620px; background: radial-gradient(75% 65% at 45% 48%, color-mix(in srgb, var(--ocean) 62%, var(--night)), var(--night) 100%); }
+.s2-himmel > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.s2-nat { fill: none; stroke: var(--line); stroke-width: 1; }
+.s2-damm { fill: var(--parchment-dim); }
+.s2-slakt { stroke: var(--brass); stroke-width: 2; fill: none; }
+.s2-slakt .lan { stroke-dasharray: 9 7; }
+.s2-stjarna { position: absolute; width: 0; height: 0; }
+.s2-punkt { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; display: grid; place-items: center; }
+button.s2-punkt { border: 1px solid var(--brass) !important; border-radius: 50%; background: var(--night) !important; }
+button.s2-punkt:hover { background: var(--night-3) !important; }
+.s2 svg.s2-tecken { width: 28px; height: 28px; flex: none; fill: var(--brass); stroke: var(--brass); stroke-width: 1.3; stroke-linejoin: round; overflow: visible; }
+.s2-tecken .tom { fill: var(--night); }
+.s2-text { position: absolute; left: 0; transform: translateX(-50%); width: max-content; text-align: center; }
+.s2-upp .s2-text { bottom: 26px; } .s2-ned .s2-text { top: 26px; }
+.s2-ord { display: block; font: 400 52px/1.08 var(--f-display); white-space: nowrap; }
+/* Kyrilliska och devanagari: rak antikva ur systemet, mindre, med mer radavstånd för devanagaris tecken ovanför och under linjen */
+.s2-ord:lang(ru) { font: 400 40px/1.25 "PT Serif", "Noto Serif", Georgia, "Times New Roman", serif; }
+.s2-ord:lang(hi) { font: 400 40px/1.45 "Noto Serif Devanagari", "Kohinoor Devanagari", "Nirmala UI", serif; }
+.s2-meta { display: block; font: 400 13px/1.45 var(--f-mono); color: var(--parchment-dim); }
+.s2-meta i { font-style: normal; color: var(--parchment); }
+.s2-spelar button.s2-punkt { box-shadow: 0 0 0 7px var(--night), 0 0 0 8px var(--brass), 0 0 0 16px var(--night), 0 0 0 17px var(--brass-deep); }
+.s2-spelar.s2-upp .s2-text { bottom: 42px; } .s2-spelar.s2-ned .s2-text { top: 42px; }
+.s2-noter > li { display: grid; grid-template-columns: 44px 1fr; column-gap: 8px; padding: 0 0 22px; }
+.s2-noter svg.s2-tecken { width: 24px; height: 24px; margin: 3px 0 0 8px; }
+.s2-noter h2 { font: 400 25px/1.15 var(--f-display); }
+.s2-noter h2 :lang(ru), .s2-noter h2 :lang(hi) { font-family: "PT Serif", "Noto Serif", "Noto Serif Devanagari", Georgia, serif; font-size: .84em; }
+.s2-noter .sort { font: italic 400 17px/1.4 var(--f-display); color: var(--brass-light); }
+.s2-noter p + p { margin-top: 4px; }
+.s2 .kalla { font-size: 13px; line-height: 1.45; color: var(--parchment-dim); }
+.s2-vy { display: flex; gap: 28px; margin: 8px 0 0; }
+.s2-vy button { min-height: 44px; font: italic 400 20px/1.2 var(--f-display); color: var(--brass-light); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.s2-fot { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 48px; margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.s2 .mono { font: 400 13px/1.5 var(--f-mono); color: var(--parchment-dim); }
+/* Trädet: samma himmel, andra streck */
+.s2-trad .s2-uppslag { display: block; } .s2-trad .s2-himmel { height: 500px; }
+.s2-trad .s2-slakt { stroke: var(--parchment-dim); stroke-width: 1.2; }
+.s2-nod { position: absolute; width: 0; height: 0; }
+.s2-nod::before { content: ""; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--parchment); }
+.s2-nod.lov::before { display: none; }
+.s2-nod > span { position: absolute; width: max-content; }
+.s2-nod.fam > span { font: 400 30px/1 var(--f-display); left: 18px; top: -16px; }
+.s2-nod.gren > span { font: italic 400 20px/1 var(--f-display); left: 16px; top: -10px; }
+.s2-nod.lov > span { transform: translateX(-50%); top: 20px; text-align: center; }
+.s2-nod.lov .s2-ord { font-size: 34px; } .s2-nod.lov .s2-ord:lang(ru), .s2-nod.lov .s2-ord:lang(hi) { font-size: 27px; }
+.s2-nod.lov svg.s2-tecken { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; }
+.s2-nod.utan::before { display: block; background: var(--night); border: 1px solid var(--parchment-dim); }
+@media (max-width: 980px) {
+  .s2 { margin: 12px; padding: 12px 16px 22px; }
+  .s2-val { margin: 6px -8px 0; } .s2-val button { font-size: 17px; min-height: 54px; }
+  .s2-uppslag { display: block; margin-top: 12px; }
+  .s2-himmel { height: 540px; min-height: 0; margin: 0 -16px 20px; }
+  .s2-ord { font-size: 36px; } .s2-ord:lang(ru), .s2-ord:lang(hi) { font-size: 28px; }
+  .s2-stjarna .s2-text { top: auto; bottom: auto; transform: translateY(-50%); }
+  .s2-upp .s2-text { left: auto; right: 34px; text-align: right; } .s2-ned .s2-text { left: 34px; text-align: left; }
+  .s2-meta { font-size: 12px; } .s2-spelar .s2-text { max-width: 118px; } .s2-spelar.s2-upp .s2-text { right: 48px; bottom: auto; } .s2-spelar.s2-ned .s2-text { left: 48px; top: auto; }
+  .s2-noter > li { grid-template-columns: 32px 1fr; } .s2-noter svg.s2-tecken { margin-left: 0; }
+  .s2-fot { grid-template-columns: 1fr; }
+  .s2-trad .s2-himmel { height: 760px; }
+  .s2-nod.gren > span { left: auto; right: 16px; font-size: 18px; } .s2-nod.fam > span { font-size: 25px; top: -14px; }
+  .s2-nod.lov > span { transform: translateY(-50%); left: 22px; top: 0; text-align: left; } .s2-nod.lov .s2-ord { font-size: 28px; } .s2-nod.lov .s2-ord:lang(ru), .s2-nod.lov .s2-ord:lang(hi) { font-size: 23px; }
+}
+</style>
+</head>
+<body>
+<main class="s2" aria-labelledby="s2-r">
+  <div class="s2-topp"><h1 id="s2-r">Språklabbet: samma sak, olika ord</h1><button type="button" aria-label="Stäng (gör inget i skissen)">×</button></div>
+  <div class="s2-val" role="group" aria-label="Välj ord"></div>
+  <div class="s2-uppslag"></div>
+  <div class="s2-vy"></div>
+  <div class="s2-fot"></div>
+  <p class="sr" aria-live="polite"></p>
+</main>
+<script type="module">
+import { hamta, SPRAK, TRAD, KIND, NOT, h } from './gemensam/skiss.js';
+const $ = s => document.querySelector(s);
+const ORD = await hamta();
+// gemensam/skiss.js läser sources.json som en uppslagsbok, men "sources" är en lista, så källorna blir tomma där. Fylls i här tills det är rättat.
+if (ORD.some(o => o.grupper.some(g => !g.kallor.length))) {
+  const [w, k] = await Promise.all(['ord', 'sources'].map(f => fetch(`../../../data/${f}.json`).then(r => r.json())));
+  const reg = new Map(k.sources.map(x => [x.id, x]));
+  for (const o of ORD) for (const g of o.grupper) g.kallor = w.words.find(x => x.id === o.id).groups.find(x => x.id === g.id).sources.map(id => reg.get(id)).filter(Boolean);
+}
+const UTAN_LJUD = new Set(['es', 'fi']); // de språk som saknar inspelning enligt uppdraget
+const SORT = ['samma', 'lan', 'annat'];
+const GLOTTOLOG = () => h('a', { href: 'https://glottolog.org/', target: '_blank', rel: 'noopener' }, 'Glottolog, CC BY 4.0');
+let ord = ORD.find(o => o.id === 'hund'), spelar = null, trad = false;
+const gruppAv = f => ord.grupper.find(g => g.id === f.group);
+const formPa = kod => ord.former.find(f => f.lang === kod);
+const sorterade = () => [...ord.grupper].sort((a, b) => SORT.indexOf(a.kind) - SORT.indexOf(b.kind));
+const sag = t => { $('[aria-live]').textContent = t; };
+const kallrad = g => h('p', { class: 'kalla' }, 'Källa: ', g.kallor.flatMap((k, i) => [i ? '; ' : '', h('a', { href: k.url, target: '_blank', rel: 'noopener' }, k.title)]));
+const valj = o => () => { ord = o; spelar = null; rita(); sag(`Visar ${o.betydelse}: ${o.former.length} språk.`); };
+const spela = kod => () => { spelar = spelar === kod ? null : kod; rita(); };
+const F = 'M12 0L13.9 10.1L24 12L13.9 13.9L12 24L10.1 13.9L0 12L10.1 10.1z';
+// Fylld stjärna: samma ursprung. Halv måne: släkt genom lån. Tom stjärna: annat ursprung.
+const TECKEN = { samma: `<path d="${F}"/>`, lan: '<circle class="tom" cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z"/>', annat: `<path class="tom" d="${F}"/>` };
+const tecken = k => { const n = document.createElement('div'); n.innerHTML = `<svg class="s2-tecken" viewBox="0 0 24 24" aria-hidden="true">${TECKEN[k]}</svg>`; return n.firstChild; };
+const smal = () => innerWidth <= 980;
+
+/** Bakgrundens gradnät och stjärndamm: ren dekor, samma varje gång */
+function nat(B, H) {
+  let s = ''; const cx = B * .46, cy = H * 1.02;
+  for (let r = 120; r < Math.max(B, H) * 1.2; r += 120) s += `<circle cx="${cx}" cy="${cy}" r="${r}"/>`;
+  for (let v = 10; v < 180; v += 20) { const a = v * Math.PI / 180; s += `<path d="M${cx + 120 * Math.cos(a)} ${cy - 120 * Math.sin(a)}L${cx + 1600 * Math.cos(a)} ${cy - 1600 * Math.sin(a)}"/>`; }
+  let d = '', x = 7; for (let i = 0; i < 46; i++) { x = x * 16807 % 2147483647; const a = x % 1000 / 1000; x = x * 16807 % 2147483647; const b = x % 1000 / 1000; d += `<circle cx="${a * B}" cy="${b * H}" r="${i % 5 ? .8 : 1.4}"/>`; }
+  return `<g class="s2-nat">${s}</g><g class="s2-damm">${d}</g>`;
+}
+
+function stjarnbild(rot) {
+  const B = rot.clientWidth, H = rot.clientHeight, plats = smal()
+    ? [[.46, .09], [.56, .285], [.45, .49], [.55, .69], [.46, .9]] : [[.13, .3], [.32, .66], [.51, .27], [.69, .72], [.86, .38]];
+  const former = sorterade().flatMap(g => g.former), p = former.map((f, i) => [plats[i][0] * B, plats[i][1] * H]);
+  let s = '';
+  former.forEach((f, i) => {
+    const g = gruppAv(f); if (!i) return;
+    const kort = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), k = 30 / l; return `M${a[0] + (b[0] - a[0]) * k} ${a[1] + (b[1] - a[1]) * k}L${b[0] - (b[0] - a[0]) * k} ${b[1] - (b[1] - a[1]) * k}`; };
+    if (g.kind === 'samma' || g.kind === 'lan') s += `<path class="${g.kind}" d="${kort(p[i - 1], p[i])}"/>`;
+  });
+  rot.innerHTML = `<svg aria-hidden="true">${nat(B, H)}<g class="s2-slakt">${s}</g></svg>`;
+  rot.append(h('ul', {}, former.map((f, i) => {
+    const g = gruppAv(f), utan = UTAN_LJUD.has(f.lang), pa = spelar === f.lang;
+    return h('li', { class: `s2-stjarna ${i % 2 ? 's2-ned' : 's2-upp'}${pa ? ' s2-spelar' : ''}`, style: `left:${p[i][0]}px;top:${p[i][1]}px` },
+      utan ? h('span', { class: 's2-punkt' }, tecken(g.kind))
+        : h('button', { type: 'button', class: 's2-punkt', 'data-nyckel': `l-${f.lang}`, 'aria-pressed': String(pa), 'aria-label': `Hör ${f.word} på ${SPRAK[f.lang].namn} (skiss, inget ljud ännu)`, onclick: spela(f.lang) }, tecken(g.kind)),
+      h('div', { class: 's2-text' }, h('span', { class: 's2-ord', lang: f.lang }, f.word),
+        h('span', { class: 's2-meta' }, SPRAK[f.lang].namn, f.translit && [' ', h('i', {}, f.translit)]), h('span', { class: 'sr' }, KIND[g.kind]),
+        utan && h('span', { class: 's2-meta' }, 'ingen inspelning'),
+        pa && ['Skiss, inget ljud ännu', 'Talare: [platshållare]', 'Licens: [platshållare]'].map(t => h('span', { class: 's2-meta' }, t))));
+  })));
+}
+
+function tradbild(rot) {
+  const B = rot.clientWidth, H = rot.clientHeight, s = smal(), lov = TRAD.flatMap(f => f.grenar.flatMap(g => g.sprak));
+  const vick = [0, 16, -8, 12, -4, 14, 2], mitt = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const L = Object.fromEntries(lov.map((k, i) => [k, s ? [B * .56 + vick[i] * .6, 104 + i * 92 + (i === 6 ? 60 : 0)] : [B * (i + .5) / 7.5, H * .62 + vick[i] * 1.6]]));
+  let str = ''; const rad = (a, b) => { str += `<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}"/>`; };
+  const lista = h('ul', { 'aria-label': 'Språkträd: familj, gren, språk' }, TRAD.map((f, fi) => {
+    const G = f.grenar.map((g, i) => s ? [B * .37 + [0, 8, -4, 5][i], mitt(g.sprak.map(k => L[k][1]))] : [mitt(g.sprak.map(k => L[k][0])), H * .37 + [10, -8, 12, -4][i]]);
+    const F0 = s ? [24, Math.min(...f.grenar.flatMap(g => g.sprak.map(k => L[k][1]))) - 66] : [mitt(G.map(g => g[0])) - (fi ? 0 : 20), H * .11];
+    const till = p => `left:${p[0]}px;top:${p[1]}px`;
+    return h('li', {}, h('div', { class: 's2-nod fam', style: till(F0) }, h('span', {}, f.familj)), h('ul', {}, f.grenar.map((g, i) => {
+      if (!s) rad(F0, G[i]);
+      return h('li', {}, h('div', { class: 's2-nod gren', style: till(G[i]) }, h('span', {}, g.gren)), h('ul', {}, g.sprak.map(k => {
+        rad(G[i], L[k]); const o = formPa(k);
+        return h('li', { class: `s2-nod lov${o ? '' : ' utan'}`, style: till(L[k]) }, o && tecken(gruppAv(o).kind),
+          h('span', {}, h('span', { class: 's2-meta' }, SPRAK[k].namn), o ? [h('span', { class: 's2-ord', lang: k }, o.word), h('span', { class: 's2-meta' }, KIND[gruppAv(o).kind].toLowerCase())] : h('span', { class: 's2-meta' }, 'inte med här')));
+      })));
+    })));
+  }));
+  rot.append(lista);
+  // På mobil går en stam rakt ned från familjen och ett eget streck till varje gren, så att grenarna inte ser ut att följa på varandra
+  if (s) for (const li of lista.children) {
+    const x0 = rot.getBoundingClientRect(), g = [...li.querySelectorAll('.gren')], y = e => e.getBoundingClientRect().top - x0.top;
+    str += `<path d="M24 ${y(li.querySelector('.fam'))}V${y(g.at(-1))}"/>`;
+    for (const e of g) str += `<path d="M24 ${y(e)}H${e.firstChild.getBoundingClientRect().left - x0.left - 7}"/>`;
+  }
+  rot.insertAdjacentHTML('afterbegin', `<svg aria-hidden="true">${nat(B, H)}<g class="s2-slakt">${str}</g></svg>`);
+}
+
+function rita() {
+  const nyckel = document.activeElement?.dataset?.nyckel;
+  $('.s2').classList.toggle('s2-trad', trad);
+  $('.s2-val').replaceChildren(...ORD.map(o => h('button', { type: 'button', 'data-nyckel': `o-${o.id}`, 'aria-pressed': String(o === ord), onclick: valj(o) }, o.betydelse)));
+  const himmel = h('div', { class: 's2-himmel' });
+  $('.s2-uppslag').replaceChildren(himmel, ...(trad ? [] : [h('ul', { class: 's2-noter' }, sorterade().map(g => h('li', {}, tecken(g.kind), h('div', {},
+    h('h2', {}, g.former.flatMap((f, i) => [i ? ', ' : '', h('span', { lang: f.lang }, f.word)])), h('p', { class: 'sort' }, KIND[g.kind]), h('p', {}, g.forklaring), kallrad(g)))))]));
+  (trad ? tradbild : stjarnbild)(himmel);
+  $('.s2-vy').replaceChildren(h('button', { type: 'button', 'data-nyckel': 'vy', onclick: () => { trad = !trad; spelar = null; rita(); sag(trad ? 'Visar språkträdet.' : 'Visar orden.'); } }, trad ? 'Tillbaka till orden' : 'Så är språken släkt'));
+  $('.s2-fot').replaceChildren(...(trad
+    ? [h('p', {}, 'Trädet är förenklat till familj och en gren. Glottolog har fler led emellan, och trädet visar inte hur grenarna är släkt inbördes. Källa: ', GLOTTOLOG(), '.'), h('p', { class: 'mono' }, 'Omstritt: [platshållare, skrivs när en källa är öppnad]')]
+    : [h('p', {}, NOT), h('p', { class: 'mono' }, 'Ring runt tecknet: ordet går att höra. Exempel i skiss a2, inget ljud ännu.')]));
+  // Stjärndammet får aldrig ligga bakom text
+  const T = [...himmel.querySelectorAll('.s2-text, .s2-nod > span')].map(e => e.getBoundingClientRect());
+  for (const c of himmel.querySelectorAll('.s2-damm circle')) { const q = c.getBoundingClientRect(); if (T.some(t => q.left > t.left - 8 && q.right < t.right + 8 && q.top > t.top - 6 && q.bottom < t.bottom + 6)) c.remove(); }
+  if (nyckel) document.querySelector(`[data-nyckel="${nyckel}"]`)?.focus({ preventScroll: true });
+}
+rita();
+let bredd = innerWidth; addEventListener('resize', () => { if (innerWidth !== bredd) { bredd = innerWidth; rita(); } });
+const lage = (t, s) => async () => { ord = ORD.find(o => o.id === 'hund'); trad = t; spelar = s; rita(); scrollTo(0, 0); };
+window.LAGEN = { ord: lage(false, null), trad: lage(true, null), ljud: lage(false, 'fr') };
+</script>
+</body>
+</html>

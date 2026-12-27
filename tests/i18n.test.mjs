@@ -44,6 +44,10 @@ test('sprak.json har svenska som grundspråk och unika språk', () => {
   }
 });
 
+test('färdiga språk väljs efter webbläsarens språk (#4461)', () => {
+  for (const l of meta.languages) assert.equal(l.auto, l.complete, `${l.id}: auto ska följa complete`);
+});
+
 // Översätt samtidigt (beslut 2026-11-06, #669): varje språk ska ha varje nyckel, också ett ofärdigt språk (beta).
 // En ny gränssnittstext läggs alltså i alla språkfiler i samma pull request, och en saknad nyckel stoppar den.
 const ph = s => [...String(s).matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
@@ -144,12 +148,15 @@ for (const lang of ['sv', 'en', 'de', 'es', 'fr']) test(`${lang}: dagens gräns 
 // #2149: endast dessa nycklar får avsiktligt vara lika svenska, på angivna språk.
 // Listan omfattar även gemensamma ord; att de råkar stavas lika är inget översättningsfel.
 const identicalUiExceptions = {
+  'lic.publicDomain': ['en'], // "Public domain" är det engelska uttrycket (licensrader, #5078).
   'review.line': ['en', 'de', 'es'], // Bara platshållare och skiljetecken.
   'duk.tipStepKeys': ['en'], // Tangentnamnen PageDown och PageUp är engelska på tangentbordet (#4364); de andra språken har egna tangentnamn.
   'duk.tipEscKeys': ['en', 'de', 'es'], // Tangenten heter Esc på tangentbordet (franskt tangentbord: Échap) (#4364).
   'justnu.focus': ['en', 'de', 'es'], // Bara platshållare och skiljetecken (#3466); franskan har hårt mellanrum före kolon.
   'top.quiz': ['en', 'de', 'es', 'fr'], // Quiz är samma etablerade lånord.
   'focus.activeFilter': ['en', 'de'], // Filter stavas lika på dessa språk.
+  'prova.musik.heading': ['de'], // Musik stavas lika på tyska.
+  'prova.lander.button': ['de'], // Länder är också det tyska ordet (#4767).
   'theme.label': ['es'], // Tema är också det spanska ordet.
   'place.typeOf': ['en', 'de', 'es', 'fr'], // Bara platshållare; prepositionen finns i datan.
   'regionView.markLabel': ['en', 'es', 'fr'], // Bara platshållare och skiljetecken.
@@ -192,7 +199,15 @@ const identicalUiExceptions = {
   'place.type.territory': ['de'], // Territorium heter det på svenska och tyska (#3755).
   'teacher.prehist.t1': ['de'], // Art heter Art också på tyska (#1102).
   'detail.perspectives.experiment': ['en', 'de'], // Experiment stavas lika (märkningen av perspektivrutan, #2610).
+  'klot.titleMars': ['en', 'de', 'fr'], // Planetens namn stavas lika (#4685).
+  'geo.level.eon': ['en'], // Eon stavas lika (#4677).
+  'geo.level.era': ['en', 'es'], // Era stavas lika (#4677).
+  'geo.level.period': ['en'], // Period stavas lika (#4677).
+  'quote.lang.pi': ['es', 'fr'], // Språket pali stavas lika (#566).
+  'quote.lang.pra': ['fr'], // Språket prakrit stavas lika (#566).
   'watch.channel.nasa': ['en'], // NASA utan artikel på engelska; de, es och fr har artikel (#2620).
+  'prova.figurer.type.viking': ['fr'], // Viking stavas lika (#4695).
+  'prova.figurer.type.gurkha': ['es', 'fr'], // Gurkha stavas lika (#4695).
 };
 
 const properNameExceptions = [

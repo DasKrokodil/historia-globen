@@ -131,3 +131,18 @@ test('Visste du? (gruppen lasning) räknas i RUTREGEL men syns inte i list() ell
   on.panel = true;
   assert.equal(s.anyOpen(), true);
 });
+
+test('mobil: Hoppa till år stänger inte en modal dialog, men en yta som öppnas av sig själv viker för den (S-01, #4656)', () => {
+  const s = createSurfaces();
+  const on = { feedback: false, jump: false, funfact: false };
+  s.register('feedback', 'dialog', () => { on.feedback = false; }, { isOpen: () => on.feedback, modal: true });
+  s.register('jump', 'popover', () => { on.jump = false; }, { isOpen: () => on.jump });
+  s.register('funfact', 'lasning', () => { on.funfact = false; }, { isOpen: () => on.funfact });
+  s.screen = () => 'mobil';
+  for (const id of ['feedback', 'jump']) { on[id] = true; s.opened(id); }
+  assert.deepEqual([on.feedback, on.jump], [true, true]);
+  on.jump = false;
+  on.funfact = true;
+  s.trim('funfact', { passive: true });
+  assert.deepEqual([on.feedback, on.funfact], [true, false]);
+});

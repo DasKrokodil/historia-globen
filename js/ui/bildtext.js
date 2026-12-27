@@ -167,3 +167,22 @@ export function captionLine(caption, kind, notHistorical) {
   }
   return { short: truncateCaption(full, CAPTION_MARKED_TOTAL - len(marker) - 3), marker }; // 5
 }
+
+/**
+ * Platsraden i händelsekortet (#4423): raden klipps aldrig med "…". En plats på högst PLACE_LINE_WHOLE tecken visas hel. En längre slutar
+ * vid första semikolonet eller meningsslutet utanför parentes, när resten bara är en upplysning om punkten; säger resten att platsen är osäker
+ * visas allt. Hela texten står alltid under "Källor och osäkerhet" (.detail-place-full). Texten skrivs aldrig om, bara var raden slutar.
+ */
+export const PLACE_LINE_WHOLE = 120;
+const PLACE_END = new RegExp(`;(?=\\s)|${NOT_END}\\.(?=\\s)`, 'gu');
+const UNSURE = /osäk|okänd|inte (?:exakt|säker|känd)|uncertain|unknown|not (?:exact|certain|known)|unsicher|unbekannt|nicht (?:genau|sicher|bekannt)|incert|desconoc|no se (?:conoce|sabe)|inconnu|pas (?:exact|connu|certain)/iu;
+
+export function placeLine(place) {
+  const full = String(place).trim();
+  if (len(full) <= PLACE_LINE_WHOLE) return full;
+  for (const match of full.matchAll(PLACE_END)) {
+    const head = full.slice(0, match.index).trimEnd();
+    if (len(head) >= MIN_HEAD && balanced(head)) return UNSURE.test(full.slice(match.index)) ? full : head;
+  }
+  return full;
+}

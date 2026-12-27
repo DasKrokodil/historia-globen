@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { HUMAN_SCALES } from '../js/time-scale.js';
 import {
   buildGeologicScale, SEGMENT_UNITS, stepAt, roundMa, maToPos, posToMa, unitsAt, levelAt, speedsAt, mapStepAt, MAP_OLDER_LIMIT_MA,
-  viewOf, viewPos, viewMa, inView, keepView, levelDepth,
+  viewOf, viewPos, viewMa, inView, keepView, levelDepth, placeLabels,
 } from '../js/jordens-skala.js';
 
 const json = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
@@ -186,4 +186,22 @@ test('nivåvyn: tiden ligger kvar i vyn eller vyn går till grannen på samma dj
   assert.equal(keepView(S, 'phanerozoic', 1000), 'proterozoic');
   assert.equal(keepView(S, 'jurassic', 1000), 'tonian', 'äldre än perioderna: perioden som finns på djupet');
   assert.deepEqual(['eon', 'era', 'period', 'x'].map(levelDepth), [0, 1, 2, -1]);
+});
+
+test('placeLabels (#4677): namnen kapas aldrig, krockar aldrig och når sitt segment; det smalaste segmentets namn utelämnas först', () => {
+  const kids = shares => { let at = 0; return shares.map(n => ({ a: at, b: at += n })); };
+  const check = (children, widths, total, gap = 6) => {
+    const at = placeLabels(children, widths, total, gap);
+    let end = -gap;
+    at.forEach((x, i) => {
+      if (x == null) return;
+      assert.ok(x >= 0 && x + widths[i] <= total + 1e-9 && x >= end + gap - 1e-9, `namn ${i}: ${at}`);
+      assert.ok(x < children[i].b * total && x + widths[i] > children[i].a * total, `namn ${i} når inte sitt segment`);
+      end = x + widths[i];
+    });
+    return at.map(x => x != null);
+  };
+  assert.deepEqual(check(kids([0.53, 0.35, 0.12]), [68, 66, 66], 336), [true, true, true], 'fanerozoikum i 400 px: alla tre namnen, också Kenozoikum');
+  assert.deepEqual(check(kids([0.05, 0.12, 0.2, 0.22, 0.22, 0.19]), [58, 54, 80, 72, 70, 68], 336), [false, false, true, true, true, true]);
+  assert.deepEqual(placeLabels(kids([1]), [500], 336), [null]);
 });

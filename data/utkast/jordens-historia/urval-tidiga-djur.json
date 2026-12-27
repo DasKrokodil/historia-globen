@@ -1,0 +1,1850 @@
+{
+ "schema": "historia-globen/jordens-historia-urval-arter@1",
+ "status": "utkast: läses inte av appen; underlag till data/jordens/slakten.json (#52)",
+ "kalla": {
+  "namn": "The Paleobiology Database",
+  "licens": "Creative Commons CC0",
+  "licens_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "hamtad": "2026-12-23",
+  "id_i_sources": "pbdb"
+ },
+ "anmarkningar": [
+  "Åldrarna är PBDB:s egna spann i miljoner år (Ma) för släktet som helhet, som i urval-arter.json.",
+  "Gruppen står i PBDB:s egen släktkedja för släktet. Wikidata-posten har samma PBDB-nummer (P842).",
+  "Acanthostega är inte med: PBDB:s namnsökning ger ett mossdjur med samma namn."
+ ],
+ "arter": [
+  {
+   "namn": "Dickinsonia",
+   "auktor": "Sprigg 1947",
+   "grupp": "Dickinsoniomorpha",
+   "pbdb_id": "txn:4717",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 61,
+   "fynd_i_filen": 61,
+   "alder_ma": {
+    "aldst": 635,
+    "yngst": 538.8,
+    "forsta_intervallets_yngre_grans": 538.8,
+    "sista_intervallets_aldre_grans": 635
+   },
+   "intervall": {
+    "aldst": "Ediacaran",
+    "yngst": "Ediacaran"
+   },
+   "period": {
+    "aldst": "Ediacaran",
+    "yngst": "Ediacaran"
+   },
+   "varldsdelar": {
+    "Oceanien": 29,
+    "Europa": 26,
+    "Nordamerika": 4,
+    "Asien": 2
+   },
+   "lander": {
+    "AU": 29,
+    "RU": 25,
+    "CA": 4,
+    "IN": 1,
+    "CN": 1,
+    "UA": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:126216",
+     "samling": "col:10280",
+     "land": "AU",
+     "delstat": "South Australia",
+     "plats_nu": {
+      "lng": 138.800003,
+      "lat": -31.666668
+     },
+     "intervall": "Ediacaran",
+     "alder_ma": {
+      "aldst": 635,
+      "yngst": 538.8
+     },
+     "formation": "Rawnsley Quartzite"
+    },
+    {
+     "fynd": "occ:126078",
+     "samling": "col:10255",
+     "land": "RU",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 38.079166,
+      "lat": 63.919998
+     },
+     "intervall": "Ediacaran",
+     "alder_ma": {
+      "aldst": 635,
+      "yngst": 538.8
+     },
+     "formation": "Verkhovka "
+    },
+    {
+     "fynd": "occ:2065032",
+     "samling": "col:278877",
+     "land": "CA",
+     "delstat": "Northwest Territories",
+     "plats_nu": {
+      "lng": -132.0,
+      "lat": 64.666664
+     },
+     "intervall": "Ediacaran",
+     "alder_ma": {
+      "aldst": 635,
+      "yngst": 538.8
+     },
+     "formation": "Blueflower"
+    },
+    {
+     "fynd": "occ:1670520",
+     "samling": "col:235125",
+     "land": "CN",
+     "delstat": "Hubei",
+     "plats_nu": {
+      "lng": 111.054001,
+      "lat": 30.792
+     },
+     "intervall": "Ediacaran",
+     "alder_ma": {
+      "aldst": 635,
+      "yngst": 538.8
+     },
+     "formation": "Dengying"
+    },
+    {
+     "fynd": "occ:1670540",
+     "samling": "col:236907",
+     "land": "UA",
+     "delstat": "Podolia",
+     "plats_nu": {
+      "lng": 27.483334,
+      "lat": 48.566666
+     },
+     "intervall": "Ediacaran",
+     "alder_ma": {
+      "aldst": 635,
+      "yngst": 538.8
+     },
+     "formation": "Mohyliv"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:4717&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Dickinsonia&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "4717"
+   },
+   "qid": "Q292078",
+   "namn_wikidata": {
+    "sv": "Dickinsonia",
+    "en": "Dickinsonia",
+    "de": "Dickinsonia",
+    "es": "Dickinsonia",
+    "fr": "Dickinsonia"
+   }
+  },
+  {
+   "namn": "Anomalocaris",
+   "auktor": null,
+   "grupp": "Radiodonta",
+   "pbdb_id": "txn:7370",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 34,
+   "fynd_i_filen": 34,
+   "alder_ma": {
+    "aldst": 521,
+    "yngst": 497,
+    "forsta_intervallets_yngre_grans": 516,
+    "sista_intervallets_aldre_grans": 504.5
+   },
+   "intervall": {
+    "aldst": "Stage 3",
+    "yngst": "Guzhangian"
+   },
+   "period": {
+    "aldst": "Cambrian",
+    "yngst": "Cambrian"
+   },
+   "varldsdelar": {
+    "Nordamerika": 28,
+    "Asien": 4,
+    "Oceanien": 2
+   },
+   "lander": {
+    "US": 20,
+    "CA": 8,
+    "CN": 4,
+    "AU": 2
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:719528",
+     "samling": "col:77217",
+     "land": "US",
+     "delstat": "Utah",
+     "plats_nu": {
+      "lng": -113.0,
+      "lat": 39.0
+     },
+     "intervall": "Delamaran",
+     "alder_ma": {
+      "aldst": 509.7,
+      "yngst": 505.3
+     },
+     "formation": "Lower Wheeler Shale"
+    },
+    {
+     "fynd": "occ:1199798",
+     "samling": "col:121962",
+     "land": "CA",
+     "delstat": "British Columbia",
+     "plats_nu": {
+      "lng": -116.466667,
+      "lat": 51.433334
+     },
+     "intervall": "Delamaran",
+     "alder_ma": {
+      "aldst": 509.7,
+      "yngst": 505.3
+     },
+     "formation": "Burgess Shale"
+    },
+    {
+     "fynd": "occ:799009",
+     "samling": "col:86932",
+     "land": "CN",
+     "delstat": "Yunnan",
+     "plats_nu": {
+      "lng": 102.583336,
+      "lat": 24.799999
+     },
+     "intervall": "Atdabanian",
+     "alder_ma": {
+      "aldst": 521,
+      "yngst": 516
+     },
+     "formation": "Yuanshan"
+    },
+    {
+     "fynd": "occ:1373384",
+     "samling": "col:187498",
+     "land": "AU",
+     "delstat": "South Australia",
+     "plats_nu": {
+      "lng": 137.5,
+      "lat": -35.583332
+     },
+     "intervall": "Botomian",
+     "alder_ma": {
+      "aldst": 516,
+      "yngst": 512.1
+     },
+     "formation": "Marsden Sandstone"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:7370&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Anomalocaris&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "7370"
+   },
+   "qid": "Q37395",
+   "namn_wikidata": {
+    "sv": "Anomalocaris",
+    "en": "Anomalocaris",
+    "de": "Anomalocaris",
+    "es": "Anomalocaris",
+    "fr": "Anomalocaris"
+   }
+  },
+  {
+   "namn": "Hallucigenia",
+   "auktor": "Conway Morris 1977",
+   "grupp": "Onychophora",
+   "pbdb_id": "txn:18884",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 26,
+   "fynd_i_filen": 26,
+   "alder_ma": {
+    "aldst": 521,
+    "yngst": 505.3,
+    "forsta_intervallets_yngre_grans": 516,
+    "sista_intervallets_aldre_grans": 509.7
+   },
+   "intervall": {
+    "aldst": "Stage 3",
+    "yngst": "Wuliuan"
+   },
+   "period": {
+    "aldst": "Cambrian",
+    "yngst": "Cambrian"
+   },
+   "varldsdelar": {
+    "Nordamerika": 15,
+    "Asien": 11
+   },
+   "lander": {
+    "CA": 15,
+    "CN": 11
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:800679",
+     "samling": "col:84434",
+     "land": "CA",
+     "delstat": "British Columbia",
+     "plats_nu": {
+      "lng": -116.472198,
+      "lat": 51.438499
+     },
+     "intervall": "Delamaran",
+     "alder_ma": {
+      "aldst": 509.7,
+      "yngst": 505.3
+     },
+     "formation": "Burgess Shale"
+    },
+    {
+     "fynd": "occ:798092",
+     "samling": "col:68083",
+     "land": "CN",
+     "delstat": "Yunnan",
+     "plats_nu": {
+      "lng": 102.584999,
+      "lat": 24.806944
+     },
+     "intervall": "Atdabanian",
+     "alder_ma": {
+      "aldst": 521,
+      "yngst": 516
+     },
+     "formation": "Yuanshan"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:18884&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Hallucigenia&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "18884"
+   },
+   "qid": "Q132406",
+   "namn_wikidata": {
+    "sv": "Hallucigenia",
+    "en": "Hallucigenia",
+    "de": "Hallucigenia",
+    "es": "Hallucigenia",
+    "fr": "Hallucigenia"
+   }
+  },
+  {
+   "namn": "Marrella",
+   "auktor": "Walcott 1912",
+   "grupp": "Marrellomorpha",
+   "pbdb_id": "txn:19043",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 31,
+   "fynd_i_filen": 31,
+   "alder_ma": {
+    "aldst": 514.5,
+    "yngst": 497,
+    "forsta_intervallets_yngre_grans": 506.5,
+    "sista_intervallets_aldre_grans": 506.5
+   },
+   "intervall": {
+    "aldst": "Stage 4",
+    "yngst": "Guzhangian"
+   },
+   "period": {
+    "aldst": "Cambrian",
+    "yngst": "Cambrian"
+   },
+   "varldsdelar": {
+    "Nordamerika": 29,
+    "Asien": 2
+   },
+   "lander": {
+    "CA": 29,
+    "CN": 2
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:783393",
+     "samling": "col:84412",
+     "land": "CA",
+     "delstat": "British Columbia",
+     "plats_nu": {
+      "lng": -116.472198,
+      "lat": 51.438499
+     },
+     "intervall": "Delamaran",
+     "alder_ma": {
+      "aldst": 509.7,
+      "yngst": 505.3
+     },
+     "formation": "Burgess Shale"
+    },
+    {
+     "fynd": "occ:742226",
+     "samling": "col:79770",
+     "land": "CN",
+     "delstat": "Guizhou",
+     "plats_nu": {
+      "lng": 107.0,
+      "lat": 27.0
+     },
+     "intervall": "Taijangian",
+     "alder_ma": {
+      "aldst": 506.5,
+      "yngst": 504.5
+     },
+     "formation": "Kaili"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:19043&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Marrella&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "19043"
+   },
+   "qid": "Q12015622",
+   "namn_wikidata": {
+    "en": "Marrella",
+    "de": "Marrella",
+    "es": "Marrella",
+    "fr": "Marrella"
+   }
+  },
+  {
+   "namn": "Pikaia",
+   "auktor": "Walcott 1911",
+   "grupp": "Chordata",
+   "pbdb_id": "txn:34105",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 6,
+   "fynd_i_filen": 6,
+   "alder_ma": {
+    "aldst": 509.7,
+    "yngst": 505.3,
+    "forsta_intervallets_yngre_grans": 505.3,
+    "sista_intervallets_aldre_grans": 509.7
+   },
+   "intervall": {
+    "aldst": "Stage 4",
+    "yngst": "Wuliuan"
+   },
+   "period": {
+    "aldst": "Cambrian",
+    "yngst": "Cambrian"
+   },
+   "varldsdelar": {
+    "Nordamerika": 6
+   },
+   "lander": {
+    "CA": 6
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:800199",
+     "samling": "col:84435",
+     "land": "CA",
+     "delstat": "British Columbia",
+     "plats_nu": {
+      "lng": -116.472198,
+      "lat": 51.438499
+     },
+     "intervall": "Delamaran",
+     "alder_ma": {
+      "aldst": 509.7,
+      "yngst": 505.3
+     },
+     "formation": "Burgess Shale"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:34105&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Pikaia&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "34105"
+   },
+   "qid": "Q132401",
+   "namn_wikidata": {
+    "sv": "Pikaia",
+    "en": "Pikaia",
+    "de": "Pikaia",
+    "es": "Pikaia",
+    "fr": "Pikaia"
+   }
+  },
+  {
+   "namn": "Cameroceras",
+   "auktor": "Conrad 1842",
+   "grupp": "Endocerida",
+   "pbdb_id": "txn:12713",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 89,
+   "fynd_i_filen": 89,
+   "alder_ma": {
+    "aldst": 486.85,
+    "yngst": 443.1,
+    "forsta_intervallets_yngre_grans": 477.1,
+    "sista_intervallets_aldre_grans": 449.5
+   },
+   "intervall": {
+    "aldst": "Tremadocian",
+    "yngst": "Hirnantian"
+   },
+   "period": {
+    "aldst": "Ordovician",
+    "yngst": "Ordovician"
+   },
+   "varldsdelar": {
+    "Nordamerika": 41,
+    "Asien": 27,
+    "Europa": 21
+   },
+   "lander": {
+    "US": 39,
+    "CN": 27,
+    "SE": 9,
+    "ES": 6,
+    "CA": 2,
+    "UK": 2,
+    "EE": 2,
+    "NO": 1,
+    "RU": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:805497",
+     "samling": "col:87915",
+     "land": "US",
+     "delstat": "Kentucky",
+     "plats_nu": {
+      "lng": -85.074997,
+      "lat": 36.875
+     },
+     "intervall": "Maysvillian",
+     "alder_ma": {
+      "aldst": 450.2,
+      "yngst": 449.6
+     },
+     "formation": "Leipers Limestone"
+    },
+    {
+     "fynd": "occ:242066",
+     "samling": "col:20758",
+     "land": "CN",
+     "delstat": "LiaoNing",
+     "plats_nu": {
+      "lng": 123.0,
+      "lat": 41.0
+     },
+     "intervall": "Llandeilo",
+     "alder_ma": {
+      "aldst": 461.1,
+      "yngst": 458.2
+     },
+     "formation": "Shan MaJiaGou"
+    },
+    {
+     "fynd": "occ:1428939",
+     "samling": "col:73412",
+     "land": "SE",
+     "delstat": "Dalarne",
+     "plats_nu": {
+      "lng": 14.866667,
+      "lat": 60.366669
+     },
+     "intervall": "Keila",
+     "alder_ma": {
+      "aldst": 453.9,
+      "yngst": 452.8
+     },
+     "formation": "Kullsberg"
+    },
+    {
+     "fynd": "occ:264668",
+     "samling": "col:20893",
+     "land": "ES",
+     "delstat": "Toledo and Cuidad Real",
+     "plats_nu": {
+      "lng": -4.0,
+      "lat": 39.0
+     },
+     "intervall": "Dobrotivian",
+     "alder_ma": {
+      "aldst": 461,
+      "yngst": 459.7
+     },
+     "formation": "Navas de Estena"
+    },
+    {
+     "fynd": "occ:275633",
+     "samling": "col:26293",
+     "land": "CA",
+     "delstat": "Ontario",
+     "plats_nu": {
+      "lng": -81.0,
+      "lat": 45.5
+     },
+     "intervall": "Edenian",
+     "alder_ma": {
+      "aldst": 451,
+      "yngst": 449.6
+     },
+     "formation": "Lindsay"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:12713&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Cameroceras&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "12713"
+   },
+   "qid": "Q132963",
+   "namn_wikidata": {
+    "en": "Cameroceras",
+    "de": "Cameroceras",
+    "es": "Cameroceras",
+    "fr": "Cameroceras"
+   }
+  },
+  {
+   "namn": "Eurypterus",
+   "auktor": "De Kay 1825",
+   "grupp": "Eurypterida",
+   "pbdb_id": "txn:18968",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 45,
+   "fynd_i_filen": 45,
+   "alder_ma": {
+    "aldst": 443.1,
+    "yngst": 307.4,
+    "forsta_intervallets_yngre_grans": 432.9,
+    "sista_intervallets_aldre_grans": 309.8
+   },
+   "intervall": {
+    "aldst": "Rhuddanian",
+    "yngst": "Moscovian"
+   },
+   "period": {
+    "aldst": "Silurian",
+    "yngst": "Carboniferous"
+   },
+   "varldsdelar": {
+    "Nordamerika": 23,
+    "Europa": 18,
+    "Asien": 4
+   },
+   "lander": {
+    "US": 18,
+    "NO": 8,
+    "CA": 5,
+    "UA": 5,
+    "CN": 3,
+    "SE": 2,
+    "EE": 2,
+    "RU": 1,
+    "DE": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:6868",
+     "samling": "col:488",
+     "land": "US",
+     "delstat": "Maryland",
+     "plats_nu": {
+      "lng": -78.839447,
+      "lat": 39.569721
+     },
+     "intervall": "Pridoli",
+     "alder_ma": {
+      "aldst": 422.7,
+      "yngst": 419.62
+     },
+     "formation": "Tonoloway Limestone"
+    },
+    {
+     "fynd": "occ:283023",
+     "samling": "col:26927",
+     "land": "NO",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 10.75,
+      "lat": 59.916668
+     },
+     "intervall": "Rootsikula",
+     "alder_ma": {
+      "aldst": 428.6,
+      "yngst": 426.7
+     },
+     "formation": "Sundvollen"
+    },
+    {
+     "fynd": "occ:282621",
+     "samling": "col:26884",
+     "land": "CA",
+     "delstat": "Nunavut",
+     "plats_nu": {
+      "lng": -90.25,
+      "lat": 73.864998
+     },
+     "intervall": "Ludfordian",
+     "alder_ma": {
+      "aldst": 425,
+      "yngst": 422.7
+     },
+     "formation": "Leopold"
+    },
+    {
+     "fynd": "occ:283064",
+     "samling": "col:26934",
+     "land": "UA",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 28.0,
+      "lat": 49.0
+     },
+     "intervall": "Pridoli",
+     "alder_ma": {
+      "aldst": 422.7,
+      "yngst": 419.62
+     },
+     "formation": "Varnytsya"
+    },
+    {
+     "fynd": "occ:283770",
+     "samling": "col:26992",
+     "land": "CN",
+     "delstat": "Hubei",
+     "plats_nu": {
+      "lng": 112.0,
+      "lat": 31.0
+     },
+     "intervall": "Llandovery",
+     "alder_ma": {
+      "aldst": 443.1,
+      "yngst": 432.9
+     },
+     "formation": "Xintan Formation"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:18968&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Eurypterus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "18968"
+   },
+   "qid": "Q2143015",
+   "namn_wikidata": {
+    "en": "Eurypterus",
+    "de": "Eurypterus",
+    "es": "Eurypterus",
+    "fr": "Eurypterus"
+   }
+  },
+  {
+   "namn": "Bothriolepis",
+   "auktor": "Eichwald 1840",
+   "grupp": "Placodermi",
+   "pbdb_id": "txn:176322",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 138,
+   "fynd_i_filen": 138,
+   "alder_ma": {
+    "aldst": 410.62,
+    "yngst": 358.86,
+    "forsta_intervallets_yngre_grans": 393.47,
+    "sista_intervallets_aldre_grans": 365.2
+   },
+   "intervall": {
+    "aldst": "Emsian",
+    "yngst": "Famennian"
+   },
+   "period": {
+    "aldst": "Devonian",
+    "yngst": "Devonian"
+   },
+   "varldsdelar": {
+    "Europa": 62,
+    "Asien": 20,
+    "Oceanien": 19,
+    "Nordamerika": 18,
+    "Antarktis": 16,
+    "Sydamerika": 2,
+    "Afrika": 1
+   },
+   "lander": {
+    "LV": 22,
+    "RU": 21,
+    "AU": 19,
+    "UK": 18,
+    "AQ": 16,
+    "US": 13,
+    "CN": 9,
+    "KZ": 5,
+    "GL": 3,
+    "CA": 2,
+    "LT": 2,
+    "CO": 1,
+    "BY": 1,
+    "ZA": 1,
+    "IE": 1,
+    "PL": 1,
+    "VE": 1,
+    "BE": 1,
+    "HK": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:1597148",
+     "samling": "col:225777",
+     "land": "LV",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 25.380278,
+      "lat": 58.00861
+     },
+     "intervall": "Late Givetian",
+     "alder_ma": {
+      "aldst": 383.4,
+      "yngst": 382.31
+     },
+     "formation": "Gauja"
+    },
+    {
+     "fynd": "occ:1685754",
+     "samling": "col:238745",
+     "land": "RU",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 31.581606,
+      "lat": 57.720909
+     },
+     "intervall": "Late Frasnian",
+     "alder_ma": {
+      "aldst": 375.2,
+      "yngst": 372.15
+     },
+     "formation": "Prilovat´"
+    },
+    {
+     "fynd": "occ:1681914",
+     "samling": "col:196710",
+     "land": "AU",
+     "delstat": "Victoria",
+     "plats_nu": {
+      "lng": 146.650604,
+      "lat": -37.167278
+     },
+     "intervall": "Late Givetian",
+     "alder_ma": {
+      "aldst": 383.4,
+      "yngst": 382.31
+     },
+     "formation": "Bindaree"
+    },
+    {
+     "fynd": "occ:1687437",
+     "samling": "col:176215",
+     "land": "UK",
+     "delstat": "Scotland",
+     "plats_nu": {
+      "lng": -3.284225,
+      "lat": 57.608307
+     },
+     "intervall": "Late Frasnian",
+     "alder_ma": {
+      "aldst": 375.2,
+      "yngst": 372.15
+     },
+     "formation": null
+    },
+    {
+     "fynd": "occ:1683683",
+     "samling": "col:207098",
+     "land": "AQ",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 158.431091,
+      "lat": -78.540306
+     },
+     "intervall": "Givetian",
+     "alder_ma": {
+      "aldst": 387.95,
+      "yngst": 382.31
+     },
+     "formation": "Aztec Siltstone"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:176322&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Bothriolepis&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "176322"
+   },
+   "qid": "Q2264010",
+   "namn_wikidata": {
+    "en": "Bothriolepis",
+    "de": "Bothriolepis",
+    "es": "Bothriolepis",
+    "fr": "Bothriolepis"
+   }
+  },
+  {
+   "namn": "Dunkleosteus",
+   "auktor": "Newberry 1874",
+   "grupp": "Placodermi",
+   "pbdb_id": "txn:34328",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 7,
+   "fynd_i_filen": 7,
+   "alder_ma": {
+    "aldst": 387.95,
+    "yngst": 358.86,
+    "forsta_intervallets_yngre_grans": 382.31,
+    "sista_intervallets_aldre_grans": 372.15
+   },
+   "intervall": {
+    "aldst": "Givetian",
+    "yngst": "Famennian"
+   },
+   "period": {
+    "aldst": "Devonian",
+    "yngst": "Devonian"
+   },
+   "varldsdelar": {
+    "Nordamerika": 6,
+    "Europa": 1
+   },
+   "lander": {
+    "US": 5,
+    "LV": 1,
+    "CA": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:1685831",
+     "samling": "col:238762",
+     "land": "US",
+     "delstat": "Michigan",
+     "plats_nu": {
+      "lng": -83.385559,
+      "lat": 45.203609
+     },
+     "intervall": "Givetian",
+     "alder_ma": {
+      "aldst": 387.95,
+      "yngst": 382.31
+     },
+     "formation": "Rockport Quarry Limestone"
+    },
+    {
+     "fynd": "occ:1687231",
+     "samling": "col:226507",
+     "land": "CA",
+     "delstat": "Ontario",
+     "plats_nu": {
+      "lng": -82.01667,
+      "lat": 43.216667
+     },
+     "intervall": "Late Frasnian",
+     "alder_ma": {
+      "aldst": 375.2,
+      "yngst": 372.15
+     },
+     "formation": "Kettle Point"
+    },
+    {
+     "fynd": "occ:1685742",
+     "samling": "col:238744",
+     "land": "LV",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 23.253979,
+      "lat": 56.461742
+     },
+     "intervall": "Famennian",
+     "alder_ma": {
+      "aldst": 372.15,
+      "yngst": 358.86
+     },
+     "formation": "Tērvete"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:34328&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Dunkleosteus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "34328"
+   },
+   "qid": "Q131039",
+   "namn_wikidata": {
+    "sv": "Dunkleosteus",
+    "en": "Dunkleosteus",
+    "de": "Dunkleosteus",
+    "es": "Dunkleosteus",
+    "fr": "Dunkleosteus"
+   }
+  },
+  {
+   "namn": "Tiktaalik",
+   "auktor": "Daeschler et al. 2006",
+   "grupp": "Sarcopterygii",
+   "pbdb_id": "txn:77132",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 2,
+   "fynd_i_filen": 2,
+   "alder_ma": {
+    "aldst": 382.31,
+    "yngst": 372.15,
+    "forsta_intervallets_yngre_grans": 379,
+    "sista_intervallets_aldre_grans": 382.31
+   },
+   "intervall": {
+    "aldst": "Frasnian",
+    "yngst": "Frasnian"
+   },
+   "period": {
+    "aldst": "Devonian",
+    "yngst": "Devonian"
+   },
+   "varldsdelar": {
+    "Nordamerika": 2
+   },
+   "lander": {
+    "CA": 2
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:1687105",
+     "samling": "col:238424",
+     "land": "CA",
+     "delstat": "Nunavut",
+     "plats_nu": {
+      "lng": -86.270836,
+      "lat": 77.174721
+     },
+     "intervall": "Early Frasnian",
+     "alder_ma": {
+      "aldst": 382.31,
+      "yngst": 379
+     },
+     "formation": "Fram"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:77132&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Tiktaalik&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "77132"
+   },
+   "qid": "Q131481",
+   "namn_wikidata": {
+    "sv": "Tiktaalik",
+    "en": "Tiktaalik",
+    "de": "Tiktaalik",
+    "es": "Tiktaalik",
+    "fr": "Tiktaalik"
+   }
+  },
+  {
+   "namn": "Ichthyostega",
+   "auktor": "Säve-Söderbergh 1932",
+   "grupp": "Tetrapodomorpha",
+   "pbdb_id": "txn:36965",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 6,
+   "fynd_i_filen": 6,
+   "alder_ma": {
+    "aldst": 372.15,
+    "yngst": 358.86,
+    "forsta_intervallets_yngre_grans": 358.86,
+    "sista_intervallets_aldre_grans": 365.2
+   },
+   "intervall": {
+    "aldst": "Famennian",
+    "yngst": "Famennian"
+   },
+   "period": {
+    "aldst": "Devonian",
+    "yngst": "Devonian"
+   },
+   "varldsdelar": {
+    "Nordamerika": 5,
+    "Europa": 1
+   },
+   "lander": {
+    "GL": 5,
+    "BE": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:1313177",
+     "samling": "col:176225",
+     "land": "GL",
+     "delstat": null,
+     "plats_nu": {
+      "lng": -23.05851,
+      "lat": 73.129082
+     },
+     "intervall": "Famennian",
+     "alder_ma": {
+      "aldst": 372.15,
+      "yngst": 358.86
+     },
+     "formation": null
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:36965&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Ichthyostega&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "36965"
+   },
+   "qid": "Q131475",
+   "namn_wikidata": {
+    "sv": "Ichthyostega",
+    "en": "Ichthyostega",
+    "de": "Ichthyostega",
+    "es": "Ichthyostega",
+    "fr": "Ichthyostega"
+   }
+  },
+  {
+   "namn": "Arthropleura",
+   "auktor": "(Jordan 1854)",
+   "grupp": "Arthropleuridea",
+   "pbdb_id": "txn:238291",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 61,
+   "fynd_i_filen": 61,
+   "alder_ma": {
+    "aldst": 346.7,
+    "yngst": 290.1,
+    "forsta_intervallets_yngre_grans": 330.3,
+    "sista_intervallets_aldre_grans": 298.9
+   },
+   "intervall": {
+    "aldst": "Visean",
+    "yngst": "Sakmarian"
+   },
+   "period": {
+    "aldst": "Carboniferous",
+    "yngst": "Permian"
+   },
+   "varldsdelar": {
+    "Europa": 59,
+    "Nordamerika": 2
+   },
+   "lander": {
+    "DE": 23,
+    "FR": 12,
+    "BE": 10,
+    "UK": 7,
+    "ES": 5,
+    "US": 2,
+    "IT": 1,
+    "UA": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:1540868",
+     "samling": "col:216758",
+     "land": "DE",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 11.95,
+      "lat": 51.634998
+     },
+     "intervall": "Stephanian C",
+     "alder_ma": {
+      "aldst": 300.9,
+      "yngst": 300.3
+     },
+     "formation": "Wettin"
+    },
+    {
+     "fynd": "occ:1666250",
+     "samling": "col:122490",
+     "land": "FR",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 4.375,
+      "lat": 46.689999
+     },
+     "intervall": "Stephanian B",
+     "alder_ma": {
+      "aldst": 301.4,
+      "yngst": 300.9
+     },
+     "formation": null
+    },
+    {
+     "fynd": "occ:1202713",
+     "samling": "col:155633",
+     "land": "BE",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 4.245,
+      "lat": 50.465
+     },
+     "intervall": "Westphalian A",
+     "alder_ma": {
+      "aldst": 318.7,
+      "yngst": 316.9
+     },
+     "formation": null
+    },
+    {
+     "fynd": "occ:1648214",
+     "samling": "col:127218",
+     "land": "UK",
+     "delstat": "England",
+     "plats_nu": {
+      "lng": -1.315,
+      "lat": 52.985001
+     },
+     "intervall": "Westphalian B",
+     "alder_ma": {
+      "aldst": 316.9,
+      "yngst": 314.6
+     },
+     "formation": "Middle Coal Measures"
+    },
+    {
+     "fynd": "occ:1272801",
+     "samling": "col:169144",
+     "land": "ES",
+     "delstat": null,
+     "plats_nu": {
+      "lng": -5.64,
+      "lat": 42.880001
+     },
+     "intervall": "Stephanian B",
+     "alder_ma": {
+      "aldst": 301.4,
+      "yngst": 300.9
+     },
+     "formation": "San José"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:238291&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Arthropleura&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "238291"
+   },
+   "qid": "Q131789",
+   "namn_wikidata": {
+    "sv": "Arthropleura",
+    "en": "Arthropleura",
+    "de": "Arthropleura",
+    "es": "Arthropleura",
+    "fr": "Arthropleura"
+   }
+  },
+  {
+   "namn": "Meganeura",
+   "auktor": "Brongniart 1885",
+   "grupp": "Meganisoptera",
+   "pbdb_id": "txn:175803",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 7,
+   "fynd_i_filen": 7,
+   "alder_ma": {
+    "aldst": 303.7,
+    "yngst": 298.9,
+    "forsta_intervallets_yngre_grans": 298.9,
+    "sista_intervallets_aldre_grans": 303.7
+   },
+   "intervall": {
+    "aldst": "Gzhelian",
+    "yngst": "Gzhelian"
+   },
+   "period": {
+    "aldst": "Carboniferous",
+    "yngst": "Carboniferous"
+   },
+   "varldsdelar": {
+    "Europa": 7
+   },
+   "lander": {
+    "FR": 7
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:913877",
+     "samling": "col:103635",
+     "land": "FR",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 2.75,
+      "lat": 46.290001
+     },
+     "intervall": "Gzhelian",
+     "alder_ma": {
+      "aldst": 303.7,
+      "yngst": 298.9
+     },
+     "formation": "Commentry Shales"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:175803&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Meganeura&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "175803"
+   },
+   "qid": "Q283596",
+   "namn_wikidata": {
+    "sv": "Meganeura",
+    "en": "Meganeura",
+    "de": "Meganeura",
+    "es": "Meganeura",
+    "fr": "Méganeura"
+   }
+  },
+  {
+   "namn": "Dimetrodon",
+   "auktor": "Cope 1878",
+   "grupp": "Synapsida",
+   "pbdb_id": "txn:38904",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 94,
+   "fynd_i_filen": 94,
+   "alder_ma": {
+    "aldst": 298.9,
+    "yngst": 266.9,
+    "forsta_intervallets_yngre_grans": 293.52,
+    "sista_intervallets_aldre_grans": 283.3
+   },
+   "intervall": {
+    "aldst": "Asselian",
+    "yngst": "Roadian"
+   },
+   "period": {
+    "aldst": "Permian",
+    "yngst": "Permian"
+   },
+   "varldsdelar": {
+    "Nordamerika": 93,
+    "Europa": 1
+   },
+   "lander": {
+    "US": 92,
+    "CA": 1,
+    "DE": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:295888",
+     "samling": "col:28120",
+     "land": "US",
+     "delstat": "Texas",
+     "plats_nu": {
+      "lng": -98.625275,
+      "lat": 33.595554
+     },
+     "intervall": "Sakmarian",
+     "alder_ma": {
+      "aldst": 293.52,
+      "yngst": 290.1
+     },
+     "formation": "Putnam"
+    },
+    {
+     "fynd": "occ:788511",
+     "samling": "col:80112",
+     "land": "DE",
+     "delstat": "Thuringia",
+     "plats_nu": {
+      "lng": 10.618889,
+      "lat": 50.809723
+     },
+     "intervall": "Asselian",
+     "alder_ma": {
+      "aldst": 298.9,
+      "yngst": 293.52
+     },
+     "formation": "Tambach"
+    },
+    {
+     "fynd": "occ:487397",
+     "samling": "col:48897",
+     "land": "CA",
+     "delstat": "Prince Edward Island",
+     "plats_nu": {
+      "lng": -63.516666,
+      "lat": 46.516666
+     },
+     "intervall": "Artinskian",
+     "alder_ma": {
+      "aldst": 290.1,
+      "yngst": 283.3
+     },
+     "formation": "Orby Head"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38904&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Dimetrodon&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "38904"
+   },
+   "qid": "Q130869",
+   "namn_wikidata": {
+    "sv": "Dimetrodon",
+    "en": "Dimetrodon",
+    "de": "Dimetrodon",
+    "es": "Dimetrodon",
+    "fr": "Dimetrodon"
+   }
+  },
+  {
+   "namn": "Mesosaurus",
+   "auktor": "Gervais 1865",
+   "grupp": "Mesosauridae",
+   "pbdb_id": "txn:36324",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 30,
+   "fynd_i_filen": 30,
+   "alder_ma": {
+    "aldst": 290.1,
+    "yngst": 283.3,
+    "forsta_intervallets_yngre_grans": 283.3,
+    "sista_intervallets_aldre_grans": 290.1
+   },
+   "intervall": {
+    "aldst": "Artinskian",
+    "yngst": "Artinskian"
+   },
+   "period": {
+    "aldst": "Permian",
+    "yngst": "Permian"
+   },
+   "varldsdelar": {
+    "Sydamerika": 18,
+    "Afrika": 12
+   },
+   "lander": {
+    "BR": 14,
+    "NA": 7,
+    "ZA": 5,
+    "UY": 4
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:815040",
+     "samling": "col:89839",
+     "land": "BR",
+     "delstat": "Goiás",
+     "plats_nu": {
+      "lng": -52.053333,
+      "lat": -17.483334
+     },
+     "intervall": "Artinskian",
+     "alder_ma": {
+      "aldst": 290.1,
+      "yngst": 283.3
+     },
+     "formation": "Irati"
+    },
+    {
+     "fynd": "occ:297328",
+     "samling": "col:28468",
+     "land": "NA",
+     "delstat": "Erongo",
+     "plats_nu": {
+      "lng": 14.05,
+      "lat": -21.200001
+     },
+     "intervall": "Artinskian",
+     "alder_ma": {
+      "aldst": 290.1,
+      "yngst": 283.3
+     },
+     "formation": "Huab"
+    },
+    {
+     "fynd": "occ:814519",
+     "samling": "col:89799",
+     "land": "ZA",
+     "delstat": "Northern Cape",
+     "plats_nu": {
+      "lng": 24.203056,
+      "lat": -29.646389
+     },
+     "intervall": "Artinskian",
+     "alder_ma": {
+      "aldst": 290.1,
+      "yngst": 283.3
+     },
+     "formation": "? Whitehill"
+    },
+    {
+     "fynd": "occ:824822",
+     "samling": "col:90863",
+     "land": "UY",
+     "delstat": "Cerro Largo",
+     "plats_nu": {
+      "lng": -54.016666,
+      "lat": -31.933332
+     },
+     "intervall": "Artinskian",
+     "alder_ma": {
+      "aldst": 290.1,
+      "yngst": 283.3
+     },
+     "formation": "Melo"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:36324&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Mesosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "36324"
+   },
+   "qid": "Q132822",
+   "namn_wikidata": {
+    "sv": "Zhonglong",
+    "en": "Mesosaurus",
+    "de": "Mesosaurus",
+    "es": "Mesosaurus",
+    "fr": "Mesosaurus"
+   }
+  },
+  {
+   "namn": "Helicoprion",
+   "auktor": "Karpinsky 1899",
+   "grupp": "Holocephali",
+   "pbdb_id": "txn:34459",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 35,
+   "fynd_i_filen": 35,
+   "alder_ma": {
+    "aldst": 298.9,
+    "yngst": 254.14,
+    "forsta_intervallets_yngre_grans": 290.1,
+    "sista_intervallets_aldre_grans": 259.857
+   },
+   "intervall": {
+    "aldst": "Asselian",
+    "yngst": "Wuchiapingian"
+   },
+   "period": {
+    "aldst": "Permian",
+    "yngst": "Permian"
+   },
+   "varldsdelar": {
+    "Nordamerika": 29,
+    "Asien": 4,
+    "Oceanien": 1,
+    "Europa": 1
+   },
+   "lander": {
+    "US": 24,
+    "CA": 4,
+    "JP": 2,
+    "MX": 1,
+    "AU": 1,
+    "KZ": 1,
+    "CN": 1,
+    "RU": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:1055946",
+     "samling": "col:130655",
+     "land": "US",
+     "delstat": "Nevada",
+     "plats_nu": {
+      "lng": -117.018997,
+      "lat": 40.630001
+     },
+     "intervall": "Sakmarian",
+     "alder_ma": {
+      "aldst": 293.52,
+      "yngst": 290.1
+     },
+     "formation": "Antler Peak"
+    },
+    {
+     "fynd": "occ:820594",
+     "samling": "col:90234",
+     "land": "CA",
+     "delstat": "Nunavut",
+     "plats_nu": {
+      "lng": -108.599998,
+      "lat": 75.816666
+     },
+     "intervall": "Roadian",
+     "alder_ma": {
+      "aldst": 274.4,
+      "yngst": 266.9
+     },
+     "formation": "Assistance"
+    },
+    {
+     "fynd": "occ:1162317",
+     "samling": "col:149339",
+     "land": "JP",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 141.533005,
+      "lat": 38.978001
+     },
+     "intervall": "Capitanian",
+     "alder_ma": {
+      "aldst": 264.28,
+      "yngst": 259.857
+     },
+     "formation": "Ochiai"
+    },
+    {
+     "fynd": "occ:1162517",
+     "samling": "col:149416",
+     "land": "RU",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 57.799999,
+      "lat": 56.599998
+     },
+     "intervall": "Sarginian",
+     "alder_ma": {
+      "aldst": 285.8,
+      "yngst": 283.3
+     },
+     "formation": "Divjinskian"
+    },
+    {
+     "fynd": "occ:989299",
+     "samling": "col:119029",
+     "land": "KZ",
+     "delstat": null,
+     "plats_nu": {
+      "lng": 57.584999,
+      "lat": 50.365002
+     },
+     "intervall": "Artinskian",
+     "alder_ma": {
+      "aldst": 290.1,
+      "yngst": 283.3
+     },
+     "formation": null
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:34459&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Helicoprion&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "34459"
+   },
+   "qid": "Q133376",
+   "namn_wikidata": {
+    "sv": "Helicoprion",
+    "en": "Helicoprion",
+    "de": "Helicoprion",
+    "es": "Helicoprion",
+    "fr": "Helicoprion"
+   }
+  },
+  {
+   "namn": "Inostrancevia",
+   "auktor": "Amalitski 1922",
+   "grupp": "Gorgonopsia",
+   "pbdb_id": "txn:39127",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 12,
+   "fynd_i_filen": 12,
+   "alder_ma": {
+    "aldst": 264.28,
+    "yngst": 254.14,
+    "forsta_intervallets_yngre_grans": 256.8,
+    "sista_intervallets_aldre_grans": 259.857
+   },
+   "intervall": {
+    "aldst": "Capitanian",
+    "yngst": "Wuchiapingian"
+   },
+   "period": {
+    "aldst": "Permian",
+    "yngst": "Permian"
+   },
+   "varldsdelar": {
+    "Europa": 11,
+    "Afrika": 1
+   },
+   "lander": {
+    "RU": 11,
+    "TZ": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:1333322",
+     "samling": "col:179653",
+     "land": "RU",
+     "delstat": "Orenburg",
+     "plats_nu": {
+      "lng": 55.762501,
+      "lat": 51.340279
+     },
+     "intervall": "Late Severodvinian",
+     "alder_ma": {
+      "aldst": 264.28,
+      "yngst": 256.8
+     },
+     "formation": "Kutuluk"
+    },
+    {
+     "fynd": "occ:1651600",
+     "samling": "col:135700",
+     "land": "TZ",
+     "delstat": "Ruvuma",
+     "plats_nu": {
+      "lng": 35.083332,
+      "lat": -10.383333
+     },
+     "intervall": "Wuchiapingian",
+     "alder_ma": {
+      "aldst": 259.857,
+      "yngst": 254.14
+     },
+     "formation": "Usili"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:39127&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Inostrancevia&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "39127"
+   },
+   "qid": "Q132835",
+   "namn_wikidata": {
+    "sv": "Inostrancevia",
+    "en": "Inostrancevia",
+    "de": "Inostrancevia",
+    "es": "Inostrancevia",
+    "fr": "Inostrancevia"
+   }
+  },
+  {
+   "namn": "Lystrosaurus",
+   "auktor": "Cope 1870",
+   "grupp": "Dicynodontia",
+   "pbdb_id": "txn:39049",
+   "status_i_pbdb": "giltigt",
+   "fynd_i_pbdb": 124,
+   "fynd_i_filen": 124,
+   "alder_ma": {
+    "aldst": 264.28,
+    "yngst": 247,
+    "forsta_intervallets_yngre_grans": 259.857,
+    "sista_intervallets_aldre_grans": 250.8
+   },
+   "intervall": {
+    "aldst": "Capitanian",
+    "yngst": "Olenekian"
+   },
+   "period": {
+    "aldst": "Permian",
+    "yngst": "Triassic"
+   },
+   "varldsdelar": {
+    "Afrika": 91,
+    "Asien": 28,
+    "Antarktis": 4,
+    "Europa": 1
+   },
+   "lander": {
+    "ZA": 91,
+    "IN": 19,
+    "CN": 9,
+    "AQ": 4,
+    "RU": 1
+   },
+   "exempelfynd": [
+    {
+     "fynd": "occ:922711",
+     "samling": "col:80140",
+     "land": "ZA",
+     "delstat": "Free State",
+     "plats_nu": {
+      "lng": 26.057501,
+      "lat": -30.473057
+     },
+     "intervall": "Induan",
+     "alder_ma": {
+      "aldst": 251.902,
+      "yngst": 250.8
+     },
+     "formation": "Katberg"
+    },
+    {
+     "fynd": "occ:891104",
+     "samling": "col:98624",
+     "land": "IN",
+     "delstat": "West Bengal",
+     "plats_nu": {
+      "lng": 86.974998,
+      "lat": 23.633333
+     },
+     "intervall": "Induan",
+     "alder_ma": {
+      "aldst": 251.902,
+      "yngst": 248.6
+     },
+     "formation": "Panchet"
+    },
+    {
+     "fynd": "occ:959272",
+     "samling": "col:112284",
+     "land": "CN",
+     "delstat": "Xinjiang",
+     "plats_nu": {
+      "lng": 89.699997,
+      "lat": 43.98
+     },
+     "intervall": "Induan",
+     "alder_ma": {
+      "aldst": 251.902,
+      "yngst": 250.8
+     },
+     "formation": "Jiucaiyuan"
+    },
+    {
+     "fynd": "occ:286245",
+     "samling": "col:27265",
+     "land": "AQ",
+     "delstat": null,
+     "plats_nu": {
+      "lng": -174.833328,
+      "lat": -85.133331
+     },
+     "intervall": "Early Triassic",
+     "alder_ma": {
+      "aldst": 251.902,
+      "yngst": 247
+     },
+     "formation": "Fremouw"
+    },
+    {
+     "fynd": "occ:1382413",
+     "samling": "col:189460",
+     "land": "RU",
+     "delstat": "Nizhnii Novgorod",
+     "plats_nu": {
+      "lng": 45.263611,
+      "lat": 56.943333
+     },
+     "intervall": "Induan",
+     "alder_ma": {
+      "aldst": 251.902,
+      "yngst": 250.8
+     },
+     "formation": "Vokhmian"
+    }
+   ],
+   "kalla": {
+    "pbdb": "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:39049&show=app,attr",
+    "fynd": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Lystrosaurus&show=coords,paleoloc,class,loc,strat",
+    "taxon_nr": "39049"
+   },
+   "qid": "Q131680",
+   "namn_wikidata": {
+    "sv": "Lystrosaurus",
+    "en": "Lystrosaurus",
+    "de": "Lystrosaurus",
+    "es": "Lystrosaurus",
+    "fr": "Lystrosaurus"
+   }
+  }
+ ]
+}

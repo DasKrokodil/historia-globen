@@ -33,7 +33,7 @@ const TARGET = process.env.HOPP || `#y=-2999&f=war:andra-varldskriget&l=${LAYERS
 const args = GPU ? ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=default'] : [];
 
 async function measure(browser) {
-  const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+  const page = await browser.newPage({ locale: 'sv-SE', viewport: { width: 1400, height: 900 } });
   await page.addInitScript(() => {
     window.__long = [];
     new PerformanceObserver(list => { for (const e of list.getEntries()) window.__long.push({ t: e.startTime, d: e.duration }); })

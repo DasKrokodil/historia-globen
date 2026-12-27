@@ -702,7 +702,9 @@ export class Timeline extends EventTarget {
   _metreNote(sc) {
     if (this.scales.length !== 2) return '';
     const m = metreFacts();
-    return sc === this.scales[0] ? ui('time.metreFirst', { n: m.beforeCm }) : ui('time.metreLast', { n: m.recentCm });
+    // Smal skärm (#5108, F-33): raden är en enda rad och den långa meningen klipptes; då används en kortare med samma innehåll
+    const short = typeof matchMedia === 'function' && matchMedia('(max-width: 520px)').matches ? 'Short' : '';
+    return sc === this.scales[0] ? ui(`time.metreFirst${short}`, { n: m.beforeCm }) : ui(`time.metreLast${short}`, { n: m.recentCm });
   }
   /** Reglagets namn efter tid: "före 3000 f.Kr." och "3000 f.Kr.–i dag" (språkfilens text med årtalet från skalposten, #1958). */
   _trackName(sc) {
@@ -852,7 +854,7 @@ export class Timeline extends EventTarget {
       const gap = nearestGaps(mine.map(z => z.at));
       for (const z of mine) {
         const el = document.createElement('span');
-        el.className = `tz tz-${kind}`;
+        el.className = `tz tz-${kind}${z.mark.cluster ? ' tz-cluster' : ''}`;
         el.style.left = `${z.at * 100}%`;
         const g = gap.get(z.at);
         if (Number.isFinite(g)) el.style.setProperty('--g', g.toFixed(5));
@@ -1089,7 +1091,7 @@ export class Timeline extends EventTarget {
    * yf:s avrundning står året kvar och yf hämtas ikapp. Ger det nya yf.
    */
   _advance(yf, dt) {
-    yf += dt * this.yearsPerSecond;
+    yf += dt * (this.pace?.() ?? this.yearsPerSecond); // pace: provläget 3D-figurer (#4679) saktar ner skeppsetapper
     if (this.focus) { this.year = yf; return yf; }
     const next = roundToStep(yf, this.scaleAt(yf));
     this.year = Math.max(this._year, next);

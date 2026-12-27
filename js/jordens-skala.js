@@ -231,3 +231,31 @@ export function keepView(scale, viewId, value) {
   const depth = Math.min(levelDepth(view.level), chain.length - 1);
   return chain[depth]?.id ?? null;
 }
+
+/**
+ * Namnens lägen (vänsterkant i bildpunkter) i raden över skalan, eller null för ett namn som utelämnas (#4677). Ett namn står mitt över
+ * sitt segment och knuffas i sidled när grannen behöver platsen, men ska alltid nå sitt eget segment. Ryms inte alla utelämnas namnet
+ * på det smalaste segmentet, i stället för att något kapas.
+ */
+export function placeLabels(children, widths, total, gap = 6) {
+  const out = children.map(() => null);
+  const keep = children.map((_, i) => i);
+  while (keep.length) {
+    const left = [];
+    keep.forEach((i, k) => {
+      const want = ((children[i].a + children[i].b) / 2) * total - widths[i] / 2;
+      left[k] = Math.max(want, k ? left[k - 1] + widths[keep[k - 1]] + gap : 0);
+    });
+    for (let k = keep.length - 1, edge = total; k >= 0; k--) {
+      left[k] = Math.min(left[k], edge - widths[keep[k]]);
+      edge = left[k] - gap;
+    }
+    if (left[0] >= 0 && keep.every((i, k) => left[k] < children[i].b * total && left[k] + widths[i] > children[i].a * total)) {
+      keep.forEach((i, k) => { out[i] = left[k]; });
+      return out;
+    }
+    const span = i => children[i].b - children[i].a;
+    keep.splice(keep.reduce((min, i, k) => (span(i) < span(keep[min]) ? k : min), 0), 1);
+  }
+  return out;
+}

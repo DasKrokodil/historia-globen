@@ -68,7 +68,10 @@ export function createDomain(app) {
     app.linkNotice?.showText(ui('layers.domainOff'));
   }, true);
 
-  store.subscribe(({ type }) => { if (type === 'domain') sync(); });
+  store.subscribe(({ type }) => {
+    if (type === 'domain') sync();
+    else if (type === 'ma') app.registry.updateOne('grundkarta', state); // jordens tid flyttas: bara grundkartan kan ändras (#51)
+  });
   document.body.dataset.domain = state.domain;
   return { sync };
 }

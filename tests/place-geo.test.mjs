@@ -294,7 +294,7 @@ test('includeEvents (#2333): en listad händelse räknas till platsen också i g
 
 test('includeEvents (#2333): gränsorterna räknas till sina länder, ligger utanför 1:50m-gränsen och högst INCLUDE_MAX_KM från den', () => {
   const want = { luxemburg: ['klostret-i-echternach', 'schengenavtalet'], belgien: ['moresnet-blir-belgiskt'], estland: ['slaget-vid-narva-1700'],
-    danmark: ['stormningen-av-dybbol'] };
+    danmark: ['stormningen-av-dybbol'], 'ile-de-france': ['fordraget-i-saint-clair-sur-epte'] };
   for (const [pid, ids] of Object.entries(want)) {
     assert.deepEqual(place(pid).includeEvents, ids, `${pid}: listan`);
     for (const id of ids) assert.ok(idsIn(pid).has(id), `${id} saknas i ${pid}`);
@@ -306,7 +306,12 @@ test('includeEvents (#2333): gränsorterna räknas till sina länder, ligger uta
       const e = byId.get(id);
       assert.ok(e && e._lon != null, `${p.id}: ${id} finns inte eller saknar punkt`);
       assert.equal(inGeometry(p.boundary.geometry, e._lon, e._lat), false, `${p.id}: ${id} ligger redan inne i gränsen`);
-      assert.equal(real.filter(q => q.type === 'country' && q.includeEvents?.includes(id)).length, 1, `${id} står i flera länders lista`);
+      const lander = real.filter(q => q.type === 'country' && q.includeEvents?.includes(id)).length;
+      if (p.type === 'country') assert.equal(lander, 1, `${id} står i flera länders lista`);
+      else { // en region (#4768): händelsen ligger inne i landet och behöver ingen rad där
+        assert.ok(lander <= 1, `${id} står i flera länders lista`);
+        assert.ok(idsIn(p.id).has(id) && idsIn(p.partOf).has(id), `${id} saknas i ${p.id} eller ${p.partOf}`);
+      }
       assert.ok(edgeKm(p.boundary.geometry, e._lon, e._lat) <= INCLUDE_MAX_KM, `${p.id}: ${id} ligger mer än ${INCLUDE_MAX_KM} km utanför`);
     }
   }
@@ -351,6 +356,20 @@ test('includeEvents (#2333): en händelse som ett land listar räknas inte till 
     }
   }
   assert.ok(idsIn('danmark').has('stormningen-av-dybbol') && idsIn('skane').has('slaget-vid-helsingborg'));
+});
+
+test('en region räknas som sitt land: det ett annat land listar hör inte dit (#4768)', () => {
+  const ev = (id, start, lon, lat) => ({ id, start, _lon: lon, _lat: lat });
+  const sq = (id, type, w, s, e, n, extra = {}) => ({ ...square(id, w, s, e, n), type, ...extra });
+  const liten = sq('liten', 'country', 4, 4, 5, 5, { includeEvents: ['i-liten'] }), land = sq('land', 'country', 0, 0, 10, 10, { includeEvents: ['egen'] });
+  const region = sq('region', 'region', 3, 3, 8, 8, { partOf: 'land' });
+  linkIncludeEvents([liten, land, region]);
+  const list = [ev('i-liten', 1, 5.01, 4.5), ev('egen', 2, 7, 7), ev('annan', 3, 6, 6)];
+  assert.deepEqual(placeEvents(region, list).map(e => e.id), ['egen', 'annan']);
+  for (const [id, not] of [['lazio', 'pavevalet-2013'], ['provence-alpes-cote-dazur', 'monacos-forsta-grand-prix-1929'], ['frankrike', 'monacos-forsta-grand-prix-1929']]) {
+    assert.equal(idsIn(id).has(not), false, `${not} räknas till ${id}`);
+  }
+  assert.ok(idsIn('monaco').has('monacos-forsta-grand-prix-1929') && idsIn('lazio').has('caesar-mordas'));
 });
 
 test('Donausträckan på Serbiens kort och Kroatiens grannpolygon delar Cliopatrias linje (#1836)', () => {
@@ -435,5 +454,15 @@ test('edgeKm med within ger samma avstånd som utan inom within, och within anna
         assert.equal(kort <= COAST_MARGIN_KM, full <= COAST_MARGIN_KM, `${id} ${lon},${lat}: kustmarginalen`);
       }
     }
+  }
+});
+
+// #4522: en huvudstad som hamnar långt utanför sitt lands avrundade gräns tyder på att gränsen är för grov för landskortet
+test('varje lands första huvudstadspunkt ligger inom gränsen eller högst kustmarginalen utanför', async () => {
+  const { inGeometry, edgeKm, COAST_MARGIN_KM } = await import('../js/place-geo.js');
+  const { places } = JSON.parse(readFileSync(new URL('../data/platser.json', import.meta.url), 'utf8'));
+  for (const p of places.filter(q => q.type === 'country' && q.capitals?.length)) {
+    const [lon, lat] = p.capitals[0].at;
+    assert.ok(inGeometry(p.boundary.geometry, lon, lat) || edgeKm(p.boundary.geometry, lon, lat, COAST_MARGIN_KM + 1) <= COAST_MARGIN_KM, `${p.id}: ${lon}, ${lat}`);
   }
 });

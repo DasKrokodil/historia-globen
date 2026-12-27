@@ -55,12 +55,20 @@ export function createGlobalBox({ onSelect }) {
     if (b) onSelect(b.dataset.globalEvent);
   });
 
-  // Länder och landskap här ligger på samma ställe (#1954): står den raden framme läggs rutan under den
+  // Länder och landskap här ligger på samma ställe (#1954): står den raden framme läggs rutan under den. Rubrikfältet kan också bli högre än
+  // rutans fasta plats (ett intervall som radbryts, två rader knappar i mobil): då läggs rutan under det, så att den inte täcker Tillbaka till ett år (#755)
+  const masthead = document.querySelector('header.masthead');
   function place() {
-    const here = document.getElementById('places-here');
-    const r = here && !here.hidden ? here.getBoundingClientRect() : null;
-    box.style.top = r && r.height ? `${Math.round(r.bottom + 8)}px` : '';
+    if (box.hidden) return;
+    box.style.top = '';
+    const fixed = box.getBoundingClientRect().top;
+    const r = document.getElementById('places-here')?.getBoundingClientRect(); // en dold rad har höjden 0
+    let top = r?.height ? r.bottom + 8 : fixed;
+    const m = masthead?.getBoundingClientRect();
+    if (m?.height && m.top <= top) top = Math.max(top, m.bottom + 8); // i låg liggande yta kan rubrikfältet ligga längst ner: då rörs inte rutan
+    if (top !== fixed) box.style.top = `${Math.round(top)}px`;
   }
+  if (masthead && typeof ResizeObserver === 'function') new ResizeObserver(place).observe(masthead);
 
   /** Visar händelserna (ur globalEventsFor) eller döljer rutan när listan är tom. */
   function update(events = []) {

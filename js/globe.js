@@ -44,6 +44,10 @@ export function latLonToVec3(lat, lon, r = R) {
 const landPaths = new WeakMap();
 const scaledPaths = new WeakMap(); // landets bana skalad olika i öst–väst och nord–syd (regionvyn, #1641): { kx, ky, path }
 
+/** Extra ritning ovanpå landets fyllning, före kusten: provläget Relief (#4966, js/prov-relief.js). Utan provet är den tom. */
+let landDecor = null;
+export function setLandDecor(draw) { landDecor = draw; }
+
 /**
  * Ritar grundkartan (hav, gradnät, land) på en ekvirektangulär bild som är W × H stor. Delas av hela bilden
  * (Globe.drawBase) och av detaljutsnittet vid inzoomning (globe-detail.js), som ritar samma karta i en mycket
@@ -83,6 +87,7 @@ export function paintBase(ctx, W, H, land, widths = {}) {
     const scaled = cached.path;
     ctx.fillStyle = '#cdb88d';
     ctx.fill(scaled);
+    landDecor?.(ctx, W, H, land, widths);
     ctx.strokeStyle = 'rgba(80,58,25,0.55)'; ctx.lineWidth = coast;
     ctx.stroke(scaled);
     return;
@@ -91,6 +96,12 @@ export function paintBase(ctx, W, H, land, widths = {}) {
   ctx.scale(W / land.width, H / land.height);
   ctx.fillStyle = '#cdb88d';
   ctx.fill(path);
+  if (landDecor) {
+    ctx.save();
+    ctx.scale(land.width / W, land.height / H); // tillbaka till bildpunkterna i W × H
+    landDecor(ctx, W, H, land, widths);
+    ctx.restore();
+  }
   ctx.strokeStyle = 'rgba(80,58,25,0.55)'; ctx.lineWidth = coast * land.width / W;
   ctx.stroke(path);
   ctx.restore();
@@ -189,9 +200,13 @@ export class Globe {
    * byts aldrig mot dagens vid inzoomning. Den som byter ritar först när den nya kartan är laddad, så den gamla står kvar tills dess.
    */
   setBase(land, today = false) {
+    const t0 = performance.now();
     this.baseIsToday = !!today;
     this.drawBase(land);
     this.detail?.reset(); // utsnittet som redan syns ritas om med det nya landet
+    // Mätpunkten (#1521): händelsen hg:base på canvasen, med tiden för ritningen (draw) och tiden tills bilden efter bytet är ritad (frame), i ms
+    const draw = performance.now() - t0, count = this.baseSwaps = (this.baseSwaps ?? 0) + 1;
+    requestAnimationFrame(() => requestAnimationFrame(() => this.canvas.dispatchEvent(new CustomEvent('hg:base', { detail: { count, draw, frame: performance.now() - t0 } }))));
   }
 
   /** Landet som alla ritningar av grundkartan ska använda: dagens finare 1:10m-kust när den har laddats, annars grundkartans eget land. */
@@ -368,7 +383,7 @@ export class Globe {
   _buildArcs() {
     for (const ch of [...this.arcGroup.children]) { ch.geometry.dispose(); ch.material.dispose(); this.arcGroup.remove(ch); }
     const px = this._arcPx = this._pxWorld();
-    for (const [a, b] of this._arcPairs ?? []) {
+    for (const [a, b, dashed] of this._arcPairs ?? []) {
       const va = latLonToVec3(a[0], a[1]).normalize(), vb = latLonToVec3(b[0], b[1]).normalize();
       const ang = va.angleTo(vb);
       const pts = [];
@@ -378,15 +393,18 @@ export class Globe {
         v.multiplyScalar(R * (1.006 + Math.sin(Math.PI * t) * Math.min(0.16, ang * 0.1)));
         pts.push(v);
       }
-      const curve = new THREE.CatmullRomCurve3(pts);
+      // Heldraget: hela bågen. Streckat: korta bitar av samma båge med luckor emellan.
+      const curves = (dashed ? Array.from({ length: 12 }, (_, k) => pts.slice(k * 8, k * 8 + 6)) : [pts]).map(p => new THREE.CatmullRomCurve3(p));
       // [bredd i px, färg, täckning, ritordning]: kanten först, den ljusa linjen ovanpå
       for (const [width, color, opacity, order] of [[4, 0x0b1219, 0.55, 1], [1.6, 0xecdfc2, 0.9, 2]]) {
-        const mesh = new THREE.Mesh(
-          new THREE.TubeGeometry(curve, 96, width * px / 2, 6, false),
-          new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false }),
-        );
-        mesh.renderOrder = order;
-        this.arcGroup.add(mesh);
+        for (const curve of curves) {
+          const mesh = new THREE.Mesh(
+            new THREE.TubeGeometry(curve, dashed ? 8 : 96, width * px / 2, 6, false),
+            new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false }),
+          );
+          mesh.renderOrder = order;
+          this.arcGroup.add(mesh);
+        }
       }
     }
     this.invalidate();
@@ -469,9 +487,9 @@ export class Globe {
    * Zoomen på den vanliga globen. I regionvyn (#1644) sätter den bara zoomen som globen får tillbaka när vyn lämnas (en tur, en adress
    * eller Fokus anger den absolut); hjulet, + och −, dubbeltrycket och nypningen zoomar regionvyn med zoomBy.
    */
-  setZoom(z) {
+  setZoom(z, max = MAX_ZOOM, min = 0.8) { // max och min: en animation får gå närmare eller längre bort (#4739)
     if (this.region) { this.zoom = Math.min(MAX_ZOOM, Math.max(0.8, z)); this.onZoom?.(this.zoom); return; }
-    this.zoom = Math.min(MAX_ZOOM, Math.max(0.8, z));
+    this.zoom = Math.min(max, Math.max(min, z));
     this.camera.position.z = this.baseDist / this.zoom;
     this._refreshArcs();
     this.onZoom?.(this.zoom);
@@ -490,8 +508,11 @@ export class Globe {
   /** Besökarens zoom med faktorn f: regionvyns zoom när den är öppen, annars globens. */
   zoomBy(f) {
     if (this.region) this._regionZoomTo(this.region.rz * f);
-    else this.setZoom(this.zoom * f);
+    else this._userZoom(this.zoom * f);
   }
+
+  /** Besökarens zoom utgår från där en animation har ställt kameran (#4739), också utanför de vanliga gränserna, så att bilden inte hoppar (#4901). */
+  _userZoom(z) { this.setZoom(z, Math.max(MAX_ZOOM, this.zoom), Math.min(0.8, this.zoom)); }
 
   /** Tid (performance.now) då användaren senast vred, zoomade eller tryckte på globen (#165). */
   lastUserInput = -Infinity;
@@ -514,6 +535,14 @@ export class Globe {
     // Ett litet offentligt händelsepar gör att användargränssnitt och regressionstester kan följa
     // den faktiska orienteringen utan att läsa renderade pixlar (#515).
     this.canvas.dispatchEvent(new CustomEvent('hg:globe-flight', { detail: { phase: 'start', x: this.group.rotation.x, y: cy, targetX: tx, targetY: ty } }));
+    this.invalidate();
+  }
+
+  /** Vrider klotet direkt, utan flygning, för en rörelse som räknas ut bild för bild (#4739). */
+  turnTo(lat, lon) {
+    this.autoRotate = false; this._fly = null; this._vel = { x: 0, y: 0 };
+    this.group.rotation.x = this._tilt(lat * DEG);
+    this.group.rotation.y = Math.PI / 2 - (lon + 180) * DEG;
     this.invalidate();
   }
 
@@ -679,13 +708,16 @@ export class Globe {
     const el = this.canvas;
     const pts = new Map();
     let last = null, moved = 0, pinch0 = 0, zoom0 = 1, lastTap = null;
+    const nypBorjar = () => { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = this.region ? this.region.rz : this.zoom; this._vel = { x: 0, y: 0 }; };
     el.addEventListener('pointerdown', e => {
       el.setPointerCapture(e.pointerId);
+      // Första fingret i en ny beröring: ett finger vars släpp aldrig kom fram (en systemgest i telefonen) skulle annars göra varje drag till en nypning (#4901)
+      if (e.isPrimary) pts.clear();
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       last = { x: e.clientX, y: e.clientY, t: performance.now() };
       moved = 0;
       this.autoRotate = false; this._fly = null; this.lastUserInput = performance.now();
-      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = this.region ? this.region.rz : this.zoom; }
+      if (pts.size === 2) nypBorjar();
       el.classList.add('dragging');
       this.invalidate();
     });
@@ -695,13 +727,13 @@ export class Globe {
       if (pts.size === 2) {
         const [a, b] = [...pts.values()];
         const f = Math.hypot(a.x - b.x, a.y - b.y) / (pinch0 || 1);
-        if (this.region) this._regionZoomTo(zoom0 * f); else this.setZoom(zoom0 * f); // från nypningens början, inte stegvis
+        if (this.region) this._regionZoomTo(zoom0 * f); else this._userZoom(zoom0 * f); // från nypningens början, inte stegvis
         moved += 10; return;
       }
       const dx = e.clientX - last.x, dy = e.clientY - last.y;
       moved += Math.abs(dx) + Math.abs(dy);
-      // I regionvyn följer klotet fingret: en skärmpixel är 1 / pxPerR radianer mitt i bilden (#1644)
-      const k = this.region ? 1 / this.pxPerR() : 0.0042 / this.zoom;
+      // I regionvyn, och när en animation är inne på nära håll (foljFinger), följer klotet fingret: en skärmpixel är 1 / pxPerR radianer mitt i bilden (#1644)
+      const k = this.region || this.foljFinger ? 1 / this.pxPerR() : 0.0042 / this.zoom;
       if (this.region) this.region.moved = true;
       this.group.rotation.y += dx * k;
       this.group.rotation.x = this._tilt(this.group.rotation.x + dy * k);
@@ -713,6 +745,9 @@ export class Globe {
     const end = e => {
       if (!pts.has(e.pointerId)) return;
       pts.delete(e.pointerId);
+      if (pts.size === 2) nypBorjar(); // ett tredje finger lyftes: nypningen räknas om från de två som är kvar, annars hoppar zoomen (#4901)
+      // Ett finger kvar efter en nypning: draget fortsätter därifrån. Annars räknas avståndet mellan fingrarna som ett drag, och klotet slår om mot polen (#4901)
+      if (pts.size) { last = { ...[...pts.values()].at(-1), t: performance.now() }; return; }
       el.classList.remove('dragging');
       if (moved < 6 && e.type === 'pointerup') {
         // Dubbeltryck med finger eller penna (#233): zooma in ett steg mot punkten. Sidan zoomas inte (touch-action och gesturestart-skyddet finns kvar).
@@ -815,6 +850,12 @@ export class Globe {
 
   /** Nästa bild behövs efter en tillstånds-, textur- eller kameraförändring. */
   invalidate() { this._needsRender = true; }
+
+  /** Stanna ritningen helt medan något annat klot visas i en dialog (#4685), och ta upp den igen. */
+  setPaused(on) {
+    this.renderer.setAnimationLoop(on ? null : t => this._tick(t));
+    this.invalidate();
+  }
 
   _setTextureSize() {
     const w = this.canvas.clientWidth || innerWidth, h = this.canvas.clientHeight || innerHeight;

@@ -2,6 +2,7 @@
 // tidsreglaget skickar ut året → lagret väljer händelser → globen och panelen ritar om.
 // Ansvaret ligger i js/controllers/ (#402): val av händelse, fokusläget, faktarutor om riken och religioner,
 // omritningen, uppspelningens pauser, krigets berättelse och etiketterna. Här skapas delarna och kopplas ihop.
+import { arUrFraga, traffarPaAr } from './ar-sokning.js';
 import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, isPerson, CAT } from './model.js';
 import { decisiveCapitalPoints, nearestCapitalPoint, isCapitalPointGroup, capitalPointSpan, STATE_HIT_MOUSE_PX, STATE_HIT_TOUCH_PX } from './capital-point.js';
 import { buildIndex, search as searchIndex, isGroupQuery } from './search-index.js';
@@ -23,6 +24,7 @@ import { Panel } from './ui/panel.js';
 import { FunFacts } from './ui/funfact.js';
 import { SourcesDialog } from './ui/sources.js';
 import { MoonView } from './ui/moon.js';
+import { createHimlaklot } from './himlaklot.js';
 import { QrSheet } from './ui/qr-sheet.js';
 import { LineageSheet } from './ui/lineage-sheet.js';
 import { LayerMenu, loadViews } from './ui/layers.js';
@@ -48,6 +50,8 @@ import { Sheet } from './ui/sheet.js';
 import { ViewMenu } from './ui/viewmenu.js';
 import { ViewMode } from './ui/viewmode.js';
 import { createStore, toJSON, timeLock } from './state.js';
+import { visaProvMarkning, isProva } from './prova.js';
+import { startaAmnen } from './ui/amnen-kort.js';
 import { LayerRegistry } from './layers/registry.js';
 import { createSelection } from './controllers/selection.js';
 import { createOlderFinds } from './controllers/older-finds.js';
@@ -64,6 +68,7 @@ import { createPlaces } from './controllers/places.js';
 import { createRegion } from './controllers/region.js';
 import { createGround } from './controllers/ground.js';
 import { createAddress } from './controllers/address.js';
+import { createBack } from './controllers/back.js';
 import { createJumpBack } from './controllers/jump-back.js';
 import { createRestart } from './controllers/restart.js';
 import { createDomain } from './controllers/domain.js';
@@ -79,6 +84,9 @@ import { areaAt } from './area-lookup.js';
 // Jordens läge (#3778): den dolda förhandsvisningen ?geologi=1; jordens läge är i övrigt avstängt (GEOLOGIC_ENABLED i state.js)
 import { geologicPreview, mountGeologicPreview } from './geologic-preview.js';
 import { perspectiveCards } from './perspektiv.js';
+// Ämnen (#5054): modulen används av ämnesarket (spår 2B, bakom ?prova=amnen); importen håller den nåbar för validate-site tills dess.
+import { parseAmnen } from './amnen.js';
+export { parseAmnen }; // återexporteras så att importen inte tas bort som oanvänd
 
 const $ = id => document.getElementById(id);
 
@@ -181,6 +189,9 @@ async function start() {
     refresh: () => { app.compare?.invalidate(); app.refresh(); },
     // En symbol som laddas klart ritas in på lagerbilden (en omritning per bildruta räcker)
     refreshSoon: () => { app.compare?.invalidate(); cancelAnimationFrame(glyphRaf); glyphRaf = requestAnimationFrame(() => app.refresh()); },
+    // Grundkartan som ritas (#51): { row, slice } i jordens läge, null för dagens karta. Forntida kartor finns bara i provläget ?prova=jorden
+    earthMap: isProva('jorden'),
+    onBase: shown => { app.baseShown = shown; app.onBaseShown?.(shown); },
     showReligionFacts: id => app.showReligionFacts(id),
     showEmpireFacts: (...args) => app.showEmpireFacts(...args),
   };
@@ -223,6 +234,7 @@ async function start() {
     root: $('panel'), list: $('event-list'), filters: $('filters'), chips: $('panel-filters'), detail: $('detail'),
     sub: $('panel-sub'), count: $('panel-count'), toggle: $('btn-panel'), close: $('panel-close'), eventsToggle: $('btn-events'),
   }, data, { empireLegend: views?.empireLegend, uncertainty: views?.uncertainty, panel: views?.panel, tags: views?.tags });
+  visaProvMarkning($('year-segment')); // provläge på dev (#4458): inget utan ?prova= och bara i dev-bygget
   bindStatus($('screen-reader-status')); // statusraden för skärmläsare har en enda väg in (js/ui/status.js, #1419)
   const ff = new FunFacts({
     root: $('funfact'), text: $('ff-text'), events: $('ff-events'), review: $('ff-review'),
@@ -459,7 +471,7 @@ async function start() {
   app.justNu = createJustNu(app); // raden Just nu ersätter underrubriken i Fokus (#3466); ritas av omritningen nedan
   const render = createRender(app);
   Object.assign(app, { render, refresh: render.refresh, syncNameScale: render.syncNameScale, storyFor: render.storyFor });
-  // Flödesmotorn (#399): bara i provläget ?flodesprov=1, annars null och ingenting skapas (js/controllers/flow.js, docs/flodesmotor.md)
+  // Flödesmotorn (#399): prickarna på vägar med källbelagda siffror; flödesbilden skapas först när ett år har ett flöde (js/controllers/flow.js, docs/flodesmotor.md)
   app.flow = createFlow(app);
   // Jämför två tider (#248, steg 1 #3484, steg 3 #3485): knappen Jämför och provparametern ?jamfor=<år>. Gränssnittet och styrningen hämtas först vid
   // första trycket (eller med parametern), så att startsträckan för besökare är oförändrad; innan dess är app.compare null och render.js ritar inget extra
@@ -588,6 +600,7 @@ async function start() {
     const lift = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        if (app.liftAnimation?.()) return; // spelarens ruta ligger över arket, och klotet ska stå kvar ovanför den (#4901)
         const route = narrow.matches ? app.routeView?.liftPx() : null; // linjens klickruta ligger längst ner och går före faktarutans lyft (#3463)
         if (route != null) return globe.setViewLift(route);
         const st = narrow.matches && !$('detail').hidden ? detailSheet.state : null;
@@ -667,12 +680,15 @@ async function start() {
     return { lon: d.lon * px, lat: d.lat * px };
   };
   // Ett tryck som träffar både en händelsemedalj (med fingrets marginal) och en romb går till romben när den ligger närmare
+  // Romben inom sin träffyta vid punkten, annars null. Den går före ett landskort under den (#4129), som den går före en medalj.
+  const nearState = (ll, pointerType) => (ll && areas.enabled && !state.faded.has('areas')
+    ? nearestCapitalPoint(areas.activeStates, areas.year, ll.lon, ll.lat, flatMap.degPerPx(), hitPx(pointerType)) : null);
   flatMap.preferMapClick = (ll, markerPx, pointerType) => {
-    if (!ll || !areas.enabled || state.faded.has('areas')) return false;
-    const near = nearestCapitalPoint(areas.activeStates, areas.year, ll.lon, ll.lat, flatMap.degPerPx(), hitPx(pointerType));
+    const near = nearState(ll, pointerType);
     return !!near && near.px < markerPx;
   };
-  flatMap.empireAt = ll => !higherPriorityAreaAt(ll) && !app.places.canTapAt(ll) && app.empireAt(ll, flatTol('mouse'));
+  flatMap.stateAt = ll => !!nearState(ll, 'mouse');
+  flatMap.empireAt = ll => !higherPriorityAreaAt(ll) && (flatMap.stateAt(ll) || !app.places.canTapAt(ll)) && app.empireAt(ll, flatTol('mouse'));
   // Över en romb visar tipset statens namn och årtal, som titeln på globen (#2982); annars den vanliga tipsraden
   flatMap.onEmpireHover = (point, ll) => {
     const state = point && ll ? empireChoicesAt(ll, flatTol('mouse')).find(c => c.state) : null;
@@ -710,9 +726,11 @@ async function start() {
     if (footprintClick(ll)) return; // händelsens yta (#3461); ritas inte i platsens karta, så den tar inget klick där
     const rh = ll && religions.enabled && !state.faded.has('religions') && religions.active.length && religions.hitTest(ll.lon, ll.lat);
     if (rh) { showReligionPop(rh, ll, x, y); return; }
+    if (app.tryck) { app.tryck(ll, x, y, pointerType); return; } // ?prova=tryck (#4495)
     // sist: platsens kort (#1161). Platt vy har inget dubbeltryck som zoomar, men med finger väntar trycket ändå lite (#1978): kortet
     // som öppnas lägger sig annars över tryckpunkten innan webbläsaren har skickat sitt klick, som då träffar kortet
-    if (app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen')) return;
+    // En romb inom sin träffyta går före landskortet (#4129); ett tryck bredvid romben öppnar fortfarande kortet
+    if (!nearState(ll, pointerType) && app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen', x, y)) return;
     pickEmpireArea(ll, x, y, flatTol(pointerType));
   };
   globe.onClick = (x, y, pointerType) => {
@@ -733,8 +751,10 @@ async function start() {
       rh = ll && religions.hitTest(ll.lon, ll.lat);
       if (rh) showReligionPop(rh, ll, x, y);
     }
+    // Provläget ?prova=tryck (#4495) tar platsens och rikets plats: närmaste händelser i en bubbla
+    if (!hit && !rh && app.tryck) { app.tryck(ll, x, y, pointerType); return; }
     // Sist: platsens kort och rikets yta. Markörer, vägar, religioner och platser har företräde
-    if (!hit && !rh && !app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen')) pickEmpireArea(ll, x, y);
+    if (!hit && !rh && !app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen', x, y)) pickEmpireArea(ll, x, y);
   };
   // Riket på just den platsen (#194): rikenas gränser laddas vid det första klicket.
   // Ett senare klick vinner om laddningen hinner bli klar efter det.
@@ -788,6 +808,7 @@ async function start() {
   // popoverna; #3495 ersatte den handskrivna listan, som saknade Språk, Meny, Mer och Turer) och faktarutan, som inte är anmäld
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || flatMap.hidden) return;
+    if (e.defaultPrevented && isProva('platsruta')) return; // samma Escape lämnade nyss platsen (controllers/focus.js): Platt karta står kvar (#4767)
     const open = app.surfaces.anyOpen() || !$('detail').hidden;
     // Escape i turens kort avslutar turen (js/ui/tour.js), inte Platt vy
     if (open || $('app').classList.contains('panel-open') || $('tour-card').contains(document.activeElement)) return;
@@ -813,7 +834,7 @@ async function start() {
 
   // Menyerna uppe till höger och sidopanelen: en öppnad yta stänger sin grupp (js/surfaces.js, #894)
   const { surfaces } = app;
-  surfaces.register('panel', 'sidopanel', () => panel.setOpen(false), { isOpen: () => panel.root.classList.contains('open') });
+  surfaces.register('panel', 'sidopanel', () => panel.setOpen(false), { isOpen: () => panel.root.classList.contains('open'), backable: () => narrow.matches }); // Tillbaka stänger Samtidigt i smal skärm (#5099)
   const mapOpener = () => !$('flat-view').hidden ? $('flat-canvas') : $('globe-canvas');
   empireAreaPop.onClose = () => { empireAreaPop.hide(); mapOpener().focus({ preventScroll: true }); };
   surfaces.watch('empire-pop', $('empire-pop'), 'popover', () => empireAreaPop.hide(), { opener: mapOpener });
@@ -843,8 +864,9 @@ async function start() {
   // isOpen gör att lägena (Platt vy, Fokus, regionvyn) ser dem genom surfaces.anyOpen().
   const menu = (id, isOpen, close, button) => surfaces.register(id, 'meny', refocus => {
     if (!isOpen()) return;
+    const opener = id === 'focus' ? app.focusMenu.opener : $(button); // listan kan ha öppnats med knappen Länder (#4767)
     close();
-    if (refocus) $(button).focus({ preventScroll: true });
+    if (refocus) opener.focus({ preventScroll: true });
   }, { isOpen, central: true });
   menu('layers', () => !$('layer-menu').hidden, () => layers.close(), 'btn-layers');
   menu('focus', () => !$('focus-menu').hidden, () => app.focusMenu.close(), 'btn-focus');
@@ -865,7 +887,8 @@ async function start() {
   app.focusMenu.searchEvents = q => {
     // Globala händelser (#3386) går att söka; platsen är då Hela jorden
     eventIndex ??= buildIndex({ events: [...data.events, ...data.globalEvents] }, { t, visible: isVisibleReview }).filter(it => it.type === 'event');
-    return searchIndex(eventIndex, q, 30).map(it => ({
+    const ar = arUrFraga(q); // ett årtal ger händelserna som täcker året (#5099)
+    return (ar !== null ? traffarPaAr(eventIndex, ar, 30) : searchIndex(eventIndex, q, 30)).map(it => ({
       key: `event:${it.id}`, label: it.title, from: it.start, to: it.end,
       sub: [formatEventTime(it.ref), it.place || (isGlobal(it.ref) ? ui('global.place') : '')].filter(Boolean).join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
     }));
@@ -904,7 +927,10 @@ async function start() {
     const path = route.legs.flatMap(leg => leg.path), mid = path[Math.floor(path.length / 2)];
     if (mid) { globe.flyTo(mid[1], mid[0]); flatMap.reveal(mid[1], mid[0]); }
     // Rutan öppnas när linjen har ritats för det nya året; ritas den för tidigt döljer omritningen den, eftersom vägen då inte syns än
-    requestAnimationFrame(() => requestAnimationFrame(() => routePop.show({ route, leg: route.legs[0] }, innerWidth / 2, innerHeight / 2)));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      routePop.show({ route, leg: route.legs[0] }, innerWidth / 2, innerHeight / 2);
+      app.routeView.focusPop(); // tangentbord och skärmläsare (#3621)
+    }));
   };
   const follow = app.focusMenu.onPick;
   app.focusMenu.onPick = key => {
@@ -920,9 +946,20 @@ async function start() {
     app.select(e.id, false);
   };
 
+  // Ämnena, spår 2C (#5056): hemvy, källa på kortet, Sök som följer ämnet, Spela ämne. Bara ?prova=amnen
+  if (isProva('amnen')) {
+    startaAmnen({
+      app, $, data, ff, panel, focusMenu: app.focusMenu, timeline, globe, shared: sharedStart, buildIndex, visible: isVisibleReview,
+      beskriv: e => [formatEventTime(e), t(e.place) || (isGlobal(e) ? ui('global.place') : '')].filter(Boolean).join(' · '),
+      farg: e => CAT[e.category]?.color ?? 'var(--brass)',
+      visaHandelse: e => app.focusMenu.onPick(`event:${e.id}`),
+    }).catch(err => console.error(err));
+  }
+
   labels.start();
 
   $('loading').hidden = true;
+  window.hgStartKlar?.();
   // Hjälpen öppnas bara från knappen Hjälp (#245, #527).
   let intro = null;
   const help = new Help({
@@ -974,6 +1011,11 @@ async function start() {
   };
   // Besökarnas förslag (docs/feedback.md): från Hjälp och från faktarutans "Rapportera faktafel"
   const feedback = new Feedback($('feedback'));
+  $('help-symbols').addEventListener('click', () => { // hela symbolförklaringen finns i Lager (#4460)
+    help.close(false); layers.open();
+    const sect = $('layer-symbols'), head = sect.querySelector('summary');
+    sect.open = true; head.focus({ preventScroll: true }); head.scrollIntoView({ block: 'nearest' });
+  });
   $('help-feedback').addEventListener('click', () => { help.close(false); feedback.open({ opener: $('btn-help') }); });
   $('btn-feedback').addEventListener('click', () => feedback.open({ opener: $('btn-feedback') })); // Skicka förslag i Meny, under Dela (#1575, #4261, namnet #4355)
   sources.onFeedback = () => { sources.hide(); feedback.open({ opener: $('btn-sources') }); }; // och i raden om projektet i Om källorna
@@ -1019,6 +1061,7 @@ async function start() {
 
   // Frivillig introduktion (#363, #516): startas från Utforska och sätter bara då introduktionens år.
   let introFrom = null;
+  const introStory = [...(toursData.entries ?? []), ...(toursData.tours ?? [])].find(x => x.id === 'tre-platser-1325' && x.title) ?? null; // berättelsen i Välj en väg (#4463)
   intro = new Intro({
     root: $('intro'), close: $('intro-close'), progress: $('intro-progress'), title: $('intro-title'), content: $('intro-content'),
     back: $('intro-back'), next: $('intro-next'),
@@ -1036,7 +1079,13 @@ async function start() {
     },
     onExplore: () => $('track').focus({ preventScroll: true }),
     onFollow: () => $('btn-focus').click(),
-    onTask: () => $('track').focus({ preventScroll: true }),
+    // Välj en väg (#4463): bara i provläget ?prova=overraska
+    ...(isProva('overraska') && {
+      onSurprise: () => app.overraska?.slumpa(),
+      story: introStory && { title: introStory.title, start: () => app.tour?.open(introStory.id, $('btn-intro')) },
+    }),
+    // Gör ett uppdrag öppnar standarduppdraget (#4608); går det inte (lektion, inga uppdrag) får tidslinjen fokus
+    onTask: () => { if (!app.hunt?.start(null, $('more-toggle'))) $('track').focus({ preventScroll: true }); },
     fallbackFocus: () => $('more-toggle'),
   });
   app.restart = createRestart(app, { jumpBack, startYear: homeYear }); // Börja om från början i Meny (#3501; knappen i raden Just nu är borttagen, #4363)
@@ -1050,20 +1099,6 @@ async function start() {
     root: $('borja-har'), closeBtn: $('borja-har-close'), introLink: $('borja-har-intro'), introBtn: introButton,
     anchors: [$('funfact'), $('ff-tab')], app: $('app'), surfaces: app.surfaces, shared: sharedStart,
   });
-
-  // Engångstips vid tidslinjen (#996): visas tills besökaren har rört tidslinjen eller stängt det, sedan aldrig igen
-  const yearTip = $('year-tip');
-  const tipSeen = () => { try { return localStorage.getItem('hg-year-tip') === '1'; } catch { return false; } };
-  const dismissTip = () => {
-    yearTip.hidden = true;
-    try { localStorage.setItem('hg-year-tip', '1'); } catch { /* utan lagring: tipset visas igen nästa gång */ }
-  };
-  if (!tipSeen()) {
-    yearTip.hidden = false;
-    $('track').addEventListener('pointerdown', dismissTip, { once: true, capture: true }); // före markeringarnas egen stopPropagation
-    $('track').addEventListener('keydown', dismissTip, { once: true });
-    $('year-tip-close').addEventListener('click', dismissTip);
-  }
 
   // Teckenförklaringen under tidslinjen (#1003): öppen som standard, och valet att fälla ihop den sparas
   const tLegend = $('timeline-legend');
@@ -1080,6 +1115,9 @@ async function start() {
     verdict: $('quiz-verdict'), funfact: $('quiz-funfact'), sources: $('quiz-sources'), next: $('quiz-next'),
     title: $('quiz-title'), origin: $('quiz-origin'),
   }, data, { fallbackFocus: () => $('more-toggle') });
+
+  // Tidsresenären (#472) har en egen sida, spel.html, som bara finns på dev; den gamla provadressen leder dit (#4458)
+  if (isProva('resa')) location.replace(`spel.html${location.search.includes('lang=') ? `?lang=${new URLSearchParams(location.search).get('lang')}` : ''}`);
 
   // Samtidighetsjakten (#741): ett elevuppdrag, startas från För lärare (#1575). Knappen i faktarutan finns bara medan jakten pågår.
   const refreshDetail = () => { if (panel.selectedId && !$('detail').hidden) panel.showDetail(data.byId[panel.selectedId]); };
@@ -1142,6 +1180,15 @@ async function start() {
     root: $('teacher'), button: $('btn-teacher'), close: $('teacher-close'), list: $('teacher-lessons'), empty: $('teacher-lessons-empty'),
     quizBtn: $('teacher-quiz'), quizRow: $('teacher-quiz-row'), dailyBtn: $('teacher-daily'), dailyRow: $('teacher-daily-row'), huntBtn: $('teacher-hunt'), linkStatus: $('teacher-link-status'), huntRow: $('teacher-hunt-row'), presentationBtn: $('teacher-presentation'), presentationRow: $('teacher-presentation-row'),
   }, { tour, quiz, hunt, presentation, narrow, get lesson() { return app.lesson; } });
+  // Förhistorien (#1102): raden om åldrar i faktarutan leder till kortet. I en lektion är För lärare dolt (#885), och då finns ingen knapp
+  panel.canOpenTeacher = () => !app.lesson?.active;
+  panel.onTeacherPrehistory = opener => {
+    teacher.open(false, opener);
+    const box = $('teacher-prehistory');
+    box.open = true;
+    box.querySelector('summary').focus({ preventScroll: true });
+    box.scrollIntoView({ block: 'start' });
+  };
   $('help-teacher').addEventListener('click', () => { help.close(false); teacher.open(true); });
   // Berättelseläget (#247): krigets första kort får "Följ berättelsen" när en tur berättar om kriget
   panel.tourFor = id => { const x = tour.forWar(id); return x && { id: x.id, label: tour.storyLabel(x) }; };
@@ -1190,7 +1237,7 @@ async function start() {
   new ForgetSettings({ button: $('settings-forget'), box: $('settings-forget-confirm'), yes: $('settings-forget-yes'), no: $('settings-forget-no'), surfaces });
   surfaces.watch('about', $('about'), 'dialog', refocus => aboutCard.close(refocus !== false), { opener: $('btn-about') });
   surfaces.watch('privacy', $('privacy'), 'dialog', refocus => privacyCard.close(refocus !== false), { opener: () => (privacyCard.opener?.isConnected ? privacyCard.opener : $('btn-about')) });
-  surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: $('btn-teacher') });
+  surfaces.watch('teacher', $('teacher'), 'dialog', refocus => teacher.close(refocus !== false), { opener: () => (teacher.opener?.isConnected ? teacher.opener : $('btn-teacher')) });
   // Källor: knappen är den som öppnade dialogen (sources.returnTo, till exempel Om källorna i ett kort), annars Om källorna i Mer, så att
   // ett kort som dialogen öppnades ifrån står kvar under den (#3522)
   surfaces.watch('sources', $('sources-dialog'), 'dialog', refocus => sources.hide(refocus !== false), { opener: () => (sources.returnTo?.isConnected ? sources.returnTo : $('btn-sources')) });
@@ -1226,6 +1273,7 @@ async function start() {
   const moon = new MoonView({ root: $('moon-dialog'), title: $('moon-title'), body: $('moon-body'), back: $('moon-back'), live: $('moon-live'), app: $('app') }, data);
   const moonButton = () => $('detail').querySelector('[data-moon]');
   panel.moonFor = e => spaceFor(e.id); // en himlakropp i taget per händelse: månen eller Mars (#3738)
+  createHimlaklot(app, moon); // himlakroppen som klot i dialogen (#4685, standard sedan #4692)
   // Byter eller stängs faktarutan medan månvyn är öppen (Bakåt och Framåt, en länk), stängs månvyn utan att flytta fokus
   const detailChanged = panel.onDetailChange;
   panel.onDetailChange = open => {
@@ -1241,7 +1289,7 @@ async function start() {
     if ($('detail').hidden || $('detail').dataset.eventId !== e.id) return;
     moon.open({ event: e, item, map, year: timeline.year, opener: moonButton, journey });
   };
-  surfaces.watch('qr', $('qr-dialog'), 'dialog', refocus => app.qr.close(refocus !== false), { opener: () => app.qr.opener });
+  surfaces.watch('qr', $('qr-dialog'), 'dialog', refocus => app.qr?.close(refocus !== false), { opener: () => app.qr?.opener });
   surfaces.watch('moon', $('moon-dialog'), 'dialog', refocus => moon.close(refocus !== false), { opener: moonButton });
   // Släktträdet (#3782): Visa släktträd i Kortfattat öppnar ett eget ark; en följbar gren börjar följa riket eller landet, med knappen
   // Tillbaka till {rike} i fokusraden (origin, #1713). Faktarutan göms medan arket är öppet (lineage-open), som för månvyn.
@@ -1297,12 +1345,124 @@ async function start() {
   app.linkNotice = createLinkNotice(app); // raden om en trasig länk (#1324); adressen fyller i den
   createDomain(app); // domänvakten (#3779): jordens läge stänger av det som hör till människans år; före adressen, som kan byta domän
   createOlderFinds(app);
+  app.back = createBack({ surfaces: app.surfaces }); // Tillbaka stänger översta ytan (#5074); adressen frågar den först i popstate
   const address = createAddress(app);
   app.address = address;
   await address.start();
-  // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas
-  if (geologicPreview(location.search)) {
-    try { await mountGeologicPreview({ store, host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
+  // Provläget Överraska mig (#4459): bara med ?prova=overraska i dev-bygget; annars hämtas inte ens modulen
+  if (isProva('overraska') || isProva('gissa')) {
+    try { app.overraska = await (await import('./overraska.js')).createOverraska(app, { gissa: isProva('gissa'), baraGissa: !isProva('overraska'), iAdressen: new URLSearchParams(location.search).has('prova') }); app.overraska.oppnaLank(); }
+    catch (err) { console.error('Provläget Överraska mig kunde inte startas', err); }
+  }
+  // Provläget Globen svarar (#4456 paket 3): bara med ?prova=svarar i dev-bygget
+  if (isProva('svarar')) {
+    try { (await import('./svarar.js')).createSvarar(app); }
+    catch (err) { console.error('Provläget Globen svarar kunde inte startas', err); }
+  }
+  // Provläget Medaljer med trådar (#4456 skiss A): bara med ?prova=medaljer i dev-bygget
+  if (isProva('medaljer')) {
+    try { (await import('./medaljer.js')).createMedaljer(app); }
+    catch (err) { console.error('Provläget Medaljer kunde inte startas', err); }
+  }
+  // Provläget Musik (#4723): bara med ?prova=musik i dev-bygget. Figurerna för stycken visas också utan ?prova=figurer
+  let musik = null;
+  if (isProva('musik')) {
+    try { musik = await (await import('./musik.js')).createMusik(app); }
+    catch (err) { console.error('Provläget Musik kunde inte startas', err); }
+  }
+  // Provläget 3D-figurer (#4494): bara med ?prova=figurer (eller ?prova=musik, då bara musikens figurer) i dev-bygget
+  if (isProva('figurer') || musik) {
+    try { (await import('./figurer.js')).createFigurer(app, { bara: isProva('figurer') ? null : musik }); app.refresh(); }
+    catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
+  }
+  // Väsen (#5019): figurer ur folktro och sägner som står på klotet. Bara med ?prova=vasen i dev-bygget
+  if (isProva('vasen')) {
+    try { await (await import('./vasen.js')).createVasen(app); }
+    catch (err) { console.error('Provläget Väsen kunde inte startas', err); }
+  }
+  // Myten och källorna (#4977): samling, jämförelse med historiska bilder och en bild i faktarutan. Bara med ?prova=missforstand i dev-bygget
+  if (isProva('missforstand')) {
+    try { await (await import('./myten-och-kallorna.js')).createMytenOchKallorna(app); }
+    catch (err) { console.error('Provläget Myten och källorna kunde inte startas', err); }
+  }
+  // Platsrutan (#4767): ett tryck på kartan visar riket då och platsen i dag i stället för att öppna platsen. Av som standard
+  if (isProva('platsruta')) {
+    try {
+      (await import('./platsruta.js')).createPlatsruta(app, {
+        rikenVid: (ll, pointerType) => (!areas.enabled || state.faded.has('areas') ? null : empireChoicesAt(ll, flatMap.hidden ? null : flatTol(pointerType))), visaRike: val => showEmpireChoice(val, true),
+      });
+    } catch (err) { console.error('Platsrutan kunde inte startas', err); }
+    app.places.rutaKlar(); // tryck som kom innan rutan var laddad
+  }
+  // Länder (#4767): en egen knapp i menyn Visa till listan med länder och regioner. Av som standard
+  if (isProva('lander')) {
+    try { (await import('./lander.js')).createLander(app); }
+    catch (err) { console.error('Knappen Länder kunde inte startas', err); }
+  }
+  // Provläget Tryck var som helst (#4495): bara med ?prova=tryck i dev-bygget
+  if (isProva('tryck')) {
+    try { (await import('./tryck.js')).createTryck(app); }
+    catch (err) { console.error('Provläget Tryck var som helst kunde inte startas', err); }
+  }
+  // Ämnesarket (#5055, storstädningen k1): bara med ?prova=amnen i dev-bygget; annars hämtas inte ens modulen
+  if (isProva('amnen')) {
+    try { app.amnen = await (await import('./amnen-ark.js')).createAmnenArk(app); }
+    catch (err) { console.error('Ämnesarket kunde inte startas', err); }
+  }
+  // Provläget Ditt år (#4496): bara med ?prova=dittar i dev-bygget
+  if (isProva('dittar')) {
+    try { (await import('./dittar.js')).createDittAr(app); }
+    catch (err) { console.error('Provläget Ditt år kunde inte startas', err); }
+  }
+  // Provläget Spela ett par (#4224): bara med ?prova=par i dev-bygget
+  if (isProva('platt')) {
+    try { (await import('./platt-prov.js')).createPlattProv(app); } catch (err) { console.warn('Provet platt kunde inte laddas', err); }
+  }
+  if (isProva('par')) {
+    try { (await import('./spela-par.js')).createSpelaPar(app); }
+    catch (err) { console.error('Provläget Spela ett par kunde inte startas', err); }
+  }
+  // Provläget Relief (#4966): bara med ?prova=relief i dev-bygget. Väntas inte in, så att bergen hämtas vid sidan om starten
+  if (isProva('relief')) {
+    import('./prov-relief.js').then(m => m.createRelief(app)).catch(err => console.error('Provläget Relief kunde inte startas', err));
+  }
+  // Provläget Animationer (#4739): bara med ?prova=animationer i dev-bygget
+  if (isProva('animationer')) {
+    try { await (await import('./animationer.js')).createAnimationer(app); }
+    catch (err) { console.error('Provläget Animationer kunde inte startas', err); }
+  }
+  // Rymdobjekt i rörelse (#60, #4670): på som standard, av med valet i Lager. Väntas inte in, så att resten av starten inte fördröjs.
+  import('./rymden.js').then(m => m.createRymden(app)).catch(err => console.error('Rymdobjekten kunde inte startas', err))
+    .then(() => import('./uppskjutning.js')).then(m => m.createUppskjutning(app)) // raketen vid uppskjutningen (#454), samma val i Lager
+    .catch(err => console.error('Uppskjutningarna kunde inte startas', err));
+  // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas.
+  // Provläget Jordens historia (#397, #51): ?prova=jorden i dev-bygget öppnar samma läge, med forntida kartor och start vid Pangea
+  if (geologicPreview(location.search) || isProva('jorden')) {
+    try { await mountGeologicPreview({ store, app, prova: isProva('jorden'), openSources: ids => sources.open(() => ids, 'tour'), host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
+  }
+  // Provläget Källkritisk karta (#365): bara med ?prova=kallkritik i dev-bygget
+  if (isProva('kallkritik')) {
+    try { (await import('./kallkritik.js')).createKallkritik(app); }
+    catch (err) { console.error('Provläget Källkritisk karta kunde inte startas', err); }
+  }
+  // Provläget Språklabbet (#4200): bara med ?prova=sprakbord i dev-bygget
+  if (isProva('sprakbord')) {
+    try { await (await import('./sprakbord.js')).createSprakbord(app); }
+    catch (err) { console.error('Provläget Språklabbet kunde inte startas', err); }
+  }
+  // Språkens historia (#4725): en knapp bredvid Månen som klot i Lager. Modulen och datan hämtas först när man trycker
+  let sprakhistoria = null;
+  const oppnaSprakhistoria = async () => {
+    try { (await (sprakhistoria ??= import('./sprakhistoria.js').then(m => m.createSprakhistoria(app)))).oppna(); }
+    catch (err) { sprakhistoria = null; console.error('Språkens historia kunde inte öppnas', err); }
+  };
+  const sprakKnapp = Object.assign(document.createElement('button'), { type: 'button', id: 'sprak-oppna', className: 'link-btn', textContent: ui('prova.sprak.heading'), onclick: oppnaSprakhistoria });
+  document.querySelector('.klot-oppnare')?.append(sprakKnapp);
+  if (isProva('sprakhistoria')) await oppnaSprakhistoria(); // länken från provet öppnar läget direkt
+  // Provläget Skojspråk (#1166): bara med ?prova=latin i dev-bygget
+  if (isProva('latin')) {
+    try { await (await import('./skojlatin.js')).createSkojlatin(); }
+    catch (err) { console.error('Provläget Skojspråk kunde inte startas', err); }
   }
   // Språkbytet (#3410) laddar om sidan: Platt karta, som adressen inte bär, öppnas igen (Upptäcktsresor står i adressens l=)
   if (takeReturnView()?.flat) app.viewMode.setSurface('flat');
@@ -1419,5 +1579,6 @@ for (const type of ['gesturestart', 'gesturechange']) {
 
 start().catch(err => {
   console.error(err);
-  $('loading').textContent = `Globen kunde inte starta: ${err.message}`;
+  // Ett begripligt, översatt besked med Försök igen (#5050, F-12); det tekniska felet står bara i konsolen
+  window.hgStartFel?.('data');
 });
