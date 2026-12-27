@@ -333,11 +333,11 @@
           "fr": "Quelles sont les incertitudes ?"
         },
         "text": {
-          "sv": "Enbart mellanfotsbenet räckte inte för att avgöra vilken art det tillhörde.",
-          "en": "The foot bone alone was not enough to identify the species.",
-          "de": "Der Mittelfußknochen allein reichte zur Artbestimmung nicht aus.",
-          "es": "El metatarsiano por sí solo no bastaba para identificar la especie.",
-          "fr": "Le métatarsien seul ne suffisait pas à identifier l’espèce."
+          "sv": "Enbart mellanfotsbenet räckte inte för att avgöra vilken art det tillhörde. Åldern 67 000 år är en lägsta ålder, inte ett exakt år.",
+          "en": "The foot bone alone was not enough to identify the species. The age of 67,000 years is a minimum age, not an exact year.",
+          "de": "Der Mittelfußknochen allein reichte zur Artbestimmung nicht aus. Das Alter von 67.000 Jahren ist ein Mindestalter, kein exaktes Jahr.",
+          "es": "El metatarsiano por sí solo no bastaba para identificar la especie. La edad de 67 000 años es una edad mínima, no un año exacto.",
+          "fr": "Le métatarsien seul ne suffisait pas à identifier l’espèce. L’âge de 67 000 ans est un âge minimal, et non une année exacte."
         }
       },
       "image": null,
@@ -463,11 +463,11 @@
         "fr": "Le visage et les dents ressemblent à ceux des humains actuels."
       },
       "dating": {
-        "sv": "Fynden är omkring 300 000 år gamla.",
-        "en": "The finds are about 300,000 years old.",
-        "de": "Die Funde sind etwa 300.000 Jahre alt.",
-        "es": "Los restos tienen unos 300 000 años.",
-        "fr": "Les vestiges datent d’environ 300 000 ans."
+        "sv": "Fynden är omkring 300 000 år gamla; Richter m.fl. 2017 anger 315 ± 34 tusen år (termoluminiscens).",
+        "en": "The finds are about 300,000 years old; Richter et al. 2017 give 315 ± 34 thousand years (thermoluminescence).",
+        "de": "Die Funde sind etwa 300.000 Jahre alt; Richter u. a. 2017 nennen 315 ± 34 Tausend Jahre (Thermolumineszenz).",
+        "es": "Los restos tienen unos 300 000 años; Richter et al. 2017 dan 315 ± 34 miles de años (termoluminiscencia).",
+        "fr": "Les vestiges datent d’environ 300 000 ans ; Richter et al. 2017 donnent 315 ± 34 milliers d’années (thermoluminescence)."
       },
       "note": {
         "kind": "single-source",
@@ -502,7 +502,8 @@
         "source": "commons-irhoud-1-nmnh"
       },
       "sources": [
-        "harvati-2022-homo-mlp"
+        "harvati-2022-homo-mlp",
+        "richter-2017-jebel-irhoud"
       ],
       "review": "source-checked",
       "size": {
@@ -575,11 +576,11 @@
           "fr": "Une source"
         },
         "text": {
-          "sv": "Dateringen av lagret är preliminär.",
-          "en": "The dating of the layer is preliminary.",
-          "de": "Die Datierung der Schicht ist vorläufig.",
-          "es": "La datación del estrato es provisional.",
-          "fr": "La datation de la couche est provisoire."
+          "sv": "Dateringen av lagret är preliminär. Posten visar ett enda sent fyndlager i Zagros, inte neandertalarnas hela tid.",
+          "en": "The dating of the layer is preliminary. The entry shows a single late find layer in the Zagros, not the whole time of the Neanderthals.",
+          "de": "Die Datierung der Schicht ist vorläufig. Der Eintrag zeigt eine einzelne späte Fundschicht im Zagros, nicht die ganze Zeit der Neandertaler.",
+          "es": "La datación del estrato es provisional. La entrada muestra un único estrato tardío de los Zagros, no toda la época de los neandertales.",
+          "fr": "La datation de la couche est provisoire. L’entrée montre une seule couche tardive dans le Zagros, et non toute l’époque des Néandertaliens."
         }
       },
       "image": null,
@@ -641,11 +642,11 @@
         "fr": "Une incisive supérieure a été découverte dans la grotte."
       },
       "dating": {
-        "sv": "Sedimentet kring tanden är omkring 55 000–52 000 år gammalt.",
-        "en": "The sediment around the tooth is about 55,000–52,000 years old.",
-        "de": "Das Sediment um den Zahn ist etwa 55.000 bis 52.000 Jahre alt.",
-        "es": "El sedimento que rodeaba el diente tiene entre 55 000 y 52 000 años aproximadamente.",
-        "fr": "Le sédiment autour de la dent date d’environ 55 000 à 52 000 ans."
+        "sv": "Sedimentet kring tanden är omkring 55 000–52 000 år gammalt (OSL: 54 ± 5 och 55 ± 5 tusen år; spannet är satt försiktigt eftersom tanden kan ha sjunkit nedåt i sedimentet).",
+        "en": "The sediment around the tooth is about 55,000–52,000 years old (OSL: 54 ± 5 and 55 ± 5 thousand years; the range is set cautiously because the tooth may have moved downward in the sediment).",
+        "de": "Das Sediment um den Zahn ist etwa 55.000 bis 52.000 Jahre alt (OSL: 54 ± 5 und 55 ± 5 Tausend Jahre; die Spanne ist vorsichtig gesetzt, weil der Zahn im Sediment nach unten gewandert sein kann).",
+        "es": "El sedimento que rodeaba el diente tiene entre 55 000 y 52 000 años aproximadamente (OSL: 54 ± 5 y 55 ± 5 miles de años; el intervalo es prudente porque el diente pudo desplazarse hacia abajo en el sedimento).",
+        "fr": "Le sédiment autour de la dent date d’environ 55 000 à 52 000 ans (OSL : 54 ± 5 et 55 ± 5 milliers d’années ; la fourchette est prudente, car la dent a pu descendre dans le sédiment)."
       },
       "note": {
         "kind": "single-source",
