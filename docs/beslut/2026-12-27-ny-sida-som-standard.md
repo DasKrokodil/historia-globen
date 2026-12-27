@@ -13,4 +13,4 @@ DasKrokodil valde k1 och mellanreleasen 2026-12-26 (ordagrant i #4572, kommentar
 - Konceptet k1 låter figurer och animationer vara scener i vanliga sajten: de är på. Väsen, musik och relief har ingen plats i konceptet: de är val i Lager, **av vid start** (ett sparat val gäller före). Ingen ny text.
 
 ## Webbläsarsviten
-Känt röd med ämnesvyn som standard (inventering: `docs/storstadning/fas5/etapp4-inventering.md`, 241 av 575 kontroller); inte omskriven här, överlämning i #5123. Enhetsproven, bygget och validate-site är gröna.
+Känt röd med ämnesvyn som standard (gamla kontroller kan köras mot gamla läget med `VY=dagens node tests/webblasare.mjs <port>`) (inventering: `docs/storstadning/fas5/etapp4-inventering.md`, 241 av 575 kontroller); inte omskriven här, överlämning i #5123. Enhetsproven, bygget och validate-site är gröna.
