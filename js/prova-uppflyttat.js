@@ -9,7 +9,7 @@ export const UPPFLYTTADE = {
   // figurer
   figurer: true,
   // vasen
-  vasen: false,
+  vasen: true,
   // musik
   musik: false,
   // relief
