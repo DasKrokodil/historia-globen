@@ -3,6 +3,7 @@
 // vilka händelser, fun facts, riken, religioner, kartlager och bilder som pekar på varje källa.
 import { t, settings, loadReligions, loadForSources, spaceKey } from '../model.js';
 import { LANG, ui } from '../i18n.js';
+import { makeLicenseText } from '../license-text.js';
 import { releaseNotes } from '../release-notes.js';
 import { imageRows } from '../layers/images.js';
 import { FIRST_ROWS, nextLimit, visibleRows, progress, formatCount, totalText } from './sources-batches.js';
@@ -11,6 +12,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 // Sökningen bryr sig inte om stora bokstäver eller accenter (å, ä, ö räknas som a, a, o)
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const nf = n => formatCount(n, LANG);
+/** Licensrad på valt språk (#5078): fasta fraser översätts, koder och egennamn står kvar. */
+const licText = makeLicenseText(key => ui(key), LANG === 'sv');
 const short = (s, n = 70) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 
 const GROUPS = [
@@ -431,12 +434,12 @@ export class SourcesDialog {
         // och "Används för" visar bara de uppgifterna.
         const uses = g.uses.get(s.id).filter(u => !status || u.review === status.review).map(u => u.label);
         if (status && !uses.length) continue;
-        const srcHit = !q || groupHit || [s.title, s.id, s.license].some(x => norm(x).includes(q));
+        const srcHit = !q || groupHit || [s.title, s.id, s.license, licText(s.license)].some(x => norm(x).includes(q));
         const useHits = q ? uses.filter(u => norm(u).includes(q)) : [];
         if (!srcHit && !useHits.length) continue;
         rows.push(() => `<tr>
           <td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${usedBy(uses, srcHit ? null : useHits)}</td>
-          <td>${esc(s.license)}</td>
+          <td>${esc(licText(s.license))}</td>
           <td class="num">${esc(s.checked)}</td>
         </tr>`);
       }
@@ -528,7 +531,7 @@ function imageRow({ event: e, image: im }, byId, q, groupHit) {
   const kind = kindOf(im.kind);
   const src = im.source ? byId.get(im.source) ?? null : null;
   if (q && !groupHit) {
-    const hay = [t(e.title), kind.label, kind.one, im.style, im.credit, im.license, im.caption ? t(im.caption) : '', im.prompt, src?.title, im.placeholder ? ui('sources.placeholder') : '', e.id];
+    const hay = [t(e.title), kind.label, kind.one, im.style, im.credit, im.license, licText(im.license), im.caption ? t(im.caption) : '', im.prompt, src?.title, im.placeholder ? ui('sources.placeholder') : '', e.id];
     if (!hay.some(x => norm(x).includes(q))) return null;
   }
   return () => {
@@ -538,7 +541,7 @@ function imageRow({ event: e, image: im }, byId, q, groupHit) {
     <td>${esc(t(e.title))}${im.placeholder ? ` <span class="src-ph">${esc(ui('sources.placeholder'))}</span>` : ''}${prompt}</td>
     <td>${esc(kind.label)}${im.kind === 'illustration' ? `<div class="used-by">${esc(ui('sources.notHistorical'))}</div>` : ''}</td>
     <td>${creditHtml}</td>
-    <td>${esc(im.license || '–')}</td>
+    <td>${esc(licText(im.license) || '–')}</td>
   </tr>`;
   };
 }
