@@ -2863,6 +2863,25 @@ async function run(browser, vp) {
 
   // Menyn över en öppen Samtidigt-panel (#887): knapparna i Meny ska ta emot klicket, inte panelen.
   // isVisible() räcker inte, så vi mäter vad som ligger överst mitt på knappen.
+  await check('Standardvyn (#5099): Tillbaka stänger sidopanelen och ångrar inte året', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      if (tp.viewportSize().width > 760) return; // i bred skärm står Samtidigt öppen från start och har ingen Tillbaka-post (beslutet 2026-12-27)
+      await tp.goto(`${BASE}?lang=sv#y=1325`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      await tp.locator('.step[data-step="1"]').click();
+      await tp.waitForFunction(() => location.hash.includes('y=1326'), null, { timeout: T.step });
+      await tp.evaluate(() => document.getElementById('btn-panel').click());
+      await tp.waitForFunction(() => document.getElementById('btn-panel').getAttribute('aria-expanded') === 'true', null, { timeout: T.step });
+      await tp.goBack();
+      await tp.waitForFunction(() => document.getElementById('btn-panel').getAttribute('aria-expanded') !== 'true', null, { timeout: T.step });
+      await tp.waitForTimeout(400);
+      const hash = await tp.evaluate(() => location.hash);
+      if (!hash.includes('y=1326')) throw new Error(`Tillbaka ångrade året: ${hash}`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Meny ligger över en öppen Samtidigt-panel (#887)', async () => {
     try {
       if (await page.isHidden('#panel')) await page.click('#btn-panel');
@@ -3114,22 +3133,23 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Standardvyn (#5099): Tillbaka stänger sidopanelen och ångrar inte året', async () => {
+  await check('Storstädning 1E (#5108): krigets kapitelnamn sätter titeln inom citattecken på tyska, och en adress med l= startar utan Rymdobjekt i rörelse utan att spara valet', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
-      if (tp.viewportSize().width > 760) return; // i bred skärm står Samtidigt öppen från start och har ingen Tillbaka-post (beslutet 2026-12-27)
-      await tp.goto(`${BASE}?lang=sv#y=1325`, { waitUntil: 'domcontentloaded' });
+      await tp.goto(`${BASE}?lang=de#y=-200&f=war:puniska-krigen`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
-      await tp.waitForTimeout(1500);
-      await tp.locator('.step[data-step="1"]').click();
-      await tp.waitForFunction(() => location.hash.includes('y=1326'), null, { timeout: T.step });
-      await tp.evaluate(() => document.getElementById('btn-panel').click());
-      await tp.waitForFunction(() => document.getElementById('btn-panel').getAttribute('aria-expanded') === 'true', null, { timeout: T.step });
-      await tp.goBack();
-      await tp.waitForFunction(() => document.getElementById('btn-panel').getAttribute('aria-expanded') !== 'true', null, { timeout: T.step });
-      await tp.waitForTimeout(400);
-      const hash = await tp.evaluate(() => location.hash);
-      if (!hash.includes('y=1326')) throw new Error(`Tillbaka ångrade året: ${hash}`);
+      await tp.waitForTimeout(2500);
+      const band = await tp.evaluate(() => [...document.querySelectorAll('[title^="Bis „"],[aria-label^="Bis „"],[title^="Bis die"],[title^="Bis Die"]')].map(e => e.getAttribute('title') || e.getAttribute('aria-label')));
+      if (!band.length) throw new Error('inga kapitelnamn med „Bis“ hittades');
+      const fel = band.filter(s => !/^Bis „[^“]+“/.test(s));
+      if (fel.length) throw new Error(`kapitelnamn utan citattecken: ${fel.slice(0, 2).join(' | ')}`);
+      await tp.goto('about:blank');
+      await tp.goto(`${BASE}#y=2000&l=`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(2500);
+      const rymd = await tp.evaluate(() => ({ antal: document.getElementById('globe-canvas').dataset.rymdobjekt, ruta: document.getElementById('rymd-val')?.checked, sparat: localStorage.getItem('hg-rymdobjekt') }));
+      if (rymd.antal !== '0' || rymd.ruta) throw new Error(`Rymdobjekt står på med l=: ${JSON.stringify(rymd)}`);
+      if (rymd.sparat === '0') throw new Error('valet sparades av adressen');
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });

@@ -33,6 +33,8 @@ export async function createRymden(app) {
   $('labels').before(skyltar); // före markörerna: händelserna ligger överst och får trycket
   let aktiva = [], tid = 0, forra = null, stoppad = false, pxNu = 0, pa = true;
   try { pa = localStorage.getItem(NYCKEL) !== '0'; } catch { /* utan lagring */ }
+  // En adress med tom lagerlista (`l=`) betyder "inga lager": då står Rymdobjekt av vid starten utan att valet sparas (#5108, F-10).
+  if (new URLSearchParams(location.hash.slice(1)).get('l') === '') pa = false;
   app.rymdPa = () => pa; // raketen vid uppskjutningen följer samma val (js/uppskjutning.js)
   const lugn = () => layers.calm || reducerad.matches;
   const visas = () => pa && !globe.regionOpen && !$('app').matches(LAGEN) && store.state.domain !== 'geologic' && !store.state.range;
