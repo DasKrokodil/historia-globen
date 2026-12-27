@@ -1924,7 +1924,7 @@
   "feedback.privacyLink": "Lire tout le texte À propos de vos données",
   "humor.label": "Textes humoristiques",
   "humor.note": "Affiche de la satire à côté des faits. Elle est toujours signalée comme satire.",
-  "settings.bigText": "Grand texte (projecteur)",
+  "settings.bigText": "Texte plus grand",
   "settings.bigTextNote": "Agrandit l’interface à 125–150 %, par exemple pour un projecteur. Sur les écrans plus petits, comme un téléphone, c’est 125 %.",
   "humor.locked": "Les textes humoristiques sont désactivés dans les leçons et dans la Chasse au même moment.",
   "humor.langOnly": "Les versions humoristiques n’existent qu’en suédois et en anglais.",
@@ -2506,8 +2506,14 @@
   "amne.allSub": "Tous les événements, tous les domaines",
   "amne.sheetTitle": "Choisir un domaine",
   "amne.sheetNote": "Le nombre est celui des événements présents dans les données. Chaque événement a une source ; ouvrez-en un et touchez « Sources ».",
-  "amne.count": "{n} événements",
-  "amne.nearby": "{n} événements du domaine près de cette année",
+  "amne.count": [
+    "{n} événement",
+    "{n} événements"
+  ],
+  "amne.nearby": [
+    "{n} événement du domaine près de cette année",
+    "{n} événements du domaine près de cette année"
+  ],
   "amne.nearNone": "Aucun événement du domaine près de cette année",
   "amne.goNearest": "Aller au plus proche : {year}",
   "amne.themes": "Thèmes du domaine",

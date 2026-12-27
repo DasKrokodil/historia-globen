@@ -1799,7 +1799,7 @@
   "feedback.privacyLink": "Läs hela texten Om dina uppgifter",
   "humor.label": "Skämttexter",
   "humor.note": "Visa satir bredvid fakta. Den märks alltid som satir.",
-  "settings.bigText": "Stor text (projektor)",
+  "settings.bigText": "Större text",
   "settings.bigTextNote": "Förstorar gränssnittet till 125–150 %, till exempel för en projektor. På mindre skärmar, till exempel telefon, blir det 125 %.",
   "humor.locked": "Skämttexter är av i lektioner och Samtidighetsjakten.",
   "humor.langOnly": "Humorvarianter finns bara på svenska och engelska.",
@@ -2381,8 +2381,14 @@
   "amne.allSub": "Alla händelser, alla ämnen",
   "amne.sheetTitle": "Välj ett ämne",
   "amne.sheetNote": "Antalet är händelser i datan. Varje händelse har en källa; öppna en händelse och tryck Källor.",
-  "amne.count": "{n} händelser",
-  "amne.nearby": "{n} händelser i ämnet nära det här året",
+  "amne.count": [
+    "{n} händelse",
+    "{n} händelser"
+  ],
+  "amne.nearby": [
+    "{n} händelse i ämnet nära det här året",
+    "{n} händelser i ämnet nära det här året"
+  ],
   "amne.nearNone": "Inga händelser i ämnet nära det här året",
   "amne.goNearest": "Gå till närmaste: {year}",
   "amne.themes": "Teman i ämnet",

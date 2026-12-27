@@ -6824,5 +6824,39 @@ body.prova-amnen #btn-lang { display: none !important; }
 body.prova-amnen .lang-menu { position: fixed; top: 56px; right: 16px; left: auto; z-index: var(--z-meny, 60); }
 body.prova-amnen #menu-big-text[aria-pressed="true"] { border-color: var(--brass); }
 
+/* Storstädning UX-batch A (#5098, bara ?prova=amnen): läsbart källed, hopfällt kort utan källänkar, flytande kontroller som inte krockar, 44 px tryckytor */
+/* 1. Visste du?-kortet är ljust: källänkar, källedets etikett och "Samtidigt i andra ämnen" använder kortets mörka bläck (var ljusa temafärger, 1,0–1,9:1) */
+body.prova-amnen .ff-amnen { color: var(--vellum-ink); }
+body.prova-amnen .ff-amnen a { color: var(--ff-brass-deep); }
+body.prova-amnen .ff-kalla-led { color: #22190c; }
+body.prova-amnen .ff-skiljer, body.prova-amnen .ff-skiljer-badge { color: var(--ff-brass-deep); }
+body.prova-amnen .ff-skiljer-badge { border-color: var(--ff-brass-deep); }
+/* 2. Ett hopfällt kort visar bara rubrikraden: inga källänkar (och inga tabbstopp) på någon bredd */
+#funfact.ff-s-closed :is(.ff-amnen, .ff-kallor) { display: none; }
+/* 3. Spela ämnet ligger under sidhuvudet och döljs när en yta ovanpå är öppen (Sök, Meny, Samtidigt, ämnesarket); Hoppa till år-raden "time-fold" finns inte i ämnesvyn */
+body:has(#btn-search[aria-expanded="true"], #more-toggle[aria-expanded="true"], #btn-panel[aria-expanded="true"], dialog.amne-ark[open]) #amnen-spela { display: none; }
+body.prova-amnen .time-fold { display: none !important; }
+@media (max-width: 760px) {
+  /* faktarutan slutar ovanför "Ämne: …"-raden (knapp + statusrad), så att knappen inte täcker rutans nederkant */
+  body.prova-amnen #app:not(.touring) #detail.detail-card { bottom: calc(var(--timebar-top, 104px) + 6px + 70px + 8px); }
+}
+/* 4. Tryckytor på minst 44 px och text på minst 12 px i ämnesvyns nya delar */
+body.prova-amnen .detail-card .detail-source-row { min-height: 44px; display: flex; align-items: center; }
+body.prova-amnen .info-btn::after { inset: -10px; }
+body.prova-amnen .focus-clear { min-height: 44px; min-width: 44px; font-size: 12px; }
+body.prova-amnen .focus-active-text { font-size: 12px; }
+body.prova-amnen :is(.jump-go, #fb-cancel) { min-height: 44px; min-width: 44px; }
+
+/* Startfelet (#5099): Försök igen är en tryckyta på minst 44 px */
+.loading-fel .chip-btn { min-height: 44px; min-width: 44px; padding: 12px 20px; font-size: var(--fs-3, 16px); }
+
+/* Tryckytor på minst 44 px i standardvyn (#5099, UX-fynd 10): källraden under datumet, Skicka förslag och Avbryt, Gå och årsfältet i Hoppa till år.
+   (i)-knappen har redan en osynlig yta på 44 px (.review-info::after) och rörs inte. */
+.detail-card .detail-source-row { display: flex; align-items: center; min-height: 44px; margin: 0 0 2px; padding: 0; }
+.fb-submit { min-height: 44px; }
+.fb-actions .link-btn { min-height: 44px; padding: 4px 10px; }
+.jump-input { height: 44px; }
+.jump-go { min-height: 44px; }
+.range-actions .jump-go { min-height: 44px; }
 /* Storstädning 1E (#5108): raden under årtalet ska inte gå in under Turer/Meny på mobil (andra radens knappar slutar cirka 84 px ned). */
 @media (max-width: 760px) { .map-gap-note { margin-top: 16px; } }
