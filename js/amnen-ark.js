@@ -269,6 +269,17 @@ export async function createAmnenArk(app) {
     // Liggande telefon (800 × 360, #5171): kortet står till höger om knappen och är högt; då ligger raden kvar nere till vänster i stället för att lyftas upp över rubriken
     const knappen = rad.querySelector('#amne-knapp'), kortVanster = kort.length ? Math.min(...kort.map(n => n.getBoundingClientRect().left)) : null;
     const bredvid = matchMedia('(max-height: 480px) and (orientation: landscape)').matches && knappen && kortVanster !== null && kortVanster >= knappen.getBoundingClientRect().right + 8;
+    // 200 % zoom (640 × 400, #5283): kortet är högt och knappen lyftes upp över årtalet och täckte det. Då står knappen i toppraden, till höger om årtalet, om det ryms före knapparna Samtidigt/Sök/Meny.
+    const arKnapp = document.getElementById('year-jump'), toppKnappar = document.getElementById('btn-panel') ?? document.querySelector('.masthead .actions, .masthead-actions');
+    const lagt = rad.dataset.vidArtalet === '1';
+    if (window.innerHeight < 480 && !bredvid && knappen && arKnapp && arKnapp.getClientRects().length) {
+      const ar = arKnapp.getBoundingClientRect(), x = ar.right + 36, stopp = toppKnappar?.getClientRects().length ? toppKnappar.getBoundingClientRect().left : window.innerWidth;
+      if (x + knappen.getBoundingClientRect().width + 8 <= stopp) {
+        rad.dataset.vidArtalet = '1'; rad.style.bottom = 'auto'; rad.style.right = 'auto'; rad.style.left = `${Math.round(x)}px`; rad.style.top = `${Math.round(ar.top + Math.max(0, (ar.height - 44) / 2))}px`;
+        return;
+      }
+    }
+    if (lagt) { delete rad.dataset.vidArtalet; for (const k of ['top', 'left', 'right']) rad.style.removeProperty(k); }
     if (topp === null || topp <= 0 || bredvid) rad.style.removeProperty('bottom');
     else rad.style.bottom = `${Math.round(window.innerHeight - topp + 16)}px`;
   };

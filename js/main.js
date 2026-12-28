@@ -887,7 +887,8 @@ async function start() {
     if (!isOpen()) return;
     const opener = id === 'focus' ? app.focusMenu.opener : $(button); // listan kan ha öppnats med knappen Länder (#4767)
     close();
-    if (refocus) opener.focus({ preventScroll: true });
+    // Knappen kan vara dold i nya sidan (toppknappen Språk göms, raden ligger i Meny): fokus går då till Meny i stället för att hamna på body (#5283)
+    if (refocus) (opener.getClientRects().length ? opener : $('more-toggle')).focus({ preventScroll: true });
   }, { isOpen, central: true });
   menu('layers', () => !$('layer-menu').hidden, () => layers.close(), 'btn-layers');
   menu('focus', () => !$('focus-menu').hidden, () => app.focusMenu.close(), 'btn-focus');
