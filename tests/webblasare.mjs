@@ -991,6 +991,33 @@ async function run(browser, vp) {
     }
   });
 
+  await check('Hjälpen i nya sidan: Samtidigt och Kartor beskriver knappar som finns i toppraden och Meny, inte Händelser och Lager, på alla fem språk (#5274)', async () => {
+    for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+      const tab = await context.newPage();
+      try {
+        await tab.goto(`${BASE}?lang=${lang}`, { waitUntil: 'domcontentloaded', timeout: T.load });
+        await tab.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tab.waitForSelector('#amne-knapp', { state: 'attached', timeout: T.step });
+        const r = await tab.evaluate(() => {
+          const txt = id => (document.getElementById(id)?.textContent ?? '').replace(/\s+/g, ' ').trim();
+          return { nya: document.body.classList.contains('prova-amnen'), hjalp: txt('help-samtidigt') + ' ' + txt('help-lager'),
+            knappar: { panel: txt('btn-panel').replace(/\s*\d.*$/, ''), amne: txt('amne-knapp'), meny: txt('more-toggle'), kartor: txt('menu-kartor'), glob: txt('btn-globe'), platt: txt('btn-flat'), gammal: txt('btn-discovery'), jamfor: txt('btn-compare') },
+            gamla: { events: txt('btn-events'), layers: txt('btn-layers'), customize: txt('layer-customize') } };
+        });
+        if (!r.nya) return 'nya sidan är inte på (gamla läget har sin egen Hjälp, #4207)';
+        for (const [k, v] of Object.entries(r.knappar)) {
+          if (!v) throw new Error(`${lang}: knappen ${k} saknas i gränssnittet`);
+          if (!r.hjalp.includes(v.replace(/\s*\u2013.*$/, ''))) throw new Error(`${lang}: Hjälpen nämner inte knappen "${v}"`);
+        }
+        // Knapparna som inte finns i nya toppraden får inte nämnas vid namn i de två avsnitten
+        for (const [k, v] of Object.entries(r.gamla)) if (v && r.hjalp.includes(v)) throw new Error(`${lang}: Hjälpen nämner "${v}" (${k}), som inte finns i nya sidan`);
+      } finally {
+        await tab.close();
+      }
+    }
+    return 'Hjälpens Samtidigt och Kartor stämmer mot knapparna på fem språk';
+  });
+
   await check('Sök visar inga tomma grupper före första tecknet, och i lärarpanelen står årskurs 4–6 först (#5275)', async () => {
     const tab = await context.newPage();
     try {
@@ -4629,7 +4656,7 @@ async function run(browser, vp) {
       { id: 'goddards-raket-auburn-1926', scen: 'raket' },
       { id: 'smittkoppor-utrotas', scen: 'minne', ar: 1977 },
       { id: 'digerdoden', scen: 'spridning', ar: 1346 },
-      { id: 'gutenberg', scen: 'spridning', ar: 1440 },
+      { id: 'gutenberg', scen: 'spridning', ar: 1450 },
       { id: 'wright', scen: 'flygningar', ar: 1903 },
       { id: 'jenners-vaccin', scen: 'spridning', ar: 1796 },
       { id: 'cai-lun-papper', scen: 'spridning', ar: 105 },
@@ -33997,6 +34024,49 @@ async function run(browser, vp) {
       const rad = await tp.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.prova-sprak-spela')).borderTopLeftRadius));
       if (rad < 20) throw new Error(`Spela upp i språkvyn har hörnradie ${rad} px (ska vara en pille)`);
     } finally { await tctx.close(); }
+    return out.join('; ');
+  });
+
+  // Etiketter och klusterbrickor på 400 px (#5279): ingen etikett klipps av skärmkanten, brickorna ligger inte över varandra och har minst 44 px träffyta (pekskärm).
+  // Mäter getBoundingClientRect och brickans ::before. Marken (#5279) i namnet lägger kontrollen i jobbet amnen.
+  await check('Etiketter och klusterbrickor (#5279): på 400 px klipps ingen etikett av skärmkanten, brickorna ligger inte över varandra och har minst 44 px träffyta, med ämne och utan', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 px)';
+    const out = [];
+    for (const amne of ['ideer', null]) {
+      const { tp, tctx, errs } = await amnenSida({ width: 400, height: 800 }, '?ny=5279', '#y=2000', { hasTouch: true, isMobile: true });
+      try {
+        if (amne) {
+          await tp.locator('#amne-knapp').click();
+          await tp.locator(`#amne-ark [data-amne="${amne}"]`).click();
+          await tp.waitForTimeout(300);
+          if (await tp.evaluate(() => !!document.querySelector('dialog.amne-ark[open]'))) await tp.keyboard.press('Escape');
+        }
+        let brickor = 0, etiketter = 0;
+        for (const ar of [2000, 1990, 1066, 1969, 2010, 1850]) {
+          await tp.evaluate(ar => { location.hash = `#y=${ar}`; dispatchEvent(new HashChangeEvent('hashchange')); }, ar);
+          await tp.waitForTimeout(2200);
+          const m = await tp.evaluate(() => {
+            const syns = n => n.getClientRects().length && getComputedStyle(n).display !== 'none' && n.getBoundingClientRect().width > 0;
+            const k = [...document.querySelectorAll('.gcluster')].filter(syns).map(n => ({ t: n.textContent.trim(), r: n.getBoundingClientRect(), hit: [parseFloat(getComputedStyle(n, '::before').width), parseFloat(getComputedStyle(n, '::before').height)] }));
+            const fel = [];
+            for (let i = 0; i < k.length; i++) for (let j = i + 1; j < k.length; j++) {
+              const a = k[i].r, b = k[j].r;
+              const dx = Math.min(a.right, b.right) - Math.max(a.left, b.left), dy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+              if (dx > 0.5 && dy > 0.5) fel.push(`bricka ${k[i].t} [${[a.left, a.top, a.right, a.bottom].map(Math.round)}] ligger över ${k[j].t} [${[b.left, b.top, b.right, b.bottom].map(Math.round)}]`);
+            }
+            for (const x of k) if (!(x.hit[0] >= 44 && x.hit[1] >= 44)) fel.push(`bricka ${x.t}: träffytan är ${x.hit.map(Math.round).join(' × ')} px`);
+            const e = [...document.querySelectorAll('.glabel')].filter(syns);
+            for (const n of e) { const r = n.getBoundingClientRect(); if (r.left < -0.5 || r.right > innerWidth + 0.5) fel.push(`etiketten "${n.textContent.trim().slice(0, 40)}" [${[r.left, r.right].map(Math.round)}] går över skärmkanten (${innerWidth} px)`); }
+            return { fel, k: k.length, e: e.length };
+          });
+          brickor += m.k; etiketter += m.e;
+          if (m.fel.length) throw new Error(`${amne ?? 'alla ämnen'}, år ${ar}: ${m.fel.join(' | ')}`);
+        }
+        if (!brickor || !etiketter) throw new Error(`${amne ?? 'alla ämnen'}: kontrollen mätte ${brickor} brickor och ${etiketter} etiketter, så den provar inget`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${amne ?? 'alla ämnen'}: ${brickor} brickor och ${etiketter} etiketter inom skärmen`);
+      } finally { await tctx.close(); }
+    }
     return out.join('; ');
   });
 
