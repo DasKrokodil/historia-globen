@@ -9,9 +9,9 @@ import { ui } from '../i18n.js';
 import { globeEmpireBlocks } from '../ui/zoomlevels.js';
 
 const narrowView = matchMedia('(max-width: 760px)');
-const UI_OVER_GLOBE = '.brand, #year-jump, #year-segment, #map-gap-note, .top-actions > .chip-btn, .menu-group, #religion-legend';
+const UI_OVER_GLOBE = '.brand, #year-jump, #year-segment, #map-gap-note, .top-actions > .chip-btn, .menu-group, #religion-legend, .prova-figur-info';
 // Rutan med rubrik, årtal och förklaringen under (#1713): ligger över globen i alla bredder, också i bred skärm där den annars låg över etiketterna
-const UI_MASTHEAD = '.masthead';
+const UI_MASTHEAD = '.masthead, .prova-figur-info'; // figurnoten ligger under rubrikrutan och ska inte ha en etikett över sig (#5237)
 const UI_BOTTOM = '.timebar .controls > *, #war-play, #pause-note, #focus-bar';
 
 export function createLabels(app) {

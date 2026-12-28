@@ -281,7 +281,7 @@ export function createFigurer(app, { bara = null } = {}) {
   // Hopfälld rad: en kort, hel mening (aldrig avklippt med "…", fynd 3 i granskningen 2026-12-28); utfälld rad: hela noten
   let stillaFull = ui('prova.figurer.still');
   const stillaVisa = () => { const oppen = stillaInfo.classList.contains('oppen'); stillaInfo.textContent = oppen ? stillaFull : ui('prova.figurer.stillKort'); };
-  const vikUt = () => { const oppen = stillaInfo.classList.toggle('oppen'); stillaInfo.setAttribute('aria-expanded', String(oppen)); stillaVisa(); };
+  const vikUt = () => { const oppen = stillaInfo.classList.toggle('oppen'); stillaInfo.setAttribute('aria-expanded', String(oppen)); stillaVisa(); document.dispatchEvent(new Event('figurnot-andrad')); };
   stillaInfo.addEventListener('click', vikUt);
   // Ett tryck på kartan stänger den utfällda noten, så att den aldrig står kvar över klotet (DasKrokodils mobilprov 2026-12-28)
   globe.canvas.addEventListener('pointerdown', () => { if (stillaInfo.classList.contains('oppen')) vikUt(); });
@@ -515,7 +515,9 @@ export function createFigurer(app, { bara = null } = {}) {
     // Klustren räknas ut före figurerna i varje bild: när en figur har kommit till eller försvunnit behövs en bild till, annars täcks den
     const syns = stilla.filter(s => s.mesh?.visible).map(s => s.e.id).join();
     if (syns !== synliga) { synliga = syns; globe.invalidate(); }
+    const varDold = stillaInfo.hidden;
     stillaInfo.hidden = !punkter.length;
+    if (varDold !== stillaInfo.hidden) document.dispatchEvent(new Event('figurnot-andrad')); // teckenförklaringen lägger sig under noten (js/ui/legend.js, #5237)
     // En krigartyp namnges, och raden säger att det inte är en verklig person (#4695)
     const iBild = new Set(rutor().filter(f => f.x > 0 && f.x < globe.canvas.clientWidth && f.y > 0 && f.y - f.h < globe.canvas.clientHeight).map(f => f.s.e.figure));
     const typer = [...iBild].filter(f => KRIGARE[f]).sort(), ise = iBild.has('raised-thatched-shrine'); // Ise: källan beskriver dagens byggnad, inte den från år 690 (#4981)
