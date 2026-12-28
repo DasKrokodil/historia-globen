@@ -51,7 +51,7 @@ import { list, urval, bredder, ALLTID } from './urval.mjs';
 import { skapaAbortWatch, ABORTED_FETCH, textifyConsoleErrors, tystaOfarligaSidfel } from './avbrutna-hamtningar.mjs';
 import { kontrast, blanda } from './farg-berakning.mjs';
 import { provaTraffytor } from './traffytor.mjs';
-import { oppnaMenyval, installeraMenyklick } from './meny-hjalp.mjs';
+import { oppnaMenyval, installeraMenyklick, sokKnapp } from './meny-hjalp.mjs';
 import { selectEventsForMonthDay, nearestEventsForMonthDay } from '../js/date-events.js';
 import { isVisibleReview } from '../js/model.js';
 
@@ -31346,12 +31346,13 @@ async function run(browser, vp) {
     if (await page.locator('#focus-bar').isVisible()) { await page.click('#focus-exit'); await hidden('#focus-bar'); }
     if (await page.isVisible('#detail')) await page.keyboard.press('Escape');
     const narrow = vp.width <= 760;
-    await oppnaMenyval(page, '#btn-focus');
-    await visible('#btn-focus');
-    await page.locator('#btn-focus').focus();
+    const sok = await sokKnapp(page); // #btn-focus i gamla läget, #btn-search i nya sidan (#5127)
+    await oppnaMenyval(page, sok);
+    await visible(sok);
+    await page.locator(sok).focus();
     await page.keyboard.press('Enter');
     await visible('#focus-menu');
-    if (await page.getAttribute('#btn-focus', 'aria-expanded') !== 'true') throw new Error('aria-expanded blir inte true på Sök och följ');
+    if (await page.getAttribute(sok, 'aria-expanded') !== 'true') throw new Error('aria-expanded blir inte true på Sök och följ');
     const where = await page.evaluate(() => {
       const a = document.activeElement;
       return { inMenu: document.getElementById('focus-menu').contains(a), search: a?.classList.contains('focus-search') };
@@ -31369,9 +31370,9 @@ async function run(browser, vp) {
     if (!inList) throw new Error('pil ner från sökrutan når inte listan');
     await page.keyboard.press('Escape');
     await hidden('#focus-menu');
-    if (await page.getAttribute('#btn-focus', 'aria-expanded') !== 'false') throw new Error('aria-expanded blir inte false på Sök och följ');
+    if (await page.getAttribute(sok, 'aria-expanded') !== 'false') throw new Error('aria-expanded blir inte false på Sök och följ');
     const back = await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
-    if (!['btn-focus', 'more-toggle'].includes(back)) throw new Error(`Escape lämnar fokus på ${back}, inte på knappen som öppnade panelen`);
+    if (![sok.slice(1), 'more-toggle'].includes(back)) throw new Error(`Escape lämnar fokus på ${back}, inte på knappen som öppnade panelen`);
     if (await page.isVisible('#more-menu')) await page.click('#more-toggle').catch(() => {});
     return `Enter öppnar, ${fine ? 'sökrutan har fokus, ' : ''}pil ner når listan, Escape stänger och fokus går till ${back}`;
   });
