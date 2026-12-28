@@ -1058,6 +1058,7 @@ async function run(browser, vp) {
     tab.on('console', m => { if (m.type() === 'error' && !isFont(m.location()?.url || '')) fel.push(`konsol: ${m.text()}`); });
     tab.on('pageerror', e => fel.push(`sidfel: ${e.message}`));
     const ID = 'eddingtons-formorkelse-pa-principe';
+    await tab.addInitScript(() => { try { localStorage.setItem('hg-omrade-figurer', '0'); } catch { /* utan lagring */ } }); // figurerna rör sig mellan bilderna och blev den största ytan som skiljde 1919 från 1918
     try {
       const doc = await (await tab.request.get(`${BASE}data/genererat/handelser.json`)).json();
       const ev = doc.events.find(x => x.id === ID);
@@ -1067,6 +1068,8 @@ async function run(browser, vp) {
       await tab.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       const closeDetail = async () => { if (await tab.isVisible('#detail [data-close]')) await tab.click('#detail [data-close]'); await tab.locator('#detail').waitFor({ state: 'hidden', timeout: T.step }); };
       await closeDetail(); // temakortet
+      // Teckenförklaringen "Lager medan du följer" (mobil) ändras mellan åren och blev den största ytan som skiljde 1919 från 1918: bilderna jämför bara kartan
+      await tab.addStyleTag({ content: '.religion-legend { visibility: hidden !important; }' });
       const settle = () => tab.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 400)))));
       const goYear = async y => {
         await tab.evaluate(v => { location.hash = location.hash.replace(/y=-?\d+/, `y=${v}`); }, y);
@@ -14961,6 +14964,14 @@ async function run(browser, vp) {
       await tp.waitForSelector('#detail .place-type', { state: 'visible', timeout: T.step });
       await openRegion(tp, 'skane');
       await regionSettled(tp);
+      // Ramen krymper i två steg under de närmaste sekunderna (raderna under kartan sätter sig) och varje steg tömmer canvasen och ritar om den skarpa kartan: läs först när
+      // höjd, ruta och antal ritningar legat still en och en halv sekund (regionSettled nöjer sig med två lika avläsningar 250 ms isär)
+      { let last = '', still = 0;
+        for (let i = 0; i < 60 && still < 4; i++) {
+          await tp.waitForTimeout(400);
+          const now = await tp.evaluate(() => { const v = document.getElementById('flat-view').dataset; return `${document.getElementById('flat-canvas').getBoundingClientRect().height}|${v.regionBox}|${v.regionPaints}`; });
+          still = now === last ? still + 1 : 0; last = now;
+        } }
       const info = () => tp.evaluate(() => {
         const d = document.getElementById('flat-view').dataset, [lat, lon, zoom] = d.view.split(',').map(Number);
         return { region: d.region ?? null, lat, lon, zoom, ppd: Number(d.regionPpd), paints: Number(d.regionPaints ?? 0), box: (d.regionBox ?? '').split(',').map(Number) };
@@ -27746,7 +27757,10 @@ async function run(browser, vp) {
               inom: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, hojd: r.height, expanded: k.getAttribute('aria-expanded'),
               tackerRubrik: over('.masthead'), tackerFoljare: over('#focus-bar'), tackerSteg: over('.controls .step') };
           });
-          const m = await mata();
+          let m = await mata();
+          // Rubrikplattan växer i steg under de första sekunderna (animationsknappen, figurnoten och Väsen-länken kommer när deras filer hämtats) och förklaringen följer efter:
+          // mät först när de legat i fas, annars mäts ett läge som en besökare inte ser
+          for (let i = 0; i < 20 && (!m.traff || m.tackerRubrik || m.tackerFoljare); i++) { await tp.waitForTimeout(700); m = await mata(); }
           if (!m.traff) throw new Error(`${label}: knappen ligger under ${m.traffar} (ruta ${m.rect.join(',')})`);
           if (!m.inom) throw new Error(`${label}: knappen ligger utanför skärmen (ruta ${m.rect.join(',')})`);
           if (m.hojd < 28) throw new Error(`${label}: knappen är bara ${Math.round(m.hojd)} px hög`);
@@ -28112,7 +28126,10 @@ async function run(browser, vp) {
           const el = [...document.querySelectorAll('.gcluster')].filter(e => !e.hidden && e.getClientRects().length && e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }))
             .find(e => ids.every(id => (e.dataset.events ?? '').split(' ').includes(id)));
           if (!el) return null;
-          const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+          const r = el.getBoundingClientRect(), mx = r.left + r.width / 2, my = r.top + r.height / 2;
+          // Mitten, och om en granne ligger över den (två klungor kan ligga tätt, beroende på hur klotet hamnar) en punkt på knappens fria del
+          const fria = [[0, 0], [12, 0], [-12, 0], [0, 12], [0, -12], [9, 9], [-9, 9], [9, -9], [-9, -9]].map(([dx, dy]) => [mx + dx, my + dy]);
+          const [x, y] = fria.find(([px, py]) => document.elementFromPoint(px, py) === el) ?? fria[0];
           return { x, y, antal: Number(el.textContent), lista: el.classList.contains('gcluster-list'), etikett: el.getAttribute('aria-label'), popup: el.getAttribute('aria-haspopup'),
             overst: document.elementFromPoint(x, y) === el, tackt: (t => t && `${t.tagName}#${t.id}.${t.className}`)(document.elementFromPoint(x, y)), inne: x > 20 && y > 20 && x < innerWidth - 20 && y < innerHeight - 20 };
         }, [mal[1].id]);
@@ -28137,6 +28154,8 @@ async function run(browser, vp) {
         const tryck = async (x, y) => { if (mobil) await tp.touchscreen.tap(x, y); else await tp.mouse.click(x, y); };
         // #3857: knappen kan flyttas/ritas om efter zoom och omstart. Lös upp den vid varje riktigt pektryck.
         const tryckKlunga = async () => {
+          const k = await hitta(); // en punkt som inte täcks av en granne (se hitta)
+          if (k?.overst) { await tryck(k.x, k.y); return; }
           const knapp = tp.locator(`${karta === 'globen' ? '#labels' : '#flat-labels'} .gcluster[data-events~="${mal[1].id}"]:visible`);
           if (mobil) await knapp.tap(); else await knapp.click();
         };
@@ -28230,7 +28249,7 @@ async function run(browser, vp) {
         await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step });
         await tryckKlunga(); // samma klunga igen: stänger
         await tp.waitForFunction(() => document.getElementById('cluster-list').hidden, null, { timeout: T.step }).catch(() => { throw new Error(`${label}: ett andra tryck på klungan stängde inte listan`); });
-        // 6. Ett tryck utanför stänger: en tom punkt på kartan långt från klungorna och listan
+        // 6. Ett tryck utanför stänger: en tom punkt på kartan, minst 20 px från klungorna och listan (förut 40: rubrikplattan är nu högre och lämnar mindre tom yta i mobil)
         await tryckKlunga();
         await tp.waitForFunction(() => !document.getElementById('cluster-list').hidden, null, { timeout: T.step });
         const tom = await tp.evaluate(() => {
@@ -28244,7 +28263,7 @@ async function run(browser, vp) {
           }
           return best;
         });
-        if (!tom || tom.d < 40) throw new Error(`${label}: ingen tom punkt på kartan att trycka på (${JSON.stringify(tom)})`);
+        if (!tom || tom.d < 20) throw new Error(`${label}: ingen tom punkt på kartan att trycka på (${JSON.stringify(tom)})`);
         await tryck(tom.x, tom.y);
         await tp.waitForFunction(() => document.getElementById('cluster-list').hidden, null, { timeout: T.step }).catch(() => { throw new Error(`${label}: ett tryck utanför stängde inte listan`); });
         // Trycket på kartan kan ha flyttat kartan eller öppnat ett kort (platsens kort, ett rike): sidan startas om och klungan trycks fram igen
