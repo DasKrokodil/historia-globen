@@ -7058,3 +7058,14 @@ body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { di
   /* "Pausad vid ett nytt Visste du?-kort" låg över kortets text och medaljerna: medan kortet är öppet får raden plats överst mellan rubriken och knapparna (där inget ligger) */
   body.prova-amnen:has(#funfact:not([hidden])) .pause-note { position: fixed; top: 8px; left: 272px; right: 292px; margin: 0; width: auto; max-width: none; z-index: var(--z-meny); }
 }
+
+/* Spela ögonblick i mobilens halva ark (#5183, punkt 3): bilden med bildtext flyttas upp under rubriken (js/medaljer.js), så knappraden hamnade nedanför
+   arkets underkant (knappen vid 710 px, arket slutar vid 608). I det halva arket läggs raden med Spela ögonblick / Visa på månen därför direkt under
+   rubriken, före bilden; i det helt utfällda arket och på dator är ordningen som förut. */
+@media (max-width: 760px) {
+  #detail[data-sheet="half"]:has(> .detail-fig):has(> .detail-chips:not(.detail-routes) > :is(.moment-btn, .moon-btn)) { display: flex; flex-direction: column; }
+  #detail[data-sheet="half"]:has(> .detail-fig):has(> .detail-chips:not(.detail-routes) > :is(.moment-btn, .moon-btn)) > * { flex: 0 0 auto; }
+  #detail[data-sheet="half"]:has(> .detail-fig):has(> .detail-chips:not(.detail-routes) > :is(.moment-btn, .moon-btn)) > :is(.sheet-handle, .detail-close, h3) { order: -4; }
+  #detail[data-sheet="half"]:has(> .detail-fig):has(> .detail-chips:not(.detail-routes) > :is(.moment-btn, .moon-btn)) > :is(.detail-chips:not(.detail-routes), .moment-hint) { order: -3; }
+  #detail[data-sheet="half"]:has(> .detail-fig):has(> .detail-chips:not(.detail-routes) > :is(.moment-btn, .moon-btn)) > .detail-fig { order: -2; }
+}
