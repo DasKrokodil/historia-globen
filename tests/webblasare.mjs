@@ -33487,6 +33487,10 @@ async function run(browser, vp) {
         if (s2.errs.length) throw new Error(s2.errs.join(' | '));
         out.push(`${width} × ${height}: pausraden och ämnesraden fria från kortet och rubriken`);
       } finally { await s2.tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   // UX-fynd före release (#5233): första trycket på Välj ett ämne missar inte, medaljkorset och områdesetiketten tappar inte fokus, korset ligger inte över sidhuvudets knappar,
   // och ett utfällt kort tar med sig fokus från den dolda ämnesraden. Marken (#5233) i namnet lägger kontrollen i jobbet amnen. Provar själv 400 och 1280 px.
   await check('Ämnesvyn (#5233): första pekningen på Välj ett ämne öppnar arket, fokus följer med när medaljkorset, områdesetiketten och det utfällda kortet tar bort det fokuserade, och korset ligger inte över sidhuvudet', async () => {
