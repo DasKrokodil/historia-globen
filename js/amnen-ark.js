@@ -154,7 +154,15 @@ export async function createAmnenArk(app) {
       if (app.layers?.on && app.layers.on.events === false) { app.layers.set('events', true); app.layers.onChange?.('events', true); }
       for (const l of styrdaLager(amnen)) if (l in (app.layers?.on ?? {}) && app.layers.on[l]) { app.layers.set(l, false); app.layers.onChange?.(l, false); }
       panel.setFilters(alla);
-    } else tillampaAmne(app, amnen, id);
+    } else {
+      tillampaAmne(app, amnen, id);
+      // Tom glob (beslut efter granskningen 2026-12-28, fynd 12): finns inget i ämnet nära året hoppar vi till närmaste händelse; Tillbaka-raden för oss tillbaka
+      const a = amnen.find(x => x.id === id), ar = Math.round(timeline.year);
+      if (a && !iAmnetNara(events, a.kategorier, ar, Math.max(1, timeline.windowYears(ar)))) {
+        const dit = narmasteAr(events, a.kategorier, ar);
+        if (dit != null) app.jumpBack.run(() => { timeline.year = dit; app.refresh?.(); }, knapp);
+      }
+    }
     ritaSnart();
     say(id === 'alla' ? ui('amne.all') : ui('amne.chosen', { name: namnAv(amnen.find(a => a.id === id)) }), 'amne', { priority: 1, immediate: true });
     stangArk();
