@@ -628,10 +628,10 @@ async function run(browser, vp) {
     if ((await box.isChecked()) !== on) await box.evaluate(el => el.click());
   };
   // Slår av ett lager, väntar på att kartan står still, slår på det och väntar på att minst min pixlar ändras.
-  const layerDraws = async (name, min) => {
+  const layerDraws = async (name, min, behallAr = false) => { // behallAr: kontrollen har själv ställt in året (till exempel 1975 för klimatzoner) och det ska inte bytas mot ROUTE_YEAR
     // Pixlarna läses ur den platta kartan, vid ett år med riken och vägar: kontrollen ställer själv dit sig (sidan kan ha laddats om i gammal/ny yta, och startvyn är Visste du?)
     if (await page.isHidden('#flat-view')) { await clickView('#btn-flat'); await visible('#flat-view'); }
-    if (name !== 'nattljus' && await year() !== String(ROUTE_YEAR)) await jumpTo(ROUTE_YEAR);
+    if (name !== 'nattljus' && !behallAr && await year() !== String(ROUTE_YEAR)) await jumpTo(ROUTE_YEAR);
     await setLayer(name, false);
     await page.mouse.move(1, 1);
     await settleFlat();
@@ -3212,8 +3212,9 @@ async function run(browser, vp) {
       await tp.evaluate(() => document.getElementById('btn-panel').click());
       await tp.waitForSelector('#event-list .event-btn', { state: 'attached', timeout: T.step });
       await tp.evaluate(() => [...document.querySelectorAll('#event-list .event-btn')].find(e => e.getClientRects().length).click());
-      await tp.waitForSelector('#detail:not([hidden]) [data-source-row]', { timeout: T.step });
-      const kall = await hojd('#detail [data-source-row]');
+      await tp.waitForSelector('#detail:not([hidden]) [data-source-row]', { state: 'attached', timeout: T.step });
+      // I nya sidan (ämnesvyn, fynd 7 i granskningen 2026-12-28) är raden överst dold och källraden är sammanfattningen i det hopfällbara avsnittet Källor och osäkerhet
+      const kall = await hojd('#detail [data-source-row]') ?? await hojd('#detail details.detail-about > summary');
       if (!(kall >= 44)) fel.push(`källraden ${kall} px`);
       await tp.evaluate(() => document.getElementById('year-jump').click());
       await tp.waitForSelector('#jump-pop:not([hidden])', { timeout: T.step });
@@ -22359,7 +22360,7 @@ async function run(browser, vp) {
     if (!wasFlat) { await clickView('#btn-flat'); await visible('#flat-view'); }
     try {
       await jumpTo(1975);
-      const n = await layerDraws('klimatzoner', 5000);
+      const n = await layerDraws('klimatzoner', 5000, true);
       await setLayer('klimatzoner', false);
       await jumpTo(1850);
       await page.mouse.move(1, 1);
