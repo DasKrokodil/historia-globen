@@ -3,7 +3,7 @@
 // utan parametern gäller bara de prov som står i PA_PA_DEV nedan. Ett provläge frågar isProva('namn') och gör inget annat när svaret är nej.
 import { PROVLAGE } from './prova-bygge.js';
 import { ui } from './i18n.js';
-import { UPPFLYTTADE, UPPFLYTTADE_I_PRODUKTION, AMNEN_STANDARD } from './prova-uppflyttat.js';
+import { UPPFLYTTADE, UPPFLYTTADE_I_PRODUKTION, AMNEN_STANDARD, AMNEN_I_PRODUKTION } from './prova-uppflyttat.js';
 
 export const PROVA_PARAM = 'prova';
 const NAMN = /^[a-z0-9-]{1,30}$/;
@@ -30,9 +30,10 @@ export function aktivaNamn(search, byggt, upp = []) {
 }
 
 const sok = typeof location === 'undefined' ? '' : location.search;
-/** Den nya sidan (ämnesvyn) som standard: bara i dev-bygget, aldrig med ?vy=dagens eller ?prova=av. */
-export function nyaSidan(search, byggt = PROVLAGE) {
-  if (!byggt || !AMNEN_STANDARD) return false;
+/** Den nya sidan (ämnesvyn) som standard: i dev-bygget, och i produktion bara när AMNEN_I_PRODUKTION är true (js/prova-uppflyttat.js).
+ *  Aldrig med ?vy=dagens eller (i dev) ?prova=av. ?prova= i övrigt gör inget i produktion (provaNamn ger då en tom mängd). */
+export function nyaSidan(search, byggt = PROVLAGE, iProduktion = AMNEN_I_PRODUKTION) {
+  if (!AMNEN_STANDARD || !(byggt || iProduktion)) return false;
   const q = new URLSearchParams(String(search ?? ''));
   return q.get('vy') !== 'dagens' && !provaNamn(search, byggt).has('av');
 }
