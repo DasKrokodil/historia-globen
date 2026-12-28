@@ -6953,3 +6953,9 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 .amne-post .amne-namn { grid-column: 2; grid-row: 1; }
 .amne-post .amne-ant { grid-column: 3; grid-row: 1; }
 .amne-post .amne-sub { grid-column: 2 / span 2; grid-row: 2; }
+
+/* Lugnt Följ i nya sidan (#4572, 2026-12-28 "Ja till alla tre"): när man följer ett tema, ett krig, ett rike eller en religion visas inte de gamla chipsen
+   (Just nu, Förval ändrat, Visar ± år) eller rutan Lager medan du följer. Kvar står fältet med Spela, Föregående/Nästa, Spola tiden, Om temat och Lämna Följ;
+   lagren nås via Meny > Lager. Dolt med css, inget raderat; gamla läget (?vy=dagens) är som förut. */
+body.prova-amnen .just-nu { display: none !important; }
+body.prova-amnen #religion-legend[data-bara-tema] { display: none !important; }
