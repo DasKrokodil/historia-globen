@@ -15,6 +15,7 @@ export function createBack({ surfaces, hash = () => location.hash, history: hist
   let marked = false;   // ligger vår markering överst?
   let markedHash = '';  // adressen när markeringen lades
   let skip = 0;         // popstate som vi själva orsakade med history.back()
+  let own = false;      // var den senaste popstate vår egen (markeringen som togs bort)? Raden Tillbaka efter ett hopp (jump-back.js) ska då stå kvar
   const h = () => (typeof hist === 'function' ? hist() : hist);
 
   function push() {
@@ -37,7 +38,8 @@ export function createBack({ surfaces, hash = () => location.hash, history: hist
    * Falsk: vanlig Tillbaka eller Framåt, adressen tar hand om den.
    */
   function consume(ev) {
-    if (skip > 0) { skip--; return true; }
+    own = false;
+    if (skip > 0) { skip--; own = true; return true; }
     if (marked) {
       marked = false;
       if (hash() !== markedHash) return false; // en annan vy har tagit över adressen: markeringen är inte längre överst
@@ -52,5 +54,5 @@ export function createBack({ surfaces, hash = () => location.hash, history: hist
 
   surfaces.onChange = sync;
   const timer = typeof setInterval === 'function' && interval > 0 ? setInterval(sync, interval) : null; // ytor som stänger utan registret märks här
-  return { consume, sync, get marked() { return marked; }, stop() { if (timer) clearInterval(timer); surfaces.onChange = null; } };
+  return { consume, sync, get marked() { return marked; }, get ownPop() { return own; }, stop() { if (timer) clearInterval(timer); surfaces.onChange = null; } };
 }
