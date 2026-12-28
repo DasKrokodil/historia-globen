@@ -6959,11 +6959,26 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
    lagren nås via Meny > Lager. Dolt med css, inget raderat; gamla läget (?vy=dagens) är som förut. */
 body.prova-amnen .just-nu { display: none !important; }
 body.prova-amnen #religion-legend[data-bara-tema] { display: none !important; }
+/* Ämnesbeskrivningen (#4572, 2026-12-28): en rad under pillret som säger vad det valda ämnet handlar om; på egen rad, bryts hellre än att täcka klotet */
+.amne-beskr { display: block; margin-bottom: 2px; color: var(--brass-light); overflow-wrap: anywhere; }
+.amne-beskr:empty { display: none; }
 /* Spela ämnet (#4572, 2026-12-28): Från början bredvid Spela ämnet, raden "Spelar … från … · n av m" bryts på smal skärm i stället för att täcka något */
 .amnen-spela-borja { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r); background: transparent; color: var(--parchment); font: inherit; cursor: pointer; }
 .amnen-spela-borja:focus-visible, .amnen-spela-knapp:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .amnen-spela-rad { flex: 1 1 100%; overflow-wrap: anywhere; }
+/* Religionerna enskilt (#4572, 2026-12-28): en rad per religion med namn, antal händelser och Spela; en rad per religion även på 400 px */
+.amne-religioner { flex-direction: column; flex-wrap: nowrap; gap: 4px; }
+.amne-religion { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 44px; }
+.amne-religion-namn { flex: 1 1 8em; min-width: 0; overflow-wrap: anywhere; color: var(--parchment); }
+.amne-religion-antal { flex: none; color: var(--brass-light); font: 400 var(--fs-1, 12px)/1.2 var(--f-mono, monospace); }
+.amne-religion-spela { flex: none; min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--brass); border-radius: var(--r); background: transparent; color: var(--brass-light); font: inherit; cursor: pointer; }
+.amne-religion-spela:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.amne-religioner-nota { margin: 4px 0 0; font-size: var(--fs-1, 12px); color: var(--parchment-dim, var(--parchment)); }
 /* Mobilprov 2026-12-28 (1): den utfällda figurnoten har normal radhöjd även på mobil (44 px-regeln gäller bara den hopfällda raden), högst två rader och rullar annars */
 @media (max-width: 760px) { .prova-note.prova-tyst .prova-figur-info.oppen { line-height: 1.3; min-height: 0; } }
 /* Ett fält vid Följ (#4572, tillsynens mobiltest): raden "Pausad vid … Nästa: …" göms när fokusfältet har Spela/Fortsätt, så att bara fältet och det aktuella kortet syns */
 body.prova-amnen .app.focusing:has(#focus-bar:not([hidden]) #focus-action:not([hidden])) #pause-note { display: none !important; }
+
+/* Personer och Kvinnors historia som egna rader under de åtta ämnena (#4572, 2026-12-28): samma rad som ett ämne, med Spela vid sidan; beskrivningen högst två rader */
+.amne-post-tema .amne-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.amne-post-tema .amne-tema-spela { align-self: center; }
