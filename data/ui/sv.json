@@ -2477,5 +2477,9 @@
   "lic.and": "och",
   "prova.figurer.stillKort": "Figurerna är illustrationer · mer",
   "amne.clear": "Visa alla ämnen",
-  "amne.more": "Turer och teman: {name}"
+  "amne.more": "Turer och teman: {name}",
+  "amne.religions": "Religioner i ämnet",
+  "amne.religionPlay": "Spela",
+  "amne.religionPlayName": "Spela {name}",
+  "amne.religionsNote": "Bara en del av de religiösa händelserna är kopplade till en enskild religion än."
 }

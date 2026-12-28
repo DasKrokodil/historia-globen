@@ -32980,6 +32980,25 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('Ämnesvyn (#4572): Religion har en pil till de enskilda religionerna, var och en med antal och egen Spela', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
+    try {
+      await tp.locator('#amne-knapp').click();
+      const post = tp.locator('#amne-ark .amne-post', { has: tp.locator('[data-amne="tro"]') });
+      await post.locator('.amne-mer').click();
+      await tp.locator('#amne-ark .amne-religion').first().waitFor({ state: 'visible', timeout: T.step });
+      const namn = await tp.locator('#amne-ark .amne-religion-namn').allInnerTexts();
+      for (const n of ['Buddhism', 'Islam', 'Kristendom', 'Sikhism']) if (!namn.includes(n)) throw new Error(`religionen ${n} saknas i listan: ${namn.join(', ')}`);
+      const rad = tp.locator('#amne-ark .amne-religion', { hasText: 'Kristendom' });
+      if (!/^2 händelser$/.test((await rad.locator('.amne-religion-antal').innerText()).trim())) throw new Error('Kristendom har inte 2 händelser (fältet religion på händelserna)');
+      await rad.locator('.amne-religion-spela').click();
+      await tp.waitForFunction(() => /^Spelar Kristendom från .+ · 1 av 2$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${namn.join(', ')}; Spela på Kristendom ger "1 av 2"`;
+    } finally { await tctx.close(); }
+  });
+
   await check('Ämnesvyn (#5123): hemvyn visar Visste du?-kortet med pyramiderna och mammutarna utan delad adress, men inte med en delad adress', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen');

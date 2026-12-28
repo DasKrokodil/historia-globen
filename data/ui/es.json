@@ -2602,5 +2602,9 @@
   "lic.and": "y",
   "prova.figurer.stillKort": "Las figuras son ilustraciones · más",
   "amne.clear": "Mostrar todos los ámbitos",
-  "amne.more": "Recorridos y temas: {name}"
+  "amne.more": "Recorridos y temas: {name}",
+  "amne.religions": "Religiones del ámbito",
+  "amne.religionPlay": "Reproducir",
+  "amne.religionPlayName": "Reproducir {name}",
+  "amne.religionsNote": "Hasta ahora solo una parte de los hechos religiosos está vinculada a una religión concreta."
 }

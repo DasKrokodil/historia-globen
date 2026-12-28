@@ -2602,5 +2602,9 @@
   "lic.and": "und",
   "prova.figurer.stillKort": "Die Figuren sind Illustrationen · mehr",
   "amne.clear": "Alle Bereiche zeigen",
-  "amne.more": "Touren und Themen: {name}"
+  "amne.more": "Touren und Themen: {name}",
+  "amne.religions": "Religionen im Bereich",
+  "amne.religionPlay": "Abspielen",
+  "amne.religionPlayName": "{name} abspielen",
+  "amne.religionsNote": "Bisher ist nur ein Teil der religiösen Ereignisse einer einzelnen Religion zugeordnet."
 }

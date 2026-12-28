@@ -2602,5 +2602,9 @@
   "lic.and": "and",
   "prova.figurer.stillKort": "The figures are illustrations · more",
   "amne.clear": "Show all subjects",
-  "amne.more": "Tours and themes: {name}"
+  "amne.more": "Tours and themes: {name}",
+  "amne.religions": "Religions in the subject",
+  "amne.religionPlay": "Play",
+  "amne.religionPlayName": "Play {name}",
+  "amne.religionsNote": "Only some of the religious events are linked to an individual religion so far."
 }
