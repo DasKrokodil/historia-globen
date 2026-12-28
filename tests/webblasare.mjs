@@ -34039,6 +34039,50 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  // Tryck som inte nådde fram (#5282): med riktigt tryck (touchscreen.tap, elementFromPoint i knappens mitt) på 400 × 800 och 800 × 380 ska Pausa gå att nå medan Spela ämnet visar ett kort,
+  // och ämnesradens osynliga yta får inte fånga tryck bredvid pillret. Marken (#5282) i namnet lägger kontrollen i jobbet amnen.
+  await check('Tryck som når fram (#5282): Pausa går att trycka på medan ett kort är öppet, och ämnesraden fångar inte tryck bredvid pillret (400 × 800, 800 × 380, riktigt tryck)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 800 px)';
+    const out = [];
+    for (const [width, height] of [[400, 800], [800, 380]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?ny=5282', '#y=-1505', { hasTouch: true, isMobile: true });
+      try {
+        await tp.locator('#amne-knapp').click();
+        await tp.locator('#amne-ark [data-amne="krig"]').click();
+        await tp.waitForTimeout(400);
+        if (await tp.evaluate(() => !!document.querySelector('dialog.amne-ark[open]'))) await tp.keyboard.press('Escape');
+        await tp.waitForTimeout(500);
+        // 1) ytan bredvid pillret hör inte till ämnesraden
+        const fang = await tp.evaluate(() => {
+          const k = document.querySelector('.amne-knapp').getBoundingClientRect();
+          const t = document.elementFromPoint(innerWidth - 12, k.top + k.height / 2);
+          return t && t.closest('.amne-rad') ? `${t.className || t.tagName} på x ${innerWidth - 12}` : '';
+        });
+        if (fang) throw new Error(`${width} × ${height}: ämnesraden fångar tryck bredvid pillret (${fang})`);
+        // 2) Spela ämnet, vänta på kortet, tryck på Pausa med riktigt tryck
+        const knapp = tp.locator('#amnen-spela .amnen-spela-knapp');
+        const borja = await knapp.boundingBox();
+        await tp.touchscreen.tap(borja.x + borja.width / 2, borja.y + borja.height / 2);
+        await tp.waitForTimeout(300);
+        const fore = (await knapp.textContent()).trim();
+        const mitt = async () => { const b = await knapp.boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+        let m;
+        await tp.locator('#detail:not([hidden])').waitFor({ state: 'visible', timeout: T.load });
+        await tp.waitForTimeout(600);
+        m = await mitt();
+        const traff = await tp.evaluate(({ x, y }) => { const t = document.elementFromPoint(x, y); return !!t && !!t.closest('.amnen-spela-knapp') && getComputedStyle(document.getElementById('amnen-spela')).visibility === 'visible'; }, m);
+        if (!traff) throw new Error(`${width} × ${height}: Pausa ligger under något annat eller är dold när kortet är öppet (tryck vid ${Math.round(m.x)}, ${Math.round(m.y)})`);
+        await tp.touchscreen.tap(m.x, m.y);
+        await tp.waitForTimeout(500);
+        const efter = (await knapp.textContent()).trim();
+        if (!/Fortsätt/i.test(efter)) throw new Error(`${width} × ${height}: trycket på Pausa gjorde inget (knappen säger "${efter}", förut "${fore}")`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} × ${height}: Pausa når fram med kortet öppet, ämnesraden fångar inget bredvid pillret`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   // Språkvyn som helskärmsscen från temat Språk och skrift (#5229, steg 1). Marken (sprakscen) i namnet lägger kontrollen i jobbet amnen.
   await check('Språkvyn från temat (sprakscen): raden Se språken öppnar nattklotet som helskärm med märke, Lämna på minst 44 px, fokus in och tillbaka, utan medaljer och andra fönster, med listan och teckenförklaringen bakom ?; Escape stänger; ?vy=dagens har ingen rad', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
