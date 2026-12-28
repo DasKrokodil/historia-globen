@@ -2489,6 +2489,9 @@
   "amnen.spela.forts": "Continuer",
   "amnen.spela.om": "Rejouer",
   "amnen.spela.npm": "{n} sur {m}",
+  "amnen.spela.fran": "Lecture de {namn} à partir de {year} · {n} sur {m}",
+  "amnen.spela.borjar": "Commence à partir de {year}",
+  "amnen.spela.franBorjan": "Depuis le début",
   "amnen.spela.slut": "Fin du domaine",
   "amnen.spela.tragedi": "En pause devant un événement difficile. Continuez quand vous voulez passer à la suite.",
   "amnen.spela.tom": "Plus rien dans ce domaine à partir de cette année.",
@@ -2600,5 +2603,9 @@
   "prova.figurer.stillKort": "Les figures sont des illustrations · plus",
   "amne.clear": "Afficher tous les domaines",
   "help.s3t.amnen": "Choisissez une guerre, un empire ou une religion sous Chercher. Les thèmes, des sélections d’événements liés, se trouvent sous Choisir un domaine.",
-  "amne.more": "Visites et thèmes : {name}"
+  "amne.more": "Visites et thèmes : {name}",
+  "amne.religions": "Religions du domaine",
+  "amne.religionPlay": "Lire",
+  "amne.religionPlayName": "Lire {name}",
+  "amne.religionsNote": "Pour l’instant, seule une partie des événements religieux est rattachée à une religion précise."
 }
