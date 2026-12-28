@@ -2492,6 +2492,7 @@
   "amnen.spela.fran": "Reproduciendo {namn} desde {year} · {n} de {m}",
   "amnen.spela.borjar": "Empieza desde {year}",
   "amnen.spela.franBorjan": "Desde el principio",
+  "amnen.spela.franAr": "Reproducir desde {year}",
   "amnen.spela.slut": "Fin del ámbito",
   "amnen.spela.tragedi": "En pausa ante un acontecimiento difícil. Continúe cuando quiera seguir.",
   "amnen.spela.tom": "No hay nada más en este ámbito a partir de este año.",

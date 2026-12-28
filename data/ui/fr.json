@@ -2492,6 +2492,7 @@
   "amnen.spela.fran": "Lecture de {namn} à partir de {year} · {n} sur {m}",
   "amnen.spela.borjar": "Commence à partir de {year}",
   "amnen.spela.franBorjan": "Depuis le début",
+  "amnen.spela.franAr": "Lire à partir de {year}",
   "amnen.spela.slut": "Fin du domaine",
   "amnen.spela.tragedi": "En pause devant un événement difficile. Continuez quand vous voulez passer à la suite.",
   "amnen.spela.tom": "Plus rien dans ce domaine à partir de cette année.",

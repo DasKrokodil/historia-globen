@@ -39,3 +39,13 @@ DasKrokodils fråga 2026-12-28 (#4572): "När jag valt ett ämne är det tänt s
 - Musik (`data/musik.json`, 32 stycken med `events`): följ ämnet Kultur och arkitektur, eller de ämnen styckenas händelser tillhör.
 - Väsen (`data/prova-vasen.json`, 21 väsen ur folktro och sägner): passar Religion (tro och myter) eller Kultur; kräver DasKrokodils val.
 - Relief: hör till Jorden och himlen (landformer), inget annat ämne.
+
+## Tillägg: Personer och Kvinnors historia som egna rader
+
+DasKrokodil 2026-12-28 (#4572), på frågan om Personer och Kvinnors historia ska få en egen synlig rad längst ned i Välj ett ämne, med samma urval och kamé-markörer, utan ny data och utan ändrade kategorier: "Ja, gör det".
+
+**Min tolkning (inte hans ord):** två egna rader, "Personer" och "Kvinnors historia", efter de åtta ämnena (efter alla ämnen, sist i listan). Namn och första meningen av beskrivningen ur temats egna fält `name` och `intro` (alla fem språk), antalet är temats synliga händelser. Ett tryck på raden väljer temat som underraden gjorde (`startFocus('theme:…')`, samma tillstånd), och en egen Spela spelar temats händelser från den tidigaste, med samma fält och Från början som ämnena. De är borttagna som underrader under Makt och riken (inte dubblerade). Kategorier, data och Visste du?-medaljerna är orörda.
+
+## Tillägg: knappen säger startåret
+
+Tillsynens förtydligande efter designgranskningen, inom DasKrokodils ja till att visa var spelningen börjar: knappen heter "Spela från <år>" (före start), "Från början" ligger bredvid som andra val, och den separata raden före start är borta så att det blir en rad.
