@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Historia-globen: Dagens citat (#566, #2616)",
-  "description": "data/citat.json (första batchen i #2618; kortet Dagens citat i #2617, js/ui/citat.js). Det som schemat inte kan uttrycka (person eller verk, att källor och händelser finns, längden på korta citat, att tillskrivna citat har ett skäl och att ingen översättning ligger på originalets språk) kontrolleras i scripts/validate-site.py (citat_problems).",
+  "description": "data/citat.json (första batchen i #2618; kortet Dagens citat i #2617, js/ui/citat.js). Det som schemat inte kan uttrycka (person eller verk, att källor och händelser finns, längden på korta citat, att tillskrivna citat har ett skäl, att ingen översättning ligger på originalets språk och att svensk översättning finns när originalet inte är svenska) kontrolleras i scripts/validate-site.py (citat_problems).",
   "type": "object",
   "required": ["schema", "citat"],
   "additionalProperties": false,
@@ -17,6 +17,16 @@
     "text": {
       "type": "object",
       "required": ["sv"],
+      "properties": {
+        "sv": { "type": "string", "pattern": ".+" },
+        "en": { "type": "string", "pattern": ".+" },
+        "de": { "type": "string", "pattern": ".+" },
+        "es": { "type": "string", "pattern": ".+" },
+        "fr": { "type": "string", "pattern": ".+" }
+      }
+    },
+    "translation": {
+      "type": "object",
       "properties": {
         "sv": { "type": "string", "pattern": ".+" },
         "en": { "type": "string", "pattern": ".+" },
@@ -45,8 +55,8 @@
           }
         },
         "translation": {
-          "$ref": "#/$defs/text",
-          "description": "Historia-globens egen översättning per språk, alltid märkt som översättning. Skyddade översättningar kopieras inte. Inget språk här får vara originalets."
+          "$ref": "#/$defs/translation",
+          "description": "Historia-globens egen översättning per språk, alltid märkt som översättning. Skyddade översättningar kopieras inte. Inget språk här får vara originalets. sv krävs utom när originalet är svenska (#4780, validate-site.py)."
         },
         "person": { "$ref": "#/$defs/text", "description": "Personen som sa eller skrev citatet. Person, verk eller båda krävs (validate-site.py)." },
         "work": { "$ref": "#/$defs/text", "description": "Verket, talet eller dokumentet citatet kommer ur." },
