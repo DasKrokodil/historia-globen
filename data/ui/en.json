@@ -2607,6 +2607,7 @@
   "amne.allNote": "When no subject is chosen, all subjects are shown. The cross next to the subject button takes you back here.",
   "help.s3t.amnen": "Choose a war, an empire or a religion under Search. Themes, selections of events that belong together, are under Choose a subject.",
   "amne.more": "Tours and themes: {name}",
+  "medal.hide": "Close the medals",
   "amne.religions": "Religions in the subject",
   "amne.religionPlay": "Play",
   "amne.religionPlayName": "Play {name}",
