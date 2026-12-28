@@ -36,6 +36,9 @@ export class GeologicSlider {
     this.path.setAttribute('aria-label', ui('geo.crumbs.label'));
     this.big = bigHost ? el('p', 'geo-big') : null; // den stora avläsningen i huvudet (#1517); skärmläsaren läser den i readout
     if (this.big) { this.big.setAttribute('aria-hidden', 'true'); bigHost.append(this.big); }
+    // Märkningen vid årtalet (#5208): står så länge globen visar en rekonstruerad karta, med streckad kant (inte bara färg)
+    this.badge = bigHost ? el('p', 'geo-recon') : null;
+    if (this.badge) bigHost.append(this.badge);
     this.ends = el('p', 'geo-ends');
 
     this.range = el('input', 'geo-range');
@@ -107,7 +110,14 @@ export class GeologicSlider {
       this.moreBtn.textContent = ui('geo.more');
       this.moreBtn.setAttribute('aria-controls', this.more.id);
       this.moreBtn.setAttribute('aria-expanded', 'false');
-      this.moreBtn.addEventListener('click', () => this.moreBtn.setAttribute('aria-expanded', String(root.classList.toggle('geo-more-open'))));
+      // Mer och Om kartan fäller ut innehåll i den rullande panelen: rulla så att det nya syns, annars hamnar Om kartan under kanten (#5260)
+      const visaNytt = () => this.more.scrollIntoView({ block: 'nearest' });
+      this.moreBtn.addEventListener('click', () => {
+        const open = root.classList.toggle('geo-more-open');
+        this.moreBtn.setAttribute('aria-expanded', String(open));
+        if (open) visaNytt();
+      });
+      this.about.addEventListener('toggle', () => { if (this.about.open) visaNytt(); });
       controls.append(this.moreBtn);
       this.about.firstChild.after(this.mark, this.mapNote, this.ends, this.overview.root);
       this.words = words && new GeologicWords(words); // "Vad betyder orden?": knappen står efter nivåerna, rutan överst
@@ -243,6 +253,7 @@ export class GeologicSlider {
 
   _drawMark() {
     const { base } = this;
+    if (this.badge) this.badge.textContent = base ? ui('geo.recon.badge') : '';
     if (!base) { this.mark.textContent = ui('geo.mark.today'); return; }
     const title = el('strong'), what = el('p'), more = el('p');
     title.textContent = t(base.slice.title);
@@ -300,6 +311,7 @@ export class GeologicSlider {
     this.player.pause();
     this.player.onChange = () => {};
     this.big?.remove();
+    this.badge?.remove();
     this.mark?.remove();
     this.root.replaceChildren();
     this.root.classList.remove('geo-slider');

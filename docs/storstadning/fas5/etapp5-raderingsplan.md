@@ -1,5 +1,7 @@
 # Etapp 5: raderingsplan per modul (bara underlag, ingenting raderas)
 
+**Uppdatering 2026-12-28:** DasKrokodil svarade "Gör raderingen på det sättet som föreslaget" ([beslut](../../beslut/2026-12-28-etapp-5-gom-inte-radera.md)): göm ingångarna, behåll all data, alla länkar och all lagerkod. Kontrollen av avsnitt G visade att `js/spel.js` och `js/affisch-a.js` **inte** är döda utan ingångsskript för `spel.html` och `affisch-a.html` (mätningen i avsnitt 7 räknade bara `import`-satser, inte `<script src>` i HTML). Omgång 1 i avsnitt 4 och rad "Död kod" i avsnitt 5 gäller därför inte längre: inget raderas utan ett nytt ja.
+
 Del av #5124 (ombyggnaden, #4572, k1; arkitektens etapp 5). Skriven 2026-12-27 mot `main` 672f18fe (v7.0.0). Ändrar ingen kod, data eller bild.
 
 **Så läser du den.** Avsnitt 1 är en kort slutsats. Avsnitt 2 är en rad per kandidat i arkitektens lista (`ark-p0-forsiktig.md`, `kandidater_for_radering_etapp_5`). Avsnitt 3 beskriver länkarna som inte får gå sönder. Avsnitt 4 är omgångsplanen, avsnitt 5 tabellen "radera / behåll / göm" och avsnitt 6 vad som kräver DasKrokodils val.
@@ -110,8 +112,8 @@ Summa Platt + jämför 1 509 rader; regionvyn 2 015 rader (arkitektens 3 734 och
 
 | Fil | Rader | Läge |
 |---|---|---|
-| `js/affisch-a.js` | 269 | Ingen `import`; nämns bara av `poster-a.js` (kommentar) och två prov (`affisch-a.webblasare.mjs`, `maerke.test.mjs`). Kontrollera mot `data/affisch-a.json` innan borttagning. |
-| `js/spel.js` | 42 | Ingen träff i någon annan fil. Säker att radera. |
+| `js/affisch-a.js` | 269 | **Används (rättat 2026-12-28):** ingångsskript för `affisch-a.html`, rotmodul i `validate-site.py`. Ingen `import`; nämns bara av `poster-a.js` (kommentar) och två prov (`affisch-a.webblasare.mjs`, `maerke.test.mjs`). Kontrollera mot `data/affisch-a.json` innan borttagning. |
+| `js/spel.js` | 42 | **Används (rättat 2026-12-28):** ingångsskript för `spel.html` (dev-bygget), rotmodul i `validate-site.py`. Raderas inte. |
 | Provkod bakom `?prova=` (`PROVLAGE=false` i produktion): figurer, animationer, jordens-*, `platt-prov.js`, `overraska*`, `svarar*`, `musik`, `medaljer`, m.fl. | ca 19 500 (arkitektens mätning, EJ omräknad) | **Inte död:** den är dev-provkod som k1 kan slå på; hör inte till etapp 5. Raderas i så fall efter ett separat beslut. |
 
 Mätningen av oimporterade filer gav bara dessa två av 302 filer under `js/` (ANTAGANDE: dynamiska importer med mallsträng, till exempel `import(`./${namn}.js`)`, kan dölja fler, och omvänt kan en importerad fil vara död i praktiken; en djupare analys kräver ett körbart täckningsprov).
@@ -157,7 +159,7 @@ Förutsättningar före omgång 1: Ämnen-vyn är standard (etapp 3–4 i `ark-p
 | Omg. | Pull request | Gör | Rör | Risk | Dagar (GISSAT) |
 |---|---|---|---|---|---|
 | 0 | `?avancerat=1` (förutsättning, inte radering) | En flagga som visar de gamla ingångarna; adressen skrivs inte tillbaka; ingen yta försvinner. Beslutsfil. | `index.html`, `css/style.css`, `main.js`, `data/ui/*` | låg | 1 |
-| 1 | Död kod | Radera `js/spel.js` och (efter kontroll av `affisch-a`) `js/affisch-a.js` | 2 filer, 2 prov | låg | 0,5 |
+| 1 | ~~Död kod~~ (inaktuell 2026-12-28) | Båda filerna används som ingångsskript; inget raderas | – | – | 0 |
 | 2 | Göm ingångar | CSS/markup: Turer, Lager, Teman, Platt, Jämför, Stegknappar, Uppdrag, Quiz-knapp, Händelser-växeln göms utan `?avancerat=1`. Skriv om bara de webbläsarkontroller som klickar på dem (heuristik 109–112 per modul; använd `?avancerat=1` i kontrollerna i stället för att ta bort dem). | `index.html`, `css/`, `tests/webblasare.mjs`, `tests/jobb.json` | medel | 3–4 |
 | 3 | Radera Jämför | `comparebar.js`, `controllers/compare.js`, `compare-rules.js`, `index.html`-raden `#compare-bar`, `jamfor*.test.mjs`, kontrollerna "jämför…" | 3 + 1 filer, 3 prov, ~15 kontroller | låg–medel | 1 |
 | 4 | Radera Quiz (valfritt) | `quiz.js`, `data/quiz.json`; behåll `quiz-rules.js` | 2 filer, 1 prov, 9 kontroller | låg | 0,5 |
@@ -187,7 +189,7 @@ Omgång 2 är den som ger det besökaren märker; omgångarna 3–5 är små och
 | Regionvyn (6 filer) | 2 015 | **Behåll** | Ritväg #1641; delar `region-frame.js` med globen. |
 | Jämför två tider (3 filer) | 407 | **Göm**, radera i omgång 3 | Fristående med egna prov. |
 | Stegknappar och hastighet (markup) | ~10 rader | **Göm** | Enda tidsstyrning med tangentbord; UX avgör. |
-| Död kod (`affisch-a.js`, `spel.js`) | 311 | **Radera** | Ingen importerare (MÄTT). |
+| Ingångsskript (`affisch-a.js`, `spel.js`) | 311 | **Behåll** (rättat 2026-12-28) | Ingen `import`, men `<script src>` i `affisch-a.html` och `spel.html`. |
 | Bilder under `images/` | 2 442 filer, 342 MB | **Behåll** | Inga föräldralösa (MÄTT utom falskt larm). |
 | Provkod bakom `?prova=` | ca 19 500 | utanför planen | Eget beslut. |
 

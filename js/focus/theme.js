@@ -11,7 +11,7 @@ import { hasPoint } from '../global-events.js';
 import { langs, pointCenter, selectionSpan, warnHuntImpossible } from './util.js';
 import { themeKeywords } from '../search-index.js';
 import { themeRouteIds } from '../theme-lines.js';
-import { isProva } from '../prova.js';
+import { isProva, arNyaSidan } from '../prova.js';
 import { figure } from '../ui/panel.js';
 
 export function entry(app) {
@@ -110,6 +110,28 @@ export function entry(app) {
         book: { page: contents ? 'contents' : 'cover', onSwitch: () => showCard(f, !contents), onEvent: id => openChapter(f, id) } } });
     app.surfaces.closeAll({ narrow: app.narrow.matches });
     $('app').classList.add('has-detail');
+    seSprakenRad(f);
+  }
+  /**
+   * Raden Se språken i temat Språk och skrift (#5229, steg 1): öppnar dagens nattklot som helskärmsscen. Bara i nya sidan (?vy=dagens är orört).
+   * Scenen stänger kortet (en dialog ligger ensam överst); när den stängs ritas temakortet om och fokus står på raden igen.
+   * Knappen sätts in efter "Öppna första kapitlet" i kortet och efter Nästa i startrutan, och ritas om varje gång kortet ritas om.
+   */
+  function seSprakenRad(f) {
+    if (!arNyaSidan || f.theme.id !== 'sprak-skrift') return;
+    const box = $('detail');
+    box.querySelectorAll('[data-se-spraken]').forEach(n => n.remove());
+    const anchor = box.querySelector('[data-scope-start]');
+    if (!anchor) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = `chip-btn${anchor.classList.contains('focus-action') ? ' focus-action' : ''}`; b.dataset.seSpraken = '';
+    b.textContent = ui('theme.sprak.open');
+    b.addEventListener('click', () => app.oppnaSprakScen?.(() => {
+      if (app.state.focus !== f) return; // temat har lämnats medan scenen var öppen
+      showCard(f);
+      $('detail').querySelector('[data-se-spraken]')?.focus({ preventScroll: true });
+    }));
+    anchor.insertAdjacentElement('afterend', b);
   }
   /**
    * Provläget teman (#4611): när temat börjar visas en enda ruta med rubrik, inledningens första mening, en bild och Nästa; resten ligger
@@ -136,6 +158,7 @@ export function entry(app) {
     next.classList.add('focus-action');
     story.append(lead, picture, next, more);
     next.focus({ preventScroll: true });
+    seSprakenRad(f); // raden låg i det som flyttades in under Mer om temat
     // Bilden hör till de långa fälten: den första av temats första händelser som har en visas, med sin bildtext och kredit
     const candidates = f.themeEvents.slice(0, 12);
     loadEventDetails(candidates).then(() => {

@@ -1293,7 +1293,6 @@ Tre av sjutton händelser fick en bild (`galoppbanan-i-saratoga-1863`, `tangdyna
 | `jogan-tsunamin-869` | Ett nutida foto av tallarna vid Sue no Matsuyama utan stöd på filsidan för kopplingen till tsunamin, och en modern karta. |
 | `spanska-formosa` | Bara kartor. |
 | `cricket-vid-cambay-1721` | En tidningssida från Texas 1910 och ett för smalt foto av Bradmans slagträ, fel motiv. |
-| `dream-of-the-red-chamber-1791` | Fel verk: omslaget till en Ming-utgåva av Västra kammaren, inte Drömmar om röda gemak. |
 
 ## Asien 1800–2000, nya söksätt (#3226, 2026-12-11)
 

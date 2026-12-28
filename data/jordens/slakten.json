@@ -270,11 +270,11 @@
       ],
       "review": "source-checked",
       "note": {
-        "sv": "Källorna skiljer sig: PBDB anger cirka 237–174,7 miljoner år sedan, Wikidata 200–183. PBDB:s spann används.",
-        "en": "The sources differ: PBDB gives about 237–174.7 million years ago, Wikidata 200–183. The PBDB span is used.",
-        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 237–174,7 Millionen Jahre, Wikidata 200–183. Verwendet wird die PBDB-Zeitspanne.",
-        "es": "Las fuentes discrepan: la PBDB indica unos 237–174,7 millones de años, Wikidata 200–183. Se usa el intervalo de la PBDB.",
-        "fr": "Les sources divergent : la PBDB indique environ 237 à 174,7 millions d’années, Wikidata 200 à 183. L’intervalle de la PBDB est utilisé."
+        "sv": "Källorna skiljer sig: PBDB anger cirka 237–174,7 miljoner år sedan, Wikidata 200–183. PBDB:s spann används. Den äldre gränsen 237 bygger på fynd som bara är bestämda till släktet (”Massospondylus sp.”, karn). Fynd bestämda till arten Massospondylus carinatus ligger inom 201,4–174,7, och Wikidatas 200–183 ligger nära det.",
+        "en": "The sources differ: PBDB gives about 237–174.7 million years ago, Wikidata 200–183. The PBDB span is used. The older limit 237 rests on finds identified only to the genus (“Massospondylus sp.”, Carnian). Finds identified as the species Massospondylus carinatus lie within 201.4–174.7, and Wikidata’s 200–183 is close to that.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 237–174,7 Millionen Jahre, Wikidata 200–183. Verwendet wird die PBDB-Zeitspanne. Die ältere Grenze 237 beruht auf Funden, die nur der Gattung zugeordnet sind („Massospondylus sp.“, Karnium). Funde, die der Art Massospondylus carinatus zugeordnet sind, liegen innerhalb von 201,4–174,7, und Wikidatas 200–183 liegt nahe daran.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 237–174,7 millones de años, Wikidata 200–183. Se usa el intervalo de la PBDB. El límite más antiguo, 237, se basa en hallazgos identificados solo a nivel de género («Massospondylus sp.», Carniense). Los hallazgos identificados como la especie Massospondylus carinatus están dentro de 201,4–174,7, y los 200–183 de Wikidata se acercan a eso.",
+        "fr": "Les sources divergent : la PBDB indique environ 237 à 174,7 millions d’années, Wikidata 200 à 183. L’intervalle de la PBDB est utilisé. La limite la plus ancienne, 237, repose sur des découvertes identifiées seulement au genre (« Massospondylus sp. », Carnien). Les découvertes identifiées comme l’espèce Massospondylus carinatus se situent dans 201,4 à 174,7, et les 200 à 183 de Wikidata s’en approchent."
       },
       "image": {
         "file": "images/jordens/massospondylus.webp",
@@ -344,6 +344,13 @@
         "credit": "Sebastian Bergmann from Siegburg, Germany / Wikimedia Commons",
         "license": "CC BY-SA 2.0",
         "source": "commons-bild-dilophosaurus"
+      },
+      "note": {
+        "sv": "Fyndet i Indien (Andhra Pradesh) är i PBDB bestämt som ”aff. Dilophosaurus sp.”, alltså en osäker bestämning, och PBDB anmärker att koordinaterna ligger nordväst om området som beskrivs i texten (Sironcha och Maleri). Läget i Indien är ungefärligt.",
+        "en": "The find in India (Andhra Pradesh) is identified in PBDB as “aff. Dilophosaurus sp.”, an uncertain identification, and PBDB remarks that the coordinates lie northwest of the area described in the text (Sironcha and Maleri). The position in India is approximate.",
+        "de": "Der Fund in Indien (Andhra Pradesh) ist in der PBDB als „aff. Dilophosaurus sp.“ bestimmt, also unsicher, und die PBDB merkt an, dass die Koordinaten nordwestlich des im Text beschriebenen Gebiets liegen (Sironcha und Maleri). Die Position in Indien ist ungefähr.",
+        "es": "El hallazgo de India (Andhra Pradesh) está identificado en la PBDB como «aff. Dilophosaurus sp.», una identificación dudosa, y la PBDB señala que las coordenadas están al noroeste de la zona descrita en el texto (Sironcha y Maleri). La posición en India es aproximada.",
+        "fr": "La découverte en Inde (Andhra Pradesh) est identifiée dans la PBDB comme « aff. Dilophosaurus sp. », donc de façon douteuse, et la PBDB note que les coordonnées se trouvent au nord-ouest de la zone décrite dans le texte (Sironcha et Maleri). La position en Inde est approximative."
       }
     },
     {
@@ -395,6 +402,13 @@
         "credit": "WehaveaTrex / Wikimedia Commons",
         "license": "CC BY-SA 4.0",
         "source": "commons-bild-cryolophosaurus"
+      },
+      "note": {
+        "sv": "Fyndplatsen i Antarktis (PBDB, läge efter ett närliggande landmärke, minutprecision) ligger utanför kartmodellens plattpolygoner vid 185 och 195 miljoner år sedan. Läget kan därför inte beräknas och ska visas som ”saknar beräknat läge” (beslut #3780), inte på dagens plats.",
+        "en": "The find site in Antarctica (PBDB, position from a nearby landmark, minute precision) lies outside the map model’s plate polygons at 185 and 195 million years ago. The position therefore cannot be calculated and is to be shown as “no calculated position” (decision #3780), not at today’s location.",
+        "de": "Der Fundort in der Antarktis (PBDB, Position nach einem nahen Landmarker, Minutengenauigkeit) liegt bei 185 und 195 Millionen Jahren außerhalb der Plattenpolygone des Kartenmodells. Die Position lässt sich daher nicht berechnen und soll als „keine berechnete Position“ gezeigt werden (Beschluss #3780), nicht am heutigen Ort.",
+        "es": "El yacimiento de la Antártida (PBDB, posición según un punto de referencia cercano, precisión de minutos) queda fuera de los polígonos de placas del modelo del mapa a 185 y 195 millones de años. Por eso la posición no se puede calcular y debe mostrarse como «sin posición calculada» (decisión #3780), no en el lugar de hoy.",
+        "fr": "Le site de l’Antarctique (PBDB, position d’après un repère proche, précision en minutes) se trouve en dehors des polygones de plaques du modèle de la carte à 185 et 195 millions d’années. La position ne peut donc pas être calculée et doit être montrée comme « sans position calculée » (décision #3780), pas à l’emplacement actuel."
       }
     },
     {
@@ -977,6 +991,13 @@
         "credit": "Emőke Dénes / Wikimedia Commons",
         "license": "CC BY-SA 2.5",
         "source": "commons-bild-ichthyosaurus"
+      },
+      "note": {
+        "sv": "Spannet 227,3–100,5 gäller alla fynd i PBDB som förs till släktet. De äldsta fynden är bara bestämda till släktet (”Ichthyosaurus sp.”, sen trias); fynd bestämda till art börjar vid cirka 205,7. Wikidata saknar tider för släktet.",
+        "en": "The span 227.3–100.5 covers all finds in PBDB assigned to the genus. The oldest finds are identified only to the genus (“Ichthyosaurus sp.”, Late Triassic); finds identified to species begin at about 205.7. Wikidata has no times for the genus.",
+        "de": "Die Zeitspanne 227,3–100,5 gilt für alle Funde in der PBDB, die der Gattung zugeordnet werden. Die ältesten Funde sind nur der Gattung zugeordnet („Ichthyosaurus sp.“, späte Trias); auf Artebene bestimmte Funde beginnen bei etwa 205,7. Wikidata hat für die Gattung keine Zeiten.",
+        "es": "El intervalo 227,3–100,5 abarca todos los hallazgos de la PBDB atribuidos al género. Los hallazgos más antiguos están identificados solo a nivel de género («Ichthyosaurus sp.», Triásico tardío); los identificados a nivel de especie empiezan hace unos 205,7. Wikidata no tiene fechas para el género.",
+        "fr": "L’intervalle 227,3–100,5 couvre toutes les découvertes de la PBDB attribuées au genre. Les plus anciennes ne sont identifiées qu’au genre (« Ichthyosaurus sp. », Trias tardif) ; celles identifiées à l’espèce commencent vers 205,7. Wikidata n’a pas de dates pour ce genre."
       }
     },
     {
@@ -1151,11 +1172,11 @@
       ],
       "review": "source-checked",
       "note": {
-        "sv": "Källorna skiljer sig: PBDB anger cirka 154,8–66 miljoner år sedan, Wikidata 126–122. PBDB:s spann används.",
-        "en": "The sources differ: PBDB gives about 154.8–66 million years ago, Wikidata 126–122. The PBDB span is used.",
-        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 154,8–66 Millionen Jahre, Wikidata 126–122. Verwendet wird die PBDB-Zeitspanne.",
-        "es": "Las fuentes discrepan: la PBDB indica unos 154,8–66 millones de años, Wikidata 126–122. Se usa el intervalo de la PBDB.",
-        "fr": "Les sources divergent : la PBDB indique environ 154,8 à 66 millions d’années, Wikidata 126 à 122. L’intervalle de la PBDB est utilisé."
+        "sv": "Källorna skiljer sig: PBDB anger cirka 154,8–66 miljoner år sedan, Wikidata 126–122. PBDB:s spann används. Den yngre gränsen 66 bygger på fynd som PBDB märker ”? Iguanodon sp.”, alltså en osäker bestämning. Fynd som är bestämda till art, utan frågetecken eller ”cf.”, ligger inom cirka 145,06–100,5. Wikidatas 126–122 är smalare än båda.",
+        "en": "The sources differ: PBDB gives about 154.8–66 million years ago, Wikidata 126–122. The PBDB span is used. The younger limit 66 rests on finds that PBDB labels “? Iguanodon sp.”, that is, an uncertain identification. Finds identified to species, without a question mark or “cf.”, lie within about 145.06–100.5. Wikidata’s 126–122 is narrower than both.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 154,8–66 Millionen Jahre, Wikidata 126–122. Verwendet wird die PBDB-Zeitspanne. Die jüngere Grenze 66 beruht auf Funden, die die PBDB mit „? Iguanodon sp.“ kennzeichnet, also einer unsicheren Bestimmung. Funde, die ohne Fragezeichen oder „cf.“ einer Art zugeordnet sind, liegen innerhalb von etwa 145,06–100,5. Wikidatas 126–122 ist enger als beides.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 154,8–66 millones de años, Wikidata 126–122. Se usa el intervalo de la PBDB. El límite más reciente, 66, se basa en hallazgos que la PBDB marca como «? Iguanodon sp.», es decir, una identificación dudosa. Los hallazgos identificados a nivel de especie, sin signo de interrogación ni «cf.», están dentro de unos 145,06–100,5. Los 126–122 de Wikidata son más estrechos que ambos.",
+        "fr": "Les sources divergent : la PBDB indique environ 154,8 à 66 millions d’années, Wikidata 126 à 122. L’intervalle de la PBDB est utilisé. La limite la plus récente, 66, repose sur des découvertes que la PBDB note « ? Iguanodon sp. », donc une identification douteuse. Les découvertes identifiées à l’espèce, sans point d’interrogation ni « cf. », se situent dans environ 145,06 à 100,5. Les 126 à 122 de Wikidata sont plus étroits que les deux."
       },
       "image": {
         "file": "images/jordens/iguanodon.webp",
@@ -1341,11 +1362,11 @@
       ],
       "review": "source-checked",
       "note": {
-        "sv": "Källorna skiljer sig: PBDB anger cirka 110,1–106,3 miljoner år sedan, Wikidata 9,6–9,2. PBDB:s spann används.",
-        "en": "The sources differ: PBDB gives about 110.1–106.3 million years ago, Wikidata 9.6–9.2. The PBDB span is used.",
-        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 110,1–106,3 Millionen Jahre, Wikidata 9,6–9,2. Verwendet wird die PBDB-Zeitspanne.",
-        "es": "Las fuentes discrepan: la PBDB indica unos 110,1–106,3 millones de años, Wikidata 9,6–9,2. Se usa el intervalo de la PBDB.",
-        "fr": "Les sources divergent : la PBDB indique environ 110,1 à 106,3 millions d’années, Wikidata 9,6 à 9,2. L’intervalle de la PBDB est utilisé."
+        "sv": "Källorna skiljer sig: PBDB anger cirka 110,1–106,3 miljoner år sedan, Wikidata 9,6–9,2. PBDB:s spann används. Wikidatas 9,6–9,2 miljoner år passar inte med PBDB:s fynd (110,1–106,3) och ser ut som ett fel i Wikidata. Det värdet används inte.",
+        "en": "The sources differ: PBDB gives about 110.1–106.3 million years ago, Wikidata 9.6–9.2. The PBDB span is used. Wikidata’s 9.6–9.2 million years does not fit PBDB’s find (110.1–106.3) and looks like an error in Wikidata. That value is not used.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 110,1–106,3 Millionen Jahre, Wikidata 9,6–9,2. Verwendet wird die PBDB-Zeitspanne. Wikidatas 9,6–9,2 Millionen Jahre passt nicht zum Fund in der PBDB (110,1–106,3) und sieht nach einem Fehler in Wikidata aus. Dieser Wert wird nicht verwendet.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 110,1–106,3 millones de años, Wikidata 9,6–9,2. Se usa el intervalo de la PBDB. Los 9,6–9,2 millones de años de Wikidata no encajan con el hallazgo de la PBDB (110,1–106,3) y parecen un error de Wikidata. Ese valor no se usa.",
+        "fr": "Les sources divergent : la PBDB indique environ 110,1 à 106,3 millions d’années, Wikidata 9,6 à 9,2. L’intervalle de la PBDB est utilisé. Les 9,6 à 9,2 millions d’années de Wikidata ne correspondent pas à la découverte de la PBDB (110,1–106,3) et ressemblent à une erreur dans Wikidata. Cette valeur n’est pas utilisée."
       },
       "image": {
         "file": "images/jordens/argentinosaurus.webp",
@@ -1641,11 +1662,11 @@
       ],
       "review": "source-checked",
       "note": {
-        "sv": "Källorna skiljer sig: PBDB anger cirka 83,6–66 miljoner år sedan, Wikidata 68–66. PBDB:s spann används.",
-        "en": "The sources differ: PBDB gives about 83.6–66 million years ago, Wikidata 68–66. The PBDB span is used.",
-        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 83,6–66 Millionen Jahre, Wikidata 68–66. Verwendet wird die PBDB-Zeitspanne.",
-        "es": "Las fuentes discrepan: la PBDB indica unos 83,6–66 millones de años, Wikidata 68–66. Se usa el intervalo de la PBDB.",
-        "fr": "Les sources divergent : la PBDB indique environ 83,6 à 66 millions d’années, Wikidata 68 à 66. L’intervalle de la PBDB est utilisé."
+        "sv": "Källorna skiljer sig: PBDB anger cirka 83,6–66 miljoner år sedan, Wikidata 68–66. PBDB:s spann används. Fyndplatsen i Sonora i Mexiko (Cabullonabäckenet, okänd lokal) är bara uppskattad från en karta, med gradprecision i PBDB. Läget är ungefärligt.",
+        "en": "The sources differ: PBDB gives about 83.6–66 million years ago, Wikidata 68–66. The PBDB span is used. The find site in Sonora in Mexico (the Cabullona Basin, unknown locality) is only estimated from a map, with degree precision in PBDB. The position is approximate.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 83,6–66 Millionen Jahre, Wikidata 68–66. Verwendet wird die PBDB-Zeitspanne. Der Fundort in Sonora in Mexiko (Cabullona-Becken, unbekannte Lokalität) ist nur auf einer Karte geschätzt, mit Gradgenauigkeit in der PBDB. Die Position ist ungefähr.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 83,6–66 millones de años, Wikidata 68–66. Se usa el intervalo de la PBDB. El yacimiento de Sonora, en México (cuenca de Cabullona, localidad desconocida), está solo estimado a partir de un mapa, con precisión de grados en la PBDB. La posición es aproximada.",
+        "fr": "Les sources divergent : la PBDB indique environ 83,6 à 66 millions d’années, Wikidata 68 à 66. L’intervalle de la PBDB est utilisé. Le site de Sonora, au Mexique (bassin de Cabullona, localité inconnue), n’est qu’estimé d’après une carte, avec une précision en degrés dans la PBDB. La position est approximative."
       },
       "image": {
         "file": "images/jordens/tyrannosaurus.webp",
@@ -1991,11 +2012,11 @@
       ],
       "review": "source-checked",
       "note": {
-        "sv": "Källorna skiljer sig: PBDB anger cirka 100,5–61,66 miljoner år sedan, Wikidata 82–65. PBDB:s spann används.",
-        "en": "The sources differ: PBDB gives about 100.5–61.66 million years ago, Wikidata 82–65. The PBDB span is used.",
-        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 100,5–61,66 Millionen Jahre, Wikidata 82–65. Verwendet wird die PBDB-Zeitspanne.",
-        "es": "Las fuentes discrepan: la PBDB indica unos 100,5–61,66 millones de años, Wikidata 82–65. Se usa el intervalo de la PBDB.",
-        "fr": "Les sources divergent : la PBDB indique environ 100,5 à 61,66 millions d’années, Wikidata 82 à 65. L’intervalle de la PBDB est utilisé."
+        "sv": "Källorna skiljer sig: PBDB anger cirka 100,5–61,66 miljoner år sedan, Wikidata 82–65. PBDB:s spann används. Den yngre gränsen 61,66 bygger på ett enda fyndställe (tre poster) som PBDB daterar till sen maastricht–tidig paleocen. De övriga yngsta posterna slutar vid 66. Utan det fyndstället slutar spannet för cirka 66 miljoner år sedan.",
+        "en": "The sources differ: PBDB gives about 100.5–61.66 million years ago, Wikidata 82–65. The PBDB span is used. The younger limit 61.66 rests on a single find locality (three records) that PBDB dates to Late Maastrichtian–Early Paleocene. The other youngest records end at 66. Without that locality, the span ends about 66 million years ago.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 100,5–61,66 Millionen Jahre, Wikidata 82–65. Verwendet wird die PBDB-Zeitspanne. Die jüngere Grenze 61,66 beruht auf einer einzigen Fundstelle (drei Einträge), die die PBDB auf spätes Maastrichtium bis frühes Paläozän datiert. Die übrigen jüngsten Einträge enden bei 66. Ohne diese Fundstelle endet die Zeitspanne vor etwa 66 Millionen Jahren.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 100,5–61,66 millones de años, Wikidata 82–65. Se usa el intervalo de la PBDB. El límite más reciente, 61,66, se basa en un único yacimiento (tres registros) que la PBDB data del Maastrichtiense tardío al Paleoceno temprano. Los demás registros más recientes terminan en 66. Sin ese yacimiento, el intervalo termina hace unos 66 millones de años.",
+        "fr": "Les sources divergent : la PBDB indique environ 100,5 à 61,66 millions d’années, Wikidata 82 à 65. L’intervalle de la PBDB est utilisé. La limite la plus récente, 61,66, repose sur un seul gisement (trois enregistrements) que la PBDB date du Maastrichtien tardif au Paléocène précoce. Les autres enregistrements les plus récents s’arrêtent à 66. Sans ce gisement, l’intervalle se termine il y a environ 66 millions d’années."
       },
       "image": {
         "file": "images/jordens/mosasaurus.webp",
