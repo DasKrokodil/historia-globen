@@ -32711,7 +32711,11 @@ async function run(browser, vp) {
       const synliga = await tp.evaluate(() => [...document.querySelectorAll('button, a[href], input, summary, canvas[tabindex]')].filter(n => { const r = n.getBoundingClientRect(); const s = getComputedStyle(n); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && !n.closest('[hidden]'); }).length);
       await tp.locator('#more-toggle').click();
       const poster = await tp.evaluate(() => [...document.querySelectorAll('#more-menu .menu-group-body > *')].filter(n => n.getBoundingClientRect().height > 0).length);
-      if (poster !== 9) throw new Error(`Meny har ${poster} poster, väntade 9 (Sök är toppknapp, #5080; Språk och Större text är rader, #5089)`);
+      if (poster !== 12) throw new Error(`Meny har ${poster} poster, väntade 12 (Sök är toppknapp, #5080; Språk och Större text är rader, #5089; Kartor, Lager och Stöd sidan, #4572)`);
+      // Kartor (#4572): hopfälld från början, fäller ut Glob, Platt karta, Gammal karta och Jämför två tider; Lager och Stöd sidan står i Meny
+      if (await tp.locator('#btn-flat').isVisible()) throw new Error('Kartor ska vara hopfälld när Meny öppnas');
+      await tp.locator('#menu-kartor').click();
+      for (const id of ['btn-globe', 'btn-flat', 'btn-discovery', 'btn-compare', 'btn-layers', 'btn-support']) if (!(await tp.locator(`#${id}`).isVisible())) throw new Error(`#${id} syns inte i Meny (#4572)`);
       await tp.keyboard.press('Escape');
       if (await tp.locator('#more-toggle').getAttribute('aria-expanded') === 'true') await tp.locator('#more-toggle').click();
       // Arket: nio rader, ett val flyttar inte tiden och sätter kategorierna
@@ -32755,7 +32759,7 @@ async function run(browser, vp) {
       const scroll = await tp.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (scroll > 0) throw new Error(`sidscroll ${scroll} px med arket öppet`);
       if (errs.length) throw new Error(errs.join(' | '));
-      return `${synliga} synliga kontroller vid start, Meny 7 poster, arket 9 rader`;
+      return `${synliga} synliga kontroller vid start, Meny 12 poster, arket 9 rader`;
     } finally { await tctx.close(); }
   });
 
