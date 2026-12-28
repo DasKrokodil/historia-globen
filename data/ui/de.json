@@ -2489,6 +2489,10 @@
   "amnen.spela.forts": "Weiter",
   "amnen.spela.om": "Erneut abspielen",
   "amnen.spela.npm": "{n} von {m}",
+  "amnen.spela.fran": "Spielt {namn} ab {year} · {n} von {m}",
+  "amnen.spela.borjar": "Beginnt ab {year}",
+  "amnen.spela.franBorjan": "Von Anfang an",
+  "amnen.spela.franAr": "Ab {year} abspielen",
   "amnen.spela.slut": "Ende des Bereichs",
   "amnen.spela.tragedi": "Angehalten bei einem schweren Ereignis. Fahren Sie fort, wenn Sie weitergehen möchten.",
   "amnen.spela.tom": "Ab diesem Jahr gibt es in diesem Bereich nichts mehr.",
@@ -2599,6 +2603,12 @@
   "lic.and": "und",
   "prova.figurer.stillKort": "Die Figuren sind Illustrationen · mehr",
   "amne.clear": "Alle Bereiche zeigen",
+  "amne.more": "Touren und Themen: {name}",
+  "amne.allNote": "Ist kein Bereich gewählt, werden alle Bereiche gezeigt. Das Kreuz neben der Schaltfläche bringt Sie hierher zurück.",
   "help.s3t.amnen": "Wählen Sie unter Suchen einen Krieg, ein Reich oder eine Religion. Themen, Auswahlen zusammengehöriger Ereignisse, finden Sie unter Bereich wählen.",
-  "amne.more": "Touren und Themen: {name}"
+  "amne.more": "Touren und Themen: {name}",
+  "amne.religions": "Religionen im Bereich",
+  "amne.religionPlay": "Abspielen",
+  "amne.religionPlayName": "{name} abspielen",
+  "amne.religionsNote": "Bisher ist nur ein Teil der religiösen Ereignisse einer einzelnen Religion zugeordnet."
 }
