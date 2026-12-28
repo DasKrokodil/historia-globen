@@ -20,13 +20,17 @@ export function createLabels(app) {
 
   // Etikettens text och beskrivning, samma på globen och i Platt vy (#313).
   // Händelser i ett krig får årtalet framför namnet, i ett kort krig datumet (#204)
-  function labelText(e) {
+  // kort: utan årsparentesen ('5 år före', inte '5 år före (2021)'), för Platt vy på smal yta när den långa etiketten inte ryms (#5234)
+  function labelText(e, kort = false) {
     const focus = state.focus;
     let text = !e.partOf ? t(e.title) : `${focus?.fine ? dayParts(edtfSpan(e)[0])[0] : formatYear(e.start)} · ${t(e.title)}`;
     // Utanför Fokus säger tidsfönstrets händelser hur långt före eller efter året de ligger: "4 år före (1912)" eller
     // "om 2 år (1918)" (#995). Orden står i språkfilen, och model.js räknar avståndet och formaterar året så att även f.Kr. blir rätt (#434).
     const st = layer.state.get(e.id);
-    if (isNearInTime(e)) text += ` · ${formatDirection(st.when, state.wholeYear, st.when === 'past' ? e.end : e.start)}`;
+    if (isNearInTime(e)) {
+      const riktning = formatDirection(st.when, state.wholeYear, st.when === 'past' ? e.end : e.start);
+      text += ` · ${kort ? riktning.replace(/\s*\([^()]*\)\s*$/, '') : riktning}`;
+    }
     return text;
   }
   /** En händelse i tidsfönstret som inte pågår vid årets val: den som får raden "4 år före" i etiketten (#995). */
