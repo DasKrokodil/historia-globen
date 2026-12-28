@@ -18654,6 +18654,12 @@ async function run(browser, vp) {
   });
 
   await check('reglagets upplösning vid skarven visar samma år i huvud, tidsfönster och Samtidigt (#2152)', async () => {
+    // I nya sidan är Händelser avstängda som standard och Samtidigt-rutan visar då en förklaring: slå på dem först
+    const eventsWereOff = await page.getAttribute('#btn-events', 'aria-pressed') !== 'true';
+    if (eventsWereOff) {
+      await page.click('#btn-events');
+      await page.waitForFunction(() => document.getElementById('btn-events').getAttribute('aria-pressed') === 'true', null, { timeout: T.step });
+    }
     try {
       for (const y of [-3001, -3000, -2999, -2998]) {
         await page.evaluate(y => { location.hash = `y=${y}`; }, y);
@@ -18667,7 +18673,10 @@ async function run(browser, vp) {
           throw new Error(`${y}: "${big}", "${spoken}", "${window}", "${panel}"`);
         }
       }
-    } finally { await jumpTo(1889); }
+    } finally {
+      await jumpTo(1889);
+      if (eventsWereOff && await page.getAttribute('#btn-events', 'aria-pressed') === 'true') await page.click('#btn-events');
+    }
     return '3002, 3001, 3000 och 2999 f.Kr. stämmer i huvud, uppläsning och Samtidigt, och raden under årtalet upprepar inte året';
   });
 
@@ -23154,7 +23163,8 @@ async function run(browser, vp) {
     await afghanistan.waitFor({ state: 'visible', timeout: T.step });
     await afghanistan.click();
     await page.waitForFunction(() => [...document.querySelectorAll('#flat-labels .glabel')]
-      .some(el => /Kriget i Afghanistan.* · 5 år före \(2021\)/.test(el.textContent)), null, { timeout: T.step });
+      .some(el => /Kriget i Afghanistan.* · 5 år före \(2021\)/.test(el.textContent)), null, { timeout: T.step })
+      .catch(async e => { throw new Error(`${e.message.split('\n')[0]}; etiketter: ${JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('#flat-labels .glabel')].map(el => el.textContent)))}; klungor: ${JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('#flat-labels .gcluster:not([hidden])')].map(el => el.dataset.events).filter(x => /afgh/.test(x))))}`); });
     const label = await page.locator('#flat-labels .glabel').filter({ hasText: 'Kriget i Afghanistan' }).textContent();
     if (!label.includes('5 år före (2021)')) throw new Error(`Afghanistan saknar slutetikett: ${label}`);
     await shot('6-tidsfonster-2026');
@@ -23306,6 +23316,8 @@ async function run(browser, vp) {
       // Laddningsrutan går bort före appens sista startsteg: ytan (Platt karta) återställs först när adressen är läst (js/main.js, takeReturnView).
       // Vänta in att startens hämtningar är klara, annars läses ytan före återställningen (WebKit, #3604).
       await pp.waitForLoadState('networkidle', { timeout: T.load }).catch(() => {});
+      // Nya sidan startar fler moduler före återställningen: vänta tills appen har läst (och tagit bort) den sparade ytan
+      await pp.waitForFunction(() => sessionStorage.getItem('hg-lang-view') === null, null, { timeout: T.load });
     };
     try {
       if (THREE_LOCAL) {
@@ -30158,10 +30170,10 @@ async function run(browser, vp) {
       const visa = async sel => { await oppnaMenyval(tp, sel); };
       const knappar = [
         ['Språk', '#btn-lang'], ['Meny', '#more-toggle'], ['Samtidigt', '#btn-panel'], ['Teman', '#btn-themes'],
-        ['Sök', '#btn-focus'], ['Turer', '#btn-tour'], ['Lager', '#btn-layers'], ['Hoppa till år', '#year-jump'],
+        ['Sök', await sokKnapp(tp)], ['Turer', '#btn-tour'], ['Lager', '#btn-layers'], ['Hoppa till år', '#year-jump'],
       ];
       const oppna = async sel => { await visa(sel); await tp.click(sel, { timeout: T.step }); };
-      const oppna3 = async () => tp.evaluate(() => [...document.querySelectorAll('#btn-lang, #more-toggle, #btn-panel, #btn-themes, #btn-focus, #btn-tour, #btn-layers, #year-jump')]
+      const oppna3 = async () => tp.evaluate(() => [...document.querySelectorAll('#btn-lang, #more-toggle, #btn-panel, #btn-themes, #btn-focus, #btn-search, #btn-tour, #btn-layers, #year-jump')]
         .filter(b => b.getAttribute('aria-expanded') === 'true').map(b => b.id));
       // Valt läge (Glob) mot ovalt (Platt karta)
       const glob = await las('#btn-globe'), platt = await las('#btn-flat');
