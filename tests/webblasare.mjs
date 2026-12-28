@@ -13176,9 +13176,18 @@ async function run(browser, vp) {
       await tp.click('#detail [data-close]');
       await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
       // När Fokus har följt platsen ligger den mitt på globen (på mobil flyttas den alltså från det första träffläget högre upp).
-      const followedAt = await centreOf(tp);
-      await tp.mouse.move(followedAt.x, followedAt.y);
-      await handOver(tp, followedAt.x, followedAt.y, 'handen över den följda platsen');
+      // I nya sidan på mobil ligger Fokus-kortet längst ned och Just nu-raden högst upp, så platsen hamnar mitt i det fria området och inte mitt på duken: pröva
+      // några höjder på mittlinjen, uppifrån och ned från mitten, tills handen kommer över platsen. Kravet är detsamma: handen över den följda platsen.
+      const hand = pg => pg.evaluate(() => document.getElementById('globe-canvas').classList.contains('on-place'));
+      let followedAt = null;
+      for (const dy of [0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.05]) {
+        const p = await centreOf(tp, dy);
+        await tp.mouse.move(p.x, p.y);
+        await tp.mouse.move(p.x + 1, p.y);
+        await tp.waitForTimeout(250);
+        if (await hand(tp)) { followedAt = p; break; }
+      }
+      if (!followedAt) { followedAt = await centreOf(tp); await tp.mouse.move(followedAt.x, followedAt.y); await handOver(tp, followedAt.x, followedAt.y, 'handen över den följda platsen'); }
       await tp.mouse.click(followedAt.x, followedAt.y);
       await tp.waitForSelector('#detail', { state: 'visible', timeout: T.step });
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
