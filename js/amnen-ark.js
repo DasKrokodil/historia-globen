@@ -262,7 +262,10 @@ export async function createAmnenArk(app) {
   const lyft = () => {
     const kort = ['funfact', 'ff-tab'].map(id => document.getElementById(id)).filter(n => n && n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden');
     const topp = kort.length ? Math.min(...kort.map(n => n.getBoundingClientRect().top)) : null;
-    if (topp === null || topp <= 0) rad.style.removeProperty('bottom');
+    // Liggande telefon (800 × 360, #5171): kortet står till höger om knappen och är högt; då ligger raden kvar nere till vänster i stället för att lyftas upp över rubriken
+    const knappen = rad.querySelector('#amne-knapp'), kortVanster = kort.length ? Math.min(...kort.map(n => n.getBoundingClientRect().left)) : null;
+    const bredvid = matchMedia('(max-height: 480px) and (orientation: landscape)').matches && knappen && kortVanster !== null && kortVanster >= knappen.getBoundingClientRect().right + 8;
+    if (topp === null || topp <= 0 || bredvid) rad.style.removeProperty('bottom');
     else rad.style.bottom = `${Math.round(window.innerHeight - topp + 16)}px`;
   };
   if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(lyft); for (const id of ['funfact', 'ff-tab']) { const n = document.getElementById(id); if (n) ro.observe(n); } }
