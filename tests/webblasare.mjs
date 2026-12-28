@@ -23129,6 +23129,8 @@ async function run(browser, vp) {
   });
 
   await check('Platt vy stängs', async () => {
+    // Kontrollerna däremellan som körs i nya sidans läge laddar om den delade sidan (#5127), så Platt vy som öppnades ovan är då stängd: öppna den först
+    if (await page.isHidden('#flat-view')) { await clickView('#btn-flat'); await visible('#flat-view'); }
     await clickView('#btn-flat');
     await hidden('#flat-view');
     if (vp.width > 760) return 'stängs';
@@ -29021,6 +29023,8 @@ async function run(browser, vp) {
         const stal = m.punkter.filter(p => /ff-tab|funfact/.test(p.traff));
         if (stal.length) throw new Error(`${namn}: ${tillstand.join(' och ') || 'Samtidigt'} tar trycket på datumknappen vid ${stal.map(p => `${p.fx},${p.fy}`).join(' ')}`);
         if (namn === 'utan fokus' && m.punkter[0].traff !== 'knappen') throw new Error(`${namn}: datumknappens mitt träffar ${m.punkter[0].traff}`);
+        // Nya sidans startbild (body.nya-start, js/amnen-start.js) döljer kortets Fäll ihop tills besökaren rör något: en tangent tar bort startbilden
+        if (m.card && !await tp.locator('#ff-min').isVisible()) { await tp.keyboard.press('Shift'); await tp.waitForTimeout(500); }
         if (m.card && !tillstand.includes('flik')) { // kortet var öppet från början: fäll ihop det och mät fliken
           await tp.locator('#ff-min').tap();
           await tp.waitForFunction(() => { const e = document.getElementById('ff-tab'); return !e.hidden && e.getClientRects().length > 0; }, null, { timeout: T.step });
