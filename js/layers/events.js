@@ -493,6 +493,7 @@ export class EventsLayer {
       s.visible = activity > 0;
       s.userData.active = activity > 0; // klustringen döljer markörer som ingår i ett kluster
       s.material.opacity = opacity;
+      s.userData.opacity = opacity; // Platt karta ritar medaljen med samma täckning som klotet (ctx.globalAlpha i flatmap.js, #4752)
       s.userData.baseScale = (s.userData.big ? 0.078 : 0.045 + 0.018 * activity);
       if (activity > 0) { this._paint(s); lit.push({ id: e.id, s, top: !!e.top, major: !!e.major, reach: e.reach, partial, pinned: e.id === selectedId || highlight.has(e.id) }); }
       // Panelen räknar även gamla öppna spann, men markören ritas först när posten väljs.
