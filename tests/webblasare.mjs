@@ -4671,7 +4671,8 @@ async function run(browser, vp) {
       await tp.locator('#detail[data-event-id="auschwitz-befrias"] [data-moment]').click();
       await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'minne:playing' && document.getElementById('globe-canvas').dataset.stillaPunkter === '', null, { timeout: T.load });
       await tp.waitForFunction(() => document.querySelector('.animation-etikett.tand'), null, { timeout: T.load });
-      const lage = () => tp.evaluate(() => { const c = document.getElementById('globe-canvas'), r = c.getBoundingClientRect(), [x, topp, bas] = c.dataset.figurer.split(' ').map(p => p.split(',').map(Number)).flatMap((p, i) => (i ? [p[1]] : [p[0], p[1]])); return { x: x + r.x, topp: topp + r.y, bas: bas + r.y, skylt: document.querySelector('.animation-etikett.tand').getBoundingClientRect().top, huvud: document.querySelector('.masthead').getBoundingClientRect().bottom }; });
+      // data-figurer skrivs av både animationen (byggnadens punkter) och figurerna (antal skepp, "0") i varje bildruta: mät en bildruta där animationen skrev sist
+      const lage = () => tp.evaluate(async () => { const c = document.getElementById('globe-canvas'); for (let i = 0; i < 120 && !(c.dataset.figurer ?? '').includes(','); i++) await new Promise(f => requestAnimationFrame(f)); const r = c.getBoundingClientRect(), [x, topp, bas] = c.dataset.figurer.split(' ').map(p => p.split(',').map(Number)).flatMap((p, i) => (i ? [p[1]] : [p[0], p[1]])); return { x: x + r.x, topp: topp + r.y, bas: bas + r.y, skylt: document.querySelector('.animation-etikett.tand').getBoundingClientRect().top, huvud: document.querySelector('.masthead').getBoundingClientRect().bottom }; });
       await tp.waitForTimeout(2500);
       const a = await lage();
       await tp.waitForTimeout(1500);
@@ -13344,9 +13345,10 @@ async function run(browser, vp) {
   // #1644: regionvyn på globen (steg 2). Kamerans kärna skiljer synfältet från avståndet; utan regionvyn ska globens kamera vara
   // exakt densamma som förut. Renderingsstatusen data-camera på globens canvas är "synfält,höjd,avstånd,förskjutning x,y,vridning".
   /** Den vanliga globens kamera räknad med formeln före #1644 (Globe._resize): avståndet ur synfältet 35°, kameran 0,06 under mitten. */
-  const baseCamera = (w, h, zoom) => {
-    const aspect = w / h, k = w <= 760 && aspect < 1 ? 1.1 : 1.32, fit = k / Math.tan(17.5 * Math.PI / 180);
-    return { fov: 35, y: -0.06, z: (aspect < 1 ? fit / aspect : fit) / zoom };
+  const baseCamera = (w, h, zoom, nyaSidan = false) => {
+    // Med nyaSidan (C1, js/amnen-ark.js): i smal, stående skärm är klotets marginal 1,06 och kamerans y -0,3 (förut 1,1 och -0,06)
+    const aspect = w / h, smal = w <= 760 && aspect < 1 && nyaSidan, k = w <= 760 && aspect < 1 ? (nyaSidan ? 1.06 : 1.1) : 1.32, fit = k / Math.tan(17.5 * Math.PI / 180);
+    return { fov: 35, y: smal ? -0.3 : -0.06, z: (aspect < 1 ? fit / aspect : fit) / zoom };
   };
   const globeCamera = pg => pg.evaluate(() => {
     const [fov, y, z, ox, oy, tilt] = (document.getElementById('globe-canvas').dataset.camera ?? '').split(',').map(Number);
@@ -13472,8 +13474,8 @@ async function run(browser, vp) {
         const presses = await escapeGlobeRegion(tp);
         await tp.waitForFunction(() => /^35,/.test(document.getElementById('globe-canvas').dataset.camera ?? ''), null, { timeout: T.step });
         await tp.waitForTimeout(400);
-        const c = await globeCamera(tp), want = baseCamera(c.w, c.h, zoom);
-        if (c.fov !== 35 || Math.abs(c.y + 0.06) > 1e-4 || Math.abs(c.z - want.z) > 2e-3 || c.ox || c.oy) throw new Error(`${id}: kameran efter regionvyn: ${JSON.stringify(c)} mot ${JSON.stringify(want)}`);
+        const c = await globeCamera(tp), want = baseCamera(c.w, c.h, zoom, await tp.evaluate(() => document.body.classList.contains('prova-amnen')));
+        if (c.fov !== 35 || Math.abs(c.y - want.y) > 1e-4 || Math.abs(c.z - want.z) > 2e-3 || c.ox || c.oy) throw new Error(`${id}: kameran efter regionvyn: ${JSON.stringify(c)} mot ${JSON.stringify(want)}`);
         // Klotet är vridet tillbaka innanför den vanliga globens gräns mot polen (71,6°, 1,25 radianer); i vyn får Grönland ligga norr om den
         if (!(Math.abs(c.tilt) <= 1.25 + 1e-4)) throw new Error(`${id}: klotet är vridet ${c.tilt} radianer mot polen efter regionvyn`);
         if (!(await tp.evaluate(() => document.activeElement?.id === 'globe-canvas'))) throw new Error(`${id}: fokus gick inte till globen`);
@@ -19843,6 +19845,9 @@ async function run(browser, vp) {
     const body = legend.locator('#rl-body');
     await visible('#religion-legend');
     if ((await toggle.textContent()).trim() !== 'Upptäcktsresor') throw new Error('Upptäcktsresor saknar sin datahämtade rubrik');
+    // Nya sidan har en högre rubrikplatta: ligger Visste du?-kortet kvar nedanför får utfälld förklaring för lite plats och fälls ihop till knappen
+    // (js/ui/legend.js fit, room < 56). Kortet fälls därför ihop först, som en besökare gör.
+    if (await page.locator('#funfact #ff-min').isVisible()) await page.click('#funfact #ff-min');
     if (await body.isHidden()) await toggle.click();
     await visible('#religion-legend #rl-body');
     const coverage = page.locator('#religion-legend .rl-coverage');
@@ -23193,6 +23198,8 @@ async function run(browser, vp) {
     const afghanistan = await panelEvent(page, { text: 'Kriget i Afghanistan' });
     await afghanistan.waitFor({ state: 'visible', timeout: T.step });
     await afghanistan.click();
+    // Nya sidan visar fler markörer (Händelser på) och en lång slutetikett ryms inte i det trånga Västasien på en smal karta: zooma in ett steg på mobil så att klungorna delas
+    if (vp.width <= 760) { await page.click('#flat-in'); await page.waitForTimeout(500); }
     await page.waitForFunction(() => [...document.querySelectorAll('#flat-labels .glabel')]
       .some(el => /Kriget i Afghanistan.* · 5 år före \(2021\)/.test(el.textContent)), null, { timeout: T.step })
       .catch(async e => { throw new Error(`${e.message.split('\n')[0]}; etiketter: ${JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('#flat-labels .glabel')].map(el => el.textContent)))}; klungor: ${JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('#flat-labels .gcluster:not([hidden])')].map(el => el.dataset.events).filter(x => /afgh/.test(x))))}`); });
@@ -32810,7 +32817,11 @@ async function run(browser, vp) {
       const synliga = await tp.evaluate(() => [...document.querySelectorAll('button, a[href], input, summary, canvas[tabindex]')].filter(n => { const r = n.getBoundingClientRect(); const s = getComputedStyle(n); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && !n.closest('[hidden]'); }).length);
       await tp.locator('#more-toggle').click();
       const poster = await tp.evaluate(() => [...document.querySelectorAll('#more-menu .menu-group-body > *')].filter(n => n.getBoundingClientRect().height > 0).length);
-      if (poster !== 9) throw new Error(`Meny har ${poster} poster, väntade 9 (Sök är toppknapp, #5080; Språk och Större text är rader, #5089)`);
+      if (poster !== 12) throw new Error(`Meny har ${poster} poster, väntade 12 (Sök är toppknapp, #5080; Språk och Större text är rader, #5089; Kartor, Lager och Stöd sidan, #4572)`);
+      // Kartor (#4572): hopfälld från början, fäller ut Glob, Platt karta, Gammal karta och Jämför två tider; Lager och Stöd sidan står i Meny
+      if (await tp.locator('#btn-flat').isVisible()) throw new Error('Kartor ska vara hopfälld när Meny öppnas');
+      await tp.locator('#menu-kartor').click();
+      for (const id of ['btn-globe', 'btn-flat', 'btn-discovery', 'btn-compare', 'btn-layers', 'btn-support']) if (!(await tp.locator(`#${id}`).isVisible())) throw new Error(`#${id} syns inte i Meny (#4572)`);
       await tp.keyboard.press('Escape');
       if (await tp.locator('#more-toggle').getAttribute('aria-expanded') === 'true') await tp.locator('#more-toggle').click();
       // Arket: nio rader, ett val flyttar inte tiden och sätter kategorierna
@@ -32854,7 +32865,7 @@ async function run(browser, vp) {
       const scroll = await tp.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (scroll > 0) throw new Error(`sidscroll ${scroll} px med arket öppet`);
       if (errs.length) throw new Error(errs.join(' | '));
-      return `${synliga} synliga kontroller vid start, Meny 7 poster, arket 9 rader`;
+      return `${synliga} synliga kontroller vid start, Meny 12 poster, arket 9 rader`;
     } finally { await tctx.close(); }
   });
 

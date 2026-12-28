@@ -6758,7 +6758,7 @@ body:has(#prova-relief) .places-here { top: 204px; }
 }
 /* ===== Ämnesarket och ämnesraden (#5055, storstädningen k1; bara med ?prova=amnen, klassen prova-amnen på body sätts av js/amnen-ark.js) =====
    Allt som k1 döljer göms här och finns kvar i koden och utan provläget. Raderna sist i filen, så att konflikterna med andra pull requests blir små. */
-body.prova-amnen :is(#btn-events, #btn-layers, #btn-themes, #btn-tour, #btn-intro, #btn-quote, #btn-share, #btn-support, #quote-strip, #borja-har, #track-ff,
+body.prova-amnen :is(#btn-events, #btn-themes, #btn-tour, #btn-intro, #btn-quote, #btn-share, #quote-strip, #borja-har, #track-ff,
   #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, [data-group="map"], .step[data-step]) { display: none !important; }
 body.prova-amnen .more-menu .menu-group-btn, body.prova-amnen .more-menu .menu-label { display: none !important; }
 body.prova-amnen .more-menu .menu-group-body, body.prova-amnen .more-menu .menu-group-body[hidden] { display: flex !important; padding: 0; }
@@ -6956,6 +6956,20 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 .amne-post .amne-ant { grid-column: 3; grid-row: 1; }
 .amne-post .amne-sub { grid-column: 2 / span 2; grid-row: 2; }
 
+/* Kartor, Lager och Stöd sidan i Meny (#4572, 2026-12-28): Kartor fäller ut de fyra kartvalen under sig */
+body.prova-amnen .amne-kartor-knapp { display: flex; align-items: center; gap: 8px; }
+body.prova-amnen .amne-kartor-knapp .more-chev { margin-left: auto; }
+body.prova-amnen .amne-kartor-knapp[aria-expanded="true"] .more-chev { transform: rotate(180deg); }
+body.prova-amnen .amne-kartor-lista { display: flex; flex-direction: column; gap: 4px; margin: 0 0 4px 14px; padding-left: 8px; border-left: 2px solid var(--line); }
+body.prova-amnen .amne-kartor-lista[hidden] { display: none; }
+/* Mobilprov 2026-12-28 (2): fönster som låg över varandra på mobil. Spela ämnet har sin plats under sidhuvudet och lägger sig under korten; teckenförklaringen och
+   rutan Länder och landskap här / Följ viker när ett händelsekort, ett områdeskort eller Visste du?-kortet är öppet, och teckenförklaringen når aldrig ned till ämnesraden. */
+@media (max-width: 760px) {
+  body.prova-amnen .amnen-spela { z-index: calc(var(--z-kort, 30) - 1); }
+  body.prova-amnen :is(.religion-legend, .empire-legend) { max-height: 38dvh; overflow-y: auto; }
+  body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden]), #funfact:not([hidden]):not(.ff-s-closed)) :is(.religion-legend, .empire-legend, .places-here) { display: none; }
+  body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .amnen-spela { visibility: hidden; }
+}
 /* Ämnesbeskrivningen (#4572, 2026-12-28): en rad under pillret som säger vad det valda ämnet handlar om; på egen rad, bryts hellre än att täcka klotet */
 .amne-beskr { display: block; margin-bottom: 2px; color: var(--brass-light); overflow-wrap: anywhere; }
 .amne-beskr:empty { display: none; }

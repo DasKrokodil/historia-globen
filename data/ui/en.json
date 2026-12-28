@@ -2610,5 +2610,7 @@
   "amne.religions": "Religions in the subject",
   "amne.religionPlay": "Play",
   "amne.religionPlayName": "Play {name}",
-  "amne.religionsNote": "Only some of the religious events are linked to an individual religion so far."
+  "amne.religionsNote": "Only some of the religious events are linked to an individual religion so far.",
+  "amne.kartor": "Maps",
+  "amne.stod": "Support the site"
 }
