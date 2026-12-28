@@ -364,6 +364,13 @@ async function newTestContext(browser, opts) {
     return r.fulfill({ status: 200, contentType: typ, body: fs.readFileSync(fil) });
   });
   if (process.env.PROVLAGE !== 'av') await c.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: gammalYtaNu && process.env.VY !== 'dagens' ? PROVLAGE_AV : provlageKod() }));
+  // Växeln AMNEN_I_PRODUKTION (js/prova-uppflyttat.js, beslut 2026-12-28) gör att produktionsbygget (PROVLAGE = false) också visar nya sidan. Gamla ytor kör som
+  // produktionsbygget med växeln AV, alltså dagens sida, så de får den satt till false här; övriga kontroller berörs inte.
+  if (process.env.PROVLAGE !== 'av') await c.route(u => u.pathname.endsWith('/js/prova-uppflyttat.js'), async r => {
+    const svar = await r.fetch();
+    const kod = await svar.text();
+    return r.fulfill({ response: svar, body: gammalYtaNu && process.env.VY !== 'dagens' ? kod.replace(/^export const AMNEN_I_PRODUKTION = true;$/m, 'export const AMNEN_I_PRODUKTION = false;') : kod });
+  });
   // Förslagsformuläret laddar Cloudflare Turnstile när det öppnas. Provsidorna når inte Cloudflare på riktigt: widgeten fick 400 gång på gång och
   // de felen syntes i konsolkontrollen under alla kontroller som körde efteråt i samma kontext. Ingen kontroll prövar Turnstile självt (det görs i
   // tests/feedback.test.mjs), så alla provsidor får samma stub som de kontroller som öppnar formuläret redan hade.
@@ -32704,7 +32711,11 @@ async function run(browser, vp) {
       const synliga = await tp.evaluate(() => [...document.querySelectorAll('button, a[href], input, summary, canvas[tabindex]')].filter(n => { const r = n.getBoundingClientRect(); const s = getComputedStyle(n); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && !n.closest('[hidden]'); }).length);
       await tp.locator('#more-toggle').click();
       const poster = await tp.evaluate(() => [...document.querySelectorAll('#more-menu .menu-group-body > *')].filter(n => n.getBoundingClientRect().height > 0).length);
-      if (poster !== 9) throw new Error(`Meny har ${poster} poster, väntade 9 (Sök är toppknapp, #5080; Språk och Större text är rader, #5089)`);
+      if (poster !== 12) throw new Error(`Meny har ${poster} poster, väntade 12 (Sök är toppknapp, #5080; Språk och Större text är rader, #5089; Kartor, Lager och Stöd sidan, #4572)`);
+      // Kartor (#4572): hopfälld från början, fäller ut Glob, Platt karta, Gammal karta och Jämför två tider; Lager och Stöd sidan står i Meny
+      if (await tp.locator('#btn-flat').isVisible()) throw new Error('Kartor ska vara hopfälld när Meny öppnas');
+      await tp.locator('#menu-kartor').click();
+      for (const id of ['btn-globe', 'btn-flat', 'btn-discovery', 'btn-compare', 'btn-layers', 'btn-support']) if (!(await tp.locator(`#${id}`).isVisible())) throw new Error(`#${id} syns inte i Meny (#4572)`);
       await tp.keyboard.press('Escape');
       if (await tp.locator('#more-toggle').getAttribute('aria-expanded') === 'true') await tp.locator('#more-toggle').click();
       // Arket: nio rader, ett val flyttar inte tiden och sätter kategorierna
@@ -32748,7 +32759,7 @@ async function run(browser, vp) {
       const scroll = await tp.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (scroll > 0) throw new Error(`sidscroll ${scroll} px med arket öppet`);
       if (errs.length) throw new Error(errs.join(' | '));
-      return `${synliga} synliga kontroller vid start, Meny 7 poster, arket 9 rader`;
+      return `${synliga} synliga kontroller vid start, Meny 12 poster, arket 9 rader`;
     } finally { await tctx.close(); }
   });
 
@@ -32953,14 +32964,15 @@ async function run(browser, vp) {
       await tp.locator('#amne-ark [data-amne="krig"]').click();
       const bar = tp.locator('#amnen-spela');
       await bar.waitFor({ state: 'visible', timeout: T.step });
-      const knapp = bar.locator('button'), rad = bar.locator('.amnen-spela-rad');
+      if ((await tp.locator('#amne-beskr').innerText()).trim() !== 'Krig, slag och väpnade konflikter') throw new Error('det valda ämnet säger inte vad det handlar om (beskrivningen saknas under pillret)');
+      const knapp = bar.locator('.amnen-spela-knapp'), rad = bar.locator('.amnen-spela-rad');
       const ar = () => tp.evaluate(() => document.getElementById('year-big').textContent.trim());
       const fore = await ar();
-      if ((await knapp.innerText()).trim() !== 'Spela ämnet') throw new Error(`knappen heter "${await knapp.innerText()}", väntade Spela ämnet`);
+      if (!/^Spela från 1 ?066$/.test((await knapp.innerText()).trim())) throw new Error(`knappen heter "${await knapp.innerText()}", väntade Spela från 1066`);
       await tp.waitForTimeout(2500);
-      if (await ar() !== fore || (await rad.innerText()).trim() !== '') throw new Error('Spela ämnet startade av sig självt');
+      if (await ar() !== fore || (await rad.innerText()).trim() !== '') throw new Error(`Spela ämnet startade av sig självt: "${(await rad.innerText()).trim()}"`);
       await knapp.click();
-      await tp.waitForFunction(() => /^\d+ av \d+$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
+      await tp.waitForFunction(() => /^Spelar Krig och konflikter från 1.?066 · \d+ av \d+$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
       if ((await knapp.innerText()).trim() !== 'Pausa') throw new Error(`knappen heter "${await knapp.innerText()}" under uppspelning, väntade Pausa`);
       if (await tp.locator('#funfact:visible, #detail:visible').count() === 0) throw new Error('inget kort visades för första steget');
       await knapp.click();
@@ -32971,7 +32983,95 @@ async function run(browser, vp) {
       await knapp.click();
       if ((await knapp.innerText()).trim() !== 'Pausa') throw new Error('Fortsätt återupptog inte uppspelningen');
       if (errs.length) throw new Error(errs.join(' | '));
-      return `${stopp} → pausad → återupptagen`;
+      // Från början: hoppar till ämnets första händelse och spelar därifrån; raden säger var det börjar
+      await bar.locator('.amnen-spela-borja').click();
+      await tp.waitForFunction(() => /^Spelar Krig och konflikter från (.+) · 1 av \d+$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
+      const franAr = (await rad.innerText()).match(/från (.+) · 1 av/)[1];
+      if (franAr.replace(/\u00a0/g, ' ') === '1 066' || !franAr.replace(/\u00a0/g, ' ').startsWith((await ar()).replace(/\u00a0/g, ' '))) throw new Error(`Från början gick inte till ämnets första händelse: raden säger "${franAr}", årtalet är "${await ar()}"`);
+      return `${stopp} → pausad → återupptagen → från början (${franAr})`;
+    } finally { await tctx.close(); }
+  });
+
+  await check('Ämnesvyn (#4572): Religion har en pil till de enskilda religionerna, var och en med antal och egen Spela', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
+    try {
+      await tp.locator('#amne-knapp').click();
+      const post = tp.locator('#amne-ark .amne-post', { has: tp.locator('[data-amne="tro"]') });
+      await post.locator('.amne-mer').click();
+      await tp.locator('#amne-ark .amne-religion').first().waitFor({ state: 'visible', timeout: T.step });
+      const namn = await tp.locator('#amne-ark .amne-religion-namn').allInnerTexts();
+      for (const n of ['Buddhism', 'Islam', 'Kristendom', 'Sikhism']) if (!namn.includes(n)) throw new Error(`religionen ${n} saknas i listan: ${namn.join(', ')}`);
+      const rad = tp.locator('#amne-ark .amne-religion', { hasText: 'Kristendom' });
+      if (!/^2 händelser$/.test((await rad.locator('.amne-religion-antal').innerText()).trim())) throw new Error('Kristendom har inte 2 händelser (fältet religion på händelserna)');
+      await rad.locator('.amne-religion-spela').click();
+      await tp.waitForFunction(() => /^Spelar Kristendom från .+ · 1 av 2$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${namn.join(', ')}; Spela på Kristendom ger "1 av 2"`;
+    } finally { await tctx.close(); }
+  });
+
+  await check('Ämnesvyn (#4572): med ett valt ämne står bara ämnets figurer på globen, och Samtidigt: alla ämnen visar som förut', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=-2500');
+    try {
+      const cat = await tp.evaluate(async () => Object.fromEntries((await (await fetch('data/events.json')).json()).events.map(e => [e.id, e.category])));
+      const figurer = async () => {
+        await tp.waitForTimeout(2500);
+        return tp.evaluate(() => (document.getElementById('globe-canvas').dataset.stillaPunkter || '').split(' ').filter(Boolean).map(x => x.split(':')[0]));
+      };
+      await tp.waitForFunction(() => Number(document.getElementById('globe-canvas').dataset.stilla) > 0, null, { timeout: 30000 });
+      const alla = await figurer();
+      await tp.locator('#amne-knapp').dispatchEvent('click'); // knappen flyttar sig med kortet (lyft), så ett riktigt tryck väntar på stillhet
+      await tp.locator('#amne-ark [data-amne="ideer"]').click();
+      const ideer = await figurer();
+      if (!ideer.length || ideer.some(i => cat[i] !== 'kultur')) throw new Error(`figurer utanför ämnet Kultur och arkitektur: ${ideer.map(i => `${i}:${cat[i]}`).join(', ')}`);
+      await tp.locator('#amne-knapp').dispatchEvent('click'); // knappen flyttar sig med kortet (lyft), så ett riktigt tryck väntar på stillhet
+      await tp.locator('#amne-ark [data-amne="tro"]').click();
+      const tro = await figurer();
+      if (tro.some(i => cat[i] !== 'religion')) throw new Error(`figurer utanför ämnet Religion: ${tro.map(i => `${i}:${cat[i]}`).join(', ')}`);
+      await tp.locator('#amne-klar').click();
+      const igen = await figurer();
+      if (!igen.length || !igen.some(i => cat[i] !== 'kultur')) throw new Error('Samtidigt: alla ämnen visar inte figurer från flera ämnen');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `alla ${alla.length}, Kultur ${ideer.length}, Religion ${tro.length}, alla igen ${igen.length}`;
+    } finally { await tctx.close(); }
+  });
+
+  await check('Ämnesvyn (#4572): Personer och Kvinnors historia är egna rader under ämnena, inte underrader under Makt, och Spela fungerar', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
+    try {
+      await tp.locator('#amne-knapp').click();
+      await tp.locator('#amne-ark [data-tema-rad="personer"]').waitFor({ state: 'visible', timeout: T.step });
+      const namn = await tp.locator('#amne-ark .amne-post-tema .amne-namn').allInnerTexts();
+      if (namn.join('|') !== 'Personer|Kvinnors historia') throw new Error(`raderna är "${namn.join('|')}"`);
+      if (await tp.locator('#amne-ark .amne-tema[data-tema="personer"], #amne-ark .amne-tema[data-tema="kvinnor"]').count()) throw new Error('Personer eller Kvinnors historia ligger kvar som underrad');
+      const ordning = await tp.evaluate(() => [...document.querySelectorAll('#amne-ark .amne-lista > li')].map(li => li.querySelector('.amne-val')?.dataset.amne ?? li.querySelector('.amne-val')?.dataset.temaRad));
+      if (ordning.slice(-2).join() !== 'personer,kvinnor' || ordning[0] !== 'alla') throw new Error(`ordningen är ${ordning.join()}`);
+      await tp.locator('#amne-ark [data-tema-spela="kvinnor"]').click();
+      await tp.waitForFunction(() => /^Spelar Kvinnors historia från .+ · 1 av \d+$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${ordning.slice(-2).join(', ')} som egna rader; Spela ger "1 av n"`;
+    } finally { await tctx.close(); }
+  });
+
+  await check('Ämnesvyn (#4572): ett valt ämne tänder sitt område i Lager (Kultur: musik) utan att spara valet, och släpper det när ämnet byts', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
+    try {
+      await tp.locator('#omrade-val-musik').waitFor({ state: 'attached', timeout: 30000 });
+      const pa = () => tp.evaluate(() => document.getElementById('omrade-val-musik').checked);
+      if (await pa()) throw new Error('musik är påslagen utan ämne');
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      await tp.locator('#amne-ark [data-amne="ideer"]').click();
+      await tp.waitForFunction(() => document.getElementById('omrade-val-musik').checked, null, { timeout: T.step });
+      if (await tp.evaluate(() => localStorage.getItem('hg-omrade-musik')) !== null) throw new Error('ämnet sparade valet av musik');
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      await tp.locator('#amne-ark [data-amne="krig"]').click();
+      await tp.waitForFunction(() => !document.getElementById('omrade-val-musik').checked, null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'Kultur tänder musik, Krig släpper den, inget sparat';
     } finally { await tctx.close(); }
   });
 

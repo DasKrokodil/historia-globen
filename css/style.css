@@ -6742,7 +6742,7 @@ body:has(#prova-relief) .places-here { top: 204px; }
 .ff-skiljer, .ff-andra-amnen { margin: 4px 0 0; }
 .ff-skiljer { color: var(--brass-light); font-weight: 600; }
 .ff-skiljer-badge { margin-left: 6px; border-color: var(--brass); color: var(--brass-light); }
-.amnen-spela { position: relative; z-index: var(--z-meny); pointer-events: auto; display: flex; align-items: center; gap: 10px; width: fit-content; max-width: calc(100vw - 24px); box-sizing: border-box; margin: 8px 0 0; padding: 4px 12px 4px 4px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); font: 500 var(--fs-2)/1.3 var(--f-body); }
+.amnen-spela { position: relative; z-index: var(--z-meny); pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: fit-content; max-width: calc(100vw - 24px); box-sizing: border-box; margin: 8px 0 0; padding: 4px 12px 4px 4px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); font: 500 var(--fs-2)/1.3 var(--f-body); }
 .amnen-spela[hidden] { display: none; }
 .amnen-spela-knapp { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--brass); border-radius: var(--r); background: transparent; color: var(--brass-light); font: inherit; cursor: pointer; }
 .amnen-spela-rad { min-width: 0; }
@@ -6756,7 +6756,7 @@ body:has(#prova-relief) .places-here { top: 204px; }
 }
 /* ===== Ämnesarket och ämnesraden (#5055, storstädningen k1; bara med ?prova=amnen, klassen prova-amnen på body sätts av js/amnen-ark.js) =====
    Allt som k1 döljer göms här och finns kvar i koden och utan provläget. Raderna sist i filen, så att konflikterna med andra pull requests blir små. */
-body.prova-amnen :is(#btn-events, #btn-layers, #btn-themes, #btn-tour, #btn-intro, #btn-quote, #btn-share, #btn-support, #quote-strip, #borja-har, #track-ff,
+body.prova-amnen :is(#btn-events, #btn-themes, #btn-tour, #btn-intro, #btn-quote, #btn-share, #quote-strip, #borja-har, #track-ff,
   #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, [data-group="map"], .step[data-step]) { display: none !important; }
 body.prova-amnen .more-menu .menu-group-btn, body.prova-amnen .more-menu .menu-label { display: none !important; }
 body.prova-amnen .more-menu .menu-group-body, body.prova-amnen .more-menu .menu-group-body[hidden] { display: flex !important; padding: 0; }
@@ -6954,9 +6954,46 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 .amne-post .amne-ant { grid-column: 3; grid-row: 1; }
 .amne-post .amne-sub { grid-column: 2 / span 2; grid-row: 2; }
 
+/* Medaljerna går att trycka bort (DasKrokodil, mobilprov 2026-12-28): × vid medaljraden, 44 px; medaljerna viker också för ämnesarket och områdeskorten (högst ett flytande föremål) */
+.prova-medalj-stang { position: absolute; right: 6px; top: -50px; min-width: 44px; min-height: 44px; border: 1px solid var(--brass); border-radius: 50%; background: var(--night-2); color: var(--parchment); font: 400 22px/1 var(--f-body); cursor: pointer; pointer-events: auto; }
+.prova-medalj-stang:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+body:has(dialog.amne-ark[open], #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .prova-medaljer-lager { display: none; }
+@media (min-width: 761px) { .prova-medalj-stang { top: 8px; } } /* på bred skärm ligger Meny där uppe; × står vid raden i stället */
+/* Kartor, Lager och Stöd sidan i Meny (#4572, 2026-12-28): Kartor fäller ut de fyra kartvalen under sig */
+body.prova-amnen .amne-kartor-knapp { display: flex; align-items: center; gap: 8px; }
+body.prova-amnen .amne-kartor-knapp .more-chev { margin-left: auto; }
+body.prova-amnen .amne-kartor-knapp[aria-expanded="true"] .more-chev { transform: rotate(180deg); }
+body.prova-amnen .amne-kartor-lista { display: flex; flex-direction: column; gap: 4px; margin: 0 0 4px 14px; padding-left: 8px; border-left: 2px solid var(--line); }
+body.prova-amnen .amne-kartor-lista[hidden] { display: none; }
+/* Mobilprov 2026-12-28 (2): fönster som låg över varandra på mobil. Spela ämnet har sin plats under sidhuvudet och lägger sig under korten; teckenförklaringen och
+   rutan Länder och landskap här / Följ viker när ett händelsekort, ett områdeskort eller Visste du?-kortet är öppet, och teckenförklaringen når aldrig ned till ämnesraden. */
+@media (max-width: 760px) {
+  body.prova-amnen .amnen-spela { z-index: calc(var(--z-kort, 30) - 1); }
+  body.prova-amnen :is(.religion-legend, .empire-legend) { max-height: 38dvh; overflow-y: auto; }
+  body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden]), #funfact:not([hidden]):not(.ff-s-closed)) :is(.religion-legend, .empire-legend, .places-here) { display: none; }
+  body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .amnen-spela { visibility: hidden; }
+}
+/* Ämnesbeskrivningen (#4572, 2026-12-28): en rad under pillret som säger vad det valda ämnet handlar om; på egen rad, bryts hellre än att täcka klotet */
+.amne-beskr { display: block; margin-bottom: 2px; color: var(--brass-light); overflow-wrap: anywhere; }
+.amne-beskr:empty { display: none; }
+/* Spela ämnet (#4572, 2026-12-28): Från början bredvid Spela ämnet, raden "Spelar … från … · n av m" bryts på smal skärm i stället för att täcka något */
+.amnen-spela-borja { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r); background: transparent; color: var(--parchment); font: inherit; cursor: pointer; }
+.amnen-spela-borja:focus-visible, .amnen-spela-knapp:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.amnen-spela-rad { flex: 1 1 100%; overflow-wrap: anywhere; }
+/* Religionerna enskilt (#4572, 2026-12-28): en rad per religion med namn, antal händelser och Spela; en rad per religion även på 400 px */
+.amne-religioner { flex-direction: column; flex-wrap: nowrap; gap: 4px; }
+.amne-religion { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 44px; }
+.amne-religion-namn { flex: 1 1 8em; min-width: 0; overflow-wrap: anywhere; color: var(--parchment); }
+.amne-religion-antal { flex: none; color: var(--brass-light); font: 400 var(--fs-1, 12px)/1.2 var(--f-mono, monospace); }
+.amne-religion-spela { flex: none; min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--brass); border-radius: var(--r); background: transparent; color: var(--brass-light); font: inherit; cursor: pointer; }
+.amne-religion-spela:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.amne-religioner-nota { margin: 4px 0 0; font-size: var(--fs-1, 12px); color: var(--parchment-dim, var(--parchment)); }
 /* Mobilprov 2026-12-28 (1): den utfällda figurnoten har normal radhöjd även på mobil (44 px-regeln gäller bara den hopfällda raden), högst två rader och rullar annars */
 @media (max-width: 760px) { .prova-note.prova-tyst .prova-figur-info.oppen { line-height: 1.3; min-height: 0; } }
 
 /* Mobilprov 2026-12-28: ett utfällt Visste du?-kort ska aldrig ha något ovanpå sig. Ämnesraden göms när kortet är helt utfällt, och rutan Länder och landskap här / Följ viker när kortet är öppet. */
 body.prova-amnen:has(#funfact.ff-s-full:not([hidden])) .amne-rad { visibility: hidden; }
 body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { display: none; }
+/* Personer och Kvinnors historia som egna rader under de åtta ämnena (#4572, 2026-12-28): samma rad som ett ämne, med Spela vid sidan; beskrivningen högst två rader */
+.amne-post-tema .amne-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.amne-post-tema .amne-tema-spela { align-self: center; }

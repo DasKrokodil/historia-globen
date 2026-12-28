@@ -29,5 +29,9 @@ export function omradeVal(app, id, vid = () => {}) {
     vid(pa);
     app.refresh?.();
   });
-  return { pa: () => pa, ruta };
+  // Ett ämne kan tända området utan att valet sparas (#4572): satt(pa) ändrar bara för stunden, localStorage rörs inte
+  const api = { pa: () => pa, ruta, satt: v => { if (v === pa) return; pa = v; ruta.checked = v; vid(v); app.refresh?.(); } };
+  (app.omraden ??= new Map()).set(id, api);
+  document.dispatchEvent(new CustomEvent('omrade-val-klar', { detail: id }));
+  return api;
 }
