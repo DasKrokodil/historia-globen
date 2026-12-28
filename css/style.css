@@ -7058,3 +7058,10 @@ body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { di
   /* "Pausad vid ett nytt Visste du?-kort" låg över kortets text och medaljerna: medan kortet är öppet får raden plats överst mellan rubriken och knapparna (där inget ligger) */
   body.prova-amnen:has(#funfact:not([hidden])) .pause-note { position: fixed; top: 8px; left: 272px; right: 292px; margin: 0; width: auto; max-width: none; z-index: var(--z-meny); }
 }
+
+/* Faktarutan på låg yta (#5153): vid 200 % zoom (640 × 400 med mus) täckte det helt utfällda arket knapparna överst (kortet började vid 8 px, knapparna slutar vid 44 px).
+   Arket får högst så hög att det börjar under dem. Pekskärm (liggande telefon) har egen regel ovan och ändras inte. */
+@media (min-width: 601px) and (max-width: 760px) and (max-height: 440px) and (pointer: fine) {
+  .app:not(.touring):not(.lesson) #detail[data-sheet="full"], .app:not(.touring):not(.lesson) #detail.sheet-dragging { max-height: calc(100dvh - var(--ff-b) - 118px - env(safe-area-inset-top, 0px)); }
+  .app:not(.touring):not(.lesson) #detail .detail-fig img { aspect-ratio: auto; height: clamp(60px, 17vh, 76px); } /* bilden högst hälften av det lägre arket */
+}
