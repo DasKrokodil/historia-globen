@@ -49,7 +49,7 @@ import { Feedback } from './ui/feedback.js';
 import { Sheet } from './ui/sheet.js';
 import { ViewMenu } from './ui/viewmenu.js';
 import { ViewMode } from './ui/viewmode.js';
-import { createStore, toJSON, timeLock } from './state.js';
+import { createStore, toJSON, timeLock, GEOLOGIC_ENABLED } from './state.js';
 import { visaProvMarkning, isProva } from './prova.js';
 import { startaAmnen } from './ui/amnen-kort.js';
 import { LayerRegistry } from './layers/registry.js';
@@ -189,8 +189,9 @@ async function start() {
     refresh: () => { app.compare?.invalidate(); app.refresh(); },
     // En symbol som laddas klart ritas in på lagerbilden (en omritning per bildruta räcker)
     refreshSoon: () => { app.compare?.invalidate(); cancelAnimationFrame(glyphRaf); glyphRaf = requestAnimationFrame(() => app.refresh()); },
-    // Grundkartan som ritas (#51): { row, slice } i jordens läge, null för dagens karta. Forntida kartor finns bara i provläget ?prova=jorden
-    earthMap: isProva('jorden'),
+    // Grundkartan som ritas (#51): { row, slice } i jordens läge, null för dagens karta. Rekonstruktionen följer samma flagga som jordens läge
+    // (GEOLOGIC_ENABLED, #4659, #5209 punkt 3), så att besökaren aldrig ser dagens kust med årtal från andra tider
+    earthMap: GEOLOGIC_ENABLED,
     onBase: shown => { app.baseShown = shown; app.onBaseShown?.(shown); },
     showReligionFacts: id => app.showReligionFacts(id),
     showEmpireFacts: (...args) => app.showEmpireFacts(...args),
@@ -1460,10 +1461,10 @@ async function start() {
   import('./rymden.js').then(m => m.createRymden(app)).catch(err => console.error('Rymdobjekten kunde inte startas', err))
     .then(() => import('./uppskjutning.js')).then(m => m.createUppskjutning(app)) // raketen vid uppskjutningen (#454), samma val i Lager
     .catch(err => console.error('Uppskjutningarna kunde inte startas', err));
-  // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas.
-  // Provläget Jordens historia (#397, #51): ?prova=jorden i dev-bygget öppnar samma läge, med forntida kartor och start vid Pangea
-  if (geologicPreview(location.search) || isProva('jorden')) {
-    try { await mountGeologicPreview({ store, app, prova: isProva('jorden'), openSources: ids => sources.open(() => ids, 'tour'), host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
+  // Jordens läge (#397, #51, #4659): på för alla besökare (GEOLOGIC_ENABLED i state.js). Provläget ?prova=jorden är borta och ignoreras.
+  // Dinosaurieturerna bygger på Paleobiology Database (#52, licensen är inte kontrollerad) och visas bara i dev med ?prova=dinosaurier.
+  if (GEOLOGIC_ENABLED || geologicPreview(location.search)) {
+    try { await mountGeologicPreview({ store, app, dinosaurer: isProva('dinosaurier'), openSources: ids => sources.open(() => ids, 'tour'), host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
   }
   // Provläget Källkritisk karta (#365): bara med ?prova=kallkritik i dev-bygget
   if (isProva('kallkritik')) {
