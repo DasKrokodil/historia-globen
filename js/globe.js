@@ -24,6 +24,8 @@ const MAX_TILT = 1.25;
 const MAX_TILT_REGION = 85 * Math.PI / 180;
 /** Regionvyns zoom (#1644): så här mycket ut och in från ramen. */
 const REGION_ZOOM = [0.4, 3];
+/** Zoomen en plats högst får i smal, stående skärm (#5272): klotet är lyft och faktarutan täcker nedre delen, så mitten hamnar utanför bild vid högre zoom. */
+const NARROW_CAP = 1.5;
 /** Största zoom på den vanliga globen (setZoom). */
 const MAX_ZOOM = 3.2;
 /** Flödesbildens bredd (#399): 1024 × 512 som standard, högst 2048 × 1024 (beslutet 2026-12-11). */
@@ -490,6 +492,32 @@ export class Globe {
     this._setTextureSize();
     this._refreshArcs();
     this.invalidate();
+  }
+
+  /**
+   * Största zoom där en yta ryms i bild (#5272): halfLat och halfLon är ytans halva utsträckning i grader från bildens mitt (längdgraderna
+   * redan räknade till vinkel längs ytan), frac hur stor del av halva bildhöjden och halva bildbredden ytan får ta. Samma kameramodell som
+   * _resize: avståndet är baseDist / zoom, och en punkt vinkeln a från mitten hamnar sin a / ((avstånd − cos a) · tan(synfält / 2)) från mitten.
+   * Ger Infinity innan storleken är känd.
+   */
+  zoomToFit(halfLat, halfLon, frac = 0.5) {
+    if (!this.baseDist || !this.camera.aspect) return Infinity;
+    const t = Math.tan(BASE_FOV / 2 * DEG), aspect = this.camera.aspect;
+    const ang = deg => Math.min(Math.max(deg, 0.5), 80) * DEG; // klotets kant ligger vid 90 grader; bortom 80 ryms inget ändå
+    const ndc = (a, d) => Math.sin(a) / ((d - Math.cos(a)) * t); // hur långt från mitten en punkt vinkeln a bort hamnar, 1 = bildens kant
+    const smal = this.canvas.clientWidth <= 760 && aspect < 1;
+    // Smal, stående skärm: klotet är lyft (kamerans y) i världsenheter, så mitten ligger högre ju närmare kameran är. Det fria fältet är
+    // bara en remsa överst (faktarutan täcker resten), så ytan ska ligga mellan remsans kanter (0–1 av halva höjden) i höjd och bredd.
+    if (smal) {
+      const lift = Math.abs(this._camY());
+      for (let z = MAX_ZOOM; z > 0.8; z -= 0.05) {
+        const d = this.baseDist / z, o = lift / ((d - 1) * t), eLat = ndc(ang(halfLat), d), eLon = ndc(ang(halfLon), d) / aspect;
+        if (z <= NARROW_CAP && o + eLat <= 1 && o - eLat >= 0 && eLon <= 0.95) return z;
+      }
+      return 0.8;
+    }
+    const need = (deg, f) => Math.cos(ang(deg)) + Math.sin(ang(deg)) / (f * t); // avståndet där ytan precis tar f av halva bilden
+    return this.baseDist / Math.max(need(halfLat, frac), need(halfLon, frac * aspect)); // närmast där båda axlarna ryms
   }
 
   /**
