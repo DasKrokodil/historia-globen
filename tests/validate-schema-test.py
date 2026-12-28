@@ -317,6 +317,11 @@ def quote_variant(**changes):
 for ok in (quote_variant(song=True, original={'lang': 'en', 'text': 'x' * 100}), quote_variant(rights='public-domain', context=None, song=True, original={'lang': 'en', 'text': 'a\nb\nc\nd'})):
     if schema_errors(ok, citat_schema) or citat_problems(ok, src_ids, {e['id'] for e in event_doc['events']}):
         raise SystemExit('En kort låtrad och en fri låttext ska godkännas.')
+# Svenskt original (#4780): översättning till engelska, tyska, spanska och franska utan sv godkänns (påhittat exempel)
+swedish = quote_variant(original={'lang': 'sv', 'text': 'Exempelord på svenska.'},
+                        translation={'en': 'Example.', 'de': 'Beispiel.', 'es': 'Ejemplo.', 'fr': 'Exemple.'})
+if schema_errors(swedish, citat_schema) or citat_problems(swedish, src_ids, {e['id'] for e in event_doc['events']}):
+    raise SystemExit('Ett svenskt originalcitat med översättningar utan sv ska godkännas (#4780).')
 quote_ev_ids = {e['id'] for e in event_doc['events']}
 citat_cases = [
     ('utan källa', schema_errors(quote_variant(sources=[]), citat_schema), 'minst 1 post'),
@@ -331,6 +336,9 @@ citat_cases = [
     ('låttext med tre rader', citat_problems(quote_variant(song=True, original={'lang': 'en', 'text': 'a\nb\nc'}), src_ids, quote_ev_ids), '2 rader och 100 tecken'),
     ('omärkt låttext', citat_problems(quote_variant(work={'sv': 'Exempel (sång)'}), src_ids, quote_ev_ids), 'song: true'),
     ('översättning på originalspråket', citat_problems(quote_variant(translation={'sv': 'Exempelord.', 'en': 'Example.'}), src_ids, quote_ev_ids), 'originalets språk'),
+    ('annat språk utan svensk översättning', citat_problems(quote_variant(translation={'de': 'Beispiel.'}), src_ids, quote_ev_ids), 'translation.sv krävs'),
+    ('annat språk utan översättning', citat_problems(quote_variant(translation=None), src_ids, quote_ev_ids), 'translation.sv krävs'),
+    ('tom översättning', citat_problems(quote_variant(original={'lang': 'sv', 'text': 'Exempel.'}, translation={}), src_ids, quote_ev_ids), 'translation är tom'),
     ('tillskrivet utan skäl', schema_errors(quote_variant(attributed={}), citat_schema), "obligatoriska fältet 'reason' saknas"),
     ('tillskrivet med two-sources', citat_problems(quote_variant(attributed={'reason': {'sv': 'Skäl.'}}, review='two-sources'), src_ids, quote_ev_ids), 'two-sources'),
 ]

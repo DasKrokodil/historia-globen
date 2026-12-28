@@ -512,6 +512,11 @@ def citat_problems(doc, src_ids, event_ids):
         translation = q.get('translation')
         if isinstance(lang, str) and isinstance(translation, dict) and lang.split('-')[0] in translation:
             found.append(f'{where}: translation har originalets språk ({lang}); originalet visas i stället')
+        if isinstance(translation, dict) and not any(isinstance(v, str) and v for v in translation.values()):
+            found.append(f'{where}: translation är tom; ta bort fältet i stället')
+        # Svenskt original (#4780): då står svenskan i originalet och translation saknar sv; alla andra originalspråk kräver sv
+        if isinstance(lang, str) and lang.split('-')[0] != 'sv' and not (isinstance(translation, dict) and translation.get('sv')):
+            found.append(f'{where}: translation.sv krävs när originalet inte är svenska ({lang})')
         attributed = q.get('attributed')
         if isinstance(attributed, dict) and q.get('review') == 'two-sources':
             found.append(f'{where}: ett tillskrivet citat kan inte ha two-sources')

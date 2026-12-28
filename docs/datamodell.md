@@ -904,7 +904,7 @@ Datamodellen för Dagens citat ([beslut 2026-12-03](beslut/2026-12-03-dagens-cit
 - `citat[]`, en post per citat:
   - `id`: unikt, gemener, siffror och bindestreck.
   - `original`: `{ lang, text, transliteration? }`. Ordalydelsen på originalspråket, exakt som i källan, med språkkod (BCP 47). Originalet visas alltid. `transliteration` är en valfri omskrift med latinska bokstäver.
-  - `translation`: valfri, per språk (`sv` först). Historia-globens egen översättning, som alltid märks som översättning. Skyddade översättningar kopieras inte. Originalets språk får inte stå här.
+  - `translation`: valfri, per språk (`sv` först). Historia-globens egen översättning, som alltid märks som översättning. Skyddade översättningar kopieras inte. Originalets språk får inte stå här. `sv` krävs när originalet är på ett annat språk än svenska. Är originalet svenska (till exempel Edith Södergran eller Heliga Birgitta på svenska) saknar fältet `sv` och har bara de andra språken; kortet visar då originalet på svenska och översättningen på de andra språken, med engelska som reserv när ett språk saknas (#4780). Ett tomt `translation` underkänns.
   - `person` och `work` (text per språk): vem som sa eller skrev det, och ur vilket verk, tal eller dokument. Minst ett av dem krävs.
   - `year`: astronomisk årsräkning som händelserna; `edtf` vid osäkert eller ungefärligt datum.
   - `event`: valfritt id i `events.json`. Ett klick på citatet hoppar till året och öppnar faktarutan.
