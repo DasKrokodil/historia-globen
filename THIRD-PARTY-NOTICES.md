@@ -50,7 +50,7 @@ Varje fil har sin egen licens, kontrollerad på filsidan på Wikimedia Commons (
 | Rymden | 2 kartor i `images/rymd/` | `maps` i `data/rymd.json` | Public domain (NASA/USGS) |
 | Bildlager och relief (`?prova=relief`) | `images/lager/` och `images/karta/` | `slices` i `data/bildlager.json` och `data/sources.json` | Public domain, CC0, CC BY 3.0 och CC BY 4.0 (bearbetade data; se Kartdata ovan) |
 | Figurer och animationer | Ritas i kod (`js/figurer-*.js`, `data/animationer/`) | Egen kod, GPL-3.0; inga externa bilder eller ljud | |
-| Tidsresenärens bilder | 29 bilder i `images/resa/` | [docs/tidsresenaren-bilder.md](./docs/tidsresenaren-bilder.md) | AI-genererade illustrationer (Google Gemini); licensen är inte deklarerad än, se licensrevisionen |
+| Tidsresenärens bilder | 29 bilder i `images/resa/` | [docs/tidsresenaren-bilder.md](./docs/tidsresenaren-bilder.md) | AI-genererade illustrationer (Google Gemini, 2026-12-23), skapade av DasKrokodil, CC BY 4.0 (deklarerad 2026-12-28, #5135) |
 
 Musikfilerna är utdrag. Ett utdrag av en CC BY-SA-inspelning är en bearbetning och behåller inspelningens licens; den gäller inte resten av sidan. Inspelningarna med CC BY (Kevin MacLeod) kräver den attribution som står på respektive filsida och i `data/musik.json`.
 
