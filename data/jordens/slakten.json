@@ -344,6 +344,13 @@
         "credit": "Sebastian Bergmann from Siegburg, Germany / Wikimedia Commons",
         "license": "CC BY-SA 2.0",
         "source": "commons-bild-dilophosaurus"
+      },
+      "note": {
+        "sv": "Fyndet i Indien (Andhra Pradesh) är i PBDB bestämt som ”aff. Dilophosaurus sp.”, alltså en osäker bestämning, och PBDB anmärker att koordinaterna ligger nordväst om området som beskrivs i texten (Sironcha och Maleri). Läget i Indien är ungefärligt.",
+        "en": "The find in India (Andhra Pradesh) is identified in PBDB as “aff. Dilophosaurus sp.”, an uncertain identification, and PBDB remarks that the coordinates lie northwest of the area described in the text (Sironcha and Maleri). The position in India is approximate.",
+        "de": "Der Fund in Indien (Andhra Pradesh) ist in der PBDB als „aff. Dilophosaurus sp.“ bestimmt, also unsicher, und die PBDB merkt an, dass die Koordinaten nordwestlich des im Text beschriebenen Gebiets liegen (Sironcha und Maleri). Die Position in Indien ist ungefähr.",
+        "es": "El hallazgo de India (Andhra Pradesh) está identificado en la PBDB como «aff. Dilophosaurus sp.», una identificación dudosa, y la PBDB señala que las coordenadas están al noroeste de la zona descrita en el texto (Sironcha y Maleri). La posición en India es aproximada.",
+        "fr": "La découverte en Inde (Andhra Pradesh) est identifiée dans la PBDB comme « aff. Dilophosaurus sp. », donc de façon douteuse, et la PBDB note que les coordonnées se trouvent au nord-ouest de la zone décrite dans le texte (Sironcha et Maleri). La position en Inde est approximative."
       }
     },
     {
@@ -395,6 +402,13 @@
         "credit": "WehaveaTrex / Wikimedia Commons",
         "license": "CC BY-SA 4.0",
         "source": "commons-bild-cryolophosaurus"
+      },
+      "note": {
+        "sv": "Fyndplatsen i Antarktis (PBDB, läge efter ett närliggande landmärke, minutprecision) ligger utanför kartmodellens plattpolygoner vid 185 och 195 miljoner år sedan. Läget kan därför inte beräknas och ska visas som ”saknar beräknat läge” (beslut #3780), inte på dagens plats.",
+        "en": "The find site in Antarctica (PBDB, position from a nearby landmark, minute precision) lies outside the map model’s plate polygons at 185 and 195 million years ago. The position therefore cannot be calculated and is to be shown as “no calculated position” (decision #3780), not at today’s location.",
+        "de": "Der Fundort in der Antarktis (PBDB, Position nach einem nahen Landmarker, Minutengenauigkeit) liegt bei 185 und 195 Millionen Jahren außerhalb der Plattenpolygone des Kartenmodells. Die Position lässt sich daher nicht berechnen und soll als „keine berechnete Position“ gezeigt werden (Beschluss #3780), nicht am heutigen Ort.",
+        "es": "El yacimiento de la Antártida (PBDB, posición según un punto de referencia cercano, precisión de minutos) queda fuera de los polígonos de placas del modelo del mapa a 185 y 195 millones de años. Por eso la posición no se puede calcular y debe mostrarse como «sin posición calculada» (decisión #3780), no en el lugar de hoy.",
+        "fr": "Le site de l’Antarctique (PBDB, position d’après un repère proche, précision en minutes) se trouve en dehors des polygones de plaques du modèle de la carte à 185 et 195 millions d’années. La position ne peut donc pas être calculée et doit être montrée comme « sans position calculée » (décision #3780), pas à l’emplacement actuel."
       }
     },
     {
@@ -1648,11 +1662,11 @@
       ],
       "review": "source-checked",
       "note": {
-        "sv": "Källorna skiljer sig: PBDB anger cirka 83,6–66 miljoner år sedan, Wikidata 68–66. PBDB:s spann används.",
-        "en": "The sources differ: PBDB gives about 83.6–66 million years ago, Wikidata 68–66. The PBDB span is used.",
-        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 83,6–66 Millionen Jahre, Wikidata 68–66. Verwendet wird die PBDB-Zeitspanne.",
-        "es": "Las fuentes discrepan: la PBDB indica unos 83,6–66 millones de años, Wikidata 68–66. Se usa el intervalo de la PBDB.",
-        "fr": "Les sources divergent : la PBDB indique environ 83,6 à 66 millions d’années, Wikidata 68 à 66. L’intervalle de la PBDB est utilisé."
+        "sv": "Källorna skiljer sig: PBDB anger cirka 83,6–66 miljoner år sedan, Wikidata 68–66. PBDB:s spann används. Fyndplatsen i Sonora i Mexiko (Cabullonabäckenet, okänd lokal) är bara uppskattad från en karta, med gradprecision i PBDB. Läget är ungefärligt.",
+        "en": "The sources differ: PBDB gives about 83.6–66 million years ago, Wikidata 68–66. The PBDB span is used. The find site in Sonora in Mexico (the Cabullona Basin, unknown locality) is only estimated from a map, with degree precision in PBDB. The position is approximate.",
+        "de": "Die Quellen weichen voneinander ab: Die PBDB nennt etwa 83,6–66 Millionen Jahre, Wikidata 68–66. Verwendet wird die PBDB-Zeitspanne. Der Fundort in Sonora in Mexiko (Cabullona-Becken, unbekannte Lokalität) ist nur auf einer Karte geschätzt, mit Gradgenauigkeit in der PBDB. Die Position ist ungefähr.",
+        "es": "Las fuentes discrepan: la PBDB indica unos 83,6–66 millones de años, Wikidata 68–66. Se usa el intervalo de la PBDB. El yacimiento de Sonora, en México (cuenca de Cabullona, localidad desconocida), está solo estimado a partir de un mapa, con precisión de grados en la PBDB. La posición es aproximada.",
+        "fr": "Les sources divergent : la PBDB indique environ 83,6 à 66 millions d’années, Wikidata 68 à 66. L’intervalle de la PBDB est utilisé. Le site de Sonora, au Mexique (bassin de Cabullona, localité inconnue), n’est qu’estimé d’après une carte, avec une précision en degrés dans la PBDB. La position est approximative."
       },
       "image": {
         "file": "images/jordens/tyrannosaurus.webp",
