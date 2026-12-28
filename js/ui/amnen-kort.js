@@ -180,6 +180,7 @@ export async function startaAmnen(ctx) {
   const franText = () => formatYear(s.fran ?? Math.round(timeline.year));
   const spelarText = f => ui('amnen.spela.fran', { namn: s.titel ?? amneNamn(s.amne ?? getAmne()), year: franText(), n: f.n, m: f.m });
   const rita = () => {
+    bar.classList.toggle('spelar-nu', !!(s && s.spelar && !s.klar)); // medan det spelas ska Pausa gå att nå även när ett kort är öppet (#5282)
     if (!s) { knapp.textContent = ui('amnen.spela.franAr', { year: formatYear(Math.round(timeline.year)) }); radText.textContent = ''; return; } // knappen säger själv var spelningen börjar
     const f = A.framsteg(s);
     knapp.textContent = s.klar ? ui('amnen.spela.om') : s.pausadVid ? ui('amnen.spela.forts') : s.spelar ? ui('amnen.spela.paus') : ui('amnen.spela.forts');
