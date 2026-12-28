@@ -77,3 +77,11 @@ Hastings med källa, Sök "Rom" och samtidighet (0 tryck, hemvyn) är inte omrä
 | Ämnesarket 400 | ![](bilder/c4-fore-400.png) | ![](bilder/c4-efter-400.png) |
 | Pilen öppnad (Makt och riken) | | ![](bilder/c4-efter-oppen-400.png) |
 | Ämnesarket 1280 | | ![](bilder/c4-efter-1280.png) |
+## C1 (beslut 2026-12-28, [beslutsfil](../../beslut/2026-12-28-klotet-hogre-upp-pa-mobil.md))
+
+Mätt på bild (400 px, startvyn, samma skript före och efter): avståndet från sidhuvudets sista rad (cirka 108 px) till klotets överkant går från cirka 86 px till cirka 34 px (klotets överkant 194 → 142 px från skärmens topp). Datorn (1280 px) är oförändrad. Kontroller vid start 9, sidoscroll ingen, konsolfel inga.
+
+| | Före | Efter |
+|---|---|---|
+| Start 400 | ![](bilder/c1-fore-400.png) | ![](bilder/c1-efter-400.png) |
+| Start 1280 (oförändrad) | ![](bilder/c1-fore-1280.png) | ![](bilder/c1-efter-1280.png) |
