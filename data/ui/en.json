@@ -2625,5 +2625,7 @@
   "amne.religionsNote": "Only some of the religious events are linked to an individual religion so far.",
   "amne.kartor": "Maps",
   "amne.stod": "Support the site",
-  "amne.omradeMer": "More about {name}"
+  "amne.omradeMer": "More about {name}",
+  "geo.recon.badge": "Reconstruction (model)",
+  "geo.tour.picOpen": "open larger image"
 }

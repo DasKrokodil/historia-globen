@@ -2836,7 +2836,7 @@ details.used-by summary:hover { color: var(--parchment); }
 
 /* Provläge på dev (#4458): märkningen under årtalet. Finns bara när ?prova= är påslaget, aldrig i standardvyn. */
 .prova-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; width: fit-content; margin: 4px 0 0; padding: 0 8px; border: 1px dashed var(--brass); border-radius: 6px; background: var(--night); pointer-events: auto; font: 400 var(--fs-1)/1.4 var(--f-mono); color: var(--parchment); }
-.prova-note .prova-off { min-height: 32px; font: inherit; }
+.prova-note .prova-off { min-height: 44px; font: inherit; }
 @media (max-width: 760px) { .prova-note { margin-top: 30px; } .prova-note .prova-off { min-height: 44px; } } /* under turknappen (#4929, #5051: 16 px räckte inte, knappen är cirka 97 px ned) */
 .app.duk .prova-note { display: none; }
 /* Jordens historia (#5051, F-20): årtalet är dolt, så noteringen flyttade upp bakom Språk-, Samtidigt- och Turer-knapparna och Stäng av gick inte att trycka. Den läggs under knapparna. */
@@ -5380,13 +5380,13 @@ span.theme-event:hover { background: none; outline: none; }
 .geo-readout { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* uppläsningen; den synliga stora avläsningen ligger i huvudet (.geo-big) */
 .geo-path { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; font-size: var(--fs-2); color: var(--parchment-dim); }
 /* Brödsmulan (#1517): varje nivå är en knapp med 44 px träffyta; den som visas är mässing och understruken (inte bara färg) */
-.geo-crumb { min-height: 44px; padding: 0 8px; font: inherit; color: var(--parchment); background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.geo-crumb { min-height: 44px; min-width: 44px; padding: 0 8px; font: inherit; color: var(--parchment); background: none; border: 0; border-radius: 6px; cursor: pointer; }
 .geo-crumb:hover { background: var(--night-2); }
 .geo-crumb[aria-current] { color: var(--brass-light); text-decoration: underline; text-underline-offset: 4px; cursor: default; }
 .geo-crumb:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
 .geo-crumb-sep { color: var(--parchment-dim); }
-.geo-ends { margin: 0; font: 500 .72rem/1.3 'IBM Plex Mono', monospace; color: var(--parchment-dim); }
-.geo-track { position: relative; height: 96px; }
+.geo-ends { margin: 0; font: 500 .75rem/1.3 'IBM Plex Mono', monospace; color: var(--parchment-dim); }
+.geo-track { position: relative; height: 100px; }
 .geo-segs { position: absolute; inset: 0 0 auto 0; height: 100%; display: flex; border: 1px solid var(--control-line); border-radius: 6px; overflow: hidden; }
 .geo-seg { display: flex; align-items: flex-start; padding-top: 5px; justify-content: center; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-1); color: var(--parchment-dim); background: var(--night-2); }
 .geo-seg:nth-child(even) { background: var(--night-3); }
@@ -5395,10 +5395,10 @@ span.theme-event:hover { background: none; outline: none; }
 .geo-seg-narrow { writing-mode: vertical-rl; justify-content: flex-start; align-items: center; padding: 5px 0 0; font-size: var(--fs-1); }
 @media (max-width: 520px) {
   .geo-seg-mid { writing-mode: vertical-rl; justify-content: flex-start; align-items: center; padding: 5px 0 0; font-size: var(--fs-1); }
-  .geo-track { height: 120px; }
+  .geo-track { height: 124px; }
   .geo-range { inset: 80px 0 0 0; }
 }
-.geo-range { position: absolute; inset: 56px 0 0 0; width: 100%; height: 40px; margin: 0; background: transparent; accent-color: var(--brass); cursor: pointer; }
+.geo-range { position: absolute; inset: 56px 0 0 0; width: 100%; height: 44px; margin: 0; background: transparent; accent-color: var(--brass); cursor: pointer; }
 .geo-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .geo-controls .geo-speed { margin-left: 8px; }
 .geo-step, .geo-play { min-height: 44px; min-width: 44px; padding: 0 10px; font: inherit; font-family: 'IBM Plex Mono', monospace; font-size: var(--fs-2); color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 8px; cursor: pointer; }
@@ -5406,7 +5406,7 @@ span.theme-event:hover { background: none; outline: none; }
 .geo-step:disabled { opacity: .4; cursor: default; }
 .geo-step:focus-visible, .geo-play:focus-visible, .geo-range:focus-visible, .geo-speed select:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
 .geo-speed { display: flex; align-items: center; gap: 8px; font-size: var(--fs-2); color: var(--parchment-dim); }
-.geo-speed select { min-height: 36px; font: inherit; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 6px; }
+.geo-speed select { min-height: 44px; font: inherit; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 6px; }
 .geo-map { margin: 0; font-size: var(--fs-2); color: var(--parchment-dim); }
 /* Märkningen av kartan (#1518): streckad kant, så att "inte en observation" syns utan färg. "Om kartan" är en vanlig details med 44 px sammanfattning. */
 .geo-mark { display: none; margin: 6px 0 0; padding: 6px 10px; max-width: 46ch; font-size: var(--fs-2); line-height: 1.35; color: var(--parchment); border: 1px dashed var(--brass); border-radius: 6px; background: color-mix(in srgb, var(--night-2) 60%, transparent); }
@@ -5415,7 +5415,7 @@ span.theme-event:hover { background: none; outline: none; }
 .geo-nomap[hidden] { display: none; }
 /* Översiktsraden (#1519): linjär skala över hela domänen, band per eon, ramen visar nivån som visas */
 .geo-ov { display: grid; gap: 4px; }
-.geo-ov-head { margin: 0; font: 600 .7rem/1.2 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.geo-ov-head { margin: 0; font: 600 .75rem/1.2 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .geo-ov-track { position: relative; height: 44px; }
 .geo-ov-bar { position: absolute; inset: 8px 0 auto 0; height: 28px; display: flex; border: 1px solid var(--control-line); border-radius: 4px; overflow: hidden; }
 .geo-ov-band { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; white-space: nowrap; font-size: var(--fs-1); color: var(--parchment-dim); background: var(--night-2); }
@@ -5449,22 +5449,26 @@ span.theme-event:hover { background: none; outline: none; }
 .geo-preview .masthead { display: flex; flex-direction: column; align-items: flex-start; max-width: min(520px, calc(100vw - 2 * var(--gut))); }
 .geo-preview .masthead > .brand { order: 0; }
 .geo-preview .geo-big { order: 1; }
+.geo-recon { margin: 2px 0 0; padding: 2px 8px; font: 600 .75rem/1.3 'IBM Plex Mono', monospace; color: var(--brass-light); border: 1px dashed var(--brass); border-radius: 4px; background: color-mix(in srgb, var(--night) 70%, transparent); }
+.geo-recon:empty { display: none; }
+.geo-preview .geo-recon { order: 1; }
 .geo-preview .mode-switch { order: 2; }
 .geo-preview .masthead > .geo-mark { order: 3; }
 @media (max-width: 760px) {
   /* Smal skärm: den övre raden är kontrollerna, så växlaren läggs under dem, sedan avläsningen och märkningen */
   .geo-preview .mode-switch { order: 1; margin-top: 44px; }
   .geo-preview .geo-big { order: 2; font-size: var(--fs-5); }
+  .geo-preview .geo-recon { order: 2; }
 }
 @media (max-width: 420px) { .mode-switch button { padding: 0 10px; font-size: var(--fs-1); } }
 .geo-preview #geo-slider { background: var(--night); border-top: 1px solid var(--line); max-height: 56vh; overflow-y: auto; }
 @media (max-width: 760px) { .geo-preview #geo-slider { max-height: 46vh; } }
 .geo-preview #year-jump, .geo-preview #year-jump-2 { visibility: hidden; }
-@media (max-width: 420px) { .geo-step { min-width: 40px; padding: 0 6px; } }
+@media (max-width: 420px) { .geo-step { padding: 0 6px; } } /* minst 44 px bred också här (#5208); förut 40 px */
 /* Provläget ?prova=jorden (#397, #4677): låg panel så att globen är det viktiga. Tre rader: nivåerna, tidsskalan och knapparna. De minsta och
    största stegen är dolda (dra i reglaget i stället). Fart, tur och Om kartan ligger i .geo-more, som i smal skärm fälls ut med Mer. */
 .geo-compact { gap: 0; padding-top: 2px; padding-bottom: 6px; }
-.geo-compact .geo-track { height: 58px; }
+.geo-compact .geo-track { height: 62px; }
 .geo-compact .geo-segs { inset: 18px 0 auto 0; height: 34px; }
 .geo-compact .geo-seg { display: block; padding: 0; }
 .geo-compact .geo-range { inset: 15px 0 0 0; }

@@ -2625,5 +2625,7 @@
   "amne.religionsNote": "Hasta ahora solo una parte de los acontecimientos religiosos está vinculada a una religión concreta.",
   "amne.kartor": "Mapas",
   "amne.stod": "Apoyar el sitio",
-  "amne.omradeMer": "Más sobre {name}"
+  "amne.omradeMer": "Más sobre {name}",
+  "geo.recon.badge": "Reconstrucción (modelo)",
+  "geo.tour.picOpen": "abrir imagen más grande"
 }
