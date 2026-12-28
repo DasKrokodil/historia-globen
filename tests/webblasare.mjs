@@ -4076,7 +4076,8 @@ async function run(browser, vp) {
       for (const k of [spela, stang]) { const b = await k.boundingBox(); if (b.height < 43.5) throw new Error(`en knapp är ${b.height} px hög`); }
       // Stoppa trycks direkt: på en långsam maskin hinner animationen annars ta slut, och då betyder samma knapp Spela om
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
-      await spela.click();
+      // Hann animationen ta slut innan klicket (en långsam maskin) hade klicket varit Spela om: knappen trycks därför bara om den fortfarande spelar, och i samma ögonblick
+      await tp.evaluate(() => { if (document.getElementById('globe-canvas').dataset.animation === 'manskugga:playing') document.getElementById('animation-spela').click(); });
       await lage('still');
       await animSlut(tp, steg);
       await spela.click(); // Spela om
