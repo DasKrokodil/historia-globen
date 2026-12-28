@@ -33056,6 +33056,25 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('Ämnesvyn (#4572): ett valt ämne tänder sitt område i Lager (Kultur: musik) utan att spara valet, och släpper det när ämnet byts', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
+    try {
+      await tp.locator('#omrade-val-musik').waitFor({ state: 'attached', timeout: 30000 });
+      const pa = () => tp.evaluate(() => document.getElementById('omrade-val-musik').checked);
+      if (await pa()) throw new Error('musik är påslagen utan ämne');
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      await tp.locator('#amne-ark [data-amne="ideer"]').click();
+      await tp.waitForFunction(() => document.getElementById('omrade-val-musik').checked, null, { timeout: T.step });
+      if (await tp.evaluate(() => localStorage.getItem('hg-omrade-musik')) !== null) throw new Error('ämnet sparade valet av musik');
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      await tp.locator('#amne-ark [data-amne="krig"]').click();
+      await tp.waitForFunction(() => !document.getElementById('omrade-val-musik').checked, null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'Kultur tänder musik, Krig släpper den, inget sparat';
+    } finally { await tctx.close(); }
+  });
+
   await check('Ämnesvyn (#5123): hemvyn visar Visste du?-kortet med pyramiderna och mammutarna utan delad adress, men inte med en delad adress', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen');
