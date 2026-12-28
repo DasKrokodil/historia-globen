@@ -280,9 +280,11 @@ export function createFigurer(app, { bara = null } = {}) {
   stillaInfo.setAttribute('aria-expanded', 'false');
   // Hopfälld rad: en kort, hel mening (aldrig avklippt med "…", fynd 3 i granskningen 2026-12-28); utfälld rad: hela noten
   let stillaFull = ui('prova.figurer.still');
-  const stillaVisa = () => { const oppen = stillaInfo.classList.contains('oppen'), har = stillaInfo.classList.contains('har-krigare'); stillaInfo.textContent = oppen || har ? stillaFull : ui('prova.figurer.stillKort'); };
+  const stillaVisa = () => { const oppen = stillaInfo.classList.contains('oppen'); stillaInfo.textContent = oppen ? stillaFull : ui('prova.figurer.stillKort'); };
   const vikUt = () => { const oppen = stillaInfo.classList.toggle('oppen'); stillaInfo.setAttribute('aria-expanded', String(oppen)); stillaVisa(); };
   stillaInfo.addEventListener('click', vikUt);
+  // Ett tryck på kartan stänger den utfällda noten, så att den aldrig står kvar över klotet (DasKrokodils mobilprov 2026-12-28)
+  globe.canvas.addEventListener('pointerdown', () => { if (stillaInfo.classList.contains('oppen')) vikUt(); });
   stillaInfo.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); vikUt(); } });
   rad?.append(info, stillaInfo, resa, folj);
   const sattFolj = pa => {
