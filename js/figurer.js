@@ -272,8 +272,18 @@ export function createFigurer(app, { bara = null } = {}) {
   resa.textContent = ui('prova.figurer.play');
   const stillaInfo = document.createElement('span');
   stillaInfo.className = 'prova-figur-info';
-  stillaInfo.textContent = ui('prova.figurer.still');
+  stillaInfo.textContent = ui('prova.figurer.stillKort');
   info.hidden = folj.hidden = resa.hidden = stillaInfo.hidden = true;
+  // I nya sidan (raden utan eget provläge, .prova-tyst) är noten en rad som viks ut vid tryck, så att den inte tar plats överst (css: .prova-tyst .prova-figur-info)
+  stillaInfo.tabIndex = 0;
+  stillaInfo.setAttribute('role', 'button');
+  stillaInfo.setAttribute('aria-expanded', 'false');
+  // Hopfälld rad: en kort, hel mening (aldrig avklippt med "…", fynd 3 i granskningen 2026-12-28); utfälld rad: hela noten
+  let stillaFull = ui('prova.figurer.still');
+  const stillaVisa = () => { const oppen = stillaInfo.classList.contains('oppen'), har = stillaInfo.classList.contains('har-krigare'); stillaInfo.textContent = oppen || har ? stillaFull : ui('prova.figurer.stillKort'); };
+  const vikUt = () => { const oppen = stillaInfo.classList.toggle('oppen'); stillaInfo.setAttribute('aria-expanded', String(oppen)); stillaVisa(); };
+  stillaInfo.addEventListener('click', vikUt);
+  stillaInfo.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); vikUt(); } });
   rad?.append(info, stillaInfo, resa, folj);
   const sattFolj = pa => {
     foljer = pa; foljd = '';
@@ -508,8 +518,9 @@ export function createFigurer(app, { bara = null } = {}) {
     const iBild = new Set(rutor().filter(f => f.x > 0 && f.x < globe.canvas.clientWidth && f.y > 0 && f.y - f.h < globe.canvas.clientHeight).map(f => f.s.e.figure));
     const typer = [...iBild].filter(f => KRIGARE[f]).sort(), ise = iBild.has('raised-thatched-shrine'); // Ise: källan beskriver dagens byggnad, inte den från år 690 (#4981)
     const text = [ui('prova.figurer.still'), typer.length && ui('prova.figurer.warrior', { names: typer.map(f => ui(`prova.figurer.type.${f}`)).join(', ') }), ise && ui('prova.figurer.ise')].filter(Boolean).join('. ');
-    if (stillaInfo.textContent !== text) stillaInfo.textContent = text;
+    stillaFull = text;
     stillaInfo.classList.toggle('har-krigare', typer.length > 0 || ise); // då viker Länder och landskap här, så att raden syns (css)
+    stillaVisa();
     globe.canvas.dataset.stilla = String(punkter.length);
     globe.canvas.dataset.stillaPunkter = punkter.join(' '); // för webbläsarprovet: var figurerna står
   }

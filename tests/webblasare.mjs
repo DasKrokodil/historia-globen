@@ -32908,7 +32908,8 @@ async function run(browser, vp) {
       });
       if (!kontrast.length) throw new Error('inga källrader på Visste du?-kortet');
       if (Math.min(...kontrast) < 4.5) throw new Error(`källraderna har kontrast ${Math.min(...kontrast).toFixed(2)}:1, kravet är 4,5:1`);
-      // 2. hopfällt kort: inga källänkar (inte heller som tabbstopp)
+      // 2. hopfällt kort: inga källänkar (inte heller som tabbstopp). Första handlingen avslutar den lugna startbilden (k1-startbild), där Dölj väntar.
+      await tp.keyboard.press('Shift');
       await tp.locator('#funfact .ff-min').click();
       if (await tp.evaluate(() => [...document.querySelectorAll('#funfact .ff-kallor a, #funfact .ff-andra-amnen')].some(e => e.offsetParent !== null))) throw new Error('källänkar syns i det hopfällda kortet');
       // 3. Spela ämnet döljs när Sök är öppet
@@ -33053,6 +33054,57 @@ async function run(browser, vp) {
       } finally { await tctx.close(); }
     }
     return out.join('; ');
+  });
+
+  // Startbilden i nya sidan (storstädningen k1, kombination A): lugn start tills besökaren rör något. Marken (k1-startbild) i namnet lägger kontrollen i jobbet amnen.
+  await check('Ämnesvyn (k1-startbild): startbilden har en mening, ett tydligt första val, högst 8 kontroller utanför kartan och inga noter eller lager; första trycket tar tillbaka resten; ?vy=dagens är oförändrad', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
+    const synliga = tp => tp.evaluate(() => {
+      const vis = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && !el.closest('[hidden]') && !el.closest('dialog:not([open])'); };
+      const alla = [...document.querySelectorAll('button, a[href], input, select, textarea, summary, [role=button], [tabindex]:not([tabindex="-1"])')].filter(vis);
+      const karta = e => e.matches('.prova-medalj, .gcluster, .gorigin, .glabel, .rymd-namn, [class*="gcluster"], [class*="gorigin"]') || e.closest('#labels, #prova-medaljer');
+      return { utanfor: alla.filter(e => !karta(e)).map(e => e.id || e.className || e.tagName), syns: id => !!document.getElementById(id) && vis(document.getElementById(id)) };
+    });
+    const out = [];
+    for (const [width, height] of [[400, 800], [1280, 800]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?k1=1');
+      try {
+        const k = await synliga(tp);
+        const e = await tp.evaluate(() => ({
+          start: document.body.classList.contains('nya-start'),
+          mening: (() => { const n = document.querySelector('.masthead .brand-tag'); return n && getComputedStyle(n).display !== 'none' ? n.textContent.trim() : ''; })(),
+          valet: (() => { const n = document.getElementById('amne-knapp'); const r = n?.getBoundingClientRect(); return !!r && r.width > 0 && r.height >= 44; })(),
+          vasen: document.getElementById('omrade-val-vasen')?.checked, musik: document.getElementById('omrade-val-musik')?.checked, relief: document.getElementById('omrade-val-relief')?.checked,
+          ruta: (() => { const n = document.getElementById('prova-note'); return !n || getComputedStyle(n).borderTopStyle === 'none' || n.getBoundingClientRect().height === 0; })(),
+        }));
+        if (!e.start) throw new Error(`${width} px: body har inte klassen nya-start vid start`);
+        if (!e.mening) throw new Error(`${width} px: meningen om vad sajten är syns inte vid start`);
+        if (!e.valet) throw new Error(`${width} px: Välj ett ämne syns inte som en knapp på minst 44 px`);
+        if (e.vasen || e.musik || e.relief) throw new Error(`${width} px: väsen, musik eller relief är på vid start (${JSON.stringify({ vasen: e.vasen, musik: e.musik, relief: e.relief })})`);
+        if (!e.ruta) throw new Error(`${width} px: en streckad provruta syns vid start`);
+        for (const dold of ['btn-panel', 'btn-events', 'map-gap-note', 'ff-handle', 'ff-min', 'ff-start', 'prova-slumpa', 'prova-slumpa-flik']) if (k.syns && await tp.evaluate(id => { const n = document.getElementById(id); return !!n && n.getClientRects().length > 0 && getComputedStyle(n).display !== 'none'; }, dold)) throw new Error(`${width} px: #${dold} syns vid start men ska vara dold tills besökaren rör något`);
+        if (k.utanfor.length > 8) throw new Error(`${width} px: ${k.utanfor.length} kontroller utanför kartan vid start (högst 8): ${k.utanfor.join(', ')}`);
+        const sv = await tp.evaluate(async () => (await (await fetch('data/ui/sv.json')).json())['brand.tagline']);
+        if (e.mening !== sv) throw new Error(`${width} px: meningen är inte brand.tagline: "${e.mening}"`);
+        // Första trycket tar tillbaka resten: klassen försvinner och Samtidigt-knappen syns igen
+        await tp.mouse.click(width / 2, 260);
+        await tp.waitForTimeout(700);
+        const efter = await tp.evaluate(() => ({ start: document.body.classList.contains('nya-start'), panel: (() => { const n = document.getElementById('btn-panel'); return !!n && n.getClientRects().length > 0; })() }));
+        if (efter.start) throw new Error(`${width} px: nya-start ligger kvar efter första trycket`);
+        if (!efter.panel) throw new Error(`${width} px: Samtidigt-knappen kom inte tillbaka efter första trycket`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} px: ${k.utanfor.length} kontroller utanför kartan, meningen och Välj ett ämne syns, noter och lager dolda, första trycket tar tillbaka resten`);
+      } finally { await tctx.close(); }
+    }
+    // Gamla läget är oförändrat: ingen startklass, Samtidigt-knappen kvar
+    const { tp, tctx, errs } = await (async () => { const x = await touchPage({ width: 1280, height: 800 }); await x.tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' })); await x.tp.goto(`${BASE}?vy=dagens&lang=sv`, { waitUntil: 'domcontentloaded' }); await x.tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load }); await x.tp.waitForTimeout(1500); return x; })();
+    try {
+      const gamla = await tp.evaluate(() => ({ klass: document.body.classList.contains('nya-start') || document.body.classList.contains('prova-amnen'), panel: (() => { const n = document.getElementById('btn-panel'); return !!n && n.getClientRects().length > 0; })() }));
+      if (gamla.klass) throw new Error('?vy=dagens har klassen nya-start eller prova-amnen');
+      if (!gamla.panel) throw new Error('?vy=dagens: Samtidigt-knappen saknas');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+    return `${out.join('; ')}; ?vy=dagens oförändrad`;
   });
 
   for (const m of pageWatch.settle()) errors.push(`sidfel: ${m}`);

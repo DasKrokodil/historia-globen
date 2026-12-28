@@ -10,6 +10,7 @@ import { THREE, R, latLonToVec3 } from './globe.js';
 import { loadOrbitObjects, isVisibleReview, t } from './model.js';
 import { activeAt, isDrawable, orbitPoint, shiftFor } from './orbit-track.js';
 import { ui } from './i18n.js';
+import { arNyaSidan } from './prova.js';
 
 const HOJD = R * 1.14;      // samma höjd för alla: höjden över jorden är inte skalenlig
 const MS_PER_MIN = 1050;    // en minut i omloppstid är så här lång tid på skärmen: ISS går ett varv på cirka 98 sekunder (#4670)
@@ -31,8 +32,8 @@ export async function createRymden(app) {
   skyltar.id = 'rymd-skyltar'; skyltar.className = 'rymd-namn-lager';
   skyltar.setAttribute('role', 'group'); skyltar.setAttribute('aria-label', ui('layer.spaceObjects'));
   $('labels').before(skyltar); // före markörerna: händelserna ligger överst och får trycket
-  let aktiva = [], tid = 0, forra = null, stoppad = false, pxNu = 0, pa = true;
-  try { pa = localStorage.getItem(NYCKEL) !== '0'; } catch { /* utan lagring */ }
+  let aktiva = [], tid = 0, forra = null, stoppad = false, pxNu = 0, pa = !arNyaSidan; // nya sidan: inga lager syns vid start (k1), valet i Lager sparas och gäller före
+  try { const s = localStorage.getItem(NYCKEL); if (s !== null) pa = s !== '0'; } catch { /* utan lagring */ }
   // En adress med tom lagerlista (`l=`) betyder "inga lager": då står Rymdobjekt av vid starten utan att valet sparas (#5108, F-10).
   if (new URLSearchParams(location.hash.slice(1)).get('l') === '') pa = false;
   app.rymdPa = () => pa; // raketen vid uppskjutningen följer samma val (js/uppskjutning.js)

@@ -280,8 +280,8 @@
   "detail.label": "Sobre el acontecimiento",
   "ff.card": "La tarjeta «¿Sabía que…?»",
   "ff.dragHint": "Ver más",
-  "ff.minLabel": "Ocultar la tarjeta «¿Sabía que…?»",
-  "ff.min": "Ocultar",
+  "ff.minLabel": "Contraer la tarjeta «¿Sabía que…?»",
+  "ff.min": "Contraer",
   "ff.surprise": "¿Sabía que…?",
   "ff.title": "¿Sabía que…?",
   "ff.start": "Compare acontecimientos que ocurrieron al mismo tiempo.",
@@ -2596,5 +2596,7 @@
   "lic.published": "publicada",
   "lic.accordingTo": "según",
   "lic.or": "o",
-  "lic.and": "y"
+  "lic.and": "y",
+  "prova.figurer.stillKort": "Las figuras son ilustraciones · más",
+  "amne.clear": "Mostrar todos los ámbitos"
 }
