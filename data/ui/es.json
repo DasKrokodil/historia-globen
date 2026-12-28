@@ -2492,6 +2492,7 @@
   "amnen.spela.fran": "Reproduciendo {namn} desde {year} · {n} de {m}",
   "amnen.spela.borjar": "Empieza desde {year}",
   "amnen.spela.franBorjan": "Desde el principio",
+  "amnen.spela.franAr": "Reproducir desde {year}",
   "amnen.spela.slut": "Fin del ámbito",
   "amnen.spela.tragedi": "En pausa ante un acontecimiento difícil. Continúe cuando quiera seguir.",
   "amnen.spela.tom": "No hay nada más en este ámbito a partir de este año.",
@@ -2602,8 +2603,17 @@
   "lic.and": "y",
   "prova.figurer.stillKort": "Las figuras son ilustraciones · más",
   "amne.clear": "Mostrar todos los ámbitos",
+  "amne.more": "Recorridos y temas: {name}",
+  "amne.allNote": "Si no se elige ningún ámbito, se muestran todos. La cruz junto al botón del ámbito le devuelve aquí.",
   "help.s3t.amnen": "Elija una guerra, un imperio o una religión en Buscar. Los temas, selecciones de acontecimientos relacionados, están en Elegir un ámbito.",
   "amne.more": "Recorridos y temas: {name}",
+<<<<<<< HEAD
   "amne.kartor": "Mapas",
   "amne.stod": "Apoyar el sitio"
+=======
+  "amne.religions": "Religiones del ámbito",
+  "amne.religionPlay": "Reproducir",
+  "amne.religionPlayName": "Reproducir {name}",
+  "amne.religionsNote": "Hasta ahora solo una parte de los hechos religiosos está vinculada a una religión concreta."
+>>>>>>> origin/main
 }

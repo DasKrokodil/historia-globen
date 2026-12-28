@@ -2367,6 +2367,7 @@
   "amnen.spela.fran": "Spelar {namn} från {year} · {n} av {m}",
   "amnen.spela.borjar": "Börjar från {year}",
   "amnen.spela.franBorjan": "Från början",
+  "amnen.spela.franAr": "Spela från {year}",
   "amnen.spela.slut": "Slut på ämnet",
   "amnen.spela.tragedi": "Pausad vid en svår händelse. Fortsätt när du vill gå vidare.",
   "amnen.spela.tom": "Inget mer i ämnet från det här året.",
@@ -2477,8 +2478,17 @@
   "lic.and": "och",
   "prova.figurer.stillKort": "Figurerna är illustrationer · mer",
   "amne.clear": "Visa alla ämnen",
+  "amne.more": "Turer och teman: {name}",
+  "amne.allNote": "Är inget ämne valt visas alla ämnen. Krysset bredvid ämnesknappen tar dig tillbaka hit.",
   "help.s3t.amnen": "Välj ett krig, ett rike eller en religion under Sök. Teman, urval av händelser som hör ihop, finns under Välj ett ämne.",
   "amne.more": "Turer och teman: {name}",
+<<<<<<< HEAD
   "amne.kartor": "Kartor",
   "amne.stod": "Stöd sidan"
+=======
+  "amne.religions": "Religioner i ämnet",
+  "amne.religionPlay": "Spela",
+  "amne.religionPlayName": "Spela {name}",
+  "amne.religionsNote": "Bara en del av de religiösa händelserna är kopplade till en enskild religion än."
+>>>>>>> origin/main
 }
