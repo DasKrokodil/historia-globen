@@ -177,7 +177,7 @@ export async function startaAmnen(ctx) {
   const stoppaTimer = () => { clearTimeout(timer); timer = null; };
   // Var spelningen börjar och var den är (DasKrokodil 2026-12-28: "förstår inte i vilken tid jag är i"): "Spelar Religion från 1405 · 2 av 12"
   const franText = () => formatYear(s.fran ?? Math.round(timeline.year));
-  const spelarText = f => ui('amnen.spela.fran', { namn: amneNamn(s.amne ?? getAmne()), year: franText(), n: f.n, m: f.m });
+  const spelarText = f => ui('amnen.spela.fran', { namn: s.titel ?? amneNamn(s.amne ?? getAmne()), year: franText(), n: f.n, m: f.m });
   const rita = () => {
     if (!s) { knapp.textContent = ui('amnen.spela.start'); radText.textContent = ui('amnen.spela.borjar', { year: formatYear(Math.round(timeline.year)) }); return; }
     const f = A.framsteg(s);
@@ -208,7 +208,17 @@ export async function startaAmnen(ctx) {
     rita(); visaSteg();
   });
   // Från början: hoppar till ämnets första händelse (tidigaste året i ämnet) och spelar därifrån; Spela om fortsätter att börja om där spelningen började
-  borja.addEventListener('click', () => { const amne = getAmne(); if (amne) startaFran(null, amne); });
+  borja.addEventListener('click', () => { if (s?.urval) { spelaUrval(s.urval); return; } const amne = getAmne(); if (amne) startaFran(null, amne); });
+  // Ett urval händelser inom ämnet, till exempel en enskild religion (Spela på raden i ämnesarket): spelas från sin första händelse
+  const spelaUrval = urval => {
+    stoppaTimer();
+    const steg = urval.ids.map(id => data.byId[id]).filter(Boolean).sort((a, b) => a.start - b.start || String(a.id).localeCompare(String(b.id)));
+    if (!steg.length) { say(ui('amnen.spela.tom'), 'amnen-spela'); return; }
+    const plan = { steg, total: steg.length, tragedier: new Set(steg.filter(e => tragedier.has(e.id) || e.category === 'katastrofer').map(e => e.id)) };
+    s = { ...A.starta(A.nySpelning(plan)), amne: urval.amne, fran: Math.round(steg[0].start), titel: urval.namn, urval };
+    rita(); visaSteg();
+  };
+  ctx.app.spelaUrval = spelaUrval;
   const syncBar = () => {
     const amne = getAmne();
     bar.hidden = !amne || !amnen.length;
