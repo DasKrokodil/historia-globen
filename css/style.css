@@ -6907,7 +6907,7 @@ body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot .revi
 .prova-note.prova-tyst { pointer-events: none; max-width: min(100%, 22rem); }
 .prova-note.prova-tyst .prova-figur-info { display: block; pointer-events: auto; cursor: pointer; max-width: 100%; box-sizing: border-box; overflow: hidden; white-space: normal; font-size: var(--fs-0, 12px); line-height: 1.3; color: var(--parchment-dim); text-shadow: 0 1px 6px var(--night), 0 0 2px var(--night); min-height: 24px; padding: 2px 0; }
 .prova-note.prova-tyst .prova-figur-info[hidden] { display: none; }
-.prova-note.prova-tyst .prova-figur-info.oppen { white-space: normal; overflow: visible; background: rgba(8, 14, 28, .78); border-radius: 6px; padding: 6px 8px; }
+.prova-note.prova-tyst .prova-figur-info.oppen { white-space: normal; line-height: 1.3; max-height: calc(2.6em + 12px); overflow-y: auto; overflow-x: hidden; background: rgba(8, 14, 28, .78); border-radius: 6px; padding: 6px 8px; }
 @media (max-width: 760px) { .prova-note.prova-tyst .prova-figur-info:not(.oppen) { line-height: 44px; padding: 0; min-height: 44px; } } /* 44 px att trycka på */
 
 /* Granskning 2026-12-28, fynd 4: Visste du?-kortet låg cirka 6 px från "Välj ett ämne" på mobil; minst 16 px luft */
@@ -6958,3 +6958,5 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 .amnen-spela-borja { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r); background: transparent; color: var(--parchment); font: inherit; cursor: pointer; }
 .amnen-spela-borja:focus-visible, .amnen-spela-knapp:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .amnen-spela-rad { flex: 1 1 100%; overflow-wrap: anywhere; }
+/* Mobilprov 2026-12-28 (1): den utfällda figurnoten har normal radhöjd även på mobil (44 px-regeln gäller bara den hopfällda raden), högst två rader och rullar annars */
+@media (max-width: 760px) { .prova-note.prova-tyst .prova-figur-info.oppen { line-height: 1.3; min-height: 0; } }
