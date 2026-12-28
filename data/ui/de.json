@@ -2613,5 +2613,6 @@
   "amne.religionPlayName": "{name} abspielen",
   "amne.religionsNote": "Bisher ist nur ein Teil der religiösen Ereignisse einer einzelnen Religion zugeordnet.",
   "amne.kartor": "Karten",
-  "amne.stod": "Die Seite unterstützen"
+  "amne.stod": "Die Seite unterstützen",
+  "amne.omradeMer": "Mehr zu {name}"
 }

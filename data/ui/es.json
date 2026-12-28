@@ -2613,5 +2613,6 @@
   "amne.religionPlayName": "Reproducir {name}",
   "amne.religionsNote": "Hasta ahora solo una parte de los hechos religiosos está vinculada a una religión concreta.",
   "amne.kartor": "Mapas",
-  "amne.stod": "Apoyar el sitio"
+  "amne.stod": "Apoyar el sitio",
+  "amne.omradeMer": "Más sobre {name}"
 }
