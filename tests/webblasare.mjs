@@ -32963,9 +32963,9 @@ async function run(browser, vp) {
       const knapp = bar.locator('.amnen-spela-knapp'), rad = bar.locator('.amnen-spela-rad');
       const ar = () => tp.evaluate(() => document.getElementById('year-big').textContent.trim());
       const fore = await ar();
-      if ((await knapp.innerText()).trim() !== 'Spela ämnet') throw new Error(`knappen heter "${await knapp.innerText()}", väntade Spela ämnet`);
+      if (!/^Spela från 1 ?066$/.test((await knapp.innerText()).trim())) throw new Error(`knappen heter "${await knapp.innerText()}", väntade Spela från 1066`);
       await tp.waitForTimeout(2500);
-      if (await ar() !== fore || !/^Börjar från 1 ?066$/.test((await rad.innerText()).trim().replace(/\u00a0/g, ' '))) throw new Error(`Spela ämnet startade av sig självt eller säger inte var det börjar: "${(await rad.innerText()).trim()}"`);
+      if (await ar() !== fore || (await rad.innerText()).trim() !== '') throw new Error(`Spela ämnet startade av sig självt: "${(await rad.innerText()).trim()}"`);
       await knapp.click();
       await tp.waitForFunction(() => /^Spelar Krig och konflikter från 1.?066 · \d+ av \d+$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
       if ((await knapp.innerText()).trim() !== 'Pausa') throw new Error(`knappen heter "${await knapp.innerText()}" under uppspelning, väntade Pausa`);

@@ -2492,6 +2492,7 @@
   "amnen.spela.fran": "Playing {namn} from {year} · {n} of {m}",
   "amnen.spela.borjar": "Starts from {year}",
   "amnen.spela.franBorjan": "From the beginning",
+  "amnen.spela.franAr": "Play from {year}",
   "amnen.spela.slut": "End of the subject",
   "amnen.spela.tragedi": "Paused at a difficult event. Continue when you are ready to move on.",
   "amnen.spela.tom": "Nothing more in this subject from this year onwards.",

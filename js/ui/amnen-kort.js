@@ -179,7 +179,7 @@ export async function startaAmnen(ctx) {
   const franText = () => formatYear(s.fran ?? Math.round(timeline.year));
   const spelarText = f => ui('amnen.spela.fran', { namn: s.titel ?? amneNamn(s.amne ?? getAmne()), year: franText(), n: f.n, m: f.m });
   const rita = () => {
-    if (!s) { knapp.textContent = ui('amnen.spela.start'); radText.textContent = ui('amnen.spela.borjar', { year: formatYear(Math.round(timeline.year)) }); return; }
+    if (!s) { knapp.textContent = ui('amnen.spela.franAr', { year: formatYear(Math.round(timeline.year)) }); radText.textContent = ''; return; } // knappen säger själv var spelningen börjar
     const f = A.framsteg(s);
     knapp.textContent = s.klar ? ui('amnen.spela.om') : s.pausadVid ? ui('amnen.spela.forts') : s.spelar ? ui('amnen.spela.paus') : ui('amnen.spela.forts');
     radText.textContent = s.klar ? ui('amnen.spela.slut') : s.pausadVid ? `${spelarText(f)} · ${ui('amnen.spela.tragedi')}` : spelarText(f);
