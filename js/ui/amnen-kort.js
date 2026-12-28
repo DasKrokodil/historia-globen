@@ -52,6 +52,7 @@ export async function startaAmnen(ctx) {
       ff.openForPlay();
       ff._show();
       say(ui('amnen.hemvy.besked', { year: formatYear(h.year) }), 'amnen-hemvy', { priority: 1 });
+      ctx.app?.address?.rebase?.(); // hemvyn är startvyn: den ersätter startposten i historiken (#5273)
     }
   }
 

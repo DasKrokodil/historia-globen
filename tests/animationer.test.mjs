@@ -576,7 +576,7 @@ test('Magellan–Elcano 1519–1522: resan jorden runt västerut har samma läge
   const { legs } = JSON.parse(fs.readFileSync(new URL('../data/routes/magellan.json', import.meta.url))).routes[0], timme = dag => (Date.parse(`${dag}T12:00Z`) - Date.parse(start)) / 3600e3;
   for (const l of legs) { // varje sträcka börjar och slutar vid resans plats den dag resan säger (Brunei och Teneriffa är flyttade ut i havet)
     const dagar = l.edtf.split('/');
-    [l.path[0], l.path.at(-1)].forEach((at, i) => { const p = ruttVid(rows, timme(dagar[i])); assert.ok(vinkel([p.lon, p.lat], at) * 6371 < 100, `${dagar[i]}: ${p.lat}, ${p.lon}`); });
+    [l.path[0], l.path.at(-1)].forEach((at, i) => { const p = ruttVid(rows, timme(dagar[i])); assert.ok(vinkel([p.lon, p.lat], at) * 6371 < 30, `${dagar[i]}: ${p.lat}, ${p.lon}`); });
   }
   const varv = rows.slice(1).reduce((sum, r, i) => sum + (r[3] - rows[i][3] + 540) % 360 - 180, 0);
   assert.ok(Math.abs(varv + 360) < 1, `ett varv västerut: ${varv}`);
