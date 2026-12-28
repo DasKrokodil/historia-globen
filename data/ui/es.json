@@ -2599,5 +2599,6 @@
   "lic.and": "y",
   "prova.figurer.stillKort": "Las figuras son ilustraciones · más",
   "amne.clear": "Mostrar todos los ámbitos",
-  "amne.more": "Recorridos y temas: {name}"
+  "amne.more": "Recorridos y temas: {name}",
+  "amne.allNote": "Si no se elige ningún ámbito, se muestran todos. La cruz junto al botón del ámbito le devuelve aquí."
 }

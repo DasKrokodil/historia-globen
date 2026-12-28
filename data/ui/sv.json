@@ -2474,5 +2474,6 @@
   "lic.and": "och",
   "prova.figurer.stillKort": "Figurerna är illustrationer · mer",
   "amne.clear": "Visa alla ämnen",
-  "amne.more": "Turer och teman: {name}"
+  "amne.more": "Turer och teman: {name}",
+  "amne.allNote": "Är inget ämne valt visas alla ämnen. Krysset bredvid ämnesknappen tar dig tillbaka hit."
 }

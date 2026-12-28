@@ -2599,5 +2599,6 @@
   "lic.and": "und",
   "prova.figurer.stillKort": "Die Figuren sind Illustrationen · mehr",
   "amne.clear": "Alle Bereiche zeigen",
-  "amne.more": "Touren und Themen: {name}"
+  "amne.more": "Touren und Themen: {name}",
+  "amne.allNote": "Ist kein Bereich gewählt, werden alle Bereiche gezeigt. Das Kreuz neben der Schaltfläche bringt Sie hierher zurück."
 }

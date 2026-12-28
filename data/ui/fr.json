@@ -2599,5 +2599,6 @@
   "lic.and": "et",
   "prova.figurer.stillKort": "Les figures sont des illustrations · plus",
   "amne.clear": "Afficher tous les domaines",
-  "amne.more": "Visites et thèmes : {name}"
+  "amne.more": "Visites et thèmes : {name}",
+  "amne.allNote": "Si aucun domaine n’est choisi, tous les domaines sont affichés. La croix à côté du bouton du domaine vous ramène ici."
 }
