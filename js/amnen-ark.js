@@ -199,6 +199,18 @@ export async function createAmnenArk(app) {
     }
   }
 
+  // Ämnets områden (#4572, DasKrokodil 2026-12-28 "Gör som rekommenderat"): det valda ämnet tänder sitt område i Lager, utan att spara valet, och släpper det när ämnet byts.
+  // Animationerna hör till sina händelser och följer redan ämnets kategorier; figurerna likaså. Väsen, musik och relief är av vid start och tänds här.
+  const AMNE_OMRADEN = { tro: ['vasen'], ideer: ['musik'], jorden: ['relief'] };
+  const tvingade = new Map(); // område → värdet före ämnet
+  let senastAmne = null;
+  const omraden = () => {
+    const onskade = new Set(AMNE_OMRADEN[aktivt] ?? []);
+    for (const [id, fore] of [...tvingade]) if (!onskade.has(id)) { app.omraden?.get(id)?.satt(fore); tvingade.delete(id); }
+    for (const id of onskade) { const o = app.omraden?.get(id); if (o && !tvingade.has(id)) { tvingade.set(id, o.pa()); o.satt(true); } }
+  };
+  document.addEventListener('omrade-val-klar', () => omraden());
+
   // Alla läsare av tillståndet ritas om en gång per bildruta
   let aktivt = null, vantar = 0;
   // 2A:s härledning ger ett id eller null; null med alla kategorier på är hemvyn, annars Eget urval
@@ -212,6 +224,7 @@ export async function createAmnenArk(app) {
     knapp.textContent = aktivt === null ? ui('amne.open') : aktivt === 'eget' ? ui('amne.nowOwn') : ui('amne.now', { name: namnAv(a) });
     for (const [id, b] of rader) { const pa = (id === 'alla' ? aktivt === null : id === aktivt); b.setAttribute('aria-pressed', String(pa)); if (pa) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }
     klar.hidden = aktivt === null;
+    if (aktivt !== senastAmne) { senastAmne = aktivt; omraden(); }
     narmaste.hidden = true;
     beskr.textContent = a ? t(a.beskrivning) : '';
     if (!a) { nara.textContent = ''; status.hidden = aktivt !== 'eget'; if (aktivt === 'eget') nara.textContent = ui('amne.own'); return; }
