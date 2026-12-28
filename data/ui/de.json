@@ -2492,6 +2492,7 @@
   "amnen.spela.fran": "Spielt {namn} ab {year} · {n} von {m}",
   "amnen.spela.borjar": "Beginnt ab {year}",
   "amnen.spela.franBorjan": "Von Anfang an",
+  "amnen.spela.franAr": "Ab {year} abspielen",
   "amnen.spela.slut": "Ende des Bereichs",
   "amnen.spela.tragedi": "Angehalten bei einem schweren Ereignis. Fahren Sie fort, wenn Sie weitergehen möchten.",
   "amnen.spela.tom": "Ab diesem Jahr gibt es in diesem Bereich nichts mehr.",
