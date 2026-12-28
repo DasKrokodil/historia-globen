@@ -2614,5 +2614,7 @@
   "amne.religionsNote": "Pour l’instant, seule une partie des événements religieux est rattachée à une religion précise.",
   "amne.kartor": "Cartes",
   "amne.stod": "Soutenir le site",
-  "amne.omradeMer": "En savoir plus sur {name}"
+  "amne.omradeMer": "En savoir plus sur {name}",
+  "geo.recon.badge": "Reconstitution (modèle)",
+  "geo.tour.picOpen": "ouvrir l’image agrandie"
 }

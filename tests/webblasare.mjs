@@ -22740,6 +22740,35 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
+  // Jordens läge, granskningens UX-fynd (#5208): Escape avslutar turen, turbildernas knappar har artnamn, märkningen "Rekonstruktion (modell)" står vid årtalet
+  await check('jordens läge: Escape avslutar turen, bildknapparna har artnamn och märkningen står vid årtalet (#5208)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden#d=geologic&ma=100`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
+      await cp.waitForSelector('#geo-slider .geo-crumb', { timeout: T.step });
+      await cp.waitForFunction(() => /Rekonstruktion \(modell\)/.test(document.querySelector('.geo-recon')?.textContent ?? ''), null, { timeout: T.step });
+      const mer = cp.locator('.geo-more-btn');
+      if (await mer.isVisible()) await mer.click();
+      const kort = cp.locator('.geo-tour[data-tour="dinosaurernas-tid"]');
+      await cp.locator('.geo-tour-start[data-tour="dinosaurernas-tid"]').click({ timeout: T.step });
+      for (let i = 0; i < 2; i++) { await kort.locator('.geo-tour-step').waitFor({ timeout: T.step }); await kort.locator('.geo-play').click({ timeout: T.step }); }
+      await cp.waitForFunction(() => document.querySelector('.geo-tour[data-tour="dinosaurernas-tid"] .geo-tour-step')?.textContent.includes('3 av'), null, { timeout: T.step });
+      const namn = await kort.locator('.geo-tour-pic').evaluateAll(l => l.map(b => b.getAttribute('aria-label')));
+      if (!namn.length || !namn.every(n => /^[^,]+, Mamenchisaurus, öppna större bild$/.test(n))) throw new Error(`knappnamn: ${JSON.stringify(namn)}`);
+      await cp.keyboard.press('Escape');
+      await kort.waitFor({ state: 'hidden', timeout: T.step });
+      const fokus = await cp.evaluate(() => document.activeElement?.className);
+      if (fokus !== 'geo-tour-start') throw new Error(`fokus efter Escape: ${fokus}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'Escape avslutar turen med fokus på startknappen, knapparna har artnamn och märkningen står vid årtalet';
+    } finally { await cp.close(); }
+  });
+
   // Turen Dinosaurernas tid (#4702): stegen och texterna läses ur turfilen; kortet, avläsningen och knapparna följer steget
   await check('jordens läge: turen Dinosaurernas tid går genom trias, jura och krita med spann och källor (#4702)', async () => {
     const cp = await context.newPage();
