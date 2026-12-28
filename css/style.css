@@ -6757,7 +6757,7 @@ body:has(#prova-relief) .places-here { top: 204px; }
 /* ===== Ämnesarket och ämnesraden (#5055, storstädningen k1; bara med ?prova=amnen, klassen prova-amnen på body sätts av js/amnen-ark.js) =====
    Allt som k1 döljer göms här och finns kvar i koden och utan provläget. Raderna sist i filen, så att konflikterna med andra pull requests blir små. */
 body.prova-amnen :is(#btn-events, #btn-layers, #btn-themes, #btn-tour, #btn-intro, #btn-quote, #btn-share, #btn-support, #quote-strip, #borja-har, #track-ff,
-  #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, [data-group="map"], .step[data-step]) { display: none !important; }
+  #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, [data-group="map"]) { display: none !important; }
 body.prova-amnen .more-menu .menu-group-btn, body.prova-amnen .more-menu .menu-label { display: none !important; }
 body.prova-amnen .more-menu .menu-group-body, body.prova-amnen .more-menu .menu-group-body[hidden] { display: flex !important; padding: 0; }
 body.prova-amnen .more-menu .menu-group { border-top: 0; margin: 0; }
@@ -6956,3 +6956,8 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 
 /* Mobilprov 2026-12-28 (1): den utfällda figurnoten har normal radhöjd även på mobil (44 px-regeln gäller bara den hopfällda raden), högst två rader och rullar annars */
 @media (max-width: 760px) { .prova-note.prova-tyst .prova-figur-info.oppen { line-height: 1.3; min-height: 0; } }
+
+/* Stegknapparna −100 till +100 är tillbaka vid tidsreglaget i nya sidan (#4572, 2026-12-28: "Ja, tillbaka stegknapparna", #5159). Provläget medaljer göms dem (.prova-medaljer .step);
+   i nya sidan står de kvar. Hastighetsknappen (#btn-speed) är fortfarande dold. Samma knappar och samma kod som förut (js/ui/timeline.js, stepBtns). */
+body.prova-amnen .prova-medaljer .step[data-step] { display: inline-block; }
+body.prova-amnen.nya-start .prova-medaljer .step[data-step] { display: none; } /* startbilden (K1) är oförändrad: stegknapparna kommer vid första trycket, som de andra extrakontrollerna */
