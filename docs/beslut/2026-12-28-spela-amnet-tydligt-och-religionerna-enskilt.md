@@ -49,3 +49,9 @@ DasKrokodil 2026-12-28 (#4572), på frågan om Personer och Kvinnors historia sk
 ## Tillägg: knappen säger startåret
 
 Tillsynens förtydligande efter designgranskningen, inom DasKrokodils ja till att visa var spelningen börjar: knappen heter "Spela från <år>" (före start), "Från början" ligger bredvid som andra val, och den separata raden före start är borta så att det blir en rad.
+
+## Tillägg: ämnets områden (animationer, väsen, musik, relief)
+
+DasKrokodil 2026-12-28, på mitt förslag om vilket område som hör till vilket ämne: "Gör som rekommenderat".
+
+**Min tolkning (inte hans ord):** förslaget gäller som det stod. Animationer och figurer hör till sina händelser och följer redan ämnets kategorier, så de kräver ingen ändring. De tre områden som är av vid start tänds av sitt ämne i Lager: **Religion tänder Väsen** (jag valde Religion framför Kultur, eftersom väsendena är folktro och sägner), **Kultur och arkitektur tänder Musik**, **Jorden och himlen tänder Relief**. Valet sparas inte (`localStorage` rörs inte) och släpps när ämnet byts eller släpps, så att besökarens egna val gäller i övrigt. Ingen ny data, inga ändrade kategorier, ingen ny text.
