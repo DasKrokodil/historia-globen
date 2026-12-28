@@ -4718,7 +4718,20 @@ async function run(browser, vp) {
       } finally { await tctx.close(); }
     }
   });
-  await check('Provläget Ditt år (?prova=dittar): årtal ger ett kort per världsdel, delad länk öppnar det, inget sparas', async () => {
+  await check('Provläget Ditt år (?prova=dittar): första Escape stänger rutan, årtal ger ett kort per världsdel, delad länk öppnar det, inget sparas (#4665)', async () => {
+    // På nya sidan, med mus och tangentbord, stänger första Escape direkt efter start rutan: den är den senast öppnade ytan (#4665)
+    {
+      const { tp: mp, tctx: mctx, errs: merrs } = await touchPage(vp, { hasTouch: false });
+      try {
+        await mp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        await mp.goto(`${BASE}?prova=dittar`, { waitUntil: 'domcontentloaded' });
+        await mp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await mp.locator('#prova-dittar[open]').waitFor({ timeout: T.load });
+        await mp.keyboard.press('Escape');
+        await mp.locator('#prova-dittar').waitFor({ state: 'hidden', timeout: T.step });
+        if (merrs.length) throw new Error(merrs.join(' | '));
+      } finally { await mctx.close(); }
+    }
     const { tp, tctx, errs } = await touchPage();
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));

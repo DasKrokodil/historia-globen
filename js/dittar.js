@@ -63,7 +63,8 @@ export function createDittAr(app) {
 
   let ar = null;
   const stang = () => dialog.close();
-  const visaRuta = () => { if (!dialog.open) dialog.showModal(); };
+  // opened() gör rutan till den senast öppnade ytan, så att första Escape stänger den (#4665, som sprakbord.js)
+  const visaRuta = () => { if (!dialog.open) { app.surfaces.opened('prova-dittar'); dialog.showModal(); } };
   oppna.addEventListener('click', () => { timeline.pause(); visaRuta(); falt.focus(); });
   kryss.addEventListener('click', stang);
   app.surfaces.register('prova-dittar', 'meny', stang, { isOpen: () => dialog.open, central: true });
