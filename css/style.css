@@ -6769,7 +6769,7 @@ body.prova-amnen .more-menu .menu-group { border-top: 0; margin: 0; }
 .amne-status { margin: 0; padding: 2px 4px; font: 400 var(--fs-2, 14px)/1.3 var(--f-body); color: var(--parchment); text-shadow: 0 1px 3px var(--night); }
 .amne-status[hidden] { display: none; }
 .amne-narmaste { min-height: 44px; margin-left: 6px; color: var(--brass); text-decoration: underline; cursor: pointer; background: none; border: 0; font: inherit; }
-body.prova-amnen .ff-tab, body.prova-amnen .funfact { bottom: calc(var(--timebar-top, 104px) + 74px); }
+body.prova-amnen .ff-tab, body.prova-amnen .funfact { bottom: calc(var(--timebar-top, 104px) + 6px); } /* granskning 2026-12-28, C2: kortet ligger längst ned, "Välj ett ämne" ovanför det (js/amnen-ark.js lyfter raden) */
 .amne-ark { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-sizing: border-box; padding: 16px; margin: auto; background: var(--night-2); color: var(--parchment); border: 1px solid var(--brass-deep, var(--line)); border-radius: var(--r, 12px); overflow-y: auto; }
 .amne-ark::backdrop { background: rgba(5, 9, 14, .7); }
 .amne-ark-rubrik { margin: 0 44px 6px 0; font: 400 24px/1.2 var(--f-head, 'IM Fell English', serif); }
@@ -6893,7 +6893,7 @@ body.nya-start .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing
 }
 /* 2. Det som inte behövs vid start: tomma-ytor-noten, figurnoten, Samtidigt-knappen i toppraden och Visste du?-kortets extra knappar. Kortet visar meningen,
    statusraden ("Två källor stämmer") och en knapp Källor; källraderna per led kommer tillbaka vid första tryck. */
-body.nya-start :is(#map-gap-note, .prova-figur-info, #btn-panel, #prova-slumpa-flik) { display: none !important; }
+body.nya-start :is(#map-gap-note, .prova-figur-info, #prova-slumpa-flik) { display: none !important; } /* C3 (2026-12-28): Samtidigt (#btn-panel) står kvar från start */
 body.nya-start .app:not(.touring):not(.lesson) #funfact :is(#ff-handle, #ff-min, #ff-start, #prova-slumpa, #prova-slumpa-rubrik, .ff-events, .ff-amnen) { display: none !important; }
 /* 3. "Välj ett ämne" är det enda tydliga första valet */
 body.nya-start .amne-knapp { background: var(--brass); border-color: var(--brass); color: var(--night); }
@@ -6924,3 +6924,12 @@ body.prova-amnen .detail :is(button.detail-source-row, .detail-foot-sources) { d
 .amne-klar { flex: none; min-width: 44px; min-height: 44px; border: 1px solid var(--brass); border-radius: 50%; background: var(--night-2); color: var(--parchment); font: 400 20px/1 var(--f-body); cursor: pointer; }
 .amne-klar[hidden] { display: none; }
 .amne-klar:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* Beslut C2 (#4572, 2026-12-28): "Välj ett ämne" ligger ovanför Visste du?-kortet med minst 16 px luft; läsordning årtal, glob, Välj ett ämne, kort. Raden lyfts av js/amnen-ark.js
+   (inline bottom) när kortet eller fliken syns; annars ligger den kvar längst ned som förut. Kortet får lite lägre maxhöjd så att knappen ryms ovanför det. */
+body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
+@media (max-width: 760px) and (min-height: 481px) {
+  /* Mobil: kortets nederkant följer ämnesvyns tidsrad (--timebar-top) i stället för den gamla tidsradens 154 px; fliken på samma sätt */
+  body.prova-amnen .app:not(.lesson):not(.touring):not(.focusing):not(:has(.pause-note:not([hidden]))) { --ff-b: calc(var(--timebar-top, 104px) + 6px); }
+  body.prova-amnen .app:not(.lesson):not(.touring):not(.focusing):not(:has(.pause-note:not([hidden]))) .ff-tab { bottom: calc(var(--timebar-top, 104px) + 6px); }
+}

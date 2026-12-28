@@ -48,3 +48,22 @@ Kontrollerna efter vid start (400 px): globens canvas, årtalet (Hoppa till år)
 - **Källraden under texten vid start** (K1) och **Samtidigt-knappen vid start** väntar till första trycket: se avvägningarna i beslutsfilen. DasKrokodil kan vända dem.
 - **Laddvikten** (K4) är inte rörd.
 - **Översättning:** ingen ny text; meningen är den befintliga `brand.tagline` på alla fem språk. UX-granskning och översättningspass 29 dec enligt plan.
+
+## C2 och C3 (beslut 2026-12-28, [beslutsfil](../../beslut/2026-12-28-amnesknapp-ovanfor-kortet-samtidigt-fran-start.md))
+
+Samma mätskript före och efter (Chromium, dev-bygget, utan `?prova=`; main `1c5d0daf`). Obs: mitt mått för fri yta räknar hela sidhuvudets ruta som täckt och är därför lägre än tabellen ovan; jämför bara före mot efter här.
+
+| Mått | Före 400 | Efter 400 | Före 1280 | Efter 1280 |
+|---|---|---|---|---|
+| Kontroller vid start (utanför kartan) | 8 | **9** (Samtidigt) | 8 | **9** |
+| Fri yta (mitt mått, se ovan) | 48,2 % | 48,2 % | 68,3 % | 67,2 % |
+| "Välj ett ämne" till kortet | under kortet (kortet 18 px från knappen) | **16 px ovanför kortet** | under | **16 px ovanför** |
+| Sidoscroll / konsolfel | inga | inga | inga | inga |
+
+Hastings med källa, Sök "Rom" och samtidighet (0 tryck, hemvyn) är inte omräknade: ändringen flyttar bara knappen och visar Samtidigt tidigare, den lägger inga tryck till.
+
+| | Före | Efter |
+|---|---|---|
+| Start 400 | ![](bilder/c2c3-fore-400.png) | ![](bilder/c2c3-efter-400.png) |
+| Start 1280 | ![](bilder/c2c3-fore-1280.png) | ![](bilder/c2c3-efter-1280.png) |
+| 1325, 400 | | ![](bilder/c2c3-efter-1325-400.png) |

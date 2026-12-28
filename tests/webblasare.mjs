@@ -33081,8 +33081,12 @@ async function run(browser, vp) {
         if (!e.valet) throw new Error(`${width} px: Välj ett ämne syns inte som en knapp på minst 44 px`);
         if (e.vasen || e.musik || e.relief) throw new Error(`${width} px: väsen, musik eller relief är på vid start (${JSON.stringify({ vasen: e.vasen, musik: e.musik, relief: e.relief })})`);
         if (!e.ruta) throw new Error(`${width} px: en streckad provruta syns vid start`);
-        for (const dold of ['btn-panel', 'btn-events', 'map-gap-note', 'ff-handle', 'ff-min', 'ff-start', 'prova-slumpa', 'prova-slumpa-flik']) if (k.syns && await tp.evaluate(id => { const n = document.getElementById(id); return !!n && n.getClientRects().length > 0 && getComputedStyle(n).display !== 'none'; }, dold)) throw new Error(`${width} px: #${dold} syns vid start men ska vara dold tills besökaren rör något`);
-        if (k.utanfor.length > 8) throw new Error(`${width} px: ${k.utanfor.length} kontroller utanför kartan vid start (högst 8): ${k.utanfor.join(', ')}`);
+        for (const dold of ['btn-events', 'map-gap-note', 'ff-handle', 'ff-min', 'ff-start', 'prova-slumpa', 'prova-slumpa-flik']) if (k.syns && await tp.evaluate(id => { const n = document.getElementById(id); return !!n && n.getClientRects().length > 0 && getComputedStyle(n).display !== 'none'; }, dold)) throw new Error(`${width} px: #${dold} syns vid start men ska vara dold tills besökaren rör något`);
+        if (k.utanfor.length > 9) throw new Error(`${width} px: ${k.utanfor.length} kontroller utanför kartan vid start (högst 9: Samtidigt står kvar, beslut C3 2026-12-28): ${k.utanfor.join(', ')}`);
+        // C3 (2026-12-28): Samtidigt-knappen står kvar från start. C2: Välj ett ämne ligger ovanför Visste du?-kortet med minst 16 px luft
+        if (!(await tp.evaluate(() => { const n = document.getElementById('btn-panel'); return !!n && n.getClientRects().length > 0; }))) throw new Error(`${width} px: Samtidigt-knappen syns inte vid start`);
+        const luft = await tp.evaluate(() => { const a = document.getElementById('amne-knapp')?.getBoundingClientRect(), f = document.getElementById('funfact')?.getBoundingClientRect(); return a && f && f.height > 0 ? Math.round(f.top - a.bottom) : null; });
+        if (luft !== null && luft < 16) throw new Error(`${width} px: Välj ett ämne ligger ${luft} px från Visste du?-kortet (minst 16 px, ovanför kortet)`);
         const sv = await tp.evaluate(async () => (await (await fetch('data/ui/sv.json')).json())['brand.tagline']);
         if (e.mening !== sv) throw new Error(`${width} px: meningen är inte brand.tagline: "${e.mening}"`);
         // Första trycket tar tillbaka resten: klassen försvinner och Samtidigt-knappen syns igen
@@ -33090,7 +33094,7 @@ async function run(browser, vp) {
         await tp.waitForTimeout(700);
         const efter = await tp.evaluate(() => ({ start: document.body.classList.contains('nya-start'), panel: (() => { const n = document.getElementById('btn-panel'); return !!n && n.getClientRects().length > 0; })() }));
         if (efter.start) throw new Error(`${width} px: nya-start ligger kvar efter första trycket`);
-        if (!efter.panel) throw new Error(`${width} px: Samtidigt-knappen kom inte tillbaka efter första trycket`);
+        if (!efter.panel) throw new Error(`${width} px: Samtidigt-knappen försvann efter första trycket`);
         if (errs.length) throw new Error(errs.join(' | '));
         out.push(`${width} px: ${k.utanfor.length} kontroller utanför kartan, meningen och Välj ett ämne syns, noter och lager dolda, första trycket tar tillbaka resten`);
       } finally { await tctx.close(); }
