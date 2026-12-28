@@ -221,9 +221,10 @@ export async function startaAmnen(ctx) {
   ctx.app.spelaUrval = spelaUrval;
   const syncBar = () => {
     const amne = getAmne();
-    bar.hidden = !amne || !amnen.length;
-    if (bar.hidden || (s && s.amne !== amne)) { stoppaTimer(); s = null; }
-    if (s && !s.amne) s.amne = amne;
+    const eget = !!s?.urval?.tema && !amne; // Personer och Kvinnors historia (rader i ämnesarket) hör inte till något ämne: fältet visas ändå så länge de spelas
+    bar.hidden = (!amne || !amnen.length) && !eget;
+    if ((bar.hidden || (s && s.amne !== amne)) && !eget) { stoppaTimer(); s = null; }
+    if (s && !s.amne && !eget) s.amne = amne;
     rita();
   };
   panel.chips && new MutationObserver(syncBar).observe(panel.chips, { childList: true, subtree: true, attributes: true });

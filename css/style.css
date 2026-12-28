@@ -6968,3 +6968,7 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 .amne-religioner-nota { margin: 4px 0 0; font-size: var(--fs-1, 12px); color: var(--parchment-dim, var(--parchment)); }
 /* Mobilprov 2026-12-28 (1): den utfällda figurnoten har normal radhöjd även på mobil (44 px-regeln gäller bara den hopfällda raden), högst två rader och rullar annars */
 @media (max-width: 760px) { .prova-note.prova-tyst .prova-figur-info.oppen { line-height: 1.3; min-height: 0; } }
+
+/* Personer och Kvinnors historia som egna rader under de åtta ämnena (#4572, 2026-12-28): samma rad som ett ämne, med Spela vid sidan; beskrivningen högst två rader */
+.amne-post-tema .amne-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.amne-post-tema .amne-tema-spela { align-self: center; }

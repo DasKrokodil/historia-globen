@@ -25,3 +25,13 @@ Kopplingen mellan en händelse och en enskild religion är fältet `religion` p�
 Därför listas bara de fyra religioner som har minst en kopplad händelse, med en kort not om att bara en del av händelserna är kopplade. Ingen koppling har byggts ur minnet. Religionernas namn läses ur `data/religions.json` när pilen öppnas; inga nya namn, beskrivningar eller fakta har lagts till, så ingen ny källkontroll behövdes. Kategorier är oförändrade.
 
 **Det som behövs för att alla religioner ska bli spelbara:** fältet `religion` (religionens id i `religions.json`) på de ca 293 religionshändelser som saknar det. Det är ett sakinnehållsarbete per händelse (vilken religion den hör till enligt händelsens egen källa; många gäller flera religioner eller tro utan namngiven religion) och görs i en egen datapull request med källa per händelse. Se issue/kommentar i #4572.
+
+## Tillägg: Personer och Kvinnors historia som egna rader
+
+DasKrokodil 2026-12-28 (#4572), på frågan om Personer och Kvinnors historia ska få en egen synlig rad längst ned i Välj ett ämne, med samma urval och kamé-markörer, utan ny data och utan ändrade kategorier: "Ja, gör det".
+
+**Min tolkning (inte hans ord):** två egna rader, "Personer" och "Kvinnors historia", efter de åtta ämnena (efter alla ämnen, sist i listan). Namn och första meningen av beskrivningen ur temats egna fält `name` och `intro` (alla fem språk), antalet är temats synliga händelser. Ett tryck på raden väljer temat som underraden gjorde (`startFocus('theme:…')`, samma tillstånd), och en egen Spela spelar temats händelser från den tidigaste, med samma fält och Från början som ämnena. De är borttagna som underrader under Makt och riken (inte dubblerade). Kategorier, data och Visste du?-medaljerna är orörda.
+
+## Tillägg: knappen säger startåret
+
+Tillsynens förtydligande efter designgranskningen, inom DasKrokodils ja till att visa var spelningen börjar: knappen heter "Spela från <år>" (före start), "Från början" ligger bredvid som andra val, och den separata raden före start är borta så att det blir en rad.

@@ -33006,6 +33006,24 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('Ämnesvyn (#4572): Personer och Kvinnors historia är egna rader under ämnena, inte underrader under Makt, och Spela fungerar', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
+    try {
+      await tp.locator('#amne-knapp').click();
+      await tp.locator('#amne-ark [data-tema-rad="personer"]').waitFor({ state: 'visible', timeout: T.step });
+      const namn = await tp.locator('#amne-ark .amne-post-tema .amne-namn').allInnerTexts();
+      if (namn.join('|') !== 'Personer|Kvinnors historia') throw new Error(`raderna är "${namn.join('|')}"`);
+      if (await tp.locator('#amne-ark .amne-tema[data-tema="personer"], #amne-ark .amne-tema[data-tema="kvinnor"]').count()) throw new Error('Personer eller Kvinnors historia ligger kvar som underrad');
+      const ordning = await tp.evaluate(() => [...document.querySelectorAll('#amne-ark .amne-lista > li')].map(li => li.querySelector('.amne-val')?.dataset.amne ?? li.querySelector('.amne-val')?.dataset.temaRad));
+      if (ordning.slice(-2).join() !== 'personer,kvinnor' || ordning[0] !== 'alla') throw new Error(`ordningen är ${ordning.join()}`);
+      await tp.locator('#amne-ark [data-tema-spela="kvinnor"]').click();
+      await tp.waitForFunction(() => /^Spelar Kvinnors historia från .+ · 1 av \d+$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${ordning.slice(-2).join(', ')} som egna rader; Spela ger "1 av n"`;
+    } finally { await tctx.close(); }
+  });
+
   await check('Ämnesvyn (#5123): hemvyn visar Visste du?-kortet med pyramiderna och mammutarna utan delad adress, men inte med en delad adress', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen');
