@@ -51,6 +51,25 @@ export async function createAmnenArk(app) {
     omRader.prepend(sprak, stor);
   }
 
+  // Kartor, Lager och Stöd sidan i Meny (#4572, DasKrokodil 2026-12-28 "Ja till alla tre"): de tre vägarna som k1 gömde. "Kartor" är en rad som fäller ut Glob,
+  // Platt karta, Gammal karta (resorna) och Jämför två tider; knapparna är de gamla (samma id och samma kod), de flyttas bara hit. "Lager" är den gamla
+  // knappen igen (öppnar dagens lagerpanel som den är) och Stöd sidan är den gamla kaffelänken. Startsidan rörs inte.
+  const visaRader = document.getElementById('mg-show-body');
+  if (visaRader) {
+    const kartor = el('button', 'chip-btn amne-kartor-knapp'); kartor.type = 'button'; kartor.id = 'menu-kartor';
+    kartor.setAttribute('aria-expanded', 'false'); kartor.setAttribute('aria-controls', 'amne-kartor-lista'); kartor.setAttribute('data-keep-open', '');
+    kartor.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-karta"/></svg><span></span><span class="more-chev" aria-hidden="true"></span>';
+    kartor.querySelector('span').textContent = ui('amne.kartor');
+    const kartLista = el('div', 'amne-kartor-lista'); kartLista.id = 'amne-kartor-lista'; kartLista.hidden = true; kartLista.setAttribute('role', 'group'); kartLista.setAttribute('aria-label', ui('amne.kartor'));
+    for (const id of ['btn-globe', 'btn-flat', 'btn-discovery', 'btn-compare']) { const b = document.getElementById(id); if (b) kartLista.append(b); }
+    const fall = oppna => { kartLista.hidden = !oppna; kartor.setAttribute('aria-expanded', String(oppna)); };
+    kartor.addEventListener('click', () => fall(kartLista.hidden));
+    document.getElementById('more-toggle')?.addEventListener('click', () => fall(false)); // Meny öppnas alltid med Kartor hopfälld
+    visaRader.prepend(kartor, kartLista);
+  }
+  const stod = document.querySelector('#btn-support [data-i18n="more.supportCoffee"]');
+  if (stod) { stod.dataset.i18n = 'amne.stod'; stod.textContent = ui('amne.stod'); }
+
   // Raden: knappen som öppnar arket, och under den vad ämnet ger nära det här året
   const rad = el('section', 'amne-rad');
   rad.id = 'amne-rad';

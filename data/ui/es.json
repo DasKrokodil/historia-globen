@@ -2599,5 +2599,7 @@
   "lic.and": "y",
   "prova.figurer.stillKort": "Las figuras son ilustraciones · más",
   "amne.clear": "Mostrar todos los ámbitos",
-  "amne.more": "Recorridos y temas: {name}"
+  "amne.more": "Recorridos y temas: {name}",
+  "amne.kartor": "Mapas",
+  "amne.stod": "Apoyar el sitio"
 }
