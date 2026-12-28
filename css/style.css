@@ -6954,6 +6954,11 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 .amne-post .amne-ant { grid-column: 3; grid-row: 1; }
 .amne-post .amne-sub { grid-column: 2 / span 2; grid-row: 2; }
 
+/* Lugnt Följ i nya sidan (#4572, 2026-12-28 "Ja till alla tre"): när man följer ett tema, ett krig, ett rike eller en religion visas inte de gamla chipsen
+   (Just nu, Förval ändrat, Visar ± år) eller rutan Lager medan du följer. Kvar står fältet med Spela, Föregående/Nästa, Spola tiden, Om temat och Lämna Följ;
+   lagren nås via Meny > Lager. Dolt med css, inget raderat; gamla läget (?vy=dagens) är som förut. */
+body.prova-amnen .just-nu { display: none !important; }
+body.prova-amnen #religion-legend[data-bara-tema] { display: none !important; }
 /* Medaljerna går att trycka bort (DasKrokodil, mobilprov 2026-12-28): × vid medaljraden, 44 px; medaljerna viker också för ämnesarket och områdeskorten (högst ett flytande föremål) */
 .prova-medalj-stang { position: absolute; right: 6px; top: -50px; min-width: 44px; min-height: 44px; border: 1px solid var(--brass); border-radius: 50%; background: var(--night-2); color: var(--parchment); font: 400 22px/1 var(--f-body); cursor: pointer; pointer-events: auto; }
 .prova-medalj-stang:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
@@ -6990,6 +6995,8 @@ body.prova-amnen .amne-kartor-lista[hidden] { display: none; }
 .amne-religioner-nota { margin: 4px 0 0; font-size: var(--fs-1, 12px); color: var(--parchment-dim, var(--parchment)); }
 /* Mobilprov 2026-12-28 (1): den utfällda figurnoten har normal radhöjd även på mobil (44 px-regeln gäller bara den hopfällda raden), högst två rader och rullar annars */
 @media (max-width: 760px) { .prova-note.prova-tyst .prova-figur-info.oppen { line-height: 1.3; min-height: 0; } }
+/* Ett fält vid Följ (#4572, tillsynens mobiltest): raden "Pausad vid … Nästa: …" göms när fokusfältet har Spela/Fortsätt, så att bara fältet och det aktuella kortet syns */
+body.prova-amnen .app.focusing:has(#focus-bar:not([hidden]) #focus-action:not([hidden])) #pause-note { display: none !important; }
 
 /* Mobilprov 2026-12-28: ett utfällt Visste du?-kort ska aldrig ha något ovanpå sig. Ämnesraden göms när kortet är helt utfällt, och rutan Länder och landskap här / Följ viker när kortet är öppet. */
 body.prova-amnen:has(#funfact.ff-s-full:not([hidden])) .amne-rad { visibility: hidden; }
