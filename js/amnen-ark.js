@@ -221,8 +221,8 @@ export async function createAmnenArk(app) {
   }
 
   // Ämnets områden (#4572, DasKrokodil 2026-12-28 "Gör som rekommenderat"): det valda ämnet tänder sitt område i Lager, utan att spara valet, och släpper det när ämnet byts.
-  // Animationerna hör till sina händelser och följer redan ämnets kategorier; figurerna likaså. Väsen, musik och relief är av vid start och tänds här.
-  const AMNE_OMRADEN = { tro: ['vasen'], ideer: ['musik'], jorden: ['relief'] };
+  // Animationerna hör till sina händelser och följer redan ämnets kategorier; figurerna likaså. Väsen, musik och relief är av vid start och tänds här (Väsen och Musik hör till Kultur och arkitektur, Religion tänder inget område, #5237).
+  const AMNE_OMRADEN = { ideer: ['vasen', 'musik'], jorden: ['relief'] };
   const tvingade = new Map(); // område → värdet före ämnet
   let senastAmne = null;
   const omraden = () => {
