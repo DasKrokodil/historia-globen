@@ -33176,8 +33176,8 @@ async function run(browser, vp) {
 
   // Täckningsluckor i ämnesvyn mot fas 4-konceptet (#5123). Körs bara i datorjobbet när de har egna fönsterstorlekar; kontrollerna med
   // (#5123) i namnet ligger i jobbet amnen (tests/jobb.json) och utesluts ur dator och mobil.
-  const amnenSida = async (viewport, sok, hash = '') => {
-    const { tp, tctx, errs } = await touchPage(viewport);
+  const amnenSida = async (viewport, sok, hash = '', extra = {}) => {
+    const { tp, tctx, errs } = await touchPage(viewport, extra);
     await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
     await tp.goto('about:blank');
     await tp.goto(`${BASE}${sok}&lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
@@ -33671,6 +33671,45 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
     return `${out.join('; ')}; ?vy=dagens oförändrad`;
+  });
+
+  // Låg liggande yta (#5235, beslut 2026-12-28): ämnesraden (Välj ett ämne / Ämne: X med statusrader) ska aldrig täcka årtalet, varken vid start eller med ett ämne valt, på 800 × 380.
+  // Marken (#5235) i namnet lägger kontrollen i jobbet amnen. Provar själv 800 × 380 (och 844 × 390).
+  await check('Ämnesvyn (#5235): låg liggande yta 800 × 380 och 844 × 390: ämnesraden täcker inte årtalet, vid start eller med ett ämne valt', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv liggande telefon)';
+    const out = [];
+    const tacker = tp => tp.evaluate(() => {
+      const r = s => { const n = document.querySelector(s); return n && n.getClientRects().length ? n.getBoundingClientRect() : null; };
+      const rad = r('#amne-rad'), ar = r('#year-big'), seg = r('#year-segment');
+      if (!rad || !ar) return `saknas: rad ${!!rad}, årtal ${!!ar}`;
+      for (const [namn, b] of [['årtalet', ar], ['tidsradens text under årtalet', seg]]) {
+        if (!b) continue;
+        const dx = Math.min(rad.right, b.right) - Math.max(rad.left, b.left), dy = Math.min(rad.bottom, b.bottom) - Math.max(rad.top, b.top);
+        if (dx > 1 && dy > 1) return `ämnesraden [${[rad.left, rad.top, rad.right, rad.bottom].map(Math.round)}] täcker ${namn} [${[b.left, b.top, b.right, b.bottom].map(Math.round)}]`;
+      }
+      return '';
+    });
+    for (const [width, height, touch] of [[800, 380, false], [800, 380, true], [844, 390, false]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?ny=5235', '#y=-2599', { hasTouch: touch });
+      try {
+        let fel = await tacker(tp);
+        if (fel) throw new Error(`${width} × ${height}, vid start: ${fel}`);
+        for (const id of ['krig', 'tro', 'makt']) {
+          await tp.locator('#amne-knapp').click();
+          const val = tp.locator(`#amne-ark [data-amne="${id}"]`);
+          if (!(await val.count())) continue;
+          await val.click();
+          await tp.waitForTimeout(700);
+          if (await tp.evaluate(() => !!document.querySelector('dialog.amne-ark[open]'))) await tp.keyboard.press('Escape');
+          await tp.waitForTimeout(500);
+          fel = await tacker(tp);
+          if (fel) throw new Error(`${width} × ${height}, ämnet ${id} valt: ${fel}`);
+        }
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} × ${height} ${touch ? 'pekskärm' : 'mus'}: årtalet fritt vid start och med ämne valt`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
   });
 
   // Språkvyn som helskärmsscen från temat Språk och skrift (#5229, steg 1). Marken (sprakscen) i namnet lägger kontrollen i jobbet amnen.
