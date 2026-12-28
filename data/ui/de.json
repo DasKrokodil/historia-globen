@@ -2607,9 +2607,12 @@
   "amne.allNote": "Ist kein Bereich gewählt, werden alle Bereiche gezeigt. Das Kreuz neben der Schaltfläche bringt Sie hierher zurück.",
   "help.s3t.amnen": "Wählen Sie unter Suchen einen Krieg, ein Reich oder eine Religion. Themen, Auswahlen zusammengehöriger Ereignisse, finden Sie unter Bereich wählen.",
   "amne.more": "Touren und Themen: {name}",
+  "medal.hide": "Medaillen schließen",
   "amne.religions": "Religionen im Bereich",
   "amne.religionPlay": "Abspielen",
   "amne.religionPlayName": "{name} abspielen",
   "amne.religionsNote": "Bisher ist nur ein Teil der religiösen Ereignisse einer einzelnen Religion zugeordnet.",
+  "amne.kartor": "Karten",
+  "amne.stod": "Die Seite unterstützen",
   "amne.omradeMer": "Mehr zu {name}"
 }

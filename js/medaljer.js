@@ -21,6 +21,12 @@ export function createMedaljer(app) {
   lager.append(tradar, rad);
   $('labels').after(lager);
   let visade = [], nyckel = ''; // visade: { e, knapp, linje, punkt }
+  // Ett tryck på × döljer medaljerna och trådarna för det här kortet; de kommer tillbaka med nästa Visste du?-kort (nytt år via Spela eller Överraska mig). Ingen kameraflygning efter det.
+  let avvisad = '';
+  const stang = document.createElement('button');
+  stang.type = 'button'; stang.className = 'prova-medalj-stang'; stang.textContent = '×';
+  stang.setAttribute('aria-label', ui('medal.hide')); stang.title = ui('medal.hide');
+  stang.addEventListener('click', () => { avvisad = nyckel; folj(); });
 
   const lugn = () => layers.calm || reducerad.matches;
 
@@ -86,7 +92,7 @@ export function createMedaljer(app) {
   function folj() {
     const f = $('funfact').hidden ? null : data.funfacts.find(x => x.id === $('funfact').dataset.funfactId);
     const evs = f && !f.kind ? f.events.map(id => data.byId[id]).filter(e => e && Number.isFinite(e._lat)).slice(0, 3) : [];
-    const pa = evs.length >= 2;
+    const pa = evs.length >= 2 && f.id !== avvisad;
     rot.classList.toggle('prova-medaljer-pa', pa);
     lager.hidden = !pa;
     lager.classList.toggle('prova-lugn', lugn());
@@ -94,6 +100,7 @@ export function createMedaljer(app) {
     if (ny !== nyckel) {
       nyckel = ny;
       rad.replaceChildren(); tradar.replaceChildren();
+      if (pa) rad.append(stang);
       visade = [];
       if (pa) {
         // Medaljerna står i samma ordning väster till öster som platserna, så att trådarna inte korsar varandra
