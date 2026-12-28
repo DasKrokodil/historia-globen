@@ -17,9 +17,14 @@ export const UPPFLYTTADE = {
 };
 
 /** Den nya sidan (storstädningens k1: ämnesvyn med Ämnen, ämnesark, ämnesrad och Spela ämnet) är standard i dev-bygget utan ?prova=amnen.
- *  Det gamla läget finns kvar med ?vy=dagens (eller ?prova=av). Produktionsbygget berörs inte: PROVLAGE=false där, så flaggan gör ingenting
- *  förrän DasKrokodil har gett besked och produktionen får en egen växel i en egen pull request (docs/beslut/2026-12-27-ny-sida-som-standard.md). */
+ *  Det gamla läget finns kvar med ?vy=dagens (eller ?prova=av). Produktionen styrs av AMNEN_I_PRODUKTION nedan. */
 export const AMNEN_STANDARD = true;
+
+/** EN växel för produktionsbygget (CF_PAGES_BRANCH=production, PROVLAGE=false): true = besökare på historiagloben.se får den nya sidan
+ *  (samma som dev, se AMNEN_STANDARD), false = dagens sida. Inget publiceras förrän DasKrokodil slår ihop release-pull requesten.
+ *  Sätt false för att gå tillbaka utan annan ändring; ?vy=dagens ger dagens sida även med true. Det här är det enda provläget som får
+ *  vara på i produktion: scripts/provlage.py kontrollerar formen (docs/beslut/2026-12-28-ny-sida-i-produktion.md). */
+export const AMNEN_I_PRODUKTION = true;
 
 /** I den nya sidan hör figurer och animationer hemma (scener i faktarutan, konceptet k1); de tre andra har ingen plats i konceptet och
  *  ligger som val i Lager, AV vid start. Ett sparat val (hg-omrade-<id>) gäller före detta. */
