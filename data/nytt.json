@@ -2,6 +2,40 @@
   "schema": "historia-globen/nytt@1",
   "releases": [
     {
+      "version": "7.1.0",
+      "date": "2026-12-28",
+      "points": [
+        {
+          "sv": "Ny startsida: globen står i mitten, och under den väljer du ett ämne, till exempel Krig och konflikter, Religion eller Vetenskap och hälsa. Har du inget ämne valt ser du allt, som förut.",
+          "en": "A new start page: the globe is in the middle, and below it you choose a subject, for example War and conflict, Religion or Science and health. If no subject is chosen, you see everything, as before.",
+          "de": "Neue Startseite: Der Globus steht in der Mitte, darunter wählen Sie einen Bereich, zum Beispiel Krieg und Konflikte, Religion oder Wissenschaft und Gesundheit. Ist kein Bereich gewählt, sehen Sie wie bisher alles.",
+          "es": "Nueva página de inicio: el globo está en el centro y debajo se elige un ámbito, por ejemplo Guerra y conflictos, Religión o Ciencia y salud. Si no se elige ningún ámbito, se ve todo, como antes.",
+          "fr": "Nouvelle page d’accueil : le globe est au centre et, en dessous, vous choisissez un domaine, par exemple Guerre et conflits, Religion ou Science et santé. Si aucun domaine n’est choisi, vous voyez tout, comme avant."
+        },
+        {
+          "sv": "Spela ett ämne från ett valt år eller från början och följ hur det utvecklas. Religion har en egen rad för varje religion, och Personer och Kvinnors historia finns som egna rader bland ämnena.",
+          "en": "Play a subject from a chosen year or from the beginning and follow how it develops. Religion has a row for each religion, and People and Women’s history are rows of their own among the subjects.",
+          "de": "Spielen Sie einen Bereich ab einem gewählten Jahr oder von Anfang an ab und verfolgen Sie, wie er sich entwickelt. Religion hat für jede Religion eine eigene Zeile, und Personen sowie Frauengeschichte stehen als eigene Zeilen unter den Bereichen.",
+          "es": "Reproduzca un ámbito desde un año elegido o desde el principio y siga cómo evoluciona. Religión tiene una fila para cada religión, y Personas e Historia de las mujeres figuran como filas propias entre los ámbitos.",
+          "fr": "Lisez un domaine à partir d’une année choisie ou depuis le début et suivez son évolution. Religion a une ligne pour chaque religion, et Personnes et Histoire des femmes figurent comme lignes à part parmi les domaines."
+        },
+        {
+          "sv": "Menyn samlar Kartor, Lager och Stöd sidan. Ett följt land eller tema går nu lugnare: ett uppspelningsfält med ett val i taget i stället för många rutor.",
+          "en": "The menu gathers Maps, Layers and Support the site. Following a country or theme is now calmer: a playback bar with one choice at a time instead of many boxes.",
+          "de": "Das Menü bündelt Karten, Ebenen und Die Seite unterstützen. Das Verfolgen eines Landes oder Themas ist jetzt ruhiger: ein Wiedergabefeld mit einer Auswahl nach der anderen statt vieler Felder.",
+          "es": "El menú reúne Mapas, Capas y Apoyar el sitio. Seguir un país o un tema es ahora más tranquilo: una barra de reproducción con una opción cada vez en lugar de muchos recuadros.",
+          "fr": "Le menu réunit Cartes, Calques et Soutenir le site. Suivre un pays ou un thème est désormais plus calme : une barre de lecture avec un choix à la fois au lieu de nombreuses cases."
+        },
+        {
+          "sv": "Medaljerna för det som hände samtidigt går att stänga när du vill titta på något annat på kartan, och tidsreglaget har knappar för att stega ett, tio eller hundra år.",
+          "en": "The medals for what happened at the same time can be closed when you want to look at something else on the map, and the time bar has buttons to step one, ten or a hundred years.",
+          "de": "Die Medaillen für das, was gleichzeitig geschah, lassen sich schließen, wenn Sie sich etwas anderes auf der Karte ansehen möchten, und die Zeitleiste hat Schaltflächen, um ein, zehn oder hundert Jahre weiterzuspringen.",
+          "es": "Las medallas de lo que ocurrió al mismo tiempo se pueden cerrar cuando se quiere mirar otra cosa en el mapa, y la barra del tiempo tiene botones para avanzar uno, diez o cien años.",
+          "fr": "Les médailles de ce qui s’est passé en même temps peuvent être fermées lorsque vous voulez regarder autre chose sur la carte, et la barre du temps a des boutons pour avancer d’un, de dix ou de cent ans."
+        }
+      ]
+    },
+    {
       "version": "7.0.0",
       "date": "2026-12-27",
       "points": [
