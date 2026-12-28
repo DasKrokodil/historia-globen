@@ -2489,6 +2489,9 @@
   "amnen.spela.forts": "Continue",
   "amnen.spela.om": "Play again",
   "amnen.spela.npm": "{n} of {m}",
+  "amnen.spela.fran": "Playing {namn} from {year} · {n} of {m}",
+  "amnen.spela.borjar": "Starts from {year}",
+  "amnen.spela.franBorjan": "From the beginning",
   "amnen.spela.slut": "End of the subject",
   "amnen.spela.tragedi": "Paused at a difficult event. Continue when you are ready to move on.",
   "amnen.spela.tom": "Nothing more in this subject from this year onwards.",
@@ -2600,5 +2603,9 @@
   "prova.figurer.stillKort": "The figures are illustrations · more",
   "amne.clear": "Show all subjects",
   "help.s3t.amnen": "Choose a war, an empire or a religion under Search. Themes, selections of events that belong together, are under Choose a subject.",
-  "amne.more": "Tours and themes: {name}"
+  "amne.more": "Tours and themes: {name}",
+  "amne.religions": "Religions in the subject",
+  "amne.religionPlay": "Play",
+  "amne.religionPlayName": "Play {name}",
+  "amne.religionsNote": "Only some of the religious events are linked to an individual religion so far."
 }
