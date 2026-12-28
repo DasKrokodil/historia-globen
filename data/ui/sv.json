@@ -2482,13 +2482,10 @@
   "amne.allNote": "Är inget ämne valt visas alla ämnen. Krysset bredvid ämnesknappen tar dig tillbaka hit.",
   "help.s3t.amnen": "Välj ett krig, ett rike eller en religion under Sök. Teman, urval av händelser som hör ihop, finns under Välj ett ämne.",
   "amne.more": "Turer och teman: {name}",
-<<<<<<< HEAD
-  "amne.kartor": "Kartor",
-  "amne.stod": "Stöd sidan"
-=======
   "amne.religions": "Religioner i ämnet",
   "amne.religionPlay": "Spela",
   "amne.religionPlayName": "Spela {name}",
-  "amne.religionsNote": "Bara en del av de religiösa händelserna är kopplade till en enskild religion än."
->>>>>>> origin/main
+  "amne.religionsNote": "Bara en del av de religiösa händelserna är kopplade till en enskild religion än.",
+  "amne.kartor": "Kartor",
+  "amne.stod": "Stöd sidan"
 }
