@@ -258,7 +258,7 @@ export class ReligionLegend {
       if (focusedToggle) this.legend.querySelector('.rl-toggle')?.focus({ preventScroll: true });
       if (focusedLink) [...this.legend.querySelectorAll('a.rl-spread-src')].find(a => a.href === focusedLink)?.focus({ preventScroll: true });
     }
-    this.legend.toggleAttribute('data-bara-tema', !!theme && title === ui('legend.followLayers')); // bara temats lagerruta: göms i nya sidan (css, #4572)
+    this.legend.toggleAttribute?.('data-bara-tema', !!theme && title === ui('legend.followLayers')); // bara temats lagerruta: göms i nya sidan (css, #4572)
     this.legend.hidden = false;
   }
 
