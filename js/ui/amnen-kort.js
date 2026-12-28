@@ -168,17 +168,21 @@ export async function startaAmnen(ctx) {
   bar.id = 'amnen-spela';
   bar.className = 'amnen-spela';
   bar.hidden = true;
-  bar.innerHTML = `<button type="button" class="amnen-spela-knapp"></button><span class="amnen-spela-rad" aria-live="polite"></span>`;
+  bar.innerHTML = `<button type="button" class="amnen-spela-knapp"></button><button type="button" class="amnen-spela-borja"></button><span class="amnen-spela-rad" aria-live="polite"></span>`;
   const prov = $('prova-note') ?? $('year-segment');
   prov.after(bar); // i sidhuvudets flöde under årtalet, så att den aldrig täcker kortet eller faktarutan
-  const knapp = bar.querySelector('button'), radText = bar.querySelector('.amnen-spela-rad');
+  const knapp = bar.querySelector('.amnen-spela-knapp'), borja = bar.querySelector('.amnen-spela-borja'), radText = bar.querySelector('.amnen-spela-rad');
+  borja.textContent = ui('amnen.spela.franBorjan');
   let s = null, timer = null;
   const stoppaTimer = () => { clearTimeout(timer); timer = null; };
+  // Var spelningen börjar och var den är (DasKrokodil 2026-12-28: "förstår inte i vilken tid jag är i"): "Spelar Religion från 1405 · 2 av 12"
+  const franText = () => formatYear(s.fran ?? Math.round(timeline.year));
+  const spelarText = f => ui('amnen.spela.fran', { namn: amneNamn(s.amne ?? getAmne()), year: franText(), n: f.n, m: f.m });
   const rita = () => {
-    if (!s) { knapp.textContent = ui('amnen.spela.start'); radText.textContent = ''; return; }
+    if (!s) { knapp.textContent = ui('amnen.spela.start'); radText.textContent = ui('amnen.spela.borjar', { year: formatYear(Math.round(timeline.year)) }); return; }
     const f = A.framsteg(s);
     knapp.textContent = s.klar ? ui('amnen.spela.om') : s.pausadVid ? ui('amnen.spela.forts') : s.spelar ? ui('amnen.spela.paus') : ui('amnen.spela.forts');
-    radText.textContent = s.klar ? ui('amnen.spela.slut') : s.pausadVid ? `${ui('amnen.spela.npm', { n: f.n, m: f.m })} · ${ui('amnen.spela.tragedi')}` : ui('amnen.spela.npm', { n: f.n, m: f.m });
+    radText.textContent = s.klar ? ui('amnen.spela.slut') : s.pausadVid ? `${spelarText(f)} · ${ui('amnen.spela.tragedi')}` : spelarText(f);
   };
   const visaSteg = () => {
     const e = s.plan.steg[s.i];
@@ -188,17 +192,23 @@ export async function startaAmnen(ctx) {
     stoppaTimer();
     if (s.spelar) timer = setTimeout(() => { s = A.nasta(s); rita(); if (s.spelar) visaSteg(); else if (s.pausadVid) visaSteg(); }, tid);
   };
+  // Startar en ny spelning av ämnet från ett år (null = ämnets första händelse). fran = året som visas i raden.
+  const startaFran = (fran, amne) => {
+    stoppaTimer();
+    const plan = A.spelaPlan(data.events, amnen, amne, fran ?? -Infinity, { tragedier });
+    if (!plan.total) { s = null; rita(); say(ui('amnen.spela.tom'), 'amnen-spela'); return; }
+    s = { ...A.starta(A.nySpelning(plan)), amne, fran: fran ?? Math.round(Math.min(...plan.steg.map(e => e.start))) };
+    rita(); visaSteg();
+  };
   knapp.addEventListener('click', () => {
     if (s && s.spelar) { stoppaTimer(); s = { ...s, spelar: false }; rita(); return; } // pausa
     const amne = getAmne();
-    if (!s || s.klar && !amne) { s = null; }
-    if (!s) {
-      const plan = A.spelaPlan(data.events, amnen, amne, Math.round(timeline.year), { tragedier });
-      if (!plan.total) { say(ui('amnen.spela.tom'), 'amnen-spela'); return; }
-      s = A.starta(A.nySpelning(plan));
-    } else s = A.starta(s);
+    if (!s || s.klar && !amne) { startaFran(Math.round(timeline.year), amne); return; }
+    s = A.starta(s);
     rita(); visaSteg();
   });
+  // Från början: hoppar till ämnets första händelse (tidigaste året i ämnet) och spelar därifrån; Spela om fortsätter att börja om där spelningen började
+  borja.addEventListener('click', () => { const amne = getAmne(); if (amne) startaFran(null, amne); });
   const syncBar = () => {
     const amne = getAmne();
     bar.hidden = !amne || !amnen.length;
@@ -210,5 +220,6 @@ export async function startaAmnen(ctx) {
   const orgFilter = panel.onFilter;
   panel.onFilter = (...a) => { orgFilter?.(...a); syncBar(); };
   syncBar();
+  timeline.addEventListener('change', () => { if (!s && !bar.hidden) rita(); }); // före start står året som spelningen skulle börja från
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && s?.spelar) { stoppaTimer(); s = { ...s, spelar: false }; rita(); } });
 }
