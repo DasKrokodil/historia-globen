@@ -328,5 +328,16 @@ export function createAddress(app) {
    */
   function flush({ push = false } = {}) { write(true, push); }
 
-  return { start, link, share, describe, flush };
+  /**
+   * Startvyn flyttades av koden efter att adressen skrevs (hemvyn sätter året och platsen, #5273): ersätt startposten med vyn som
+   * står nu, i stället för att låta nästa skrivning lägga till en post. Annars gick första Tillbaka till ett fantomår (standardvyn).
+   * Gör ingenting medan en annan inställning pågår, och efter att besökaren själv har lagt till en post (då är startposten redan hanterad).
+   */
+  function rebase() {
+    if (done !== version || !written) return;
+    settle();
+    history.replaceState(history.state, '', `${location.pathname}${search()}${writtenHash}`);
+  }
+
+  return { start, link, share, describe, flush, rebase };
 }
