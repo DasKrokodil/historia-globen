@@ -364,6 +364,13 @@ async function newTestContext(browser, opts) {
     return r.fulfill({ status: 200, contentType: typ, body: fs.readFileSync(fil) });
   });
   if (process.env.PROVLAGE !== 'av') await c.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: gammalYtaNu && process.env.VY !== 'dagens' ? PROVLAGE_AV : provlageKod() }));
+  // Växeln AMNEN_I_PRODUKTION (js/prova-uppflyttat.js, beslut 2026-12-28) gör att produktionsbygget (PROVLAGE = false) också visar nya sidan. Gamla ytor kör som
+  // produktionsbygget med växeln AV, alltså dagens sida, så de får den satt till false här; övriga kontroller berörs inte.
+  if (process.env.PROVLAGE !== 'av') await c.route(u => u.pathname.endsWith('/js/prova-uppflyttat.js'), async r => {
+    const svar = await r.fetch();
+    const kod = await svar.text();
+    return r.fulfill({ response: svar, body: gammalYtaNu && process.env.VY !== 'dagens' ? kod.replace(/^export const AMNEN_I_PRODUKTION = true;$/m, 'export const AMNEN_I_PRODUKTION = false;') : kod });
+  });
   // Förslagsformuläret laddar Cloudflare Turnstile när det öppnas. Provsidorna når inte Cloudflare på riktigt: widgeten fick 400 gång på gång och
   // de felen syntes i konsolkontrollen under alla kontroller som körde efteråt i samma kontext. Ingen kontroll prövar Turnstile självt (det görs i
   // tests/feedback.test.mjs), så alla provsidor får samma stub som de kontroller som öppnar formuläret redan hade.
