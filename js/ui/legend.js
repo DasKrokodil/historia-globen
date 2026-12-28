@@ -24,7 +24,7 @@ const LOW_LANDSCAPE = '(max-height: 480px) and (orientation: landscape)'; // sam
  * Lägger förklaringen under rubriken uppe till vänster och ger dess topp i px. I låg liggande yta (liggande telefon, #3606) kan stegknapparna eller, medan
  * ett land följs, följarket ligga över knappen (css/style.css lägger den då 110 px över kanten): då flyttas den överst till vänster, ovanför rubriken,
  * om det ryms (data-low-top, som css läser). Bara när något täcker den, så att alla andra ytor ligger som förut.
- * Med raden som alltid syns (flödets enhet och källa, #3750) är rutan högre och ryms inte där: då läggs den till höger, under knapparna (data-low-right).
+ * Med raden som alltid syns (flödets enhet och källa, #3750) är rutan högre och ryms inte där, och likadant när rubriken står för lågt: då läggs den till höger, under knapparna (data-low-right, #5239).
  */
 function legendTop(lg) {
   const mast = document.querySelector('.masthead');
@@ -41,7 +41,7 @@ function legendTop(lg) {
   const r = bar && !bar.hidden && bar.getClientRects().length ? bar.getBoundingClientRect() : null;
   const covered = r && me.top + h > r.top + 8 && me.top < r.bottom - 8;
   if (covered && (mast ? mast.getBoundingClientRect().top : Infinity) >= h + 16) { lg.dataset.lowTop = '1'; lg.style.top = '8px'; top = 8; }
-  else if (covered && lg.querySelector('.rl-pinned')) {
+  else if (covered) { // med raden som alltid syns, eller när rubriken står för lågt för att förklaringen ska rymmas ovanför den (gamla ytan i 800 × 360, #5239): till höger, under knapparna
     lg.dataset.lowRight = '1';
     top = Math.round((document.querySelector('.top-actions')?.getBoundingClientRect().bottom ?? 62) + 8);
     lg.style.top = `${top}px`;
