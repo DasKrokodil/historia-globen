@@ -444,6 +444,7 @@ Godkännanden är satta till 0 eftersom projektet har en ägare, och GitHub låt
 ## Release: från main till production
 
 1. Kontrollera att `main` är grön i Actions och att förhandsversionen (dev.historiagloben.se) ser rätt ut i dator och mobil.
+   **Växeln för nya sidan (beslut 2026-12-28, [ny-sida-i-produktion](beslut/2026-12-28-ny-sida-i-produktion.md)):** `AMNEN_I_PRODUKTION` i `js/prova-uppflyttat.js` avgör om historiagloben.se får nya sidan (`true`) eller dagens sida (`false`). Kontrollera värdet före varje release; `?vy=dagens` ger dagens sida även med `true`.
 2. Välj versionsnummer (se nedan).
    Innehåller releasen nya eller omgjorda översättningar: låt Codex göra den större språkgranskningen med en starkare modell och skriv rapporten i release-PR:en (beslut 2026-11-07, [oversattningsgranskning-vid-release](beslut/2026-11-07-oversattningsgranskning-vid-release.md)).
 3. Öppna release-PR:en med checklistan:
