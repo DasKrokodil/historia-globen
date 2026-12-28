@@ -2600,5 +2600,6 @@
   "prova.figurer.stillKort": "Les figures sont des illustrations · plus",
   "amne.clear": "Afficher tous les domaines",
   "help.s3t.amnen": "Choisissez une guerre, un empire ou une religion sous Chercher. Les thèmes, des sélections d’événements liés, se trouvent sous Choisir un domaine.",
-  "amne.more": "Visites et thèmes : {name}"
+  "amne.more": "Visites et thèmes : {name}",
+  "medal.hide": "Fermer les médailles"
 }
