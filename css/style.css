@@ -7111,3 +7111,14 @@ body.prova-amnen .masthead::before {
 @media (min-width: 761px) {
   .app.prova-overraska #prova-slumpa-flik { left: calc(var(--prova-flik-x, var(--gut)) + var(--prova-flik, 130px) + 10px); bottom: calc(var(--timebar-top, 104px) + 6px); }
 }
+
+/* Granskning 2026-12-28 (#5278): knappformer och glapp. */
+/* Samtidigt-knappen är ensam i ämnesvyn (Händelser är dold): alla hörn runda, inte pillerform på ena sidan och 4 px på den andra. */
+body.prova-amnen .split-btn > #btn-panel { border-radius: 999px; }
+/* Spela upp i språkvyn: samma pillerform som Lämna och Spela-knapparna i ämnesvyn. */
+.prova-sprak-spela { border-radius: 22px; }
+/* Ämnesarkets rader: alla rader slutar på samma ställe och har samma högerkolumn (44 px, som pilknapparna), också Personer och Kvinnors historia. Deras Spela-knapp var 65–100 px bred (olika per språk), så raderna blev smalare och knappen stod i en annan kolumn än pilarna.
+   Knappen är nu lika bred som pilknapparna och visar samma spelsymbol som tidsraden; ordet finns kvar för skärmläsare (knappens text och aria-label med radens namn). */
+.amne-post-tema .amne-tema-spela { flex: 0 0 44px; width: 44px; min-width: 44px; padding: 0; box-sizing: border-box; font-size: 0; line-height: 0; text-align: center; border-radius: 10px; }
+.amne-post-tema .amne-tema-spela::before { content: "\25B6"; font-size: 15px; line-height: 1; }
+.amne-post.amne-post-tema:not(.amne-har-mer) .amne-val { margin-right: 0; }
