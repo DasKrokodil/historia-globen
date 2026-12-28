@@ -152,7 +152,7 @@ const overlaps = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b
  * lift(e) är höjden på en 3D-figur i markörens ställe (provläget, #4695): etiketten ställs ovanför den, inte över den.
  * Returnerar [{ e, p, text, x, y }] där (x, y) är etikettens nedre mittpunkt.
  */
-export function placeLabels(singles, { W, H, hoverId, markers, badges, blocked = [], soft = [], priority = () => false, text, pxOf, lift = () => 0 }) {
+export function placeLabels(singles, { W, H, hoverId, markers, badges, blocked = [], soft = [], priority = () => false, text, shortText, pxOf, lift = () => 0 }) {
   // blocked: rutor där etiketter inte får hamna, till exempel knappar över globen i smal skärm (#289)
   // soft: rutor som etiketter viker för (rikesnamn och medaljer, #358), men som de pågående krigen får lägga sin etikett över om
   // ingen annan plats finns (priority(singel), högst WAR_LABELS). Annars täckte rikesnamnen all plats över Europa 1914–1918 och
@@ -166,35 +166,47 @@ export function placeLabels(singles, { W, H, hoverId, markers, badges, blocked =
   const ranked = [...urgent, ...inView.filter(s => !urgent.has(s))];
   for (const it of [...ranked.slice(0, 14), ...ranked.slice(14).filter(s => isLocal(s.e))]) {
     const { e, p } = it;
-    const label = text(e);
-    const w = label.length * 6.6 + 30, h = 22;
+    // Ryms den långa etiketten inte (smal yta) prövas den korta, utan årsparentesen, i stället för att etiketten döljs (#5234)
+    const labels = [text(e)];
+    const kort = shortText?.(e);
+    if (kort && kort !== labels[0]) labels.push(kort);
     if (p.x < 0 || p.x > W || p.y < 0 || p.y > H) continue; // markören syns inte, då visas ingen etikett
-    // Skjut etiketten inåt så att hela rutan syns
-    const cx = Math.min(Math.max(p.x, w / 2 + 4), Math.max(w / 2 + 4, W - w / 2 - 4));
-    const off = Math.max(14, (pxOf(e) ?? 0) / 2 + 3); // ovanför markören, som växer med zoomen (#242)
-    const free = (box, strict = true, mark = true) => box.y0 >= 4 && box.y1 <= H - 4 && (e.id === hoverId || !(placed.some(b => overlaps(box, b)) ||
-      badges.some(b => overlaps(box, b)) || (mark && markers.some(m => m.id !== e.id && overlaps(box, m.box))) ||
-      (strict && soft.some(b => overlaps(box, b)))));
-    // Ovanför markören, eller under den om platsen ovanför är upptagen (#358, till exempel av ett rikes namn)
-    const up = Math.max(off, lift(e) + 3);
-    const above = { x0: cx - w / 2, x1: cx + w / 2, y0: p.y - up - h, y1: p.y - up };
-    const below = { x0: cx - w / 2, x1: cx + w / 2, y0: p.y + off, y1: p.y + off + h };
-    let box = [above, below].find(b => free(b));
-    if (!box && urgent.has(it)) {
-      // Ett pågående krig får lägga etiketten över rikesnamn, och sist bredvid markören eller en rad längre bort (#1022)
-      const side = dx => ({ x0: p.x + dx - (dx < 0 ? w : 0), x1: p.x + dx + (dx < 0 ? 0 : w), y0: p.y - h / 2, y1: p.y + h / 2 });
-      const inside = b => b.x0 >= 4 && b.x1 <= W - 4;
-      // Är klungorna tätt runt markören (en klunga ovanför, en under och en bredvid) ryms ingen av platserna ovan. Då söks platsen
-      // vidare åt sidan, steg för steg bort från markören, på markörens egen rad (#1538: Första världskriget 1916 i mobil, när
-      // Verdun och Versaillesfreden bildar en klunga alldeles intill). Klungor, knappar, markörer och andra etiketter är fortfarande
-      // fasta hinder; bara rikesnamnen (soft) får etiketten ligga över.
-      const farSides = [];
-      for (let dx = off + 12; dx <= W; dx += 12) farSides.push(side(-dx), side(dx));
-      box = [above, below, side(-off), side(off), { ...above, y0: above.y0 - h - 2, y1: above.y1 - h - 2 }, { ...below, y0: below.y0 + h + 2, y1: below.y1 + h + 2 }, ...farSides]
-        .find(b => inside(b) && free(b, false));
-      // Sist av allt: ovanför eller under markören, över grannmarkörer (inte över klungor, knappar eller andra etiketter),
-      // så att det som pågår och är viktigast alltid får en etikett (#1022, mobilbredd 1916)
-      if (!box) box = [above, below].find(b => inside(b) && free(b, false, false));
+    const h = 22;
+    const fitLabel = w => {
+      // Skjut etiketten inåt så att hela rutan syns
+      const cx = Math.min(Math.max(p.x, w / 2 + 4), Math.max(w / 2 + 4, W - w / 2 - 4));
+      const off = Math.max(14, (pxOf(e) ?? 0) / 2 + 3); // ovanför markören, som växer med zoomen (#242)
+      const free = (box, strict = true, mark = true) => box.y0 >= 4 && box.y1 <= H - 4 && (e.id === hoverId || !(placed.some(b => overlaps(box, b)) ||
+        badges.some(b => overlaps(box, b)) || (mark && markers.some(m => m.id !== e.id && overlaps(box, m.box))) ||
+        (strict && soft.some(b => overlaps(box, b)))));
+      // Ovanför markören, eller under den om platsen ovanför är upptagen (#358, till exempel av ett rikes namn)
+      const up = Math.max(off, lift(e) + 3);
+      const above = { x0: cx - w / 2, x1: cx + w / 2, y0: p.y - up - h, y1: p.y - up };
+      const below = { x0: cx - w / 2, x1: cx + w / 2, y0: p.y + off, y1: p.y + off + h };
+      let box = [above, below].find(b => free(b));
+      if (!box && urgent.has(it)) {
+        // Ett pågående krig får lägga etiketten över rikesnamn, och sist bredvid markören eller en rad längre bort (#1022)
+        const side = dx => ({ x0: p.x + dx - (dx < 0 ? w : 0), x1: p.x + dx + (dx < 0 ? 0 : w), y0: p.y - h / 2, y1: p.y + h / 2 });
+        const inside = b => b.x0 >= 4 && b.x1 <= W - 4;
+        // Är klungorna tätt runt markören (en klunga ovanför, en under och en bredvid) ryms ingen av platserna ovan. Då söks platsen
+        // vidare åt sidan, steg för steg bort från markören, på markörens egen rad (#1538: Första världskriget 1916 i mobil, när
+        // Verdun och Versaillesfreden bildar en klunga alldeles intill). Klungor, knappar, markörer och andra etiketter är fortfarande
+        // fasta hinder; bara rikesnamnen (soft) får etiketten ligga över.
+        const farSides = [];
+        for (let dx = off + 12; dx <= W; dx += 12) farSides.push(side(-dx), side(dx));
+        box = [above, below, side(-off), side(off), { ...above, y0: above.y0 - h - 2, y1: above.y1 - h - 2 }, { ...below, y0: below.y0 + h + 2, y1: below.y1 + h + 2 }, ...farSides]
+          .find(b => inside(b) && free(b, false));
+        // Sist av allt: ovanför eller under markören, över grannmarkörer (inte över klungor, knappar eller andra etiketter),
+        // så att det som pågår och är viktigast alltid får en etikett (#1022, mobilbredd 1916)
+        if (!box) box = [above, below].find(b => inside(b) && free(b, false, false));
+      }
+      return box;
+    };
+    let label = labels[0], box = null;
+    for (const kandidat of labels) {
+      label = kandidat;
+      box = fitLabel(label.length * 6.6 + 30);
+      if (box) break;
     }
     if (!box) continue;
     placed.push(box);
