@@ -12,6 +12,8 @@ import { startaStartbild } from './amnen-start.js'; // lugn startbild tills bes�
 
 const el = (tag, klass, text) => { const n = document.createElement(tag); if (klass) n.className = klass; if (text !== undefined) n.textContent = text; return n; };
 
+const SMAL_K = 1.06, SMAL_KAM_Y = -0.3; // klotets marginal (förut 1,1) och kamerans y (förut -0,06) i smal, stående skärm
+
 export async function createAmnenArk(app) {
   const { data, timeline, panel, store } = app;
   let doc;
@@ -28,6 +30,8 @@ export async function createAmnenArk(app) {
 
   document.body.classList.add('prova-amnen');
   app.avslutaStart = startaStartbild(document.body, document);
+  // C1 (#4572, 2026-12-28): på mobil ligger klotet högre upp och är några procent större, så att remsan mellan årtal och glob minskar. Datorn är som den var.
+  app.globe?.setSmalView?.(SMAL_K, SMAL_KAM_Y);
 
   // Språk och Större text som rader i Meny (#5089): toppknappen #btn-lang göms i provläget (CSS), raden öppnar samma språklista; Större text är samma val som
   // Stor text i Inställningar (app.bigText, sparas som hg-stor-text) och blir en växlingsrad. Båda står i gruppen Om, före Inställningar.
