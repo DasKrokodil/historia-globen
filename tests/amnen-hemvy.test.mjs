@@ -132,3 +132,11 @@ test('Spela ämne: startar aldrig av sig självt, N av M, pausar vid tragedi och
   assert.equal(p.spelar, false);
   assert.equal(p.pausadVid, med.steg[2].id);
 });
+
+test('Spela ämne, Från början: från -Infinity ligger ämnets tidigaste händelse först och m räknar det som spelas', () => {
+  const krig = events.filter(e => e.category === 'krig' && (e.review === 'source-checked' || e.review === 'two-sources'));
+  const tidigast = Math.min(...krig.map(e => e.start));
+  const plan = A.spelaPlan(events, amnen, 'krig', -Infinity, { max: 3 });
+  assert.equal(plan.steg[0].start, tidigast);
+  assert.equal(A.framsteg(A.nySpelning(plan)).m, plan.steg.length);
+});
