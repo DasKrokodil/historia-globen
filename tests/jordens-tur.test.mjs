@@ -113,7 +113,7 @@ test('nedslaget (#4719): sista steget har asteroiden på kraterns plats, sin ege
   // Borrplats M0077 i kratern (21,45° N, 89,95° V, Pickersgill m.fl. 2026) vriden till kartsteget 65 med tools/forntida_rotation.py
   assert.deepEqual(end.figures, [{ form: 'asteroid', lat: 26.59, lon: -70.47 }]);
   assert.match(end.figureNote.sv, /^Illustration, inte skalenlig/);
-  for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.deepEqual(end.text[l].match(/\d+/g), ['66', '200', '2020'], l);
+  for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.deepEqual(end.text[l].match(/\d+/g), ['66', '200', '2020', '65'], l);
 });
 
 test('nedslagets förlopp (#4719): ljuset tonar upp och ned en enda gång, och slutläget är stilla damm utan explosion', () => {
@@ -140,13 +140,15 @@ test('figurerna står på klotet (#4719): rakt ut från ytan, och lutade bara n�
 test('Visste du? om Stegosaurus och Tyrannosaurus (#4709): siffrorna går att räkna fram ur spannen', () => {
   const step = json('data/turer/jordens/dinosaurernas-tid.json').steps.find(s => s.fact);
   assert.equal(step.id, 'tyrannosaurus-triceratops');
-  assert.deepEqual(step.fact.sources, ['usgs-dinosaurs-together', 'wikidata']);
-  for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.deepEqual(step.fact.text[l].match(/\d+/g), ['80', '66'], l);
+  assert.deepEqual(step.fact.sources, ['usgs-dinosaurs-together', 'wikidata', 'pbdb']);
+  // USGS: cirka 80 och 66; Wikidata 150 och 68 ger 82; PBDB-spannen överlappar (#5206)
+  for (const l of ['sv', 'en', 'de', 'es', 'fr']) assert.deepEqual(step.fact.text[l].replace(/(\d),(\d)/g, '$1.$2').match(/\d+(\.\d+)?/g).map(Number), [80, 66, 150, 68, 82, 161.5, 93.9, 83.6, 66, 2001], l);
   // Wikidatas spann står i turens texter: Stegosaurus 155–150, Tyrannosaurus 68–66
   const text = id => json('data/turer/jordens/dinosaurernas-tid.json').steps.find(s => s.id === id).text.sv;
   assert.match(text('stegosaurus'), /Wikidata bara 155–150/);
   assert.match(text('tyrannosaurus-triceratops'), /68–66 för Tyrannosaurus/);
   assert.ok(Math.abs(150 - 68 - 80) <= 5 && 150 - 68 > 66);
+  assert.ok(93.9 > 83.6, 'PBDB-spannen överlappar');
 });
 
 // Fjäderdinosaurierna och Rekordjättarna (#4732)
