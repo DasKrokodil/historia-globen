@@ -578,6 +578,13 @@ async function run(browser, vp) {
   // Samtidighetsjakten och Samtidigt-kortet delar sida, och jakten (För lärare) startar alltid på 1500, där datan saknar fun facts, så #funfact
   // är dolt tills året byts. Hjälpen gör som en besökare: stänger jakten, panelen, faktarutan, menyerna och dialogerna, och hoppar tillbaka
   // till SAMTIDIGT_ÅR om året har lämnats. Kravet i kontrollen (att kortet syns) är oförändrat; hjälpen bara ställer det tillstånd kontrollen förutsätter.
+  // Nya sidans startbild (js/amnen-start.js) flyttar om sidan vid första trycket eller tangenten: ett första tryck på en knapp som ligger i den delen som
+  // flyttas (lägesväxlaren, Mer) landar då på raden bredvid. Kontroller som trycker på sådant på en egen sida avslutar startbilden först, med en tangent
+  // som inte gör något annat. Utan nya-start (gamla sidan) gör hjälpen ingenting.
+  const avslutaStartbild = async p => {
+    await p.keyboard.press('Shift');
+    await p.waitForFunction(() => !document.body.classList.contains('nya-start'), null, { timeout: T.step });
+  };
   const SAMTIDIGT_ÅR = 1325;
   const återställSamtidigt = async () => {
     const quick = { timeout: 3000 };
@@ -4803,7 +4810,8 @@ async function run(browser, vp) {
       if (await tp.locator('#btn-myter').count()) throw new Error('vyn finns utan provläget');
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await ladda(`${BASE}?prova=missforstand`);
-      const oppna = tp.locator('#prova-note .prova-off').last(), d = tp.locator('#prova-myt');
+      // Väsen (js/vasen.js) lägger sin egen knapp med samma klass efter Mytens: välj Mytens på texten, inte som den sista
+      const oppna = tp.locator('#prova-note .prova-off', { hasText: 'Myten och källorna' }), d = tp.locator('#prova-myt');
       await tp.locator('#btn-myter').waitFor({ state: 'attached', timeout: T.load });
       await oppna.click();
       await tp.locator('#prova-myt[open]').waitFor({ timeout: T.step });
@@ -13188,9 +13196,18 @@ async function run(browser, vp) {
       await tp.click('#detail [data-close]');
       await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step });
       // När Fokus har följt platsen ligger den mitt på globen (på mobil flyttas den alltså från det första träffläget högre upp).
-      const followedAt = await centreOf(tp);
-      await tp.mouse.move(followedAt.x, followedAt.y);
-      await handOver(tp, followedAt.x, followedAt.y, 'handen över den följda platsen');
+      // I nya sidan på mobil ligger Fokus-kortet längst ned och Just nu-raden högst upp, så platsen hamnar mitt i det fria området och inte mitt på duken: pröva
+      // några höjder på mittlinjen, uppifrån och ned från mitten, tills handen kommer över platsen. Kravet är detsamma: handen över den följda platsen.
+      const hand = pg => pg.evaluate(() => document.getElementById('globe-canvas').classList.contains('on-place'));
+      let followedAt = null;
+      for (const dy of [0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.05]) {
+        const p = await centreOf(tp, dy);
+        await tp.mouse.move(p.x, p.y);
+        await tp.mouse.move(p.x + 1, p.y);
+        await tp.waitForTimeout(250);
+        if (await hand(tp)) { followedAt = p; break; }
+      }
+      if (!followedAt) { followedAt = await centreOf(tp); await tp.mouse.move(followedAt.x, followedAt.y); await handOver(tp, followedAt.x, followedAt.y, 'handen över den följda platsen'); }
       await tp.mouse.click(followedAt.x, followedAt.y);
       await tp.waitForSelector('#detail', { state: 'visible', timeout: T.step });
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
@@ -22012,8 +22029,12 @@ async function run(browser, vp) {
 
   await check('nattljus syns från 2016', async () => {
     await jumpTo(2016);
+    // Pixelmätningen sker på den platta kartan: slå på Platt vy om den inte redan är på, som i kontrollen om skogen (#3666), och lämna den som den var
+    const wasFlat = await page.isVisible('#flat-view');
+    if (!wasFlat) { await clickView('#btn-flat'); await visible('#flat-view'); }
     const n = await layerDraws('nattljus', 5000);
     await shot('8-bildlager-2016');
+    if (!wasFlat) await clickView('#btn-flat');
     return `${n} pixlar ändras när Nattljus slås på`;
   });
 
@@ -22447,6 +22468,7 @@ async function run(browser, vp) {
       if (await cp.locator('#mode-switch').count()) throw new Error('lägesväxlaren finns utan ?geologi=1');
       await cpAw.goto(`${base}?geologi=1#y=1500`);
       await cp.waitForSelector('#mode-switch', { timeout: T.load });
+      await avslutaStartbild(cp);
       const pressed = () => cp.evaluate(() => [...document.querySelectorAll('#mode-switch button')].map(b => `${b.dataset.domain}=${b.getAttribute('aria-pressed')}`).join(' '));
       if (await pressed() !== 'human=true geologic=false') throw new Error(`förhandsvisningen startar inte i människans läge: ${await pressed()}`);
       if (await cp.evaluate(() => document.body.dataset.domain) !== 'human') throw new Error('domänen är inte människans');
@@ -22671,9 +22693,11 @@ async function run(browser, vp) {
       await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
+      await avslutaStartbild(cp);
       const steps = await cp.evaluate(async () => (await (await fetch('data/turer/jordens/dinosaurernas-tid.json')).json()).steps.map(s => ({ ma: s.ma, title: s.title.sv, text: s.text.sv, figures: (s.figures ?? []).map(f => f.form).join(' '), images: s.images?.length ?? 0, fact: !!s.fact })));
       const card = cp.locator('.geo-tour[data-tour="dinosaurernas-tid"]');
       const mer = cp.locator('.geo-more-btn');
+      await cp.waitForFunction(() => [...document.querySelectorAll('.geo-more-btn, .geo-tour-start')].some(x => x.getClientRects().length > 0), null, { timeout: T.step }); // på mobil ligger turknapparna bakom Mer
       if (await mer.isVisible()) await mer.click();
       await cp.locator('.geo-tour-start[data-tour="dinosaurernas-tid"]').click({ timeout: T.step });
       for (const [i, s] of steps.entries()) {
@@ -26010,7 +26034,17 @@ async function run(browser, vp) {
       if (!stone.replace(/\s/g, ' ').startsWith('Norden · cirka 12 000–1700 f.Kr.')) throw new Error(`stenåldern säger ${stone}`); // region och cirka sedan #1343
       const today = await text('[data-period="demokratisering-globalisering-1900-"] .range-preset-years');
       if (!/^1900–\d{4} · /.test(today)) throw new Error(`1900 till nutid säger ${today}`);
+      // Formuläret rullar och knappen ligger långt ned. Formulärets höjd räknas om en kort stund efter att det öppnats om (det rullade stycket flyttar sig då
+      // cirka 44 px), och ett tryck som råkar falla mitt i den omräkningen träffar raden bredvid. Vänta tills knappen står still, och tryck om en gång om
+      // ingenting hände, som en besökare skulle göra
+      await tp.locator('[data-period="nordisk-stenalder"]').scrollIntoViewIfNeeded();
+      await tp.waitForFunction(() => {
+        const r = document.querySelector('[data-period="nordisk-stenalder"]').getBoundingClientRect().top, w = window.__hgStill;
+        window.__hgStill = { r, n: w && w.r === r ? w.n + 1 : 0 };
+        return window.__hgStill.n >= 5;
+      }, null, { polling: 100, timeout: T.step });
       await tp.click('[data-period="nordisk-stenalder"]');
+      if (!await tp.waitForSelector('#range-bar:not([hidden])', { state: 'attached', timeout: 2000 }).then(() => true, () => false)) await tp.click('[data-period="nordisk-stenalder"]');
       await tp.waitForSelector('#range-bar:not([hidden])', { state: 'attached', timeout: T.step });
       await hashHas(/y=-11999&y2=-1699/);
       // #980: epoken syns i intervallraden och följer med i länken; en länk med andra år visar ingen epok
