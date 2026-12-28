@@ -26,6 +26,20 @@ Därför listas bara de fyra religioner som har minst en kopplad händelse, med 
 
 **Det som behövs för att alla religioner ska bli spelbara:** fältet `religion` (religionens id i `religions.json`) på de ca 293 religionshändelser som saknar det. Det är ett sakinnehållsarbete per händelse (vilken religion den hör till enligt händelsens egen källa; många gäller flera religioner eller tro utan namngiven religion) och görs i en egen datapull request med källa per händelse. Se issue/kommentar i #4572.
 
+## Tillägg: ämnets figurer och konstverk
+
+DasKrokodils fråga 2026-12-28 (#4572): "När jag valt ett ämne är det tänt som ett lager så jag kan se figurer och konstverk osv på globen och snurra fritt?" Svar: "Ja, tänd ämnets figurer".
+
+**Min tolkning (inte hans ord):** när ett ämne är valt visas figurerna och konstverken för ämnets kategorier och globen går att snurra fritt; figurer för andra kategorier visas inte; "Samtidigt: alla ämnen" som i dag. Animationer, väsen, musik och relief per ämne är inte beslutade och görs inte.
+
+**Utredning:** en ändring behövs inte. En stilla figur (`js/figurer.js`, fältet `figure` på händelsen) står i markörens ställe och ritas bara när markören är aktiv, och markörerna filtreras redan på ämnets kategorier (`panel.setFilters`). Figurerna är påslagna som standard på nya sidan (`AV_VID_START_NYA_SIDAN` släcker bara väsen, musik och relief), så ett valt ämne visar redan bara sina egna figurer. Kontrollerat i webbläsaren vid år 2501 f.Kr.: alla ämnen 6 figurer från flera kategorier, Kultur och arkitektur 4 (alla kultur), Religion 1 (religion), alla igen 7. Därför lades ingen ny kod eller `lager`-ändring i `data/amnen.json` (styrdaLager och aktivtAmne rörs inte). En ny webbläsarkontroll låser beteendet. Taket är som förut 8 figurer samtidigt (4 på smal skärm), de som är mest vända mot betraktaren. Figurer per ämne enligt fältet `figure`: Kultur och arkitektur 187, Vetenskap och hälsa 126, Jorden och himlen 62, Handel och resor 53, Människan och samhället 45, Religion 43, Makt och riken 22, Krig och konflikter 7.
+
+**Förslag till DasKrokodil (görs inte):** vilket område som hör till vilket ämne.
+- Animationer (126 filer i `data/animationer/`, filnamn = händelse-id, alla har en händelse): följ händelsens ämne. Krig 33, Jorden och himlen 32, Vetenskap och hälsa 20, Handel och resor 16, Makt och riken 9, Människan 8, Kultur 6, Religion 2. Förslag: tänds med ämnet, samma regel som figurerna.
+- Musik (`data/musik.json`, 32 stycken med `events`): följ ämnet Kultur och arkitektur, eller de ämnen styckenas händelser tillhör.
+- Väsen (`data/prova-vasen.json`, 21 väsen ur folktro och sägner): passar Religion (tro och myter) eller Kultur; kräver DasKrokodils val.
+- Relief: hör till Jorden och himlen (landformer), inget annat ämne.
+
 ## Tillägg: Personer och Kvinnors historia som egna rader
 
 DasKrokodil 2026-12-28 (#4572), på frågan om Personer och Kvinnors historia ska få en egen synlig rad längst ned i Välj ett ämne, med samma urval och kamé-markörer, utan ny data och utan ändrade kategorier: "Ja, gör det".
