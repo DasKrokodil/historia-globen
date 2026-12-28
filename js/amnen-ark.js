@@ -8,6 +8,7 @@ import { ui, LANG_INFO } from './i18n.js';
 import { say } from './ui/status.js';
 import { parseAmnen, aktivtAmne, tillampaAmne, styrdaLager, antalPerAmne } from './amnen.js'; // spår 2A (#5054): datan och härledningen
 import { amneForTema, narmasteAr, iAmnetNara } from './amnen-ark-rules.js';
+import { PROVLAGE } from './prova-bygge.js';
 import { startaStartbild } from './amnen-start.js'; // lugn startbild tills besökaren rör något (k1, kombination A)
 
 const el = (tag, klass, text) => { const n = document.createElement(tag); if (klass) n.className = klass; if (text !== undefined) n.textContent = text; return n; };
@@ -29,6 +30,16 @@ export async function createAmnenArk(app) {
   const allaKategorier = () => { const f = new Set(store.state.filters); return f.size === alla.size && [...alla].every(k => f.has(k)); };
 
   document.body.classList.add('prova-amnen');
+  // Jordens historia (Pangea, dinosaurier) är bara i dev-bygget och bara med ?prova=jorden (geologicAllowed). I nya sidan finns lägesväxlaren inte förrän läget är på,
+  // så en rad i Meny öppnar det (mobilprov 2026-12-28, punkt 3). Produktionsbygget får ingen rad (PROVLAGE=false) och är oförändrat. Texten är den befintliga geo.switch.earth.
+  if (PROVLAGE && !new URLSearchParams(location.search).getAll('prova').join(',').split(',').includes('jorden')) {
+    const host = document.getElementById('mg-help-body');
+    if (host) {
+      const b = el('button', 'chip-btn', ui('geo.switch.earth')); b.type = 'button'; b.id = 'btn-earth-history';
+      b.addEventListener('click', () => { const q = new URLSearchParams(location.search); q.set('prova', 'jorden'); location.href = `${location.pathname}?${q}`; });
+      host.append(b);
+    }
+  }
   app.avslutaStart = startaStartbild(document.body, document);
   // C1 (#4572, 2026-12-28): på mobil ligger klotet högre upp och är några procent större, så att remsan mellan årtal och glob minskar. Datorn är som den var.
   app.globe?.setSmalView?.(SMAL_K, SMAL_KAM_Y);
