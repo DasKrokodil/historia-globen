@@ -125,7 +125,16 @@ export async function createAmnenArk(app) {
     const dit = narmasteAr(events, a.kategorier, ar);
     if (dit != null) { narmaste.hidden = false; narmaste.textContent = ui('amne.goNearest', { year: formatYear(dit) }); narmaste.dataset.ar = String(dit); }
   };
-  const ritaSnart = () => { if (!vantar) vantar = requestAnimationFrame(rita); };
+  // C2 (#4572): raden ligger 16 px ovanför Visste du?-kortet (eller fliken när kortet är hopfällt); utan kort ligger den kvar längst ned
+  const lyft = () => {
+    const kort = ['funfact', 'ff-tab'].map(id => document.getElementById(id)).filter(n => n && n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden');
+    const topp = kort.length ? Math.min(...kort.map(n => n.getBoundingClientRect().top)) : null;
+    if (topp === null || topp <= 0) rad.style.removeProperty('bottom');
+    else rad.style.bottom = `${Math.round(window.innerHeight - topp + 16)}px`;
+  };
+  if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(lyft); for (const id of ['funfact', 'ff-tab']) { const n = document.getElementById(id); if (n) ro.observe(n); } }
+  window.addEventListener('resize', lyft);
+  const ritaSnart = () => { if (!vantar) vantar = requestAnimationFrame(() => { rita(); lyft(); }); };
   timeline.addEventListener('change', ritaSnart);
   store.subscribe(({ type }) => { if (type === 'filters' || type === 'mode' || type === 'focus' || type === 'domain') ritaSnart(); });
 
@@ -170,5 +179,6 @@ export async function createAmnenArk(app) {
   narmaste.addEventListener('click', () => { const ar = Number(narmaste.dataset.ar); if (Number.isFinite(ar)) timeline.year = ar; });
 
   rita();
+  lyft();
   return { oppna, stang: stangArk, valj };
 }
