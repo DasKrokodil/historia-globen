@@ -62,7 +62,9 @@ export async function createAmnenArk(app) {
   const status = el('p', 'amne-status'); status.id = 'amne-status'; status.setAttribute('role', 'status');
   const nara = el('span', 'amne-nara'); nara.id = 'amne-nara';
   const narmaste = el('button', 'link-btn amne-narmaste'); narmaste.type = 'button'; narmaste.id = 'amne-narmaste'; narmaste.hidden = true;
-  status.append(nara, narmaste);
+  // Vad ämnet handlar om (DasKrokodil 2026-12-28: "står inget om vad ämnet handlar om"): beskrivningen ur data/amnen.json på en rad under pillret
+  const beskr = el('span', 'amne-beskr'); beskr.id = 'amne-beskr';
+  status.append(beskr, nara, narmaste);
   // × bredvid pillret när ett ämne är valt: släpper ämnet (granskningen 2026-12-28, fynd 21)
   const hel = el('div', 'amne-hel');
   const klar = el('button', 'amne-klar', '×'); klar.type = 'button'; klar.id = 'amne-klar'; klar.hidden = true; klar.setAttribute('aria-label', ui('amne.clear')); klar.title = ui('amne.clear');
@@ -179,6 +181,7 @@ export async function createAmnenArk(app) {
     for (const [id, b] of rader) { const pa = (id === 'alla' ? aktivt === null : id === aktivt); b.setAttribute('aria-pressed', String(pa)); if (pa) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }
     klar.hidden = aktivt === null;
     narmaste.hidden = true;
+    beskr.textContent = a ? t(a.beskrivning) : '';
     if (!a) { nara.textContent = ''; status.hidden = aktivt !== 'eget'; if (aktivt === 'eget') nara.textContent = ui('amne.own'); return; }
     status.hidden = false;
     const ar = Math.round(timeline.year);

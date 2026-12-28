@@ -6954,6 +6954,9 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 .amne-post .amne-ant { grid-column: 3; grid-row: 1; }
 .amne-post .amne-sub { grid-column: 2 / span 2; grid-row: 2; }
 
+/* Ämnesbeskrivningen (#4572, 2026-12-28): en rad under pillret som säger vad det valda ämnet handlar om; på egen rad, bryts hellre än att täcka klotet */
+.amne-beskr { display: block; margin-bottom: 2px; color: var(--brass-light); overflow-wrap: anywhere; }
+.amne-beskr:empty { display: none; }
 /* Spela ämnet (#4572, 2026-12-28): Från början bredvid Spela ämnet, raden "Spelar … från … · n av m" bryts på smal skärm i stället för att täcka något */
 .amnen-spela-borja { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r); background: transparent; color: var(--parchment); font: inherit; cursor: pointer; }
 .amnen-spela-borja:focus-visible, .amnen-spela-knapp:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
