@@ -26,7 +26,13 @@ export function createMedaljer(app) {
   const stang = document.createElement('button');
   stang.type = 'button'; stang.className = 'prova-medalj-stang'; stang.textContent = '×';
   stang.setAttribute('aria-label', ui('medal.hide')); stang.title = ui('medal.hide');
-  stang.addEventListener('click', () => { avvisad = nyckel; folj(); });
+  // Knappen som klickades tas bort ur sidan, så fokus flyttas till Visste du?-kortets knapp (eller fliken när kortet är ihopfällt) i stället för att hamna på body (UX-fynd 2, #5233)
+  const synlig = n => n && !n.hidden && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== 'hidden';
+  stang.addEventListener('click', () => {
+    avvisad = nyckel; folj();
+    const mal = ['ff-min', 'ff-handle', 'ff-tab'].map(id => $(id)).find(synlig);
+    mal?.focus();
+  });
 
   const lugn = () => layers.calm || reducerad.matches;
 

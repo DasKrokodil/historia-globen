@@ -33487,6 +33487,102 @@ async function run(browser, vp) {
         if (s2.errs.length) throw new Error(s2.errs.join(' | '));
         out.push(`${width} × ${height}: pausraden och ämnesraden fria från kortet och rubriken`);
       } finally { await s2.tctx.close(); }
+  // UX-fynd före release (#5233): första trycket på Välj ett ämne missar inte, medaljkorset och områdesetiketten tappar inte fokus, korset ligger inte över sidhuvudets knappar,
+  // och ett utfällt kort tar med sig fokus från den dolda ämnesraden. Marken (#5233) i namnet lägger kontrollen i jobbet amnen. Provar själv 400 och 1280 px.
+  await check('Ämnesvyn (#5233): första pekningen på Välj ett ämne öppnar arket, fokus följer med när medaljkorset, områdesetiketten och det utfällda kortet tar bort det fokuserade, och korset ligger inte över sidhuvudet', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
+    const out = [];
+    const HASH = '#y=-2599&c=29.98,31.13,1&l=funfacts,moments';
+    for (const [width, height] of [[400, 800], [1280, 800]]) {
+      // 1. Ett riktigt tryck (touchStart, paus, touchEnd) på Välj ett ämne vid start: raden får inte flytta sig under fingret
+      {
+        const { tp, tctx, errs } = await amnenSida({ width, height }, '?prova=amnen', HASH);
+        try {
+          if (!(await tp.evaluate(() => document.body.classList.contains('nya-start')))) throw new Error(`${width} px: startbilden saknas, trycket kan inte provas`);
+          const bb = await tp.locator('#amne-knapp').boundingBox();
+          const x = bb.x + bb.width / 2, y = bb.y + bb.height / 2;
+          const cdp = await tctx.newCDPSession(tp);
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+          await tp.waitForTimeout(450);
+          const mitt = await tp.evaluate(() => document.body.classList.contains('nya-start'));
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          await tp.waitForTimeout(700);
+          const oppen = await tp.evaluate(() => !!document.querySelector('dialog.amne-ark[open]'));
+          if (!mitt) throw new Error(`${width} px: startbilden avslutades redan vid touchstart, då flyttas raden under fingret`);
+          if (!oppen) throw new Error(`${width} px: pekningen på Välj ett ämne öppnade inte ämnesarket`);
+          if (errs.length) throw new Error(errs.join(' | '));
+          out.push(`${width} px: pekningen öppnar arket`);
+        } finally { await tctx.close(); }
+      }
+      // 2. Medaljkorset: fokus till kortet, och korset ligger inte över sidhuvudets knappar eller över medaljerna
+      {
+        const { tp, tctx, errs } = await amnenSida({ width, height }, '?prova=amnen,medaljer', HASH);
+        try {
+          await tp.keyboard.press('Shift');
+          if (width > 760) await tp.locator('#ff-tab').click({ timeout: T.step }).catch(() => {});
+          await tp.locator('.prova-medalj-stang').waitFor({ state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(500);
+          const over = await tp.evaluate(() => {
+            const k = document.querySelector('.prova-medalj-stang').getBoundingClientRect();
+            const snitt = r => r.width > 0 && r.height > 0 && r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top;
+            return [...document.querySelectorAll('.masthead button, .masthead a[href], .masthead input, .top-actions button, #btn-panel, #btn-lang, .prova-medalj')]
+              .filter(n => n.getClientRects().length && snitt(n.getBoundingClientRect())).map(n => n.id || n.className || n.tagName);
+          });
+          if (over.length) throw new Error(`${width} px: medaljkorset ligger över ${over.join(', ')}`);
+          await tp.locator('.prova-medalj-stang').click();
+          await tp.waitForTimeout(400);
+          const fok = await tp.evaluate(() => { const a = document.activeElement; return { id: a?.id || a?.tagName, kort: !!a?.closest?.('#funfact') || a?.id === 'ff-tab' }; });
+          if (!fok.kort) throw new Error(`${width} px: fokus är på ${fok.id} efter att medaljerna stängts, väntade Visste du?-kortets knapp`);
+          if (errs.length) throw new Error(errs.join(' | '));
+          out.push(`${width} px: korset fritt från sidhuvudet, fokus på ${fok.id}`);
+        } finally { await tctx.close(); }
+      }
+      // 3. Områdesetiketten: fokus på "Mer om …", statusraden nämner det, Escape ger fokus tillbaka, och etiketten ligger under Meny
+      {
+        const { tp, tctx, errs } = await amnenSida({ width, height }, '?prova=amnen', HASH);
+        try {
+          await tp.keyboard.press('Shift');
+          await tp.locator('#amne-knapp').focus();
+          const r = await tp.evaluate(async () => {
+            const m = await import('./js/ui/omrade-etikett.js'), e = m.skapaOmradeEtikett();
+            e.visa('Egypten', 200, 300, () => {});
+            await new Promise(res => setTimeout(res, 150));
+            const rot = document.getElementById('omrade-etikett');
+            const aktiv = document.activeElement?.className;
+            const status = document.getElementById('screen-reader-status')?.textContent || '';
+            const z = +getComputedStyle(rot).zIndex, zMeny = +getComputedStyle(document.getElementById('more-menu')).zIndex || 18;
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+            return { aktiv, status, z, zMeny, hidden: rot.hidden, tillbaka: document.activeElement?.id };
+          });
+          if (r.aktiv !== 'omrade-mer') throw new Error(`${width} px: fokus är inte på "Mer om …" när etiketten visas (${r.aktiv})`);
+          if (!/Mer om Egypten/.test(r.status)) throw new Error(`${width} px: statusraden nämner inte att mer finns: "${r.status}"`);
+          if (!(r.z < r.zMeny)) throw new Error(`${width} px: etiketten (z ${r.z}) ligger inte under Meny (z ${r.zMeny})`);
+          if (!r.hidden || r.tillbaka !== 'amne-knapp') throw new Error(`${width} px: Escape ger inte fokus tillbaka (${r.tillbaka})`);
+          if (errs.length) throw new Error(errs.join(' | '));
+          out.push(`${width} px: etiketten tar fokus, säger "Mer om" och ligger under Meny`);
+        } finally { await tctx.close(); }
+      }
+      // 4. Utfällt kort (bara mobil, där kortet har lägen): fokus flyttas från den dolda ämnesraden till kortet
+      if (width <= 760) {
+        const { tp, tctx, errs } = await amnenSida({ width, height }, '?prova=amnen', HASH);
+        try {
+          await tp.keyboard.press('Shift');
+          await tp.waitForTimeout(400);
+          await tp.locator('#amne-knapp').focus();
+          for (let i = 0; i < 3 && !(await tp.evaluate(() => document.getElementById('funfact').classList.contains('ff-s-full'))); i++) {
+            await tp.evaluate(() => document.getElementById('ff-handle').click());
+            await tp.waitForTimeout(150);
+            await tp.locator('#amne-knapp').focus().catch(() => {});
+          }
+          await tp.evaluate(() => document.getElementById('amne-knapp').focus());
+          await tp.evaluate(() => document.getElementById('funfact').classList.add('ff-s-full')); // utlöser samma klassbyte som fingerdraget
+          await tp.waitForTimeout(400);
+          const f = await tp.evaluate(() => ({ id: document.activeElement?.id || document.activeElement?.tagName, kort: !!document.activeElement?.closest('#funfact'), dold: getComputedStyle(document.querySelector('.amne-rad')).visibility }));
+          if (f.dold === 'hidden' && !f.kort) throw new Error(`${width} px: ämnesraden är dold men fokus ligger kvar utanför kortet (${f.id})`);
+          if (errs.length) throw new Error(errs.join(' | '));
+          out.push(`${width} px: fokus på ${f.id} när kortet fälls ut`);
+        } finally { await tctx.close(); }
+      }
     }
     return out.join('; ');
   });

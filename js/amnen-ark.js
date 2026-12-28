@@ -276,6 +276,11 @@ export async function createAmnenArk(app) {
     n.addEventListener('transitionend', lyft);
     if (typeof MutationObserver === 'function') new MutationObserver(() => { lyft(); requestAnimationFrame(lyft); setTimeout(lyft, 350); }).observe(n, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
   }
+  // Ett helt utfällt Visste du?-kort döljer ämnesraden (visibility:hidden, CSS). Låg fokus på "Välj ett ämne" försvinner den med raden och fokus hamnar på body: flytta det till kortet (UX-fynd 5, #5233)
+  { const kortet = document.getElementById('funfact');
+    if (kortet && typeof MutationObserver === 'function') new MutationObserver(() => {
+      if (kortet.classList.contains('ff-s-full') && !kortet.hidden && rad.contains(document.activeElement)) (document.getElementById('ff-min') ?? document.getElementById('ff-handle'))?.focus({ preventScroll: true });
+    }).observe(kortet, { attributes: true, attributeFilter: ['class', 'hidden'] }); }
   const ritaSnart = () => { if (!vantar) vantar = requestAnimationFrame(() => { rita(); lyft(); }); };
   timeline.addEventListener('change', ritaSnart);
   store.subscribe(({ type }) => { if (type === 'filters' || type === 'mode' || type === 'focus' || type === 'domain') ritaSnart(); });
