@@ -33883,6 +33883,55 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  // Knappformer och glapp (#5278): Samtidigt-knappen har lika runda hörn, Spela upp i språkvyn är en pille, ämnesarkets rader är lika breda med högerkolumnen på samma plats (också Personer och Kvinnors historia, på alla fem språk),
+  // och alla rader i Meny har en ikon. Mäter computed style och getBoundingClientRect. Marken (#5278) i namnet lägger kontrollen i jobbet amnen.
+  await check('Knappformer och glapp (#5278): Samtidigt har runda hörn, Spela upp är en pille, ämnesarkets rader är lika breda med Spela i pilkolumnen på fem språk, och alla rader i Meny har ikon (400 × 800, 1280 × 800)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
+    const out = [];
+    for (const [width, height, lang] of [[400, 800, 'sv'], [1280, 800, 'sv'], [400, 800, 'de'], [400, 800, 'es'], [400, 800, 'en'], [400, 800, 'fr']]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?ny=5278', '#y=1325', { hasTouch: width < 800 });
+      try {
+        if (lang !== 'sv') { await tp.goto(`${BASE}?ny=5278&lang=${lang}#y=1325`, { waitUntil: 'domcontentloaded' }); await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.load }); await tp.waitForTimeout(800); }
+        if (lang === 'sv') {
+          const hornen = await tp.evaluate(() => { const cs = getComputedStyle(document.getElementById('btn-panel')); return [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius]; });
+          if (new Set(hornen).size !== 1 || parseFloat(hornen[0]) < 20) throw new Error(`${width} px: Samtidigt-knappens hörn är ${hornen.join(' ')}`);
+        }
+        await tp.locator('#amne-knapp').click();
+        await tp.locator('#amne-ark li.amne-post-tema').first().waitFor({ state: 'visible', timeout: T.step });
+        const r = await tp.evaluate(() => {
+          const rect = n => { const b = n.getBoundingClientRect(); return { l: Math.round(b.left), r: Math.round(b.right), w: Math.round(b.width) }; };
+          const rader = [...document.querySelectorAll('#amne-ark li.amne-post')].filter(n => n.getClientRects().length);
+          const val = rader.map(li => rect(li.querySelector('.amne-val')));
+          const kol = rader.map(li => li.querySelector('.amne-mer, .amne-tema-spela')).filter(Boolean).map(rect);
+          const spela = [...document.querySelectorAll('#amne-ark .amne-tema-spela')].map(n => ({ ...rect(n), namn: n.getAttribute('aria-label') }));
+          return { antal: rader.length, valRight: [...new Set(val.map(v => v.r))], kolLeft: [...new Set(kol.map(k => k.l))], kolRight: [...new Set(kol.map(k => k.r))], spela, tema: document.querySelectorAll('#amne-ark li.amne-post-tema').length };
+        });
+        if (r.tema < 2 || r.spela.length < 2) throw new Error(`${width} px (${lang}): raderna Personer och Kvinnors historia med Spela saknas (${r.tema} rader, ${r.spela.length} knappar)`);
+        if (r.valRight.length !== 1) throw new Error(`${width} px (${lang}): raderna slutar på olika ställen: ${r.valRight.join(', ')}`);
+        if (r.kolLeft.length !== 1 || r.kolRight.length !== 1) throw new Error(`${width} px (${lang}): pilar och Spela står i olika kolumner (vänsterkant ${r.kolLeft.join(', ')}, högerkant ${r.kolRight.join(', ')})`);
+        if (r.spela.some(k => k.w < 44 || !k.namn)) throw new Error(`${width} px (${lang}): Spela är smalare än 44 px eller saknar namn (${JSON.stringify(r.spela)})`);
+        if (lang === 'sv' && width === 400) {
+          await tp.keyboard.press('Escape');
+          await tp.waitForTimeout(400);
+          await tp.locator('#more-toggle').click();
+          await tp.waitForTimeout(700);
+          const utanIkon = await tp.evaluate(() => [...document.querySelectorAll('#more-menu button')].filter(n => n.getClientRects().length && !n.querySelector('svg.icon')).map(n => n.id || n.textContent.trim()));
+          if (utanIkon.length) throw new Error(`rader i Meny utan ikon: ${utanIkon.join(', ')}`);
+        }
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} px ${lang}: ok`);
+      } finally { await tctx.close(); }
+    }
+    const { tp, tctx } = await amnenSida({ width: 800, height: 380 }, '?prova=amnen&k1=1', '#y=-1200&f=theme:sprak-skrift', { hasTouch: true });
+    try {
+      await tp.locator('[data-se-spraken]').click();
+      await tp.locator('#prova-sprak[open]').waitFor({ state: 'visible', timeout: T.step });
+      const rad = await tp.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.prova-sprak-spela')).borderTopLeftRadius));
+      if (rad < 20) throw new Error(`Spela upp i språkvyn har hörnradie ${rad} px (ska vara en pille)`);
+    } finally { await tctx.close(); }
+    return out.join('; ');
+  });
+
   // Språkvyn som helskärmsscen från temat Språk och skrift (#5229, steg 1). Marken (sprakscen) i namnet lägger kontrollen i jobbet amnen.
   await check('Språkvyn från temat (sprakscen): raden Se språken öppnar nattklotet som helskärm med märke, Lämna på minst 44 px, fokus in och tillbaka, utan medaljer och andra fönster, med listan och teckenförklaringen bakom ?; Escape stänger; ?vy=dagens har ingen rad', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
