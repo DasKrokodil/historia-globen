@@ -4783,7 +4783,8 @@ async function run(browser, vp) {
       if (await tp.locator('#btn-myter').count()) throw new Error('vyn finns utan provläget');
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await ladda(`${BASE}?prova=missforstand`);
-      const oppna = tp.locator('#prova-note .prova-off').last(), d = tp.locator('#prova-myt');
+      // Väsen (js/vasen.js) lägger sin egen knapp med samma klass efter Mytens: välj Mytens på texten, inte som den sista
+      const oppna = tp.locator('#prova-note .prova-off', { hasText: 'Myten och källorna' }), d = tp.locator('#prova-myt');
       await tp.locator('#btn-myter').waitFor({ state: 'attached', timeout: T.load });
       await oppna.click();
       await tp.locator('#prova-myt[open]').waitFor({ timeout: T.step });
