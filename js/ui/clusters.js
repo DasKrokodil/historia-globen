@@ -43,6 +43,30 @@ export function cluster(items, radius = RADIUS) {
 }
 
 /**
+ * Skjuter isär klusterbrickor som annars skulle ligga över varandra (#5279). Klustringen håller fröna minst RADIUS px isär, men brickan är 28 px hög och 34 px bred
+ * med två siffror (41 med tre), och en bricka som flyttas under en 3D-figur (labels.js) kan hamna på en annan. Två rutor som skär varandra flyttas ett halvt överlapp
+ * var, längs den axel där de skär minst. Några varv räcker; brickorna flyttas högst några pixlar. Ändrar x och y på klustren och ger dem tillbaka.
+ */
+export function separateClusters(clusters, gap = 2, rounds = 12) {
+  const wOf = c => Math.max(28, 20 + 7 * String(c.members.length).length), H = 28;
+  for (let r = 0; r < rounds; r++) {
+    let moved = false;
+    for (let i = 0; i < clusters.length; i++) {
+      for (let j = i + 1; j < clusters.length; j++) {
+        const a = clusters[i], b = clusters[j];
+        const ox = (wOf(a) + wOf(b)) / 2 + gap - Math.abs(b.x - a.x), oy = H + gap - Math.abs(b.y - a.y);
+        if (ox <= 0 || oy <= 0) continue;
+        moved = true;
+        if (ox <= oy) { const d = (b.x >= a.x ? 1 : -1) * ox / 2; a.x -= d; b.x += d; }
+        else { const d = (b.y >= a.y ? 1 : -1) * oy / 2; a.y -= d; b.y += d; }
+      }
+    }
+    if (!moved) break;
+  }
+  return clusters;
+}
+
+/**
  * Närmaste mittpunkt (#3502). Klusterknappens osynliga träffyta är 46 × 46 px (css, ::before), så ytorna hos två kluster som ligger tätt (mitt
  * mot mitt minst RADIUS px isär) kan skära varandra, och webbläsaren ger då trycket till den knapp som ligger överst i dokumentet. Ett tryck ska
  * i stället tillhöra klustret vars mitt ligger närmast. centers: [{ x, y }]; ger index, eller -1 utan kluster. Lika avstånd ger det första.
@@ -202,15 +226,20 @@ export function placeLabels(singles, { W, H, hoverId, markers, badges, blocked =
       }
       return box;
     };
-    let label = labels[0], box = null;
-    for (const kandidat of labels) {
+    // En etikett som är bredare än skärmen (minus 8 px) prövas inte alls om det finns en kortare; är den kortaste också för bred kortas den med ellips (maxW, #5279)
+    let label = labels[0], box = null, maxW;
+    const maxBredd = W - 8;
+    labels.forEach((kandidat, i) => {
+      if (box) return;
+      const w = kandidat.length * 6.6 + 30, sista = i === labels.length - 1;
+      if (w > maxBredd && !sista) return;
       label = kandidat;
-      box = fitLabel(label.length * 6.6 + 30);
-      if (box) break;
-    }
+      maxW = w > maxBredd ? maxBredd : undefined;
+      box = fitLabel(Math.min(w, maxBredd));
+    });
     if (!box) continue;
     placed.push(box);
-    out.push({ e, p, text: label, x: (box.x0 + box.x1) / 2, y: box.y1 + 2 });
+    out.push({ e, p, text: label, x: (box.x0 + box.x1) / 2, y: box.y1 + 2, maxW });
   }
   return out;
 }

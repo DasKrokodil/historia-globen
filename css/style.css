@@ -7122,3 +7122,6 @@ body.prova-amnen .split-btn > #btn-panel { border-radius: 999px; }
 .amne-post-tema .amne-tema-spela { flex: 0 0 44px; width: 44px; min-width: 44px; padding: 0; box-sizing: border-box; font-size: 0; line-height: 0; text-align: center; border-radius: 10px; }
 .amne-post-tema .amne-tema-spela::before { content: "\25B6"; font-size: 15px; line-height: 1; }
 .amne-post.amne-post-tema:not(.amne-har-mer) .amne-val { margin-right: 0; }
+
+/* Etiketter och klusterbrickor (#5279): en etikett som är bredare än skärmen kortas med ellips (maxbredd sätts i js/controllers/labels.js) i stället för att klippas av skärmkanten. */
+.glabel.glabel-kapad { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -3,7 +3,7 @@
 // placeringen i varje bildruta utan överlapp.
 import { CAT, localDemotion, t, formatYear, formatEventTime, formatDirection, edtfSpan, dayParts } from '../model.js';
 import { markerInfo, describeMarker } from '../layers/events.js';
-import { cluster, clusterContents, clusterForTap, canSplit, placeLabels, dotBox, labelOpacity } from '../ui/clusters.js';
+import { cluster, clusterContents, clusterForTap, canSplit, placeLabels, dotBox, labelOpacity, separateClusters } from '../ui/clusters.js';
 import { markClusterMode } from '../ui/cluster-list.js';
 import { ui } from '../i18n.js';
 import { globeEmpireBlocks } from '../ui/zoomlevels.js';
@@ -104,6 +104,7 @@ export function createLabels(app) {
           if (Math.abs(c.x - f.x) < f.b / 2 + 18 && c.y < f.y + 28 && c.y > f.y - f.h - 18) c.y = f.y + 28;
         }
       }
+      separateClusters(clusters); // brickor som skulle ligga över varandra skjuts isär (#5279)
       const clustered = new Set(clusters.flatMap(c => c.members.map(m => m.e.id)));
       // Händelsen där en religion uppstod ligger under religionens symbol (#271): bara symbolen och etiketten syns
       const underOrigin = registry.coveredEvents();
@@ -184,7 +185,7 @@ export function createLabels(app) {
       // bara viker för sådant som syns. Utan lokala händelser är listan orörd.
       const onScreen = ({ p }) => p.x >= 0 && p.x <= W && p.y >= 0 && p.y <= H;
       const ranked = singles.some(demotion) ? singles.filter(onScreen).sort((a, b) => demotion(a) - demotion(b)) : singles;
-      for (const { e, p, text, x, y } of placeLabels(app.lesson?.active ? ranked.filter(it => !it.near || it.e.id === state.selectedId) : ranked, { W, H, hoverId, markers, badges, blocked, soft, priority: ({ e }) => isWarNow(e), text: labelText, pxOf, lift: e => figurHojd.get(e.id) ?? 0 })) {
+      for (const { e, p, text, x, y, maxW } of placeLabels(app.lesson?.active ? ranked.filter(it => !it.near || it.e.id === state.selectedId) : ranked, { W, H, hoverId, markers, badges, blocked, soft, priority: ({ e }) => isWarNow(e), text: labelText, pxOf, lift: e => figurHojd.get(e.id) ?? 0 })) {
         let el = pool.get(e.id);
         if (!el) {
           el = document.createElement('button');
@@ -196,6 +197,8 @@ export function createLabels(app) {
         fillLabel(el, e, text);
         el.classList.toggle('glabel-hover', e.id === hoverId);
         el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
+        el.style.maxWidth = maxW ? `${Math.floor(maxW)}px` : ''; // för lång etikett: ellips i stället för att klippas av skärmkanten (#5279)
+        el.classList.toggle('glabel-kapad', !!maxW);
         el.style.opacity = String(e.id === hoverId ? 1 : labelOpacity(p.facing)); // läsbar eller dold, aldrig en svag skugga (#1318)
         el.hidden = false;
         seen.add(e.id);

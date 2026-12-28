@@ -33969,6 +33969,49 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  // Etiketter och klusterbrickor på 400 px (#5279): ingen etikett klipps av skärmkanten, brickorna ligger inte över varandra och har minst 44 px träffyta (pekskärm).
+  // Mäter getBoundingClientRect och brickans ::before. Marken (#5279) i namnet lägger kontrollen i jobbet amnen.
+  await check('Etiketter och klusterbrickor (#5279): på 400 px klipps ingen etikett av skärmkanten, brickorna ligger inte över varandra och har minst 44 px träffyta, med ämne och utan', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 px)';
+    const out = [];
+    for (const amne of ['ideer', null]) {
+      const { tp, tctx, errs } = await amnenSida({ width: 400, height: 800 }, '?ny=5279', '#y=2000', { hasTouch: true, isMobile: true });
+      try {
+        if (amne) {
+          await tp.locator('#amne-knapp').click();
+          await tp.locator(`#amne-ark [data-amne="${amne}"]`).click();
+          await tp.waitForTimeout(300);
+          if (await tp.evaluate(() => !!document.querySelector('dialog.amne-ark[open]'))) await tp.keyboard.press('Escape');
+        }
+        let brickor = 0, etiketter = 0;
+        for (const ar of [2000, 1990, 1066, 1969, 2010, 1850]) {
+          await tp.evaluate(ar => { location.hash = `#y=${ar}`; dispatchEvent(new HashChangeEvent('hashchange')); }, ar);
+          await tp.waitForTimeout(2200);
+          const m = await tp.evaluate(() => {
+            const syns = n => n.getClientRects().length && getComputedStyle(n).display !== 'none' && n.getBoundingClientRect().width > 0;
+            const k = [...document.querySelectorAll('.gcluster')].filter(syns).map(n => ({ t: n.textContent.trim(), r: n.getBoundingClientRect(), hit: [parseFloat(getComputedStyle(n, '::before').width), parseFloat(getComputedStyle(n, '::before').height)] }));
+            const fel = [];
+            for (let i = 0; i < k.length; i++) for (let j = i + 1; j < k.length; j++) {
+              const a = k[i].r, b = k[j].r;
+              const dx = Math.min(a.right, b.right) - Math.max(a.left, b.left), dy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+              if (dx > 0.5 && dy > 0.5) fel.push(`bricka ${k[i].t} [${[a.left, a.top, a.right, a.bottom].map(Math.round)}] ligger över ${k[j].t} [${[b.left, b.top, b.right, b.bottom].map(Math.round)}]`);
+            }
+            for (const x of k) if (!(x.hit[0] >= 44 && x.hit[1] >= 44)) fel.push(`bricka ${x.t}: träffytan är ${x.hit.map(Math.round).join(' × ')} px`);
+            const e = [...document.querySelectorAll('.glabel')].filter(syns);
+            for (const n of e) { const r = n.getBoundingClientRect(); if (r.left < -0.5 || r.right > innerWidth + 0.5) fel.push(`etiketten "${n.textContent.trim().slice(0, 40)}" [${[r.left, r.right].map(Math.round)}] går över skärmkanten (${innerWidth} px)`); }
+            return { fel, k: k.length, e: e.length };
+          });
+          brickor += m.k; etiketter += m.e;
+          if (m.fel.length) throw new Error(`${amne ?? 'alla ämnen'}, år ${ar}: ${m.fel.join(' | ')}`);
+        }
+        if (!brickor || !etiketter) throw new Error(`${amne ?? 'alla ämnen'}: kontrollen mätte ${brickor} brickor och ${etiketter} etiketter, så den provar inget`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${amne ?? 'alla ämnen'}: ${brickor} brickor och ${etiketter} etiketter inom skärmen`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   // Språkvyn som helskärmsscen från temat Språk och skrift (#5229, steg 1). Marken (sprakscen) i namnet lägger kontrollen i jobbet amnen.
   await check('Språkvyn från temat (sprakscen): raden Se språken öppnar nattklotet som helskärm med märke, Lämna på minst 44 px, fokus in och tillbaka, utan medaljer och andra fönster, med listan och teckenförklaringen bakom ?; Escape stänger; ?vy=dagens har ingen rad', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
