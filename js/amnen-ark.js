@@ -160,6 +160,12 @@ export async function createAmnenArk(app) {
   };
   if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(lyft); for (const id of ['funfact', 'ff-tab']) { const n = document.getElementById(id); if (n) ro.observe(n); } }
   window.addEventListener('resize', lyft);
+  // Kortet växer och krymper med en övergång och byter läge (class): mät om efter det också, så att raden aldrig står kvar på ett gammalt läge ovanpå ett utfällt kort (mobilprov 2026-12-28)
+  for (const id of ['funfact', 'ff-tab']) {
+    const n = document.getElementById(id); if (!n) continue;
+    n.addEventListener('transitionend', lyft);
+    if (typeof MutationObserver === 'function') new MutationObserver(() => { lyft(); requestAnimationFrame(lyft); setTimeout(lyft, 350); }).observe(n, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+  }
   const ritaSnart = () => { if (!vantar) vantar = requestAnimationFrame(() => { rita(); lyft(); }); };
   timeline.addEventListener('change', ritaSnart);
   store.subscribe(({ type }) => { if (type === 'filters' || type === 'mode' || type === 'focus' || type === 'domain') ritaSnart(); });

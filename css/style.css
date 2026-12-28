@@ -6956,3 +6956,7 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 
 /* Mobilprov 2026-12-28 (1): den utfällda figurnoten har normal radhöjd även på mobil (44 px-regeln gäller bara den hopfällda raden), högst två rader och rullar annars */
 @media (max-width: 760px) { .prova-note.prova-tyst .prova-figur-info.oppen { line-height: 1.3; min-height: 0; } }
+
+/* Mobilprov 2026-12-28: ett utfällt Visste du?-kort ska aldrig ha något ovanpå sig. Ämnesraden göms när kortet är helt utfällt, och rutan Länder och landskap här / Följ viker när kortet är öppet. */
+body.prova-amnen:has(#funfact.ff-s-full:not([hidden])) .amne-rad { visibility: hidden; }
+body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { display: none; }
