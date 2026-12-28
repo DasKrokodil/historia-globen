@@ -69,13 +69,16 @@ export function createMedaljer(app) {
     }
   }
 
+  const MEDALJ_MAX_LAT = 42;
+
   /** Vänder globen så att kortets platser syns: mitt emellan dem, annars mot den första. Svarar med mittens longitud. */
   function vand(evs) {
     const rad2 = Math.PI / 180;
     const s = evs.reduce((a, e) => [a[0] + Math.cos(e._lat * rad2) * Math.cos(e._lon * rad2), a[1] + Math.cos(e._lat * rad2) * Math.sin(e._lon * rad2), a[2] + Math.sin(e._lat * rad2)], [0, 0, 0]);
     const len = Math.hypot(...s);
     const lat = len < 0.6 ? evs[0]._lat : Math.asin(s[2] / len) / rad2, lon = len < 0.6 ? evs[0]._lon : Math.atan2(s[1], s[0]) / rad2;
-    globe.flyTo(lat, lon, lugn() ? 1 : 1100);
+    // C1 (#4572, 2026-12-28): på mobil en vanlig vy i stället för polarvyn när mitten ligger långt norrut (datorn är som förut); platserna syns ändå (bara kameran, ingen data)
+    globe.flyTo(window.matchMedia('(max-width: 760px)').matches ? Math.min(lat, MEDALJ_MAX_LAT) : lat, lon, lugn() ? 1 : 1100);
     return lon;
   }
 

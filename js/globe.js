@@ -118,6 +118,8 @@ export class Globe {
     this.region = null; // regionvyn på globen (#1644): { frame, rz, moved }, se setRegion
     this._pose = null;  // kamerans övergång mellan vanlig glob och regionvy: { t0, ms, from, to }
     this.zoom = 1;
+    this.smalK = 1.1;     // C1 (#4572, nya sidan): marginalen runt klotet i smal, stående skärm; lägre = större klot. js/amnen-ark.js sätter den.
+    this.smalCamY = CAM_Y; // kamerans y i smal, stående skärm; lägre = klotet högre upp
     this.viewShiftPx = 0;
     this.viewLiftPx = 0; // lyft uppåt i pixlar när faktarutan står som ark nedtill (#361)
 
@@ -458,6 +460,12 @@ export class Globe {
     this.camera.updateProjectionMatrix();
   }
 
+  /** C1: nya sidan gör klotet några procent större och lyfter det i smal, stående skärm (k = marginal, camY = kamerans y). */
+  setSmalView(k, camY) { this.smalK = k; this.smalCamY = camY; this._resize(); }
+
+  /** Kamerans y: i smal, stående skärm kan nya sidan lyfta klotet (smalCamY), annars som förut. */
+  _camY() { return (this.canvas.clientWidth || 1) <= 760 && this.camera.aspect < 1 ? this.smalCamY : CAM_Y; }
+
   _resize() {
     const w = this.canvas.clientWidth || 1, h = this.canvas.clientHeight || 1;
     this.renderer.setSize(w, h, false);
@@ -465,7 +473,8 @@ export class Globe {
     this._applyView();
     // I smal, stående skärm (#361) får klotet nästan hela bredden (marginal cirka 5 procent i stället för 32),
     // eftersom bredden är det som begränsar. Datorn och liggande skärmar är som förut.
-    const k = w <= 760 && this.camera.aspect < 1 ? 1.1 : 1.32;
+    const smal = w <= 760 && this.camera.aspect < 1;
+    const k = smal ? this.smalK : 1.32;
     // Ur den vanliga globens synfält, inte kamerans: i regionvyn är synfältet smalare, och zoomen ska betyda samma sak (#1644)
     const fit = R * k / Math.tan(BASE_FOV / 2 * DEG);
     this.baseDist = this.camera.aspect < 1 ? fit / this.camera.aspect : fit;
@@ -474,8 +483,8 @@ export class Globe {
       this._applyView();
     } else {
       // Lämna plats för tidslinjen nedtill
-      this.camera.position.set(0, CAM_Y, this.baseDist / this.zoom);
-      this.camera.lookAt(0, CAM_Y, 0);
+      this.camera.position.set(0, this._camY(), this.baseDist / this.zoom);
+      this.camera.lookAt(0, this._camY(), 0);
       this.camera.updateProjectionMatrix();
     }
     this._setTextureSize();
@@ -665,7 +674,7 @@ export class Globe {
   /** Den vanliga globens pose, som _resize och _applyView ställer in den. */
   _basePose() {
     const h = this.canvas.clientHeight || 1, dist = this.baseDist / this.zoom;
-    return { fov: BASE_FOV, pxPerR: h / (2 * (dist - R) * Math.tan(BASE_FOV / 2 * DEG)), camY: CAM_Y, offX: this.viewShiftPx, offY: this.viewLiftPx };
+    return { fov: BASE_FOV, pxPerR: h / (2 * (dist - R) * Math.tan(BASE_FOV / 2 * DEG)), camY: this._camY(), offX: this.viewShiftPx, offY: this.viewLiftPx };
   }
 
   /** Regionvyns pose: ramens skala gånger regionzoomen, och projektionens mitt där ramen vill ha den. */
@@ -899,8 +908,8 @@ export class Globe {
         // Tillbaka på den vanliga globen: exakt samma kamera som _resize ställer in, utan avrundningar från glidningen
         if (!this.region) {
           this.camera.fov = BASE_FOV;
-          this.camera.position.set(0, CAM_Y, this.baseDist / this.zoom);
-          this.camera.lookAt(0, CAM_Y, 0);
+          this.camera.position.set(0, this._camY(), this.baseDist / this.zoom);
+          this.camera.lookAt(0, this._camY(), 0);
         }
         this._applyView();
         this._refreshArcs();
