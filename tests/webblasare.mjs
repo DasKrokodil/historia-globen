@@ -32953,6 +32953,7 @@ async function run(browser, vp) {
       await tp.locator('#amne-ark [data-amne="krig"]').click();
       const bar = tp.locator('#amnen-spela');
       await bar.waitFor({ state: 'visible', timeout: T.step });
+      if ((await tp.locator('#amne-beskr').innerText()).trim() !== 'Krig, slag och väpnade konflikter') throw new Error('det valda ämnet säger inte vad det handlar om (beskrivningen saknas under pillret)');
       const knapp = bar.locator('button'), rad = bar.locator('.amnen-spela-rad');
       const ar = () => tp.evaluate(() => document.getElementById('year-big').textContent.trim());
       const fore = await ar();
