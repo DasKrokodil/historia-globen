@@ -65,6 +65,25 @@ export async function createAmnenArk(app) {
     omRader.prepend(sprak, stor);
   }
 
+  // Kartor, Lager och Stöd sidan i Meny (#4572, DasKrokodil 2026-12-28 "Ja till alla tre"): de tre vägarna som k1 gömde. "Kartor" är en rad som fäller ut Glob,
+  // Platt karta, Gammal karta (resorna) och Jämför två tider; knapparna är de gamla (samma id och samma kod), de flyttas bara hit. "Lager" är den gamla
+  // knappen igen (öppnar dagens lagerpanel som den är) och Stöd sidan är den gamla kaffelänken. Startsidan rörs inte.
+  const visaRader = document.getElementById('mg-show-body');
+  if (visaRader) {
+    const kartor = el('button', 'chip-btn amne-kartor-knapp'); kartor.type = 'button'; kartor.id = 'menu-kartor';
+    kartor.setAttribute('aria-expanded', 'false'); kartor.setAttribute('aria-controls', 'amne-kartor-lista'); kartor.setAttribute('data-keep-open', '');
+    kartor.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-karta"/></svg><span></span><span class="more-chev" aria-hidden="true"></span>';
+    kartor.querySelector('span').textContent = ui('amne.kartor');
+    const kartLista = el('div', 'amne-kartor-lista'); kartLista.id = 'amne-kartor-lista'; kartLista.hidden = true; kartLista.setAttribute('role', 'group'); kartLista.setAttribute('aria-label', ui('amne.kartor'));
+    for (const id of ['btn-globe', 'btn-flat', 'btn-discovery', 'btn-compare']) { const b = document.getElementById(id); if (b) kartLista.append(b); }
+    const fall = oppna => { kartLista.hidden = !oppna; kartor.setAttribute('aria-expanded', String(oppna)); };
+    kartor.addEventListener('click', () => fall(kartLista.hidden));
+    document.getElementById('more-toggle')?.addEventListener('click', () => fall(false)); // Meny öppnas alltid med Kartor hopfälld
+    visaRader.prepend(kartor, kartLista);
+  }
+  const stod = document.querySelector('#btn-support [data-i18n="more.supportCoffee"]');
+  if (stod) { stod.dataset.i18n = 'amne.stod'; stod.textContent = ui('amne.stod'); }
+
   // Raden: knappen som öppnar arket, och under den vad ämnet ger nära det här året
   const rad = el('section', 'amne-rad');
   rad.id = 'amne-rad';
@@ -199,6 +218,18 @@ export async function createAmnenArk(app) {
     }
   }
 
+  // Ämnets områden (#4572, DasKrokodil 2026-12-28 "Gör som rekommenderat"): det valda ämnet tänder sitt område i Lager, utan att spara valet, och släpper det när ämnet byts.
+  // Animationerna hör till sina händelser och följer redan ämnets kategorier; figurerna likaså. Väsen, musik och relief är av vid start och tänds här.
+  const AMNE_OMRADEN = { tro: ['vasen'], ideer: ['musik'], jorden: ['relief'] };
+  const tvingade = new Map(); // område → värdet före ämnet
+  let senastAmne = null;
+  const omraden = () => {
+    const onskade = new Set(AMNE_OMRADEN[aktivt] ?? []);
+    for (const [id, fore] of [...tvingade]) if (!onskade.has(id)) { app.omraden?.get(id)?.satt(fore); tvingade.delete(id); }
+    for (const id of onskade) { const o = app.omraden?.get(id); if (o && !tvingade.has(id)) { tvingade.set(id, o.pa()); o.satt(true); } }
+  };
+  document.addEventListener('omrade-val-klar', () => omraden());
+
   // Alla läsare av tillståndet ritas om en gång per bildruta
   let aktivt = null, vantar = 0;
   // 2A:s härledning ger ett id eller null; null med alla kategorier på är hemvyn, annars Eget urval
@@ -212,6 +243,7 @@ export async function createAmnenArk(app) {
     knapp.textContent = aktivt === null ? ui('amne.open') : aktivt === 'eget' ? ui('amne.nowOwn') : ui('amne.now', { name: namnAv(a) });
     for (const [id, b] of rader) { const pa = (id === 'alla' ? aktivt === null : id === aktivt); b.setAttribute('aria-pressed', String(pa)); if (pa) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }
     klar.hidden = aktivt === null;
+    if (aktivt !== senastAmne) { senastAmne = aktivt; omraden(); }
     narmaste.hidden = true;
     beskr.textContent = a ? t(a.beskrivning) : '';
     if (!a) { nara.textContent = ''; status.hidden = aktivt !== 'eget'; if (aktivt === 'eget') nara.textContent = ui('amne.own'); return; }
@@ -233,6 +265,12 @@ export async function createAmnenArk(app) {
   };
   if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(lyft); for (const id of ['funfact', 'ff-tab']) { const n = document.getElementById(id); if (n) ro.observe(n); } }
   window.addEventListener('resize', lyft);
+  // Kortet växer och krymper med en övergång och byter läge (class): mät om efter det också, så att raden aldrig står kvar på ett gammalt läge ovanpå ett utfällt kort (mobilprov 2026-12-28)
+  for (const id of ['funfact', 'ff-tab']) {
+    const n = document.getElementById(id); if (!n) continue;
+    n.addEventListener('transitionend', lyft);
+    if (typeof MutationObserver === 'function') new MutationObserver(() => { lyft(); requestAnimationFrame(lyft); setTimeout(lyft, 350); }).observe(n, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+  }
   const ritaSnart = () => { if (!vantar) vantar = requestAnimationFrame(() => { rita(); lyft(); }); };
   timeline.addEventListener('change', ritaSnart);
   store.subscribe(({ type }) => { if (type === 'filters' || type === 'mode' || type === 'focus' || type === 'domain') ritaSnart(); });

@@ -32711,7 +32711,11 @@ async function run(browser, vp) {
       const synliga = await tp.evaluate(() => [...document.querySelectorAll('button, a[href], input, summary, canvas[tabindex]')].filter(n => { const r = n.getBoundingClientRect(); const s = getComputedStyle(n); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && !n.closest('[hidden]'); }).length);
       await tp.locator('#more-toggle').click();
       const poster = await tp.evaluate(() => [...document.querySelectorAll('#more-menu .menu-group-body > *')].filter(n => n.getBoundingClientRect().height > 0).length);
-      if (poster !== 9) throw new Error(`Meny har ${poster} poster, väntade 9 (Sök är toppknapp, #5080; Språk och Större text är rader, #5089)`);
+      if (poster !== 12) throw new Error(`Meny har ${poster} poster, väntade 12 (Sök är toppknapp, #5080; Språk och Större text är rader, #5089; Kartor, Lager och Stöd sidan, #4572)`);
+      // Kartor (#4572): hopfälld från början, fäller ut Glob, Platt karta, Gammal karta och Jämför två tider; Lager och Stöd sidan står i Meny
+      if (await tp.locator('#btn-flat').isVisible()) throw new Error('Kartor ska vara hopfälld när Meny öppnas');
+      await tp.locator('#menu-kartor').click();
+      for (const id of ['btn-globe', 'btn-flat', 'btn-discovery', 'btn-compare', 'btn-layers', 'btn-support']) if (!(await tp.locator(`#${id}`).isVisible())) throw new Error(`#${id} syns inte i Meny (#4572)`);
       await tp.keyboard.press('Escape');
       if (await tp.locator('#more-toggle').getAttribute('aria-expanded') === 'true') await tp.locator('#more-toggle').click();
       // Arket: nio rader, ett val flyttar inte tiden och sätter kategorierna
@@ -32755,7 +32759,7 @@ async function run(browser, vp) {
       const scroll = await tp.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (scroll > 0) throw new Error(`sidscroll ${scroll} px med arket öppet`);
       if (errs.length) throw new Error(errs.join(' | '));
-      return `${synliga} synliga kontroller vid start, Meny 7 poster, arket 9 rader`;
+      return `${synliga} synliga kontroller vid start, Meny 12 poster, arket 9 rader`;
     } finally { await tctx.close(); }
   });
 
@@ -33049,6 +33053,25 @@ async function run(browser, vp) {
       await tp.waitForFunction(() => /^Spelar Kvinnors historia från .+ · 1 av \d+$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
       return `${ordning.slice(-2).join(', ')} som egna rader; Spela ger "1 av n"`;
+    } finally { await tctx.close(); }
+  });
+
+  await check('Ämnesvyn (#4572): ett valt ämne tänder sitt område i Lager (Kultur: musik) utan att spara valet, och släpper det när ämnet byts', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
+    try {
+      await tp.locator('#omrade-val-musik').waitFor({ state: 'attached', timeout: 30000 });
+      const pa = () => tp.evaluate(() => document.getElementById('omrade-val-musik').checked);
+      if (await pa()) throw new Error('musik är påslagen utan ämne');
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      await tp.locator('#amne-ark [data-amne="ideer"]').click();
+      await tp.waitForFunction(() => document.getElementById('omrade-val-musik').checked, null, { timeout: T.step });
+      if (await tp.evaluate(() => localStorage.getItem('hg-omrade-musik')) !== null) throw new Error('ämnet sparade valet av musik');
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      await tp.locator('#amne-ark [data-amne="krig"]').click();
+      await tp.waitForFunction(() => !document.getElementById('omrade-val-musik').checked, null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'Kultur tänder musik, Krig släpper den, inget sparat';
     } finally { await tctx.close(); }
   });
 
