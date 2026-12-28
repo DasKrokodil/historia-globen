@@ -2,6 +2,33 @@
   "schema": "historia-globen/nytt@1",
   "releases": [
     {
+      "version": "7.1.1",
+      "date": "2026-12-28",
+      "points": [
+        {
+          "sv": "Temat Språk och skrift har en ny rad, Se språken. Den öppnar en mörk glob med språkens historia i en egen vy, med en knapp för att lämna den.",
+          "en": "The theme Language and writing has a new row, See the languages. It opens a dark globe with the history of languages in a view of its own, with a button to leave it.",
+          "de": "Das Thema Sprache und Schrift hat eine neue Zeile, Die Sprachen ansehen. Sie öffnet einen dunklen Globus mit der Geschichte der Sprachen in einer eigenen Ansicht, mit einer Schaltfläche zum Verlassen.",
+          "es": "El tema Lengua y escritura tiene una fila nueva, Ver las lenguas. Abre un globo oscuro con la historia de las lenguas en una vista propia, con un botón para salir.",
+          "fr": "Le thème Langue et écriture a une nouvelle ligne, Voir les langues. Elle ouvre un globe sombre avec l’histoire des langues dans une vue à part, avec un bouton pour la quitter."
+        },
+        {
+          "sv": "Nya startsidan är justerad: första trycket på Välj ett ämne träffar rätt, fokus följer med när du stänger medaljerna, och på en liggande telefon täcker de flytande korten inte längre varandra eller teckenförklaringens knapp.",
+          "en": "The new start page has been adjusted: the first tap on Choose a subject hits the right target, focus follows you when you close the medals, and on a phone held sideways the floating cards no longer cover each other or the map key button.",
+          "de": "Die neue Startseite wurde angepasst: Das erste Tippen auf Bereich wählen trifft richtig, der Fokus folgt Ihnen, wenn Sie die Medaillen schließen, und auf einem quer gehaltenen Smartphone verdecken die schwebenden Karten einander oder die Schaltfläche der Zeichenerklärung nicht mehr.",
+          "es": "Se ha ajustado la nueva página de inicio: el primer toque en Elegir un ámbito acierta, el foco le acompaña al cerrar las medallas y, con el teléfono en horizontal, las tarjetas flotantes ya no se tapan entre sí ni tapan el botón de la leyenda.",
+          "fr": "La nouvelle page d’accueil a été ajustée : le premier appui sur Choisir un domaine atteint la bonne cible, le focus vous suit lorsque vous fermez les médailles et, sur un téléphone tenu à l’horizontale, les cartes flottantes ne se recouvrent plus et ne cachent plus le bouton de la légende."
+        },
+        {
+          "sv": "Händelser är rättade: Pelusium och Tambora har fått mer rätt platsbeskrivning, och Drömmen om röda gemaket finns nu som en enda post som öppet säger att forskarna är oense om vem som skrev de sista kapitlen.",
+          "en": "Events have been corrected: Pelusium and Tambora now have more accurate place descriptions, and Dream of the Red Chamber is now a single entry that openly says scholars disagree about who wrote the last chapters.",
+          "de": "Ereignisse wurden korrigiert: Pelusium und Tambora haben genauere Ortsangaben, und Der Traum der roten Kammer ist jetzt ein einziger Eintrag, der offen sagt, dass die Forschung uneins darüber ist, wer die letzten Kapitel schrieb.",
+          "es": "Se han corregido acontecimientos: Pelusio y el Tambora tienen descripciones de lugar más exactas, y Sueño en el pabellón rojo es ahora una sola entrada que dice abiertamente que los especialistas discrepan sobre quién escribió los últimos capítulos.",
+          "fr": "Des événements ont été corrigés : Péluse et le Tambora ont des descriptions de lieu plus justes, et Le Rêve du pavillon rouge est désormais une seule entrée qui dit ouvertement que les spécialistes sont en désaccord sur l’auteur des derniers chapitres."
+        }
+      ]
+    },
+    {
       "version": "7.1.0",
       "date": "2026-12-28",
       "points": [
