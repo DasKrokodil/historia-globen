@@ -8,9 +8,13 @@ const AVSTAND = 1.1 / Math.sin(FOV / 2 * GRAD);
 const TRYCK_PX = 30, TONA = 450;
 /** Så ser varje sorts punkt ut: skenets storlek i pixlar, kärnans storlek, och hur starkt den lyser. */
 const SORT = {
-  ljus: { sken: 46, karna: 5, styrka: 1 }, ring: { sken: 26, karna: 6, styrka: .55, ihalig: true }, glod: { sken: 0, karna: 3, styrka: .45, slackt: true },
-  fraga: { sken: 0, karna: 7, styrka: .8, ihalig: true, kall: true }, del: { sken: 14, karna: 3, styrka: .8 },
+  ljus: { sken: 46, karna: 5, styrka: 1, form: 'rund' }, ring: { sken: 26, karna: 6, styrka: .55, form: 'ring' }, glod: { sken: 0, karna: 4, styrka: .45, slackt: true, form: 'romb' },
+  fraga: { sken: 0, karna: 7, styrka: .8, kall: true, form: 'rombring' }, del: { sken: 14, karna: 3.5, styrka: .8, form: 'kvadrat' },
 };
+/** Punkterna skiljs på form och inte bara på färg (steg 1 i #5229): cirkel, ring, fylld romb, öppen romb och kvadrat, alla med en ljus kontur. */
+const FORMER = { rund: 'rund', ring: 'ring', romb: 'romb', rombring: 'rombring', kvadrat: 'kvadrat' };
+const KONTUR = { rund: 'rund', ring: 'rund', romb: 'romb', rombring: 'romb', kvadrat: 'kvadrat' };
+const FORM_PX = 1.4; // formerna fyller 44 av 64 bildpunkter, kanten 58: så stora som den gamla fyllda cirkeln med kontur
 const wrapPi = a => Math.atan2(Math.sin(a), Math.cos(a));
 
 /** Nattkartan: mörkt hav, land som bara anas och en svag kust. */
@@ -55,8 +59,20 @@ export class NattKlot {
     this.scene.add(kant);
     this.bilder = {
       sken: rund(c => { const g = c.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,222,150,1)'); g.addColorStop(.18, 'rgba(255,206,120,.62)'); g.addColorStop(.5, 'rgba(240,170,80,.16)'); g.addColorStop(1, 'rgba(240,170,80,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128); }),
-      karna: rund(c => { c.fillStyle = '#fff'; c.beginPath(); c.arc(64, 64, 60, 0, 7); c.fill(); }),
-      ring: rund(c => { c.strokeStyle = '#fff'; c.lineWidth = 20; c.beginPath(); c.arc(64, 64, 50, 0, 7); c.stroke(); }),
+      val: rund(c => { c.strokeStyle = '#fff'; c.lineWidth = 20; c.beginPath(); c.arc(64, 64, 50, 0, 7); c.stroke(); }),
+      ...Object.fromEntries(Object.entries({
+        rund: c => { c.beginPath(); c.arc(64, 64, 44, 0, 7); c.fill(); },
+        ring: c => { c.lineWidth = 16; c.beginPath(); c.arc(64, 64, 38, 0, 7); c.stroke(); },
+        romb: c => { c.beginPath(); c.moveTo(64, 18); c.lineTo(110, 64); c.lineTo(64, 110); c.lineTo(18, 64); c.closePath(); c.fill(); },
+        rombring: c => { c.lineWidth = 14; c.lineJoin = 'miter'; c.beginPath(); c.moveTo(64, 25); c.lineTo(103, 64); c.lineTo(64, 103); c.lineTo(25, 64); c.closePath(); c.stroke(); },
+        kvadrat: c => { c.fillRect(30, 30, 68, 68); },
+      }).map(([n, f]) => [n, rund(c => { c.fillStyle = c.strokeStyle = '#fff'; f(c); })])),
+      // den ljusa konturen utanför formen, i en egen ljus färg som inte följer punktens
+      ...Object.fromEntries(Object.entries({
+        rund: c => { c.beginPath(); c.arc(64, 64, 55, 0, 7); c.stroke(); },
+        romb: c => { c.beginPath(); c.moveTo(64, 5); c.lineTo(123, 64); c.lineTo(64, 123); c.lineTo(5, 64); c.closePath(); c.stroke(); },
+        kvadrat: c => { c.strokeRect(21, 21, 86, 86); },
+      }).map(([n, f]) => ['kontur-' + n, rund(c => { c.strokeStyle = '#fff'; c.lineWidth = 7; f(c); })])),
     };
     this.stopp = new AbortController();
     this.styrning();
@@ -87,9 +103,9 @@ export class NattKlot {
       if (!q) {
         q = { nod: new THREE.Group(), skylt: document.createElement('span'), fran: 0, t0: nu };
         q.nod.position.copy(latLonToVec3(p.lat, p.lon, 1.005));
-        q.delar = ['sken', 'karna', 'val'].map((namn, i) => {
-          const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.bilder[namn === 'val' ? 'ring' : namn], transparent: true, depthTest: false, depthWrite: false, blending: i ? THREE.NormalBlending : THREE.AdditiveBlending }));
-          s.renderOrder = 5 + i; q.nod.add(s); return s;
+        q.delar = ['sken', 'karna', 'val', 'kontur'].map((namn, i) => {
+          const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.bilder[namn === 'sken' ? 'sken' : 'val'], transparent: true, depthTest: false, depthWrite: false, blending: i ? THREE.NormalBlending : THREE.AdditiveBlending }));
+          s.renderOrder = namn === 'kontur' ? 5.5 : 5 + i; q.nod.add(s); return s;
         });
         this.grupp.add(q.nod);
         q.skylt.className = 'prova-sprak-skylt'; this.skyltar.append(q.skylt);
@@ -97,9 +113,10 @@ export class NattKlot {
       } else if (q.sort !== p.sort) Object.assign(q, { fran: q.styrka, t0: nu });
       Object.assign(q, p, { m: SORT[p.sort] });
       q.skylt.textContent = p.namn ?? ''; q.skylt.dataset.sort = p.sort; q.skylt.classList.toggle('vald', !!p.vald);
-      const [, karna] = q.delar;
-      karna.material.map = this.bilder[q.m.ihalig ? 'ring' : 'karna'];
+      const [, karna, , kontur] = q.delar;
+      karna.material.map = this.bilder[FORMER[q.m.form]];
       karna.material.color.set(q.m.kall ? 0xa9bccd : q.m.slackt ? 0x93806a : 0xfff0cc);
+      kontur.material.map = this.bilder['kontur-' + KONTUR[q.m.form]]; kontur.material.color.set(0xf6efdc);
     }
     this.rita();
   }
@@ -196,9 +213,10 @@ export class NattKlot {
       p.syns = mot > .06;
       const q = w.clone().project(this.camera); p.x = (q.x + 1) / 2 * this.w; p.y = (1 - q.y) / 2 * this.h;
       const tona = Math.max(0, Math.min(1, mot * 5)), skala = px => 2 * px / this.pxPerR / Math.min(1, this.w / this.h);
-      const [sken, karna, val] = p.delar, puls = p.sort === 'ljus' && p.fran < p.m.styrka && s < 1 ? 1 + .6 * Math.sin(Math.PI * s) : 1;
+      const [sken, karna, val, kontur] = p.delar, puls = p.sort === 'ljus' && p.fran < p.m.styrka && s < 1 ? 1 + .6 * Math.sin(Math.PI * s) : 1;
       sken.visible = p.syns && p.m.sken > 0; sken.scale.setScalar(skala(p.m.sken * puls)); sken.material.opacity = p.styrka * tona;
-      karna.visible = p.syns; karna.scale.setScalar(skala(p.m.karna)); karna.material.opacity = Math.min(1, p.styrka * 1.4) * tona;
+      karna.visible = p.syns; karna.scale.setScalar(skala(p.m.karna * FORM_PX)); karna.material.opacity = Math.min(1, p.styrka * 1.4) * tona;
+      kontur.visible = p.syns; kontur.scale.setScalar(skala(p.m.karna * FORM_PX)); kontur.material.opacity = Math.min(1, .35 + p.styrka * .65) * tona;
       val.visible = p.syns && !!p.vald; val.scale.setScalar(skala(14)); val.material.color.set(0xffdc94); val.material.opacity = tona;
     }
     this.placera();
