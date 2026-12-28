@@ -21969,8 +21969,12 @@ async function run(browser, vp) {
 
   await check('nattljus syns från 2016', async () => {
     await jumpTo(2016);
+    // Pixelmätningen sker på den platta kartan: slå på Platt vy om den inte redan är på, som i kontrollen om skogen (#3666), och lämna den som den var
+    const wasFlat = await page.isVisible('#flat-view');
+    if (!wasFlat) { await clickView('#btn-flat'); await visible('#flat-view'); }
     const n = await layerDraws('nattljus', 5000);
     await shot('8-bildlager-2016');
+    if (!wasFlat) await clickView('#btn-flat');
     return `${n} pixlar ändras när Nattljus slås på`;
   });
 
@@ -25962,7 +25966,17 @@ async function run(browser, vp) {
       if (!stone.replace(/\s/g, ' ').startsWith('Norden · cirka 12 000–1700 f.Kr.')) throw new Error(`stenåldern säger ${stone}`); // region och cirka sedan #1343
       const today = await text('[data-period="demokratisering-globalisering-1900-"] .range-preset-years');
       if (!/^1900–\d{4} · /.test(today)) throw new Error(`1900 till nutid säger ${today}`);
+      // Formuläret rullar och knappen ligger långt ned. Formulärets höjd räknas om en kort stund efter att det öppnats om (det rullade stycket flyttar sig då
+      // cirka 44 px), och ett tryck som råkar falla mitt i den omräkningen träffar raden bredvid. Vänta tills knappen står still, och tryck om en gång om
+      // ingenting hände, som en besökare skulle göra
+      await tp.locator('[data-period="nordisk-stenalder"]').scrollIntoViewIfNeeded();
+      await tp.waitForFunction(() => {
+        const r = document.querySelector('[data-period="nordisk-stenalder"]').getBoundingClientRect().top, w = window.__hgStill;
+        window.__hgStill = { r, n: w && w.r === r ? w.n + 1 : 0 };
+        return window.__hgStill.n >= 5;
+      }, null, { polling: 100, timeout: T.step });
       await tp.click('[data-period="nordisk-stenalder"]');
+      if (!await tp.waitForSelector('#range-bar:not([hidden])', { state: 'attached', timeout: 2000 }).then(() => true, () => false)) await tp.click('[data-period="nordisk-stenalder"]');
       await tp.waitForSelector('#range-bar:not([hidden])', { state: 'attached', timeout: T.step });
       await hashHas(/y=-11999&y2=-1699/);
       // #980: epoken syns i intervallraden och följer med i länken; en länk med andra år visar ingen epok
