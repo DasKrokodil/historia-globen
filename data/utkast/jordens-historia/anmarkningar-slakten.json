@@ -1,6 +1,6 @@
 {
  "schema": "historia-globen/jordens-historia-anmarkningar@1",
- "om": "Anmärkningar per släkte ur granskningen av forhistoriker 2026-12-23 (#52), kontrollerade mot PBDB:s enskilda fynd och de angivna källorna. tools/jordens_slakten.py lägger dem i `note`. Fynden: Eurypterus occ:1635360, Lystrosaurus occ:1433563, Arthropleura occ:363882, Helicoprion occ:820602, Ichthyostega occ:1495979.",
+ "om": "Anmärkningar per släkte ur granskningen av forhistoriker 2026-12-23 (#52), kontrollerade mot PBDB:s enskilda fynd och de angivna källorna. tools/jordens_slakten.py lägger dem i `note`. Fynden: Eurypterus occ:1635360, Lystrosaurus occ:1433563, Arthropleura occ:363882, Helicoprion occ:820602, Ichthyostega occ:1495979. Tillagt 2026-12-28 (#5206): Mosasaurus, Iguanodon, Massospondylus, Ichthyosaurus och Argentinosaurus, kontrollerade mot PBDB:s enskilda fynd (occs/list) och Wikidatas poster.",
  "slakten": {
   "Dickinsonia": {
    "sources": [
@@ -74,6 +74,56 @@
     "de": "Der Fund in Europa ist unsicher bestimmt.",
     "es": "La identificación del hallazgo en Europa es incierta.",
     "fr": "L’identification de la découverte en Europe est incertaine."
+   }
+  },
+  "Mosasaurus": {
+   "sources": [],
+   "text": {
+    "sv": "Den yngre gränsen 61,66 bygger på ett enda fyndställe (tre poster) som PBDB daterar till sen maastricht–tidig paleocen. De övriga yngsta posterna slutar vid 66. Utan det fyndstället slutar spannet för cirka 66 miljoner år sedan.",
+    "en": "The younger limit 61.66 rests on a single find locality (three records) that PBDB dates to Late Maastrichtian–Early Paleocene. The other youngest records end at 66. Without that locality, the span ends about 66 million years ago.",
+    "de": "Die jüngere Grenze 61,66 beruht auf einer einzigen Fundstelle (drei Einträge), die die PBDB auf spätes Maastrichtium bis frühes Paläozän datiert. Die übrigen jüngsten Einträge enden bei 66. Ohne diese Fundstelle endet die Zeitspanne vor etwa 66 Millionen Jahren.",
+    "es": "El límite más reciente, 61,66, se basa en un único yacimiento (tres registros) que la PBDB data del Maastrichtiense tardío al Paleoceno temprano. Los demás registros más recientes terminan en 66. Sin ese yacimiento, el intervalo termina hace unos 66 millones de años.",
+    "fr": "La limite la plus récente, 61,66, repose sur un seul gisement (trois enregistrements) que la PBDB date du Maastrichtien tardif au Paléocène précoce. Les autres enregistrements les plus récents s’arrêtent à 66. Sans ce gisement, l’intervalle se termine il y a environ 66 millions d’années."
+   }
+  },
+  "Iguanodon": {
+   "sources": [],
+   "text": {
+    "sv": "Den yngre gränsen 66 bygger på fynd som PBDB märker ”? Iguanodon sp.”, alltså en osäker bestämning. Fynd som är bestämda till art, utan frågetecken eller ”cf.”, ligger inom cirka 145,06–100,5. Wikidatas 126–122 är smalare än båda.",
+    "en": "The younger limit 66 rests on finds that PBDB labels “? Iguanodon sp.”, that is, an uncertain identification. Finds identified to species, without a question mark or “cf.”, lie within about 145.06–100.5. Wikidata’s 126–122 is narrower than both.",
+    "de": "Die jüngere Grenze 66 beruht auf Funden, die die PBDB mit „? Iguanodon sp.“ kennzeichnet, also einer unsicheren Bestimmung. Funde, die ohne Fragezeichen oder „cf.“ einer Art zugeordnet sind, liegen innerhalb von etwa 145,06–100,5. Wikidatas 126–122 ist enger als beides.",
+    "es": "El límite más reciente, 66, se basa en hallazgos que la PBDB marca como «? Iguanodon sp.», es decir, una identificación dudosa. Los hallazgos identificados a nivel de especie, sin signo de interrogación ni «cf.», están dentro de unos 145,06–100,5. Los 126–122 de Wikidata son más estrechos que ambos.",
+    "fr": "La limite la plus récente, 66, repose sur des découvertes que la PBDB note « ? Iguanodon sp. », donc une identification douteuse. Les découvertes identifiées à l’espèce, sans point d’interrogation ni « cf. », se situent dans environ 145,06 à 100,5. Les 126 à 122 de Wikidata sont plus étroits que les deux."
+   }
+  },
+  "Massospondylus": {
+   "sources": [],
+   "text": {
+    "sv": "Den äldre gränsen 237 bygger på fynd som bara är bestämda till släktet (”Massospondylus sp.”, karn). Fynd bestämda till arten Massospondylus carinatus ligger inom 201,4–174,7, och Wikidatas 200–183 ligger nära det.",
+    "en": "The older limit 237 rests on finds identified only to the genus (“Massospondylus sp.”, Carnian). Finds identified as the species Massospondylus carinatus lie within 201.4–174.7, and Wikidata’s 200–183 is close to that.",
+    "de": "Die ältere Grenze 237 beruht auf Funden, die nur der Gattung zugeordnet sind („Massospondylus sp.“, Karnium). Funde, die der Art Massospondylus carinatus zugeordnet sind, liegen innerhalb von 201,4–174,7, und Wikidatas 200–183 liegt nahe daran.",
+    "es": "El límite más antiguo, 237, se basa en hallazgos identificados solo a nivel de género («Massospondylus sp.», Carniense). Los hallazgos identificados como la especie Massospondylus carinatus están dentro de 201,4–174,7, y los 200–183 de Wikidata se acercan a eso.",
+    "fr": "La limite la plus ancienne, 237, repose sur des découvertes identifiées seulement au genre (« Massospondylus sp. », Carnien). Les découvertes identifiées comme l’espèce Massospondylus carinatus se situent dans 201,4 à 174,7, et les 200 à 183 de Wikidata s’en approchent."
+   }
+  },
+  "Ichthyosaurus": {
+   "sources": [],
+   "text": {
+    "sv": "Spannet 227,3–100,5 gäller alla fynd i PBDB som förs till släktet. De äldsta fynden är bara bestämda till släktet (”Ichthyosaurus sp.”, sen trias); fynd bestämda till art börjar vid cirka 205,7. Wikidata saknar tider för släktet.",
+    "en": "The span 227.3–100.5 covers all finds in PBDB assigned to the genus. The oldest finds are identified only to the genus (“Ichthyosaurus sp.”, Late Triassic); finds identified to species begin at about 205.7. Wikidata has no times for the genus.",
+    "de": "Die Zeitspanne 227,3–100,5 gilt für alle Funde in der PBDB, die der Gattung zugeordnet werden. Die ältesten Funde sind nur der Gattung zugeordnet („Ichthyosaurus sp.“, späte Trias); auf Artebene bestimmte Funde beginnen bei etwa 205,7. Wikidata hat für die Gattung keine Zeiten.",
+    "es": "El intervalo 227,3–100,5 abarca todos los hallazgos de la PBDB atribuidos al género. Los hallazgos más antiguos están identificados solo a nivel de género («Ichthyosaurus sp.», Triásico tardío); los identificados a nivel de especie empiezan hace unos 205,7. Wikidata no tiene fechas para el género.",
+    "fr": "L’intervalle 227,3–100,5 couvre toutes les découvertes de la PBDB attribuées au genre. Les plus anciennes ne sont identifiées qu’au genre (« Ichthyosaurus sp. », Trias tardif) ; celles identifiées à l’espèce commencent vers 205,7. Wikidata n’a pas de dates pour ce genre."
+   }
+  },
+  "Argentinosaurus": {
+   "sources": [],
+   "text": {
+    "sv": "Wikidatas 9,6–9,2 miljoner år passar inte med PBDB:s fynd (110,1–106,3) och ser ut som ett fel i Wikidata. Det värdet används inte.",
+    "en": "Wikidata’s 9.6–9.2 million years does not fit PBDB’s find (110.1–106.3) and looks like an error in Wikidata. That value is not used.",
+    "de": "Wikidatas 9,6–9,2 Millionen Jahre passt nicht zum Fund in der PBDB (110,1–106,3) und sieht nach einem Fehler in Wikidata aus. Dieser Wert wird nicht verwendet.",
+    "es": "Los 9,6–9,2 millones de años de Wikidata no encajan con el hallazgo de la PBDB (110,1–106,3) y parecen un error de Wikidata. Ese valor no se usa.",
+    "fr": "Les 9,6 à 9,2 millions d’années de Wikidata ne correspondent pas à la découverte de la PBDB (110,1–106,3) et ressemblent à une erreur dans Wikidata. Cette valeur n’est pas utilisée."
    }
   }
  }
