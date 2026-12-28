@@ -12,6 +12,8 @@ import { skapaOmradeEtikett } from './ui/omrade-etikett.js'; // ett tryck på et
 import { startaStartbild } from './amnen-start.js'; // lugn startbild tills besökaren rör något (k1, kombination A)
 
 const forstaMening = text => { const m = String(text ?? '').match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : String(text ?? ''); };
+/** Ikonen först på en rad i Meny: samma svg som i index.html (<use href="#i-…">), dold för skärmläsare. */
+const menyIkon = id => { const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), use = document.createElementNS(NS, 'use'); svg.setAttribute('class', 'icon'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false'); use.setAttribute('href', id); svg.append(use); return svg; };
 const el = (tag, klass, text) => { const n = document.createElement(tag); if (klass) n.className = klass; if (text !== undefined) n.textContent = text; return n; };
 
 const SMAL_K = 1.06, SMAL_KAM_Y = -0.3; // klotets marginal (förut 1,1) och kamerans y (förut -0,06) i smal, stående skärm
@@ -38,6 +40,7 @@ export async function createAmnenArk(app) {
     const host = document.getElementById('mg-help-body');
     if (host) {
       const b = el('button', 'chip-btn', ui('geo.switch.earth')); b.type = 'button'; b.id = 'btn-earth-history';
+      b.prepend(menyIkon('#i-glob')); // som de andra raderna i Meny (#5278)
       b.addEventListener('click', () => document.querySelector('#mode-switch button[data-domain="geologic"]')?.click());
       host.append(b);
     }
@@ -52,11 +55,11 @@ export async function createAmnenArk(app) {
   // Stor text i Inställningar (app.bigText, sparas som hg-stor-text) och blir en växlingsrad. Båda står i gruppen Om, före Inställningar.
   const omRader = document.getElementById('mg-about-body');
   if (omRader) {
-    const meny = (id, text) => { const b = el('button', 'chip-btn'); b.type = 'button'; b.id = id; b.textContent = text; return b; };
-    const sprak = meny('menu-lang', `${ui('lang.label')}: ${LANG_INFO.name}`);
+    const meny = (id, text, ikon) => { const b = el('button', 'chip-btn'); b.type = 'button'; b.id = id; b.append(menyIkon(ikon), text); return b; }; // ikon som de andra raderna i Meny (#5278)
+    const sprak = meny('menu-lang', `${ui('lang.label')}: ${LANG_INFO.name}`, '#i-sprak');
     sprak.setAttribute('aria-haspopup', 'true');
     sprak.addEventListener('click', () => document.getElementById('btn-lang')?.click()); // språklistan öppnas och tar fokus; Meny stängs av raden själv
-    const stor = meny('menu-big-text', ui('amne.bigText'));
+    const stor = meny('menu-big-text', ui('amne.bigText'), '#i-storre-text');
     stor.setAttribute('data-keep-open', ''); // valet syns direkt, menyn ligger kvar
     const synk = () => stor.setAttribute('aria-pressed', String(!!app.bigText?.pref));
     stor.addEventListener('click', () => { app.bigText?.setPref(!app.bigText.pref); synk(); });
