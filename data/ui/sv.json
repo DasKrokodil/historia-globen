@@ -2486,5 +2486,7 @@
   "amne.religions": "Religioner i ämnet",
   "amne.religionPlay": "Spela",
   "amne.religionPlayName": "Spela {name}",
-  "amne.religionsNote": "Bara en del av de religiösa händelserna är kopplade till en enskild religion än."
+  "amne.religionsNote": "Bara en del av de religiösa händelserna är kopplade till en enskild religion än.",
+  "amne.kartor": "Kartor",
+  "amne.stod": "Stöd sidan"
 }
