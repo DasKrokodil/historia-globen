@@ -125,7 +125,14 @@ export async function createAmnenArk(app) {
     const dit = narmasteAr(events, a.kategorier, ar);
     if (dit != null) { narmaste.hidden = false; narmaste.textContent = ui('amne.goNearest', { year: formatYear(dit) }); narmaste.dataset.ar = String(dit); }
   };
-  const ritaSnart = () => { if (!vantar) vantar = requestAnimationFrame(rita); };
+  // "Välj ett ämne" ligger ovanför Visste du?-kortet (DasKrokodils beslut efter granskningen 2026-12-28, C2): raden lyfts så högt som kortet eller fliken är
+  const ovan = () => {
+    let h = 0;
+    for (const el of [document.getElementById('funfact'), document.getElementById('ff-tab')]) if (el && !el.hidden && el.offsetParent) h = Math.max(h, el.getBoundingClientRect().height);
+    rad.style.setProperty('--ovan', h ? `${Math.round(h) + 12}px` : '0px');
+  };
+  if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(ovan); for (const id of ['funfact', 'ff-tab']) { const el = document.getElementById(id); if (el) ro.observe(el); } }
+  const ritaSnart = () => { if (!vantar) vantar = requestAnimationFrame(() => { rita(); ovan(); }); };
   timeline.addEventListener('change', ritaSnart);
   store.subscribe(({ type }) => { if (type === 'filters' || type === 'mode' || type === 'focus' || type === 'domain') ritaSnart(); });
 

@@ -6911,7 +6911,6 @@ body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot .revi
 @media (max-width: 760px) { .prova-note.prova-tyst .prova-figur-info:not(.oppen) { line-height: 44px; padding: 0; min-height: 44px; } } /* 44 px att trycka på */
 
 /* Granskning 2026-12-28, fynd 4: Visste du?-kortet låg cirka 6 px från "Välj ett ämne" på mobil; minst 16 px luft */
-@media (max-width: 760px) { body.prova-amnen .app:not(.lesson):not(.touring) :is(#funfact, .ff-tab) { margin-bottom: 12px; } }
 
 /* Granskning 2026-12-28, fynd 15: Presentationsläget gör faktatexten på korten större (sista bänken), inte bara knapparna */
 .presentation-mode :is(.funfact .ff-text, .detail p) { font-size: 20px; line-height: 1.45; }
@@ -6924,3 +6923,8 @@ body.prova-amnen .detail :is(button.detail-source-row, .detail-foot-sources) { d
 .amne-klar { flex: none; min-width: 44px; min-height: 44px; border: 1px solid var(--brass); border-radius: 50%; background: var(--night-2); color: var(--parchment); font: 400 20px/1 var(--f-body); cursor: pointer; }
 .amne-klar[hidden] { display: none; }
 .amne-klar:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* Beslut C2 (2026-12-28, "gör som rekommenderat"): "Välj ett ämne" ovanför Visste du?-kortet. Kortet och fliken står på tidsradens ovankant; ämnesraden lyfts
+   med kortets höjd (--ovan, satt i js/amnen-ark.js), så att den alltid ligger precis ovanför och aldrig klistrad mot kortet. */
+body.prova-amnen :is(#funfact, #ff-tab) { bottom: calc(var(--timebar-top, 104px) + 6px) !important; }
+body.prova-amnen .amne-rad { bottom: calc(var(--timebar-top, 104px) + 6px + var(--ovan, 0px)); }
