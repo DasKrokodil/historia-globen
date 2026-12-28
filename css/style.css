@@ -6954,6 +6954,14 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 .amne-post .amne-ant { grid-column: 3; grid-row: 1; }
 .amne-post .amne-sub { grid-column: 2 / span 2; grid-row: 2; }
 
+/* Mobilprov 2026-12-28 (2): fönster som låg över varandra på mobil. Spela ämnet har sin plats under sidhuvudet och lägger sig under korten; teckenförklaringen och
+   rutan Länder och landskap här / Följ viker när ett händelsekort, ett områdeskort eller Visste du?-kortet är öppet, och teckenförklaringen når aldrig ned till ämnesraden. */
+@media (max-width: 760px) {
+  body.prova-amnen .amnen-spela { z-index: calc(var(--z-kort, 30) - 1); }
+  body.prova-amnen :is(.religion-legend, .empire-legend) { max-height: 38dvh; overflow-y: auto; }
+  body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden]), #funfact:not([hidden]):not(.ff-s-closed)) :is(.religion-legend, .empire-legend, .places-here) { display: none; }
+  body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .amnen-spela { visibility: hidden; }
+}
 /* Ämnesbeskrivningen (#4572, 2026-12-28): en rad under pillret som säger vad det valda ämnet handlar om; på egen rad, bryts hellre än att täcka klotet */
 .amne-beskr { display: block; margin-bottom: 2px; color: var(--brass-light); overflow-wrap: anywhere; }
 .amne-beskr:empty { display: none; }
