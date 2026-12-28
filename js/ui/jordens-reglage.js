@@ -110,7 +110,14 @@ export class GeologicSlider {
       this.moreBtn.textContent = ui('geo.more');
       this.moreBtn.setAttribute('aria-controls', this.more.id);
       this.moreBtn.setAttribute('aria-expanded', 'false');
-      this.moreBtn.addEventListener('click', () => this.moreBtn.setAttribute('aria-expanded', String(root.classList.toggle('geo-more-open'))));
+      // Mer och Om kartan fäller ut innehåll i den rullande panelen: rulla så att det nya syns, annars hamnar Om kartan under kanten (#5260)
+      const visaNytt = () => this.more.scrollIntoView({ block: 'nearest' });
+      this.moreBtn.addEventListener('click', () => {
+        const open = root.classList.toggle('geo-more-open');
+        this.moreBtn.setAttribute('aria-expanded', String(open));
+        if (open) visaNytt();
+      });
+      this.about.addEventListener('toggle', () => { if (this.about.open) visaNytt(); });
       controls.append(this.moreBtn);
       this.about.firstChild.after(this.mark, this.mapNote, this.ends, this.overview.root);
       this.words = words && new GeologicWords(words); // "Vad betyder orden?": knappen står efter nivåerna, rutan överst

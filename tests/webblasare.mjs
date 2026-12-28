@@ -22782,6 +22782,33 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
+  // Jordens läge på telefon (#5260): Mer fäller ut raden och Om kartan rullas in i bild i stället för att hamna under panelens kant
+  await check('jordens läge: Mer och Om kartan rullas in i bild på telefon (#5260)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden#d=geologic&ma=100`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen Mer-rad';
+      await cp.waitForSelector('#geo-slider .geo-crumb', { timeout: T.step });
+      const mer = cp.locator('.geo-more-btn');
+      if (!(await mer.isVisible())) return 'bred skärm: Mer-knappen finns inte, allt ligger framme';
+      await mer.click({ timeout: T.step });
+      await cp.locator('.geo-about > summary').click({ timeout: T.step });
+      const lage = await cp.evaluate(() => {
+        const panel = document.querySelector('#geo-slider').getBoundingClientRect();
+        const sum = document.querySelector('.geo-about > summary').getBoundingClientRect();
+        return { panelBotten: panel.bottom, sumTop: sum.top, sumBottom: sum.bottom, vh: innerHeight, sida: document.documentElement.scrollWidth - innerWidth };
+      });
+      if (lage.sumTop < 0 || lage.sumBottom > lage.panelBotten + 1 || lage.sumBottom > lage.vh) throw new Error(`Om kartan ligger utanför bild: ${JSON.stringify(lage)}`);
+      if (lage.sida > 0) throw new Error(`sidled scroll: ${lage.sida} px`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'Om kartan syns hel i panelen efter Mer, utan sidled scroll';
+    } finally { await cp.close(); }
+  });
+
   // Turen Dinosaurernas tid (#4702): stegen och texterna läses ur turfilen; kortet, avläsningen och knapparna följer steget
   await check('jordens läge: turen Dinosaurernas tid går genom trias, jura och krita med spann och källor (#4702)', async () => {
     const cp = await context.newPage();
