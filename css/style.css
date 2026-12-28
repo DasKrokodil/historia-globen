@@ -6756,6 +6756,8 @@ body:has(#prova-relief) .places-here { top: 204px; }
 }
 /* ===== Ämnesarket och ämnesraden (#5055, storstädningen k1; bara med ?prova=amnen, klassen prova-amnen på body sätts av js/amnen-ark.js) =====
    Allt som k1 döljer göms här och finns kvar i koden och utan provläget. Raderna sist i filen, så att konflikterna med andra pull requests blir små. */
+body.prova-amnen :is(#btn-events, #btn-layers, #btn-themes, #btn-tour, #btn-intro, #btn-quote, #btn-share, #btn-support, #quote-strip, #borja-har, #track-ff,
+  #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, [data-group="map"]) { display: none !important; }
 body.prova-amnen :is(#btn-events, #btn-themes, #btn-tour, #btn-intro, #btn-quote, #btn-share, #quote-strip, #borja-har, #track-ff,
   #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, [data-group="map"], .step[data-step]) { display: none !important; }
 body.prova-amnen .more-menu .menu-group-btn, body.prova-amnen .more-menu .menu-label { display: none !important; }
@@ -6998,6 +7000,10 @@ body.prova-amnen .amne-kartor-lista[hidden] { display: none; }
 /* Ett fält vid Följ (#4572, tillsynens mobiltest): raden "Pausad vid … Nästa: …" göms när fokusfältet har Spela/Fortsätt, så att bara fältet och det aktuella kortet syns */
 body.prova-amnen .app.focusing:has(#focus-bar:not([hidden]) #focus-action:not([hidden])) #pause-note { display: none !important; }
 
+/* Stegknapparna −100 till +100 är tillbaka vid tidsreglaget i nya sidan (#4572, 2026-12-28: "Ja, tillbaka stegknapparna", #5159). Provläget medaljer göms dem (.prova-medaljer .step);
+   i nya sidan står de kvar. Hastighetsknappen (#btn-speed) är fortfarande dold. Samma knappar och samma kod som förut (js/ui/timeline.js, stepBtns). */
+body.prova-amnen .prova-medaljer .step[data-step] { display: inline-block; }
+body.prova-amnen.nya-start .prova-medaljer .step[data-step] { display: none; } /* startbilden (K1) är oförändrad: stegknapparna kommer vid första trycket, som de andra extrakontrollerna */
 /* Mobilprov 2026-12-28: ett utfällt Visste du?-kort ska aldrig ha något ovanpå sig. Ämnesraden göms när kortet är helt utfällt, och rutan Länder och landskap här / Följ viker när kortet är öppet. */
 body.prova-amnen:has(#funfact.ff-s-full:not([hidden])) .amne-rad { visibility: hidden; }
 body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { display: none; }
