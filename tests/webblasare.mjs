@@ -33056,6 +33056,57 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  // Nya sidan som standard (#5127): startbilden utan någon parameter. Ingen provruta, Välj ämne syns, Meny och Sök går att nå, och 400 px har ingen sidoscroll.
+  // Provar bara nya sidan; gamla läget (?vy=dagens) har sina egna kontroller (tests/gamla-ytor.json).
+  await check('Nya sidan (#5127): startbilden har inga provrutor, Välj ämne syns, Meny och Sök går att nå, 400 px har ingen sidoscroll och ?vy=dagens ger gamla läget', async () => {
+    const out = [];
+    for (const [width, height] of [[400, 800], [1400, 900]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: width < 800 });
+      try {
+        tp.setDefaultTimeout(T.step);
+        await tp.goto(`${BASE}?lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step }).catch(() => { throw new Error(`${width} px: Välj ämne syns inte vid start`); }); // ämnesvyn byggs strax efter laddningen
+        await tp.waitForTimeout(1200);
+        const lage = await tp.evaluate(() => ({
+          nya: document.body.classList.contains('prova-amnen'),
+          adress: location.search,
+          provrutor: [...document.querySelectorAll('.prova-note, [data-prova-ruta]')].filter(e => !e.classList.contains('prova-tyst') && e.getClientRects().length).length,
+          sida: document.documentElement.scrollWidth - innerWidth,
+          ark: !!document.querySelector('dialog.amne-ark[open]'),
+        }));
+        if (!lage.nya) throw new Error(`${width} px: nya sidan är inte standard (body saknar prova-amnen)`);
+        if (/prova=|vy=/.test(lage.adress)) throw new Error(`${width} px: startbilden har en parameter i adressen: ${lage.adress}`);
+        if (lage.provrutor) throw new Error(`${width} px: ${lage.provrutor} provruta(or) syns vid start`);
+        if (lage.ark) throw new Error(`${width} px: ämnesarket är öppet vid start`);
+        if (lage.sida > 0) throw new Error(`${width} px: sidoscroll ${lage.sida} px vid start`);
+        const valj = tp.locator('#amne-knapp');
+        if (!await valj.isVisible()) throw new Error(`${width} px: Välj ämne syns inte`);
+        if (!/Välj ett ämne/.test(await valj.textContent())) throw new Error(`${width} px: knappen heter "${(await valj.textContent()).trim()}"`);
+        // Sök och Meny går att nå med ett riktigt tryck, och Escape lämnar dem
+        await tp.locator('#btn-search').click();
+        await tp.locator('#focus-menu').waitFor({ state: 'visible' });
+        await tp.keyboard.press('Escape');
+        await tp.locator('#focus-menu').waitFor({ state: 'hidden' });
+        await tp.locator('#more-toggle').click();
+        await tp.waitForFunction(() => document.getElementById('more-toggle').getAttribute('aria-expanded') === 'true');
+        await tp.keyboard.press('Escape');
+        await tp.waitForFunction(() => document.getElementById('more-toggle').getAttribute('aria-expanded') !== 'true');
+        if (await tp.evaluate(() => document.documentElement.scrollWidth - innerWidth) > 0) throw new Error(`${width} px: sidoscroll efter Sök och Meny`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        // Det gamla läget finns kvar bakom ?vy=dagens (inget raderat): ingen ämnesvy, och Lager och stegknapparna finns
+        await tp.goto(`${BASE}?lang=sv&vy=dagens`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(1500);
+        const gamla = await tp.evaluate(() => ({ nya: document.body.classList.contains('prova-amnen'), steg: document.querySelectorAll('.timebar .controls .step').length, amne: !!document.getElementById('amne-knapp') }));
+        if (gamla.nya || gamla.amne) throw new Error(`${width} px: ?vy=dagens ger ändå nya sidan: ${JSON.stringify(gamla)}`);
+        if (!gamla.steg) throw new Error(`${width} px: ?vy=dagens har inga stegknappar`);
+        out.push(`${width} px: inga provrutor, Välj ämne, Sök och Meny; ?vy=dagens ger gamla läget`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   // Startbilden i nya sidan (storstädningen k1, kombination A): lugn start tills besökaren rör något. Marken (k1-startbild) i namnet lägger kontrollen i jobbet amnen.
   await check('Ämnesvyn (k1-startbild): startbilden har en mening, ett tydligt första val, högst 8 kontroller utanför kartan och inga noter eller lager; första trycket tar tillbaka resten; ?vy=dagens är oförändrad', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
