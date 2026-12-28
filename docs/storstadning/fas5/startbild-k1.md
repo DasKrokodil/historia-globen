@@ -67,3 +67,13 @@ Hastings med källa, Sök "Rom" och samtidighet (0 tryck, hemvyn) är inte omrä
 | Start 400 | ![](bilder/c2c3-fore-400.png) | ![](bilder/c2c3-efter-400.png) |
 | Start 1280 | ![](bilder/c2c3-fore-1280.png) | ![](bilder/c2c3-efter-1280.png) |
 | 1325, 400 | | ![](bilder/c2c3-efter-1325-400.png) |
+
+## C4 (beslut 2026-12-28, [beslutsfil](../../beslut/2026-12-28-amnesarket-en-rad-per-amne.md))
+
+Ämnesarket på 400 px: förut tre ämnen i bild och en lång lista med "Turer i ämnet (18)" och "Teman i ämnet (3)" mellan ämnena; nu alla nio rader (alla ämnen plus åtta) i bild utan scroll, en rad beskrivning per ämne. Sidoscroll ingen, konsolfel inga.
+
+| | Före | Efter |
+|---|---|---|
+| Ämnesarket 400 | ![](bilder/c4-fore-400.png) | ![](bilder/c4-efter-400.png) |
+| Pilen öppnad (Makt och riken) | | ![](bilder/c4-efter-oppen-400.png) |
+| Ämnesarket 1280 | | ![](bilder/c4-efter-1280.png) |

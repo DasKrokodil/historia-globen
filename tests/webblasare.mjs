@@ -32765,8 +32765,10 @@ async function run(browser, vp) {
       await ark.waitFor({ state: 'visible', timeout: T.step });
       const antal = await ark.locator('.amne-tur').count();
       if (antal !== 33) throw new Error(`arket har ${antal} turer som underrader, väntade 33`);
-      const krig = ark.locator('li:has([data-amne="krig"]) details[data-art="tur"]');
-      await krig.locator('summary').click();
+      const krigRad = ark.locator('li:has([data-amne="krig"])');
+      const krig = krigRad.locator('.amne-under'); // C4 (2026-12-28): turer och teman ligger bakom pilen vid raden
+      if (await krig.locator('.amne-tur').first().isVisible()) throw new Error('turerna under Krig syns innan pilen trycks');
+      await krigRad.locator('.amne-mer').click();
       if (!(await krig.locator('.amne-tur').first().isVisible())) throw new Error('turerna under Krig syns inte när raden är öppen');
       const scroll = await tp.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (scroll > 0) throw new Error(`sidscroll ${scroll} px med turerna öppna`);

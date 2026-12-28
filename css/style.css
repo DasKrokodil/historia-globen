@@ -6933,3 +6933,23 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
   body.prova-amnen .app:not(.lesson):not(.touring):not(.focusing):not(:has(.pause-note:not([hidden]))) { --ff-b: calc(var(--timebar-top, 104px) + 6px); }
   body.prova-amnen .app:not(.lesson):not(.touring):not(.focusing):not(:has(.pause-note:not([hidden]))) .ff-tab { bottom: calc(var(--timebar-top, 104px) + 6px); }
 }
+
+/* Beslut C4 (#4572, 2026-12-28): ämnesarket med en rad per ämne (namn, en rad beskrivning, antal); turer och teman bakom pilen vid raden. Tillägg sist. */
+.amne-post { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }
+.amne-post .amne-val { flex: 1 1 0; min-width: 0; width: auto; }
+.amne-post .amne-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+.amne-post.amne-har-mer .amne-val { flex: 1 1 0; }
+.amne-mer { flex: none; width: 44px; min-height: 52px; background: var(--night); border: 1px solid var(--line); border-radius: 10px; color: var(--brass); font: 400 24px/1 var(--f-body); cursor: pointer; transition: transform .15s; }
+.amne-mer:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.amne-post.amne-oppen .amne-mer { transform: rotate(90deg); }
+.amne-post:not(.amne-har-mer) .amne-val { margin-right: 50px; } /* samma bredd på alla rader, med eller utan pil */
+.amne-post .amne-under { flex: 0 0 100%; margin: 0; padding: 0 0 6px 12px; }
+.amne-post .amne-under[hidden] { display: none; }
+.amne-grupp-rubrik { margin: 6px 0 4px; font-size: var(--fs-1, 12px); letter-spacing: .04em; text-transform: uppercase; color: var(--brass); }
+/* Raden som rutnät: prickar | namn | siffra, och beskrivningen på en rad under namnet över hela bredden */
+.amne-post .amne-val { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 8px; row-gap: 2px; align-items: center; padding: 8px 10px; }
+.amne-post .amne-txt { display: contents; }
+.amne-post .amne-pr { grid-column: 1; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(2, 10px); gap: 3px; min-width: 0; align-self: center; }
+.amne-post .amne-namn { grid-column: 2; grid-row: 1; }
+.amne-post .amne-ant { grid-column: 3; grid-row: 1; }
+.amne-post .amne-sub { grid-column: 2 / span 2; grid-row: 2; }
