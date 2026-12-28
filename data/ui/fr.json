@@ -280,8 +280,8 @@
   "detail.label": "À propos de l’événement",
   "ff.card": "La carte « Le saviez-vous ? »",
   "ff.dragHint": "Voir plus",
-  "ff.minLabel": "Masquer la carte « Le saviez-vous ? »",
-  "ff.min": "Masquer",
+  "ff.minLabel": "Réduire la carte « Le saviez-vous ? »",
+  "ff.min": "Réduire",
   "ff.surprise": "Le saviez-vous ?",
   "ff.title": "Le saviez-vous ?",
   "ff.show": "Le saviez-vous ? {n} : afficher la carte",
@@ -2596,5 +2596,7 @@
   "lic.published": "publié",
   "lic.accordingTo": "selon",
   "lic.or": "ou",
-  "lic.and": "et"
+  "lic.and": "et",
+  "prova.figurer.stillKort": "Les figures sont des illustrations · plus",
+  "amne.clear": "Afficher tous les domaines"
 }

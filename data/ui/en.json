@@ -280,8 +280,8 @@
   "detail.label": "About the event",
   "ff.card": "The “Did you know?” card",
   "ff.dragHint": "Show more",
-  "ff.minLabel": "Hide the “Did you know?” card",
-  "ff.min": "Hide",
+  "ff.minLabel": "Collapse the “Did you know?” card",
+  "ff.min": "Collapse",
   "ff.surprise": "Did you know?",
   "ff.title": "Did you know?",
   "ff.start": "Compare events that happened at the same time.",
@@ -337,7 +337,7 @@
   "qr.orType": "Or type in the link:",
   "qr.tooLong": "The link is too long for a QR code. Type it in instead:",
   "restart.button": "Start over from the beginning",
-  "brand.tagline": "Drag through time and see what happened at the same time around the world.",
+  "brand.tagline": "Drag the timeline and see what happened at the same time around the world.",
   "restart.title": "Back to the starting year, the starting map position, the starting preset in Layers and all categories, as on a first visit. Language, Globe or Flat map and Settings stay as they are.",
   "restart.locked": "End the tour or lesson first, then you can reset the view.",
   "restart.done": "The view has been reset: starting year, starting map position, starting preset and all categories.",
@@ -2596,5 +2596,7 @@
   "lic.published": "published",
   "lic.accordingTo": "according to",
   "lic.or": "or",
-  "lic.and": "and"
+  "lic.and": "and",
+  "prova.figurer.stillKort": "The figures are illustrations · more",
+  "amne.clear": "Show all subjects"
 }

@@ -617,7 +617,12 @@ export class FunFacts {
       this.text.innerHTML = this.perspectiveHtml(f.perspective);
       // Källorna ligger i källregistret, som laddas vid första behov (#337): kortet ritas om när det har kommit
       needDetails([], { sources: true })?.then(() => { if (this.active[this.index] === f) this._show(); }).catch(err => console.error(err));
-    } else this.text.textContent = t(f.textLater && this.year > f.show[0] ? f.textLater : f.text);
+    } else {
+      let text = t(f.textLater && this.year > f.show[0] ? f.textLater : f.text);
+      // Krigskortet slutar med "Samtidigt i världen då:" och listan efter kolonet; när listan är dold (nya sidan, .ff-events) tas halvmeningen bort (fynd 13)
+      if (f.kind === 'war' && text.trimEnd().endsWith(':') && getComputedStyle(this.events).display === 'none') text = text.trimEnd().replace(/(^|\.\s+)[^.]*:$/, '$1').trim();
+      this.text.textContent = text;
+    }
     // Två till fyra händelser på en vanlig fun fact får dubbelspåret (#4222); krigskort, perspektiv och rikets berättelse behåller knapparna
     const ruler = !story && !f.kind && evs.length >= 2 && evs.length <= 4;
     this.events.classList.toggle('ff-ruler', ruler);
