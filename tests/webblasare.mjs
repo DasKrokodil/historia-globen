@@ -33006,6 +33006,33 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('Ämnesvyn (#4572): med ett valt ämne står bara ämnets figurer på globen, och Samtidigt: alla ämnen visar som förut', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=-2500');
+    try {
+      const cat = await tp.evaluate(async () => Object.fromEntries((await (await fetch('data/events.json')).json()).events.map(e => [e.id, e.category])));
+      const figurer = async () => {
+        await tp.waitForTimeout(2500);
+        return tp.evaluate(() => (document.getElementById('globe-canvas').dataset.stillaPunkter || '').split(' ').filter(Boolean).map(x => x.split(':')[0]));
+      };
+      await tp.waitForFunction(() => Number(document.getElementById('globe-canvas').dataset.stilla) > 0, null, { timeout: 30000 });
+      const alla = await figurer();
+      await tp.locator('#amne-knapp').dispatchEvent('click'); // knappen flyttar sig med kortet (lyft), så ett riktigt tryck väntar på stillhet
+      await tp.locator('#amne-ark [data-amne="ideer"]').click();
+      const ideer = await figurer();
+      if (!ideer.length || ideer.some(i => cat[i] !== 'kultur')) throw new Error(`figurer utanför ämnet Kultur och arkitektur: ${ideer.map(i => `${i}:${cat[i]}`).join(', ')}`);
+      await tp.locator('#amne-knapp').dispatchEvent('click'); // knappen flyttar sig med kortet (lyft), så ett riktigt tryck väntar på stillhet
+      await tp.locator('#amne-ark [data-amne="tro"]').click();
+      const tro = await figurer();
+      if (tro.some(i => cat[i] !== 'religion')) throw new Error(`figurer utanför ämnet Religion: ${tro.map(i => `${i}:${cat[i]}`).join(', ')}`);
+      await tp.locator('#amne-klar').click();
+      const igen = await figurer();
+      if (!igen.length || !igen.some(i => cat[i] !== 'kultur')) throw new Error('Samtidigt: alla ämnen visar inte figurer från flera ämnen');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `alla ${alla.length}, Kultur ${ideer.length}, Religion ${tro.length}, alla igen ${igen.length}`;
+    } finally { await tctx.close(); }
+  });
+
   await check('Ämnesvyn (#5123): hemvyn visar Visste du?-kortet med pyramiderna och mammutarna utan delad adress, men inte med en delad adress', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen');
