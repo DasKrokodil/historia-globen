@@ -7097,3 +7097,17 @@ body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { di
 }
 /* Statusraden under ämnespillret var lika bred som hela raden (768 px) och låg därmed över Visste du?-fliken och Överraska mig, som den stal tryck från (#5276): den är nu så bred som sin text. */
 .amne-status { align-self: flex-start; max-width: 100%; }
+
+/* Granskning 2026-12-28 (#5277): rubrikplattan slutade i en rak kant över klotet (1280 och 400 px). Plattan ligger nu i en bakgrund som tonas ut nedåt och åt höger (samma idé som #4207, "plattan tonas ut i stället för att sluta i en hård kant"); texterna har skugga. Bara i ämnesvyn. */
+body.prova-amnen .masthead { background: none; isolation: isolate; }
+body.prova-amnen .masthead::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: var(--r);
+  background: color-mix(in srgb, var(--night) 82%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 62%, transparent 100%), linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 62%, transparent 100%), linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+/* "Överraska mig" står på samma rad som Visste du?-fliken, till höger om den, på alla skärmar över 760 px (förut en fast höjd som låg över ämnespillret och teckenförklaringen, #5277) */
+@media (min-width: 761px) {
+  .app.prova-overraska #prova-slumpa-flik { left: calc(var(--prova-flik-x, var(--gut)) + var(--prova-flik, 130px) + 10px); bottom: calc(var(--timebar-top, 104px) + 6px); }
+}

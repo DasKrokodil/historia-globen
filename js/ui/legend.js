@@ -113,7 +113,8 @@ export class ReligionLegend {
       if (d && this.sect[d.dataset.sect] !== d.open) { this.sect[d.dataset.sect] = d.open; this.fitSoon(); }
     }, true);
     this.fit = this.fit.bind(this);
-    this.fitSoon = () => { cancelAnimationFrame(this._raf); this._raf = requestAnimationFrame(this.fit); };
+    // En andra mätning när rubrikplattan har satt sig: noten under årtalet fälls in och ut efter första mätningen, och förklaringen stod då kvar för högt (#5277)
+    this.fitSoon = () => { cancelAnimationFrame(this._raf); this._raf = requestAnimationFrame(this.fit); clearTimeout(this._sen); this._sen = setTimeout(this.fit, 700); };
     addEventListener('resize', this.fitSoon);
     // Samtidigt-kortet, faktarutan, panelen och fokusraden byter höjd och plats: förklaringen får det som blir över
     const ro = new ResizeObserver(this.fitSoon);
@@ -307,7 +308,7 @@ export class ReligionLegend {
     const tb = matchMedia(LOW_LANDSCAPE).matches ? document.querySelector('.timebar') : null; // i låg liggande yta slutar tidsraden 110 px upp, inte 150
     const nere = tb && tb.getClientRects().length ? Math.round(tb.getBoundingClientRect().top - 6) : innerHeight - 150;
     let limit = mast ? Math.min(nere, mast.getBoundingClientRect().top) : nere;
-    if (!lg.dataset.lowRight && matchMedia(LOW_LANDSCAPE).matches) limit = Math.min(limit, amneRadTop() - 2); // till vänster slutar listan där ämnesraden börjar (#5276)
+    if (!lg.dataset.lowRight) limit = Math.min(limit, amneRadTop() - 8); // till vänster slutar listan där ämnesraden (pillret, beskrivningen, statusraden) börjar (#5276, #5277)
     for (const el of document.querySelectorAll(OBSTACLES)) {
       if (el.hidden || getComputedStyle(el).display === 'none') continue;
       const r = el.getBoundingClientRect();
@@ -479,7 +480,8 @@ export class EmpireLegend {
       if (e.key === 'Escape') { e.stopPropagation(); this.onClose(); }
     });
     this.fit = this.fit.bind(this);
-    this.fitSoon = () => { cancelAnimationFrame(this._raf); this._raf = requestAnimationFrame(this.fit); };
+    // En andra mätning när rubrikplattan har satt sig: noten under årtalet fälls in och ut efter första mätningen, och förklaringen stod då kvar för högt (#5277)
+    this.fitSoon = () => { cancelAnimationFrame(this._raf); this._raf = requestAnimationFrame(this.fit); clearTimeout(this._sen); this._sen = setTimeout(this.fit, 700); };
     addEventListener('resize', this.fitSoon);
     const ro = new ResizeObserver(this.fitSoon);
     for (const el of document.querySelectorAll(OBSTACLES + ', .masthead')) ro.observe(el);
