@@ -2607,6 +2607,7 @@
   "amne.allNote": "Si no se elige ningún ámbito, se muestran todos. La cruz junto al botón del ámbito le devuelve aquí.",
   "help.s3t.amnen": "Elija una guerra, un imperio o una religión en Buscar. Los temas, selecciones de acontecimientos relacionados, están en Elegir un ámbito.",
   "amne.more": "Recorridos y temas: {name}",
+  "medal.hide": "Cerrar las medallas",
   "amne.religions": "Religiones del ámbito",
   "amne.religionPlay": "Reproducir",
   "amne.religionPlayName": "Reproducir {name}",

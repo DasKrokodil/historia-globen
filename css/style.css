@@ -6959,6 +6959,11 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
    lagren nås via Meny > Lager. Dolt med css, inget raderat; gamla läget (?vy=dagens) är som förut. */
 body.prova-amnen .just-nu { display: none !important; }
 body.prova-amnen #religion-legend[data-bara-tema] { display: none !important; }
+/* Medaljerna går att trycka bort (DasKrokodil, mobilprov 2026-12-28): × vid medaljraden, 44 px; medaljerna viker också för ämnesarket och områdeskorten (högst ett flytande föremål) */
+.prova-medalj-stang { position: absolute; right: 6px; top: -50px; min-width: 44px; min-height: 44px; border: 1px solid var(--brass); border-radius: 50%; background: var(--night-2); color: var(--parchment); font: 400 22px/1 var(--f-body); cursor: pointer; pointer-events: auto; }
+.prova-medalj-stang:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+body:has(dialog.amne-ark[open], #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .prova-medaljer-lager { display: none; }
+@media (min-width: 761px) { .prova-medalj-stang { top: 8px; } } /* på bred skärm ligger Meny där uppe; × står vid raden i stället */
 /* Kartor, Lager och Stöd sidan i Meny (#4572, 2026-12-28): Kartor fäller ut de fyra kartvalen under sig */
 body.prova-amnen .amne-kartor-knapp { display: flex; align-items: center; gap: 8px; }
 body.prova-amnen .amne-kartor-knapp .more-chev { margin-left: auto; }
