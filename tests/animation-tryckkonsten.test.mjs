@@ -12,7 +12,7 @@ const tr = las(m.track);
 const nar = id => tidForAr(tr.years, edtfSpan(byId[id])[0]); // som i serie.js: en händelse med dag tänds en bit in i året
 
 test('tryckkonsten: tio platser med händelsernas år, minst 1,1 s isär och inom kartans ram', () => {
-  assert.deepEqual(m.events.map(id => byId[id].start), [868, 1377, 1440, 1494, 1539, 1577, 1593, 1663, 1714, 1837]);
+  assert.deepEqual(m.events.map(id => byId[id].start), [868, 1377, 1450, 1494, 1539, 1577, 1593, 1663, 1714, 1837]);
   const tider = m.events.map(nar);
   for (let i = 1; i < tider.length; i++) assert.ok(tider[i] - tider[i - 1] >= 1100, m.events[i]);
   const [vast, syd, ost, nord] = tr.frame;
@@ -30,7 +30,7 @@ test('tryckkonsten: varje steg börjar inom 0,2 s från att platsen det handlar 
   assert.ok(tr.labels.filter(l => l.keep).length <= 5);
 });
 
-test('tryckkonsten: texten rangordnar inte och säger att det är ett urval, vad fyndplatsen är och att 1440 är en konvention', () => {
+test('tryckkonsten: texten rangordnar inte och säger att det är ett urval, vad fyndplatsen är och att Mainz anges omkring 1450', () => {
   for (const t of [m.caption, ...m.steps.map(s => s.text)]) { assert.doesNotMatch(t.sv, /först|störst|äldst|mest/i); assert.doesNotMatch(t.en, /\bfirst\b|largest|oldest|\bmost\b/i); }
-  assert.match(m.caption.sv, /urval/); assert.match(m.caption.sv, /fyndplatsen/); assert.match(m.caption.sv, /1440 en konvention/);
+  assert.match(m.caption.sv, /urval/); assert.match(m.caption.sv, /fyndplatsen/); assert.match(m.caption.sv, /Mainz anges omkring 1450/);
 });

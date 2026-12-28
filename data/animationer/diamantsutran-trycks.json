@@ -3,7 +3,7 @@
   "notes": "Serien om tryckkonsten. Plats och år kommer ur händelserna i data/events.json; years säger bara hur fort åren går. Definition: en plats tänds det år då ett tryck är daterat eller en tryckpress börjar arbeta där; det är inte alltid ortens första tryck. Diamantsutran hittades vid Dunhuang, var den trycktes är inte känt i händelsens källor. Utelämnat, bland annat: Tripitaka Koreana (tryckblock, finns i serien om buddhismens väg), Petruccis Odhecaton i Venedig 1501, Brestbibeln 1563, Bencao gangmu i Nanjing 1596, Riccis karta i Peking 1602 och Guadalupeberättelsen i Mexico City 1649, som är enskilda verk och inte valdes, för att ge plats åt fler delar av världen, och Agricolas ABC-bok 1543, där händelsens källor inte säger var den trycktes.",
   "view": "world",
   "frame": [-112, -14, 140, 62],
-  "years": [[1000, 868], [4000, 1377], [6800, 1440], [9600, 1494], [12400, 1539], [15200, 1577], [17400, 1593], [20000, 1663], [23000, 1714], [25600, 1837], [27000, 1837.9]],
+  "years": [[1000, 868], [4000, 1377], [6800, 1450], [9600, 1494], [12400, 1539], [15200, 1577], [17400, 1593], [20000, 1663], [23000, 1714], [25600, 1837], [27000, 1837.9]],
   "labels": [
     {"event": "diamantsutran-trycks", "name": {"sv": "Dunhuang", "en": "Dunhuang", "de": "Dunhuang", "es": "Dunhuang", "fr": "Dunhuang"}, "side": "west", "dy": -26, "keep": "wide"},
     {"event": "jikji", "name": {"sv": "Cheongju", "en": "Cheongju", "de": "Cheongju", "es": "Cheongju", "fr": "Cheongju"}, "side": "west", "dy": 14},
