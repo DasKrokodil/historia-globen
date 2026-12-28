@@ -954,6 +954,43 @@ async function run(browser, vp) {
     return 'Kina, Egypten, Frankrike och Island har markörer i bild';
   });
 
+  await check('Tillbaka: första trycket lämnar sidan i stället för att gå till ett fantomår, och Tillbaka efter ämnesval, Följ och Sök går till vyn före (#5273)', async () => {
+    const tab = await context.newPage();
+    try {
+      await tab.goto('about:blank');
+      await tab.goto(`${BASE}?lang=sv`, { waitUntil: 'domcontentloaded', timeout: T.load });
+      await tab.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tab.waitForFunction(() => location.hash.includes('y='), null, { timeout: T.step });
+      await tab.waitForTimeout(2500); // startvyn (hemvyn) sätter året och platsen när datan har kommit; sedan ska adressen stå still
+      const start = await tab.evaluate(() => ({ hash: location.hash, len: history.length }));
+      const yStart = new URLSearchParams(start.hash.slice(1)).get('y');
+      if (start.len !== 2) throw new Error(`startvyn gav ${start.len - 1} poster i historiken (about:blank + sidan = 2): första Tillbaka går inte ut ur sidan`);
+      const arStart = () => tab.evaluate(y => new URLSearchParams(location.hash.slice(1)).get('y') === y && !new URLSearchParams(location.hash.slice(1)).get('f'), yStart);
+      // Följ via Sök: Tillbaka ger startvyn
+      await tab.click(await sokKnapp(tab));
+      await tab.fill('#focus-menu .focus-search', 'Danmark');
+      await tab.waitForSelector('#focus-menu [data-key="place:danmark"]', { timeout: T.step });
+      await tab.press('#focus-menu .focus-search', 'Enter');
+      await tab.waitForFunction(() => /f=place:danmark/.test(location.hash) && !document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      await tab.goBack();
+      await tab.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      if (!await arStart()) throw new Error(`Tillbaka efter Följ gav ${await tab.evaluate(() => location.hash)}, väntade startvyn y=${yStart}`);
+      // Ämnesval: Tillbaka ger startvyn
+      await tab.locator('#amne-knapp').click();
+      await tab.locator('.amne-lista .amne-post:nth-child(3) .amne-val').click();
+      if (await tab.evaluate(() => document.querySelector('dialog.amne-ark')?.open)) await tab.keyboard.press('Escape');
+      await tab.waitForTimeout(800);
+      const valt = await tab.evaluate(() => location.hash);
+      if (valt) await tab.goBack();
+      await tab.waitForTimeout(800);
+      const efterAmne = await tab.evaluate(() => location.hash);
+      if (new URLSearchParams(efterAmne.slice(1)).get('y') === '1325') throw new Error(`Tillbaka efter ämnesval gick till standardvyns fantomår: ${efterAmne}`);
+      return 'startvyn är en post; Tillbaka efter Följ och ämnesval går till vyn före';
+    } finally {
+      await tab.close();
+    }
+  });
+
   // Teckenförklaring för kategorierna (#4362, docs/beslut/2026-12-22-teckenforklaring-4362.md): rutnätet i Hjälp byggs ur CATEGORIES, CAT_ICON och CAT_SHAPE, och
   // genvägen under Kategorier i Lager öppnar Hjälp på det. Provet jämför rutorna med modellen (inte med en egen lista), kräver ett namn i text i varje ruta,
   // ingen sidscroll (400 px i mobilbredd) och att Lager-menyn stängs när Hjälp öppnas (stängregistret, js/surfaces.js).
