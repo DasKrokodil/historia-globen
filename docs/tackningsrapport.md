@@ -30,11 +30,11 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | halsa | 150 |
 | katastrofer | 148 |
 | klimat | 79 |
-| krig | 661 |
+| krig | 663 |
 | kultur | 772 |
 | manniskan | 167 |
 | natur | 165 |
-| religion | 298 |
+| religion | 296 |
 | rymden | 113 |
 | sport | 122 |
 | upptackter | 131 |

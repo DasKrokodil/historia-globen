@@ -364,6 +364,13 @@ async function newTestContext(browser, opts) {
     return r.fulfill({ status: 200, contentType: typ, body: fs.readFileSync(fil) });
   });
   if (process.env.PROVLAGE !== 'av') await c.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: gammalYtaNu && process.env.VY !== 'dagens' ? PROVLAGE_AV : provlageKod() }));
+  // Växeln AMNEN_I_PRODUKTION (js/prova-uppflyttat.js, beslut 2026-12-28) gör att produktionsbygget (PROVLAGE = false) också visar nya sidan. Gamla ytor kör som
+  // produktionsbygget med växeln AV, alltså dagens sida, så de får den satt till false här; övriga kontroller berörs inte.
+  if (process.env.PROVLAGE !== 'av') await c.route(u => u.pathname.endsWith('/js/prova-uppflyttat.js'), async r => {
+    const svar = await r.fetch();
+    const kod = await svar.text();
+    return r.fulfill({ response: svar, body: gammalYtaNu && process.env.VY !== 'dagens' ? kod.replace(/^export const AMNEN_I_PRODUKTION = true;$/m, 'export const AMNEN_I_PRODUKTION = false;') : kod });
+  });
   // Förslagsformuläret laddar Cloudflare Turnstile när det öppnas. Provsidorna når inte Cloudflare på riktigt: widgeten fick 400 gång på gång och
   // de felen syntes i konsolkontrollen under alla kontroller som körde efteråt i samma kontext. Ingen kontroll prövar Turnstile självt (det görs i
   // tests/feedback.test.mjs), så alla provsidor får samma stub som de kontroller som öppnar formuläret redan hade.
@@ -32953,14 +32960,14 @@ async function run(browser, vp) {
       await tp.locator('#amne-ark [data-amne="krig"]').click();
       const bar = tp.locator('#amnen-spela');
       await bar.waitFor({ state: 'visible', timeout: T.step });
-      const knapp = bar.locator('button'), rad = bar.locator('.amnen-spela-rad');
+      const knapp = bar.locator('.amnen-spela-knapp'), rad = bar.locator('.amnen-spela-rad');
       const ar = () => tp.evaluate(() => document.getElementById('year-big').textContent.trim());
       const fore = await ar();
       if ((await knapp.innerText()).trim() !== 'Spela ämnet') throw new Error(`knappen heter "${await knapp.innerText()}", väntade Spela ämnet`);
       await tp.waitForTimeout(2500);
-      if (await ar() !== fore || (await rad.innerText()).trim() !== '') throw new Error('Spela ämnet startade av sig självt');
+      if (await ar() !== fore || !/^Börjar från 1 ?066$/.test((await rad.innerText()).trim().replace(/\u00a0/g, ' '))) throw new Error(`Spela ämnet startade av sig självt eller säger inte var det börjar: "${(await rad.innerText()).trim()}"`);
       await knapp.click();
-      await tp.waitForFunction(() => /^\d+ av \d+$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
+      await tp.waitForFunction(() => /^Spelar Krig och konflikter från 1.?066 · \d+ av \d+$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
       if ((await knapp.innerText()).trim() !== 'Pausa') throw new Error(`knappen heter "${await knapp.innerText()}" under uppspelning, väntade Pausa`);
       if (await tp.locator('#funfact:visible, #detail:visible').count() === 0) throw new Error('inget kort visades för första steget');
       await knapp.click();
@@ -32971,7 +32978,12 @@ async function run(browser, vp) {
       await knapp.click();
       if ((await knapp.innerText()).trim() !== 'Pausa') throw new Error('Fortsätt återupptog inte uppspelningen');
       if (errs.length) throw new Error(errs.join(' | '));
-      return `${stopp} → pausad → återupptagen`;
+      // Från början: hoppar till ämnets första händelse och spelar därifrån; raden säger var det börjar
+      await bar.locator('.amnen-spela-borja').click();
+      await tp.waitForFunction(() => /^Spelar Krig och konflikter från (.+) · 1 av \d+$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
+      const franAr = (await rad.innerText()).match(/från (.+) · 1 av/)[1];
+      if (franAr.replace(/\u00a0/g, ' ') === '1 066' || !franAr.replace(/\u00a0/g, ' ').startsWith((await ar()).replace(/\u00a0/g, ' '))) throw new Error(`Från början gick inte till ämnets första händelse: raden säger "${franAr}", årtalet är "${await ar()}"`);
+      return `${stopp} → pausad → återupptagen → från början (${franAr})`;
     } finally { await tctx.close(); }
   });
 
