@@ -1,6 +1,6 @@
 # Tidsresenärens illustrationer (#472)
 
-Bilderna i `images/resa/` är AI-genererade illustrationer. DasKrokodil skapade dem med Google Gemini 2026-12-23 och laddade upp originalen på grenen `Resa` (`images/incoming/`). De visar påhittade platser och figurer och får inte presenteras som historiska; spelsidan säger det längst ned. Ingen ensamrätt hävdas, och Googles villkor är inte lästa av en agent.
+Bilderna i `images/resa/` är AI-genererade illustrationer. DasKrokodil skapade dem med Google Gemini 2026-12-23 och laddade upp originalen på grenen `Resa` (`images/incoming/`). De visar påhittade platser och figurer och får inte presenteras som historiska; spelsidan säger det längst ned. **Licens (DasKrokodil 2026-12-28, #5135):** AI-genererade illustrationer (Google Gemini, 2026-12-23), skapade av DasKrokodil, CC BY 4.0. Att Googles användarvillkor för Gemini tillåter att resultatet ges ut under en öppen licens är DasKrokodils kontroll som kontoinnehavare; ingen agent har öppnat villkoren.
 
 Efterbehandling (2026-12-23): vit bakgrund gjord genomskinlig, Tick och souvenirerna delade i var sin fil, maskinens mellansteg sammansatta ur bilderna 3, 5 och 6, motorluckan i de trasiga stegen mörkad, allt sparat som WebP.
 
