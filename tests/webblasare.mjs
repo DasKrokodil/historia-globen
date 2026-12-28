@@ -22654,7 +22654,7 @@ async function run(browser, vp) {
       const steps = await cp.evaluate(async () => (await (await fetch('data/turer/jordens/dinosaurernas-tid.json')).json()).steps.map(s => ({ ma: s.ma, title: s.title.sv, text: s.text.sv, figures: (s.figures ?? []).map(f => f.form).join(' '), images: s.images?.length ?? 0, fact: !!s.fact })));
       const card = cp.locator('.geo-tour[data-tour="dinosaurernas-tid"]');
       const mer = cp.locator('.geo-more-btn');
-      await cp.locator('.geo-more-btn, .geo-tour-start').first().waitFor({ state: 'visible', timeout: T.step }); // på mobil ligger turknapparna bakom Mer
+      await cp.waitForFunction(() => [...document.querySelectorAll('.geo-more-btn, .geo-tour-start')].some(x => x.getClientRects().length > 0), null, { timeout: T.step }); // på mobil ligger turknapparna bakom Mer
       if (await mer.isVisible()) await mer.click();
       await cp.locator('.geo-tour-start[data-tour="dinosaurernas-tid"]').click({ timeout: T.step });
       for (const [i, s] of steps.entries()) {
