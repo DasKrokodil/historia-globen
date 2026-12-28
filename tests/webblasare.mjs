@@ -33842,6 +33842,47 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  // Vänsterkolumnen med ämne valt (#5277): text ligger inte på text (1280 och 400 px), och rubrikplattan slutar inte i en rak kant över klotet (plattans bakgrund tonas ut).
+  // Mäter getBoundingClientRect för varje par av synliga ytor (en yta och dess egna barn räknas inte). Marken (#5277) i namnet lägger kontrollen i jobbet amnen.
+  await check('Vänsterkolumnen med ämne valt (#5277): ämnespillret, beskrivningen, statusraden, teckenförklaringen, Spela och Överraska mig ligger inte över varandra på 1280 × 800 och 400 × 800, och rubrikplattan tonas ut', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
+    const out = [];
+    const ytor = ['.masthead', '#amnen-spela', '.religion-legend', '.amne-knapp', '.amne-beskr', '.amne-status', '#ff-tab', '#prova-slumpa-flik'];
+    const kors = tp => tp.evaluate(ytor => {
+      const syns = n => n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden' && getComputedStyle(n).display !== 'none' && n.getBoundingClientRect().width > 1 && n.getBoundingClientRect().height > 1;
+      const b = ytor.flatMap(s => [...document.querySelectorAll(s)].filter(syns).map(n => [s, n]));
+      const fel = [];
+      for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) {
+        const [a, n1] = b[i], [c, n2] = b[j];
+        if (n1.contains(n2) || n2.contains(n1)) continue;
+        const r = n1.getBoundingClientRect(), q = n2.getBoundingClientRect();
+        const dx = Math.min(r.right, q.right) - Math.max(r.left, q.left), dy = Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top);
+        if (dx > 1 && dy > 1) fel.push(`${a} [${[r.left, r.top, r.right, r.bottom].map(Math.round)}] ligger över ${c} [${[q.left, q.top, q.right, q.bottom].map(Math.round)}]`);
+      }
+      return { fel, legend: b.some(([s]) => s === '.religion-legend') };
+    }, ytor);
+    for (const [width, height] of [[1280, 800], [400, 800]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?ny=5277', '#y=1325', { hasTouch: width < 800 });
+      try {
+        await tp.locator('#amne-knapp').click();
+        await tp.locator('#amne-ark [data-amne="tro"]').click();
+        await tp.waitForTimeout(300);
+        if (await tp.evaluate(() => !!document.querySelector('dialog.amne-ark[open]'))) await tp.keyboard.press('Escape');
+        if (await tp.locator('#ff-min').isVisible()) await tp.locator('#ff-min').click(); // kortet hopfällt, så att teckenförklaringen syns
+        await tp.waitForTimeout(2500); // förklaringen mäts om när rubrikplattan har satt sig
+        let sett = false; const fel = [];
+        for (let k = 0; k < 5 && !fel.length; k++) { const m = await kors(tp); sett = sett || m.legend; fel.push(...m.fel); await tp.waitForTimeout(100); }
+        if (!sett) throw new Error(`${width} px: teckenförklaringen syntes aldrig, så kontrollen mätte inte det den ska`);
+        if (fel.length) throw new Error(`${width} px: ${fel.join(' | ')}`);
+        const tona = await tp.evaluate(() => { const cs = getComputedStyle(document.querySelector('.masthead'), '::before'); return { bild: cs.maskImage || cs.webkitMaskImage || 'none', bak: getComputedStyle(document.querySelector('.masthead')).backgroundColor }; });
+        if (!/gradient/.test(tona.bild)) throw new Error(`${width} px: rubrikplattan tonas inte ut (mask ${tona.bild})`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} px: inga ytor över varandra, plattan tonas ut`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   // Språkvyn som helskärmsscen från temat Språk och skrift (#5229, steg 1). Marken (sprakscen) i namnet lägger kontrollen i jobbet amnen.
   await check('Språkvyn från temat (sprakscen): raden Se språken öppnar nattklotet som helskärm med märke, Lämna på minst 44 px, fokus in och tillbaka, utan medaljer och andra fönster, med listan och teckenförklaringen bakom ?; Escape stänger; ?vy=dagens har ingen rad', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
