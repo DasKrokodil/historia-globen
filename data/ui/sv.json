@@ -2475,5 +2475,7 @@
   "prova.figurer.stillKort": "Figurerna är illustrationer · mer",
   "amne.clear": "Visa alla ämnen",
   "amne.more": "Turer och teman: {name}",
-  "amne.allNote": "Är inget ämne valt visas alla ämnen. Krysset bredvid ämnesknappen tar dig tillbaka hit."
+  "amne.allNote": "Är inget ämne valt visas alla ämnen. Krysset bredvid ämnesknappen tar dig tillbaka hit.",
+  "help.s3t.amnen": "Välj ett krig, ett rike eller en religion under Sök. Teman, urval av händelser som hör ihop, finns under Välj ett ämne.",
+  "amne.more": "Turer och teman: {name}"
 }
