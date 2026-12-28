@@ -33757,6 +33757,69 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  // Liggande telefon (#5276, del av #5171): med ett ämne valt ska inga av de flytande ytorna ligga över varandra på 800 × 380 och 844 × 390, och språkvyn ska ge klotet minst 200 px.
+  // Mäter getBoundingClientRect för varje par av synliga ytor. Marken (#5276) i namnet lägger kontrollen i jobbet amnen.
+  await check('Liggande telefon (#5276): med ämne valt ligger ämnesraden, teckenförklaringen, Spela, Överraska mig och rubriken inte över varandra, och språkvyn ger klotet minst 200 px (800 × 380, 844 × 390)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv liggande telefon)';
+    const out = [];
+    const ytor = ['.masthead', '.top-actions', '#amnen-spela', '.religion-legend', '.amne-knapp', '.amne-status', '#ff-tab', '#funfact', '#prova-slumpa-flik'];
+    const kors = tp => tp.evaluate(ytor => {
+      const syns = n => n && n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden' && getComputedStyle(n).display !== 'none';
+      const b = ytor.flatMap(s => [...document.querySelectorAll(s)].filter(syns).map(n => [s, n.getBoundingClientRect()]));
+      const fel = [];
+      for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) {
+        const [a, r] = b[i], [c, q] = b[j];
+        const dx = Math.min(r.right, q.right) - Math.max(r.left, q.left), dy = Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top);
+        if (dx > 1 && dy > 1) fel.push(`${a} [${[r.left, r.top, r.right, r.bottom].map(Math.round)}] ligger över ${c} [${[q.left, q.top, q.right, q.bottom].map(Math.round)}]`);
+      }
+      return { fel, legend: b.some(([s]) => s === '.religion-legend') };
+    }, ytor);
+    for (const [width, height] of [[800, 380], [844, 390]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?ny=5276', '#y=1325', { hasTouch: true });
+      try {
+        for (const id of ['tro', 'krig']) {
+          await tp.locator('#amne-knapp').click();
+          await tp.locator(`#amne-ark [data-amne="${id}"]`).click();
+          await tp.waitForTimeout(300);
+          if (await tp.evaluate(() => !!document.querySelector('dialog.amne-ark[open]'))) await tp.keyboard.press('Escape');
+          // Visste du?-kortet fälls ut av sig självt och gömmer då teckenförklaringen: mät först med kortet hopfällt (då syns förklaringen), sedan med kortet utfällt
+          for (const lage of ['hopfällt', 'utfällt']) {
+            if (lage === 'hopfällt') { if (await tp.locator('#ff-min').isVisible()) await tp.locator('#ff-min').click(); }
+            else if (await tp.locator('#ff-tab').isVisible()) await tp.locator('#ff-tab').click();
+            await tp.waitForTimeout(700);
+            let sett = false; const fel = [];
+            for (let k = 0; k < 6 && !fel.length; k++) { const m = await kors(tp); sett = sett || m.legend; fel.push(...m.fel); await tp.waitForTimeout(100); }
+            if (id === 'tro' && lage === 'hopfällt' && !sett) throw new Error(`${width} × ${height}: teckenförklaringen syntes aldrig, så kontrollen mätte inte det den ska`);
+            if (fel.length) throw new Error(`${width} × ${height}, ämnet ${id}, kortet ${lage}: ${fel.join(' | ')}`);
+          }
+        }
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} × ${height}: ytorna ligger fritt`);
+      } finally { await tctx.close(); }
+    }
+    const { tp, tctx, errs } = await amnenSida({ width: 800, height: 380 }, '?prova=amnen&k1=1', '#y=-1200&f=theme:sprak-skrift', { hasTouch: true });
+    try {
+      await tp.locator('[data-se-spraken]').click();
+      await tp.locator('#prova-sprak[open]').waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(900);
+      const m = await tp.evaluate(() => {
+        const r = s => document.querySelector(s).getBoundingClientRect();
+        const ram = r('.prova-sprak-ram'), tid = r('.prova-sprak-tid'), huvud = r('#prova-sprak header');
+        const skylt = [...document.querySelectorAll('.prova-sprak-skylt')].filter(n => n.getClientRects().length && n.textContent.trim()).map(n => n.getBoundingClientRect()).filter(b => b.left > 0 && b.width > 0);
+        return { ramH: Math.round(ram.height), ramBottom: Math.round(ram.bottom), tidTop: Math.round(tid.top), tidBottom: Math.round(tid.bottom), huvudRight: Math.round(huvud.right), ramLeft: Math.round(ram.left), vh: innerHeight,
+          skyltarUtanfor: skylt.filter(b => b.left < ram.left - 1 || b.right > ram.right + 1 || b.top < ram.top - 1 || b.bottom > ram.bottom + 1).length };
+      });
+      if (m.ramH < 200) throw new Error(`språkvyn 800 × 380: klotet får bara ${m.ramH} px höjd`);
+      if (m.ramBottom > m.tidTop + 1) throw new Error(`språkvyn: klotets ruta (slut ${m.ramBottom}) går in under tidsraden (start ${m.tidTop})`);
+      if (m.tidBottom > m.vh + 1) throw new Error(`språkvyn: tidsraden slutar ${m.tidBottom}, utanför fönstret (${m.vh})`);
+      if (m.huvudRight > m.ramLeft + 1) throw new Error(`språkvyn: rubrikdelen (till ${m.huvudRight}) går in i klotets ruta (från ${m.ramLeft})`);
+      if (m.skyltarUtanfor) throw new Error(`språkvyn: ${m.skyltarUtanfor} språknamn ligger utanför klotets ruta`);
+      if (errs.length) throw new Error(errs.join(' | '));
+      out.push(`språkvyn 800 × 380: klotet ${m.ramH} px högt, tidsraden i bild`);
+    } finally { await tctx.close(); }
+    return out.join('; ');
+  });
+
   // Språkvyn som helskärmsscen från temat Språk och skrift (#5229, steg 1). Marken (sprakscen) i namnet lägger kontrollen i jobbet amnen.
   await check('Språkvyn från temat (sprakscen): raden Se språken öppnar nattklotet som helskärm med märke, Lämna på minst 44 px, fokus in och tillbaka, utan medaljer och andra fönster, med listan och teckenförklaringen bakom ?; Escape stänger; ?vy=dagens har ingen rad', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';

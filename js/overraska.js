@@ -107,9 +107,14 @@ export async function createOverraska(app, { gissa = false, baraGissa = gissa, i
   /** Knappen bredvid fliken följer flikens läge. */
   function placeraVidFlik() {
     vidFlik.hidden = tab.hidden;
-    if (!tab.hidden) vidFlik.style.setProperty('--prova-flik', `${tab.offsetWidth}px`);
+    if (!tab.hidden) {
+      vidFlik.style.setProperty('--prova-flik', `${tab.offsetWidth}px`);
+      const x = tab.getBoundingClientRect().left;
+      if (x > 0) vidFlik.style.setProperty('--prova-flik-x', `${Math.round(x)}px`); // fliken står inte alltid längst till vänster (liggande telefon, #5276)
+    }
   }
   ff.onShown = rita;
+  addEventListener('resize', placeraVidFlik);
   ff.onSynced = () => { forklaring.hidden = !Number(root.dataset.dashed); placeraVidFlik(); };
   ff.linkAll = f => f.id === kort;
 
