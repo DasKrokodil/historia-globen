@@ -372,6 +372,32 @@ test('en region räknas som sitt land: det ett annat land listar hör inte dit (
   assert.ok(idsIn('monaco').has('monacos-forsta-grand-prix-1929') && idsIn('lazio').has('caesar-mordas'));
 });
 
+test('en delstat eller prefektur räknas också som sitt land: det ett annat land listar hör inte dit (#4786)', () => {
+  const ev = (id, start, lon, lat) => ({ id, start, _lon: lon, _lat: lat });
+  const sq = (id, type, w, s, e, n, extra = {}) => ({ ...square(id, w, s, e, n), type, ...extra });
+  const liten = sq('liten', 'country', 4, 4, 5, 5, { includeEvents: ['i-liten'] }), land = sq('land', 'country', 0, 0, 10, 10);
+  const parts = ['state', 'prefecture', 'province', 'city'].map(type => sq(type, type, 3, 3, 8, 8, { partOf: 'land' }));
+  const lsk = sq('lsk', 'landskap', 3, 3, 8, 8, { partOf: 'land' });
+  linkIncludeEvents([liten, land, ...parts, lsk]);
+  const list = [ev('i-liten', 1, 5.01, 4.5), ev('annan', 2, 6, 6)];
+  for (const p of parts) assert.deepEqual(placeEvents(p, list).map(e => e.id), ['annan'], `${p.type} räknar inte det ett annat land listar`);
+  assert.equal(lsk._claimedElsewhere, undefined, 'landskap har egen regel (#1847) och påverkas inte');
+  assert.equal(idsIn('nordrhein-westfalen').has('moresnet-blir-belgiskt'), false, 'Kelmis räknas till Belgien, inte till Nordrhein-Westfalen');
+});
+
+test('en regions händelser ingår alltid i dess land (#4786)', () => {
+  const lacks = [];
+  for (const p of real.filter(q => q.partOf && place(q.partOf)?.boundary?.geometry && q.boundary?.geometry)) {
+    const country = idsIn(p.partOf);
+    for (const id of idsIn(p.id)) if (!country.has(id)) lacks.push(`${id} (${p.id}, saknas i ${p.partOf})`);
+  }
+  assert.deepEqual(lacks, []);
+  for (const [id, land] of [['slaget-vid-egadiska-oarna', 'italien'], ['batavia-forliser', 'australien'], ['obsidian-fran-kozushima', 'japan'], ['nasafjall-silvergruva-1635', 'sverige']]) {
+    assert.ok(idsIn(land).has(id), `${id} saknas i ${land}`);
+  }
+  assert.equal(idsIn('norge').has('nasafjall-silvergruva-1635'), false, 'Nasafjäll ligger i Sverige (Arjeplog) och räknas inte till Norge');
+});
+
 test('Donausträckan på Serbiens kort och Kroatiens grannpolygon delar Cliopatrias linje (#1836)', () => {
   const serbien = place('serbien');
   const kroatien = serbien.boundary.neighbours.find(n => n.ne === '191');

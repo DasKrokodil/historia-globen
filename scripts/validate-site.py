@@ -2029,9 +2029,11 @@ if places_doc is not None and 'platser' not in SKIP:
         listed = set(listed)
         # Som linkIncludeEvents i js/place-geo.js: händelser som ett annat land (som får visas) listar räknas inte till det här landet
         # En region räknas som sitt land (#4768)
-        own_id = pl.get('partOf') if pl.get('type') == 'region' else pl.get('id')
+        # och det gör varje del av ett land med partOf (delstat, prefektur, provins …, #4786), utom landskap
+        part = bool(pl.get('partOf')) and pl.get('type') not in ('country', 'landskap')
+        own_id = pl.get('partOf') if part else pl.get('id')
         claimed = {eid for q in places_doc.get('places', []) if q.get('id') != own_id and q.get('type') == 'country' and q.get('review') in VISIBLE
-                   for eid in q.get('includeEvents', [])} if own_id and pl.get('type') in ('country', 'region') else set()
+                   for eid in q.get('includeEvents', [])} if own_id and (pl.get('type') == 'country' or part) else set()
         # Som _siblings i js/place-geo.js (#1847): ett landskaps syskon är de andra landskapen med samma partOf; land i ett syskon tas inte via marginalen
         sib_polys = []
         for q in (places_doc.get('places', []) if pl.get('type') == 'landskap' else []):
