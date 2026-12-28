@@ -78,26 +78,46 @@ export async function createAmnenArk(app) {
   document.body.append(ark);
 
   const rader = new Map(); // ämnes-id (eller 'alla') → knappen
-  const rad1 = (id, namn, sub, antalText, dot) => {
+  const rad1 = (id, namn, sub, antalText, dot, antalN) => {
     const li = el('li', 'amne-post');
     const b = el('button', 'amne-val'); b.type = 'button'; b.dataset.amne = id;
     b.innerHTML = `<span class="amne-pr">${dot}</span><span class="amne-txt"><span class="amne-namn"></span><span class="amne-sub"></span></span><span class="amne-ant"></span>`;
-    b.querySelector('.amne-namn').textContent = namn; b.querySelector('.amne-sub').textContent = sub; b.querySelector('.amne-ant').textContent = antalText;
+    b.querySelector('.amne-namn').textContent = namn; b.querySelector('.amne-sub').textContent = sub; { // siffran syns ensam (arkets rad säger vad den är); hela texten ("908 händelser") finns för skärmläsare
+      const ant = b.querySelector('.amne-ant'); const synlig = el('span', null, String(antalN)); synlig.setAttribute('aria-hidden', 'true');
+      ant.append(synlig, el('span', 'sr-only', antalText));
+    }
     li.append(b); lista.append(li); rader.set(id, b);
     return li;
   };
-  rad1('alla', ui('amne.all'), ui('amne.allSub'), String(events.length), '');
-  for (const a of amnen) rad1(a.id, namnAv(a), t(a.beskrivning), pluralUi('amne.count', antal.get(a.id)), prickar(a));
+  rad1('alla', ui('amne.all'), ui('amne.allSub'), String(events.length), '', events.length);
+  for (const a of amnen) rad1(a.id, namnAv(a), t(a.beskrivning), pluralUi('amne.count', antal.get(a.id)), prickar(a), antal.get(a.id));
 
   // Underrader: de gamla temana (data/teman.json) under det ämne de mest hör till, och turerna under det ämne data/amnen.json listar dem i (fältet turer;
   // titlarna kommer ur turregistret som redan är laddat, ingen turfil läses). Inget raderas.
+  // C4 (#4572, 2026-12-28): turer och teman ligger bakom ett tryck på pilen vid raden (ingen sammanfattning mellan ämnena); pilen finns bara när ämnet har något
   const underrad = (amneId, art, text, klass, id, namn) => {
     const li = rader.get(amneId)?.closest('li');
     if (!li) return;
-    let d = li.querySelector(`details[data-art="${art}"]`);
-    if (!d) { d = el('details', 'amne-under'); d.dataset.art = art; d.append(el('summary')); d.append(el('ul', 'amne-under-lista')); li.append(d); }
-    const u = el('li'); const b = el('button', klass, namn); b.type = 'button'; b.dataset[art] = id; u.append(b); d.querySelector('ul').append(u);
-    d.querySelector('summary').textContent = `${text} (${d.querySelectorAll('li').length})`;
+    let under = li.querySelector('.amne-under');
+    if (!under) {
+      under = el('div', 'amne-under'); under.hidden = true; under.id = `amne-under-${amneId}`;
+      const mer = el('button', 'amne-mer', '›'); mer.type = 'button';
+      const rubrikNamn = rader.get(amneId).querySelector('.amne-namn').textContent;
+      mer.setAttribute('aria-label', ui('amne.more', { name: rubrikNamn })); mer.title = ui('amne.more', { name: rubrikNamn });
+      mer.setAttribute('aria-expanded', 'false'); mer.setAttribute('aria-controls', under.id);
+      mer.addEventListener('click', () => { const oppet = under.hidden; under.hidden = !oppet; mer.setAttribute('aria-expanded', String(oppet)); li.classList.toggle('amne-oppen', oppet); });
+      li.querySelector('.amne-val').after(mer);
+      li.classList.add('amne-har-mer');
+      li.append(under);
+    }
+    let grupp = under.querySelector(`[data-art="${art}"]`);
+    if (!grupp) {
+      grupp = el('div', 'amne-grupp'); grupp.dataset.art = art;
+      grupp.append(el('p', 'amne-grupp-rubrik', text), el('ul', 'amne-under-lista'));
+      if (art === 'tur') under.prepend(grupp); else under.append(grupp); // turer före teman
+    }
+    const u = el('li'); const b = el('button', klass, namn); b.type = 'button'; b.dataset[art] = id; u.append(b); grupp.querySelector('ul').append(u);
+    grupp.querySelector('.amne-grupp-rubrik').textContent = `${text} (${grupp.querySelectorAll('li').length})`;
   };
   loadThemes().then(teman => {
     for (const th of teman) underrad(amneForTema(th, data.byId, amnen), 'tema', ui('amne.themes'), 'amne-tema', th.id, t(th.name));

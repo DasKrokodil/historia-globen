@@ -2522,7 +2522,7 @@
   "amne.all": "At the same time: all subjects",
   "amne.allSub": "All events, all subjects",
   "amne.sheetTitle": "Choose a subject",
-  "amne.sheetNote": "The number shows how many events are in the data. Every event has a source: open an event and press Sources.",
+  "amne.sheetNote": "The number is how many events there are. Every one has a source.",
   "amne.count": [
     "{n} event",
     "{n} events"
@@ -2598,5 +2598,6 @@
   "lic.or": "or",
   "lic.and": "and",
   "prova.figurer.stillKort": "The figures are illustrations · more",
-  "amne.clear": "Show all subjects"
+  "amne.clear": "Show all subjects",
+  "amne.more": "Tours and themes: {name}"
 }

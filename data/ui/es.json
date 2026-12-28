@@ -2522,7 +2522,7 @@
   "amne.all": "Al mismo tiempo: todos los ámbitos",
   "amne.allSub": "Todos los acontecimientos, todos los ámbitos",
   "amne.sheetTitle": "Elegir un ámbito",
-  "amne.sheetNote": "La cifra es el número de acontecimientos en los datos. Cada acontecimiento tiene una fuente; abra uno y pulse Fuentes.",
+  "amne.sheetNote": "La cifra es el número de acontecimientos. Todos tienen fuente.",
   "amne.count": [
     "{n} acontecimiento",
     "{n} acontecimientos"
@@ -2598,5 +2598,6 @@
   "lic.or": "o",
   "lic.and": "y",
   "prova.figurer.stillKort": "Las figuras son ilustraciones · más",
-  "amne.clear": "Mostrar todos los ámbitos"
+  "amne.clear": "Mostrar todos los ámbitos",
+  "amne.more": "Recorridos y temas: {name}"
 }
