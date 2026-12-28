@@ -97,6 +97,8 @@ export function createJumpBack(app, { schedule = setTimeout, cancel = clearTimeo
   }, true);
   timeline.addEventListener('change', () => { if (!changing && !sticky) { held = null; clear(); } });
   timeline.addEventListener('playstate', () => { if (timeline.playing && !sticky) clear(); });
-  window.addEventListener('popstate', clear);
+  // Bakåt i historiken rensar raden, utom när popstate är markeringen som js/controllers/back.js själv tog bort när en yta stängdes (#5074):
+  // den lyssnaren körs efter denna, så frågan ställs först när alla popstate-lyssnare är klara.
+  window.addEventListener('popstate', () => setTimeout(() => { if (!app.back?.ownPop) clear(); }, 0));
   return { run, offer, clear, clearSticky };
 }
