@@ -8,8 +8,10 @@ import { ui, LANG_INFO } from './i18n.js';
 import { say } from './ui/status.js';
 import { parseAmnen, aktivtAmne, tillampaAmne, styrdaLager, antalPerAmne } from './amnen.js'; // spår 2A (#5054): datan och härledningen
 import { amneForTema, narmasteAr, iAmnetNara } from './amnen-ark-rules.js';
+import { PROVLAGE } from './prova-bygge.js';
 import { startaStartbild } from './amnen-start.js'; // lugn startbild tills besökaren rör något (k1, kombination A)
 
+const forstaMening = text => { const m = String(text ?? '').match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : String(text ?? ''); };
 const el = (tag, klass, text) => { const n = document.createElement(tag); if (klass) n.className = klass; if (text !== undefined) n.textContent = text; return n; };
 
 const SMAL_K = 1.06, SMAL_KAM_Y = -0.3; // klotets marginal (förut 1,1) och kamerans y (förut -0,06) i smal, stående skärm
@@ -29,6 +31,16 @@ export async function createAmnenArk(app) {
   const allaKategorier = () => { const f = new Set(store.state.filters); return f.size === alla.size && [...alla].every(k => f.has(k)); };
 
   document.body.classList.add('prova-amnen');
+  // Jordens historia (Pangea, dinosaurier) är bara i dev-bygget och bara med ?prova=jorden (geologicAllowed). I nya sidan finns lägesväxlaren inte förrän läget är på,
+  // så en rad i Meny öppnar det (mobilprov 2026-12-28, punkt 3). Produktionsbygget får ingen rad (PROVLAGE=false) och är oförändrat. Texten är den befintliga geo.switch.earth.
+  if (PROVLAGE && !new URLSearchParams(location.search).getAll('prova').join(',').split(',').includes('jorden')) {
+    const host = document.getElementById('mg-help-body');
+    if (host) {
+      const b = el('button', 'chip-btn', ui('geo.switch.earth')); b.type = 'button'; b.id = 'btn-earth-history';
+      b.addEventListener('click', () => { const q = new URLSearchParams(location.search); q.set('prova', 'jorden'); location.href = `${location.pathname}?${q}`; });
+      host.append(b);
+    }
+  }
   // Hjälpen säger var Teman finns: i nya sidan under Välj ett ämne (Meny har ingen gruppen Visa där; granskningen 2026-12-28, fynd 18)
   { const h = document.querySelector('[data-i18n="help.s3t"]'); if (h) h.textContent = ui('help.s3t.amnen'); }
   app.avslutaStart = startaStartbild(document.body, document);
@@ -62,7 +74,9 @@ export async function createAmnenArk(app) {
   const status = el('p', 'amne-status'); status.id = 'amne-status'; status.setAttribute('role', 'status');
   const nara = el('span', 'amne-nara'); nara.id = 'amne-nara';
   const narmaste = el('button', 'link-btn amne-narmaste'); narmaste.type = 'button'; narmaste.id = 'amne-narmaste'; narmaste.hidden = true;
-  status.append(nara, narmaste);
+  // Vad ämnet handlar om (DasKrokodil 2026-12-28: "står inget om vad ämnet handlar om"): beskrivningen ur data/amnen.json på en rad under pillret
+  const beskr = el('span', 'amne-beskr'); beskr.id = 'amne-beskr';
+  status.append(beskr, nara, narmaste);
   // × bredvid pillret när ett ämne är valt: släpper ämnet (granskningen 2026-12-28, fynd 21)
   const hel = el('div', 'amne-hel');
   const klar = el('button', 'amne-klar', '×'); klar.type = 'button'; klar.id = 'amne-klar'; klar.hidden = true; klar.setAttribute('aria-label', ui('amne.clear')); klar.title = ui('amne.clear');
@@ -74,7 +88,7 @@ export async function createAmnenArk(app) {
   const ark = el('dialog', 'amne-ark'); ark.id = 'amne-ark'; ark.setAttribute('aria-labelledby', 'amne-ark-rubrik');
   const rubrik = el('h2', 'amne-ark-rubrik', ui('amne.sheetTitle')); rubrik.id = 'amne-ark-rubrik';
   const stang = el('button', 'amne-ark-stang', '×'); stang.type = 'button'; stang.setAttribute('aria-label', ui('common.close'));
-  const nota = el('p', 'amne-ark-nota', ui('amne.sheetNote'));
+  const nota = el('p', 'amne-ark-nota', `${ui('amne.sheetNote')} ${ui('amne.allNote')}`); // och vad inget valt ämne betyder (mobilprov 2026-12-28, punkt 4)
   const lista = el('ul', 'amne-lista'); lista.setAttribute('role', 'list');
   ark.append(stang, rubrik, nota, lista);
   document.body.append(ark);
@@ -130,8 +144,28 @@ export async function createAmnenArk(app) {
     const u = el('li'); const b = el('button', klass, namn); b.type = 'button'; b.dataset[art] = id; u.append(b); grupp.querySelector('ul').append(u);
     grupp.querySelector('.amne-grupp-rubrik').textContent = `${text} (${grupp.querySelectorAll('li').length})`;
   };
+  // Personer och Kvinnors historia (#4572, DasKrokodil 2026-12-28 "Ja, gör det"): egna synliga rader under de åtta ämnena, inte underrader. Raden väljer temat som underraden gjorde
+  // (app.startFocus); Spela spelar temats händelser från den tidigaste. Namn och beskrivning ur temats egna fält (name, intro).
+  const EGNA_TEMAN = ['personer', 'kvinnor'];
   loadThemes().then(teman => {
-    for (const th of teman) underrad(amneForTema(th, data.byId, amnen), 'tema', ui('amne.themes'), 'amne-tema', th.id, t(th.name));
+    for (const id of EGNA_TEMAN) {
+      const th = teman.find(x => x.id === id);
+      if (!th) continue;
+      const ids = (th.events ?? []).filter(i => data.byId[i] && isVisibleReview(data.byId[i].review));
+      const li = el('li', 'amne-post amne-post-tema');
+      const b = el('button', 'amne-val amne-val-tema'); b.type = 'button'; b.dataset.temaRad = id;
+      b.innerHTML = `<span class="amne-txt"><span class="amne-namn"></span><span class="amne-sub"></span></span><span class="amne-ant"></span>`;
+      b.querySelector('.amne-namn').textContent = t(th.name);
+      b.querySelector('.amne-sub').textContent = forstaMening(t(th.intro));
+      const ant = b.querySelector('.amne-ant'), synlig = el('span', null, String(ids.length)); synlig.setAttribute('aria-hidden', 'true'); ant.append(synlig, el('span', 'sr-only', pluralUi('amne.count', ids.length)));
+      const spela = el('button', 'amne-religion-spela amne-tema-spela', ui('amne.religionPlay')); spela.type = 'button'; spela.dataset.temaSpela = id;
+      spela.setAttribute('aria-label', ui('amne.religionPlayName', { name: t(th.name) }));
+      spela.addEventListener('click', () => { valj('alla'); app.spelaUrval?.({ amne: null, tema: id, namn: t(th.name), ids }); });
+      li.append(b, spela); lista.append(li);
+    }
+  });
+  loadThemes().then(teman => {
+    for (const th of teman.filter(x => !EGNA_TEMAN.includes(x.id))) underrad(amneForTema(th, data.byId, amnen), 'tema', ui('amne.themes'), 'amne-tema', th.id, t(th.name));
   });
   const turPost = new Map((app.tour?.entries ?? []).map(x => [x.id, x]));
   for (const a of amnen) for (const id of a.turer ?? []) { const x = turPost.get(id); if (x) underrad(a.id, 'tur', ui('amne.tours'), 'amne-tur', id, t(x.title)); }
@@ -179,6 +213,7 @@ export async function createAmnenArk(app) {
     for (const [id, b] of rader) { const pa = (id === 'alla' ? aktivt === null : id === aktivt); b.setAttribute('aria-pressed', String(pa)); if (pa) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }
     klar.hidden = aktivt === null;
     narmaste.hidden = true;
+    beskr.textContent = a ? t(a.beskrivning) : '';
     if (!a) { nara.textContent = ''; status.hidden = aktivt !== 'eget'; if (aktivt === 'eget') nara.textContent = ui('amne.own'); return; }
     status.hidden = false;
     const ar = Math.round(timeline.year);
@@ -245,6 +280,8 @@ export async function createAmnenArk(app) {
     if (tur) { stangArk(); app.tour?.open(tur.dataset.tur, knapp); return; }
     const tema = e.target.closest('.amne-tema');
     if (tema) { stangArk(); app.startFocus?.(`theme:${tema.dataset.tema}`); return; }
+    const tr = e.target.closest('[data-tema-rad]');
+    if (tr) { stangArk(); app.startFocus?.(`theme:${tr.dataset.temaRad}`); return; }
     const v = e.target.closest('.amne-val');
     if (v) valj(v.dataset.amne);
   });

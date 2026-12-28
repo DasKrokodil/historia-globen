@@ -6956,6 +6956,9 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 .amne-post .amne-ant { grid-column: 3; grid-row: 1; }
 .amne-post .amne-sub { grid-column: 2 / span 2; grid-row: 2; }
 
+/* Ämnesbeskrivningen (#4572, 2026-12-28): en rad under pillret som säger vad det valda ämnet handlar om; på egen rad, bryts hellre än att täcka klotet */
+.amne-beskr { display: block; margin-bottom: 2px; color: var(--brass-light); overflow-wrap: anywhere; }
+.amne-beskr:empty { display: none; }
 /* Spela ämnet (#4572, 2026-12-28): Från början bredvid Spela ämnet, raden "Spelar … från … · n av m" bryts på smal skärm i stället för att täcka något */
 .amnen-spela-borja { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r); background: transparent; color: var(--parchment); font: inherit; cursor: pointer; }
 .amnen-spela-borja:focus-visible, .amnen-spela-knapp:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
@@ -6970,3 +6973,7 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 .amne-religioner-nota { margin: 4px 0 0; font-size: var(--fs-1, 12px); color: var(--parchment-dim, var(--parchment)); }
 /* Mobilprov 2026-12-28 (1): den utfällda figurnoten har normal radhöjd även på mobil (44 px-regeln gäller bara den hopfällda raden), högst två rader och rullar annars */
 @media (max-width: 760px) { .prova-note.prova-tyst .prova-figur-info.oppen { line-height: 1.3; min-height: 0; } }
+
+/* Personer och Kvinnors historia som egna rader under de åtta ämnena (#4572, 2026-12-28): samma rad som ett ämne, med Spela vid sidan; beskrivningen högst två rader */
+.amne-post-tema .amne-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.amne-post-tema .amne-tema-spela { align-self: center; }
