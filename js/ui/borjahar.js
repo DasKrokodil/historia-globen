@@ -73,7 +73,11 @@ export class StartHint {
     closeBtn.addEventListener('click', () => {
       const card = this.anchor;
       this.dismiss();
-      (card?.querySelector('button, [href]') ?? card)?.focus?.({ preventScroll: true }); // fokus till kortet i stället för till en knapp som döljs
+      // Fokus till kortet i stället för till en knapp som döljs: den första knappen eller länken som syns (en dold, som Visste du?-kortets handtag på dator, kan inte få fokus; #4632)
+      const syns = el => el.getClientRects().length > 0;
+      const mal = card && ([...card.querySelectorAll('button, [href]')].find(syns) ?? card);
+      if (mal && mal === card && !card.hasAttribute('tabindex')) card.tabIndex = -1;
+      mal?.focus?.({ preventScroll: true });
     });
     introLink.addEventListener('click', () => this.introBtn.click());
     // Besökaren har börjat: första trycket på något, eller en tangent som styr (före allt annat, så att det inte stoppas)
