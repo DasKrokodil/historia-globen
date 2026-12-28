@@ -2397,7 +2397,7 @@
   "amne.all": "Samtidigt: alla ämnen",
   "amne.allSub": "Alla händelser, alla ämnen",
   "amne.sheetTitle": "Välj ett ämne",
-  "amne.sheetNote": "Antalet är händelser i datan. Varje händelse har en källa; öppna en händelse och tryck Källor.",
+  "amne.sheetNote": "Siffran är antalet händelser. Alla har en källa.",
   "amne.count": [
     "{n} händelse",
     "{n} händelser"
@@ -2474,5 +2474,6 @@
   "lic.and": "och",
   "prova.figurer.stillKort": "Figurerna är illustrationer · mer",
   "amne.clear": "Visa alla ämnen",
-  "help.s3t.amnen": "Välj ett krig, ett rike eller en religion under Sök. Teman, urval av händelser som hör ihop, finns under Välj ett ämne."
+  "help.s3t.amnen": "Välj ett krig, ett rike eller en religion under Sök. Teman, urval av händelser som hör ihop, finns under Välj ett ämne.",
+  "amne.more": "Turer och teman: {name}"
 }

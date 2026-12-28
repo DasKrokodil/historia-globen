@@ -48,3 +48,40 @@ Kontrollerna efter vid start (400 px): globens canvas, årtalet (Hoppa till år)
 - **Källraden under texten vid start** (K1) och **Samtidigt-knappen vid start** väntar till första trycket: se avvägningarna i beslutsfilen. DasKrokodil kan vända dem.
 - **Laddvikten** (K4) är inte rörd.
 - **Översättning:** ingen ny text; meningen är den befintliga `brand.tagline` på alla fem språk. UX-granskning och översättningspass 29 dec enligt plan.
+
+## C2 och C3 (beslut 2026-12-28, [beslutsfil](../../beslut/2026-12-28-amnesknapp-ovanfor-kortet-samtidigt-fran-start.md))
+
+Samma mätskript före och efter (Chromium, dev-bygget, utan `?prova=`; main `1c5d0daf`). Obs: mitt mått för fri yta räknar hela sidhuvudets ruta som täckt och är därför lägre än tabellen ovan; jämför bara före mot efter här.
+
+| Mått | Före 400 | Efter 400 | Före 1280 | Efter 1280 |
+|---|---|---|---|---|
+| Kontroller vid start (utanför kartan) | 8 | **9** (Samtidigt) | 8 | **9** |
+| Fri yta (mitt mått, se ovan) | 48,2 % | 48,2 % | 68,3 % | 67,2 % |
+| "Välj ett ämne" till kortet | under kortet (kortet 18 px från knappen) | **16 px ovanför kortet** | under | **16 px ovanför** |
+| Sidoscroll / konsolfel | inga | inga | inga | inga |
+
+Hastings med källa, Sök "Rom" och samtidighet (0 tryck, hemvyn) är inte omräknade: ändringen flyttar bara knappen och visar Samtidigt tidigare, den lägger inga tryck till.
+
+| | Före | Efter |
+|---|---|---|
+| Start 400 | ![](bilder/c2c3-fore-400.png) | ![](bilder/c2c3-efter-400.png) |
+| Start 1280 | ![](bilder/c2c3-fore-1280.png) | ![](bilder/c2c3-efter-1280.png) |
+| 1325, 400 | | ![](bilder/c2c3-efter-1325-400.png) |
+
+## C4 (beslut 2026-12-28, [beslutsfil](../../beslut/2026-12-28-amnesarket-en-rad-per-amne.md))
+
+Ämnesarket på 400 px: förut tre ämnen i bild och en lång lista med "Turer i ämnet (18)" och "Teman i ämnet (3)" mellan ämnena; nu alla nio rader (alla ämnen plus åtta) i bild utan scroll, en rad beskrivning per ämne. Sidoscroll ingen, konsolfel inga.
+
+| | Före | Efter |
+|---|---|---|
+| Ämnesarket 400 | ![](bilder/c4-fore-400.png) | ![](bilder/c4-efter-400.png) |
+| Pilen öppnad (Makt och riken) | | ![](bilder/c4-efter-oppen-400.png) |
+| Ämnesarket 1280 | | ![](bilder/c4-efter-1280.png) |
+## C1 (beslut 2026-12-28, [beslutsfil](../../beslut/2026-12-28-klotet-hogre-upp-pa-mobil.md))
+
+Mätt på bild (400 px, startvyn, samma skript före och efter): avståndet från sidhuvudets sista rad (cirka 108 px) till klotets överkant går från cirka 86 px till cirka 34 px (klotets överkant 194 → 142 px från skärmens topp). Datorn (1280 px) är oförändrad. Kontroller vid start 9, sidoscroll ingen, konsolfel inga.
+
+| | Före | Efter |
+|---|---|---|
+| Start 400 | ![](bilder/c1-fore-400.png) | ![](bilder/c1-efter-400.png) |
+| Start 1280 (oförändrad) | ![](bilder/c1-fore-1280.png) | ![](bilder/c1-efter-1280.png) |

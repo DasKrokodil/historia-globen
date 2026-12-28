@@ -2522,7 +2522,7 @@
   "amne.all": "Al mismo tiempo: todos los ámbitos",
   "amne.allSub": "Todos los acontecimientos, todos los ámbitos",
   "amne.sheetTitle": "Elegir un ámbito",
-  "amne.sheetNote": "La cifra es el número de acontecimientos en los datos. Cada acontecimiento tiene una fuente; abra uno y pulse Fuentes.",
+  "amne.sheetNote": "La cifra es el número de acontecimientos. Todos tienen fuente.",
   "amne.count": [
     "{n} acontecimiento",
     "{n} acontecimientos"
@@ -2599,5 +2599,6 @@
   "lic.and": "y",
   "prova.figurer.stillKort": "Las figuras son ilustraciones · más",
   "amne.clear": "Mostrar todos los ámbitos",
-  "help.s3t.amnen": "Elija una guerra, un imperio o una religión en Buscar. Los temas, selecciones de acontecimientos relacionados, están en Elegir un ámbito."
+  "help.s3t.amnen": "Elija una guerra, un imperio o una religión en Buscar. Los temas, selecciones de acontecimientos relacionados, están en Elegir un ámbito.",
+  "amne.more": "Recorridos y temas: {name}"
 }

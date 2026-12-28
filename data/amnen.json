@@ -12,11 +12,11 @@
         "fr": "Pouvoir et empires"
       },
       "beskrivning": {
-        "sv": "Riken och civilisationer: statsbildningar, härskare och makt, även många fredsslut och fördrag samt politik, rättigheter och våld mot civila i politikens namn.",
-        "en": "Empires and civilisations: states, rulers and power, including many peace treaties, plus politics, rights and violence against civilians for political ends.",
-        "de": "Reiche und Zivilisationen: Staatsbildung, Herrscher und Macht, darunter viele Friedensschlüsse und Verträge, außerdem Politik, Rechte und politisch motivierte Gewalt gegen Zivilisten.",
-        "es": "Imperios y civilizaciones: formación de estados, gobernantes y poder, incluidos muchos tratados de paz, además de política, derechos y violencia política contra civiles.",
-        "fr": "Empires et civilisations : formation d’États, souverains et pouvoir, y compris de nombreux traités de paix, ainsi que politique, droits et violences politiques contre des civils."
+        "sv": "Riken, härskare, politik, fredsslut",
+        "en": "Empires, rulers, politics, peace treaties",
+        "de": "Reiche, Herrscher, Politik, Friedensschlüsse",
+        "es": "Imperios, gobernantes, política, tratados de paz",
+        "fr": "Empires, souverains, politique, traités de paix"
       },
       "kategorier": [
         "civilisationer"
@@ -37,11 +37,11 @@
         "fr": "Guerre et conflits"
       },
       "beskrivning": {
-        "sv": "Krig, slag och andra väpnade konflikter, även våld mot civila i krig och ockupation. En del fredsslut finns här, andra under Makt och riken.",
-        "en": "Wars, battles and other armed conflicts, including violence against civilians in war and occupation. Some peace treaties are here, others under Power and empires.",
-        "de": "Kriege, Schlachten und andere bewaffnete Konflikte, auch Gewalt gegen Zivilisten in Krieg und Besatzung. Manche Friedensschlüsse stehen hier, andere unter Macht und Reiche.",
-        "es": "Guerras, batallas y otros conflictos armados, también la violencia contra civiles en la guerra y la ocupación. Algunos tratados de paz están aquí y otros en Poder e imperios.",
-        "fr": "Guerres, batailles et autres conflits armés, y compris les violences contre des civils pendant la guerre et l’occupation. Certains traités de paix figurent ici, d’autres sous Pouvoir et empires."
+        "sv": "Krig, slag och väpnade konflikter",
+        "en": "Wars, battles and armed conflicts",
+        "de": "Kriege, Schlachten, bewaffnete Konflikte",
+        "es": "Guerras, batallas y conflictos armados",
+        "fr": "Guerres, batailles, conflits armés"
       },
       "kategorier": [
         "krig"
@@ -62,11 +62,11 @@
         "fr": "Religion"
       },
       "beskrivning": {
-        "sv": "Religioners uppkomst och spridning samt andra religiösa händelser, även förföljelse av religiösa grupper.",
-        "en": "The origins and spread of religions, and other religious events, including persecution of religious groups.",
-        "de": "Entstehung und Verbreitung von Religionen sowie andere religiöse Ereignisse, auch die Verfolgung religiöser Gruppen.",
-        "es": "Origen y expansión de las religiones, y otros hechos religiosos, también la persecución de grupos religiosos.",
-        "fr": "Origine et diffusion des religions, et autres événements religieux, y compris la persécution de groupes religieux."
+        "sv": "Religioner och religiösa händelser",
+        "en": "Religions and religious events",
+        "de": "Religionen und religiöse Ereignisse",
+        "es": "Religiones y hechos religiosos",
+        "fr": "Religions et événements religieux"
       },
       "kategorier": [
         "religion"
@@ -86,11 +86,11 @@
         "fr": "Commerce et voyages"
       },
       "beskrivning": {
-        "sv": "Ekonomi och handel samt upptäcktsresor och hur människor når och befolkar nya platser.",
-        "en": "Economy and trade, voyages of exploration, and how people reach and settle new places.",
-        "de": "Wirtschaft und Handel sowie Entdeckungsreisen und die Besiedlung neuer Orte.",
-        "es": "Economía y comercio, viajes de exploración y cómo las personas llegan a nuevos lugares y los pueblan.",
-        "fr": "Économie et commerce, voyages d’exploration, et la façon dont les gens atteignent et peuplent de nouveaux lieux."
+        "sv": "Handel, ekonomi, upptäcktsresor",
+        "en": "Trade, economy, voyages of exploration",
+        "de": "Handel, Wirtschaft, Entdeckungsreisen",
+        "es": "Comercio, economía, viajes de exploración",
+        "fr": "Commerce, économie, voyages d’exploration"
       },
       "kategorier": [
         "ekonomi",
@@ -112,11 +112,11 @@
         "fr": "L’être humain et la société"
       },
       "beskrivning": {
-        "sv": "Människans ursprung, jordbruk och tämjning, folkvandringar, sport samt barns och familjers liv. Barn och familjeliv är än så länge en liten del.",
-        "en": "Human origins, farming and domestication, migrations, sport, and the lives of children and families. Children and family life is still a small part.",
-        "de": "Ursprung des Menschen, Landwirtschaft und Domestikation, Wanderungen, Sport sowie das Leben von Kindern und Familien. Kinder und Familienleben sind bisher nur ein kleiner Teil.",
-        "es": "Orígenes humanos, agricultura y domesticación, migraciones, deporte y vida de niños y familias. La infancia y la vida familiar son por ahora una parte pequeña.",
-        "fr": "Origines de l’humanité, agriculture et domestication, migrations, sport, et vie des enfants et des familles. L’enfance et la vie de famille ne forment encore qu’une petite part."
+        "sv": "Ursprung, jordbruk, sport, familjeliv",
+        "en": "Origins, farming, sport, family life",
+        "de": "Ursprung, Landwirtschaft, Sport, Familienleben",
+        "es": "Orígenes, agricultura, deporte, vida familiar",
+        "fr": "Origines, agriculture, sport, vie de famille"
       },
       "kategorier": [
         "manniskan",
@@ -139,11 +139,11 @@
         "fr": "La Terre et le ciel"
       },
       "beskrivning": {
-        "sv": "Natur och djur, klimat, katastrofer (även sådana som människor orsakat) och rymden.",
-        "en": "Nature and animals, climate, disasters (including ones caused by people) and space.",
-        "de": "Natur und Tiere, Klima, Katastrophen (auch von Menschen verursachte) und Weltraum.",
-        "es": "Naturaleza y animales, clima, catástrofes (también las causadas por personas) y espacio.",
-        "fr": "Nature et animaux, climat, catastrophes (y compris celles causées par des humains) et espace."
+        "sv": "Natur, klimat, katastrofer, rymden",
+        "en": "Nature, climate, disasters, space",
+        "de": "Natur, Klima, Katastrophen, Weltraum",
+        "es": "Naturaleza, clima, catástrofes, espacio",
+        "fr": "Nature, climat, catastrophes, espace"
       },
       "kategorier": [
         "natur",
@@ -165,11 +165,11 @@
         "fr": "Culture et architecture"
       },
       "beskrivning": {
-        "sv": "Konst, litteratur, musik, arkitektur och andra kulturhändelser.",
-        "en": "Art, literature, music, architecture and other cultural events.",
-        "de": "Kunst, Literatur, Musik, Architektur und andere kulturelle Ereignisse.",
-        "es": "Arte, literatura, música, arquitectura y otros hechos culturales.",
-        "fr": "Art, littérature, musique, architecture et autres événements culturels."
+        "sv": "Konst, litteratur, musik, arkitektur",
+        "en": "Art, literature, music, architecture",
+        "de": "Kunst, Literatur, Musik, Architektur",
+        "es": "Arte, literatura, música, arquitectura",
+        "fr": "Art, littérature, musique, architecture"
       },
       "kategorier": [
         "kultur"
@@ -188,11 +188,11 @@
         "fr": "Science et santé"
       },
       "beskrivning": {
-        "sv": "Vetenskap och uppfinningar samt hälsa och epidemier.",
-        "en": "Science and inventions, health and epidemics.",
-        "de": "Wissenschaft und Erfindungen sowie Gesundheit und Epidemien.",
-        "es": "Ciencia e inventos, salud y epidemias.",
-        "fr": "Sciences et inventions, santé et épidémies."
+        "sv": "Vetenskap, uppfinningar, hälsa",
+        "en": "Science, inventions, health",
+        "de": "Wissenschaft, Erfindungen, Gesundheit",
+        "es": "Ciencia, inventos, salud",
+        "fr": "Sciences, inventions, santé"
       },
       "kategorier": [
         "vetenskap",

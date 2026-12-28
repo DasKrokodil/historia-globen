@@ -2522,7 +2522,7 @@
   "amne.all": "Gleichzeitig: alle Bereiche",
   "amne.allSub": "Alle Ereignisse, alle Bereiche",
   "amne.sheetTitle": "Bereich wählen",
-  "amne.sheetNote": "Die Zahl gibt an, wie viele Ereignisse in den Daten stehen. Jedes Ereignis hat eine Quelle; öffnen Sie ein Ereignis und tippen Sie auf „Quellen“.",
+  "amne.sheetNote": "Die Zahl gibt die Ereignisse an. Jedes hat eine Quelle.",
   "amne.count": [
     "{n} Ereignis",
     "{n} Ereignisse"
@@ -2599,5 +2599,6 @@
   "lic.and": "und",
   "prova.figurer.stillKort": "Die Figuren sind Illustrationen · mehr",
   "amne.clear": "Alle Bereiche zeigen",
-  "help.s3t.amnen": "Wählen Sie unter Suchen einen Krieg, ein Reich oder eine Religion. Themen, Auswahlen zusammengehöriger Ereignisse, finden Sie unter Bereich wählen."
+  "help.s3t.amnen": "Wählen Sie unter Suchen einen Krieg, ein Reich oder eine Religion. Themen, Auswahlen zusammengehöriger Ereignisse, finden Sie unter Bereich wählen.",
+  "amne.more": "Touren und Themen: {name}"
 }

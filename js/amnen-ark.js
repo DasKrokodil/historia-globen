@@ -12,6 +12,8 @@ import { startaStartbild } from './amnen-start.js'; // lugn startbild tills bes�
 
 const el = (tag, klass, text) => { const n = document.createElement(tag); if (klass) n.className = klass; if (text !== undefined) n.textContent = text; return n; };
 
+const SMAL_K = 1.06, SMAL_KAM_Y = -0.3; // klotets marginal (förut 1,1) och kamerans y (förut -0,06) i smal, stående skärm
+
 export async function createAmnenArk(app) {
   const { data, timeline, panel, store } = app;
   let doc;
@@ -30,6 +32,8 @@ export async function createAmnenArk(app) {
   // Hjälpen säger var Teman finns: i nya sidan under Välj ett ämne (Meny har ingen gruppen Visa där; granskningen 2026-12-28, fynd 18)
   { const h = document.querySelector('[data-i18n="help.s3t"]'); if (h) h.textContent = ui('help.s3t.amnen'); }
   app.avslutaStart = startaStartbild(document.body, document);
+  // C1 (#4572, 2026-12-28): på mobil ligger klotet högre upp och är några procent större, så att remsan mellan årtal och glob minskar. Datorn är som den var.
+  app.globe?.setSmalView?.(SMAL_K, SMAL_KAM_Y);
 
   // Språk och Större text som rader i Meny (#5089): toppknappen #btn-lang göms i provläget (CSS), raden öppnar samma språklista; Större text är samma val som
   // Stor text i Inställningar (app.bigText, sparas som hg-stor-text) och blir en växlingsrad. Båda står i gruppen Om, före Inställningar.
@@ -76,26 +80,46 @@ export async function createAmnenArk(app) {
   document.body.append(ark);
 
   const rader = new Map(); // ämnes-id (eller 'alla') → knappen
-  const rad1 = (id, namn, sub, antalText, dot) => {
+  const rad1 = (id, namn, sub, antalText, dot, antalN) => {
     const li = el('li', 'amne-post');
     const b = el('button', 'amne-val'); b.type = 'button'; b.dataset.amne = id;
     b.innerHTML = `<span class="amne-pr">${dot}</span><span class="amne-txt"><span class="amne-namn"></span><span class="amne-sub"></span></span><span class="amne-ant"></span>`;
-    b.querySelector('.amne-namn').textContent = namn; b.querySelector('.amne-sub').textContent = sub; b.querySelector('.amne-ant').textContent = antalText;
+    b.querySelector('.amne-namn').textContent = namn; b.querySelector('.amne-sub').textContent = sub; { // siffran syns ensam (arkets rad säger vad den är); hela texten ("908 händelser") finns för skärmläsare
+      const ant = b.querySelector('.amne-ant'); const synlig = el('span', null, String(antalN)); synlig.setAttribute('aria-hidden', 'true');
+      ant.append(synlig, el('span', 'sr-only', antalText));
+    }
     li.append(b); lista.append(li); rader.set(id, b);
     return li;
   };
-  rad1('alla', ui('amne.all'), ui('amne.allSub'), String(events.length), '');
-  for (const a of amnen) rad1(a.id, namnAv(a), t(a.beskrivning), pluralUi('amne.count', antal.get(a.id)), prickar(a));
+  rad1('alla', ui('amne.all'), ui('amne.allSub'), String(events.length), '', events.length);
+  for (const a of amnen) rad1(a.id, namnAv(a), t(a.beskrivning), pluralUi('amne.count', antal.get(a.id)), prickar(a), antal.get(a.id));
 
   // Underrader: de gamla temana (data/teman.json) under det ämne de mest hör till, och turerna under det ämne data/amnen.json listar dem i (fältet turer;
   // titlarna kommer ur turregistret som redan är laddat, ingen turfil läses). Inget raderas.
+  // C4 (#4572, 2026-12-28): turer och teman ligger bakom ett tryck på pilen vid raden (ingen sammanfattning mellan ämnena); pilen finns bara när ämnet har något
   const underrad = (amneId, art, text, klass, id, namn) => {
     const li = rader.get(amneId)?.closest('li');
     if (!li) return;
-    let d = li.querySelector(`details[data-art="${art}"]`);
-    if (!d) { d = el('details', 'amne-under'); d.dataset.art = art; d.append(el('summary')); d.append(el('ul', 'amne-under-lista')); li.append(d); }
-    const u = el('li'); const b = el('button', klass, namn); b.type = 'button'; b.dataset[art] = id; u.append(b); d.querySelector('ul').append(u);
-    d.querySelector('summary').textContent = `${text} (${d.querySelectorAll('li').length})`;
+    let under = li.querySelector('.amne-under');
+    if (!under) {
+      under = el('div', 'amne-under'); under.hidden = true; under.id = `amne-under-${amneId}`;
+      const mer = el('button', 'amne-mer', '›'); mer.type = 'button';
+      const rubrikNamn = rader.get(amneId).querySelector('.amne-namn').textContent;
+      mer.setAttribute('aria-label', ui('amne.more', { name: rubrikNamn })); mer.title = ui('amne.more', { name: rubrikNamn });
+      mer.setAttribute('aria-expanded', 'false'); mer.setAttribute('aria-controls', under.id);
+      mer.addEventListener('click', () => { const oppet = under.hidden; under.hidden = !oppet; mer.setAttribute('aria-expanded', String(oppet)); li.classList.toggle('amne-oppen', oppet); });
+      li.querySelector('.amne-val').after(mer);
+      li.classList.add('amne-har-mer');
+      li.append(under);
+    }
+    let grupp = under.querySelector(`[data-art="${art}"]`);
+    if (!grupp) {
+      grupp = el('div', 'amne-grupp'); grupp.dataset.art = art;
+      grupp.append(el('p', 'amne-grupp-rubrik', text), el('ul', 'amne-under-lista'));
+      if (art === 'tur') under.prepend(grupp); else under.append(grupp); // turer före teman
+    }
+    const u = el('li'); const b = el('button', klass, namn); b.type = 'button'; b.dataset[art] = id; u.append(b); grupp.querySelector('ul').append(u);
+    grupp.querySelector('.amne-grupp-rubrik').textContent = `${text} (${grupp.querySelectorAll('li').length})`;
   };
   loadThemes().then(teman => {
     for (const th of teman) underrad(amneForTema(th, data.byId, amnen), 'tema', ui('amne.themes'), 'amne-tema', th.id, t(th.name));
@@ -127,7 +151,16 @@ export async function createAmnenArk(app) {
     const dit = narmasteAr(events, a.kategorier, ar);
     if (dit != null) { narmaste.hidden = false; narmaste.textContent = ui('amne.goNearest', { year: formatYear(dit) }); narmaste.dataset.ar = String(dit); }
   };
-  const ritaSnart = () => { if (!vantar) vantar = requestAnimationFrame(rita); };
+  // C2 (#4572): raden ligger 16 px ovanför Visste du?-kortet (eller fliken när kortet är hopfällt); utan kort ligger den kvar längst ned
+  const lyft = () => {
+    const kort = ['funfact', 'ff-tab'].map(id => document.getElementById(id)).filter(n => n && n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden');
+    const topp = kort.length ? Math.min(...kort.map(n => n.getBoundingClientRect().top)) : null;
+    if (topp === null || topp <= 0) rad.style.removeProperty('bottom');
+    else rad.style.bottom = `${Math.round(window.innerHeight - topp + 16)}px`;
+  };
+  if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(lyft); for (const id of ['funfact', 'ff-tab']) { const n = document.getElementById(id); if (n) ro.observe(n); } }
+  window.addEventListener('resize', lyft);
+  const ritaSnart = () => { if (!vantar) vantar = requestAnimationFrame(() => { rita(); lyft(); }); };
   timeline.addEventListener('change', ritaSnart);
   store.subscribe(({ type }) => { if (type === 'filters' || type === 'mode' || type === 'focus' || type === 'domain') ritaSnart(); });
 
@@ -156,7 +189,15 @@ export async function createAmnenArk(app) {
       if (app.layers?.on && app.layers.on.events === false) { app.layers.set('events', true); app.layers.onChange?.('events', true); }
       for (const l of styrdaLager(amnen)) if (l in (app.layers?.on ?? {}) && app.layers.on[l]) { app.layers.set(l, false); app.layers.onChange?.(l, false); }
       panel.setFilters(alla);
-    } else tillampaAmne(app, amnen, id);
+    } else {
+      tillampaAmne(app, amnen, id);
+      // Tom glob (beslut efter granskningen 2026-12-28, fynd 12): finns inget i ämnet nära året hoppar vi till närmaste händelse; Tillbaka-raden för oss tillbaka
+      const a = amnen.find(x => x.id === id), ar = Math.round(timeline.year);
+      if (a && !iAmnetNara(events, a.kategorier, ar, Math.max(1, timeline.windowYears(ar)))) {
+        const dit = narmasteAr(events, a.kategorier, ar);
+        if (dit != null) app.jumpBack.run(() => { timeline.year = dit; app.refresh?.(); }, knapp);
+      }
+    }
     ritaSnart();
     say(id === 'alla' ? ui('amne.all') : ui('amne.chosen', { name: namnAv(amnen.find(a => a.id === id)) }), 'amne', { priority: 1, immediate: true });
     stangArk();
@@ -172,5 +213,6 @@ export async function createAmnenArk(app) {
   narmaste.addEventListener('click', () => { const ar = Number(narmaste.dataset.ar); if (Number.isFinite(ar)) timeline.year = ar; });
 
   rita();
+  lyft();
   return { oppna, stang: stangArk, valj };
 }
