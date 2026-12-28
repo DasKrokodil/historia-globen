@@ -33447,6 +33447,50 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  // Liggande telefon i nya sidan (#5171): bredden över 760 px gav skrivbordets regler, och Spela ämnet låg över ämnesraden, ämnesraden lyftes upp över rubriken bredvid ett högt Visste du?-kort,
+  // och pausraden "Pausad vid ett nytt Visste du?-kort" låg över kortets text. Inget flytande föremål ska täcka ett annat. Marken (#5171) i namnet lägger kontrollen i jobbet amnen.
+  await check('Ämnesvyn (#5171): liggande telefon 800 × 360 och 844 × 390: Spela ämnet, ämnesraden, rubriken, pausraden och Visste du?-kortet ligger inte över varandra', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv liggande telefon)';
+    const out = [];
+    const SEL = ['.masthead', '#amne-knapp', '#amnen-spela', '#pause-note', '#funfact', '.controls', '.top-actions', '#detail'];
+    const tacker = tp => tp.evaluate(sel => {
+      const syns = n => n && !n.hidden && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== 'hidden';
+      const rutor = sel.map(s => [s, document.querySelector(s)]).filter(([, n]) => syns(n)).map(([s, n]) => [s, n.getBoundingClientRect()]);
+      const fel = [];
+      for (let i = 0; i < rutor.length; i++) for (let j = i + 1; j < rutor.length; j++) {
+        const [a, ra] = rutor[i], [b, rb] = rutor[j];
+        if (a === b) continue;
+        const dx = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), dy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+        if (dx > 2 && dy > 2) fel.push(`${a} [${[ra.left, ra.top, ra.right, ra.bottom].map(Math.round)}] och ${b} [${[rb.left, rb.top, rb.right, rb.bottom].map(Math.round)}] (${Math.round(dx)} × ${Math.round(dy)} px)`);
+      }
+      return fel;
+    }, SEL);
+    for (const [width, height] of [[800, 360], [844, 390]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?ny=5171', '#y=1066');
+      try {
+        await tp.locator('#amne-knapp').tap();
+        await tp.locator('#amne-ark [data-amne="krig"]').tap();
+        await tp.locator('#amnen-spela').waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(600);
+        let fel = await tacker(tp);
+        if (fel.length) throw new Error(`${width} × ${height}, ämne valt: ${fel.join('; ')}`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} × ${height}: Spela ämnet fritt från ämnesraden`);
+      } finally { await tctx.close(); }
+      const s2 = await amnenSida({ width, height }, '?ny=5171', '#y=-2700&l=funfacts,moments');
+      try {
+        await s2.tp.locator('#btn-play').tap();
+        await s2.tp.waitForSelector('.pause-note', { state: 'visible', timeout: 40000 });
+        await s2.tp.waitForTimeout(800);
+        const fel = await tacker(s2.tp);
+        if (fel.length) throw new Error(`${width} × ${height}, pausad vid Visste du?: ${fel.join('; ')}`);
+        if (s2.errs.length) throw new Error(s2.errs.join(' | '));
+        out.push(`${width} × ${height}: pausraden och ämnesraden fria från kortet och rubriken`);
+      } finally { await s2.tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   // UX-fynd före release (#5233): första trycket på Välj ett ämne missar inte, medaljkorset och områdesetiketten tappar inte fokus, korset ligger inte över sidhuvudets knappar,
   // och ett utfällt kort tar med sig fokus från den dolda ämnesraden. Marken (#5233) i namnet lägger kontrollen i jobbet amnen. Provar själv 400 och 1280 px.
   await check('Ämnesvyn (#5233): första pekningen på Välj ett ämne öppnar arket, fokus följer med när medaljkorset, områdesetiketten och det utfällda kortet tar bort det fokuserade, och korset ligger inte över sidhuvudet', async () => {
