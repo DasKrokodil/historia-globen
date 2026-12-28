@@ -932,6 +932,28 @@ async function run(browser, vp) {
     }
   });
 
+  await check('Följ ett land: Kina, Egypten, Frankrike och Island får markörer i bild, kameran zoomar inte för nära (#5272)', async () => {
+    for (const id of ['kina', 'egypten', 'frankrike', 'island']) {
+      const tab = await context.newPage();
+      try {
+        await tab.goto(`${BASE}#y=1000&f=place:${id}`);
+        await tab.waitForFunction(() => !document.getElementById('focus-bar').hidden, null, { timeout: T.load });
+        // Kameran flyger in (cirka en sekund) och faktarutan lyfter klotet: vänta tills markörerna står stilla i bild
+        await tab.waitForFunction(() => document.querySelectorAll('#labels .gcluster, #labels .glabel').length > 0, null, { timeout: T.step });
+        await tab.waitForTimeout(2500);
+        const { antal, bredd, hojd } = await tab.evaluate(() => {
+          const w = innerWidth, h = innerHeight;
+          const i = [...document.querySelectorAll('#labels .gcluster, #labels .glabel')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= w && r.top >= 0 && r.bottom <= h; });
+          return { antal: i.length, bredd: w, hojd: h };
+        });
+        if (antal < 1) throw new Error(`${id}: ingen markör i bild (${bredd}×${hojd}); kameran står för nära eller riktar fel`);
+      } finally {
+        await tab.close();
+      }
+    }
+    return 'Kina, Egypten, Frankrike och Island har markörer i bild';
+  });
+
   // Teckenförklaring för kategorierna (#4362, docs/beslut/2026-12-22-teckenforklaring-4362.md): rutnätet i Hjälp byggs ur CATEGORIES, CAT_ICON och CAT_SHAPE, och
   // genvägen under Kategorier i Lager öppnar Hjälp på det. Provet jämför rutorna med modellen (inte med en egen lista), kräver ett namn i text i varje ruta,
   // ingen sidscroll (400 px i mobilbredd) och att Lager-menyn stängs när Hjälp öppnas (stängregistret, js/surfaces.js).
