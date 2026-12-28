@@ -4449,7 +4449,7 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
-  // Delad i tre kontroller (jobb.json): sviten tog 10–20 minuter i ett jobb och nådde 25-minuterstaket
+  // Delad i åtta kontroller (jobb.json): sviten tog 10–20 minuter i ett jobb och nådde 25-minuterstaket
   const synligaAnimationer = async del => {
     // Länken är den som står i pull requesten; knappen på kortet trycks som en besökare gör, och sidan läses som en bild
     const katastrofer = new Set(JSON.parse(fs.readFileSync(new URL('../data/moments.json', import.meta.url), 'utf8')).moments.filter(m => m.tragedy).map(m => m.event)); // listan vaktas i animationer.test.mjs
@@ -4541,7 +4541,7 @@ async function run(browser, vp) {
       { id: 'angkor-wat', scen: 'samtidighet', ar: 1113 },
       { id: 'la-cumparsita-1916', scen: 'samtidighet' },
     ];
-    for (const { id, scen, figur, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga.filter((_, i) => i % 3 === del)) {
+    for (const { id, scen, figur, ar: ratt = Number(id.match(/\d{4}$/)?.[0]) } of synliga.filter((_, i) => i % 8 === del)) {
       const { tp, tctx, errs } = await touchPage();
       try {
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
@@ -4595,9 +4595,14 @@ async function run(browser, vp) {
       } finally { await tctx.close(); }
     }
   };
-  await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 1 av 3', () => synligaAnimationer(0));
-  await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 2 av 3', () => synligaAnimationer(1));
-  await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 3 av 3', () => synligaAnimationer(2));
+  await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 1 av 8', () => synligaAnimationer(0));
+  await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 2 av 8', () => synligaAnimationer(1));
+  await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 3 av 8', () => synligaAnimationer(2));
+  await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 4 av 8', () => synligaAnimationer(3));
+  await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 5 av 8', () => synligaAnimationer(4));
+  await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 6 av 8', () => synligaAnimationer(5));
+  await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 7 av 8', () => synligaAnimationer(6));
+  await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 8 av 8', () => synligaAnimationer(7));
   await check('Provläget Animationer: ett slag fyller skärmen på mobil, och sidan är som förut när det stängs (#4925)', async () => {
     for (const [bredd, hojd, lugn] of [[390, 664, false], [844, 340, false], [360, 560, true]]) {
       const { tp, tctx, errs } = await touchPage();
