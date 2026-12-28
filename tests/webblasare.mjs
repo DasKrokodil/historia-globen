@@ -21504,13 +21504,19 @@ async function run(browser, vp) {
     await page.locator('#detail details.detail-about > summary').click(); // Om uppgifterna (#1571) rymmer knappen
     await page.waitForSelector('#detail [data-citation]', { state: 'visible', timeout: T.step });
     await page.evaluate(() => { window.__copiedCitation = null; Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.__copiedCitation = text; } }, configurable: true }); });
+    // Nya sidan ritar om faktarutan strax efter ett tryck: bekräftelsen fångas när den sätts i stället för att läsas efteråt
+    await page.evaluate(() => {
+      window.__citationStatus = null;
+      const ta = () => { const el = document.querySelector('#detail [data-citation-status]'), t = el?.textContent.trim(); if (t) window.__citationStatus = { status: t, role: el.getAttribute('role') }; };
+      new MutationObserver(ta).observe(document.getElementById('detail'), { subtree: true, childList: true, characterData: true });
+    });
     await page.locator('#detail [data-citation]').click();
     await page.waitForFunction(() => window.__copiedCitation, null, { timeout: T.step });
-    await page.waitForFunction(() => document.querySelector('#detail [data-citation-status]')?.textContent.trim(), null, { timeout: T.step }).catch(() => {}); // bekräftelsen sätts efter att skrivningen svarat
+    await page.waitForFunction(() => window.__citationStatus, null, { timeout: T.step }).catch(() => {}); // bekräftelsen sätts efter att skrivningen svarat
     const citation = await page.evaluate(() => ({
       text: window.__copiedCitation,
-      status: document.querySelector('#detail [data-citation-status]')?.textContent.trim(),
-      role: document.querySelector('#detail [data-citation-status]')?.getAttribute('role'),
+      status: window.__citationStatus?.status,
+      role: window.__citationStatus?.role,
       overflow: document.documentElement.scrollWidth > innerWidth,
     }));
     const posterLine = await page.evaluate(async () => {
