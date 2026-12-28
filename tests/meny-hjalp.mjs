@@ -6,6 +6,9 @@ export async function oppnaMenyval(page, sel) {
   if (sel === '#btn-focus' && await sokKnapp(page).catch(() => sel) !== sel) return; // nya sidan: Sök är toppknappen, Meny behöver inte öppnas (#5127)
   if (!await page.isVisible('#more-toggle')) return;
   if (await page.getAttribute('#more-toggle', 'aria-expanded') !== 'true') await page.click('#more-toggle');
+  // Menyn öppnas med en övergång: i nya sidans platta Meny (#5089) finns ingen grupprubrik att fälla ut, och knappen syns när övergången är klar. Vänta in den
+  // i stället för att läsa läget direkt efter trycket (annars försöker hjälpen fälla ut en grupp som bara syns ett ögonblick, och trycket får timeout).
+  await page.waitForSelector(sel, { state: 'visible', timeout: 1500 }).catch(() => {});
   if (await page.isVisible(sel)) return;
   const head = page.locator(`.menu-group:has(${sel}) .menu-group-btn`);
   if (await head.isVisible()) await head.click();
