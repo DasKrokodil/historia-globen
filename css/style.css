@@ -6508,6 +6508,27 @@ button.prova-ord-spets { cursor: pointer; }
 .prova-sprak-lista button[aria-pressed="true"] .namn { text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 5px; }
 .prova-sprak :is(button, a):focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .prova-sprak-stang { position: fixed; top: 10px; right: 12px; z-index: 2; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 24px; cursor: pointer; }
+/* Helskärmsscenen från temat Språk och skrift (#5229, steg 1): märke, Lämna och teckenförklaringen bakom ?. Medaljer och Samtidigt-bågar göms medan den är öppen. */
+.prova-sprak:not(.is-scen) :is(.prova-sprak-marke, .prova-sprak-lamna), .prova-sprak.is-scen .prova-sprak-stang { display: none; }
+body.sprak-scen :is(.prova-medaljer, #prova-medaljer) { display: none !important; }
+.prova-sprak-marke { display: inline-block; margin: 0 0 8px; padding: 3px 12px; border: 1px solid var(--brass); border-radius: 999px; font: 500 13px/1.5 "IBM Plex Mono", monospace; letter-spacing: .04em; color: #ffdc94; }
+.prova-sprak-lamna { position: fixed; top: 10px; right: 12px; z-index: 2; min-width: 44px; min-height: 44px; padding: 0 18px; border: 1px solid var(--brass); border-radius: 22px; background: #070d15; color: #ffdc94; font: 500 16px/1 "Instrument Sans", sans-serif; cursor: pointer; }
+.prova-sprak-forrad { margin-top: 4px; }
+.prova-sprak-fork { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: #ffdc94; font: 500 20px/1 "IBM Plex Mono", monospace; cursor: pointer; }
+.prova-sprak-fork[aria-expanded="true"] { text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 6px; }
+.prova-sprak-forrad .prova-sprak-fork { border: 1px solid rgba(214, 176, 106, .6); width: 44px; }
+.prova-sprak header { position: relative; }
+.prova-sprak-forklaring { position: absolute; z-index: 3; top: 100%; left: 28px; right: 28px; max-width: 62ch; margin: 0; padding: 8px 14px; border: 1px solid rgba(214, 176, 106, .35); border-radius: 6px; background: rgba(6, 11, 18, .85); }
+.prova-sprak-forklaring[hidden] { display: none; }
+.prova-sprak-forklaring p { margin: 0 0 4px; font: 500 13px/1.4 "IBM Plex Mono", monospace; color: #ffdc94; }
+.prova-sprak-forklaring ul { margin: 0; padding: 0; list-style: none; }
+.prova-sprak-forklaring li { display: flex; align-items: center; gap: 12px; min-height: 28px; font-size: 14px; line-height: 1.4; }
+.prova-sprak-form { flex: none; position: relative; width: 16px; height: 16px; box-sizing: border-box; border: 2px solid #f6efdc; background: #fff0cc; }
+.prova-sprak-form.is-rund { border-radius: 50%; }
+.prova-sprak-form.is-ring { border-radius: 50%; border-width: 5px; border-color: #bfae92; background: none; outline: 2px solid #f6efdc; outline-offset: -1px; }
+.prova-sprak-form.is-romb { width: 13px; height: 13px; margin: 0 1.5px; transform: rotate(45deg); background: #93806a; }
+.prova-sprak-form.is-rombring { width: 13px; height: 13px; margin: 0 1.5px; transform: rotate(45deg); border-width: 4px; border-color: #a9bccd; background: none; outline: 2px solid #f6efdc; outline-offset: -1px; }
+.prova-sprak-form.is-kvadrat { width: 12px; height: 12px; margin: 0 2px; }
 @media (max-width: 860px) {
   .prova-sprak[open] { display: block; overflow-y: auto; }
   .prova-sprak header { padding: 14px 16px 0; }
@@ -6520,6 +6541,10 @@ button.prova-ord-spets { cursor: pointer; }
   .prova-sprak-ar { font-size: 20px; }
   .prova-sprak-hopp { display: none; }
   .prova-sprak-stang { background: #070d15; border-radius: 50%; }
+  .prova-sprak.is-scen .prova-sprak-val { padding-right: 0; }
+  .prova-sprak.is-scen h2 { margin-right: 96px; }
+  .prova-sprak-marke { margin-bottom: 4px; }
+  .prova-sprak-forklaring { left: 16px; right: 16px; }
   .prova-sprak aside { overflow: visible; padding: 18px 16px 28px; border-left: 0; }
   .prova-sprak-kort { min-height: 0; padding-right: 0; }
 }

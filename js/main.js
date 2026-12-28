@@ -466,6 +466,14 @@ async function start() {
     $('detail').querySelector('h3')?.focus({ preventScroll: true }); // fokus på rubriken som för ett nyöppnat platskort (#1260); ritades medan kortet var dolt
   };
   Object.assign(app, { startFocus, endFocus: focusCtl.endFocus, founding: focusCtl.founding, focusMenu: focusCtl.focusMenu, showFocusFacts, clearFocusNotice: focusCtl.clearNotice });
+  // Språkens historia (#4725): modulen och datan hämtas först när man trycker. Raden Se språken i temat Språk och skrift (#5229) öppnar den som helskärmsscen;
+  // funktionen står här, före starten är klar, så att raden går att trycka på så snart temakortet syns (temat kan börja ur en adress)
+  let sprakhistoria = null;
+  const oppnaSprakhistoria = async (val = {}) => {
+    try { (await (sprakhistoria ??= import('./sprakhistoria.js').then(m => m.createSprakhistoria(app)))).oppna(val); }
+    catch (err) { sprakhistoria = null; console.error('Språkens historia kunde inte öppnas', err); }
+  };
+  app.oppnaSprakScen = tillbaka => oppnaSprakhistoria({ scen: true, tillbaka });
   // Rutan Hela jorden (#3386): en rad öppnar faktarutan; året står redan rätt
   app.globalBox = createGlobalBox({ onSelect: id => app.select(id, false) });
   app.justNu = createJustNu(app); // raden Just nu ersätter underrubriken i Fokus (#3466); ritas av omritningen nedan
@@ -1468,12 +1476,7 @@ async function start() {
     catch (err) { console.error('Provläget Språklabbet kunde inte startas', err); }
   }
   // Språkens historia (#4725): en knapp bredvid Månen som klot i Lager. Modulen och datan hämtas först när man trycker
-  let sprakhistoria = null;
-  const oppnaSprakhistoria = async () => {
-    try { (await (sprakhistoria ??= import('./sprakhistoria.js').then(m => m.createSprakhistoria(app)))).oppna(); }
-    catch (err) { sprakhistoria = null; console.error('Språkens historia kunde inte öppnas', err); }
-  };
-  const sprakKnapp = Object.assign(document.createElement('button'), { type: 'button', id: 'sprak-oppna', className: 'link-btn', textContent: ui('prova.sprak.heading'), onclick: oppnaSprakhistoria });
+  const sprakKnapp = Object.assign(document.createElement('button'), { type: 'button', id: 'sprak-oppna', className: 'link-btn', textContent: ui('prova.sprak.heading'), onclick: () => oppnaSprakhistoria() });
   document.querySelector('.klot-oppnare')?.append(sprakKnapp);
   if (isProva('sprakhistoria')) await oppnaSprakhistoria(); // länken från provet öppnar läget direkt
   // Provläget Skojspråk (#1166): bara med ?prova=latin i dev-bygget
