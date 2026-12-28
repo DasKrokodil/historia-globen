@@ -5441,6 +5441,7 @@ span.theme-event:hover { background: none; outline: none; }
 .mode-switch { display: inline-flex; margin-top: 4px; pointer-events: auto; border: 1px solid var(--control-line); border-radius: 999px; overflow: hidden; }
 .mode-switch button { min-height: 44px; padding: 0 14px; font: 500 .8rem/1 'Instrument Sans', sans-serif; color: var(--parchment); background: var(--night-2); border: 0; cursor: pointer; }
 .mode-switch button + button { border-left: 1px solid var(--control-line); }
+body.prova-amnen:not([data-domain="geologic"]) .mode-switch { display: none; } /* nya sidan (#4659): ingången i människans läge är raden Jordens historia i Meny, så att startbilden håller sig till högst 9 kontroller */
 .mode-switch button[aria-pressed="true"] { color: var(--night); background: var(--brass); cursor: default; }
 .mode-switch button:focus-visible { outline: 2px solid var(--brass-light); outline-offset: -3px; }
 .geo-big { display: none; margin: 4px 0 0; font-family: var(--f-display); font-size: clamp(22px, 3.4vw, 40px); line-height: 1.1; color: var(--parchment); }

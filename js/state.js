@@ -9,8 +9,6 @@
 // Tidslinjens gränser (#1141): de bor här, och inte i timeline.js, så att adressformatet (js/url-state.js) och andra moduler
 // kan läsa dem utan att dra med tidsreglaget, modellen och språkfilerna. timeline.js exporterar dem vidare.
 // Människans läge går cirka 100 000 år bakåt (beslut 2026-11-10, #1088): 100 000 f.Kr. är astronomiskt år -99999
-import { PROVLAGE } from './prova-bygge.js';
-import { provaNamn } from './prova.js';
 export const MIN_YEAR = -99999;
 // Tidslinjen slutar i dag enligt datorns klocka, men aldrig före 2026 då datan senast kontrollerades (#229)
 export const MAX_YEAR = Math.max(2026, new Date().getFullYear());
@@ -117,18 +115,17 @@ export const TIME_DOMAINS = ['human', 'geologic'];
 export const DEFAULT_DOMAIN = TIME_DOMAINS[0];
 export const timeDomain = value => (TIME_DOMAINS.includes(value) ? value : DEFAULT_DOMAIN);
 /**
- * Den avstängda vägen för jordens läge (#3777, beslut 2026-12-18-adressfaltet-domain-och-ma-3777.md): så länge den är false läser adressen
- * (decodeHash i controllers/address.js) inte `d` och `ma`, så en länk med `d=geologic` öppnas som förut, och inget i gränssnittet kallar
- * store.setDomain. Den slås på först när hela version 8 är klar (tidsreglaget i #3778 och avstängningarna i #3779). Tillståndet,
- * adressformatet och domänbytet är redan provade i node (tests/state.test.mjs, tests/url-state.test.mjs).
+ * Jordens läge för alla besökare (#4659, version 8; beslut 2026-12-28): adressen läser och skriver `d` och `ma` (decodeHash i
+ * controllers/address.js), lägesväxlaren, tidsreglaget, kartskivorna och turerna monteras vid start (js/geologic-preview.js), och den
+ * rekonstruerade kartan följer samma flagga (#5209 punkt 3). Sidan börjar fortfarande i människans läge. Var false (#3777) när vägen var
+ * avstängd; tillståndet, adressformatet och domänbytet är provade i node (tests/state.test.mjs, tests/url-state.test.mjs).
  */
-export const GEOLOGIC_ENABLED = false;
-/** Den dolda förhandsvisningen (#3778): `?geologi=1` i adressen. Bara den som har flaggan når jordens läge; allt annat är som förut. */
+export const GEOLOGIC_ENABLED = true;
+/** Genvägen `?geologi=1` (#3778, den dolda förhandsvisningen): fungerar som förut och behövs inte när GEOLOGIC_ENABLED är på. */
 const PREVIEW_FLAG = /(?:^|[?&])geologi=1(?:&|$)/;
 export const geologicPreview = search => PREVIEW_FLAG.test(String(search ?? ''));
-/** Får adressen läsa och skriva jordens läge (`d` och `ma`)? Ja när det är slaget på för alla (GEOLOGIC_ENABLED) eller förhandsvisningen är begärd. */
-export const geologicAllowed = (search = globalThis.location?.search, byggt = PROVLAGE) =>
-  GEOLOGIC_ENABLED || geologicPreview(search) || provaNamn(search, byggt).has('jorden'); // provläget ?prova=jorden (#397), bara i dev-bygget
+/** Får adressen läsa och skriva jordens läge (`d` och `ma`)? Ja när det är slaget på för alla (GEOLOGIC_ENABLED, #4659) eller genvägen ?geologi=1 är begärd. */
+export const geologicAllowed = (search = globalThis.location?.search) => GEOLOGIC_ENABLED || geologicPreview(search);
 /** Jordens läge, tiden i miljoner år före nutid (`ma`): 0 är i dag. Övre gränsen är rund och generös; de riktiga gränserna kommer ur data/geologi.json i #3778. */
 export const GEOLOGIC_MIN_MA = 0;
 export const GEOLOGIC_MAX_MA = 4600;

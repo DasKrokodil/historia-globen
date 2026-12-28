@@ -22475,7 +22475,7 @@ async function run(browser, vp) {
   });
 
   // Jordens läge, den dolda förhandsvisningen (#3778): ?geologi=1&ma=252 monterar jordens tidsreglage i tidsraden. Utan ?geologi=1 finns det inte.
-  await check('jordens läge: förhandsvisningen ?geologi=1 visar "cirka N miljoner år sedan", steg och uppspelning, och finns inte utan flaggan (#3778)', async () => {
+  await check('jordens läge: förhandsvisningen ?geologi=1 visar "cirka N miljoner år sedan", steg och uppspelning, och är dolt i människans läge (#3778, #4659)', async () => {
     const cp = await context.newPage();
     const cpAw = abortWatch(cp);
     const errs = [];
@@ -22488,7 +22488,7 @@ async function run(browser, vp) {
       }
       await cpAw.goto(`${BASE}#y=2000`);
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      if (await cp.locator('#geo-slider').count()) throw new Error('reglaget finns utan ?geologi=1');
+      if (!(await cp.locator('#geo-slider').isHidden())) throw new Error('jordens reglage syns i människans läge'); // jordens läge är på för alla (#4659): reglaget finns men visas bara i jordens läge
       await cpAw.goto(`${BASE.replace(/#.*$/, '')}?geologi=1&ma=252#y=2000`);
       await cp.waitForSelector('#geo-slider .geo-readout', { timeout: T.load });
       const text = () => cp.evaluate(() => document.querySelector('#geo-slider .geo-readout').textContent.trim());
@@ -22535,7 +22535,7 @@ async function run(browser, vp) {
       const base = BASE.replace(/#.*$/, '');
       await cpAw.goto(`${base}#y=1500`);
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      if (await cp.locator('#mode-switch').count()) throw new Error('lägesväxlaren finns utan ?geologi=1');
+      await cp.waitForSelector('#mode-switch', { timeout: T.load }); // jordens läge är på för alla (#4659): växlaren finns utan någon flagga
       await cpAw.goto(`${base}?geologi=1#y=1500`);
       await cp.waitForSelector('#mode-switch', { timeout: T.load });
       await avslutaStartbild(cp);
@@ -22548,11 +22548,15 @@ async function run(browser, vp) {
       const hashNow = await cp.evaluate(() => location.hash);
       await cp.waitForFunction(() => /(^|[#&])d=geologic(&|$)/.test(location.hash), null, { timeout: T.step });
       const big = await cp.evaluate(() => document.querySelector('.geo-big').textContent.trim());
-      if (!/66/.test(big)) throw new Error(`den stora avläsningen: ${JSON.stringify(big)} (${hashNow})`);
+      if (!/250/.test(big)) throw new Error(`den stora avläsningen: ${JSON.stringify(big)} (${hashNow})`); // jordens läge öppnas vid Pangea (250 miljoner år, #4659)
+      await cp.evaluate(() => { location.hash = '#d=geologic&ma=66'; }); // resten prövar stegen över en gräns från 66 miljoner år
+      await cp.waitForFunction(() => /66/.test(document.querySelector('.geo-big')?.textContent ?? ''), null, { timeout: T.step });
+      await cp.click('#geo-slider .geo-crumb[data-unit=""]'); // jordens läge öppnas i nivån Fanerozoikum; testet börjar på hela jorden
+      await cp.waitForFunction(() => document.querySelectorAll('#geo-slider .geo-seg').length === 6, null, { timeout: T.step });
       const crumbs = () => cp.evaluate(() => [...document.querySelectorAll('#geo-slider .geo-crumb')].map(b => `${b.textContent}${b.hasAttribute('aria-current') ? '*' : ''}`));
       const rootCrumbs = await crumbs();
-      if (rootCrumbs[0] !== 'Jordens historia*' || rootCrumbs.length < 3) throw new Error(`brödsmulan: ${rootCrumbs.join(' › ')}`);
-      const segs = () => cp.evaluate(() => [...document.querySelectorAll('#geo-slider .geo-seg')].map(x => x.textContent));
+      if (rootCrumbs[0] !== 'Jorden*' || rootCrumbs.length < 3) throw new Error(`brödsmulan: ${rootCrumbs.join(' › ')}`);
+      const segs = () => cp.evaluate(() => [...document.querySelectorAll('#geo-slider .geo-seg')].map(x => x.title || x.textContent)); // i den låga panelen står namnet i title
       if ((await segs()).length !== 6) throw new Error(`hela jorden ska ha sex segment: ${(await segs()).join(', ')}`);
       const speeds = () => cp.evaluate(() => [...document.querySelectorAll('#geo-slider .geo-speed option')].map(o => o.value).join(','));
       const eonSpeeds = await speeds();
@@ -22603,17 +22607,22 @@ async function run(browser, vp) {
         await cp.route(u => isFont(u.href), r => r.abort());
       }
       await cpAw.goto(`${BASE.replace(/#.*$/, '')}?geologi=1&ma=150`);
-      await cp.waitForSelector('.masthead .geo-mark', { timeout: T.load });
-      const mark = await cp.evaluate(() => { const e = document.querySelector('.masthead .geo-mark'); const cs = getComputedStyle(e); return { text: e.textContent, border: cs.borderTopStyle, shown: e.getClientRects().length > 0 }; });
-      if (!mark.shown || mark.border !== 'dashed' || !/dagens kust/.test(mark.text)) throw new Error(`märkningen: ${JSON.stringify(mark)}`);
-      // Märkningen står kvar för äldre tid, också när ingen karta finns
-      await cp.evaluate(() => { location.hash = '#d=geologic&ma=2000'; });
-      await cp.waitForFunction(() => /ma=2000/.test(location.hash) || /2 000/.test(document.querySelector('.geo-big').textContent), null, { timeout: T.step });
-      if (!(await cp.locator('.masthead .geo-mark').isVisible())) throw new Error('märkningen försvann för tid utan karta');
+      await cp.waitForSelector('#geo-slider .geo-about summary', { state: 'attached', timeout: T.load });
       const open = () => cp.evaluate(() => document.querySelector('#geo-slider .geo-about').open);
       if (await open()) throw new Error('Om kartan är öppen från start');
+      const mer = cp.locator('.geo-more-btn'); // på telefon ligger Om kartan bakom Mer
+      if (await mer.isVisible()) await mer.click();
       await cp.click('#geo-slider .geo-about summary');
       if (!(await open())) throw new Error('Om kartan öppnades inte');
+      // Märkningen (#4677, #4659): den står i Om kartan med streckad kant, och vid årtalet står raden Rekonstruktion (modell) så länge en forntida karta ritas
+      const markning = () => cp.evaluate(() => { const e = document.querySelector('#geo-slider .geo-about .geo-mark'); const cs = getComputedStyle(e); return { text: e.textContent, border: cs.borderTopStyle, shown: e.getClientRects().length > 0, recon: document.querySelector('.masthead .geo-recon')?.textContent ?? '' }; });
+      const m150 = await markning();
+      if (!m150.shown || m150.border !== 'dashed' || !/Rekonstruktion/.test(m150.text) || !/Rekonstruktion/.test(m150.recon)) throw new Error(`märkningen: ${JSON.stringify(m150)}`);
+      // Märkningen står kvar för äldre tid, också när ingen karta finns, och säger då att globen visar dagens kust
+      await cp.evaluate(() => { location.hash = '#d=geologic&ma=2000'; });
+      await cp.waitForFunction(() => /dagens kust/.test(document.querySelector('#geo-slider .geo-about .geo-mark')?.textContent ?? ''), null, { timeout: T.step });
+      const m2000 = await markning();
+      if (!m2000.shown || m2000.border !== 'dashed') throw new Error(`märkningen försvann för tid utan karta: ${JSON.stringify(m2000)}`);
       const text = await cp.evaluate(() => document.querySelector('#geo-slider .geo-about').innerText);
       for (const w of ['Fynd', 'Rekonstruktion', 'Omstritt', 'Källorna skiljer sig', 'PaleoMAP PaleoCoastlines v7.3', 'ICS']) if (!text.includes(w)) throw new Error(`Om kartan saknar "${w}"`);
       if (/(^|[^”" ])här levde/i.test(text.replace(/”här levde”/g, ''))) throw new Error('Om kartan påstår "här levde"');
@@ -22622,22 +22631,53 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
-  // Provläget Jordens historia (#397, #51): ?prova=jorden öppnar jordens läge vid 250 miljoner år med den forntida kartan, som följer tiden. Ett produktionsbygge har inte läget.
-  await check('jordens läge: ?prova=jorden visar den forntida kartan, som följer tiden och är märkt Rekonstruktion (#51)', async () => {
+  // Nya sidan (#4659): växlaren Människans/Jordens historia står inte i startbilden (k1: högst 9 kontroller); ingången är raden Jordens historia i Meny,
+  // och i jordens läge syns växlaren så att man kommer tillbaka.
+  await check('jordens läge: på nya sidan öppnas det från Meny och växlaren syns först i jordens läge (#4659)', async () => {
     const cp = await context.newPage();
     const cpAw = abortWatch(cp);
     const errs = [];
     cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}#y=1500`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await cp.waitForSelector('#mode-switch', { state: 'attached', timeout: T.load });
+      await avslutaStartbild(cp);
+      const syns = () => cp.locator('#mode-switch').isVisible();
+      if (await syns()) throw new Error('växlaren står i startbilden i människans läge');
+      await cp.locator('#more-toggle').click();
+      await cp.locator('#btn-earth-history').click({ timeout: T.step });
+      await cp.waitForFunction(() => document.body.dataset.domain === 'geologic' && !document.getElementById('geo-slider').hidden, null, { timeout: T.step });
+      if (!(await syns())) throw new Error('växlaren syns inte i jordens läge');
+      if (!/[#&]d=geologic(&|$)/.test(await cp.evaluate(() => location.hash))) throw new Error('adressen bär inte d=geologic');
+      await cp.click('#mode-switch button[data-domain="human"]');
+      await cp.waitForFunction(() => document.body.dataset.domain === 'human', null, { timeout: T.step });
+      if (await syns()) throw new Error('växlaren står kvar i människans läge');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'växlaren göms i människans läge på nya sidan, Meny > Jordens historia öppnar jordens läge med d=geologic i adressen, och växlaren tar tillbaka';
+    } finally { await cp.close(); }
+  });
+
+  // Jordens läge för alla (#397, #51, #4659): sidan startar i människans läge, Jordens historia i lägesväxlaren öppnar det vid 250 miljoner år med den forntida
+  // kartan, som följer tiden (rekonstruktionen följer samma flagga som läget, #5209 punkt 3). ?prova=jorden finns inte mer och ger ingen provmärkning.
+  await check('jordens läge: på för alla, öppnas från lägesväxlaren vid 250 miljoner år och visar den forntida kartan, som följer tiden och är märkt Rekonstruktion (#51, #4659)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    cp.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text())) errs.push(m.text()); });
     const kartor = new Set();
     cp.on('request', r => { const m = /forntida-kust\/(\d+)Ma\.json/.exec(r.url()); if (m) kartor.add(Number(m[1])); });
     try {
       const base = BASE.replace(/#.*$/, '');
-      await cpAw.goto(`${base}?prova=jorden`);
+      await cpAw.goto(`${base}?prova=jorden`); // en gammal länk: ignoreras utan fel och utan provmärkning
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) {
-        if (await cp.locator('#geo-slider').count()) throw new Error('jordens läge finns i ett bygge utan provlägen');
-        return 'bygget har inte provlägen: ?prova=jorden gör ingenting';
-      }
+      await cp.waitForSelector('#mode-switch', { timeout: T.load });
+      await avslutaStartbild(cp);
+      if (await cp.evaluate(() => document.body.dataset.domain) !== 'human') throw new Error('sidan startar inte i människans läge');
+      if (await cp.locator('#prova-note:not(.prova-tyst)').count()) throw new Error('?prova=jorden ger en provmärkning');
+      if (kartor.size) throw new Error(`forntida kartor hämtades i människans läge: ${[...kartor].join(', ')}`);
+      await cp.locator('#mode-switch button[data-domain="geologic"]').click();
       const shows = ma => cp.waitForFunction(n => new RegExp(`(^|\\D)${n} miljoner`).test(document.querySelector('.geo-mark strong')?.textContent ?? ''), ma, { timeout: T.step });
       await shows(250);
       // Rutan om kustlinjen ligger inte på globen (#4677): märkningen med modell, version, licens och osäkerhet står i Om kartan
@@ -22693,7 +22733,7 @@ async function run(browser, vp) {
     const errs = [];
     cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
     try {
-      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}#d=geologic&ma=250`);
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: inga förklaringar';
       const btn = cp.locator('.geo-words-btn'), box = cp.locator('#geo-words');
@@ -22726,7 +22766,7 @@ async function run(browser, vp) {
     const errs = [];
     cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
     try {
-      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}#d=geologic&ma=250`);
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
       const at = (n, ma) => cp.waitForFunction(([i, m]) => {
@@ -22760,7 +22800,7 @@ async function run(browser, vp) {
     const errs = [];
     cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
     try {
-      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden#d=geologic&ma=100`);
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=dinosaurier#d=geologic&ma=100`);
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
       await cp.waitForSelector('#geo-slider .geo-crumb', { timeout: T.step });
@@ -22789,7 +22829,7 @@ async function run(browser, vp) {
     const errs = [];
     cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
     try {
-      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden#d=geologic&ma=100`);
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}#d=geologic&ma=100`);
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen Mer-rad';
       await cp.waitForSelector('#geo-slider .geo-crumb', { timeout: T.step });
@@ -22816,7 +22856,7 @@ async function run(browser, vp) {
     const errs = [];
     cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
     try {
-      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=dinosaurier#d=geologic&ma=250`);
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
       await avslutaStartbild(cp);
@@ -22872,7 +22912,7 @@ async function run(browser, vp) {
     const errs = [];
     cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
     try {
-      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=dinosaurier#d=geologic&ma=250`);
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
       let antal = 0;
@@ -22904,7 +22944,7 @@ async function run(browser, vp) {
     const errs = [];
     cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
     try {
-      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}#d=geologic&ma=250`);
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
       const steps = await cp.evaluate(async () => (await (await fetch('data/turer/jordens/bergskedjorna.json')).json()).steps.map(s => ({ title: s.title.sv, ranges: s.ranges })));
@@ -22945,6 +22985,11 @@ async function run(browser, vp) {
         await cp.route(u => isFont(u.href), r => r.abort());
       }
       await cpAw.goto(`${BASE.replace(/#.*$/, '')}?geologi=1&ma=150`);
+      await cp.waitForSelector('#geo-slider .geo-about summary', { state: 'attached', timeout: T.load });
+      // Översiktsraden ligger i Om kartan (#4677); på telefon bakom Mer
+      const mer = cp.locator('.geo-more-btn');
+      if (await mer.isVisible() && await mer.getAttribute('aria-expanded') !== 'true') await mer.click();
+      if (!(await cp.evaluate(() => document.querySelector('#geo-slider .geo-about').open))) await cp.click('#geo-slider .geo-about summary');
       await cp.waitForSelector('#geo-slider .geo-ov-range', { timeout: T.load });
       const notes = await cp.evaluate(() => [...document.querySelectorAll('#geo-slider .geo-ov-note')].map(n => n.textContent));
       if (!/539 miljoner år/.test(notes[0] ?? '') || !/12 %/.test(notes[0])) throw new Error(`fanerozoikums andel: ${notes[0]}`);
@@ -22957,7 +23002,7 @@ async function run(browser, vp) {
       await cp.locator('#geo-slider .geo-ov-range').fill('2300');
       await cp.waitForFunction(() => /2\s?300/.test(document.querySelector('.geo-big').textContent), null, { timeout: T.step });
       await cp.waitForSelector('#geo-slider .geo-nomap', { state: 'visible', timeout: T.step });
-      const why = await cp.textContent('#geo-slider .geo-nomap');
+      const why = await cp.textContent('#geo-slider .geo-map'); // låg panel: det viktigaste kort på raden, skälet i Om kartan
       if (!/fanerozoikum/i.test(why)) throw new Error(`förklaringen: ${why}`);
       // Tillbaka in i fanerozoikum: förklaringen försvinner
       await cp.locator('#geo-slider .geo-ov-range').fill('4300');

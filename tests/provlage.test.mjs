@@ -163,3 +163,12 @@ test('produktionskontrollen kräver exakt en AMNEN_I_PRODUKTION och inga andra e
   assert.equal(r.status, 1);
   assert.match(r.stderr, /påslagna men bygget är inte för dev/);
 });
+
+test('?prova=jorden (#4659) finns inte mer: ignoreras utan att stänga av de andra proven', () => {
+  assert.equal(provaNamn('?prova=jorden', true).size, 0);
+  assert.deepEqual([...provaNamn('?prova=dittar,jorden', true)], ['dittar']);
+  assert.deepEqual([...aktivaNamn('?prova=jorden', true)].sort(), [...aktivaNamn('', true)].sort(), 'samma som utan parametern');
+  assert.equal(aktivaNamn('?prova=jorden', true).has('overraska'), true);
+  assert.equal(aktivaNamn('?prova=jorden', false).size, 0);
+  assert.equal(aktivaNamn('?prova=jorden,av', true).has('av'), true);
+});

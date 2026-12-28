@@ -1,7 +1,7 @@
 // Den dolda förhandsvisningen av jordens läge (#3778): flaggan ?geologi=1 och tiden ur &ma=. Själva monteringen prövas i webbläsaren.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { geologicPreview, previewMa, startsInGeologic, DEFAULT_PREVIEW_MA, PROVA_START } from '../js/geologic-preview.js';
+import { geologicPreview, previewMa, startsInGeologic, visibleTours, DEFAULT_PREVIEW_MA, PROVA_START } from '../js/geologic-preview.js';
 import { geologicAllowed, GEOLOGIC_ENABLED } from '../js/state.js';
 
 test('förhandsvisningen kräver ?geologi=1 i adressen', () => {
@@ -45,11 +45,14 @@ test('förhandsvisningen startar i människans läge om adressen inte ber om en 
   assert.equal(startsInGeologic(null), false);
 });
 
-test('provläget ?prova=jorden (#397) släpper in jordens läge bara i dev-bygget', () => {
-  assert.equal(geologicAllowed('?prova=jorden', true), true);
-  assert.equal(geologicAllowed('?prova=dittar,jorden', true), true);
-  assert.equal(geologicAllowed('?prova=jorden', false), GEOLOGIC_ENABLED);
-  assert.equal(geologicAllowed('?prova=jordens', true), GEOLOGIC_ENABLED);
+test('jordens läge är på för alla (#4659) och ?prova=jorden gör varken till eller från', () => {
+  assert.equal(GEOLOGIC_ENABLED, true);
+  for (const s of ['', '?prova=jorden', '?prova=dittar,jorden', '?vy=dagens', null]) assert.equal(geologicAllowed(s), true, String(s));
   assert.equal(previewMa('?prova=jorden', PROVA_START.ma), PROVA_START.ma);
   assert.equal(previewMa('?prova=jorden&ma=90', PROVA_START.ma), 90);
+});
+
+test('dinosaurieturerna (Paleobiology Database, licensen #52 ej kontrollerad) visas inte för besökare', () => {
+  assert.deepEqual(visibleTours(false), ['pangea', 'bergskedjorna']);
+  assert.deepEqual(visibleTours(true), ['pangea', 'dinosaurernas-tid', 'fjaderdinosaurierna', 'rekordjattarna', 'bergskedjorna']);
 });

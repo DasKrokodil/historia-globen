@@ -9,7 +9,6 @@ import { say } from './ui/status.js';
 import { parseAmnen, aktivtAmne, tillampaAmne, styrdaLager, antalPerAmne } from './amnen.js'; // spår 2A (#5054): datan och härledningen
 import { amneForTema, narmasteAr, iAmnetNara } from './amnen-ark-rules.js';
 import { skapaOmradeEtikett } from './ui/omrade-etikett.js'; // ett tryck på ett område ger bara en etikett (#4572)
-import { PROVLAGE } from './prova-bygge.js';
 import { startaStartbild } from './amnen-start.js'; // lugn startbild tills besökaren rör något (k1, kombination A)
 
 const forstaMening = text => { const m = String(text ?? '').match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : String(text ?? ''); };
@@ -33,13 +32,13 @@ export async function createAmnenArk(app) {
 
   document.body.classList.add('prova-amnen');
   app.omradeEtikett = skapaOmradeEtikett();
-  // Jordens historia (Pangea, dinosaurier) är bara i dev-bygget och bara med ?prova=jorden (geologicAllowed). I nya sidan finns lägesväxlaren inte förrän läget är på,
-  // så en rad i Meny öppnar det (mobilprov 2026-12-28, punkt 3). Produktionsbygget får ingen rad (PROVLAGE=false) och är oförändrat. Texten är den befintliga geo.switch.earth.
-  if (PROVLAGE && !new URLSearchParams(location.search).getAll('prova').join(',').split(',').includes('jorden')) {
+  // Jordens historia (#4659): på nya sidan står växlaren Människans/Jordens historia inte i startbilden (högst 9 kontroller, k1) utan visas först i jordens läge
+  // (css/style.css); ingången är en rad i Meny (mobilprov 2026-12-28, punkt 3) som trycker på växlarens knapp, så att adressen och Bakåt går som med växlaren.
+  {
     const host = document.getElementById('mg-help-body');
     if (host) {
       const b = el('button', 'chip-btn', ui('geo.switch.earth')); b.type = 'button'; b.id = 'btn-earth-history';
-      b.addEventListener('click', () => { const q = new URLSearchParams(location.search); q.set('prova', 'jorden'); location.href = `${location.pathname}?${q}`; });
+      b.addEventListener('click', () => document.querySelector('#mode-switch button[data-domain="geologic"]')?.click());
       host.append(b);
     }
   }

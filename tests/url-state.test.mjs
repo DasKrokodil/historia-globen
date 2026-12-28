@@ -247,8 +247,8 @@ test('jordens läge: d och ma skrivs bara där, människans läge är oförändr
   assert.ok(!new URLSearchParams(hash.slice(1)).has('y'), 'y skrivs inte i jordens läge');
 });
 
-test('jordens läge: avstängd väg, en länk med d öppnas som förut (#3777)', () => {
-  assert.equal(GEOLOGIC_ENABLED, false, 'jordens läge är avstängt för besökare tills version 8 är klar');
+test('jordens läge: på för alla (#4659); decodeHash läser d och ma bara med { geologic: true } (#3777)', () => {
+  assert.equal(GEOLOGIC_ENABLED, true, 'jordens läge är på för alla besökare i version 8 (DasKrokodil 2026-12-24 och 2026-12-28)');
   // Utan { geologic: true } är d och ma okända fält: länken med y öppnas som om d saknades, och en länk utan y ger startläget
   assert.deepEqual(decodeHash('#y=1325&d=geologic&ma=66&l=areas'), decodeHash('#y=1325&l=areas'));
   assert.deepEqual(decodeHash('#y=1325&d=jorden&l=areas'), decodeHash('#y=1325&l=areas'));
