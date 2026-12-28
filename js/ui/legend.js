@@ -26,6 +26,12 @@ const LOW_LANDSCAPE = '(max-height: 480px) and (orientation: landscape)'; // sam
  * om det ryms (data-low-top, som css läser). Bara när något täcker den, så att alla andra ytor ligger som förut.
  * Med raden som alltid syns (flödets enhet och källa, #3750) är rutan högre och ryms inte där, och likadant när rubriken står för lågt: då läggs den till höger, under knapparna (data-low-right, #5239).
  */
+/** Ovankanten på ämnesraden (pillret och statusraden): där slutar det som får ligga ovanför den i vänsterkolumnen. Oändligt om ingen rad syns. */
+function amneRadTop() {
+  const rad = [...document.querySelectorAll('.amne-rad > :not([hidden])')].filter(e => e.getClientRects().length && getComputedStyle(e).position !== 'absolute').map(e => e.getBoundingClientRect());
+  return rad.length ? Math.min(...rad.map(b => b.top)) : Infinity;
+}
+
 function legendTop(lg) {
   const mast = document.querySelector('.masthead');
   let top = Math.round((mast ? mast.getBoundingClientRect().bottom : 56) + 8);
@@ -40,6 +46,16 @@ function legendTop(lg) {
   const bar = document.querySelector(document.querySelector('.app.focusing.focus-var') ? '#focus-bar' : '.controls');
   const r = bar && !bar.hidden && bar.getClientRects().length ? bar.getBoundingClientRect() : null;
   const covered = r && me.top + h > r.top + 8 && me.top < r.bottom - 8;
+  // Ämnesraden (pillret och statusraden) ligger nere till vänster: når förklaringen ner dit läggs den i högerkolumnen i stället för över raden (#5276)
+  const radTop = amneRadTop();
+  // Med ämnesraden synlig är vänsterkolumnen rubrikens och radens: förklaringen står alltid i högerkolumnen, så att den aldrig hamnar över pillret eller rubrikens rader
+  if (radTop !== Infinity && !covered) {
+    lg.dataset.lowRight = '1';
+    const under = ['.top-actions', '#amnen-spela'].map(q => { const n = document.querySelector(q); return n && n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden' ? n.getBoundingClientRect().bottom : 0; });
+    top = Math.round(Math.max(62, ...under) + 8);
+    lg.style.top = `${top}px`;
+    return top;
+  }
   if (covered && (mast ? mast.getBoundingClientRect().top : Infinity) >= h + 16) { lg.dataset.lowTop = '1'; lg.style.top = '8px'; top = 8; }
   else if (covered) { // med raden som alltid syns, eller när rubriken står för lågt för att förklaringen ska rymmas ovanför den (gamla ytan i 800 × 360, #5239): till höger, under knapparna
     lg.dataset.lowRight = '1';
@@ -60,7 +76,7 @@ export class ReligionLegend {
   constructor({ legend, pop }) {
     Object.assign(this, { legend, pop });
     this.onFacts = () => {};
-    document.addEventListener('figurnot-andrad', () => { if (!matchMedia(LOW_LANDSCAPE).matches) this.fit(); }); // noten visas, döljs eller viks ut: förklaringen flyttas så att ingen text ligger över annan (#5237)
+    document.addEventListener('figurnot-andrad', () => this.fitSoon?.()); // noten visas, döljs eller viks ut: förklaringen flyttas så att ingen text ligger över annan (#5237)
     this.onKeep = () => {};
     this.onAbout = () => {}; // knappen "Läs om religionerna" (#308)
     this.onChooseLayers = () => {}; // knappen Välj lager under ett tema (#3467)
@@ -97,11 +113,14 @@ export class ReligionLegend {
       if (d && this.sect[d.dataset.sect] !== d.open) { this.sect[d.dataset.sect] = d.open; this.fitSoon(); }
     }, true);
     this.fit = this.fit.bind(this);
-    this.fitSoon = () => { cancelAnimationFrame(this._raf); this._raf = requestAnimationFrame(this.fit); };
+    // En andra mätning när rubrikplattan har satt sig: noten under årtalet fälls in och ut efter första mätningen, och förklaringen stod då kvar för högt (#5277)
+    this.fitSoon = () => { cancelAnimationFrame(this._raf); this._raf = requestAnimationFrame(this.fit); clearTimeout(this._sen); this._sen = setTimeout(this.fit, 700); };
     addEventListener('resize', this.fitSoon);
     // Samtidigt-kortet, faktarutan, panelen och fokusraden byter höjd och plats: förklaringen får det som blir över
     const ro = new ResizeObserver(this.fitSoon);
-    for (const el of document.querySelectorAll(OBSTACLES + ', .masthead')) ro.observe(el);
+    for (const el of document.querySelectorAll(OBSTACLES + ', .masthead, .amne-rad, #amnen-spela, .timebar')) ro.observe(el);
+    const rad = document.querySelector('.amne-rad'); // ämnesraden lyfts med style (js/amnen-ark.js): förklaringen flyttas när den hamnar i vägen (#5276)
+    if (rad) new MutationObserver(this.fitSoon).observe(rad, { attributes: true, attributeFilter: ['style'] });
     new MutationObserver(this.fitSoon).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
     document.addEventListener('animationend', this.fitSoon, true);
     this.highlight = null; // religionen som lyses upp på kartan (#271)
@@ -286,7 +305,10 @@ export class ReligionLegend {
     body.hidden = !open; body.style.maxHeight = '';
     if (!open) return;
     const me = lg.getBoundingClientRect();
-    let limit = mast ? Math.min(innerHeight - 150, mast.getBoundingClientRect().top) : innerHeight - 150;
+    const tb = matchMedia(LOW_LANDSCAPE).matches ? document.querySelector('.timebar') : null; // i låg liggande yta slutar tidsraden 110 px upp, inte 150
+    const nere = tb && tb.getClientRects().length ? Math.round(tb.getBoundingClientRect().top - 6) : innerHeight - 150;
+    let limit = mast ? Math.min(nere, mast.getBoundingClientRect().top) : nere;
+    if (!lg.dataset.lowRight) limit = Math.min(limit, amneRadTop() - 8); // till vänster slutar listan där ämnesraden (pillret, beskrivningen, statusraden) börjar (#5276, #5277)
     for (const el of document.querySelectorAll(OBSTACLES)) {
       if (el.hidden || getComputedStyle(el).display === 'none') continue;
       const r = el.getBoundingClientRect();
@@ -458,7 +480,8 @@ export class EmpireLegend {
       if (e.key === 'Escape') { e.stopPropagation(); this.onClose(); }
     });
     this.fit = this.fit.bind(this);
-    this.fitSoon = () => { cancelAnimationFrame(this._raf); this._raf = requestAnimationFrame(this.fit); };
+    // En andra mätning när rubrikplattan har satt sig: noten under årtalet fälls in och ut efter första mätningen, och förklaringen stod då kvar för högt (#5277)
+    this.fitSoon = () => { cancelAnimationFrame(this._raf); this._raf = requestAnimationFrame(this.fit); clearTimeout(this._sen); this._sen = setTimeout(this.fit, 700); };
     addEventListener('resize', this.fitSoon);
     const ro = new ResizeObserver(this.fitSoon);
     for (const el of document.querySelectorAll(OBSTACLES + ', .masthead')) ro.observe(el);
@@ -528,7 +551,9 @@ export class EmpireLegend {
     body.hidden = !this.open; body.style.maxHeight = '';
     if (!this.open) return;
     const me = lg.getBoundingClientRect();
-    let limit = mast ? Math.min(innerHeight - 150, mast.getBoundingClientRect().top) : innerHeight - 150;
+    const tb = matchMedia(LOW_LANDSCAPE).matches ? document.querySelector('.timebar') : null; // i låg liggande yta slutar tidsraden 110 px upp, inte 150
+    const nere = tb && tb.getClientRects().length ? Math.round(tb.getBoundingClientRect().top - 6) : innerHeight - 150;
+    let limit = mast ? Math.min(nere, mast.getBoundingClientRect().top) : nere;
     for (const el of document.querySelectorAll(OBSTACLES)) {
       if (el.hidden || getComputedStyle(el).display === 'none') continue;
       const r = el.getBoundingClientRect();
