@@ -1083,7 +1083,8 @@ export class Panel {
       this.count.textContent = t(this.copy.badgeOff) || 'av';
       this.count.classList?.add('is-off');
       this.syncEventsToggle(false, this.count.textContent);
-      this.toggle.setAttribute('aria-label', this.accessibleName(t(this.copy.eventsOff)));
+      // Stängd: ett tryck öppnar listan och slår på Händelser (#4177), så etiketten säger det i stället för att påstå att listan är tom (#5283)
+      this.toggle.setAttribute('aria-label', this.accessibleName(t(this.copy.eventsOffClosed) && !this.root.classList.contains('open') ? t(this.copy.eventsOffClosed) : t(this.copy.eventsOff)));
       this.sub.textContent = t(this.copy.eventsOff);
       // Den enda åtgärden i den tomma listan är en tydlig ifylld knapp (#3498). Samtidigt slår inte på Händelser själv: lager ändras bara av besökaren.
       const enable = document.createElement('button');
@@ -1520,7 +1521,7 @@ export class Panel {
       <div class="story-label">${esc(label)}</div>
       ${placeCard ? `<div class="place-head"><h3 tabindex="-1">${esc(t(name))}</h3>${headEmblems}${countryCard ? actionHtml : ''}</div>` : `<h3>${themeIcon(icon)}${esc(t(name))}</h3>`}
       ${banner ? `<p class="theme-filter-note place-banner">${esc(banner)}</p>` : ''}
-      ${!placeCard && (srcs.length || scope || species) ? srcLine(srcs, false) : ''}
+      ${!placeCard && (srcs.length || species) ? srcLine(srcs, false) : ''}
       <div class="story">${lead ? `<p class="place-type">${esc(lead)}</p>` : ''}
       ${placeCard && caps.length ? placeCapitalHtml(caps) : ''}
       ${placeCard ? `<p class="place-state" data-place-state${state || stateJump ? '' : ' hidden'}>${esc(state)}${placeJumpHtml(stateJump)}</p>` : ''}

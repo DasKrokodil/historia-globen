@@ -165,6 +165,13 @@ export class FunFacts {
     this._prepareSurprise(true);
   }
 
+  /** Namnet på nästa kort i knappen (#5283): de två första händelsernas rubriker ur datan, inte ett årtal som kan skilja sig från texten. */
+  _surpriseTitle(fact) {
+    const names = fact.events.map(id => this.byId[id] && t(this.byId[id].title)).filter(Boolean).slice(0, 2);
+    if (!names.length) return formatYear(fact.show[0]);
+    return new Intl.ListFormat(LANG, { type: 'conjunction' }).format(names);
+  }
+
   /** Förhandsvalet förbrukar varken regionbalans, steg eller listan över senast visade kort (#997). */
   _prepareSurprise(force = false) {
     const range = this.surpriseRange?.() ?? null;
@@ -176,7 +183,7 @@ export class FunFacts {
     if (!this.surprise) return;
     const fact = this.nextSurprise?.fact;
     this.surprise.disabled = !fact;
-    this.surprise.textContent = fact ? ui('ff.surpriseTarget', { year: formatYear(fact.show[0]) }) : ui('ff.surprise');
+    this.surprise.textContent = fact ? ui('ff.surpriseTarget', { title: this._surpriseTitle(fact) }) : ui('ff.surprise');
     if (fact) this.surprise.dataset.year = String(fact.show[0]);
     else delete this.surprise.dataset.year;
   }

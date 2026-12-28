@@ -83,13 +83,13 @@ test('"Dölj" finns bara på sådant som går att visa igen', () => {
 
 test('Visste du?-kortet: Nästa kort och Hoppa till på alla fem språk', () => {
   assert.equal(ui.sv['ff.next'], 'Nästa kort');
-  assert.equal(ui.sv['ff.surpriseTarget'], 'Hoppa till {year}');
+  assert.equal(ui.sv['ff.surpriseTarget'], 'Nästa Visste du?: {title}');
   assert.match(html, /<button id="ff-next"[^>]*data-i18n="ff\.next">Nästa kort<\/button>/);
   for (const l of SPRAK) {
     assert.ok(ui[l]['ff.next'], `${l}: ff.next`);
-    assert.ok(ui[l]['ff.surpriseTarget'].includes('{year}'), `${l}: ff.surpriseTarget har {year}`);
+    assert.ok(ui[l]['ff.surpriseTarget'].includes('{title}'), `${l}: ff.surpriseTarget har {title}`);
     assert.ok(!ui[l]['ff.surpriseTarget'].includes('→'), `${l}: ff.surpriseTarget är ett verb, inte "Visste du? →"`);
-    assert.ok(!ui[l]['ff.surpriseTarget'].includes(ui[l]['ff.surprise']), `${l}: hoppknappen upprepar inte frågan Visste du?`);
+    assert.ok(ui[l]['ff.surpriseTarget'].includes(ui[l]['ff.surprise'].replace(/…\?$/, '')), `${l}: knappen säger vilket kort som kommer`);
   }
   assert.ok(!('common.next' in ui.sv) || !html.includes('data-i18n="common.next"'), 'common.next används inte längre av kortet');
 });

@@ -7138,3 +7138,11 @@ body.prova-amnen .split-btn > #btn-panel { border-radius: 999px; }
   body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .amnen-spela.spelar-nu { position: fixed; top: 4px; left: 272px; right: auto; margin: 0; width: auto; padding: 0; background: none; border: 0; box-shadow: none; }
   body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .amnen-spela.spelar-nu :is(.amnen-spela-borja, .amnen-spela-rad) { display: none; }
 }
+
+/* UX-granskningen 2026-12-28 (#5283): Fortsätt i pausraden var 99 × 26 px; minst 44 px att trycka på i smal skärm. Nedräkningen får radbrytas i stället för att klippas. */
+@media (max-width: 760px) {
+  .pause-note .pause-go { min-height: 44px; padding-inline: 16px; }
+  .pause-countdown { white-space: normal; }
+}
+/* #5283: Hjälp och För lärare lät "Välj ett ämne" och kortet skymta bakom texten (--panel-bg är 97 %); täckande bakgrund som panelen #4337, utseendet i övrigt oförändrat */
+.help-card { background: var(--night-2); }

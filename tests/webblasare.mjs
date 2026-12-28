@@ -8757,6 +8757,56 @@ async function run(browser, vp) {
 
   // #1712: den fristående Mer-menyn i 800 px bred vy och mobilens Meny i 640 px bred vy får inte
   // lägga de sista valen under nederkanten. Varje val rullas fram, mäts i fönstret och trycks med riktig touch.
+  await check('UX-smårättningar: 200 % zoom täcker inte årtalet, Esc i språkmenyn ger fokus till Meny, Hjälp är täckande och Fortsätt är minst 44 px (#5283)', async () => {
+    // 200 % zoom = 640 × 400 CSS-px: "Välj ett ämne" ligger inte över årtalet
+    {
+      const { tp, tctx, errs } = await touchPage({ width: 640, height: 400 });
+      try {
+        await tp.goto(`${BASE}?ny=5283-zoom`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(1500);
+        const m = await tp.evaluate(() => {
+          const a = document.getElementById('year-big')?.getBoundingClientRect(), k = document.getElementById('amne-knapp')?.getBoundingClientRect();
+          return a && k && k.width ? { a: { l: a.left, r: a.right, t: a.top, b: a.bottom }, k: { l: k.left, r: k.right, t: k.top, b: k.bottom } } : null;
+        });
+        if (m) {
+          const over = !(m.k.r <= m.a.l || m.k.l >= m.a.r || m.k.b <= m.a.t || m.k.t >= m.a.b);
+          if (over) throw new Error(`640 × 400: Välj ett ämne täcker årtalet (${JSON.stringify(m)})`);
+        }
+        if (errs.length) throw new Error(errs.join('; '));
+      } finally { await tctx.close(); }
+    }
+    // Esc i språkmenyn: fokus på Meny, inte på body
+    {
+      const { tp, tctx } = await touchPage({ width: 1280, height: 800 });
+      try {
+        await tp.goto(`${BASE}?ny=5283-esc`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tapReal(tp, '#more-toggle', 'Meny');
+        if (await tp.isVisible('#menu-lang')) {
+          await tp.click('#menu-lang');
+          await tp.keyboard.press('Escape');
+          const aktiv = await tp.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
+          if (aktiv === 'BODY') throw new Error('Esc i språkmenyn lämnar fokus på body');
+        }
+      } finally { await tctx.close(); }
+    }
+    // Hjälp och För lärare är täckande
+    {
+      const { tp, tctx } = await touchPage({ width: 400, height: 800 });
+      try {
+        await tp.goto(`${BASE}?ny=5283-hjalp`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        const alfa = await tp.evaluate(() => { const c = getComputedStyle(document.getElementById('help')).backgroundColor; const m = c.match(/\/\s*([\d.]+)\s*\)/) ?? c.match(/rgba\([^)]*,\s*([\d.]+)\)/); return m ? Number(m[1]) : 1; });
+        if (alfa < 1) throw new Error(`Hjälp är genomskinlig (alfa ${alfa})`);
+        const alfa2 = await tp.evaluate(() => { const c = getComputedStyle(document.getElementById('teacher')).backgroundColor; const m = c.match(/\/\s*([\d.]+)\s*\)/) ?? c.match(/rgba\([^)]*,\s*([\d.]+)\)/); return m ? Number(m[1]) : 1; });
+        if (alfa2 < 1) throw new Error(`För lärare är genomskinlig (alfa ${alfa2})`);
+        const knapp = await tp.evaluate(() => { const b = document.getElementById('pause-go'); const cs = getComputedStyle(b); return parseFloat(cs.minHeight) || 0; });
+        if (knapp < 44) throw new Error(`Fortsätt i pausraden har min-height ${knapp} px i smal skärm`);
+      } finally { await tctx.close(); }
+    }
+  });
+
   await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#1712)', async () => {
     const actions = [
       ['#btn-intro', '#intro'], ['#btn-help', '#help'], ['#btn-sources', '#sources-dialog'], ['#btn-quote', '#quote'], ['#btn-teacher', '#teacher'],
@@ -18570,7 +18620,7 @@ async function run(browser, vp) {
     const forecast = await surprise.evaluate(async button => {
       const { formatYear } = await import('./js/model.js');
       const year = Number(button.dataset.year);
-      return { year, valid: button.dataset.year != null && Number.isFinite(year) && button.textContent.trim() === `Hoppa till ${formatYear(year)}` };
+      return { year, valid: button.dataset.year != null && Number.isFinite(year) && button.textContent.trim().startsWith('Nästa Visste du?: ') && button.textContent.trim().length > 'Nästa Visste du?: '.length && !/\d{3,4} f\.Kr\./.test(button.textContent) };
     });
     if (!forecast.valid) throw new Error('Visste du?-knappen saknar sitt datahämtade målår');
     const selection = await page.evaluate(async () => {
@@ -18656,9 +18706,9 @@ async function run(browser, vp) {
         const expected = await pp.evaluate(async target => {
           const { ui } = await import('./js/i18n.js');
           const { formatYear } = await import('./js/model.js');
-          return { target: ui('ff.surpriseTarget', { year: formatYear(target) }), from: ui('jumpBack.from', { year: formatYear(1325) }) };
+          return { target: ui('ff.surpriseTarget', { title: '' }), from: ui('jumpBack.from', { year: formatYear(1325) }) };
         }, target);
-        if ((await surprise.textContent()).trim() !== expected.target) throw new Error(`${lang}: knappen visar inte det väntade målåret`);
+        { const knapp = (await surprise.textContent()).trim(); if (!knapp.startsWith(expected.target.trim()) || knapp.length <= expected.target.trim().length || /\d{3,4}\s*(f\.Kr\.|BC|v\. Chr\.)/.test(knapp)) throw new Error(`${lang}: knappen säger "${knapp}", väntade Nästa-prefixet och kortets namn`); }
         await surprise.evaluate(button => button.click());
         await pp.waitForSelector('#jump-back:not([hidden])', { state: 'visible', timeout: T.step });
         if ((await state()).year !== target) throw new Error(`${lang}: det visade målåret nåddes inte`);
@@ -28986,7 +29036,7 @@ async function run(browser, vp) {
         // Visste du?-kortet: Nästa kort och Hoppa till (inte "Nästa" och "Visste du? → år")
         const kort = await tp.evaluate(() => ({ next: document.getElementById('ff-next').textContent.trim(), surprise: document.getElementById('ff-surprise').textContent.trim(), year: document.getElementById('ff-surprise').dataset.year }));
         if (kort.next !== uiNyckel(lang, 'ff.next')) throw new Error(`${lang}: Nästa-knappen säger "${kort.next}", väntade "${uiNyckel(lang, 'ff.next')}"`);
-        if (kort.surprise.includes('→') || !uiNyckel(lang, 'ff.surpriseTarget').split('{year}').map(d => d.trim()).filter(Boolean).every(d => kort.surprise.includes(d))) throw new Error(`${lang}: hoppknappen säger "${kort.surprise}"`);
+        if (kort.surprise.includes('→') || !uiNyckel(lang, 'ff.surpriseTarget').split('{title}').map(d => d.trim()).filter(Boolean).every(d => kort.surprise.includes(d))) throw new Error(`${lang}: hoppknappen säger "${kort.surprise}"`);
         // Kom igång: × är utgången, Hoppa över finns inte
         await oppnaMenyval(tp, '#btn-intro');
         await tp.click('#btn-intro');
