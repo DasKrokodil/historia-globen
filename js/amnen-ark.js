@@ -27,6 +27,8 @@ export async function createAmnenArk(app) {
   const allaKategorier = () => { const f = new Set(store.state.filters); return f.size === alla.size && [...alla].every(k => f.has(k)); };
 
   document.body.classList.add('prova-amnen');
+  // Hjälpen säger var Teman finns: i nya sidan under Välj ett ämne (Meny har ingen gruppen Visa där; granskningen 2026-12-28, fynd 18)
+  { const h = document.querySelector('[data-i18n="help.s3t"]'); if (h) h.textContent = ui('help.s3t.amnen'); }
   app.avslutaStart = startaStartbild(document.body, document);
 
   // Språk och Större text som rader i Meny (#5089): toppknappen #btn-lang göms i provläget (CSS), raden öppnar samma språklista; Större text är samma val som
