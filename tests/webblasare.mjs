@@ -3209,7 +3209,7 @@ async function run(browser, vp) {
     try {
       await tp.goto(`${BASE}?lang=de#y=-200&f=war:puniska-krigen`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
-      await tp.waitForTimeout(2500);
+      await tp.waitForFunction(() => document.querySelector('[title^="Bis „"],[aria-label^="Bis „"],[title^="Bis die"],[title^="Bis Die"]'), null, { timeout: T.step }).catch(() => {}); // väntar in kapitelbanden i stället för en fast paus (de kom för sent i en långsam körning)
       const band = await tp.evaluate(() => [...document.querySelectorAll('[title^="Bis „"],[aria-label^="Bis „"],[title^="Bis die"],[title^="Bis Die"]')].map(e => e.getAttribute('title') || e.getAttribute('aria-label')));
       if (!band.length) throw new Error('inga kapitelnamn med „Bis“ hittades');
       const fel = band.filter(s => !/^Bis „[^“]+“/.test(s));
@@ -3218,6 +3218,7 @@ async function run(browser, vp) {
       await tp.goto(`${BASE}#y=2000&l=`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.waitForTimeout(2500);
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.rymdobjekt !== undefined, null, { timeout: T.step }).catch(() => {}); // läget sätts när rymdlagret har startat, i en långsam körning senare än pausen
       const rymd = await tp.evaluate(() => ({ antal: document.getElementById('globe-canvas').dataset.rymdobjekt, ruta: document.getElementById('rymd-val')?.checked, sparat: localStorage.getItem('hg-rymdobjekt') }));
       if (rymd.antal !== '0' || rymd.ruta) throw new Error(`Rymdobjekt står på med l=: ${JSON.stringify(rymd)}`);
       if (rymd.sparat === '0') throw new Error('valet sparades av adressen');
@@ -4173,6 +4174,8 @@ async function run(browser, vp) {
   await check('Provläget Animationer: utbrottet vid Vesuvius visar Neapelbukten nära, når Pompeji dag 2 och lämnar tillbaka globen (#4739)', async () => {
     const id = 'vesuvius-79', { tp, tctx, errs } = await touchPage(vp);
     try {
+      // Väsen är på som standard och lägger raden "Visa listan över väsen" i sidhuvudet; på 400 px minskar den den fria ytan och Neapelbukten får inte plats: provet gäller animationen, så väsen stängs av
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-omrade-vasen', '0'); } catch { /* utan lagring */ } });
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
       await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
@@ -4190,6 +4193,8 @@ async function run(browser, vp) {
       await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'askmoln:still', null, { timeout: T.load });
       if (await tp.locator('.animation-klocka').innerText() !== 'Dag 2, kl. 20:05') throw new Error(`slutbildens klocka: ${await tp.locator('.animation-klocka').innerText()}`);
       await tp.waitForTimeout(500);
+      // Kameran glider in mot slutbilden: vänta in att skyltarna fått plats (tar längre tid i en långsam körning) i stället för att mäta mitt i glidet
+      await tp.waitForFunction(() => { const r = n => [...document.querySelectorAll('.animation-etikett')].find(e => e.textContent.includes(n))?.getBoundingClientRect().left; return r('Pompeji') - r('Misenum') >= 80; }, null, { timeout: T.step }).catch(() => {});
       // Nära: Misenum och Pompeji ligger 35 km isär och ska ha minst 80 pixlar mellan sig, och ingen skylt ligger under rutan
       const lage = await tp.evaluate(() => {
         const r = n => [...document.querySelectorAll('.animation-etikett')].find(e => e.textContent.includes(n)).getBoundingClientRect(), ruta = document.getElementById('animation').getBoundingClientRect();
@@ -18958,9 +18963,11 @@ async function run(browser, vp) {
     const globe = page.locator('#globe-canvas');
     // Begränsa provet till krig så att en långvarig plats vid polcirkeln inte blir årets första rad.
     // Det använder samma kategorifilter som besökaren och ger Biafra-markören nära ekvatorn för 1968–1969.
-    let filtersChanged = false;
+    let filtersChanged = false, eventsTurnedOn = false;
+    const setEventsLayer = on => page.evaluate(v => { const i = document.querySelector('#layer-menu input[data-layer="events"]'); if (i && i.checked !== v) { i.click(); return true; } return false; }, on);
     const restore = async () => {
       await page.emulateMedia({ reducedMotion: 'no-preference' }).catch(() => {});
+      if (eventsTurnedOn) await setEventsLayer(false).catch(() => {});
       if (filtersChanged) {
         await page.evaluate(() => {
           for (const category of document.querySelectorAll('#filters [data-cat]')) {
@@ -18972,6 +18979,8 @@ async function run(browser, vp) {
       await page.keyboard.press('Escape').catch(() => {});
     };
     try {
+      // Startvyn har lagret Händelser av (panelen är då tom): slå på det för provet och lämna tillbaka det efteråt
+      eventsTurnedOn = await setEventsLayer(true);
       await page.evaluate(() => {
         for (const category of document.querySelectorAll('#filters [data-cat]')) {
           if (category.dataset.cat !== 'krig' && category.getAttribute('aria-pressed') === 'true') category.click();
@@ -31745,7 +31754,7 @@ async function run(browser, vp) {
   // data/moments.json (Giza, Xi'an, Kennedy Space Center), ringen på lagerbilden (syns i Platt vy), den stilla markeringen efteråt,
   // Lugn rörelse, raden Ögonblick i Lager och att knappen inte krockar med Visa på månen (apollo-11 har båda).
   await check('ögonblick: Spela ögonblick spelas först på knapptryck, lämnar en stilla markering och krockar inte med Visa på månen (#2605)', async () => {
-    const { mp, mpAw, errs, open } = await moonPage('ogonblick', false, 'y=1969&l=events,moments', false, true);
+    const { mp, mpAw, errs, open } = await moonPage('ogonblick', false, 'y=1969&l=events,moments', false, true, mp => mp.addInitScript(() => { try { localStorage.setItem('hg-omrade-animationer', '0'); } catch { /* utan lagring */ } })); // animationen över Apollo 11 är på som standard och heter Stoppa ögonblicket; provet gäller ringen
     try {
       await open('apollo-11');
       const geom = () => mp.evaluate(() => {
