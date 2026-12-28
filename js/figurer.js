@@ -12,6 +12,8 @@ import { THREE, R, latLonToVec3 } from './globe.js';
 import { MINNEN } from './figurer-minnen.js';
 import { CAT, edtfHasDays, loadEventDetails } from './model.js';
 import { ui } from './i18n.js';
+import { provaRad } from './prova.js';
+import { omradeVal } from './ui/omrade-val.js';
 import { FARDER, vasa } from './figurer-farder.js';
 import { stenDel, lada, stolpe, halvklot } from './figurer-delar.js';
 import { vulkanOchVag } from './figurer-vulkan-och-vag.js';
@@ -244,6 +246,7 @@ export function createFigurer(app, { bara = null } = {}) {
   const grupp = new THREE.Group();
   globe.group.add(grupp);
   const lugn = () => layers.calm || reducerad.matches;
+  const val = bara ? { pa: () => true } : omradeVal(app, 'figurer', pa => { grupp.visible = pa; }); // raden i Lager (#5140); musikens figurer följer inte valet
   let skepp = [];          // [{ mesh, lat, lon, pos, riktning }]
   let senast = null;       // linjer.active som skeppen byggdes ur
   let klara = new Map();   // ruttens id → antal färdiga sjöetapper, för ankomstpulsen
@@ -252,7 +255,7 @@ export function createFigurer(app, { bara = null } = {}) {
   let foljer = false, foljd = '', bagar = '';
 
   // ---------- Raden i provmärkningen: Illustration och Följ skeppet ----------
-  const rad = document.getElementById('prova-note');
+  const rad = provaRad(); // raden under årtalet; utan provläge utan text (uppflyttat område, #5127)
   const info = document.createElement('span');
   info.className = 'prova-figur-info';
   info.textContent = ui('prova.figurer.note');
@@ -269,8 +272,20 @@ export function createFigurer(app, { bara = null } = {}) {
   resa.textContent = ui('prova.figurer.play');
   const stillaInfo = document.createElement('span');
   stillaInfo.className = 'prova-figur-info';
-  stillaInfo.textContent = ui('prova.figurer.still');
+  stillaInfo.textContent = ui('prova.figurer.stillKort');
   info.hidden = folj.hidden = resa.hidden = stillaInfo.hidden = true;
+  // I nya sidan (raden utan eget provläge, .prova-tyst) är noten en rad som viks ut vid tryck, så att den inte tar plats överst (css: .prova-tyst .prova-figur-info)
+  stillaInfo.tabIndex = 0;
+  stillaInfo.setAttribute('role', 'button');
+  stillaInfo.setAttribute('aria-expanded', 'false');
+  // Hopfälld rad: en kort, hel mening (aldrig avklippt med "…", fynd 3 i granskningen 2026-12-28); utfälld rad: hela noten
+  let stillaFull = ui('prova.figurer.still');
+  const stillaVisa = () => { const oppen = stillaInfo.classList.contains('oppen'); stillaInfo.textContent = oppen ? stillaFull : ui('prova.figurer.stillKort'); };
+  const vikUt = () => { const oppen = stillaInfo.classList.toggle('oppen'); stillaInfo.setAttribute('aria-expanded', String(oppen)); stillaVisa(); document.dispatchEvent(new Event('figurnot-andrad')); };
+  stillaInfo.addEventListener('click', vikUt);
+  // Ett tryck på kartan stänger den utfällda noten, så att den aldrig står kvar över klotet (DasKrokodils mobilprov 2026-12-28)
+  globe.canvas.addEventListener('pointerdown', () => { if (stillaInfo.classList.contains('oppen')) vikUt(); });
+  stillaInfo.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); vikUt(); } });
   rad?.append(info, stillaInfo, resa, folj);
   const sattFolj = pa => {
     foljer = pa; foljd = '';
@@ -463,7 +478,7 @@ export function createFigurer(app, { bara = null } = {}) {
       if (s.mesh) s.mesh.visible = s.skugga.visible = false;
       // En animation som döljer händelsernas märken döljer också figurerna, som står i deras ställe (#4904)
       const vand = aktiv && globe.markerGroup.visible ? globe.project(s.e._pos).facing : 0;
-      if (vand > 0.05) valda.push({ s, markor, vand });
+      if (vand > 0.05 && val.pa()) valda.push({ s, markor, vand });
       else if (markor) markor.material.visible = true;
     }
     valda.sort((a, b) => b.vand - a.vand);
@@ -500,13 +515,16 @@ export function createFigurer(app, { bara = null } = {}) {
     // Klustren räknas ut före figurerna i varje bild: när en figur har kommit till eller försvunnit behövs en bild till, annars täcks den
     const syns = stilla.filter(s => s.mesh?.visible).map(s => s.e.id).join();
     if (syns !== synliga) { synliga = syns; globe.invalidate(); }
+    const varDold = stillaInfo.hidden;
     stillaInfo.hidden = !punkter.length;
+    if (varDold !== stillaInfo.hidden) document.dispatchEvent(new Event('figurnot-andrad')); // teckenförklaringen lägger sig under noten (js/ui/legend.js, #5237)
     // En krigartyp namnges, och raden säger att det inte är en verklig person (#4695)
     const iBild = new Set(rutor().filter(f => f.x > 0 && f.x < globe.canvas.clientWidth && f.y > 0 && f.y - f.h < globe.canvas.clientHeight).map(f => f.s.e.figure));
     const typer = [...iBild].filter(f => KRIGARE[f]).sort(), ise = iBild.has('raised-thatched-shrine'); // Ise: källan beskriver dagens byggnad, inte den från år 690 (#4981)
     const text = [ui('prova.figurer.still'), typer.length && ui('prova.figurer.warrior', { names: typer.map(f => ui(`prova.figurer.type.${f}`)).join(', ') }), ise && ui('prova.figurer.ise')].filter(Boolean).join('. ');
-    if (stillaInfo.textContent !== text) stillaInfo.textContent = text;
+    stillaFull = text;
     stillaInfo.classList.toggle('har-krigare', typer.length > 0 || ise); // då viker Länder och landskap här, så att raden syns (css)
+    stillaVisa();
     globe.canvas.dataset.stilla = String(punkter.length);
     globe.canvas.dataset.stillaPunkter = punkter.join(' '); // för webbläsarprovet: var figurerna står
   }

@@ -3,13 +3,19 @@
 // förvalen: panel.setFilters, så att adressen (k=) och gamla länkar är oförändrade. Ämnet flyttar aldrig tiden: raden under knappen säger hur många
 // händelser ämnet har nära det här året, och "Gå till närmaste" är ett eget val. De 22 gamla temana ligger som underrader i det ämne de mest hör till.
 // Utan provläget hämtas inte ens modulen. Rena delar: js/amnen-ark-rules.js.
-import { CATEGORIES, CAT, t, formatYear, isVisibleReview, loadThemes, pluralUi } from './model.js';
+import { CATEGORIES, CAT, t, formatYear, isVisibleReview, loadThemes, loadReligions, pluralUi } from './model.js';
 import { ui, LANG_INFO } from './i18n.js';
 import { say } from './ui/status.js';
 import { parseAmnen, aktivtAmne, tillampaAmne, styrdaLager, antalPerAmne } from './amnen.js'; // spår 2A (#5054): datan och härledningen
 import { amneForTema, narmasteAr, iAmnetNara } from './amnen-ark-rules.js';
+import { skapaOmradeEtikett } from './ui/omrade-etikett.js'; // ett tryck på ett område ger bara en etikett (#4572)
+import { PROVLAGE } from './prova-bygge.js';
+import { startaStartbild } from './amnen-start.js'; // lugn startbild tills besökaren rör något (k1, kombination A)
 
+const forstaMening = text => { const m = String(text ?? '').match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : String(text ?? ''); };
 const el = (tag, klass, text) => { const n = document.createElement(tag); if (klass) n.className = klass; if (text !== undefined) n.textContent = text; return n; };
+
+const SMAL_K = 1.06, SMAL_KAM_Y = -0.3; // klotets marginal (förut 1,1) och kamerans y (förut -0,06) i smal, stående skärm
 
 export async function createAmnenArk(app) {
   const { data, timeline, panel, store } = app;
@@ -26,6 +32,22 @@ export async function createAmnenArk(app) {
   const allaKategorier = () => { const f = new Set(store.state.filters); return f.size === alla.size && [...alla].every(k => f.has(k)); };
 
   document.body.classList.add('prova-amnen');
+  app.omradeEtikett = skapaOmradeEtikett();
+  // Jordens historia (Pangea, dinosaurier) är bara i dev-bygget och bara med ?prova=jorden (geologicAllowed). I nya sidan finns lägesväxlaren inte förrän läget är på,
+  // så en rad i Meny öppnar det (mobilprov 2026-12-28, punkt 3). Produktionsbygget får ingen rad (PROVLAGE=false) och är oförändrat. Texten är den befintliga geo.switch.earth.
+  if (PROVLAGE && !new URLSearchParams(location.search).getAll('prova').join(',').split(',').includes('jorden')) {
+    const host = document.getElementById('mg-help-body');
+    if (host) {
+      const b = el('button', 'chip-btn', ui('geo.switch.earth')); b.type = 'button'; b.id = 'btn-earth-history';
+      b.addEventListener('click', () => { const q = new URLSearchParams(location.search); q.set('prova', 'jorden'); location.href = `${location.pathname}?${q}`; });
+      host.append(b);
+    }
+  }
+  // Hjälpen säger var Teman finns: i nya sidan under Välj ett ämne (Meny har ingen gruppen Visa där; granskningen 2026-12-28, fynd 18)
+  { const h = document.querySelector('[data-i18n="help.s3t"]'); if (h) h.textContent = ui('help.s3t.amnen'); }
+  app.avslutaStart = startaStartbild(document.body, document);
+  // C1 (#4572, 2026-12-28): på mobil ligger klotet högre upp och är några procent större, så att remsan mellan årtal och glob minskar. Datorn är som den var.
+  app.globe?.setSmalView?.(SMAL_K, SMAL_KAM_Y);
 
   // Språk och Större text som rader i Meny (#5089): toppknappen #btn-lang göms i provläget (CSS), raden öppnar samma språklista; Större text är samma val som
   // Stor text i Inställningar (app.bigText, sparas som hg-stor-text) och blir en växlingsrad. Båda står i gruppen Om, före Inställningar.
@@ -45,6 +67,25 @@ export async function createAmnenArk(app) {
     omRader.prepend(sprak, stor);
   }
 
+  // Kartor, Lager och Stöd sidan i Meny (#4572, DasKrokodil 2026-12-28 "Ja till alla tre"): de tre vägarna som k1 gömde. "Kartor" är en rad som fäller ut Glob,
+  // Platt karta, Gammal karta (resorna) och Jämför två tider; knapparna är de gamla (samma id och samma kod), de flyttas bara hit. "Lager" är den gamla
+  // knappen igen (öppnar dagens lagerpanel som den är) och Stöd sidan är den gamla kaffelänken. Startsidan rörs inte.
+  const visaRader = document.getElementById('mg-show-body');
+  if (visaRader) {
+    const kartor = el('button', 'chip-btn amne-kartor-knapp'); kartor.type = 'button'; kartor.id = 'menu-kartor';
+    kartor.setAttribute('aria-expanded', 'false'); kartor.setAttribute('aria-controls', 'amne-kartor-lista'); kartor.setAttribute('data-keep-open', '');
+    kartor.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-karta"/></svg><span></span><span class="more-chev" aria-hidden="true"></span>';
+    kartor.querySelector('span').textContent = ui('amne.kartor');
+    const kartLista = el('div', 'amne-kartor-lista'); kartLista.id = 'amne-kartor-lista'; kartLista.hidden = true; kartLista.setAttribute('role', 'group'); kartLista.setAttribute('aria-label', ui('amne.kartor'));
+    for (const id of ['btn-globe', 'btn-flat', 'btn-discovery', 'btn-compare']) { const b = document.getElementById(id); if (b) kartLista.append(b); }
+    const fall = oppna => { kartLista.hidden = !oppna; kartor.setAttribute('aria-expanded', String(oppna)); };
+    kartor.addEventListener('click', () => fall(kartLista.hidden));
+    document.getElementById('more-toggle')?.addEventListener('click', () => fall(false)); // Meny öppnas alltid med Kartor hopfälld
+    visaRader.prepend(kartor, kartLista);
+  }
+  const stod = document.querySelector('#btn-support [data-i18n="more.supportCoffee"]');
+  if (stod) { stod.dataset.i18n = 'amne.stod'; stod.textContent = ui('amne.stod'); }
+
   // Raden: knappen som öppnar arket, och under den vad ämnet ger nära det här året
   const rad = el('section', 'amne-rad');
   rad.id = 'amne-rad';
@@ -54,46 +95,142 @@ export async function createAmnenArk(app) {
   const status = el('p', 'amne-status'); status.id = 'amne-status'; status.setAttribute('role', 'status');
   const nara = el('span', 'amne-nara'); nara.id = 'amne-nara';
   const narmaste = el('button', 'link-btn amne-narmaste'); narmaste.type = 'button'; narmaste.id = 'amne-narmaste'; narmaste.hidden = true;
-  status.append(nara, narmaste);
-  rad.append(knapp, status);
+  // Vad ämnet handlar om (DasKrokodil 2026-12-28: "står inget om vad ämnet handlar om"): beskrivningen ur data/amnen.json på en rad under pillret
+  const beskr = el('span', 'amne-beskr'); beskr.id = 'amne-beskr';
+  status.append(beskr, nara, narmaste);
+  // × bredvid pillret när ett ämne är valt: släpper ämnet (granskningen 2026-12-28, fynd 21)
+  const hel = el('div', 'amne-hel');
+  const klar = el('button', 'amne-klar', '×'); klar.type = 'button'; klar.id = 'amne-klar'; klar.hidden = true; klar.setAttribute('aria-label', ui('amne.clear')); klar.title = ui('amne.clear');
+  hel.append(knapp, klar);
+  rad.append(hel, status);
   document.querySelector('footer.timebar')?.before(rad);
 
   // Arket: en riktig modal <dialog> (fokusfälla och Esc av webbläsaren), åtta rader och överst "Samtidigt: alla ämnen"
   const ark = el('dialog', 'amne-ark'); ark.id = 'amne-ark'; ark.setAttribute('aria-labelledby', 'amne-ark-rubrik');
   const rubrik = el('h2', 'amne-ark-rubrik', ui('amne.sheetTitle')); rubrik.id = 'amne-ark-rubrik';
   const stang = el('button', 'amne-ark-stang', '×'); stang.type = 'button'; stang.setAttribute('aria-label', ui('common.close'));
-  const nota = el('p', 'amne-ark-nota', ui('amne.sheetNote'));
+  const nota = el('p', 'amne-ark-nota', `${ui('amne.sheetNote')} ${ui('amne.allNote')}`); // och vad inget valt ämne betyder (mobilprov 2026-12-28, punkt 4)
   const lista = el('ul', 'amne-lista'); lista.setAttribute('role', 'list');
   ark.append(stang, rubrik, nota, lista);
   document.body.append(ark);
 
   const rader = new Map(); // ämnes-id (eller 'alla') → knappen
-  const rad1 = (id, namn, sub, antalText, dot) => {
+  const rad1 = (id, namn, sub, antalText, dot, antalN) => {
     const li = el('li', 'amne-post');
     const b = el('button', 'amne-val'); b.type = 'button'; b.dataset.amne = id;
     b.innerHTML = `<span class="amne-pr">${dot}</span><span class="amne-txt"><span class="amne-namn"></span><span class="amne-sub"></span></span><span class="amne-ant"></span>`;
-    b.querySelector('.amne-namn').textContent = namn; b.querySelector('.amne-sub').textContent = sub; b.querySelector('.amne-ant').textContent = antalText;
+    b.querySelector('.amne-namn').textContent = namn; b.querySelector('.amne-sub').textContent = sub; { // siffran syns ensam (arkets rad säger vad den är); hela texten ("908 händelser") finns för skärmläsare
+      const ant = b.querySelector('.amne-ant'); const synlig = el('span', null, String(antalN)); synlig.setAttribute('aria-hidden', 'true');
+      ant.append(synlig, el('span', 'sr-only', antalText));
+    }
     li.append(b); lista.append(li); rader.set(id, b);
     return li;
   };
-  rad1('alla', ui('amne.all'), ui('amne.allSub'), String(events.length), '');
-  for (const a of amnen) rad1(a.id, namnAv(a), t(a.beskrivning), pluralUi('amne.count', antal.get(a.id)), prickar(a));
+  rad1('alla', ui('amne.all'), ui('amne.allSub'), String(events.length), '', events.length);
+  for (const a of amnen) rad1(a.id, namnAv(a), t(a.beskrivning), pluralUi('amne.count', antal.get(a.id)), prickar(a), antal.get(a.id));
 
   // Underrader: de gamla temana (data/teman.json) under det ämne de mest hör till, och turerna under det ämne data/amnen.json listar dem i (fältet turer;
   // titlarna kommer ur turregistret som redan är laddat, ingen turfil läses). Inget raderas.
-  const underrad = (amneId, art, text, klass, id, namn) => {
+  // C4 (#4572, 2026-12-28): turer och teman ligger bakom ett tryck på pilen vid raden (ingen sammanfattning mellan ämnena); pilen finns bara när ämnet har något
+  const vidOppning = new Map(); // amnes-id → det som fylls i första gången pilen öppnas (religionerna läser data/religions.json först då)
+  const sakraUnder = amneId => {
     const li = rader.get(amneId)?.closest('li');
-    if (!li) return;
-    let d = li.querySelector(`details[data-art="${art}"]`);
-    if (!d) { d = el('details', 'amne-under'); d.dataset.art = art; d.append(el('summary')); d.append(el('ul', 'amne-under-lista')); li.append(d); }
-    const u = el('li'); const b = el('button', klass, namn); b.type = 'button'; b.dataset[art] = id; u.append(b); d.querySelector('ul').append(u);
-    d.querySelector('summary').textContent = `${text} (${d.querySelectorAll('li').length})`;
+    if (!li) return null;
+    let under = li.querySelector('.amne-under');
+    if (!under) {
+      under = el('div', 'amne-under'); under.hidden = true; under.id = `amne-under-${amneId}`;
+      const mer = el('button', 'amne-mer', '›'); mer.type = 'button';
+      const rubrikNamn = rader.get(amneId).querySelector('.amne-namn').textContent;
+      mer.setAttribute('aria-label', ui('amne.more', { name: rubrikNamn })); mer.title = ui('amne.more', { name: rubrikNamn });
+      mer.setAttribute('aria-expanded', 'false'); mer.setAttribute('aria-controls', under.id);
+      mer.addEventListener('click', () => {
+        const oppet = under.hidden; under.hidden = !oppet; mer.setAttribute('aria-expanded', String(oppet)); li.classList.toggle('amne-oppen', oppet);
+        if (oppet && vidOppning.has(amneId)) { const fyll = vidOppning.get(amneId); vidOppning.delete(amneId); fyll(); }
+      });
+      li.querySelector('.amne-val').after(mer);
+      li.classList.add('amne-har-mer');
+      li.append(under);
+    }
+    return under;
   };
+  const underrad = (amneId, art, text, klass, id, namn) => {
+    const under = sakraUnder(amneId);
+    if (!under) return;
+    let grupp = under.querySelector(`[data-art="${art}"]`);
+    if (!grupp) {
+      grupp = el('div', 'amne-grupp'); grupp.dataset.art = art;
+      grupp.append(el('p', 'amne-grupp-rubrik', text), el('ul', 'amne-under-lista'));
+      if (art === 'tur') under.prepend(grupp); else under.append(grupp); // turer före teman
+    }
+    const u = el('li'); const b = el('button', klass, namn); b.type = 'button'; b.dataset[art] = id; u.append(b); grupp.querySelector('ul').append(u);
+    grupp.querySelector('.amne-grupp-rubrik').textContent = `${text} (${grupp.querySelectorAll('li').length})`;
+  };
+  // Personer och Kvinnors historia (#4572, DasKrokodil 2026-12-28 "Ja, gör det"): egna synliga rader under de åtta ämnena, inte underrader. Raden väljer temat som underraden gjorde
+  // (app.startFocus); Spela spelar temats händelser från den tidigaste. Namn och beskrivning ur temats egna fält (name, intro).
+  const EGNA_TEMAN = ['personer', 'kvinnor'];
   loadThemes().then(teman => {
-    for (const th of teman) underrad(amneForTema(th, data.byId, amnen), 'tema', ui('amne.themes'), 'amne-tema', th.id, t(th.name));
+    for (const id of EGNA_TEMAN) {
+      const th = teman.find(x => x.id === id);
+      if (!th) continue;
+      const ids = (th.events ?? []).filter(i => data.byId[i] && isVisibleReview(data.byId[i].review));
+      const li = el('li', 'amne-post amne-post-tema');
+      const b = el('button', 'amne-val amne-val-tema'); b.type = 'button'; b.dataset.temaRad = id;
+      b.innerHTML = `<span class="amne-txt"><span class="amne-namn"></span><span class="amne-sub"></span></span><span class="amne-ant"></span>`;
+      b.querySelector('.amne-namn').textContent = t(th.name);
+      b.querySelector('.amne-sub').textContent = forstaMening(t(th.intro));
+      const ant = b.querySelector('.amne-ant'), synlig = el('span', null, String(ids.length)); synlig.setAttribute('aria-hidden', 'true'); ant.append(synlig, el('span', 'sr-only', pluralUi('amne.count', ids.length)));
+      const spela = el('button', 'amne-religion-spela amne-tema-spela', ui('amne.religionPlay')); spela.type = 'button'; spela.dataset.temaSpela = id;
+      spela.setAttribute('aria-label', ui('amne.religionPlayName', { name: t(th.name) }));
+      spela.addEventListener('click', () => { valj('alla'); app.spelaUrval?.({ amne: null, tema: id, namn: t(th.name), ids }); });
+      li.append(b, spela); lista.append(li);
+    }
+  });
+  loadThemes().then(teman => {
+    for (const th of teman.filter(x => !EGNA_TEMAN.includes(x.id))) underrad(amneForTema(th, data.byId, amnen), 'tema', ui('amne.themes'), 'amne-tema', th.id, t(th.name));
   });
   const turPost = new Map((app.tour?.entries ?? []).map(x => [x.id, x]));
   for (const a of amnen) for (const id of a.turer ?? []) { const x = turPost.get(id); if (x) underrad(a.id, 'tur', ui('amne.tours'), 'amne-tur', id, t(x.title)); }
+
+  // Religionerna enskilt (#4572, 2026-12-28, DasKrokodil: "Tidigare frågorna kring religion 1-2: ja"): ämnet Religion får en pil till de enskilda religionerna, var och en med egen Spela.
+  // Kopplingen mellan händelse och enskild religion är fältet `religion` på händelsen (data/events.json). Bara de religioner som har minst en sådan händelse listas;
+  // ingen koppling byggs ur minnet. Namnen kommer ur data/religions.json, som läses först när pilen öppnas.
+  {
+    const perReligion = new Map();
+    for (const e of events) if (e.religion) (perReligion.get(e.religion) ?? perReligion.set(e.religion, []).get(e.religion)).push(e);
+    const religionAmne = amnen.find(a => a.kategorier.includes('religion'))?.id;
+    const under = perReligion.size && religionAmne ? sakraUnder(religionAmne) : null;
+    if (under) {
+      const grupp = el('div', 'amne-grupp'); grupp.dataset.art = 'religion';
+      const lista = el('ul', 'amne-under-lista amne-religioner');
+      grupp.append(el('p', 'amne-grupp-rubrik', `${ui('amne.religions')} (${perReligion.size})`), lista, el('p', 'amne-religioner-nota', ui('amne.religionsNote')));
+      under.prepend(grupp);
+      vidOppning.set(religionAmne, async () => {
+        let namnPerId = new Map();
+        try { namnPerId = new Map(((await loadReligions()).religions ?? []).map(r => [r.id, t(r.name)])); } catch (err) { console.warn('Ämnesarket: religionernas namn kunde inte läsas', err); }
+        const rader1 = [...perReligion].map(([id, evs]) => ({ id, namn: namnPerId.get(id) ?? id, evs })).sort((a, b) => a.namn.localeCompare(b.namn, document.documentElement.lang || 'sv'));
+        for (const r of rader1) {
+          const li = el('li', 'amne-religion');
+          const namn = el('span', 'amne-religion-namn', r.namn), ant = el('span', 'amne-religion-antal', pluralUi('amne.count', r.evs.length));
+          const spela = el('button', 'amne-religion-spela', ui('amne.religionPlay')); spela.type = 'button';
+          spela.dataset.religion = r.id; spela.setAttribute('aria-label', ui('amne.religionPlayName', { name: r.namn }));
+          spela.addEventListener('click', () => { valj(religionAmne); app.spelaUrval?.({ amne: religionAmne, namn: r.namn, ids: r.evs.map(e => e.id) }); });
+          li.append(namn, ant, spela); lista.append(li);
+        }
+      });
+    }
+  }
+
+  // Ämnets områden (#4572, DasKrokodil 2026-12-28 "Gör som rekommenderat"): det valda ämnet tänder sitt område i Lager, utan att spara valet, och släpper det när ämnet byts.
+  // Animationerna hör till sina händelser och följer redan ämnets kategorier; figurerna likaså. Väsen, musik och relief är av vid start och tänds här (Väsen och Musik hör till Kultur och arkitektur, Religion tänder inget område, #5237).
+  const AMNE_OMRADEN = { ideer: ['vasen', 'musik'], jorden: ['relief'] };
+  const tvingade = new Map(); // område → värdet före ämnet
+  let senastAmne = null;
+  const omraden = () => {
+    const onskade = new Set(AMNE_OMRADEN[aktivt] ?? []);
+    for (const [id, fore] of [...tvingade]) if (!onskade.has(id)) { app.omraden?.get(id)?.satt(fore); tvingade.delete(id); }
+    for (const id of onskade) { const o = app.omraden?.get(id); if (o && !tvingade.has(id)) { tvingade.set(id, o.pa()); o.satt(true); } }
+  };
+  document.addEventListener('omrade-val-klar', () => omraden());
 
   // Alla läsare av tillståndet ritas om en gång per bildruta
   let aktivt = null, vantar = 0;
@@ -107,7 +244,10 @@ export async function createAmnenArk(app) {
     const a = amnen.find(x => x.id === aktivt);
     knapp.textContent = aktivt === null ? ui('amne.open') : aktivt === 'eget' ? ui('amne.nowOwn') : ui('amne.now', { name: namnAv(a) });
     for (const [id, b] of rader) { const pa = (id === 'alla' ? aktivt === null : id === aktivt); b.setAttribute('aria-pressed', String(pa)); if (pa) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }
+    klar.hidden = aktivt === null;
+    if (aktivt !== senastAmne) { senastAmne = aktivt; omraden(); }
     narmaste.hidden = true;
+    beskr.textContent = a ? t(a.beskrivning) : '';
     if (!a) { nara.textContent = ''; status.hidden = aktivt !== 'eget'; if (aktivt === 'eget') nara.textContent = ui('amne.own'); return; }
     status.hidden = false;
     const ar = Math.round(timeline.year);
@@ -118,7 +258,22 @@ export async function createAmnenArk(app) {
     const dit = narmasteAr(events, a.kategorier, ar);
     if (dit != null) { narmaste.hidden = false; narmaste.textContent = ui('amne.goNearest', { year: formatYear(dit) }); narmaste.dataset.ar = String(dit); }
   };
-  const ritaSnart = () => { if (!vantar) vantar = requestAnimationFrame(rita); };
+  // C2 (#4572): raden ligger 16 px ovanför Visste du?-kortet (eller fliken när kortet är hopfällt); utan kort ligger den kvar längst ned
+  const lyft = () => {
+    const kort = ['funfact', 'ff-tab'].map(id => document.getElementById(id)).filter(n => n && n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden');
+    const topp = kort.length ? Math.min(...kort.map(n => n.getBoundingClientRect().top)) : null;
+    if (topp === null || topp <= 0) rad.style.removeProperty('bottom');
+    else rad.style.bottom = `${Math.round(window.innerHeight - topp + 16)}px`;
+  };
+  if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(lyft); for (const id of ['funfact', 'ff-tab']) { const n = document.getElementById(id); if (n) ro.observe(n); } }
+  window.addEventListener('resize', lyft);
+  // Kortet växer och krymper med en övergång och byter läge (class): mät om efter det också, så att raden aldrig står kvar på ett gammalt läge ovanpå ett utfällt kort (mobilprov 2026-12-28)
+  for (const id of ['funfact', 'ff-tab']) {
+    const n = document.getElementById(id); if (!n) continue;
+    n.addEventListener('transitionend', lyft);
+    if (typeof MutationObserver === 'function') new MutationObserver(() => { lyft(); requestAnimationFrame(lyft); setTimeout(lyft, 350); }).observe(n, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+  }
+  const ritaSnart = () => { if (!vantar) vantar = requestAnimationFrame(() => { rita(); lyft(); }); };
   timeline.addEventListener('change', ritaSnart);
   store.subscribe(({ type }) => { if (type === 'filters' || type === 'mode' || type === 'focus' || type === 'domain') ritaSnart(); });
 
@@ -137,6 +292,7 @@ export async function createAmnenArk(app) {
     else if (!e.shiftKey && (document.activeElement === sist || !ark.contains(document.activeElement))) { e.preventDefault(); forst.focus(); }
   });
   knapp.addEventListener('click', oppna);
+  klar.addEventListener('click', () => { valj('alla'); knapp.focus({ preventScroll: true }); });
   app.surfaces.register('amnen-ark', 'dialog', stangArk, { isOpen: () => ark.open, central: true });
 
   // Ett ämne ersätter det förra och lägger aldrig ovanpå; tiden rörs inte. Händelserna tänds om de var släckta.
@@ -146,7 +302,15 @@ export async function createAmnenArk(app) {
       if (app.layers?.on && app.layers.on.events === false) { app.layers.set('events', true); app.layers.onChange?.('events', true); }
       for (const l of styrdaLager(amnen)) if (l in (app.layers?.on ?? {}) && app.layers.on[l]) { app.layers.set(l, false); app.layers.onChange?.(l, false); }
       panel.setFilters(alla);
-    } else tillampaAmne(app, amnen, id);
+    } else {
+      tillampaAmne(app, amnen, id);
+      // Tom glob (beslut efter granskningen 2026-12-28, fynd 12): finns inget i ämnet nära året hoppar vi till närmaste händelse; Tillbaka-raden för oss tillbaka
+      const a = amnen.find(x => x.id === id), ar = Math.round(timeline.year);
+      if (a && !iAmnetNara(events, a.kategorier, ar, Math.max(1, timeline.windowYears(ar)))) {
+        const dit = narmasteAr(events, a.kategorier, ar);
+        if (dit != null) app.jumpBack.run(() => { timeline.year = dit; app.refresh?.(); }, knapp);
+      }
+    }
     ritaSnart();
     say(id === 'alla' ? ui('amne.all') : ui('amne.chosen', { name: namnAv(amnen.find(a => a.id === id)) }), 'amne', { priority: 1, immediate: true });
     stangArk();
@@ -156,11 +320,14 @@ export async function createAmnenArk(app) {
     if (tur) { stangArk(); app.tour?.open(tur.dataset.tur, knapp); return; }
     const tema = e.target.closest('.amne-tema');
     if (tema) { stangArk(); app.startFocus?.(`theme:${tema.dataset.tema}`); return; }
+    const tr = e.target.closest('[data-tema-rad]');
+    if (tr) { stangArk(); app.startFocus?.(`theme:${tr.dataset.temaRad}`); return; }
     const v = e.target.closest('.amne-val');
     if (v) valj(v.dataset.amne);
   });
   narmaste.addEventListener('click', () => { const ar = Number(narmaste.dataset.ar); if (Number.isFinite(ar)) timeline.year = ar; });
 
   rita();
+  lyft();
   return { oppna, stang: stangArk, valj };
 }

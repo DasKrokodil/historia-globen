@@ -21,6 +21,12 @@ export function createMedaljer(app) {
   lager.append(tradar, rad);
   $('labels').after(lager);
   let visade = [], nyckel = ''; // visade: { e, knapp, linje, punkt }
+  // Ett tryck på × döljer medaljerna och trådarna för det här kortet; de kommer tillbaka med nästa Visste du?-kort (nytt år via Spela eller Överraska mig). Ingen kameraflygning efter det.
+  let avvisad = '';
+  const stang = document.createElement('button');
+  stang.type = 'button'; stang.className = 'prova-medalj-stang'; stang.textContent = '×';
+  stang.setAttribute('aria-label', ui('medal.hide')); stang.title = ui('medal.hide');
+  stang.addEventListener('click', () => { avvisad = nyckel; folj(); });
 
   const lugn = () => layers.calm || reducerad.matches;
 
@@ -69,13 +75,16 @@ export function createMedaljer(app) {
     }
   }
 
+  const MEDALJ_MAX_LAT = 42;
+
   /** Vänder globen så att kortets platser syns: mitt emellan dem, annars mot den första. Svarar med mittens longitud. */
   function vand(evs) {
     const rad2 = Math.PI / 180;
     const s = evs.reduce((a, e) => [a[0] + Math.cos(e._lat * rad2) * Math.cos(e._lon * rad2), a[1] + Math.cos(e._lat * rad2) * Math.sin(e._lon * rad2), a[2] + Math.sin(e._lat * rad2)], [0, 0, 0]);
     const len = Math.hypot(...s);
     const lat = len < 0.6 ? evs[0]._lat : Math.asin(s[2] / len) / rad2, lon = len < 0.6 ? evs[0]._lon : Math.atan2(s[1], s[0]) / rad2;
-    globe.flyTo(lat, lon, lugn() ? 1 : 1100);
+    // C1 (#4572, 2026-12-28): på mobil en vanlig vy i stället för polarvyn när mitten ligger långt norrut (datorn är som förut); platserna syns ändå (bara kameran, ingen data)
+    globe.flyTo(window.matchMedia('(max-width: 760px)').matches ? Math.min(lat, MEDALJ_MAX_LAT) : lat, lon, lugn() ? 1 : 1100);
     return lon;
   }
 
@@ -83,7 +92,7 @@ export function createMedaljer(app) {
   function folj() {
     const f = $('funfact').hidden ? null : data.funfacts.find(x => x.id === $('funfact').dataset.funfactId);
     const evs = f && !f.kind ? f.events.map(id => data.byId[id]).filter(e => e && Number.isFinite(e._lat)).slice(0, 3) : [];
-    const pa = evs.length >= 2;
+    const pa = evs.length >= 2 && f.id !== avvisad;
     rot.classList.toggle('prova-medaljer-pa', pa);
     lager.hidden = !pa;
     lager.classList.toggle('prova-lugn', lugn());
@@ -91,6 +100,7 @@ export function createMedaljer(app) {
     if (ny !== nyckel) {
       nyckel = ny;
       rad.replaceChildren(); tradar.replaceChildren();
+      if (pa) rad.append(stang);
       visade = [];
       if (pa) {
         // Medaljerna står i samma ordning väster till öster som platserna, så att trådarna inte korsar varandra

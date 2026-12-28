@@ -9,9 +9,9 @@ import { ui } from '../i18n.js';
 import { globeEmpireBlocks } from '../ui/zoomlevels.js';
 
 const narrowView = matchMedia('(max-width: 760px)');
-const UI_OVER_GLOBE = '.brand, #year-jump, #year-segment, #map-gap-note, .top-actions > .chip-btn, .menu-group, #religion-legend';
+const UI_OVER_GLOBE = '.brand, #year-jump, #year-segment, #map-gap-note, .top-actions > .chip-btn, .menu-group, #religion-legend, .prova-figur-info';
 // Rutan med rubrik, årtal och förklaringen under (#1713): ligger över globen i alla bredder, också i bred skärm där den annars låg över etiketterna
-const UI_MASTHEAD = '.masthead';
+const UI_MASTHEAD = '.masthead, .prova-figur-info'; // figurnoten ligger under rubrikrutan och ska inte ha en etikett över sig (#5237)
 const UI_BOTTOM = '.timebar .controls > *, #war-play, #pause-note, #focus-bar';
 
 export function createLabels(app) {
@@ -161,6 +161,12 @@ export function createLabels(app) {
         const c = globe.canvas.getBoundingClientRect();
         for (const el of document.querySelectorAll(narrowView.matches ? `${UI_OVER_GLOBE}, ${UI_BOTTOM}` : `${UI_MASTHEAD}, ${UI_BOTTOM}`)) {
           if (el.hidden || !el.offsetParent) continue;
+          const r = el.getBoundingClientRect();
+          if (r.width) blocked.push({ x0: r.left - c.left - 4, x1: r.right - c.left + 4, y0: r.top - c.top - 4, y1: r.bottom - c.top + 4 });
+        }
+        // Medaljerna ovanpå klotet (js/medaljer.js) får ingen etikett under sig (granskningen 2026-12-28, fynd 8: etiketter låg bakom bilderna och klipptes)
+        for (const el of document.querySelectorAll('.prova-medalj')) {
+          if (el.closest('[hidden]')) continue;
           const r = el.getBoundingClientRect();
           if (r.width) blocked.push({ x0: r.left - c.left - 4, x1: r.right - c.left + 4, y0: r.top - c.top - 4, y1: r.bottom - c.top + 4 });
         }

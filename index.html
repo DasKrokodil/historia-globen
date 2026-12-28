@@ -563,6 +563,15 @@
       <button id="teacher-close" class="panel-x" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
     </div>
     <p class="teacher-intro" data-i18n="teacher.intro">Ingen inloggning och inga elevkonton behövs, och sidan sparar ingenting om eleverna.</p>
+    <!-- Presentationsläge överst (granskningen 2026-12-28, fynd 15): läraren på projektorn ska inte behöva leta -->
+    <ul class="teacher-actions teacher-actions-pres">
+      <li id="teacher-presentation-row">
+        <button id="teacher-presentation" class="teacher-item" type="button">
+          <span class="teacher-item-title" data-i18n="teacher.presentation">Presentationsläge</span>
+          <span class="teacher-item-text" data-i18n="teacher.presentationText">För projektor och storskärm: större text och större knappar. Avsluta med knappen uppe till höger.</span>
+        </button>
+      </li>
+    </ul>
     <section class="teacher-section" aria-labelledby="teacher-lessons-h">
       <h3 id="teacher-lessons-h" class="teacher-h" data-i18n="teacher.lessons">Lektioner</h3>
       <p class="teacher-text" data-i18n="teacher.lessonsText">Färdiga lektioner. I lektionsläget döljs de flesta menyerna och tiden stannar inom lektionens år.</p>
@@ -600,12 +609,6 @@
         <button id="teacher-hunt" class="teacher-item" type="button" aria-controls="hunt">
           <span class="teacher-item-title" data-i18n="top.hunt">Samtidighetsjakten</span>
           <span class="teacher-item-text" data-i18n="teacher.huntText">Ett fristående uppdrag för eleverna, inte kopplat till lektionerna: hitta händelser på olika världsdelar som hände samtidigt.</span>
-        </button>
-      </li>
-      <li id="teacher-presentation-row">
-        <button id="teacher-presentation" class="teacher-item" type="button">
-          <span class="teacher-item-title" data-i18n="teacher.presentation">Presentationsläge</span>
-          <span class="teacher-item-text" data-i18n="teacher.presentationText">För projektor och storskärm: större text och större knappar. Avsluta med knappen uppe till höger.</span>
         </button>
       </li>
     </ul>
@@ -931,7 +934,7 @@
     <div class="ff-eyebrow">
       <span><span class="ff-pre"><span data-i18n="ff.title">Visste du?</span> <span class="ff-sep">·</span> </span><span id="ff-kind" class="ff-kind">Fun fact</span><span id="ff-peek-count" class="ff-peek-count count"></span><span id="ff-relation" class="ff-relation" hidden></span></span>
       <span class="ff-right"><span id="ff-pager" class="ff-pager"></span>
-        <button id="ff-min" class="ff-min" type="button" aria-label="Dölj Visste du?-kortet" data-i18n-aria-label="ff.minLabel" data-i18n="ff.min">Dölj</button></span>
+        <button id="ff-min" class="ff-min" type="button" aria-label="Fäll ihop Visste du?-kortet" data-i18n-aria-label="ff.minLabel" data-i18n="ff.min">Fäll ihop</button></span>
     </div>
     <p id="ff-text" class="ff-text"></p>
     <div id="ff-events" class="ff-events"></div>

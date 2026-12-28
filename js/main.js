@@ -490,6 +490,7 @@ async function start() {
   ff.onSurprise = fact => jumpBack.run(() => {
     timeline.pause();
     timeline.year = fact.show[0];
+    ff.minimized = false; ff.autoClosed = false; // kortet för det man hoppade till ska öppnas, även när det var ihopfällt (granskning 2026-12-28, fynd 11); valet sparas inte
     app.refresh();
     app.orientToPanelHighlight();
   }, $('ff-surprise'));
@@ -649,6 +650,7 @@ async function start() {
     const choices = empireChoicesAt(ll, tol);
     if (!choices.length) return false;
     if (choices.length > 1) empireAreaPop.show(choices, x, y);
+    else if (app.omradeEtikett) app.omradeEtikett.visa(choices[0].label, x, y, () => showEmpireChoice(choices[0])); // nya sidan: bara namnet, kortet från "Mer om" (#4572)
     else showEmpireChoice(choices[0]);
     return true;
   };
@@ -718,19 +720,28 @@ async function start() {
       showEmpireAreaTip(null);
     });
   }
+  // Ett tryck på ett land eller landskap med kort: i nya sidan en etikett med namnet först och kortet från "Mer om" (#4572); annars som förut.
+  // Platsen man redan följer öppnar sitt kort direkt (tap), som förut.
+  const tryckPlats = (ll, pointerType, x, y) => {
+    const namn = app.omradeEtikett && app.places.etikettAt?.(ll);
+    if (!namn) return app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen', x, y);
+    app.omradeEtikett.visa(namn, x, y, () => app.places.tap(ll, false, x, y));
+    return true;
+  };
   // I Platt vy: klick bredvid markörerna (#38)
   flatMap.onMapClick = (ll, x, y, pointerType) => {
     showEmpireAreaTip(null);
-    relLegend.hidePop(); routePop.hide(); empireAreaPop.hide(); popClick++;
+    relLegend.hidePop(); routePop.hide(); empireAreaPop.hide(); app.omradeEtikett?.dolj(); popClick++;
     if (routeClick(ll, x, y, pointerType)) return;
     if (footprintClick(ll)) return; // händelsens yta (#3461); ritas inte i platsens karta, så den tar inget klick där
     const rh = ll && religions.enabled && !state.faded.has('religions') && religions.active.length && religions.hitTest(ll.lon, ll.lat);
+    if (rh && app.omradeEtikett) { app.omradeEtikett.visa(t(rh.religion.name), x, y, () => showReligionPop(rh, ll, x, y)); return; } // nya sidan: etikett först (#4572)
     if (rh) { showReligionPop(rh, ll, x, y); return; }
     if (app.tryck) { app.tryck(ll, x, y, pointerType); return; } // ?prova=tryck (#4495)
     // sist: platsens kort (#1161). Platt vy har inget dubbeltryck som zoomar, men med finger väntar trycket ändå lite (#1978): kortet
     // som öppnas lägger sig annars över tryckpunkten innan webbläsaren har skickat sitt klick, som då träffar kortet
     // En romb inom sin träffyta går före landskortet (#4129); ett tryck bredvid romben öppnar fortfarande kortet
-    if (!nearState(ll, pointerType) && app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen', x, y)) return;
+    if (!nearState(ll, pointerType) && tryckPlats(ll, pointerType, x, y)) return;
     pickEmpireArea(ll, x, y, flatTol(pointerType));
   };
   globe.onClick = (x, y, pointerType) => {
@@ -738,7 +749,7 @@ async function start() {
     // Regionvyn på globen (#1644): medaljerna är dolda och markörerna är knappar; ett tryck bredvid dem fäller ihop och avmarkerar
     if (app.region?.globeOpen) { app.region.background(); app.places.tap(globe.pickLatLon(x, y), pointerType === 'touch' || pointerType === 'pen'); return; } // och ett tryck på platsen öppnar kortet (#1791)
     const hit = globe.pick(x, y, layer.sprites.filter(s => s.visible));
-    relLegend.hidePop(); routePop.hide(); empireAreaPop.hide(); popClick++;
+    relLegend.hidePop(); routePop.hide(); empireAreaPop.hide(); app.omradeEtikett?.dolj(); popClick++;
     app.select(hit ? hit.userData.event.id : null);
     const ll = globe.pickLatLon(x, y);
     // Händelsemarkörer har företräde, sedan vägar och resor (de ritas ovanpå områdena)
@@ -749,12 +760,13 @@ async function start() {
     let rh = null;
     if (!hit && religions.enabled && !state.faded.has('religions') && religions.active.length) {
       rh = ll && religions.hitTest(ll.lon, ll.lat);
-      if (rh) showReligionPop(rh, ll, x, y);
+      if (rh && app.omradeEtikett) app.omradeEtikett.visa(t(rh.religion.name), x, y, () => showReligionPop(rh, ll, x, y)); // nya sidan: etikett först (#4572)
+      else if (rh) showReligionPop(rh, ll, x, y);
     }
     // Provläget ?prova=tryck (#4495) tar platsens och rikets plats: närmaste händelser i en bubbla
     if (!hit && !rh && app.tryck) { app.tryck(ll, x, y, pointerType); return; }
     // Sist: platsens kort och rikets yta. Markörer, vägar, religioner och platser har företräde
-    if (!hit && !rh && !app.places.tap(ll, pointerType === 'touch' || pointerType === 'pen', x, y)) pickEmpireArea(ll, x, y);
+    if (!hit && !rh && !tryckPlats(ll, pointerType, x, y)) pickEmpireArea(ll, x, y);
   };
   // Riket på just den platsen (#194): rikenas gränser laddas vid det första klicket.
   // Ett senare klick vinner om laddningen hinner bli klar efter det.
@@ -1364,22 +1376,27 @@ async function start() {
     try { (await import('./medaljer.js')).createMedaljer(app); }
     catch (err) { console.error('Provläget Medaljer kunde inte startas', err); }
   }
-  // Provläget Musik (#4723): bara med ?prova=musik i dev-bygget. Figurerna för stycken visas också utan ?prova=figurer
-  let musik = null;
-  if (isProva('musik')) {
-    try { musik = await (await import('./musik.js')).createMusik(app); }
-    catch (err) { console.error('Provläget Musik kunde inte startas', err); }
-  }
-  // Provläget 3D-figurer (#4494): bara med ?prova=figurer (eller ?prova=musik, då bara musikens figurer) i dev-bygget
-  if (isProva('figurer') || musik) {
-    try { (await import('./figurer.js')).createFigurer(app, { bara: isProva('figurer') ? null : musik }); app.refresh(); }
-    catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
-  }
-  // Väsen (#5019): figurer ur folktro och sägner som står på klotet. Bara med ?prova=vasen i dev-bygget
-  if (isProva('vasen')) {
-    try { await (await import('./vasen.js')).createVasen(app); }
-    catch (err) { console.error('Provläget Väsen kunde inte startas', err); }
-  }
+  // Uppflyttade områden (#5127, #5140): musik, figurer och väsen startar när webbläsaren är ledig efter första bilden, så att deras
+  // moduler och data (1,6 MB JS) inte räknas in i startmängden. Väntas inte in.
+  (async () => {
+    await new Promise(klar => setTimeout(() => (typeof requestIdleCallback === 'function' ? requestIdleCallback(klar, { timeout: 2000 }) : klar()), 2000)); // 2 s efter start, sedan när webbläsaren är ledig
+    // Provläget Musik (#4723): bara med ?prova=musik i dev-bygget. Figurerna för stycken visas också utan ?prova=figurer
+    let musik = null;
+    if (isProva('musik')) {
+      try { musik = await (await import('./musik.js')).createMusik(app); }
+      catch (err) { console.error('Provläget Musik kunde inte startas', err); }
+    }
+    // Provläget 3D-figurer (#4494): bara med ?prova=figurer (eller ?prova=musik, då bara musikens figurer) i dev-bygget
+    if (isProva('figurer') || musik) {
+      try { (await import('./figurer.js')).createFigurer(app, { bara: isProva('figurer') ? null : musik }); app.refresh(); }
+      catch (err) { console.error('Provläget 3D-figurer kunde inte startas', err); }
+    }
+    // Väsen (#5019): figurer ur folktro och sägner som står på klotet. Bara med ?prova=vasen i dev-bygget
+    if (isProva('vasen')) {
+      try { await (await import('./vasen.js')).createVasen(app); }
+      catch (err) { console.error('Provläget Väsen kunde inte startas', err); }
+    }
+  })();
   // Myten och källorna (#4977): samling, jämförelse med historiska bilder och en bild i faktarutan. Bara med ?prova=missforstand i dev-bygget
   if (isProva('missforstand')) {
     try { await (await import('./myten-och-kallorna.js')).createMytenOchKallorna(app); }

@@ -4,6 +4,7 @@
 import { setLandDecor } from './globe.js';
 import { SMALL_GLOBE_TEXTURE } from './texture-size.js';
 import { ui } from './i18n.js';
+import { omradeVal } from './ui/omrade-val.js';
 
 const BILD = 'images/lager/terrang-2026.webp';
 const LITEN = 'images/lager/terrang-2026-2048.webp';
@@ -36,17 +37,10 @@ export async function createRelief(app) {
     app.refresh?.();
   };
 
-  // Jämför utan att ladda om: en knapp i raden "Provläge: relief"
-  const knapp = document.createElement('button');
-  knapp.type = 'button';
-  knapp.id = 'prova-relief';
-  knapp.className = 'link-btn';
-  const mark = () => {
-    knapp.textContent = ui(pa ? 'prova.relief.on' : 'prova.relief.off');
-    knapp.hidden = state.domain === 'geologic';
-  };
-  knapp.addEventListener('click', () => { pa = !pa; mark(); ritaOm(); });
-  document.getElementById('prova-note')?.append(knapp);
+  // Valet i Lager (#5140): ersätter knappen på raden under årtalet. Av ritar om grundkartan utan reliefen.
+  const val = omradeVal(app, 'relief', v => { pa = v; ritaOm(); });
+  pa = val.pa();
+  const mark = () => { val.ruta.closest('label').hidden = state.domain === 'geologic'; };
 
   // Domänbytet ritar om även när grundkartan är densamma (jordens läge kan stå kvar på dagens kust)
   store.subscribe(({ type }) => { if (type === 'domain') { mark(); ritaOm(); } });

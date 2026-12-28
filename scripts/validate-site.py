@@ -512,6 +512,11 @@ def citat_problems(doc, src_ids, event_ids):
         translation = q.get('translation')
         if isinstance(lang, str) and isinstance(translation, dict) and lang.split('-')[0] in translation:
             found.append(f'{where}: translation har originalets språk ({lang}); originalet visas i stället')
+        if isinstance(translation, dict) and not any(isinstance(v, str) and v for v in translation.values()):
+            found.append(f'{where}: translation är tom; ta bort fältet i stället')
+        # Svenskt original (#4780): då står svenskan i originalet och translation saknar sv; alla andra originalspråk kräver sv
+        if isinstance(lang, str) and lang.split('-')[0] != 'sv' and not (isinstance(translation, dict) and translation.get('sv')):
+            found.append(f'{where}: translation.sv krävs när originalet inte är svenska ({lang})')
         attributed = q.get('attributed')
         if isinstance(attributed, dict) and q.get('review') == 'two-sources':
             found.append(f'{where}: ett tillskrivet citat kan inte ha two-sources')
@@ -796,6 +801,14 @@ _prova = subprocess.run([sys.executable, '-I', str(ROOT / 'scripts' / 'provlage.
 if _prova.returncode != 0:
     for _rad in _prova.stderr.strip().splitlines():
         err(_rad)
+
+# 2d. Uppflyttade områden (js/prova-uppflyttat.js): datafilerna de hämtar vid start måste finnas i dist/ (fynd 16, #5164: prova-vasen.json 404)
+_UPP_DATA = {'vasen': 'data/prova-vasen.json', 'musik': 'data/musik.json'}
+_upp_src = (ROOT / 'js' / 'prova-uppflyttat.js').read_text(encoding='utf-8')
+if re.search(r'^export const UPPFLYTTADE_I_PRODUKTION = true;$', _upp_src, re.M):
+    for _namn, _fil in _UPP_DATA.items():
+        if re.search(rf'^\s*{_namn}: true,', _upp_src, re.M) and not (DIST / _fil).is_file():
+            err(f'{_fil} saknas i dist/ men området "{_namn}" är uppflyttat i produktion (js/prova-uppflyttat.js); kopiera filen i scripts/build-site.sh')
 
 # 3. JSON-syntax
 for p in sorted(DIST.rglob('*.json')):
@@ -2021,9 +2034,11 @@ if places_doc is not None and 'platser' not in SKIP:
         listed = set(listed)
         # Som linkIncludeEvents i js/place-geo.js: händelser som ett annat land (som får visas) listar räknas inte till det här landet
         # En region räknas som sitt land (#4768)
-        own_id = pl.get('partOf') if pl.get('type') == 'region' else pl.get('id')
+        # och det gör varje del av ett land med partOf (delstat, prefektur, provins …, #4786), utom landskap
+        part = bool(pl.get('partOf')) and pl.get('type') not in ('country', 'landskap')
+        own_id = pl.get('partOf') if part else pl.get('id')
         claimed = {eid for q in places_doc.get('places', []) if q.get('id') != own_id and q.get('type') == 'country' and q.get('review') in VISIBLE
-                   for eid in q.get('includeEvents', [])} if own_id and pl.get('type') in ('country', 'region') else set()
+                   for eid in q.get('includeEvents', [])} if own_id and (pl.get('type') == 'country' or part) else set()
         # Som _siblings i js/place-geo.js (#1847): ett landskaps syskon är de andra landskapen med samma partOf; land i ett syskon tas inte via marginalen
         sib_polys = []
         for q in (places_doc.get('places', []) if pl.get('type') == 'landskap' else []):

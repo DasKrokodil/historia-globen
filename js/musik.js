@@ -4,6 +4,7 @@
 // Utan provläget hämtas varken modulen eller datan.
 import { t, loadSources } from './model.js';
 import { ui } from './i18n.js';
+import { omradeVal } from './ui/omrade-val.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -37,7 +38,8 @@ export async function createMusik(app) {
   for (const p of alla) for (const id of p.events) if (data.byId[id]) stycken.set(id, [...(stycken.get(id) ?? []), p]);
   // Figuren sätts bara i minnet, så att datan för händelsen är oförändrad utanför provläget
   const figurer = [...new Set(alla.filter(p => data.byId[p.events[0]]).map(p => { data.byId[p.events[0]].figure ??= p.figure; return p.events[0]; }))];
-  panel.musicFor = e => (stycken.get(e.id) ?? []).map(p => musikHtml(p, data.srcById)).join('');
+  const val = omradeVal(app, 'musik', () => { const e = data.byId[panel.detail.dataset.eventId]; if (e && !panel.detail.hidden && panel.selectedId === e.id) panel.showDetail(e); }); // raden i Lager (#5140): av = ingen spelare i kortet
+  panel.musicFor = e => !val.pa() ? '' : (stycken.get(e.id) ?? []).map(p => musikHtml(p, data.srcById)).join('');
   const kort = panel.detail;
   new MutationObserver(() => { if (kort.hidden) for (const a of kort.querySelectorAll('audio')) a.pause(); }).observe(kort, { attributeFilter: ['hidden'] });
   // En länk rakt till händelsen öppnar kortet innan modulen är hämtad

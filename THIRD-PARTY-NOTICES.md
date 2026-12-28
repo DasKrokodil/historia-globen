@@ -33,6 +33,27 @@ Typsnittsfilerna är de woff2-filer (teckenintervallen latin och latin-ext) som 
 |---|---|---|
 | Store norske leksikon (snl.no) och Lex (lex.dk) | Kontroll av årtal och plats i händelser, bara länkade | De flesta artiklarna har begränsad licens ("begrenset"/"begrænset"); ingen text är kopierad. Artiklarna står i [`data/sources.json`](./data/sources.json). |
 
+## Bilder och ljud som provlägena använder (licensrevision #5125, 2026-12-27)
+
+Varje fil har sin egen licens, kontrollerad på filsidan på Wikimedia Commons (eller källsidan för kartdata). Filsidan, licensen och kontrolldatumet står i [`data/sources.json`](./data/sources.json) (sammanställt i [`data/licenses.json`](./data/licenses.json)); upphovsperson och licens visas i gränssnittet. Fil för fil: [docs/storstadning/fas5/licensrevision-provlagen.md](./docs/storstadning/fas5/licensrevision-provlagen.md).
+
+| Grupp | Filer | Register | Licenser |
+|---|---|---|---|
+| Väsen (`?prova=vasen`) | 7 bokbilder i `images/vasen/` | `picture` per väsen i `data/prova-vasen.json` (upphov, licens, filsida, datum) | Public domain (6) och CC0 (1, Metropolitan Museum) |
+| Myter | 34 bilder i `images/myter/` | `mythImages` i [`images/licenses.json`](./images/licenses.json) | Public domain, CC BY, CC BY-SA, CC0 och Library of Congress "No known restrictions on publication" |
+| Jordens historia (`?prova=jorden`) | 46 bilder i `images/jordens/` | `images` i turerna i `data/turer/jordens/` och i `data/jordens/handelser.json` | Public domain, CC BY 2.0–4.0, CC BY-SA 2.5–4.0 (där filsidan även anger GFDL gäller den CC-licens som står här) |
+| Musik (`?prova=musik`) | 21 ljudfiler i `audio/musik/` (utdrag) | `data/musik.json` (`source`) | Public domain, CC0, CC BY 3.0/4.0, CC BY-SA 1.0/2.0/3.0 |
+| Språklabbet (`?prova=sprakbord`) | 17 uttalsklipp i `audio/ord/` | `audio` i `data/ord.json` | CC BY 2.0 fr, CC BY 3.0 us och CC0 |
+| Språkspelet i Tidsresenären | 110 klipp i `audio/resa/` | `data/resa-ljud.json` (Lingua Libre på Commons) | CC0, CC BY 4.0 och CC BY-SA 4.0 |
+| Händelseljud | 3 klipp i `audio/` | `audio` i `data/events.json` | CC0 och CC BY-SA 3.0/4.0 |
+| Människoarter | 2 bilder i `images/arter/` | `data/arter.json` | CC BY-SA 4.0 |
+| Rymden | 2 kartor i `images/rymd/` | `maps` i `data/rymd.json` | Public domain (NASA/USGS) |
+| Bildlager och relief (`?prova=relief`) | `images/lager/` och `images/karta/` | `slices` i `data/bildlager.json` och `data/sources.json` | Public domain, CC0, CC BY 3.0 och CC BY 4.0 (bearbetade data; se Kartdata ovan) |
+| Figurer och animationer | Ritas i kod (`js/figurer-*.js`, `data/animationer/`) | Egen kod, GPL-3.0; inga externa bilder eller ljud | |
+| Tidsresenärens bilder | 29 bilder i `images/resa/` | [docs/tidsresenaren-bilder.md](./docs/tidsresenaren-bilder.md) | AI-genererade illustrationer (Google Gemini, 2026-12-23), skapade av DasKrokodil, CC BY 4.0 (deklarerad 2026-12-28, #5135) |
+
+Musikfilerna är utdrag. Ett utdrag av en CC BY-SA-inspelning är en bearbetning och behåller inspelningens licens; den gäller inte resten av sidan. Inspelningarna med CC BY (Kevin MacLeod) kräver den attribution som står på respektive filsida och i `data/musik.json`.
+
 ## Flaggor och vapen på platskorten
 
 Platskortens flaggor och vapen (`emblems` i `data/platser.json`, filerna i `img/flags/`, #1160, #1619) har var sin licens, kontrollerad på filsidan på Wikimedia Commons. Filsidan står i [`data/sources.json`](./data/sources.json) och bland kortets källor, och kortet visar kredit och licens under bilden. Flaggor och vapen är officiella beteckningar ("insignia") och kan ha andra begränsningar än upphovsrätt, till exempel att de inte får användas i varumärken.
