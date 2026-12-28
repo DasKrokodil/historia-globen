@@ -33079,6 +33079,36 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('Ämnesvyn (#5237): i Följ-läget ligger landsarket ovanför Följ-kortet och figurnoten har inget annat över sig', async () => {
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=-4199&f=place:norge');
+    try {
+      const box = sel => tp.evaluate(s => { const e = document.querySelector(s); if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width && cs.display !== 'none' && cs.visibility !== 'hidden' ? { l: r.left, t: r.top, r: r.right, b: r.bottom } : null; }, sel);
+      const over = (a, b) => a && b && a.l < b.r - 1 && a.r > b.l + 1 && a.t < b.b - 1 && a.b > b.t + 1;
+      await tp.locator('#focus-bar').waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(800);
+      const ark = await box('#detail'), bar = await box('#focus-bar');
+      if (!bar) throw new Error('Följ-kortet syns inte');
+      if (over(ark, bar)) throw new Error(`landsarket ligger över Följ-kortet (arket ${Math.round(ark.t)}–${Math.round(ark.b)}, kortet ${Math.round(bar.t)}–${Math.round(bar.b)})`);
+      // Första tryck/tangent tar bort startbilden; då visas figurnoten under årtalet om en figur syns
+      await tp.mouse.click(Math.round(vp.width / 2), 200);
+      await tp.waitForFunction(() => { const n = document.querySelector('.prova-figur-info:not([hidden])'); return n && n.getClientRects().length; }, null, { timeout: T.step }).catch(() => null);
+      await tp.waitForTimeout(800);
+      const not = await box('.prova-figur-info:not([hidden])');
+      if (!not) throw new Error('figurnoten visas inte vid Norge 4200 f.Kr., så överlappningen kan inte provas');
+      {
+        for (const sel of ['#religion-legend', '.glabel:not([hidden])', '.prova-medalj']) {
+          const n = await tp.locator(sel).count();
+          for (let i = 0; i < n; i++) {
+            const b = await tp.locator(sel).nth(i).evaluate(e => { if (e.hidden || e.closest('[hidden]')) return null; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width && cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0.1 ? { l: r.left, t: r.top, r: r.right, b: r.bottom } : null; });
+            if (over(not, b)) throw new Error(`${sel} ligger över figurnoten (noten ${Math.round(not.t)}–${Math.round(not.b)}, ${sel} ${Math.round(b.t)}–${Math.round(b.b)})`);
+          }
+        }
+      }
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'arket ovanför Följ-kortet, inget över figurnoten';
+    } finally { await tctx.close(); }
+  });
+
   await check('Ämnesvyn (#5123): hemvyn visar Visste du?-kortet med pyramiderna och mammutarna utan delad adress, men inte med en delad adress', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen');

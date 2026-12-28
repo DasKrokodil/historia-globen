@@ -30,6 +30,9 @@ function legendTop(lg) {
   const mast = document.querySelector('.masthead');
   let top = Math.round((mast ? mast.getBoundingClientRect().bottom : 56) + 8);
   delete lg.dataset.lowTop; delete lg.dataset.lowRight;
+  // Figurnoten ("Figurerna är illustrationer · mer") ligger under årtalet; förklaringen lägger sig under den i stället för över den (#5237)
+  const not = [...document.querySelectorAll('.prova-figur-info')].find(e => !e.hidden && e.getClientRects().length);
+  if (not && !matchMedia(LOW_LANDSCAPE).matches) top = Math.max(top, Math.round(not.getBoundingClientRect().bottom + 8));
   lg.style.top = `${top}px`;
   if (!matchMedia(LOW_LANDSCAPE).matches) return top;
   const me = lg.getBoundingClientRect(); // där den hamnar nu: css har en egen plats medan ett land följs
@@ -57,6 +60,7 @@ export class ReligionLegend {
   constructor({ legend, pop }) {
     Object.assign(this, { legend, pop });
     this.onFacts = () => {};
+    document.addEventListener('figurnot-andrad', () => { if (!matchMedia(LOW_LANDSCAPE).matches) this.fit(); }); // noten visas, döljs eller viks ut: förklaringen flyttas så att ingen text ligger över annan (#5237)
     this.onKeep = () => {};
     this.onAbout = () => {}; // knappen "Läs om religionerna" (#308)
     this.onChooseLayers = () => {}; // knappen Välj lager under ett tema (#3467)
