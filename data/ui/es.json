@@ -2133,6 +2133,17 @@
   "prova.sprak.goto": "Ir a {year}",
   "prova.sprak.list": "Todo en esta vista",
   "prova.sprak.pilot": "Una pequeña selección de las miles de lenguas del mundo. Las costas son las actuales. Un punto muestra un lugar, no toda la zona donde se hablaba la lengua.",
+  "prova.sprak.scen.marke": "Lengua y escritura",
+  "prova.sprak.scen.lamna": "Salir",
+  "prova.sprak.scen.lamnaEtikett": "Salir de la vista de lenguas y volver al tema",
+  "prova.sprak.fork.knapp": "Leyenda",
+  "prova.sprak.fork.rubrik": "Cómo leer los puntos",
+  "prova.sprak.fork.rund": "Círculo: la lengua se puede leer o se habla",
+  "prova.sprak.fork.ring": "Anillo: se escribe pero ya no se habla, o no hay pruebas de esa época",
+  "prova.sprak.fork.romb": "Rombo lleno: los textos se acabaron, o la lengua ya no se habla",
+  "prova.sprak.fork.rombring": "Rombo abierto: sin textos, pero aquí se hablaban lenguas",
+  "prova.sprak.fork.kvadrat": "Cuadrado: una parte de la que surgió una lengua nueva",
+  "theme.sprak.open": "Ver las lenguas",
   "prova.myt.title": "El mito y las fuentes",
   "prova.myt.open": "Abrir El mito y las fuentes",
   "prova.myt.intro": "Lo que mucha gente cree sobre la historia, lo que dicen las fuentes y de dónde viene la idea errónea.",
@@ -2614,5 +2625,7 @@
   "amne.religionsNote": "Hasta ahora solo una parte de los acontecimientos religiosos está vinculada a una religión concreta.",
   "amne.kartor": "Mapas",
   "amne.stod": "Apoyar el sitio",
-  "amne.omradeMer": "Más sobre {name}"
+  "amne.omradeMer": "Más sobre {name}",
+  "geo.recon.badge": "Reconstrucción (modelo)",
+  "geo.tour.picOpen": "abrir imagen más grande"
 }

@@ -2133,6 +2133,17 @@
   "prova.sprak.goto": "Go to {year}",
   "prova.sprak.list": "Everything in this view",
   "prova.sprak.pilot": "A small selection of the world’s thousands of languages. The coastlines are today’s. A point shows one place, not the whole area where the language was spoken.",
+  "prova.sprak.scen.marke": "Language and writing",
+  "prova.sprak.scen.lamna": "Leave",
+  "prova.sprak.scen.lamnaEtikett": "Leave the language view and return to the theme",
+  "prova.sprak.fork.knapp": "Key",
+  "prova.sprak.fork.rubrik": "How to read the dots",
+  "prova.sprak.fork.rund": "Circle: the language can be read or is spoken",
+  "prova.sprak.fork.ring": "Ring: written but no longer spoken, or no evidence from this time",
+  "prova.sprak.fork.romb": "Filled diamond: the texts have ended, or the language is no longer spoken",
+  "prova.sprak.fork.rombring": "Open diamond: no texts, but languages were spoken here",
+  "prova.sprak.fork.kvadrat": "Square: a part a new language grew out of",
+  "theme.sprak.open": "See the languages",
   "prova.myt.title": "Myth and sources",
   "prova.myt.open": "Open Myth and sources",
   "prova.myt.intro": "Things many people believe about history, what the sources say and where the misconception came from.",
@@ -2614,5 +2625,7 @@
   "amne.religionsNote": "Only some of the religious events are linked to an individual religion so far.",
   "amne.kartor": "Maps",
   "amne.stod": "Support the site",
-  "amne.omradeMer": "More about {name}"
+  "amne.omradeMer": "More about {name}",
+  "geo.recon.badge": "Reconstruction (model)",
+  "geo.tour.picOpen": "open larger image"
 }

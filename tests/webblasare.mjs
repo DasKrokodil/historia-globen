@@ -4718,7 +4718,20 @@ async function run(browser, vp) {
       } finally { await tctx.close(); }
     }
   });
-  await check('Provläget Ditt år (?prova=dittar): årtal ger ett kort per världsdel, delad länk öppnar det, inget sparas', async () => {
+  await check('Provläget Ditt år (?prova=dittar): första Escape stänger rutan, årtal ger ett kort per världsdel, delad länk öppnar det, inget sparas (#4665)', async () => {
+    // På nya sidan, med mus och tangentbord, stänger första Escape direkt efter start rutan: den är den senast öppnade ytan (#4665)
+    {
+      const { tp: mp, tctx: mctx, errs: merrs } = await touchPage(vp, { hasTouch: false });
+      try {
+        await mp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+        await mp.goto(`${BASE}?prova=dittar`, { waitUntil: 'domcontentloaded' });
+        await mp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await mp.locator('#prova-dittar[open]').waitFor({ timeout: T.load });
+        await mp.keyboard.press('Escape');
+        await mp.locator('#prova-dittar').waitFor({ state: 'hidden', timeout: T.step });
+        if (merrs.length) throw new Error(merrs.join(' | '));
+      } finally { await mctx.close(); }
+    }
     const { tp, tctx, errs } = await touchPage();
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
@@ -22740,6 +22753,35 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
+  // Jordens läge, granskningens UX-fynd (#5208): Escape avslutar turen, turbildernas knappar har artnamn, märkningen "Rekonstruktion (modell)" står vid årtalet
+  await check('jordens läge: Escape avslutar turen, bildknapparna har artnamn och märkningen står vid årtalet (#5208)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden#d=geologic&ma=100`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
+      await cp.waitForSelector('#geo-slider .geo-crumb', { timeout: T.step });
+      await cp.waitForFunction(() => /Rekonstruktion \(modell\)/.test(document.querySelector('.geo-recon')?.textContent ?? ''), null, { timeout: T.step });
+      const mer = cp.locator('.geo-more-btn');
+      if (await mer.isVisible()) await mer.click();
+      const kort = cp.locator('.geo-tour[data-tour="dinosaurernas-tid"]');
+      await cp.locator('.geo-tour-start[data-tour="dinosaurernas-tid"]').click({ timeout: T.step });
+      for (let i = 0; i < 2; i++) { await kort.locator('.geo-tour-step').waitFor({ timeout: T.step }); await kort.locator('.geo-play').click({ timeout: T.step }); }
+      await cp.waitForFunction(() => document.querySelector('.geo-tour[data-tour="dinosaurernas-tid"] .geo-tour-step')?.textContent.includes('3 av'), null, { timeout: T.step });
+      const namn = await kort.locator('.geo-tour-pic').evaluateAll(l => l.map(b => b.getAttribute('aria-label')));
+      if (!namn.length || !namn.every(n => /^[^,]+, Mamenchisaurus, öppna större bild$/.test(n))) throw new Error(`knappnamn: ${JSON.stringify(namn)}`);
+      await cp.keyboard.press('Escape');
+      await kort.waitFor({ state: 'hidden', timeout: T.step });
+      const fokus = await cp.evaluate(() => document.activeElement?.className);
+      if (fokus !== 'geo-tour-start') throw new Error(`fokus efter Escape: ${fokus}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return 'Escape avslutar turen med fokus på startknappen, knapparna har artnamn och märkningen står vid årtalet';
+    } finally { await cp.close(); }
+  });
+
   // Turen Dinosaurernas tid (#4702): stegen och texterna läses ur turfilen; kortet, avläsningen och knapparna följer steget
   await check('jordens läge: turen Dinosaurernas tid går genom trias, jura och krita med spann och källor (#4702)', async () => {
     const cp = await context.newPage();
@@ -33458,6 +33500,69 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
     return `${out.join('; ')}; ?vy=dagens oförändrad`;
+  });
+
+  // Språkvyn som helskärmsscen från temat Språk och skrift (#5229, steg 1). Marken (sprakscen) i namnet lägger kontrollen i jobbet amnen.
+  await check('Språkvyn från temat (sprakscen): raden Se språken öppnar nattklotet som helskärm med märke, Lämna på minst 44 px, fokus in och tillbaka, utan medaljer och andra fönster, med listan och teckenförklaringen bakom ?; Escape stänger; ?vy=dagens har ingen rad', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
+    const out = [];
+    for (const [width, height] of [[400, 800], [1280, 800]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?prova=amnen&k1=1', '#y=-1200&f=theme:sprak-skrift');
+      try {
+        const rad = tp.locator('[data-se-spraken]');
+        await rad.waitFor({ state: 'visible', timeout: T.step });
+        if (await tp.locator('#prova-sprak[open]').count()) throw new Error(`${width} px: scenen är öppen innan raden trycks`);
+        for (const stang of ['Escape', 'Lamna']) {
+          await rad.click();
+          await tp.locator('#prova-sprak[open]').waitFor({ state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(900);
+          const e = await tp.evaluate(() => {
+            const d = document.getElementById('prova-sprak'), r = d.getBoundingClientRect(), vis = n => !!n && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== 'hidden';
+            const lamna = d.querySelector('.prova-sprak-lamna'), lr = lamna.getBoundingClientRect(), marke = d.querySelector('.prova-sprak-marke');
+            const med = [...document.querySelectorAll('.prova-medaljer, #prova-medaljer')].filter(n => getComputedStyle(n).display !== 'none');
+            return {
+              helskarm: r.width >= innerWidth - 1 && r.height >= innerHeight - 1, scen: d.classList.contains('is-scen'),
+              marke: vis(marke) ? marke.textContent.trim() : '', lamna: vis(lamna) && lr.width >= 44 && lr.height >= 44, lamnaStorlek: `${Math.round(lr.width)}×${Math.round(lr.height)}`, kors: vis(d.querySelector('.prova-sprak-stang')),
+              fokus: d.contains(document.activeElement), oppna: document.querySelectorAll('dialog[open]').length, medaljer: med.length,
+              ovanpa: document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('dialog') === d,
+              lista: d.querySelectorAll('.prova-sprak-lista li').length, live: !!d.querySelector('[role=status][class~=sr-only]'),
+              samtidigt: document.querySelector('#panel') ? getComputedStyle(document.querySelector('#panel')).visibility : 'saknas',
+            };
+          });
+          if (!e.helskarm || !e.scen || !e.ovanpa) throw new Error(`${width} px: scenen täcker inte hela fönstret (${JSON.stringify(e)})`);
+          if (e.marke !== 'Språk och skrift') throw new Error(`${width} px: märket saknas eller heter "${e.marke}"`);
+          if (!e.lamna) throw new Error(`${width} px: Lämna syns inte eller är mindre än 44 px (${e.lamnaStorlek})`);
+          if (e.kors) throw new Error(`${width} px: korset och Lämna syns båda`);
+          if (!e.fokus) throw new Error(`${width} px: fokus är inte inne i scenen`);
+          if (e.oppna !== 1) throw new Error(`${width} px: ${e.oppna} fönster är öppna samtidigt (ska vara 1)`);
+          if (e.medaljer) throw new Error(`${width} px: medaljerna och Samtidigt-bågarna syns i scenen`);
+          if (e.lista < 5 || !e.live) throw new Error(`${width} px: listan med språk (${e.lista}) eller aria-live saknas`);
+          if (stang === 'Escape') {
+            // teckenförklaringen bakom ?: stängd från start, fem former, och vald form skiljer sig åt
+            const fork = tp.locator('.prova-sprak-fork');
+            if ((await fork.boundingBox()).height < 44) throw new Error(`${width} px: ?-knappen är lägre än 44 px`);
+            if (await fork.getAttribute('aria-expanded') !== 'false' || await tp.locator('#prova-sprak-forklaring').isVisible()) throw new Error(`${width} px: teckenförklaringen syns innan ? trycks`);
+            await fork.click();
+            const former = await tp.evaluate(() => [...document.querySelectorAll('#prova-sprak-forklaring .prova-sprak-form')].map(n => { const c = getComputedStyle(n); return `${n.className}|${c.borderRadius}|${c.transform}|${c.backgroundColor}`; }));
+            if (await fork.getAttribute('aria-expanded') !== 'true' || former.length !== 5 || new Set(former).size !== 5) throw new Error(`${width} px: teckenförklaringen har inte fem skilda former (${former.length})`);
+            await tp.keyboard.press('Escape');
+          } else await tp.locator('.prova-sprak-lamna').click();
+          await tp.waitForTimeout(500);
+          const efter = await tp.evaluate(() => ({ oppen: document.getElementById('prova-sprak').open, fokus: document.activeElement?.hasAttribute('data-se-spraken'), klass: document.body.classList.contains('sprak-scen') }));
+          if (efter.oppen) throw new Error(`${width} px: scenen står kvar efter ${stang}`);
+          if (!efter.fokus) throw new Error(`${width} px: fokus kom inte tillbaka på raden Se språken efter ${stang}`);
+          if (efter.klass) throw new Error(`${width} px: body har kvar klassen sprak-scen`);
+        }
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} px: helskärm, märke, Lämna, fokus in och tillbaka, en dialog, lista och ?`);
+      } finally { await tctx.close(); }
+    }
+    const { tp, tctx } = await amnenSida({ width: 1280, height: 800 }, '?vy=dagens', '#y=-1200&f=theme:sprak-skrift');
+    try {
+      await tp.waitForTimeout(1500);
+      if (await tp.locator('[data-se-spraken]').count()) throw new Error('?vy=dagens har raden Se språken');
+    } finally { await tctx.close(); }
+    return `${out.join('; ')}; ?vy=dagens har ingen rad`;
   });
 
   for (const m of pageWatch.settle()) errors.push(`sidfel: ${m}`);

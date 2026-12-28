@@ -110,9 +110,14 @@ export async function createSprakhistoria(app) {
     return x && el('details', { class: 'prova-sprak-svenskan' }, el('summary', {}, u('swedish')), el('p', {}, t(x.text)),
       l && knapp('prova-sprak-lank', u('slakt'), () => { byt('slakt', `l-${l.id}`); kort.focus({ preventScroll: true }); }), kallor(x.sources));
   }
+  // Helskärmsscenen från temat Språk och skrift (#5229, steg 1): samma dialog med ett märke, en synlig Lämna-knapp och teckenförklaringen bakom ?
+  const forklaring = el('div', { class: 'prova-sprak-forklaring', id: 'prova-sprak-forklaring', hidden: '' }, el('p', {}, u('fork.rubrik')),
+    el('ul', {}, ['rund', 'ring', 'romb', 'rombring', 'kvadrat'].map(f => el('li', {}, el('span', { class: `prova-sprak-form is-${f}`, 'aria-hidden': 'true' }), u(`fork.${f}`)))));
+  const forKnapp = knapp('prova-sprak-fork', '?', () => { forklaring.hidden = !forklaring.hidden; forKnapp.setAttribute('aria-expanded', String(!forklaring.hidden)); }, { 'aria-label': u('fork.knapp'), 'aria-expanded': 'false', 'aria-controls': 'prova-sprak-forklaring' });
   const dialog = el('dialog', { class: 'prova-sprak', id: 'prova-sprak', 'aria-labelledby': 'prova-sprak-rubrik' },
     knapp('prova-sprak-stang', '×', () => dialog.close(), { 'aria-label': ui('common.close') }),
-    el('header', {}, el('h2', { id: 'prova-sprak-rubrik' }, u('heading')), val, intro),
+    knapp('prova-sprak-lamna', u('scen.lamna'), () => dialog.close(), { 'aria-label': u('scen.lamnaEtikett') }),
+    el('header', {}, el('p', { class: 'prova-sprak-marke' }, u('scen.marke')), el('h2', { id: 'prova-sprak-rubrik' }, u('heading')), val, intro, el('div', { class: 'prova-sprak-forrad' }, forKnapp), forklaring),
     ram,
     tid,
     el('aside', {}, kort, el('h3', {}, u('list')), lista, svenskan(), el('p', { class: 'prova-sprak-fot' }, u('pilot'))), sagt);
@@ -217,8 +222,11 @@ export async function createSprakhistoria(app) {
   function stanna() { if (!spelar) return; cancelAnimationFrame(spelar); spelar = 0; spela.textContent = u('play'); spela.removeAttribute('aria-pressed'); sag(`${formatYear(ar)}. ${rad.textContent}`); }
 
   /* ---------- Öppna och stäng ---------- */
-  function oppna() {
+  let atervand = null; // scenen: vad som sker när den stängs (fokus tillbaka på temat)
+  function oppna({ scen = false, tillbaka = null } = {}) {
     if (dialog.open) return;
+    atervand = scen ? tillbaka : null;
+    dialog.classList.toggle('is-scen', scen); document.body.classList.toggle('sprak-scen', scen);
     app.timeline.pause(); app.surfaces.opened('prova-sprak'); dialog.showModal(); app.globe.setPaused(true);
     try { klot = new NattKlot({ ram, canvas, skyltar, land: app.globe.baseLand(), lugn, onVal: k => valj(k) }); klot.visa(START[lage], true); }
     catch (err) { console.warn('Det mörka klotet kunde inte visas', err); ram.hidden = true; } // listan och korten räcker
@@ -228,7 +236,10 @@ export async function createSprakhistoria(app) {
   }
   dialog.addEventListener('close', () => {
     stanna(); app.globe.setPaused(false);
-    [document.getElementById('btn-layers'), document.getElementById('more-toggle')].find(e => e?.offsetParent)?.focus({ preventScroll: true }); // Lager-menyn stängdes när läget öppnades
+    forklaring.hidden = true; forKnapp.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('sprak-scen');
+    if (atervand) { const tillbaka = atervand; atervand = null; tillbaka(); } // scenen från temat: tillbaka till temat
+    else [document.getElementById('btn-layers'), document.getElementById('more-toggle')].find(e => e?.offsetParent)?.focus({ preventScroll: true }); // Lager-menyn stängdes när läget öppnades
     if (klot) { klot.frigor(); klot = null; const ny = canvas.cloneNode(); canvas.replaceWith(ny); canvas = ny; } // en förbrukad WebGL-yta går inte att använda igen
   });
   app.surfaces.register('prova-sprak', 'meny', () => dialog.close(), { isOpen: () => dialog.open, central: true });

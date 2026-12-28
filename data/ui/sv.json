@@ -2008,6 +2008,17 @@
   "prova.sprak.goto": "Gå till {year}",
   "prova.sprak.list": "Allt i den här vyn",
   "prova.sprak.pilot": "Ett litet urval av jordens tusentals språk. Kusterna är dagens. En punkt visar en plats, inte hela området där språket talades.",
+  "prova.sprak.scen.marke": "Språk och skrift",
+  "prova.sprak.scen.lamna": "Lämna",
+  "prova.sprak.scen.lamnaEtikett": "Lämna språkvyn och gå tillbaka till temat",
+  "prova.sprak.fork.knapp": "Teckenförklaring",
+  "prova.sprak.fork.rubrik": "Så läser du punkterna",
+  "prova.sprak.fork.rund": "Cirkel: språket går att läsa eller talas",
+  "prova.sprak.fork.ring": "Ring: skrivs men talas inte, eller inga belägg från tiden",
+  "prova.sprak.fork.romb": "Fylld romb: texterna har tagit slut, eller språket talas inte längre",
+  "prova.sprak.fork.rombring": "Öppen romb: inga texter, men språk talades här",
+  "prova.sprak.fork.kvadrat": "Kvadrat: en del som ett nytt språk växte ur",
+  "theme.sprak.open": "Se språken",
   "prova.myt.title": "Myten och källorna",
   "prova.myt.open": "Öppna Myten och källorna",
   "prova.myt.intro": "Sådant många tror om historien, vad källorna säger och var missuppfattningen kom ifrån.",
@@ -2489,5 +2500,7 @@
   "amne.religionsNote": "Bara en del av de religiösa händelserna är kopplade till en enskild religion än.",
   "amne.kartor": "Kartor",
   "amne.stod": "Stöd sidan",
-  "amne.omradeMer": "Mer om {name}"
+  "amne.omradeMer": "Mer om {name}",
+  "geo.recon.badge": "Rekonstruktion (modell)",
+  "geo.tour.picOpen": "öppna större bild"
 }

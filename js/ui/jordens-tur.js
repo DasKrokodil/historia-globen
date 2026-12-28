@@ -69,6 +69,13 @@ export class EarthTour {
     this.card.hidden = true;
     root.prepend(this.card);
     store.subscribe(({ type }) => { if (type === 'domain' && this.active && store.state.domain !== 'geologic') this.end(false); });
+    // Escape avslutar turen (#5208, U1) när inget annat ligger överst: menyer och dialoger stängs först av det centrala Escape
+    // (js/surfaces.js tar tangenten i fångstfasen och markerar den), bildrutan och ordrutan stoppar tangenten själva. Fokus går till startknappen (end).
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || e.defaultPrevented || !this.active) return;
+      e.preventDefault();
+      this.end();
+    });
   }
 
   get active() { return this.i >= 0; }
@@ -173,6 +180,11 @@ export class EarthTour {
       img.alt = '';
       b.append(img, el('span', '', t(m.label)));
       b.setAttribute('aria-haspopup', 'dialog');
+      // Namnet säger vad bilden visar och vem (#5208, U2): "Rekonstruktion, Mamenchisaurus, öppna större bild"
+      const form = (this.tour.steps[this.i].figures ?? []).map(f => f.form).find(f => m.file.includes(f)) ?? (this.tour.steps[this.i].figures ?? [])[0]?.form;
+      const taxon = form ? form[0].toUpperCase() + form.slice(1) : '';
+      const name = [t(m.label), taxon && !t(m.label).toLowerCase().includes(taxon.toLowerCase()) ? taxon : '', ui('geo.tour.picOpen')].filter(Boolean).join(', ');
+      b.setAttribute('aria-label', name);
       return b;
     }));
     return box;

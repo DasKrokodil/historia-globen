@@ -36,6 +36,9 @@ export class GeologicSlider {
     this.path.setAttribute('aria-label', ui('geo.crumbs.label'));
     this.big = bigHost ? el('p', 'geo-big') : null; // den stora avläsningen i huvudet (#1517); skärmläsaren läser den i readout
     if (this.big) { this.big.setAttribute('aria-hidden', 'true'); bigHost.append(this.big); }
+    // Märkningen vid årtalet (#5208): står så länge globen visar en rekonstruerad karta, med streckad kant (inte bara färg)
+    this.badge = bigHost ? el('p', 'geo-recon') : null;
+    if (this.badge) bigHost.append(this.badge);
     this.ends = el('p', 'geo-ends');
 
     this.range = el('input', 'geo-range');
@@ -243,6 +246,7 @@ export class GeologicSlider {
 
   _drawMark() {
     const { base } = this;
+    if (this.badge) this.badge.textContent = base ? ui('geo.recon.badge') : '';
     if (!base) { this.mark.textContent = ui('geo.mark.today'); return; }
     const title = el('strong'), what = el('p'), more = el('p');
     title.textContent = t(base.slice.title);
@@ -300,6 +304,7 @@ export class GeologicSlider {
     this.player.pause();
     this.player.onChange = () => {};
     this.big?.remove();
+    this.badge?.remove();
     this.mark?.remove();
     this.root.replaceChildren();
     this.root.classList.remove('geo-slider');
