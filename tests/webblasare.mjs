@@ -575,6 +575,13 @@ async function run(browser, vp) {
   // Samtidighetsjakten och Samtidigt-kortet delar sida, och jakten (För lärare) startar alltid på 1500, där datan saknar fun facts, så #funfact
   // är dolt tills året byts. Hjälpen gör som en besökare: stänger jakten, panelen, faktarutan, menyerna och dialogerna, och hoppar tillbaka
   // till SAMTIDIGT_ÅR om året har lämnats. Kravet i kontrollen (att kortet syns) är oförändrat; hjälpen bara ställer det tillstånd kontrollen förutsätter.
+  // Nya sidans startbild (js/amnen-start.js) flyttar om sidan vid första trycket eller tangenten: ett första tryck på en knapp som ligger i den delen som
+  // flyttas (lägesväxlaren, Mer) landar då på raden bredvid. Kontroller som trycker på sådant på en egen sida avslutar startbilden först, med en tangent
+  // som inte gör något annat. Utan nya-start (gamla sidan) gör hjälpen ingenting.
+  const avslutaStartbild = async p => {
+    await p.keyboard.press('Shift');
+    await p.waitForFunction(() => !document.body.classList.contains('nya-start'), null, { timeout: T.step });
+  };
   const SAMTIDIGT_ÅR = 1325;
   const återställSamtidigt = async () => {
     const quick = { timeout: 3000 };
@@ -22409,6 +22416,7 @@ async function run(browser, vp) {
       if (await cp.locator('#mode-switch').count()) throw new Error('lägesväxlaren finns utan ?geologi=1');
       await cpAw.goto(`${base}?geologi=1#y=1500`);
       await cp.waitForSelector('#mode-switch', { timeout: T.load });
+      await avslutaStartbild(cp);
       const pressed = () => cp.evaluate(() => [...document.querySelectorAll('#mode-switch button')].map(b => `${b.dataset.domain}=${b.getAttribute('aria-pressed')}`).join(' '));
       if (await pressed() !== 'human=true geologic=false') throw new Error(`förhandsvisningen startar inte i människans läge: ${await pressed()}`);
       if (await cp.evaluate(() => document.body.dataset.domain) !== 'human') throw new Error('domänen är inte människans');
@@ -22633,9 +22641,11 @@ async function run(browser, vp) {
       await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=jorden`);
       await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
+      await avslutaStartbild(cp);
       const steps = await cp.evaluate(async () => (await (await fetch('data/turer/jordens/dinosaurernas-tid.json')).json()).steps.map(s => ({ ma: s.ma, title: s.title.sv, text: s.text.sv, figures: (s.figures ?? []).map(f => f.form).join(' '), images: s.images?.length ?? 0, fact: !!s.fact })));
       const card = cp.locator('.geo-tour[data-tour="dinosaurernas-tid"]');
       const mer = cp.locator('.geo-more-btn');
+      await cp.locator('.geo-more-btn, .geo-tour-start').first().waitFor({ state: 'visible', timeout: T.step }); // på mobil ligger turknapparna bakom Mer
       if (await mer.isVisible()) await mer.click();
       await cp.locator('.geo-tour-start[data-tour="dinosaurernas-tid"]').click({ timeout: T.step });
       for (const [i, s] of steps.entries()) {
