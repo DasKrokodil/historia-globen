@@ -932,6 +932,33 @@ async function run(browser, vp) {
     }
   });
 
+  await check('Hjälpen i nya sidan: Samtidigt och Kartor beskriver knappar som finns i toppraden och Meny, inte Händelser och Lager, på alla fem språk (#5274)', async () => {
+    for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
+      const tab = await context.newPage();
+      try {
+        await tab.goto(`${BASE}?lang=${lang}`, { waitUntil: 'domcontentloaded', timeout: T.load });
+        await tab.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tab.waitForSelector('#amne-knapp', { state: 'attached', timeout: T.step });
+        const r = await tab.evaluate(() => {
+          const txt = id => (document.getElementById(id)?.textContent ?? '').replace(/\s+/g, ' ').trim();
+          return { nya: document.body.classList.contains('prova-amnen'), hjalp: txt('help-samtidigt') + ' ' + txt('help-lager'),
+            knappar: { panel: txt('btn-panel').replace(/\s*\d.*$/, ''), amne: txt('amne-knapp'), meny: txt('more-toggle'), kartor: txt('menu-kartor'), glob: txt('btn-globe'), platt: txt('btn-flat'), gammal: txt('btn-discovery'), jamfor: txt('btn-compare') },
+            gamla: { events: txt('btn-events'), layers: txt('btn-layers'), customize: txt('layer-customize') } };
+        });
+        if (!r.nya) return 'nya sidan är inte på (gamla läget har sin egen Hjälp, #4207)';
+        for (const [k, v] of Object.entries(r.knappar)) {
+          if (!v) throw new Error(`${lang}: knappen ${k} saknas i gränssnittet`);
+          if (!r.hjalp.includes(v.replace(/\s*\u2013.*$/, ''))) throw new Error(`${lang}: Hjälpen nämner inte knappen "${v}"`);
+        }
+        // Knapparna som inte finns i nya toppraden får inte nämnas vid namn i de två avsnitten
+        for (const [k, v] of Object.entries(r.gamla)) if (v && r.hjalp.includes(v)) throw new Error(`${lang}: Hjälpen nämner "${v}" (${k}), som inte finns i nya sidan`);
+      } finally {
+        await tab.close();
+      }
+    }
+    return 'Hjälpens Samtidigt och Kartor stämmer mot knapparna på fem språk';
+  });
+
   // Teckenförklaring för kategorierna (#4362, docs/beslut/2026-12-22-teckenforklaring-4362.md): rutnätet i Hjälp byggs ur CATEGORIES, CAT_ICON och CAT_SHAPE, och
   // genvägen under Kategorier i Lager öppnar Hjälp på det. Provet jämför rutorna med modellen (inte med en egen lista), kräver ett namn i text i varje ruta,
   // ingen sidscroll (400 px i mobilbredd) och att Lager-menyn stängs när Hjälp öppnas (stängregistret, js/surfaces.js).

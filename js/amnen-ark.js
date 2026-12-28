@@ -44,6 +44,8 @@ export async function createAmnenArk(app) {
   }
   // Hjälpen säger var Teman finns: i nya sidan under Välj ett ämne (Meny har ingen gruppen Visa där; granskningen 2026-12-28, fynd 18)
   { const h = document.querySelector('[data-i18n="help.s3t"]'); if (h) h.textContent = ui('help.s3t.amnen'); }
+  // Samtidigt och Lager i Hjälpen beskrev knappar som inte finns i nya toppraden (Händelser, Lager); nya sidan har egna texter (#5274)
+  for (const k of ['help.samtidigt', 'help.samtidigtT', 'help.samtidigtE', 'help.lager', 'help.lagerT', 'help.lagerS']) document.querySelectorAll(`[data-i18n="${k}"]`).forEach(h => { h.textContent = ui(`${k}.amnen`); });
   app.avslutaStart = startaStartbild(document.body, document);
   // C1 (#4572, 2026-12-28): på mobil ligger klotet högre upp och är några procent större, så att remsan mellan årtal och glob minskar. Datorn är som den var.
   app.globe?.setSmalView?.(SMAL_K, SMAL_KAM_Y);
