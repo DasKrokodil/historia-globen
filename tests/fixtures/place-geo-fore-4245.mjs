@@ -213,7 +213,7 @@ export function linkIncludeEvents(places) {
     p._claimedElsewhere = new Set(countries.filter(q => q !== p).flatMap(q => q.includeEvents ?? []));
   }
   // Samma regel för regioner som i js/place-geo.js (#4768): den gäller vilka händelser som jämförs, inte förfiltret som provas här
-  for (const p of places.filter(p => p?.type === 'region' && p.partOf)) {
+  for (const p of places.filter(p => p?.partOf && p.type !== 'country' && p.type !== 'landskap')) {
     p._claimedElsewhere = new Set(countries.filter(q => q.id !== p.partOf).flatMap(q => q.includeEvents ?? []));
   }
   for (const p of places.filter(p => p?.type === 'landskap')) {

@@ -35,7 +35,9 @@ URL_10M = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-10m.json'
 # Länder vars 50m-polygoner saknar öar som har händelser, och därför läses ur 1:10m: Tonga, där 50m saknar Haʻapai (#4448), och
 # Kiribati (Phoenixöarna), Belize (revet), Palau (Eil Malk), Seychellerna (Aldabra) och Marshallöarna (Bikini) (#4574). De två sista har
 # boundary.frameExclude, så att de avlägsna öarna räknas men inte styr platskartans ram.
-BARA_10M = {'776', '296', '084', '585', '690', '584'}
+# Italien saknar Egadiska öarna, Australien Houtman Abrolhos och Rottnest (Wadjemup) och Japan Kōzushima i 50m, så händelser där räknades
+# till regionen men inte till landet (#4786).
+BARA_10M = {'776', '296', '084', '585', '690', '584', '380', '036', '392'}
 # Län och delstater (boundary.admin1 = adm1_code): Natural Earth 1:10m admin 1, version 5.1.2, public domain.
 # Skåne finns bara i 1:10m. Koordinaterna avrundas till tre decimaler (cirka 100 m).
 ADMIN1_URL = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson'
