@@ -261,7 +261,13 @@ export function createPlaces(app) {
     }
   }
 
-  const api = { allowed, ensure, loadVisible, tap, canTapAt, showInFlat, openStep, closeStep, markStep, lineStep, follow, centre, rutaKlar: () => rutaKlar?.(), cards: () => cards };
+  /** Namnet på landet eller landskapet under punkten när ett tryck där skulle öppna ett kort (inte platsen man följer), annars null (nya sidans etikett, #4572). */
+  const etikettAt = ll => {
+    if (!ll || inFollowed(ll) || app.region?.place || !allowed() || !hintsOn()) return null;
+    const p = at(ll);
+    return p ? t(p.name) : null;
+  };
+  const api = { allowed, ensure, loadVisible, tap, canTapAt, etikettAt, showInFlat, openStep, closeStep, markStep, lineStep, follow, centre, rutaKlar: () => rutaKlar?.(), cards: () => cards };
   // Raden "Länder och landskap här" (#1954): upptäckten på kartan, med knappar som följer platsen direkt
   if (typeof document !== 'undefined') createPlacesHere({ ...app, places: api }); // provet kör controllern utan webbläsare
   return api;

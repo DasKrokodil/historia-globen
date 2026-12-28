@@ -2600,5 +2600,6 @@
   "prova.figurer.stillKort": "Die Figuren sind Illustrationen · mehr",
   "amne.clear": "Alle Bereiche zeigen",
   "help.s3t.amnen": "Wählen Sie unter Suchen einen Krieg, ein Reich oder eine Religion. Themen, Auswahlen zusammengehöriger Ereignisse, finden Sie unter Bereich wählen.",
-  "amne.more": "Touren und Themen: {name}"
+  "amne.more": "Touren und Themen: {name}",
+  "amne.omradeMer": "Mehr zu {name}"
 }
