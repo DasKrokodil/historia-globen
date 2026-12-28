@@ -932,6 +932,37 @@ async function run(browser, vp) {
     }
   });
 
+  await check('Sök visar inga tomma grupper före första tecknet, och i lärarpanelen står årskurs 4–6 först (#5275)', async () => {
+    const tab = await context.newPage();
+    try {
+      await tab.goto(`${BASE}?lang=sv`, { waitUntil: 'domcontentloaded', timeout: T.load });
+      await tab.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      // Sök öppnas så tidigt som möjligt, medan Teman, Länder och landskap, Religioner och Resor kan vara på väg: inget (0) i någon grupp
+      await tab.click(await sokKnapp(tab));
+      const tomma = [];
+      for (let i = 0; i < 12; i++) {
+        tomma.push(...await tab.evaluate(() => [...document.querySelectorAll('#focus-menu .focus-group-toggle')].map(e => e.textContent.replace(/\s+/g, ' ').trim()).filter(t => /\(0\)/.test(t))));
+        await tab.waitForTimeout(100);
+      }
+      if (tomma.length) throw new Error(`Sök visar tomma grupper före första tecknet: ${[...new Set(tomma)].join(', ')}`);
+      await tab.waitForFunction(() => document.querySelectorAll('#focus-menu .focus-group-toggle').length >= 5, null, { timeout: T.step });
+      await tab.keyboard.press('Escape');
+      // Lärarpanelen: 4–6 före 7–9 före F–3
+      await oppnaMenyval(tab, '#btn-teacher');
+      await tab.click('#btn-teacher');
+      await tab.waitForSelector('#teacher .teacher-lesson', { state: 'attached', timeout: T.step });
+      const ids = await tab.evaluate(() => [...document.querySelectorAll('#teacher .teacher-lesson-start')].map(b => b.dataset.tour));
+      const arskurs = await tab.evaluate(async ids => Promise.all(ids.map(async id => (await (await fetch(`data/turer/${id}.json`)).json()).lesson.grades)), ids);
+      const ordning = ['4-6', '7-9', 'F-3'];
+      const rang = arskurs.map(g => ordning.indexOf(g));
+      if (rang.includes(-1) || rang.some((r, i) => i && r < rang[i - 1])) throw new Error(`lektionerna står inte med 4–6 först: ${arskurs.join(', ')}`);
+      if (arskurs[0] !== '4-6') throw new Error(`första lektionen är årskurs ${arskurs[0]}, väntade 4-6`);
+      return `${ids.length} rader, ordning ${[...new Set(arskurs)].join(' → ')}`;
+    } finally {
+      await tab.close();
+    }
+  });
+
   // Teckenförklaring för kategorierna (#4362, docs/beslut/2026-12-22-teckenforklaring-4362.md): rutnätet i Hjälp byggs ur CATEGORIES, CAT_ICON och CAT_SHAPE, och
   // genvägen under Kategorier i Lager öppnar Hjälp på det. Provet jämför rutorna med modellen (inte med en egen lista), kräver ett namn i text i varje ruta,
   // ingen sidscroll (400 px i mobilbredd) och att Lager-menyn stängs när Hjälp öppnas (stängregistret, js/surfaces.js).

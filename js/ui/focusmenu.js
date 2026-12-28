@@ -299,7 +299,7 @@ export class FocusMenu {
       .sort((a, b) => b.best - a.best),
     // Linjerna och händelserna kommer färdigsorterade och färdigmatchade ur sökningen (search-index.js)
     ...preGroups.map(g => { found += g.items.length; return { ...g, total: g.items.length }; })]
-      .filter(g => g.items.length || (g.loading && !words.length));
+      .filter(g => g.items.length || (g.loading && !words.length && g.title === this.tab)); // en grupp som laddar visas bara på sin egen flik, annars står den som (0) tills datan kommit (#5275)
     const q = words.length > 0;
     const activeHtml = [], activeText = [];
     if (q) {
