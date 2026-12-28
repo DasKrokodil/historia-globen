@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { provaNamn, utanProva, isProva, aktivaNamn, PA_PA_DEV, uppflyttade } from '../js/prova.js';
-import { UPPFLYTTADE_I_PRODUKTION } from '../js/prova-uppflyttat.js';
+import { UPPFLYTTADE_I_PRODUKTION, AMNEN_I_PRODUKTION, AMNEN_STANDARD } from '../js/prova-uppflyttat.js';
 import { PROVLAGE } from '../js/prova-bygge.js';
 
 const SKRIPT = new URL('../scripts/provlage.py', import.meta.url).pathname;
@@ -115,5 +115,51 @@ test('nya sidan är standard i dev men aldrig i produktion, ?vy=dagens och ?prov
   assert.equal(nyaSidan('', true), true);
   assert.equal(nyaSidan('?vy=dagens', true), false);
   assert.equal(nyaSidan('?prova=av', true), false);
-  assert.equal(nyaSidan('', false), false);
+  assert.equal(nyaSidan('', false, false), false); // produktion med växeln av: som förut
+  assert.equal(nyaSidan('', false), AMNEN_STANDARD && AMNEN_I_PRODUKTION); // produktion: följer växeln i källträdet
+});
+
+test('AMNEN_I_PRODUKTION (#4572): växeln styr bara produktionen, ?vy=dagens och ?prova= ändrar inget där', async () => {
+  const { nyaSidan } = await import('../js/prova.js');
+  assert.equal(typeof AMNEN_I_PRODUKTION, 'boolean');
+  // på: produktion (byggt=false) får nya sidan, dev likaså
+  assert.equal(nyaSidan('', false, true), true);
+  assert.equal(nyaSidan('?vy=dagens', false, true), false); // gamla läget finns kvar i produktion
+  assert.equal(nyaSidan('?prova=amnen', false, true), true); // ?prova= läses inte i produktion, och ändrar inget
+  assert.equal(nyaSidan('?prova=av', false, true), true); // ...och stänger inte heller något där; ?vy=dagens är vägen tillbaka
+  assert.deepEqual([...provaNamn('?prova=gissa,medaljer,amnen', false)], []); // inget annat provläge slås på av växeln
+  // av: produktion beter sig som före växeln, dev berörs inte
+  assert.equal(nyaSidan('', false, false), false);
+  assert.equal(nyaSidan('?prova=amnen', false, false), false);
+  assert.equal(nyaSidan('', true, false), true);
+  assert.equal(nyaSidan('?vy=dagens', true, false), false);
+});
+
+test('produktionskontrollen kräver exakt en AMNEN_I_PRODUKTION och inga andra exporter i prova-uppflyttat.js', () => {
+  const dist = nyDist();
+  const fil = path.join(dist, 'js', 'prova-uppflyttat.js');
+  const text = fs.readFileSync(fil, 'utf8');
+  const prod = { CF_PAGES_BRANCH: 'production' };
+  for (const varde of ['true', 'false']) { // bägge lägena är giltiga
+    fs.writeFileSync(fil, text.replace(/AMNEN_I_PRODUKTION = (true|false);/, `AMNEN_I_PRODUKTION = ${varde};`));
+    assert.equal(kor('kontrollera', prod, dist).status, 0);
+  }
+  fs.writeFileSync(fil, text.replace(/AMNEN_I_PRODUKTION = (true|false);/, 'AMNEN_I_PRODUKTION = !location.search;'));
+  let r = kor('kontrollera', prod, dist);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /AMNEN_I_PRODUKTION/);
+  fs.writeFileSync(fil, `${text}\nexport const PROVA_ALLT_I_PRODUKTION = true;\n`); // en ny växel smugglas in
+  r = kor('kontrollera', prod, dist);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /PROVA_ALLT_I_PRODUKTION/);
+  fs.writeFileSync(fil, `${text}\nexport const AMNEN_I_PRODUKTION = true;\n`); // dubbel rad
+  assert.equal(kor('kontrollera', prod, dist).status, 1);
+  fs.writeFileSync(fil, text.replace(/^export const AMNEN_I_PRODUKTION.*$/m, '')); // saknas
+  assert.equal(kor('kontrollera', prod, dist).status, 1);
+  // provlägen i övrigt är fortfarande förbjudna i produktion, även med växeln på
+  fs.writeFileSync(fil, text);
+  fs.writeFileSync(path.join(dist, 'js', 'prova-bygge.js'), 'export const PROVLAGE = true;\n');
+  r = kor('kontrollera', prod, dist);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /påslagna men bygget är inte för dev/);
 });
