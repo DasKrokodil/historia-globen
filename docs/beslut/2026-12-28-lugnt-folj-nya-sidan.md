@@ -12,6 +12,7 @@
 - **Fältet som står kvar** är det befintliga fokusfältet (`#focus-bar`): Spela, Föregående/Nästa händelse, Spola tiden, Om temat och Lämna Följ. Jag valde att behålla det i stället för att bygga om det till `.amnen-spela` (minst ändring, och Spela ämnet byggs om av en annan session). Kontrollerat i webbläsaren, 400 och 1280 px: Nästa och Föregående byter händelse (1254 f.Kr. och 3300 f.Kr. för "Språk och skrift"), Spela och Pausa fungerar ("Fortsätt"), Spola tiden tar fokus, Om temat öppnar kortet, Lämna Följ stänger fältet.
 - Lagren når man nu via Meny > Lager (punkt 1, egen pull request).
 - Upptäcktsresande/resor nås via Meny > Kartor > Gammal karta (se beslutet om Kartor, Lager och Stöd sidan); ingen ny väg behövdes.
+- Raden "Pausad vid … Nästa: …" göms också när fokusfältet har Spela/Fortsätt (tillsynens mobiltest: bara ett fält och det aktuella kortet ska synas). Kontrollerat med "Språk och skrift" och "Bildkonst och konsthantverk" på 400 px.
 - Inga nya texter.
 
 ## Öppet

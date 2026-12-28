@@ -6961,3 +6961,5 @@ body.prova-amnen .just-nu { display: none !important; }
 body.prova-amnen #religion-legend[data-bara-tema] { display: none !important; }
 /* Mobilprov 2026-12-28 (1): den utfällda figurnoten har normal radhöjd även på mobil (44 px-regeln gäller bara den hopfällda raden), högst två rader och rullar annars */
 @media (max-width: 760px) { .prova-note.prova-tyst .prova-figur-info.oppen { line-height: 1.3; min-height: 0; } }
+/* Ett fält vid Följ (#4572, tillsynens mobiltest): raden "Pausad vid … Nästa: …" göms när fokusfältet har Spela/Fortsätt, så att bara fältet och det aktuella kortet syns */
+body.prova-amnen .app.focusing:has(#focus-bar:not([hidden]) #focus-action:not([hidden])) #pause-note { display: none !important; }
