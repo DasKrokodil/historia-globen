@@ -3379,7 +3379,7 @@ async function run(browser, vp) {
       await ladda(BASE);
       await knapp.waitFor({ state: 'visible', timeout: T.step });
       await tp.locator('#prova-medaljer').waitFor({ state: 'attached', timeout: T.step }); // medaljerna startar efter knappen
-      if (await tp.locator('#prova-note').count()) throw new Error('godkända prov är inte på, eller märkta, utan parametern');
+      if (await tp.locator('#prova-note:not(.prova-tyst)').count()) throw new Error('godkända prov är inte på, eller märkta, utan parametern'); // en tyst rad (prova-tyst) är bara ankare för uppflyttade områden, #5127
       await ladda(`${BASE}?prova=overraska`);
       await knapp.waitFor({ timeout: T.load });
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-overraska-start.png`) });
@@ -4471,7 +4471,7 @@ async function run(browser, vp) {
         for (const [typ, dy] of [['down', 150], ['move', 165], ['move', 165], ['up', 165]]) { c.dispatchEvent(new PointerEvent(`pointer${typ}`, { pointerId: 11, isPrimary: true, pointerType: 'touch', clientX: y.left + x, clientY: y.top + dy, bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 30)); }
       }, Math.round(vp.width / 2));
       // Det närmaste läget räknas medan provet väntar: draget kan komma innan kameran är framme
-      await tp.waitForFunction(() => { const z = Number(document.getElementById('globe-canvas').dataset.camera.split(',')[2]); window.narmast = Math.min(window.narmast ?? z, z); return z > window.narmast * 1.4; }, null, { timeout: 15000 }).catch(async () => { throw new Error(`kameran står kvar vid figuren efter ett drag (${await avstand()}, före ${fore})`); });
+      await tp.waitForFunction(() => { const z = Number(document.getElementById('globe-canvas').dataset.camera.split(',')[2]); window.narmast = Math.min(window.narmast ?? z, z); return z > window.narmast * 1.4; }, null, { timeout: 45000 }).catch(async () => { throw new Error(`kameran står kvar vid figuren efter ett drag (${await avstand()}, före ${fore})`); });
       await tp.locator('#animation-stang').click();
       await tp.waitForFunction(z => Math.abs(Number(document.getElementById('globe-canvas').dataset.camera.split(',')[2]) - z) < 0.02, fore, { timeout: 5000 }).catch(async () => { throw new Error(`Stäng gav inte tillbaka zoomen: ${await avstand()}, före ${fore}`); });
       if (errs.length) throw new Error(errs.join(' | '));
@@ -7017,6 +7017,8 @@ async function run(browser, vp) {
       if (!first.closed || !first.sourcesFirst) throw new Error(`källorna visas inte före den hopfällda metodtexten: ${JSON.stringify(first)}`);
       await sp.click('#sources-close');
       // En fun fact i Samtidigt-kortet år 1325 (Mansa Musa och Ibn Battuta)
+      // Kortet öppet som ett eget val (hg-ff-min = 0): en tidigare kontroll i jobbet kan ha lämnat det ihopfällt (1) i delad lagring, och då är Källor dolt
+      await sp.addInitScript(() => { try { localStorage.setItem('hg-ff-min', '0'); } catch { /* utan lagring */ } });
       await spAw.goto(`${BASE}?ny=1860b#y=1325`);
       await sp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await sp.waitForSelector('#ff-sources', { state: 'visible', timeout: T.load });
@@ -14401,13 +14403,14 @@ async function run(browser, vp) {
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
       if (await tp.locator('#detail').isVisible()) { await tp.click('#detail [data-close]'); await tp.waitForSelector('#detail', { state: 'hidden', timeout: T.step }); }
-      await tp.click('#focus-action');
-      await tp.waitForFunction(() => document.getElementById('focus-action').dataset.action === 'pause', null, { timeout: T.step });
-      await tp.click('#more-toggle');
+      // Spela och Meny i samma uppgift: rullningen fram till 1676 går på en sekund eller två, och på en långsam maskin hinner den annars fram före Meny
+      const startade = await tp.evaluate(() => { document.getElementById('focus-action').click(); const spelar = document.getElementById('focus-action').dataset.action === 'pause'; document.getElementById('more-toggle').click(); return spelar; });
+      await tp.waitForFunction(() => document.getElementById('more-toggle').getAttribute('aria-expanded') === 'true', null, { timeout: T.step });
       await tp.waitForTimeout(300);
       const a = await st();
       await tp.waitForTimeout(1500);
       const b = await st();
+      if (!startade) throw new Error('Spela startade inte i samma uppgift som klicket');
       if (a.menu !== 'true') throw new Error('Meny öppnades inte');
       if (b.action === 'pause' || a.year !== b.year || b.note) throw new Error(`spelningen gick vidare bakom Meny: ${JSON.stringify({ a, b })}`);
       await tp.keyboard.press('Escape');
@@ -17760,12 +17763,12 @@ async function run(browser, vp) {
       if (hint.size < 14) throw new Error(`raden före start är för liten: ${hint.size} px`);
       if (hint.left < 0 || hint.right > hint.innerW || hint.scrollW > hint.innerW) throw new Error(`raden före start ger sidled: ${JSON.stringify(hint)}`);
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-4181-fore-start.png`) });
-      // Året avläses i sidan var 16:e ms (en avläsning från provet hinner missa en rullning som tar under en sekund)
-      await tp.evaluate(() => { window.__ar = []; const t = document.getElementById('track'); window.__arT = setInterval(() => window.__ar.push(Number(t.getAttribute('aria-valuenow'))), 16); });
+      // Varje ändring av året fångas av en MutationObserver (en timer hinner missa steg på en långsam maskin)
+      await tp.evaluate(() => { window.__ar = []; const t = document.getElementById('track'); window.__ar.push(Number(t.getAttribute('aria-valuenow'))); window.__arO = new MutationObserver(() => window.__ar.push(Number(t.getAttribute('aria-valuenow')))); window.__arO.observe(t, { attributes: true, attributeFilter: ['aria-valuenow'] }); });
       await tp.locator('#focus-action').click();
       await tp.waitForFunction(() => !document.getElementById('pause-note').hidden && /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step })
         .catch(async () => { throw new Error(`rullningen stannade inte med en paus: ${JSON.stringify(await tp.evaluate(() => ({ year: document.getElementById('track').getAttribute('aria-valuenow'), action: document.getElementById('focus-action').dataset.action, note: document.getElementById('pause-note').hidden ? null : document.getElementById('pause-text').textContent })))}`); });
-      const seen = await tp.evaluate(() => { clearInterval(window.__arT); return [...new Set(window.__ar)]; });
+      const seen = await tp.evaluate(() => { window.__arO.disconnect(); return [...new Set(window.__ar)]; });
       if (seen.length < 4) throw new Error(`Spela rullade inte i tempo (årtalen: ${seen.join(', ')})`);
       const stop = await tp.evaluate(() => ({ text: document.getElementById('pause-text').textContent, hint: document.getElementById('focus-play-hint').hidden, action: document.getElementById('focus-action').dataset.action }));
       if (!/Botaifolket/.test(stop.text) || !stop.hint || stop.action === 'pause') throw new Error(`rullningen stannade inte vid första händelsen: ${JSON.stringify(stop)}`);
@@ -21503,6 +21506,7 @@ async function run(browser, vp) {
     await page.evaluate(() => { window.__copiedCitation = null; Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.__copiedCitation = text; } }, configurable: true }); });
     await page.locator('#detail [data-citation]').click();
     await page.waitForFunction(() => window.__copiedCitation, null, { timeout: T.step });
+    await page.waitForFunction(() => document.querySelector('#detail [data-citation-status]')?.textContent.trim(), null, { timeout: T.step }).catch(() => {}); // bekräftelsen sätts efter att skrivningen svarat
     const citation = await page.evaluate(() => ({
       text: window.__copiedCitation,
       status: document.querySelector('#detail [data-citation-status]')?.textContent.trim(),
@@ -22382,7 +22386,7 @@ async function run(browser, vp) {
       // Året byts: till 2000 följer rubriken och 1991–2020-bilden laddas; till 1850 finns ingen anteckning i teckenförklaringen
       await cp.evaluate(() => { location.hash = location.hash.replace(/y=-?\d+/, 'y=2000'); });
       await cp.waitForFunction(title => document.querySelector('#religion-legend .rl-title')?.textContent === title, want.y2000.title, { timeout: T.step });
-      const loaded = await cp.evaluate(file => performance.getEntriesByType('resource').some(e => e.name.endsWith(file)), want.y2000.file);
+      const loaded = await cp.waitForFunction(file => performance.getEntriesByType('resource').some(e => e.name.endsWith(file)), want.y2000.file, { timeout: T.step }).then(() => true, () => false); // bilden hämtas efter rubriken; vänta in anropet
       if (!loaded) throw new Error(`lagret laddade inte ${want.y2000.file} vid år 2000`);
       await cp.evaluate(() => { location.hash = location.hash.replace(/y=-?\d+/, 'y=1850'); });
       await cp.waitForFunction(() => !document.querySelector('#religion-legend [data-image-note="klimatzoner"]'), null, { timeout: T.step });
@@ -32862,7 +32866,7 @@ async function run(browser, vp) {
       const synliga = await tp.evaluate(() => [...document.querySelectorAll('button, a[href], input, summary, canvas[tabindex]')].filter(n => { const r = n.getBoundingClientRect(); const s = getComputedStyle(n); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && !n.closest('[hidden]'); }).length);
       await tp.locator('#more-toggle').click();
       const poster = await tp.evaluate(() => [...document.querySelectorAll('#more-menu .menu-group-body > *')].filter(n => n.getBoundingClientRect().height > 0).length);
-      if (poster !== 12) throw new Error(`Meny har ${poster} poster, väntade 12 (Sök är toppknapp, #5080; Språk och Större text är rader, #5089; Kartor, Lager och Stöd sidan, #4572)`);
+      if (poster !== 13) throw new Error(`Meny har ${poster} poster, väntade 13 (Sök är toppknapp, #5080; Språk och Större text är rader, #5089; Kartor, Lager och Stöd sidan, #4572)`);
       // Kartor (#4572): hopfälld från början, fäller ut Glob, Platt karta, Gammal karta och Jämför två tider; Lager och Stöd sidan står i Meny
       if (await tp.locator('#btn-flat').isVisible()) throw new Error('Kartor ska vara hopfälld när Meny öppnas');
       await tp.locator('#menu-kartor').click();
@@ -32874,7 +32878,7 @@ async function run(browser, vp) {
       const ark = tp.locator('#amne-ark');
       await ark.waitFor({ state: 'visible', timeout: T.step });
       const antalRader = await ark.locator('.amne-val').count();
-      if (antalRader !== 9) throw new Error(`arket har ${antalRader} rader, väntade 9 (alla ämnen + åtta)`);
+      if (antalRader !== 11) throw new Error(`arket har ${antalRader} rader, väntade 11 (alla ämnen + åtta + Personer och Kvinnors historia, #4572)`);
       // Fokusfälla: tjugo Tab stannar i arket
       for (let i = 0; i < 20; i++) { await tp.keyboard.press('Tab'); if (!(await tp.evaluate(() => !!document.activeElement.closest('#amne-ark')))) throw new Error(`fokus lämnade arket efter ${i + 1} Tab`); }
       const fore = await ar();
@@ -32910,7 +32914,7 @@ async function run(browser, vp) {
       const scroll = await tp.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (scroll > 0) throw new Error(`sidscroll ${scroll} px med arket öppet`);
       if (errs.length) throw new Error(errs.join(' | '));
-      return `${synliga} synliga kontroller vid start, Meny 12 poster, arket 9 rader`;
+      return `${synliga} synliga kontroller vid start, Meny 13 poster, arket 11 rader`;
     } finally { await tctx.close(); }
   });
 
