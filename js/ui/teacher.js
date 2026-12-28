@@ -8,6 +8,9 @@ import { ui, LANG } from '../i18n.js';
 import { Help } from './help.js';
 import { metreFacts } from '../time-metaphor.js';
 
+/** Årskurserna i den ordning lektionerna listas (värdena i lesson.grades i data/turer). */
+const GRADE_ORDER = ['4-6', '7-9', 'F-3'];
+
 export class TeacherGuide extends Help {
   /**
    * els: root, button, close, list, empty, linkStatus, quizBtn, quizRow, dailyBtn, dailyRow, huntBtn, huntRow, presentationBtn, presentationRow.
@@ -30,7 +33,9 @@ export class TeacherGuide extends Help {
   /** Lektionerna är turerna med lärarfält. Listan byggs om varje gång kortet öppnas, så att språk och laddning stämmer. */
   build() {
     const { tour, quiz, hunt } = this.app;
-    const lessons = (tour?.entries ?? []).filter(x => x.lesson);
+    // Årskurs 4–6 först (#5275), därefter 7–9 och F–3; samma årskurs behåller turernas ordning (stabil sortering). Okänd årskurs sist.
+    const rank = x => { const i = GRADE_ORDER.indexOf(x.lesson.grades); return i < 0 ? GRADE_ORDER.length : i; };
+    const lessons = (tour?.entries ?? []).filter(x => x.lesson).sort((a, b) => rank(a) - rank(b));
     this.list.replaceChildren(...lessons.map(x => this.row(x)));
     this.list.hidden = !lessons.length;
     if (this.linkStatus) this.linkStatus.hidden = true;

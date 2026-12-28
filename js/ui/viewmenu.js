@@ -98,7 +98,11 @@ export class ViewMenu {
     this.root.classList.toggle('more-open', open);
     this.toggle.setAttribute('aria-expanded', String(open));
     if (opening) { this.menu.scrollTop = 0; this.sync(); this.ask(false); } // öppnas alltid överst och med hopfällda grupper (#4203, TG-09): den förra rullningen ska inte dölja början
-    if (!open) this.ask(false);
+    if (!open) {
+      this.ask(false);
+      // Ett val i menyn stänger den medan fokus ligger kvar på knappen som göms: fokus går till Meny i stället för att hamna på body (#5283)
+      if (this.menu.contains(document.activeElement)) this.toggle.focus({ preventScroll: true });
+    }
     this.updateScrollCue();
     if (open) {
       this.onOpen(); // stänger andra menyer och popovers (Hoppa till år) också med tangentbord (#3533)

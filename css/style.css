@@ -7132,3 +7132,24 @@ body.prova-amnen .split-btn > #btn-panel { border-radius: 999px; }
 
 /* Etiketter och klusterbrickor (#5279): en etikett som är bredare än skärmen kortas med ellips (maxbredd sätts i js/controllers/labels.js) i stället för att klippas av skärmkanten. */
 .glabel.glabel-kapad { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Tryck som inte nådde fram (#5282, UX-granskningen 2026-12-28): ämnesradens delar var lika breda som hela raden (och fångade tryck över andra knappar, till exempel Stäng och Stoppa ögonblicket) och ligger över ett öppet kort.
+   Delarna är nu så breda som sitt innehåll, raden hamnar under ett öppet kort, och Pausa (Spela ämnet) göms inte av ett öppet kort medan det spelas. */
+.amne-rad > * { align-self: flex-start; max-width: 100%; }
+@media (max-width: 760px), (max-height: 480px) and (orientation: landscape) {
+  body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .amne-rad { z-index: calc(var(--z-kort, 30) - 1); }
+  body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .amnen-spela.spelar-nu { visibility: visible; }
+}
+/* Liggande telefon (#5282): ett öppet kort täcker högerkolumnen där Spela ämnet står. Medan det spelas och ett kort är öppet visas bara Pausa, uppe mellan rubriken och knapparna (där inget annat ligger). */
+@media (max-height: 480px) and (orientation: landscape) {
+  body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .amnen-spela.spelar-nu { position: fixed; top: 4px; left: 272px; right: auto; margin: 0; width: auto; padding: 0; background: none; border: 0; box-shadow: none; }
+  body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .amnen-spela.spelar-nu :is(.amnen-spela-borja, .amnen-spela-rad) { display: none; }
+}
+
+/* UX-granskningen 2026-12-28 (#5283): Fortsätt i pausraden var 99 × 26 px; minst 44 px att trycka på i smal skärm. Nedräkningen får radbrytas i stället för att klippas. */
+@media (max-width: 760px) {
+  .pause-note .pause-go { min-height: 44px; padding-inline: 16px; }
+  .pause-countdown { white-space: normal; }
+}
+/* #5283: Hjälp och För lärare lät "Välj ett ämne" och kortet skymta bakom texten (--panel-bg är 97 %); täckande bakgrund som panelen #4337, utseendet i övrigt oförändrat */
+.help-card { background: var(--night-2); }
