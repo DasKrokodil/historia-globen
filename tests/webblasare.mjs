@@ -497,6 +497,9 @@ async function run(browser, vp) {
       sidansLage = gammalYtaNu;
       await page.goto(`${BASE}?lang=sv`, { waitUntil: 'domcontentloaded', timeout: T.load }).catch(() => {});
       await page.waitForSelector('#loading', { state: 'hidden', timeout: T.load }).catch(() => {});
+      // Startvyn är nu Visste du? (samtidigt), utan riken och vägar. Som i "globen laddas" går den omladdade sidan över till Standard, så att kontrollerna efter ser alla lager.
+      await page.evaluate(() => document.querySelector('#layer-menu .view-chip[data-view="standard"]')?.click()).catch(() => {});
+      await page.waitForFunction(() => { const c = document.querySelector('#layer-menu .view-chip[data-view="standard"]'); return !c || c.getAttribute('aria-pressed') === 'true'; }, null, { timeout: T.step }).catch(() => {});
     }
     console.log(`  … ${name}`); // en rad när kontrollen börjar: ett hängande jobb visar då vilken kontroll det stod i (#2171)
     abortedFiltered = 0;
@@ -619,6 +622,9 @@ async function run(browser, vp) {
   };
   // Slår av ett lager, väntar på att kartan står still, slår på det och väntar på att minst min pixlar ändras.
   const layerDraws = async (name, min) => {
+    // Pixlarna läses ur den platta kartan, vid ett år med riken och vägar: kontrollen ställer själv dit sig (sidan kan ha laddats om i gammal/ny yta, och startvyn är Visste du?)
+    if (await page.isHidden('#flat-view')) { await clickView('#btn-flat'); await visible('#flat-view'); }
+    if (name !== 'nattljus' && await year() !== String(ROUTE_YEAR)) await jumpTo(ROUTE_YEAR);
     await setLayer(name, false);
     await page.mouse.move(1, 1);
     await settleFlat();
@@ -3668,6 +3674,8 @@ async function run(browser, vp) {
       const { tp, tctx, errs } = await touchPage(vp, lage === 'lugn' ? { reducedMotion: 'reduce' } : {});
       try {
         if (lage === 'avstängd') await tp.addInitScript(() => localStorage.setItem('hg-rymdobjekt', '0'));
+        // Animationer är på som standard (2026-12-27) och går före uppskjutningen för samma händelse (Sputnik har scenen satellit, js/layers/moments.js): raketen provas med dem av
+        await tp.addInitScript(() => localStorage.setItem('hg-omrade-animationer', '0'));
         for (const [id, ar] of lage === 'på' ? [['sputnik', 1957], ['gagarin-vostok-1', 1961]] : [['sputnik', 1957]]) {
           await tp.goto(`${BASE}?lugnt=${id}#y=${ar}&l=events,moments`, { waitUntil: 'domcontentloaded' });
           await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
@@ -19077,6 +19085,8 @@ async function run(browser, vp) {
 
   await check('Lager öppnas', async () => {
     await jumpTo(1900);
+    // Visste du?-kortet är öppet vid start och tar vänsterkanten: på dator får rikesförklaringen då inte plats för sin lista (den fälls ihop till knappen, legend.js fit). Kortet fälls ihop först, som en besökare gör.
+    if (await page.isVisible('#ff-min')) await page.click('#ff-min');
     await clickView('#btn-layers');
     await visible('#layer-menu');
     if (!(await page.locator('#layer-custom').isHidden())) throw new Error('de enskilda lagren är öppna på första nivån');
