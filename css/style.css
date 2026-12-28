@@ -2956,8 +2956,8 @@ body:has(.prova-figur-info.har-krigare:not([hidden])) .places-here { display: no
     margin-top: 0;
   }
   /* Visste du?-kortet ska sluta under rubrikplattan med den hopfällda citatraden (#4178, S-02): på iPad låg plattan halvt över kortet och citatets länkar under bildtexterna.
-     Plattan slutar cirka 198 px under knapparna; kortet rullar inuti. */
-  .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing) .funfact { max-height: max(160px, calc(100dvh - 170px - var(--tablet-actions-reserve, 98px) - 210px)); }
+     Plattan slutar cirka 198 px under knapparna, 214 px sedan raden om illustrationerna kan bli två rader (granskning 2026-12-28, fynd 3); kortet rullar inuti. */
+  .app:not(.lesson):not(.lesson-notice):not(.touring):not(.focusing) .funfact { max-height: max(160px, calc(100dvh - 170px - var(--tablet-actions-reserve, 98px) - 244px)); }
 }
 @media (max-width: 760px) {
   .panel { left: var(--gut); right: var(--gut-r); width: auto; max-height: 55vh; }
@@ -4528,8 +4528,8 @@ span.theme-event:hover { background: none; outline: none; }
   }
   /* Det som arket täcker går inte heller att nå med Tab eller skärmläsare medan arket är helt (WCAG 2.4.11); layouten ändras inte.
      "Just nu"-raden (#3466) ligger i menyraden (y 54–90 vid 640 × 360) och arket börjar vid y 60, så arket täckte dess × och Återställ vyn (#3526).
-     I läget halvt och litet ligger arket nedanför raden och den går att nå som förut; raden är tillbaka när arket fälls ihop. */
-  .app.app.app:not(.touring):has(#detail[data-sheet="full"]:not([hidden])) :is(.timebar, #focus-bar, #pause-note, .religion-legend, .just-nu, .quote-strip) { visibility: hidden; }
+     I läget halvt och litet ligger arket nedanför raden och den går att nå som förut; raden är tillbaka när arket fälls ihop. Figurnoten och Väsen-länken under årtalet (.prova-note) ligger på samma plats. */
+  .app.app.app:not(.touring):has(#detail[data-sheet="full"]:not([hidden])) :is(.timebar, #focus-bar, #pause-note, .religion-legend, .just-nu, .quote-strip, .prova-note) { visibility: hidden; }
 }
 
 /* ---------- Låg yta: knappen i platskortet direkt under rubriken (#1693) ----------
@@ -4732,6 +4732,8 @@ span.theme-event:hover { background: none; outline: none; }
   /* "Just nu"-raden (#3466) ryms inte här: underrubriken (som raden annars döljer) finns kvar för skärmläsare, och raden döljs helt */
   .app.app.region-view .masthead .segment-note[hidden] { display: block; }
   .app.app.region-view .masthead .just-nu { display: none; }
+  .app.app.region-view .masthead .prova-note { display: none; } /* figurnoten och Väsen-länken (nya sidan och uppflyttade Väsen) gjorde plattan 100 px högre och täckte rutans Stäng platsens karta (#1667) */
+  .masthead .prova-note.prova-tyst { display: none; } /* samma rader i låg liggande yta: plattan blev 200 px av 360 och förklaringen (#3606) hamnade under stegknapparna; noten och listan nås i Lager och i faktarutan */
   .app.app.region-view .masthead { padding-bottom: 2px; }
   .app.region-view .year-readout { margin-top: 0; min-height: 44px; align-items: center; }
   .app.region-view .year-big { font-size: var(--fs-5); }
