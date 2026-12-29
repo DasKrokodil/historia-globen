@@ -2650,5 +2650,6 @@
   "geo.recon.badge": "Reconstruction (model)",
   "geo.tour.picOpen": "open larger image",
   "focus.places.folj": "Follow",
+  "a11y.skip": "Skip to the globe",
   "focus.noMatchHint": "Try a year, for example 1066, or a country, for example Egypt."
 }

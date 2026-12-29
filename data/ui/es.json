@@ -2650,5 +2650,6 @@
   "geo.recon.badge": "Reconstrucción (modelo)",
   "geo.tour.picOpen": "abrir imagen más grande",
   "focus.places.folj": "Seguir",
+  "a11y.skip": "Saltar al globo",
   "focus.noMatchHint": "Pruebe con un año, por ejemplo 1066, o con un país, por ejemplo Egipto."
 }

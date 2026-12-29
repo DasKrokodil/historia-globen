@@ -58,6 +58,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip-link" href="#globe-canvas" data-i18n="a11y.skip">Hoppa till globen</a>
 <noscript>
   <p>Historia-globen är en interaktiv jordglob för att utforska vad som hände samtidigt i världens historia. Sidan behöver JavaScript för globen och tidslinjen. <a href="data/sources.json">Om källorna och källregistret</a>.</p>
 </noscript>
@@ -93,7 +94,7 @@
   <symbol id="i-extern" viewBox="0 0 24 24"><path d="M10.5 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5v-4"/><path d="M13.5 4.5H19.5V10.5M19.5 4.5l-9 9"/></symbol>
   <symbol id="i-stang" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
-<div class="app" id="app">
+<main class="app" id="app">
   <canvas id="globe-canvas" class="globe-canvas" tabindex="0" role="region" aria-roledescription="interaktiv jordglob" data-i18n-aria-roledescription="globe.role" aria-label="Snurrbar jordglob. Dra för att snurra, scrolla eller nyp för att zooma. Med tangentbord: piltangenter snurrar, plus och minus zoomar, Escape går till årskontrollen. Enter följer platsen i mitten av vyn, om den har ett kort. Händelserna finns också i listan Samtidigt i världen." data-i18n-aria-label="globe.label"></canvas>
   <div id="labels" class="labels"></div>
   <!-- Jämför två tider (#3485): skiljelinjen med mässingsknoppen. Knoppen är en riktig range (js/ui/comparebar.js); linjen följer den -->
@@ -1215,7 +1216,7 @@
     <!-- Startvakten (js/start-vakt.js, #5050): visas om globen inte startar inom 25 s eller en grunddatafil inte går att läsa -->
     <div id="loading-fel" class="loading-fel" role="alert" hidden><p></p><button id="loading-retry" class="chip-btn" type="button"></button></div>
   </div>
-</div>
+</main>
 
 <script src="js/start-vakt.js"></script>
 <script type="module" src="js/main.js"></script>
