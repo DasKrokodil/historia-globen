@@ -94,6 +94,31 @@ export function skattskepp(fig) {
   }
 }
 
+/**
+ * En enkel segelbåt för en resa där källorna inte säger vilken sorts fartyg det var (#4901): ett lågt, smalt skrov med högre för och akter och ett
+ * enda trekantigt segel på en sned rå. Illustration, ingen rekonstruktion av ett visst fartyg.
+ */
+export function segelbat(fig) {
+  vattenlinje(fig, 1.02, 0.2);
+  const BORD = [0x5a4129, 0x6a4d30, 0x76573a, 0x6a4d30], DACK = 0xa98a5e;
+  skrov(fig, [[-0.5, 0.05, 0.2, 0.09, 0.45], [-0.38, 0.075, 0.15, 0.03, 0.35], [-0.1, 0.09, 0.115, 0.0, 0.3], [0.2, 0.08, 0.125, 0.0, 0.3], [0.42, 0.045, 0.2, 0.07, 0.4], [0.5, 0.012, 0.3, 0.2, 0.5]], BORD, DACK);
+  const del = (geo, farg, x, y, z = 0) => stenDel(fig, geo, farg, x, y, z, false);
+  const mast = del(stolpe(0.006, 0.011, 0.42, 8), 0x4a3522, 0.04, 0.33); // kort mast mitt i båten
+  mast.rotation.z = 0;
+  // Segelrån sluttar uppåt mot fören; seglet hänger under den och bukar sig lite
+  const A = [0.36, 0.2], B = [-0.02, 0.92], C = [-0.44, 0.24];
+  const rader = Array.from({ length: 13 }, (_, i) => {
+    const v = i / 12;
+    return Array.from({ length: 9 }, (_, k) => {
+      const u = k / 8, x = (A[0] + (C[0] - A[0]) * u) * (1 - v) + B[0] * v, y = (A[1] + (C[1] - A[1]) * u) * (1 - v) + B[1] * v;
+      return [x, y, 0.07 * Math.sin(Math.PI * u) * Math.sin(Math.PI * Math.min(1, v * 0.9 + 0.1)) ** 0.7];
+    });
+  });
+  yta(fig, rader, (i, k) => ((i + k) % 6 === 0 ? 0xd9ccac : 0xefe5ca));
+  const ra = new THREE.CatmullRomCurve3([new THREE.Vector3(A[0], A[1], 0.004), new THREE.Vector3(B[0], B[1], 0.004)]);
+  stenDel(fig, new THREE.TubeGeometry(ra, 6, 0.0075, 5), 0x6a5236, 0, 0, 0, false);
+}
+
 /** En rad fönster eller ventiler längs en sida: ljus vägg med mörka rutor, en tunn yta i stället för många delar. */
 function fonsterrad(fig, x0, x1, y, h, z, antal, vagg, ruta) {
   const kol = Array.from({ length: antal * 2 }, (_, i) => [i / (antal * 2), (i + 0.98) / (antal * 2)]).flat();
@@ -162,6 +187,7 @@ export function isberg(fig) {
 
 /** Formerna i provläget 3D-figurer (händelsens fält figure). */
 export const skepp = {
+  'sailboat'(fig) { segelbat(fig); },
   'treasure-junk'(fig) {
     const skrovet = new THREE.Group();
     skrovet.scale.setScalar(1.25);

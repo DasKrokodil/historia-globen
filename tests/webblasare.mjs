@@ -4985,6 +4985,17 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Animationer: Ibn Battuta går till fots på land och seglar i en båt över havet och går i land igen (#4901)', async () => {
+    const { tp, tctx, errs } = await figurStart('ibn-battuta-resa');
+    try {
+      await tp.locator('#detail [data-moment]').click();
+      const figur = () => tp.evaluate(() => document.getElementById('globe-canvas').dataset.ruttfigur);
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.ruttfigur === 'walker', null, { timeout: T.load });
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.ruttfigur === 'sailboat', null, { timeout: 60000 }).catch(() => { throw new Error('ingen båt syntes över havet'); });
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.ruttfigur === 'walker', null, { timeout: 60000 }).catch(() => { throw new Error('vandraren kom aldrig tillbaka på land'); });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Animationer: klockan och texten är ifyllda redan när animationen startar, så att rutan inte växer och figuren ändrar storlek efter första bildrutan (#4936)', async () => {
     const { tp, tctx, errs } = await figurStart('pinatubos-utbrott-1991', undefined, { width: 360, height: 640 }, { isMobile: true }); // den smala mobilen: rutan är högre än figuren
     try {
