@@ -35628,6 +35628,42 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  await check('Lagerschema (#5341): i liggande läge är Följ-raden en rad, det sällan använda i ett ämne ligger bakom Mer och rubrikens knappar är fria med ett öppet kort (800 × 380)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 800 × 380 px)';
+    const out = [];
+    for (const hash of ['y=1900&f=theme:himlen', 'y=1900&f=place:sverige', 'y=117&f=empire:romarriket']) {
+      const { tp, tctx, errs } = await touchPage({ width: 800, height: 380 }, { isMobile: BROWSER !== 'firefox' });
+      try {
+        await tp.goto(`${BASE}?lang=sv#${hash}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator('#focus-bar').waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(1500);
+        if (await tp.locator('#detail').isHidden()) await tp.click('#focus-facts');
+        await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(800);
+        const m = await tp.evaluate(() => {
+          const rect = id => document.getElementById(id).getBoundingClientRect();
+          const tackta = ['btn-panel', 'btn-search', 'more-toggle'].filter(id => {
+            const e = document.getElementById(id), r = rect(id), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            return !e.contains(t) || getComputedStyle(e).visibility === 'hidden';
+          });
+          return { tackta, rad: Math.round(rect('focus-bar').height), kort: Math.round(rect('detail').height), under: Math.round(rect('focus-bar').top - rect('detail').bottom), mer: rect('focus-more').height > 0 };
+        });
+        if (m.tackta.length) throw new Error(`${hash}: kortet täcker eller döljer ${m.tackta.join(', ')}`);
+        if (m.rad > 70 || m.kort < 120 || m.under < 0) throw new Error(`${hash}: raden är för hög eller kortet för lågt (${JSON.stringify(m)})`);
+        if (hash.includes('theme:')) {
+          if (!m.mer || await tp.locator('#focus-scrub').isVisible()) throw new Error(`${hash}: Spola tiden ska ligga bakom Mer (${JSON.stringify(m)})`);
+          await tp.click('#focus-more');
+          if (!(await tp.locator('#focus-scrub').isVisible() && await tp.locator('#focus-facts').isVisible())) throw new Error(`${hash}: Mer visar inte Spola tiden och Om ämnet`);
+        }
+        out.push(`${hash.split('f=')[1]}: rad ${m.rad} px, kort ${m.kort} px`);
+        const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+        if (real.length) throw new Error(real.join(' | '));
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   await check('Småfel ur designgenomgången (#5349): förslagsformuläret är högt i bred skärm, felläget ser inte levande ut, lägesväxeln står under knapparna och turkortet har korta rader (1280 × 800, 400 × 800)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 1280 × 800 och 400 × 800 px)';
     const out = [];
