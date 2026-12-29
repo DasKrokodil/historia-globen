@@ -1097,6 +1097,42 @@ async function run(browser, vp) {
     }
   });
 
+  await check('Sök: en landsträff har etiketten Följ först på raden, läsbar, oklippt och utan egen tryckyta, och trycket följer landet (#5275)', async () => {
+    const tab = await context.newPage();
+    try {
+      await tab.goto(`${BASE}?lang=sv`, { waitUntil: 'domcontentloaded', timeout: T.load });
+      await tab.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tab.click(await sokKnapp(tab));
+      await tab.fill('#focus-menu .focus-search', 'Mali');
+      await tab.waitForSelector('#focus-menu [data-key="place:mali"]', { timeout: T.step });
+      const r = await tab.evaluate(() => {
+        const rad = document.querySelector('#focus-menu [data-key="place:mali"]'), f = rad.querySelector('.focus-folj');
+        const rb = rad.getBoundingClientRect(), fb = f?.getBoundingClientRect();
+        const sub = document.querySelector('#focus-menu [data-key]:not([data-key^="place:"])');
+        const lum = c => { const [r, g, b] = c.match(/\d+/g).map(Number).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        const bakgrund = getComputedStyle(document.querySelector('#focus-menu')).backgroundColor;
+        return { finns: !!f, text: f?.textContent, forst: rad.firstElementChild === f, klippt: f ? f.scrollWidth > f.clientWidth : null,
+          innanfor: fb ? fb.left >= rb.left && fb.right <= rb.right : null, pe: f ? getComputedStyle(f).pointerEvents : null,
+          tag: f?.tagName, farg: f ? getComputedStyle(f).color : null, bakgrund, lum: f ? [lum(getComputedStyle(f).color), lum(bakgrund)] : null,
+          annanRadHarEtikett: !!sub?.querySelector('.focus-folj'), bredd: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      if (!r.finns || r.text !== 'Följ') throw new Error(`landsträffen Mali saknar etiketten Följ: ${JSON.stringify(r)}`);
+      if (!r.forst) throw new Error('etiketten står inte först på raden');
+      if (r.klippt || !r.innanfor) throw new Error(`etiketten är klippt eller utanför raden: ${JSON.stringify(r)}`);
+      if (r.tag !== 'SPAN' || r.pe !== 'none') throw new Error('etiketten är en egen tryckyta (ska vara en span utan pekhändelser)');
+      if (r.annanRadHarEtikett) throw new Error('en träff som inte är ett land har etiketten Följ');
+      if (r.bredd > 0) throw new Error(`horisontell scroll (${r.bredd} px)`);
+      const [a, b] = r.lum.map(x => x + 0.05), kontrast = Math.max(a, b) / Math.min(a, b);
+      if (kontrast < 4.5) throw new Error(`för låg kontrast ${kontrast.toFixed(1)}:1`);
+      // Trycket på etiketten når raden och följer landet (beteendet är oförändrat)
+      await tab.click('#focus-menu [data-key="place:mali"] .focus-folj', { force: true });
+      await tab.waitForFunction(() => !document.querySelector('#focus-menu') || document.querySelector('#focus-menu').hidden, null, { timeout: T.step });
+      return `Följ först på raden, kontrast ${kontrast.toFixed(1)}:1`;
+    } finally {
+      await tab.close();
+    }
+  });
+
   // Teckenförklaring för kategorierna (#4362, docs/beslut/2026-12-22-teckenforklaring-4362.md): rutnätet i Hjälp byggs ur CATEGORIES, CAT_ICON och CAT_SHAPE, och
   // genvägen under Kategorier i Lager öppnar Hjälp på det. Provet jämför rutorna med modellen (inte med en egen lista), kräver ett namn i text i varje ruta,
   // ingen sidscroll (400 px i mobilbredd) och att Lager-menyn stängs när Hjälp öppnas (stängregistret, js/surfaces.js).
@@ -3805,6 +3841,28 @@ async function run(browser, vp) {
       l = await lage(); krav(!l.ruta && l.platt && l.valt === 'false,true', 'minskad rörelse ska ge ett direkt byte', l);
       if (errs.length) throw new Error(errs.join(' | '));
       return `${mitt.syns} etiketter och klungor, tryck på etikett: ${etikett ? 'ja' : 'ingen fri'}`;
+    } finally { await tctx.close(); }
+  });
+  // #4921: rutan Länder och landskap här täckte provlägets märkning ("Provläge: figurer · Stäng av") när en plats med kort var centrerad
+  await check('provlägets märkning täcks inte av rutan Länder och landskap här, och Stäng av går att trycka (#4921)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+      await tp.goto(`${BASE}?prova=figurer#y=1551&c=-12,-77,3&l=events`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('.prova-note .prova-off').waitFor({ state: 'visible', timeout: T.load });
+      await tp.waitForFunction(() => { const e = document.querySelector('.places-here'); return e && !e.hidden && e.getClientRects().length > 0; }, null, { timeout: T.load });
+      const r = await tp.evaluate(() => {
+        const box = e => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; };
+        const ph = box(document.querySelector('.places-here')), note = box(document.querySelector('.prova-note')), off = box(document.querySelector('.prova-note .prova-off'));
+        const rakar = (a, c) => a.l < c.r && c.l < a.r && a.t < c.b && c.t < a.b;
+        const mitt = { x: (off.l + off.r) / 2, y: (off.t + off.b) / 2 };
+        return { krock: rakar(ph, note), offKrock: rakar(ph, off), ovanpa: document.elementFromPoint(mitt.x, mitt.y)?.closest('.prova-off') !== null };
+      });
+      if (r.krock || r.offKrock) throw new Error(`rutan Länder och landskap här täcker provlägets märkning (${JSON.stringify(r)})`);
+      if (!r.ovanpa) throw new Error('Stäng av är täckt av något annat än sig självt');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'ingen överlappning';
     } finally { await tctx.close(); }
   });
   await check('Provläget 3D-figurer (?prova=figurer): skepp på belagd sjöfärd, Följ skeppet, inget utan parametern', async () => {

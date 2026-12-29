@@ -349,7 +349,7 @@ export class FocusMenu {
     const empty = esc(q ? ui('focus.noMatch', { query: this.query.trim() })
       : this.tab === EVENTS ? ui('focus.eventsHint') : ui('focus.nothing'));
     const rows = items => items.map(it => `<button type="button" class="layer-row focus-item" data-key="${esc(it.key)}"${it.key.startsWith('religion:') ? ` data-religion="${esc(it.key.slice(9))}"` : ''}>
-        <span class="swatch${it.rhombus ? ' swatch-rhombus' : ''}" style="background:${esc(it.color)}"></span>${it.symbol ? `<img class="rel-sym" src="${esc(it.symbol)}" alt="" width="16" height="16">` : ''}<span class="focus-name">${esc(it.label)}</span>
+        ${it.key.startsWith('place:') && !it.parent ? `<span class="focus-folj">${esc(ui('focus.places.folj'))}</span>` : ''}<span class="swatch${it.rhombus ? ' swatch-rhombus' : ''}" style="background:${esc(it.color)}"></span>${it.symbol ? `<img class="rel-sym" src="${esc(it.symbol)}" alt="" width="16" height="16">` : ''}<span class="focus-name">${esc(it.label)}</span>
         ${it.also ? `<span class="layer-note focus-also">${esc(ui('focus.also', { name: it.also }))}</span>` : ''}
         ${it.alsoKeyword ? `<span class="layer-note focus-also">${esc(ui('focus.alsoKeyword', { name: it.alsoKeyword }))}</span>` : ''}
         ${it.sub ? `<span class="layer-note">${esc(it.sub)}</span>` : ''}</button>`).join('');
