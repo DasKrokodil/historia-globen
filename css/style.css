@@ -7306,6 +7306,7 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
 .timeline-scale-note, .app .timeline-scale-note {
   position: absolute; left: 50%; bottom: 100%; margin: 0 0 4px; height: auto; max-width: calc(100% - 24px); padding: 3px 10px;
   transform: translateX(-50%); border-radius: 999px; background: color-mix(in srgb, var(--night) 88%, transparent); font: 400 12px/16px var(--f-mono);
+}
 
 /* Händelsekortet på mobil (#5344, designgenomgången 2026-12-29, grafik F6, interaktion 8): arket upp till 58 % av höjden så att bild, text och källa ryms,
    rubrikraden fast på solid --night-2 (rullad text lyser inte igenom), toning i underkanten så att texten inte kapas hårt, bilden som 140 px remsa och
