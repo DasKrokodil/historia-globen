@@ -91,13 +91,14 @@ test('artigt tilltal i de nya hjälptexterna: Sie, usted och vous (inte du, tú 
   assert.match(dicts.fr['help.s4k'], /\bdéplacez\b/);
 });
 
-test('Menyn: fem grupper (Karta, Visa, Hjälp, Om, Dela) och sist Börja om, avskilt och med en fråga (#4261, L-05)', () => {
-  const order = [...menuHtml.matchAll(/<(button|a) id="(btn-[a-z]+)"|<span id="mg-[a-z]+-l" class="menu-label"[^>]*data-i18n="([^"]+)"|<div class="menu-end"/g)]
-    .map(m => m[2] ?? (m[3] ? `label:${m[3]}` : 'end'));
+test('Menyn: För lärare överst, fem grupper (Karta, Visa, Hjälp, Om, Dela) och sist Börja om, avskilt och med en fråga (#4261, L-05)', () => {
+  const order = [...menuHtml.matchAll(/<(button|a) id="(btn-[a-z]+)"|<div class="menu-top"|<span id="mg-[a-z]+-l" class="menu-label"[^>]*data-i18n="([^"]+)"|<div class="menu-end"/g)]
+    .map(m => m[2] ?? (m[3] ? `label:${m[3]}` : (m[0].includes('menu-top') ? 'top' : 'end')));
   assert.deepEqual(order, [
+    'top', 'btn-teacher',
     'label:menu.map', 'btn-globe', 'btn-flat', 'btn-discovery', 'btn-compare',
     'label:menu.show', 'btn-layers', 'btn-themes', 'btn-focus',
-    'label:top.help', 'btn-help', 'btn-intro', 'btn-teacher',
+    'label:top.help', 'btn-help', 'btn-intro',
     'label:menu.about', 'btn-about', 'btn-sources', 'btn-settings', 'btn-privacy', 'btn-quote',
     'label:menu.share', 'btn-share', 'btn-feedback', 'btn-support',
     'end', 'btn-restart',

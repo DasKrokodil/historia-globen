@@ -281,6 +281,10 @@
     <button id="btn-search" data-human-only class="chip-btn search-top" type="button" aria-expanded="false" aria-controls="focus-menu" aria-haspopup="true" aria-label="Sök" title="Sök" data-i18n-aria-label="top.focus" data-i18n-title="top.focus"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sok"/></svg></button>
     <button id="more-toggle" class="chip-btn more-toggle" type="button" aria-expanded="false" aria-controls="more-menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-meny"/></svg><span id="more-label" data-i18n="top.menu">Meny</span><span class="more-chev" aria-hidden="true"></span></button>
     <div id="more-menu" class="more-menu">
+      <!-- För lärare (#5284 punkt 6): eget val högst upp i Meny, utanför grupperna (förut gömt under Hjälp). Öppnar samma kort som förut (js/ui/teacher.js). -->
+      <div class="menu-top" data-group="teacher">
+        <button id="btn-teacher" data-human-only class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="teacher" title="Lektioner, utskrift, quiz och storskärm" data-i18n-title="top.teacherTitle" data-i18n="top.teacher"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-larare"/></svg>För lärare</button>
+      </div>
       <!-- Karta (#1577, #4261): Glob och Platt karta (#292) väljer yta. Gammal karta (#101; hette Upptäcktsresor) är en stil som kan visas på båda ytorna och styr
            lagret discovery med resorna (js/ui/viewmode.js). Jämför två tider (#3485, mobil #3550) hämtar js/ui/comparebar.js vid första trycket och finns här
            i alla fönsterhöjder (L-07, #4341; förut dold under 600 px höjd). -->
@@ -313,7 +317,6 @@
         <div id="mg-help-body" class="menu-group-body" role="group" aria-labelledby="mg-help-l">
           <button id="btn-help" class="chip-btn" type="button" aria-expanded="false" aria-controls="help" data-i18n="top.help"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hjalp"/></svg>Hjälp</button>
           <button id="btn-intro" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="intro"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-kom-igang"/></svg><span class="btn-label"></span></button>
-          <button id="btn-teacher" data-human-only class="chip-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="teacher" title="Lektioner, utskrift, quiz och storskärm" data-i18n-title="top.teacherTitle" data-i18n="top.teacher"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-larare"/></svg>För lärare</button>
         </div>
       </div>
       <!-- Om (#4261): Om projektet (#3414), Källor, Inställningar (#1574), Om dina uppgifter (#4240, #4261) och Dagens citat (#2617, del av #566; ett citat per dag ur data/citat.json,

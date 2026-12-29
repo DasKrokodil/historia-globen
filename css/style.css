@@ -1599,7 +1599,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .lesson-notice .lesson-band-title { flex: 1; }
 .app.lesson .map-pick, .app.lesson #btn-layers, .app.lesson #btn-focus, .app.lesson #btn-themes, .app.lesson #btn-tour, .app.lesson #btn-intro,
 .app.lesson #filters, .app.lesson #panel-filters, .app.lesson .focus-btn, .app.lesson [data-follow-war],
-.app.lesson #btn-teacher, .app.lesson .help-teacher, .app.lesson #btn-support, .app.lesson .app.lesson #tour-close, .app.lesson #tour-end, .app.lesson .story-tour { display: none !important; }
+.app.lesson #btn-teacher, .app.lesson .menu-top, .app.lesson .help-teacher, .app.lesson #btn-support, .app.lesson .app.lesson #tour-close, .app.lesson #tour-end, .app.lesson .story-tour { display: none !important; }
 /* Tomma rubriker i lektionsläget (#3407, U-10; #4261): gruppen Visa har bara dolda val i lektionen, så hela gruppen döljs (Karta har kvar Jämför, Hjälp har kvar Hjälp). */
 .app.lesson .menu-group[data-group="show"] { display: none; }
 .tour-lesson-end { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--control-line); }
@@ -3936,6 +3936,8 @@ details[open] > summary .perspective-name::after { transform: rotate(-135deg); t
 .menu-group-body .chip-btn { text-align: left; }
 .menu-group-body a.chip-btn { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
 /* Börja om (#3500, L-05): sist, avskild med en linje och med en fråga; knappen döljs medan frågan visas, och döljs helt när raden Just nu har samma knapp (#3610) */
+.menu-top { column-span: all; margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.menu-top > .chip-btn { width: 100%; min-height: 44px; text-align: left; justify-content: flex-start; }
 .menu-end { column-span: all; margin: 0 0 8px; padding-top: 10px; border-top: 1px solid var(--line); }
 .menu-end > .chip-btn { width: 100%; text-align: left; }
 .menu-end.asking > #btn-restart, .menu-end:has(> #btn-restart[hidden]):not(.asking) { display: none; }
@@ -4006,6 +4008,7 @@ details[open] > summary .perspective-name::after { transform: rotate(-135deg); t
   .menu-group-body { padding: 0 0 10px; }
   .more-menu .chip-btn { height: 44px; text-align: left; }
   .more-menu .chip-btn::after { inset: 0; }
+  .menu-top { margin: 0; padding: 4px 0 8px; }
   .menu-end { margin: 0; padding: 10px 0 8px; }
   .menu-end > .chip-btn { width: 100%; }
   .restart-actions .chip-btn { height: 44px; }
