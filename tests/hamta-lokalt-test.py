@@ -804,6 +804,10 @@ def bildsok():
         check(ids('tema', limit=1) == ['a'], 'bildsok: --limit')
         check(ids('a, e') == ['a', 'e'] and ids('alla') == ['a', 'b', 'e'], 'bildsok: id-lista och alla')
         check(ids('tomt') == [], 'bildsok: ett tema utan händelser ger inget (och inte alla)')
+        av = lambda v: hl.indata_argv({'lage': 'bildsok', 'namn': 'n', 'urval': v, 'adresser': [], 'torr': False})  # noqa: E731
+        check('--artikelbilder' in av('a,c') and '--artikelbilder' not in av('alla'), 'bildsok: artikelsökningen följer med för id:n, inte för alla (#5401)')
+        check(hl.bildsok_uttryckliga_id('a,c', rot) and not hl.bildsok_uttryckliga_id('tema', rot) and not hl.bildsok_uttryckliga_id('alla', rot),
+              'bildsok: uttryckliga id:n känns igen utan att tema eller alla räknas')
         check(ids('a, c') == ['a', 'c'], f'bildsok: uttryckliga id:n tas med även med bild, för en bättre bild (#5401): {ids("a, c")}')
         check('c' not in ids('tema') and 'c' not in ids('alla') and 'd' not in ids('a, d'), 'bildsok: tema och alla ändras inte, och draft hoppas över')
         try:
