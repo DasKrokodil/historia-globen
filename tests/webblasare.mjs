@@ -872,6 +872,56 @@ async function run(browser, vp) {
     await page.keyboard.press('Enter');
     if (await page.evaluate(() => document.activeElement?.id) !== 'globe-canvas') throw new Error('hoppa över-länken flyttar inte fokus till globen');
   });
+  // #5346: Escape lämnar jordens läge (ordningen kort, Följ, läge), men först stängs det som ligger ovanpå
+  await check('menyn samlar knapparna: Samtidigt, Turer, Meny och språk uppe, resten i fem grupper (#530, #4261): Escape lämnar jordens läge, men stänger Meny först (#5346)', async () => {
+    const jctx = await newTestContext(browser, { viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
+    try {
+      const fresh = await jctx.newPage();
+      await fresh.goto(BASE);
+      await fresh.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await fresh.waitForSelector('#mode-switch button[data-domain="geologic"]', { state: 'attached', timeout: T.step }); // Meny-raden trycker på den
+      await fresh.click('#more-toggle');
+      await fresh.click('#btn-earth-history');
+      await fresh.waitForFunction(() => document.body.dataset.domain === 'geologic', null, { timeout: T.step });
+      await fresh.click('#more-toggle');
+      await fresh.waitForSelector('#more-menu', { state: 'visible', timeout: T.step });
+      await fresh.keyboard.press('Escape');
+      await fresh.waitForSelector('#more-menu', { state: 'hidden', timeout: T.step });
+      if (await fresh.evaluate(() => document.body.dataset.domain) !== 'geologic') throw new Error('första Escape lämnade jordens läge fast Meny var öppen');
+      await fresh.keyboard.press('Escape');
+      await fresh.waitForFunction(() => document.body.dataset.domain === 'human', null, { timeout: T.step });
+      const act = await fresh.evaluate(() => document.activeElement?.id);
+      if (act !== 'more-toggle') throw new Error(`fokus efter Escape ur jordens läge ligger på ${act}, inte på Meny`);
+    } finally { await jctx.close(); }
+  });
+
+  // #5346: årtals- och årskursspann bryts inte vid tankstrecket, och Avsluta jakten har 44 px tryckyta på pekskärm
+  await check('menyn samlar knapparna: Samtidigt, Turer, Meny och språk uppe, resten i fem grupper (#530, #4261): årsspann i För lärare bryts inte och Avsluta jakten har 44 px tryckyta (#5346)', async () => {
+    const tctx = await newTestContext(browser, { viewport: { width: 320, height: 700 }, deviceScaleFactor: 1, hasTouch: true });
+    try {
+      const tp = await tctx.newPage();
+      await tp.goto(BASE);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.evaluate(() => document.getElementById('btn-teacher').click());
+      await tp.waitForSelector('.teacher-lesson-title', { state: 'visible', timeout: T.step });
+      const spans = await tp.evaluate(() => [...document.querySelectorAll('#teacher .nowrap')].filter(e => e.checkVisibility()).map(e => [e.textContent, e.getClientRects().length]));
+      if (!spans.length) throw new Error('inga spann i För lärare är skyddade mot radbrytning');
+      const broken = spans.filter(([, rader]) => rader > 1);
+      if (broken.length) throw new Error(`spannen bryts: ${broken.map(([t]) => t).join(', ')}`);
+      await tp.evaluate(() => document.getElementById('teacher-hunt').click());
+      await tp.waitForSelector('#hunt .hunt-end', { state: 'visible', timeout: T.step });
+      const hojd = await tp.evaluate(() => {
+        const b = document.querySelector('#hunt .hunt-end');
+        b.scrollIntoView({ block: 'center' });
+        const r = b.getBoundingClientRect(), x = r.x + r.width / 2;
+        let n = 0;
+        for (let y = Math.floor(r.y) - 12; y <= r.bottom + 12; y++) if (document.elementFromPoint(x, y) === b) n++;
+        return n;
+      });
+      if (hojd < 44) throw new Error(`Avsluta jakten träffas bara på ${hojd} px höjd`);
+    } finally { await tctx.close(); }
+  });
+
   await check('mässing: bara knappar och aktiva lägen, rubriker, länkar och ramar i pergament (#5280 a)', async () => {
     const r = await page.evaluate(() => {
       const root = getComputedStyle(document.documentElement);
