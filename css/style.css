@@ -2840,6 +2840,8 @@ details.used-by summary:hover { color: var(--parchment); }
   /* Tidsintervallets rad (#755) är högre än sin text, eftersom knappen Tillbaka till ett år har 44 px hög träffyta: raden ligger under den */
   body:has(.range-bar:not([hidden])) .link-notice { top: max(calc(env(safe-area-inset-top, 0px) + 126px), calc(var(--range-bar-bottom, 0px) + 8px)); } /* under intervallraden även när den har fler rader (#3691) */
   .app.lesson .link-notice { top: calc(env(safe-area-inset-top, 0px) + 152px); }
+  /* Jordens läge (#5341): lägesväxeln står där raden annars ligger, så beskedet går upp mellan knappraden och växeln */
+  body[data-domain="geologic"] .link-notice { top: calc(env(safe-area-inset-top, 0px) + 56px); }
   .app.lesson-teacher .link-notice { top: calc(env(safe-area-inset-top, 0px) + 182px); }
   .app.lesson-notice .link-notice { top: calc(env(safe-area-inset-top, 0px) + 202px); }
   /* Platt karta (#3496, beskedet efter Affisch): raden täcker inte zoomknapparna uppe till höger (Affisch är 66 px bred, 16 px från kanten, + 12 px luft) */
@@ -5893,6 +5895,10 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #map-gap-note, #y
     margin: 0; transform: none;
   }
   #app.app.app.app.app.app #detail { z-index: var(--z-detalj); }
+  /* Lagerschema (#5341): rubrikens knappar (Samtidigt, Sök, Meny) ska gå att trycka på med ett öppet kort, så kortet börjar under knappraden.
+     När man följer något (fokusraden tar halva höjden), i tur, lektion och regionvy gäller som förut att knapparna lämnar plats åt kortet. */
+  #app.app.app.app.app.app:not(.touring, .focusing, .lesson, .region-view) #detail { max-height: calc(100dvh - 74px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+  #app.app.app.app.app.app:not(.touring, .focusing, .lesson, .region-view) .top-actions { visibility: visible; }
   /* Foten: Lämna och Tillbaka/Nästa på en rad, fastklistrad längst ned i kortet */
   #app.app.app.app.app.app #tour-card .tour-bar {
     position: sticky; bottom: 0; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 6px;
@@ -6713,10 +6719,11 @@ body.sprak-scen :is(.prova-medaljer, #prova-medaljer) { display: none !important
 .app.animerar :is(#labels, #funfact, #ff-tab, #places-here) { visibility: hidden; }
 .app.animerar.utan-kort .detail-card, .app.animerar .borja-har { visibility: hidden; }
 .app.animerar .route-btn { display: none; } /* linjens kort och linje skulle ligga ovanpå animationens */
-/* Startknapparna är fyllda, så att de syns (#4772): i provmärkningen och på händelsens kort */
-.animation-oppna, .detail .moment-btn.is-animation { background: var(--brass); color: var(--night); border-color: var(--brass); font-weight: 600; }
+/* Animationsknapparna har en stil (#5343): kontur i mässing, fyllda bara medan animationen spelas. Mässingskanten gör att de syns ändå (#4772). */
+.animation-oppna, .detail .moment-btn.is-animation { border-color: var(--brass); font-weight: 600; }
+.detail .moment-btn.is-animation[data-state="playing"] { background: var(--brass); color: var(--night); }
 .animation-oppna { min-height: 32px; margin: 4px 0; }
-.detail .moment-btn.is-animation .moment-btn-icon { width: 0; height: 0; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: var(--night); border-radius: 0; background: none; }
+.detail .moment-btn.is-animation .moment-btn-icon { width: 0; height: 0; border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: var(--brass); border-radius: 0; background: none; }
 .detail .moment-btn.is-animation[data-state="playing"] .moment-btn-icon { width: 11px; height: 11px; border: 0; background: var(--night); }
 .app:is(.animerar, .touring, .focusing, .lesson, .comparing, .duk, .region-view) .animation-oppna, .animation-oppna[hidden] { display: none; }
 @media (max-width: 760px) {
@@ -7414,3 +7421,17 @@ body.prova-amnen .app.lesson .more-menu #btn-intro { display: none !important; }
 .ff-close:hover::before { background: rgba(12,16,28,.9); }
 .ff-close:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; border-radius: 10px; }
 .app.touring .ff-close, .app.lesson .ff-close { display: none; }
+
+/* #5401: kortets bild visas hel (contain när proportionen skiljer sig från rutans, js/ui/bildvisare.js) och går att trycka på för att se den stor */
+.detail-fig img.fit-contain { object-fit: contain; }
+.detail-fig img.zoomable { cursor: zoom-in; }
+.detail-fig img.zoomable:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+dialog.bildvisare { box-sizing: border-box; width: min(96vw, 900px); max-width: 96vw; max-height: 94dvh; margin: auto; padding: 0; overflow: auto; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 14px; }
+dialog.bildvisare::backdrop { background: rgba(5, 8, 16, .82); }
+dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object-fit: contain; background: var(--night-3); border-radius: 14px 14px 0 0; }
+.bildvisare-x { position: absolute; top: 8px; right: 8px; z-index: 2; box-sizing: border-box; width: var(--dialog-x, 44px); height: var(--dialog-x, 44px); padding: 0; display: grid; place-items: center; color: var(--parchment); background: rgba(12, 16, 28, .78); border: 1px solid var(--control-line); border-radius: 50%; cursor: pointer; }
+.bildvisare-x .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.bildvisare-x:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.bildvisare-text { padding: 10px 16px 14px; font: 400 var(--fs-2, 14px)/1.45 var(--f-body); color: var(--parchment-dim, var(--parchment)); }
+.bildvisare-text p { margin: 0 0 6px; }
+.bildvisare-text a { color: var(--parchment); text-decoration: underline; }

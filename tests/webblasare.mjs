@@ -5035,6 +5035,17 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Animationer: Ibn Battuta går till fots på land och seglar i en båt över havet och går i land igen (#4901)', async () => {
+    const { tp, tctx, errs } = await figurStart('ibn-battuta-resa');
+    try {
+      await tp.locator('#detail [data-moment]').click();
+      const figur = () => tp.evaluate(() => document.getElementById('globe-canvas').dataset.ruttfigur);
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.ruttfigur === 'walker', null, { timeout: T.load });
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.ruttfigur === 'sailboat', null, { timeout: 60000 }).catch(() => { throw new Error('ingen båt syntes över havet'); });
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.ruttfigur === 'walker', null, { timeout: 60000 }).catch(() => { throw new Error('vandraren kom aldrig tillbaka på land'); });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Animationer: klockan och texten är ifyllda redan när animationen startar, så att rutan inte växer och figuren ändrar storlek efter första bildrutan (#4936)', async () => {
     const { tp, tctx, errs } = await figurStart('pinatubos-utbrott-1991', undefined, { width: 360, height: 640 }, { isMobile: true }); // den smala mobilen: rutan är högre än figuren
     try {
@@ -30048,6 +30059,43 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await stangSida(tctx); }
   });
+  await check('Kortets bild visas hel och går att trycka på (#5401): proportionen avgör contain eller cover, tryck öppnar den stor med bildtext, krysset är 44 px, Escape stänger bara bilden', async () => {
+    const smal = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
+    try {
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); localStorage.setItem('hg-lang', 'sv'); } catch { /* utan lagring */ } });
+      const { fitFor } = await import('../js/ui/bildvisare.js');
+      if (fitFor(800, 600, 366, 206) !== 'cover') throw new Error('4:3 i en ruta av samma proportion ska vara cover');
+      if (fitFor(600, 800, 366, 206) !== 'contain') throw new Error('ett stående porträtt i en bred ruta ska vara contain');
+      if (fitFor(800, 800, 366, 96) !== 'contain') throw new Error('en kvadratisk tavla i en bred remsa ska vara contain');
+      if (fitFor(0, 0, 300, 100) !== 'cover') throw new Error('okänd storlek ska ge cover');
+      for (const [id, ar] of [['klimts-kyssen', 1907], ['lumiere-forsta-betalda-filmvisning', 1895]]) {
+        await tp.goto(`${BASE}?ny=${id.slice(0, 6)}5401#y=${ar}`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(600);
+        if (!(await tp.isVisible('#panel'))) await tp.click('#btn-panel');
+        await tp.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+        await tp.locator(`#event-list .event-btn[data-id="${id}"]`).first().dispatchEvent('click');
+        await tp.locator(`#detail[data-event-id="${id}"] .detail-fig img.zoomable`).waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(2200);
+        const m = await tp.evaluate(() => { const i = document.querySelector('#detail .detail-fig img'); return { fit: getComputedStyle(i).objectFit, role: i.getAttribute('role'), tab: i.tabIndex, aria: i.getAttribute('aria-label') }; });
+        if (m.fit !== 'contain') throw new Error(`${id}: bilden ska visas hel (contain) när den inte har rutans proportion, fick ${m.fit}`);
+        if (m.role !== 'button' || m.tab !== 0 || !/stor/.test(m.aria)) throw new Error(`${id}: bilden ska vara en tangentbordsnåbar knapp med etikett: ${JSON.stringify(m)}`);
+        await tp.locator('#detail .detail-fig img').scrollIntoViewIfNeeded();
+        const bb = await tp.locator('#detail .detail-fig img').boundingBox();
+        if (!bb) throw new Error(`${id}: bilden har ingen yta att trycka på`);
+        if (smal) await tp.touchscreen.tap(bb.x + bb.width / 2, bb.y + bb.height / 2); else await tp.click('#detail .detail-fig img');
+        await tp.waitForSelector('dialog.bildvisare[open]', { timeout: T.step });
+        const d = await tp.evaluate(() => { const x = document.querySelector('.bildvisare-x').getBoundingClientRect(), i = document.querySelector('dialog.bildvisare > img'); return { x: Math.min(x.width, x.height), text: document.querySelector('.bildvisare-text')?.textContent ?? '', w: i.getBoundingClientRect().width }; });
+        if (d.x < 44) throw new Error(`${id}: krysset är ${d.x} px, minst 44`);
+        if (!/Licens|Public domain/.test(d.text)) throw new Error(`${id}: bildtext och licens saknas i den stora bilden: ${d.text}`);
+        await tp.keyboard.press('Escape');
+        await tp.waitForFunction(() => !document.querySelector('dialog.bildvisare'), null, { timeout: T.step });
+        if (!(await tp.isVisible(`#detail[data-event-id="${id}"]`))) throw new Error(`${id}: Escape stängde kortet i stället för bara bilden`);
+      }
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await stangSida(tctx); }
+  });
   await check('ord och mikrotext (#3499): × heter Stäng, Nästa kort och Hoppa till, en väg ut ur Kom igång och betaraden stängs av en ruta, på fem språk (#4355, #4345)', async () => {
     const smal = vp.width <= 760;
     const sprak = JSON.parse(fs.readFileSync(new URL('../data/ui/sprak.json', import.meta.url), 'utf8')).languages;
@@ -35502,6 +35550,47 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  await check('Lagerschema (#5341): i liggande läge lämnar ett händelsekort rubrikens knappar fria, och i Jordens läge täcker beskedet inte lägesväxeln (800 × 380, 400 × 800)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 800 × 380 och 400 × 800 px)';
+    const out = [];
+    for (const [w, h] of [[800, 380], [400, 800]]) {
+      const { tp, tctx, errs } = await touchPage({ width: w, height: h }, { isMobile: BROWSER !== 'firefox' });
+      try {
+        await tp.goto(`${BASE}?prova=amnen&k1=1&lang=sv#y=-2599`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(1500);
+        if (w > h) {
+          await tp.click('#btn-panel');
+          await tp.evaluate(() => document.querySelector('#event-list [data-id="cheopspyramiden"]').click());
+          await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(600);
+          const tackta = await tp.evaluate(() => ['btn-panel', 'btn-search', 'more-toggle'].filter(id => {
+            const e = document.getElementById(id), r = e.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            return !e.contains(t) || getComputedStyle(e).visibility === 'hidden';
+          }));
+          if (tackta.length) throw new Error(`${w}×${h}: händelsekortet täcker eller döljer ${tackta.join(', ')}`);
+          out.push(`${w}×${h}: knapparna fria med kortet öppet`);
+        } else {
+          await tp.click('#more-toggle');
+          await tp.click('#btn-earth-history');
+          await tp.locator('#mode-switch').waitFor({ state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(800);
+          await tp.evaluate(() => document.getElementById('btn-panel').click());
+          await tp.locator('.link-notice-card').waitFor({ state: 'visible', timeout: T.step });
+          const m = await tp.evaluate(() => {
+            const a = document.querySelector('.link-notice-card').getBoundingClientRect(), b = document.getElementById('mode-switch').getBoundingClientRect();
+            return { overlapp: a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom, besked: Math.round(a.bottom), vaxel: Math.round(b.top) };
+          });
+          if (m.overlapp) throw new Error(`${w}×${h}: beskedet täcker lägesväxeln (${JSON.stringify(m)})`);
+          out.push(`${w}×${h}: beskedet ovanför lägesväxeln`);
+        }
+        const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+        if (real.length) throw new Error(real.join(' | '));
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   // Hela meningar i Instrument Sans, Plex Mono bara för årtal och korta etiketter (#5350 b, grafik F8)
   await check('meningar i sans: pausnotis, bildtexter och Gammal karta-panelen (#5350 b)', async () => {
     const pp = await context.newPage();
@@ -35538,7 +35627,7 @@ async function run(browser, vp) {
     } finally { await pp.close(); }
   });
 
-  await check('En fylld knapp per yta (#5343): Hoppa till år förväljer eran efter året och har bara Gå fylld, och spelknappen är kontur medan Fortsätt visas (400 × 800, 1280 × 800)', async () => {
+  await check('En fylld knapp per yta (#5343): Hoppa till år förväljer eran efter året och har bara Gå fylld, spelknappen är kontur medan Fortsätt visas och animationsknappen är fylld bara medan den spelar (400 × 800, 1280 × 800)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1280 × 800 px)';
     const out = [];
     for (const [w, h] of [[400, 800], [1280, 800]]) {
@@ -35563,6 +35652,16 @@ async function run(browser, vp) {
           return { fyll, efter };
         });
         if (lek.efter !== 'rgba(0, 0, 0, 0)') throw new Error(`${w}×${h}: spelknappen är fylld (${lek.efter}) medan Fortsätt visas`);
+        // Animationsknappen på kortet har samma stil som övriga: kontur, fylld bara medan den spelar
+        const anim = await tp.evaluate(() => {
+          const d = document.createElement('div'); d.className = 'detail';
+          d.innerHTML = '<button type="button" class="chip-btn moment-btn is-animation" data-state="idle">x</button>';
+          document.getElementById('app').appendChild(d);
+          const b = d.firstElementChild, fyll = () => getComputedStyle(b).backgroundColor, mas = () => { const i = document.createElement('i'); i.style.color = 'var(--brass)'; d.appendChild(i); const c = getComputedStyle(i).color; i.remove(); return c; };
+          const ut = { still: fyll(), mas: mas() };
+          b.dataset.state = 'playing'; ut.spelar = fyll(); d.remove(); return ut;
+        });
+        if (anim.still === anim.mas || anim.spelar !== anim.mas) throw new Error(`${w}×${h}: animationsknappen ska vara kontur i vila och fylld medan den spelar (${JSON.stringify(anim)})`);
         const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
         if (real.length) throw new Error(real.join(' | '));
         out.push(`${w}×${h}: f.Kr. förvald, en fylld knapp, spelknappen kontur under paus`);

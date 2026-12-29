@@ -107,6 +107,7 @@ js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla 
 js/animationer/skugga.js  scenen för Eratosthenes mätning: skuggan av en pinne på två platser (#4739)
 js/amnen-hemvy.js        provläget Ämnen (?prova=amnen, #5056): regler för hemvy, "något led", källrad, Sök på årtal och ämne, Spela ämne; testad i node
 js/amnen-start.js         lugn startbild i nya sidan (k1): klassen nya-start på body tills första tryck, tangent eller hjul; testad i node
+js/ui/bildvisare.js        kortets bild hel (contain) och tryck för att se den stor (#5401)
 js/ui/amnen-kort.js      provläget Ämnen (#5056): kopplar reglerna till Visste du?-kortet, Sök, Spela ämne och långt tryck
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
 js/amnen-ark.js          ämnesarket och ämnesraden (?prova=amnen, #5055): Välj ett ämne, platt Meny; hämtas bara med provläget

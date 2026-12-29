@@ -202,6 +202,9 @@ def test_urval():
         ['plats-bild', 'afrika']
     assert ids(bk.valj(ev, ids=['europa', 'ny'])) == ['europa', 'ny']
     assert ids(bk.valj(ev, limit=2)) == ['fkr', 'plats-bild']
+    # #5401: uttryckliga id:n kan tas med trots bild (för en bättre bild); utkast hoppas ändå över, och utan id:n ändras inget
+    assert ids(bk.valj(ev, ids=['med-bild', 'ny', 'utkast'], aven_med_bild=True)) == ['med-bild', 'ny']
+    assert 'med-bild' not in ids(bk.valj(ev, aven_med_bild=True)) and 'med-bild' not in ids(bk.valj(ev, ids=['med-bild']))
     assert 'afrika' not in ids(bk.valj(ev, exkludera={'afrika'}))
     assert bk.tolka_period('-500..100') == (-500, 100) and bk.tolka_period('-800--400') == (-800, -400)
     try:
