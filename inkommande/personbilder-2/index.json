@@ -1,0 +1,73 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Mitsuoka Himiko interior.png",
+   "id": "person-himiko",
+   "status": "ok",
+   "fil": "person-himiko__Mitsuoka_Himiko_interior.png",
+   "bytes": 512316,
+   "sha256": "8db8b4cba0fd5933417d7fd4514dd8a3551a93811ad497dbad5f63bc835e1042",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mitsuoka_Himiko_interior.png?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Mitsuoka Himiko logo.png",
+   "id": "person-himiko",
+   "status": "ok",
+   "fil": "person-himiko__Mitsuoka_Himiko_logo.png",
+   "bytes": 6926,
+   "sha256": "d7dcf71d2f6617bc9d668769b8f282cc55004c13451102abcbf4b9e84ae43237",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mitsuoka_Himiko_logo.png?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Tomb of Queen Seondeok 02.jpg",
+   "id": "person-seondeok",
+   "status": "ok",
+   "fil": "person-seondeok__Tomb_of_Queen_Seondeok_02.jpg",
+   "bytes": 292321,
+   "sha256": "21136230c913621f5a0ba2a2d6b61e0f5d36b458a2581329e2b1ce8864abc3b6",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Queen_Seondeok_02.jpg?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Tomb of Queen Seondeok 03.jpg",
+   "id": "person-seondeok",
+   "status": "ok",
+   "fil": "person-seondeok__Tomb_of_Queen_Seondeok_03.jpg",
+   "bytes": 261503,
+   "sha256": "360c74add86773e3f5642006bedbee9bcd1744e75c7c8ece65b8b0d555d286dc",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Queen_Seondeok_03.jpg?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Devout, Yemen (9849350914) (deJPG).jpg",
+   "id": "person-arwa-al-sulayhi",
+   "status": "ok",
+   "fil": "person-arwa-al-sulayhi__Devout,_Yemen_(9849350914)_(deJPG).jpg",
+   "bytes": 393303,
+   "sha256": "5f8f8e0b15d3ea514b0f513c764e6f382f989b91cc4514bacde1b903b5abc0e6",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Devout%2C_Yemen_%289849350914%29_%28deJPG%29.jpg?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Jibla, Mosque of Queen Arwa bint Ahmad al‑Sulayhi.jpg",
+   "id": "person-arwa-al-sulayhi",
+   "status": "ok",
+   "fil": "person-arwa-al-sulayhi__Jibla,_Mosque_of_Queen_Arwa_bint_Ahmad_al_Sulayhi.jpg",
+   "bytes": 191744,
+   "sha256": "73e351c79c63dc1f0826ec179c4b5cc5cb00163664e72227ffe8c9f798b76115",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jibla%2C_Mosque_of_Queen_Arwa_bint_Ahmad_al%E2%80%91Sulayhi.jpg?width=960",
+   "datum": "2026-12-29"
+  }
+ ],
+ "stoppad": null,
+ "sokning_stoppad": []
+}

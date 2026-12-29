@@ -1,0 +1,1007 @@
+{
+ "schema": "historia-globen/bildsok-inkommande@1",
+ "datum": "2026-12-29",
+ "urval": "personer",
+ "anmarkning": "FÖRSLAG, inte beslut: licens och motiv bedöms av en agent som öppnar filsidan (docs/bilder-riktiga.md). Händelser utan kandidater eller med ej_hamtad är inte avgjorda; ingen slutsats om att en fri bild saknas.",
+ "handelser": [
+  {
+   "id": "person-amanirenas",
+   "titel": "Amanirenas",
+   "start": -54,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Stele hamadab.JPG",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Stele_hamadab.JPG",
+     "kalla": "wikidata-P18",
+     "licens": "GPL",
+     "licensklass": null,
+     "licensstatus": "flagga",
+     "licensadress": "http://www.gnu.org/licenses/gpl.html",
+     "upphovsperson": "Udimu",
+     "datum": "2006-04",
+     "datum_original": "2006-04",
+     "datum_fil": "2006-04-17 07:06:35",
+     "kredit": "now in the British Museum",
+     "beskrivning": "Meroitic Stela found at Hamadab",
+     "bredd": 300,
+     "hojd": 400,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Stele_hamadab.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Hamadab Stela"
+     ],
+     "smal": true,
+     "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: GPL",
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-himiko",
+   "titel": "Himiko",
+   "start": 170,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Kagoshima-jingu Auxiliary-Shrine Himiko-jinja 001.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Kagoshima-jingu_Auxiliary-Shrine_Himiko-jinja_001.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Naokijp",
+     "datum": "2017-08-10 09:31:38",
+     "datum_original": "2017-08-10 09:31:38",
+     "datum_fil": "2022-07-12 06:20:42",
+     "kredit": "Own work",
+     "beskrivning": "鹿児島県霧島市にある大隅国一宮・ 鹿児島神宮。摂末社・卑弥呼神社。",
+     "bredd": 3840,
+     "hojd": 2160,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Kagoshima-jingu_Auxiliary-Shrine_Himiko-jinja_001.jpg/960px-Kagoshima-jingu_Auxiliary-Shrine_Himiko-jinja_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Himiko",
+      "Sessha and massha of Kagoshima-jingu"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Himiko cruise ship from Asakusa to Odaiba (3458740415).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Himiko_cruise_ship_from_Asakusa_to_Odaiba_(3458740415).jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 2.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+     "upphovsperson": "Marufish from Alor Setar, Malaysia",
+     "datum": "2009-04-18 17:26",
+     "datum_original": "2009-04-18 17:26",
+     "datum_fil": "2021-08-09 17:51:59",
+     "kredit": "Himiko cruise ship from Asakusa to Odaiba",
+     "beskrivning": "Travel in Tokyo Asakusa",
+     "bredd": 4288,
+     "hojd": 2848,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Himiko_cruise_ship_from_Asakusa_to_Odaiba_%283458740415%29.jpg/960px-Himiko_cruise_ship_from_Asakusa_to_Odaiba_%283458740415%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Himiko (ship, 2003)"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Mitsuoka Himiko interior.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Mitsuoka_Himiko_interior.png",
+     "kalla": "commons-sok",
+     "licens": "CC BY 3.0",
+     "licensklass": "cc-by",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by/3.0",
+     "upphovsperson": "テリー土屋のくるまの話【公式】 (@kurumanohanashi_roots)",
+     "datum": "2022-03-18",
+     "datum_original": "2022-03-18",
+     "datum_fil": "2026-02-23 14:37:09",
+     "kredit": "https://www.youtube.com/watch?v=xL0Kisl5BXE",
+     "beskrivning": "Mitsuoka Himiko",
+     "bredd": 1410,
+     "hojd": 794,
+     "mime": "image/png",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Mitsuoka_Himiko_interior.png/960px-Mitsuoka_Himiko_interior.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Mitsuoka Himiko (2nd generation)"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-himiko__Mitsuoka_Himiko_interior.png"
+    },
+    {
+     "fil": "File:Mitsuoka Himiko logo.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Mitsuoka_Himiko_logo.png",
+     "kalla": "commons-sok",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Mitsuoka Motor Co., Ltd.",
+     "datum": "2008-12-03",
+     "datum_original": "2008-12-03",
+     "datum_fil": "2025-01-28 04:31:38",
+     "kredit": "https://www.mitsuoka-motor.com/lineup/himiko/",
+     "beskrivning": "Mitsuoka Himiko logo",
+     "bredd": 406,
+     "hojd": 87,
+     "mime": "image/png",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Mitsuoka_Himiko_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Mitsuoka Himiko",
+      "Mitsuoka logos",
+      "Simple text logos"
+     ],
+     "smal": true,
+     "hamtad_fil": "person-himiko__Mitsuoka_Himiko_logo.png"
+    },
+    {
+     "fil": "File:Unabihime-keizu.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Unabihime-keizu.png",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "桂川光和",
+     "datum": "2015-12-04",
+     "datum_original": "2015-12-04",
+     "datum_fil": "2015-12-04 06:07:32",
+     "kredit": "Own work",
+     "beskrivning": "宇那比姫命の系図",
+     "bredd": 364,
+     "hojd": 588,
+     "mime": "image/png",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Unabihime-keizu.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Emperor Kōan",
+      "Emperor Kōrei",
+      "Emperor Kōshō",
+      "Family trees of the Japanese imperial dynasty",
+      "Himiko",
+      "Yayoi people"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    }
+   ],
+   "soktext": "Himiko",
+   "anmarkningar": [
+    "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+   ]
+  },
+  {
+   "id": "person-hypatia",
+   "titel": "Hypatia",
+   "start": 360,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Hipatia67.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Hipatia67.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Elbert Hubbard (June 19, 1856 – May 7, 1915)",
+     "datum": "1908",
+     "datum_original": "1908",
+     "datum_fil": "2021-05-23 13:02:54",
+     "kredit": "\"From Little Journeys to the Homes of Great Teachers: Hypatia no. 5\" by Elbert Hubbard, 1908. https://books.google.com/books?id=lzo7ipaYJ2kC",
+     "beskrivning": "Hypatia (born c. 350–370; died 415 AD) was a Hellenistic Neoplatonist philosopher, astronomer, and mathematician, who lived in Alexandria, Egypt, then part of the Eastern Roman Empire.",
+     "bredd": 1219,
+     "hojd": 1600,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Hipatia67.jpg/960px-Hipatia67.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Hypatia by Jules Maurice Gaspard"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Mural feminista de Gandia - Hipàtia.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Mural_feminista_de_Gandia_-_Hip%C3%A0tia.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Francesc Fort",
+     "datum": "7 May 2021 (according to Exif data)",
+     "datum_original": "7 May 2021 (according to Exif data)",
+     "datum_fil": "2021-05-09 10:10:57",
+     "kredit": "Own work",
+     "beskrivning": "Inici del mural",
+     "bredd": 965,
+     "hojd": 934,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Mural_feminista_de_Gandia_-_Hip%C3%A0tia.jpg/960px-Mural_feminista_de_Gandia_-_Hip%C3%A0tia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Dones en lluita per la igualtat",
+      "Hypatia"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-muhammed",
+   "titel": "Muhammed",
+   "start": 570,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Muslim depiction of Muhammad - 17th century Ottoman copy from the \"Edinburgh codex\".jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Muslim_depiction_of_Muhammad_-_17th_century_Ottoman_copy_from_the_%22Edinburgh_codex%22.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "derivative work: Snitty ( talk ) Maome.jpg : Unknown",
+     "datum": "2008-08-03 13:24",
+     "datum_original": "2008-08-03 13:24",
+     "datum_fil": "2008-08-03 13:35:32",
+     "kredit": null,
+     "beskrivning": "The Islamic prophet Muhammad , 17th century Ottoman copy of an early 14th century (Ilkhanate period) manuscript of Northwestern Iran or northern Iraq (the \"Edinburgh codex\"). Illustration of Abū Rayhān al-Bīrūnī 's al-Âthâr al-bâqiyah (الآثار الباقية ; \"The Remaining Signs of Past Centuries\")",
+     "bredd": 752,
+     "hojd": 842,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Muslim_depiction_of_Muhammad_-_17th_century_Ottoman_copy_from_the_%22Edinburgh_codex%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Al-Āṯār al-bāqiya ʿan al-qurūn al-ẖāliya (BNF MS Arabe 1489)",
+      "Aureola",
+      "Muslim depictions of Muhammad"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Siyer-i Nebi 158b.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Siyer-i_Nebi_158b.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Nakkaş Osman",
+     "datum": "circa 1595 date QS:P,+1595-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_original": "circa 1595 date QS:P,+1595-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_fil": "2008-02-02 06:29:56",
+     "kredit": "Bilkent University",
+     "beskrivning": "The Islamic prophet Muhammad (figure without face) on Mount Hira. Ottoman miniature painting from the Siyer-i Nebi , kept at the Topkapı Sarayı Müzesi , Istanbul (Hazine 1222, folio 158b)",
+     "bredd": 724,
+     "hojd": 1113,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/09/Siyer-i_Nebi_158b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Hira Mountains",
+      "Muslim depictions of Muhammad",
+      "Siyer-i Nebi (Topkapi Palace Museum)"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Mohammed.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Mohammed.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Unknown author Unknown author",
+     "datum": "1436",
+     "datum_original": "1436",
+     "datum_fil": "2006-09-23 19:59:32",
+     "kredit": "\" Mi‘rajnama: The Book of the Prophet Muhammads Ascension \"",
+     "beskrivning": "Timuridic representation of Muhammad.",
+     "bredd": 227,
+     "hojd": 452,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/9/98/Mohammed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Miʿraǧ name (BNF Supplément turc 190)"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-seondeok",
+   "titel": "Drottning Seondeok",
+   "start": 606,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Tomb of Queen Seondeok 04.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Tomb_of_Queen_Seondeok_04.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Seefooddiet",
+     "datum": "2025-01-09 11:16:13",
+     "datum_original": "2025-01-09 11:16:13",
+     "datum_fil": "2025-01-10 09:42:13",
+     "kredit": "Own work",
+     "beskrivning": "선덕여왕릉 in Gyeongju",
+     "bredd": 4032,
+     "hojd": 3024,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Tomb_of_Queen_Seondeok_04.jpg/960px-Tomb_of_Queen_Seondeok_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Tomb of Queen Seondeok"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Tomb of Queen Seondeok 01.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Tomb_of_Queen_Seondeok_01.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Seefooddiet",
+     "datum": "2025-01-09 11:15:02",
+     "datum_original": "2025-01-09 11:15:02",
+     "datum_fil": "2025-01-10 09:42:09",
+     "kredit": "Own work",
+     "beskrivning": "선덕여왕릉 in Gyeongju",
+     "bredd": 4032,
+     "hojd": 3024,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Tomb_of_Queen_Seondeok_01.jpg/960px-Tomb_of_Queen_Seondeok_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Tomb of Queen Seondeok"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Tomb of Queen Seondeok 02.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Tomb_of_Queen_Seondeok_02.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Seefooddiet",
+     "datum": "2025-01-09 11:15:40",
+     "datum_original": "2025-01-09 11:15:40",
+     "datum_fil": "2025-01-10 09:42:01",
+     "kredit": "Own work",
+     "beskrivning": "선덕여왕릉 in Gyeongju",
+     "bredd": 4032,
+     "hojd": 3024,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Tomb_of_Queen_Seondeok_02.jpg/960px-Tomb_of_Queen_Seondeok_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Tomb of Queen Seondeok"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-seondeok__Tomb_of_Queen_Seondeok_02.jpg"
+    },
+    {
+     "fil": "File:Tomb of Queen Seondeok 03.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Tomb_of_Queen_Seondeok_03.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Seefooddiet",
+     "datum": "2025-01-09 11:15:53",
+     "datum_original": "2025-01-09 11:15:53",
+     "datum_fil": "2025-01-10 09:42:02",
+     "kredit": "Own work",
+     "beskrivning": "선덕여왕릉 in Gyeongju",
+     "bredd": 4032,
+     "hojd": 3024,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Tomb_of_Queen_Seondeok_03.jpg/960px-Tomb_of_Queen_Seondeok_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Tomb of Queen Seondeok"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-seondeok__Tomb_of_Queen_Seondeok_03.jpg"
+    },
+    {
+     "fil": "File:Tombe de la reine Seondeok.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Tombe_de_la_reine_Seondeok.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Thelesyl",
+     "datum": "2018-05-12",
+     "datum_original": "2018-05-12",
+     "datum_fil": "2024-05-04 09:32:48",
+     "kredit": "Own work",
+     "beskrivning": "Tombe de la reine Seondeok située à Gyeongju, Corée du Sud",
+     "bredd": 6016,
+     "hojd": 4000,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Tombe_de_la_reine_Seondeok.jpg/960px-Tombe_de_la_reine_Seondeok.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Tomb of Queen Seondeok"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ],
+   "soktext": "Queen Seondeok Gyeongju",
+   "anmarkningar": [
+    "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+   ]
+  },
+  {
+   "id": "person-aisha",
+   "titel": "Aisha",
+   "start": 614,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:New York Public Library, Spencer Collection Turk. MS. 3 Siyar-i Nabî fol. 115r Khawlah bint Hakim asks Muhammad to marry Aisha.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:New_York_Public_Library,_Spencer_Collection_Turk._MS._3_Siyar-i_Nab%C3%AE_fol._115r_Khawlah_bint_Hakim_asks_Muhammad_to_marry_Aisha.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Unknown author Unknown author",
+     "datum": "1595",
+     "datum_original": "1595",
+     "datum_fil": "2025-08-07 16:42:52",
+     "kredit": "https://digitalcollections.nypl.org/items/cff0bdb0-d434-012f-fdaa-58d385a7bbd0?canvasIndex=235",
+     "beskrivning": "Islamic miniature of Khawlah bint Hakim asking Muhammad to marry Aisha",
+     "bredd": 3203,
+     "hojd": 3644,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/New_York_Public_Library%2C_Spencer_Collection_Turk._MS._3_Siyar-i_Nab%C3%AE_fol._115r_Khawlah_bint_Hakim_asks_Muhammad_to_marry_Aisha.jpg/960px-New_York_Public_Library%2C_Spencer_Collection_Turk._MS._3_Siyar-i_Nab%C3%AE_fol._115r_Khawlah_bint_Hakim_asks_Muhammad_to_marry_Aisha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Aisha",
+      "Muhammad in miniatures"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-wu-zetian",
+   "titel": "Wu Zetian",
+   "start": 624,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:唐后行從圖 (局部) - 武則天.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:%E5%94%90%E5%90%8E%E8%A1%8C%E5%BE%9E%E5%9C%96_(%E5%B1%80%E9%83%A8)_-_%E6%AD%A6%E5%89%87%E5%A4%A9.png",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Likely to be Zhang Xuan (张萱)",
+     "datum": "Tang dynasty",
+     "datum_original": "Tang dynasty",
+     "datum_fil": "2023-10-18 11:15:51",
+     "kredit": "https://www.thepaper.cn/newsDetail_forward_6236329 https://www.sohu.com/a/391029246_684011",
+     "beskrivning": "Tang Empress' Travel painting in detail, depicting Wu Zetian and her attendants",
+     "bredd": 1080,
+     "hojd": 1912,
+     "mime": "image/png",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/%E5%94%90%E5%90%8E%E8%A1%8C%E5%BE%9E%E5%9C%96_%28%E5%B1%80%E9%83%A8%29_-_%E6%AD%A6%E5%89%87%E5%A4%A9.png/960px-%E5%94%90%E5%90%8E%E8%A1%8C%E5%BE%9E%E5%9C%96_%28%E5%B1%80%E9%83%A8%29_-_%E6%AD%A6%E5%89%87%E5%A4%A9.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Art of China",
+      "Empress Wu Ze Tian in art",
+      "Paintings from China",
+      "Tang Dynasty",
+      "Zhang Xuan (Tang dynasty)"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-arwa-al-sulayhi",
+   "titel": "Arwa al-Sulayhi",
+   "start": 1048,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Devout, Yemen (9849350914) (deJPG).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Devout,_Yemen_(9849350914)_(deJPG).jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 2.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+     "upphovsperson": "Photo: Rod Waddington from Kergunyah, Australia Edited by JayCubby and Crisco 1492",
+     "datum": "2013-09-21 16:49",
+     "datum_original": "2013-09-21 16:49",
+     "datum_fil": "2025-07-04 20:46:41",
+     "kredit": "File:Devout, Yemen (9849350914).jpg",
+     "beskrivning": "Devout, Yemen",
+     "bredd": 3823,
+     "hojd": 4912,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Devout%2C_Yemen_%289849350914%29_%28deJPG%29.jpg/960px-Devout%2C_Yemen_%289849350914%29_%28deJPG%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Interior of Queen Arwa mosque, Jibla",
+      "Islamic prayers in Yemen",
+      "Mosque interiors in Yemen",
+      "Queen Arwa Mosque in 2013"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-arwa-al-sulayhi__Devout,_Yemen_(9849350914)_(deJPG).jpg"
+    },
+    {
+     "fil": "File:Jibla, Mosque of Queen Arwa bint Ahmad al‑Sulayhi.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Jibla,_Mosque_of_Queen_Arwa_bint_Ahmad_al%E2%80%91Sulayhi.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY 4.0",
+     "licensklass": "cc-by",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by/4.0",
+     "upphovsperson": "Fuad Al-Qrize",
+     "datum": "2017-06-23",
+     "datum_original": "2017-06-23",
+     "datum_fil": "2026-08-18 22:34:58",
+     "kredit": "Jibla, Mosque of Queen Arwa bint Ahmad al‑Sulayhi",
+     "beskrivning": "Jibla, Mosque of Queen Arwa bint Ahmad al‑Sulayhi",
+     "bredd": 5184,
+     "hojd": 3456,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Jibla%2C_Mosque_of_Queen_Arwa_bint_Ahmad_al%E2%80%91Sulayhi.jpg/960px-Jibla%2C_Mosque_of_Queen_Arwa_bint_Ahmad_al%E2%80%91Sulayhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Fuad Al-Qrize in 2017",
+      "Ibb",
+      "Ibb Governorate",
+      "Jibla",
+      "Jibla, Yemen",
+      "Mosques in Jibla",
+      "Palaces in Yemen",
+      "Photographs by Fuad Al-Qrize",
+      "Queen Arwa's palace",
+      "Queen Arwa mosque, Jibla"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-arwa-al-sulayhi__Jibla,_Mosque_of_Queen_Arwa_bint_Ahmad_al_Sulayhi.jpg"
+    },
+    {
+     "fil": "File:Window and shelves at palace of Queen Arwa al-Sulayhi, Jibla, Yemen.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Window_and_shelves_at_palace_of_Queen_Arwa_al-Sulayhi,_Jibla,_Yemen.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 3.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+     "upphovsperson": "Mufaddalqn",
+     "datum": "2013-02-03 07:41:58",
+     "datum_original": "2013-02-03 07:41:58",
+     "datum_fil": "2014-03-17 13:10:54",
+     "kredit": "Own work",
+     "beskrivning": "window and shelves at palace of Queen Arwa al-Sulayhi,jibla, yemen",
+     "bredd": 2448,
+     "hojd": 3264,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Window_and_shelves_at_palace_of_Queen_Arwa_al-Sulayhi%2C_Jibla%2C_Yemen.jpg/960px-Window_and_shelves_at_palace_of_Queen_Arwa_al-Sulayhi%2C_Jibla%2C_Yemen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Queen Arwa's Palace in 2013"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Minerat seem from palace of Arwa al-Sulayhi, Jibla, Yemen.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Minerat_seem_from_palace_of_Arwa_al-Sulayhi,_Jibla,_Yemen.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 3.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+     "upphovsperson": "Mufaddalqn",
+     "datum": "2013-02-03 07:35:54",
+     "datum_original": "2013-02-03 07:35:54",
+     "datum_fil": "2014-03-17 13:10:52",
+     "kredit": "Own work",
+     "beskrivning": "Minerat seem from palace of Arwa al-Sulayhi,jibla, yemen",
+     "bredd": 2448,
+     "hojd": 3264,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Minerat_seem_from_palace_of_Arwa_al-Sulayhi%2C_Jibla%2C_Yemen.jpg/960px-Minerat_seem_from_palace_of_Arwa_al-Sulayhi%2C_Jibla%2C_Yemen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Minarets of Queen Arwa Mosque in 2013",
+      "Queen Arwa's Palace in 2013"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Arwa al-Sulayhi ,Masjid view.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Arwa_al-Sulayhi_,Masjid_view.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 3.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+     "upphovsperson": "Mufaddalqn",
+     "datum": "2013-02-03 07:13:37",
+     "datum_original": "2013-02-03 07:13:37",
+     "datum_fil": "2014-03-17 13:10:51",
+     "kredit": "Own work",
+     "beskrivning": "Arwa al-Sulayhi masjid view, at jibla",
+     "bredd": 3264,
+     "hojd": 2448,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Arwa_al-Sulayhi_%2CMasjid_view.jpg/960px-Arwa_al-Sulayhi_%2CMasjid_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Queen Arwa Mosque in 2013"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ],
+   "soktext": "Arwa al-Sulayhi Jibla",
+   "anmarkningar": [
+    "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+   ]
+  },
+  {
+   "id": "person-li-qingzhao",
+   "titel": "Li Qingzhao",
+   "start": 1084,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Li Qingzhao statue.JPG",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Li_Qingzhao_statue.JPG",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY 3.0",
+     "licensklass": "cc-by",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by/3.0",
+     "upphovsperson": "Gisling",
+     "datum": "2008-10",
+     "datum_original": "2008-10",
+     "datum_fil": "2008-11-12 15:18:35",
+     "kredit": "Own work",
+     "beskrivning": "Li Qingzhao statue in Li Qingzhao Memorial, Jinan \"Li Qingzhao 1084-1156\"",
+     "bredd": 1350,
+     "hojd": 1800,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Li_Qingzhao_statue.JPG/960px-Li_Qingzhao_statue.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Li Qingzhao Memorial Hall"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-shajar-al-durr",
+   "titel": "Shajar al-Durr",
+   "start": 1220,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Dinar sheger ed durr.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Dinar_sheger_ed_durr.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Stanley Lane Poole",
+     "datum": "1901",
+     "datum_original": "1901",
+     "datum_fil": "2009-04-14 12:56:40",
+     "kredit": "https://archive.org/details/historyofegypt034980mbp",
+     "beskrivning": "coin of Sheger de-durr Cairo 1250 British museum collection",
+     "bredd": 1024,
+     "hojd": 486,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Dinar_sheger_ed_durr.jpg/960px-Dinar_sheger_ed_durr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "1250 in Egypt",
+      "Coins of the Mamluk Sultanate (Cairo)",
+      "Gold dinar",
+      "Shajar al-Durr"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-anacaona",
+   "titel": "Anacaona",
+   "start": 1474,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:Vida y viajes de Cristóbal Colón-1852-Honores Tributados à la Reina Anacaona.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Vida_y_viajes_de_Crist%C3%B3bal_Col%C3%B3n-1852-Honores_Tributados_%C3%A0_la_Reina_Anacaona.png",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Vida y viajes de Cristóbal Colón / por Washington Irving. Madrid: Impr. de Gaspar y Roig, 1852",
+     "datum": "1852-01-01",
+     "datum_original": "1852-01-01",
+     "datum_fil": "2018-01-31 02:13:59",
+     "kredit": "http://cdigital.dgb.uanl.mx/la/1080012356/1080012356_029.pdf",
+     "beskrivning": "Honors to Queen Anacaona",
+     "bredd": 1575,
+     "hojd": 1123,
+     "mime": "image/png",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Vida_y_viajes_de_Crist%C3%B3bal_Col%C3%B3n-1852-Honores_Tributados_%C3%A0_la_Reina_Anacaona.png/960px-Vida_y_viajes_de_Crist%C3%B3bal_Col%C3%B3n-1852-Honores_Tributados_%C3%A0_la_Reina_Anacaona.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "1496 in the Caribbean",
+      "Anacaona",
+      "Vida y viajes de Cristobal Colón (1851)"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Vida y viajes de Cristobal Colón, 1851 Honores tributados a la Reina (3819533241).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Vida_y_viajes_de_Cristobal_Col%C3%B3n,_1851_Honores_tributados_a_la_Reina_(3819533241).jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Fondo Antiguo de la Biblioteca de la Universidad de Sevilla from Sevilla, España",
+     "datum": "2009-08-14 12:09",
+     "datum_original": "2009-08-14 12:09",
+     "datum_fil": "2022-09-18 16:48:26",
+     "kredit": "574023",
+     "beskrivning": "Honores tributados a la Reina",
+     "bredd": 2101,
+     "hojd": 1581,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vida_y_viajes_de_Cristobal_Col%C3%B3n%2C_1851_Honores_tributados_a_la_Reina_%283819533241%29.jpg/960px-Vida_y_viajes_de_Cristobal_Col%C3%B3n%2C_1851_Honores_tributados_a_la_Reina_%283819533241%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "1496 in the Caribbean",
+      "Anacaona",
+      "People in the history of Hispaniola",
+      "Taíno",
+      "Vida y viajes de Cristobal Colón (1851)"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-micaela-bastidas",
+   "titel": "Micaela Bastidas",
+   "start": 1744,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:Bastidas.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Bastidas.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Unknown author Unknown author",
+     "datum": "2013-07-12 16:37:23",
+     "datum_original": "2013-07-12 16:37:23",
+     "datum_fil": "2013-07-16 20:20:00",
+     "kredit": "Sesquicentenario de la Independencia del Perú 1821-1971",
+     "beskrivning": "Micaela Bastidas (1742-1781)",
+     "bredd": 383,
+     "hojd": 493,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Bastidas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Paintings of Micaela Bastidas"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-yaa-asantewaa",
+   "titel": "Yaa Asantewaa",
+   "start": 1840,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Ejisu Roundabout.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Ejisu_Roundabout.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Noahalorwu",
+     "datum": "2016-09-17 14:56:19",
+     "datum_original": "2016-09-17 14:56:19",
+     "datum_fil": "2016-09-29 10:49:17",
+     "kredit": "Own work",
+     "beskrivning": "Ejisu roundabout having Yaa Asantewaa's monument.",
+     "bredd": 6000,
+     "hojd": 3376,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Ejisu_Roundabout.jpg/960px-Ejisu_Roundabout.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Cultural heritage monuments in Ghana",
+      "Unidentified locations in Ghana",
+      "Yaa Asantewaa"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-gabriela-mistral",
+   "titel": "Gabriela Mistral",
+   "start": 1889,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:Gabriela Mistral 1945.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Gabriela_Mistral_1945.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Anna Riwkin-Brick",
+     "datum": "1945",
+     "datum_original": "1945",
+     "datum_fil": "2012-07-29 03:51:44",
+     "kredit": "http://nobelprize.org/nobel_prizes/literature/laureates/1945/mistral-bio.html",
+     "beskrivning": "Gabriela Mistral , Nobel laureate in Literature 1945",
+     "bredd": 280,
+     "hojd": 396,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/6/64/Gabriela_Mistral_1945.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Gabriela Mistral",
+      "Photographs by Anna Riwkin-Brick"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-whina-cooper",
+   "titel": "Whina Cooper",
+   "start": 1895,
+   "varldsdel": "Oceanien",
+   "kandidater": [
+    {
+     "fil": "File:Whina Cooper 1975 (facecrop).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Whina_Cooper_1975_(facecrop).jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Copyrighted free use",
+     "licensklass": null,
+     "licensstatus": "avvisad",
+     "licensadress": null,
+     "upphovsperson": "Christian Heinegg",
+     "datum": "Taken on 25 September 1975",
+     "datum_original": "Taken on 25 September 1975",
+     "datum_fil": "2026-08-03 01:16:48",
+     "kredit": "http://find.natlib.govt.nz/primo_library/libweb/action/dlDisplay.do?dscnt=0&vid=TF&dstmp=1279099208548&docId=nlnz_tapuhi1200316&fromLogin=true",
+     "beskrivning": "Whina Cooper addressing Maori Land March at Hamilton, 25 September 1975 Photographer: Christian Heinegg C F Heinegg Collection Reference number: 35mm-87529-13 Alexander Turnbull Library, Wellington, New Zealand",
+     "bredd": 194,
+     "hojd": 258,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Whina_Cooper_1975_%28facecrop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "1975 in New Zealand",
+      "1975 portrait photographs of women",
+      "79-year-old human females",
+      "Events in Hamilton, New Zealand",
+      "Females with rings",
+      "Māori cloaks",
+      "Old women with gray hair",
+      "Pink female clothing",
+      "Whina Cooper",
+      "Women wearing shawls"
+     ],
+     "smal": true,
+     "licens_skal": "licensen är inte tillåten (Copyrighted free use)",
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-umm-kulthum",
+   "titel": "Umm Kulthum",
+   "start": 1904,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Umm Kulthum as Fatimah.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Umm_Kulthum_as_Fatimah.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Production company",
+     "datum": "15 December 1947",
+     "datum_original": "15 December 1947",
+     "datum_fil": "2026-04-02 23:21:51",
+     "kredit": "https://m.imdb.com/title/tt0237233/mediaviewer/rm1088215554/",
+     "beskrivning": "Egyptian singer and actress Umm Kulthum in the 1947 film Fatimah",
+     "bredd": 316,
+     "hojd": 437,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/9/96/Umm_Kulthum_as_Fatimah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "1947 films",
+      "Umm Kulthum"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-benazir-bhutto",
+   "titel": "Benazir Bhutto",
+   "start": 1953,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Oliver Mark - Benazir Bhutto, Dubai 2006 (cropped).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Oliver_Mark_-_Benazir_Bhutto,_Dubai_2006_(cropped).jpg",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": null,
+     "datum": "2023-01-08 18:34:55",
+     "datum_original": null,
+     "datum_fil": "2023-01-08 18:34:55",
+     "kredit": "Oliver Mark",
+     "beskrivning": null,
+     "bredd": 1392,
+     "hojd": 1737,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Oliver_Mark_-_Benazir_Bhutto%2C_Dubai_2006_%28cropped%29.jpg/960px-Oliver_Mark_-_Benazir_Bhutto%2C_Dubai_2006_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "2006 black and white portrait photographs of women",
+      "21st-century black and white portrait photographs of sitting women at bust length",
+      "Benazir Bhutto in 2006",
+      "Female headgear in the 2000s",
+      "Women wearing headscarves in Pakistan"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ]
+  }
+ ]
+}
