@@ -32,7 +32,7 @@ test('utan fokus finns ingen rad: underrubriken står kvar', () => {
 test('raden har märken i ordningen läge, vy, tidsfönster och kategorier, och ingen återställningsknapp (#4363)', () => {
   const model = justNuModel(base, textFor('sv'));
   assert.deepEqual(model.chips.map(c => c.id), ['focus', 'view', 'window', 'categories']);
-  assert.equal(model.chips[0].text, 'Tema: Himlen');
+  assert.equal(model.chips[0].text, 'Ämne: Himlen');
   assert.equal(model.chips[1].text, 'Visste du?');
   assert.equal(model.chips[2].text, 'Visar ±83 år runt 1325');
   assert.equal(model.chips[3].text, 'Alla kategorier');
@@ -72,7 +72,7 @@ test('temat och platsen säger att kategorierna inte gäller medan man följer d
 test('varje fokustyp har ett ord i märket, och märket säger typen och namnet', () => {
   assert.deepEqual(Object.keys(KIND_KEYS).sort(), [...FOCUS_TYPES].sort(), 'en ny fokustyp i js/state.js behöver ett ord i KIND_KEYS');
   const sv = textFor('sv');
-  const ord = { war: 'Krig', empire: 'Stat', religion: 'Religion', route: 'Resa', theme: 'Tema', place: 'Plats' };
+  const ord = { war: 'Krig', empire: 'Stat', religion: 'Religion', route: 'Resa', theme: 'Ämne', place: 'Plats' };
   for (const type of FOCUS_TYPES) assert.equal(justNuModel({ ...base, focus: { type, name: 'Namn' } }, sv).chips[0].text, `${ord[type]}: Namn`);
 });
 

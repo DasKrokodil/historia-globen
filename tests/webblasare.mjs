@@ -3533,7 +3533,7 @@ async function run(browser, vp) {
       // (#5150); varje träffad temarad ska säga "Ämne: …", både för hela gruppen och för ett temas namn.
       for (const fraga of ['tema', 'filosofi', 'himlen', 'musik']) {
         await tp.fill('#focus-menu .focus-search', fraga);
-        await tp.waitForFunction(() => [...document.querySelectorAll('#focus-menu .focus-group')].filter(g => g.textContent.trim().startsWith('Teman')).some(g => [...g.querySelectorAll('.layer-note')].some(n => n.textContent.startsWith('Ämne: '))), null, { timeout: T.step })
+        await tp.waitForFunction(() => [...document.querySelectorAll('#focus-menu .focus-group')].filter(g => g.textContent.trim().startsWith('Ämnen')).some(g => [...g.querySelectorAll('.layer-note')].some(n => n.textContent.startsWith('Ämne: '))), null, { timeout: T.step })
           .catch(() => { throw new Error(`temat "${fraga}" saknar ämne i Sök`); });
       }
       // Omladdning: ämnet ur adressen (k= och l=) ger samma ämne i Spela ämne som i ämnesraden; kategorierna ensamma är Eget urval
@@ -11337,7 +11337,7 @@ async function run(browser, vp) {
       if (await tp.isHidden('#btn-panel') && await tp.isVisible('#more-toggle')) await tp.click('#more-toggle');
       await tp.click('#btn-panel');
       // Tomlägesmeningen står en gång i listan (inte dubblerad på underraden, #1862/#1886).
-      await tp.waitForFunction(() => /Inga händelser i temat.*Nästa:/.test(document.getElementById('event-list').textContent)
+      await tp.waitForFunction(() => /Inga händelser i ämnet.*Nästa:/.test(document.getElementById('event-list').textContent)
         && !document.getElementById('panel-sub').textContent.trim(), null, { timeout: T.step });
 
       // 7. Ett okänt tema i länken ger startläget och ett lugnt besked
@@ -11736,7 +11736,7 @@ async function run(browser, vp) {
       const grupp = await lp.evaluate(() => [...document.querySelectorAll('.menu-group[data-group="show"] .menu-group-body > *')].map(b => b.id).join(','));
       if (grupp !== 'btn-layers,btn-themes,btn-focus') throw new Error(`gruppen Visa har ${grupp}, väntade btn-layers,btn-themes,btn-focus`);
       const label = (await lp.textContent('#btn-themes')).trim();
-      if (label !== 'Teman') throw new Error(`knappen heter "${label}"`);
+      if (label !== 'Ämnen') throw new Error(`knappen heter "${label}"`);
 
       // 2. Kortlistan: ett kort per tema med namn, antal händelser och tidsspann (samma tal som i Sök och följ), inom fönstret
       await oppnaMenyval(lp, '#btn-themes');
@@ -11782,7 +11782,7 @@ async function run(browser, vp) {
       const startYear = /^Öppna första kapitlet \((.+)\)$/.exec(startText)?.[1];
       if (!startYear) throw new Error(`knappen Börja vid första händelsen saknas eller har fel text: "${startText}"`);
       if ((await lp.textContent('[data-scope-lines]')).trim() !== 'Visa alla linjer') throw new Error('växeln heter inte Visa alla linjer när temats linjer visas');
-      if (!/Temats linjer syns i full styrka/.test(await lp.textContent('[data-scope-note]'))) throw new Error('raden om linjerna säger inte att temats linjer syns i full styrka');
+      if (!/Ämnets linjer syns i full styrka/.test(await lp.textContent('[data-scope-note]'))) throw new Error('raden om linjerna säger inte att temats linjer syns i full styrka');
       for (const sel of ['[data-scope-text]', '[data-scope-start]', '[data-scope-lines]']) if (/\b(theme|top|focus)\.[a-z]+/i.test(await lp.textContent(sel))) throw new Error(`en rå textnyckel syns i ${sel}`);
       // #3467: valet i menyn flyttade året till temats första händelse, och raden under årtalet ger vägen tillbaka till året linjerna provas i
       await lp.waitForSelector('#jump-back', { state: 'visible', timeout: T.step });
@@ -11816,7 +11816,7 @@ async function run(browser, vp) {
       if (await lp.evaluate(() => document.querySelector('[data-scope-layers]').open)) throw new Error('Kartlager är inte hopfälld');
       await lp.evaluate(() => { document.querySelector('[data-scope-layers]').open = true; });
       await lp.click('[data-scope-lines]');
-      await lp.waitForFunction(() => document.querySelector('[data-scope-lines]').textContent.trim() === 'Visa temats linjer', null, { timeout: T.step });
+      await lp.waitForFunction(() => document.querySelector('[data-scope-lines]').textContent.trim() === 'Visa ämnets linjer', null, { timeout: T.step });
       st = await state();
       if (st.emphasis !== null || st.active.some(a => a.dim)) throw new Error('Visa alla linjer tar inte tillbaka alla linjer');
       if (!/Alla linjer syns i full styrka/.test(await lp.textContent('[data-scope-note]'))) throw new Error('raden om linjerna följer inte växeln');
@@ -11985,7 +11985,7 @@ async function run(browser, vp) {
       await lp.click('#theme-list [data-key="theme:teknik"]');
       await lp.waitForSelector('#detail [data-scope-start]', { state: 'visible', timeout: T.step });
       const label = (await lp.textContent('#focus-facts')).trim();
-      if (label !== 'Om temat') throw new Error(`knappen heter "${label}", väntade "Om temat"`);
+      if (label !== 'Om ämnet') throw new Error(`knappen heter "${label}", väntade "Om temat"`);
       // Stäng kortet; märket i Just nu öppnar det igen
       await lp.evaluate(() => document.querySelector('#detail [data-close]')?.click());
       await lp.waitForFunction(() => document.getElementById('detail').hidden, null, { timeout: T.step });
@@ -12204,7 +12204,7 @@ async function run(browser, vp) {
         await lp.waitForSelector('#theme-explain', { state: 'visible', timeout: T.step });
         if (await lp.getAttribute('#theme-menu .explain-btn', 'aria-expanded') !== 'true') throw new Error('aria-expanded blev inte true när förklaringen öppnades');
         const note = (await lp.textContent('#theme-menu [data-i18n="theme.jumpNote"]'))?.trim() ?? '';
-        if (!/^Temat börjar vid sin första händelse\. Du kan hoppa tillbaka/.test(note) || !(await lp.isVisible('#theme-menu [data-i18n="theme.jumpNote"]'))) throw new Error(`förvarningen i Teman saknas eller säger "${note}"`);
+        if (!/^Ämnet börjar vid sin första händelse\. Du kan hoppa tillbaka/.test(note) || !(await lp.isVisible('#theme-menu [data-i18n="theme.jumpNote"]'))) throw new Error(`förvarningen i Teman saknas eller säger "${note}"`);
         await lp.click(`#theme-list [data-key="theme:${theme.id}"]`);
         await lp.waitForSelector('#jump-back', { state: 'visible', timeout: T.step });
       };
@@ -12245,7 +12245,7 @@ async function run(browser, vp) {
       await lp.waitForSelector('#religion-legend [data-choose-layers]', { state: 'visible', timeout: T.step })
         .catch(() => { throw new Error('Välj lager syns inte i rutan Lager medan du följer'); });
       const legendText = (await lp.textContent('#religion-legend [data-theme-layers]')).replace(/\s+/g, ' ').trim();
-      if (!/^Temat visar: .*Linjer.*\. Välj lager När du avslutar temat blir lagren och kartans läge som innan\.$/.test(legendText) || /Stater och områden/.test(legendText)) throw new Error(`rutan säger "${legendText}"`);
+      if (!/^Ämnet visar: .*Linjer.*\. Välj lager När du avslutar ämnet blir lagren och kartans läge som innan\.$/.test(legendText) || /Stater och områden/.test(legendText)) throw new Error(`rutan säger "${legendText}"`);
       if (/\b(legend|theme|jumpBack)\.[a-z]+/i.test(legendText + rowText + backText)) throw new Error('en rå textnyckel syns');
       await lp.click('#religion-legend [data-choose-layers]');
       await lp.waitForSelector('#layer-menu', { state: 'visible', timeout: T.step }).catch(() => { throw new Error('Välj lager öppnar inte Lager'); });
@@ -14444,7 +14444,7 @@ async function run(browser, vp) {
       const ids = sv.chips.map(c => c.id).join(',');
       if (!/^focus,(view,)?window,categories$/.test(ids)) throw new Error(`märkena: ${ids}`);
       const byId = Object.fromEntries(sv.chips.map(c => [c.id, c]));
-      if (byId.focus.text !== 'Tema: Himlen' || byId.focus.x !== 'Ta bort Tema: Himlen (tillbaka till hela tiden)') throw new Error(`temamärket: ${JSON.stringify(byId.focus)}`);
+      if (byId.focus.text !== 'Ämne: Himlen' || byId.focus.x !== 'Ta bort Ämne: Himlen (tillbaka till hela tiden)') throw new Error(`temamärket: ${JSON.stringify(byId.focus)}`);
       if (!/^Visar ±\d+ år runt .+$/.test(byId.window.text) || !/tidsfönstret/.test(byId.window.title) || !byId.window.sr.includes('tidsfönstret') || byId.window.x) {
         throw new Error(`tidsfönstret ska stå i klartext, med förklaring och utan ×: ${JSON.stringify(byId.window)}`);
       }
@@ -17816,7 +17816,7 @@ async function run(browser, vp) {
       await open('#y=1000&f=place:gronland', '.place-type');
       if (await label() !== 'Om platsen') throw new Error(`platskortet heter ${await label()}`);
       await open('#y=120&f=theme:testtema', '.story-label');
-      if (await label() !== 'Om temat') throw new Error(`temakortet heter ${await label()}`);
+      if (await label() !== 'Om ämnet') throw new Error(`temakortet heter ${await label()}`);
       // Engelska: kortet heter det på engelska, och språkbytet (applyStatic) som sätter fasta texter får inte ge tillbaka Om händelsen
       await tp.goto(`${BASE}?ny=kortnamn2&lang=en#y=1000&f=place:gronland`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
@@ -17828,7 +17828,7 @@ async function run(browser, vp) {
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await tp.waitForSelector('#detail .story-label', { state: 'visible', timeout: T.step });
       await tp.evaluate(async () => (await import('./js/i18n.js')).applyStatic());
-      if (await label() !== 'About the theme') throw new Error(`temakortet heter ${await label()} på engelska`);
+      if (await label() !== 'About the subject') throw new Error(`temakortet heter ${await label()} på engelska`);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return 'Om platsen och Om temat (About the place, About the theme), och namnet står kvar efter applyStatic()';
     } finally { await tctx.close(); }

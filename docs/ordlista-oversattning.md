@@ -1064,7 +1064,7 @@ Definitionerna står i [docs/produkt/13-ordlista.md](produkt/13-ordlista.md) ("L
 | stat | state | Staat | Estado | État | inget eget ord i gränssnittet |
 | nation | nation | Nation | nación | nation | inget eget ord i gränssnittet |
 | region (= världsdel) | continent | Kontinent | continente | continent | `region.<id>`, `hunt.progress`, `legend.continentNote` |
-| tema | theme | Thema | tema | thème | `theme.label`, `focus.tab.themes` |
+| tema (synligt ord sedan 2026-12-29: ämne) | subject (förut theme) | Bereich (förut Thema) | ámbito (förut tema) | domaine (förut thème) | `theme.label`, `focus.tab.themes` |
 | platsens karta (regionvy i koden) | Place map | Karte des Ortes | Mapa del lugar | Carte du lieu | `focus.placeMap`, `regionView.title` |
 | fliken "Nära en plats" (händelser nära en plats, #15; hette Vad hände här? till 2026-11-18, #1947, och dessförinnan Plats) | Near a place | In der Nähe eines Ortes | Cerca de un lugar | Près d’un lieu | `focus.tab.place` |
 | urvalsraden överst i Länder och landskap (#1261): "Ett urval: N land/länder. Fler kommer." (N räknas ur de laddade länderna; ingen siffra för alla länder, den saknar källa) | A selection: N country/countries. More to come. | Eine Auswahl: N Land/Länder. Weitere folgen. | Una selección: N país/países. Habrá más. | Une sélection : N pays. D’autres suivront. | `focus.places.sample` (ett och flera) Från #2491 står landskapen också i raden: "N länder och M landskap" (`focus.places.sampleRegions`): Countries and provinces → "N countries and M provinces", "N Länder und M Landschaften", "N países y M provincias históricas", "N pays et M provinces historiques" (ordlistans ord för landskap). |
@@ -1256,7 +1256,7 @@ I texter som besökaren ser heter kortet *Visste du?-kort* (inte *fun fact*); K�
 
 ## Ämne (#5055, provläget ?prova=amnen)
 
-Svenskans "ämne" är en grupp av kategorier (data/amnen.json). "Tema" betyder fortfarande de 22 handplockade temana i `data/teman.json`, så orden hålls isär även på de andra språken.
+**Ändrat 2026-12-29 (#5350 f, DasKrokodils ja):** gränssnittet har ett enda ord, "ämne", också för de 22 handplockade temana i `data/teman.json` (Sök, Meny, kort, Hjälp, Kom igång). I koden och datan heter de fortfarande teman (`theme.*`, `data/teman.json`); bara de synliga orden ändrades, inte strukturen. Svenskans "ämne" betyder alltså både en grupp av kategorier (data/amnen.json) och ett handplockat tema; på de andra språken gäller samma ord (engelska subject, tyska Bereich, spanska ámbito, franska domaine).
 
 | Svenska | Engelska | Tyska | Spanska | Franska | Nyckel |
 |---|---|---|---|---|---|
