@@ -85,6 +85,7 @@ export async function createAnimationer(app) {
   function synkaSteg() {
     const syns = !!nu && (lugn() || slut) && !nu.scen?.stilla && !slagvy() && nu.post.steps.length > 1;
     stegDet.classList.toggle('sr-only', !syns); stegDet.classList.toggle('animation-steg-syns', syns);
+    stegSum.tabIndex = syns ? 0 : -1; // dold lista: Tab ska inte landa på något osynligt (#5447)
     stegSum.textContent = ui('animation.stepsTitle');
     stegDet.open = !syns || !smalt.matches || innerHeight >= 720; // på en låg mobil ligger listan bakom en knapp
   }
