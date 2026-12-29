@@ -205,14 +205,14 @@
     <!-- Vad sidan är (#4182, S-22): en rad under titeln, bara på stor, hög skärm; döljs på mobil och iPad så att globen inte tappar plats -->
     <p class="brand-tag" data-i18n="brand.tagline">Dra i tiden och se vad som hände samtidigt i världen.</p>
     <div class="year-readout">
-      <button id="year-jump" data-human-only class="year-jump" type="button" aria-expanded="false" aria-controls="jump-pop" title="Hoppa till ett år" data-i18n-title="jump.title">
+      <button id="year-jump" data-human-only class="year-jump" type="button" aria-expanded="false" aria-controls="jump-pop" title="Skriv ett år eller datum och hoppa dit" data-i18n-title="jump.title">
         <span class="year-side" hidden data-i18n="compare.before">Före</span>
         <span id="year-big" class="year-big">1325</span>
         <span id="year-era" class="year-era"></span>
         <svg class="year-pen" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M11.2 2.3l2.5 2.5-8 8L2.5 13.5l.7-3.2z M9.8 3.7l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
       </button>
       <!-- Jämför två tider (#3485): det andra årtalet ("efter") och sidorna. Dolt tills jämförelsen börjar (js/ui/comparebar.js); öppnar samma Hoppa till år-ruta -->
-      <button id="year-jump-2" data-human-only class="year-jump year-jump-2" type="button" hidden aria-expanded="false" aria-controls="jump-pop" title="Hoppa till ett år" data-i18n-title="jump.title">
+      <button id="year-jump-2" data-human-only class="year-jump year-jump-2" type="button" hidden aria-expanded="false" aria-controls="jump-pop" title="Skriv ett år eller datum och hoppa dit" data-i18n-title="jump.title">
         <span class="year-side" hidden data-i18n="compare.after">Efter</span>
         <span id="year-big-2" class="year-big"></span>
         <span id="year-era-2" class="year-era"></span>
@@ -363,7 +363,7 @@
     <p id="lang-note" class="help-lang" data-i18n="lang.beta" hidden>Översättningen pågår. Händelser, berättelser och en del knappar visas än så länge på svenska.</p>
     <ol class="help-steps">
       <li><b data-i18n="help.s1">Dra globen</b> <span data-i18n="help.s1t">Snurra med fingret eller musen. Nyp eller scrolla för att zooma.</span></li>
-      <li><b data-i18n="help.s2">Byt år</b> <span data-i18n="help.s2t">Tryck på årtalet eller dra i tidslinjen.</span></li>
+      <li><b data-i18n="help.s2">Byt år</b> <span data-i18n="help.s2t">Tryck på årtalet (pennan) och skriv ett år eller datum, eller dra i tidslinjen.</span></li>
       <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök. Teman, urval av händelser som hör ihop, finns i Meny under Visa.</span></li>
     </ol>
     <!-- Hjälp i två nivåer (#3500): tre korta steg överst, resten hopfällt. Tangentbordsraderna (.help-kbd) syns bara med mus och tangentbord, inte på pekskärm. -->
@@ -384,7 +384,7 @@
     </details>
     <details id="help-timeline" class="help-marks">
       <summary data-i18n="help.moreTimeline">Mer om tidslinjen</summary>
-      <p class="help-more"><b data-i18n="help.s5">Två reglage</b> <span data-i18n="help.s5t">Tidslinjen har två reglage, och det som visas följer året. Knapparna ovanför reglaget, Före 3000 f.Kr. och 3000 f.Kr.–i dag, byter reglage. Ett drag stannar vid kanten, men stegknapparna, uppspelningen och Hoppa till ett år tar dig över gränsen.</span> <span class="help-kbd" data-i18n="help.s5k">Med tangentbordet tar piltangenterna dig också över gränsen, och Home och End går till reglagets ändar.</span></p>
+      <p class="help-more"><b data-i18n="help.s5">Två reglage</b> <span data-i18n="help.s5t">Tidslinjen har två reglage, och det som visas följer året. Knapparna ovanför reglaget, Före 3000 f.Kr. och 3000 f.Kr.–i dag, byter reglage. Ett drag stannar vid kanten, men stegknapparna, uppspelningen och Hoppa till ett år tar dig över gränsen. Snedstrecken // på tidslinjen visar var skalan byts.</span> <span class="help-kbd" data-i18n="help.s5k">Med tangentbordet tar piltangenterna dig också över gränsen, och Home och End går till reglagets ändar.</span></p>
           <p class="help-more"><b data-i18n="help.s6">Tonade markörer</b> <span data-i18n="help.s6t">De hände en tid före eller efter året: nära i tid men inte samtida. Samtidigt-listan visar hur många år det skiljer.</span></p>
     </details>
     <details id="help-glossary" class="help-marks">
@@ -1112,7 +1112,7 @@
       <span id="compare-bar-title" class="compare-title" data-i18n="compare.title">Jämför två tider</span>
       <label class="compare-label" for="compare-track"><span data-i18n="compare.after">Efter</span> <output id="compare-year-out" class="compare-year-out"></output></label>
       <!-- Mobilen (#3550): masthead har bara plats för huvudårtalet, så den andra tidens Hoppa till år-knapp ligger här (dold på dator, css) -->
-      <button id="compare-jump" class="chip-btn compare-jump" type="button" aria-expanded="false" aria-controls="jump-pop" title="Hoppa till ett år" data-i18n-title="jump.title"><span class="year-side" data-i18n="compare.after">Efter</span> <span id="compare-jump-year" class="compare-jump-year"></span></button>
+      <button id="compare-jump" class="chip-btn compare-jump" type="button" aria-expanded="false" aria-controls="jump-pop" title="Skriv ett år eller datum och hoppa dit" data-i18n-title="jump.title"><span class="year-side" data-i18n="compare.after">Efter</span> <span id="compare-jump-year" class="compare-jump-year"></span></button>
       <input id="compare-track" class="compare-track" type="range" min="0" max="1000" step="1" value="0" aria-label="Efter: år" data-i18n-aria-label="compare.trackLabel">
       <button id="compare-exit" class="chip-btn compare-exit" type="button" data-i18n="compare.exit">Lämna jämförelsen</button>
     </div>

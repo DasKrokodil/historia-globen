@@ -173,7 +173,7 @@
   "flat.out": "Zoom arrière",
   "flat.reset": "Réinitialiser la carte",
   "flat.world": "Monde entier",
-  "jump.title": "Aller à une année",
+  "jump.title": "Saisissez une année ou une date pour y aller",
   "jump.form": "Aller à une année ou une date",
   "jump.label": "Année ou date",
   "jump.placeholder": "1789 ou 14/07/1789",
@@ -220,7 +220,7 @@
   "help.s1": "Faites tourner le globe",
   "help.s1t": "Faites-le tourner avec le doigt ou la souris. Pincez ou défilez pour zoomer.",
   "help.s2": "Changez d’année",
-  "help.s2t": "Touchez l’année ou faites glisser la frise chronologique.",
+  "help.s2t": "Touchez l’année (le crayon) et saisissez une année ou une date, ou faites glisser la frise chronologique.",
   "help.s3": "Suivez un récit",
   "help.s3t": "Choisissez une guerre, un empire ou une religion sous Chercher. La liste Thèmes, des sélections d’événements liés, se trouve dans le Menu, sous Afficher.",
   "help.s4": "Lisez à propos d’un lieu",
@@ -233,7 +233,7 @@
   "help.lagerT": "Calques ouvre un menu : choisissez un préréglage en haut, ou activez et désactivez les calques un par un sous Plus d’options. Tout désactiver éteint tout, et Rétablir revient au préréglage de départ.",
   "help.lagerS": "Tout en bas, Que signifient les symboles ? explique les médailles, les points et les groupes sur la carte.",
   "help.s5": "Deux curseurs",
-  "help.s5t": "La frise a deux curseurs, et celui qui s’affiche suit l’année. Les boutons au-dessus du curseur, « Avant 3000 av. J.-C. » et « De 3000 av. J.-C. à aujourd’hui », changent de curseur. Quand vous faites glisser, le mouvement s’arrête au bord, mais les boutons de pas, la lecture et « Aller à une année » vous font franchir la limite.",
+  "help.s5t": "La frise a deux curseurs, et celui qui s’affiche suit l’année. Les boutons au-dessus du curseur, « Avant 3000 av. J.-C. » et « De 3000 av. J.-C. à aujourd’hui », changent de curseur. Quand vous faites glisser, le mouvement s’arrête au bord, mais les boutons de pas, la lecture et « Aller à une année » vous font franchir la limite. Les barres // sur la frise indiquent où l’échelle change.",
   "help.s6": "Marqueurs estompés",
   "help.s6t": "Ils ont eu lieu un certain temps avant ou après l’année : proches dans le temps, mais pas simultanés. La liste Au même moment indique combien d’années les séparent.",
   "help.s5k": "Au clavier, les touches fléchées vous font aussi franchir la limite, et Début et Fin vont aux extrémités du curseur.",
@@ -643,7 +643,7 @@
   "play.pausedKeyYear": "En pause à {label} : {title}",
   "play.keyYear": "année clé de l’empire",
   "play.pausedWarStart": "En pause : une guerre éclate",
-  "play.pausedFf": "En pause à une nouvelle carte « Le saviez-vous ? »",
+  "play.pausedFf": "En pause à une nouvelle carte « Le saviez-vous ? », pour que vous ayez le temps de lire",
   "play.autoIn": "Reprend toute seule dans {secs} secondes.",
   "play.countdown": "Reprise dans {secs} …",
   "focus.playHint": "Lire avance jusqu’à chaque événement et s’y arrête.",
@@ -698,10 +698,10 @@
   ],
   "time.windowYearsAsym": "{where} · {before} ans avant, {after} ans après",
   "time.windowNote": [
-    "Les marqueurs estompés ont eu lieu jusqu’à {n} an avant ou après. Ils ne sont pas simultanés, seulement proches dans le temps.",
-    "Les marqueurs estompés ont eu lieu jusqu’à {n} ans avant ou après. Ils ne sont pas simultanés, seulement proches dans le temps."
+    "Les marqueurs estompés sont proches dans le temps, pas simultanés : ils ont eu lieu jusqu’à {n} an avant ou après cette année.",
+    "Les marqueurs estompés sont proches dans le temps, pas simultanés : ils ont eu lieu jusqu’à {n} ans avant ou après cette année."
   ],
-  "time.windowNoteAsym": "Les marqueurs estompés ont eu lieu jusqu’à {before} ans avant ou {after} ans après. Ils ne sont pas simultanés, seulement proches dans le temps.",
+  "time.windowNoteAsym": "Les marqueurs estompés sont proches dans le temps, pas simultanés : ils ont eu lieu jusqu’à {before} ans avant ou {after} ans après cette année.",
   "time.followYears": [
     "Suivi : {name} · affiche {n} an avant et après",
     "Suivi : {name} · affiche {n} ans avant et après"
@@ -1081,7 +1081,7 @@
   "ff.kind.empire": "L’histoire de l’empire",
   "ff.kind.vanished": "L’histoire du pays",
   "ff.relation.together": "Au même moment",
-  "ff.relation.togetherApprox": "À peu près au même moment",
+  "ff.relation.togetherApprox": "Survenu à des dates proches",
   "ff.relation.near": [
     "Proches dans le temps : {n} an d’écart",
     "Proches dans le temps : {n} ans d’écart"
