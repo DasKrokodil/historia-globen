@@ -1,0 +1,50 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Entrance_of_Traders%27_Cave_(15482316960).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Entrance_of_Traders_Cave_(15482316960).jpg",
+   "bytes": 10143520,
+   "sha256": "74829bba7df3b5f652ac8cd5ec1d596bb29e8e2ad8524a800b37eecf8f7565e2",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Entrance_of_Traders%27_Cave_%2815482316960%29.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Traders%27_Cave_(15047167034).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Traders_Cave_(15047167034).jpg",
+   "bytes": 8603566,
+   "sha256": "a05a793b137c55373a39b4ce66cede2415a0b363436957d3beca36a0728c4acd",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Traders%27_Cave_%2815047167034%29.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Traders%27_Cave_(15047785403).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Traders_Cave_(15047785403).jpg",
+   "bytes": 8744052,
+   "sha256": "63bbe23f98eef8d63b35556281c2d5ab7a4b0703439cb76e5ba5ad03b6d928a6",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Traders%27_Cave_%2815047785403%29.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Traders%27_Cave_(15644211926).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Traders_Cave_(15644211926).jpg",
+   "bytes": 8307600,
+   "sha256": "1fe01bbbf04c23cd045053e29e3811f97258e12b972e5797e6292c08adae7a98",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Traders%27_Cave_%2815644211926%29.jpg",
+   "datum": "2026-12-29"
+  }
+ ],
+ "stoppad": null
+}
