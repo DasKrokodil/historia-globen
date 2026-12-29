@@ -270,6 +270,18 @@ Skriptet godkänner ingen bild. Agenten öppnar varje filsida, kontrollerar lice
 
 Figurerna (fältet `figure` i händelsen) får ett kort med bild överst. Händelser med figur som saknar riktig bild hittar skriptet själv, så du anger ingen lista. Det söker Commons som `--bildsok`, tar de två främsta kandidaterna per händelse (ur `data/utkast/bildkandidater/` där de redan finns), och hoppar över filer som redan ligger i `inkommande/` eller på grenarna `inkommande/*` på GitHub (skriptet hämtar bara deras `index.json`), så varningen 2026-12-14 om omhämtning gäller inte här. Kör från historia-globen-mappen:
 
+**Starta från telefonen (GitHub-appen, beslut 2026-12-29):** Actions, **Hämta allt kvar**, **Run workflow** (grenen `main`) och fyll i:
+
+| Fält | Värde |
+|---|---|
+| `lage` | `figurbilder` |
+| `namn` | `figurbilder-1` |
+| `urval` | tomt |
+| `adresser` | tomt |
+| `torr` | av (kryssa i den först om du vill se listan) |
+
+Flödet lägger resultatet på grenen `inkommande/figurbilder-1`. Hemifrån går det också, med samma läge:
+
 ```bash
 git pull
 python3 tools/hamta_lokalt.py --namn figurbilder-1 --figurbilder --push

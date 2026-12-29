@@ -2574,7 +2574,7 @@ def allt_kvar_main(argv, kor_steg=None, frag_gren=None):
 
 # ---------------------------------------------------------------- indata från arbetsflödet "Hämta allt kvar" (#4498)
 # Värdena kommer bara som miljövariabler (aldrig inklistrade i skalkod) och kontrolleras strikt innan något körs.
-INDATA_LAGEN = ('allt-kvar', 'artbilder', 'huvudstader', 'bildsok', 'bildkandidater', 'urls')
+INDATA_LAGEN = ('allt-kvar', 'artbilder', 'huvudstader', 'bildsok', 'bildkandidater', 'figurbilder', 'urls')
 INDATA_NAMN = re.compile(r'[a-z0-9åäö][a-z0-9åäö_\-]{0,59}')
 INDATA_IDLISTA = re.compile(r'[a-z0-9åäö][a-z0-9åäö_\-]*(?:,[a-z0-9åäö][a-z0-9åäö_\-]*)*')
 INDATA_REGIONER = ('Afrika', 'Amerika', 'Asien', 'Europa', 'Oceanien')
@@ -2627,7 +2627,7 @@ def tolka_indata(env, idag=None):
         if not INDATA_NAMN.fullmatch(namn) or sakert_filnamn(namn) != namn or namn in ('main', 'production'):
             raise ValueError(f'namnet {namn[:80]!r} går inte att använda: små bokstäver, siffror, - och _, högst 60 tecken, '
                              f'och inte main eller production')
-    if urval and lage in ('allt-kvar', 'artbilder', 'urls'):
+    if urval and lage in ('allt-kvar', 'artbilder', 'figurbilder', 'urls'):
         raise ValueError(f'urval används inte med läget {lage}: lämna fältet tomt')
     if lage == 'bildsok' and not INDATA_IDLISTA.fullmatch(urval):
         raise ValueError('läget bildsok behöver urval: ett tema, händelse-id åtskilda med komma (utan blanksteg) eller alla')
@@ -2651,6 +2651,8 @@ def indata_argv(i, urls_fil=None):
         argv += ['--bildsok', i['urval']]
     elif i['lage'] == 'bildkandidater':
         argv += ['--bildkandidater'] + (['--region', i['urval']] if i['urval'] else [])
+    elif i['lage'] == 'figurbilder':
+        argv += ['--figurbilder']
     else:
         argv += ['--urls', str(urls_fil), '--original', '--bara-wikimedia']
     return argv
@@ -2672,6 +2674,9 @@ def indata_visa(i, logg=print):
     elif i['lage'] == 'bildsok':
         handelser = bildsok_handelser(i['urval'])
         logg(f'{len(handelser)} händelser saknar bild och skulle sökas: {", ".join(h["id"] for h in handelser)}')
+    elif i['lage'] == 'figurbilder':
+        ids = figurhandelser()
+        logg(f'{len(ids)} händelser har en 3D-figur men saknar riktig bild och skulle sökas: {", ".join(ids)}')
     else:
         poster = bildkandidater(region=i['urval'] or None)
         for p in poster:
