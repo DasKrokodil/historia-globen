@@ -2509,7 +2509,7 @@
   "amnen.skiljer": "Les sources divergent",
   "amnen.andra": "Au même moment dans d’autres domaines : {namn}",
   "amnen.sok.annat": "Autre domaine : {namn}",
-  "amnen.sok.tema": "Domaine : {namn}",
+  "amnen.sok.tema": "Fait partie de : {namn}",
   "amnen.spela.start": "Lire le domaine",
   "amnen.spela.paus": "Pause",
   "amnen.spela.forts": "Continuer",

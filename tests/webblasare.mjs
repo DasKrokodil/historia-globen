@@ -3533,7 +3533,7 @@ async function run(browser, vp) {
       // (#5150); varje träffad temarad ska säga "Ämne: …", både för hela gruppen och för ett temas namn.
       for (const fraga of ['tema', 'filosofi', 'himlen', 'musik']) {
         await tp.fill('#focus-menu .focus-search', fraga);
-        await tp.waitForFunction(() => [...document.querySelectorAll('#focus-menu .focus-group')].filter(g => g.textContent.trim().startsWith('Ämnen')).some(g => [...g.querySelectorAll('.layer-note')].some(n => n.textContent.startsWith('Ämne: '))), null, { timeout: T.step })
+        await tp.waitForFunction(() => [...document.querySelectorAll('#focus-menu .focus-group')].filter(g => g.textContent.trim().startsWith('Ämnen')).some(g => [...g.querySelectorAll('.layer-note')].some(n => n.textContent.startsWith('Hör till: '))), null, { timeout: T.step })
           .catch(() => { throw new Error(`temat "${fraga}" saknar ämne i Sök`); });
       }
       // Omladdning: ämnet ur adressen (k= och l=) ger samma ämne i Spela ämne som i ämnesraden; kategorierna ensamma är Eget urval

@@ -2509,7 +2509,7 @@
   "amnen.skiljer": "The sources differ",
   "amnen.andra": "At the same time in other subjects: {namn}",
   "amnen.sok.annat": "Other subject: {namn}",
-  "amnen.sok.tema": "Subject: {namn}",
+  "amnen.sok.tema": "Belongs to: {namn}",
   "amnen.spela.start": "Play the subject",
   "amnen.spela.paus": "Pause",
   "amnen.spela.forts": "Continue",

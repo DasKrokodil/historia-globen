@@ -2509,7 +2509,7 @@
   "amnen.skiljer": "Las fuentes difieren",
   "amnen.andra": "Al mismo tiempo en otros ámbitos: {namn}",
   "amnen.sok.annat": "Otro ámbito: {namn}",
-  "amnen.sok.tema": "Ámbito: {namn}",
+  "amnen.sok.tema": "Pertenece a: {namn}",
   "amnen.spela.start": "Reproducir el ámbito",
   "amnen.spela.paus": "Pausar",
   "amnen.spela.forts": "Continuar",

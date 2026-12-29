@@ -2509,7 +2509,7 @@
   "amnen.skiljer": "Die Quellen weichen voneinander ab",
   "amnen.andra": "Gleichzeitig in anderen Bereichen: {namn}",
   "amnen.sok.annat": "Anderer Bereich: {namn}",
-  "amnen.sok.tema": "Bereich: {namn}",
+  "amnen.sok.tema": "Gehört zu: {namn}",
   "amnen.spela.start": "Bereich abspielen",
   "amnen.spela.paus": "Pause",
   "amnen.spela.forts": "Weiter",
