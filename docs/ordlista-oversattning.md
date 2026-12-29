@@ -93,7 +93,7 @@ Artigt tilltal i alla språk, så att tyska, spanska och franska är lika:
 | Nästa kort / Hoppa till {år} (Visste du?-kortet, #4355; Nästa ensamt är turens och Kom igångs steg) | Next card / Jump to {year} (de: *Nächste Karte* / *Zu {year} springen*) | Siguiente tarjeta / Ir a {year} | Carte suivante / Aller à {year} |
 | av (märket på Händelser-knappen när lagret är av, `panel.badgeOff` i `data/vyer.json`, #4345; kort, så att toppraden ryms i 1280 px) | off (de: *aus*) | no (inte *off*; *desactivado* och *apagado* bröt toppraden i 1280 px) | non (inte *off*; *désactivé*, *arrêt* och *éteint* bröt toppraden i 360-400 px) |
 | Spola tiden (växeln i fokusraden i ett tema, #3650; Spela hoppar annars mellan händelserna) | Fast-forward time | Avanzar el tiempo | Avance rapide du temps |
-| Om temat (knappen i fokusraden när ett tema följs, #3648; som Om platsen) | About the theme | Sobre el tema | À propos du thème |
+| Om ämnet (knappen i fokusraden när ett ämne följs, #3648; som Om platsen; hette Om temat till 2026-12-29, #5350) | About the subject (de: *Über den Bereich*) | Sobre el ámbito | À propos du domaine |
 | Läs mer | Read more | Leer más | Lire la suite |
 | Visa / Dölj | Show / Hide | Mostrar / Ocultar | Afficher / Masquer |
 | Ordna | Sort | Ordenar | Trier |
