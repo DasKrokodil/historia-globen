@@ -304,7 +304,8 @@ export function createFigurer(app, { bara = null } = {}) {
   stillaInfo.setAttribute('aria-expanded', 'false');
   // Hopfälld rad: en kort, hel mening (aldrig avklippt med "…", fynd 3 i granskningen 2026-12-28); utfälld rad: hela noten
   let stillaFull = ui('prova.figurer.still');
-  const stillaVisa = () => { const oppen = stillaInfo.classList.contains('oppen'); stillaInfo.textContent = oppen ? stillaFull : ui('prova.figurer.stillKort'); };
+  let stillaKort = ui('prova.figurer.stillKort');
+  const stillaVisa = () => { const oppen = stillaInfo.classList.contains('oppen'); stillaInfo.textContent = oppen ? stillaFull : stillaKort; };
   const vikUt = () => { const oppen = stillaInfo.classList.toggle('oppen'); stillaInfo.setAttribute('aria-expanded', String(oppen)); stillaVisa(); document.dispatchEvent(new Event('figurnot-andrad')); };
   stillaInfo.addEventListener('click', vikUt);
   // Ett tryck på kartan stänger den utfällda noten, så att den aldrig står kvar över klotet (DasKrokodils mobilprov 2026-12-28)
@@ -550,6 +551,7 @@ export function createFigurer(app, { bara = null } = {}) {
     const harPortratt = iBild.has('portrait'), andra = [...iBild].some(f => f !== 'portrait');
     const text = [(andra || !harPortratt) && ui('prova.figurer.still'), harPortratt && ui('prova.figurer.portrait'), typer.length && ui('prova.figurer.warrior', { names: typer.map(f => ui(`prova.figurer.type.${f}`)).join(', ') }), ise && ui('prova.figurer.ise')].filter(Boolean).join('. ');
     stillaFull = text;
+    stillaKort = ui(!andra && harPortratt ? 'prova.figurer.portraitKort' : 'prova.figurer.stillKort'); // bara porträtt i bild: raden kallar dem inte illustrationer
     stillaInfo.classList.toggle('har-krigare', typer.length > 0 || ise); // då viker Länder och landskap här, så att raden syns (css)
     stillaVisa();
     globe.canvas.dataset.stilla = String(punkter.length);

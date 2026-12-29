@@ -34289,6 +34289,23 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('Porträtt på globen (#5326): personer med fritt porträtt står som porträttfigurer, högst tre samtidigt', async () => {
+    const mobil = vp.width <= 760;
+    const { tp, tctx, errs } = await amnenSida(mobil ? { width: 400, height: 800 } : vp, '?prova=amnen&prova=figurer', '#y=1890&c=50,10,1.3', mobil ? { isMobile: true } : {});
+    try {
+      const ids = await tp.evaluate(async () => { const r = await (await fetch('data/events.json')).json(); return (Array.isArray(r) ? r : r.events).filter(e => e.figure === 'portrait').map(e => e.id); });
+      if (ids.length < 10) throw new Error(`bara ${ids.length} porträtt i datan`);
+      await tp.locator('#amne-knapp').click();
+      await tp.locator('#amne-ark [data-tema-rad="personer"]').click();
+      await tp.waitForFunction(() => /person-/.test(document.querySelector('canvas').dataset.stillaPunkter || ''), null, { timeout: 30000 });
+      const syns = (await tp.evaluate(() => document.querySelector('canvas').dataset.stillaPunkter)).split(' ').map(x => x.split(':')[0]);
+      const visade = syns.filter(id => ids.includes(id));
+      if (!visade.length) throw new Error(`inget porträtt syns bland ${syns.join(', ')}`);
+      if (visade.length > 3) throw new Error(`${visade.length} porträtt samtidigt: ${visade.join(', ')}`);
+      return `${visade.length} porträtt syns: ${visade.join(', ')}`;
+    } finally { await tctx.close(); }
+  });
+
   await check('Ämnesvyn (#4572): ett valt ämne tänder sitt område i Lager (Kultur: väsen och musik, Religion inget) utan att spara valet, och släpper det när ämnet byts', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
