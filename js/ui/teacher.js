@@ -3,6 +3,7 @@
 // Inga elevkonton behövs och inget sparas om eleverna. Kortet är samma slags kort som Hjälp (js/ui/help.js), och
 // anmäler sig som dialog i stängregistret (js/surfaces.js). Texterna står i index.html; bara lektionslistan byggs här,
 // ur turerna, så att den aldrig säger något annat än turernas data.
+import { setSpanText } from './nowrap.js';
 import { t } from '../model.js';
 import { ui, LANG } from '../i18n.js';
 import { Help } from './help.js';
@@ -74,8 +75,8 @@ export class TeacherGuide extends Help {
   row(tourData) {
     const li = document.createElement('li');
     li.className = 'teacher-lesson';
-    const name = document.createElement('span'); name.className = 'teacher-lesson-title'; name.textContent = t(tourData.title);
-    const meta = document.createElement('span'); meta.className = 'teacher-lesson-meta'; meta.textContent = this.app.tour.lessonMeta(tourData);
+    const name = document.createElement('span'); name.className = 'teacher-lesson-title'; setSpanText(name, t(tourData.title));
+    const meta = document.createElement('span'); meta.className = 'teacher-lesson-meta'; setSpanText(meta, this.app.tour.lessonMeta(tourData));
     const go = document.createElement('button');
     go.type = 'button'; go.className = 'tour-lesson-start teacher-lesson-start'; go.dataset.tour = tourData.id;
     go.textContent = ui('tour.lessonStart');

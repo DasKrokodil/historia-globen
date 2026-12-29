@@ -222,6 +222,7 @@ js/ui/lineage-sheet.js  släktträdet: Visa släktträd i ett rikes faktaruta ö
 js/ui/help.js         kort hjälp i tre steg för nya besökare (knappen Hjälp)
 js/ui/forget.js       knappen Glöm mina inställningar i Inställningar: tar bort allt sidan sparat i webbläsaren (#4244)
 js/ui/teacher.js      "För lärare" under Mer: lektioner, utskrift, quiz, jakt och knapp för presentationsläget (#1315)
+js/ui/nowrap.js       håller årtals- och årskursspann på samma rad (#5346)
 js/url-state.js       adressformatet för delbara länkar och Bakåt/Framåt (#501, #64)
 js/search-index.js    sökningens index och matchning (#570)
 js/theme-lines.js    ett temas linjer: themeRouteIds(routes, eventIds) ger id:n på de synliga linjer vars route.event hör till temats händelser; inget nytt fält i data (#3465)
