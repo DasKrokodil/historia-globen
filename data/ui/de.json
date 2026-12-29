@@ -2648,5 +2648,6 @@
   "amne.omradeMer": "Mehr zu {name}",
   "geo.recon.badge": "Rekonstruktion (Modell)",
   "geo.tour.picOpen": "größeres Bild öffnen",
-  "focus.places.folj": "Folgen"
+  "focus.places.folj": "Folgen",
+  "a11y.skip": "Zum Globus springen"
 }

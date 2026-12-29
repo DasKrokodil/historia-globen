@@ -71,7 +71,7 @@ export async function createAnimationer(app) {
 
   // ---------- Rutan med klockan, texten och knapparna ----------
   const ruta = document.createElement('section');
-  ruta.id = 'animation'; ruta.className = 'animation-ruta'; ruta.hidden = true;
+  ruta.id = 'animation'; ruta.setAttribute('role', 'dialog'); ruta.className = 'animation-ruta'; ruta.hidden = true;
   const rad = (typ, klass) => { const el = document.createElement(typ); el.className = klass; return el; };
   const klocka = rad('p', 'animation-klocka'), rubrik = rad('p', 'animation-text'), om = rad('p', 'animation-om'), knappar = rad('div', 'animation-knappar');
   const spela = rad('button', 'chip-btn animation-spela'), stang = rad('button', 'chip-btn');

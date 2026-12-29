@@ -2648,5 +2648,6 @@
   "amne.omradeMer": "En savoir plus sur {name}",
   "geo.recon.badge": "Reconstitution (modèle)",
   "geo.tour.picOpen": "ouvrir l’image agrandie",
-  "focus.places.folj": "Suivre"
+  "focus.places.folj": "Suivre",
+  "a11y.skip": "Aller au globe"
 }

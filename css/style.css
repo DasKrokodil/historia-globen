@@ -7293,3 +7293,7 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
   /* Ett kort som öppnas under ämnes-Följ ryms under radens knappar (raden är två knapprader hög; #5348) */
   body.prova-amnen:has(.amnen-spela.spelar-nu) #app:not(.touring) #detail.detail-card { max-height: calc(100dvh - var(--amnen-folj-botten, 0px) - var(--timebar-top, 104px) - 84px - 8px); }
 }
+
+/* Hoppa över-länk (#5346): syns först när den får fokus, och går till globen */
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 1000; padding: 10px 16px; background: var(--night); color: var(--parchment); border: 1px solid var(--brass); border-radius: 6px; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }

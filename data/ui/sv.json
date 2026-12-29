@@ -2524,5 +2524,6 @@
   "amne.omradeMer": "Mer om {name}",
   "geo.recon.badge": "Rekonstruktion (modell)",
   "geo.tour.picOpen": "öppna större bild",
-  "focus.places.folj": "Följ"
+  "focus.places.folj": "Följ",
+  "a11y.skip": "Hoppa till globen"
 }

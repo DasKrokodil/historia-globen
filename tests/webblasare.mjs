@@ -843,6 +843,35 @@ async function run(browser, vp) {
 
   // #1167: språket väljs med en knapp i översta raden (jordglob och kod), inte i Mer. Listan har språkens egna namn,
   // "beta" för ofärdiga översättningar, tangentbord och stängregistret (en öppnad lista stänger Lager och Meny).
+
+  // #5346 (designgenomgången 2026-12-29): Meny öppnas på första valet (För lärare), och Escape i För lärare återför fokus till Meny (förut hamnade det på Välj ett ämne)
+  await check('menyn samlar knapparna: Samtidigt, Turer, Meny och språk uppe, resten i fem grupper (#530, #4261): Meny öppnas på första valet och För lärare återför fokus till Meny (#5346)', async () => {
+    const act = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
+    if (await page.locator('#more-toggle').getAttribute('aria-expanded') === 'true') await page.keyboard.press('Escape');
+    await page.locator('#more-toggle').click();
+    await visible('#more-menu');
+    if (await act() !== 'btn-teacher') throw new Error(`Meny öppnades med fokus på ${await act()}, inte på första valet (För lärare)`);
+    await page.locator('#btn-teacher').click();
+    await visible('#teacher');
+    await page.keyboard.press('Escape');
+    await page.locator('#teacher').waitFor({ state: 'hidden', timeout: 3000 });
+    if (await act() !== 'more-toggle') throw new Error(`fokus efter Escape i För lärare ligger på ${await act()}, inte på Meny`);
+  });
+
+  // #5346: en huvudlandmärke (main) och en hoppa över-länk som går till globen
+  await check('menyn samlar knapparna: Samtidigt, Turer, Meny och språk uppe, resten i fem grupper (#530, #4261): main-landmärke och hoppa över-länk (#5346)', async () => {
+    if (await page.locator('main#app').count() !== 1) throw new Error('sidan har ingen main-landmärke');
+    const skip = page.locator('a.skip-link');
+    const text = (await skip.textContent()).trim();
+    if (!text || /^a11y\./.test(text)) throw new Error(`hoppa över-länken visar "${text}"`);
+    // Första fokuserbara elementet i dokumentet ska vara länken (Tab från sidans början landar där)
+    if (!await page.evaluate(() => document.querySelector('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])')?.classList.contains('skip-link'))) throw new Error('hoppa över-länken är inte första fokuserbara elementet');
+    await skip.focus();
+    const b = await skip.boundingBox();
+    if (!b || b.y < 0 || b.y + b.height > vp.height) throw new Error('hoppa över-länken syns inte när den har fokus');
+    await page.keyboard.press('Enter');
+    if (await page.evaluate(() => document.activeElement?.id) !== 'globe-canvas') throw new Error('hoppa över-länken flyttar inte fokus till globen');
+  });
   await check('mässing: bara knappar och aktiva lägen, rubriker, länkar och ramar i pergament (#5280 a)', async () => {
     const r = await page.evaluate(() => {
       const root = getComputedStyle(document.documentElement);
@@ -4379,6 +4408,7 @@ async function run(browser, vp) {
       if (await tp.locator('#animation').isVisible()) throw new Error('animationen startade av sig själv');
       await kort.click();
       await lage('playing');
+      if (await tp.locator('#animation').getAttribute('role') !== 'dialog' || !await tp.locator('#animation').getAttribute('aria-label')) throw new Error('animationsrutan saknar role=dialog och etikett (#5346)');
       if ((await spela.innerText()) !== 'Stoppa ögonblicket') throw new Error(`knappen heter ${await spela.innerText()}`);
       for (const k of [spela, stang]) { const b = await k.boundingBox(); if (b.height < 43.5) throw new Error(`en knapp är ${b.height} px hög`); }
       // Stoppa trycks direkt: på en långsam maskin hinner animationen annars ta slut, och då betyder samma knapp Spela om
