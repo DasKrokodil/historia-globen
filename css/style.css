@@ -402,7 +402,7 @@ body {
 .range-pop .range-x { z-index: 1; } /* krysset står fast överst när formuläret rullar (#3495); .panel-x ger sticky och float */
 .range-presets { margin-top: 8px; }
 .range-preset-group { margin-bottom: 10px; }
-.range-preset-head { margin: 0; font: 500 12px/1.3 var(--f-mono); color: var(--brass-light); }
+.range-preset-head { margin: 0; font: 500 12px/1.3 var(--f-body); color: var(--brass-light); }
 .range-preset-note { margin: 2px 0 6px; font: 400 12px/1.4 var(--f-body); color: var(--parchment-dim); }
 .range-preset-list { display: flex; flex-direction: column; gap: 6px; }
 .range-preset {
@@ -413,7 +413,7 @@ body {
 .range-preset:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 1px; }
 .range-preset:disabled { opacity: .5; cursor: not-allowed; }
 .range-preset-name { font: 500 13px/1.3 var(--f-body); }
-.range-preset-years { font: 400 11px/1.3 var(--f-mono); color: var(--parchment-dim); overflow-wrap: anywhere; }
+.range-preset-years { font: 400 12px/1.3 var(--f-body); color: var(--parchment-dim); overflow-wrap: anywhere; }
 .range-bar {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 4px 0 0; pointer-events: auto;
   font: 500 12px/1.4 var(--f-mono); color: var(--parchment); text-shadow: 0 1px 4px var(--night);
@@ -2660,7 +2660,7 @@ details.used-by summary:hover { color: var(--parchment); }
   display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
   margin: 0 auto 8px; width: fit-content; max-width: 100%;
   padding: 6px 8px 6px 14px;
-  font: 500 12px/1.3 var(--f-mono); color: var(--parchment);
+  font: 500 12px/1.3 var(--f-body); color: var(--parchment); /* #5350 b: hel mening i sans */
   background: color-mix(in srgb, var(--night-2) 94%, transparent);
   border: 1px solid var(--brass-deep); border-radius: 999px;
 }
@@ -2914,6 +2914,7 @@ details.used-by summary:hover { color: var(--parchment); }
 
 /* Provläget 3D-figurer (#4494) */
 .prova-figur-info[hidden], #prova-folj[hidden] { display: none; }
+.prova-note .prova-figur-info { font-family: var(--f-body); } /* #5350 b: meningen i sans */
 body:has(.prova-figur-info.har-krigare:not([hidden])) .places-here { display: none; } /* annars täcks raden om att figuren inte är en verklig person (#4695) */
 #prova-folj, #prova-resa { min-height: 32px; font: inherit; }
 #prova-resa[hidden] { display: none; }
@@ -3071,7 +3072,8 @@ body:has(.prova-figur-info.har-krigare:not([hidden])) .places-here { display: no
 .detail-fig img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--night-3); }
 .detail-fig.is-missing { margin-top: 6px; margin-bottom: 6px; }
 .fig-missing { margin: 0; padding: 8px 12px; background: var(--night-3); font: 400 12px/1.4 var(--f-mono); color: var(--card-dim); }
-.detail-fig figcaption { padding: 5px 12px 0; font: 400 12px/1.35 var(--f-mono); color: var(--card-dim); }
+.detail-fig figcaption { padding: 5px 12px 0; font: 400 12px/1.35 var(--f-body); color: var(--card-dim); } /* #5350 b: bildtexter i sans (kursiv för själva texten) */
+.detail .fig-caption, .detail .fig-caption-full, .detail .fig-credit { font-family: var(--f-body); }
 /* Bildtexten bryter över två rader i stället för att klippas med "…" (#4343, T-17); JS kortar vid en meningsgräns */
 .fig-caption { max-width: 100%; color: var(--card-ink); font-style: italic; overflow-wrap: anywhere; }
 .fig-caption-marker { color: var(--card-accent); font-style: normal; }
@@ -3372,7 +3374,7 @@ details[open] > summary .perspective-name::after { transform: rotate(-135deg); t
 .religion-legend li { display: flex; align-items: center; gap: 7px; padding: 1px 0; }
 .religion-legend em { font-style: normal; color: var(--parchment-dim); }
 .religion-legend .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; }
-.religion-legend .rl-note { display: flex; align-items: center; gap: 7px; margin: 5px 0 0; font: 400 12px/1.3 var(--f-mono); color: var(--parchment-dim); }
+.religion-legend .rl-note { display: flex; align-items: center; gap: 7px; margin: 5px 0 0; font: 400 12px/1.3 var(--f-body); color: var(--parchment-dim); }
 .religion-legend .rl-unsure { background: rgba(236, 223, 194, .25); border: 1px dashed var(--parchment-dim); box-sizing: border-box; }
 .religion-legend .rl-inherited { background: rgba(236, 223, 194, .15); border: 1px dotted var(--parchment-dim); box-sizing: border-box; }
 .religion-legend .rl-areas { margin-top: 2px; }
@@ -3392,7 +3394,7 @@ details[open] > summary .perspective-name::after { transform: rotate(-135deg); t
 .religion-legend .rl-image-text { display: block; margin: 3px 0 0; font: 400 12px/1.4 var(--f-body); color: var(--parchment-dim); }
 .religion-legend .rl-image-text .swatch { display: inline-block; vertical-align: -1px; }
 /* Historisk karta (#2694): kartans eget år i mässing, och kreditraden under inramningen */
-.religion-legend .rl-image-fixed { margin: 3px 0 0; font: 500 11.5px/1.35 var(--f-mono); color: var(--brass); }
+.religion-legend .rl-image-fixed { margin: 3px 0 0; font: 500 11.5px/1.35 var(--f-body); color: var(--brass); }
 .religion-legend .rl-image-credit { display: block; margin-top: 4px; }
 /* Flödets prick i teckenförklaringen (#399): som på kartan, en ljus prick med mörk kant */
 .religion-legend[data-low-right] { left: auto; right: var(--gut); } /* js/ui/legend.js: i låg liggande yta täcks källan annars av stegknapparna (#399) */
@@ -3450,7 +3452,7 @@ details[open] > summary .perspective-name::after { transform: rotate(-135deg); t
   margin: 2px 0 5px; padding: 5px 8px; border-left: 2px solid var(--brass-deep); background: var(--night-3);
   border-radius: 0 var(--r) var(--r) 0; font: 400 11.5px/1.38 var(--f-body); color: var(--parchment);
 }
-.religion-legend .rl-coverage { margin: 3px 0 2px; color: var(--brass); font: 600 12px/1.35 var(--f-mono); }
+.religion-legend .rl-coverage { margin: 3px 0 2px; color: var(--brass); font: 500 12px/1.35 var(--f-body); }
 .religion-legend .rl-coverage-note { display: block; margin-top: 0; }
 .religion-legend .rl-credit { display: block; }
 .religion-legend .rl-credit a { color: var(--brass); }
@@ -6872,7 +6874,7 @@ body.prova-amnen :is(#btn-events, #btn-layers, #btn-themes, #btn-tour, #btn-intr
   #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, [data-group="map"]) { display: none !important; }
 body.prova-amnen :is(#btn-events, #btn-themes, #btn-tour, #btn-intro, #btn-quote, #btn-share, #quote-strip, #borja-har, #track-ff,
   #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, [data-group="map"], .step[data-step]) { display: none !important; }
-body.prova-amnen .more-menu .menu-group-btn, body.prova-amnen .more-menu .menu-label { display: none !important; }
+body.prova-amnen .more-menu .menu-group-btn { display: none !important; }
 body.prova-amnen .more-menu .menu-group-body, body.prova-amnen .more-menu .menu-group-body[hidden] { display: flex !important; padding: 0; }
 body.prova-amnen .more-menu .menu-group { border-top: 0; margin: 0; }
 .amne-rad { position: absolute; z-index: var(--z-tidslinje); left: var(--gut); right: var(--gut-r); bottom: calc(var(--timebar-top, 104px) + 6px); display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
@@ -7333,6 +7335,52 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
   #detail.detail-card[data-event-id] .detail-src-line { display: block; margin: 2px 0 8px; font: 400 var(--fs-1, 12px)/1.4 var(--f-body); color: var(--card-dim); overflow-wrap: anywhere; }
   #detail.detail-card[data-event-id] .detail-src-line a { color: var(--card-link, var(--card-ink)); text-decoration: underline; display: inline-block; padding: 12px 0; margin: -12px 0; }
 }
+
+/* ===== Dialogfamiljen (#5350 c, beslut 2026-12-29) =====
+   En form för Om projektet, Hjälp, Inställningar, För lärare, Sök, Källor, Quiz, Dagens fråga, Introduktionen och ämnesarket: ram i dämpad kontrastlinje
+   (--control-line, ingen ny färg), rund 44 px stängknapp uppe till höger, rubrik i IM Fell 20 px, "Stäng" längst ned bara på mobil. Mässing är bara fokusring
+   (förut mässingsram på Quiz, Dagens fråga, Introduktion och ämnesark, grå ram på Källor, mässing vid hovring på krysset). */
+:root { --dialog-x: 44px; }
+.help-card, .sheet-inner, .intro-box, .quiz-box, .amne-ark { border-color: var(--control-line); }
+.help-card .help-title, .sheet-head h2, .amne-ark-rubrik { font-size: 20px; line-height: 1.2; }
+.help-card .help-head .panel-x, .sheet-head .panel-x, .intro-head .panel-x, .amne-ark-stang {
+  box-sizing: border-box; width: var(--dialog-x); height: var(--dialog-x); min-width: var(--dialog-x); min-height: var(--dialog-x); padding: 0; flex: none;
+  display: grid; place-items: center; font: 500 20px/1 var(--f-body); color: var(--parchment);
+  background: transparent; border: 1px solid var(--control-line); border-radius: 50%; box-shadow: none; cursor: pointer;
+}
+.help-card .help-head .panel-x::after, .sheet-head .panel-x::after, .intro-head .panel-x::after { content: none; }
+.help-card .help-head .panel-x:hover, .sheet-head .panel-x:hover, .intro-head .panel-x:hover, .amne-ark-stang:hover {
+  color: var(--parchment); background: var(--night-3); border-color: var(--control-line);
+}
+.help-card .help-head .panel-x:focus-visible, .sheet-head .panel-x:focus-visible, .intro-head .panel-x:focus-visible, .amne-ark-stang:focus-visible {
+  outline: 2px solid var(--brass); outline-offset: 2px;
+}
+.sheet-head .panel-x { position: static; float: none; margin: -6px -6px -6px 12px; }
+.intro-head .panel-x { margin-left: auto; } /* Dagens fråga har ingen framstegsrad: krysset låg uppe till vänster */
+.amne-ark-rubrik { margin-right: calc(var(--dialog-x) + 8px); min-height: var(--dialog-x); display: flex; align-items: center; }
+.amne-ark-stang { top: 8px; right: 8px; }
+.sheet-foot { display: none; }
+@media (max-width: 760px) {
+  .sheet-foot { display: block; padding: 8px 14px 12px 16px; border-top: 1px solid var(--line); background: var(--night-2); }
+  .sheet-foot .help-foot-close { width: 100%; min-height: 44px; box-sizing: border-box; justify-content: center; }
+}
+
+/* ===== Menyn i tre grupper (#5350 d, beslut 2026-12-29) =====
+   Visa, Om och Dela med liten etikett (12 px), samma 8 px mellan raderna överallt, utfälld Kartor med kontur och pil upp (inte fylld mässing som Meny)
+   och "Börja om från början" (förstör vyn) som en textlänk längst ned i stället för ännu ett piller. Knapparnas flytt görs i js/amnen-ark.js. */
+body.prova-amnen .more-menu .menu-label { display: block; padding: 0 4px 6px; font: 500 12px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--parchment-dim); }
+body.prova-amnen .more-menu .menu-group { margin: 0 0 14px; }
+body.prova-amnen .more-menu .menu-group-body { gap: 8px; }
+body.prova-amnen .more-menu .amne-kartor-lista { gap: 8px; margin-bottom: 8px; }
+body.prova-amnen .more-menu .amne-kartor-knapp[aria-expanded="true"] { background: transparent; color: var(--parchment); border-color: var(--parchment-dim); }
+body.prova-amnen .more-menu .menu-end { margin: 0; padding: 6px 0 8px; }
+body.prova-amnen .more-menu .menu-end > #btn-restart {
+  width: auto; min-height: 44px; padding: 0 4px; background: transparent; border: 0; border-radius: 6px; box-shadow: none;
+  color: var(--parchment-dim); font: 400 14px/1.3 var(--f-body); text-decoration: underline; text-underline-offset: 3px; justify-content: flex-start;
+}
+body.prova-amnen .more-menu .menu-end > #btn-restart:hover { color: var(--parchment); background: transparent; }
+body.prova-amnen .more-menu .menu-end > #btn-restart:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+body.prova-amnen .more-menu .menu-group[hidden] { display: none !important; }
 
 /* #5350 e: källans namn och länk direkt under brödtexten också på dator (förut bara i mobilens ark, #5344), i samma form som där */
 @media (min-width: 761px) {

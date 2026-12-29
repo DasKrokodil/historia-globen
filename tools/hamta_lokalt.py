@@ -34,6 +34,8 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
   --figurbilder bilder till alla händelser som har en 3D-figur (fältet figure) men saknar riktig bild (#5334), i ett kommando utan
                  lista: skriptet hittar händelserna själv, söker och hämtar som --bildsok, och hoppar dessutom över filer som redan
                  ligger på grenarna origin/inkommande/* (skriver ut hur många). Licens och motiv kontrolleras inte här
+  --licenskontroll LISTA  licens och metadata (bild_hamta.py --dry-run) för bilderna i data/utkast/hamta-kvar/<LISTA>.licens, som licens.json i
+                 omgångens mapp (#5334); ingen bild hämtas. För bilder vars kontroll stoppades av 429 i molnet
   --artikelbilder  tillägg till --figurbilder, --personbilder eller --bildsok (#5334): söker också bilderna i händelsens Wikipedia-artikel
                  (Wikidata-postens engelska sida, annars första träffen på titeln) och lägger dem till kandidaterna med samma
                  licensklassning. Händelser som redan sökts i artikeln hoppas över (--sok-om söker om). Väljer ingen bild
@@ -643,6 +645,55 @@ def artikelbilder_sok(handelser, rot=None, klient=None, logg=print, om=False, id
         if poster:
             bk.skriv(mapp, poster, 'artikelbilder')
     return nya
+
+
+# ---------------------------------------------------------------- licenskontroll av valda bilder i arbetsflödet (#5334)
+LICENSKONTROLL_MAPP = 'data/utkast/hamta-kvar'
+LICENSKONTROLL_FIL = 'licens.json'
+
+
+def licenskontroll_lista(namn, rot=None):
+    """Sökvägen till data/utkast/hamta-kvar/<namn>.licens: en rad per bild, `File:Namn.jpg<TAB>händelse-id` (formatet för bild_hamta.py --lista).
+    ValueError om namnet är ogiltigt eller filen saknas."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    if not INDATA_NAMN.fullmatch(namn or '') or sakert_filnamn(namn) != namn:
+        raise ValueError(f'ogiltigt listnamn {str(namn)[:60]!r}: små bokstäver, siffror, - och _')
+    fil = rot / LICENSKONTROLL_MAPP / f'{namn}.licens'
+    if not fil.is_file():
+        raise ValueError(f'listan {LICENSKONTROLL_MAPP}/{namn}.licens finns inte i repot')
+    return fil
+
+
+def licenskontroll_kor(lista, kor_hamta=None, tidstak=600, max_vanta=300):
+    """Kör tools/bild_hamta.py --dry-run --json på listan (bara metadata och licens, ingen bild hämtas, ingen Pillow behövs) och
+    returnerar listan av resultat. kor_hamta(argv) -> text är en krok för prov."""
+    argv = ['--lista', str(lista), '--dry-run', '--json', '--tidstak', str(tidstak), '--max-vanta', str(max_vanta)]
+    if kor_hamta is None:
+        def kor_hamta(argv):
+            r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'bild_hamta.py'), *argv],
+                               capture_output=True, text=True, check=False)
+            if not r.stdout.strip():
+                raise RuntimeError(f'bild_hamta.py gav inget svar: {r.stderr.strip()[-300:]}')
+            return r.stdout
+    return json.loads(kor_hamta(argv))
+
+
+def licenskontroll(lista, mapp, kor_hamta=None, logg=print, idag=None):
+    """Skriver mapp/licens.json med resultatet av licenskontrollen och en rapport per status. Returnerar (antal klara, antal ej hämtade).
+    Verktyget väljer ingen bild och bedömer inte motivet; en agent läser filen och läser in bilderna."""
+    resultat = licenskontroll_kor(lista, kor_hamta)
+    mapp = Path(mapp)
+    mapp.mkdir(parents=True, exist_ok=True)
+    d = {'schema': 'historia-globen/licenskontroll@1', 'datum': idag or date.today().isoformat(), 'lista': Path(lista).name,
+         'anmarkning': 'Metadata och licens enligt tools/bild_hamta.py --dry-run. FÖRSLAG: motivet och bildtexten bedöms av en agent. '
+                       'Status ej hämtad betyder att kontrollen stoppades (till exempel 429) och kan tas om.',
+         'resultat': resultat}
+    (mapp / LICENSKONTROLL_FIL).write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    antal = {}
+    for r in resultat:
+        antal[r['status']] = antal.get(r['status'], 0) + 1
+    logg(f'Licenskontroll av {len(resultat)} bilder: ' + ', '.join(f'{v} {k}' for k, v in sorted(antal.items())) + f'. Resultatet står i {mapp / LICENSKONTROLL_FIL}.')
+    return antal.get('klar', 0), antal.get('ej hämtad', 0)
 
 
 # ---------------------------------------------------------------- sök och hämta bilder i ett kommando (#2463–#2467)
@@ -2725,7 +2776,7 @@ def allt_kvar_main(argv, kor_steg=None, frag_gren=None):
 
 # ---------------------------------------------------------------- indata från arbetsflödet "Hämta allt kvar" (#4498)
 # Värdena kommer bara som miljövariabler (aldrig inklistrade i skalkod) och kontrolleras strikt innan något körs.
-INDATA_LAGEN = ('allt-kvar', 'artbilder', 'huvudstader', 'bildsok', 'bildkandidater', 'figurbilder', 'personbilder', 'artikelbilder', 'urls')
+INDATA_LAGEN = ('allt-kvar', 'artbilder', 'huvudstader', 'bildsok', 'bildkandidater', 'figurbilder', 'personbilder', 'artikelbilder', 'licenskontroll', 'urls')
 INDATA_NAMN = re.compile(r'[a-z0-9åäö][a-z0-9åäö_\-]{0,59}')
 INDATA_IDLISTA = re.compile(r'[a-z0-9åäö][a-z0-9åäö_\-]*(?:,[a-z0-9åäö][a-z0-9åäö_\-]*)*')
 INDATA_REGIONER = ('Afrika', 'Amerika', 'Asien', 'Europa', 'Oceanien')
@@ -2780,6 +2831,8 @@ def tolka_indata(env, idag=None):
                              f'och inte main eller production')
     if urval and lage in ('allt-kvar', 'artbilder', 'figurbilder', 'personbilder', 'artikelbilder', 'urls'):
         raise ValueError(f'urval används inte med läget {lage}: lämna fältet tomt')
+    if lage == 'licenskontroll' and not INDATA_NAMN.fullmatch(urval):
+        raise ValueError('läget licenskontroll behöver urval: namnet på listan i data/utkast/hamta-kvar/<namn>.licens (utan ändelse)')
     if lage == 'bildsok' and not INDATA_IDLISTA.fullmatch(urval):
         raise ValueError('läget bildsok behöver urval: ett tema, händelse-id åtskilda med komma (utan blanksteg) eller alla')
     if lage == 'huvudstader':
@@ -2808,6 +2861,8 @@ def indata_argv(i, urls_fil=None):
         argv += ['--personbilder']
     elif i['lage'] == 'artikelbilder':
         argv += ['--figurbilder', '--artikelbilder']
+    elif i['lage'] == 'licenskontroll':
+        argv += ['--licenskontroll', i['urval']]
     else:
         argv += ['--urls', str(urls_fil), '--original', '--bara-wikimedia']
     return argv
@@ -2832,6 +2887,9 @@ def indata_visa(i, logg=print):
     elif i['lage'] == 'figurbilder':
         ids = figurhandelser()
         logg(f'{len(ids)} händelser har en 3D-figur men saknar riktig bild och skulle sökas: {", ".join(ids)}')
+    elif i['lage'] == 'licenskontroll':
+        rader = [r for r in licenskontroll_lista(i['urval']).read_text(encoding='utf-8').splitlines() if r.strip() and not r.startswith('#')]
+        logg(f'{len(rader)} bilder skulle licenskontrolleras (bara metadata): {", ".join(r.split(chr(9))[0] for r in rader[:5])}…')
     elif i['lage'] == 'artikelbilder':
         ids = figurhandelser()
         logg(f'{len(ids)} händelser har en 3D-figur men saknar riktig bild; deras Wikipedia-artiklar skulle sökas efter bilder: {", ".join(ids)}')
@@ -3048,6 +3106,9 @@ def main(argv=None):
     ap.add_argument('--artikelbilder', action='store_true',
                     help='med --figurbilder, --personbilder eller --bildsok: söker dessutom bilderna i händelsens Wikipedia-artikel (#5334) och lägger dem '
                          'till kandidaterna; artikeln hämtas ur Wikidata-postens engelska sida, annars första träffen på titeln. Väljer ingen bild och kontrollerar ingen licens')
+    ap.add_argument('--licenskontroll', metavar='LISTA',
+                    help='kontrollerar licens och metadata (bild_hamta.py --dry-run) för bilderna i data/utkast/hamta-kvar/<LISTA>.licens och skriver '
+                         f'{LICENSKONTROLL_FIL} i omgångens mapp (#5334); hämtar ingen bild. Körs i arbetsflödet när en licenskontroll stoppats av 429')
     ap.add_argument('--artbilder', action='store_true',
                     help='kandidater till artkortens utseendebilder (#3728): söker och hämtar rekonstruktioner och skulpturer, men väljer inget')
     ap.add_argument('--per-art', type=int, default=ARTBILDER_PER_ART, help=f'med --artbilder: högst så många kandidater per art (standard {ARTBILDER_PER_ART})')
@@ -3095,6 +3156,26 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if not re.fullmatch(r'[\w\-]+', a.namn):
         ap.error('--namn får bara ha bokstäver, siffror, understreck och bindestreck')
+    if a.licenskontroll:
+        try:
+            lista = licenskontroll_lista(a.licenskontroll)
+        except ValueError as e:
+            ap.error(str(e))
+        if a.push:
+            try:
+                kontrollera_git_identitet(Path.cwd())
+            except RuntimeError as e:
+                print(f'\nKan inte använda --push än: {e}')
+                return 2
+        mapp = Path(a.ut) / a.namn
+        klara, ej = licenskontroll(lista, mapp)
+        if a.push:
+            try:
+                push(mapp, a.namn)
+            except RuntimeError as e:
+                print(f'\nKunde inte pusha automatiskt: {e}')
+                return 2
+        return 0 if not ej else 1
     etikett, grenrefs = a.bildsok, set()
     if a.artikelbilder and not (a.figurbilder or a.personbilder or a.bildsok):
         ap.error('--artikelbilder hör ihop med --figurbilder, --personbilder eller --bildsok')
