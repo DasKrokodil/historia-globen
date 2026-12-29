@@ -33958,6 +33958,55 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('Ämnes-Följ har samma kontrollrad som övriga Följ (#5348): Föregående, Pausa, Nästa och Lämna Följ, "Pausad" vid paus, Escape lämnar och en tur döljer Välj ett ämne', async () => {
+    const mobil = vp.width <= 760;
+    const { tp, tctx, errs } = await amnenSida(mobil ? { width: 400, height: 800 } : vp, '?prova=amnen', '#y=1066', mobil ? { isMobile: true } : {});
+    try {
+      await tp.locator('#amne-knapp').click();
+      await tp.locator('#amne-ark [data-amne="krig"]').click();
+      const bar = tp.locator('#amnen-spela');
+      await bar.waitFor({ state: 'visible', timeout: T.step });
+      const knapp = bar.locator('.amnen-spela-knapp'), rad = bar.locator('.amnen-spela-rad');
+      const fore = bar.locator('.amnen-spela-fore'), nasta = bar.locator('.amnen-spela-nasta'), lamna = bar.locator('.amnen-spela-lamna');
+      for (const [namn, l] of [['Föregående', fore], ['Nästa', nasta], ['Lämna Följ', lamna]]) if (await l.isVisible()) throw new Error(`${namn} syns före start (bara Spela och Från början ska finnas)`);
+      await knapp.click();
+      await tp.waitForFunction(() => /^Spelar .* · 1 av \d+$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
+      for (const [namn, l] of [['Föregående', fore], ['Pausa', knapp], ['Nästa', nasta], ['Lämna Följ', lamna]]) {
+        if (!(await l.isVisible())) throw new Error(`${namn} saknas i ämnes-Följ`);
+        const b = await l.boundingBox();
+        if (b.height < 43.5) throw new Error(`${namn} är ${b.height.toFixed(0)} px hög, minst 44`);
+      }
+      if ((await lamna.innerText()).trim() !== 'Lämna Följ') throw new Error(`Lämna heter "${await lamna.innerText()}"`);
+      if (await fore.getAttribute('aria-disabled') !== 'true') throw new Error('Föregående ska vara avstängd på första steget');
+      await knapp.click(); // Pausa
+      if (!/^Pausad: .* · 1 av \d+$/.test((await rad.innerText()).trim())) throw new Error(`statusraden säger "${(await rad.innerText()).trim()}" vid paus, väntade Pausad`);
+      await nasta.click();
+      if (!/ · 2 av \d+$/.test((await rad.innerText()).trim()) || !/^Pausad/.test((await rad.innerText()).trim())) throw new Error(`Nästa gav "${(await rad.innerText()).trim()}", väntade Pausad … 2 av`);
+      await fore.click();
+      if (!/ · 1 av \d+$/.test((await rad.innerText()).trim())) throw new Error(`Föregående gav "${(await rad.innerText()).trim()}"`);
+      // Escape: kortet stängs först, därefter lämnar nästa Escape Följ; Spela från året kommer tillbaka
+      for (let i = 0; i < 4 && await lamna.isVisible(); i++) { await tp.keyboard.press('Escape'); await tp.waitForTimeout(400); }
+      if (await lamna.isVisible()) throw new Error('Escape lämnar inte ämnes-Följ');
+      if (!/^Spela från/.test((await knapp.innerText()).trim())) throw new Error(`efter Lämna heter knappen "${await knapp.innerText()}", väntade Spela från …`);
+      // Lämna Följ med knappen
+      await knapp.click();
+      await lamna.waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(1200); // kortet för första steget glider in och är i vägen tills det har stannat
+      await lamna.click({ timeout: T.step });
+      if (await lamna.isVisible() || !/^Spela från/.test((await knapp.innerText()).trim())) throw new Error('Lämna Följ avslutade inte ämnes-Följ');
+      // En tur avslutar Följ och döljer Välj ett ämne medan den pågår
+      await knapp.click();
+      await lamna.waitFor({ state: 'visible', timeout: T.step });
+      await tp.evaluate(() => document.getElementById('app').classList.add('touring'));
+      await tp.waitForTimeout(300);
+      const under = await tp.evaluate(() => ({ rad: getComputedStyle(document.getElementById('amne-rad')).display, folj: getComputedStyle(document.getElementById('amnen-spela')).display }));
+      if (under.rad !== 'none' || under.folj !== 'none') throw new Error(`Välj ett ämne och ämnes-Följ ska döljas under en tur: ${JSON.stringify(under)}`);
+      await tp.evaluate(() => document.getElementById('app').classList.remove('touring'));
+      if (await lamna.isVisible()) throw new Error('ämnes-Följ ska ha avslutats när turen började');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+
   await check('Ämnesvyn (#4572): Religion har en pil till de enskilda religionerna, var och en med antal och egen Spela', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');

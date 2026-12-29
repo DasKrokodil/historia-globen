@@ -2515,6 +2515,7 @@
   "amnen.spela.om": "Play again",
   "amnen.spela.npm": "{n} of {m}",
   "amnen.spela.fran": "Playing {namn} from {year} · {n} of {m}",
+  "amnen.spela.pausad": "Paused: {namn} from {year} · {n} of {m}",
   "amnen.spela.borjar": "Starts from {year}",
   "amnen.spela.franBorjan": "From the beginning",
   "amnen.spela.franAr": "Play from {year}",

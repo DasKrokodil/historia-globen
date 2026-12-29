@@ -2515,6 +2515,7 @@
   "amnen.spela.om": "Reproducir de nuevo",
   "amnen.spela.npm": "{n} de {m}",
   "amnen.spela.fran": "Reproduciendo {namn} desde {year} · {n} de {m}",
+  "amnen.spela.pausad": "En pausa: {namn} desde {year} · {n} de {m}",
   "amnen.spela.borjar": "Empieza desde {year}",
   "amnen.spela.franBorjan": "Desde el principio",
   "amnen.spela.franAr": "Reproducir desde {year}",
