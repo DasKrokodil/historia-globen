@@ -29818,6 +29818,36 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await stangSida(tctx); }
   });
+  await check('Visste du?-kortet har ett kryss (#5350 h): minst 44 px, döljer kortet och fliken till nästa besök, spelknappen och Välj ett ämne ligger kvar', async () => {
+    const smal = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
+    try {
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); localStorage.removeItem('hg-ff-min'); } catch { /* utan lagring */ } });
+      await tp.goto(BASE);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#funfact:not([hidden]) #ff-close', { timeout: T.load });
+      const m = await tp.evaluate(() => {
+        const e = document.querySelector('#ff-close'); const b = e.getBoundingClientRect(); const f = document.querySelector('#funfact').getBoundingClientRect();
+        const hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+        return { w: b.width, h: b.height, hit: !!hit?.closest('#ff-close'), inne: b.right <= f.right + 1 && b.top >= f.top - 1, namn: e.getAttribute('aria-label') };
+      });
+      if (m.w < 44 || m.h < 44) throw new Error(`krysset är ${m.w}×${m.h} px, ska vara minst 44×44`);
+      if (!m.hit) throw new Error('något annat ligger över krysset');
+      if (!m.inne) throw new Error('krysset ligger utanför kortet');
+      if (!m.namn) throw new Error('krysset saknar namn');
+      await tp.waitForTimeout(1200); // bilderna i kortet laddas in och kortet sätter sig
+      const box = await tp.locator('#ff-close').boundingBox();
+      if (smal) await tp.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2); else await tp.click('#ff-close');
+      await tp.waitForSelector('#funfact', { state: 'hidden', timeout: T.step }).catch(async e => { throw new Error(`${e.message.split('\n')[0]}; kryss ${JSON.stringify(box)}, överst: ${await tp.evaluate(([x, y]) => { const t = document.elementFromPoint(x, y); return t ? (t.id || t.className || t.tagName) : null; }, [box.x + box.width / 2, box.y + box.height / 2])}`); });
+      const efter = await tp.evaluate(() => ({ flik: (document.querySelector('#ff-tab').getBoundingClientRect().width || 0) === 0, spela: (document.querySelector('#btn-play')?.getBoundingClientRect().width || 0) > 0, amne: (document.querySelector('.amne-knapp')?.getBoundingClientRect().width || 0) > 0 }));
+      if (!efter.flik) throw new Error('fliken Visste du? syns efter krysset: kortet ska vara dolt till nästa besök');
+      if (!efter.spela) throw new Error('spelknappen försvann');
+      if (!efter.amne) throw new Error('Välj ett ämne försvann');
+      await tp.reload(); await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#funfact:not([hidden])', { timeout: T.load }); // nästa besök: kortet är tillbaka
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await stangSida(tctx); }
+  });
   await check('ord och mikrotext (#3499): × heter Stäng, Nästa kort och Hoppa till, en väg ut ur Kom igång och betaraden stängs av en ruta, på fem språk (#4355, #4345)', async () => {
     const smal = vp.width <= 760;
     const sprak = JSON.parse(fs.readFileSync(new URL('../data/ui/sprak.json', import.meta.url), 'utf8')).languages;
