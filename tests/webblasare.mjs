@@ -849,6 +849,20 @@ async function run(browser, vp) {
     if (r.activeBg !== r.brass) throw new Error(`aktivt läge ska vara mässing, är ${r.activeBg}`);
     if (r.barBorder === 'rgb(156, 122, 60)') throw new Error('Följ-ramen är mässing');
   });
+  await check('årtal i löptext: siffror i Instrument Sans (Sifror) i stället för IM Fells gamla siffror, rubriker behåller IM Fell (#5280 b)', async () => {
+    const r = await page.evaluate(async () => {
+      const mk = cls => { const e = document.createElement('p'); e.className = cls; e.textContent = '2000 f.Kr.'; document.body.appendChild(e); return e; };
+      const lopp = ['ff-text', 'quote-original', 'resa-quote'].map(c => { const e = mk(c); const f = getComputedStyle(e).fontFamily; e.remove(); return [c, f]; });
+      const h = document.createElement('h3'); h.className = 'region-head'; document.body.appendChild(h); const head = getComputedStyle(h).fontFamily; h.remove();
+      await document.fonts.load('400 19px "Sifror"', '2000'); await document.fonts.ready;
+      const faces = [...document.fonts].filter(f => f.family.replace(/"/g, '') === 'Sifror').map(f => f.status);
+      return { lopp, head, faces, siffror: document.fonts.check('400 19px "Sifror"', '2000') };
+    });
+    const bad = r.lopp.filter(([, f]) => !/^"?Sifror"?,/.test(f)).map(([c, f]) => `${c}: ${f}`);
+    if (bad.length) throw new Error(`löptext utan Sifror först: ${bad.join('; ')}`);
+    if (!/IM Fell English/.test(r.head) || /Sifror/.test(r.head)) throw new Error(`rubriker ska behålla IM Fell: ${r.head}`);
+    if (!r.faces.includes('loaded')) throw new Error(`Sifror laddades inte: ${r.faces.join(',')}`);
+  });
   await check('språkknappen i översta raden (#1167)', async () => {
     const btn = page.locator('#btn-lang');
     await visible('#btn-lang');

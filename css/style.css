@@ -110,7 +110,7 @@
   --chap-auto-1: color-mix(in srgb, var(--brass) 48%, var(--night-2));
 
   --f-display: "IM Fell English", "Iowan Old Style", Georgia, serif;
-  --f-lopp: "Sifror", "Instrument Sans", "IM Fell English", "Iowan Old Style", Georgia, serif; /* löptext i IM Fell med lining-siffror (#5280 b) */
+  --f-lopp: "Sifror", "IM Fell English", "Iowan Old Style", Georgia, serif; /* löptext i IM Fell med lining-siffror (#5280 b) */
   --f-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
