@@ -300,7 +300,7 @@ export async function createAmnenArk(app) {
   timeline.addEventListener('change', ritaSnart);
   store.subscribe(({ type }) => { if (type === 'filters' || type === 'mode' || type === 'focus' || type === 'domain') ritaSnart(); });
 
-  const oppna = () => { timeline.pause(); if (!ark.open) ark.showModal(); knapp.setAttribute('aria-expanded', 'true'); (lista.querySelector('[aria-pressed="true"]') ?? lista.querySelector('.amne-val'))?.focus(); };
+  const oppna = () => { timeline.pause(); if (!ark.open) ark.showModal(); app.relift?.(); knapp.setAttribute('aria-expanded', 'true'); (lista.querySelector('[aria-pressed="true"]') ?? lista.querySelector('.amne-val'))?.focus(); };
   const stangArk = () => { if (ark.open) ark.close(); };
   ark.addEventListener('close', () => { knapp.setAttribute('aria-expanded', 'false'); knapp.focus({ preventScroll: true }); });
   ark.addEventListener('click', e => { if (e.target === ark) stangArk(); }); // ett tryck utanför
