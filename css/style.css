@@ -334,6 +334,10 @@ body {
   border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(0,0,0,.5);
 }
 .jump-pop[hidden] { display: none; }
+/* Lagerschema (#5341): rubrikblocket är ett eget lager (isolation) utan z-index, så årshoppets och intervallets rutor låg under Välj ett ämne, Visste du?-kortet och tidslinjen.
+   Medan en ruta är öppen får hela rubrikblocket sitt popover-lager (--z-poppa), över flytande knappar och kort men under dialogerna (--z-dialog). */
+.masthead:has(:is(#jump-pop, #range-pop):not([hidden])) { z-index: var(--z-poppa); }
+.jump-pop .jump-x { position: absolute; top: 6px; right: 6px; float: none; margin: 0; }
 .jump-label { display: block; margin-bottom: 8px; font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--parchment); }
 .jump-row { display: flex; gap: 6px; align-items: stretch; }
 .jump-input {
