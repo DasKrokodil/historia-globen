@@ -34895,6 +34895,11 @@ async function run(browser, vp) {
         const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
         if (real.length) throw new Error(real.join(' | '));
         out.push(`${w}×${h}: rutorna är oskymda, krysset stänger`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   await check('En fylld knapp per yta (#5343): Hoppa till år förväljer eran efter året och har bara Gå fylld, och spelknappen är kontur medan Fortsätt visas (400 × 800, 1280 × 800)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1280 × 800 px)';
     const out = [];
