@@ -7237,3 +7237,19 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
     justify-self: stretch; min-height: 44px; padding: 4px 6px; white-space: normal; overflow-wrap: anywhere; line-height: 1.15; text-align: center; }
   .app.app:not(.folj-plats):not(.region-view) #focus-bar.more-open #focus-exit { grid-column: 1 / -1; grid-row: 8; justify-self: stretch; min-height: 44px; margin-top: 4px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 var(--r) var(--r); background: transparent; color: var(--parchment-dim); }
 }
+
+/* Kapitelkortet äger Föregående, Spela och Nästa (#5332): medan kortet för ett kapitel i ett tema är öppet krymper Följ-fältet till en smal rad med titel,
+   status och Lämna Följ (alla andra knappar står kvar dolda, och kortets knappar anropar dem). Stängs kortet (×) kommer hela fältet tillbaka. */
+.app.app.focusing:has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar > :is(#focus-action, #focus-more, #focus-prev-event, #focus-next-event, #focus-scrub, #focus-facts,
+  #focus-region, #focus-origin, #focus-event-count, #focus-moved, #focus-play-hint, .pause-note) { display: none; }
+.theme-book-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 2px 0 6px; }
+.theme-book-nav .chip-btn { box-sizing: border-box; min-height: 44px; min-width: 0; padding: 4px 6px; white-space: normal; line-height: 1.15; text-align: center; justify-content: center; }
+.theme-book-nav .chip-btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+@media (max-width: 760px) and (min-height: 481px) {
+  .app.app.app:not(.folj-plats):not(.region-view):has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar { grid-template-columns: minmax(0, 1fr) auto auto; padding: 6px 12px; gap: 4px 10px; }
+  .app.app.app:not(.folj-plats):not(.region-view):has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar .focus-label { display: none; }
+  .app.app.app:not(.folj-plats):not(.region-view):has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar .focus-title { grid-column: 1; grid-row: 1; -webkit-line-clamp: 1; }
+  .app.app.app:not(.folj-plats):not(.region-view):has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar .focus-state { grid-column: 2; grid-row: 1; }
+  .app.app.app:not(.folj-plats):not(.region-view):has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar #focus-exit {
+    display: block; grid-column: 3; grid-row: 1; justify-self: end; margin: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r); background: transparent; color: var(--parchment); }
+}

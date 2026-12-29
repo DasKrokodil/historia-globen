@@ -3607,7 +3607,7 @@ async function run(browser, vp) {
         await tryck('#focus-next-event', 'Huxi');
         const huxi = await kamera();
         if (!nara(huxi, [28.9, 120])) throw new Error(`${motion}: Nästa gav ${huxi}, inte Huxi`);
-        await tryck('#focus-prev-event', 'Anderna');
+        await tryck('#detail [data-book-nav="prev"]', 'Anderna'); // kapitelkortet äger Föregående när det står öppet efter första Nästa (#5332)
         if (!nara(await kamera(), [-15.8, -69.3])) throw new Error(`${motion}: Föregående gav ${await kamera()}, inte Anderna`);
       }
       if (errs.length) throw new Error(errs.join(' | '));
@@ -11916,13 +11916,15 @@ async function run(browser, vp) {
       await lp.waitForFunction(n => document.getElementById('focus-event-count').textContent.includes(` ${n} `), 1, { timeout: T.step });
       const first = await read();
       if (!new RegExp(` 1 \\S+ ${evs.length}$`).test(first.count)) throw new Error(`n av Y: "${first.count}", väntade 1 av ${evs.length}`);
-      await lp.click('#focus-action');
+      await lp.click('#detail [data-book-nav="play"]'); // kapitelkortet står öppet och äger Spela (#5332)
       await lp.waitForFunction(n => document.getElementById('focus-event-count').textContent.includes(` ${n} `), 2, { timeout: T.step });
       // Nästa och Föregående
-      await lp.click('#focus-next-event');
+      // Kapitelkortet står öppet nu och äger Föregående och Nästa (#5332); Följ-fältets knappar är dolda tills kortet stängs
+      await lp.click('#detail [data-book-nav="next"]');
       await lp.waitForFunction(n => document.getElementById('focus-event-count').textContent.includes(` ${n} `), 3, { timeout: T.step });
-      await lp.click('#focus-prev-event');
+      await lp.click('#detail [data-book-nav="prev"]');
       await lp.waitForFunction(n => document.getElementById('focus-event-count').textContent.includes(` ${n} `), 2, { timeout: T.step });
+      await lp.click('#detail [data-close]');
       // Spola tiden: stegraden kommer tillbaka, och Spela hoppar inte längre
       await lp.click('#focus-scrub');
       const scrub = await read();
@@ -12009,18 +12011,10 @@ async function run(browser, vp) {
         if (Number(await lp.getAttribute('#track', 'aria-valuenow')) !== first.start) throw new Error('kapitelvalet visar inte händelsens exakta år');
         if (!(await lp.evaluate(() => document.activeElement === document.querySelector('#detail h3')))) throw new Error('kapitelrubriken får inte fokus vid ett val ur boken');
         if ((await lp.locator('#detail .detail-about').count()) !== 1) throw new Error('kapitlets källor och osäkerhet saknas');
-        await lp.locator('#focus-next-event').click();
-        if (narrow) {
-          // I smal skärm pausar Nästa vid stoppet och lämnar faktarutan stängd, som före temaboken (js/controllers/playback.js, showThemeStop):
-          // kapitlet öppnas ur Innehåll. Här kontrolleras att året flyttades och att Om temat öppnar Innehåll igen.
-          await lp.waitForFunction(v => Number(document.getElementById('track').getAttribute('aria-valuenow')) === v, bookEvents[1].start, { timeout: T.step });
-          if (await lp.locator('#detail').isVisible()) throw new Error(`${lang}: Nästa i smal skärm öppnade faktarutan, men stoppet ska bara pausa`);
-          await lp.locator('#focus-facts').click();
-        } else {
-          await lp.waitForFunction(id => document.getElementById('detail').dataset.eventId === id, bookEvents[1].id, { timeout: T.step });
-          if ((await lp.locator('[data-book-chapter]').innerText()).trim() !== label(2)) throw new Error('Nästa uppdaterar inte kapitelnumret');
-          await lp.locator('[data-book-contents]').click();
-        }
+        await lp.locator('[data-book-nav="next"]').click(); // kapitelkortet äger Nästa, också i smal skärm (#5332): kortet står kvar på nästa kapitel
+        await lp.waitForFunction(id => document.getElementById('detail').dataset.eventId === id, bookEvents[1].id, { timeout: T.step });
+        if ((await lp.locator('[data-book-chapter]').innerText()).trim() !== label(2)) throw new Error('Nästa uppdaterar inte kapitelnumret');
+        await lp.locator('[data-book-contents]').click();
         await lp.waitForSelector('#detail[data-book-page="contents"]', { timeout: T.step });
         if (await lp.locator(`[data-theme-event="${bookEvents[1].id}"][aria-current="true"]`).count() !== 1) throw new Error('Innehåll markerar inte det nyss lästa kapitlet');
         // En rad ur Innehåll flyttar både år och tangentbordsfokus.
@@ -14880,6 +14874,55 @@ async function run(browser, vp) {
       } finally { await tctx.close(); }
       if (errs?.length) throw new Error(errs.join('; '));
     }
+  });
+  await check('kapitelkortet äger Föregående, Spela och Nästa (#5332): Följ-fältet krymper till titel, status och Lämna Följ medan kortet står, och kortets kryss stänger bara kortet', async () => {
+    const [width, height] = vp.width > 760 ? [1280, 800] : [400, 800];
+    const { tp, tctx, errs } = await touchPage({ width, height }, width > 760 ? {} : { isMobile: true });
+    try {
+      await tp.goto(`${BASE}?ny=5332#y=-3400&f=theme:sprak-skrift`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('[data-scope-start]', { state: 'visible', timeout: T.step });
+      await tp.click('[data-scope-start]');
+      await tp.waitForSelector('#detail [data-book-nav="next"]', { state: 'visible', timeout: T.step });
+      const mat = () => tp.evaluate(() => {
+        const shown = el => el && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none';
+        const box = el => { const r = el.getBoundingClientRect(); return { h: r.height, w: r.width }; };
+        const bar = document.getElementById('focus-bar');
+        return { bar: shown(bar) ? box(bar) : null, visibleBar: [...bar.querySelectorAll('button')].filter(shown).map(b => b.id),
+          kapitel: document.querySelector('[data-book-chapter]')?.textContent ?? null,
+          nav: [...document.querySelectorAll('[data-book-nav]')].map(b => ({ k: b.dataset.bookNav, ...box(b), disabled: b.getAttribute('aria-disabled') === 'true', text: b.textContent.trim() })),
+          fokus: document.activeElement?.dataset?.bookNav ?? null, detailOpen: shown(document.getElementById('detail')) };
+      });
+      const a = await mat();
+      if (a.visibleBar.join() !== 'focus-exit') throw new Error(`Följ-fältet ska bara ha Lämna Följ medan kapitelkortet står, men visar: ${a.visibleBar.join(', ')}`);
+      if (a.bar.h > 72) throw new Error(`Följ-fältet är ${a.bar.h.toFixed(0)} px högt, ska vara en smal rad (högst 72)`);
+      if (a.nav.map(n => n.k).join() !== 'prev,play,next') throw new Error(`kortet ska ha Föregående, Spela och Nästa: ${a.nav.map(n => n.k).join()}`);
+      for (const n of a.nav) if (n.h < 43.5) throw new Error(`${n.k} i kortet är ${n.h.toFixed(0)} px hög, minst 44`);
+      if (!a.nav[0].disabled) throw new Error('Föregående ska vara avstängd i första kapitlet');
+      const f = /1/.test(a.kapitel) ? a.kapitel : (() => { throw new Error(`första kapitlet väntades: ${a.kapitel}`); })();
+      await tp.click('[data-book-nav="next"]');
+      await tp.waitForFunction(old => document.querySelector('[data-book-chapter]')?.textContent !== old, f, { timeout: T.step });
+      const b = await mat();
+      if (b.fokus !== 'next') throw new Error(`tangentbordsfokus ska stå kvar på Nästa efter byte av kapitel, men står på ${b.fokus}`);
+      if (b.nav[0].disabled) throw new Error('Föregående ska vara på i kapitel 2');
+      await tp.click('[data-book-nav="prev"]');
+      await tp.waitForFunction(old => document.querySelector('[data-book-chapter]')?.textContent === old, f, { timeout: T.step });
+      // Spela i kortet startar uppspelningen, och kortets knapp säger Pausa när tiden går
+      const year0 = await tp.evaluate(() => document.getElementById('year-big').textContent);
+      await tp.click('[data-book-nav="play"]');
+      await tp.waitForFunction(() => /pause|pausa|pausieren|pausar|pause/i.test(document.querySelector('[data-book-nav="play"]')?.textContent ?? '') || document.getElementById('focus-action')?.dataset.action === 'pause', null, { timeout: T.step });
+      const label = await tp.evaluate(() => ({ kort: document.querySelector('[data-book-nav="play"]')?.dataset.action, falt: document.getElementById('focus-action').dataset.action }));
+      if (label.kort !== label.falt) throw new Error(`kortets Spela/Pausa (${label.kort}) följer inte fältets (${label.falt})`);
+      void year0;
+      await tp.evaluate(() => document.getElementById('focus-action').click()); // paus
+      // Kryss: stänger kortet men lämnar inte temat, och hela fältet kommer tillbaka
+      await tp.click('#detail [data-close]');
+      await tp.waitForFunction(() => document.getElementById('detail').hidden, null, { timeout: T.step });
+      const c = await mat();
+      if (!c.bar) throw new Error('Följ-fältet försvann när kortet stängdes: kryss ska bara stänga kortet, inte lämna temat');
+      if (!c.visibleBar.includes('focus-action')) throw new Error(`hela Följ-fältet ska komma tillbaka när kortet stängs: ${c.visibleBar.join(', ')}`);
+    } finally { await tctx.close(); }
+    if (errs?.length) throw new Error(errs.join('; '));
   });
   await check('startskalet är nya sidan direkt: före js syns bara Samtidigt, Sök, Meny och Spela, inget gammalt skal (#5280 e)', async () => {
     const { tp, tctx, errs } = await touchPage();

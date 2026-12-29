@@ -189,7 +189,9 @@ export function createPlayback(app) {
     stopping = false;
     app.store.setSelected(hit.id);
     turnToThemeStop(hit, stepped);
-    panel.showDetail(hit, matchMedia('(min-width: 761px)').matches);
+    // Står kapitelkortet öppet äger det Föregående, Spela och Nästa (#5332): det följer med till nästa kapitel också i smal skärm, där stoppet annars bara pausar
+    const bookOpen = !$('detail').hidden && $('detail').dataset.bookPage === 'chapter';
+    panel.showDetail(hit, bookOpen || matchMedia('(min-width: 761px)').matches);
     // Som krigens och resornas stopp: faktarutans plats och raden "Nästa paus" (nästa i kön, aldrig stoppet man står på)
     $('app').classList.toggle('has-detail', !$('detail').hidden);
     showNextPause();
@@ -310,6 +312,7 @@ export function createPlayback(app) {
     setIconLabel(action, running ? 'pause' : (replayPlace || (!timeline.resumable && timeline.atEnd)) ? 'again' : 'play', label);
     action.setAttribute('aria-label', ui('play.focusActionLabel', { action: label }));
     $('focus-state').textContent = `${timeline.format(timeline.year)} · ${ui(running ? 'play.playing' : 'play.still')}`;
+    panel.syncBookNav?.(); // kapitelkortet visar samma Spela/Pausa (#5332)
   }
   /** Raden vid spelknappen när man följer ett krig (#244): vilka pauser som är på (valen i Lager) och
    *  "Spela klart", som syns så länge det finns något att hoppa över före slutet. I smal skärm står

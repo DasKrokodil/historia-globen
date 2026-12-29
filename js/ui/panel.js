@@ -1908,6 +1908,15 @@ export class Panel {
     for (const b of box.querySelectorAll('[data-show-route]')) b.addEventListener('click', () => this.onShowRoute?.(list.find(r => r.id === b.dataset.showRoute), b));
   }
 
+  /** Spela-knappen i kapitelkortet (#5332) får ikon, text och läge (Spela, Pausa, Fortsätt, Spela igen) från Följ-fältets knapp, som äger uppspelningen. */
+  syncBookNav() {
+    const play = this.detail.querySelector('[data-book-nav="play"]'), source = document.getElementById('focus-action');
+    if (!play || !source) return;
+    play.innerHTML = source.innerHTML;
+    play.dataset.action = source.dataset.action ?? 'play';
+    play.setAttribute('aria-label', source.getAttribute('aria-label') ?? source.textContent.trim());
+  }
+
   /** Faktarutan är ett eget kort (#112). show = false markerar händelsen utan att visa kortet. */
   showDetail(e, show = true) {
     this.selectedId = e?.id ?? null;
@@ -1925,6 +1934,7 @@ export class Panel {
     // En omritning för samma händelse (när detaljfilen har laddats) behåller öppna märkningar
     const same = this.detail.dataset.eventId === e.id;
     const keepChapterFocus = chapter && same && document.activeElement === this.detail.querySelector('h3');
+    const keepBookNav = chapter ? document.activeElement?.closest?.('[data-book-nav]')?.dataset.bookNav : null; // Föregående, Spela och Nästa i kortet behåller tangentbordsfokus när kortet ritas om
     const keepOpen = same ? [...this.detail.querySelectorAll('details.tag-mark[open]')].map(d => d.dataset.tag) : [];
     const keepNames = same ? [...this.detail.querySelectorAll('[data-name][open]')].map(d => d.dataset.name) : []; // Namnspåret (#558)
     const focusName = same ? document.activeElement?.closest?.('[data-name]')?.dataset.name : undefined;
@@ -1960,6 +1970,11 @@ export class Panel {
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       ${chapter ? `<div class="theme-book-chapter"><span data-book-chapter>${esc(chapterLabel)}</span><button type="button" class="link-btn" data-book-contents>${esc(ui('theme.book.contents'))}</button></div>` : ''}
+      ${chapter ? `<div class="theme-book-nav" role="group" aria-label="${esc(ui('theme.book.nav'))}">
+        <button type="button" class="chip-btn" data-book-nav="prev" aria-label="${esc(ui('theme.book.prevLabel'))}"${chapter.n <= 1 ? ' aria-disabled="true"' : ''}>${esc(ui('focus.prevShort'))}</button>
+        <button type="button" class="chip-btn focus-action" data-book-nav="play"></button>
+        <button type="button" class="chip-btn" data-book-nav="next" aria-label="${esc(ui('theme.book.nextLabel'))}"${chapter.n >= chapter.total ? ' aria-disabled="true"' : ''}>${esc(ui('focus.nextShort'))}</button>
+      </div>` : ''}
       <h3${chapter ? ' tabindex="-1"' : ''}${langAttr(e.title)}>${e.image ? '' : symbolMark(e)}${esc(t(e.title))}</h3>
       <p class="detail-year-note" data-year-note hidden></p>
       <div class="meta meta-when">${esc(formatEventTime(e))}${evidence.marker('date')}${mark}${ago ? ` · <span class="meta-ago">${esc(ago)}</span>` : ''}</div>
@@ -2029,6 +2044,9 @@ export class Panel {
     syncPerspectives(this.detail, this.yearNow);
     refocusName();
     this.detail.querySelector('[data-book-contents]')?.addEventListener('click', () => chapter.contents());
+    // Kapitelkortet äger Föregående, Spela och Nästa (#5332): knapparna anropar Följ-fältets egna (dolda medan kortet står), så att det bara finns en uppspelning
+    for (const b of this.detail.querySelectorAll('[data-book-nav]')) b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') !== 'true') this.onBookNav?.(b.dataset.bookNav); });
+    this.syncBookNav();
     if (chapter && !same) say(`${chapterLabel}: ${t(e.title)}, ${formatEventTime(e)}`, 'faktaruta', { priority: 2, immediate: true });
     bindReadAloud(this.detail.querySelector('[data-read-aloud]'), this.detail.querySelector('[data-read-aloud-status]'), speechText);
     bindAudioClips(this.detail);
@@ -2077,6 +2095,7 @@ export class Panel {
       }
     });
     if (keepChapterFocus) this.detail.querySelector('h3')?.focus({ preventScroll: true });
+    if (keepBookNav) this.detail.querySelector(`[data-book-nav="${keepBookNav}"]`)?.focus({ preventScroll: true });
     this.bindReport(e.start);
     this.bindLinks();
     this.bindReviewInfo();
