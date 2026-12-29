@@ -266,6 +266,17 @@ python3 tools/hamta_lokalt.py --namn sprak-skrift --bildsok sprak-skrift --push
 
 Skriptet godkänner ingen bild. Agenten öppnar varje filsida, kontrollerar licensen och att motivet visar händelsen, och skriver bildtext och källpost (`tools/bild_hamta.py --lokal-mapp inkommande/sprak-skrift`). Skriv sedan till Claude Code: "Grenen `inkommande/sprak-skrift` finns".
 
+## Bilder till händelser med 3D-figur (#5334)
+
+Figurerna (fältet `figure` i händelsen) får ett kort med bild överst. Händelser med figur som saknar riktig bild hittar skriptet själv, så du anger ingen lista. Det söker Commons som `--bildsok`, tar de två främsta kandidaterna per händelse (ur `data/utkast/bildkandidater/` där de redan finns), och hoppar över filer som redan ligger i `inkommande/` eller på grenarna `inkommande/*` på GitHub (skriptet hämtar bara deras `index.json`), så varningen 2026-12-14 om omhämtning gäller inte här. Kör från historia-globen-mappen:
+
+```bash
+git pull
+python3 tools/hamta_lokalt.py --namn figurbilder-1 --figurbilder --push
+```
+
+Avbryts det eller stoppas något av 429, kör samma kommando igen: det som redan är sökt och hämtat hoppas över. Skriptet kontrollerar varken licens eller motiv. Agenten läser filsidan för varje bild (bara CC0, CC BY, CC BY-SA och public domain, ingen NC), bedömer att bilden passar händelsen och läser in grenen med `bild_hamta.py --lokal-mapp` (se [bilder-riktiga.md](bilder-riktiga.md)). Resultatet står i `bildsok.json` i mappen. Prov: `tests/hamta-lokalt-test.py`.
+
 ## Utseendebilder till artkorten (#3728, del av #1877)
 
 Artkortens steg "Visa tolkning av utseende" behöver riktiga bilder: öppna, gråa, omålade approximationer med fri licens och foton av skulpturer där skulptörens tillstånd är dokumenterat. `--artbilder` söker Commons efter fasta söktexter för neandertalare och Harbin (`ARTBILDER_SOK` i skriptet; tidig sapiens och LB1 fick bilder i #4580) och hämtar de främsta träffarna per art:
