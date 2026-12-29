@@ -1,0 +1,128 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Morocco and Mauritania (MODIS 2020-12-17).jpg",
+   "id": "marockos-sjalvstandighet-1956",
+   "status": "ok",
+   "fil": "marockos-sjalvstandighet-1956__Morocco_and_Mauritania_(MODIS_2020-12-17).jpg",
+   "bytes": 144718,
+   "sha256": "b90a77dc025dff5ad74797fe63546ca7d39141061dbaa7f0ab7a836568bace74",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Morocco_and_Mauritania_%28MODIS_2020-12-17%29.jpg?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:BlankMap-World-1970.png",
+   "id": "marockos-sjalvstandighet-1956",
+   "status": "ok",
+   "fil": "marockos-sjalvstandighet-1956__BlankMap-World-1970.png",
+   "bytes": 53509,
+   "sha256": "70150d5b26a81e6326c7b315bbae36a09d59edde951858020156050f442f31d4",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/BlankMap-World-1970.png?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Livingstone's and Stanley's travels in Africa also, the adventures of Mungo Parke, Clapperton, DuChaillu, Baker and other famous explorers, in the land of the palm and the gorilla (1900) (14785467743).jpg",
+   "id": "tanganyikas-sjalvstandighet-1961",
+   "status": "ok",
+   "fil": "tanganyikas-sjalvstandighet-1961__Livingstone_s_and_Stanley_s_travels_in_Africa_also,_the_adventures_of_Mungo_Parke,_Clapperton,_DuChaillu,_Baker_and_othe.jpg",
+   "bytes": 250224,
+   "sha256": "831e91b907e5938820806e55d398a92085aa19cb2c3e37ba800de8cd4595420d",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Livingstone%27s_and_Stanley%27s_travels_in_Africa_also%2C_the_adventures_of_Mungo_Parke%2C_Clapperton%2C_DuChaillu%2C_Baker_and_other_famous_explorers%2C_in_the_land_of_the_palm_and_the_gorilla_%281900%29_%2814785467743%29.jpg?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:A Very Dry Season (MODIS 2019-10-21).jpg",
+   "id": "namibias-sjalvstandighet-1990",
+   "status": "ok",
+   "fil": "namibias-sjalvstandighet-1990__A_Very_Dry_Season_(MODIS_2019-10-21).jpg",
+   "bytes": 236890,
+   "sha256": "469124f74ca45bc1072d74e0258c4f2931fbb02ca301181e7b4a757d09fa3016",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Very_Dry_Season_%28MODIS_2019-10-21%29.jpg?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:African nations order of independence 1950-1993.gif",
+   "id": "namibias-sjalvstandighet-1990",
+   "status": "ok",
+   "fil": "namibias-sjalvstandighet-1990__African_nations_order_of_independence_1950-1993.gif",
+   "bytes": 15937,
+   "sha256": "d060be4530253d2b3dab1e3c51d7d6cf4542a5d65b584daff5bc12190c43ef7f",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/African_nations_order_of_independence_1950-1993.gif?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Somaliland independence 26 June 1960.jpg",
+   "id": "eritrea-rostar-for-sjalvstandighet-1993",
+   "status": "ok",
+   "fil": "eritrea-rostar-for-sjalvstandighet-1993__Somaliland_independence_26_June_1960.jpg",
+   "bytes": 98754,
+   "sha256": "7ca22e4adc2519116a34b4e501f32478c5e5521f7ded51573c0be5e9da17cb59",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Somaliland_independence_26_June_1960.jpg?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay 200214-0003671-jikatu (49543449971).jpg",
+   "id": "chile-avskaffar-slaveriet-1823",
+   "status": "ok",
+   "fil": "chile-avskaffar-slaveriet-1823__Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003671-jikatu_(49543449971).jpg",
+   "bytes": 181293,
+   "sha256": "2a3153cc654ffc3b413b2d40259c010df1f16a136810f8fba06567e4568a6563",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003671-jikatu_%2849543449971%29.jpg?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay 200214-0003540-jikatu (49543649167).jpg",
+   "id": "chile-avskaffar-slaveriet-1823",
+   "status": "ok",
+   "fil": "chile-avskaffar-slaveriet-1823__Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003540-jikatu_(49543649167).jpg",
+   "bytes": 247270,
+   "sha256": "0a7136f371388158856901acf27d8fc6ba872560ed9ebb9978e6f4583daa4996",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003540-jikatu_%2849543649167%29.jpg?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Malaysia Singapore Border.jpg",
+   "id": "singapore-blir-sjalvstandigt-1965",
+   "status": "ok",
+   "fil": "singapore-blir-sjalvstandigt-1965__Malaysia_Singapore_Border.jpg",
+   "bytes": 192314,
+   "sha256": "88be781562c22665cceae8df0a1851c1da53a034bab1143241b5378df339bd80",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Malaysia_Singapore_Border.jpg?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Singapore and Malaysia at Night (154170).jpg",
+   "id": "singapore-blir-sjalvstandigt-1965",
+   "status": "ok",
+   "fil": "singapore-blir-sjalvstandigt-1965__Singapore_and_Malaysia_at_Night_(154170).jpg",
+   "bytes": 128978,
+   "sha256": "97e86e77d241e8dedd83bceb9944e78ae044ea204d95370e537572237fe70b75",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Singapore_and_Malaysia_at_Night_%28154170%29.jpg?width=960",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Portugal Império total.png",
+   "id": "osttimor-blir-sjalvstandigt-2002",
+   "status": "ok",
+   "fil": "osttimor-blir-sjalvstandigt-2002__Portugal_Império_total.png",
+   "bytes": 108542,
+   "sha256": "f3f0c6ea43db08f50f8444709b68449d74e3d3221a94170aa2176c7bc9d58d12",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Portugal_Imp%C3%A9rio_total.png?width=960",
+   "datum": "2026-12-29"
+  }
+ ],
+ "stoppad": null,
+ "sokning_stoppad": []
+}

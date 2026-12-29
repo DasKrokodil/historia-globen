@@ -1,0 +1,653 @@
+{
+ "schema": "historia-globen/bildsok-inkommande@1",
+ "datum": "2026-12-29",
+ "urval": "marockos-sjalvstandighet-1956,irakiska-revolutionen-1958,tanganyikas-sjalvstandighet-1961,trinidad-och-tobagos-sjalvstandighet-1962,singapore-blir-sjalvstandigt-1965,botswanas-sjalvstandighet-1966,guinea-bissaus-sjalvstandighet-1973,marshalloarna-fri-association-1986,rumanska-revolutionen-1989,namibias-sjalvstandighet-1990,eritrea-rostar-for-sjalvstandighet-1993,osttimor-blir-sjalvstandigt-2002,pennsylvania-avskaffar-slaveriet-1780,chile-avskaffar-slaveriet-1823",
+ "anmarkning": "FÖRSLAG, inte beslut: licens och motiv bedöms av en agent som öppnar filsidan (docs/bilder-riktiga.md). Händelser utan kandidater eller med ej_hamtad är inte avgjorda; ingen slutsats om att en fri bild saknas.",
+ "handelser": [
+  {
+   "id": "pennsylvania-avskaffar-slaveriet-1780",
+   "titel": "Pennsylvania börjar avskaffa slaveriet",
+   "start": 1780,
+   "varldsdel": "Amerika",
+   "kandidater": [],
+   "soktext": "Pennsylvania begins to abolish slavery Pennsylvania"
+  },
+  {
+   "id": "chile-avskaffar-slaveriet-1823",
+   "titel": "Chile avskaffar slaveriet",
+   "start": 1823,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay 200214-0003671-jikatu (49543449971).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003671-jikatu_(49543449971).jpg",
+     "kalla": "commons-sok-titel",
+     "licens": "CC BY-SA 2.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+     "upphovsperson": "Jimmy Baikovicius from Montevideo, Uruguay",
+     "datum": "Taken on 14 February 2020, 23:01",
+     "datum_original": "Taken on 14 February 2020, 23:01",
+     "datum_fil": "2020-02-23 20:34:34",
+     "kredit": "Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay | 200214-0003671-jikatu",
+     "beskrivning": "Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay History goes that during the days of the Spanish colony, many African men and women were brought to America as slaves in order to fulfill tasks at the houses of the most remarkable families in Montevideo. When slavery was finally abolished, these Uruguayan citizens began to form new groups and thus they gave shape to the neighborhoods popularly referred to as \"Negro neighborhoods\"... Candombe was the rhythm that not only joined them together but also reminded them of their African past and held them close to their origins, to their history. Ref: <a href=\" https://www.welcomeuruguay.com/montevideo/llamadas-of-montevideo.html \" rel=\"noreferrer nofollow\">www.welcomeuruguay.com/montevideo/llamadas-of-montevideo....</a> El desfile de Llamadas contó este año con más de 50 agrupaciones, conformando una de las fiestas populares más grandes del Uruguay. Esta edición lleva el nombre de Julio \"Kanela\" Sosa, en homenaje al emblemático artista del carnaval uruguayo fallecido en diciembre pasado. Ref: <a href=\" https://www.tvshow.com.uy/desfile-llamadas-horarios-entradas-orden-comparsas-otros-datos-utiles.html \" rel=\"noreferrer nofollow\">www.tvshow.com.uy/desfile-llamadas-horarios-entradas-orde...</a> Catanga (invitada de Chile) Roberto Acosta Mundo Afro Mujeres de negro Pasacalle INEFOP Les Grandes Personnes Carro alegórico Emergencia 1727 Tronar de Tambores Cenceribó Valores Uráfrica La Jacinta La Unicandó La Tangó Candongafricana Sarabanda C1080 Yambo Kenia La Gozadera La Facala M.Q.L. Elegguá La Explanada Batea de Tacuarí La Simona Umbelé La Fabini Samburú Moran Nimba Rugir de Varona (invitada) Isla de Flores, desde Carlos Gardel hasta Minas Montevideo, Uruguay Camera: RICOH GR III Focal Length: 18.3 mm Exposure: ¹⁄₁₂₅ sec at f/2.8 ISO: ISO 1250",
+     "bredd": 2999,
+     "hojd": 1999,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003671-jikatu_%2849543449971%29.jpg/960px-Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003671-jikatu_%2849543449971%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Desfile de Llamadas 2020"
+     ],
+     "smal": false,
+     "hamtad_fil": "chile-avskaffar-slaveriet-1823__Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003671-jikatu_(49543449971).jpg"
+    },
+    {
+     "fil": "File:Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay 200214-0003540-jikatu (49543649167).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003540-jikatu_(49543649167).jpg",
+     "kalla": "commons-sok-titel",
+     "licens": "CC BY-SA 2.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+     "upphovsperson": "Jimmy Baikovicius from Montevideo, Uruguay",
+     "datum": "Taken on 14 February 2020, 20:34",
+     "datum_original": "Taken on 14 February 2020, 20:34",
+     "datum_fil": "2020-02-23 20:32:15",
+     "kredit": "Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay | 200214-0003540-jikatu",
+     "beskrivning": "Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay History goes that during the days of the Spanish colony, many African men and women were brought to America as slaves in order to fulfill tasks at the houses of the most remarkable families in Montevideo. When slavery was finally abolished, these Uruguayan citizens began to form new groups and thus they gave shape to the neighborhoods popularly referred to as \"Negro neighborhoods\"... Candombe was the rhythm that not only joined them together but also reminded them of their African past and held them close to their origins, to their history. Ref: <a href=\" https://www.welcomeuruguay.com/montevideo/llamadas-of-montevideo.html \" rel=\"noreferrer nofollow\">www.welcomeuruguay.com/montevideo/llamadas-of-montevideo....</a> El desfile de Llamadas contó este año con más de 50 agrupaciones, conformando una de las fiestas populares más grandes del Uruguay. Esta edición lleva el nombre de Julio \"Kanela\" Sosa, en homenaje al emblemático artista del carnaval uruguayo fallecido en diciembre pasado. Ref: <a href=\" https://www.tvshow.com.uy/desfile-llamadas-horarios-entradas-orden-comparsas-otros-datos-utiles.html \" rel=\"noreferrer nofollow\">www.tvshow.com.uy/desfile-llamadas-horarios-entradas-orde...</a> Catanga (invitada de Chile) Roberto Acosta Mundo Afro Mujeres de negro Pasacalle INEFOP Les Grandes Personnes Carro alegórico Emergencia 1727 Tronar de Tambores Cenceribó Valores Uráfrica La Jacinta La Unicandó La Tangó Candongafricana Sarabanda C1080 Yambo Kenia La Gozadera La Facala M.Q.L. Elegguá La Explanada Batea de Tacuarí La Simona Umbelé La Fabini Samburú Moran Nimba Rugir de Varona (invitada) Isla de Flores, desde Carlos Gardel hasta Minas Montevideo, Uruguay Camera: RICOH GR III Lens: Focal Length: 18.3 mm Exposure: ¹⁄₅₀ sec at f/2.8 ISO: ISO 800",
+     "bredd": 2999,
+     "hojd": 1999,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003540-jikatu_%2849543649167%29.jpg/960px-Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003540-jikatu_%2849543649167%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Desfile de Llamadas 2020",
+      "Mamavieja"
+     ],
+     "smal": false,
+     "hamtad_fil": "chile-avskaffar-slaveriet-1823__Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003540-jikatu_(49543649167).jpg"
+    },
+    {
+     "fil": "File:Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay 200214-0003670-jikatu (49543672742).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003670-jikatu_(49543672742).jpg",
+     "kalla": "commons-sok-titel",
+     "licens": "CC BY-SA 2.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+     "upphovsperson": "Jimmy Baikovicius from Montevideo, Uruguay",
+     "datum": "Taken on 14 February 2020, 23:01",
+     "datum_original": "Taken on 14 February 2020, 23:01",
+     "datum_fil": "2020-02-23 20:31:58",
+     "kredit": "Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay | 200214-0003670-jikatu",
+     "beskrivning": "Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay History goes that during the days of the Spanish colony, many African men and women were brought to America as slaves in order to fulfill tasks at the houses of the most remarkable families in Montevideo. When slavery was finally abolished, these Uruguayan citizens began to form new groups and thus they gave shape to the neighborhoods popularly referred to as \"Negro neighborhoods\"... Candombe was the rhythm that not only joined them together but also reminded them of their African past and held them close to their origins, to their history. Ref: <a href=\" https://www.welcomeuruguay.com/montevideo/llamadas-of-montevideo.html \" rel=\"noreferrer nofollow\">www.welcomeuruguay.com/montevideo/llamadas-of-montevideo....</a> El desfile de Llamadas contó este año con más de 50 agrupaciones, conformando una de las fiestas populares más grandes del Uruguay. Esta edición lleva el nombre de Julio \"Kanela\" Sosa, en homenaje al emblemático artista del carnaval uruguayo fallecido en diciembre pasado. Ref: <a href=\" https://www.tvshow.com.uy/desfile-llamadas-horarios-entradas-orden-comparsas-otros-datos-utiles.html \" rel=\"noreferrer nofollow\">www.tvshow.com.uy/desfile-llamadas-horarios-entradas-orde...</a> Catanga (invitada de Chile) Roberto Acosta Mundo Afro Mujeres de negro Pasacalle INEFOP Les Grandes Personnes Carro alegórico Emergencia 1727 Tronar de Tambores Cenceribó Valores Uráfrica La Jacinta La Unicandó La Tangó Candongafricana Sarabanda C1080 Yambo Kenia La Gozadera La Facala M.Q.L. Elegguá La Explanada Batea de Tacuarí La Simona Umbelé La Fabini Samburú Moran Nimba Rugir de Varona (invitada) Isla de Flores, desde Carlos Gardel hasta Minas Montevideo, Uruguay Camera: RICOH GR III Focal Length: 18.3 mm Exposure: ¹⁄₁₂₅ sec at f/2.8 ISO: ISO 1250",
+     "bredd": 2999,
+     "hojd": 1999,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003670-jikatu_%2849543672742%29.jpg/960px-Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003670-jikatu_%2849543672742%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Desfile de Llamadas 2020"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay 200214-0003682-jikatu (49543676107).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003682-jikatu_(49543676107).jpg",
+     "kalla": "commons-sok-titel",
+     "licens": "CC BY-SA 2.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+     "upphovsperson": "Jimmy Baikovicius from Montevideo, Uruguay",
+     "datum": "Taken on 14 February 2020, 23:09",
+     "datum_original": "Taken on 14 February 2020, 23:09",
+     "datum_fil": "2020-02-23 20:33:15",
+     "kredit": "Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay | 200214-0003682-jikatu",
+     "beskrivning": "Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay History goes that during the days of the Spanish colony, many African men and women were brought to America as slaves in order to fulfill tasks at the houses of the most remarkable families in Montevideo. When slavery was finally abolished, these Uruguayan citizens began to form new groups and thus they gave shape to the neighborhoods popularly referred to as \"Negro neighborhoods\"... Candombe was the rhythm that not only joined them together but also reminded them of their African past and held them close to their origins, to their history. Ref: <a href=\" https://www.welcomeuruguay.com/montevideo/llamadas-of-montevideo.html \" rel=\"noreferrer nofollow\">www.welcomeuruguay.com/montevideo/llamadas-of-montevideo....</a> El desfile de Llamadas contó este año con más de 50 agrupaciones, conformando una de las fiestas populares más grandes del Uruguay. Esta edición lleva el nombre de Julio \"Kanela\" Sosa, en homenaje al emblemático artista del carnaval uruguayo fallecido en diciembre pasado. Ref: <a href=\" https://www.tvshow.com.uy/desfile-llamadas-horarios-entradas-orden-comparsas-otros-datos-utiles.html \" rel=\"noreferrer nofollow\">www.tvshow.com.uy/desfile-llamadas-horarios-entradas-orde...</a> Catanga (invitada de Chile) Roberto Acosta Mundo Afro Mujeres de negro Pasacalle INEFOP Les Grandes Personnes Carro alegórico Emergencia 1727 Tronar de Tambores Cenceribó Valores Uráfrica La Jacinta La Unicandó La Tangó Candongafricana Sarabanda C1080 Yambo Kenia La Gozadera La Facala M.Q.L. Elegguá La Explanada Batea de Tacuarí La Simona Umbelé La Fabini Samburú Moran Nimba Rugir de Varona (invitada) Isla de Flores, desde Carlos Gardel hasta Minas Montevideo, Uruguay Camera: RICOH GR III Focal Length: 18.3 mm Exposure: ¹⁄₆₀ sec at f/2.8 ISO: ISO 1250",
+     "bredd": 2999,
+     "hojd": 1999,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003682-jikatu_%2849543676107%29.jpg/960px-Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003682-jikatu_%2849543676107%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Desfile de Llamadas 2020"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay 200214-0003610-jikatu (49543441876).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003610-jikatu_(49543441876).jpg",
+     "kalla": "commons-sok-titel",
+     "licens": "CC BY-SA 2.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+     "upphovsperson": "Jimmy Baikovicius from Montevideo, Uruguay",
+     "datum": "Taken on 14 February 2020, 21:20",
+     "datum_original": "Taken on 14 February 2020, 21:20",
+     "datum_fil": "2020-02-23 20:32:22",
+     "kredit": "Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay | 200214-0003610-jikatu",
+     "beskrivning": "Desfile de Llamadas 2020 - Barrio Sur - Montevideo - Uruguay History goes that during the days of the Spanish colony, many African men and women were brought to America as slaves in order to fulfill tasks at the houses of the most remarkable families in Montevideo. When slavery was finally abolished, these Uruguayan citizens began to form new groups and thus they gave shape to the neighborhoods popularly referred to as \"Negro neighborhoods\"... Candombe was the rhythm that not only joined them together but also reminded them of their African past and held them close to their origins, to their history. Ref: <a href=\" https://www.welcomeuruguay.com/montevideo/llamadas-of-montevideo.html \" rel=\"noreferrer nofollow\">www.welcomeuruguay.com/montevideo/llamadas-of-montevideo....</a> El desfile de Llamadas contó este año con más de 50 agrupaciones, conformando una de las fiestas populares más grandes del Uruguay. Esta edición lleva el nombre de Julio \"Kanela\" Sosa, en homenaje al emblemático artista del carnaval uruguayo fallecido en diciembre pasado. Ref: <a href=\" https://www.tvshow.com.uy/desfile-llamadas-horarios-entradas-orden-comparsas-otros-datos-utiles.html \" rel=\"noreferrer nofollow\">www.tvshow.com.uy/desfile-llamadas-horarios-entradas-orde...</a> Catanga (invitada de Chile) Roberto Acosta Mundo Afro Mujeres de negro Pasacalle INEFOP Les Grandes Personnes Carro alegórico Emergencia 1727 Tronar de Tambores Cenceribó Valores Uráfrica La Jacinta La Unicandó La Tangó Candongafricana Sarabanda C1080 Yambo Kenia La Gozadera La Facala M.Q.L. Elegguá La Explanada Batea de Tacuarí La Simona Umbelé La Fabini Samburú Moran Nimba Rugir de Varona (invitada) Isla de Flores, desde Carlos Gardel hasta Minas Montevideo, Uruguay Camera: RICOH GR III Lens: Focal Length: 18.3 mm Exposure: ¹⁄₂₅ sec at f/2.8 ISO: ISO 1250",
+     "bredd": 2999,
+     "hojd": 1999,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003610-jikatu_%2849543441876%29.jpg/960px-Desfile_de_Llamadas_2020_-_Barrio_Sur_-_Montevideo_-_Uruguay_200214-0003610-jikatu_%2849543441876%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Desfile de Llamadas 2020"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ],
+   "soktext": "Chile abolishes slavery Santiago",
+   "anmarkningar": [
+    "Kandidaterna kommer ur ett andra försök: sökning på bara titeln: Chile abolishes slavery"
+   ]
+  },
+  {
+   "id": "marockos-sjalvstandighet-1956",
+   "titel": "Marocko blir självständigt",
+   "start": 1956,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Morocco and Mauritania (MODIS 2020-12-17).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Morocco_and_Mauritania_(MODIS_2020-12-17).jpg",
+     "kalla": "commons-sok",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "MODIS Land Rapid Response Team, NASA GSFC",
+     "datum": "Taken on 15 December 2020",
+     "datum_original": "Taken on 15 December 2020",
+     "datum_fil": "2024-02-02 19:22:40",
+     "kredit": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: 2020-12-17 .",
+     "beskrivning": "Soft orange and tan Saharan sands sweep across the arid lands of Mauritania and southern Morocco. The vast expanses of sand are framed by mountains and exposed rocky plateaus, all creating the image of a desert landscape, where dry climate conditions and periodic drought creates difficult living conditions. Most of the population in this region lives along the coastline of the Atlantic Ocean, where conditions are more favorable than in the interior. The most striking inland feature is the rugged exposed rock of the Adrar Plateau, a raised central massif with cliffs that rise to roughly 800 feet (240 m). Extremely arid in the highlands, the region at the base of the plateau holds enough moisture to support date-palm groves. In some areas, crops such as millet, sorghum, melons and vegetables can be grown. One of the most recognizable features of Mauritania is the Richat Structure, an uplifted dome that appears something like a sliced onion from space, with several concentric circles made of igneous and sedimentary rock. The Richat Structure can be seen near the upper right edge of this image. The Moderate Resolution Imaging Spectroradiometer (MODIS) on board NASA’s Terra satellite acquired a true-color image centered on Mauritania on December 15, 2020. Much of the region in the northwestern edge of the image is contested land, where the boundary between Morocco (north) and Mauritania (inland and south), is in dispute. In addition, the Sahrawi Arab Democratic Republic (SADR) claims part of this area as its independent territory. The disputed area sits on the northwest coast of Africa and bordered by Morocco, Mauritania, and Algeria. It has been designated as Western Sahara, a non-self-governing territory. According to the CIA World Factbook, when Spain withdrew from its former colony of Spanish Sahara in 1976, Morocco annexed the northern two-thirds of Western Sahara and claimed the rest of the territory in 1979, following Mauritania’s withdrawal. A war with the Polisaro Front, which founded the SADR, over Morocco’s claim to sovereignty ended in a 1991 cease fire. However, a referendum on independence or integration into Morocco has never taken place, leaving the region’s ownership in question. Morocco created a long sand berm running the length of the territory, and this has become the line of demarcation between Morocco’s control in the large territory to the west and the SADR’s control east of the berm. Tensions remain high in the region, especially between native Sahrawi peoples and Moroccan immigrants.",
+     "bredd": 2545,
+     "hojd": 1924,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Morocco_and_Mauritania_%28MODIS_2020-12-17%29.jpg/960px-Morocco_and_Mauritania_%28MODIS_2020-12-17%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "2020 satellite pictures",
+      "Photos by the Terra (satellite) MODIS"
+     ],
+     "smal": false,
+     "hamtad_fil": "marockos-sjalvstandighet-1956__Morocco_and_Mauritania_(MODIS_2020-12-17).jpg"
+    },
+    {
+     "fil": "File:BlankMap-World-1970.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:BlankMap-World-1970.png",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 3.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "upphovsperson": null,
+     "datum": "2007-09-24 02:50:33",
+     "datum_original": null,
+     "datum_fil": "2007-09-24 02:50:33",
+     "kredit": null,
+     "beskrivning": null,
+     "bredd": 1357,
+     "hojd": 628,
+     "mime": "image/png",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/BlankMap-World-1970.png/960px-BlankMap-World-1970.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Blank maps of the world for historical use",
+      "Maps showing 1970"
+     ],
+     "smal": false,
+     "hamtad_fil": "marockos-sjalvstandighet-1956__BlankMap-World-1970.png"
+    },
+    {
+     "fil": "File:SOCIAL AND MEDIA STUDIES INSTITUTE.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:SOCIAL_AND_MEDIA_STUDIES_INSTITUTE.png",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Younesbennane",
+     "datum": "2020-12-28",
+     "datum_original": "2020-12-28",
+     "datum_fil": "2021-02-02 11:04:57",
+     "kredit": "Own work",
+     "beskrivning": "SOCIAL AND MEDIA STUDIES INSTITUTE; is an independent Moroccan think tank based in Casablanca, founded in 2019 by Younes BENNANE who becomes its President",
+     "bredd": 1029,
+     "hojd": 990,
+     "mime": "image/png",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/SOCIAL_AND_MEDIA_STUDIES_INSTITUTE.png/960px-SOCIAL_AND_MEDIA_STUDIES_INSTITUTE.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Arches in logos",
+      "Bilingual Arabic-English logos",
+      "Circle logos (periphery arrangements)",
+      "Gray outlines",
+      "Logos of research institutes",
+      "People in logos"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:The passing of the Shereefian empire (1910) (14777660494).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:The_passing_of_the_Shereefian_empire_(1910)_(14777660494).jpg",
+     "kalla": "commons-sok",
+     "licens": "No restrictions",
+     "licensklass": null,
+     "licensstatus": "flagga",
+     "licensadress": "https://www.flickr.com/commons/usage/",
+     "upphovsperson": "Internet Archive Book Images",
+     "datum": "1910",
+     "datum_original": "1910",
+     "datum_fil": "2015-09-28 23:49:17",
+     "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14777660494/ Source book page: https://archive.org/stream/passingofshereef00ashm/passingofshereef00ashm#page/n25/mode/1up",
+     "beskrivning": "Identifier : passingofshereef00ashm ( find matches ) Title : The passing of the Shereefian empire Year : 1910 ( 1910s ) Authors : Ashmead-Bartlett, Ellis, 1881-1931 Subjects : Morocco -- History Morocco -- Foreign relations Publisher : Edinburgh and London : W. Blackwood and sons Contributing Library : University of California Libraries Digitizing Sponsor : MSN View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: THIE PASSING OFTHE SHEEEEFIAN EMPIEE. CHAPTEE I.MOROCCO AND THE POWERS. During the last decade Morocco has occupied avery prominent position on the chess - board ofEuropean diplomacy, and on more than oneoccasion has almost made good Prince Bismarksfamous prophecy that there would be found thecause of the next European war. Up to thepresent this evil has been avoided, thanks tothe immense strides which diplomacy, or perhapsit would be more accurate to say the spirit ofhumanity, has made during the last few years.And now, unless the unforeseen occurs, the gradualtransformation, by which Morocco ceases to be anindependent State and passes into the limbo ofEuropean dependencies, will be accomplished with-out resort to arms. As usual, the trouble hasbeen caused by the jealousies and rivalries of the A Text Appearing After Image: . 2 MOROCCO AND THE POWERS. Powers, which invariably become manifest whenone of the older civilisations falls into decay andripens for partition and spoliation. The leadingactors in the Moroccan drama have been Franceand Germany, and it is their conflicting interestswhich have brought Europe to the verge of war.Other nations have been dragged in and forcedto take sides, but their interests have only beensecondary throughout, and have followed in thewake of one of the two rivals. It is strange,unnatural, and somewhat disquieting to find Eng-land playing the role of a second in the strugglefor the spoils of a decaying Shereefian empire,when, to judge from her record in the past, sheshould be endeavouring to obtain the lions share.But although England to-day has greater com-mercial interests in Morocco than any other Power,she has pursued no independent policy since sheundertook to give the French a free hand inMorocco, in return for Frances acceptance of heradministration and occupation Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+     "bredd": 1916,
+     "hojd": 1696,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/The_passing_of_the_Shereefian_empire_%281910%29_%2814777660494%29.jpg/960px-The_passing_of_the_Shereefian_empire_%281910%29_%2814777660494%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "The passing of the Shereefian empire (1910)"
+     ],
+     "smal": false,
+     "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions",
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:UTC hue4map X region Africa.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:UTC_hue4map_X_region_Africa.png",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 3.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "upphovsperson": "Africa-timezones.png : SteveRwanda derivative work: TZ master ( talk )",
+     "datum": "2011-09-28 23:10",
+     "datum_original": "2011-09-28 23:10",
+     "datum_fil": "2022-10-30 11:52:55",
+     "kredit": "Africa-timezones.png",
+     "beskrivning": "A map showing the different time zones in the African continent.",
+     "bredd": 382,
+     "hojd": 387,
+     "mime": "image/png",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/d/d8/UTC_hue4map_X_region_Africa.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "2011 maps of Africa",
+      "Time zone maps of Africa",
+      "UTC+01:00",
+      "UTC+02:00",
+      "UTC+03:00",
+      "UTC+04:00",
+      "UTC hue4maps",
+      "UTC±00:00",
+      "UTC−01:00"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    }
+   ],
+   "soktext": "Morocco becomes independent"
+  },
+  {
+   "id": "irakiska-revolutionen-1958",
+   "titel": "Irak blir republik efter en militärkupp",
+   "start": 1958,
+   "varldsdel": "Asien",
+   "kandidater": [],
+   "soktext": "Iraq becomes a republic after a military coup Baghdad"
+  },
+  {
+   "id": "tanganyikas-sjalvstandighet-1961",
+   "titel": "Tanganyika blir självständigt",
+   "start": 1961,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Livingstone's and Stanley's travels in Africa also, the adventures of Mungo Parke, Clapperton, DuChaillu, Baker and other famous explorers, in the land of the palm and the gorilla (1900) (14785467743).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Livingstone%27s_and_Stanley%27s_travels_in_Africa_also,_the_adventures_of_Mungo_Parke,_Clapperton,_DuChaillu,_Baker_and_other_famous_explorers,_in_the_land_of_the_palm_and_the_gorilla_(1900)_(14785467743).jpg",
+     "kalla": "commons-sok",
+     "licens": "No restrictions",
+     "licensklass": null,
+     "licensstatus": "flagga",
+     "licensadress": "https://www.flickr.com/commons/usage/",
+     "upphovsperson": "Internet Archive Book Images",
+     "datum": "1900",
+     "datum_original": "1900",
+     "datum_fil": "2016-03-15 23:01:48",
+     "kredit": "https://www.flickr.com/photos/internetarchivebookimages/14785467743/ Source book page: https://archive.org/stream/livingstonesstan00jone/livingstonesstan00jone#page/n281/mode/1up",
+     "beskrivning": "Navigation on Lake Tanganyika Identifier : livingstonesstan00jone ( find matches ) Title : Livingstone's and Stanley's travels in Africa also, the adventures of Mungo Parke, Clapperton, DuChaillu, Baker and other famous explorers, in the land of the palm and the gorilla Year : 1900 ( 1900s ) Authors : Jones, Charles H Subjects : Missions Publisher : New York : Hurst Contributing Library : Harold B. Lee Library Digitizing Sponsor : Brigham Young University View Book Page : Book Viewer About This Book : Catalog Entry View All Images : All Images From Book Click here to view book online to see this illustration in context in a browseable online version of this book. Text Appearing Before Image: There are but few ceremonies among the Wanyamwezi. A woman about to become a mother retires from the hut to the jungle, and after a few hours returns with a child wrapped in goat-skin upon her back, and probably carrying a load of firewood on her head. The medical treatment of the Arabs with salt and various astringents for forty days is here unknown. Twins are not common, as among the Kafir race, and one of the two is invariably put to death. The universal custom among these tribes is for the mother to wrap a gourd or calabash in skins, to place it to sleep with and to feed it like the survivor. If the wife die without issue, the widower claims from her parents the sum paid to them upon marriage; if she leave a child, the property is preserved for it. When the father can afford it, a birth is celebrated by copious libations of pombe. Children are suckled till the end of the second year. Their only education is in the use of the bow and arrow: after the fourth summer the boy begins to learn Text Appearing After Image: BURTON AND SPEKE. 257 archery with diminutive weapons, which are gradually increased in strength. Names are given without ceremony, and, as in the countries to the eastward, many of the heathens have been called after their Arab visitors. Circumcision is not practised by this people. The children in Unyamwezi generally are the property, not of the uncle, but of the father, who can sell or slay them without blame ; in Usukuma, or the northern lands, however, succession and inheritance are claimed by the nephews or sisters sons. The Wanyamwezi have adopted the curious practice of leaving property to their illegitimate children by slave-girls or concubines, to the exclusion of their issue by wives; they justify it by the fact of the former requiring their assistance more than the latter, who have friends and relatives to aid them. As soon as the boy can walk he tends the flocks; after the age of ten he drives the cattle to pasture, and, considering himself independent of his father, he plants a toba Note About Images Please note that these images are extracted from scanned page images that may have been digitally enhanced for readability - coloration and appearance of these illustrations may not perfectly resemble the original work.",
+     "bredd": 4000,
+     "hojd": 2592,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Livingstone%27s_and_Stanley%27s_travels_in_Africa_also%2C_the_adventures_of_Mungo_Parke%2C_Clapperton%2C_DuChaillu%2C_Baker_and_other_famous_explorers%2C_in_the_land_of_the_palm_and_the_gorilla_%281900%29_%2814785467743%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Africa in art",
+      "Lake Tanganyika",
+      "Livingstone's and Stanley's travels in Africa (1900)"
+     ],
+     "smal": false,
+     "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: No restrictions",
+     "hamtad_fil": "tanganyikas-sjalvstandighet-1961__Livingstone_s_and_Stanley_s_travels_in_Africa_also,_the_adventures_of_Mungo_Parke,_Clapperton,_DuChaillu,_Baker_and_othe.jpg"
+    }
+   ],
+   "soktext": "Tanganyika becomes independent"
+  },
+  {
+   "id": "trinidad-och-tobagos-sjalvstandighet-1962",
+   "titel": "Trinidad och Tobago blir självständigt",
+   "start": 1962,
+   "varldsdel": "Amerika",
+   "kandidater": [],
+   "soktext": "Trinidad and Tobago becomes independent"
+  },
+  {
+   "id": "singapore-blir-sjalvstandigt-1965",
+   "titel": "Singapore skiljs från Malaysia",
+   "start": 1965,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Malaysia Singapore Border.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Malaysia_Singapore_Border.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "LokHK99",
+     "datum": "2020-06-10",
+     "datum_original": "2020-06-10",
+     "datum_fil": "2020-06-11 04:41:37",
+     "kredit": "Own work",
+     "beskrivning": "Here is Stulang Laut which there are some places where we can settle down to have a magnificent sea view that looks across Singapore . This picture is taken in the morning where the sea water evaporates forming magnificent mist.",
+     "bredd": 2332,
+     "hojd": 3264,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Malaysia_Singapore_Border.jpg/960px-Malaysia_Singapore_Border.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Straits of Johor",
+      "Stulang Beach"
+     ],
+     "smal": false,
+     "hamtad_fil": "singapore-blir-sjalvstandigt-1965__Malaysia_Singapore_Border.jpg"
+    },
+    {
+     "fil": "File:Singapore and Malaysia at Night (154170).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Singapore_and_Malaysia_at_Night_(154170).jpg",
+     "kalla": "commons-sok",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Astronaut photograph ISS070-E-80842 was acquired on January 26, 2024, with a Nikon D5 digital camera using a focal length of 116 millimeters. It is provided by the ISS Crew Earth Observations Facility and the Earth Science and Remote Sensing Unit, Johnson Space Center. The image was taken by a member of the Expedition 70 crew. The International Space Station Program supports the laboratory as part of the ISS National Lab to help astronauts take pictures of Earth that will be of the greatest value to scientists and the public, and to make those images freely available on the Internet. Additional images taken by astronauts and cosmonauts can be viewed at the NASA/JSC Gateway to Astronaut Photography of Earth. Caption by Sara Schmidt, GeoControl Systems, JETS II Contract at NASA-JSC, and Randall Walker, University of Texas at El Paso, JETS II Contract at NASA-JSC.",
+     "datum": "Taken on 26 January 2024",
+     "datum_original": "Taken on 26 January 2024",
+     "datum_fil": "2025-10-06 01:08:02",
+     "kredit": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: 154170 and Alternate ID: iss070e080842 .",
+     "beskrivning": "An astronaut aboard the International Space Station captured this photograph of nighttime lights in Southeast Asia, including parts of Singapore and Malaysia. Shipping ports line the coastlines, and boats dot the Singapore Strait. The Johore Strait separates Singapore (south) from Peninsular Malaysia (north). The urban area of Singapore encompasses the country’s main island, Singapore Island, in addition to numerous smaller islands scattered throughout the Johore and Singapore straits. Two illuminated bridges, the Johor Causeway in the central region and the Second Link toward the west, connect the two countries. The Strait of Malacca on the top-left side of the image appears dark, lacking much light from boats or land, whereas the right side is lined with small villages of mainland Malaysia. The nighttime lights of developed areas glow with white and yellow tones. The capital city of Singapore displays the brightest and highest-density cluster of lights. Across the strait, the city center of Johor Bahru is similarly illuminated. Urban lights shift to a more orange hue away from the center. These color variations are often related to the use of light-emitting diode (LED) or sodium lightbulbs. LEDs are whiter in hue and more commonly used in industrial, transportation, and dense city areas. Sodium bulbs are yellow-orange and often used in regions with a lower population density. An elongated dark shape is visible near the center of Singapore Island, indicating the dense vegetation of parks and nature reserves and water within reservoirs. This area provides a habitat for regional plants and animals, a natural refuge from city life for urban residents, and holds rainwater for human consumption. A brightly lit shipping port complex stands out against the dark waters west of the capital. The Singapore Changi Airport appears as a brightly lit rectangle on the island’s eastern side. The airport sits across the strait from one of the southernmost points of the Malaysian Peninsula, aglow with warmer, yellow-hued lights associated with port complexes. Astronaut photograph ISS070-E-80842 was acquired on January 26, 2024, with a Nikon D5 digital camera using a focal length of 116 millimeters. It is provided by the ISS Crew Earth Observations Facility and the Earth Science and Remote Sensing Unit, Johnson Space Center. The image was taken by a member of the Expedition 70 crew. The International Space Station Program supports the laboratory as part of the ISS National Lab to help astronauts take pictures of Earth that will be of the greatest value to scientists and the public, and to make those images freely available on the Internet. Additional images taken by astronauts and cosmonauts can be viewed at the NASA/JSC Gateway to Astronaut Photography of Earth. Caption by Sara Schmidt, GeoControl Systems, JETS II Contract at NASA-JSC, and Randall Walker, University of Texas at El Paso, JETS II Contract at NASA-JSC.",
+     "bredd": 3601,
+     "hojd": 3001,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Singapore_and_Malaysia_at_Night_%28154170%29.jpg/960px-Singapore_and_Malaysia_at_Night_%28154170%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "ISS Expedition 70 Crew Earth Observations",
+      "NASA Earth Observatory in 2025",
+      "Photographs of cities at night from space",
+      "Photos of Singapore from ISS",
+      "Satellite pictures of Malaysia"
+     ],
+     "smal": false,
+     "hamtad_fil": "singapore-blir-sjalvstandigt-1965__Singapore_and_Malaysia_at_Night_(154170).jpg"
+    },
+    {
+     "fil": "File:The Southeast Asian city-state of Singapore separated from Johor Bahru, Malaysia (iss073e0763866).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:The_Southeast_Asian_city-state_of_Singapore_separated_from_Johor_Bahru,_Malaysia_(iss073e0763866).jpg",
+     "kalla": "commons-sok",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "NASA Johnson Space Center",
+     "datum": "Taken on 21 September 2025",
+     "datum_original": "Taken on 21 September 2025",
+     "datum_fil": "2025-11-18 01:15:36",
+     "kredit": "This image or video was catalogued by Lyndon B. Johnson Space Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: iss073e0763866 .",
+     "beskrivning": "iss073e0763866 (Sept. 21, 2025) --- The Southeast Asian city-state of Singapore (center), separated from Johor Bahru, Malaysia (left), by the Johor Strait, is pictured at approximately 12:34 a.m. from the International Space Station as it orbited 260 miles above. Singapore Changi Airport (right center) sits along the Straits of Singapore and features the world’s tallest indoor waterfall and a forest with over 2,000 trees and 100,000 shrubs. The bright rectangular area at bottom center is Pasir Panjang Terminal, designed to accommodate some of the world’s largest container vessels.",
+     "bredd": 8256,
+     "hojd": 5504,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/The_Southeast_Asian_city-state_of_Singapore_separated_from_Johor_Bahru%2C_Malaysia_%28iss073e0763866%29.jpg/960px-The_Southeast_Asian_city-state_of_Singapore_separated_from_Johor_Bahru%2C_Malaysia_%28iss073e0763866%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "ISS Expedition 73 Crew Earth Observations",
+      "Photographs of cities at night from space",
+      "Photos of Singapore from ISS"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Lightning strikes over the Southeast Asian city-state of Singapore (iss073e0300048).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Lightning_strikes_over_the_Southeast_Asian_city-state_of_Singapore_(iss073e0300048).jpg",
+     "kalla": "commons-sok",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "NASA Johnson Space Center",
+     "datum": "2025-06-15",
+     "datum_original": "2025-06-15",
+     "datum_fil": "2025-07-24 01:11:42",
+     "kredit": "This image or video was catalogued by Lyndon B. Johnson Space Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: iss073e0300048 .",
+     "beskrivning": "iss073e0300048 (June 15, 2025) --- Lightning (top center) is captured striking and illuminating the clouds during a storm over the Southeast Asian city-state of Singapore separated from the Malaysian city of Johor Bahru by the Johor Strait. Singapore's population is just over 6 million while Johor Bahru's is nearly 860,000. The International Space Station was orbiting 259 miles above the South China Sea at approximately 3:18 a.m. local time when this photograph was taken.",
+     "bredd": 4128,
+     "hojd": 2752,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Lightning_strikes_over_the_Southeast_Asian_city-state_of_Singapore_%28iss073e0300048%29.jpg/960px-Lightning_strikes_over_the_Southeast_Asian_city-state_of_Singapore_%28iss073e0300048%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "ISS Expedition 73 Crew Earth Observations",
+      "Lightning strikes",
+      "Photographs of cities at night from space",
+      "Photos of Singapore from ISS"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Singapore ESA24303635.jpeg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Singapore_ESA24303635.jpeg",
+     "kalla": "commons-sok",
+     "licens": "Attribution",
+     "licensklass": null,
+     "licensstatus": "flagga",
+     "licensadress": null,
+     "upphovsperson": "European Space Agency",
+     "datum": "10 June 2022 (upload date)",
+     "datum_original": "10 June 2022 (upload date)",
+     "datum_fil": "2022-06-13 12:44:34",
+     "kredit": "Singapore",
+     "beskrivning": "This radar image, captured by the Copernicus Sentinel-1 mission, shows us the only city-island-nation – Singapore – and one of the busiest ports in the world. Zoom in to explore this image at its full resolution or click on the circles to learn more about the features in it. The Republic of Singapore is located just off the southern tip of the Malayan Peninsula, between Malaysia and Indonesia, around 135 km north of the equator. It consists of the 710 sq km Singapore Island, visible in the top-centre of the image, as well as some 60 small islets. Nearly two-thirds of the Singapore Island is less than 15 m above sea level. The highest summit, Timah Hill, has an elevation of only 160 m. Changi Airport, one of the largest transportation hubs in Asia, can be seen at the eastern end of the island. Singapore Island is separated from the Peninsular Malaysia to the north by the Johore Strait, a narrow channel crossed by a road and train causeway, while the southern end faces the Singapore Strait, where the Riau-Lingga Archipelago (part of Indonesia) extends. Singapore is home to the largest port in Southeast Asia and one of the busiest in the world. The port offers connectivity to more than 600 ports in 123 countries. It owes its growth and prosperity to its position at the southern extremity of the Malay Peninsula, where it dominates the Strait of Malacca, which connects the Indian Ocean to the South China Sea. This week’s image contains satellite data stitched together from three separate radar scans, in order to detect changes occurring between acquisitions. The sea surface reflects the radar signal away from the satellite, making water appear dark in the image and contrasts with metal objects, in this case ships and vessels, which appear as bright, sparkly dots in the dark water. In this image, boats from 28 December 2021 appear in red, those from 9 January 2022 appear in green, and those from 21 January 2022 appear in blue. The various colours in the ocean are due to the changing surface currents and sediments from river deltas, while major cities and towns are visible in white owing to the strong reflection of the radar signal. The advantage of radar as a remote sensing tool is that it can image Earth’s surface through rain and cloud, and regardless of whether it is day or night. This is particularly useful for monitoring areas prone to long periods of darkness – such as the Arctic – or providing imagery for emergency response during extreme weather conditions. This image is also featured on the Earth from Space video programme.",
+     "bredd": 3335,
+     "hojd": 2388,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Singapore_ESA24303635.jpeg/960px-Singapore_ESA24303635.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Satellite pictures of Singapore",
+      "Sentinel-1 images"
+     ],
+     "smal": false,
+     "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: Attribution",
+     "hamtad_fil": null
+    }
+   ],
+   "soktext": "Singapore separates from Malaysia Singapore"
+  },
+  {
+   "id": "botswanas-sjalvstandighet-1966",
+   "titel": "Botswana blir självständigt med ny huvudstad",
+   "start": 1966,
+   "varldsdel": "Afrika",
+   "kandidater": [],
+   "soktext": "Botswana becomes independent with a new capital"
+  },
+  {
+   "id": "guinea-bissaus-sjalvstandighet-1973",
+   "titel": "Guinea-Bissau utropar sin självständighet",
+   "start": 1973,
+   "varldsdel": "Afrika",
+   "kandidater": [],
+   "soktext": "Guinea-Bissau declares independence Madina do Boé"
+  },
+  {
+   "id": "marshalloarna-fri-association-1986",
+   "titel": "Marshallöarna och Mikronesien styr sig själva",
+   "start": 1986,
+   "varldsdel": "Oceanien",
+   "kandidater": [],
+   "soktext": "The Marshall Islands and Micronesia govern themselves"
+  },
+  {
+   "id": "rumanska-revolutionen-1989",
+   "titel": "Revolutionen i Rumänien börjar i Timișoara",
+   "start": 1989,
+   "varldsdel": "Europa",
+   "kandidater": [],
+   "soktext": "The Romanian revolution begins in Timișoara Timișoara"
+  },
+  {
+   "id": "namibias-sjalvstandighet-1990",
+   "titel": "Namibia blir självständigt från Sydafrika",
+   "start": 1990,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:African nations order of independence 1950-1993.gif",
+     "filsida": "https://commons.wikimedia.org/wiki/File:African_nations_order_of_independence_1950-1993.gif",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 3.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "upphovsperson": "No machine-readable author provided. Roke~commonswiki assumed (based on copyright claims).",
+     "datum": "1 August 2006 (original upload date)",
+     "datum_original": "1 August 2006 (original upload date)",
+     "datum_fil": "2013-01-20 13:05:20",
+     "kredit": "No machine-readable source provided. Own work assumed (based on copyright claims).",
+     "beskrivning": "Order of independence of African nations 1950-1993, as listed on List of countries by date of nationhood . Made in photoshop from various historical maps on wikipedia all based on Vardion 's Image:BlankMap-World.png",
+     "bredd": 450,
+     "hojd": 355,
+     "mime": "image/gif",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/4/4a/African_nations_order_of_independence_1950-1993.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Animated GIF files with white background",
+      "Animated maps of Africa",
+      "Decolonization of Africa",
+      "Maps of the history of Africa"
+     ],
+     "smal": true,
+     "hamtad_fil": "namibias-sjalvstandighet-1990__African_nations_order_of_independence_1950-1993.gif"
+    },
+    {
+     "fil": "File:A Very Dry Season (MODIS 2019-10-21).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:A_Very_Dry_Season_(MODIS_2019-10-21).jpg",
+     "kalla": "commons-sok",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "MODIS Land Rapid Response Team, NASA GSFC",
+     "datum": "Taken on 18 October 2019",
+     "datum_original": "Taken on 18 October 2019",
+     "datum_fil": "2024-02-17 02:57:59",
+     "kredit": "This image or video was catalogued by Goddard Space Flight Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: 2019-10-21 .",
+     "beskrivning": "In southern Africa, the dry season usually begins in late April or May, coming to an end when rains fall in November, bringing life-giving water and cooler temperatures to the region. The heaviest rains, which fall in the highlands of Angola in summer (January and February), slowly flow down the Okavango River to spread across the wide Okavango River Delta by June, creating an oasis in the midst of the dry season which supports agriculture, animal life, tourism and other human activity. The flow typically also fills Lake Ngami, southwest of the Delta, a shallow lake that has been designated an Important Bird Area by Birdlife International, at least in good years. Good years are becoming harder to find in this region, however, thanks to persistent and sometimes unrelenting drought. In October, 2018, the Global Disaster Alert and Coordination System (GDACS) reported an Orange Alert for drought for Southern Africa, including Botswana, Lesotho, Mozambique, Namibia, South Africa, and Zimbabwe. That report predicted an extended, worsening drought over at least the next year. The drought has certainly persisted, but the situation was worse than expected. The longed-for rains barely materialized, proving erratic and limited. By September, the drought had deepened, creating severe food insecurity, and loss of livestock and wildlife. Even tourism was impacted, with the waters of Victoria Falls, touted as the world’s largest waterfall, carrying only about one-third of the normal flow. In mid-September, a photojournalist, Martin Harvey, visited Lake Ngami. He documented the devastation of the nearly-dry lake: hippopotamus shoulder-to-shoulder in the last inches of muddy lake water; livestock stuck in deep mud as they frantically fought to find a drink; and people trying to catch the last of the catfish before they died in the drying lake. On October 9, the United Nations World Food Programme published a report that stated, “With temperatures rising at twice the global average and designated a climate “hotspot” by the intergovernmental Panel on Climate Change, Southern Africa has experienced normal rainfall in just one of the last five growing seasons.” A record 45 million people in the 16-nation South African Development Community (SADC) face severe food insecurity, with 9.2 million people experiencing “crisis” or “emergency” levels of food insecurity in eight Southern Africa countries. The report stated that in late 2018 and early 2019 many western and central areas experienced the driest growing season in a generation, precipitating widespread crop failure in Zimbabwe, northern Namibia and southern parts of Angola, Botswana and Zambia. The population in “crisis” or “emergency” status is likely to rise to 13 million early in 2020. Competition for water and food has impacted the relationship between animals and humans. When driven by thirst, elephants have been reported attempting to break fencing to gain access to swimming pools. Some groups have tried to help by drilling boreholes, so that elephants could find water away from human settlements. But competition for limited resources has become a political issue, particularly in Botswana, where an elephant population of about 130,000 competes with a human population of just over 2 million. In May, President Mokgweetsi Masisi lifted a ban on the trophy hunting of elephants. He was quoted by The Independent as saying that, in his view, the numbers of elephants are now “far more than Botswana’s fragile environment, already stressed by drought and other effects of climate change, can safely accommodate,” leading to a “sharp increase” in conflict between humans and elephants. He hopes a limited, permit-oriented culling of elephant will help alleviate the crisis. On October 18, 2019, the Moderate Resolution Imaging Spectroradiometer (MODIS) on board NASA’s Aqua satellite acquired a true-color image of part of Southern Africa including the counties of Angola, Zimbabwe, Zambia, and Botswana. The entire area appears washed in browns and tans, with only a few areas showing substantial green of vegetation. The highlands of Angola (upper left) are substantially green, with the course of several rivers also outlined in green. The Okavango River, which terminates in the fan-like Okavango River Delta shows little water in its banks or green along its banks. The Delta itself appears more like a few relatively stubby fingers rather that the normally broad fan-shape so iconic in satellite images of the region. Due south of the greenest part of the Delta, the comma-shaped Lake Ngami, typically filled with blue water, appears almost completely brown due to widespread mud (best seen in high resolution). The large white areas are the Makagadikgai Salt Pans, one of the largest salt pans in the world.",
+     "bredd": 5588,
+     "hojd": 4251,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/A_Very_Dry_Season_%28MODIS_2019-10-21%29.jpg/960px-A_Very_Dry_Season_%28MODIS_2019-10-21%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "2019 satellite pictures",
+      "Photos by the Aqua (satellite) MODIS"
+     ],
+     "smal": false,
+     "hamtad_fil": "namibias-sjalvstandighet-1990__A_Very_Dry_Season_(MODIS_2019-10-21).jpg"
+    }
+   ],
+   "soktext": "Namibia becomes independent from South Africa"
+  },
+  {
+   "id": "eritrea-rostar-for-sjalvstandighet-1993",
+   "titel": "Eritrea röstar för självständighet",
+   "start": 1993,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Somaliland independence 26 June 1960.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Somaliland_independence_26_June_1960.jpg",
+     "kalla": "commons-sok",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "somalilandstandard",
+     "datum": "1960-06-26",
+     "datum_original": "1960-06-26",
+     "datum_fil": "2020-10-22 23:20:55",
+     "kredit": "http://somalilandstandard.com/somalilands-26th-june-1960-86-years-of-protectorate-comes-to-end/",
+     "beskrivning": "British Somaliland Protectorate was granted as an independent country on 26 June 1960. That year was famous for the phrase “the winds of change” within the British Empire as it was used in a speech by the then British Prime Minister, Harold Macmillan. Of the British colonies in the African continent, Somaliland became an independent state after Sudan (which became independent in 1956) and Ghana in 1957, while Ethiopia was never colonized. It was an imperial state. In its first session, the government of Somaliland voted for union with brothers in the South with an overwhelming majority.",
+     "bredd": 1200,
+     "hojd": 599,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Somaliland_independence_26_June_1960.jpg/960px-Somaliland_independence_26_June_1960.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "1960-06-26",
+      "British Somaliland",
+      "Independence Day (State of Somaliland)",
+      "Somaliland",
+      "State of Somaliland"
+     ],
+     "smal": false,
+     "hamtad_fil": "eritrea-rostar-for-sjalvstandighet-1993__Somaliland_independence_26_June_1960.jpg"
+    }
+   ],
+   "soktext": "Eritrea votes for independence"
+  },
+  {
+   "id": "osttimor-blir-sjalvstandigt-2002",
+   "titel": "Östtimor blir självständigt",
+   "start": 2002,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Portugal Império total.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Portugal_Imp%C3%A9rio_total.png",
+     "kalla": "commons-sok",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "The Ogre at English Wikipedia / Later versions were uploaded by The Red Hat of Pat Ferrick at English Wikipedia .",
+     "datum": "30 March 2007 (original upload date)",
+     "datum_original": "30 March 2007 (original upload date)",
+     "datum_fil": "2010-07-25 12:53:55",
+     "kredit": "Transferred from en.wikipedia to Commons.",
+     "beskrivning": "An anachronous map of the Portuguese Empire (1415-1999). Red - actual possessions Olive green - explorations Orange - areas of influence and trade Pink - claims of sovereignty Light green - trading posts Blue - main sea explorations, routes and areas of influence.",
+     "bredd": 1425,
+     "hojd": 625,
+     "mime": "image/png",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Portugal_Imp%C3%A9rio_total.png/960px-Portugal_Imp%C3%A9rio_total.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Maps of sea routes",
+      "Maps of the Portuguese Empire",
+      "Maps of the history of India",
+      "Maps using Tordesillas prime meridian"
+     ],
+     "smal": false,
+     "hamtad_fil": "osttimor-blir-sjalvstandigt-2002__Portugal_Império_total.png"
+    }
+   ],
+   "soktext": "Timor-Leste becomes independent"
+  }
+ ]
+}
