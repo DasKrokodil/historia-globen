@@ -13774,7 +13774,13 @@
     {"id": "smg-le-prince-kamera", "title": "Science Museum Group: Le Prince single-lens cine camera", "url": "https://collection.sciencemuseumgroup.org.uk/objects/co18634/le-prince-single-lens-cine-camera-cine-camera-cinematograph", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2026-12-29"},
     {"id": "guinness-first-surviving-film", "title": "Guinness World Records: First surviving film", "url": "https://www.guinnessworldrecords.com/world-records/first-surviving-film", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2026-12-29"},
     {"id": "wp-horse-in-motion", "title": "The Horse in Motion – Wikipedia", "url": "https://en.wikipedia.org/wiki/The_Horse_in_Motion", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
-<<<<<<< HEAD
+    {"id": "wp-danish-west-indies", "title": "Danish West Indies – Wikipedia", "url": "https://en.wikipedia.org/wiki/Danish_West_Indies", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
+    {"id": "wp-frederiksted", "title": "Frederiksted – Wikipedia", "url": "https://en.wikipedia.org/wiki/Frederiksted", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
+    {"id": "wp-slavery-in-zanzibar", "title": "Slavery in Zanzibar – Wikipedia", "url": "https://en.wikipedia.org/wiki/Slavery_in_Zanzibar", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
+    {"id": "wp-slavery-in-nepal", "title": "Slavery in Nepal – Wikipedia", "url": "https://en.wikipedia.org/wiki/Slavery_in_Nepal", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
+    {"id": "wp-slavery-in-saudi-arabia", "title": "Slavery in Saudi Arabia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Slavery_in_Saudi_Arabia", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
+    {"id": "wp-faisal-of-saudi-arabia", "title": "Faisal of Saudi Arabia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Faisal_of_Saudi_Arabia", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
+    {"id": "wp-riyadh", "title": "Riyadh – Wikipedia", "url": "https://en.wikipedia.org/wiki/Riyadh", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
     {"id": "wp-menin-gate", "title": "Menin Gate – Wikipedia", "url": "https://en.wikipedia.org/wiki/Menin_Gate", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
     {"id": "wp-great-plague-of-marseille", "title": "Great Plague of Marseille – Wikipedia", "url": "https://en.wikipedia.org/wiki/Great_Plague_of_Marseille", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
     {"id": "wp-marseille", "title": "Marseille – Wikipedia", "url": "https://en.wikipedia.org/wiki/Marseille", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
@@ -13790,14 +13796,5 @@
     {"id": "wp-kingdom-of-candia", "title": "Kingdom of Candia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Kingdom_of_Candia", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
     {"id": "wp-heraklion", "title": "Heraklion – Wikipedia", "url": "https://en.wikipedia.org/wiki/Heraklion", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
     {"id": "wp-hosios-loukas", "title": "Hosios Loukas – Wikipedia", "url": "https://en.wikipedia.org/wiki/Hosios_Loukas", "license": "CC BY-SA 4.0", "checked": "2026-12-29"}
-=======
-    {"id": "wp-danish-west-indies", "title": "Danish West Indies – Wikipedia", "url": "https://en.wikipedia.org/wiki/Danish_West_Indies", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
-    {"id": "wp-frederiksted", "title": "Frederiksted – Wikipedia", "url": "https://en.wikipedia.org/wiki/Frederiksted", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
-    {"id": "wp-slavery-in-zanzibar", "title": "Slavery in Zanzibar – Wikipedia", "url": "https://en.wikipedia.org/wiki/Slavery_in_Zanzibar", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
-    {"id": "wp-slavery-in-nepal", "title": "Slavery in Nepal – Wikipedia", "url": "https://en.wikipedia.org/wiki/Slavery_in_Nepal", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
-    {"id": "wp-slavery-in-saudi-arabia", "title": "Slavery in Saudi Arabia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Slavery_in_Saudi_Arabia", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
-    {"id": "wp-faisal-of-saudi-arabia", "title": "Faisal of Saudi Arabia – Wikipedia", "url": "https://en.wikipedia.org/wiki/Faisal_of_Saudi_Arabia", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
-    {"id": "wp-riyadh", "title": "Riyadh – Wikipedia", "url": "https://en.wikipedia.org/wiki/Riyadh", "license": "CC BY-SA 4.0", "checked": "2026-12-29"}
->>>>>>> origin/main
   ]
 }
