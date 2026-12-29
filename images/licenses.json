@@ -507,6 +507,21 @@
       }
     },
     {
+      "eventId": "alhambra-borjar-byggas-1238",
+      "eventTitle": "Alhambra börjar byggas i Granada",
+      "file": "images/events/alhambra-borjar-byggas-1238.webp",
+      "kind": "historisk",
+      "credit": "Eva L / Wikimedia Commons",
+      "license": "CC BY-SA 3.0 ES",
+      "source": {
+        "id": "commons-bild-alhambra-borjar-byggas-1238",
+        "title": "Alhambra Generalife 7 – Eva L (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Alhambra_Generalife_7.jpg",
+        "license": "CC BY-SA 3.0 ES",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "allendemeteoriten-1969",
       "eventTitle": "Allendemeteoriten faller i Chihuahua",
       "file": "images/events/allendemeteoriten-1969.webp",
@@ -897,6 +912,21 @@
       }
     },
     {
+      "eventId": "antikytheravraket",
+      "eventTitle": "Skeppet med Antikytheramekanismen sjunker",
+      "file": "images/events/antikytheravraket.webp",
+      "kind": "historisk",
+      "credit": "Gary Todd from Xinzheng, China / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-antikytheravraket",
+        "title": "Ancient Greece Marble from the Antikythera Shipwreck (28399099692) – Gary Todd from Xinzheng, China (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ancient_Greece_Marble_from_the_Antikythera_Shipwreck_(28399099692).jpg",
+        "license": "CC0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "antoninska-pesten",
       "eventTitle": "Antoninska pesten",
       "file": "images/events/antoninska-pesten.webp",
@@ -1176,6 +1206,21 @@
       }
     },
     {
+      "eventId": "artemistemplet-i-efesos-byggs",
+      "eventTitle": "Ett stort Artemistempel börjar byggas i Efesos",
+      "file": "images/events/artemistemplet-i-efesos-byggs.webp",
+      "kind": "historisk",
+      "credit": "Shonagon / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-artemistemplet-i-efesos-byggs",
+        "title": "Diane de Versailles - Musée du Louvre AGER Ma 589 – Shonagon (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Diane_de_Versailles_-_Mus%C3%A9e_du_Louvre_AGER_Ma_589.jpg",
+        "license": "CC0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "aryabhata-indiens-forsta-satellit",
       "eventTitle": "Aryabhata, Indiens första satellit",
       "file": "images/events/aryabhata-indiens-forsta-satellit.webp",
@@ -1187,6 +1232,21 @@
         "title": "2 Rupees (Reverse) Aryabhata – Reserve Bank of India / AKS.9955 (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:2_Rupees_(Reverse)_Aryabhata.jpg",
         "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
+      "eventId": "askan-fran-campi-flegrei-nar-don",
+      "eventTitle": "Askan från Campi Flegrei når Don",
+      "file": "images/events/askan-fran-campi-flegrei-nar-don.webp",
+      "kind": "historisk",
+      "credit": "NASA / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-askan-fran-campi-flegrei-nar-don",
+        "title": "Pozzuoli NASA ISS004-E-5376 added names – NASA (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pozzuoli_NASA_ISS004-E-5376_added_names.jpg",
+        "license": "Public domain",
         "checked": "2026-12-29"
       }
     },
@@ -1563,6 +1623,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:British_Museum,_Babylon_Astronomical_Diary,_331-330_BC.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "babylons-hangande-tradgardar",
+      "eventTitle": "Babylons hängande trädgårdar sägs anläggas",
+      "file": "images/events/babylons-hangande-tradgardar.webp",
+      "kind": "historisk",
+      "credit": "Safa.daneshvar / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-babylons-hangande-tradgardar",
+        "title": "001125-Babylon-IMG 8063-2 – Safa.daneshvar (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:001125-Babylon-IMG_8063-2.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -2280,6 +2355,21 @@
       }
     },
     {
+      "eventId": "belitungvraket",
+      "eventTitle": "Ett arabiskt fartyg med last från Tangkina förliser vid Belitung",
+      "file": "images/events/belitungvraket.webp",
+      "kind": "historisk",
+      "credit": "Okänd upphovsperson / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-belitungvraket",
+        "title": "Bronze mirror with cosmological decoration from the Belitung shipwreck, ArtScience Museum, Singapore - 20110618 – Unknown author Unknown author . (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bronze_mirror_with_cosmological_decoration_from_the_Belitung_shipwreck,_ArtScience_Museum,_Singapore_-_20110618.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "bencao-gangmu-trycks-1596",
       "eventTitle": "Bencao gangmu trycks i Nanjing",
       "file": "images/events/bencao-gangmu-trycks-1596.webp",
@@ -2471,6 +2561,21 @@
         "title": "Elizabeth Tower and the north front of the Palace of Westminster, London – Christian David (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg",
         "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
+      "eventId": "bimaristan-i-bagdad-805",
+      "eventTitle": "Det första dokumenterade allmänna sjukhuset i Bagdad",
+      "file": "images/events/bimaristan-i-bagdad-805.webp",
+      "kind": "historisk",
+      "credit": "Bernard Gagnon / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-bimaristan-i-bagdad-805",
+        "title": "Bimaristan Argun 03 – Bernard Gagnon (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bimaristan_Argun_03.jpg",
+        "license": "CC BY-SA 3.0",
         "checked": "2026-12-29"
       }
     },
@@ -2946,6 +3051,36 @@
         "url": "https://commons.wikimedia.org/wiki/File:Brukenthal-Museum_Sibiu_-_Innere_(2023)_-_img_23.jpg",
         "license": "CC BY 4.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "brunelleschis-kupol",
+      "eventTitle": "Brunelleschis kupol byggs över domen i Florens",
+      "file": "images/events/brunelleschis-kupol.webp",
+      "kind": "historisk",
+      "credit": "Gary Campbell-Hall / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-brunelleschis-kupol",
+        "title": "Cattedrale di Santa Maria del Fiore – Il Duomo di Firenze – Gary Campbell-Hall (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
+      "eventId": "bryggeriet-i-tell-el-farkha",
+      "eventTitle": "Bryggeriet i Tell el-Farkha",
+      "file": "images/events/bryggeriet-i-tell-el-farkha.webp",
+      "kind": "historisk",
+      "credit": "Heidi Kontkanen / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-bryggeriet-i-tell-el-farkha",
+        "title": "Male figurine from Tell el-Farkha. Late Predynastic period (Naqada IIIB, c. 3200–3000 BCE). Egyptian Museum (Cairo). 30cm height (cropped) – Heidi Kontkanen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Male_figurine_from_Tell_el-Farkha._Late_Predynastic_period_(Naqada_IIIB,_c._3200%E2%80%933000_BCE)._Egyptian_Museum_(Cairo)._30cm_height_(cropped).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -3699,6 +3834,21 @@
       }
     },
     {
+      "eventId": "chinampas-i-mexikodalen",
+      "eventTitle": "Chinampas, odlingsbäddar i sjöarna i Mexikodalen",
+      "file": "images/events/chinampas-i-mexikodalen.webp",
+      "kind": "historisk",
+      "credit": "Karl Weule, †1926 / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-chinampas-i-mexikodalen",
+        "title": "Chinampas – Karl Weule, †1926 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Chinampas.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "chinchorromumier",
       "eventTitle": "Chinchorromumierna",
       "file": "images/events/chinchorromumier.webp",
@@ -3945,6 +4095,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Hieroglyphic_Stairway_of_Cop%C3%A1n_and_stela_M_(40008952385).jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "corlea-vagen-byggs",
+      "eventTitle": "Vägen över mossen vid Corlea byggs",
+      "file": "images/events/corlea-vagen-byggs.webp",
+      "kind": "historisk",
+      "credit": "Sheila1988 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-corlea-vagen-byggs",
+        "title": "Corlea Trackway ii – Sheila1988 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Corlea_Trackway_ii.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -4962,6 +5127,21 @@
       }
     },
     {
+      "eventId": "egtvedflickan",
+      "eventTitle": "Egtvedflickan begravs",
+      "file": "images/events/egtvedflickan.webp",
+      "kind": "historisk",
+      "credit": "Roberto Fortuna & Kira Ursem, Nationalmuseet, Danmark / Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-bild-egtvedflickan",
+        "title": "DO-4368-Egtvedpigens dragt – Roberto Fortuna & Kira Ursem, Nationalmuseet, Danmark (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:DO-4368-Egtvedpigens_dragt.jpg",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "egypten-enas",
       "eventTitle": "Egypten enas under Narmer",
       "file": "images/events/egypten-enas.webp",
@@ -5199,6 +5379,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ensisheim_meteorit_donnerstein_1_vss2007.jpg",
         "license": "CC BY-SA 2.0 DE",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "eratosthenes-mater-jordens-omkrets",
+      "eventTitle": "Eratosthenes räknar ut jordens omkrets",
+      "file": "images/events/eratosthenes-mater-jordens-omkrets.webp",
+      "kind": "historisk",
+      "credit": "Bernardo Strozzi / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-eratosthenes-mater-jordens-omkrets",
+        "title": "Eratosthenes Teaching in Alexandria (Bernardo Strozzi, Montreal) – Bernardo Strozzi (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Eratosthenes_Teaching_in_Alexandria_(Bernardo_Strozzi,_Montreal).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -5553,6 +5748,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Lehman_Brothers-NYC-20080915.jpg",
         "license": "CC BY 2.0",
         "checked": "2026-11-05"
+      }
+    },
+    {
+      "eventId": "fiskkrokar-av-snackskal-i-new-south-wales",
+      "eventTitle": "Fiskkrokar av snäckskal på Australiens sydöstra kust",
+      "file": "images/events/fiskkrokar-av-snackskal-i-new-south-wales.webp",
+      "kind": "historisk",
+      "credit": "Sharktopus / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-fiskkrokar-av-snackskal-i-new-south-wales",
+        "title": "LivingAbalone – Sharktopus (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:LivingAbalone.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -6651,6 +6861,21 @@
       }
     },
     {
+      "eventId": "gaocheng-observatoriet-1276",
+      "eventTitle": "Observatoriet i Gaocheng byggs",
+      "file": "images/events/gaocheng-observatoriet-1276.webp",
+      "kind": "historisk",
+      "credit": "xiquinhosilva / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-gaocheng-observatoriet-1276",
+        "title": "15465-Dengfeng (49067779183) – xiquinhosilva (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:15465-Dengfeng_(49067779183).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "garamanterna-i-fezzan",
       "eventTitle": "Garamanternas rike i Sahara",
       "file": "images/events/garamanterna-i-fezzan.webp",
@@ -6888,6 +7113,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Tabla_Za_Dicu_03.jpg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "glasogon-i-italien-omkring-1290",
+      "eventTitle": "Glasögon börjar tillverkas i Italien",
+      "file": "images/events/glasogon-i-italien-omkring-1290.webp",
+      "kind": "historisk",
+      "credit": "عدنان حليم / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-glasogon-i-italien-omkring-1290",
+        "title": "Glasses black – عدنان حليم (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Glasses_black.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -7492,6 +7732,21 @@
       "credit": "AI-genererad med ChatGPT, 2026-10-29",
       "license": "CC BY 4.0",
       "source": null
+    },
+    {
+      "eventId": "gwanggaetostelen",
+      "eventTitle": "Gwanggaetostelen",
+      "file": "images/events/gwanggaetostelen.webp",
+      "kind": "historisk",
+      "credit": "Straitgate at English Wikipedia / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gwanggaetostelen",
+        "title": "Gwanggaeto Stele – Straitgate at English Wikipedia (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gwanggaeto_Stele.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
     },
     {
       "eventId": "haamonga-a-maui",
@@ -8283,6 +8538,21 @@
       }
     },
     {
+      "eventId": "horyu-ji-byggs-607",
+      "eventTitle": "Prins Shotoku grundar templet Horyu-ji",
+      "file": "images/events/horyu-ji-byggs-607.webp",
+      "kind": "historisk",
+      "credit": "663highland / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-horyu-ji-byggs-607",
+        "title": "Horyu-ji11s3200 – 663highland (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Horyu-ji11s3200.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "hsinchu-science-park",
       "eventTitle": "Hsinchu Science Park grundas",
       "file": "images/events/hsinchu-science-park.webp",
@@ -8430,6 +8700,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Thesaurus_opticus_Titelblatt.jpg",
         "license": "Public domain",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "ibn-battuta-i-taghaza-1352",
+      "eventTitle": "Ibn Battuta besöker saltgruvorna i Taghaza",
+      "file": "images/events/ibn-battuta-i-taghaza-1352.webp",
+      "kind": "historisk",
+      "credit": "أبو عبد الله محمد بن جزي ابن بطوطة / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-ibn-battuta-i-taghaza-1352",
+        "title": "MS Arabe 2291 تحفة النظار في غرائب الأمصار وعجائب الأسفار (cropped) – أبو عبد الله محمد بن جزي ابن بطوطة (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:MS_Arabe_2291_%D8%AA%D8%AD%D9%81%D8%A9_%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D8%B1_%D9%81%D9%8A_%D8%BA%D8%B1%D8%A7%D8%A6%D8%A8_%D8%A7%D9%84%D8%A3%D9%85%D8%B5%D8%A7%D8%B1_%D9%88%D8%B9%D8%AC%D8%A7%D8%A6%D8%A8_%D8%A7%D9%84%D8%A3%D8%B3%D9%81%D8%A7%D8%B1_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -8673,6 +8958,21 @@
       }
     },
     {
+      "eventId": "indigo-i-huaca-prieta",
+      "eventTitle": "Indigoblå bomull i Huaca Prieta",
+      "file": "images/events/indigo-i-huaca-prieta.webp",
+      "kind": "historisk",
+      "credit": "Okänd upphovsperson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-indigo-i-huaca-prieta",
+        "title": "CottonPlant (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:CottonPlant.JPG",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "indonesiens-sjalvstandighet",
       "eventTitle": "Indonesien utropar sin självständighet",
       "file": "images/events/indonesiens-sjalvstandighet.webp",
@@ -8853,6 +9153,21 @@
       }
     },
     {
+      "eventId": "ise-helgedomen-byggs-om",
+      "eventTitle": "Ise-helgedomen byggs om vart tjugonde år",
+      "file": "images/events/ise-helgedomen-byggs-om.webp",
+      "kind": "historisk",
+      "credit": "N yotarou / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-ise-helgedomen-byggs-om",
+        "title": "Naiku 04 – N yotarou (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Naiku_04.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "ishangobenet",
       "eventTitle": "Ishangobenet",
       "file": "images/events/ishangobenet.webp",
@@ -8880,6 +9195,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Declaration_of_State_of_Israel_1948.jpg",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "izapas-stelar",
+      "eventTitle": "Izapas stelar och altare",
+      "file": "images/events/izapas-stelar.webp",
+      "kind": "historisk",
+      "credit": "Simon Burchell / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-izapas-stelar",
+        "title": "Izapa ruins 1 – Simon Burchell (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Izapa_ruins_1.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -8970,6 +9300,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mamoru_Shigemitsu_signs_the_Instrument_of_Surrender,_officially_ending_the_Second_World_War.jpg",
         "license": "Public domain",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "jarnframstallning-i-nok",
+      "eventTitle": "Järnframställning i Nokkulturen",
+      "file": "images/events/jarnframstallning-i-nok.webp",
+      "kind": "historisk",
+      "credit": "User:FA2010 / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-jarnframstallning-i-nok",
+        "title": "Africa Nok Head Kimbell – User:FA2010 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Africa_Nok_Head_Kimbell.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -9423,6 +9768,21 @@
       }
     },
     {
+      "eventId": "justinianska-pesten-541",
+      "eventTitle": "Justinianska pesten",
+      "file": "images/events/justinianska-pesten-541.webp",
+      "kind": "historisk",
+      "credit": "Josse Lieferinxe / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-justinianska-pesten-541",
+        "title": "Plaguet03 – Josse Lieferinxe (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Plaguet03.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "justinianska-pesten-nar-egypten",
       "eventTitle": "Justinianska pesten når Egypten",
       "file": "images/events/justinianska-pesten-nar-egypten.webp",
@@ -9603,6 +9963,21 @@
       }
     },
     {
+      "eventId": "kakao-i-santa-ana-la-florida",
+      "eventTitle": "Kakao i Santa Ana-La Florida",
+      "file": "images/events/kakao-i-santa-ana-la-florida.webp",
+      "kind": "historisk",
+      "credit": "SimonLuzuriaga / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-kakao-i-santa-ana-la-florida",
+        "title": "SantaAna-LaFlorida VistaAerea 1 – SimonLuzuriaga (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:SantaAna-LaFlorida_VistaAerea_1.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "kalinga-erovras",
       "eventTitle": "Ashoka erövrar Kalinga",
       "file": "images/events/kalinga-erovras.webp",
@@ -9699,6 +10074,36 @@
         "url": "https://commons.wikimedia.org/wiki/File:Eastern_Sahel_in_Politische_Wandkarte_von_Africa_im_Ma%C3%9Fstabe_by_Heinrich_Kiepert.jpg",
         "license": "Public domain",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "kanishkas-stupa-peshawar",
+      "eventTitle": "Kanishkas stupa byggs i Peshawar",
+      "file": "images/events/kanishkas-stupa-peshawar.webp",
+      "kind": "historisk",
+      "credit": "Okänd upphovsperson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kanishkas-stupa-peshawar",
+        "title": "ShahJiKiDheriStupa (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:ShahJiKiDheriStupa.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
+      "eventId": "kanoterna-i-la-marmotta",
+      "eventTitle": "Kanoterna i La Marmotta",
+      "file": "images/events/kanoterna-i-la-marmotta.webp",
+      "kind": "historisk",
+      "credit": "Fiat 500e / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-bild-kanoterna-i-la-marmotta",
+        "title": "Lago di bracciano – Fiat 500e (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lago_di_bracciano.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -9819,6 +10224,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:%C3%96l1,_karlevi.JPG",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "karlsbron-borjar-byggas",
+      "eventTitle": "Bygget av Karlsbron börjar",
+      "file": "images/events/karlsbron-borjar-byggas.webp",
+      "kind": "historisk",
+      "credit": "Nakl. pohlednic Z. Broz, Praha / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-karlsbron-borjar-byggas",
+        "title": "Charles bridge and the Castle – Nakl. pohlednic Z. Broz, Praha (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Charles_bridge_and_the_Castle.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -10212,6 +10632,21 @@
       }
     },
     {
+      "eventId": "kinesiska-muren-binds-ihop",
+      "eventTitle": "Qindynastin binder ihop murar till Kinesiska muren",
+      "file": "images/events/kinesiska-muren-binds-ihop.webp",
+      "kind": "historisk",
+      "credit": "Severin.stalder / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-kinesiska-muren-binds-ihop",
+        "title": "The Great Wall of China at Jinshanling-edit – Severin.stalder (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "kingitanga-forsta-maorikungen",
       "eventTitle": "Kīngitanga: den förste maorikungen kröns",
       "file": "images/events/kingitanga-forsta-maorikungen.webp",
@@ -10461,6 +10896,21 @@
       }
     },
     {
+      "eventId": "kolossen-pa-rhodos-reses",
+      "eventTitle": "Kolossen på Rhodos reses",
+      "file": "images/events/kolossen-pa-rhodos-reses.webp",
+      "kind": "historisk",
+      "credit": "gravure sur bois de Sidney Barclay numérisée Google / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kolossen-pa-rhodos-reses",
+        "title": "Colosse de Rhodes (Barclay) – gravure sur bois de Sidney Barclay numérisée Google (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Colosse_de_Rhodes_(Barclay).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "kommunistiska-manifestet",
       "eventTitle": "Kommunistiska manifestet ges ut",
       "file": "images/events/kommunistiska-manifestet.webp",
@@ -10617,6 +11067,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Copernican_heliocentrism.jpg",
         "license": "Public domain",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "koppar-vid-akjoujt",
+      "eventTitle": "Koppar bryts och smälts vid Akjoujt",
+      "file": "images/events/koppar-vid-akjoujt.webp",
+      "kind": "historisk",
+      "credit": "Akjoujtcity / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-koppar-vid-akjoujt",
+        "title": "Akjoujt City – Akjoujtcity (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Akjoujt_City.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -11814,6 +12279,21 @@
       }
     },
     {
+      "eventId": "lomekwi-stenverktyg-3-3-miljoner-ar",
+      "eventTitle": "Stenverktyg vid Lomekwi, 3,3 miljoner år gamla",
+      "file": "images/events/lomekwi-stenverktyg-3-3-miljoner-ar.webp",
+      "kind": "historisk",
+      "credit": "Photograph: NASA / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-lomekwi-stenverktyg-3-3-miljoner-ar",
+        "title": "Lake turkana satellite – Photograph: NASA (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lake_turkana_satellite.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "londons-stora-brand",
       "eventTitle": "Londons stora brand",
       "file": "images/events/londons-stora-brand.webp",
@@ -12099,6 +12579,21 @@
       }
     },
     {
+      "eventId": "madabakartan-500-talet",
+      "eventTitle": "En karta över det heliga landet läggs i mosaik",
+      "file": "images/events/madabakartan-500-talet.webp",
+      "kind": "historisk",
+      "credit": "No machine-readable author provided. Disdero assumed (based on copyright claims). / Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-bild-madabakartan-500-talet",
+        "title": "Sapsaphas Madaba (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sapsaphas_Madaba.jpg",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "magdalenafloden-1342",
       "eventTitle": "Magdalenafloden i Centraleuropa",
       "file": "images/events/magdalenafloden-1342.webp",
@@ -12216,6 +12711,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Huaca_Prieta-3.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "majsen-tams-i-balsasdalen",
+      "eventTitle": "Majsen tämjs i Mexiko",
+      "file": "images/events/majsen-tams-i-balsasdalen.webp",
+      "kind": "historisk",
+      "credit": "Stephen Morrison/Africa Practice / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-majsen-tams-i-balsasdalen",
+        "title": "Africa Food Security 11 (10665081134) – Stephen Morrison/Africa Practice (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Africa_Food_Security_11_(10665081134).jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -13497,6 +14007,21 @@
       }
     },
     {
+      "eventId": "nabateerna-slar-sig-ner-i-petra",
+      "eventTitle": "Nabatéerna slår sig ner i Petra",
+      "file": "images/events/nabateerna-slar-sig-ner-i-petra.webp",
+      "kind": "historisk",
+      "credit": "Susanahajer / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-nabateerna-slar-sig-ner-i-petra",
+        "title": "Al khazneh – Susanahajer (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Al_khazneh.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "nabta-playa",
       "eventTitle": "Stencirkeln i Nabta Playa",
       "file": "images/events/nabta-playa.webp",
@@ -13821,6 +14346,21 @@
       }
     },
     {
+      "eventId": "nefertitis-byst",
+      "eventTitle": "Nefertitis byst görs i Amarna",
+      "file": "images/events/nefertitis-byst.webp",
+      "kind": "historisk",
+      "credit": "Philip Pikart / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-nefertitis-byst",
+        "title": "Nofretete Neues Museum – Philip Pikart (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Nofretete_Neues_Museum.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "nekropolen-i-sopianae",
       "eventTitle": "Den tidigkristna nekropolen i Sopianae",
       "file": "images/events/nekropolen-i-sopianae.webp",
@@ -13995,6 +14535,21 @@
       }
     },
     {
+      "eventId": "noll-i-chaturbhuj-templet-i-gwalior-876",
+      "eventTitle": "Nollan ristas in i sten i Gwalior",
+      "file": "images/events/noll-i-chaturbhuj-templet-i-gwalior-876.webp",
+      "kind": "historisk",
+      "credit": "Ms Sarah Welch / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-noll-i-chaturbhuj-templet-i-gwalior-876",
+        "title": "0121521 Chaturbhuj Temple, Gwalior Fort, Madhya Pradesh 71 – Ms Sarah Welch (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:0121521_Chaturbhuj_Temple,_Gwalior_Fort,_Madhya_Pradesh_71.jpg",
+        "license": "CC0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "nordborna-bosatter-sig-pa-gronland",
       "eventTitle": "Nordbor bosätter sig på Grönland",
       "file": "images/events/nordborna-bosatter-sig-pa-gronland.webp",
@@ -14142,6 +14697,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ann_Zingha.jpg",
         "license": "Public domain",
         "checked": "2026-11-20"
+      }
+    },
+    {
+      "eventId": "observatoriet-i-maragheh",
+      "eventTitle": "Bygget av observatoriet i Maragheh börjar",
+      "file": "images/events/observatoriet-i-maragheh.webp",
+      "kind": "historisk",
+      "credit": "ایوب فارابی اصل / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-observatoriet-i-maragheh",
+        "title": "Maraga observatory – ایوب فارابی اصل (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Maraga_observatory.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -17577,6 +18147,21 @@
       }
     },
     {
+      "eventId": "potatisen-tams",
+      "eventTitle": "Potatisen tämjs i Anderna",
+      "file": "images/events/potatisen-tams.webp",
+      "kind": "historisk",
+      "credit": "Scott Bauer, USDA ARS / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-potatisen-tams",
+        "title": "Patates – Scott Bauer, USDA ARS (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "poverty-point",
       "eventTitle": "Jordverken i Poverty Point",
       "file": "images/events/poverty-point.webp",
@@ -17622,6 +18207,21 @@
       }
     },
     {
+      "eventId": "proto-sinaitisk-skrift",
+      "eventTitle": "Proto-sinaitisk skrift",
+      "file": "images/events/proto-sinaitisk-skrift.webp",
+      "kind": "historisk",
+      "credit": "unknown Uploaded by Kwamikagami at en.wikipedia / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-proto-sinaitisk-skrift",
+        "title": "Ba`alat – unknown Uploaded by Kwamikagami at en.wikipedia (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ba%60alat.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "ptahhoteps-lardomar",
       "eventTitle": "Ptahhoteps lärdomar skrivs ned",
       "file": "images/events/ptahhoteps-lardomar.webp",
@@ -17634,6 +18234,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Papyrus_Prisse_187.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-22"
+      }
+    },
+    {
+      "eventId": "pulemelei",
+      "eventTitle": "Stenhögen Pulemelei byggs på Savaiʻi",
+      "file": "images/events/pulemelei.webp",
+      "kind": "historisk",
+      "credit": "Виктор Пинчук / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-pulemelei",
+        "title": "Pulemelei Mound (1) – Виктор Пинчук (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pulemelei_Mound_(1).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -18561,6 +19176,21 @@
       }
     },
     {
+      "eventId": "samalas-utbrottet-1257",
+      "eventTitle": "Jätteutbrottet i Samalas på Lombok",
+      "file": "images/events/samalas-utbrottet-1257.webp",
+      "kind": "historisk",
+      "credit": "Dhmlombok / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-samalas-utbrottet-1257",
+        "title": "Rinjani mount – Dhmlombok (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rinjani_mount.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "sametinget-norge-1989",
       "eventTitle": "Sametinget i Norge öppnas",
       "file": "images/events/sametinget-norge-1989.webp",
@@ -18996,6 +19626,21 @@
       }
     },
     {
+      "eventId": "shen-kuo-magnetkompassen",
+      "eventTitle": "Shen Kuo beskriver magnetkompassen",
+      "file": "images/events/shen-kuo-magnetkompassen.webp",
+      "kind": "historisk",
+      "credit": "Jacek Halicki / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-shen-kuo-magnetkompassen",
+        "title": "2016 Busola – Jacek Halicki (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:2016_Busola.JPG",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "shuowen-jiezi",
       "eventTitle": "Shuowen Jiezi, den första ordboken över kinesiska tecken",
       "file": "images/events/shuowen-jiezi.webp",
@@ -19347,6 +19992,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:United_States_Declaration_of_Independence.jpg",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "sjigiridolen",
+      "eventTitle": "Sjigiridolen snidas",
+      "file": "images/events/sjigiridolen.webp",
+      "kind": "historisk",
+      "credit": "Владислав Фальшивомонетчик / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-sjigiridolen",
+        "title": "Большой шигирский идол – Владислав Фальшивомонетчик (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9_%D1%88%D0%B8%D0%B3%D0%B8%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B4%D0%BE%D0%BB.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -21648,6 +22308,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa,_India.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "somapura-mahavihara",
+      "eventTitle": "Klostret Somapura byggs i Bengalen",
+      "file": "images/events/somapura-mahavihara.webp",
+      "kind": "historisk",
+      "credit": "Abdulmominbd / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-somapura-mahavihara",
+        "title": "Paharpur Buddhist Bihar – Abdulmominbd (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Paharpur_Buddhist_Bihar.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -24702,6 +25377,21 @@
       }
     },
     {
+      "eventId": "vassbatar-vid-h3-i-kuwait",
+      "eventTitle": "Vassbåtar på havet vid Kuwaitbukten",
+      "file": "images/events/vassbatar-vid-h3-i-kuwait.webp",
+      "kind": "historisk",
+      "credit": "Roy & Danielle / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-vassbatar-vid-h3-i-kuwait",
+        "title": "Peruvian fishing boats – Roy & Danielle (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Peruvian_fishing_boats.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "vastafrikansk-svart-noshorning-forklaras-utdod",
       "eventTitle": "Västafrikansk svart noshörning förklaras utdöd",
       "file": "images/events/vastafrikansk-svart-noshorning-forklaras-utdod.webp",
@@ -25560,6 +26250,21 @@
       }
     },
     {
+      "eventId": "zapotekisk-skrift",
+      "eventTitle": "Zapotekisk skrift i San José Mogote",
+      "file": "images/events/zapotekisk-skrift.webp",
+      "kind": "historisk",
+      "credit": "LBM1948 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-zapotekisk-skrift",
+        "title": "Oaxaca de Juárez, Monte Albán 05 – LBM1948 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Oaxaca_de_Ju%C3%A1rez,_Monte_Alb%C3%A1n_05.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "zarya-forsta-modulen-till-iss-1998",
       "eventTitle": "Zarya, första modulen till Internationella rymdstationen, skjuts upp",
       "file": "images/events/zarya-forsta-modulen-till-iss-1998.webp",
@@ -25602,6 +26307,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:2023_Cetinje_theatre.jpg",
         "license": "CC0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "zeusstatyn-i-olympia",
+      "eventTitle": "Fidias gör Zeusstatyn i Olympia",
+      "file": "images/events/zeusstatyn-i-olympia.webp",
+      "kind": "historisk",
+      "credit": "Jacob van der Ulft / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-zeusstatyn-i-olympia",
+        "title": "Jacob van der Ulft - The Phidian statue of Zeus at Olympia, with olympic games taking place at its feet, l19038-b3tws-1 – Jacob van der Ulft (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Jacob_van_der_Ulft_-_The_Phidian_statue_of_Zeus_at_Olympia,_with_olympic_games_taking_place_at_its_feet,_l19038-b3tws-1.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
