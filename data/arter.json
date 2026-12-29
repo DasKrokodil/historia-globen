@@ -735,7 +735,21 @@
           "fr": "La dent présente des traits communs à plusieurs groupes humains archaïques. L’espèce reste indéterminée."
         }
       },
-      "image": null,
+      "image": {
+       "file": "images/arter/arkaisk-manniska-grotta.webp",
+       "width": 800,
+       "height": 600,
+       "caption": {
+        "sv": "Ingången till grottan Gua Dagang (Traders’ Cave) i Niah nationalpark på Borneo, där tanden hittades. Nutida foto (2014), inte av fyndet. Licens: CC BY-SA 2.0.",
+        "en": "Entrance to Gua Dagang (Traders’ Cave) in Niah National Park on Borneo, where the tooth was found. Present-day photo (2014), not of the find itself. Licence: CC BY-SA 2.0.",
+        "de": "Eingang der Höhle Gua Dagang (Traders’ Cave) im Niah-Nationalpark auf Borneo, wo der Zahn gefunden wurde. Heutiges Foto (2014), nicht vom Fund selbst. Lizenz: CC BY-SA 2.0.",
+        "es": "Entrada de la cueva Gua Dagang (Traders’ Cave), en el parque nacional de Niah, en Borneo, donde se halló el diente. Foto actual (2014), no del hallazgo. Licencia: CC BY-SA 2.0.",
+        "fr": "Entrée de la grotte Gua Dagang (Traders’ Cave), dans le parc national de Niah à Bornéo, où la dent a été découverte. Photo actuelle (2014), pas du vestige lui-même. Licence : CC BY-SA 2.0."
+       },
+       "credit": "Bernard Dupont / Wikimedia Commons",
+       "license": "CC BY-SA 2.0",
+       "source": "commons-art-arkaisk-manniska"
+      },
       "sources": [
         "curnoe-2025-gua-dagang"
       ],
