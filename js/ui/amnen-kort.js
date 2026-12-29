@@ -199,7 +199,12 @@ export async function startaAmnen(ctx) {
     radText.textContent = s.klar ? ui('amnen.spela.slut') : s.pausadVid ? `${spelarText(f)} · ${ui('amnen.spela.tragedi')}` : spelarText(f);
   };
   // Underkanten av Följ-raden, så att ett öppet kort på telefon aldrig täcker radens knappar (css/style.css, --amnen-folj-botten, #5348)
-  const mataRad = () => document.documentElement.style.setProperty('--amnen-folj-botten', s && !bar.hidden ? `${Math.ceil(bar.getBoundingClientRect().bottom)}px` : '0px');
+  const mataRad = () => {
+    const syns = !bar.hidden;
+    document.documentElement.style.setProperty('--amnen-folj-botten', s && syns ? `${Math.ceil(bar.getBoundingClientRect().bottom)}px` : '0px');
+    // Följ-raden har egen bakgrund: rubrikplattan bakom den slutar där raden börjar, så att det inte ligger en mörk, suddig ruta under rubriken (#5325)
+    document.documentElement.style.setProperty('--amnen-folj-hojd', syns ? `${Math.ceil(bar.getBoundingClientRect().height) + 6}px` : '0px');
+  };
   new ResizeObserver(mataRad).observe(bar);
   addEventListener('resize', mataRad);
   const visaSteg = () => {

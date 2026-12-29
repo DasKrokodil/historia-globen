@@ -34289,7 +34289,7 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
-  await check('Personer i Följ (#5325): ringarna med en siffra får en förklaring under Följ-raden, och ett vanligt ämne får ingen', async () => {
+  await check('Personer i Följ (#5325): ringarna med en siffra får en förklaring, och rubrikplattan slutar där Följ-raden börjar', async () => {
     const mobil = vp.width <= 760;
     const { tp, tctx, errs } = await amnenSida(mobil ? { width: 400, height: 800 } : vp, '?prova=amnen', '#y=-565', mobil ? { isMobile: true } : {});
     try {
@@ -34302,6 +34302,9 @@ async function run(browser, vp) {
       if (!(await tips.isVisible())) throw new Error('förklaringen syns inte');
       const bredd = await tp.evaluate(() => { const r = document.querySelector('#amnen-spela').getBoundingClientRect(); return r.right - innerWidth; });
       if (bredd > 0.5) throw new Error(`Följ-raden går ${bredd} px utanför skärmen`);
+      // Rubrikplattan slutar där Följ-raden börjar (raden har egen bakgrund), så att ingen mörk ruta ligger under rubriken
+      const platta = await tp.evaluate(() => { const m = document.querySelector('.masthead'), r = m.getBoundingClientRect(), b = document.querySelector('#amnen-spela').getBoundingClientRect(); return { slut: r.top + parseFloat(getComputedStyle(m, '::before').height), rad: b.top }; });
+      if (platta.slut > platta.rad + 1) throw new Error(`rubrikplattan går ${Math.round(platta.slut - platta.rad)} px in under Följ-raden`);
       await tp.locator('#amnen-spela .amnen-spela-lamna').click();
       if ((await tips.innerText()).trim()) throw new Error('förklaringen står kvar efter Lämna Följ');
       if (errs.length) throw new Error(errs.join(' | '));

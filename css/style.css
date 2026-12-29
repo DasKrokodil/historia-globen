@@ -7196,7 +7196,7 @@ body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { di
 /* Granskning 2026-12-28 (#5277): rubrikplattan slutade i en rak kant över klotet (1280 och 400 px). Plattan ligger nu i en bakgrund som tonas ut nedåt och åt höger (samma idé som #4207, "plattan tonas ut i stället för att sluta i en hård kant"); texterna har skugga. Bara i ämnesvyn. */
 body.prova-amnen .masthead { background: none; isolation: isolate; }
 body.prova-amnen .masthead::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: var(--r);
+  content: ""; position: absolute; inset: 0 0 var(--amnen-folj-hojd, 0px) 0; z-index: -1; pointer-events: none; border-radius: var(--r);
   background: color-mix(in srgb, var(--night) 82%, transparent);
   -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 62%, transparent 100%), linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0, #000 62%, transparent 100%), linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
