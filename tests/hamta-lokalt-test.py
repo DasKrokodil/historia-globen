@@ -288,8 +288,41 @@ def main():
     jordens_historia()
     jordens_arter()
     bildsok()
+    figurbilder()
     artbilder()
     print('hamta-lokalt-test: ok')
+
+
+def figurbilder():
+    """--figurbilder (#5334): händelser med figur utan riktig bild, och filer som redan ligger på grenarna inkommande/*."""
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'handelser').mkdir(parents=True)
+        h = lambda i, s, **x: {'id': i, 'start': s, 'end': s, 'review': 'source-checked', **x}
+        (rot / 'data' / 'handelser' / 'x.json').write_text(json.dumps({'events': [
+            h('a', 10, figure='piano'), h('b', 20, figure='telescope', image={'file': 'images/events/b.webp', 'kind': 'historisk'}),
+            h('c', 30, figure='ship', image={'placeholder': True}), h('d', 40), h('e', 50, figure='x', review='draft'),
+            h('f', 5, figure='dome')]}), encoding='utf-8')
+        check(hl.figurhandelser(rot) == ['f', 'a', 'c'], f'figurbilder: bara figur utan riktig bild, ej draft, i tidsordning: {hl.figurhandelser(rot)}')
+
+    # grenarna: en "origin" med inkommande/prov-1 som har en hämtad och en stoppad fil
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        env = ['-c', 'user.name=t', '-c', 'user.email=t@example.com']
+        sh = lambda *a, cwd: subprocess.run(['git', *env, *a], cwd=str(cwd), check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        ursprung, kopia = tmp / 'origin.git', tmp / 'kopia'
+        sh('init', '--bare', '-q', str(ursprung), cwd=tmp)
+        sh('clone', '-q', str(ursprung), str(kopia), cwd=tmp)
+        sh('checkout', '-q', '-b', 'inkommande/prov-1', cwd=kopia)
+        (kopia / 'inkommande' / 'prov-1').mkdir(parents=True)
+        (kopia / 'inkommande' / 'prov-1' / 'index.json').write_text(json.dumps({'filer': [
+            {'ref': 'File:Hamtad.jpg', 'status': 'ok', 'fil': 'h.jpg'}, {'ref': 'File:Stoppad.jpg', 'status': 'stoppad'}]}), encoding='utf-8')
+        sh('add', '.', cwd=kopia)
+        sh('commit', '-q', '-m', 'prov', cwd=kopia)
+        sh('push', '-q', 'origin', 'inkommande/prov-1', cwd=kopia)
+        check(hl.refs_pa_grenar(kopia, logg=lambda *_: None) == {'File:Hamtad.jpg'}, 'figurbilder: bara ok-filer på grenarna hoppas över')
+        varningar = []
+        check(hl.refs_pa_grenar(tmp, logg=varningar.append) == set() and varningar, 'figurbilder: utan git-kopia ger tom mängd och en varning')
 
 
 def artbilder():
