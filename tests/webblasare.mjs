@@ -34874,6 +34874,81 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  await check('Visste du?-kortets fot (#5340): statusmärket har bredd, "Nästa Visste du?" ryms i kortet, foten täcker inte texten i liggande läge och Välj ett ämne ligger före kortet i tabbordningen (400 × 800, 800 × 380, 1280 × 800)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800, 800 × 380 och 1280 × 800 px)';
+    const out = [];
+    for (const [w, h] of [[400, 800], [320, 640], [800, 380], [1280, 800]]) {
+      const { tp, tctx, errs } = await touchPage({ width: w, height: h });
+      try {
+        await tp.goto(`${BASE}?prova=amnen&k1=1&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator('#funfact').waitFor({ state: 'visible', timeout: T.step });
+        await tp.locator('#ff-surprise').waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(1500);
+        const m = await tp.evaluate(() => {
+          const r = s => document.querySelector(s).getBoundingClientRect(), f = document.getElementById('funfact'), fr = f.getBoundingClientRect();
+          const rev = r('#ff-review'), sur = r('#ff-surprise'), foot = r('.ff-foot'), txt = r('#ff-text');
+          const amne = document.getElementById('amne-knapp');
+          return { revW: rev.width, revH: rev.height, surRight: sur.right, cardRight: fr.right, scrollW: f.scrollWidth, clientW: f.clientWidth,
+            footTop: foot.top, txtBottom: txt.bottom, txtTop: txt.top, footSticky: getComputedStyle(document.querySelector('.ff-foot')).position === 'sticky',
+            amneForeKort: !amne || !!(amne.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING), docW: document.documentElement.scrollWidth };
+        });
+        if (m.revW < 60 || m.revH > 30) throw new Error(`${w}×${h}: statusmärket är ${Math.round(m.revW)}×${Math.round(m.revH)} px (ska vara en rad och synligt)`);
+        if (m.surRight > m.cardRight + 1 || m.scrollW > m.clientW + 1) throw new Error(`${w}×${h}: "Nästa Visste du?" sticker ut ur kortet (höger ${Math.round(m.surRight)} mot ${Math.round(m.cardRight)}, scrollWidth ${m.scrollW} mot ${m.clientW})`);
+        if (m.docW > w) throw new Error(`${w}×${h}: sidan kan skjutas i sidled`);
+        if (h < 500 && m.footSticky && m.footTop < m.txtBottom - 1) throw new Error(`${w}×${h}: foten ligger över faktatexten (fot ${Math.round(m.footTop)}, texten slutar ${Math.round(m.txtBottom)})`);
+        if (!m.amneForeKort) throw new Error('Välj ett ämne ligger efter Visste du?-kortet i tabbordningen');
+        const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+        if (real.length) throw new Error(real.join(' | '));
+        out.push(`${w}×${h}: märket ${Math.round(m.revW)} px brett`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
+  await check('Lagerschema (#5341): Hoppa till år och Tidsintervall ritas över Välj ett ämne, Visste du?-kortet och tidslinjen, och Hoppa till år har ett kryss som stänger (400 × 800, 1280 × 800)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1280 × 800 px)';
+    const out = [];
+    for (const [w, h, touch] of [[400, 800, true], [1280, 800, false]]) {
+      const { tp, tctx, errs } = await touchPage({ width: w, height: h }, touch ? {} : { hasTouch: false });
+      try {
+        await tp.goto(`${BASE}?prova=amnen&k1=1&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.locator('#funfact').waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(1200);
+        const tackt = sel => tp.evaluate(sel => {
+          const e = document.querySelector(sel), r = e.getBoundingClientRect(), over = new Set();
+          for (let fy = .04; fy < .97; fy += .08) for (let fx = .04; fx < .97; fx += .08) {
+            const t = document.elementFromPoint(r.left + r.width * fx, r.top + r.height * fy);
+            if (t && !e.contains(t)) over.add((t.id ? '#' + t.id : t.tagName) + (typeof t.className === 'string' && t.className ? '.' + t.className.split(' ')[0] : ''));
+          }
+          return [...over];
+        }, sel);
+        await tp.click('#year-jump');
+        await tp.locator('#jump-pop').waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(500);
+        let over = await tackt('#jump-pop');
+        if (over.length) throw new Error(`${w}×${h}: Hoppa till år täcks av ${over.slice(0, 5).join(', ')}`);
+        const kryss = await tp.locator('#jump-pop .jump-x').boundingBox();
+        if (!kryss || kryss.width < 28 || kryss.height < 28) throw new Error(`${w}×${h}: Hoppa till år saknar kryss (${JSON.stringify(kryss)})`);
+        await tp.click('#range-open');
+        await tp.locator('#range-pop').waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(500);
+        over = await tackt('#range-pop');
+        if (over.length) throw new Error(`${w}×${h}: Tidsintervall täcks av ${over.slice(0, 5).join(', ')}`);
+        await tp.click('#range-pop .range-x');
+        await tp.click('#year-jump');
+        await tp.locator('#jump-pop').waitFor({ state: 'visible', timeout: T.step });
+        await tp.click('#jump-pop .jump-x');
+        if (!(await tp.locator('#jump-pop').isHidden())) throw new Error(`${w}×${h}: krysset stängde inte Hoppa till år`);
+        const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+        if (real.length) throw new Error(real.join(' | '));
+        out.push(`${w}×${h}: rutorna är oskymda, krysset stänger`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   for (const m of pageWatch.settle()) errors.push(`sidfel: ${m}`);
   results.push({ name: 'inga fel i konsolen', ok: errors.length === 0, ms: 0, note: errors.slice(0, 10).join(' | ') || undefined });
   // #4239: start och alla flöden ovan (Visste du?, turer, Platt vy, Källor …) hämtar inget från andra domäner

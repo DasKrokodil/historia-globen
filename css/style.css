@@ -334,6 +334,10 @@ body {
   border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(0,0,0,.5);
 }
 .jump-pop[hidden] { display: none; }
+/* Lagerschema (#5341): rubrikblocket är ett eget lager (isolation) utan z-index, så årshoppets och intervallets rutor låg under Välj ett ämne, Visste du?-kortet och tidslinjen.
+   Medan en ruta är öppen får hela rubrikblocket sitt popover-lager (--z-poppa), över flytande knappar och kort men under dialogerna (--z-dialog). */
+.masthead:has(:is(#jump-pop, #range-pop):not([hidden])) { z-index: var(--z-poppa); }
+.jump-pop .jump-x { position: absolute; top: 6px; right: 6px; float: none; margin: 0; }
 .jump-label { display: block; margin-bottom: 8px; font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--parchment); }
 .jump-row { display: flex; gap: 6px; align-items: stretch; }
 .jump-input {
@@ -7005,8 +7009,15 @@ body.nya-start .amne-knapp:hover { background: var(--brass-light, var(--brass));
 /* Hemvyn säger sin mening: provläget Medaljer göms texten, men utan den vet ingen varför medaljerna står där. Den visas vid start, källorna ligger under. */
 body.nya-start .app:not(.touring):not(.lesson) #funfact .ff-text { display: block; -webkit-line-clamp: unset; margin: 6px 0 4px; }
 /* Statusraden och Källor på samma rad vid start, så att kortet inte blir högre än nödvändigt */
-body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot { flex-wrap: nowrap; }
-body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot .review-badge { order: 0; flex: 1 1 auto; min-width: 0; }
+body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot { flex-wrap: wrap; }
+body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot .review-badge { order: 0; flex: 1 1 auto; min-width: max-content; white-space: nowrap; }
+/* #5340: statusmärket fick bredd 0 och "Nästa Visste du?: …" stack ut ur kortet. Märket bryts aldrig, "Nästa …" får egen rad och bryter text. */
+body.nya-start .app:not(.touring):not(.lesson) #funfact .ff-foot #ff-surprise { white-space: normal; flex: 1 1 100%; max-width: 100%; justify-content: flex-start; text-align: left; height: auto; }
+body.nya-start .app:not(.touring):not(.lesson) #funfact { overflow-x: hidden; }
+/* Dator: bildraden kortare vid start, så att texten och foten ryms utan att foten täcker sista raderna */
+@media (min-width: 761px) { body.nya-start .app:not(.touring):not(.lesson) #funfact .ff-pic.ff-pic { height: 80px; } }
+/* Liggande låg skärm: fotraden fäster inte över texten, kortet rullar som en helhet (#5340) */
+@media (max-height: 500px) and (orientation: landscape) { #funfact .ff-foot { position: static; margin: 10px 0 0; padding: 0; background: none; box-shadow: none; } }
 /* Figurnoten i nya sidan (raden utan eget provläge): en rad som viks ut vid tryck, så att den inte tar plats överst och krockar med korten */
 .prova-note.prova-tyst { pointer-events: none; max-width: min(100%, 22rem); }
 .prova-note.prova-tyst .prova-figur-info { display: block; pointer-events: auto; cursor: pointer; max-width: 100%; box-sizing: border-box; overflow: hidden; white-space: normal; font-size: var(--fs-0, 12px); line-height: 1.3; color: var(--parchment-dim); text-shadow: 0 1px 6px var(--night), 0 0 2px var(--night); min-height: 24px; padding: 2px 0; }
