@@ -34244,6 +34244,22 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('Ett ord, ämne (#5350 f): temana heter ämnen i Meny och Sök, och första raden i ämnesarket heter Alla ämnen och inte Samtidigt: alla ämnen', async () => {
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=-2500');
+    try {
+      const knapp = (await tp.textContent('#btn-themes')).trim();
+      if (knapp !== 'Ämnen') throw new Error(`knappen i Meny heter "${knapp}", väntade "Ämnen"`);
+      const rubrik = (await tp.textContent('#theme-menu-title')).trim();
+      if (rubrik !== 'Ämnen') throw new Error(`rubriken över listan heter "${rubrik}", väntade "Ämnen"`);
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      await tp.waitForSelector('#amne-ark [data-amne="alla"]', { state: 'visible', timeout: T.step });
+      const forst = (await tp.textContent('#amne-ark [data-amne="alla"]')).replace(/\s+/g, ' ').trim();
+      if (!forst.startsWith('Alla ämnen') || /Samtidigt/.test(forst)) throw new Error(`första raden i ämnesarket: "${forst}"`);
+      const synligt = await tp.evaluate(() => document.getElementById('amne-ark').innerText);
+      if (/\btem(a|an|at|ana)\b/i.test(synligt)) throw new Error(`ämnesarket säger fortfarande tema: ${synligt.slice(0, 120)}`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await stangSida(tctx); }
+  });
   await check('Ämnesvyn (#4572): med ett valt ämne står bara ämnets figurer på globen, och Samtidigt: alla ämnen visar som förut', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=-2500');
