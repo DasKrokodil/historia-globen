@@ -1,0 +1,18 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:TheFamilyDoctorOct26 1889page139.png",
+   "id": "tryckfrihetsforordningen-1766",
+   "status": "ok",
+   "fil": "tryckfrihetsforordningen-1766__TheFamilyDoctorOct26_1889page139.png",
+   "bytes": 1082259,
+   "sha256": "eecfe16ae74529d9e881a03b0f03105ac8d68f1f391e2af8d1aed5eb6bbdc043",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/TheFamilyDoctorOct26_1889page139.png?width=960",
+   "datum": "2026-12-29"
+  }
+ ],
+ "stoppad": null,
+ "sokning_stoppad": []
+}

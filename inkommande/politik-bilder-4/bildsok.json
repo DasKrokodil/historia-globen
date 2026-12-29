@@ -1,0 +1,147 @@
+{
+ "schema": "historia-globen/bildsok-inkommande@1",
+ "datum": "2026-12-29",
+ "urval": "sachsenspiegel-1220,dusans-lag-1349,magnus-erikssons-landslag-1350,korsikas-forfattning-1755,tryckfrihetsforordningen-1766,pitcairns-lagar-1838,moshoeshoes-spritforbud-1854,madagaskars-305-artiklar-1881,cookoarnas-sjalvstyre-1965,nepal-blir-republik-2008,bhutans-forfattning-2008,bolivias-forfattning-2009,kenyas-forfattning-2010,shang-yangs-reformer-356-fkr",
+ "anmarkning": "FÖRSLAG, inte beslut: licens och motiv bedöms av en agent som öppnar filsidan (docs/bilder-riktiga.md). Händelser utan kandidater eller med ej_hamtad är inte avgjorda; ingen slutsats om att en fri bild saknas.",
+ "handelser": [
+  {
+   "id": "shang-yangs-reformer-356-fkr",
+   "titel": "Shang Yang ger Qin stränga lagar",
+   "start": -355,
+   "varldsdel": "Asien",
+   "kandidater": [],
+   "soktext": "Shang Yang gives Qin strict laws"
+  },
+  {
+   "id": "sachsenspiegel-1220",
+   "titel": "Sachsenspiegel: lagen på folkets språk",
+   "start": 1220,
+   "varldsdel": "Europa",
+   "kandidater": [],
+   "soktext": "The Sachsenspiegel: law in the people’s language"
+  },
+  {
+   "id": "dusans-lag-1349",
+   "titel": "Dušans lagbok kungörs i Skopje",
+   "start": 1349,
+   "varldsdel": "Europa",
+   "kandidater": [],
+   "soktext": "Dušan’s Code is proclaimed in Skopje Skopje"
+  },
+  {
+   "id": "magnus-erikssons-landslag-1350",
+   "titel": "Sverige får en gemensam landslag",
+   "start": 1350,
+   "varldsdel": "Europa",
+   "kandidater": [],
+   "soktext": "Sweden gets a common law for the realm Sweden"
+  },
+  {
+   "id": "korsikas-forfattning-1755",
+   "titel": "Korsika skriver en egen författning",
+   "start": 1755,
+   "varldsdel": "Europa",
+   "kandidater": [],
+   "soktext": "Corsica writes its own constitution Corte"
+  },
+  {
+   "id": "tryckfrihetsforordningen-1766",
+   "titel": "Sverige får en lag om tryckfrihet",
+   "start": 1766,
+   "varldsdel": "Europa",
+   "kandidater": [
+    {
+     "fil": "File:TheFamilyDoctorOct26 1889page139.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:TheFamilyDoctorOct26_1889page139.png",
+     "kalla": "commons-sok",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "The Family Doctor",
+     "datum": "1889-10-26",
+     "datum_original": "1889-10-26",
+     "datum_fil": "2007-07-24 22:05:13",
+     "kredit": "The Family Doctor",
+     "beskrivning": "Page 139",
+     "bredd": 1387,
+     "hojd": 3072,
+     "mime": "image/png",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/TheFamilyDoctorOct26_1889page139.png/960px-TheFamilyDoctorOct26_1889page139.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Animal magnetism's news",
+      "The Family Doctor, 1889",
+      "Tightlacing"
+     ],
+     "smal": false,
+     "hamtad_fil": "tryckfrihetsforordningen-1766__TheFamilyDoctorOct26_1889page139.png"
+    }
+   ],
+   "soktext": "Sweden gets a law on press freedom Stockholm"
+  },
+  {
+   "id": "pitcairns-lagar-1838",
+   "titel": "Pitcairn får lagar, och kvinnor får rösta",
+   "start": 1838,
+   "varldsdel": "Oceanien",
+   "kandidater": [],
+   "soktext": "Pitcairn gets laws, and women may vote Pitcairn"
+  },
+  {
+   "id": "moshoeshoes-spritforbud-1854",
+   "titel": "Moshoeshoe förbjuder införd sprit i Lesotho",
+   "start": 1854,
+   "varldsdel": "Afrika",
+   "kandidater": [],
+   "soktext": "Moshoeshoe bans imported spirits in Lesotho Thaba Bosiu"
+  },
+  {
+   "id": "madagaskars-305-artiklar-1881",
+   "titel": "Madagaskars lagbok med 305 artiklar",
+   "start": 1881,
+   "varldsdel": "Afrika",
+   "kandidater": [],
+   "soktext": "Madagascar’s Code of 305 Articles Madagascar"
+  },
+  {
+   "id": "cookoarnas-sjalvstyre-1965",
+   "titel": "Cooköarna får självstyre och en författning",
+   "start": 1965,
+   "varldsdel": "Oceanien",
+   "kandidater": [],
+   "soktext": "The Cook Islands gain self-government and a constitution"
+  },
+  {
+   "id": "bhutans-forfattning-2008",
+   "titel": "Bhutan får en författning",
+   "start": 2008,
+   "varldsdel": "Asien",
+   "kandidater": [],
+   "soktext": "Bhutan gets a constitution"
+  },
+  {
+   "id": "nepal-blir-republik-2008",
+   "titel": "Nepal avskaffar monarkin och blir republik",
+   "start": 2008,
+   "varldsdel": "Asien",
+   "kandidater": [],
+   "soktext": "Nepal abolishes the monarchy and becomes a republic Kathmandu"
+  },
+  {
+   "id": "bolivias-forfattning-2009",
+   "titel": "Bolivia blir en stat av flera folk",
+   "start": 2009,
+   "varldsdel": "Amerika",
+   "kandidater": [],
+   "soktext": "Bolivia becomes a plurinational state El Alto"
+  },
+  {
+   "id": "kenyas-forfattning-2010",
+   "titel": "Kenya får en ny författning",
+   "start": 2010,
+   "varldsdel": "Afrika",
+   "kandidater": [],
+   "soktext": "Kenya gets a new constitution Uhuru Park"
+  }
+ ]
+}
