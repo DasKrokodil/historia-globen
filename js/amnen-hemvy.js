@@ -178,5 +178,17 @@ export function nasta(s) {
   return s.plan.tragedier.has(e.id) ? { ...s, i, spelar: false, pausadVid: e.id } : { ...s, i };
 }
 
+/**
+ * Ett steg för hand (Föregående och Nästa i Följ-raden, #5348): spelningen står stilla på det nya steget. Före första steget ändras inget;
+ * efter sista steget är den klar (samma slut som när det spelas). Ett steg på en tragedi pausar inte på något särskilt sätt (den står redan stilla).
+ */
+export function steg(s, riktning) {
+  const sista = s.plan.steg.length - 1;
+  if (riktning < 0) return s.i <= 0 && !s.klar ? s : { ...s, i: s.klar ? sista : s.i - 1, spelar: false, klar: false, pausadVid: null };
+  if (s.klar) return s;
+  if (s.i >= sista) return { ...s, spelar: false, klar: true, pausadVid: null };
+  return { ...s, i: s.i + 1, spelar: false, klar: false, pausadVid: null };
+}
+
 /** "N av M" och slutet: ui-nycklarna väljs i gränssnittet, här bara talen. */
 export const framsteg = s => ({ n: Math.min(s.i + 1, s.plan.steg.length), m: s.plan.steg.length, slut: s.klar });

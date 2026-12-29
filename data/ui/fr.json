@@ -2515,6 +2515,7 @@
   "amnen.spela.om": "Rejouer",
   "amnen.spela.npm": "{n} sur {m}",
   "amnen.spela.fran": "Lecture de {namn} à partir de {year} · {n} sur {m}",
+  "amnen.spela.pausad": "En pause : {namn} à partir de {year} · {n} sur {m}",
   "amnen.spela.borjar": "Commence à partir de {year}",
   "amnen.spela.franBorjan": "Depuis le début",
   "amnen.spela.franAr": "Lire à partir de {year}",

@@ -2391,6 +2391,7 @@
   "amnen.spela.om": "Spela om",
   "amnen.spela.npm": "{n} av {m}",
   "amnen.spela.fran": "Spelar {namn} från {year} · {n} av {m}",
+  "amnen.spela.pausad": "Pausad: {namn} från {year} · {n} av {m}",
   "amnen.spela.borjar": "Börjar från {year}",
   "amnen.spela.franBorjan": "Från början",
   "amnen.spela.franAr": "Spela från {year}",

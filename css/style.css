@@ -7268,3 +7268,14 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
   .app.app.app:not(.folj-plats):not(.region-view):has(#detail.detail-theme-book[data-book-page="chapter"]:not([hidden])) #focus-bar #focus-exit {
     display: block; grid-column: 3; grid-row: 1; justify-self: end; margin: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r); background: transparent; color: var(--parchment); }
 }
+
+/* Ämnes-Följ har samma kontrollrad som övriga Följ-lägen (#5348): Föregående, Pausa/Fortsätt, Nästa och Lämna Följ. Knapparna är chip-btn med minst 44 px; hidden gäller (före start finns bara Spela och Från början). */
+.amnen-spela [hidden] { display: none; }
+.amnen-spela .chip-btn { min-height: 44px; min-width: 44px; padding: 0 14px; }
+.amnen-spela .chip-btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+/* En tur eller lektion äger skärmen: Välj ett ämne och ämnes-Följ döljs medan den pågår (de stod ovanpå turkortet) */
+.app.touring :is(.amne-rad, .amnen-spela), .app.lesson :is(.amne-rad, .amnen-spela) { display: none; }
+@media (max-width: 760px) and (min-height: 481px) {
+  /* Ett kort som öppnas under ämnes-Följ ryms under radens knappar (raden är två knapprader hög; #5348) */
+  body.prova-amnen:has(.amnen-spela.spelar-nu) #app:not(.touring) #detail.detail-card { max-height: calc(100dvh - var(--amnen-folj-botten, 0px) - var(--timebar-top, 104px) - 84px - 8px); }
+}
