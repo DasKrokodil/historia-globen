@@ -137,7 +137,8 @@ export class Feedback {
   place() {
     const wide = innerWidth > 760;
     const anchor = wide ? document.querySelector('.masthead') : document.querySelector('.top-actions');
-    const top = Math.round((anchor?.getBoundingClientRect().bottom ?? 80) + 10);
+    // Bred skärm: rutan är modal och får gå över rubriken, så att flera fält syns (#5349)
+    const top = wide ? 72 : Math.round((anchor?.getBoundingClientRect().bottom ?? 80) + 10);
     this.root.classList.toggle('fb-left', wide);
     if (innerHeight < 500) { // låg liggande yta (#5049, F-18): modalt kort från toppen i stället för en 67 px remsa under rubriken
       this.root.style.top = '8px';
@@ -145,7 +146,7 @@ export class Feedback {
       return;
     }
     this.root.style.top = `${top}px`;
-    this.root.style.maxHeight = `calc(100dvh - ${top + (wide ? 150 : 130)}px)`;
+    this.root.style.maxHeight = `calc(100dvh - ${top + (wide ? 24 : 130)}px)`;
   }
 
   applyMode() {
