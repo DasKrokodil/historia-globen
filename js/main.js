@@ -3,7 +3,7 @@
 // Ansvaret ligger i js/controllers/ (#402): val av händelse, fokusläget, faktarutor om riken och religioner,
 // omritningen, uppspelningens pauser, krigets berättelse och etiketterna. Här skapas delarna och kopplas ihop.
 import { arUrFraga, arIFras, utanArtal, traffarPaAr } from './ar-sokning.js';
-import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, isPerson, CAT } from './model.js';
+import { parseYearInput, loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, isPerson, CAT } from './model.js';
 import { decisiveCapitalPoints, nearestCapitalPoint, isCapitalPointGroup, capitalPointSpan, STATE_HIT_MOUSE_PX, STATE_HIT_TOUCH_PX } from './capital-point.js';
 import { buildIndex, search as searchIndex, isGroupQuery } from './search-index.js';
 import { isGlobal, hasPoint } from './global-events.js';
@@ -953,15 +953,18 @@ async function start() {
     const ar = arUrFraga(q); // ett årtal ger händelserna som täcker året (#5099)
     const row = it => ({
       key: `event:${it.id}`, label: it.title, from: it.start, to: it.end,
-      sub: [formatEventTime(it.ref), it.place || (isGlobal(it.ref) ? ui('global.place') : '')].filter(Boolean).join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
-    });
+      sub: [CAT[it.ref.category] ? t(CAT[it.ref.category].name) : '', formatEventTime(it.ref), it.place || (isGlobal(it.ref) ? ui('global.place') : '')].filter(Boolean).join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
+    }); // kategorins namn står som text i raden, inte bara som färg (#5347)
     const rows = (ar !== null ? traffarPaAr(eventIndex, ar, 30) : searchIndex(eventIndex, q, 30)).map(row);
     // Inga träffar men ett årtal i frågan ("år 1066", "1066 Hastings"): hoppa till året, och sök på resten av orden (#5284)
-    const jar = ar ?? (rows.length ? null : arIFras(q));
-    if (jar === null || rows.length) return rows;
-    const rest = ar !== null ? '' : utanArtal(q);
+    // Ett helt datum ("1914-07-28") går till dess år, och ett ensamt årtal får raden först även när det finns träffar (#5347)
+    const datum = ar === null ? parseYearInput(q) : null;
+    const jar = ar ?? (datum?.type === 'date' ? datum.year : rows.length ? null : arIFras(q));
+    if (jar === null) return rows;
+    if (rows.length && ar === null && datum?.type !== 'date') return rows;
+    const rest = ar !== null || datum?.type === 'date' ? '' : utanArtal(q);
     const jump = { key: `year:${jar}`, label: ui('search.jumpYear', { year: formatYear(jar) }), from: jar, to: jar, sub: '', color: 'var(--brass)' };
-    return [jump, ...(rest ? searchIndex(eventIndex, rest, 30).map(row) : [])];
+    return [jump, ...(rest ? searchIndex(eventIndex, rest, 30).map(row) : rows)];
   };
   // Linjer (#3462): handelsvägar, kablar, järnvägar och skuggband söks på namnet och på orden i den kopplade händelsen (route.event).
   // Resorna (kind voyage) har sin egen grupp under Resor och finns inte här. Vägarna hämtas efter starten; tills de har kommit finns inga träffar.
@@ -1028,6 +1031,7 @@ async function start() {
       app, $, data, ff, panel, focusMenu: app.focusMenu, timeline, globe, shared: sharedStart, buildIndex, visible: isVisibleReview,
       beskriv: e => [formatEventTime(e), t(e.place) || (isGlobal(e) ? ui('global.place') : '')].filter(Boolean).join(' · '),
       farg: e => CAT[e.category]?.color ?? 'var(--brass)',
+      kategori: e => (CAT[e.category] ? t(CAT[e.category].name) : ''),
       visaHandelse: e => app.focusMenu.onPick(`event:${e.id}`),
     }).catch(err => console.error(err));
   }

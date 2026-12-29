@@ -2648,5 +2648,6 @@
   "amne.omradeMer": "More about {name}",
   "geo.recon.badge": "Reconstruction (model)",
   "geo.tour.picOpen": "open larger image",
-  "focus.places.folj": "Follow"
+  "focus.places.folj": "Follow",
+  "focus.noMatchHint": "Try a year, for example 1066, or a country, for example Egypt."
 }
