@@ -24469,6 +24469,36 @@ async function run(browser, vp) {
     return seen.join(' | ');
   });
 
+  // Mässing som textfärg bara på länkar och knappar (#5350 a, grafik F7): metadata dämpad, etiketten i pergament utan fetstil, titeln före etiketten
+  await check('krigskortet: etiketter i pergament, metadata dämpad och mässing bara på länkar (#5350 a)', async () => {
+    const pp = await context.newPage();
+    const errors = [];
+    pp.on('pageerror', e => errors.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        await pp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await pp.route(u => isFont(u.href), r => r.abort());
+      }
+      await pp.goto(`${BASE}?lang=sv#y=1879.55&f=war:anglo-zuluiska-kriget&l=wars,events`);
+      await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pp.waitForSelector('#detail:not([hidden]) .story-label', { timeout: T.load });
+      const r = await pp.evaluate(() => {
+        const d = document.getElementById('detail');
+        const st = sel => { const e = d.querySelector(sel); if (!e) return null; const c = getComputedStyle(e); return { color: c.color, weight: +c.fontWeight, size: parseFloat(c.fontSize) }; };
+        const h3 = d.querySelector('h3'), label = d.querySelector('.story-label');
+        return { meta: st('.meta'), label: st('.story-label'), h3first: !!(h3 && label && (h3.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING)),
+          brass: [...d.querySelectorAll('*')].filter(e => getComputedStyle(e).color === 'rgb(214, 176, 106)' && ![...e.childNodes].every(n => n.nodeType !== 3 || !n.textContent.trim())
+            && !e.closest('a, button, summary')).map(e => e.tagName + '.' + e.className) };
+      });
+      if (!r.meta || r.meta.color === 'rgb(214, 176, 106)') throw new Error(`metaraden är mässing: ${JSON.stringify(r.meta)}`);
+      if (!r.label || r.label.color === 'rgb(214, 176, 106)' || r.label.weight > 400 || r.label.size < 12) throw new Error(`etiketten ska vara pergament, 12 px och utan fetstil: ${JSON.stringify(r.label)}`);
+      if (!r.h3first) throw new Error('titeln ska stå före etiketten');
+      if (r.brass.length) throw new Error(`mässing som textfärg utanför länkar och knappar: ${r.brass.join(', ')}`);
+      if (errors.length) throw new Error(errors[0]);
+      return `meta ${r.meta.color}, etikett ${r.label.color} ${r.label.size}px/${r.label.weight}`;
+    } finally { await pp.close(); }
+  });
+
   // Krigskortet säger inte "bryter ut 1967" när man står på 1969 (#4266): startåret behåller presens, senare år får förfluten tid
   await check('krigskortet: startåret och ett senare år (Biafrakriget, #4266)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';
