@@ -14841,6 +14841,46 @@ async function run(browser, vp) {
       if (errs?.length) throw new Error(errs.join('; '));
     }
   });
+  await check('följfältet med Mer öppet på telefon (#5327): en primär knapp, jämna par på minst 44 px, Lämna Följ avskilt, hela titeln som etikett och Mer som växlare', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(`${BASE}?ny=5327#y=1325&f=theme:himlen`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(1200);
+        await tp.click('#focus-more');
+        await tp.waitForTimeout(500);
+        const m = await tp.evaluate(() => {
+          const shown = el => el && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none';
+          const box = id => { const e = document.getElementById(id); if (!shown(e)) return null; const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height, bg: getComputedStyle(e).backgroundColor }; };
+          const ids = ['focus-action', 'focus-more', 'focus-prev-event', 'focus-next-event', 'focus-scrub', 'focus-facts', 'focus-region', 'focus-origin', 'focus-exit'];
+          const t = document.getElementById('focus-title');
+          return { b: Object.fromEntries(ids.map(i => [i, box(i)])), bar: document.getElementById('focus-bar').getBoundingClientRect().toJSON(), vw: innerWidth,
+            titel: { text: t.textContent, label: t.title, klippt: t.scrollHeight > t.clientHeight + 1 && !t.title },
+            fylld: ids.filter(i => { const e = document.getElementById(i); if (!shown(e)) return false; const c = getComputedStyle(e).backgroundColor.match(/[\d.]+/g).map(Number); return (c[3] ?? 1) > 0.5 && (c[0] + c[1] + c[2]) / 3 > 120; }) }; // fylld = ljus mässingsfyllnad (de andra har mörk bakgrund)
+        });
+        const at = `${width}×${height}`;
+        if (m.fylld.join() !== 'focus-action') throw new Error(`${at}: ska bara ha en fylld knapp (Fortsätt/Pausa), men ${m.fylld.join(', ')} är fyllda`);
+        for (const [id, b] of Object.entries(m.b)) if (b && b.h < 43.5) throw new Error(`${at}: ${id} är ${b.h.toFixed(0)} px hög, minst 44`);
+        for (const [x, y] of [['focus-prev-event', 'focus-next-event'], ['focus-scrub', 'focus-facts']]) {
+          const a = m.b[x], c = m.b[y];
+          if (!a || !c) continue;
+          if (Math.abs(a.w - c.w) > 1.5 || Math.abs(a.h - c.h) > 1.5 || Math.abs(a.t - c.t) > 1.5) throw new Error(`${at}: ${x} och ${y} är inte jämna (${a.w.toFixed(0)}×${a.h.toFixed(0)} mot ${c.w.toFixed(0)}×${c.h.toFixed(0)})`);
+        }
+        const ovrigt = Object.entries(m.b).filter(([i, b]) => b && i !== 'focus-exit' && i !== 'focus-action' && i !== 'focus-more').map(([, b]) => b.b);
+        const ex = m.b['focus-exit'];
+        if (!ex || ex.t < Math.max(...ovrigt) + 4) throw new Error(`${at}: Lämna Följ ligger inte avskilt under de andra knapparna`);
+        if (ex.w < m.bar.width * 0.8) throw new Error(`${at}: Lämna Följ är inte en egen, bred rad`);
+        if (m.titel.klippt) throw new Error(`${at}: titeln är klippt utan hela namnet som etikett`);
+        if (m.titel.label !== m.titel.text) throw new Error(`${at}: titelns etikett (${m.titel.label}) är inte hela namnet (${m.titel.text})`);
+        for (const [id, b] of Object.entries(m.b)) if (b && (b.l < m.bar.left - 1 || b.r > m.bar.right + 1)) throw new Error(`${at}: ${id} sticker ut ur fältet`);
+        if (m.bar.bottom > height || m.bar.right > m.vw + 1) throw new Error(`${at}: fältet ryms inte i skärmen`);
+      } finally { await tctx.close(); }
+      if (errs?.length) throw new Error(errs.join('; '));
+    }
+  });
   await check('startskalet är nya sidan direkt: före js syns bara Samtidigt, Sök, Meny och Spela, inget gammalt skal (#5280 e)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
