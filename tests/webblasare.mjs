@@ -4629,6 +4629,34 @@ async function run(browser, vp) {
       }
     }
   });
+  // #4909: lyftet mättes medan kameran fortfarande gled ut ur ett litet område, så klotet hamnade fel i höjdled efter Stäng (mobil: 193 → 23 px)
+  await check('Provläget Animationer (?prova=animationer): klotet står på samma höjd före och efter ett litet område (#4909)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp);
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+      await tp.goto(`${BASE}?prova=animationer&visa=vesuvius-79&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('#detail[data-event-id="vesuvius-79"] [data-moment]').waitFor({ state: 'visible', timeout: T.load });
+      const stilla = () => tp.evaluate(async () => {
+        const c = document.getElementById('globe-canvas'), vanta = ms => new Promise(r => setTimeout(r, ms));
+        for (let forra = null, lika = 0, i = 0; i < 100; i++) { await vanta(100); lika = c.dataset.camera === forra ? lika + 1 : 0; forra = c.dataset.camera; if (lika >= 5) break; }
+        return Number(c.dataset.camera.split(',')[4]);
+      });
+      const lage = l => tp.waitForFunction(x => (document.getElementById('globe-canvas').dataset.animation ?? '').split(':')[1] === x, l, { timeout: T.load });
+      const fore = await stilla();
+      await tp.locator('#detail [data-moment]').click();
+      await lage('playing');
+      await tp.waitForTimeout(1500);
+      await tp.locator('#animation-spela').click();
+      await lage('still');
+      await tp.locator('#animation-stang').click();
+      await lage(undefined);
+      const efter = await stilla();
+      if (Math.abs(efter - fore) > 2) throw new Error(`klotets höjd (lyft) var ${fore} px före animationen och ${efter} px efter Stäng`);
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `lyft ${fore} → ${efter} px`;
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Animationer (?prova=animationer): klotet går att vrida och zooma efter animationen, och Stäng ger tillbaka vyn (#4901)', async () => {
     for (const id of ['ibn-battuta-resa', 'slaget-vid-crecy-1346', 'vesuvius-79', 'tjernobylkatastrofen', 'slaget-vid-midway']) { // en resa, en förstorad skiss, ett litet område och två närbilder av 3D-figurer (Midway i 3D)
       const { tp, tctx, errs } = await touchPage(vp);
