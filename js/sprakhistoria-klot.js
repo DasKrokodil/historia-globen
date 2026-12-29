@@ -39,8 +39,9 @@ function rund(rita) {
 
 export class NattKlot {
   /** onVal(nyckel) när en punkt trycks; lugn() sant när inget ska röra sig av sig själv. */
-  constructor({ ram, canvas, skyltar, land, lugn, onVal }) {
+  constructor({ ram, canvas, skyltar, land, lugn, onVal, onForlorad }) {
     Object.assign(this, { ram, canvas, skyltar, lugn, onVal, zoom: 1, flyg: null, bildruta: 0, punkter: new Map(), tradar: [], pxTrad: 0 });
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); onForlorad?.(); }); // iOS tar ytan när minnet tar slut
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     this.scene = new THREE.Scene();
