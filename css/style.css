@@ -7295,5 +7295,5 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
 }
 
 /* Hoppa över-länk (#5346): syns först när den får fokus, och går till globen */
-.skip-link { position: fixed; top: 8px; left: 8px; z-index: 1000; padding: 10px 16px; background: var(--night); color: var(--parchment); border: 1px solid var(--brass); border-radius: 6px; transform: translateY(-200%); }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: var(--z-dialog); padding: 10px 16px; background: var(--night); color: var(--parchment); border: 1px solid var(--brass); border-radius: 6px; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }

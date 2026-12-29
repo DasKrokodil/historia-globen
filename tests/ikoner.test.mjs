@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const html = read('index.html');
 const css = read('css/style.css');
-const sprite = html.match(/<svg id="icon-sprite"[\s\S]*?<\/svg>\s*(?=<div class="app")/)?.[0] ?? '';
+const sprite = html.match(/<svg id="icon-sprite"[\s\S]*?<\/svg>\s*(?=<(?:div|main) class="app")/)?.[0] ?? '';
 const symboler = [...sprite.matchAll(/<symbol id="(i-[a-z-]+)"([^>]*)>([\s\S]*?)<\/symbol>/g)].map(m => ({ id: m[1], attr: m[2], body: m[3] }));
 const anvanda = [...html.replace(sprite, '').replace(/<!--[\s\S]*?-->/g, '').matchAll(/<use href="#(i-[a-z-]+)"/g)].map(m => m[1]);
 const ID = new Set(symboler.map(s => s.id));
