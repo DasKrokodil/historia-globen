@@ -35506,7 +35506,7 @@ async function run(browser, vp) {
     for (const [w, h] of [[800, 380], [400, 800]]) {
       const { tp, tctx, errs } = await touchPage({ width: w, height: h }, { isMobile: BROWSER !== 'firefox' });
       try {
-        await tp.goto(`${BASE}?prova=amnen&k1=1&lang=sv#y=-2599`, { waitUntil: 'domcontentloaded' });
+        await tp.goto(`${BASE}?lang=sv#y=-2599`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.waitForTimeout(1500);
         if (w > h) {
@@ -35532,10 +35532,59 @@ async function run(browser, vp) {
             return { overlapp: a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom, besked: Math.round(a.bottom), vaxel: Math.round(b.top) };
           });
           if (m.overlapp) throw new Error(`${w}×${h}: beskedet täcker lägesväxeln (${JSON.stringify(m)})`);
-          out.push(`${w}×${h}: beskedet ovanför lägesväxeln`);
+          out.push(`${w}×${h}: beskedet täcker inte växeln`);
         }
         const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
         if (real.length) throw new Error(real.join(' | '));
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
+  await check('Småfel ur designgenomgången (#5349): förslagsformuläret är högt i bred skärm, felläget ser inte levande ut, lägesväxeln står under knapparna och turkortet har korta rader (1280 × 800, 400 × 800)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 1280 × 800 och 400 × 800 px)';
+    const out = [];
+    {
+      const { tp, tctx, errs } = await touchPage({ width: 1280, height: 800 }, { hasTouch: false });
+      try {
+        await tp.goto(`${BASE}?lang=sv#y=1325`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(1200);
+        await tp.click('#more-toggle');
+        await tp.click('#btn-feedback');
+        await tp.locator('#feedback').waitFor({ state: 'visible', timeout: T.step });
+        const f = await tp.evaluate(() => { const e = document.getElementById('feedback'); return { hojd: Math.round(e.getBoundingClientRect().height), botten: getComputedStyle(e).paddingBottom }; });
+        if (f.hojd < 600 || f.botten !== '0px') throw new Error(`formuläret är för lågt eller har en remsa under knappraden (${JSON.stringify(f)})`);
+        await tp.keyboard.press('Escape');
+        await tp.click('#more-toggle');
+        await tp.click('#btn-earth-history');
+        await tp.locator('#mode-switch').waitFor({ state: 'visible', timeout: T.step });
+        await tp.getByRole('button', { name: 'Tur: Pangea' }).click();
+        await tp.locator('.geo-tour-body').first().waitFor({ state: 'visible', timeout: T.step });
+        const b = await tp.locator('.geo-tour-body').first().evaluate(e => Math.round(e.getBoundingClientRect().width));
+        if (b > 600) throw new Error(`turkortets rader är ${b} px breda`);
+        out.push('formuläret, turkortets radlängd');
+        const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+        if (real.length) throw new Error(real.join(' | '));
+      } finally { await tctx.close(); }
+    }
+    {
+      const { tp, tctx } = await touchPage({ width: 400, height: 800 }, { isMobile: BROWSER !== 'firefox' });
+      try {
+        await tp.goto(`${BASE}?lang=sv#y=1325`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(1200);
+        await tp.click('#more-toggle');
+        await tp.click('#btn-earth-history');
+        await tp.locator('#mode-switch').waitFor({ state: 'visible', timeout: T.step });
+        const top = await tp.locator('#mode-switch').evaluate(e => Math.round(e.getBoundingClientRect().top));
+        if (top > 70) throw new Error(`lägesväxeln börjar på y ${top}, mitt på skärmen`);
+        await tp.route(u => /data\/(events\.json|genererat)/.test(u.href), r => r.fulfill({ status: 404, body: '' }));
+        await tp.reload({ waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading[data-fel]').waitFor({ state: 'visible', timeout: T.load });
+        const e = await tp.evaluate(() => ({ tona: getComputedStyle(document.querySelector('.top-actions')).opacity, knapp: getComputedStyle(document.getElementById('loading-retry')).backgroundColor }));
+        if (Number(e.tona) > 0.5 || e.knapp === 'rgba(0, 0, 0, 0)') throw new Error(`felläget: ${JSON.stringify(e)}`);
+        out.push('lägesväxeln högt upp, felläget dämpat');
       } finally { await tctx.close(); }
     }
     return out.join('; ');
