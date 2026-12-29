@@ -6,7 +6,7 @@
 
 Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas på globen. En lång händelse räknas alltså inte om för varje år den pågår. Världsdelarna följer den grova indelningen i `region()` i `js/model.js`; de är avsedda för översikt, inte geografisk precision.
 
-**Händelser med punkt:** 4412 av 4413.
+**Händelser med punkt:** 4418 av 4419.
 
 **Saknar användbar punkt:** 1 (`forsta-kalenderaret-over-1-5-grader-2024`).
 
@@ -17,7 +17,7 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | Europa | 1427 |
 | Asien | 1173 |
 | Afrika | 691 |
-| Amerika | 756 |
+| Amerika | 762 |
 | Oceanien | 365 |
 
 ## Händelser per kategori
@@ -25,7 +25,7 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | Kategori | Händelser |
 | --- | ---: |
 | barn | 14 |
-| civilisationer | 924 |
+| civilisationer | 930 |
 | ekonomi | 307 |
 | halsa | 154 |
 | katastrofer | 149 |
@@ -254,6 +254,6 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | 1501–1600 e.Kr. | 74 | 61 | 23 | 42 | 4 | 204 |
 | 1601–1700 e.Kr. | 90 | 66 | 23 | 29 | 9 | 217 |
 | 1701–1800 e.Kr. | 79 | 62 | 15 | 53 | 29 | 238 |
-| 1801–1900 e.Kr. | 219 | 136 | 97 | 130 | 69 | 651 |
+| 1801–1900 e.Kr. | 219 | 136 | 97 | 136 | 69 | 657 |
 | 1901–2000 e.Kr. | 373 | 248 | 213 | 218 | 101 | 1153 |
 | 2001–2100 e.Kr. | 71 | 60 | 51 | 49 | 22 | 253 |
