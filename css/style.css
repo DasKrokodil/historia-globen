@@ -1015,6 +1015,11 @@ body {
 .detail a, .detail .link-btn { color: var(--card-accent, var(--parchment)); }
 .detail .review-badge, .detail .war-link, .detail .war-list .meta { color: var(--card-dim); }
 .detail .war-list h4 { color: var(--card-accent); }
+/* #5350 a: mässing som textfärg bara på länkar och knappar (understrukna). Metadata i dämpad pergamentfärg, sektionsetiketter i pergament 12 px versaler utan fetstil. */
+.detail .meta { color: var(--card-dim, var(--parchment-dim)); }
+.detail :is(.story-label, .story h4, .war-list h4, .evidence-sources h4, .place-history-title) { color: var(--card-ink, var(--parchment)); font-weight: 400; }
+.detail .place-go, .detail .link-btn { color: var(--card-accent, var(--parchment)); text-decoration: underline; text-underline-offset: 3px; }
+.detail .meta + .story-label { margin-top: 10px; }
 .detail-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
 .detail .detail-speech { min-height: 44px; margin: 4px 0; }
 .detail-speech-status:not(:empty) { display: block; margin: 4px 0; color: var(--card-dim, var(--parchment-dim)); font-size: var(--fs-2); }
@@ -2748,7 +2753,7 @@ details.used-by summary:hover { color: var(--parchment); }
   border: 1px solid var(--parchment-line);
   border-radius: 999px;
 }
-.focus-label { font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.focus-label { font: 400 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--parchment); } /* #5350 a: pergament, inte mässing */
 .focus-title { font: 400 16px/1.2 var(--f-display); }
 .focus-state { font: 400 12px/1 var(--f-mono); color: var(--parchment-dim); white-space: nowrap; }
 .focus-event-count { font: 400 12px/1 var(--f-mono); color: var(--parchment); white-space: nowrap; } /* Händelse n av Y i ett tema (#3650) */

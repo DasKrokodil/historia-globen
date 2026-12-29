@@ -1371,9 +1371,9 @@ export class Panel {
     const label = mode === 'intro' ? ui('story.labelIntro') : war.ongoing ? ui('story.labelToday', { date: formatDate(s.asOf) }) : ui('story.labelEnd');
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
-      <div class="story-label">${esc(label)}</div>
       <h3>${esc(t(war.title))}</h3>
       <div class="meta">${esc(formatEventTime(war))} · ${esc(t(war.place))}</div>
+      <div class="story-label">${esc(label)}</div>
       <div class="story">${body}</div>
       ${perspectivesHtml(war, this.srcById, pending, !!this.youngReaders?.())}
       ${srcLine(srcs, pending)}
