@@ -851,6 +851,9 @@
     "Sources et incertitude · {n} sources"
   ],
   "detail.imageCredit": "Image :",
+  "detail.figStill": "Illustration : la figure en image fixe, pas une image historique",
+  "detail.figStillAlt": "Illustration de la figure de l’événement : {title}",
+  "detail.figThumbAlt": "La figure de l’événement : {title}",
   "detail.imageAbout": "À propos de l’image et de la source",
   "route.sourcesCount": "Sources ({n})",
   "detail.sourceMissing": "manquante",
@@ -2144,6 +2147,8 @@
   "prova.sprak.pilot": "Une petite sélection parmi les milliers de langues du monde. Les côtes sont celles d’aujourd’hui. Un point montre un lieu, pas toute la région où la langue était parlée.",
   "prova.sprak.scen.marke": "Langue et écriture",
   "prova.sprak.scen.lamna": "Quitter",
+  "prova.sprak.laddar": "Dessin du globe …",
+  "prova.sprak.klotFel": "Le globe n’a pas pu être affiché sur cet appareil. La liste et les fiches fonctionnent quand même.",
   "prova.sprak.scen.lamnaEtikett": "Quitter la vue des langues et revenir au thème",
   "prova.sprak.fork.knapp": "Légende",
   "prova.sprak.fork.rubrik": "Comment lire les points",

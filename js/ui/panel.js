@@ -475,6 +475,15 @@ export function figure(e, srcById, evidence = '') {
   </figure>`;
 }
 
+/**
+ * Kortets bild överst när händelsen har en 3D-figur (#5334): händelsens egen bild om den finns, annars en plats för figuren som stilla
+ * bild ("Illustration"), som fylls i när den är ritad (showFigureStill) och annars förblir dold.
+ */
+export function figureTop(e, srcById, evidence = '') {
+  if (e.image) return figure(e, srcById, evidence);
+  return `<figure class="detail-fig detail-fig-figur" data-figur-still hidden><figcaption><span class="fig-caption" data-figur-caption></span></figcaption></figure>`;
+}
+
 /** Bildens kredit och licens som HTML; historiska bilder länkar licensen till filsidan i källregistret. */
 export function imageCredit(e, srcById, linkLicense = true) {
   const img = e.image;
@@ -1918,6 +1927,26 @@ export class Panel {
   }
 
   /** Faktarutan är ett eget kort (#112). show = false markerar händelsen utan att visa kortet. */
+  /** Figuren som stilla bild i kortet (#5334): miniatyr vid rubriken, och som kortets bild när händelsen saknar egen. Hoppar över om kortet hunnit byta. */
+  showFigureStill(e) {
+    const box = this.detail, mark = this._figureStill = {};
+    import('./figurbild.js').then(m => m.figurBild(e)).then(url => {
+      if (!url || this._figureStill !== mark || !box.isConnected) return;
+      const thumb = box.querySelector('[data-figur-thumb]'), still = box.querySelector('[data-figur-still]');
+      if (thumb) {
+        thumb.innerHTML = `<img src="${url}" alt="${esc(ui('detail.figThumbAlt', { title: t(e.title) }))}" width="40" height="30">`;
+        thumb.hidden = false;
+        box.querySelector('.detail-sym')?.remove();
+      }
+      if (still) {
+        const img = Object.assign(document.createElement('img'), { src: url, alt: ui('detail.figStillAlt', { title: t(e.title) }), width: 800, height: 600 });
+        still.prepend(img);
+        still.querySelector('[data-figur-caption]').textContent = ui('detail.figStill');
+        still.hidden = false;
+      }
+    });
+  }
+
   showDetail(e, show = true) {
     this.selectedId = e?.id ?? null;
     if (!e || !show) { stopReadAloud(); this.shown = null; delete this.detail.dataset.eventId; this.setDetailOpen(false); return; }
@@ -1969,13 +1998,14 @@ export class Panel {
     const turning = loading ? '' : turningPointHtml(e, this.srcById, pending, !!this.youngReaders?.());
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
+      ${e.figure ? figureTop(e, this.srcById, evidence.marker('image')) : ''}
       ${chapter ? `<div class="theme-book-chapter"><span data-book-chapter>${esc(chapterLabel)}</span><button type="button" class="link-btn" data-book-contents>${esc(ui('theme.book.contents'))}</button></div>` : ''}
       ${chapter ? `<div class="theme-book-nav" role="group" aria-label="${esc(ui('theme.book.nav'))}">
         <button type="button" class="chip-btn" data-book-nav="prev" aria-label="${esc(ui('theme.book.prevLabel'))}"${chapter.n <= 1 ? ' aria-disabled="true"' : ''}>${esc(ui('focus.prevShort'))}</button>
         <button type="button" class="chip-btn focus-action" data-book-nav="play"></button>
         <button type="button" class="chip-btn" data-book-nav="next" aria-label="${esc(ui('theme.book.nextLabel'))}"${chapter.n >= chapter.total ? ' aria-disabled="true"' : ''}>${esc(ui('focus.nextShort'))}</button>
       </div>` : ''}
-      <h3${chapter ? ' tabindex="-1"' : ''}${langAttr(e.title)}>${e.image ? '' : symbolMark(e)}${esc(t(e.title))}</h3>
+      <h3${chapter ? ' tabindex="-1"' : ''}${langAttr(e.title)}>${e.image ? '' : symbolMark(e)}${e.figure ? `<span class="detail-figthumb" data-figur-thumb hidden></span>` : ''}${esc(t(e.title))}</h3>
       <p class="detail-year-note" data-year-note hidden></p>
       <div class="meta meta-when">${esc(formatEventTime(e))}${evidence.marker('date')}${mark}${ago ? ` · <span class="meta-ago">${esc(ago)}</span>` : ''}</div>
       ${loading ? '' : `<button type="button" class="link-btn detail-source-row" data-source-row>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(reviewLabel(e.review, 'Händelsen'))}</button>`}
@@ -1991,7 +2021,7 @@ export class Panel {
         return moment || moon ? `<div class="detail-chips">${moment}${moon}</div>${moment ? momentHint(this.momentFor(e)) : ''}` : '';
       })()}
       <div class="detail-chips detail-routes" data-routes></div>
-      ${figure(e, this.srcById, evidence.marker('image'))}
+      ${e.figure ? '' : figure(e, this.srcById, evidence.marker('image'))}
       ${loading ? loadingHtml() : paras(summaryText, evidence.marker('summary'), langAttr(e.summary))}
       ${loading ? '' : `<button type="button" class="chip-btn detail-speech" data-read-aloud data-speaking="false" hidden>${esc(ui('detail.readAloud'))}</button>`}
       ${loading ? '' : '<span class="detail-speech-status" data-read-aloud-status role="status" aria-live="polite"></span>'}
@@ -2025,6 +2055,7 @@ export class Panel {
         </div>
       </details>`}
       ${this.onReport ? reportRow(reportBtn({ type: 'event', id: e.id, label: t(e.title) })) : ''}`;
+    if (e.figure) this.showFigureStill(e);
     // Källraden direkt under datumet (#5074, fas 2 nr 5): samma ord och samma status som raden Källor och osäkerhet längre ned, som öppnas och rullas fram (ingen DOM flyttas)
     this.detail.querySelector('[data-source-row]')?.addEventListener('click', () => {
       const about = this.detail.querySelector('details.detail-about');

@@ -851,6 +851,9 @@
     "Fuentes e incertidumbre · {n} fuentes"
   ],
   "detail.imageCredit": "Imagen:",
+  "detail.figStill": "Ilustración: la figura como imagen fija, no una imagen histórica",
+  "detail.figStillAlt": "Ilustración de la figura del suceso: {title}",
+  "detail.figThumbAlt": "La figura del suceso: {title}",
   "detail.imageAbout": "Acerca de la imagen y la fuente",
   "route.sourcesCount": "Fuentes ({n})",
   "detail.sourceMissing": "falta",
@@ -2144,6 +2147,8 @@
   "prova.sprak.pilot": "Una pequeña selección de las miles de lenguas del mundo. Las costas son las actuales. Un punto muestra un lugar, no toda la zona donde se hablaba la lengua.",
   "prova.sprak.scen.marke": "Lengua y escritura",
   "prova.sprak.scen.lamna": "Salir",
+  "prova.sprak.laddar": "Dibujando el globo …",
+  "prova.sprak.klotFel": "No se pudo mostrar el globo en este dispositivo. La lista y las fichas siguen funcionando.",
   "prova.sprak.scen.lamnaEtikett": "Salir de la vista de lenguas y volver al tema",
   "prova.sprak.fork.knapp": "Leyenda",
   "prova.sprak.fork.rubrik": "Cómo leer los puntos",
