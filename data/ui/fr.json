@@ -850,6 +850,7 @@
     "Sources et incertitude · {n} source",
     "Sources et incertitude · {n} sources"
   ],
+  "detail.srcLine": "Source :",
   "detail.imageCredit": "Image :",
   "detail.figStill": "Illustration : la figure en image fixe, pas une image historique",
   "detail.figStillAlt": "Illustration de la figure de l’événement : {title}",
@@ -2649,5 +2650,6 @@
   "geo.recon.badge": "Reconstitution (modèle)",
   "geo.tour.picOpen": "ouvrir l’image agrandie",
   "focus.places.folj": "Suivre",
-  "a11y.skip": "Aller au globe"
+  "a11y.skip": "Aller au globe",
+  "focus.noMatchHint": "Essayez une année, par exemple 1066, ou un pays, par exemple l’Égypte."
 }

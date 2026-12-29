@@ -109,14 +109,16 @@ export async function startaAmnen(ctx) {
   focusMenu.searchEvents = q => {
     const ar = A.arUrFraga(q);
     let rader = tidigare(q);
+    const hopp = rader[0]?.key.startsWith('year:') ? [rader[0]] : []; // raden Hoppa till år först i Sök (#5347)
+    rader = rader.filter(r => !r.key.startsWith('year:'));
     if (ar !== null) {
       arIndex ??= ctx.buildIndex({ events: [...data.events, ...data.globalEvents] }, { t, visible: ctx.visible }).filter(it => it.type === 'event' || it.type === 'war');
       rader = A.traffarPaAr(arIndex, ar, 30).map(it => ({
-        key: `event:${it.id}`, label: it.title, from: it.start, to: it.end, sub: ctx.beskriv(it.ref), color: ctx.farg(it.ref),
+        key: `event:${it.id}`, label: it.title, from: it.start, to: it.end, sub: [ctx.kategori?.(it.ref), ctx.beskriv(it.ref)].filter(Boolean).join(' · '), color: ctx.farg(it.ref),
       }));
     }
     const amne = getAmne();
-    if (!amne || !amnen.length) return rader;
+    if (!amne || !amnen.length) return [...hopp, ...rader];
     const kat = new Set(amnen.find(a => a.id === amne)?.kategorier ?? []);
     const iAmnet = [], andra = [];
     for (const r of rader) {
@@ -124,7 +126,7 @@ export async function startaAmnen(ctx) {
       if (!e || kat.has(e.category)) iAmnet.push(r);
       else andra.push({ ...r, sub: [ui('amnen.sok.annat', { namn: amneNamn(A.amneForKategori(amnen, e.category)) }), r.sub].filter(Boolean).join(' · ') });
     }
-    return [...iAmnet, ...andra];
+    return [...hopp, ...iAmnet, ...andra];
   };
 
   // Sök: de 22 handplockade temana står kvar i fliken Teman men märks med sitt ämne ("Ämne: Krig och konflikter"), så att de syns som underrader

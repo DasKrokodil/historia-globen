@@ -289,6 +289,7 @@ def main():
     jordens_arter()
     bildsok()
     figurbilder()
+    artikelbilder()
     artbilder()
     print('hamta-lokalt-test: ok')
 
@@ -649,6 +650,74 @@ def lander():
         check(m['schema'] == 'historia-globen/lander-inkommande@1' and ke['finnsRedan'] is False and ke['wikipediaFil'] and
               ke['historiaFil'] is None and ke['flaggor'][0]['fil'] == 'Q114__Flag_of_Kenya.png' and ke['flaggor'][1]['fil'] is None,
               f'lander: manifestet {ke}')
+
+
+def artikelbilder():
+    """--artikelbilder (#5334): bilder ur händelsens Wikipedia-artikel läggs till kandidaterna (inspelade svar, inget nätverk)."""
+    import os
+    import urllib.parse
+    bk = hl.bildkandidater_modul()
+    anrop = []
+
+    def sida(titel):
+        return {'title': titel, 'imageinfo': [{'width': 1200, 'height': 800, 'mime': 'image/jpeg', 'thumburl': 'u',
+                                                'descriptionurl': 'https://commons.wikimedia.org/wiki/' + titel.replace(' ', '_'),
+                                                'extmetadata': {'LicenseShortName': {'value': 'CC BY-SA 4.0'}, 'Artist': {'value': 'Någon'}}}]}
+
+    def opener(url):
+        u = urllib.parse.urlparse(url)
+        q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
+        anrop.append((u.netloc, q.get('action'), q.get('titles') or q.get('srsearch') or q.get('ids')))
+        if q['action'] == 'wbgetentities':
+            return {'entities': {'Q1': {'sitelinks': {'enwiki': {'title': 'Alpha'}}}, 'Q9': {}}}
+        if q.get('list') == 'search':
+            return {'query': {'search': [{'title': 'Beta'}] if q['srsearch'] == 'Titel e2' else []}}
+        if u.netloc.startswith('en.wikipedia'):
+            if q['titles'] == 'Alpha':
+                return {'query': {'pages': [{'title': 'Alpha', 'pageimage': 'Alpha_lead.jpg', 'images': [
+                    {'title': 'File:Alpha lead.jpg'}, {'title': 'File:Flag of X.svg'}, {'title': 'File:Alpha 2.jpg'},
+                    {'title': 'File:Question book-new.png'}, {'title': 'File:Bara pa Wikipedia.jpg'}, {'title': 'File:Karta.gif'}]}]}}
+            return {'query': {'pages': [{'title': q['titles'], 'images': [{'title': 'File:Beta 1.png'}]}]}}
+        titlar = q['titles'].split('|')
+        return {'query': {'pages': [{'title': t, 'missing': True} if 'Wikipedia' in t else sida(t) for t in titlar]}}
+
+    h = lambda i, **x: {'id': i, 'start': 100, 'end': 100, 'review': 'source-checked', 'location': {'type': 'Point', 'coordinates': [20.0, 0.0]},
+                        'title': {'sv': 'Titel ' + i, 'en': 'Titel ' + i}, 'place': {'sv': 'Plats'}, **x}
+    handelser = [h('e1', wikidata='Q1'), h('e2'), h('e3'), h('e4'), h('e5', wikidata='Q9')]
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        mapp = rot / 'data' / 'utkast' / 'bildkandidater'
+        os.environ['HISTORIA_GLOBEN_PROV_UT'] = tmp
+        try:
+            # e4 är redan sökt i artikeln, e1 har en tidigare kandidat som ska finnas kvar
+            bk.skriv(mapp, {'e4': {'id': 'e4', 'titel': 't', 'plats': 'p', 'start': 100, 'varldsdel': 'Afrika', 'period': 'x', 'hamtad': 'd',
+                                   'kandidater': [], 'artikel_sokt': {'datum': 'd'}},
+                            'e1': {'id': 'e1', 'titel': 't', 'plats': 'p', 'start': 100, 'varldsdel': 'Afrika', 'period': 'x', 'hamtad': 'd',
+                                   'kandidater': [{'fil': 'File:Alpha 2.jpg', 'licensstatus': 'trolig', 'smal': False}]}}, 'prov')
+            klient = bk.Klient(opener=opener, sleep=lambda s: None, log=lambda m: None)
+            nya = hl.artikelbilder_sok(handelser, rot, klient=klient, logg=lambda *_: None, idag='2026-12-29')
+            check(nya == {'e1': 1, 'e2': 1, 'e3': 0, 'e5': 0}, f'artikelbilder: nya kandidater per händelse (e4 hoppas över): {nya}')
+            poster = bk.las_mapp(mapp)
+            fil = lambda i: [(k['fil'], k.get('kalla')) for k in poster[i]['kandidater']]
+            check(fil('e1') == [('File:Alpha 2.jpg', None), ('File:Alpha lead.jpg', 'wikipedia-artikel')],
+                  f'artikelbilder: huvudbilden med, flaggor, ikoner, GIF och filer utanför Commons bort, tidigare kandidat kvar: {fil("e1")}')
+            check(fil('e2') == [('File:Beta 1.png', 'wikipedia-sokt-artikel')], f'artikelbilder: artikel funnen med sökning märks som sökt: {fil("e2")}')
+            check(poster['e2']['artikel_sokt']['artikel'] == 'Beta' and 'fel artikel' in poster['e2']['artikel_sokt']['hur'], 'artikelbilder: artikeln noteras i posten')
+            check(poster['e3']['artikel_sokt']['artikel'] is None and poster['e3']['kandidater'] == [], 'artikelbilder: ingen artikel ger en post utan kandidater, markerad som sökt')
+            check('Alpha 2.jpg' in str(anrop) and not any('Flag of' in str(a) or 'Question' in str(a) or 'Karta' in str(a) for a in anrop),
+                  'artikelbilder: filtrerade filer frågas inte efter på Commons')
+            före = len(anrop)
+            check(hl.artikelbilder_sok(handelser, rot, klient=klient, logg=lambda *_: None) == {} and len(anrop) == före, 'artikelbilder: redan sökta händelser söks inte om')
+            # kandidaterna kommer med i det som hämtas, och filer som redan ligger på grenarna hoppas över
+            valda = [p['ref'] for p in hl.bildkandidater(rot, per_handelse=2, hoppa_over={'File:Alpha 2.jpg'}, ids={'e1', 'e2'})]
+            check(sorted(valda) == ['File:Alpha lead.jpg', 'File:Beta 1.png'], f'artikelbilder: artikelns bilder hämtas, redan hämtade hoppas över: {valda}')
+            # ett stoppat anrop märker inte händelsen som sökt
+            def stopp(url):
+                raise bk.urllib.error.HTTPError(url, 429, 'Too Many Requests', {}, None)
+            hl.artikelbilder_sok([h('e6')], rot, klient=bk.Klient(opener=stopp, sleep=lambda s: None, log=lambda m: None), logg=lambda *_: None)
+            check('e6' not in bk.las_mapp(mapp), 'artikelbilder: en stoppad sökning (429) lämnar händelsen osökt')
+        finally:
+            os.environ.pop('HISTORIA_GLOBEN_PROV_UT', None)
 
 
 def bildsok():
@@ -1201,6 +1270,13 @@ def prov_indata():
     utdata = []
     hl.indata_visa(fb, logg=utdata.append)
     check(utdata and 'har en 3D-figur' in utdata[0], f'indata: torrkörning av figurbilder: {utdata[:1]}')
+    ab = hl.tolka_indata({'LAGE': 'artikelbilder', 'NAMN': 'artikelbilder-1', 'TORR': 'false'})
+    check(hl.indata_argv(ab) == ['--namn', 'artikelbilder-1', '--figurbilder', '--artikelbilder'], 'indata: läget artikelbilder')
+    try:
+        hl.tolka_indata({'LAGE': 'artikelbilder', 'URVAL': 'alla'})
+        check(False, 'indata: artikelbilder tar inget urval')
+    except ValueError:
+        pass
     check(hl.tolka_indata({})['torr'] and hl.tolka_indata({'TORR': 'true'})['torr'] and not hl.tolka_indata({'TORR': 'false'})['torr'],
           'indata: bara TORR=false hämtar')
 

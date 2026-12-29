@@ -349,7 +349,7 @@ export class FocusMenu {
     const empty = esc(q ? ui('focus.noMatch', { query: this.query.trim() })
       : this.tab === EVENTS ? ui('focus.eventsHint') : ui('focus.nothing'));
     const rows = items => items.map(it => `<button type="button" class="layer-row focus-item" data-key="${esc(it.key)}"${it.key.startsWith('religion:') ? ` data-religion="${esc(it.key.slice(9))}"` : ''}>
-        ${it.key.startsWith('place:') && !it.parent ? `<span class="focus-folj">${esc(ui('focus.places.folj'))}</span>` : ''}<span class="swatch${it.rhombus ? ' swatch-rhombus' : ''}" style="background:${esc(it.color)}"></span>${it.symbol ? `<img class="rel-sym" src="${esc(it.symbol)}" alt="" width="16" height="16">` : ''}<span class="focus-name">${esc(it.label)}</span>
+        <span class="swatch${it.rhombus ? ' swatch-rhombus' : ''}" style="background:${esc(it.color)}"></span>${it.symbol ? `<img class="rel-sym" src="${esc(it.symbol)}" alt="" width="16" height="16">` : ''}<span class="focus-name">${esc(it.label)}</span>${it.key.startsWith('place:') && !it.parent ? `<span class="focus-folj">${esc(ui('focus.places.folj'))}</span>` : ''}
         ${it.also ? `<span class="layer-note focus-also">${esc(ui('focus.also', { name: it.also }))}</span>` : ''}
         ${it.alsoKeyword ? `<span class="layer-note focus-also">${esc(ui('focus.alsoKeyword', { name: it.alsoKeyword }))}</span>` : ''}
         ${it.sub ? `<span class="layer-note">${esc(it.sub)}</span>` : ''}</button>`).join('');
@@ -381,7 +381,7 @@ export class FocusMenu {
       ${groupItems(g, expanded)}</section>`;
     }).join('')
       || (missing ? `<div class="focus-missing"><p class="layer-note pad" aria-hidden="true">${esc(missing)}</p><button type="button" class="focus-clear focus-missing-link" data-to-near>${esc(ui('focus.places.toNear'))}</button></div>`
-        : `<div class="layer-note pad">${empty}</div>`)) + below;
+        : `<div class="layer-note pad">${empty}${q && this.tab === 'Alla' ? `<br>${esc(ui('focus.noMatchHint'))}` : ''}</div>`)) + below;
     this.body.classList.toggle('focus-own-tab', this.tab !== 'Alla'); // gruppens rubrik döljs på sin egen flik i låg skärm (css, #1951)
     this.live.textContent = placeError || (placeLoading ? ui('focus.loading') : '') || missing || (activeText.length ? `${ui('focus.results', { count: found })}. ${activeText.join('. ')}` : '');
     this.body.querySelector('[data-clear]')?.addEventListener('click', () => this.clearFilters());
