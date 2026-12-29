@@ -34707,6 +34707,42 @@ async function run(browser, vp) {
     return `${out.join('; ')}; ?vy=dagens har ingen rad`;
   });
 
+  // #5331: Se språken gav en helt svart ruta på iPhone. Går klotet inte att visa (ingen WebGL, förlorad yta) ska scenen ändå ha text, Lämna och ett meddelande.
+  await check('Språkvyn utan klot (sprakscen) (#5331): går WebGL inte att få eller förloras ytan visas ett meddelande, Lämna och listan, aldrig en tom ruta; laddningsraden försvinner när klotet ritats', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 393 px)';
+    const synligt = n => !!n && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== 'hidden';
+    const out = [];
+    for (const lage of ['ingen WebGL', 'förlorad yta', 'fungerar']) {
+      const { tp, tctx, errs } = await amnenSida({ width: 393, height: 852 }, '?prova=amnen&k1=1', '#y=-3400&f=theme:sprak-skrift', { hasTouch: true });
+      try {
+        if (lage === 'ingen WebGL') await tp.evaluate(() => {
+          const g = HTMLCanvasElement.prototype.getContext;
+          HTMLCanvasElement.prototype.getContext = function (typ, ...r) { return this.closest?.('#prova-sprak') && /webgl/.test(typ) ? null : g.call(this, typ, ...r); };
+        });
+        await tp.locator('[data-se-spraken]').tap();
+        await tp.locator('#prova-sprak[open]').waitFor({ state: 'visible', timeout: T.step });
+        if (lage === 'förlorad yta') { await tp.waitForTimeout(1200); await tp.evaluate(() => document.querySelector('#prova-sprak canvas').dispatchEvent(new Event('webglcontextlost', { cancelable: true }))); }
+        await tp.waitForTimeout(1500);
+        const m = await tp.evaluate(s => {
+          const sy = new Function('n', `return (${s})(n)`), d = document.getElementById('prova-sprak');
+          return { rubrik: sy(d.querySelector('h2')), lamna: sy(d.querySelector('.prova-sprak-lamna')), lista: d.querySelectorAll('.prova-sprak-lista li').length,
+            fel: sy(d.querySelector('.prova-sprak-klotfel')), felText: d.querySelector('.prova-sprak-klotfel').textContent.trim(), ram: sy(d.querySelector('.prova-sprak-ram')),
+            laddar: sy(d.querySelector('.prova-sprak-laddar')), nyckel: /^prova\./.test(d.querySelector('.prova-sprak-klotfel').textContent.trim()) };
+        }, synligt.toString());
+        if (!m.rubrik || !m.lamna || m.lista < 5) throw new Error(`${lage}: scenen saknar rubrik, Lämna eller lista (${JSON.stringify(m)})`);
+        if (m.laddar) throw new Error(`${lage}: laddningsraden står kvar`);
+        if (lage === 'fungerar') { if (m.fel || !m.ram) throw new Error(`klotet går att rita men visas inte (${JSON.stringify(m)})`); }
+        else if (!m.fel || m.ram || m.nyckel || m.felText.length < 20) throw new Error(`${lage}: meddelandet visas inte eller är en nyckel (${JSON.stringify(m)})`);
+        await tp.locator('.prova-sprak-lamna').tap();
+        await tp.waitForTimeout(400);
+        if (await tp.evaluate(() => document.getElementById('prova-sprak').open)) throw new Error(`${lage}: Lämna stänger inte scenen`);
+        if (errs.filter(e => !/WebGL|context|getContext/i.test(e)).length) throw new Error(errs.join(' | '));
+        out.push(lage);
+      } finally { await tctx.close(); }
+    }
+    return out.join(', ');
+  });
+
   for (const m of pageWatch.settle()) errors.push(`sidfel: ${m}`);
   results.push({ name: 'inga fel i konsolen', ok: errors.length === 0, ms: 0, note: errors.slice(0, 10).join(' | ') || undefined });
   // #4239: start och alla flöden ovan (Visste du?, turer, Platt vy, Källor …) hämtar inget från andra domäner
