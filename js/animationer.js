@@ -372,13 +372,16 @@ export async function createAnimationer(app) {
     else if (lugn()) resten.append(`${ui('animation.calm')} `); // annars ser det ut som att inget händer (#4772)
     resten.append(`${ui('detail.source')} `);
     const antal = {};
-    post.sources.map(id => data.srcById?.[id]).filter(Boolean).forEach((k, i) => {
+    const kallor = post.sources.map(id => data.srcById?.[id]).filter(Boolean);
+    kallor.forEach((k, i) => {
       const a = document.createElement('a');
       a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = kortKalla(k); a.title = k.title; // hela titeln står i faktarutans källor
       a.setAttribute('aria-label', `${a.textContent}: ${k.title}`); // två länkar till samma webbplats går att skilja åt
       const nr = antal[a.textContent] = (antal[a.textContent] ?? 0) + 1;
       if (nr > 1) a.textContent += ` (${nr})`;
-      resten.append(i ? ', ' : '', a);
+      const del = document.createElement('span'); del.className = 'animation-kalla'; // länken och kommat bryts inte isär (#5349)
+      del.append(a, i < kallor.length - 1 ? ',' : '');
+      resten.append(i ? ' ' : '', del);
     });
   }
 

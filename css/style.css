@@ -2840,8 +2840,8 @@ details.used-by summary:hover { color: var(--parchment); }
   /* Tidsintervallets rad (#755) är högre än sin text, eftersom knappen Tillbaka till ett år har 44 px hög träffyta: raden ligger under den */
   body:has(.range-bar:not([hidden])) .link-notice { top: max(calc(env(safe-area-inset-top, 0px) + 126px), calc(var(--range-bar-bottom, 0px) + 8px)); } /* under intervallraden även när den har fler rader (#3691) */
   .app.lesson .link-notice { top: calc(env(safe-area-inset-top, 0px) + 152px); }
-  /* Jordens läge (#5341): lägesväxeln står där raden annars ligger, så beskedet går upp mellan knappraden och växeln */
-  body[data-domain="geologic"] .link-notice { top: calc(env(safe-area-inset-top, 0px) + 56px); }
+  /* Jordens läge (#5341): lägesväxeln och jordens tid står överst, så beskedet ligger under dem */
+  body[data-domain="geologic"] .link-notice { top: calc(env(safe-area-inset-top, 0px) + 194px); }
   .app.lesson-teacher .link-notice { top: calc(env(safe-area-inset-top, 0px) + 182px); }
   .app.lesson-notice .link-notice { top: calc(env(safe-area-inset-top, 0px) + 202px); }
   /* Platt karta (#3496, beskedet efter Affisch): raden täcker inte zoomknapparna uppe till höger (Affisch är 66 px bred, 16 px från kanten, + 12 px luft) */
@@ -2868,6 +2868,7 @@ details.used-by summary:hover { color: var(--parchment); }
 .app.duk .prova-note { display: none; }
 /* Jordens historia (#5051, F-20): årtalet är dolt, så noteringen flyttade upp bakom Språk-, Samtidigt- och Turer-knapparna och Stäng av gick inte att trycka. Den läggs under knapparna. */
 @media (max-width: 760px) { .masthead:has(> .geo-big) .prova-note { margin-top: 82px; } }
+@media (max-width: 760px) { .masthead:has(> .geo-big) .prova-note.prova-tyst { margin-top: 0; } } /* nya sidan: tom rad, inget utrymme, så att lägesväxeln står under knapparna och inte mitt på skärmen (#5349) */
 /* Provläget Tryck var som helst (#4495) */
 .prova-tryck[hidden] { display: none; }
 .prova-tryck { position: fixed; z-index: var(--z-dialog); width: min(300px, calc(100vw - 16px)); max-height: 60vh; overflow: auto; box-sizing: border-box; padding: 12px; border: 1px solid var(--brass); border-radius: 12px; background: var(--parchment); color: var(--night); box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
@@ -3903,7 +3904,7 @@ details[open] > summary .perspective-name::after { transform: rotate(-135deg); t
 .fb-actions { display: flex; gap: 12px; align-items: center; justify-content: flex-end; flex-wrap: wrap; margin-top: 10px; }
 /* Knapparna ligger fast nedtill medan fälten rullar (#310), så att Skicka alltid syns. Kortet har därför ingen egen
    luft nedtill; raden har den i stället och täcker fälten under sig med panelens färg. */
-.feedback-card { padding-bottom: 0; }
+.help-card.feedback-card { padding-bottom: 0; } /* annars skymtar fälten i en remsa under knappraden (#5349) */
 .feedback-card .fb-actions {
   position: sticky; bottom: 0; z-index: 1;
   margin: 10px -14px 0 -16px; padding: 10px 14px 12px 16px;
@@ -5587,7 +5588,7 @@ body.prova-amnen:not([data-domain="geologic"]) .mode-switch { display: none; } /
 .geo-tour[hidden] { display: none; }
 .geo-slider.geo-touring > :not(.geo-tour) { display: none; }
 .geo-slider.geo-touring { display: block; overflow: hidden; }
-.geo-tour { display: flex; flex-direction: column; gap: 8px; max-width: 76ch; margin: 0 auto; }
+.geo-tour { display: flex; flex-direction: column; gap: 8px; max-width: 60ch; margin: 0 auto; } /* raderna högst cirka 80 tecken (#5349) */
 .geo-tour-body { max-height: min(30vh, 260px); overflow-y: auto; }
 .geo-tour-body p { margin: 0 0 8px; line-height: 1.45; }
 /* Bilderna i turens steg (#4709): bredvid texten på dator, en rad ovanför den i smal skärm */
@@ -6701,7 +6702,8 @@ body.sprak-scen :is(.prova-medaljer, #prova-medaljer) { display: none !important
 .animation-steg-syns ol { margin: 0; padding-left: 1.4em; }
 .animation-steg-syns li { margin: 0 0 4px; }
 .animation-steg-syns li[data-extra] { display: none; }
-.animation-om a { color: var(--brass); overflow-wrap: anywhere; display: inline-block; min-height: 28px; line-height: 28px; margin: 0 2px; } /* träffyta minst 24 px (#5007, #4810) */
+.animation-kalla { white-space: nowrap; }
+.animation-om a { color: var(--brass); overflow-wrap: anywhere; display: inline-block; min-height: 28px; line-height: 28px; margin: 0 1px 0 2px; } /* träffyta minst 24 px (#5007, #4810) */
 .animation-om summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; } /* bara på en låg mobil */
 .animation-om.kort { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; margin-top: 0 !important; } /* rutter i mobil: klotet får platsen (#4901) */
 .animation-om.kort details[open] { flex-basis: 100%; max-height: 40vh; overflow-y: auto; }
@@ -6759,6 +6761,10 @@ body.sprak-scen :is(.prova-medaljer, #prova-medaljer) { display: none !important
 .data-fel[hidden] { display: none; }
 .data-fel-rad { margin: 4px 0; padding-right: 28px; position: relative; }
 .data-fel-stang { position: absolute; top: -4px; right: -6px; min-width: 32px; min-height: 32px; background: none; border: 0; color: var(--parchment-dim); font-size: 18px; cursor: pointer; }
+
+/* Felläget vid start (#5349): det bakom rutan går inte att trycka på (inert) och ser inte heller levande ut; Försök igen är den enda fyllda knappen */
+.app:has(> #loading[data-fel]) > [inert] { opacity: .35; }
+#loading[data-fel] #loading-retry { background: var(--brass); color: var(--night); border-color: var(--brass); font-weight: 600; }
 
 /* Provlägets ruta "Provläge: … · Stäng av" (#4921, figurer m.fl.): rutan Länder och landskap här lade sig ovanpå märkningen och Stäng av.
    Rutan står under märkningen (cirka 46 px hög, mätt 400 och 1280 px); liggande telefon har ingen krock (rutan står uppe till vänster). Före Relief-regeln nedan, som har eget mått. */
