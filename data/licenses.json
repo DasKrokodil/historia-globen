@@ -1155,6 +1155,7 @@
         "cintas-pena-2023-valencina",
         "cliopatria",
         "cochrane-2024-falefa",
+        "commons-art-homo-luzonensis",
         "commons-bild-allosaurus",
         "commons-bild-anaweka-kanoten",
         "commons-bild-argungufestivalen-1934",
@@ -1911,6 +1912,7 @@
     {
       "license": "CC BY-SA 2.0",
       "sourceIds": [
+        "commons-art-neandertalare",
         "commons-bild-adenakulturen",
         "commons-bild-aksum-blir-kristet",
         "commons-bild-akvedukten-fran-zaghouan",
@@ -2442,6 +2444,9 @@
     {
       "license": "CC BY-SA 4.0",
       "sourceIds": [
+        "commons-art-denisovaner",
+        "commons-art-homo-erectus",
+        "commons-art-homo-naledi",
         "commons-bild-adi-granth-i-gyllene-templet",
         "commons-bild-afrikanska-frihandelsomradet",
         "commons-bild-agadez-mosken",
