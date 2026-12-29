@@ -6,7 +6,7 @@
 
 Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas på globen. En lång händelse räknas alltså inte om för varje år den pågår. Världsdelarna följer den grova indelningen i `region()` i `js/model.js`; de är avsedda för översikt, inte geografisk precision.
 
-**Händelser med punkt:** 4481 av 4482.
+**Händelser med punkt:** 4495 av 4496.
 
 **Saknar användbar punkt:** 1 (`forsta-kalenderaret-over-1-5-grader-2024`).
 
@@ -14,18 +14,18 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 
 | Världsdel | Händelser |
 | --- | ---: |
-| Europa | 1437 |
-| Asien | 1192 |
-| Afrika | 712 |
-| Amerika | 768 |
-| Oceanien | 372 |
+| Europa | 1441 |
+| Asien | 1193 |
+| Afrika | 714 |
+| Amerika | 774 |
+| Oceanien | 373 |
 
 ## Händelser per kategori
 
 | Kategori | Händelser |
 | --- | ---: |
 | barn | 14 |
-| civilisationer | 980 |
+| civilisationer | 994 |
 | ekonomi | 310 |
 | halsa | 154 |
 | katastrofer | 149 |
@@ -232,7 +232,7 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | 700–601 f.Kr. | 2 | 7 | 3 | 1 | 1 | 14 |
 | 600–501 f.Kr. | 7 | 15 | 2 | 1 | 0 | 25 |
 | 500–401 f.Kr. | 18 | 7 | 3 | 6 | 1 | 35 |
-| 400–301 f.Kr. | 11 | 17 | 5 | 4 | 0 | 37 |
+| 400–301 f.Kr. | 11 | 18 | 5 | 4 | 0 | 38 |
 | 300–201 f.Kr. | 12 | 30 | 11 | 3 | 0 | 56 |
 | 200–101 f.Kr. | 8 | 6 | 3 | 1 | 2 | 20 |
 | 100–1 f.Kr. | 12 | 5 | 3 | 4 | 4 | 28 |
@@ -252,8 +252,8 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | 1301–1400 e.Kr. | 45 | 31 | 17 | 10 | 8 | 111 |
 | 1401–1500 e.Kr. | 50 | 34 | 18 | 15 | 5 | 122 |
 | 1501–1600 e.Kr. | 74 | 61 | 23 | 42 | 4 | 204 |
-| 1601–1700 e.Kr. | 90 | 66 | 23 | 29 | 9 | 217 |
+| 1601–1700 e.Kr. | 91 | 66 | 23 | 29 | 9 | 218 |
 | 1701–1800 e.Kr. | 81 | 62 | 15 | 54 | 29 | 241 |
 | 1801–1900 e.Kr. | 220 | 138 | 101 | 138 | 71 | 668 |
-| 1901–2000 e.Kr. | 376 | 254 | 227 | 220 | 106 | 1183 |
+| 1901–2000 e.Kr. | 379 | 254 | 229 | 226 | 107 | 1195 |
 | 2001–2100 e.Kr. | 71 | 65 | 54 | 50 | 22 | 262 |
