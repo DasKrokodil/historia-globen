@@ -7408,3 +7408,17 @@ body.prova-amnen .app.lesson .more-menu #btn-intro { display: none !important; }
 .ff-close:hover::before { background: rgba(12,16,28,.9); }
 .ff-close:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; border-radius: 10px; }
 .app.touring .ff-close, .app.lesson .ff-close { display: none; }
+
+/* #5401: kortets bild visas hel (contain när proportionen skiljer sig från rutans, js/ui/bildvisare.js) och går att trycka på för att se den stor */
+.detail-fig img.fit-contain { object-fit: contain; }
+.detail-fig img.zoomable { cursor: zoom-in; }
+.detail-fig img.zoomable:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+dialog.bildvisare { box-sizing: border-box; width: min(96vw, 900px); max-width: 96vw; max-height: 94dvh; margin: auto; padding: 0; overflow: auto; color: var(--parchment); background: var(--night-2); border: 1px solid var(--control-line); border-radius: 14px; }
+dialog.bildvisare::backdrop { background: rgba(5, 8, 16, .82); }
+dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object-fit: contain; background: var(--night-3); border-radius: 14px 14px 0 0; }
+.bildvisare-x { position: absolute; top: 8px; right: 8px; z-index: 2; box-sizing: border-box; width: var(--dialog-x, 44px); height: var(--dialog-x, 44px); padding: 0; display: grid; place-items: center; color: var(--parchment); background: rgba(12, 16, 28, .78); border: 1px solid var(--control-line); border-radius: 50%; cursor: pointer; }
+.bildvisare-x .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.bildvisare-x:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.bildvisare-text { padding: 10px 16px 14px; font: 400 var(--fs-2, 14px)/1.45 var(--f-body); color: var(--parchment-dim, var(--parchment)); }
+.bildvisare-text p { margin: 0 0 6px; }
+.bildvisare-text a { color: var(--parchment); text-decoration: underline; }

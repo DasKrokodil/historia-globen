@@ -857,6 +857,7 @@
   "detail.figStillAlt": "Illustration de la figure de l’événement : {title}",
   "detail.figThumbAlt": "La figure de l’événement : {title}",
   "detail.imageAbout": "À propos de l’image et de la source",
+  "detail.viewImage": "Afficher l’image en grand",
   "route.sourcesCount": "Sources ({n})",
   "detail.sourceMissing": "manquante",
   "detail.beforeScale": "L’événement commence avant le début de la frise ({year}), le curseur ne peut donc pas afficher sa première année.",
