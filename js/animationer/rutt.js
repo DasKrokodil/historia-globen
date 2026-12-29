@@ -6,7 +6,7 @@ import { THREE, R, latLonToVec3 } from '../globe.js';
 import { t as text, formatDate, formatDecimal, formatYear } from '../model.js';
 import { ui, LANG } from '../i18n.js';
 import { figur3d } from './figur3d.js';
-import { skattskepp, atlantangare } from '../figurer-skepp.js';
+import { skattskepp, atlantangare, segelbat } from '../figurer-skepp.js';
 import { FARDER } from '../figurer-farder.js';
 import { farkoster } from '../figurer-farkoster.js';
 import { vandraren } from '../figurer-vandrare.js';
@@ -53,6 +53,7 @@ const overst = bygg => fig => { bygg(fig); fig.traverse(o => { if (o.material) {
 const FIGURER_3D = {
   junk: { bygg: skattskepp, px: [104, 76] },
   walker: { bygg: vandraren, px: [72, 62], mark: true },
+  sailboat: { bygg: segelbat, px: [96, 72], hog: 0.75 }, // vandrarens båt på sjösträckorna (sea i track, #4901)
   liner: { bygg: atlantangare, px: [96, 80], hog: 0.45 }, // hog: höjden över platsen i figurens längder, annars 0,95
   'square-caravel': { bygg: fard('square-caravel'), px: [96, 72], hog: 0.75 },
   'castled-carrack': { bygg: fard('castled-carrack'), px: [96, 72], hog: 0.8 },
@@ -99,7 +100,7 @@ const TILL_LANDS = new Set(['walker', 'envoy-rider', 'winter-army', 'northumbria
 const STRECK = 0.045; // ett streck och en lucka i en omstridd väg (radianer, cirka 290 km)
 
 export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) {
-  const { rows, figures, places = [], start, frame, startYear, pace, dates, camera, doubt } = post.track, takt = pace?.map(([at, hour]) => ({ at, hour })) ?? post.steps, // hur fort tiden går: egna tider i track, annars stegens hour
+  const { rows, figures, places = [], start, frame, startYear, pace, dates, camera, doubt, sea, seaFigure } = post.track, takt = pace?.map(([at, hour]) => ({ at, hour })) ?? post.steps, // hur fort tiden går: egna tider i track, annars stegens hour
     slut = post.duration, sist = Math.max(...rows.map(r => r[TIMME]));
   const manad = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : LANG, { month: 'long', year: 'numeric', timeZone: 'UTC' });
   let narhet = 0, ute = false; // narhet: 1 när kameran är inne vid en kollision. ute: besökaren styr klotet, och kameran går aldrig in
@@ -140,6 +141,12 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       return [((b.lon - a.lon + 540) % 360 - 180) * Math.cos((a.lat + b.lat) * Math.PI / 360), b.lat - a.lat];
     };
     const figur = tredje && Object.assign(figur3d(krock ? krock.bygg : frame ? overst(tredje.bygg) : tredje.bygg, { globe, grupp, mark: tredje.mark }), { vrid: vridningar(kurs, slut, tredje.uppifran ? { mest: Math.PI / 2, hall: 0 } : { mest: tredje.mest }), px: tredje.px, hog: tredje.hog ?? 0.95, mark: tredje.mark, lut: tredje.uppifran ? 1.3 : 0.45 });
+    // Sjösträckor (sea: första och sista raden, som doubt) går figuren över i en båt (seaFigure), och tillbaka till fots på land (#4901)
+    const batForm = sea && FIGURER_3D[seaFigure], hav = batForm && sea.map(([a, b]) => [a, b].map(i => ruttLangd(rows.slice(0, i + 1))));
+    if (figur && batForm) {
+      const bat = Object.assign(figur3d(batForm.bygg, { globe, grupp }), { vrid: vridningar(kurs, slut, { mest: batForm.mest }), px: batForm.px, hog: batForm.hog ?? 0.95, mark: false, lut: 0.45 });
+      figur.bat = bat; figur.hav = hav;
+    }
     // Figuren är en rund bricka med en siluett, lagd mot klotet med norr uppåt. Den är förstorad och lika stor på skärmen i alla zoomlägen
     const bricka = new THREE.Group();
     const siluett = !tredje && new THREE.ShapeGeometry(SILUETTER[sort].map(d => new THREE.Shape(d.map(([x, y]) => new THREE.Vector2(x, y)))));
@@ -177,6 +184,9 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
       const timme = timmeVid(takt, ms), px = pixel(), radie = (mots ? 14 : 17) * px;
       for (const r of rutter) {
         const lage = ruttVid(r.rader, timme);
+        const f = r.figur?.bat && r.figur.hav.some(([a, b]) => lage.langd >= a && lage.langd <= b) ? r.figur.bat : r.figur; // båten på sjösträckorna (#4901)
+        r.aktiv = f;
+        if (f && r === rutter[0]) globe.canvas.dataset.ruttfigur = f === r.figur?.bat ? seaFigure : figures[0]; // vilken figur som syns nu, för proven
         if (frame && Math.abs(px / r.px - 1) > 0.06) {
           for (const [m, bredd] of [[r.linje, 1.7], [r.linje.kant, 3.2]]) if (m) { m.geometry.dispose(); m.geometry = r.ror(bredd * px); }
           r.px = px;
@@ -186,7 +196,7 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
         // Linjen bleknar när förbindelsen gör det (kolumnen signal: 1 fungerar, 0 tyst)
         r.linje.material.color.copy(farger.tyst).lerp(farger.linje, lage.rad[SIGNAL] ?? 1);
         // Figurer som startar på samma plats ritas intill varandra, så att båda syns, och likaså när de möts: en dryg halv figur från platsen (gap)
-        const gap = r.figur ? r.figur.px[smal() ? 1 : 0] * 0.54 / globe.pxPerR() / R : (mots ? 15.5 : 19) * px / R; // 3D-figuren mäts vid klotets yta
+        const gap = f ? f.px[smal() ? 1 : 0] * 0.54 / globe.pxPerR() / R : (mots ? 15.5 : 19) * px / R; // 3D-figuren mäts vid klotets yta
         const ritad = rutter.length > 1 ? ruttVid(r.rader, null, mots ? Math.min(lage.langd, r.langd - gap) : Math.max(lage.langd, gap)) : lage;
         const p = latLonToVec3(ritad.lat, ritad.lon, R * (frame ? 1.001 : 1.012)), upp = p.clone().normalize();
         const ost = new THREE.Vector3(0, 1, 0).cross(upp).normalize(), norr = upp.clone().cross(ost);
@@ -196,10 +206,11 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
         if (!r.figur) r.delar[2].scale.x = ritad.ostut ? 1 : -1;
         const syns = (r.borta === Infinity ? 1 : 1 - mjuk(r.borta + 600, r.borta + 1500, ms)) * (mots ? mjuk(r.ivag - 3200, r.ivag - 2400, ms) : 1); // figurer som möts syns först strax innan de ger sig av
         r.bricka.visible = syns > 0;
-        if (r.figur) {
-          const k = krock ? inne(ms) : 0, langd = r.figur.px[smal() ? 1 : 0], fri = smal() && friYta?.(), stor = fri ? Math.min(NARA[1], (fri[1] - fri[0]) * 0.95) : NARA[0], v0 = r.figur.vrid(ms), v = r.figur.mark ? v0 - 0.5 * Math.cos(v0) : v0; // den som går vänder sig lite mot betraktaren
+        if (f) {
+          const k = krock ? inne(ms) : 0, langd = f.px[smal() ? 1 : 0], fri = smal() && friYta?.(), stor = fri ? Math.min(NARA[1], (fri[1] - fri[0]) * 0.95) : NARA[0], v0 = f.vrid(ms), v = f.mark ? v0 - 0.5 * Math.cos(v0) : v0; // den som går vänder sig lite mot betraktaren
           if (krock) { krock.rita(ms, k); narhet = k; r.linje.material.opacity = 0.95 * (1 - mjuk(0.1, 0.5, k)); }
-          r.figur.placera(p, langd * (stor / langd) ** k, v + (NARA_VY - v) * k, r.figur.lut + 0.13 * k, 0.6 + 0.6 * k); r.figur.tona(syns);
+          f.placera(p, langd * (stor / langd) ** k, v + (NARA_VY - v) * k, f.lut + 0.13 * k, 0.6 + 0.6 * k); f.tona(syns);
+          for (const o of [r.figur, r.figur.bat]) if (o && o !== f) o.tona(0);
         }
         for (const d of r.delar) d.material.opacity = syns;
       }
@@ -220,18 +231,18 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
     /** Besökaren har tagit över klotet innan kameran gick in: fartyget förblir litet, och resten syns i texten. */
     stannaUte() { ute = true; },
     /** 3D-figurerna följer kameran. */
-    bild() { for (const r of rutter) r.figur?.bild(); },
+    bild() { for (const r of rutter) { r.figur?.bild(); r.figur?.bat?.bild(); } },
     /** Platsen på skärmen för varje synlig figur och rutan den täcker, i pixlar: där får ingen skylt stå. Ett 3D-skepp står på sin plats, en bricka ligger mitt över den. */
     rutor: () => rutter.filter(r => r.bricka.visible).map(r => {
-      const p = globe.project(r.mitt), b = r.figur?.px[smal() ? 1 : 0], h = b * r.figur?.hog;
-      if (r.figur?.mark) { // lutar efter marken: rutan går från fötterna till huvudet
-        const t = globe.project(r.figur.topp()), x = Math.min(p.x, t.x) - b * 0.26, y = Math.min(p.y, t.y);
+      const a = r.aktiv ?? r.figur, p = globe.project(r.mitt), b = a?.px[smal() ? 1 : 0], h = b * a?.hog;
+      if (a?.mark) { // lutar efter marken: rutan går från fötterna till huvudet
+        const t = globe.project(a.topp()), x = Math.min(p.x, t.x) - b * 0.26, y = Math.min(p.y, t.y);
         return { ...p, bredvid: true, ruta: { x, y, b: Math.abs(p.x - t.x) + b * 0.52, h: Math.abs(p.y - t.y) + 6 } };
       }
       return { ...p, bredvid: !!b, ruta: b ? { x: p.x - b / 2, y: p.y - h, b, h: h + 6 } : { x: p.x - 16, y: p.y - 16, b: 32, h: 32 } };
     }),
     /** De synliga figurernas lägen på klotet, för proven. */
-    figurer: () => rutter.filter(r => r.bricka.visible).map(r => r.figur?.mitt() ?? new THREE.Vector3().setFromMatrixPosition(r.bricka.matrix)),
+    figurer: () => rutter.filter(r => r.bricka.visible).map(r => (r.aktiv ?? r.figur)?.mitt() ?? new THREE.Vector3().setFromMatrixPosition(r.bricka.matrix)),
     /** Kameran visar det som är ritat hittills och backar när linjen växer. En lång rutt med stora svängar har egna lägen i camera. */
     kamera(ms) {
       if (frame) return { ram, ruta: { west: frame[0], south: frame[1], east: frame[2], north: frame[3] } };

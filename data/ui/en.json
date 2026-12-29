@@ -857,6 +857,7 @@
   "detail.figStillAlt": "Illustration of the figure for the event: {title}",
   "detail.figThumbAlt": "The figure for the event: {title}",
   "detail.imageAbout": "About the image and source",
+  "detail.viewImage": "View the image larger",
   "route.sourcesCount": "Sources ({n})",
   "detail.sourceMissing": "missing",
   "detail.beforeScale": "The event begins before the start of the timeline ({year}), so the slider cannot show its first year.",
