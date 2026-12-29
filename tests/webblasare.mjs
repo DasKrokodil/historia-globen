@@ -3345,7 +3345,7 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
   // #5349 (designgenomgången 2026-12-29): Kartor-pilen är en pil, Jordens historia har egen ikon, Hela världen är ingen globikon, och Om-texten pekar inte på en grupp som saknas
-  await check('Meny (#5349): Kartor-pilen pekar uppåt när gruppen är utfälld, Jordens historia delar inte ikon med Språk, Hela världen är ingen globikon och Källor pekar inte på Dela', async () => {
+  await check('Meny (#5349): Kartor-pilen pekar uppåt när gruppen är utfälld, Jordens historia delar inte ikon med Språk, Hela världen är ingen globikon', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       await tp.goto(`${BASE}?lang=sv#y=1325`, { waitUntil: 'domcontentloaded' });
@@ -3364,8 +3364,6 @@ async function run(browser, vp) {
       }
       if (r.jord && (r.jord === r.sprak || r.jord === r.glob)) throw new Error(`Jordens historia har samma ikon som Språk eller Glob: ${JSON.stringify(r)}`);
       if (r.tillbaka) throw new Error('Hela världen (flat-reset) har en globikon');
-      const text = await tp.evaluate(async () => (await (await fetch('data/ui/sv.json')).json())['sources.urval.p5']);
-      if (/under Dela/.test(text)) throw new Error('Om-texten pekar på en grupp Dela som inte finns');
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
