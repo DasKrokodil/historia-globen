@@ -6709,6 +6709,15 @@ body.sprak-scen :is(.prova-medaljer, #prova-medaljer) { display: none !important
 .data-fel-rad { margin: 4px 0; padding-right: 28px; position: relative; }
 .data-fel-stang { position: absolute; top: -4px; right: -6px; min-width: 32px; min-height: 32px; background: none; border: 0; color: var(--parchment-dim); font-size: 18px; cursor: pointer; }
 
+/* Provlägets ruta "Provläge: … · Stäng av" (#4921, figurer m.fl.): rutan Länder och landskap här lade sig ovanpå märkningen och Stäng av.
+   Rutan står under märkningen (cirka 46 px hög, mätt 400 och 1280 px); liggande telefon har ingen krock (rutan står uppe till vänster). Före Relief-regeln nedan, som har eget mått. */
+body:has(#prova-note:not(.prova-tyst)) .places-here { top: 216px; }
+@media (max-width: 760px) {
+  body:has(#prova-note:not(.prova-tyst)) .places-here { top: 204px; }
+}
+@media (max-height: 480px) {
+  body:has(#prova-note:not(.prova-tyst)) .places-here { top: 8px; }
+}
 /* Provläget Relief (#4966): raden "Provläge: …" har knappen Dagens berg, och rutan Länder och landskap här lade sig ovanpå den */
 body:has(#prova-relief) .places-here { top: 204px; }
 @media (max-width: 760px) {
