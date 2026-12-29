@@ -220,6 +220,54 @@ export async function createAnimationer(app) {
     }
     return nu.karta;
   }
+  /**
+   * Platt karta: kartan flyttas och zoomas så att scenens platser (plattRam, annars händelsens plats med omgivning) ligger i den fria ytan,
+   * som varken rutan, faktarutan, sidhuvudet eller tidslinjen täcker (#4816, #4951). Kartans läge före sparas och ställs tillbaka när rutan stängs.
+   */
+  function anpassaKarta() {
+    const f = app.flatMap;
+    if (!nu || f.hidden || f.region || !f.w || ruta.hidden) return;
+    const at = data.byId[nu.post.event]?.location?.coordinates;
+    const ram = nu.scen.plattRam?.() ?? (at && { west: at[0] - 12, east: at[0] + 12, south: Math.max(-85, at[1] - 8), north: Math.min(85, at[1] + 8) });
+    if (!ram) return;
+    nu.platsKamera ??= f.camera();
+    const yta = f.canvas.getBoundingClientRect(), rect = el => { const r = el?.getBoundingClientRect(); return r?.width && r.height ? r : null; };
+    const mobilvy = innerWidth <= 760, rr = rect(ruta), tid = rect(document.querySelector('.timebar'));
+    let topp = Math.max(0, ...['.masthead', '.top-actions'].map(s => rect(document.querySelector(s))?.bottom ?? 0)) - yta.top + 10;
+    const botten = Math.min(f.h, (mobilvy ? rr?.top : tid?.top) - yta.top - 10 || f.h);
+    let vanster = mobilvy ? 10 : Math.max(10, (rr ? rr.right : 0) - yta.left + 14), hoger = f.w - (mobilvy ? 10 : 96); // zoomknapparna och Affisch ligger längs högerkanten (på mobil högt upp, över rutan)
+    const kt = utanKort.matches ? null : rect($('detail')); // faktarutan ligger till höger (eller vänster) om kartans fria del
+    if (kt && !mobilvy) { if (kt.left - yta.left > f.w / 2) hoger = Math.min(hoger, kt.left - yta.left - 14); else vanster = Math.max(vanster, kt.right - yta.left + 14); }
+    if (botten - topp < 60) topp = 10; // den gamla ytans sidhuvud är högt och genomskinligt: kartan syns under det
+    if (botten - topp < 60 || hoger - vanster < 80) return;
+    const mittLon = (ram.west + ram.east) / 2, mittLat = (ram.south + ram.north) / 2;
+    let z = 1;
+    for (let i = 0; i < 4; i++) {
+      f.setView(mittLat, mittLon, z);
+      const a = f.screenOf(ram.north, ram.west), b = f.screenOf(ram.south, ram.east), bredd = Math.abs(b.x - a.x) || 1, hojd = Math.abs(b.y - a.y) || 1;
+      const nytt = Math.min(f.zoom * Math.min((hoger - vanster) * 0.88 / bredd, (botten - topp) * 0.88 / hojd), 40);
+      if (Math.abs(nytt - z) < 0.01) break;
+      z = nytt;
+    }
+    // Ramens mitt flyttas till mitten av den fria ytan. Kartan kan inte flyttas ned eller upp på den lägsta zoomen: ligger ramen då fortfarande under rutan zoomas den in ett steg i taget
+    for (let i = 0; i < 8; i++) {
+      f.setView(mittLat, mittLon, z);
+      const c = f.screenOf(mittLat, mittLon);
+      f.cx += (c.x - (vanster + hoger) / 2) / f.sx; f.cy += (c.y - (topp + botten) / 2) / f.scale;
+      f._clamp();
+      const a = f.screenOf(ram.north, ram.west), b = f.screenOf(ram.south, ram.east), bredd = Math.abs(b.x - a.x), hojd = Math.abs(b.y - a.y), under = Math.max(a.y, b.y) > botten + 2, over = Math.min(a.y, b.y) < topp - 2;
+      if (!(under || over) || bredd * 1.2 > hoger - vanster || hojd * 1.2 > botten - topp || z >= 40) break;
+      z *= 1.2;
+    }
+    f.draw(); f.onZoom?.();
+    const h1 = f.screenOf(ram.north, ram.west), h2 = f.screenOf(ram.south, ram.east); // för proven: ramens hörn i sidans pixlar
+    f.canvas.dataset.animationRam = [h1.x + yta.left, h1.y + yta.top, h2.x + yta.left, h2.y + yta.top].map(Math.round).join(',');
+  }
+  function aterstallKarta() {
+    const k = nu?.platsKamera; if (!k) return;
+    nu.platsKamera = null; delete app.flatMap.canvas.dataset.animationRam;
+    if (!app.flatMap.hidden && !app.flatMap.region) app.flatMap.setView(k.lat, k.lon, k.zoom);
+  }
   function visaRam(k) {
     globe.markerGroup.visible = globe.arcGroup.visible = false; // så nära skulle de täcka rörelsen
     if (harRam()) return;
@@ -274,7 +322,7 @@ export async function createAnimationer(app) {
     globe.setViewLift(Math.max(0, mitt - (topp + botten) / 2));
   }
   // Sidhuvudets notiser försvinner först efter starten och rutan växer när klockan fylls i: mät om, annars hamnar skyltarna fel
-  const matare = new ResizeObserver(() => lyft());
+  const matare = new ResizeObserver(() => { lyft(); if (nu && !$('flat-view').hidden) { nu.karta = null; anpassaKarta(); app.refresh(); } }); // rutan växer när texten byts: kartan får en ny fri yta
   for (const el of [ruta, document.querySelector('.masthead')]) matare.observe(el);
   /** Slagvyn slås på och av: vid start och stängning, när mobilen vrids och när Platt karta öppnas. */
   function synkaSlagvy() {
@@ -285,6 +333,7 @@ export async function createAnimationer(app) {
   }
   function stada() {
     if (!nu) return;
+    aterstallKarta();
     nu.grupp.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
     nu.grupp.removeFromParent();
     nu.scen?.slut?.();
@@ -374,7 +423,7 @@ export async function createAnimationer(app) {
     $('app').classList.toggle('utan-kort', !!nu.scen.utanKort); // faktarutans bild döljs så länge en scen vill vara ensam
     ogonblick.play(e.id, { calm: lugn() });
     lyft();
-    if (!$('flat-view').hidden) { nu.karta = null; app.refresh(); } // nu har rutan sin höjd, och skissen ritas där inget täcker
+    if (!$('flat-view').hidden) { nu.karta = null; anpassaKarta(); app.refresh(); } // nu har rutan sin höjd, och skissen ritas där inget täcker
     // Faktarutan är dold bakom, eller knappen i provmärkningen försvann vid starten: fokus får inte falla till sidan
     if (forstaGang && (document.activeElement === document.body || document.activeElement.matches('.animation-oppna') || (fokusIKort && (utanKort.matches || nu.scen.utanKort)))) (spela.hidden ? stang : spela).focus({ preventScroll: true });
   }
@@ -455,9 +504,10 @@ export async function createAnimationer(app) {
   store.subscribe(() => { if (nu && (store.state.domain === 'geologic' || store.state.range)) stangAllt(); });
   new MutationObserver(() => { if (nu && $('app').matches(LAGEN)) stangAllt(); else if ($('app').matches('.dialog-open')) stoppa(); }).observe($('app'), { attributes: true, attributeFilter: ['class'] });
   // Platt karta har inga 3D-objekt: slutbilden visas där, och lagerbilden ritas om när vyn byts
-  new MutationObserver(() => { if (!nu) return; nu.karta = null; synkaSlagvy(); stoppa(); visaOm(nu.post); synkaKnappar(); app.refresh(); }).observe($('flat-view'), { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(() => { if (!nu) return; nu.karta = null; synkaSlagvy(); stoppa(); visaOm(nu.post); synkaKnappar(); if ($('flat-view').hidden) aterstallKarta(); else requestAnimationFrame(() => { anpassaKarta(); app.refresh(); }); app.refresh(); }).observe($('flat-view'), { attributes: true, attributeFilter: ['hidden'] });
   for (const andring of [reducerad, $('settings')]) andring.addEventListener('change', () => { if (!nu) return; if (lugn()) stoppa(); visaOm(nu.post); synkaKnappar(); });
   window.addEventListener('resize', lyft);
+  window.addEventListener('resize', () => { if (nu && !$('flat-view').hidden) { nu.karta = null; requestAnimationFrame(() => { anpassaKarta(); app.refresh(); }); } }); // vrids telefonen får kartan en ny fri yta
   for (const m of [mobil, liggande]) m.addEventListener('change', () => { if (!nu?.scen?.helskarm) return; synkaSlagvy(); visaOm(nu.post); lyft(); if (ogonblick.state === 'still') rita(nu.post.duration); });
 
   const val = omradeVal(app, 'animationer', pa => { stoppa(); ogonblick.animationer = pa; ogonblick.load(doc); const e = data.byId[$('detail').dataset.eventId]; if (e && !$('detail').hidden && panel.selectedId === e.id) panel.showDetail(e); synkaOppna(); }); // raden i Lager (#5140)

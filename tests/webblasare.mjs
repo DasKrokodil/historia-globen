@@ -4762,6 +4762,39 @@ async function run(browser, vp) {
       } finally { await tctx.close(); }
     }
   };
+  await check('Provläget Animationer (?prova=animationer): Platt karta flyttas och zoomas till animationens platser, platserna har namn och punkterna ritas (#4816, #4927, #4951)', async () => {
+    for (const [id, namn] of [['lindberghs-flygning-new-york-paris-1927', 'New York'], ['berlinmurens-fall', 'Presskonferensen'], ['tebbutts-komet-1861', null]]) {
+      const { tp, tctx, errs } = await touchPage(vp);
+      try {
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+        await tp.addInitScript(() => { window.__ringar = 0; const a = CanvasRenderingContext2D.prototype.arc; CanvasRenderingContext2D.prototype.arc = function (...o) { if (window.__rakna && this.canvas.id !== 'globe-canvas') window.__ringar++; return a.apply(this, o); }; });
+        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
+        await kort.waitFor({ timeout: T.load });
+        await tp.waitForTimeout(500);
+        await kort.click();
+        await tp.locator('#animation').waitFor({ state: 'visible', timeout: T.load });
+        await tp.waitForTimeout(1500);
+        await tp.evaluate(() => { window.__rakna = true; document.getElementById('btn-flat').click(); });
+        await tp.waitForFunction(() => document.getElementById('flat-canvas').dataset.animationRam, null, { timeout: T.load });
+        await tp.waitForTimeout(1500);
+        const r = await tp.evaluate(() => {
+          const [x0, y0, x1, y1] = document.getElementById('flat-canvas').dataset.animationRam.split(',').map(Number), ut = [];
+          for (const [x, y, hel] of [[x0, y0], [x1, y1], [(x0 + x1) / 2, (y0 + y1) / 2, true]]) {
+            if (x < 0 || x > innerWidth || y < 0 || y > innerHeight) { ut.push(`utanför bilden (${x},${y})`); continue; }
+            // Kartan kan inte flyttas längre ned än sin överkant: en bred resa på en smal skärm får ligga bakom sidhuvudet, men aldrig bakom rutan eller faktarutan
+            const el = hel && document.elementFromPoint(x, y)?.closest('#animation, #detail'); // mitten ska synas; hörnen kan ligga bakom rutan när ramen är större än den fria ytan
+            if (el) { const q = document.getElementById('animation').getBoundingClientRect(); ut.push(`(${x},${y}) täcks av ${el.id} (rutan ${Math.round(q.left)}–${Math.round(q.right)} × ${Math.round(q.top)}–${Math.round(q.bottom)}, ramen ${[x0, y0, x1, y1]}, fönster ${innerWidth}×${innerHeight})`); }
+          }
+          return { ut, ringar: window.__ringar };
+        });
+        if (r.ut.length) throw new Error(`${id}: ${r.ut.join('; ')}`);
+        if (namn && !r.ringar) throw new Error(`${id}: inga punkter ritas i Platt karta`);
+      } finally { await tctx.close(); }
+      if (errs.length) throw new Error(errs.join('; '));
+    }
+  });
   await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 1 av 8', () => synligaAnimationer(0));
   await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 2 av 8', () => synligaAnimationer(1));
   await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 3 av 8', () => synligaAnimationer(2));

@@ -701,10 +701,10 @@ test('11 september 2001: rapportens klockslag, ingen rörelse, och inga dödstal
   const post = animationer.find(m => m.event === 'attackerna-11-september-2001'), tr = las(post.track), sv = post.steps.map(s => s.text.sv);
   assert.deepEqual(tr.rows.map(r => [...r.slice(2, 5), klockslag(r[5])]), ['08:46', '09:03', '09:37', '10:03'].map(t => [2001, 9, 11, t]));
   assert.ok(vinkel(byId[post.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 1);
-  ['8.46', '9.03', '9.37', '10.03'].forEach((t, i) => assert.ok(sv[i].includes(t), t));
+  ['08:46', '09:03', '09:37', '10:03'].forEach((t, i) => assert.ok(sv[i].includes(t), t));
   assert.equal(tr.camera.length, 1); // kameran står stilla
   assert.ok(sv.at(-1).includes('tragedi') && !/\d/.test(sv.at(-1)));
-  assert.ok(post.caption.sv.includes('10.06')); // den avvikande mätningen redovisas
+  assert.ok(post.caption.sv.includes('10:06')); // den avvikande mätningen redovisas
 });
 
 test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () => {

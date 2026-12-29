@@ -12,6 +12,7 @@ import { farkoster } from '../figurer-farkoster.js';
 import { vandraren } from '../figurer-vandrare.js';
 import { truppform } from '../figurer-trupper.js';
 import { kollision } from './kollision.js';
+import { plattNamn, ramRunt } from './plattkarta.js';
 import { mjuk, timmeVid, tidForTimme, ruttVid, ruttLangd, bitarUtanDatumlinje, kameraVid, vridningar } from './bana.js';
 
 const [FIGUR, TIMME, LAT, LON, SIGNAL] = [0, 1, 2, 3, 4]; // kolumnerna i track.rows, samma ordning som track.columns
@@ -282,7 +283,10 @@ export function skapa({ globe, grupp, post, farg, etikett, smal, fri: friYta }) 
         ctx.strokeStyle = 'rgba(12,24,44,0.6)'; ctx.lineWidth = 5 * u; ctx.stroke();
         ctx.strokeStyle = 'rgba(255,226,140,0.95)'; ctx.lineWidth = 2.5 * u; ctx.stroke();
       }
+      plattNamn(ctx, W, H, u, places.map(p => ({ lon: rows[p.row][LON], lat: rows[p.row][LAT], namn: text(p.name) }))); // samma namn som på globen (#4951)
     },
+    /** Rutan på Platt karta som ska synas: hela resan, inte bara en del av den (#4951). */
+    plattRam: () => ramRunt([...rows.map(r => [r[LON], r[LAT]])]),
   };
 }
 
