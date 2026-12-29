@@ -3246,6 +3246,24 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Sök (#5284): "år 1066" och "1066 Hastings" ger träffar eller Hoppa till år, och trycket flyttar tidslinjen', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1325`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      await tp.evaluate(() => document.getElementById('btn-search').click());
+      await tp.locator('#focus-menu').waitFor({ state: 'visible', timeout: T.step });
+      await tp.locator('#focus-menu .focus-search').fill('år 1066');
+      await tp.waitForFunction(() => document.querySelectorAll('#focus-menu [data-key^="event:"]').length > 0, null, { timeout: T.step });
+      await tp.locator('#focus-menu .focus-search').fill('1066 xyzzy');
+      await tp.waitForSelector('#focus-menu [data-key="year:1066"]', { timeout: T.step });
+      if (!/1066/.test(await tp.textContent('#focus-menu [data-key="year:1066"]'))) throw new Error('hopp-raden saknar året');
+      await tp.locator('#focus-menu [data-key="year:1066"]').tap();
+      await tp.waitForFunction(() => /1066/.test(location.hash), null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Sök som knapp i toppraden öppnar rutan med fokus i sökfältet (#5049)', async () => {
     const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
     try {
