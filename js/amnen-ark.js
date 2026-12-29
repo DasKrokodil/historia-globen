@@ -360,6 +360,13 @@ export async function createAmnenArk(app) {
   });
   narmaste.addEventListener('click', () => { const ar = Number(narmaste.dataset.ar); if (Number.isFinite(ar)) timeline.year = ar; });
 
+  // Kom igång och Dela tillbaka i Meny (#5350 g, DasKrokodil 2026-12-29): Kom igång (introduktionen) bor under Om, efter Hjälp, och Dela under Dela; css visar dem igen.
+  // Sist i funktionen, så att de hamnar rätt även när menygrupperna (#5350 d) har flyttat sina knappar före oss. Lager, Ämnen, Dagens citat och Bjud på en kaffe förblir dolda.
+  {
+    const intro = document.getElementById('btn-intro'), hjalp = document.getElementById('btn-help'), om = document.getElementById('mg-about-body');
+    if (intro && om) { if (hjalp?.parentElement === om) hjalp.after(intro); else om.append(intro); }
+  }
+
   rita();
   lyft();
   return { oppna, stang: stangArk, valj };
