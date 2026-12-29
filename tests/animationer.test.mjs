@@ -820,6 +820,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'storeggaskredet',
     'taget-over-balt-1658',
     'tambora-1815',
+    'utbrottet-i-hunga-tonga-2022',
     'titanic-sjunker',
     'tjernobylkatastrofen',
     'tsunamin-365-alexandria',
