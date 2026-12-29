@@ -790,6 +790,12 @@ def artbilder_sok(klient=None, logg=print, sok=ARTBILDER_SOK):
     return ut
 
 
+def artbilder_hoppa_over(foralder, namn, grenrefs=None):
+    """Referenser som artbilder inte ska hämta igen: filer i andra mappar under inkommande/ (redan_hamtade_filer är en dict) och
+    filer på grenarna inkommande/* (refs_pa_grenar är en mängd). Båda ger en mängd (#5361: dict | set kraschade körningen)."""
+    return set(redan_hamtade_filer(foralder, utom=namn)) | set(refs_pa_grenar() if grenrefs is None else grenrefs)
+
+
 def artbilder_poster(sokning, per_art=ARTBILDER_PER_ART, hoppa_over=()):
     """Poster att hämta: högst per_art per art, inte avvisade licenser, bredare före smala, annars i träffordning."""
     poster, sedda = [], set(hoppa_over)
@@ -3170,7 +3176,7 @@ def main(argv=None):
         except KeyboardInterrupt:
             print('\nAvbrutet. Sökningarna som redan gjorts ligger i cachen; kör samma kommando igen för att fortsätta.')
             return 130
-        poster += artbilder_poster(artsok, per_art=a.per_art, hoppa_over=redan_hamtade_filer(a.ut, utom=a.namn) | refs_pa_grenar())
+        poster += artbilder_poster(artsok, per_art=a.per_art, hoppa_over=artbilder_hoppa_over(a.ut, a.namn))
         print(f'{sum(len(d["kandidater"]) for d in artsok.values())} kandidater hittades för {len(artsok)} arter; {len(poster)} hämtas.')
     riken = []
     if a.huvudstader:

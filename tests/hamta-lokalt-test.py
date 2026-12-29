@@ -357,6 +357,12 @@ def artbilder():
     a = ut['art-a']['kandidater']
     check(a and len({k['fil'] for k in a}) == len(a), 'artbilder: dubbletter mellan söktexterna tas bort')
     check(all('licensklass' in k and 'upphovsperson' in k and k['kalla'] == 'artbilder' for k in a), 'artbilder: licens och upphovsperson följer med')
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / 'a').mkdir()
+        (Path(tmp) / 'a' / 'x.jpg').write_bytes(b'x')
+        (Path(tmp) / 'a' / 'index.json').write_text(json.dumps({'filer': [{'ref': 'File:A.jpg', 'status': 'ok', 'fil': 'x.jpg'}]}), encoding='utf-8')
+        hop = hl.artbilder_hoppa_over(tmp, 'ny', grenrefs={'File:B.jpg'})
+        check(hop == {'File:A.jpg', 'File:B.jpg'}, f'artbilder: hoppa över mappar och grenar som en mängd (dict | set kraschade): {hop}')
     poster = hl.artbilder_poster(ut, per_art=1)
     check(len(poster) == len({p['id'] for p in poster}) and all(p['id'] in ('art-a', 'art-b') for p in poster), f'artbilder: högst en per art: {poster}')
     check(all(p['ref'] in {k['fil'] for d in ut.values() for k in d['kandidater'] if k['licensstatus'] != 'avvisad'} for p in poster),
