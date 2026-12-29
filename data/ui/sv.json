@@ -624,6 +624,9 @@
     "Källor och osäkerhet · {n} källor"
   ],
   "detail.imageCredit": "Bild:",
+  "detail.figStill": "Illustration: figuren som stilla bild, inte en historisk bild",
+  "detail.figStillAlt": "Illustration av figuren till händelsen: {title}",
+  "detail.figThumbAlt": "Figuren till händelsen: {title}",
   "detail.imageAbout": "Om bilden och källan",
   "route.sourcesCount": "Källor ({n})",
   "detail.sourceMissing": "saknas",

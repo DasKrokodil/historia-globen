@@ -851,6 +851,9 @@
     "Sources et incertitude · {n} sources"
   ],
   "detail.imageCredit": "Image :",
+  "detail.figStill": "Illustration : la figure en image fixe, pas une image historique",
+  "detail.figStillAlt": "Illustration de la figure de l’événement : {title}",
+  "detail.figThumbAlt": "La figure de l’événement : {title}",
   "detail.imageAbout": "À propos de l’image et de la source",
   "route.sourcesCount": "Sources ({n})",
   "detail.sourceMissing": "manquante",

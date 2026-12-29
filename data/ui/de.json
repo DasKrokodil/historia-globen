@@ -851,6 +851,9 @@
     "Quellen und Unsicherheit · {n} Quellen"
   ],
   "detail.imageCredit": "Bild:",
+  "detail.figStill": "Illustration: die Figur als Standbild, kein historisches Bild",
+  "detail.figStillAlt": "Illustration der Figur zum Ereignis: {title}",
+  "detail.figThumbAlt": "Die Figur zum Ereignis: {title}",
   "detail.imageAbout": "Zum Bild und zur Quelle",
   "route.sourcesCount": "Quellen ({n})",
   "detail.sourceMissing": "fehlt",
