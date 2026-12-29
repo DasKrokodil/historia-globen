@@ -7306,4 +7306,21 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
 .timeline-scale-note, .app .timeline-scale-note {
   position: absolute; left: 50%; bottom: 100%; margin: 0 0 4px; height: auto; max-width: calc(100% - 24px); padding: 3px 10px;
   transform: translateX(-50%); border-radius: 999px; background: color-mix(in srgb, var(--night) 88%, transparent); font: 400 12px/16px var(--f-mono);
+
+/* Händelsekortet på mobil (#5344, designgenomgången 2026-12-29, grafik F6, interaktion 8): arket upp till 58 % av höjden så att bild, text och källa ryms,
+   rubrikraden fast på solid --night-2 (rullad text lyser inte igenom), toning i underkanten så att texten inte kapas hårt, bilden som 140 px remsa och
+   källans namn och länk direkt under brödtexten. */
+.detail-src-line { display: none; }
+@media (max-width: 760px) {
+  #detail.detail-card[data-event-id][data-sheet="half"]:not(.sheet-dragging) { max-height: min(58dvh, calc(100dvh - var(--ff-b) - 190px)); }
+  #detail.detail-card[data-event-id] > .sheet-handle { background: var(--night-2); }
+  #detail.detail-card[data-event-id] > h3 { position: sticky; top: 44px; z-index: 3; margin: 0 -16px; padding: 2px 16px 6px; background: var(--night-2); }
+  #detail.detail-card[data-event-id][data-sheet="half"]::after {
+    content: ""; position: sticky; bottom: 0; z-index: 3; display: block; flex: 0 0 auto; height: 24px; margin: -24px -16px 0; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--night-2));
+  }
+  #detail.detail-card[data-event-id]:not(:has([data-figur-thumb])) .detail-fig img { aspect-ratio: auto; height: 140px; max-height: 140px; }
+  #detail.detail-card[data-event-id]:not(:has([data-figur-thumb])) .detail-fig figcaption .fig-caption { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #detail.detail-card[data-event-id] .detail-src-line { display: block; margin: 2px 0 8px; font: 400 var(--fs-1, 12px)/1.4 var(--f-body); color: var(--card-dim); overflow-wrap: anywhere; }
+  #detail.detail-card[data-event-id] .detail-src-line a { color: var(--card-link, var(--card-ink)); text-decoration: underline; display: inline-block; padding: 12px 0; margin: -12px 0; }
 }
