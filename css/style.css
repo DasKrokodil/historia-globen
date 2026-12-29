@@ -110,6 +110,7 @@
   --chap-auto-1: color-mix(in srgb, var(--brass) 48%, var(--night-2));
 
   --f-display: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --f-lopp: "Sifror", "Instrument Sans", "IM Fell English", "Iowan Old Style", Georgia, serif; /* löptext i IM Fell med lining-siffror (#5280 b) */
   --f-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
@@ -1127,7 +1128,7 @@ body {
   background: var(--ff-ink-soft); color: var(--parchment); font: 600 12px/1 var(--f-mono); text-align: center;
 }
 .ff-peek-count { display: none; } /* siffran i den stängda panelen i smal skärm ("Visste du? 4", #1867) */
-.ff-text { margin: 8px 0 10px; font: 400 19px/1.32 var(--f-display); text-wrap: pretty; }
+.ff-text { margin: 8px 0 10px; font: 400 19px/1.32 var(--f-lopp); text-wrap: pretty; }
 /* Rikets berättelse (#171): rubrik med årtal, kort text och ibland en rad om kartan */
 .ff-story-head { display: block; }
 .ff-story-head .ff-year { margin-right: 4px; font-size: var(--fs-1); vertical-align: 2px; }
@@ -1301,7 +1302,7 @@ body {
 .app.lesson .about-support { display: none; } /* Stöd döljs för elever i lektionsläget, som i Mer */
 .quote-card { z-index: var(--z-meny); width: min(400px, calc(100vw - 32px)); }
 .quote-fig { margin: 0; }
-.quote-original { margin: 0 0 8px; font-family: var(--f-display); font-size: var(--fs-3); line-height: 1.4; overflow-wrap: anywhere; }
+.quote-original { margin: 0 0 8px; font-family: var(--f-lopp); font-size: var(--fs-3); line-height: 1.4; overflow-wrap: anywhere; }
 .quote-translation, .quote-note, .quote-context, .quote-attributed, .quote-source, .quote-rights, .quote-rule { margin: 6px 0; line-height: 1.45; overflow-wrap: anywhere; }
 .quote-label { color: var(--parchment); font-weight: 600; }
 .quote-original-label { margin: 0 0 4px; font-size: var(--fs-2); }
@@ -6154,7 +6155,7 @@ html.calm .resa-cue::before, html.calm .resa-clues li, html.calm .resa-card, htm
 .resa-credit { margin: 4px 0 0; font: 400 11px/1.35 var(--f-body); overflow-wrap: anywhere; }
 .resa-listen { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; margin-top: 10px; border: 2px solid var(--brass-deep); border-radius: 999px; background: var(--night); color: var(--brass-light); font: 600 16px/1 var(--f-body); cursor: pointer; }
 .resa-listen.is-playing { background: var(--night-3); }
-.resa-quote { margin: 10px 0; padding: 10px 12px; border-left: 4px solid var(--brass-deep); background: var(--qr-light); font: 400 18px/1.45 var(--f-display); overflow-wrap: anywhere; }
+.resa-quote { margin: 10px 0; padding: 10px 12px; border-left: 4px solid var(--brass-deep); background: var(--qr-light); font: 400 18px/1.45 var(--f-lopp); overflow-wrap: anywhere; }
 .resa-sneak { display: grid; justify-items: center; gap: 6px; scroll-margin-top: 80px; }
 .resa .resa-vault-goal { margin: 0; text-align: center; font-weight: 600; }
 .resa-vault-legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; width: 100%; max-width: 360px; margin: 0; padding: 0; list-style: none; text-align: center; font: 600 12px/1.2 var(--f-body); }
