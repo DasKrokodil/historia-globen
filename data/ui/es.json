@@ -2648,5 +2648,6 @@
   "amne.omradeMer": "Más sobre {name}",
   "geo.recon.badge": "Reconstrucción (modelo)",
   "geo.tour.picOpen": "abrir imagen más grande",
-  "focus.places.folj": "Seguir"
+  "focus.places.folj": "Seguir",
+  "focus.noMatchHint": "Pruebe con un año, por ejemplo 1066, o con un país, por ejemplo Egipto."
 }

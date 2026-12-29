@@ -1111,13 +1111,13 @@ async function run(browser, vp) {
         const sub = document.querySelector('#focus-menu [data-key]:not([data-key^="place:"])');
         const lum = c => { const [r, g, b] = c.match(/\d+/g).map(Number).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
         const bakgrund = getComputedStyle(document.querySelector('#focus-menu')).backgroundColor;
-        return { finns: !!f, text: f?.textContent, forst: rad.firstElementChild === f, klippt: f ? f.scrollWidth > f.clientWidth : null,
+        return { finns: !!f, text: f?.textContent, forst: rad.lastElementChild === f || [...rad.children].indexOf(f) > [...rad.children].findIndex(c => c.classList.contains('focus-name')), klippt: f ? f.scrollWidth > f.clientWidth : null,
           innanfor: fb ? fb.left >= rb.left && fb.right <= rb.right : null, pe: f ? getComputedStyle(f).pointerEvents : null,
           tag: f?.tagName, farg: f ? getComputedStyle(f).color : null, bakgrund, lum: f ? [lum(getComputedStyle(f).color), lum(bakgrund)] : null,
           annanRadHarEtikett: !!sub?.querySelector('.focus-folj'), bredd: document.documentElement.scrollWidth - document.documentElement.clientWidth };
       });
       if (!r.finns || r.text !== 'Följ') throw new Error(`landsträffen Mali saknar etiketten Följ: ${JSON.stringify(r)}`);
-      if (!r.forst) throw new Error('etiketten står inte först på raden');
+      if (!r.forst) throw new Error('etiketten står inte efter namnet på raden (#5347)');
       if (r.klippt || !r.innanfor) throw new Error(`etiketten är klippt eller utanför raden: ${JSON.stringify(r)}`);
       if (r.tag !== 'SPAN' || r.pe !== 'none') throw new Error('etiketten är en egen tryckyta (ska vara en span utan pekhändelser)');
       if (r.annanRadHarEtikett) throw new Error('en träff som inte är ett land har etiketten Följ');
@@ -1127,7 +1127,7 @@ async function run(browser, vp) {
       // Trycket på etiketten når raden och följer landet (beteendet är oförändrat)
       await tab.click('#focus-menu [data-key="place:mali"] .focus-folj', { force: true });
       await tab.waitForFunction(() => !document.querySelector('#focus-menu') || document.querySelector('#focus-menu').hidden, null, { timeout: T.step });
-      return `Följ först på raden, kontrast ${kontrast.toFixed(1)}:1`;
+      return `Följ efter namnet, kontrast ${kontrast.toFixed(1)}:1`;
     } finally {
       await tab.close();
     }
@@ -3312,6 +3312,35 @@ async function run(browser, vp) {
       if (!/1066/.test(await tp.textContent('#focus-menu [data-key="year:1066"]'))) throw new Error('hopp-raden saknar året');
       await tp.locator('#focus-menu [data-key="year:1066"]').tap();
       await tp.waitForFunction(() => /1066/.test(location.hash), null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+  // #5347: Sök som återvändsgränd. Ett helt datum och ett ensamt årtal får raden "Gå till år", en tom sökning ger exempel, och raderna har samma form
+  await check('Sök (#5347): helt datum och ensamt årtal ger "Gå till år", tom sökning ger exempel, kategorin står som text och Följ ligger till höger', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1325`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      await tp.evaluate(() => document.getElementById('btn-search').click());
+      await tp.locator('#focus-menu').waitFor({ state: 'visible', timeout: T.step });
+      const sok = tp.locator('#focus-menu .focus-search');
+      await sok.fill('1914-07-28');
+      await tp.waitForSelector('#focus-menu [data-key="year:1914"]', { timeout: T.step });
+      if (!/Hoppa till år 1914/.test(await tp.textContent('#focus-menu [data-key="year:1914"]'))) throw new Error('raden för helt datum säger inte "Gå till år 1914"');
+      await sok.fill('1066');
+      await tp.waitForSelector('#focus-menu [data-key="year:1066"]', { timeout: T.step });
+      const forst = await tp.evaluate(() => document.querySelector('#focus-menu .focus-item')?.dataset.key);
+      if (forst !== 'year:1066') throw new Error(`första raden för "1066" är ${forst}, inte Gå till år`);
+      if (!await tp.locator('#focus-menu [data-key^="event:"]').count()) throw new Error('årtalets händelser försvann när hopp-raden lades till');
+      const kat = await tp.evaluate(() => { const r = document.querySelector('#focus-menu [data-key^="event:"] .layer-note'); return r ? r.textContent : ''; });
+      if (!/^[A-ZÅÄÖ][^·]+ · /.test(kat)) throw new Error(`händelseraden saknar kategorins namn: "${kat}"`);
+      await sok.fill('zzzzq');
+      await tp.waitForFunction(() => /Prova ett årtal, till exempel 1066/.test(document.getElementById('focus-menu').innerText), null, { timeout: T.step });
+      await sok.fill('Egypten');
+      await tp.waitForSelector('#focus-menu [data-key^="place:"] .focus-folj', { timeout: T.step });
+      const ordning = await tp.evaluate(() => { const r = document.querySelector('#focus-menu [data-key^="place:"]'); const k = [...r.children].map(c => c.className.split(' ')[0]); return { namn: k.indexOf('focus-name'), folj: k.indexOf('focus-folj'), forst: k[0] }; });
+      if (ordning.folj < ordning.namn || ordning.forst === 'focus-folj') throw new Error(`Följ ligger inte efter namnet: ${JSON.stringify(ordning)}`);
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });

@@ -2648,5 +2648,6 @@
   "amne.omradeMer": "En savoir plus sur {name}",
   "geo.recon.badge": "Reconstitution (modèle)",
   "geo.tour.picOpen": "ouvrir l’image agrandie",
-  "focus.places.folj": "Suivre"
+  "focus.places.folj": "Suivre",
+  "focus.noMatchHint": "Essayez une année, par exemple 1066, ou un pays, par exemple l’Égypte."
 }
