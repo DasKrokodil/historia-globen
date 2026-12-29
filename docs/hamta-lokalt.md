@@ -536,3 +536,9 @@ python3 tools/hamta_lokalt.py --namn regionkort-1 --regionkort --original --push
 `--original` ger flaggor och vapen som SVG. Skriv sedan till Claude Code: "Grenen `inkommande/regionkort-1` finns". `regionkort.json` har en ruta `kontroll` med det en människa bör se över: regioner utan Wikidata-post (`utanWikidata`), utan hämtad artikel (`utanArtikel`), grupper utan Wikidata-post (`gruppUtanWikidata`), regioner där Natural Earths och Wikidatas engelska namn skiljer sig (`namnAvviker`, ofta en felpekande `wikidataid`) och namn som fått reservspråk (`namnReserv`). Verktyget väljer ingen text och skriver ingen data i `data/`; texterna skrivs av en agent med öppnad källa per uppgift.
 
 Prov: `tests/hamta-lokalt-test.py` (utan nätverk).
+
+### Licenskontroll av valda bilder (`--licenskontroll`, #5334)
+
+När agentens licenskontroll av valda bilder (`bild_hamta.py`) stoppas av 429 från Wikimedia i molnet försöks den inte om där. Läget `--licenskontroll LISTA` kör samma kontroll i GitHub Actions: det läser `data/utkast/hamta-kvar/<LISTA>.licens` (en rad per bild, `File:Namn.jpg<TAB>händelse-id`, `#` är kommentar), kör `bild_hamta.py --dry-run` (bara metadata och licens, ingen bild hämtas och ingen Pillow behövs) och skriver `licens.json` på grenen `inkommande/<namn>`. Agenten läser filen, bygger webp-filerna från bilderna som redan ligger på sin gren och läser in dem. Kontrollen bedömer inte motivet.
+
+Från GitHub Actions: **Hämta allt kvar**, `lage` = `licenskontroll`, `urval` = listans namn utan ändelse, `namn` = valfritt omgångsnamn. Hemifrån: `python3 tools/hamta_lokalt.py --namn licens-1 --licenskontroll artikelbilder-licens --push`. Prov: `tests/hamta-lokalt-test.py`.

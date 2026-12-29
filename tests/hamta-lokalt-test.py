@@ -290,6 +290,7 @@ def main():
     bildsok()
     figurbilder()
     artikelbilder()
+    licenskontroll()
     artbilder()
     print('hamta-lokalt-test: ok')
 
@@ -656,6 +657,49 @@ def lander():
         check(m['schema'] == 'historia-globen/lander-inkommande@1' and ke['finnsRedan'] is False and ke['wikipediaFil'] and
               ke['historiaFil'] is None and ke['flaggor'][0]['fil'] == 'Q114__Flag_of_Kenya.png' and ke['flaggor'][1]['fil'] is None,
               f'lander: manifestet {ke}')
+
+
+def licenskontroll():
+    """--licenskontroll (#5334): metadata och licens för en lista, utan att någon bild hämtas."""
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        (tmp / 'hamta-kvar').mkdir()
+        lista = tmp / 'hamta-kvar' / 'prov.licens'
+        lista.write_text('# kommentar\nFile:A.jpg\ta\nFile:B.jpg\tb\nFile:C.jpg\tc\n', encoding='utf-8')
+        anrop = []
+
+        def falsk(argv):
+            anrop.append(argv)
+            return json.dumps([{'ref': 'File:A.jpg', 'handelse': 'a', 'status': 'klar'}, {'ref': 'File:B.jpg', 'handelse': 'b', 'status': 'ej hämtad'},
+                               {'ref': 'File:C.jpg', 'handelse': 'c', 'status': 'flaggad'}])
+
+        rader = []
+        klara, ej = hl.licenskontroll(lista, tmp / 'ut', kor_hamta=falsk, logg=rader.append, idag='2026-12-29')
+        d = json.loads((tmp / 'ut' / 'licens.json').read_text(encoding='utf-8'))
+        check((klara, ej) == (1, 1) and [r['status'] for r in d['resultat']] == ['klar', 'ej hämtad', 'flaggad'] and d['lista'] == 'prov.licens',
+              f'licenskontroll: resultatet skrivs: {(klara, ej)}')
+        check('--dry-run' in anrop[0] and '--json' in anrop[0] and '--lokal-mapp' not in anrop[0], f'licenskontroll: bara metadata, ingen bild hämtas: {anrop[0]}')
+        check('1 klar' in rader[0] and '1 ej hämtad' in rader[0] and '1 flaggad' in rader[0], f'licenskontroll: rapporten räknar per status: {rader}')
+        for dalig in ('../x', 'Stor', 'finns-inte'):
+            try:
+                hl.licenskontroll_lista(dalig, rot=tmp / 'ingen-rot')
+                check(False, f'licenskontroll: listnamnet {dalig} ska avvisas')
+            except ValueError:
+                pass
+        (tmp / 'data' / 'utkast' / 'hamta-kvar').mkdir(parents=True)
+        (tmp / 'data' / 'utkast' / 'hamta-kvar' / 'ok.licens').write_text('File:A.jpg\ta\n', encoding='utf-8')
+        check(hl.licenskontroll_lista('ok', rot=tmp).name == 'ok.licens', 'licenskontroll: en lista i repot hittas')
+    lk = hl.tolka_indata({'LAGE': 'licenskontroll', 'NAMN': 'licens-1', 'URVAL': 'artikelbilder-licens', 'TORR': 'false'})
+    check(hl.indata_argv(lk) == ['--namn', 'licens-1', '--licenskontroll', 'artikelbilder-licens'], 'indata: läget licenskontroll')
+    for dalig in ({'LAGE': 'licenskontroll'}, {'LAGE': 'licenskontroll', 'URVAL': '../x'}, {'LAGE': 'licenskontroll', 'URVAL': 'a,b'}):
+        try:
+            hl.tolka_indata(dalig)
+            check(False, f'indata: licenskontroll med {dalig} ska avvisas')
+        except ValueError:
+            pass
+    utdata = []
+    hl.indata_visa(hl.tolka_indata({'LAGE': 'licenskontroll', 'URVAL': 'artikelbilder-licens'}), logg=utdata.append)
+    check(utdata and utdata[0].startswith('50 bilder skulle licenskontrolleras'), f'indata: torrkörning av licenskontroll: {utdata[:1]}')
 
 
 def artikelbilder():
