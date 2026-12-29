@@ -7393,3 +7393,11 @@ body.prova-amnen .more-menu .menu-group[hidden] { display: none !important; }
 /* #5350 g: Kom igång (introduktionen, under Om) och Dela (under Dela) står i Meny igen; Lager, Ämnen, Dagens citat och Bjud på en kaffe förblir dolda (raderna ovan). */
 body.prova-amnen .more-menu :is(#btn-intro, #btn-share) { display: flex !important; }
 body.prova-amnen .app.lesson .more-menu #btn-intro { display: none !important; } /* lektionsläget döljer Kom igång som förut */
+
+/* #5350 h: kryss uppe till höger på Visste du?-kortet, döljer kortet till nästa besök. 44 × 44 px träffyta, rund mörk bakgrund så att det syns över bilderna. */
+.ff-close { position: absolute; top: 2px; right: 2px; z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: #fff; }
+.ff-close::before { content: ""; grid-area: 1 / 1; width: 28px; height: 28px; border-radius: 50%; background: rgba(12,16,28,.72); box-shadow: 0 0 0 1px rgba(255,255,255,.28); }
+.ff-close .icon { grid-area: 1 / 1; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; position: relative; }
+.ff-close:hover::before { background: rgba(12,16,28,.9); }
+.ff-close:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; border-radius: 10px; }
+.app.touring .ff-close, .app.lesson .ff-close { display: none; }
