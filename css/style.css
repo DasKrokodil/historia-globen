@@ -7335,3 +7335,7 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
   #detail.detail-card[data-event-id] .detail-src-line { display: block; margin: 2px 0 8px; font: 400 var(--fs-1, 12px)/1.4 var(--f-body); color: var(--card-dim); overflow-wrap: anywhere; }
   #detail.detail-card[data-event-id] .detail-src-line a { color: var(--card-link, var(--card-ink)); text-decoration: underline; display: inline-block; padding: 12px 0; margin: -12px 0; }
 }
+
+/* #5350 g: Kom igång (introduktionen, under Om) och Dela (under Dela) står i Meny igen; Lager, Ämnen, Dagens citat och Bjud på en kaffe förblir dolda (raderna ovan). */
+body.prova-amnen .more-menu :is(#btn-intro, #btn-share) { display: flex !important; }
+body.prova-amnen .app.lesson .more-menu #btn-intro { display: none !important; } /* lektionsläget döljer Kom igång som förut */
