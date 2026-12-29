@@ -107,7 +107,9 @@ export async function createAmnenArk(app) {
   const klar = el('button', 'amne-klar', '×'); klar.type = 'button'; klar.id = 'amne-klar'; klar.hidden = true; klar.setAttribute('aria-label', ui('amne.clear')); klar.title = ui('amne.clear');
   hel.append(knapp, klar);
   rad.append(hel, status);
-  document.querySelector('footer.timebar')?.before(rad);
+  // Före Visste du?-kortet i DOM, så att Tab når "Välj ett ämne" före kortets inre kontroller (#5340, WCAG 2.4.3)
+  const kortet = document.getElementById('funfact');
+  if (kortet && kortet.parentNode) kortet.before(rad); else document.querySelector('footer.timebar')?.before(rad);
 
   // Arket: en riktig modal <dialog> (fokusfälla och Esc av webbläsaren), åtta rader och överst "Samtidigt: alla ämnen"
   const ark = el('dialog', 'amne-ark'); ark.id = 'amne-ark'; ark.setAttribute('aria-labelledby', 'amne-ark-rubrik');
