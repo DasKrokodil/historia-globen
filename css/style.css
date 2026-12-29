@@ -6773,6 +6773,18 @@ body.sprak-scen :is(.prova-medaljer, #prova-medaljer) { display: none !important
   .slagvy .animation-norr { left: calc(312px + env(safe-area-inset-left)); bottom: 8px; }
 }
 @media print { .animation-ruta, #animation-etiketter { display: none; } }
+/* Låg liggande skärm (#5447): rutan är bred och låg längst ned, så att den varken täcker det stora årtalet eller klotets mitt, och märkningen
+   Illustration står på samma rad som knapparna. Spela under rutan döljs så länge: animationen har egna knappar. */
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 761px) {
+  .app.animerar:not(.slagvy) .controls { visibility: hidden; }
+  .app:not(.slagvy) .animation-ruta:not([hidden]) { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-end; column-gap: 12px; bottom: 52px; z-index: var(--z-meny); width: min(720px, calc(100vw - 32px)); padding: 6px 14px; }
+  .app:not(.slagvy) .animation-ruta > :is(.animation-klocka, .animation-text, .animation-steg-syns) { flex-basis: 100%; }
+  .app:not(.slagvy) .animation-ruta .animation-klocka { font-size: var(--fs-4); }
+  .app:not(.slagvy) .animation-ruta .animation-text { margin-top: 0 !important; font-size: var(--fs-2); line-height: 1.35; }
+  .app:not(.slagvy) .animation-ruta .animation-om { flex: 1 1 0; min-width: 0; margin-top: 0 !important; }
+  .app:not(.slagvy) .animation-ruta .animation-om:has(details[open]) { flex-basis: 100%; }
+  .app:not(.slagvy) .animation-ruta .animation-knappar { flex: none; margin: 0; padding: 0; bottom: -6px; }
+}
 /* Beskedet när något inte gick att läsa in (#5050, js/ui/data-fel.js) */
 .data-fel { position: absolute; z-index: var(--z-kort); left: var(--gut); bottom: calc(var(--timebar-top, 104px) + 8px); width: min(380px, calc(100vw - 32px)); box-sizing: border-box; padding: 8px 12px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); font-size: var(--fs-2); line-height: 1.45; }
 .data-fel[hidden] { display: none; }
