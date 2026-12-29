@@ -15,6 +15,7 @@
   --brass: #d6b06a;        /* accent: mässing */
   --qr-dark: #000;         /* QR-kodens mörka moduler (#4185): svart på vitt oavsett tema, annars går koden inte att skanna */
   --qr-light: #fff;        /* QR-kodens botten och tysta zon */
+  --parchment-line: color-mix(in srgb, var(--parchment) 38%, var(--night-2)); /* ramar och avdelare i pergamentton (#5280 a): mässing är bara för knappar och aktiva lägen */
   --brass-deep: #9c7a3c;
   --ff-scroll: #7a5a1f;    /* rullningslisten på Visste du?-kortet (#4268): mässing mot pergament är för ljus, den här är minst 3:1 */
   --ff-fade: rgba(34,25,12,.26); /* skuggan längst ned på kortet när mer text finns att rulla till (#4268) */
@@ -332,7 +333,7 @@ body {
   border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(0,0,0,.5);
 }
 .jump-pop[hidden] { display: none; }
-.jump-label { display: block; margin-bottom: 8px; font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.jump-label { display: block; margin-bottom: 8px; font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--parchment); }
 .jump-row { display: flex; gap: 6px; align-items: stretch; }
 .jump-input {
   flex: 1 1 0; min-width: 0; height: 38px; padding: 0 10px;
@@ -458,7 +459,7 @@ body {
 }
 .just-nu[hidden] { display: none; }
 .just-nu-title {
-  font: 500 12px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--brass);
+  font: 500 12px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--parchment);
 }
 .just-nu-list { display: contents; margin: 0; padding: 0; list-style: none; }
 .just-nu-chip {
@@ -665,7 +666,7 @@ body {
 .focus-group { border-top: 1px solid var(--line); }
 .focus-group-toggle {
   display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 40px; padding: 9px 10px;
-  color: var(--brass); background: transparent; border: 0; font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-align: left; text-transform: uppercase; cursor: pointer;
+  color: var(--parchment); background: transparent; border: 0; font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-align: left; text-transform: uppercase; cursor: pointer;
 }
 .focus-group-toggle:hover { background: var(--night-3); }
 .focus-group-count { color: var(--parchment-dim); }
@@ -744,7 +745,7 @@ body {
 .layer-sect { border-top: 1px solid var(--line); }
 .layer-sect > summary {
   display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; cursor: pointer; list-style: none;
-  font: 600 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass);
+  font: 600 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--parchment);
 }
 .layer-sect > summary::-webkit-details-marker { display: none; }
 .layer-sect > summary::after { content: ""; margin-left: auto; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
@@ -880,7 +881,7 @@ body {
 .region-group[hidden] { display: none; }
 /* Pågår och Nära i tid under världsdelens flik */
 .panel-sec {
-  margin: 12px 8px 2px; font: 600 11px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--brass);
+  margin: 12px 8px 2px; font: 600 11px/1.3 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--parchment);
 }
 .panel-sec:lang(de) { text-transform: none; }
 .panel-sec-near { color: var(--parchment-dim); }
@@ -894,7 +895,7 @@ body {
 .region-head {
   margin: 14px 8px 4px;
   font: 400 19px/1.2 var(--f-display);
-  color: var(--brass);
+  color: var(--parchment);
 }
 .region-count { font: 500 11px/1 var(--f-mono); color: var(--parchment-dim); margin-left: 4px; }
 .event-item { border-radius: 8px; }
@@ -993,17 +994,17 @@ body {
 /* Raden "Från 1324 · du står nu på 1889" (#3413): året har flyttats sedan kortet öppnades, så kortet gäller inte "nu". Dold när året står kvar. */
 .detail .detail-year-note { margin: 2px 0 6px; padding: 3px 8px; font: 500 12px/1.4 var(--f-mono); color: var(--card-ink, var(--parchment)); background: color-mix(in srgb, var(--card-accent, var(--brass)) 14%, transparent); border-left: 3px solid var(--card-accent, var(--brass)); border-radius: 0 6px 6px 0; }
 .detail .detail-year-note[hidden] { display: none; }
-.detail .meta { font: 400 12px/1.4 var(--f-mono); color: var(--card-accent, var(--brass)); }
+.detail .meta { font: 400 12px/1.4 var(--f-mono); color: var(--card-accent, var(--parchment)); }
 /* Vad tecknet i rikets rubrik är (#1148): flagga, symbol eller modern återgivning */
 .detail .symbol-kind { margin: -2px 0 8px; font: 400 12px/1.4 var(--f-body); font-style: italic; color: var(--card-dim, var(--parchment-dim)); }
 .detail p { margin: 8px 0; line-height: 1.5; max-width: 65ch; text-wrap: pretty; } /* långa texter delas i korta stycken i js/paragraphs.js (#1571) */
 .detail .src { font-size: var(--fs-2); color: var(--card-dim, var(--parchment-dim)); }
 .detail .evidence-ref { margin-left: 2px; font: 500 12px/1 var(--f-mono); }
 .detail .evidence-sources { margin-top: 12px; border-top: 1px solid var(--card-line, var(--line)); padding-top: 8px; }
-.detail .evidence-sources h4 { margin: 0 0 5px; color: var(--card-accent, var(--brass)); }
+.detail .evidence-sources h4 { margin: 0 0 5px; color: var(--card-accent, var(--parchment)); }
 .detail .evidence-group h5 { margin: 8px 0 2px; font: 500 12px/1.2 var(--f-mono); letter-spacing: .05em; text-transform: uppercase; }
 .detail .evidence-group ol { margin: 0; padding-left: 20px; }
-.detail a, .detail .link-btn { color: var(--card-accent, var(--brass)); }
+.detail a, .detail .link-btn { color: var(--card-accent, var(--parchment)); }
 .detail .review-badge, .detail .war-link, .detail .war-list .meta { color: var(--card-dim); }
 .detail .war-list h4 { color: var(--card-accent); }
 .detail-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
@@ -1011,7 +1012,7 @@ body {
 .detail-speech-status:not(:empty) { display: block; margin: 4px 0; color: var(--card-dim, var(--parchment-dim)); font-size: var(--fs-2); }
 /* Rikets fördjupning är hopfällbar, så att den korta orienteringen ryms i mobilens första läge (#359). */
 .facts-section { margin: 10px 0; border-top: 1px solid var(--line); padding-top: 8px; }
-.facts-section > summary { cursor: pointer; color: var(--card-accent, var(--brass)); font: 600 12px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
+.facts-section > summary { cursor: pointer; color: var(--card-accent, var(--parchment)); font: 600 12px/1.2 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
 .facts-section > summary:focus-visible { outline: 2px solid var(--card-accent, var(--brass)); outline-offset: 3px; border-radius: 3px; }
 .facts-section > :last-child { margin-bottom: 0; }
 
@@ -1294,7 +1295,7 @@ body {
 .about-card { z-index: var(--z-meny); width: min(400px, calc(100vw - 32px)); }
 .about-card .teacher-text { overflow-wrap: anywhere; }
 .about-card .about-links { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
-.about-card .about-links a { color: var(--brass); }
+.about-card .about-links a { color: var(--parchment); }
 .about-card .about-links a:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 @media (max-width: 760px) { .about-card { width: auto; } .about-card .panel-x { min-width: 44px; min-height: 44px; } }
 .app.lesson .about-support { display: none; } /* Stöd döljs för elever i lektionsläget, som i Mer */
@@ -1302,7 +1303,7 @@ body {
 .quote-fig { margin: 0; }
 .quote-original { margin: 0 0 8px; font-family: var(--f-display); font-size: var(--fs-3); line-height: 1.4; overflow-wrap: anywhere; }
 .quote-translation, .quote-note, .quote-context, .quote-attributed, .quote-source, .quote-rights, .quote-rule { margin: 6px 0; line-height: 1.45; overflow-wrap: anywhere; }
-.quote-label { color: var(--brass); font-weight: 600; }
+.quote-label { color: var(--parchment); font-weight: 600; }
 .quote-original-label { margin: 0 0 4px; font-size: var(--fs-2); }
 .quote-card .help-head { margin-bottom: 14px; } /* luft mellan rubriken och citatet (#4360, T-21) */
 .quote-card .explain { padding: 0; margin: 8px 0 0; }
@@ -1323,7 +1324,7 @@ body {
 .qs-year { color: var(--parchment); }
 .qs-year::before { content: " · "; }
 .qs-head { margin: 0 0 2px; font-family: var(--f-mono); font-size: var(--fs-1); letter-spacing: .06em; line-height: 1.3; }
-.qs-label { text-transform: uppercase; color: var(--brass-light); }
+.qs-label { text-transform: uppercase; color: var(--parchment); }
 .qs-own { color: var(--parchment-dim); letter-spacing: .02em; }
 .qs-own::before { content: " · "; }
 .qs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 2px 0 0; font-family: var(--f-body); font-size: var(--fs-1); }
@@ -1408,7 +1409,7 @@ body {
 /* Förhistorien (#1102): begreppen som egna stycken, källorna som lista med länkar på minst 24 px */
 .teacher-term { margin-top: 6px; }
 .teacher-prehist-sources { margin: 4px 0 0; padding-left: 20px; }
-.teacher-prehist-sources a { display: inline-block; min-height: 24px; line-height: 24px; color: var(--brass); }
+.teacher-prehist-sources a { display: inline-block; min-height: 24px; line-height: 24px; color: var(--parchment); }
 @media (pointer: coarse) { .teacher-prehist-sources a { min-height: 44px; line-height: 44px; } .detail [data-deep-ages-more] { min-height: 44px; } }
 .teacher-prehist-sources a:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 3px; }
 .teacher-lessons, .teacher-actions { list-style: none; margin: 8px 0 0; padding: 0; }
@@ -2731,7 +2732,7 @@ details.used-by summary:hover { color: var(--parchment); }
   max-width: calc(100vw - 32px);
   padding: 8px 10px 8px 14px;
   background: color-mix(in srgb, var(--night-2) 94%, transparent);
-  border: 1px solid var(--brass-deep);
+  border: 1px solid var(--parchment-line);
   border-radius: 999px;
 }
 .focus-label { font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
