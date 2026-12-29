@@ -11471,7 +11471,8 @@ async function run(browser, vp) {
       if (!(await tp.isHidden('#detail')) || await tp.isHidden('#focus-bar')) throw new Error('första Escape ska bara stänga temakortet');
       await tp.keyboard.press('Escape');
       await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
-      const returnButton = 'more-toggle'; // Sök ligger i den stängda menyn i alla bredder: Meny-knappen får fokus (#530, #4261)
+      // Knappen man startade från (#4208, #5447): Sök i toppraden (nya sidan), annars Meny, eftersom Sök ligger i den stängda menyn (#530, #4261)
+      const returnButton = await sokKnapp(tp) === '#btn-search' ? 'btn-search' : 'more-toggle';
       if (await tp.evaluate(id => document.activeElement?.id !== id, returnButton)) throw new Error('fokus återgår inte till Sök och följ/Meny när temat avslutas');
 
       // 3. Temagruppen ligger först under Alla, fliken listar temat och raden startar det
@@ -17664,7 +17665,8 @@ async function run(browser, vp) {
   await check('fokus efter Escape: ett kort som öppnades från Sök och följ ger fokus tillbaka dit, med mus och tangentbord (#1696)', async () => {
     const { tp, tctx, errs } = await placeTapPage('#y=1827', 'escape1696');
     try {
-      const returnButton = 'more-toggle'; // Sök ligger i den stängda menyn i alla bredder: Meny-knappen får fokus (#530, #4261)
+      // Knappen man startade från (#4208, #5447): Sök i toppraden (nya sidan), annars Meny, eftersom Sök ligger i den stängda menyn (#530, #4261)
+      const returnButton = await sokKnapp(tp) === '#btn-search' ? 'btn-search' : 'more-toggle';
       const out = [];
       // Länder, inte landskap: ett landskap öppnar platsens karta av sig själv (#2514) och lägger fokus på Lämna platsens karta
       for (const [how, place, query] of [['mus', 'sverige', 'Sverige'], ['tangentbord', 'danmark', 'Danmark']]) {
@@ -17689,6 +17691,55 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return out.join(', ');
     } finally { await tctx.close(); }
+  });
+
+  // #5447 (UX-fynd före 7.2): (1) beskedet att Jämför två tider inte får börja försvann direkt när menyn stängdes, (8) Nästa i Kom igång
+  // var avklippt i liggande telefon, (9) Escape ur Följ som startats från Sök i toppraden gav fokus till Meny. Egna sidor i egna storlekar.
+  await check('ux-fynd 7.2: beskedet från Jämför står kvar, Nästa i Kom igång syns och Escape ger fokus till Sök (#5447)', async () => {
+    const size = vp.name === 'mobil' ? { width: 400, height: 800 } : { width: 800, height: 380 };
+    const ctx = await newTestContext(browser, { viewport: size });
+    try {
+      const pg = await ctx.newPage(), errs = [];
+      pg.on('pageerror', e => errs.push(e.message));
+      await pg.goto(`${BASE}?ny=ux5447`);
+      await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const karta = async sel => { // nya sidan: Glob, Platt karta och Jämför ligger under raden Kartor i Meny
+        await oppnaMenyval(pg, sel);
+        if (!await pg.isVisible(sel) && await pg.isVisible('#menu-kartor')) await pg.click('#menu-kartor');
+        await pg.click(sel);
+      };
+      if (vp.name === 'mobil') await karta('#btn-flat');
+      await karta('#btn-compare');
+      await pg.waitForSelector('#link-notice-card:not([hidden])', { timeout: T.step });
+      await pg.waitForTimeout(600);
+      const notice = await pg.evaluate(() => document.getElementById('link-notice-card').hidden ? '' : document.getElementById('link-notice-text').textContent);
+      if (!/Jämförelsen/.test(notice)) throw new Error(`beskedet från Jämför står inte kvar: ${notice || '(dolt)'}`);
+      if (vp.name === 'mobil') await karta('#btn-globe');
+      else {
+        await oppnaMenyval(pg, '#btn-intro');
+        await pg.click('#btn-intro');
+        await pg.waitForSelector('#intro:not([hidden]) #intro-next', { state: 'visible', timeout: T.step });
+        const clipped = await pg.evaluate(() => {
+          const box = document.querySelector('#intro .intro-box').getBoundingClientRect(), next = document.getElementById('intro-next').getBoundingClientRect();
+          return next.bottom - Math.min(box.bottom, innerHeight);
+        });
+        if (clipped > 0.5) throw new Error(`Nästa i Kom igång är klippt ${clipped.toFixed(1)} px`);
+        await pg.keyboard.press('Escape');
+        await pg.waitForSelector('#intro', { state: 'hidden', timeout: T.step });
+      }
+      await pg.click('#btn-search');
+      await pg.fill('#focus-menu .focus-search', 'Sverige');
+      await pg.locator('#focus-menu [data-key="place:sverige"]').first().click();
+      await pg.waitForSelector('#detail:not([hidden]) .place-type', { state: 'visible', timeout: T.step });
+      for (const target of ['kortet', 'Följ']) { // första Escape stänger kortet, andra lämnar Följ
+        await pg.keyboard.press('Escape');
+        await pg.waitForFunction(() => document.activeElement?.id === 'btn-search', null, { timeout: T.step }).catch(async () => {
+          throw new Error(`fokus efter Escape ur ${target} står på ${await pg.evaluate(() => document.activeElement?.id || document.activeElement?.tagName)}, inte på Sök`);
+        });
+      }
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${size.width}×${size.height}`;
+    } finally { await ctx.close(); }
   });
 
   // #1163: platser i turens steg, i lektionsläget och i tidsintervallet. Turen är en provtur som läggs in i turlistan med route:

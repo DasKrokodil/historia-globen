@@ -523,7 +523,7 @@ export class FocusMenu {
 
   /** `skriv`: fokus i sökfältet också med pekskärm (Sök-knappen i toppraden, #5049); annars fokus i menyn på pekskärm. */
   open(opener = this.button, { skriv = false } = {}) {
-    this.opener = opener;
+    this.opener = this.lastOpener = opener; // lastOpener står kvar efter stängningen (#5447)
     const r = (this.button.closest('.top-actions') ?? this.button).getBoundingClientRect();
     // Låg skärm (liggande telefon, 800 × 360, #1947, #1951): under knapparna rymdes bara huvudet, och ingen rad syntes. Där läggs menyn
     // över knapparna i stället; den stängs med ×, Escape eller ett tryck utanför som förut.
