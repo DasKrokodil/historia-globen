@@ -29769,6 +29769,31 @@ async function run(browser, vp) {
 
   // Avslutsord (#4355) och betaraden (#4345): × heter Stäng på alla språk, Visste du?-kortet har Nästa kort och Hoppa till, Kom igång har bara en väg ut (×), och upplysningen om
   // en ofärdig översättning (de, es, fr) täcker ingen knapp i toppraden och stängs av en ruta som öppnas. Namnet börjar som kontrollen ovan, så att den ligger i samma CI-jobb.
+  await check('Källorna skiljer sig (#5350 e): en händelse med skilda källor säger det i en rad i stället för "två källor stämmer", och första källan står under brödtexten', async () => {
+    const smal = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
+    try {
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); localStorage.setItem('hg-lang', 'sv'); } catch { /* utan lagring */ } });
+      await tp.goto(`${BASE}#y=1258`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.click('#btn-panel');
+      await tp.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+      await tp.locator('#event-list .event-btn[data-id="bagdads-fall-1258"]').first().dispatchEvent('click'); // två källor stämmer, och källorna skiljer sig om året
+      await tp.locator('#detail[data-event-id="bagdads-fall-1258"]').waitFor({ state: 'visible', timeout: T.step });
+      const r = await tp.evaluate(() => {
+        const d = document.getElementById('detail');
+        const rad = [...d.querySelectorAll('[data-source-row], details.detail-about summary, .detail-actions .review-badge')].map(e => e.textContent.trim());
+        const lank = d.querySelector('.detail-src-line a');
+        const forst = d.querySelector('.detail-src-line');
+        return { rad, lank: lank?.href ?? null, synlig: !!forst && getComputedStyle(forst).display !== 'none', dar: forst ? [...d.children].indexOf(forst) > [...d.children].findIndex(c => c.tagName === 'P' && c.textContent.length > 80) : false, tvaKallor: /två källor stämmer/i.test(d.innerText) };
+      });
+      if (r.tvaKallor) throw new Error('kortet säger fortfarande "två källor stämmer" bredvid att källorna skiljer sig');
+      if (!r.rad.length || r.rad.some(x => !/Källorna skiljer sig/.test(x))) throw new Error(`raden säger inte "Källorna skiljer sig": ${JSON.stringify(r.rad)}`);
+      if (!r.lank || !r.synlig) throw new Error(`första källan (namn och länk) syns inte under brödtexten: ${JSON.stringify(r)}`);
+      if (!r.dar) throw new Error('källraden ligger före brödtexten');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await stangSida(tctx); }
+  });
   await check('ord och mikrotext (#3499): × heter Stäng, Nästa kort och Hoppa till, en väg ut ur Kom igång och betaraden stängs av en ruta, på fem språk (#4355, #4345)', async () => {
     const smal = vp.width <= 760;
     const sprak = JSON.parse(fs.readFileSync(new URL('../data/ui/sprak.json', import.meta.url), 'utf8')).languages;
