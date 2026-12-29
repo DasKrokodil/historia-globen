@@ -17742,6 +17742,33 @@ async function run(browser, vp) {
     } finally { await ctx.close(); }
   });
 
+  // #5447 (UX-fynd före 7.2), punkt 2 och 3: "Nästa paus" låg bakom Följ-raden på dator, och i liggande telefon var Följ-raden för ett ämne
+  // tre rader med 31 px höga knappar. Dator provar 1280 × 800, mobil provar liggande 800 × 380.
+  await check('ux-fynd 7.2: Följ ett ämne har en låg rad i liggande och döljer inte Nästa paus på dator (#5447)', async () => {
+    const dator = vp.name !== 'mobil', size = dator ? { width: 1280, height: 800 } : { width: 800, height: 380 };
+    const ctx = await newTestContext(browser, { viewport: size, hasTouch: !dator });
+    try {
+      const pg = await ctx.newPage(), errs = [];
+      pg.on('pageerror', e => errs.push(e.message));
+      await pg.goto(`${BASE}?ny=ux5447f`);
+      await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pg.click('#amne-knapp');
+      await pg.getByText('Personer', { exact: true }).first().click();
+      await pg.waitForSelector('#focus-bar:not([hidden]) #focus-next-event', { state: 'visible', timeout: T.step });
+      if (dator) await pg.waitForSelector('#next-pause:not([hidden])', { state: 'visible', timeout: T.step });
+      await pg.waitForTimeout(500);
+      const m = await pg.evaluate(() => {
+        const bar = document.getElementById('focus-bar').getBoundingClientRect(), pause = document.getElementById('next-pause').getBoundingClientRect();
+        const low = [...document.querySelectorAll('#focus-bar button')].filter(b => b.getClientRects().length && b.getBoundingClientRect().height < 43.5).map(b => b.id);
+        return { height: bar.height, overlap: bar.bottom - pause.top, low };
+      });
+      if (dator && m.overlap > 0.5) throw new Error(`Nästa paus ligger ${m.overlap.toFixed(1)} px bakom Följ-raden`);
+      if (!dator && (m.height > 90 || m.low.length)) throw new Error(`Följ-raden är ${m.height.toFixed(0)} px hög, knappar under 44 px: ${m.low.join(', ') || 'inga'}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return dator ? `dator: ${(-m.overlap).toFixed(0)} px under raden` : `liggande: raden ${m.height.toFixed(0)} px`;
+    } finally { await ctx.close(); }
+  });
+
   // #1163: platser i turens steg, i lektionsläget och i tidsintervallet. Turen är en provtur som läggs in i turlistan med route:
   // ingen riktig tur har något steg med en plats än, och provet ska inte vänta på att en sådan skrivs. Steget öppnar Grönland
   // (data/platser.json) med stegfältet place.
