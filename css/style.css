@@ -7208,7 +7208,7 @@ body.prova-amnen .split-btn > #btn-panel { border-radius: 999px; }
 /* Liggande telefon (#5282): ett öppet kort täcker högerkolumnen där Spela ämnet står. Medan det spelas och ett kort är öppet visas bara Pausa, uppe mellan rubriken och knapparna (där inget annat ligger). */
 @media (max-height: 480px) and (orientation: landscape) {
   body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .amnen-spela.spelar-nu { position: fixed; top: 4px; left: 272px; right: auto; margin: 0; width: auto; padding: 0; background: none; border: 0; box-shadow: none; }
-  body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .amnen-spela.spelar-nu :is(.amnen-spela-borja, .amnen-spela-rad) { display: none; }
+  body.prova-amnen:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .amnen-spela.spelar-nu :is(.amnen-spela-borja, .amnen-spela-rad, .amnen-spela-fore, .amnen-spela-nasta, .amnen-spela-lamna) { display: none; } /* #5348: bara Pausa/Fortsätt här, resten kommer när kortet stängs */
 }
 
 /* UX-granskningen 2026-12-28 (#5283): Fortsätt i pausraden var 99 × 26 px; minst 44 px att trycka på i smal skärm. Nedräkningen får radbrytas i stället för att klippas. */
