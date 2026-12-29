@@ -43,6 +43,7 @@
   "Lager: fokus in i menyn och urvalet i Översikt består när ett annat lager ändras (#1578, #1580)",
   "Lager: raden om data som saknas i året (#1960)",
   "raden \"Länder och landskap här\": hopfälld knapp med antal, utfälld rad med en knapp per plats, når med Tab, Följ öppnar platsrutan och följer först med Öppna, ingen sidleds rullning (#1954, #5409)",
+  "raden Länder och landskap här ligger under rubrikfältet, är en liten knapp hopfälld och högst en rad utfälld på mobil (#5408)",
   "Länder och landskap i mobil 400 × 800 och liggande 800 × 360: flikarna är en rullrad och första landet syns utan att rulla (#1947)",
   "Länder och landskap: fliken efter Alla, världsdel → land → landskap i Samtidigts ordning och antalet träffar vid sökning (#1947, #1953)",
   "Länder och landskap: fliken visar laddningsfel och går att försöka igen (#2354)",
