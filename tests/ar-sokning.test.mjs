@@ -33,3 +33,12 @@ test('årtal i fraser (#5284): år-prefix, ett tal i en längre fras, f.Kr.', ()
   assert.equal(utanArtal('1066 Hastings'), 'Hastings');
   assert.equal(utanArtal('slaget år 1066'), 'slaget');
 });
+
+test('datumfraser (#5447): dagen tas inte för ett år', () => {
+  assert.equal(arIFras('14 oktober 1066'), 1066);
+  assert.equal(arIFras('1 januari 1900'), 1900);
+  assert.equal(arIFras('14 oktober'), null);
+  assert.equal(arIFras('år 14 Augustus'), 14);
+  assert.equal(arIFras('slaget 44 f.Kr.'), -43);
+  assert.equal(utanArtal('14 oktober 1066'), '14 oktober');
+});

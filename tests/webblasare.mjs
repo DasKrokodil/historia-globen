@@ -3389,6 +3389,17 @@ async function run(browser, vp) {
       await tp.locator('#focus-menu .focus-search').fill('1066 xyzzy');
       await tp.waitForSelector('#focus-menu [data-key="year:1066"]', { timeout: T.step });
       if (!/1066/.test(await tp.textContent('#focus-menu [data-key="year:1066"]'))) throw new Error('hopp-raden saknar året');
+      // #5447: en datumfras ger årtalet, inte dagen; ett år utanför tidslinjen ger ingen rad; raden är minst 44 px hög
+      await tp.locator('#focus-menu .focus-search').fill('14 oktober 1066 xyzzy');
+      await tp.waitForSelector('#focus-menu [data-key="year:1066"]', { timeout: T.step });
+      if (await tp.locator('#focus-menu [data-key="year:14"]').count()) throw new Error('dagen i datumfrasen togs för ett år');
+      const hojd = (await tp.locator('#focus-menu [data-key="year:1066"]').boundingBox()).height;
+      if (hojd < 43.5) throw new Error(`hopp-raden är ${hojd.toFixed(0)} px hög, under 44`);
+      await tp.locator('#focus-menu .focus-search').fill('99999');
+      await tp.waitForTimeout(500);
+      if (await tp.locator('#focus-menu [data-key^="year:"]').count()) throw new Error('"99999" gav en hopp-rad utanför tidslinjen');
+      await tp.locator('#focus-menu .focus-search').fill('1066 xyzzy');
+      await tp.waitForSelector('#focus-menu [data-key="year:1066"]', { timeout: T.step });
       await tp.locator('#focus-menu [data-key="year:1066"]').tap();
       await tp.waitForFunction(() => /1066/.test(location.hash), null, { timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
