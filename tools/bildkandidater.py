@@ -234,14 +234,15 @@ def tolka_period(text):
     return (a, b) if a <= b else (b, a)
 
 
-def valj(handelser, period=None, region=None, ids=None, limit=None, exkludera=None, region_av=None):
-    """Händelser utan bild och utan review draft, i tidsordning, efter urvalet."""
+def valj(handelser, period=None, region=None, ids=None, limit=None, exkludera=None, region_av=None, aven_med_bild=False):
+    """Händelser utan bild och utan review draft, i tidsordning, efter urvalet.
+    aven_med_bild=True (#5401): händelser som redan har en bild tas med; används bara när id:n anges uttryckligen, så att en bättre bild kan sökas."""
     ids = set(ids or [])
     exkludera = set(exkludera or [])
     ut = []
     for e in sorted(handelser, key=lambda x: (x['start'], x['id'])):
         bild = e.get('image')
-        if bild and not bild.get('placeholder'):
+        if bild and not bild.get('placeholder') and not (aven_med_bild and ids):
             continue
         if e.get('review') == 'draft':
             continue

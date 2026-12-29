@@ -14,6 +14,7 @@ import { clampYear } from '../year-clamp.js';
 import { eventCitation } from './citation.js';
 import { splitParagraphs } from '../paragraphs.js';
 import { watchLinks, checkedDate } from '../watch-links.js';
+import { installImageViewer } from './bildvisare.js';
 import { isGlobal } from '../global-events.js';
 import { iconSvg } from './icons.js';
 
@@ -797,6 +798,7 @@ function metreRow(year) {
 export class Panel {
   constructor({ root, list, filters, chips, detail, sub, count, toggle, close, eventsToggle = null }, { events, byId, srcById, styles }, { empireLegend = {}, uncertainty = {}, panel = {}, tags = {} } = {}) {
     Object.assign(this, { root, list, filtersEl: filters, detail, sub, count, toggle, eventsToggle, byId, srcById, styles, empireLegend, uncertainty });
+    installImageViewer(detail); // bilden hel och tryck för att se den stor (#5401)
     // Taggar (#555): texterna ur data/vyer.json, taggen som vyn visar och hur många synliga händelser som har varje tagg
     this.tags = tags ?? {};
     this.tag = null;

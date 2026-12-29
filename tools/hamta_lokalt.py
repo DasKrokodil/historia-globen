@@ -716,7 +716,8 @@ def bildkandidater_modul():
 
 
 def bildsok_handelser(val, rot=None, region=None, limit=None):
-    """Händelserna som --bildsok gäller: de som saknar bild och inte är draft (tools/bildkandidater.valj), i tidsordning.
+    """Händelserna som --bildsok gäller: de som saknar bild och inte är draft (tools/bildkandidater.valj), i tidsordning. Anges händelse-id uttryckligen (ID,ID)
+    tas även händelser som redan har en bild med, så att en bättre bild kan sökas (#5401); 'alla' och tema ändras inte.
     val är 'alla', ett tema-id i data/teman.json eller händelse-id åtskilda med komma. ValueError för ett okänt tema eller id."""
     rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
     bk = bildkandidater_modul()
@@ -724,6 +725,7 @@ def bildsok_handelser(val, rot=None, region=None, limit=None):
     val = (val or '').strip()
     if not val:
         raise ValueError('--bildsok behöver ett tema, händelse-id eller alla')
+    uttryckliga = False  # händelse-id angivna ett och ett (inte alla, inte ett tema): då tas även händelser med bild med (#5401)
     if val.lower() == BILDSOK_ALLA:
         ids = None
     else:
@@ -732,13 +734,14 @@ def bildsok_handelser(val, rot=None, region=None, limit=None):
             ids = list(teman[val])
         else:
             ids = [x.strip() for x in val.split(',') if x.strip()]
+            uttryckliga = True
             kanda = {e['id'] for e in alla}
             okanda = [i for i in ids if i not in kanda]
             if okanda:
                 raise ValueError(f'okänt tema eller okänd händelse: {", ".join(okanda)} (teman: {", ".join(sorted(teman))})')
     if ids is not None and not ids:
         return []
-    return bk.valj(alla, region=region, ids=ids, limit=limit, region_av=bk.region_funktion() if region else None)
+    return bk.valj(alla, region=region, ids=ids, limit=limit, region_av=bk.region_funktion() if region else None, aven_med_bild=uttryckliga)
 
 
 def bildsok_att_soka(handelser, rot=None, om=False):
