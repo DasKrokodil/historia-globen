@@ -37,8 +37,8 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
   --artikelbilder  tillägg till --figurbilder, --personbilder eller --bildsok (#5334): söker också bilderna i händelsens Wikipedia-artikel
                  (Wikidata-postens engelska sida, annars första träffen på titeln) och lägger dem till kandidaterna med samma
                  licensklassning. Händelser som redan sökts i artikeln hoppas över (--sok-om söker om). Väljer ingen bild
-  --artbilder    kandidater till artkortens steg "Visa tolkning av utseende" (#3728, del av #1877): för neandertalare och
-                 Harbin (de arter som saknar bild) söker skriptet Commons (fasta söktexter, ARTBILDER_SOK) och hämtar de
+  --artbilder    kandidater till artkortens steg "Visa tolkning av utseende" (#3728, del av #1877): för de arter som saknar
+                 bild (neandertalare, Harbin, denisovaner, Homo erectus, luzonensis, naledi och arkaisk människa) söker skriptet Commons (fasta söktexter, ARTBILDER_SOK) och hämtar de
                  --per-art främsta träffarna per art. Licens, upphovsperson, kredit och beskrivning sparas i artbilder.json.
                  Verktyget godkänner ingen bild: skulptörens rätt (uppladdad av skulptören, VRTS-bekräftelse eller fritt av
                  ålder) och fotografens licens bedöms av en agent som öppnar filsidan (beslut 2026-12-15-ansiktsrekonstruktioner-1877)
@@ -759,6 +759,12 @@ ARTBILDER_SOK = (
     ('neandertalare', ('La Ferrassie 1 skull Neanderthal', 'La Chapelle-aux-Saints skull Neanderthal', 'Gibraltar 1 Neanderthal skull',
                        'Homo neanderthalensis cranium', 'Neanderthal facial approximation', 'Homo neanderthalensis facial approximation grey')),
     ('harbin', ('Homo longi', 'Harbin cranium', 'Homo longi facial approximation', 'Dragon Man skull Harbin')),
+    # De arter som fortfarande saknar bild i data/arter.json (#5361). Fossilfoto och märkta rekonstruktioner, inget annat.
+    ('denisovaner', ('Denisovan', 'Denisova Cave', 'Xiahe mandible', 'Denisovan reconstruction')),
+    ('homo-erectus', ('Homo erectus skull', 'Turkana Boy skeleton', 'Peking Man skull Homo erectus', 'Homo erectus facial reconstruction')),
+    ('homo-luzonensis', ('Homo luzonensis', 'Callao Cave', 'Callao Man')),
+    ('homo-naledi', ('Homo naledi skull', 'Homo naledi', 'Rising Star Cave Homo naledi', 'Homo naledi reconstruction')),
+    ('arkaisk-manniska', ('Homo heidelbergensis skull Kabwe', 'Broken Hill skull Kabwe', 'Homo heidelbergensis reconstruction', 'Petralona skull')),
 )
 ARTBILDER_PER_ART = 6
 
@@ -3164,7 +3170,7 @@ def main(argv=None):
         except KeyboardInterrupt:
             print('\nAvbrutet. Sökningarna som redan gjorts ligger i cachen; kör samma kommando igen för att fortsätta.')
             return 130
-        poster += artbilder_poster(artsok, per_art=a.per_art, hoppa_over=redan_hamtade_filer(a.ut, utom=a.namn))
+        poster += artbilder_poster(artsok, per_art=a.per_art, hoppa_over=redan_hamtade_filer(a.ut, utom=a.namn) | refs_pa_grenar())
         print(f'{sum(len(d["kandidater"]) for d in artsok.values())} kandidater hittades för {len(artsok)} arter; {len(poster)} hämtas.')
     riken = []
     if a.huvudstader:
