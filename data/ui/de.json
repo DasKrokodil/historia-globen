@@ -850,6 +850,7 @@
     "Quellen und Unsicherheit · {n} Quelle",
     "Quellen und Unsicherheit · {n} Quellen"
   ],
+  "detail.srcLine": "Quelle:",
   "detail.imageCredit": "Bild:",
   "detail.figStill": "Illustration: die Figur als Standbild, kein historisches Bild",
   "detail.figStillAlt": "Illustration der Figur zum Ereignis: {title}",

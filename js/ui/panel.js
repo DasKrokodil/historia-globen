@@ -306,6 +306,12 @@ export function evidenceView(e, srcs) {
   return { marker, sources: `<section class="src evidence-sources"><h4>${esc(ui('detail.evidence.all'))}</h4>${sections}${other}</section>` };
 }
 
+/** Källans namn och länk direkt under brödtexten (#5344, designgenomgången 2026-12-29); syns i smal skärm, där resten av källorna ligger hopfällda längre ned. */
+function sourceLine(srcs) {
+  const s = srcs.find(x => x.id !== 'wikidata' && x.url) ?? srcs.find(x => x.url);
+  return s ? `<p class="detail-src-line"><span>${esc(ui('detail.srcLine'))}</span> <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></p>` : '';
+}
+
 function sourceLink(source, target = false) {
   target = target && source.n != null ? ` id="evidence-${source.n}"` : '';
   return `<li${target}><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a></li>`;
@@ -2023,6 +2029,7 @@ export class Panel {
       <div class="detail-chips detail-routes" data-routes></div>
       ${e.figure ? '' : figure(e, this.srcById, evidence.marker('image'))}
       ${loading ? loadingHtml() : paras(summaryText, evidence.marker('summary'), langAttr(e.summary))}
+      ${loading ? '' : sourceLine(srcs)}
       ${loading ? '' : `<button type="button" class="chip-btn detail-speech" data-read-aloud data-speaking="false" hidden>${esc(ui('detail.readAloud'))}</button>`}
       ${loading ? '' : '<span class="detail-speech-status" data-read-aloud-status role="status" aria-live="polite"></span>'}
       ${loading ? '' : (this.humorFor?.(e) ?? '')}

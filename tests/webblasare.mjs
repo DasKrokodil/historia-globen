@@ -51,7 +51,7 @@ import { list, urval, bredder, ALLTID } from './urval.mjs';
 import { skapaAbortWatch, ABORTED_FETCH, textifyConsoleErrors, tystaOfarligaSidfel } from './avbrutna-hamtningar.mjs';
 import { kontrast, blanda } from './farg-berakning.mjs';
 import { provaTraffytor } from './traffytor.mjs';
-import { oppnaMenyval, installeraMenyklick, sokKnapp } from './meny-hjalp.mjs';
+import { oppnaMenyval, installeraMenyklick, sokKnapp, oppnaSok } from './meny-hjalp.mjs';
 import { selectEventsForMonthDay, nearestEventsForMonthDay } from '../js/date-events.js';
 import { isVisibleReview } from '../js/model.js';
 
@@ -14874,6 +14874,41 @@ async function run(browser, vp) {
         await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
         await tp.waitForTimeout(1500);
         if (!(await mat()).folj) throw new Error(`${width}×${height}: Följ-fältet öppnades inte`);
+      } finally { await tctx.close(); }
+      if (errs?.length) throw new Error(errs.join('; '));
+    }
+  });
+  await check('händelsekortet på mobil (#5344): arket upp till 58 %, bilden som 140 px remsa, fast rubrikrad på solid botten, toning i underkanten och källans namn med länk under brödtexten', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    for (const [width, height] of [[360, 740], [400, 800]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(BASE);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(2000);
+        await oppnaSok(tp);
+        await tp.fill('#focus-menu .focus-search', 'Hastings');
+        await tp.waitForTimeout(500);
+        await tp.locator('#focus-menu .focus-search').press('Enter');
+        await tp.waitForSelector('#detail[data-event-id="slaget-vid-hastings"]', { state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(800);
+        const m = await tp.evaluate(() => {
+          const d = document.getElementById('detail'), r = q => d.querySelector(q)?.getBoundingClientRect();
+          const hb = getComputedStyle(d.querySelector('.sheet-handle')).backgroundColor, tb = getComputedStyle(d.querySelector('h3')).backgroundColor;
+          const solid = c => { const v = c.match(/[\d.]+/g).map(Number); return (v[3] ?? 1) === 1; };
+          const a = d.querySelector('.detail-src-line a'), l = d.querySelector('.detail-src-line');
+          const mat = { vh: innerHeight, h: d.getBoundingClientRect().height, img: r('.detail-fig img')?.height, solid: solid(hb) && solid(tb), sticky: getComputedStyle(d.querySelector('h3')).position,
+            fade: getComputedStyle(d, '::after').content !== 'none', link: a?.href ?? '', target: a?.target, linje: !!l && l.getBoundingClientRect().height > 0 };
+          d.scrollTop = 200;
+          return { ...mat, titelTop: r('h3').top - d.getBoundingClientRect().top };
+        });
+        if (m.h < 0.55 * m.vh || m.h > 0.62 * m.vh) throw new Error(`${width}×${height}: arket är ${(m.h / m.vh * 100).toFixed(0)} % av höjden (mål 55–60)`);
+        if (Math.round(m.img) !== 140) throw new Error(`${width}×${height}: bilden är ${m.img} px hög, ska vara 140`);
+        if (!m.solid || m.sticky !== 'sticky') throw new Error(`${width}×${height}: rubrikraden är inte fast och solid`);
+        if (!m.fade) throw new Error(`${width}×${height}: ingen toning i underkanten`);
+        if (!m.link.startsWith('http') || m.target !== '_blank' || !m.linje) throw new Error(`${width}×${height}: källans namn med länk saknas under texten (${m.link})`);
+        if (m.titelTop > 50) throw new Error(`${width}×${height}: rubriken rullar bort (${m.titelTop} px från arkets topp)`);
+        if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
       } finally { await tctx.close(); }
       if (errs?.length) throw new Error(errs.join('; '));
     }
