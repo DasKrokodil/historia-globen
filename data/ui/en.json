@@ -281,6 +281,7 @@
   "ff.card": "The “Did you know?” card",
   "ff.dragHint": "Show more",
   "ff.minLabel": "Collapse the “Did you know?” card",
+  "ff.dismiss": "Close the “Did you know?” card until your next visit",
   "ff.min": "Collapse",
   "ff.surprise": "Did you know?",
   "ff.title": "Did you know?",
