@@ -34289,6 +34289,26 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  await check('Personer i Följ (#5325): ringarna med en siffra får en förklaring under Följ-raden, och ett vanligt ämne får ingen', async () => {
+    const mobil = vp.width <= 760;
+    const { tp, tctx, errs } = await amnenSida(mobil ? { width: 400, height: 800 } : vp, '?prova=amnen', '#y=-565', mobil ? { isMobile: true } : {});
+    try {
+      await tp.locator('#amne-knapp').click();
+      await tp.locator('#amne-ark [data-tema-spela="personer"]').click();
+      const tips = tp.locator('#amnen-spela .amnen-spela-tips');
+      await tp.waitForFunction(() => document.querySelector('#amnen-spela .amnen-spela-tips')?.textContent.trim().length > 10, null, { timeout: T.step });
+      const text = (await tips.innerText()).trim();
+      if (!/ringar/i.test(text) || /amnen\.spela/.test(text)) throw new Error(`förklaringen är "${text}"`);
+      if (!(await tips.isVisible())) throw new Error('förklaringen syns inte');
+      const bredd = await tp.evaluate(() => { const r = document.querySelector('#amnen-spela').getBoundingClientRect(); return r.right - innerWidth; });
+      if (bredd > 0.5) throw new Error(`Följ-raden går ${bredd} px utanför skärmen`);
+      await tp.locator('#amnen-spela .amnen-spela-lamna').click();
+      if ((await tips.innerText()).trim()) throw new Error('förklaringen står kvar efter Lämna Följ');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `"${text}"`;
+    } finally { await tctx.close(); }
+  });
+
   await check('Ämnesvyn (#4572): ett valt ämne tänder sitt område i Lager (Kultur: väsen och musik, Religion inget) utan att spara valet, och släpper det när ämnet byts', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');

@@ -172,10 +172,10 @@ export async function startaAmnen(ctx) {
   bar.className = 'amnen-spela';
   bar.hidden = true;
   // Samma kontrollrad som i övriga Följ-lägen (#5348): Föregående, Pausa/Fortsätt, Nästa och Lämna Följ; Från början står kvar. Före start finns bara Spela och Från början.
-  bar.innerHTML = `<button type="button" class="amnen-spela-fore chip-btn" hidden></button><button type="button" class="amnen-spela-knapp"></button><button type="button" class="amnen-spela-nasta chip-btn" hidden></button><button type="button" class="amnen-spela-borja"></button><button type="button" class="amnen-spela-lamna chip-btn" hidden></button><span class="amnen-spela-rad" aria-live="polite"></span>`;
+  bar.innerHTML = `<button type="button" class="amnen-spela-fore chip-btn" hidden></button><button type="button" class="amnen-spela-knapp"></button><button type="button" class="amnen-spela-nasta chip-btn" hidden></button><button type="button" class="amnen-spela-borja"></button><button type="button" class="amnen-spela-lamna chip-btn" hidden></button><span class="amnen-spela-rad" aria-live="polite"></span><span class="amnen-spela-tips"></span>`;
   const prov = $('prova-note') ?? $('year-segment');
   prov.after(bar); // i sidhuvudets flöde under årtalet, så att den aldrig täcker kortet eller faktarutan
-  const knapp = bar.querySelector('.amnen-spela-knapp'), borja = bar.querySelector('.amnen-spela-borja'), radText = bar.querySelector('.amnen-spela-rad');
+  const knapp = bar.querySelector('.amnen-spela-knapp'), borja = bar.querySelector('.amnen-spela-borja'), radText = bar.querySelector('.amnen-spela-rad'), tipsText = bar.querySelector('.amnen-spela-tips');
   const fore = bar.querySelector('.amnen-spela-fore'), nasta = bar.querySelector('.amnen-spela-nasta'), lamna = bar.querySelector('.amnen-spela-lamna');
   borja.textContent = ui('amnen.spela.franBorjan');
   fore.textContent = ui('focus.prevShort'); fore.setAttribute('aria-label', ui('focus.prevEvent'));
@@ -189,6 +189,8 @@ export async function startaAmnen(ctx) {
   const rita = () => {
     bar.classList.toggle('spelar-nu', !!s); // medan ett Följ pågår (spelar, pausat eller slut) ska kontrollerna gå att nå även när ett kort är öppet (#5282, #5348)
     for (const b of [fore, nasta, lamna]) b.hidden = !s;
+    // Personer och Kvinnors historia (#5325): ringarna med en siffra på globen är klungor av personer; raden säger det (DasKrokodil 2026-12-29: "cirklar utan förklaring")
+    tipsText.textContent = s?.urval?.tema ? ui('amnen.spela.klunga') : '';
     mataRad();
     if (s) { fore.setAttribute('aria-disabled', String(s.i <= 0 && !s.klar)); nasta.setAttribute('aria-disabled', String(!!s.klar)); }
     if (!s) { knapp.textContent = ui('amnen.spela.franAr', { year: formatYear(Math.round(timeline.year)) }); radText.textContent = ''; return; } // knappen säger själv var spelningen börjar
