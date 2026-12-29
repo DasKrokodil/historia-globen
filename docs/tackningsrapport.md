@@ -6,7 +6,7 @@
 
 Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas på globen. En lång händelse räknas alltså inte om för varje år den pågår. Världsdelarna följer den grova indelningen i `region()` i `js/model.js`; de är avsedda för översikt, inte geografisk precision.
 
-**Händelser med punkt:** 4385 av 4386.
+**Händelser med punkt:** 4387 av 4388.
 
 **Saknar användbar punkt:** 1 (`forsta-kalenderaret-over-1-5-grader-2024`).
 
@@ -15,7 +15,7 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | Världsdel | Händelser |
 | --- | ---: |
 | Europa | 1414 |
-| Asien | 1168 |
+| Asien | 1170 |
 | Afrika | 687 |
 | Amerika | 751 |
 | Oceanien | 365 |
@@ -32,7 +32,7 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | klimat | 79 |
 | krig | 664 |
 | kultur | 776 |
-| manniskan | 167 |
+| manniskan | 169 |
 | natur | 165 |
 | religion | 300 |
 | rymden | 113 |
@@ -60,7 +60,9 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | 298000–297901 f.Kr. | 0 | 0 | 1 | 0 | 0 | 1 |
 | 231000–230901 f.Kr. | 0 | 0 | 1 | 0 | 0 | 1 |
 | 208000–207901 f.Kr. | 1 | 0 | 0 | 0 | 0 | 1 |
+| 197000–196901 f.Kr. | 0 | 1 | 0 | 0 | 0 | 1 |
 | 178000–177901 f.Kr. | 0 | 1 | 1 | 0 | 0 | 2 |
+| 165000–164901 f.Kr. | 0 | 1 | 0 | 0 | 0 | 1 |
 | 158000–157901 f.Kr. | 0 | 1 | 1 | 0 | 0 | 2 |
 | 128000–127901 f.Kr. | 0 | 1 | 0 | 0 | 0 | 1 |
 | 125000–124901 f.Kr. | 0 | 1 | 0 | 0 | 0 | 1 |
