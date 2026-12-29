@@ -87,6 +87,14 @@ export async function createAmnenArk(app) {
     document.getElementById('more-toggle')?.addEventListener('click', () => fall(false)); // Meny öppnas alltid med Kartor hopfälld
     visaRader.prepend(kartor, kartLista);
   }
+  // Menyn i tre synliga grupper (#5350 d, DasKrokodil 2026-12-29): Visa (hur du ser världen: Kartor, Jordens historia, Språk, Större text), Om (Hjälp, Om projektet,
+  // Om källorna, Inställningar, Om dina uppgifter) och Dela (Skicka förslag). För lärare står kvar överst och Börja om från början längst ned. Knapparna är de gamla (samma id),
+  // de flyttas bara; den gamla gruppen Hjälp döljs. Etiketterna ritas av css (de gamla grupptexterna menu.show, menu.about och menu.share).
+  const grupp = namn => document.getElementById(`mg-${namn}-body`);
+  const flytta = (till, ...ids) => { const kropp = grupp(till); if (kropp) for (const id of ids) { const b = document.getElementById(id); if (b) kropp.append(b); } };
+  flytta('show', 'btn-earth-history', 'menu-lang', 'menu-big-text');
+  flytta('about', 'btn-help', 'btn-about', 'btn-sources', 'btn-settings', 'btn-privacy');
+  document.querySelector('#more-menu .menu-group[data-group="help"]')?.setAttribute('hidden', ''); // Hjälp bor nu under Om; kvar i gruppen finns bara det som k1 gömmer (Kom igång)
   const stod = document.querySelector('#btn-support [data-i18n="more.supportCoffee"]');
   if (stod) { stod.dataset.i18n = 'amne.stod'; stod.textContent = ui('amne.stod'); }
 
