@@ -161,7 +161,9 @@ export class EarthTour {
     const main = el('div', 'geo-tour-main');
     main.append(text);
     if (step.images?.length) main.append(this._images(step.images));
-    this.card.replaceChildren(main, nav);
+    const x = button('geo-tour-x', '✕', () => this.end());
+    x.setAttribute('aria-label', word('end')); // Lämna turen, synligt kryss (#5260)
+    this.card.replaceChildren(main, nav, x);
     text.scrollTop = 0;
     head.focus({ preventScroll: true }); // skärmläsaren läser det nya stegets rubrik
   }
