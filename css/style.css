@@ -4895,6 +4895,16 @@ span.theme-event:hover { background: none; outline: none; }
   .app.app .focus-bar:not(.more-open) > :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-facts, #focus-region, #focus-origin, #focus-exit, #focus-event-count) { display: none; }
   .app.app .focus-bar.more-open #focus-exit { min-height: 44px; }
 }
+/* Lagerschema (#5341, alternativ 1): liggande telefon medan man följer något. Följ-raden är en rad närmast tidsraden, och det som sällan används i ett ämne (spola tiden,
+   fakta, region, tillbaka) ligger bakom Mer. Då ryms rubrikens knappar (Samtidigt, Sök, Meny) ovanför ett öppet kort. */
+@media (min-width: 761px) and (max-width: 1100px) and (max-height: 480px) and (orientation: landscape) {
+  .app.app.focusing:not(.region-view) .focus-bar { bottom: calc(var(--timebar-top, 104px) + 4px); }
+  .app.app.focusing.place-sequence:not(.region-view) .focus-more-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; min-height: 44px; padding: 0 14px; white-space: nowrap; order: 7; }
+  .app.app.focusing:not(.region-view) .focus-bar .focus-title { flex: 1 1 0; min-width: 140px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .app.app.focusing.place-sequence:not(.region-view) .focus-bar:not(.more-open) > :is(#focus-state, #focus-play-hint, #focus-event-count, #focus-scrub, #focus-facts, #focus-region, #focus-origin) { display: none; }
+  #app.app.app.app.app.app.focusing.focus-var:not(.touring, .lesson, .region-view) #detail { max-height: calc(100dvh - var(--focus-top, 140px) - 8px - 74px - env(safe-area-inset-top, 0px)); }
+  #app.app.app.app.app.app.focusing:not(.touring, .lesson, .region-view) .top-actions { visibility: visible; }
+}
 @media (max-width: 760px) and (min-height: 481px) {
   .flat-region-help {
     display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
