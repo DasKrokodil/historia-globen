@@ -68,6 +68,16 @@ export function createPlacesHere(app) {
     app.refresh();
   }
 
+  // Rutan får inte ligga över rubrikfältets rader (#5408): under dess uppmätta underkant, men aldrig högre upp än stilmallen säger
+  function underRubrikfaltet() {
+    box.style.top = '';
+    if (!masthead || box.hidden) return;
+    const botten = masthead.getBoundingClientRect().bottom;
+    const lag = botten + 6;
+    if (lag > box.getBoundingClientRect().top && innerHeight > 480 && lag < innerHeight * 0.6) box.style.top = `${Math.ceil(lag)}px`;
+  }
+  addEventListener('resize', underRubrikfaltet);
+
   function update() {
     const on = !!state.labels?.placeHints && !state.focus && app.places.allowed();
     if (!on) { if (!box.hidden) { box.hidden = true; key = ''; setOpen(false); } if (layer.labelIds?.size) setLabels([]); return; }
@@ -86,6 +96,7 @@ export function createPlacesHere(app) {
     box.hidden = !found.length;
     if (box.hidden) setOpen(false);
     render(found);
+    underRubrikfaltet();
     setLabels(found.map(p => p.id));
   }
 
@@ -111,6 +122,6 @@ export function createPlacesHere(app) {
     }
   }
 
-  setInterval(() => { if (!document.hidden) update(); }, POLL_MS);
+  setInterval(() => { if (!document.hidden) { update(); if (!box.hidden) underRubrikfaltet(); } }, POLL_MS);
   return { update };
 }
