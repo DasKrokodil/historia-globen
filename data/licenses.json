@@ -960,6 +960,12 @@
       ]
     },
     {
+      "license": "CC BY 2.0 DE",
+      "sourceIds": [
+        "commons-bild-maastrichtfordraget-1992"
+      ]
+    },
+    {
       "license": "CC BY 2.0 fr",
       "sourceIds": [
         "commons-ord-bjorn-fr",
@@ -12535,6 +12541,7 @@
         "commons-bild-caesar-mordas",
         "commons-bild-cahokia",
         "commons-bild-cai-lun-papper",
+        "commons-bild-camp-david-avtalen-1978",
         "commons-bild-carl-larssons-midvinterblot-1915",
         "commons-bild-carlisle-indian-industrial-school-1879",
         "commons-bild-carranza-dodas-1920",
@@ -12637,8 +12644,10 @@
         "commons-bild-fotbolls-vm-1930",
         "commons-bild-francis-xavier-i-japan",
         "commons-bild-frankenstein-pa-villa-diodati",
+        "commons-bild-freden-i-karlowitz-1699",
         "commons-bild-freden-i-kopenhamn-1660",
         "commons-bild-freden-i-paris-1783",
+        "commons-bild-freden-i-portsmouth-1905",
         "commons-bild-freden-i-roskilde",
         "commons-bild-freetown-grundas",
         "commons-bild-freuds-dromtydning",
