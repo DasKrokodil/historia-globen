@@ -1184,7 +1184,7 @@ export function setupYearJump(primaryTimeline, { button: primaryButton, pop, inp
   const close = () => { clearResult(); showNote(''); pop.hidden = true; button.setAttribute('aria-expanded', 'false'); };
   pop.querySelector('.jump-x')?.addEventListener('click', () => { close(); button.focus(); }); // kryss (#5341, stängregeln #3495)
   const open = () => {
-    setEra('ce'); input.value = ''; showError(''); clearResult();
+    setEra(isBCE(Math.floor(timeline.year)) ? 'bce' : 'ce'); input.value = ''; showError(''); clearResult(); // eran följer aktuellt år (#5343)
     pop.hidden = false; button.setAttribute('aria-expanded', 'true');
     onOpen?.();
     input.focus();
