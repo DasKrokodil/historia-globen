@@ -857,6 +857,7 @@
   "detail.figStillAlt": "Ilustración de la figura del suceso: {title}",
   "detail.figThumbAlt": "La figura del suceso: {title}",
   "detail.imageAbout": "Acerca de la imagen y la fuente",
+  "detail.viewImage": "Ver la imagen en grande",
   "route.sourcesCount": "Fuentes ({n})",
   "detail.sourceMissing": "falta",
   "detail.beforeScale": "El acontecimiento comienza antes del inicio de la línea de tiempo ({year}), por lo que el control no puede mostrar su primer año.",
