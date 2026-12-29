@@ -35308,6 +35308,49 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  await check('Menyn i tre grupper (#5350 d): Visa, Om och Dela med 12 px etikett och 8 px mellan raderna, Börja om från början som textlänk längst ned och utfälld Kartor med kontur (400 × 800, 1280 × 800)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1280 × 800 px)';
+    const out = [];
+    for (const [w, h] of [[400, 800], [1280, 800]]) {
+      const { tp, tctx, errs } = await touchPage({ width: w, height: h });
+      try {
+        await tp.goto(`${BASE}?prova=amnen&k1=1&lang=sv#y=1889`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(1200);
+        await tp.click('#more-toggle');
+        await tp.locator('#more-menu').waitFor({ state: 'visible', timeout: T.step });
+        await tp.click('#menu-kartor');
+        const m = await tp.evaluate(() => {
+          const synlig = e => e.getClientRects().length > 0;
+          const grupper = [...document.querySelectorAll('#more-menu .menu-group')].filter(synlig).map(g => {
+            const l = g.querySelector('.menu-label'), kropp = g.querySelector('.menu-group-body'), knappar = [...kropp.children].filter(synlig);
+            const luft = knappar.slice(1).map((b, i) => Math.round(b.getBoundingClientRect().top - knappar[i].getBoundingClientRect().bottom));
+            return { namn: l.textContent.trim(), synlig: synlig(l), px: getComputedStyle(l).fontSize, ids: [...kropp.querySelectorAll(':scope > button, :scope > a')].filter(synlig).map(b => b.id), luft };
+          });
+          const kartor = document.getElementById('menu-kartor'), kc = getComputedStyle(kartor);
+          const om = document.getElementById('btn-restart'), oc = getComputedStyle(om);
+          return { grupper, kartorBakgrund: kc.backgroundColor, kartorRam: kc.borderTopWidth, pil: getComputedStyle(kartor.querySelector('.more-chev')).transform,
+            omRam: oc.borderTopWidth, omLinje: oc.textDecorationLine, omLast: om.getBoundingClientRect().top >= document.getElementById('btn-feedback').getBoundingClientRect().bottom };
+        });
+        const namn = m.grupper.map(g => g.namn).join(',');
+        if (namn !== 'Visa,Om,Dela') throw new Error(`${w}×${h}: synliga grupper ${namn}, väntade Visa,Om,Dela`);
+        for (const g of m.grupper) {
+          if (g.px !== '12px') throw new Error(`${w}×${h}: etiketten ${g.namn} är ${g.px}, väntade 12px`);
+          // raderna i en grupp ligger 8 px från varandra (Kartor och dess utfällda lista har egen indrag: bara raderna direkt i gruppen räknas)
+          const fel = g.luft.filter(x => x !== 8 && x !== 16 && x !== 0); if (fel.length) throw new Error(`${w}×${h}: ${g.namn}: mellanrum ${g.luft.join(',')} px, väntade 8`);
+        }
+        if (!m.grupper[0].ids.includes('menu-kartor') || !m.grupper[1].ids.includes('btn-help') || !m.grupper[2].ids.includes('btn-feedback')) throw new Error(`${w}×${h}: knapparna ligger i fel grupp: ${JSON.stringify(m.grupper.map(g => g.ids))}`);
+        if (m.kartorBakgrund !== 'rgba(0, 0, 0, 0)' || m.kartorRam === '0px') throw new Error(`${w}×${h}: utfälld Kartor är fylld (${m.kartorBakgrund}) eller saknar kontur (${m.kartorRam})`);
+        if (m.pil === 'none') throw new Error(`${w}×${h}: Kartor har ingen vriden pil`);
+        if (m.omRam !== '0px' || !/underline/.test(m.omLinje) || !m.omLast) throw new Error(`${w}×${h}: Börja om är inte en understruken textlänk längst ned (ram ${m.omRam}, ${m.omLinje}, sist ${m.omLast})`);
+        const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+        if (real.length) throw new Error(real.join(' | '));
+        out.push(`${w}×${h}: ${namn}, Börja om som textlänk`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   for (const m of pageWatch.settle()) errors.push(`sidfel: ${m}`);
   results.push({ name: 'inga fel i konsolen', ok: errors.length === 0, ms: 0, note: errors.slice(0, 10).join(' | ') || undefined });
   // #4239: start och alla flöden ovan (Visste du?, turer, Platt vy, Källor …) hämtar inget från andra domäner
