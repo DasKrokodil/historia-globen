@@ -14661,6 +14661,21 @@
       }
     },
     {
+      "eventId": "nepal-blir-republik-2008",
+      "eventTitle": "Nepal avskaffar monarkin och blir republik",
+      "file": "images/events/nepal-blir-republik-2008.webp",
+      "kind": "historisk",
+      "credit": "Ashishlohorung / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-nepal-blir-republik-2008",
+        "title": "Voters line up during first Constituent Election 2008 – Ashishlohorung (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Voters_line_up_during_first_Constituent_Election_2008.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "neptunus-upptacks-1846",
       "eventTitle": "Neptunus hittas där den räknats fram",
       "file": "images/events/neptunus-upptacks-1846.webp",
@@ -18114,6 +18129,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Pinson-mounds-mound10.jpg",
         "license": "CC BY 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "pitcairns-lagar-1838",
+      "eventTitle": "Pitcairn får lagar, och kvinnor får rösta",
+      "file": "images/events/pitcairns-lagar-1838.webp",
+      "kind": "historisk",
+      "credit": "Diana Jolliffe Belcher / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-pitcairns-lagar-1838",
+        "title": "Bounty Bay mutineersofbount00belcuoft 0006 – Book author: Lady Belcher (Diana Jolliffe Belcher) 1803-1890 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bounty_Bay_mutineersofbount00belcuoft_0006.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
