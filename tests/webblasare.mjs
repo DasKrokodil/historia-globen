@@ -35084,6 +35084,42 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  // Hela meningar i Instrument Sans, Plex Mono bara för årtal och korta etiketter (#5350 b, grafik F8)
+  await check('meningar i sans: pausnotis, bildtexter och Gammal karta-panelen (#5350 b)', async () => {
+    const pp = await context.newPage();
+    const errors = [];
+    pp.on('pageerror', e => errors.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        await pp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await pp.route(u => isFont(u.href), r => r.abort());
+      }
+      const fam = sel => pp.evaluate(sel => { const e = document.querySelector(sel); return e ? getComputedStyle(e).fontFamily : null; }, sel);
+      await pp.goto(`${BASE}?lang=sv#y=-2599`);
+      await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const pause = await fam('.pause-note');
+      if (!pause || /Mono/i.test(pause)) throw new Error(`pausnotisen ska vara sans: ${pause}`);
+      if (await pp.isHidden('#panel')) await pp.click('#btn-panel');
+      await pp.evaluate(() => document.querySelector('#event-list [data-id="cheopspyramiden"]')?.click());
+      await pp.waitForSelector('#detail:not([hidden]) .fig-caption-text', { timeout: T.load });
+      for (const sel of ['#detail .fig-caption-text', '#detail .fig-caption-full', '#detail .fig-credit']) {
+        const f = await fam(sel);
+        if (!f || /Mono/i.test(f)) throw new Error(`bildtexten ${sel} ska vara sans: ${f}`);
+      }
+      const italic = await pp.evaluate(() => getComputedStyle(document.querySelector('#detail .fig-caption-text')).fontStyle);
+      if (italic !== 'italic') throw new Error(`bildtexten ska vara kursiv: ${italic}`);
+      await pp.goto(`${BASE}?ny=2&lang=sv#y=1500&l=discovery`);
+      await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pp.waitForSelector('.religion-legend .rl-coverage-note', { timeout: T.load });
+      for (const sel of ['.religion-legend .rl-coverage', '.religion-legend .rl-coverage-note']) {
+        const f = await fam(sel);
+        if (!f || /Mono/i.test(f)) throw new Error(`Gammal karta-panelen ${sel} ska vara sans: ${f}`);
+      }
+      if (errors.length) throw new Error(errors[0]);
+      return 'pausnotis, bildtexter och Gammal karta i sans';
+    } finally { await pp.close(); }
+  });
+
   await check('En fylld knapp per yta (#5343): Hoppa till år förväljer eran efter året och har bara Gå fylld, och spelknappen är kontur medan Fortsätt visas (400 × 800, 1280 × 800)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1280 × 800 px)';
     const out = [];
