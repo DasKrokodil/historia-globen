@@ -11,6 +11,7 @@
 import { THREE, R, latLonToVec3 } from './globe.js';
 import { MINNEN } from './figurer-minnen.js';
 import { CAT, edtfHasDays, loadEventDetails } from './model.js';
+import { KAME_BREDD } from './layers/events.js';
 import { ui } from './i18n.js';
 import { provaRad } from './prova.js';
 import { omradeVal } from './ui/omrade-val.js';
@@ -137,6 +138,25 @@ export const FORMER = {
       klar();
     })).catch(() => {}); // utan bild står ramen med mörk duk
   },
+  // Porträtt (#5326, beslut 2026-12-29): personens egen fria bild i en oval mässingsram på en liten fot, som kamén (#3149) men som figur. Bara fria
+  // porträtt av avlidna, och bara en pilot; bilden beskärs till ovalen med ansiktet i mitten (PORTRATTSMITT), och kortet bär bildtexten och märkningen.
+  portrait(fig, e, klar) {
+    const mess = 0xc79a4b, h = 0.62, b = h * KAME_BREDD, y = 0.17 + h;
+    stenDel(fig, lada(0.5, 0.06, 0.2), 0x5a3b1e, 0, 0.03, 0);
+    stenDel(fig, lada(0.08, 0.14, 0.06), 0x5a3b1e, 0, 0.11, 0, false);
+    stenDel(fig, new THREE.TorusGeometry(0.93, 0.07, 8, 56).scale(b, h, 1), mess, 0, y, 0, false);
+    const duk = new THREE.Mesh(new THREE.CircleGeometry(1, 56).scale(b, h, 1), new THREE.MeshBasicMaterial({ color: 0x3b2813 }));
+    duk.position.set(0, y, 0.02);
+    fig.add(duk);
+    loadEventDetails([e]).then(() => e.image && new THREE.TextureLoader().load(e.image.file, bild => {
+      bild.colorSpace = THREE.SRGBColorSpace;
+      const a = bild.image.width / bild.image.height, rx = Math.min(1, KAME_BREDD / a), ry = Math.min(1, a / KAME_BREDD), cx = PORTRATTSMITT[e.id] ?? 0.5;
+      bild.repeat.set(rx, ry);
+      bild.offset.set(Math.max(0, Math.min(1 - rx, cx - rx / 2)), (1 - ry) * 0.85); // en högre bild beskärs mot toppen, där ansiktet sitter
+      duk.material.map = bild; duk.material.color.set(0xffffff); duk.material.needsUpdate = true;
+      klar();
+    })).catch(() => {});
+  },
 };
 
 Object.assign(FORMER, FARDER); // det som färdas i resorna och animationerna
@@ -154,6 +174,9 @@ Object.assign(FORMER, pestdoktorn); // läkaren med näbbmask i Rom 1656 (#4964)
 Object.assign(FORMER, fordon, farkoster, foremal, satelliter, rymdskepp, batar); // fordon, farkoster och föremål efter riktiga förebilder (#4906)
 Object.assign(FORMER, seder); // seder, högtider och folktro (#4981)
 Object.assign(FORMER, himmel()); // det som syns på himlen (#4904)
+
+// Var ansiktet sitter i porträttbilden, som andel av bildens bredd från vänster (annars mitten), så att ovalen beskär mot det
+const PORTRATTSMITT = { 'person-suleyman-i': 0.58, 'person-harriet-tubman': 0.45, 'person-isaac-newton': 0.45, 'person-rosa-luxemburg': 0.45, 'person-kleopatra-vii': 0.52 };
 
 // Så stor del av bilden (från mitten) visas i ramen, när hela bilden skulle bli en smal remsa
 const BESKARNING = { 'sixtinska-kapellets-tak': 0.47, 'codex-zouche-nuttall': 0.6,
@@ -190,7 +213,7 @@ export const VRIDNING = {
   'conical-tower': 0,
   'grand-piano': -0.6, // från diskantsidan, så att strängarna syns under locket
   biplane: -0.75, // nosen snett mot betraktaren, liksom för de andra fordonen
-  painting: 0,
+  painting: 0, portrait: 0,
   galleon: 0.25, 'bronze-mask': 0.2, 'terracotta-mask-head': 0.3,
   'treasure-junk': 0.3,
   'ocean-liner': 0.35,
@@ -231,6 +254,7 @@ VRIDNING['camp-gatehouse'] = 0.22;
 Object.assign(VRIDNING, { 'quake-subsidence': 0.3, 'tsunami-seabed': 0.3, 'tsunami-seawall': 0.3, 'undersea-slide': 0.3, 'ruined-church': 0.45, 'ghost-forest': 0.3, 'ship-on-roof': 0.3 }); // skalv och vågor (#4904)
 /** Störst (inzoomat) och minst (utzoomat, ungefär halva) bredd på skärmen, px. */
 const FIGUR_PX = 34, FIGUR_MIN_PX = 20;
+const MAX_PORTRATT = 3; // högst tre porträtt samtidigt, resten står kvar som kamé (#5326)
 const MAX_STILLA = 8, MAX_STILLA_NARROW = 4; // tak för antalet figurer samtidigt (#4695); övriga händelser har kvar sin markör
 
 function slang(objekt) {
@@ -484,10 +508,12 @@ export function createFigurer(app, { bara = null } = {}) {
     valda.sort((a, b) => b.vand - a.vand);
     const tak = narrow.matches ? MAX_STILLA_NARROW : MAX_STILLA;
     const punkter = [], upptagna = [];
+    let portratt = 0;
     for (const [i, { s, markor }] of valda.entries()) {
       // Markören ritas inte under en figur men går fortfarande att klicka på, och öppnar samma kort som förut
-      markor.material.visible = i >= tak;
-      if (i >= tak) continue;
+      const for_manga = i >= tak || (s.e.figure === 'portrait' && ++portratt > MAX_PORTRATT);
+      markor.material.visible = for_manga;
+      if (for_manga) continue;
       const vrid = VRIDNING[s.e.figure] ?? 0.5; // två sidor syns, så att formen går att läsa
       if (!s.mesh) {
         if (!byggFigur(s, vrid)) { markor.material.visible = true; continue; } // skulpteras fortfarande: markören står kvar så länge
@@ -521,7 +547,8 @@ export function createFigurer(app, { bara = null } = {}) {
     // En krigartyp namnges, och raden säger att det inte är en verklig person (#4695)
     const iBild = new Set(rutor().filter(f => f.x > 0 && f.x < globe.canvas.clientWidth && f.y > 0 && f.y - f.h < globe.canvas.clientHeight).map(f => f.s.e.figure));
     const typer = [...iBild].filter(f => KRIGARE[f]).sort(), ise = iBild.has('raised-thatched-shrine'); // Ise: källan beskriver dagens byggnad, inte den från år 690 (#4981)
-    const text = [ui('prova.figurer.still'), typer.length && ui('prova.figurer.warrior', { names: typer.map(f => ui(`prova.figurer.type.${f}`)).join(', ') }), ise && ui('prova.figurer.ise')].filter(Boolean).join('. ');
+    const harPortratt = iBild.has('portrait'), andra = [...iBild].some(f => f !== 'portrait');
+    const text = [(andra || !harPortratt) && ui('prova.figurer.still'), harPortratt && ui('prova.figurer.portrait'), typer.length && ui('prova.figurer.warrior', { names: typer.map(f => ui(`prova.figurer.type.${f}`)).join(', ') }), ise && ui('prova.figurer.ise')].filter(Boolean).join('. ');
     stillaFull = text;
     stillaInfo.classList.toggle('har-krigare', typer.length > 0 || ise); // då viker Länder och landskap här, så att raden syns (css)
     stillaVisa();
