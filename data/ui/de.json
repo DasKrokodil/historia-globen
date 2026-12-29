@@ -379,6 +379,7 @@
   "search.note": "Die Suche umfasst die eigenen Ereignisse, Reisen sowie Staaten und Gebiete des Globus.",
   "search.hint": "Geben Sie den Namen eines Ereignisses, eines Reiches, einer Reise oder eines Ortes ein.",
   "search.none": "Nichts im Inhalt des Globus passt zu „{q}“.",
+  "search.jumpYear": "Zum Jahr {year} springen",
   "search.one": "1 Treffer",
   "search.count": "{n} Treffer",
   "search.many": "Mehr als {n} Treffer. Geben Sie weitere Wörter ein, um die Suche einzugrenzen.",

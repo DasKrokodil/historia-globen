@@ -1,7 +1,7 @@
 // Sök förstår årtal (#5099): frågan och träffarna. Ren logik, ingen webbläsare.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { arUrFraga, traffarPaAr } from '../js/ar-sokning.js';
+import { arUrFraga, arIFras, utanArtal, traffarPaAr } from '../js/ar-sokning.js';
 
 test('årtal i frågan: e.Kr. och f.Kr. räknas astronomiskt, annat ger null', () => {
   assert.equal(arUrFraga('1066'), 1066);
@@ -21,4 +21,15 @@ test('träffar på ett år: de som börjar då först, korta spann före långa,
   assert.deepEqual(traffarPaAr(idx, 1066).map(i => i.id), ['b', 'f', 'c', 'd', 'a']);
   assert.equal(traffarPaAr(idx, 1066, 2).length, 2);
   assert.deepEqual(traffarPaAr(idx, NaN), []);
+});
+
+test('årtal i fraser (#5284): år-prefix, ett tal i en längre fras, f.Kr.', () => {
+  assert.equal(arUrFraga('år 1066'), 1066);
+  assert.equal(arUrFraga('year 1500 BC'), -1499);
+  assert.equal(arIFras('1066 Hastings'), 1066);
+  assert.equal(arIFras('slaget 1500 f.Kr.'), -1499);
+  assert.equal(arIFras('Hastings'), null);
+  assert.equal(arIFras('Rom 753'), 753);
+  assert.equal(utanArtal('1066 Hastings'), 'Hastings');
+  assert.equal(utanArtal('slaget år 1066'), 'slaget');
 });

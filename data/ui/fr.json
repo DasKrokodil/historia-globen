@@ -379,6 +379,7 @@
   "search.note": "La recherche porte sur les événements, les États et aires et les voyages propres au globe.",
   "search.hint": "Tapez le nom d’un événement, d’un empire, d’un voyage ou d’un lieu.",
   "search.none": "Rien dans le contenu du globe ne correspond à « {q} ».",
+  "search.jumpYear": "Aller à l’année {year}",
   "search.one": "1 résultat",
   "search.count": "{n} résultats",
   "search.many": "Plus de {n} résultats. Tapez d’autres mots pour affiner.",

@@ -134,6 +134,7 @@
   "search.note": "Sökningen gäller globens egna händelser, stater och områden samt resor.",
   "search.hint": "Skriv namnet på en händelse, ett rike, en resa eller en plats.",
   "search.none": "Inget i globens innehåll matchar ”{q}”.",
+  "search.jumpYear": "Hoppa till år {year}",
   "search.one": "1 träff",
   "search.count": "{n} träffar",
   "search.many": "Fler än {n} träffar. Skriv fler ord för att begränsa.",
