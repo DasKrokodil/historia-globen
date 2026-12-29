@@ -295,6 +295,20 @@ Avbryts det eller stoppas något av 429, kör samma kommando igen: det som redan
 
 Från GitHub Actions: **Hämta allt kvar**, `lage` = `personbilder` (när valet finns i flödet), `namn` = `personbilder-1`. Hemifrån: `python3 tools/hamta_lokalt.py --namn personbilder-1 --personbilder --push`. Prov: `tests/hamta-lokalt-test.py`.
 
+### Bilder ur händelsens Wikipedia-artikel (`--artikelbilder`, #5334)
+
+Titelsökningen på Commons ger ofta inget för händelser som saknar egen bild. `--artikelbilder` är ett tillägg till `--figurbilder` (eller `--personbilder`, `--bildsok`) som dessutom söker i händelsens Wikipedia-artikel:
+
+1. Har händelsen ett Wikidata-id används Wikidata-postens engelska Wikipedia-sida. Annars söks titeln på engelska Wikipedia och första träffen används. Den träffen kan vara fel artikel, och kandidaterna märks då `wikipedia-sokt-artikel` i stället för `wikipedia-artikel`.
+2. Artikelns huvudbild (pageimages) och de första övriga bilderna läggs till som kandidater (högst fyra). SVG, GIF, flaggor, ikoner, kartor och vapen sorteras bort. Filer som inte finns på Commons (egna uppladdningar på Wikipedia) tas inte med.
+3. Kandidaterna får samma licensklass och sparas i `data/utkast/bildkandidater/` med artikelns namn i `artikel_sokt` (visas också i `bildsok.json`). Skriptet hoppar sedan över filer som redan ligger i `inkommande/` eller på grenarna `inkommande/*`, så bara nya filer hämtas.
+4. En händelse som redan sökts i artikeln söks inte om utan `--sok-om`. Stoppas ett anrop (429) märks händelsen inte som sökt, så nästa körning tar den.
+
+Skriptet väljer ingen bild och kontrollerar varken licens eller motiv. Agenten öppnar filsidan, och för `wikipedia-sokt-artikel` kontrolleras också att artikeln handlar om händelsen.
+
+Från GitHub Actions: **Hämta allt kvar**, `lage` = `artikelbilder` (när valet finns i flödet), `namn` = `artikelbilder-1`. Hemifrån: `python3 tools/hamta_lokalt.py --namn artikelbilder-1 --figurbilder --artikelbilder --push`. Prov: `tests/hamta-lokalt-test.py`.
+
+
 ## Utseendebilder till artkorten (#3728, del av #1877)
 
 Artkortens steg "Visa tolkning av utseende" behöver riktiga bilder: öppna, gråa, omålade approximationer med fri licens och foton av skulpturer där skulptörens tillstånd är dokumenterat. `--artbilder` söker Commons efter fasta söktexter för neandertalare och Harbin (`ARTBILDER_SOK` i skriptet; tidig sapiens och LB1 fick bilder i #4580) och hämtar de främsta träffarna per art:

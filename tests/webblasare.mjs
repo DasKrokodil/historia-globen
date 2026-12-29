@@ -51,7 +51,7 @@ import { list, urval, bredder, ALLTID } from './urval.mjs';
 import { skapaAbortWatch, ABORTED_FETCH, textifyConsoleErrors, tystaOfarligaSidfel } from './avbrutna-hamtningar.mjs';
 import { kontrast, blanda } from './farg-berakning.mjs';
 import { provaTraffytor } from './traffytor.mjs';
-import { oppnaMenyval, installeraMenyklick, sokKnapp } from './meny-hjalp.mjs';
+import { oppnaMenyval, installeraMenyklick, sokKnapp, oppnaSok } from './meny-hjalp.mjs';
 import { selectEventsForMonthDay, nearestEventsForMonthDay } from '../js/date-events.js';
 import { isVisibleReview } from '../js/model.js';
 
@@ -1111,13 +1111,13 @@ async function run(browser, vp) {
         const sub = document.querySelector('#focus-menu [data-key]:not([data-key^="place:"])');
         const lum = c => { const [r, g, b] = c.match(/\d+/g).map(Number).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
         const bakgrund = getComputedStyle(document.querySelector('#focus-menu')).backgroundColor;
-        return { finns: !!f, text: f?.textContent, forst: rad.firstElementChild === f, klippt: f ? f.scrollWidth > f.clientWidth : null,
+        return { finns: !!f, text: f?.textContent, forst: rad.lastElementChild === f || [...rad.children].indexOf(f) > [...rad.children].findIndex(c => c.classList.contains('focus-name')), klippt: f ? f.scrollWidth > f.clientWidth : null,
           innanfor: fb ? fb.left >= rb.left && fb.right <= rb.right : null, pe: f ? getComputedStyle(f).pointerEvents : null,
           tag: f?.tagName, farg: f ? getComputedStyle(f).color : null, bakgrund, lum: f ? [lum(getComputedStyle(f).color), lum(bakgrund)] : null,
           annanRadHarEtikett: !!sub?.querySelector('.focus-folj'), bredd: document.documentElement.scrollWidth - document.documentElement.clientWidth };
       });
       if (!r.finns || r.text !== 'Följ') throw new Error(`landsträffen Mali saknar etiketten Följ: ${JSON.stringify(r)}`);
-      if (!r.forst) throw new Error('etiketten står inte först på raden');
+      if (!r.forst) throw new Error('etiketten står inte efter namnet på raden (#5347)');
       if (r.klippt || !r.innanfor) throw new Error(`etiketten är klippt eller utanför raden: ${JSON.stringify(r)}`);
       if (r.tag !== 'SPAN' || r.pe !== 'none') throw new Error('etiketten är en egen tryckyta (ska vara en span utan pekhändelser)');
       if (r.annanRadHarEtikett) throw new Error('en träff som inte är ett land har etiketten Följ');
@@ -1127,7 +1127,7 @@ async function run(browser, vp) {
       // Trycket på etiketten når raden och följer landet (beteendet är oförändrat)
       await tab.click('#focus-menu [data-key="place:mali"] .focus-folj', { force: true });
       await tab.waitForFunction(() => !document.querySelector('#focus-menu') || document.querySelector('#focus-menu').hidden, null, { timeout: T.step });
-      return `Följ först på raden, kontrast ${kontrast.toFixed(1)}:1`;
+      return `Följ efter namnet, kontrast ${kontrast.toFixed(1)}:1`;
     } finally {
       await tab.close();
     }
@@ -3312,6 +3312,35 @@ async function run(browser, vp) {
       if (!/1066/.test(await tp.textContent('#focus-menu [data-key="year:1066"]'))) throw new Error('hopp-raden saknar året');
       await tp.locator('#focus-menu [data-key="year:1066"]').tap();
       await tp.waitForFunction(() => /1066/.test(location.hash), null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+  // #5347: Sök som återvändsgränd. Ett helt datum och ett ensamt årtal får raden "Gå till år", en tom sökning ger exempel, och raderna har samma form
+  await check('Sök (#5347): helt datum och ensamt årtal ger "Gå till år", tom sökning ger exempel, kategorin står som text och Följ ligger till höger', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1325`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      await tp.evaluate(() => document.getElementById('btn-search').click());
+      await tp.locator('#focus-menu').waitFor({ state: 'visible', timeout: T.step });
+      const sok = tp.locator('#focus-menu .focus-search');
+      await sok.fill('1914-07-28');
+      await tp.waitForSelector('#focus-menu [data-key="year:1914"]', { timeout: T.step });
+      if (!/Hoppa till år 1914/.test(await tp.textContent('#focus-menu [data-key="year:1914"]'))) throw new Error('raden för helt datum säger inte "Gå till år 1914"');
+      await sok.fill('1066');
+      await tp.waitForSelector('#focus-menu [data-key="year:1066"]', { timeout: T.step });
+      const forst = await tp.evaluate(() => document.querySelector('#focus-menu .focus-item')?.dataset.key);
+      if (forst !== 'year:1066') throw new Error(`första raden för "1066" är ${forst}, inte Gå till år`);
+      if (!await tp.locator('#focus-menu [data-key^="event:"]').count()) throw new Error('årtalets händelser försvann när hopp-raden lades till');
+      const kat = await tp.evaluate(() => { const r = document.querySelector('#focus-menu [data-key^="event:"] .layer-note'); return r ? r.textContent : ''; });
+      if (!/^[A-ZÅÄÖ][^·]+ · /.test(kat)) throw new Error(`händelseraden saknar kategorins namn: "${kat}"`);
+      await sok.fill('zzzzq');
+      await tp.waitForFunction(() => /Prova ett årtal, till exempel 1066/.test(document.getElementById('focus-menu').innerText), null, { timeout: T.step });
+      await sok.fill('Egypten');
+      await tp.waitForSelector('#focus-menu [data-key^="place:"] .focus-folj', { timeout: T.step });
+      const ordning = await tp.evaluate(() => { const r = document.querySelector('#focus-menu [data-key^="place:"]'); const k = [...r.children].map(c => c.className.split(' ')[0]); return { namn: k.indexOf('focus-name'), folj: k.indexOf('focus-folj'), forst: k[0] }; });
+      if (ordning.folj < ordning.namn || ordning.forst === 'focus-folj') throw new Error(`Följ ligger inte efter namnet: ${JSON.stringify(ordning)}`);
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
@@ -14902,6 +14931,112 @@ async function run(browser, vp) {
       } finally { await tctx.close(); }
       if (errs?.length) throw new Error(errs.join('; '));
     }
+  });
+  await check('händelsekortet på mobil (#5344): arket upp till 58 %, bilden som 140 px remsa, fast rubrikrad på solid botten, toning i underkanten och källans namn med länk under brödtexten', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    for (const [width, height] of [[360, 740], [400, 800]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(BASE);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(2000);
+        await oppnaSok(tp);
+        await tp.fill('#focus-menu .focus-search', 'Hastings');
+        await tp.waitForTimeout(500);
+        await tp.locator('#focus-menu .focus-search').press('Enter');
+        await tp.waitForSelector('#detail[data-event-id="slaget-vid-hastings"]', { state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(800);
+        const m = await tp.evaluate(() => {
+          const d = document.getElementById('detail'), r = q => d.querySelector(q)?.getBoundingClientRect();
+          const hb = getComputedStyle(d.querySelector('.sheet-handle')).backgroundColor, tb = getComputedStyle(d.querySelector('h3')).backgroundColor;
+          const solid = c => { const v = c.match(/[\d.]+/g).map(Number); return (v[3] ?? 1) === 1; };
+          const a = d.querySelector('.detail-src-line a'), l = d.querySelector('.detail-src-line');
+          const mat = { vh: innerHeight, h: d.getBoundingClientRect().height, img: r('.detail-fig img')?.height, solid: solid(hb) && solid(tb), sticky: getComputedStyle(d.querySelector('h3')).position,
+            fade: getComputedStyle(d, '::after').content !== 'none', link: a?.href ?? '', target: a?.target, linje: !!l && l.getBoundingClientRect().height > 0 };
+          d.scrollTop = 200;
+          return { ...mat, titelTop: r('h3').top - d.getBoundingClientRect().top };
+        });
+        if (m.h < 0.55 * m.vh || m.h > 0.62 * m.vh) throw new Error(`${width}×${height}: arket är ${(m.h / m.vh * 100).toFixed(0)} % av höjden (mål 55–60)`);
+        if (Math.round(m.img) !== 140) throw new Error(`${width}×${height}: bilden är ${m.img} px hög, ska vara 140`);
+        if (!m.solid || m.sticky !== 'sticky') throw new Error(`${width}×${height}: rubrikraden är inte fast och solid`);
+        if (!m.fade) throw new Error(`${width}×${height}: ingen toning i underkanten`);
+        if (!m.link.startsWith('http') || m.target !== '_blank' || !m.linje) throw new Error(`${width}×${height}: källans namn med länk saknas under texten (${m.link})`);
+        if (m.titelTop > 50) throw new Error(`${width}×${height}: rubriken rullar bort (${m.titelTop} px från arkets topp)`);
+        if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('sidledsrullning');
+      } finally { await tctx.close(); }
+      if (errs?.length) throw new Error(errs.join('; '));
+    }
+  });
+  await check('Följ krig (#5345): etiketterna på tidslinjen är minst 12 px och ingen skrivs över en annan', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 1280, height: 800 });
+    try {
+      await tp.goto(BASE);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(2000);
+      await oppnaSok(tp);
+      await tp.fill('#focus-menu .focus-search', 'Perserkrigen');
+      await tp.locator('#focus-menu [data-key="war:perserkrigen"]').first().click();
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(1500);
+      const m = await tp.evaluate(() => {
+        const vis = q => [...document.querySelectorAll(q)].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+        const items = vis('.chap-label, .war-play .wp-item, .war-play .wp-finish, .next-pause').filter(e => !e.closest('.wp-item') || e.matches('.wp-item'));
+        const boxes = items.map(e => { const r = e.getBoundingClientRect(); return { n: e.className.toString(), t: e.textContent.trim().slice(0, 20), f: parseFloat(getComputedStyle(e).fontSize), r }; });
+        const over = [];
+        for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i].r, b = boxes[j].r;
+          if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) over.push(`${boxes[i].t} × ${boxes[j].t}`);
+        }
+        return { n: boxes.length, liten: boxes.filter(b => b.f < 12).map(b => `${b.t} ${b.f}px`), over, kapitel: boxes.filter(b => b.n.includes('chap-label')).length, finish: !!vis('.war-play .wp-finish').length };
+      });
+      if (m.kapitel < 2 || !m.finish) throw new Error(`etiketterna saknas (kapitel ${m.kapitel}, spela klart ${m.finish})`);
+      if (m.liten.length) throw new Error(`etiketter under 12 px: ${m.liten.join(', ')}`);
+      if (m.over.length) throw new Error(`etiketter som skrivs över varandra: ${m.over.join('; ')}`);
+      await tp.keyboard.press('Escape');
+    } finally { await tctx.close(); }
+    if (errs?.length) throw new Error(errs.join('; '));
+  });
+  await check('tidslinjens skalnotis (#5345): ligger ovanför tidsraden inom skärmen och är borta efter tre sekunder', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    for (const [width, height] of [[360, 740], [400, 800]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(`${BASE}#y=1497`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(2500);
+        await tp.locator('#track').focus();
+        for (let i = 0; i < 40 && await tp.locator('#timeline-scale-note').isHidden(); i++) { await tp.keyboard.press('ArrowRight'); await tp.waitForTimeout(60); }
+        const m = await tp.evaluate(() => {
+          const n = document.getElementById('timeline-scale-note'), r = n.getBoundingClientRect(), tb = document.querySelector('.timebar').getBoundingClientRect();
+          return { vis: !n.hidden, text: n.textContent.length, top: r.top, bottom: r.bottom, left: r.left, right: r.right, vw: innerWidth, tbTop: tb.top, font: parseFloat(getComputedStyle(n).fontSize) };
+        });
+        if (!m.vis || !m.text) throw new Error(`${width}×${height}: skalnotisen visades inte`);
+        if (m.top < 0 || m.left < 0 || m.right > m.vw) throw new Error(`${width}×${height}: notisen ligger utanför skärmen (${JSON.stringify(m)})`);
+        if (m.bottom > m.tbTop + 1) throw new Error(`${width}×${height}: notisen ligger inte ovanför tidsraden (${m.bottom} mot ${m.tbTop})`);
+        if (m.font < 12) throw new Error(`${width}×${height}: notisen är ${m.font} px`);
+        await tp.waitForFunction(() => document.getElementById('timeline-scale-note').hidden, null, { timeout: 4500 }); // borta efter tre sekunder
+      } finally { await tctx.close(); }
+      if (errs?.length) throw new Error(errs.join('; '));
+    }
+  });
+  await check('tidslinjens resemarkörer (#5345): osynlig träffyta på minst 44 px', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
+    try {
+      await tp.goto(`${BASE}#y=1500&l=routes`);
+      await tp.reload();
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(2500);
+      const m = await tp.evaluate(() => {
+        const marks = [...document.querySelectorAll('.troute')];
+        const zones = [...document.querySelectorAll('.tz')].map(z => z.getBoundingClientRect());
+        return { n: marks.length, utanYta: marks.filter(mk => { const b = mk.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2; return !zones.some(z => z.width >= 43.5 && z.height >= 43.5 && cx >= z.left && cx <= z.right && cy >= z.top && cy <= z.bottom); }).length };
+      });
+      if (!m.n) throw new Error('inga resemarkörer på tidslinjen med lagret Resor');
+      if (m.utanYta) throw new Error(`${m.utanYta} av ${m.n} resemarkörer saknar träffyta på 44 × 44 px`);
+    } finally { await tctx.close(); }
+    if (errs?.length) throw new Error(errs.join('; '));
   });
   await check('följfältet med Mer öppet på telefon (#5327): en primär knapp, jämna par på minst 44 px, Lämna Följ avskilt, hela titeln som etikett och Mer som växlare', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';

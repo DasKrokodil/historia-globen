@@ -850,6 +850,7 @@
     "Quellen und Unsicherheit · {n} Quelle",
     "Quellen und Unsicherheit · {n} Quellen"
   ],
+  "detail.srcLine": "Quelle:",
   "detail.imageCredit": "Bild:",
   "detail.figStill": "Illustration: die Figur als Standbild, kein historisches Bild",
   "detail.figStillAlt": "Illustration der Figur zum Ereignis: {title}",
@@ -2648,5 +2649,6 @@
   "amne.omradeMer": "Mehr zu {name}",
   "geo.recon.badge": "Rekonstruktion (Modell)",
   "geo.tour.picOpen": "größeres Bild öffnen",
-  "focus.places.folj": "Folgen"
+  "focus.places.folj": "Folgen",
+  "focus.noMatchHint": "Versuchen Sie ein Jahr, zum Beispiel 1066, oder ein Land, zum Beispiel Ägypten."
 }

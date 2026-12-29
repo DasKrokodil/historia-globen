@@ -34,8 +34,11 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
   --figurbilder bilder till alla händelser som har en 3D-figur (fältet figure) men saknar riktig bild (#5334), i ett kommando utan
                  lista: skriptet hittar händelserna själv, söker och hämtar som --bildsok, och hoppar dessutom över filer som redan
                  ligger på grenarna origin/inkommande/* (skriver ut hur många). Licens och motiv kontrolleras inte här
-  --artbilder    kandidater till artkortens steg "Visa tolkning av utseende" (#3728, del av #1877): för neandertalare och
-                 Harbin (de arter som saknar bild) söker skriptet Commons (fasta söktexter, ARTBILDER_SOK) och hämtar de
+  --artikelbilder  tillägg till --figurbilder, --personbilder eller --bildsok (#5334): söker också bilderna i händelsens Wikipedia-artikel
+                 (Wikidata-postens engelska sida, annars första träffen på titeln) och lägger dem till kandidaterna med samma
+                 licensklassning. Händelser som redan sökts i artikeln hoppas över (--sok-om söker om). Väljer ingen bild
+  --artbilder    kandidater till artkortens steg "Visa tolkning av utseende" (#3728, del av #1877): för de arter som saknar
+                 bild (neandertalare, Harbin, denisovaner, Homo erectus, luzonensis, naledi och arkaisk människa) söker skriptet Commons (fasta söktexter, ARTBILDER_SOK) och hämtar de
                  --per-art främsta träffarna per art. Licens, upphovsperson, kredit och beskrivning sparas i artbilder.json.
                  Verktyget godkänner ingen bild: skulptörens rätt (uppladdad av skulptören, VRTS-bekräftelse eller fritt av
                  ålder) och fotografens licens bedöms av en agent som öppnar filsidan (beslut 2026-12-15-ansiktsrekonstruktioner-1877)
@@ -525,17 +528,140 @@ def refs_pa_grenar(rot=None, logg=print):
     return ref
 
 
+# ---------------------------------------------------------------- bilder ur händelsens Wikipedia-artikel (#5334)
+WIKIPEDIA_API = 'https://en.wikipedia.org/w/api.php'
+ARTIKEL_MAX = 4  # artikelns huvudbild och de första ytterligare bilderna: fler än så är sällan händelsens eget motiv
+ARTIKEL_BILDTYPER = ('.jpg', '.jpeg', '.png', '.tif', '.tiff', '.webp')
+# Filer som nästan aldrig visar händelsen: flaggor, ikoner, loggor, kartor, vapen, underskrifter
+ARTIKEL_BORT = re.compile(r'(?i)\b(flag|icon|logo|symbol|map|locator|location|coat of arms|signature|stub|ambox|commons|wiki|wikidata|'
+                          r'question|edit|portal|pictogram|button|blank)\b')
+
+
+def artikel_filer(klient, titel, max_filer=ARTIKEL_MAX):
+    """Commons-filnamn (File:…) för en artikel på engelska Wikipedia: huvudbilden först (pageimages), sedan artikelns övriga
+    bilder i ordning, utan SVG, GIF, flaggor, ikoner och kartor. Tom lista om artikeln saknas."""
+    bk = bildkandidater_modul()
+    svar = klient.hamta(WIKIPEDIA_API, {'action': 'query', 'titles': titel, 'redirects': 1, 'prop': 'pageimages|images',
+                                        'piprop': 'name', 'imlimit': 'max'})
+    sida = (bk.sidor(svar) or [{}])[0]
+    if sida.get('missing'):
+        return []
+    filer = []
+    if sida.get('pageimage'):
+        filer.append('File:' + sida['pageimage'].replace('_', ' '))
+    for i in sida.get('images') or []:
+        t = i.get('title', '')
+        if t.lower().endswith(ARTIKEL_BILDTYPER) and not ARTIKEL_BORT.search(t[len('File:'):]):
+            filer.append(t)
+    return [f for f in dict.fromkeys(filer) if f.lower().endswith(ARTIKEL_BILDTYPER)][:max_filer]
+
+
+def artikel_titlar(klient, handelser, logg=print):
+    """{id: (artikeltitel, hur)} för händelserna. Har händelsen ett Wikidata-id används postens engelska Wikipedia-sida (hur
+    'wikidata'); annars sökning på engelska Wikipedia efter titeln, första träffen (hur 'sokning'). En händelse vars anrop stoppades
+    ingår inte i svaret och söks om nästa gång; en utan artikel får titeln None."""
+    bk = bildkandidater_modul()
+    ut = {}
+    med_id = [e for e in handelser if e.get('wikidata')]
+    for grupp in bk.i_batchar(med_id):
+        try:
+            svar = klient.hamta(bk.WIKIDATA_API, {'action': 'wbgetentities', 'ids': '|'.join(e['wikidata'] for e in grupp),
+                                                   'props': 'sitelinks', 'sitefilter': 'enwiki'})
+        except bk.Hamtningsfel as ex:
+            logg(f'  Wikidata stoppade artikelsökningen för {len(grupp)} händelser ({ex}); de söks om nästa gång')
+            continue
+        for e in grupp:
+            ent = (svar.get('entities') or {}).get(e['wikidata']) or {}
+            titel = ((ent.get('sitelinks') or {}).get('enwiki') or {}).get('title')
+            if titel:
+                ut[e['id']] = (titel, 'wikidata')
+    for e in handelser:
+        if e['id'] in ut:
+            continue
+        text = bk.kort_text(e)
+        if not text:
+            ut[e['id']] = (None, 'sokning')
+            continue
+        try:
+            svar = klient.hamta(WIKIPEDIA_API, {'action': 'query', 'list': 'search', 'srsearch': text, 'srlimit': 1, 'srnamespace': 0})
+        except bk.Hamtningsfel as ex:
+            logg(f'  artikelsökning för {e["id"]} gav inget svar ({ex}); söks om nästa gång')
+            continue
+        traffar = (svar.get('query') or {}).get('search') or []
+        ut[e['id']] = (traffar[0]['title'] if traffar else None, 'sokning')
+    return ut
+
+
+def artikelbilder_sok(handelser, rot=None, klient=None, logg=print, om=False, idag=None):
+    """Lägger bilderna ur händelsens Wikipedia-artikel till kandidaterna i data/utkast/bildkandidater/ (kalla wikipedia-artikel,
+    eller wikipedia-sokt-artikel när artikeln hittades med en sökning på titeln och därför kan vara fel). Samma licensklassning som
+    för övriga kandidater; filer som inte finns på Commons (egna uppladdningar på Wikipedia) tas inte med. Händelser som redan har
+    artikel_sokt i sin post söks inte om utan om=True. Returnerar {id: antal nya kandidater}. Väljer ingen bild och kontrollerar
+    inte motivet: artikeln kan handla om något annat än händelsen, så agenten ser efter (artikeln står i postens artikel_sokt)."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    bk = bildkandidater_modul()
+    klient = klient or bk.Klient(cache_dir=bk.cache_katalog(), log=logg)
+    idag = idag or date.today().isoformat()
+    mapp = rot / 'data' / 'utkast' / 'bildkandidater'
+    redan = bk.las_mapp(mapp)
+    atgard = [e for e in handelser if om or 'artikel_sokt' not in redan.get(e['id'], {})]
+    logg(f'{len(atgard)} av {len(handelser)} händelser söks i sin Wikipedia-artikel.')
+    nya = {}
+    for bit in bk.i_batchar(atgard, bk.SPARA_VAR):
+        poster = {}
+        befintliga = bk.las_mapp(mapp)
+        titlar = artikel_titlar(klient, bit, logg)
+        for e in bit:
+            if e['id'] not in titlar:
+                continue  # stoppad: söks om
+            titel, hur = titlar[e['id']]
+            post = befintliga.get(e['id'])
+            if post is None:
+                varldsdel, period = bk.del_av(e)
+                post = {'id': e['id'], 'titel': (e.get('title') or {}).get('sv'), 'plats': (e.get('place') or {}).get('sv'),
+                        'start': e['start'], 'varldsdel': varldsdel, 'period': period, 'hamtad': idag, 'review': e.get('review'),
+                        'wikidata': e.get('wikidata'), 'kandidater': []}
+            kalla = 'wikipedia-artikel' if hur == 'wikidata' else 'wikipedia-sokt-artikel'
+            lagt = 0
+            try:
+                filer = artikel_filer(klient, titel) if titel else []
+                kand, _ = bk.commons_info(klient, filer, {f: kalla for f in filer}) if filer else ({}, {})
+            except bk.Hamtningsfel as ex:
+                logg(f'  artikeln {titel} för {e["id"]} gav inget svar ({ex}); söks om nästa gång')
+                continue
+            sedda = {k['fil'] for k in post['kandidater']}
+            for f in filer:
+                if f in kand and kand[f]['fil'] not in sedda:
+                    post['kandidater'].append(kand[f])
+                    sedda.add(kand[f]['fil'])
+                    lagt += 1
+            post['artikel_sokt'] = {'datum': idag, 'artikel': titel, 'hur': 'Wikidata-postens engelska Wikipedia-sida' if hur == 'wikidata'
+                                    else 'första träffen på engelska Wikipedia vid sökning på titeln (kan vara fel artikel)',
+                                    'nya_kandidater': lagt}
+            poster[e['id']] = post
+            nya[e['id']] = lagt
+        if poster:
+            bk.skriv(mapp, poster, 'artikelbilder')
+    return nya
+
+
 # ---------------------------------------------------------------- sök och hämta bilder i ett kommando (#2463–#2467)
 BILDSOK_MANIFEST = 'bildsok.json'
 BILDSOK_ALLA = 'alla'
 
 
+_BILDKANDIDATER = None
+
+
 def bildkandidater_modul():
-    """tools/bildkandidater.py som modul (sökningen på Wikidata och Commons, licensklassningen och cachen)."""
-    spec = importlib.util.spec_from_file_location('bildkandidater', Path(__file__).resolve().parent / 'bildkandidater.py')
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m
+    """tools/bildkandidater.py som modul (sökningen på Wikidata och Commons, licensklassningen och cachen). Samma modulobjekt varje
+    gång, så att undantagsklassen Hamtningsfel är densamma för klienten och för den som fångar den."""
+    global _BILDKANDIDATER
+    if _BILDKANDIDATER is None:
+        spec = importlib.util.spec_from_file_location('bildkandidater', Path(__file__).resolve().parent / 'bildkandidater.py')
+        _BILDKANDIDATER = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_BILDKANDIDATER)
+    return _BILDKANDIDATER
 
 
 def bildsok_handelser(val, rot=None, region=None, limit=None):
@@ -612,7 +738,7 @@ def skriv_bildsok_manifest(mapp, val, handelser, index=None, rot=None, idag=None
         p = kand.get(h['id'], {})
         post = {'id': h['id'], 'titel': (h.get('title') or {}).get('sv'), 'start': h['start'], 'varldsdel': p.get('varldsdel'),
                 'kandidater': [dict(c, hamtad_fil=hamtade.get(c['fil'])) for c in p.get('kandidater', [])]}
-        for nyckel in ('ej_hamtad', 'soktext', 'anmarkningar'):
+        for nyckel in ('ej_hamtad', 'soktext', 'anmarkningar', 'artikel_sokt'):
             if p.get(nyckel):
                 post[nyckel] = p[nyckel]
         ut.append(post)
@@ -633,6 +759,12 @@ ARTBILDER_SOK = (
     ('neandertalare', ('La Ferrassie 1 skull Neanderthal', 'La Chapelle-aux-Saints skull Neanderthal', 'Gibraltar 1 Neanderthal skull',
                        'Homo neanderthalensis cranium', 'Neanderthal facial approximation', 'Homo neanderthalensis facial approximation grey')),
     ('harbin', ('Homo longi', 'Harbin cranium', 'Homo longi facial approximation', 'Dragon Man skull Harbin')),
+    # De arter som fortfarande saknar bild i data/arter.json (#5361). Fossilfoto och märkta rekonstruktioner, inget annat.
+    ('denisovaner', ('Denisovan', 'Denisova Cave', 'Xiahe mandible', 'Denisovan reconstruction')),
+    ('homo-erectus', ('Homo erectus skull', 'Turkana Boy skeleton', 'Peking Man skull Homo erectus', 'Homo erectus facial reconstruction')),
+    ('homo-luzonensis', ('Homo luzonensis', 'Callao Cave', 'Callao Man')),
+    ('homo-naledi', ('Homo naledi skull', 'Homo naledi', 'Rising Star Cave Homo naledi', 'Homo naledi reconstruction')),
+    ('arkaisk-manniska', ('Homo heidelbergensis skull Kabwe', 'Broken Hill skull Kabwe', 'Homo heidelbergensis reconstruction', 'Petralona skull')),
 )
 ARTBILDER_PER_ART = 6
 
@@ -2587,7 +2719,7 @@ def allt_kvar_main(argv, kor_steg=None, frag_gren=None):
 
 # ---------------------------------------------------------------- indata från arbetsflödet "Hämta allt kvar" (#4498)
 # Värdena kommer bara som miljövariabler (aldrig inklistrade i skalkod) och kontrolleras strikt innan något körs.
-INDATA_LAGEN = ('allt-kvar', 'artbilder', 'huvudstader', 'bildsok', 'bildkandidater', 'figurbilder', 'personbilder', 'urls')
+INDATA_LAGEN = ('allt-kvar', 'artbilder', 'huvudstader', 'bildsok', 'bildkandidater', 'figurbilder', 'personbilder', 'artikelbilder', 'urls')
 INDATA_NAMN = re.compile(r'[a-z0-9åäö][a-z0-9åäö_\-]{0,59}')
 INDATA_IDLISTA = re.compile(r'[a-z0-9åäö][a-z0-9åäö_\-]*(?:,[a-z0-9åäö][a-z0-9åäö_\-]*)*')
 INDATA_REGIONER = ('Afrika', 'Amerika', 'Asien', 'Europa', 'Oceanien')
@@ -2640,7 +2772,7 @@ def tolka_indata(env, idag=None):
         if not INDATA_NAMN.fullmatch(namn) or sakert_filnamn(namn) != namn or namn in ('main', 'production'):
             raise ValueError(f'namnet {namn[:80]!r} går inte att använda: små bokstäver, siffror, - och _, högst 60 tecken, '
                              f'och inte main eller production')
-    if urval and lage in ('allt-kvar', 'artbilder', 'figurbilder', 'personbilder', 'urls'):
+    if urval and lage in ('allt-kvar', 'artbilder', 'figurbilder', 'personbilder', 'artikelbilder', 'urls'):
         raise ValueError(f'urval används inte med läget {lage}: lämna fältet tomt')
     if lage == 'bildsok' and not INDATA_IDLISTA.fullmatch(urval):
         raise ValueError('läget bildsok behöver urval: ett tema, händelse-id åtskilda med komma (utan blanksteg) eller alla')
@@ -2668,6 +2800,8 @@ def indata_argv(i, urls_fil=None):
         argv += ['--figurbilder']
     elif i['lage'] == 'personbilder':
         argv += ['--personbilder']
+    elif i['lage'] == 'artikelbilder':
+        argv += ['--figurbilder', '--artikelbilder']
     else:
         argv += ['--urls', str(urls_fil), '--original', '--bara-wikimedia']
     return argv
@@ -2692,6 +2826,9 @@ def indata_visa(i, logg=print):
     elif i['lage'] == 'figurbilder':
         ids = figurhandelser()
         logg(f'{len(ids)} händelser har en 3D-figur men saknar riktig bild och skulle sökas: {", ".join(ids)}')
+    elif i['lage'] == 'artikelbilder':
+        ids = figurhandelser()
+        logg(f'{len(ids)} händelser har en 3D-figur men saknar riktig bild; deras Wikipedia-artiklar skulle sökas efter bilder: {", ".join(ids)}')
     elif i['lage'] == 'personbilder':
         ids = personhandelser()
         logg(f'{len(ids)} personhändelser saknar riktig bild och skulle sökas: {", ".join(ids)}')
@@ -2902,6 +3039,9 @@ def main(argv=None):
     ap.add_argument('--personbilder', action='store_true',
                     help='bilder till alla synliga personer (kind person) som saknar riktig bild (#5361): som --figurbilder men för personer; '
                          'hittar dem själv, hoppar över filer som redan finns i inkommande/ eller på grenarna inkommande/*; väljer ingen bild och kontrollerar ingen licens')
+    ap.add_argument('--artikelbilder', action='store_true',
+                    help='med --figurbilder, --personbilder eller --bildsok: söker dessutom bilderna i händelsens Wikipedia-artikel (#5334) och lägger dem '
+                         'till kandidaterna; artikeln hämtas ur Wikidata-postens engelska sida, annars första träffen på titeln. Väljer ingen bild och kontrollerar ingen licens')
     ap.add_argument('--artbilder', action='store_true',
                     help='kandidater till artkortens utseendebilder (#3728): söker och hämtar rekonstruktioner och skulpturer, men väljer inget')
     ap.add_argument('--per-art', type=int, default=ARTBILDER_PER_ART, help=f'med --artbilder: högst så många kandidater per art (standard {ARTBILDER_PER_ART})')
@@ -2950,6 +3090,8 @@ def main(argv=None):
     if not re.fullmatch(r'[\w\-]+', a.namn):
         ap.error('--namn får bara ha bokstäver, siffror, understreck och bindestreck')
     etikett, grenrefs = a.bildsok, set()
+    if a.artikelbilder and not (a.figurbilder or a.personbilder or a.bildsok):
+        ap.error('--artikelbilder hör ihop med --figurbilder, --personbilder eller --bildsok')
     if a.figurbilder or a.personbilder:
         if a.bildsok or (a.figurbilder and a.personbilder):
             ap.error('--figurbilder, --personbilder och --bildsok körs var för sig')
@@ -3006,6 +3148,13 @@ def main(argv=None):
             except KeyboardInterrupt:
                 print('\nAvbrutet. Det som redan är sökt är sparat; kör samma kommando igen för att fortsätta.')
                 return 130
+        if a.artikelbilder and sokta:
+            try:
+                nya = artikelbilder_sok(sokta, om=a.sok_om)
+            except KeyboardInterrupt:
+                print('\nAvbrutet. Det som redan är sökt är sparat; kör samma kommando igen för att fortsätta.')
+                return 130
+            print(f'Artikelsökningen gav {sum(nya.values())} nya kandidater för {sum(1 for v in nya.values() if v)} av {len(nya)} händelser.')
         poster += bildkandidater(region=a.region, per_handelse=a.per_handelse, hoppa_over=redan_hamtade(a.ut) | grenrefs,
                                  ids={h['id'] for h in sokta})
     artsok = None
@@ -3021,7 +3170,7 @@ def main(argv=None):
         except KeyboardInterrupt:
             print('\nAvbrutet. Sökningarna som redan gjorts ligger i cachen; kör samma kommando igen för att fortsätta.')
             return 130
-        poster += artbilder_poster(artsok, per_art=a.per_art, hoppa_over=redan_hamtade_filer(a.ut, utom=a.namn))
+        poster += artbilder_poster(artsok, per_art=a.per_art, hoppa_over=redan_hamtade_filer(a.ut, utom=a.namn) | refs_pa_grenar())
         print(f'{sum(len(d["kandidater"]) for d in artsok.values())} kandidater hittades för {len(artsok)} arter; {len(poster)} hämtas.')
     riken = []
     if a.huvudstader:

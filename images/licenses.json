@@ -14742,6 +14742,21 @@
       }
     },
     {
+      "eventId": "person-ban-zhao",
+      "eventTitle": "Ban Zhao",
+      "file": "images/events/person-ban-zhao.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-ban-zhao",
+        "title": "Banzhao (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Banzhao.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "person-basho",
       "eventTitle": "Matsuo Basho",
       "file": "images/events/person-basho.webp",
@@ -15117,6 +15132,36 @@
       }
     },
     {
+      "eventId": "person-harriet-tubman",
+      "eventTitle": "Harriet Tubman",
+      "file": "images/events/person-harriet-tubman.webp",
+      "kind": "historisk",
+      "credit": "Horatio Seymour Squyer / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-harriet-tubman",
+        "title": "Harriet Tubman (circa 1885) – Horatio Seymour Squyer (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Harriet_Tubman_(circa_1885).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
+      "eventId": "person-hatshepsut",
+      "eventTitle": "Hatshepsut",
+      "file": "images/events/person-hatshepsut.webp",
+      "kind": "historisk",
+      "credit": "Keith Schengili-Roberts / Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-bild-person-hatshepsut",
+        "title": "HatshepsutStatuette MuseumOfFineArtsBoston – Keith Schengili-Roberts (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:HatshepsutStatuette_MuseumOfFineArtsBoston.png",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "person-hc-andersen",
       "eventTitle": "H.C. Andersen",
       "file": "images/events/person-hc-andersen.webp",
@@ -15129,6 +15174,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Hans_Christian_Andersen_by_Thora_Hallager_1869.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-hildegard-av-bingen",
+      "eventTitle": "Hildegard av Bingen",
+      "file": "images/events/person-hildegard-av-bingen.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-hildegard-av-bingen",
+        "title": "Hildegard von Bingen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Hildegard_von_Bingen.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -15387,6 +15447,21 @@
       }
     },
     {
+      "eventId": "person-kaahumanu",
+      "eventTitle": "Kaʻahumanu",
+      "file": "images/events/person-kaahumanu.webp",
+      "kind": "historisk",
+      "credit": "James J. Williams / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-kaahumanu",
+        "title": "Queen Kaahumanu – James J. Williams (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Queen_Kaahumanu.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "person-karl-marx",
       "eventTitle": "Karl Marx",
       "file": "images/events/person-karl-marx.webp",
@@ -15507,6 +15582,21 @@
       }
     },
     {
+      "eventId": "person-liliuokalani",
+      "eventTitle": "Liliʻuokalani",
+      "file": "images/events/person-liliuokalani.webp",
+      "kind": "historisk",
+      "credit": "James J. Williams / Adam Cuerden / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-liliuokalani",
+        "title": "Liliʻuokalani – James J. Williams / Adam Cuerden (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lili%CA%BBuokalani.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "person-ludwig-van-beethoven",
       "eventTitle": "Ludwig van Beethoven",
       "file": "images/events/person-ludwig-van-beethoven.webp",
@@ -15534,6 +15624,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mahatma-Gandhi,_studio,_1931.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-malintzin",
+      "eventTitle": "Malintzin (La Malinche)",
+      "file": "images/events/person-malintzin.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-malintzin",
+        "title": "MOM D093 Donna Marina (La Malinche) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:MOM_D093_Donna_Marina_(La_Malinche).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -15669,6 +15774,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:The_Rev._Dr._Martin_Luther_King_Jr._Color_Portrait_(high_quality).jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-mary-wollstonecraft",
+      "eventTitle": "Mary Wollstonecraft",
+      "file": "images/events/person-mary-wollstonecraft.webp",
+      "kind": "historisk",
+      "credit": "John Opie / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-mary-wollstonecraft",
+        "title": "Mary Wollstonecraft by John Opie (c. 1797) – John Opie (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_by_John_Opie_(c._1797).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -15822,6 +15942,21 @@
       }
     },
     {
+      "eventId": "person-njinga",
+      "eventTitle": "Njinga",
+      "file": "images/events/person-njinga.webp",
+      "kind": "historisk",
+      "credit": "Achille Devéria / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-njinga",
+        "title": "Ann Zingha – Achille Devéria (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ann_Zingha.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "person-omar-khayyam",
       "eventTitle": "Omar Khayyam",
       "file": "images/events/person-omar-khayyam.webp",
@@ -15894,6 +16029,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Rabindranath_Tagore_in_1909.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-razia-sultan",
+      "eventTitle": "Razia Sultan",
+      "file": "images/events/person-razia-sultan.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-razia-sultan",
+        "title": "Equestrian miniature painting of Razia Sultana, circa 18th century (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Equestrian_miniature_painting_of_Razia_Sultana,_circa_18th_century.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -15987,6 +16137,36 @@
       }
     },
     {
+      "eventId": "person-salote-tupou-iii",
+      "eventTitle": "Sālote Tupou III",
+      "file": "images/events/person-salote-tupou-iii.webp",
+      "kind": "historisk",
+      "credit": "Tornquist / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-salote-tupou-iii",
+        "title": "Salote Tupou III of Tonga in coronation robe-crop – Tornquist (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Salote_Tupou_III_of_Tonga_in_coronation_robe-crop.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
+      "eventId": "person-sappho",
+      "eventTitle": "Sapfo",
+      "file": "images/events/person-sappho.webp",
+      "kind": "historisk",
+      "credit": "Marie-Lan Nguyen / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-sappho",
+        "title": "Bust Sappho Musei Capitolini MC1164 – Marie-Lan Nguyen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bust_Sappho_Musei_Capitolini_MC1164.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "person-sarah-bernhardt",
       "eventTitle": "Sarah Bernhardt",
       "file": "images/events/person-sarah-bernhardt.webp",
@@ -16032,6 +16212,36 @@
       }
     },
     {
+      "eventId": "person-sor-juana",
+      "eventTitle": "Sor Juana Inés de la Cruz",
+      "file": "images/events/person-sor-juana.webp",
+      "kind": "historisk",
+      "credit": "Fray Miguel de Herrera / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-sor-juana",
+        "title": "Sor Juana Inés de la Cruz, 1732 - Fray Miguel de Herrera – Fray Miguel de Herrera (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sor_Juana_In%C3%A9s_de_la_Cruz,_1732_-_Fray_Miguel_de_Herrera.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
+      "eventId": "person-suiko",
+      "eventTitle": "Kejsarinnan Suiko",
+      "file": "images/events/person-suiko.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-suiko",
+        "title": "Empress Suiko painting (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Empress_Suiko_painting.png",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "person-suleyman-i",
       "eventTitle": "Süleyman I",
       "file": "images/events/person-suleyman-i.webp",
@@ -16044,6 +16254,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:EmperorSuleiman.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-taytu-betul",
+      "eventTitle": "Taytu Betul",
+      "file": "images/events/person-taytu-betul.webp",
+      "kind": "historisk",
+      "credit": "Le Petit Journal - H. Meyer / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-taytu-betul",
+        "title": "Taytu Betul – Le Petit Journal - H. Meyer (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Taytu_Betul.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -16074,6 +16299,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Timur_seated_(earliest_known_portrait),_Timurid_genealogy,_1405-1409,_Samarkand_(TSMK,_H2152).jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-truganini",
+      "eventTitle": "Truganini",
+      "file": "images/events/person-truganini.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-truganini",
+        "title": "Trugannini 1866 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Trugannini_1866.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -16197,6 +16437,21 @@
       }
     },
     {
+      "eventId": "person-wangari-maathai",
+      "eventTitle": "Wangari Maathai",
+      "file": "images/events/person-wangari-maathai.webp",
+      "kind": "historisk",
+      "credit": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-person-wangari-maathai",
+        "title": "Wangari Matthai 2001 (cropped) – Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Wangari_Matthai_2001_(cropped).jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "person-william-shakespeare",
       "eventTitle": "William Shakespeare",
       "file": "images/events/person-william-shakespeare.webp",
@@ -16239,6 +16494,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Wolfgang-amadeus-mozart_1.jpg",
         "license": "Public domain",
         "checked": "2026-12-10"
+      }
+    },
+    {
+      "eventId": "person-zenobia",
+      "eventTitle": "Zenobia",
+      "file": "images/events/person-zenobia.webp",
+      "kind": "historisk",
+      "credit": "Herbert Gustave Schmalz / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-zenobia",
+        "title": "Herbert Schmalz-Zenobia – Herbert Gustave Schmalz (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Herbert_Schmalz-Zenobia.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
