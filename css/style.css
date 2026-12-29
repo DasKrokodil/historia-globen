@@ -2041,6 +2041,9 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
    märket närmast fingret (js/timeline.js, _drawZones), så en bredare yta ändrar inte vilket märke som väljs. Uppåt gäller samma gräns som förut (4 px över raden,
    under stegknapparna), så de extra 20 px läggs nedåt, över linjen: trycket går vidare till reglaget som förut. Märket och fokusringen är oförändrade. */
 @media (max-width: 760px), (pointer: coarse) {
+  /* Temamärkena (6 × 6 px) får samma 44 × 44 px (#5284, punkt 2). Ytan är centrerad på märket (18 px ner) och ligger inom reglagets 48 px; närmaste märke vinner vid överlapp. */
+  .tz-dot { width: 44px; height: 44px; top: -4px; }
+  .ticks { pointer-events: none; } /* årtalsraden (från 25 px) skuggade ytans nedre del; den är bara text, och ett tryck på den går ändå till reglaget under */
   .tz-ff { width: 44px; height: 44px; }
   .track.storied .tz-ff { top: 4px; } /* märket sitter 23 px ner i ett krig: 4–48 px, inom reglagets 48 px */
 }

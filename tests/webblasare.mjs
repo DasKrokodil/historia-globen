@@ -3264,6 +3264,28 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Tidslinjen (#5284): temamärkets träffyta är minst 44 × 44 px på pekskärm och ett tryck 14 px under märket visar dess not', async () => {
+    const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1900&f=theme:himlen`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('.tdot', { state: 'attached', timeout: T.step });
+      await tp.waitForTimeout(800);
+      const m = await tp.evaluate(() => {
+        const z = [...document.querySelectorAll('.tz-dot')].map(e => { const r = e.getBoundingClientRect(); return [r.width, r.height]; });
+        const dots = [...document.querySelectorAll('.tdot')].map(d => { const b = d.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, label: d.getAttribute('aria-label') }; });
+        const gap = a => Math.min(...dots.filter(b => b !== a).map(b => Math.abs(b.x - a.x)));
+        const best = dots.reduce((a, b) => (gap(b) > gap(a) ? b : a));
+        return { minW: Math.min(...z.map(a => a[0])), minH: Math.min(...z.map(a => a[1])), n: z.length, best };
+      });
+      if (!m.n) throw new Error('inga temamärken');
+      if (m.minW < 44 || m.minH < 44) throw new Error(`träffytan är ${m.minW} × ${m.minH} px, ska vara minst 44 × 44`);
+      await tp.touchscreen.tap(m.best.x, m.best.y + 14);
+      await tp.waitForFunction(label => document.getElementById('timeline-mark-note').textContent === label, m.best.label, { timeout: T.step });
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Sök som knapp i toppraden öppnar rutan med fokus i sökfältet (#5049)', async () => {
     const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
     try {
