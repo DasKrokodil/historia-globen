@@ -380,6 +380,7 @@
   "search.note": "The search covers the globe's own events, states and areas, and journeys.",
   "search.hint": "Type the name of an event, an empire, a journey or a place.",
   "search.none": "Nothing in the globe's content matches “{q}”.",
+  "search.jumpYear": "Jump to the year {year}",
   "search.one": "1 result",
   "search.count": "{n} results",
   "search.many": "More than {n} results. Type more words to narrow it down.",

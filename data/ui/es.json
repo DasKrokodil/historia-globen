@@ -380,6 +380,7 @@
   "search.note": "La búsqueda abarca los acontecimientos, los Estados y áreas, y los viajes propios del globo.",
   "search.hint": "Escriba el nombre de un acontecimiento, un imperio, un viaje o un lugar.",
   "search.none": "Nada en el contenido del globo coincide con «{q}».",
+  "search.jumpYear": "Ir al año {year}",
   "search.one": "1 resultado",
   "search.count": "{n} resultados",
   "search.many": "Más de {n} resultados. Escriba más palabras para acotar la búsqueda.",
