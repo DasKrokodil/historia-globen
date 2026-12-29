@@ -1042,6 +1042,8 @@
     <!-- Före start i Följ plats (#4181): hur Spela fungerar; js/controllers/playback.js (updatePlaceEventButtons) visar och döljer raden -->
     <span id="focus-play-hint" class="focus-play-hint" hidden data-i18n="focus.playHint">Spela rullar fram till varje händelse och stannar där.</span>
     <button id="focus-action" class="focus-action" type="button" data-icon="play" data-i18n="focus.play">Spela</button>
+    <!-- Mer (#5280 c): på telefon i stående läge visar Följ-fältet bara Spela/Pausa och Mer; resten (föregående/nästa, spola, fakta, region, tillbaka, Lämna Följ) ligger bakom Mer. Dold på dator och i liggande. -->
+    <button id="focus-more" class="chip-btn focus-more-btn" type="button" aria-expanded="false" aria-controls="focus-bar" data-i18n="focus.more">Mer</button>
     <!-- Följarket (#3564): på telefon står den korta texten ("‹ Föregående", "Nästa ›"), annars den långa; namnet för skärmläsare är alltid det långa -->
     <button id="focus-prev-event" class="chip-btn focus-event-step" type="button" aria-label="Föregående händelse" data-i18n-aria-label="focus.prevEvent" hidden><span class="step-long" data-i18n="focus.prevEvent">Föregående händelse</span><span class="step-short" data-i18n="focus.prevShort">‹ Föregående</span></button>
     <button id="focus-next-event" class="chip-btn focus-event-step" type="button" aria-label="Nästa händelse" data-i18n-aria-label="focus.nextEvent" hidden><span class="step-long" data-i18n="focus.nextEvent">Nästa händelse</span><span class="step-short" data-i18n="focus.nextShort">Nästa ›</span></button>

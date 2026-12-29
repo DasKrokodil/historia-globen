@@ -293,6 +293,7 @@ export function createFocus(app) {
     app.jumpBack?.clearSticky(); // raden "Tillbaka till …" hör till temat (#3647)
     app.applyLayers();
     $('focus-bar').hidden = true;
+    $('focus-bar').classList.remove('more-open'); $('focus-more').setAttribute('aria-expanded', 'false');
     showOrigin(null);
     $('app').classList.remove('focusing', 'folj-plats');
     timeline.setFocus(null);

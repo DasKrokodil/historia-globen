@@ -128,6 +128,20 @@ const isFont = url => { try { return FONT_HOSTS.includes(new URL(url).hostname);
 // på sidan är detsamma som förut. Anropas före pp.goto().
 
 /**
+ * Följ-fältet på telefon (#5280 c, högst 760 px bred, stående): bara Spela/Pausa och Mer syns, resten ligger under Mer.
+ * Öppnar Mer när knappen är dold och Mer finns; på dator och i liggande görs ingenting.
+ */
+async function oppnaMer(pg, sel) {
+  if (sel && await pg.locator(sel).first().isVisible().catch(() => false)) return;
+  if ((pg.viewportSize()?.width ?? 9999) > 760) return;
+  const mer = pg.locator('#focus-more');
+  if (await mer.isVisible().catch(() => false) && await mer.getAttribute('aria-expanded') !== 'true') await mer.click();
+}
+async function klickaFolj(pg, sel) {
+  await oppnaMer(pg, sel);
+  await pg.locator(sel).first().click();
+}
+/**
  * Källor ritar bara de första raderna (#3529). Trycker Visa fler tills allt är ritat och ger antalet tryck.
  * Varje tryck ska ge fler rader och lägga fokus på en rad i listan; annars kastas ett fel.
  */
@@ -1960,6 +1974,7 @@ async function run(browser, vp) {
       await page.locator('#lineage-dialog .lineage-follow[data-id="estland"]').evaluate(el => el.click());
       await page.waitForFunction(() => location.hash.includes('f=place:estland'), null, { timeout: T.step });
       await page.waitForSelector('#lineage-dialog', { state: 'hidden', timeout: T.step });
+      await oppnaMer(page, '#focus-origin');
       const origin = page.locator('#focus-origin');
       await origin.waitFor({ state: 'visible', timeout: T.step });
       const text = (await origin.textContent()).trim();
@@ -12001,7 +12016,7 @@ async function run(browser, vp) {
       await noHScroll('med rutan Lager medan du följer');
 
       // 4. Avslut: lagren och kameran blir som innan temat, året står kvar, och rutan försvinner
-      await lp.click('#focus-exit');
+      await klickaFolj(lp, '#focus-exit');
       await lp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
       await lp.waitForFunction(want => JSON.stringify([...document.querySelectorAll('#layer-menu input[data-layer]')].filter(i => i.checked).map(i => i.dataset.layer).filter(l => want.includes(l) || ['routes', 'wars', 'religions'].includes(l)).sort()) === JSON.stringify([...want].sort()), before, { timeout: T.step })
         .catch(async () => { throw new Error(`lagren blev inte som innan temat: ${(await on()).join(',')}, väntade ${before.join(',')}`); });
@@ -12027,7 +12042,7 @@ async function run(browser, vp) {
       await lp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /Grönland/.test(document.getElementById('focus-title').textContent), null, { timeout: T.step });
       if (await lp.locator('#religion-legend [data-theme-layers]').count()) throw new Error('platsen har temats rader i Lager medan du följer');
       await lp.evaluate(() => document.querySelector('#layer-menu input[data-layer="routes"]').click());
-      await lp.click('#focus-exit');
+      await klickaFolj(lp, '#focus-exit');
       await lp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
       if (!(await on()).includes('routes')) throw new Error('platsen återställde lagren när den slutade (platsen ska bete sig som förut)');
       if (errs.length) throw new Error(`sidfel: ${errs.slice(0, 2).join(' | ')}`);
@@ -13320,6 +13335,7 @@ async function run(browser, vp) {
       await row.click();
       await lp.waitForFunction(() => /^empire:/.test(new URLSearchParams(location.hash.slice(1)).get('f') ?? ''), null, { timeout: T.step });
       await lp.waitForFunction(() => !document.querySelector('#focus-origin').hidden, null, { timeout: T.step });
+      await oppnaMer(lp); // #5280 c: på telefon ligger knappen under Mer
       const origin = await lp.evaluate(() => {
         const b = document.querySelector('#focus-origin'), r = b.getBoundingClientRect();
         return { text: b.textContent.trim(), w: r.width, h: r.height, inBar: !!b.closest('#focus-bar'), tag: b.tagName };
@@ -13879,7 +13895,7 @@ async function run(browser, vp) {
       // Att sluta följa platsen lämnar regionvyn
       await tp.evaluate(() => document.getElementById('detail').hidden && document.getElementById('focus-facts')?.click());
       await enter();
-      await tp.click('#focus-exit');
+      await klickaFolj(tp, '#focus-exit');
       await tp.waitForFunction(() => document.getElementById('globe-region').hidden && document.getElementById('globe-region-chip').hidden, null, { timeout: T.step });
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return `${rows} rader med nummer; element ${counts.join(', ')}; minnet ${sizes.map(x => (x / 1e6).toFixed(1)).join(', ')} MB`;
@@ -14045,7 +14061,7 @@ async function run(browser, vp) {
         const suffixes = dict['time.followYears'].map(text => text.split('{n}').at(-1));
         if (!suffixes.some(suffix => initial.endsWith(suffix))) throw new Error(`${id}: fokusfönstret saknas före kartan: ${initial}`);
         if (id === 'blekinge' && lang === 'sv') await tp.screenshot({ path: path.join(OUT, `${vp.name}-2695-fore.png`) });
-        await tp.locator('#focus-region').click();
+        await klickaFolj(tp, '#focus-region');
         const mode = id === 'aotearoa' ? 'globe' : 'flat';
         await tp.locator(`#${mode}-region-back`).waitFor({ state: 'visible', timeout: T.step });
         const expected = async () => tp.evaluate(async () => {
@@ -14638,6 +14654,38 @@ async function run(browser, vp) {
     await tp.waitForFunction(() => !document.getElementById('pause-note').hidden && /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step * 2 });
     await tp.waitForTimeout(600);
   };
+  await check('följfältet på telefon: bara Spela och Mer syns, resten ligger under Mer, Lämna Följ nås med ett tryck och Escape (#5280 c)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
+    try {
+      await tp.goto(`${BASE}?ny=5280c#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await followBySearch(tp, 'mali', 'Mali');
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(1500);
+      const mat = () => tp.evaluate(() => {
+        const shown = el => el && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none';
+        const bar = document.getElementById('focus-bar'), exit = document.getElementById('focus-exit');
+        return { barH: bar.getBoundingClientRect().height, vh: innerHeight, ids: [...bar.querySelectorAll('button')].filter(shown).map(b => b.id),
+          exitH: shown(exit) ? exit.getBoundingClientRect().height : 0, exp: document.getElementById('focus-more').getAttribute('aria-expanded'), hidden: bar.hidden };
+      });
+      const a = await mat();
+      if (a.ids.join() !== 'focus-action,focus-more') throw new Error(`stängt: ska bara visa Spela och Mer, visar ${a.ids.join()}`);
+      if (a.barH > 0.11 * a.vh) throw new Error(`Följ-fältet tar ${(a.barH / a.vh * 100).toFixed(1)} % av höjden (före: 12,8 %, mål under 11 %)`);
+      await tp.click('#focus-more');
+      const b = await mat();
+      if (b.exp !== 'true' || !b.ids.includes('focus-exit')) throw new Error(`Mer öppet: ${b.exp} ${b.ids.join()}`);
+      if (b.exitH < 44) throw new Error(`Lämna Följ är ${b.exitH}px hög, minst 44`);
+      await tp.click('#focus-exit');
+      await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      await followBySearch(tp, 'mali', 'Mali');
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      if ((await mat()).exp !== 'false') throw new Error('Mer ska vara stängt när man följer på nytt');
+      for (let i = 0; i < 3 && !(await mat()).hidden; i++) { await tp.keyboard.press('Escape'); await tp.waitForTimeout(500); } // första Escape stänger kortet, nästa lämnar Följ
+      if (!(await mat()).hidden) throw new Error('Escape lämnar inte Följ');
+    } finally { await tctx.close(); }
+    if (errs?.length) throw new Error(errs.join('; '));
+  });
   await check('följarket: pausen står i Följ-raden mellan platsens rad och knapparna, och kartan får minst 42 % av höjden under paus (#3564)', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     const got = [];
@@ -18189,7 +18237,7 @@ async function run(browser, vp) {
     try {
       // Småland i platsens karta (genvägen i fokusraden, som ett landskap som väljs i Sök och följ)
       await open('smaland', '#y=1325&f=place:smaland');
-      await tp.locator('#focus-region').click();
+      await klickaFolj(tp, '#focus-region');
       await tp.waitForFunction(() => document.getElementById('app').classList.contains('region-view') && !!document.getElementById('flat-view').dataset.regionSharp, null, { timeout: T.step * 2 });
       await regionSettled(tp);
       if (!(await tp.locator('#focus-next-event').isVisible())) throw new Error('Småland visar inte Nästa händelse: underlaget är inte en gles plats');
@@ -20706,7 +20754,7 @@ async function run(browser, vp) {
       if (await sources.getAttribute('open') === null) throw new Error('Källor och karta gick inte att öppna');
     }
     await shot('6-fokus-rike');
-    await page.click('#focus-exit');
+    await klickaFolj(page, '#focus-exit');
     await hidden('#focus-bar');
     return `${label} → "${title}"`;
   });
@@ -21664,7 +21712,7 @@ async function run(browser, vp) {
       if (await page.locator('.tdot.route-stop').count() < 1) throw new Error('Resefokus saknar märken för källbelagda stopp');
       return 'lagerfilter döljer händelsecirklar; romber, resestreck och resefokusets stopp syns';
     } finally {
-      if (await page.locator('#focus-bar').isVisible().catch(() => false)) await page.click('#focus-exit');
+      if (await page.locator('#focus-bar').isVisible().catch(() => false)) await klickaFolj(page, '#focus-exit');
       await hidden('#focus-bar');
       if (await page.locator('#layer-menu').isVisible().catch(() => false)) await page.keyboard.press('Escape');
     }
@@ -27392,7 +27440,7 @@ async function run(browser, vp) {
       if (after.min !== start.min || after.max !== start.max) throw new Error(`aria-valuemin/max ändrades i Fokus: ${start.min}–${start.max} → ${after.min}–${after.max}`);
       await fp.waitForFunction(() => window.__said.length > 0, null, { timeout: T.step })
         .catch(async () => { throw new Error(`statusraden sa aldrig att reglaget bytts: "${await fp.textContent('#screen-reader-status')}"`); });
-      await fp.click('#focus-exit');
+      await klickaFolj(fp, '#focus-exit');
       await fp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
       await fp.waitForTimeout(1500);
       const done = await read();
@@ -31570,7 +31618,7 @@ async function run(browser, vp) {
   }
   // Sök och följ (#651, tidigare Sök #570): en händelse öppnas på sitt år, ett rike börjar följas, och tomt resultat syns tydligt
   await check('Sök och följ hittar händelser och riken', async () => {
-    if (await page.locator('#focus-bar').isVisible()) { await page.click('#focus-exit'); await hidden('#focus-bar'); }
+    if (await page.locator('#focus-bar').isVisible()) { await klickaFolj(page, '#focus-exit'); await hidden('#focus-bar'); }
     const openSearch = async () => {
       if (await page.isHidden('#focus-menu')) await clickView('#btn-focus');
       await visible('#focus-menu');
@@ -31591,7 +31639,7 @@ async function run(browser, vp) {
     await page.locator('#focus-menu [data-key]').first().click();
     await visible('#focus-bar');
     if (!/Rom/.test(await page.textContent('#focus-title'))) throw new Error('Bysantinska hittade inte Rom i Fokus');
-    await page.click('#focus-exit');
+    await klickaFolj(page, '#focus-exit');
     await hidden('#focus-bar');
     await openSearch();
     await page.fill('#focus-menu .focus-search', 'qxzvw');

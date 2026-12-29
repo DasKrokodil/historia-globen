@@ -4851,6 +4851,18 @@ span.theme-event:hover { background: none; outline: none; }
       döljs för ögat men finns kvar för skärmläsare, eftersom årtalet står överst och knappen Spela/Paus visar läget.
    Alla knappar behåller 44 px träffyta. */
 .flat-region-help { display: none; }
+/* Följ-fältet på telefon, stående (#5280 c): bara Spela/Pausa (och tillståndet) syns; allt annat ligger bakom Mer. Liggande låg höjd (#5235) och dator är oförändrade. */
+.focus-more-btn { display: none; }
+@media (max-width: 760px) and (min-height: 481px) {
+  .focus-more-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; min-height: 44px; padding: 0 20px; white-space: nowrap; order: 3; }
+  .app.app .focus-bar > #focus-action { order: 2; flex: 1 1 0; }
+  /* rutnätet (12 kolumner) i Följ plats och regionvyn: titeln på en rad, sedan pausrutan, sedan Spela och Mer på samma rad */
+  .app.app #focus-bar .focus-title { grid-column: 1 / -1; }
+  .app.app #focus-bar #focus-action { grid-column: 1 / 10; grid-row: 3; }
+  .app.app #focus-bar #focus-more { grid-column: 10 / 13; grid-row: 3; padding: 0 8px; }
+  .app.app .focus-bar:not(.more-open) > :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-facts, #focus-region, #focus-origin, #focus-exit, #focus-event-count) { display: none; }
+  .app.app .focus-bar.more-open #focus-exit { min-height: 44px; }
+}
 @media (max-width: 760px) and (min-height: 481px) {
   .flat-region-help {
     display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
