@@ -7,6 +7,7 @@
 // Fortsätt och spelknappen går till nästa steg. Ligger nästa steg nära i tiden spelas tiden fram dit och pausar;
 // annars hoppar tidslinjen. Avsluta återställer besökarens lager, fokus och kamera och lämnar året där turen var.
 import { reportFailure, clearFailure } from './data-fel.js';
+import { setSpanText } from './nowrap.js';
 import { t, isVisibleReview, formatYear, needDetails, loadSources } from '../model.js';
 import { tourProblems, playedTour, LOW_WINDOW } from '../tour-format.js';
 import { isProva } from '../prova.js';
@@ -293,7 +294,7 @@ export class TourPlayer {
     row.addEventListener('toggle', () => { if (row.open) row.scrollIntoView({ block: 'nearest' }); });
     const head = document.createElement('summary');
     head.className = 'tour-pick'; head.dataset.tour = tour.id;
-    const name = document.createElement('span'); name.className = 'tour-pick-title'; name.textContent = t(tour.title);
+    const name = document.createElement('span'); name.className = 'tour-pick-title'; setSpanText(name, t(tour.title));
     if (tour.lesson) { // årskurs och tid syns redan på den hopfällda raden (#3417), så att en lärare ser vilka turer som är lektioner utan att fälla ut
       const text = document.createElement('span'); text.className = 'tour-pick-text';
       const lesson = document.createElement('span'); lesson.className = 'tour-pick-lesson'; lesson.textContent = this.lessonMeta(tour);
@@ -429,7 +430,7 @@ export class TourPlayer {
     if (tour.group === 'resa') stepId = null; // s= i en delad länk ignoreras för en resa, så att en länk inte kan hoppa över uppgifter (#2625)
     if (this.tour?.id !== tour.id) this.doneTasks = new Set();
     this.tour = tour; this.opener = opener; this.target = null;
-    this.name.textContent = t(tour.title);
+    setSpanText(this.name, t(tour.title));
     this.card.hidden = false;
     app.root.classList.add('touring');
     if (tour.group === 'resa') { this.index = 0; this.showResume(tour); return true; } // startkortet först (#2625)

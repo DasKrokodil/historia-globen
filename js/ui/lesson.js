@@ -10,6 +10,7 @@
 //
 // Läget börjar före turen (enter) så att första steget redan ligger inom låset, och slutar med leave. "Visa hela
 // globen" avslutar läget och turen och behåller året.
+import { setSpanText } from './nowrap.js';
 import { t } from '../model.js';
 import { ui } from '../i18n.js';
 import { printLesson } from './print-sheet.js';
@@ -183,7 +184,7 @@ export class LessonMode {
     this.hideNotice();
     const { root, timeline } = this.app;
     root.classList.add('lesson');
-    this.title.textContent = ui('lesson.band', { title: t(tour.title) });
+    setSpanText(this.title, ui('lesson.band', { title: t(tour.title) }));
     this.band.hidden = false;
     this.exit.hidden = this.lock?.escape === false;
     this.showTeacherTools();

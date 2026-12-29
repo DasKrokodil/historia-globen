@@ -211,6 +211,7 @@ js/ui/panel.js        "Samtidigt i världen" per världsdel, kategorifilter och 
 js/ui/bildtext.js      kort bildrad i händelsekortet: kortas vid en meningsgräns, aldrig med "…" om en hel mening ryms (#4343)
 js/ui/species-mark.js  märke (form + bokstav) för människoarter i artbrickor och kort (#3722)
 js/ui/funfact.js      Visste du?-kortet (fun facts, när ett krig bröt ut) och bågar på globen
+js/ui/bildvisare.js    kortets bild hel (contain) och tryck för att se den stor (#5401)
 js/ui/ff-cluster.js   listan för en klunga av Visste du?-märken i smal skärm (#4409)
 js/ui/sources.js      sidan Om källorna (knappen Källor), inklusive Nytt på sidan
 js/ui/sources-batches.js  källregistret i omgångar (första vyn kort, Visa fler, #3529)
@@ -222,6 +223,7 @@ js/ui/lineage-sheet.js  släktträdet: Visa släktträd i ett rikes faktaruta ö
 js/ui/help.js         kort hjälp i tre steg för nya besökare (knappen Hjälp)
 js/ui/forget.js       knappen Glöm mina inställningar i Inställningar: tar bort allt sidan sparat i webbläsaren (#4244)
 js/ui/teacher.js      "För lärare" under Mer: lektioner, utskrift, quiz, jakt och knapp för presentationsläget (#1315)
+js/ui/nowrap.js       håller årtals- och årskursspann på samma rad (#5346)
 js/url-state.js       adressformatet för delbara länkar och Bakåt/Framåt (#501, #64)
 js/search-index.js    sökningens index och matchning (#570)
 js/theme-lines.js    ett temas linjer: themeRouteIds(routes, eventIds) ger id:n på de synliga linjer vars route.event hör till temats händelser; inget nytt fält i data (#3465)

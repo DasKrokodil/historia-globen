@@ -107,6 +107,7 @@ js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla 
 js/animationer/skugga.js  scenen för Eratosthenes mätning: skuggan av en pinne på två platser (#4739)
 js/amnen-hemvy.js        provläget Ämnen (?prova=amnen, #5056): regler för hemvy, "något led", källrad, Sök på årtal och ämne, Spela ämne; testad i node
 js/amnen-start.js         lugn startbild i nya sidan (k1): klassen nya-start på body tills första tryck, tangent eller hjul; testad i node
+js/ui/bildvisare.js        kortets bild hel (contain) och tryck för att se den stor (#5401)
 js/ui/amnen-kort.js      provläget Ämnen (#5056): kopplar reglerna till Visste du?-kortet, Sök, Spela ämne och långt tryck
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
 js/amnen-ark.js          ämnesarket och ämnesraden (?prova=amnen, #5055): Välj ett ämne, platt Meny; hämtas bara med provläget
@@ -251,6 +252,7 @@ js/ui/resa-scen.js    spelsidans bilder och guiden Tick (#472)
 js/ui/resa-ljudfx.js  musik och effekter i spelet, gjorda med WebAudio (#472)
 js/ui/teacher.js      "För lärare" under Mer: lektioner, utskrift, quiz, jakt och knapp för presentationsläget; kortet är en dialog i stängregistret (#1315)
 js/ui/print-sheet.js  utskrift av en lektionstur: elevblad och lärarblad ur turens lärarfält (#738)
+js/ui/nowrap.js       håller årtals- och årskursspann ("965–1225", "4–6") på samma rad (#5346)
 js/ui/uppdrag.js      elevuppdraget Samtidighetsjakten från För lärare, med knappen i faktarutan (#741)
 js/uppdrag-rules.js   jaktens regler: år, världsdel och vad som räknas, delas med testerna (#741)
 js/quiz-rules.js      quizets regler: frågor och säkert felaktiga svar, delas med testerna (#65)

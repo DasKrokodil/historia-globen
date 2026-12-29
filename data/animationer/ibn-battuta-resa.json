@@ -1,6 +1,6 @@
 {
   "schema": "historia-globen/animation-track@1",
-  "notes": "Ibn Battutas resor 1325–1354, timmar efter den 14 juni 1325. Vägen, orterna och åren är de i data/routes/ibn-battuta.json, som bygger på Wikipedias artiklar om Ibn Battuta och Rihla (öppnade igen 2026-12-24) och S. Lees översättning från 1829. Åren är ungefärliga: Rihlas egna datum går inte ihop, och raderna följer den tidigare kronologin (avresa från Mecka 1328). Mellan två kända år går resan i jämn fart. Kilwa ligger 1330, som i Wikipedia; andra artiklar har 1331. Från Astrachan till Konstantinopel och tillbaka anger källan ingen väg, så linjen är rak. doubt: från Samudra Pasai på Sumatra till Quanzhou och tillbaka. Wikipedia skriver att vissa forskare ifrågasätter om han var i Kina. Sanaa och Bolghar är utelämnade, eftersom besöken där är tvivelaktiga. Rundresan i Anatolien är också ifrågasatt, men historiker tror att han var i flera av städerna, i en annan ordning. Den omtvistade delen österut (Konya–Erzurum) är inte ritad, så linjen är heldragen där. Tiden på skärmen följer väglängden, inte åren: de flera åren i Delhi går på en halv sekund.",
+  "notes": "Ibn Battutas resor 1325–1354, timmar efter den 14 juni 1325. Vägen, orterna och åren är de i data/routes/ibn-battuta.json, som bygger på Wikipedias artiklar om Ibn Battuta och Rihla (öppnade igen 2026-12-24) och S. Lees översättning från 1829. Åren är ungefärliga: Rihlas egna datum går inte ihop, och raderna följer den tidigare kronologin (avresa från Mecka 1328). Mellan två kända år går resan i jämn fart. Kilwa ligger 1330, som i Wikipedia; andra artiklar har 1331. Från Astrachan till Konstantinopel och tillbaka anger källan ingen väg, så linjen är rak. doubt: från Samudra Pasai på Sumatra till Quanzhou och tillbaka. Wikipedia skriver att vissa forskare ifrågasätter om han var i Kina. Sanaa och Bolghar är utelämnade, eftersom besöken där är tvivelaktiga. Rundresan i Anatolien är också ifrågasatt, men historiker tror att han var i flera av städerna, i en annan ordning. Den omtvistade delen österut (Konya–Erzurum) är inte ritad, så linjen är heldragen där. Båten visas där den ritade linjen går över hav, räknat mot Natural Earths landyta (sea: första och sista raden). Källorna anger inte färdsätt för varje etapp, så båten är en illustration av sjövägen och påstår ingen fartygstyp. Tiden på skärmen följer väglängden, inte åren: de flera åren i Delhi går på en halv sekund.",
   "source": "wp-ibn-battuta",
   "start": "1325-06-14T00:00Z",
   "dates": "year",
@@ -8,6 +8,8 @@
   "doubt": [[104, 139]],
   "columns": ["figure", "hour", "lat", "lon"],
   "figures": ["walker"],
+  "sea": [[44, 67], [71, 72], [83, 95], [98, 120], [123, 155]],
+  "seaFigure": "sailboat",
   "places": [
     {"row": 0, "name": {"sv": "Tanger", "en": "Tangier", "de": "Tanger", "es": "Tánger", "fr": "Tanger"}, "side": "west", "dy": -24},
     {"row": 34, "name": {"sv": "Mecka", "en": "Mecca", "de": "Mekka", "es": "La Meca", "fr": "La Mecque"}, "side": "west", "dy": 20, "reveal": "reached"},
