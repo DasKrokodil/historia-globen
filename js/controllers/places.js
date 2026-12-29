@@ -267,7 +267,12 @@ export function createPlaces(app) {
     const p = at(ll);
     return p ? t(p.name) : null;
   };
-  const api = { allowed, ensure, loadVisible, tap, canTapAt, etikettAt, showInFlat, openStep, closeStep, markStep, lineStep, follow, centre, rutaKlar: () => rutaKlar?.(), cards: () => cards };
+  /** Knappen "Följ X" i raden Länder och landskap här (#5409): öppnar platsrutan för mitten av vyn med fokus tillbaka på `opener`, aldrig Följ direkt. */
+  async function openFor(place, opener) {
+    if (!app.visaPlatsruta) await ruta; // rutan laddas sist i main.js
+    if (!app.visaPlatsruta?.(centre(), null, null, 'mouse', opener)) follow(place); // utan ruta (kunde inte laddas) som förut
+  }
+  const api = { allowed, openFor, ensure, loadVisible, tap, canTapAt, etikettAt, showInFlat, openStep, closeStep, markStep, lineStep, follow, centre, rutaKlar: () => rutaKlar?.(), cards: () => cards };
   // Raden "Länder och landskap här" (#1954): upptäckten på kartan, med knappar som följer platsen direkt
   if (typeof document !== 'undefined') createPlacesHere({ ...app, places: api }); // provet kör controllern utan webbläsare
   return api;
