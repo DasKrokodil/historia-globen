@@ -1182,6 +1182,7 @@ export function setupYearJump(primaryTimeline, { button: primaryButton, pop, inp
     for (const b of pop.querySelectorAll('.jump-era-btn')) b.setAttribute('aria-pressed', String(b.dataset.era === era));
   };
   const close = () => { clearResult(); showNote(''); pop.hidden = true; button.setAttribute('aria-expanded', 'false'); };
+  pop.querySelector('.jump-x')?.addEventListener('click', () => { close(); button.focus(); }); // kryss (#5341, stängregeln #3495)
   const open = () => {
     setEra('ce'); input.value = ''; showError(''); clearResult();
     pop.hidden = false; button.setAttribute('aria-expanded', 'true');
