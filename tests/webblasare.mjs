@@ -51,7 +51,7 @@ import { list, urval, bredder, ALLTID } from './urval.mjs';
 import { skapaAbortWatch, ABORTED_FETCH, textifyConsoleErrors, tystaOfarligaSidfel } from './avbrutna-hamtningar.mjs';
 import { kontrast, blanda } from './farg-berakning.mjs';
 import { provaTraffytor } from './traffytor.mjs';
-import { oppnaMenyval, installeraMenyklick, sokKnapp } from './meny-hjalp.mjs';
+import { oppnaMenyval, installeraMenyklick, sokKnapp, oppnaSok } from './meny-hjalp.mjs';
 import { selectEventsForMonthDay, nearestEventsForMonthDay } from '../js/date-events.js';
 import { isVisibleReview } from '../js/model.js';
 
@@ -14877,6 +14877,77 @@ async function run(browser, vp) {
       } finally { await tctx.close(); }
       if (errs?.length) throw new Error(errs.join('; '));
     }
+  });
+  await check('Följ krig (#5345): etiketterna på tidslinjen är minst 12 px och ingen skrivs över en annan', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 1280, height: 800 });
+    try {
+      await tp.goto(BASE);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(2000);
+      await oppnaSok(tp);
+      await tp.fill('#focus-menu .focus-search', 'Perserkrigen');
+      await tp.locator('#focus-menu [data-key="war:perserkrigen"]').first().click();
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(1500);
+      const m = await tp.evaluate(() => {
+        const vis = q => [...document.querySelectorAll(q)].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+        const items = vis('.chap-label, .war-play .wp-item, .war-play .wp-finish, .next-pause').filter(e => !e.closest('.wp-item') || e.matches('.wp-item'));
+        const boxes = items.map(e => { const r = e.getBoundingClientRect(); return { n: e.className.toString(), t: e.textContent.trim().slice(0, 20), f: parseFloat(getComputedStyle(e).fontSize), r }; });
+        const over = [];
+        for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i].r, b = boxes[j].r;
+          if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) over.push(`${boxes[i].t} × ${boxes[j].t}`);
+        }
+        return { n: boxes.length, liten: boxes.filter(b => b.f < 12).map(b => `${b.t} ${b.f}px`), over, kapitel: boxes.filter(b => b.n.includes('chap-label')).length, finish: !!vis('.war-play .wp-finish').length };
+      });
+      if (m.kapitel < 2 || !m.finish) throw new Error(`etiketterna saknas (kapitel ${m.kapitel}, spela klart ${m.finish})`);
+      if (m.liten.length) throw new Error(`etiketter under 12 px: ${m.liten.join(', ')}`);
+      if (m.over.length) throw new Error(`etiketter som skrivs över varandra: ${m.over.join('; ')}`);
+      await tp.keyboard.press('Escape');
+    } finally { await tctx.close(); }
+    if (errs?.length) throw new Error(errs.join('; '));
+  });
+  await check('tidslinjens skalnotis (#5345): ligger ovanför tidsraden inom skärmen och är borta efter tre sekunder', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    for (const [width, height] of [[360, 740], [400, 800]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(`${BASE}#y=1497`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(2500);
+        await tp.locator('#track').focus();
+        for (let i = 0; i < 40 && await tp.locator('#timeline-scale-note').isHidden(); i++) { await tp.keyboard.press('ArrowRight'); await tp.waitForTimeout(60); }
+        const m = await tp.evaluate(() => {
+          const n = document.getElementById('timeline-scale-note'), r = n.getBoundingClientRect(), tb = document.querySelector('.timebar').getBoundingClientRect();
+          return { vis: !n.hidden, text: n.textContent.length, top: r.top, bottom: r.bottom, left: r.left, right: r.right, vw: innerWidth, tbTop: tb.top, font: parseFloat(getComputedStyle(n).fontSize) };
+        });
+        if (!m.vis || !m.text) throw new Error(`${width}×${height}: skalnotisen visades inte`);
+        if (m.top < 0 || m.left < 0 || m.right > m.vw) throw new Error(`${width}×${height}: notisen ligger utanför skärmen (${JSON.stringify(m)})`);
+        if (m.bottom > m.tbTop + 1) throw new Error(`${width}×${height}: notisen ligger inte ovanför tidsraden (${m.bottom} mot ${m.tbTop})`);
+        if (m.font < 12) throw new Error(`${width}×${height}: notisen är ${m.font} px`);
+        await tp.waitForFunction(() => document.getElementById('timeline-scale-note').hidden, null, { timeout: 4500 }); // borta efter tre sekunder
+      } finally { await tctx.close(); }
+      if (errs?.length) throw new Error(errs.join('; '));
+    }
+  });
+  await check('tidslinjens resemarkörer (#5345): osynlig träffyta på minst 44 px', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
+    try {
+      await tp.goto(`${BASE}#y=1500&l=routes`);
+      await tp.reload();
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(2500);
+      const m = await tp.evaluate(() => {
+        const marks = [...document.querySelectorAll('.troute')];
+        const zones = [...document.querySelectorAll('.tz')].map(z => z.getBoundingClientRect());
+        return { n: marks.length, utanYta: marks.filter(mk => { const b = mk.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2; return !zones.some(z => z.width >= 43.5 && z.height >= 43.5 && cx >= z.left && cx <= z.right && cy >= z.top && cy <= z.bottom); }).length };
+      });
+      if (!m.n) throw new Error('inga resemarkörer på tidslinjen med lagret Resor');
+      if (m.utanYta) throw new Error(`${m.utanYta} av ${m.n} resemarkörer saknar träffyta på 44 × 44 px`);
+    } finally { await tctx.close(); }
+    if (errs?.length) throw new Error(errs.join('; '));
   });
   await check('följfältet med Mer öppet på telefon (#5327): en primär knapp, jämna par på minst 44 px, Lämna Följ avskilt, hela titeln som etikett och Mer som växlare', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
