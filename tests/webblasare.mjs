@@ -29794,6 +29794,30 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await stangSida(tctx); }
   });
+  await check('Kom igång och Dela i Meny (#5350 g): synliga med 44 px träffyta, Kom igång öppnar introduktionen, och Lager, Ämnen, Dagens citat och Bjud på en kaffe är fortfarande dolda', async () => {
+    const smal = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
+    try {
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); localStorage.setItem('hg-lang', 'sv'); } catch { /* utan lagring */ } });
+      await tp.goto(BASE);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForFunction(() => document.body.classList.contains('prova-amnen'), null, { timeout: T.load });
+      await tp.click('#more-toggle');
+      await tp.waitForSelector('#more-menu', { state: 'visible', timeout: T.step });
+      const m = await tp.evaluate(() => {
+        const mat = id => { const e = document.getElementById(id); const b = e?.getBoundingClientRect(); return { syns: !!b && b.width > 0 && b.height > 0, h: b?.height ?? 0, grupp: e?.closest('.menu-group')?.dataset.group ?? null }; };
+        return { intro: mat('btn-intro'), dela: mat('btn-share'), dolda: ['btn-layers', 'btn-themes', 'btn-quote', 'btn-support'].filter(id => mat(id).syns) };
+      });
+      if (!m.intro.syns || m.intro.h < 44) throw new Error(`Kom igång syns inte i Meny med 44 px: ${JSON.stringify(m.intro)}`);
+      if (!m.dela.syns || m.dela.h < 44) throw new Error(`Dela syns inte i Meny med 44 px: ${JSON.stringify(m.dela)}`);
+      if (m.intro.grupp !== 'about') throw new Error(`Kom igång ligger i gruppen ${m.intro.grupp}, ska ligga under Om`);
+      if (m.dela.grupp !== 'share') throw new Error(`Dela ligger i gruppen ${m.dela.grupp}, ska ligga under Dela`);
+      if (m.dolda.length) throw new Error(`ska fortfarande vara dolda: ${m.dolda.join(', ')}`);
+      await tp.click('#btn-intro');
+      await tp.waitForSelector('#intro', { state: 'visible', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await stangSida(tctx); }
+  });
   await check('Visste du?-kortet har ett kryss (#5350 h): minst 44 px, döljer kortet och fliken till nästa besök, spelknappen och Välj ett ämne ligger kvar', async () => {
     const smal = vp.width <= 760;
     const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
