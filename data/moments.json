@@ -3523,50 +3523,62 @@
         "snl-indonesias-historie",
         "snl-vietnams-historie",
         "snl-mosambiks-historie",
-        "wp-year-of-africa"
+        "wp-year-of-africa",
+        "wp-independence-day-philippines",
+        "wp-independence-day-pakistan",
+        "wp-independence-day-sri-lanka",
+        "wp-independence-day-nigeria",
+        "wp-1962-algerian-independence-referendum",
+        "wp-angolan-civil-war"
       ],
       "events": [
         "indonesiens-sjalvstandighet",
         "vietnams-sjalvstandighetsforklaring-1945",
+        "filippinernas-sjalvstandighet-1946",
+        "pakistans-sjalvstandighet-1947",
         "indiens-sjalvstandighet",
         "burmas-sjalvstandighet-1948",
+        "sri-lankas-sjalvstandighet-1948",
         "libyens-sjalvstandighet-1951",
         "ghanas-sjalvstandighet",
         "malayas-sjalvstandighet-1957",
         "afrikas-ar-1960",
         "cyperns-sjalvstandighet",
+        "nigerias-sjalvstandighet-1960",
         "samoa-blir-sjalvstandigt",
+        "algeriets-sjalvstandighet-1962",
         "jamaica-blir-sjalvstandigt",
         "kenyas-sjalvstandighet-1963",
         "malta-blir-sjalvstandigt",
         "fiji-blir-sjalvstandigt",
         "mocambiques-sjalvstandighet-1975",
         "papua-nya-guinea-blir-sjalvstandigt",
+        "angolas-sjalvstandighet-1975",
         "djibouti-blir-sjalvstandigt-1977",
         "saint-lucia-blir-sjalvstandigt-1979",
         "zimbabwes-sjalvstandighet-1980",
         "vanuatu-blir-sjalvstandigt"
       ],
       "caption": {
-        "sv": "Punkterna är ett urval av händelserna på Historia-globen, inte alla länder: Algeriet och Angola saknas till exempel. Året är när självständigheten började gälla; i Indonesien och Vietnam när den utropades. Där räknar källorna olika: Nederländerna lämnade över makten först 1949, och USA:s utrikesdepartement anger 1949 även för Vietnam, inom Franska unionen. Punkten i Kamerun står för de 17 länderna under Afrikas år 1960. Åren går olika fort.",
-        "en": "The dots are a selection of the events on Historia-globen, not every country: Algeria and Angola, for example, are missing. The year is when independence took effect; in Indonesia and Vietnam, when it was proclaimed. There, sources count differently: the Netherlands handed over power only in 1949, and the US State Department gives 1949 for Vietnam too, within the French Union. The dot in Cameroon stands for the 17 countries of the Year of Africa, 1960. The years pass at varying speed.",
-        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen, nicht alle Länder: Algerien und Angola etwa fehlen. Das Jahr nennt den Beginn der Unabhängigkeit, bei Indonesien und Vietnam ihre Ausrufung. Dort zählen die Quellen verschieden: Die Niederlande übergaben die Macht erst 1949, und das US-Außenministerium nennt auch für Vietnam 1949, innerhalb der Französischen Union. Der Punkt in Kamerun steht für die 17 Länder des Afrikanischen Jahres 1960. Die Jahre vergehen verschieden schnell.",
-        "es": "Los puntos son una selección de los acontecimientos de Historia-globen, no todos los países: faltan, por ejemplo, Argelia y Angola. El año es cuando la independencia entró en vigor; en Indonesia y Vietnam, cuando se proclamó. Ahí las fuentes difieren: los Países Bajos no entregaron el poder hasta 1949, y el Departamento de Estado de EE. UU. da 1949 también para Vietnam, dentro de la Unión Francesa. El punto de Camerún representa los 17 países del Año de África, 1960. Los años pasan a distinta velocidad.",
-        "fr": "Les points sont une sélection des événements de Historia-globen, pas tous les pays : l’Algérie et l’Angola, par exemple, manquent. L’année est celle de l’entrée en vigueur de l’indépendance ; en Indonésie et au Vietnam, celle de sa proclamation. Là, les sources divergent : les Pays-Bas n’ont cédé le pouvoir qu’en 1949, et le département d’État américain donne aussi 1949 pour le Vietnam, au sein de l’Union française. Le point au Cameroun représente les 17 pays de l’Année de l’Afrique, 1960. Les années défilent à vitesse variable."
+        "sv": "Punkterna är ett urval av händelserna på Historia-globen, inte alla länder: Tunisien och Marocko saknas till exempel. Året är när självständigheten började gälla; i Indonesien och Vietnam när den utropades. Där räknar källorna olika: Nederländerna lämnade över makten först 1949, och USA:s utrikesdepartement anger 1949 även för Vietnam, inom Franska unionen. Punkten i Kamerun står för de 17 länderna under Afrikas år 1960. Åren går olika fort.",
+        "en": "The dots are a selection of the events on Historia-globen, not every country: Tunisia and Morocco, for example, are missing. The year is when independence took effect; in Indonesia and Vietnam, when it was proclaimed. There, sources count differently: the Netherlands handed over power only in 1949, and the US State Department gives 1949 for Vietnam too, within the French Union. The dot in Cameroon stands for the 17 countries of the Year of Africa, 1960. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen, nicht alle Länder: Tunesien und Marokko etwa fehlen. Das Jahr nennt den Beginn der Unabhängigkeit, bei Indonesien und Vietnam ihre Ausrufung. Dort zählen die Quellen verschieden: Die Niederlande übergaben die Macht erst 1949, und das US-Außenministerium nennt auch für Vietnam 1949, innerhalb der Französischen Union. Der Punkt in Kamerun steht für die 17 Länder des Afrikanischen Jahres 1960. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de los acontecimientos de Historia-globen, no todos los países: faltan, por ejemplo, Túnez y Marruecos. El año es cuando la independencia entró en vigor; en Indonesia y Vietnam, cuando se proclamó. Ahí las fuentes difieren: los Países Bajos no entregaron el poder hasta 1949, y el Departamento de Estado de EE. UU. da 1949 también para Vietnam, dentro de la Unión Francesa. El punto de Camerún representa los 17 países del Año de África, 1960. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection des événements de Historia-globen, pas tous les pays : la Tunisie et le Maroc, par exemple, manquent. L’année est celle de l’entrée en vigueur de l’indépendance ; en Indonésie et au Vietnam, celle de sa proclamation. Là, les sources divergent : les Pays-Bas n’ont cédé le pouvoir qu’en 1949, et le département d’État américain donne aussi 1949 pour le Vietnam, au sein de l’Union française. Le point au Cameroun représente les 17 pays de l’Année de l’Afrique, 1960. Les années défilent à vitesse variable."
       },
       "steps": [
         {
           "at": 0,
           "text": {
-            "sv": "1945 utropar Indonesien och Vietnam sin självständighet. 1947 delas Brittiska Indien i Indien och Pakistan.",
-            "en": "In 1945 Indonesia and Vietnam proclaim independence. In 1947 British India is divided into India and Pakistan.",
-            "de": "1945 rufen Indonesien und Vietnam die Unabhängigkeit aus. 1947 wird Britisch-Indien in Indien und Pakistan geteilt.",
-            "es": "En 1945 Indonesia y Vietnam proclaman la independencia. En 1947 la India británica se divide en India y Pakistán.",
-            "fr": "1945 : l’Indonésie et le Vietnam se proclament indépendants. 1947 : l’Inde britannique est divisée en deux."
+            "sv": "1945 utropar Indonesien och Vietnam sin självständighet. 1947 delas Brittiska Indien i Indien och Pakistan. 1946 blir Filippinerna självständigt, och 1948 Sri Lanka.",
+            "en": "In 1945 Indonesia and Vietnam proclaim independence. In 1947 British India is divided into India and Pakistan. In 1946 the Philippines become independent, and in 1948 Sri Lanka.",
+            "de": "1945 rufen Indonesien und Vietnam die Unabhängigkeit aus. 1947 wird Britisch-Indien in Indien und Pakistan geteilt. 1946 werden die Philippinen unabhängig, 1948 Sri Lanka.",
+            "es": "En 1945 Indonesia y Vietnam proclaman la independencia. En 1947 la India británica se divide en India y Pakistán. En 1946 Filipinas se independiza, y en 1948, Sri Lanka.",
+            "fr": "1945 : l’Indonésie et le Vietnam se proclament indépendants. 1947 : l’Inde britannique est divisée en deux. 1946 : les Philippines deviennent indépendantes, puis Sri Lanka en 1948."
           }
         },
         {
-          "at": 5500,
+          "at": 8600,
           "text": {
             "sv": "Libyen blir självständigt 1951, Ghana och Malaya 1957.",
             "en": "Libya becomes independent in 1951, Ghana and Malaya in 1957.",
@@ -3576,17 +3588,17 @@
           }
         },
         {
-          "at": 8950,
+          "at": 11900,
           "text": {
-            "sv": "1960 kallas Afrikas år: då blir Kamerun och de flesta franska kolonierna självständiga.",
-            "en": "1960 is called the Year of Africa: Cameroon and most French colonies become independent.",
-            "de": "1960 heißt Afrikanisches Jahr: Kamerun und die meisten französischen Kolonien werden unabhängig.",
-            "es": "1960 se llama el Año de África: se independizan Camerún y la mayoría de las colonias francesas.",
-            "fr": "1960, l’Année de l’Afrique : le Cameroun et la plupart des colonies françaises sont indépendants."
+            "sv": "1960 kallas Afrikas år: då blir Kamerun och de flesta franska kolonierna självständiga. Nigeria följer i oktober 1960 och Algeriet 1962.",
+            "en": "1960 is called the Year of Africa: Cameroon and most French colonies become independent. Nigeria follows in October 1960 and Algeria in 1962.",
+            "de": "1960 heißt Afrikanisches Jahr: Kamerun und die meisten französischen Kolonien werden unabhängig. Nigeria folgt im Oktober 1960, Algerien 1962.",
+            "es": "1960 se llama el Año de África: se independizan Camerún y la mayoría de las colonias francesas. Nigeria sigue en octubre de 1960 y Argelia en 1962.",
+            "fr": "1960, l’Année de l’Afrique : le Cameroun et la plupart des colonies françaises sont indépendants. Le Nigeria suit en octobre 1960, l’Algérie en 1962."
           }
         },
         {
-          "at": 13550,
+          "at": 18500,
           "text": {
             "sv": "Kenya, Malta och Fiji lämnar det brittiska imperiet.",
             "en": "Kenya, Malta and Fiji leave the British Empire.",
@@ -3596,17 +3608,17 @@
           }
         },
         {
-          "at": 17000,
+          "at": 21800,
           "text": {
-            "sv": "1975 blir Moçambique självständigt efter ett långt krig mot Portugal, och Papua Nya Guinea från Australien.",
-            "en": "In 1975 Mozambique becomes independent after a long war with Portugal, and Papua New Guinea from Australia.",
-            "de": "1975 wird Mosambik nach langem Krieg gegen Portugal unabhängig, Papua-Neuguinea von Australien.",
-            "es": "En 1975 Mozambique se independiza tras una larga guerra con Portugal, y Papúa Nueva Guinea, de Australia.",
-            "fr": "1975 : après une longue guerre, le Mozambique quitte le Portugal ; la Papouasie-Nouvelle-Guinée, l’Australie."
+            "sv": "1975 blir Moçambique självständigt efter ett långt krig mot Portugal, och Papua Nya Guinea från Australien. Angola blir självständigt i november.",
+            "en": "In 1975 Mozambique becomes independent after a long war with Portugal, and Papua New Guinea from Australia. Angola becomes independent in November.",
+            "de": "1975 wird Mosambik nach langem Krieg gegen Portugal unabhängig, Papua-Neuguinea von Australien. Angola wird im November unabhängig.",
+            "es": "En 1975 Mozambique se independiza tras una larga guerra con Portugal, y Papúa Nueva Guinea, de Australia. Angola se independiza en noviembre.",
+            "fr": "1975 : après une longue guerre, le Mozambique quitte le Portugal ; la Papouasie-Nouvelle-Guinée, l’Australie. L’Angola devient indépendant en novembre."
           }
         },
         {
-          "at": 22300,
+          "at": 26200,
           "text": {
             "sv": "Vägen gick genom förhandlingar, uppror och krig. FN räknar än i dag 17 områden som inte styr sig själva.",
             "en": "The way led through negotiations, uprisings and wars. The UN still counts 17 territories that do not govern themselves.",
@@ -3736,7 +3748,7 @@
       "event": "brasiliens-sjalvstandighet",
       "type": "animation",
       "scene": "serie",
-      "duration": 25000,
+      "duration": 29000,
       "replay": true,
       "review": "source-checked",
       "sources": [
@@ -3753,25 +3765,33 @@
         "cndh-chilpancingo-1813",
         "snl-brasils-historie",
         "snl-cubas-historie",
-        "herodote-kuba-1868"
+        "herodote-kuba-1868",
+        "wp-chilean-declaration-of-independence",
+        "wp-declaration-of-independence-of-the-mexican-empire",
+        "wp-bolivian-declaration-of-independence",
+        "wp-thirty-three-orientals"
       ],
       "events": [
         "haitis-sjalvstandighet",
         "paraguays-sjalvstandighet-1811",
         "venezuelas-sjalvstandighetsforklaring-1811",
         "argentinas-sjalvstandighet-1816",
+        "chiles-sjalvstandighetsforklaring-1818",
         "trujillo-forklarar-sig-sjalvstandigt-1820",
         "sjalvstandigheten-utropas-i-lima-1821",
         "freden-i-cordoba-1821",
+        "mexikos-sjalvstandighetsforklaring-1821",
         "brasiliens-sjalvstandighet",
+        "bolivias-sjalvstandighetsforklaring-1825",
+        "uruguays-sjalvstandighetsforklaring-1825",
         "ropet-i-yara-1868"
       ],
       "caption": {
-        "sv": "Punkterna är ett urval av händelserna på Historia-globen; bland andra Chile, Colombia och Centralamerika saknas. Året är när ett område förklarades självständigt från en kolonialmakt, inte när det blev fritt i praktiken. Källorna skiljer sig om Paraguay: 1811 eller, formellt, 1842. För Mexiko visas fördraget i Córdoba 1821; upprorsmän hade förklarat landet självständigt redan 1813. Venezuela hörde sedan till Colombia fram till 1830. Åren går olika fort.",
-        "en": "The dots are a selection of the events on Historia-globen; Chile, Colombia and Central America are among those missing. The year is when an area was declared independent from a colonial power, not when it became free in practice. Sources differ on Paraguay: 1811 or, formally, 1842. For Mexico the Treaty of Córdoba of 1821 is shown; rebels had declared independence as early as 1813. Venezuela was later part of Colombia until 1830. The years pass at varying speed.",
-        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen; unter anderem fehlen Chile, Kolumbien und Mittelamerika. Das Jahr nennt, wann ein Gebiet für unabhängig von einer Kolonialmacht erklärt wurde, nicht wann es tatsächlich frei war. Zu Paraguay weichen die Quellen ab: 1811 oder, förmlich, 1842. Für Mexiko ist der Vertrag von Córdoba von 1821 gezeigt; Aufständische hatten die Unabhängigkeit schon 1813 erklärt. Venezuela gehörte danach bis 1830 zu Kolumbien. Die Jahre vergehen verschieden schnell.",
-        "es": "Los puntos son una selección de los acontecimientos de Historia-globen; faltan, entre otros, Chile, Colombia y Centroamérica. El año es cuando un territorio fue declarado independiente de una potencia colonial, no cuando fue libre en la práctica. Las fuentes difieren sobre Paraguay: 1811 o, formalmente, 1842. Para México se muestra el Tratado de Córdoba, de 1821; los insurgentes ya habían declarado la independencia en 1813. Venezuela perteneció después a Colombia hasta 1830. Los años pasan a distinta velocidad.",
-        "fr": "Les points sont une sélection des événements de Historia-globen ; il manque entre autres le Chili, la Colombie et l’Amérique centrale. L’année est celle où un territoire a été déclaré indépendant d’une puissance coloniale, pas celle où il est devenu libre en pratique. Les sources divergent sur le Paraguay : 1811 ou, officiellement, 1842. Pour le Mexique, on montre le traité de Córdoba de 1821 ; des insurgés avaient déclaré l’indépendance dès 1813. Le Venezuela a ensuite fait partie de la Colombie jusqu’en 1830. Les années défilent à vitesse variable."
+        "sv": "Punkterna är ett urval av händelserna på Historia-globen; bland andra Colombia och Centralamerika saknas. Året är när ett område förklarades självständigt från en kolonialmakt, inte när det blev fritt i praktiken. Källorna skiljer sig om Paraguay: 1811 eller, formellt, 1842. För Mexiko visas både fördraget i Córdoba (24 augusti 1821) och självständighetsförklaringen i Mexico City (28 september 1821); upprorsmän hade förklarat landet självständigt redan 1813. Venezuela hörde sedan till Colombia fram till 1830. Åren går olika fort.",
+        "en": "The dots are a selection of the events on Historia-globen; Colombia and Central America are among those missing. The year is when an area was declared independent from a colonial power, not when it became free in practice. Sources differ on Paraguay: 1811 or, formally, 1842. For Mexico both the Treaty of Córdoba (24 August 1821) and the declaration of independence in Mexico City (28 September 1821) are shown; rebels had declared independence as early as 1813. Venezuela was later part of Colombia until 1830. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen; unter anderem fehlen Kolumbien und Mittelamerika. Das Jahr nennt, wann ein Gebiet für unabhängig von einer Kolonialmacht erklärt wurde, nicht wann es tatsächlich frei war. Zu Paraguay weichen die Quellen ab: 1811 oder, förmlich, 1842. Für Mexiko sind sowohl der Vertrag von Córdoba (24. August 1821) als auch die Unabhängigkeitserklärung in Mexiko-Stadt (28. September 1821) gezeigt; Aufständische hatten die Unabhängigkeit schon 1813 erklärt. Venezuela gehörte danach bis 1830 zu Kolumbien. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de los acontecimientos de Historia-globen; faltan, entre otros, Colombia y Centroamérica. El año es cuando un territorio fue declarado independiente de una potencia colonial, no cuando fue libre en la práctica. Las fuentes difieren sobre Paraguay: 1811 o, formalmente, 1842. Para México se muestran tanto el Tratado de Córdoba (24 de agosto de 1821) como la declaración de independencia en Ciudad de México (28 de septiembre de 1821); los insurgentes ya habían declarado la independencia en 1813. Venezuela perteneció después a Colombia hasta 1830. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection des événements de Historia-globen ; il manque entre autres la Colombie et l’Amérique centrale. L’année est celle où un territoire a été déclaré indépendant d’une puissance coloniale, pas celle où il est devenu libre en pratique. Les sources divergent sur le Paraguay : 1811 ou, officiellement, 1842. Pour le Mexique, on montre à la fois le traité de Córdoba (24 août 1821) et la déclaration d’indépendance à Mexico (28 septembre 1821) ; des insurgés avaient déclaré l’indépendance dès 1813. Le Venezuela a ensuite fait partie de la Colombie jusqu’en 1830. Les années défilent à vitesse variable."
       },
       "steps": [
         {
@@ -3795,7 +3815,17 @@
           }
         },
         {
-          "at": 8100,
+          "at": 7900,
+          "text": {
+            "sv": "Argentina förklarar sig självständigt 1816 och Chile 1818.",
+            "en": "Argentina declares independence in 1816 and Chile in 1818.",
+            "de": "Argentinien erklärt 1816 die Unabhängigkeit, Chile 1818.",
+            "es": "Argentina declara su independencia en 1816 y Chile en 1818.",
+            "fr": "L’Argentine déclare son indépendance en 1816, le Chili en 1818."
+          }
+        },
+        {
+          "at": 9900,
           "text": {
             "sv": "I Peru utropas självständigheten i Trujillo 1820 och i Lima 1821. Kriget avgörs 1824.",
             "en": "In Peru, independence is proclaimed in Trujillo in 1820 and Lima in 1821. War is decided in 1824.",
@@ -3805,7 +3835,17 @@
           }
         },
         {
-          "at": 13300,
+          "at": 15100,
+          "text": {
+            "sv": "I Mexiko utropas självständigheten i Mexico City i september 1821, en månad efter fördraget i Córdoba.",
+            "en": "In Mexico independence is proclaimed in Mexico City in September 1821, a month after the Treaty of Córdoba.",
+            "de": "In Mexiko wird die Unabhängigkeit im September 1821 in Mexiko-Stadt ausgerufen, einen Monat nach dem Vertrag von Córdoba.",
+            "es": "En México la independencia se proclama en Ciudad de México en septiembre de 1821, un mes después del Tratado de Córdoba.",
+            "fr": "Au Mexique, l’indépendance est proclamée à Mexico en septembre 1821, un mois après le traité de Córdoba."
+          }
+        },
+        {
+          "at": 16900,
           "text": {
             "sv": "1822 förklarar prins Pedro Brasilien självständigt från Portugal.",
             "en": "1822: Prince Pedro declares Brazil independent from Portugal.",
@@ -3815,7 +3855,17 @@
           }
         },
         {
-          "at": 16800,
+          "at": 18700,
+          "text": {
+            "sv": "1825 förklarar sig Bolivia och Uruguay självständiga.",
+            "en": "In 1825 Bolivia and Uruguay declare themselves independent.",
+            "de": "1825 erklären sich Bolivien und Uruguay für unabhängig.",
+            "es": "En 1825 Bolivia y Uruguay se declaran independientes.",
+            "fr": "En 1825, la Bolivie et l’Uruguay se déclarent indépendantes."
+          }
+        },
+        {
+          "at": 24000,
           "text": {
             "sv": "Kuba utropas som självständigt 1868, men förblir spanskt. På flera håll fortsatte krigen efter förklaringen. I Brasilien fanns slaveriet kvar till 1888.",
             "en": "Cuba is proclaimed independent in 1868 but remains Spanish. In several places war went on after the declaration. In Brazil slavery lasted until 1888.",
