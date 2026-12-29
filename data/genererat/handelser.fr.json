@@ -2985,6 +2985,7 @@
 "gatubelysning-i-shanghai-1882":{"place":{"fr":"Nanjing East Road, près du Bund, Shanghai, Chine"},"title":{"fr":"Des lampes à arc éclairent le Bund de Shanghai"},"note":{"title":{"fr":"À propos du lieu"}}},
 "gatubelysning-i-campos-1883":{"place":{"fr":"Campos dos Goytacazes, Rio de Janeiro, Brésil"},"title":{"fr":"Campos dos Goytacazes, au Brésil, reçoit l’éclairage électrique public"},"note":{"title":{"fr":"Les sources divergent"}}},
 "gatubelysning-i-san-jose-1884":{"place":{"fr":"San José, Costa Rica"},"title":{"fr":"San José, au Costa Rica, allume 25 lampes électriques publiques"},"note":{"title":{"fr":"À propos des affirmations de « première »"}}},
+"balmisexpeditionen-1803":{"place":{"fr":"La Corogne, Espagne (départ)"},"title":{"fr":"L’expédition Balmis quitte l’Espagne avec le vaccin contre la variole"},"note":{"title":{"fr":"Les sources divergent"}}},
 "white-australia-politiken":{"place":{"fr":"Toute l’Australie (législation sur l’immigration)"},"title":{"fr":"La politique de l’Australie blanche : loi de 1901, démantelée vers 1973"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-far-rostratt-1902":{"place":{"fr":"Toute l’Australie (loi fédérale)"},"title":{"fr":"Les Australiennes obtiennent le droit de vote, mais pas les Aborigènes"}},
 "kiruna-grundas-1900":{"place":{"fr":"Kiruna, Suède"},"title":{"fr":"Fondation de Kiruna"},"note":{"title":{"fr":"À propos de la date"}}},
@@ -3907,6 +3908,7 @@
 "skylab-skjuts-upp-1973":{"place":{"fr":"Centre spatial Kennedy, Floride, États-Unis"},"title":{"fr":"Lancement de la station spatiale Skylab"}},
 "christkindl-postkontor-1950":{"place":{"fr":"Christkindl, à Steyr, Autriche"},"title":{"fr":"Le Christkind a son propre bureau de poste"},"note":{"title":{"fr":"Qui a inventé le Christkind ?"}}},
 "wien-varnar-for-krampus-1953":{"place":{"fr":"Vienne, Autriche"},"title":{"fr":"Vienne met les parents en garde contre Krampus"},"note":{"title":{"fr":"De quand date Krampus ?"}}},
+"salks-poliovaccin-provas-pa-barn-i-pittsburgh":{"place":{"fr":"Pittsburgh, Pennsylvanie, États-Unis"},"title":{"fr":"Le vaccin antipoliomyélitique de Salk est testé sur des personnes à Pittsburgh"},"note":{"title":{"fr":"Les sources divergent"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
 "uluru-aterlamnas-1985":{"place":{"fr":"Uluru–Kata Tjuta, Territoire du Nord"},"title":{"fr":"Uluru est restitué aux Anangu"},"note":{"title":{"fr":"Les sources divergent"}}},
 "glasnost-i-sovjetunionen":{"place":{"fr":"Union soviétique (Moscou)"},"title":{"fr":"Glasnost : l’Union soviétique devient plus ouverte"},"note":{"title":{"fr":"Usage de l’histoire en Union soviétique"}}},
@@ -4382,5 +4384,7 @@
 "seollal-blir-helg-igen-1989":{"place":{"fr":"Séoul, Corée du Sud"},"title":{"fr":"Seollal redevient une grande fête en Corée du Sud"},"note":{"title":{"fr":"Un jour férié dès 1985"}}},
 "vodun-helgdag-i-benin-1996":{"place":{"fr":"Ouidah, Bénin"},"title":{"fr":"Le Bénin crée un jour férié pour le vodoun"},"note":{"title":{"fr":"Les sources divergent sur l’année"}}},
 "dia-de-los-muertos-unesco-2003":{"place":{"fr":"Mexique"},"title":{"fr":"L’UNESCO distingue le jour des Morts au Mexique"},"note":{"title":{"fr":"Les chercheurs sont en désaccord sur l’origine"}}},
-"sigd-nationell-helgdag-2008":{"place":{"fr":"Jérusalem"},"title":{"fr":"Le Sigd devient fête nationale en Israël"},"note":{"title":{"fr":"Plusieurs récits sur l’origine"}}}
+"sigd-nationell-helgdag-2008":{"place":{"fr":"Jérusalem"},"title":{"fr":"Le Sigd devient fête nationale en Israël"},"note":{"title":{"fr":"Plusieurs récits sur l’origine"}}},
+"ebolavaccin-provas-i-guinea-2015":{"place":{"fr":"Conakry et Basse-Guinée, Guinée"},"title":{"fr":"Le vaccin contre Ebola rVSV-ZEBOV est testé en Guinée"},"note":{"title":{"fr":"À propos de l’essai"}}},
+"folkmordet-i-srebrenica":{"place":{"fr":"Srebrenica et Potočari, Bosnie-Herzégovine"},"title":{"fr":"Le génocide de Srebrenica"},"note":{"title":{"fr":"Les sources divergent"}}}
 }}

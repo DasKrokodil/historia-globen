@@ -2985,6 +2985,7 @@
 "gatubelysning-i-shanghai-1882":{"place":{"es":"Nanjing East Road, junto al Bund, Shanghái, China"},"title":{"es":"Lámparas de arco iluminan el Bund de Shanghái"},"note":{"title":{"es":"Sobre el lugar"}}},
 "gatubelysning-i-campos-1883":{"place":{"es":"Campos dos Goytacazes, Río de Janeiro, Brasil"},"title":{"es":"Campos dos Goytacazes, en Brasil, recibe alumbrado eléctrico público"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "gatubelysning-i-san-jose-1884":{"place":{"es":"San José, Costa Rica"},"title":{"es":"San José de Costa Rica enciende 25 lámparas eléctricas públicas"},"note":{"title":{"es":"Sobre las afirmaciones de «primera»"}}},
+"balmisexpeditionen-1803":{"place":{"es":"A Coruña, España (salida)"},"title":{"es":"La expedición Balmis parte de España con la vacuna de la viruela"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "white-australia-politiken":{"place":{"es":"Toda Australia (legislación de inmigración)"},"title":{"es":"La política de la Australia Blanca: ley de 1901, desmantelada hacia 1973"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-far-rostratt-1902":{"place":{"es":"Toda Australia (ley federal)"},"title":{"es":"Las australianas logran el voto, pero los aborígenes quedan excluidos"}},
 "kiruna-grundas-1900":{"place":{"es":"Kiruna, Suecia"},"title":{"es":"Se funda Kiruna"},"note":{"title":{"es":"Sobre la fecha"}}},
@@ -3907,6 +3908,7 @@
 "skylab-skjuts-upp-1973":{"place":{"es":"Centro Espacial Kennedy, Florida, Estados Unidos"},"title":{"es":"Se lanza la estación espacial Skylab"}},
 "christkindl-postkontor-1950":{"place":{"es":"Christkindl, en Steyr, Austria"},"title":{"es":"El Christkind tiene su propia oficina de correos"},"note":{"title":{"es":"¿Quién inventó el Christkind?"}}},
 "wien-varnar-for-krampus-1953":{"place":{"es":"Viena, Austria"},"title":{"es":"Viena advierte a los padres sobre Krampus"},"note":{"title":{"es":"¿Qué antigüedad tiene Krampus?"}}},
+"salks-poliovaccin-provas-pa-barn-i-pittsburgh":{"place":{"es":"Pittsburgh, Pensilvania, EE. UU."},"title":{"es":"La vacuna de Salk contra la polio se prueba en personas en Pittsburgh"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"es":"Cusco y Machu Picchu, región del Cusco"},"title":{"es":"Cusco y Machu Picchu son declarados Patrimonio Mundial"}},
 "uluru-aterlamnas-1985":{"place":{"es":"Uluru–Kata Tjuta, Territorio del Norte"},"title":{"es":"Uluru se devuelve a los anangu"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "glasnost-i-sovjetunionen":{"place":{"es":"Unión Soviética (Moscú)"},"title":{"es":"Glásnost: la Unión Soviética se vuelve más abierta"},"note":{"title":{"es":"Uso de la historia en la Unión Soviética"}}},
@@ -4382,5 +4384,7 @@
 "seollal-blir-helg-igen-1989":{"place":{"es":"Seúl, Corea del Sur"},"title":{"es":"Seollal vuelve a ser una gran fiesta en Corea del Sur"},"note":{"title":{"es":"Un día libre ya en 1985"}}},
 "vodun-helgdag-i-benin-1996":{"place":{"es":"Uidá, Benín"},"title":{"es":"Benín crea un día festivo para el vodún"},"note":{"title":{"es":"Las fuentes difieren sobre el año"}}},
 "dia-de-los-muertos-unesco-2003":{"place":{"es":"México"},"title":{"es":"La Unesco reconoce el Día de los Muertos en México"},"note":{"title":{"es":"Los investigadores discrepan sobre el origen"}}},
-"sigd-nationell-helgdag-2008":{"place":{"es":"Jerusalén"},"title":{"es":"El Sigd pasa a ser fiesta nacional en Israel"},"note":{"title":{"es":"Varios relatos sobre el origen"}}}
+"sigd-nationell-helgdag-2008":{"place":{"es":"Jerusalén"},"title":{"es":"El Sigd pasa a ser fiesta nacional en Israel"},"note":{"title":{"es":"Varios relatos sobre el origen"}}},
+"ebolavaccin-provas-i-guinea-2015":{"place":{"es":"Conakri y Baja Guinea, Guinea"},"title":{"es":"La vacuna contra el ébola rVSV-ZEBOV se prueba en Guinea"},"note":{"title":{"es":"Sobre el ensayo"}}},
+"folkmordet-i-srebrenica":{"place":{"es":"Srebrenica y Potočari, Bosnia y Herzegovina"},"title":{"es":"El genocidio de Srebrenica"},"note":{"title":{"es":"Las fuentes difieren"}}}
 }}

@@ -2985,6 +2985,7 @@
 "gatubelysning-i-shanghai-1882":{"place":{"de":"Nanjing East Road am Bund, Shanghai, China"},"title":{"de":"Bogenlampen beleuchten den Bund in Shanghai"},"note":{"title":{"de":"Zum Ort"}}},
 "gatubelysning-i-campos-1883":{"place":{"de":"Campos dos Goytacazes, Rio de Janeiro, Brasilien"},"title":{"de":"Campos dos Goytacazes in Brasilien erhält elektrische Straßenbeleuchtung"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "gatubelysning-i-san-jose-1884":{"place":{"de":"San José, Costa Rica"},"title":{"de":"San José in Costa Rica schaltet 25 elektrische Straßenlampen ein"},"note":{"title":{"de":"Zu „Erste“-Angaben"}}},
+"balmisexpeditionen-1803":{"place":{"de":"A Coruña, Spanien (Abfahrt)"},"title":{"de":"Die Balmis-Expedition verlässt Spanien mit Pockenimpfstoff"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "white-australia-politiken":{"place":{"de":"Ganz Australien (Einwanderungsrecht)"},"title":{"de":"Die White-Australia-Politik: Gesetz 1901, Abbau bis 1973"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "kvinnor-far-rostratt-1902":{"place":{"de":"Ganz Australien (Bundesgesetz)"},"title":{"de":"Australische Frauen erhalten das Wahlrecht, die Aborigines nicht"}},
 "kiruna-grundas-1900":{"place":{"de":"Kiruna, Schweden"},"title":{"de":"Kiruna wird gegründet"},"note":{"title":{"de":"Zum Datum"}}},
@@ -3907,6 +3908,7 @@
 "skylab-skjuts-upp-1973":{"place":{"de":"Kennedy Space Center, Florida, USA"},"title":{"de":"Die Raumstation Skylab wird gestartet"}},
 "christkindl-postkontor-1950":{"place":{"de":"Christkindl in Steyr, Österreich"},"title":{"de":"Das Christkind bekommt ein eigenes Postamt"},"note":{"title":{"de":"Wer hat das Christkind erfunden?"}}},
 "wien-varnar-for-krampus-1953":{"place":{"de":"Wien, Österreich"},"title":{"de":"Wien warnt Eltern vor dem Krampus"},"note":{"title":{"de":"Wie alt ist der Krampus?"}}},
+"salks-poliovaccin-provas-pa-barn-i-pittsburgh":{"place":{"de":"Pittsburgh, Pennsylvania, USA"},"title":{"de":"Salks Polioimpfstoff wird in Pittsburgh am Menschen getestet"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "glasnost-i-sovjetunionen":{"place":{"de":"Sowjetunion (Moskau)"},"title":{"de":"Glasnost: Die Sowjetunion wird offener"},"note":{"title":{"de":"Geschichtsgebrauch in der Sowjetunion"}}},
@@ -4382,5 +4384,7 @@
 "seollal-blir-helg-igen-1989":{"place":{"de":"Seoul, Südkorea"},"title":{"de":"Seollal wird in Südkorea wieder ein großer Feiertag"},"note":{"title":{"de":"Schon 1985 ein freier Tag"}}},
 "vodun-helgdag-i-benin-1996":{"place":{"de":"Ouidah, Benin"},"title":{"de":"Benin bekommt einen Feiertag für Vodún"},"note":{"title":{"de":"Die Quellen nennen verschiedene Jahre"}}},
 "dia-de-los-muertos-unesco-2003":{"place":{"de":"Mexiko"},"title":{"de":"Die UNESCO würdigt den Tag der Toten in Mexiko"},"note":{"title":{"de":"Die Forschung ist sich über den Ursprung uneinig"}}},
-"sigd-nationell-helgdag-2008":{"place":{"de":"Jerusalem"},"title":{"de":"Sigd wird nationaler Feiertag in Israel"},"note":{"title":{"de":"Mehrere Überlieferungen zum Ursprung"}}}
+"sigd-nationell-helgdag-2008":{"place":{"de":"Jerusalem"},"title":{"de":"Sigd wird nationaler Feiertag in Israel"},"note":{"title":{"de":"Mehrere Überlieferungen zum Ursprung"}}},
+"ebolavaccin-provas-i-guinea-2015":{"place":{"de":"Conakry und Basse-Guinée, Guinea"},"title":{"de":"Der Ebola-Impfstoff rVSV-ZEBOV wird in Guinea erprobt"},"note":{"title":{"de":"Zum Versuch"}}},
+"folkmordet-i-srebrenica":{"place":{"de":"Srebrenica und Potočari, Bosnien und Herzegowina"},"title":{"de":"Der Völkermord von Srebrenica"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}}
 }}
