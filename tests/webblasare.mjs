@@ -3843,6 +3843,28 @@ async function run(browser, vp) {
       return `${mitt.syns} etiketter och klungor, tryck på etikett: ${etikett ? 'ja' : 'ingen fri'}`;
     } finally { await tctx.close(); }
   });
+  // #4921: rutan Länder och landskap här täckte provlägets märkning ("Provläge: figurer · Stäng av") när en plats med kort var centrerad
+  await check('provlägets märkning täcks inte av rutan Länder och landskap här, och Stäng av går att trycka (#4921)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+      await tp.goto(`${BASE}?prova=figurer#y=1551&c=-12,-77,3&l=events`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('.prova-note .prova-off').waitFor({ state: 'visible', timeout: T.load });
+      await tp.waitForFunction(() => { const e = document.querySelector('.places-here'); return e && !e.hidden && e.getClientRects().length > 0; }, null, { timeout: T.load });
+      const r = await tp.evaluate(() => {
+        const box = e => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; };
+        const ph = box(document.querySelector('.places-here')), note = box(document.querySelector('.prova-note')), off = box(document.querySelector('.prova-note .prova-off'));
+        const rakar = (a, c) => a.l < c.r && c.l < a.r && a.t < c.b && c.t < a.b;
+        const mitt = { x: (off.l + off.r) / 2, y: (off.t + off.b) / 2 };
+        return { krock: rakar(ph, note), offKrock: rakar(ph, off), ovanpa: document.elementFromPoint(mitt.x, mitt.y)?.closest('.prova-off') !== null };
+      });
+      if (r.krock || r.offKrock) throw new Error(`rutan Länder och landskap här täcker provlägets märkning (${JSON.stringify(r)})`);
+      if (!r.ovanpa) throw new Error('Stäng av är täckt av något annat än sig självt');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return 'ingen överlappning';
+    } finally { await tctx.close(); }
+  });
   await check('Provläget 3D-figurer (?prova=figurer): skepp på belagd sjöfärd, Följ skeppet, inget utan parametern', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
