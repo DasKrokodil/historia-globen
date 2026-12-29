@@ -455,6 +455,7 @@
         "buala-dockanema-2010",
         "bundesregierung-herero-nama",
         "cartoonresearch-el-apostol-1917",
+        "cas-2026-bianfu-cave",
         "cenciarelli-fespaco-1969",
         "cgtn-daguanlou-1905",
         "china-org-cn-shenzhou-5",
@@ -1760,6 +1761,13 @@
       "license": "CC BY-NC-ND 4.0",
       "sourceIds": [
         "mcgovern-2017-vin-georgien"
+      ]
+    },
+    {
+      "license": "CC BY-NC-ND 4.0 (bara länkad källa för årtal och plats, ingen text kopierad)",
+      "sourceIds": [
+        "rao-2026-bianfu-denisovans",
+        "xing-2026-xujiayao-proteome"
       ]
     },
     {
@@ -9795,6 +9803,7 @@
         "wp-xinzheng",
         "wp-xiongnu",
         "wp-xochimilco",
+        "wp-xujiayao",
         "wp-xuzhou",
         "wp-ya-rubids",
         "wp-yaa-asantewaa",
@@ -9850,6 +9859,7 @@
         "wp-yuka-mammoth",
         "wp-yule-island",
         "wp-yungay",
+        "wp-yunnan",
         "wp-yurok-language",
         "wp-zabdiel-boylston",
         "wp-zabid",
