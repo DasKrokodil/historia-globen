@@ -2514,5 +2514,6 @@
   "amne.stod": "Stöd sidan",
   "amne.omradeMer": "Mer om {name}",
   "geo.recon.badge": "Rekonstruktion (modell)",
-  "geo.tour.picOpen": "öppna större bild"
+  "geo.tour.picOpen": "öppna större bild",
+  "focus.places.folj": "Följ"
 }

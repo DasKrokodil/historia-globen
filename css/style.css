@@ -701,6 +701,8 @@ body {
 }
 .focus-clear:hover { background: var(--night-2); border-color: var(--brass); }
 @media (max-width: 760px) { .focus-clear { min-height: 44px; } }
+/* Etikett "Följ" först på en landsträff i Sök (#5275): en etikett, inte en knapp; dämpad stil med ram, ingen egen tryckyta (klicket går till raden) */
+.focus-item .focus-folj { flex: none; pointer-events: none; padding: 1px 7px; border: 1px solid var(--control-line); border-radius: 999px; color: var(--parchment); font: 500 12px/1.4 var(--f-body); }
 .focus-item .focus-name { flex: 1 1 0; min-width: 0; overflow-wrap: break-word; } /* långa namn bryts inom raden, inte under färgen */
 .focus-also { color: var(--brass); }
 .focus-note { max-width: 320px; } /* förklaring under rubrikerna i Fokus (#138) */
