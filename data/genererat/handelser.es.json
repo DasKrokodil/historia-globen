@@ -1709,6 +1709,7 @@
 "magnus-erikssons-landslag-1350":{"place":{"es":"Suecia"},"title":{"es":"Suecia recibe una ley común para el reino"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "goharshadmosken-i-mashhad-1418":{"place":{"es":"Santuario del imán Reza, Mashhad, Irán"},"title":{"es":"La emperatriz Goharshad empieza a construir una mezquita en Mashhad"}},
 "katarinaklostret-byggs":{"place":{"es":"Monasterio de Santa Catalina, Sinaí, Egipto"},"title":{"es":"El emperador Justiniano manda construir el monasterio de Santa Catalina"}},
+"tucume-regionalt-centrum":{"place":{"es":"Túcume, Lambayeque, Perú"},"title":{"es":"Túcume es un centro regional"},"note":{"title":{"es":"Sobre la fecha"}}},
 "jokkmokks-marknad-1605":{"place":{"es":"Jokkmokk, Suecia"},"title":{"es":"Comienza el mercado de invierno de Jokkmokk"},"note":{"title":{"es":"Sobre el año"}}},
 "nasafjall-silvergruva-1635":{"place":{"es":"Nasafjäll, municipio de Arjeplog, Suecia"},"title":{"es":"La mina de plata de Nasafjäll está en funcionamiento"},"note":{"title":{"es":"Solo un artículo"}}},
 "boras-far-stadsprivilegier":{"place":{"es":"Borås, Västergötland, Suecia"},"title":{"es":"Borås recibe privilegios de ciudad"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -2380,6 +2381,10 @@
 "aoba-slott-i-sendai-1601":{"place":{"es":"Sendai, prefectura de Miyagi, Japón"},"title":{"es":"Date Masamune empieza su castillo en Sendai"}},
 "fort-provintia-1653":{"place":{"es":"Fuerte Provintia (torre Chihkan), Tainan, Taiwán"},"title":{"es":"Los holandeses construyen el Fuerte Provintia en Taiwán"}},
 "konfuciustemplet-i-tainan-1665":{"place":{"es":"Templo de Confucio, Tainan, Taiwán"},"title":{"es":"Se construyen el primer templo de Confucio y la primera academia de Taiwán"}},
+"belem-grundas-1616":{"place":{"es":"Belém, Pará, Brasil"},"title":{"es":"Se funda Belém"},"note":{"title":{"es":"Solo un artículo"}}},
+"port-au-prince-grundas-1749":{"place":{"es":"Puerto Príncipe, Haití"},"title":{"es":"Se funda Puerto Príncipe"},"note":{"title":{"es":"Solo un artículo"}}},
+"san-luis-potosi-grundas-1592":{"place":{"es":"San Luis Potosí, México"},"title":{"es":"Se funda San Luis Potosí"},"note":{"title":{"es":"Solo un artículo"}}},
+"nederlanderna-erovrar-paramaribo-1667":{"place":{"es":"Paramaribo, Surinam"},"title":{"es":"Los neerlandeses conquistan Paramaribo"},"note":{"title":{"es":"Solo un artículo"}}},
 "grundlagen-i-cadiz":{"place":{"es":"Cádiz, España"},"title":{"es":"La Constitución de Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"es":"Lima"},"title":{"es":"Se proclama la independencia del Perú"}},
 "forsta-opiumkriget":{"place":{"es":"La costa de China desde el río de las Perlas hasta el Yangtze (comenzó en Kowloon, en el actual Hong Kong)"},"title":{"es":"La primera guerra del Opio"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -3568,6 +3573,7 @@
 "koshien-oppnar-1924":{"place":{"es":"Kōshien, Nishinomiya, prefectura de Hyōgo, Japón"},"title":{"es":"El mayor estadio de Asia abre para el béisbol escolar"}},
 "kvinnor-vid-tohoku-universitet-1913":{"place":{"es":"Sendai, prefectura de Miyagi, Japón"},"title":{"es":"La universidad de Sendai admite a las primeras universitarias de Japón"}},
 "abidjan-blir-huvudstad-1934":{"place":{"es":"Abiyán, Costa de Marfil"},"title":{"es":"Abiyán pasa a ser la capital de la colonia de Costa de Marfil"}},
+"olympiska-spelen-i-st-louis-1904":{"place":{"es":"Forest Park, San Luis, Misuri, EE. UU."},"title":{"es":"Se celebran en San Luis los Juegos Olímpicos de verano"},"note":{"title":{"es":"El lugar es la ciudad"}}},
 "kvinnor-rostar-1946":{"place":{"es":"Todo Japón (elecciones a la Dieta en todo el país)"},"title":{"es":"Las japonesas votan por primera vez"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "japans-konstitution-1947":{"place":{"es":"Todo Japón (la constitución rige en todo el país)"},"title":{"es":"Entra en vigor la nueva constitución de Japón"}},
 "snowy-mountains-scheme-bors":{"place":{"es":"Adaminaby, Nueva Gales del Sur (obras en las Snowy Mountains)"},"title":{"es":"Comienza el Snowy Mountains Scheme"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -4026,6 +4032,7 @@
 "camp-david-avtalen-1978":{"place":{"es":"Casa Blanca, Washington D. C., EE. UU."},"title":{"es":"Egipto e Israel llegan a un acuerdo en Camp David"},"note":{"title":{"es":"La cuestión palestina"}}},
 "medelhavsspelen-i-izmir-1971":{"place":{"es":"Esmirna, Turquía"},"title":{"es":"Quince países se reúnen en los Juegos Mediterráneos de Esmirna"}},
 "universitetet-i-cape-coast-1962":{"place":{"es":"Cape Coast, Ghana"},"title":{"es":"Se crea en Cape Coast una universidad para los docentes de Ghana"}},
+"newfoundland-gar-med-i-kanada-1949":{"place":{"es":"Terranova, Canadá"},"title":{"es":"Terranova se une a Canadá"},"note":{"title":{"es":"El lugar es la ciudad"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"es":"Cusco y Machu Picchu, región del Cusco"},"title":{"es":"Cusco y Machu Picchu son declarados Patrimonio Mundial"}},
 "uluru-aterlamnas-1985":{"place":{"es":"Uluru–Kata Tjuta, Territorio del Norte"},"title":{"es":"Uluru se devuelve a los anangu"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "glasnost-i-sovjetunionen":{"place":{"es":"Unión Soviética (Moscú)"},"title":{"es":"Glásnost: la Unión Soviética se vuelve más abierta"},"note":{"title":{"es":"Uso de la historia en la Unión Soviética"}}},
@@ -4536,5 +4543,7 @@
 "ataturkdammen-1992":{"place":{"es":"Presa Atatürk, Éufrates, Turquía"},"title":{"es":"Entra en servicio la presa Atatürk, en el Éufrates"}},
 "expo-2005-i-aichi":{"place":{"es":"Parque de la Expo, al este de Nagoya, Aichi, Japón"},"title":{"es":"Abre la exposición universal de Aichi"}},
 "afrikanska-mastarna-elfenbenskusten-2024":{"place":{"es":"Estadio Alassane Ouattara, Abiyán, Costa de Marfil"},"title":{"es":"Costa de Marfil gana la Copa Africana en casa"}},
-"harar-varldsarv-2006":{"place":{"es":"Harar, Etiopía"},"title":{"es":"La ciudad vieja de Harar, Patrimonio de la Humanidad"}}
+"harar-varldsarv-2006":{"place":{"es":"Harar, Etiopía"},"title":{"es":"La ciudad vieja de Harar, Patrimonio de la Humanidad"}},
+"potosi-blir-varldsarv-1987":{"place":{"es":"Potosí, Bolivia"},"title":{"es":"Potosí es inscrita en la Lista del Patrimonio Mundial de la UNESCO"},"note":{"title":{"es":"Solo un artículo"}}},
+"orkanen-ivan-over-grenada-2004":{"place":{"es":"Granada"},"title":{"es":"El huracán Iván golpea Granada"},"note":{"title":{"es":"Las fuentes difieren"}}}
 }}

@@ -1709,6 +1709,7 @@
 "magnus-erikssons-landslag-1350":{"place":{"en":"Sweden"},"title":{"en":"Sweden gets a common law for the realm"},"note":{"title":{"en":"The sources differ"}}},
 "goharshadmosken-i-mashhad-1418":{"place":{"en":"Imam Reza Shrine, Mashhad, Iran"},"title":{"en":"Empress Goharshad begins building a mosque in Mashhad"}},
 "katarinaklostret-byggs":{"place":{"en":"Saint Catherine’s Monastery, Sinai, Egypt"},"title":{"en":"Emperor Justinian has Saint Catherine’s Monastery built"}},
+"tucume-regionalt-centrum":{"place":{"en":"Túcume, Lambayeque, Peru"},"title":{"en":"Túcume is a regional centre"},"note":{"title":{"en":"About the date"}}},
 "jokkmokks-marknad-1605":{"place":{"en":"Jokkmokk, Sweden"},"title":{"en":"The Jokkmokk winter market begins"},"note":{"title":{"en":"About the year"}}},
 "nasafjall-silvergruva-1635":{"place":{"en":"Nasafjäll, Arjeplog Municipality, Sweden"},"title":{"en":"The Nasafjäll silver mine is in operation"},"note":{"title":{"en":"Only one article"}}},
 "boras-far-stadsprivilegier":{"place":{"en":"Borås, Västergötland, Sweden"},"title":{"en":"Borås receives town privileges"},"note":{"title":{"en":"The sources differ"}}},
@@ -2380,6 +2381,10 @@
 "aoba-slott-i-sendai-1601":{"place":{"en":"Sendai, Miyagi Prefecture, Japan"},"title":{"en":"Date Masamune begins his castle at Sendai"}},
 "fort-provintia-1653":{"place":{"en":"Fort Provintia (Chihkan Tower), Tainan, Taiwan"},"title":{"en":"The Dutch build Fort Provintia on Taiwan"}},
 "konfuciustemplet-i-tainan-1665":{"place":{"en":"Confucian Temple, Tainan, Taiwan"},"title":{"en":"Taiwan’s first Confucian temple and academy are built"}},
+"belem-grundas-1616":{"place":{"en":"Belém, Pará, Brazil"},"title":{"en":"Belém is founded"},"note":{"title":{"en":"Only one article"}}},
+"port-au-prince-grundas-1749":{"place":{"en":"Port-au-Prince, Haiti"},"title":{"en":"Port-au-Prince is founded"},"note":{"title":{"en":"Only one article"}}},
+"san-luis-potosi-grundas-1592":{"place":{"en":"San Luis Potosí, Mexico"},"title":{"en":"San Luis Potosí is founded"},"note":{"title":{"en":"Only one article"}}},
+"nederlanderna-erovrar-paramaribo-1667":{"place":{"en":"Paramaribo, Suriname"},"title":{"en":"The Dutch conquer Paramaribo"},"note":{"title":{"en":"Only one article"}}},
 "grundlagen-i-cadiz":{"place":{"en":"Cádiz, Spain"},"title":{"en":"The Constitution of Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"en":"Lima"},"title":{"en":"Peru’s independence is proclaimed"}},
 "forsta-opiumkriget":{"place":{"en":"China’s coast from the Pearl River to the Yangtze (began at Kowloon, in present-day Hong Kong)"},"title":{"en":"First Opium War"},"note":{"title":{"en":"The sources differ"}}},
@@ -3568,6 +3573,7 @@
 "koshien-oppnar-1924":{"place":{"en":"Kōshien, Nishinomiya, Hyōgo Prefecture, Japan"},"title":{"en":"Asia’s largest stadium opens for school baseball"}},
 "kvinnor-vid-tohoku-universitet-1913":{"place":{"en":"Sendai, Miyagi Prefecture, Japan"},"title":{"en":"The university in Sendai admits Japan’s first women students"}},
 "abidjan-blir-huvudstad-1934":{"place":{"en":"Abidjan, Ivory Coast"},"title":{"en":"Abidjan becomes capital of the colony of Ivory Coast"}},
+"olympiska-spelen-i-st-louis-1904":{"place":{"en":"Forest Park, St. Louis, Missouri, USA"},"title":{"en":"The Summer Olympics are held in St. Louis"},"note":{"title":{"en":"The place is the city"}}},
 "kvinnor-rostar-1946":{"place":{"en":"All of Japan (a nationwide Diet election)"},"title":{"en":"Japanese women vote for the first time"},"note":{"title":{"en":"The sources differ"}}},
 "japans-konstitution-1947":{"place":{"en":"All of Japan (the constitution applies to the whole country)"},"title":{"en":"Japan’s new constitution takes effect"}},
 "snowy-mountains-scheme-bors":{"place":{"en":"Adaminaby, New South Wales (works in the Snowy Mountains)"},"title":{"en":"The Snowy Mountains Scheme gets under way"},"note":{"title":{"en":"The sources differ"}}},
@@ -4026,6 +4032,7 @@
 "camp-david-avtalen-1978":{"place":{"en":"White House, Washington, D.C., USA"},"title":{"en":"Egypt and Israel agree at Camp David"},"note":{"title":{"en":"The Palestinian question"}}},
 "medelhavsspelen-i-izmir-1971":{"place":{"en":"İzmir, Turkey"},"title":{"en":"Fifteen countries meet at the Mediterranean Games in İzmir"}},
 "universitetet-i-cape-coast-1962":{"place":{"en":"Cape Coast, Ghana"},"title":{"en":"A university for Ghana’s teachers opens in Cape Coast"}},
+"newfoundland-gar-med-i-kanada-1949":{"place":{"en":"Newfoundland, Canada"},"title":{"en":"Newfoundland joins Canada"},"note":{"title":{"en":"The place is the city"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"en":"Cusco and Machu Picchu, Cusco region"},"title":{"en":"Cusco and Machu Picchu become World Heritage Sites"}},
 "uluru-aterlamnas-1985":{"place":{"en":"Uluru–Kata Tjuta, Northern Territory"},"title":{"en":"Uluru is handed back to the Anangu"},"note":{"title":{"en":"The sources differ"}}},
 "glasnost-i-sovjetunionen":{"place":{"en":"Soviet Union (Moscow)"},"title":{"en":"Glasnost: the Soviet Union becomes more open"},"note":{"title":{"en":"History use in the Soviet Union"}}},
@@ -4536,5 +4543,7 @@
 "ataturkdammen-1992":{"place":{"en":"Atatürk Dam, Euphrates, Turkey"},"title":{"en":"The Atatürk Dam on the Euphrates goes into service"}},
 "expo-2005-i-aichi":{"place":{"en":"The Expo park east of Nagoya, Aichi, Japan"},"title":{"en":"The world’s fair opens in Aichi"}},
 "afrikanska-mastarna-elfenbenskusten-2024":{"place":{"en":"Alassane Ouattara Stadium, Abidjan, Ivory Coast"},"title":{"en":"Ivory Coast win the Africa Cup of Nations at home"}},
-"harar-varldsarv-2006":{"place":{"en":"Harar, Ethiopia"},"title":{"en":"The old city of Harar becomes a World Heritage Site"}}
+"harar-varldsarv-2006":{"place":{"en":"Harar, Ethiopia"},"title":{"en":"The old city of Harar becomes a World Heritage Site"}},
+"potosi-blir-varldsarv-1987":{"place":{"en":"Potosí, Bolivia"},"title":{"en":"Potosí is inscribed on the UNESCO World Heritage List"},"note":{"title":{"en":"Only one article"}}},
+"orkanen-ivan-over-grenada-2004":{"place":{"en":"Grenada"},"title":{"en":"Hurricane Ivan hits Grenada"},"note":{"title":{"en":"The sources differ"}}}
 }}
