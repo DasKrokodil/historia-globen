@@ -35452,6 +35452,47 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  await check('Lagerschema (#5341): i liggande läge lämnar ett händelsekort rubrikens knappar fria, och i Jordens läge täcker beskedet inte lägesväxeln (800 × 380, 400 × 800)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 800 × 380 och 400 × 800 px)';
+    const out = [];
+    for (const [w, h] of [[800, 380], [400, 800]]) {
+      const { tp, tctx, errs } = await touchPage({ width: w, height: h }, { isMobile: BROWSER !== 'firefox' });
+      try {
+        await tp.goto(`${BASE}?prova=amnen&k1=1&lang=sv#y=-2599`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(1500);
+        if (w > h) {
+          await tp.click('#btn-panel');
+          await tp.evaluate(() => document.querySelector('#event-list [data-id="cheopspyramiden"]').click());
+          await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(600);
+          const tackta = await tp.evaluate(() => ['btn-panel', 'btn-search', 'more-toggle'].filter(id => {
+            const e = document.getElementById(id), r = e.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            return !e.contains(t) || getComputedStyle(e).visibility === 'hidden';
+          }));
+          if (tackta.length) throw new Error(`${w}×${h}: händelsekortet täcker eller döljer ${tackta.join(', ')}`);
+          out.push(`${w}×${h}: knapparna fria med kortet öppet`);
+        } else {
+          await tp.click('#more-toggle');
+          await tp.click('#btn-earth-history');
+          await tp.locator('#mode-switch').waitFor({ state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(800);
+          await tp.evaluate(() => document.getElementById('btn-panel').click());
+          await tp.locator('.link-notice-card').waitFor({ state: 'visible', timeout: T.step });
+          const m = await tp.evaluate(() => {
+            const a = document.querySelector('.link-notice-card').getBoundingClientRect(), b = document.getElementById('mode-switch').getBoundingClientRect();
+            return { overlapp: a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom, besked: Math.round(a.bottom), vaxel: Math.round(b.top) };
+          });
+          if (m.overlapp) throw new Error(`${w}×${h}: beskedet täcker lägesväxeln (${JSON.stringify(m)})`);
+          out.push(`${w}×${h}: beskedet ovanför lägesväxeln`);
+        }
+        const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+        if (real.length) throw new Error(real.join(' | '));
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   // Hela meningar i Instrument Sans, Plex Mono bara för årtal och korta etiketter (#5350 b, grafik F8)
   await check('meningar i sans: pausnotis, bildtexter och Gammal karta-panelen (#5350 b)', async () => {
     const pp = await context.newPage();

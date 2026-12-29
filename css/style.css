@@ -2834,6 +2834,8 @@ details.used-by summary:hover { color: var(--parchment); }
   /* Tidsintervallets rad (#755) är högre än sin text, eftersom knappen Tillbaka till ett år har 44 px hög träffyta: raden ligger under den */
   body:has(.range-bar:not([hidden])) .link-notice { top: max(calc(env(safe-area-inset-top, 0px) + 126px), calc(var(--range-bar-bottom, 0px) + 8px)); } /* under intervallraden även när den har fler rader (#3691) */
   .app.lesson .link-notice { top: calc(env(safe-area-inset-top, 0px) + 152px); }
+  /* Jordens läge (#5341): lägesväxeln står där raden annars ligger, så beskedet går upp mellan knappraden och växeln */
+  body[data-domain="geologic"] .link-notice { top: calc(env(safe-area-inset-top, 0px) + 56px); }
   .app.lesson-teacher .link-notice { top: calc(env(safe-area-inset-top, 0px) + 182px); }
   .app.lesson-notice .link-notice { top: calc(env(safe-area-inset-top, 0px) + 202px); }
   /* Platt karta (#3496, beskedet efter Affisch): raden täcker inte zoomknapparna uppe till höger (Affisch är 66 px bred, 16 px från kanten, + 12 px luft) */
@@ -5887,6 +5889,10 @@ body[data-domain="geologic"] :is(.year-readout, #year-segment, #map-gap-note, #y
     margin: 0; transform: none;
   }
   #app.app.app.app.app.app #detail { z-index: var(--z-detalj); }
+  /* Lagerschema (#5341): rubrikens knappar (Samtidigt, Sök, Meny) ska gå att trycka på med ett öppet kort, så kortet börjar under knappraden.
+     När man följer något (fokusraden tar halva höjden), i tur, lektion och regionvy gäller som förut att knapparna lämnar plats åt kortet. */
+  #app.app.app.app.app.app:not(.touring, .focusing, .lesson, .region-view) #detail { max-height: calc(100dvh - 74px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+  #app.app.app.app.app.app:not(.touring, .focusing, .lesson, .region-view) .top-actions { visibility: visible; }
   /* Foten: Lämna och Tillbaka/Nästa på en rad, fastklistrad längst ned i kortet */
   #app.app.app.app.app.app #tour-card .tour-bar {
     position: sticky; bottom: 0; display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 6px;
