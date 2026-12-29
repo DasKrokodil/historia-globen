@@ -3324,6 +3324,21 @@
       }
     },
     {
+      "eventId": "camp-david-avtalen-1978",
+      "eventTitle": "Egypten och Israel enas i Camp David",
+      "file": "images/events/camp-david-avtalen-1978.webp",
+      "kind": "historisk",
+      "credit": "Bill Fitz-Patrick / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-camp-david-avtalen-1978",
+        "title": "Begin, Carter and Sadat at Camp David 1978 – Fitz-Patrick, Bill, photographer (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Begin,_Carter_and_Sadat_at_Camp_David_1978.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "canal-du-midi-oppnas",
       "eventTitle": "Canal du Midi öppnas",
       "file": "images/events/canal-du-midi-oppnas.webp",
@@ -6576,6 +6591,21 @@
       }
     },
     {
+      "eventId": "freden-i-karlowitz-1699",
+      "eventTitle": "Freden i Karlowitz",
+      "file": "images/events/freden-i-karlowitz-1699.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Ungerska nationalmuseet / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-freden-i-karlowitz-1699",
+        "title": "Negotiation of the peace of Karlowitz – unknown person from Low Countries (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Negotiation_of_the_peace_of_Karlowitz.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "freden-i-kopenhamn-1660",
       "eventTitle": "Freden i Köpenhamn",
       "file": "images/events/freden-i-kopenhamn-1660.webp",
@@ -6618,6 +6648,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Treaty_of_Paris_1783_-_last_page_(hi-res).jpg",
         "license": "Public domain",
         "checked": "2026-11-21"
+      }
+    },
+    {
+      "eventId": "freden-i-portsmouth-1905",
+      "eventTitle": "Freden i Portsmouth",
+      "file": "images/events/freden-i-portsmouth-1905.webp",
+      "kind": "historisk",
+      "credit": "W. L. Julian / Library of Congress / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-freden-i-portsmouth-1905",
+        "title": "Treaty of Portsmouth postcard - Hotel Wentworth ppmsca.08184 – 1905 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Treaty_of_Portsmouth_postcard_-_Hotel_Wentworth_ppmsca.08184.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
@@ -12590,6 +12635,21 @@
         "title": "M-PESA mobile money and Equity agent, Nairobi, Kenya – Fiona Graham (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:M-PESA_mobile_money_and_Equity_agent,_Nairobi,_Kenya.jpg",
         "license": "CC BY-SA 2.0",
+        "checked": "2026-12-29"
+      }
+    },
+    {
+      "eventId": "maastrichtfordraget-1992",
+      "eventTitle": "Maastrichtfördraget skapar EU",
+      "file": "images/events/maastrichtfordraget-1992.webp",
+      "kind": "historisk",
+      "credit": "Mateus2019 / Wikimedia Commons",
+      "license": "CC BY 2.0 DE",
+      "source": {
+        "id": "commons-bild-maastrichtfordraget-1992",
+        "title": "GER — BY — Regensburg - Donaumarkt 1 (Museum der Bayerischen Geschichte; Vertrag von Maastricht) (cropped) – User:Mateus2019 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:GER_%E2%80%94_BY_%E2%80%94_Regensburg_-_Donaumarkt_1_(Museum_der_Bayerischen_Geschichte;_Vertrag_von_Maastricht)_(cropped).JPG",
+        "license": "CC BY 2.0 DE",
         "checked": "2026-12-29"
       }
     },
