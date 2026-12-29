@@ -6607,10 +6607,15 @@ body.sprak-scen :is(.prova-medaljer, #prova-medaljer) { display: none !important
 .animation-text { margin-top: 4px !important; min-height: 2.8em; font: 400 var(--fs-3)/1.4 var(--f-body); }
 .animation-om { margin-top: 6px !important; font: 400 var(--fs-1)/1.4 var(--f-body); color: var(--parchment-dim); }
 .animation-om strong { font-weight: 600; color: var(--parchment); }
-.animation-om a { color: var(--brass); overflow-wrap: anywhere; }
+.animation-steg-syns { margin: 6px 0 0; font: 400 var(--fs-1)/1.4 var(--f-body); color: var(--parchment-dim); max-height: 28vh; overflow-y: auto; }
+.animation-steg-syns summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.animation-steg-syns ol { margin: 0; padding-left: 1.4em; }
+.animation-steg-syns li { margin: 0 0 4px; }
+.animation-steg-syns li[data-extra] { display: none; }
+.animation-om a { color: var(--brass); overflow-wrap: anywhere; display: inline-block; min-height: 28px; line-height: 28px; margin: 0 2px; } /* träffyta minst 24 px (#5007, #4810) */
 .animation-om summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; } /* bara på en låg mobil */
 .animation-om.kort { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; margin-top: 0 !important; } /* rutter i mobil: klotet får platsen (#4901) */
-.animation-om.kort details[open] { flex-basis: 100%; max-height: 30vh; overflow-y: auto; }
+.animation-om.kort details[open] { flex-basis: 100%; max-height: 40vh; overflow-y: auto; }
 .animation-om.kort + .animation-knappar { margin-top: 0; }
 .animation-knappar { display: flex; gap: 8px; margin: 10px -16px -12px; padding: 4px 16px 12px; position: sticky; bottom: -12px; background: var(--night-2); } /* syns också när texten rullar */
 .animation-knappar button { min-height: 44px; margin: 0; }
@@ -6909,6 +6914,8 @@ body.prova-amnen :is(.jump-go, #fb-cancel) { min-height: 44px; min-width: 44px; 
 /* Medan en plats, ett rike eller ett krig följs ligger fokusfältet (och i liggande telefon Stater och områden) där ämnesraden annars står;
    raden är tillbaka när man lämnar Följ (js/ui/amnen-kort.js rör inte klassen focusing) */
 body.prova-amnen:has(#app.focusing) .amne-rad { display: none; }
+/* Animationens ruta har egna knappar på samma plats: "Välj ett ämne" täckte Stoppa och Stäng (#4803, #5007) */
+body.prova-amnen:has(#animation:not([hidden])) .amne-rad { display: none; }
 
 /* Nya sidan som standard (#5127): raden under årtalet för uppflyttade områden har ingen streckad provruta, och animationen startas från faktarutan, inte från en knapp på klotet. */
 .prova-note.prova-tyst { border: 0; background: none; padding: 0; margin: 0; }

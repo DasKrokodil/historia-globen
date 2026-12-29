@@ -58,13 +58,16 @@ export function utanProva(search, pa = valda.size > 0) {
 
 let ankare = null;
 
+/** Lägets namn på sidans språk (#4805); saknas en översättning står namnet i adressen. */
+const provNamn = n => { const t = ui(`prova.namn.${n}`); return t.startsWith('prova.namn.') ? n : t; };
+
 /** Raden "Provläge: <namn> · Stäng av" under årtalet, så att ett prov aldrig tas för standardvyn. Gör inget utan provläge. */
 export function visaProvMarkning(efter) {
   ankare = efter || null;
   if (!valda.size || !efter) return;
   const rad = skapaRad(efter);
   const text = document.createElement('span');
-  text.textContent = ui('prova.label', { name: [...valda].join(', ') });
+  text.textContent = ui('prova.label', { name: [...valda].map(provNamn).join(', ') });
   const av = document.createElement('button');
   av.type = 'button';
   av.className = 'link-btn prova-off';

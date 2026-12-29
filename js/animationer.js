@@ -78,9 +78,18 @@ export async function createAnimationer(app) {
   spela.type = stang.type = 'button'; spela.id = 'animation-spela'; stang.id = 'animation-stang';
   stang.textContent = ui('animation.close');
   knappar.append(spela, stang);
-  const stegen = rad('ol', 'sr-only');
+  const stegen = rad('ol', 'animation-steg'), stegDet = rad('details', 'animation-forlopp sr-only'), stegSum = document.createElement('summary');
+  stegDet.append(stegSum, stegen); stegDet.open = true; // dold lista för skärmläsare, eller synlig lista när rörelsen är av eller animationen är klar (#4996)
+  let slut = false;
+  /** Alla steg som läsbar lista när rörelsen är avstängd, i Platt karta och efter Stoppa eller slutet: annars får man bara veta hur det gick (#4996, #4828). */
+  function synkaSteg() {
+    const syns = !!nu && (lugn() || slut) && !nu.scen?.stilla && !slagvy() && nu.post.steps.length > 1;
+    stegDet.classList.toggle('sr-only', !syns); stegDet.classList.toggle('animation-steg-syns', syns);
+    stegSum.textContent = ui('animation.stepsTitle');
+    stegDet.open = !syns || !smalt.matches || innerHeight >= 720; // på en låg mobil ligger listan bakom en knapp
+  }
   const sidrad = rad('p', 'animation-sidor'), norr = rad('p', 'animation-norr'); // bara i slagvyn: sidornas namn, och att skissen är schematisk, står fast
-  ruta.append(klocka, sidrad, norr, rubrik, stegen, om, knappar);
+  ruta.append(klocka, sidrad, norr, rubrik, stegDet, om, knappar);
   $('detail').before(ruta);
   const etiketter = document.createElement('div');
   etiketter.id = 'animation-etiketter'; etiketter.setAttribute('aria-hidden', 'true'); // platserna och tiderna står också i texten
@@ -95,8 +104,9 @@ export async function createAnimationer(app) {
     el.append(...(marke ? [marke] : []), b, span); etiketter.append(el); // marke: ett litet tecken före namnet, till exempel sidans fana (#4925)
     if (!namn) el.style.display = 'none'; // bara en prick
     const kula = (farg, side) => new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: farg, side, transparent: overst })); // overst: ovanpå scenens genomskinliga ytor
-    const prick = kula(farg('--parchment'), THREE.FrontSide), kant = kula(farg('--night'), THREE.BackSide);
-    prick.renderOrder = kant.renderOrder = 5;
+    const prick = kula(farg('--parchment'), THREE.FrontSide), kant = kula(farg('--night'), THREE.FrontSide);
+    // Ringen är en större sfär som ritas först och inte skriver djup: som baksida syntes bara en hårfin kant, resten låg under klotets yta (#4869)
+    kant.material.depthWrite = false; kant.renderOrder = 4; prick.renderOrder = 5;
     for (const m of [kant, prick]) { m.position.copy(punkt ?? latLonToVec3(at[1], at[0], R * 1.005)); nu.grupp.add(m); }
     const lapp = { el, prick, kant, dx, dy, mitt, rymd, tand: false, dold: false, tackt: false };
     nu.lappar.push(lapp);
@@ -123,7 +133,7 @@ export async function createAnimationer(app) {
     const tacker = (p, { bredvid, ruta: o }) => bredvid && p.x > o.x - 8 && p.x < o.x + o.b + 8 && p.y > o.y - 8 && p.y < o.y + o.h + 8;
     const bakom = new Map(prickar.map(p => [p.l, Number(pjaser.some(q => tacker(p, q)))]));
     for (const l of nu.scen.glesa ? [...nu.lappar].sort((a, b) => b.tand - a.tand || (bakom.get(b) ?? 0) - (bakom.get(a) ?? 0) || (a.tand ? nu.lappar.indexOf(b) - nu.lappar.indexOf(a) : 0)) : nu.lappar) {
-      const px = pixel(l.prick), r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = !l.dold && $('flat-view').hidden && (l.rymd || p.facing > 0.12) && p.x > 0 && p.x < bredd;
+      const px = pixel(l.prick), r = (l.tand ? 5 : 3.5) * px, p = globe.project(l.prick.position), fram = !l.dold && $('flat-view').hidden && (l.rymd || p.facing > 0.12) && p.x > 0 && p.x < bredd && (!nu.fri || (p.y > nu.fri[0] - 60 && p.y < nu.fri[1] + 60)); // en prick utanför den fria ytan (bakom rutan eller sidhuvudet) har ingen skylt (#4803)
       l.prick.scale.setScalar(r); l.kant.scale.setScalar(r + 2 * px);
       l.prick.visible = l.kant.visible = !l.dold && !l.tackt; // täckt: en figur står på platsen, och skylten räcker
       l.el.style.visibility = fram ? '' : 'hidden';
@@ -287,6 +297,7 @@ export async function createAnimationer(app) {
   /** Utan rörelse visas alla stegens text, men på en låg mobil, och i ett minne med en figur och flera steg, skulle den skymma kartan: där står bara det sista framme och resten under Mer fakta och källor. */
   const kortText = () => smalt.matches && (innerHeight < 720 || (!!nu.scen.figurText && nu.post.steps.length > 2));
   function visaOm(post) {
+    synkaSteg();
     const mark = document.createElement('strong');
     mark.textContent = ui('animation.illustration');
     // På en låg mobil, och i Platt karta i mobil, skulle bildtexten och källorna täcka kartan: där fälls de ihop, märkningen syns alltid. En stilla scen som visar hela texten direkt fäller också ihop dem.
@@ -310,12 +321,22 @@ export async function createAnimationer(app) {
     const antal = {};
     post.sources.map(id => data.srcById?.[id]).filter(Boolean).forEach((k, i) => {
       const a = document.createElement('a');
-      a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = new URL(k.url).hostname.replace(/^www\./, ''); a.title = k.title; // hela titeln står i faktarutans källor
+      a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = kortKalla(k); a.title = k.title; // hela titeln står i faktarutans källor
       a.setAttribute('aria-label', `${a.textContent}: ${k.title}`); // två länkar till samma webbplats går att skilja åt
       const nr = antal[a.textContent] = (antal[a.textContent] ?? 0) + 1;
       if (nr > 1) a.textContent += ` (${nr})`;
       resten.append(i ? ', ' : '', a);
     });
+  }
+
+  /** Ett kort källnamn ur titeln: utgivaren efter tankstrecket, författare och år före kolon, annars titelns början; webbplatsen om titeln saknas (#5007). */
+  function kortKalla(k) {
+    const titel = String(k.title ?? '').trim(), klipp = x => (x.length > 38 ? `${x.slice(0, 37).replace(/\s+\S*$/, '')}…` : x);
+    const dash = titel.split(/\s[–—]\s/);
+    if (dash.length > 1) return klipp(dash[dash.length - 1].replace(/\s*\(.*$/, '').trim());
+    const forf = titel.match(/^(.{2,40}?\s\d{4}):/) || titel.match(/^([^:]{2,30}):/);
+    if (forf) return forf[1];
+    return klipp(titel) || new URL(k.url).hostname.replace(/^www\./, '');
   }
 
   let hamtar = false;
@@ -341,8 +362,9 @@ export async function createAnimationer(app) {
     ruta.hidden = false;
     // Alla steg som lista för skärmläsare, och texten får plats för det längsta steget så att rutan inte hoppar
     stegen.replaceChildren(...post.steps.map(s => { const li = document.createElement('li'); li.textContent = t(s.text); return li; }));
-    if (nu.scen.platser) { const li = document.createElement('li'); li.textContent = nu.scen.platser; stegen.append(li); }
-    if (nu.scen.figurText) { const li = document.createElement('li'); li.textContent = nu.scen.figurText; li.dataset.figur = ''; li.hidden = !$('flat-view').hidden; stegen.append(li); }
+    if (nu.scen.platser) { const li = document.createElement('li'); li.textContent = nu.scen.platser; li.dataset.extra = ''; stegen.append(li); }
+    if (nu.scen.figurText) { const li = document.createElement('li'); li.textContent = nu.scen.figurText; li.dataset.figur = ''; li.dataset.extra = ''; li.hidden = !$('flat-view').hidden; stegen.append(li); }
+    slut = false; synkaSteg();
     rubrik.style.minHeight = '';
     const hojder = post.steps.map(s => { rubrik.textContent = t(s.text); return rubrik.offsetHeight; });
     // Tar rutan mer än två femtedelar av en mobil räknas inte sluttexten: rutan växer hellre när rörelsen är klar än täcker kartan hela tiden
@@ -394,7 +416,8 @@ export async function createAnimationer(app) {
     if (e && arAnimation(e.id)) panel.refreshMoment(e, { state: lage, replay: !lugn(), animation: true, tragedy: !!ogonblick.items.get(e.id).tragedy, battle: ogonblick.items.get(e.id).scene === 'slagfalt' });
     globe.canvas.dataset.animation = lage === 'idle' ? '' : `${nu.post.scene}:${lage}`; // för proven
     synkaKnappar();
-    if (lage === 'playing') say(ui('moment.sayPlaying', { title: t(data.byId[id].title) }), 'ogonblick', { priority: 1, immediate: true });
+    if (lage === 'playing') say(ui('animation.sayStart', { title: t(data.byId[id].title), text: nu.post.steps.map(s => t(s.text)).join(' ') }), 'ogonblick', { priority: 1, immediate: true }); // hela förloppet läses direkt, så att skärmläsaren inte släpar efter bilden (#4810)
+    if (lage === 'playing' || lage === 'still') { slut = lage === 'still'; synkaSteg(); }
     if (lage === 'still') {
       rita(nu.post.duration);
       lyft();

@@ -4750,6 +4750,46 @@ async function run(browser, vp) {
   await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 6 av 8', () => synligaAnimationer(5));
   await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 7 av 8', () => synligaAnimationer(6));
   await check('Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739), del 8 av 8', () => synligaAnimationer(7));
+  await check('Provläget Animationer (?prova=animationer): knapparna i rutan går att trycka på, stegen står som lista utan rörelse, källänkarna har namn och träffyta och skyltarna står vid sin prick (#4803, #4810, #4996, #5007)', async () => {
+    for (const [id, rorelse] of [['attackerna-11-september-2001', 'no-preference'], ['krakatau-1883', 'reduce']]) {
+      const { tp, tctx, errs } = await touchPage(vp, { reducedMotion: rorelse });
+      try {
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
+        await kort.waitFor({ timeout: T.load });
+        await tp.waitForTimeout(500);
+        await kort.click();
+        await tp.locator('#animation').waitFor({ state: 'visible', timeout: T.load });
+        await tp.waitForTimeout(2500);
+        const fel = await tp.evaluate(() => {
+          const ut = [];
+          for (const b of document.querySelectorAll('#animation .animation-knappar button')) {
+            const r = b.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            if (!r.width || b.hidden || getComputedStyle(b).visibility === 'hidden') continue; // en dold knapp (Spela om när inget kan spelas om)
+            if (t !== b && !b.contains(t)) ut.push(`knappen "${b.textContent.trim()}" täcks av ${t?.id || t?.className}`);
+            if (r.bottom > innerHeight + 1 || r.top < 0) ut.push(`knappen "${b.textContent.trim()}" ligger utanför skärmen`);
+          }
+          const klocka = document.querySelector('.animation-klocka').getBoundingClientRect();
+          if (klocka.top < 0 || klocka.bottom > innerHeight) ut.push('klockan ligger utanför skärmen');
+          for (const a of document.querySelectorAll('.animation-om a')) {
+            const r = a.getBoundingClientRect();
+            if (r.width && r.height < 24) ut.push(`källänken "${a.textContent}" är ${Math.round(r.height)} px hög`);
+            if (/^[a-z0-9.-]+\.(org|com|net|se|gov|edu)( \(\d+\))?$/i.test(a.textContent)) ut.push(`källänken heter bara domänen: ${a.textContent}`);
+          }
+          return ut;
+        });
+        if (fel.length) throw new Error(`${id}: ${fel.join('; ')}`);
+        if (rorelse === 'reduce') {
+          const lista = await tp.evaluate(() => { const l = document.querySelector('.animation-forlopp'); return l && !l.classList.contains('sr-only') ? l.querySelectorAll('li:not([data-extra])').length : 0; });
+          const steg = (await (await tctx.request.get(`${BASE}data/moments.json`)).json()).moments.find(m => m.type === 'animation' && m.event === id).steps.length;
+          if (lista !== steg) throw new Error(`${id}: steglistan visar ${lista} av ${steg} steg utan rörelse`);
+        }
+      } finally { await tctx.close(); }
+      if (errs.length) throw new Error(errs.join('; '));
+    }
+  });
   await check('Provläget Animationer: ett slag fyller skärmen på mobil, och sidan är som förut när det stängs (#4925)', async () => {
     for (const [bredd, hojd, lugn] of [[390, 664, false], [844, 340, false], [360, 560, true]]) {
       const { tp, tctx, errs } = await touchPage();
