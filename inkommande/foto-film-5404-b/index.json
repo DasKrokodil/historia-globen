@@ -1,0 +1,17 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/5/5c/View_from_the_Window_at_Le_Gras%2C_Joseph_Nic%C3%A9phore_Ni%C3%A9pce.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "forsta-fotografiet-niepce-1827.jpg",
+   "bytes": 1919463,
+   "sha256": "a16c4719437b3ec495d072eed68c1e81f2f86d2a21da2a25c73180dfe8b2f2d4",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/View_from_the_Window_at_Le_Gras%2C_Joseph_Nic%C3%A9phore_Ni%C3%A9pce.jpg",
+   "datum": "2026-12-29"
+  }
+ ],
+ "stoppad": null
+}
