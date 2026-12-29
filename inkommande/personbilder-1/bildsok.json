@@ -1,0 +1,1744 @@
+{
+ "schema": "historia-globen/bildsok-inkommande@1",
+ "datum": "2026-12-29",
+ "urval": "personer",
+ "anmarkning": "FÖRSLAG, inte beslut: licens och motiv bedöms av en agent som öppnar filsidan (docs/bilder-riktiga.md). Händelser utan kandidater eller med ej_hamtad är inte avgjorda; ingen slutsats om att en fri bild saknas.",
+ "handelser": [
+  {
+   "id": "person-hatshepsut",
+   "titel": "Hatshepsut",
+   "start": -1504,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:HatshepsutStatuette MuseumOfFineArtsBoston.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:HatshepsutStatuette_MuseumOfFineArtsBoston.png",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY-SA 2.5",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/2.5",
+     "upphovsperson": "Keith Schengili-Roberts",
+     "datum": "2007-03-25",
+     "datum_original": "2007-03-25",
+     "datum_fil": "2020-08-30 13:31:44",
+     "kredit": "Own work (photo)",
+     "beskrivning": "Fragmentary statue of Hatshepsut. Made of quartz diorite, dating to the 18th dynasty, circa 1498-1483 B.C. Now residing in the Museum of Fine Arts, Boston.",
+     "bredd": 999,
+     "hojd": 1711,
+     "mime": "image/png",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/HatshepsutStatuette_MuseumOfFineArtsBoston.png/960px-HatshepsutStatuette_MuseumOfFineArtsBoston.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Ancient Egyptian diorite statues",
+      "Ancient Egyptian statues in the Museum of Fine Arts, Boston",
+      "Statue heads of Hatshepsut"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-hatshepsut__HatshepsutStatuette_MuseumOfFineArtsBoston.png"
+    },
+    {
+     "fil": "File:Sphinx of Hatshepsut c.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Sphinx_of_Hatshepsut_c.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY-SA 3.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "upphovsperson": "Sphinx_of_Hatshepsut.jpg : Postdlf derivative work: JMCC1 ( talk )",
+     "datum": "2011-06-16 00:47",
+     "datum_original": "2011-06-16 00:47",
+     "datum_fil": "2011-06-28 00:20:07",
+     "kredit": "Sphinx_of_Hatshepsut.jpg",
+     "beskrivning": "Sphinx of Hatshepshut , Eighteenth dynasty of Egypt , c. 1503-1482 B.C., found at Deir el-Bahri , Thebes . Red granite sculpture at the Metropolitan Museum of Art , New York City . This statue is one of six that were likely placed along the processional way into Hatshepsut's temple on the lower terrace. This statue's inscription reads \"The King of Upper and Lower Egypt, Maatkara , beloved of Amun who resides in Djeser-Djeseru and given life forever. The statue is one of several in the Museum's collection that it invites the visually impaired (though not others) to touch.",
+     "bredd": 750,
+     "hojd": 1000,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Sphinx_of_Hatshepsut_c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Sphinx of Hatshepsut MET 31.3.166"
+     ],
+     "smal": true,
+     "hamtad_fil": "person-hatshepsut__Sphinx_of_Hatshepsut_c.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-sappho",
+   "titel": "Sapfo",
+   "start": -629,
+   "varldsdel": "Europa",
+   "kandidater": [
+    {
+     "fil": "File:Bust Sappho Musei Capitolini MC1164.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Bust_Sappho_Musei_Capitolini_MC1164.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Marie-Lan Nguyen",
+     "datum": "2011",
+     "datum_original": "2011",
+     "datum_fil": "2011-07-03 14:12:15",
+     "kredit": "Own work",
+     "beskrivning": "A Roman bust of a woman, inscribed ΣΑΠΦΩ ΕΡΕΣΙΑ (\"Sappho of Eresia\")",
+     "bredd": 2300,
+     "hojd": 3449,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Bust_Sappho_Musei_Capitolini_MC1164.jpg/960px-Bust_Sappho_Musei_Capitolini_MC1164.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Bust of Sappho in the Capitoline Museum"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-sappho__Bust_Sappho_Musei_Capitolini_MC1164.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-amanirenas",
+   "titel": "Amanirenas",
+   "start": -54,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Stele hamadab.JPG",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Stele_hamadab.JPG",
+     "kalla": "wikidata-P18",
+     "licens": "GPL",
+     "licensklass": null,
+     "licensstatus": "flagga",
+     "licensadress": "http://www.gnu.org/licenses/gpl.html",
+     "upphovsperson": "Udimu",
+     "datum": "2006-04",
+     "datum_original": "2006-04",
+     "datum_fil": "2006-04-17 07:06:35",
+     "kredit": "now in the British Museum",
+     "beskrivning": "Meroitic Stela found at Hamadab",
+     "bredd": 300,
+     "hojd": 400,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Stele_hamadab.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Hamadab Stela"
+     ],
+     "smal": true,
+     "licens_skal": "licensen känns inte igen som en tillåten licens och måste bedömas av en människa: GPL",
+     "hamtad_fil": "person-amanirenas__Stele_hamadab.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-ban-zhao",
+   "titel": "Ban Zhao",
+   "start": 45,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Banzhao.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Banzhao.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": null,
+     "datum": "circa 1847 date QS:P571,+1847-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_original": "circa 1847 date QS:P571,+1847-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_fil": "2011-05-03 15:54:45",
+     "kredit": "\"Pan-hoei-pan, Femme savante\" published in the China volume of L'Univers ..., about 1847. Reproduced online at http://www.ancestryimages.com/proddetail.php?prod=g6393 .",
+     "beskrivning": "The Chinese historian Ban Zhao",
+     "bredd": 468,
+     "hojd": 737,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/8/85/Banzhao.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Ban Zhao",
+      "Mémoires concernant l'histoire, les sciences, les arts, les mœurs, les usages, &c. des chinois"
+     ],
+     "smal": true,
+     "hamtad_fil": "person-ban-zhao__Banzhao.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-himiko",
+   "titel": "Himiko",
+   "start": 170,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Kagoshima-jingu Auxiliary-Shrine Himiko-jinja 001.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Kagoshima-jingu_Auxiliary-Shrine_Himiko-jinja_001.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Naokijp",
+     "datum": "2017-08-10 09:31:38",
+     "datum_original": "2017-08-10 09:31:38",
+     "datum_fil": "2022-07-12 06:20:42",
+     "kredit": "Own work",
+     "beskrivning": "鹿児島県霧島市にある大隅国一宮・ 鹿児島神宮。摂末社・卑弥呼神社。",
+     "bredd": 3840,
+     "hojd": 2160,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Kagoshima-jingu_Auxiliary-Shrine_Himiko-jinja_001.jpg/960px-Kagoshima-jingu_Auxiliary-Shrine_Himiko-jinja_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Himiko",
+      "Sessha and massha of Kagoshima-jingu"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-himiko__Kagoshima-jingu_Auxiliary-Shrine_Himiko-jinja_001.jpg"
+    },
+    {
+     "fil": "File:Himiko cruise ship from Asakusa to Odaiba (3458740415).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Himiko_cruise_ship_from_Asakusa_to_Odaiba_(3458740415).jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 2.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+     "upphovsperson": "Marufish from Alor Setar, Malaysia",
+     "datum": "2009-04-18 17:26",
+     "datum_original": "2009-04-18 17:26",
+     "datum_fil": "2021-08-09 17:51:59",
+     "kredit": "Himiko cruise ship from Asakusa to Odaiba",
+     "beskrivning": "Travel in Tokyo Asakusa",
+     "bredd": 4288,
+     "hojd": 2848,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Himiko_cruise_ship_from_Asakusa_to_Odaiba_%283458740415%29.jpg/960px-Himiko_cruise_ship_from_Asakusa_to_Odaiba_%283458740415%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Himiko (ship, 2003)"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-himiko__Himiko_cruise_ship_from_Asakusa_to_Odaiba_(3458740415).jpg"
+    },
+    {
+     "fil": "File:Mitsuoka Himiko interior.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Mitsuoka_Himiko_interior.png",
+     "kalla": "commons-sok",
+     "licens": "CC BY 3.0",
+     "licensklass": "cc-by",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by/3.0",
+     "upphovsperson": "テリー土屋のくるまの話【公式】 (@kurumanohanashi_roots)",
+     "datum": "2022-03-18",
+     "datum_original": "2022-03-18",
+     "datum_fil": "2026-02-23 14:37:09",
+     "kredit": "https://www.youtube.com/watch?v=xL0Kisl5BXE",
+     "beskrivning": "Mitsuoka Himiko",
+     "bredd": 1410,
+     "hojd": 794,
+     "mime": "image/png",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Mitsuoka_Himiko_interior.png/960px-Mitsuoka_Himiko_interior.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Mitsuoka Himiko (2nd generation)"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Mitsuoka Himiko logo.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Mitsuoka_Himiko_logo.png",
+     "kalla": "commons-sok",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Mitsuoka Motor Co., Ltd.",
+     "datum": "2008-12-03",
+     "datum_original": "2008-12-03",
+     "datum_fil": "2025-01-28 04:31:38",
+     "kredit": "https://www.mitsuoka-motor.com/lineup/himiko/",
+     "beskrivning": "Mitsuoka Himiko logo",
+     "bredd": 406,
+     "hojd": 87,
+     "mime": "image/png",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Mitsuoka_Himiko_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Mitsuoka Himiko",
+      "Mitsuoka logos",
+      "Simple text logos"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Unabihime-keizu.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Unabihime-keizu.png",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "桂川光和",
+     "datum": "2015-12-04",
+     "datum_original": "2015-12-04",
+     "datum_fil": "2015-12-04 06:07:32",
+     "kredit": "Own work",
+     "beskrivning": "宇那比姫命の系図",
+     "bredd": 364,
+     "hojd": 588,
+     "mime": "image/png",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Unabihime-keizu.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Emperor Kōan",
+      "Emperor Kōrei",
+      "Emperor Kōshō",
+      "Family trees of the Japanese imperial dynasty",
+      "Himiko",
+      "Yayoi people"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    }
+   ],
+   "soktext": "Himiko",
+   "anmarkningar": [
+    "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+   ]
+  },
+  {
+   "id": "person-zenobia",
+   "titel": "Zenobia",
+   "start": 240,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Sir Edward Poynter, Zenobia Captive 1878.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Sir_Edward_Poynter,_Zenobia_Captive_1878.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Sir Edward Poynter (1878)",
+     "datum": "1878",
+     "datum_original": "1878",
+     "datum_fil": "2019-02-11 22:03:20",
+     "kredit": "Tea, Sympathy, and perfume",
+     "beskrivning": "zenobia, queen of Palmyra, by Sir Edward Poynter (1878)",
+     "bredd": 296,
+     "hojd": 400,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Sir_Edward_Poynter%2C_Zenobia_Captive_1878.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Arab women in art",
+      "Paintings by Edward Poynter",
+      "Paintings of Zenobia"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Herbert Schmalz-Zenobia.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Herbert_Schmalz-Zenobia.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Herbert Gustave Schmalz",
+     "datum": "1888 date QS:P571,+1888-00-00T00:00:00Z/9",
+     "datum_original": "1888 date QS:P571,+1888-00-00T00:00:00Z/9",
+     "datum_fil": "2012-05-02 13:20:37",
+     "kredit": "[1]",
+     "beskrivning": "Queen Zenobia's Last Look Upon Palmyra .",
+     "bredd": 850,
+     "hojd": 1024,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/7/75/Herbert_Schmalz-Zenobia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Zenobia's last look on Palmyra (Schmalz)"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-zenobia__Herbert_Schmalz-Zenobia.jpg"
+    },
+    {
+     "fil": "File:Zenobia in Chains 1859 top.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Zenobia_in_Chains_1859_top.png",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY-SA 3.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+     "upphovsperson": "QuartierLatin1968",
+     "datum": "circa 1859 date QS:P,+1859-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_original": "circa 1859 date QS:P,+1859-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_fil": "2013-03-28 16:38:38",
+     "kredit": "Derived from File:Zenobia SLAM 4067.jpg on 2013-03-28 12:30:42",
+     "beskrivning": "Marble statue of Zenobia in chains.",
+     "bredd": 868,
+     "hojd": 1084,
+     "mime": "image/png",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/9/98/Zenobia_in_Chains_1859_top.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Zenobia in Chains, by Harriet Hosmer (St Louis Art Mus 19.2008)"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-zenobia__Zenobia_in_Chains_1859_top.png"
+    }
+   ]
+  },
+  {
+   "id": "person-hypatia",
+   "titel": "Hypatia",
+   "start": 360,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Hipatia67.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Hipatia67.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Elbert Hubbard (June 19, 1856 – May 7, 1915)",
+     "datum": "1908",
+     "datum_original": "1908",
+     "datum_fil": "2021-05-23 13:02:54",
+     "kredit": "\"From Little Journeys to the Homes of Great Teachers: Hypatia no. 5\" by Elbert Hubbard, 1908. https://books.google.com/books?id=lzo7ipaYJ2kC",
+     "beskrivning": "Hypatia (born c. 350–370; died 415 AD) was a Hellenistic Neoplatonist philosopher, astronomer, and mathematician, who lived in Alexandria, Egypt, then part of the Eastern Roman Empire.",
+     "bredd": 1219,
+     "hojd": 1600,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Hipatia67.jpg/960px-Hipatia67.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Hypatia by Jules Maurice Gaspard"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-hypatia__Hipatia67.jpg"
+    },
+    {
+     "fil": "File:Mural feminista de Gandia - Hipàtia.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Mural_feminista_de_Gandia_-_Hip%C3%A0tia.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Francesc Fort",
+     "datum": "7 May 2021 (according to Exif data)",
+     "datum_original": "7 May 2021 (according to Exif data)",
+     "datum_fil": "2021-05-09 10:10:57",
+     "kredit": "Own work",
+     "beskrivning": "Inici del mural",
+     "bredd": 965,
+     "hojd": 934,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Mural_feminista_de_Gandia_-_Hip%C3%A0tia.jpg/960px-Mural_feminista_de_Gandia_-_Hip%C3%A0tia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Dones en lluita per la igualtat",
+      "Hypatia"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-hypatia__Mural_feminista_de_Gandia_-_Hipàtia.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-suiko",
+   "titel": "Kejsarinnan Suiko",
+   "start": 554,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Empress Suiko painting.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Empress_Suiko_painting.png",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Unknown author Unknown author",
+     "datum": "Circa 7th century.",
+     "datum_original": "Circa 7th century.",
+     "datum_fil": "2022-06-20 06:02:32",
+     "kredit": "Amazon book 推古天皇:遺命に従うのみ 群言を待つべからず (ミネルヴァ日本評伝選 215) Tankobon Hardcover – December 9, 2020 by 義江明子 (著) - https://www.amazon.co.jp/推古天皇-遺命に従うのみ-群言を待つべからず-ミネルヴァ日本評伝選-215/dp/4623090175",
+     "beskrivning": "A painting of Empress Suiko (554 – 15 April 628) in the Asuka period.",
+     "bredd": 340,
+     "hojd": 668,
+     "mime": "image/png",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/02/Empress_Suiko_painting.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Empress Suiko",
+      "Empresses of Japan"
+     ],
+     "smal": true,
+     "hamtad_fil": "person-suiko__Empress_Suiko_painting.png"
+    }
+   ]
+  },
+  {
+   "id": "person-muhammed",
+   "titel": "Muhammed",
+   "start": 570,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Muslim depiction of Muhammad - 17th century Ottoman copy from the \"Edinburgh codex\".jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Muslim_depiction_of_Muhammad_-_17th_century_Ottoman_copy_from_the_%22Edinburgh_codex%22.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "derivative work: Snitty ( talk ) Maome.jpg : Unknown",
+     "datum": "2008-08-03 13:24",
+     "datum_original": "2008-08-03 13:24",
+     "datum_fil": "2008-08-03 13:35:32",
+     "kredit": null,
+     "beskrivning": "The Islamic prophet Muhammad , 17th century Ottoman copy of an early 14th century (Ilkhanate period) manuscript of Northwestern Iran or northern Iraq (the \"Edinburgh codex\"). Illustration of Abū Rayhān al-Bīrūnī 's al-Âthâr al-bâqiyah (الآثار الباقية ; \"The Remaining Signs of Past Centuries\")",
+     "bredd": 752,
+     "hojd": 842,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Muslim_depiction_of_Muhammad_-_17th_century_Ottoman_copy_from_the_%22Edinburgh_codex%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Al-Āṯār al-bāqiya ʿan al-qurūn al-ẖāliya (BNF MS Arabe 1489)",
+      "Aureola",
+      "Muslim depictions of Muhammad"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Siyer-i Nebi 158b.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Siyer-i_Nebi_158b.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Nakkaş Osman",
+     "datum": "circa 1595 date QS:P,+1595-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_original": "circa 1595 date QS:P,+1595-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_fil": "2008-02-02 06:29:56",
+     "kredit": "Bilkent University",
+     "beskrivning": "The Islamic prophet Muhammad (figure without face) on Mount Hira. Ottoman miniature painting from the Siyer-i Nebi , kept at the Topkapı Sarayı Müzesi , Istanbul (Hazine 1222, folio 158b)",
+     "bredd": 724,
+     "hojd": 1113,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/09/Siyer-i_Nebi_158b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Hira Mountains",
+      "Muslim depictions of Muhammad",
+      "Siyer-i Nebi (Topkapi Palace Museum)"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Mohammed.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Mohammed.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Unknown author Unknown author",
+     "datum": "1436",
+     "datum_original": "1436",
+     "datum_fil": "2006-09-23 19:59:32",
+     "kredit": "\" Mi‘rajnama: The Book of the Prophet Muhammads Ascension \"",
+     "beskrivning": "Timuridic representation of Muhammad.",
+     "bredd": 227,
+     "hojd": 452,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/9/98/Mohammed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Miʿraǧ name (BNF Supplément turc 190)"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-seondeok",
+   "titel": "Drottning Seondeok",
+   "start": 606,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Tomb of Queen Seondeok 04.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Tomb_of_Queen_Seondeok_04.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Seefooddiet",
+     "datum": "2025-01-09 11:16:13",
+     "datum_original": "2025-01-09 11:16:13",
+     "datum_fil": "2025-01-10 09:42:13",
+     "kredit": "Own work",
+     "beskrivning": "선덕여왕릉 in Gyeongju",
+     "bredd": 4032,
+     "hojd": 3024,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Tomb_of_Queen_Seondeok_04.jpg/960px-Tomb_of_Queen_Seondeok_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Tomb of Queen Seondeok"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-seondeok__Tomb_of_Queen_Seondeok_04.jpg"
+    },
+    {
+     "fil": "File:Tomb of Queen Seondeok 01.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Tomb_of_Queen_Seondeok_01.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Seefooddiet",
+     "datum": "2025-01-09 11:15:02",
+     "datum_original": "2025-01-09 11:15:02",
+     "datum_fil": "2025-01-10 09:42:09",
+     "kredit": "Own work",
+     "beskrivning": "선덕여왕릉 in Gyeongju",
+     "bredd": 4032,
+     "hojd": 3024,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Tomb_of_Queen_Seondeok_01.jpg/960px-Tomb_of_Queen_Seondeok_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Tomb of Queen Seondeok"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-seondeok__Tomb_of_Queen_Seondeok_01.jpg"
+    },
+    {
+     "fil": "File:Tomb of Queen Seondeok 03.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Tomb_of_Queen_Seondeok_03.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Seefooddiet",
+     "datum": "2025-01-09 11:15:53",
+     "datum_original": "2025-01-09 11:15:53",
+     "datum_fil": "2025-01-10 09:42:02",
+     "kredit": "Own work",
+     "beskrivning": "선덕여왕릉 in Gyeongju",
+     "bredd": 4032,
+     "hojd": 3024,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Tomb_of_Queen_Seondeok_03.jpg/960px-Tomb_of_Queen_Seondeok_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Tomb of Queen Seondeok"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Tomb of Queen Seondeok 02.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Tomb_of_Queen_Seondeok_02.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Seefooddiet",
+     "datum": "2025-01-09 11:15:40",
+     "datum_original": "2025-01-09 11:15:40",
+     "datum_fil": "2025-01-10 09:42:01",
+     "kredit": "Own work",
+     "beskrivning": "선덕여왕릉 in Gyeongju",
+     "bredd": 4032,
+     "hojd": 3024,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Tomb_of_Queen_Seondeok_02.jpg/960px-Tomb_of_Queen_Seondeok_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Tomb of Queen Seondeok"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Tombe de la reine Seondeok.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Tombe_de_la_reine_Seondeok.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Thelesyl",
+     "datum": "2018-05-12",
+     "datum_original": "2018-05-12",
+     "datum_fil": "2024-05-04 09:32:48",
+     "kredit": "Own work",
+     "beskrivning": "Tombe de la reine Seondeok située à Gyeongju, Corée du Sud",
+     "bredd": 6016,
+     "hojd": 4000,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Tombe_de_la_reine_Seondeok.jpg/960px-Tombe_de_la_reine_Seondeok.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Tomb of Queen Seondeok"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ],
+   "soktext": "Queen Seondeok Gyeongju",
+   "anmarkningar": [
+    "Wikidata-posten har ingen bild (P18); kandidaterna kommer ur en sökning på Commons"
+   ]
+  },
+  {
+   "id": "person-aisha",
+   "titel": "Aisha",
+   "start": 614,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:New York Public Library, Spencer Collection Turk. MS. 3 Siyar-i Nabî fol. 115r Khawlah bint Hakim asks Muhammad to marry Aisha.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:New_York_Public_Library,_Spencer_Collection_Turk._MS._3_Siyar-i_Nab%C3%AE_fol._115r_Khawlah_bint_Hakim_asks_Muhammad_to_marry_Aisha.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Unknown author Unknown author",
+     "datum": "1595",
+     "datum_original": "1595",
+     "datum_fil": "2025-08-07 16:42:52",
+     "kredit": "https://digitalcollections.nypl.org/items/cff0bdb0-d434-012f-fdaa-58d385a7bbd0?canvasIndex=235",
+     "beskrivning": "Islamic miniature of Khawlah bint Hakim asking Muhammad to marry Aisha",
+     "bredd": 3203,
+     "hojd": 3644,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/New_York_Public_Library%2C_Spencer_Collection_Turk._MS._3_Siyar-i_Nab%C3%AE_fol._115r_Khawlah_bint_Hakim_asks_Muhammad_to_marry_Aisha.jpg/960px-New_York_Public_Library%2C_Spencer_Collection_Turk._MS._3_Siyar-i_Nab%C3%AE_fol._115r_Khawlah_bint_Hakim_asks_Muhammad_to_marry_Aisha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Aisha",
+      "Muhammad in miniatures"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-wu-zetian",
+   "titel": "Wu Zetian",
+   "start": 624,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:唐后行從圖 (局部) - 武則天.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:%E5%94%90%E5%90%8E%E8%A1%8C%E5%BE%9E%E5%9C%96_(%E5%B1%80%E9%83%A8)_-_%E6%AD%A6%E5%89%87%E5%A4%A9.png",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Likely to be Zhang Xuan (张萱)",
+     "datum": "Tang dynasty",
+     "datum_original": "Tang dynasty",
+     "datum_fil": "2023-10-18 11:15:51",
+     "kredit": "https://www.thepaper.cn/newsDetail_forward_6236329 https://www.sohu.com/a/391029246_684011",
+     "beskrivning": "Tang Empress' Travel painting in detail, depicting Wu Zetian and her attendants",
+     "bredd": 1080,
+     "hojd": 1912,
+     "mime": "image/png",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/%E5%94%90%E5%90%8E%E8%A1%8C%E5%BE%9E%E5%9C%96_%28%E5%B1%80%E9%83%A8%29_-_%E6%AD%A6%E5%89%87%E5%A4%A9.png/960px-%E5%94%90%E5%90%8E%E8%A1%8C%E5%BE%9E%E5%9C%96_%28%E5%B1%80%E9%83%A8%29_-_%E6%AD%A6%E5%89%87%E5%A4%A9.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Art of China",
+      "Empress Wu Ze Tian in art",
+      "Paintings from China",
+      "Tang Dynasty",
+      "Zhang Xuan (Tang dynasty)"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-wu-zetian__唐后行從圖_(局部)_-_武則天.png"
+    }
+   ]
+  },
+  {
+   "id": "person-arwa-al-sulayhi",
+   "titel": "Arwa al-Sulayhi",
+   "start": 1048,
+   "varldsdel": "Asien",
+   "kandidater": [],
+   "ej_hamtad": {
+    "felkod": "cirrussearch-too-busy-error",
+    "datum": "2026-12-29"
+   }
+  },
+  {
+   "id": "person-li-qingzhao",
+   "titel": "Li Qingzhao",
+   "start": 1084,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Li Qingzhao statue.JPG",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Li_Qingzhao_statue.JPG",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY 3.0",
+     "licensklass": "cc-by",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by/3.0",
+     "upphovsperson": "Gisling",
+     "datum": "2008-10",
+     "datum_original": "2008-10",
+     "datum_fil": "2008-11-12 15:18:35",
+     "kredit": "Own work",
+     "beskrivning": "Li Qingzhao statue in Li Qingzhao Memorial, Jinan \"Li Qingzhao 1084-1156\"",
+     "bredd": 1350,
+     "hojd": 1800,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Li_Qingzhao_statue.JPG/960px-Li_Qingzhao_statue.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Li Qingzhao Memorial Hall"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-li-qingzhao__Li_Qingzhao_statue.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-hildegard-av-bingen",
+   "titel": "Hildegard av Bingen",
+   "start": 1098,
+   "varldsdel": "Europa",
+   "kandidater": [
+    {
+     "fil": "File:Hildegard von Bingen. Line engraving by W. Marshall (3x4 cropped).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Hildegard_von_Bingen._Line_engraving_by_W._Marshall_(3x4_cropped).jpg",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY 4.0",
+     "licensklass": "cc-by",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by/4.0",
+     "upphovsperson": null,
+     "datum": "2026-04-26 19:37:08",
+     "datum_original": null,
+     "datum_fil": "2026-04-26 19:37:08",
+     "kredit": "https://wellcomeimages.org/indexplus/obf_images/da/f1/0c6a1af1819a4746c3fbcb70226e.jpg Gallery: https://wellcomeimages.org/indexplus/image/V0002761.html Wellcome Collection gallery (2018-03-30): https://wellcomecollection.org/works/ksgp4cdy CC-BY-4.0",
+     "beskrivning": "Hildegard von Bingen. Line engraving by W. Marshall. Iconographic Collections Keywords: portrait prints; Hildegard von Bingen; engravings; W. Marshall",
+     "bredd": 1559,
+     "hojd": 2073,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Hildegard_von_Bingen._Line_engraving_by_W._Marshall_%283x4_cropped%29.jpg/960px-Hildegard_von_Bingen._Line_engraving_by_W._Marshall_%283x4_cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Engraved portraits of women at bust length",
+      "Engravings in the Wellcome Collection",
+      "Engravings of Christian nuns",
+      "Hildegard von Bingen",
+      "Portraits in the Wellcome Collection",
+      "Portraits of Christian nuns",
+      "William Marshall (illustrator)"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-hildegard-av-bingen__Hildegard_von_Bingen._Line_engraving_by_W._Marshall_(3x4_cropped).jpg"
+    },
+    {
+     "fil": "File:Hildegard von Bingen.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Hildegard_von_Bingen.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Unknown author Unknown author",
+     "datum": "2008-10-02 11:12:41",
+     "datum_original": null,
+     "datum_fil": "2008-10-02 11:12:41",
+     "kredit": "Miniature from the Rupertsberg Codex of Liber Scivias.",
+     "beskrivning": "Hildegard von Bingen receives a divine inspiration and passes it on to her scribe.",
+     "bredd": 1354,
+     "hojd": 1980,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Hildegard_von_Bingen.jpg/960px-Hildegard_von_Bingen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Female musicians in art",
+      "Hildegard von Bingen",
+      "Medieval miniatures of nuns",
+      "Medieval miniatures of saints",
+      "Scivias",
+      "Visions of Christian saints"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-hildegard-av-bingen__Hildegard_von_Bingen.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-razia-sultan",
+   "titel": "Razia Sultan",
+   "start": 1205,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Equestrian miniature painting of Razia Sultana, circa 18th century.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Equestrian_miniature_painting_of_Razia_Sultana,_circa_18th_century.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Unknown author Unknown author",
+     "datum": "circa 18th century",
+     "datum_original": "circa 18th century",
+     "datum_fil": "2024-04-12 22:34:16",
+     "kredit": "[1]",
+     "beskrivning": "Equestrian miniature painting of Razia Sultana (alt. known as 'Sultan Razia' or 'Sultana Razia Begum'), circa 18th century. Her full name was 'Raziyyat-Ud-Dunya Wa Ud-Din'. This equestrian painting also resembles paintings known to depict Chand Bibi.",
+     "bredd": 1099,
+     "hojd": 1297,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Equestrian_miniature_painting_of_Razia_Sultana%2C_circa_18th_century.jpg/960px-Equestrian_miniature_painting_of_Razia_Sultana%2C_circa_18th_century.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Razia Sultana"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-razia-sultan__Equestrian_miniature_painting_of_Razia_Sultana,_circa_18th_century.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-shajar-al-durr",
+   "titel": "Shajar al-Durr",
+   "start": 1220,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Dinar sheger ed durr.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Dinar_sheger_ed_durr.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Stanley Lane Poole",
+     "datum": "1901",
+     "datum_original": "1901",
+     "datum_fil": "2009-04-14 12:56:40",
+     "kredit": "https://archive.org/details/historyofegypt034980mbp",
+     "beskrivning": "coin of Sheger de-durr Cairo 1250 British museum collection",
+     "bredd": 1024,
+     "hojd": 486,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Dinar_sheger_ed_durr.jpg/960px-Dinar_sheger_ed_durr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "1250 in Egypt",
+      "Coins of the Mamluk Sultanate (Cairo)",
+      "Gold dinar",
+      "Shajar al-Durr"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-anacaona",
+   "titel": "Anacaona",
+   "start": 1474,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:Vida y viajes de Cristóbal Colón-1852-Honores Tributados à la Reina Anacaona.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Vida_y_viajes_de_Crist%C3%B3bal_Col%C3%B3n-1852-Honores_Tributados_%C3%A0_la_Reina_Anacaona.png",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Vida y viajes de Cristóbal Colón / por Washington Irving. Madrid: Impr. de Gaspar y Roig, 1852",
+     "datum": "1852-01-01",
+     "datum_original": "1852-01-01",
+     "datum_fil": "2018-01-31 02:13:59",
+     "kredit": "http://cdigital.dgb.uanl.mx/la/1080012356/1080012356_029.pdf",
+     "beskrivning": "Honors to Queen Anacaona",
+     "bredd": 1575,
+     "hojd": 1123,
+     "mime": "image/png",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Vida_y_viajes_de_Crist%C3%B3bal_Col%C3%B3n-1852-Honores_Tributados_%C3%A0_la_Reina_Anacaona.png/960px-Vida_y_viajes_de_Crist%C3%B3bal_Col%C3%B3n-1852-Honores_Tributados_%C3%A0_la_Reina_Anacaona.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "1496 in the Caribbean",
+      "Anacaona",
+      "Vida y viajes de Cristobal Colón (1851)"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-anacaona__Vida_y_viajes_de_Cristóbal_Colón-1852-Honores_Tributados_à_la_Reina_Anacaona.png"
+    },
+    {
+     "fil": "File:Vida y viajes de Cristobal Colón, 1851 Honores tributados a la Reina (3819533241).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Vida_y_viajes_de_Cristobal_Col%C3%B3n,_1851_Honores_tributados_a_la_Reina_(3819533241).jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Fondo Antiguo de la Biblioteca de la Universidad de Sevilla from Sevilla, España",
+     "datum": "2009-08-14 12:09",
+     "datum_original": "2009-08-14 12:09",
+     "datum_fil": "2022-09-18 16:48:26",
+     "kredit": "574023",
+     "beskrivning": "Honores tributados a la Reina",
+     "bredd": 2101,
+     "hojd": 1581,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Vida_y_viajes_de_Cristobal_Col%C3%B3n%2C_1851_Honores_tributados_a_la_Reina_%283819533241%29.jpg/960px-Vida_y_viajes_de_Cristobal_Col%C3%B3n%2C_1851_Honores_tributados_a_la_Reina_%283819533241%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "1496 in the Caribbean",
+      "Anacaona",
+      "People in the history of Hispaniola",
+      "Taíno",
+      "Vida y viajes de Cristobal Colón (1851)"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-anacaona__Vida_y_viajes_de_Cristobal_Colón,_1851_Honores_tributados_a_la_Reina_(3819533241).jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-malintzin",
+   "titel": "Malintzin (La Malinche)",
+   "start": 1500,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:MOM D093 Donna Marina (La Malinche).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:MOM_D093_Donna_Marina_(La_Malinche).jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Unknown author Unknown author",
+     "datum": "1916-06-12",
+     "datum_original": "1916-06-12",
+     "datum_fil": "2017-06-24 09:51:14",
+     "kredit": "Internet Archive",
+     "beskrivning": "Donna Marina (La Malinche), from \" The Mastering of Mexico \" by Kate Stephens (1916) New York: The MacMillan Company. Illustration between pages 64-65.",
+     "bredd": 1180,
+     "hojd": 1637,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/MOM_D093_Donna_Marina_%28La_Malinche%29.jpg/960px-MOM_D093_Donna_Marina_%28La_Malinche%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "La Malinche",
+      "The Mastering of Mexico (book)"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-malintzin__MOM_D093_Donna_Marina_(La_Malinche).jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-njinga",
+   "titel": "Njinga",
+   "start": 1583,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Ann Zingha.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Ann_Zingha.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Achille Devéria",
+     "datum": "1830s date QS:P571,+1830-00-00T00:00:00Z/8",
+     "datum_original": "1830s date QS:P571,+1830-00-00T00:00:00Z/8",
+     "datum_fil": "2014-09-19 01:40:50",
+     "kredit": "http://www.npg.org.uk/collections/search/portraitLarge/mw150782/Ann-Zingha",
+     "beskrivning": "Hand colored lithograph of the woman known as 'Queen Ginga' in Portugal. Her name was Nzinga Mbande , although her name when converting to Christianity was 'Ana de Sousa'. Drawing from the collection of the National Portrait Gallery in London.",
+     "bredd": 602,
+     "hojd": 800,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/21/Ann_Zingha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "1830s lithographs of women",
+      "1830s portrait lithographs of women",
+      "African women in art",
+      "Collections of the National Portrait Gallery, London",
+      "François Le Villain",
+      "Lithographs of royalty",
+      "Nzinga",
+      "Works after Achille Devéria"
+     ],
+     "smal": true,
+     "hamtad_fil": "person-njinga__Ann_Zingha.jpg"
+    },
+    {
+     "fil": "File:Memoirs of Celebrated Women of All Countries (1834) - Ann Zingha.png",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Memoirs_of_Celebrated_Women_of_All_Countries_(1834)_-_Ann_Zingha.png",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Laure Junot, Duchess of Abrantès",
+     "datum": "2026-08-14 12:33:15",
+     "datum_original": null,
+     "datum_fil": "2026-08-14 12:33:15",
+     "kredit": "File:Memoirs of celebrated women of all countries (IA memoirsofcelebra00abra).pdf",
+     "beskrivning": "Image from Memoirs of Celebrated Women of All Countries . François Le Villain was the lithographer of this specific painting.",
+     "bredd": 1337,
+     "hojd": 1741,
+     "mime": "image/png",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Memoirs_of_Celebrated_Women_of_All_Countries_%281834%29_-_Ann_Zingha.png/960px-Memoirs_of_Celebrated_Women_of_All_Countries_%281834%29_-_Ann_Zingha.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Book illustrations",
+      "Memoirs of Celebrated Women of All Countries",
+      "Nzinga"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-njinga__Memoirs_of_Celebrated_Women_of_All_Countries_(1834)_-_Ann_Zingha.png"
+    }
+   ]
+  },
+  {
+   "id": "person-sor-juana",
+   "titel": "Sor Juana Inés de la Cruz",
+   "start": 1648,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:Sor Juana Inés de la Cruz, 1732 - Fray Miguel de Herrera.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Sor_Juana_In%C3%A9s_de_la_Cruz,_1732_-_Fray_Miguel_de_Herrera.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Fray Miguel de Herrera",
+     "datum": "2019-12-28 18:08:50",
+     "datum_original": "2019-12-28 18:08:50",
+     "datum_fil": "2020-01-02 05:00:54",
+     "kredit": "Museo Nacional de Arte (MUNAL)",
+     "beskrivning": "Sor Juana Inés de la Cruz, 1732 - Fray Miguel de Herrera",
+     "bredd": 2337,
+     "hojd": 2666,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Sor_Juana_In%C3%A9s_de_la_Cruz%2C_1732_-_Fray_Miguel_de_Herrera.jpg/960px-Sor_Juana_In%C3%A9s_de_la_Cruz%2C_1732_-_Fray_Miguel_de_Herrera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Sor Juana Inés de la Cruz, Frey Miguel de Herrera (1732)"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-sor-juana__Sor_Juana_Inés_de_la_Cruz,_1732_-_Fray_Miguel_de_Herrera.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-micaela-bastidas",
+   "titel": "Micaela Bastidas",
+   "start": 1744,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:Bastidas.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Bastidas.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Unknown author Unknown author",
+     "datum": "2013-07-12 16:37:23",
+     "datum_original": "2013-07-12 16:37:23",
+     "datum_fil": "2013-07-16 20:20:00",
+     "kredit": "Sesquicentenario de la Independencia del Perú 1821-1971",
+     "beskrivning": "Micaela Bastidas (1742-1781)",
+     "bredd": 383,
+     "hojd": 493,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Bastidas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Paintings of Micaela Bastidas"
+     ],
+     "smal": true,
+     "hamtad_fil": "person-micaela-bastidas__Bastidas.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-mary-wollstonecraft",
+   "titel": "Mary Wollstonecraft",
+   "start": 1759,
+   "varldsdel": "Europa",
+   "kandidater": [
+    {
+     "fil": "File:Mary Wollstonecraft by John Opie (c. 1797).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_by_John_Opie_(c._1797).jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "John Opie",
+     "datum": "circa 1797 date QS:P571,+1797-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_original": "circa 1797 date QS:P571,+1797-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_fil": "2017-04-06 01:29:52",
+     "kredit": "one or more third parties have made copyright claims against Wikimedia Commons in relation to the work from which this is sourced or a purely mechanical reproduction thereof . This may be due to recognition of the \" sweat of the brow \" doctrine, allowing works to be eligible for protection through skill and labour, and not purely by originality as is the case in the United States (where this website is hosted). These claims may or may not be valid in all jurisdictions. As such, use of this image in the jurisdiction of the claimant or other countries may be regarded as copyright infringement . Please see Commons:When to use the PD-Art tag for more information.",
+     "beskrivning": null,
+     "bredd": 1020,
+     "hojd": 1244,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mary_Wollstonecraft_by_John_Opie_%28c._1797%29.jpg/960px-Mary_Wollstonecraft_by_John_Opie_%28c._1797%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "1797 oil on canvas paintings in the United Kingdom",
+      "1797 portrait paintings of women",
+      "18th-century oil portraits of women at half length",
+      "18th-century portrait paintings in the National Portrait Gallery, London",
+      "Female portrait paintings by John Opie",
+      "Portraits of Mary Wollstonecraft"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-mary-wollstonecraft__Mary_Wollstonecraft_by_John_Opie_(c._1797).jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-kaahumanu",
+   "titel": "Kaʻahumanu",
+   "start": 1768,
+   "varldsdel": "Oceanien",
+   "kandidater": [
+    {
+     "fil": "File:Queen Ka'ahumanu.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Queen_Ka%27ahumanu.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Louis Choris (Life time: 1795-1828)",
+     "datum": "1816",
+     "datum_original": "1816",
+     "datum_fil": "2012-09-29 21:13:25",
+     "kredit": "Original publication : 1816 Immediate source : google images",
+     "beskrivning": "The queen of old Hawaii Queen Ka'ahumanu. 1768-1832",
+     "bredd": 451,
+     "hojd": 510,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/9/92/Queen_Ka%27ahumanu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Kaʻahumanu"
+     ],
+     "smal": true,
+     "hamtad_fil": "person-kaahumanu__Queen_Ka_ahumanu.jpg"
+    },
+    {
+     "fil": "File:Queen Kaahumanu.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Queen_Kaahumanu.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "James J. Williams",
+     "datum": "not given",
+     "datum_original": "not given",
+     "datum_fil": "2006-07-31 07:33:51",
+     "kredit": "Scanned from page 46 of Grant, Glenn (2004) Hawai`i Looking Back: An illustrated History of the Islands , Mutual Publishing, pp. 454pp",
+     "beskrivning": "Retouched image of Queen Kaahumanu, done by J. J. Williams after Louis Choris' 1816 portrait of the Queen.",
+     "bredd": 1035,
+     "hojd": 1417,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Queen_Kaahumanu.jpg/960px-Queen_Kaahumanu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "James J. Williams",
+      "Kaʻahumanu"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-kaahumanu__Queen_Kaahumanu.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-truganini",
+   "titel": "Truganini",
+   "start": 1812,
+   "varldsdel": "Oceanien",
+   "kandidater": [
+    {
+     "fil": "File:Truganini - Charles Woolley (cropped).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Truganini_-_Charles_Woolley_(cropped).jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Charles A. Woolley",
+     "datum": "circa 1866 date QS:P,+1866-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_original": "circa 1866 date QS:P,+1866-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_fil": "2025-12-16 15:43:52",
+     "kredit": "National Library of Australia Image was published prior to 1930, see 1895 publication in The Tasmanian : https://trove.nla.gov.au/newspaper/article/199063606",
+     "beskrivning": "Aboriginal Tasmanian woman Truganini",
+     "bredd": 1330,
+     "hojd": 1862,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Truganini_-_Charles_Woolley_%28cropped%29.jpg/960px-Truganini_-_Charles_Woolley_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Photographs by Charles Alfred Woolley",
+      "Truganini"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-truganini__Truganini_-_Charles_Woolley_(cropped).jpg"
+    },
+    {
+     "fil": "File:Trugannini 1866.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Trugannini_1866.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Unknown author Unknown author",
+     "datum": "1866",
+     "datum_original": "1866",
+     "datum_fil": "2008-02-16 08:07:33",
+     "kredit": "Original photo taken (according to the museum display) in 1866",
+     "beskrivning": "Picture of - photo of a display from the local history museum at Devonport, Tasmania, Australia",
+     "bredd": 324,
+     "hojd": 465,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/4/41/Trugannini_1866.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Truganini"
+     ],
+     "smal": true,
+     "hamtad_fil": "person-truganini__Trugannini_1866.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-harriet-tubman",
+   "titel": "Harriet Tubman",
+   "start": 1822,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:Harriet Tubman (circa 1885).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Harriet_Tubman_(circa_1885).jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Horatio Seymour Squyer",
+     "datum": "circa 1885 date QS:P,+1885-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_original": "circa 1885 date QS:P,+1885-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_fil": "2019-08-26 01:57:30",
+     "kredit": "National Portrait Gallery: https://npg.si.edu/object/npg_NPG.2006.86",
+     "beskrivning": "Harriet Tubman",
+     "bredd": 870,
+     "hojd": 1160,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/6/61/Harriet_Tubman_%28circa_1885%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "1885 black and white portrait photographs of women",
+      "African American history of the 1880s",
+      "Female headgear in portraits",
+      "Harriet Tubman",
+      "Photographs by Horatio Seymour Squyer",
+      "Portrait photographs of African Americans",
+      "Sepia portrait photographs of women",
+      "Women of the United States in 1885"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-harriet-tubman__Harriet_Tubman_(circa_1885).jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-liliuokalani",
+   "titel": "Liliʻuokalani",
+   "start": 1838,
+   "varldsdel": "Oceanien",
+   "kandidater": [
+    {
+     "fil": "File:Liliʻuokalani.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Lili%CA%BBuokalani.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "James J. Williams / Adam Cuerden",
+     "datum": "circa 1891 date QS:P,+1891-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_original": "circa 1891 date QS:P,+1891-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_fil": "2026-02-14 18:31:35",
+     "kredit": "[1]",
+     "beskrivning": "Photograph of Liliuokalani , the last sovereign of the Hawaiian kingdom. Gelatin silver print, sepia toned ; sheet 38 x 29 cm. Notation on recto: \"To the Hon. Josephus Daniels, Secretary of the Navy, from Liliuokalani, Hawaii, October 1916.\"",
+     "bredd": 3186,
+     "hojd": 4427,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Lili%CA%BBuokalani.jpg/960px-Lili%CA%BBuokalani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Adam Cuerden's restorations",
+      "Liliuokalani sitting on chair draped with feather cloak, c. 1891 (photograph by James J. Williams)"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-liliuokalani__Liliʻuokalani.jpg"
+    },
+    {
+     "fil": "File:Liliuokalani in 1880, from- Hawaii album, p. 49, portrait of a woman (cropped).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Liliuokalani_in_1880,_from-_Hawaii_album,_p._49,_portrait_of_a_woman_(cropped).jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Unknown author Unknown author",
+     "datum": "circa 1880 date QS:P,+1880-00-00T00:00:00Z/9,P1480,Q5727902 Many of the photographs date to prior to the album's creation",
+     "datum_original": "circa 1880 date QS:P,+1880-00-00T00:00:00Z/9,P1480,Q5727902 Many of the photographs date to prior to the album's creation",
+     "datum_fil": "2019-12-28 04:24:02",
+     "kredit": "This image is available from the United States Library of Congress 's Prints and Photographs division under the digital ID ds.09919 . This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing .",
+     "beskrivning": ":Title: [Hawaii album, p. 49, portrait of a woman] Date Created/Published: [ca. 1880] Medium: 1 photograph on 1 sheet : albumen print ; sheet 34 x 26 cm; image 31 x 21 cm. Summary: Photograph shows a head-and-shoulders portrait of a Hawaiian woman. Reproduction Number: LC-DIG-ds-09919 (digital file from original) Rights Advisory: No known restrictions on publication. Access Advisory: Please allow fourteen days advance notice to view materials. (Note: material is very fragile and requires special handling). Use digital images. For information see \"Access to Unprocessed Materials,\"( https://www.loc.gov/rr/print/info/022_unpr.html ) Call Number: Unprocessed in PR 13 CN 1978:158, p. 49 [P&P] Repository: Library of Congress Prints and Photographs Division Washington, D.C. 20540 USA http://hdl.loc.gov/loc.pnp/pp.print Notes: Title devised by Library staff. In album: [Hawaii album], p. 49. Forms part of: [Hawaii album] Accession box no. DLC/PR 13 CN 1978:158, container 1 Subjects: Hawaiians--Clothing & dress--1870-1890. Women--Hawaii--1870-1890. Format: Albumen prints--1870-1890. Albums--1870-1890. Portrait photographs--1870-1890. Collections: Miscellaneous Items in High Demand Part of: [Hawaii album]",
+     "bredd": 1956,
+     "hojd": 2446,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Liliuokalani_in_1880%2C_from-_Hawaii_album%2C_p._49%2C_portrait_of_a_woman_%28cropped%29.jpg/960px-Liliuokalani_in_1880%2C_from-_Hawaii_album%2C_p._49%2C_portrait_of_a_woman_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Hawaii album (1880)",
+      "Liliuokalani in photographs",
+      "Portraits",
+      "Women with earrings"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-liliuokalani__Liliuokalani_in_1880,_from-_Hawaii_album,_p._49,_portrait_of_a_woman_(cropped).jpg"
+    },
+    {
+     "fil": "File:Liliuokalani, photograph by Prince, of Washington.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Liliuokalani,_photograph_by_Prince,_of_Washington.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "George Prince, of Washington, DC",
+     "datum": "circa 1898 date QS:P,+1898-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_original": "circa 1898 date QS:P,+1898-00-00T00:00:00Z/9,P1480,Q5727902",
+     "datum_fil": "2016-10-31 11:05:01",
+     "kredit": "John Roy Musick (1898) Hawaii, Our New Possessions , Funk & Wagnalls, p. 348",
+     "beskrivning": "Queen Liliuokalani.",
+     "bredd": 1970,
+     "hojd": 2490,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Liliuokalani%2C_photograph_by_Prince%2C_of_Washington.jpg/960px-Liliuokalani%2C_photograph_by_Prince%2C_of_Washington.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Feather clothing",
+      "Hawaii in the 1890s",
+      "Liliuokalani in photographs"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-yaa-asantewaa",
+   "titel": "Yaa Asantewaa",
+   "start": 1840,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Ejisu Roundabout.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Ejisu_Roundabout.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Noahalorwu",
+     "datum": "2016-09-17 14:56:19",
+     "datum_original": "2016-09-17 14:56:19",
+     "datum_fil": "2016-09-29 10:49:17",
+     "kredit": "Own work",
+     "beskrivning": "Ejisu roundabout having Yaa Asantewaa's monument.",
+     "bredd": 6000,
+     "hojd": 3376,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Ejisu_Roundabout.jpg/960px-Ejisu_Roundabout.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Cultural heritage monuments in Ghana",
+      "Unidentified locations in Ghana",
+      "Yaa Asantewaa"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-yaa-asantewaa__Ejisu_Roundabout.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-taytu-betul",
+   "titel": "Taytu Betul",
+   "start": 1851,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Taytu Betul.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Taytu_Betul.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Le Petit Journal - H. Meyer",
+     "datum": "1896-03-29",
+     "datum_original": "1896-03-29",
+     "datum_fil": "2009-10-06 19:58:34",
+     "kredit": "Own scan : Le Petit Journal - 29 mars 1896",
+     "beskrivning": "Page from old french newspaper \"Le Petit Journal\" depicting Taytu Betul",
+     "bredd": 3734,
+     "hojd": 5433,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Taytu_Betul.jpg/960px-Taytu_Betul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "1896 Le Petit Journal",
+      "Drawings by Henri Meyer",
+      "Journal (text)",
+      "Le Petit Journal (covers)",
+      "Le Petit Journal (portraits)",
+      "Taytu Betul of Ethiopia"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-taytu-betul__Taytu_Betul.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-gabriela-mistral",
+   "titel": "Gabriela Mistral",
+   "start": 1889,
+   "varldsdel": "Amerika",
+   "kandidater": [
+    {
+     "fil": "File:Gabriela Mistral 1945.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Gabriela_Mistral_1945.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Anna Riwkin-Brick",
+     "datum": "1945",
+     "datum_original": "1945",
+     "datum_fil": "2012-07-29 03:51:44",
+     "kredit": "http://nobelprize.org/nobel_prizes/literature/laureates/1945/mistral-bio.html",
+     "beskrivning": "Gabriela Mistral , Nobel laureate in Literature 1945",
+     "bredd": 280,
+     "hojd": 396,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/6/64/Gabriela_Mistral_1945.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Gabriela Mistral",
+      "Photographs by Anna Riwkin-Brick"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-whina-cooper",
+   "titel": "Whina Cooper",
+   "start": 1895,
+   "varldsdel": "Oceanien",
+   "kandidater": [
+    {
+     "fil": "File:Whina Cooper 1975 (facecrop).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Whina_Cooper_1975_(facecrop).jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Copyrighted free use",
+     "licensklass": null,
+     "licensstatus": "avvisad",
+     "licensadress": null,
+     "upphovsperson": "Christian Heinegg",
+     "datum": "Taken on 25 September 1975",
+     "datum_original": "Taken on 25 September 1975",
+     "datum_fil": "2026-08-03 01:16:48",
+     "kredit": "http://find.natlib.govt.nz/primo_library/libweb/action/dlDisplay.do?dscnt=0&vid=TF&dstmp=1279099208548&docId=nlnz_tapuhi1200316&fromLogin=true",
+     "beskrivning": "Whina Cooper addressing Maori Land March at Hamilton, 25 September 1975 Photographer: Christian Heinegg C F Heinegg Collection Reference number: 35mm-87529-13 Alexander Turnbull Library, Wellington, New Zealand",
+     "bredd": 194,
+     "hojd": 258,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Whina_Cooper_1975_%28facecrop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "1975 in New Zealand",
+      "1975 portrait photographs of women",
+      "79-year-old human females",
+      "Events in Hamilton, New Zealand",
+      "Females with rings",
+      "Māori cloaks",
+      "Old women with gray hair",
+      "Pink female clothing",
+      "Whina Cooper",
+      "Women wearing shawls"
+     ],
+     "smal": true,
+     "licens_skal": "licensen är inte tillåten (Copyrighted free use)",
+     "hamtad_fil": null
+    }
+   ]
+  },
+  {
+   "id": "person-salote-tupou-iii",
+   "titel": "Sālote Tupou III",
+   "start": 1900,
+   "varldsdel": "Oceanien",
+   "kandidater": [
+    {
+     "fil": "File:Salote Tupou III of Tonga in coronation robe-crop.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Salote_Tupou_III_of_Tonga_in_coronation_robe-crop.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Tornquist",
+     "datum": "1918-10-11",
+     "datum_original": "1918-10-11",
+     "datum_fil": "2016-09-27 14:08:08",
+     "kredit": "http://www.aucklandcity.govt.nz/dbtw-wpd/exec/dbtwpub.dll?BU=http%3A%2F%2Fwww.aucklandcity.govt.nz%2Fdbtw-wpd%2FHeritageImages%2Findex.htm&AC=QBE_QUERY&TN=heritageimages&QF0=ID&NP=2&RF=HIORecordSearch&MR=5&QI0=%3D%22601-2964E%22",
+     "beskrivning": "Salote Tupou III in her coronation robe. Full length portrait of the Queen of Tonga wearing a crown, necklace, light coloured dress, dark coloured long velvet cloak edged in fur.",
+     "bredd": 550,
+     "hojd": 856,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/8/85/Salote_Tupou_III_of_Tonga_in_coronation_robe-crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Knights of the Order of Pouono",
+      "Sālote Tupou III of Tonga"
+     ],
+     "smal": true,
+     "hamtad_fil": "person-salote-tupou-iii__Salote_Tupou_III_of_Tonga_in_coronation_robe-crop.jpg"
+    },
+    {
+     "fil": "File:Queen Salote.PNG",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Queen_Salote.PNG",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Tonga_1_Pa'anga_1980_front.jpg : Tonga derivative work: Makakaaaa ( talk )",
+     "datum": "2011-06-05 09:21",
+     "datum_original": "2011-06-05 09:21",
+     "datum_fil": "2011-06-05 09:21:56",
+     "kredit": "Tonga_1_Pa'anga_1980_front.jpg",
+     "beskrivning": "Tonga, 1 Pa'anga, 1980, front, 27 x 42 mm, cu/ni",
+     "bredd": 344,
+     "hojd": 430,
+     "mime": "image/png",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Queen_Salote.PNG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Sālote Tupou III of Tonga"
+     ],
+     "smal": true,
+     "hamtad_fil": "person-salote-tupou-iii__Queen_Salote.png"
+    }
+   ]
+  },
+  {
+   "id": "person-umm-kulthum",
+   "titel": "Umm Kulthum",
+   "start": 1904,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Umm Kulthum as Fatimah.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Umm_Kulthum_as_Fatimah.jpg",
+     "kalla": "wikidata-P18",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Production company",
+     "datum": "15 December 1947",
+     "datum_original": "15 December 1947",
+     "datum_fil": "2026-04-02 23:21:51",
+     "kredit": "https://m.imdb.com/title/tt0237233/mediaviewer/rm1088215554/",
+     "beskrivning": "Egyptian singer and actress Umm Kulthum in the 1947 film Fatimah",
+     "bredd": 316,
+     "hojd": 437,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/9/96/Umm_Kulthum_as_Fatimah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "1947 films",
+      "Umm Kulthum"
+     ],
+     "smal": true,
+     "hamtad_fil": "person-umm-kulthum__Umm_Kulthum_as_Fatimah.jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-wangari-maathai",
+   "titel": "Wangari Maathai",
+   "start": 1940,
+   "varldsdel": "Afrika",
+   "kandidater": [
+    {
+     "fil": "File:Wangari Matthai 2001 (cropped).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Wangari_Matthai_2001_(cropped).jpg",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY-SA 2.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/2.0",
+     "upphovsperson": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA",
+     "datum": "Taken in 2005",
+     "datum_original": "Taken in 2005",
+     "datum_fil": "2021-10-21 19:08:40",
+     "kredit": "Wangari Matthai",
+     "beskrivning": "From Wash. D.C. 2005 capitol hill copyright John Mathew Smith 2001",
+     "bredd": 466,
+     "hojd": 656,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Wangari_Matthai_2001_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "2005 in Washington, D.C.",
+      "2005 photographs of the United States",
+      "Wangari Maathai"
+     ],
+     "smal": true,
+     "hamtad_fil": "person-wangari-maathai__Wangari_Matthai_2001_(cropped).jpg"
+    }
+   ]
+  },
+  {
+   "id": "person-benazir-bhutto",
+   "titel": "Benazir Bhutto",
+   "start": 1953,
+   "varldsdel": "Asien",
+   "kandidater": [
+    {
+     "fil": "File:Oliver Mark - Benazir Bhutto, Dubai 2006 (cropped).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Oliver_Mark_-_Benazir_Bhutto,_Dubai_2006_(cropped).jpg",
+     "kalla": "wikidata-P18",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": null,
+     "datum": "2023-01-08 18:34:55",
+     "datum_original": null,
+     "datum_fil": "2023-01-08 18:34:55",
+     "kredit": "Oliver Mark",
+     "beskrivning": null,
+     "bredd": 1392,
+     "hojd": 1737,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Oliver_Mark_-_Benazir_Bhutto%2C_Dubai_2006_%28cropped%29.jpg/960px-Oliver_Mark_-_Benazir_Bhutto%2C_Dubai_2006_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "2006 black and white portrait photographs of women",
+      "21st-century black and white portrait photographs of sitting women at bust length",
+      "Benazir Bhutto in 2006",
+      "Female headgear in the 2000s",
+      "Women wearing headscarves in Pakistan"
+     ],
+     "smal": false,
+     "hamtad_fil": "person-benazir-bhutto__Oliver_Mark_-_Benazir_Bhutto,_Dubai_2006_(cropped).jpg"
+    }
+   ]
+  }
+ ]
+}
