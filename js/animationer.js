@@ -74,10 +74,10 @@ export async function createAnimationer(app) {
   ruta.id = 'animation'; ruta.setAttribute('role', 'dialog'); ruta.className = 'animation-ruta'; ruta.hidden = true;
   const rad = (typ, klass) => { const el = document.createElement(typ); el.className = klass; return el; };
   const klocka = rad('p', 'animation-klocka'), rubrik = rad('p', 'animation-text'), om = rad('p', 'animation-om'), knappar = rad('div', 'animation-knappar');
-  const spela = rad('button', 'chip-btn animation-spela'), stang = rad('button', 'chip-btn');
-  spela.type = stang.type = 'button'; spela.id = 'animation-spela'; stang.id = 'animation-stang';
+  const spela = rad('button', 'chip-btn animation-spela'), pausa = rad('button', 'chip-btn animation-pausa'), stang = rad('button', 'chip-btn');
+  spela.type = pausa.type = stang.type = 'button'; pausa.hidden = true; spela.id = 'animation-spela'; pausa.id = 'animation-pausa'; stang.id = 'animation-stang';
   stang.textContent = ui('animation.close');
-  knappar.append(spela, stang);
+  knappar.append(spela, pausa, stang);
   const stegen = rad('ol', 'animation-steg'), stegDet = rad('details', 'animation-forlopp sr-only'), stegSum = document.createElement('summary');
   stegDet.append(stegSum, stegen); stegDet.open = true; // dold lista för skärmläsare, eller synlig lista när rörelsen är av eller animationen är klar (#4996)
   let slut = false;
@@ -289,7 +289,11 @@ export async function createAnimationer(app) {
     spela.dataset.state = ogonblick.state;
     const fokus = spela === document.activeElement;
     spela.hidden = !spelar && (lugn() || !!nu?.scen.stilla); // en stilla scen visas en gång, utan Spela om
+    // Pausa och Fortsätt (#5400): bara medan det spelas. Etiketten byts, så att skärmläsaren hör vad knappen gör nu
+    const pausad = spelar && ogonblick.paused, hadeFokus = pausa === document.activeElement;
+    pausa.hidden = !spelar; pausa.textContent = ui(pausad ? 'animation.resume' : 'animation.pause'); pausa.dataset.state = pausad ? 'paused' : 'playing';
     if (spela.hidden && fokus) stang.focus({ preventScroll: true });
+    if (pausa.hidden && hadeFokus) (spela.hidden ? stang : spela).focus({ preventScroll: true });
   }
   /** Händelsernas färgade sken på kartan släcks för en scen som vill det (utanSken), och tänds igen efteråt. */
   function slack(pa) {
@@ -515,6 +519,8 @@ export async function createAnimationer(app) {
     if (nu) { nu.scen.bild?.(); placeraLappar(); }
   }, () => !!nu && (ogonblick.state === 'playing' || !!nu.spola));
 
+  pausa.addEventListener('click', () => { if (ogonblick.paused) ogonblick.resume(); else ogonblick.pause(); });
+  ogonblick.onPause = () => synkaKnappar();
   spela.addEventListener('click', () => { if (ogonblick.state === 'playing') stoppa(); else starta(data.byId[ogonblick.eventId]); });
   stang.addEventListener('click', stangOchVrid);
   // Escape stoppar först och stänger sedan; en öppnad dialog eller ett annat läge stoppar också
