@@ -829,6 +829,26 @@ async function run(browser, vp) {
 
   // #1167: språket väljs med en knapp i översta raden (jordglob och kod), inte i Mer. Listan har språkens egna namn,
   // "beta" för ofärdiga översättningar, tangentbord och stängregistret (en öppnad lista stänger Lager och Meny).
+  await check('mässing: bara knappar och aktiva lägen, rubriker, länkar och ramar i pergament (#5280 a)', async () => {
+    const r = await page.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      const norm = v => { const e = document.createElement('i'); e.style.color = v; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
+      const parch = norm(root.getPropertyValue('--parchment').trim()), brass = norm(root.getPropertyValue('--brass').trim());
+      const probe = (cls, tag = 'div', parent = document.body) => { const e = document.createElement(tag); e.className = cls; parent.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; };
+      const heads = ['just-nu-title', 'panel-sec', 'region-head', 'jump-label', 'quote-label', 'qs-label'].map(c => [c, probe(c)]);
+      const card = document.createElement('div'); card.className = 'detail'; document.body.appendChild(card);
+      const link = document.createElement('a'); card.appendChild(link); const linkColor = getComputedStyle(link).color; card.remove();
+      const chip = document.createElement('button'); chip.className = 'chip-btn'; chip.setAttribute('aria-pressed', 'true'); document.body.appendChild(chip);
+      const activeBg = getComputedStyle(chip).backgroundColor; chip.remove();
+      const bar = document.getElementById('focus-bar'); const barBorder = getComputedStyle(bar).borderTopColor;
+      return { parch, brass, heads, linkColor, activeBg, barBorder };
+    });
+    const bad = r.heads.filter(([, c]) => c !== r.parch).map(([n, c]) => `${n}: ${c}`);
+    if (bad.length) throw new Error(`rubriker inte i pergament (${r.parch}): ${bad.join('; ')}`);
+    if (r.linkColor === r.brass) throw new Error('länken i faktarutan är mässing');
+    if (r.activeBg !== r.brass) throw new Error(`aktivt läge ska vara mässing, är ${r.activeBg}`);
+    if (r.barBorder === 'rgb(156, 122, 60)') throw new Error('Följ-ramen är mässing');
+  });
   await check('språkknappen i översta raden (#1167)', async () => {
     const btn = page.locator('#btn-lang');
     await visible('#btn-lang');
