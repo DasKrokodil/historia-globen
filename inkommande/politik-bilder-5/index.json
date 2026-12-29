@@ -1,0 +1,248 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Norwegian_delegation_to_the_1919_International_Labour_Conference_(Washington_Conference).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Norwegian_delegation_to_the_1919_International_Labour_Conference_(Washington_Conference).jpg",
+   "bytes": 172525,
+   "sha256": "9949869bac20e0ba8428feb26b21cf35c265e9630c249c25ed1f12ea7b3e54f4",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Norwegian_delegation_to_the_1919_International_Labour_Conference_%28Washington_Conference%29.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Mr._Lee_Kuan_Yew_Mayoral_reception_1965.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Mr._Lee_Kuan_Yew_Mayoral_reception_1965.jpg",
+   "bytes": 8082049,
+   "sha256": "d11f391726f8dc8ec559284274948677b94868438ba595232373789870db23cf",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mr._Lee_Kuan_Yew_Mayoral_reception_1965.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Abd_al-Karim_Qasim_in_first_conference_After_14_July_Revolution.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Abd_al-Karim_Qasim_in_first_conference_After_14_July_Revolution.jpg",
+   "bytes": 95196,
+   "sha256": "cb7373f119032c3c212e893aca42521c6b897e3e4c5c03ac686828587a2116cc",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Abd_al-Karim_Qasim_in_first_conference_After_14_July_Revolution.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:President_John_F._Kennedy_Meets_with_Julius_Kambarage_Nyerere,_Prime_Minister_of_Tanganyika_(01).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "President_John_F._Kennedy_Meets_with_Julius_Kambarage_Nyerere,_Prime_Minister_of_Tanganyika_(01).jpg",
+   "bytes": 225908,
+   "sha256": "e8381bf98f1f2a8811cba61800c74bfd3ce9d6c560e9ccb226c7fdc3717e7d8a",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/President_John_F._Kennedy_Meets_with_Julius_Kambarage_Nyerere%2C_Prime_Minister_of_Tanganyika_%2801%29.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Koningin_Juliana_ontvangt_op_paleis_Soestdijk_de_premier_van_Trinidad,_Eric_Will,_Bestanddeelnr_914-3739.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Koningin_Juliana_ontvangt_op_paleis_Soestdijk_de_premier_van_Trinidad,_Eric_Will,_Bestanddeelnr_914-3739.jpg",
+   "bytes": 2269283,
+   "sha256": "f1da53089faa6db319ef3c12850d13d1e6912a0a72263806b596d85229875ec1",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Koningin_Juliana_ontvangt_op_paleis_Soestdijk_de_premier_van_Trinidad%2C_Eric_Will%2C_Bestanddeelnr_914-3739.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Seretse_Khama_1961.png",
+   "id": null,
+   "status": "ok",
+   "fil": "Seretse_Khama_1961.png",
+   "bytes": 310190,
+   "sha256": "f11362e19f5effc4d2d5377ebf7616bf379eb04c08cb9201e071c00e9e7d682b",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Seretse_Khama_1961.png",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Cabral_2.png",
+   "id": null,
+   "status": "ok",
+   "fil": "Cabral_2.png",
+   "bytes": 1942957,
+   "sha256": "0fffa5e08931a3f24ef014893c81ffb99d6c28f4bba4f4e8ca7efcdf022438e9",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cabral_2.png",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Bundesarchiv_Bild_183-1989-0818-034,_Berlin,_Günter_Sieber_begrüßt_Sam_Nujoma_(SWAPO,_Namibia).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Bundesarchiv_Bild_183-1989-0818-034,_Berlin,_Günter_Sieber_begrüßt_Sam_Nujoma_(SWAPO,_Namibia).jpg",
+   "bytes": 59744,
+   "sha256": "4337de9c19362ac173706fed8112c7c32bdf69f4440be286e362d9a1910b7384",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bundesarchiv_Bild_183-1989-0818-034%2C_Berlin%2C_G%C3%BCnter_Sieber_begr%C3%BC%C3%9Ft_Sam_Nujoma_%28SWAPO%2C_Namibia%29.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:President_gusmao.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "President_gusmao.jpg",
+   "bytes": 272868,
+   "sha256": "a2e9cba67463b34a0e66c7d01fe9505f427c35a45b73c9a04e00402dc5562a75",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/President_gusmao.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:José_Miguel_Infante_en_Galería_nacional_(cropped).png",
+   "id": null,
+   "status": "ok",
+   "fil": "José_Miguel_Infante_en_Galería_nacional_(cropped).png",
+   "bytes": 1075494,
+   "sha256": "4199c370a35e093760b41c24ef03f6b93295af1550dee8be9060d19fe11505ea",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jos%C3%A9_Miguel_Infante_en_Galer%C3%ADa_nacional_%28cropped%29.png",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:State_of_Pennsylvania._An_act_for_the_gradual_abolition_of_slavery,_1788.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "State_of_Pennsylvania._An_act_for_the_gradual_abolition_of_slavery,_1788.jpg",
+   "bytes": 361652,
+   "sha256": "080df99638886d41da57f4d99007d1601794bc02cc64cd66f4cc2e9eb95f0052",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/State_of_Pennsylvania._An_act_for_the_gradual_abolition_of_slavery%2C_1788.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:16_December_1989_Boulevard,_Timișoara,_August_2022_(1).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "16_December_1989_Boulevard,_Timișoara,_August_2022_(1).jpg",
+   "bytes": 2173958,
+   "sha256": "fa3eb52bcfc51ecf6e73847f04658ced20b0ca75470c44421258640912286dbd",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/16_December_1989_Boulevard%2C_Timi%C8%99oara%2C_August_2022_%281%29.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Marrakesh_Agreement_April_1994_(9308759604).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Marrakesh_Agreement_April_1994_(9308759604).jpg",
+   "bytes": 4814404,
+   "sha256": "4121b7c9f2d9c8c29322897f86df25a8cbdf2e27bf8d8944fefb36bb7bcc57e8",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Marrakesh_Agreement_April_1994_%289308759604%29.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:An_Account_of_corsica,_portrait,_p8.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "An_Account_of_corsica,_portrait,_p8.jpg",
+   "bytes": 1357774,
+   "sha256": "3d2c2177bd44c0ed9004bbeaeceb911fc564b052ec7fcca3a398ba71b413885d",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/An_Account_of_corsica%2C_portrait%2C_p8.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Dušanov_zakonik,_prizrenski_rukopis.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Dušanov_zakonik,_prizrenski_rukopis.jpg",
+   "bytes": 1525864,
+   "sha256": "4eda385c602a3a6d3da1690b713ea286066da83f6e7391b51733f98e6f57dc2a",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Du%C5%A1anov_zakonik%2C_prizrenski_rukopis.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Statue_of_Shang_Yang.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Statue_of_Shang_Yang.jpg",
+   "bytes": 2668179,
+   "sha256": "02c913f3a522593d1fc4b92c07316f9fae2041519077b796751fb72990a9d643",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Statue_of_Shang_Yang.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:King_Moshoeshoe_of_the_Basotho_with_his_ministers.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "King_Moshoeshoe_of_the_Basotho_with_his_ministers.jpg",
+   "bytes": 1223315,
+   "sha256": "28411caaf5295aeecc56b6906c8b75586dda139f8b4b95076d909aabbeccfdeb",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/King_Moshoeshoe_of_the_Basotho_with_his_ministers.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Ranavalona_II,_photograph,_standing.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Ranavalona_II,_photograph,_standing.jpg",
+   "bytes": 283880,
+   "sha256": "6dc7b814e309976a8ef8a518750bb01bc9f4b695b01339f223e93a59be3a2be4",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ranavalona_II%2C_photograph%2C_standing.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:\"Maltho_thi_afrio_lito\"_-_oudst_bekende_Nederlands_-_Lex_Salica.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Maltho_thi_afrio_lito_-_oudst_bekende_Nederlands_-_Lex_Salica.jpg",
+   "bytes": 97150,
+   "sha256": "6cadcd4edb7ab71b261b58357f2177bbb6909468a5efa0a9b0c1009a7a49acdc",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%22Maltho_thi_afrio_lito%22_-_oudst_bekende_Nederlands_-_Lex_Salica.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Stiftsbibliothek_St._Gallen_-_Gewölbekeller-CodSang729-Gesetze_der_Westgoten,_Franken_und_Alemannen-09650.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Stiftsbibliothek_St._Gallen_-_Gewölbekeller-CodSang729-Gesetze_der_Westgoten,_Franken_und_Alemannen-09650.jpg",
+   "bytes": 13180593,
+   "sha256": "d4ef729875acddd6d42fbf745262119577cfc7170207be1c523c0407b2cd0599",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Stiftsbibliothek_St._Gallen_-_Gew%C3%B6lbekeller-CodSang729-Gesetze_der_Westgoten%2C_Franken_und_Alemannen-09650.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Eva_Perón_votando.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Eva_Perón_votando.jpg",
+   "bytes": 2265287,
+   "sha256": "9e8a3812d5682121d184a96c0a0a791530845c9b632b1538c6a4af2bc0305417",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Eva_Per%C3%B3n_votando.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Louise_Weiss.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Louise_Weiss.jpg",
+   "bytes": 36854,
+   "sha256": "164826b41307856402ba3dc0364a8cbbbdc83ed8e55cf9bfdfd6630dcaff79a1",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Louise_Weiss.jpg",
+   "datum": "2026-12-29"
+  }
+ ],
+ "stoppad": null
+}
