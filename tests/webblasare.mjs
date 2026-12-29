@@ -14705,6 +14705,25 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
     if (errs?.length) throw new Error(errs.join('; '));
   });
+  await check('startskalet är nya sidan direkt: före js syns bara Samtidigt, Sök, Meny och Spela, inget gammalt skal (#5280 e)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      // main.js hålls tillbaka, så att det som står i den hårdkodade HTML-filen går att se
+      await tp.route(u => u.pathname.endsWith('/js/main.js'), () => {});
+      tp.goto(`${BASE}#y=1325`, { waitUntil: 'commit' }).catch(() => {});
+      await tp.waitForSelector('#btn-panel', { state: 'attached', timeout: T.load });
+      await tp.waitForTimeout(800);
+      const s = await tp.evaluate(() => {
+        const shown = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+        return { ids: [...document.querySelectorAll('button, summary, a[href]')].filter(shown).map(b => b.id || b.className || b.tagName), ar: document.getElementById('year-big').textContent.trim(), klass: document.documentElement.className };
+      });
+      const bad = s.ids.filter(id => /btn-events|btn-lang|btn-speed|step|SUMMARY|legend|btn-focus/.test(id));
+      if (bad.length) throw new Error(`gamla skalet syns före js: ${bad.join(', ')} (alla: ${s.ids.join(', ')})`);
+      for (const id of ['btn-panel', 'btn-search']) if (!s.ids.includes(id)) throw new Error(`${id} saknas i startskalet: ${s.ids.join(', ')}`);
+      if (s.ar !== '1325') throw new Error(`året i skalet är ${s.ar}, adressen säger 1325`);
+    } finally { await tctx.close(); }
+    if (errs?.length) throw new Error(errs.join('; '));
+  });
   await check('följarket: pausen står i Följ-raden mellan platsens rad och knapparna, och kartan får minst 42 % av höjden under paus (#3564)', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     const got = [];

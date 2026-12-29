@@ -1454,6 +1454,7 @@ async function start() {
     try { app.amnen = await (await import('./amnen-ark.js')).createAmnenArk(app); }
     catch (err) { console.error('Ämnesarket kunde inte startas', err); }
   }
+  document.documentElement.classList.remove('nya-skal', 'nya-skal-utan-ar'); // startskalet (js/start-vakt.js) släpper taget när sidans egen start är klar
   // Provläget Ditt år (#4496): bara med ?prova=dittar i dev-bygget
   if (isProva('dittar')) {
     try { (await import('./dittar.js')).createDittAr(app); }
