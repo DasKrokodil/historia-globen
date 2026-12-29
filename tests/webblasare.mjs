@@ -3373,6 +3373,29 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  // #5349 (designgenomgången 2026-12-29): Kartor-pilen är en pil, Jordens historia har egen ikon, Hela världen är ingen globikon, och Om-texten pekar inte på en grupp som saknas
+  await check('Meny (#5349): Kartor-pilen pekar uppåt när gruppen är utfälld, Jordens historia delar inte ikon med Språk, Hela världen är ingen globikon', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1325`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      await tp.evaluate(() => document.getElementById('more-toggle').click());
+      await tp.locator('#more-menu').waitFor({ state: 'visible', timeout: T.step });
+      const r = await tp.evaluate(() => {
+        const ikon = sel => document.querySelector(`${sel} use`)?.getAttribute('href');
+        return { jord: ikon('#btn-earth-history'), sprak: ikon('#btn-lang'), glob: ikon('#btn-globe'), karta: ikon('#btn-flat'), tillbaka: !!document.querySelector('#flat-reset ellipse, #flat-reset circle'), kartor: !!document.getElementById('menu-kartor') };
+      });
+      if (r.kartor) {
+        await tp.evaluate(() => { const k = document.getElementById('menu-kartor'); if (k.getAttribute('aria-expanded') !== 'true') k.click(); });
+        const grader = await tp.evaluate(() => { const m = new DOMMatrix(getComputedStyle(document.querySelector('#menu-kartor .more-chev')).transform); return Math.atan2(m.b, m.a) * 180 / Math.PI; });
+        if (Math.abs(Math.abs(grader) - 135) > 5) throw new Error(`pilen på utfälld Kartor är vriden ${grader.toFixed(0)}° (ska vara cirka ±135° så att den pekar uppåt)`);
+      }
+      if (r.jord && (r.jord === r.sprak || r.jord === r.glob)) throw new Error(`Jordens historia har samma ikon som Språk eller Glob: ${JSON.stringify(r)}`);
+      if (r.tillbaka) throw new Error('Hela världen (flat-reset) har en globikon');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Tidslinjen (#5284): temamärkets träffyta är minst 44 × 44 px på pekskärm och ett tryck 14 px under märket visar dess not', async () => {
     const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
     try {

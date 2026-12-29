@@ -40,7 +40,7 @@ export async function createAmnenArk(app) {
     const host = document.getElementById('mg-help-body');
     if (host) {
       const b = el('button', 'chip-btn', ui('geo.switch.earth')); b.type = 'button'; b.id = 'btn-earth-history';
-      b.prepend(menyIkon('#i-glob')); // som de andra raderna i Meny (#5278)
+      b.prepend(menyIkon('#i-lager')); // som de andra raderna i Meny (#5278); lagerikonen (jordlager) i stället för globen, som Språk och Glob redan har (#5349)
       b.addEventListener('click', () => document.querySelector('#mode-switch button[data-domain="geologic"]')?.click());
       host.append(b);
     }

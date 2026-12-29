@@ -7091,7 +7091,7 @@ body:has(dialog.amne-ark[open], #religion-pop:not([hidden]), .empire-area-pop:no
 /* Kartor, Lager och Stöd sidan i Meny (#4572, 2026-12-28): Kartor fäller ut de fyra kartvalen under sig */
 body.prova-amnen .amne-kartor-knapp { display: flex; align-items: center; gap: 8px; }
 body.prova-amnen .amne-kartor-knapp .more-chev { margin-left: auto; }
-body.prova-amnen .amne-kartor-knapp[aria-expanded="true"] .more-chev { transform: rotate(180deg); }
+body.prova-amnen .amne-kartor-knapp[aria-expanded="true"] .more-chev { transform: rotate(-135deg) translateY(-1px); } /* pilen uppåt: den nedåtvända är en kil, och rotate(180deg) av den gav ett hörn (#5349) */
 body.prova-amnen .amne-kartor-lista { display: flex; flex-direction: column; gap: 4px; margin: 0 0 4px 14px; padding-left: 8px; border-left: 2px solid var(--line); }
 body.prova-amnen .amne-kartor-lista[hidden] { display: none; }
 /* Mobilprov 2026-12-28 (2): fönster som låg över varandra på mobil. Spela ämnet har sin plats under sidhuvudet och lägger sig under korten; teckenförklaringen och
