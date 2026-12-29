@@ -697,9 +697,11 @@ def licenskontroll():
             check(False, f'indata: licenskontroll med {dalig} ska avvisas')
         except ValueError:
             pass
-    utdata = []
-    hl.indata_visa(hl.tolka_indata({'LAGE': 'licenskontroll', 'URVAL': 'artikelbilder-licens'}), logg=utdata.append)
-    check(utdata and utdata[0].startswith('50 bilder skulle licenskontrolleras'), f'indata: torrkörning av licenskontroll: {utdata[:1]}')
+    try:
+        hl.indata_visa(hl.tolka_indata({'LAGE': 'licenskontroll', 'URVAL': 'finns-inte-alls'}), logg=lambda *_: None)
+        check(False, 'indata: torrkörning av licenskontroll med en lista som saknas ska ge ValueError')
+    except ValueError as e:
+        check('finns inte i repot' in str(e), f'indata: torrkörning av licenskontroll nämner den saknade listan: {e}')
 
 
 def artikelbilder():
