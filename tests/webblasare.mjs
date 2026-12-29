@@ -30096,6 +30096,36 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await stangSida(tctx); }
   });
+  await check('Händelsekortets rubrik (#5403): miniatyren står före hela rubriken och delar inget ord, rubriken bryts i en egen kolumn bredvid, och ingen ::first-letter-regel gäller rubriker med miniatyr', async () => {
+    const smal = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
+    try {
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); localStorage.setItem('hg-lang', 'sv'); } catch { /* utan lagring */ } });
+      for (const [id, ar] of [['klimts-kyssen', 1907], ['lumiere-forsta-betalda-filmvisning', 1895], ['zorns-midsommardans-1897', 1897]]) {
+        await tp.goto(`${BASE}?ny=${id.slice(0, 6)}5403#y=${ar}`); // ny sidladdning för varje kort
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(600);
+        if (!(await tp.isVisible('#panel'))) await tp.click('#btn-panel');
+        await tp.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+        await tp.locator(`#event-list .event-btn[data-id="${id}"]`).first().dispatchEvent('click');
+        await tp.locator(`#detail[data-event-id="${id}"]`).waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForSelector('#detail .detail-figthumb:not([hidden])', { timeout: T.step });
+        const m = await tp.evaluate(() => {
+          const h = document.querySelector('#detail h3'), th = h.querySelector('.detail-figthumb'), tb = th.getBoundingClientRect();
+          const txt = [...h.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+          const r = document.createRange(); r.setStart(txt, 0); r.setEnd(txt, 1); const fb = r.getBoundingClientRect();
+          return { flex: getComputedStyle(h).display, tr: tb.right, fl: fb.left, ftop: fb.top, ttop: tb.top, tbot: tb.bottom, bokstav: txt.textContent.trim()[0] };
+        });
+        if (m.flex !== 'flex') throw new Error(`${id}: rubriken är ${m.flex}, ska vara flex med miniatyr bredvid texten`);
+        if (m.fl < m.tr - 0.5) throw new Error(`${id}: första bokstaven (${m.bokstav}) står före miniatyren (bokstav ${m.fl.toFixed(0)} < miniatyr ${m.tr.toFixed(0)})`);
+        if (m.ftop > m.tbot + 1) throw new Error(`${id}: första bokstaven ligger under miniatyren`);
+      }
+      const css = fs.readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+      const regler = css.split('\n').filter(l => /h3::first-letter|h3[^{]*::first-letter/.test(l) && !/:not\(:has\(\[data-figur-thumb\]\)\)::first-letter/.test(l));
+      if (regler.length) throw new Error(`::first-letter på rubriker utan skydd mot miniatyren: ${regler[0].slice(0, 100)}`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await stangSida(tctx); }
+  });
   await check('ord och mikrotext (#3499): × heter Stäng, Nästa kort och Hoppa till, en väg ut ur Kom igång och betaraden stängs av en ruta, på fem språk (#4355, #4345)', async () => {
     const smal = vp.width <= 760;
     const sprak = JSON.parse(fs.readFileSync(new URL('../data/ui/sprak.json', import.meta.url), 'utf8')).languages;
