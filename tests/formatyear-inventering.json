@@ -1,7 +1,6 @@
 {
  "_text": "Inventering av alla filer som anropar formatYear (#3779). Varje fil är antingen avstängd i jordens läge eller rena funktioner. Provet tests/formatyear-inventering.test.mjs stoppar en ny fil med formatYear som inte står här: skriv då varför anropet inte kan nås i jordens läge (eller gå via formatMa).",
  "filer": {
-    "js/medaljer.js": "Provläget ?prova=medaljer, bara i dev-bygget: medaljerna följer Visste du?-kortet, som inte gäller i jordens läge.",
   "js/ui/resa-games.js": "Tidsresenären (#472): årtalsreglaget och tidslinjen i småspelen, i människans tid; visar inte jordens läge",
     "js/animationer/serie.js": "Provläget ?prova=animationer (#4739): året i serien; animationen stängs när jordens läge slås på.",
     "js/animationer/rutt.js": "Årsklockan för en rutt med startYear (Zhang Qian): spelas bara från en händelse i människans läge.",

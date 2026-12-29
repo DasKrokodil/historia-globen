@@ -5114,7 +5114,11 @@ span.theme-event:hover { background: none; outline: none; }
   font: 400 12.5px/1.3 var(--f-body); color: var(--parchment);
 }
 .places-here[hidden] { display: none; }
-.places-here-label { font: 400 12px/1.3 var(--f-mono); color: var(--brass); letter-spacing: .04em; }
+.places-here-toggle { min-height: 44px; padding: 6px 12px; background: none; border: 0; color: var(--brass); cursor: pointer; font: 400 12px/1.3 var(--f-mono); letter-spacing: .04em; text-align: left; } /* hopfälld rad (#5409): bara knappen syns */
+.places-here-toggle::after { content: ' ▾'; }
+.places-here-toggle[aria-expanded="true"]::after { content: ' ▴'; }
+.places-here-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.places-here-list[hidden] { display: none; }
 .places-here-btn { min-height: 44px; padding: 6px 12px; font-size: var(--fs-2); }
 @media (max-width: 760px) {
   .places-here { top: 100px; right: var(--gut-r); }
@@ -6339,7 +6343,7 @@ html.calm .resa-vault, html.calm .resa-vault * { animation: none !important; tra
 .prova-medalj-bild { width: clamp(72px, 9vw, 112px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 3px solid var(--brass); box-shadow: 0 0 0 2px var(--night), 0 6px 18px rgba(0,0,0,.55); background: var(--night-3); display: grid; place-items: center; }
 .prova-medalj-bild img { width: 100%; height: 100%; object-fit: cover; }
 .prova-medalj-ikon img { width: 50%; height: 50%; }
-.prova-medalj b { padding: 0 6px; border-radius: 6px; background: var(--night); font: 600 var(--fs-1)/1.4 var(--f-mono); color: var(--brass-light); }
+.prova-medalj b { max-width: 100%; text-align: center; overflow-wrap: anywhere; padding: 0 6px; border-radius: 6px; background: var(--night); font: 600 var(--fs-1)/1.4 var(--f-mono); color: var(--brass-light); }
 .prova-medalj-namn { padding: 1px 6px; border-radius: 6px; background: var(--night); text-shadow: none; font: 400 var(--fs-2)/1.2 var(--f-display); text-align: center; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .prova-medalj i { font: 500 12px/1.4 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
 .prova-medalj.prova-bakom { opacity: .55; }
@@ -7389,3 +7393,15 @@ body.prova-amnen .more-menu .menu-group[hidden] { display: none !important; }
   #detail.detail-card[data-event-id] .detail-src-line { display: block; margin: 2px 0 8px; font: 400 var(--fs-1, 12px)/1.4 var(--f-body); color: var(--card-dim); overflow-wrap: anywhere; }
   #detail.detail-card[data-event-id] .detail-src-line a { color: var(--card-link, var(--card-ink)); text-decoration: underline; }
 }
+
+/* #5350 g: Kom igång (introduktionen, under Om) och Dela (under Dela) står i Meny igen; Lager, Ämnen, Dagens citat och Bjud på en kaffe förblir dolda (raderna ovan). */
+body.prova-amnen .more-menu :is(#btn-intro, #btn-share) { display: flex !important; }
+body.prova-amnen .app.lesson .more-menu #btn-intro { display: none !important; } /* lektionsläget döljer Kom igång som förut */
+
+/* #5350 h: kryss uppe till höger på Visste du?-kortet, döljer kortet till nästa besök. 44 × 44 px träffyta, rund mörk bakgrund så att det syns över bilderna. */
+.ff-close { position: absolute; top: 2px; right: 2px; z-index: 3; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: #fff; }
+.ff-close::before { content: ""; grid-area: 1 / 1; width: 28px; height: 28px; border-radius: 50%; background: rgba(12,16,28,.72); box-shadow: 0 0 0 1px rgba(255,255,255,.28); }
+.ff-close .icon { grid-area: 1 / 1; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; position: relative; }
+.ff-close:hover::before { background: rgba(12,16,28,.9); }
+.ff-close:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; border-radius: 10px; }
+.app.touring .ff-close, .app.lesson .ff-close { display: none; }
