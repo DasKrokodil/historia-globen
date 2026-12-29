@@ -18518,15 +18518,24 @@ async function run(browser, vp) {
   });
   // #1954 (alternativ C): inzoomat utan Fokus står raden "Länder och landskap här" med en knapp per plats under mitten av vyn;
   // knappen går att nå med Tab, har en egen aria-label och följer platsen direkt med Enter eller tryck (ingen väntan på dubbeltryck).
-  await check('raden "Länder och landskap här": knapp för platsen under mitten, når med Tab, följer direkt, ingen sidleds rullning (#1954)', async () => {
+  await check('raden "Länder och landskap här": hopfälld knapp med antal, utfälld rad med en knapp per plats, når med Tab, Följ öppnar platsrutan och följer först med Öppna, ingen sidleds rullning (#1954, #5409)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       await tp.addInitScript(() => { try { localStorage.setItem('hg-citat-visa', '1'); } catch { /* utan lagring */ } }); // citatraden är avstängd från början (#4207); provet kräver att den ändå står undan
       await tp.goto(`${BASE}?ny=platsrad#y=1850&c=-41,174,4`);
       await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       await tp.waitForSelector('#places-here:not([hidden]) button', { timeout: T.step * 3 });
-      const row = await tp.evaluate(() => { const r = document.getElementById('places-here'), b = r.querySelector('button'); const box = r.getBoundingClientRect(); return { text: r.innerText, label: b.getAttribute('aria-label'), group: r.getAttribute('role'), named: r.getAttribute('aria-labelledby'), hs: document.documentElement.scrollWidth > innerWidth, inside: box.left >= 0 && box.right <= innerWidth, h: b.getBoundingClientRect().height }; });
-      if (!/Länder och landskap här/.test(row.text) || !/Aotearoa/.test(row.text)) throw new Error(`raden säger "${row.text}"`);
+      await tp.waitForTimeout(1500); // adressens kamera har landat
+      // Hopfälld som standard (#5409): bara knappen med antalet syns, och inget har lagrats
+      const hop = await tp.evaluate(() => { const r = document.getElementById('places-here'), t = document.getElementById('places-here-toggle'); return { text: r.innerText.trim(), exp: t.getAttribute('aria-expanded'), listan: document.getElementById('places-here-list').hidden, group: r.getAttribute('role'), named: r.getAttribute('aria-labelledby'), lagrat: Object.keys(localStorage).filter(k => /places|platsrad|lander/i.test(k)) }; });
+      if (!/^Länder och landskap här \(\d+\)/.test(hop.text) || hop.exp !== 'false' || !hop.listan || /Följ/.test(hop.text)) throw new Error(`raden ska vara hopfälld: ${JSON.stringify(hop)}`);
+      if (hop.group !== 'group' || hop.named !== 'places-here-toggle' || hop.lagrat.length) throw new Error(`gruppen eller lagrat läge: ${JSON.stringify(hop)}`);
+      // Ett drag över raden gör inget: vyn och året står kvar
+      const lage0 = await tp.evaluate(() => location.hash);
+      await tp.locator('#places-here-toggle').dispatchEvent('click');
+      await tp.waitForFunction(() => document.getElementById('places-here-toggle').getAttribute('aria-expanded') === 'true', null, { timeout: T.step });
+      const row = await tp.evaluate(() => { const r = document.getElementById('places-here'), b = r.querySelector('.places-here-btn'); const box = r.getBoundingClientRect(); return { text: r.innerText, label: b.getAttribute('aria-label'), group: r.getAttribute('role'), named: r.getAttribute('aria-labelledby'), hs: document.documentElement.scrollWidth > innerWidth, inside: box.left >= 0 && box.right <= innerWidth, h: b.getBoundingClientRect().height }; });
+      if (!/Aotearoa/.test(row.text)) throw new Error(`raden säger "${row.text}"`);
       if (row.label !== 'Följ Nya Zeeland (Aotearoa)' || row.group !== 'group' || !row.named) throw new Error(`knappens eller gruppens namn: ${JSON.stringify(row)}`);
       if (row.hs || !row.inside) throw new Error('raden ger sidleds rullning eller ligger utanför skärmen');
       if (row.h < 44) throw new Error(`knappen är ${row.h} px hög, under 44 px`);
@@ -18538,16 +18547,28 @@ async function run(browser, vp) {
         return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top ? { quote: [a.top, a.bottom], places: [b.top, b.bottom] } : null;
       });
       if (over) throw new Error(`Dagens citat ligger ovanpå raden Länder och landskap här: ${JSON.stringify(over)}`);
-      if (!/^Följ Nya Zeeland/.test(row.text.split('\n')[1] ?? '')) throw new Error(`knappens synliga text säger inte Följ: ${row.text}`);
-      let reached = false;
-      for (let i = 0; i < 60 && !reached; i++) { await tp.keyboard.press('Tab'); reached = await tp.evaluate(() => document.activeElement?.classList.contains('places-here-btn')); }
-      if (!reached) throw new Error('knappen nås inte med Tab');
+      if (!/^Följ Nya Zeeland/.test(row.text.split('\n').find(r => /^Följ/.test(r)) ?? '')) throw new Error(`knappens synliga text säger inte Följ: ${row.text}`);
+      await tp.focus('#places-here-toggle');
+      await tp.keyboard.press('Tab');
+      const reached = await tp.evaluate(() => document.activeElement?.classList.contains('places-here-btn'));
+      if (!reached) throw new Error('knappen nås inte med Tab från Länder och landskap här');
       await tp.keyboard.press('Enter');
+      // Följ startar inte Följ: platsrutan öppnas med Öppna och kryss, och vyn, året och kameran är oförändrade (#5409)
+      await tp.locator('#platsruta').waitFor({ state: 'visible', timeout: T.step });
+      const efter = await tp.evaluate(() => ({ hash: location.hash, fokus: !document.getElementById('focus-bar').hidden, kryss: !!document.querySelector('#platsruta .detail-close'), oppna: [...document.querySelectorAll('#platsruta .empire-area-choice')].map(b => b.textContent), inne: document.getElementById('platsruta').contains(document.activeElement) }));
+      if (efter.fokus || !efter.kryss || !efter.inne || !efter.oppna.some(t => /^Öppna Nya Zeeland/.test(t))) throw new Error(`Följ ska öppna rutan, inte följa: ${JSON.stringify(efter)}`);
+      if (efter.hash.replace(/&?c=[^&]*/, '') !== lage0.replace(/&?c=[^&]*/, '')) throw new Error(`året eller vyn ändrades: ${lage0} → ${efter.hash}`);
+      await tp.keyboard.press('Escape');
+      await tp.locator('#platsruta').waitFor({ state: 'hidden', timeout: T.step });
+      await tp.waitForFunction(() => document.activeElement?.id === 'places-here-toggle', null, { timeout: T.step }).catch(async () => { throw new Error(`fokus gick inte tillbaka till knappen Länder och landskap här efter Escape: ${await tp.evaluate(() => (document.activeElement?.id || document.activeElement?.className || document.activeElement?.tagName) + ' / raden dold: ' + document.getElementById('places-here').hidden)}`); });
+      await tp.locator('.places-here-btn').first().dispatchEvent('click');
+      await tp.locator('#platsruta').waitFor({ state: 'visible', timeout: T.step });
+      await tp.locator('#platsruta .empire-area-choice', { hasText: 'Öppna Nya Zeeland' }).click();
       await tp.waitForFunction(() => !document.getElementById('focus-bar').hidden && /Aotearoa/.test(document.getElementById('focus-title').textContent), null, { timeout: T.step });
       // Raden uppdateras av en pollning (POLL_MS i js/ui/places-here.js), inte i samma stund som fokusraden visas: vänta in att den döljs. Kravet är oförändrat.
       await tp.waitForFunction(() => document.getElementById('places-here').hidden, null, { timeout: T.step }).catch(() => { throw new Error('raden står kvar medan platsen följs'); });
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
-      return `${vp.width} px: raden, Tab och Enter följer platsen direkt, knappen ${Math.round(row.h)} px hög`;
+      return `${vp.width} px: hopfälld rad, Följ öppnar rutan, Öppna följer platsen, knappen ${Math.round(row.h)} px hög`;
     } finally { await tctx.close(); }
   });
 

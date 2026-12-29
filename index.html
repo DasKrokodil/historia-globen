@@ -95,7 +95,7 @@
   <symbol id="i-stang" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
 <main class="app" id="app">
-  <canvas id="globe-canvas" class="globe-canvas" tabindex="0" role="region" aria-roledescription="interaktiv jordglob" data-i18n-aria-roledescription="globe.role" aria-label="Snurrbar jordglob. Dra för att snurra, scrolla eller nyp för att zooma. Med tangentbord: piltangenter snurrar, plus och minus zoomar, Escape går till årskontrollen. Enter följer platsen i mitten av vyn, om den har ett kort. Händelserna finns också i listan Samtidigt i världen." data-i18n-aria-label="globe.label"></canvas>
+  <canvas id="globe-canvas" class="globe-canvas" tabindex="0" role="region" aria-roledescription="interaktiv jordglob" data-i18n-aria-roledescription="globe.role" aria-label="Snurrbar jordglob. Dra för att snurra, scrolla eller nyp för att zooma. Med tangentbord: piltangenter snurrar, plus och minus zoomar, Escape går till årskontrollen. Enter visar vad som finns i mitten av vyn, och därifrån öppnas platsens kort. Händelserna finns också i listan Samtidigt i världen." data-i18n-aria-label="globe.label"></canvas>
   <div id="labels" class="labels"></div>
   <!-- Jämför två tider (#3485): skiljelinjen med mässingsknoppen. Knoppen är en riktig range (js/ui/comparebar.js); linjen följer den -->
   <div id="compare-divider" class="compare-divider" hidden>
@@ -122,7 +122,7 @@
   <!-- Platt vy (#292) ligger direkt efter globen, så att årtalet, korten och panelerna hamnar ovanpå kartan -->
   <div id="flat-view" class="flat-view" hidden>
     <div id="flat-box" class="flat-box">
-      <canvas id="flat-canvas" class="flat-canvas" tabindex="0" role="img" aria-roledescription="karta" data-i18n-aria-roledescription="flat.role" aria-label="Världen som en platt karta. Dra för att panorera, scrolla eller nyp för att zooma. Med tangentbord: piltangenter panorerar, plus och minus zoomar, 0 återställer. Enter följer platsen i mitten av kartan, om den har ett kort. Händelsernas etiketter nås med Tab, och händelserna finns också i listan Samtidigt i världen." data-i18n-aria-label="flat.label"></canvas>
+      <canvas id="flat-canvas" class="flat-canvas" tabindex="0" role="img" aria-roledescription="karta" data-i18n-aria-roledescription="flat.role" aria-label="Världen som en platt karta. Dra för att panorera, scrolla eller nyp för att zooma. Med tangentbord: piltangenter panorerar, plus och minus zoomar, 0 återställer. Enter visar vad som finns i mitten av kartan, och därifrån öppnas platsens kort. Händelsernas etiketter nås med Tab, och händelserna finns också i listan Samtidigt i världen." data-i18n-aria-label="flat.label"></canvas>
       <div id="flat-labels" class="flat-labels"></div>
       <div class="flat-zoom" role="group" aria-label="Zooma kartan" data-i18n-aria-label="flat.zoom">
         <button id="flat-in" class="flat-zbtn" type="button" aria-label="Zooma in" data-i18n-aria-label="flat.in" title="Zooma in" data-i18n-title="flat.in">+</button>
@@ -385,7 +385,7 @@
     </details>
     <details id="help-place" class="help-marks">
       <summary data-i18n="help.s4">Läs om en plats</summary>
-      <p class="help-more"><span data-i18n="help.s4t">Zooma in: en prickad kontur runt en plats betyder att den har ett kort. Tryck på konturen. I kortet öppnar ”Visa på kartan” ”Platsens karta” eller ramar in platsen på Platt karta.</span> <span class="help-kbd" data-i18n="help.s4k">Med tangentbordet: flytta vyn med piltangenterna så att platsen ligger i mitten och tryck Enter.</span></p>
+      <p class="help-more"><span data-i18n="help.s4t">Zooma in: en prickad kontur runt en plats betyder att den har ett kort. Tryck på konturen: en liten ruta visar vad som finns där, och ”Öppna …” öppnar kortet. I kortet öppnar ”Visa på kartan” ”Platsens karta” eller ramar in platsen på Platt karta.</span> <span class="help-kbd" data-i18n="help.s4k">Med tangentbordet: flytta vyn med piltangenterna så att platsen ligger i mitten och tryck Enter: samma ruta visas.</span></p>
     </details>
     <details id="help-timeline" class="help-marks">
       <summary data-i18n="help.moreTimeline">Mer om tidslinjen</summary>
