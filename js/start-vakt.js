@@ -4,6 +4,16 @@
 // Texterna ligger här och inte i data/ui/*.json eftersom de ska synas även när just de filerna inte laddas;
 // de är de samma fem språken och samma val av språk som js/i18n.js (?lang=, sparat val, webbläsarens språk).
 (function () {
+  // Startskalet är nya sidan direkt (#5280 e): före js/main.js sätts klassen nya-skal på <html>, och css/style.css göms då det gamla skalets knappar
+  // (Händelser, Språk, stegknappar, Tecken) tills sidan har startat. Året visas bara när adressen har ett vanligt positivt årtal; annars väntar det på js.
+  try {
+    const q = location.search, h = location.hash;
+    if (!/[?&]vy=dagens(&|$)/.test(q) && !/[?&]prova=([^&]*,)?av(,|&|$)/.test(q)) {
+      document.documentElement.classList.add('nya-skal');
+      const y = /[#&]y=(\d{1,4})(?!\d)/.exec(h), big = document.getElementById('year-big');
+      if (y && big && !/[#&]y=\d+[^&]*[a-z-]/i.test(h)) big.textContent = String(Number(y[1])); else document.documentElement.classList.add('nya-skal-utan-ar');
+    }
+  } catch (e) { /* skalet får vara som förut */ }
   const TEXT = {
     sv: { slow: 'Det tar längre tid än vanligt att starta globen. Kontrollera nätverket och försök igen.', data: 'Globen kunde inte starta eftersom en datafil inte gick att läsa in. Kontrollera nätverket och försök igen.', retry: 'Försök igen' },
     en: { slow: 'The globe is taking longer than usual to start. Check your connection and try again.', data: 'The globe could not start because a data file could not be loaded. Check your connection and try again.', retry: 'Try again' },
