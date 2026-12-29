@@ -541,6 +541,11 @@ async function start() {
     }
     return started;
   };
+  $('focus-more').addEventListener('click', () => { // #5280 c: på telefon ligger de mindre knapparna bakom Mer
+    const open = !$('focus-bar').classList.contains('more-open');
+    $('focus-bar').classList.toggle('more-open', open);
+    $('focus-more').setAttribute('aria-expanded', String(open));
+  });
   $('focus-exit').addEventListener('click', () => {
     const selection = focusCtl.isSelection(); // ett tema eller en plats (#1327): fokus går tillbaka till knappen
     focusCtl.leaveFocus();

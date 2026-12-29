@@ -14598,6 +14598,38 @@ async function run(browser, vp) {
     await tp.waitForFunction(() => !document.getElementById('pause-note').hidden && /Pausad vid/.test(document.getElementById('pause-text').textContent), null, { timeout: T.step * 2 });
     await tp.waitForTimeout(600);
   };
+  await check('följfältet på telefon: bara Spela och Mer syns, resten ligger under Mer, Lämna Följ nås med ett tryck och Escape (#5280 c)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
+    try {
+      await tp.goto(`${BASE}?ny=5280c#y=1325`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await followBySearch(tp, 'mali', 'Mali');
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(1500);
+      const mat = () => tp.evaluate(() => {
+        const shown = el => el && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none';
+        const bar = document.getElementById('focus-bar'), exit = document.getElementById('focus-exit');
+        return { barH: bar.getBoundingClientRect().height, vh: innerHeight, ids: [...bar.querySelectorAll('button')].filter(shown).map(b => b.id),
+          exitH: shown(exit) ? exit.getBoundingClientRect().height : 0, exp: document.getElementById('focus-more').getAttribute('aria-expanded'), hidden: bar.hidden };
+      });
+      const a = await mat();
+      if (a.ids.join() !== 'focus-action,focus-more') throw new Error(`stängt: ska bara visa Spela och Mer, visar ${a.ids.join()}`);
+      if (a.barH > 0.11 * a.vh) throw new Error(`Följ-fältet tar ${(a.barH / a.vh * 100).toFixed(1)} % av höjden (före: 12,8 %, mål under 11 %)`);
+      await tp.click('#focus-more');
+      const b = await mat();
+      if (b.exp !== 'true' || !b.ids.includes('focus-exit')) throw new Error(`Mer öppet: ${b.exp} ${b.ids.join()}`);
+      if (b.exitH < 44) throw new Error(`Lämna Följ är ${b.exitH}px hög, minst 44`);
+      await tp.click('#focus-exit');
+      await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      await followBySearch(tp, 'mali', 'Mali');
+      await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+      if ((await mat()).exp !== 'false') throw new Error('Mer ska vara stängt när man följer på nytt');
+      for (let i = 0; i < 3 && !(await mat()).hidden; i++) { await tp.keyboard.press('Escape'); await tp.waitForTimeout(500); } // första Escape stänger kortet, nästa lämnar Följ
+      if (!(await mat()).hidden) throw new Error('Escape lämnar inte Följ');
+    } finally { await tctx.close(); }
+    if (errs?.length) throw new Error(errs.join('; '));
+  });
   await check('följarket: pausen står i Följ-raden mellan platsens rad och knapparna, och kartan får minst 42 % av höjden under paus (#3564)', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     const got = [];
