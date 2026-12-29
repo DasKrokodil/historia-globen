@@ -173,7 +173,7 @@
   "flat.out": "Verkleinern",
   "flat.reset": "Karte zurücksetzen",
   "flat.world": "Ganze Welt",
-  "jump.title": "Zu einem Jahr springen",
+  "jump.title": "Geben Sie ein Jahr oder Datum ein und springen Sie dorthin",
   "jump.form": "Zu einem Jahr oder Datum springen",
   "jump.label": "Jahr oder Datum",
   "jump.placeholder": "1789 oder 14.07.1789",
@@ -220,7 +220,7 @@
   "help.s1": "Globus ziehen",
   "help.s1t": "Drehen Sie ihn mit dem Finger oder der Maus. Zum Zoomen mit zwei Fingern ziehen oder scrollen.",
   "help.s2": "Jahr wechseln",
-  "help.s2t": "Tippen Sie auf die Jahreszahl oder ziehen Sie an der Zeitleiste.",
+  "help.s2t": "Tippen Sie auf die Jahreszahl (den Stift) und geben Sie ein Jahr oder Datum ein, oder ziehen Sie an der Zeitleiste.",
   "help.s3": "Einer Geschichte folgen",
   "help.s3t": "Wählen Sie unter Suchen einen Krieg, ein Reich oder eine Religion. Themen, Auswahlen zusammengehöriger Ereignisse, finden Sie im Menü unter Anzeigen.",
   "help.s4": "Über einen Ort lesen",
@@ -233,7 +233,7 @@
   "help.lagerT": "Ebenen öffnet ein Menü: Wählen Sie oben eine Voreinstellung, oder schalten Sie unter Weitere Optionen die Ebenen einzeln ein und aus. Alle ausschalten schaltet alles aus, und Zurücksetzen kehrt zur Start-Voreinstellung zurück.",
   "help.lagerS": "Ganz unten erklärt Was bedeuten die Symbole? die Medaillen, Punkte und Gruppen auf der Karte.",
   "help.s5": "Zwei Regler",
-  "help.s5t": "Die Zeitleiste hat zwei Regler, und der angezeigte Regler folgt dem Jahr. Die Schaltflächen über dem Regler, „Vor 3000 v. Chr.“ und „3000 v. Chr. bis heute“, schalten zwischen den beiden Reglern um. Beim Ziehen endet die Bewegung am Rand, doch die Schritt-Schaltflächen, das Abspielen und „Zu einem Jahr springen“ führen Sie über die Grenze.",
+  "help.s5t": "Die Zeitleiste hat zwei Regler, und der angezeigte Regler folgt dem Jahr. Die Schaltflächen über dem Regler, „Vor 3000 v. Chr.“ und „3000 v. Chr. bis heute“, schalten zwischen den beiden Reglern um. Beim Ziehen endet die Bewegung am Rand, doch die Schritt-Schaltflächen, das Abspielen und „Zu einem Jahr springen“ führen Sie über die Grenze. Die Schrägstriche // auf der Zeitleiste zeigen, wo der Maßstab wechselt.",
   "help.s6": "Blasse Markierungen",
   "help.s6t": "Sie liegen einige Zeit vor oder nach dem Jahr: zeitnah, aber nicht gleichzeitig. Die Liste Gleichzeitig zeigt, wie viele Jahre dazwischen liegen.",
   "help.s5k": "Mit der Tastatur führen auch die Pfeiltasten über die Grenze, und Pos1 und Ende springen an die Enden des Reglers.",
@@ -643,7 +643,7 @@
   "play.pausedKeyYear": "Angehalten bei {label}: {title}",
   "play.keyYear": "Schlüsseljahr des Reiches",
   "play.pausedWarStart": "Angehalten: ein Krieg bricht aus",
-  "play.pausedFf": "Angehalten bei einer neuen Karte „Wussten Sie?“",
+  "play.pausedFf": "Angehalten bei einer neuen Karte „Wussten Sie?“, damit Sie in Ruhe lesen können",
   "play.autoIn": "Geht in {secs} Sekunden von selbst weiter.",
   "play.countdown": "Weiter in {secs} …",
   "focus.playHint": "„Abspielen“ läuft bis zu jedem Ereignis und hält dort an.",
@@ -698,10 +698,10 @@
   ],
   "time.windowYearsAsym": "{where} · {before} Jahre davor, {after} Jahre danach",
   "time.windowNote": [
-    "Blasse Markierungen geschahen bis zu {n} Jahr davor oder danach. Sie sind nicht gleichzeitig, nur zeitlich nah.",
-    "Blasse Markierungen geschahen bis zu {n} Jahre davor oder danach. Sie sind nicht gleichzeitig, nur zeitlich nah."
+    "Blasse Markierungen liegen zeitlich nah, sind aber nicht gleichzeitig: Sie geschahen bis zu {n} Jahr vor oder nach diesem Jahr.",
+    "Blasse Markierungen liegen zeitlich nah, sind aber nicht gleichzeitig: Sie geschahen bis zu {n} Jahre vor oder nach diesem Jahr."
   ],
-  "time.windowNoteAsym": "Blasse Markierungen geschahen bis zu {before} Jahre davor oder {after} Jahre danach. Sie sind nicht gleichzeitig, nur zeitlich nah.",
+  "time.windowNoteAsym": "Blasse Markierungen liegen zeitlich nah, sind aber nicht gleichzeitig: Sie geschahen bis zu {before} Jahre vor oder {after} Jahre nach diesem Jahr.",
   "time.followYears": [
     "Folgt: {name} · zeigt {n} Jahr davor und danach",
     "Folgt: {name} · zeigt {n} Jahre davor und danach"
@@ -1081,7 +1081,7 @@
   "ff.kind.empire": "Die Geschichte des Reiches",
   "ff.kind.vanished": "Die Geschichte des Landes",
   "ff.relation.together": "Gleichzeitig",
-  "ff.relation.togetherApprox": "Etwa gleichzeitig",
+  "ff.relation.togetherApprox": "Zeitlich nah beieinander",
   "ff.relation.near": [
     "Zeitlich nah: {n} Jahr auseinander",
     "Zeitlich nah: {n} Jahre auseinander"

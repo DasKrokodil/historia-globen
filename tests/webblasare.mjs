@@ -3320,6 +3320,25 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Förklaringar (#5284): relationen heter Händer nära i tid, årtalspennan har en förklarande titel och Spela säger varför den pausar', async () => {
+    const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
+    try {
+      await tp.goto(`${BASE}?lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForFunction(() => document.getElementById('ff-relation')?.textContent.trim().length > 0, null, { timeout: T.step });
+      const rel = await tp.textContent('#ff-relation');
+      if (rel.trim() !== 'Händer nära i tid') throw new Error(`relationen heter "${rel.trim()}", ska heta "Händer nära i tid" (inte förväxlas med Samtidigt-knappen)`);
+      const title = await tp.getAttribute('#year-jump', 'title');
+      if (!/Skriv ett år/.test(title ?? '')) throw new Error(`pennan vid årtalet har titeln "${title}"`);
+      await tp.goto(`${BASE}?lang=sv#y=1960`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      await tp.click('#btn-play');
+      await tp.waitForFunction(() => { const n = document.getElementById('pause-note'); return n && !n.hidden && n.textContent.includes('så att du hinner läsa'); }, null, { timeout: 30000 });
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Sök som knapp i toppraden öppnar rutan med fokus i sökfältet (#5049)', async () => {
     const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
     try {

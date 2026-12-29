@@ -173,7 +173,7 @@
   "flat.out": "Zoom out",
   "flat.reset": "Reset the map",
   "flat.world": "Whole world",
-  "jump.title": "Jump to a year",
+  "jump.title": "Type a year or date and jump there",
   "jump.form": "Jump to a year or date",
   "jump.label": "Year or date",
   "jump.placeholder": "1986 or 1776-07-04",
@@ -220,7 +220,7 @@
   "help.s1": "Drag the globe",
   "help.s1t": "Spin it with your finger or the mouse. Pinch or scroll to zoom.",
   "help.s2": "Change the year",
-  "help.s2t": "Tap the year or drag the timeline.",
+  "help.s2t": "Tap the year (the pencil) and type a year or date, or drag the timeline.",
   "help.s3": "Follow a story",
   "help.s3t": "Choose a war, an empire or a religion under Search. Themes, selections of events that belong together, are in the Menu under Show.",
   "help.s4": "Read about a place",
@@ -233,7 +233,7 @@
   "help.lagerT": "Layers opens a menu: choose a preset at the top, or turn layers on and off one by one under More options. Turn all off switches everything off, and Restore goes back to the starting preset.",
   "help.lagerS": "At the bottom, What do the symbols mean? explains the medals, dots and clusters on the map.",
   "help.s5": "Two sliders",
-  "help.s5t": "The timeline has two sliders, and the one on show follows the year. The buttons above the slider, “Before 3000 BC” and “3000 BC to today”, switch sliders. Dragging stops at the edge, but the step buttons, play and “Jump to a year” take you across the boundary.",
+  "help.s5t": "The timeline has two sliders, and the one on show follows the year. The buttons above the slider, “Before 3000 BC” and “3000 BC to today”, switch sliders. Dragging stops at the edge, but the step buttons, play and “Jump to a year” take you across the boundary. The slashes // on the timeline show where the scale changes.",
   "help.s6": "Faded markers",
   "help.s6t": "They happened some time before or after the year: close in time but not simultaneous. The Meanwhile list shows how many years apart.",
   "help.s5k": "With a keyboard, the arrow keys also take you across the boundary, and Home and End go to the ends of the slider.",
@@ -643,7 +643,7 @@
   "play.pausedKeyYear": "Paused at {label}: {title}",
   "play.keyYear": "the empire's key year",
   "play.pausedWarStart": "Paused: a war breaks out",
-  "play.pausedFf": "Paused at a new “Did you know?” card",
+  "play.pausedFf": "Paused at a new “Did you know?” card, so you have time to read",
   "play.autoIn": "Continues on its own in {secs} seconds.",
   "play.countdown": "Continuing in {secs} …",
   "focus.playHint": "Play rolls forward to each event and stops there.",
@@ -698,10 +698,10 @@
   ],
   "time.windowYearsAsym": "{where} · {before} years before, {after} years after",
   "time.windowNote": [
-    "Faded markers happened up to {n} year before or after. They are not simultaneous, only close in time.",
-    "Faded markers happened up to {n} years before or after. They are not simultaneous, only close in time."
+    "Faded markers are close in time, not simultaneous: they happened up to {n} year before or after this year.",
+    "Faded markers are close in time, not simultaneous: they happened up to {n} years before or after this year."
   ],
-  "time.windowNoteAsym": "Faded markers happened up to {before} years before or {after} years after. They are not simultaneous, only close in time.",
+  "time.windowNoteAsym": "Faded markers are close in time, not simultaneous: they happened up to {before} years before or {after} years after this year.",
   "time.followYears": [
     "Following {name} · showing {n} year before and after",
     "Following {name} · showing {n} years before and after"
@@ -1081,7 +1081,7 @@
   "ff.kind.empire": "The empire's story",
   "ff.kind.vanished": "The country's story",
   "ff.relation.together": "At the same time",
-  "ff.relation.togetherApprox": "At about the same time",
+  "ff.relation.togetherApprox": "Happened close in time",
   "ff.relation.near": [
     "Close in time: {n} year apart",
     "Close in time: {n} years apart"

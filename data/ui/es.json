@@ -173,7 +173,7 @@
   "flat.out": "Alejar",
   "flat.reset": "Restablecer el mapa",
   "flat.world": "Todo el mundo",
-  "jump.title": "Ir a un año",
+  "jump.title": "Escriba un año o una fecha y salte a ella",
   "jump.form": "Ir a un año o una fecha",
   "jump.label": "Año o fecha",
   "jump.placeholder": "1789 o 14/07/1789",
@@ -220,7 +220,7 @@
   "help.s1": "Arrastre el globo",
   "help.s1t": "Gírelo con el dedo o el ratón. Pellizque o desplace para hacer zoom.",
   "help.s2": "Cambie el año",
-  "help.s2t": "Toque el año o arrastre la línea de tiempo.",
+  "help.s2t": "Toque el año (el lápiz) y escriba un año o una fecha, o arrastre la línea de tiempo.",
   "help.s3": "Siga un relato",
   "help.s3t": "Elija una guerra, un imperio o una religión en Buscar. La lista Temas, con selecciones de acontecimientos relacionados, está en Menú, en Mostrar.",
   "help.s4": "Lea sobre un lugar",
@@ -233,7 +233,7 @@
   "help.lagerT": "Capas abre un menú: elija arriba un preajuste, o active y desactive las capas una a una en Más opciones. Desactivar todas apaga todo, y Restablecer vuelve al preajuste inicial.",
   "help.lagerS": "Abajo del todo, ¿Qué significan los símbolos? explica las medallas, los puntos y los grupos del mapa.",
   "help.s5": "Dos controles",
-  "help.s5t": "La línea de tiempo tiene dos controles, y se muestra el que corresponde al año. Los botones situados encima del control, «Antes de 3000 a. C.» y «De 3000 a. C. a hoy», permiten pasar de un control al otro. Al arrastrar, el movimiento se detiene en el borde, pero los botones de paso, la reproducción e «Ir a un año» le llevan al otro lado del límite.",
+  "help.s5t": "La línea de tiempo tiene dos controles, y se muestra el que corresponde al año. Los botones situados encima del control, «Antes de 3000 a. C.» y «De 3000 a. C. a hoy», permiten pasar de un control al otro. Al arrastrar, el movimiento se detiene en el borde, pero los botones de paso, la reproducción e «Ir a un año» le llevan al otro lado del límite. Las barras // de la línea de tiempo indican dónde cambia la escala.",
   "help.s6": "Marcadores atenuados",
   "help.s6t": "Ocurrieron algún tiempo antes o después del año: están cerca en el tiempo, pero no son simultáneos. La lista Al mismo tiempo indica cuántos años los separan.",
   "help.s5k": "Con el teclado, las teclas de flecha también le llevan al otro lado del límite, e Inicio y Fin van a los extremos del control.",
@@ -643,7 +643,7 @@
   "play.pausedKeyYear": "En pausa en {label}: {title}",
   "play.keyYear": "año clave del imperio",
   "play.pausedWarStart": "En pausa: estalla una guerra",
-  "play.pausedFf": "En pausa en una nueva tarjeta «¿Sabía que…?»",
+  "play.pausedFf": "En pausa en una nueva tarjeta «¿Sabía que…?», para que pueda leerla",
   "play.autoIn": "Continúa sola en {secs} segundos.",
   "play.countdown": "Continúa en {secs} …",
   "focus.playHint": "Reproducir avanza hasta cada suceso y se detiene allí.",
@@ -698,10 +698,10 @@
   ],
   "time.windowYearsAsym": "{where} · {before} años antes, {after} años después",
   "time.windowNote": [
-    "Los marcadores atenuados ocurrieron hasta {n} año antes o después. No son simultáneos, solo cercanos en el tiempo.",
-    "Los marcadores atenuados ocurrieron hasta {n} años antes o después. No son simultáneos, solo cercanos en el tiempo."
+    "Los marcadores atenuados son cercanos en el tiempo, no simultáneos: ocurrieron hasta {n} año antes o después de este año.",
+    "Los marcadores atenuados son cercanos en el tiempo, no simultáneos: ocurrieron hasta {n} años antes o después de este año."
   ],
-  "time.windowNoteAsym": "Los marcadores atenuados ocurrieron hasta {before} años antes o {after} años después. No son simultáneos, solo cercanos en el tiempo.",
+  "time.windowNoteAsym": "Los marcadores atenuados son cercanos en el tiempo, no simultáneos: ocurrieron hasta {before} años antes o {after} años después de este año.",
   "time.followYears": [
     "Siguiendo: {name} · muestra {n} año antes y después",
     "Siguiendo: {name} · muestra {n} años antes y después"
@@ -1081,7 +1081,7 @@
   "ff.kind.empire": "La historia del imperio",
   "ff.kind.vanished": "La historia del país",
   "ff.relation.together": "Al mismo tiempo",
-  "ff.relation.togetherApprox": "Más o menos al mismo tiempo",
+  "ff.relation.togetherApprox": "Ocurrió en fechas cercanas",
   "ff.relation.near": [
     "Cerca en el tiempo: {n} año de diferencia",
     "Cerca en el tiempo: {n} años de diferencia"
