@@ -357,11 +357,12 @@ export async function createAnimationer(app) {
     // Ett minne med en byggnad har en rad till, och då skulle rutan nå upp över provmärkningen på en vanlig dator när hela texten visas, och skjuta upp byggnaden under sidhuvudet på en vanlig mobil.
     // En arts utbredning (#4965) har lång bildtext och många källor, en vägg av länkar bredvid kartan också på en dator.
     // En serie visar en hel karta och har längre bildtext, så där gäller det även vanliga mobiler
-    const lag = nu?.scen?.art || slagvy() || smalt.matches && (nu?.scen?.kortRuta || innerHeight < (post.events ? 900 : 720) || !$('flat-view').hidden || (!!nu?.scen?.stilla && lugn())) || (!!nu?.scen?.figurText && innerHeight < 900 && (lugn() || smalt.matches || innerHeight < 500)), resten = document.createElement(lag ? 'details' : 'span');
+    const lagt = liggande.matches && !slagvy(); // låg liggande skärm: märkningen och knapparna på samma rad (#5447)
+    const lag = lagt || nu?.scen?.art || slagvy() || smalt.matches && (nu?.scen?.kortRuta || innerHeight < (post.events ? 900 : 720) || !$('flat-view').hidden || (!!nu?.scen?.stilla && lugn())) || (!!nu?.scen?.figurText && innerHeight < 900 && (lugn() || smalt.matches || innerHeight < 500)), resten = document.createElement(lag ? 'details' : 'span');
     if (lag) { const s = document.createElement('summary'); s.textContent = ui(nu?.scen?.stilla ? 'animation.facts' : 'detail.imageAbout'); resten.append(s); }
-    om.classList.toggle('kort', lag && !!nu?.scen?.kortRuta); // märkningen och Om bilden på samma rad (#4901)
+    om.classList.toggle('kort', lag && (!!nu?.scen?.kortRuta || lagt)); // märkningen och Om bilden på samma rad (#4901)
     // Vad en figur är står först och alltid framme, utom på en låg mobil: annars står den oförklarad på kartan. Figuren finns bara på jordgloben.
-    const figur = nu?.scen?.figurText && $('flat-view').hidden ? `${nu.scen.figurText} ` : '', framme = !(smalt.matches && innerHeight < 720);
+    const figur = nu?.scen?.figurText && $('flat-view').hidden ? `${nu.scen.figurText} ` : '', framme = !lagt && !(smalt.matches && innerHeight < 720);
     om.replaceChildren(mark, ' ', framme ? figur : '', resten);
     if (nu?.scen?.stilla && lugn() && kortText()) resten.append(`${post.steps.slice(0, -1).map(s => t(s.text)).join(' ')} `);
     if (!framme) resten.append(figur);

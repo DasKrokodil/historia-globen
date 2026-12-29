@@ -17780,6 +17780,32 @@ async function run(browser, vp) {
     } finally { await ctx.close(); }
   });
 
+  // #5447 (UX-fynd före 7.2), punkt 4: i liggande telefon låg animationsrutan över det stora årtalet och märkningen var avklippt
+  await check('ux-fynd 7.2: animationsrutan i liggande täcker inte årtalet och märkningen syns (#5447)', async () => {
+    const ctx = await newTestContext(browser, { viewport: { width: 800, height: 380 }, hasTouch: true });
+    try {
+      const pg = await ctx.newPage(), errs = [];
+      pg.on('pageerror', e => errs.push(e.message));
+      await pg.goto(`${BASE}?ny=ux5447a`);
+      await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pg.click('#btn-search');
+      await pg.fill('#focus-menu .focus-search', 'Titanic');
+      await pg.locator('#focus-menu [data-key="event:titanic-sjunker"]').click();
+      await pg.locator('#detail .moment-btn').first().click();
+      await pg.waitForSelector('.animation-ruta:not([hidden]) .animation-om strong', { state: 'visible', timeout: T.step });
+      await pg.waitForTimeout(1500);
+      const m = await pg.evaluate(() => {
+        const box = document.querySelector('.animation-ruta'), r = box.getBoundingClientRect(), mark = box.querySelector('.animation-om strong').getBoundingClientRect();
+        const hit = document.elementFromPoint(mark.left + mark.width / 2, mark.top + mark.height / 2);
+        return { top: r.top, year: document.getElementById('year-big').getBoundingClientRect().bottom, inBox: mark.top >= r.top - 0.5 && mark.bottom <= r.bottom + 0.5, seen: !!hit?.closest('.animation-om') };
+      });
+      if (m.top < m.year - 0.5) throw new Error(`rutan börjar ${(m.year - m.top).toFixed(0)} px ovanför årtalets nederkant`);
+      if (!m.inBox || !m.seen) throw new Error('märkningen Illustration syns inte hel');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `rutan börjar ${(m.top - m.year).toFixed(0)} px under årtalet`;
+    } finally { await ctx.close(); }
+  });
+
   // #1163: platser i turens steg, i lektionsläget och i tidsintervallet. Turen är en provtur som läggs in i turlistan med route:
   // ingen riktig tur har något steg med en plats än, och provet ska inte vänta på att en sådan skrivs. Steget öppnar Grönland
   // (data/platser.json) med stegfältet place.
