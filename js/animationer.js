@@ -343,7 +343,7 @@ export async function createAnimationer(app) {
     nu.scen?.slut?.();
     globe.foljFinger = false;
     globe.markerGroup.visible = true;
-    delete globe.canvas.dataset.figurer;
+    delete globe.canvas.dataset.figurer; delete globe.canvas.dataset.ruttfigur;
     etiketter.replaceChildren();
     nu = null;
   }
