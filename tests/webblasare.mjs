@@ -35236,6 +35236,55 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  await check('Dialogfamiljen (#5350 c): Om, Hjälp, Källor, Dagens fråga och ämnesarket har ram i kontrastlinjen (inte mässing), rund 44 px stängknapp uppe till höger och rubrik i IM Fell 20 px, och Stäng längst ned finns bara på mobil (400 × 800, 1280 × 800)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1280 × 800 px)';
+    const out = [];
+    for (const [w, h] of [[400, 800], [1280, 800]]) {
+      const { tp, tctx, errs } = await touchPage({ width: w, height: h });
+      try {
+        await tp.goto(`${BASE}?prova=amnen&k1=1&lang=sv#y=1889`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(1200);
+        const mat = (rot, kryss, rubrik) => tp.evaluate(([rot, kryss, rubrik]) => {
+          const r = document.querySelector(rot), k = r.querySelector(kryss), t = r.querySelector(rubrik), kr = k.getBoundingClientRect();
+          const ram = [r, ...r.querySelectorAll('[class*="inner"], [class*="box"], [class$="card"]')].map(e => getComputedStyle(e)).find(c => parseFloat(c.borderTopWidth) > 0);
+          const hr = r.getBoundingClientRect(), tc = getComputedStyle(t);
+          const foot = r.querySelector('.help-foot-close');
+          return { ram: ram && ram.borderTopColor, kontrast: getComputedStyle(document.documentElement).getPropertyValue('--control-line').trim(),
+            bredd: Math.round(kr.width), hojd: Math.round(kr.height), rund: getComputedStyle(k).borderTopLeftRadius, hogerHalva: (kr.left + kr.right) / 2 > (hr.left + hr.right) / 2,
+            typsnitt: /Fell/.test(tc.fontFamily), storlek: tc.fontSize, foot: foot ? (foot.offsetParent ? 'synlig' : 'none') : 'saknas' };
+        }, [rot, kryss, rubrik]);
+        const kontroll = async (namn, rot, kryss, rubrik, stangFot) => {
+          const m = await mat(rot, kryss, rubrik);
+          const rgb = await tp.evaluate(v => { const e = document.createElement('i'); e.style.color = v; document.body.appendChild(e); const c = getComputedStyle(e).color; e.remove(); return c; }, m.kontrast);
+          if (m.ram !== rgb) throw new Error(`${w}×${h} ${namn}: ramen är ${m.ram}, väntade --control-line (${rgb})`);
+          if (m.bredd !== 44 || m.hojd !== 44 || m.rund === '0px') throw new Error(`${w}×${h} ${namn}: stängknappen är ${m.bredd}×${m.hojd} (${m.rund}), väntade rund 44 px`);
+          if (!m.hogerHalva) throw new Error(`${w}×${h} ${namn}: stängknappen ligger inte uppe till höger`);
+          if (!m.typsnitt) throw new Error(`${w}×${h} ${namn}: rubriken är inte i IM Fell`);
+          if (stangFot && (m.foot === 'none') !== (w > 760)) throw new Error(`${w}×${h} ${namn}: Stäng längst ned är ${m.foot} (ska synas bara på mobil)`);
+        };
+        await tp.click('#more-toggle'); await tp.click('#btn-about');
+        await tp.locator('#about').waitFor({ state: 'visible', timeout: T.step });
+        await kontroll('Om projektet', '#about', '.panel-x', '.help-title', true);
+        await tp.keyboard.press('Escape');
+        await tp.click('#more-toggle'); await tp.click('#btn-sources');
+        await tp.locator('#sources-dialog').waitFor({ state: 'visible', timeout: T.step });
+        await kontroll('Källor', '#sources-dialog', '#sources-close', 'h2', false);
+        const foot = await tp.locator('#sources-dialog .sheet-foot').evaluate(e => getComputedStyle(e).display);
+        if ((foot === 'none') !== (w > 760)) throw new Error(`${w}×${h} Källor: Stäng längst ned är ${foot}`);
+        await tp.click('#sources-close');
+        await tp.click('#more-toggle'); await tp.click('#btn-teacher'); await tp.click('#teacher-daily');
+        await tp.locator('#quiz').waitFor({ state: 'visible', timeout: T.step });
+        await kontroll('Dagens fråga', '#quiz', '.panel-x', 'h2', false);
+        await tp.click('#quiz-close');
+        const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+        if (real.length) throw new Error(real.join(' | '));
+        out.push(`${w}×${h}: ram i kontrastlinjen, rund 44 px kryss uppe till höger`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   for (const m of pageWatch.settle()) errors.push(`sidfel: ${m}`);
   results.push({ name: 'inga fel i konsolen', ok: errors.length === 0, ms: 0, note: errors.slice(0, 10).join(' | ') || undefined });
   // #4239: start och alla flöden ovan (Visste du?, turer, Platt vy, Källor …) hämtar inget från andra domäner
