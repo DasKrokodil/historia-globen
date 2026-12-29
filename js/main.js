@@ -612,9 +612,18 @@ async function start() {
   // Helt ark täcker ändå globen, så lyftet står kvar som i halvt läge.
   {
     let raf = 0;
+    // Vilolyft (#5328): i smal, stående skärm flyttas klotet upp mot rubriken när inget kort, ark, Följ-fält eller tur är öppet
+    const vilolyft = () => {
+      const stilla = narrow.matches && $('detail').hidden && $('funfact').hidden && $('focus-bar').hidden && !app.tour?.active && !document.querySelector('dialog[open]');
+      if (!stilla) return globe.setIdleLift(0);
+      // Noten "Figurerna är illustrationer · mer" (.prova-figur-info) får egen plats ovanför klotet i stället för att ligga över det
+      const rubrik = Math.max(...['.top-actions', '#year-jump', '#year-segment', '.prova-note .prova-figur-info:not([hidden])'].map(q => document.querySelector(q)?.getBoundingClientRect().bottom ?? 0));
+      globe.setIdleLift(Math.min(140, Math.max(0, Math.floor(globe.topPx() - rubrik - 12))));
+    };
     const lift = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        vilolyft();
         if (app.liftAnimation?.()) return; // spelarens ruta ligger över arket, och klotet ska stå kvar ovanför den (#4901)
         const route = narrow.matches ? app.routeView?.liftPx() : null; // linjens klickruta ligger längst ner och går före faktarutans lyft (#3463)
         if (route != null) return globe.setViewLift(route);
@@ -628,6 +637,9 @@ async function start() {
       });
     };
     detailSheet.onChange = lift;
+    for (const id of ['detail', 'funfact', 'focus-bar']) new MutationObserver(lift).observe($(id), { attributes: true, attributeFilter: ['hidden'] });
+    document.addEventListener('close', lift, true); document.addEventListener('toggle', lift, true);
+    setTimeout(lift, 0);
     app.relift = lift; // linjernas klickruta tar bort sitt lyft av klotet när den stängs (js/controllers/linjer.js)
     window.addEventListener('resize', lift);
   }
