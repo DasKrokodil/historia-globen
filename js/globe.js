@@ -123,6 +123,7 @@ export class Globe {
     this.smalK = 1.1;     // C1 (#4572, nya sidan): marginalen runt klotet i smal, stående skärm; lägre = större klot. js/amnen-ark.js sätter den.
     this.smalCamY = CAM_Y; // kamerans y i smal, stående skärm; lägre = klotet högre upp
     this.viewShiftPx = 0;
+    this.idleLiftPx = 0; // vilolyft (#5328): golv för lyftet i smal, stående skärm när inget kort, ark eller Följ-fält är öppet; sätts av main.js
     this.viewLiftPx = 0; // lyft uppåt i pixlar när faktarutan står som ark nedtill (#361)
 
     this.group = new THREE.Group();
@@ -441,11 +442,26 @@ export class Globe {
    * Glider över ms millisekunder (Lugn rörelse: direkt). 0 = som vanligt.
    */
   setViewLift(py, ms = 350) {
+    if (this.idleLiftPx > 0 && this.canvas.clientWidth <= 760 && this.camera.aspect < 1) py = Math.max(py, this.idleLiftPx); // vilolyftet är golvet (#5328)
     py = Math.round(py);
     if (py === (this._lift?.to ?? this.viewLiftPx)) return;
     if (this.calm) ms = 1;
     this._lift = { t0: performance.now(), ms, from: this.viewLiftPx, to: py };
     this.invalidate();
+  }
+
+  /** Vilolyft (#5328): px uppåt när inget är öppet; 0 = av. Glider mjukt till det nya läget. */
+  setIdleLift(px) {
+    px = Math.max(0, Math.round(px));
+    if (px === this.idleLiftPx) return;
+    this.idleLiftPx = px;
+    this.setViewLift(px ? Math.max(this._lift?.to ?? this.viewLiftPx, px) : 0);
+  }
+
+  /** Klotets översta punkt på skärmen (y i pixlar från canvasens överkant) utan lyftet. */
+  topPx() {
+    const h = this.canvas.clientHeight || 1, d = this.baseDist / this.zoom;
+    return this.centerY() - Math.tan(Math.asin(R / d)) / Math.tan(BASE_FOV / 2 * DEG) * h / 2;
   }
 
   /** Klotets mitt på skärmen (y i pixlar från canvasens överkant), utan lyftet. */
@@ -491,7 +507,14 @@ export class Globe {
     }
     this._setTextureSize();
     this._refreshArcs();
+    this._publiceraTopp();
     this.invalidate();
+  }
+
+  /** Klotets översta punkt i pixlar, som data-attribut på canvasen (för webbläsarkontrollen i #5328). */
+  _publiceraTopp() {
+    this.camera.updateMatrixWorld();
+    this.canvas.dataset.klotTopp = String(Math.round(this.topPx() - this.viewLiftPx));
   }
 
   /**
@@ -926,6 +949,7 @@ export class Globe {
       this.viewLiftPx = Math.round(l.from + (l.to - l.from) * e);
       if (s >= 1) this._lift = null;
       this._applyView();
+      if (s >= 1) this._publiceraTopp();
       moving = true;
     }
     if (this._pose) {

@@ -7209,6 +7209,9 @@ html.nya-skal body:not(.prova-amnen) :is(#btn-events, #btn-layers, #btn-themes, 
   #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, [data-group="map"], .step[data-step], #btn-focus, #btn-lang, .lang-wrap) { display: none !important; }
 html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibility: hidden; }
 
+/* #5328: i smal, stående skärm på nya sidan har noten "Figurerna är illustrationer · mer" egen rad direkt under årtalets underrad (marginalen 30 och 82 px
+   fanns för turknappen och Jordens historia; de gäller inte människans läge på nya sidan), och klotet lyfts upp till raden (js/main.js, vilolyft) i stället för att noten ligger över klotet. */
+@media (max-width: 760px) { body.prova-amnen:not(.geo-preview):not(:has(.geo-preview)) .masthead .prova-note.prova-tyst { margin-top: 2px; } }
 /* Följ-fältet på telefon, stående, för tema, rike, krig och religion (#5327): ett designat rutnät i stället för knappar som flödar fritt.
    Stängt: titeln, sedan en enda primär knapp (Spela, Fortsätt, Pausa) och Mer. Öppet: samma rader ovanifrån och ner, och därunder jämna par
    (Föregående, Nästa; Spola tiden, Om temat) med lika stora knappar på minst 44 px, och Lämna Följ avskilt längst ner. Mer är en växlare

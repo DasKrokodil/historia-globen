@@ -30,6 +30,9 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  motiv utan att söka om. Begränsa med --region, --limit N och --per-handelse N; --sok-om söker även händelser som
                  redan har kandidater. Händelser vars sökning stoppades av 429 tas om vid nästa körning av samma kommando.
                  Verktyget godkänner ingen bild och väljer inget motiv
+  --figurbilder bilder till alla händelser som har en 3D-figur (fältet figure) men saknar riktig bild (#5334), i ett kommando utan
+                 lista: skriptet hittar händelserna själv, söker och hämtar som --bildsok, och hoppar dessutom över filer som redan
+                 ligger på grenarna origin/inkommande/* (skriver ut hur många). Licens och motiv kontrolleras inte här
   --artbilder    kandidater till artkortens steg "Visa tolkning av utseende" (#3728, del av #1877): för neandertalare och
                  Harbin (de arter som saknar bild) söker skriptet Commons (fasta söktexter, ARTBILDER_SOK) och hämtar de
                  --per-art främsta träffarna per art. Licens, upphovsperson, kredit och beskrivning sparas i artbilder.json.
@@ -472,6 +475,41 @@ def bildkandidater(rot=None, region=None, per_handelse=2, hoppa_over=(), ids=Non
             if valda:
                 klara_id.add(h['id'])
     return poster
+
+
+# ---------------------------------------------------------------- bilder till händelser med 3D-figur (#5334)
+FIGURBILDER_ETIKETT = 'figurer'
+
+
+def figurhandelser(rot=None):
+    """Id:n på händelser som har en 3D-figur (fältet figure) men saknar riktig bild (ingen image, eller en platshållare), i tidsordning.
+    Draft-händelser tas inte med, som i tools/bildkandidater.valj."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    bk = bildkandidater_modul()
+    kvar = [e for e in bk.las_handelser(rot / 'data' / 'handelser') if e.get('figure')]
+    return [e['id'] for e in bk.valj(kvar)]
+
+
+def refs_pa_grenar(rot=None, logg=print):
+    """Referenserna som redan är hämtade och ligger på grenarna origin/inkommande/* (varningen 2026-12-14: på en ren kopia ser skriptet
+    bara mappar på din egen dator). Hämtar bara index.json per gren (fetch utan filinnehåll). Utan nät eller git: tom mängd och en varning."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    try:
+        grenar = [r.split('\t')[1][len('refs/heads/'):] for r in git(['ls-remote', '--heads', 'origin', 'inkommande/*'], rot).splitlines()]
+        if not grenar:
+            return set()
+        git(['fetch', '--quiet', '--filter=blob:none', 'origin', '+refs/heads/inkommande/*:refs/remotes/origin/inkommande/*'], rot)
+    except (RuntimeError, OSError, IndexError) as e:
+        logg(f'VARNING: kunde inte läsa grenarna inkommande/* på GitHub ({e}); redan hämtade filer på dem hoppas inte över.')
+        return set()
+    ref = set()
+    for gren in grenar:
+        try:
+            d = json.loads(git(['show', f'origin/{gren}:{gren}/index.json'], rot))
+        except (RuntimeError, OSError, ValueError):
+            continue
+        ref.update(x['ref'] for x in d.get('filer', []) if x.get('status') == 'ok')
+    return ref
 
 
 # ---------------------------------------------------------------- sök och hämta bilder i ett kommando (#2463–#2467)
@@ -2835,6 +2873,9 @@ def main(argv=None):
     ap.add_argument('--bildkandidater', action='store_true', help='kandidaterna i data/utkast/bildkandidater/ för händelser som saknar bild')
     ap.add_argument('--bildsok', metavar='TEMA|ID,ID|alla',
                     help='söker och hämtar bilder i ett kommando för händelser som saknar bild: ett tema i data/teman.json, händelse-id eller alla (#2463–#2467)')
+    ap.add_argument('--figurbilder', action='store_true',
+                    help='bilder till alla händelser som har en 3D-figur men saknar riktig bild (#5334): hittar dem själv, tar kandidaterna ur data/utkast/bildkandidater/ '
+                         'och söker på Commons för resten, hoppar över filer som redan finns i inkommande/ eller på grenarna inkommande/*; väljer ingen bild och kontrollerar ingen licens')
     ap.add_argument('--artbilder', action='store_true',
                     help='kandidater till artkortens utseendebilder (#3728): söker och hämtar rekonstruktioner och skulpturer, men väljer inget')
     ap.add_argument('--per-art', type=int, default=ARTBILDER_PER_ART, help=f'med --artbilder: högst så många kandidater per art (standard {ARTBILDER_PER_ART})')
@@ -2882,6 +2923,18 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if not re.fullmatch(r'[\w\-]+', a.namn):
         ap.error('--namn får bara ha bokstäver, siffror, understreck och bindestreck')
+    etikett, grenrefs = a.bildsok, set()
+    if a.figurbilder:
+        if a.bildsok:
+            ap.error('--figurbilder och --bildsok körs var för sig')
+        figur_ids = figurhandelser()
+        print(f'{len(figur_ids)} händelser har en 3D-figur men saknar riktig bild.')
+        if not figur_ids:
+            print('Inget kvar att hämta.')
+            return 0
+        a.bildsok, etikett = ','.join(figur_ids), FIGURBILDER_ETIKETT
+        grenrefs = refs_pa_grenar()
+        print(f'{len(grenrefs)} filer är redan hämtade på grenarna inkommande/*; de hoppas över.')
     if a.naturdata:
         andra = [n for n in ('lista', 'urls', 'fil', 'huvudstader', 'huvudstader_sedan', 'lander', 'bildsok') if getattr(a, n)]
         andra += [n for n in ('bildbacklogg', 'bildkandidater', 'regionkort', 'jordens_historia', 'jordens_arter') if getattr(a, n)]
@@ -2916,14 +2969,14 @@ def main(argv=None):
         except ValueError as e:
             ap.error(str(e))
         att_soka = bildsok_att_soka(sokta, om=a.sok_om)
-        print(f'{len(sokta)} händelser saknar bild ({a.bildsok}); {len(att_soka)} behöver sökas på Commons.')
+        print(f'{len(sokta)} händelser saknar bild ({etikett}); {len(att_soka)} behöver sökas på Commons.')
         if att_soka:
             try:
-                stoppade = bildsok_sok_alla(att_soka, a.bildsok, om=a.sok_om)
+                stoppade = bildsok_sok_alla(att_soka, etikett, om=a.sok_om)
             except KeyboardInterrupt:
                 print('\nAvbrutet. Det som redan är sökt är sparat; kör samma kommando igen för att fortsätta.')
                 return 130
-        poster += bildkandidater(region=a.region, per_handelse=a.per_handelse, hoppa_over=redan_hamtade(a.ut),
+        poster += bildkandidater(region=a.region, per_handelse=a.per_handelse, hoppa_over=redan_hamtade(a.ut) | grenrefs,
                                  ids={h['id'] for h in sokta})
     artsok = None
     if a.artbilder:
@@ -3013,8 +3066,8 @@ def main(argv=None):
     if not poster and a.bildsok:
         mapp = Path(a.ut) / a.namn
         mapp.mkdir(parents=True, exist_ok=True)
-        skriv_bildsok_manifest(mapp, a.bildsok, sokta)
-        print(f'Inga kandidater att hämta för {a.bildsok}: antingen saknar händelserna fria kandidater eller så har sökningen stoppats (ej_hamtad). '
+        skriv_bildsok_manifest(mapp, etikett, sokta)
+        print(f'Inga kandidater att hämta för {etikett}: antingen saknar händelserna fria kandidater eller så har sökningen stoppats (ej_hamtad). '
               f'Läget står i {mapp / BILDSOK_MANIFEST}; kör samma kommando igen senare om sökningen stoppades.')
         if stoppade:
             skriv_index(mapp, dict(las_index(mapp), sokning_stoppad=stoppade))
@@ -3101,7 +3154,7 @@ def main(argv=None):
         if a.jordens_historia:
             skriv_jord_manifest(mapp, index)
         if a.bildsok:
-            skriv_bildsok_manifest(mapp, a.bildsok, sokta, index)
+            skriv_bildsok_manifest(mapp, etikett, sokta, index)
             index['sokning_stoppad'] = stoppade
             skriv_index(mapp, index)
         if a.artbilder:

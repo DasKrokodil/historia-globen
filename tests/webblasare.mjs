@@ -14782,6 +14782,37 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
     if (errs?.length) throw new Error(errs.join('; '));
   });
+  await check('klotet närmare rubriken (#5328): i smal, stående skärm ligger klotet strax under rubriken när inget är öppet och lyftet läggs tillbaka med kort eller Följ-fält', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(`${BASE}#y=-2600`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(2500);
+        const mat = () => tp.evaluate(() => {
+          const shown = el => el && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).display !== 'none';
+          const bottoms = ['.top-actions', '#year-jump', '#year-segment', '.prova-note .prova-figur-info'].map(q => document.querySelector(q)).filter(shown).map(e => e.getBoundingClientRect().bottom);
+          return { topp: Number(document.getElementById('globe-canvas').dataset.klotTopp), rubrik: Math.max(...bottoms), kort: !document.getElementById('funfact').hidden, folj: !document.getElementById('focus-bar').hidden };
+        });
+        const med = await mat();
+        // Inget kort öppet: Visste du?-kortet stängs (samma som när det minimeras, hidden styr vilolyftet)
+        await tp.evaluate(() => { document.getElementById('funfact').hidden = true; });
+        await tp.waitForTimeout(1200);
+        const vilar = await mat();
+        const gap = vilar.topp - vilar.rubrik;
+        if (gap < -2) throw new Error(`${width}×${height}: klotet ligger bakom rubriken (klotets topp ${vilar.topp}, rubrikens underkant ${vilar.rubrik})`);
+        if (gap > 40) throw new Error(`${width}×${height}: för stor tom remsa mellan rubrik och glob när inget är öppet: ${gap.toFixed(0)} px (mål högst 40)`);
+        if (med.kort && med.topp < vilar.topp + 10) throw new Error(`${width}×${height}: lyftet lades inte tillbaka med Visste du?-kortet öppet (med kort ${med.topp}, utan ${vilar.topp})`);
+        // Följ-fältet öppet: vilolyftet är då avstängt, så klotet får inte hållas uppe av det (vyn flyger till platsen, så läget jämförs inte)
+        await followBySearch(tp, 'mali', 'Mali');
+        await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(1500);
+        if (!(await mat()).folj) throw new Error(`${width}×${height}: Följ-fältet öppnades inte`);
+      } finally { await tctx.close(); }
+      if (errs?.length) throw new Error(errs.join('; '));
+    }
+  });
   await check('följfältet med Mer öppet på telefon (#5327): en primär knapp, jämna par på minst 44 px, Lämna Följ avskilt, hela titeln som etikett och Mer som växlare', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet';
     for (const [width, height] of [[360, 740], [393, 852], [400, 800]]) {
