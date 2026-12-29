@@ -1,0 +1,2 @@
+# Ej hämtade av tools/hamta_lokalt.py 2026-12-29; kör igen med --lista
+https://commons.wikimedia.org/wiki/Special:FilePath/View_from_the_Window_at_Le_Gras%2C_Joseph_Nic%C3%A9phore_Ni%C3%A9pce.jpg?width=1280

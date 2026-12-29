@@ -1,0 +1,34 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/View_from_the_Window_at_Le_Gras%2C_Joseph_Nic%C3%A9phore_Ni%C3%A9pce.jpg?width=1280",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: HTTP 301"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Leprince-roundhay-framescopy-1930-nmpft.png",
+   "id": null,
+   "status": "ok",
+   "fil": "forsta-filmen-roundhay-garden-1888.png",
+   "bytes": 244809,
+   "sha256": "eeb7ac814e0497ac0456d5a132e03ed836c0ea49825e08b839ec15aab914f390",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Leprince-roundhay-framescopy-1930-nmpft.png",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Leprince-roundhay-reduxV2-frame.png",
+   "id": null,
+   "status": "ok",
+   "fil": "forsta-filmen-roundhay-garden-1888-ruta.png",
+   "bytes": 82836,
+   "sha256": "0f14647d6328cf1f0cb153f011555db4171606fb4aa0fcab3ecca4d5dba68e14",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Leprince-roundhay-reduxV2-frame.png",
+   "datum": "2026-12-29"
+  }
+ ],
+ "stoppad": null
+}
