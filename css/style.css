@@ -1524,6 +1524,12 @@ body {
 .hunt-reflect-label { margin: 8px 0 0; font: 500 12px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
 .hunt-reflection { margin: 4px 0 0; font: 400 14px/1.45 var(--f-body); color: var(--parchment); }
 .hunt-end { margin-top: 10px; }
+.nowrap { white-space: nowrap; }
+/* Avsluta jakten var 31 px hög (#5346): 44 px tryckyta på pekskärm och i smal skärm, utseendet oförändrat */
+@media (max-width: 760px), (pointer: coarse) {
+  .hunt-end { position: relative; }
+  .hunt-end::after { content: ""; position: absolute; inset: -8px 0; }
+}
 .hunt-add { display: block; margin: 10px 0 0; }
 /* Jaktkortet i liggande telefon (#2781): stegknapparna och skalraden (3000 f.Kr.–i dag) låg över kortet och täckte Avsluta jakten.
    Kortet ligger över tidsreglagets knappar (som på dator) och slutar före tidslinjen; är texten längre rullar kortet. */
