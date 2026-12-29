@@ -4891,6 +4891,68 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
 
+  // Provläget Animationer, tre rättade fel i 3D-figurerna (#4936): Stoppa under närbilden, fokus efter ett drag och första bildrutans storlek
+  const figurStart = async (id, fore, visning = vp, extra = {}) => {
+    const { tp, tctx, errs } = await touchPage(visning, extra);
+    await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+    await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+    await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+    await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).waitFor({ state: 'visible', timeout: T.load });
+    await tp.waitForTimeout(2500); // inflygningen till händelsen är klar
+    await fore?.(tp);
+    return { tp, tctx, errs };
+  };
+  await check('Provläget Animationer: Stoppa under närbilden vid vulkanen glider kameran ut i stället för att hoppa till slutbilden (#4936)', async () => {
+    const { tp, tctx, errs } = await figurStart('krakatau-1883');
+    try {
+      const avstand = () => tp.evaluate(() => Number(document.getElementById('globe-canvas').dataset.camera.split(',')[2]));
+      const fore = await avstand();
+      await tp.locator('#detail [data-moment]').click();
+      await tp.waitForFunction(z => Number(document.getElementById('globe-canvas').dataset.camera.split(',')[2]) < z * 0.6, fore, { timeout: T.load });
+      const nara = await avstand();
+      await tp.evaluate(() => { window.__avstand = []; const c = document.getElementById('globe-canvas'), f = () => { window.__avstand.push(Number(c.dataset.camera.split(',')[2])); window.__rAF = requestAnimationFrame(f); }; f(); });
+      await tp.locator('.animation-spela').click();
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'vag:still', null, { timeout: T.step });
+      await tp.waitForTimeout(2500);
+      const v = await tp.evaluate(() => { cancelAnimationFrame(window.__rAF); return window.__avstand; }), slut = v.at(-1), spann = slut - nara;
+      const mellan = v.filter(x => x > nara + spann * 0.05 && x < slut - spann * 0.05).length;
+      if (spann < nara * 0.2) throw new Error(`kameran gick inte ut: ${nara} → ${slut}`);
+      if (!mellan) throw new Error(`kameran hoppade från närbilden (${nara}) till slutbilden (${slut}) utan mellanlägen`);
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${mellan} mellanlägen`;
+    } finally { await tctx.close(); }
+  });
+  await check('Provläget Animationer: Stäng efter ett drag i klotet lämnar fokus i faktarutan, inte på sidans början (#4936)', async () => {
+    const { tp, tctx, errs } = await figurStart('krakatau-1883');
+    try {
+      await tp.locator('#detail [data-moment]').click();
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'vag:playing', null, { timeout: T.load });
+      await tp.evaluate(async x => {
+        const c = document.getElementById('globe-canvas'), y = c.getBoundingClientRect();
+        c.setPointerCapture = () => {}; // påhittade fingrar går inte att fånga
+        for (const [typ, dy] of [['down', 150], ['move', 165], ['move', 165], ['up', 165]]) { c.dispatchEvent(new PointerEvent(`pointer${typ}`, { pointerId: 12, isPrimary: true, pointerType: 'touch', clientX: y.left + x, clientY: y.top + dy, bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 30)); }
+      }, Math.round(vp.width / 2));
+      await tp.locator('#animation-stang').click();
+      await tp.locator('#animation').waitFor({ state: 'hidden', timeout: T.step });
+      const fokus = await tp.evaluate(() => { const a = document.activeElement; return a.closest('#detail') ? '' : `${a.tagName}#${a.id}`; });
+      if (fokus) throw new Error(`fokus hamnade utanför faktarutan: ${fokus}`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+  await check('Provläget Animationer: klockan och texten är ifyllda redan när animationen startar, så att rutan inte växer och figuren ändrar storlek efter första bildrutan (#4936)', async () => {
+    const { tp, tctx, errs } = await figurStart('pinatubos-utbrott-1991', undefined, { width: 360, height: 640 }, { isMobile: true }); // den smala mobilen: rutan är högre än figuren
+    try {
+      // Observatören körs när starten är klar men före första bildrutan: då ska klockan och texten redan stå där
+      await tp.evaluate(() => { const r = document.getElementById('animation'); window.__start = null; new MutationObserver(() => { if (!r.hidden && !window.__start) window.__start = { klocka: document.querySelector('.animation-klocka').textContent.trim(), text: document.querySelector('.animation-text').textContent.trim() }; }).observe(r, { attributes: true, attributeFilter: ['hidden'] }); });
+      await tp.locator('#detail [data-moment]').click();
+      await tp.waitForFunction(() => window.__start, null, { timeout: T.load });
+      const rad = { ...(await tp.evaluate(() => window.__start)), ruta: true };
+      if (!rad.ruta) throw new Error('animationen startade inte');
+      if (!rad.klocka || !rad.text) throw new Error(`klockan eller texten är tom vid starten: "${rad.klocka}" / "${rad.text}"`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+
   // Delad i åtta kontroller (jobb.json): sviten tog 10–20 minuter i ett jobb och nådde 25-minuterstaket
   const synligaAnimationer = async del => {
     // Länken är den som står i pull requesten; knappen på kortet trycks som en besökare gör, och sidan läses som en bild

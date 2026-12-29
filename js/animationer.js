@@ -422,19 +422,36 @@ export async function createAnimationer(app) {
     $('app').classList.add('animerar');
     $('app').classList.toggle('utan-kort', !!nu.scen.utanKort); // faktarutans bild döljs så länge en scen vill vara ensam
     ogonblick.play(e.id, { calm: lugn() });
+    if (ogonblick.state === 'playing') rita(0); // klockan och texten fylls i redan nu: annars växer rutan efter första bilden och figuren ändrar storlek (#4936)
     lyft();
     if (!$('flat-view').hidden) { nu.karta = null; anpassaKarta(); app.refresh(); } // nu har rutan sin höjd, och skissen ritas där inget täcker
     // Faktarutan är dold bakom, eller knappen i provmärkningen försvann vid starten: fokus får inte falla till sidan
     if (forstaGang && (document.activeElement === document.body || document.activeElement.matches('.animation-oppna') || (fokusIKort && (utanKort.matches || nu.scen.utanKort)))) (spela.hidden ? stang : spela).focus({ preventScroll: true });
   }
   /** Slutbilden, efter Stoppa, Escape eller när tiden är ute. */
-  const stoppa = () => { if (ogonblick.state === 'playing') ogonblick.finish(); };
+  // Stoppa under närbilden (#4936): kameran glider ut i stället för att hoppa. Förloppet spolas fram två gånger så fort tills kameran är ute, och sedan står slutbilden
+  const SPOLA = 2;
+  const stoppa = () => {
+    if (ogonblick.state !== 'playing') return;
+    if (nu && nu.varInne && !lugn() && $('flat-view').hidden && globe.lastUserInput <= nu.start) nu.spola = { ms: ogonblick.progress() * nu.post.duration, t0: performance.now() };
+    ogonblick.finish();
+  };
+  /** Tiden som visas medan Stoppa spolar fram till slutbilden; null när slutbilden står. */
+  function spolMs() {
+    const s = nu.spola, ms = s && s.ms + (performance.now() - s.t0) * SPOLA;
+    if (!s || globe.lastUserInput > nu.start || ms >= nu.post.duration || !nu.scen.kamera(ms).inne) { nu.spola = null; return nu.post.duration; }
+    return ms;
+  }
   /** Tar bort allt: globen, zoomen och faktarutan blir som före animationen. */
   function stangAllt() {
     const fokus = ruta.contains(document.activeElement);
     $('app').classList.remove('slagvy'); // ramen är framme innan fokus går tillbaka dit
     ogonblick.reset();
-    if (fokus) kortknapp()?.focus({ preventScroll: true });
+    if (!fokus) return;
+    const knapp = kortknapp();
+    knapp?.focus({ preventScroll: true });
+    // Den som har dragit i klotet har fällt ihop arket (#4936): knappen är då dold och kan inte ta fokus, så det går till arkets handtag i samma kort
+    if (document.activeElement !== knapp) $('detail-handle')?.focus({ preventScroll: true });
   }
 
   /** Stäng och Escape: klotet vrids också tillbaka dit där det stod. Ett nytt år, en tur eller ett annat läge styr klotet själv. */
@@ -468,9 +485,9 @@ export async function createAnimationer(app) {
     if (lage === 'playing') say(ui('animation.sayStart', { title: t(data.byId[id].title), text: nu.post.steps.map(s => t(s.text)).join(' ') }), 'ogonblick', { priority: 1, immediate: true }); // hela förloppet läses direkt, så att skärmläsaren inte släpar efter bilden (#4810)
     if (lage === 'playing' || lage === 'still') { slut = lage === 'still'; synkaSteg(); }
     if (lage === 'still') {
-      rita(nu.post.duration);
+      rita(nu.spola ? spolMs() : nu.post.duration);
       lyft();
-      if (nu.nara || nu.scen.narbild) rita(nu.post.duration); // knappen Spela om och sluttexten kan göra rutan högre, och då blir skissen mindre
+      if (!nu.spola && (nu.nara || nu.scen.narbild)) rita(nu.post.duration); // knappen Spela om och sluttexten kan göra rutan högre, och då blir skissen mindre
       say(ui('animation.sayDone', { text: nu.post.steps.map(s => t(s.text)).join(' ') }), 'ogonblick', { priority: 1, immediate: true });
     }
     if (lage === 'idle') {
@@ -493,9 +510,10 @@ export async function createAnimationer(app) {
       const p = ogonblick.progress();
       if (p >= 1) stoppa(); else rita(p * nu.post.duration);
       globe.group.updateMatrixWorld();
+    } else if (nu.spola) { rita(spolMs()); globe.group.updateMatrixWorld(); if (!nu.spola) { lyft(); if (nu.nara || nu.scen.narbild) rita(nu.post.duration); } // slutbilden när kameran är ute
     } else if (harRam() && Math.abs(globe.pxPerR() / nu.matt - 1) > 0.02) { nu.matt = globe.pxPerR(); rita(nu.post.duration); } // slutbilden: globen flyger fortfarande in, eller zoomas
     if (nu) { nu.scen.bild?.(); placeraLappar(); }
-  }, () => ogonblick.state === 'playing' && !!nu);
+  }, () => !!nu && (ogonblick.state === 'playing' || !!nu.spola));
 
   spela.addEventListener('click', () => { if (ogonblick.state === 'playing') stoppa(); else starta(data.byId[ogonblick.eventId]); });
   stang.addEventListener('click', stangOchVrid);
