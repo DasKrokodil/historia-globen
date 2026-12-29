@@ -1,0 +1,5 @@
+# Bilder till händelserna om det äldsta bevarade fotografiet och den äldsta bevarade filmen (#5404). Filsidorna på Commons är öppnade 2026-12-29: alla tre är märkta Public domain.
+# Raden före tabben är adressen, efter är filnamnet. För filmen finns två kandidater: alla 20 rutorna och en enskild ruta. Båda originalen är små (451 och 400 px breda), därför ingen width.
+https://commons.wikimedia.org/wiki/Special:FilePath/View_from_the_Window_at_Le_Gras%2C_Joseph_Nic%C3%A9phore_Ni%C3%A9pce.jpg?width=1280	forsta-fotografiet-niepce-1827.jpg
+https://commons.wikimedia.org/wiki/Special:FilePath/Leprince-roundhay-framescopy-1930-nmpft.png	forsta-filmen-roundhay-garden-1888.png
+https://commons.wikimedia.org/wiki/Special:FilePath/Leprince-roundhay-reduxV2-frame.png	forsta-filmen-roundhay-garden-1888-ruta.png
