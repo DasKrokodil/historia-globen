@@ -35577,7 +35577,7 @@ async function run(browser, vp) {
     } finally { await pp.close(); }
   });
 
-  await check('En fylld knapp per yta (#5343): Hoppa till år förväljer eran efter året och har bara Gå fylld, och spelknappen är kontur medan Fortsätt visas (400 × 800, 1280 × 800)', async () => {
+  await check('En fylld knapp per yta (#5343): Hoppa till år förväljer eran efter året och har bara Gå fylld, spelknappen är kontur medan Fortsätt visas och animationsknappen är fylld bara medan den spelar (400 × 800, 1280 × 800)', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1280 × 800 px)';
     const out = [];
     for (const [w, h] of [[400, 800], [1280, 800]]) {
@@ -35602,6 +35602,16 @@ async function run(browser, vp) {
           return { fyll, efter };
         });
         if (lek.efter !== 'rgba(0, 0, 0, 0)') throw new Error(`${w}×${h}: spelknappen är fylld (${lek.efter}) medan Fortsätt visas`);
+        // Animationsknappen på kortet har samma stil som övriga: kontur, fylld bara medan den spelar
+        const anim = await tp.evaluate(() => {
+          const d = document.createElement('div'); d.className = 'detail';
+          d.innerHTML = '<button type="button" class="chip-btn moment-btn is-animation" data-state="idle">x</button>';
+          document.getElementById('app').appendChild(d);
+          const b = d.firstElementChild, fyll = () => getComputedStyle(b).backgroundColor, mas = () => { const i = document.createElement('i'); i.style.color = 'var(--brass)'; d.appendChild(i); const c = getComputedStyle(i).color; i.remove(); return c; };
+          const ut = { still: fyll(), mas: mas() };
+          b.dataset.state = 'playing'; ut.spelar = fyll(); d.remove(); return ut;
+        });
+        if (anim.still === anim.mas || anim.spelar !== anim.mas) throw new Error(`${w}×${h}: animationsknappen ska vara kontur i vila och fylld medan den spelar (${JSON.stringify(anim)})`);
         const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
         if (real.length) throw new Error(real.join(' | '));
         out.push(`${w}×${h}: f.Kr. förvald, en fylld knapp, spelknappen kontur under paus`);
