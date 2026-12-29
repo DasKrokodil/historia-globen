@@ -2445,6 +2445,8 @@
   "theme.start.more": "Más sobre el ámbito",
   "animation.stop": "Detener el instante",
   "animation.close": "Cerrar",
+  "animation.pause": "Pausar",
+  "animation.resume": "Continuar",
   "animation.label": "El instante en el globo: {title}",
   "animation.illustration": "Ilustración, no a escala.",
   "animation.clock": "{time} hora universal",

@@ -2,7 +2,7 @@
 // globen, med en tråd ned till platsen. Kortet krymper till tidsstaplarna, och stegknapparna göms. Ingen ny data och ingen ny text.
 // Spela stannar vid varje nytt kort. Utan provläget hämtas inte ens modulen. Medaljer och trådar är HTML ovanpå klotet, som etiketterna; klotet ritas som förut.
 import { latLonToVec3 } from './globe.js';
-import { t, formatYear, CAT, CAT_ICON } from './model.js';
+import { t, formatEventTime, CAT, CAT_ICON } from './model.js';
 import { ui } from './i18n.js';
 
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -50,7 +50,7 @@ export function createMedaljer(app) {
     const namn = document.createElement('span');
     namn.className = 'prova-medalj-namn'; namn.textContent = t(e.title);
     const ar = document.createElement('b');
-    ar.textContent = formatYear(e.start);
+    ar.textContent = formatEventTime(e);
     knapp.append(bild, ar, namn);
     // En illustration är alltid märkt (bildreglerna, #129)
     const marke = e.image?.placeholder ? ui('image.placeholder') : e.image?.kind === 'illustration' ? ui('ff.illustration') : '';

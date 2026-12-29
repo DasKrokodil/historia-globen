@@ -11,8 +11,8 @@ const m = las('data/moments.json').moments.find(x => x.type === 'animation' && x
 
 test('serien om avkolonisering: dagarna är källornas, och texten rangordnar inte', () => {
   const dag = Object.fromEntries(m.events.map((id, i) => [tr.labels[i].name.en, byId[id].edtf]));
-  // Office of the Historian (en sida per land); Indonesien, Vietnam och Moçambique ur Store norske leksikon
-  assert.deepEqual(dag, { Indonesia: '1945-08-17', Vietnam: '1945-09-02', India: '1947-08-15', 'Burma (Myanmar)': '1948-01-04', Libya: '1951-12-24', Ghana: '1957-03-06', 'Malaya (Malaysia)': '1957-08-31', Cameroon: '1960', Cyprus: '1960-08-16', Samoa: '1962-01-01', Jamaica: '1962-08-06', Kenya: '1963-12-12', Malta: '1964-09-21', Fiji: '1970-10-10', Mozambique: '1975-06-25', 'Papua New Guinea': '1975-09-16', Djibouti: '1977-06-27', 'Saint Lucia': '1979-02-22', Zimbabwe: '1980-04-18', Vanuatu: '1980-07-30' });
+  // Office of the Historian (en sida per land); Indonesien, Vietnam och Moçambique ur Store norske leksikon; Filippinerna, Pakistan, Sri Lanka, Nigeria, Algeriet och Angola ur händelsernas egna Wikipedia-källor (#5359)
+  assert.deepEqual(dag, { Indonesia: '1945-08-17', Vietnam: '1945-09-02', Philippines: '1946-07-04', Pakistan: '1947-08-14', India: '1947-08-15', 'Burma (Myanmar)': '1948-01-04', 'Sri Lanka (Ceylon)': '1948-02-04', Libya: '1951-12-24', Ghana: '1957-03-06', 'Malaya (Malaysia)': '1957-08-31', Cameroon: '1960', Cyprus: '1960-08-16', Nigeria: '1960-10-01', Samoa: '1962-01-01', Algeria: '1962-07-03', Jamaica: '1962-08-06', Kenya: '1963-12-12', Malta: '1964-09-21', Fiji: '1970-10-10', Mozambique: '1975-06-25', 'Papua New Guinea': '1975-09-16', Angola: '1975-11-11', Djibouti: '1977-06-27', 'Saint Lucia': '1979-02-22', Zimbabwe: '1980-04-18', Vanuatu: '1980-07-30' });
   for (const s of [m.caption, ...m.steps.map(x => x.text)]) {
     assert.doesNotMatch(s.sv, /\bförsta\b|\bförst i\b|störst|\bmest\b/i); assert.doesNotMatch(s.en, /\bfirst\b|largest|\bthe most\b/i);
   }
