@@ -850,6 +850,7 @@
     "Fuentes e incertidumbre · {n} fuente",
     "Fuentes e incertidumbre · {n} fuentes"
   ],
+  "detail.srcLine": "Fuente:",
   "detail.imageCredit": "Imagen:",
   "detail.figStill": "Ilustración: la figura como imagen fija, no una imagen histórica",
   "detail.figStillAlt": "Ilustración de la figura del suceso: {title}",

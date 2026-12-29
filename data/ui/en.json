@@ -850,6 +850,7 @@
     "Sources and uncertainty · {n} source",
     "Sources and uncertainty · {n} sources"
   ],
+  "detail.srcLine": "Source:",
   "detail.imageCredit": "Image:",
   "detail.figStill": "Illustration: the figure as a still image, not a historical picture",
   "detail.figStillAlt": "Illustration of the figure for the event: {title}",
