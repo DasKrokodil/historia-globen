@@ -1,0 +1,28 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Voters_line_up_during_first_Constituent_Election_2008.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Voters_line_up_during_first_Constituent_Election_2008.jpg",
+   "bytes": 290556,
+   "sha256": "27691e273c6613dde4c5feec2d1d617c2d2b4bf04abc329ce5c814e8ec6d2c31",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Voters_line_up_during_first_Constituent_Election_2008.jpg",
+   "datum": "2026-12-29"
+  },
+  {
+   "ref": "File:Bounty_Bay_mutineersofbount00belcuoft_0006.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Bounty_Bay_mutineersofbount00belcuoft_0006.jpg",
+   "bytes": 1696716,
+   "sha256": "9bcc8420fabf4af13a52161dcfeb988a093f4375e115fd2a60915f99386609b7",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bounty_Bay_mutineersofbount00belcuoft_0006.jpg",
+   "datum": "2026-12-29"
+  }
+ ],
+ "stoppad": null
+}
