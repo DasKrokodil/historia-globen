@@ -13571,6 +13571,12 @@
     { "id": "rao-2026-bianfu-denisovans", "title": "Rao m.fl. 2026: Ancient proteins identify various Denisovan remains from Southwest China, Nature (sammanfattningen öppnad via Europe PMC)", "url": "https://doi.org/10.1038/s41586-026-10976-9", "license": "CC BY-NC-ND 4.0 (bara länkad källa för årtal och plats, ingen text kopierad)", "checked": "2026-12-28" },
     { "id": "cas-2026-bianfu-cave", "title": "Chinese Academy of Sciences: forskningsnyhet om Bianfugrottan (2026-09-06)", "url": "https://english.cas.cn/newsroom/research-news/202609/t20260906_1192641.shtml", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2026-12-28" },
     { "id": "wp-xujiayao", "title": "Xujiayao – Wikipedia", "url": "https://en.wikipedia.org/wiki/Xujiayao", "license": "CC BY-SA 4.0", "checked": "2026-12-28" },
-    { "id": "wp-yunnan", "title": "Yunnan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Yunnan", "license": "CC BY-SA 4.0", "checked": "2026-12-28" }
+    { "id": "wp-yunnan", "title": "Yunnan – Wikipedia", "url": "https://en.wikipedia.org/wiki/Yunnan", "license": "CC BY-SA 4.0", "checked": "2026-12-28" },
+    {"id": "wp-1962-algerian-independence-referendum", "title": "1962 Algerian independence referendum – Wikipedia", "url": "https://en.wikipedia.org/wiki/1962_Algerian_independence_referendum", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
+    {"id": "wp-independence-day-algeria", "title": "Independence Day (Algeria) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Independence_Day_(Algeria)", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
+    {"id": "wp-independence-day-pakistan", "title": "Independence Day (Pakistan) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Independence_Day_(Pakistan)", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
+    {"id": "wp-independence-day-sri-lanka", "title": "Independence Day (Sri Lanka) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Independence_Day_(Sri_Lanka)", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
+    {"id": "wp-independence-day-nigeria", "title": "Independence Day (Nigeria) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Independence_Day_(Nigeria)", "license": "CC BY-SA 4.0", "checked": "2026-12-29"},
+    {"id": "wp-dominion-of-ceylon", "title": "Dominion of Ceylon – Wikipedia", "url": "https://en.wikipedia.org/wiki/Dominion_of_Ceylon", "license": "CC BY-SA 4.0", "checked": "2026-12-29"}
   ]
 }
