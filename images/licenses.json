@@ -6081,6 +6081,21 @@
       }
     },
     {
+      "eventId": "forsta-filmen-roundhay-garden-1888",
+      "eventTitle": "Den äldsta bevarade filmen spelas in",
+      "file": "images/events/forsta-filmen-roundhay-garden-1888.webp",
+      "kind": "historisk",
+      "credit": "Louis Le Prince / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forsta-filmen-roundhay-garden-1888",
+        "title": "Roundhay Garden Scene, en ruta (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Leprince-roundhay-reduxV2-frame.png",
+        "license": "Public domain",
+        "checked": "2026-12-29"
+      }
+    },
+    {
       "eventId": "forsta-flottan-sydney",
       "eventTitle": "Första flottan når Sydney",
       "file": "images/events/forsta-flottan-sydney.webp",
@@ -6093,6 +6108,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:First_Fleet_entering_Sydney_1788_Bradley.jpg",
         "license": "Public domain",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "forsta-fotografiet-niepce-1827",
+      "eventTitle": "Det äldsta bevarade fotografiet från en kamera",
+      "file": "images/events/forsta-fotografiet-niepce-1827.webp",
+      "kind": "historisk",
+      "credit": "Joseph Nicéphore Niépce / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forsta-fotografiet-niepce-1827",
+        "title": "View from the Window at Le Gras (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:View_from_the_Window_at_Le_Gras,_Joseph_Nic%C3%A9phore_Ni%C3%A9pce.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-29"
       }
     },
     {
