@@ -1174,8 +1174,15 @@ def prov_indata():
                 {'LAGE': 'artbilder', 'NAMN': '-a'}, {'LAGE': 'artbilder', 'NAMN': '_cache'}, {'LAGE': 'artbilder', 'NAMN': 'main'},
                 {'LAGE': 'artbilder', 'NAMN': 'a$(id)'}, {'LAGE': 'artbilder', 'URVAL': 'alla'}, {'LAGE': 'allt-kvar', 'NAMN': 'a'},
                 {'LAGE': 'artbilder', 'ADRESSER': u}, {'LAGE': 'urls'}, {'LAGE': 'bildsok'}, {'LAGE': 'bildsok', 'URVAL': '--push'},
-                {'LAGE': 'huvudstader', 'URVAL': 'data/sources.json'}, {'LAGE': 'bildkandidater', 'URVAL': 'Mars'}):
+                {'LAGE': 'huvudstader', 'URVAL': 'data/sources.json'}, {'LAGE': 'bildkandidater', 'URVAL': 'Mars'},
+                {'LAGE': 'figurbilder', 'URVAL': 'alla'}, {'LAGE': 'figurbilder', 'NAMN': '../a'}, {'LAGE': 'figurbilder', 'ADRESSER': u}):
         check(fel(env), f'indata: {env} ska avvisas')
+    fb = hl.tolka_indata({'LAGE': 'figurbilder', 'NAMN': 'figurbilder-1', 'TORR': 'false'})
+    check(fb['lage'] == 'figurbilder' and hl.indata_argv(fb) == ['--namn', 'figurbilder-1', '--figurbilder'] and not fb['torr'], 'indata: läget figurbilder')
+    check(hl.tolka_indata({'LAGE': 'figurbilder'})['namn'].startswith('figurbilder-'), 'indata: figurbilder får ett namn med tid')
+    utdata = []
+    hl.indata_visa(fb, logg=utdata.append)
+    check(utdata and 'har en 3D-figur' in utdata[0], f'indata: torrkörning av figurbilder: {utdata[:1]}')
     check(hl.tolka_indata({})['torr'] and hl.tolka_indata({'TORR': 'true'})['torr'] and not hl.tolka_indata({'TORR': 'false'})['torr'],
           'indata: bara TORR=false hämtar')
 
