@@ -2321,6 +2321,8 @@
   "theme.start.more": "Mer om ämnet",
   "animation.stop": "Stoppa ögonblicket",
   "animation.close": "Stäng",
+  "animation.pause": "Pausa",
+  "animation.resume": "Fortsätt",
   "animation.label": "Ögonblicket på globen: {title}",
   "animation.illustration": "Illustration, inte skalenlig.",
   "animation.clock": "{time} världstid",

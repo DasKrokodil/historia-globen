@@ -2445,6 +2445,8 @@
   "theme.start.more": "En savoir plus sur le domaine",
   "animation.stop": "Arrêter l’instant",
   "animation.close": "Fermer",
+  "animation.pause": "Mettre en pause",
+  "animation.resume": "Reprendre",
   "animation.label": "L’instant sur le globe : {title}",
   "animation.illustration": "Illustration, pas à l’échelle.",
   "animation.clock": "{time} temps universel",

@@ -4962,6 +4962,29 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Animationer: Pausa håller klockan och texten stilla, Fortsätt tar vid, och knappen byter etikett (#5400)', async () => {
+    const { tp, tctx, errs } = await figurStart('lumiere-forsta-betalda-filmvisning', undefined, { width: 360, height: 640 }, { isMobile: true }); // den smalaste mobilen: tre knappar ska få plats
+    try {
+      await tp.locator('#detail [data-moment]').click();
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'serie:playing', null, { timeout: T.load });
+      const pausa = tp.locator('#animation-pausa'), rad = () => tp.evaluate(() => document.querySelector('.animation-klocka').textContent + '|' + document.querySelector('.animation-text').textContent);
+      if (await pausa.innerText() !== 'Pausa') throw new Error(`knappen heter ${await pausa.innerText()}`);
+      await pausa.click();
+      if (await pausa.innerText() !== 'Fortsätt') throw new Error('knappen byter inte etikett vid paus');
+      const fore = await rad();
+      await tp.waitForTimeout(2500);
+      if (await rad() !== fore) throw new Error('klockan eller texten gick vidare under pausen');
+      const yta = await tp.evaluate(() => [...document.querySelectorAll('.animation-knappar button:not([hidden])')].map(b => b.getBoundingClientRect()).map(r => [Math.round(r.left), Math.round(r.right)]));
+      if (yta.some(([v, h]) => v < 0 || h > 360)) throw new Error(`en knapp går utanför skärmen: ${JSON.stringify(yta)}`);
+      await pausa.click();
+      await tp.waitForFunction(f => document.querySelector('.animation-klocka').textContent + '|' + document.querySelector('.animation-text').textContent !== f, fore, { timeout: 20000 }).catch(() => { throw new Error('klockan gick inte vidare efter Fortsätt'); });
+      if (await pausa.innerText() !== 'Pausa') throw new Error('knappen byter inte tillbaka');
+      await tp.locator('.animation-spela').click(); // Stoppa efter en paus ger slutbilden och döljer Pausa
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'serie:still', null, { timeout: T.step });
+      if (await pausa.isVisible()) throw new Error('Pausa syns i slutbilden');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Animationer: klockan och texten är ifyllda redan när animationen startar, så att rutan inte växer och figuren ändrar storlek efter första bildrutan (#4936)', async () => {
     const { tp, tctx, errs } = await figurStart('pinatubos-utbrott-1991', undefined, { width: 360, height: 640 }, { isMobile: true }); // den smala mobilen: rutan är högre än figuren
     try {

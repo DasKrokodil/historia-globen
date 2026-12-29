@@ -2445,6 +2445,8 @@
   "theme.start.more": "Mehr zum Bereich",
   "animation.stop": "Augenblick anhalten",
   "animation.close": "Schließen",
+  "animation.pause": "Pausieren",
+  "animation.resume": "Fortsetzen",
   "animation.label": "Der Augenblick auf dem Globus: {title}",
   "animation.illustration": "Illustration, nicht maßstabsgetreu.",
   "animation.clock": "{time} Weltzeit",

@@ -2445,6 +2445,8 @@
   "theme.start.more": "More about the subject",
   "animation.stop": "Stop moment",
   "animation.close": "Close",
+  "animation.pause": "Pause",
+  "animation.resume": "Resume",
   "animation.label": "The moment on the globe: {title}",
   "animation.illustration": "Illustration, not to scale.",
   "animation.clock": "{time} Universal Time",
