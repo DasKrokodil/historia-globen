@@ -3157,7 +3157,7 @@ body:has(.prova-figur-info.har-krigare:not([hidden])) .places-here { display: no
   border-width: 2px; box-shadow: inset 0 0 0 4px var(--vellum), inset 0 0 0 5px var(--rubric), 0 10px 30px rgba(0,0,0,.35);
 }
 /* Rubricerad första bokstav, men ingen flytande anfang: den skilde "I" från "bn" i "Ibn Battuta" (#4343, T-17) */
-.frame-medeltid h3::first-letter { color: var(--rubric); }
+.frame-medeltid h3:not(:has([data-figur-thumb]))::first-letter { color: var(--rubric); } /* #5403: inte när rubriken har miniatyr: WebKit flyttar första bokstaven före miniatyren ("K [bild] limt") */
 .frame-renassans {
   --card-bg: var(--engraving-paper); --card-ink: var(--engraving-ink); --card-dim: #55493a; --card-accent: #5a3d1a; --card-line: var(--engraving-ink);
   border: 1px solid var(--engraving-ink); border-radius: 0;
@@ -6938,7 +6938,7 @@ body.prova-amnen .detail-card[class*="frame-"] {
   background: var(--card-bg); border: 1px solid var(--card-line); border-image: none; border-radius: var(--r); box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
 }
 body.prova-amnen .detail-card[class*="frame-"] h3 { letter-spacing: normal; }
-body.prova-amnen .detail-card[class*="frame-"] h3::first-letter { color: inherit; }
+body.prova-amnen .detail-card[class*="frame-"] h3:not(:has([data-figur-thumb]))::first-letter { color: inherit; }
 body.prova-amnen .detail-card[class*="frame-"] .detail-note > summary { color: var(--card-accent); }
 body.prova-amnen .detail-card[class*="frame-"] .detail-fig img { border-bottom: 0; }
 /* Språk och Större text som rader i Meny (#5089, storstädningen k1): toppknappen göms i ämnesvyn, listan öppnas av raden i Meny och ligger fast under toppraden */
@@ -7408,3 +7408,7 @@ body.prova-amnen .app.lesson .more-menu #btn-intro { display: none !important; }
 .ff-close:hover::before { background: rgba(12,16,28,.9); }
 .ff-close:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; border-radius: 10px; }
 .app.touring .ff-close, .app.lesson .ff-close { display: none; }
+
+/* #5403: rubriken med figurminiatyr är en rad av två delar, miniatyren och rubriktexten bredvid (flex), så att texten aldrig delas av miniatyren och ::first-letter inte kan flytta första bokstaven (WebKit, "K [bild] limt målar Kyssen"). Långa rubriker bryts i sin egen kolumn bredvid miniatyren. */
+#detail h3:has(.detail-figthumb:not([hidden])) { display: flex; align-items: center; gap: 8px; }
+#detail h3:has(.detail-figthumb:not([hidden])) .detail-figthumb { flex: none; margin-right: 0; vertical-align: baseline; }
