@@ -481,6 +481,7 @@ export async function createAnimationer(app) {
       ruta.hidden = true;
       $('app').classList.remove('animerar', 'utan-kort', 'slagvy');
       app.relift?.();
+      globe.onPoseEnd = () => app.relift?.(); // lyftet mäts om när kameran har glidit ut ur området: mitt i glidningen ligger klotets mitt fel (#4909)
       app.refresh?.();
     }
     globe.invalidate();

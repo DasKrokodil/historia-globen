@@ -118,6 +118,7 @@ export class Globe {
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(BASE_FOV, 1, 0.1, 100);
     this.region = null; // regionvyn på globen (#1644): { frame, rz, moved }, se setRegion
+    this.onPoseEnd = null; // engångsanrop när kamerans glidning är klar (#4909)
     this._pose = null;  // kamerans övergång mellan vanlig glob och regionvy: { t0, ms, from, to }
     this.zoom = 1;
     this.smalK = 1.1;     // C1 (#4572, nya sidan): marginalen runt klotet i smal, stående skärm; lägre = större klot. js/amnen-ark.js sätter den.
@@ -966,6 +967,7 @@ export class Globe {
         this._applyView();
         this._refreshArcs();
         this.onZoom?.(this.zoom);
+        const klar = this.onPoseEnd; this.onPoseEnd = null; klar?.(); // engångsanrop: den som väntade på att kameran skulle stanna (#4909)
       }
       moving = true;
     }
