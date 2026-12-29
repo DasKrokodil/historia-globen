@@ -3030,6 +3030,7 @@
 "chile-avskaffar-slaveriet-1823":{"place":{"es":"Santiago, Chile"},"title":{"es":"Chile abole la esclavitud"}},
 "slavmarknaden-pa-zanzibar-stangs-1873":{"place":{"es":"Ciudad de Piedra, Zanzíbar, Tanzania"},"title":{"es":"Se cierra el mercado de esclavos de Zanzíbar"}},
 "gaboreformerna-1894":{"place":{"es":"Seúl, Corea"},"title":{"es":"Corea abole la esclavitud y los estamentos"},"note":{"title":{"es":"El papel de Japón se debate"}}},
+"forsta-serbiska-upproret-1804":{"place":{"es":"Orašac, cerca de Aranđelovac, Serbia"},"title":{"es":"Los serbios se levantan contra los señores otomanos"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "white-australia-politiken":{"place":{"es":"Toda Australia (legislación de inmigración)"},"title":{"es":"La política de la Australia Blanca: ley de 1901, desmantelada hacia 1973"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-far-rostratt-1902":{"place":{"es":"Toda Australia (ley federal)"},"title":{"es":"Las australianas logran el voto, pero los aborígenes quedan excluidos"}},
 "kiruna-grundas-1900":{"place":{"es":"Kiruna, Suecia"},"title":{"es":"Se funda Kiruna"},"note":{"title":{"es":"Sobre la fecha"}}},
@@ -3980,6 +3981,13 @@
 "kvinnor-far-rostratt-i-argentina-1947":{"place":{"es":"Argentina (marcador en Buenos Aires)"},"title":{"es":"Las mujeres obtienen el voto en Argentina"}},
 "australiens-urfolk-far-rosta-1962":{"place":{"es":"Canberra, Australia"},"title":{"es":"Los indígenas de Australia pueden votar en las federales"}},
 "kvinnor-i-norra-nigeria-far-rosta-1979":{"place":{"es":"Norte de Nigeria (marcador en Kano)"},"title":{"es":"Las mujeres del norte de Nigeria obtienen el voto"}},
+"marockos-sjalvstandighet-1956":{"place":{"es":"Marruecos (marcador en Rabat)"},"title":{"es":"Marruecos se independiza"}},
+"irakiska-revolutionen-1958":{"place":{"es":"Bagdad, Irak"},"title":{"es":"Irak pasa a ser una república tras un golpe militar"}},
+"tanganyikas-sjalvstandighet-1961":{"place":{"es":"Tanganica (marcador en Dar es-Salam, Tanzania)"},"title":{"es":"Tanganica se independiza"}},
+"trinidad-och-tobagos-sjalvstandighet-1962":{"place":{"es":"Trinidad y Tobago (marcador en Puerto España)"},"title":{"es":"Trinidad y Tobago se independiza"}},
+"singapore-blir-sjalvstandigt-1965":{"place":{"es":"Singapur"},"title":{"es":"Singapur se separa de Malasia"}},
+"botswanas-sjalvstandighet-1966":{"place":{"es":"Botsuana (marcador en Gaborone)"},"title":{"es":"Botsuana se independiza con una capital nueva"}},
+"guinea-bissaus-sjalvstandighet-1973":{"place":{"es":"Madina do Boé, Guinea-Bisáu"},"title":{"es":"Guinea-Bisáu declara su independencia"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"es":"Cusco y Machu Picchu, región del Cusco"},"title":{"es":"Cusco y Machu Picchu son declarados Patrimonio Mundial"}},
 "uluru-aterlamnas-1985":{"place":{"es":"Uluru–Kata Tjuta, Territorio del Norte"},"title":{"es":"Uluru se devuelve a los anangu"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "glasnost-i-sovjetunionen":{"place":{"es":"Unión Soviética (Moscú)"},"title":{"es":"Glásnost: la Unión Soviética se vuelve más abierta"},"note":{"title":{"es":"Uso de la historia en la Unión Soviética"}}},
@@ -4469,5 +4477,10 @@
 "kenyas-forfattning-2010":{"place":{"es":"Uhuru Park, Nairobi, Kenia"},"title":{"es":"Kenia estrena una nueva constitución"}},
 "trekammarparlamentet-i-sydafrika-1984":{"place":{"es":"Sudáfrica (marcador en Ciudad del Cabo)"},"title":{"es":"Sudáfrica estrena un parlamento dividido por razas"}},
 "samoa-infor-allman-rostratt-1990":{"place":{"es":"Samoa (marcador en Apia)"},"title":{"es":"Samoa introduce el sufragio universal"}},
-"kvinnor-far-rostratt-i-kuwait-2005":{"place":{"es":"Ciudad de Kuwait, Kuwait"},"title":{"es":"Las mujeres obtienen el voto en Kuwait"},"note":{"title":{"es":"Las fuentes difieren"}}}
+"kvinnor-far-rostratt-i-kuwait-2005":{"place":{"es":"Ciudad de Kuwait, Kuwait"},"title":{"es":"Las mujeres obtienen el voto en Kuwait"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"marshalloarna-fri-association-1986":{"place":{"es":"Islas Marshall (marcador en Majuro)"},"title":{"es":"Las Islas Marshall y Micronesia se gobiernan solas"}},
+"rumanska-revolutionen-1989":{"place":{"es":"Timișoara, Rumanía"},"title":{"es":"La revolución rumana empieza en Timișoara"},"note":{"title":{"es":"Número de muertos incierto"}}},
+"namibias-sjalvstandighet-1990":{"place":{"es":"Namibia (marcador en Windhoek)"},"title":{"es":"Namibia se independiza de Sudáfrica"}},
+"eritrea-rostar-for-sjalvstandighet-1993":{"place":{"es":"Eritrea (marcador en Asmara)"},"title":{"es":"Eritrea vota por la independencia"}},
+"osttimor-blir-sjalvstandigt-2002":{"place":{"es":"Timor Oriental (marcador en Dili)"},"title":{"es":"Timor Oriental se independiza"}}
 }}

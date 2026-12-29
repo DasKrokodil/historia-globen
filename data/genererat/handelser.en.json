@@ -3030,6 +3030,7 @@
 "chile-avskaffar-slaveriet-1823":{"place":{"en":"Santiago, Chile"},"title":{"en":"Chile abolishes slavery"}},
 "slavmarknaden-pa-zanzibar-stangs-1873":{"place":{"en":"Stone Town, Zanzibar, Tanzania"},"title":{"en":"The slave market on Zanzibar is closed"}},
 "gaboreformerna-1894":{"place":{"en":"Seoul, Korea"},"title":{"en":"Korea abolishes slavery and hereditary ranks"},"note":{"title":{"en":"Japan’s role is debated"}}},
+"forsta-serbiska-upproret-1804":{"place":{"en":"Orašac near Aranđelovac, Serbia"},"title":{"en":"The Serbs rise against Ottoman rulers"},"note":{"title":{"en":"The sources differ"}}},
 "white-australia-politiken":{"place":{"en":"All of Australia (immigration law)"},"title":{"en":"The White Australia policy: law in 1901, dismantled by 1973"},"note":{"title":{"en":"The sources differ"}}},
 "kvinnor-far-rostratt-1902":{"place":{"en":"All of Australia (federal law)"},"title":{"en":"Australian women win the vote, but Aboriginal people are excluded"}},
 "kiruna-grundas-1900":{"place":{"en":"Kiruna, Sweden"},"title":{"en":"Kiruna is founded"},"note":{"title":{"en":"About the date"}}},
@@ -3980,6 +3981,13 @@
 "kvinnor-far-rostratt-i-argentina-1947":{"place":{"en":"Argentina (marker in Buenos Aires)"},"title":{"en":"Women get the vote in Argentina"}},
 "australiens-urfolk-far-rosta-1962":{"place":{"en":"Canberra, Australia"},"title":{"en":"Indigenous Australians may vote in federal elections"}},
 "kvinnor-i-norra-nigeria-far-rosta-1979":{"place":{"en":"Northern Nigeria (marker in Kano)"},"title":{"en":"Women in northern Nigeria get the vote"}},
+"marockos-sjalvstandighet-1956":{"place":{"en":"Morocco (marker in Rabat)"},"title":{"en":"Morocco becomes independent"}},
+"irakiska-revolutionen-1958":{"place":{"en":"Baghdad, Iraq"},"title":{"en":"Iraq becomes a republic after a military coup"}},
+"tanganyikas-sjalvstandighet-1961":{"place":{"en":"Tanganyika (marker in Dar es Salaam, Tanzania)"},"title":{"en":"Tanganyika becomes independent"}},
+"trinidad-och-tobagos-sjalvstandighet-1962":{"place":{"en":"Trinidad and Tobago (marker in Port of Spain)"},"title":{"en":"Trinidad and Tobago becomes independent"}},
+"singapore-blir-sjalvstandigt-1965":{"place":{"en":"Singapore"},"title":{"en":"Singapore separates from Malaysia"}},
+"botswanas-sjalvstandighet-1966":{"place":{"en":"Botswana (marker in Gaborone)"},"title":{"en":"Botswana becomes independent with a new capital"}},
+"guinea-bissaus-sjalvstandighet-1973":{"place":{"en":"Madina do Boé, Guinea-Bissau"},"title":{"en":"Guinea-Bissau declares independence"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"en":"Cusco and Machu Picchu, Cusco region"},"title":{"en":"Cusco and Machu Picchu become World Heritage Sites"}},
 "uluru-aterlamnas-1985":{"place":{"en":"Uluru–Kata Tjuta, Northern Territory"},"title":{"en":"Uluru is handed back to the Anangu"},"note":{"title":{"en":"The sources differ"}}},
 "glasnost-i-sovjetunionen":{"place":{"en":"Soviet Union (Moscow)"},"title":{"en":"Glasnost: the Soviet Union becomes more open"},"note":{"title":{"en":"History use in the Soviet Union"}}},
@@ -4469,5 +4477,10 @@
 "kenyas-forfattning-2010":{"place":{"en":"Uhuru Park, Nairobi, Kenya"},"title":{"en":"Kenya gets a new constitution"}},
 "trekammarparlamentet-i-sydafrika-1984":{"place":{"en":"South Africa (marker in Cape Town)"},"title":{"en":"South Africa gets a parliament divided by race"}},
 "samoa-infor-allman-rostratt-1990":{"place":{"en":"Samoa (marker in Apia)"},"title":{"en":"Samoa introduces universal suffrage"}},
-"kvinnor-far-rostratt-i-kuwait-2005":{"place":{"en":"Kuwait City, Kuwait"},"title":{"en":"Women get the vote in Kuwait"},"note":{"title":{"en":"The sources differ"}}}
+"kvinnor-far-rostratt-i-kuwait-2005":{"place":{"en":"Kuwait City, Kuwait"},"title":{"en":"Women get the vote in Kuwait"},"note":{"title":{"en":"The sources differ"}}},
+"marshalloarna-fri-association-1986":{"place":{"en":"Marshall Islands (marker in Majuro)"},"title":{"en":"The Marshall Islands and Micronesia govern themselves"}},
+"rumanska-revolutionen-1989":{"place":{"en":"Timișoara, Romania"},"title":{"en":"The Romanian revolution begins in Timișoara"},"note":{"title":{"en":"Uncertain death toll"}}},
+"namibias-sjalvstandighet-1990":{"place":{"en":"Namibia (marker in Windhoek)"},"title":{"en":"Namibia becomes independent from South Africa"}},
+"eritrea-rostar-for-sjalvstandighet-1993":{"place":{"en":"Eritrea (marker in Asmara)"},"title":{"en":"Eritrea votes for independence"}},
+"osttimor-blir-sjalvstandigt-2002":{"place":{"en":"Timor-Leste (marker in Dili)"},"title":{"en":"Timor-Leste becomes independent"}}
 }}
