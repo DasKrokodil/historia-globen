@@ -1705,6 +1705,7 @@
 "sachsenspiegel-1220":{"place":{"fr":"Saxe (marqueur dans l’actuelle Saxe-Anhalt, Allemagne)"},"title":{"fr":"Le Sachsenspiegel : le droit dans la langue du peuple"},"note":{"title":{"fr":"Le lieu est approximatif"}}},
 "dusans-lag-1349":{"place":{"fr":"Skopje, Macédoine du Nord"},"title":{"fr":"Le code de Dušan est promulgué à Skopje"}},
 "magnus-erikssons-landslag-1350":{"place":{"fr":"Suède"},"title":{"fr":"La Suède se dote d’une loi commune au royaume"},"note":{"title":{"fr":"Les sources divergent"}}},
+"tucume-regionalt-centrum":{"place":{"fr":"Túcume, Lambayeque, Pérou"},"title":{"fr":"Túcume est un centre régional"},"note":{"title":{"fr":"À propos de la date"}}},
 "jokkmokks-marknad-1605":{"place":{"fr":"Jokkmokk, Suède"},"title":{"fr":"Le marché d’hiver de Jokkmokk commence"},"note":{"title":{"fr":"À propos de l’année"}}},
 "nasafjall-silvergruva-1635":{"place":{"fr":"Nasafjäll, commune d’Arjeplog, Suède"},"title":{"fr":"La mine d’argent de Nasafjäll est en exploitation"},"note":{"title":{"fr":"Un seul article"}}},
 "boras-far-stadsprivilegier":{"place":{"fr":"Borås, Västergötland, Suède"},"title":{"fr":"Borås reçoit ses privilèges de ville"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -2366,6 +2367,10 @@
 "branden-i-skopje-1689":{"place":{"fr":"Vieux Bazar, Skopje, Macédoine du Nord"},"title":{"fr":"Un incendie détruit le Bezisten de Skopje"},"note":{"title":{"fr":"Un seul article"}}},
 "korsikas-forfattning-1755":{"place":{"fr":"Corte, Corse (France)"},"title":{"fr":"La Corse rédige sa propre constitution"},"note":{"title":{"fr":"Les femmes votaient-elles ?"}}},
 "tryckfrihetsforordningen-1766":{"place":{"fr":"Stockholm, Suède"},"title":{"fr":"La Suède adopte une loi sur la liberté de la presse"}},
+"belem-grundas-1616":{"place":{"fr":"Belém, Pará, Brésil"},"title":{"fr":"Fondation de Belém"},"note":{"title":{"fr":"Un seul article"}}},
+"port-au-prince-grundas-1749":{"place":{"fr":"Port-au-Prince, Haïti"},"title":{"fr":"Fondation de Port-au-Prince"},"note":{"title":{"fr":"Un seul article"}}},
+"san-luis-potosi-grundas-1592":{"place":{"fr":"San Luis Potosí, Mexique"},"title":{"fr":"Fondation de San Luis Potosí"},"note":{"title":{"fr":"Un seul article"}}},
+"nederlanderna-erovrar-paramaribo-1667":{"place":{"fr":"Paramaribo, Suriname"},"title":{"fr":"Les Néerlandais conquièrent Paramaribo"},"note":{"title":{"fr":"Un seul article"}}},
 "grundlagen-i-cadiz":{"place":{"fr":"Cadix, Espagne"},"title":{"fr":"La Constitution de Cadix"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"fr":"Lima"},"title":{"fr":"L’indépendance du Pérou est proclamée"}},
 "forsta-opiumkriget":{"place":{"fr":"Côte chinoise, du fleuve des Perles au Yangtsé (début à Kowloon, dans l’actuel Hong Kong)"},"title":{"fr":"La première guerre de l’opium"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -3524,6 +3529,7 @@
 "menin-gate-invigs-1927":{"place":{"fr":"Ypres, Flandre-Occidentale, Belgique"},"title":{"fr":"Le mémorial de la porte de Menin est inauguré à Ypres"},"note":{"title":{"fr":"Le nombre de noms diffère"}}},
 "fosfatbrytningen-pa-banaba":{"place":{"fr":"Banaba, Kiribati"},"title":{"fr":"L’extraction du phosphate à Banaba"},"note":{"title":{"fr":"L’intervalle suit l’article"}}},
 "forvaltningen-flyttas-till-koror-1921":{"place":{"fr":"Koror, Palaos"},"title":{"fr":"L’administration civile japonaise est transférée à Koror"},"note":{"title":{"fr":"Les sources divergent"}}},
+"olympiska-spelen-i-st-louis-1904":{"place":{"fr":"Forest Park, Saint-Louis, Missouri, États-Unis"},"title":{"fr":"Les Jeux olympiques d’été se tiennent à Saint-Louis"},"note":{"title":{"fr":"Le lieu est la ville"}}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
 "japans-konstitution-1947":{"place":{"fr":"Tout le Japon (la constitution s’applique à tout le pays)"},"title":{"fr":"La nouvelle constitution du Japon entre en vigueur"}},
 "snowy-mountains-scheme-bors":{"place":{"fr":"Adaminaby, Nouvelle-Galles du Sud (travaux dans les Snowy Mountains)"},"title":{"fr":"Le Snowy Mountains Scheme démarre"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -3968,6 +3974,7 @@
 "ghanas-universitet-1948":{"place":{"fr":"Legon, Accra, Ghana"},"title":{"fr":"La Côte-de-l’Or obtient son université"}},
 "afrikanska-mastarna-ghana-1978":{"place":{"fr":"Accra Sports Stadium, Accra, Ghana"},"title":{"fr":"Le Ghana remporte sa troisième Coupe d’Afrique de football"}},
 "cookoarnas-sjalvstyre-1965":{"place":{"fr":"Îles Cook (marqueur dans la capitale, Avarua)"},"title":{"fr":"Les Îles Cook obtiennent l’autonomie et une constitution"}},
+"newfoundland-gar-med-i-kanada-1949":{"place":{"fr":"Terre-Neuve, Canada"},"title":{"fr":"Terre-Neuve rejoint le Canada"},"note":{"title":{"fr":"Le lieu est la ville"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
 "uluru-aterlamnas-1985":{"place":{"fr":"Uluru–Kata Tjuta, Territoire du Nord"},"title":{"fr":"Uluru est restitué aux Anangu"},"note":{"title":{"fr":"Les sources divergent"}}},
 "glasnost-i-sovjetunionen":{"place":{"fr":"Union soviétique (Moscou)"},"title":{"fr":"Glasnost : l’Union soviétique devient plus ouverte"},"note":{"title":{"fr":"Usage de l’histoire en Union soviétique"}}},
@@ -4454,5 +4461,7 @@
 "nepal-blir-republik-2008":{"place":{"fr":"Katmandou, Népal"},"title":{"fr":"Le Népal abolit la monarchie et devient une république"}},
 "bhutans-forfattning-2008":{"place":{"fr":"Bhoutan (marqueur dans la capitale, Thimphou)"},"title":{"fr":"Le Bhoutan adopte une constitution"}},
 "bolivias-forfattning-2009":{"place":{"fr":"El Alto, Bolivie"},"title":{"fr":"La Bolivie devient un État plurinational"}},
-"kenyas-forfattning-2010":{"place":{"fr":"Uhuru Park, Nairobi, Kenya"},"title":{"fr":"Le Kenya adopte une nouvelle constitution"}}
+"kenyas-forfattning-2010":{"place":{"fr":"Uhuru Park, Nairobi, Kenya"},"title":{"fr":"Le Kenya adopte une nouvelle constitution"}},
+"potosi-blir-varldsarv-1987":{"place":{"fr":"Potosí, Bolivie"},"title":{"fr":"Potosí est inscrite sur la liste du patrimoine mondial de l’UNESCO"},"note":{"title":{"fr":"Un seul article"}}},
+"orkanen-ivan-over-grenada-2004":{"place":{"fr":"Grenade"},"title":{"fr":"L’ouragan Ivan frappe la Grenade"},"note":{"title":{"fr":"Les sources divergent"}}}
 }}

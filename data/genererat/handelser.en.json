@@ -1705,6 +1705,7 @@
 "sachsenspiegel-1220":{"place":{"en":"Saxony (marker in present-day Saxony-Anhalt, Germany)"},"title":{"en":"The Sachsenspiegel: law in the people’s language"},"note":{"title":{"en":"The place is approximate"}}},
 "dusans-lag-1349":{"place":{"en":"Skopje, North Macedonia"},"title":{"en":"Dušan’s Code is proclaimed in Skopje"}},
 "magnus-erikssons-landslag-1350":{"place":{"en":"Sweden"},"title":{"en":"Sweden gets a common law for the realm"},"note":{"title":{"en":"The sources differ"}}},
+"tucume-regionalt-centrum":{"place":{"en":"Túcume, Lambayeque, Peru"},"title":{"en":"Túcume is a regional centre"},"note":{"title":{"en":"About the date"}}},
 "jokkmokks-marknad-1605":{"place":{"en":"Jokkmokk, Sweden"},"title":{"en":"The Jokkmokk winter market begins"},"note":{"title":{"en":"About the year"}}},
 "nasafjall-silvergruva-1635":{"place":{"en":"Nasafjäll, Arjeplog Municipality, Sweden"},"title":{"en":"The Nasafjäll silver mine is in operation"},"note":{"title":{"en":"Only one article"}}},
 "boras-far-stadsprivilegier":{"place":{"en":"Borås, Västergötland, Sweden"},"title":{"en":"Borås receives town privileges"},"note":{"title":{"en":"The sources differ"}}},
@@ -2366,6 +2367,10 @@
 "branden-i-skopje-1689":{"place":{"en":"Old Bazaar, Skopje, North Macedonia"},"title":{"en":"Fire destroys the Bezisten in Skopje"},"note":{"title":{"en":"Only one article"}}},
 "korsikas-forfattning-1755":{"place":{"en":"Corte, Corsica (France)"},"title":{"en":"Corsica writes its own constitution"},"note":{"title":{"en":"Did women vote?"}}},
 "tryckfrihetsforordningen-1766":{"place":{"en":"Stockholm, Sweden"},"title":{"en":"Sweden gets a law on press freedom"}},
+"belem-grundas-1616":{"place":{"en":"Belém, Pará, Brazil"},"title":{"en":"Belém is founded"},"note":{"title":{"en":"Only one article"}}},
+"port-au-prince-grundas-1749":{"place":{"en":"Port-au-Prince, Haiti"},"title":{"en":"Port-au-Prince is founded"},"note":{"title":{"en":"Only one article"}}},
+"san-luis-potosi-grundas-1592":{"place":{"en":"San Luis Potosí, Mexico"},"title":{"en":"San Luis Potosí is founded"},"note":{"title":{"en":"Only one article"}}},
+"nederlanderna-erovrar-paramaribo-1667":{"place":{"en":"Paramaribo, Suriname"},"title":{"en":"The Dutch conquer Paramaribo"},"note":{"title":{"en":"Only one article"}}},
 "grundlagen-i-cadiz":{"place":{"en":"Cádiz, Spain"},"title":{"en":"The Constitution of Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"en":"Lima"},"title":{"en":"Peru’s independence is proclaimed"}},
 "forsta-opiumkriget":{"place":{"en":"China’s coast from the Pearl River to the Yangtze (began at Kowloon, in present-day Hong Kong)"},"title":{"en":"First Opium War"},"note":{"title":{"en":"The sources differ"}}},
@@ -3524,6 +3529,7 @@
 "menin-gate-invigs-1927":{"place":{"en":"Ypres, West Flanders, Belgium"},"title":{"en":"The Menin Gate Memorial is unveiled in Ypres"},"note":{"title":{"en":"The number of names differs"}}},
 "fosfatbrytningen-pa-banaba":{"place":{"en":"Banaba, Kiribati"},"title":{"en":"Phosphate mining on Banaba"},"note":{"title":{"en":"The span follows the article"}}},
 "forvaltningen-flyttas-till-koror-1921":{"place":{"en":"Koror, Palau"},"title":{"en":"Japan’s civil administration moves to Koror"},"note":{"title":{"en":"The sources differ"}}},
+"olympiska-spelen-i-st-louis-1904":{"place":{"en":"Forest Park, St. Louis, Missouri, USA"},"title":{"en":"The Summer Olympics are held in St. Louis"},"note":{"title":{"en":"The place is the city"}}},
 "kvinnor-rostar-1946":{"place":{"en":"All of Japan (a nationwide Diet election)"},"title":{"en":"Japanese women vote for the first time"},"note":{"title":{"en":"The sources differ"}}},
 "japans-konstitution-1947":{"place":{"en":"All of Japan (the constitution applies to the whole country)"},"title":{"en":"Japan’s new constitution takes effect"}},
 "snowy-mountains-scheme-bors":{"place":{"en":"Adaminaby, New South Wales (works in the Snowy Mountains)"},"title":{"en":"The Snowy Mountains Scheme gets under way"},"note":{"title":{"en":"The sources differ"}}},
@@ -3968,6 +3974,7 @@
 "ghanas-universitet-1948":{"place":{"en":"Legon, Accra, Ghana"},"title":{"en":"The Gold Coast gets its university"}},
 "afrikanska-mastarna-ghana-1978":{"place":{"en":"Accra Sports Stadium, Accra, Ghana"},"title":{"en":"Ghana win their third Africa Cup of Nations"}},
 "cookoarnas-sjalvstyre-1965":{"place":{"en":"Cook Islands (marker in the capital, Avarua)"},"title":{"en":"The Cook Islands gain self-government and a constitution"}},
+"newfoundland-gar-med-i-kanada-1949":{"place":{"en":"Newfoundland, Canada"},"title":{"en":"Newfoundland joins Canada"},"note":{"title":{"en":"The place is the city"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"en":"Cusco and Machu Picchu, Cusco region"},"title":{"en":"Cusco and Machu Picchu become World Heritage Sites"}},
 "uluru-aterlamnas-1985":{"place":{"en":"Uluru–Kata Tjuta, Northern Territory"},"title":{"en":"Uluru is handed back to the Anangu"},"note":{"title":{"en":"The sources differ"}}},
 "glasnost-i-sovjetunionen":{"place":{"en":"Soviet Union (Moscow)"},"title":{"en":"Glasnost: the Soviet Union becomes more open"},"note":{"title":{"en":"History use in the Soviet Union"}}},
@@ -4454,5 +4461,7 @@
 "nepal-blir-republik-2008":{"place":{"en":"Kathmandu, Nepal"},"title":{"en":"Nepal abolishes the monarchy and becomes a republic"}},
 "bhutans-forfattning-2008":{"place":{"en":"Bhutan (marker in the capital, Thimphu)"},"title":{"en":"Bhutan gets a constitution"}},
 "bolivias-forfattning-2009":{"place":{"en":"El Alto, Bolivia"},"title":{"en":"Bolivia becomes a plurinational state"}},
-"kenyas-forfattning-2010":{"place":{"en":"Uhuru Park, Nairobi, Kenya"},"title":{"en":"Kenya gets a new constitution"}}
+"kenyas-forfattning-2010":{"place":{"en":"Uhuru Park, Nairobi, Kenya"},"title":{"en":"Kenya gets a new constitution"}},
+"potosi-blir-varldsarv-1987":{"place":{"en":"Potosí, Bolivia"},"title":{"en":"Potosí is inscribed on the UNESCO World Heritage List"},"note":{"title":{"en":"Only one article"}}},
+"orkanen-ivan-over-grenada-2004":{"place":{"en":"Grenada"},"title":{"en":"Hurricane Ivan hits Grenada"},"note":{"title":{"en":"The sources differ"}}}
 }}
