@@ -18596,6 +18596,27 @@ async function run(browser, vp) {
   });
 
 
+  // #5408: rutan Länder och landskap här låg på en fast höjd och skymdes av/överlappade rubrikfältets rader; hopfälld är den en liten knapp, utfälld högst en rad på mobil
+  await check('raden Länder och landskap här ligger under rubrikfältet, är en liten knapp hopfälld och högst en rad utfälld på mobil (#5408)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?vy=dagens#y=1900&c=50,11,3&l=areas,events`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.waitForSelector('#places-here:not([hidden]) button', { timeout: T.step * 3 });
+      await tp.waitForTimeout(1500);
+      const m = () => tp.evaluate(() => { const r = document.getElementById('places-here').getBoundingClientRect(), h = document.querySelector('header.masthead').getBoundingClientRect(); const knapp = document.getElementById('places-here-toggle').getBoundingClientRect(); return { top: r.top, mast: h.bottom, h: r.height, kh: knapp.height, hs: document.documentElement.scrollWidth > innerWidth, rader: new Set([...document.querySelectorAll('.places-here-btn')].map(b => Math.round(b.getBoundingClientRect().top))).size }; });
+      const hop = await m();
+      if (hop.top < hop.mast - 1) throw new Error(`rutan ligger över rubrikfältet: ${JSON.stringify(hop)}`);
+      if (hop.kh > 36 || hop.h > 40 || hop.hs) throw new Error(`hopfälld ska vara en liten knapp (cirka 32 px) utan sidleds rullning: ${JSON.stringify(hop)}`);
+      await tp.locator('#places-here-toggle').dispatchEvent('click');
+      await tp.waitForTimeout(300);
+      const ut = await m();
+      if (ut.top < ut.mast - 1) throw new Error(`utfälld ligger rutan över rubrikfältet: ${JSON.stringify(ut)}`);
+      if (vp.width <= 760 && (ut.rader > 1 || ut.hs)) throw new Error(`på mobil ska raden vara en rad utan sidleds rullning: ${JSON.stringify(ut)}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${vp.width} px: knappen ${Math.round(hop.kh)} px hög, rutan under rubrikfältet, ${ut.rader} rad(er) utfälld`;
+    } finally { await tctx.close(); }
+  });
   // #2554: glesa platser går igenom alla händelser, med stegknappar som fungerar med tangentbord. Pausen vid varje händelse väntar på Fortsätt (beslut
   // 2026-12-13, #3563, som ersätter de två sekundernas automatiska paus från #2554); Fortsätt går till nästa händelse med en kort övergång.
   await check('gles platsuppspelning stegar mellan händelser (#2554)', async () => {
