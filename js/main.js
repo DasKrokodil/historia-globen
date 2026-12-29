@@ -616,7 +616,7 @@ async function start() {
         const st = narrow.matches && !$('detail').hidden ? detailSheet.state : null;
         if (st === 'full') return;
         // Under en guidad tur lyfter turens kort klotet (js/ui/tour.js), annars inget lyft
-        if (st !== 'half') return app.tour?.active ? app.tour.lift() : globe.setViewLift(0);
+        if (st !== 'half') return app.tour?.active ? app.tour.lift() : globe.setViewLift(app.medaljLyft?.() ?? 0); // medaljerna på datorn (#5284)
         const top = document.querySelector('.top-actions').getBoundingClientRect().bottom;
         const sheetTop = $('detail').getBoundingClientRect().top;
         globe.setViewLift(Math.max(0, globe.centerY() - (top + sheetTop) / 2));

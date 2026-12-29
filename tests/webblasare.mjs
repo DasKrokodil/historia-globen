@@ -3286,6 +3286,25 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Medaljer (#5284): mammutmedaljen ligger på klotets synliga del (dator) och kameran står så att Wrangelön inte ligger på kanten (mobil)', async () => {
+    const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
+    try {
+      await tp.goto(`${BASE}?lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('.prova-medalj').first().waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(2500); // kamera och lyft är framme
+      const r = await tp.evaluate(() => {
+        const cv = document.getElementById('globe-canvas'), [fov, , pz, , oy, rx] = cv.dataset.camera.split(',').map(Number);
+        const W = cv.clientWidth, H = cv.clientHeight, R = (H / 2) * Math.tan(Math.asin(1 / pz)) / Math.tan(fov * Math.PI / 360);
+        const c = [W / 2, H / 2 - oy];
+        const med = [...document.querySelectorAll('.prova-medalj-bild')].map(e => { const b = e.getBoundingClientRect(); return Math.hypot(b.left + b.width / 2 - c[0], b.top + b.height / 2 - c[1]) / R; });
+        return { med, lat: rx * 180 / Math.PI, narrow: matchMedia('(max-width: 760px)').matches };
+      });
+      if (r.narrow) { if (r.lat < 50 || r.lat > 60) throw new Error(`kameran står på ${r.lat.toFixed(0)}° N, ska vara 50–60° så att Wrangelön ligger inne på klotet`); }
+      else if (r.med.some(d => d > 0.9)) throw new Error(`en medalj ligger ${Math.max(...r.med).toFixed(2)} klotradier från mitten (på kanten), ska vara högst 0,9`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Sök som knapp i toppraden öppnar rutan med fokus i sökfältet (#5049)', async () => {
     const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
     try {
