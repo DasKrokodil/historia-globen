@@ -23268,6 +23268,34 @@ async function run(browser, vp) {
     } finally { await cp.close(); }
   });
 
+  // Jordens läge på telefon, tätare Mer-rad, lägre turkort och synligt kryss (#5260)
+  await check('jordens läge: Mer-raden är tät, turkortet lågt och krysset avslutar turen på telefon (#5260)', async () => {
+    const cp = await context.newPage();
+    const cpAw = abortWatch(cp);
+    const errs = [];
+    cp.on('pageerror', e => { if (!cpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      await cpAw.goto(`${BASE.replace(/#.*$/, '')}?prova=dinosaurier#d=geologic&ma=250`);
+      await cp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      if (!(await cp.evaluate(async () => (await import('./js/prova-bygge.js')).PROVLAGE))) return 'bygget har inte provlägen: ingen tur';
+      await cp.waitForSelector('#geo-slider .geo-crumb', { timeout: T.step });
+      const mer = cp.locator('.geo-more-btn');
+      if (!(await mer.isVisible())) return 'bred skärm: Mer-knappen finns inte, oförändrat';
+      await mer.click({ timeout: T.step });
+      const rad = await cp.evaluate(() => { const t = [...document.querySelectorAll('.geo-more .geo-tour-start')].map(b => Math.round(b.getBoundingClientRect().top)); return { kolumner: new Set(t).size, antal: t.length, sida: document.documentElement.scrollWidth - innerWidth }; });
+      if (rad.antal < 4 || rad.kolumner > Math.ceil(rad.antal / 2) || rad.sida > 0) throw new Error(`Mer-raden är inte tät: ${JSON.stringify(rad)}`);
+      await cp.locator('.geo-tour-start[data-tour="dinosaurernas-tid"]').click({ timeout: T.step });
+      const kort = cp.locator('.geo-tour[data-tour="dinosaurernas-tid"]');
+      await kort.locator('.geo-tour-step').waitFor({ timeout: T.step });
+      const m = await cp.evaluate(() => { const k = document.querySelector('.geo-tour[data-tour="dinosaurernas-tid"]').getBoundingClientRect(), x = document.querySelector('.geo-tour-x').getBoundingClientRect(), n = document.querySelector('.geo-tour[data-tour="dinosaurernas-tid"] .geo-tour-nav').getBoundingClientRect(); return { andel: k.height / innerHeight, xb: x.width, xh: x.height, xInne: x.top >= k.top - 1 && x.bottom <= k.bottom + 1, nav: n.bottom <= innerHeight + 1 }; });
+      if (m.andel > 0.4 || m.xb < 44 || m.xh < 44 || !m.xInne || !m.nav) throw new Error(`turkortet: ${JSON.stringify(m)}`);
+      await cp.locator('.geo-tour-x').click({ timeout: T.step });
+      await kort.waitFor({ state: 'hidden', timeout: T.step });
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `turknapparna i två kolumner, turkortet ${(m.andel * 100).toFixed(0)} % av höjden, krysset avslutar turen`;
+    } finally { await cp.close(); }
+  });
+
   // Turen Dinosaurernas tid (#4702): stegen och texterna läses ur turfilen; kortet, avläsningen och knapparna följer steget
   await check('jordens läge: turen Dinosaurernas tid går genom trias, jura och krita med spann och källor (#4702)', async () => {
     const cp = await context.newPage();
