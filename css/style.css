@@ -7294,6 +7294,20 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
   body.prova-amnen:has(.amnen-spela.spelar-nu) #app:not(.touring) #detail.detail-card { max-height: calc(100dvh - var(--amnen-folj-botten, 0px) - var(--timebar-top, 104px) - 84px - 8px); }
 }
 
+/* Tidslinjen (#5345, designgenomgången 2026-12-29, grafik F5 och F19): i Följ krig är etiketterna minst 12 px (golvet i typskalan), "Krig", "Visste du?" och
+   "Spela klart" ligger på en egen rad ovanför spåret och "Nästa paus" likaså, så att inget skrivs över kapitelrubrikerna på spåret. Skalnotisen
+   ("Här går tiden långsammare …") ligger ovanför tidsraden, inte över årtalen eller utanför skärmens nederkant, och är borta efter tre sekunder (js/timeline.js). */
+.chap-label { font: 400 12px/14px var(--f-mono); }
+.war-play { font-size: 12px; }
+.wp-finish, .pause-finish { font-size: 12px; }
+.app.focusing .war-play, .app.focusing .next-pause { top: -34px; height: 26px; padding: 0 10px; border-radius: 999px; background: color-mix(in srgb, var(--night) 88%, transparent); }
+.app.focusing .next-pause { line-height: 26px; }
+.app.focusing .war-play { gap: 10px; }
+.timeline-scale-note, .app .timeline-scale-note {
+  position: absolute; left: 50%; bottom: 100%; margin: 0 0 4px; height: auto; max-width: calc(100% - 24px); padding: 3px 10px;
+  transform: translateX(-50%); border-radius: 999px; background: color-mix(in srgb, var(--night) 88%, transparent); font: 400 12px/16px var(--f-mono);
+}
+
 /* Händelsekortet på mobil (#5344, designgenomgången 2026-12-29, grafik F6, interaktion 8): arket upp till 58 % av höjden så att bild, text och källa ryms,
    rubrikraden fast på solid --night-2 (rullad text lyser inte igenom), toning i underkanten så att texten inte kapas hårt, bilden som 140 px remsa och
    källans namn och länk direkt under brödtexten. */
