@@ -895,6 +895,55 @@ async function run(browser, vp) {
     } finally { await jctx.close(); }
   });
 
+  // #5346 (beslut 2026-12-29): första Tillbaka stänger händelsekortet, nästa går till förra vyn med rätt ämne; krysset lämnar ingen extra post
+  await check('menyn samlar knapparna: Samtidigt, Turer, Meny och språk uppe, resten i fem grupper (#530, #4261): Tillbaka stänger händelsekortet först och återställer sedan vy och ämne (#5346)', async () => {
+    const jctx = await newTestContext(browser, { viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
+    try {
+      const p = await jctx.newPage();
+      await p.goto(BASE);
+      await p.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await p.waitForSelector('#amne-knapp', { state: 'visible', timeout: T.step });
+      const lage = () => p.evaluate(() => ({ amne: document.getElementById('amne-knapp').textContent.trim(), kort: !document.getElementById('detail').hidden, ar: /y=(-?\d+)/.exec(location.hash)?.[1], k: /[&#]k=([^&]*)/.exec(location.hash)?.[1] ?? '' }));
+      const vanta = (villkor, vad) => p.waitForFunction(villkor, null, { timeout: T.step }).catch(async () => { throw new Error(`${vad}: ${JSON.stringify(await lage())}`); });
+      await p.waitForTimeout(1500);
+      const start = await lage();
+      await p.click('#amne-knapp');
+      await p.click('.amne-val[data-amne]:not([data-amne="alla"])');
+      await vanta(() => /[&#]k=/.test(location.hash), 'ämnet kom inte i adressen');
+      await p.waitForTimeout(1800);
+      const medAmne = await lage();
+      const oppna = async () => {
+        await p.click('#btn-search');
+        await p.fill('#focus-menu .focus-search', 'Hastings');
+        await p.locator('#focus-menu [data-key^="event:"]').first().click();
+        await vanta(() => !document.getElementById('detail').hidden && /y=1066/.test(location.hash), 'kortet öppnades inte');
+        await p.waitForTimeout(2500);
+      };
+      await oppna();
+      await p.goBack();
+      await vanta(() => document.getElementById('detail').hidden, 'första Tillbaka stängde inte kortet');
+      if ((await lage()).ar !== '1066') throw new Error(`första Tillbaka bytte vy: ${JSON.stringify(await lage())}`);
+      await p.waitForTimeout(1200);
+      await p.goBack();
+      await vanta(() => !/y=1066/.test(location.hash), 'andra Tillbaka gick inte till förra vyn');
+      await p.waitForTimeout(1500);
+      const efter = await lage();
+      if (efter.ar !== medAmne.ar || efter.amne !== medAmne.amne) throw new Error(`förra vyn stämmer inte: ${JSON.stringify(efter)}, väntade ${JSON.stringify(medAmne)}`);
+      await p.goBack();
+      await vanta(() => !/[&#]k=/.test(location.hash), 'tredje Tillbaka gick inte till vyn före ämnet');
+      await p.waitForTimeout(1500);
+      const forst = await lage();
+      if (forst.amne !== start.amne) throw new Error(`ämnet ligger kvar efter Tillbaka: ${forst.amne}, väntade ${start.amne}`);
+      // Krysset i stället för Tillbaka: nästa Tillbaka går direkt till vyn före kortet
+      await oppna();
+      await p.click('#detail .detail-close');
+      await vanta(() => document.getElementById('detail').hidden, 'krysset stängde inte kortet');
+      await p.waitForTimeout(1200);
+      await p.goBack();
+      await vanta(() => !/y=1066/.test(location.hash), 'Tillbaka efter krysset gav en tom post');
+    } finally { await jctx.close(); }
+  });
+
   // #5346: årtals- och årskursspann bryts inte vid tankstrecket, och Avsluta jakten har 44 px tryckyta på pekskärm
   await check('menyn samlar knapparna: Samtidigt, Turer, Meny och språk uppe, resten i fem grupper (#530, #4261): årsspann i För lärare bryts inte och Avsluta jakten har 44 px tryckyta (#5346)', async () => {
     const tctx = await newTestContext(browser, { viewport: { width: 320, height: 700 }, deviceScaleFactor: 1, hasTouch: true });

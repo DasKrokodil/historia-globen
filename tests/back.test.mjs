@@ -75,3 +75,26 @@ test('en yta med backable (Samtidigt i smal skärm) stänger Tillbaka, och en me
   smal = false; oppen = true; surfaces.opened('panel');
   assert.equal(stack.length, 1); // bred skärm: ingen markering
 });
+
+test('ny vy medan en yta är öppen: vyn tar markeringens plats och markeringen läggs ovanpå (#5346)', t => {
+  const { stack, open, back, opn, loc, hist } = setup(t);
+  hist.replaceState = (state, _, url) => { stack[stack.length - 1] = { state, url }; if (url) loc.hash = url; };
+  opn('a');
+  assert.equal(back.replace('#y=1200', true), true);
+  assert.equal(stack.length, 3); // vyn före, den nya vyn och en ny markering
+  assert.equal(back.marked, true);
+  stack.pop();
+  assert.equal(back.consume({ state: null }), true, 'Tillbaka stänger ytan också efter vybytet');
+  assert.equal(open.a, false);
+});
+
+test('en justerad vy behåller markeringen med den nya adressen, och utan markering gör replace ingenting (#5346)', t => {
+  const { stack, open, back, opn, loc, hist } = setup(t);
+  hist.replaceState = (state, _, url) => { stack[stack.length - 1] = { state, url }; if (url) loc.hash = url; };
+  assert.equal(back.replace('#y=1066&c=1', false), false);
+  opn('a');
+  assert.equal(back.replace('#y=1066&c=2', false), true);
+  stack.pop();
+  assert.equal(back.consume({ state: null }), true);
+  assert.equal(open.a, false);
+});

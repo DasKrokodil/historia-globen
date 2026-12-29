@@ -52,7 +52,19 @@ export function createBack({ surfaces, hash = () => location.hash, history: hist
     return false;
   }
 
+  /**
+   * Adressen skriver vyn medan markeringen ligger överst (#5346, beslut 2026-12-29). En ny vy (`push`) tar markeringens plats som en
+   * riktig post, och markeringen läggs ovanpå igen: nästa Tillbaka stänger då ytan, och den därefter går till vyn före. Annars (vyn har
+   * bara justerats, till exempel kameran) står markeringen kvar med den nya adressen. Ger false när markeringen inte ligger överst.
+   */
+  function replace(url, push) {
+    if (!marked || !h().state?.[MARK]) return false;
+    h().replaceState(push ? null : h().state, '', url);
+    if (push) { marked = false; sync(); } else markedHash = hash();
+    return true;
+  }
+
   surfaces.onChange = sync;
   const timer = typeof setInterval === 'function' && interval > 0 ? setInterval(sync, interval) : null; // ytor som stänger utan registret märks här
-  return { consume, sync, get marked() { return marked; }, get ownPop() { return own; }, stop() { if (timer) clearInterval(timer); surfaces.onChange = null; } };
+  return { consume, sync, replace, get marked() { return marked; }, get ownPop() { return own; }, stop() { if (timer) clearInterval(timer); surfaces.onChange = null; } };
 }

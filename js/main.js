@@ -921,7 +921,7 @@ async function start() {
   surfaces.register('event-card', 'kort', (refocus, by) => {
     if (!eventCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
     app.select(null, false);
-  }, { isOpen: eventCardOpen, central: false });
+  }, { isOpen: eventCardOpen, central: false, backable: () => !$('app').classList.contains('touring') }); // Tillbaka stänger händelsekortet först (#5346); en turs steg är egna poster
   // Menyerna stängs av det centrala Escape (#3495; förut egna lyssnare i varje meny) och lägger då fokus på sin knapp som förut.
   // isOpen gör att lägena (Platt vy, Fokus, regionvyn) ser dem genom surfaces.anyOpen().
   const menu = (id, isOpen, close, button) => surfaces.register(id, 'meny', refocus => {

@@ -98,7 +98,7 @@ export function createAddress(app) {
   const tourProblem = id => ({ kind: 'tour', why: app.lesson?.whyNot(id) === 'fetch' ? 'fetch' : 'missing', value: id });
 
   /** Ställer in vyn efter en läst hash (decodeHash). Ger det som saknas i datan (felkanalen, #1324), eller null när en nyare adress tog över. */
-  async function apply(s) {
+  async function apply(s, { fromHistory = false } = {}) {
     const found = [];
     const focusId = s.focus?.split(':')[1] ?? ''; // namnet i raden är id:t, utan typen
     const mine = ++version;
@@ -118,6 +118,8 @@ export function createAddress(app) {
       layers.setTag(views?.tags?.[s.tag] ? s.tag : null);
       if (s.tag && views?.tags && !views.tags[s.tag]) found.push({ kind: 'tag', why: 'missing', value: s.tag }); // urvalet i länken finns inte (#5108, F-39)
       if (s.filters) panel.setFilters(s.filters.filter(c => allCategories.includes(c)));
+      // Bakåt och Framåt till en vy utan k= betyder alla kategorier (#5346): annars stod kategorierna, och därmed ämnet, kvar från vyn man lämnade
+      else if (fromHistory && s.domain !== 'geologic') panel.setFilters(allCategories);
       timeline.pause();
       // Jordens läge (#3777, #3778): en länk med d=geologic sätter domänen och tiden (ma) och rör inget i människans läge; en länk i
       // människans läge när sidan står i jordens läge byter tillbaka först (domänbytet avslutar fokus, tur och intervall).
@@ -213,8 +215,12 @@ export function createAddress(app) {
     // Vänta tills vyn står still, utom när ett läge eller turens steg har bytts: det skrivs direkt (#882, #893)
     if (!force && !newTour && !timeline.playing && hash !== seenHash) { seenHash = hash; return; }
     const url = `${location.pathname}${search()}${hash}`;
-    if (newTour || push || isNewStep(written, cur, { playing: timeline.playing })) history.pushState(null, '', url);
-    else history.replaceState(history.state, '', url); // history.state kvar: Tillbaka-markeringen (js/controllers/back.js) skrivs inte över
+    const step = newTour || push || isNewStep(written, cur, { playing: timeline.playing });
+    // Ligger Tillbaka-markeringen (js/controllers/back.js) överst flyttas den med vyn (#5346); en turs eller ett läges steg är egna poster som förut
+    if (newTour || !app.back?.replace(url, step)) {
+      if (step) history.pushState(null, '', url);
+      else history.replaceState(history.state, '', url); // history.state kvar: markeringen skrivs inte över
+    }
     written = cur; writtenHash = seenHash = hash;
   }
 
@@ -244,7 +250,7 @@ export function createAddress(app) {
       if (app.tour?.active) app.tour.end(); // tar lektionsläget med sig (js/ui/tour.js)
       followMission();
       const t = decodeHash(location.hash, { geologic: geologicAllowed() });
-      if (t) apply(t).then(more => { if (more) announce(location.hash, location.search, [...found, ...more]); });
+      if (t) apply(t, { fromHistory: true }).then(more => { if (more) announce(location.hash, location.search, [...found, ...more]); });
       else { done = ++version; settle(); announce(location.hash, location.search, found); }
     });
     // Länken som den var när sidan öppnades: adressen skrivs om längre ner, och felkanalen ska läsa den ursprungliga
