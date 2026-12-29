@@ -56,6 +56,9 @@ const loadingHtml = () => `<p class="detail-loading" role="status">${esc(ui('det
 export const regionName = r => ui(`region.${r}`);
 /** Anteckningen är av typen disagreement (källorna skiljer sig, #613). Typen avgör, inte rubrikens ordval. */
 export const sourcesDisagree = e => e.note?.kind === 'disagreement';
+/** #5350 e: en händelse vars källor skiljer sig men som har nivån "två källor stämmer" säger det i en enda rad ("Källorna skiljer sig"), inte båda sakerna bredvid varandra; vad som skiljer står i anteckningen. */
+export const reviewDiffers = e => sourcesDisagree(e) && e.review === 'two-sources';
+const eventReviewText = e => reviewDiffers(e) ? ui('amnen.skiljer') : reviewLabel(e.review, 'Händelsen');
 /** Källraden. pending = källregistret eller händelsens källor laddas fortfarande (#337): då står ingen rad alls. */
 const srcLine = (srcs, pending) => pending ? '' : `<div class="src">${esc(ui('detail.source'))} ${srcs.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ') || esc(ui('detail.sourceMissing'))}</div>`;
 /**
@@ -624,9 +627,9 @@ function bindReadAloud(button, status, text) {
  * Under märket står en kort rad som skiljer kontrollen av källorna från hur säker historien är (#786), så att
  * "två källor stämmer" inte läses som "säker historia" bredvid raden Historisk osäkerhet.
  */
-const reviewRow = (status, subj) => {
+const reviewRow = (status, subj, differ = false) => {
   const rv = REVIEW[status] ?? REVIEW.draft;
-  return `<span class="review-badge ${rv.cls}" title="${esc(REVIEW_SUBJECT_HELP[subj] ?? ui(`review.subjectHelp.${subj}`))}">${esc(reviewLabel(status, subj))}</span>
+  return `<span class="review-badge ${differ ? REVIEW['source-checked'].cls : rv.cls}" title="${esc(REVIEW_SUBJECT_HELP[subj] ?? ui(`review.subjectHelp.${subj}`))}">${esc(differ ? ui('amnen.skiljer') : reviewLabel(status, subj))}</span>
     <button type="button" class="review-info" data-review-info aria-expanded="false" aria-controls="review-help" aria-label="${esc(ui('review.info'))}" title="${esc(ui('review.info'))}">i</button>
     <p class="review-explain">${esc(ui('review.explain'))}</p>
     <div id="review-help" class="review-help" hidden>
@@ -1207,7 +1210,7 @@ export class Panel {
     // metaraden på bred skärm (.cat, css döljer den i smal skärm, där raden är trång)
     const row = (v, name = '') => { const { e, inside, partial } = v; const cat = CAT[e.category] ? t(CAT[e.category].name) : ''; return `
           <li class="event-item${inside ? '' : ' is-near'}${partial ? ' is-partial' : ''}${e.id === this.selectedId ? ' is-selected' : ''}">
-            <button type="button" class="event-btn" data-id="${esc(e.id)}" aria-label="${esc([...offset(v), `${formatEventTime(e)}, ${t(e.title)}${cat ? `, ${cat}` : ''}${name ? `, ${regionName(name)}` : ''}`, ...notes(e, partial), reviewLabel(e.review, 'Händelsen')].join(', '))}"${e.id === this.selectedId ? ' aria-current="true"' : ''}>
+            <button type="button" class="event-btn" data-id="${esc(e.id)}" aria-label="${esc([...offset(v), `${formatEventTime(e)}, ${t(e.title)}${cat ? `, ${cat}` : ''}${name ? `, ${regionName(name)}` : ''}`, ...notes(e, partial), eventReviewText(e)].join(', '))}"${e.id === this.selectedId ? ' aria-current="true"' : ''}>
               <span class="dot"${CAT_SHAPE[e.category] ? ` data-shape="${CAT_SHAPE[e.category]}"` : ''} style="background:${CAT[e.category]?.color};--dot:${CAT[e.category]?.color}"></span><span class="ttl"${langAttr(e.title)}>${esc(t(e.title))}</span><span class="meta">${cat ? `<span class="cat">${esc(cat)} · </span>` : ''}${esc([...offset(v), formatEventTime(e), t(e.place), ...notes(e, partial)].join(' · '))}</span>
             </button>
           </li>`; };
@@ -2014,7 +2017,7 @@ export class Panel {
       <h3${chapter ? ' tabindex="-1"' : ''}${langAttr(e.title)}>${e.image ? '' : symbolMark(e)}${e.figure ? `<span class="detail-figthumb" data-figur-thumb hidden></span>` : ''}${esc(t(e.title))}</h3>
       <p class="detail-year-note" data-year-note hidden></p>
       <div class="meta meta-when">${esc(formatEventTime(e))}${evidence.marker('date')}${mark}${ago ? ` · <span class="meta-ago">${esc(ago)}</span>` : ''}</div>
-      ${loading ? '' : `<button type="button" class="link-btn detail-source-row" data-source-row>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(reviewLabel(e.review, 'Händelsen'))}</button>`}
+      ${loading ? '' : `<button type="button" class="link-btn detail-source-row" data-source-row>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(eventReviewText(e))}</button>`}
       <div class="meta meta-where"><span class="meta-place">${esc(placeLine(placeText))}</span>${evidence.marker('location')} · ${esc(t(CAT[e.category]?.name))}</div>
       ${tagMarks(e, this.tags)}
       ${this.onShowPlace && !global ? `<button type="button" class="place-row" data-show-place aria-label="${esc(ui('detail.showPlaceLabel', { place: t(e.place) }))}"><span class="place-pin" aria-hidden="true"></span><span class="place-go">${esc(ui('detail.showPlace'))}</span></button>` : ''}
@@ -2047,7 +2050,7 @@ export class Panel {
         `<li><button type="button" class="link-btn" data-goto="${esc(b.id)}">${esc(t(b.title))}</button> <span class="meta">${esc(formatEventTime(b))}</span></li>`).join('')}</ol></div>` : ''}
       ${empireList(e._empires ?? e._war?._empires)}
       ${(() => { const h = this.huntFor?.(e); return h ? `<button type="button" class="chip-btn hunt-add" data-hunt${h.disabled ? ' disabled' : ''}>${esc(h.label)}</button>` : ''; })()}
-      ${loading ? '' : `<details class="detail-about"${aboutOpen ? ' open' : ''}><summary>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(reviewLabel(e.review, 'Händelsen'))}</summary>
+      ${loading ? '' : `<details class="detail-about"${aboutOpen ? ' open' : ''}><summary>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(eventReviewText(e))}</summary>
         ${unc}
         ${placeLong ? `<p class="detail-place-full"><b>${esc(ui('place.label'))}:</b> ${esc(placeText)}</p>` : ''}
         ${ago ? `<p class="scale-note ago-explain" id="detail-ago-help">${esc(ui('detail.yearsAgo', { year: formatYear(agoYear), n: agoN }))}</p>` : ''}
@@ -2057,7 +2060,7 @@ export class Panel {
         ${evidence.sources || srcLine(srcs, pending)}
         ${pending ? '' : howWeKnowRow(srcs, e.review, sourcesDisagree(e), this.howTour?.())}
         <div class="detail-actions">
-          ${reviewRow(e.review, 'Händelsen')}
+          ${reviewRow(e.review, 'Händelsen', reviewDiffers(e))}
           ${loading ? '' : `<button type="button" class="link-btn" data-citation>${esc(ui('citation.copy'))}</button><span data-citation-status role="status" aria-live="polite"></span>`}
         </div>
       </details>`}

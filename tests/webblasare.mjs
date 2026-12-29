@@ -29769,6 +29769,31 @@ async function run(browser, vp) {
 
   // Avslutsord (#4355) och betaraden (#4345): × heter Stäng på alla språk, Visste du?-kortet har Nästa kort och Hoppa till, Kom igång har bara en väg ut (×), och upplysningen om
   // en ofärdig översättning (de, es, fr) täcker ingen knapp i toppraden och stängs av en ruta som öppnas. Namnet börjar som kontrollen ovan, så att den ligger i samma CI-jobb.
+  await check('Källorna skiljer sig (#5350 e): en händelse med skilda källor säger det i en rad i stället för "två källor stämmer", och första källan står under brödtexten', async () => {
+    const smal = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
+    try {
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); localStorage.setItem('hg-lang', 'sv'); } catch { /* utan lagring */ } });
+      await tp.goto(`${BASE}#y=1258`);
+      await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await tp.click('#btn-panel');
+      await tp.waitForSelector('#panel', { state: 'visible', timeout: T.step });
+      await tp.locator('#event-list .event-btn[data-id="bagdads-fall-1258"]').first().dispatchEvent('click'); // två källor stämmer, och källorna skiljer sig om året
+      await tp.locator('#detail[data-event-id="bagdads-fall-1258"]').waitFor({ state: 'visible', timeout: T.step });
+      const r = await tp.evaluate(() => {
+        const d = document.getElementById('detail');
+        const rad = [...d.querySelectorAll('[data-source-row], details.detail-about summary, .detail-actions .review-badge')].map(e => e.textContent.trim());
+        const lank = d.querySelector('.detail-src-line a');
+        const forst = d.querySelector('.detail-src-line');
+        return { rad, lank: lank?.href ?? null, synlig: !!forst && getComputedStyle(forst).display !== 'none', dar: forst ? [...d.children].indexOf(forst) > [...d.children].findIndex(c => c.tagName === 'P' && c.textContent.length > 80) : false, tvaKallor: /två källor stämmer/i.test(d.innerText) };
+      });
+      if (r.tvaKallor) throw new Error('kortet säger fortfarande "två källor stämmer" bredvid att källorna skiljer sig');
+      if (!r.rad.length || r.rad.some(x => !/Källorna skiljer sig/.test(x))) throw new Error(`raden säger inte "Källorna skiljer sig": ${JSON.stringify(r.rad)}`);
+      if (!r.lank || !r.synlig) throw new Error(`första källan (namn och länk) syns inte under brödtexten: ${JSON.stringify(r)}`);
+      if (!r.dar) throw new Error('källraden ligger före brödtexten');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await stangSida(tctx); }
+  });
   await check('Kom igång och Dela i Meny (#5350 g): synliga med 44 px träffyta, Kom igång öppnar introduktionen, och Lager, Ämnen, Dagens citat och Bjud på en kaffe är fortfarande dolda', async () => {
     const smal = vp.width <= 760;
     const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
@@ -34326,6 +34351,46 @@ async function run(browser, vp) {
       await tp.waitForFunction(() => /^Spelar Kvinnors historia från .+ · 1 av \d+$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
       return `${ordning.slice(-2).join(', ')} som egna rader; Spela ger "1 av n"`;
+    } finally { await tctx.close(); }
+  });
+
+  await check('Personer i Följ (#5325): ringarna med en siffra får en förklaring, och rubrikplattan slutar där Följ-raden börjar', async () => {
+    const mobil = vp.width <= 760;
+    const { tp, tctx, errs } = await amnenSida(mobil ? { width: 400, height: 800 } : vp, '?prova=amnen', '#y=-565', mobil ? { isMobile: true } : {});
+    try {
+      await tp.locator('#amne-knapp').click();
+      await tp.locator('#amne-ark [data-tema-spela="personer"]').click();
+      const tips = tp.locator('#amnen-spela .amnen-spela-tips');
+      await tp.waitForFunction(() => document.querySelector('#amnen-spela .amnen-spela-tips')?.textContent.trim().length > 10, null, { timeout: T.step });
+      const text = (await tips.innerText()).trim();
+      if (!/ringar/i.test(text) || /amnen\.spela/.test(text)) throw new Error(`förklaringen är "${text}"`);
+      if (!(await tips.isVisible())) throw new Error('förklaringen syns inte');
+      const bredd = await tp.evaluate(() => { const r = document.querySelector('#amnen-spela').getBoundingClientRect(); return r.right - innerWidth; });
+      if (bredd > 0.5) throw new Error(`Följ-raden går ${bredd} px utanför skärmen`);
+      // Rubrikplattan slutar där Följ-raden börjar (raden har egen bakgrund), så att ingen mörk ruta ligger under rubriken
+      const platta = await tp.evaluate(() => { const m = document.querySelector('.masthead'), r = m.getBoundingClientRect(), b = document.querySelector('#amnen-spela').getBoundingClientRect(); return { slut: r.top + parseFloat(getComputedStyle(m, '::before').height), rad: b.top }; });
+      if (platta.slut > platta.rad + 1) throw new Error(`rubrikplattan går ${Math.round(platta.slut - platta.rad)} px in under Följ-raden`);
+      await tp.locator('#amnen-spela .amnen-spela-lamna').click();
+      if ((await tips.innerText()).trim()) throw new Error('förklaringen står kvar efter Lämna Följ');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `"${text}"`;
+    } finally { await tctx.close(); }
+  });
+
+  await check('Porträtt på globen (#5326): personer med fritt porträtt står som porträttfigurer, högst tre samtidigt', async () => {
+    const mobil = vp.width <= 760;
+    const { tp, tctx, errs } = await amnenSida(mobil ? { width: 400, height: 800 } : vp, '?prova=amnen&prova=figurer', '#y=1890&c=50,10,1.3', mobil ? { isMobile: true } : {});
+    try {
+      const ids = await tp.evaluate(async () => { const r = await (await fetch('data/events.json')).json(); return (Array.isArray(r) ? r : r.events).filter(e => e.figure === 'portrait').map(e => e.id); });
+      if (ids.length < 10) throw new Error(`bara ${ids.length} porträtt i datan`);
+      await tp.locator('#amne-knapp').click();
+      await tp.locator('#amne-ark [data-tema-rad="personer"]').click();
+      await tp.waitForFunction(() => /person-/.test(document.querySelector('canvas').dataset.stillaPunkter || ''), null, { timeout: 30000 });
+      const syns = (await tp.evaluate(() => document.querySelector('canvas').dataset.stillaPunkter)).split(' ').map(x => x.split(':')[0]);
+      const visade = syns.filter(id => ids.includes(id));
+      if (!visade.length) throw new Error(`inget porträtt syns bland ${syns.join(', ')}`);
+      if (visade.length > 3) throw new Error(`${visade.length} porträtt samtidigt: ${visade.join(', ')}`);
+      return `${visade.length} porträtt syns: ${visade.join(', ')}`;
     } finally { await tctx.close(); }
   });
 
