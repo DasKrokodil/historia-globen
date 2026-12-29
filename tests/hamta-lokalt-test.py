@@ -305,6 +305,17 @@ def figurbilder():
             h('f', 5, figure='dome')]}), encoding='utf-8')
         check(hl.figurhandelser(rot) == ['f', 'a', 'c'], f'figurbilder: bara figur utan riktig bild, ej draft, i tidsordning: {hl.figurhandelser(rot)}')
 
+    # personbilder (#5361): synliga personer utan riktig bild, i tidsordning
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'handelser').mkdir(parents=True)
+        h = lambda i, s, **x: {'id': i, 'start': s, 'end': s, 'review': 'source-checked', **x}
+        (rot / 'data' / 'handelser' / 'x.json').write_text(json.dumps({'events': [
+            h('p1', 10, kind='person'), h('p2', 20, kind='person', image={'file': 'images/events/p2.webp', 'kind': 'historisk'}),
+            h('p3', 30, kind='person', image={'placeholder': True}), h('p4', 40, kind='person', review='draft'),
+            h('e1', 5, figure='dome'), h('p0', 1, kind='person')]}), encoding='utf-8')
+        check(hl.personhandelser(rot) == ['p0', 'p1', 'p3'], f'personbilder: bara personer utan riktig bild, ej draft: {hl.personhandelser(rot)}')
+
     # grenarna: en "origin" med inkommande/prov-1 som har en hämtad och en stoppad fil
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
@@ -1179,6 +1190,13 @@ def prov_indata():
         check(fel(env), f'indata: {env} ska avvisas')
     fb = hl.tolka_indata({'LAGE': 'figurbilder', 'NAMN': 'figurbilder-1', 'TORR': 'false'})
     check(fb['lage'] == 'figurbilder' and hl.indata_argv(fb) == ['--namn', 'figurbilder-1', '--figurbilder'] and not fb['torr'], 'indata: läget figurbilder')
+    pb = hl.tolka_indata({'LAGE': 'personbilder', 'NAMN': 'personbilder-1', 'TORR': 'false'})
+    check(pb['lage'] == 'personbilder' and hl.indata_argv(pb) == ['--namn', 'personbilder-1', '--personbilder'], 'indata: läget personbilder')
+    try:
+        hl.tolka_indata({'LAGE': 'personbilder', 'URVAL': 'alla'})
+        check(False, 'indata: personbilder tar inget urval')
+    except ValueError:
+        pass
     check(hl.tolka_indata({'LAGE': 'figurbilder'})['namn'].startswith('figurbilder-'), 'indata: figurbilder får ett namn med tid')
     utdata = []
     hl.indata_visa(fb, logg=utdata.append)
