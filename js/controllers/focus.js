@@ -160,7 +160,7 @@ export function createFocus(app) {
     if (first) { globe.flyTo(first._lat, first._lon, 900); app.flatMap?.reveal?.(first._lat, first._lon); }
     else globe.flyTo(f.center[0], f.center[1], 900);
     globe.setZoom(f.zoom);
-    $('focus-title').textContent = f.title;
+    $('focus-title').textContent = f.title; $('focus-title').title = f.title; // hela namnet som hjälpetikett när titeln radbryts eller kortas (#5327)
     $('focus-facts').hidden = !post.facts?.has(f);
     // Platsens knapp heter Om platsen och temats Om temat i stället för det anonyma Fakta (#1790, #3648); data-i18n följer med vid språkbyte
     const factsKey = { place: 'place.cardLabel', theme: 'theme.aboutButton' }[f.type] ?? 'focus.facts';
