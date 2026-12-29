@@ -107,6 +107,7 @@ export class FunFacts {
     this.surprise = surprise;
     this.surpriseCounts = new Map();
     this.surpriseStep = 0;
+    this.dismissed = false;
     this.surpriseRecent = [];
     this.requestedId = null;
     this.onSurprise = () => {};
@@ -139,6 +140,9 @@ export class FunFacts {
     addEventListener('resize', () => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(() => { this._fitRows(); this._syncScrollCue(); }); });
     document.fonts?.ready.then(() => { this._fitRows(); this._syncScrollCue(); });
     this.min.addEventListener('click', () => this.setMinimized(true));
+    // Kryss uppe till höger (#5350 h): döljer kortet och fliken till nästa besök. Sparas inte, så kortet är tillbaka när sidan öppnas igen.
+    this.close = this.root.querySelector('#ff-close');
+    this.close?.addEventListener('click', () => { this.dismissed = true; this._show(); });
     // Står faktarutan öppen i bred skärm döljs kortet (#998); ett tryck på fliken stänger då rutan, så att kortet syns direkt
     this.tab.addEventListener('click', () => { this.setMinimized(false); if (this.detailOpen && !narrow.matches) this.onReveal(); });
     // I smal skärm klipps texten efter tre rader; ett tryck på den visar hela (#168)
@@ -592,6 +596,7 @@ export class FunFacts {
     const f = this.active[this.index];
     // I smal skärm är det ihopfällda kortet en stängd panel, inte en flik (#239)
     const asSheet = narrow.matches;
+    if (this.dismissed) { this.tab.hidden = true; this.root.hidden = true; this.root.dataset.funfactId = ''; this._arcKey = ''; this._announcedKey = ''; this.onArcs([]); this._syncSheet(); this.onSynced(); return; }
     this.tab.hidden = !f || (!this.minimized && !this.detailOpen) || asSheet;
     // Siffran är antalet kort i "Visste du?" (inte händelserna i Samtidigt-listan); fliken, raden i den stängda panelen och knappens namn säger samma sak
     const count = String(this.active.length);
