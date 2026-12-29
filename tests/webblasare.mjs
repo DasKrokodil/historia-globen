@@ -5695,6 +5695,49 @@ async function run(browser, vp) {
       await ip.close();
     }
   });
+  await check('kort med figur: miniatyr vid rubriken och en liten bild överst, märkt Illustration när händelsen saknar egen bild (#5334)', async () => {
+    const fp = await context.newPage();
+    const fpAw = abortWatch(fp);
+    const errs = [];
+    fp.on('pageerror', e => { if (!fpAw.defer(e.message)) errs.push(e.message); });
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await fp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+        await fp.route(u => isFont(u.href), r => r.abort());
+      }
+      const ok = (c, m) => { if (!c) throw new Error(m); };
+      let loads = 0;
+      const mata = async (year, id) => {
+        await fpAw.goto(`${BASE}?ny=53${loads++}#y=${year}`);
+        await fp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        if (await fp.isHidden('#panel')) await fp.click('#btn-panel');
+        await (await panelEvent(fp, { id })).click({ timeout: T.step });
+        await fp.waitForSelector('#detail [data-figur-thumb]:not([hidden]) img', { state: 'attached', timeout: T.step });
+        return fp.evaluate(() => {
+          const d = document.getElementById('detail'), fig = d.querySelector('.detail-fig:not([hidden])'), img = fig?.querySelector('img'), th = d.querySelector('[data-figur-thumb] img');
+          const r = x => x.getBoundingClientRect();
+          return {
+            thumbAlt: th.alt, thumbH: Math.round(r(th).height), imgAlt: img?.alt ?? '', imgShown: !!img && img.getClientRects().length > 0, imgH: img ? Math.round(r(img).height) : 0,
+            sheetH: Math.round(r(d).height), caption: fig?.querySelector('figcaption')?.textContent.trim() ?? '', hscroll: document.documentElement.scrollWidth > innerWidth || d.scrollWidth > d.clientWidth,
+            titleVisible: r(d.querySelector('h3')).bottom <= r(d).bottom, textVisible: r(d.querySelector('.detail-year-note ~ .meta')).top < r(d).bottom,
+          };
+        });
+      };
+      const utan = await mata(-88000, 'katanda-benharpuner');
+      ok(utan.imgShown && utan.imgAlt.length > 5 && utan.thumbAlt.length > 5, `figuren som bild och miniatyr med alt-text: ${JSON.stringify(utan)}`);
+      ok(/Illustration|Illustrat|Ilustración/.test(utan.caption), `bilden är märkt Illustration: ${utan.caption}`);
+      ok(utan.imgH <= utan.sheetH * 0.32 + 1, `bilden tar högst cirka 30 % av arkets höjd: ${utan.imgH} av ${utan.sheetH}`);
+      ok(utan.titleVisible && utan.textVisible && !utan.hscroll, `rubriken och texten syns utan horisontell scroll: ${JSON.stringify(utan)}`);
+      const med = await mata(1610, 'galileo-sidereus-nuncius');
+      ok(med.imgShown && !/Illustration/.test(med.caption) && med.thumbH > 0 && !med.hscroll, `händelsens egen bild visas överst, med miniatyr: ${JSON.stringify(med)}`);
+      ok(med.imgH <= med.sheetH * 0.32 + 1, `egen bild i kort med figur tar högst cirka 30 % av arket: ${med.imgH} av ${med.sheetH}`);
+      ok(!errs.length, `sidfel: ${errs.join(' | ')}`);
+    } finally {
+      await fp.close();
+    }
+  });
+
   // #2620: filmtipsen (fältet watch, #2619) i faktarutan. Inga riktiga filmer i data/ ännu (urvalet är #2621), så testdata ur
   // tests/fixtures/filmtips.json läggs på Apollo 11 i periodfilen i minnet (page.route). Filmsidan på example.org svaras av
   // testet självt, så att ingen riktig sida öppnas: den nya fliken ska sakna window.opener (noopener) och referrer (noreferrer).

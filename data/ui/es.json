@@ -851,6 +851,9 @@
     "Fuentes e incertidumbre · {n} fuentes"
   ],
   "detail.imageCredit": "Imagen:",
+  "detail.figStill": "Ilustración: la figura como imagen fija, no una imagen histórica",
+  "detail.figStillAlt": "Ilustración de la figura del suceso: {title}",
+  "detail.figThumbAlt": "La figura del suceso: {title}",
   "detail.imageAbout": "Acerca de la imagen y la fuente",
   "route.sourcesCount": "Fuentes ({n})",
   "detail.sourceMissing": "falta",

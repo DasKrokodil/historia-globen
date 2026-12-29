@@ -4100,6 +4100,9 @@ details[open] > summary .perspective-name::after { transform: rotate(-135deg); t
   #detail .detail-fig { margin-top: 8px; }
   /* Halvt läge: rubriken och texten först. Bilden (med sin bildtext) syns i helt läge. */
   #detail[data-sheet="half"] .detail-fig { display: none; }
+  /* Kort med en figur (#5334): bilden överst syns även i halvt läge, men liten (högst cirka 30 % av arkets höjd) så att texten inte trycks bort */
+  #detail[data-sheet="half"]:has([data-figur-thumb]) .detail-fig:not([hidden]) { display: block; margin-top: 4px; margin-bottom: 6px; }
+  #detail[data-sheet="half"]:has([data-figur-thumb]) .detail-fig img { aspect-ratio: auto; height: 12dvh; min-height: 0; max-height: 96px; }
   /* (i) och Rapportera faktafel: 44 px tryckyta utan att ytorna går in i varandra när raden bryts */
   #detail .detail-actions { min-height: 44px; gap: 22px 10px; }
   #detail .review-explain { margin-top: -12px; }
@@ -5641,6 +5644,15 @@ body.prova-amnen:not([data-domain="geologic"]) .mode-switch { display: none; } /
 .detail-sym { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 26px; height: 26px; margin-right: 8px; vertical-align: -4px; border-radius: 50%;
   background: linear-gradient(145deg, color-mix(in srgb, var(--sym-color, var(--brass)) 72%, var(--night-2)), color-mix(in srgb, var(--sym-color, var(--brass)) 38%, var(--night))); }
 .detail-sym img { width: 18px; height: 18px; object-fit: contain; opacity: .9; }
+
+/* Figuren i kortet (#5334): miniatyr bredvid rubriken, och som kortets bild (märkt Illustration) när händelsen saknar egen. Bilden tar högst cirka 30 % av arkets höjd. */
+.detail-figthumb { display: inline-block; margin-right: 8px; vertical-align: -6px; }
+.detail-figthumb[hidden] { display: none; }
+.detail-figthumb img { display: block; width: 40px; height: 30px; object-fit: contain; border-radius: 6px; background: var(--night-3); }
+.detail-fig-figur[hidden] { display: none; }
+.detail-fig-figur img { aspect-ratio: auto; object-fit: contain; }
+#detail:has([data-figur-thumb]) .detail-fig img { height: clamp(80px, 16dvh, 150px); max-height: 16dvh; min-height: 0; aspect-ratio: auto; } /* arket är högst cirka 55 % av höjden: bilden blir cirka 30 % av det */
+@media (max-height: 520px) { #detail:has([data-figur-thumb]) .detail-fig img { height: 22dvh; max-height: 22dvh; } }
 
 /* I perspektiv (#128): jämförelsekort i Visste du?-kortet, två led med värde och källa och en synlig uträkning */
 .ff-persp-head { display: block; font-weight: 600; }
