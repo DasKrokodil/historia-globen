@@ -2526,5 +2526,6 @@
   "geo.recon.badge": "Rekonstruktion (modell)",
   "geo.tour.picOpen": "öppna större bild",
   "focus.places.folj": "Följ",
+  "a11y.skip": "Hoppa till globen",
   "focus.noMatchHint": "Prova ett årtal, till exempel 1066, eller ett land, till exempel Egypten."
 }

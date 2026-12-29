@@ -843,6 +843,35 @@ async function run(browser, vp) {
 
   // #1167: språket väljs med en knapp i översta raden (jordglob och kod), inte i Mer. Listan har språkens egna namn,
   // "beta" för ofärdiga översättningar, tangentbord och stängregistret (en öppnad lista stänger Lager och Meny).
+
+  // #5346 (designgenomgången 2026-12-29): Meny öppnas på första valet (För lärare), och Escape i För lärare återför fokus till Meny (förut hamnade det på Välj ett ämne)
+  await check('menyn samlar knapparna: Samtidigt, Turer, Meny och språk uppe, resten i fem grupper (#530, #4261): Meny öppnas på första valet och För lärare återför fokus till Meny (#5346)', async () => {
+    const act = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
+    if (await page.locator('#more-toggle').getAttribute('aria-expanded') === 'true') await page.keyboard.press('Escape');
+    await page.locator('#more-toggle').click();
+    await visible('#more-menu');
+    if (await act() !== 'btn-teacher') throw new Error(`Meny öppnades med fokus på ${await act()}, inte på första valet (För lärare)`);
+    await page.locator('#btn-teacher').click();
+    await visible('#teacher');
+    await page.keyboard.press('Escape');
+    await page.locator('#teacher').waitFor({ state: 'hidden', timeout: 3000 });
+    if (await act() !== 'more-toggle') throw new Error(`fokus efter Escape i För lärare ligger på ${await act()}, inte på Meny`);
+  });
+
+  // #5346: en huvudlandmärke (main) och en hoppa över-länk som går till globen
+  await check('menyn samlar knapparna: Samtidigt, Turer, Meny och språk uppe, resten i fem grupper (#530, #4261): main-landmärke och hoppa över-länk (#5346)', async () => {
+    if (await page.locator('main#app').count() !== 1) throw new Error('sidan har ingen main-landmärke');
+    const skip = page.locator('a.skip-link');
+    const text = (await skip.textContent()).trim();
+    if (!text || /^a11y\./.test(text)) throw new Error(`hoppa över-länken visar "${text}"`);
+    // Första fokuserbara elementet i dokumentet ska vara länken (Tab från sidans början landar där)
+    if (!await page.evaluate(() => document.querySelector('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])')?.classList.contains('skip-link'))) throw new Error('hoppa över-länken är inte första fokuserbara elementet');
+    await skip.focus();
+    const b = await skip.boundingBox();
+    if (!b || b.y < 0 || b.y + b.height > vp.height) throw new Error('hoppa över-länken syns inte när den har fokus');
+    await page.keyboard.press('Enter');
+    if (await page.evaluate(() => document.activeElement?.id) !== 'globe-canvas') throw new Error('hoppa över-länken flyttar inte fokus till globen');
+  });
   await check('mässing: bara knappar och aktiva lägen, rubriker, länkar och ramar i pergament (#5280 a)', async () => {
     const r = await page.evaluate(() => {
       const root = getComputedStyle(document.documentElement);
@@ -3344,6 +3373,29 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  // #5349 (designgenomgången 2026-12-29): Kartor-pilen är en pil, Jordens historia har egen ikon, Hela världen är ingen globikon, och Om-texten pekar inte på en grupp som saknas
+  await check('Meny (#5349): Kartor-pilen pekar uppåt när gruppen är utfälld, Jordens historia delar inte ikon med Språk, Hela världen är ingen globikon', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1325`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      await tp.evaluate(() => document.getElementById('more-toggle').click());
+      await tp.locator('#more-menu').waitFor({ state: 'visible', timeout: T.step });
+      const r = await tp.evaluate(() => {
+        const ikon = sel => document.querySelector(`${sel} use`)?.getAttribute('href');
+        return { jord: ikon('#btn-earth-history'), sprak: ikon('#btn-lang'), glob: ikon('#btn-globe'), karta: ikon('#btn-flat'), tillbaka: !!document.querySelector('#flat-reset ellipse, #flat-reset circle'), kartor: !!document.getElementById('menu-kartor') };
+      });
+      if (r.kartor) {
+        await tp.evaluate(() => { const k = document.getElementById('menu-kartor'); if (k.getAttribute('aria-expanded') !== 'true') k.click(); });
+        const grader = await tp.evaluate(() => { const m = new DOMMatrix(getComputedStyle(document.querySelector('#menu-kartor .more-chev')).transform); return Math.atan2(m.b, m.a) * 180 / Math.PI; });
+        if (Math.abs(Math.abs(grader) - 135) > 5) throw new Error(`pilen på utfälld Kartor är vriden ${grader.toFixed(0)}° (ska vara cirka ±135° så att den pekar uppåt)`);
+      }
+      if (r.jord && (r.jord === r.sprak || r.jord === r.glob)) throw new Error(`Jordens historia har samma ikon som Språk eller Glob: ${JSON.stringify(r)}`);
+      if (r.tillbaka) throw new Error('Hela världen (flat-reset) har en globikon');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Tidslinjen (#5284): temamärkets träffyta är minst 44 × 44 px på pekskärm och ett tryck 14 px under märket visar dess not', async () => {
     const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
     try {
@@ -4408,6 +4460,7 @@ async function run(browser, vp) {
       if (await tp.locator('#animation').isVisible()) throw new Error('animationen startade av sig själv');
       await kort.click();
       await lage('playing');
+      if (await tp.locator('#animation').getAttribute('role') !== 'dialog' || !await tp.locator('#animation').getAttribute('aria-label')) throw new Error('animationsrutan saknar role=dialog och etikett (#5346)');
       if ((await spela.innerText()) !== 'Stoppa ögonblicket') throw new Error(`knappen heter ${await spela.innerText()}`);
       for (const k of [spela, stang]) { const b = await k.boundingBox(); if (b.height < 43.5) throw new Error(`en knapp är ${b.height} px hög`); }
       // Stoppa trycks direkt: på en långsam maskin hinner animationen annars ta slut, och då betyder samma knapp Spela om
@@ -24467,6 +24520,36 @@ async function run(browser, vp) {
       } finally { await pp.close(); }
     }
     return seen.join(' | ');
+  });
+
+  // Mässing som textfärg bara på länkar och knappar (#5350 a, grafik F7): metadata dämpad, etiketten i pergament utan fetstil, titeln före etiketten
+  await check('krigskortet: etiketter i pergament, metadata dämpad och mässing bara på länkar (#5350 a)', async () => {
+    const pp = await context.newPage();
+    const errors = [];
+    pp.on('pageerror', e => errors.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        await pp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await pp.route(u => isFont(u.href), r => r.abort());
+      }
+      await pp.goto(`${BASE}?lang=sv#y=1879.55&f=war:anglo-zuluiska-kriget&l=wars,events`);
+      await pp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pp.waitForSelector('#detail:not([hidden]) .story-label', { timeout: T.load });
+      const r = await pp.evaluate(() => {
+        const d = document.getElementById('detail');
+        const st = sel => { const e = d.querySelector(sel); if (!e) return null; const c = getComputedStyle(e); return { color: c.color, weight: +c.fontWeight, size: parseFloat(c.fontSize) }; };
+        const h3 = d.querySelector('h3'), label = d.querySelector('.story-label');
+        return { meta: st('.meta'), label: st('.story-label'), h3first: !!(h3 && label && (h3.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING)),
+          brass: [...d.querySelectorAll('*')].filter(e => getComputedStyle(e).color === 'rgb(214, 176, 106)' && ![...e.childNodes].every(n => n.nodeType !== 3 || !n.textContent.trim())
+            && !e.closest('a, button, summary')).map(e => e.tagName + '.' + e.className) };
+      });
+      if (!r.meta || r.meta.color === 'rgb(214, 176, 106)') throw new Error(`metaraden är mässing: ${JSON.stringify(r.meta)}`);
+      if (!r.label || r.label.color === 'rgb(214, 176, 106)' || r.label.weight > 400 || r.label.size < 12) throw new Error(`etiketten ska vara pergament, 12 px och utan fetstil: ${JSON.stringify(r.label)}`);
+      if (!r.h3first) throw new Error('titeln ska stå före etiketten');
+      if (r.brass.length) throw new Error(`mässing som textfärg utanför länkar och knappar: ${r.brass.join(', ')}`);
+      if (errors.length) throw new Error(errors[0]);
+      return `meta ${r.meta.color}, etikett ${r.label.color} ${r.label.size}px/${r.label.weight}`;
+    } finally { await pp.close(); }
   });
 
   // Krigskortet säger inte "bryter ut 1967" när man står på 1969 (#4266): startåret behåller presens, senare år får förfluten tid
