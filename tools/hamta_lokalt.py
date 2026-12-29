@@ -30,6 +30,7 @@ Tre sätt att ange vad som ska hämtas (kan kombineras):
                  motiv utan att söka om. Begränsa med --region, --limit N och --per-handelse N; --sok-om söker även händelser som
                  redan har kandidater. Händelser vars sökning stoppades av 429 tas om vid nästa körning av samma kommando.
                  Verktyget godkänner ingen bild och väljer inget motiv
+  --personbilder bilder till alla synliga personer utan riktig bild (#5361), som --figurbilder.
   --figurbilder bilder till alla händelser som har en 3D-figur (fältet figure) men saknar riktig bild (#5334), i ett kommando utan
                  lista: skriptet hittar händelserna själv, söker och hämtar som --bildsok, och hoppar dessutom över filer som redan
                  ligger på grenarna origin/inkommande/* (skriver ut hur många). Licens och motiv kontrolleras inte här
@@ -487,6 +488,18 @@ def figurhandelser(rot=None):
     rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
     bk = bildkandidater_modul()
     kvar = [e for e in bk.las_handelser(rot / 'data' / 'handelser') if e.get('figure')]
+    return [e['id'] for e in bk.valj(kvar)]
+
+
+PERSONBILDER_ETIKETT = 'personer'
+
+
+def personhandelser(rot=None):
+    """Id:n på synliga personhändelser (kind person) som saknar riktig bild (ingen image, eller en platshållare), i tidsordning (#5361).
+    Draft-händelser tas inte med, som i tools/bildkandidater.valj."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    bk = bildkandidater_modul()
+    kvar = [e for e in bk.las_handelser(rot / 'data' / 'handelser') if e.get('kind') == 'person']
     return [e['id'] for e in bk.valj(kvar)]
 
 
@@ -2574,7 +2587,7 @@ def allt_kvar_main(argv, kor_steg=None, frag_gren=None):
 
 # ---------------------------------------------------------------- indata från arbetsflödet "Hämta allt kvar" (#4498)
 # Värdena kommer bara som miljövariabler (aldrig inklistrade i skalkod) och kontrolleras strikt innan något körs.
-INDATA_LAGEN = ('allt-kvar', 'artbilder', 'huvudstader', 'bildsok', 'bildkandidater', 'figurbilder', 'urls')
+INDATA_LAGEN = ('allt-kvar', 'artbilder', 'huvudstader', 'bildsok', 'bildkandidater', 'figurbilder', 'personbilder', 'urls')
 INDATA_NAMN = re.compile(r'[a-z0-9åäö][a-z0-9åäö_\-]{0,59}')
 INDATA_IDLISTA = re.compile(r'[a-z0-9åäö][a-z0-9åäö_\-]*(?:,[a-z0-9åäö][a-z0-9åäö_\-]*)*')
 INDATA_REGIONER = ('Afrika', 'Amerika', 'Asien', 'Europa', 'Oceanien')
@@ -2627,7 +2640,7 @@ def tolka_indata(env, idag=None):
         if not INDATA_NAMN.fullmatch(namn) or sakert_filnamn(namn) != namn or namn in ('main', 'production'):
             raise ValueError(f'namnet {namn[:80]!r} går inte att använda: små bokstäver, siffror, - och _, högst 60 tecken, '
                              f'och inte main eller production')
-    if urval and lage in ('allt-kvar', 'artbilder', 'figurbilder', 'urls'):
+    if urval and lage in ('allt-kvar', 'artbilder', 'figurbilder', 'personbilder', 'urls'):
         raise ValueError(f'urval används inte med läget {lage}: lämna fältet tomt')
     if lage == 'bildsok' and not INDATA_IDLISTA.fullmatch(urval):
         raise ValueError('läget bildsok behöver urval: ett tema, händelse-id åtskilda med komma (utan blanksteg) eller alla')
@@ -2653,6 +2666,8 @@ def indata_argv(i, urls_fil=None):
         argv += ['--bildkandidater'] + (['--region', i['urval']] if i['urval'] else [])
     elif i['lage'] == 'figurbilder':
         argv += ['--figurbilder']
+    elif i['lage'] == 'personbilder':
+        argv += ['--personbilder']
     else:
         argv += ['--urls', str(urls_fil), '--original', '--bara-wikimedia']
     return argv
@@ -2677,6 +2692,9 @@ def indata_visa(i, logg=print):
     elif i['lage'] == 'figurbilder':
         ids = figurhandelser()
         logg(f'{len(ids)} händelser har en 3D-figur men saknar riktig bild och skulle sökas: {", ".join(ids)}')
+    elif i['lage'] == 'personbilder':
+        ids = personhandelser()
+        logg(f'{len(ids)} personhändelser saknar riktig bild och skulle sökas: {", ".join(ids)}')
     else:
         poster = bildkandidater(region=i['urval'] or None)
         for p in poster:
@@ -2881,6 +2899,9 @@ def main(argv=None):
     ap.add_argument('--figurbilder', action='store_true',
                     help='bilder till alla händelser som har en 3D-figur men saknar riktig bild (#5334): hittar dem själv, tar kandidaterna ur data/utkast/bildkandidater/ '
                          'och söker på Commons för resten, hoppar över filer som redan finns i inkommande/ eller på grenarna inkommande/*; väljer ingen bild och kontrollerar ingen licens')
+    ap.add_argument('--personbilder', action='store_true',
+                    help='bilder till alla synliga personer (kind person) som saknar riktig bild (#5361): som --figurbilder men för personer; '
+                         'hittar dem själv, hoppar över filer som redan finns i inkommande/ eller på grenarna inkommande/*; väljer ingen bild och kontrollerar ingen licens')
     ap.add_argument('--artbilder', action='store_true',
                     help='kandidater till artkortens utseendebilder (#3728): söker och hämtar rekonstruktioner och skulpturer, men väljer inget')
     ap.add_argument('--per-art', type=int, default=ARTBILDER_PER_ART, help=f'med --artbilder: högst så många kandidater per art (standard {ARTBILDER_PER_ART})')
@@ -2929,15 +2950,19 @@ def main(argv=None):
     if not re.fullmatch(r'[\w\-]+', a.namn):
         ap.error('--namn får bara ha bokstäver, siffror, understreck och bindestreck')
     etikett, grenrefs = a.bildsok, set()
-    if a.figurbilder:
-        if a.bildsok:
-            ap.error('--figurbilder och --bildsok körs var för sig')
-        figur_ids = figurhandelser()
-        print(f'{len(figur_ids)} händelser har en 3D-figur men saknar riktig bild.')
+    if a.figurbilder or a.personbilder:
+        if a.bildsok or (a.figurbilder and a.personbilder):
+            ap.error('--figurbilder, --personbilder och --bildsok körs var för sig')
+        if a.personbilder:
+            figur_ids, etikett_nu = personhandelser(), PERSONBILDER_ETIKETT
+            print(f'{len(figur_ids)} personhändelser saknar riktig bild.')
+        else:
+            figur_ids, etikett_nu = figurhandelser(), FIGURBILDER_ETIKETT
+            print(f'{len(figur_ids)} händelser har en 3D-figur men saknar riktig bild.')
         if not figur_ids:
             print('Inget kvar att hämta.')
             return 0
-        a.bildsok, etikett = ','.join(figur_ids), FIGURBILDER_ETIKETT
+        a.bildsok, etikett = ','.join(figur_ids), etikett_nu
         grenrefs = refs_pa_grenar()
         print(f'{len(grenrefs)} filer är redan hämtade på grenarna inkommande/*; de hoppas över.')
     if a.naturdata:
