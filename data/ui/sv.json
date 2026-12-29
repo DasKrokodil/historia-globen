@@ -1877,6 +1877,8 @@
   "prova.figurer.follow": "Följ skeppet",
   "prova.figurer.play": "Spela resan",
   "prova.figurer.still": "Figurerna är illustrationer, inte skalenliga, och en del är gjorda efter föremål från andra tider eller platser än händelsen",
+  "prova.figurer.portrait": "Porträtten är riktiga bilder, inte illustrationer; kortet säger vem som gjort dem och när",
+  "prova.figurer.portraitKort": "Porträtten är riktiga bilder · mer",
   "prova.figurer.warrior": "Krigartyper, inte verkliga personer: {names}",
   "prova.figurer.ise": "Ise-helgedomen visas som den ser ut i dag, inte som år 690",
   "prova.figurer.type.viking": "viking",

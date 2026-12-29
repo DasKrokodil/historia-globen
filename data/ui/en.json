@@ -2001,6 +2001,8 @@
   "prova.figurer.follow": "Follow the ship",
   "prova.figurer.play": "Play the voyage",
   "prova.figurer.still": "The figures are illustrations, not to scale, and some are modelled on objects from times or places other than the event’s",
+  "prova.figurer.portrait": "The portraits are real images, not illustrations; the card says who made them and when",
+  "prova.figurer.portraitKort": "The portraits are real images · more",
   "prova.figurer.warrior": "Warrior types, not real people: {names}",
   "prova.figurer.ise": "The Ise shrine is shown as it looks today, not as in 690",
   "prova.figurer.type.viking": "Viking",

@@ -2001,6 +2001,8 @@
   "prova.figurer.follow": "Suivre le navire",
   "prova.figurer.play": "Lire le voyage",
   "prova.figurer.still": "Les figures sont des illustrations, pas à l’échelle, et certaines s’inspirent d’objets d’autres époques ou d’autres lieux que ceux de l’événement",
+  "prova.figurer.portrait": "Les portraits sont de vraies images, pas des illustrations ; la fiche indique qui les a réalisés et quand",
+  "prova.figurer.portraitKort": "Les portraits sont de vraies images · plus",
   "prova.figurer.warrior": "Types de guerriers, pas des personnes réelles : {names}",
   "prova.figurer.ise": "Le sanctuaire d’Ise est montré tel qu’il est aujourd’hui, non comme en 690",
   "prova.figurer.type.viking": "viking",
