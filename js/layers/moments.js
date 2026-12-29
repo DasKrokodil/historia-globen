@@ -34,6 +34,8 @@ export class MomentsLayer {
     this.items = new Map(); // händelsens id → posten ur data/moments.json
     this.enabled = false;
     this.eventId = null; this.state = 'idle'; this.start = 0; this.duration = 0;
+    this.pausadVid = null; // performance.now när uppspelningen pausades (#5400), annars null
+    this.onPause = () => {}; // js/animationer.js: knappen byter mellan Pausa och Fortsätt
     this.onToggle = () => {}; // main.js: knappen i faktarutan kommer och går med raden i Lager
     this.onChange = () => {}; // main.js: knappen i faktarutan och statusraden följer läget
     this.animationer = false;       // js/animationer.js: spelaren för typen animation har startat
@@ -81,7 +83,7 @@ export class MomentsLayer {
   play(id, { calm = false } = {}) {
     const m = this.momentFor(id);
     if (!m || this.state === 'playing') return false;
-    this.eventId = id; this.duration = m.duration; this.start = this.now();
+    this.eventId = id; this.duration = m.duration; this.start = this.now(); this.pausadVid = null;
     this.state = calm ? 'still' : 'playing';
     this.onChange(this.state);
     this.refresh();
@@ -91,14 +93,14 @@ export class MomentsLayer {
   /** Avslutar ögonblicket i förtid eller när tiden är ute: den stilla bilden står kvar. */
   finish() {
     if (this.state !== 'playing') return;
-    this.state = 'still';
+    this.state = 'still'; this.pausadVid = null;
     this.onChange('still');
     this.refresh();
   }
 
   reset() {
     if (this.state === 'idle') return;
-    this.state = 'idle'; this.eventId = null;
+    this.state = 'idle'; this.eventId = null; this.pausadVid = null;
     this.onChange('idle');
     this.refresh();
   }
@@ -106,8 +108,13 @@ export class MomentsLayer {
   /** Sant så länge lagerbilden behöver ritas om varje bildruta (registry.animating). */
   animating() { return this.enabled && this.state === 'playing' && !this.animation; }
 
+  /** Pausa och Fortsätt (#5400): tiden står stilla och startpunkten flyttas fram så mycket som pausen varade. */
+  get paused() { return this.pausadVid !== null; }
+  pause() { if (this.state !== 'playing' || this.paused) return; this.pausadVid = this.now(); this.onPause(true); this.refresh(); }
+  resume() { if (!this.paused) return; this.start += this.now() - this.pausadVid; this.pausadVid = null; this.onPause(false); this.refresh(); }
+
   /** Hur långt ögonblicket har kommit, 0 till 1. */
-  progress() { return this.duration ? Math.min(1, (this.now() - this.start) / this.duration) : 1; }
+  progress() { return this.duration ? Math.min(1, ((this.pausadVid ?? this.now()) - this.start) / this.duration) : 1; }
 
   drawOverlay(ctx, W, H, view = null) {
     if (!this.enabled || this.state === 'idle') return;

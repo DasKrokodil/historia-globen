@@ -21,13 +21,19 @@ export function createPlatsruta(app, { rikenVid, visaRike }) {
   $('empire-pop').after(ruta);
 
   const karta = () => (flatMap.hidden ? globe.canvas : flatMap.canvas);
+  let oppnare = null; // knappen rutan öppnades från (raden Länder och landskap här, #5409); annars kartan
   // Låg fokus i rutan när den stängs går det till kartan, i stället för att tappas
   const stang = () => {
-    const hade = ruta.contains(document.activeElement);
+    const hade = ruta.contains(document.activeElement), var_ = !ruta.hidden;
     ruta.hidden = true;
-    if (hade) karta().focus({ preventScroll: true });
+    if (hade) (oppnare?.isConnected && oppnare.getClientRects().length ? oppnare : karta()).focus({ preventScroll: true });
+    // Öppnades rutan från raden Länder och landskap här (#5409) och fokus hann gå till kartan eller kroppen: tillbaka till knappen, som rutan lovar
+    else if (var_ && oppnare?.isConnected && oppnare.getClientRects().length && [document.body, globe.canvas, flatMap.canvas].includes(document.activeElement)) oppnare.focus({ preventScroll: true });
   };
-  app.surfaces.watch('platsruta', ruta, 'popover', stang, { opener: karta });
+  app.surfaces.watch('platsruta', ruta, 'popover', stang, {
+    // En fast placerad knapp (raden Länder och landskap här) har ingen offsetParent, och ytorna vägrar då ge den fokus: ställ en stand-in som godkänns
+    opener: () => (oppnare?.isConnected ? { isConnected: true, offsetParent: document.body, focus: o => oppnare.focus(o) } : karta()),
+  });
   // Ett drag, ett nytt tryck, zoom eller ett annat år: rutan hör till punkten och året den öppnades för
   for (const c of [globe.canvas, flatMap.canvas]) for (const typ of ['pointerdown', 'wheel']) c.addEventListener(typ, stang, { passive: true });
   addEventListener('resize', stang);
@@ -46,7 +52,8 @@ export function createPlatsruta(app, { rikenVid, visaRike }) {
   }
 
   /** Rutan för punkten ll vid (x, y) i fönstret; utan x och y mitt på kartan (Enter). */
-  app.visaPlatsruta = (ll, x = null, y = null, pointerType = 'mouse') => {
+  app.visaPlatsruta = (ll, x = null, y = null, pointerType = 'mouse', opener = null) => {
+    oppnare = opener;
     const platser = placesHere(app.places.cards(), ll.lon, ll.lat);
     if (!platser.length) return false;
     const riken = rikenVid(ll, pointerType)?.slice(0, MAX_RIKEN) ?? null;
