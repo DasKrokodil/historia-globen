@@ -34743,6 +34743,45 @@ async function run(browser, vp) {
     return out.join(', ');
   });
 
+  // #5333: ett tryck på en figur lade platsen under eller bakom kortet och vred kameran bort. Platsen ska ligga i den fria remsan ovanför arket och kameran ska närma sig.
+  await check('Tryck på en figur (figurtryck, #5333): platsen ligger i den fria remsan ovanför kortet och kameran zoomar in, inte bort', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 393 × 852 och 393 × 700 px)';
+    const out = [];
+    for (const hojd of [852, 700]) {
+      const { tp, tctx, errs } = await touchPage({ width: 393, height: hojd });
+      try {
+        await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+        const KROK = 'Object.assign(app, { startFocus,';
+        await tp.route(u => u.pathname.endsWith('/js/main.js'), async r => {
+          const svar = await r.fetch(), kalla = await svar.text();
+          if (!kalla.includes(KROK)) return r.abort(); // kontrollen hittar då inte stället där klotet kan läsas ut, och faller på att ingen figur syns
+          return r.fulfill({ response: svar, body: kalla.replace(KROK, `window.__klot = globe; window.__app = app; ${KROK}`) });
+        });
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}?prova=amnen&k1=1&lang=sv#y=1905&c=46,2,1`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(() => window.__app?.figurer?.rutor?.().length > 0, null, { timeout: T.step }).catch(() => {});
+        await tp.waitForTimeout(1500);
+        const fig = await tp.evaluate(() => { const f = (window.__app.figurer?.rutor?.() ?? []).filter(r => r.x > 20 && r.x < 373 && r.y > 120 && r.y < innerHeight * .5); const r = f[0]; return r && { id: r.s.e.id, x: r.x, y: r.y, lat: r.s.e._lat, lon: r.s.e._lon, zoom: window.__klot.zoom }; });
+        if (!fig) throw new Error(`${hojd}: ingen figur syns över Frankrike år 1905, så kontrollen mätte inte det den ska`);
+        await tp.touchscreen.tap(fig.x, fig.y - 10);
+        await tp.waitForTimeout(3500);
+        const m = await tp.evaluate(async ({ id }) => {
+          const a = window.__app, g = window.__klot, e = a.data.byId[id], bort = document.querySelector('.top-actions').getBoundingClientRect().bottom;
+          const arkTopp = document.getElementById('detail').getBoundingClientRect().top;
+          return { vald: a.state.selectedId === id, y: g.pointYUtanLyft(e._lat, e._lon) - g.viewLiftPx, bort, arkTopp, zoom: g.zoom, oppet: !document.getElementById('detail').hidden };
+        }, fig);
+        if (!m.vald || !m.oppet) throw new Error(`${hojd}: tryck på figuren öppnade inte dess kort (${JSON.stringify(m)})`);
+        if (!(m.y > m.bort + 20 && m.y < m.arkTopp - 10)) throw new Error(`${hojd}: platsen ligger inte i den fria remsan ovanför kortet: y ${Math.round(m.y)}, remsan ${Math.round(m.bort)}–${Math.round(m.arkTopp)}`);
+        if (!(m.zoom > fig.zoom + 0.2)) throw new Error(`${hojd}: kameran zoomade inte in (${fig.zoom} → ${m.zoom})`);
+        const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+        if (real.length) throw new Error(real.join(' | '));
+        out.push(`${hojd} px: platsen y ${Math.round(m.y)} i remsan ${Math.round(m.bort)}–${Math.round(m.arkTopp)}, zoom ${fig.zoom} → ${m.zoom}`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   for (const m of pageWatch.settle()) errors.push(`sidfel: ${m}`);
   results.push({ name: 'inga fel i konsolen', ok: errors.length === 0, ms: 0, note: errors.slice(0, 10).join(' | ') || undefined });
   // #4239: start och alla flöden ovan (Visste du?, turer, Platt vy, Källor …) hämtar inget från andra domäner

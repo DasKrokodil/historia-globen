@@ -471,6 +471,18 @@ export class Globe {
     return (1 - v.y) / 2 * (this.canvas.clientHeight || 1) + this.viewLiftPx;
   }
 
+  /**
+   * Var en plats hamnar på skärmen (y i pixlar från canvasens överkant) utan lyftet, räknat med klotets och kamerans nuvarande läge i stället för
+   * senast ritade bilden (#5333). null om platsen är på baksidan. Faktarutans lyft använder det för att lägga platsen mitt i den fria remsan.
+   */
+  pointYUtanLyft(lat, lon) {
+    const kam = this.camera.clone();
+    kam.clearViewOffset(); kam.updateProjectionMatrix(); kam.updateMatrixWorld(); this.group.updateMatrixWorld();
+    const w = latLonToVec3(lat, lon).applyMatrix4(this.group.matrixWorld);
+    if (w.clone().normalize().dot(kam.position.clone().sub(w).normalize()) <= 0) return null;
+    return (1 - w.project(kam).y) / 2 * (this.canvas.clientHeight || 1);
+  }
+
   _applyView() {
     if (this.region || this._pose) { this._applyPose(this._pose ? this._posed() : this._regionPose()); return; }
     const w = this.canvas.clientWidth || 1, h = this.canvas.clientHeight || 1;

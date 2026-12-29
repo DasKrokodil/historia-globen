@@ -631,12 +631,19 @@ async function start() {
         if (st === 'full') return;
         // Under en guidad tur lyfter turens kort klotet (js/ui/tour.js), annars inget lyft
         if (st !== 'half') return app.tour?.active ? app.tour.lift() : globe.setViewLift(app.medaljLyft?.() ?? 0); // medaljerna på datorn (#5284)
-        const top = document.querySelector('.top-actions').getBoundingClientRect().bottom;
-        const sheetTop = $('detail').getBoundingClientRect().top;
-        globe.setViewLift(Math.max(0, globe.centerY() - (top + sheetTop) / 2));
+        const sheetTop = $('detail').getBoundingClientRect().top, bottom = q => document.querySelector(q)?.getBoundingClientRect().bottom ?? 0;
+        // Noten under rubriken räknas bara med när remsan ovanför arket är tillräckligt hög även efter den
+        const rubrik = Math.max(bottom('.top-actions'), bottom('#year-jump')), notering = bottom('.prova-note .prova-figur-info:not([hidden])');
+        const top = sheetTop - notering >= 70 ? Math.max(rubrik, notering) : rubrik;
+        // Den valda platsen, inte klotets mitt, ska hamna mitt i den fria remsan (#5333): när klotet har lutat är platsen inte i mitten av bilden
+        const vald = state.selectedId ? data.byId[state.selectedId] : null;
+        let fran = globe.centerY();
+        if (vald && hasPoint(vald) && !globe._fly) fran = globe.pointYUtanLyft(vald._lat, vald._lon) ?? fran;
+        globe.setViewLift(Math.max(0, fran - (top + sheetTop) / 2));
       });
     };
     detailSheet.onChange = lift;
+    globe.canvas.addEventListener('hg:globe-flight', e => { if (e.detail.phase === 'end') lift(); }); // platsen ligger rätt först när flygningen är klar (#5333)
     for (const id of ['detail', 'funfact', 'focus-bar']) new MutationObserver(lift).observe($(id), { attributes: true, attributeFilter: ['hidden'] });
     document.addEventListener('close', lift, true); document.addEventListener('toggle', lift, true);
     setTimeout(lift, 0);
@@ -770,6 +777,22 @@ async function start() {
     if (!nearState(ll, pointerType) && tryckPlats(ll, pointerType, x, y)) return;
     pickEmpireArea(ll, x, y, flatTol(pointerType));
   };
+  /** Zoomar mjukt in till en måttlig nivå när en markör eller figur trycks (#5333); aldrig ut, och inte i regionvyn eller med Lugn rörelse. */
+  const MARKOR_ZOOM = 1.7;
+  let zoomBild = 0;
+  function zoomaMotMarkor() {
+    cancelAnimationFrame(zoomBild);
+    const fran = globe.zoom;
+    if (globe.region || fran >= MARKOR_ZOOM) return;
+    if (globe.calm || matchMedia('(prefers-reduced-motion: reduce)').matches) { globe.setZoom(MARKOR_ZOOM); app.relift?.(); return; }
+    const t0 = performance.now(), MS = 700;
+    const steg = nu => {
+      const s = Math.min(1, (nu - t0) / MS), e = 1 - (1 - s) ** 3;
+      globe.setZoom(fran + (MARKOR_ZOOM - fran) * e); app.relift?.();
+      if (s < 1) zoomBild = requestAnimationFrame(steg);
+    };
+    zoomBild = requestAnimationFrame(steg);
+  }
   globe.onClick = (x, y, pointerType) => {
     showEmpireAreaTip(null);
     // Regionvyn på globen (#1644): medaljerna är dolda och markörerna är knappar; ett tryck bredvid dem fäller ihop och avmarkerar
@@ -777,6 +800,7 @@ async function start() {
     const hit = globe.pick(x, y, layer.sprites.filter(s => s.visible));
     relLegend.hidePop(); routePop.hide(); empireAreaPop.hide(); app.omradeEtikett?.dolj(); popClick++;
     app.select(hit ? hit.userData.event.id : null);
+    if (hit) zoomaMotMarkor(); // kameran närmar sig det man tryckte på (#5333)
     const ll = globe.pickLatLon(x, y);
     // Händelsemarkörer har företräde, sedan vägar och resor (de ritas ovanpå områdena)
     if (!hit && routes.active.length && routeClick(ll, x, y, pointerType)) return;
