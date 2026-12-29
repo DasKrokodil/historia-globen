@@ -348,6 +348,35 @@
         "es": "Tus tres acontecimientos tuvieron lugar en 1620, en tres continentes distintos. ¿Quién tenía allí el poder y quién debía obedecer? ¿Cómo sabemos cuándo ocurrieron? Mira la ficha y las fuentes de abajo.",
         "fr": "Tes trois événements ont eu lieu en 1620, sur trois continents différents. Qui y avait le pouvoir, et qui devait obéir ? Comment savons-nous quand ils se sont produits ? Regarde la fiche et les sources ci-dessous."
       }
+    },
+    {
+      "id": "samtidighetsjakten-2600-fkr",
+      "kind": "hunt",
+      "lesson": "egypten-och-pyramiderna",
+      "year": -2599,
+      "window": 50,
+      "count": 3,
+      "title": {
+        "sv": "Samtidighetsjakten: omkring 2600 f.Kr.",
+        "en": "The same-time hunt: around 2600 BC",
+        "de": "Die Gleichzeitigkeitsjagd: um 2600 v. Chr.",
+        "es": "La caza de la simultaneidad: hacia el 2600 a. C.",
+        "fr": "La chasse au même moment : vers 2600 av. J.-C."
+      },
+      "task": {
+        "sv": "Hitta tre händelser i tre olika världsdelar omkring 2600 f.Kr. (2650–2550 f.Kr.). Öppna en händelse på globen eller i Samtidigt och tryck på Lägg till i jakten.",
+        "en": "Find three events on three different continents around 2600 BC (2650–2550 BC). Open an event on the globe or in Meanwhile and press Add to the hunt.",
+        "de": "Finde drei Ereignisse auf drei verschiedenen Kontinenten um 2600 v. Chr. (2650–2550 v. Chr.). Öffne ein Ereignis auf dem Globus oder unter Gleichzeitig und drücke auf Zur Jagd hinzufügen.",
+        "es": "Encuentra tres acontecimientos en tres continentes distintos hacia el 2600 a. C. (2650–2550 a. C.). Abre un acontecimiento en el globo o en Al mismo tiempo y pulsa Añadir a la caza.",
+        "fr": "Trouve trois événements sur trois continents différents vers 2600 av. J.-C. (2650–2550 av. J.-C.). Ouvre un événement sur le globe ou dans Au même moment et appuie sur Ajouter à la chasse."
+      },
+      "reflection": {
+        "sv": "Dina tre händelser hände ungefär samtidigt som pyramiden i Giza byggdes. Hur vet vi när de hände: från en text, från ett fynd i jorden eller på något annat sätt? Titta i faktarutan och i källorna nedan.",
+        "en": "Your three events happened at about the same time as the pyramid at Giza was built. How do we know when they happened: from a text, from a find in the ground or in some other way? Look at the fact box and the sources below.",
+        "de": "Deine drei Ereignisse geschahen ungefähr zur gleichen Zeit, als die Pyramide von Gizeh gebaut wurde. Woher wissen wir, wann sie geschahen: aus einem Text, aus einem Fund im Boden oder auf andere Weise? Sieh dir das Faktenfeld und die Quellen unten an.",
+        "es": "Tus tres acontecimientos ocurrieron más o menos al mismo tiempo que se construía la pirámide de Guiza. ¿Cómo sabemos cuándo ocurrieron: por un texto, por un hallazgo bajo tierra o de otra manera? Mira la ficha y las fuentes de abajo.",
+        "fr": "Tes trois événements se sont produits à peu près au moment où la pyramide de Gizeh a été construite. Comment savons-nous quand ils se sont produits : grâce à un texte, à une découverte dans le sol ou d’une autre manière ? Regarde la fiche et les sources ci-dessous."
+      }
     }
   ]
 }
