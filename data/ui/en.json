@@ -2638,5 +2638,6 @@
   "amne.stod": "Support the site",
   "amne.omradeMer": "More about {name}",
   "geo.recon.badge": "Reconstruction (model)",
-  "geo.tour.picOpen": "open larger image"
+  "geo.tour.picOpen": "open larger image",
+  "focus.places.folj": "Follow"
 }
