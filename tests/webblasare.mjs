@@ -3418,6 +3418,29 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Medaljer (#5399): en händelse som är ett spann visar spannet (Osmanska riket 1299–1922 under år 1900), inte bara startåret, och raden ryms', async () => {
+    const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+      await tp.goto(`${BASE}?lang=sv#y=1900`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('.prova-medalj').first().waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForTimeout(1500);
+      const r = await tp.evaluate(async () => {
+        const ev = await (await fetch('data/events.json')).json(), lista = Array.isArray(ev) ? ev : ev.events, byId = new Map(lista.map(e => [e.id, e]));
+        return [...document.querySelectorAll('.prova-medalj')].map(m => { const b = m.querySelector('b'), e = byId.get(m.dataset.id); return { id: m.dataset.id, text: b.textContent.trim(), spann: !!e && e.end !== e.start, slut: e?.end, trangt: b.scrollWidth > m.clientWidth + 1 }; });
+      });
+      if (!r.length) throw new Error('inga medaljer');
+      const spann = r.filter(m => m.spann);
+      if (!spann.length) throw new Error(`år 1900 har ingen medalj med spann (${r.map(m => m.id).join(', ')}); kontrollen behöver ett annat år`);
+      for (const m of spann) if (!m.text.includes(String(m.slut)) && !/sedan|till|pågår/i.test(m.text)) throw new Error(`${m.id} visar "${m.text}" men är ett spann till ${m.slut}`);
+      const trangt = r.filter(m => m.trangt);
+      if (trangt.length) throw new Error(`raden är bredare än medaljen: ${trangt.map(m => `${m.id} "${m.text}"`).join(', ')}`);
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return spann.map(m => `${m.id}: "${m.text}"`).join(' · ');
+    } finally { await tctx.close(); }
+  });
   await check('Medaljer (#5284): mammutmedaljen ligger på klotets synliga del (dator) och kameran står så att Wrangelön inte ligger på kanten (mobil)', async () => {
     const { tp, tctx, errs } = await touchPage(vp, { isMobile: vp.width < 800 });
     try {
