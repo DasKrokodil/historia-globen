@@ -3370,6 +3370,13 @@ async function run(browser, vp) {
       await tp.waitForSelector('#focus-menu [data-key^="place:"] .focus-folj', { timeout: T.step });
       const ordning = await tp.evaluate(() => { const r = document.querySelector('#focus-menu [data-key^="place:"]'); const k = [...r.children].map(c => c.className.split(' ')[0]); return { namn: k.indexOf('focus-name'), folj: k.indexOf('focus-folj'), forst: k[0] }; });
       if (ordning.folj < ordning.namn || ordning.forst === 'focus-folj') throw new Error(`Följ ligger inte efter namnet: ${JSON.stringify(ordning)}`);
+      // #5347: samma radmall för alla slags träffar: rutan först, sedan namnet (symbol och Följ efter det), och Följ har en knapps höjd
+      if ((await tp.locator('#focus-menu [data-key^="place:"] .focus-folj').first().boundingBox()).height < 27) throw new Error('Följ har inte en knapps höjd');
+      await tp.locator('#focus-menu .focus-search').fill('islam');
+      await tp.waitForSelector('#focus-menu [data-key^="religion:"] .rel-sym', { timeout: T.step });
+      const mallar = await tp.evaluate(() => [...document.querySelectorAll('#focus-menu .focus-item[data-key]')].filter(r => r.checkVisibility()).map(r => [r.dataset.key, ...[...r.children].slice(0, 2).map(c => c.className.split(' ')[0])]));
+      const avvikande = mallar.filter(([, forsta, andra]) => forsta !== 'swatch' || andra !== 'focus-name');
+      if (!mallar.length || avvikande.length) throw new Error(`raderna har olika mall: ${JSON.stringify(avvikande.slice(0, 3))}`);
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
