@@ -300,14 +300,14 @@
           <button id="btn-compare" data-human-only class="chip-btn btn-compare" type="button" aria-pressed="false" title="Se två år på samma glob med ett reglage mellan" data-i18n-title="top.compareTitle" data-i18n="top.compare"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-jamfor"/></svg>Jämför två tider</button>
         </div>
       </div>
-      <!-- Visa (#4261): Lager, Teman (#3465) och Sök (hette Sök och följ, #651; Fokus och Sök i en ruta, #570). Sök listar träffar; Teman har sin egen knapp. -->
+      <!-- Visa (#4261): Lager, Ämnen (#3465) och Sök (hette Sök och följ, #651; Fokus och Sök i en ruta, #570). Sök listar träffar; Ämnen har sin egen knapp. -->
       <div class="menu-group" data-group="show">
         <span id="mg-show-l" class="menu-label" data-i18n="menu.show">Visa</span>
         <button type="button" class="menu-group-btn" aria-expanded="false" aria-controls="mg-show-body"><span data-i18n="menu.show">Visa</span><span class="more-chev" aria-hidden="true"></span></button>
         <div id="mg-show-body" class="menu-group-body" role="group" aria-labelledby="mg-show-l">
           <button id="btn-layers" class="chip-btn" type="button" aria-expanded="false" aria-controls="layer-menu" data-i18n="top.layers"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lager"/></svg>Lager</button>
-          <!-- Teman (#3465, del av #3460): en kortlista med temana (namn, antal händelser och tidsspann); ett val startar temat (js/ui/thememenu.js) -->
-          <button id="btn-themes" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="theme-menu" data-i18n="top.themes"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-teman"/></svg>Teman</button>
+          <!-- Ämnen (#3465, del av #3460): en kortlista med temana (namn, antal händelser och tidsspann); ett val startar temat (js/ui/thememenu.js) -->
+          <button id="btn-themes" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="theme-menu" data-i18n="top.themes"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-teman"/></svg>Ämnen</button>
           <button id="btn-focus" data-human-only class="chip-btn" type="button" aria-expanded="false" aria-controls="focus-menu" data-i18n="top.focus"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sok"/></svg>Sök</button>
         </div>
       </div>
@@ -369,7 +369,7 @@
     <ol class="help-steps">
       <li><b data-i18n="help.s1">Dra globen</b> <span data-i18n="help.s1t">Snurra med fingret eller musen. Nyp eller scrolla för att zooma.</span></li>
       <li><b data-i18n="help.s2">Byt år</b> <span data-i18n="help.s2t">Tryck på årtalet (pennan) och skriv ett år eller datum, eller dra i tidslinjen.</span></li>
-      <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök. Teman, urval av händelser som hör ihop, finns i Meny under Visa.</span></li>
+      <li><b data-i18n="help.s3">Följ en berättelse</b> <span data-i18n="help.s3t">Välj ett krig, ett rike eller en religion under Sök. Ämnen, urval av händelser som hör ihop, finns i Meny under Visa.</span></li>
     </ol>
     <!-- Hjälp i två nivåer (#3500): tre korta steg överst, resten hopfällt. Tangentbordsraderna (.help-kbd) syns bara med mus och tangentbord, inte på pekskärm. -->
     <!-- Samtidigt och Lager i Hjälpen (#4207, ID-03): två hopfällda rader som beskriver knapparna som de är. Texterna följer panel.js (listans grupper, flikar, Kategorier, Händelser av/på) och js/ui/layers.js (förval, Fler val, Stäng av alla, Återställ, symbolerna). -->
@@ -448,7 +448,7 @@
       <label class="layer-row"><input type="checkbox" data-pause="major" checked> <span data-i18n="layers.pMajor">en stor händelse inträffar medan du följer ett krig</span></label>
       <label class="layer-row"><input type="checkbox" data-pause="empire" checked> <span data-i18n="layers.pEmpire">ett nyckelår inträffar medan du följer ett rike</span> <span class="layer-note" data-i18n="layers.pEmpireNote">Nyckelår visar varför riket växer eller krymper.</span></label>
       <label class="layer-row"><input type="checkbox" data-pause="route" checked> <span data-i18n="layers.pRoute">resan når ett stopp medan du följer den</span> <span class="layer-note" data-i18n="layers.pRouteNote">Stopp är platser som har ett datum i resan.</span></label>
-      <label class="layer-row"><input type="checkbox" data-pause="theme" checked> <span data-i18n="layers.pTheme">en händelse inträffar medan du följer en plats eller ett tema</span> <span class="layer-note" data-i18n="layers.pThemeNote">Uppspelningen pausar vid de viktiga händelserna, och vid alla om inga är viktiga.</span></label>
+      <label class="layer-row"><input type="checkbox" data-pause="theme" checked> <span data-i18n="layers.pTheme">en händelse inträffar medan du följer en plats eller ett ämne</span> <span class="layer-note" data-i18n="layers.pThemeNote">Uppspelningen pausar vid de viktiga händelserna, och vid alla om inga är viktiga.</span></label>
       </div>
       <div class="settings-group" role="group" aria-labelledby="settings-after-h">
       <div id="settings-after-h" class="layer-subheading" data-i18n="layers.afterCard">Efter Visste du?-kortet</div>
@@ -858,17 +858,17 @@
   <div id="empire-area-tip" class="religion-tip empire-area-tip" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
   <div id="focus-menu" class="layer-menu" hidden role="group" aria-label="Sök" data-i18n-aria-label="top.focus"></div>
-  <!-- Teman (#3465): listan över temana i data/teman.json som kort (js/ui/thememenu.js); texten under rubriken är samma som i fliken Teman i Sök -->
+  <!-- Ämnen (#3465): listan över temana i data/teman.json som kort (js/ui/thememenu.js); texten under rubriken är samma som i fliken Ämnen i Sök -->
   <div id="theme-menu" class="layer-menu theme-menu" hidden role="group" aria-labelledby="theme-menu-title">
     <button type="button" class="menu-x" data-i18n-aria-label="common.close" aria-label="Stäng">×</button>
-    <p id="theme-menu-title" class="layer-heading first" data-i18n="top.themes">Teman</p>
+    <p id="theme-menu-title" class="layer-heading first" data-i18n="top.themes">Ämnen</p>
     <!-- Högst en rad syns från start (#4360, T-13); resten ligger bakom Vad är det här? (js/ui/explain.js). Förvarningen (#3467) är kvar där: ett tema som väljs här
          börjar vid sin första händelse, och raden under årtalet ger vägen tillbaka -->
     <p class="layer-note pad" data-i18n="theme.lead">Ett urval händelser som hör ihop.</p>
     <div class="explain"><button type="button" class="explain-btn btn-tertiary" aria-expanded="false" aria-controls="theme-explain" data-i18n="explain.button">Vad är det här?</button>
       <div id="theme-explain" class="explain-body" hidden>
-        <p class="layer-note" data-i18n="focus.note.themes">Följ ett tema: ett urval av händelser från hela världen som hör ihop. Temat visar alla sina händelser oavsett kategorival; dina kategorier gäller igen när temat avslutas.</p>
-        <p class="layer-note" data-i18n="theme.jumpNote">Temat börjar vid sin första händelse. Du kan hoppa tillbaka till året du stod på.</p>
+        <p class="layer-note" data-i18n="focus.note.themes">Följ ett ämne: ett urval av händelser från hela världen som hör ihop. Ämnet visar alla sina händelser oavsett kategorival; dina kategorier gäller igen när ämnet avslutas.</p>
+        <p class="layer-note" data-i18n="theme.jumpNote">Ämnet börjar vid sin första händelse. Du kan hoppa tillbaka till året du stod på.</p>
       </div></div>
     <ul id="theme-list" class="theme-list"></ul>
   </div>
@@ -901,7 +901,7 @@
         <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true" opacity=".4"><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#e5675a" stroke-width="1"/><image href="img/icons/swords.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="legend.symbols.faded">Tonad medalj: hände en tid före eller efter året, nära i tid men inte samtida.</span></li>
         <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#8d63d6" stroke-width="1"/><image href="img/icons/cross.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="legend.symbols.religion">Religioner (i Lager): symbolen i ett område visar religionen, till exempel ett kors för kristendomen.</span></li>
         <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#b8433a" stroke-width="1"/><image href="img/icons/aquila.svg" x="10.5" y="10.5" width="11" height="11"/></svg><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><circle class="hm-ring" cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="7.6" fill="none" stroke="#b8433a" stroke-width="1"/><image href="img/icons/hammer-sickle.svg" x="10.5" y="10.5" width="11" height="11"/></svg><span data-i18n="legend.symbols.state">Stater och områden: en medalj mitt i en stat eller ett område visar symbolen, till exempel örnen för Rom eller hammaren och skäran för Sovjetunionen.</span></li>
-        <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><ellipse class="hm-ring" cx="16" cy="16" rx="7.4" ry="10"/><ellipse cx="16" cy="16" rx="5.6" ry="7.6" fill="none" stroke="#f4aac4" stroke-width="1"/><circle cx="16" cy="16" r="2.6" fill="#f4aac4"/></svg><span data-i18n="legend.symbols.person">Personer (temat Personer): en oval medalj, en kamé, står för en person. Den visar livet från födelse till död, och den inre färgen visar kategorin.</span></li>
+        <li><svg class="hm" viewBox="0 0 32 32" aria-hidden="true"><ellipse class="hm-ring" cx="16" cy="16" rx="7.4" ry="10"/><ellipse cx="16" cy="16" rx="5.6" ry="7.6" fill="none" stroke="#f4aac4" stroke-width="1"/><circle cx="16" cy="16" r="2.6" fill="#f4aac4"/></svg><span data-i18n="legend.symbols.person">Personer (ämnet Personer): en oval medalj, en kamé, står för en person. Den visar livet från födelse till död, och den inre färgen visar kategorin.</span></li>
       </ul>
     </details>
   </div>
@@ -1053,7 +1053,7 @@
     <!-- Följarket (#3564): på telefon står den korta texten ("‹ Föregående", "Nästa ›"), annars den långa; namnet för skärmläsare är alltid det långa -->
     <button id="focus-prev-event" class="chip-btn focus-event-step" type="button" aria-label="Föregående händelse" data-i18n-aria-label="focus.prevEvent" hidden><span class="step-long" data-i18n="focus.prevEvent">Föregående händelse</span><span class="step-short" data-i18n="focus.prevShort">‹ Föregående</span></button>
     <button id="focus-next-event" class="chip-btn focus-event-step" type="button" aria-label="Nästa händelse" data-i18n-aria-label="focus.nextEvent" hidden><span class="step-long" data-i18n="focus.nextEvent">Nästa händelse</span><span class="step-short" data-i18n="focus.nextShort">Nästa ›</span></button>
-    <!-- Teman (#3650): "Händelse n av Y" och växeln Spola tiden (av = Spela hoppar mellan händelserna, på = tiden spolar) -->
+    <!-- Ämnen (#3650): "Händelse n av Y" och växeln Spola tiden (av = Spela hoppar mellan händelserna, på = tiden spolar) -->
     <span id="focus-event-count" class="focus-event-count" hidden></span>
     <button id="focus-scrub" class="chip-btn" type="button" aria-pressed="false" hidden data-i18n="focus.scrub">Spola tiden</button>
     <button id="focus-facts" class="chip-btn" type="button" hidden aria-controls="detail" data-i18n="focus.facts">Fakta</button>
@@ -1161,9 +1161,10 @@
     <div class="sheet-inner">
       <div class="sheet-head">
         <h2 id="sources-title" data-i18n="sources.title">Om källorna</h2>
-        <button id="sources-close" class="chip-btn" type="button" data-i18n="common.close">Stäng</button>
+        <button id="sources-close" class="panel-x" type="button" aria-label="Stäng" data-i18n-aria-label="common.close">×</button>
       </div>
       <div id="sources-body" class="sheet-body"></div>
+      <div class="sheet-foot"><button class="chip-btn help-foot-close" type="button" data-sheet-foot-close data-i18n="common.close">Stäng</button></div>
     </div>
   </div>
 

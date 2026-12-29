@@ -80,7 +80,21 @@
           "fr": "L’âge est estimé à partir de la couche qui contenait la côte."
         }
       },
-      "image": null,
+      "image": {
+        "file": "images/arter/denisovaner-fossil.webp",
+        "width": 800,
+        "height": 600,
+        "caption": {
+          "sv": "Baishiyagrottan på Tibetanska högplatån, där Xiahe-underkäken hittades. Nutida foto (2016) av grottans ingång. Licens: CC BY-SA 4.0.",
+          "en": "Baishiya Karst Cave on the Tibetan Plateau, where the Xiahe mandible was found. Present-day photo (2016) of the cave entrance. Licence: CC BY-SA 4.0.",
+          "de": "Die Baishiya-Karsthöhle auf dem Tibetischen Hochland, wo der Unterkiefer von Xiahe gefunden wurde. Heutiges Foto (2016) des Höhleneingangs. Lizenz: CC BY-SA 4.0.",
+          "es": "La cueva kárstica de Baishiya, en la meseta tibetana, donde se halló la mandíbula de Xiahe. Foto actual (2016) de la entrada de la cueva. Licencia: CC BY-SA 4.0.",
+          "fr": "La grotte karstique de Baishiya, sur le plateau tibétain, où la mandibule de Xiahe a été découverte. Photo actuelle (2016) de l’entrée de la grotte. Licence : CC BY-SA 4.0."
+        },
+        "credit": "Dongju Zhang / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-art-denisovaner"
+      },
       "sources": [
         "xia-2024-baishiya"
       ],
@@ -140,7 +154,21 @@
           "fr": "L’équipe d’Indriati a obtenu des âges incompatibles selon les méthodes. L’intervalle suit le modèle plus récent de l’équipe de Rizal."
         }
       },
-      "image": null,
+      "image": {
+        "file": "images/arter/homo-erectus-fossil.webp",
+        "width": 800,
+        "height": 600,
+        "caption": {
+          "sv": "Avgjutning av en skalltak av Homo erectus, ”Pekingmänniskan” från Zhoukoudiangrottan nära Peking (skylten anger 300 000–400 000 år), på ett museum. Ett annat fynd än kortets Ngandong. Foto från 2018. Licens: CC BY-SA 4.0.",
+          "en": "Cast of a Homo erectus skullcap, “Peking Man” from the Zhoukoudian cave near Beijing (the sign gives 300,000–400,000 years), in a museum. A different find from the card’s Ngandong. Photo from 2018. Licence: CC BY-SA 4.0.",
+          "de": "Abguss einer Schädelkalotte von Homo erectus, „Pekingmensch“ aus der Zhoukoudian-Höhle bei Peking (das Schild nennt 300 000–400 000 Jahre), in einem Museum. Ein anderer Fund als Ngandong auf der Karte. Foto von 2018. Lizenz: CC BY-SA 4.0.",
+          "es": "Réplica de una calota de Homo erectus, el «hombre de Pekín» de la cueva de Zhoukoudian, cerca de Pekín (el cartel indica 300 000–400 000 años), en un museo. Es un hallazgo distinto del de Ngandong de la ficha. Foto de 2018. Licencia: CC BY-SA 4.0.",
+          "fr": "Moulage d’une calotte crânienne d’Homo erectus, l’« homme de Pékin » de la grotte de Zhoukoudian près de Pékin (le panneau indique 300 000 à 400 000 ans), dans un musée. Une autre découverte que celle de Ngandong sur la fiche. Photo de 2018. Licence : CC BY-SA 4.0."
+        },
+        "credit": "Netha Hussain / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-art-homo-erectus"
+      },
       "sources": [
         "rizal-2020-ngandong",
         "indriati-2011-solo-terrace"
@@ -340,7 +368,21 @@
           "fr": "Le métatarsien seul ne suffisait pas à identifier l’espèce. L’âge de 67 000 ans est un âge minimal, et non une année exacte."
         }
       },
-      "image": null,
+      "image": {
+        "file": "images/arter/homo-luzonensis-fossil.webp",
+        "width": 800,
+        "height": 600,
+        "caption": {
+          "sv": "Sju tänder och sex ben från Homo luzonensis, utställda på National Museum of Anthropology i Manila. Licens: CC BY 4.0.",
+          "en": "Seven teeth and six bones of Homo luzonensis, on display at the National Museum of Anthropology in Manila. Licence: CC BY 4.0.",
+          "de": "Sieben Zähne und sechs Knochen von Homo luzonensis, ausgestellt im National Museum of Anthropology in Manila. Lizenz: CC BY 4.0.",
+          "es": "Siete dientes y seis huesos de Homo luzonensis, expuestos en el Museo Nacional de Antropología de Manila. Licencia: CC BY 4.0.",
+          "fr": "Sept dents et six os d’Homo luzonensis, exposés au Musée national d’anthropologie de Manille. Licence : CC BY 4.0."
+        },
+        "credit": "Petal / Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source": "commons-art-homo-luzonensis"
+      },
       "sources": [
         "mijares-2010-callao",
         "detroit-2019-homo-luzonensis"
@@ -401,7 +443,21 @@
           "fr": "L’âge est un intervalle : les datations ne donnent pas une année précise pour le dépôt des ossements dans la chambre."
         }
       },
-      "image": null,
+      "image": {
+        "file": "images/arter/homo-naledi-fossil.webp",
+        "width": 800,
+        "height": 600,
+        "caption": {
+          "sv": "De första mellanhandsbenen från Homo naledi: sju har hittats i Dinaledikammaren. Beteckningarna under benen (U.W. 101-…) är fyndnummer. Foto från 2015. Licens: CC BY-SA 4.0.",
+          "en": "The first metacarpals of Homo naledi: seven have been recovered from the Dinaledi Chamber. The labels under the bones (U.W. 101-…) are specimen numbers. Photo from 2015. Licence: CC BY-SA 4.0.",
+          "de": "Die ersten Mittelhandknochen von Homo naledi: Sieben wurden in der Dinaledi-Kammer geborgen. Die Beschriftungen unter den Knochen (U.W. 101-…) sind Fundnummern. Foto von 2015. Lizenz: CC BY-SA 4.0.",
+          "es": "Los primeros metacarpianos de Homo naledi: se han recuperado siete en la cámara de Dinaledi. Las etiquetas bajo los huesos (U.W. 101-…) son números de hallazgo. Foto de 2015. Licencia: CC BY-SA 4.0.",
+          "fr": "Les premiers métacarpiens d’Homo naledi : sept ont été retrouvés dans la chambre de Dinaledi. Les étiquettes sous les os (U.W. 101-…) sont des numéros de spécimen. Photo de 2015. Licence : CC BY-SA 4.0."
+        },
+        "credit": "Lee Roger Berger research team / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-art-homo-naledi"
+      },
       "sources": [
         "elife-berger-2015",
         "will-2017-body-size",
@@ -583,7 +639,21 @@
           "fr": "La datation de la couche est provisoire. L’entrée montre une seule couche tardive dans le Zagros, et non toute l’époque des Néandertaliens."
         }
       },
-      "image": null,
+      "image": {
+        "file": "images/arter/neandertalare-fossil.webp",
+        "width": 800,
+        "height": 600,
+        "caption": {
+          "sv": "Replik av neandertalskallen Gibraltar 1 på museet i St. Michael’s Cave i Gibraltar. Ett annat fynd än kortets Bawa Yawan. Foto från 2012. Licens: CC BY-SA 2.0.",
+          "en": "Replica of the Neanderthal skull Gibraltar 1 in the St. Michael’s Cave museum in Gibraltar. A different find from the card’s Bawa Yawan. Photo from 2012. Licence: CC BY-SA 2.0.",
+          "de": "Nachbildung des Neandertalerschädels Gibraltar 1 im Museum der St. Michael’s Cave in Gibraltar. Ein anderer Fund als Bawa Yawan auf der Karte. Foto von 2012. Lizenz: CC BY-SA 2.0.",
+          "es": "Réplica del cráneo neandertal Gibraltar 1 en el museo de la cueva de St. Michael, en Gibraltar. Es un hallazgo distinto del de Bawa Yawan de la ficha. Foto de 2012. Licencia: CC BY-SA 2.0.",
+          "fr": "Réplique du crâne néandertalien Gibraltar 1 au musée de la grotte St. Michael’s, à Gibraltar. Une autre découverte que celle de Bawa Yawan sur la fiche. Photo de 2012. Licence : CC BY-SA 2.0."
+        },
+        "credit": "Bjørn from Oslo, Norway / Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "source": "commons-art-neandertalare"
+      },
       "sources": [
         "heydari-guran-2021-bawa-yawan"
       ],

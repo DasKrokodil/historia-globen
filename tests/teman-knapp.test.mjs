@@ -110,11 +110,11 @@ test('texterna för knappen Teman och temakortet finns på alla fem språk med s
     assert.equal(holders(dicts[l][key]), holders(dicts.sv[key]), `${l}: ${key} har andra platshållare än svenskan`);
   }
   for (const key of ['theme.scope.events', 'theme.scope.lines']) for (const l of LANGS) assert.equal(dicts[l][key].length, 2, `${l}: ${key} ska ha en form för ett och en för flera`);
-  assert.equal(dicts.sv['top.themes'], 'Teman');
+  assert.equal(dicts.sv['top.themes'], 'Ämnen');
 });
 
 test('Kom igång och Hjälp säger att Teman finns i Meny under Visa på alla fem språk (#4608)', () => {
-  const WORD = { sv: /Teman.*i Meny under Visa/, en: /Themes.*Menu under Show/, de: /Themen.*Menü unter Anzeigen/, es: /Temas.*Menú, en Mostrar/, fr: /Thèmes.*Menu, sous Afficher/ };
+  const WORD = { sv: /Ämnen.*i Meny under Visa/, en: /Subjects.*Menu under Show/, de: /Bereiche.*Menü unter Anzeigen/, es: /Ámbitos.*Menú, en Mostrar/, fr: /Domaines.*Menu, sous Afficher/ };
   const intro = json('data/intro.json').steps.find(s => s.kind === 'choices');
   for (const l of LANGS) {
     assert.match(intro.text[l], WORD[l], `${l}: Kom igång säger inte var Teman finns`);
