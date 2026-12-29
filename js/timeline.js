@@ -1183,7 +1183,7 @@ export function setupYearJump(primaryTimeline, { button: primaryButton, pop, inp
   };
   const close = () => { clearResult(); showNote(''); pop.hidden = true; button.setAttribute('aria-expanded', 'false'); };
   const open = () => {
-    setEra('ce'); input.value = ''; showError(''); clearResult();
+    setEra(isBCE(Math.floor(timeline.year)) ? 'bce' : 'ce'); input.value = ''; showError(''); clearResult(); // eran följer aktuellt år (#5343)
     pop.hidden = false; button.setAttribute('aria-expanded', 'true');
     onOpen?.();
     input.focus();

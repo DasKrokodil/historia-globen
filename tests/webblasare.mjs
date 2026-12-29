@@ -34857,6 +34857,39 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
+  await check('En fylld knapp per yta (#5343): Hoppa till år förväljer eran efter året och har bara Gå fylld, och spelknappen är kontur medan Fortsätt visas (400 × 800, 1280 × 800)', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800 och 1280 × 800 px)';
+    const out = [];
+    for (const [w, h] of [[400, 800], [1280, 800]]) {
+      const { tp, tctx, errs } = await touchPage({ width: w, height: h });
+      try {
+        await tp.goto(`${BASE}?prova=amnen&k1=1&lang=sv#y=-2599`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await tp.waitForTimeout(1200);
+        await tp.click('#year-jump');
+        await tp.locator('#jump-pop').waitFor({ state: 'visible', timeout: T.step });
+        const m = await tp.evaluate(() => {
+          const bg = e => getComputedStyle(e).backgroundColor, pres = n => document.querySelector(`#jump-pop [data-era="${n}"]`);
+          const fyllda = [...document.querySelectorAll('#jump-pop button')].filter(b => b.offsetParent && getComputedStyle(b).backgroundColor === getComputedStyle(document.querySelector('#jump-pop .jump-go')).backgroundColor).map(b => b.className);
+          return { bce: pres('bce').getAttribute('aria-pressed'), ce: pres('ce').getAttribute('aria-pressed'), fyllda };
+        });
+        if (m.bce !== 'true' || m.ce !== 'false') throw new Error(`${w}×${h}: året är 2600 f.Kr. men eran är inte f.Kr. (${JSON.stringify(m)})`);
+        if (m.fyllda.length !== 1 || !/jump-go/.test(m.fyllda[0])) throw new Error(`${w}×${h}: fler än en fylld knapp i Hoppa till år: ${m.fyllda.join(' | ')}`);
+        await tp.keyboard.press('Escape');
+        const lek = await tp.evaluate(() => {
+          const n = document.querySelector('.pause-note'), spel = document.getElementById('btn-play'), fyll = getComputedStyle(spel).backgroundColor;
+          n.hidden = false; const efter = getComputedStyle(spel).backgroundColor; n.hidden = true;
+          return { fyll, efter };
+        });
+        if (lek.efter !== 'rgba(0, 0, 0, 0)') throw new Error(`${w}×${h}: spelknappen är fylld (${lek.efter}) medan Fortsätt visas`);
+        const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
+        if (real.length) throw new Error(real.join(' | '));
+        out.push(`${w}×${h}: f.Kr. förvald, en fylld knapp, spelknappen kontur under paus`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   for (const m of pageWatch.settle()) errors.push(`sidfel: ${m}`);
   results.push({ name: 'inga fel i konsolen', ok: errors.length === 0, ms: 0, note: errors.slice(0, 10).join(' | ') || undefined });
   // #4239: start och alla flöden ovan (Visste du?, turer, Platt vy, Källor …) hämtar inget från andra domäner
