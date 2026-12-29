@@ -1,0 +1,3277 @@
+{
+ "schema": "historia-globen/licenskontroll@1",
+ "datum": "2026-12-29",
+ "lista": "artikelbilder-licens.licens",
+ "anmarkning": "Metadata och licens enligt tools/bild_hamta.py --dry-run. FÖRSLAG: motivet och bildtexten bedöms av en agent. Status ej hämtad betyder att kontrollen stoppades (till exempel 429) och kan tas om.",
+ "resultat": [
+  {
+   "ref": "File:Lake turkana satellite.jpg",
+   "kalla": "commons",
+   "handelse": "lomekwi-stenverktyg-3-3-miljoner-ar",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Lake_turkana_satellite.jpg",
+    "titel": "Lake turkana satellite",
+    "upphovsperson": "Photograph: NASA",
+    "credit_rad_i_metadata": "NASA World Wind",
+    "datum": "",
+    "beskrivning_i_metadata": "Lake Turkana , Kenya and Ethiopia. satellite image. The yellow lines denote the borders.",
+    "mime": "image/jpeg",
+    "bredd": 992,
+    "hojd": 735,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Lake_turkana_satellite.jpg/960px-Lake_turkana_satellite.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-WorldWind"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-lomekwi-stenverktyg-3-3-miljoner-ar",
+    "title": "Lake turkana satellite – Photograph: NASA (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Lake_turkana_satellite.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/lomekwi-stenverktyg-3-3-miljoner-ar.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Photograph: NASA / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-lomekwi-stenverktyg-3-3-miljoner-ar"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Photograph: NASA / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-lomekwi-stenverktyg-3-3-miljoner-ar",
+    "id": "lomekwi-stenverktyg-3-3-miljoner-ar"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Pozzuoli NASA ISS004-E-5376 added names.jpg",
+   "kalla": "commons",
+   "handelse": "askan-fran-campi-flegrei-nar-don",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Pozzuoli_NASA_ISS004-E-5376_added_names.jpg",
+    "titel": "Pozzuoli NASA ISS004-E-5376 added names",
+    "upphovsperson": "NASA",
+    "credit_rad_i_metadata": "NASA",
+    "datum": "",
+    "beskrivning_i_metadata": "Pozzuoli and the Campi Flegrei with names. Photo taken from the ISS .",
+    "mime": "image/jpeg",
+    "bredd": 1060,
+    "hojd": 795,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Pozzuoli_NASA_ISS004-E-5376_added_names.jpg/960px-Pozzuoli_NASA_ISS004-E-5376_added_names.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-USGov-NASA"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-askan-fran-campi-flegrei-nar-don",
+    "title": "Pozzuoli NASA ISS004-E-5376 added names – NASA (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Pozzuoli_NASA_ISS004-E-5376_added_names.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/askan-fran-campi-flegrei-nar-don.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "NASA / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-askan-fran-campi-flegrei-nar-don"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "NASA / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-askan-fran-campi-flegrei-nar-don",
+    "id": "askan-fran-campi-flegrei-nar-don"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Большой шигирский идол.jpg",
+   "kalla": "commons",
+   "handelse": "sjigiridolen",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9_%D1%88%D0%B8%D0%B3%D0%B8%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B4%D0%BE%D0%BB.jpg",
+    "titel": "Большой шигирский идол",
+    "upphovsperson": "Владислав Фальшивомонетчик",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "",
+    "beskrivning_i_metadata": "The Big Shigir Idol, stored in the Sverdlovsk Regional Museum of Local Lore (Yekaterinburg), is the oldest known wooden sculpture in the world. Radioactive dating conducted in 1997 showed that its age is about 11,600 years.",
+    "mime": "image/jpeg",
+    "bredd": 1270,
+    "hojd": 3228,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9_%D1%88%D0%B8%D0%B3%D0%B8%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B4%D0%BE%D0%BB.jpg/960px-%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9_%D1%88%D0%B8%D0%B3%D0%B8%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B4%D0%BE%D0%BB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0",
+    "licensmallar": [
+     "self|cc-by-sa-3.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-sjigiridolen",
+    "title": "Большой шигирский идол – Владислав Фальшивомонетчик (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9_%D1%88%D0%B8%D0%B3%D0%B8%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B4%D0%BE%D0%BB.jpg",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/sjigiridolen.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Владислав Фальшивомонетчик / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-sjigiridolen"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Владислав Фальшивомонетчик / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-sjigiridolen",
+    "id": "sjigiridolen"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Patates.jpg",
+   "kalla": "commons",
+   "handelse": "potatisen-tams",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+    "titel": "Patates",
+    "upphovsperson": "Scott Bauer, USDA ARS",
+    "credit_rad_i_metadata": "This image was released by the Agricultural Research Service , the research agency of the United States Department of Agriculture , with the ID K9152-1 (next) .",
+    "datum": "before 30 January 2004 date QS:P,+2004-01-30T00:00:00Z/7,P1326,+2004-01-30T00:00:00Z/11",
+    "beskrivning_i_metadata": "Different potato varieties. – The potato is the vegetable of choice in the United States. On average, Americans devour about 65 kg of them per year. New potato releases by ARS scientists give us even more choices of potatoes to eat.",
+    "mime": "image/jpeg",
+    "bredd": 2864,
+    "hojd": 1861,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/960px-Patates.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-USGov-USDA-ARS"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-potatisen-tams",
+    "title": "Patates – Scott Bauer, USDA ARS (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Patates.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/potatisen-tams.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Scott Bauer, USDA ARS / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-potatisen-tams"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Scott Bauer, USDA ARS / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-potatisen-tams",
+    "id": "potatisen-tams"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Africa Food Security 11 (10665081134).jpg",
+   "kalla": "commons",
+   "handelse": "majsen-tams-i-balsasdalen",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Africa_Food_Security_11_(10665081134).jpg",
+    "titel": "Africa Food Security 11 (10665081134)",
+    "upphovsperson": "Stephen Morrison/Africa Practice",
+    "credit_rad_i_metadata": "Africa Food Security 11",
+    "datum": "2009-11-09 13:23",
+    "beskrivning_i_metadata": "Otu nwaanyị Malawi na-akọrọ ọka n’obodo ya dị ná mpụga Lilongwe, Malawi. Ọstrelia na-eji nka na ahụmịhe ya nyere aka kwalite nchekwa nri na mba Africa.",
+    "mime": "image/jpeg",
+    "bredd": 3504,
+    "hojd": 2332,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Africa_Food_Security_11_%2810665081134%29.jpg/960px-Africa_Food_Security_11_%2810665081134%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY 2.0",
+    "licensmallar": [
+     "cc-by-2.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-majsen-tams-i-balsasdalen",
+    "title": "Africa Food Security 11 (10665081134) – Stephen Morrison/Africa Practice (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Africa_Food_Security_11_(10665081134).jpg",
+    "license": "CC BY 2.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/majsen-tams-i-balsasdalen.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 2.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 2.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 2.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 2.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 2.0."
+    },
+    "credit": "Stephen Morrison/Africa Practice / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "source": "commons-bild-majsen-tams-i-balsasdalen"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 2.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 2.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 2.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 2.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 2.0."
+    },
+    "credit": "Stephen Morrison/Africa Practice / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "source": "commons-bild-majsen-tams-i-balsasdalen",
+    "id": "majsen-tams-i-balsasdalen"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Lago di bracciano.jpg",
+   "kalla": "commons",
+   "handelse": "kanoterna-i-la-marmotta",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Lago_di_bracciano.jpg",
+    "titel": "Lago di bracciano",
+    "upphovsperson": "Fiat 500e",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2023-10-29 13:23:31",
+    "beskrivning_i_metadata": "Lago di bracciano",
+    "mime": "image/jpeg",
+    "bredd": 16499,
+    "hojd": 4904,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Lago_di_bracciano.jpg/960px-Lago_di_bracciano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY 4.0",
+    "licensmallar": [
+     "self|cc-by-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-kanoterna-i-la-marmotta",
+    "title": "Lago di bracciano – Fiat 500e (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Lago_di_bracciano.jpg",
+    "license": "CC BY 4.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/kanoterna-i-la-marmotta.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 4.0."
+    },
+    "credit": "Fiat 500e / Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "source": "commons-bild-kanoterna-i-la-marmotta"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 4.0."
+    },
+    "credit": "Fiat 500e / Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "source": "commons-bild-kanoterna-i-la-marmotta",
+    "id": "kanoterna-i-la-marmotta"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Peruvian fishing boats.jpg",
+   "kalla": "commons",
+   "handelse": "vassbatar-vid-h3-i-kuwait",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Peruvian_fishing_boats.jpg",
+    "titel": "Peruvian fishing boats",
+    "upphovsperson": "Roy & Danielle",
+    "credit_rad_i_metadata": "Totora reed fishing boats on the beach at Huanchaco, Peru",
+    "datum": "2006-10-13 15:26",
+    "beskrivning_i_metadata": "Totora reed fishing boats on the beach at Huanchaco, Peru",
+    "mime": "image/jpeg",
+    "bredd": 1536,
+    "hojd": 2048,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Peruvian_fishing_boats.jpg/960px-Peruvian_fishing_boats.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY 2.0",
+    "licensmallar": [
+     "cc-by-2.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-vassbatar-vid-h3-i-kuwait",
+    "title": "Peruvian fishing boats – Roy & Danielle (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Peruvian_fishing_boats.jpg",
+    "license": "CC BY 2.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/vassbatar-vid-h3-i-kuwait.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 2.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 2.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 2.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 2.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 2.0."
+    },
+    "credit": "Roy & Danielle / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "source": "commons-bild-vassbatar-vid-h3-i-kuwait"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 2.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 2.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 2.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 2.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 2.0."
+    },
+    "credit": "Roy & Danielle / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "source": "commons-bild-vassbatar-vid-h3-i-kuwait",
+    "id": "vassbatar-vid-h3-i-kuwait"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:CottonPlant.JPG",
+   "kalla": "commons",
+   "handelse": "indigo-i-huaca-prieta",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "credit: upphovsperson saknas i metadata",
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:CottonPlant.JPG",
+    "titel": "CottonPlant",
+    "upphovsperson": "",
+    "credit_rad_i_metadata": "",
+    "datum": "",
+    "beskrivning_i_metadata": "",
+    "mime": "image/jpeg",
+    "bredd": 2100,
+    "hojd": 1500,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/CottonPlant.JPG/960px-CottonPlant.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-USGov-USDA"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-indigo-i-huaca-prieta",
+    "title": "CottonPlant (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:CottonPlant.JPG",
+    "license": "Public domain",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/indigo-i-huaca-prieta.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "TODO: upphovsperson (skriv Okänd fotograf eller Okänd konstnär om filsidan säger det) / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-indigo-i-huaca-prieta"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "TODO: upphovsperson (skriv Okänd fotograf eller Okänd konstnär om filsidan säger det) / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-indigo-i-huaca-prieta",
+    "id": "indigo-i-huaca-prieta"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Male figurine from Tell el-Farkha. Late Predynastic period (Naqada IIIB, c. 3200–3000 BCE). Egyptian Museum (Cairo). 30cm height (cropped).jpg",
+   "kalla": "commons",
+   "handelse": "bryggeriet-i-tell-el-farkha",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Male_figurine_from_Tell_el-Farkha._Late_Predynastic_period_(Naqada_IIIB,_c._3200%E2%80%933000_BCE)._Egyptian_Museum_(Cairo)._30cm_height_(cropped).jpg",
+    "titel": "Male figurine from Tell el-Farkha. Late Predynastic period (Naqada IIIB, c. 3200–3000 BCE). Egyptian Museum (Cairo). 30cm height (cropped)",
+    "upphovsperson": "Heidi Kontkanen",
+    "credit_rad_i_metadata": "This image has been extracted from another file",
+    "datum": "2025-08-10",
+    "beskrivning_i_metadata": "Male figurine from Tell el-Farkha. Late Predynastic period (Naqada IIIB, c. 3200–3000 BCE). Egyptian Museum (Cairo). 30cm height (cropped)",
+    "mime": "image/jpeg",
+    "bredd": 1929,
+    "hojd": 4379,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Male_figurine_from_Tell_el-Farkha._Late_Predynastic_period_%28Naqada_IIIB%2C_c._3200%E2%80%933000_BCE%29._Egyptian_Museum_%28Cairo%29._30cm_height_%28cropped%29.jpg/960px-Male_figurine_from_Tell_el-Farkha._Late_Predynastic_period_%28Naqada_IIIB%2C_c._3200%E2%80%933000_BCE%29._Egyptian_Museum_%28Cairo%29._30cm_height_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-bryggeriet-i-tell-el-farkha",
+    "title": "Male figurine from Tell el-Farkha. Late Predynastic period (Naqada IIIB, c. 3200–3000 BCE). Egyptian Museum (Cairo). 30cm height (cropped) – Heidi Kontkanen (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Male_figurine_from_Tell_el-Farkha._Late_Predynastic_period_(Naqada_IIIB,_c._3200%E2%80%933000_BCE)._Egyptian_Museum_(Cairo)._30cm_height_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/bryggeriet-i-tell-el-farkha.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Heidi Kontkanen / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-bryggeriet-i-tell-el-farkha"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Heidi Kontkanen / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-bryggeriet-i-tell-el-farkha",
+    "id": "bryggeriet-i-tell-el-farkha"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:SantaAna-LaFlorida VistaAerea 1.jpg",
+   "kalla": "commons",
+   "handelse": "kakao-i-santa-ana-la-florida",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:SantaAna-LaFlorida_VistaAerea_1.jpg",
+    "titel": "SantaAna-LaFlorida VistaAerea 1",
+    "upphovsperson": "SimonLuzuriaga",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2025-08-21 11:36:05",
+    "beskrivning_i_metadata": "Aerial view of the archaeological site of Santa Ana-La Florida. In Zamora Chinchipe, Ecuador. The picture shows the remains of aracheological structures as they are preserved by the site museum.",
+    "mime": "image/jpeg",
+    "bredd": 4032,
+    "hojd": 2268,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/SantaAna-LaFlorida_VistaAerea_1.jpg/960px-SantaAna-LaFlorida_VistaAerea_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-kakao-i-santa-ana-la-florida",
+    "title": "SantaAna-LaFlorida VistaAerea 1 – SimonLuzuriaga (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:SantaAna-LaFlorida_VistaAerea_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/kakao-i-santa-ana-la-florida.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "SimonLuzuriaga / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-kakao-i-santa-ana-la-florida"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "SimonLuzuriaga / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-kakao-i-santa-ana-la-florida",
+    "id": "kakao-i-santa-ana-la-florida"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Ba`alat.jpg",
+   "kalla": "commons",
+   "handelse": "proto-sinaitisk-skrift",
+   "status": "klar",
+   "skal": [
+    "risk: public domain bara i USA (pd-us): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet"
+   ],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Ba%60alat.jpg",
+    "titel": "Ba`alat",
+    "upphovsperson": "unknown Uploaded by Kwamikagami at en.wikipedia",
+    "credit_rad_i_metadata": "William Foxwell Albright, The Proto-Sinaitic Inscriptions and Their Decipherment Transferred from en.wikipedia to Commons by SreeBot .",
+    "datum": "circa 1500 date QS:P,+1500-00-00T00:00:00Z/9,P1480,Q5727902 BCE; photo c. 1916",
+    "beskrivning_i_metadata": "Specimen of the only certainly deciphered word in the Proto-Sinaitic script, b‘lt.",
+    "mime": "image/jpeg",
+    "bredd": 600,
+    "hojd": 398,
+    "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Ba%60alat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-US"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-proto-sinaitisk-skrift",
+    "title": "Ba`alat – unknown Uploaded by Kwamikagami at en.wikipedia (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Ba%60alat.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-29",
+    "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-29): {{PD-US}}. Commons API (LicenseShortName): \"Public domain\". Att kontrollera: public domain bara i USA (pd-us): kontrollera att verket först publicerades i USA, eller vad som gäller i ursprungslandet."
+   },
+   "image": {
+    "file": "images/events/proto-sinaitisk-skrift.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "unknown Uploaded by Kwamikagami at en.wikipedia / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-proto-sinaitisk-skrift"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "unknown Uploaded by Kwamikagami at en.wikipedia / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-proto-sinaitisk-skrift",
+    "id": "proto-sinaitisk-skrift"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Solvognen Do 2010 1278.tif",
+   "kalla": "commons",
+   "handelse": "solvagnen-fran-trundholm",
+   "status": "flaggad",
+   "skal": [
+    "motsägelse: filsidans mallar ({{cc-by-sa-2.5}}) och API:et (\"CC BY-SA 3.0\") anger olika licens"
+   ],
+   "todo": [
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Solvognen_Do_2010_1278.tif",
+    "titel": "Solvognen Do 2010 1278",
+    "upphovsperson": "Nationalmuseet",
+    "credit_rad_i_metadata": "http://samlinger.natmus.dk/?q=solvognen+by-sa",
+    "datum": "2006",
+    "beskrivning_i_metadata": "Solvognen, dagsiden synlig. Bronzealder, votiv/depot. http://samlinger.natmus.dk/DO/6954",
+    "mime": "image/tiff",
+    "bredd": 3390,
+    "hojd": 2394,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Solvognen_Do_2010_1278.tif/lossy-page1-960px-Solvognen_Do_2010_1278.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0",
+    "licensmallar": [
+     "cc-by-sa-2.5"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-solvagnen-fran-trundholm",
+    "title": "Solvognen Do 2010 1278 – Nationalmuseet (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Solvognen_Do_2010_1278.tif",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-29",
+    "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-29): {{cc-by-sa-2.5}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". De anger olika licens; kontrollera filsidan för hand."
+   },
+   "image": {
+    "file": "images/events/solvagnen-fran-trundholm.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Nationalmuseet / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-solvagnen-fran-trundholm"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Nationalmuseet / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-solvagnen-fran-trundholm",
+    "id": "solvagnen-fran-trundholm"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:DO-4368-Egtvedpigens dragt.jpg",
+   "kalla": "commons",
+   "handelse": "egtvedflickan",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:DO-4368-Egtvedpigens_dragt.jpg",
+    "titel": "DO-4368-Egtvedpigens dragt",
+    "upphovsperson": "Roberto Fortuna & Kira Ursem, Nationalmuseet, Danmark",
+    "credit_rad_i_metadata": "http://samlinger.natmus.dk/DO/asset/4368",
+    "datum": "2007",
+    "beskrivning_i_metadata": "Egtved girls outfit in the grave, Nationalmuseet, Danmark",
+    "mime": "image/jpeg",
+    "bredd": 4015,
+    "hojd": 5480,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/DO-4368-Egtvedpigens_dragt.jpg/960px-DO-4368-Egtvedpigens_dragt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 2.5",
+    "licensmallar": [
+     "cc-by-sa-2.5"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-egtvedflickan",
+    "title": "DO-4368-Egtvedpigens dragt – Roberto Fortuna & Kira Ursem, Nationalmuseet, Danmark (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:DO-4368-Egtvedpigens_dragt.jpg",
+    "license": "CC BY-SA 2.5",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/egtvedflickan.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 2.5.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 2.5.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 2.5.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 2.5.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 2.5."
+    },
+    "credit": "Roberto Fortuna & Kira Ursem, Nationalmuseet, Danmark / Wikimedia Commons",
+    "license": "CC BY-SA 2.5",
+    "source": "commons-bild-egtvedflickan"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 2.5.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 2.5.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 2.5.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 2.5.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 2.5."
+    },
+    "credit": "Roberto Fortuna & Kira Ursem, Nationalmuseet, Danmark / Wikimedia Commons",
+    "license": "CC BY-SA 2.5",
+    "source": "commons-bild-egtvedflickan",
+    "id": "egtvedflickan"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Nofretete Neues Museum.jpg",
+   "kalla": "commons",
+   "handelse": "nefertitis-byst",
+   "status": "klar",
+   "skal": [
+    "GFDL anges också (dubbellicens)"
+   ],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Nofretete_Neues_Museum.jpg",
+    "titel": "Nofretete Neues Museum",
+    "upphovsperson": "Philip Pikart",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2009-11-08 14:47",
+    "beskrivning_i_metadata": "Picture of the Nefertiti bust in Neues Museum , Berlin.",
+    "mime": "image/jpeg",
+    "bredd": 1282,
+    "hojd": 1877,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Nofretete_Neues_Museum.jpg/960px-Nofretete_Neues_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0",
+    "licensmallar": [
+     "self|GFDL",
+     "self|cc-by-sa-3.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-nefertitis-byst",
+    "title": "Nofretete Neues Museum – Philip Pikart (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Nofretete_Neues_Museum.jpg",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-29",
+    "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-29): {{self|GFDL}}, {{self|cc-by-sa-3.0}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0."
+   },
+   "image": {
+    "file": "images/events/nefertitis-byst.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Philip Pikart / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-nefertitis-byst"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Philip Pikart / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-nefertitis-byst",
+    "id": "nefertitis-byst"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Akjoujt City.JPG",
+   "kalla": "commons",
+   "handelse": "koppar-vid-akjoujt",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Akjoujt_City.JPG",
+    "titel": "Akjoujt City",
+    "upphovsperson": "Akjoujtcity",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2013-01-23 15:55:40",
+    "beskrivning_i_metadata": "Akjoujt City",
+    "mime": "image/jpeg",
+    "bredd": 2577,
+    "hojd": 1801,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Akjoujt_City.JPG/960px-Akjoujt_City.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0",
+    "licensmallar": [
+     "self|cc-by-sa-3.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-koppar-vid-akjoujt",
+    "title": "Akjoujt City – Akjoujtcity (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Akjoujt_City.JPG",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/koppar-vid-akjoujt.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Akjoujtcity / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-koppar-vid-akjoujt"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Akjoujtcity / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-koppar-vid-akjoujt",
+    "id": "koppar-vid-akjoujt"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Africa Nok Head Kimbell.jpg",
+   "kalla": "commons",
+   "handelse": "jarnframstallning-i-nok",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Africa_Nok_Head_Kimbell.jpg",
+    "titel": "Africa Nok Head Kimbell",
+    "upphovsperson": "User:FA2010",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2009-10",
+    "beskrivning_i_metadata": "",
+    "mime": "image/jpeg",
+    "bredd": 1685,
+    "hojd": 2732,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Africa_Nok_Head_Kimbell.jpg/960px-Africa_Nok_Head_Kimbell.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-old-100-1923"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-jarnframstallning-i-nok",
+    "title": "Africa Nok Head Kimbell – User:FA2010 (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Africa_Nok_Head_Kimbell.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/jarnframstallning-i-nok.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "User:FA2010 / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-jarnframstallning-i-nok"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "User:FA2010 / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-jarnframstallning-i-nok",
+    "id": "jarnframstallning-i-nok"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Izapa ruins 1.jpg",
+   "kalla": "commons",
+   "handelse": "izapas-stelar",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Izapa_ruins_1.jpg",
+    "titel": "Izapa ruins 1",
+    "upphovsperson": "Simon Burchell",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "taken around 2002",
+    "beskrivning_i_metadata": "View of the Maya ruins of Izapa, Chiapas, Mexico.",
+    "mime": "image/jpeg",
+    "bredd": 2400,
+    "hojd": 1609,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Izapa_ruins_1.jpg/960px-Izapa_ruins_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0",
+    "licensmallar": [
+     "self|cc-by-sa-3.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-izapas-stelar",
+    "title": "Izapa ruins 1 – Simon Burchell (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Izapa_ruins_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/izapas-stelar.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Simon Burchell / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-izapas-stelar"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Simon Burchell / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-izapas-stelar",
+    "id": "izapas-stelar"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Oaxaca de Juárez, Monte Albán 05.jpg",
+   "kalla": "commons",
+   "handelse": "zapotekisk-skrift",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Oaxaca_de_Ju%C3%A1rez,_Monte_Alb%C3%A1n_05.jpg",
+    "titel": "Oaxaca de Juárez, Monte Albán 05",
+    "upphovsperson": "LBM1948",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2013-11-07 12:40:06",
+    "beskrivning_i_metadata": "Zapotec writing relief in the Site Museum of Monte Albán. Oaxaca, Mexico",
+    "mime": "image/jpeg",
+    "bredd": 2848,
+    "hojd": 4288,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Oaxaca_de_Ju%C3%A1rez%2C_Monte_Alb%C3%A1n_05.jpg/960px-Oaxaca_de_Ju%C3%A1rez%2C_Monte_Alb%C3%A1n_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-zapotekisk-skrift",
+    "title": "Oaxaca de Juárez, Monte Albán 05 – LBM1948 (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Oaxaca_de_Ju%C3%A1rez,_Monte_Alb%C3%A1n_05.jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/zapotekisk-skrift.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "LBM1948 / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-zapotekisk-skrift"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "LBM1948 / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-zapotekisk-skrift",
+    "id": "zapotekisk-skrift"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:001125-Babylon-IMG 8063-2.jpg",
+   "kalla": "commons",
+   "handelse": "babylons-hangande-tradgardar",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:001125-Babylon-IMG_8063-2.jpg",
+    "titel": "001125-Babylon-IMG 8063-2",
+    "upphovsperson": "Safa.daneshvar",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2022-02-14 14:10:29",
+    "beskrivning_i_metadata": "Babylon, the old city, Hillah, Iraq - February 2022 - Photo by: Safa Daneshvar شهر قدیم بابل - حله - عراق - بهمن ۱۴۰۰ - عکس از صفا دانشور",
+    "mime": "image/jpeg",
+    "bredd": 5100,
+    "hojd": 3400,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/001125-Babylon-IMG_8063-2.jpg/960px-001125-Babylon-IMG_8063-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-babylons-hangande-tradgardar",
+    "title": "001125-Babylon-IMG 8063-2 – Safa.daneshvar (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:001125-Babylon-IMG_8063-2.jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/babylons-hangande-tradgardar.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Safa.daneshvar / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-babylons-hangande-tradgardar"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Safa.daneshvar / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-babylons-hangande-tradgardar",
+    "id": "babylons-hangande-tradgardar"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Diane de Versailles - Musée du Louvre AGER Ma 589.jpg",
+   "kalla": "commons",
+   "handelse": "artemistemplet-i-efesos-byggs",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Diane_de_Versailles_-_Mus%C3%A9e_du_Louvre_AGER_Ma_589.jpg",
+    "titel": "Diane de Versailles - Musée du Louvre AGER Ma 589",
+    "upphovsperson": "Shonagon",
+    "credit_rad_i_metadata": "Shonagon",
+    "datum": "2021-11-03",
+    "beskrivning_i_metadata": "A statue of the Greek goddess Artemis with her sacred animal, the deer",
+    "mime": "image/jpeg",
+    "bredd": 2992,
+    "hojd": 3990,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Diane_de_Versailles_-_Mus%C3%A9e_du_Louvre_AGER_Ma_589.jpg/960px-Diane_de_Versailles_-_Mus%C3%A9e_du_Louvre_AGER_Ma_589.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC0",
+    "licensmallar": [
+     "self|cc-zero"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-artemistemplet-i-efesos-byggs",
+    "title": "Diane de Versailles - Musée du Louvre AGER Ma 589 – Shonagon (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Diane_de_Versailles_-_Mus%C3%A9e_du_Louvre_AGER_Ma_589.jpg",
+    "license": "CC0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/artemistemplet-i-efesos-byggs.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC0."
+    },
+    "credit": "Shonagon / Wikimedia Commons",
+    "license": "CC0",
+    "source": "commons-bild-artemistemplet-i-efesos-byggs"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC0."
+    },
+    "credit": "Shonagon / Wikimedia Commons",
+    "license": "CC0",
+    "source": "commons-bild-artemistemplet-i-efesos-byggs",
+    "id": "artemistemplet-i-efesos-byggs"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Crucible Steel near to Beauchief, Sheffield, Great Britain.jpg",
+   "kalla": "commons",
+   "handelse": "wootz-stal-kodumanal-ca-500-fkr",
+   "status": "flaggad",
+   "skal": [
+    "API:et säger \"CC BY-SA 2.0\" men ingen licensmall kändes igen på filsidan (inga igenkända licensmallar)"
+   ],
+   "todo": [
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Crucible_Steel_near_to_Beauchief,_Sheffield,_Great_Britain.jpg",
+    "titel": "Crucible Steel near to Beauchief, Sheffield, Great Britain",
+    "upphovsperson": "Ashley Dace",
+    "credit_rad_i_metadata": "From www.geograph.org.uk",
+    "datum": "2010-06-20 23:27:41",
+    "beskrivning_i_metadata": "\"Crucible steel\" gets its name from the process to manufacture it. The right ingredients are added in a special secure room before being lowered into a furnaces for 3 hours and baked. This steel process was popular before the mass production from the Bessemer converter. Abbeydale Industrial Hamlet is an industrial museum in the south of the City of Sheffield, England. The museum forms part of a former steel-working site on the River Sheaf, with a history going back to at least the 13th century. It consists of a number of dwellings and workshops that were formerly the Abbeydale Worksa scythe-making plant that was in operation until the 1930sand is a remarkably complete example of a 19th century works. The works are atypical in that much of the production process was completed on the same site (in a similar manner to a modern factory). The site is a scheduled ancient monument, the works are Grade I listed and the workers' cottages, counting house, and manager's house are Grade II* listed. Abbeydale Industrial Hamlet is run as a working museum, with works and buildings dating from between 1714 and 1876. The museum demonstrates the process making blister steel from iron and coke, then refining this steel using techniques that originated with Benjamin Huntsman's invention of the crucible steel process. The river provides water power via a water wheel. There are several wheels on the site for driving a tilt hammer, for the initial forging of the scythe blades; grinding machinery, which also has steam installed as backup for times of drought, and a set of bellows. The blades were also hand forged for finishing. The museum is free to the public Sunday to Thursday between April and October.",
+    "mime": "image/jpeg",
+    "bredd": 800,
+    "hojd": 600,
+    "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Crucible_Steel_near_to_Beauchief%2C_Sheffield%2C_Great_Britain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licens_api": "CC BY-SA 2.0",
+    "licensmallar": []
+   },
+   "sources_post": {
+    "id": "commons-bild-wootz-stal-kodumanal-ca-500-fkr",
+    "title": "Crucible Steel near to Beauchief, Sheffield, Great Britain – Ashley Dace (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Crucible_Steel_near_to_Beauchief,_Sheffield,_Great_Britain.jpg",
+    "license": "CC BY-SA 2.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/wootz-stal-kodumanal-ca-500-fkr.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 2.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 2.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 2.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 2.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 2.0."
+    },
+    "credit": "Ashley Dace / Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "source": "commons-bild-wootz-stal-kodumanal-ca-500-fkr"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 2.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 2.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 2.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 2.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 2.0."
+    },
+    "credit": "Ashley Dace / Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "source": "commons-bild-wootz-stal-kodumanal-ca-500-fkr",
+    "id": "wootz-stal-kodumanal-ca-500-fkr"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Jacob van der Ulft - The Phidian statue of Zeus at Olympia, with olympic games taking place at its feet, l19038-b3tws-1.jpg",
+   "kalla": "commons",
+   "handelse": "zeusstatyn-i-olympia",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Jacob_van_der_Ulft_-_The_Phidian_statue_of_Zeus_at_Olympia,_with_olympic_games_taking_place_at_its_feet,_l19038-b3tws-1.jpg",
+    "titel": "Jacob van der Ulft - The Phidian statue of Zeus at Olympia, with olympic games taking place at its feet, l19038-b3tws-1",
+    "upphovsperson": "Jacob van der Ulft",
+    "credit_rad_i_metadata": "https://www.sothebys.com/en/buy/auction/2019/the-soer-rusche-collection-online/jacob-van-der-ulft-the-phidian-statue-of-zeus-at",
+    "datum": "",
+    "beskrivning_i_metadata": "",
+    "mime": "image/jpeg",
+    "bredd": 2000,
+    "hojd": 1233,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Jacob_van_der_Ulft_-_The_Phidian_statue_of_Zeus_at_Olympia%2C_with_olympic_games_taking_place_at_its_feet%2C_l19038-b3tws-1.jpg/960px-Jacob_van_der_Ulft_-_The_Phidian_statue_of_Zeus_at_Olympia%2C_with_olympic_games_taking_place_at_its_feet%2C_l19038-b3tws-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-Art"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-zeusstatyn-i-olympia",
+    "title": "Jacob van der Ulft - The Phidian statue of Zeus at Olympia, with olympic games taking place at its feet, l19038-b3tws-1 – Jacob van der Ulft (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Jacob_van_der_Ulft_-_The_Phidian_statue_of_Zeus_at_Olympia,_with_olympic_games_taking_place_at_its_feet,_l19038-b3tws-1.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/zeusstatyn-i-olympia.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Jacob van der Ulft / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-zeusstatyn-i-olympia"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Jacob van der Ulft / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-zeusstatyn-i-olympia",
+    "id": "zeusstatyn-i-olympia"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Al khazneh.jpg",
+   "kalla": "commons",
+   "handelse": "nabateerna-slar-sig-ner-i-petra",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Al_khazneh.jpg",
+    "titel": "Al khazneh",
+    "upphovsperson": "Susanahajer",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2014-04-24 21:38:48",
+    "beskrivning_i_metadata": "This is a photo of a monument in Jordan identified by the ID",
+    "mime": "image/jpeg",
+    "bredd": 7360,
+    "hojd": 4912,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Al_khazneh.jpg/960px-Al_khazneh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0",
+    "licensmallar": [
+     "self|cc-by-sa-3.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-nabateerna-slar-sig-ner-i-petra",
+    "title": "Al khazneh – Susanahajer (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Al_khazneh.jpg",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/nabateerna-slar-sig-ner-i-petra.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Susanahajer / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-nabateerna-slar-sig-ner-i-petra"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Susanahajer / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-nabateerna-slar-sig-ner-i-petra",
+    "id": "nabateerna-slar-sig-ner-i-petra"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Colosse de Rhodes (Barclay).jpg",
+   "kalla": "commons",
+   "handelse": "kolossen-pa-rhodos-reses",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Colosse_de_Rhodes_(Barclay).jpg",
+    "titel": "Colosse de Rhodes (Barclay)",
+    "upphovsperson": "gravure sur bois de Sidney Barclay numérisée Google",
+    "credit_rad_i_metadata": "ouvrage Voyage aux Sept merveilles du monde Augé de Lassus",
+    "datum": "1880",
+    "beskrivning_i_metadata": "The colossus of Rhodes, according to 19th century engraving.",
+    "mime": "image/jpeg",
+    "bredd": 1170,
+    "hojd": 1600,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Colosse_de_Rhodes_%28Barclay%29.jpg/960px-Colosse_de_Rhodes_%28Barclay%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-old"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-kolossen-pa-rhodos-reses",
+    "title": "Colosse de Rhodes (Barclay) – gravure sur bois de Sidney Barclay numérisée Google (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Colosse_de_Rhodes_(Barclay).jpg",
+    "license": "Public domain",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/kolossen-pa-rhodos-reses.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "gravure sur bois de Sidney Barclay numérisée Google / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-kolossen-pa-rhodos-reses"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "gravure sur bois de Sidney Barclay numérisée Google / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-kolossen-pa-rhodos-reses",
+    "id": "kolossen-pa-rhodos-reses"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Eratosthenes Teaching in Alexandria (Bernardo Strozzi, Montreal).jpg",
+   "kalla": "commons",
+   "handelse": "eratosthenes-mater-jordens-omkrets",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Eratosthenes_Teaching_in_Alexandria_(Bernardo_Strozzi,_Montreal).jpg",
+    "titel": "Eratosthenes Teaching in Alexandria (Bernardo Strozzi, Montreal)",
+    "upphovsperson": "Bernardo Strozzi",
+    "credit_rad_i_metadata": "musée des beaux-arts de Montréal",
+    "datum": "1635 date QS:P571,+1635-00-00T00:00:00Z/9",
+    "beskrivning_i_metadata": "Eratosthenes teaching in Alexandria title QS:P1476,en:\"Eratosthenes teaching in Alexandria\" label QS:Len,\"Eratosthenes teaching in Alexandria\" French: Ératosthène enseignant à Alexandrie title QS:P1476,fr:\"Ératosthène enseignant à Alexandrie\" label QS:Lfr,\"Ératosthène enseignant à Alexandrie\"",
+    "mime": "image/jpeg",
+    "bredd": 1070,
+    "hojd": 856,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Eratosthenes_Teaching_in_Alexandria_%28Bernardo_Strozzi%2C_Montreal%29.jpg/960px-Eratosthenes_Teaching_in_Alexandria_%28Bernardo_Strozzi%2C_Montreal%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-old-100-1923"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-eratosthenes-mater-jordens-omkrets",
+    "title": "Eratosthenes Teaching in Alexandria (Bernardo Strozzi, Montreal) – Bernardo Strozzi (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Eratosthenes_Teaching_in_Alexandria_(Bernardo_Strozzi,_Montreal).jpg",
+    "license": "Public domain",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/eratosthenes-mater-jordens-omkrets.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Bernardo Strozzi / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-eratosthenes-mater-jordens-omkrets"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Bernardo Strozzi / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-eratosthenes-mater-jordens-omkrets",
+    "id": "eratosthenes-mater-jordens-omkrets"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:The Great Wall of China at Jinshanling-edit.jpg",
+   "kalla": "commons",
+   "handelse": "kinesiska-muren-binds-ihop",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg",
+    "titel": "The Great Wall of China at Jinshanling-edit",
+    "upphovsperson": "Severin.stalder",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2013-06-08 21:15:53",
+    "beskrivning_i_metadata": "The Great Wall of China at Jinshanling",
+    "mime": "image/jpeg",
+    "bredd": 4288,
+    "hojd": 2848,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/The_Great_Wall_of_China_at_Jinshanling-edit.jpg/960px-The_Great_Wall_of_China_at_Jinshanling-edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0",
+    "licensmallar": [
+     "cc-by-sa-3.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-kinesiska-muren-binds-ihop",
+    "title": "The Great Wall of China at Jinshanling-edit – Severin.stalder (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/kinesiska-muren-binds-ihop.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Severin.stalder / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-kinesiska-muren-binds-ihop"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Severin.stalder / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-kinesiska-muren-binds-ihop",
+    "id": "kinesiska-muren-binds-ihop"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Corlea Trackway ii.jpg",
+   "kalla": "commons",
+   "handelse": "corlea-vagen-byggs",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Corlea_Trackway_ii.jpg",
+    "titel": "Corlea Trackway ii",
+    "upphovsperson": "Sheila1988",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2021-06-07 12:04:26",
+    "beskrivning_i_metadata": "Corlea Trackway",
+    "mime": "image/jpeg",
+    "bredd": 4896,
+    "hojd": 3672,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Corlea_Trackway_ii.jpg/960px-Corlea_Trackway_ii.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-corlea-vagen-byggs",
+    "title": "Corlea Trackway ii – Sheila1988 (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Corlea_Trackway_ii.jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/corlea-vagen-byggs.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Sheila1988 / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-corlea-vagen-byggs"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Sheila1988 / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-corlea-vagen-byggs",
+    "id": "corlea-vagen-byggs"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Ancient Greece Marble from the Antikythera Shipwreck (28399099692).jpg",
+   "kalla": "commons",
+   "handelse": "antikytheravraket",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Ancient_Greece_Marble_from_the_Antikythera_Shipwreck_(28399099692).jpg",
+    "titel": "Ancient Greece Marble from the Antikythera Shipwreck (28399099692)",
+    "upphovsperson": "Gary Todd from Xinzheng, China",
+    "credit_rad_i_metadata": "Ancient Greece Marble from the Antikythera Shipwreck",
+    "datum": "2016-07-21 00:35",
+    "beskrivning_i_metadata": "Athens Stone Sculpture Gallery, National Archaeological Museum of Greece, Athens, Greece. Complete indexed photo collection at WorldHistoryPics.com.",
+    "mime": "image/jpeg",
+    "bredd": 3168,
+    "hojd": 4752,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Ancient_Greece_Marble_from_the_Antikythera_Shipwreck_%2828399099692%29.jpg/960px-Ancient_Greece_Marble_from_the_Antikythera_Shipwreck_%2828399099692%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC0",
+    "licensmallar": [
+     "cc-zero"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-antikytheravraket",
+    "title": "Ancient Greece Marble from the Antikythera Shipwreck (28399099692) – Gary Todd from Xinzheng, China (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Ancient_Greece_Marble_from_the_Antikythera_Shipwreck_(28399099692).jpg",
+    "license": "CC0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/antikytheravraket.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC0."
+    },
+    "credit": "Gary Todd from Xinzheng, China / Wikimedia Commons",
+    "license": "CC0",
+    "source": "commons-bild-antikytheravraket"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC0."
+    },
+    "credit": "Gary Todd from Xinzheng, China / Wikimedia Commons",
+    "license": "CC0",
+    "source": "commons-bild-antikytheravraket",
+    "id": "antikytheravraket"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:ShahJiKiDheriStupa.jpg",
+   "kalla": "commons",
+   "handelse": "kanishkas-stupa-peshawar",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "credit: upphovsperson saknas i metadata",
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:ShahJiKiDheriStupa.jpg",
+    "titel": "ShahJiKiDheriStupa",
+    "upphovsperson": "",
+    "credit_rad_i_metadata": "",
+    "datum": "",
+    "beskrivning_i_metadata": "",
+    "mime": "image/jpeg",
+    "bredd": 937,
+    "hojd": 616,
+    "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/7/7c/ShahJiKiDheriStupa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-Art"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-kanishkas-stupa-peshawar",
+    "title": "ShahJiKiDheriStupa (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:ShahJiKiDheriStupa.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/kanishkas-stupa-peshawar.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "TODO: upphovsperson (skriv Okänd fotograf eller Okänd konstnär om filsidan säger det) / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-kanishkas-stupa-peshawar"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "TODO: upphovsperson (skriv Okänd fotograf eller Okänd konstnär om filsidan säger det) / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-kanishkas-stupa-peshawar",
+    "id": "kanishkas-stupa-peshawar"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Gwanggaeto Stele.jpg",
+   "kalla": "commons",
+   "handelse": "gwanggaetostelen",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Gwanggaeto_Stele.jpg",
+    "titel": "Gwanggaeto Stele",
+    "upphovsperson": "Straitgate at English Wikipedia",
+    "credit_rad_i_metadata": "Transferred from en.wikipedia to Commons by Drilnoth using CommonsHelper .",
+    "datum": "31 December 2005 (original upload date)",
+    "beskrivning_i_metadata": "Taken by and permission granted by author, Sept. 2001",
+    "mime": "image/jpeg",
+    "bredd": 430,
+    "hojd": 640,
+    "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Gwanggaeto_Stele.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-user-en"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-gwanggaetostelen",
+    "title": "Gwanggaeto Stele – Straitgate at English Wikipedia (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Gwanggaeto_Stele.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/gwanggaetostelen.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Straitgate at English Wikipedia / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-gwanggaetostelen"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Straitgate at English Wikipedia / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-gwanggaetostelen",
+    "id": "gwanggaetostelen"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Plaguet03.jpg",
+   "kalla": "commons",
+   "handelse": "justinianska-pesten-541",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Plaguet03.jpg",
+    "titel": "Plaguet03",
+    "upphovsperson": "Josse Lieferinxe",
+    "credit_rad_i_metadata": "Unknown source",
+    "datum": "between 1497 and 1499 date QS:P571,+1497-00-00T00:00:00Z/8,P1319,+1497-00-00T00:00:00Z/9,P1326,+1499-00-00T00:00:00Z/9",
+    "beskrivning_i_metadata": "St Sebastian pleading for the life of a gravedigger afflicted with plague during the 7th-century Plague of Pavia.",
+    "mime": "image/jpeg",
+    "bredd": 2436,
+    "hojd": 3248,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Plaguet03.jpg/960px-Plaguet03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-Art"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-justinianska-pesten-541",
+    "title": "Plaguet03 – Josse Lieferinxe (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Plaguet03.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/justinianska-pesten-541.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Josse Lieferinxe / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-justinianska-pesten-541"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Josse Lieferinxe / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-justinianska-pesten-541",
+    "id": "justinianska-pesten-541"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Sapsaphas Madaba.jpg",
+   "kalla": "commons",
+   "handelse": "madabakartan-500-talet",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Sapsaphas_Madaba.jpg",
+    "titel": "Sapsaphas Madaba",
+    "upphovsperson": "No machine-readable author provided. Disdero assumed (based on copyright claims).",
+    "credit_rad_i_metadata": "No machine-readable source provided. Own work assumed (based on copyright claims).",
+    "datum": "27 February 2007 (original upload date)",
+    "beskrivning_i_metadata": "Site(s) of Baptism on Madaba Map; M. Disdero, Madaba 21/02/2007",
+    "mime": "image/jpeg",
+    "bredd": 2560,
+    "hojd": 1920,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Sapsaphas_Madaba.jpg/960px-Sapsaphas_Madaba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 2.5",
+    "licensmallar": [
+     "self|cc-by-sa-2.5"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-madabakartan-500-talet",
+    "title": "Sapsaphas Madaba (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Sapsaphas_Madaba.jpg",
+    "license": "CC BY-SA 2.5",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/madabakartan-500-talet.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 2.5.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 2.5.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 2.5.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 2.5.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 2.5."
+    },
+    "credit": "No machine-readable author provided. Disdero assumed (based on copyright claims). / Wikimedia Commons",
+    "license": "CC BY-SA 2.5",
+    "source": "commons-bild-madabakartan-500-talet"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 2.5.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 2.5.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 2.5.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 2.5.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 2.5."
+    },
+    "credit": "No machine-readable author provided. Disdero assumed (based on copyright claims). / Wikimedia Commons",
+    "license": "CC BY-SA 2.5",
+    "source": "commons-bild-madabakartan-500-talet",
+    "id": "madabakartan-500-talet"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Horyu-ji11s3200.jpg",
+   "kalla": "commons",
+   "handelse": "horyu-ji-byggs-607",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Horyu-ji11s3200.jpg",
+    "titel": "Horyu-ji11s3200",
+    "upphovsperson": "663highland",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2006-10-21",
+    "beskrivning_i_metadata": "Golden Hall and Five-storied Pagoda of Hōryū-ji are Japan's National Treasures. Hōryū-ji is a Buddhist temple in Ikaruga , Nara prefecture , Japan. It was registered as part of the UNESCO World Heritage Site \"Buddhist Monuments in the Hōryū-ji Area\".",
+    "mime": "image/jpeg",
+    "bredd": 3720,
+    "hojd": 2480,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Horyu-ji11s3200.jpg/960px-Horyu-ji11s3200.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-horyu-ji-byggs-607",
+    "title": "Horyu-ji11s3200 – 663highland (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Horyu-ji11s3200.jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/horyu-ji-byggs-607.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "663highland / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-horyu-ji-byggs-607"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "663highland / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-horyu-ji-byggs-607",
+    "id": "horyu-ji-byggs-607"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Naiku 04.jpg",
+   "kalla": "commons",
+   "handelse": "ise-helgedomen-byggs-om",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Naiku_04.jpg",
+    "titel": "Naiku 04",
+    "upphovsperson": "N yotarou",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2008-04",
+    "beskrivning_i_metadata": "Kōtai-jingū (Naikū) in Ise city, Mie prefecture, Japan.",
+    "mime": "image/jpeg",
+    "bredd": 3000,
+    "hojd": 2000,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Naiku_04.jpg/960px-Naiku_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-ise-helgedomen-byggs-om",
+    "title": "Naiku 04 – N yotarou (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Naiku_04.jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/ise-helgedomen-byggs-om.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "N yotarou / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-ise-helgedomen-byggs-om"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "N yotarou / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-ise-helgedomen-byggs-om",
+    "id": "ise-helgedomen-byggs-om"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Paharpur Buddhist Bihar.jpg",
+   "kalla": "commons",
+   "handelse": "somapura-mahavihara",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Paharpur_Buddhist_Bihar.jpg",
+    "titel": "Paharpur Buddhist Bihar",
+    "upphovsperson": "Abdulmominbd",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2019-02-15 15:58:13",
+    "beskrivning_i_metadata": "This is a photo of a monument in Bangladesh identified by the ID",
+    "mime": "image/jpeg",
+    "bredd": 4182,
+    "hojd": 2708,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Paharpur_Buddhist_Bihar.jpg/960px-Paharpur_Buddhist_Bihar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-somapura-mahavihara",
+    "title": "Paharpur Buddhist Bihar – Abdulmominbd (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Paharpur_Buddhist_Bihar.jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/somapura-mahavihara.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Abdulmominbd / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-somapura-mahavihara"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Abdulmominbd / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-somapura-mahavihara",
+    "id": "somapura-mahavihara"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Bimaristan Argun 03.jpg",
+   "kalla": "commons",
+   "handelse": "bimaristan-i-bagdad-805",
+   "status": "klar",
+   "skal": [
+    "GFDL anges också (dubbellicens)"
+   ],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Bimaristan_Argun_03.jpg",
+    "titel": "Bimaristan Argun 03",
+    "upphovsperson": "Bernard Gagnon",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2010-04-04",
+    "beskrivning_i_metadata": "Courtyard of Bimaristan Argun, Aleppo, Syria",
+    "mime": "image/jpeg",
+    "bredd": 3456,
+    "hojd": 2592,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Bimaristan_Argun_03.jpg/960px-Bimaristan_Argun_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0",
+    "licensmallar": [
+     "self|GFDL",
+     "self|cc-by-sa-3.0,2.5,2.0,1.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-bimaristan-i-bagdad-805",
+    "title": "Bimaristan Argun 03 – Bernard Gagnon (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Bimaristan_Argun_03.jpg",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-29",
+    "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-29): {{self|GFDL}}, {{self|cc-by-sa-3.0,2.5,2.0,1.0}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0."
+   },
+   "image": {
+    "file": "images/events/bimaristan-i-bagdad-805.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Bernard Gagnon / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-bimaristan-i-bagdad-805"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Bernard Gagnon / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-bimaristan-i-bagdad-805",
+    "id": "bimaristan-i-bagdad-805"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Bronze mirror with cosmological decoration from the Belitung shipwreck, ArtScience Museum, Singapore - 20110618.jpg",
+   "kalla": "commons",
+   "handelse": "belitungvraket",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "credit: upphovsperson saknas i metadata",
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Bronze_mirror_with_cosmological_decoration_from_the_Belitung_shipwreck,_ArtScience_Museum,_Singapore_-_20110618.jpg",
+    "titel": "Bronze mirror with cosmological decoration from the Belitung shipwreck, ArtScience Museum, Singapore - 20110618",
+    "upphovsperson": "Unknown author Unknown author .",
+    "credit_rad_i_metadata": "Photographed by Jacklee on 18 June 2011, 19:13.",
+    "datum": "759 ( Tang Dynasty ).",
+    "beskrivning_i_metadata": "Part of the collection of artifacts from the Belitung shipwreck owned by the Sentosa Leisure Group and the Government of Singapore , photographed while displayed at an exhibition called Shipwrecked: Tang Treasures and Monsoon Winds at the ArtScience Museum , Marina Bay Sands , Singapore , from 19 February 2011 to 31 July 2011.",
+    "mime": "image/jpeg",
+    "bredd": 3872,
+    "hojd": 2592,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Bronze_mirror_with_cosmological_decoration_from_the_Belitung_shipwreck%2C_ArtScience_Museum%2C_Singapore_-_20110618.jpg/960px-Bronze_mirror_with_cosmological_decoration_from_the_Belitung_shipwreck%2C_ArtScience_Museum%2C_Singapore_-_20110618.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0",
+    "licensmallar": [
+     "self|cc-by-sa-3.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-belitungvraket",
+    "title": "Bronze mirror with cosmological decoration from the Belitung shipwreck, ArtScience Museum, Singapore - 20110618 – Unknown author Unknown author . (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Bronze_mirror_with_cosmological_decoration_from_the_Belitung_shipwreck,_ArtScience_Museum,_Singapore_-_20110618.jpg",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/belitungvraket.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "TODO: upphovsperson (skriv Okänd fotograf eller Okänd konstnär om filsidan säger det) / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-belitungvraket"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "TODO: upphovsperson (skriv Okänd fotograf eller Okänd konstnär om filsidan säger det) / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-belitungvraket",
+    "id": "belitungvraket"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:0121521 Chaturbhuj Temple, Gwalior Fort, Madhya Pradesh 71.jpg",
+   "kalla": "commons",
+   "handelse": "noll-i-chaturbhuj-templet-i-gwalior-876",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:0121521_Chaturbhuj_Temple,_Gwalior_Fort,_Madhya_Pradesh_71.jpg",
+    "titel": "0121521 Chaturbhuj Temple, Gwalior Fort, Madhya Pradesh 71",
+    "upphovsperson": "Ms Sarah Welch",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2021-12-15 12:52:26",
+    "beskrivning_i_metadata": "The Chaturbhuj Temple of Gwalior is a Hindu temple dedicated to Vishnu excavated in a rock face in the Gwalior Fort, Madhya Pradesh, India. The temple is famous for the earliest known inscription in the world that uses the symbol \"0\" to mean zero (see, Georges Ifrah, The Universal History of Numbers: From Prehistory to the Invention of the Computer). The inscription states, among other things, that the community planted a garden of 187 hastas by 270 hastas (1 hasta = 1.5 feet), that the garden yielded 50 garlands for the temple everyday. The last digits of 270 and 50 are \"O\" shaped. While Indian and non-Indian texts mention zero much earlier, this temple has the earliest known epigraphical evidence inscribed in stone that already knows and uses the concept of zero. This rock-cut temple has several inscriptions. One above the sanctum doorway is in classical prashasti style and states that this monolithic temple was carved into a wall of Gopagiri (Gwalior fort) in the 9th century CE. Another inscription is longer and mentions Bhoja, then proceeds to explain how the temple and local community plans to ensure daily services. The Chaturbhuj temple is a Nagara-style temple. Its artwork was muitilated and its sikhara (spire) was torn down during Sultanate-era invasions sometime after the 13th century. After Gwalior returned to being a princely state and Hindu rule during the colonial era, the ruins were cleaned up, the sikhara was restored with new material. On the outer walls of the temple, various small reliefs panels of various Vishnu avatar and Lakshmi related artwork are present. The site also has Shiva and Shakti related iconography.",
+    "mime": "image/jpeg",
+    "bredd": 960,
+    "hojd": 1280,
+    "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/5/59/0121521_Chaturbhuj_Temple%2C_Gwalior_Fort%2C_Madhya_Pradesh_71.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licens_api": "CC0",
+    "licensmallar": [
+     "self|cc-zero"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-noll-i-chaturbhuj-templet-i-gwalior-876",
+    "title": "0121521 Chaturbhuj Temple, Gwalior Fort, Madhya Pradesh 71 – Ms Sarah Welch (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:0121521_Chaturbhuj_Temple,_Gwalior_Fort,_Madhya_Pradesh_71.jpg",
+    "license": "CC0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/noll-i-chaturbhuj-templet-i-gwalior-876.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC0."
+    },
+    "credit": "Ms Sarah Welch / Wikimedia Commons",
+    "license": "CC0",
+    "source": "commons-bild-noll-i-chaturbhuj-templet-i-gwalior-876"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC0."
+    },
+    "credit": "Ms Sarah Welch / Wikimedia Commons",
+    "license": "CC0",
+    "source": "commons-bild-noll-i-chaturbhuj-templet-i-gwalior-876",
+    "id": "noll-i-chaturbhuj-templet-i-gwalior-876"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:LivingAbalone.JPG",
+   "kalla": "commons",
+   "handelse": "fiskkrokar-av-snackskal-i-new-south-wales",
+   "status": "klar",
+   "skal": [
+    "GFDL anges också (dubbellicens)"
+   ],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:LivingAbalone.JPG",
+    "titel": "LivingAbalone",
+    "upphovsperson": "Sharktopus",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2011-02-27",
+    "beskrivning_i_metadata": "Living abalone showing epipodium and tentacles, in display tank at Ty Warner Sea Center on Stearns Wharf , Santa Barbara, California.",
+    "mime": "image/jpeg",
+    "bredd": 2592,
+    "hojd": 1936,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/LivingAbalone.JPG/960px-LivingAbalone.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0",
+    "licensmallar": [
+     "self|cc-by-sa-3.0",
+     "self|GFDL"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-fiskkrokar-av-snackskal-i-new-south-wales",
+    "title": "LivingAbalone – Sharktopus (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:LivingAbalone.JPG",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-29",
+    "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-29): {{self|cc-by-sa-3.0}}, {{self|GFDL}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0."
+   },
+   "image": {
+    "file": "images/events/fiskkrokar-av-snackskal-i-new-south-wales.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Sharktopus / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-fiskkrokar-av-snackskal-i-new-south-wales"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Sharktopus / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-fiskkrokar-av-snackskal-i-new-south-wales",
+    "id": "fiskkrokar-av-snackskal-i-new-south-wales"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:2016 Busola.JPG",
+   "kalla": "commons",
+   "handelse": "shen-kuo-magnetkompassen",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:2016_Busola.JPG",
+    "titel": "2016 Busola",
+    "upphovsperson": "Jacek Halicki",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2016-04-10 13:59:39",
+    "beskrivning_i_metadata": "Compass with sighting",
+    "mime": "image/jpeg",
+    "bredd": 2513,
+    "hojd": 2262,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/2016_Busola.JPG/960px-2016_Busola.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-shen-kuo-magnetkompassen",
+    "title": "2016 Busola – Jacek Halicki (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:2016_Busola.JPG",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/shen-kuo-magnetkompassen.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Jacek Halicki / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-shen-kuo-magnetkompassen"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Jacek Halicki / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-shen-kuo-magnetkompassen",
+    "id": "shen-kuo-magnetkompassen"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Chinampas.jpg",
+   "kalla": "commons",
+   "handelse": "chinampas-i-mexikodalen",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Chinampas.jpg",
+    "titel": "Chinampas",
+    "upphovsperson": "Karl Weule, †1926",
+    "credit_rad_i_metadata": "Karl Weule, Leitfaden der Voelkerkunde, Leipzig 1912",
+    "datum": "1912",
+    "beskrivning_i_metadata": "Boot in den Chinampas",
+    "mime": "image/jpeg",
+    "bredd": 1520,
+    "hojd": 1067,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Chinampas.jpg/960px-Chinampas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-old"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-chinampas-i-mexikodalen",
+    "title": "Chinampas – Karl Weule, †1926 (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Chinampas.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/chinampas-i-mexikodalen.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Karl Weule, †1926 / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-chinampas-i-mexikodalen"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Karl Weule, †1926 / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-chinampas-i-mexikodalen",
+    "id": "chinampas-i-mexikodalen"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Pulemelei Mound (1).jpg",
+   "kalla": "commons",
+   "handelse": "pulemelei",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Pulemelei_Mound_(1).jpg",
+    "titel": "Pulemelei Mound (1)",
+    "upphovsperson": "Виктор Пинчук",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2019-02-22 11:25:47",
+    "beskrivning_i_metadata": "Photo from book Pinchuk V. \"Two months of wanderings and 14 days of unfreedom\", p. 102, ISBN 978-5-9909912-5-5",
+    "mime": "image/jpeg",
+    "bredd": 901,
+    "hojd": 676,
+    "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Pulemelei_Mound_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-pulemelei",
+    "title": "Pulemelei Mound (1) – Виктор Пинчук (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Pulemelei_Mound_(1).jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/pulemelei.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Виктор Пинчук / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-pulemelei"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Виктор Пинчук / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-pulemelei",
+    "id": "pulemelei"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Alhambra Generalife 7.jpg",
+   "kalla": "commons",
+   "handelse": "alhambra-borjar-byggas-1238",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Alhambra_Generalife_7.jpg",
+    "titel": "Alhambra Generalife 7",
+    "upphovsperson": "Eva L",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2013-06-13 17:33:17",
+    "beskrivning_i_metadata": "Alhambra y Generalife _UNIQcd63d1f3db5e4987-ref-00000021-QINU_",
+    "mime": "image/jpeg",
+    "bredd": 2816,
+    "hojd": 2112,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Alhambra_Generalife_7.jpg/960px-Alhambra_Generalife_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0 es",
+    "licensmallar": [
+     "self|cc-by-sa-3.0-es"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-alhambra-borjar-byggas-1238",
+    "title": "Alhambra Generalife 7 – Eva L (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Alhambra_Generalife_7.jpg",
+    "license": "CC BY-SA 3.0 ES",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/alhambra-borjar-byggas-1238.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0 ES.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0 ES.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0 ES.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0 ES.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0 ES."
+    },
+    "credit": "Eva L / Wikimedia Commons",
+    "license": "CC BY-SA 3.0 ES",
+    "source": "commons-bild-alhambra-borjar-byggas-1238"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0 ES.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0 ES.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0 ES.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0 ES.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0 ES."
+    },
+    "credit": "Eva L / Wikimedia Commons",
+    "license": "CC BY-SA 3.0 ES",
+    "source": "commons-bild-alhambra-borjar-byggas-1238",
+    "id": "alhambra-borjar-byggas-1238"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Rinjani mount.jpg",
+   "kalla": "commons",
+   "handelse": "samalas-utbrottet-1257",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Rinjani_mount.jpg",
+    "titel": "Rinjani mount",
+    "upphovsperson": "Dhmlombok",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2016-06-02 14:13:44",
+    "beskrivning_i_metadata": "Taman nasional gunung Rinjani memiliki beragam pesona keindahan alam, salah satunya adalah panorama danau segara anak dengan gunung kecil ditengah tengahnya yang masih aktif.",
+    "mime": "image/jpeg",
+    "bredd": 3672,
+    "hojd": 2448,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Rinjani_mount.jpg/960px-Rinjani_mount.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-samalas-utbrottet-1257",
+    "title": "Rinjani mount – Dhmlombok (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Rinjani_mount.jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/samalas-utbrottet-1257.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Dhmlombok / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-samalas-utbrottet-1257"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Dhmlombok / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-samalas-utbrottet-1257",
+    "id": "samalas-utbrottet-1257"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Maraga observatory.jpg",
+   "kalla": "commons",
+   "handelse": "observatoriet-i-maragheh",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Maraga_observatory.jpg",
+    "titel": "Maraga observatory",
+    "upphovsperson": "ایوب فارابی اصل",
+    "credit_rad_i_metadata": "https://web.archive.org/web/20161021102250/http://www.panoramio.com/photo/58601653",
+    "datum": "2011-09-23",
+    "beskrivning_i_metadata": "The rest of Maragheh observatory",
+    "mime": "image/jpeg",
+    "bredd": 1514,
+    "hojd": 993,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Maraga_observatory.jpg/960px-Maraga_observatory.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0",
+    "licensmallar": [
+     "cc-by-sa-3.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-observatoriet-i-maragheh",
+    "title": "Maraga observatory – ایوب فارابی اصل (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Maraga_observatory.jpg",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/observatoriet-i-maragheh.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "ایوب فارابی اصل / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-observatoriet-i-maragheh"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "ایوب فارابی اصل / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-observatoriet-i-maragheh",
+    "id": "observatoriet-i-maragheh"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:15465-Dengfeng (49067779183).jpg",
+   "kalla": "commons",
+   "handelse": "gaocheng-observatoriet-1276",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:15465-Dengfeng_(49067779183).jpg",
+    "titel": "15465-Dengfeng (49067779183)",
+    "upphovsperson": "xiquinhosilva",
+    "credit_rad_i_metadata": "15465-Dengfeng",
+    "datum": "2019-06-08 13:54",
+    "beskrivning_i_metadata": "Dengfeng is a county-level city of Henan Province, South Central China, it is under the administration of the prefecture-level city of Zhengzhou. In ancient times, it was known as Yangcheng.",
+    "mime": "image/jpeg",
+    "bredd": 3000,
+    "hojd": 1805,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/15465-Dengfeng_%2849067779183%29.jpg/960px-15465-Dengfeng_%2849067779183%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY 2.0",
+    "licensmallar": [
+     "cc-by-2.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-gaocheng-observatoriet-1276",
+    "title": "15465-Dengfeng (49067779183) – xiquinhosilva (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:15465-Dengfeng_(49067779183).jpg",
+    "license": "CC BY 2.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/gaocheng-observatoriet-1276.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 2.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 2.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 2.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 2.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 2.0."
+    },
+    "credit": "xiquinhosilva / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "source": "commons-bild-gaocheng-observatoriet-1276"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 2.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 2.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 2.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 2.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 2.0."
+    },
+    "credit": "xiquinhosilva / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "source": "commons-bild-gaocheng-observatoriet-1276",
+    "id": "gaocheng-observatoriet-1276"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Glasses black.jpg",
+   "kalla": "commons",
+   "handelse": "glasogon-i-italien-omkring-1290",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Glasses_black.jpg",
+    "titel": "Glasses black",
+    "upphovsperson": "عدنان حليم",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2016-09-24 15:26:29",
+    "beskrivning_i_metadata": "نظارات",
+    "mime": "image/jpeg",
+    "bredd": 2054,
+    "hojd": 1496,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Glasses_black.jpg/960px-Glasses_black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-glasogon-i-italien-omkring-1290",
+    "title": "Glasses black – عدنان حليم (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Glasses_black.jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/glasogon-i-italien-omkring-1290.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "عدنان حليم / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-glasogon-i-italien-omkring-1290"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "عدنان حليم / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-glasogon-i-italien-omkring-1290",
+    "id": "glasogon-i-italien-omkring-1290"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:MS Arabe 2291 تحفة النظار في غرائب الأمصار وعجائب الأسفار (cropped).jpg",
+   "kalla": "commons",
+   "handelse": "ibn-battuta-i-taghaza-1352",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:MS_Arabe_2291_%D8%AA%D8%AD%D9%81%D8%A9_%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D8%B1_%D9%81%D9%8A_%D8%BA%D8%B1%D8%A7%D8%A6%D8%A8_%D8%A7%D9%84%D8%A3%D9%85%D8%B5%D8%A7%D8%B1_%D9%88%D8%B9%D8%AC%D8%A7%D8%A6%D8%A8_%D8%A7%D9%84%D8%A3%D8%B3%D9%81%D8%A7%D8%B1_(cropped).jpg",
+    "titel": "MS Arabe 2291 تحفة النظار في غرائب الأمصار وعجائب الأسفار (cropped)",
+    "upphovsperson": "أبو عبد الله محمد بن جزي ابن بطوطة",
+    "credit_rad_i_metadata": "https://gallica.bnf.fr/ark:/12148/btv1b52521475z/f8.item",
+    "datum": "1356",
+    "beskrivning_i_metadata": "opening page of MS Arabe 2291 the second volume of what is believed to be the manuscript copy of تحفة النظار في غرائب الأمصار وعجائب الأسفار of Ibn Battuta",
+    "mime": "image/jpeg",
+    "bredd": 2552,
+    "hojd": 3857,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/MS_Arabe_2291_%D8%AA%D8%AD%D9%81%D8%A9_%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D8%B1_%D9%81%D9%8A_%D8%BA%D8%B1%D8%A7%D8%A6%D8%A8_%D8%A7%D9%84%D8%A3%D9%85%D8%B5%D8%A7%D8%B1_%D9%88%D8%B9%D8%AC%D8%A7%D8%A6%D8%A8_%D8%A7%D9%84%D8%A3%D8%B3%D9%81%D8%A7%D8%B1_%28cropped%29.jpg/960px-MS_Arabe_2291_%D8%AA%D8%AD%D9%81%D8%A9_%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D8%B1_%D9%81%D9%8A_%D8%BA%D8%B1%D8%A7%D8%A6%D8%A8_%D8%A7%D9%84%D8%A3%D9%85%D8%B5%D8%A7%D8%B1_%D9%88%D8%B9%D8%AC%D8%A7%D8%A6%D8%A8_%D8%A7%D9%84%D8%A3%D8%B3%D9%81%D8%A7%D8%B1_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-old-70"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-ibn-battuta-i-taghaza-1352",
+    "title": "MS Arabe 2291 تحفة النظار في غرائب الأمصار وعجائب الأسفار (cropped) – أبو عبد الله محمد بن جزي ابن بطوطة (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:MS_Arabe_2291_%D8%AA%D8%AD%D9%81%D8%A9_%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D8%B1_%D9%81%D9%8A_%D8%BA%D8%B1%D8%A7%D8%A6%D8%A8_%D8%A7%D9%84%D8%A3%D9%85%D8%B5%D8%A7%D8%B1_%D9%88%D8%B9%D8%AC%D8%A7%D8%A6%D8%A8_%D8%A7%D9%84%D8%A3%D8%B3%D9%81%D8%A7%D8%B1_(cropped).jpg",
+    "license": "Public domain",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/ibn-battuta-i-taghaza-1352.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "أبو عبد الله محمد بن جزي ابن بطوطة / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-ibn-battuta-i-taghaza-1352"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "أبو عبد الله محمد بن جزي ابن بطوطة / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-ibn-battuta-i-taghaza-1352",
+    "id": "ibn-battuta-i-taghaza-1352"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Charles bridge and the Castle.jpg",
+   "kalla": "commons",
+   "handelse": "karlsbron-borjar-byggas",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Charles_bridge_and_the_Castle.jpg",
+    "titel": "Charles bridge and the Castle",
+    "upphovsperson": "Nakl. pohlednic Z. Broz, Praha",
+    "credit_rad_i_metadata": "Ebay.com",
+    "datum": "2013-08-31 21:08:14",
+    "beskrivning_i_metadata": "Charles Bridge and Prague Castle in the mid-1930s. Contemporary postcard.",
+    "mime": "image/jpeg",
+    "bredd": 1200,
+    "hojd": 758,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Charles_bridge_and_the_Castle.jpg/960px-Charles_bridge_and_the_Castle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-old-70"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-karlsbron-borjar-byggas",
+    "title": "Charles bridge and the Castle – Nakl. pohlednic Z. Broz, Praha (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Charles_bridge_and_the_Castle.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/karlsbron-borjar-byggas.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Nakl. pohlednic Z. Broz, Praha / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-karlsbron-borjar-byggas"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Nakl. pohlednic Z. Broz, Praha / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-karlsbron-borjar-byggas",
+    "id": "karlsbron-borjar-byggas"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Cattedrale di Santa Maria del Fiore – Il Duomo di Firenze.jpg",
+   "kalla": "commons",
+   "handelse": "brunelleschis-kupol",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg",
+    "titel": "Cattedrale di Santa Maria del Fiore – Il Duomo di Firenze",
+    "upphovsperson": "Gary Campbell-Hall",
+    "credit_rad_i_metadata": "https://www.flickr.com/photos/garyullah/21208048669/",
+    "datum": "2015-09-09 16:59:21",
+    "beskrivning_i_metadata": "Il Duomo di Firenze",
+    "mime": "image/jpeg",
+    "bredd": 3872,
+    "hojd": 2592,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg/960px-Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY 2.0",
+    "licensmallar": [
+     "cc-by-2.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-brunelleschis-kupol",
+    "title": "Cattedrale di Santa Maria del Fiore – Il Duomo di Firenze – Gary Campbell-Hall (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg",
+    "license": "CC BY 2.0",
+    "checked": "2026-12-29"
+   },
+   "image": {
+    "file": "images/events/brunelleschis-kupol.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 2.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 2.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 2.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 2.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 2.0."
+    },
+    "credit": "Gary Campbell-Hall / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "source": "commons-bild-brunelleschis-kupol"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 2.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 2.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 2.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 2.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 2.0."
+    },
+    "credit": "Gary Campbell-Hall / Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "source": "commons-bild-brunelleschis-kupol",
+    "id": "brunelleschis-kupol"
+   },
+   "webp": null
+  }
+ ]
+}
