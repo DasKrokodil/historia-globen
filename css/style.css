@@ -7528,3 +7528,53 @@ dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object
 .app:not(.touring):not(.focusing):not(.duk) .masthead :is(.segment-note:not(:empty), .prova-note.prova-tyst .prova-figur-info:not([hidden])) {
   width: fit-content; border-radius: 4px; background: color-mix(in srgb, var(--night) 80%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--night) 80%, transparent); /* skuggan breddar plattan utan att flytta något */
 }
+
+/* ===== Telefonen i ämnesläget: högst fyra lager över klotet (#5554, js/ui/mobil-lager.js). Sidhuvudet, en rad (ämne, Spela, Mer), Visste du? och tidsaxeln. ===== */
+.amnen-spela-mer, #menu-vasen, .detail-figur-not { display: none; }
+.amnen-mer { display: contents; }
+@media (max-width: 760px) and (min-height: 481px) {
+  /* Figurnoten och listan över väsen står i figurens kort och i Meny i stället för under årtalet */
+  body.prova-amnen .prova-note .prova-figur-stilla, body.prova-amnen #vasen-lista-knapp { display: none; }
+  body.prova-amnen #menu-vasen { display: flex; }
+  body.prova-amnen #menu-vasen[hidden] { display: none; }
+  body.prova-amnen .detail-figur-not { display: block; margin: 2px 0 6px; font: 400 var(--fs-1, 12px)/1.35 var(--f-body); opacity: .85; }
+
+  /* Ämnesraden: ämnet (får radbrytas), kryss, Spela och Mer på en rad */
+  body.mobil-amne .amne-rad > .amne-hel { align-self: stretch; pointer-events: none; }
+  body.mobil-amne .amne-hel > * { pointer-events: auto; }
+  body.mobil-amne .amne-hel .amne-knapp { flex: 0 1 auto; min-width: 0; padding: 4px 12px; font-size: 14px; line-height: 1.2; text-wrap: balance; }
+  body.mobil-amne .amne-hel .amne-klar { flex: none; }
+  .amne-hel .amnen-spela { flex: none; flex-wrap: nowrap; gap: 6px; margin: 0 0 0 auto; padding: 0; max-width: none; background: none; border: 0; }
+  .amne-hel .amnen-spela-knapp { max-width: 108px; padding: 3px 10px; font-size: 13px; line-height: 1.15; text-wrap: balance; background: var(--night-2); }
+  .amne-hel .amnen-spela :is(.amnen-spela-rad, .amnen-spela-tips) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body.mobil-amne:has(#detail:not([hidden]), #religion-pop:not([hidden]), .empire-area-pop:not([hidden])) .amne-hel .amnen-spela { display: none; }
+  /* Medan det spelas säger Följ-raden under årtalet vilket ämne det är, och har Lämna Följ: ämnesraden viker */
+  body.mobil-amne:has(.amnen-spela.spelar-nu) .amne-rad { display: none; }
+
+  /* Följ-raden under uppspelning: knapparna på en rad, Föregående och Nästa som pilar (namnet finns i aria-label) */
+  body.mobil-amne .amnen-spela.spelar-nu { gap: 6px; padding-right: 4px; }
+  body.mobil-amne .amnen-spela.spelar-nu :is(.amnen-spela-knapp, .chip-btn) { padding: 0 10px; }
+  body.mobil-amne .amnen-spela :is(.amnen-spela-fore, .amnen-spela-nasta) { font-size: 0; min-width: 44px; }
+  body.mobil-amne .amnen-spela :is(.amnen-spela-fore, .amnen-spela-nasta)::before { content: '\2039'; font-size: 24px; line-height: 1; }
+  body.mobil-amne .amnen-spela .amnen-spela-nasta::before { content: '\203A'; }
+  body.mobil-amne .amnen-spela.spelar-nu .amnen-spela-rad { padding: 0 6px 2px; }
+
+  /* Mer: Från början och Länder och landskap här. Fälls upp från ämnesraden, ned från Följ-raden */
+  body.mobil-amne .amnen-spela-mer { display: inline-block; flex: none; min-height: 44px; min-width: 44px; padding: 0 10px; background: var(--night-2); }
+  body.mobil-amne .amnen-spela-mer[aria-expanded="true"] { border-color: var(--brass); color: var(--brass-light); }
+  body.mobil-amne .amnen-mer { display: none; }
+  body.mobil-amne .amnen-spela.mer-oppen .amnen-mer { display: flex; flex-direction: column; align-items: stretch; gap: 6px; position: absolute; top: calc(100% + 6px); right: 0; z-index: var(--z-meny); box-sizing: border-box; width: max-content; min-width: 180px; max-width: min(280px, calc(100vw - 32px)); padding: 8px; background: var(--night-2); border: 1px solid var(--brass-deep); border-radius: var(--r); }
+  body.mobil-amne .amne-hel .amnen-spela.mer-oppen .amnen-mer { top: auto; bottom: calc(100% + 6px); }
+  body.mobil-amne .amnen-mer .places-here:not([hidden]) { display: block; position: static; max-width: 100%; max-height: 30dvh; overflow-y: auto; padding: 0; background: none; }
+  body.mobil-amne .amnen-mer .places-here-toggle { min-height: 44px; border-radius: var(--r); }
+  body.mobil-amne .amnen-mer .places-here-list { flex-wrap: wrap; margin-top: 6px; overflow: visible; }
+
+  /* Beskrivningen står i ämnesarket (tryck på ämnet) och antalet nära året behövs inte hela tiden: kvar för skärmläsare.
+     Finns inget nära året syns raden och Gå till närmaste som förut */
+  body.mobil-amne .amne-status:not(:has(.amne-narmaste:not([hidden]))) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body.mobil-amne .amne-status .amne-beskr { display: none; }
+
+  /* Händelseetiketterna syns en kort stund när året ändras, sedan står klotet fritt */
+  body.mobil-amne #labels .glabel { transition: opacity .3s; }
+  body.mobil-amne:not(.etikett-nu) #labels .glabel:not(.glabel-hover):not(:focus-visible) { opacity: 0 !important; pointer-events: none; }
+}
