@@ -58,10 +58,11 @@ def kontrollera_post(post):
     return fel
 
 
-def kod_om(inn, ut):
-    """Mono-mp3, 24 kHz, 48 kbit/s, högst MAX_SEK sekunder. Returnerar fel som text, annars None."""
+def kod_om(inn, ut, fore=()):
+    """Mono-mp3, 24 kHz, 48 kbit/s, högst MAX_SEK sekunder (bildspåret i en video tas bort). `fore` är ffmpeg-val före -i,
+    till exempel -user_agent när inn är en adress. Returnerar fel som text, annars None."""
     ut.parent.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(inn), '-t', str(MAX_SEK), '-ac', '1', '-ar', '24000',
+    r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *fore, '-i', str(inn), '-t', str(MAX_SEK), '-vn', '-ac', '1', '-ar', '24000',
                         '-c:a', 'libmp3lame', '-b:a', '48k', str(ut)], capture_output=True, text=True)
     if r.returncode != 0 or not ut.is_file():
         return f'ffmpeg misslyckades: {r.stderr.strip()[:200]}'
