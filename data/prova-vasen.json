@@ -99,7 +99,23 @@
           "title": "Näcken, Institutet för språk och folkminnen",
           "url": "https://www.isof.se/folkminnen/kunskapsbanker-och-webbutstallningar/kunskapsbanker-folkminnen/lar-dig-mer-om-vasen-i-folktron/vasengalleriet/nacken"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/nokken-kittelsen-1904.webp",
+        "width": 960,
+        "height": 641,
+        "caption": {
+          "sv": "Nøkken, Näckens norska motsvarighet, i en tjärn. Theodor Kittelsen, 1904.",
+          "en": "Nøkken, Näcken’s Norwegian counterpart, in a forest pool. Theodor Kittelsen, 1904.",
+          "de": "Nøkken, das norwegische Gegenstück zum Näcken, in einem Waldsee. Theodor Kittelsen, 1904.",
+          "es": "Nøkken, el equivalente noruego de Näcken, en una laguna del bosque. Theodor Kittelsen, 1904.",
+          "fr": "Nøkken, l’équivalent norvégien de Näcken, dans un étang de forêt. Theodor Kittelsen, 1904."
+        },
+        "credit": "Theodor Kittelsen / Nasjonalmuseet, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Kittelsen_-_N%C3%B8kken_(Nasjonalmuseet)2.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "tomten",
@@ -220,7 +236,23 @@
           "title": "Manjū netsuke, Ashmolean Museum",
           "url": "https://jameelcentre.ashmolean.org/collection/6980/15260/0/16189"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/kappa-suushi-1737.webp",
+        "width": 540,
+        "height": 380,
+        "caption": {
+          "sv": "Kappa i den japanska bildrullen Hyakkai zukan. Sawaki Suushi, 1737. Här syns ingen sköld.",
+          "en": "A kappa in the Japanese picture scroll Hyakkai Zukan. Sawaki Suushi, 1737. No shell can be seen here.",
+          "de": "Ein Kappa in der japanischen Bildrolle Hyakkai Zukan. Sawaki Suushi, 1737. Ein Panzer ist hier nicht zu sehen.",
+          "es": "Un kappa en el rollo ilustrado japonés Hyakkai Zukan. Sawaki Suushi, 1737. Aquí no se ve ningún caparazón.",
+          "fr": "Un kappa dans le rouleau illustré japonais Hyakkai Zukan. Sawaki Suushi, 1737. On ne voit pas de carapace ici."
+        },
+        "credit": "Sawaki Suushi, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Suushi_Kappa.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "ananse",
@@ -428,7 +460,23 @@
           "title": "Mara, Isof",
           "url": "https://www.isof.se/folkminnen/kunskapsbanker-och-webbutstallningar/kunskapsbanker-folkminnen/lar-dig-mer-om-vasen-i-folktron/vasengalleriet/mara"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/nattmaran-fussli-1790.webp",
+        "width": 764,
+        "height": 960,
+        "caption": {
+          "sv": "Mardrömmen. Johann Heinrich Füssli, 1790–1791. Konstnärens egen tolkning, inte den svenska folktrons mara.",
+          "en": "The Nightmare. Henry Fuseli, 1790–1791. The artist’s own interpretation, not the mara of Swedish folklore.",
+          "de": "Nachtmahr. Johann Heinrich Füssli, 1790–1791. Eine eigene Deutung des Künstlers, nicht die Mara des schwedischen Volksglaubens.",
+          "es": "La pesadilla. Johann Heinrich Füssli, 1790–1791. Interpretación propia del artista, no la mara del folclore sueco.",
+          "fr": "Le Cauchemar. Johann Heinrich Füssli, 1790–1791. Une interprétation personnelle de l’artiste, pas la mara du folklore suédois."
+        },
+        "credit": "Johann Heinrich Füssli / Goethehaus Frankfurt, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Nightmare_(1790-1791)_-_Johann_Heinrich_F%C3%BCssli.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "leprechaun",
@@ -494,7 +542,23 @@
           "title": "Minotauros, Theoi Greek Mythology",
           "url": "https://www.theoi.com/Ther/Minotauros.html"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/minotauros-paseas-520fkr.webp",
+        "width": 960,
+        "height": 918,
+        "caption": {
+          "sv": "Theseus och Minotauros. Målat fat av Paseas, 520–510 f.Kr.",
+          "en": "Theseus and the Minotaur. Painted plate by Paseas, 520–510 BC.",
+          "de": "Theseus und der Minotauros. Bemalter Teller von Paseas, 520–510 v. Chr.",
+          "es": "Teseo y el Minotauro. Plato pintado por Paseas, 520–510 a. C.",
+          "fr": "Thésée et le Minotaure. Assiette peinte par Paséas, 520–510 av. J.-C."
+        },
+        "credit": "Paseas / Louvren G 67, foto: Bibi Saint-Pol, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Theseus_Minotauros_Louvre_G67.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "ammut",
@@ -598,7 +662,23 @@
           "title": "kraken, Store norske leksikon",
           "url": "https://snl.no/kraken"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/kraken-montfort-1801.webp",
+        "width": 595,
+        "height": 960,
+        "caption": {
+          "sv": "Den kolossala bläckfisken. Pierre Denys de Montfort, 1801, efter berättelser från franska sjömän.",
+          "en": "The colossal octopus. Pierre Denys de Montfort, 1801, after stories told by French sailors.",
+          "de": "Der kolossale Krake. Pierre Denys de Montfort, 1801, nach Berichten französischer Seeleute.",
+          "es": "El pulpo colosal. Pierre Denys de Montfort, 1801, según relatos de marineros franceses.",
+          "fr": "Le poulpe colossal. Pierre Denys de Montfort, 1801, d’après des récits de marins français."
+        },
+        "credit": "Pierre Denys de Montfort och Étienne Claude Voysard, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Le_Poulpe_Colossal.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "yeti",
@@ -676,6 +756,22 @@
       "note": {
         "sv": "Festen med odjuret är en levande tradition i Tarascon. Den hålls varje år sedan 1946. Unesco anger att traditionen med processionsjättar och drakar i Belgien och Frankrike utropades 2005 och fördes in på den representativa listan 2008. Tarascon är en av de nämnda städerna; Unescos sida nämner inte Tarasque vid namn.",
         "en": "The festival with the monster is a living tradition in Tarascon. It has been held every year since 1946. UNESCO states that the tradition of processional giants and dragons in Belgium and France was proclaimed in 2005 and inscribed on the Representative List in 2008. Tarascon is one of the towns named; UNESCO’s page does not mention the Tarasque by name."
+      },
+      "picture": {
+        "file": "images/vasen/tarasque-marta-1400-talet.webp",
+        "width": 960,
+        "height": 695,
+        "caption": {
+          "sv": "Marta tämjer Tarasque. Målning ur den bönbok som kallas Henrik VIII:s tidebok, Tours, 1400-talet.",
+          "en": "Martha tames the Tarasque. Painting from the prayer book known as the Hours of Henry VIII, Tours, 15th century.",
+          "de": "Martha zähmt die Tarasque. Malerei aus dem Gebetbuch, das als Stundenbuch Heinrichs VIII. bekannt ist, Tours, 15. Jahrhundert.",
+          "es": "Marta amansa a la Tarasca. Pintura del libro de oraciones conocido como Libro de horas de Enrique VIII, Tours, siglo XV.",
+          "fr": "Marthe dompte la Tarasque. Peinture du livre de prières appelé Heures d’Henri VIII, Tours, XVe siècle."
+        },
+        "credit": "Henrik VIII:s tidebok, Morgan Library MS H.8, foto: Graham S. Haber, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Taming_the_Tarasque,_from_Hours_of_Henry_VIII.jpg",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -817,14 +913,30 @@
           "url": "https://en.wikipedia.org/wiki/Hellenic_polytheism"
         }
       ],
-      "group": "myt",
       "note": {
         "sv": "Figuren är en tolkning. Den bygger på en marmorstaty från Aten, 350–325 f.Kr., där Herakles bär lejonhuden som kappa och lutar sig på klubban. Ingen vet i detalj hur man föreställde sig honom. I dag finns det människor som dyrkar de gamla grekiska gudarna.",
         "en": "The figure is an interpretation. It is based on a marble statue from Athens, 350–325 BC, in which Heracles wears the lion skin as a cloak and leans on his club. Nobody knows in detail how people pictured him. Today there are people who worship the ancient Greek gods.",
         "de": "Die Figur ist eine Deutung. Sie beruht auf einer Marmorstatue aus Athen, 350–325 v. Chr., auf der Herakles das Löwenfell als Umhang trägt und sich auf die Keule stützt. Niemand weiß genau, wie man ihn sich vorstellte. Heute gibt es Menschen, die die alten griechischen Götter verehren.",
         "es": "La figura es una interpretación. Se basa en una estatua de mármol de Atenas, de 350–325 a. C., en la que Heracles lleva la piel de león como capa y se apoya en la maza. Nadie sabe con detalle cómo lo imaginaban. Hoy hay personas que rinden culto a los antiguos dioses griegos.",
         "fr": "La figure est une interprétation. Elle s’appuie sur une statue en marbre d’Athènes, 350–325 av. J.-C., où Héraclès porte la peau de lion comme une cape et s’appuie sur sa massue. Personne ne sait en détail comment on se le représentait. Aujourd’hui, des personnes vénèrent les anciens dieux grecs."
-      }
+      },
+      "picture": {
+        "file": "images/vasen/herakles-kerberos-525fkr.webp",
+        "width": 960,
+        "height": 729,
+        "caption": {
+          "sv": "Herakles visar hunden Kerberos för kung Eurystheus. Målat vattenkärl, omkring 525 f.Kr.",
+          "en": "Heracles shows the dog Cerberus to King Eurystheus. Painted water jar, about 525 BC.",
+          "de": "Herakles zeigt König Eurystheus den Hund Kerberos. Bemaltes Wassergefäß, um 525 v. Chr.",
+          "es": "Heracles muestra el perro Cerbero al rey Euristeo. Jarra de agua pintada, hacia 525 a. C.",
+          "fr": "Héraclès montre le chien Cerbère au roi Eurysthée. Vase à eau peint, vers 525 av. J.-C."
+        },
+        "credit": "Örnmålaren (Eagle Painter) / Louvren E 701, foto: Bibi Saint-Pol, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Herakles_Kerberos_Eurystheus_Louvre_E701.jpg",
+        "checked": "2026-12-30"
+      },
+      "group": "myt"
     },
     {
       "id": "tor",
@@ -893,6 +1005,22 @@
           "url": "https://lex.dk/thorshammer"
         }
       ],
+      "picture": {
+        "file": "images/vasen/tor-sam66-1765.webp",
+        "width": 779,
+        "height": 960,
+        "caption": {
+          "sv": "Tor får Midgårdsormen på kroken, med jätten Hymir i båten. Isländsk handskrift, 1765–1766. En sen tolkning, inte från vikingatiden.",
+          "en": "Thor hooks the Midgard Serpent, with the giant Hymir in the boat. Icelandic manuscript, 1765–1766. A late interpretation, not from the Viking Age.",
+          "de": "Thor hat die Midgardschlange am Haken, mit dem Riesen Hymir im Boot. Isländische Handschrift, 1765–1766. Eine späte Deutung, nicht aus der Wikingerzeit.",
+          "es": "Thor engancha a la serpiente de Midgard, con el gigante Hymir en la barca. Manuscrito islandés, 1765–1766. Una interpretación tardía, no de la época vikinga.",
+          "fr": "Thor prend le serpent de Midgard à l’hameçon, avec le géant Hymir dans la barque. Manuscrit islandais, 1765–1766. Une interprétation tardive, pas de l’époque viking."
+        },
+        "credit": "Jakob Sigurðsson / handskriften SÁM 66, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:S%C3%81M_66,_79v,_Thor_and_J%C3%B6rmungandr.jpg",
+        "checked": "2026-12-30"
+      },
       "group": "myt"
     }
   ]
