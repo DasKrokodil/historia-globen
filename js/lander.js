@@ -11,7 +11,7 @@ export function createLander({ $, focusMenu }) {
   knapp.dataset.humanOnly = '';
   knapp.setAttribute('aria-controls', 'focus-menu');
   knapp.setAttribute('aria-expanded', 'false');
-  knapp.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-karta"/></svg><span></span>';
+  knapp.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lander"/></svg><span></span>';
   knapp.lastChild.textContent = ui('prova.lander.button');
   $('btn-themes').after(knapp);
   // Ligger knappen i den stängda menyn får Meny fokus i stället, som för de andra knapparna där (js/ui/viewmenu.js, #530)
