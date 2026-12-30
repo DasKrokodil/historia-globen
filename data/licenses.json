@@ -3174,6 +3174,8 @@
         "wp-adrar-bous",
         "wp-adulis",
         "wp-adwa",
+        "wp-aeneas",
+        "wp-aeneid",
         "wp-aetokremnos",
         "wp-aetolian-league",
         "wp-afcfta",
@@ -4079,6 +4081,7 @@
         "wp-canberra",
         "wp-canboulay-riots",
         "wp-candombe",
+        "wp-candomble",
         "wp-canoe",
         "wp-canon-in-d",
         "wp-canterbury",
@@ -4103,6 +4106,7 @@
         "wp-cape-verde",
         "wp-cape-verdean-creole",
         "wp-capital-punishment-in-italy",
+        "wp-capitoline-wolf",
         "wp-cappella-palatina",
         "wp-capsian",
         "wp-capture-chusan-1840",
@@ -4554,6 +4558,8 @@
         "wp-cuicuilco",
         "wp-cuju",
         "wp-cultural-revolution",
+        "wp-cumae",
+        "wp-cumaean-sibyl",
         "wp-cumbemayo",
         "wp-cuneiform",
         "wp-curonian-spit",
@@ -5400,7 +5406,9 @@
         "wp-fort-sumter-1861",
         "wp-fort-zeelandia-taiwan",
         "wp-fortress-of-luxembourg",
+        "wp-forum-of-augustus",
         "wp-foumban",
+        "wp-founding-of-rome",
         "wp-four-pests-campaign",
         "wp-fourah-bay-college",
         "wp-fourth-fitna",
@@ -6476,6 +6484,7 @@
         "wp-jantar-mantar-jaipur",
         "wp-january-6-united-states-capitol-attack",
         "wp-january-events",
+        "wp-janus",
         "wp-japan",
         "wp-japanese-surrender",
         "wp-japji-sahib",
@@ -6488,6 +6497,7 @@
         "wp-javanese-language",
         "wp-jean-baptiste-chappe-dauteroche",
         "wp-jean-de-brebeuf",
+        "wp-jebba",
         "wp-jebel-hafeet",
         "wp-jebel-sahaba",
         "wp-jeitun",
@@ -6578,6 +6588,7 @@
         "wp-june-deportation",
         "wp-juneteenth",
         "wp-junko-tabei",
+        "wp-juno",
         "wp-jutland",
         "wp-k2",
         "wp-kaahumanu",
@@ -6999,6 +7010,7 @@
         "wp-lajia",
         "wp-laka",
         "wp-lake-agassiz",
+        "wp-lake-avernus",
         "wp-lake-chad",
         "wp-lake-chichancanab",
         "wp-lake-condah",
@@ -7090,6 +7102,7 @@
         "wp-latvian-song-and-dance-festival",
         "wp-laura-marshall-islands",
         "wp-laveran",
+        "wp-lavinium",
         "wp-lavo-kingdom",
         "wp-law-4-february-1794",
         "wp-laws-of-burgos",
@@ -7247,6 +7260,7 @@
         "wp-lumiere-brothers",
         "wp-lund",
         "wp-luoyang",
+        "wp-lupercal",
         "wp-lutzen",
         "wp-lutzen-1632",
         "wp-luxembourg",
@@ -7770,6 +7784,7 @@
         "wp-nairobi-national-park",
         "wp-naksa",
         "wp-nalanda-mahavihara",
+        "wp-names-of-the-days-of-the-week",
         "wp-namhansanseong",
         "wp-namibia",
         "wp-namibian-war-of-independence",
@@ -8018,6 +8033,7 @@
         "wp-nzinga",
         "wp-oau",
         "wp-oaxaca",
+        "wp-obatala",
         "wp-obelisk-of-axum",
         "wp-oberallgau-1949",
         "wp-oberwart",
@@ -8038,6 +8054,7 @@
         "wp-ogedei-khan",
         "wp-ogham",
         "wp-oghuz-yabgu-state",
+        "wp-ogun",
         "wp-ohalo-ii",
         "wp-ohio",
         "wp-ohlange-high-school",
@@ -8069,6 +8086,7 @@
         "wp-old-new-synagogue",
         "wp-old-norse-religion",
         "wp-old-nubian",
+        "wp-old-oyo",
         "wp-old-parliament-house-canberra",
         "wp-old-port-of-marseille",
         "wp-old-st-peters-basilica",
@@ -8119,6 +8137,7 @@
         "wp-oral-rehydration-therapy",
         "wp-orange-free-state",
         "wp-orange-revolution",
+        "wp-oranmiyan",
         "wp-orasac-arandelovac",
         "wp-ordinance-of-villers-cotterets",
         "wp-ordu-baliq",
@@ -8137,6 +8156,7 @@
         "wp-oryza-glaberrima",
         "wp-oseberg-ship",
         "wp-osei-kofi-tutu-i",
+        "wp-oshun",
         "wp-osiris-myth",
         "wp-oslo",
         "wp-osroene",
@@ -8167,7 +8187,9 @@
         "wp-overthrow-of-the-roman-monarchy",
         "wp-ovid",
         "wp-oxford",
+        "wp-oya",
         "wp-oyo-empire",
+        "wp-oyo-oyo-state",
         "wp-ozone-depletion",
         "wp-pacemaker",
         "wp-pachacamac",
@@ -8191,6 +8213,7 @@
         "wp-palace-of-westminster",
         "wp-palais-de-chaillot",
         "wp-palais-de-rumine",
+        "wp-palatine-hill",
         "wp-palau",
         "wp-palembang",
         "wp-palembang-sultanate",
@@ -8244,6 +8267,7 @@
         "wp-paramaribo",
         "wp-paranthropus-boisei",
         "wp-parhae",
+        "wp-parilia",
         "wp-paris",
         "wp-paris-agreement",
         "wp-paris-peace-accords",
@@ -8490,7 +8514,9 @@
         "wp-pt-109",
         "wp-pt-campos-dos-goytacazes",
         "wp-pt-convento-do-carmo",
+        "wp-pt-festa-de-iemanja",
         "wp-pt-inconfidencia-mineira",
+        "wp-pt-rio-vermelho",
         "wp-ptolemaic-kingdom",
         "wp-pucallpa",
         "wp-puebla",
@@ -8634,6 +8660,7 @@
         "wp-rebellion-tupac-amaru-ii",
         "wp-recherche-bay",
         "wp-recife",
+        "wp-reconstructionist-roman-religion",
         "wp-red-cliffs",
         "wp-red-rock-pass-idaho",
         "wp-red-turban-rebellions",
@@ -8695,6 +8722,7 @@
         "wp-rinan",
         "wp-rinderpest-1890s",
         "wp-rio-de-janeiro",
+        "wp-rio-vermelho",
         "wp-rising-star-cave",
         "wp-ritsuryo",
         "wp-riverton-site",
@@ -8721,6 +8749,7 @@
         "wp-roman-empire",
         "wp-roman-ghetto-coord",
         "wp-roman-kingdom",
+        "wp-roman-mythology",
         "wp-roman-republic",
         "wp-roman-seleucid-war",
         "wp-roman-temple-of-evora",
@@ -8733,6 +8762,7 @@
         "wp-rome",
         "wp-rome-statute",
         "wp-romen-theatre",
+        "wp-romulus-and-remus",
         "wp-romulus-augustulus",
         "wp-ronald-ross",
         "wp-rongelap",
@@ -8922,6 +8952,7 @@
         "wp-santa-fe-new-mexico",
         "wp-santal-rebellion",
         "wp-santali-language",
+        "wp-santeria",
         "wp-santiago",
         "wp-santo-domingo",
         "wp-sanxingdui",
@@ -9060,6 +9091,7 @@
         "wp-shanghai",
         "wp-shanghai-1861",
         "wp-shangjing-longquanfu",
+        "wp-shango",
         "wp-shangshan",
         "wp-shanxi",
         "wp-shaoxing",
@@ -9886,8 +9918,11 @@
         "wp-temple-of-edfu",
         "wp-temple-of-heaven",
         "wp-temple-of-hercules-gaditanus",
+        "wp-temple-of-janus",
+        "wp-temple-of-mars-ultor",
         "wp-temple-of-the-feathered-serpent",
         "wp-temple-of-the-tooth",
+        "wp-temple-of-vesta",
         "wp-temple-of-zeus-olympia",
         "wp-templo-mayor",
         "wp-tempura",
@@ -10168,6 +10203,7 @@
         "wp-trondheim",
         "wp-trou-au-natron",
         "wp-trowulan",
+        "wp-troy",
         "wp-truby-king",
         "wp-truganini",
         "wp-trujillo-peru",
@@ -10704,6 +10740,7 @@
         "wp-yellowstone",
         "wp-yemen",
         "wp-yemen-arab-republic",
+        "wp-yemoja",
         "wp-yenisei-kyrgyz-khaganate",
         "wp-yilan-crater",
         "wp-yinchuan",
@@ -10716,6 +10753,7 @@
         "wp-yom-kippur-war",
         "wp-york",
         "wp-yoro-code",
+        "wp-yoruba-religion",
         "wp-yosano-akiko",
         "wp-young-turk-revolution",
         "wp-younger-dryas",
@@ -14029,7 +14067,9 @@
         "gutenberg-guest-mabinogion",
         "gutenberg-jane-eyre",
         "gutenberg-julian-revelations",
+        "gutenberg-mackail-aeneid",
         "gutenberg-spence-mexico-peru",
+        "gutenberg-spillan-livius-1-8",
         "gutenberg-westervelt-maui",
         "hellquist-bjorn",
         "herodotos-historier-bok-8",
@@ -15718,6 +15758,12 @@
       ]
     },
     {
+      "license": "Public domain (utgiven 1894)",
+      "sourceIds": [
+        "ellis-1894-yoruba"
+      ]
+    },
+    {
       "license": "Public domain (utgiven 1911; Emmons död 1945)",
       "sourceIds": [
         "emmons-1911-lituya-la-perouse"
@@ -15995,11 +16041,15 @@
       "license": "Store norske leksikon, begränsad licens (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "snl-abo",
+        "snl-aeneas",
+        "snl-aeneiden",
         "snl-alta-ristningene",
         "snl-atrahasis",
         "snl-aztek",
         "snl-bryggen-i-bergen",
         "snl-codex-regius",
+        "snl-cumae",
+        "snl-dido",
         "snl-enki",
         "snl-enlil",
         "snl-estlands-historie",
@@ -16012,11 +16062,14 @@
         "snl-ingolv-arnesson",
         "snl-islands-historie",
         "snl-islands-samtidshistorie",
+        "snl-januar",
         "snl-jon-arason",
+        "snl-juni",
         "snl-laki",
         "snl-latvias-historie",
         "snl-litauens-historie",
         "snl-marduk",
+        "snl-mars-manad",
         "snl-new-zealand",
         "snl-new-zealands-befolkning",
         "snl-new-zealands-historie",
@@ -16025,14 +16078,18 @@
         "snl-quetzalcoatl",
         "snl-rama",
         "snl-ramayana",
+        "snl-romersk-mytologi",
+        "snl-romulus-og-remus",
         "snl-sameting",
         "snl-sametinget",
         "snl-shinto",
         "snl-snartemofunnene",
         "snl-svalbard-globale-frohvelv",
+        "snl-titus-livius",
         "snl-torsdag",
         "snl-unionsopplosningen-1905",
         "snl-urnes-stavkirke",
+        "snl-vesta",
         "snl-vigdis-finnbogadottir",
         "snl-vilnius"
       ]
@@ -16396,6 +16453,7 @@
     {
       "license": "© EBSCO (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "ebsco-lavinium",
         "ebsco-yeha"
       ]
     },
@@ -16608,6 +16666,12 @@
       ]
     },
     {
+      "license": "© Legit.ng (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "legit-isese-day-2026"
+      ]
+    },
+    {
       "license": "© Lex (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "lex-erik-den-rode",
@@ -16723,6 +16787,7 @@
       "license": "© Livius.org (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "livius-akitu",
+        "livius-carthage",
         "livius-leptis-magna-circus",
         "livius-rhodes"
       ]
@@ -16773,6 +16838,13 @@
       "license": "© Mount Vernon Ladies Association (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "mountvernon-wooden-teeth"
+      ]
+    },
+    {
+      "license": "© Museo civico archeologico Lavinium (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "museo-lavinium-altari",
+        "museo-lavinium-heroon"
       ]
     },
     {
@@ -16937,6 +17009,12 @@
       "license": "© Riksantikvarieämbetet (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "raa-bjorketorp"
+      ]
+    },
+    {
+      "license": "© Roma Capitale, Turismo Roma (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "turismo-roma-natale-2026"
       ]
     },
     {
@@ -17327,7 +17405,9 @@
         "unesco-gamelan",
         "unesco-guqin",
         "unesco-ich-ramlila",
-        "unesco-ifa-divination"
+        "unesco-ifa-divination",
+        "unesco-sango-decision",
+        "unesco-sango-festival"
       ]
     },
     {
