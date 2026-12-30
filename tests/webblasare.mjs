@@ -35266,6 +35266,97 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return out.join('; ');
   });
 
+  // Mobilens överlapp (#5507, DasKrokodils skärmbilder 2026-12-30): flytande ytor som skär varandra och text över text. Marken (#5171) i namnet lägger kontrollen i jobbet amnen.
+  await check('Ämnesvyn (#5171): mobilöverlappen (#5507): på mobil ligger ingen yta över en annan: ämnes-Följ med händelsekortet, temats Följ-fält med titel och tidsrad, provlägesraden med medaljerna', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet (provar själv 400 × 800 och 390 × 664)';
+    const out = [];
+    // Par av synliga ytor vars rektanglar skär varandra med mer än 2 px. Element i element räknas inte.
+    const skar = (tp, urval) => tp.evaluate(sel => {
+      const syns = n => !n.hidden && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== 'hidden' && (n.textContent.trim() || n.matches('button'));
+      const ytor = sel.flatMap(s => [...document.querySelectorAll(s)].filter(syns).map(n => [s, n, n.getBoundingClientRect()]));
+      const fel = [];
+      for (let i = 0; i < ytor.length; i++) for (let j = i + 1; j < ytor.length; j++) {
+        const [a, na, ra] = ytor[i], [b, nb, rb] = ytor[j];
+        if (na.contains(nb) || nb.contains(na)) continue;
+        const dx = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), dy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+        if (dx > 2 && dy > 2) fel.push(`${a} [${[ra.left, ra.top, ra.right, ra.bottom].map(Math.round)}] och ${b} [${[rb.left, rb.top, rb.right, rb.bottom].map(Math.round)}] (${Math.round(dx)} × ${Math.round(dy)} px)`);
+      }
+      if (document.documentElement.scrollWidth > innerWidth) fel.push(`horisontell scroll (${document.documentElement.scrollWidth} px)`);
+      return fel;
+    }, urval);
+    const AMNE = ['#amnen-spela', '#detail', '#amne-knapp', '.amne-klar', '.amne-beskr', '.amne-status', '.controls', '.top-actions', '#year-jump', '#year-segment'];
+    const FOLJ = ['#detail', '#focus-bar .focus-title', '#focus-bar .focus-state', '#focus-action', '#focus-more', '#focus-event-count', '#focus-prev-event', '#focus-next-event', '#focus-scrub', '#focus-facts', '#focus-exit', '.top-actions'];
+    const MEDALJ = ['#amnen-spela', '.prova-note .prova-figur-info', '#prova-note button', '.prova-medalj', '.prova-medalj-stang', '#amne-knapp', '.amne-klar', '.top-actions', '#year-segment'];
+    for (const [width, height] of [[400, 800], [390, 664]]) {
+      const matt = `${width} × ${height}`;
+      // 1. Ämnet spelas: händelsekortet, Följ-raden och ämnesraden (fall 3)
+      {
+        const { tp, tctx, errs } = await amnenSida({ width, height }, '?ny=5507', '#y=-2599&c=29.98,31.13,1&l=funfacts,moments', { isMobile: true });
+        try {
+          await tp.locator('#amne-knapp').tap();
+          await tp.locator('#amne-ark [data-amne="ideer"]').tap();
+          await tp.locator('#amnen-spela .amnen-spela-knapp').waitFor({ state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(800);
+          let fel = await skar(tp, [...AMNE, '.prova-medalj', '.prova-medalj-stang']);
+          if (fel.length) throw new Error(`${matt}, ämne valt: ${fel.join('; ')}`);
+          await tp.locator('#amnen-spela .amnen-spela-knapp').tap();
+          await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+          for (let steg = 1; steg <= 3; steg++) {
+            if (steg > 1) await tp.locator('#amnen-spela .amnen-spela-nasta').tap();
+            await tp.waitForTimeout(1200);
+            fel = await skar(tp, AMNE);
+            if (fel.length) throw new Error(`${matt}, ämnet spelas, steg ${steg}: ${fel.join('; ')}`);
+          }
+          // Kortet stängt: ämnesraden är tillbaka
+          await tp.locator('#detail .detail-close').tap();
+          await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
+          if (errs.length) throw new Error(errs.join(' | '));
+          out.push(`${matt}: Spela ämnet fritt, 3 steg`);
+        } finally { await tctx.close(); }
+      }
+      // 2. Ett tema följs: titeln och tidsraden har varsin rad (fall 1)
+      {
+        const { tp, tctx, errs } = await amnenSida({ width, height }, '?ny=5507', '#y=-2374&f=theme:mytologi', { isMobile: true });
+        try {
+          await tp.locator('#focus-bar .focus-state').waitFor({ state: 'visible', timeout: T.step });
+          await tp.keyboard.press('Shift'); // avslutar den lugna startbilden
+          await tp.waitForTimeout(1500);
+          let fel = await skar(tp, FOLJ);
+          if (fel.length) throw new Error(`${matt}, temat: ${fel.join('; ')}`);
+          await tp.locator('#focus-more').tap();
+          await tp.waitForTimeout(800);
+          fel = await skar(tp, FOLJ);
+          if (fel.length) throw new Error(`${matt}, temat med Mer öppet: ${fel.join('; ')}`);
+          if (errs.length) throw new Error(errs.join(' | '));
+          out.push(`${matt}: temats titel och tidsrad fria`);
+        } finally { await tctx.close(); }
+      }
+      // 3. Provlägesraden (Väsen) och medaljerna: medaljerna börjar under raderna, eller viker när de inte ryms (fall 2)
+      {
+        const { tp, tctx, errs } = await amnenSida({ width, height }, '?prova=vasen,medaljer', '#y=-2599&c=29.98,31.13,1&l=funfacts,moments', { isMobile: true });
+        try {
+          await tp.locator('#prova-note .prova-off').first().waitFor({ state: 'visible', timeout: T.step });
+          await tp.locator('#amne-knapp').tap();
+          await tp.locator('#amne-ark [data-amne="ideer"]').tap();
+          await tp.locator('#amnen-spela').waitFor({ state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(1500);
+          let fel = height >= 800 ? await skar(tp, MEDALJ) : []; // på den korta skärmen ryms inte provlägesraden och ett halvt kort samtidigt (#5507, väntar på beslut)
+          if (fel.length) throw new Error(`${matt}, provläge och ämne: ${fel.join('; ')}`);
+          // Ett halvt utfällt kort lyfter ämnesraden, och då viker medaljerna. Med kortet ihopfällt ryms de på den höga skärmen och ska synas, fria från raderna.
+          await tp.evaluate(() => { if (!document.getElementById('funfact').classList.contains('ff-s-closed')) document.getElementById('ff-min').click(); });
+          await tp.waitForTimeout(1500);
+          fel = await skar(tp, MEDALJ);
+          if (fel.length) throw new Error(`${matt}, provläge och ämne utan kort: ${fel.join('; ')}`);
+          const medaljer = await tp.locator('.prova-medalj:visible').count();
+          if (height >= 800 && !medaljer) throw new Error(`${matt}: medaljerna syns inte, fast de ryms under raderna`);
+          if (errs.length) throw new Error(errs.join(' | '));
+          out.push(`${matt}: provlägesraden fri, ${medaljer} medaljer`);
+        } finally { await tctx.close(); }
+      }
+    }
+    return out.join('; ');
+  });
+
   // UX-fynd före release (#5233): första trycket på Välj ett ämne missar inte, medaljkorset och områdesetiketten tappar inte fokus, korset ligger inte över sidhuvudets knappar,
   // och ett utfällt kort tar med sig fokus från den dolda ämnesraden. Marken (#5233) i namnet lägger kontrollen i jobbet amnen. Provar själv 400 och 1280 px.
   await check('Ämnesvyn (#5233): första pekningen på Välj ett ämne öppnar arket, fokus följer med när medaljkorset, områdesetiketten och det utfällda kortet tar bort det fokuserade, och korset ligger inte över sidhuvudet', async () => {
