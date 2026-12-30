@@ -11010,15 +11010,15 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const vantat = smal ? 1 : 0.8;
       // Sedan k1 (beslut 2026-12-28, hemvyn med mammut och pyramid) vänder startkortets medaljer globen mot sina platser (js/medaljer.js, vand):
       // mitten mellan dem, eller den första om de ligger för långt isär; mobil högst 55° N (#5284). Utan medaljer gäller 34, -50 (js/start-view.js).
-      await lp.locator('.prova-medalj').first().waitFor({ state: 'attached', timeout: T.step });
+      if (process.env.PROVLAGE !== 'av') await lp.locator('.prova-medalj').first().waitFor({ state: 'attached', timeout: T.step }); // medaljerna finns bara i dev-bygget
       const ids = await lp.evaluate(() => [...document.querySelectorAll('.prova-medalj')].map(b => b.dataset.id));
       const events = JSON.parse(fs.readFileSync(new URL('../data/events.json', import.meta.url), 'utf8')).events;
       const platser = ids.map(id => events.find(e => e.id === id).location.coordinates);
       const rad = Math.PI / 180;
       const [x, y, z] = platser.reduce((a, [lo, la]) => [a[0] + Math.cos(la * rad) * Math.cos(lo * rad), a[1] + Math.cos(la * rad) * Math.sin(lo * rad), a[2] + Math.sin(la * rad)], [0, 0, 0]);
       const langd = Math.hypot(x, y, z);
-      const mitt = langd < 0.6 ? { lat: platser[0][1], lon: platser[0][0] } : { lat: Math.asin(z / langd) / rad, lon: Math.atan2(y, x) / rad };
-      const vy = { lat: smal ? Math.min(mitt.lat, 55) : mitt.lat, lon: mitt.lon };
+      const mitt = !platser.length ? { lat: 34, lon: -50 } : langd < 0.6 ? { lat: platser[0][1], lon: platser[0][0] } : { lat: Math.asin(z / langd) / rad, lon: Math.atan2(y, x) / rad };
+      const vy = { lat: smal && platser.length ? Math.min(mitt.lat, 55) : mitt.lat, lon: mitt.lon };
       const nara = s => Math.abs(s.lat - vy.lat) < 0.05 && Math.abs(s.lon - vy.lon) < 0.05;
       await lp.waitForFunction(v => { const c = new URLSearchParams(location.hash.slice(1)).get('c')?.split(',').map(Number); return c && Math.abs(c[0] - v.lat) < 0.05 && Math.abs(c[1] - v.lon) < 0.05; }, vy, { timeout: T.step }).catch(() => {}); // flygturen dit tar en stund
       const [lat, lon, zoom] = await lp.evaluate(() => new URLSearchParams(location.hash.slice(1)).get('c').split(',').map(Number));
