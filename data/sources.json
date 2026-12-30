@@ -14433,6 +14433,15 @@
     {"id": "corteidh-caracazo-2002", "title": "Case of the Caracazo v. Venezuela, Reparations and Costs, 29 August 2002 (Interamerikanska domstolen för mänskliga rättigheter)", "url": "https://www.corteidh.or.cr/docs/casos/articulos/seriec_95_ing.pdf", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2026-12-30"},
     {"id": "wp-caracazo", "title": "Caracazo – Wikipedia", "url": "https://en.wikipedia.org/wiki/Caracazo", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
     {"id": "wp-cocos-island", "title": "Cocos Island – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cocos_Island", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
-    {"id": "wp-corcovado-national-park", "title": "Corcovado National Park – Wikipedia", "url": "https://en.wikipedia.org/wiki/Corcovado_National_Park", "license": "CC BY-SA 4.0", "checked": "2026-12-30"}
+    {"id": "wp-corcovado-national-park", "title": "Corcovado National Park – Wikipedia", "url": "https://en.wikipedia.org/wiki/Corcovado_National_Park", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-collingwood-new-zealand", "title": "Collingwood, New Zealand – Wikipedia", "url": "https://en.wikipedia.org/wiki/Collingwood,_New_Zealand", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-otago-gold-rush", "title": "Otago gold rush – Wikipedia", "url": "https://en.wikipedia.org/wiki/Otago_gold_rush", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-tasman-district", "title": "Tasman District – Wikipedia", "url": "https://en.wikipedia.org/wiki/Tasman_District", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "noaa-ncei-murchison-1929", "title": "NOAA NCEI: Significant Earthquake Database, jordbävning 3396 (New Zealand: South Island, 16 juni 1929 världstid)", "url": "https://www.ngdc.noaa.gov/hazel/view/hazards/earthquake/event-more-info/3396", "license": "Public domain i USA (NOAA, federal myndighet)", "checked": "2026-12-30", "note": "Läst via databasens API: läge 41,75 S 172,25 O, magnitud 7,5, 17 döda."},
+    {"id": "wp-1929-murchison-earthquake", "title": "1929 Murchison earthquake – Wikipedia", "url": "https://en.wikipedia.org/wiki/1929_Murchison_earthquake", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-murchison-new-zealand", "title": "Murchison, New Zealand – Wikipedia", "url": "https://en.wikipedia.org/wiki/Murchison,_New_Zealand", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-abel-tasman-national-park", "title": "Abel Tasman National Park – Wikipedia", "url": "https://en.wikipedia.org/wiki/Abel_Tasman_National_Park", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "pitcairn-government-history", "title": "History of Pitcairn Island (Pitcairn Islands Government)", "url": "https://www.government.pn/history", "license": "Bara länkad källa, ingen text kopierad (licens ej granskad)", "checked": "2026-12-30"},
+    {"id": "unesco-487-henderson-island", "title": "Henderson Island – UNESCO World Heritage Centre", "url": "https://whc.unesco.org/en/list/487/", "license": "© UNESCO (bara länkad, ingen text kopierad)", "checked": "2026-12-30"}
   ]
 }

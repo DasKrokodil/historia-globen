@@ -2472,6 +2472,7 @@
 "habsburg-tar-temesvar-1716":{"place":{"en":"Temeşvar, Ottoman Empire (now Timișoara, Romania)"},"title":{"en":"The Habsburg army takes Temeşvar"}},
 "chihuahua-grundas-1709":{"place":{"en":"Chihuahua, New Spain (now Mexico)"},"title":{"en":"The city of Chihuahua is founded"}},
 "caracas-grundas-1567":{"place":{"en":"Caracas, Venezuela"},"title":{"en":"Caracas is founded"}},
+"bountys-myterister-pa-pitcairn-1790":{"place":{"en":"Pitcairn, Pacific Ocean"},"title":{"en":"The Bounty mutineers settle on Pitcairn"},"note":{"title":{"en":"The sources differ"}}},
 "grundlagen-i-cadiz":{"place":{"en":"Cádiz, Spain"},"title":{"en":"The Constitution of Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"en":"Lima"},"title":{"en":"Peru’s independence is proclaimed"}},
 "forsta-opiumkriget":{"place":{"en":"China’s coast from the Pearl River to the Yangtze (began at Kowloon, in present-day Hong Kong)"},"title":{"en":"First Opium War"},"note":{"title":{"en":"The sources differ"}}},
@@ -3192,6 +3193,8 @@
 "jordbavningen-i-arica-1868":{"place":{"en":"Arica, Peru (now Chile)"},"title":{"en":"Earthquake and tsunami devastate Arica"},"note":{"title":{"en":"The sources differ"}}},
 "yavari-sjosatts-pa-titicaca-1870":{"place":{"en":"Puno, Lake Titicaca, Peru"},"title":{"en":"The steamship Yavari is launched on Lake Titicaca"}},
 "skattjagaren-pa-cocoson-1897":{"place":{"en":"Cocos Island, Costa Rica"},"title":{"en":"A treasure hunter becomes governor of Cocos Island"}},
+"guldrushen-i-collingwood-1856":{"place":{"en":"Collingwood, Aorere Valley, New Zealand"},"title":{"en":"Gold rush at Collingwood"},"note":{"title":{"en":"The sources differ"}}},
+"pitcairnborna-flyttar-till-norfolk-1856":{"place":{"en":"Pitcairn, Pacific Ocean"},"title":{"en":"All of Pitcairn moves to Norfolk Island"},"note":{"title":{"en":"The sources differ"}}},
 "white-australia-politiken":{"place":{"en":"All of Australia (immigration law)"},"title":{"en":"The White Australia policy: law in 1901, dismantled by 1973"},"note":{"title":{"en":"The sources differ"}}},
 "kvinnor-far-rostratt-1902":{"place":{"en":"All of Australia (federal law)"},"title":{"en":"Australian women win the vote, but Aboriginal people are excluded"}},
 "kiruna-grundas-1900":{"place":{"en":"Kiruna, Sweden"},"title":{"en":"Kiruna is founded"},"note":{"title":{"en":"About the date"}}},
@@ -3745,6 +3748,8 @@
 "fosfatet-pa-makatea-1908":{"place":{"en":"Makatea, Tuamotu Archipelago, French Polynesia"},"title":{"en":"Phosphate is mined on Makatea"},"note":{"title":{"en":"The sources differ"}}},
 "brooklands-oppnar-1907":{"place":{"en":"Brooklands, Weybridge, Surrey, England"},"title":{"en":"The Brooklands motor circuit opens"}},
 "branden-i-thessaloniki-1917":{"place":{"en":"Thessaloniki, Greece"},"title":{"en":"The Great Fire of Thessaloniki"},"note":{"title":{"en":"The sources differ"}}},
+"jordbavningen-i-murchison-1929":{"place":{"en":"Murchison, New Zealand"},"title":{"en":"The Murchison earthquake"},"note":{"title":{"en":"The sources differ"}}},
+"abel-tasman-nationalpark-1942":{"place":{"en":"Abel Tasman National Park, New Zealand"},"title":{"en":"Abel Tasman National Park opens"}},
 "kvinnor-rostar-1946":{"place":{"en":"All of Japan (a nationwide Diet election)"},"title":{"en":"Japanese women vote for the first time"},"note":{"title":{"en":"The sources differ"}}},
 "japans-konstitution-1947":{"place":{"en":"All of Japan (the constitution applies to the whole country)"},"title":{"en":"Japan’s new constitution takes effect"}},
 "snowy-mountains-scheme-bors":{"place":{"en":"Adaminaby, New South Wales (works in the Snowy Mountains)"},"title":{"en":"The Snowy Mountains Scheme gets under way"},"note":{"title":{"en":"The sources differ"}}},
@@ -4810,5 +4815,6 @@
 "chinchorro-blir-varldsarv-2021":{"place":{"en":"Arica and Camarones, Chile (marker in Arica)"},"title":{"en":"The Chinchorro burial sites become a World Heritage Site"}},
 "candelariafesten-i-puno-2014":{"place":{"en":"Puno, Peru"},"title":{"en":"Puno’s Candelaria festival becomes intangible heritage"}},
 "kristallgrottan-i-naica-2000":{"place":{"en":"Naica, Chihuahua, Mexico"},"title":{"en":"The Cave of the Crystals is discovered at Naica"}},
-"caracazo-1989":{"place":{"en":"Caracas, Venezuela"},"title":{"en":"The Caracazo riots"},"note":{"title":{"en":"The sources differ"}}}
+"caracazo-1989":{"place":{"en":"Caracas, Venezuela"},"title":{"en":"The Caracazo riots"},"note":{"title":{"en":"The sources differ"}}},
+"henderson-blir-varldsarv-1988":{"place":{"en":"Henderson Island, Pitcairn Islands"},"title":{"en":"Henderson Island becomes a World Heritage Site"}}
 }}
