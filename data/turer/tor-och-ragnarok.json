@@ -115,6 +115,26 @@
         "events"
       ],
       "open": "snorres-edda",
+      "image": {
+        "file": "images/turer/gylfe-sam66.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kung Gylfe, som luras i Snorres Edda. Isländsk handskrift från 1700-talet. En sen tolkning, inte från vikingatiden.",
+          "en": "King Gylfi, who is beguiled in Snorri’s Edda. Icelandic manuscript from the 18th century. A late interpretation, not from the Viking Age.",
+          "de": "König Gylfi, der in Snorris Edda getäuscht wird. Isländische Handschrift aus dem 18. Jahrhundert. Eine späte Deutung, nicht aus der Wikingerzeit.",
+          "es": "El rey Gylfi, engañado en la Edda de Snorri. Manuscrito islandés del siglo XVIII. Una interpretación tardía, no de la época vikinga.",
+          "fr": "Le roi Gylfi, trompé dans l’Edda de Snorri. Manuscrit islandais du XVIIIe siècle. Une interprétation tardive, pas de l’époque viking."
+        },
+        "credit": "SÁM 66, Árni Magnússons institut, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-gylfe-sam66"
+      },
       "sources": [
         "gutenberg-anderson-younger-edda",
         "natmus-viking-gods",
@@ -165,6 +185,26 @@
         },
         "lat": 54.89896,
         "lon": 11.12374
+      },
+      "image": {
+        "file": "images/turer/torshammare-mandemark.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "En annan torshammare, hittad 1874 i Mandemark på Møn i Danmark. Teckning av Magnus Petersen, tryckt 1888–1895.",
+          "en": "Another Thor’s hammer, found in 1874 at Mandemark on Møn, Denmark. Drawing by Magnus Petersen, printed 1888–1895.",
+          "de": "Ein anderer Thorshammer, 1874 in Mandemark auf Møn in Dänemark gefunden. Zeichnung von Magnus Petersen, gedruckt 1888–1895.",
+          "es": "Otro martillo de Thor, hallado en 1874 en Mandemark, en Møn (Dinamarca). Dibujo de Magnus Petersen, impreso en 1888–1895.",
+          "fr": "Un autre marteau de Thor, trouvé en 1874 à Mandemark, sur Møn, au Danemark. Dessin de Magnus Petersen, imprimé en 1888–1895."
+        },
+        "credit": "Magnus Petersen, ur Sophus Müller, Ordning af Danmarks oldsager, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-hammare-mandemark"
       },
       "sources": [
         "gutenberg-anderson-younger-edda",
@@ -218,6 +258,26 @@
         "lon": -18,
         "approx": true
       },
+      "image": {
+        "file": "images/turer/tor-som-freja-1893.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Tor kläs ut till Freja, med hjälp av Loke. Gravyr av Carl Larsson och Gunnar Forssell, 1893. En sen tolkning.",
+          "en": "Thor is dressed up as Freyja, with Loki’s help. Engraving by Carl Larsson and Gunnar Forssell, 1893. A late interpretation.",
+          "de": "Thor wird mit Lokis Hilfe als Freyja verkleidet. Stich von Carl Larsson und Gunnar Forssell, 1893. Eine späte Deutung.",
+          "es": "Thor es disfrazado de Freyja con la ayuda de Loki. Grabado de Carl Larsson y Gunnar Forssell, 1893. Una interpretación tardía.",
+          "fr": "Thor est déguisé en Freyja, avec l’aide de Loki. Gravure de Carl Larsson et Gunnar Forssell, 1893. Une interprétation tardive."
+        },
+        "credit": "Carl Larsson och Gunnar Forssell, foto: Haukurth, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-tor-freja"
+      },
       "sources": [
         "gutenberg-bellows-poetic-edda",
         "wp-codex-regius",
@@ -267,6 +327,20 @@
         },
         "lat": 59.81937,
         "lon": 16.93157
+      },
+      "image": {
+        "file": "images/turer/altunastenen-tor.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Tor i båten på Altunastenen. Nutida foto (2010) av Gunnar Creutz.",
+          "en": "Thor in the boat on the Altuna runestone. Modern photo (2010) by Gunnar Creutz.",
+          "de": "Thor im Boot auf dem Runenstein von Altuna. Heutiges Foto (2010) von Gunnar Creutz.",
+          "es": "Thor en la barca, en la piedra rúnica de Altuna. Foto actual (2010) de Gunnar Creutz.",
+          "fr": "Thor dans la barque sur la pierre runique d’Altuna. Photo actuelle (2010) de Gunnar Creutz."
+        },
+        "credit": "Foto: Gunnar Creutz, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-altuna"
       },
       "sources": [
         "gutenberg-anderson-younger-edda",
@@ -318,6 +392,20 @@
         },
         "lat": 56.50917,
         "lon": 16.59361
+      },
+      "image": {
+        "file": "images/turer/kvinnebyamuletten.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Amuletten från Södra Kvinneby, ena sidan. Fotograferad 2019 på Statens historiska museum.",
+          "en": "The amulet from Södra Kvinneby, one side. Photographed in 2019 at the Swedish History Museum.",
+          "de": "Das Amulett aus Södra Kvinneby, eine Seite. 2019 im Historischen Museum in Stockholm fotografiert.",
+          "es": "El amuleto de Södra Kvinneby, una cara. Fotografiado en 2019 en el Museo de Historia de Suecia.",
+          "fr": "L’amulette de Södra Kvinneby, une face. Photographiée en 2019 au Musée historique de Suède."
+        },
+        "credit": "Foto: Ola Myrin, Statens historiska museum, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source": "commons-kvinneby"
       },
       "sources": [
         "wp-kvinneby-amulet",
@@ -376,6 +464,26 @@
         "lat": 59.897,
         "lon": 17.629
       },
+      "image": {
+        "file": "images/turer/uppsala-tempel-1555.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Templet i Uppsala som Olaus Magnus lät avbilda det 1555, omkring 500 år senare. Ingen vet hur det såg ut.",
+          "en": "The temple at Uppsala as shown by Olaus Magnus in 1555, about 500 years later. No one knows what it looked like.",
+          "de": "Der Tempel in Uppsala, wie ihn Olaus Magnus 1555 zeigte, rund 500 Jahre später. Niemand weiß, wie er aussah.",
+          "es": "El templo de Uppsala según Olaus Magnus en 1555, unos 500 años después. Nadie sabe cómo era.",
+          "fr": "Le temple d’Uppsala tel que le montre Olaus Magnus en 1555, environ 500 ans plus tard. Nul ne sait à quoi il ressemblait."
+        },
+        "credit": "Olaus Magnus, Historia de gentibus septentrionalibus, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-olaus-uppsala"
+      },
       "sources": [
         "wp-temple-at-uppsala",
         "wp-gesta-hammaburgensis",
@@ -432,6 +540,26 @@
         "lat": 54.41934,
         "lon": -3.43165
       },
+      "image": {
+        "file": "images/turer/gosforthkorset-loke.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Den bundna gestalten på Gosforthkorset, som brukar tolkas som Loke. Teckning av Julius Magnus Petersen, tryckt 1913.",
+          "en": "The bound figure on the Gosforth Cross, usually interpreted as Loki. Drawing by Julius Magnus Petersen, printed in 1913.",
+          "de": "Die gefesselte Gestalt auf dem Kreuz von Gosforth, meist als Loki gedeutet. Zeichnung von Julius Magnus Petersen, gedruckt 1913.",
+          "es": "La figura atada de la cruz de Gosforth, interpretada normalmente como Loki. Dibujo de Julius Magnus Petersen, impreso en 1913.",
+          "fr": "La figure ligotée de la croix de Gosforth, généralement interprétée comme Loki. Dessin de Julius Magnus Petersen, imprimé en 1913."
+        },
+        "credit": "Julius Magnus Petersen, ur Finnur Jónsson, Goðafræði (1913), Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-gosforth-loke"
+      },
       "sources": [
         "gutenberg-anderson-younger-edda",
         "wp-gosforth-cross"
@@ -480,6 +608,20 @@
         },
         "lat": 54.367,
         "lon": -4.444
+      },
+      "image": {
+        "file": "images/turer/torvalds-kors.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Del av Torvalds kors i Andreas på Isle of Man. Nutida foto av Malost.",
+          "en": "Part of Thorwald’s Cross in Andreas, Isle of Man. Modern photo by Malost.",
+          "de": "Teil von Thorwalds Kreuz in Andreas auf der Isle of Man. Heutiges Foto von Malost.",
+          "es": "Parte de la cruz de Thorwald, en Andreas, isla de Man. Foto actual de Malost.",
+          "fr": "Partie de la croix de Thorwald, à Andreas, île de Man. Photo actuelle de Malost."
+        },
+        "credit": "Foto: Malost, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-torvald"
       },
       "sources": [
         "gutenberg-anderson-younger-edda",
@@ -530,6 +672,26 @@
         },
         "lat": 64.66667,
         "lon": -21.3
+      },
+      "image": {
+        "file": "images/turer/liv-och-livtrase-1895.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Liv och Livtrase. Teckning av Lorenz Frølich, 1895. En sen tolkning, inte från vikingatiden.",
+          "en": "Líf and Lífthrasir. Drawing by Lorenz Frølich, 1895. A late interpretation, not from the Viking Age.",
+          "de": "Líf und Lífthrasir. Zeichnung von Lorenz Frølich, 1895. Eine späte Deutung, nicht aus der Wikingerzeit.",
+          "es": "Líf y Lífthrasir. Dibujo de Lorenz Frølich, 1895. Una interpretación tardía, no de la época vikinga.",
+          "fr": "Líf et Lífthrasir. Dessin de Lorenz Frølich, 1895. Une interprétation tardive, pas de l’époque viking."
+        },
+        "credit": "Lorenz Frølich, ur Karl Gjellerup, Den ældre Eddas Gudesange, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-liv"
       },
       "sources": [
         "gutenberg-anderson-younger-edda",

@@ -108,6 +108,26 @@
         "events"
       ],
       "open": "florentinerkodexen-blir-klar-1569",
+      "image": {
+        "file": "images/turer/codex-borbonicus-34.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Fyra gestalter med vedknippen vid en eld. Ur en annan aztekisk bok, Codex Borbonicus, i en återgivning från 1899.",
+          "en": "Four figures with bundles of wood by a fire. From another Aztec book, the Codex Borbonicus, in a reproduction from 1899.",
+          "de": "Vier Gestalten mit Holzbündeln an einem Feuer. Aus einem anderen aztekischen Buch, dem Codex Borbonicus, in einer Wiedergabe von 1899.",
+          "es": "Cuatro figuras con haces de leña junto a un fuego. De otro libro azteca, el Códice Borbónico, en una reproducción de 1899.",
+          "fr": "Quatre personnages portant des fagots près d’un feu. Tiré d’un autre livre aztèque, le Codex Borbonicus, dans une reproduction de 1899."
+        },
+        "credit": "Codex Borbonicus (Loubat, 1899), Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-borbonicus-34"
+      },
       "sources": [
         "wp-florentine-codex",
         "snl-aztek",

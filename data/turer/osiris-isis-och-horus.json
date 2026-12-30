@@ -111,6 +111,20 @@
         "events"
       ],
       "open": "pyramidtexterna-unas",
+      "image": {
+        "file": "images/turer/pyramidtexterna-unas.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Texterna på väggen inne i kung Unas pyramid i Saqqara. Nutida foto (2017) av Aidan McRae Thomson.",
+          "en": "The texts on the wall inside King Unas’s pyramid at Saqqara. Modern photo (2017) by Aidan McRae Thomson.",
+          "de": "Die Texte an der Wand in der Pyramide von König Unas in Sakkara. Heutiges Foto (2017) von Aidan McRae Thomson.",
+          "es": "Los textos en la pared del interior de la pirámide del rey Unas, en Saqqara. Foto actual (2017) de Aidan McRae Thomson.",
+          "fr": "Les textes sur le mur à l’intérieur de la pyramide du roi Ounas, à Saqqarah. Photo actuelle (2017) d’Aidan McRae Thomson."
+        },
+        "credit": "Foto: Aidan McRae Thomson, Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "source": "commons-unas"
+      },
       "sources": [
         "snl-osirismyten",
         "snl-neftys",
