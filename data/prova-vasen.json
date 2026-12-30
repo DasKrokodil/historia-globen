@@ -763,11 +763,11 @@
       "lat": 37.63782,
       "lon": 21.63,
       "name": {
-        "sv": "Herakles",
-        "en": "Heracles",
-        "de": "Herakles",
-        "es": "Heracles",
-        "fr": "Héraclès"
+        "sv": "Herakles (Herkules)",
+        "en": "Heracles (Hercules)",
+        "de": "Herakles (Herkules)",
+        "es": "Heracles (Hércules)",
+        "fr": "Héraclès (Hercule)"
       },
       "place": {
         "sv": "Olympia, Grekland",

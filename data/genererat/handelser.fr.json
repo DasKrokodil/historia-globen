@@ -2479,6 +2479,7 @@
 "habsburg-tar-temesvar-1716":{"place":{"fr":"Temeşvar, Empire ottoman (aujourd’hui Timișoara, Roumanie)"},"title":{"fr":"L’armée des Habsbourg prend Temeşvar"}},
 "chihuahua-grundas-1709":{"place":{"fr":"Chihuahua, Nouvelle-Espagne (aujourd’hui Mexique)"},"title":{"fr":"Fondation de la ville de Chihuahua"}},
 "caracas-grundas-1567":{"place":{"fr":"Caracas, Venezuela"},"title":{"fr":"Fondation de Caracas"}},
+"bountys-myterister-pa-pitcairn-1790":{"place":{"fr":"Pitcairn, océan Pacifique"},"title":{"fr":"Les mutins de la Bounty s’installent à Pitcairn"},"note":{"title":{"fr":"Les sources divergent"}}},
 "bageln-i-krakow-1610":{"place":{"fr":"Cracovie, Pologne"},"title":{"fr":"Le bagel est mentionné à Cracovie"},"note":{"title":{"fr":"Les sources divergent"}}},
 "grundlagen-i-cadiz":{"place":{"fr":"Cadix, Espagne"},"title":{"fr":"La Constitution de Cadix"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"fr":"Lima"},"title":{"fr":"L’indépendance du Pérou est proclamée"}},
@@ -3200,6 +3201,8 @@
 "jordbavningen-i-arica-1868":{"place":{"fr":"Arica, Pérou (aujourd’hui Chili)"},"title":{"fr":"Un séisme et un tsunami dévastent Arica"},"note":{"title":{"fr":"Les sources divergent"}}},
 "yavari-sjosatts-pa-titicaca-1870":{"place":{"fr":"Puno, lac Titicaca, Pérou"},"title":{"fr":"Le vapeur Yavari est lancé sur le lac Titicaca"}},
 "skattjagaren-pa-cocoson-1897":{"place":{"fr":"Île Cocos, Costa Rica"},"title":{"fr":"Un chasseur de trésor devient gouverneur de l’île Cocos"}},
+"guldrushen-i-collingwood-1856":{"place":{"fr":"Collingwood, vallée de l’Aorere, Nouvelle-Zélande"},"title":{"fr":"Ruée vers l’or à Collingwood"},"note":{"title":{"fr":"Les sources divergent"}}},
+"pitcairnborna-flyttar-till-norfolk-1856":{"place":{"fr":"Pitcairn, océan Pacifique"},"title":{"fr":"Tout Pitcairn déménage sur l’île Norfolk"},"note":{"title":{"fr":"Les sources divergent"}}},
 "tomatketchup-recept-1812":{"place":{"fr":"Philadelphie, États-Unis (où travaillait James Mease)"},"title":{"fr":"La première recette connue de ketchup à la tomate"},"note":{"title":{"fr":"Les sources divergent"}}},
 "feijoada-i-recife-1827":{"place":{"fr":"Recife, Pernambouc, Brésil"},"title":{"fr":"La feijoada au menu à Recife"},"note":{"title":{"fr":"Les sources divergent"}}},
 "white-australia-politiken":{"place":{"fr":"Toute l’Australie (législation sur l’immigration)"},"title":{"fr":"La politique de l’Australie blanche : loi de 1901, démantelée vers 1973"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -3755,6 +3758,8 @@
 "fosfatet-pa-makatea-1908":{"place":{"fr":"Makatea, archipel des Tuamotu, Polynésie française"},"title":{"fr":"L’exploitation du phosphate à Makatea"},"note":{"title":{"fr":"Les sources divergent"}}},
 "brooklands-oppnar-1907":{"place":{"fr":"Brooklands, Weybridge, Surrey, Angleterre"},"title":{"fr":"Ouverture du circuit de Brooklands"}},
 "branden-i-thessaloniki-1917":{"place":{"fr":"Thessalonique, Grèce"},"title":{"fr":"Le grand incendie de Thessalonique"},"note":{"title":{"fr":"Les sources divergent"}}},
+"jordbavningen-i-murchison-1929":{"place":{"fr":"Murchison, Nouvelle-Zélande"},"title":{"fr":"Le séisme de Murchison"},"note":{"title":{"fr":"Les sources divergent"}}},
+"abel-tasman-nationalpark-1942":{"place":{"fr":"Parc national Abel Tasman, Nouvelle-Zélande"},"title":{"fr":"Inauguration du parc national Abel Tasman"}},
 "caesarsalladen-i-tijuana-1924":{"place":{"fr":"Tijuana, Basse-Californie, Mexique"},"title":{"fr":"La salade César est créée à Tijuana"},"note":{"title":{"fr":"Les sources divergent"}}},
 "pavlova-recept-1929":{"place":{"fr":"Nouvelle-Zélande (repère à Wellington)"},"title":{"fr":"Une recette de gâteau pavlova en Nouvelle-Zélande"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -4822,5 +4827,6 @@
 "chinchorro-blir-varldsarv-2021":{"place":{"fr":"Arica et Camarones, Chili (repère à Arica)"},"title":{"fr":"Les cimetières chinchorros deviennent patrimoine mondial"}},
 "candelariafesten-i-puno-2014":{"place":{"fr":"Puno, Pérou"},"title":{"fr":"La fête de la Candelaria de Puno entre au patrimoine immatériel"}},
 "kristallgrottan-i-naica-2000":{"place":{"fr":"Naica, Chihuahua, Mexique"},"title":{"fr":"Découverte de la grotte des Cristaux de Naica"}},
-"caracazo-1989":{"place":{"fr":"Caracas, Venezuela"},"title":{"fr":"Les émeutes du Caracazo"},"note":{"title":{"fr":"Les sources divergent"}}}
+"caracazo-1989":{"place":{"fr":"Caracas, Venezuela"},"title":{"fr":"Les émeutes du Caracazo"},"note":{"title":{"fr":"Les sources divergent"}}},
+"henderson-blir-varldsarv-1988":{"place":{"fr":"Île Henderson, îles Pitcairn"},"title":{"fr":"L’île Henderson devient patrimoine mondial"}}
 }}
