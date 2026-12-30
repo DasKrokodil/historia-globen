@@ -46,6 +46,7 @@ export function createLinkNotice(app, { schedule = setTimeout, cancel = clearTim
   let action = null; // en valfri knapp i raden (#1572), till exempel Starta om turen
   let backAction = null; // en andra valfri knapp (#4208): Tillbaka till året man stod på före en tur eller lektion
   let timer = null;
+  let shown = 0; // räknar visningarna, så att en uppskjuten stängning inte tar ett besked som kommit efter
 
   function hide() {
     if (timer != null) cancel(timer);
@@ -73,6 +74,7 @@ export function createLinkNotice(app, { schedule = setTimeout, cancel = clearTim
     text.textContent = line;
     card.hidden = false; // stängregistret märker det (watch) och stänger det som en ny yta stänger
     timer = schedule(hide, ms);
+    shown++;
   }
 
   /** Visar raden för problemen, och döljer den om listan är tom. Ersätter en rad som redan visas. */
@@ -95,7 +97,11 @@ export function createLinkNotice(app, { schedule = setTimeout, cancel = clearTim
   }, true);
   timeline.addEventListener('change', hide);
   timeline.addEventListener('playstate', () => { if (timeline.playing) hide(); });
-  // Tillbaka rensar raden, utom när popstate är markeringen som js/controllers/back.js själv tar bort när en yta stängs (ett kort i en tur, #5346)
-  window.addEventListener('popstate', () => { if (!app.back?.pending) hide(); });
+  // Bakåt stänger raden, utom när popstate är markeringen som js/controllers/back.js själv tog bort när en meny stängdes (#5447: beskedet om
+  // Jämför två tider försvann direkt). back.js lyssnar efter denna, så frågan ställs först när alla popstate-lyssnare är klara.
+  window.addEventListener('popstate', () => {
+    const before = shown;
+    setTimeout(() => { if (shown === before && !app.back?.ownPop) hide(); }, 0);
+  });
   return { show, showText, hide };
 }

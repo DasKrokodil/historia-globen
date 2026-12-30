@@ -2847,6 +2847,19 @@ def tolka_indata(env, idag=None):
     return {'lage': lage, 'namn': namn, 'urval': urval, 'adresser': adresser_lista, 'torr': torr}
 
 
+def bildsok_uttryckliga_id(urval, rot=None):
+    """Sant när urvalet är händelse-id (inte 'alla' och inte ett tema i data/teman.json): då söks också Wikipedia-artikeln (#5401)."""
+    rot = Path(rot) if rot else Path(__file__).resolve().parent.parent
+    urval = (urval or '').strip()
+    if not urval or urval.lower() == BILDSOK_ALLA:
+        return False
+    try:
+        teman = {t['id'] for t in json.loads((rot / 'data' / 'teman.json').read_text(encoding='utf-8'))['themes']}
+    except (OSError, ValueError, KeyError):
+        teman = set()
+    return urval not in teman
+
+
 def indata_argv(i, urls_fil=None):
     """Argumenten till main() för ett annat läge än allt-kvar."""
     argv = ['--namn', i['namn']]
@@ -2856,6 +2869,8 @@ def indata_argv(i, urls_fil=None):
         argv += ['--huvudstader', i['urval'], '--stader', '--hela']
     elif i['lage'] == 'bildsok':
         argv += ['--bildsok', i['urval']]
+        if bildsok_uttryckliga_id(i['urval']):
+            argv += ['--artikelbilder']  # #5401: sök också i händelsens Wikipedia-artikel när Commons sökmotor är överbelastad
     elif i['lage'] == 'bildkandidater':
         argv += ['--bildkandidater'] + (['--region', i['urval']] if i['urval'] else [])
     elif i['lage'] == 'figurbilder':

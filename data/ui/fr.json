@@ -233,7 +233,7 @@
   "help.lagerT": "Calques ouvre un menu : choisissez un préréglage en haut, ou activez et désactivez les calques un par un sous Plus d’options. Tout désactiver éteint tout, et Rétablir revient au préréglage de départ.",
   "help.lagerS": "Tout en bas, Que signifient les symboles ? explique les médailles, les points et les groupes sur la carte.",
   "help.s5": "Deux curseurs",
-  "help.s5t": "La frise a deux curseurs, et celui qui s’affiche suit l’année. Les boutons au-dessus du curseur, « Avant 3000 av. J.-C. » et « De 3000 av. J.-C. à aujourd’hui », changent de curseur. Quand vous faites glisser, le mouvement s’arrête au bord, mais les boutons de pas, la lecture et « Aller à une année » vous font franchir la limite. Les barres // sur la frise indiquent où l’échelle change.",
+  "help.s5t": "La frise a deux curseurs, et celui qui s’affiche suit l’année. Les boutons au-dessus du curseur, « Avant 3000 av. J.-C. » et « De 3000 av. J.-C. à aujourd’hui », changent de curseur. Quand vous faites glisser, le mouvement s’arrête au bord, mais les boutons de pas, la lecture et « Aller à une année » vous font franchir la limite. Les barres obliques // sur la frise indiquent où l’échelle change.",
   "help.s6": "Marqueurs estompés",
   "help.s6t": "Ils ont eu lieu un certain temps avant ou après l’année : proches dans le temps, mais pas simultanés. La liste Au même moment indique combien d’années les séparent.",
   "help.s5k": "Au clavier, les touches fléchées vous font aussi franchir la limite, et Début et Fin vont aux extrémités du curseur.",
@@ -464,7 +464,7 @@
   "theme.filters": "Tous les événements du domaine sont affichés, quelles que soient les catégories choisies.",
   "theme.emptyYear": "Il n’y a aucun événement du domaine cette année.",
   "theme.emptyYearNext": "Il n’y a aucun événement du domaine cette année. Événement suivant : {next}.",
-  "theme.unavailable": "Ce domaine n’est pas disponible. Choisissez-en un autre dans Rechercher et suivre.",
+  "theme.unavailable": "Ce domaine n’est pas disponible. Choisissez-en un autre dans Chercher.",
   "theme.scope.events": [
     "Cela comprend : {count} événement",
     "Cela comprend : {count} événements"
@@ -2152,7 +2152,7 @@
   "prova.sprak.pilot": "Une petite sélection parmi les milliers de langues du monde. Les côtes sont celles d’aujourd’hui. Un point montre un lieu, pas toute la région où la langue était parlée.",
   "prova.sprak.scen.marke": "Langue et écriture",
   "prova.sprak.scen.lamna": "Quitter",
-  "prova.sprak.laddar": "Dessin du globe …",
+  "prova.sprak.laddar": "Tracé du globe…",
   "prova.sprak.klotFel": "Le globe n’a pas pu être affiché sur cet appareil. La liste et les fiches fonctionnent quand même.",
   "prova.sprak.scen.lamnaEtikett": "Quitter la vue des langues et revenir au domaine",
   "prova.sprak.fork.knapp": "Légende",

@@ -107,5 +107,5 @@ export function createBack({ surfaces, hash = () => location.hash, history: hist
 
   surfaces.onChange = sync;
   const timer = typeof setInterval === 'function' && interval > 0 ? setInterval(sync, interval) : null; // ytor som stänger utan registret märks här
-  return { consume, sync, cardOnTop, release, get pending() { return skip > 0; }, get marked() { return marked; }, get ownPop() { return own; }, stop() { if (timer) clearInterval(timer); surfaces.onChange = null; } };
+  return { consume, sync, cardOnTop, release, get marked() { return marked; }, get ownPop() { return own; }, stop() { if (timer) clearInterval(timer); surfaces.onChange = null; } };
 }

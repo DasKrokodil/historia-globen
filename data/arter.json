@@ -85,18 +85,19 @@
         "width": 800,
         "height": 600,
         "caption": {
-          "sv": "Baishiyagrottan på Tibetanska högplatån, där Xiahe-underkäken hittades. Nutida foto (2016) av grottans ingång. Licens: CC BY-SA 4.0.",
-          "en": "Baishiya Karst Cave on the Tibetan Plateau, where the Xiahe mandible was found. Present-day photo (2016) of the cave entrance. Licence: CC BY-SA 4.0.",
-          "de": "Die Baishiya-Karsthöhle auf dem Tibetischen Hochland, wo der Unterkiefer von Xiahe gefunden wurde. Heutiges Foto (2016) des Höhleneingangs. Lizenz: CC BY-SA 4.0.",
-          "es": "La cueva kárstica de Baishiya, en la meseta tibetana, donde se halló la mandíbula de Xiahe. Foto actual (2016) de la entrada de la cueva. Licencia: CC BY-SA 4.0.",
-          "fr": "La grotte karstique de Baishiya, sur le plateau tibétain, où la mandibule de Xiahe a été découverte. Photo actuelle (2016) de l’entrée de la grotte. Licence : CC BY-SA 4.0."
+          "sv": "Ingången till Baishiyagrottan på Tibetanska högplatån (foto 2016). Här hittades också Xiahe-underkäken, minst 160 000 år gammal, ett annat och äldre fynd än kortets revben. Licens: CC BY-SA 4.0.",
+          "en": "Entrance to Baishiya Karst Cave on the Tibetan Plateau (photo 2016). The Xiahe mandible, at least 160,000 years old, was also found here: a different and older find than the card’s rib. Licence: CC BY-SA 4.0.",
+          "de": "Eingang der Baishiya-Karsthöhle auf dem Tibetischen Hochland (Foto 2016). Hier wurde auch der mindestens 160 000 Jahre alte Unterkiefer von Xiahe gefunden, ein anderer und älterer Fund als die Rippe auf der Karte. Lizenz: CC BY-SA 4.0.",
+          "es": "Entrada de la cueva kárstica de Baishiya, en la meseta tibetana (foto de 2016). Aquí se halló también la mandíbula de Xiahe, de al menos 160 000 años: un hallazgo distinto y más antiguo que la costilla de la ficha. Licencia: CC BY-SA 4.0.",
+          "fr": "Entrée de la grotte karstique de Baishiya, sur le plateau tibétain (photo de 2016). La mandibule de Xiahe, vieille d’au moins 160 000 ans, y a aussi été découverte : une trouvaille différente et plus ancienne que la côte de la fiche. Licence : CC BY-SA 4.0."
         },
         "credit": "Dongju Zhang / Wikimedia Commons",
         "license": "CC BY-SA 4.0",
         "source": "commons-art-denisovaner"
       },
       "sources": [
-        "xia-2024-baishiya"
+        "xia-2024-baishiya",
+        "chen-2019-xiahe"
       ],
       "review": "source-checked"
     },
@@ -159,11 +160,11 @@
         "width": 800,
         "height": 600,
         "caption": {
-          "sv": "Avgjutning av en skalltak av Homo erectus, ”Pekingmänniskan” från Zhoukoudiangrottan nära Peking (skylten anger 300 000–400 000 år), på ett museum. Ett annat fynd än kortets Ngandong. Foto från 2018. Licens: CC BY-SA 4.0.",
-          "en": "Cast of a Homo erectus skullcap, “Peking Man” from the Zhoukoudian cave near Beijing (the sign gives 300,000–400,000 years), in a museum. A different find from the card’s Ngandong. Photo from 2018. Licence: CC BY-SA 4.0.",
-          "de": "Abguss einer Schädelkalotte von Homo erectus, „Pekingmensch“ aus der Zhoukoudian-Höhle bei Peking (das Schild nennt 300 000–400 000 Jahre), in einem Museum. Ein anderer Fund als Ngandong auf der Karte. Foto von 2018. Lizenz: CC BY-SA 4.0.",
-          "es": "Réplica de una calota de Homo erectus, el «hombre de Pekín» de la cueva de Zhoukoudian, cerca de Pekín (el cartel indica 300 000–400 000 años), en un museo. Es un hallazgo distinto del de Ngandong de la ficha. Foto de 2018. Licencia: CC BY-SA 4.0.",
-          "fr": "Moulage d’une calotte crânienne d’Homo erectus, l’« homme de Pékin » de la grotte de Zhoukoudian près de Pékin (le panneau indique 300 000 à 400 000 ans), dans un musée. Une autre découverte que celle de Ngandong sur la fiche. Photo de 2018. Licence : CC BY-SA 4.0."
+          "sv": "Avgjutning av ett skalltak av Homo erectus, ”Pekingmänniskan” från Zhoukoudian nära Peking, på ett museum. Ett annat fynd än kortets Ngandong. Källorna skiljer sig: skylten anger 300 000–400 000 år, medan en datering från 2009 ger de nedre fyndlagren cirka 680 000–780 000 år. Foto från 2018. Licens: CC BY-SA 4.0.",
+          "en": "Cast of a Homo erectus skullcap, “Peking Man” from Zhoukoudian near Beijing, in a museum. A different find from the card’s Ngandong. The sources differ: the sign gives 300,000–400,000 years, while a 2009 dating puts the lower find layers at about 680,000–780,000 years. Photo from 2018. Licence: CC BY-SA 4.0.",
+          "de": "Abguss einer Schädelkalotte von Homo erectus, „Pekingmensch“ aus Zhoukoudian bei Peking, in einem Museum. Ein anderer Fund als Ngandong auf der Karte. Die Quellen weichen voneinander ab: Das Schild nennt 300 000–400 000 Jahre, eine Datierung von 2009 ergibt für die unteren Fundschichten etwa 680 000–780 000 Jahre. Foto von 2018. Lizenz: CC BY-SA 4.0.",
+          "es": "Réplica de una calota de Homo erectus, el «hombre de Pekín» de Zhoukoudian, cerca de Pekín, en un museo. Es un hallazgo distinto del de Ngandong de la ficha. Las fuentes difieren: el cartel indica 300 000–400 000 años, mientras que una datación de 2009 sitúa las capas inferiores en unos 680 000–780 000 años. Foto de 2018. Licencia: CC BY-SA 4.0.",
+          "fr": "Moulage d’une calotte crânienne d’Homo erectus, l’« homme de Pékin » de Zhoukoudian près de Pékin, dans un musée. Une autre découverte que celle de Ngandong sur la fiche. Les sources divergent : le panneau indique 300 000 à 400 000 ans, tandis qu’une datation de 2009 situe les couches inférieures à environ 680 000 à 780 000 ans. Photo de 2018. Licence : CC BY-SA 4.0."
         },
         "credit": "Netha Hussain / Wikimedia Commons",
         "license": "CC BY-SA 4.0",
@@ -171,7 +172,8 @@
       },
       "sources": [
         "rizal-2020-ngandong",
-        "indriati-2011-solo-terrace"
+        "indriati-2011-solo-terrace",
+        "shen-2009-zhoukoudian"
       ],
       "review": "source-checked",
       "size": {
@@ -448,11 +450,11 @@
         "width": 800,
         "height": 600,
         "caption": {
-          "sv": "De första mellanhandsbenen från Homo naledi: sju har hittats i Dinaledikammaren. Beteckningarna under benen (U.W. 101-…) är fyndnummer. Foto från 2015. Licens: CC BY-SA 4.0.",
-          "en": "The first metacarpals of Homo naledi: seven have been recovered from the Dinaledi Chamber. The labels under the bones (U.W. 101-…) are specimen numbers. Photo from 2015. Licence: CC BY-SA 4.0.",
-          "de": "Die ersten Mittelhandknochen von Homo naledi: Sieben wurden in der Dinaledi-Kammer geborgen. Die Beschriftungen unter den Knochen (U.W. 101-…) sind Fundnummern. Foto von 2015. Lizenz: CC BY-SA 4.0.",
-          "es": "Los primeros metacarpianos de Homo naledi: se han recuperado siete en la cámara de Dinaledi. Las etiquetas bajo los huesos (U.W. 101-…) son números de hallazgo. Foto de 2015. Licencia: CC BY-SA 4.0.",
-          "fr": "Les premiers métacarpiens d’Homo naledi : sept ont été retrouvés dans la chambre de Dinaledi. Les étiquettes sous les os (U.W. 101-…) sont des numéros de spécimen. Photo de 2015. Licence : CC BY-SA 4.0."
+          "sv": "Tummens mellanhandsben (metacarpale I) från Homo naledi: sju har hittats i Dinaledikammaren. De två längst till höger visas för jämförelse: en schimpans och fyndet MH2 (Australopithecus sediba). U.W. 101-… är fyndnummer. Bildmontage ur eLife, 2015. Licens: CC BY-SA 4.0.",
+          "en": "Thumb metacarpals (first metacarpals) of Homo naledi: seven have been recovered from the Dinaledi Chamber. The two on the far right are shown for comparison: a chimpanzee and the MH2 find (Australopithecus sediba). U.W. 101-… are specimen numbers. Composite image from eLife, 2015. Licence: CC BY-SA 4.0.",
+          "de": "Mittelhandknochen des Daumens (Metacarpale I) von Homo naledi: Sieben wurden in der Dinaledi-Kammer geborgen. Die beiden ganz rechts dienen dem Vergleich: ein Schimpanse und der Fund MH2 (Australopithecus sediba). U.W. 101-… sind Fundnummern. Bildmontage aus eLife, 2015. Lizenz: CC BY-SA 4.0.",
+          "es": "Metacarpianos del pulgar (primer metacarpiano) de Homo naledi: se han recuperado siete en la cámara de Dinaledi. Los dos de la derecha se muestran para comparar: un chimpancé y el hallazgo MH2 (Australopithecus sediba). U.W. 101-… son números de hallazgo. Montaje de imágenes de eLife, 2015. Licencia: CC BY-SA 4.0.",
+          "fr": "Métacarpiens du pouce (premier métacarpien) d’Homo naledi : sept ont été retrouvés dans la chambre de Dinaledi. Les deux tout à droite servent de comparaison : un chimpanzé et le spécimen MH2 (Australopithecus sediba). U.W. 101-… sont des numéros de spécimen. Montage d’images tiré d’eLife, 2015. Licence : CC BY-SA 4.0."
         },
         "credit": "Lee Roger Berger research team / Wikimedia Commons",
         "license": "CC BY-SA 4.0",
@@ -735,7 +737,21 @@
           "fr": "La dent présente des traits communs à plusieurs groupes humains archaïques. L’espèce reste indéterminée."
         }
       },
-      "image": null,
+      "image": {
+       "file": "images/arter/arkaisk-manniska-grotta.webp",
+       "width": 800,
+       "height": 600,
+       "caption": {
+        "sv": "Ingången till grottan Gua Dagang (Traders’ Cave) i Niah nationalpark på Borneo, där tanden hittades. Nutida foto (2014), inte av fyndet. Licens: CC BY-SA 2.0.",
+        "en": "Entrance to Gua Dagang (Traders’ Cave) in Niah National Park on Borneo, where the tooth was found. Present-day photo (2014), not of the find itself. Licence: CC BY-SA 2.0.",
+        "de": "Eingang der Höhle Gua Dagang (Traders’ Cave) im Niah-Nationalpark auf Borneo, wo der Zahn gefunden wurde. Heutiges Foto (2014), nicht vom Fund selbst. Lizenz: CC BY-SA 2.0.",
+        "es": "Entrada de la cueva Gua Dagang (Traders’ Cave), en el parque nacional de Niah, en Borneo, donde se halló el diente. Foto actual (2014), no del hallazgo. Licencia: CC BY-SA 2.0.",
+        "fr": "Entrée de la grotte Gua Dagang (Traders’ Cave), dans le parc national de Niah à Bornéo, où la dent a été découverte. Photo actuelle (2014), pas du vestige lui-même. Licence : CC BY-SA 2.0."
+       },
+       "credit": "Bernard Dupont / Wikimedia Commons",
+       "license": "CC BY-SA 2.0",
+       "source": "commons-art-arkaisk-manniska"
+      },
       "sources": [
         "curnoe-2025-gua-dagang"
       ],

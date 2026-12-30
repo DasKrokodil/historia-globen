@@ -960,7 +960,8 @@ async function start() {
     // Ett helt datum ("1914-07-28") går till dess år, och ett ensamt årtal får raden först även när det finns träffar (#5347)
     const datum = ar === null ? parseYearInput(q) : null;
     const jar = ar ?? (datum?.type === 'date' ? datum.year : rows.length ? null : arIFras(q));
-    if (jar === null) return rows;
+    // Ett år utanför tidslinjen ("99999") ger ingen rad som inte gör något (#5447)
+    if (jar === null || jar < timeline.scales[0].from || jar > timeline.scales.at(-1).to) return rows;
     if (rows.length && ar === null && datum?.type !== 'date') return rows;
     const rest = ar !== null || datum?.type === 'date' ? '' : utanArtal(q);
     const jump = { key: `year:${jar}`, label: ui('search.jumpYear', { year: formatYear(jar) }), from: jar, to: jar, sub: '', color: 'var(--brass)' };
