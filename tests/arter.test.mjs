@@ -101,5 +101,5 @@ test('artbilderna har fil, mått, licens, källa och text på fem språk, och en
       for (const lang of ['sv', 'en', 'de', 'es', 'fr']) assert.ok(img.caption[lang]?.trim(), img.file + ': ' + lang);
     }
   }
-  assert.deepEqual(species.filter(s => s.interpretation).map(s => s.id), ['homo-floresiensis']);
+  assert.deepEqual(species.filter(s => s.interpretation).map(s => s.id).sort(), ['denisovaner', 'homo-floresiensis']);
 });

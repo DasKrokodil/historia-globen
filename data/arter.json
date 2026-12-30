@@ -95,9 +95,26 @@
         "license": "CC BY-SA 4.0",
         "source": "commons-art-denisovaner"
       },
+      "interpretation": {
+        "file": "images/arter/denisovaner-tolkning.webp",
+        "width": 640,
+        "height": 640,
+        "caption": {
+          "sv": "Bygger på skallen från Harbin i nordöstra Kina, inte på kortets revben. Skallen är över 146 000 år gammal, alltså mycket äldre än revbenet. Den föreslogs 2021 som en egen art, Homo longi, men mitokondrie-DNA ur tandsten kopplade den 2025 till denisovanerna. Skallen är återskapad i 3D från filmer. Underkäken och de tänder som saknas är kompletterade efter en skalle av Homo erectus. Mjukdelarna är anpassade från nutida människa och schimpans; näsa, läppar, öron, ögon och uttryck är tolkning. Hudfärg och hår är okända och visas inte.",
+          "en": "Based on the skull from Harbin in north-eastern China, not on the card’s rib. The skull is more than 146,000 years old, much older than the rib. In 2021 it was proposed as a separate species, Homo longi, but in 2025 mitochondrial DNA from dental calculus linked it to the Denisovans. The skull was recreated in 3D from videos. The lower jaw and missing teeth were filled in from a Homo erectus skull. The soft tissue was adapted from modern humans and chimpanzees; nose, lips, ears, eyes and expression are interpretation. Skin colour and hair are unknown and not shown.",
+          "de": "Beruht auf dem Schädel aus Harbin im Nordosten Chinas, nicht auf der Rippe auf der Karte. Der Schädel ist mehr als 146.000 Jahre alt, also viel älter als die Rippe. 2021 wurde er als eigene Art Homo longi vorgeschlagen, doch mitochondriale DNA aus Zahnstein brachte ihn 2025 mit den Denisova-Menschen in Verbindung. Der Schädel wurde anhand von Videos in 3D nachgebildet. Unterkiefer und fehlende Zähne sind nach einem Schädel von Homo erectus ergänzt. Die Weichteile wurden von heutigen Menschen und Schimpansen angepasst; Nase, Lippen, Ohren, Augen und Ausdruck sind Deutung. Hautfarbe und Haare sind unbekannt und werden nicht gezeigt.",
+          "es": "Se basa en el cráneo de Harbin, en el noreste de China, no en la costilla de la ficha. El cráneo tiene más de 146 000 años, es decir, es mucho más antiguo que la costilla. En 2021 se propuso como una especie propia, Homo longi, pero en 2025 el ADN mitocondrial del sarro dental lo vinculó con los denisovanos. El cráneo se recreó en 3D a partir de vídeos. La mandíbula y los dientes que faltan se completaron a partir de un cráneo de Homo erectus. Los tejidos blandos se adaptaron a partir de humanos actuales y chimpancés; la nariz, los labios, las orejas, los ojos y la expresión son interpretación. El color de la piel y el pelo se desconocen y no se muestran.",
+          "fr": "D’après le crâne de Harbin, dans le nord-est de la Chine, et non la côte de la fiche. Ce crâne a plus de 146 000 ans : il est donc bien plus ancien que la côte. En 2021, il a été proposé comme une espèce à part, Homo longi, mais en 2025, l’ADN mitochondrial du tartre dentaire l’a relié aux Dénisoviens. Le crâne a été recréé en 3D à partir de vidéos. La mandibule et les dents manquantes ont été complétées d’après un crâne d’Homo erectus. Les tissus mous ont été adaptés à partir de l’être humain actuel et du chimpanzé ; le nez, les lèvres, les oreilles, les yeux et l’expression sont une interprétation. La couleur de la peau et les cheveux sont inconnus et ne sont pas montrés."
+        },
+        "credit": "Cicero Moraes / Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source": "commons-harbin-moraes-gra"
+      },
       "sources": [
         "xia-2024-baishiya",
-        "chen-2019-xiahe"
+        "chen-2019-xiahe",
+        "fu-2025-harbin-mtdna",
+        "moraes-2023-harbin"
       ],
       "review": "source-checked"
     },
