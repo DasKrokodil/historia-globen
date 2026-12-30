@@ -560,6 +560,7 @@ async function start() {
   };
   panel.onFilter = (...a) => { store.setFilters(panel.filters); app.refresh(...a); };
   ff.onSelect = (...a) => app.select(...a);
+  ff.onReopen = () => app.refresh();
   ff.onReveal = () => app.select(null); // samma som × i faktarutan
   ff.onArcs = pairs => { globe.setArcs(pairs); flatMap.setArcs(pairs); };
   // På dator och surfplatta får faktarutan ensam vara läsytan. FunFacts behåller

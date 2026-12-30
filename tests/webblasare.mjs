@@ -27399,6 +27399,40 @@ async function run(browser, vp) {
     }
     return 'ARIA-snapshots på fem språk: rubriker, årtal en gång, expanderat läge, tyst kort under intervallet och rätt platsnamn utan dubbelt felbesked';
   });
+  // #4930: arket som fällts ner i smal bredd är ett mobilläge. Tillbaka på bred skärm ska Visste du?-kortets händelser få sina markörer igen
+  await check('Visste du?-kortets markörer kommer tillbaka när fönstret blir brett igen (#4930)', async () => {
+    const bp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        await bp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await bp.route(u => isFont(u.href), r => r.abort());
+      }
+      await bp.route('**/js/layers/events.js*', async r => {
+        const svar = await r.fetch();
+        await r.fulfill({ response: svar, body: (await svar.text()).replace('constructor(globe, events) {', 'constructor(globe, events) { window.__markorer = this;') });
+      });
+      await bp.setViewportSize({ width: 1280, height: 800 });
+      await bp.goto(`${BASE}?ny=94&lang=sv#y=-2500`);
+      await bp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const stora = () => bp.evaluate(() => window.__markorer.sprites.filter(x => x.visible && x.userData.big).map(x => x.userData.event.id).sort().join());
+      await bp.waitForFunction(() => window.__markorer?.sprites.some(x => x.visible && x.userData.big), null, { timeout: T.step });
+      const fore = await stora();
+      await bp.setViewportSize({ width: 400, height: 800 });
+      // Ett drag i klotet fäller ner arket (#239)
+      await bp.evaluate(() => {
+        const c = document.getElementById('globe-canvas'), ev = (type, x) => c.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: 300, pointerId: 7, bubbles: true }));
+        ev('pointerdown', 100); ev('pointermove', 160); ev('pointerup', 160);
+      });
+      // Ett hopp till samma år ritar om medan arket är nere: då släcks kortets markörer (annars provar kontrollen ingenting)
+      await bp.click('#year-jump');
+      await bp.fill('#jump-input', '2500 f.Kr.');
+      await bp.press('#jump-input', 'Enter');
+      await bp.waitForFunction(() => !window.__markorer.sprites.some(x => x.visible && x.userData.big), null, { timeout: T.step });
+      await bp.setViewportSize({ width: 1280, height: 800 });
+      await bp.waitForFunction(v => window.__markorer.sprites.filter(x => x.visible && x.userData.big).map(x => x.userData.event.id).sort().join() === v, fore, { timeout: T.step });
+      return `markörerna för kortet tillbaka: ${fore}`;
+    } finally { await bp.close(); }
+  });
   // #965: epokknapparna i intervallformuläret (#845 del 3): ett klick väljer intervallet, adressen och Bakåt följer med,
   // knapparna går att nå med tangentbordet, rymmer sig i bredden, och stoppas under en tur (samma spärr som formuläret).
   await check('epokknapparna i intervallformuläret väljer ett intervall med ett klick (#965)', async () => {
