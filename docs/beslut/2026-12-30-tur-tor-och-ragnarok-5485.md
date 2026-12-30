@@ -1,6 +1,6 @@
 # Turen Tor, Mjölner och Ragnarök (#5485, pilotens första tur)
 
-**Datum:** 2026-12-30. Bygger på DasKrokodils beslut samma dag om mytologipiloten (`2026-12-30-mytologier-pilot-och-upplagg.md`, PR #5489) och på [2026-12-23](2026-12-23-mytologi-463.md). Inget nytt format, ingen ny kategori, inget nytt beroende.
+**Datum:** 2026-12-30. Bygger på DasKrokodils beslut samma dag om mytologipiloten ([2026-12-30-mytologier-pilot-och-upplagg.md](2026-12-30-mytologier-pilot-och-upplagg.md)) och på [2026-12-23](2026-12-23-mytologi-463.md). Inget nytt format, ingen ny kategori, inget nytt beroende.
 
 ## Så är turen byggd (byggsessionens val inom beslutet)
 1. **Tio steg.** Inledningen är steg 1 och det som lever kvar i dag är steg 10. Däremellan: hammaren smids, hammaren stjäls (Trymskvädet), Tor fiskar Midgårdsormen, amuletten från Kvinneby, Uppsala, och tre steg om Ragnarök.
