@@ -1,0 +1,105 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Gilgamesh_and_Enkidu_slaying_Humbaba_at_the_Cedar_Forest._From_Iraq%3B_purchase._19th-17th_century_BCE._Vorderasiatisches_Museum%2C_Berlin.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "mesopotamien-humbaba.jpg",
+   "bytes": 12193006,
+   "sha256": "26bbf0ea209aab12f95452036bd6cd94f940b4f282b992ea552339726d88ea15",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gilgamesh_and_Enkidu_slaying_Humbaba_at_the_Cedar_Forest._From_Iraq%3B_purchase._19th-17th_century_BCE._Vorderasiatisches_Museum%2C_Berlin.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Library_of_Ashurbanipal_The_Flood_Tablet.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "mesopotamien-flodtavlan.jpg",
+   "bytes": 1388657,
+   "sha256": "ff35866f2284352df93288de5657373a21c54925ea94ccb14397e0fa54174535",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Library_of_Ashurbanipal_The_Flood_Tablet.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Popol_vuh.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "maya-popol-vuh.jpg",
+   "bytes": 667880,
+   "sha256": "9058b988770d82fb00fc11be17545535be59bf4fbab1b3cbbd8dfd440b91f18b",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Popol_vuh.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Empiezan_las_historias%28Popol_vuh%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "maya-popol-vuh-2.jpg",
+   "bytes": 559222,
+   "sha256": "b2966ffb8c0c3d1bd62d888d5ce21e1dc2e36a19acd62ab7211ef3927bec070e",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Empiezan_las_historias%28Popol_vuh%29.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Tovar_Codex_%28folio_134%29.png",
+   "id": null,
+   "status": "ok",
+   "fil": "aztek-tovar-134.png",
+   "bytes": 1796415,
+   "sha256": "ccec69a67d7c3fd83e52812b1855d4aaac925127d76c3c7e55669cbac8eb9a15",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tovar_Codex_%28folio_134%29.png",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Codex_Borbonicus_%28p._34%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "aztek-borbonicus-34.jpg",
+   "bytes": 357871,
+   "sha256": "d537c48d42e6b3c7e8b103e300c87e505aa785969a7431eca2291daf1fa94d54",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Codex_Borbonicus_%28p._34%29.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%A8topa_del_temple_de_Zeus_d%27Ol%C3%ADmpia_amb_representaci%C3%B3_d%27H%C3%A8racles_i_les_pomes_de_les_Hesp%C3%A8rides_%28Museu_Arqueol%C3%B2gic_d%27Ol%C3%ADmpia%29.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "herakles-applen-2.jpg",
+   "bytes": 1125233,
+   "sha256": "9a82554bfa8471e77432e7be384a3740a6202552e65e56ca913c339477f62aed",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%A8topa_del_temple_de_Zeus_d%27Ol%C3%ADmpia_amb_representaci%C3%B3_d%27H%C3%A8racles_i_les_pomes_de_les_Hesp%C3%A8rides_%28Museu_Arqueol%C3%B2gic_d%27Ol%C3%ADmpia%29.JPG",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/2007_Greece_Olympia_Museum_Herakles_and_Atlas.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "herakles-applen-3.jpg",
+   "bytes": 1876194,
+   "sha256": "a8bbb0d9b76464e47db80a65771cba52faea6edbeb2b5ef88f94288c6e4a92ff",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/2007_Greece_Olympia_Museum_Herakles_and_Atlas.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo%7Crevisions&iiprop=extmetadata%7Csize%7Curl&rvprop=content&rvslots=main&titles=File%3AGilgamesh_and_Enkidu_slaying_Humbaba_at_the_Cedar_Forest._From_Iraq%3B_purchase._19th-17th_century_BCE._Vorderasiatisches_Museum%2C_Berlin.jpg%7CFile%3ALibrary_of_Ashurbanipal_The_Flood_Tablet.jpg%7CFile%3APopol_vuh.jpg%7CFile%3AEmpiezan_las_historias%28Popol_vuh%29.jpg%7CFile%3ATovar_Codex_%28folio_134%29.png%7CFile%3ACodex_Borbonicus_%28p._34%29.jpg%7CFile%3AM%C3%A8topa_del_temple_de_Zeus_d%27Ol%C3%ADmpia_amb_representaci%C3%B3_d%27H%C3%A8racles_i_les_pomes_de_les_Hesp%C3%A8rides_%28Museu_Arqueol%C3%B2gic_d%27Ol%C3%ADmpia%29.JPG%7CFile%3A2007_Greece_Olympia_Museum_Herakles_and_Atlas.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "metadata-1.json",
+   "bytes": 26729,
+   "sha256": "9a181061da457e6d277f60963f1bd050a4357b9777776f475d960b66b997d901",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo%7Crevisions&iiprop=extmetadata%7Csize%7Curl&rvprop=content&rvslots=main&titles=File%3AGilgamesh_and_Enkidu_slaying_Humbaba_at_the_Cedar_Forest._From_Iraq%3B_purchase._19th-17th_century_BCE._Vorderasiatisches_Museum%2C_Berlin.jpg%7CFile%3ALibrary_of_Ashurbanipal_The_Flood_Tablet.jpg%7CFile%3APopol_vuh.jpg%7CFile%3AEmpiezan_las_historias%28Popol_vuh%29.jpg%7CFile%3ATovar_Codex_%28folio_134%29.png%7CFile%3ACodex_Borbonicus_%28p._34%29.jpg%7CFile%3AM%C3%A8topa_del_temple_de_Zeus_d%27Ol%C3%ADmpia_amb_representaci%C3%B3_d%27H%C3%A8racles_i_les_pomes_de_les_Hesp%C3%A8rides_%28Museu_Arqueol%C3%B2gic_d%27Ol%C3%ADmpia%29.JPG%7CFile%3A2007_Greece_Olympia_Museum_Herakles_and_Atlas.jpg",
+   "datum": "2026-12-30"
+  }
+ ],
+ "stoppad": null
+}
