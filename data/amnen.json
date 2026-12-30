@@ -102,6 +102,11 @@
           "tur": "pele-hiiaka-och-maui"
         },
         {
+          "id": "japansk",
+          "namn": { "sv": "Japansk mytologi", "en": "Japanese mythology", "de": "Japanische Mythologie", "es": "Mitología japonesa", "fr": "Mythologie japonaise" },
+          "tur": "amaterasu-och-japans-gudar"
+        },
+        {
           "id": "mesopotamisk",
           "namn": { "sv": "Mesopotamisk mytologi", "en": "Mesopotamian mythology", "de": "Mesopotamische Mythologie", "es": "Mitología mesopotámica", "fr": "Mythologie mésopotamienne" },
           "tur": "gilgamesh-inanna-och-marduk"
