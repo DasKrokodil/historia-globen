@@ -5731,13 +5731,17 @@ async function run(browser, vp) {
       await tp.screenshot({ path: path.join(OUT, `${vp.name}-vasen-herakles-slutet.png`) });
       await d.locator('[data-alla]').click();
       await d.locator('[data-korthet]').first().waitFor({ state: 'attached', timeout: T.step });
-      for (const [i, id] of intros.map(x => x.id).entries()) {
+      for (const [i, { id, picture }] of intros.entries()) {
         const k = d.locator(`[data-korthet="${id}"]`), rubrik = k.locator('summary');
         await rubrik.scrollIntoViewIfNeeded();
         await tp.screenshot({ path: path.join(OUT, `${vp.name}-mytologi-${id}.png`) });
-        // Bilden i inledningen (#5556): laddad, inte högre än två femtedelar av skärmen och inom bredden
-        const bild = await k.locator('.prova-vasen-bok img').evaluate(async e => { e.loading = 'eager'; await e.decode().catch(() => {}); const b = e.getBoundingClientRect(); return { w: e.naturalWidth, h: b.height, inom: b.left >= 0 && b.right <= innerWidth + 1, max: innerHeight * .4 + 1, alt: e.alt.length }; });
-        if (!bild.w || !bild.inom || bild.h > bild.max || !bild.alt) throw new Error(`${id}: bilden i inledningen är fel: ${JSON.stringify(bild)}`);
+        // Bilden i inledningen (#5556). `picture` är frivilligt: finns det i datan ska bilden vara laddad, inte högre än två femtedelar av skärmen och inom bredden, annars ska ingen bildruta stå där
+        const bok = k.locator('.prova-vasen-bok');
+        if (await bok.count() !== (picture ? 1 : 0)) throw new Error(`${id}: ${await bok.count()} bilder i inledningen, datan har ${picture ? 'en' : 'ingen'}`);
+        if (picture) {
+          const bild = await k.locator('.prova-vasen-bok img').evaluate(async e => { e.loading = 'eager'; await e.decode().catch(() => {}); const b = e.getBoundingClientRect(); return { w: e.naturalWidth, h: b.height, inom: b.left >= 0 && b.right <= innerWidth + 1, max: innerHeight * .4 + 1, alt: e.alt.length }; });
+          if (!bild.w || !bild.inom || bild.h > bild.max || !bild.alt) throw new Error(`${id}: bilden i inledningen är fel: ${JSON.stringify(bild)}`);
+        }
         const sist = k.locator('.review-badge');
         await sist.scrollIntoViewIfNeeded();
         const r = await sist.evaluate(e => { const b = e.getBoundingClientRect(), h = document.querySelector('#prova-vasen header').getBoundingClientRect(); return b.top >= h.bottom - 1 && b.bottom <= innerHeight + 1; });
@@ -8683,7 +8687,7 @@ async function run(browser, vp) {
   });
 
   // #1920: vanliga turer (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
-  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'popol-vuh-hjaltetvillingarna', 'den-femte-solen', 'gilgamesh-inanna-och-marduk', 'shango-oya-och-osun', 'aeneas-romulus-och-remus', 'lugh-cu-chulainn-och-branwen', 'tatueringarnas-historia', 'punktskriftens-historia']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
+  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'popol-vuh-hjaltetvillingarna', 'den-femte-solen', 'gilgamesh-inanna-och-marduk', 'shango-oya-och-osun', 'aeneas-romulus-och-remus', 'lugh-cu-chulainn-och-branwen', 'tatueringarnas-historia', 'punktskriftens-historia', 'kalevala-och-runosangarna']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
     const turen = JSON.parse(fs.readFileSync(`data/turer/${turId}.json`, 'utf8'));
     const lp = await context.newPage();
     const errs = [];
