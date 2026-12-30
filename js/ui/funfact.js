@@ -43,6 +43,7 @@ export function empireStory(group, byId) {
 // Panelens lägen i smal skärm (#239), från minst till störst
 const SHEET = ['closed', 'half', 'full'];
 const narrow = matchMedia('(max-width: 760px)');
+const shortPhone = matchMedia('(max-width: 760px) and (max-height: 740px)'); // samma höjd som "Kort telefon" i css/style.css (#5507)
 // Surfplatta (#4179, S-16): 761-1100 px, och iPad med pekskärm upp till 1194 px (iPad Pro 11 liggande, 1180 px för iPad Air). Där börjar kortet också hopfällt.
 const tabletStart = matchMedia('(min-width: 761px) and (max-width: 1100px), (pointer: coarse) and (min-width: 761px) and (max-width: 1194px)');
 const HINT_KEY = 'hg-ff-drag-hint'; // "Visa mer" vid handtaget har visats (#310, ny text #4215)
@@ -310,6 +311,17 @@ export class FunFacts {
   yieldToSurface() {
     if (!narrow.matches || this.sheetState === 'closed' || this.root.hidden) return;
     this.autoClosed = 'yield';
+    this._show();
+  }
+
+  /**
+   * Ett ämne valdes (#5507): på en kort telefon ryms inte Spela-raden, ämnesknappen och ett halvt utfällt kort samtidigt, så arket fälls ner till
+   * handtaget. Tillfälligt: valet sparas inte, och som vid yieldToSurface öppnar varken nya kort eller Spela det; bara besökarens eget tryck gör det.
+   * Gäller även när året just nu saknar kort, så att nästa kort inte dyker upp halvt utfällt under Spela-raden.
+   */
+  foldForTopic() {
+    if (!shortPhone.matches || this.sheetState === 'closed') return;
+    this.autoClosed = 'amne';
     this._show();
   }
 

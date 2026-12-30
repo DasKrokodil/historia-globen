@@ -241,11 +241,12 @@ for e in json.load(open('data/events.json'))['events']:
 PY
 )
 
-# Språkspelets ljudklipp (#472): audio/resa/ enligt data/resa-ljud.json
+# Språkspelets (#472) och språkvyns (#5558) ljudklipp: audio/resa/ enligt data/resa-ljud.json
 while IFS= read -r f; do copy "$f"; done < <(python3 -I - <<'PY'
 import json
-for clip in json.load(open('data/resa-ljud.json'))['klipp']:
-    print(clip['file'])
+doc = json.load(open('data/resa-ljud.json'))
+for file in sorted({clip['file'] for clip in doc['klipp'] + doc.get('sprakvyn', [])}):
+    print(file)
 PY
 )
 
