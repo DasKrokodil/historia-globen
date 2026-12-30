@@ -22,3 +22,7 @@ Fem amerikanska regioner närmast gränsen når fem händelser (räknat med `too
 ## Inte byggt
 
 Citadelle Laferrière (Haitis Nord) finns redan i texten om Sans-Souci. Tjugo amerikanska regioner har kvar tre händelser och behöver två var, bland dem Tennessee, Utah, Indiana, Montevideo och Puerto Rico. Inga händelser öppnades för dem i omgången.
+
+## #3204 kan stängas
+
+Te Hau ki Tūranga (omgång 4 för Oceanien) och Māui Pōmare var de två uppgifter som höll issuet öppet. Hämtlistorna `issue-3204.txt` och `issue-3204-avtal.txt` i `data/utkast/hamta-kvar/` är borttagna, eftersom sidorna inte längre behöver hämtas hemifrån.
