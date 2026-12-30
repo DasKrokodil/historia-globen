@@ -1,6 +1,6 @@
 {
  "schema": "historia-globen/resa-ljud@1",
- "note": "Ljudklipp till språkspelet i Tidsresenären (#472). Fylls av tools/ljud_sprak.py; filsida, licens och kontrolldatum finns i data/sources.json.",
+ "note": "Ljudklipp till språkspelet i Tidsresenären (klipp, #472) och till språkvyn (sprakvyn, #5558; sprak = id i data/sprak.json). Fylls av tools/ljud_sprak.py; filsida, licens och kontrolldatum finns i data/sources.json.",
  "klipp": [
   {
    "file": "audio/resa/swe-a2026c84a2.mp3",
@@ -771,6 +771,168 @@
    "speaker": "Missatikamekw",
    "lang": "atj",
    "text": "Moriak"
+  }
+ ],
+ "sprakvyn": [
+  {
+   "sprak": "chinese",
+   "file": "audio/resa/cmn-0736abe8ff.mp3",
+   "source": "commons-ll-cmn-0736abe8ff",
+   "speaker": "Levi Highway (列维劳德)",
+   "lang": "cmn",
+   "text": "耕者有其田"
+  },
+  {
+   "sprak": "chinese",
+   "file": "audio/resa/cmn-8b96aaa267.mp3",
+   "source": "commons-ll-cmn-8b96aaa267",
+   "speaker": "Jouketou",
+   "lang": "cmn",
+   "text": "中央广场"
+  },
+  {
+   "sprak": "tamil",
+   "file": "audio/resa/tam-bd1590a08c.mp3",
+   "source": "commons-ll-tam-bd1590a08c",
+   "speaker": "Sriveenkat",
+   "lang": "ta",
+   "text": "பூனை"
+  },
+  {
+   "sprak": "tamil",
+   "file": "audio/resa/tam-0a48317029.mp3",
+   "source": "commons-ll-tam-0a48317029",
+   "speaker": "Sriveenkat",
+   "lang": "ta",
+   "text": "தீவு"
+  },
+  {
+   "sprak": "quechua",
+   "file": "audio/resa/que-f98cc1b370.mp3",
+   "source": "commons-ll-que-f98cc1b370",
+   "speaker": "Eavq",
+   "lang": "qu",
+   "text": "allqu"
+  },
+  {
+   "sprak": "quechua",
+   "file": "audio/resa/que-17e00aec1c.mp3",
+   "source": "commons-ll-que-17e00aec1c",
+   "speaker": "Elwinlhq",
+   "lang": "qu",
+   "text": "sisay"
+  },
+  {
+   "sprak": "hindi",
+   "file": "audio/resa/hin-31e2c117ba.mp3",
+   "source": "commons-ll-hin-31e2c117ba",
+   "speaker": "AryamanA",
+   "lang": "hi",
+   "text": "पानी"
+  },
+  {
+   "sprak": "hindi",
+   "file": "audio/resa/hin-db20c26c12.mp3",
+   "source": "commons-ll-hin-db20c26c12",
+   "speaker": "AryamanA",
+   "lang": "hi",
+   "text": "कुत्ता"
+  },
+  {
+   "sprak": "haitian-creole",
+   "file": "audio/resa/hat-ebd8e94881.mp3",
+   "source": "commons-ll-hat-ebd8e94881",
+   "speaker": "Jnermano",
+   "lang": "ht",
+   "text": "Istwa"
+  },
+  {
+   "sprak": "haitian-creole",
+   "file": "audio/resa/hat-be8de1c65d.mp3",
+   "source": "commons-ll-hat-be8de1c65d",
+   "speaker": "Jnermano",
+   "lang": "ht",
+   "text": "Lavalas"
+  },
+  {
+   "sprak": "basque",
+   "file": "audio/resa/eus-a226416011.mp3",
+   "source": "commons-ll-eus-a226416011",
+   "speaker": "Xabier Cañas",
+   "lang": "eu",
+   "text": "etxe"
+  },
+  {
+   "sprak": "basque",
+   "file": "audio/resa/eus-031684e4a7.mp3",
+   "source": "commons-ll-eus-031684e4a7",
+   "speaker": "Xabier Cañas",
+   "lang": "eu",
+   "text": "katu"
+  },
+  {
+   "sprak": "swahili",
+   "file": "audio/resa/swa-461078cdef.mp3",
+   "source": "commons-ll-swa-461078cdef",
+   "speaker": "Byera04",
+   "lang": "sw",
+   "text": "Pikipiki"
+  },
+  {
+   "sprak": "swahili",
+   "file": "audio/resa/swa-beb174903c.mp3",
+   "source": "commons-ll-swa-beb174903c",
+   "speaker": "Byera04",
+   "lang": "sw",
+   "text": "Morogoro"
+  },
+  {
+   "sprak": "swedish",
+   "file": "audio/resa/swe-a2026c84a2.mp3",
+   "source": "commons-ll-swe-a2026c84a2",
+   "speaker": "Salgo60",
+   "lang": "sv",
+   "text": "sjuksköterska"
+  },
+  {
+   "sprak": "swedish",
+   "file": "audio/resa/swe-30a561a12b.mp3",
+   "source": "commons-ll-swe-30a561a12b",
+   "speaker": "Moonhouse",
+   "lang": "sv",
+   "text": "fredag"
+  },
+  {
+   "sprak": "hebrew",
+   "file": "audio/resa/heb-6ff7efdcc8.mp3",
+   "source": "commons-ll-heb-6ff7efdcc8",
+   "speaker": "YaronSh",
+   "lang": "he",
+   "text": "שלום"
+  },
+  {
+   "sprak": "hebrew",
+   "file": "audio/resa/heb-7f8fcadfec.mp3",
+   "source": "commons-ll-heb-7f8fcadfec",
+   "speaker": "Ijon",
+   "lang": "he",
+   "text": "אוקיינוס"
+  },
+  {
+   "sprak": "santali",
+   "file": "audio/resa/sat-fea5e59646.mp3",
+   "source": "commons-ll-sat-fea5e59646",
+   "speaker": "R Ashwani Banjan Murmu",
+   "lang": "sat",
+   "text": "ᱚᱲᱟᱜ"
+  },
+  {
+   "sprak": "santali",
+   "file": "audio/resa/sat-a5b8b41e81.mp3",
+   "source": "commons-ll-sat-a5b8b41e81",
+   "speaker": "Ramjit Tudu",
+   "lang": "sat",
+   "text": "ᱯᱩᱥᱤ"
   }
  ]
 }

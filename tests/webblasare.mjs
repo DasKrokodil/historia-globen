@@ -8531,7 +8531,7 @@ async function run(browser, vp) {
   });
 
   // #1920: vanliga turer (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
-  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
+  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'popol-vuh-hjaltetvillingarna']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
     const turen = JSON.parse(fs.readFileSync(`data/turer/${turId}.json`, 'utf8'));
     const lp = await context.newPage();
     const errs = [];
@@ -35436,24 +35436,24 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return out.join('; ');
   });
 
+  // Par av synliga ytor vars rektanglar skär varandra med mer än 2 px. Element i element räknas inte.
+  const skar = (tp, urval) => tp.evaluate(sel => {
+    const syns = n => !n.hidden && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== 'hidden' && (n.textContent.trim() || n.matches('button'));
+    const ytor = sel.flatMap(s => [...document.querySelectorAll(s)].filter(syns).map(n => [s, n, n.getBoundingClientRect()]));
+    const fel = [];
+    for (let i = 0; i < ytor.length; i++) for (let j = i + 1; j < ytor.length; j++) {
+      const [a, na, ra] = ytor[i], [b, nb, rb] = ytor[j];
+      if (na.contains(nb) || nb.contains(na)) continue;
+      const dx = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), dy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+      if (dx > 2 && dy > 2) fel.push(`${a} [${[ra.left, ra.top, ra.right, ra.bottom].map(Math.round)}] och ${b} [${[rb.left, rb.top, rb.right, rb.bottom].map(Math.round)}] (${Math.round(dx)} × ${Math.round(dy)} px)`);
+    }
+    if (document.documentElement.scrollWidth > innerWidth) fel.push(`horisontell scroll (${document.documentElement.scrollWidth} px)`);
+    return fel;
+  }, urval);
   // Mobilens överlapp (#5507, DasKrokodils skärmbilder 2026-12-30): flytande ytor som skär varandra och text över text. Marken (#5171) i namnet lägger kontrollen i jobbet amnen.
   await check('Ämnesvyn (#5171): mobilöverlappen (#5507): på mobil ligger ingen yta över en annan: ämnes-Följ med händelsekortet, temats Följ-fält med titel och tidsrad, provlägesraden med medaljerna', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet (provar själv 400 × 800 och 390 × 664)';
     const out = [];
-    // Par av synliga ytor vars rektanglar skär varandra med mer än 2 px. Element i element räknas inte.
-    const skar = (tp, urval) => tp.evaluate(sel => {
-      const syns = n => !n.hidden && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== 'hidden' && (n.textContent.trim() || n.matches('button'));
-      const ytor = sel.flatMap(s => [...document.querySelectorAll(s)].filter(syns).map(n => [s, n, n.getBoundingClientRect()]));
-      const fel = [];
-      for (let i = 0; i < ytor.length; i++) for (let j = i + 1; j < ytor.length; j++) {
-        const [a, na, ra] = ytor[i], [b, nb, rb] = ytor[j];
-        if (na.contains(nb) || nb.contains(na)) continue;
-        const dx = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), dy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
-        if (dx > 2 && dy > 2) fel.push(`${a} [${[ra.left, ra.top, ra.right, ra.bottom].map(Math.round)}] och ${b} [${[rb.left, rb.top, rb.right, rb.bottom].map(Math.round)}] (${Math.round(dx)} × ${Math.round(dy)} px)`);
-      }
-      if (document.documentElement.scrollWidth > innerWidth) fel.push(`horisontell scroll (${document.documentElement.scrollWidth} px)`);
-      return fel;
-    }, urval);
     const AMNE = ['#amnen-spela', '#detail', '#amne-knapp', '.amne-klar', '.amne-beskr', '.amne-status', '.controls', '.top-actions', '#year-jump', '#year-segment'];
     const FOLJ = ['#detail', '#focus-bar .focus-title', '#focus-bar .focus-state', '#focus-action', '#focus-more', '#focus-event-count', '#focus-prev-event', '#focus-next-event', '#focus-scrub', '#focus-facts', '#focus-exit', '.top-actions'];
     const MEDALJ = ['#amnen-spela', '.prova-note .prova-figur-info', '#prova-note button', '.prova-medalj', '.prova-medalj-stang', '#amne-knapp', '.amne-klar', '.top-actions', '#year-segment'];
@@ -35510,7 +35510,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           await tp.locator('#amne-ark [data-amne="ideer"]').tap();
           await tp.locator('#amnen-spela').waitFor({ state: 'visible', timeout: T.step });
           await tp.waitForTimeout(1500);
-          let fel = height >= 800 ? await skar(tp, MEDALJ) : []; // på den korta skärmen ryms inte provlägesraden och ett halvt kort samtidigt (#5507, väntar på beslut)
+          let fel = await skar(tp, MEDALJ);
           if (fel.length) throw new Error(`${matt}, provläge och ämne: ${fel.join('; ')}`);
           // Ett halvt utfällt kort lyfter ämnesraden, och då viker medaljerna. Med kortet ihopfällt ryms de på den höga skärmen och ska synas, fria från raderna.
           await tp.evaluate(() => { if (!document.getElementById('funfact').classList.contains('ff-s-closed')) document.getElementById('ff-min').click(); });
@@ -35523,6 +35523,62 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           out.push(`${matt}: provlägesraden fri, ${medaljer} medaljer`);
         } finally { await tctx.close(); }
       }
+    }
+    return out.join('; ');
+  });
+
+  // Korta telefoner (#5507, DasKrokodils beslut 2026-12-30): Spela-raden, ämnesknappen och ett halvt utfällt Visste du?-kort ryms inte samtidigt, så ett valt ämne
+  // fäller ner kortet. Tillfälligt: det sparade valet rörs inte, och besökarens eget tryck öppnar kortet igen. På en hög telefon händer ingenting.
+  await check('Ämnesvyn (#5171): mobilöverlappen (#5507), korta skärmar: ett valt ämne fäller ner Visste du? så att Spela-raden och ämnesknappen ryms; valet sparas inte och kortet går att öppna igen', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet (provar själv 375 × 550, 360 × 640 och 400 × 800)';
+    const out = [];
+    const YTOR = ['#amnen-spela', '#amne-knapp', '.amne-klar', '.amne-beskr', '.amne-status', '#funfact', '.top-actions', '#year-jump', '#year-segment'];
+    for (const [width, height, kort] of [[375, 550, true], [360, 640, true], [400, 800, false]]) {
+      const matt = `${width} × ${height}`;
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?ny=5507', '#y=-2599&c=29.98,31.13,1&l=funfacts,moments', { isMobile: true });
+      try {
+        const lage = () => tp.evaluate(() => {
+          const k = document.getElementById('funfact');
+          return { lage: k.hidden ? 'dolt' : k.className.match(/ff-s-(\w+)/)?.[1], sparat: localStorage.getItem('hg-ff-min'), kapat: k.scrollHeight - k.clientHeight };
+        });
+        const vantaKort = l => tp.waitForFunction(x => document.getElementById('funfact').classList.contains(`ff-s-${x}`), l, { timeout: T.step });
+        const oppna = async () => { if ((await lage()).lage === 'closed') await tp.locator('#ff-handle').tap(); await vantaKort('half'); await tp.waitForTimeout(800); };
+        const valj = async rad => {
+          await tp.locator('#amne-knapp').tap();
+          await tp.locator(rad).tap();
+          await tp.locator('#amnen-spela').waitFor({ state: 'visible', timeout: T.step });
+          await tp.waitForTimeout(1200);
+        };
+        await oppna(); // besökaren har kortet öppet när ämnet väljs
+        await valj('#amne-ark [data-amne="ideer"]');
+        let nu = await lage();
+        if (!kort) {
+          if (nu.lage !== 'half') throw new Error(`${matt}: på en hög skärm ska kortet stå kvar halvt utfällt, är ${nu.lage}`);
+          out.push(`${matt}: kortet står kvar`);
+          if (errs.length) throw new Error(errs.join(' | '));
+          continue;
+        }
+        const kontrollera = async var_ => {
+          const n = await lage();
+          if (n.lage !== 'closed') throw new Error(`${matt}, ${var_}: kortet ska vara nedfällt, är ${n.lage}`);
+          if (n.sparat !== '0') throw new Error(`${matt}, ${var_}: det sparade valet ändrades till ${n.sparat}`);
+          if (n.kapat > 1) throw new Error(`${matt}, ${var_}: det nedfällda kortets rubrik är kapad med ${n.kapat} px`);
+          const fel = await skar(tp, YTOR);
+          if (fel.length) throw new Error(`${matt}, ${var_}: ${fel.join('; ')}`);
+        };
+        await kontrollera('ämne valt');
+        await oppna(); // besökaren öppnar själv
+        await valj('#amne-ark [data-tema-spela="personer"]');
+        await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+        await tp.locator('#detail .detail-close').tap();
+        await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(1200);
+        nu = await lage();
+        if (nu.lage !== 'closed') throw new Error(`${matt}, Spela på Personer: kortet ska vara nedfällt, är ${nu.lage}`);
+        await oppna();
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${matt}: nedfällt vid ämne och Personer, öppnat igen med handtaget, sparat val orört`);
+      } finally { await tctx.close(); }
     }
     return out.join('; ');
   });
@@ -35999,6 +36055,15 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           if (e.oppna !== 1) throw new Error(`${width} px: ${e.oppna} fönster är öppna samtidigt (ska vara 1)`);
           if (e.medaljer) throw new Error(`${width} px: medaljerna och Samtidigt-bågarna syns i scenen`);
           if (e.lista < 5 || !e.live) throw new Error(`${width} px: listan med språk (${e.lista}) eller aria-live saknas`);
+          // #5558: ett språk med ljudklipp har spelare i kortet, och samma spelare står kvar när kortet ritas om
+          await tp.locator('#prova-sprak input[value="ensamma"]').check({ force: true });
+          await tp.locator('.prova-sprak-lista li[data-nyckel="basque"] button').click();
+          const ljud = tp.locator('#prova-sprak .prova-sprak-kort audio');
+          if (!await ljud.count()) throw new Error(`${width} px: baskiskan saknar ljudspelare`);
+          await ljud.first().evaluate(a => { a.dataset.kvar = '1'; });
+          await tp.locator('.prova-sprak-lista li[data-nyckel="basque"] button').click();
+          if (await ljud.first().getAttribute('data-kvar') !== '1') throw new Error(`${width} px: spelaren byggs om när kortet ritas om`);
+          if (await tp.evaluate(() => document.querySelector('#prova-sprak').scrollWidth > innerWidth + 1)) throw new Error(`${width} px: horisontell scroll med ljudspelaren`);
           if (stang === 'Escape') {
             // teckenförklaringen bakom ?: stängd från start, fem former, och vald form skiljer sig åt
             const fork = tp.locator('.prova-sprak-fork');

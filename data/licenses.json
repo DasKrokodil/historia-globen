@@ -4249,6 +4249,7 @@
         "wp-chibuene",
         "wp-chicago-pile-1",
         "wp-chichen-itza",
+        "wp-chichicastenango",
         "wp-chico-mendes",
         "wp-chihuahua-city",
         "wp-chikuzen-province",
@@ -4365,6 +4366,7 @@
         "wp-coat-of-arms-russia",
         "wp-coat-of-arms-ukraine",
         "wp-coatit",
+        "wp-coban",
         "wp-cobh",
         "wp-coca-cola",
         "wp-cocoa-bean",
@@ -7430,6 +7432,8 @@
         "wp-may-1958-crisis",
         "wp-may-fourth-movement",
         "wp-may-revolution",
+        "wp-maya-hero-twins",
+        "wp-maya-religion",
         "wp-maya-script",
         "wp-mayapan",
         "wp-maykop-culture",
@@ -7553,6 +7557,7 @@
         "wp-moldova",
         "wp-mombasa",
         "wp-momofuku-ando",
+        "wp-momostenango",
         "wp-mon-emblem",
         "wp-mona-lisa",
         "wp-monaco",
@@ -8515,6 +8520,7 @@
         "wp-quirigua",
         "wp-quito",
         "wp-quito-revolution",
+        "wp-qumarkaj",
         "wp-qumran-caves",
         "wp-quseir-amra",
         "wp-qustul",
@@ -8844,6 +8850,7 @@
         "wp-san-luis-potosi-city",
         "wp-san-marcos",
         "wp-san-marino",
+        "wp-san-pedro-carcha",
         "wp-san-salvador",
         "wp-san-salvador-island",
         "wp-sanaa-manuscript",
@@ -8859,6 +8866,7 @@
         "wp-sanskrit-epigraphy",
         "wp-santa-ana-la-florida",
         "wp-santa-cruz-california",
+        "wp-santa-cruz-del-quiche",
         "wp-santa-cruz-massacre",
         "wp-santa-fe-new-mexico",
         "wp-santal-rebellion",
@@ -10160,6 +10168,7 @@
         "wp-tyrannosaurus",
         "wp-tyumen",
         "wp-tzintzuntzan-site",
+        "wp-tzolkin",
         "wp-u-bein-bridge",
         "wp-uan-muhuggiag",
         "wp-uaxaclajuun",
@@ -10405,6 +10414,7 @@
         "wp-voting-rights-nigeria",
         "wp-voyager-2",
         "wp-vucedol-culture",
+        "wp-vucub-caquix",
         "wp-vuoksi",
         "wp-w-arthur-lewis",
         "wp-wabash-indiana",
@@ -10588,6 +10598,7 @@
         "wp-xianyang",
         "wp-xiaogang-anhui",
         "wp-xiaohe-cemetery",
+        "wp-xibalba",
         "wp-xichang-satellite-launch-center",
         "wp-xin-dynasty",
         "wp-xingu-indigenous-park",
@@ -16189,6 +16200,12 @@
       ]
     },
     {
+      "license": "© AGN (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "agn-popol-vuh"
+      ]
+    },
+    {
       "license": "© ANU Press (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "anu-press-roars-from-the-mountain-1"
@@ -16225,6 +16242,12 @@
       ]
     },
     {
+      "license": "© Allen J. Christenson (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "mesoweb-christenson-popol-vuh"
+      ]
+    },
+    {
       "license": "© Antiquity Publications (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "chirikure-2013-stora-zimbabwe"
@@ -16235,6 +16258,12 @@
       "sourceIds": [
         "archaeology-bamiyan-2011",
         "archaeology-indus-1999"
+      ]
+    },
+    {
+      "license": "© Archaeology Magazine (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "archaeology-san-bartolo-2021"
       ]
     },
     {
@@ -16741,6 +16770,12 @@
       "license": "© Nelson Mandela Foundation; kort citat med källhänvisning (citaträtt), ingen annan text kopierad",
       "sourceIds": [
         "nmf-prepared-to-die"
+      ]
+    },
+    {
+      "license": "© Newberry Library (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "newberry-popol-vuh"
       ]
     },
     {

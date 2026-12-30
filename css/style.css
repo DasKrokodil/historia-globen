@@ -6606,7 +6606,8 @@ button.prova-ord-spets { cursor: pointer; }
 .prova-sprak dd, .prova-sprak dd ul { margin: 0; padding: 0; list-style: none; }
 .prova-sprak dd li + li { margin-top: 4px; }
 .prova-sprak aside p:is(.prova-sprak-kalla, .prova-sprak-not, .prova-sprak-fot) { font-size: 13px; }
-.prova-sprak-kalla a { color: inherit; overflow-wrap: anywhere; }
+.prova-sprak-kalla a, .prova-sprak-ljud a { color: inherit; overflow-wrap: anywhere; }
+.prova-sprak-ljud h4 { margin: 0 0 4px; }
 .prova-sprak dd a { color: inherit; overflow-wrap: anywhere; }
 .prova-sprak-svenskan summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(214, 176, 106, .6); text-underline-offset: 5px; }
 .prova-sprak-ocksa { font-size: 14px; }
@@ -7396,6 +7397,12 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
 /* Kort telefon (#5507): med ett halvt utfällt Visste du?-kort lyftes ämnesraden upp i Spela-raden. Då visas bara pillret, utan de två raderna under (som i liggande läge, #5235). */
 @media (max-width: 760px) and (min-height: 481px) and (max-height: 740px) {
   body.prova-amnen:has(#amnen-spela:not([hidden])):has(#funfact:not([hidden]):not(.ff-s-closed)) .amne-rad :is(.amne-beskr, .amne-status) { display: none; }
+}
+/* Ett valt ämne fäller ner kortet på en kort telefon (#5507, js/ui/funfact.js). Handtaget med rubriken får sin hela höjd (ämnesvyns höjdgräns för
+   kortet gav 44 px av 68 vid 550 px höjd, så att rubriken kapades), och på de allra kortaste skärmarna är bara pillret kvar över det. */
+@media (max-width: 760px) { body.prova-amnen #funfact.ff-s-closed { max-height: none; } }
+@media (max-width: 760px) and (min-height: 481px) and (max-height: 580px) {
+  body.prova-amnen:has(#amnen-spela:not([hidden])) .amne-rad :is(.amne-beskr, .amne-status) { display: none; }
 }
 
 /* Hoppa över-länk (#5346): syns först när den får fokus, och går till globen */

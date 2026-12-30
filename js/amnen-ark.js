@@ -199,7 +199,7 @@ export async function createAmnenArk(app) {
       const ant = b.querySelector('.amne-ant'), synlig = el('span', null, String(ids.length)); synlig.setAttribute('aria-hidden', 'true'); ant.append(synlig, el('span', 'sr-only', pluralUi('amne.count', ids.length)));
       const spela = el('button', 'amne-religion-spela amne-tema-spela', ui('amne.religionPlay')); spela.type = 'button'; spela.dataset.temaSpela = id;
       spela.setAttribute('aria-label', ui('amne.religionPlayName', { name: t(th.name) }));
-      spela.addEventListener('click', () => { valj('alla'); app.spelaUrval?.({ amne: null, tema: id, namn: t(th.name), ids }); });
+      spela.addEventListener('click', () => { valj('alla'); app.ff?.foldForTopic(); app.spelaUrval?.({ amne: null, tema: id, namn: t(th.name), ids }); });
       li.append(b, spela); lista.append(li);
     }
   });
@@ -354,6 +354,7 @@ export async function createAmnenArk(app) {
 
   // Ett ämne ersätter det förra och lägger aldrig ovanpå; tiden rörs inte. Händelserna tänds om de var släckta.
   const valj = id => {
+    if (id !== 'alla') app.ff?.foldForTopic(); // kort telefon: Visste du? viker för Spela-raden och ämnesknappen (#5507)
     if (id === 'alla') {
       // Hemvyn nollställer: alla kategorier, händelserna på, och lagren som något ämne styr av
       if (app.layers?.on && app.layers.on.events === false) { app.layers.set('events', true); app.layers.onChange?.('events', true); }

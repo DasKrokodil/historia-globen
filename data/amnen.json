@@ -105,6 +105,11 @@
           "id": "japansk",
           "namn": { "sv": "Japansk mytologi", "en": "Japanese mythology", "de": "Japanische Mythologie", "es": "Mitología japonesa", "fr": "Mythologie japonaise" },
           "tur": "amaterasu-och-japans-gudar"
+        },
+        {
+          "id": "maya",
+          "namn": { "sv": "Mayamytologi (k’iche’)", "en": "Maya mythology (K’iche’)", "de": "Maya-Mythologie (K’iche’)", "es": "Mitología maya (k’iche’)", "fr": "Mythologie maya (k’iche’)" },
+          "tur": "popol-vuh-hjaltetvillingarna"
         }
       ]
     },
