@@ -3219,6 +3219,8 @@
         "wp-aloha-oe",
         "wp-alpine-wsc-1954",
         "wp-alsace-lorraine",
+        "wp-alta-controversy",
+        "wp-alta-municipality",
         "wp-altai-flood",
         "wp-altair-8800",
         "wp-altamira-gathering",
@@ -3241,6 +3243,7 @@
         "wp-american-revolutionary-war",
         "wp-american-university-of-beirut",
         "wp-amiens",
+        "wp-amiens-cathedral",
         "wp-ammunition-hill",
         "wp-amphitheatre-of-el-jem",
         "wp-amsa-dong",
@@ -3946,6 +3949,7 @@
         "wp-byzantine-empire",
         "wp-byzantine-insignia",
         "wp-c-v-raman",
+        "wp-cabaret-voltaire",
         "wp-caculo-cabaca",
         "wp-caelius-aurelianus",
         "wp-caesarean-section",
@@ -4018,6 +4022,7 @@
         "wp-caral",
         "wp-caral-supe-civilization",
         "wp-carantania",
+        "wp-caravaggio-beheading",
         "wp-caribbean-community",
         "wp-carinthian-plebiscite",
         "wp-carl-peter-thunberg",
@@ -4929,6 +4934,7 @@
         "wp-esztergom",
         "wp-etchmiadzin-cathedral",
         "wp-etenraku",
+        "wp-eth-zurich",
         "wp-ether-dome",
         "wp-ethio-djibouti-railways",
         "wp-ethiopia",
@@ -5426,8 +5432,10 @@
         "wp-glacier-peak",
         "wp-glade-armistice",
         "wp-glagolitic-script",
+        "wp-glasgow-cathedral",
         "wp-glasgow-green",
         "wp-glasgow-royal-infirmary",
+        "wp-glasgow-subway",
         "wp-glasnost",
         "wp-glasses",
         "wp-global-spread-of-the-printing-press",
@@ -7125,6 +7133,7 @@
         "wp-manila",
         "wp-manila-galleon",
         "wp-mankessim",
+        "wp-manoel-theatre",
         "wp-manora-island",
         "wp-manovo-gounda-st-floris-national-park",
         "wp-mansa-musa",
@@ -9038,10 +9047,12 @@
         "wp-ss-talune",
         "wp-st-anns-bay",
         "wp-st-elizabeths-flood-1421",
+        "wp-st-enoch-subway-station",
         "wp-st-georges-grenada",
         "wp-st-georges-night-uprising",
         "wp-st-georges-park-cricket-ground",
         "wp-st-johns-antigua-and-barbuda",
+        "wp-st-johns-co-cathedral",
         "wp-st-johns-newfoundland",
         "wp-st-joseph-missouri",
         "wp-st-martins-cathedral-bratislava",
@@ -9090,6 +9101,7 @@
         "wp-story-of-the-kelly-gang",
         "wp-stratford",
         "wp-street-light",
+        "wp-struve-geodetic-arc",
         "wp-sts-1",
         "wp-sts-47",
         "wp-studio-misr",
@@ -9509,6 +9521,9 @@
         "wp-tarim-mummies",
         "wp-tarjumo-language",
         "wp-tarnowskie-gory",
+        "wp-tartu",
+        "wp-tartu-observatory",
+        "wp-tartu-old-observatory",
         "wp-tarumanagara",
         "wp-tarxien-temples",
         "wp-tashkent",
@@ -9761,6 +9776,7 @@
         "wp-treaty-fredrikshamn",
         "wp-treaty-nanking",
         "wp-treaty-nystad",
+        "wp-treaty-of-amiens",
         "wp-treaty-of-asuncion",
         "wp-treaty-of-bern",
         "wp-treaty-of-chaguaramas",
@@ -9947,6 +9963,7 @@
         "wp-university-of-fort-hare",
         "wp-university-of-ghana",
         "wp-university-of-gladzor",
+        "wp-university-of-glasgow",
         "wp-university-of-liberia",
         "wp-university-of-lviv",
         "wp-university-of-mauritius",
@@ -10016,6 +10033,8 @@
         "wp-vanuatu",
         "wp-varangian-guard",
         "wp-varangians",
+        "wp-vardo-witch-trials-1662",
+        "wp-vardohus-fortress",
         "wp-vardzia",
         "wp-variolation",
         "wp-varman-dynasty-kannauj",
@@ -15973,6 +15992,12 @@
       ]
     },
     {
+      "license": "© Finestre sull’Arte (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "finestre-caravaggio-malta"
+      ]
+    },
+    {
       "license": "© Florida Museum of Natural History (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "floridamuseum-andinska-tamdjur"
@@ -15981,7 +16006,8 @@
     {
       "license": "© Fondation Napoléon (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "fondation-napoleon-taille"
+        "fondation-napoleon-taille",
+        "napoleon-org-paix-amiens"
       ]
     },
     {
@@ -16020,6 +16046,13 @@
         "history-salem-burning",
         "history-sphinx",
         "history-vikings-horns"
+      ]
+    },
+    {
+      "license": "© Historisches Lexikon der Schweiz (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "hls-dada",
+        "hls-eth"
       ]
     },
     {
@@ -16203,9 +16236,21 @@
       ]
     },
     {
+      "license": "© Ministère de la Culture (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "merimee-amiens-katedral"
+      ]
+    },
+    {
       "license": "© Mount Vernon Ladies Association (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "mountvernon-wooden-teeth"
+      ]
+    },
+    {
+      "license": "© Museum of the Order of St John (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "museum-st-john-manoel"
       ]
     },
     {
@@ -16315,6 +16360,12 @@
       ]
     },
     {
+      "license": "© SPT (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "spt-subway-130"
+      ]
+    },
+    {
       "license": "© School of Oriental and African Studies (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "makdisi-1961-bagdad"
@@ -16405,6 +16456,7 @@
         "snl-albert-einstein",
         "snl-aleksandr-pusjkin",
         "snl-alexander-den-store",
+        "snl-alta-saken",
         "snl-angermanland",
         "snl-arkimedes",
         "snl-ashoka",
@@ -16528,6 +16580,7 @@
         "snl-takern",
         "snl-thomas-edison",
         "snl-timur-lenk",
+        "snl-trolldomsprosessene-finnmark",
         "snl-trollhatte-kanal",
         "snl-tutankhamon",
         "snl-umea",
@@ -16565,6 +16618,12 @@
       "license": "© Te Puni Kōkiri (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "tpk-rau-tau-maori-rugby"
+      ]
+    },
+    {
+      "license": "© Teatru Manoel (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "teatru-manoel-historia"
       ]
     },
     {
@@ -16684,6 +16743,18 @@
       "license": "© University of Chicago (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "woods-2010-visible-language"
+      ]
+    },
+    {
+      "license": "© University of Glasgow (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "gla-papal-bull-1451"
+      ]
+    },
+    {
+      "license": "© Visit Tartu (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "visittartu-historia"
       ]
     },
     {
