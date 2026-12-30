@@ -4648,6 +4648,7 @@
         "wp-derek-walcott",
         "wp-derg",
         "wp-deriba-caldera",
+        "wp-descent-of-inanna",
         "wp-devin-castle",
         "wp-devonian",
         "wp-dhaka",
@@ -4749,6 +4750,7 @@
         "wp-duchy-of-warsaw",
         "wp-duenos-inscription",
         "wp-dufuna-canoe",
+        "wp-duhok",
         "wp-dujiangyan",
         "wp-duke-kahanamoku",
         "wp-dunadd",
@@ -5016,6 +5018,7 @@
         "wp-es-strassera",
         "wp-esa",
         "wp-esagil-kin-apli",
+        "wp-esagila",
         "wp-eskaleut-languages",
         "wp-essouk",
         "wp-estadio-centenario",
@@ -5485,6 +5488,7 @@
         "wp-geography-of-niue",
         "wp-georg-friedrich-grotefend",
         "wp-george-cross-malta",
+        "wp-george-smith-assyriologist",
         "wp-george-washingtons-teeth",
         "wp-georges-lemaitre",
         "wp-georgetown-guyana",
@@ -6173,6 +6177,7 @@
         "wp-huldrych-zwingli",
         "wp-hulegu-khan",
         "wp-human-zoo",
+        "wp-humbaba",
         "wp-humboldt",
         "wp-hunchun",
         "wp-hund-khyber-pakhtunkhwa",
@@ -6237,6 +6242,7 @@
         "wp-inabanga",
         "wp-inagua",
         "wp-inanda",
+        "wp-inanna",
         "wp-inauguration-of-the-commonwealth",
         "wp-inca-civil-war",
         "wp-inca-empire",
@@ -6645,6 +6651,7 @@
         "wp-ketikoti",
         "wp-ketou",
         "wp-keumalahayati",
+        "wp-kha-b-nisan",
         "wp-khadga-dynasty",
         "wp-khafajah",
         "wp-khajuraho-group-of-monuments",
@@ -7612,6 +7619,7 @@
         "wp-mujibnagar",
         "wp-mukden-incident",
         "wp-mukden-palace",
+        "wp-mul-apin",
         "wp-mulago-hospital",
         "wp-mulamadhyamakakarika",
         "wp-mulavarman",
@@ -8917,6 +8925,7 @@
         "wp-seventeenth-dynasty-of-egypt",
         "wp-seveso-disaster",
         "wp-sewing-machine",
+        "wp-sexagesimal",
         "wp-seychelles",
         "wp-seydou-keita-fotograf",
         "wp-shaanxi",
@@ -9068,6 +9077,7 @@
         "wp-sinosauropteryx",
         "wp-sintashta",
         "wp-sintashta-culture",
+        "wp-sippar",
         "wp-sir-alexander-mackenzie-provincial-park",
         "wp-sirhind",
         "wp-sirimavo-bandaranaike",
@@ -10643,6 +10653,7 @@
         "wp-zitkala-sa",
         "wp-ziyadid-dynasty",
         "wp-znojmo",
+        "wp-zodiac",
         "wp-zu-chongzhi",
         "wp-zubarah",
         "wp-zuiderzee",
@@ -15841,12 +15852,17 @@
       "sourceIds": [
         "snl-abo",
         "snl-alta-ristningene",
+        "snl-atrahasis",
         "snl-bryggen-i-bergen",
         "snl-codex-regius",
+        "snl-enki",
+        "snl-enlil",
         "snl-estlands-historie",
         "snl-eyjafjallajokull",
         "snl-finlands-historie",
+        "snl-gilgamesh",
         "snl-herakles",
+        "snl-inanna",
         "snl-ingolv-arnesson",
         "snl-islands-historie",
         "snl-islands-samtidshistorie",
@@ -15854,6 +15870,7 @@
         "snl-laki",
         "snl-latvias-historie",
         "snl-litauens-historie",
+        "snl-marduk",
         "snl-new-zealand",
         "snl-new-zealands-befolkning",
         "snl-new-zealands-historie",
@@ -16215,6 +16232,8 @@
     {
       "license": "© ETCSL, University of Oxford (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "etcsl-enki-nibru",
+        "etcsl-inana-descent",
         "etcsl-ninkasi"
       ]
     },
@@ -16527,6 +16546,7 @@
     {
       "license": "© Livius.org (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "livius-akitu",
         "livius-leptis-magna-circus",
         "livius-rhodes"
       ]
@@ -16748,6 +16768,12 @@
       "sourceIds": [
         "rubin-erdeni-juu",
         "rubin-taktsang"
+      ]
+    },
+    {
+      "license": "© Rudaw (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "rudaw-akitu-2019"
       ]
     },
     {

@@ -85,6 +85,11 @@
           "id": "nordisk",
           "namn": { "sv": "Nordisk mytologi", "en": "Norse mythology", "de": "Nordische Mythologie", "es": "Mitología nórdica", "fr": "Mythologie nordique" },
           "tur": "tor-och-ragnarok"
+        },
+        {
+          "id": "mesopotamisk",
+          "namn": { "sv": "Mesopotamisk mytologi", "en": "Mesopotamian mythology", "de": "Mesopotamische Mythologie", "es": "Mitología mesopotámica", "fr": "Mythologie mésopotamienne" },
+          "tur": "gilgamesh-inanna-och-marduk"
         }
       ]
     },

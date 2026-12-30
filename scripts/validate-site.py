@@ -396,7 +396,7 @@ def vasen_intro_problems(doc):
         sources = i.get('sources') or []
         if not sources or not all(s.get('title') and str(s.get('url', '')).startswith('https://') for s in sources):
             found.append(f'{where}: minst en källa med title och https-adress behövs')
-        if not i.get('beings'):
+        if not isinstance(i.get('beings'), list):  # tom lista: mytologi utan figurer (#5515, #5516)
             found.append(f'{where}: beings saknas')
         for b in i.get('beings') or []:
             if b not in myths:
