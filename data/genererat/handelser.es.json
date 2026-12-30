@@ -2470,6 +2470,8 @@
 "krut-i-gruvan-i-banska-stiavnica-1627":{"place":{"es":"Banská Štiavnica (Schemnitz), Reino de Hungría (hoy Eslovaquia)"},"title":{"es":"La pólvora abre la roca en Banská Štiavnica"}},
 "dozsas-bondeuppror-slas-ned-1514":{"place":{"es":"Temesvár, Reino de Hungría (hoy Timișoara, Rumania)"},"title":{"es":"La revuelta campesina de Dózsa es aplastada en Temesvár"}},
 "habsburg-tar-temesvar-1716":{"place":{"es":"Temeşvar, Imperio otomano (hoy Timișoara, Rumania)"},"title":{"es":"El ejército de los Habsburgo toma Temeşvar"}},
+"chihuahua-grundas-1709":{"place":{"es":"Chihuahua, Nueva España (hoy México)"},"title":{"es":"Se funda la ciudad de Chihuahua"}},
+"caracas-grundas-1567":{"place":{"es":"Caracas, Venezuela"},"title":{"es":"Se funda Caracas"}},
 "grundlagen-i-cadiz":{"place":{"es":"Cádiz, España"},"title":{"es":"La Constitución de Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"es":"Lima"},"title":{"es":"Se proclama la independencia del Perú"}},
 "forsta-opiumkriget":{"place":{"es":"La costa de China desde el río de las Perlas hasta el Yangtze (comenzó en Kowloon, en el actual Hong Kong)"},"title":{"es":"La primera guerra del Opio"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -3187,6 +3189,9 @@
 "port-moresby-far-sitt-namn-1873":{"place":{"es":"Port Moresby, Papúa Nueva Guinea"},"title":{"es":"Port Moresby recibe su nombre"}},
 "oktoberediktet-i-memel-1807":{"place":{"es":"Memel, Prusia (hoy Klaipėda, Lituania)"},"title":{"es":"El rey de Prusia empieza a abolir la servidumbre"}},
 "managua-blir-huvudstad-1852":{"place":{"es":"Managua, Nicaragua"},"title":{"es":"Managua se convierte en capital de Nicaragua"}},
+"jordbavningen-i-arica-1868":{"place":{"es":"Arica, Perú (hoy Chile)"},"title":{"es":"Un terremoto y un tsunami arrasan Arica"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"yavari-sjosatts-pa-titicaca-1870":{"place":{"es":"Puno, lago Titicaca, Perú"},"title":{"es":"Se bota el vapor Yavari en el lago Titicaca"}},
+"skattjagaren-pa-cocoson-1897":{"place":{"es":"Isla del Coco, Costa Rica"},"title":{"es":"Un buscador de tesoros es nombrado gobernador de la isla del Coco"}},
 "white-australia-politiken":{"place":{"es":"Toda Australia (legislación de inmigración)"},"title":{"es":"La política de la Australia Blanca: ley de 1901, desmantelada hacia 1973"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-far-rostratt-1902":{"place":{"es":"Toda Australia (ley federal)"},"title":{"es":"Las australianas logran el voto, pero los aborígenes quedan excluidos"}},
 "kiruna-grundas-1900":{"place":{"es":"Kiruna, Suecia"},"title":{"es":"Se funda Kiruna"},"note":{"title":{"es":"Sobre la fecha"}}},
@@ -4236,6 +4241,7 @@
 "bikiniborna-flyttas-1946":{"place":{"es":"Atolón de Bikini, Islas Marshall"},"title":{"es":"Se traslada a los bikinianos y se prueban las bombas"}},
 "kon-tiki-nar-raroia-1947":{"place":{"es":"Raroia, islas Tuamotu, Polinesia Francesa"},"title":{"es":"La Kon-Tiki encalla en Raroia"}},
 "kungagravarna-i-vergina-1977":{"place":{"es":"Vergina (la antigua Egas), Grecia"},"title":{"es":"Se descubren las tumbas reales de Vergina"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"corcovado-blir-nationalpark-1975":{"place":{"es":"Península de Osa, Costa Rica"},"title":{"es":"Corcovado se convierte en parque nacional"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"es":"Cusco y Machu Picchu, región del Cusco"},"title":{"es":"Cusco y Machu Picchu son declarados Patrimonio Mundial"}},
 "uluru-aterlamnas-1985":{"place":{"es":"Uluru–Kata Tjuta, Territorio del Norte"},"title":{"es":"Uluru se devuelve a los anangu"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "glasnost-i-sovjetunionen":{"place":{"es":"Unión Soviética (Moscú)"},"title":{"es":"Glásnost: la Unión Soviética se vuelve más abierta"},"note":{"title":{"es":"Uso de la historia en la Unión Soviética"}}},
@@ -4800,5 +4806,9 @@
 "bikiniatollen-blir-varldsarv-2010":{"place":{"es":"Atolón de Bikini, Islas Marshall"},"title":{"es":"El atolón de Bikini, Patrimonio Mundial"}},
 "neusiedlersee-blir-varldsarv-2001":{"place":{"es":"Lago Neusiedl, Austria y Hungría (marcador en Rust, Austria)"},"title":{"es":"El paisaje del lago Neusiedl se convierte en Patrimonio Mundial"}},
 "banska-stiavnica-blir-varldsarv-1993":{"place":{"es":"Banská Štiavnica, Eslovaquia"},"title":{"es":"La ciudad minera de Banská Štiavnica se convierte en Patrimonio Mundial"}},
-"lefkaraspetsen-unesco-2009":{"place":{"es":"Pano Lefkara, Chipre"},"title":{"es":"El encaje de Lefkara entra en el patrimonio inmaterial de la UNESCO"}}
+"lefkaraspetsen-unesco-2009":{"place":{"es":"Pano Lefkara, Chipre"},"title":{"es":"El encaje de Lefkara entra en el patrimonio inmaterial de la UNESCO"}},
+"chinchorro-blir-varldsarv-2021":{"place":{"es":"Arica y Camarones, Chile (marcador en Arica)"},"title":{"es":"Los cementerios chinchorro se convierten en Patrimonio Mundial"}},
+"candelariafesten-i-puno-2014":{"place":{"es":"Puno, Perú"},"title":{"es":"La fiesta de la Candelaria de Puno pasa a ser patrimonio inmaterial"}},
+"kristallgrottan-i-naica-2000":{"place":{"es":"Naica, Chihuahua, México"},"title":{"es":"Se descubre la Cueva de los Cristales de Naica"}},
+"caracazo-1989":{"place":{"es":"Caracas, Venezuela"},"title":{"es":"El Caracazo"},"note":{"title":{"es":"Las fuentes difieren"}}}
 }}

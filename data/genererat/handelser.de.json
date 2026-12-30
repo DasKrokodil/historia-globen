@@ -2470,6 +2470,8 @@
 "krut-i-gruvan-i-banska-stiavnica-1627":{"place":{"de":"Banská Štiavnica (Schemnitz), Königreich Ungarn (heute Slowakei)"},"title":{"de":"Schießpulver sprengt den Fels in Banská Štiavnica"}},
 "dozsas-bondeuppror-slas-ned-1514":{"place":{"de":"Temesvár, Königreich Ungarn (heute Timișoara, Rumänien)"},"title":{"de":"Dózsas Bauernaufstand wird bei Temesvár niedergeschlagen"}},
 "habsburg-tar-temesvar-1716":{"place":{"de":"Temeşvar, Osmanisches Reich (heute Timișoara, Rumänien)"},"title":{"de":"Das habsburgische Heer nimmt Temeşvar ein"}},
+"chihuahua-grundas-1709":{"place":{"de":"Chihuahua, Neuspanien (heute Mexiko)"},"title":{"de":"Die Stadt Chihuahua wird gegründet"}},
+"caracas-grundas-1567":{"place":{"de":"Caracas, Venezuela"},"title":{"de":"Caracas wird gegründet"}},
 "grundlagen-i-cadiz":{"place":{"de":"Cádiz, Spanien"},"title":{"de":"Die Verfassung von Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"de":"Lima"},"title":{"de":"Perus Unabhängigkeit wird ausgerufen"}},
 "forsta-opiumkriget":{"place":{"de":"Küste Chinas von der Perlflussmündung bis zum Jangtse (begann bei Kowloon, im heutigen Hongkong)"},"title":{"de":"Erster Opiumkrieg"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -3187,6 +3189,9 @@
 "port-moresby-far-sitt-namn-1873":{"place":{"de":"Port Moresby, Papua-Neuguinea"},"title":{"de":"Port Moresby erhält seinen Namen"}},
 "oktoberediktet-i-memel-1807":{"place":{"de":"Memel, Preußen (heute Klaipėda, Litauen)"},"title":{"de":"Preußens König leitet das Ende der Leibeigenschaft ein"}},
 "managua-blir-huvudstad-1852":{"place":{"de":"Managua, Nicaragua"},"title":{"de":"Managua wird Hauptstadt Nicaraguas"}},
+"jordbavningen-i-arica-1868":{"place":{"de":"Arica, Peru (heute Chile)"},"title":{"de":"Erdbeben und Tsunami verwüsten Arica"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"yavari-sjosatts-pa-titicaca-1870":{"place":{"de":"Puno, Titicacasee, Peru"},"title":{"de":"Das Dampfschiff Yavari läuft auf dem Titicacasee vom Stapel"}},
+"skattjagaren-pa-cocoson-1897":{"place":{"de":"Kokos-Insel, Costa Rica"},"title":{"de":"Ein Schatzsucher wird Gouverneur der Kokos-Insel"}},
 "white-australia-politiken":{"place":{"de":"Ganz Australien (Einwanderungsrecht)"},"title":{"de":"Die White-Australia-Politik: Gesetz 1901, Abbau bis 1973"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "kvinnor-far-rostratt-1902":{"place":{"de":"Ganz Australien (Bundesgesetz)"},"title":{"de":"Australische Frauen erhalten das Wahlrecht, die Aborigines nicht"}},
 "kiruna-grundas-1900":{"place":{"de":"Kiruna, Schweden"},"title":{"de":"Kiruna wird gegründet"},"note":{"title":{"de":"Zum Datum"}}},
@@ -4236,6 +4241,7 @@
 "bikiniborna-flyttas-1946":{"place":{"de":"Bikini-Atoll, Marshallinseln"},"title":{"de":"Die Bikinianer werden umgesiedelt, die Bomben getestet"}},
 "kon-tiki-nar-raroia-1947":{"place":{"de":"Raroia, Tuamotu-Inseln, Französisch-Polynesien"},"title":{"de":"Die Kon-Tiki strandet auf Raroia"}},
 "kungagravarna-i-vergina-1977":{"place":{"de":"Vergina (das antike Aigai), Griechenland"},"title":{"de":"Die Königsgräber von Vergina werden entdeckt"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"corcovado-blir-nationalpark-1975":{"place":{"de":"Halbinsel Osa, Costa Rica"},"title":{"de":"Corcovado wird Nationalpark"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "glasnost-i-sovjetunionen":{"place":{"de":"Sowjetunion (Moskau)"},"title":{"de":"Glasnost: Die Sowjetunion wird offener"},"note":{"title":{"de":"Geschichtsgebrauch in der Sowjetunion"}}},
@@ -4800,5 +4806,9 @@
 "bikiniatollen-blir-varldsarv-2010":{"place":{"de":"Bikini-Atoll, Marshallinseln"},"title":{"de":"Das Bikini-Atoll wird Welterbe"}},
 "neusiedlersee-blir-varldsarv-2001":{"place":{"de":"Neusiedler See, Österreich und Ungarn (Markierung in Rust, Österreich)"},"title":{"de":"Die Landschaft am Neusiedler See wird Welterbe"}},
 "banska-stiavnica-blir-varldsarv-1993":{"place":{"de":"Banská Štiavnica, Slowakei"},"title":{"de":"Die Bergstadt Banská Štiavnica wird Welterbe"}},
-"lefkaraspetsen-unesco-2009":{"place":{"de":"Pano Lefkara, Zypern"},"title":{"de":"Die Lefkara-Spitze wird immaterielles Kulturerbe der UNESCO"}}
+"lefkaraspetsen-unesco-2009":{"place":{"de":"Pano Lefkara, Zypern"},"title":{"de":"Die Lefkara-Spitze wird immaterielles Kulturerbe der UNESCO"}},
+"chinchorro-blir-varldsarv-2021":{"place":{"de":"Arica und Camarones, Chile (Markierung in Arica)"},"title":{"de":"Die Gräberfelder der Chinchorro werden Welterbe"}},
+"candelariafesten-i-puno-2014":{"place":{"de":"Puno, Peru"},"title":{"de":"Das Candelaria-Fest in Puno wird immaterielles Kulturerbe"}},
+"kristallgrottan-i-naica-2000":{"place":{"de":"Naica, Chihuahua, Mexiko"},"title":{"de":"Die Kristallhöhle von Naica wird entdeckt"}},
+"caracazo-1989":{"place":{"de":"Caracas, Venezuela"},"title":{"de":"Die Unruhen des Caracazo"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}}
 }}
