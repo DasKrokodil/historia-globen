@@ -2,7 +2,7 @@
 // sätt att titta: Första texterna (när språk går att läsa), Släktingar (trådar mellan avlägsna släktspråk), Möten (nya språk ur möten) och Ensamma (utan
 // känd släkting). Skilt från Språklabbet, som handlar om enskilda ord. Allt innehåll står i data/sprak.json. Tiden i dialogen är dess egen:
 // jordgloben bakom är pausad och står kvar på sitt år. Utan provläget hämtas varken modulen eller datan.
-import { formatYear, loadSources, t } from './model.js';
+import { formatYear, loadSources, loadSprakLjud, t } from './model.js';
 import { ui } from './i18n.js';
 import { NattKlot } from './sprakhistoria-klot.js';
 
@@ -73,7 +73,7 @@ export function finnsI(data, id) {
 }
 
 export async function createSprakhistoria(app) {
-  const [svar, kallregister] = await Promise.all([fetch('data/sprak.json'), loadSources()]);
+  const [svar, kallregister, ljudklipp] = await Promise.all([fetch('data/sprak.json'), loadSources(), loadSprakLjud().catch(() => [])]);
   if (!svar.ok) throw new Error(`sprak.json ${svar.status}`);
   const data = await svar.json(), sprak = Object.fromEntries(data.languages.map(s => [s.id, s]));
   const FORST = Math.floor((Math.min(...data.languages.map(s => s.textsFrom ?? 0)) - 200) / 100) * 100;
@@ -138,6 +138,25 @@ export async function createSprakhistoria(app) {
       s.spokenTo === null ? faktarad('spoken', s.spokenLabel ? t(s.spokenLabel) : u('stillSpoken')) : faktarad('until', t(s.spokenToLabel)), s.silentLabel && faktarad('silent', t(s.silentLabel)), faktarad('place', t(s.placeName)),
       s.own && faktarad('own', el('a', { href: s.own.url, target: '_blank', rel: 'noopener' }, s.own.title)));
   }
+  // Ljudklippen (#5558): rutan byggs en gång per språk och återanvänds, så att ett klipp inte startar om när kortet ritas om medan tiden går
+  const ljudrutor = new Map();
+  const pausa = utom => { for (const a of kort.querySelectorAll('audio')) if (a !== utom) a.pause(); };
+  const harLjud = id => ljudklipp.some(c => c.sprak === id);
+  function ljud(id) {
+    if (!harLjud(id)) return null;
+    if (ljudrutor.has(id)) return ljudrutor.get(id);
+    const sprakets = t(sprak[id].name);
+    const ruta = el('div', { class: 'detail-audio prova-sprak-ljud' }, el('h4', {}, `${ui('detail.audio.label')}: ${sprakets}`),
+      el('ul', { class: 'audio-list' }, ljudklipp.filter(c => c.sprak === id).map(c => {
+        const src = kallregister[c.source];
+        return el('li', { class: 'audio-clip' },
+          el('p', { class: 'audio-marker' }, c.text ? ui('detail.audio.recording') : u('ljud.utdrag')),
+          c.text && el('p', { class: 'audio-text' }, el('span', { lang: c.lang }, c.text)),
+          el('audio', { controls: '', preload: 'none', src: c.file, 'aria-label': ui('detail.audio.play', { text: c.text ?? sprakets }), onplay: e => pausa(e.target) }),
+          el('p', { class: 'audio-credit meta' }, ui('detail.audio.speaker', { speaker: c.speaker }), src && [' · ', el('a', { href: src.url, target: '_blank', rel: 'noopener' }, src.license || ui('detail.audio.file'))]));
+      })));
+    ljudrutor.set(id, ruta); return ruta;
+  }
   function ritaKort(poster) {
     const p = poster.find(x => x.nyckel === vald);
     if (!p) { kort.replaceChildren(el('h3', { id: 'prova-sprak-kortrubrik' }, u(`${lage}.q`)), el('p', {}, u('pick'))); return; }
@@ -146,12 +165,12 @@ export async function createSprakhistoria(app) {
     if (p.typ === 'lank') {
       const l = data.links.find(x => `l-${x.id}` === vald);
       kort.replaceChildren(...rubrik(`${t(sprak[l.from].name)} · ${t(sprak[l.to].name)}`, status, p.status), el('p', {}, t(l.text)),
-        ...[l.yearLabel && el('dl', {}, faktarad('when', t(l.yearLabel))), el('dl', {}, [l.from, l.to].map(id => el('div', {}, el('dt', {}, t(sprak[id].name)), el('dd', {}, t(sprak[id].placeName))))), osaker(l.note), ocksa([l.from, l.to]), kallor(l.sources)].filter(Boolean));
+        ...[ljud(l.from), ljud(l.to), l.yearLabel && el('dl', {}, faktarad('when', t(l.yearLabel))), el('dl', {}, [l.from, l.to].map(id => el('div', {}, el('dt', {}, t(sprak[id].name)), el('dd', {}, t(sprak[id].placeName))))), osaker(l.note), ocksa([l.from, l.to]), kallor(l.sources)].filter(Boolean));
       return;
     }
     const s = sprak[vald], e = p.typ === 'mote' ? data.meetings.find(x => x.language === vald) : p.typ === 'ensamt' ? data.isolates.find(x => x.language === vald) : null;
     const ids = [...new Set([...(e?.sources ?? []), ...(e?.parts ?? []).flatMap(d => d.sources), ...s.sources])];
-    kort.replaceChildren(...rubrik(t(s.name), status, p.status), ...[el('p', {}, t((e ?? s).text)),
+    kort.replaceChildren(...rubrik(t(s.name), status, p.status), ...[el('p', {}, t((e ?? s).text)), ljud(vald),
       e?.parts?.length > 0 && el('dl', {}, faktarad('when', t(e.yearLabel)), faktarad('parts', el('ul', {}, e.parts.map(d => el('li', {}, t(d.name)))))),
       e && !e.parts?.length && e.yearLabel && el('dl', {}, faktarad('when', t(e.yearLabel))),
       p.typ !== 'mote' && sprakfakta(s), p.typ !== 'ensamt' && s.after && el('div', {}, el('h4', {}, u('after')), el('p', {}, t(s.after))),
@@ -170,7 +189,7 @@ export async function createSprakhistoria(app) {
       let li = lista.children[i];
       if (!li || li.dataset.nyckel !== p.nyckel) { const ny = el('li', { 'data-nyckel': p.nyckel }, knapp('', [el('span', { class: 'namn' }), el('small', {})], () => valj(p.nyckel, true))); if (li) li.replaceWith(ny); else lista.append(ny); li = ny; }
       li.dataset.status = p.status; const b = li.firstChild; b.setAttribute('aria-pressed', String(p.nyckel === vald));
-      b.firstChild.textContent = namn(p); b.lastChild.textContent = u(`s.${p.status}`);
+      b.firstChild.textContent = namn(p); b.lastChild.textContent = harLjud(p.nyckel) ? `${u(`s.${p.status}`)} · ${u('ljud.finns')}` : u(`s.${p.status}`);
     });
     while (lista.children.length > v.poster.length) lista.lastChild.remove();
     ritaKort(v.poster);
@@ -251,7 +270,7 @@ export async function createSprakhistoria(app) {
     ram.hidden = true; laddar.hidden = true; klotFel.hidden = false;
   }
   dialog.addEventListener('close', () => {
-    stanna(); app.globe.setPaused(false); oppningar++;
+    stanna(); pausa(); app.globe.setPaused(false); oppningar++;
     forklaring.hidden = true; forKnapp.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('sprak-scen');
     if (atervand) { const tillbaka = atervand; atervand = null; tillbaka(); } // scenen från temat: tillbaka till temat
