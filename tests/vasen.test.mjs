@@ -7,7 +7,7 @@ import { vasen } from '../js/figurer-vasen.js';
 import { KARTSTEG } from '../js/figurer-vasen-yta.js';
 
 const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
-const { beings } = JSON.parse(las('data/prova-vasen.json'));
+const { beings, intros } = JSON.parse(las('data/prova-vasen.json'));
 
 test('varje väsen har figur, plats, texter på svenska och engelska och en öppen källa', () => {
   const beslut = las('docs/beslut/2026-12-25-vasen-prov-5019.md').split('\n');
@@ -41,5 +41,20 @@ test('varje gammal bokbild finns, har bildtext, upphovsperson, fri licens och fi
     assert.ok(p.caption.sv && p.caption.en && p.credit && p.width && p.height, p.file);
     assert.ok(['Public domain', 'CC0'].includes(p.license), p.file);
     assert.match(p.url, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+  }
+});
+
+test('mytologierna i korthet: fem språk, lagom långa, källor, rubrik och varje gud eller hjälte under en av dem (#5485)', () => {
+  assert.deepEqual(intros.map(i => i.id), ['grekisk', 'nordisk']);
+  assert.deepEqual(intros.flatMap(i => i.beings).sort(), beings.filter(b => b.group === 'myt').map(b => b.id).sort());
+  for (const i of intros) {
+    const ord = i.text.sv.split(/\s+/).length;
+    assert.ok(ord >= 120 && ord <= 150, `${i.id}: ${ord} ord`);
+    for (const l of ['sv', 'en', 'de', 'es', 'fr']) {
+      assert.equal(i.text[l].split('\n\n').length, 3, `${i.id} ${l}`);
+      assert.ok(i.known[l] && JSON.parse(las(`data/ui/${l}.json`))[`prova.vasen.brief.${i.id}`], `${i.id} ${l}`);
+    }
+    assert.equal(i.review, 'source-checked');
+    assert.ok(i.sources.length > 1 && i.sources.every(s => s.title && /^https:\/\//.test(s.url)), i.id);
   }
 });
