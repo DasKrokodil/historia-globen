@@ -377,6 +377,36 @@ def audio_problems(event, sources_by_id, audio_root=None):
 MUSIC_MAX_BYTES = 500 * 1024  # ett utdrag på högst 60 sekunder i 64 kbit/s
 
 
+def vasen_intro_problems(doc):
+    """Mytologierna i korthet (#5485): intros i data/prova-vasen.json är frivilligt. Varje intro har texter på fem språk, öppna
+    källor och en rubrik i data/ui (prova.vasen.brief.<id>), och pekar bara på väsen i gruppen myt, vart och ett högst en gång."""
+    found, seen, used = [], set(), set()
+    myths = {b.get('id') for b in (doc or {}).get('beings') or [] if b.get('group') == 'myt'}
+    for index, i in enumerate((doc or {}).get('intros') or []):
+        where = f"data/prova-vasen.json (intros {i.get('id', f'[{index}]')})"
+        if not i.get('id') or i['id'] in seen:
+            found.append(f'{where}: id saknas eller finns flera gånger')
+        seen.add(i.get('id'))
+        for field in ('text', 'known'):
+            for lang in ('sv', 'en', 'de', 'es', 'fr'):
+                if not str((i.get(field) or {}).get(lang) or '').strip():
+                    found.append(f'{where}: {field} saknar {lang}')
+        if i.get('review') not in ('source-checked', 'two-sources'):
+            found.append(f'{where}: review måste vara source-checked eller two-sources')
+        sources = i.get('sources') or []
+        if not sources or not all(s.get('title') and str(s.get('url', '')).startswith('https://') for s in sources):
+            found.append(f'{where}: minst en källa med title och https-adress behövs')
+        if not i.get('beings'):
+            found.append(f'{where}: beings saknas')
+        for b in i.get('beings') or []:
+            if b not in myths:
+                found.append(f'{where}: {b} finns inte i gruppen myt')
+            if b in used:
+                found.append(f'{where}: {b} står i flera intros')
+            used.add(b)
+    return found
+
+
 def musik_problems(doc, sources_by_id, event_ids, audio_root=None):
     """Provläget Musik (#4723): händelserna finns, inspelningens källa (filsidan) finns och har en tillåten
     licens (PD, CC0, CC BY, CC BY-SA, aldrig NC eller ND), och ljudfilen finns och är inte för stor."""
@@ -1339,6 +1369,16 @@ if words_doc is not None:
     validate_schema_file('data/ord.json', words_doc, 'ord.schema.json')
     for problem in ord_problems(words_doc, sources_by_id, DIST):
         err(problem)
+# Väsen (#5019): sammanfattningarna av mytologierna (#5485) i data/prova-vasen.json; bygget kopierar alltid filen
+beings_doc = load('data/prova-vasen.json') if (DIST / 'data/prova-vasen.json').is_file() else None
+if beings_doc is not None:
+    for problem in vasen_intro_problems(beings_doc):
+        err(problem)
+    for _lang in ('sv', 'en', 'de', 'es', 'fr'):
+        _ui = load(f'data/ui/{_lang}.json') or {}
+        for _intro in beings_doc.get('intros') or []:
+            if not _ui.get(f"prova.vasen.brief.{_intro.get('id')}"):
+                err(f"data/ui/{_lang}.json: rubriken prova.vasen.brief.{_intro.get('id')} saknas")
 # Provläget Musik (#4723): data/musik.json läses av js/musik.js bara med ?prova=musik
 music_doc = load('data/musik.json')
 if music_doc is not None:

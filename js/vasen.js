@@ -18,7 +18,8 @@ const u = k => ui(`prova.vasen.${k}`);
 export async function createVasen(app) {
   const { globe } = app, svar = await fetch('data/prova-vasen.json');
   if (!svar.ok) throw new Error(`prova-vasen.json ${svar.status}`);
-  const poster = (await svar.json()).beings.filter(b => vasen[b.figure]).map(b => ({ b, normal: latLonToVec3(b.lat, b.lon).normalize(), mesh: null }));
+  const { beings, intros = [] } = await svar.json();
+  const poster = beings.filter(b => vasen[b.figure]).map(b => ({ b, normal: latLonToVec3(b.lat, b.lon).normalize(), mesh: null }));
   const grupp = new THREE.Group();
   globe.group.add(grupp);
   // Två rader i Lager (#5140, #5485): folktron (vasen) och gudarna och hjältarna (mytologi, group "myt"). Listan går att öppna när någon av dem är på.
@@ -130,20 +131,26 @@ export async function createVasen(app) {
     oppnare = document.activeElement;
     app.timeline.pause(); app.surfaces.opened('prova-vasen'); dialog.showModal(); globe.setPaused(true);
   }
+  const kallor = b => `<p class="prova-myt-kallor">${esc(ui('detail.source'))} ${b.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ')}</p>`;
+  const granskad = b => { const rv = REVIEW[b.review] ?? REVIEW.draft; return `<p><span class="review-badge ${rv.cls}">${esc(reviewLabel(b.review, 'Texten'))}</span></p>`; };
+  /** Mytologin i korthet (#5485): öppen från start, går att fälla ihop. Styckena skiljs åt med tom rad i datan. */
+  const korthet = i => `<details class="prova-vasen-korthet" data-korthet="${esc(i.id)}" open><summary><h4>${esc(u(`brief.${i.id}`))}</h4></summary>${t(i.text).split('\n\n').map(s => `<p>${esc(s)}</p>`).join('')}<h5>${esc(u('known'))}</h5><p>${esc(t(i.known))}</p>${kallor(i)}${granskad(i)}</details>`;
   function lista() {
     oppet = null;
-    visa(`${huvud(false)}<div class="prova-myt-text"><p>${esc(u('intro'))}</p>${[poster.filter(p => p.b.group !== 'myt'), poster.filter(p => p.b.group === 'myt')].map((lista, i) => `${i ? `<h3>${esc(u('myth'))}</h3><p>${esc(u('mythIntro'))}</p>` : ''}<ul>${lista.map(({ b }) => `<li><button type="button" data-id="${esc(b.id)}"><b>${esc(t(b.name))}</b><small>${esc(t(b.place))}</small></button></li>`).join('')}</ul>`).join('')}</div>`);
+    const rad = ({ b }) => `<li><button type="button" data-id="${esc(b.id)}"><b>${esc(t(b.name))}</b><small>${esc(t(b.place))}</small></button></li>`;
+    const ul = l => (l.length ? `<ul>${l.map(rad).join('')}</ul>` : '');
+    const myt = poster.filter(p => p.b.group === 'myt'), utan = myt.filter(p => !intros.some(i => i.beings.includes(p.b.id)));
+    visa(`${huvud(false)}<div class="prova-myt-text"><p>${esc(u('intro'))}</p>${ul(poster.filter(p => p.b.group !== 'myt'))}<h3>${esc(u('myth'))}</h3><p>${esc(u('mythIntro'))}</p>${intros.map(i => korthet(i) + ul(myt.filter(p => i.beings.includes(p.b.id)))).join('')}${ul(utan)}</div>`);
     for (const k of dialog.querySelectorAll('[data-id]')) k.addEventListener('click', () => kort(poster.find(p => p.b.id === k.dataset.id)));
   }
   /** Den gamla bilden ur en bok eller handskrift, med upphovsperson, licens och länk till filsidan. */
   const bokbild = p => (p ? `<figure class="prova-vasen-bok"><img src="${esc(p.file)}" width="${p.width}" height="${p.height}" alt="${esc(t(p.caption))}" loading="lazy"><figcaption>${esc(t(p.caption))} <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.credit)}</a>, ${esc(p.license)}</figcaption></figure>` : '');
   function kort({ b }) {
-    const rv = REVIEW[b.review] ?? REVIEW.draft;
     oppet = b.id;
     visa(`${huvud(true, b.group === 'myt')}<article class="prova-myt-text"><div class="prova-vasen-bild" data-bild></div><p class="prova-myt-tid">${esc(t(b.place))}</p><h3 tabindex="-1">${esc(t(b.name))}</h3>
       <h4>${esc(u('tale'))}</h4><p>${esc(t(b.tale))}</p><h4>${esc(u('origin'))}</h4><p>${esc(t(b.origin))}</p>${b.note ? `<p><em>${esc(t(b.note))}</em></p>` : ''}${bokbild(b.picture)}
-      <p class="prova-myt-kallor">${esc(ui('detail.source'))} ${b.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ')}</p>
-      <p><span class="review-badge ${rv.cls}">${esc(reviewLabel(b.review, 'Texten'))}</span></p><button type="button" data-glob>${esc(u('show'))}</button></article>`);
+      ${kallor(b)}
+      ${granskad(b)}<button type="button" data-glob>${esc(u('show'))}</button></article>`);
     dialog.querySelector('[data-alla]').addEventListener('click', lista);
     dialog.querySelector('[data-glob]').addEventListener('click', () => { dialog.close(); omradet(b).satt(true); vald = poster.find(p => p.b.id === b.id); globe.flyTo(b.lat, b.lon, app.layers.calm ? 1 : 900, { force: true }); });
     dialog.querySelector('h3').focus({ preventScroll: true });
