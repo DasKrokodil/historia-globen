@@ -1,0 +1,40 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:SADC_HQ2.jpg",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "original: HTTP 404"
+  },
+  {
+   "ref": "File:Utzon_Kuwait_National_Assembly.jpg",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "original: HTTP 404"
+  },
+  {
+   "ref": "File:Mohammed_V_of_Morocco.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Mohammed_V_of_Morocco.jpg",
+   "bytes": 10618,
+   "sha256": "8a7e5a236e604e28e6dc15b79024ffa2f2921297476b2cf97b85f923f41fb966",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mohammed_V_of_Morocco.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:1989_December_16._sugárút_és_a_Tudor_Vladimirescu_út_kereszteződése._Fortepan_31892.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "1989_December_16._sugárút_és_a_Tudor_Vladimirescu_út_kereszteződése._Fortepan_31892.jpg",
+   "bytes": 6417448,
+   "sha256": "6e69207731a4041e074c7b3aa7116d587154b037169aa95dff3772f64716f0b2",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/1989_December_16._sug%C3%A1r%C3%BAt_%C3%A9s_a_Tudor_Vladimirescu_%C3%BAt_keresztez%C5%91d%C3%A9se._Fortepan_31892.jpg",
+   "datum": "2026-12-30"
+  }
+ ],
+ "stoppad": null
+}
