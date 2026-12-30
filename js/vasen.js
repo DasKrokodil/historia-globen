@@ -36,10 +36,25 @@ export async function createVasen(app) {
     for (let klar = false; !klar;) { for (const slut = performance.now() + 8; !klar && performance.now() < slut;) klar = g.next().done; await new Promise(r => setTimeout(r)); if (!lever()) return null; }
     return fig;
   }
+  // Figurer i turerna (#5485, docs/beslut/2026-12-30-figurer-i-turer-5485.md): ett tursteg med fältet figur ställer väsendet vid stegets
+  // markör, också när området är avslaget. Turens figurer står ingen annanstans medan turen pågår.
+  function turen() {
+    const tp = app.tour;
+    if (!tp?.active) return null;
+    const steg = tp.ending || tp.huntHidden ? null : tp.step;
+    return { ids: new Set(tp.tour.steps.map(s => s.figur).filter(Boolean)), id: steg?.figur ?? null, steg };
+  }
+  const turnot = Object.assign(document.createElement('p'), { className: 'tour-figurnot', hidden: true });
+  turnot.append(Object.assign(document.createElement('span'), { textContent: u('tourNote') }), ' ',
+    Object.assign(document.createElement('button'), { type: 'button', className: 'link-btn', textContent: u('about'), onclick: () => kort(poster.find(p => p.b.id === turnot.dataset.figur)) }));
+  document.getElementById('tour-figure')?.before(turnot);
+
   (async () => {
     for (const kvar = [...poster]; kvar.length;) {
       const mitt = globe.camera.position.clone().applyQuaternion(globe.group.getWorldQuaternion(new THREE.Quaternion()).invert()); // det som syns byggs först
-      const p = kvar.sort((a, b) => a.normal.dot(mitt) - b.normal.dot(mitt)).pop();
+      kvar.sort((a, b) => a.normal.dot(mitt) - b.normal.dot(mitt));
+      const vantar = kvar.findIndex(o => o.b.id === turen()?.id); // turstegets figur går före
+      const [p] = kvar.splice(vantar < 0 ? kvar.length - 1 : vantar, 1);
       let fig;
       try { fig = await bygg(p.b.figure, KARTSTEG); } catch (err) { console.error('Figuren kunde inte byggas', p.b.figure, err); continue; }
       p.hojd = new THREE.Box3().setFromObject(fig).max.y;
@@ -56,25 +71,36 @@ export async function createVasen(app) {
     const in1 = globe.group.getWorldQuaternion(new THREE.Quaternion()).invert(), skarmUpp = new THREE.Vector3(0, 1, 0).applyQuaternion(in1), kamera = globe.camera.position.clone().applyQuaternion(in1);
     const tan = Math.tan(globe.camera.fov * Math.PI / 360), h = globe.canvas.clientHeight || 1, z = globe.camera.position.z;
     const px = 2 * tan * Math.max(0.3, z - R) / h, bredd = px * Math.max(MINST, Math.min(STORST, ANDEL * R * h / (2 * tan * z))), tagna = [];
-    for (const p of vald ? [vald, ...poster.filter(o => o !== vald)] : poster) {
+    const tur = turen(), iSteget = tur?.id ? poster.find(p => p.b.id === tur.id) : null, forst = iSteget ?? vald;
+    if (turnot.hidden === !!iSteget) turnot.hidden = !iSteget;
+    if (iSteget) turnot.dataset.figur = iSteget.b.id;
+    let turfigur = '';
+    for (const p of forst ? [forst, ...poster.filter(o => o !== forst)] : poster) {
       if (!p.mesh) continue;
-      p.mesh.visible = p.skugga.visible = omradet(p.b).pa() && globe.markerGroup.visible && !globe.regionOpen && globe.project(p.normal.clone().multiplyScalar(MARK)).facing > 0.08;
+      const stegets = p === iSteget, { mark, camera } = stegets ? tur.steg : {};
+      const normal = stegets ? latLonToVec3(mark.lat ?? camera.lat, mark.lon ?? camera.lon).normalize() : p.normal;
+      p.mesh.visible = p.skugga.visible = (stegets || (!tur?.ids.has(p.b.id) && omradet(p.b).pa())) && globe.markerGroup.visible && !globe.regionOpen && globe.project(normal.clone().multiplyScalar(MARK)).facing > 0.08;
       if (!p.mesh.visible) continue;
       // Skulle två täcka varandra flyttas den senare i listan en kort väg, så att den blir kvar i sitt land. Finns ingen plats visas den när man zoomar in
-      p.plats = p.normal.clone().multiplyScalar(MARK); p.bredd = bredd / px;
-      const hoger = skarmUpp.clone().cross(p.normal).normalize();
+      p.plats = normal.clone().multiplyScalar(MARK); p.bredd = bredd / px;
+      const hoger = skarmUpp.clone().cross(normal).normalize();
       let q = globe.project(p.plats);
       let fick = false;
       const fri = o => tagna.every(a => Math.hypot(a.x - o.x, a.y - o.y) >= p.bredd * TATT);
       for (const steg of [0, 0.3, -0.3, 0.6, -0.6]) {
-        const ny = p.normal.clone().multiplyScalar(MARK).addScaledVector(hoger, bredd * steg).setLength(MARK), o = globe.project(ny);
+        const ny = normal.clone().multiplyScalar(MARK).addScaledVector(hoger, bredd * steg).setLength(MARK), o = globe.project(ny);
         if (fri(o)) { p.plats = ny; q = o; fick = true; break; }
       }
       if (!fick) { p.mesh.visible = p.skugga.visible = false; continue; }
       tagna.push(q);
+      if (stegets) turfigur = p.b.id;
       stallPaMarken(p.mesh, p.skugga, { plats: p.plats, mot: kamera.clone().sub(p.plats).normalize(), skarmUpp, bredd, hojd: 1, vrid: VRID });
     }
     globe.canvas.dataset.vasen = tagna.length; // för webbläsarprovet
+    globe.canvas.dataset.vasenPunkter = rutor().map(r => `${r.p.b.id}:${((r.fot.x + r.topp.x) / 2).toFixed(0)},${((r.fot.y + r.topp.y) / 2).toFixed(0)}`).join(' '); // var figurerna står
+    globe.canvas.dataset.turfigur = turfigur;
+    const ruta = turfigur ? rutor().find(o => o.p === iSteget) : null; // figurens ruta på skärmen: vänster, överkant, höger, underkant
+    globe.canvas.dataset.turruta = ruta ? [ruta.x - ruta.b / 2, ruta.y - ruta.h, ruta.x + ruta.b / 2, ruta.y].map(Math.round).join() : '';
   }
   globe.onFrame(rita);
 
@@ -150,9 +176,9 @@ export async function createVasen(app) {
     visa(`${huvud(true, b.group === 'myt')}<article class="prova-myt-text"><div class="prova-vasen-bild" data-bild></div><p class="prova-myt-tid">${esc(t(b.place))}</p><h3 tabindex="-1">${esc(t(b.name))}</h3>
       <h4>${esc(u('tale'))}</h4><p>${esc(t(b.tale))}</p><h4>${esc(u('origin'))}</h4><p>${esc(t(b.origin))}</p>${b.note ? `<p><em>${esc(t(b.note))}</em></p>` : ''}${bokbild(b.picture)}
       ${kallor(b)}
-      ${granskad(b)}<button type="button" data-glob>${esc(u('show'))}</button></article>`);
+      ${granskad(b)}${turen()?.ids.has(b.id) ? '' : `<button type="button" data-glob>${esc(u('show'))}</button>`}</article>`);
     dialog.querySelector('[data-alla]').addEventListener('click', lista);
-    dialog.querySelector('[data-glob]').addEventListener('click', () => { dialog.close(); omradet(b).satt(true); vald = poster.find(p => p.b.id === b.id); globe.flyTo(b.lat, b.lon, app.layers.calm ? 1 : 900, { force: true }); });
+    dialog.querySelector('[data-glob]')?.addEventListener('click', () => { dialog.close(); omradet(b).satt(true); vald = poster.find(p => p.b.id === b.id); globe.flyTo(b.lat, b.lon, app.layers.calm ? 1 : 900, { force: true }); });
     dialog.querySelector('h3').focus({ preventScroll: true });
     const ram = dialog.querySelector('[data-bild]');
     bild(b.figure, () => oppet === b.id).then(url => { if (url && ram.isConnected) ram.append(Object.assign(new Image(), { src: url, alt: ui('prova.vasen.alt', { name: t(b.name) }) })); })
