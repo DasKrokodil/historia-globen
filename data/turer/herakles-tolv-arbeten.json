@@ -118,6 +118,20 @@
         "lat": 37.59944,
         "lon": 22.8
       },
+      "image": {
+        "file": "images/turer/tolv-gudar-walters.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Några av de tolv gudarna. Del av en marmorrelief från Aten, första århundradet f.Kr. eller e.Kr.",
+          "en": "Some of the twelve gods. Part of a marble relief from Athens, 1st century BC or AD.",
+          "de": "Einige der zwölf Götter. Teil eines Marmorreliefs aus Athen, 1. Jahrhundert v. oder n. Chr.",
+          "es": "Algunos de los doce dioses. Parte de un relieve de mármol de Atenas, siglo I a. C. o d. C.",
+          "fr": "Quelques-uns des douze dieux. Partie d’un relief en marbre d’Athènes, Ier siècle av. ou apr. J.-C."
+        },
+        "credit": "Walters Art Museum (23.40), Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-walters-2340"
+      },
       "sources": [
         "theoi-apollodoros-2",
         "snl-herakles",
@@ -167,6 +181,26 @@
         "lat": 37.80889,
         "lon": 22.71028
       },
+      "image": {
+        "file": "images/turer/herakles-lejonet-f167.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Herakles och lejonet från Nemea. Målat kärl från Attika, omkring 535–520 f.Kr.",
+          "en": "Heracles and the Nemean lion. Painted vessel from Attica, about 535–520 BC.",
+          "de": "Herakles und der Löwe von Nemea. Bemaltes Gefäß aus Attika, um 535–520 v. Chr.",
+          "es": "Heracles y el león de Nemea. Vasija pintada del Ática, hacia 535–520 a. C.",
+          "fr": "Héraclès et le lion de Némée. Vase peint d’Attique, vers 535–520 av. J.-C."
+        },
+        "credit": "Louvren F 167, foto: Bibi Saint-Pol, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-herakles-f167"
+      },
       "sources": [
         "theoi-apollodoros-2",
         "wp-nemea"
@@ -213,6 +247,26 @@
         "lat": 37.55,
         "lon": 22.71667
       },
+      "image": {
+        "file": "images/turer/herakles-hydran-moreau-1876.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Herakles och Hydran. Målning av Gustave Moreau, 1876. En sen tolkning, inte från antiken.",
+          "en": "Heracles and the Hydra. Painting by Gustave Moreau, 1876. A late interpretation, not from antiquity.",
+          "de": "Herakles und die Hydra. Gemälde von Gustave Moreau, 1876. Eine späte Deutung, nicht aus der Antike.",
+          "es": "Heracles y la Hidra. Pintura de Gustave Moreau, 1876. Una interpretación tardía, no de la Antigüedad.",
+          "fr": "Héraclès et l’Hydre. Peinture de Gustave Moreau, 1876. Une interprétation tardive, pas de l’Antiquité."
+        },
+        "credit": "Gustave Moreau / Art Institute of Chicago, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-moreau-hydran"
+      },
       "sources": [
         "theoi-apollodoros-2",
         "wp-lerna"
@@ -258,6 +312,26 @@
         },
         "lat": 37.6094,
         "lon": 22.5646
+      },
+      "image": {
+        "file": "images/turer/herakles-hinden-b231.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Herakles bryter av ett av hindens guldhorn. Athena och Artemis ser på. Målad amfora från Attika, omkring 540–530 f.Kr.",
+          "en": "Heracles breaks off one of the hind’s golden antlers. Athena and Artemis look on. Painted amphora from Attica, about 540–530 BC.",
+          "de": "Herakles bricht der Hirschkuh ein goldenes Geweih ab. Athene und Artemis sehen zu. Bemalte Amphore aus Attika, um 540–530 v. Chr.",
+          "es": "Heracles rompe una de las astas de oro de la cierva. Atenea y Artemisa miran. Ánfora pintada del Ática, hacia 540–530 a. C.",
+          "fr": "Héraclès brise un des bois d’or de la biche. Athéna et Artémis regardent. Amphore peinte d’Attique, vers 540–530 av. J.-C."
+        },
+        "credit": "British Museum B 231, foto: Jastrow, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-herakles-b231"
       },
       "sources": [
         "theoi-apollodoros-2",
@@ -307,6 +381,26 @@
         },
         "lat": 37.96667,
         "lon": 21.83333
+      },
+      "image": {
+        "file": "images/turer/herakles-vildsvinet-b213.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Herakles kommer med vildsvinet till kung Eurystheus. Målad amfora från Attika, omkring 550 f.Kr.",
+          "en": "Heracles brings the boar to King Eurystheus. Painted amphora from Attica, about 550 BC.",
+          "de": "Herakles bringt König Eurystheus den Eber. Bemalte Amphore aus Attika, um 550 v. Chr.",
+          "es": "Heracles lleva el jabalí al rey Euristeo. Ánfora pintada del Ática, hacia 550 a. C.",
+          "fr": "Héraclès apporte le sanglier au roi Eurysthée. Amphore peinte d’Attique, vers 550 av. J.-C."
+        },
+        "credit": "British Museum B 213, foto: Jastrow, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-herakles-b213"
       },
       "sources": [
         "theoi-apollodoros-2",
@@ -410,6 +504,26 @@
         "lat": 37.85111,
         "lon": 22.46111
       },
+      "image": {
+        "file": "images/turer/herakles-faglarna-b163.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Herakles skjuter fåglarna med slunga. Målad amfora från Attika, omkring 540 f.Kr.",
+          "en": "Heracles shoots the birds with a sling. Painted amphora from Attica, about 540 BC.",
+          "de": "Herakles schießt mit der Schleuder auf die Vögel. Bemalte Amphore aus Attika, um 540 v. Chr.",
+          "es": "Heracles dispara a las aves con una honda. Ánfora pintada del Ática, hacia 540 a. C.",
+          "fr": "Héraclès tire sur les oiseaux avec une fronde. Amphore peinte d’Attique, vers 540 av. J.-C."
+        },
+        "credit": "British Museum B 163, foto: Jastrow, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-herakles-b163"
+      },
       "sources": [
         "theoi-apollodoros-2",
         "wp-lake-stymphalia"
@@ -455,6 +569,20 @@
         },
         "lat": 35.29806,
         "lon": 25.16306
+      },
+      "image": {
+        "file": "images/turer/herakles-tjuren-met.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Herakles och en tjur. Målad amfora från Attika, omkring 520–510 f.Kr.",
+          "en": "Heracles and a bull. Painted amphora from Attica, about 520–510 BC.",
+          "de": "Herakles und ein Stier. Bemalte Amphore aus Attika, um 520–510 v. Chr.",
+          "es": "Heracles y un toro. Ánfora pintada del Ática, hacia 520–510 a. C.",
+          "fr": "Héraclès et un taureau. Amphore peinte d’Attique, vers 520–510 av. J.-C."
+        },
+        "credit": "Metropolitan Museum of Art, Wikimedia Commons",
+        "license": "CC0",
+        "source": "commons-herakles-met-tjur"
       },
       "sources": [
         "theoi-apollodoros-2",
@@ -503,6 +631,26 @@
         "lat": 40.93333,
         "lon": 24.96667
       },
+      "image": {
+        "file": "images/turer/herakles-hastarna-tempesta-1608.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Herakles och Diomedes hästar. Etsning av Antonio Tempesta, 1608. En sen tolkning, inte från antiken.",
+          "en": "Heracles and the horses of Diomedes. Etching by Antonio Tempesta, 1608. A late interpretation, not from antiquity.",
+          "de": "Herakles und die Pferde des Diomedes. Radierung von Antonio Tempesta, 1608. Eine späte Deutung, nicht aus der Antike.",
+          "es": "Heracles y los caballos de Diomedes. Aguafuerte de Antonio Tempesta, 1608. Una interpretación tardía, no de la Antigüedad.",
+          "fr": "Héraclès et les chevaux de Diomède. Eau-forte d’Antonio Tempesta, 1608. Une interprétation tardive, pas de l’Antiquité."
+        },
+        "credit": "Antonio Tempesta / LACMA (65.37.14), Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-tempesta-hastar"
+      },
       "sources": [
         "theoi-apollodoros-2",
         "wp-abdera-thrace"
@@ -549,6 +697,20 @@
         "lat": 41.20917,
         "lon": 36.97389,
         "approx": true
+      },
+      "image": {
+        "file": "images/turer/herakles-amasonerna-met.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Herakles strider mot amasonerna. Målad amfora från Attika, omkring 520 f.Kr.",
+          "en": "Heracles fights the Amazons. Painted amphora from Attica, about 520 BC.",
+          "de": "Herakles kämpft gegen die Amazonen. Bemalte Amphore aus Attika, um 520 v. Chr.",
+          "es": "Heracles lucha contra las amazonas. Ánfora pintada del Ática, hacia 520 a. C.",
+          "fr": "Héraclès combat les Amazones. Amphore peinte d’Attique, vers 520 av. J.-C."
+        },
+        "credit": "Metropolitan Museum 61.11.16, foto: Marie-Lan Nguyen, Wikimedia Commons",
+        "license": "CC BY 2.5",
+        "source": "commons-herakles-met-amasoner"
       },
       "sources": [
         "theoi-apollodoros-2",
@@ -597,6 +759,26 @@
         "lat": 36.535,
         "lon": -6.2975,
         "approx": true
+      },
+      "image": {
+        "file": "images/turer/herakles-geryon-1379.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Herakles och Geryoneus på ett målat antikt kärl i München.",
+          "en": "Heracles and Geryon on a painted ancient vessel in Munich.",
+          "de": "Herakles und Geryoneus auf einem bemalten antiken Gefäß in München.",
+          "es": "Heracles y Gerión en una vasija antigua pintada, en Múnich.",
+          "fr": "Héraclès et Géryon sur un vase antique peint, à Munich."
+        },
+        "credit": "Staatliche Antikensammlungen 1379, foto: Bibi Saint-Pol, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-herakles-geryon-1379"
       },
       "sources": [
         "theoi-apollodoros-2",
@@ -694,6 +876,26 @@
         "lat": 36.38889,
         "lon": 22.4825
       },
+      "image": {
+        "file": "images/turer/herakles-kerberos-e701.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Herakles visar hunden Kerberos för kung Eurystheus. Målat vattenkärl, omkring 525 f.Kr.",
+          "en": "Heracles shows the dog Cerberus to King Eurystheus. Painted water jar, about 525 BC.",
+          "de": "Herakles zeigt König Eurystheus den Hund Kerberos. Bemaltes Wassergefäß, um 525 v. Chr.",
+          "es": "Heracles muestra el perro Cerbero al rey Euristeo. Jarra de agua pintada, hacia 525 a. C.",
+          "fr": "Héraclès montre le chien Cerbère au roi Eurysthée. Vase à eau peint, vers 525 av. J.-C."
+        },
+        "credit": "Louvren E 701, foto: Bibi Saint-Pol, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-herakles-e701"
+      },
       "sources": [
         "theoi-apollodoros-2",
         "wp-cape-matapan"
@@ -748,6 +950,26 @@
         "lat": 37.63782,
         "lon": 21.63
       },
+      "image": {
+        "file": "images/turer/olympia-metop-tjuren.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Herakles och tjuren från Kreta. En av de tolv bilderna från Zeustemplet i Olympia, marmor, omkring 460 f.Kr. Finns i Louvren.",
+          "en": "Heracles and the Cretan bull. One of the twelve images from the temple of Zeus at Olympia, marble, about 460 BC. Now in the Louvre.",
+          "de": "Herakles und der Kretische Stier. Eines der zwölf Bilder vom Zeustempel in Olympia, Marmor, um 460 v. Chr. Heute im Louvre.",
+          "es": "Heracles y el toro de Creta. Una de las doce imágenes del templo de Zeus en Olimpia, mármol, hacia 460 a. C. Hoy en el Louvre.",
+          "fr": "Héraclès et le taureau de Crète. L’une des douze images du temple de Zeus à Olympie, marbre, vers 460 av. J.-C. Au Louvre."
+        },
+        "credit": "Louvren MA 716, foto: Jastrow, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-olympia-ma716"
+      },
       "sources": [
         "lex-herakles",
         "theoi-pausanias-5",
@@ -797,6 +1019,26 @@
         },
         "lat": 37.98417,
         "lon": 23.72806
+      },
+      "image": {
+        "file": "images/turer/herkules-stjarnbild-1825.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Stjärnbilden Herkules på ett handmålat stjärnkort. Sidney Hall, 1825.",
+          "en": "The constellation Hercules on a hand-coloured star card. Sidney Hall, 1825.",
+          "de": "Das Sternbild Herkules auf einer handkolorierten Sternkarte. Sidney Hall, 1825.",
+          "es": "La constelación de Hércules en una carta estelar coloreada a mano. Sidney Hall, 1825.",
+          "fr": "La constellation d’Hercule sur une carte du ciel coloriée à la main. Sidney Hall, 1825."
+        },
+        "credit": "Sidney Hall / Library of Congress, restaurering: Adam Cuerden, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-hall-herkules"
       },
       "sources": [
         "wp-hercules-constellation",

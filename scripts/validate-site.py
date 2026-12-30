@@ -396,6 +396,15 @@ def vasen_intro_problems(doc):
         sources = i.get('sources') or []
         if not sources or not all(s.get('title') and str(s.get('url', '')).startswith('https://') for s in sources):
             found.append(f'{where}: minst en källa med title och https-adress behövs')
+        picture = i.get('picture')  # valfri bild (#5556), samma form som väsendenas picture
+        if picture is not None:
+            for lang in ('sv', 'en', 'de', 'es', 'fr'):
+                if not str((picture.get('caption') or {}).get(lang) or '').strip():
+                    found.append(f'{where}: picture.caption saknar {lang}')
+            if not str(picture.get('file', '')).startswith('images/vasen/') or not (DIST / picture['file']).is_file():
+                found.append(f"{where}: bildfilen {picture.get('file')} finns inte")
+            if not all(picture.get(k) for k in ('credit', 'license', 'width', 'height')) or not str(picture.get('url', '')).startswith('https://commons.wikimedia.org/wiki/File:'):
+                found.append(f'{where}: picture behöver credit, license, width, height och filsidan på Commons')
         if not isinstance(i.get('beings'), list):  # tom lista: levande religion utan figurer (#5515)
             found.append(f'{where}: beings saknas')
         for b in i.get('beings') or []:

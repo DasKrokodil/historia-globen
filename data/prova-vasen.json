@@ -34,7 +34,23 @@
           "title": "Hellenism (modern religion), Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Hellenism_(modern_religion)"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/grekisk-tolv-gudar.webp",
+        "width": 960,
+        "height": 339,
+        "caption": {
+          "sv": "De tolv gudarna i procession. Marmorrelief från Aten, första århundradet f.Kr. eller e.Kr.",
+          "en": "The twelve gods in procession. Marble relief from Athens, 1st century BC or AD.",
+          "de": "Die zwölf Götter in einer Prozession. Marmorrelief aus Athen, 1. Jahrhundert v. oder n. Chr.",
+          "es": "Los doce dioses en procesión. Relieve de mármol de Atenas, siglo I a. C. o d. C.",
+          "fr": "Les douze dieux en procession. Relief en marbre d’Athènes, Ier siècle av. ou apr. J.-C."
+        },
+        "credit": "Walters Art Museum (23.40), Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Greek_-_Procession_of_Twelve_Gods_and_Goddesses_-_Walters_2340.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "nordisk",
@@ -73,7 +89,23 @@
           "title": "Ásatrúarfélagið, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/%C3%81satr%C3%BAarf%C3%A9lagi%C3%B0"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/nordisk-yggdrasil-1680.webp",
+        "width": 309,
+        "height": 960,
+        "caption": {
+          "sv": "Världsträdet Yggdrasil. Isländsk handskrift, omkring 1680. En sen tolkning, inte från vikingatiden.",
+          "en": "The world tree Yggdrasil. Icelandic manuscript, about 1680. A late interpretation, not from the Viking Age.",
+          "de": "Der Weltenbaum Yggdrasil. Isländische Handschrift, um 1680. Eine späte Deutung, nicht aus der Wikingerzeit.",
+          "es": "El árbol del mundo Yggdrasil. Manuscrito islandés, hacia 1680. Una interpretación tardía, no de la época vikinga.",
+          "fr": "L’arbre du monde Yggdrasil. Manuscrit islandais, vers 1680. Une interprétation tardive, pas de l’époque viking."
+        },
+        "credit": "AM 738 4to, Árni Magnússons institut, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:AM_738_4to_Yggdrasill.png",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "egyptisk",
@@ -132,7 +164,23 @@
           "title": "Kemetism, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Kemetism"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/egyptisk-osiris-hunefer.webp",
+        "width": 960,
+        "height": 719,
+        "caption": {
+          "sv": "Osiris på sin tron, med Isis och Neftys bakom sig. Ur Hunefers dödsbok, omkring 1275 f.Kr.",
+          "en": "Osiris on his throne, with Isis and Nephthys behind him. From Hunefer’s Book of the Dead, about 1275 BC.",
+          "de": "Osiris auf seinem Thron, hinter ihm Isis und Nephthys. Aus dem Totenbuch des Hunefer, um 1275 v. Chr.",
+          "es": "Osiris en su trono, con Isis y Neftis detrás. Del Libro de los Muertos de Hunefer, hacia 1275 a. C.",
+          "fr": "Osiris sur son trône, Isis et Nephthys derrière lui. Livre des morts de Hounefer, vers 1275 av. J.-C."
+        },
+        "credit": "Hunefers dödsbok / British Museum, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:The_judgement_of_the_dead_in_the_presence_of_Osiris_(cropped).jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "hinduisk",
@@ -173,7 +221,23 @@
           "title": "Mahabharata, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Mahabharata"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/hinduisk-vishnu-jaipur.webp",
+        "width": 357,
+        "height": 448,
+        "caption": {
+          "sv": "Vishnu och hans tio gestalter. Målning från Jaipur i Indien, 1800-talet.",
+          "en": "Vishnu and his ten avatars. Painting from Jaipur, India, 19th century.",
+          "de": "Vishnu und seine zehn Gestalten. Gemälde aus Jaipur in Indien, 19. Jahrhundert.",
+          "es": "Vishnu y sus diez avatares. Pintura de Jaipur (India), siglo XIX.",
+          "fr": "Vishnou et ses dix avatars. Peinture de Jaipur, en Inde, XIXe siècle."
+        },
+        "credit": "Okänd konstnär / Victoria and Albert Museum, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Avatars.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "hawaiisk",
@@ -234,7 +298,23 @@
           "title": "W. D. Westervelt, Legends of Ma-ui, a Demi God of Polynesia, and of His Mother Hina, 1910 (Project Gutenberg 32601)",
           "url": "https://www.gutenberg.org/ebooks/32601"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/hawaiisk-kilauea-tavernier-1887.webp",
+        "width": 960,
+        "height": 532,
+        "caption": {
+          "sv": "Kratern Halemaʻumaʻu i vulkanen Kīlauea, där Pele bor enligt traditionen. Målning av Jules Tavernier, 1887.",
+          "en": "The crater Halemaʻumaʻu in the volcano Kīlauea, where Pele lives according to tradition. Painting by Jules Tavernier, 1887.",
+          "de": "Der Krater Halemaʻumaʻu im Vulkan Kīlauea, wo nach der Überlieferung Pele wohnt. Gemälde von Jules Tavernier, 1887.",
+          "es": "El cráter Halemaʻumaʻu del volcán Kīlauea, donde vive Pele según la tradición. Pintura de Jules Tavernier, 1887.",
+          "fr": "Le cratère Halemaʻumaʻu du volcan Kīlauea, où vit Pele selon la tradition. Peinture de Jules Tavernier, 1887."
+        },
+        "credit": "Jules Tavernier / Isaacs Art Center, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Jules_Tavernier_-_%27Halema%27uma%27u_Crater,_Kilauea_Volcano%27,_1887,_Isaacs_Art_Center.JPG",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "japansk",
@@ -295,7 +375,23 @@
           "title": "State Shinto, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/State_Shinto"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/japansk-amaterasu-kunisada-1856.webp",
+        "width": 960,
+        "height": 458,
+        "caption": {
+          "sv": "Solgudinnan Amaterasu, i mitten, kommer ut ur grottan. Träsnitt av Utagawa Kunisada, 1856.",
+          "en": "The sun goddess Amaterasu, in the centre, comes out of the cave. Woodblock print by Utagawa Kunisada, 1856.",
+          "de": "Die Sonnengöttin Amaterasu, in der Mitte, kommt aus der Höhle. Farbholzschnitt von Utagawa Kunisada, 1856.",
+          "es": "La diosa del sol Amaterasu, en el centro, sale de la cueva. Xilografía de Utagawa Kunisada, 1856.",
+          "fr": "La déesse du soleil Amaterasu, au centre, sort de la grotte. Estampe d’Utagawa Kunisada, 1856."
+        },
+        "credit": "Utagawa Kunisada (Toyokuni III), Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Origin_of_Iwato_Kagura_Dance_Amaterasu_by_Toyokuni_III_(Kunisada)_1856.png",
+        "checked": "2026-12-30"
+      }
     }
   ],
   "beings": [

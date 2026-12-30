@@ -39,7 +39,7 @@ Varje fil har sin egen licens, kontrollerad på filsidan på Wikimedia Commons (
 
 | Grupp | Filer | Register | Licenser |
 |---|---|---|---|
-| Väsen (`?prova=vasen`) | 7 bokbilder i `images/vasen/` | `picture` per väsen i `data/prova-vasen.json` (upphov, licens, filsida, datum) | Public domain (6) och CC0 (1, Metropolitan Museum) |
+| Väsen (`?prova=vasen`) | 24 bilder i `images/vasen/` (18 bokbilder och 6 bilder i mytologiernas inledningar) | `picture` per väsen och per inledning i `data/prova-vasen.json` (upphov, licens, filsida, datum) | Public domain (22), CC0 (1), CC BY-SA 3.0 (1) |
 | Myter | 34 bilder i `images/myter/` | `mythImages` i [`images/licenses.json`](./images/licenses.json) | Public domain, CC BY, CC BY-SA, CC0 och Library of Congress "No known restrictions on publication" |
 | Jordens historia (`?prova=jorden`) | 46 bilder i `images/jordens/` | `images` i turerna i `data/turer/jordens/` och i `data/jordens/handelser.json` | Public domain, CC BY 2.0–4.0, CC BY-SA 2.5–4.0 (där filsidan även anger GFDL gäller den CC-licens som står här) |
 | Musik (`?prova=musik`) | 21 ljudfiler i `audio/musik/` (utdrag) | `data/musik.json` (`source`) | Public domain, CC0, CC BY 3.0/4.0, CC BY-SA 1.0/2.0/3.0 |

@@ -999,8 +999,15 @@ export class TourPlayer {
     const caption = t(img.caption);
     const long = String(t(step.text) ?? '').length > TEXT_LONG;
     fig.classList.toggle('is-compact', long);
-    document.getElementById('tour-figure-img').src = img.file;
-    document.getElementById('tour-figure-img').alt = caption;
+    const bild = document.getElementById('tour-figure-img');
+    // Bilden flyger in när ett nytt steg visar den (#5556), men inte när kortet ritas om i samma steg. CSS håller den stilla vid minskad rörelse.
+    if (this.figureVersion !== this.stepVersion) {
+      this.figureVersion = this.stepVersion;
+      bild.classList.remove('tour-bild-in');
+      bild.addEventListener('load', () => bild.classList.add('tour-bild-in'), { once: true });
+    } else bild.classList.remove('tour-bild-in'); // flyttad i kortet skulle animationen annars börja om
+    bild.src = img.file;
+    bild.alt = caption;
     link.href = img.file;
     link.setAttribute('aria-label', `${caption}. ${ui('tour.figureOpen')}`);
     document.getElementById('tour-figure-caption').textContent = caption; // en illustrations bildtext säger själv att det är en illustration (bildreglerna i CLAUDE.md)
