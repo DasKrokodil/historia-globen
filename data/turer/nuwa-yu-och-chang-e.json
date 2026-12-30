@@ -1,0 +1,561 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "nuwa-yu-och-chang-e",
+  "group": "tid",
+  "title": {
+    "sv": "Nüwa, Yu och Chang’e: berättelser från Kina",
+    "en": "Nüwa, Yu and Chang’e: stories from China",
+    "de": "Nüwa, Yu und Chang’e: Erzählungen aus China",
+    "es": "Nüwa, Yu y Chang’e: relatos de China",
+    "fr": "Nüwa, Yu et Chang’e : récits de Chine"
+  },
+  "summary": {
+    "sv": "Följ kinesiska berättelser om hur himlen lagades, floden tämjdes och en gudinna kom till månen, på platser där de skrevs ned, avbildades eller lever kvar.",
+    "en": "Follow Chinese stories of how the sky was mended, the flood was tamed and a goddess came to the Moon, at places where they were written down, depicted or live on.",
+    "de": "Folgen Sie chinesischen Erzählungen darüber, wie der Himmel geflickt, die Flut gezähmt wurde und eine Göttin zum Mond kam, an Orten, an denen sie aufgeschrieben oder dargestellt wurden oder weiterleben.",
+    "es": "Siga relatos chinos sobre cómo se reparó el cielo, se domó la inundación y una diosa llegó a la Luna, en lugares donde se escribieron, se representaron o siguen vivos.",
+    "fr": "Suivez des récits chinois racontant comment le ciel fut réparé, le déluge dompté et comment une déesse gagna la Lune, dans des lieux où ils furent écrits, représentés ou vivent encore."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Berättelserna om Nüwa som lagar himlen, Yi och Chang’e står i boken Huainanzi, som kejsar Wu fick 139 f.Kr.",
+        "en": "The stories of Nüwa mending the sky, of Yi and of Chang’e are in the book Huainanzi, presented to Emperor Wu in 139 BC.",
+        "de": "Die Erzählungen von Nüwa, die den Himmel flickt, von Yi und von Chang’e stehen im Buch Huainanzi, das Kaiser Wu 139 v. Chr. erhielt.",
+        "es": "Los relatos de Nüwa que repara el cielo, de Yi y de Chang’e están en el libro Huainanzi, que el emperador Wu recibió en 139 a. C.",
+        "fr": "Les récits de Nüwa réparant le ciel, de Yi et de Chang’e figurent dans le livre Huainanzi, que l’empereur Wu reçut en 139 av. J.-C."
+      },
+      "sources": [
+        "ws-huainanzi-lanming",
+        "ws-huainanzi-benjing",
+        "wp-huainanzi"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Den äldsta bevarade tryckta utgåvan av Färden till Västern, romanen om Sun Wukong, är från Nanjing 1592.",
+        "en": "The oldest surviving printed edition of Journey to the West, the novel about Sun Wukong, is from Nanjing in 1592.",
+        "de": "Die älteste erhaltene Druckausgabe der Reise nach Westen, des Romans über Sun Wukong, stammt aus Nanjing von 1592.",
+        "es": "La edición impresa más antigua que se conserva de Viaje al Oeste, la novela sobre Sun Wukong, es de Nankín, de 1592.",
+        "fr": "La plus ancienne édition imprimée conservée du Voyage en Occident, le roman de Sun Wukong, vient de Nankin et date de 1592."
+      },
+      "sources": [
+        "wp-journey-to-the-west"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Om Yu den store och floden har en verklig bakgrund. En studie från 2016 knöt berättelsen till en översvämning omkring 1920 f.Kr., men andra forskare säger emot.",
+        "en": "Whether Yu the Great and the flood have a real background. A 2016 study linked the story to a flood around 1920 BC, but other scholars disagree.",
+        "de": "Ob Yu der Große und die Flut einen wirklichen Hintergrund haben. Eine Studie von 2016 verband die Erzählung mit einer Überschwemmung um 1920 v. Chr., doch andere Forscher widersprechen.",
+        "es": "Si Yu el Grande y la inundación tienen un fondo real. Un estudio de 2016 vinculó el relato con una inundación hacia 1920 a. C., pero otros investigadores discrepan.",
+        "fr": "Si Yu le Grand et le déluge ont un fond réel. Une étude de 2016 a relié le récit à une inondation vers 1920 av. J.-C., mais d’autres chercheurs la contestent."
+      },
+      "sources": [
+        "wp-great-flood-china",
+        "wp-yu-the-great"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Var berättelsen om Pangu kommer ifrån. Den äldsta kända texten är från 200-talet, och forskare har flera olika förslag.",
+        "en": "Where the story of Pangu comes from. The oldest known text is from the 3rd century, and scholars have several different suggestions.",
+        "de": "Woher die Erzählung von Pangu kommt. Der älteste bekannte Text stammt aus dem 3. Jahrhundert, und Forscher haben mehrere verschiedene Vorschläge.",
+        "es": "De dónde viene el relato de Pangu. El texto más antiguo que se conoce es del siglo III, y los investigadores tienen varias propuestas.",
+        "fr": "D’où vient le récit de Pangu. Le plus ancien texte connu date du IIIe siècle, et les chercheurs ont plusieurs hypothèses."
+      },
+      "sources": [
+        "wp-pangu"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "huainanzi",
+      "at": -138,
+      "camera": {
+        "lat": 32.57861,
+        "lon": 116.77806,
+        "zoom": 2.3
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einführung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Många böcker, inte en: Shouchun, 139 f.Kr.",
+        "en": "Many books, not one: Shouchun, 139 BC",
+        "de": "Viele Bücher, nicht eines: Shouchun, 139 v. Chr.",
+        "es": "Muchos libros, no uno: Shouchun, 139 a. C.",
+        "fr": "Plusieurs livres, pas un seul : Shouchun, 139 av. J.-C."
+      },
+      "text": {
+        "sv": "Kinas myter står inte i en enda helig bok. De finns i många texter och i lokala traditioner som ofta säger olika. Klassikern om bergen och haven började växa fram på 300-talet f.Kr. En annan viktig bok är Huainanzi. Liu An, kung av Huainan, samlade lärda vid sitt hov i Shouchun, och 139 f.Kr. gav han boken till kejsar Wu. Åren i turen är texternas, bildernas och festernas, inte berättelsernas. En kort sammanfattning av kinesisk mytologi finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "China’s myths are not found in one single holy book. They are in many texts and in local traditions that often differ. The Classic of Mountains and Seas began to take shape in the 4th century BC. Another important book is the Huainanzi. Liu An, king of Huainan, gathered scholars at his court in Shouchun, and in 139 BC he gave the book to Emperor Wu. The years in this tour belong to the texts, images and festivals, not to the stories. There is a short summary of Chinese mythology in Layers: turn on Mythology and open the list.",
+        "de": "Chinas Mythen stehen nicht in einem einzigen heiligen Buch. Sie finden sich in vielen Texten und in örtlichen Überlieferungen, die oft voneinander abweichen. Der Klassiker der Berge und Meere begann im 4. Jahrhundert v. Chr. zu entstehen. Ein anderes wichtiges Buch ist das Huainanzi. Liu An, König von Huainan, versammelte Gelehrte an seinem Hof in Shouchun, und 139 v. Chr. gab er das Buch Kaiser Wu. Die Jahre in dieser Tour gehören zu den Texten, Bildern und Festen, nicht zu den Erzählungen. Eine kurze Zusammenfassung der chinesischen Mythologie finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "Los mitos de China no están en un único libro sagrado. Se encuentran en muchos textos y en tradiciones locales que a menudo difieren. El Clásico de las montañas y los mares empezó a formarse en el siglo IV a. C. Otro libro importante es el Huainanzi. Liu An, rey de Huainan, reunió a sabios en su corte de Shouchun, y en 139 a. C. entregó el libro al emperador Wu. Los años de este recorrido son los de los textos, las imágenes y las fiestas, no los de los relatos. Hay un breve resumen de la mitología china en Capas: active Mitología y abra la lista.",
+        "fr": "Les mythes de la Chine ne tiennent pas dans un seul livre sacré. On les trouve dans de nombreux textes et dans des traditions locales qui diffèrent souvent. Le Classique des montagnes et des mers commença à prendre forme au IVe siècle av. J.-C. Un autre livre important est le Huainanzi. Liu An, roi de Huainan, réunit des savants à sa cour de Shouchun, et en 139 av. J.-C. il offrit le livre à l’empereur Wu. Les années de cette visite sont celles des textes, des images et des fêtes, pas celles des récits. Un court résumé de la mythologie chinoise se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Shouchun",
+          "en": "Shouchun",
+          "de": "Shouchun",
+          "es": "Shouchun",
+          "fr": "Shouchun"
+        },
+        "lat": 32.57861,
+        "lon": 116.77806
+      },
+      "sources": [
+        "wp-chinese-mythology",
+        "wp-classic-of-mountains-and-seas",
+        "wp-huainanzi",
+        "encyclopedia-liu-an",
+        "wp-shouchun"
+      ]
+    },
+    {
+      "id": "pangu",
+      "at": 1809,
+      "camera": {
+        "lat": 23.39,
+        "lon": 113.21,
+        "zoom": 2.3
+      },
+      "chapter": {
+        "sv": "Världen blir till",
+        "en": "The world comes into being",
+        "de": "Die Welt entsteht",
+        "es": "Nace el mundo",
+        "fr": "Le monde prend forme"
+      },
+      "title": {
+        "sv": "Pangu i världsägget: Huadu, 1809",
+        "en": "Pangu in the cosmic egg: Huadu, 1809",
+        "de": "Pangu im Weltei: Huadu, 1809",
+        "es": "Pangu en el huevo cósmico: Huadu, 1809",
+        "fr": "Pangu dans l’œuf cosmique : Huadu, 1809"
+      },
+      "text": {
+        "sv": "I kinesisk tradition berättas att himmel och jord först var blandade som i ett hönsägg. Där inne föddes Pangu. Efter 18 000 år skildes allt åt. Det ljusa steg och blev himmel, det tunga sjönk och blev jord, och Pangu växte mellan dem varje dag. I en annan text blir hans kropp till landskapet när han dör, till exempel blodet till floder. Den äldsta kända versionen skrevs av Xu Zheng på 200-talet, långt efter de äldsta texterna om Nüwa. Ringen visar Huadu i Guangzhou, där Pangukungens tempel byggdes 1809. En fest för Pangu i Huadu står på provinsens lista över kulturarv.",
+        "en": "In Chinese tradition it is told that heaven and earth were first mixed as in a hen’s egg. Pangu was born inside it. After 18,000 years everything separated. What was light rose and became the sky, what was heavy sank and became the earth, and Pangu grew between them every day. In another text his body turns into the landscape when he dies, his blood into rivers, for example. The oldest known version was written by Xu Zheng in the 3rd century, long after the oldest texts about Nüwa. The ring shows Huadu in Guangzhou, where the Pangu King Temple was built in 1809. A festival for Pangu in Huadu is on the province’s heritage list.",
+        "de": "In der chinesischen Überlieferung heißt es, Himmel und Erde seien zuerst vermischt gewesen wie in einem Hühnerei. Darin wurde Pangu geboren. Nach 18.000 Jahren trennte sich alles. Das Helle stieg auf und wurde Himmel, das Schwere sank und wurde Erde, und Pangu wuchs jeden Tag dazwischen. In einem anderen Text wird sein Körper zur Landschaft, als er stirbt, sein Blut zum Beispiel zu Flüssen. Die älteste bekannte Fassung schrieb Xu Zheng im 3. Jahrhundert, lange nach den ältesten Texten über Nüwa. Der Ring zeigt Huadu in Guangzhou, wo 1809 der Tempel des Königs Pangu gebaut wurde. Ein Fest für Pangu in Huadu steht auf der Kulturerbeliste der Provinz.",
+        "es": "En la tradición china se cuenta que el cielo y la tierra estaban al principio mezclados como en un huevo de gallina. Dentro nació Pangu. Después de 18 000 años todo se separó. Lo claro subió y se hizo cielo, lo pesado bajó y se hizo tierra, y Pangu crecía cada día entre ambos. En otro texto su cuerpo se convierte en el paisaje cuando muere, por ejemplo su sangre en ríos. La versión más antigua que se conoce la escribió Xu Zheng en el siglo III, mucho después de los textos más antiguos sobre Nüwa. El anillo señala Huadu, en Guangzhou, donde el templo del Rey Pangu se construyó en 1809. Una fiesta de Pangu en Huadu figura en la lista de patrimonio de la provincia.",
+        "fr": "La tradition chinoise raconte que le ciel et la terre étaient d’abord mêlés comme dans un œuf de poule. Pangu y naquit. Après 18 000 ans, tout se sépara. Ce qui était clair monta et devint le ciel, ce qui était lourd descendit et devint la terre, et Pangu grandissait chaque jour entre les deux. Dans un autre texte, son corps devient le paysage à sa mort, son sang des fleuves, par exemple. La plus ancienne version connue fut écrite par Xu Zheng au IIIe siècle, bien après les plus anciens textes sur Nüwa. L’anneau montre Huadu, à Guangzhou, où le temple du roi Pangu fut construit en 1809. Une fête de Pangu à Huadu figure sur la liste du patrimoine de la province."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Huadu, Guangzhou",
+          "en": "Huadu, Guangzhou",
+          "de": "Huadu, Guangzhou",
+          "es": "Huadu, Guangzhou",
+          "fr": "Huadu, Guangzhou"
+        },
+        "lat": 23.39,
+        "lon": 113.21,
+        "approx": true
+      },
+      "sources": [
+        "ws-yiwen-leiju-1",
+        "wp-pangu",
+        "wp-nuwa",
+        "chinadaily-pangu-2017",
+        "wp-huadu"
+      ]
+    },
+    {
+      "id": "nuwa",
+      "at": 195,
+      "camera": {
+        "lat": 36.64333,
+        "lon": 113.61722,
+        "zoom": 2.3
+      },
+      "chapter": {
+        "sv": "Världen blir till",
+        "en": "The world comes into being",
+        "de": "Die Welt entsteht",
+        "es": "Nace el mundo",
+        "fr": "Le monde prend forme"
+      },
+      "title": {
+        "sv": "Nüwa skapar människor och lagar himlen: Shexian",
+        "en": "Nüwa creates people and mends the sky: Shexian",
+        "de": "Nüwa erschafft Menschen und flickt den Himmel: Shexian",
+        "es": "Nüwa crea a los seres humanos y repara el cielo: Shexian",
+        "fr": "Nüwa crée les humains et répare le ciel : Shexian"
+      },
+      "text": {
+        "sv": "Ying Shao berättar omkring år 195 att gudinnan Nüwa formade människor av gul jord. När det gick för långsamt drog hon ett rep genom lera. I Huainanzi går himlens fyra stöd sönder, eld brinner och vattnet stiger. Nüwa smälter stenar i fem färger och lagar himlen. Hon gör nya stöd av en jättesköldpaddas ben, dräper en svart drake och hejdar floden med aska av vass. Ringen står vid hennes palats i Shexian. Tempel till henne fanns i trakten redan på 100-talet, men dagens byggnader är från Mingdynastin. Den tredje månmånaden kommer många hit för att hedra henne.",
+        "en": "Around AD 195 Ying Shao tells how the goddess Nüwa shaped people from yellow earth. When that was too slow, she dragged a rope through mud. In the Huainanzi the four supports of the sky break, fire burns and the water rises. Nüwa melts stones of five colours and mends the sky. She makes new supports from the legs of a giant turtle, slays a black dragon and stops the flood with ash from reeds. The ring marks her palace in Shexian. There were temples to her in the area as early as the 2nd century, but today’s buildings are from the Ming dynasty. In the third lunar month many people come here to honour her.",
+        "de": "Um 195 n. Chr. erzählt Ying Shao, wie die Göttin Nüwa Menschen aus gelber Erde formte. Als das zu langsam ging, zog sie ein Seil durch Schlamm. Im Huainanzi zerbrechen die vier Stützen des Himmels, Feuer brennt und das Wasser steigt. Nüwa schmilzt Steine in fünf Farben und flickt den Himmel. Aus den Beinen einer Riesenschildkröte macht sie neue Stützen, sie tötet einen schwarzen Drachen und hält die Flut mit Schilfasche auf. Der Ring steht bei ihrem Palast in Shexian. Tempel für sie gab es in der Gegend schon im 2. Jahrhundert, die heutigen Gebäude stammen aber aus der Ming-Dynastie. Im dritten Mondmonat kommen viele hierher, um sie zu ehren.",
+        "es": "Hacia el año 195, Ying Shao cuenta que la diosa Nüwa modeló a los seres humanos con tierra amarilla. Como iba demasiado lento, arrastró una cuerda por el barro. En el Huainanzi se rompen los cuatro soportes del cielo, arde el fuego y sube el agua. Nüwa funde piedras de cinco colores y repara el cielo. Hace nuevos soportes con las patas de una tortuga gigante, mata a un dragón negro y detiene la inundación con ceniza de juncos. El anillo está en su palacio de Shexian. Ya en el siglo II había templos dedicados a ella en la zona, pero los edificios actuales son de la dinastía Ming. En el tercer mes lunar mucha gente viene aquí a honrarla.",
+        "fr": "Vers l’an 195, Ying Shao raconte que la déesse Nüwa façonna les humains avec de la terre jaune. Comme c’était trop lent, elle traîna une corde dans la boue. Dans le Huainanzi, les quatre supports du ciel se brisent, le feu brûle et l’eau monte. Nüwa fond des pierres de cinq couleurs et répare le ciel. Elle fait de nouveaux supports avec les pattes d’une tortue géante, tue un dragon noir et arrête le déluge avec de la cendre de roseaux. L’anneau se trouve à son palais de Shexian. Des temples lui étaient dédiés dans la région dès le IIe siècle, mais les bâtiments actuels datent de la dynastie Ming. Au troisième mois lunaire, beaucoup de gens viennent ici l’honorer."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Shexian",
+          "en": "Shexian",
+          "de": "Shexian",
+          "es": "Shexian",
+          "fr": "Shexian"
+        },
+        "lat": 36.64333,
+        "lon": 113.61722
+      },
+      "sources": [
+        "wp-nuwa",
+        "wp-fengsu-tongyi",
+        "ws-huainanzi-lanming",
+        "wp-wahuang-palace",
+        "wp-zh-wahuang",
+        "travelchinaguide-wahuang"
+      ]
+    },
+    {
+      "id": "yi",
+      "at": 151,
+      "camera": {
+        "lat": 35.283,
+        "lon": 116.3424,
+        "zoom": 2.3
+      },
+      "chapter": {
+        "sv": "Solarna och månen",
+        "en": "The suns and the Moon",
+        "de": "Die Sonnen und der Mond",
+        "es": "Los soles y la Luna",
+        "fr": "Les soleils et la Lune"
+      },
+      "title": {
+        "sv": "Bågskytten Yi och de tio solarna: Jiaxiang, 151",
+        "en": "Yi the archer and the ten suns: Jiaxiang, AD 151",
+        "de": "Der Bogenschütze Yi und die zehn Sonnen: Jiaxiang, 151 n. Chr.",
+        "es": "El arquero Yi y los diez soles: Jiaxiang, 151",
+        "fr": "L’archer Yi et les dix soleils : Jiaxiang, 151"
+      },
+      "text": {
+        "sv": "I Yaos tid går tio solar upp samtidigt, enligt Huainanzi. Skörden förbränns och folket har inget att äta. Odjur härjar i landet. Yao sänder bågskytten Yi, som skjuter mot solarna och dräper odjuren. Folket jublar och gör Yao till härskare. I senare versioner skjuter Yi ned nio solar, så att bara en är kvar. Ringen står i Jiaxiang, där släkten Wu lät hugga bilder i sina gravtempel. I Wu Liangs tempel från 151 syns en bågskytt som siktar på solfåglar. Där finns också Nüwa, Yu och Västerns drottningmoder.",
+        "en": "In the time of Yao ten suns rise at once, according to the Huainanzi. The crops are scorched and the people have nothing to eat. Monsters ravage the land. Yao sends the archer Yi, who shoots at the suns and slays the monsters. The people rejoice and make Yao their ruler. In later versions Yi shoots down nine suns, so that only one is left. The ring is in Jiaxiang, where the Wu family had images carved in their funerary shrines. In Wu Liang’s shrine from AD 151 an archer takes aim at sun birds. Nüwa, Yu and the Queen Mother of the West are there too.",
+        "de": "Zur Zeit Yaos gehen dem Huainanzi zufolge zehn Sonnen zugleich auf. Die Ernte verbrennt, und das Volk hat nichts zu essen. Ungeheuer verwüsten das Land. Yao schickt den Bogenschützen Yi, der auf die Sonnen schießt und die Ungeheuer tötet. Das Volk jubelt und macht Yao zum Herrscher. In späteren Fassungen schießt Yi neun Sonnen ab, sodass nur eine übrig bleibt. Der Ring steht in Jiaxiang, wo die Familie Wu in ihren Grabschreinen Bilder einmeißeln ließ. Im Schrein des Wu Liang von 151 n. Chr. zielt ein Bogenschütze auf Sonnenvögel. Auch Nüwa, Yu und die Königinmutter des Westens sind dort zu sehen.",
+        "es": "En tiempos de Yao salen diez soles a la vez, según el Huainanzi. La cosecha se quema y el pueblo no tiene qué comer. Hay monstruos que asolan el país. Yao envía al arquero Yi, que dispara contra los soles y mata a los monstruos. El pueblo se alegra y hace de Yao su soberano. En versiones posteriores Yi derriba nueve soles y solo queda uno. El anillo está en Jiaxiang, donde la familia Wu hizo tallar imágenes en sus santuarios funerarios. En el de Wu Liang, de 151, un arquero apunta a unas aves solares. Allí están también Nüwa, Yu y la Reina Madre del Oeste.",
+        "fr": "Au temps de Yao, dix soleils se lèvent à la fois, selon le Huainanzi. Les récoltes brûlent et le peuple n’a rien à manger. Des monstres ravagent le pays. Yao envoie l’archer Yi, qui tire sur les soleils et tue les monstres. Le peuple se réjouit et fait de Yao son souverain. Dans des versions plus tardives, Yi abat neuf soleils et il n’en reste qu’un. L’anneau se trouve à Jiaxiang, où la famille Wu fit sculpter des images dans ses sanctuaires funéraires. Dans celui de Wu Liang, de 151, un archer vise des oiseaux solaires. Nüwa, Yu et la Reine mère de l’Ouest y figurent aussi."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Jiaxiang",
+          "en": "Jiaxiang",
+          "de": "Jiaxiang",
+          "es": "Jiaxiang",
+          "fr": "Jiaxiang"
+        },
+        "lat": 35.283,
+        "lon": 116.3424
+      },
+      "sources": [
+        "ws-huainanzi-benjing",
+        "wp-hou-yi",
+        "wp-change-goddess",
+        "wp-wu-family-shrines",
+        "wp-zh-wu-shrines"
+      ]
+    },
+    {
+      "id": "chang-e",
+      "at": -167,
+      "camera": {
+        "lat": 28.20861,
+        "lon": 113.02167,
+        "zoom": 2.3
+      },
+      "chapter": {
+        "sv": "Solarna och månen",
+        "en": "The suns and the Moon",
+        "de": "Die Sonnen und der Mond",
+        "es": "Los soles y la Luna",
+        "fr": "Les soleils et la Lune"
+      },
+      "title": {
+        "sv": "Chang’e flyr till månen: Mawangdui, omkring 168 f.Kr.",
+        "en": "Chang’e flees to the Moon: Mawangdui, about 168 BC",
+        "de": "Chang’e flieht zum Mond: Mawangdui, um 168 v. Chr.",
+        "es": "Chang’e huye a la Luna: Mawangdui, hacia 168 a. C.",
+        "fr": "Chang’e s’enfuit vers la Lune : Mawangdui, vers 168 av. J.-C."
+      },
+      "text": {
+        "sv": "Västerns drottningmoder ger Yi ett medel mot döden. I Huainanzi stjäl Chang’e det och flyr till månen, och Yi står kvar i sorg. I en version som många växer upp med i dag dricker hon det för att en tjuv inte ska få det. I gamla texter är drottningmodern skrämmande: i Klassikern om bergen och haven har hon leopardsvans och tigertänder. Ringen står vid gravarna i Mawangdui. Där låg en målad sidenduk för Lady Dai, från omkring 168 f.Kr. Högst upp finns en sol med en fågel och en måne med en padda och en hare. En figur vid månen brukar tolkas som Chang’e.",
+        "en": "The Queen Mother of the West gives Yi a remedy against death. In the Huainanzi Chang’e steals it and flees to the Moon, and Yi is left in sorrow. In a version many people grow up with today, she drinks it to keep it from a thief. The Queen Mother is frightening in early texts: in the Classic of Mountains and Seas she has a leopard’s tail and tiger’s teeth. The ring marks the tombs at Mawangdui. A painted silk banner from about 168 BC lay there, made for Lady Dai. At the top are a sun with a bird and a moon with a toad and a hare. A figure by the moon is usually interpreted as Chang’e.",
+        "de": "Die Königinmutter des Westens gibt Yi ein Mittel gegen den Tod. Im Huainanzi stiehlt Chang’e es und flieht zum Mond, und Yi bleibt in Trauer zurück. In einer Fassung, mit der heute viele aufwachsen, trinkt sie es, damit ein Dieb es nicht bekommt. In frühen Texten ist die Königinmutter furchterregend: Im Klassiker der Berge und Meere hat sie einen Leopardenschwanz und Tigerzähne. Der Ring steht bei den Gräbern von Mawangdui. Dort lag ein bemaltes Seidenbanner für Lady Dai, von etwa 168 v. Chr. Ganz oben sind eine Sonne mit einem Vogel und ein Mond mit einer Kröte und einem Hasen. Eine Figur beim Mond wird meist als Chang’e gedeutet.",
+        "es": "La Reina Madre del Oeste da a Yi un remedio contra la muerte. En el Huainanzi, Chang’e lo roba y huye a la Luna, y Yi se queda en su pena. En una versión con la que muchos crecen hoy, ella lo bebe para que no lo consiga un ladrón. En los textos antiguos la Reina Madre da miedo: en el Clásico de las montañas y los mares tiene cola de leopardo y dientes de tigre. El anillo está en las tumbas de Mawangdui. Allí había un estandarte de seda pintada para la dama Dai, de hacia 168 a. C. En lo alto hay un sol con un ave y una luna con un sapo y una liebre. Una figura junto a la luna suele interpretarse como Chang’e.",
+        "fr": "La Reine mère de l’Ouest donne à Yi un remède contre la mort. Dans le Huainanzi, Chang’e le vole et s’enfuit vers la Lune, et Yi reste seul avec son chagrin. Dans une version avec laquelle beaucoup grandissent aujourd’hui, elle le boit pour qu’un voleur ne l’ait pas. Dans les textes anciens, la Reine mère est effrayante : dans le Classique des montagnes et des mers, elle a une queue de léopard et des dents de tigre. L’anneau se trouve aux tombes de Mawangdui. Une bannière de soie peinte pour la dame Dai y reposait, datée d’environ 168 av. J.-C. Tout en haut figurent un soleil avec un oiseau et une lune avec un crapaud et un lièvre. Une figure près de la lune est généralement interprétée comme Chang’e."
+      },
+      "question": {
+        "sv": "Varför tror du att berättelsen om Chang’e har ändrats, från tjuv till beskyddare?",
+        "en": "Why do you think the story of Chang’e has changed, from thief to protector?",
+        "de": "Warum hat sich die Erzählung von Chang’e Ihrer Meinung nach verändert, von der Diebin zur Beschützerin?",
+        "es": "¿Por qué cree usted que el relato de Chang’e ha cambiado, de ladrona a protectora?",
+        "fr": "Pourquoi, selon vous, le récit de Chang’e a-t-il changé, de voleuse à protectrice ?"
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Mawangdui",
+          "en": "Mawangdui",
+          "de": "Mawangdui",
+          "es": "Mawangdui",
+          "fr": "Mawangdui"
+        },
+        "lat": 28.20861,
+        "lon": 113.02167
+      },
+      "sources": [
+        "ws-huainanzi-lanming",
+        "peoples-daily-mid-autumn-2022",
+        "wp-change-goddess",
+        "ws-shanhaijing-xishan",
+        "google-arts-mawangdui-banner",
+        "wp-mawangdui"
+      ]
+    },
+    {
+      "id": "yu-longmen",
+      "at": -89,
+      "camera": {
+        "lat": 35.70417,
+        "lon": 110.64861,
+        "zoom": 2.3
+      },
+      "chapter": {
+        "sv": "Yu och den stora floden",
+        "en": "Yu and the great flood",
+        "de": "Yu und die große Flut",
+        "es": "Yu y la gran inundación",
+        "fr": "Yu et le grand déluge"
+      },
+      "title": {
+        "sv": "Yu leder bort vattnet: Longmen, omkring 90 f.Kr.",
+        "en": "Yu leads the water away: Longmen, about 90 BC",
+        "de": "Yu leitet das Wasser ab: Longmen, um 90 v. Chr.",
+        "es": "Yu desvía las aguas: Longmen, hacia 90 a. C.",
+        "fr": "Yu détourne les eaux : Longmen, vers 90 av. J.-C."
+      },
+      "text": {
+        "sv": "En väldig flod dränker landet. Gun bygger vallar i nio år men misslyckas. I Klassikern om bergen och haven har han stulit jord som växer av sig själv från den högste guden, och han dödas för det. Hans son Yu gör tvärtom: han gräver kanaler så att vattnet rinner bort. Historikern Sima Qian skriver omkring 90 f.Kr. att Yu är borta i 13 år och inte går in när han passerar sitt hem. Enligt traditionen högg Yu upp klyftan vid Longmen, där Gula floden bryter igenom bergen. Platsen kallas Yumenkou, Yus port.",
+        "en": "A huge flood drowns the land. Gun builds dikes for nine years but fails. In the Classic of Mountains and Seas he has stolen soil that grows by itself from the highest god, and he is killed for it. His son Yu does the opposite: he digs channels so that the water runs away. The historian Sima Qian writes around 90 BC that Yu is away for 13 years and does not go in when he passes his home. According to tradition Yu cut open the gorge at Longmen, where the Yellow River breaks through the mountains. The place is called Yumenkou, Yu’s gate.",
+        "de": "Eine gewaltige Flut ertränkt das Land. Gun baut neun Jahre lang Dämme, scheitert aber. Im Klassiker der Berge und Meere hat er dem höchsten Gott Erde gestohlen, die von selbst wächst, und wird dafür getötet. Sein Sohn Yu macht es umgekehrt: Er gräbt Kanäle, damit das Wasser abfließt. Der Historiker Sima Qian schreibt um 90 v. Chr., dass Yu 13 Jahre fort ist und nicht eintritt, wenn er an seinem Haus vorbeikommt. Der Überlieferung nach öffnete Yu die Schlucht bei Longmen, wo der Gelbe Fluss durch die Berge bricht. Der Ort heißt Yumenkou, Yus Tor.",
+        "es": "Una enorme inundación anega el país. Gun construye diques durante nueve años, pero fracasa. En el Clásico de las montañas y los mares ha robado al dios supremo una tierra que crece sola, y lo matan por ello. Su hijo Yu hace lo contrario: excava canales para que el agua se vaya. El historiador Sima Qian escribe hacia 90 a. C. que Yu pasa 13 años fuera y no entra cuando pasa por delante de su casa. Según la tradición, Yu abrió la garganta de Longmen, donde el río Amarillo atraviesa las montañas. El lugar se llama Yumenkou, la puerta de Yu.",
+        "fr": "Un immense déluge noie le pays. Gun construit des digues pendant neuf ans, mais échoue. Dans le Classique des montagnes et des mers, il a volé au dieu suprême une terre qui pousse toute seule, et il est tué pour cela. Son fils Yu fait l’inverse : il creuse des canaux pour que l’eau s’écoule. L’historien Sima Qian écrit vers 90 av. J.-C. que Yu reste absent 13 ans et n’entre pas quand il passe devant chez lui. Selon la tradition, Yu ouvrit la gorge de Longmen, où le fleuve Jaune traverse les montagnes. Le lieu s’appelle Yumenkou, la porte de Yu."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Longmen",
+          "en": "Longmen",
+          "de": "Longmen",
+          "es": "Longmen",
+          "fr": "Longmen"
+        },
+        "lat": 35.70417,
+        "lon": 110.64861
+      },
+      "sources": [
+        "ws-shiji-2",
+        "ws-shanhaijing-hainei",
+        "wp-yu-the-great",
+        "wp-great-flood-china",
+        "wp-longmen-mythology",
+        "wp-mount-longmen"
+      ]
+    },
+    {
+      "id": "yu-shaoxing",
+      "at": 2025,
+      "camera": {
+        "lat": 29.96667,
+        "lon": 120.60944,
+        "zoom": 2.3
+      },
+      "chapter": {
+        "sv": "Yu och den stora floden",
+        "en": "Yu and the great flood",
+        "de": "Yu und die große Flut",
+        "es": "Yu y la gran inundación",
+        "fr": "Yu et le grand déluge"
+      },
+      "title": {
+        "sv": "Har Yu funnits? Shaoxing, 2025",
+        "en": "Did Yu exist? Shaoxing, 2025",
+        "de": "Hat Yu gelebt? Shaoxing, 2025",
+        "es": "¿Existió Yu? Shaoxing, 2025",
+        "fr": "Yu a-t-il existé ? Shaoxing, 2025"
+      },
+      "text": {
+        "sv": "Enligt Sima Qian dog Yu på en resa till Kuaiji, dagens Shaoxing. Där finns hans gravanläggning, som enligt en källa anlades på 500-talet och har byggts om många gånger. Ingen samtida källa visar att Yu har levt. Han nämns först på ett bronskärl från 800-talet f.Kr., långt efter att han ska ha regerat. En studie från 2016 kopplade berättelsen till en verklig översvämning omkring 1920 f.Kr., men andra forskare håller inte med. Varje år hedras Yu här. Den 20 april 2025 bestod ceremonin av 13 delar, med musik, rökelse, vin och ett uppläst minnestal.",
+        "en": "According to Sima Qian, Yu died on a journey to Kuaiji, today’s Shaoxing. His mausoleum is there. One source says it was first built in the 6th century, and it has been rebuilt many times. No source from the time shows that Yu lived. He is first mentioned on a bronze vessel from the 9th century BC, long after he is said to have ruled. A 2016 study linked the story to a real flood around 1920 BC, but other scholars disagree. Yu is honoured here every year. On 20 April 2025 the ceremony had 13 parts, with music, incense, wine and a memorial speech.",
+        "de": "Sima Qian zufolge starb Yu auf einer Reise nach Kuaiji, dem heutigen Shaoxing. Dort liegt seine Grabanlage, die nach einer Quelle im 6. Jahrhundert angelegt und viele Male umgebaut wurde. Keine zeitgenössische Quelle zeigt, dass Yu gelebt hat. Zuerst erwähnt wird er auf einem Bronzegefäß aus dem 9. Jahrhundert v. Chr., lange nachdem er regiert haben soll. Eine Studie von 2016 verband die Erzählung mit einer wirklichen Überschwemmung um 1920 v. Chr., doch andere Forscher widersprechen. Jedes Jahr wird Yu hier geehrt. Am 20. April 2025 hatte die Zeremonie 13 Teile, mit Musik, Weihrauch, Wein und einer Gedenkrede.",
+        "es": "Según Sima Qian, Yu murió en un viaje a Kuaiji, la actual Shaoxing. Allí está su mausoleo, que según una fuente se construyó en el siglo VI y se ha rehecho muchas veces. Ninguna fuente de la época muestra que Yu viviera. Se le menciona por primera vez en una vasija de bronce del siglo IX a. C., mucho después de su supuesto reinado. Un estudio de 2016 vinculó el relato con una inundación real hacia 1920 a. C., pero otros investigadores discrepan. Cada año se honra aquí a Yu. El 20 de abril de 2025 la ceremonia tuvo 13 partes, con música, incienso, vino y un discurso conmemorativo.",
+        "fr": "Selon Sima Qian, Yu mourut lors d’un voyage à Kuaiji, l’actuelle Shaoxing. Son mausolée s’y trouve. D’après une source, il fut construit au VIe siècle, puis rebâti de nombreuses fois. Aucune source de l’époque ne montre que Yu a vécu. Il est mentionné pour la première fois sur un vase de bronze du IXe siècle av. J.-C., bien après son règne supposé. Une étude de 2016 a relié le récit à une inondation réelle vers 1920 av. J.-C., mais d’autres chercheurs la contestent. Chaque année, Yu est honoré ici. Le 20 avril 2025, la cérémonie comptait 13 parties, avec de la musique, de l’encens, du vin et un discours commémoratif."
+      },
+      "status": "omtvistat",
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Shaoxing",
+          "en": "Shaoxing",
+          "de": "Shaoxing",
+          "es": "Shaoxing",
+          "fr": "Shaoxing"
+        },
+        "lat": 29.96667,
+        "lon": 120.60944
+      },
+      "sources": [
+        "ws-shiji-2",
+        "wp-yu-the-great",
+        "wp-great-flood-china",
+        "wp-zh-yu-mausoleum",
+        "chinadaily-yu-2025"
+      ]
+    },
+    {
+      "id": "mazu",
+      "at": 987,
+      "camera": {
+        "lat": 25.07611,
+        "lon": 119.12194,
+        "zoom": 2.3
+      },
+      "chapter": {
+        "sv": "Havsgudinnan och apkungen",
+        "en": "The sea goddess and the Monkey King",
+        "de": "Die Meeresgöttin und der Affenkönig",
+        "es": "La diosa del mar y el Rey Mono",
+        "fr": "La déesse de la mer et le Roi singe"
+      },
+      "title": {
+        "sv": "Mazu vakar över havet: Meizhou, 987",
+        "en": "Mazu watches over the sea: Meizhou, 987",
+        "de": "Mazu wacht über das Meer: Meizhou, 987",
+        "es": "Mazu vela por el mar: Meizhou, 987",
+        "fr": "Mazu veille sur la mer : Meizhou, 987"
+      },
+      "text": {
+        "sv": "Mazu är havets gudinna, och enligt traditionen var hon först en människa. Hon hette Lin Mo och levde på 900-talet. På ön Meizhou berättas att hon hjälpte sina grannar och räddade folk på havet. Traditionen säger att hon dog 987. Enligt en version hände det när hon försökte rädda skeppsbrutna, enligt en annan under meditation. Öborna byggde ett tempel åt henne. I dag ber människor henne om barn, fred och hjälp. Hur många tempel hon har är osäkert: källorna säger 1 500 eller 5 000 i världen. Unesco tog upp traditionen på sin lista 2009.",
+        "en": "Mazu is the goddess of the sea, and according to tradition she was first a human being. Her name was Lin Mo and she lived in the 10th century. On the island of Meizhou it is told that she helped her neighbours and saved people at sea. Tradition says that she died in 987. In one version it happened as she tried to save shipwrecked people, in another during meditation. The islanders built a temple to her. Today people pray to her for children, peace and help. How many temples she has is uncertain: the sources say 1,500 or 5,000 worldwide. UNESCO added the tradition to its list in 2009.",
+        "de": "Mazu ist die Göttin des Meeres, und der Überlieferung nach war sie zuerst ein Mensch. Sie hieß Lin Mo und lebte im 10. Jahrhundert. Auf der Insel Meizhou erzählt man, dass sie ihren Nachbarn half und Menschen auf See rettete. Der Überlieferung nach starb sie 987. In einer Fassung geschah es, als sie Schiffbrüchige retten wollte, in einer anderen während der Meditation. Die Inselbewohner bauten ihr einen Tempel. Heute bitten Menschen sie um Kinder, Frieden und Hilfe. Wie viele Tempel sie hat, ist unsicher: Die Quellen nennen 1.500 oder 5.000 weltweit. Die UNESCO nahm die Tradition 2009 in ihre Liste auf.",
+        "es": "Mazu es la diosa del mar y, según la tradición, primero fue un ser humano. Se llamaba Lin Mo y vivió en el siglo X. En la isla de Meizhou se cuenta que ayudaba a sus vecinos y salvaba a gente en el mar. La tradición dice que murió en 987. En una versión ocurrió cuando intentaba salvar a unos náufragos; en otra, durante la meditación. Los isleños le construyeron un templo. Hoy la gente le pide hijos, paz y ayuda. No se sabe con seguridad cuántos templos tiene: las fuentes hablan de 1500 o de 5000 en el mundo. La UNESCO incluyó la tradición en su lista en 2009.",
+        "fr": "Mazu est la déesse de la mer et, selon la tradition, elle fut d’abord un être humain. Elle s’appelait Lin Mo et vécut au Xe siècle. Sur l’île de Meizhou, on raconte qu’elle aidait ses voisins et sauvait des gens en mer. La tradition dit qu’elle mourut en 987. Dans une version, ce fut en essayant de sauver des naufragés ; dans une autre, pendant une méditation. Les insulaires lui bâtirent un temple. Aujourd’hui, on lui demande des enfants, la paix et de l’aide. Le nombre de ses temples est incertain : les sources parlent de 1 500 ou de 5 000 dans le monde. L’UNESCO a inscrit la tradition sur sa liste en 2009."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Meizhou",
+          "en": "Meizhou",
+          "de": "Meizhou",
+          "es": "Meizhou",
+          "fr": "Meizhou"
+        },
+        "lat": 25.07611,
+        "lon": 119.12194
+      },
+      "sources": [
+        "wp-mazu",
+        "unesco-mazu",
+        "wp-meizhou-island"
+      ]
+    },
+    {
+      "id": "sun-wukong",
+      "at": 1592,
+      "camera": {
+        "lat": 32.06083,
+        "lon": 118.77889,
+        "zoom": 2.3
+      },
+      "chapter": {
+        "sv": "Havsgudinnan och apkungen",
+        "en": "The sea goddess and the Monkey King",
+        "de": "Die Meeresgöttin und der Affenkönig",
+        "es": "La diosa del mar y el Rey Mono",
+        "fr": "La déesse de la mer et le Roi singe"
+      },
+      "title": {
+        "sv": "Apkungen Sun Wukong: Nanjing, 1592",
+        "en": "The Monkey King Sun Wukong: Nanjing, 1592",
+        "de": "Der Affenkönig Sun Wukong: Nanjing, 1592",
+        "es": "El Rey Mono Sun Wukong: Nankín, 1592",
+        "fr": "Le Roi singe Sun Wukong : Nankin, 1592"
+      },
+      "text": {
+        "sv": "Sun Wukong kommer från en roman, inte från de äldsta myterna. Han föds ur en sten på Blommornas och frukternas berg. Hos en drakkung får han en stav som kan bli liten som en nål. Han äter odödlighetens persikor och besegrar himlens här. Buddha slår vad om att apan inte kan ta sig ur hans hand. Apan förlorar och blir fången under ett berg i 500 år. Sedan följer han munken som hämtar heliga skrifter i Indien. Resan har en verklig förebild, munken Xuanzang. Apan har också helgedomar, bland annat i Singapore. Kortet visar romanen.",
+        "en": "Sun Wukong comes from a novel, not from the oldest myths. He is born from a stone on the Mountain of Flowers and Fruit. From a dragon king he gets a staff that can shrink to the size of a needle. He eats the peaches of immortality and defeats heaven’s army. The Buddha bets that the monkey cannot escape from his hand. The monkey loses and is trapped under a mountain for 500 years. Then he goes with the monk who fetches holy scriptures from India. The journey has a real model, the monk Xuanzang. The monkey also has shrines, in Singapore for example. The card shows the novel.",
+        "de": "Sun Wukong stammt aus einem Roman, nicht aus den ältesten Mythen. Er wird aus einem Stein auf dem Berg der Blumen und Früchte geboren. Von einem Drachenkönig bekommt er einen Stab, der klein wie eine Nadel werden kann. Er isst die Pfirsiche der Unsterblichkeit und besiegt das Heer des Himmels. Buddha wettet, dass der Affe seiner Hand nicht entkommt. Der Affe verliert und ist 500 Jahre unter einem Berg gefangen. Dann begleitet er den Mönch, der heilige Schriften aus Indien holt. Die Reise hat ein wirkliches Vorbild, den Mönch Xuanzang. Der Affe hat auch Schreine, zum Beispiel in Singapur. Die Karte zeigt den Roman.",
+        "es": "Sun Wukong viene de una novela, no de los mitos más antiguos. Nace de una piedra en la Montaña de las Flores y los Frutos. De un rey dragón obtiene un bastón que puede volverse pequeño como una aguja. Come los melocotones de la inmortalidad y vence al ejército del cielo. Buda apuesta a que el mono no podrá escapar de su mano. El mono pierde y queda preso bajo una montaña durante 500 años. Después acompaña al monje que busca escrituras sagradas en la India. El viaje tiene un modelo real, el monje Xuanzang. El mono también tiene santuarios, por ejemplo en Singapur. La ficha muestra la novela.",
+        "fr": "Sun Wukong vient d’un roman, pas des mythes les plus anciens. Il naît d’une pierre sur la montagne des Fleurs et des Fruits. D’un roi dragon, il obtient un bâton qui peut devenir petit comme une aiguille. Il mange les pêches d’immortalité et bat l’armée du ciel. Le Bouddha parie que le singe ne pourra pas s’échapper de sa main. Le singe perd et reste prisonnier sous une montagne pendant 500 ans. Puis il accompagne le moine qui va chercher des écritures sacrées en Inde. Le voyage a un modèle réel, le moine Xuanzang. Le singe a aussi des sanctuaires, par exemple à Singapour. La fiche montre le roman."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "farden-till-vastern-1592",
+      "sources": [
+        "wp-journey-to-the-west",
+        "wp-sun-wukong"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2019,
+      "camera": {
+        "lat": 28.24556,
+        "lon": 102.02667,
+        "zoom": 2.3
+      },
+      "chapter": {
+        "sv": "Så firas det i dag",
+        "en": "How it is celebrated today",
+        "de": "So wird heute gefeiert",
+        "es": "Así se celebra hoy",
+        "fr": "Comment on le célèbre aujourd’hui"
+      },
+      "title": {
+        "sv": "Chang’e på månen igen: midhöstfesten och rymden",
+        "en": "Chang’e on the Moon again: the Mid-Autumn Festival and space",
+        "de": "Chang’e wieder auf dem Mond: das Mittherbstfest und der Weltraum",
+        "es": "Chang’e de nuevo en la Luna: la Fiesta del Medio Otoño y el espacio",
+        "fr": "Chang’e de nouveau sur la Lune : la fête de la mi-automne et l’espace"
+      },
+      "text": {
+        "sv": "Den femtonde dagen i den åttonde månmånaden firas midhöstfesten. Familjer samlas, ser på månen och äter månkakor, och en del offrar till Chang’e. Festen är helgdag i Kina sedan 2008. Kinas månprogram har fått sitt namn efter gudinnan. År 2013 rullade månbilen Yutu ut på månen. Den heter så efter Chang’es jadehare, efter en omröstning på nätet. Den 3 januari 2019 landade Chang’e 4 på månens baksida, som första farkost någonsin. Kortet visar platsen där den sköts upp.",
+        "en": "The Mid-Autumn Festival is celebrated on the fifteenth day of the eighth lunar month. Families gather, look at the Moon and eat mooncakes, and some make offerings to Chang’e. The festival has been a public holiday in China since 2008. China’s lunar programme is named after the goddess. In 2013 the rover Yutu rolled out onto the Moon. It is named after Chang’e’s jade rabbit, following an online vote. On 3 January 2019 Chang’e 4 landed on the far side of the Moon, the first spacecraft ever to do so. The card shows the place where it was launched.",
+        "de": "Am fünfzehnten Tag des achten Mondmonats wird das Mittherbstfest gefeiert. Familien kommen zusammen, betrachten den Mond und essen Mondkuchen, und manche bringen Chang’e Opfer dar. Seit 2008 ist das Fest in China ein Feiertag. Chinas Mondprogramm ist nach der Göttin benannt. 2013 rollte der Rover Yutu auf den Mond. Er heißt nach einer Abstimmung im Internet nach dem Jadehasen von Chang’e. Am 3. Januar 2019 landete Chang’e 4 auf der Rückseite des Mondes, als erstes Raumfahrzeug überhaupt. Die Karte zeigt den Ort, an dem sie startete.",
+        "es": "El decimoquinto día del octavo mes lunar se celebra la Fiesta del Medio Otoño. Las familias se reúnen, miran la Luna y comen pasteles de luna, y algunas personas hacen ofrendas a Chang’e. La fiesta es festivo en China desde 2008. El programa lunar de China lleva el nombre de la diosa. En 2013 el vehículo Yutu rodó sobre la Luna. Se llama así por el conejo de jade de Chang’e, tras una votación en internet. El 3 de enero de 2019 Chang’e 4 aterrizó en la cara oculta de la Luna, la primera nave en lograrlo. La ficha muestra el lugar desde donde se lanzó.",
+        "fr": "Le quinzième jour du huitième mois lunaire, on célèbre la fête de la mi-automne. Les familles se réunissent, regardent la Lune et mangent des gâteaux de lune, et certains font des offrandes à Chang’e. La fête est un jour férié en Chine depuis 2008. Le programme lunaire chinois porte le nom de la déesse. En 2013, le rover Yutu roula sur la Lune. Il doit son nom au lapin de jade de Chang’e, après un vote en ligne. Le 3 janvier 2019, Chang’e 4 se posa sur la face cachée de la Lune, une première. La fiche montre le lieu de son lancement."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "chang-e-4-landar-pa-manens-baksida",
+      "sources": [
+        "wp-mid-autumn-festival",
+        "peoples-daily-mid-autumn-2022",
+        "wp-clep",
+        "wp-yutu-rover",
+        "wp-change-4"
+      ]
+    }
+  ]
+}

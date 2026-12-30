@@ -146,6 +146,17 @@
             "fr": "Mythologie finnoise et carélienne"
           },
           "tur": "kalevala-och-runosangarna"
+        },
+        {
+          "id": "kinesisk",
+          "namn": {
+            "sv": "Kinesisk mytologi",
+            "en": "Chinese mythology",
+            "de": "Chinesische Mythologie",
+            "es": "Mitología china",
+            "fr": "Mythologie chinoise"
+          },
+          "tur": "nuwa-yu-och-chang-e"
         }
       ]
     },
