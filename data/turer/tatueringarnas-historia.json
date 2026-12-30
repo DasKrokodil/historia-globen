@@ -1,0 +1,493 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "tatueringarnas-historia",
+  "group": "tid",
+  "title": {
+    "sv": "Tatueringarnas historia",
+    "en": "The history of tattoos",
+    "de": "Die Geschichte der Tätowierung",
+    "es": "La historia de los tatuajes",
+    "fr": "L’histoire du tatouage"
+  },
+  "summary": {
+    "sv": "Från Ötzis streck till dagens moko och tunniit: vad tatueringar har betytt för människor på olika håll i världen, omkring 3300 f.Kr.–2016.",
+    "en": "From Ötzi’s lines to today’s moko and tunniit: what tattoos have meant to people around the world, about 3300 BC–2016.",
+    "de": "Von Ötzis Strichen bis zu Moko und Tunniit von heute: was Tätowierungen Menschen in aller Welt bedeutet haben, etwa 3300 v. Chr.–2016.",
+    "es": "De las líneas de Ötzi al moko y los tunniit de hoy: qué han significado los tatuajes para personas de todo el mundo, hacia 3300 a. C.–2016.",
+    "fr": "Des traits d’Ötzi aux moko et tunniit d’aujourd’hui : ce que les tatouages ont signifié pour des humains du monde entier, vers 3300 av. J.-C.–2016."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Människor har tatuerat sig i minst 5 000 år. Ötzi i Alperna och två människor från Gebelein i Egypten levde ungefär samtidigt och hade alla tatueringar.",
+        "en": "People have been tattooing themselves for at least 5,000 years. Ötzi in the Alps and two people from Gebelein in Egypt lived at roughly the same time, and all had tattoos.",
+        "de": "Menschen tätowieren sich seit mindestens 5.000 Jahren. Ötzi in den Alpen und zwei Menschen aus Gebelein in Ägypten lebten ungefähr zur gleichen Zeit, und alle waren tätowiert.",
+        "es": "Los seres humanos se tatúan desde hace al menos 5000 años. Ötzi, en los Alpes, y dos personas de Gebelein, en Egipto, vivieron más o menos en la misma época, y los tres llevaban tatuajes.",
+        "fr": "Les humains se tatouent depuis au moins 5 000 ans. Ötzi, dans les Alpes, et deux personnes de Gebelein, en Égypte, vécurent à peu près à la même époque, et tous trois étaient tatoués."
+      },
+      "sources": [
+        "wp-otzi",
+        "smithsonian-gebelein-tattoos-2018"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Både ainu i Japan och inuiter i Kanada förbjöds att tatuera sig. I Kugluktuk tog kvinnor tillbaka traditionen 2016.",
+        "en": "Both the Ainu in Japan and Inuit in Canada were banned from tattooing. In Kugluktuk, women reclaimed the tradition in 2016.",
+        "de": "Sowohl den Ainu in Japan als auch den Inuit in Kanada wurde das Tätowieren verboten. In Kugluktuk holten sich Frauen die Tradition 2016 zurück.",
+        "es": "Tanto a los ainu de Japón como a los inuit de Canadá se les prohibió tatuarse. En Kugluktuk, las mujeres recuperaron la tradición en 2016.",
+        "fr": "Les Aïnous du Japon comme les Inuits du Canada se virent interdire le tatouage. À Kugluktuk, des femmes se réapproprièrent la tradition en 2016."
+      },
+      "sources": [
+        "mlit-ainu-tattoos",
+        "transmotion-reawakening-review"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Spred Cooks resor tatueringen bland Europas sjömän? Sjömän tatuerade sig redan tidigare. Forskare diskuterar om resorna gjorde det vanligare, eller om tatueringarna bara började antecknas oftare.",
+        "en": "Did Cook’s voyages spread tattooing among Europe’s sailors? Sailors already had tattoos before then. Scholars debate whether the voyages made it more common, or whether tattoos simply began to be recorded more often.",
+        "de": "Verbreiteten Cooks Reisen das Tätowieren unter Europas Seeleuten? Seeleute waren schon vorher tätowiert. Forschende diskutieren, ob die Reisen es häufiger machten oder ob Tätowierungen nur öfter festgehalten wurden.",
+        "es": "¿Extendieron los viajes de Cook el tatuaje entre los marineros de Europa? Los marineros ya se tatuaban antes. Los investigadores debaten si los viajes lo hicieron más común o si simplemente se empezó a anotar más a menudo.",
+        "fr": "Les voyages de Cook ont-ils répandu le tatouage chez les marins d’Europe ? Des marins se tatouaient déjà auparavant. Les chercheurs débattent : les voyages l’ont-ils rendu plus courant, ou l’a-t-on simplement noté plus souvent ?"
+      },
+      "sources": [
+        "wp-sailor-tattoos"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Vi vet inte varför Ötzi var tatuerad. Många av strecken sitter där han hade slitna leder, så en idé är att de skulle lindra smärta.",
+        "en": "We do not know why Ötzi was tattooed. Many of the lines are where his joints were worn, so one idea is that they were meant to ease pain.",
+        "de": "Wir wissen nicht, warum Ötzi tätowiert war. Viele der Striche sitzen dort, wo er abgenutzte Gelenke hatte; eine Idee ist daher, dass sie Schmerzen lindern sollten.",
+        "es": "No sabemos por qué Ötzi estaba tatuado. Muchas de las líneas están donde tenía las articulaciones desgastadas, así que una idea es que debían aliviar el dolor.",
+        "fr": "Nous ne savons pas pourquoi Ötzi était tatoué. Beaucoup de traits se trouvent là où ses articulations étaient usées ; une idée est donc qu’ils devaient soulager la douleur."
+      },
+      "sources": [
+        "wp-otzi"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "otzi",
+      "at": -3358,
+      "camera": {
+        "lat": 46.78,
+        "lon": 10.84,
+        "zoom": 2
+      },
+      "title": {
+        "sv": "Ötzi i Alperna, omkring 3300 f.Kr.",
+        "en": "Ötzi in the Alps, around 3300 BC",
+        "de": "Ötzi in den Alpen, um 3300 v. Chr.",
+        "es": "Ötzi en los Alpes, hacia 3300 a. C.",
+        "fr": "Ötzi dans les Alpes, vers 3300 av. J.-C."
+      },
+      "text": {
+        "sv": "Mannen i isen hade 61 tatueringar: grupper av svarta streck på bland annat ryggen, benen och handleden. Färgen var sot eller aska. Många streck sitter där hans leder var slitna. Kanske var de en behandling mot smärta, men säkert är det inte.",
+        "en": "The man in the ice had 61 tattoos: groups of black lines on his back, legs and wrist, among other places. The pigment was soot or ash. Many lines are where his joints were worn. Perhaps they were a treatment for pain, but this is not certain.",
+        "de": "Der Mann im Eis hatte 61 Tätowierungen: Gruppen schwarzer Striche, unter anderem auf Rücken, Beinen und Handgelenk. Die Farbe war Ruß oder Asche. Viele Striche sitzen dort, wo seine Gelenke abgenutzt waren. Vielleicht waren sie eine Behandlung gegen Schmerzen, sicher ist das aber nicht.",
+        "es": "El hombre del hielo tenía 61 tatuajes: grupos de líneas negras en la espalda, las piernas y la muñeca, entre otros lugares. El pigmento era hollín o ceniza. Muchas líneas están donde tenía las articulaciones desgastadas. Quizá eran un tratamiento contra el dolor, pero no es seguro.",
+        "fr": "L’homme des glaces avait 61 tatouages : des groupes de traits noirs, notamment sur le dos, les jambes et le poignet. Le pigment était de la suie ou de la cendre. Beaucoup de traits se trouvent là où ses articulations étaient usées. C’était peut-être un traitement contre la douleur, mais ce n’est pas certain."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "otzi",
+      "sources": [
+        "wp-otzi"
+      ]
+    },
+    {
+      "id": "gebelein",
+      "at": -3350,
+      "camera": {
+        "lat": 25.483,
+        "lon": 32.483,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Gebelein i Egypten, 3351–3017 f.Kr.",
+        "en": "Gebelein in Egypt, 3351–3017 BC",
+        "de": "Gebelein in Ägypten, 3351–3017 v. Chr.",
+        "es": "Gebelein, en Egipto, 3351–3017 a. C.",
+        "fr": "Gebelein, en Égypte, 3351–3017 av. J.-C."
+      },
+      "text": {
+        "sv": "Ungefär samtidigt med Ötzi levde en man och en kvinna vid Nilen med tatueringar som föreställer något: två behornade djur på hans arm och fyra S-formade tecken på hennes axel. British Museum tror att djuren kan ha stått för styrka och makt.",
+        "en": "At roughly the same time as Ötzi, a man and a woman lived by the Nile with tattoos that depict something: two horned animals on his arm and four S-shaped signs on her shoulder. The British Museum thinks the animals may have stood for strength and power.",
+        "de": "Ungefähr zur gleichen Zeit wie Ötzi lebten am Nil ein Mann und eine Frau mit Tätowierungen, die etwas darstellen: zwei gehörnte Tiere auf seinem Arm und vier S-förmige Zeichen auf ihrer Schulter. Das British Museum meint, die Tiere könnten für Stärke und Macht gestanden haben.",
+        "es": "Más o menos en la misma época que Ötzi vivieron junto al Nilo un hombre y una mujer con tatuajes que representan algo: dos animales con cuernos en el brazo de él y cuatro signos en forma de S en el hombro de ella. El Museo Británico cree que los animales pudieron simbolizar fuerza y poder.",
+        "fr": "À peu près à la même époque qu’Ötzi, un homme et une femme vivaient au bord du Nil avec des tatouages qui représentent quelque chose : deux animaux à cornes sur son bras à lui et quatre signes en forme de S sur son épaule à elle. Le British Museum pense que les animaux ont pu symboliser la force et le pouvoir."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "gebelein-figurtatueringar",
+      "sources": [
+        "smithsonian-gebelein-tattoos-2018"
+      ]
+    },
+    {
+      "id": "chinchorro",
+      "at": -2562,
+      "camera": {
+        "lat": -18.4806,
+        "lon": -70.32111,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Kusten i norra Chile, 2563–1972 f.Kr.",
+        "en": "The coast of northern Chile, 2563–1972 BC",
+        "de": "Die Küste Nordchiles, 2563–1972 v. Chr.",
+        "es": "La costa del norte de Chile, 2563–1972 a. C.",
+        "fr": "La côte du nord du Chili, 2563–1972 av. J.-C."
+      },
+      "text": {
+        "sv": "En man ur chinchorrokulturen hade en prickad linje över överläppen, som en mustasch. Det är den äldsta kända tatueringen i Amerika. På andra sidan havet från Ötzi och Gebelein tatuerade sig människor alltså också.",
+        "en": "A man of the Chinchorro culture had a dotted line above his upper lip, like a moustache. It is the oldest known tattoo in the Americas. So across the ocean from Ötzi and Gebelein, people tattooed themselves too.",
+        "de": "Ein Mann der Chinchorro-Kultur hatte über der Oberlippe eine gepunktete Linie, wie einen Schnurrbart. Es ist die älteste bekannte Tätowierung Amerikas. Auch auf der anderen Seite des Ozeans tätowierten sich also Menschen, nicht nur bei Ötzi und in Gebelein.",
+        "es": "Un hombre de la cultura chinchorro tenía una línea de puntos sobre el labio superior, como un bigote. Es el tatuaje más antiguo conocido de América. Así pues, al otro lado del océano, lejos de Ötzi y de Gebelein, la gente también se tatuaba.",
+        "fr": "Un homme de la culture chinchorro avait une ligne pointillée au-dessus de la lèvre supérieure, comme une moustache. C’est le plus ancien tatouage connu des Amériques. De l’autre côté de l’océan, loin d’Ötzi et de Gebelein, on se tatouait donc aussi."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "chinchorro-tatuering",
+      "sources": [
+        "wp-chinchorro-mummies"
+      ]
+    },
+    {
+      "id": "senora-de-cao",
+      "at": 500,
+      "camera": {
+        "lat": -7.915,
+        "lon": -79.305,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Señora de Cao i Peru, omkring 500",
+        "en": "Señora de Cao in Peru, around 500",
+        "de": "Señora de Cao in Peru, um 500",
+        "es": "La Señora de Cao, en Perú, hacia 500",
+        "fr": "La Señora de Cao, au Pérou, vers 500"
+      },
+      "text": {
+        "sv": "I ett målat tempel begravdes en ung kvinna med ormar och spindlar tatuerade på huden. Vapen och smycken i graven tyder på att hon hade hög rang i mochekulturen, kanske som präst eller härskare.",
+        "en": "In a painted temple a young woman was buried with snakes and spiders tattooed on her skin. Weapons and jewellery in the grave suggest that she held high rank in the Moche culture, perhaps as a priest or ruler.",
+        "de": "In einem bemalten Tempel wurde eine junge Frau bestattet, auf deren Haut Schlangen und Spinnen tätowiert waren. Waffen und Schmuck im Grab deuten darauf hin, dass sie in der Moche-Kultur einen hohen Rang hatte, vielleicht als Priesterin oder Herrscherin.",
+        "es": "En un templo pintado fue enterrada una mujer joven con serpientes y arañas tatuadas en la piel. Las armas y joyas de la tumba indican que tenía un alto rango en la cultura moche, quizá como sacerdotisa o gobernante.",
+        "fr": "Dans un temple peint fut inhumée une jeune femme à la peau tatouée de serpents et d’araignées. Les armes et les bijoux de la tombe suggèrent qu’elle avait un rang élevé dans la culture moche, peut-être comme prêtresse ou souveraine."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "senora-de-cao-begravs",
+      "sources": [
+        "wp-lady-of-cao"
+      ]
+    },
+    {
+      "id": "qilakitsoq",
+      "at": 1475,
+      "camera": {
+        "lat": 70.60861,
+        "lon": -52.18194,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Qilakitsoq på Grönland, omkring 1475",
+        "en": "Qilakitsoq in Greenland, around 1475",
+        "de": "Qilakitsoq auf Grönland, um 1475",
+        "es": "Qilakitsoq, en Groenlandia, hacia 1475",
+        "fr": "Qilakitsoq, au Groenland, vers 1475"
+      },
+      "text": {
+        "sv": "Fem av sex kvinnor i gravarna hade tatuerade linjer i ansiktet. Inuiter kallar dem tunniit. Linjer på hakan kunde visa att en flicka hade fått sin första mens, och ett V i pannan att hon blivit kvinna.",
+        "en": "Five of the six women in the graves had lines tattooed on their faces. Inuit call them tunniit. Lines on the chin could show that a girl had had her first period, and a V on the forehead that she had become a woman.",
+        "de": "Fünf der sechs Frauen in den Gräbern hatten tätowierte Linien im Gesicht. Die Inuit nennen sie Tunniit. Linien am Kinn konnten zeigen, dass ein Mädchen seine erste Menstruation gehabt hatte, und ein V auf der Stirn, dass es zur Frau geworden war.",
+        "es": "Cinco de las seis mujeres de las tumbas tenían líneas tatuadas en el rostro. Los inuit las llaman tunniit. Las líneas del mentón podían mostrar que una niña había tenido su primera menstruación, y una V en la frente, que se había hecho mujer.",
+        "fr": "Cinq des six femmes des tombes avaient des lignes tatouées sur le visage. Les Inuits les appellent tunniit. Des lignes au menton pouvaient montrer qu’une fille avait eu ses premières règles, et un V sur le front qu’elle était devenue femme."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "qilakitsoq-tatuerade-kvinnor",
+      "sources": [
+        "wp-qilakitsoq",
+        "wp-kakiniit"
+      ]
+    },
+    {
+      "id": "tahiti",
+      "at": 1769,
+      "camera": {
+        "lat": -17.4956,
+        "lon": -149.4944,
+        "zoom": 1.6
+      },
+      "title": {
+        "sv": "Tatau på Tahiti, 1769",
+        "en": "Tatau on Tahiti, 1769",
+        "de": "Tatau auf Tahiti, 1769",
+        "es": "Tatau en Tahití, 1769",
+        "fr": "Le tatau à Tahiti, 1769"
+      },
+      "text": {
+        "sv": "Vårt ord tatuering kommer från polynesiskans tatau. Joseph Banks skrev om konsten när Cooks skepp låg vid Tahiti. Sjömän i Europa hade redan egna tatueringar, men nu fick de ett nytt namn.",
+        "en": "Our word tattoo comes from the Polynesian tatau. Joseph Banks wrote about the art when Cook’s ship lay at Tahiti. Sailors in Europe already had tattoos of their own, but now these got a new name.",
+        "de": "Unser Wort Tätowierung kommt vom polynesischen tatau. Joseph Banks schrieb über die Kunst, als Cooks Schiff vor Tahiti lag. Seeleute in Europa hatten schon eigene Tätowierungen, doch nun bekamen diese einen neuen Namen.",
+        "es": "Nuestra palabra tatuaje viene del polinesio tatau. Joseph Banks escribió sobre este arte cuando el barco de Cook estaba en Tahití. Los marineros de Europa ya tenían sus propios tatuajes, pero entonces recibieron un nombre nuevo.",
+        "fr": "Notre mot tatouage vient du polynésien tatau. Joseph Banks décrivit cet art lorsque le navire de Cook mouillait à Tahiti. Les marins d’Europe avaient déjà leurs propres tatouages, mais ceux-ci reçurent alors un nouveau nom."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "tatau-pa-tahiti-1769",
+      "sources": [
+        "wp-tattoo",
+        "pdr-banks-tahiti-1769",
+        "wp-sailor-tattoos"
+      ]
+    },
+    {
+      "id": "liverpool",
+      "at": 1825,
+      "camera": {
+        "lat": 53.4072,
+        "lon": -2.9917,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Te Pēhi Kupe i Liverpool, 1825–1826",
+        "en": "Te Pēhi Kupe in Liverpool, 1825–1826",
+        "de": "Te Pēhi Kupe in Liverpool, 1825–1826",
+        "es": "Te Pēhi Kupe en Liverpool, 1825–1826",
+        "fr": "Te Pēhi Kupe à Liverpool, 1825–1826"
+      },
+      "text": {
+        "sv": "Maorihövdingen Te Pēhi Kupe ritade själv linjerna i sin moko kanohi, tatueringen i ansiktet. Mönstren i tā moko är ett språk av bilder som hör ihop med vem man är. Hans teckning finns kvar i en bok från 1830.",
+        "en": "The Māori chief Te Pēhi Kupe himself drew the lines of his moko kanohi, the tattoo on his face. The patterns of tā moko are a visual language linked to who a person is. His drawing survives in a book from 1830.",
+        "de": "Der Māori-Häuptling Te Pēhi Kupe zeichnete selbst die Linien seines Moko kanohi, der Tätowierung seines Gesichts. Die Muster des Tā moko sind eine Bildsprache, die damit zusammenhängt, wer man ist. Seine Zeichnung ist in einem Buch von 1830 erhalten.",
+        "es": "El jefe maorí Te Pēhi Kupe dibujó él mismo las líneas de su moko kanohi, el tatuaje de su rostro. Los motivos del tā moko son un lenguaje visual ligado a quién es cada persona. Su dibujo se conserva en un libro de 1830.",
+        "fr": "Le chef maori Te Pēhi Kupe dessina lui-même les lignes de son moko kanohi, le tatouage de son visage. Les motifs du tā moko sont un langage visuel lié à l’identité de la personne. Son dessin est conservé dans un livre de 1830."
+      },
+      "question": {
+        "sv": "Vad är skillnaden mellan att bli avbildad av någon annan och att rita sitt eget ansikte?",
+        "en": "What is the difference between being depicted by someone else and drawing your own face?",
+        "de": "Was ist der Unterschied, ob jemand anderes Sie abbildet oder ob Sie Ihr eigenes Gesicht zeichnen?",
+        "es": "¿Qué diferencia hay entre que otra persona lo retrate y dibujar su propio rostro?",
+        "fr": "Quelle est la différence entre être représenté par quelqu’un d’autre et dessiner son propre visage ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "te-pehi-kupe-ritar-sin-moko",
+      "sources": [
+        "tepapa-new-zealanders-1830",
+        "tepapa-ta-moko-history"
+      ]
+    },
+    {
+      "id": "edo",
+      "at": 1827,
+      "camera": {
+        "lat": 35.68389,
+        "lon": 139.77444,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Hjältar och straff i Edo, 1827",
+        "en": "Heroes and punishment in Edo, 1827",
+        "de": "Helden und Strafe in Edo, 1827",
+        "es": "Héroes y castigo en Edo, 1827",
+        "fr": "Héros et châtiment à Edo, 1827"
+      },
+      "text": {
+        "sv": "I Edo kunde en tatuering betyda två helt olika saker. Brottslingar märktes på armen eller i pannan som straff. Men Kuniyoshis träsnitt visade hjältar med stora, vackra tatueringar, och bilderna påverkade modet i staden.",
+        "en": "In Edo a tattoo could mean two entirely different things. Criminals were marked on the arm or forehead as a punishment. But Kuniyoshi’s woodblock prints showed heroes with large, beautiful tattoos, and the pictures influenced fashion in the city.",
+        "de": "In Edo konnte eine Tätowierung zwei ganz verschiedene Dinge bedeuten. Verbrecher wurden zur Strafe am Arm oder auf der Stirn gezeichnet. Kuniyoshis Holzschnitte aber zeigten Helden mit großen, schönen Tätowierungen, und die Bilder beeinflussten die Mode der Stadt.",
+        "es": "En Edo, un tatuaje podía significar dos cosas muy distintas. A los delincuentes se los marcaba en el brazo o la frente como castigo. Pero las xilografías de Kuniyoshi mostraban héroes con tatuajes grandes y bellos, y las imágenes influyeron en la moda de la ciudad.",
+        "fr": "À Edo, un tatouage pouvait signifier deux choses tout à fait différentes. On marquait les criminels au bras ou au front en guise de peine. Mais les estampes de Kuniyoshi montraient des héros aux grands et beaux tatouages, et ces images influencèrent la mode de la ville."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "kuniyoshis-tatuerade-hjaltar-1827",
+      "sources": [
+        "nippon-japanese-tattoo-history",
+        "wp-utagawa-kuniyoshi"
+      ]
+    },
+    {
+      "id": "hokkaido",
+      "at": 1871,
+      "camera": {
+        "lat": 43,
+        "lon": 142,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Förbudet på Hokkaido, 1871",
+        "en": "The ban on Hokkaido, 1871",
+        "de": "Das Verbot auf Hokkaido, 1871",
+        "es": "La prohibición en Hokkaidō, 1871",
+        "fr": "L’interdiction à Hokkaidō, 1871"
+      },
+      "text": {
+        "sv": "För ainukvinnor hörde tatueringen runt munnen ihop med äktenskapet och livet efter döden. Japans regering förbjöd den 1871 för att ainu skulle leva som japaner. Många kvinnor lät sig tatueras ändå.",
+        "en": "For Ainu women the tattoo around the mouth was tied to marriage and the afterlife. Japan’s government banned it in 1871 so that the Ainu would live as Japanese. Many women had themselves tattooed anyway.",
+        "de": "Für Ainu-Frauen gehörte die Tätowierung um den Mund zur Ehe und zum Leben nach dem Tod. Japans Regierung verbot sie 1871, damit die Ainu wie Japaner lebten. Viele Frauen ließen sich trotzdem tätowieren.",
+        "es": "Para las mujeres ainu, el tatuaje alrededor de la boca estaba ligado al matrimonio y a la vida después de la muerte. El Gobierno de Japón lo prohibió en 1871 para que los ainu vivieran como japoneses. Muchas mujeres se tatuaron de todos modos.",
+        "fr": "Pour les femmes aïnoues, le tatouage autour de la bouche était lié au mariage et à la vie après la mort. Le gouvernement japonais l’interdit en 1871 pour que les Aïnous vivent comme des Japonais. Beaucoup de femmes se firent tatouer malgré tout."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "ainukvinnors-tatueringar-forbjuds-1871",
+      "sources": [
+        "mlit-ainu-tattoos"
+      ]
+    },
+    {
+      "id": "new-york",
+      "at": 1891,
+      "camera": {
+        "lat": 40.71361,
+        "lon": -73.99806,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Maskinen i New York, 1891",
+        "en": "The machine in New York, 1891",
+        "de": "Die Maschine in New York, 1891",
+        "es": "La máquina en Nueva York, 1891",
+        "fr": "La machine à New York, 1891"
+      },
+      "text": {
+        "sv": "Tatueraren Samuel O’Reilly fick patent på en elektrisk maskin som drev nålarna med en motor. Den byggde på samma teknik som Edisons elektriska penna. Handverktygen försvann inte: på flera håll används de än i dag.",
+        "en": "The tattooist Samuel O’Reilly was granted a patent for an electric machine that drove the needles with a motor. It was based on the same technology as Edison’s electric pen. Hand tools did not disappear: in several places they are still used today.",
+        "de": "Der Tätowierer Samuel O’Reilly erhielt ein Patent auf eine elektrische Maschine, die die Nadeln mit einem Motor antrieb. Sie beruhte auf derselben Technik wie Edisons elektrischer Stift. Die Handwerkzeuge verschwanden nicht: Mancherorts werden sie noch heute benutzt.",
+        "es": "El tatuador Samuel O’Reilly obtuvo la patente de una máquina eléctrica que movía las agujas con un motor. Se basaba en la misma técnica que la pluma eléctrica de Edison. Las herramientas manuales no desaparecieron: en varios lugares se usan todavía hoy.",
+        "fr": "Le tatoueur Samuel O’Reilly obtint le brevet d’une machine électrique qui actionnait les aiguilles avec un moteur. Elle reposait sur la même technique que le stylo électrique d’Edison. Les outils à main n’ont pas disparu : en plusieurs endroits, on les utilise encore aujourd’hui."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "tatueringsmaskinen-patenteras-1891",
+      "sources": [
+        "patent-us464801",
+        "wp-samuel-oreilly",
+        "wp-whang-od"
+      ]
+    },
+    {
+      "id": "aures",
+      "at": 1930,
+      "camera": {
+        "lat": 35.318,
+        "lon": 6.637,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Aurès i Algeriet, 1930- och 1940-talen",
+        "en": "The Aurès in Algeria, 1930s and 1940s",
+        "de": "Der Aurès in Algerien, 1930er und 1940er Jahre",
+        "es": "Los Aurés, en Argelia, décadas de 1930 y 1940",
+        "fr": "Les Aurès, en Algérie, années 1930 et 1940"
+      },
+      "text": {
+        "sv": "I Aurèsbergen var tatueringar vackra och läkande. Mönstren kunde vara en sol, en palm eller en kedja. Kvinnorna som tatuerades här blev de sista. Mönstren finns kvar på mattor och fat.",
+        "en": "In the Aurès Mountains tattoos were beautiful and healing. The patterns could be a sun, a palm tree or a chain. The women who were tattooed here at this time were the last. The patterns live on in rugs and dishes.",
+        "de": "Im Aurès-Gebirge waren Tätowierungen schön und heilend. Die Muster konnten eine Sonne, eine Palme oder eine Kette sein. Die Frauen, die hier tätowiert wurden, waren die letzten. Die Muster leben auf Teppichen und Schalen weiter.",
+        "es": "En los montes Aurés, los tatuajes eran bellos y curativos. Los motivos podían ser un sol, una palmera o una cadena. Las mujeres que se tatuaron aquí fueron las últimas. Los motivos perviven en alfombras y platos.",
+        "fr": "Dans les Aurès, les tatouages étaient beaux et guérisseurs. Les motifs pouvaient être un soleil, un palmier ou une chaîne. Les femmes tatouées ici furent les dernières. Les motifs vivent encore sur des tapis et des plats."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "sista-tatuerade-generationen-i-aures",
+      "sources": [
+        "aljazeera-algeria-tattoos-2013"
+      ]
+    },
+    {
+      "id": "altaj",
+      "at": 1993,
+      "camera": {
+        "lat": 49.299722,
+        "lon": 87.562778,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "En frusen grav i Altaj, 1993",
+        "en": "A frozen grave in the Altai, 1993",
+        "de": "Ein gefrorenes Grab im Altai, 1993",
+        "es": "Una tumba helada en el Altái, 1993",
+        "fr": "Une tombe gelée dans l’Altaï, 1993"
+      },
+      "text": {
+        "sv": "Hud försvinner nästan alltid i jorden, så vi vet lite om forntidens tatueringar. På Ukokplatån hade kylan bevarat en kvinna från 400-talet f.Kr., med djur som liknar hjortar tatuerade på kroppen.",
+        "en": "Skin almost always disappears in the ground, so we know little about ancient tattoos. On the Ukok Plateau the cold had preserved a woman from the 5th century BC, with deer-like animals tattooed on her body.",
+        "de": "Haut vergeht im Boden fast immer, deshalb wissen wir wenig über die Tätowierungen der Vorzeit. Auf dem Ukok-Plateau hatte die Kälte eine Frau aus dem 5. Jahrhundert v. Chr. bewahrt, mit tätowierten hirschähnlichen Tieren auf dem Körper.",
+        "es": "La piel casi siempre desaparece en la tierra, así que sabemos poco de los tatuajes antiguos. En la meseta de Ukok, el frío había conservado a una mujer del siglo V a. C., con animales parecidos a ciervos tatuados en el cuerpo.",
+        "fr": "La peau disparaît presque toujours dans la terre ; nous savons donc peu de choses des tatouages anciens. Sur le plateau de l’Oukok, le froid avait conservé une femme du Ve siècle av. J.-C., au corps tatoué d’animaux semblables à des cerfs."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "ukokmumien-hittas-1993",
+      "sources": [
+        "wp-siberian-ice-maiden"
+      ]
+    },
+    {
+      "id": "kugluktuk",
+      "at": 2016,
+      "camera": {
+        "lat": 67.82667,
+        "lon": -115.09333,
+        "zoom": 1.6
+      },
+      "title": {
+        "sv": "Tillbaka i Kugluktuk, 2016",
+        "en": "Back in Kugluktuk, 2016",
+        "de": "Zurück in Kugluktuk, 2016",
+        "es": "De vuelta en Kugluktuk, 2016",
+        "fr": "De retour à Kugluktuk, 2016"
+      },
+      "text": {
+        "sv": "I Kugluktuk lät ett trettiotal inuitkvinnor tatuera sig som deras förmödrar. Samma år bar Nanaia Mahuta sin moko kauae i Nya Zeelands parlament. I Filippinerna hedrades Whang-od 2018, och i Japan slog Högsta domstolen 2020 fast att tatuering inte är läkarvård.",
+        "en": "In Kugluktuk about thirty Inuit women had themselves tattooed like their foremothers. The same year Nanaia Mahuta wore her moko kauae in New Zealand’s Parliament. In the Philippines Whang-od was honoured in 2018, and in Japan the Supreme Court ruled in 2020 that tattooing is not medical practice.",
+        "de": "In Kugluktuk ließen sich rund dreißig Inuit-Frauen tätowieren wie ihre Vorfahrinnen. Im selben Jahr trug Nanaia Mahuta ihr Moko kauae in Neuseelands Parlament. Auf den Philippinen wurde Whang-od 2018 geehrt, und in Japan entschied der Oberste Gerichtshof 2020, dass Tätowieren keine ärztliche Tätigkeit ist.",
+        "es": "En Kugluktuk, unas treinta mujeres inuit se tatuaron como sus antepasadas. El mismo año, Nanaia Mahuta llevó su moko kauae en el Parlamento de Nueva Zelanda. En Filipinas, Whang-od fue homenajeada en 2018, y en Japón el Tribunal Supremo dictaminó en 2020 que tatuar no es una práctica médica.",
+        "fr": "À Kugluktuk, une trentaine de femmes inuites se firent tatouer comme leurs aïeules. La même année, Nanaia Mahuta porta son moko kauae au Parlement néo-zélandais. Aux Philippines, Whang-od fut honorée en 2018, et au Japon la Cour suprême jugea en 2020 que tatouer n’est pas un acte médical."
+      },
+      "question": {
+        "sv": "Vem bestämmer vad en tatuering betyder: den som bär den, eller den som ser den?",
+        "en": "Who decides what a tattoo means: the person who wears it, or the person who sees it?",
+        "de": "Wer bestimmt, was eine Tätowierung bedeutet: wer sie trägt oder wer sie sieht?",
+        "es": "¿Quién decide lo que significa un tatuaje: quien lo lleva o quien lo ve?",
+        "fr": "Qui décide de ce que signifie un tatouage : la personne qui le porte ou celle qui le voit ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "inuitkvinnor-tatueras-i-kugluktuk-2016",
+      "sources": [
+        "transmotion-reawakening-review",
+        "rnz-mahuta-moko-2016",
+        "wp-whang-od",
+        "masudafunai-tattoo-ruling-2020"
+      ]
+    }
+  ]
+}
