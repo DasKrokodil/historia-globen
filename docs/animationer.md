@@ -84,6 +84,7 @@ En händelse vars `figure` finns i `RORLIGA` (`js/figurer-vulkan-och-vag.js`) f�
 Besökaren kan alltid vrida och zooma klotet, och uppspelaren sköter resten för alla scener:
 - **Stäng och Escape** ger tillbaka zoomen och vridningen från före animationen, också när besökaren har rört klotet. Byter man år eller händelse ges bara zoomen tillbaka.
 - **Spela om** minns vyn från före den första spelningen.
+- **Kamerans höjd** är den vanliga så länge en animation visas, också på nya sidan i mobil som annars har kameran lägre (`globe.setVanligKamY`, #5497). Scenerna räknar med den när de lägger platsen mitt i bilden (`axel: true`), och uppspelaren lyfter den sedan ovanför rutan.
 - **I mobil** står klotet kvar ovanför rutan när man rör det (`app.liftAnimation` går före faktarutans lyft i `js/main.js`).
 - **Besökarens zoom** börjar där animationen ställde kameran, även om det är utanför de vanliga gränserna.
 

@@ -63,6 +63,26 @@ export function createMedaljer(app) {
     return { e, knapp, linje, punkt };
   }
 
+  // Smal skärm (#5507): medaljraden står på fast höjd och hamnade bakom Spela ämnet-raden och provlägesraden. Ligger någon av dem i vägen börjar raden under dem;
+  // ryms den då inte ovanför ämnesraden eller kortet viker medaljerna (Visste du?-kortet finns kvar). Utan de två raderna är allt som förut.
+  const smal = matchMedia('(max-width: 760px)');
+  function placera() {
+    rad.style.removeProperty('top');
+    lager.classList.remove('prova-trang');
+    if (!smal.matches || lager.hidden) return;
+    const ruta = id => { const n = $(id); return synlig(n) ? n.getBoundingClientRect() : null; };
+    const overst = ['amnen-spela', 'prova-note'].map(ruta).filter(Boolean);
+    if (!overst.length) return;
+    const top = Math.ceil(Math.max(...overst.map(r => r.bottom)) - lager.getBoundingClientRect().top) + 8;
+    if (top <= parseFloat(getComputedStyle(rad).top)) return;
+    rad.style.top = `${top}px`;
+    const botten = Math.max(0, ...visade.map(v => v.knapp.getBoundingClientRect().bottom));
+    const golv = ['amne-knapp', 'funfact', 'ff-tab'].map(ruta).filter(Boolean).map(r => r.top);
+    if (botten + 8 > Math.min(...golv)) lager.classList.add('prova-trang');
+  }
+  let mats = 0;
+  const matOm = () => { cancelAnimationFrame(mats); mats = requestAnimationFrame(() => { placera(); rita(); }); };
+
   /** Trådarna från varje medalj till platsen. En plats på baksidan får ingen tråd, och medaljen tonas. */
   function rita() {
     if (!visade.length || lager.hidden) return;
@@ -139,7 +159,7 @@ export function createMedaljer(app) {
       }
     }
     globe.invalidate();
-    requestAnimationFrame(rita);
+    matOm();
     app.relift?.();
   }
 
@@ -166,6 +186,10 @@ export function createMedaljer(app) {
   ff.onShown = f => { shown(f); folj(); };
   ff.onSynced = () => { synced(); queueMicrotask(folj); };
   globe.onFrame(rita);
-  addEventListener('resize', () => requestAnimationFrame(rita));
+  addEventListener('resize', matOm);
+  // Raderna överst kommer och går (ämnet väljs, figurnoten viks ut), och kortet byter höjd: mät om då
+  const vakt = new ResizeObserver(matOm);
+  for (const n of [document.querySelector('.masthead'), $('funfact')]) if (n) vakt.observe(n);
+  $('funfact').addEventListener('transitionend', matOm);
   ff._show();
 }

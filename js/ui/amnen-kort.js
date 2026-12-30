@@ -149,12 +149,13 @@ export async function startaAmnen(ctx) {
   // Långt tryck på globen öppnar Samtidigt; den synliga knappen Samtidigt (btn-panel) är alternativet och finns alltid
   const duk = $('globe-canvas');
   let tryck = null;
+  const avbryt = () => { if (tryck) { clearTimeout(tryck.timer); tryck = null; } };
   duk.addEventListener('pointerdown', ev => {
+    avbryt(); // ett finger till (nypning) eller en ny beröring efter ett tappat släpp: det gamla långa trycket får inte löpa ut (#5497)
     if (!ev.isPrimary) return;
     const x0 = ev.clientX, y0 = ev.clientY;
     tryck = { x0, y0, timer: setTimeout(() => { tryck = null; if (!$('panel').classList.contains('open') && $('btn-panel').getAttribute('aria-expanded') !== 'true') $('btn-panel').click(); }, LONG_PRESS_MS) };
   });
-  const avbryt = () => { if (tryck) { clearTimeout(tryck.timer); tryck = null; } };
   duk.addEventListener('pointerup', avbryt);
   duk.addEventListener('pointercancel', avbryt);
   // Enter på globen öppnar Samtidigt (S6) när ingen plats i mitten har kort (js/controllers/places.js anropar kroken); har en plats kort gäller Enter kortet

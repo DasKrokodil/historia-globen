@@ -361,7 +361,23 @@
           "title": "Spiders in West Africa, Australian Museum (berättelsen om krukan)",
           "url": "https://australian.museum/learn/animals/spiders/spiders-in-west-africa/"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/annancy-smith-1899.webp",
+        "width": 734,
+        "height": 960,
+        "caption": {
+          "sv": "Annancy, som han heter i boken. Pamela Colman Smiths teckning till Annancy Stories, 1899, med berättelser från Jamaica.",
+          "en": "Annancy, as he is called in the book. Pamela Colman Smith’s drawing for Annancy Stories, 1899, with tales from Jamaica.",
+          "de": "Annancy, wie er im Buch heißt. Pamela Colman Smiths Zeichnung für Annancy Stories, 1899, mit Geschichten aus Jamaika.",
+          "es": "Annancy, como se llama en el libro. Dibujo de Pamela Colman Smith para Annancy Stories, 1899, con cuentos de Jamaica.",
+          "fr": "Annancy, comme il s’appelle dans le livre. Dessin de Pamela Colman Smith pour Annancy Stories, 1899, avec des contes de Jamaïque."
+        },
+        "credit": "Pamela Colman Smith, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Anansi-34.png",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "simorg",
@@ -432,7 +448,23 @@
           "title": "The Legend of the Jackalope, City of Douglas",
           "url": "https://cityofdouglas.org/255/The-Legend-of-the-Jackalope"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/hornhare-hoefnagel-1575.webp",
+        "width": 960,
+        "height": 755,
+        "caption": {
+          "sv": "En hare med horn, i mitten. Joris Hoefnagel, omkring 1575–1580. Bilden är mycket äldre än jackalopen.",
+          "en": "A hare with horns, in the middle. Joris Hoefnagel, about 1575–1580. The picture is much older than the jackalope.",
+          "de": "Ein Hase mit Hörnern, in der Mitte. Joris Hoefnagel, um 1575–1580. Das Bild ist viel älter als der Jackalope.",
+          "es": "Una liebre con cuernos, en el centro. Joris Hoefnagel, hacia 1575–1580. La imagen es mucho más antigua que el jackalope.",
+          "fr": "Un lièvre à cornes, au centre. Joris Hoefnagel, vers 1575–1580. L’image est bien plus ancienne que le jackalope."
+        },
+        "credit": "Joris Hoefnagel / National Gallery of Art, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Animalia_Qvadrvpedia_et_Reptilia_(Terra)_Plate_XLVII.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "drop-bear",
@@ -589,6 +621,22 @@
       "note": {
         "sv": "Källorna skiljer sig om färgen på kläderna.",
         "en": "The sources differ on the colour of his clothes."
+      },
+      "picture": {
+        "file": "images/vasen/leprechaun-goble-1920.webp",
+        "width": 960,
+        "height": 726,
+        "caption": {
+          "sv": "Leprechaun som skomakare. Warwick Gobles teckning till The Book of Fairy Poetry, 1920.",
+          "en": "A leprechaun as a shoemaker. Warwick Goble’s drawing for The Book of Fairy Poetry, 1920.",
+          "de": "Ein Leprechaun als Schuhmacher. Warwick Gobles Zeichnung für The Book of Fairy Poetry, 1920.",
+          "es": "Un leprechaun zapatero. Dibujo de Warwick Goble para The Book of Fairy Poetry, 1920.",
+          "fr": "Un leprechaun cordonnier. Dessin de Warwick Goble pour The Book of Fairy Poetry, 1920."
+        },
+        "credit": "Warwick Goble, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Goble-Book_of_Fairy_Poetry024Lupracaun_or_Fairy_Shoemaker.jpg",
+        "checked": "2026-12-30"
       }
     },
     {
