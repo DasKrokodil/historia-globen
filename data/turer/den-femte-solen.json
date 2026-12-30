@@ -1,0 +1,591 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "den-femte-solen",
+  "group": "tid",
+  "title": {
+    "sv": "Den femte solen: aztekernas gudar",
+    "en": "The fifth sun: gods of the Aztecs",
+    "de": "Die fünfte Sonne: Götter der Azteken",
+    "es": "El quinto sol: dioses de los aztecas",
+    "fr": "Le cinquième soleil : les dieux des Aztèques"
+  },
+  "summary": {
+    "sv": "Följ Quetzalcoatl, Huitzilopochtli och Tlaloc i aztekisk mytologi, från solens skapelse till dagens nahuer, på platser där gudarna dyrkades eller berättelserna skrevs ned.",
+    "en": "Follow Quetzalcoatl, Huitzilopochtli and Tlaloc through Aztec mythology, from the creation of the sun to the Nahuas of today, at places where the gods were worshipped or the stories were written down.",
+    "de": "Folgen Sie Quetzalcoatl, Huitzilopochtli und Tlaloc durch die aztekische Mythologie, von der Erschaffung der Sonne bis zu den Nahua von heute, an Orten, an denen die Götter verehrt oder die Erzählungen aufgeschrieben wurden.",
+    "es": "Siga a Quetzalcóatl, Huitzilopochtli y Tláloc por la mitología azteca, desde la creación del sol hasta los nahuas de hoy, en lugares donde se veneraba a los dioses o se escribieron los relatos.",
+    "fr": "Suivez Quetzalcoatl, Huitzilopochtli et Tlaloc dans la mythologie aztèque, de la création du soleil aux Nahuas d’aujourd’hui, dans des lieux où les dieux étaient vénérés ou les récits mis par écrit."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Mycket av det vi vet om gudarna står i Florentinerkodexen, som Sahagún gjorde med äldre nahuer och sina tidigare elever från 1545.",
+        "en": "Much of what we know about the gods is in the Florentine Codex, which Sahagún made with Nahua elders and his former students from 1545.",
+        "de": "Vieles, was wir über die Götter wissen, steht im Codex Florentinus, den Sahagún ab 1545 mit älteren Nahua und seinen früheren Schülern schuf.",
+        "es": "Mucho de lo que sabemos de los dioses está en el Códice Florentino, que Sahagún hizo desde 1545 con ancianos nahuas y antiguos alumnos suyos.",
+        "fr": "Une grande partie de ce que nous savons des dieux se trouve dans le Codex de Florence, que Sahagún réalisa à partir de 1545 avec des anciens nahuas et ses anciens élèves."
+      },
+      "sources": [
+        "wp-florentine-codex"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Stenen med Coyolxauhqui låg vid foten av trappan på Templo Mayor. Elarbetare hittade den 1978.",
+        "en": "The stone showing Coyolxauhqui lay at the foot of the stairs of the Templo Mayor. Electricity workers found it in 1978.",
+        "de": "Der Stein mit Coyolxauhqui lag am Fuß der Treppe des Templo Mayor. Elektrizitätsarbeiter fanden ihn 1978.",
+        "es": "La piedra de Coyolxauhqui estaba al pie de la escalera del Templo Mayor. Unos trabajadores de la compañía eléctrica la hallaron en 1978.",
+        "fr": "La pierre de Coyolxauhqui se trouvait au pied de l’escalier du Templo Mayor. Des ouvriers de la compagnie d’électricité la découvrirent en 1978."
+      },
+      "sources": [
+        "wp-coyolxauhqui-stone",
+        "wp-coyolxauhqui"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Trodde Moctezuma att Cortés var Quetzalcoatl? Många forskare ser det som en myt från tiden efter erövringen, men andra håller inte med.",
+        "en": "Did Moctezuma believe that Cortés was Quetzalcoatl? Many scholars see it as a myth from after the conquest, but others disagree.",
+        "de": "Hielt Moctezuma Cortés für Quetzalcoatl? Viele Forscher sehen darin einen Mythos aus der Zeit nach der Eroberung, andere widersprechen.",
+        "es": "¿Creyó Moctezuma que Cortés era Quetzalcóatl? Muchos investigadores lo consideran un mito posterior a la conquista, pero otros no están de acuerdo.",
+        "fr": "Moctezuma prit-il Cortés pour Quetzalcoatl ? Beaucoup de chercheurs y voient un mythe né après la conquête, mais d’autres ne sont pas d’accord."
+      },
+      "sources": [
+        "wp-quetzalcoatl"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Var berget Coatepec låg är inte säkert. Hualtepec i delstaten Hidalgo är ett förslag.",
+        "en": "It is not certain where the mountain of Coatepec lay. Hualtepec in the state of Hidalgo is one proposal.",
+        "de": "Wo der Berg Coatepec lag, ist nicht sicher. Der Hualtepec im Bundesstaat Hidalgo ist ein Vorschlag.",
+        "es": "No se sabe con certeza dónde estaba el monte Coatepec. El Hualtepec, en el estado de Hidalgo, es una propuesta.",
+        "fr": "On ne sait pas avec certitude où se trouvait le mont Coatepec. Le Hualtepec, dans l’État d’Hidalgo, est une proposition."
+      },
+      "sources": [
+        "gelo-coatepec",
+        "excelsior-coatepec-2014"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "kodexen",
+      "at": 1569,
+      "camera": {
+        "lat": 19.433,
+        "lon": -99.133,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Gudarna och den stora boken, 1569",
+        "en": "The gods and the great book, 1569",
+        "de": "Die Götter und das große Buch, 1569",
+        "es": "Los dioses y el gran libro, 1569",
+        "fr": "Les dieux et le grand livre, 1569"
+      },
+      "text": {
+        "sv": "Folket vi kallar azteker kallade sig mexica. De talade nahuatl, som många andra folk i Mexiko. Mycket av det vi vet om gudarna står i Florentinerkodexen. Den spanske munken Sahagún gjorde den med äldre nahuer och sina tidigare elever. Han ville att munkar skulle förstå religionen för att kunna ersätta den med kristendom. Berättelserna är alltså nedskrivna efter erövringen, och de finns i flera versioner. Åren i turen är texternas och platsernas, inte berättelsernas. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "The people we call Aztecs called themselves Mexica. They spoke Nahuatl, like many other peoples in Mexico. Much of what we know about the gods is in the Florentine Codex. The Spanish friar Sahagún made it with Nahua elders and his former students. He wanted friars to understand the religion so that they could replace it with Christianity. The stories were thus written down after the conquest, and they exist in several versions. The years in this tour are those of the texts and places, not of the stories. There is a short summary in Layers: turn on Mythology and open the list.",
+        "de": "Das Volk, das wir Azteken nennen, nannte sich selbst Mexica. Es sprach Nahuatl, wie viele andere Völker in Mexiko. Vieles, was wir über die Götter wissen, steht im Codex Florentinus. Der spanische Mönch Sahagún schuf ihn mit älteren Nahua und seinen früheren Schülern. Mönche sollten die Religion verstehen, um sie durch das Christentum ersetzen zu können. Die Erzählungen wurden also nach der Eroberung aufgeschrieben, und es gibt sie in mehreren Fassungen. Die Jahre in dieser Tour sind die der Texte und Orte, nicht der Erzählungen. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "El pueblo que llamamos azteca se llamaba a sí mismo mexica. Hablaba náhuatl, como muchos otros pueblos de México. Mucho de lo que sabemos de los dioses está en el Códice Florentino. El fraile español Sahagún lo hizo con ancianos nahuas y antiguos alumnos suyos. Quería que los frailes entendieran la religión para poder sustituirla por el cristianismo. Los relatos se escribieron, pues, después de la conquista, y existen en varias versiones. Los años del recorrido son los de los textos y los lugares, no los de los relatos. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Le peuple que nous appelons aztèque se nommait lui-même mexica. Il parlait nahuatl, comme beaucoup d’autres peuples du Mexique. Une grande partie de ce que nous savons des dieux se trouve dans le Codex de Florence. Le moine espagnol Sahagún le réalisa avec des anciens nahuas et ses anciens élèves. Il voulait que les moines comprennent la religion afin de la remplacer par le christianisme. Les récits furent donc écrits après la conquête, et il en existe plusieurs versions. Les années de cette visite sont celles des textes et des lieux, pas celles des récits. Un court résumé se trouve dans Couches : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "florentinerkodexen-blir-klar-1569",
+      "sources": [
+        "wp-florentine-codex",
+        "snl-aztek",
+        "wp-nahuas",
+        "wp-five-suns"
+      ]
+    },
+    {
+      "id": "fem-solar",
+      "at": 1502,
+      "camera": {
+        "lat": 19.4333,
+        "lon": -99.13278,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Världen blir till",
+        "en": "The world takes shape",
+        "de": "Die Welt entsteht",
+        "es": "El mundo toma forma",
+        "fr": "Le monde prend forme"
+      },
+      "title": {
+        "sv": "Fem solar, fem världar: solstenen, 1502–1520",
+        "en": "Five suns, five worlds: the sun stone, 1502–1520",
+        "de": "Fünf Sonnen, fünf Welten: der Sonnenstein, 1502–1520",
+        "es": "Cinco soles, cinco mundos: la Piedra del Sol, 1502–1520",
+        "fr": "Cinq soleils, cinq mondes : la pierre du Soleil, 1502–1520"
+      },
+      "text": {
+        "sv": "Enligt aztekisk mytologi har världen skapats och förstörts fyra gånger. Varje värld kallas en sol. Den fjärde slutade med en stor översvämning, och människorna blev fiskar. Vi lever i den femte solen. På solstenen syns de fyra tidigare solarna runt ansiktet i mitten. De heter Fyra Jaguar, Fyra Vind, Fyra Regn och Fyra Vatten. Vår egen sol heter Fyra Rörelse. Stenen hittades i december 1790 på stadens stora torg, när katedralen lagades. I dag finns den på Mexikos antropologiska museum.",
+        "en": "According to Aztec mythology, the world has been created and destroyed four times. Each world is called a sun. The fourth ended in a great flood, and the people became fish. We live in the fifth sun. The sun stone shows the four earlier suns around the face in the middle. They are called Four Jaguar, Four Wind, Four Rain and Four Water. Our own sun is called Four Movement. The stone was found in December 1790 on the city’s main square, when the cathedral was being repaired. Today it is in Mexico’s National Museum of Anthropology.",
+        "de": "Nach der aztekischen Mythologie wurde die Welt viermal erschaffen und zerstört. Jede Welt heißt eine Sonne. Die vierte endete mit einer großen Flut, und die Menschen wurden zu Fischen. Wir leben in der fünften Sonne. Auf dem Sonnenstein sind die vier früheren Sonnen rund um das Gesicht in der Mitte zu sehen. Sie heißen Vier Jaguar, Vier Wind, Vier Regen und Vier Wasser. Unsere eigene Sonne heißt Vier Bewegung. Der Stein wurde im Dezember 1790 auf dem Hauptplatz der Stadt gefunden, als man die Kathedrale ausbesserte. Heute steht er im Nationalmuseum für Anthropologie in Mexiko.",
+        "es": "Según la mitología azteca, el mundo se ha creado y destruido cuatro veces. Cada mundo se llama un sol. El cuarto acabó con una gran inundación, y las personas se convirtieron en peces. Vivimos en el quinto sol. En la Piedra del Sol se ven los cuatro soles anteriores alrededor del rostro central. Se llaman Cuatro Jaguar, Cuatro Viento, Cuatro Lluvia y Cuatro Agua. Nuestro propio sol se llama Cuatro Movimiento. La piedra se halló en diciembre de 1790 en la plaza mayor de la ciudad, cuando se reparaba la catedral. Hoy está en el Museo Nacional de Antropología de México.",
+        "fr": "Selon la mythologie aztèque, le monde a été créé et détruit quatre fois. Chaque monde s’appelle un soleil. Le quatrième s’acheva par un grand déluge, et les humains devinrent des poissons. Nous vivons dans le cinquième soleil. Sur la pierre du Soleil, on voit les quatre soleils précédents autour du visage central. Ils s’appellent Quatre Jaguar, Quatre Vent, Quatre Pluie et Quatre Eau. Notre propre soleil s’appelle Quatre Mouvement. La pierre fut trouvée en décembre 1790 sur la grande place de la ville, pendant des réparations de la cathédrale. Elle se trouve aujourd’hui au Musée national d’anthropologie du Mexique."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "aztekernas-solsten",
+      "sources": [
+        "wp-aztec-sun-stone",
+        "wp-five-suns"
+      ]
+    },
+    {
+      "id": "teotihuacan",
+      "at": 200,
+      "camera": {
+        "lat": 19.693,
+        "lon": -98.844,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Världen blir till",
+        "en": "The world takes shape",
+        "de": "Die Welt entsteht",
+        "es": "El mundo toma forma",
+        "fr": "Le monde prend forme"
+      },
+      "title": {
+        "sv": "Den som vågade hoppa: Teotihuacan",
+        "en": "The one who dared to jump: Teotihuacan",
+        "de": "Der den Sprung wagte: Teotihuacan",
+        "es": "El que se atrevió a saltar: Teotihuacan",
+        "fr": "Celui qui osa sauter : Teotihuacan"
+      },
+      "text": {
+        "sv": "Enligt aztekisk mytologi skapades den femte solen i Teotihuacan. Någon måste hoppa i elden för att bli sol. Den rike Tecciztecatl anmäler sig men tvekar fyra gånger. Då hoppar Nanahuatzin, som är fattig och sjuk, och blir solen. Tecciztecatl följer efter och blir månen. En gud kastar en kanin i ansiktet på honom så att han lyser svagare. Därför syns en kanin i månen. Pyramiderna är verkliga men mycket äldre än mexica: Solpyramiden byggdes omkring år 200. Staden låg i ruiner när nahuatltalande folk gav den dess namn.",
+        "en": "According to Aztec mythology, the fifth sun was created at Teotihuacan. Someone had to jump into the fire to become the sun. The rich Tecciztecatl volunteers but hesitates four times. Then Nanahuatzin, who is poor and ill, jumps and becomes the sun. Tecciztecatl follows and becomes the moon. One of the gods throws a rabbit in his face so that he shines less brightly. That is why there is a rabbit in the moon. The pyramids are real but much older than the Mexica: the Pyramid of the Sun was built around the year 200. The city lay in ruins when Nahuatl-speaking people gave it its name.",
+        "de": "Nach der aztekischen Mythologie wurde die fünfte Sonne in Teotihuacan erschaffen. Jemand musste ins Feuer springen, um zur Sonne zu werden. Der reiche Tecciztecatl meldet sich, zögert aber viermal. Da springt Nanahuatzin, der arm und krank ist, und wird zur Sonne. Tecciztecatl folgt ihm und wird zum Mond. Ein Gott wirft ihm ein Kaninchen ins Gesicht, damit er schwächer leuchtet. Deshalb ist im Mond ein Kaninchen zu sehen. Die Pyramiden sind wirklich, aber viel älter als die Mexica: Die Sonnenpyramide wurde um das Jahr 200 gebaut. Die Stadt lag in Ruinen, als Nahuatl sprechende Menschen ihr den Namen gaben.",
+        "es": "Según la mitología azteca, el quinto sol se creó en Teotihuacan. Alguien tenía que saltar al fuego para convertirse en sol. El rico Tecciztécatl se ofrece, pero duda cuatro veces. Entonces salta Nanahuatzin, que es pobre y está enfermo, y se convierte en el sol. Tecciztécatl lo sigue y se convierte en la luna. Un dios le arroja un conejo a la cara para que brille menos. Por eso se ve un conejo en la luna. Las pirámides son reales, pero mucho más antiguas que los mexicas: la Pirámide del Sol se construyó hacia el año 200. La ciudad estaba en ruinas cuando hablantes de náhuatl le dieron su nombre.",
+        "fr": "Selon la mythologie aztèque, le cinquième soleil fut créé à Teotihuacan. Quelqu’un devait sauter dans le feu pour devenir le soleil. Le riche Tecciztecatl se propose, mais hésite quatre fois. Alors Nanahuatzin, pauvre et malade, saute et devient le soleil. Tecciztecatl le suit et devient la lune. Un dieu lui jette un lapin au visage pour qu’il brille moins. C’est pourquoi on voit un lapin dans la lune. Les pyramides sont réelles, mais bien plus anciennes que les Mexicas : la pyramide du Soleil fut bâtie vers l’an 200. La ville était en ruine quand des locuteurs du nahuatl lui donnèrent son nom."
+      },
+      "question": {
+        "sv": "Varför tror du att det är den fattige guden som blir solen?",
+        "en": "Why do you think it is the poor god who becomes the sun?",
+        "de": "Was meinen Sie: Warum wird gerade der arme Gott zur Sonne?",
+        "es": "¿Por qué cree usted que es el dios pobre quien se convierte en el sol?",
+        "fr": "Selon vous, pourquoi est-ce le dieu pauvre qui devient le soleil ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "teotihuacan-solpyramiden",
+      "sources": [
+        "wp-nanahuatzin",
+        "wp-tecciztecatl",
+        "wp-moon-rabbit",
+        "wp-five-suns",
+        "wp-teotihuacan",
+        "wp-pyramid-of-the-sun"
+      ]
+    },
+    {
+      "id": "cholula",
+      "at": 1519,
+      "camera": {
+        "lat": 19.06333,
+        "lon": -98.30639,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Quetzalcoatl",
+        "en": "Quetzalcoatl",
+        "de": "Quetzalcoatl",
+        "es": "Quetzalcóatl",
+        "fr": "Quetzalcoatl"
+      },
+      "title": {
+        "sv": "Benen från dödsriket: Cholula, 1519",
+        "en": "The bones from the underworld: Cholula, 1519",
+        "de": "Die Knochen aus der Unterwelt: Cholula, 1519",
+        "es": "Los huesos del inframundo: Cholula, 1519",
+        "fr": "Les os du monde des morts : Cholula, 1519"
+      },
+      "text": {
+        "sv": "Quetzalcoatl, den befjädrade ormen, förknippas med vinden, lärdomen och planeten Venus. Enligt aztekisk mytologi går han ned till dödsriket Mictlan för att hämta benen från de människor som fanns förut. Dödsrikets herre Mictlantecuhtli försöker stoppa honom. Quetzalcoatl faller, och benen går sönder. Han väter bitarna med sitt eget blod, och de får liv. Benen gick i olika stora bitar, och därför är människor olika långa. Cholula var centrum för hans kult på aztekernas tid. Hit vallfärdade många när spanjorerna kom.",
+        "en": "Quetzalcoatl, the feathered serpent, is associated with the wind, learning and the planet Venus. According to Aztec mythology, he goes down to Mictlan, the land of the dead, to fetch the bones of the people who lived before. Mictlantecuhtli, lord of the dead, tries to stop him. Quetzalcoatl falls, and the bones break. He wets the pieces with his own blood, and they come to life. The bones broke into pieces of different sizes, and that is why people differ in height. Cholula was the centre of his cult in Aztec times. Many made pilgrimages here when the Spanish arrived.",
+        "de": "Quetzalcoatl, die gefiederte Schlange, wird mit dem Wind, der Gelehrsamkeit und dem Planeten Venus verbunden. Nach der aztekischen Mythologie steigt er ins Totenreich Mictlan hinab, um die Knochen der früheren Menschen zu holen. Mictlantecuhtli, der Herr des Totenreichs, will ihn aufhalten. Quetzalcoatl stürzt, und die Knochen zerbrechen. Er benetzt die Stücke mit seinem eigenen Blut, und sie werden lebendig. Die Knochen zerbrachen in verschieden große Stücke, und deshalb sind Menschen verschieden groß. Cholula war zur Zeit der Azteken das Zentrum seines Kults. Viele pilgerten hierher, als die Spanier kamen.",
+        "es": "A Quetzalcóatl, la serpiente emplumada, se lo asocia con el viento, el saber y el planeta Venus. Según la mitología azteca, baja al Mictlán, el país de los muertos, a buscar los huesos de las personas que vivieron antes. Mictlantecuhtli, señor de los muertos, intenta detenerlo. Quetzalcóatl cae y los huesos se rompen. Moja los trozos con su propia sangre, y cobran vida. Los huesos se rompieron en trozos de distinto tamaño, y por eso las personas tienen distinta estatura. Cholula era el centro de su culto en tiempos de los aztecas. Muchos peregrinaban aquí cuando llegaron los españoles.",
+        "fr": "Quetzalcoatl, le serpent à plumes, est associé au vent, au savoir et à la planète Vénus. Selon la mythologie aztèque, il descend au Mictlan, le pays des morts, chercher les os des humains d’autrefois. Mictlantecuhtli, seigneur des morts, tente de l’arrêter. Quetzalcoatl tombe, et les os se brisent. Il mouille les morceaux de son propre sang, et ils prennent vie. Les os se brisèrent en morceaux de tailles différentes, et c’est pourquoi les humains n’ont pas tous la même taille. Cholula était le centre de son culte au temps des Aztèques. Beaucoup y venaient en pèlerinage à l’arrivée des Espagnols."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Cholula",
+          "en": "Cholula",
+          "de": "Cholula",
+          "es": "Cholula",
+          "fr": "Cholula"
+        },
+        "lat": 19.06333,
+        "lon": -98.30639
+      },
+      "sources": [
+        "wp-five-suns",
+        "wp-mictlantecuhtli",
+        "wp-quetzalcoatl",
+        "snl-quetzalcoatl",
+        "wp-cholula-puebla"
+      ]
+    },
+    {
+      "id": "tula",
+      "at": 1000,
+      "camera": {
+        "lat": 20.0635,
+        "lon": -99.3411,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Quetzalcoatl",
+        "en": "Quetzalcoatl",
+        "de": "Quetzalcoatl",
+        "es": "Quetzalcóatl",
+        "fr": "Quetzalcoatl"
+      },
+      "title": {
+        "sv": "Spegeln och morgonstjärnan: Tula",
+        "en": "The mirror and the morning star: Tula",
+        "de": "Der Spiegel und der Morgenstern: Tula",
+        "es": "El espejo y la estrella de la mañana: Tula",
+        "fr": "Le miroir et l’étoile du matin : Tula"
+      },
+      "text": {
+        "sv": "I legenderna är Quetzalcoatl också präst och kung i Tula. Tezcatlipoca, vars namn brukar översättas ”rykande spegel”, vill störta honom. Han visar kungen hans ansikte i en spegel, och kungen blir förskräckt. Sedan lurar han honom att dricka sig full på pulque, en dryck av agave. Quetzalcoatl skäms och lämnar staden. Vid havet bränner han sig själv, och hjärtat blir Venus, morgonstjärnan. I en annan version seglar han österut på en flotte av ormar. Tula är en verklig stad som var störst omkring 900–1150. Var gränsen går mellan myt och historia vet ingen säkert.",
+        "en": "In the legends Quetzalcoatl is also a priest and king in Tula. Tezcatlipoca, whose name is usually translated as “smoking mirror”, wants to bring him down. He shows the king his face in a mirror, and the king is horrified. Then he tricks him into getting drunk on pulque, a drink made from agave. Quetzalcoatl is ashamed and leaves the city. By the sea he burns himself, and his heart becomes Venus, the morning star. In another version he sails east on a raft of snakes. Tula is a real city that was at its largest around 900–1150. No one knows for certain where myth ends and history begins.",
+        "de": "In den Legenden ist Quetzalcoatl auch Priester und König in Tula. Tezcatlipoca, dessen Name meist mit „rauchender Spiegel“ übersetzt wird, will ihn stürzen. Er zeigt dem König sein Gesicht in einem Spiegel, und der König erschrickt. Dann verleitet er ihn, sich mit Pulque zu betrinken, einem Getränk aus Agaven. Quetzalcoatl schämt sich und verlässt die Stadt. Am Meer verbrennt er sich selbst, und sein Herz wird zur Venus, dem Morgenstern. In einer anderen Fassung fährt er auf einem Floß aus Schlangen nach Osten. Tula ist eine wirkliche Stadt, die um 900–1150 am größten war. Wo der Mythos endet und die Geschichte beginnt, weiß niemand sicher.",
+        "es": "En las leyendas, Quetzalcóatl es también sacerdote y rey en Tula. Tezcatlipoca, cuyo nombre suele traducirse como «espejo humeante», quiere derribarlo. Le muestra al rey su rostro en un espejo, y el rey se horroriza. Luego lo engaña para que se emborrache con pulque, una bebida de agave. Quetzalcóatl se avergüenza y abandona la ciudad. Junto al mar se quema a sí mismo, y su corazón se convierte en Venus, la estrella de la mañana. En otra versión navega hacia el este en una balsa de serpientes. Tula es una ciudad real que alcanzó su mayor tamaño hacia 900–1150. Nadie sabe con certeza dónde acaba el mito y empieza la historia.",
+        "fr": "Dans les légendes, Quetzalcoatl est aussi prêtre et roi à Tula. Tezcatlipoca, dont le nom est souvent traduit par « miroir fumant », veut le renverser. Il montre au roi son visage dans un miroir, et le roi est horrifié. Puis il l’amène par ruse à s’enivrer de pulque, une boisson à base d’agave. Quetzalcoatl a honte et quitte la ville. Au bord de la mer, il se brûle lui-même, et son cœur devient Vénus, l’étoile du matin. Dans une autre version, il part vers l’est sur un radeau de serpents. Tula est une ville réelle, à son apogée vers 900–1150. Nul ne sait avec certitude où finit le mythe et où commence l’histoire."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "tula-toltekernas-huvudstad",
+      "sources": [
+        "gutenberg-brinton-hero-myths",
+        "gutenberg-spence-mexico-peru",
+        "snl-quetzalcoatl",
+        "wp-tezcatlipoca",
+        "wp-quetzalcoatl",
+        "wp-tula"
+      ]
+    },
+    {
+      "id": "coatepec",
+      "at": 1569,
+      "camera": {
+        "lat": 20.32139,
+        "lon": -99.48806,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Huitzilopochtli",
+        "en": "Huitzilopochtli",
+        "de": "Huitzilopochtli",
+        "es": "Huitzilopochtli",
+        "fr": "Huitzilopochtli"
+      },
+      "title": {
+        "sv": "Född med vapen i hand: Coatepec",
+        "en": "Born with weapons in hand: Coatepec",
+        "de": "Mit Waffen in der Hand geboren: Coatepec",
+        "es": "Nacido con armas en la mano: Coatepec",
+        "fr": "Né les armes à la main : Coatepec"
+      },
+      "text": {
+        "sv": "Coatlicue sopar på berget Coatepec när en boll av fjädrar faller ned. Hon stoppar den vid midjan och blir med barn. Dottern Coyolxauhqui och hennes många bröder blir rasande och vill döda sin mor. Men just när de kommer fram föds Huitzilopochtli, fullvuxen och beväpnad. Han dödar sin syster och jagar bort bröderna. Forskare har tolkat striden som solen som varje morgon besegrar månen och stjärnorna. Sahagún skriver att berget låg nära Tula. Ringen visar Hualtepec, som arkeologer har föreslagit. Det är inte bevisat.",
+        "en": "Coatlicue is sweeping on the mountain of Coatepec when a ball of feathers falls from above. She tucks it in at her waist and becomes pregnant. Her daughter Coyolxauhqui and Coyolxauhqui’s many brothers are furious and want to kill their mother. But just as they arrive, Huitzilopochtli is born, fully grown and armed. He kills his sister and drives the brothers away. Scholars have interpreted the fight as the sun defeating the moon and the stars every morning. Sahagún writes that the mountain lay near Tula. The ring marks Hualtepec, which archaeologists have proposed. It has not been proved.",
+        "de": "Coatlicue fegt auf dem Berg Coatepec, als ein Ball aus Federn herabfällt. Sie steckt ihn an ihre Taille und wird schwanger. Ihre Tochter Coyolxauhqui und deren viele Brüder sind wütend und wollen ihre Mutter töten. Doch gerade als sie ankommen, wird Huitzilopochtli geboren, erwachsen und bewaffnet. Er tötet seine Schwester und verjagt die Brüder. Forscher haben den Kampf als die Sonne gedeutet, die jeden Morgen den Mond und die Sterne besiegt. Sahagún schreibt, dass der Berg in der Nähe von Tula lag. Der Ring zeigt den Hualtepec, den Archäologen vorgeschlagen haben. Bewiesen ist das nicht.",
+        "es": "Coatlicue está barriendo en el monte Coatepec cuando cae una bola de plumas. Se la guarda en la cintura y queda embarazada. Su hija Coyolxauhqui y los muchos hermanos de esta se enfurecen y quieren matar a su madre. Pero justo cuando llegan nace Huitzilopochtli, adulto y armado. Mata a su hermana y ahuyenta a los hermanos. Algunos investigadores han interpretado la lucha como el sol que cada mañana vence a la luna y las estrellas. Sahagún escribe que el monte estaba cerca de Tula. El círculo señala el Hualtepec, propuesto por arqueólogos. No está demostrado.",
+        "fr": "Coatlicue balaie sur le mont Coatepec quand une boule de plumes tombe d’en haut. Elle la glisse à sa taille et devient enceinte. Sa fille Coyolxauhqui et les nombreux frères de celle-ci sont furieux et veulent tuer leur mère. Mais au moment où ils arrivent, Huitzilopochtli naît, adulte et armé. Il tue sa sœur et chasse les frères. Des chercheurs ont interprété ce combat comme le soleil qui, chaque matin, vainc la lune et les étoiles. Sahagún écrit que la montagne se trouvait près de Tula. L’anneau indique le Hualtepec, proposé par des archéologues. Cela n’est pas prouvé."
+      },
+      "status": "okant",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Hualtepec (föreslaget)",
+          "en": "Hualtepec (proposed)",
+          "de": "Hualtepec (Vorschlag)",
+          "es": "Hualtepec (propuesto)",
+          "fr": "Hualtepec (proposé)"
+        },
+        "lat": 20.32139,
+        "lon": -99.48806,
+        "approx": true
+      },
+      "sources": [
+        "gelo-coatepec",
+        "excelsior-coatepec-2014",
+        "gutenberg-spence-mexico-peru",
+        "wp-coyolxauhqui",
+        "wp-huitzilopochtli"
+      ]
+    },
+    {
+      "id": "ornen",
+      "at": 1325,
+      "camera": {
+        "lat": 19.433,
+        "lon": -99.133,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Huitzilopochtli",
+        "en": "Huitzilopochtli",
+        "de": "Huitzilopochtli",
+        "es": "Huitzilopochtli",
+        "fr": "Huitzilopochtli"
+      },
+      "title": {
+        "sv": "Örnen på kaktusen: Tenochtitlan, 1325",
+        "en": "The eagle on the cactus: Tenochtitlan, 1325",
+        "de": "Der Adler auf dem Kaktus: Tenochtitlan, 1325",
+        "es": "El águila sobre el nopal: Tenochtitlan, 1325",
+        "fr": "L’aigle sur le cactus : Tenochtitlan, 1325"
+      },
+      "text": {
+        "sv": "Enligt traditionen lämnar mexica sitt hem Aztlán på order av Huitzilopochtli. Han leder dem på en lång vandring och lovar ett tecken: en örn på en kaktus. De får syn på den på en ö i Texcocosjön. Där grundar de Tenochtitlan 1325. Var Aztlán låg vet ingen, och platsen kan vara en myt. Staden heter i dag Mexico City. Örnen sitter i Mexikos vapen, med en orm i näbben. I de äldsta bilderna finns ingen orm. Vapnet fick sin nuvarande form 1968, och landets namn kommer från mexica.",
+        "en": "According to tradition, the Mexica leave their home, Aztlán, on the orders of Huitzilopochtli. He leads them on a long journey and promises a sign: an eagle on a cactus. They catch sight of it on an island in Lake Texcoco. There they found Tenochtitlan in 1325. No one knows where Aztlán lay, and the place may be a myth. Today the city is called Mexico City. The eagle is on Mexico’s coat of arms, with a snake in its beak. In the oldest pictures there is no snake. The coat of arms was given its present form in 1968, and the country’s name comes from the Mexica.",
+        "de": "Der Überlieferung nach verlassen die Mexica ihre Heimat Aztlán auf Befehl Huitzilopochtlis. Er führt sie auf eine lange Wanderung und verspricht ein Zeichen: einen Adler auf einem Kaktus. Sie erblicken ihn auf einer Insel im Texcoco-See. Dort gründen sie 1325 Tenochtitlan. Wo Aztlán lag, weiß niemand, und der Ort ist vielleicht ein Mythos. Heute heißt die Stadt Mexiko-Stadt. Der Adler steht im Wappen Mexikos, mit einer Schlange im Schnabel. Auf den ältesten Bildern fehlt die Schlange. Seine heutige Form erhielt das Wappen 1968, und der Name des Landes geht auf die Mexica zurück.",
+        "es": "Según la tradición, los mexicas dejan su hogar, Aztlán, por orden de Huitzilopochtli. Él los guía en una larga marcha y promete una señal: un águila sobre un nopal. La ven en una isla del lago de Texcoco. Allí fundan Tenochtitlan en 1325. Nadie sabe dónde estaba Aztlán, y puede que el lugar sea un mito. Hoy la ciudad se llama Ciudad de México. El águila está en el escudo de México, con una serpiente en el pico. En las imágenes más antiguas no hay serpiente. El escudo adoptó su forma actual en 1968, y el nombre del país viene de los mexicas.",
+        "fr": "Selon la tradition, les Mexicas quittent leur foyer, Aztlán, sur l’ordre de Huitzilopochtli. Il les guide dans une longue marche et promet un signe : un aigle sur un cactus. Ils l’aperçoivent sur une île du lac Texcoco. Ils y fondent Tenochtitlan en 1325. Nul ne sait où se trouvait Aztlán, et ce lieu est peut-être un mythe. La ville s’appelle aujourd’hui Mexico. L’aigle figure sur les armoiries du Mexique, un serpent dans le bec. Sur les images les plus anciennes, il n’y a pas de serpent. Les armoiries ont pris leur forme actuelle en 1968, et le nom du pays vient des Mexicas."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "tenochtitlan",
+      "sources": [
+        "wp-huitzilopochtli",
+        "snl-aztek",
+        "wp-aztlan",
+        "wp-templo-mayor",
+        "wp-tenochtitlan",
+        "wp-coat-of-arms-mexico"
+      ]
+    },
+    {
+      "id": "templo-mayor",
+      "at": 1473,
+      "camera": {
+        "lat": 19.4333,
+        "lon": -99.13278,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Huitzilopochtli",
+        "en": "Huitzilopochtli",
+        "de": "Huitzilopochtli",
+        "es": "Huitzilopochtli",
+        "fr": "Huitzilopochtli"
+      },
+      "title": {
+        "sv": "Stenen vid trappan: Templo Mayor, omkring 1473",
+        "en": "The stone by the stairs: Templo Mayor, about 1473",
+        "de": "Der Stein an der Treppe: Templo Mayor, um 1473",
+        "es": "La piedra junto a la escalera: Templo Mayor, hacia 1473",
+        "fr": "La pierre au pied de l’escalier : Templo Mayor, vers 1473"
+      },
+      "text": {
+        "sv": "Templo Mayor i Tenochtitlan hade två helgedomar på toppen: en för Huitzilopochtli och en för regnguden Tlaloc. Huitzilopochtlis sida stod för berget Coatepec. Vid trappans fot låg en rund sten på över tre meter med Coyolxauhquis sönderdelade kropp, som i berättelsen. Elarbetare hittade den av en slump 1978. Här offrades människor. Enligt mexicas tro var livet en skuld till gudarna, som själva hade offrat sig. Hur många som dog är omstritt. Flera forskare anser att spanjorernas siffror är överdrivna, men arkeologer har hittat hundratals skallar.",
+        "en": "The Templo Mayor in Tenochtitlan had two shrines at the top: one for Huitzilopochtli and one for the rain god Tlaloc. Huitzilopochtli’s side stood for the mountain of Coatepec. At the foot of the stairs lay a round stone more than three metres across, showing the dismembered body of Coyolxauhqui, as in the story. Electricity workers found it by chance in 1978. People were sacrificed here. In Mexica belief, life was a debt to the gods, who had sacrificed themselves. How many died is disputed. Several scholars consider the Spanish figures exaggerated, but archaeologists have found hundreds of skulls.",
+        "de": "Der Templo Mayor in Tenochtitlan trug oben zwei Heiligtümer: eines für Huitzilopochtli und eines für den Regengott Tlaloc. Huitzilopochtlis Seite stand für den Berg Coatepec. Am Fuß der Treppe lag ein runder Stein von über drei Metern Durchmesser mit dem zerstückelten Körper der Coyolxauhqui, wie in der Erzählung. Elektrizitätsarbeiter fanden ihn 1978 zufällig. Hier wurden Menschen geopfert. Nach dem Glauben der Mexica war das Leben eine Schuld gegenüber den Göttern, die sich selbst geopfert hatten. Wie viele starben, ist umstritten. Mehrere Forscher halten die spanischen Zahlen für übertrieben, doch Archäologen haben Hunderte Schädel gefunden.",
+        "es": "El Templo Mayor de Tenochtitlan tenía dos santuarios en lo alto: uno para Huitzilopochtli y otro para Tláloc, dios de la lluvia. El lado de Huitzilopochtli representaba el monte Coatepec. Al pie de la escalera había una piedra redonda de más de tres metros con el cuerpo desmembrado de Coyolxauhqui, como en el relato. Unos trabajadores de la compañía eléctrica la hallaron por casualidad en 1978. Aquí se sacrificaba a personas. Según la creencia mexica, la vida era una deuda con los dioses, que se habían sacrificado a sí mismos. Se discute cuántas murieron. Varios investigadores consideran exageradas las cifras españolas, pero los arqueólogos han hallado cientos de cráneos.",
+        "fr": "Le Templo Mayor de Tenochtitlan portait deux sanctuaires à son sommet : l’un pour Huitzilopochtli, l’autre pour Tlaloc, dieu de la pluie. Le côté de Huitzilopochtli représentait le mont Coatepec. Au pied de l’escalier se trouvait une pierre ronde de plus de trois mètres montrant le corps démembré de Coyolxauhqui, comme dans le récit. Des ouvriers de la compagnie d’électricité la découvrirent par hasard en 1978. Des humains étaient sacrifiés ici. Selon la croyance mexica, la vie était une dette envers les dieux, qui s’étaient eux-mêmes sacrifiés. Le nombre de morts est discuté. Plusieurs chercheurs jugent les chiffres espagnols exagérés, mais les archéologues ont trouvé des centaines de crânes."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Templo Mayor",
+          "en": "Templo Mayor",
+          "de": "Templo Mayor",
+          "es": "Templo Mayor",
+          "fr": "Templo Mayor"
+        },
+        "lat": 19.4333,
+        "lon": -99.13278
+      },
+      "sources": [
+        "wp-templo-mayor",
+        "wp-coyolxauhqui-stone",
+        "wp-coyolxauhqui",
+        "wp-human-sacrifice-aztec",
+        "wp-nanahuatzin"
+      ]
+    },
+    {
+      "id": "tlaloc",
+      "at": 1519,
+      "camera": {
+        "lat": 19.40733,
+        "lon": -98.7075,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Regnet",
+        "en": "The rain",
+        "de": "Der Regen",
+        "es": "La lluvia",
+        "fr": "La pluie"
+      },
+      "title": {
+        "sv": "Regngudens berg: Cerro Tláloc",
+        "en": "The rain god’s mountain: Cerro Tláloc",
+        "de": "Der Berg des Regengottes: Cerro Tláloc",
+        "es": "El monte del dios de la lluvia: Cerro Tláloc",
+        "fr": "La montagne du dieu de la pluie : Cerro Tláloc"
+      },
+      "text": {
+        "sv": "Tlaloc är gud för regn och jordens grödor. Till hans rike Tlalocan, där det alltid är vår, kommer enligt aztekisk mytologi de som har drunknat eller träffats av blixten. Hans viktigaste kultplats låg på berget Cerro Tláloc, över 4 000 meter högt. Omkring april, före regntiden, ska härskare från Tenochtitlan och andra städer ha firat fest på toppen. Rester av helgedomen finns kvar. I byn Coatlinchan stod en staty på 168 ton som ofta kallas Tlaloc. Den flyttades till Mexico City 1964, men byborna firar den fortfarande.",
+        "en": "Tlaloc is the god of rain and of the earth’s fertility. According to Aztec mythology, those who have drowned or been struck by lightning go to his realm, Tlalocan, where it is always spring. His most important place of worship was on the mountain Cerro Tláloc, more than 4,000 metres high. Around April, before the rainy season, rulers from Tenochtitlan and other cities are said to have held a feast on the summit. Remains of the shrine are still there. In the village of Coatlinchan stood a 168-tonne statue that is often called Tlaloc. It was moved to Mexico City in 1964, but the villagers still celebrate it.",
+        "de": "Tlaloc ist der Gott des Regens und der Fruchtbarkeit der Erde. In sein Reich Tlalocan, wo immer Frühling ist, kommen nach der aztekischen Mythologie Menschen, die ertrunken sind oder vom Blitz getroffen wurden. Sein wichtigster Kultort lag auf dem Berg Cerro Tláloc, über 4000 Meter hoch. Um den April, vor der Regenzeit, sollen Herrscher aus Tenochtitlan und anderen Städten auf dem Gipfel ein Fest gefeiert haben. Reste des Heiligtums sind erhalten. Im Dorf Coatlinchan stand eine 168 Tonnen schwere Statue, die oft Tlaloc genannt wird. 1964 wurde sie nach Mexiko-Stadt gebracht, doch die Dorfbewohner feiern sie noch immer.",
+        "es": "Tláloc es el dios de la lluvia y de la fertilidad de la tierra. Según la mitología azteca, a su reino, el Tlalocan, donde siempre es primavera, van quienes han muerto ahogados o alcanzados por un rayo. Su lugar de culto más importante estaba en el Cerro Tláloc, de más de 4000 metros de altura. Se dice que hacia abril, antes de las lluvias, gobernantes de Tenochtitlan y otras ciudades celebraban una fiesta en la cima. Aún quedan restos del santuario. En el pueblo de Coatlinchan había una estatua de 168 toneladas que suele llamarse Tláloc. En 1964 la trasladaron a la Ciudad de México, pero los vecinos aún la celebran.",
+        "fr": "Tlaloc est le dieu de la pluie et de la fertilité de la terre. Selon la mythologie aztèque, ceux qui se sont noyés ou ont été frappés par la foudre rejoignent son royaume, le Tlalocan, où règne un printemps éternel. Son principal lieu de culte se trouvait sur le Cerro Tláloc, à plus de 4 000 mètres d’altitude. Vers avril, avant la saison des pluies, des souverains de Tenochtitlan et d’autres villes y auraient célébré une fête au sommet. Il reste des vestiges du sanctuaire. Au village de Coatlinchan se dressait une statue de 168 tonnes, souvent appelée Tlaloc. Elle fut transportée à Mexico en 1964, mais les habitants la célèbrent encore."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Cerro Tláloc",
+          "en": "Cerro Tláloc",
+          "de": "Cerro Tláloc",
+          "es": "Cerro Tláloc",
+          "fr": "Cerro Tláloc"
+        },
+        "lat": 19.40733,
+        "lon": -98.7075
+      },
+      "sources": [
+        "wp-tlaloc",
+        "wp-mount-tlaloc"
+      ]
+    },
+    {
+      "id": "cortes",
+      "at": 1519,
+      "camera": {
+        "lat": 19.435,
+        "lon": -99.131,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Myt och makt",
+        "en": "Myth and power",
+        "de": "Mythos und Macht",
+        "es": "Mito y poder",
+        "fr": "Mythe et pouvoir"
+      },
+      "title": {
+        "sv": "Trodde Moctezuma att Cortés var en gud? 1519",
+        "en": "Did Moctezuma think Cortés was a god? 1519",
+        "de": "Hielt Moctezuma Cortés für einen Gott? 1519",
+        "es": "¿Creyó Moctezuma que Cortés era un dios? 1519",
+        "fr": "Moctezuma prit-il Cortés pour un dieu ? 1519"
+      },
+      "text": {
+        "sv": "Det sägs ofta att Moctezuma tog Hernán Cortés för Quetzalcoatl, som hade kommit tillbaka över havet. Men påståendet finns inte i någon källa som har kommit till utan spanskt inflytande. Mycket av det går tillbaka på Florentinerkodexen, skriven omkring 50 år efter erövringen. Många forskare ser det i dag som en myt som uppstod efter erövringen och fick segern att verka förutbestämd. Andra menar att tron fanns och bidrog till rikets fall. Källorna skiljer sig alltså åt, och frågan är inte avgjord.",
+        "en": "It is often said that Moctezuma took Hernán Cortés for Quetzalcoatl, returned from across the sea. But the claim is not found in any source created without Spanish influence. Much of it goes back to the Florentine Codex, written about 50 years after the conquest. Many scholars today see it as a myth that arose after the conquest. Others argue that the belief existed and contributed to the fall of the empire. The sources thus differ, and the question is not settled.",
+        "de": "Oft heißt es, Moctezuma habe Hernán Cortés für Quetzalcoatl gehalten, der über das Meer zurückgekehrt sei. Doch die Behauptung findet sich in keiner Quelle, die ohne spanischen Einfluss entstand. Vieles davon geht auf den Codex Florentinus zurück, der rund 50 Jahre nach der Eroberung geschrieben wurde. Viele Forscher sehen darin heute einen Mythos, der nach der Eroberung entstand. Andere meinen, dass es den Glauben gab und dass er zum Untergang des Reichs beitrug. Die Quellen gehen also auseinander, und die Frage ist nicht entschieden.",
+        "es": "Se dice a menudo que Moctezuma tomó a Hernán Cortés por Quetzalcóatl, que habría vuelto por el mar. Pero la afirmación no aparece en ninguna fuente creada sin influencia española. Gran parte se remonta al Códice Florentino, escrito unos 50 años después de la conquista. Muchos investigadores lo consideran hoy un mito surgido después de la conquista. Otros sostienen que la creencia existía y contribuyó a la caída del imperio. Las fuentes, pues, difieren, y la cuestión no está resuelta.",
+        "fr": "On dit souvent que Moctezuma prit Hernán Cortés pour Quetzalcoatl, revenu par la mer. Mais cette affirmation ne figure dans aucune source produite sans influence espagnole. Elle remonte en grande partie au Codex de Florence, écrit une cinquantaine d’années après la conquête. Beaucoup de chercheurs y voient aujourd’hui un mythe né après la conquête. D’autres estiment que cette croyance existait et contribua à la chute de l’empire. Les sources divergent donc, et la question n’est pas tranchée."
+      },
+      "question": {
+        "sv": "Vem kan ha haft nytta av att berättelsen spreds?",
+        "en": "Who might have benefited from the story being spread?",
+        "de": "Wem könnte es genützt haben, dass sich diese Erzählung verbreitete?",
+        "es": "¿A quién pudo beneficiar que se difundiera este relato?",
+        "fr": "À qui la diffusion de ce récit a-t-elle pu profiter ?"
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "open": "cortes-moter-moctezuma",
+      "sources": [
+        "wp-quetzalcoatl",
+        "snl-quetzalcoatl",
+        "wp-conquest-aztec"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2001,
+      "camera": {
+        "lat": 20.908,
+        "lon": -98.0235,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "A living tradition today",
+        "de": "So lebt es heute",
+        "es": "Una tradición viva hoy",
+        "fr": "Une tradition vivante aujourd’hui"
+      },
+      "title": {
+        "sv": "Vattnets berg: Postectli, 2001",
+        "en": "The mountain of water: Postectli, 2001",
+        "de": "Der Berg des Wassers: Postectli, 2001",
+        "es": "El cerro del agua: Postectli, 2001",
+        "fr": "La montagne de l’eau : Postectli, 2001"
+      },
+      "text": {
+        "sv": "Nahuerna finns kvar. Omkring 1,6 miljoner människor i Mexiko talade nahuatl 2020. De flesta nahuer är katoliker, ofta med inslag av äldre tro. I norra Veracruz är berget Postectli heligt. Nära toppen bor Apanchanej, vattnets väsen, och enligt berättelserna kom majsen från berget. I juni 2001 vandrade 68 personer hit med mat, blommor och tusentals utklippta pappersfigurer för att återställa balansen mellan människor och andar. Här ber man också om regn. Solen kallas där också Jesus. Det är en levande tradition, inte en rest av aztekernas rike. Ringen visar byn vid bergets fot.",
+        "en": "The Nahuas are still here. About 1.6 million people in Mexico spoke Nahuatl in 2020. Most Nahuas are Catholic, often with elements of older belief. In northern Veracruz the mountain of Postectli is sacred. Near the summit lives Apanchanej, the spirit of water, and in the stories maize came from the mountain. In June 2001, 68 people walked here with food, flowers and thousands of cut-out paper figures to restore the balance between humans and spirits. People also ask for rain here. The sun is also called Jesus there. This is a living tradition, not a remnant of the Aztec Empire. The ring marks the village at the foot of the mountain.",
+        "de": "Die Nahua gibt es noch heute. Rund 1,6 Millionen Menschen in Mexiko sprachen 2020 Nahuatl. Die meisten Nahua sind katholisch, oft mit Elementen älteren Glaubens. Im Norden von Veracruz ist der Berg Postectli heilig. Nahe dem Gipfel wohnt Apanchanej, das Wesen des Wassers, und den Erzählungen nach kam der Mais aus dem Berg. Im Juni 2001 wanderten 68 Menschen mit Essen, Blumen und Tausenden ausgeschnittenen Papierfiguren hierher, um das Gleichgewicht zwischen Menschen und Geistern wiederherzustellen. Hier bittet man auch um Regen. Die Sonne heißt dort auch Jesus. Das ist eine lebendige Tradition, kein Überrest des Aztekenreichs. Der Ring zeigt das Dorf am Fuß des Berges.",
+        "es": "Los nahuas siguen aquí. Alrededor de 1,6 millones de personas hablaban náhuatl en México en 2020. La mayoría de los nahuas son católicos, a menudo con elementos de creencias más antiguas. En el norte de Veracruz, el cerro Postectli es sagrado. Cerca de la cima vive Apanchanej, el espíritu del agua, y según los relatos el maíz salió del cerro. En junio de 2001, 68 personas caminaron hasta aquí con comida, flores y miles de figuras de papel recortado para restablecer el equilibrio entre las personas y los espíritus. Aquí también se pide lluvia. Allí al sol también se le llama Jesús. Es una tradición viva, no un resto del Imperio azteca. El círculo señala el pueblo al pie del cerro.",
+        "fr": "Les Nahuas sont toujours là. Environ 1,6 million de personnes parlaient nahuatl au Mexique en 2020. La plupart des Nahuas sont catholiques, souvent avec des éléments de croyances plus anciennes. Dans le nord du Veracruz, la montagne Postectli est sacrée. Près du sommet vit Apanchanej, l’esprit de l’eau, et, selon les récits, le maïs est venu de la montagne. En juin 2001, 68 personnes ont marché jusqu’ici avec de la nourriture, des fleurs et des milliers de figures de papier découpé pour rétablir l’équilibre entre les humains et les esprits. On y demande aussi la pluie. Le soleil y est aussi appelé Jésus. C’est une tradition vivante, pas un vestige de l’Empire aztèque. L’anneau indique le village au pied de la montagne."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Postectli",
+          "en": "Postectli",
+          "de": "Postectli",
+          "es": "Postectli",
+          "fr": "Postectli"
+        },
+        "lat": 20.908,
+        "lon": -98.0235,
+        "approx": true
+      },
+      "sources": [
+        "famsi-sandstrom-postectli",
+        "hooft-peticion-lluvia-2014",
+        "wp-nahuas",
+        "pueblosamerica-ixcacuatitla"
+      ]
+    }
+  ]
+}

@@ -24,5 +24,6 @@ Flyttat ur den ständiga vyn:
 - Ämnets beskrivning visas i ämnesarket (tryck på ämnet). Antalet händelser nära året är kvar för skärmläsare; finns inget nära syns raden och Gå till närmaste.
 - Händelseetiketten syns i några sekunder när året ändras. Ett tryck på märket öppnar kortet som förut.
 - Banderollen "Provläge: …" visas inte för områden som redan är standard (väsen, figurer, musik med flera).
+- Medaljerna med trådar (finns bara på dev) viker före start när Visste du? är hopfällt, så att de inte blir ett femte lager. Pausar uppspelningen på ett kort syns de som förut. Det ersätter kravet i provet för #5507 att de skulle synas där.
 
 Medan ämnet spelas står kontrollerna (pil, Pausa, pil, Mer, Lämna Följ) under årtalet, på en rad, och ämnesraden viker. Datorn och liggande telefon är oförändrade. Ett temas eller en plats Följ-fält (#5327) är oförändrat.
