@@ -810,6 +810,7 @@
 "lingqukanalen-214-fkr":{"place":{"en":"Xing’an, Guangxi, China"},"title":{"en":"The emperor orders a canal between two river valleys"}},
 "berenike-grundas-275-fkr":{"place":{"en":"Berenike on the Red Sea, Egypt"},"title":{"en":"Ptolemy II founds the port of Berenike"}},
 "apollontemplet-i-didyma-300-fkr":{"place":{"en":"Didyma (Didim), Turkey"},"title":{"en":"The statue of Apollo returns to the oracle at Didyma"}},
+"fotsparen-i-acahualinca":{"place":{"en":"Managua, Nicaragua"},"title":{"en":"The footprints of Acahualinca"},"note":{"title":{"en":"The sources differ"}}},
 "forsta-hijra-till-aksum":{"place":{"en":"The Kingdom of Aksum (marker at Aksum)"},"title":{"en":"The first Muslims seek refuge in Aksum"},"note":{"title":{"en":"The sources differ"}}},
 "ise-helgedomen-byggs-om":{"place":{"en":"Ise"},"title":{"en":"The Ise shrine is rebuilt every twenty years"},"note":{"title":{"en":"The sources differ"}}},
 "todai-ji-stora-buddha-752":{"place":{"en":"Tōdai-ji in Nara"},"title":{"en":"The Great Buddha of Tōdai-ji is consecrated"},"note":{"title":{"en":"About the dating"}}},
@@ -2459,6 +2460,9 @@
 "elena-cornaro-piscopia-1678":{"place":{"en":"Padua, Republic of Venice (now Italy)"},"title":{"en":"Elena Cornaro Piscopia graduates in Padua"},"note":{"title":{"en":"The sources differ"}}},
 "trespraksskolan-i-leuven-1517":{"place":{"en":"Leuven, Belgium"},"title":{"en":"Leuven gets a college for three languages"}},
 "mont-blanc-bestigs-1786":{"place":{"en":"Mont Blanc, the Alps; the marker is in Chamonix, France"},"title":{"en":"Mont Blanc is climbed for the first time"}},
+"la-serena-grundas-1544":{"place":{"en":"La Serena, Coquimbo, Chile"},"title":{"en":"La Serena is founded in Chile"},"note":{"title":{"en":"The sources differ"}}},
+"inconfidencia-mineira-1789":{"place":{"en":"Ouro Preto (then Vila Rica), Minas Gerais, Brazil"},"title":{"en":"The Minas Gerais conspiracy is uncovered"}},
+"port-of-spain-blir-huvudstad-1757":{"place":{"en":"Port of Spain, Trinidad and Tobago"},"title":{"en":"Port of Spain becomes the seat of Trinidad"}},
 "grundlagen-i-cadiz":{"place":{"en":"Cádiz, Spain"},"title":{"en":"The Constitution of Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"en":"Lima"},"title":{"en":"Peru’s independence is proclaimed"}},
 "forsta-opiumkriget":{"place":{"en":"China’s coast from the Pearl River to the Yangtze (began at Kowloon, in present-day Hong Kong)"},"title":{"en":"First Opium War"},"note":{"title":{"en":"The sources differ"}}},
@@ -3175,6 +3179,7 @@
 "teatro-solis-invigs-1856":{"place":{"en":"Teatro Solís, Montevideo, Uruguay"},"title":{"en":"The Teatro Solís opens in Montevideo"}},
 "port-moresby-far-sitt-namn-1873":{"place":{"en":"Port Moresby, Papua New Guinea"},"title":{"en":"Port Moresby gets its name"}},
 "oktoberediktet-i-memel-1807":{"place":{"en":"Memel, Prussia (now Klaipėda, Lithuania)"},"title":{"en":"Prussia’s king begins to abolish serfdom"}},
+"managua-blir-huvudstad-1852":{"place":{"en":"Managua, Nicaragua"},"title":{"en":"Managua becomes the capital of Nicaragua"}},
 "white-australia-politiken":{"place":{"en":"All of Australia (immigration law)"},"title":{"en":"The White Australia policy: law in 1901, dismantled by 1973"},"note":{"title":{"en":"The sources differ"}}},
 "kvinnor-far-rostratt-1902":{"place":{"en":"All of Australia (federal law)"},"title":{"en":"Australian women win the vote, but Aboriginal people are excluded"}},
 "kiruna-grundas-1900":{"place":{"en":"Kiruna, Sweden"},"title":{"en":"Kiruna is founded"},"note":{"title":{"en":"About the date"}}},
@@ -4774,5 +4779,8 @@
 "vinter-os-i-salt-lake-city-2002":{"place":{"en":"Salt Lake City, Utah, USA (marker at Rice–Eccles Stadium)"},"title":{"en":"The Winter Olympics in Salt Lake City"}},
 "marquesasoarna-blir-varldsarv-2024":{"place":{"en":"Marquesas Islands, French Polynesia (marker on Nuku Hiva)"},"title":{"en":"The Marquesas Islands become a World Heritage Site"},"note":{"title":{"en":"The sources differ"}}},
 "stillahavsspelen-i-port-moresby-2015":{"place":{"en":"Sir John Guise Stadium, Port Moresby, Papua New Guinea"},"title":{"en":"The Pacific Games in Port Moresby"}},
-"lutande-tornet-oppnas-igen-2001":{"place":{"en":"Pisa, Italy"},"title":{"en":"The Leaning Tower of Pisa reopens"}}
+"lutande-tornet-oppnas-igen-2001":{"place":{"en":"Pisa, Italy"},"title":{"en":"The Leaning Tower of Pisa reopens"}},
+"rubinobservatoriets-forsta-bilder-2025":{"place":{"en":"Cerro Pachón, Coquimbo, Chile"},"title":{"en":"The Rubin Observatory shows its first images"}},
+"dammbrottet-i-brumadinho-2019":{"place":{"en":"Brumadinho, Minas Gerais, Brazil"},"title":{"en":"The Brumadinho mine dam collapses"}},
+"kuppforsoket-i-port-of-spain-1990":{"place":{"en":"Port of Spain, Trinidad and Tobago"},"title":{"en":"The coup attempt in Trinidad and Tobago"}}
 }}

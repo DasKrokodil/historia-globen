@@ -810,6 +810,7 @@
 "lingqukanalen-214-fkr":{"place":{"de":"Xing’an, Guangxi, China"},"title":{"de":"Der Kaiser befiehlt einen Kanal zwischen zwei Flusstälern"}},
 "berenike-grundas-275-fkr":{"place":{"de":"Berenike am Roten Meer, Ägypten"},"title":{"de":"Ptolemaios II. gründet den Hafen Berenike"}},
 "apollontemplet-i-didyma-300-fkr":{"place":{"de":"Didyma (Didim), Türkei"},"title":{"de":"Die Apollonstatue kehrt zum Orakel von Didyma zurück"}},
+"fotsparen-i-acahualinca":{"place":{"de":"Managua, Nicaragua"},"title":{"de":"Die Fußspuren von Acahualinca"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "forsta-hijra-till-aksum":{"place":{"de":"Das Königreich Aksum (Markierung bei Aksum)"},"title":{"de":"Die ersten Muslime suchen Zuflucht in Aksum"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "ise-helgedomen-byggs-om":{"place":{"de":"Ise"},"title":{"de":"Der Schrein von Ise wird alle zwanzig Jahre neu errichtet"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "todai-ji-stora-buddha-752":{"place":{"de":"Tōdai-ji in Nara"},"title":{"de":"Der Große Buddha des Tōdai-ji wird geweiht"},"note":{"title":{"de":"Zur Datierung"}}},
@@ -2459,6 +2460,9 @@
 "elena-cornaro-piscopia-1678":{"place":{"de":"Padua, Republik Venedig (heute Italien)"},"title":{"de":"Elena Cornaro Piscopia erwirbt in Padua den Doktorgrad"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "trespraksskolan-i-leuven-1517":{"place":{"de":"Löwen, Belgien"},"title":{"de":"Löwen bekommt ein Kolleg für drei Sprachen"}},
 "mont-blanc-bestigs-1786":{"place":{"de":"Mont Blanc, Alpen; die Markierung steht in Chamonix, Frankreich"},"title":{"de":"Die Erstbesteigung des Mont Blanc"}},
+"la-serena-grundas-1544":{"place":{"de":"La Serena, Coquimbo, Chile"},"title":{"de":"La Serena wird in Chile gegründet"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"inconfidencia-mineira-1789":{"place":{"de":"Ouro Preto (damals Vila Rica), Minas Gerais, Brasilien"},"title":{"de":"Die Verschwörung von Minas Gerais wird aufgedeckt"}},
+"port-of-spain-blir-huvudstad-1757":{"place":{"de":"Port of Spain, Trinidad und Tobago"},"title":{"de":"Port of Spain wird Hauptort von Trinidad"}},
 "grundlagen-i-cadiz":{"place":{"de":"Cádiz, Spanien"},"title":{"de":"Die Verfassung von Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"de":"Lima"},"title":{"de":"Perus Unabhängigkeit wird ausgerufen"}},
 "forsta-opiumkriget":{"place":{"de":"Küste Chinas von der Perlflussmündung bis zum Jangtse (begann bei Kowloon, im heutigen Hongkong)"},"title":{"de":"Erster Opiumkrieg"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -3175,6 +3179,7 @@
 "teatro-solis-invigs-1856":{"place":{"de":"Teatro Solís, Montevideo, Uruguay"},"title":{"de":"Das Teatro Solís in Montevideo wird eröffnet"}},
 "port-moresby-far-sitt-namn-1873":{"place":{"de":"Port Moresby, Papua-Neuguinea"},"title":{"de":"Port Moresby erhält seinen Namen"}},
 "oktoberediktet-i-memel-1807":{"place":{"de":"Memel, Preußen (heute Klaipėda, Litauen)"},"title":{"de":"Preußens König leitet das Ende der Leibeigenschaft ein"}},
+"managua-blir-huvudstad-1852":{"place":{"de":"Managua, Nicaragua"},"title":{"de":"Managua wird Hauptstadt Nicaraguas"}},
 "white-australia-politiken":{"place":{"de":"Ganz Australien (Einwanderungsrecht)"},"title":{"de":"Die White-Australia-Politik: Gesetz 1901, Abbau bis 1973"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "kvinnor-far-rostratt-1902":{"place":{"de":"Ganz Australien (Bundesgesetz)"},"title":{"de":"Australische Frauen erhalten das Wahlrecht, die Aborigines nicht"}},
 "kiruna-grundas-1900":{"place":{"de":"Kiruna, Schweden"},"title":{"de":"Kiruna wird gegründet"},"note":{"title":{"de":"Zum Datum"}}},
@@ -4774,5 +4779,8 @@
 "vinter-os-i-salt-lake-city-2002":{"place":{"de":"Salt Lake City, Utah, USA (Markierung am Rice–Eccles Stadium)"},"title":{"de":"Olympische Winterspiele in Salt Lake City"}},
 "marquesasoarna-blir-varldsarv-2024":{"place":{"de":"Marquesas-Inseln, Französisch-Polynesien (Markierung auf Nuku Hiva)"},"title":{"de":"Die Marquesas-Inseln werden Welterbe"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "stillahavsspelen-i-port-moresby-2015":{"place":{"de":"Sir John Guise Stadium, Port Moresby, Papua-Neuguinea"},"title":{"de":"Die Pazifikspiele in Port Moresby"}},
-"lutande-tornet-oppnas-igen-2001":{"place":{"de":"Pisa, Italien"},"title":{"de":"Der Schiefe Turm von Pisa öffnet wieder"}}
+"lutande-tornet-oppnas-igen-2001":{"place":{"de":"Pisa, Italien"},"title":{"de":"Der Schiefe Turm von Pisa öffnet wieder"}},
+"rubinobservatoriets-forsta-bilder-2025":{"place":{"de":"Cerro Pachón, Coquimbo, Chile"},"title":{"de":"Das Rubin-Observatorium zeigt seine ersten Bilder"}},
+"dammbrottet-i-brumadinho-2019":{"place":{"de":"Brumadinho, Minas Gerais, Brasilien"},"title":{"de":"Der Bergwerksdamm in Brumadinho bricht"}},
+"kuppforsoket-i-port-of-spain-1990":{"place":{"de":"Port of Spain, Trinidad und Tobago"},"title":{"de":"Der Putschversuch in Trinidad und Tobago"}}
 }}
