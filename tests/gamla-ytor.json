@@ -65,9 +65,7 @@
   "Platt vy öppnas",
   "Provläget 3D-figurer (?prova=figurer): skepp på belagd sjöfärd, Följ skeppet, inget utan parametern",
   "Provläget ?prova= (#4458): av i standardvyn och i produktionsbygget, märkt och avstängbart i dev",
-  "Provläget Animationer (?prova=animationer): animationen syns på den del av globen som inget täcker (#4739)",
   "Provläget Animationer från startvyn: startknappen räcker för att se skuggan, slutbilden syns även med lugn rörelse, och Sobral har samma knapp (#4772)",
-  "Provläget Animationer: rutterna (scenen rutt) spelas, visar datum och slutar i rätt slutbild på globen, vid minskad rörelse och i Platt karta (#4739)",
   "Provläget Överraska mig (#4459): bara med ?prova=overraska, kort med en mening, Visa mer och Dela",
   "QR-kod och länk i lektionsläget: länken öppnar samma steg, koden är svart på vitt och dialogen följer stängreglerna (#4185)",
   "Rikets yta öppnar kort på globen och i Platt karta (#2574)",
@@ -244,6 +242,7 @@
   "Provläget "
  ],
  "utom": [
-  "Provläget ämnen"
+  "Provläget ämnen",
+  "Provläget Animationer"
  ]
 }
