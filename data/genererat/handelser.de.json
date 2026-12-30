@@ -2482,6 +2482,7 @@
 "bountys-myterister-pa-pitcairn-1790":{"place":{"de":"Pitcairn, Pazifischer Ozean"},"title":{"de":"Die Meuterer der Bounty lassen sich auf Pitcairn nieder"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "bageln-i-krakow-1610":{"place":{"de":"Krakau, Polen"},"title":{"de":"Der Bagel wird in Krakau erwähnt"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "tempura-i-nagasaki":{"place":{"de":"Nagasaki, Japan"},"title":{"de":"Tempura kommt mit den Portugiesen"},"note":{"title":{"de":"Zur Datierung"}}},
+"dovskolan-i-paris-1760":{"place":{"de":"Paris, Frankreich"},"title":{"de":"In Paris öffnet eine Schule für Gehörlose"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "grundlagen-i-cadiz":{"place":{"de":"Cádiz, Spanien"},"title":{"de":"Die Verfassung von Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"de":"Lima"},"title":{"de":"Perus Unabhängigkeit wird ausgerufen"}},
 "forsta-opiumkriget":{"place":{"de":"Küste Chinas von der Perlflussmündung bis zum Jangtse (begann bei Kowloon, im heutigen Hongkong)"},"title":{"de":"Erster Opiumkrieg"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -3210,6 +3211,9 @@
 "margarinet-patenteras-1869":{"place":{"de":"Vincennes bei Paris, Frankreich"},"title":{"de":"Margarine wird für Napoleon III. erfunden"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "coca-cola-i-atlanta-1886":{"place":{"de":"Jacobs’ Pharmacy, Atlanta, Georgia, USA"},"title":{"de":"Coca-Cola wird in einer Apotheke verkauft"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "cornflakes-i-battle-creek-1894":{"place":{"de":"Battle Creek, Michigan, USA"},"title":{"de":"Vergessener Teig wird zu den ersten Flocken"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"dovskolan-i-hartford-1817":{"place":{"de":"Hartford, Connecticut, USA"},"title":{"de":"Die Schule, an der die Amerikanische Gebärdensprache entsteht"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"dovskolan-i-kyoto-1878":{"place":{"de":"Kyoto, Japan"},"title":{"de":"Japans erste Schule für Gehörlose öffnet"},"note":{"title":{"de":"Zu den Quellen"}}},
+"milanokongressen-1880":{"place":{"de":"Mailand, Italien"},"title":{"de":"Der Mailänder Kongress stimmt gegen die Gebärdensprache"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "white-australia-politiken":{"place":{"de":"Ganz Australien (Einwanderungsrecht)"},"title":{"de":"Die White-Australia-Politik: Gesetz 1901, Abbau bis 1973"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "kvinnor-far-rostratt-1902":{"place":{"de":"Ganz Australien (Bundesgesetz)"},"title":{"de":"Australische Frauen erhalten das Wahlrecht, die Aborigines nicht"}},
 "kiruna-grundas-1900":{"place":{"de":"Kiruna, Schweden"},"title":{"de":"Kiruna wird gegründet"},"note":{"title":{"de":"Zum Datum"}}},
@@ -4271,6 +4275,8 @@
 "snabbnudlar-i-ikeda-1958":{"place":{"de":"Ikeda, Präfektur Osaka, Japan"},"title":{"de":"Die ersten Instantnudeln kommen auf den Markt"},"note":{"title":{"de":"Zum Ort"}}},
 "pizza-hawaii-i-chatham-1962":{"place":{"de":"Chatham, Ontario, Kanada"},"title":{"de":"Pizza Hawaii wird in Kanada gebacken"},"note":{"title":{"de":"Zum Ursprung"}}},
 "krating-daeng-i-thailand-1976":{"place":{"de":"Bangkok, Thailand"},"title":{"de":"Das Getränk, aus dem Red Bull wurde"},"note":{"title":{"de":"Zur Datierung"}}},
+"dovskolan-i-accra-1957":{"place":{"de":"Osu, Accra, Ghana"},"title":{"de":"Andrew Foster eröffnet Ghanas erste Gehörlosenschule"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"nicaraguanskt-teckensprak-1977":{"place":{"de":"Managua, Nicaragua"},"title":{"de":"Gehörlose Kinder in Managua schaffen eine neue Sprache"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "glasnost-i-sovjetunionen":{"place":{"de":"Sowjetunion (Moskau)"},"title":{"de":"Glasnost: Die Sowjetunion wird offener"},"note":{"title":{"de":"Geschichtsgebrauch in der Sowjetunion"}}},
@@ -4840,5 +4846,7 @@
 "candelariafesten-i-puno-2014":{"place":{"de":"Puno, Peru"},"title":{"de":"Das Candelaria-Fest in Puno wird immaterielles Kulturerbe"}},
 "kristallgrottan-i-naica-2000":{"place":{"de":"Naica, Chihuahua, Mexiko"},"title":{"de":"Die Kristallhöhle von Naica wird entdeckt"}},
 "caracazo-1989":{"place":{"de":"Caracas, Venezuela"},"title":{"de":"Die Unruhen des Caracazo"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
-"henderson-blir-varldsarv-1988":{"place":{"de":"Henderson, Pitcairninseln"},"title":{"de":"Henderson wird Welterbe"}}
+"henderson-blir-varldsarv-1988":{"place":{"de":"Henderson, Pitcairninseln"},"title":{"de":"Henderson wird Welterbe"}},
+"svenskt-teckensprak-erkanns-1981":{"place":{"de":"Stockholm, Schweden"},"title":{"de":"Schwedens Reichstag erkennt die Schwedische Gebärdensprache an"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"al-sayyids-teckensprak-2005":{"place":{"de":"Al-Sayyid, Negev, Israel"},"title":{"de":"Die Grammatik der Al-Sayyid-Gebärdensprache wird beschrieben"},"note":{"title":{"de":"Zur Jahreszahl"}}}
 }}
