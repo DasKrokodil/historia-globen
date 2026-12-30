@@ -14112,6 +14112,27 @@
     {"id": "tepapa-te-hau-ki-turanga-2019", "title": "Spotlight on world’s oldest surviving whare – Te Papa (pressmeddelande 2019)", "url": "https://www.tepapa.govt.nz/about/press-and-media/press-releases/2019-media-releases/spotlight-on-worlds-oldest-surviving-whare", "license": "bara länkad, ingen text kopierad", "checked": "2026-12-30"},
     {"id": "wp-raharuhi-rukupo", "title": "Raharuhi Rukupō – Wikipedia", "url": "https://en.wikipedia.org/wiki/Raharuhi_Rukup%C5%8D", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
     {"id": "waatea-te-hau-ki-turanga-2015", "title": "Museum house restored from paepae – Waatea News", "url": "https://waateanews.com/2015/12/18/museum-house-restored-from-paepae/", "license": "Ingen licens angiven (bara länkad, ingen text kopierad)", "checked": "2026-12-30"},
-    {"id": "wd-q6753236", "title": "Manutūkē – Wikidata (koordinat)", "url": "https://www.wikidata.org/wiki/Q6753236", "license": "CC0", "checked": "2026-12-30"}
+    {"id": "wd-q6753236", "title": "Manutūkē – Wikidata (koordinat)", "url": "https://www.wikidata.org/wiki/Q6753236", "license": "CC0", "checked": "2026-12-30"},
+    {"id": "wp-william-liley", "title": "William Liley – Wikipedia", "url": "https://en.wikipedia.org/wiki/William_Liley", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "liley-1963-bmj", "title": "Liley, Intrauterine Transfusion of Foetus in Haemolytic Disease, British Medical Journal 1963 (metadata via PubMed)", "url": "https://doi.org/10.1136/bmj.2.5365.1107", "license": "Bara länkad källa, ingen text kopierad", "checked": "2026-12-30"},
+    {"id": "wp-national-womens-hospital", "title": "National Women's Hospital – Wikipedia", "url": "https://en.wikipedia.org/wiki/National_Women%27s_Hospital", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-graham-liggins", "title": "Graham Liggins – Wikipedia", "url": "https://en.wikipedia.org/wiki/Graham_Liggins", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-antenatal-steroid", "title": "Antenatal steroid – Wikipedia", "url": "https://en.wikipedia.org/wiki/Antenatal_steroid", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "liggins-howie-1972-pediatrics", "title": "Liggins och Howie, A controlled trial of antepartum glucocorticoid treatment, Pediatrics 1972 (metadata via PubMed)", "url": "https://pubmed.ncbi.nlm.nih.gov/4561295/", "license": "Bara länkad källa, ingen text kopierad", "checked": "2026-12-30"},
+    {"id": "msd-te-hau-ora-1901", "title": "Public Health Act 1900 – Te Haorangahau, Ministry of Social Development (Nya Zeeland)", "url": "https://www.tehaorangahau.msd.govt.nz/chronology/1900-1937/list/35", "license": "Ingen licens angiven (bara länkad, ingen text kopierad)", "checked": "2026-12-30"},
+    {"id": "wp-maui-pomare", "title": "Māui Pōmare – Wikipedia", "url": "https://en.wikipedia.org/wiki/M%C4%81ui_P%C5%8Dmare", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-1900-galveston-hurricane", "title": "1900 Galveston hurricane – Wikipedia", "url": "https://en.wikipedia.org/wiki/1900_Galveston_hurricane", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-galveston-texas", "title": "Galveston, Texas – Wikipedia", "url": "https://en.wikipedia.org/wiki/Galveston,_Texas", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-assassination-of-jfk", "title": "Assassination of John F. Kennedy – Wikipedia", "url": "https://en.wikipedia.org/wiki/Assassination_of_John_F._Kennedy", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-cherokee-phoenix", "title": "Cherokee Phoenix – Wikipedia", "url": "https://en.wikipedia.org/wiki/Cherokee_Phoenix", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-new-echota", "title": "New Echota – Wikipedia", "url": "https://en.wikipedia.org/wiki/New_Echota", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-1996-summer-olympics", "title": "1996 Summer Olympics – Wikipedia", "url": "https://en.wikipedia.org/wiki/1996_Summer_Olympics", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-centennial-olympic-stadium", "title": "Centennial Olympic Stadium – Wikipedia (koordinat)", "url": "https://en.wikipedia.org/wiki/Centennial_Olympic_Stadium", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-greensboro-sit-ins", "title": "Greensboro sit-ins – Wikipedia", "url": "https://en.wikipedia.org/wiki/Greensboro_sit-ins", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-international-civil-rights-center", "title": "International Civil Rights Center and Museum – Wikipedia (koordinat)", "url": "https://en.wikipedia.org/wiki/International_Civil_Rights_Center_and_Museum", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-roanoke-colony", "title": "Roanoke Colony – Wikipedia", "url": "https://en.wikipedia.org/wiki/Roanoke_Colony", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-modern-art-week", "title": "Modern Art Week – Wikipedia", "url": "https://en.wikipedia.org/wiki/Modern_Art_Week", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-theatro-municipal-sao-paulo", "title": "Theatro Municipal (São Paulo) – Wikipedia", "url": "https://en.wikipedia.org/wiki/Theatro_Municipal_(S%C3%A3o_Paulo)", "license": "CC BY-SA 4.0", "checked": "2026-12-30"},
+    {"id": "wp-patio-do-colegio", "title": "Pátio do Colégio – Wikipedia", "url": "https://en.wikipedia.org/wiki/P%C3%A1tio_do_Col%C3%A9gio", "license": "CC BY-SA 4.0", "checked": "2026-12-30"}
   ]
 }
