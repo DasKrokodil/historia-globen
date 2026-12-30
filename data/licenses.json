@@ -398,9 +398,12 @@
         "cahn-winter-1993-san-jose-mogote",
         "connan-2005-h3-bitumen",
         "deaps-ahiram",
+        "excelsior-coatepec-2014",
+        "famsi-sandstrom-postectli",
         "farmer-2004-indus",
         "fenger-1845-trankebar",
         "gandhari-texts-kanishkaskrinet",
+        "gelo-coatepec",
         "ghis-ziegenbalg",
         "godart-kretensiska-hieroglyfer",
         "gutenberg-gesellschaft",
@@ -427,6 +430,7 @@
         "mlit-takachiho-33-dances",
         "mlit-takachiho-yokagura",
         "ntu-shwezigon",
+        "pueblosamerica-ixcacuatitla",
         "rilly-2016-meroitiska",
         "tomin-cetinje-oktoih",
         "uni-muenster-pestdoktorn"
@@ -1865,6 +1869,7 @@
         "afriques-kilwa-2025",
         "carter-2019-angkor-wat",
         "doronzo-2022-vesuvius",
+        "hooft-peticion-lluvia-2014",
         "kelley-2024-seals-signs",
         "lee-2024-baekdu",
         "phong-2026-champa-rice",
@@ -3555,6 +3560,7 @@
         "wp-aztec-empire",
         "wp-aztec-ruins",
         "wp-aztec-sun-stone",
+        "wp-aztlan",
         "wp-azuchi-castle",
         "wp-azul",
         "wp-ba-dinh-square",
@@ -4250,6 +4256,7 @@
         "wp-chibuene",
         "wp-chicago-pile-1",
         "wp-chichen-itza",
+        "wp-chichicastenango",
         "wp-chico-mendes",
         "wp-chihuahua-city",
         "wp-chikuzen-province",
@@ -4279,6 +4286,7 @@
         "wp-chogha-zanbil",
         "wp-chola-empire",
         "wp-cholula-massacre",
+        "wp-cholula-puebla",
         "wp-chongoni-rock-art-area",
         "wp-chongzhen-emperor",
         "wp-chor-minor",
@@ -4366,6 +4374,7 @@
         "wp-coat-of-arms-russia",
         "wp-coat-of-arms-ukraine",
         "wp-coatit",
+        "wp-coban",
         "wp-cobh",
         "wp-coca-cola",
         "wp-cocoa-bean",
@@ -4499,6 +4508,8 @@
         "wp-couscous",
         "wp-covid-19-pandemic",
         "wp-coxcatlan-cave",
+        "wp-coyolxauhqui",
+        "wp-coyolxauhqui-stone",
         "wp-cradle-of-civilization",
         "wp-crawford-long",
         "wp-crc",
@@ -4667,6 +4678,7 @@
         "wp-derek-walcott",
         "wp-derg",
         "wp-deriba-caldera",
+        "wp-descent-of-inanna",
         "wp-devin-castle",
         "wp-devonian",
         "wp-dhaka",
@@ -4768,6 +4780,7 @@
         "wp-duchy-of-warsaw",
         "wp-duenos-inscription",
         "wp-dufuna-canoe",
+        "wp-duhok",
         "wp-dujiangyan",
         "wp-duke-kahanamoku",
         "wp-dunadd",
@@ -5036,6 +5049,7 @@
         "wp-es-strassera",
         "wp-esa",
         "wp-esagil-kin-apli",
+        "wp-esagila",
         "wp-eskaleut-languages",
         "wp-essouk",
         "wp-estadio-centenario",
@@ -5175,6 +5189,7 @@
         "wp-first-vienna-award",
         "wp-firuz-shah-tughlaq",
         "wp-fishamble-street",
+        "wp-five-suns",
         "wp-flag-albania",
         "wp-flag-algeria",
         "wp-flag-angola",
@@ -5506,6 +5521,7 @@
         "wp-geography-of-niue",
         "wp-georg-friedrich-grotefend",
         "wp-george-cross-malta",
+        "wp-george-smith-assyriologist",
         "wp-george-washingtons-teeth",
         "wp-georges-lemaitre",
         "wp-georgetown-guyana",
@@ -6196,11 +6212,14 @@
         "wp-huia",
         "wp-huining-prefecture",
         "wp-huis-ten-bosch",
+        "wp-huitzilopochtli",
         "wp-hula",
         "wp-huldrych-zwingli",
         "wp-hulegu-khan",
+        "wp-human-sacrifice-aztec",
         "wp-human-zoo",
         "wp-humanity-declaration",
+        "wp-humbaba",
         "wp-humboldt",
         "wp-hunchun",
         "wp-hund-khyber-pakhtunkhwa",
@@ -6266,6 +6285,7 @@
         "wp-inabanga",
         "wp-inagua",
         "wp-inanda",
+        "wp-inanna",
         "wp-inauguration-of-the-commonwealth",
         "wp-inca-civil-war",
         "wp-inca-empire",
@@ -6683,6 +6703,7 @@
         "wp-ketikoti",
         "wp-ketou",
         "wp-keumalahayati",
+        "wp-kha-b-nisan",
         "wp-khadga-dynasty",
         "wp-khafajah",
         "wp-khajuraho-group-of-monuments",
@@ -7432,6 +7453,8 @@
         "wp-may-1958-crisis",
         "wp-may-fourth-movement",
         "wp-may-revolution",
+        "wp-maya-hero-twins",
+        "wp-maya-religion",
         "wp-maya-script",
         "wp-mayapan",
         "wp-maykop-culture",
@@ -7500,6 +7523,7 @@
         "wp-micaela-bastidas",
         "wp-michif-language",
         "wp-mick-leahy-explorer",
+        "wp-mictlantecuhtli",
         "wp-middle-awash",
         "wp-middle-kingdom-egypt",
         "wp-middle-kingdom-of-egypt",
@@ -7555,6 +7579,7 @@
         "wp-moldova",
         "wp-mombasa",
         "wp-momofuku-ando",
+        "wp-momostenango",
         "wp-mon-emblem",
         "wp-mona-lisa",
         "wp-monaco",
@@ -7585,6 +7610,7 @@
         "wp-montevideo",
         "wp-montreal",
         "wp-montreal-protocol",
+        "wp-moon-rabbit",
         "wp-moonlight-sonata",
         "wp-moons-of-mars",
         "wp-moore-town-jamaica",
@@ -7630,6 +7656,7 @@
         "wp-mount-st-helens",
         "wp-mount-takachiho",
         "wp-mount-tarawera",
+        "wp-mount-tlaloc",
         "wp-mount-vesuvius",
         "wp-mount-washington-hotel",
         "wp-mouride-order",
@@ -7655,6 +7682,7 @@
         "wp-mujibnagar",
         "wp-mukden-incident",
         "wp-mukden-palace",
+        "wp-mul-apin",
         "wp-mulago-hospital",
         "wp-mulamadhyamakakarika",
         "wp-mulavarman",
@@ -7715,6 +7743,7 @@
         "wp-nagoya",
         "wp-nagoya-castle",
         "wp-nahal-hemar",
+        "wp-nahuas",
         "wp-nahuatl",
         "wp-naigani",
         "wp-nain-singh-rawat",
@@ -7730,6 +7759,7 @@
         "wp-nan-madol",
         "wp-nana-asmau",
         "wp-nana-benz",
+        "wp-nanahuatzin",
         "wp-nanchoc-district",
         "wp-nanda-empire",
         "wp-nanjing",
@@ -8519,6 +8549,7 @@
         "wp-queen-seondeok-of-silla",
         "wp-queens-medical-center",
         "wp-queensland",
+        "wp-quetzalcoatl",
         "wp-quidi-vidi-lake",
         "wp-quilotoa",
         "wp-quintette-du-hot-club-de-france",
@@ -8526,6 +8557,7 @@
         "wp-quirigua",
         "wp-quito",
         "wp-quito-revolution",
+        "wp-qumarkaj",
         "wp-qumran-caves",
         "wp-quseir-amra",
         "wp-qustul",
@@ -8856,6 +8888,7 @@
         "wp-san-luis-potosi-city",
         "wp-san-marcos",
         "wp-san-marino",
+        "wp-san-pedro-carcha",
         "wp-san-salvador",
         "wp-san-salvador-island",
         "wp-sanaa-manuscript",
@@ -8871,6 +8904,7 @@
         "wp-sanskrit-epigraphy",
         "wp-santa-ana-la-florida",
         "wp-santa-cruz-california",
+        "wp-santa-cruz-del-quiche",
         "wp-santa-cruz-massacre",
         "wp-santa-fe-new-mexico",
         "wp-santal-rebellion",
@@ -8989,6 +9023,7 @@
         "wp-seventeenth-dynasty-of-egypt",
         "wp-seveso-disaster",
         "wp-sewing-machine",
+        "wp-sexagesimal",
         "wp-seychelles",
         "wp-seydou-keita-fotograf",
         "wp-shaanxi",
@@ -9142,6 +9177,7 @@
         "wp-sinosauropteryx",
         "wp-sintashta",
         "wp-sintashta-culture",
+        "wp-sippar",
         "wp-sir-alexander-mackenzie-provincial-park",
         "wp-sirhind",
         "wp-sirimavo-bandaranaike",
@@ -9815,6 +9851,7 @@
         "wp-te-kooti-war",
         "wp-te-puea-herangi",
         "wp-te-rangikaheke",
+        "wp-tecciztecatl",
         "wp-technion",
         "wp-tegucigalpa",
         "wp-tehran",
@@ -9865,6 +9902,7 @@
         "wp-tetzcoco",
         "wp-tevfik-esenc",
         "wp-texas-declaration",
+        "wp-tezcatlipoca",
         "wp-thaba-bosiu",
         "wp-thailand",
         "wp-thanesar",
@@ -9986,6 +10024,7 @@
         "wp-tiwi-islands",
         "wp-tiwi-language",
         "wp-tlacopan",
+        "wp-tlaloc",
         "wp-tlatelolco-altepetl",
         "wp-tlaxcala-city",
         "wp-tlaxcala-nahua",
@@ -10174,6 +10213,7 @@
         "wp-tyrannosaurus",
         "wp-tyumen",
         "wp-tzintzuntzan-site",
+        "wp-tzolkin",
         "wp-u-bein-bridge",
         "wp-uan-muhuggiag",
         "wp-uaxaclajuun",
@@ -10419,6 +10459,7 @@
         "wp-voting-rights-nigeria",
         "wp-voyager-2",
         "wp-vucedol-culture",
+        "wp-vucub-caquix",
         "wp-vuoksi",
         "wp-w-arthur-lewis",
         "wp-wabash-indiana",
@@ -10602,6 +10643,7 @@
         "wp-xianyang",
         "wp-xiaogang-anhui",
         "wp-xiaohe-cemetery",
+        "wp-xibalba",
         "wp-xichang-satellite-launch-center",
         "wp-xin-dynasty",
         "wp-xingu-indigenous-park",
@@ -10726,6 +10768,7 @@
         "wp-zitkala-sa",
         "wp-ziyadid-dynasty",
         "wp-znojmo",
+        "wp-zodiac",
         "wp-zu-chongzhi",
         "wp-zubarah",
         "wp-zuiderzee",
@@ -13962,12 +14005,14 @@
         "gutenberg-african-farm",
         "gutenberg-anderson-younger-edda",
         "gutenberg-bellows-poetic-edda",
+        "gutenberg-brinton-hero-myths",
         "gutenberg-budge-legends-of-the-gods",
         "gutenberg-christine-de-pisan-1",
         "gutenberg-emerson-pele-hiiaka",
         "gutenberg-griffith-ramayan",
         "gutenberg-jane-eyre",
         "gutenberg-julian-revelations",
+        "gutenberg-spence-mexico-peru",
         "gutenberg-westervelt-maui",
         "hellquist-bjorn",
         "herodotos-historier-bok-8",
@@ -15940,13 +15985,19 @@
       "sourceIds": [
         "snl-abo",
         "snl-alta-ristningene",
+        "snl-atrahasis",
+        "snl-aztek",
         "snl-bryggen-i-bergen",
         "snl-codex-regius",
+        "snl-enki",
+        "snl-enlil",
         "snl-estlands-historie",
         "snl-eyjafjallajokull",
         "snl-finlands-historie",
+        "snl-gilgamesh",
         "snl-herakles",
         "snl-hinduisme",
+        "snl-inanna",
         "snl-ingolv-arnesson",
         "snl-islands-historie",
         "snl-islands-samtidshistorie",
@@ -15954,11 +16005,13 @@
         "snl-laki",
         "snl-latvias-historie",
         "snl-litauens-historie",
+        "snl-marduk",
         "snl-new-zealand",
         "snl-new-zealands-befolkning",
         "snl-new-zealands-historie",
         "snl-new-zealands-politiske-system",
         "snl-osebergfunnet",
+        "snl-quetzalcoatl",
         "snl-rama",
         "snl-ramayana",
         "snl-sameting",
@@ -16211,6 +16264,12 @@
       ]
     },
     {
+      "license": "© AGN (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "agn-popol-vuh"
+      ]
+    },
+    {
       "license": "© ANU Press (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "anu-press-roars-from-the-mountain-1"
@@ -16247,6 +16306,12 @@
       ]
     },
     {
+      "license": "© Allen J. Christenson (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "mesoweb-christenson-popol-vuh"
+      ]
+    },
+    {
       "license": "© Antiquity Publications (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "chirikure-2013-stora-zimbabwe"
@@ -16257,6 +16322,12 @@
       "sourceIds": [
         "archaeology-bamiyan-2011",
         "archaeology-indus-1999"
+      ]
+    },
+    {
+      "license": "© Archaeology Magazine (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "archaeology-san-bartolo-2021"
       ]
     },
     {
@@ -16326,6 +16397,8 @@
     {
       "license": "© ETCSL, University of Oxford (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "etcsl-enki-nibru",
+        "etcsl-inana-descent",
         "etcsl-ninkasi"
       ]
     },
@@ -16644,6 +16717,7 @@
     {
       "license": "© Livius.org (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "livius-akitu",
         "livius-leptis-magna-circus",
         "livius-rhodes"
       ]
@@ -16772,6 +16846,12 @@
       ]
     },
     {
+      "license": "© Newberry Library (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "newberry-popol-vuh"
+      ]
+    },
+    {
       "license": "© Nissin Foods (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "nissin-history"
@@ -16877,6 +16957,12 @@
       "sourceIds": [
         "rubin-erdeni-juu",
         "rubin-taktsang"
+      ]
+    },
+    {
+      "license": "© Rudaw (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "rudaw-akitu-2019"
       ]
     },
     {

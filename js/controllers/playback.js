@@ -533,7 +533,7 @@ export function createPlayback(app) {
   // Med valet "Fortsätt själv" (på som standard, #578) räknas pausen ned och uppspelningen fortsätter av sig själv.
   ff.onNew = () => {
     const on = state.focus ? layers.pause.focusFunfacts : layers.pause.funfacts;
-    if (timeline.playing && on && !ff.minimized && !finishing) {
+    if (timeline.playing && on && !ff.minimized && ff.autoClosed !== 'amne' && !finishing) {
       const auto = !!layers.pause.ffAuto;
       const secs = auto ? readingSeconds(ff.announcement()) : 0;
       const tail = auto ? ` ${ui('play.autoIn', { secs })}` : '';
