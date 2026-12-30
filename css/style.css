@@ -6773,6 +6773,15 @@ body.sprak-scen :is(.prova-medaljer, #prova-medaljer) { display: none !important
   .slagvy .animation-norr { left: calc(312px + env(safe-area-inset-left)); bottom: 8px; }
 }
 @media print { .animation-ruta, #animation-etiketter { display: none; } }
+/* Tryckytor (#5447, Smått): kreditlänken under bilden och "Tillbaka till {år}" i Följ-raden. Utseendet är detsamma, ytan ligger i ::after */
+@media (max-width: 760px), (pointer: coarse) {
+  .detail .fig-credit a { position: relative; }
+  .detail .fig-credit a::after { content: ""; position: absolute; inset: -13px -4px; }
+}
+@media (min-width: 761px) and (max-height: 480px) {
+  .focus-moved .link-btn { min-height: 44px; }
+}
+
 /* Låg liggande skärm (#5447): rutan är bred och låg längst ned, så att den varken täcker det stora årtalet eller klotets mitt, och märkningen
    Illustration står på samma rad som knapparna. Spela under rutan döljs så länge: animationen har egna knappar. */
 @media (max-height: 500px) and (orientation: landscape) and (min-width: 761px) {
