@@ -120,6 +120,11 @@
           "id": "mesopotamisk",
           "namn": { "sv": "Mesopotamisk mytologi", "en": "Mesopotamian mythology", "de": "Mesopotamische Mythologie", "es": "Mitología mesopotámica", "fr": "Mythologie mésopotamienne" },
           "tur": "gilgamesh-inanna-och-marduk"
+        },
+        {
+          "id": "keltisk",
+          "namn": { "sv": "Keltisk mytologi", "en": "Celtic mythology", "de": "Keltische Mythologie", "es": "Mitología celta", "fr": "Mythologie celtique" },
+          "tur": "lugh-cu-chulainn-och-branwen"
         }
       ]
     },
