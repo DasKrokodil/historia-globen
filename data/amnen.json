@@ -120,6 +120,11 @@
           "id": "mesopotamisk",
           "namn": { "sv": "Mesopotamisk mytologi", "en": "Mesopotamian mythology", "de": "Mesopotamische Mythologie", "es": "Mitología mesopotámica", "fr": "Mythologie mésopotamienne" },
           "tur": "gilgamesh-inanna-och-marduk"
+        },
+        {
+          "id": "yoruba",
+          "namn": { "sv": "Yorubas mytologi", "en": "Yoruba mythology", "de": "Mythologie der Yoruba", "es": "Mitología yoruba", "fr": "Mythologie yoruba" },
+          "tur": "shango-oya-och-osun"
         }
       ]
     },
