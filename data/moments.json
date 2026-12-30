@@ -3655,30 +3655,42 @@
         "fn-obokata-mauretanien-2023",
         "snl-mauritanias-historie",
         "hansard-1942-abolition-of-slavery",
-        "snl-slaveri"
+        "snl-slaveri",
+        "scb-svenskt-slaveri",
+        "wp-danish-west-indies",
+        "ctt-abolicao-escravatura-1869",
+        "wp-slavery-in-zanzibar",
+        "wp-slavery-in-nepal",
+        "wp-slavery-in-saudi-arabia"
       ],
       "events": [
         "slaveriet-avskaffas-1793",
         "mexiko-bekraftar-slaveriets-avskaffande-1829",
         "slaveriet-avskaffas-i-brittiska-imperiet-1834",
         "tunisien-avskaffar-slaveriet-1846",
+        "slaveriet-upphor-pa-saint-barthelemy-1847",
         "slaveriet-avskaffas-1848",
+        "slaveriet-avskaffas-i-danska-vastindien-1848",
         "romernas-slaveri-avskaffas-1856",
         "slaveriet-avskaffas-i-surinam-1863",
         "slaveriet-avskaffas-i-usa",
+        "portugal-avskaffar-slaveriet-1869",
         "slaveriet-avskaffas-pa-kuba-1886",
         "lei-aurea-1888",
+        "slaveriet-far-ingen-rattslig-status-i-zanzibar-1897",
         "siam-slutlag-mot-slaveriet-1905",
         "kina-avskaffar-slaveriet-1910",
+        "slaveriet-forbjuds-i-nepal-1924",
         "slaveriet-forbjuds-i-etiopien-1942",
+        "slaveriet-avskaffas-i-saudiarabien-1962",
         "mauretanien-avskaffar-slaveriet-1981"
       ],
       "caption": {
-        "sv": "Punkterna är ett urval av händelserna på Historia-globen, inte alla stater. Året är när ett förbud mot slaveriet började gälla. I London och Paris fattades besluten, men de gällde kolonierna, och den brittiska lagen undantog bland annat Ostindiska kompaniets områden. Frankrike beslutade 1802 att återinföra slaveriet. Förbuden kom ofta stegvis, så källorna räknar olika: Store norske leksikon anger 1804 för Haiti och 1980 för Mauretanien. Åren går olika fort.",
-        "en": "The dots are a selection of the events on Historia-globen, not every state. The year is when a ban on slavery took effect. The decisions were made in London and Paris but applied to the colonies, and the British act exempted the East India Company’s territories, among others. In 1802 France decided to restore slavery. Bans often came in stages, so sources count differently: Store norske leksikon gives 1804 for Haiti and 1980 for Mauritania. The years pass at varying speed.",
-        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen, nicht alle Staaten. Das Jahr nennt, wann ein Verbot der Sklaverei in Kraft trat. In London und Paris fielen die Beschlüsse, sie galten aber den Kolonien, und das britische Gesetz nahm unter anderem die Gebiete der Ostindien-Kompanie aus. 1802 beschloss Frankreich, die Sklaverei wieder einzuführen. Verbote kamen oft in Schritten, daher zählen Quellen verschieden: Store norske leksikon nennt 1804 für Haiti und 1980 für Mauretanien. Die Jahre vergehen verschieden schnell.",
-        "es": "Los puntos son una selección de los acontecimientos de Historia-globen, no todos los Estados. El año es cuando entró en vigor una prohibición de la esclavitud. En Londres y París se tomaron las decisiones, pero se aplicaban a las colonias, y la ley británica excluía, entre otros, los territorios de la Compañía de las Indias Orientales. En 1802 Francia decidió restablecer la esclavitud. Las prohibiciones llegaron a menudo por etapas y las fuentes difieren: Store norske leksikon da 1804 para Haití y 1980 para Mauritania. Los años pasan a distinta velocidad.",
-        "fr": "Les points sont une sélection des événements de Historia-globen, pas tous les États. L’année est celle où une interdiction de l’esclavage est entrée en vigueur. Les décisions ont été prises à Londres et à Paris, mais visaient les colonies, et la loi britannique excluait notamment les territoires de la Compagnie des Indes orientales. En 1802, la France décida de rétablir l’esclavage. Les interdictions sont souvent venues par étapes, et les sources divergent : Store norske leksikon donne 1804 pour Haïti et 1980 pour la Mauritanie. Les années défilent à vitesse variable."
+        "sv": "Punkterna är ett urval av händelserna på Historia-globen, inte alla stater. Året är när ett förbud mot slaveriet började gälla. I London och Paris fattades besluten, men de gällde kolonierna, och den brittiska lagen undantog bland annat Ostindiska kompaniets områden. Portugals dekret gällde alla dess områden, och i Zanzibar förlorade slaveriet sin rättsliga status. Frankrike beslutade 1802 att återinföra slaveriet. Förbuden kom ofta stegvis, så källorna räknar olika: Store norske leksikon anger 1804 för Haiti och 1980 för Mauretanien. Åren går olika fort.",
+        "en": "The dots are a selection of the events on Historia-globen, not every state. The year is when a ban on slavery took effect. The decisions were made in London and Paris but applied to the colonies, and the British act exempted the East India Company’s territories, among others. Portugal’s decree covered all its territories, and in Zanzibar slavery lost its legal status. In 1802 France decided to restore slavery. Bans often came in stages, so sources count differently: Store norske leksikon gives 1804 for Haiti and 1980 for Mauritania. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen, nicht alle Staaten. Das Jahr nennt, wann ein Verbot der Sklaverei in Kraft trat. In London und Paris fielen die Beschlüsse, sie galten aber den Kolonien, und das britische Gesetz nahm unter anderem die Gebiete der Ostindien-Kompanie aus. Portugals Dekret galt für alle seine Gebiete, und in Sansibar verlor die Sklaverei ihren rechtlichen Status. 1802 beschloss Frankreich, die Sklaverei wieder einzuführen. Verbote kamen oft in Schritten, daher zählen Quellen verschieden: Store norske leksikon nennt 1804 für Haiti und 1980 für Mauretanien. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de los acontecimientos de Historia-globen, no todos los Estados. El año es cuando entró en vigor una prohibición de la esclavitud. En Londres y París se tomaron las decisiones, pero se aplicaban a las colonias, y la ley británica excluía, entre otros, los territorios de la Compañía de las Indias Orientales. El decreto portugués abarcaba todos sus territorios, y en Zanzíbar la esclavitud perdió su estatus legal. En 1802 Francia decidió restablecer la esclavitud. Las prohibiciones llegaron a menudo por etapas y las fuentes difieren: Store norske leksikon da 1804 para Haití y 1980 para Mauritania. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection des événements de Historia-globen, pas tous les États. L’année est celle où une interdiction de l’esclavage est entrée en vigueur. Les décisions ont été prises à Londres et à Paris, mais visaient les colonies, et la loi britannique excluait notamment les territoires de la Compagnie des Indes orientales. Le décret portugais visait tous ses territoires, et à Zanzibar l’esclavage perdit son statut légal. En 1802, la France décida de rétablir l’esclavage. Les interdictions sont souvent venues par étapes, et les sources divergent : Store norske leksikon donne 1804 pour Haïti et 1980 pour la Mauritanie. Les années défilent à vitesse variable."
       },
       "steps": [
         {
@@ -3692,7 +3704,7 @@
           }
         },
         {
-          "at": 3900,
+          "at": 3100,
           "text": {
             "sv": "1834: brittisk lag gäller, men många är ofria till 1838–1840. Bara ägarna får ersättning.",
             "en": "1834: British law applies, but many stay unfree until 1838–1840. Only owners are paid.",
@@ -3702,7 +3714,17 @@
           }
         },
         {
-          "at": 8400,
+          "at": 6500,
+          "text": {
+            "sv": "1847–1848 avskaffas slaveriet i svenska, franska och danska kolonier.",
+            "en": "1847–1848: slavery is abolished in Swedish, French and Danish colonies.",
+            "de": "1847–1848: Abschaffung in schwedischen, französischen und dänischen Kolonien.",
+            "es": "1847-1848: se abole en colonias suecas, francesas y danesas.",
+            "fr": "1847-1848 : abolition dans des colonies suédoises, françaises et danoises."
+          }
+        },
+        {
+          "at": 9800,
           "text": {
             "sv": "1855–1856 blir de sista förslavade romerna fria. Surinam: förbud 1863, full frihet 1873.",
             "en": "1855–1856: the last enslaved Roma are freed. Suriname: ban in 1863, full freedom in 1873.",
@@ -3712,7 +3734,7 @@
           }
         },
         {
-          "at": 12900,
+          "at": 14200,
           "text": {
             "sv": "Kuba: lag 1880, men ofrihet kvar till 1886. Brasilien förbjuder slaveriet 1888.",
             "en": "Cuba: a law in 1880, but unfreedom lasts until 1886. Brazil bans slavery in 1888.",
@@ -3722,17 +3744,17 @@
           }
         },
         {
-          "at": 17400,
+          "at": 18600,
           "text": {
-            "sv": "Kinas förbud 1910 möter motstånd. Etiopien förbjuder slaveriet 1942 och Mauretanien 1981.",
-            "en": "China’s ban of 1910 meets resistance. Ethiopia bans slavery in 1942 and Mauritania in 1981.",
-            "de": "Chinas Verbot von 1910 stößt auf Widerstand. Äthiopien folgt 1942, Mauretanien 1981.",
-            "es": "China prohíbe la esclavitud en 1910, con resistencia. Etiopía, en 1942, y Mauritania, en 1981.",
-            "fr": "L’interdiction chinoise de 1910 rencontre des résistances. Éthiopie : 1942, Mauritanie : 1981."
+            "sv": "Kinas förbud 1910 möter motstånd. Nepal förbjuder slaveriet 1924, Etiopien 1942, Saudiarabien 1962 och Mauretanien 1981.",
+            "en": "China’s ban of 1910 meets resistance. Nepal bans slavery in 1924, Ethiopia in 1942, Saudi Arabia in 1962 and Mauritania in 1981.",
+            "de": "Chinas Verbot von 1910 stößt auf Widerstand. Nepal folgt 1924, Äthiopien 1942, Saudi-Arabien 1962, Mauretanien 1981.",
+            "es": "China prohíbe la esclavitud en 1910, con resistencia. Nepal, en 1924; Etiopía, en 1942; Arabia Saudí, en 1962; Mauritania, en 1981.",
+            "fr": "L’interdiction chinoise de 1910 rencontre des résistances. Népal : 1924, Éthiopie : 1942, Arabie saoudite : 1962, Mauritanie : 1981."
           }
         },
         {
-          "at": 22300,
+          "at": 23900,
           "text": {
             "sv": "Förbud och verklig frihet föll inte alltid samman. I Mauretanien blev slaveri ett brott i lagen först 2007, och slaveri finns kvar i världen.",
             "en": "A ban did not always mean real freedom. In Mauritania slavery became a crime in law only in 2007, and slavery still exists in the world.",
@@ -3748,7 +3770,7 @@
       "event": "brasiliens-sjalvstandighet",
       "type": "animation",
       "scene": "serie",
-      "duration": 29000,
+      "duration": 30000,
       "replay": true,
       "review": "source-checked",
       "sources": [
@@ -3769,17 +3791,23 @@
         "wp-chilean-declaration-of-independence",
         "wp-declaration-of-independence-of-the-mexican-empire",
         "wp-bolivian-declaration-of-independence",
-        "wp-thirty-three-orientals"
+        "wp-thirty-three-orientals",
+        "wp-colombian-declaration-of-independence",
+        "wp-free-province-of-guayaquil",
+        "wp-act-of-independence-of-central-america"
       ],
       "events": [
         "haitis-sjalvstandighet",
+        "bogota-julirorelsen-1810",
         "paraguays-sjalvstandighet-1811",
         "venezuelas-sjalvstandighetsforklaring-1811",
         "argentinas-sjalvstandighet-1816",
         "chiles-sjalvstandighetsforklaring-1818",
+        "guayaquil-sjalvstandighet-1820",
         "trujillo-forklarar-sig-sjalvstandigt-1820",
         "sjalvstandigheten-utropas-i-lima-1821",
         "freden-i-cordoba-1821",
+        "centralamerikas-sjalvstandighetsakt-1821",
         "mexikos-sjalvstandighetsforklaring-1821",
         "brasiliens-sjalvstandighet",
         "bolivias-sjalvstandighetsforklaring-1825",
@@ -3787,11 +3815,11 @@
         "ropet-i-yara-1868"
       ],
       "caption": {
-        "sv": "Punkterna är ett urval av händelserna på Historia-globen; bland andra Colombia och Centralamerika saknas. Året är när ett område förklarades självständigt från en kolonialmakt, inte när det blev fritt i praktiken. Källorna skiljer sig om Paraguay: 1811 eller, formellt, 1842. För Mexiko visas både fördraget i Córdoba (24 augusti 1821) och självständighetsförklaringen i Mexico City (28 september 1821); upprorsmän hade förklarat landet självständigt redan 1813. Venezuela hörde sedan till Colombia fram till 1830. Åren går olika fort.",
-        "en": "The dots are a selection of the events on Historia-globen; Colombia and Central America are among those missing. The year is when an area was declared independent from a colonial power, not when it became free in practice. Sources differ on Paraguay: 1811 or, formally, 1842. For Mexico both the Treaty of Córdoba (24 August 1821) and the declaration of independence in Mexico City (28 September 1821) are shown; rebels had declared independence as early as 1813. Venezuela was later part of Colombia until 1830. The years pass at varying speed.",
-        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen; unter anderem fehlen Kolumbien und Mittelamerika. Das Jahr nennt, wann ein Gebiet für unabhängig von einer Kolonialmacht erklärt wurde, nicht wann es tatsächlich frei war. Zu Paraguay weichen die Quellen ab: 1811 oder, förmlich, 1842. Für Mexiko sind sowohl der Vertrag von Córdoba (24. August 1821) als auch die Unabhängigkeitserklärung in Mexiko-Stadt (28. September 1821) gezeigt; Aufständische hatten die Unabhängigkeit schon 1813 erklärt. Venezuela gehörte danach bis 1830 zu Kolumbien. Die Jahre vergehen verschieden schnell.",
-        "es": "Los puntos son una selección de los acontecimientos de Historia-globen; faltan, entre otros, Colombia y Centroamérica. El año es cuando un territorio fue declarado independiente de una potencia colonial, no cuando fue libre en la práctica. Las fuentes difieren sobre Paraguay: 1811 o, formalmente, 1842. Para México se muestran tanto el Tratado de Córdoba (24 de agosto de 1821) como la declaración de independencia en Ciudad de México (28 de septiembre de 1821); los insurgentes ya habían declarado la independencia en 1813. Venezuela perteneció después a Colombia hasta 1830. Los años pasan a distinta velocidad.",
-        "fr": "Les points sont une sélection des événements de Historia-globen ; il manque entre autres la Colombie et l’Amérique centrale. L’année est celle où un territoire a été déclaré indépendant d’une puissance coloniale, pas celle où il est devenu libre en pratique. Les sources divergent sur le Paraguay : 1811 ou, officiellement, 1842. Pour le Mexique, on montre à la fois le traité de Córdoba (24 août 1821) et la déclaration d’indépendance à Mexico (28 septembre 1821) ; des insurgés avaient déclaré l’indépendance dès 1813. Le Venezuela a ensuite fait partie de la Colombie jusqu’en 1830. Les années défilent à vitesse variable."
+        "sv": "Punkterna är ett urval av händelserna på Historia-globen; bland andra Dominikanska republiken saknas. Året är när ett område förklarades självständigt från en kolonialmakt, inte när det blev fritt i praktiken. Källorna skiljer sig om Paraguay: 1811 eller, formellt, 1842. För Mexiko visas både fördraget i Córdoba (24 augusti 1821) och självständighetsförklaringen i Mexico City (28 september 1821); upprorsmän hade förklarat landet självständigt redan 1813. Venezuela hörde sedan till Colombia fram till 1830. Åren går olika fort.",
+        "en": "The dots are a selection of the events on Historia-globen; the Dominican Republic, among others, is missing. The year is when an area was declared independent from a colonial power, not when it became free in practice. Sources differ on Paraguay: 1811 or, formally, 1842. For Mexico both the Treaty of Córdoba (24 August 1821) and the declaration of independence in Mexico City (28 September 1821) are shown; rebels had declared independence as early as 1813. Venezuela was later part of Colombia until 1830. The years pass at varying speed.",
+        "de": "Die Punkte sind eine Auswahl der Ereignisse auf Historia-globen; unter anderem fehlt die Dominikanische Republik. Das Jahr nennt, wann ein Gebiet für unabhängig von einer Kolonialmacht erklärt wurde, nicht wann es tatsächlich frei war. Zu Paraguay weichen die Quellen ab: 1811 oder, förmlich, 1842. Für Mexiko sind sowohl der Vertrag von Córdoba (24. August 1821) als auch die Unabhängigkeitserklärung in Mexiko-Stadt (28. September 1821) gezeigt; Aufständische hatten die Unabhängigkeit schon 1813 erklärt. Venezuela gehörte danach bis 1830 zu Kolumbien. Die Jahre vergehen verschieden schnell.",
+        "es": "Los puntos son una selección de los acontecimientos de Historia-globen; falta, entre otros, la República Dominicana. El año es cuando un territorio fue declarado independiente de una potencia colonial, no cuando fue libre en la práctica. Las fuentes difieren sobre Paraguay: 1811 o, formalmente, 1842. Para México se muestran tanto el Tratado de Córdoba (24 de agosto de 1821) como la declaración de independencia en Ciudad de México (28 de septiembre de 1821); los insurgentes ya habían declarado la independencia en 1813. Venezuela perteneció después a Colombia hasta 1830. Los años pasan a distinta velocidad.",
+        "fr": "Les points sont une sélection des événements de Historia-globen ; il manque entre autres la République dominicaine. L’année est celle où un territoire a été déclaré indépendant d’une puissance coloniale, pas celle où il est devenu libre en pratique. Les sources divergent sur le Paraguay : 1811 ou, officiellement, 1842. Pour le Mexique, on montre à la fois le traité de Córdoba (24 août 1821) et la déclaration d’indépendance à Mexico (28 septembre 1821) ; des insurgés avaient déclaré l’indépendance dès 1813. Le Venezuela a ensuite fait partie de la Colombie jusqu’en 1830. Les années défilent à vitesse variable."
       },
       "steps": [
         {
@@ -3805,17 +3833,17 @@
           }
         },
         {
-          "at": 4300,
+          "at": 3400,
           "text": {
-            "sv": "1811 bryter Paraguay och Venezuela med Spanien. I Venezuela fortsätter kriget.",
-            "en": "1811: Paraguay and Venezuela break with Spain. In Venezuela the war goes on.",
-            "de": "1811: Paraguay und Venezuela brechen mit Spanien. In Venezuela weiter Krieg.",
-            "es": "1811: Paraguay y Venezuela rompen con España. En Venezuela sigue la guerra.",
-            "fr": "1811 : le Paraguay et le Venezuela rompent avec l’Espagne. Guerre au Venezuela."
+            "sv": "1810–1811 bryter Bogotá, Paraguay och Venezuela med Spanien. I Venezuela fortsätter kriget.",
+            "en": "1810–1811: Bogotá, Paraguay and Venezuela break with Spain. In Venezuela the war goes on.",
+            "de": "1810–1811: Bogotá, Paraguay und Venezuela brechen mit Spanien. In Venezuela weiter Krieg.",
+            "es": "1810-1811: Bogotá, Paraguay y Venezuela rompen con España. En Venezuela sigue la guerra.",
+            "fr": "1810-1811 : Bogotá, le Paraguay et le Venezuela rompent avec l’Espagne. Guerre au Venezuela."
           }
         },
         {
-          "at": 7900,
+          "at": 8200,
           "text": {
             "sv": "Argentina förklarar sig självständigt 1816 och Chile 1818.",
             "en": "Argentina declares independence in 1816 and Chile in 1818.",
@@ -3825,27 +3853,27 @@
           }
         },
         {
-          "at": 9900,
+          "at": 10200,
           "text": {
-            "sv": "I Peru utropas självständigheten i Trujillo 1820 och i Lima 1821. Kriget avgörs 1824.",
-            "en": "In Peru, independence is proclaimed in Trujillo in 1820 and Lima in 1821. War is decided in 1824.",
-            "de": "In Peru wird die Unabhängigkeit 1820 in Trujillo und 1821 in Lima ausgerufen. Entscheidung: 1824.",
-            "es": "En Perú se proclama la independencia en Trujillo en 1820 y en Lima en 1821. La guerra se decide en 1824.",
-            "fr": "Au Pérou, l’indépendance est proclamée à Trujillo en 1820 et à Lima en 1821. Victoire décisive en 1824."
+            "sv": "Guayaquil bryter med Spanien 1820. I Peru utropas självständigheten i Trujillo 1820 och i Lima 1821. Kriget avgörs 1824.",
+            "en": "Guayaquil breaks with Spain in 1820. In Peru, independence is proclaimed in Trujillo in 1820 and Lima in 1821. War is decided in 1824.",
+            "de": "Guayaquil bricht 1820 mit Spanien. In Peru wird die Unabhängigkeit 1820 in Trujillo und 1821 in Lima ausgerufen. Entscheidung: 1824.",
+            "es": "Guayaquil rompe con España en 1820. En Perú se proclama la independencia en Trujillo en 1820 y en Lima en 1821. La guerra se decide en 1824.",
+            "fr": "Guayaquil rompt avec l’Espagne en 1820. Au Pérou, l’indépendance est proclamée à Trujillo en 1820 et à Lima en 1821. Victoire décisive en 1824."
           }
         },
         {
-          "at": 15100,
+          "at": 15500,
           "text": {
-            "sv": "I Mexiko utropas självständigheten i Mexico City i september 1821, en månad efter fördraget i Córdoba.",
-            "en": "In Mexico independence is proclaimed in Mexico City in September 1821, a month after the Treaty of Córdoba.",
-            "de": "In Mexiko wird die Unabhängigkeit im September 1821 in Mexiko-Stadt ausgerufen, einen Monat nach dem Vertrag von Córdoba.",
-            "es": "En México la independencia se proclama en Ciudad de México en septiembre de 1821, un mes después del Tratado de Córdoba.",
-            "fr": "Au Mexique, l’indépendance est proclamée à Mexico en septembre 1821, un mois après le traité de Córdoba."
+            "sv": "I september 1821 förklarar sig Centralamerika självständigt den 15 och Mexiko den 28, en månad efter fördraget i Córdoba.",
+            "en": "In September 1821 Central America declares independence on the 15th and Mexico on the 28th, a month after the Treaty of Córdoba.",
+            "de": "Im September 1821 erklären Mittelamerika am 15. und Mexiko am 28. die Unabhängigkeit, einen Monat nach dem Vertrag von Córdoba.",
+            "es": "En septiembre de 1821 declaran la independencia Centroamérica, el día 15, y México, el 28, un mes después del Tratado de Córdoba.",
+            "fr": "En septembre 1821, l’Amérique centrale se déclare indépendante le 15 et le Mexique le 28, un mois après le traité de Córdoba."
           }
         },
         {
-          "at": 16900,
+          "at": 18200,
           "text": {
             "sv": "1822 förklarar prins Pedro Brasilien självständigt från Portugal.",
             "en": "1822: Prince Pedro declares Brazil independent from Portugal.",
@@ -3855,7 +3883,7 @@
           }
         },
         {
-          "at": 18700,
+          "at": 20000,
           "text": {
             "sv": "1825 förklarar sig Bolivia och Uruguay självständiga.",
             "en": "In 1825 Bolivia and Uruguay declare themselves independent.",
@@ -3865,7 +3893,7 @@
           }
         },
         {
-          "at": 24000,
+          "at": 23000,
           "text": {
             "sv": "Kuba utropas som självständigt 1868, men förblir spanskt. På flera håll fortsatte krigen efter förklaringen. I Brasilien fanns slaveriet kvar till 1888.",
             "en": "Cuba is proclaimed independent in 1868 but remains Spanish. In several places war went on after the declaration. In Brazil slavery lasted until 1888.",
