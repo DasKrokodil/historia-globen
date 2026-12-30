@@ -7299,6 +7299,8 @@ body.prova-amnen .split-btn > #btn-panel { border-radius: 999px; }
 }
 
 /* UX-granskningen 2026-12-28 (#5283): Fortsätt i pausraden var 99 × 26 px; minst 44 px att trycka på i smal skärm. Nedräkningen får radbrytas i stället för att klippas. */
+/* Liggande telefon är bredare än 760 px men trycks med fingret: 44 px även där (#5283) */
+@media (pointer: coarse) and (max-height: 500px) { .pause-note .pause-go { min-height: 44px; padding-inline: 16px; } }
 @media (max-width: 760px) {
   .pause-note .pause-go { min-height: 44px; padding-inline: 16px; }
   .pause-countdown { white-space: normal; }

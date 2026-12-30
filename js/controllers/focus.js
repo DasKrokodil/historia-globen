@@ -236,6 +236,8 @@ export function createFocus(app) {
   // Tillbaka lämnar fokus och går till året man stod på, eftersom det ligger utanför spannet
   $('focus-moved-back').addEventListener('click', () => {
     const y = movedBack?.prevYear;
+    // Kortet för det man följde visar det gamla året (#5283): det stängs, som när ett tema avslutas
+    if (y != null) { app.store.setSelected(null); panel.setDetailOpen(false); }
     if (state.focus?.fore) { leaveFocus(y); return; } // en plats med platsrutan på: också kameran och vyn (#4767)
     endFocus(false);
     if (y != null) timeline.year = y;
