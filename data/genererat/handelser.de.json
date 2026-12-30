@@ -2463,6 +2463,7 @@
 "la-serena-grundas-1544":{"place":{"de":"La Serena, Coquimbo, Chile"},"title":{"de":"La Serena wird in Chile gegründet"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "inconfidencia-mineira-1789":{"place":{"de":"Ouro Preto (damals Vila Rica), Minas Gerais, Brasilien"},"title":{"de":"Die Verschwörung von Minas Gerais wird aufgedeckt"}},
 "port-of-spain-blir-huvudstad-1757":{"place":{"de":"Port of Spain, Trinidad und Tobago"},"title":{"de":"Port of Spain wird Hauptort von Trinidad"}},
+"queiros-nar-raroia-1606":{"place":{"de":"Raroia, Tuamotu-Inseln, Französisch-Polynesien"},"title":{"de":"Queirós erreicht das Atoll Raroia"}},
 "grundlagen-i-cadiz":{"place":{"de":"Cádiz, Spanien"},"title":{"de":"Die Verfassung von Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"de":"Lima"},"title":{"de":"Perus Unabhängigkeit wird ausgerufen"}},
 "forsta-opiumkriget":{"place":{"de":"Küste Chinas von der Perlflussmündung bis zum Jangtse (begann bei Kowloon, im heutigen Hongkong)"},"title":{"de":"Erster Opiumkrieg"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -3729,6 +3730,8 @@
 "forsta-indianapolis-500-1911":{"place":{"de":"Indianapolis Motor Speedway, Speedway, Indiana, USA"},"title":{"de":"Das erste Indianapolis 500"}},
 "gauguin-flyttar-till-hiva-oa-1901":{"place":{"de":"Atuona, Hiva Oa, Marquesas-Inseln, Französisch-Polynesien"},"title":{"de":"Gauguin auf Hiva Oa"}},
 "biblioteket-i-leuven-branns-1914":{"place":{"de":"Löwen, Belgien"},"title":{"de":"Die Universitätsbibliothek in Löwen wird niedergebrannt"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"slaget-om-kwajalein-1944":{"place":{"de":"Kwajalein-Atoll, Marshallinseln"},"title":{"de":"Die Schlacht um Kwajalein"}},
+"fosfatet-pa-makatea-1908":{"place":{"de":"Makatea, Tuamotu-Inseln, Französisch-Polynesien"},"title":{"de":"Der Phosphatabbau auf Makatea"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "kvinnor-rostar-1946":{"place":{"de":"Ganz Japan (Parlamentswahl im ganzen Land)"},"title":{"de":"Japanerinnen wählen zum ersten Mal"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "japans-konstitution-1947":{"place":{"de":"Ganz Japan (die Verfassung gilt für das ganze Land)"},"title":{"de":"Japans neue Verfassung tritt in Kraft"}},
 "snowy-mountains-scheme-bors":{"place":{"de":"Adaminaby, New South Wales (Arbeiten in den Snowy Mountains)"},"title":{"de":"Das Snowy Mountains Scheme beginnt"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -4222,6 +4225,8 @@
 "forsta-dakarrallyt-1979":{"place":{"de":"Dakar, Senegal"},"title":{"de":"Die erste Rallye Dakar erreicht das Ziel"}},
 "kampen-om-altaalven-1979":{"place":{"de":"Alta, Finnmark, Norwegen"},"title":{"de":"Der Kampf um den Alta-Fluss"}},
 "animationsfestivalen-i-annecy-1960":{"place":{"de":"Annecy, Frankreich"},"title":{"de":"Annecy bekommt ein Festival für Animationsfilme"}},
+"bikiniborna-flyttas-1946":{"place":{"de":"Bikini-Atoll, Marshallinseln"},"title":{"de":"Die Bikinianer werden umgesiedelt, die Bomben getestet"}},
+"kon-tiki-nar-raroia-1947":{"place":{"de":"Raroia, Tuamotu-Inseln, Französisch-Polynesien"},"title":{"de":"Die Kon-Tiki strandet auf Raroia"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "glasnost-i-sovjetunionen":{"place":{"de":"Sowjetunion (Moskau)"},"title":{"de":"Glasnost: Die Sowjetunion wird offener"},"note":{"title":{"de":"Geschichtsgebrauch in der Sowjetunion"}}},
@@ -4782,5 +4787,6 @@
 "lutande-tornet-oppnas-igen-2001":{"place":{"de":"Pisa, Italien"},"title":{"de":"Der Schiefe Turm von Pisa öffnet wieder"}},
 "rubinobservatoriets-forsta-bilder-2025":{"place":{"de":"Cerro Pachón, Coquimbo, Chile"},"title":{"de":"Das Rubin-Observatorium zeigt seine ersten Bilder"}},
 "dammbrottet-i-brumadinho-2019":{"place":{"de":"Brumadinho, Minas Gerais, Brasilien"},"title":{"de":"Der Bergwerksdamm in Brumadinho bricht"}},
-"kuppforsoket-i-port-of-spain-1990":{"place":{"de":"Port of Spain, Trinidad und Tobago"},"title":{"de":"Der Putschversuch in Trinidad und Tobago"}}
+"kuppforsoket-i-port-of-spain-1990":{"place":{"de":"Port of Spain, Trinidad und Tobago"},"title":{"de":"Der Putschversuch in Trinidad und Tobago"}},
+"bikiniatollen-blir-varldsarv-2010":{"place":{"de":"Bikini-Atoll, Marshallinseln"},"title":{"de":"Das Bikini-Atoll wird Welterbe"}}
 }}
