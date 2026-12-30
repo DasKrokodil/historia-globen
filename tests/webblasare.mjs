@@ -5621,6 +5621,55 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Väsen: ett finger som darrar lite på Herakles eller Tor öppnar kortet, ett drag öppnar inget (#5555)', async () => {
+    if (vp.width > 760) return; // fingertryck på telefonen
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-omrade-vasen', '1'); localStorage.setItem('hg-omrade-mytologi', '1'); } catch { /* utan lagring */ } });
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+      await tp.goto(`${BASE}?lang=sv&prova=vasen#y=-2599&c=45,20,1`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const cdp = await tctx.newCDPSession(tp), d = tp.locator('#prova-vasen');
+      const rora = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+      /** Figurens mitt i fönstrets koordinater, när den har byggts och inget ligger över den. */
+      const plats = async id => (await tp.waitForFunction(id => {
+        const c = document.getElementById('globe-canvas'), m = c.dataset.vasenPunkter?.split(' ').find(s => s.startsWith(`${id}:`));
+        if (!m) return null;
+        const [x, y] = m.split(':')[1].split(',').map(Number), r = c.getBoundingClientRect(), punkt = { x: x + r.left, y: y + r.top };
+        return document.elementFromPoint(punkt.x, punkt.y) === c ? punkt : null;
+      }, id, { timeout: T.load })).jsonValue();
+      const tryck = async (id, vag) => {
+        const { x, y } = await plats(id);
+        await rora('touchStart', x, y);
+        for (const [dx, dy] of vag) { await rora('touchMove', x + dx, y + dy); await tp.waitForTimeout(30); }
+        await rora('touchEnd');
+      };
+      const oppnas = async (id, namn) => {
+        await tryck(id, [[2, 1], [0, 0], [3, 2]]); // ett finger står aldrig helt stilla
+        await d.locator('article h3', { hasText: namn }).waitFor({ state: 'visible', timeout: T.step })
+          .catch(() => { throw new Error(`trycket på ${namn} öppnade inte kortet`); });
+      };
+      const stang = async () => {
+        await d.locator('[data-stang]').click();
+        await d.waitFor({ state: 'hidden', timeout: T.step });
+        await tp.waitForTimeout(400); // nästa tryck är inte ett dubbeltryck
+      };
+      await oppnas('herakles', 'Herakles');
+      // Tor trängs i Norden och visas först när man valt den: Alla väsen → Tor → Visa på globen
+      await d.locator('[data-alla]').click();
+      await d.locator('[data-id="tor"]').click();
+      await d.locator('[data-glob]').click();
+      await d.waitFor({ state: 'hidden', timeout: T.step });
+      await tp.waitForTimeout(1500); // flygningen dit
+      await oppnas('tor', 'Tor');
+      await stang();
+      await tryck('tor', [[20, 0], [40, 0]]);
+      await tp.waitForTimeout(500);
+      if (await d.isVisible()) throw new Error('ett drag över Tor öppnade kortet');
+      await cdp.detach();
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Väsen: grekisk och nordisk mytologi i korthet står först i Mytologi, går att rulla till, fälla ihop och stänga (#5485)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
@@ -8628,7 +8677,7 @@ async function run(browser, vp) {
   });
 
   // #1920: vanliga turer (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
-  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'popol-vuh-hjaltetvillingarna']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
+  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'popol-vuh-hjaltetvillingarna', 'den-femte-solen', 'gilgamesh-inanna-och-marduk', 'shango-oya-och-osun']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
     const turen = JSON.parse(fs.readFileSync(`data/turer/${turId}.json`, 'utf8'));
     const lp = await context.newPage();
     const errs = [];

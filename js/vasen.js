@@ -97,6 +97,7 @@ export async function createVasen(app) {
       stallPaMarken(p.mesh, p.skugga, { plats: p.plats, mot: kamera.clone().sub(p.plats).normalize(), skarmUpp, bredd, hojd: 1, vrid: VRID });
     }
     globe.canvas.dataset.vasen = tagna.length; // för webbläsarprovet
+    globe.canvas.dataset.vasenPunkter = rutor().map(r => `${r.p.b.id}:${((r.fot.x + r.topp.x) / 2).toFixed(0)},${((r.fot.y + r.topp.y) / 2).toFixed(0)}`).join(' '); // var figurerna står
     globe.canvas.dataset.turfigur = turfigur;
     const ruta = turfigur ? rutor().find(o => o.p === iSteget) : null; // figurens ruta på skärmen: vänster, överkant, höger, underkant
     globe.canvas.dataset.turruta = ruta ? [ruta.x - ruta.b / 2, ruta.y - ruta.h, ruta.x + ruta.b / 2, ruta.y].map(Math.round).join() : '';
