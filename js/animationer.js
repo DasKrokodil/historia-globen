@@ -412,6 +412,7 @@ export async function createAnimationer(app) {
     if (timeline.playing) timeline.pause();
     const forraVy = nu?.forraVy ?? globe.view, forstaGang = ruta.hidden, fokusIKort = kortknapp() === document.activeElement;
     stada();
+    globe.setVanligKamY(true); // före fran och scenen: båda läser kamerans läge (#5497)
     nu = { post, grupp: new THREE.Group(), lappar: [], matt: 1, start: performance.now(), fran: globe.view, forraVy, ar: timeline.year, zoom: globe.zoom };
     globe.group.add(nu.grupp);
     const arg = { globe, grupp: nu.grupp, post, data, farg, etikett, smal: () => smalt.matches, fri: () => nu?.fri, friKarta, slagvy, liggande: () => liggande.matches };
@@ -519,6 +520,7 @@ export async function createAnimationer(app) {
       if (Math.abs(globe.zoom - nu.forraVy.zoom) > 1e-3) globe.setZoom(nu.forraVy.zoom); // också när besökaren har rört klotet: animationens zoom kan ligga utanför de vanliga gränserna (#4901)
       lamnaRam();
       stada();
+      globe.setVanligKamY(false);
       slack(false);
       ruta.hidden = true;
       $('app').classList.remove('animerar', 'utan-kort', 'slagvy');
