@@ -1728,6 +1728,7 @@
 "al-idrisis-varldsatlas-1154":{"place":{"es":"Palermo, Sicilia, Italia"},"title":{"es":"Al-Idrisi termina su atlas del mundo"}},
 "universitetet-i-cambridge-1209":{"place":{"es":"Cambridge, Inglaterra"},"title":{"es":"La Universidad de Cambridge nace de una disputa"}},
 "tornet-i-ely-rasar-1322":{"place":{"es":"Ely, Cambridgeshire, Inglaterra"},"title":{"es":"La torre de Ely se derrumba y se convierte en un octógono"}},
+"vagen-ara-metua-pa-rarotonga":{"place":{"es":"Rarotonga, islas Cook"},"title":{"es":"Un camino empedrado alrededor de Rarotonga"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "jokkmokks-marknad-1605":{"place":{"es":"Jokkmokk, Suecia"},"title":{"es":"Comienza el mercado de invierno de Jokkmokk"},"note":{"title":{"es":"Sobre el año"}}},
 "nasafjall-silvergruva-1635":{"place":{"es":"Nasafjäll, municipio de Arjeplog, Suecia"},"title":{"es":"La mina de plata de Nasafjäll está en funcionamiento"},"note":{"title":{"es":"Solo un artículo"}}},
 "boras-far-stadsprivilegier":{"place":{"es":"Borås, Västergötland, Suecia"},"title":{"es":"Borås recibe privilegios de ciudad"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -3129,6 +3130,7 @@
 "kongressen-i-laibach-1821":{"place":{"es":"Liubliana, Eslovenia"},"title":{"es":"Emperadores se reúnen en Laibach, la actual Liubliana"}},
 "jordbavningen-i-ljubljana-1895":{"place":{"es":"Janče, al este de Liubliana, Eslovenia"},"title":{"es":"El terremoto de Liubliana"}},
 "hughes-grundar-jozivka-1869":{"place":{"es":"Donetsk, Ucrania"},"title":{"es":"Un galés funda Donetsk"}},
+"papeiha-gar-i-land-pa-rarotonga-1823":{"place":{"es":"Rarotonga, islas Cook"},"title":{"es":"Papeiha, de Bora Bora, lleva el cristianismo a Rarotonga"}},
 "white-australia-politiken":{"place":{"es":"Toda Australia (legislación de inmigración)"},"title":{"es":"La política de la Australia Blanca: ley de 1901, desmantelada hacia 1973"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-far-rostratt-1902":{"place":{"es":"Toda Australia (ley federal)"},"title":{"es":"Las australianas logran el voto, pero los aborígenes quedan excluidos"}},
 "kiruna-grundas-1900":{"place":{"es":"Kiruna, Suecia"},"title":{"es":"Se funda Kiruna"},"note":{"title":{"es":"Sobre la fecha"}}},
@@ -3666,6 +3668,7 @@
 "orkanen-i-galveston-1900":{"place":{"es":"Galveston, Texas, EE. UU."},"title":{"es":"El huracán de Galveston"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "moderna-konstens-vecka-sao-paulo-1922":{"place":{"es":"Theatro Municipal, São Paulo, Brasil"},"title":{"es":"La Semana de Arte Moderno en São Paulo"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "podgoricaforsamlingen-1918":{"place":{"es":"Podgorica, Montenegro"},"title":{"es":"La Asamblea de Podgorica destrona al rey de Montenegro"}},
+"landstigningen-vid-cape-gloucester-1943":{"place":{"es":"Cabo Gloucester, Nueva Bretaña, Papúa Nueva Guinea"},"title":{"es":"La batalla por los aeródromos de cabo Gloucester"}},
 "kvinnor-rostar-1946":{"place":{"es":"Todo Japón (elecciones a la Dieta en todo el país)"},"title":{"es":"Las japonesas votan por primera vez"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "japans-konstitution-1947":{"place":{"es":"Todo Japón (la constitución rige en todo el país)"},"title":{"es":"Entra en vigor la nueva constitución de Japón"}},
 "snowy-mountains-scheme-bors":{"place":{"es":"Adaminaby, Nueva Gales del Sur (obras en las Snowy Mountains)"},"title":{"es":"Comienza el Snowy Mountains Scheme"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -4148,6 +4151,8 @@
 "quito-blir-varldsarv-1978":{"place":{"es":"Quito, Ecuador"},"title":{"es":"Quito, uno de los primeros sitios del Patrimonio Mundial"}},
 "mordet-pa-john-f-kennedy-1963":{"place":{"es":"Dealey Plaza, Dallas, Texas, EE. UU."},"title":{"es":"El asesinato de John F. Kennedy"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "sittstrejken-i-greensboro-1960":{"place":{"es":"Greensboro, Carolina del Norte, EE. UU."},"title":{"es":"Las sentadas de Greensboro"}},
+"oljepalmen-kommer-till-hoskins-1967":{"place":{"es":"Mosa, cerca de Kimbe, Nueva Bretaña, Papúa Nueva Guinea"},"title":{"es":"La palma de aceite se extiende por Nueva Bretaña"}},
+"honiara-blir-huvudstad-1952":{"place":{"es":"Honiara, islas Salomón"},"title":{"es":"Honiara se convierte en la capital de las islas Salomón"}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"es":"Cusco y Machu Picchu, región del Cusco"},"title":{"es":"Cusco y Machu Picchu son declarados Patrimonio Mundial"}},
 "uluru-aterlamnas-1985":{"place":{"es":"Uluru–Kata Tjuta, Territorio del Norte"},"title":{"es":"Uluru se devuelve a los anangu"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "glasnost-i-sovjetunionen":{"place":{"es":"Unión Soviética (Moscú)"},"title":{"es":"Glásnost: la Unión Soviética se vuelve más abierta"},"note":{"title":{"es":"Uso de la historia en la Unión Soviética"}}},
@@ -4698,5 +4703,8 @@
 "levuka-blir-varldsarv-2013":{"place":{"es":"Levuka, Fiyi"},"title":{"es":"La ciudad portuaria de Levuka es declarada Patrimonio Mundial"}},
 "forsta-rugby-vm-1987":{"place":{"es":"Eden Park, Auckland, Nueva Zelanda"},"title":{"es":"La primera Copa Mundial de Rugby"}},
 "olympiska-spelen-i-atlanta-1996":{"place":{"es":"Atlanta, Georgia, EE. UU."},"title":{"es":"Los Juegos Olímpicos de Atlanta"}},
-"donbas-arena-oppnar-2009":{"place":{"es":"Donetsk, Ucrania"},"title":{"es":"Se inaugura el Donbass Arena de Donetsk"}}
+"donbas-arena-oppnar-2009":{"place":{"es":"Donetsk, Ucrania"},"title":{"es":"Se inaugura el Donbass Arena de Donetsk"}},
+"kanoterna-samlas-pa-rarotonga-1992":{"place":{"es":"Laguna de Muri, Rarotonga, islas Cook"},"title":{"es":"Las canoas del Pacífico se reúnen en Rarotonga"}},
+"ramsi-kommer-till-salomonoarna-2003":{"place":{"es":"Honiara, islas Salomón"},"title":{"es":"Los países vecinos ayudan a las islas Salomón a lograr la paz"}},
+"stillahavsspelen-i-honiara-2023":{"place":{"es":"Honiara, islas Salomón"},"title":{"es":"Los Juegos del Pacífico en Honiara"}}
 }}
