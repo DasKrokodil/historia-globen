@@ -393,7 +393,7 @@ export function createFigurer(app, { bara = null } = {}) {
     info.hidden = folj.hidden = !skepp.length;
     if (!skepp.length && foljer) sattFolj(false);
     visaResa();
-    globe.canvas.dataset.figurer = String(skepp.length);
+    globe.canvas.dataset.skepp = String(skepp.length); // för proven; animationerna har data-figurer för sina figurers lägen (#5497)
   }
 
   /** En puls där en sjöetapp just har blivit klar, när tiden går framåt i små steg (inte vid tidshopp). */
