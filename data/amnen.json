@@ -90,6 +90,11 @@
           "id": "egyptisk",
           "namn": { "sv": "Egyptisk mytologi", "en": "Egyptian mythology", "de": "Ägyptische Mythologie", "es": "Mitología egipcia", "fr": "Mythologie égyptienne" },
           "tur": "osiris-isis-och-horus"
+        },
+        {
+          "id": "hinduisk",
+          "namn": { "sv": "Hinduisk mytologi", "en": "Hindu mythology", "de": "Hinduistische Mythologie", "es": "Mitología hindú", "fr": "Mythologie hindoue" },
+          "tur": "rama-och-sita"
         }
       ]
     },
