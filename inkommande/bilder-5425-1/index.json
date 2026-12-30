@@ -1,0 +1,194 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Ambassador_Dr._Fecadu_Gadamu.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Ambassador_Dr._Fecadu_Gadamu.jpg",
+   "bytes": 186652,
+   "sha256": "ff7b17b4404ffe890deecbb13032eceaba0d9e807527f5cae74e9831de168728",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ambassador_Dr._Fecadu_Gadamu.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:1968_TNP_NPT.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "1968_TNP_NPT.jpg",
+   "bytes": 1745502,
+   "sha256": "d5bba78d1dc7ab708041ebe2de7e32376b978a946e2f20061e7c58b1b3cfb241",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/1968_TNP_NPT.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Revolutia_Bucuresti_1989_000.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "Revolutia_Bucuresti_1989_000.jpg",
+   "bytes": 90840,
+   "sha256": "adb3b0aca7d5ce106b6af730faf1bd890659773e85d4b898b5610c37b58de47a",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Revolutia_Bucuresti_1989_000.JPG",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Sachsenspiegel_die_wahl_des_deutschen_Königs.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Sachsenspiegel_die_wahl_des_deutschen_Königs.jpg",
+   "bytes": 1617575,
+   "sha256": "553b54a6cfa620feb64bd617a5086bffc3a3c5bfe740f8f49b4dbce504b7f055",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sachsenspiegel_die_wahl_des_deutschen_K%C3%B6nigs.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Gungukgimucheo_joseokjin.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Gungukgimucheo_joseokjin.jpg",
+   "bytes": 23234,
+   "sha256": "0378b698f8e59daba56d39994ac441a078b8d6347a620a6107a773d55e116518",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gungukgimucheo_joseokjin.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Rebel_Assembly_(Loma,_Veljko,_Luka,_Stanoje,_Karađorđe,_Jakov,_Matija,_Milenko,_Vasa).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Rebel_Assembly_(Loma,_Veljko,_Luka,_Stanoje,_Karađorđe,_Jakov,_Matija,_Milenko,_Vasa).jpg",
+   "bytes": 130585,
+   "sha256": "6cbdfb495ec82a67925372cf1cf8ffc3fbada65b8b4b5fcc636b9a8ee1a70195",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Rebel_Assembly_%28Loma%2C_Veljko%2C_Luka%2C_Stanoje%2C_Kara%C4%91or%C4%91e%2C_Jakov%2C_Matija%2C_Milenko%2C_Vasa%29.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:King's_Peace_387_BC.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "King_s_Peace_387_BC.jpg",
+   "bytes": 371515,
+   "sha256": "2e27f122386889556913fd6e5d0688e84b580f03c0ecab7598afa750f888fc80",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/King%27s_Peace_387_BC.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Artaxerxes_II_relief_detail.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Artaxerxes_II_relief_detail.jpg",
+   "bytes": 2790986,
+   "sha256": "97f1bd81e08973f99e88f3a318e6aa9b21910975f3bc7d6bc4c4765218a8a5ce",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Artaxerxes_II_relief_detail.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Tashichoedzong-Bhutan-2001.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "Tashichoedzong-Bhutan-2001.jpg",
+   "bytes": 2772811,
+   "sha256": "e636bc5c0234ff04733dc96c7af4d9a3859f5290ef3f37731cc81d3e058c5b39",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tashichoedzong-Bhutan-2001.JPG",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:President_Quezon_signing_the_Women's_Suffrage_Bill.jpg",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "original: HTTP 404"
+  },
+  {
+   "ref": "File:SADC_HQ2.jpg",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "original: HTTP 404"
+  },
+  {
+   "ref": "File:Magnus_Erikssons_landslag.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Magnus_Erikssons_landslag.jpg",
+   "bytes": 592317,
+   "sha256": "fc0c8e5859a9f5e5f76f4a29a8ed0b988ffe3e69b45c57676796f99d7cbde150",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Magnus_Erikssons_landslag.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Parliament_of_the_Cook_Islands_-_2006.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "Parliament_of_the_Cook_Islands_-_2006.jpg",
+   "bytes": 793320,
+   "sha256": "71065ad80fee86a1f78a6b8075592f1a65b73ab08b6df8f10068be75f0e0da80",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Parliament_of_the_Cook_Islands_-_2006.JPG",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Houses_of_Parliament_(Cape_Town).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Houses_of_Parliament_(Cape_Town).jpg",
+   "bytes": 982126,
+   "sha256": "06881503045818983fcb7fe6fc02160552ece8c7c8694fcb475caacff7be195f",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Houses_of_Parliament_%28Cape_Town%29.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Botticelli-primavera.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Botticelli-primavera.jpg",
+   "bytes": 6679700,
+   "sha256": "6e1ee79986d3d4c929609fdf037a3e1e6ee399559fb7e2b5d8c02ad0b9b188ad",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Botticelli-primavera.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:JEAN_LOUIS_THÉODORE_GÉRICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "JEAN_LOUIS_THÉODORE_GÉRICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg",
+   "bytes": 16939937,
+   "sha256": "97be3c4aea59970e397de861d3ed91c2b1d078169f0249f9f75d4626665f9c62",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Apollo_and_Daphne_(Bernini).jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Apollo_and_Daphne_(Bernini).jpg",
+   "bytes": 17945695,
+   "sha256": "9c288e9315cf28319fbb5a7f6f2987aeab32370e667dabb7dff2c0ea4213e1ac",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Apollo_and_Daphne_%28Bernini%29.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Bayeux_Tapestry_scene32_Halley_comet.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Bayeux_Tapestry_scene32_Halley_comet.jpg",
+   "bytes": 5396764,
+   "sha256": "8fe59bd858e41604729d184c0e31580d109b3a9cb39997470bfc5faf923a2230",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bayeux_Tapestry_scene32_Halley_comet.jpg",
+   "datum": "2026-12-30"
+  }
+ ],
+ "stoppad": null
+}
