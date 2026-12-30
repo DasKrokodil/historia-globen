@@ -47,11 +47,12 @@ export async function createVasen(app) {
     }
   })();
 
+  let vald = null; // väsendet som besökaren bad att få se: det får plats först, så att en granne inte döljer det
   function rita() {
     const in1 = globe.group.getWorldQuaternion(new THREE.Quaternion()).invert(), skarmUpp = new THREE.Vector3(0, 1, 0).applyQuaternion(in1), kamera = globe.camera.position.clone().applyQuaternion(in1);
     const tan = Math.tan(globe.camera.fov * Math.PI / 360), h = globe.canvas.clientHeight || 1, z = globe.camera.position.z;
     const px = 2 * tan * Math.max(0.3, z - R) / h, bredd = px * Math.max(MINST, Math.min(STORST, ANDEL * R * h / (2 * tan * z))), tagna = [];
-    for (const p of poster) {
+    for (const p of vald ? [vald, ...poster.filter(o => o !== vald)] : poster) {
       if (!p.mesh) continue;
       p.mesh.visible = p.skugga.visible = val.pa() && globe.markerGroup.visible && !globe.regionOpen && globe.project(p.normal.clone().multiplyScalar(MARK)).facing > 0.08;
       if (!p.mesh.visible) continue;
@@ -141,7 +142,7 @@ export async function createVasen(app) {
       <p class="prova-myt-kallor">${esc(ui('detail.source'))} ${b.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ')}</p>
       <p><span class="review-badge ${rv.cls}">${esc(reviewLabel(b.review, 'Texten'))}</span></p><button type="button" data-glob>${esc(u('show'))}</button></article>`);
     dialog.querySelector('[data-alla]').addEventListener('click', lista);
-    dialog.querySelector('[data-glob]').addEventListener('click', () => { dialog.close(); globe.flyTo(b.lat, b.lon, app.layers.calm ? 1 : 900, { force: true }); });
+    dialog.querySelector('[data-glob]').addEventListener('click', () => { dialog.close(); vald = poster.find(p => p.b.id === b.id); globe.flyTo(b.lat, b.lon, app.layers.calm ? 1 : 900, { force: true }); });
     dialog.querySelector('h3').focus({ preventScroll: true });
     const ram = dialog.querySelector('[data-bild]');
     bild(b.figure, () => oppet === b.id).then(url => { if (url && ram.isConnected) ram.append(Object.assign(new Image(), { src: url, alt: ui('prova.vasen.alt', { name: t(b.name) }) })); })

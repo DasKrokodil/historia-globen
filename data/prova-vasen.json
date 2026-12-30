@@ -756,6 +756,127 @@
           "url": "https://pinelandsalliance.org/learn-about-the-pinelands/pinelands-history-and-culture/the-jersey-devil-and-folklore/"
         }
       ]
+    },
+    {
+      "id": "herakles",
+      "figure": "herakles",
+      "lat": 37.5995,
+      "lon": 22.7998,
+      "name": {
+        "sv": "Herakles",
+        "en": "Heracles",
+        "de": "Herakles",
+        "es": "Heracles",
+        "fr": "Héraclès"
+      },
+      "place": {
+        "sv": "Tiryns, Grekland",
+        "en": "Tiryns, Greece",
+        "de": "Tiryns, Griechenland",
+        "es": "Tirinto, Grecia",
+        "fr": "Tirynthe, Grèce"
+      },
+      "tale": {
+        "sv": "Herakles är son till guden Zeus och människan Alkmene. Gudinnan Hera hatar honom och gör honom galen, och då dödar han sin egen familj. Som straff måste han utföra tolv arbeten åt kung Eurystheus. Han besegrar ett lejon som inget vapen biter på, och till sist hämtar han hunden Kerberos från dödsriket.",
+        "en": "Heracles is the son of the god Zeus and the mortal woman Alcmene. The goddess Hera hates him and drives him mad, and in his madness he kills his own family. As punishment he must carry out twelve labours for King Eurystheus. He defeats a lion that no weapon can wound, and at last he fetches the dog Cerberus from the underworld.",
+        "de": "Herakles ist der Sohn des Gottes Zeus und der sterblichen Alkmene. Die Göttin Hera hasst ihn und macht ihn wahnsinnig, und im Wahn tötet er seine eigene Familie. Zur Strafe muss er für König Eurystheus zwölf Arbeiten verrichten. Er besiegt einen Löwen, den keine Waffe verletzt, und holt zuletzt den Hund Kerberos aus der Unterwelt.",
+        "es": "Heracles es hijo del dios Zeus y de la mortal Alcmena. La diosa Hera lo odia y lo vuelve loco, y en su locura mata a su propia familia. Como castigo debe realizar doce trabajos para el rey Euristeo. Vence a un león al que ningún arma hiere y, por último, saca al perro Cerbero del inframundo.",
+        "fr": "Héraclès est le fils du dieu Zeus et de la mortelle Alcmène. La déesse Héra le hait et le rend fou, et dans sa folie il tue sa propre famille. En punition, il doit accomplir douze travaux pour le roi Eurysthée. Il vainc un lion qu’aucune arme ne blesse et ramène enfin le chien Cerbère des Enfers."
+      },
+      "origin": {
+        "sv": "Berättelserna om de olika arbetena är gamla och samlades senare till en enda. Biblioteket, en grekisk bok från det första eller andra århundradet e.Kr., har alla tolv. Där bor Herakles i Tiryns medan han tjänar kungen. Klubban och lejonhuden är hans kännetecken i konsten. Redan i antiken var man oense om vilket lejon huden kom från.",
+        "en": "The stories of the separate labours are old and were later gathered into one. The Library, a Greek book from the 1st or 2nd century AD, has all twelve. In it Heracles lives in Tiryns while he serves the king. The club and the lion skin are his marks in art. Even in antiquity people disagreed about which lion the skin came from.",
+        "de": "Die Geschichten der einzelnen Arbeiten sind alt und wurden später zu einer verbunden. Die Bibliothek, ein griechisches Buch aus dem 1. oder 2. Jahrhundert n. Chr., enthält alle zwölf. Darin wohnt Herakles in Tiryns, während er dem König dient. Keule und Löwenfell sind seine Kennzeichen in der Kunst. Schon in der Antike war man uneins, von welchem Löwen das Fell stammte.",
+        "es": "Los relatos de cada trabajo son antiguos y más tarde se reunieron en uno solo. La Biblioteca, un libro griego del siglo I o II d. C., recoge los doce. En ella, Heracles vive en Tirinto mientras sirve al rey. La maza y la piel de león son sus atributos en el arte. Ya en la Antigüedad se discutía de qué león procedía la piel.",
+        "fr": "Les récits des différents travaux sont anciens et ont été réunis plus tard en un seul. La Bibliothèque, un livre grec du Ier ou du IIe siècle apr. J.-C., contient les douze. Héraclès y habite à Tirynthe tant qu’il sert le roi. La massue et la peau de lion sont ses attributs dans l’art. Dès l’Antiquité, on ne s’accordait pas sur le lion dont venait la peau."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Herakles, Store norske leksikon",
+          "url": "https://snl.no/Herakles"
+        },
+        {
+          "title": "Herakles, Lex",
+          "url": "https://lex.dk/Herakles"
+        },
+        {
+          "title": "Apollodoros, Biblioteket, bok 2, översatt av J. G. Frazer, Theoi",
+          "url": "https://www.theoi.com/Text/Apollodorus2.html"
+        },
+        {
+          "title": "Heracles, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Heracles"
+        }
+      ]
+    },
+    {
+      "id": "tor",
+      "figure": "tor",
+      "lat": 64.66667,
+      "lon": -21.3,
+      "name": {
+        "sv": "Tor",
+        "en": "Thor",
+        "de": "Thor",
+        "es": "Thor",
+        "fr": "Thor"
+      },
+      "place": {
+        "sv": "Norden; Snorres Edda knyts till Reykholt på Island",
+        "en": "The Nordic world; Snorri’s Edda is linked to Reykholt in Iceland",
+        "de": "Der Norden; Snorris Edda wird mit Reykholt auf Island verbunden",
+        "es": "El mundo nórdico; la Edda de Snorri se vincula a Reykholt, en Islandia",
+        "fr": "Le monde nordique ; l’Edda de Snorri est liée à Reykholt, en Islande"
+      },
+      "tale": {
+        "sv": "Tor är åskans gud och kör en vagn som dras av två bockar. Han slåss mot jättarna med hammaren Mjölner. Styrkebältet gör honom dubbelt så stark, och järnhandskarna behöver han för att hålla i hammaren. Vid Ragnarök dödar han Midgårdsormen, men går bara nio steg innan han själv faller död av dess gift.",
+        "en": "Thor is the god of thunder and rides in a chariot drawn by two goats. He fights the giants with the hammer Mjölnir. His belt doubles his strength, and he needs his iron gloves to hold the hammer. At Ragnarök he kills the Midgard Serpent, but walks only nine steps before he falls dead from its venom.",
+        "de": "Thor ist der Gott des Donners und fährt in einem Wagen, den zwei Böcke ziehen. Mit dem Hammer Mjölnir kämpft er gegen die Riesen. Sein Gürtel verdoppelt seine Kraft, und die Eisenhandschuhe braucht er, um den Hammer zu halten. In der Ragnarök tötet er die Midgardschlange, geht aber nur neun Schritte, bevor er an ihrem Gift stirbt.",
+        "es": "Thor es el dios del trueno y viaja en un carro tirado por dos machos cabríos. Lucha contra los gigantes con el martillo Mjölnir. Su cinturón le duplica la fuerza, y necesita los guantes de hierro para sujetar el martillo. En el Ragnarök mata a la serpiente de Midgard, pero solo da nueve pasos antes de caer muerto por su veneno.",
+        "fr": "Thor est le dieu du tonnerre et se déplace dans un char tiré par deux boucs. Il combat les géants avec le marteau Mjöllnir. Sa ceinture double sa force, et il a besoin de ses gants de fer pour tenir le marteau. Au Ragnarök, il tue le serpent de Midgard, mais ne fait que neuf pas avant de tomber mort, empoisonné par son venin."
+      },
+      "origin": {
+        "sv": "Mycket av det vi vet står i Snorres Edda, skriven på Island omkring 1220, efter kristnandet. Men Altunastenen i Uppland visar Tors fiske efter ormen och är äldre än boken. Det röda skägget finns i senare sagor och i folktron, inte i Eddorna.",
+        "en": "Much of what we know is in Snorri’s Edda, written in Iceland around 1220, after the conversion to Christianity. But the Altuna stone in Sweden shows Thor fishing for the serpent and is older than the book. The red beard appears in later sagas and in folklore, not in the Eddas.",
+        "de": "Vieles, was wir wissen, steht in Snorris Edda, die um 1220 auf Island geschrieben wurde, nach der Christianisierung. Der Stein von Altuna in Schweden zeigt aber, wie Thor nach der Schlange fischt, und ist älter als das Buch. Der rote Bart kommt in späteren Sagas und im Volksglauben vor, nicht in den Eddas.",
+        "es": "Mucho de lo que sabemos está en la Edda de Snorri, escrita en Islandia hacia 1220, después de la cristianización. Pero la piedra de Altuna, en Suecia, muestra a Thor pescando a la serpiente y es más antigua que el libro. La barba roja aparece en sagas posteriores y en el folclore, no en las Eddas.",
+        "fr": "Une grande partie de ce que nous savons se trouve dans l’Edda de Snorri, écrite en Islande vers 1220, après la christianisation. Mais la pierre d’Altuna, en Suède, montre Thor pêchant le serpent et est plus ancienne que le livre. La barbe rousse apparaît dans des sagas plus tardives et dans le folklore, pas dans les Eddas."
+      },
+      "note": {
+        "sv": "I dag finns det människor som tror på Tor och de andra gamla gudarna, bland annat i Ásatrúarfélagið på Island. Det är en återupplivad religion. Figuren visar Tor i de gamla berättelserna.",
+        "en": "Today there are people who believe in Thor and the other old gods, for example in Ásatrúarfélagið in Iceland. It is a revived religion. The figure shows Thor of the old stories.",
+        "de": "Heute gibt es Menschen, die an Thor und die anderen alten Götter glauben, zum Beispiel in der Ásatrúarfélagið auf Island. Es ist eine wiederbelebte Religion. Die Figur zeigt den Thor der alten Erzählungen.",
+        "es": "Hoy hay personas que creen en Thor y en los demás dioses antiguos, por ejemplo en la Ásatrúarfélagið de Islandia. Es una religión recuperada. La figura muestra al Thor de los relatos antiguos.",
+        "fr": "Aujourd’hui, des personnes croient en Thor et aux autres dieux anciens, par exemple au sein de l’Ásatrúarfélagið en Islande. C’est une religion ravivée. La figure montre le Thor des récits anciens."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Snorres Edda, översatt av R. B. Anderson, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/18947"
+        },
+        {
+          "title": "Thor, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Thor"
+        },
+        {
+          "title": "Prose Edda, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Prose_Edda"
+        },
+        {
+          "title": "Reykholt, Western Iceland, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Reykholt,_Western_Iceland"
+        },
+        {
+          "title": "Altuna Runestone, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Altuna_Runestone"
+        },
+        {
+          "title": "Ásatrúarfélagið, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/%C3%81satr%C3%BAarf%C3%A9lagi%C3%B0"
+        }
+      ]
     }
   ]
 }
