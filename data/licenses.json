@@ -3057,6 +3057,7 @@
         "wp-2012-africa-cup-of-nations-final",
         "wp-2013-conclave",
         "wp-2015-european-migrant-crisis",
+        "wp-2015-pacific-games",
         "wp-2015-saudi-arabian-municipal-elections",
         "wp-2016-summer-olympics",
         "wp-2018-winter-olympics",
@@ -3089,6 +3090,7 @@
         "wp-abbey-of-echternach",
         "wp-abckiria",
         "wp-abd-al-latif-al-baghdadi",
+        "wp-abdera-thrace",
         "wp-abdias-do-nascimento",
         "wp-abel-tasman",
         "wp-abeokuta",
@@ -3252,6 +3254,7 @@
         "wp-altamira-gathering",
         "wp-althing",
         "wp-altun-ha",
+        "wp-altuna-runestone",
         "wp-aluksne",
         "wp-alula-somalia",
         "wp-alvaro-de-mendana",
@@ -3292,11 +3295,13 @@
         "wp-anchorage",
         "wp-ancient-carthage",
         "wp-ancient-chinese-coinage",
+        "wp-ancient-elis",
         "wp-ancient-linzi",
         "wp-ancsa",
         "wp-andalusia",
         "wp-andorra",
         "wp-andorra-la-vella",
+        "wp-andreas-isle-of-man",
         "wp-andree-balloon-expedition",
         "wp-andrianampoinimerina",
         "wp-angel-falls",
@@ -3373,6 +3378,7 @@
         "wp-aramoho",
         "wp-arawa",
         "wp-arbed",
+        "wp-archaeological-museum-olympia",
         "wp-archaeology-of-igbo-ukwu",
         "wp-archdiocese-of-uppsala",
         "wp-archean",
@@ -3465,6 +3471,7 @@
         "wp-atropatene",
         "wp-attock",
         "wp-atuatuca",
+        "wp-atuona",
         "wp-auckland-islands",
         "wp-auckland-koord",
         "wp-augsburg",
@@ -3793,6 +3800,7 @@
         "wp-bibi-heybat",
         "wp-bibi-khanym-mosque",
         "wp-bible-translations-into-welsh",
+        "wp-bibliotheca-apollodorus",
         "wp-bidar",
         "wp-bidar-sultanate",
         "wp-bidoup-nui-ba",
@@ -3980,6 +3988,7 @@
         "wp-c-v-raman",
         "wp-cabaret-voltaire",
         "wp-caculo-cabaca",
+        "wp-cadiz",
         "wp-caelius-aurelianus",
         "wp-caesarean-section",
         "wp-caesars-comet",
@@ -4032,6 +4041,7 @@
         "wp-cape-coast-castle",
         "wp-cape-dezhnev",
         "wp-cape-guardafui",
+        "wp-cape-matapan",
         "wp-cape-mesurado",
         "wp-cape-route",
         "wp-cape-spartel",
@@ -4111,6 +4121,7 @@
         "wp-cerro-rico",
         "wp-cerro-sechin",
         "wp-cervantes",
+        "wp-ceryneian-hind",
         "wp-cesar-lattes",
         "wp-cesaria-evora",
         "wp-cetinje",
@@ -4483,6 +4494,7 @@
         "wp-czechoslovak-declaration-of-independence",
         "wp-czechoslovakia",
         "wp-da-holmegards-mose",
+        "wp-da-kobelev-sogn",
         "wp-dabous-giraffes",
         "wp-dabuyid-dynasty",
         "wp-dagshai",
@@ -4802,6 +4814,7 @@
         "wp-elekana",
         "wp-elephant-bird",
         "wp-eliot-indian-bible",
+        "wp-elis-region",
         "wp-elisa-loncon",
         "wp-elisabeth-paul-edouard-de-rossel",
         "wp-eliza-lucas-pinckney",
@@ -4946,6 +4959,7 @@
         "wp-eritrean-railway",
         "wp-erlitou-culture",
         "wp-ernst-gluck",
+        "wp-erytheia",
         "wp-erzincan-earthquake-1939",
         "wp-es-azul",
         "wp-es-bloque-de-cascajal",
@@ -5370,6 +5384,7 @@
         "wp-galveston-texas",
         "wp-gambier-islands",
         "wp-gamelan",
+        "wp-gamla-uppsala",
         "wp-gammalsvenskby",
         "wp-gan-ying",
         "wp-ganden-monastery",
@@ -5438,6 +5453,7 @@
         "wp-germany",
         "wp-germany-switzerland-border",
         "wp-gerrit-van-wuysthoff",
+        "wp-gesta-hammaburgensis",
         "wp-gettysburg",
         "wp-gevorgian-seminary",
         "wp-gezer",
@@ -5521,6 +5537,7 @@
         "wp-gorkhi-terelj-national-park",
         "wp-gortyn-code",
         "wp-goryeo",
+        "wp-gosforth-cross",
         "wp-gothic-christianity",
         "wp-gotthard-rail-tunnel",
         "wp-goudiry-department",
@@ -5742,6 +5759,7 @@
         "wp-hansan-island",
         "wp-hanseatic-league",
         "wp-hanthawaddy-kingdom",
+        "wp-hanuabada",
         "wp-haparanda",
         "wp-happisburgh-footprints",
         "wp-haramain-high-speed-railway",
@@ -5786,6 +5804,7 @@
         "wp-hekla",
         "wp-helgo",
         "wp-helicobacter-pylori",
+        "wp-hellenism-modern-religion",
         "wp-helsingborg-1710",
         "wp-helsinki",
         "wp-helsinki-accords",
@@ -5806,6 +5825,8 @@
         "wp-hephthalites",
         "wp-heraklion",
         "wp-heraldry-of-castile",
+        "wp-hercules-1997-film",
+        "wp-hercules-constellation",
         "wp-herero-nama-genocide",
         "wp-herophilos",
         "wp-herrevad-abbey",
@@ -5833,6 +5854,7 @@
         "wp-hippo-regius",
         "wp-hiragana",
         "wp-hirak-rajar-deshe",
+        "wp-hiri-trade-cycle",
         "wp-hirosaki-castle",
         "wp-hiroshima-nagasaki",
         "wp-hiroshima-peace-memorial",
@@ -6024,6 +6046,7 @@
         "wp-hoby-treasure",
         "wp-hodgenville",
         "wp-hoei-eruption",
+        "wp-hof-asatruarfelagsins",
         "wp-hohhot",
         "wp-hohlenstein-stadel",
         "wp-hohokam",
@@ -6788,6 +6811,7 @@
         "wp-kuwait",
         "wp-kuwait-towers",
         "wp-kuwaiti-oil-fires",
+        "wp-kvinneby-amulet",
         "wp-kwabulawayo",
         "wp-kyakhta",
         "wp-kyiv",
@@ -6818,6 +6842,7 @@
         "wp-laacher-see",
         "wp-laas-geel",
         "wp-labotsibeni-mdluli",
+        "wp-labours-of-hercules",
         "wp-lacrosse",
         "wp-lady-of-cao",
         "wp-laetoli",
@@ -6847,6 +6872,7 @@
         "wp-lake-nyos",
         "wp-lake-rotoiti",
         "wp-lake-rotoma",
+        "wp-lake-stymphalia",
         "wp-lake-turkana",
         "wp-lake-victoria",
         "wp-lake-wallace",
@@ -6955,6 +6981,7 @@
         "wp-leon-viejo",
         "wp-leonids",
         "wp-lepenski-vir",
+        "wp-lerna",
         "wp-lesotho",
         "wp-let-them-eat-cake",
         "wp-letters-of-gediminas",
@@ -7183,6 +7210,7 @@
         "wp-manuel-elkin-patarroyo",
         "wp-manwoldae",
         "wp-manx-language",
+        "wp-manx-runestones",
         "wp-manzanillo-cuba",
         "wp-maori-battalion",
         "wp-maori-electorates",
@@ -7390,6 +7418,7 @@
         "wp-missoula-floods",
         "wp-mita",
         "wp-mitanni",
+        "wp-mjolnir",
         "wp-mleiha",
         "wp-moa",
         "wp-moai",
@@ -7466,6 +7495,7 @@
         "wp-mount-churchill",
         "wp-mount-clare-shops",
         "wp-mount-elizabeth-station",
+        "wp-mount-erymanthos",
         "wp-mount-everest",
         "wp-mount-fuji",
         "wp-mount-gambier",
@@ -7655,6 +7685,7 @@
         "wp-nelson-college",
         "wp-nelson-mandela",
         "wp-nelsons-dockyard",
+        "wp-nemea",
         "wp-neo-assyrian-empire",
         "wp-neo-babylonian-empire",
         "wp-neo-inca-state",
@@ -7791,6 +7822,7 @@
         "wp-notre-dame-cathedral-basilica-of-saigon",
         "wp-novgorod-republic",
         "wp-nuclear-fission",
+        "wp-nuku-hiva",
         "wp-nukualofa",
         "wp-nukulaelae",
         "wp-nukuleka",
@@ -7829,6 +7861,7 @@
         "wp-ode-to-joy",
         "wp-oder-neisse-line",
         "wp-odzala-kokoua-national-park",
+        "wp-oenoe-argolis",
         "wp-ogedei-khan",
         "wp-ogham",
         "wp-oghuz-yabgu-state",
@@ -8062,6 +8095,7 @@
         "wp-pattadakal",
         "wp-pattanam",
         "wp-patzcuaro",
+        "wp-paul-gauguin",
         "wp-pavilion-of-prince-teng",
         "wp-paynes-creek",
         "wp-pazyryk-burials",
@@ -9206,6 +9240,7 @@
         "wp-sv-1869",
         "wp-sv-adalshandelserna",
         "wp-sv-almobron",
+        "wp-sv-altuna-kyrka",
         "wp-sv-alvastra-palbyggnad",
         "wp-sv-amal",
         "wp-sv-angermanland",
@@ -9430,6 +9465,7 @@
         "wp-sv-spangmyrholmen",
         "wp-sv-stadsbranden-i-umea",
         "wp-sv-statskuppen-1809",
+        "wp-sv-stenasa",
         "wp-sv-stockholms-historia",
         "wp-sv-stora-stoten",
         "wp-sv-storsjoodjuret",
@@ -9523,6 +9559,7 @@
         "wp-tahiti",
         "wp-tahlequah-oklahoma",
         "wp-tahrir-square",
+        "wp-tahuata",
         "wp-taiaha",
         "wp-taifa-of-badajoz",
         "wp-taifa-of-toledo",
@@ -9616,13 +9653,16 @@
         "wp-tell-fekheriye",
         "wp-tell-leilan",
         "wp-telstar-1",
+        "wp-temple-at-uppsala",
         "wp-temple-inscriptions",
         "wp-temple-of-artemis",
         "wp-temple-of-augustus-and-rome",
         "wp-temple-of-bel",
         "wp-temple-of-heaven",
+        "wp-temple-of-hercules-gaditanus",
         "wp-temple-of-the-feathered-serpent",
         "wp-temple-of-the-tooth",
+        "wp-temple-of-zeus-olympia",
         "wp-templo-mayor",
         "wp-ten-tragic-days",
         "wp-tendaguru-formation",
@@ -9633,6 +9673,7 @@
         "wp-tenskwatawa",
         "wp-teotihuacan",
         "wp-teouma",
+        "wp-terme",
         "wp-terp",
         "wp-terracotta-army",
         "wp-terramare",
@@ -9685,6 +9726,7 @@
         "wp-theater-am-karntnertor",
         "wp-theater-an-der-wien",
         "wp-theatro-municipal-sao-paulo",
+        "wp-themiscyra",
         "wp-theodor-bilharz",
         "wp-theogony",
         "wp-theresienstadt-ghetto",
@@ -9716,6 +9758,7 @@
         "wp-thule-people",
         "wp-thumri",
         "wp-thurles",
+        "wp-thursday",
         "wp-thutmose-i",
         "wp-thylacine",
         "wp-tiananmen",
@@ -9752,6 +9795,7 @@
         "wp-tirana",
         "wp-tirana-railway-station",
         "wp-tiruchirappalli",
+        "wp-tiryns",
         "wp-titanic",
         "wp-titanic-iceberg",
         "wp-titelberg",
@@ -10080,6 +10124,7 @@
         "wp-vaikom",
         "wp-vaikom-satyagraha",
         "wp-vaishali",
+        "wp-vaitahu",
         "wp-vajjika-league",
         "wp-vakataka-dynasty",
         "wp-valdivia-culture",
@@ -10426,6 +10471,7 @@
         "wp-younger-dryas",
         "wp-youngest-toba-eruption",
         "wp-youth-pledge",
+        "wp-ysee",
         "wp-yuan-dynasty",
         "wp-yue-state",
         "wp-yuelu-academy",
@@ -12421,6 +12467,13 @@
       ]
     },
     {
+      "license": "Lex, begränsad användning (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "lex-herakles",
+        "lex-thorshammer"
+      ]
+    },
+    {
       "license": "Lex, begränsad licens (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "lex-bangime",
@@ -13713,6 +13766,8 @@
         "grey-1855-polynesian-mythology",
         "groeneveldt-1876-mingshi",
         "gutenberg-african-farm",
+        "gutenberg-anderson-younger-edda",
+        "gutenberg-bellows-poetic-edda",
         "gutenberg-christine-de-pisan-1",
         "gutenberg-jane-eyre",
         "gutenberg-julian-revelations",
@@ -15678,6 +15733,7 @@
         "snl-estlands-historie",
         "snl-eyjafjallajokull",
         "snl-finlands-historie",
+        "snl-herakles",
         "snl-ingolv-arnesson",
         "snl-islands-historie",
         "snl-islands-samtidshistorie",
@@ -15694,6 +15750,7 @@
         "snl-sametinget",
         "snl-snartemofunnene",
         "snl-svalbard-globale-frohvelv",
+        "snl-torsdag",
         "snl-unionsopplosningen-1905",
         "snl-urnes-stavkirke",
         "snl-vigdis-finnbogadottir",
@@ -15927,6 +15984,12 @@
       "license": "© AAAS (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "shady-2001-caral"
+      ]
+    },
+    {
+      "license": "© ANU Press (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "anu-press-roars-from-the-mountain-1"
       ]
     },
     {
@@ -16365,6 +16428,8 @@
     {
       "license": "© Nationalmuseet (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "natmus-nordic-religion-today",
+        "natmus-viking-gods",
         "natmus-viking-helmets"
       ]
     },
@@ -16421,9 +16486,27 @@
       ]
     },
     {
+      "license": "© Polynesian Voyaging Society (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "hokulea-hiva-western-contacts"
+      ]
+    },
+    {
+      "license": "© Polynésie française (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "hiroa-te-henua-enata-2024"
+      ]
+    },
+    {
       "license": "© Postmedia Network (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "nationalpost-napoleon-short"
+      ]
+    },
+    {
+      "license": "© RNZ (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "rnz-pacific-games-2015"
       ]
     },
     {
@@ -16720,6 +16803,12 @@
       ]
     },
     {
+      "license": "© Te Papa (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "te-papa-mendana"
+      ]
+    },
+    {
       "license": "© Te Puni Kōkiri (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "tpk-rau-tau-maori-rugby"
@@ -16738,6 +16827,12 @@
       ]
     },
     {
+      "license": "© The Conversation (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "conversation-hiri-2019"
+      ]
+    },
+    {
       "license": "© The Tribune (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "tribune-manipur-polo-2023"
@@ -16747,6 +16842,24 @@
       "license": "© The University of the West Indies Seismic Research Centre (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "uwi-src-saint-vincent"
+      ]
+    },
+    {
+      "license": "© Theoi Project; översättningen C. H. Oldfather (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "theoi-diodoros-4"
+      ]
+    },
+    {
+      "license": "© Theoi Project; översättningen J. G. Frazer (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "theoi-apollodoros-2"
+      ]
+    },
+    {
+      "license": "© Theoi Project; översättningen W. H. S. Jones (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "theoi-pausanias-5"
       ]
     },
     {
@@ -16863,6 +16976,12 @@
       ]
     },
     {
+      "license": "© Videnskab.dk (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "videnskab-kobelev-hammer"
+      ]
+    },
+    {
       "license": "© Visit Tartu (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "visittartu-historia"
@@ -16917,6 +17036,12 @@
       ]
     },
     {
+      "license": "© lex.dk (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "lex-dk-paul-gauguin"
+      ]
+    },
+    {
       "license": "© transkription (originalet public domain): länkad källa för datum och händelse, ingen text kopierad",
       "sourceIds": [
         "banks-dagbok-1770-07-12-southseas",
@@ -16928,6 +17053,12 @@
       "license": "© transkription (originalet public domain): länkad källa för datum och position, ingen text kopierad",
       "sourceIds": [
         "cook-dagbok-1769-08-15-southseas"
+      ]
+    },
+    {
+      "license": "© Ásatrúarfélagið (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "asatru-is"
       ]
     },
     {
