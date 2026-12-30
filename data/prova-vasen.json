@@ -760,8 +760,8 @@
     {
       "id": "herakles",
       "figure": "herakles",
-      "lat": 37.5995,
-      "lon": 22.7998,
+      "lat": 37.63782,
+      "lon": 21.63,
       "name": {
         "sv": "Herakles",
         "en": "Heracles",
@@ -770,11 +770,11 @@
         "fr": "Héraclès"
       },
       "place": {
-        "sv": "Tiryns, Grekland",
-        "en": "Tiryns, Greece",
-        "de": "Tiryns, Griechenland",
-        "es": "Tirinto, Grecia",
-        "fr": "Tirynthe, Grèce"
+        "sv": "Olympia, Grekland",
+        "en": "Olympia, Greece",
+        "de": "Olympia, Griechenland",
+        "es": "Olimpia, Grecia",
+        "fr": "Olympie, Grèce"
       },
       "tale": {
         "sv": "Herakles är son till guden Zeus och människan Alkmene. Gudinnan Hera hatar honom och gör honom galen, och då dödar han sin egen familj. Som straff måste han utföra tolv arbeten åt kung Eurystheus. Han besegrar ett lejon som inget vapen biter på, och till sist hämtar han hunden Kerberos från dödsriket.",
@@ -784,11 +784,11 @@
         "fr": "Héraclès est le fils du dieu Zeus et de la mortelle Alcmène. La déesse Héra le hait et le rend fou, et dans sa folie il tue sa propre famille. En punition, il doit accomplir douze travaux pour le roi Eurysthée. Il vainc un lion qu’aucune arme ne blesse et ramène enfin le chien Cerbère des Enfers."
       },
       "origin": {
-        "sv": "Berättelserna om de olika arbetena är gamla och samlades senare till en enda. Biblioteket, en grekisk bok från det första eller andra århundradet e.Kr., har alla tolv. Där bor Herakles i Tiryns medan han tjänar kungen. Klubban och lejonhuden är hans kännetecken i konsten. Redan i antiken var man oense om vilket lejon huden kom från.",
-        "en": "The stories of the separate labours are old and were later gathered into one. The Library, a Greek book from the 1st or 2nd century AD, has all twelve. In it Heracles lives in Tiryns while he serves the king. The club and the lion skin are his marks in art. Even in antiquity people disagreed about which lion the skin came from.",
-        "de": "Die Geschichten der einzelnen Arbeiten sind alt und wurden später zu einer verbunden. Die Bibliothek, ein griechisches Buch aus dem 1. oder 2. Jahrhundert n. Chr., enthält alle zwölf. Darin wohnt Herakles in Tiryns, während er dem König dient. Keule und Löwenfell sind seine Kennzeichen in der Kunst. Schon in der Antike war man uneins, von welchem Löwen das Fell stammte.",
-        "es": "Los relatos de cada trabajo son antiguos y más tarde se reunieron en uno solo. La Biblioteca, un libro griego del siglo I o II d. C., recoge los doce. En ella, Heracles vive en Tirinto mientras sirve al rey. La maza y la piel de león son sus atributos en el arte. Ya en la Antigüedad se discutía de qué león procedía la piel.",
-        "fr": "Les récits des différents travaux sont anciens et ont été réunis plus tard en un seul. La Bibliothèque, un livre grec du Ier ou du IIe siècle apr. J.-C., contient les douze. Héraclès y habite à Tirynthe tant qu’il sert le roi. La massue et la peau de lion sont ses attributs dans l’art. Dès l’Antiquité, on ne s’accordait pas sur le lion dont venait la peau."
+        "sv": "Berättelserna om de olika arbetena är gamla och samlades senare till en enda. Biblioteket, en grekisk bok från det första eller andra århundradet e.Kr., har alla tolv. Långt tidigare, omkring 465 f.Kr., pryddes Zeustemplet i Olympia med tolv reliefer av arbetena. Klubban och lejonhuden är hans kännetecken i konsten. Redan i antiken var man oense om vilket lejon huden kom från.",
+        "en": "The stories of the separate labours are old and were later gathered into one. The Library, a Greek book from the 1st or 2nd century AD, has all twelve. Long before that, around 465 BC, the Temple of Zeus at Olympia was decorated with twelve reliefs of the labours. The club and the lion skin are his marks in art. Even in antiquity people disagreed about which lion the skin came from.",
+        "de": "Die Geschichten der einzelnen Arbeiten sind alt und wurden später zu einer verbunden. Die Bibliothek, ein griechisches Buch aus dem 1. oder 2. Jahrhundert n. Chr., enthält alle zwölf. Lange davor, um 465 v. Chr., wurde der Zeustempel in Olympia mit zwölf Reliefs der Arbeiten geschmückt. Keule und Löwenfell sind seine Kennzeichen in der Kunst. Schon in der Antike war man uneins, von welchem Löwen das Fell stammte.",
+        "es": "Los relatos de cada trabajo son antiguos y más tarde se reunieron en uno solo. La Biblioteca, un libro griego del siglo I o II d. C., recoge los doce. Mucho antes, hacia 465 a. C., el templo de Zeus en Olimpia se decoró con doce relieves de los trabajos. La maza y la piel de león son sus atributos en el arte. Ya en la Antigüedad se discutía de qué león procedía la piel.",
+        "fr": "Les récits des différents travaux sont anciens et ont été réunis plus tard en un seul. La Bibliothèque, un livre grec du Ier ou du IIe siècle apr. J.-C., contient les douze. Bien avant, vers 465 av. J.-C., le temple de Zeus à Olympie fut orné de douze reliefs des travaux. La massue et la peau de lion sont ses attributs dans l’art. Dès l’Antiquité, on ne s’accordait pas sur le lion dont venait la peau."
       },
       "review": "source-checked",
       "sources": [
@@ -807,14 +807,30 @@
         {
           "title": "Heracles, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Heracles"
+        },
+        {
+          "title": "Temple of Zeus, Olympia, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Temple_of_Zeus,_Olympia"
+        },
+        {
+          "title": "Hellenism (modern religion), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hellenic_polytheism"
         }
-      ]
+      ],
+      "group": "myt",
+      "note": {
+        "sv": "Figuren är en tolkning. Den bygger på en marmorstaty från Aten, 350–325 f.Kr., där Herakles bär lejonhuden som kappa och lutar sig på klubban. Ingen vet i detalj hur man föreställde sig honom. I dag finns det människor som dyrkar de gamla grekiska gudarna.",
+        "en": "The figure is an interpretation. It is based on a marble statue from Athens, 350–325 BC, in which Heracles wears the lion skin as a cloak and leans on his club. Nobody knows in detail how people pictured him. Today there are people who worship the ancient Greek gods.",
+        "de": "Die Figur ist eine Deutung. Sie beruht auf einer Marmorstatue aus Athen, 350–325 v. Chr., auf der Herakles das Löwenfell als Umhang trägt und sich auf die Keule stützt. Niemand weiß genau, wie man ihn sich vorstellte. Heute gibt es Menschen, die die alten griechischen Götter verehren.",
+        "es": "La figura es una interpretación. Se basa en una estatua de mármol de Atenas, de 350–325 a. C., en la que Heracles lleva la piel de león como capa y se apoya en la maza. Nadie sabe con detalle cómo lo imaginaban. Hoy hay personas que rinden culto a los antiguos dioses griegos.",
+        "fr": "La figure est une interprétation. Elle s’appuie sur une statue en marbre d’Athènes, 350–325 av. J.-C., où Héraclès porte la peau de lion comme une cape et s’appuie sur sa massue. Personne ne sait en détail comment on se le représentait. Aujourd’hui, des personnes vénèrent les anciens dieux grecs."
+      }
     },
     {
       "id": "tor",
       "figure": "tor",
-      "lat": 64.66667,
-      "lon": -21.3,
+      "lat": 59.81937,
+      "lon": 16.93157,
       "name": {
         "sv": "Tor",
         "en": "Thor",
@@ -823,11 +839,11 @@
         "fr": "Thor"
       },
       "place": {
-        "sv": "Norden; Snorres Edda knyts till Reykholt på Island",
-        "en": "The Nordic world; Snorri’s Edda is linked to Reykholt in Iceland",
-        "de": "Der Norden; Snorris Edda wird mit Reykholt auf Island verbunden",
-        "es": "El mundo nórdico; la Edda de Snorri se vincula a Reykholt, en Islandia",
-        "fr": "Le monde nordique ; l’Edda de Snorri est liée à Reykholt, en Islande"
+        "sv": "Altuna, Sverige",
+        "en": "Altuna, Sweden",
+        "de": "Altuna, Schweden",
+        "es": "Altuna, Suecia",
+        "fr": "Altuna, Suède"
       },
       "tale": {
         "sv": "Tor är åskans gud och kör en vagn som dras av två bockar. Han slåss mot jättarna med hammaren Mjölner. Styrkebältet gör honom dubbelt så stark, och järnhandskarna behöver han för att hålla i hammaren. Vid Ragnarök dödar han Midgårdsormen, men går bara nio steg innan han själv faller död av dess gift.",
@@ -844,11 +860,11 @@
         "fr": "Une grande partie de ce que nous savons se trouve dans l’Edda de Snorri, écrite en Islande vers 1220, après la christianisation. Mais la pierre d’Altuna, en Suède, montre Thor pêchant le serpent et est plus ancienne que le livre. La barbe rousse apparaît dans des sagas plus tardives et dans le folklore, pas dans les Eddas."
       },
       "note": {
-        "sv": "I dag finns det människor som tror på Tor och de andra gamla gudarna, bland annat i Ásatrúarfélagið på Island. Det är en återupplivad religion. Figuren visar Tor i de gamla berättelserna.",
-        "en": "Today there are people who believe in Thor and the other old gods, for example in Ásatrúarfélagið in Iceland. It is a revived religion. The figure shows Thor of the old stories.",
-        "de": "Heute gibt es Menschen, die an Thor und die anderen alten Götter glauben, zum Beispiel in der Ásatrúarfélagið auf Island. Es ist eine wiederbelebte Religion. Die Figur zeigt den Thor der alten Erzählungen.",
-        "es": "Hoy hay personas que creen en Thor y en los demás dioses antiguos, por ejemplo en la Ásatrúarfélagið de Islandia. Es una religión recuperada. La figura muestra al Thor de los relatos antiguos.",
-        "fr": "Aujourd’hui, des personnes croient en Thor et aux autres dieux anciens, par exemple au sein de l’Ásatrúarfélagið en Islande. C’est une religion ravivée. La figure montre le Thor des récits anciens."
+        "sv": "Figuren är en tolkning. Hammaren har formen av vikingatida hammarsmycken. Bältet och handskarna kommer ur Snorres Edda. Ingen vet i detalj hur man föreställde sig Tor. I dag finns det människor som tror på honom, bland annat i Ásatrúarfélagið på Island. Det är en återupplivad religion.",
+        "en": "The figure is an interpretation. The hammer has the shape of Viking Age hammer pendants. The belt and gloves come from Snorri’s Edda. Nobody knows in detail how people pictured Thor. Today there are people who believe in him, for example in Ásatrúarfélagið in Iceland. It is a revived religion.",
+        "de": "Die Figur ist eine Deutung. Der Hammer hat die Form wikingerzeitlicher Hammeranhänger. Gürtel und Handschuhe stammen aus Snorris Edda. Niemand weiß genau, wie man sich Thor vorstellte. Heute gibt es Menschen, die an ihn glauben, zum Beispiel in der Ásatrúarfélagið auf Island. Es ist eine wiederbelebte Religion.",
+        "es": "La figura es una interpretación. El martillo tiene la forma de los colgantes de la época vikinga. El cinturón y los guantes proceden de la Edda de Snorri. Nadie sabe con detalle cómo imaginaban a Thor. Hoy hay personas que creen en él, por ejemplo en la Ásatrúarfélagið de Islandia. Es una religión recuperada.",
+        "fr": "La figure est une interprétation. Le marteau a la forme des pendentifs de l’époque viking. La ceinture et les gants viennent de l’Edda de Snorri. Personne ne sait en détail comment on se représentait Thor. Aujourd’hui, des personnes croient en lui, par exemple au sein de l’Ásatrúarfélagið en Islande. C’est une religion ravivée."
       },
       "review": "source-checked",
       "sources": [
@@ -865,18 +881,19 @@
           "url": "https://en.wikipedia.org/wiki/Prose_Edda"
         },
         {
-          "title": "Reykholt, Western Iceland, Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Reykholt,_Western_Iceland"
-        },
-        {
           "title": "Altuna Runestone, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Altuna_Runestone"
         },
         {
           "title": "Ásatrúarfélagið, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/%C3%81satr%C3%BAarf%C3%A9lagi%C3%B0"
+        },
+        {
+          "title": "thorshammer, Lex",
+          "url": "https://lex.dk/thorshammer"
         }
-      ]
+      ],
+      "group": "myt"
     }
   ]
 }
