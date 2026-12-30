@@ -1,0 +1,510 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "shango-oya-och-osun",
+  "group": "tid",
+  "title": {
+    "sv": "Shango, Oya och Osun",
+    "en": "Shango, Oya and Osun",
+    "de": "Shango, Oya und Osun",
+    "es": "Shango, Oya y Osun",
+    "fr": "Shango, Oya et Osun"
+  },
+  "summary": {
+    "sv": "Följ gudarna i yorubas tradition, från skapelsen i Ile-Ife till åskguden Shango och över havet till Brasilien, på platser där de dyrkas eller berättelserna hör hemma.",
+    "en": "Follow the gods of Yoruba tradition, from the creation in Ile-Ife to the thunder god Shango and across the sea to Brazil, at places where they are worshipped or where the stories belong.",
+    "de": "Folgen Sie den Gottheiten der Yoruba-Tradition, von der Schöpfung in Ile-Ife über den Donnergott Shango bis nach Brasilien, an Orten, an denen sie verehrt werden oder an denen die Erzählungen zu Hause sind.",
+    "es": "Siga a los dioses de la tradición yoruba, desde la creación en Ile-Ife hasta Shango, dios del trueno, y a través del mar hasta Brasil, en lugares donde se los venera o donde tienen su origen los relatos.",
+    "fr": "Suivez les divinités de la tradition yoruba, de la création à Ile-Ife au dieu du tonnerre Shango et, au-delà de la mer, jusqu’au Brésil, dans des lieux où elles sont vénérées ou auxquels les récits sont attachés."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Traditionen lever: Shango firas varje augusti i Oyo och Osun i Osogbo. Unesco har uppmärksammat båda.",
+        "en": "The tradition is alive: every August Shango is celebrated in Oyo and Osun in Osogbo. UNESCO has recognised both.",
+        "de": "Die Tradition lebt: Jedes Jahr im August werden Shango in Oyo und Osun in Osogbo gefeiert. Die UNESCO hat beides gewürdigt.",
+        "es": "La tradición está viva: cada agosto se celebra a Shango en Oyo y a Osun en Osogbo. La Unesco ha reconocido ambos.",
+        "fr": "La tradition est vivante : chaque année en août, on fête Shango à Oyo et Osun à Osogbo. L’UNESCO a reconnu les deux."
+      },
+      "sources": [
+        "unesco-sango-festival",
+        "wp-osun-osogbo"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Förslavade människor förde gudarna till Amerika. Candomblé i Brasilien och santería i Kuba bygger till stor del på yorubas religion.",
+        "en": "Enslaved people brought the gods to the Americas. Candomblé in Brazil and Santería in Cuba are largely based on Yoruba religion.",
+        "de": "Versklavte Menschen brachten die Gottheiten nach Amerika. Candomblé in Brasilien und Santería auf Kuba beruhen zu großen Teilen auf der Religion der Yoruba.",
+        "es": "Personas esclavizadas llevaron a los dioses a América. El candomblé en Brasil y la santería en Cuba se basan en gran parte en la religión yoruba.",
+        "fr": "Des personnes réduites en esclavage ont apporté les divinités en Amérique. Le candomblé au Brésil et la santería à Cuba reposent en grande partie sur la religion yoruba."
+      },
+      "sources": [
+        "wp-candomble",
+        "wp-santeria"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Berättelserna finns i flera versioner. Källorna är till exempel oense om vem som skapade jorden och om Shango var Oyos tredje eller fjärde kung.",
+        "en": "The stories exist in several versions. The sources disagree, for example, on who created the earth and on whether Shango was the third or fourth king of Oyo.",
+        "de": "Die Erzählungen gibt es in mehreren Fassungen. Die Quellen sind sich zum Beispiel uneinig, wer die Erde erschuf und ob Shango der dritte oder vierte König von Oyo war.",
+        "es": "Los relatos existen en varias versiones. Las fuentes discrepan, por ejemplo, sobre quién creó la tierra y sobre si Shango fue el tercer o el cuarto rey de Oyo.",
+        "fr": "Les récits existent en plusieurs versions. Les sources divergent par exemple sur l’identité de celui qui créa la terre et sur le rang de Shango, troisième ou quatrième roi d’Oyo."
+      },
+      "sources": [
+        "wp-ife",
+        "johnson-1921-history-of-the-yorubas",
+        "unesco-sango-festival"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "När Oduduwa och Shango levde, om de har funnits, vet vi inte säkert. Johnson kallar den äldsta tiden mytologisk och skriver att antalet år är okänt.",
+        "en": "We do not know for sure when Oduduwa and Shango lived, if they existed. Johnson calls the earliest period mythological and writes that the number of years is unknown.",
+        "de": "Wann Oduduwa und Shango lebten, falls es sie gab, wissen wir nicht sicher. Johnson nennt die älteste Zeit mythologisch und schreibt, die Zahl der Jahre sei unbekannt.",
+        "es": "No sabemos con certeza cuándo vivieron Oduduwa y Shango, si es que existieron. Johnson llama mitológica a la época más antigua y escribe que se desconoce el número de años.",
+        "fr": "Nous ne savons pas avec certitude quand vécurent Oduduwa et Shango, s’ils ont existé. Johnson qualifie la période la plus ancienne de mythologique et écrit que le nombre d’années est inconnu."
+      },
+      "sources": [
+        "johnson-1921-history-of-the-yorubas"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "ifa",
+      "at": 2005,
+      "camera": {
+        "lat": 7.48333,
+        "lon": 4.55917,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Gudarna och Ifás verser: Ile-Ife",
+        "en": "The gods and the verses of Ifá: Ile-Ife",
+        "de": "Die Gottheiten und die Verse des Ifá: Ile-Ife",
+        "es": "Los dioses y los versos de Ifá: Ile-Ife",
+        "fr": "Les divinités et les vers d’Ifá : Ile-Ife"
+      },
+      "text": {
+        "sv": "I yorubas tradition heter gudarna orisha, och Olodumare är alltings ursprung. Berättelserna har förts vidare muntligt. Många finns i Ifá, 256 samlingar av verser som prästen, babalawo, tolkar när någon söker råd. Samuel Johnson, själv yoruba och präst, skrev ned vad kungarnas sångare berättade. Hans förord är daterat 1897, och boken trycktes 1921. I turen möter du Oduduwa, Shango, Oya, Osun och Yemoja. Åren visar när en berättelse trycktes eller när en plats eller fest uppmärksammades. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "In Yoruba tradition the gods are called orisha, and Olodumare is the source of everything. The stories have been passed on orally. Many are found in Ifá, 256 collections of verses that the priest, the babalawo, interprets when someone seeks advice. Samuel Johnson, himself a Yoruba and a clergyman, wrote down what the royal bards told. His preface is dated 1897, and the book was printed in 1921. On this tour you meet Oduduwa, Shango, Oya, Osun and Yemoja. The years show when a story was printed or when a place or festival was recognised. There is a short summary under Layers: turn on Mythology and open the list.",
+        "de": "In der Tradition der Yoruba heißen die Gottheiten Orisha, und Olodumare ist der Ursprung von allem. Die Erzählungen wurden mündlich weitergegeben. Viele finden sich im Ifá, 256 Sammlungen von Versen, die der Priester, der Babalawo, deutet, wenn jemand Rat sucht. Samuel Johnson, selbst Yoruba und Geistlicher, schrieb auf, was die Sänger der Könige erzählten. Sein Vorwort ist auf 1897 datiert, gedruckt wurde das Buch 1921. Auf dieser Tour begegnen Sie Oduduwa, Shango, Oya, Osun und Yemoja. Die Jahre zeigen, wann eine Erzählung gedruckt oder wann ein Ort oder ein Fest gewürdigt wurde. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "En la tradición yoruba los dioses se llaman orisha, y Olodumare es el origen de todo. Los relatos se han transmitido oralmente. Muchos están en Ifá, 256 colecciones de versos que el sacerdote, el babalawo, interpreta cuando alguien busca consejo. Samuel Johnson, él mismo yoruba y clérigo, escribió lo que contaban los bardos de los reyes. Su prólogo está fechado en 1897 y el libro se imprimió en 1921. En este recorrido conocerá a Oduduwa, Shango, Oya, Osun y Yemoja. Los años indican cuándo se imprimió un relato o cuándo se reconoció un lugar o una fiesta. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Dans la tradition yoruba, les divinités s’appellent orisha, et Olodumare est l’origine de tout. Les récits se sont transmis oralement. Beaucoup se trouvent dans l’Ifá, 256 recueils de vers que le prêtre, le babalawo, interprète quand quelqu’un cherche conseil. Samuel Johnson, lui-même yoruba et pasteur, a noté ce que racontaient les bardes des rois. Sa préface est datée de 1897, et le livre fut imprimé en 1921. Au fil de cette visite, vous rencontrerez Oduduwa, Shango, Oya, Osun et Yemoja. Les années indiquent quand un récit a été imprimé ou quand un lieu ou une fête a été reconnu. Un court résumé se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "ifa-unesco-2005",
+      "image": {
+        "file": "images/turer/shangostav.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Stav för Shango, åskans gud. Trä, från Oyoområdet i Nigeria, tidigt 1900-tal.",
+          "en": "Staff for Shango, the god of thunder. Wood, from the Oyo area of Nigeria, early 20th century.",
+          "de": "Stab für Shango, den Gott des Donners. Holz, aus der Gegend von Oyo in Nigeria, frühes 20. Jahrhundert.",
+          "es": "Bastón de Shango, el dios del trueno. Madera, de la zona de Oyo (Nigeria), principios del siglo XX.",
+          "fr": "Bâton de Shango, le dieu du tonnerre. Bois, région d’Oyo au Nigeria, début du XXe siècle."
+        },
+        "credit": "Foto: Cliff1066, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-shangostav"
+      },
+      "sources": [
+        "wp-yoruba-religion",
+        "unesco-ifa-divination",
+        "johnson-1921-history-of-the-yorubas",
+        "wp-ife"
+      ]
+    },
+    {
+      "id": "jorden-skapas",
+      "at": 1921,
+      "camera": {
+        "lat": 7.48333,
+        "lon": 4.55917,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Skapelsen och kungarna",
+        "en": "Creation and the kings",
+        "de": "Die Schöpfung und die Könige",
+        "es": "La creación y los reyes",
+        "fr": "La création et les rois"
+      },
+      "title": {
+        "sv": "Jorden skapas: Ile-Ife",
+        "en": "The earth is created: Ile-Ife",
+        "de": "Die Erde entsteht: Ile-Ife",
+        "es": "Se crea la tierra: Ile-Ife",
+        "fr": "La création de la terre : Ile-Ife"
+      },
+      "text": {
+        "sv": "I Ile-Ife berättas att allt först var vatten. Olodumare gav Obatala i uppdrag att skapa jorden, men på vägen drack han palmvin och blev full. Då tog Oduduwa över. Han steg ned på en kedja, kastade en handfull jord på havet och satte ned en tupp som sprätte ut den till land. Obatala formade i stället människorna av lera. Versionerna skiljer sig: i Johnsons bok finns också en där Oranyan får jorden och tuppen, och i en bok från 1894 är Oduduwa Obatalas hustru. Rivaliteten mellan de två spelas upp än i dag vid nyårsfesten Itapa.",
+        "en": "In Ile-Ife it is told that everything was water at first. Olodumare gave Obatala the task of creating the earth, but on the way he drank palm wine and became drunk. Then Oduduwa took over. He climbed down a chain, threw a handful of earth on the sea and set down a cockerel that scattered it into land. Obatala shaped the humans from clay instead. The versions differ: Johnson’s book also has one in which Oranyan gets the earth and the cockerel, and in a book from 1894 Oduduwa is Obatala’s wife. The rivalry between the two is still acted out at the new year festival Itapa.",
+        "de": "In Ile-Ife wird erzählt, dass zuerst alles Wasser war. Olodumare gab Obatala den Auftrag, die Erde zu erschaffen, doch unterwegs trank er Palmwein und wurde betrunken. Da übernahm Oduduwa. Er stieg an einer Kette hinab, warf eine Handvoll Erde auf das Meer und setzte einen Hahn darauf, der sie zu Land verscharrte. Obatala formte stattdessen die Menschen aus Lehm. Die Fassungen unterscheiden sich: In Johnsons Buch steht auch eine, in der Oranyan die Erde und den Hahn erhält, und in einem Buch von 1894 ist Oduduwa Obatalas Frau. Die Rivalität der beiden wird beim Neujahrsfest Itapa bis heute nachgespielt.",
+        "es": "En Ile-Ife se cuenta que al principio todo era agua. Olodumare encargó a Obatala crear la tierra, pero por el camino bebió vino de palma y se emborrachó. Entonces Oduduwa ocupó su lugar. Bajó por una cadena, arrojó un puñado de tierra al mar y puso encima un gallo que la esparció hasta formar terreno firme. Obatala, en cambio, modeló a los humanos con arcilla. Las versiones difieren: el libro de Johnson recoge también una en la que Oranyan recibe la tierra y el gallo, y en un libro de 1894 Oduduwa es la esposa de Obatala. La rivalidad entre ambos se representa todavía hoy en la fiesta de año nuevo Itapa.",
+        "fr": "À Ile-Ife, on raconte qu’au début tout était eau. Olodumare chargea Obatala de créer la terre, mais en chemin il but du vin de palme et s’enivra. Oduduwa prit alors sa place. Il descendit le long d’une chaîne, jeta une poignée de terre sur la mer et y posa un coq qui l’éparpilla pour en faire un sol. Obatala, lui, façonna les humains dans l’argile. Les versions diffèrent : le livre de Johnson en donne aussi une où Oranyan reçoit la terre et le coq, et dans un livre de 1894 Oduduwa est l’épouse d’Obatala. La rivalité entre les deux est encore jouée aujourd’hui lors de la fête du nouvel an Itapa."
+      },
+      "question": {
+        "sv": "Varför tror du att samma berättelse kan ha olika huvudpersoner i olika städer och böcker?",
+        "en": "Why do you think the same story can have different main characters in different towns and books?",
+        "de": "Warum, glauben Sie, hat dieselbe Erzählung in verschiedenen Städten und Büchern verschiedene Hauptfiguren?",
+        "es": "¿Por qué cree que un mismo relato puede tener protagonistas distintos en distintas ciudades y libros?",
+        "fr": "Pourquoi, selon vous, un même récit peut-il avoir des personnages principaux différents selon les villes et les livres ?"
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Ile-Ife",
+          "en": "Ile-Ife",
+          "de": "Ile-Ife",
+          "es": "Ile-Ife",
+          "fr": "Ile-Ife"
+        },
+        "lat": 7.48333,
+        "lon": 4.55917
+      },
+      "sources": [
+        "wp-ife",
+        "wp-obatala",
+        "johnson-1921-history-of-the-yorubas",
+        "ellis-1894-yoruba"
+      ]
+    },
+    {
+      "id": "oranmiyans-stav",
+      "at": 1921,
+      "camera": {
+        "lat": 7.48333,
+        "lon": 4.55917,
+        "zoom": 2.6
+      },
+      "chapter": {
+        "sv": "Skapelsen och kungarna",
+        "en": "Creation and the kings",
+        "de": "Die Schöpfung und die Könige",
+        "es": "La creación y los reyes",
+        "fr": "La création et les rois"
+      },
+      "title": {
+        "sv": "Oranmiyans stav: Ile-Ife",
+        "en": "Oranmiyan’s staff: Ile-Ife",
+        "de": "Oranmiyans Stab: Ile-Ife",
+        "es": "El bastón de Oranmiyan: Ile-Ife",
+        "fr": "Le bâton d’Oranmiyan : Ile-Ife"
+      },
+      "text": {
+        "sv": "Oduduwas ättlingar blev enligt traditionen kungar i många riken. Den yngste, Oranmiyan eller Oranyan, fick inget annat än jorden när arvet delades. De andra fick pengar, boskap, pärlor och kronor. Men alla levde på hans mark, så de fick betala honom hyra. Han grundade Oyo och blev far till Shango. I Ile-Ife står Opa Oranmiyan, ”Oranmiyans stav”, en pelare av sten som sägs stå till hans minne. En storm bröt av toppen 1884. Källorna anger höjden till mellan drygt 3 och 5,5 meter. Kol-14-prover tyder på att den är äldre än Oduduwas kungaätt.",
+        "en": "According to tradition, Oduduwa’s descendants became kings of many realms. The youngest, Oranmiyan or Oranyan, received nothing but the land when the inheritance was divided. The others got money, cattle, beads and crowns. But they all lived on his land, so they had to pay him rent. He founded Oyo and became the father of Shango. In Ile-Ife stands Opa Oranmiyan, “Oranmiyan’s staff”, a stone pillar said to stand in his memory. A storm broke off its top in 1884. The sources give its height as anything from just over 3 to 5.5 metres. Radiocarbon tests suggest it is older than Oduduwa’s dynasty.",
+        "de": "Der Tradition nach wurden Oduduwas Nachkommen Könige vieler Reiche. Der jüngste, Oranmiyan oder Oranyan, bekam bei der Teilung des Erbes nichts als das Land. Die anderen erhielten Geld, Vieh, Perlen und Kronen. Doch alle lebten auf seinem Boden und mussten ihm deshalb Pacht zahlen. Er gründete Oyo und wurde Shangos Vater. In Ile-Ife steht Opa Oranmiyan, „Oranmiyans Stab“, eine Steinsäule, die an ihn erinnern soll. 1884 brach ein Sturm die Spitze ab. Die Quellen geben die Höhe mit gut 3 bis 5,5 Metern an. Radiokarbonproben deuten darauf hin, dass sie älter ist als Oduduwas Königshaus.",
+        "es": "Según la tradición, los descendientes de Oduduwa fueron reyes de muchos reinos. El más joven, Oranmiyan u Oranyan, no recibió más que la tierra al repartirse la herencia. Los demás obtuvieron dinero, ganado, cuentas y coronas. Pero todos vivían en su tierra, así que tenían que pagarle una renta. Fundó Oyo y fue el padre de Shango. En Ile-Ife se alza Opa Oranmiyan, «el bastón de Oranmiyan», un pilar de piedra que se dice erigido en su memoria. En 1884 una tormenta le rompió la punta. Las fuentes dan una altura de entre algo más de 3 y 5,5 metros. Las pruebas de radiocarbono indican que es anterior a la dinastía de Oduduwa.",
+        "fr": "Selon la tradition, les descendants d’Oduduwa devinrent rois de nombreux royaumes. Le plus jeune, Oranmiyan ou Oranyan, ne reçut que la terre lors du partage de l’héritage. Les autres obtinrent de l’argent, du bétail, des perles et des couronnes. Mais tous vivaient sur son sol et devaient donc lui payer un loyer. Il fonda Oyo et fut le père de Shango. À Ile-Ife se dresse Opa Oranmiyan, « le bâton d’Oranmiyan », un pilier de pierre qui serait élevé à sa mémoire. En 1884, une tempête en brisa le sommet. Les sources lui donnent une hauteur comprise entre un peu plus de 3 et 5,5 mètres. Des datations au radiocarbone laissent penser qu’il est antérieur à la dynastie d’Oduduwa."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Ile-Ife",
+          "en": "Ile-Ife",
+          "de": "Ile-Ife",
+          "es": "Ile-Ife",
+          "fr": "Ile-Ife"
+        },
+        "lat": 7.48333,
+        "lon": 4.55917
+      },
+      "sources": [
+        "johnson-1921-history-of-the-yorubas",
+        "wp-oranmiyan",
+        "wp-ife"
+      ]
+    },
+    {
+      "id": "shango-kungen",
+      "at": 1921,
+      "camera": {
+        "lat": 8.97472,
+        "lon": 4.3075,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Shango och Oya",
+        "en": "Shango and Oya",
+        "de": "Shango und Oya",
+        "es": "Shango y Oya",
+        "fr": "Shango et Oya"
+      },
+      "title": {
+        "sv": "Shango, kungen som andades eld: gamla Oyo",
+        "en": "Shango, the king who breathed fire: Old Oyo",
+        "de": "Shango, der König, der Feuer atmete: Alt-Oyo",
+        "es": "Shango, el rey que respiraba fuego: la antigua Oyo",
+        "fr": "Shango, le roi qui crachait le feu : l’ancienne Oyo"
+      },
+      "text": {
+        "sv": "Shango var kung i Oyo, enligt Johnson den fjärde och enligt Unesco den tredje. Det berättas att han var modig men våldsam och att eld och rök kom ur hans mun. En dag prövade han ett medel som drog till sig blixten. Den slog ned i hans eget palats, och flera av hans hustrur och barn dog. Shango lämnade staden, övergavs av sitt följe och dog vid Koso. Snart brann hus efter hus av blixtnedslag. Då sade hans vänner att han hämnades, och han blev åskans gud. Kungar och hjältar som blivit gudar sägs inte ha dött, utan ha försvunnit. Platsen är ruinerna av gamla Oyo, som övergavs på 1830-talet.",
+        "en": "Shango was king of Oyo, the fourth according to Johnson and the third according to UNESCO. It is told that he was brave but violent, and that fire and smoke came from his mouth. One day he tried out a preparation that attracted lightning. It struck his own palace, and several of his wives and children died. Shango left the city, was abandoned by his followers and died at Koso. Soon house after house burned from lightning strikes. His friends then said that he was taking revenge, and he became the god of thunder. Kings and heroes who have become gods are not said to have died, but to have disappeared. The place is the ruins of Old Oyo, abandoned in the 1830s.",
+        "de": "Shango war König von Oyo, nach Johnson der vierte, nach der UNESCO der dritte. Es wird erzählt, dass er mutig, aber gewalttätig war und dass Feuer und Rauch aus seinem Mund kamen. Eines Tages erprobte er ein Mittel, das den Blitz anzog. Dieser schlug in seinen eigenen Palast ein, und mehrere seiner Frauen und Kinder starben. Shango verließ die Stadt, wurde von seinem Gefolge verlassen und starb bei Koso. Bald brannte nach Blitzschlägen ein Haus nach dem anderen. Da sagten seine Freunde, er räche sich, und er wurde zum Gott des Donners. Von Königen und Helden, die zu Göttern wurden, heißt es nicht, sie seien gestorben, sondern sie seien verschwunden. Der Ort ist die Ruinenstätte Alt-Oyo, die in den 1830er-Jahren verlassen wurde.",
+        "es": "Shango fue rey de Oyo, el cuarto según Johnson y el tercero según la Unesco. Se cuenta que era valiente pero violento y que de su boca salían fuego y humo. Un día probó un preparado que atraía el rayo. Este cayó sobre su propio palacio, y murieron varias de sus esposas e hijos. Shango dejó la ciudad, su séquito lo abandonó y murió en Koso. Pronto, una casa tras otra ardió por la caída de rayos. Sus amigos dijeron entonces que se estaba vengando, y se convirtió en el dios del trueno. De los reyes y héroes convertidos en dioses no se dice que murieron, sino que desaparecieron. El lugar son las ruinas de la antigua Oyo, abandonada en la década de 1830.",
+        "fr": "Shango fut roi d’Oyo, le quatrième selon Johnson, le troisième selon l’UNESCO. On raconte qu’il était courageux mais violent, et que du feu et de la fumée sortaient de sa bouche. Un jour, il essaya une préparation qui attirait la foudre. Elle frappa son propre palais, et plusieurs de ses épouses et de ses enfants moururent. Shango quitta la ville, fut abandonné par sa suite et mourut à Koso. Bientôt, maison après maison brûla sous les coups de foudre. Ses amis dirent alors qu’il se vengeait, et il devint le dieu du tonnerre. Des rois et des héros devenus dieux, on ne dit pas qu’ils sont morts, mais qu’ils ont disparu. Le lieu est le site en ruine de l’ancienne Oyo, abandonnée dans les années 1830."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Oyo-Ile",
+          "en": "Oyo-Ile",
+          "de": "Oyo-Ile",
+          "es": "Oyo-Ile",
+          "fr": "Oyo-Ile"
+        },
+        "lat": 8.97472,
+        "lon": 4.3075
+      },
+      "sources": [
+        "johnson-1921-history-of-the-yorubas",
+        "unesco-sango-festival",
+        "wp-shango",
+        "wp-old-oyo"
+      ]
+    },
+    {
+      "id": "oya",
+      "at": 1921,
+      "camera": {
+        "lat": 9.15389,
+        "lon": 4.81194,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Shango och Oya",
+        "en": "Shango and Oya",
+        "de": "Shango und Oya",
+        "es": "Shango y Oya",
+        "fr": "Shango et Oya"
+      },
+      "title": {
+        "sv": "Oya, stormen och floden Niger",
+        "en": "Oya, the storm and the River Niger",
+        "de": "Oya, der Sturm und der Fluss Niger",
+        "es": "Oya, la tormenta y el río Níger",
+        "fr": "Oya, la tempête et le fleuve Niger"
+      },
+      "text": {
+        "sv": "Oya var Shangos hustru. Enligt Johnson var hon den enda av hustrurna som följde honom när han flydde. Men i Ira, staden där hon var född, förmådde hon inte gå längre bort från sitt hem. Också hon blev gudinna. Shango kastar blixten, och Oya är stormen som fäller träd och river höga hus. Floden Niger är helig för henne och heter Odo Oya på yoruba. I diktningen förvandlar hon sig ofta till en buffel, och hennes präster får inte döda bufflar. Dyrkan av henne spreds över Atlanten med människor som såldes som slavar. Ringen visar floden vid Jebba, ungefär.",
+        "en": "Oya was Shango’s wife. According to Johnson she was the only one of his wives who followed him when he fled. But in Ira, the town where she was born, she could not bring herself to go any further from home. She too became a goddess. Shango hurls the lightning, and Oya is the storm that fells trees and tears down tall houses. The River Niger is sacred to her and is called Odo Oya in Yoruba. In poetry she often turns into a buffalo, and her priests may not kill buffaloes. Her worship spread across the Atlantic with people who were sold as slaves. The ring shows the river near Jebba, approximately.",
+        "de": "Oya war Shangos Frau. Nach Johnson folgte sie ihm als einzige seiner Frauen, als er floh. Doch in Ira, ihrer Geburtsstadt, brachte sie es nicht über sich, sich weiter von ihrer Heimat zu entfernen. Auch sie wurde zur Göttin. Shango schleudert den Blitz, und Oya ist der Sturm, der Bäume fällt und hohe Häuser niederreißt. Der Fluss Niger ist ihr heilig und heißt auf Yoruba Odo Oya. In der Dichtung verwandelt sie sich oft in einen Büffel, und ihre Priester dürfen keine Büffel töten. Ihre Verehrung gelangte mit Menschen, die als Sklaven verkauft wurden, über den Atlantik. Der Ring zeigt ungefähr den Fluss bei Jebba.",
+        "es": "Oya era la esposa de Shango. Según Johnson, fue la única de sus esposas que lo siguió cuando huyó. Pero en Ira, la ciudad donde había nacido, no fue capaz de alejarse más de su hogar. También ella se convirtió en diosa. Shango lanza el rayo, y Oya es la tormenta que derriba árboles y casas altas. El río Níger es sagrado para ella y en yoruba se llama Odo Oya. En la poesía se transforma a menudo en búfalo, y sus sacerdotes no pueden matar búfalos. Su culto cruzó el Atlántico con personas vendidas como esclavas. El círculo muestra aproximadamente el río cerca de Jebba.",
+        "fr": "Oya était l’épouse de Shango. Selon Johnson, elle fut la seule de ses épouses à le suivre dans sa fuite. Mais à Ira, sa ville natale, elle ne put se résoudre à s’éloigner davantage de chez elle. Elle aussi devint une déesse. Shango lance la foudre, et Oya est la tempête qui abat les arbres et renverse les hautes maisons. Le fleuve Niger lui est consacré et s’appelle Odo Oya en yoruba. Dans la poésie, elle se change souvent en buffle, et ses prêtres n’ont pas le droit de tuer de buffles. Son culte a traversé l’Atlantique avec des personnes vendues comme esclaves. Le cercle indique approximativement le fleuve près de Jebba."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Odo Oya",
+          "en": "Odo Oya",
+          "de": "Odo Oya",
+          "es": "Odo Oya",
+          "fr": "Odo Oya"
+        },
+        "lat": 9.15389,
+        "lon": 4.81194,
+        "approx": true
+      },
+      "sources": [
+        "johnson-1921-history-of-the-yorubas",
+        "wp-oya",
+        "wp-jebba"
+      ]
+    },
+    {
+      "id": "shango-firas",
+      "at": 2023,
+      "camera": {
+        "lat": 7.84167,
+        "lon": 3.93056,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Shango och Oya",
+        "en": "Shango and Oya",
+        "de": "Shango und Oya",
+        "es": "Shango y Oya",
+        "fr": "Shango et Oya"
+      },
+      "title": {
+        "sv": "Shango firas: Oyo i dag",
+        "en": "Shango is celebrated: Oyo today",
+        "de": "Shango wird gefeiert: Oyo heute",
+        "es": "Se celebra a Shango: Oyo hoy",
+        "fr": "On fête Shango : Oyo aujourd’hui"
+      },
+      "text": {
+        "sv": "När gamla Oyo övergavs på 1830-talet byggdes en ny huvudstad längre söderut. Här firas Shango varje augusti i tio dagar, nära det gamla Kosotemplet. Festen inleder yorubas traditionella nyår. Man delar rostad ny jams och palmolja, flätar håret och klär sig i rött och vitt. Man sjunger, berättar, trummar och dansar, och barnen lär sig av de äldre. Unesco förde upp festen på sin lista över immateriella kulturarv 2023. Två helgedomar har delar som är hemliga och bara öppna för invigda. Därför berättar vi inte mer om dem.",
+        "en": "When Old Oyo was abandoned in the 1830s, a new capital was built further south. Here Shango is celebrated for ten days every August, near the ancient Koso temple. The festival opens the traditional Yoruba new year. People share roasted new yam and palm oil, plait their hair and dress in red and white. They chant, tell stories, drum and dance, and the children learn from their elders. In 2023 UNESCO added the festival to its list of intangible cultural heritage. Two shrines have aspects that are secret and open only to initiates. That is why we say no more about them.",
+        "de": "Als Alt-Oyo in den 1830er-Jahren verlassen wurde, entstand weiter südlich eine neue Hauptstadt. Hier wird Shango jedes Jahr im August zehn Tage lang gefeiert, nahe dem alten Koso-Tempel. Das Fest eröffnet das traditionelle Neujahr der Yoruba. Man teilt gerösteten neuen Yams und Palmöl, flicht sich die Haare und kleidet sich in Rot und Weiß. Es wird gesungen, erzählt, getrommelt und getanzt, und die Kinder lernen von den Älteren. 2023 nahm die UNESCO das Fest in ihre Liste des immateriellen Kulturerbes auf. Zu zwei Schreinen gehört Geheimes, das nur Eingeweihten zugänglich ist. Deshalb erzählen wir nicht mehr darüber.",
+        "es": "Cuando la antigua Oyo fue abandonada en la década de 1830, se construyó una nueva capital más al sur. Aquí se celebra a Shango cada agosto durante diez días, cerca del antiguo templo de Koso. La fiesta abre el año nuevo tradicional yoruba. Se comparten ñame nuevo asado y aceite de palma, se trenza el cabello y se viste de rojo y blanco. Se canta, se cuentan historias, se toca el tambor y se baila, y los niños aprenden de los mayores. En 2023 la Unesco incluyó la fiesta en su lista del patrimonio cultural inmaterial. Dos santuarios tienen aspectos secretos, abiertos solo a los iniciados. Por eso no contamos más sobre ellos.",
+        "fr": "Quand l’ancienne Oyo fut abandonnée dans les années 1830, une nouvelle capitale fut bâtie plus au sud. On y fête Shango chaque année en août, pendant dix jours, près de l’ancien temple de Koso. La fête ouvre le nouvel an traditionnel yoruba. On partage de l’igname nouvelle grillée et de l’huile de palme, on se tresse les cheveux et l’on s’habille de rouge et de blanc. On chante, on raconte, on joue du tambour et l’on danse, et les enfants apprennent auprès des aînés. En 2023, l’UNESCO a inscrit la fête sur sa liste du patrimoine culturel immatériel. Deux sanctuaires comportent des aspects secrets, réservés aux initiés. C’est pourquoi nous n’en disons pas plus."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Oyo",
+          "en": "Oyo",
+          "de": "Oyo",
+          "es": "Oyo",
+          "fr": "Oyo"
+        },
+        "lat": 7.84167,
+        "lon": 3.93056
+      },
+      "sources": [
+        "unesco-sango-festival",
+        "unesco-sango-decision",
+        "wp-oyo-oyo-state",
+        "wp-old-oyo"
+      ]
+    },
+    {
+      "id": "osun-osogbo",
+      "at": 2005,
+      "camera": {
+        "lat": 7.75556,
+        "lon": 4.55222,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Osun",
+        "en": "Osun",
+        "de": "Osun",
+        "es": "Osun",
+        "fr": "Osun"
+      },
+      "title": {
+        "sv": "Osun och staden Osogbo",
+        "en": "Osun and the city of Osogbo",
+        "de": "Osun und die Stadt Osogbo",
+        "es": "Osun y la ciudad de Osogbo",
+        "fr": "Osun et la ville d’Osogbo"
+      },
+      "text": {
+        "sv": "En grupp människor flydde från svält och slog sig ned vid floden Osun. De leddes av jägaren Olutimehin. Då steg flodgudinnan Osun, som också skrivs Oshun, upp ur vattnet. Hon visade dem till platsen där Osogbo ligger och lovade att skydda dem, om de offrade till henne varje år. Så berättas det i Osogbo, och varje augusti går en procession till hennes lund. En ung kvinna av kunglig släkt, arugba, bär offergåvan. Osun hör också ihop med kärlek, fruktsamhet och rikedom. Lunden är helig och sedan 2005 ett världsarv.",
+        "en": "A group of people fled famine and settled by the Osun river. They were led by the hunter Olutimehin. Then the river goddess Osun, also written Oshun, rose out of the water. She directed them to the place where Osogbo lies and promised to protect them if they made a sacrifice to her every year. So it is told in Osogbo, and every August a procession goes to her grove. A young woman of royal lineage, the arugba, carries the offering. Osun is also associated with love, fertility and wealth. The grove is sacred and has been a World Heritage Site since 2005.",
+        "de": "Eine Gruppe von Menschen floh vor einer Hungersnot und ließ sich am Fluss Osun nieder. Der Jäger Olutimehin führte sie an. Da stieg die Flussgöttin Osun, auch Oshun geschrieben, aus dem Wasser. Sie wies ihnen den Ort, an dem Osogbo liegt, und versprach, sie zu beschützen, wenn sie ihr jedes Jahr opferten. So wird es in Osogbo erzählt, und jedes Jahr im August zieht eine Prozession zu ihrem Hain. Eine junge Frau aus königlicher Familie, die Arugba, trägt die Opfergabe. Osun steht auch für Liebe, Fruchtbarkeit und Reichtum. Der Hain ist heilig und seit 2005 Welterbe.",
+        "es": "Un grupo de personas huyó del hambre y se instaló junto al río Osun. Lo guiaba el cazador Olutimehin. Entonces la diosa del río, Osun, escrita también Oshun, surgió del agua. Les indicó el lugar donde está Osogbo y prometió protegerlos si cada año le hacían un sacrificio. Así se cuenta en Osogbo, y cada agosto una procesión va hasta su bosque. Una joven de linaje real, la arugba, lleva la ofrenda. Osun se asocia también con el amor, la fertilidad y la riqueza. El bosque es sagrado y desde 2005 es Patrimonio de la Humanidad.",
+        "fr": "Un groupe de personnes fuyant la famine s’installa au bord du fleuve Osun. Le chasseur Olutimehin les conduisait. Alors la déesse du fleuve, Osun, qu’on écrit aussi Oshun, sortit de l’eau. Elle leur indiqua le lieu où se trouve Osogbo et promit de les protéger s’ils lui offraient un sacrifice chaque année. C’est ce que l’on raconte à Osogbo, et chaque année en août une procession se rend à son bois. Une jeune femme de lignée royale, l’arugba, porte l’offrande. Osun est aussi associée à l’amour, à la fertilité et à la richesse. Le bois est sacré et inscrit au patrimoine mondial depuis 2005."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "osun-osogbo-varldsarv-2005",
+      "sources": [
+        "wp-osun-osogbo",
+        "wp-oshun"
+      ]
+    },
+    {
+      "id": "over-atlanten",
+      "at": 1986,
+      "camera": {
+        "lat": -12.99708,
+        "lon": -38.49488,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Över havet",
+        "en": "Across the sea",
+        "de": "Über das Meer",
+        "es": "A través del mar",
+        "fr": "Au-delà de la mer"
+      },
+      "title": {
+        "sv": "Gudarna korsar Atlanten: Salvador",
+        "en": "The gods cross the Atlantic: Salvador",
+        "de": "Die Gottheiten überqueren den Atlantik: Salvador",
+        "es": "Los dioses cruzan el Atlántico: Salvador",
+        "fr": "Les divinités traversent l’Atlantique : Salvador"
+      },
+      "text": {
+        "sv": "Många yoruba fördes som förslavade till Amerika, och deras gudar följde med. Ur flera västafrikanska och centralafrikanska religioner och katolicismen växte candomblé fram i Brasilien och santería i Kuba på 1800-talet. Shango heter där Xangô och Changó, Osun heter Oxum och Ochún. Gudarna kopplades till katolska helgon. Templet Casa Branca i Salvador grundades troligen omkring 1830. Enligt muntlig tradition började det med tre frigivna afrikanska kvinnor, och kvinnor har lett det sedan dess. Huvudbyggnaden är tillägnad Xangô.",
+        "en": "Many Yoruba were taken to the Americas as slaves, and their gods came with them. Out of several West and Central African religions and Catholicism grew Candomblé in Brazil and Santería in Cuba in the 19th century. There Shango is called Xangô and Changó, and Osun is called Oxum and Ochún. The gods were linked with Catholic saints. The Casa Branca temple in Salvador was probably founded around 1830. According to oral tradition it began with three freed African women, and women have led it ever since. The main building is dedicated to Xangô.",
+        "de": "Viele Yoruba wurden als Versklavte nach Amerika verschleppt, und ihre Gottheiten kamen mit. Aus mehreren west- und zentralafrikanischen Religionen und dem Katholizismus entstanden im 19. Jahrhundert Candomblé in Brasilien und Santería auf Kuba. Shango heißt dort Xangô und Changó, Osun heißt Oxum und Ochún. Die Gottheiten wurden mit katholischen Heiligen verbunden. Der Tempel Casa Branca in Salvador wurde wahrscheinlich um 1830 gegründet. Nach mündlicher Überlieferung begann er mit drei freigelassenen Afrikanerinnen, und seither haben ihn Frauen geleitet. Das Hauptgebäude ist Xangô geweiht.",
+        "es": "Muchos yorubas fueron llevados a América como esclavos, y sus dioses viajaron con ellos. De varias religiones de África occidental y central y del catolicismo surgieron en el siglo XIX el candomblé en Brasil y la santería en Cuba. Allí Shango se llama Xangô y Changó, y Osun se llama Oxum y Ochún. Los dioses se vincularon con santos católicos. El templo Casa Branca, en Salvador, se fundó probablemente hacia 1830. Según la tradición oral empezó con tres africanas libertas, y desde entonces lo han dirigido mujeres. El edificio principal está dedicado a Xangô.",
+        "fr": "De nombreux Yoruba furent emmenés comme esclaves en Amérique, et leurs divinités les suivirent. De plusieurs religions d’Afrique de l’Ouest et d’Afrique centrale et du catholicisme naquirent au XIXe siècle le candomblé au Brésil et la santería à Cuba. Shango s’y appelle Xangô et Changó, Osun s’y appelle Oxum et Ochún. Les divinités furent associées à des saints catholiques. Le temple Casa Branca, à Salvador, fut probablement fondé vers 1830. Selon la tradition orale, il commença avec trois Africaines affranchies, et des femmes l’ont dirigé depuis. Le bâtiment principal est dédié à Xangô."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "casa-branca-kulturarv-1986",
+      "sources": [
+        "wp-casa-branca-do-engenho-velho",
+        "wp-candomble",
+        "wp-santeria",
+        "wp-shango",
+        "wp-oshun"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2026,
+      "camera": {
+        "lat": -13.01118,
+        "lon": -38.49134,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Traditionen i dag",
+        "en": "The tradition today",
+        "de": "Die Tradition heute",
+        "es": "La tradición hoy",
+        "fr": "La tradition aujourd’hui"
+      },
+      "title": {
+        "sv": "Så lever traditionen i dag: Rio Vermelho i Salvador",
+        "en": "The living tradition today: Rio Vermelho in Salvador",
+        "de": "So lebt die Tradition heute: Rio Vermelho in Salvador",
+        "es": "La tradición viva hoy: Rio Vermelho, en Salvador",
+        "fr": "La tradition vivante aujourd’hui : Rio Vermelho, à Salvador"
+      },
+      "text": {
+        "sv": "Den 2 februari varje år samlas tusentals människor vid stranden i Rio Vermelho för att hedra Iemanjá. Blommor, parfym och speglar läggs i korgar som fiskare för ut till havs. Så har man gjort sedan 1920-talet. I Nigeria är hon Yemoja, en flodgudinna som främst hör ihop med floden Ogun. I Brasilien och Kuba dyrkas hon mest som havets gudinna. Yorubas religion har flera miljoner utövare i världen. Den 20 augusti är Isese Day, en dag för religionen och kulturen. År 2026 gav fyra delstater i Nigeria ledigt: Lagos, Ogun, Oyo och Osun.",
+        "en": "On 2 February every year thousands of people gather by the beach in Rio Vermelho to honour Iemanjá. Flowers, perfume and mirrors are placed in baskets that fishermen take out to sea. This has been done since the 1920s. In Nigeria she is Yemoja, a river goddess associated above all with the Ogun River. In Brazil and Cuba she is worshipped mainly as the goddess of the sea. Yoruba religion has several million followers worldwide. 20 August is Isese Day, a day for the religion and its culture. In 2026 four Nigerian states gave people the day off: Lagos, Ogun, Oyo and Osun.",
+        "de": "Am 2. Februar jedes Jahres versammeln sich Tausende Menschen am Strand von Rio Vermelho, um Iemanjá zu ehren. Blumen, Parfüm und Spiegel werden in Körbe gelegt, die Fischer aufs Meer hinausfahren. So geschieht es seit den 1920er-Jahren. In Nigeria ist sie Yemoja, eine Flussgöttin, die vor allem mit dem Fluss Ogun verbunden ist. In Brasilien und auf Kuba wird sie hauptsächlich als Göttin des Meeres verehrt. Die Religion der Yoruba hat weltweit mehrere Millionen Anhänger. Am 20. August ist Isese Day, ein Tag für die Religion und ihre Kultur. 2026 gaben vier Bundesstaaten Nigerias an diesem Tag frei: Lagos, Ogun, Oyo und Osun.",
+        "es": "El 2 de febrero de cada año miles de personas se reúnen junto a la playa en Rio Vermelho para honrar a Iemanjá. Se ponen flores, perfume y espejos en cestas que los pescadores llevan mar adentro. Así se hace desde la década de 1920. En Nigeria es Yemoja, una diosa de los ríos ligada sobre todo al río Ogun. En Brasil y Cuba se la venera principalmente como diosa del mar. La religión yoruba tiene varios millones de seguidores en el mundo. El 20 de agosto es el Isese Day, un día dedicado a la religión y su cultura. En 2026 cuatro estados de Nigeria dieron el día libre: Lagos, Ogun, Oyo y Osun.",
+        "fr": "Le 2 février de chaque année, des milliers de personnes se rassemblent près de la plage, à Rio Vermelho, pour honorer Iemanjá. Des fleurs, du parfum et des miroirs sont déposés dans des corbeilles que des pêcheurs emportent au large. Il en est ainsi depuis les années 1920. Au Nigeria, elle est Yemoja, une déesse des rivières liée surtout au fleuve Ogun. Au Brésil et à Cuba, on la vénère principalement comme déesse de la mer. La religion yoruba compte plusieurs millions de fidèles dans le monde. Le 20 août est l’Isese Day, une journée consacrée à la religion et à sa culture. En 2026, quatre États du Nigeria ont accordé un jour de congé : Lagos, Ogun, Oyo et Osun."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Rio Vermelho",
+          "en": "Rio Vermelho",
+          "de": "Rio Vermelho",
+          "es": "Rio Vermelho",
+          "fr": "Rio Vermelho"
+        },
+        "lat": -13.01118,
+        "lon": -38.49134
+      },
+      "sources": [
+        "wp-yemoja",
+        "wp-pt-festa-de-iemanja",
+        "wp-pt-rio-vermelho",
+        "wp-rio-vermelho",
+        "wp-yoruba-religion",
+        "legit-isese-day-2026"
+      ]
+    }
+  ]
+}

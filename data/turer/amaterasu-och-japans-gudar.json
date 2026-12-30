@@ -110,6 +110,26 @@
         "events"
       ],
       "open": "kojiki-712",
+      "image": {
+        "file": "images/turer/amaterasu-kunisada-1856.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Solgudinnan Amaterasu kommer ut ur grottan. Mittdelen av ett träsnitt av Utagawa Kunisada, 1856.",
+          "en": "The sun goddess Amaterasu comes out of the cave. Centre panel of a woodblock print by Utagawa Kunisada, 1856.",
+          "de": "Die Sonnengöttin Amaterasu kommt aus der Höhle. Mittelteil eines Farbholzschnitts von Utagawa Kunisada, 1856.",
+          "es": "La diosa del sol Amaterasu sale de la cueva. Parte central de una xilografía de Utagawa Kunisada, 1856.",
+          "fr": "La déesse du soleil Amaterasu sort de la grotte. Partie centrale d’une estampe d’Utagawa Kunisada, 1856."
+        },
+        "credit": "Utagawa Kunisada (Toyokuni III), Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-amaterasu"
+      },
       "sources": [
         "wp-kojiki",
         "wp-nihon-shoki",

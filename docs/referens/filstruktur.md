@@ -232,6 +232,7 @@ js/ui/lineage-sheet.js  släktträdet: ett ark (dialog) med föregångare, riket
 js/ui/flatmap.js      Platt vy: platt karta med zoom och panorering
 js/ui/region-marks.js regionvyns numrerade markörer, bricka, högar och ortnamn som knappar och på kartans canvas (#1642)
 js/ui/places-here.js   raden "Länder och landskap här": knappar för platserna under mitten av vyn när konturerna syns (#1954)
+js/ui/mobil-lager.js   telefonen i ämnesläget: högst fyra lager över klotet; Spela och Mer i ämnesraden, etiketterna kort (#5554)
 js/ui/global-box.js    rutan "Hela jorden": globala händelser för året eller intervallet, utan markör; en rad öppnar faktarutan (#3386)
 js/ui/justnu.js       raden "Just nu" under årtalet medan man följer något: märken för läge, vy, tidsfönster och kategorier och ×, utan egen återställning (#3466, #4363)
 js/just-nu-rules.js   vad märkena i raden Just nu säger (rena funktioner, prövade i tests/just-nu-rules.test.mjs, #3466)

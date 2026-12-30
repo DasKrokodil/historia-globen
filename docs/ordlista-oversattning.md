@@ -1254,6 +1254,16 @@ I texter som besökaren ser heter kortet *Visste du?-kort* (inte *fun fact*); K�
 | förslavade människor (inte "slavar") | enslaved people | versklavte Menschen | personas esclavizadas | personnes réduites en esclavage |
 | Windward Coast | the Windward Coast | die Windward Coast | la Costa de Barlovento | la Côte au Vent (Windward Coast) |
 
+## Punktskrift (#5560, 2026-12-30)
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| punktskrift, blindskrift (Brailles system) | braille | Brailleschrift | el braille | le braille |
+| punktskrift (andra system med upphöjda punkter) | dot script | Punktschrift | escritura de puntos | écriture en points |
+| upphöjda bokstäver, upphöjda punkter | raised letters, raised dots | erhabene Buchstaben, erhabene Punkte | letras en relieve, puntos en relieve | lettres en relief, points saillants |
+| blinda (människor, elever) | blind people, blind pupils | blinde Menschen, blinde Schüler | personas ciegas, alumnos ciegos | les aveugles, élèves aveugles |
+| Marrakechfördraget | the Marrakesh Treaty | der Vertrag von Marrakesch | el Tratado de Marrakech | le traité de Marrakech |
+
 ## Ämne (#5055, provläget ?prova=amnen)
 
 **Ändrat 2026-12-29 (#5350 f, DasKrokodils ja):** gränssnittet har ett enda ord, "ämne", också för de 22 handplockade temana i `data/teman.json` (Sök, Meny, kort, Hjälp, Kom igång). I koden och datan heter de fortfarande teman (`theme.*`, `data/teman.json`); bara de synliga orden ändrades, inte strukturen. Svenskans "ämne" betyder alltså både en grupp av kategorier (data/amnen.json) och ett handplockat tema; på de andra språken gäller samma ord (engelska subject, tyska Bereich, spanska ámbito, franska domaine).
@@ -1261,3 +1271,19 @@ I texter som besökaren ser heter kortet *Visste du?-kort* (inte *fun fact*); K�
 | Svenska | Engelska | Tyska | Spanska | Franska | Nyckel |
 |---|---|---|---|---|---|
 | ämne | subject | Bereich (inte Thema) | ámbito (inte tema) | domaine (inte thème) | `amne.*` |
+
+## Teckenspråk (#5559, 2026-12-30)
+
+Varje teckenspråk är ett eget språk med eget namn. Skriv *döv* (aldrig "dövstum"), *teckna* och *hörande*. I löptext skrivs namnet ut och förkortningen sätts inom parentes första gången.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| teckenspråk | sign language | Gebärdensprache (inte Zeichensprache) | lengua de señas | langue des signes |
+| tecken; teckna | sign; to sign | Gebärde; gebärden | seña; usar señas | signe; signer |
+| döva; hörande | deaf people; hearing people | Gehörlose; Hörende | personas sordas; oyentes | sourds; entendants |
+| dövskola, skola för döva | school for deaf pupils | Gehörlosenschule | escuela para personas sordas | école pour sourds |
+| talspråk | spoken language | Lautsprache | lengua hablada | langue parlée |
+| amerikanskt teckenspråk (ASL) | American Sign Language (ASL) | Amerikanische Gebärdensprache (ASL) | lengua de señas estadounidense (ASL) | langue des signes américaine (ASL) |
+| brittiskt teckenspråk (BSL) | British Sign Language (BSL) | Britische Gebärdensprache (BSL) | lengua de señas británica (BSL) | langue des signes britannique (BSL) |
+| franskt teckenspråk (LSF) | French Sign Language (LSF) | Französische Gebärdensprache (LSF) | lengua de señas francesa (LSF) | langue des signes française (LSF) |
+| svenskt teckenspråk | Swedish Sign Language | Schwedische Gebärdensprache | lengua de señas sueca | langue des signes suédoise |

@@ -1,0 +1,612 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "gilgamesh-inanna-och-marduk",
+  "group": "tid",
+  "title": {
+    "sv": "Gilgamesh, Inanna och Marduk",
+    "en": "Gilgamesh, Inanna and Marduk",
+    "de": "Gilgamesch, Inanna und Marduk",
+    "es": "Gilgamesh, Inanna y Marduk",
+    "fr": "Gilgamesh, Inanna et Marduk"
+  },
+  "summary": {
+    "sv": "Följ mesopotamisk mytologi från Inannas färd till dödsriket till Gilgameshs sökande efter evigt liv, i städer där gudarna dyrkades och lertavlorna skrevs eller hittades.",
+    "en": "Follow Mesopotamian mythology from Inanna’s journey to the underworld to Gilgamesh’s search for eternal life, in cities where the gods were worshipped and the clay tablets were written or found.",
+    "de": "Folgen Sie der mesopotamischen Mythologie von Inannas Reise in die Unterwelt bis zu Gilgameschs Suche nach dem ewigen Leben, in Städten, in denen die Götter verehrt und die Tontafeln geschrieben oder gefunden wurden.",
+    "es": "Siga la mitología mesopotámica desde el viaje de Inanna al inframundo hasta la búsqueda de la vida eterna de Gilgamesh, en ciudades donde se veneraba a los dioses y se escribieron o hallaron las tablillas de arcilla.",
+    "fr": "Suivez la mythologie mésopotamienne, du voyage d’Inanna au royaume des morts à la quête de vie éternelle de Gilgamesh, dans des villes où les dieux étaient vénérés et où les tablettes d’argile ont été écrites ou trouvées."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Berättelsen om Gilgamesh skrevs på lertavlor. Några av de bästa avskrifterna låg i kung Assurbanipals bibliotek i Nineve.",
+        "en": "The story of Gilgamesh was written on clay tablets. Some of the best copies lay in King Ashurbanipal’s library in Nineveh.",
+        "de": "Die Erzählung von Gilgamesch wurde auf Tontafeln geschrieben. Einige der besten Abschriften lagen in der Bibliothek des Königs Assurbanipal in Ninive.",
+        "es": "El relato de Gilgamesh se escribió en tablillas de arcilla. Algunas de las mejores copias estaban en la biblioteca del rey Asurbanipal, en Nínive.",
+        "fr": "Le récit de Gilgamesh a été écrit sur des tablettes d’argile. Certaines des meilleures copies se trouvaient dans la bibliothèque du roi Assurbanipal, à Ninive."
+      },
+      "sources": [
+        "wp-epic-of-gilgamesh",
+        "wp-library-of-ashurbanipal"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "De tolv lika stora stjärntecknen infördes av babyloniska astronomer omkring 400 f.Kr.",
+        "en": "The twelve equal star signs were introduced by Babylonian astronomers about 400 BC.",
+        "de": "Die zwölf gleich großen Sternzeichen wurden um 400 v. Chr. von babylonischen Astronomen eingeführt.",
+        "es": "Los doce signos iguales del zodiaco los introdujeron astrónomos babilonios hacia 400 a. C.",
+        "fr": "Les douze signes égaux du zodiaque ont été introduits par des astronomes babyloniens vers 400 av. J.-C."
+      },
+      "sources": [
+        "wp-zodiac"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "När Enuma Elish skrevs är omstritt. Förslagen går från 1700-talet f.Kr. till början av det första årtusendet f.Kr.",
+        "en": "When Enuma Elish was written is disputed. Suggestions range from the 18th century BC to the early first millennium BC.",
+        "de": "Wann Enuma Elisch entstand, ist umstritten. Die Vorschläge reichen vom 18. Jahrhundert v. Chr. bis zum Beginn des ersten Jahrtausends v. Chr.",
+        "es": "Se discute cuándo se escribió el Enuma Elish. Las propuestas van del siglo XVIII a. C. a comienzos del primer milenio a. C.",
+        "fr": "La date de l’Enuma Elish est débattue. Les propositions vont du XVIIIe siècle av. J.-C. au début du premier millénaire av. J.-C."
+      },
+      "sources": [
+        "snl-marduk",
+        "wp-enuma-elis"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Om Gilgamesh har funnits på riktigt vet vi inte säkert.",
+        "en": "We do not know for certain whether Gilgamesh really existed.",
+        "de": "Ob Gilgamesch wirklich gelebt hat, wissen wir nicht sicher.",
+        "es": "No sabemos con certeza si Gilgamesh existió de verdad.",
+        "fr": "Nous ne savons pas avec certitude si Gilgamesh a réellement existé."
+      },
+      "sources": [
+        "snl-gilgamesh"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "nineve",
+      "at": -649,
+      "camera": {
+        "lat": 36.3594,
+        "lon": 43.1528,
+        "zoom": 1.7
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Gudarna och lertavlorna i Nineve, 600-talet f.Kr.",
+        "en": "The gods and the clay tablets of Nineveh, 7th century BC",
+        "de": "Die Götter und die Tontafeln von Ninive, 7. Jahrhundert v. Chr.",
+        "es": "Los dioses y las tablillas de arcilla de Nínive, siglo VII a. C.",
+        "fr": "Les dieux et les tablettes d’argile de Ninive, VIIe siècle av. J.-C."
+      },
+      "text": {
+        "sv": "Enligt mesopotamisk mytologi styrs världen av många gudar. Enlil bestämmer över vinden och ödet. Enki är det söta vattnets och vishetens gud, och Inanna är kärlekens och krigets gudinna. Många gudar har ett sumeriskt och ett akkadiskt namn: Enki heter också Ea, och Inanna heter Ishtar. Mycket vet vi tack vare lertavlor som kung Assurbanipal samlade i Nineve på 600-talet f.Kr. Åren i turen visar när texter skrevs och tempel stod. Berättelserna själva har inget årtal. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "In Mesopotamian mythology many gods rule the world. Enlil governs the wind and fate. Enki is the god of fresh water and wisdom, and Inanna is the goddess of love and war. Many gods have a Sumerian and an Akkadian name: Enki is also called Ea, and Inanna is called Ishtar. We know much of this thanks to clay tablets that King Ashurbanipal collected in Nineveh in the 7th century BC. The years in this tour show when texts were written and temples stood. The stories themselves have no date. There is a short summary under Layers: switch on Mythology and open the list.",
+        "de": "In der mesopotamischen Mythologie lenken viele Götter die Welt. Enlil bestimmt über den Wind und das Schicksal. Enki ist der Gott des Süßwassers und der Weisheit, und Inanna ist die Göttin der Liebe und des Krieges. Viele Götter haben einen sumerischen und einen akkadischen Namen: Enki heißt auch Ea, und Inanna heißt Ischtar. Vieles wissen wir dank der Tontafeln, die König Assurbanipal im 7. Jahrhundert v. Chr. in Ninive sammelte. Die Jahre der Tour zeigen, wann Texte geschrieben wurden und Tempel standen. Die Erzählungen selbst haben kein Datum. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "Según la mitología mesopotámica, muchos dioses gobiernan el mundo. Enlil decide sobre el viento y el destino. Enki es el dios del agua dulce y de la sabiduría, e Inanna es la diosa del amor y de la guerra. Muchos dioses tienen un nombre sumerio y otro acadio: Enki también se llama Ea, e Inanna se llama Ishtar. Sabemos mucho gracias a las tablillas de arcilla que el rey Asurbanipal reunió en Nínive en el siglo VII a. C. Los años del recorrido indican cuándo se escribieron los textos y existieron los templos. Los relatos en sí no tienen fecha. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Selon la mythologie mésopotamienne, de nombreux dieux gouvernent le monde. Enlil décide du vent et du destin. Enki est le dieu de l’eau douce et de la sagesse, et Inanna la déesse de l’amour et de la guerre. Beaucoup de dieux ont un nom sumérien et un nom akkadien : Enki s’appelle aussi Ea, et Inanna s’appelle Ishtar. Nous savons beaucoup de choses grâce aux tablettes d’argile que le roi Assurbanipal a réunies à Ninive au VIIe siècle av. J.-C. Les années de la visite indiquent quand les textes ont été écrits et quand les temples existaient. Les récits eux-mêmes n’ont pas de date. Un court résumé se trouve dans Couches : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Nineve",
+          "en": "Nineveh",
+          "de": "Ninive",
+          "es": "Nínive",
+          "fr": "Ninive"
+        },
+        "lat": 36.3594,
+        "lon": 43.1528
+      },
+      "image": {
+        "file": "images/turer/syndaflodstavlan.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Tavlan med berättelsen om den stora floden, ur biblioteket i Nineve. British Museum, nutida foto (2010).",
+          "en": "The tablet with the story of the great flood, from the library at Nineveh. British Museum, modern photo (2010).",
+          "de": "Die Tafel mit der Erzählung von der großen Flut, aus der Bibliothek in Ninive. British Museum, heutiges Foto (2010).",
+          "es": "La tablilla con el relato del gran diluvio, de la biblioteca de Nínive. Museo Británico, foto actual (2010).",
+          "fr": "La tablette du récit du grand déluge, de la bibliothèque de Ninive. British Museum, photo actuelle (2010)."
+        },
+        "credit": "Foto: Fæ, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-flodtavlan"
+      },
+      "sources": [
+        "wp-library-of-ashurbanipal",
+        "snl-enlil",
+        "snl-enki",
+        "snl-inanna",
+        "wp-descent-of-inanna"
+      ]
+    },
+    {
+      "id": "eridu",
+      "at": -2099,
+      "camera": {
+        "lat": 30.81583,
+        "lon": 45.99611,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Enki och det söta vattnet: templet i Eridu, omkring 2100 f.Kr.",
+        "en": "Enki and the fresh water: the temple at Eridu, about 2100 BC",
+        "de": "Enki und das Süßwasser: der Tempel in Eridu, um 2100 v. Chr.",
+        "es": "Enki y el agua dulce: el templo de Eridu, hacia 2100 a. C.",
+        "fr": "Enki et l’eau douce : le temple d’Eridu, vers 2100 av. J.-C."
+      },
+      "text": {
+        "sv": "Under jorden finns Abzu, det söta vattnet, där Enki råder. En sumerisk dikt berättar att han bygger sitt tempel i Eridu av silver och den blå stenen lapis lazuli. Sedan bjuder han de andra gudarna på öl i Nippur. En annan myt berättar att Inanna kommer på besök. Enki dricker sig berusad och ger henne allt som hör till kulturen, bland annat skrivkonsten och musiken. Hon tar det med sig hem till Uruk. I Eridu har arkeologer hittat rester av många tempel, byggda ovanpå varandra. Kung Ur-Nammu lät bygga ett trapptorn över dem, omkring 2100 f.Kr.",
+        "en": "Beneath the earth lies the Abzu, the fresh water, where Enki rules. A Sumerian poem tells how he builds his temple in Eridu from silver and the blue stone lapis lazuli. Then he treats the other gods to beer in Nippur. Another myth tells how Inanna comes to visit. Enki gets drunk and gives her everything that belongs to culture, including writing and music. She takes it home to Uruk. At Eridu, archaeologists have found the remains of many temples, built one on top of the other. King Ur-Nammu had a stepped tower built over them, about 2100 BC.",
+        "de": "Unter der Erde liegt der Abzu, das Süßwasser, in dem Enki herrscht. Ein sumerisches Gedicht erzählt, dass er seinen Tempel in Eridu aus Silber und dem blauen Stein Lapislazuli baut. Danach lädt er die anderen Götter in Nippur zum Bier ein. Ein anderer Mythos erzählt von einem Besuch Inannas. Enki betrinkt sich und schenkt ihr alles, was zur Kultur gehört, darunter die Schreibkunst und die Musik. Sie nimmt es mit nach Uruk. In Eridu fanden Archäologen Reste vieler Tempel, die übereinander gebaut waren. König Ur-Nammu ließ um 2100 v. Chr. einen Stufenturm darüber errichten.",
+        "es": "Bajo la tierra está el Abzu, el agua dulce, donde reina Enki. Un poema sumerio cuenta que construye su templo de Eridu con plata y con la piedra azul lapislázuli. Después invita a los demás dioses a cerveza en Nippur. Otro mito cuenta que Inanna llega de visita. Enki se emborracha y le regala todo lo que forma parte de la cultura, entre otras cosas la escritura y la música. Ella se lo lleva a Uruk. En Eridu, los arqueólogos han hallado restos de muchos templos, construidos unos encima de otros. El rey Ur-Nammu mandó levantar sobre ellos una torre escalonada hacia 2100 a. C.",
+        "fr": "Sous la terre se trouve l’Abzu, l’eau douce, où règne Enki. Un poème sumérien raconte qu’il bâtit son temple d’Eridu en argent et en lapis-lazuli, une pierre bleue. Puis il offre de la bière aux autres dieux à Nippur. Un autre mythe raconte la visite d’Inanna. Enki s’enivre et lui donne tout ce qui fait la culture, dont l’écriture et la musique. Elle l’emporte chez elle, à Uruk. À Eridu, des archéologues ont trouvé les restes de nombreux temples, bâtis les uns sur les autres. Le roi Ur-Nammu y a fait élever une tour à degrés vers 2100 av. J.-C."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Eridu",
+          "en": "Eridu",
+          "de": "Eridu",
+          "es": "Eridu",
+          "fr": "Eridu"
+        },
+        "lat": 30.81583,
+        "lon": 45.99611
+      },
+      "sources": [
+        "etcsl-enki-nibru",
+        "snl-inanna",
+        "wp-eridu",
+        "wp-code-of-ur-nammu"
+      ]
+    },
+    {
+      "id": "inanna-uruk",
+      "at": -1699,
+      "camera": {
+        "lat": 31.32417,
+        "lon": 45.63722,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Inanna och dödsriket",
+        "en": "Inanna and the underworld",
+        "de": "Inanna und die Unterwelt",
+        "es": "Inanna y el inframundo",
+        "fr": "Inanna et le royaume des morts"
+      },
+      "title": {
+        "sv": "Inanna går till dödsriket: templet i Uruk, omkring 1700 f.Kr.",
+        "en": "Inanna goes to the underworld: the temple at Uruk, about 1700 BC",
+        "de": "Inanna geht in die Unterwelt: der Tempel in Uruk, um 1700 v. Chr.",
+        "es": "Inanna baja al inframundo: el templo de Uruk, hacia 1700 a. C.",
+        "fr": "Inanna descend au royaume des morts : le temple d’Uruk, vers 1700 av. J.-C."
+      },
+      "text": {
+        "sv": "Inanna vill ha makt även i dödsriket, där hennes syster Ereshkigal härskar. Hon lämnar sitt tempel Eanna i Uruk och går dit ned. Dödsriket har sju portar. Vid varje port tas något ifrån henne: huvudbonaden, pärlorna, guldringen och till sist klänningen. När hon kommer fram dömer sju domare henne, och hon blir till ett lik. Den sumeriska dikten om hennes färd skrevs omkring 1700 f.Kr., men året är osäkert. Templet Eanna är ingen saga. Det låg i Uruk och var gudinnans viktigaste.",
+        "en": "Inanna wants power in the underworld too, where her sister Ereshkigal rules. She leaves her temple Eanna in Uruk and goes down. The underworld has seven gates. At each gate something is taken from her: her headdress, her beads, her gold ring and finally her dress. When she arrives, seven judges sentence her, and she becomes a corpse. The Sumerian poem about her journey was written about 1700 BC, but the date is uncertain. The temple of Eanna is no legend. It stood in Uruk and was the goddess’s most important one.",
+        "de": "Inanna will auch in der Unterwelt Macht haben, wo ihre Schwester Ereschkigal herrscht. Sie verlässt ihren Tempel Eanna in Uruk und steigt hinab. Die Unterwelt hat sieben Tore. An jedem Tor wird ihr etwas genommen: der Kopfschmuck, die Perlen, der goldene Ring und zuletzt das Kleid. Als sie ankommt, verurteilen sieben Richter sie, und sie wird zu einem Leichnam. Das sumerische Gedicht über ihre Reise entstand um 1700 v. Chr., doch das Jahr ist unsicher. Der Tempel Eanna ist keine Sage. Er stand in Uruk und war der wichtigste der Göttin.",
+        "es": "Inanna quiere tener poder también en el inframundo, donde reina su hermana Ereshkigal. Deja su templo de Eanna, en Uruk, y desciende. El inframundo tiene siete puertas. En cada una le quitan algo: el tocado, las cuentas, el anillo de oro y, por último, el vestido. Cuando llega, siete jueces la condenan y queda convertida en cadáver. El poema sumerio sobre su viaje se escribió hacia 1700 a. C., aunque la fecha es insegura. El templo de Eanna no es una leyenda. Estaba en Uruk y era el más importante de la diosa.",
+        "fr": "Inanna veut aussi le pouvoir au royaume des morts, où règne sa sœur Ereshkigal. Elle quitte son temple de l’Eanna, à Uruk, et y descend. Le royaume des morts a sept portes. À chacune, on lui prend quelque chose : sa coiffe, ses perles, son anneau d’or et enfin sa robe. À son arrivée, sept juges la condamnent, et elle devient un cadavre. Le poème sumérien qui raconte son voyage a été écrit vers 1700 av. J.-C., mais la date est incertaine. Le temple de l’Eanna n’est pas une légende. Il se trouvait à Uruk et était le plus important de la déesse."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Uruk",
+          "en": "Uruk",
+          "de": "Uruk",
+          "es": "Uruk",
+          "fr": "Uruk"
+        },
+        "lat": 31.32417,
+        "lon": 45.63722
+      },
+      "sources": [
+        "etcsl-inana-descent",
+        "wp-descent-of-inanna",
+        "wp-inanna",
+        "wp-uruk"
+      ]
+    },
+    {
+      "id": "dumuzi-nippur",
+      "at": -1699,
+      "camera": {
+        "lat": 32.12644,
+        "lon": 45.23338,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Inanna och dödsriket",
+        "en": "Inanna and the underworld",
+        "de": "Inanna und die Unterwelt",
+        "es": "Inanna y el inframundo",
+        "fr": "Inanna et le royaume des morts"
+      },
+      "title": {
+        "sv": "Priset för att komma tillbaka: tavlorna från Nippur",
+        "en": "The price of coming back: the tablets from Nippur",
+        "de": "Der Preis der Rückkehr: die Tafeln aus Nippur",
+        "es": "El precio del regreso: las tablillas de Nippur",
+        "fr": "Le prix du retour : les tablettes de Nippur"
+      },
+      "text": {
+        "sv": "Efter tre dagar söker Inannas tjänare Ninshubur hjälp. Enlil i Nippur säger nej, och det gör Nanna i Ur också. I Eridu hjälper Enki till. Han skickar två väsen med livets växt och livets vatten, och Inanna vaknar. Men den som lämnar dödsriket måste ge någon annan i sitt ställe. När Inanna ser sin man Dumuzi på tronen i fina kläder, utan att sörja henne, låter hon demonerna ta honom. Till sist får han och hans syster turas om, ett halvår var. Många bitar av den sumeriska dikten har hittats här i Nippur.",
+        "en": "After three days Inanna’s servant Ninshubur seeks help. Enlil in Nippur refuses, and so does Nanna in Ur. In Eridu, Enki helps. He sends two beings with the plant of life and the water of life, and Inanna awakes. But whoever leaves the underworld must provide someone else in their place. When Inanna sees her husband Dumuzi on the throne in fine clothes, not mourning her, she lets the demons take him. In the end he and his sister take turns, half a year each. Many pieces of the Sumerian poem have been found here in Nippur.",
+        "de": "Nach drei Tagen sucht Inannas Dienerin Ninschubur Hilfe. Enlil in Nippur lehnt ab, und auch Nanna in Ur sagt Nein. In Eridu hilft Enki. Er schickt zwei Wesen mit der Pflanze des Lebens und dem Wasser des Lebens, und Inanna erwacht. Doch wer die Unterwelt verlässt, muss jemand anderen an seiner Stelle geben. Als Inanna ihren Mann Dumuzi in schönen Kleidern auf dem Thron sieht, ohne Trauer um sie, überlässt sie ihn den Dämonen. Am Ende wechseln er und seine Schwester sich ab, jeder ein halbes Jahr. Viele Stücke des sumerischen Gedichts wurden hier in Nippur gefunden.",
+        "es": "A los tres días, Ninshubur, la sirvienta de Inanna, busca ayuda. Enlil, en Nippur, se niega, y también Nanna, en Ur. En Eridu, Enki ayuda. Envía a dos seres con la planta de la vida y el agua de la vida, e Inanna despierta. Pero quien sale del inframundo debe dejar a otro en su lugar. Cuando Inanna ve a su marido Dumuzi en el trono, bien vestido y sin llorarla, deja que los demonios se lo lleven. Al final, él y su hermana se turnan, medio año cada uno. Muchos fragmentos del poema sumerio se han hallado aquí, en Nippur.",
+        "fr": "Au bout de trois jours, Ninshubur, la servante d’Inanna, cherche de l’aide. Enlil, à Nippur, refuse, et Nanna, à Ur, aussi. À Eridu, Enki accepte. Il envoie deux êtres avec la plante de vie et l’eau de vie, et Inanna se réveille. Mais qui quitte le royaume des morts doit laisser quelqu’un à sa place. Quand Inanna voit son mari Dumuzi sur le trône, bien vêtu et sans chagrin, elle laisse les démons l’emporter. À la fin, lui et sa sœur se relaient, six mois chacun. De nombreux fragments du poème sumérien ont été trouvés ici, à Nippur."
+      },
+      "question": {
+        "sv": "Dumuzi är borta halva året. Vad i naturen kan berättelsen handla om?",
+        "en": "Dumuzi is away for half the year. What in nature might the story be about?",
+        "de": "Dumuzi ist das halbe Jahr fort. Wovon in der Natur könnte die Erzählung handeln?",
+        "es": "Dumuzi pasa fuera medio año. ¿De qué fenómeno de la naturaleza podría tratar el relato?",
+        "fr": "Dumuzi est absent la moitié de l’année. De quoi, dans la nature, ce récit pourrait-il parler ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Nippur",
+          "en": "Nippur",
+          "de": "Nippur",
+          "es": "Nippur",
+          "fr": "Nippur"
+        },
+        "lat": 32.12644,
+        "lon": 45.23338
+      },
+      "sources": [
+        "etcsl-inana-descent",
+        "snl-inanna",
+        "wp-descent-of-inanna",
+        "wp-nippur"
+      ]
+    },
+    {
+      "id": "gilgamesh-uruk",
+      "at": -1749,
+      "camera": {
+        "lat": 31.32417,
+        "lon": 45.63722,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Gilgamesh och Enkidu",
+        "en": "Gilgamesh and Enkidu",
+        "de": "Gilgamesch und Enkidu",
+        "es": "Gilgamesh y Enkidu",
+        "fr": "Gilgamesh et Enkidu"
+      },
+      "title": {
+        "sv": "Kungen och den vilde mannen: Gilgamesheposet, 1700-talet f.Kr.",
+        "en": "The king and the wild man: the Epic of Gilgamesh, 18th century BC",
+        "de": "Der König und der wilde Mann: das Gilgamesch-Epos, 18. Jahrhundert v. Chr.",
+        "es": "El rey y el hombre salvaje: la Epopeya de Gilgamesh, siglo XVIII a. C.",
+        "fr": "Le roi et l’homme sauvage : l’Épopée de Gilgamesh, XVIIIe siècle av. J.-C."
+      },
+      "text": {
+        "sv": "Gilgamesh är kung i Uruk, två tredjedelar gud och en tredjedel människa. Han förtrycker sitt folk, och folket ber gudarna om hjälp. Då skapar de Enkidu, en vild man som lever bland djuren på stäppen. Enkidu kommer till Uruk och de två slåss. Gilgamesh vinner, och de blir vänner. På 1700-talet f.Kr. fanns berättelsen som ett samlat epos på akkadiska, byggt på äldre sumeriska dikter. Har Gilgamesh funnits? Han kan ha varit en verklig kung i Uruk, men många forskare tror att han är en diktad gestalt.",
+        "en": "Gilgamesh is king of Uruk, two-thirds god and one-third human. He oppresses his people, and they beg the gods for help. So the gods create Enkidu, a wild man who lives among the animals on the steppe. Enkidu comes to Uruk and the two fight. Gilgamesh wins, and they become friends. By the 18th century BC the story existed as a single epic in Akkadian, built on older Sumerian poems. Did Gilgamesh exist? He may have been a real king of Uruk, but many scholars think he is a literary figure.",
+        "de": "Gilgamesch ist König von Uruk, zu zwei Dritteln Gott und zu einem Drittel Mensch. Er unterdrückt sein Volk, und das Volk bittet die Götter um Hilfe. Da erschaffen sie Enkidu, einen wilden Mann, der in der Steppe unter den Tieren lebt. Enkidu kommt nach Uruk, und die beiden kämpfen. Gilgamesch siegt, und sie werden Freunde. Im 18. Jahrhundert v. Chr. gab es die Erzählung als zusammenhängendes Epos auf Akkadisch, nach älteren sumerischen Gedichten. Hat Gilgamesch gelebt? Er könnte ein wirklicher König von Uruk gewesen sein, doch viele Forscher halten ihn für eine literarische Gestalt.",
+        "es": "Gilgamesh es rey de Uruk, dos tercios dios y un tercio humano. Oprime a su pueblo, y este pide ayuda a los dioses. Entonces crean a Enkidu, un hombre salvaje que vive entre los animales de la estepa. Enkidu llega a Uruk y los dos luchan. Gilgamesh vence y se hacen amigos. En el siglo XVIII a. C. el relato ya existía como una epopeya unida en acadio, basada en poemas sumerios más antiguos. ¿Existió Gilgamesh? Pudo ser un rey real de Uruk, pero muchos investigadores creen que es una figura literaria.",
+        "fr": "Gilgamesh est roi d’Uruk, dieu aux deux tiers et homme pour un tiers. Il opprime son peuple, qui implore l’aide des dieux. Ils créent alors Enkidu, un homme sauvage qui vit parmi les animaux de la steppe. Enkidu vient à Uruk et les deux se battent. Gilgamesh l’emporte, et ils deviennent amis. Au XVIIIe siècle av. J.-C., le récit existait sous la forme d’une épopée unique en akkadien, fondée sur des poèmes sumériens plus anciens. Gilgamesh a-t-il existé ? Il a pu être un vrai roi d’Uruk, mais beaucoup de chercheurs y voient une figure littéraire."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "open": "gilgamesheposet-gammalbabylonska-versionen",
+      "sources": [
+        "wp-epic-of-gilgamesh",
+        "snl-gilgamesh"
+      ]
+    },
+    {
+      "id": "humbaba",
+      "at": -1699,
+      "camera": {
+        "lat": 33.05883,
+        "lon": 44.25215,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Gilgamesh och Enkidu",
+        "en": "Gilgamesh and Enkidu",
+        "de": "Gilgamesch und Enkidu",
+        "es": "Gilgamesh y Enkidu",
+        "fr": "Gilgamesh et Enkidu"
+      },
+      "title": {
+        "sv": "Cederskogens väktare: masken från Sippar, omkring 1800–1600 f.Kr.",
+        "en": "The guardian of the Cedar Forest: the mask from Sippar, about 1800–1600 BC",
+        "de": "Der Wächter des Zedernwaldes: die Maske aus Sippar, um 1800–1600 v. Chr.",
+        "es": "El guardián del Bosque de los Cedros: la máscara de Sippar, hacia 1800–1600 a. C.",
+        "fr": "Le gardien de la forêt des cèdres : le masque de Sippar, vers 1800–1600 av. J.-C."
+      },
+      "text": {
+        "sv": "Gilgamesh vill bli berömd. Han och Enkidu reser till Cederskogen, som jätten Humbaba vaktar. Solguden Shamash skickar vindar som håller fast honom. Humbaba ber för sitt liv, men Gilgamesh dödar honom, och vännerna hugger ned träden. Var skogen låg är omstritt: i de äldre dikterna verkar den ligga i öster, i det senare eposet i väster, vid Libanon. I Sippar, solgudens stad, hittades en lermask av Humbabas ansikte. Det är format som tarmarna hos ett får. Texten på baksidan handlar om att spå i inälvor.",
+        "en": "Gilgamesh wants to be famous. He and Enkidu travel to the Cedar Forest, which the giant Humbaba guards. The sun god Shamash sends winds that hold him fast. Humbaba begs for his life, but Gilgamesh kills him, and the friends cut down the trees. Where the forest lay is disputed: in the older poems it seems to lie in the east, in the later epic in the west, near Lebanon. In Sippar, the sun god’s city, a clay mask of Humbaba’s face was found. It is shaped like the intestines of a sheep. The text on the back is about telling the future from entrails.",
+        "de": "Gilgamesch will berühmt werden. Er und Enkidu ziehen zum Zedernwald, den der Riese Humbaba bewacht. Der Sonnengott Schamasch schickt Winde, die ihn festhalten. Humbaba bittet um sein Leben, doch Gilgamesch tötet ihn, und die Freunde fällen die Bäume. Wo der Wald lag, ist umstritten: In den älteren Gedichten scheint er im Osten zu liegen, im späteren Epos im Westen, beim Libanon. In Sippar, der Stadt des Sonnengottes, fand man eine Tonmaske mit Humbabas Gesicht. Es ist wie die Därme eines Schafes geformt. Der Text auf der Rückseite handelt vom Wahrsagen aus Eingeweiden.",
+        "es": "Gilgamesh quiere ser famoso. Él y Enkidu viajan al Bosque de los Cedros, que guarda el gigante Humbaba. El dios del sol, Shamash, envía vientos que lo inmovilizan. Humbaba suplica por su vida, pero Gilgamesh lo mata y los amigos talan los árboles. Se discute dónde estaba el bosque: en los poemas más antiguos parece estar al este; en la epopeya posterior, al oeste, junto al Líbano. En Sippar, la ciudad del dios del sol, se halló una máscara de arcilla con el rostro de Humbaba. Tiene la forma de los intestinos de una oveja. El texto del reverso trata de la adivinación por las entrañas.",
+        "fr": "Gilgamesh veut devenir célèbre. Enkidu et lui partent pour la forêt des cèdres, que garde le géant Humbaba. Le dieu du soleil, Shamash, envoie des vents qui l’immobilisent. Humbaba supplie qu’on l’épargne, mais Gilgamesh le tue, et les amis abattent les arbres. L’emplacement de la forêt est débattu : dans les poèmes anciens, elle semble se trouver à l’est, dans l’épopée plus tardive à l’ouest, près du Liban. À Sippar, la ville du dieu du soleil, on a trouvé un masque d’argile au visage de Humbaba. Il a la forme des intestins d’un mouton. Le texte au dos parle de divination par les entrailles."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Sippar",
+          "en": "Sippar",
+          "de": "Sippar",
+          "es": "Sippar",
+          "fr": "Sippar"
+        },
+        "lat": 33.05883,
+        "lon": 44.25215
+      },
+      "image": {
+        "file": "images/turer/gilgamesh-humbaba-berlin.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Gilgamesh och Enkidu dödar Humbaba. Lerrelief från Irak, 1800–1600-talet f.Kr., i Vorderasiatisches Museum i Berlin.",
+          "en": "Gilgamesh and Enkidu kill Humbaba. Clay relief from Iraq, 19th–17th century BC, in the Vorderasiatisches Museum in Berlin.",
+          "de": "Gilgamesch und Enkidu töten Humbaba. Tonrelief aus dem Irak, 19.–17. Jahrhundert v. Chr., im Vorderasiatischen Museum in Berlin.",
+          "es": "Gilgamesh y Enkidu matan a Humbaba. Relieve de arcilla de Irak, siglos XIX–XVII a. C., en el Vorderasiatisches Museum de Berlín.",
+          "fr": "Gilgamesh et Enkidu tuent Humbaba. Relief en argile d’Irak, XIXe–XVIIe siècle av. J.-C., au Vorderasiatisches Museum de Berlin."
+        },
+        "credit": "Foto: Osama Shukir Muhammed Amin FRCP(Glasg), Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-humbaba-berlin"
+      },
+      "sources": [
+        "wp-epic-of-gilgamesh",
+        "wp-humbaba",
+        "wp-sippar"
+      ]
+    },
+    {
+      "id": "floden",
+      "at": -649,
+      "camera": {
+        "lat": 36.3594,
+        "lon": 43.1528,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Gilgamesh och Enkidu",
+        "en": "Gilgamesh and Enkidu",
+        "de": "Gilgamesch und Enkidu",
+        "es": "Gilgamesh y Enkidu",
+        "fr": "Gilgamesh et Enkidu"
+      },
+      "title": {
+        "sv": "Den stora floden: tavlan i Nineve, 600-talet f.Kr.",
+        "en": "The great flood: the tablet in Nineveh, 7th century BC",
+        "de": "Die große Flut: die Tafel in Ninive, 7. Jahrhundert v. Chr.",
+        "es": "El gran diluvio: la tablilla de Nínive, siglo VII a. C.",
+        "fr": "Le grand déluge : la tablette de Ninive, VIIe siècle av. J.-C."
+      },
+      "text": {
+        "sv": "Gudarna låter Enkidu dö. Gilgamesh sörjer, blir rädd för sin egen död och söker upp Utnapishtim, som har fått evigt liv. Han berättar om en stor flod som gudarna sände. Guden Enki varnade honom, och han räddade familj och djur i en båt. Gilgamesh får veta om en växt som gör den gamle ung, men en orm stjäl den. Han går hem till Uruk utan evigt liv. Flodtavlan låg i Nineve. George Smith läste upp den i London 1872 och blev världsberömd, för berättelsen liknar den om Noa i Bibeln.",
+        "en": "The gods let Enkidu die. Gilgamesh grieves, grows afraid of his own death and seeks out Utnapishtim, who has been given eternal life. He tells of a great flood that the gods sent. The god Enki warned him, and he saved his family and animals in a boat. Gilgamesh learns of a plant that makes the old young, but a snake steals it. He goes home to Uruk without eternal life. The flood tablet lay in Nineveh. George Smith read it out in London in 1872 and became world-famous, because the story resembles that of Noah in the Bible.",
+        "de": "Die Götter lassen Enkidu sterben. Gilgamesch trauert, bekommt Angst vor dem eigenen Tod und sucht Utnapischtim auf, der ewiges Leben erhalten hat. Der erzählt von einer großen Flut, die die Götter schickten. Der Gott Enki warnte ihn, und er rettete Familie und Tiere in einem Boot. Gilgamesch erfährt von einer Pflanze, die Alte jung macht, doch eine Schlange stiehlt sie. Er kehrt ohne ewiges Leben nach Uruk zurück. Die Fluttafel lag in Ninive. George Smith las sie 1872 in London vor und wurde weltberühmt, denn die Erzählung ähnelt der von Noah in der Bibel.",
+        "es": "Los dioses dejan morir a Enkidu. Gilgamesh lo llora, teme su propia muerte y busca a Utnapishtim, que ha recibido la vida eterna. Este le habla de un gran diluvio que enviaron los dioses. El dios Enki lo avisó, y salvó a su familia y a los animales en un barco. Gilgamesh oye hablar de una planta que rejuvenece a los viejos, pero una serpiente se la roba. Vuelve a Uruk sin la vida eterna. La tablilla del diluvio estaba en Nínive. George Smith la leyó en Londres en 1872 y se hizo mundialmente famoso, porque el relato se parece al de Noé en la Biblia.",
+        "fr": "Les dieux laissent mourir Enkidu. Gilgamesh le pleure, craint sa propre mort et part trouver Utnapishtim, qui a reçu la vie éternelle. Celui-ci raconte un grand déluge envoyé par les dieux. Le dieu Enki l’a averti, et il a sauvé sa famille et des animaux dans un bateau. Gilgamesh apprend l’existence d’une plante qui rajeunit les vieillards, mais un serpent la vole. Il rentre à Uruk sans la vie éternelle. La tablette du déluge se trouvait à Ninive. George Smith l’a lue à Londres en 1872 et est devenu mondialement célèbre, car le récit ressemble à celui de Noé dans la Bible."
+      },
+      "question": {
+        "sv": "Vad tror du att Gilgamesh har lärt sig när han kommer hem igen?",
+        "en": "What do you think Gilgamesh has learned when he comes home again?",
+        "de": "Was hat Gilgamesch Ihrer Meinung nach gelernt, als er wieder nach Hause kommt?",
+        "es": "¿Qué cree usted que ha aprendido Gilgamesh cuando vuelve a casa?",
+        "fr": "Selon vous, qu’a appris Gilgamesh quand il rentre chez lui ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Nineve",
+          "en": "Nineveh",
+          "de": "Ninive",
+          "es": "Nínive",
+          "fr": "Ninive"
+        },
+        "lat": 36.3594,
+        "lon": 43.1528
+      },
+      "sources": [
+        "wp-epic-of-gilgamesh",
+        "snl-gilgamesh",
+        "wp-george-smith-assyriologist",
+        "snl-atrahasis"
+      ]
+    },
+    {
+      "id": "enuma-elish",
+      "at": -849,
+      "camera": {
+        "lat": 35.45667,
+        "lon": 43.2625,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Marduk och havet Tiamat",
+        "en": "Marduk and the sea, Tiamat",
+        "de": "Marduk und das Meer Tiamat",
+        "es": "Marduk y el mar, Tiamat",
+        "fr": "Marduk et la mer, Tiamat"
+      },
+      "title": {
+        "sv": "Marduk mot Tiamat: en lertavla från Assur, 800-talet f.Kr.",
+        "en": "Marduk against Tiamat: a clay tablet from Assur, 9th century BC",
+        "de": "Marduk gegen Tiamat: eine Tontafel aus Assur, 9. Jahrhundert v. Chr.",
+        "es": "Marduk contra Tiamat: una tablilla de arcilla de Asur, siglo IX a. C.",
+        "fr": "Marduk contre Tiamat : une tablette d’argile d’Assur, IXe siècle av. J.-C."
+      },
+      "text": {
+        "sv": "Den babyloniska dikten Enuma Elish börjar innan himlen finns. Då finns bara Apsu, det söta vattnet, och Tiamat, det salta havet. Av dem föds gudarna. När de unga gudarna för oväsen vill Apsu döda dem, men Ea dödar honom först. Tiamat samlar en här av monster. Marduk möter henne, om han får bli gudarnas kung. Han fångar henne i ett nät och skjuter pilar i henne. Av kroppen gör han himmel och jord. Avskriften från Assur kallas ofta den äldsta. En annan källa nämner en från omkring 1160–1025 f.Kr.",
+        "en": "The Babylonian poem Enuma Elish begins before the sky exists. There is only Apsu, the fresh water, and Tiamat, the salt sea. From them the gods are born. When the young gods make a noise, Apsu wants to kill them, but Ea kills him first. Tiamat gathers an army of monsters. Marduk will face her if he may become king of the gods. He catches her in a net and shoots arrows into her. From her body he makes heaven and earth. The copy from Assur is often called the oldest. Another source mentions one from about 1160–1025 BC.",
+        "de": "Das babylonische Gedicht Enuma Elisch beginnt, bevor es den Himmel gibt. Da sind nur Apsu, das Süßwasser, und Tiamat, das Salzmeer. Aus ihnen gehen die Götter hervor. Als die jungen Götter lärmen, will Apsu sie töten, doch Ea tötet ihn zuerst. Tiamat sammelt ein Heer von Ungeheuern. Marduk stellt sich ihr, wenn er König der Götter werden darf. Er fängt sie in einem Netz und schießt Pfeile in sie hinein. Aus ihrem Körper macht er Himmel und Erde. Die Abschrift aus Assur gilt oft als die älteste. Eine andere Quelle nennt eine aus der Zeit um 1160–1025 v. Chr.",
+        "es": "El poema babilónico Enuma Elish empieza antes de que exista el cielo. Solo están Apsu, el agua dulce, y Tiamat, el mar salado. De ellos nacen los dioses. Cuando los dioses jóvenes hacen ruido, Apsu quiere matarlos, pero Ea lo mata antes. Tiamat reúne un ejército de monstruos. Marduk se enfrentará a ella si lo hacen rey de los dioses. La atrapa en una red y le dispara flechas. Con su cuerpo hace el cielo y la tierra. La copia de Asur suele llamarse la más antigua. Otra fuente menciona una de hacia 1160–1025 a. C.",
+        "fr": "Le poème babylonien Enuma Elish commence avant l’existence du ciel. Il n’y a qu’Apsu, l’eau douce, et Tiamat, la mer salée. D’eux naissent les dieux. Quand les jeunes dieux font du bruit, Apsu veut les tuer, mais Ea le tue d’abord. Tiamat réunit une armée de monstres. Marduk l’affrontera s’il peut devenir roi des dieux. Il la prend dans un filet et lui décoche des flèches. De son corps, il fait le ciel et la terre. La copie d’Assur est souvent dite la plus ancienne. Une autre source en cite une d’environ 1160–1025 av. J.-C."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "open": "enuma-elish-assur",
+      "sources": [
+        "wp-enuma-elis",
+        "snl-marduk",
+        "wp-assur"
+      ]
+    },
+    {
+      "id": "akitu",
+      "at": -579,
+      "camera": {
+        "lat": 32.53389,
+        "lon": 44.42139,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Marduk och havet Tiamat",
+        "en": "Marduk and the sea, Tiamat",
+        "de": "Marduk und das Meer Tiamat",
+        "es": "Marduk y el mar, Tiamat",
+        "fr": "Marduk et la mer, Tiamat"
+      },
+      "title": {
+        "sv": "Kungen får en örfil: nyårsfesten i Babylon, 500-talet f.Kr.",
+        "en": "The king is slapped: the New Year festival in Babylon, 6th century BC",
+        "de": "Der König wird geohrfeigt: das Neujahrsfest in Babylon, 6. Jahrhundert v. Chr.",
+        "es": "Al rey le dan una bofetada: la fiesta de Año Nuevo en Babilonia, siglo VI a. C.",
+        "fr": "Le roi est giflé : la fête du Nouvel An à Babylone, VIe siècle av. J.-C."
+      },
+      "text": {
+        "sv": "Varje vår firade Babylon nyårsfesten akitu till Marduks ära. Kungen lade ned krona och spira i templet Esagila och sade att han inte hade syndat. Översteprästen slog honom på kinden, så hårt att han fick tårar i ögonen. Sedan fick kungen tillbaka sina tecken på makt. Gudarnas statyer visades för folket och fördes ut ur staden, medan folket sjöng. Esagila fick sin slutliga form under kung Nebukadnessar II. En senare text säger att Enuma Elish lästes upp under festen. Forskare är oense om det verkligen skedde.",
+        "en": "Every spring Babylon celebrated the New Year festival of Akitu in honour of Marduk. In the temple of Esagila the king laid down his crown and sceptre and said that he had not sinned. The high priest struck him on the cheek, so hard that tears came to his eyes. Then the king was given back his signs of power. The statues of the gods were shown to the people and taken out of the city while the people sang. Esagila took its final form under King Nebuchadnezzar II. A later text says that Enuma Elish was read out at the festival. Scholars disagree about whether this really happened.",
+        "de": "Jeden Frühling feierte Babylon zu Ehren Marduks das Neujahrsfest Akitu. Im Tempel Esagila legte der König Krone und Zepter nieder und sagte, er habe nicht gesündigt. Der Hohepriester schlug ihn auf die Wange, so fest, dass ihm Tränen in die Augen traten. Dann bekam der König die Zeichen seiner Macht zurück. Die Statuen der Götter wurden dem Volk gezeigt und aus der Stadt gebracht, während das Volk sang. Seine endgültige Form erhielt Esagila unter König Nebukadnezar II. Ein späterer Text sagt, dass Enuma Elisch beim Fest vorgetragen wurde. Forscher sind uneins, ob das wirklich geschah.",
+        "es": "Cada primavera, Babilonia celebraba en honor de Marduk la fiesta de Año Nuevo, el akitu. En el templo de Esagila, el rey dejaba la corona y el cetro y decía que no había pecado. El sumo sacerdote le daba una bofetada tan fuerte que se le saltaban las lágrimas. Luego el rey recuperaba los signos de su poder. Las estatuas de los dioses se mostraban al pueblo y se llevaban fuera de la ciudad mientras la gente cantaba. El Esagila adquirió su forma definitiva con el rey Nabucodonosor II. Un texto posterior dice que en la fiesta se recitaba el Enuma Elish. Los investigadores no se ponen de acuerdo sobre si ocurrió de verdad.",
+        "fr": "Chaque printemps, Babylone célébrait en l’honneur de Marduk la fête du Nouvel An, l’akitu. Dans le temple de l’Esagila, le roi déposait sa couronne et son sceptre et disait qu’il n’avait pas péché. Le grand prêtre le giflait, si fort que les larmes lui montaient aux yeux. Puis le roi retrouvait les signes de son pouvoir. Les statues des dieux étaient montrées au peuple et menées hors de la ville, tandis que la foule chantait. L’Esagila a pris sa forme finale sous le roi Nabuchodonosor II. Un texte plus tardif dit que l’Enuma Elish était récité pendant la fête. Les chercheurs ne s’accordent pas sur ce point."
+      },
+      "status": "omtvistat",
+      "question": {
+        "sv": "Varför kan det ha varit viktigt att även kungen fick vara ödmjuk?",
+        "en": "Why might it have been important that even the king had to be humble?",
+        "de": "Warum könnte es wichtig gewesen sein, dass sogar der König demütig sein musste?",
+        "es": "¿Por qué pudo ser importante que hasta el rey tuviera que mostrarse humilde?",
+        "fr": "Pourquoi pouvait-il être important que même le roi se montre humble ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Esagila i Babylon",
+          "en": "Esagila in Babylon",
+          "de": "Esagila in Babylon",
+          "es": "Esagila, en Babilonia",
+          "fr": "L’Esagila à Babylone"
+        },
+        "lat": 32.53389,
+        "lon": 44.42139
+      },
+      "sources": [
+        "livius-akitu",
+        "snl-marduk",
+        "wp-esagila",
+        "wp-enuma-elis"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2019,
+      "camera": {
+        "lat": 36.86667,
+        "lon": 43.0,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Det som lever kvar",
+        "en": "What lives on",
+        "de": "Was weiterlebt",
+        "es": "Lo que sigue vivo",
+        "fr": "Ce qui perdure"
+      },
+      "title": {
+        "sv": "Stjärntecken, minuter och ett nyår i Duhok, 2019",
+        "en": "Star signs, minutes and a New Year in Duhok, 2019",
+        "de": "Sternzeichen, Minuten und ein Neujahr in Duhok, 2019",
+        "es": "Signos del zodiaco, minutos y un Año Nuevo en Duhok, 2019",
+        "fr": "Signes du zodiaque, minutes et un Nouvel An à Dahuk, 2019"
+      },
+      "text": {
+        "sv": "Stjärntecknen kommer från Mesopotamien. Omkring 400 f.Kr. delade babyloniska astronomer solens bana i tolv lika stora tecken. Oxen hette himmelstjuren, precis som tjuren som Ishtar skickar i berättelsen om Gilgamesh. Att en timme har 60 minuter går tillbaka på sumerernas sätt att räkna med 60. Den 1 april firar assyrier i många länder sitt nyår, som också kallas akitu, med parader, musik och dans. 2019 firades det bland annat i Duhok. Festen har rötter i den gamla, men dagens firande började på 1960-talet.",
+        "en": "The star signs come from Mesopotamia. About 400 BC, Babylonian astronomers divided the path of the sun into twelve equal signs. Taurus was called the Bull of Heaven, just like the bull that Ishtar sends in the story of Gilgamesh. That an hour has 60 minutes goes back to the Sumerian way of counting in sixties. On 1 April, Assyrians in many countries celebrate their New Year, also called Akitu, with parades, music and dancing. In 2019 it was celebrated in Duhok, among other places. The festival has roots in the old one, but today’s celebration began in the 1960s.",
+        "de": "Die Sternzeichen kommen aus Mesopotamien. Um 400 v. Chr. teilten babylonische Astronomen die Bahn der Sonne in zwölf gleich große Zeichen. Der Stier hieß Himmelsstier, wie der Stier, den Ischtar in der Erzählung von Gilgamesch schickt. Dass eine Stunde 60 Minuten hat, geht auf das Rechnen mit 60 bei den Sumerern zurück. Am 1. April feiern Assyrer in vielen Ländern ihr Neujahr, das auch Akitu heißt, mit Umzügen, Musik und Tanz. 2019 wurde es unter anderem in Duhok gefeiert. Das Fest hat Wurzeln im alten, doch die heutige Feier begann in den 1960er-Jahren.",
+        "es": "Los signos del zodiaco vienen de Mesopotamia. Hacia 400 a. C., los astrónomos babilonios dividieron el camino del sol en doce signos iguales. Tauro se llamaba el Toro del Cielo, igual que el toro que envía Ishtar en el relato de Gilgamesh. Que una hora tenga 60 minutos se remonta a la forma sumeria de contar de 60 en 60. El 1 de abril, los asirios de muchos países celebran su Año Nuevo, también llamado akitu, con desfiles, música y baile. En 2019 se celebró, entre otros lugares, en Duhok. La fiesta tiene raíces en la antigua, pero la celebración actual empezó en la década de 1960.",
+        "fr": "Les signes du zodiaque viennent de Mésopotamie. Vers 400 av. J.-C., des astronomes babyloniens ont divisé la course du soleil en douze signes égaux. Le Taureau s’appelait le Taureau céleste, comme celui qu’Ishtar envoie dans le récit de Gilgamesh. Si une heure compte 60 minutes, cela remonte à la façon sumérienne de compter par 60. Le 1er avril, les Assyriens de nombreux pays célèbrent leur Nouvel An, aussi appelé akitu, avec des défilés, de la musique et des danses. En 2019, il a été fêté notamment à Dahuk. La fête a ses racines dans l’ancienne, mais la célébration actuelle est née dans les années 1960."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Duhok",
+          "en": "Duhok",
+          "de": "Duhok",
+          "es": "Duhok",
+          "fr": "Dahuk"
+        },
+        "lat": 36.86667,
+        "lon": 43.0
+      },
+      "sources": [
+        "wp-zodiac",
+        "wp-mul-apin",
+        "wp-sexagesimal",
+        "wp-epic-of-gilgamesh",
+        "wp-kha-b-nisan",
+        "rudaw-akitu-2019",
+        "wp-duhok"
+      ]
+    }
+  ]
+}

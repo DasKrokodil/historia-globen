@@ -481,6 +481,8 @@ När en yta öppnas (`opened(id)`) anropar registret `trim(id)`: överskrids `ma
 
 ## Mobilen (#361)
 
+**Telefonen i ämnesläget (#5554).** Högst fyra lager över klotet: sidhuvudet, ämnesraden (ämne, Spela, Mer), Visste du? och tidsaxeln. `js/ui/mobil-lager.js` flyttar de befintliga knapparna (Spela-raden till ämnesraden före start, Länder och landskap här in i Mer) och sätter `body.mobil-amne`; utseendet ligger sist i `css/style.css`. Se docs/beslut/2026-12-30-telefonen-hogst-fyra-lager-5554.md.
+
 **Surfplattans topprad (#992).** I bredder 761–1100 px ligger årtalsblocket under knappraden. `ViewMenu` mäter knappradens höjd med `ResizeObserver` och skriver den till sidhuvudets egen CSS-variabel `--tablet-actions-height`, så att även radbrytning, språkbyte och fontladdning får rätt utrymme. CSS-regeln gäller bara denna bredd och behåller lektionslägets placering under det egna bandet. Mobil och bred dator har samma placering som tidigare.
 
 I smal skärm (högst 760 px) konkurrerade globen, knapparna, tidslinjen och korten om höjden. Allt nedan gäller bara smal skärm; datorn ser ut och fungerar som förut (skärmbilder i 1400 × 900 är pixel för pixel lika, utom animationer).
