@@ -52,6 +52,7 @@ import { ViewMode } from './ui/viewmode.js';
 import { createStore, toJSON, timeLock, GEOLOGIC_ENABLED } from './state.js';
 import { visaProvMarkning, isProva } from './prova.js';
 import { startaAmnen } from './ui/amnen-kort.js';
+import { startaStartbild } from './amnen-start.js';
 import { LayerRegistry } from './layers/registry.js';
 import { createSelection } from './controllers/selection.js';
 import { createOlderFinds } from './controllers/older-finds.js';
@@ -560,6 +561,7 @@ async function start() {
   };
   panel.onFilter = (...a) => { store.setFilters(panel.filters); app.refresh(...a); };
   ff.onSelect = (...a) => app.select(...a);
+  ff.onReopen = () => app.refresh();
   ff.onReveal = () => app.select(null); // samma som × i faktarutan
   ff.onArcs = pairs => { globe.setArcs(pairs); flatMap.setArcs(pairs); };
   // På dator och surfplatta får faktarutan ensam vara läsytan. FunFacts behåller
@@ -1038,6 +1040,10 @@ async function start() {
   }
 
   labels.start();
+
+  // Startbildens lugna läge sätts innan laddningsskärmen går bort, inte när ämnesfilen har hämtats: annars flyttar sig raden och rutor
+  // som öppnats under den första sekunden cirka 40 px (#5236)
+  if (isProva('amnen')) app.avslutaStart = startaStartbild(document.body, document);
 
   $('loading').hidden = true;
   window.hgStartKlar?.();

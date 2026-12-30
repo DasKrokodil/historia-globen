@@ -18,6 +18,7 @@ import { periodToRange } from '../period-range.js';
 import { MIN_YEAR, MAX_YEAR } from '../state.js';
 import { clampYear } from '../year-clamp.js';
 import { ui } from '../i18n.js';
+import { hallPlats } from '../timeline.js';
 
 const humanBounds = { from: MIN_YEAR, to: MAX_YEAR };
 const plural = (key, n, vars = {}) => String(ui(key)[n === 1 ? 0 : 1]).replace(/\{(\w+)\}/g, (m, k) => (k === 'count' ? n : vars[k] ?? m));
@@ -216,6 +217,7 @@ export function createRange(app) {
     app.surfaces.opened('range'); // årshoppet stängs (samma grupp: popover)
     pop.hidden = false;
     openBtn.setAttribute('aria-expanded', 'true');
+    hallPlats(pop);
     fitPop();
     buildPresets();
     syncPresets();
