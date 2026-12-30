@@ -927,7 +927,7 @@ Ord på flera språk och vilka av dem som har samma ursprung ([beslut 2026-12-24
 
 ## `prova-vasen.json`: Väsen (#5019)
 
-Figurer ur folktro och sägner på klotet ([beslut 2026-12-25](beslut/2026-12-25-vasen-prov-5019.md)). `beings[]` är väsendena; `group: "myt"` ställer dem under **Gudar och hjältar** i listan.
+Figurer ur folktro och sägner på klotet ([beslut 2026-12-25](beslut/2026-12-25-vasen-prov-5019.md)). `beings[]` är väsendena; `group: "myt"` ställer dem under **Mytologi** (egen rad i Lager, tänds av ämnet Religion, [beslut 2026-12-30](beslut/2026-12-30-religion-och-mytologi-underamnen-5485.md)) i listan.
 
 - `intros[]` (valfritt, [beslut 2026-12-30](beslut/2026-12-30-mytologi-i-korthet-5485.md)): en mytologi i korthet, som visas ovanför sina gestalter i listan. `{ id, beings[], text, known, review, sources[] }`.
   - `id`: rubriken hämtas ur `data/ui/` med nyckeln `prova.vasen.brief.<id>`.

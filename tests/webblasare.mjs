@@ -5581,7 +5581,7 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Väsen: grekisk och nordisk mytologi i korthet står först i Gudar och hjältar, går att rulla till, fälla ihop och stänga (#5485)', async () => {
+  await check('Väsen: grekisk och nordisk mytologi i korthet står först i Mytologi, går att rulla till, fälla ihop och stänga (#5485)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       await tp.addInitScript(() => { try { localStorage.setItem('hg-omrade-vasen', '1'); } catch { /* utan lagring */ } });
@@ -5596,7 +5596,7 @@ async function run(browser, vp) {
         ordning: [...x.querySelectorAll('h3, h4, [data-id="herakles"], [data-id="tor"]')].map(e => e.dataset.id ?? e.textContent),
         text: [...x.querySelectorAll('[data-korthet]')].map(k => k.open && k.innerText.length > 700 && k.querySelectorAll('a[href^="https://"]').length > 1),
         nycklar: (x.textContent.match(/prova\.vasen\.[\w.]+|undefined/g) ?? []).join(), bred: x.scrollWidth > x.clientWidth }));
-      if (s.ordning.join('|') !== 'Gudar och hjältar|Grekisk mytologi i korthet|herakles|Nordisk mytologi i korthet|tor') throw new Error(`ordningen: ${s.ordning.join('|')}`);
+      if (s.ordning.join('|') !== 'Mytologi|Grekisk mytologi i korthet|herakles|Nordisk mytologi i korthet|tor') throw new Error(`ordningen: ${s.ordning.join('|')}`);
       if (s.nycklar || s.bred || !s.text.every(Boolean)) throw new Error(JSON.stringify(s));
       // Besökarens egen rullning (mushjulet), inte scrollIntoView, som också rullar en ruta med overflow: hidden. På mobil går rutan inte att rulla förrän #5508 är rättat: ta bort villkoret då
       if (vp.width > 760) {
@@ -34977,7 +34977,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
-  await check('Ämnesvyn (#5485): Religion har underämnena Religioner och Mytologier, Spela på en mytologi startar turen och gudarna står under Mytologi', async () => {
+  await check('Ämnesvyn (#4572): Religion har underämnena Religioner och Mytologier, Spela på en mytologi startar turen och gudarna står under Mytologi (#5485)', async () => {
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
     try {
       await tp.locator('#omrade-val-mytologi').waitFor({ state: 'attached', timeout: T.load });
