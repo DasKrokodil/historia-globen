@@ -5,6 +5,7 @@ import { t as text } from '../model.js';
 import { LANG, ui } from '../i18n.js';
 import { klockslag } from './bana.js';
 import { stillaLinje } from './linje.js';
+import { plattNamn, ramRunt } from './plattkarta.js';
 
 // Har en plats i spåret fältet figure, med en form ur figurer-minnen.js (#4904), står den stilla figuren där hela tiden, med punkten framför och skylten under punkten,
 // så att inget täcker figuren. Har ingen plats fältet gäller händelsens figure, vid den första raden.
@@ -61,6 +62,8 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal }) {
       for (const { at: [lo, la] } of platser) for (const [r, fyll] of [[4.5, 'rgba(12,24,44,0.85)'], [3, 'rgba(255,226,140,1)']]) {
         ctx.beginPath(); ctx.arc((lo + 180) / 360 * W, (90 - la) / 180 * H, r * u, 0, Math.PI * 2); ctx.fillStyle = fyll; ctx.fill();
       }
+      plattNamn(ctx, W, H, u, platser.map(p => ({ lon: p.at[0], lat: p.at[1], namn: p.namn })));
     },
+    plattRam: () => (tr.frame ? ramRunt([[vast, syd], [ost, nord]], { minLon: 0.1, minLat: 0.1 }) : ramRunt(platser.map(p => p.at))),
   };
 }

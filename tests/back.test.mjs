@@ -13,7 +13,10 @@ function setup(t) {
   const hist = {
     get state() { return stack.at(-1).state; },
     pushState(state) { stack.push({ state }); },
+    replaceState(state) { stack[stack.length - 1] = { state }; },
     back() { stack.pop(); },
+    go(n) { stack.splice(stack.length + n); },
+    get length() { return stack.length; },
   };
   const surfaces = createSurfaces();
   const open = { a: false, b: false, jakt: false };
@@ -74,4 +77,44 @@ test('en yta med backable (Samtidigt i smal skärm) stänger Tillbaka, och en me
   assert.equal(oppen, false);
   smal = false; oppen = true; surfaces.opened('panel');
   assert.equal(stack.length, 1); // bred skärm: ingen markering
+});
+
+function cardSetup(t, state = null) {
+  const s = setup(t);
+  s.stack[0].state = state;
+  s.card = { open: true, kept: 0 };
+  s.surfaces.register('kort', 'kort', () => { s.card.open = false; }, { isOpen: () => s.card.open, central: false, card: true });
+  s.back = createBack({ surfaces: s.surfaces, history: s.hist, interval: 0, keepView: () => { s.card.kept++; } });
+  return s;
+}
+
+test('ett öppet kort: Tillbaka stänger kortet och vyn läggs överst igen; inget eget led i historiken (#5346)', t => {
+  const { stack, back, card } = cardSetup(t);
+  stack.push({ state: null });
+  back.sync();
+  assert.equal(stack.length, 2, 'kortet lägger ingen post');
+  stack.pop();
+  assert.equal(back.consume({ state: null }), true);
+  assert.equal(card.open, false);
+  assert.equal(card.kept, 1);
+});
+
+test('Framåt med ett öppet kort är inte Tillbaka (#5346)', t => {
+  const { back, card, stack } = cardSetup(t);
+  back.sync(); // nummer 1
+  assert.equal(back.consume({ state: { nr: 2 } }), false);
+  assert.equal(card.open, true);
+  assert.equal(stack.length, 1);
+});
+
+test('kort på sidans första post: en markering, och en ny adress ovanpå den tar bort den (#5346)', t => {
+  const { stack, back, card, loc } = cardSetup(t, { forsta: 1 });
+  back.sync();
+  assert.equal(stack.length, 2);
+  stack.push({ state: null }); loc.hash = '#y=1914'; // location.hash = …
+  assert.equal(back.consume({ state: null }), true);
+  assert.equal(back.consume({ state: stack.at(-1).state }), false, 'andra popstate läser in den nya adressen');
+  assert.equal(stack.length, 2);
+  assert.ok(!stack.some(e => e.state?.yta));
+  assert.equal(card.open, true);
 });

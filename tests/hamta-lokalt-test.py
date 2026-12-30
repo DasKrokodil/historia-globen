@@ -288,8 +288,54 @@ def main():
     jordens_historia()
     jordens_arter()
     bildsok()
+    figurbilder()
+    artikelbilder()
+    licenskontroll()
     artbilder()
     print('hamta-lokalt-test: ok')
+
+
+def figurbilder():
+    """--figurbilder (#5334): händelser med figur utan riktig bild, och filer som redan ligger på grenarna inkommande/*."""
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'handelser').mkdir(parents=True)
+        h = lambda i, s, **x: {'id': i, 'start': s, 'end': s, 'review': 'source-checked', **x}
+        (rot / 'data' / 'handelser' / 'x.json').write_text(json.dumps({'events': [
+            h('a', 10, figure='piano'), h('b', 20, figure='telescope', image={'file': 'images/events/b.webp', 'kind': 'historisk'}),
+            h('c', 30, figure='ship', image={'placeholder': True}), h('d', 40), h('e', 50, figure='x', review='draft'),
+            h('f', 5, figure='dome')]}), encoding='utf-8')
+        check(hl.figurhandelser(rot) == ['f', 'a', 'c'], f'figurbilder: bara figur utan riktig bild, ej draft, i tidsordning: {hl.figurhandelser(rot)}')
+
+    # personbilder (#5361): synliga personer utan riktig bild, i tidsordning
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        (rot / 'data' / 'handelser').mkdir(parents=True)
+        h = lambda i, s, **x: {'id': i, 'start': s, 'end': s, 'review': 'source-checked', **x}
+        (rot / 'data' / 'handelser' / 'x.json').write_text(json.dumps({'events': [
+            h('p1', 10, kind='person'), h('p2', 20, kind='person', image={'file': 'images/events/p2.webp', 'kind': 'historisk'}),
+            h('p3', 30, kind='person', image={'placeholder': True}), h('p4', 40, kind='person', review='draft'),
+            h('e1', 5, figure='dome'), h('p0', 1, kind='person')]}), encoding='utf-8')
+        check(hl.personhandelser(rot) == ['p0', 'p1', 'p3'], f'personbilder: bara personer utan riktig bild, ej draft: {hl.personhandelser(rot)}')
+
+    # grenarna: en "origin" med inkommande/prov-1 som har en hämtad och en stoppad fil
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        env = ['-c', 'user.name=t', '-c', 'user.email=t@example.com']
+        sh = lambda *a, cwd: subprocess.run(['git', *env, *a], cwd=str(cwd), check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        ursprung, kopia = tmp / 'origin.git', tmp / 'kopia'
+        sh('init', '--bare', '-q', str(ursprung), cwd=tmp)
+        sh('clone', '-q', str(ursprung), str(kopia), cwd=tmp)
+        sh('checkout', '-q', '-b', 'inkommande/prov-1', cwd=kopia)
+        (kopia / 'inkommande' / 'prov-1').mkdir(parents=True)
+        (kopia / 'inkommande' / 'prov-1' / 'index.json').write_text(json.dumps({'filer': [
+            {'ref': 'File:Hamtad.jpg', 'status': 'ok', 'fil': 'h.jpg'}, {'ref': 'File:Stoppad.jpg', 'status': 'stoppad'}]}), encoding='utf-8')
+        sh('add', '.', cwd=kopia)
+        sh('commit', '-q', '-m', 'prov', cwd=kopia)
+        sh('push', '-q', 'origin', 'inkommande/prov-1', cwd=kopia)
+        check(hl.refs_pa_grenar(kopia, logg=lambda *_: None) == {'File:Hamtad.jpg'}, 'figurbilder: bara ok-filer på grenarna hoppas över')
+        varningar = []
+        check(hl.refs_pa_grenar(tmp, logg=varningar.append) == set() and varningar, 'figurbilder: utan git-kopia ger tom mängd och en varning')
 
 
 def artbilder():
@@ -312,6 +358,12 @@ def artbilder():
     a = ut['art-a']['kandidater']
     check(a and len({k['fil'] for k in a}) == len(a), 'artbilder: dubbletter mellan söktexterna tas bort')
     check(all('licensklass' in k and 'upphovsperson' in k and k['kalla'] == 'artbilder' for k in a), 'artbilder: licens och upphovsperson följer med')
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / 'a').mkdir()
+        (Path(tmp) / 'a' / 'x.jpg').write_bytes(b'x')
+        (Path(tmp) / 'a' / 'index.json').write_text(json.dumps({'filer': [{'ref': 'File:A.jpg', 'status': 'ok', 'fil': 'x.jpg'}]}), encoding='utf-8')
+        hop = hl.artbilder_hoppa_over(tmp, 'ny', grenrefs={'File:B.jpg'})
+        check(hop == {'File:A.jpg', 'File:B.jpg'}, f'artbilder: hoppa över mappar och grenar som en mängd (dict | set kraschade): {hop}')
     poster = hl.artbilder_poster(ut, per_art=1)
     check(len(poster) == len({p['id'] for p in poster}) and all(p['id'] in ('art-a', 'art-b') for p in poster), f'artbilder: högst en per art: {poster}')
     check(all(p['ref'] in {k['fil'] for d in ut.values() for k in d['kandidater'] if k['licensstatus'] != 'avvisad'} for p in poster),
@@ -607,6 +659,119 @@ def lander():
               f'lander: manifestet {ke}')
 
 
+def licenskontroll():
+    """--licenskontroll (#5334): metadata och licens för en lista, utan att någon bild hämtas."""
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        (tmp / 'hamta-kvar').mkdir()
+        lista = tmp / 'hamta-kvar' / 'prov.licens'
+        lista.write_text('# kommentar\nFile:A.jpg\ta\nFile:B.jpg\tb\nFile:C.jpg\tc\n', encoding='utf-8')
+        anrop = []
+
+        def falsk(argv):
+            anrop.append(argv)
+            return json.dumps([{'ref': 'File:A.jpg', 'handelse': 'a', 'status': 'klar'}, {'ref': 'File:B.jpg', 'handelse': 'b', 'status': 'ej hämtad'},
+                               {'ref': 'File:C.jpg', 'handelse': 'c', 'status': 'flaggad'}])
+
+        rader = []
+        klara, ej = hl.licenskontroll(lista, tmp / 'ut', kor_hamta=falsk, logg=rader.append, idag='2026-12-29')
+        d = json.loads((tmp / 'ut' / 'licens.json').read_text(encoding='utf-8'))
+        check((klara, ej) == (1, 1) and [r['status'] for r in d['resultat']] == ['klar', 'ej hämtad', 'flaggad'] and d['lista'] == 'prov.licens',
+              f'licenskontroll: resultatet skrivs: {(klara, ej)}')
+        check('--dry-run' in anrop[0] and '--json' in anrop[0] and '--lokal-mapp' not in anrop[0], f'licenskontroll: bara metadata, ingen bild hämtas: {anrop[0]}')
+        check('1 klar' in rader[0] and '1 ej hämtad' in rader[0] and '1 flaggad' in rader[0], f'licenskontroll: rapporten räknar per status: {rader}')
+        for dalig in ('../x', 'Stor', 'finns-inte'):
+            try:
+                hl.licenskontroll_lista(dalig, rot=tmp / 'ingen-rot')
+                check(False, f'licenskontroll: listnamnet {dalig} ska avvisas')
+            except ValueError:
+                pass
+        (tmp / 'data' / 'utkast' / 'hamta-kvar').mkdir(parents=True)
+        (tmp / 'data' / 'utkast' / 'hamta-kvar' / 'ok.licens').write_text('File:A.jpg\ta\n', encoding='utf-8')
+        check(hl.licenskontroll_lista('ok', rot=tmp).name == 'ok.licens', 'licenskontroll: en lista i repot hittas')
+    lk = hl.tolka_indata({'LAGE': 'licenskontroll', 'NAMN': 'licens-1', 'URVAL': 'artikelbilder-licens', 'TORR': 'false'})
+    check(hl.indata_argv(lk) == ['--namn', 'licens-1', '--licenskontroll', 'artikelbilder-licens'], 'indata: läget licenskontroll')
+    for dalig in ({'LAGE': 'licenskontroll'}, {'LAGE': 'licenskontroll', 'URVAL': '../x'}, {'LAGE': 'licenskontroll', 'URVAL': 'a,b'}):
+        try:
+            hl.tolka_indata(dalig)
+            check(False, f'indata: licenskontroll med {dalig} ska avvisas')
+        except ValueError:
+            pass
+    try:
+        hl.indata_visa(hl.tolka_indata({'LAGE': 'licenskontroll', 'URVAL': 'finns-inte-alls'}), logg=lambda *_: None)
+        check(False, 'indata: torrkörning av licenskontroll med en lista som saknas ska ge ValueError')
+    except ValueError as e:
+        check('finns inte i repot' in str(e), f'indata: torrkörning av licenskontroll nämner den saknade listan: {e}')
+
+
+def artikelbilder():
+    """--artikelbilder (#5334): bilder ur händelsens Wikipedia-artikel läggs till kandidaterna (inspelade svar, inget nätverk)."""
+    import os
+    import urllib.parse
+    bk = hl.bildkandidater_modul()
+    anrop = []
+
+    def sida(titel):
+        return {'title': titel, 'imageinfo': [{'width': 1200, 'height': 800, 'mime': 'image/jpeg', 'thumburl': 'u',
+                                                'descriptionurl': 'https://commons.wikimedia.org/wiki/' + titel.replace(' ', '_'),
+                                                'extmetadata': {'LicenseShortName': {'value': 'CC BY-SA 4.0'}, 'Artist': {'value': 'Någon'}}}]}
+
+    def opener(url):
+        u = urllib.parse.urlparse(url)
+        q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
+        anrop.append((u.netloc, q.get('action'), q.get('titles') or q.get('srsearch') or q.get('ids')))
+        if q['action'] == 'wbgetentities':
+            return {'entities': {'Q1': {'sitelinks': {'enwiki': {'title': 'Alpha'}}}, 'Q9': {}}}
+        if q.get('list') == 'search':
+            return {'query': {'search': [{'title': 'Beta'}] if q['srsearch'] == 'Titel e2' else []}}
+        if u.netloc.startswith('en.wikipedia'):
+            if q['titles'] == 'Alpha':
+                return {'query': {'pages': [{'title': 'Alpha', 'pageimage': 'Alpha_lead.jpg', 'images': [
+                    {'title': 'File:Alpha lead.jpg'}, {'title': 'File:Flag of X.svg'}, {'title': 'File:Alpha 2.jpg'},
+                    {'title': 'File:Question book-new.png'}, {'title': 'File:Bara pa Wikipedia.jpg'}, {'title': 'File:Karta.gif'}]}]}}
+            return {'query': {'pages': [{'title': q['titles'], 'images': [{'title': 'File:Beta 1.png'}]}]}}
+        titlar = q['titles'].split('|')
+        return {'query': {'pages': [{'title': t, 'missing': True} if 'Wikipedia' in t else sida(t) for t in titlar]}}
+
+    h = lambda i, **x: {'id': i, 'start': 100, 'end': 100, 'review': 'source-checked', 'location': {'type': 'Point', 'coordinates': [20.0, 0.0]},
+                        'title': {'sv': 'Titel ' + i, 'en': 'Titel ' + i}, 'place': {'sv': 'Plats'}, **x}
+    handelser = [h('e1', wikidata='Q1'), h('e2'), h('e3'), h('e4'), h('e5', wikidata='Q9')]
+    with tempfile.TemporaryDirectory() as tmp:
+        rot = Path(tmp)
+        mapp = rot / 'data' / 'utkast' / 'bildkandidater'
+        os.environ['HISTORIA_GLOBEN_PROV_UT'] = tmp
+        try:
+            # e4 är redan sökt i artikeln, e1 har en tidigare kandidat som ska finnas kvar
+            bk.skriv(mapp, {'e4': {'id': 'e4', 'titel': 't', 'plats': 'p', 'start': 100, 'varldsdel': 'Afrika', 'period': 'x', 'hamtad': 'd',
+                                   'kandidater': [], 'artikel_sokt': {'datum': 'd'}},
+                            'e1': {'id': 'e1', 'titel': 't', 'plats': 'p', 'start': 100, 'varldsdel': 'Afrika', 'period': 'x', 'hamtad': 'd',
+                                   'kandidater': [{'fil': 'File:Alpha 2.jpg', 'licensstatus': 'trolig', 'smal': False}]}}, 'prov')
+            klient = bk.Klient(opener=opener, sleep=lambda s: None, log=lambda m: None)
+            nya = hl.artikelbilder_sok(handelser, rot, klient=klient, logg=lambda *_: None, idag='2026-12-29')
+            check(nya == {'e1': 1, 'e2': 1, 'e3': 0, 'e5': 0}, f'artikelbilder: nya kandidater per händelse (e4 hoppas över): {nya}')
+            poster = bk.las_mapp(mapp)
+            fil = lambda i: [(k['fil'], k.get('kalla')) for k in poster[i]['kandidater']]
+            check(fil('e1') == [('File:Alpha 2.jpg', None), ('File:Alpha lead.jpg', 'wikipedia-artikel')],
+                  f'artikelbilder: huvudbilden med, flaggor, ikoner, GIF och filer utanför Commons bort, tidigare kandidat kvar: {fil("e1")}')
+            check(fil('e2') == [('File:Beta 1.png', 'wikipedia-sokt-artikel')], f'artikelbilder: artikel funnen med sökning märks som sökt: {fil("e2")}')
+            check(poster['e2']['artikel_sokt']['artikel'] == 'Beta' and 'fel artikel' in poster['e2']['artikel_sokt']['hur'], 'artikelbilder: artikeln noteras i posten')
+            check(poster['e3']['artikel_sokt']['artikel'] is None and poster['e3']['kandidater'] == [], 'artikelbilder: ingen artikel ger en post utan kandidater, markerad som sökt')
+            check('Alpha 2.jpg' in str(anrop) and not any('Flag of' in str(a) or 'Question' in str(a) or 'Karta' in str(a) for a in anrop),
+                  'artikelbilder: filtrerade filer frågas inte efter på Commons')
+            före = len(anrop)
+            check(hl.artikelbilder_sok(handelser, rot, klient=klient, logg=lambda *_: None) == {} and len(anrop) == före, 'artikelbilder: redan sökta händelser söks inte om')
+            # kandidaterna kommer med i det som hämtas, och filer som redan ligger på grenarna hoppas över
+            valda = [p['ref'] for p in hl.bildkandidater(rot, per_handelse=2, hoppa_over={'File:Alpha 2.jpg'}, ids={'e1', 'e2'})]
+            check(sorted(valda) == ['File:Alpha lead.jpg', 'File:Beta 1.png'], f'artikelbilder: artikelns bilder hämtas, redan hämtade hoppas över: {valda}')
+            # ett stoppat anrop märker inte händelsen som sökt
+            def stopp(url):
+                raise bk.urllib.error.HTTPError(url, 429, 'Too Many Requests', {}, None)
+            hl.artikelbilder_sok([h('e6')], rot, klient=bk.Klient(opener=stopp, sleep=lambda s: None, log=lambda m: None), logg=lambda *_: None)
+            check('e6' not in bk.las_mapp(mapp), 'artikelbilder: en stoppad sökning (429) lämnar händelsen osökt')
+        finally:
+            os.environ.pop('HISTORIA_GLOBEN_PROV_UT', None)
+
+
 def bildsok():
     """--bildsok: urvalet ur ett tema, vad som behöver sökas, sökningen (inspelade Commons-svar), kandidaterna att hämta och manifestet."""
     import os
@@ -639,6 +804,12 @@ def bildsok():
         check(ids('tema', limit=1) == ['a'], 'bildsok: --limit')
         check(ids('a, e') == ['a', 'e'] and ids('alla') == ['a', 'b', 'e'], 'bildsok: id-lista och alla')
         check(ids('tomt') == [], 'bildsok: ett tema utan händelser ger inget (och inte alla)')
+        av = lambda v: hl.indata_argv({'lage': 'bildsok', 'namn': 'n', 'urval': v, 'adresser': [], 'torr': False})  # noqa: E731
+        check('--artikelbilder' in av('a,c') and '--artikelbilder' not in av('alla'), 'bildsok: artikelsökningen följer med för id:n, inte för alla (#5401)')
+        check(hl.bildsok_uttryckliga_id('a,c', rot) and not hl.bildsok_uttryckliga_id('tema', rot) and not hl.bildsok_uttryckliga_id('alla', rot),
+              'bildsok: uttryckliga id:n känns igen utan att tema eller alla räknas')
+        check(ids('a, c') == ['a', 'c'], f'bildsok: uttryckliga id:n tas med även med bild, för en bättre bild (#5401): {ids("a, c")}')
+        check('c' not in ids('tema') and 'c' not in ids('alla') and 'd' not in ids('a, d'), 'bildsok: tema och alla ändras inte, och draft hoppas över')
         try:
             hl.bildsok_handelser('finns-inte', rot)
             check(False, 'bildsok: okänt tema ska ge ValueError')
@@ -1141,8 +1312,29 @@ def prov_indata():
                 {'LAGE': 'artbilder', 'NAMN': '-a'}, {'LAGE': 'artbilder', 'NAMN': '_cache'}, {'LAGE': 'artbilder', 'NAMN': 'main'},
                 {'LAGE': 'artbilder', 'NAMN': 'a$(id)'}, {'LAGE': 'artbilder', 'URVAL': 'alla'}, {'LAGE': 'allt-kvar', 'NAMN': 'a'},
                 {'LAGE': 'artbilder', 'ADRESSER': u}, {'LAGE': 'urls'}, {'LAGE': 'bildsok'}, {'LAGE': 'bildsok', 'URVAL': '--push'},
-                {'LAGE': 'huvudstader', 'URVAL': 'data/sources.json'}, {'LAGE': 'bildkandidater', 'URVAL': 'Mars'}):
+                {'LAGE': 'huvudstader', 'URVAL': 'data/sources.json'}, {'LAGE': 'bildkandidater', 'URVAL': 'Mars'},
+                {'LAGE': 'figurbilder', 'URVAL': 'alla'}, {'LAGE': 'figurbilder', 'NAMN': '../a'}, {'LAGE': 'figurbilder', 'ADRESSER': u}):
         check(fel(env), f'indata: {env} ska avvisas')
+    fb = hl.tolka_indata({'LAGE': 'figurbilder', 'NAMN': 'figurbilder-1', 'TORR': 'false'})
+    check(fb['lage'] == 'figurbilder' and hl.indata_argv(fb) == ['--namn', 'figurbilder-1', '--figurbilder'] and not fb['torr'], 'indata: läget figurbilder')
+    pb = hl.tolka_indata({'LAGE': 'personbilder', 'NAMN': 'personbilder-1', 'TORR': 'false'})
+    check(pb['lage'] == 'personbilder' and hl.indata_argv(pb) == ['--namn', 'personbilder-1', '--personbilder'], 'indata: läget personbilder')
+    try:
+        hl.tolka_indata({'LAGE': 'personbilder', 'URVAL': 'alla'})
+        check(False, 'indata: personbilder tar inget urval')
+    except ValueError:
+        pass
+    check(hl.tolka_indata({'LAGE': 'figurbilder'})['namn'].startswith('figurbilder-'), 'indata: figurbilder får ett namn med tid')
+    utdata = []
+    hl.indata_visa(fb, logg=utdata.append)
+    check(utdata and 'har en 3D-figur' in utdata[0], f'indata: torrkörning av figurbilder: {utdata[:1]}')
+    ab = hl.tolka_indata({'LAGE': 'artikelbilder', 'NAMN': 'artikelbilder-1', 'TORR': 'false'})
+    check(hl.indata_argv(ab) == ['--namn', 'artikelbilder-1', '--figurbilder', '--artikelbilder'], 'indata: läget artikelbilder')
+    try:
+        hl.tolka_indata({'LAGE': 'artikelbilder', 'URVAL': 'alla'})
+        check(False, 'indata: artikelbilder tar inget urval')
+    except ValueError:
+        pass
     check(hl.tolka_indata({})['torr'] and hl.tolka_indata({'TORR': 'true'})['torr'] and not hl.tolka_indata({'TORR': 'false'})['torr'],
           'indata: bara TORR=false hämtar')
 

@@ -1,0 +1,550 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "egypten-och-pyramiderna",
+  "group": "tid",
+  "title": {
+    "sv": "Egypten och pyramiderna samtidigt",
+    "en": "Egypt and the pyramids at the same time",
+    "de": "Ägypten und die Pyramiden zur gleichen Zeit",
+    "es": "Egipto y las pirámides al mismo tiempo",
+    "fr": "L’Égypte et les pyramides au même moment"
+  },
+  "summary": {
+    "sv": "Från hieroglyferna omkring 3400 f.Kr. till Solpyramiden i Mexiko omkring 200 e.Kr.: vad hände i världen medan pyramiderna byggdes, och hur många år skiljer det?",
+    "en": "From the hieroglyphs around 3400 BC to the Pyramid of the Sun in Mexico around AD 200: what happened in the world while the pyramids were built, and how many years apart is it?",
+    "de": "Von den Hieroglyphen um 3400 v. Chr. bis zur Sonnenpyramide in Mexiko um 200 n. Chr.: Was geschah auf der Welt, während die Pyramiden gebaut wurden, und wie viele Jahre liegen dazwischen?",
+    "es": "De los jeroglíficos hacia el 3400 a. C. a la Pirámide del Sol en México hacia el 200 d. C.: ¿qué pasaba en el mundo mientras se construían las pirámides y cuántos años hay de diferencia?",
+    "fr": "Des hiéroglyphes vers 3400 av. J.-C. à la pyramide du Soleil au Mexique vers 200 apr. J.-C. : que se passait-il dans le monde pendant la construction des pyramides, et combien d’années les séparent ?"
+  },
+  "review": "source-checked",
+  "lesson": {
+    "grades": "4-6",
+    "minutes": 30,
+    "curriculum": [
+      {
+        "text": {
+          "sv": "Kopplad till Lgr22, historia i årskurs 4–6, Vad historiska källor är, till exempel arkeologiska fynd, texter och muntliga berättelser, och hur de kan användas för att ge kunskaper om det förflutna. Egypten ligger utanför det centrala innehållet för årskurs 4–6, som börjar cirka 800, så lektionen är en fördjupning om källor och tidsavstånd, inte ett krav i kursplanen.",
+          "en": "Linked to Lgr22 (the Swedish compulsory school curriculum), history in Swedish school years 4–6, What historical sources are, for example archaeological finds, texts and oral stories, and how they can be used to give knowledge about the past. Egypt lies outside the core content for years 4–6, which starts around AD 800, so the lesson is an enrichment about sources and time spans, not a requirement of the syllabus.",
+          "de": "Bezogen auf Lgr22 (den schwedischen Lehrplan der Pflichtschule), Geschichte in den Klassen 4–6, Was historische Quellen sind, zum Beispiel archäologische Funde, Texte und mündliche Erzählungen, und wie sie genutzt werden können, um Wissen über die Vergangenheit zu gewinnen. Ägypten liegt außerhalb des Kerninhalts für die Klassen 4–6, der um 800 n. Chr. beginnt; die Lektion ist daher eine Vertiefung zu Quellen und Zeitabständen, keine Vorgabe des Lehrplans.",
+          "es": "Vinculado a Lgr22 (el currículo sueco de la escuela obligatoria), historia en los cursos 4–6, Qué son las fuentes históricas, por ejemplo hallazgos arqueológicos, textos y relatos orales, y cómo pueden usarse para obtener conocimientos sobre el pasado. Egipto queda fuera del contenido central de los cursos 4–6, que empieza hacia el 800 d. C., así que la lección es una ampliación sobre fuentes y distancias en el tiempo, no un requisito del plan de estudios.",
+          "fr": "Lié au Lgr22 (le programme scolaire suédois de la scolarité obligatoire), histoire aux classes 4–6, Ce que sont les sources historiques, par exemple les découvertes archéologiques, les textes et les récits oraux, et comment elles peuvent servir à connaître le passé. L’Égypte est en dehors du contenu central des classes 4–6, qui commence vers 800 apr. J.-C. ; la leçon est donc un approfondissement sur les sources et les écarts de temps, pas une exigence du programme."
+        },
+        "sources": [
+          "skolverket-lgr22-historia"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "sv": "Eleverna har hört talas om pyramiderna. Inget annat behövs, men de ska kunna räkna med plus och minus.",
+      "en": "The students have heard of the pyramids. Nothing else is needed, but they should be able to add and subtract.",
+      "de": "Die Schülerinnen und Schüler haben von den Pyramiden gehört. Mehr ist nicht nötig, aber sie sollten addieren und subtrahieren können.",
+      "es": "El alumnado ha oído hablar de las pirámides. No hace falta nada más, pero debe saber sumar y restar.",
+      "fr": "Les élèves ont entendu parler des pyramides. Rien d’autre n’est nécessaire, mais ils doivent savoir additionner et soustraire."
+    },
+    "teacher": {
+      "sv": "Öppna För lärare (överst i Meny), välj Starta som lektion och välj Egypten och pyramiderna samtidigt. Visa turen med knappen Presentationsläge eller låt eleverna gå igenom den två och två. Turen har 9 steg i tre kapitel och går mellan Afrika, Sydamerika, Norra ishavet och Mellanamerika. Låt eleverna peka ut var på globen varje steg utspelar sig. Fyra steg har en fråga där eleverna räknar fram antal år ur årtalen (Giza, Caral, Wrangelön och Teotihuacan): skriv upp räkningen på tavlan och prata om varför svaret är cirka. Förslag på tid: 5 minuter start, 20 minuter tur med frågor och 5 minuter för sista frågan (exit ticket). Förväntade svar och ordförklaringar står på bladen.",
+      "en": "Open “For teachers” (at the top of the Menu), choose “Start as a lesson” and choose “Egypt and the pyramids at the same time”. Use the “Presentation mode” button or let the students go through it in pairs. The tour has 9 steps in three chapters and moves between Africa, South America, the Arctic Ocean and Mesoamerica. Ask the students to point out where on the globe each step takes place. Four steps have a question where the students work out a number of years from the dates (Giza, Caral, Wrangel Island and Teotihuacan): write the calculation on the board and talk about why the answer is “about”. Suggested timing: 5 minutes to start, 20 minutes for the tour with questions and 5 minutes for the last question (exit ticket). Expected answers and word explanations are on the sheets.",
+      "de": "Öffnen Sie „Für Lehrkräfte“ (oben im Menü), wählen Sie „Als Lektion starten“ und wählen Sie „Ägypten und die Pyramiden zur gleichen Zeit“. Zeigen Sie die Tour mit der Schaltfläche „Präsentationsmodus“ oder lassen Sie die Schülerinnen und Schüler sie zu zweit durchgehen. Die Tour hat 9 Schritte in drei Kapiteln und führt zwischen Afrika, Südamerika, dem Nordpolarmeer und Mesoamerika hin und her. Lassen Sie die Lernenden auf dem Globus zeigen, wo jeder Schritt spielt. Vier Schritte haben eine Frage, bei der die Lernenden aus den Jahreszahlen eine Anzahl Jahre berechnen (Gizeh, Caral, Wrangelinsel und Teotihuacán): Schreiben Sie die Rechnung an die Tafel und sprechen Sie darüber, warum die Antwort „etwa“ lautet. Zeitvorschlag: 5 Minuten Start, 20 Minuten Tour mit Fragen und 5 Minuten für die letzte Frage (Exit Ticket). Erwartete Antworten und Worterklärungen stehen auf den Blättern.",
+      "es": "Abra «Para docentes» (arriba en el Menú), elija «Empezar como lección» y elija «Egipto y las pirámides al mismo tiempo». Muestre la visita con el botón «Modo presentación» o deje que el alumnado la recorra en parejas. La visita tiene 9 pasos en tres capítulos y se mueve entre África, Sudamérica, el océano Glacial Ártico y Mesoamérica. Pida al alumnado que señale en el globo dónde ocurre cada paso. Cuatro pasos tienen una pregunta en la que el alumnado calcula un número de años a partir de las fechas (Guiza, Caral, isla de Wrangel y Teotihuacán): escriba la cuenta en la pizarra y hablen de por qué la respuesta es «unos». Propuesta de tiempo: 5 minutos de inicio, 20 minutos de visita con preguntas y 5 minutos para la última pregunta (ticket de salida). Las respuestas esperadas y las explicaciones de palabras están en las hojas.",
+      "fr": "Ouvrez « Pour les enseignants » (en haut du Menu), choisissez « Démarrer comme leçon » et choisissez « L’Égypte et les pyramides au même moment ». Présentez la visite avec le bouton « Mode présentation » ou laissez les élèves la parcourir à deux. La visite compte 9 étapes en trois chapitres et passe de l’Afrique à l’Amérique du Sud, à l’océan Arctique et à la Mésoamérique. Demandez aux élèves de montrer sur le globe où se passe chaque étape. Quatre étapes ont une question où les élèves calculent un nombre d’années à partir des dates (Gizeh, Caral, île Wrangel et Teotihuacan) : écrivez le calcul au tableau et parlez de la raison pour laquelle la réponse est « environ ». Durée proposée : 5 minutes de départ, 20 minutes de visite avec les questions et 5 minutes pour la dernière question (ticket de sortie). Les réponses attendues et les explications de mots figurent sur les fiches."
+    },
+    "exitTicket": {
+      "sv": "Välj två pyramider i turen. Var ligger de, ungefär när byggdes de, och hur många år skiljer det mellan dem?",
+      "en": "Choose two pyramids in the tour. Where are they, roughly when were they built, and how many years are there between them?",
+      "de": "Wähle zwei Pyramiden aus der Tour. Wo liegen sie, ungefähr wann wurden sie gebaut, und wie viele Jahre liegen zwischen ihnen?",
+      "es": "Elige dos pirámides de la visita. ¿Dónde están, más o menos cuándo se construyeron y cuántos años hay entre ellas?",
+      "fr": "Choisis deux pyramides de la visite. Où se trouvent-elles, à peu près quand ont-elles été construites, et combien d’années y a-t-il entre elles ?"
+    },
+    "exitAnswer": {
+      "text": {
+        "sv": "Till exempel: Stora pyramiden i Giza i Egypten blir färdig omkring 2600 f.Kr., och kungapyramiderna i Nuri i Sudan börjar byggas omkring 670 f.Kr. 2600 − 670 = 1 930, alltså cirka 1 900 år emellan. Eller: Solpyramiden i Teotihuacan i Mexiko byggdes omkring 200 e.Kr., cirka 2 800 år efter Giza.",
+        "en": "For example: the Great Pyramid at Giza in Egypt is finished around 2600 BC, and the royal pyramids at Nuri in Sudan begin to be built around 670 BC. 2600 − 670 = 1,930, so about 1,900 years between them. Or: the Pyramid of the Sun at Teotihuacan in Mexico was built around AD 200, about 2,800 years after Giza.",
+        "de": "Zum Beispiel: Die Große Pyramide von Gizeh in Ägypten wird um 2600 v. Chr. fertig, und die Königspyramiden von Nuri im Sudan werden ab etwa 670 v. Chr. gebaut. 2600 − 670 = 1.930, also etwa 1.900 Jahre dazwischen. Oder: Die Sonnenpyramide von Teotihuacán in Mexiko wurde um 200 n. Chr. gebaut, etwa 2.800 Jahre nach Gizeh.",
+        "es": "Por ejemplo: la Gran Pirámide de Guiza, en Egipto, se termina hacia el 2600 a. C., y las pirámides reales de Nuri, en Sudán, empiezan a construirse hacia el 670 a. C. 2600 − 670 = 1930, es decir, unos 1900 años entre ellas. O: la Pirámide del Sol de Teotihuacán, en México, se construyó hacia el 200 d. C., unos 2800 años después de Guiza.",
+        "fr": "Par exemple : la grande pyramide de Gizeh, en Égypte, est terminée vers 2600 av. J.-C., et les pyramides royales de Nuri, au Soudan, commencent à être construites vers 670 av. J.-C. 2600 − 670 = 1 930, donc environ 1 900 ans entre elles. Ou : la pyramide du Soleil de Teotihuacan, au Mexique, a été construite vers 200 apr. J.-C., environ 2 800 ans après Gizeh."
+      },
+      "sources": [
+        "wp-great-pyramid",
+        "wp-nuri",
+        "wp-pyramid-of-the-sun"
+      ]
+    },
+    "glossary": [
+      {
+        "term": {
+          "sv": "hieroglyfer",
+          "en": "hieroglyphs",
+          "de": "Hieroglyphen",
+          "es": "jeroglíficos",
+          "fr": "hiéroglyphes"
+        },
+        "text": {
+          "sv": "Egyptens bildskrift. Den växer fram omkring 3300 f.Kr.",
+          "en": "Egypt’s picture writing. It emerges around 3300 BC.",
+          "de": "Ägyptens Bilderschrift. Sie entsteht um 3300 v. Chr.",
+          "es": "La escritura con dibujos de Egipto. Surge hacia el 3300 a. C.",
+          "fr": "L’écriture en images de l’Égypte. Elle apparaît vers 3300 av. J.-C."
+        },
+        "sources": [
+          "wp-egyptian-hieroglyphs"
+        ]
+      },
+      {
+        "term": {
+          "sv": "sfinx",
+          "en": "sphinx",
+          "de": "Sphinx",
+          "es": "esfinge",
+          "fr": "sphinx"
+        },
+        "text": {
+          "sv": "Ett liggande lejon med människohuvud. Sfinxen i Giza är huggen i sten.",
+          "en": "A reclining lion with a human head. The Sphinx at Giza is carved in stone.",
+          "de": "Ein liegender Löwe mit Menschenkopf. Die Sphinx von Gizeh ist in Stein gehauen.",
+          "es": "Un león tumbado con cabeza humana. La Esfinge de Guiza está tallada en piedra.",
+          "fr": "Un lion couché à tête humaine. Le sphinx de Gizeh est taillé dans la pierre."
+        },
+        "sources": [
+          "wp-great-sphinx"
+        ]
+      },
+      {
+        "term": {
+          "sv": "pyramidtexter",
+          "en": "Pyramid Texts",
+          "de": "Pyramidentexte",
+          "es": "Textos de las Pirámides",
+          "fr": "Textes des pyramides"
+        },
+        "text": {
+          "sv": "Formler som huggs in på väggarna i Unas pyramid. De är den äldsta kända samlingen av fornegyptiska religiösa texter.",
+          "en": "Spells carved into the walls of Unas’s pyramid. They are the oldest known collection of ancient Egyptian religious texts.",
+          "de": "Sprüche, die in die Wände der Unas-Pyramide gemeißelt wurden. Sie sind die älteste bekannte Sammlung altägyptischer religiöser Texte.",
+          "es": "Fórmulas talladas en las paredes de la pirámide de Unas. Son la colección más antigua conocida de textos religiosos del antiguo Egipto.",
+          "fr": "Formules gravées sur les murs de la pyramide d’Ounas. Elles forment le plus ancien recueil connu de textes religieux de l’Égypte ancienne."
+        },
+        "sources": [
+          "wp-pyramid-texts"
+        ]
+      }
+    ],
+    "sourceDetective": [
+      {
+        "event": "egypten-enas",
+        "questions": [
+          {
+            "sv": "Öppna Egypten enas under Narmer och läs rutan \"Om dateringen\". Vad bygger årtalet cirka 3100 f.Kr. på?",
+            "en": "Open “Egypt is united under Narmer” and read the box “About the dating”. What is the year of about 3100 BC based on?",
+            "de": "Öffne „Ägypten wird unter Narmer geeint“ und lies den Kasten „Zur Datierung“. Worauf beruht die Jahreszahl um 3100 v. Chr.?",
+            "es": "Abre «Egipto se unifica bajo Narmer» y lee el recuadro «Sobre la datación». ¿En qué se basa el año hacia el 3100 a. C.?",
+            "fr": "Ouvre « L’Égypte est unifiée sous Narmer » et lis l’encadré « À propos de la datation ». Sur quoi repose l’année vers 3100 av. J.-C. ?"
+          },
+          {
+            "sv": "Är forskarna överens om vem som började den första dynastin? Vad säger rutan?",
+            "en": "Do the scholars agree on who began the first dynasty? What does the box say?",
+            "de": "Ist sich die Forschung einig, wer die erste Dynastie begann? Was sagt der Kasten?",
+            "es": "¿Están de acuerdo los investigadores sobre quién empezó la primera dinastía? ¿Qué dice el recuadro?",
+            "fr": "Les chercheurs sont-ils d’accord sur qui a commencé la première dynastie ? Que dit l’encadré ?"
+          }
+        ]
+      }
+    ],
+    "lock": {
+      "years": [
+        -3399,
+        200
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "hieroglyferna",
+      "at": -3399,
+      "camera": {
+        "lat": 26.19,
+        "lon": 31.92,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "3400–3100 f.Kr.: Egypten blir ett rike",
+        "en": "3400–3100 BC: Egypt becomes a kingdom",
+        "de": "3400–3100 v. Chr.: Ägypten wird ein Reich",
+        "es": "3400–3100 a. C.: Egipto se convierte en un reino",
+        "fr": "3400–3100 av. J.-C. : l’Égypte devient un royaume"
+      },
+      "title": {
+        "sv": "Abydos, omkring 3400–3200 f.Kr.",
+        "en": "Abydos, around 3400–3200 BC",
+        "de": "Abydos, um 3400–3200 v. Chr.",
+        "es": "Abidos, hacia 3400–3200 a. C.",
+        "fr": "Abydos, vers 3400–3200 av. J.-C."
+      },
+      "text": {
+        "sv": "Hieroglyfskriften växer fram i Egypten omkring 3300 f.Kr. Märken från Abydos är kolldaterade till cirka 3400–3200 f.Kr. Forskare är oeniga om skriften uppstod självständigt eller påverkades av Mesopotamien.",
+        "en": "Hieroglyphic writing emerges in Egypt around 3300 BC. Marks from Abydos are carbon-dated to about 3400–3200 BC. Scholars disagree about whether the script arose independently or was influenced by Mesopotamia.",
+        "de": "Die Hieroglyphenschrift entsteht in Ägypten um 3300 v. Chr. Zeichen aus Abydos sind auf etwa 3400–3200 v. Chr. radiokarbondatiert. Die Forschung ist uneins, ob die Schrift unabhängig entstand oder von Mesopotamien beeinflusst wurde.",
+        "es": "La escritura jeroglífica surge en Egipto hacia el 3300 a. C. Unas marcas de Abidos están datadas con carbono 14 hacia el 3400–3200 a. C. Los investigadores no se ponen de acuerdo sobre si la escritura surgió de forma independiente o recibió la influencia de Mesopotamia.",
+        "fr": "L’écriture hiéroglyphique apparaît en Égypte vers 3300 av. J.-C. Des marques d’Abydos sont datées au carbone 14 d’environ 3400–3200 av. J.-C. Les chercheurs ne s’accordent pas sur la question de savoir si l’écriture est née de façon indépendante ou sous l’influence de la Mésopotamie."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "open": "hieroglyferna-i-egypten",
+      "sources": [
+        "wp-egyptian-hieroglyphs"
+      ]
+    },
+    {
+      "id": "narmer",
+      "at": -3099,
+      "camera": {
+        "lat": 25.1,
+        "lon": 32.78,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Hierakonpolis, omkring 3100 f.Kr.",
+        "en": "Hierakonpolis, around 3100 BC",
+        "de": "Hierakonpolis, um 3100 v. Chr.",
+        "es": "Hieracómpolis, hacia 3100 a. C.",
+        "fr": "Hiérakonpolis, vers 3100 av. J.-C."
+      },
+      "text": {
+        "sv": "Omkring 3100 f.Kr., med en osäkerhet på cirka 150 år, börjar kung Narmers regering. Många forskare ser honom som den som enade Egypten och grundade den första dynastin. Narmerpaletten, en ristad stenplatta, hittades i Hierakonpolis säsongen 1897–1898.",
+        "en": "Around 3100 BC, with an uncertainty of about 150 years, King Narmer’s reign begins. Many scholars see him as the one who united Egypt and founded the first dynasty. The Narmer Palette, a carved stone slab, was found at Hierakonpolis in the 1897–1898 season.",
+        "de": "Um 3100 v. Chr., mit einer Unsicherheit von etwa 150 Jahren, beginnt die Herrschaft von König Narmer. Viele Forschende sehen in ihm den, der Ägypten einte und die erste Dynastie gründete. Die Narmer-Palette, eine geritzte Steinplatte, wurde in der Saison 1897–1898 in Hierakonpolis gefunden.",
+        "es": "Hacia el 3100 a. C., con una incertidumbre de unos 150 años, comienza el reinado del rey Narmer. Muchos investigadores lo ven como quien unió Egipto y fundó la primera dinastía. La Paleta de Narmer, una placa de piedra grabada, se encontró en Hieracómpolis en la campaña de 1897–1898.",
+        "fr": "Vers 3100 av. J.-C., avec une incertitude d’environ 150 ans, commence le règne du roi Narmer. De nombreux chercheurs voient en lui celui qui a unifié l’Égypte et fondé la première dynastie. La palette de Narmer, une plaque de pierre gravée, a été trouvée à Hiérakonpolis pendant la saison 1897–1898."
+      },
+      "status": "okant",
+      "layers": [
+        "events"
+      ],
+      "open": "egypten-enas",
+      "sources": [
+        "wp-narmer",
+        "wp-hierakonpolis",
+        "dee-2013-egypten-kronologi"
+      ]
+    },
+    {
+      "id": "giza",
+      "at": -2599,
+      "camera": {
+        "lat": 29.98,
+        "lon": 31.13,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "2600–2300 f.Kr.: pyramiderna i Giza och världen runt dem",
+        "en": "2600–2300 BC: the pyramids of Giza and the world around them",
+        "de": "2600–2300 v. Chr.: die Pyramiden von Gizeh und die Welt um sie herum",
+        "es": "2600–2300 a. C.: las pirámides de Guiza y el mundo a su alrededor",
+        "fr": "2600–2300 av. J.-C. : les pyramides de Gizeh et le monde autour d’elles"
+      },
+      "title": {
+        "sv": "Giza, omkring 2600 f.Kr.",
+        "en": "Giza, around 2600 BC",
+        "de": "Gizeh, um 2600 v. Chr.",
+        "es": "Guiza, hacia 2600 a. C.",
+        "fr": "Gizeh, vers 2600 av. J.-C."
+      },
+      "text": {
+        "sv": "Den stora pyramiden i Giza byggs under cirka 26 år. Den blir färdig runt 2600 f.Kr., enligt dateringar av murbruket mellan 2620 och 2484 f.Kr.",
+        "en": "The Great Pyramid at Giza is built over about 26 years. It is finished around 2600 BC, according to datings of the mortar between 2620 and 2484 BC.",
+        "de": "Die Große Pyramide von Gizeh wird in etwa 26 Jahren gebaut. Sie wird um 2600 v. Chr. fertig, nach Datierungen des Mörtels zwischen 2620 und 2484 v. Chr.",
+        "es": "La Gran Pirámide de Guiza se construye en unos 26 años. Queda terminada hacia el 2600 a. C., según dataciones del mortero entre el 2620 y el 2484 a. C.",
+        "fr": "La grande pyramide de Gizeh est construite en environ 26 ans. Elle est terminée vers 2600 av. J.-C., d’après des datations du mortier entre 2620 et 2484 av. J.-C."
+      },
+      "question": {
+        "sv": "Narmer börjar regera omkring 3100 f.Kr. och pyramiden blir färdig omkring 2600 f.Kr. Hur många år är det mellan dem? Varför säger vi \"cirka\"?",
+        "en": "Narmer’s reign begins around 3100 BC and the pyramid is finished around 2600 BC. How many years are there between them? Why do we say “about”?",
+        "de": "Narmer beginnt um 3100 v. Chr. zu herrschen und die Pyramide wird um 2600 v. Chr. fertig. Wie viele Jahre liegen dazwischen? Warum sagen wir „etwa“?",
+        "es": "Narmer empieza a reinar hacia el 3100 a. C. y la pirámide se termina hacia el 2600 a. C. ¿Cuántos años hay entre ambos? ¿Por qué decimos «unos»?",
+        "fr": "Narmer commence à régner vers 3100 av. J.-C. et la pyramide est terminée vers 2600 av. J.-C. Combien d’années y a-t-il entre les deux ? Pourquoi dit-on « environ » ?"
+      },
+      "status": "okant",
+      "layers": [
+        "events"
+      ],
+      "open": "cheopspyramiden",
+      "answer": {
+        "text": {
+          "sv": "3100 − 2600 = 500, alltså cirka 500 år. Vi säger cirka eftersom båda årtalen är omkring-årtal: Narmers regering är daterad med en osäkerhet på cirka 150 år, och pyramidens murbruk ger ett spann mellan 2620 och 2484 f.Kr.",
+          "en": "3100 − 2600 = 500, so about 500 years. We say “about” because both years are approximate: Narmer’s reign is dated with an uncertainty of about 150 years, and the pyramid’s mortar gives a span between 2620 and 2484 BC.",
+          "de": "3100 − 2600 = 500, also etwa 500 Jahre. Wir sagen „etwa“, weil beide Jahreszahlen ungefähr sind: Narmers Herrschaft ist mit einer Unsicherheit von etwa 150 Jahren datiert, und der Mörtel der Pyramide ergibt einen Zeitraum zwischen 2620 und 2484 v. Chr.",
+          "es": "3100 − 2600 = 500, es decir, unos 500 años. Decimos «unos» porque los dos años son aproximados: el reinado de Narmer está datado con una incertidumbre de unos 150 años y el mortero de la pirámide da un intervalo entre el 2620 y el 2484 a. C.",
+          "fr": "3100 − 2600 = 500, donc environ 500 ans. On dit « environ » parce que les deux années sont approximatives : le règne de Narmer est daté avec une incertitude d’environ 150 ans, et le mortier de la pyramide donne une fourchette entre 2620 et 2484 av. J.-C."
+        },
+        "sources": [
+          "wp-great-pyramid",
+          "wp-narmer"
+        ]
+      },
+      "sources": [
+        "wp-great-pyramid",
+        "wp-narmer"
+      ]
+    },
+    {
+      "id": "sfinxen",
+      "at": -2599,
+      "camera": {
+        "lat": 29.98,
+        "lon": 31.14,
+        "zoom": 2.2
+      },
+      "title": {
+        "sv": "Den stora sfinxen, 2600–2500 f.Kr.",
+        "en": "The Great Sphinx, 2600–2500 BC",
+        "de": "Die Große Sphinx, 2600–2500 v. Chr.",
+        "es": "La Gran Esfinge, 2600–2500 a. C.",
+        "fr": "Le grand sphinx, 2600–2500 av. J.-C."
+      },
+      "text": {
+        "sv": "Sfinxen i Giza, ett liggande lejon med människohuvud, tros ha skapats någon gång 2600–2500 f.Kr., ofta knuten till farao Khufu eller Khafre. Forskarna är inte överens om vem ansiktet föreställer eller vem som lät göra statyn.",
+        "en": "The Sphinx at Giza, a reclining lion with a human head, is thought to have been made some time between 2600 and 2500 BC, often linked to the pharaoh Khufu or Khafre. Scholars do not agree on whose face it shows or who had the statue made.",
+        "de": "Die Sphinx von Gizeh, ein liegender Löwe mit Menschenkopf, wurde vermutlich irgendwann zwischen 2600 und 2500 v. Chr. geschaffen, oft mit dem Pharao Chufu oder Chephren verbunden. Die Forschung ist sich nicht einig, wessen Gesicht sie zeigt oder wer die Statue in Auftrag gab.",
+        "es": "Se cree que la Esfinge de Guiza, un león tumbado con cabeza humana, se creó en algún momento entre el 2600 y el 2500 a. C., a menudo vinculada al faraón Keops o Kefrén. Los investigadores no están de acuerdo sobre de quién es el rostro ni quién mandó hacer la estatua.",
+        "fr": "On pense que le sphinx de Gizeh, un lion couché à tête humaine, a été créé entre 2600 et 2500 av. J.-C., souvent lié au pharaon Khéops ou Khéphren. Les chercheurs ne s’accordent pas sur le visage représenté ni sur le commanditaire de la statue."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "open": "sfinxen-i-giza",
+      "sources": [
+        "wp-great-sphinx"
+      ]
+    },
+    {
+      "id": "caral",
+      "at": -2599,
+      "camera": {
+        "lat": -10.89,
+        "lon": -77.52,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Caral, Peru, från omkring 2600 f.Kr.",
+        "en": "Caral, Peru, from around 2600 BC",
+        "de": "Caral, Peru, ab etwa 2600 v. Chr.",
+        "es": "Caral, Perú, desde hacia 2600 a. C.",
+        "fr": "Caral, Pérou, à partir de 2600 av. J.-C. environ"
+      },
+      "text": {
+        "sv": "Samtidigt på andra sidan jorden är staden Caral i Supedalen i Peru bebodd från omkring 2600 till 2000 f.Kr. Omkring 3 000 människor bodde där. Caral har kallats Amerikas äldsta stad, men fynd av andra gamla platser i närheten har ifrågasatt det.",
+        "en": "At the same time on the other side of the world, the city of Caral in the Supe Valley in Peru is inhabited from around 2600 to 2000 BC. About 3,000 people lived there. Caral has been called the oldest city in the Americas, but finds at other ancient sites nearby have challenged that.",
+        "de": "Zur gleichen Zeit, auf der anderen Seite der Erde, ist die Stadt Caral im Supe-Tal in Peru von etwa 2600 bis 2000 v. Chr. bewohnt. Etwa 3.000 Menschen lebten dort. Caral wurde als älteste Stadt Amerikas bezeichnet, aber Funde an anderen alten Orten in der Nähe haben das infrage gestellt.",
+        "es": "Al mismo tiempo, al otro lado del mundo, la ciudad de Caral, en el valle de Supe, en Perú, está habitada desde hacia el 2600 hasta el 2000 a. C. Allí vivían unas 3000 personas. Caral se ha llamado la ciudad más antigua de América, pero hallazgos en otros lugares antiguos cercanos lo han puesto en duda.",
+        "fr": "Au même moment, de l’autre côté du monde, la ville de Caral, dans la vallée de Supe au Pérou, est habitée d’environ 2600 à 2000 av. J.-C. Environ 3 000 personnes y vivaient. Caral a été appelée la plus ancienne ville des Amériques, mais des découvertes sur d’autres sites anciens proches l’ont remise en question."
+      },
+      "question": {
+        "sv": "Vilken byggnad i Egypten är ungefär lika gammal som staden Caral? Hur kan två platser så långt från varandra ha byggts ungefär samtidigt?",
+        "en": "Which building in Egypt is about as old as the city of Caral? How can two places so far apart have been built at about the same time?",
+        "de": "Welches Bauwerk in Ägypten ist ungefähr so alt wie die Stadt Caral? Wie können zwei so weit voneinander entfernte Orte etwa zur gleichen Zeit gebaut worden sein?",
+        "es": "¿Qué edificio de Egipto tiene más o menos la misma edad que la ciudad de Caral? ¿Cómo pueden haberse construido casi a la vez dos lugares tan alejados?",
+        "fr": "Quel édifice d’Égypte a à peu près le même âge que la ville de Caral ? Comment deux lieux si éloignés ont-ils pu être construits à peu près au même moment ?"
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "open": "caral",
+      "answer": {
+        "text": {
+          "sv": "Den stora pyramiden i Giza, som blir färdig omkring 2600 f.Kr. – samma tid som Caral börjar bebos. Att det hände samtidigt betyder inte att platserna hade kontakt med varandra: det är det globen visar, att människor på olika håll byggde stora saker under samma århundraden.",
+          "en": "The Great Pyramid at Giza, finished around 2600 BC, the same time Caral begins to be inhabited. That it happened at the same time does not mean the places were in contact: it is what the globe shows, that people in different places built great things in the same centuries.",
+          "de": "Die Große Pyramide von Gizeh, die um 2600 v. Chr. fertig wird – zur selben Zeit, in der Caral zu bestehen beginnt. Dass es gleichzeitig geschah, heißt nicht, dass die Orte Kontakt hatten: Genau das zeigt der Globus, dass Menschen an verschiedenen Orten in denselben Jahrhunderten Großes bauten.",
+          "es": "La Gran Pirámide de Guiza, terminada hacia el 2600 a. C., la misma época en que Caral empieza a estar habitada. Que ocurriera a la vez no significa que los lugares tuvieran contacto: es lo que muestra el globo, que personas de distintos lugares construyeron grandes cosas en los mismos siglos.",
+          "fr": "La grande pyramide de Gizeh, terminée vers 2600 av. J.-C., à l’époque où Caral commence à être habitée. Que cela se soit passé en même temps ne veut pas dire que les lieux étaient en contact : c’est ce que montre le globe, que des gens en des endroits différents construisaient de grandes choses pendant les mêmes siècles."
+        },
+        "sources": [
+          "wp-caral",
+          "wp-great-pyramid"
+        ]
+      },
+      "sources": [
+        "wp-caral",
+        "wp-great-pyramid"
+      ]
+    },
+    {
+      "id": "unas",
+      "at": -2374,
+      "camera": {
+        "lat": 29.87,
+        "lon": 31.21,
+        "zoom": 2.2
+      },
+      "title": {
+        "sv": "Saqqara, 2374–2344 f.Kr.",
+        "en": "Saqqara, 2374–2344 BC",
+        "de": "Sakkara, 2374–2344 v. Chr.",
+        "es": "Saqqara, 2374–2344 a. C.",
+        "fr": "Saqqarah, 2374–2344 av. J.-C."
+      },
+      "text": {
+        "sv": "I kung Unas pyramid huggs 283 formler in på väggarna under jord. De ska hjälpa kungen ut ur graven och in i ett nytt liv. Det är första gången pyramidtexterna huggs in, och de är den äldsta kända samlingen av fornegyptiska religiösa texter.",
+        "en": "In King Unas’s pyramid, 283 spells are carved into the walls underground. They are meant to help the king out of the tomb and into a new life. It is the first time the Pyramid Texts are carved, and they are the oldest known collection of ancient Egyptian religious texts.",
+        "de": "In der Pyramide von König Unas werden 283 Sprüche in die unterirdischen Wände gemeißelt. Sie sollen dem König aus dem Grab in ein neues Leben helfen. Es ist das erste Mal, dass Pyramidentexte eingemeißelt werden, und sie sind die älteste bekannte Sammlung altägyptischer religiöser Texte.",
+        "es": "En la pirámide del rey Unas se tallan 283 fórmulas en las paredes subterráneas. Deben ayudar al rey a salir de la tumba y entrar en una nueva vida. Es la primera vez que se tallan los Textos de las Pirámides, y son la colección más antigua conocida de textos religiosos del antiguo Egipto.",
+        "fr": "Dans la pyramide du roi Ounas, 283 formules sont gravées sur les murs souterrains. Elles doivent aider le roi à sortir de la tombe et à entrer dans une nouvelle vie. C’est la première fois que les Textes des pyramides sont gravés, et ils forment le plus ancien recueil connu de textes religieux de l’Égypte ancienne."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "pyramidtexterna-unas",
+      "sources": [
+        "wp-pyramid-texts",
+        "wp-pyramid-of-unas",
+        "wp-unas"
+      ]
+    },
+    {
+      "id": "mammutar",
+      "at": -1999,
+      "camera": {
+        "lat": 71.23,
+        "lon": -179.42,
+        "zoom": 1.6
+      },
+      "chapter": {
+        "sv": "2000 f.Kr.–200 e.Kr.: mammutar och fler pyramider",
+        "en": "2000 BC–AD 200: mammoths and more pyramids",
+        "de": "2000 v. Chr.–200 n. Chr.: Mammuts und weitere Pyramiden",
+        "es": "2000 a. C.–200 d. C.: mamuts y más pirámides",
+        "fr": "2000 av. J.-C.–200 apr. J.-C. : des mammouths et d’autres pyramides"
+      },
+      "title": {
+        "sv": "Wrangelön, Norra ishavet, omkring 2000 f.Kr.",
+        "en": "Wrangel Island, Arctic Ocean, around 2000 BC",
+        "de": "Wrangelinsel, Nordpolarmeer, um 2000 v. Chr.",
+        "es": "Isla de Wrangel, océano Glacial Ártico, hacia 2000 a. C.",
+        "fr": "Île Wrangel, océan Arctique, vers 2000 av. J.-C."
+      },
+      "text": {
+        "sv": "På Wrangelön i Norra ishavet lever de sista ullhårsmammutarna kvar till runt 2000 f.Kr., alltså flera sekel efter att Cheopspyramiden byggdes. Källorna anger bara när de sista mammutarna dog, cirka 2000 f.Kr. (4 000 år sedan).",
+        "en": "On Wrangel Island in the Arctic Ocean the last woolly mammoths live on until around 2000 BC, several centuries after the Great Pyramid was built. The sources only give when the last mammoths died, about 2000 BC (4,000 years ago).",
+        "de": "Auf der Wrangelinsel im Nordpolarmeer leben die letzten Wollhaarmammuts noch bis etwa 2000 v. Chr., also mehrere Jahrhunderte nach dem Bau der Cheops-Pyramide. Die Quellen geben nur an, wann die letzten Mammuts starben, etwa 2000 v. Chr. (vor 4.000 Jahren).",
+        "es": "En la isla de Wrangel, en el océano Glacial Ártico, los últimos mamuts lanudos viven hasta hacia el 2000 a. C., es decir, varios siglos después de que se construyera la pirámide de Keops. Las fuentes solo indican cuándo murieron los últimos mamuts, hacia el 2000 a. C. (hace 4000 años).",
+        "fr": "Sur l’île Wrangel, dans l’océan Arctique, les derniers mammouths laineux vivent jusque vers 2000 av. J.-C., donc plusieurs siècles après la construction de la pyramide de Khéops. Les sources indiquent seulement quand les derniers mammouths sont morts, vers 2000 av. J.-C. (il y a 4 000 ans)."
+      },
+      "question": {
+        "sv": "Pyramiden blev färdig omkring 2600 f.Kr. och de sista mammutarna dog omkring 2000 f.Kr. Hur många år senare dog de sista mammutarna?",
+        "en": "The pyramid was finished around 2600 BC and the last mammoths died around 2000 BC. How many years later did the last mammoths die?",
+        "de": "Die Pyramide wurde um 2600 v. Chr. fertig und die letzten Mammuts starben um 2000 v. Chr. Wie viele Jahre später starben die letzten Mammuts?",
+        "es": "La pirámide se terminó hacia el 2600 a. C. y los últimos mamuts murieron hacia el 2000 a. C. ¿Cuántos años después murieron los últimos mamuts?",
+        "fr": "La pyramide a été terminée vers 2600 av. J.-C. et les derniers mammouths sont morts vers 2000 av. J.-C. Combien d’années plus tard les derniers mammouths sont-ils morts ?"
+      },
+      "status": "okant",
+      "layers": [
+        "events"
+      ],
+      "open": "mammutar-wrangel",
+      "answer": {
+        "text": {
+          "sv": "2600 − 2000 = 600, alltså cirka 600 år senare, vilket stämmer med att källan säger \"flera sekel\". Det är cirka, eftersom båda årtalen är omkring-årtal.",
+          "en": "2600 − 2000 = 600, so about 600 years later, which fits the source saying “several centuries”. It is “about” because both years are approximate.",
+          "de": "2600 − 2000 = 600, also etwa 600 Jahre später, was dazu passt, dass die Quelle „mehrere Jahrhunderte“ sagt. Es ist „etwa“, weil beide Jahreszahlen ungefähr sind.",
+          "es": "2600 − 2000 = 600, es decir, unos 600 años después, lo que concuerda con que la fuente diga «varios siglos». Es «unos» porque los dos años son aproximados.",
+          "fr": "2600 − 2000 = 600, donc environ 600 ans plus tard, ce qui correspond à la source qui dit « plusieurs siècles ». C’est « environ » parce que les deux années sont approximatives."
+        },
+        "sources": [
+          "wp-wrangel",
+          "wp-great-pyramid"
+        ]
+      },
+      "sources": [
+        "wp-wrangel",
+        "pmc-pecnerova-2017",
+        "wp-great-pyramid"
+      ]
+    },
+    {
+      "id": "nuri",
+      "at": -669,
+      "camera": {
+        "lat": 18.57,
+        "lon": 31.92,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Nuri, Sudan, från omkring 670 f.Kr.",
+        "en": "Nuri, Sudan, from around 670 BC",
+        "de": "Nuri, Sudan, ab etwa 670 v. Chr.",
+        "es": "Nuri, Sudán, desde hacia 670 a. C.",
+        "fr": "Nuri, Soudan, à partir de 670 av. J.-C. environ"
+      },
+      "text": {
+        "sv": "Nuri är en nubisk gravplats på Nilens västra sida i norra Sudan, där Kushrikets kungar och drottningar begravdes. Pyramiderna byggdes under mer än tre hundra år, från omkring 670 f.Kr. till omkring 310 f.Kr. Fler än 20 pyramider står kvar.",
+        "en": "Nuri is a Nubian burial ground on the west side of the Nile in northern Sudan, where the kings and queens of the Kingdom of Kush were buried. The pyramids were built over more than three hundred years, from around 670 BC to around 310 BC. More than 20 pyramids still stand.",
+        "de": "Nuri ist ein nubischer Begräbnisplatz auf der Westseite des Nils im Norden des Sudan, wo die Könige und Königinnen des Reiches Kusch bestattet wurden. Die Pyramiden wurden über mehr als dreihundert Jahre gebaut, von etwa 670 v. Chr. bis etwa 310 v. Chr. Mehr als 20 Pyramiden stehen noch.",
+        "es": "Nuri es un cementerio nubio en la orilla occidental del Nilo, en el norte de Sudán, donde se enterraba a los reyes y reinas del reino de Kush. Las pirámides se construyeron durante más de trescientos años, desde hacia el 670 a. C. hasta hacia el 310 a. C. Siguen en pie más de 20 pirámides.",
+        "fr": "Nuri est un cimetière nubien sur la rive ouest du Nil, dans le nord du Soudan, où étaient enterrés les rois et les reines du royaume de Koush. Les pyramides ont été construites pendant plus de trois cents ans, d’environ 670 av. J.-C. à environ 310 av. J.-C. Plus de 20 pyramides sont encore debout."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "kungapyramiderna-i-nuri",
+      "sources": [
+        "wp-nuri"
+      ]
+    },
+    {
+      "id": "teotihuacan",
+      "at": 200,
+      "camera": {
+        "lat": 19.69,
+        "lon": -98.84,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Teotihuacan, Mexiko, omkring 200 e.Kr.",
+        "en": "Teotihuacan, Mexico, around AD 200",
+        "de": "Teotihuacán, Mexiko, um 200 n. Chr.",
+        "es": "Teotihuacán, México, hacia 200 d. C.",
+        "fr": "Teotihuacan, Mexique, vers 200 apr. J.-C."
+      },
+      "text": {
+        "sv": "Omkring 200 e.Kr. byggdes Solpyramiden, den största byggnaden i Teotihuacan, nästan till den storlek den har i dag. Teotihuacan växte till Mesoamerikas största stad. Namnet gavs av aztekerna långt efter att staden föll omkring 550 e.Kr.",
+        "en": "Around AD 200 the Pyramid of the Sun, the largest building in Teotihuacan, was built almost to the size it has today. Teotihuacan grew into the largest city in Mesoamerica. The name was given by the Aztecs long after the city fell around AD 550.",
+        "de": "Um 200 n. Chr. wurde die Sonnenpyramide, das größte Bauwerk von Teotihuacán, fast in der Größe gebaut, die sie heute hat. Teotihuacán wuchs zur größten Stadt Mesoamerikas. Den Namen gaben die Azteken lange nach dem Untergang der Stadt um 550 n. Chr.",
+        "es": "Hacia el 200 d. C. se construyó la Pirámide del Sol, el edificio más grande de Teotihuacán, casi con el tamaño que tiene hoy. Teotihuacán creció hasta ser la ciudad más grande de Mesoamérica. El nombre lo dieron los aztecas mucho después de que la ciudad cayera hacia el 550 d. C.",
+        "fr": "Vers 200 apr. J.-C., la pyramide du Soleil, le plus grand édifice de Teotihuacan, fut construite presque à la taille qu’elle a aujourd’hui. Teotihuacan devint la plus grande ville de Mésoamérique. Le nom fut donné par les Aztèques longtemps après la chute de la ville vers 550 apr. J.-C."
+      },
+      "question": {
+        "sv": "Stora pyramiden i Giza blev färdig omkring 2600 f.Kr. och Solpyramiden byggdes omkring 200 e.Kr. Hur många år är det mellan dem?",
+        "en": "The Great Pyramid at Giza was finished around 2600 BC and the Pyramid of the Sun was built around AD 200. How many years are there between them?",
+        "de": "Die Große Pyramide von Gizeh wurde um 2600 v. Chr. fertig und die Sonnenpyramide um 200 n. Chr. gebaut. Wie viele Jahre liegen dazwischen?",
+        "es": "La Gran Pirámide de Guiza se terminó hacia el 2600 a. C. y la Pirámide del Sol se construyó hacia el 200 d. C. ¿Cuántos años hay entre ambas?",
+        "fr": "La grande pyramide de Gizeh a été terminée vers 2600 av. J.-C. et la pyramide du Soleil a été construite vers 200 apr. J.-C. Combien d’années y a-t-il entre les deux ?"
+      },
+      "status": "okant",
+      "layers": [
+        "events"
+      ],
+      "open": "teotihuacan-solpyramiden",
+      "answer": {
+        "text": {
+          "sv": "2600 + 200 = 2 800, alltså cirka 2 800 år. Du lägger ihop talen eftersom ett av årtalen är före Kristus och det andra efter. Det är cirka, eftersom båda är omkring-årtal.",
+          "en": "2600 + 200 = 2,800, so about 2,800 years. You add the numbers because one year is BC and the other is AD. It is “about” because both are approximate.",
+          "de": "2600 + 200 = 2.800, also etwa 2.800 Jahre. Du addierst die Zahlen, weil ein Jahr vor Christus und das andere nach Christus liegt. Es ist „etwa“, weil beide ungefähr sind.",
+          "es": "2600 + 200 = 2800, es decir, unos 2800 años. Sumas los números porque un año es antes de Cristo y el otro después. Es «unos» porque ambos son aproximados.",
+          "fr": "2600 + 200 = 2 800, donc environ 2 800 ans. Tu additionnes les nombres parce qu’une année est avant Jésus-Christ et l’autre après. C’est « environ » parce que les deux sont approximatives."
+        },
+        "sources": [
+          "wp-pyramid-of-the-sun",
+          "wp-great-pyramid"
+        ]
+      },
+      "sources": [
+        "wp-pyramid-of-the-sun",
+        "wp-teotihuacan",
+        "wp-great-pyramid"
+      ]
+    }
+  ]
+}

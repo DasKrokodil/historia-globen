@@ -33,6 +33,10 @@ on:
           - huvudstader
           - bildsok
           - bildkandidater
+          - figurbilder
+          - personbilder
+          - artikelbilder
+          - licenskontroll
           - urls
       namn:
         description: Omgångens namn, blir grenen inkommande/<namn> (tomt = läge och tid; inte för allt-kvar)

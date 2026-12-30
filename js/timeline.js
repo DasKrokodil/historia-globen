@@ -137,7 +137,7 @@ const ICON_PAUSE = ICON_PATHS.pause;
 const ICON_AGAIN = ICON_PATHS.again;
 const fmtDays = r => { const n = fmtNum(r * DAYS_PER_YEAR); return ui('time.rateDays', { rate: n, unit: dayUnit(n) }); };
 
-const SCALE_NOTE_MS = 5000; // så länge skalraden står kvar efter sista flytten (#1313)
+const SCALE_NOTE_MS = 3000; // så länge skalraden står kvar efter sista flytten (#1313; tre sekunder, #5345)
 const MARK_NOTE_MS = 4000; // så länge markeringsnoten står kvar efter ett tryck på en markering (#3407, U-11)
 /** Avståndet (andel av reglaget) från varje plats till närmaste annan plats av samma slag; Infinity om den är ensam. Samma plats räknas en gång (#3464). */
 export function nearestGaps(positions) {
@@ -803,6 +803,7 @@ export class Timeline extends EventTarget {
       (mark.type === 'funfact' ? this.ffEl : this.dotsEl).append(d);
       if (d.classList.contains('tdot')) zones.push({ kind: 'dot', at: a, mark, btn: d });
       else if (d.classList.contains('tff')) zones.push({ kind: 'ff', at: a, mark, btn: d });
+      else if (d.classList.contains('troute')) zones.push({ kind: 'dot', at: a, mark, btn: d }); // resemarkören (3 × 16 px) får samma osynliga träffyta som temamärket (#5345)
     }
     this._drawZones(zones, show);
   }
@@ -1182,8 +1183,9 @@ export function setupYearJump(primaryTimeline, { button: primaryButton, pop, inp
     for (const b of pop.querySelectorAll('.jump-era-btn')) b.setAttribute('aria-pressed', String(b.dataset.era === era));
   };
   const close = () => { clearResult(); showNote(''); pop.hidden = true; button.setAttribute('aria-expanded', 'false'); };
+  pop.querySelector('.jump-x')?.addEventListener('click', () => { close(); button.focus(); }); // kryss (#5341, stängregeln #3495)
   const open = () => {
-    setEra('ce'); input.value = ''; showError(''); clearResult();
+    setEra(isBCE(Math.floor(timeline.year)) ? 'bce' : 'ce'); input.value = ''; showError(''); clearResult(); // eran följer aktuellt år (#5343)
     pop.hidden = false; button.setAttribute('aria-expanded', 'true');
     onOpen?.();
     input.focus();

@@ -32,5 +32,5 @@ test('mode står bara på etapper med en belagd utgåva som källa', () => {
       });
     }
   }
-  assert.equal(antal, 86);
+  assert.equal(antal, 87); // 86 + Timor som egen etapp (#4824)
 });

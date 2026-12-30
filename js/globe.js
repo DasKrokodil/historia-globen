@@ -24,6 +24,8 @@ const MAX_TILT = 1.25;
 const MAX_TILT_REGION = 85 * Math.PI / 180;
 /** Regionvyns zoom (#1644): så här mycket ut och in från ramen. */
 const REGION_ZOOM = [0.4, 3];
+/** Zoomen en plats högst får i smal, stående skärm (#5272): klotet är lyft och faktarutan täcker nedre delen, så mitten hamnar utanför bild vid högre zoom. */
+const NARROW_CAP = 1.5;
 /** Största zoom på den vanliga globen (setZoom). */
 const MAX_ZOOM = 3.2;
 /** Flödesbildens bredd (#399): 1024 × 512 som standard, högst 2048 × 1024 (beslutet 2026-12-11). */
@@ -116,11 +118,13 @@ export class Globe {
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(BASE_FOV, 1, 0.1, 100);
     this.region = null; // regionvyn på globen (#1644): { frame, rz, moved }, se setRegion
+    this.onPoseEnd = null; // engångsanrop när kamerans glidning är klar (#4909)
     this._pose = null;  // kamerans övergång mellan vanlig glob och regionvy: { t0, ms, from, to }
     this.zoom = 1;
     this.smalK = 1.1;     // C1 (#4572, nya sidan): marginalen runt klotet i smal, stående skärm; lägre = större klot. js/amnen-ark.js sätter den.
     this.smalCamY = CAM_Y; // kamerans y i smal, stående skärm; lägre = klotet högre upp
     this.viewShiftPx = 0;
+    this.idleLiftPx = 0; // vilolyft (#5328): golv för lyftet i smal, stående skärm när inget kort, ark eller Följ-fält är öppet; sätts av main.js
     this.viewLiftPx = 0; // lyft uppåt i pixlar när faktarutan står som ark nedtill (#361)
 
     this.group = new THREE.Group();
@@ -439,6 +443,7 @@ export class Globe {
    * Glider över ms millisekunder (Lugn rörelse: direkt). 0 = som vanligt.
    */
   setViewLift(py, ms = 350) {
+    if (this.idleLiftPx > 0 && this.canvas.clientWidth <= 760 && this.camera.aspect < 1) py = Math.max(py, this.idleLiftPx); // vilolyftet är golvet (#5328)
     py = Math.round(py);
     if (py === (this._lift?.to ?? this.viewLiftPx)) return;
     if (this.calm) ms = 1;
@@ -446,10 +451,36 @@ export class Globe {
     this.invalidate();
   }
 
+  /** Vilolyft (#5328): px uppåt när inget är öppet; 0 = av. Glider mjukt till det nya läget. */
+  setIdleLift(px) {
+    px = Math.max(0, Math.round(px));
+    if (px === this.idleLiftPx) return;
+    this.idleLiftPx = px;
+    this.setViewLift(px ? Math.max(this._lift?.to ?? this.viewLiftPx, px) : 0);
+  }
+
+  /** Klotets översta punkt på skärmen (y i pixlar från canvasens överkant) utan lyftet. */
+  topPx() {
+    const h = this.canvas.clientHeight || 1, d = this.baseDist / this.zoom;
+    return this.centerY() - Math.tan(Math.asin(R / d)) / Math.tan(BASE_FOV / 2 * DEG) * h / 2;
+  }
+
   /** Klotets mitt på skärmen (y i pixlar från canvasens överkant), utan lyftet. */
   centerY() {
     const v = new THREE.Vector3(0, 0, 0).project(this.camera);
     return (1 - v.y) / 2 * (this.canvas.clientHeight || 1) + this.viewLiftPx;
+  }
+
+  /**
+   * Var en plats hamnar på skärmen (y i pixlar från canvasens överkant) utan lyftet, räknat med klotets och kamerans nuvarande läge i stället för
+   * senast ritade bilden (#5333). null om platsen är på baksidan. Faktarutans lyft använder det för att lägga platsen mitt i den fria remsan.
+   */
+  pointYUtanLyft(lat, lon) {
+    const kam = this.camera.clone();
+    kam.clearViewOffset(); kam.updateProjectionMatrix(); kam.updateMatrixWorld(); this.group.updateMatrixWorld();
+    const w = latLonToVec3(lat, lon).applyMatrix4(this.group.matrixWorld);
+    if (w.clone().normalize().dot(kam.position.clone().sub(w).normalize()) <= 0) return null;
+    return (1 - w.project(kam).y) / 2 * (this.canvas.clientHeight || 1);
   }
 
   _applyView() {
@@ -489,7 +520,40 @@ export class Globe {
     }
     this._setTextureSize();
     this._refreshArcs();
+    this._publiceraTopp();
     this.invalidate();
+  }
+
+  /** Klotets översta punkt i pixlar, som data-attribut på canvasen (för webbläsarkontrollen i #5328). */
+  _publiceraTopp() {
+    this.camera.updateMatrixWorld();
+    this.canvas.dataset.klotTopp = String(Math.round(this.topPx() - this.viewLiftPx));
+  }
+
+  /**
+   * Största zoom där en yta ryms i bild (#5272): halfLat och halfLon är ytans halva utsträckning i grader från bildens mitt (längdgraderna
+   * redan räknade till vinkel längs ytan), frac hur stor del av halva bildhöjden och halva bildbredden ytan får ta. Samma kameramodell som
+   * _resize: avståndet är baseDist / zoom, och en punkt vinkeln a från mitten hamnar sin a / ((avstånd − cos a) · tan(synfält / 2)) från mitten.
+   * Ger Infinity innan storleken är känd.
+   */
+  zoomToFit(halfLat, halfLon, frac = 0.5) {
+    if (!this.baseDist || !this.camera.aspect) return Infinity;
+    const t = Math.tan(BASE_FOV / 2 * DEG), aspect = this.camera.aspect;
+    const ang = deg => Math.min(Math.max(deg, 0.5), 80) * DEG; // klotets kant ligger vid 90 grader; bortom 80 ryms inget ändå
+    const ndc = (a, d) => Math.sin(a) / ((d - Math.cos(a)) * t); // hur långt från mitten en punkt vinkeln a bort hamnar, 1 = bildens kant
+    const smal = this.canvas.clientWidth <= 760 && aspect < 1;
+    // Smal, stående skärm: klotet är lyft (kamerans y) i världsenheter, så mitten ligger högre ju närmare kameran är. Det fria fältet är
+    // bara en remsa överst (faktarutan täcker resten), så ytan ska ligga mellan remsans kanter (0–1 av halva höjden) i höjd och bredd.
+    if (smal) {
+      const lift = Math.abs(this._camY());
+      for (let z = MAX_ZOOM; z > 0.8; z -= 0.05) {
+        const d = this.baseDist / z, o = lift / ((d - 1) * t), eLat = ndc(ang(halfLat), d), eLon = ndc(ang(halfLon), d) / aspect;
+        if (z <= NARROW_CAP && o + eLat <= 1 && o - eLat >= 0 && eLon <= 0.95) return z;
+      }
+      return 0.8;
+    }
+    const need = (deg, f) => Math.cos(ang(deg)) + Math.sin(ang(deg)) / (f * t); // avståndet där ytan precis tar f av halva bilden
+    return this.baseDist / Math.max(need(halfLat, frac), need(halfLon, frac * aspect)); // närmast där båda axlarna ryms
   }
 
   /**
@@ -898,6 +962,7 @@ export class Globe {
       this.viewLiftPx = Math.round(l.from + (l.to - l.from) * e);
       if (s >= 1) this._lift = null;
       this._applyView();
+      if (s >= 1) this._publiceraTopp();
       moving = true;
     }
     if (this._pose) {
@@ -914,6 +979,7 @@ export class Globe {
         this._applyView();
         this._refreshArcs();
         this.onZoom?.(this.zoom);
+        const klar = this.onPoseEnd; this.onPoseEnd = null; klar?.(); // engångsanrop: den som väntade på att kameran skulle stanna (#4909)
       }
       moving = true;
     }

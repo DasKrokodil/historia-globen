@@ -266,6 +266,49 @@ python3 tools/hamta_lokalt.py --namn sprak-skrift --bildsok sprak-skrift --push
 
 Skriptet godkänner ingen bild. Agenten öppnar varje filsida, kontrollerar licensen och att motivet visar händelsen, och skriver bildtext och källpost (`tools/bild_hamta.py --lokal-mapp inkommande/sprak-skrift`). Skriv sedan till Claude Code: "Grenen `inkommande/sprak-skrift` finns".
 
+## Bilder till händelser med 3D-figur (#5334)
+
+Figurerna (fältet `figure` i händelsen) får ett kort med bild överst. Händelser med figur som saknar riktig bild hittar skriptet själv, så du anger ingen lista. Det söker Commons som `--bildsok`, tar de två främsta kandidaterna per händelse (ur `data/utkast/bildkandidater/` där de redan finns), och hoppar över filer som redan ligger i `inkommande/` eller på grenarna `inkommande/*` på GitHub (skriptet hämtar bara deras `index.json`), så varningen 2026-12-14 om omhämtning gäller inte här. Kör från historia-globen-mappen:
+
+**Starta från telefonen (GitHub-appen, beslut 2026-12-29):** Actions, **Hämta allt kvar**, **Run workflow** (grenen `main`) och fyll i:
+
+| Fält | Värde |
+|---|---|
+| `lage` | `figurbilder` |
+| `namn` | `figurbilder-1` |
+| `urval` | tomt |
+| `adresser` | tomt |
+| `torr` | av (kryssa i den först om du vill se listan) |
+
+Flödet lägger resultatet på grenen `inkommande/figurbilder-1`. Hemifrån går det också, med samma läge:
+
+```bash
+git pull
+python3 tools/hamta_lokalt.py --namn figurbilder-1 --figurbilder --push
+```
+
+Avbryts det eller stoppas något av 429, kör samma kommando igen: det som redan är sökt och hämtat hoppas över. Skriptet kontrollerar varken licens eller motiv. Agenten läser filsidan för varje bild (bara CC0, CC BY, CC BY-SA och public domain, ingen NC), bedömer att bilden passar händelsen och läser in grenen med `bild_hamta.py --lokal-mapp` (se [bilder-riktiga.md](bilder-riktiga.md)). Resultatet står i `bildsok.json` i mappen. Prov: `tests/hamta-lokalt-test.py`.
+
+## Bilder till personer utan bild (#5361)
+
+`--personbilder` fungerar som `--figurbilder` men för personhändelser (`kind: person`) som saknar riktig bild: skriptet hittar dem själv (inga draft), söker Commons, tar de två främsta kandidaterna per person och hoppar över filer som redan ligger i `inkommande/` eller på grenarna `inkommande/*`. Det väljer ingen bild och kontrollerar ingen licens. Agenten läser sedan filsidan och tar bara fria bilder (CC0, CC BY, CC BY-SA, public domain) av avlidna personer: porträtt, byst, målning, mynt eller foto, märkta enligt [bilder.md](referens/bilder.md). Finns ingen fri bild står kortet kvar utan bild; en illustration eller genererad bild av ett verkligt ansikte används aldrig.
+
+Från GitHub Actions: **Hämta allt kvar**, `lage` = `personbilder` (när valet finns i flödet), `namn` = `personbilder-1`. Hemifrån: `python3 tools/hamta_lokalt.py --namn personbilder-1 --personbilder --push`. Prov: `tests/hamta-lokalt-test.py`.
+
+### Bilder ur händelsens Wikipedia-artikel (`--artikelbilder`, #5334)
+
+Titelsökningen på Commons ger ofta inget för händelser som saknar egen bild. `--artikelbilder` är ett tillägg till `--figurbilder` (eller `--personbilder`, `--bildsok`) som dessutom söker i händelsens Wikipedia-artikel:
+
+1. Har händelsen ett Wikidata-id används Wikidata-postens engelska Wikipedia-sida. Annars söks titeln på engelska Wikipedia och första träffen används. Den träffen kan vara fel artikel, och kandidaterna märks då `wikipedia-sokt-artikel` i stället för `wikipedia-artikel`.
+2. Artikelns huvudbild (pageimages) och de första övriga bilderna läggs till som kandidater (högst fyra). SVG, GIF, flaggor, ikoner, kartor och vapen sorteras bort. Filer som inte finns på Commons (egna uppladdningar på Wikipedia) tas inte med.
+3. Kandidaterna får samma licensklass och sparas i `data/utkast/bildkandidater/` med artikelns namn i `artikel_sokt` (visas också i `bildsok.json`). Skriptet hoppar sedan över filer som redan ligger i `inkommande/` eller på grenarna `inkommande/*`, så bara nya filer hämtas.
+4. En händelse som redan sökts i artikeln söks inte om utan `--sok-om`. Stoppas ett anrop (429) märks händelsen inte som sökt, så nästa körning tar den.
+
+Skriptet väljer ingen bild och kontrollerar varken licens eller motiv. Agenten öppnar filsidan, och för `wikipedia-sokt-artikel` kontrolleras också att artikeln handlar om händelsen.
+
+Från GitHub Actions: **Hämta allt kvar**, `lage` = `artikelbilder` (när valet finns i flödet), `namn` = `artikelbilder-1`. Hemifrån: `python3 tools/hamta_lokalt.py --namn artikelbilder-1 --figurbilder --artikelbilder --push`. Prov: `tests/hamta-lokalt-test.py`.
+
+
 ## Utseendebilder till artkorten (#3728, del av #1877)
 
 Artkortens steg "Visa tolkning av utseende" behöver riktiga bilder: öppna, gråa, omålade approximationer med fri licens och foton av skulpturer där skulptörens tillstånd är dokumenterat. `--artbilder` söker Commons efter fasta söktexter för neandertalare och Harbin (`ARTBILDER_SOK` i skriptet; tidig sapiens och LB1 fick bilder i #4580) och hämtar de främsta träffarna per art:
@@ -493,3 +536,9 @@ python3 tools/hamta_lokalt.py --namn regionkort-1 --regionkort --original --push
 `--original` ger flaggor och vapen som SVG. Skriv sedan till Claude Code: "Grenen `inkommande/regionkort-1` finns". `regionkort.json` har en ruta `kontroll` med det en människa bör se över: regioner utan Wikidata-post (`utanWikidata`), utan hämtad artikel (`utanArtikel`), grupper utan Wikidata-post (`gruppUtanWikidata`), regioner där Natural Earths och Wikidatas engelska namn skiljer sig (`namnAvviker`, ofta en felpekande `wikidataid`) och namn som fått reservspråk (`namnReserv`). Verktyget väljer ingen text och skriver ingen data i `data/`; texterna skrivs av en agent med öppnad källa per uppgift.
 
 Prov: `tests/hamta-lokalt-test.py` (utan nätverk).
+
+### Licenskontroll av valda bilder (`--licenskontroll`, #5334)
+
+När agentens licenskontroll av valda bilder (`bild_hamta.py`) stoppas av 429 från Wikimedia i molnet försöks den inte om där. Läget `--licenskontroll LISTA` kör samma kontroll i GitHub Actions: det läser `data/utkast/hamta-kvar/<LISTA>.licens` (en rad per bild, `File:Namn.jpg<TAB>händelse-id`, `#` är kommentar), kör `bild_hamta.py --dry-run` (bara metadata och licens, ingen bild hämtas och ingen Pillow behövs) och skriver `licens.json` på grenen `inkommande/<namn>`. Agenten läser filen, bygger webp-filerna från bilderna som redan ligger på sin gren och läser in dem. Kontrollen bedömer inte motivet.
+
+Från GitHub Actions: **Hämta allt kvar**, `lage` = `licenskontroll`, `urval` = listans namn utan ändelse, `namn` = valfritt omgångsnamn. Hemifrån: `python3 tools/hamta_lokalt.py --namn licens-1 --licenskontroll artikelbilder-licens --push`. Prov: `tests/hamta-lokalt-test.py`.

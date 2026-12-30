@@ -11,7 +11,7 @@ const dicts = Object.fromEntries(LANGS.map(l => [l, JSON.parse(read(`data/ui/${l
 const intro = JSON.parse(read('data/intro.json'));
 const css = read('css/style.css').replace(/\/\*[\s\S]*?\*\//g, ''); // utan kommentarer
 const html = read('index.html');
-const THEME_WORD = { sv: /teman/i, en: /themes/i, de: /Themen/, es: /temas/i, fr: /thèmes/i };
+const THEME_WORD = { sv: /ämnen/i, en: /subjects/i, de: /Bereiche/, es: /ámbitos/i, fr: /domaines/i }; // ett ord för teman: ämne (#5350 f)
 
 test('Kom igång nämner teman och var listan Teman finns, på alla fem språk (#3465, #4608)', () => {
   const step = intro.steps.find(s => s.kind === 'choices');

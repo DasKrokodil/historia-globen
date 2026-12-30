@@ -576,7 +576,7 @@ test('Magellan–Elcano 1519–1522: resan jorden runt västerut har samma läge
   const { legs } = JSON.parse(fs.readFileSync(new URL('../data/routes/magellan.json', import.meta.url))).routes[0], timme = dag => (Date.parse(`${dag}T12:00Z`) - Date.parse(start)) / 3600e3;
   for (const l of legs) { // varje sträcka börjar och slutar vid resans plats den dag resan säger (Brunei och Teneriffa är flyttade ut i havet)
     const dagar = l.edtf.split('/');
-    [l.path[0], l.path.at(-1)].forEach((at, i) => { const p = ruttVid(rows, timme(dagar[i])); assert.ok(vinkel([p.lon, p.lat], at) * 6371 < 100, `${dagar[i]}: ${p.lat}, ${p.lon}`); });
+    [l.path[0], l.path.at(-1)].forEach((at, i) => { const p = ruttVid(rows, timme(dagar[i])); assert.ok(vinkel([p.lon, p.lat], at) * 6371 < 30, `${dagar[i]}: ${p.lat}, ${p.lon}`); });
   }
   const varv = rows.slice(1).reduce((sum, r, i) => sum + (r[3] - rows[i][3] + 540) % 360 - 180, 0);
   assert.ok(Math.abs(varv + 360) < 1, `ett varv västerut: ${varv}`);
@@ -701,10 +701,10 @@ test('11 september 2001: rapportens klockslag, ingen rörelse, och inga dödstal
   const post = animationer.find(m => m.event === 'attackerna-11-september-2001'), tr = las(post.track), sv = post.steps.map(s => s.text.sv);
   assert.deepEqual(tr.rows.map(r => [...r.slice(2, 5), klockslag(r[5])]), ['08:46', '09:03', '09:37', '10:03'].map(t => [2001, 9, 11, t]));
   assert.ok(vinkel(byId[post.event].location.coordinates, [tr.rows[0][1], tr.rows[0][0]]) * 6371 < 1);
-  ['8.46', '9.03', '9.37', '10.03'].forEach((t, i) => assert.ok(sv[i].includes(t), t));
+  ['08:46', '09:03', '09:37', '10:03'].forEach((t, i) => assert.ok(sv[i].includes(t), t));
   assert.equal(tr.camera.length, 1); // kameran står stilla
   assert.ok(sv.at(-1).includes('tragedi') && !/\d/.test(sv.at(-1)));
-  assert.ok(post.caption.sv.includes('10.06')); // den avvikande mätningen redovisas
+  assert.ok(post.caption.sv.includes('10:06')); // den avvikande mätningen redovisas
 });
 
 test('Southern Cross: etapperna, farten och datumen stämmer med källorna', () => {
@@ -820,6 +820,7 @@ test('Katastroferna har tragedy, så att knappen heter Visa tid och plats (beslu
     'storeggaskredet',
     'taget-over-balt-1658',
     'tambora-1815',
+    'utbrottet-i-hunga-tonga-2022',
     'titanic-sjunker',
     'tjernobylkatastrofen',
     'tsunamin-365-alexandria',

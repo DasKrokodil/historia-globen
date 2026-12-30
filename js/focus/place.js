@@ -208,6 +208,20 @@ export const isBareCountry = (place, events) => place?.type === 'country' && has
 
 export function entry(app) {
   const { data } = app;
+  /**
+   * Platsens zoom (#5272): platsens egen (view.zoom i data/platser.json) men aldrig så nära att landet inte ryms. Kina och Egypten
+   * har zoom 3, vilket bara visar en bit av mitten; kameran backar då tills gränsens ruta tar högst hälften av bilden, i bredd och höjd.
+   * Små platser behåller sin zoom. Utan känd gräns eller bildstorlek gäller platsens zoom som förut.
+   */
+  function fitZoom(place) {
+    const own = place.view.zoom;
+    if (!hasBoundary(place) || !app.globe?.zoomToFit) return own;
+    const b = placeBounds(place), [clat, clon] = place.view.center;
+    const halfLat = Math.max(Math.abs(b.north - clat), Math.abs(clat - b.south));
+    const halfLon = Math.max(Math.abs(b.east - clon), Math.abs(clon - b.west)) * Math.cos(Math.min(Math.abs(clat), 70) * Math.PI / 180);
+    const fit = app.globe.zoomToFit(halfLat, halfLon);
+    return Number.isFinite(fit) ? Math.min(own, Math.max(0.8, fit)) : own;
+  }
   const visible = place => visibleEvents(place, data.events);
   /** Platsens kort (#579): knappen Fakta i fokusraden öppnar det igen. */
   function showCard(f, starting = false) {
@@ -234,7 +248,7 @@ export function entry(app) {
       await Promise.all([ensurePlaceFacts(place), loadPlaceBoundary(place)]);
       const { from, to, lastEnd } = bare ? { from: MIN_YEAR, to: MAX_YEAR, lastEnd: MAX_YEAR } : selectionSpan(evs);
       return { title: bare ? t(place.name) : `${t(place.name)} · ${formatYearSpan(evs[0].start, lastEnd)}`, short: t(place.name), from, to,
-        center: place.view.center, zoom: place.view.zoom, place, themeEvents: evs, eventIds: new Set(evs.map(e => e.id)) };
+        center: place.view.center, zoom: fitZoom(place), place, themeEvents: evs, eventIds: new Set(evs.map(e => e.id)) };
     },
     start(f, { fromAddress = false } = {}) {
       showCard(f, true);

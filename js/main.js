@@ -2,8 +2,8 @@
 // tidsreglaget skickar ut året → lagret väljer händelser → globen och panelen ritar om.
 // Ansvaret ligger i js/controllers/ (#402): val av händelse, fokusläget, faktarutor om riken och religioner,
 // omritningen, uppspelningens pauser, krigets berättelse och etiketterna. Här skapas delarna och kopplas ihop.
-import { arUrFraga, traffarPaAr } from './ar-sokning.js';
-import { loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, isPerson, CAT } from './model.js';
+import { arUrFraga, arIFras, utanArtal, traffarPaAr } from './ar-sokning.js';
+import { parseYearInput, loadAll, loadAllEventDetails, loadMoments, loadReligionPolities, loadRoutes, loadSources, loadSpace, spaceFor, t, formatYear, formatEventTime, isVisibleReview, isPerson, CAT } from './model.js';
 import { decisiveCapitalPoints, nearestCapitalPoint, isCapitalPointGroup, capitalPointSpan, STATE_HIT_MOUSE_PX, STATE_HIT_TOUCH_PX } from './capital-point.js';
 import { buildIndex, search as searchIndex, isGroupQuery } from './search-index.js';
 import { isGlobal, hasPoint } from './global-events.js';
@@ -49,7 +49,7 @@ import { Feedback } from './ui/feedback.js';
 import { Sheet } from './ui/sheet.js';
 import { ViewMenu } from './ui/viewmenu.js';
 import { ViewMode } from './ui/viewmode.js';
-import { createStore, toJSON, timeLock } from './state.js';
+import { createStore, toJSON, timeLock, GEOLOGIC_ENABLED } from './state.js';
 import { visaProvMarkning, isProva } from './prova.js';
 import { startaAmnen } from './ui/amnen-kort.js';
 import { LayerRegistry } from './layers/registry.js';
@@ -189,8 +189,9 @@ async function start() {
     refresh: () => { app.compare?.invalidate(); app.refresh(); },
     // En symbol som laddas klart ritas in på lagerbilden (en omritning per bildruta räcker)
     refreshSoon: () => { app.compare?.invalidate(); cancelAnimationFrame(glyphRaf); glyphRaf = requestAnimationFrame(() => app.refresh()); },
-    // Grundkartan som ritas (#51): { row, slice } i jordens läge, null för dagens karta. Forntida kartor finns bara i provläget ?prova=jorden
-    earthMap: isProva('jorden'),
+    // Grundkartan som ritas (#51): { row, slice } i jordens läge, null för dagens karta. Rekonstruktionen följer samma flagga som jordens läge
+    // (GEOLOGIC_ENABLED, #4659, #5209 punkt 3), så att besökaren aldrig ser dagens kust med årtal från andra tider
+    earthMap: GEOLOGIC_ENABLED,
     onBase: shown => { app.baseShown = shown; app.onBaseShown?.(shown); },
     showReligionFacts: id => app.showReligionFacts(id),
     showEmpireFacts: (...args) => app.showEmpireFacts(...args),
@@ -540,6 +541,11 @@ async function start() {
     }
     return started;
   };
+  $('focus-more').addEventListener('click', () => { // #5280 c: på telefon ligger de mindre knapparna bakom Mer
+    const open = !$('focus-bar').classList.contains('more-open');
+    $('focus-bar').classList.toggle('more-open', open);
+    $('focus-more').setAttribute('aria-expanded', String(open));
+  });
   $('focus-exit').addEventListener('click', () => {
     const selection = focusCtl.isSelection(); // ett tema eller en plats (#1327): fokus går tillbaka till knappen
     focusCtl.leaveFocus();
@@ -606,22 +612,41 @@ async function start() {
   // Helt ark täcker ändå globen, så lyftet står kvar som i halvt läge.
   {
     let raf = 0;
+    // Vilolyft (#5328): i smal, stående skärm flyttas klotet upp mot rubriken när inget kort, ark, Följ-fält eller tur är öppet
+    const vilolyft = () => {
+      const stilla = narrow.matches && $('detail').hidden && $('funfact').hidden && $('focus-bar').hidden && !app.tour?.active && !document.querySelector('dialog[open]');
+      if (!stilla) return globe.setIdleLift(0);
+      // Noten "Figurerna är illustrationer · mer" (.prova-figur-info) får egen plats ovanför klotet i stället för att ligga över det
+      const rubrik = Math.max(...['.top-actions', '#year-jump', '#year-segment', '.prova-note .prova-figur-info:not([hidden])'].map(q => document.querySelector(q)?.getBoundingClientRect().bottom ?? 0));
+      globe.setIdleLift(Math.min(140, Math.max(0, Math.floor(globe.topPx() - rubrik - 12))));
+    };
     const lift = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        vilolyft();
         if (app.liftAnimation?.()) return; // spelarens ruta ligger över arket, och klotet ska stå kvar ovanför den (#4901)
         const route = narrow.matches ? app.routeView?.liftPx() : null; // linjens klickruta ligger längst ner och går före faktarutans lyft (#3463)
         if (route != null) return globe.setViewLift(route);
         const st = narrow.matches && !$('detail').hidden ? detailSheet.state : null;
         if (st === 'full') return;
         // Under en guidad tur lyfter turens kort klotet (js/ui/tour.js), annars inget lyft
-        if (st !== 'half') return app.tour?.active ? app.tour.lift() : globe.setViewLift(0);
-        const top = document.querySelector('.top-actions').getBoundingClientRect().bottom;
-        const sheetTop = $('detail').getBoundingClientRect().top;
-        globe.setViewLift(Math.max(0, globe.centerY() - (top + sheetTop) / 2));
+        if (st !== 'half') return app.tour?.active ? app.tour.lift() : globe.setViewLift(app.medaljLyft?.() ?? 0); // medaljerna på datorn (#5284)
+        const sheetTop = $('detail').getBoundingClientRect().top, bottom = q => document.querySelector(q)?.getBoundingClientRect().bottom ?? 0;
+        // Noten under rubriken räknas bara med när remsan ovanför arket är tillräckligt hög även efter den
+        const rubrik = Math.max(bottom('.top-actions'), bottom('#year-jump')), notering = bottom('.prova-note .prova-figur-info:not([hidden])');
+        const top = sheetTop - notering >= 70 ? Math.max(rubrik, notering) : rubrik;
+        // Den valda platsen, inte klotets mitt, ska hamna mitt i den fria remsan (#5333): när klotet har lutat är platsen inte i mitten av bilden
+        const vald = state.selectedId ? data.byId[state.selectedId] : null;
+        let fran = globe.centerY();
+        if (vald && hasPoint(vald) && !globe._fly) fran = globe.pointYUtanLyft(vald._lat, vald._lon) ?? fran;
+        globe.setViewLift(Math.max(0, fran - (top + sheetTop) / 2));
       });
     };
     detailSheet.onChange = lift;
+    globe.canvas.addEventListener('hg:globe-flight', e => { if (e.detail.phase === 'end') lift(); }); // platsen ligger rätt först när flygningen är klar (#5333)
+    for (const id of ['detail', 'funfact', 'focus-bar']) new MutationObserver(lift).observe($(id), { attributes: true, attributeFilter: ['hidden'] });
+    document.addEventListener('close', lift, true); document.addEventListener('toggle', lift, true);
+    setTimeout(lift, 0);
     app.relift = lift; // linjernas klickruta tar bort sitt lyft av klotet när den stängs (js/controllers/linjer.js)
     window.addEventListener('resize', lift);
   }
@@ -752,6 +777,22 @@ async function start() {
     if (!nearState(ll, pointerType) && tryckPlats(ll, pointerType, x, y)) return;
     pickEmpireArea(ll, x, y, flatTol(pointerType));
   };
+  /** Zoomar mjukt in till en måttlig nivå när en markör eller figur trycks (#5333); aldrig ut, och inte i regionvyn eller med Lugn rörelse. */
+  const MARKOR_ZOOM = 1.7;
+  let zoomBild = 0;
+  function zoomaMotMarkor() {
+    cancelAnimationFrame(zoomBild);
+    const fran = globe.zoom;
+    if (globe.region || fran >= MARKOR_ZOOM) return;
+    if (globe.calm || matchMedia('(prefers-reduced-motion: reduce)').matches) { globe.setZoom(MARKOR_ZOOM); app.relift?.(); return; }
+    const t0 = performance.now(), MS = 700;
+    const steg = nu => {
+      const s = Math.min(1, (nu - t0) / MS), e = 1 - (1 - s) ** 3;
+      globe.setZoom(fran + (MARKOR_ZOOM - fran) * e); app.relift?.();
+      if (s < 1) zoomBild = requestAnimationFrame(steg);
+    };
+    zoomBild = requestAnimationFrame(steg);
+  }
   globe.onClick = (x, y, pointerType) => {
     showEmpireAreaTip(null);
     // Regionvyn på globen (#1644): medaljerna är dolda och markörerna är knappar; ett tryck bredvid dem fäller ihop och avmarkerar
@@ -759,6 +800,7 @@ async function start() {
     const hit = globe.pick(x, y, layer.sprites.filter(s => s.visible));
     relLegend.hidePop(); routePop.hide(); empireAreaPop.hide(); app.omradeEtikett?.dolj(); popClick++;
     app.select(hit ? hit.userData.event.id : null);
+    if (hit) zoomaMotMarkor(); // kameran närmar sig det man tryckte på (#5333)
     const ll = globe.pickLatLon(x, y);
     // Händelsemarkörer har företräde, sedan vägar och resor (de ritas ovanpå områdena)
     if (!hit && routes.active.length && routeClick(ll, x, y, pointerType)) return;
@@ -869,7 +911,7 @@ async function start() {
   surfaces.register('place-card', 'kort', (refocus, by) => {
     if (!placeCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
     app.select(null, false);
-  }, { isOpen: placeCardOpen, central: false });
+  }, { isOpen: placeCardOpen, central: false, card: true }); // första Tillbaka stänger kortet (#5346, js/controllers/back.js)
   // Händelsekortet (faktarutan för en händelse, ett rike eller en religion; #3522, stängregeln del 3) står i samma grupp: en öppnad meny
   // eller dialog stänger det, så att det inte står kvar bakom med ett täckt kryss. Som platskortet står det kvar när dialogen öppnades
   // inifrån kortet (månvyn, Hjälpens ordförklaringar, Förslag, Om källorna), och Escape och krysset är dess egna (panel.js). Samtidigt-
@@ -879,14 +921,15 @@ async function start() {
   surfaces.register('event-card', 'kort', (refocus, by) => {
     if (!eventCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
     app.select(null, false);
-  }, { isOpen: eventCardOpen, central: false });
+  }, { isOpen: eventCardOpen, central: false, card: true });
   // Menyerna stängs av det centrala Escape (#3495; förut egna lyssnare i varje meny) och lägger då fokus på sin knapp som förut.
   // isOpen gör att lägena (Platt vy, Fokus, regionvyn) ser dem genom surfaces.anyOpen().
   const menu = (id, isOpen, close, button) => surfaces.register(id, 'meny', refocus => {
     if (!isOpen()) return;
     const opener = id === 'focus' ? app.focusMenu.opener : $(button); // listan kan ha öppnats med knappen Länder (#4767)
     close();
-    if (refocus) opener.focus({ preventScroll: true });
+    // Knappen kan vara dold i nya sidan (toppknappen Språk göms, raden ligger i Meny): fokus går då till Meny i stället för att hamna på body (#5283)
+    if (refocus) (opener.getClientRects().length ? opener : $('more-toggle')).focus({ preventScroll: true });
   }, { isOpen, central: true });
   menu('layers', () => !$('layer-menu').hidden, () => layers.close(), 'btn-layers');
   menu('focus', () => !$('focus-menu').hidden, () => app.focusMenu.close(), 'btn-focus');
@@ -908,10 +951,21 @@ async function start() {
     // Globala händelser (#3386) går att söka; platsen är då Hela jorden
     eventIndex ??= buildIndex({ events: [...data.events, ...data.globalEvents] }, { t, visible: isVisibleReview }).filter(it => it.type === 'event');
     const ar = arUrFraga(q); // ett årtal ger händelserna som täcker året (#5099)
-    return (ar !== null ? traffarPaAr(eventIndex, ar, 30) : searchIndex(eventIndex, q, 30)).map(it => ({
+    const row = it => ({
       key: `event:${it.id}`, label: it.title, from: it.start, to: it.end,
-      sub: [formatEventTime(it.ref), it.place || (isGlobal(it.ref) ? ui('global.place') : '')].filter(Boolean).join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
-    }));
+      sub: [CAT[it.ref.category] ? t(CAT[it.ref.category].name) : '', formatEventTime(it.ref), it.place || (isGlobal(it.ref) ? ui('global.place') : '')].filter(Boolean).join(' · '), color: CAT[it.ref.category]?.color ?? 'var(--brass)',
+    }); // kategorins namn står som text i raden, inte bara som färg (#5347)
+    const rows = (ar !== null ? traffarPaAr(eventIndex, ar, 30) : searchIndex(eventIndex, q, 30)).map(row);
+    // Inga träffar men ett årtal i frågan ("år 1066", "1066 Hastings"): hoppa till året, och sök på resten av orden (#5284)
+    // Ett helt datum ("1914-07-28") går till dess år, och ett ensamt årtal får raden först även när det finns träffar (#5347)
+    const datum = ar === null ? parseYearInput(q) : null;
+    const jar = ar ?? (datum?.type === 'date' ? datum.year : rows.length ? null : arIFras(q));
+    // Ett år utanför tidslinjen ("99999") ger ingen rad som inte gör något (#5447)
+    if (jar === null || jar < timeline.scales[0].from || jar > timeline.scales.at(-1).to) return rows;
+    if (rows.length && ar === null && datum?.type !== 'date') return rows;
+    const rest = ar !== null || datum?.type === 'date' ? '' : utanArtal(q);
+    const jump = { key: `year:${jar}`, label: ui('search.jumpYear', { year: formatYear(jar) }), from: jar, to: jar, sub: '', color: 'var(--brass)' };
+    return [jump, ...(rest ? searchIndex(eventIndex, rest, 30).map(row) : rows)];
   };
   // Linjer (#3462): handelsvägar, kablar, järnvägar och skuggband söks på namnet och på orden i den kopplade händelsen (route.event).
   // Resorna (kind voyage) har sin egen grupp under Resor och finns inte här. Vägarna hämtas efter starten; tills de har kommit finns inga träffar.
@@ -955,6 +1009,12 @@ async function start() {
   const follow = app.focusMenu.onPick;
   app.focusMenu.onPick = key => {
     if (key.startsWith('line:')) return showLine(key.slice(5));
+    if (key.startsWith('year:')) { // Hoppa till år N ur Sök (#5284)
+      timeline.pause();
+      if (state.focus) app.endFocus(false);
+      timeline.year = Number(key.slice(5));
+      return;
+    }
     if (!key.startsWith('event:')) return follow(key);
     const e = data.byId[key.slice(6)];
     if (!e) return;
@@ -972,6 +1032,7 @@ async function start() {
       app, $, data, ff, panel, focusMenu: app.focusMenu, timeline, globe, shared: sharedStart, buildIndex, visible: isVisibleReview,
       beskriv: e => [formatEventTime(e), t(e.place) || (isGlobal(e) ? ui('global.place') : '')].filter(Boolean).join(' · '),
       farg: e => CAT[e.category]?.color ?? 'var(--brass)',
+      kategori: e => (CAT[e.category] ? t(CAT[e.category].name) : ''),
       visaHandelse: e => app.focusMenu.onPick(`event:${e.id}`),
     }).catch(err => console.error(err));
   }
@@ -1365,7 +1426,7 @@ async function start() {
   app.linkNotice = createLinkNotice(app); // raden om en trasig länk (#1324); adressen fyller i den
   createDomain(app); // domänvakten (#3779): jordens läge stänger av det som hör till människans år; före adressen, som kan byta domän
   createOlderFinds(app);
-  app.back = createBack({ surfaces: app.surfaces }); // Tillbaka stänger översta ytan (#5074); adressen frågar den först i popstate
+  app.back = createBack({ surfaces: app.surfaces, keepView: () => app.address?.keepView() }); // Tillbaka stänger översta ytan (#5074); adressen frågar den först i popstate
   const address = createAddress(app);
   app.address = address;
   await address.start();
@@ -1434,6 +1495,7 @@ async function start() {
     try { app.amnen = await (await import('./amnen-ark.js')).createAmnenArk(app); }
     catch (err) { console.error('Ämnesarket kunde inte startas', err); }
   }
+  document.documentElement.classList.remove('nya-skal', 'nya-skal-utan-ar'); // startskalet (js/start-vakt.js) släpper taget när sidans egen start är klar
   // Provläget Ditt år (#4496): bara med ?prova=dittar i dev-bygget
   if (isProva('dittar')) {
     try { (await import('./dittar.js')).createDittAr(app); }
@@ -1460,10 +1522,10 @@ async function start() {
   import('./rymden.js').then(m => m.createRymden(app)).catch(err => console.error('Rymdobjekten kunde inte startas', err))
     .then(() => import('./uppskjutning.js')).then(m => m.createUppskjutning(app)) // raketen vid uppskjutningen (#454), samma val i Lager
     .catch(err => console.error('Uppskjutningarna kunde inte startas', err));
-  // Förhandsvisningen av jordens läge (#3778): bara med ?geologi=1; utan det rörs ingenting och inga tabeller hämtas.
-  // Provläget Jordens historia (#397, #51): ?prova=jorden i dev-bygget öppnar samma läge, med forntida kartor och start vid Pangea
-  if (geologicPreview(location.search) || isProva('jorden')) {
-    try { await mountGeologicPreview({ store, app, prova: isProva('jorden'), openSources: ids => sources.open(() => ids, 'tour'), host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
+  // Jordens läge (#397, #51, #4659): på för alla besökare (GEOLOGIC_ENABLED i state.js). Provläget ?prova=jorden är borta och ignoreras.
+  // Dinosaurieturerna bygger på Paleobiology Database (#52, licensen är inte kontrollerad) och visas bara i dev med ?prova=dinosaurier.
+  if (GEOLOGIC_ENABLED || geologicPreview(location.search)) {
+    try { await mountGeologicPreview({ store, app, dinosaurer: isProva('dinosaurier'), openSources: ids => sources.open(() => ids, 'tour'), host: document.querySelector('footer.timebar'), search: location.search, onSwitch: () => address.flush({ push: true }) }); } catch (err) { console.warn('Jordens läge kunde inte monteras', err); }
   }
   // Provläget Källkritisk karta (#365): bara med ?prova=kallkritik i dev-bygget
   if (isProva('kallkritik')) {

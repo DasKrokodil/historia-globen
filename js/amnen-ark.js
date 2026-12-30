@@ -9,10 +9,11 @@ import { say } from './ui/status.js';
 import { parseAmnen, aktivtAmne, tillampaAmne, styrdaLager, antalPerAmne } from './amnen.js'; // spår 2A (#5054): datan och härledningen
 import { amneForTema, narmasteAr, iAmnetNara } from './amnen-ark-rules.js';
 import { skapaOmradeEtikett } from './ui/omrade-etikett.js'; // ett tryck på ett område ger bara en etikett (#4572)
-import { PROVLAGE } from './prova-bygge.js';
 import { startaStartbild } from './amnen-start.js'; // lugn startbild tills besökaren rör något (k1, kombination A)
 
 const forstaMening = text => { const m = String(text ?? '').match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : String(text ?? ''); };
+/** Ikonen först på en rad i Meny: samma svg som i index.html (<use href="#i-…">), dold för skärmläsare. */
+const menyIkon = id => { const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), use = document.createElementNS(NS, 'use'); svg.setAttribute('class', 'icon'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false'); use.setAttribute('href', id); svg.append(use); return svg; };
 const el = (tag, klass, text) => { const n = document.createElement(tag); if (klass) n.className = klass; if (text !== undefined) n.textContent = text; return n; };
 
 const SMAL_K = 1.06, SMAL_KAM_Y = -0.3; // klotets marginal (förut 1,1) och kamerans y (förut -0,06) i smal, stående skärm
@@ -33,18 +34,21 @@ export async function createAmnenArk(app) {
 
   document.body.classList.add('prova-amnen');
   app.omradeEtikett = skapaOmradeEtikett();
-  // Jordens historia (Pangea, dinosaurier) är bara i dev-bygget och bara med ?prova=jorden (geologicAllowed). I nya sidan finns lägesväxlaren inte förrän läget är på,
-  // så en rad i Meny öppnar det (mobilprov 2026-12-28, punkt 3). Produktionsbygget får ingen rad (PROVLAGE=false) och är oförändrat. Texten är den befintliga geo.switch.earth.
-  if (PROVLAGE && !new URLSearchParams(location.search).getAll('prova').join(',').split(',').includes('jorden')) {
+  // Jordens historia (#4659): på nya sidan står växlaren Människans/Jordens historia inte i startbilden (högst 9 kontroller, k1) utan visas först i jordens läge
+  // (css/style.css); ingången är en rad i Meny (mobilprov 2026-12-28, punkt 3) som trycker på växlarens knapp, så att adressen och Bakåt går som med växlaren.
+  {
     const host = document.getElementById('mg-help-body');
     if (host) {
       const b = el('button', 'chip-btn', ui('geo.switch.earth')); b.type = 'button'; b.id = 'btn-earth-history';
-      b.addEventListener('click', () => { const q = new URLSearchParams(location.search); q.set('prova', 'jorden'); location.href = `${location.pathname}?${q}`; });
+      b.prepend(menyIkon('#i-lager')); // som de andra raderna i Meny (#5278); lagerikonen (jordlager) i stället för globen, som Språk och Glob redan har (#5349)
+      b.addEventListener('click', () => document.querySelector('#mode-switch button[data-domain="geologic"]')?.click());
       host.append(b);
     }
   }
   // Hjälpen säger var Teman finns: i nya sidan under Välj ett ämne (Meny har ingen gruppen Visa där; granskningen 2026-12-28, fynd 18)
   { const h = document.querySelector('[data-i18n="help.s3t"]'); if (h) h.textContent = ui('help.s3t.amnen'); }
+  // Samtidigt och Lager i Hjälpen beskrev knappar som inte finns i nya toppraden (Händelser, Lager); nya sidan har egna texter (#5274)
+  for (const k of ['help.samtidigt', 'help.samtidigtT', 'help.samtidigtE', 'help.lager', 'help.lagerT', 'help.lagerS']) document.querySelectorAll(`[data-i18n="${k}"]`).forEach(h => { h.textContent = ui(`${k}.amnen`); });
   app.avslutaStart = startaStartbild(document.body, document);
   // C1 (#4572, 2026-12-28): på mobil ligger klotet högre upp och är några procent större, så att remsan mellan årtal och glob minskar. Datorn är som den var.
   app.globe?.setSmalView?.(SMAL_K, SMAL_KAM_Y);
@@ -53,11 +57,11 @@ export async function createAmnenArk(app) {
   // Stor text i Inställningar (app.bigText, sparas som hg-stor-text) och blir en växlingsrad. Båda står i gruppen Om, före Inställningar.
   const omRader = document.getElementById('mg-about-body');
   if (omRader) {
-    const meny = (id, text) => { const b = el('button', 'chip-btn'); b.type = 'button'; b.id = id; b.textContent = text; return b; };
-    const sprak = meny('menu-lang', `${ui('lang.label')}: ${LANG_INFO.name}`);
+    const meny = (id, text, ikon) => { const b = el('button', 'chip-btn'); b.type = 'button'; b.id = id; b.append(menyIkon(ikon), text); return b; }; // ikon som de andra raderna i Meny (#5278)
+    const sprak = meny('menu-lang', `${ui('lang.label')}: ${LANG_INFO.name}`, '#i-sprak');
     sprak.setAttribute('aria-haspopup', 'true');
     sprak.addEventListener('click', () => document.getElementById('btn-lang')?.click()); // språklistan öppnas och tar fokus; Meny stängs av raden själv
-    const stor = meny('menu-big-text', ui('amne.bigText'));
+    const stor = meny('menu-big-text', ui('amne.bigText'), '#i-storre-text');
     stor.setAttribute('data-keep-open', ''); // valet syns direkt, menyn ligger kvar
     const synk = () => stor.setAttribute('aria-pressed', String(!!app.bigText?.pref));
     stor.addEventListener('click', () => { app.bigText?.setPref(!app.bigText.pref); synk(); });
@@ -83,6 +87,14 @@ export async function createAmnenArk(app) {
     document.getElementById('more-toggle')?.addEventListener('click', () => fall(false)); // Meny öppnas alltid med Kartor hopfälld
     visaRader.prepend(kartor, kartLista);
   }
+  // Menyn i tre synliga grupper (#5350 d, DasKrokodil 2026-12-29): Visa (hur du ser världen: Kartor, Jordens historia, Språk, Större text), Om (Hjälp, Om projektet,
+  // Om källorna, Inställningar, Om dina uppgifter) och Dela (Skicka förslag). För lärare står kvar överst och Börja om från början längst ned. Knapparna är de gamla (samma id),
+  // de flyttas bara; den gamla gruppen Hjälp döljs. Etiketterna ritas av css (de gamla grupptexterna menu.show, menu.about och menu.share).
+  const grupp = namn => document.getElementById(`mg-${namn}-body`);
+  const flytta = (till, ...ids) => { const kropp = grupp(till); if (kropp) for (const id of ids) { const b = document.getElementById(id); if (b) kropp.append(b); } };
+  flytta('show', 'btn-earth-history', 'menu-lang', 'menu-big-text');
+  flytta('about', 'btn-help', 'btn-about', 'btn-sources', 'btn-settings', 'btn-privacy');
+  document.querySelector('#more-menu .menu-group[data-group="help"]')?.setAttribute('hidden', ''); // Hjälp bor nu under Om; kvar i gruppen finns bara det som k1 gömmer (Kom igång)
   const stod = document.querySelector('#btn-support [data-i18n="more.supportCoffee"]');
   if (stod) { stod.dataset.i18n = 'amne.stod'; stod.textContent = ui('amne.stod'); }
 
@@ -103,7 +115,9 @@ export async function createAmnenArk(app) {
   const klar = el('button', 'amne-klar', '×'); klar.type = 'button'; klar.id = 'amne-klar'; klar.hidden = true; klar.setAttribute('aria-label', ui('amne.clear')); klar.title = ui('amne.clear');
   hel.append(knapp, klar);
   rad.append(hel, status);
-  document.querySelector('footer.timebar')?.before(rad);
+  // Före Visste du?-kortet i DOM, så att Tab når "Välj ett ämne" före kortets inre kontroller (#5340, WCAG 2.4.3)
+  const kortet = document.getElementById('funfact');
+  if (kortet && kortet.parentNode) kortet.before(rad); else document.querySelector('footer.timebar')?.before(rad);
 
   // Arket: en riktig modal <dialog> (fokusfälla och Esc av webbläsaren), åtta rader och överst "Samtidigt: alla ämnen"
   const ark = el('dialog', 'amne-ark'); ark.id = 'amne-ark'; ark.setAttribute('aria-labelledby', 'amne-ark-rubrik');
@@ -265,6 +279,17 @@ export async function createAmnenArk(app) {
     // Liggande telefon (800 × 360, #5171): kortet står till höger om knappen och är högt; då ligger raden kvar nere till vänster i stället för att lyftas upp över rubriken
     const knappen = rad.querySelector('#amne-knapp'), kortVanster = kort.length ? Math.min(...kort.map(n => n.getBoundingClientRect().left)) : null;
     const bredvid = matchMedia('(max-height: 480px) and (orientation: landscape)').matches && knappen && kortVanster !== null && kortVanster >= knappen.getBoundingClientRect().right + 8;
+    // 200 % zoom (640 × 400, #5283): kortet är högt och knappen lyftes upp över årtalet och täckte det. Då står knappen i toppraden, till höger om årtalet, om det ryms före knapparna Samtidigt/Sök/Meny.
+    const arKnapp = document.getElementById('year-jump'), toppKnappar = document.getElementById('btn-panel') ?? document.querySelector('.masthead .actions, .masthead-actions');
+    const lagt = rad.dataset.vidArtalet === '1';
+    if (window.innerHeight < 480 && !bredvid && knappen && arKnapp && arKnapp.getClientRects().length) {
+      const ar = arKnapp.getBoundingClientRect(), x = ar.right + 36, stopp = toppKnappar?.getClientRects().length ? toppKnappar.getBoundingClientRect().left : window.innerWidth;
+      if (x + knappen.getBoundingClientRect().width + 8 <= stopp) {
+        rad.dataset.vidArtalet = '1'; rad.style.bottom = 'auto'; rad.style.right = 'auto'; rad.style.left = `${Math.round(x)}px`; rad.style.top = `${Math.round(ar.top + Math.max(0, (ar.height - 44) / 2))}px`;
+        return;
+      }
+    }
+    if (lagt) { delete rad.dataset.vidArtalet; for (const k of ['top', 'left', 'right']) rad.style.removeProperty(k); }
     if (topp === null || topp <= 0 || bredvid) rad.style.removeProperty('bottom');
     else rad.style.bottom = `${Math.round(window.innerHeight - topp + 16)}px`;
   };
@@ -285,7 +310,7 @@ export async function createAmnenArk(app) {
   timeline.addEventListener('change', ritaSnart);
   store.subscribe(({ type }) => { if (type === 'filters' || type === 'mode' || type === 'focus' || type === 'domain') ritaSnart(); });
 
-  const oppna = () => { timeline.pause(); if (!ark.open) ark.showModal(); knapp.setAttribute('aria-expanded', 'true'); (lista.querySelector('[aria-pressed="true"]') ?? lista.querySelector('.amne-val'))?.focus(); };
+  const oppna = () => { timeline.pause(); if (!ark.open) ark.showModal(); app.relift?.(); knapp.setAttribute('aria-expanded', 'true'); (lista.querySelector('[aria-pressed="true"]') ?? lista.querySelector('.amne-val'))?.focus(); };
   const stangArk = () => { if (ark.open) ark.close(); };
   ark.addEventListener('close', () => { knapp.setAttribute('aria-expanded', 'false'); knapp.focus({ preventScroll: true }); });
   ark.addEventListener('click', e => { if (e.target === ark) stangArk(); }); // ett tryck utanför
@@ -334,6 +359,13 @@ export async function createAmnenArk(app) {
     if (v) valj(v.dataset.amne);
   });
   narmaste.addEventListener('click', () => { const ar = Number(narmaste.dataset.ar); if (Number.isFinite(ar)) timeline.year = ar; });
+
+  // Kom igång och Dela tillbaka i Meny (#5350 g, DasKrokodil 2026-12-29): Kom igång (introduktionen) bor under Om, efter Hjälp, och Dela under Dela; css visar dem igen.
+  // Sist i funktionen, så att de hamnar rätt även när menygrupperna (#5350 d) har flyttat sina knappar före oss. Lager, Ämnen, Dagens citat och Bjud på en kaffe förblir dolda.
+  {
+    const intro = document.getElementById('btn-intro'), hjalp = document.getElementById('btn-help'), om = document.getElementById('mg-about-body');
+    if (intro && om) { if (hjalp?.parentElement === om) hjalp.after(intro); else om.append(intro); }
+  }
 
   rita();
   lyft();

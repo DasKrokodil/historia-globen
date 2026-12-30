@@ -52,6 +52,7 @@ export async function startaAmnen(ctx) {
       ff.openForPlay();
       ff._show();
       say(ui('amnen.hemvy.besked', { year: formatYear(h.year) }), 'amnen-hemvy', { priority: 1 });
+      ctx.app?.address?.rebase?.(); // hemvyn är startvyn: den ersätter startposten i historiken (#5273)
     }
   }
 
@@ -108,14 +109,16 @@ export async function startaAmnen(ctx) {
   focusMenu.searchEvents = q => {
     const ar = A.arUrFraga(q);
     let rader = tidigare(q);
+    const hopp = rader[0]?.key.startsWith('year:') ? [rader[0]] : []; // raden Hoppa till år först i Sök (#5347)
+    rader = rader.filter(r => !r.key.startsWith('year:'));
     if (ar !== null) {
       arIndex ??= ctx.buildIndex({ events: [...data.events, ...data.globalEvents] }, { t, visible: ctx.visible }).filter(it => it.type === 'event' || it.type === 'war');
       rader = A.traffarPaAr(arIndex, ar, 30).map(it => ({
-        key: `event:${it.id}`, label: it.title, from: it.start, to: it.end, sub: ctx.beskriv(it.ref), color: ctx.farg(it.ref),
+        key: `event:${it.id}`, label: it.title, from: it.start, to: it.end, sub: [ctx.kategori?.(it.ref), ctx.beskriv(it.ref)].filter(Boolean).join(' · '), color: ctx.farg(it.ref),
       }));
     }
     const amne = getAmne();
-    if (!amne || !amnen.length) return rader;
+    if (!amne || !amnen.length) return [...hopp, ...rader];
     const kat = new Set(amnen.find(a => a.id === amne)?.kategorier ?? []);
     const iAmnet = [], andra = [];
     for (const r of rader) {
@@ -123,7 +126,7 @@ export async function startaAmnen(ctx) {
       if (!e || kat.has(e.category)) iAmnet.push(r);
       else andra.push({ ...r, sub: [ui('amnen.sok.annat', { namn: amneNamn(A.amneForKategori(amnen, e.category)) }), r.sub].filter(Boolean).join(' · ') });
     }
-    return [...iAmnet, ...andra];
+    return [...hopp, ...iAmnet, ...andra];
   };
 
   // Sök: de 22 handplockade temana står kvar i fliken Teman men märks med sitt ämne ("Ämne: Krig och konflikter"), så att de syns som underrader
@@ -168,22 +171,42 @@ export async function startaAmnen(ctx) {
   bar.id = 'amnen-spela';
   bar.className = 'amnen-spela';
   bar.hidden = true;
-  bar.innerHTML = `<button type="button" class="amnen-spela-knapp"></button><button type="button" class="amnen-spela-borja"></button><span class="amnen-spela-rad" aria-live="polite"></span>`;
+  // Samma kontrollrad som i övriga Följ-lägen (#5348): Föregående, Pausa/Fortsätt, Nästa och Lämna Följ; Från början står kvar. Före start finns bara Spela och Från början.
+  bar.innerHTML = `<button type="button" class="amnen-spela-fore chip-btn" hidden></button><button type="button" class="amnen-spela-knapp"></button><button type="button" class="amnen-spela-nasta chip-btn" hidden></button><button type="button" class="amnen-spela-borja"></button><button type="button" class="amnen-spela-lamna chip-btn" hidden></button><span class="amnen-spela-rad" aria-live="polite"></span><span class="amnen-spela-tips"></span>`;
   const prov = $('prova-note') ?? $('year-segment');
   prov.after(bar); // i sidhuvudets flöde under årtalet, så att den aldrig täcker kortet eller faktarutan
-  const knapp = bar.querySelector('.amnen-spela-knapp'), borja = bar.querySelector('.amnen-spela-borja'), radText = bar.querySelector('.amnen-spela-rad');
+  const knapp = bar.querySelector('.amnen-spela-knapp'), borja = bar.querySelector('.amnen-spela-borja'), radText = bar.querySelector('.amnen-spela-rad'), tipsText = bar.querySelector('.amnen-spela-tips');
+  const fore = bar.querySelector('.amnen-spela-fore'), nasta = bar.querySelector('.amnen-spela-nasta'), lamna = bar.querySelector('.amnen-spela-lamna');
   borja.textContent = ui('amnen.spela.franBorjan');
+  fore.textContent = ui('focus.prevShort'); fore.setAttribute('aria-label', ui('focus.prevEvent'));
+  nasta.textContent = ui('focus.nextShort'); nasta.setAttribute('aria-label', ui('focus.nextEvent'));
+  lamna.textContent = ui('focus.exit');
   let s = null, timer = null;
   const stoppaTimer = () => { clearTimeout(timer); timer = null; };
   // Var spelningen börjar och var den är (DasKrokodil 2026-12-28: "förstår inte i vilken tid jag är i"): "Spelar Religion från 1405 · 2 av 12"
   const franText = () => formatYear(s.fran ?? Math.round(timeline.year));
-  const spelarText = f => ui('amnen.spela.fran', { namn: s.titel ?? amneNamn(s.amne ?? getAmne()), year: franText(), n: f.n, m: f.m });
+  const spelarText = f => ui(s.spelar ? 'amnen.spela.fran' : 'amnen.spela.pausad', { namn: s.titel ?? amneNamn(s.amne ?? getAmne()), year: franText(), n: f.n, m: f.m });
   const rita = () => {
+    bar.classList.toggle('spelar-nu', !!s); // medan ett Följ pågår (spelar, pausat eller slut) ska kontrollerna gå att nå även när ett kort är öppet (#5282, #5348)
+    for (const b of [fore, nasta, lamna]) b.hidden = !s;
+    // Personer och Kvinnors historia (#5325): ringarna med en siffra på globen är klungor av personer; raden säger det (DasKrokodil 2026-12-29: "cirklar utan förklaring")
+    tipsText.textContent = s?.urval?.tema ? ui('amnen.spela.klunga') : '';
+    mataRad();
+    if (s) { fore.setAttribute('aria-disabled', String(s.i <= 0 && !s.klar)); nasta.setAttribute('aria-disabled', String(!!s.klar)); }
     if (!s) { knapp.textContent = ui('amnen.spela.franAr', { year: formatYear(Math.round(timeline.year)) }); radText.textContent = ''; return; } // knappen säger själv var spelningen börjar
     const f = A.framsteg(s);
     knapp.textContent = s.klar ? ui('amnen.spela.om') : s.pausadVid ? ui('amnen.spela.forts') : s.spelar ? ui('amnen.spela.paus') : ui('amnen.spela.forts');
     radText.textContent = s.klar ? ui('amnen.spela.slut') : s.pausadVid ? `${spelarText(f)} · ${ui('amnen.spela.tragedi')}` : spelarText(f);
   };
+  // Underkanten av Följ-raden, så att ett öppet kort på telefon aldrig täcker radens knappar (css/style.css, --amnen-folj-botten, #5348)
+  const mataRad = () => {
+    const syns = !bar.hidden;
+    document.documentElement.style.setProperty('--amnen-folj-botten', s && syns ? `${Math.ceil(bar.getBoundingClientRect().bottom)}px` : '0px');
+    // Följ-raden har egen bakgrund: rubrikplattan bakom den slutar där raden börjar, så att det inte ligger en mörk, suddig ruta under rubriken (#5325)
+    document.documentElement.style.setProperty('--amnen-folj-hojd', syns ? `${Math.ceil(bar.getBoundingClientRect().height) + 6}px` : '0px');
+  };
+  new ResizeObserver(mataRad).observe(bar);
+  addEventListener('resize', mataRad);
   const visaSteg = () => {
     const e = s.plan.steg[s.i];
     if (!e) return;
@@ -207,6 +230,24 @@ export async function startaAmnen(ctx) {
     s = A.starta(s);
     rita(); visaSteg();
   });
+  // Föregående och Nästa (#5348): ett steg för hand, spelningen står då stilla på steget; Lämna Följ slutar spela och tar tillbaka Spela från året
+  const stegaFor = riktning => {
+    if (!s) return;
+    const ny = A.steg(s, riktning);
+    if (ny === s) return;
+    stoppaTimer(); s = ny; rita();
+    if (!s.klar) visaSteg();
+  };
+  fore.addEventListener('click', () => { if (fore.getAttribute('aria-disabled') !== 'true') stegaFor(-1); });
+  nasta.addEventListener('click', () => { if (nasta.getAttribute('aria-disabled') !== 'true') stegaFor(1); });
+  const lamnaFolj = () => { stoppaTimer(); s = null; rita(); };
+  lamna.addEventListener('click', () => {
+    lamnaFolj();
+    ctx.app.store?.setSelected(null); panel.setDetailOpen(false); // som Lämna Följ i ett tema: kortet för steget stängs med (annars döljer det Spela från året)
+    knapp.focus({ preventScroll: true });
+  });
+  // En tur eller lektion avslutar Följ (de två ska aldrig stå ovanpå varandra), och Välj ett ämne döljs så länge (css/style.css)
+  new MutationObserver(() => { if (s && /\b(touring|lesson)\b/.test($('app').className)) lamnaFolj(); }).observe($('app'), { attributes: true, attributeFilter: ['class'] });
   // Från början: hoppar till ämnets första händelse (tidigaste året i ämnet) och spelar därifrån; Spela om fortsätter att börja om där spelningen började
   borja.addEventListener('click', () => { if (s?.urval) { spelaUrval(s.urval); return; } const amne = getAmne(); if (amne) startaFran(null, amne); });
   // Ett urval händelser inom ämnet, till exempel en enskild religion (Spela på raden i ämnesarket): spelas från sin första händelse
@@ -232,5 +273,14 @@ export async function startaAmnen(ctx) {
   panel.onFilter = (...a) => { orgFilter?.(...a); syncBar(); };
   syncBar();
   timeline.addEventListener('change', () => { if (!s && !bar.hidden) rita(); }); // före start står året som spelningen skulle börja från
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && s?.spelar) { stoppaTimer(); s = { ...s, spelar: false }; rita(); } });
+  // Escape (#5348): medan det spelas pausar den (kortet stängs av sin egen hanterare); står Följ stilla och inget kort eller ark ligger ovanpå lämnar den Följ.
+  // Kontrollen sker i fångstfasen, så att kortet inte hinner stängas av samma tryck och Följ lämnas av misstag.
+  document.addEventListener('keydown', ev => {
+    if (ev.key !== 'Escape' || !s) return;
+    const overlay = !$('detail').hidden || !!ctx.app.surfaces?.anyOpen?.() || !!document.querySelector('dialog[open]');
+    if (s.spelar) { stoppaTimer(); s = { ...s, spelar: false }; rita(); return; }
+    if (overlay) return;
+    lamnaFolj();
+    knapp.focus({ preventScroll: true });
+  }, { capture: true });
 }

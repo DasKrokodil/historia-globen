@@ -7,12 +7,14 @@ import { UPPFLYTTADE, UPPFLYTTADE_I_PRODUKTION, AMNEN_STANDARD, AMNEN_I_PRODUKTI
 
 export const PROVA_PARAM = 'prova';
 const NAMN = /^[a-z0-9-]{1,30}$/;
+/** Provlägen som inte finns mer (#4659): en gammal länk med ?prova=jorden ger ingen provmärkning och stänger inte av de andra proven. */
+export const AVVECKLADE = ['jorden'];
 
 /** Namnen i ?prova= när bygget får ha provlägen, annars en tom mängd. Namn med andra tecken hoppas över. */
 export function provaNamn(search, byggt) {
   if (!byggt) return new Set();
   const raw = new URLSearchParams(String(search ?? '')).getAll(PROVA_PARAM).join(',');
-  return new Set(raw.split(',').map(s => s.trim()).filter(s => NAMN.test(s)));
+  return new Set(raw.split(',').map(s => s.trim()).filter(s => NAMN.test(s) && !AVVECKLADE.includes(s)));
 }
 
 /** Prov som DasKrokodil har godkänt för vanliga dev: på utan parameter i dev-bygget, fortfarande aldrig i produktion. */
@@ -24,7 +26,9 @@ export const uppflyttade = Object.entries(UPPFLYTTADE).filter(([, pa]) => pa).ma
 /** Påslagna namn. Med ?prova= gäller exakt det som står där (?prova=av stänger allt); utan parametern de godkända. De uppflyttade
  *  områdena är alltid på när bygget får ha dem (dev, eller produktion efter släppet), utom med ?prova=av i dev. */
 export function aktivaNamn(search, byggt, upp = []) {
-  const valt = new URLSearchParams(String(search ?? '')).has(PROVA_PARAM);
+  const q = new URLSearchParams(String(search ?? ''));
+  const ord = q.getAll(PROVA_PARAM).join(',').split(',').map(s => s.trim()).filter(Boolean);
+  const valt = q.has(PROVA_PARAM) && !(ord.length > 0 && ord.every(s => AVVECKLADE.includes(s))); // bara ?prova=jorden räknas som att inget är valt
   const bas = valt ? provaNamn(search, byggt) : new Set(byggt ? PA_PA_DEV : []);
   return bas.has('av') ? bas : new Set([...bas, ...upp]);
 }
@@ -54,13 +58,16 @@ export function utanProva(search, pa = valda.size > 0) {
 
 let ankare = null;
 
+/** Lägets namn på sidans språk (#4805); saknas en översättning står namnet i adressen. */
+const provNamn = n => { const t = ui(`prova.namn.${n}`); return t.startsWith('prova.namn.') ? n : t; };
+
 /** Raden "Provläge: <namn> · Stäng av" under årtalet, så att ett prov aldrig tas för standardvyn. Gör inget utan provläge. */
 export function visaProvMarkning(efter) {
   ankare = efter || null;
   if (!valda.size || !efter) return;
   const rad = skapaRad(efter);
   const text = document.createElement('span');
-  text.textContent = ui('prova.label', { name: [...valda].join(', ') });
+  text.textContent = ui('prova.label', { name: [...valda].map(provNamn).join(', ') });
   const av = document.createElement('button');
   av.type = 'button';
   av.className = 'link-btn prova-off';

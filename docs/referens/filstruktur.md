@@ -107,6 +107,7 @@ js/tryck.js               provläget Tryck var som helst (?prova=tryck): bubbla 
 js/animationer/skugga.js  scenen för Eratosthenes mätning: skuggan av en pinne på två platser (#4739)
 js/amnen-hemvy.js        provläget Ämnen (?prova=amnen, #5056): regler för hemvy, "något led", källrad, Sök på årtal och ämne, Spela ämne; testad i node
 js/amnen-start.js         lugn startbild i nya sidan (k1): klassen nya-start på body tills första tryck, tangent eller hjul; testad i node
+js/ui/bildvisare.js        kortets bild hel (contain) och tryck för att se den stor (#5401)
 js/ui/amnen-kort.js      provläget Ämnen (#5056): kopplar reglerna till Visste du?-kortet, Sök, Spela ämne och långt tryck
 js/dittar.js              provläget Ditt år (?prova=dittar): en händelse per världsdel ett valt år, delbar länk; hämtas bara med provläget (#4496)
 js/amnen-ark.js          ämnesarket och ämnesraden (?prova=amnen, #5055): Välj ett ämne, platt Meny; hämtas bara med provläget
@@ -141,14 +142,14 @@ js/timeline.js        tidsreglage, segmenterad skala, uppspelning
 js/time-scale.js      människans två skalposter, Före 3000 f.Kr. och 3000 f.Kr.–i dag: segment, skalstreck, skarvar, minsta fönster, upplösning, steg, fart och gränser, och `scaleForYear` som väljer post ur året (#1511, #1958)
 js/time-metaphor.js   metern, 1 mm = 100 år: talen ur tidslinjens gränser för kortet i För lärare (#1103)
 js/jordens-skala.js   jordens skalpost (#3778): segment, upplösning, steg, fart per nivå, läge i reglaget, enhet vid en tid och kartsteg för en tid, ur data/geologi.json och data/forntida-kartsteg.json; läses inte av appen än
-js/geologic-preview.js den dolda förhandsvisningen av jordens läge (?geologi=1, #3778): monterar jordens tidsreglage; utan flaggan sker ingenting; provläget ?prova=jorden (#397, bara i dev-bygget) visar dessutom de forntida kartorna, med start vid 250 miljoner år (#51)
+js/geologic-preview.js jordens läge för alla besökare (#4659; ?geologi=1 är kvar som genväg, #3778): monterar lägesväxlaren och jordens tidsreglage; ?prova=jorden finns inte mer och ignoreras (#397); dinosaurieturerna visas bara i dev med ?prova=dinosaurier; visar dessutom de forntida kartorna, med start vid 250 miljoner år (#51)
 js/jordens-spelare.js jordens spelare (#3778): sätta, stega och spela upp `ma` i jordens läge; utan DOM och egen klocka; läses inte av appen än
 js/ui/jordens-ord.js     "Vad betyder orden?": förklaringarna av tidsåldrarna, ur data/geologi-forklaringar.json (#4677)
 js/ui/jordens-reglage.js jordens tidsreglage (#3778, #1517): segment, brödsmula i nivåer, tidsrad, stegknappar, uppspelning, fart och kartrad; monteras inte än
 js/ui/jordens-oversikt.js översiktsraden i jordens läge (#1519): hela jordens historia på en rad i ärlig skala
-js/ui/jordens-tur.js    turen i jordens läge: ett kort som går steg för steg genom miljoner år, med frågor och lärarfält; bara i provläget ?prova=jorden (#1520)
-js/jordens-figurer.js   3D-figurerna i turen Dinosaurernas tid: elva dinosaurier på fyndplatsen, skulpterade i kod; bara i provläget ?prova=jorden (#4709)
-js/jordens-bergskedjor.js bergskedjornas tecknade toppar i turen Bergskedjorna: växer med tiden längs linjen i data/jordens-bergskedjor.json; illustration, bara i provläget ?prova=jorden (#4720)
+js/ui/jordens-tur.js    turen i jordens läge: ett kort som går steg för steg genom miljoner år, med frågor och lärarfält; turen om Pangea och Bergskedjorna för alla, dinosaurieturerna bara i dev med ?prova=dinosaurier (#1520, #4659)
+js/jordens-figurer.js   3D-figurerna i turen Dinosaurernas tid: elva dinosaurier på fyndplatsen, skulpterade i kod; bara i dev med ?prova=dinosaurier, tills licensen för Paleobiology Database (#52) är kontrollerad (#4709)
+js/jordens-bergskedjor.js bergskedjornas tecknade toppar i turen Bergskedjorna: växer med tiden längs linjen i data/jordens-bergskedjor.json; illustration, med turen Bergskedjorna för alla (#4720, #4659)
 js/jordens-skulptur.js  formar en djurkropp ur kedjor av rundade segment till en yta med normaler, färg och skuggning; ren matematik (#4709)
 js/figurer-skulpt.js         provläget 3D-figurer: byggdelar för skulpterade människor och hästar: kropp, plagg med veck, plattor och hårda föremål (#4906)
 js/figurer-gestalt.js        provläget 3D-figurer: statyernas byggdelar: en kropp ur ledernas lägen, stora huvuden med drag, vingar (#4906)
@@ -169,7 +170,7 @@ js/figurer-omgang11.js       provläget 3D-figurer: åtta äldre byggnader och b
 js/figurer-omgang10.js       provläget 3D-figurer: elva äldre föremål, till exempel Ambumstenen, Altair 8800 och Antikytheramekanismen (#4906)
 js/figurer-omgang9.js        provläget 3D-figurer: tio äldre föremål till, till exempel stridsvagnen från Sintashta, Överhogdalsbonaderna och papyrusrullarna (#4906)
 js/figurer-stil.js           provläget 3D-figurer: gemensam stil för alla figurer av kantiga delar: dämpade färger, jämna ytor, ingen platta (#4906)
-js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: asteroiden, explosionen, ringarna och dammet; en illustration, bara i ?prova=jorden (#4719)
+js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: asteroiden, explosionen, ringarna och dammet; en illustration, bara i dev med ?prova=dinosaurier (#4719)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet (#1517); bara i förhandsvisningen
 js/layers/registry.js lagerregistret: ritordning, Lager-menyn, uppdatering och toning (#338)
 js/layers/index.js    listan över lagren i Lager-menyns ordning; ett nytt lager läggs till här (#338)
@@ -251,6 +252,7 @@ js/ui/resa-scen.js    spelsidans bilder och guiden Tick (#472)
 js/ui/resa-ljudfx.js  musik och effekter i spelet, gjorda med WebAudio (#472)
 js/ui/teacher.js      "För lärare" under Mer: lektioner, utskrift, quiz, jakt och knapp för presentationsläget; kortet är en dialog i stängregistret (#1315)
 js/ui/print-sheet.js  utskrift av en lektionstur: elevblad och lärarblad ur turens lärarfält (#738)
+js/ui/nowrap.js       håller årtals- och årskursspann ("965–1225", "4–6") på samma rad (#5346)
 js/ui/uppdrag.js      elevuppdraget Samtidighetsjakten från För lärare, med knappen i faktarutan (#741)
 js/uppdrag-rules.js   jaktens regler: år, världsdel och vad som räknas, delas med testerna (#741)
 js/quiz-rules.js      quizets regler: frågor och säkert felaktiga svar, delas med testerna (#65)
@@ -299,7 +301,7 @@ data/amnen.json        åtta Ämnen: visningsgruppering av kategorierna (#5054);
 data/perioder.json    epoker i sju indelningar: människans förhistoria, Lgr22 (fem perioder), Nordens forntid (stenålder, bronsålder, järnålder enligt Historiska museet), antiken, industrialiseringen, jordbrukets början och tidiga högkulturer (sju regioner, #971), med årtal, källa och förenklingstext; epokknapparna i intervallformuläret läser den (#845, #965)
 data/geologi.json     den geologiska tidsskalan: eon, era och period ur ICS-tabellen (2026-06), ålder som spann i miljoner år före nutid; läses inte av appen än (#1514)
 data/forntida-kartsteg.json  kartstegen (Ma) i PaleoMAP PaleoCoastlines v7.3, byggd av tools/forntida_rotation.py --kartsteg-ut (#3778); läses inte av appen än
-data/forntida-kust/       81 kustskivor (NNNMa.json) ur PaleoMAP PaleoCoastlines v7.3 för raden forntida-kust i data/bildlager.json (kind grund, domains geologic), skrivna av tools/forntida_kust_in.py; syns bara i provläget ?prova=jorden (#51)
+data/forntida-kust/       81 kustskivor (NNNMa.json) ur PaleoMAP PaleoCoastlines v7.3 för raden forntida-kust i data/bildlager.json (kind grund, domains geologic), skrivna av tools/forntida_kust_in.py; syns i jordens läge för alla (#51, #4659)
 data/turer/jordens/pangea.json  turen om Pangea i jordens läge: steg med ma, källor, frågor och lärarfält (#1520)
 data/turer/jordens/dinosaurernas-tid.json  turen Dinosaurernas tid i jordens läge: elva släkten ur data/jordens/slakten.json, trias till krita (#4702)
 data/turer/jordens/fjaderdinosaurierna.json  turen Fjäderdinosaurierna: fem släkten med belagda fjädrar, borst, fjäderfästen eller fjäll (#4732)

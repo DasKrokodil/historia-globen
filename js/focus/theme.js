@@ -83,6 +83,8 @@ export function entry(app) {
     const index = f.themeEvents.findIndex(row => row.id === e.id);
     return index < 0 ? null : { n: index + 1, total: f.themeEvents.length, contents: () => showCard(f, true) };
   };
+  // Kapitelkortet äger Föregående, Spela och Nästa (#5332); Följ-fältets knappar står kvar som dolda och gör jobbet
+  if (panel) panel.onBookNav = kind => $({ prev: 'focus-prev-event', play: 'focus-action', next: 'focus-next-event' }[kind])?.click();
   function openChapter(f, id) {
     const e = f.themeEvents.find(row => row.id === id);
     if (!e || app.state.focus !== f) return;

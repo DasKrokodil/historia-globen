@@ -145,6 +145,7 @@ export class SourcesDialog {
     this.limit = FIRST_ROWS;   // hur många rader listan visar (#3529); Visa fler ökar det
     openBtn.addEventListener('click', () => this.open());
     close.addEventListener('click', () => this.hide());
+    for (const foot of root.querySelectorAll('[data-sheet-foot-close]')) foot.addEventListener('click', () => this.hide()); // Stäng längst ned, bara på mobil (#5350 c)
     root.addEventListener('click', e => { if (e.target === root) this.hide(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !root.hidden) this.hide(); });
   }

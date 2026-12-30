@@ -160,7 +160,7 @@ export function createFocus(app) {
     if (first) { globe.flyTo(first._lat, first._lon, 900); app.flatMap?.reveal?.(first._lat, first._lon); }
     else globe.flyTo(f.center[0], f.center[1], 900);
     globe.setZoom(f.zoom);
-    $('focus-title').textContent = f.title;
+    $('focus-title').textContent = f.title; $('focus-title').title = f.title; // hela namnet som hjälpetikett när titeln radbryts eller kortas (#5327)
     $('focus-facts').hidden = !post.facts?.has(f);
     // Platsens knapp heter Om platsen och temats Om temat i stället för det anonyma Fakta (#1790, #3648); data-i18n följer med vid språkbyte
     const factsKey = { place: 'place.cardLabel', theme: 'theme.aboutButton' }[f.type] ?? 'focus.facts';
@@ -293,6 +293,7 @@ export function createFocus(app) {
     app.jumpBack?.clearSticky(); // raden "Tillbaka till …" hör till temat (#3647)
     app.applyLayers();
     $('focus-bar').hidden = true;
+    $('focus-bar').classList.remove('more-open'); $('focus-more').setAttribute('aria-expanded', 'false');
     showOrigin(null);
     $('app').classList.remove('focusing', 'folj-plats');
     timeline.setFocus(null);
@@ -320,9 +321,10 @@ export function createFocus(app) {
     const overlay = app.surfaces.anyOpen() || !$('detail').hidden; // stängregistrets ytor (#3495) och faktarutan
     if (overlay || $('app').classList.contains('panel-open')) return;
     e.preventDefault();
+    const from = state.focus?.opener;
     leaveFocus();
-    // Sök och följ ligger i menyn Meny i smal skärm och syns inte där: fokus går då till menyknappen i stället för att tappas
-    ['btn-focus', 'more-toggle'].map($).find(el => el?.getClientRects().length)?.focus({ preventScroll: true });
+    // Fokus går till knappen man startade från (#4208, #5447). Sök och följ ligger i menyn Meny i smal skärm och syns inte där: då menyknappen
+    [from, ...['btn-focus', 'more-toggle'].map($)].find(el => el?.getClientRects().length)?.focus({ preventScroll: true });
   }, { capture: true });
 
   // Fokusmenyn listar posternas grupper. Resorna, religionerna, temana och platserna hämtas när menyn öppnas.
@@ -363,10 +365,15 @@ export function createFocus(app) {
   };
   // Kortet som valet öppnar hör till menyknappen (#1696): Escape och Stäng ger fokus tillbaka dit, inte till Samtidigt
   focusMenu.onPick = async key => {
-    app.detailFocus?.pickFromMenu(true);
-    // Menyns knapp är den synliga (i smal skärm Meny), så att raden om flytten hör till den (#3467)
-    const button = ['btn-focus', 'more-toggle'].map($).find(el => el?.getClientRects().length) ?? $('btn-focus');
-    try { return await startFocus(key, { announce: button }); } finally { app.detailFocus?.pickFromMenu(false); }
+    // Knappen man startade från (Sök i toppraden, Länder), annars den synliga knappen för menyn (i smal skärm Meny), så att raden om flytten
+    // hör till den (#3467) och kortet ger fokus tillbaka dit (#4208, #5447)
+    const opener = focusMenu.lastOpener;
+    app.detailFocus?.pickFromMenu(true, opener?.id || null);
+    const button = [opener, $('btn-focus'), $('more-toggle')].find(el => el?.getClientRects().length) ?? $('btn-focus');
+    try { return await startFocus(key, { announce: button }); } finally {
+      if (state.focus) state.focus.opener = opener;
+      app.detailFocus?.pickFromMenu(false);
+    }
   };
   // Knappen Teman (#3465, del av #3460): samma teman som fliken Teman i Sök och följ, som en egen kortlista. Ett val startar temat med startFocus,
   // och kortet hör till knappen Teman (Escape och Stäng ger fokus tillbaka dit).

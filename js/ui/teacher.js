@@ -3,10 +3,14 @@
 // Inga elevkonton behövs och inget sparas om eleverna. Kortet är samma slags kort som Hjälp (js/ui/help.js), och
 // anmäler sig som dialog i stängregistret (js/surfaces.js). Texterna står i index.html; bara lektionslistan byggs här,
 // ur turerna, så att den aldrig säger något annat än turernas data.
+import { setSpanText } from './nowrap.js';
 import { t } from '../model.js';
 import { ui, LANG } from '../i18n.js';
 import { Help } from './help.js';
 import { metreFacts } from '../time-metaphor.js';
+
+/** Årskurserna i den ordning lektionerna listas (värdena i lesson.grades i data/turer). */
+const GRADE_ORDER = ['4-6', '7-9', 'F-3'];
 
 export class TeacherGuide extends Help {
   /**
@@ -30,7 +34,9 @@ export class TeacherGuide extends Help {
   /** Lektionerna är turerna med lärarfält. Listan byggs om varje gång kortet öppnas, så att språk och laddning stämmer. */
   build() {
     const { tour, quiz, hunt } = this.app;
-    const lessons = (tour?.entries ?? []).filter(x => x.lesson);
+    // Årskurs 4–6 först (#5275), därefter 7–9 och F–3; samma årskurs behåller turernas ordning (stabil sortering). Okänd årskurs sist.
+    const rank = x => { const i = GRADE_ORDER.indexOf(x.lesson.grades); return i < 0 ? GRADE_ORDER.length : i; };
+    const lessons = (tour?.entries ?? []).filter(x => x.lesson).sort((a, b) => rank(a) - rank(b));
     this.list.replaceChildren(...lessons.map(x => this.row(x)));
     this.list.hidden = !lessons.length;
     if (this.linkStatus) this.linkStatus.hidden = true;
@@ -69,8 +75,8 @@ export class TeacherGuide extends Help {
   row(tourData) {
     const li = document.createElement('li');
     li.className = 'teacher-lesson';
-    const name = document.createElement('span'); name.className = 'teacher-lesson-title'; name.textContent = t(tourData.title);
-    const meta = document.createElement('span'); meta.className = 'teacher-lesson-meta'; meta.textContent = this.app.tour.lessonMeta(tourData);
+    const name = document.createElement('span'); name.className = 'teacher-lesson-title'; setSpanText(name, t(tourData.title));
+    const meta = document.createElement('span'); meta.className = 'teacher-lesson-meta'; setSpanText(meta, this.app.tour.lessonMeta(tourData));
     const go = document.createElement('button');
     go.type = 'button'; go.className = 'tour-lesson-start teacher-lesson-start'; go.dataset.tour = tourData.id;
     go.textContent = ui('tour.lessonStart');

@@ -14,6 +14,9 @@ export const UPPFLYTTADE = {
   musik: true,
   // relief
   relief: true,
+  // platsruta (#5409, beslut 2026-12-29: ett tryck på kartan visar en ruta; Länder är fast ingång i Visa)
+  platsruta: true,
+  lander: true,
 };
 
 /** Den nya sidan (storstädningens k1: ämnesvyn med Ämnen, ämnesark, ämnesrad och Spela ämnet) är standard i dev-bygget utan ?prova=amnen.

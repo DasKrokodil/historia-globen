@@ -14,6 +14,7 @@ import { clampYear } from '../year-clamp.js';
 import { eventCitation } from './citation.js';
 import { splitParagraphs } from '../paragraphs.js';
 import { watchLinks, checkedDate } from '../watch-links.js';
+import { installImageViewer } from './bildvisare.js';
 import { isGlobal } from '../global-events.js';
 import { iconSvg } from './icons.js';
 
@@ -56,6 +57,9 @@ const loadingHtml = () => `<p class="detail-loading" role="status">${esc(ui('det
 export const regionName = r => ui(`region.${r}`);
 /** Anteckningen är av typen disagreement (källorna skiljer sig, #613). Typen avgör, inte rubrikens ordval. */
 export const sourcesDisagree = e => e.note?.kind === 'disagreement';
+/** #5350 e: en händelse vars källor skiljer sig men som har nivån "två källor stämmer" säger det i en enda rad ("Källorna skiljer sig"), inte båda sakerna bredvid varandra; vad som skiljer står i anteckningen. */
+export const reviewDiffers = e => sourcesDisagree(e) && e.review === 'two-sources';
+const eventReviewText = e => reviewDiffers(e) ? ui('amnen.skiljer') : reviewLabel(e.review, 'Händelsen');
 /** Källraden. pending = källregistret eller händelsens källor laddas fortfarande (#337): då står ingen rad alls. */
 const srcLine = (srcs, pending) => pending ? '' : `<div class="src">${esc(ui('detail.source'))} ${srcs.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ') || esc(ui('detail.sourceMissing'))}</div>`;
 /**
@@ -306,6 +310,12 @@ export function evidenceView(e, srcs) {
   return { marker, sources: `<section class="src evidence-sources"><h4>${esc(ui('detail.evidence.all'))}</h4>${sections}${other}</section>` };
 }
 
+/** Källans namn och länk direkt under brödtexten (#5344, designgenomgången 2026-12-29); syns i smal skärm, där resten av källorna ligger hopfällda längre ned. */
+function sourceLine(srcs) {
+  const s = srcs.find(x => x.id !== 'wikidata' && x.url) ?? srcs.find(x => x.url);
+  return s ? `<p class="detail-src-line"><span>${esc(ui('detail.srcLine'))}</span> <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></p>` : '';
+}
+
 function sourceLink(source, target = false) {
   target = target && source.n != null ? ` id="evidence-${source.n}"` : '';
   return `<li${target}><a href="${esc(source.url)}" target="_blank" rel="noopener">${esc(source.title)}</a></li>`;
@@ -475,6 +485,15 @@ export function figure(e, srcById, evidence = '') {
   </figure>`;
 }
 
+/**
+ * Kortets bild överst när händelsen har en 3D-figur (#5334): händelsens egen bild om den finns, annars en plats för figuren som stilla
+ * bild ("Illustration"), som fylls i när den är ritad (showFigureStill) och annars förblir dold.
+ */
+export function figureTop(e, srcById, evidence = '') {
+  if (e.image) return figure(e, srcById, evidence);
+  return `<figure class="detail-fig detail-fig-figur" data-figur-still hidden><figcaption><span class="fig-caption" data-figur-caption></span></figcaption></figure>`;
+}
+
 /** Bildens kredit och licens som HTML; historiska bilder länkar licensen till filsidan i källregistret. */
 export function imageCredit(e, srcById, linkLicense = true) {
   const img = e.image;
@@ -609,9 +628,9 @@ function bindReadAloud(button, status, text) {
  * Under märket står en kort rad som skiljer kontrollen av källorna från hur säker historien är (#786), så att
  * "två källor stämmer" inte läses som "säker historia" bredvid raden Historisk osäkerhet.
  */
-const reviewRow = (status, subj) => {
+const reviewRow = (status, subj, differ = false) => {
   const rv = REVIEW[status] ?? REVIEW.draft;
-  return `<span class="review-badge ${rv.cls}" title="${esc(REVIEW_SUBJECT_HELP[subj] ?? ui(`review.subjectHelp.${subj}`))}">${esc(reviewLabel(status, subj))}</span>
+  return `<span class="review-badge ${differ ? REVIEW['source-checked'].cls : rv.cls}" title="${esc(REVIEW_SUBJECT_HELP[subj] ?? ui(`review.subjectHelp.${subj}`))}">${esc(differ ? ui('amnen.skiljer') : reviewLabel(status, subj))}</span>
     <button type="button" class="review-info" data-review-info aria-expanded="false" aria-controls="review-help" aria-label="${esc(ui('review.info'))}" title="${esc(ui('review.info'))}">i</button>
     <p class="review-explain">${esc(ui('review.explain'))}</p>
     <div id="review-help" class="review-help" hidden>
@@ -779,6 +798,7 @@ function metreRow(year) {
 export class Panel {
   constructor({ root, list, filters, chips, detail, sub, count, toggle, close, eventsToggle = null }, { events, byId, srcById, styles }, { empireLegend = {}, uncertainty = {}, panel = {}, tags = {} } = {}) {
     Object.assign(this, { root, list, filtersEl: filters, detail, sub, count, toggle, eventsToggle, byId, srcById, styles, empireLegend, uncertainty });
+    installImageViewer(detail); // bilden hel och tryck för att se den stor (#5401)
     // Taggar (#555): texterna ur data/vyer.json, taggen som vyn visar och hur många synliga händelser som har varje tagg
     this.tags = tags ?? {};
     this.tag = null;
@@ -1083,7 +1103,8 @@ export class Panel {
       this.count.textContent = t(this.copy.badgeOff) || 'av';
       this.count.classList?.add('is-off');
       this.syncEventsToggle(false, this.count.textContent);
-      this.toggle.setAttribute('aria-label', this.accessibleName(t(this.copy.eventsOff)));
+      // Stängd: ett tryck öppnar listan och slår på Händelser (#4177), så etiketten säger det i stället för att påstå att listan är tom (#5283)
+      this.toggle.setAttribute('aria-label', this.accessibleName(t(this.copy.eventsOffClosed) && !this.root.classList.contains('open') ? t(this.copy.eventsOffClosed) : t(this.copy.eventsOff)));
       this.sub.textContent = t(this.copy.eventsOff);
       // Den enda åtgärden i den tomma listan är en tydlig ifylld knapp (#3498). Samtidigt slår inte på Händelser själv: lager ändras bara av besökaren.
       const enable = document.createElement('button');
@@ -1191,7 +1212,7 @@ export class Panel {
     // metaraden på bred skärm (.cat, css döljer den i smal skärm, där raden är trång)
     const row = (v, name = '') => { const { e, inside, partial } = v; const cat = CAT[e.category] ? t(CAT[e.category].name) : ''; return `
           <li class="event-item${inside ? '' : ' is-near'}${partial ? ' is-partial' : ''}${e.id === this.selectedId ? ' is-selected' : ''}">
-            <button type="button" class="event-btn" data-id="${esc(e.id)}" aria-label="${esc([...offset(v), `${formatEventTime(e)}, ${t(e.title)}${cat ? `, ${cat}` : ''}${name ? `, ${regionName(name)}` : ''}`, ...notes(e, partial), reviewLabel(e.review, 'Händelsen')].join(', '))}"${e.id === this.selectedId ? ' aria-current="true"' : ''}>
+            <button type="button" class="event-btn" data-id="${esc(e.id)}" aria-label="${esc([...offset(v), `${formatEventTime(e)}, ${t(e.title)}${cat ? `, ${cat}` : ''}${name ? `, ${regionName(name)}` : ''}`, ...notes(e, partial), eventReviewText(e)].join(', '))}"${e.id === this.selectedId ? ' aria-current="true"' : ''}>
               <span class="dot"${CAT_SHAPE[e.category] ? ` data-shape="${CAT_SHAPE[e.category]}"` : ''} style="background:${CAT[e.category]?.color};--dot:${CAT[e.category]?.color}"></span><span class="ttl"${langAttr(e.title)}>${esc(t(e.title))}</span><span class="meta">${cat ? `<span class="cat">${esc(cat)} · </span>` : ''}${esc([...offset(v), formatEventTime(e), t(e.place), ...notes(e, partial)].join(' · '))}</span>
             </button>
           </li>`; };
@@ -1355,9 +1376,9 @@ export class Panel {
     const label = mode === 'intro' ? ui('story.labelIntro') : war.ongoing ? ui('story.labelToday', { date: formatDate(s.asOf) }) : ui('story.labelEnd');
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
-      <div class="story-label">${esc(label)}</div>
       <h3>${esc(t(war.title))}</h3>
       <div class="meta">${esc(formatEventTime(war))} · ${esc(t(war.place))}</div>
+      <div class="story-label">${esc(label)}</div>
       <div class="story">${body}</div>
       ${perspectivesHtml(war, this.srcById, pending, !!this.youngReaders?.())}
       ${srcLine(srcs, pending)}
@@ -1520,7 +1541,7 @@ export class Panel {
       <div class="story-label">${esc(label)}</div>
       ${placeCard ? `<div class="place-head"><h3 tabindex="-1">${esc(t(name))}</h3>${headEmblems}${countryCard ? actionHtml : ''}</div>` : `<h3>${themeIcon(icon)}${esc(t(name))}</h3>`}
       ${banner ? `<p class="theme-filter-note place-banner">${esc(banner)}</p>` : ''}
-      ${!placeCard && (srcs.length || scope || species) ? srcLine(srcs, false) : ''}
+      ${!placeCard && (srcs.length || species) ? srcLine(srcs, false) : ''}
       <div class="story">${lead ? `<p class="place-type">${esc(lead)}</p>` : ''}
       ${placeCard && caps.length ? placeCapitalHtml(caps) : ''}
       ${placeCard ? `<p class="place-state" data-place-state${state || stateJump ? '' : ' hidden'}>${esc(state)}${placeJumpHtml(stateJump)}</p>` : ''}
@@ -1907,7 +1928,36 @@ export class Panel {
     for (const b of box.querySelectorAll('[data-show-route]')) b.addEventListener('click', () => this.onShowRoute?.(list.find(r => r.id === b.dataset.showRoute), b));
   }
 
+  /** Spela-knappen i kapitelkortet (#5332) får ikon, text och läge (Spela, Pausa, Fortsätt, Spela igen) från Följ-fältets knapp, som äger uppspelningen. */
+  syncBookNav() {
+    const play = this.detail.querySelector('[data-book-nav="play"]'), source = document.getElementById('focus-action');
+    if (!play || !source) return;
+    play.innerHTML = source.innerHTML;
+    play.dataset.action = source.dataset.action ?? 'play';
+    play.setAttribute('aria-label', source.getAttribute('aria-label') ?? source.textContent.trim());
+  }
+
   /** Faktarutan är ett eget kort (#112). show = false markerar händelsen utan att visa kortet. */
+  /** Figuren som stilla bild i kortet (#5334): miniatyr vid rubriken, och som kortets bild när händelsen saknar egen. Hoppar över om kortet hunnit byta. */
+  showFigureStill(e) {
+    const box = this.detail, mark = this._figureStill = {};
+    import('./figurbild.js').then(m => m.figurBild(e)).then(url => {
+      if (!url || this._figureStill !== mark || !box.isConnected) return;
+      const thumb = box.querySelector('[data-figur-thumb]'), still = box.querySelector('[data-figur-still]');
+      if (thumb) {
+        thumb.innerHTML = `<img src="${url}" alt="${esc(ui('detail.figThumbAlt', { title: t(e.title) }))}" width="40" height="30">`;
+        thumb.hidden = false;
+        box.querySelector('.detail-sym')?.remove();
+      }
+      if (still) {
+        const img = Object.assign(document.createElement('img'), { src: url, alt: ui('detail.figStillAlt', { title: t(e.title) }), width: 800, height: 600 });
+        still.prepend(img);
+        still.querySelector('[data-figur-caption]').textContent = ui('detail.figStill');
+        still.hidden = false;
+      }
+    });
+  }
+
   showDetail(e, show = true) {
     this.selectedId = e?.id ?? null;
     if (!e || !show) { stopReadAloud(); this.shown = null; delete this.detail.dataset.eventId; this.setDetailOpen(false); return; }
@@ -1924,6 +1974,7 @@ export class Panel {
     // En omritning för samma händelse (när detaljfilen har laddats) behåller öppna märkningar
     const same = this.detail.dataset.eventId === e.id;
     const keepChapterFocus = chapter && same && document.activeElement === this.detail.querySelector('h3');
+    const keepBookNav = chapter ? document.activeElement?.closest?.('[data-book-nav]')?.dataset.bookNav : null; // Föregående, Spela och Nästa i kortet behåller tangentbordsfokus när kortet ritas om
     const keepOpen = same ? [...this.detail.querySelectorAll('details.tag-mark[open]')].map(d => d.dataset.tag) : [];
     const keepNames = same ? [...this.detail.querySelectorAll('[data-name][open]')].map(d => d.dataset.name) : []; // Namnspåret (#558)
     const focusName = same ? document.activeElement?.closest?.('[data-name]')?.dataset.name : undefined;
@@ -1958,11 +2009,17 @@ export class Panel {
     const turning = loading ? '' : turningPointHtml(e, this.srcById, pending, !!this.youngReaders?.());
     this.detail.innerHTML = `
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
+      ${e.figure ? figureTop(e, this.srcById, evidence.marker('image')) : ''}
       ${chapter ? `<div class="theme-book-chapter"><span data-book-chapter>${esc(chapterLabel)}</span><button type="button" class="link-btn" data-book-contents>${esc(ui('theme.book.contents'))}</button></div>` : ''}
-      <h3${chapter ? ' tabindex="-1"' : ''}${langAttr(e.title)}>${e.image ? '' : symbolMark(e)}${esc(t(e.title))}</h3>
+      ${chapter ? `<div class="theme-book-nav" role="group" aria-label="${esc(ui('theme.book.nav'))}">
+        <button type="button" class="chip-btn" data-book-nav="prev" aria-label="${esc(ui('theme.book.prevLabel'))}"${chapter.n <= 1 ? ' aria-disabled="true"' : ''}>${esc(ui('focus.prevShort'))}</button>
+        <button type="button" class="chip-btn focus-action" data-book-nav="play"></button>
+        <button type="button" class="chip-btn" data-book-nav="next" aria-label="${esc(ui('theme.book.nextLabel'))}"${chapter.n >= chapter.total ? ' aria-disabled="true"' : ''}>${esc(ui('focus.nextShort'))}</button>
+      </div>` : ''}
+      <h3${chapter ? ' tabindex="-1"' : ''}${langAttr(e.title)}>${e.image ? '' : symbolMark(e)}${e.figure ? `<span class="detail-figthumb" data-figur-thumb hidden></span>` : ''}${esc(t(e.title))}</h3>
       <p class="detail-year-note" data-year-note hidden></p>
       <div class="meta meta-when">${esc(formatEventTime(e))}${evidence.marker('date')}${mark}${ago ? ` · <span class="meta-ago">${esc(ago)}</span>` : ''}</div>
-      ${loading ? '' : `<button type="button" class="link-btn detail-source-row" data-source-row>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(reviewLabel(e.review, 'Händelsen'))}</button>`}
+      ${loading ? '' : `<button type="button" class="link-btn detail-source-row" data-source-row>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(eventReviewText(e))}</button>`}
       <div class="meta meta-where"><span class="meta-place">${esc(placeLine(placeText))}</span>${evidence.marker('location')} · ${esc(t(CAT[e.category]?.name))}</div>
       ${tagMarks(e, this.tags)}
       ${this.onShowPlace && !global ? `<button type="button" class="place-row" data-show-place aria-label="${esc(ui('detail.showPlaceLabel', { place: t(e.place) }))}"><span class="place-pin" aria-hidden="true"></span><span class="place-go">${esc(ui('detail.showPlace'))}</span></button>` : ''}
@@ -1975,8 +2032,9 @@ export class Panel {
         return moment || moon ? `<div class="detail-chips">${moment}${moon}</div>${moment ? momentHint(this.momentFor(e)) : ''}` : '';
       })()}
       <div class="detail-chips detail-routes" data-routes></div>
-      ${figure(e, this.srcById, evidence.marker('image'))}
+      ${e.figure ? '' : figure(e, this.srcById, evidence.marker('image'))}
       ${loading ? loadingHtml() : paras(summaryText, evidence.marker('summary'), langAttr(e.summary))}
+      ${loading ? '' : sourceLine(srcs)}
       ${loading ? '' : `<button type="button" class="chip-btn detail-speech" data-read-aloud data-speaking="false" hidden>${esc(ui('detail.readAloud'))}</button>`}
       ${loading ? '' : '<span class="detail-speech-status" data-read-aloud-status role="status" aria-live="polite"></span>'}
       ${loading ? '' : (this.humorFor?.(e) ?? '')}
@@ -1994,7 +2052,7 @@ export class Panel {
         `<li><button type="button" class="link-btn" data-goto="${esc(b.id)}">${esc(t(b.title))}</button> <span class="meta">${esc(formatEventTime(b))}</span></li>`).join('')}</ol></div>` : ''}
       ${empireList(e._empires ?? e._war?._empires)}
       ${(() => { const h = this.huntFor?.(e); return h ? `<button type="button" class="chip-btn hunt-add" data-hunt${h.disabled ? ' disabled' : ''}>${esc(h.label)}</button>` : ''; })()}
-      ${loading ? '' : `<details class="detail-about"${aboutOpen ? ' open' : ''}><summary>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(reviewLabel(e.review, 'Händelsen'))}</summary>
+      ${loading ? '' : `<details class="detail-about"${aboutOpen ? ' open' : ''}><summary>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(eventReviewText(e))}</summary>
         ${unc}
         ${placeLong ? `<p class="detail-place-full"><b>${esc(ui('place.label'))}:</b> ${esc(placeText)}</p>` : ''}
         ${ago ? `<p class="scale-note ago-explain" id="detail-ago-help">${esc(ui('detail.yearsAgo', { year: formatYear(agoYear), n: agoN }))}</p>` : ''}
@@ -2004,11 +2062,12 @@ export class Panel {
         ${evidence.sources || srcLine(srcs, pending)}
         ${pending ? '' : howWeKnowRow(srcs, e.review, sourcesDisagree(e), this.howTour?.())}
         <div class="detail-actions">
-          ${reviewRow(e.review, 'Händelsen')}
+          ${reviewRow(e.review, 'Händelsen', reviewDiffers(e))}
           ${loading ? '' : `<button type="button" class="link-btn" data-citation>${esc(ui('citation.copy'))}</button><span data-citation-status role="status" aria-live="polite"></span>`}
         </div>
       </details>`}
       ${this.onReport ? reportRow(reportBtn({ type: 'event', id: e.id, label: t(e.title) })) : ''}`;
+    if (e.figure) this.showFigureStill(e);
     // Källraden direkt under datumet (#5074, fas 2 nr 5): samma ord och samma status som raden Källor och osäkerhet längre ned, som öppnas och rullas fram (ingen DOM flyttas)
     this.detail.querySelector('[data-source-row]')?.addEventListener('click', () => {
       const about = this.detail.querySelector('details.detail-about');
@@ -2028,6 +2087,9 @@ export class Panel {
     syncPerspectives(this.detail, this.yearNow);
     refocusName();
     this.detail.querySelector('[data-book-contents]')?.addEventListener('click', () => chapter.contents());
+    // Kapitelkortet äger Föregående, Spela och Nästa (#5332): knapparna anropar Följ-fältets egna (dolda medan kortet står), så att det bara finns en uppspelning
+    for (const b of this.detail.querySelectorAll('[data-book-nav]')) b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') !== 'true') this.onBookNav?.(b.dataset.bookNav); });
+    this.syncBookNav();
     if (chapter && !same) say(`${chapterLabel}: ${t(e.title)}, ${formatEventTime(e)}`, 'faktaruta', { priority: 2, immediate: true });
     bindReadAloud(this.detail.querySelector('[data-read-aloud]'), this.detail.querySelector('[data-read-aloud-status]'), speechText);
     bindAudioClips(this.detail);
@@ -2076,6 +2138,7 @@ export class Panel {
       }
     });
     if (keepChapterFocus) this.detail.querySelector('h3')?.focus({ preventScroll: true });
+    if (keepBookNav) this.detail.querySelector(`[data-book-nav="${keepBookNav}"]`)?.focus({ preventScroll: true });
     this.bindReport(e.start);
     this.bindLinks();
     this.bindReviewInfo();

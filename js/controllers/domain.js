@@ -68,6 +68,19 @@ export function createDomain(app) {
     app.linkNotice?.showText(ui('layers.domainOff'));
   }, true);
 
+  // Escape lämnar jordens läge (#5346, ordningen kort, Följ, läge): först stängs det som ligger ovanpå (menyer och dialoger tar
+  // tangenten i fångstfasen, rutorna stoppar den själva), och en pågående tur avslutas av sig själv (js/ui/jordens-tur.js). Samma
+  // knapp som lägesväxlaren, så att adressen får sin post i historiken. Fokus går till Meny, där man gick in i läget.
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.defaultPrevented || !isGeologic()) return;
+    if (app.surfaces?.anyOpen() || document.querySelector('dialog[open], .geo-tour:not([hidden])')) return;
+    const human = document.querySelector('#mode-switch [data-domain="human"]');
+    if (!human) return;
+    e.preventDefault();
+    human.click();
+    ['more-toggle', 'btn-earth-history'].map(id => document.getElementById(id)).find(el => el?.getClientRects().length)?.focus({ preventScroll: true });
+  });
+
   store.subscribe(({ type }) => {
     if (type === 'domain') sync();
     else if (type === 'ma') app.registry.updateOne('grundkarta', state); // jordens tid flyttas: bara grundkartan kan ändras (#51)

@@ -765,6 +765,8 @@ let sourcesPromise = null;
 export const sourcesReady = () => !!DATA?.sourcesLoaded;
 export function loadSources() {
   sourcesPromise ??= getJSON('data/sources.json').then(doc => {
+    // Källtitlar som står på svenska i data/sources.json översätts i data/ui/ (nyckeln source.title.<id>, #5283): datamodellen är oförändrad
+    for (const src of doc.sources) if (hasUi(`source.title.${src.id}`)) src.title = ui(`source.title.${src.id}`);
     DATA.sources.push(...doc.sources);
     Object.assign(DATA.srcById, Object.fromEntries(doc.sources.map(s => [s.id, s])));
     DATA.sourcesLoaded = true;

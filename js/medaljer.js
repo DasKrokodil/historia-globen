@@ -2,7 +2,7 @@
 // globen, med en tråd ned till platsen. Kortet krymper till tidsstaplarna, och stegknapparna göms. Ingen ny data och ingen ny text.
 // Spela stannar vid varje nytt kort. Utan provläget hämtas inte ens modulen. Medaljer och trådar är HTML ovanpå klotet, som etiketterna; klotet ritas som förut.
 import { latLonToVec3 } from './globe.js';
-import { t, formatYear, CAT, CAT_ICON } from './model.js';
+import { t, formatEventTime, CAT, CAT_ICON } from './model.js';
 import { ui } from './i18n.js';
 
 const reducerad = matchMedia('(prefers-reduced-motion: reduce)');
@@ -50,7 +50,7 @@ export function createMedaljer(app) {
     const namn = document.createElement('span');
     namn.className = 'prova-medalj-namn'; namn.textContent = t(e.title);
     const ar = document.createElement('b');
-    ar.textContent = formatYear(e.start);
+    ar.textContent = formatEventTime(e);
     knapp.append(bild, ar, namn);
     // En illustration är alltid märkt (bildreglerna, #129)
     const marke = e.image?.placeholder ? ui('image.placeholder') : e.image?.kind === 'illustration' ? ui('ff.illustration') : '';
@@ -81,7 +81,8 @@ export function createMedaljer(app) {
     }
   }
 
-  const MEDALJ_MAX_LAT = 42;
+  // Mobil: högst 55° (var 42°, C1). Vid 42° låg Wrangelön (71° N) på klotets kant och mammutmedaljens tråd slutade där; vid 55° ligger den cirka 0,77 klotradier från mitten (#5284, punkt 3).
+  const MEDALJ_MAX_LAT = 55;
 
   /** Vänder globen så att kortets platser syns: mitt emellan dem, annars mot den första. Svarar med mittens longitud. */
   function vand(evs) {
@@ -93,6 +94,29 @@ export function createMedaljer(app) {
     globe.flyTo(window.matchMedia('(max-width: 760px)').matches ? Math.min(lat, MEDALJ_MAX_LAT) : lat, lon, lugn() ? 1 : 1100);
     return lon;
   }
+
+  /**
+   * Datorn (#5284, punkt 3): medaljraden ligger fast i bild, och med klotets mitt på skärmens mitt hamnar mammutmedaljen på klotets kant. Klotet lyfts så
+   * många pixlar att båda medaljerna ligger helt inom skivan (med 8 px marginal). Smal skärm har eget lyft (arket); 0 när medaljerna inte visas.
+   */
+  function lyft() {
+    if (lager.hidden || app.narrow.matches) return 0;
+    const bilder = [...rad.querySelectorAll('.prova-medalj-bild')].map(b => b.getBoundingClientRect()).filter(r => r.width > 0);
+    const cv = globe.canvas, cam = globe.camera;
+    if (!bilder.length || !cv.clientHeight || !(cam.position.z > 1)) return 0;
+    const hojd = cv.clientHeight, top = cv.getBoundingClientRect().top;
+    const R = (hojd / 2) * Math.tan(Math.asin(1 / cam.position.z)) / Math.tan(cam.fov * Math.PI / 360);
+    const cx = cv.getBoundingClientRect().left + cv.clientWidth / 2, cy = globe.centerY() + top;
+    let behov = 0;
+    for (const r of bilder) {
+      const rm = r.width / 2, dx = r.left + rm - cx, my = r.top + rm;
+      const ryms = R - rm - 8;
+      if (ryms <= Math.abs(dx)) continue; // medaljen ryms inte ens mitt över klotet: lyft hjälper inte
+      behov = Math.max(behov, cy - (my + Math.sqrt(ryms * ryms - dx * dx)));
+    }
+    return Math.round(Math.min(Math.max(0, behov), hojd * 0.15));
+  }
+  app.medaljLyft = lyft;
 
   /** Körs när kortet har ritats eller bytt läge: medaljerna följer det kort som syns. */
   function folj() {
@@ -116,6 +140,7 @@ export function createMedaljer(app) {
     }
     globe.invalidate();
     requestAnimationFrame(rita);
+    app.relift?.();
   }
 
   // Spela stannar vid varje nytt medaljkort och väntar på Fortsätt, utan nedräkning, också när kortet är ihopfällt i mobilen

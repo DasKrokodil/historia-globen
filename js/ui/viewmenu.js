@@ -32,7 +32,7 @@ export class ViewMenu {
     });
     // Escape stänger menyn centralt (stängregistret i js/main.js, #3495)
     // När en panel (Lager, Sök, Hjälp …) stängs går fokus tillbaka till sin knapp. Ligger knappen i den stängda menyn syns den inte, och då får Meny fokus i stället (#530).
-    for (const b of menu.querySelectorAll('.menu-group-body button, .menu-group-body a, #btn-restart')) {
+    for (const b of menu.querySelectorAll('.menu-top button, .menu-group-body button, .menu-group-body a, #btn-restart')) {
       const own = b.focus.bind(b);
       b.focus = opts => (!this.isOpen ? toggle.focus(opts) : own(opts));
     }
@@ -98,11 +98,15 @@ export class ViewMenu {
     this.root.classList.toggle('more-open', open);
     this.toggle.setAttribute('aria-expanded', String(open));
     if (opening) { this.menu.scrollTop = 0; this.sync(); this.ask(false); } // öppnas alltid överst och med hopfällda grupper (#4203, TG-09): den förra rullningen ska inte dölja början
-    if (!open) this.ask(false);
+    if (!open) {
+      this.ask(false);
+      // Ett val i menyn stänger den medan fokus ligger kvar på knappen som göms: fokus går till Meny i stället för att hamna på body (#5283)
+      if (this.menu.contains(document.activeElement)) this.toggle.focus({ preventScroll: true });
+    }
     this.updateScrollCue();
     if (open) {
       this.onOpen(); // stänger andra menyer och popovers (Hoppa till år) också med tangentbord (#3533)
-      [...this.menu.querySelectorAll('.menu-group-btn, .menu-group-body button, .menu-group-body a')].find(el => el.getClientRects().length)?.focus({ preventScroll: true });
+      [...this.menu.querySelectorAll('.menu-top button, .menu-group-btn, .menu-group-body button, .menu-group-body a')].find(el => el.getClientRects().length)?.focus({ preventScroll: true });
     }
   }
 }

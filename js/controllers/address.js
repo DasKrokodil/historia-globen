@@ -25,6 +25,7 @@
 //   förlorad. Vilka lägen som får börja står i lägeskontraktet (MODE_RULES i js/state.js).
 
 import { toJSON, geologicAllowed } from '../state.js';
+import { FIRST } from './back.js';
 import { encodeHash, decodeHash, decodeProblems, decodeTour, decodeMission, decodeMode, decodeRole, decodeDuk, isNewStep, LESSON_MODE, DUK_VIEW } from '../url-state.js';
 import { ui } from '../i18n.js';
 import { t, formatYear, formatMa } from '../model.js';
@@ -213,8 +214,35 @@ export function createAddress(app) {
     // Vänta tills vyn står still, utom när ett läge eller turens steg har bytts: det skrivs direkt (#882, #893)
     if (!force && !newTour && !timeline.playing && hash !== seenHash) { seenHash = hash; return; }
     const url = `${location.pathname}${search()}${hash}`;
-    if (newTour || push || isNewStep(written, cur, { playing: timeline.playing })) history.pushState(null, '', url);
+    const step = newTour || push || isNewStep(written, cur, { playing: timeline.playing });
+    const overCard = step && app.back?.cardOnTop(); // ett öppet korts markering ersätts av vyn, så att den inte blir liggande mitt i historiken (#5346)
+    if (overCard) { history.replaceState(null, '', url); app.back.release(); }
+    else if (step) history.pushState(null, '', url);
     else history.replaceState(history.state, '', url); // history.state kvar: Tillbaka-markeringen (js/controllers/back.js) skrivs inte över
+    written = cur; writtenHash = seenHash = hash;
+    if (overCard) app.back.sync();
+  }
+
+  /** Samma vy? Kameran räknas inte, och lagren bara när adressen har dem (en handskriven länk står kvar kort, utan l=). */
+  function sameView(shown, address) {
+    const a = new URLSearchParams(shown.slice(1)), b = new URLSearchParams(address.slice(1));
+    for (const p of [a, b]) p.delete('c');
+    if (!b.has('l')) a.delete('l');
+    a.sort(); b.sort();
+    return a.toString() === b.toString();
+  }
+
+  /**
+   * Tillbaka har stängt ett kort (#5346): vyn står kvar. Visar posten vi landade på något annat läggs vyn överst igen, så att nästa Tillbaka går
+   * till den föregående. Skiljer bara kameran ersätts posten, annars skulle nästa Tillbaka se ut att inte göra något.
+   */
+  function keepView() {
+    const cur = current(), hash = hashOf(cur, position());
+    if (hash !== location.hash) {
+      const url = `${location.pathname}${search()}${hash}`;
+      if (sameView(hash, location.hash)) history.replaceState(null, '', url);
+      else history.pushState(null, '', url);
+    }
     written = cur; writtenHash = seenHash = hash;
   }
 
@@ -243,7 +271,9 @@ export function createAddress(app) {
       }
       if (app.tour?.active) app.tour.end(); // tar lektionsläget med sig (js/ui/tour.js)
       followMission();
-      const t = decodeHash(location.hash, { geologic: geologicAllowed() });
+      let t = decodeHash(location.hash, { geologic: geologicAllowed() });
+      // En vy utan k= har alla kategorier: utan det här stod förra ämnet kvar på knappen efter Tillbaka (#5346)
+      if (t?.layers && !t.filters && t.domain !== 'geologic') t = { ...t, filters: allCategories };
       if (t) apply(t).then(more => { if (more) announce(location.hash, location.search, [...found, ...more]); });
       else { done = ++version; settle(); announce(location.hash, location.search, found); }
     });
@@ -269,7 +299,8 @@ export function createAddress(app) {
     if (missionId && !hunting && app.hunt?.missions && !app.hunt.missions.some(m => m.id === missionId)) found.push({ kind: 'mission', why: 'missing', value: missionId }); // uppdraget i länken finns inte (#5108, F-39)
     // Startläget får också en adress, så att Bakåt efter första steget kommer tillbaka hit
     settle();
-    history.replaceState(null, '', `${location.pathname}${search()}${writtenHash}`);
+    history.replaceState({ [FIRST]: 1 }, '', `${location.pathname}${search()}${writtenHash}`); // sidans första post (js/controllers/back.js)
+    app.back?.release(); // skrevs en markering över (ett kort som öppnades av länken) läggs en ny vid nästa sync
     legacyCameraInSearch = false; // ?c= är nu borta ur adressen (#1141): flaggan hör till första läsningen och nollställs här, inte i settle(), som apply() anropar före den här raden
     // Raden om en trasig länk visas sist, så att ingenting som startade i länken stänger den. En tur i länken läser inte resten
     if (read && !touring) announce(hash, query, found);
@@ -298,7 +329,7 @@ export function createAddress(app) {
   /** Länken till vyn nu och raden om vart den leder, för QR-rutan i lektionsläget (#4185). Skriver länken i adressen, som Dela. */
   function describe() {
     const url = link();
-    history.replaceState(null, '', `${location.pathname}${search()}${hashOf(current(), position())}`); // adressraden behåller ?prova=
+    history.replaceState(history.state, '', `${location.pathname}${search()}${hashOf(current(), position())}`); // adressraden behåller ?prova=, posten sitt tillstånd
     settle();
     return { url, opens: opens() };
   }
@@ -328,5 +359,16 @@ export function createAddress(app) {
    */
   function flush({ push = false } = {}) { write(true, push); }
 
-  return { start, link, share, describe, flush };
+  /**
+   * Startvyn flyttades av koden efter att adressen skrevs (hemvyn sätter året och platsen, #5273): ersätt startposten med vyn som
+   * står nu, i stället för att låta nästa skrivning lägga till en post. Annars gick första Tillbaka till ett fantomår (standardvyn).
+   * Gör ingenting medan en annan inställning pågår, och efter att besökaren själv har lagt till en post (då är startposten redan hanterad).
+   */
+  function rebase() {
+    if (done !== version || !written) return;
+    settle();
+    history.replaceState(history.state, '', `${location.pathname}${search()}${writtenHash}`);
+  }
+
+  return { start, link, share, describe, flush, rebase, keepView };
 }

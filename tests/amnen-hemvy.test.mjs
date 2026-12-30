@@ -140,3 +140,18 @@ test('Spela ämne, Från början: från -Infinity ligger ämnets tidigaste händ
   assert.equal(plan.steg[0].start, tidigast);
   assert.equal(A.framsteg(A.nySpelning(plan)).m, plan.steg.length);
 });
+
+test('Spela ämne, steg för hand (#5348): Föregående och Nästa står stilla, ändrar inget före första steget och slutar med "Slut på ämnet"', () => {
+  const plan = A.spelaPlan(events, amnen, 'krig', 1000, { max: 4 });
+  let s = A.starta(A.nySpelning(plan));
+  assert.equal(A.steg(s, -1), s, 'före första steget ändras inget');
+  s = A.steg(s, 1);
+  assert.deepEqual([s.i, s.spelar, s.klar], [1, false, false], 'Nästa pausar och går ett steg');
+  s = A.steg(s, -1);
+  assert.deepEqual([s.i, s.spelar], [0, false]);
+  while (!s.klar) s = A.steg(s, 1);
+  assert.deepEqual(A.framsteg(s), { n: 4, m: 4, slut: true });
+  assert.equal(A.steg(s, 1), s, 'efter slutet händer inget mer framåt');
+  const tillbaka = A.steg(s, -1);
+  assert.deepEqual([tillbaka.i, tillbaka.klar], [3, false], 'Föregående ur slutet går till sista steget');
+});
