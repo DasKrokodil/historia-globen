@@ -52,6 +52,8 @@
 //           eller en plats: { label: text per språk, lat?, lon?, approx? }. Utan lat och lon står markören på kamerans mitt (camera).
 //           approx: true ritar ringen streckad ("ungefärlig plats"), för något som är långt eller som markören bara pekar ut en punkt på
 //   line    valfritt (#1785): linjer på kartan i stegets stil, som en mur: { file: data/turer/linjer/<namn>.json, label: text per språk, namnet som ritas under linjens mittersta punkt, source: id i data/sources.json }. Filen har lines (lista av linjer med [lon, lat]) och source.
+//   figur   valfritt (#5485, beslut 2026-12-30): id för ett väsen i data/prova-vasen.json vars 3D-figur står vid stegets markör medan steget
+//           visas (js/vasen.js). Kräver mark, så att figuren aldrig står på en påhittad plats. Aldrig för en levande religion.
 //   task    valfritt (#2625, beslut 2026-12-11): en uppgift som barnet gör innan turen går vidare (resespelet). { kind, prompt, hint?, choices?, correct?, explain? }
 //           kind    goToYear (tryck på biljettens år; målet är stegets at), openEvent (öppna händelsen; målet är stegets open) eller answerFromChoices
 //           prompt  uppmaningen, text på alla fem språk, du-form
@@ -149,6 +151,10 @@ export function tourProblems(tour, known = {}) {
       if (s.open != null) say(`${where}: ett steg öppnar antingen en händelse (open) eller en plats (place), inte båda.`);
     }
     if (s.mark != null) markProblems(s.mark).forEach(msg => say(`${where}: ${msg}`));
+    if (s.figur != null) {
+      if (typeof s.figur !== 'string' || !ID.test(s.figur)) say(`${where}: figur ska vara id för ett väsen.`);
+      if (s.mark == null) say(`${where}: figur kräver mark (platsen där figuren står).`);
+    }
     if (s.line != null) lineProblems(s.line, known).forEach(msg => say(`${where}: ${msg}`));
     if (s.image != null) imageProblems(s.image, known).forEach(msg => say(`${where}: ${msg}`));
     if (isText(s.text)) partsProblems(s).forEach(msg => say(`${where}: ${msg}`));

@@ -5693,6 +5693,59 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Figurer i turer (#5485): Herakles och Tor står vid turstegets plats, märkta som tolkning, och döljs i steg utan figur', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      const ladda = async (tur, steg) => {
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}?lang=sv#t=${tur}&s=${steg}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      };
+      const figur = id => tp.waitForFunction(v => (document.getElementById('globe-canvas').dataset.turfigur ?? '') === v, id, { timeout: T.load });
+      const note = tp.locator('#tour-card .tour-figurnot');
+      // Figuren ryms i skärmen: under raden överst, ovanför tidsraden med Spela och utanför turkortet (i smal skärm ovanför det)
+      const fri = () => tp.waitForFunction(() => {
+        const [x0, y0, x1, y1] = document.getElementById('globe-canvas').dataset.turruta.split(',').map(Number);
+        const r = s => document.querySelector(s).getBoundingClientRect(), kort = r('#tour-card'), tid = r('footer.timebar'), topp = r('.top-actions');
+        const utanforKortet = innerWidth <= 760 ? y1 <= kort.top + 1 : x0 >= kort.right || x1 <= kort.left;
+        return x0 >= 0 && x1 <= innerWidth && y0 >= topp.top && y1 > topp.bottom && y1 <= tid.top && utanforKortet && document.documentElement.scrollWidth <= innerWidth;
+      }, null, { timeout: T.step }).catch(async () => { throw new Error(`figuren täcks eller är utanför: ${await tp.evaluate(() => document.getElementById('globe-canvas').dataset.turruta)}`); });
+
+      await ladda('herakles-tolv-arbeten', 'nemea');
+      await figur('herakles');
+      await fri();
+      if (!await note.isVisible() || !/tolkning/.test(await note.innerText())) throw new Error('raden om tolkningen syns inte');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-tur-figur-nemea.png`) });
+      // Knappen öppnar samma kort som Väsen, med anteckningen och källorna. Visa på globen finns inte där: figuren står vid stegets plats
+      await note.locator('button').click();
+      const d = tp.locator('#prova-vasen');
+      await d.locator('h3').waitFor({ timeout: T.step });
+      if (!/Figuren är en tolkning/.test(await d.innerText()) || !await d.locator('.prova-myt-kallor a').count() || await d.locator('[data-glob]').count()) throw new Error('kortet om figuren är fel');
+      await tp.keyboard.press('Escape');
+      await d.waitFor({ state: 'hidden', timeout: T.step });
+      if (!await tp.locator('#tour-card').isVisible()) throw new Error('turkortet försvann');
+      // Sista steget handlar om i dag och har ingen figur
+      await ladda('herakles-tolv-arbeten', 'olympia');
+      await figur('herakles');
+      await tp.locator('#tour-next').click();
+      await figur('');
+      await note.waitFor({ state: 'hidden', timeout: T.step });
+
+      await ladda('tor-och-ragnarok', 'altuna');
+      await figur('tor');
+      await fri();
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-tur-figur-altuna.png`) });
+      await ladda('tor-och-ragnarok', 'andreas');
+      await figur('tor');
+      await tp.locator('#tour-next').click();
+      await figur('');
+      await ladda('tor-och-ragnarok', 'altuna');
+      await figur('tor');
+      await tp.locator('#tour-end').click();
+      await figur('');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Språkens historia (#4725): öppnas i Lager, fyra lägen på ett mörkt klot, kort med källa, fokus tillbaka, utan sidledsrullning', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
