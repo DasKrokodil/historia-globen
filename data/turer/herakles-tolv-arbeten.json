@@ -1,0 +1,810 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "herakles-tolv-arbeten",
+  "group": "tid",
+  "title": {
+    "sv": "Herakles tolv arbeten",
+    "en": "The twelve labours of Heracles",
+    "de": "Die zwölf Arbeiten des Herakles",
+    "es": "Los doce trabajos de Heracles",
+    "fr": "Les douze travaux d’Héraclès"
+  },
+  "summary": {
+    "sv": "Följ hjälten Herakles i grekisk mytologi, från lejonet i Nemea till dödsrikets hund, på de verkliga platser som berättelsen nämner.",
+    "en": "Follow the hero Heracles through Greek mythology, from the lion of Nemea to the hound of Hades, at the real places named in the story.",
+    "de": "Folgen Sie dem Helden Herakles durch die griechische Mythologie, vom Löwen von Nemea bis zum Hund der Unterwelt, an den wirklichen Orten, die die Erzählung nennt.",
+    "es": "Siga al héroe Heracles por la mitología griega, desde el león de Nemea hasta el perro del inframundo, en los lugares reales que nombra el relato.",
+    "fr": "Suivez le héros Héraclès dans la mythologie grecque, du lion de Némée au chien des Enfers, dans les lieux réels que nomme le récit."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Omkring 465 f.Kr. höggs Herakles tolv arbeten i marmor till Zeustemplet i Olympia.",
+        "en": "Around 465 BC the twelve labours of Heracles were carved in marble for the temple of Zeus at Olympia.",
+        "de": "Um 465 v. Chr. wurden die zwölf Arbeiten des Herakles für den Zeustempel in Olympia in Marmor gehauen.",
+        "es": "Hacia el 465 a. C. los doce trabajos de Heracles se esculpieron en mármol para el templo de Zeus en Olimpia.",
+        "fr": "Vers 465 av. J.-C., les douze travaux d’Héraclès furent sculptés dans le marbre pour le temple de Zeus à Olympie."
+      },
+      "sources": [
+        "lex-herakles"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Många platser i myten är verkliga, som Nemea och Abdera. Det betyder inte att berättelsen har hänt.",
+        "en": "Many places in the myth are real, such as Nemea and Abdera. That does not mean the story happened.",
+        "de": "Viele Orte des Mythos sind wirklich, etwa Nemea und Abdera. Das heißt nicht, dass die Geschichte geschehen ist.",
+        "es": "Muchos lugares del mito son reales, como Nemea y Abdera. Eso no significa que la historia ocurriera.",
+        "fr": "De nombreux lieux du mythe sont réels, comme Némée et Abdère. Cela ne veut pas dire que l’histoire a eu lieu."
+      },
+      "sources": [
+        "theoi-apollodoros-2",
+        "wp-nemea",
+        "wp-abdera-thrace"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "De antika källorna är oense om i vilken ordning arbetena kom.",
+        "en": "The ancient sources disagree about the order of the labours.",
+        "de": "Die antiken Quellen sind uneins über die Reihenfolge der Arbeiten.",
+        "es": "Las fuentes antiguas no coinciden en el orden de los trabajos.",
+        "fr": "Les sources antiques ne s’accordent pas sur l’ordre des travaux."
+      },
+      "sources": [
+        "lex-herakles",
+        "theoi-diodoros-4",
+        "theoi-apollodoros-2"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Exakt var staden Themiskyra låg vet vi inte.",
+        "en": "We do not know exactly where the town of Themiscyra lay.",
+        "de": "Wo genau die Stadt Themiskyra lag, wissen wir nicht.",
+        "es": "No sabemos dónde estaba exactamente la ciudad de Temiscira.",
+        "fr": "Nous ne savons pas où se trouvait exactement la ville de Thémiscyre."
+      },
+      "sources": [
+        "wp-themiscyra"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "tiryns",
+      "at": -464,
+      "camera": {
+        "lat": 37.59944,
+        "lon": 22.8,
+        "zoom": 3.2
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Herakles och kungen i Tiryns",
+        "en": "Heracles and the king at Tiryns",
+        "de": "Herakles und der König in Tiryns",
+        "es": "Heracles y el rey en Tirinto",
+        "fr": "Héraclès et le roi à Tirynthe"
+      },
+      "text": {
+        "sv": "Enligt grekisk mytologi var Herakles son till guden Zeus och människan Alkmene. Zeus hustru Hera hatade honom och gjorde honom galen, så att han dödade sina egna barn. Oraklet i Delfi sände honom till Tiryns för att tjäna kung Eurystheus i tolv år. Vi följer Apollodoros, en samling myter från 000- eller 100-talet e.Kr. Myten har inget årtal. Globen står därför stilla omkring 465 f.Kr., när arbetena höggs i marmor i Olympia.",
+        "en": "In Greek mythology Heracles was the son of the god Zeus and the mortal woman Alcmene. Zeus’s wife Hera hated him and drove him mad, so that he killed his own children. The oracle at Delphi sent him to Tiryns to serve King Eurystheus for twelve years. We follow Apollodorus, a collection of myths from the 1st or 2nd century AD. The myth has no date. The globe therefore stays at about 465 BC, when the labours were carved in marble at Olympia.",
+        "de": "In der griechischen Mythologie war Herakles der Sohn des Gottes Zeus und der sterblichen Alkmene. Zeus’ Gattin Hera hasste ihn und schlug ihn mit Wahnsinn, sodass er seine eigenen Kinder tötete. Das Orakel von Delphi schickte ihn nach Tiryns, wo er König Eurystheus zwölf Jahre lang dienen sollte. Wir folgen Apollodor, einer Mythensammlung aus dem 1. oder 2. Jahrhundert n. Chr. Der Mythos hat keine Jahreszahl. Der Globus bleibt deshalb bei etwa 465 v. Chr. stehen, als die Arbeiten in Olympia in Marmor gehauen wurden.",
+        "es": "En la mitología griega, Heracles era hijo del dios Zeus y de la mortal Alcmena. Hera, esposa de Zeus, lo odiaba y lo volvió loco, de modo que mató a sus propios hijos. El oráculo de Delfos lo envió a Tirinto para servir al rey Euristeo durante doce años. Seguimos a Apolodoro, una recopilación de mitos del siglo I o II d. C. El mito no tiene fecha. Por eso el globo se detiene hacia el 465 a. C., cuando los trabajos se esculpieron en mármol en Olimpia.",
+        "fr": "Dans la mythologie grecque, Héraclès était le fils du dieu Zeus et de la mortelle Alcmène. Héra, l’épouse de Zeus, le haïssait et le rendit fou, si bien qu’il tua ses propres enfants. L’oracle de Delphes l’envoya à Tirynthe servir le roi Eurysthée pendant douze ans. Nous suivons Apollodore, un recueil de mythes du Ier ou du IIe siècle apr. J.-C. Le mythe n’a pas de date. Le globe s’arrête donc vers 465 av. J.-C., quand les travaux furent sculptés dans le marbre à Olympie."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Tiryns",
+          "en": "Tiryns",
+          "de": "Tiryns",
+          "es": "Tirinto",
+          "fr": "Tirynthe"
+        },
+        "lat": 37.59944,
+        "lon": 22.8
+      },
+      "sources": [
+        "theoi-apollodoros-2",
+        "snl-herakles",
+        "wp-bibliotheca-apollodorus",
+        "lex-herakles",
+        "wp-tiryns"
+      ]
+    },
+    {
+      "id": "nemea",
+      "at": -464,
+      "camera": {
+        "lat": 37.80889,
+        "lon": 22.71028,
+        "zoom": 3.2
+      },
+      "chapter": {
+        "sv": "Sex arbeten på Peloponnesos",
+        "en": "Six labours in the Peloponnese",
+        "de": "Sechs Arbeiten auf der Peloponnes",
+        "es": "Seis trabajos en el Peloponeso",
+        "fr": "Six travaux dans le Péloponnèse"
+      },
+      "title": {
+        "sv": "1. Lejonet i Nemea",
+        "en": "1. The lion of Nemea",
+        "de": "1. Der Löwe von Nemea",
+        "es": "1. El león de Nemea",
+        "fr": "1. Le lion de Némée"
+      },
+      "text": {
+        "sv": "Det första uppdraget var att hämta skinnet från ett lejon som inga vapen bet på. När pilarna inte hjälpte jagade Herakles in djuret i en grotta med två öppningar, stängde den ena och gick in genom den andra. Där ströp han lejonet med armarna. Kungen blev så rädd när han såg bytet att Herakles aldrig mer fick gå in i staden. Nemea är en verklig plats: här fanns en helgedom för Zeus, och här hölls de nemeiska spelen.",
+        "en": "The first task was to bring back the skin of a lion that no weapon could wound. When his arrows failed, Heracles drove the beast into a cave with two mouths, blocked one of them and went in through the other. There he strangled the lion with his arms. The king was so frightened by the sight that Heracles was never again allowed into the city. Nemea is a real place: it had a sanctuary of Zeus, and the Nemean Games were held here.",
+        "de": "Der erste Auftrag war, das Fell eines Löwen zu holen, den keine Waffe verletzen konnte. Als die Pfeile nichts ausrichteten, trieb Herakles das Tier in eine Höhle mit zwei Eingängen, verschloss den einen und ging durch den anderen hinein. Dort erwürgte er den Löwen mit den Armen. Der König erschrak so sehr, dass Herakles die Stadt nie wieder betreten durfte. Nemea ist ein wirklicher Ort: Hier lag ein Heiligtum des Zeus, und hier fanden die Nemeischen Spiele statt.",
+        "es": "El primer encargo fue traer la piel de un león al que ningún arma podía herir. Como las flechas no servían, Heracles acorraló a la fiera en una cueva con dos bocas, cerró una y entró por la otra. Allí estranguló al león con los brazos. El rey se asustó tanto al verlo que nunca más le permitió entrar en la ciudad. Nemea es un lugar real: aquí había un santuario de Zeus y se celebraban los Juegos Nemeos.",
+        "fr": "La première tâche était de rapporter la peau d’un lion qu’aucune arme ne pouvait blesser. Comme ses flèches restaient sans effet, Héraclès poussa l’animal dans une grotte à deux entrées, boucha l’une et entra par l’autre. Là, il étrangla le lion de ses bras. Le roi fut si effrayé par ce spectacle qu’il lui interdit à jamais l’entrée de la ville. Némée est un lieu réel : il y avait ici un sanctuaire de Zeus, et on y célébrait les Jeux néméens."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Nemea",
+          "en": "Nemea",
+          "de": "Nemea",
+          "es": "Nemea",
+          "fr": "Némée"
+        },
+        "lat": 37.80889,
+        "lon": 22.71028
+      },
+      "sources": [
+        "theoi-apollodoros-2",
+        "wp-nemea"
+      ]
+    },
+    {
+      "id": "lerna",
+      "at": -464,
+      "camera": {
+        "lat": 37.55,
+        "lon": 22.71667,
+        "zoom": 3.2
+      },
+      "chapter": {
+        "sv": "Sex arbeten på Peloponnesos",
+        "en": "Six labours in the Peloponnese",
+        "de": "Sechs Arbeiten auf der Peloponnes",
+        "es": "Seis trabajos en el Peloponeso",
+        "fr": "Six travaux dans le Péloponnèse"
+      },
+      "title": {
+        "sv": "2. Hydran i Lerna",
+        "en": "2. The Hydra of Lerna",
+        "de": "2. Die Hydra von Lerna",
+        "es": "2. La Hidra de Lerna",
+        "fr": "2. L’Hydre de Lerne"
+      },
+      "text": {
+        "sv": "I träsket vid Lerna levde Hydran, ett vidunder med nio huvuden. För varje huvud som Herakles krossade växte två nya ut, och det mittersta var odödligt. Iolaos kom till hjälp och brände halsarna, så att inget mer växte. Det odödliga huvudet grävdes ned under en tung sten. Kungen ville inte räkna uppdraget, eftersom Herakles hade fått hjälp. Lerna låg verkligen vid en sjö med många källor. Sjön är borta i dag.",
+        "en": "In the swamp at Lerna lived the Hydra, a monster with nine heads. For every head Heracles smashed, two new ones grew, and the middle one was immortal. Iolaus came to his aid and burned the necks so that nothing more could grow. The immortal head was buried under a heavy rock. The king refused to count the task, because Heracles had been helped. Lerna really did lie by a lake with many springs. The lake is gone today.",
+        "de": "Im Sumpf von Lerna lebte die Hydra, ein Ungeheuer mit neun Köpfen. Für jeden Kopf, den Herakles zerschlug, wuchsen zwei neue nach, und der mittlere war unsterblich. Iolaos kam zu Hilfe und brannte die Hälse aus, damit nichts mehr nachwuchs. Der unsterbliche Kopf wurde unter einem schweren Felsen vergraben. Der König wollte die Aufgabe nicht gelten lassen, weil Herakles Hilfe gehabt hatte. Lerna lag wirklich an einem See mit vielen Quellen. Der See ist heute verschwunden.",
+        "es": "En el pantano de Lerna vivía la Hidra, un monstruo de nueve cabezas. Por cada cabeza que Heracles aplastaba crecían dos nuevas, y la del centro era inmortal. Yolao acudió en su ayuda y quemó los cuellos para que no brotara nada más. La cabeza inmortal quedó enterrada bajo una pesada roca. El rey no quiso contar la tarea, porque Heracles había recibido ayuda. Lerna estaba realmente junto a un lago con muchos manantiales. Hoy el lago ha desaparecido.",
+        "fr": "Dans le marais de Lerne vivait l’Hydre, un monstre à neuf têtes. Pour chaque tête qu’Héraclès écrasait, deux nouvelles repoussaient, et celle du milieu était immortelle. Iolaos vint à son secours et brûla les cous pour que rien ne repousse. La tête immortelle fut enterrée sous un lourd rocher. Le roi refusa de compter cette tâche, car Héraclès avait été aidé. Lerne se trouvait vraiment au bord d’un lac aux nombreuses sources. Le lac a disparu aujourd’hui."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Lerna",
+          "en": "Lerna",
+          "de": "Lerna",
+          "es": "Lerna",
+          "fr": "Lerne"
+        },
+        "lat": 37.55,
+        "lon": 22.71667
+      },
+      "sources": [
+        "theoi-apollodoros-2",
+        "wp-lerna"
+      ]
+    },
+    {
+      "id": "hinden",
+      "at": -464,
+      "camera": {
+        "lat": 37.6094,
+        "lon": 22.5646,
+        "zoom": 3.2
+      },
+      "chapter": {
+        "sv": "Sex arbeten på Peloponnesos",
+        "en": "Six labours in the Peloponnese",
+        "de": "Sechs Arbeiten auf der Peloponnes",
+        "es": "Seis trabajos en el Peloponeso",
+        "fr": "Six travaux dans le Péloponnèse"
+      },
+      "title": {
+        "sv": "3. Hinden med guldhorn",
+        "en": "3. The hind with golden horns",
+        "de": "3. Die Hirschkuh mit dem goldenen Geweih",
+        "es": "3. La cierva de los cuernos de oro",
+        "fr": "3. La biche aux cornes d’or"
+      },
+      "text": {
+        "sv": "Hinden hade horn av guld och var helig för gudinnan Artemis. Herakles ville varken döda eller skada den, så han följde den i ett helt år. Enligt Apollodoros fanns den vid Oinoe, flydde upp på berget Artemision och fångades vid floden Ladon. På vägen hem mötte han en arg Artemis, men han skyllde på kungen och fick behålla djuret. Källorna skiljer sig: andra låter jakten gälla berget Keryneia i Achaia.",
+        "en": "The hind had golden horns and was sacred to the goddess Artemis. Heracles wanted neither to kill nor to wound it, so he followed it for a whole year. According to Apollodorus it was found at Oenoe, fled up Mount Artemisius and was caught by the river Ladon. On the way home he met an angry Artemis, but he blamed the king and was allowed to keep the animal. The sources differ: others place the hunt at Mount Ceryneia in Achaea.",
+        "de": "Die Hirschkuh hatte ein goldenes Geweih und war der Göttin Artemis heilig. Herakles wollte sie weder töten noch verletzen und folgte ihr deshalb ein ganzes Jahr. Laut Apollodor hielt sie sich bei Oinoe auf, floh auf den Berg Artemision und wurde am Fluss Ladon gefangen. Auf dem Heimweg begegnete er der zornigen Artemis, doch er gab dem König die Schuld und durfte das Tier behalten. Die Quellen unterscheiden sich: Andere verlegen die Jagd zum Berg Keryneia in Achaia.",
+        "es": "La cierva tenía cuernos de oro y estaba consagrada a la diosa Artemisa. Heracles no quería matarla ni herirla, así que la siguió durante un año entero. Según Apolodoro, se hallaba en Énoe, huyó al monte Artemisio y fue capturada junto al río Ladón. De regreso se encontró con Artemisa, enfadada, pero él culpó al rey y pudo quedarse con el animal. Las fuentes difieren: otras sitúan la caza en el monte Cerinea, en Acaya.",
+        "fr": "La biche avait des cornes d’or et était consacrée à la déesse Artémis. Héraclès ne voulait ni la tuer ni la blesser, il la suivit donc une année entière. Selon Apollodore, elle se trouvait à Œnoé, s’enfuit sur le mont Artémision et fut capturée au bord du fleuve Ladon. Sur le chemin du retour, il croisa Artémis en colère, mais il rejeta la faute sur le roi et put garder l’animal. Les sources divergent : d’autres situent la chasse au mont Cérynie, en Achaïe."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Oinoe",
+          "en": "Oenoe",
+          "de": "Oinoe",
+          "es": "Énoe",
+          "fr": "Œnoé"
+        },
+        "lat": 37.6094,
+        "lon": 22.5646
+      },
+      "sources": [
+        "theoi-apollodoros-2",
+        "snl-herakles",
+        "lex-herakles",
+        "wp-ceryneian-hind",
+        "wp-oenoe-argolis"
+      ]
+    },
+    {
+      "id": "vildsvinet",
+      "at": -464,
+      "camera": {
+        "lat": 37.96667,
+        "lon": 21.83333,
+        "zoom": 3.2
+      },
+      "chapter": {
+        "sv": "Sex arbeten på Peloponnesos",
+        "en": "Six labours in the Peloponnese",
+        "de": "Sechs Arbeiten auf der Peloponnes",
+        "es": "Seis trabajos en el Peloponeso",
+        "fr": "Six travaux dans le Péloponnèse"
+      },
+      "title": {
+        "sv": "4. Vildsvinet på Erymanthos",
+        "en": "4. The boar of Erymanthus",
+        "de": "4. Der Eber vom Erymanthos",
+        "es": "4. El jabalí de Erimanto",
+        "fr": "4. Le sanglier d’Érymanthe"
+      },
+      "text": {
+        "sv": "Från berget Erymanthos kom ett vildsvin ned och härjade i trakten av Psofis. Det skulle fångas levande. Herakles skrämde upp det med höga rop, drev ut det i djup snö tills det var utmattat och bar hem det. I en annan antik version, hos Diodoros, blir kungen så rädd när han ser vildsvinet på Herakles axlar att han gömmer sig i ett kärl av brons.",
+        "en": "A boar came down from Mount Erymanthus and ravaged the country around Psophis. It was to be captured alive. Heracles startled it with loud shouts, drove it into deep snow until it was exhausted and carried it home. In another ancient version, by Diodorus, the king is so frightened at the sight of the boar on Heracles’ shoulders that he hides in a bronze vessel.",
+        "de": "Vom Berg Erymanthos kam ein Eber herab und verwüstete die Gegend um Psophis. Er sollte lebend gefangen werden. Herakles scheuchte ihn mit lauten Rufen auf, trieb ihn in tiefen Schnee, bis er erschöpft war, und trug ihn heim. In einer anderen antiken Fassung, bei Diodor, erschrickt der König beim Anblick des Ebers auf Herakles’ Schultern so sehr, dass er sich in einem Bronzegefäß versteckt.",
+        "es": "Un jabalí bajaba del monte Erimanto y asolaba la región de Psófide. Había que capturarlo vivo. Heracles lo espantó a gritos, lo empujó hacia la nieve profunda hasta agotarlo y se lo llevó. En otra versión antigua, la de Diodoro, el rey se asusta tanto al ver el jabalí sobre los hombros de Heracles que se esconde en una vasija de bronce.",
+        "fr": "Un sanglier descendait du mont Érymanthe et ravageait la région de Psophis. Il fallait le capturer vivant. Héraclès le débusqua à grands cris, le poussa dans la neige profonde jusqu’à l’épuisement et le rapporta. Dans une autre version antique, celle de Diodore, le roi est si effrayé en voyant le sanglier sur les épaules d’Héraclès qu’il se cache dans un vase de bronze."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Berget Erymanthos",
+          "en": "Mount Erymanthus",
+          "de": "Berg Erymanthos",
+          "es": "Monte Erimanto",
+          "fr": "Mont Érymanthe"
+        },
+        "lat": 37.96667,
+        "lon": 21.83333
+      },
+      "sources": [
+        "theoi-apollodoros-2",
+        "theoi-diodoros-4",
+        "wp-mount-erymanthos"
+      ]
+    },
+    {
+      "id": "stallet",
+      "at": -464,
+      "camera": {
+        "lat": 37.66667,
+        "lon": 21.5,
+        "zoom": 3.2
+      },
+      "chapter": {
+        "sv": "Sex arbeten på Peloponnesos",
+        "en": "Six labours in the Peloponnese",
+        "de": "Sechs Arbeiten auf der Peloponnes",
+        "es": "Seis trabajos en el Peloponeso",
+        "fr": "Six travaux dans le Péloponnèse"
+      },
+      "title": {
+        "sv": "5. Augeias stall i Elis",
+        "en": "5. The stables of Augeas in Elis",
+        "de": "5. Der Stall des Augias in Elis",
+        "es": "5. Los establos de Augías en Élide",
+        "fr": "5. Les écuries d’Augias en Élide"
+      },
+      "text": {
+        "sv": "Kung Augeias i Elis hade stora boskapshjordar, och Herakles skulle få bort all dynga på en enda dag. Han bröt hål i murens grund och ledde två floder, Alfeios och Peneios, rakt igenom gården. Men han hade krävt en tiondel av boskapen som lön. Därför ville Eurystheus inte räkna detta uppdrag heller. Floderna finns på riktigt. Var stallet skulle ha legat säger texten inte, så ringen visar bara landskapet Elis.",
+        "en": "King Augeas of Elis had great herds of cattle, and Heracles was to clear out all the dung in a single day. He broke a gap in the foundations and led two rivers, the Alpheus and the Peneus, straight through the yard. But he had asked for a tenth of the cattle as payment. For that reason Eurystheus would not count this task either. The rivers are real. The text does not say where the stables were, so the ring only shows the region of Elis.",
+        "de": "König Augias von Elis besaß große Rinderherden, und Herakles sollte den ganzen Mist an einem einzigen Tag fortschaffen. Er brach die Grundmauern auf und leitete zwei Flüsse, Alpheios und Peneios, mitten durch den Hof. Doch er hatte ein Zehntel der Rinder als Lohn verlangt. Deshalb ließ Eurystheus auch diese Aufgabe nicht gelten. Die Flüsse gibt es wirklich. Wo der Stall gelegen haben soll, sagt der Text nicht. Der Ring zeigt daher nur die Landschaft Elis.",
+        "es": "El rey Augías de Élide tenía grandes rebaños, y Heracles debía retirar todo el estiércol en un solo día. Abrió una brecha en los cimientos e hizo pasar dos ríos, el Alfeo y el Peneo, por medio del patio. Pero había pedido como pago una décima parte del ganado. Por eso Euristeo tampoco quiso contar esta tarea. Los ríos existen de verdad. El texto no dice dónde estaban los establos, así que el círculo solo señala la región de Élide.",
+        "fr": "Le roi Augias d’Élide possédait de grands troupeaux, et Héraclès devait enlever tout le fumier en une seule journée. Il ouvrit une brèche dans les fondations et fit passer deux fleuves, l’Alphée et le Pénée, à travers la cour. Mais il avait demandé un dixième du bétail en paiement. Eurysthée refusa donc de compter cette tâche aussi. Les fleuves existent vraiment. Le texte ne dit pas où se trouvaient les écuries : le cercle indique seulement la région d’Élide."
+      },
+      "question": {
+        "sv": "Varför tror du att två av uppdragen inte fick räknas?",
+        "en": "Why do you think two of the tasks were not allowed to count?",
+        "de": "Was meinen Sie: Warum durften zwei der Aufgaben nicht zählen?",
+        "es": "¿Por qué cree usted que dos de las tareas no contaron?",
+        "fr": "Pourquoi, selon vous, deux des tâches n’ont-elles pas été comptées ?"
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Elis",
+          "en": "Elis",
+          "de": "Elis",
+          "es": "Élide",
+          "fr": "Élide"
+        },
+        "lat": 37.66667,
+        "lon": 21.5,
+        "approx": true
+      },
+      "sources": [
+        "theoi-apollodoros-2",
+        "wp-elis-region",
+        "wp-ancient-elis"
+      ]
+    },
+    {
+      "id": "faglarna",
+      "at": -464,
+      "camera": {
+        "lat": 37.85111,
+        "lon": 22.46111,
+        "zoom": 3.2
+      },
+      "chapter": {
+        "sv": "Sex arbeten på Peloponnesos",
+        "en": "Six labours in the Peloponnese",
+        "de": "Sechs Arbeiten auf der Peloponnes",
+        "es": "Seis trabajos en el Peloponeso",
+        "fr": "Six travaux dans le Péloponnèse"
+      },
+      "title": {
+        "sv": "6. Fåglarna vid Stymfalos",
+        "en": "6. The birds of Stymphalus",
+        "de": "6. Die Vögel von Stymphalos",
+        "es": "6. Las aves de Estínfalo",
+        "fr": "6. Les oiseaux de Stymphale"
+      },
+      "text": {
+        "sv": "Oräkneligt många fåglar hade sökt skydd i skogen kring sjön vid Stymfalos. Herakles visste inte hur han skulle få ut dem. Då gav gudinnan Athena honom skallror av brons, som smidesguden Hefaistos hade gjort. Från ett berg ovanför sjön slog han dem mot varandra. Fåglarna tålde inte ljudet, flög upp, och då sköt han dem. Sjön finns kvar och är i dag en viktig rastplats för flyttfåglar.",
+        "en": "Countless birds had taken refuge in the woods around the lake at Stymphalus. Heracles did not know how to drive them out. Then the goddess Athena gave him bronze clappers made by the smith god Hephaestus. From a mountain above the lake he clashed them together. The birds could not bear the noise and flew up, and he shot them. The lake is still there and is today an important stopover for migratory birds.",
+        "de": "Unzählige Vögel hatten im Wald um den See von Stymphalos Zuflucht gesucht. Herakles wusste nicht, wie er sie hinaustreiben sollte. Da gab ihm die Göttin Athene Klappern aus Bronze, die der Schmiedegott Hephaistos gemacht hatte. Auf einem Berg über dem See schlug er sie gegeneinander. Die Vögel ertrugen den Lärm nicht und flogen auf, und er schoss sie ab. Den See gibt es noch, und er ist heute ein wichtiger Rastplatz für Zugvögel.",
+        "es": "Innumerables aves se habían refugiado en el bosque que rodeaba el lago de Estínfalo. Heracles no sabía cómo hacerlas salir. Entonces la diosa Atenea le dio unos crótalos de bronce hechos por Hefesto, el dios herrero. Desde un monte sobre el lago los hizo sonar. Las aves no soportaron el ruido y alzaron el vuelo, y él les disparó. El lago sigue existiendo y hoy es una parada importante para las aves migratorias.",
+        "fr": "D’innombrables oiseaux s’étaient réfugiés dans la forêt autour du lac de Stymphale. Héraclès ne savait comment les en faire sortir. La déesse Athéna lui donna alors des claquoirs de bronze fabriqués par Héphaïstos, le dieu forgeron. Du haut d’une montagne dominant le lac, il les fit retentir. Les oiseaux ne supportèrent pas le bruit et s’envolèrent, et il les abattit. Le lac existe toujours et constitue aujourd’hui une halte importante pour les oiseaux migrateurs."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Stymfaliska sjön",
+          "en": "Lake Stymphalia",
+          "de": "Stymphalischer See",
+          "es": "Lago Estínfalo",
+          "fr": "Lac Stymphale"
+        },
+        "lat": 37.85111,
+        "lon": 22.46111
+      },
+      "sources": [
+        "theoi-apollodoros-2",
+        "wp-lake-stymphalia"
+      ]
+    },
+    {
+      "id": "tjuren",
+      "at": -464,
+      "camera": {
+        "lat": 35.29806,
+        "lon": 25.16306,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Längre och längre bort",
+        "en": "Farther and farther away",
+        "de": "Immer weiter fort",
+        "es": "Cada vez más lejos",
+        "fr": "De plus en plus loin"
+      },
+      "title": {
+        "sv": "7. Tjuren på Kreta",
+        "en": "7. The bull of Crete",
+        "de": "7. Der Stier von Kreta",
+        "es": "7. El toro de Creta",
+        "fr": "7. Le taureau de Crète"
+      },
+      "text": {
+        "sv": "Nu gick färden över havet till kung Minos på Kreta. Herakles bad om hjälp, men Minos sade åt honom att fånga den vilda tjuren själv. Det gjorde han, visade den för Eurystheus och släppte den sedan fri. Tjuren sprang vidare genom Grekland ända till Marathon. Apollodoros nämner bara Kreta. Markören står i Knossos, för där placerar resenären Pausanias tjuren när han beskriver bilden i Olympia.",
+        "en": "Now the journey went across the sea to King Minos of Crete. Heracles asked for help, but Minos told him to catch the wild bull himself. He did so, showed it to Eurystheus and then set it free. The bull roamed on through Greece all the way to Marathon. Apollodorus only mentions Crete. The marker stands at Knossos, because that is where the traveller Pausanias places the bull when he describes the image at Olympia.",
+        "de": "Nun ging die Reise über das Meer zu König Minos auf Kreta. Herakles bat um Hilfe, doch Minos sagte, er solle den wilden Stier selbst fangen. Das tat er, zeigte ihn Eurystheus und ließ ihn dann frei. Der Stier lief weiter durch Griechenland bis nach Marathon. Apollodor nennt nur Kreta. Die Markierung steht in Knossos, weil der Reisende Pausanias den Stier dorthin versetzt, wenn er das Bild in Olympia beschreibt.",
+        "es": "El viaje siguió por mar hasta el rey Minos, en Creta. Heracles pidió ayuda, pero Minos le dijo que capturara él mismo al toro salvaje. Así lo hizo, se lo mostró a Euristeo y luego lo dejó libre. El toro siguió errando por Grecia hasta Maratón. Apolodoro solo menciona Creta. El marcador está en Cnosos porque allí sitúa al toro el viajero Pausanias cuando describe la imagen de Olimpia.",
+        "fr": "Le voyage se poursuivit par la mer, chez le roi Minos, en Crète. Héraclès demanda de l’aide, mais Minos lui dit d’attraper lui-même le taureau sauvage. Il le fit, le montra à Eurysthée, puis le relâcha. Le taureau erra ensuite à travers la Grèce jusqu’à Marathon. Apollodore ne mentionne que la Crète. Le repère se trouve à Cnossos, car c’est là que le voyageur Pausanias situe le taureau lorsqu’il décrit l’image d’Olympie."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Knossos",
+          "en": "Knossos",
+          "de": "Knossos",
+          "es": "Cnosos",
+          "fr": "Cnossos"
+        },
+        "lat": 35.29806,
+        "lon": 25.16306
+      },
+      "sources": [
+        "theoi-apollodoros-2",
+        "theoi-pausanias-5",
+        "wp-knossos"
+      ]
+    },
+    {
+      "id": "hastarna",
+      "at": -464,
+      "camera": {
+        "lat": 40.93333,
+        "lon": 24.96667,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Längre och längre bort",
+        "en": "Farther and farther away",
+        "de": "Immer weiter fort",
+        "es": "Cada vez más lejos",
+        "fr": "De plus en plus loin"
+      },
+      "title": {
+        "sv": "8. Kung Diomedes hästar i Thrakien",
+        "en": "8. The mares of Diomedes in Thrace",
+        "de": "8. Die Stuten des Diomedes in Thrakien",
+        "es": "8. Las yeguas de Diomedes en Tracia",
+        "fr": "8. Les juments de Diomède en Thrace"
+      },
+      "text": {
+        "sv": "Kung Diomedes i Thrakien hade ston som åt människor. Herakles och hans följeslagare drev ned dem till havet, men blev förföljda. Medan han slogs lämnade han hästarna hos Abderos, och de dödade honom. Herakles besegrade kungen och grundade staden Abdera bredvid Abderos grav. Så förklarar myten hur en stad fick sitt namn. Abdera fanns på riktigt och ruinerna finns kvar, men namnet anses vara feniciskt.",
+        "en": "King Diomedes in Thrace had mares that ate human flesh. Heracles and his companions drove them down to the sea but were pursued. While he fought, he left the horses with Abderus, and they killed him. Heracles defeated the king and founded the city of Abdera beside Abderus’ grave. This is how the myth explains a city’s name. Abdera was a real city and its ruins survive, but the name is thought to be Phoenician.",
+        "de": "König Diomedes in Thrakien besaß Stuten, die Menschen fraßen. Herakles und seine Gefährten trieben sie ans Meer hinunter, wurden aber verfolgt. Während er kämpfte, ließ er die Pferde bei Abderos, und sie töteten ihn. Herakles besiegte den König und gründete neben dem Grab des Abderos die Stadt Abdera. So erklärt der Mythos den Namen einer Stadt. Abdera gab es wirklich, und die Ruinen sind erhalten, doch der Name gilt als phönizisch.",
+        "es": "El rey Diomedes, en Tracia, tenía yeguas que devoraban personas. Heracles y sus compañeros las llevaron hasta el mar, pero los persiguieron. Mientras luchaba, dejó los animales a Abdero, y ellas lo mataron. Heracles venció al rey y fundó la ciudad de Abdera junto a la tumba de Abdero. Así explica el mito el nombre de una ciudad. Abdera existió de verdad y se conservan sus ruinas, pero se considera que el nombre es fenicio.",
+        "fr": "Le roi Diomède, en Thrace, possédait des juments mangeuses d’hommes. Héraclès et ses compagnons les menèrent jusqu’à la mer, mais furent poursuivis. Pendant qu’il combattait, il confia les bêtes à Abdéros, et elles le tuèrent. Héraclès vainquit le roi et fonda la ville d’Abdère près de la tombe d’Abdéros. Le mythe explique ainsi le nom d’une ville. Abdère a réellement existé et ses ruines subsistent, mais son nom serait d’origine phénicienne."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Abdera",
+          "en": "Abdera",
+          "de": "Abdera",
+          "es": "Abdera",
+          "fr": "Abdère"
+        },
+        "lat": 40.93333,
+        "lon": 24.96667
+      },
+      "sources": [
+        "theoi-apollodoros-2",
+        "wp-abdera-thrace"
+      ]
+    },
+    {
+      "id": "baltet",
+      "at": -464,
+      "camera": {
+        "lat": 41.20917,
+        "lon": 36.97389,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "Längre och längre bort",
+        "en": "Farther and farther away",
+        "de": "Immer weiter fort",
+        "es": "Cada vez más lejos",
+        "fr": "De plus en plus loin"
+      },
+      "title": {
+        "sv": "9. Amasondrottningens bälte",
+        "en": "9. The belt of the Amazon queen",
+        "de": "9. Der Gürtel der Amazonenkönigin",
+        "es": "9. El cinturón de la reina de las amazonas",
+        "fr": "9. La ceinture de la reine des Amazones"
+      },
+      "text": {
+        "sv": "Kungens dotter ville ha bältet som amasonernas drottning Hippolyte hade fått av krigsguden Ares. I hamnen vid Themiskyra lovade Hippolyte att ge bort det. Men Hera klädde ut sig till amason och spred ryktet att främlingarna rövade bort drottningen. Det blev strid, och Herakles dödade Hippolyte. Themiskyra var en grekisk stad vid Svarta havet, troligen vid dagens Terme i Turkiet. Exakt var vet man inte.",
+        "en": "The king’s daughter wanted the belt that Hippolyta, queen of the Amazons, had received from the war god Ares. In the harbour of Themiscyra Hippolyta promised to give it away. But Hera disguised herself as an Amazon and spread the rumour that the strangers were carrying off the queen. A battle broke out, and Heracles killed Hippolyta. Themiscyra was a Greek town on the Black Sea, probably at present-day Terme in Turkey. The exact site is not known.",
+        "de": "Die Tochter des Königs wünschte sich den Gürtel, den die Amazonenkönigin Hippolyte vom Kriegsgott Ares erhalten hatte. Im Hafen von Themiskyra versprach Hippolyte, ihn herzugeben. Doch Hera verkleidete sich als Amazone und verbreitete das Gerücht, die Fremden entführten die Königin. Es kam zum Kampf, und Herakles tötete Hippolyte. Themiskyra war eine griechische Stadt am Schwarzen Meer, wahrscheinlich beim heutigen Terme in der Türkei. Die genaue Lage ist unbekannt.",
+        "es": "La hija del rey quería el cinturón que Hipólita, reina de las amazonas, había recibido de Ares, dios de la guerra. En el puerto de Temiscira, Hipólita prometió entregarlo. Pero Hera se disfrazó de amazona y difundió el rumor de que los extranjeros se llevaban a la reina. Estalló el combate y Heracles mató a Hipólita. Temiscira era una ciudad griega a orillas del mar Negro, probablemente en la actual Terme, en Turquía. No se conoce el lugar exacto.",
+        "fr": "La fille du roi voulait la ceinture qu’Hippolyte, reine des Amazones, avait reçue d’Arès, le dieu de la guerre. Dans le port de Thémiscyre, Hippolyte promit de la donner. Mais Héra se déguisa en Amazone et répandit la rumeur que les étrangers enlevaient la reine. Le combat éclata et Héraclès tua Hippolyte. Thémiscyre était une ville grecque au bord de la mer Noire, probablement près de l’actuelle Terme, en Turquie. On ignore son emplacement exact."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Themiskyra",
+          "en": "Themiscyra",
+          "de": "Themiskyra",
+          "es": "Temiscira",
+          "fr": "Thémiscyre"
+        },
+        "lat": 41.20917,
+        "lon": 36.97389,
+        "approx": true
+      },
+      "sources": [
+        "theoi-apollodoros-2",
+        "wp-themiscyra",
+        "wp-terme"
+      ]
+    },
+    {
+      "id": "boskapen",
+      "at": -464,
+      "camera": {
+        "lat": 36.535,
+        "lon": -6.2975,
+        "zoom": 1.6
+      },
+      "chapter": {
+        "sv": "Längre och längre bort",
+        "en": "Farther and farther away",
+        "de": "Immer weiter fort",
+        "es": "Cada vez más lejos",
+        "fr": "De plus en plus loin"
+      },
+      "title": {
+        "sv": "10. Geryoneus boskap längst i väster",
+        "en": "10. The cattle of Geryon in the far west",
+        "de": "10. Die Rinder des Geryon im äußersten Westen",
+        "es": "10. El ganado de Gerión en el extremo oeste",
+        "fr": "10. Les bœufs de Géryon à l’extrême ouest"
+      },
+      "text": {
+        "sv": "På ön Erytheia vaktade jätten Geryoneus röda kor. Han hade tre kroppar som var hopvuxna vid midjan. På vägen reste Herakles två stoder vid gränsen mellan Europa och Afrika, och över havet seglade han i en guldbägare som han fått av Solen. Apollodoros skriver att ön ”nu heter Gadira”, dagens Cádiz. Där fanns ett berömt tempel för fenikernas gud Melkart, som grekerna såg som Herakles.",
+        "en": "On the island of Erytheia the giant Geryon kept red cattle. He had three bodies joined at the waist. On the way Heracles set up two pillars at the boundary between Europe and Africa, and he crossed the ocean in a golden goblet given to him by the Sun. Apollodorus writes that the island “is now called Gadira”, present-day Cádiz. A famous temple stood there to the Phoenician god Melqart, whom the Greeks identified with Heracles.",
+        "de": "Auf der Insel Erytheia hielt der Riese Geryon rote Rinder. Er hatte drei Leiber, die an der Taille zusammengewachsen waren. Unterwegs stellte Herakles an der Grenze zwischen Europa und Afrika zwei Säulen auf, und den Ozean überquerte er in einem goldenen Becher, den ihm die Sonne gegeben hatte. Apollodor schreibt, die Insel heiße „jetzt Gadira“, das heutige Cádiz. Dort stand ein berühmter Tempel des phönizischen Gottes Melkart, den die Griechen mit Herakles gleichsetzten.",
+        "es": "En la isla de Eritia, el gigante Gerión guardaba unas vacas rojas. Tenía tres cuerpos unidos por la cintura. Por el camino, Heracles levantó dos columnas en el límite entre Europa y África, y cruzó el océano en una copa de oro que le dio el Sol. Apolodoro escribe que la isla «ahora se llama Gadira», la actual Cádiz. Allí había un famoso templo del dios fenicio Melkart, a quien los griegos identificaban con Heracles.",
+        "fr": "Sur l’île d’Érythie, le géant Géryon gardait des bœufs rouges. Il avait trois corps soudés à la taille. En chemin, Héraclès dressa deux colonnes à la limite entre l’Europe et l’Afrique, et il traversa l’océan dans une coupe d’or que lui avait donnée le Soleil. Apollodore écrit que l’île « s’appelle maintenant Gadira », l’actuelle Cadix. Il y avait là un temple célèbre du dieu phénicien Melqart, que les Grecs identifiaient à Héraclès."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Gadeira (Cádiz)",
+          "en": "Gadeira (Cádiz)",
+          "de": "Gadeira (Cádiz)",
+          "es": "Gadeira (Cádiz)",
+          "fr": "Gadeira (Cadix)"
+        },
+        "lat": 36.535,
+        "lon": -6.2975,
+        "approx": true
+      },
+      "sources": [
+        "theoi-apollodoros-2",
+        "wp-erytheia",
+        "wp-temple-of-hercules-gaditanus",
+        "wp-cadiz"
+      ]
+    },
+    {
+      "id": "applena",
+      "at": -464,
+      "camera": {
+        "lat": 37.63782,
+        "lon": 21.63,
+        "zoom": 3.2
+      },
+      "chapter": {
+        "sv": "Längre och längre bort",
+        "en": "Farther and farther away",
+        "de": "Immer weiter fort",
+        "es": "Cada vez más lejos",
+        "fr": "De plus en plus loin"
+      },
+      "title": {
+        "sv": "11. Guldäpplena",
+        "en": "11. The golden apples",
+        "de": "11. Die goldenen Äpfel",
+        "es": "11. Las manzanas de oro",
+        "fr": "11. Les pommes d’or"
+      },
+      "text": {
+        "sv": "Hesperidernas guldäpplen fanns hos Atlas, som bar himlen på sina axlar. Herakles tog över bördan medan Atlas hämtade äpplena. Sedan ville Atlas inte byta tillbaka. Herakles bad honom hålla himlen bara ett ögonblick, så att han kunde lägga en kudde på huvudet, och gick sin väg med äpplena. Någon verklig plats finns inte, och redan i antiken var man oense om var det var. Därför står vi i Olympia, där scenen höggs i marmor.",
+        "en": "The golden apples of the Hesperides were with Atlas, who carried the sky on his shoulders. Heracles took over the burden while Atlas fetched the apples. Then Atlas did not want to change back. Heracles asked him to hold the sky for just a moment, so that he could put a pad on his head, and walked off with the apples. There is no real place for this, and even in antiquity people disagreed about where it was. So we stand at Olympia, where the scene was carved in marble.",
+        "de": "Die goldenen Äpfel der Hesperiden waren bei Atlas, der den Himmel auf den Schultern trug. Herakles übernahm die Last, während Atlas die Äpfel holte. Danach wollte Atlas nicht zurücktauschen. Herakles bat ihn, den Himmel nur kurz zu halten, damit er sich ein Polster auf den Kopf legen könne, und ging mit den Äpfeln davon. Einen wirklichen Ort gibt es nicht, und schon in der Antike war man uneins, wo er lag. Deshalb stehen wir in Olympia, wo die Szene in Marmor gehauen wurde.",
+        "es": "Las manzanas de oro de las Hespérides estaban junto a Atlas, que sostenía el cielo sobre los hombros. Heracles asumió la carga mientras Atlas iba por las manzanas. Después Atlas no quiso volver a cambiar. Heracles le pidió que sostuviera el cielo solo un momento, para ponerse una almohadilla en la cabeza, y se marchó con las manzanas. No hay un lugar real, y ya en la Antigüedad no había acuerdo sobre dónde estaba. Por eso estamos en Olimpia, donde la escena se esculpió en mármol.",
+        "fr": "Les pommes d’or des Hespérides se trouvaient chez Atlas, qui portait le ciel sur ses épaules. Héraclès prit le fardeau pendant qu’Atlas allait chercher les pommes. Ensuite, Atlas ne voulut plus échanger. Héraclès lui demanda de tenir le ciel un instant, le temps de poser un coussinet sur sa tête, et s’en alla avec les pommes. Il n’existe pas de lieu réel, et dès l’Antiquité on ne s’accordait pas sur l’endroit. Nous sommes donc à Olympie, où la scène fut sculptée dans le marbre."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Olympia",
+          "en": "Olympia",
+          "de": "Olympia",
+          "es": "Olimpia",
+          "fr": "Olympie"
+        },
+        "lat": 37.63782,
+        "lon": 21.63
+      },
+      "sources": [
+        "theoi-apollodoros-2",
+        "theoi-pausanias-5",
+        "wp-archaeological-museum-olympia",
+        "wp-temple-of-zeus-olympia"
+      ]
+    },
+    {
+      "id": "kerberos",
+      "at": -464,
+      "camera": {
+        "lat": 36.38889,
+        "lon": 22.4825,
+        "zoom": 3.2
+      },
+      "chapter": {
+        "sv": "Längre och längre bort",
+        "en": "Farther and farther away",
+        "de": "Immer weiter fort",
+        "es": "Cada vez más lejos",
+        "fr": "De plus en plus loin"
+      },
+      "title": {
+        "sv": "12. Kerberos, dödsrikets hund",
+        "en": "12. Cerberus, the hound of Hades",
+        "de": "12. Kerberos, der Hund der Unterwelt",
+        "es": "12. Cerbero, el perro del inframundo",
+        "fr": "12. Cerbère, le chien des Enfers"
+      },
+      "text": {
+        "sv": "Det sista uppdraget var att hämta Kerberos, en hund med tre huvuden och en drake till svans. Först lät Herakles inviga sig i mysterierna i Eleusis. Sedan gick han ned i dödsriket vid Tainaron, längst söderut på Greklands fastland. Hades lät honom ta hunden om han klarade det utan vapen. Han höll den i ett järngrepp tills den gav upp, visade den för kungen och lämnade tillbaka den. Vid udden finns en grotta som grekerna knöt till dödsguden.",
+        "en": "The last task was to fetch Cerberus, a dog with three heads and a dragon for a tail. First Heracles had himself initiated into the mysteries at Eleusis. Then he went down to the underworld at Taenarum, the southernmost point of the Greek mainland. Hades let him take the dog if he could do it without weapons. He held it in an iron grip until it gave in, showed it to the king and took it back. Near the cape is a cave that the Greeks linked to the god of the dead.",
+        "de": "Die letzte Aufgabe war, Kerberos zu holen, einen Hund mit drei Köpfen und einem Drachen als Schwanz. Zuerst ließ sich Herakles in die Mysterien von Eleusis einweihen. Dann stieg er bei Tainaron, dem südlichsten Punkt des griechischen Festlands, in die Unterwelt hinab. Hades erlaubte ihm, den Hund mitzunehmen, wenn er es ohne Waffen schaffte. Er hielt ihn in eisernem Griff, bis er aufgab, zeigte ihn dem König und brachte ihn zurück. Nahe dem Kap liegt eine Höhle, die die Griechen mit dem Totengott verbanden.",
+        "es": "La última tarea fue traer a Cerbero, un perro de tres cabezas con un dragón por cola. Primero Heracles se hizo iniciar en los misterios de Eleusis. Luego bajó al inframundo por Ténaro, el punto más meridional de la Grecia continental. Hades le permitió llevarse al perro si lo lograba sin armas. Lo sujetó con fuerza de hierro hasta que cedió, se lo mostró al rey y lo devolvió. Cerca del cabo hay una cueva que los griegos relacionaban con el dios de los muertos.",
+        "fr": "La dernière tâche était de ramener Cerbère, un chien à trois têtes avec un dragon pour queue. Héraclès se fit d’abord initier aux mystères d’Éleusis. Puis il descendit aux Enfers par le Ténare, le point le plus au sud de la Grèce continentale. Hadès l’autorisa à prendre le chien s’il y parvenait sans armes. Il le serra d’une poigne de fer jusqu’à ce qu’il cède, le montra au roi et le rendit. Près du cap se trouve une grotte que les Grecs associaient au dieu des morts."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Tainaron",
+          "en": "Taenarum",
+          "de": "Tainaron",
+          "es": "Ténaro",
+          "fr": "Cap Ténare"
+        },
+        "lat": 36.38889,
+        "lon": 22.4825
+      },
+      "sources": [
+        "theoi-apollodoros-2",
+        "wp-cape-matapan"
+      ]
+    },
+    {
+      "id": "olympia",
+      "at": -464,
+      "camera": {
+        "lat": 37.63782,
+        "lon": 21.63,
+        "zoom": 3.2
+      },
+      "chapter": {
+        "sv": "Myten i sten",
+        "en": "The myth in stone",
+        "de": "Der Mythos in Stein",
+        "es": "El mito en piedra",
+        "fr": "Le mythe dans la pierre"
+      },
+      "title": {
+        "sv": "Tolv bilder i Olympia, omkring 465 f.Kr.",
+        "en": "Twelve images at Olympia, about 465 BC",
+        "de": "Zwölf Bilder in Olympia, um 465 v. Chr.",
+        "es": "Doce imágenes en Olimpia, hacia el 465 a. C.",
+        "fr": "Douze images à Olympie, vers 465 av. J.-C."
+      },
+      "text": {
+        "sv": "Det här vet vi: omkring 465 f.Kr. pryddes Zeustemplet i Olympia med tolv marmorreliefer, var och en 1,6 meter hög, som visar Herakles arbeten. Delar av dem finns i dag på museet i Olympia och på Louvren. Myten var äldre än bilderna, men den var inte likadan överallt. Ordningen växlar mellan olika texter och bilder. Hos Diodoros kommer till exempel vildsvinet före hinden. Herakles dyrkades också på riktigt, både som hjälte och som gud.",
+        "en": "This much we know: around 465 BC the temple of Zeus at Olympia was decorated with twelve marble reliefs, each 1.6 metres high, showing the labours of Heracles. Parts of them are now in the museum at Olympia and in the Louvre. The myth was older than the images, but it was not the same everywhere. The order varies between texts and images. In Diodorus, for example, the boar comes before the hind. Heracles was also really worshipped, both as a hero and as a god.",
+        "de": "So viel wissen wir: Um 465 v. Chr. wurde der Zeustempel in Olympia mit zwölf Marmorreliefs geschmückt, jedes 1,6 Meter hoch, die die Arbeiten des Herakles zeigen. Teile davon befinden sich heute im Museum von Olympia und im Louvre. Der Mythos war älter als die Bilder, aber er war nicht überall gleich. Die Reihenfolge wechselt je nach Text und Bild. Bei Diodor kommt zum Beispiel der Eber vor der Hirschkuh. Herakles wurde auch wirklich verehrt, als Held und als Gott.",
+        "es": "Esto sí lo sabemos: hacia el 465 a. C. el templo de Zeus en Olimpia se decoró con doce relieves de mármol, cada uno de 1,6 metros de alto, que muestran los trabajos de Heracles. Partes de ellos están hoy en el museo de Olimpia y en el Louvre. El mito era más antiguo que las imágenes, pero no era igual en todas partes. El orden varía según los textos y las imágenes. En Diodoro, por ejemplo, el jabalí va antes que la cierva. A Heracles también se le rindió culto de verdad, como héroe y como dios.",
+        "fr": "Voici ce que nous savons : vers 465 av. J.-C., le temple de Zeus à Olympie fut orné de douze reliefs de marbre, hauts de 1,6 mètre chacun, qui montrent les travaux d’Héraclès. Des fragments se trouvent aujourd’hui au musée d’Olympie et au Louvre. Le mythe était plus ancien que les images, mais il n’était pas partout le même. L’ordre varie selon les textes et les images. Chez Diodore, par exemple, le sanglier vient avant la biche. Héraclès était aussi réellement vénéré, comme héros et comme dieu."
+      },
+      "status": "belagt",
+      "question": {
+        "sv": "Varför tror du att man ville ha just Herakles på templet där de olympiska spelen hölls?",
+        "en": "Why do you think people wanted Heracles on the temple where the Olympic Games were held?",
+        "de": "Was meinen Sie: Warum wollte man gerade Herakles am Tempel haben, wo die Olympischen Spiele stattfanden?",
+        "es": "¿Por qué cree usted que querían representar precisamente a Heracles en el templo donde se celebraban los Juegos Olímpicos?",
+        "fr": "Pourquoi, selon vous, voulait-on justement Héraclès sur le temple là où se tenaient les Jeux olympiques ?"
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Olympia",
+          "en": "Olympia",
+          "de": "Olympia",
+          "es": "Olimpia",
+          "fr": "Olympie"
+        },
+        "lat": 37.63782,
+        "lon": 21.63
+      },
+      "sources": [
+        "lex-herakles",
+        "theoi-pausanias-5",
+        "theoi-diodoros-4",
+        "snl-herakles",
+        "wp-temple-of-zeus-olympia",
+        "wp-labours-of-hercules"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2017,
+      "camera": {
+        "lat": 37.98417,
+        "lon": 23.72806,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "Det som lever kvar",
+        "en": "What lives on",
+        "de": "Was weiterlebt",
+        "es": "Lo que sigue vivo",
+        "fr": "Ce qui perdure"
+      },
+      "title": {
+        "sv": "Herakles på himlen, på film och gudarna i dag",
+        "en": "Heracles in the sky, on film, and the gods today",
+        "de": "Herakles am Himmel, im Film und die Götter heute",
+        "es": "Heracles en el cielo, en el cine y los dioses hoy",
+        "fr": "Héraclès au ciel, au cinéma, et les dieux aujourd’hui"
+      },
+      "text": {
+        "sv": "Herakles finns kvar. Med sitt romerska namn, Hercules, är han en av himlens 88 stjärnbilder och titelfigur i Disneys film från 1997. Också tron på de grekiska gudarna finns i dag. Den kallas ofta hellenism. Organisationen YSEE bildades i Grekland 1997, och 2017 fick religionen rättslig ställning som ”känd religion” i landet. Många utövare ser den som en fortsättning eller ett återupplivande. De flesta historiker ser den som en modern rekonstruktion.",
+        "en": "Heracles is still with us. Under his Roman name, Hercules, he is one of the 88 constellations in the sky and the title character of Disney’s 1997 film. Belief in the Greek gods also exists today. It is often called Hellenism. The organisation YSEE was founded in Greece in 1997, and in 2017 the religion gained legal status there as a “known religion”. Many practitioners see it as a continuation or a revival. Most historians see it as a modern reconstruction.",
+        "de": "Herakles ist noch da. Unter seinem römischen Namen Hercules ist er eines der 88 Sternbilder am Himmel und die Titelfigur des Disney-Films von 1997. Auch den Glauben an die griechischen Götter gibt es heute. Er wird oft Hellenismos genannt. Die Organisation YSEE wurde 1997 in Griechenland gegründet, und 2017 wurde die Religion dort rechtlich als „bekannte Religion“ anerkannt. Viele Ausübende sehen sie als Fortsetzung oder Wiederbelebung. Die meisten Historiker sehen sie als moderne Rekonstruktion.",
+        "es": "Heracles sigue entre nosotros. Con su nombre romano, Hércules, es una de las 88 constelaciones del cielo y el protagonista de la película de Disney de 1997. También hoy existe la fe en los dioses griegos. Suele llamarse helenismo. La organización YSEE se fundó en Grecia en 1997, y en 2017 la religión obtuvo allí reconocimiento legal como «religión conocida». Muchos practicantes la ven como una continuación o un renacimiento. La mayoría de los historiadores la consideran una reconstrucción moderna.",
+        "fr": "Héraclès est toujours là. Sous son nom romain, Hercule, il est l’une des 88 constellations du ciel et le héros du film de Disney de 1997. La foi dans les dieux grecs existe elle aussi aujourd’hui. On l’appelle souvent hellénisme. L’organisation YSEE a été fondée en Grèce en 1997 et, en 2017, la religion y a obtenu un statut légal de « religion connue ». Beaucoup de pratiquants y voient une continuation ou un renouveau. La plupart des historiens y voient une reconstruction moderne."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Aten",
+          "en": "Athens",
+          "de": "Athen",
+          "es": "Atenas",
+          "fr": "Athènes"
+        },
+        "lat": 37.98417,
+        "lon": 23.72806
+      },
+      "sources": [
+        "wp-hercules-constellation",
+        "wp-hercules-1997-film",
+        "wp-hellenism-modern-religion",
+        "wp-ysee",
+        "wp-athens"
+      ]
+    }
+  ]
+}
