@@ -14,6 +14,9 @@ import { SMALL_GLOBE_TEXTURE, isWeakDevice, forcedTextureWidth, textureWidth } f
 export { THREE };
 export const R = 1;
 const DEG = Math.PI / 180;
+
+/** Så långt (skärmpixlar) får fingret, pennan eller musen röra sig och ändå räknas som ett tryck, inte ett drag. Ett finger darrar mer än en mus (#5555). */
+export const tryckMarginal = pointerType => (pointerType === 'mouse' ? 6 : 10);
 /** Den vanliga globens synfält i grader. Avståndet (baseDist) räknas alltid ur det, också när regionvyn har ett smalare (#1644). */
 const BASE_FOV = 35;
 /** Kameran ligger så här mycket under klotets mitt (lämnar plats för tidslinjen), utom i regionvyn som lägger platsen exakt. */
@@ -471,6 +474,14 @@ export class Globe {
     return (1 - v.y) / 2 * (this.canvas.clientHeight || 1) + this.viewLiftPx;
   }
 
+  /** Var klotets främsta punkt (dit flyTo vrider en plats) hamnar på skärmen utan lyftet. Kamerans y-läge gör att den ligger högre än
+   *  klotets mitt, mer ju närmare kameran är (#5485). */
+  frontY() {
+    const kam = this.camera.clone();
+    kam.clearViewOffset(); kam.updateProjectionMatrix(); kam.updateMatrixWorld();
+    return (1 - new THREE.Vector3(0, 0, R).project(kam).y) / 2 * (this.canvas.clientHeight || 1);
+  }
+
   /**
    * Var en plats hamnar på skärmen (y i pixlar från canvasens överkant) utan lyftet, räknat med klotets och kamerans nuvarande läge i stället för
    * senast ritade bilden (#5333). null om platsen är på baksidan. Faktarutans lyft använder det för att lägga platsen mitt i den fria remsan.
@@ -797,7 +808,7 @@ export class Globe {
   _initControls() {
     const el = this.canvas;
     const pts = new Map();
-    let last = null, moved = 0, pinch0 = 0, zoom0 = 1, lastTap = null;
+    let last = null, start = null, flyttat = 0, pinch0 = 0, zoom0 = 1, lastTap = null; // flyttat: längst bort från där fingret eller musen sattes ner
     const nypBorjar = () => { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = this.region ? this.region.rz : this.zoom; this._vel = { x: 0, y: 0 }; };
     el.addEventListener('pointerdown', e => {
       el.setPointerCapture(e.pointerId);
@@ -805,7 +816,8 @@ export class Globe {
       if (e.isPrimary) pts.clear();
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       last = { x: e.clientX, y: e.clientY, t: performance.now() };
-      moved = 0;
+      start = { x: e.clientX, y: e.clientY };
+      flyttat = 0;
       this.autoRotate = false; this._fly = null; this.lastUserInput = performance.now();
       if (pts.size === 2) nypBorjar();
       el.classList.add('dragging');
@@ -818,10 +830,10 @@ export class Globe {
         const [a, b] = [...pts.values()];
         const f = Math.hypot(a.x - b.x, a.y - b.y) / (pinch0 || 1);
         if (this.region) this._regionZoomTo(zoom0 * f); else this._userZoom(zoom0 * f); // från nypningens början, inte stegvis
-        moved += 10; return;
+        flyttat = Infinity; return;
       }
       const dx = e.clientX - last.x, dy = e.clientY - last.y;
-      moved += Math.abs(dx) + Math.abs(dy);
+      flyttat = Math.max(flyttat, Math.hypot(e.clientX - start.x, e.clientY - start.y));
       // I regionvyn, och när en animation är inne på nära håll (foljFinger), följer klotet fingret: en skärmpixel är 1 / pxPerR radianer mitt i bilden (#1644)
       const k = this.region || this.foljFinger ? 1 / this.pxPerR() : 0.0042 / this.zoom;
       if (this.region) this.region.moved = true;
@@ -839,7 +851,8 @@ export class Globe {
       // Ett finger kvar efter en nypning: draget fortsätter därifrån. Annars räknas avståndet mellan fingrarna som ett drag, och klotet slår om mot polen (#4901)
       if (pts.size) { last = { ...[...pts.values()].at(-1), t: performance.now() }; return; }
       el.classList.remove('dragging');
-      if (moved < 6 && e.type === 'pointerup') {
+      if (flyttat < tryckMarginal(e.pointerType) && e.type === 'pointerup') {
+        this._vel = { x: 0, y: 0 }; // fingrets darrning ger ingen fortsatt snurr efter ett tryck
         // Dubbeltryck med finger eller penna (#233): zooma in ett steg mot punkten. Sidan zoomas inte (touch-action och gesturestart-skyddet finns kvar).
         const now = performance.now();
         if (e.pointerType !== 'mouse' && lastTap && now - lastTap.t < 350 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {

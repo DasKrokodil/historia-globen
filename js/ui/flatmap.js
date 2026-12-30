@@ -32,6 +32,7 @@
 // "Händelser på platsen"), brickan "Hela Skåne" och högar som fälls ut, och ortnamnen ritas för orientering (js/ui/region-marks.js).
 import { regionFrame } from '../region-frame.js';
 import { flatKx } from '../flat-kx.js';
+import { tryckMarginal } from '../globe.js';
 import { RegionMarks } from './region-marks.js';
 import { medalTexture, medalSize, glyph } from '../layers/events.js';
 import { cluster, clusterContents, clusterForTap, canSplit, placeLabels, dotBox } from './clusters.js';
@@ -44,7 +45,6 @@ const IMG_W = 4096, IMG_H = 2048;
 const MAX_ZOOM = 10;
 const STEP = 1.4; // zoom per knapptryck eller tangent
 const WORLD = IMG_W / (2 * Math.PI); // bildpixlar per klotradie: markörernas storlek följer samma mått som på klotet
-const CLICK_PX = 6; // längre rörelse än så räknas som att dra, inte klicka
 const SHARP_DELAY = 120; // ms efter sista rörelsen innan regionvyns skarpa karta ritas om (#1641)
 // Hur långt man kan zooma ut och in i regionvyn, räknat från ramen. Längre in stämmer varken kantlinjen (platsens gräns i datan)
 // eller 1:10m-kusten med varandra
@@ -112,8 +112,8 @@ export class FlatMap {
       const at = this._local(e);
       if (e.isPrimary) this._pointers.clear(); // ett finger vars släpp aldrig kom fram, som på globen (#4901)
       this._pointers.set(e.pointerId, at);
-      // Ett klick är en tryckning med ett finger eller musen som inte flyttas mer än CLICK_PX
-      this._down = this._pointers.size === 1 ? { moved: 0 } : null;
+      // Ett klick är en tryckning med ett finger eller musen som inte flyttas längre än tryckMarginal (#5555)
+      this._down = this._pointers.size === 1 ? { at, moved: 0 } : null;
       canvas.classList.add('dragging');
     });
     canvas.addEventListener('pointermove', e => {
@@ -130,7 +130,7 @@ export class FlatMap {
         this._pan(m1.x - m0.x, m1.y - m0.y);
         if (d0 > 0) this.zoomBy(d1 / d0, m1, false);
       } else {
-        if (this._down) this._down.moved += Math.abs(now.x - prev.x) + Math.abs(now.y - prev.y);
+        if (this._down) this._down.moved = Math.max(this._down.moved, Math.hypot(now.x - this._down.at.x, now.y - this._down.at.y));
         this._pan(now.x - prev.x, now.y - prev.y);
       }
       this._pointers.set(e.pointerId, now);
@@ -142,7 +142,7 @@ export class FlatMap {
       if (!this._pointers.size) canvas.classList.remove('dragging');
       // Klick på en medalj öppnar faktarutan, som på globen
       const d = this._down; this._down = null;
-      if (e.type === 'pointerup' && d && d.moved < CLICK_PX && !this._pointers.size) {
+      if (e.type === 'pointerup' && d && d.moved < tryckMarginal(e.pointerType) && !this._pointers.size) {
         const at = this._local(e);
         let hit = this._hitTest(at, e.pointerType);
         // En stat utan känd gräns (#2930) som ligger närmare trycket än medaljen vinner (main.js avgör), så att en medalj en bit bort

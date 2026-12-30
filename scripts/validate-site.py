@@ -374,6 +374,39 @@ def audio_problems(event, sources_by_id, audio_root=None):
     return found
 
 
+def sprakljud_problems(doc, languages_doc, sources_by_id, audio_root=None):
+    """Språkvyns ljudklipp (#5558, fältet sprakvyn i data/resa-ljud.json): språket finns i data/sprak.json och talas i dag
+    (utdöda språk får bara rekonstruktioner, och sådana finns inte här), filsidans källa har en tillåten licens och filen finns."""
+    found = []
+    languages = {s.get('id'): s for s in (languages_doc or {}).get('languages') or []}
+    for index, c in enumerate((doc or {}).get('sprakvyn') or []):
+        where = f"data/resa-ljud.json (sprakvyn[{index}], {c.get('sprak')})"
+        language = languages.get(c.get('sprak'))
+        if language is None:
+            found.append(f'{where}: språket finns inte i data/sprak.json')
+        elif language.get('spokenTo') is not None:
+            found.append(f'{where}: språket talas inte längre, en inspelning får inte visas')
+        record = sources_by_id.get(c.get('source'))
+        licence = str((record or {}).get('license', '')).strip()
+        if record is None:
+            found.append(f"{where}: källan {c.get('source')} finns inte i sources.json")
+        elif not AUDIO_LICENSE_OK.match(licence) or re.search(r'\bNC\b|\bND\b|-NC|-ND|rights reserved', licence, re.I):
+            found.append(f'{where}: licensen {licence!r} är inte tillåten för ljud')
+        for field in ('speaker', 'lang'):
+            if not c.get(field):
+                found.append(f'{where}: {field} saknas')
+        f = str(c.get('file'))
+        if not f.startswith('audio/resa/'):
+            found.append(f'{where}: filen ska ligga i audio/resa/')
+        elif audio_root is not None:
+            path = audio_root / f
+            if not path.is_file():
+                found.append(f'{where}: {f} saknas i dist/')
+            elif path.stat().st_size > AUDIO_MAX_BYTES:
+                found.append(f'{where}: {f} är över gränsen på cirka 100 kB')
+    return found
+
+
 MUSIC_MAX_BYTES = 500 * 1024  # ett utdrag på högst 60 sekunder i 64 kbit/s
 
 
@@ -1387,6 +1420,8 @@ if music_doc is not None:
         err(problem)
 # Språkens historia (#4725): data/sprak.json läses av js/sprakhistoria.js i provläget ?prova=sprakhistoria
 languages_doc = load('data/sprak.json')
+for problem in sprakljud_problems(load('data/resa-ljud.json'), languages_doc, sources_by_id, DIST):  # språkvyns ljud (#5558)
+    err(problem)
 if languages_doc is not None:
     validate_schema_file('data/sprak.json', languages_doc, 'sprak.schema.json')
     for problem in sprak_problems(languages_doc, sources_by_id):
