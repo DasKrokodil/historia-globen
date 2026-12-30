@@ -5598,6 +5598,14 @@ async function run(browser, vp) {
         nycklar: (x.textContent.match(/prova\.vasen\.[\w.]+|undefined/g) ?? []).join(), bred: x.scrollWidth > x.clientWidth }));
       if (s.ordning.join('|') !== 'Gudar och hjältar|Grekisk mytologi i korthet|herakles|Nordisk mytologi i korthet|tor') throw new Error(`ordningen: ${s.ordning.join('|')}`);
       if (s.nycklar || s.bred || !s.text.every(Boolean)) throw new Error(JSON.stringify(s));
+      // Besökarens egen rullning (mushjulet), inte scrollIntoView, som också rullar en ruta med overflow: hidden. På mobil går rutan inte att rulla förrän #5508 är rättat: ta bort villkoret då
+      if (vp.width > 760) {
+        const b = await d.boundingBox(), sista = d.locator('[data-id="tor"]');
+        await tp.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+        await tp.mouse.wheel(0, 20000);
+        await tp.waitForFunction(() => { const r = document.querySelector('#prova-vasen [data-id="tor"]').getBoundingClientRect(); return r.top > 0 && r.bottom <= innerHeight; }, null, { timeout: T.step });
+        if (!await sista.isVisible()) throw new Error('listans slut syns inte efter rullning');
+      }
       for (const [i, id] of ['grekisk', 'nordisk'].entries()) {
         const k = d.locator(`[data-korthet="${id}"]`), rubrik = k.locator('summary');
         await rubrik.scrollIntoViewIfNeeded();
