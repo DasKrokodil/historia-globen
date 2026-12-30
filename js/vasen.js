@@ -161,7 +161,7 @@ export async function createVasen(app) {
   dialog.addEventListener('close', () => { oppet = null; dialog.replaceChildren(); globe.setPaused(false); if (oppnare?.isConnected) oppnare.focus({ preventScroll: true }); oppnare = null; });
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   // Sök (#5510): väsendena hittas på sina namn när området är påslaget, och ett tryck öppnar kortet
-  app.focusMenu.searchOnly.set('Väsen', () => (val.pa() ? poster : [])
+  app.focusMenu.searchOnly.set('Väsen', () => poster.filter(p => omradet(p.b).pa())
     .map(({ b }) => ({ key: `vasen:${b.id}`, label: t(b.name), terms: Object.values(b.name), sub: t(b.place), color: 'var(--brass)' })));
   const valj = app.focusMenu.onPick;
   app.focusMenu.onPick = key => (key.startsWith('vasen:') ? kort(poster.find(p => `vasen:${p.b.id}` === key)) : valj(key));

@@ -3426,18 +3426,29 @@ async function run(browser, vp) {
         const rubrik = await tp.evaluate(k => document.querySelector(`#focus-menu [data-key="${k}"]`).closest('.focus-group').querySelector('.focus-group-toggle').textContent, `tour:${id}`);
         if (!/Turer/.test(rubrik)) throw new Error(`träffen på "${ord}" står inte under Turer: "${rubrik}"`);
       }
-      // Väsen: bara när området finns och är påslaget (dev-bygget); raden öppnar samma kort som listan
-      const vasen = '#focus-menu [data-key^="vasen:"]';
-      const medVasen = await tp.evaluate(() => !!document.getElementById('omrade-val-vasen')?.checked);
-      if (medVasen) await tp.waitForSelector(vasen, { timeout: T.step });
-      else if (await tp.locator(vasen).count()) throw new Error('Väsen syns i Sök fast området inte är påslaget');
+      // Väsen och mytologi (#5485): bara när området är påslaget (Herakles hör till Mytologi). Provläget finns bara i dev-bygget
+      let medVasen = false;
+      if (process.env.PROVLAGE !== 'av') {
+        await tp.locator('#omrade-val-mytologi').waitFor({ state: 'attached', timeout: T.load });
+        const rad = '#focus-menu [data-key="vasen:herakles"]';
+        const satt = on => tp.evaluate(v => { const c = document.getElementById('omrade-val-mytologi'); c.checked = v; c.dispatchEvent(new Event('change', { bubbles: true })); }, on);
+        for (const on of [true, false]) {
+          await satt(on);
+          await sok.fill('');
+          await sok.fill('Herakles');
+          await tp.waitForSelector('#focus-menu [data-key="tour:herakles-tolv-arbeten"]', { timeout: T.step });
+          if (on) await tp.waitForSelector(rad, { timeout: T.step });
+          else if (await tp.locator(rad).count()) throw new Error('Herakles ur Mytologi syns i Sök fast området är avslaget');
+        }
+        medVasen = true;
+      }
       await tp.locator('#focus-menu [data-key="tour:herakles-tolv-arbeten"]').tap();
       await tp.locator('#tour-card').waitFor({ state: 'visible', timeout: T.load });
       await tp.waitForFunction(() => /Herakles/.test(document.getElementById('tour-name')?.textContent ?? '') && location.hash.includes('t=herakles-tolv-arbeten'), null, { timeout: T.step });
       if (await tp.locator('#focus-menu').isVisible()) throw new Error('Sök står kvar ovanpå turen');
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
       if (errs.length) throw new Error(errs.join(' | '));
-      return `tre sökningar gav turen under Turer, trycket startade den${medVasen ? ', Väsen med i träffarna' : ''}`;
+      return `tre sökningar gav turen under Turer, trycket startade den${medVasen ? ', Mytologi med bara när området var på' : ''}`;
     } finally { await tctx.close(); }
   });
   // #5347: Sök som återvändsgränd. Ett helt datum och ett ensamt årtal får raden "Gå till år", en tom sökning ger exempel, och raderna har samma form
