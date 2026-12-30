@@ -35197,6 +35197,26 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
+  await check('Ämnesarket (#5557): Personer och Kvinnors historia har färgpluppar (en till fyra kategorifärger) i samma kolumn som ämnenas', async () => {
+    const mobil = vp.width <= 760;
+    const { tp, tctx, errs } = await amnenSida(mobil ? { width: 400, height: 800 } : vp, '?prova=amnen', '#y=1066', mobil ? { isMobile: true } : {});
+    try {
+      await tp.locator('#amne-knapp').click();
+      await tp.locator('#amne-ark [data-tema-rad="kvinnor"]').waitFor({ state: 'visible', timeout: T.step });
+      const x = sel => tp.locator(`#amne-ark ${sel}`).evaluate(b => ({ farger: [...b.querySelectorAll('.amne-prick')].map(p => getComputedStyle(p).backgroundColor), namn: Math.round(b.querySelector('.amne-namn').getBoundingClientRect().left) }));
+      const amne = await x('[data-amne="makt"]');
+      const svar = [];
+      for (const id of ['personer', 'kvinnor']) {
+        const r = await x(`[data-tema-rad="${id}"]`);
+        if (r.farger.length < 1 || r.farger.length > 4 || new Set(r.farger).size !== r.farger.length || r.farger.includes('rgba(0, 0, 0, 0)')) throw new Error(`${id}: plupparna är ${r.farger.join(' ')}`);
+        if (Math.abs(r.namn - amne.namn) > 1) throw new Error(`${id}: namnet börjar vid ${r.namn} px, ämnenas vid ${amne.namn} px`);
+        svar.push(`${id} ${r.farger.length}`);
+      }
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `pluppar: ${svar.join(', ')}`;
+    } finally { await tctx.close(); }
+  });
+
   await check('Personer i Följ (#5325): ringarna med en siffra får en förklaring, och rubrikplattan slutar där Följ-raden börjar', async () => {
     const mobil = vp.width <= 760;
     const { tp, tctx, errs } = await amnenSida(mobil ? { width: 400, height: 800 } : vp, '?prova=amnen', '#y=-565', mobil ? { isMobile: true } : {});
