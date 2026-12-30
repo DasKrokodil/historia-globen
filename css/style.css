@@ -7486,3 +7486,8 @@ dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object
 .bildvisare-text { padding: 10px 16px 14px; font: 400 var(--fs-2, 14px)/1.45 var(--f-body); color: var(--parchment-dim, var(--parchment)); }
 .bildvisare-text p { margin: 0 0 6px; }
 .bildvisare-text a { color: var(--parchment); text-decoration: underline; }
+
+/* #5342: raden med århundradet och noten om figurerna ligger ofta över land (inzoomat klot, Platt karta). En natt-platta ger minst 4,5:1. */
+.app:not(.touring):not(.focusing):not(.duk) .masthead :is(.segment-note:not(:empty), .prova-note.prova-tyst .prova-figur-info:not([hidden])) {
+  width: fit-content; border-radius: 4px; background: color-mix(in srgb, var(--night) 80%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--night) 80%, transparent); /* skuggan breddar plattan utan att flytta något */
+}
