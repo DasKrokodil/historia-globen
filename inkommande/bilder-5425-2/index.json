@@ -1,0 +1,101 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:SADC_HQ2.jpg",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "original: HTTP 404"
+  },
+  {
+   "ref": "File:President_Quezon_signing_the_Women’s_Suffrage_Bill.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "President_Quezon_signing_the_Women_s_Suffrage_Bill.jpg",
+   "bytes": 332702,
+   "sha256": "884caabf8e07347300d11218d846599ed2808003498de1a40db42e9c3c7a7ff6",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Quezon_signing_the_Women%E2%80%99s_Suffrage_Bill.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Tryckfrihetsförordningen_fr_1766,_inramning_Mats_Elzén.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Tryckfrihetsförordningen_fr_1766,_inramning_Mats_Elzén.jpg",
+   "bytes": 5734545,
+   "sha256": "f0b3ad44bdbcabf993086a77eaea60e211df6a29031b694247d9984c73fcc32a",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tryckfrihetsf%C3%B6rordningen_fr_1766%2C_inramning_Mats_Elz%C3%A9n.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Angående_Skrif-_och_Tryckfriheten.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Angående_Skrif-_och_Tryckfriheten.jpg",
+   "bytes": 217760,
+   "sha256": "66ce109b809f4009cf2d005b9effc43aa0755b6efaebe84d971e1ab0a3326b85",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ang%C3%A5ende_Skrif-_och_Tryckfriheten.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Utzon_Kuwait_National_Assembly.jpg",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "original: HTTP 404"
+  },
+  {
+   "ref": "File:Montego_Bay_Photo_Don_Ramey_Logan.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Montego_Bay_Photo_Don_Ramey_Logan.jpg",
+   "bytes": 5339351,
+   "sha256": "96fd0772efc0078e035f139f176999d8847b71d308e06ab5cfd8f78111577ea2",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Montego_Bay_Photo_Don_Ramey_Logan.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Samoa_government_building_2010.JPG",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "original: HTTP 404"
+  },
+  {
+   "ref": "File:Doctrina-cristiana.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Doctrina-cristiana.jpg",
+   "bytes": 102228,
+   "sha256": "285b138b89f0838cc053359e02a4f2ac427417ceea20fda16ba5788d848f4250",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Doctrina-cristiana.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Gelede.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Gelede.jpg",
+   "bytes": 253557,
+   "sha256": "f15cde411b4619075a0255a284cc8918adb5d422d8e3936b83762f86216b56a9",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gelede.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:Festival_ds_masques_10.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "Festival_ds_masques_10.jpg",
+   "bytes": 4768893,
+   "sha256": "99672686e95e041d868957fc76fe536106b161522096c874d7d688b58c58793a",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Festival_ds_masques_10.jpg",
+   "datum": "2026-12-30"
+  }
+ ],
+ "stoppad": null
+}
