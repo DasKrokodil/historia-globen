@@ -11006,9 +11006,24 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         });
       };
       const stor = smal ? { width: 400, height: 800 } : { width: 1280, height: 800 };
-      const start = await zoomEfter(stor, '');
+      let start = await zoomEfter(stor, '');
       const vantat = smal ? 1 : 0.8;
-      if (start.zoom !== vantat || start.lat !== 34 || start.lon !== -50) throw new Error(`utan adress i ${stor.width} px: ${JSON.stringify(start)}, väntade zoom ${vantat} över 34, -50`);
+      // Sedan k1 (beslut 2026-12-28, hemvyn med mammut och pyramid) vänder startkortets medaljer globen mot sina platser (js/medaljer.js, vand):
+      // mitten mellan dem, eller den första om de ligger för långt isär; mobil högst 55° N (#5284). Utan medaljer gäller 34, -50 (js/start-view.js).
+      await lp.locator('.prova-medalj').first().waitFor({ state: 'attached', timeout: T.step });
+      const ids = await lp.evaluate(() => [...document.querySelectorAll('.prova-medalj')].map(b => b.dataset.id));
+      const events = JSON.parse(fs.readFileSync(new URL('../data/events.json', import.meta.url), 'utf8')).events;
+      const platser = ids.map(id => events.find(e => e.id === id).location.coordinates);
+      const rad = Math.PI / 180;
+      const [x, y, z] = platser.reduce((a, [lo, la]) => [a[0] + Math.cos(la * rad) * Math.cos(lo * rad), a[1] + Math.cos(la * rad) * Math.sin(lo * rad), a[2] + Math.sin(la * rad)], [0, 0, 0]);
+      const langd = Math.hypot(x, y, z);
+      const mitt = langd < 0.6 ? { lat: platser[0][1], lon: platser[0][0] } : { lat: Math.asin(z / langd) / rad, lon: Math.atan2(y, x) / rad };
+      const vy = { lat: smal ? Math.min(mitt.lat, 55) : mitt.lat, lon: mitt.lon };
+      const nara = s => Math.abs(s.lat - vy.lat) < 0.05 && Math.abs(s.lon - vy.lon) < 0.05;
+      await lp.waitForFunction(v => { const c = new URLSearchParams(location.hash.slice(1)).get('c')?.split(',').map(Number); return c && Math.abs(c[0] - v.lat) < 0.05 && Math.abs(c[1] - v.lon) < 0.05; }, vy, { timeout: T.step }).catch(() => {}); // flygturen dit tar en stund
+      const [lat, lon, zoom] = await lp.evaluate(() => new URLSearchParams(location.hash.slice(1)).get('c').split(',').map(Number));
+      start = { lat, lon, zoom };
+      if (start.zoom !== vantat || !nara(start)) throw new Error(`utan adress i ${stor.width} px: ${JSON.stringify(start)}, väntade zoom ${vantat} över medaljkortets platser ${JSON.stringify(vy)}`);
       const utanKamera = await zoomEfter(stor, '#y=1325');
       if (utanKamera.zoom !== 1) throw new Error(`en delad länk utan kamera ska ge zoom 1 som förut: ${JSON.stringify(utanKamera)}`);
       const medKamera = await zoomEfter(stor, '#y=1325&c=34,-50,1.6');
@@ -35352,7 +35367,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
   });
 
   // Startbilden i nya sidan (storstädningen k1, kombination A): lugn start tills besökaren rör något. Marken (k1-startbild) i namnet lägger kontrollen i jobbet amnen.
-  await check('Ämnesvyn (k1-startbild): startbilden har en mening, ett tydligt första val, högst 8 kontroller utanför kartan och inga noter eller lager; första trycket tar tillbaka resten; ?vy=dagens är oförändrad', async () => {
+  await check('Ämnesvyn (k1-startbild): startbilden har en mening, ett tydligt första val, högst 10 kontroller utanför kartan och inga noter eller lager; första trycket tar tillbaka resten; ?vy=dagens är oförändrad', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
     const synliga = tp => tp.evaluate(() => {
       const vis = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && !el.closest('[hidden]') && !el.closest('dialog:not([open])'); };
@@ -35378,7 +35393,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         if (e.vasen || e.musik || e.relief) throw new Error(`${width} px: väsen, musik eller relief är på vid start (${JSON.stringify({ vasen: e.vasen, musik: e.musik, relief: e.relief })})`);
         if (!e.ruta) throw new Error(`${width} px: en streckad provruta syns vid start`);
         for (const dold of ['btn-events', 'map-gap-note', 'ff-handle', 'ff-min', 'ff-start', 'prova-slumpa', 'prova-slumpa-flik']) if (k.syns && await tp.evaluate(id => { const n = document.getElementById(id); return !!n && n.getClientRects().length > 0 && getComputedStyle(n).display !== 'none'; }, dold)) throw new Error(`${width} px: #${dold} syns vid start men ska vara dold tills besökaren rör något`);
-        if (k.utanfor.length > 9) throw new Error(`${width} px: ${k.utanfor.length} kontroller utanför kartan vid start (högst 9: Samtidigt står kvar, beslut C3 2026-12-28): ${k.utanfor.join(', ')}`);
+        if (k.utanfor.length > 10) throw new Error(`${width} px: ${k.utanfor.length} kontroller utanför kartan vid start (högst 10: Samtidigt står kvar, beslut C3 2026-12-28, och kortets kryss, #5350 h): ${k.utanfor.join(', ')}`);
         // C3 (2026-12-28): Samtidigt-knappen står kvar från start. C2: Välj ett ämne ligger ovanför Visste du?-kortet med minst 16 px luft
         if (!(await tp.evaluate(() => { const n = document.getElementById('btn-panel'); return !!n && n.getClientRects().length > 0; }))) throw new Error(`${width} px: Samtidigt-knappen syns inte vid start`);
         const luft = await tp.evaluate(() => { const a = document.getElementById('amne-knapp')?.getBoundingClientRect(), f = document.getElementById('funfact')?.getBoundingClientRect(); return a && f && f.height > 0 ? Math.round(f.top - a.bottom) : null; });
