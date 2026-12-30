@@ -3057,6 +3057,7 @@
         "wp-2012-africa-cup-of-nations-final",
         "wp-2013-conclave",
         "wp-2015-european-migrant-crisis",
+        "wp-2015-pacific-games",
         "wp-2015-saudi-arabian-municipal-elections",
         "wp-2016-summer-olympics",
         "wp-2018-winter-olympics",
@@ -3470,6 +3471,7 @@
         "wp-atropatene",
         "wp-attock",
         "wp-atuatuca",
+        "wp-atuona",
         "wp-auckland-islands",
         "wp-auckland-koord",
         "wp-augsburg",
@@ -5757,6 +5759,7 @@
         "wp-hansan-island",
         "wp-hanseatic-league",
         "wp-hanthawaddy-kingdom",
+        "wp-hanuabada",
         "wp-haparanda",
         "wp-happisburgh-footprints",
         "wp-haramain-high-speed-railway",
@@ -5851,6 +5854,7 @@
         "wp-hippo-regius",
         "wp-hiragana",
         "wp-hirak-rajar-deshe",
+        "wp-hiri-trade-cycle",
         "wp-hirosaki-castle",
         "wp-hiroshima-nagasaki",
         "wp-hiroshima-peace-memorial",
@@ -7818,6 +7822,7 @@
         "wp-notre-dame-cathedral-basilica-of-saigon",
         "wp-novgorod-republic",
         "wp-nuclear-fission",
+        "wp-nuku-hiva",
         "wp-nukualofa",
         "wp-nukulaelae",
         "wp-nukuleka",
@@ -8090,6 +8095,7 @@
         "wp-pattadakal",
         "wp-pattanam",
         "wp-patzcuaro",
+        "wp-paul-gauguin",
         "wp-pavilion-of-prince-teng",
         "wp-paynes-creek",
         "wp-pazyryk-burials",
@@ -9553,6 +9559,7 @@
         "wp-tahiti",
         "wp-tahlequah-oklahoma",
         "wp-tahrir-square",
+        "wp-tahuata",
         "wp-taiaha",
         "wp-taifa-of-badajoz",
         "wp-taifa-of-toledo",
@@ -10117,6 +10124,7 @@
         "wp-vaikom",
         "wp-vaikom-satyagraha",
         "wp-vaishali",
+        "wp-vaitahu",
         "wp-vajjika-league",
         "wp-vakataka-dynasty",
         "wp-valdivia-culture",
@@ -15979,6 +15987,12 @@
       ]
     },
     {
+      "license": "© ANU Press (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "anu-press-roars-from-the-mountain-1"
+      ]
+    },
+    {
       "license": "© ASSA (bara länkad källa för plats, ingen text kopierad)",
       "sourceIds": [
         "assa-lacaille-teleskop"
@@ -16472,9 +16486,27 @@
       ]
     },
     {
+      "license": "© Polynesian Voyaging Society (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "hokulea-hiva-western-contacts"
+      ]
+    },
+    {
+      "license": "© Polynésie française (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "hiroa-te-henua-enata-2024"
+      ]
+    },
+    {
       "license": "© Postmedia Network (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "nationalpost-napoleon-short"
+      ]
+    },
+    {
+      "license": "© RNZ (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "rnz-pacific-games-2015"
       ]
     },
     {
@@ -16771,6 +16803,12 @@
       ]
     },
     {
+      "license": "© Te Papa (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "te-papa-mendana"
+      ]
+    },
+    {
       "license": "© Te Puni Kōkiri (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "tpk-rau-tau-maori-rugby"
@@ -16786,6 +16824,12 @@
       "license": "© The Boat Race Company (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "theboatrace-origins"
+      ]
+    },
+    {
+      "license": "© The Conversation (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "conversation-hiri-2019"
       ]
     },
     {
@@ -16989,6 +17033,12 @@
       "license": "© författarna/PNAS (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "pmc-lebatard-2008"
+      ]
+    },
+    {
+      "license": "© lex.dk (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "lex-dk-paul-gauguin"
       ]
     },
     {
