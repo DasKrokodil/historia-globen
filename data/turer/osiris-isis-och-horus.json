@@ -1,0 +1,600 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "osiris-isis-och-horus",
+  "group": "tid",
+  "title": {
+    "sv": "Osiris, Isis och Horus",
+    "en": "Osiris, Isis and Horus",
+    "de": "Osiris, Isis und Horus",
+    "es": "Osiris, Isis y Horus",
+    "fr": "Osiris, Isis et Horus"
+  },
+  "summary": {
+    "sv": "Följ berättelsen om mordet på Osiris, Isis magi och Horus strid mot Set, på platser där den skrevs ned, höggs i sten eller firades.",
+    "en": "Follow the story of the murder of Osiris, the magic of Isis and Horus’s fight against Set, at places where it was written down, carved in stone or celebrated.",
+    "de": "Folgen Sie der Erzählung vom Mord an Osiris, von der Magie der Isis und vom Kampf des Horus gegen Seth, an Orten, an denen sie aufgeschrieben, in Stein gehauen oder gefeiert wurde.",
+    "es": "Siga el relato del asesinato de Osiris, la magia de Isis y la lucha de Horus contra Set, en lugares donde se escribió, se talló en piedra o se celebró.",
+    "fr": "Suivez le récit du meurtre d’Osiris, de la magie d’Isis et du combat d’Horus contre Seth, dans des lieux où il a été écrit, gravé dans la pierre ou célébré."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Osiris död och striden mellan Horus och Set nämns redan i pyramidtexterna, omkring 2350 f.Kr.",
+        "en": "The death of Osiris and the strife between Horus and Set are mentioned as early as the Pyramid Texts, about 2350 BC.",
+        "de": "Der Tod des Osiris und der Streit zwischen Horus und Seth werden schon in den Pyramidentexten erwähnt, um 2350 v. Chr.",
+        "es": "La muerte de Osiris y la lucha entre Horus y Set se mencionan ya en los Textos de las Pirámides, hacia 2350 a. C.",
+        "fr": "La mort d’Osiris et la lutte entre Horus et Seth sont mentionnées dès les Textes des Pyramides, vers 2350 av. J.-C."
+      },
+      "sources": [
+        "wp-osiris-myth",
+        "wp-pyramid-of-unas"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Den första månaden i den koptiska kalendern, Thout, är uppkallad efter guden Thot.",
+        "en": "The first month of the Coptic calendar, Thout, is named after the god Thoth.",
+        "de": "Der erste Monat des koptischen Kalenders, Thout, ist nach dem Gott Thot benannt.",
+        "es": "El primer mes del calendario copto, Thout, lleva el nombre del dios Thot.",
+        "fr": "Le premier mois du calendrier copte, Thout, porte le nom du dieu Thot."
+      },
+      "sources": [
+        "wp-thout",
+        "wp-coptic-calendar"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "När dyrkan av Isis på Philae tog slut är källorna oense om: 400-talet, 537, 550 och 800-talet nämns.",
+        "en": "The sources disagree about when the worship of Isis on Philae ended: the 5th century, 537, 550 and the 9th century are all mentioned.",
+        "de": "Die Quellen sind uneins, wann die Verehrung der Isis auf Philae endete: Genannt werden das 5. Jahrhundert, 537, 550 und das 9. Jahrhundert.",
+        "es": "Las fuentes no coinciden sobre cuándo terminó el culto a Isis en Philae: se mencionan el siglo V, 537, 550 y el siglo IX.",
+        "fr": "Les sources ne s’accordent pas sur la fin du culte d’Isis à Philæ : le Ve siècle, 537, 550 et le IXe siècle sont cités."
+      },
+      "sources": [
+        "wp-philae-temple",
+        "snl-religion-i-det-gamle-egypt",
+        "unesco-88"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Hur hela berättelsen löd för egyptierna själva vet vi inte. Ingen egyptisk text berättar allt; den utförligaste versionen är grekisk.",
+        "en": "We do not know how the whole story went for the Egyptians themselves. No Egyptian text tells everything; the fullest version is Greek.",
+        "de": "Wie die ganze Erzählung für die Ägypter selbst lautete, wissen wir nicht. Kein ägyptischer Text erzählt alles; die ausführlichste Fassung ist griechisch.",
+        "es": "No sabemos cómo era el relato completo para los propios egipcios. Ningún texto egipcio lo cuenta todo; la versión más extensa es griega.",
+        "fr": "Nous ne savons pas comment les Égyptiens eux-mêmes racontaient toute l’histoire. Aucun texte égyptien ne dit tout ; la version la plus complète est grecque."
+      },
+      "sources": [
+        "wp-osiris-myth",
+        "snl-osirismyten"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "pyramidtexterna",
+      "at": -2349,
+      "camera": {
+        "lat": 29.86833,
+        "lon": 31.21472,
+        "zoom": 1.7
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Gudarna och de äldsta texterna, omkring 2350 f.Kr.",
+        "en": "The gods and the oldest texts, about 2350 BC",
+        "de": "Die Götter und die ältesten Texte, um 2350 v. Chr.",
+        "es": "Los dioses y los textos más antiguos, hacia 2350 a. C.",
+        "fr": "Les dieux et les plus anciens textes, vers 2350 av. J.-C."
+      },
+      "text": {
+        "sv": "Enligt egyptisk mytologi var Osiris kung över Egypten. Isis var både hans syster och hans hustru. Deras bror Set var gift med den fjärde i syskonskaran, Neftys. Osiris och Isis fick sonen Horus, som ofta visas med falkhuvud. De äldsta texterna som berättar om dem är formler som höggs in under jord i pyramider, först i kung Unas. Åren i turen visar när texter skrevs, bilder höggs och tempel stod. Berättelserna själva har inget årtal. En kort sammanfattning av egyptisk mytologi finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "In Egyptian mythology Osiris was king of Egypt. Isis was both his sister and his wife. Their brother Set was married to the fourth of the siblings, Nephthys. Osiris and Isis had a son, Horus, who is often shown with a falcon’s head. The oldest texts that tell of them are spells carved underground in pyramids, first in that of King Unas. The years in this tour show when texts were written, images were carved and temples stood. The stories themselves have no date. There is a short summary of Egyptian mythology under Layers: turn on Mythology and open the list.",
+        "de": "In der ägyptischen Mythologie war Osiris König von Ägypten. Isis war zugleich seine Schwester und seine Frau. Ihr Bruder Seth war mit Nephthys verheiratet, der Vierten unter den Geschwistern. Osiris und Isis bekamen einen Sohn, Horus, der oft mit Falkenkopf dargestellt wird. Die ältesten Texte, die von ihnen erzählen, sind Sprüche, die unterirdisch in Pyramiden eingemeißelt wurden, zuerst in der des Königs Unas. Die Jahre der Tour zeigen, wann Texte geschrieben und Bilder gemeißelt wurden und wann Tempel standen. Die Erzählungen selbst haben keine Jahreszahl. Eine kurze Zusammenfassung der ägyptischen Mythologie finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "En la mitología egipcia, Osiris era rey de Egipto. Isis era a la vez su hermana y su esposa. Su hermano Set estaba casado con la cuarta de los hermanos, Neftis. Osiris e Isis tuvieron un hijo, Horus, al que se suele representar con cabeza de halcón. Los textos más antiguos que hablan de ellos son fórmulas grabadas bajo tierra en pirámides, primero en la del rey Unas. Los años del recorrido indican cuándo se escribieron los textos, se tallaron las imágenes y estuvieron en pie los templos. Los relatos en sí no tienen fecha. Hay un breve resumen de la mitología egipcia en Capas: active Mitología y abra la lista.",
+        "fr": "Dans la mythologie égyptienne, Osiris était roi d’Égypte. Isis était à la fois sa sœur et son épouse. Leur frère Seth était marié à la quatrième de la fratrie, Nephthys. Osiris et Isis eurent un fils, Horus, souvent représenté avec une tête de faucon. Les plus anciens textes qui parlent d’eux sont des formules gravées sous terre dans des pyramides, d’abord dans celle du roi Ounas. Les années de la visite indiquent quand les textes ont été écrits, les images sculptées et les temples debout. Les récits eux-mêmes n’ont pas de date. Un court résumé de la mythologie égyptienne se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "pyramidtexterna-unas",
+      "sources": [
+        "snl-osirismyten",
+        "snl-neftys",
+        "snl-horus",
+        "wp-osiris-myth",
+        "wp-pyramid-of-unas"
+      ]
+    },
+    {
+      "id": "mordet",
+      "at": -1863,
+      "camera": {
+        "lat": 26.185,
+        "lon": 31.91889,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Osiris död och Isis magi",
+        "en": "The death of Osiris and the magic of Isis",
+        "de": "Der Tod des Osiris und die Magie der Isis",
+        "es": "La muerte de Osiris y la magia de Isis",
+        "fr": "La mort d’Osiris et la magie d’Isis"
+      },
+      "title": {
+        "sv": "Mordet på Osiris: festen i Abydos, omkring 1864 f.Kr.",
+        "en": "The murder of Osiris: the festival at Abydos, about 1864 BC",
+        "de": "Der Mord an Osiris: das Fest in Abydos, um 1864 v. Chr.",
+        "es": "El asesinato de Osiris: la fiesta de Abidos, hacia 1864 a. C.",
+        "fr": "Le meurtre d’Osiris : la fête d’Abydos, vers 1864 av. J.-C."
+      },
+      "text": {
+        "sv": "Set är avundsjuk på sin bror och dödar honom. Egyptierna nämnde mordet ofta men beskrev det aldrig tydligt. De trodde att skrivna ord kunde påverka verkligheten. Abydos var en av de två viktigaste platserna för dyrkan av Osiris. Hit sände kung Senusret III sin skattmästare Ikhernofret. På en sten berättar han om festen: Osiris förs i procession i sin båt, striden mellan Horus och Set spelas upp, och till sist återvänder guden till sitt tempel.",
+        "en": "Set is jealous of his brother and kills him. The Egyptians often mentioned the murder but never described it clearly. They believed that written words could affect reality. Abydos was one of the two most important places for the worship of Osiris. King Senusret III sent his treasurer Ikhernofret here. On a stone he tells of the festival: Osiris is carried in procession in his boat, the fight between Horus and Set is acted out, and at last the god returns to his temple.",
+        "de": "Seth ist eifersüchtig auf seinen Bruder und tötet ihn. Die Ägypter erwähnten den Mord oft, beschrieben ihn aber nie deutlich. Sie glaubten, dass geschriebene Worte die Wirklichkeit beeinflussen konnten. Abydos war einer der beiden wichtigsten Orte der Osiris-Verehrung. Hierher sandte König Sesostris III. seinen Schatzmeister Ichernofret. Auf einem Stein erzählt er vom Fest: Osiris wird in einer Prozession in seiner Barke geführt, der Kampf zwischen Horus und Seth wird nachgespielt, und zuletzt kehrt der Gott in seinen Tempel zurück.",
+        "es": "Set tiene celos de su hermano y lo mata. Los egipcios mencionaban a menudo el asesinato, pero nunca lo describían con claridad. Creían que las palabras escritas podían influir en la realidad. Abidos era uno de los dos lugares más importantes del culto a Osiris. El rey Sesostris III envió aquí a su tesorero Ijernofret. En una piedra este habla de la fiesta: llevan a Osiris en procesión en su barca, se representa el combate entre Horus y Set y, al final, el dios regresa a su templo.",
+        "fr": "Seth est jaloux de son frère et le tue. Les Égyptiens évoquaient souvent le meurtre, mais ne le décrivaient jamais clairement. Ils croyaient que les mots écrits pouvaient agir sur la réalité. Abydos était l’un des deux principaux lieux du culte d’Osiris. Le roi Sésostris III y envoya son trésorier Ikhernofret. Sur une pierre, celui-ci raconte la fête : Osiris est mené en procession dans sa barque, le combat entre Horus et Seth est joué, puis le dieu regagne son temple."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Abydos",
+          "en": "Abydos",
+          "de": "Abydos",
+          "es": "Abidos",
+          "fr": "Abydos"
+        },
+        "lat": 26.185,
+        "lon": 31.91889
+      },
+      "sources": [
+        "snl-osiris",
+        "snl-horus",
+        "wp-osiris-myth",
+        "wp-ikhernofret-stela",
+        "wp-abydos-egypt"
+      ]
+    },
+    {
+      "id": "plutarchos",
+      "at": 110,
+      "camera": {
+        "lat": 38.4823,
+        "lon": 22.5013,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Osiris död och Isis magi",
+        "en": "The death of Osiris and the magic of Isis",
+        "de": "Der Tod des Osiris und die Magie der Isis",
+        "es": "La muerte de Osiris y la magia de Isis",
+        "fr": "La mort d’Osiris et la magie d’Isis"
+      },
+      "title": {
+        "sv": "Kistan och de fjorton delarna: Plutarchos, början av 100-talet",
+        "en": "The chest and the fourteen pieces: Plutarch, early 2nd century AD",
+        "de": "Die Truhe und die vierzehn Teile: Plutarch, frühes 2. Jahrhundert n. Chr.",
+        "es": "El cofre y los catorce trozos: Plutarco, principios del siglo II d. C.",
+        "fr": "Le coffre et les quatorze morceaux : Plutarque, début du IIe siècle apr. J.-C."
+      },
+      "text": {
+        "sv": "Ingen egyptisk text berättar hela historien. Den utförligaste versionen skrev greken Plutarchos. Hos honom lurar Set ned Osiris i en kista, som spikas igen och kastas i Nilen. Den flyter till staden Byblos, där ett träd växer runt den. Isis hämtar hem kistan, men Set hittar kroppen och sliter den i fjorton delar. Isis söker rätt på dem. Plutarchos skiljer sig på flera punkter från de egyptiska källorna. Ringen står i Delfi, där han var präst.",
+        "en": "No Egyptian text tells the whole story. The fullest version was written by the Greek Plutarch. In his account Set tricks Osiris into a chest, which is nailed shut and thrown into the Nile. It floats to the city of Byblos, where a tree grows around it. Isis brings the chest home, but Set finds the body and tears it into fourteen pieces. Isis goes in search of them. Plutarch differs from the Egyptian sources on several points. The ring marks Delphi, where he was a priest.",
+        "de": "Kein ägyptischer Text erzählt die ganze Geschichte. Die ausführlichste Fassung schrieb der Grieche Plutarch. Bei ihm lockt Seth Osiris in eine Truhe, die zugenagelt und in den Nil geworfen wird. Sie treibt zur Stadt Byblos, wo ein Baum um sie herumwächst. Isis holt die Truhe heim, doch Seth findet den Leichnam und reißt ihn in vierzehn Teile. Isis sucht sie zusammen. Plutarch weicht in mehreren Punkten von den ägyptischen Quellen ab. Der Ring steht in Delphi, wo er Priester war.",
+        "es": "Ningún texto egipcio cuenta la historia completa. La versión más extensa la escribió el griego Plutarco. En ella, Set engaña a Osiris para que se meta en un cofre, que se cierra con clavos y se arroja al Nilo. Flota hasta la ciudad de Biblos, donde un árbol crece a su alrededor. Isis trae el cofre de vuelta, pero Set encuentra el cuerpo y lo desgarra en catorce trozos. Isis sale a buscarlos. Plutarco difiere de las fuentes egipcias en varios puntos. El anillo señala Delfos, donde era sacerdote.",
+        "fr": "Aucun texte égyptien ne raconte toute l’histoire. La version la plus complète est due au Grec Plutarque. Chez lui, Seth attire Osiris dans un coffre, qui est cloué et jeté dans le Nil. Le coffre dérive jusqu’à la ville de Byblos, où un arbre pousse autour de lui. Isis le rapporte, mais Seth trouve le corps et le déchire en quatorze morceaux. Isis part à leur recherche. Plutarque s’écarte des sources égyptiennes sur plusieurs points. L’anneau marque Delphes, où il était prêtre."
+      },
+      "question": {
+        "sv": "Plutarchos var grek och skrev sent. Hur kan det ha påverkat hans version?",
+        "en": "Plutarch was Greek and wrote late. How might that have affected his version?",
+        "de": "Plutarch war Grieche und schrieb spät. Wie kann das seine Fassung beeinflusst haben?",
+        "es": "Plutarco era griego y escribió en época tardía. ¿Cómo pudo influir eso en su versión?",
+        "fr": "Plutarque était grec et écrivait tardivement. Comment cela a-t-il pu influencer sa version ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Delfi",
+          "en": "Delphi",
+          "de": "Delphi",
+          "es": "Delfos",
+          "fr": "Delphes"
+        },
+        "lat": 38.4823,
+        "lon": 22.5013
+      },
+      "sources": [
+        "gutenberg-budge-legends-of-the-gods",
+        "snl-osirismyten",
+        "wp-osiris-myth",
+        "wp-plutarch",
+        "wp-delphi"
+      ]
+    },
+    {
+      "id": "isis-magi",
+      "at": -1284,
+      "camera": {
+        "lat": 26.185,
+        "lon": 31.91889,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Osiris död och Isis magi",
+        "en": "The death of Osiris and the magic of Isis",
+        "de": "Der Tod des Osiris und die Magie der Isis",
+        "es": "La muerte de Osiris y la magia de Isis",
+        "fr": "La mort d’Osiris et la magie d’Isis"
+      },
+      "title": {
+        "sv": "Isis väcker Osiris: Seti I:s tempel i Abydos, omkring 1290–1279 f.Kr.",
+        "en": "Isis revives Osiris: the temple of Seti I at Abydos, about 1290–1279 BC",
+        "de": "Isis erweckt Osiris: der Tempel Sethos’ I. in Abydos, um 1290–1279 v. Chr.",
+        "es": "Isis revive a Osiris: el templo de Seti I en Abidos, hacia 1290–1279 a. C.",
+        "fr": "Isis ranime Osiris : le temple de Séthi Ier à Abydos, vers 1290–1279 av. J.-C."
+      },
+      "text": {
+        "sv": "Isis sätter ihop kroppen och lindar den i linne. Systern Neftys och guden Anubis, som har sjakalhuvud, hjälper henne. Med magi väcker hon Osiris till liv för en kort stund. Hon förvandlar sig till en glada, en rovfågel, och svävar över honom. Så blir Horus till. Scenen är huggen i sten i Seti I:s tempel i Abydos. Osiris blir kung i dödsriket. Med tiden hoppades också vanliga människor få ett nytt liv efter döden, precis som han.",
+        "en": "Isis puts the body back together and wraps it in linen. Her sister Nephthys and the god Anubis, who has a jackal’s head, help her. With magic she brings Osiris back to life for a short while. She turns into a kite, a bird of prey, and hovers over him. This is how Horus is conceived. The scene is carved in stone in the temple of Seti I at Abydos. Osiris becomes king in the realm of the dead. In time, ordinary people too hoped for a new life after death, just like him.",
+        "de": "Isis setzt den Körper wieder zusammen und wickelt ihn in Leinen. Ihre Schwester Nephthys und der Gott Anubis, der einen Schakalkopf hat, helfen ihr. Mit Magie erweckt sie Osiris für kurze Zeit zum Leben. Sie verwandelt sich in einen Milan, einen Greifvogel, und schwebt über ihm. So wird Horus gezeugt. Die Szene ist im Tempel Sethos’ I. in Abydos in Stein gehauen. Osiris wird König im Totenreich. Mit der Zeit hofften auch gewöhnliche Menschen auf ein neues Leben nach dem Tod, so wie er.",
+        "es": "Isis recompone el cuerpo y lo envuelve en lino. La ayudan su hermana Neftis y el dios Anubis, que tiene cabeza de chacal. Con magia devuelve la vida a Osiris por un breve tiempo. Se transforma en milano, un ave rapaz, y se cierne sobre él. Así es concebido Horus. La escena está tallada en piedra en el templo de Seti I en Abidos. Osiris se convierte en rey del reino de los muertos. Con el tiempo, también la gente corriente esperó una nueva vida después de la muerte, igual que él.",
+        "fr": "Isis reconstitue le corps et l’enveloppe de lin. Sa sœur Nephthys et le dieu Anubis, à tête de chacal, l’aident. Par la magie, elle ramène Osiris à la vie pour un court moment. Elle se change en milan, un oiseau de proie, et plane au-dessus de lui. C’est ainsi qu’Horus est conçu. La scène est sculptée dans la pierre au temple de Séthi Ier à Abydos. Osiris devient roi du royaume des morts. Avec le temps, les gens ordinaires espérèrent eux aussi une nouvelle vie après la mort, comme lui."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Abydos",
+          "en": "Abydos",
+          "de": "Abydos",
+          "es": "Abidos",
+          "fr": "Abydos"
+        },
+        "lat": 26.185,
+        "lon": 31.91889
+      },
+      "sources": [
+        "snl-osirismyten",
+        "snl-isis",
+        "snl-anubis",
+        "wp-abydos-egypt"
+      ]
+    },
+    {
+      "id": "horusbarnet",
+      "at": -199,
+      "camera": {
+        "lat": 24.02083,
+        "lon": 32.88944,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Horus mot Set",
+        "en": "Horus against Set",
+        "de": "Horus gegen Seth",
+        "es": "Horus contra Set",
+        "fr": "Horus contre Seth"
+      },
+      "title": {
+        "sv": "Horus göms i vassen: Isis ö Philae, omkring 200 f.Kr.",
+        "en": "Horus hidden in the reeds: Isis’s island of Philae, about 200 BC",
+        "de": "Horus im Schilf versteckt: die Isis-Insel Philae, um 200 v. Chr.",
+        "es": "Horus escondido entre los juncos: Philae, la isla de Isis, hacia 200 a. C.",
+        "fr": "Horus caché dans les roseaux : Philæ, l’île d’Isis, vers 200 av. J.-C."
+      },
+      "text": {
+        "sv": "Set vill döda barnet. Därför gömmer Isis pojken bland papyrus i Khemmis, en mytisk plats i Nildeltat. En gång sticks Horus av en skorpion, men räddas med magi. Egyptierna hällde vatten över stenar med sådana formler och drack det för att bli friska. Ringen står på ön Philae, där Isis hade ett av sina mest kända tempel. Dit kom pilgrimer från Egypten, Nubien, Kreta och Grekland. Templen flyttades till en ö intill 1977–1979, undan Nilens vatten.",
+        "en": "Set wants to kill the child. So Isis hides the boy among the papyrus at Khemmis, a mythical place in the Nile Delta. Once Horus is stung by a scorpion, but he is saved by magic. The Egyptians poured water over stones bearing such spells and drank it to be healed. The ring marks the island of Philae, where Isis had one of her best-known temples. Pilgrims came there from Egypt, Nubia, Crete and Greece. The temples were moved to a nearby island in 1977–1979, away from the waters of the Nile.",
+        "de": "Seth will das Kind töten. Deshalb versteckt Isis den Jungen zwischen Papyruspflanzen in Chemmis, einem mythischen Ort im Nildelta. Einmal wird Horus von einem Skorpion gestochen, aber durch Magie gerettet. Die Ägypter gossen Wasser über Steine mit solchen Sprüchen und tranken es, um gesund zu werden. Der Ring steht auf der Insel Philae, wo Isis einen ihrer bekanntesten Tempel hatte. Dorthin kamen Pilger aus Ägypten, Nubien, Kreta und Griechenland. Die Tempel wurden 1977–1979 auf eine benachbarte Insel versetzt, um sie vor dem Wasser des Nils zu schützen.",
+        "es": "Set quiere matar al niño. Por eso Isis lo esconde entre los papiros en Quemis, un lugar mítico del delta del Nilo. Una vez, un escorpión pica a Horus, pero la magia lo salva. Los egipcios vertían agua sobre piedras con esas fórmulas y la bebían para curarse. El anillo señala la isla de Philae, donde Isis tenía uno de sus templos más conocidos. Allí acudían peregrinos de Egipto, Nubia, Creta y Grecia. Los templos se trasladaron a una isla cercana entre 1977 y 1979, lejos de las aguas del Nilo.",
+        "fr": "Seth veut tuer l’enfant. Isis cache donc le garçon parmi les papyrus à Chemmis, un lieu mythique du delta du Nil. Un jour, Horus est piqué par un scorpion, mais la magie le sauve. Les Égyptiens versaient de l’eau sur des pierres portant de telles formules et la buvaient pour guérir. L’anneau marque l’île de Philæ, où Isis avait l’un de ses temples les plus connus. Des pèlerins y venaient d’Égypte, de Nubie, de Crète et de Grèce. Les temples ont été déplacés sur une île voisine en 1977–1979, à l’abri des eaux du Nil."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Philae",
+          "en": "Philae",
+          "de": "Philae",
+          "es": "Philae",
+          "fr": "Philæ"
+        },
+        "lat": 24.02083,
+        "lon": 32.88944
+      },
+      "sources": [
+        "snl-isis",
+        "gutenberg-budge-legends-of-the-gods",
+        "wp-metternich-stela",
+        "wp-osiris-myth",
+        "wp-philae-temple",
+        "unesco-88"
+      ]
+    },
+    {
+      "id": "striden",
+      "at": -1146,
+      "camera": {
+        "lat": 25.72056,
+        "lon": 32.61028,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Horus mot Set",
+        "en": "Horus against Set",
+        "de": "Horus gegen Seth",
+        "es": "Horus contra Set",
+        "fr": "Horus contre Seth"
+      },
+      "title": {
+        "sv": "Åttio år av strid: en papyrus från Thebe, omkring 1149–1145 f.Kr.",
+        "en": "Eighty years of strife: a papyrus from Thebes, about 1149–1145 BC",
+        "de": "Achtzig Jahre Streit: ein Papyrus aus Theben, um 1149–1145 v. Chr.",
+        "es": "Ochenta años de lucha: un papiro de Tebas, hacia 1149–1145 a. C.",
+        "fr": "Quatre-vingts ans de lutte : un papyrus de Thèbes, vers 1149–1145 av. J.-C."
+      },
+      "text": {
+        "sv": "Den vuxne Horus kräver sin fars tron. En papyrus från Thebe berättar med humor hur han och Set tävlar och tvistar inför gudarna i åttio år. De kappas i båtar och slåss som flodhästar. Horus vinner gång på gång, men domaren håller på Set. I andra texter sticker Set ut Horus ena öga, men med hjälp av visdomsguden Thot blir det helt igen. Till slut blir Horus kung på jorden. Set får bli stormgud hos solguden Ra i himlen. I andra versioner förvisas han till öknen.",
+        "en": "The grown-up Horus claims his father’s throne. A papyrus from Thebes tells with humour how he and Set compete and argue before the gods for eighty years. They race in boats and fight as hippopotami. Horus wins time after time, but the judge favours Set. In other texts Set puts out one of Horus’s eyes, but with the help of Thoth, god of wisdom, it is made whole again. In the end Horus becomes king on earth. Set becomes a storm god with the sun god Ra in the sky. In other versions he is banished to the desert.",
+        "de": "Der erwachsene Horus fordert den Thron seines Vaters. Ein Papyrus aus Theben erzählt mit Humor, wie er und Seth achtzig Jahre lang vor den Göttern wetteifern und streiten. Sie fahren um die Wette Boot und kämpfen als Nilpferde. Horus gewinnt immer wieder, doch der Richter hält zu Seth. In anderen Texten sticht Seth Horus ein Auge aus, aber mithilfe von Thot, dem Gott der Weisheit, wird es wieder heil. Am Ende wird Horus König auf Erden. Seth wird Sturmgott beim Sonnengott Re im Himmel. In anderen Fassungen wird er in die Wüste verbannt.",
+        "es": "Ya adulto, Horus reclama el trono de su padre. Un papiro de Tebas cuenta con humor cómo él y Set compiten y discuten ante los dioses durante ochenta años. Hacen carreras en barca y luchan convertidos en hipopótamos. Horus gana una y otra vez, pero el juez favorece a Set. En otros textos, Set le saca un ojo a Horus, pero con ayuda de Thot, dios de la sabiduría, queda entero de nuevo. Al final, Horus se convierte en rey en la tierra. Set pasa a ser dios de las tormentas junto al dios solar Ra en el cielo. En otras versiones lo destierran al desierto.",
+        "fr": "Devenu adulte, Horus réclame le trône de son père. Un papyrus de Thèbes raconte avec humour comment lui et Seth rivalisent et se disputent devant les dieux pendant quatre-vingts ans. Ils font la course en bateau et se battent sous la forme d’hippopotames. Horus gagne à chaque fois, mais le juge favorise Seth. Dans d’autres textes, Seth crève un œil à Horus, mais avec l’aide de Thot, dieu de la sagesse, l’œil redevient entier. À la fin, Horus devient roi sur terre. Seth devient dieu de l’orage auprès du dieu solaire Rê, au ciel. Dans d’autres versions, il est banni dans le désert."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Thebe",
+          "en": "Thebes",
+          "de": "Theben",
+          "es": "Tebas",
+          "fr": "Thèbes"
+        },
+        "lat": 25.72056,
+        "lon": 32.61028,
+        "approx": true
+      },
+      "sources": [
+        "wp-contendings-horus-seth",
+        "snl-horus",
+        "snl-osirismyten",
+        "wp-osiris-myth",
+        "wp-thebes-egypt"
+      ]
+    },
+    {
+      "id": "edfu",
+      "at": -56,
+      "camera": {
+        "lat": 24.97778,
+        "lon": 32.87333,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Horus mot Set",
+        "en": "Horus against Set",
+        "de": "Horus gegen Seth",
+        "es": "Horus contra Set",
+        "fr": "Horus contre Seth"
+      },
+      "title": {
+        "sv": "Horus spetsar flodhästen: templet i Edfu, 237–57 f.Kr.",
+        "en": "Horus spears the hippopotamus: the temple of Edfu, 237–57 BC",
+        "de": "Horus durchbohrt das Nilpferd: der Tempel von Edfu, 237–57 v. Chr.",
+        "es": "Horus alancea al hipopótamo: el templo de Edfu, 237–57 a. C.",
+        "fr": "Horus transperce l’hippopotame : le temple d’Edfou, 237–57 av. J.-C."
+      },
+      "text": {
+        "sv": "I Horus tempel i Edfu är striden huggen på väggarna i text och bild. Här är Set en flodhäst, och Horus spetsar honom. Kanske spelades berättelsen upp som ett drama i templet. En annan inskrift berättar hur Horus av Edfu flyger upp som en bevingad solskiva och besegrar solgudens fiender. Den levande kungen sågs som Horus på jorden. Templet byggdes 237–57 f.Kr. på platsen för ett äldre Horustempel och är ett av de bäst bevarade i Egypten.",
+        "en": "In the temple of Horus at Edfu the struggle is carved on the walls in words and pictures. Here Set is a hippopotamus, and Horus spears him. The story may have been performed as a drama in the temple. Another inscription tells how Horus of Edfu flies up as a winged sun disk and defeats the sun god’s enemies. The living king was seen as Horus on earth. The temple was built in 237–57 BC on the site of an older temple of Horus and is one of the best preserved in Egypt.",
+        "de": "Im Horustempel von Edfu ist der Kampf in Wort und Bild in die Wände gemeißelt. Hier ist Seth ein Nilpferd, und Horus durchbohrt ihn. Vielleicht wurde die Erzählung im Tempel als Drama aufgeführt. Eine andere Inschrift berichtet, wie Horus von Edfu als geflügelte Sonnenscheibe auffliegt und die Feinde des Sonnengottes besiegt. Der lebende König galt als Horus auf Erden. Der Tempel wurde 237–57 v. Chr. an der Stelle eines älteren Horustempels gebaut und ist einer der am besten erhaltenen in Ägypten.",
+        "es": "En el templo de Horus en Edfu, la lucha está grabada en las paredes con textos e imágenes. Aquí Set es un hipopótamo, y Horus lo alancea. Quizá el relato se representaba como un drama en el templo. Otra inscripción cuenta cómo Horus de Edfu alza el vuelo como un disco solar alado y derrota a los enemigos del dios solar. Al rey vivo se lo consideraba Horus en la tierra. El templo se construyó entre 237 y 57 a. C. en el lugar de un templo de Horus más antiguo y es uno de los mejor conservados de Egipto.",
+        "fr": "Dans le temple d’Horus à Edfou, la lutte est gravée sur les murs en textes et en images. Ici, Seth est un hippopotame, et Horus le transperce. Le récit était peut-être joué comme un drame dans le temple. Une autre inscription raconte comment Horus d’Edfou s’envole sous la forme d’un disque solaire ailé et vainc les ennemis du dieu solaire. Le roi vivant était considéré comme Horus sur terre. Le temple fut construit de 237 à 57 av. J.-C. à l’emplacement d’un temple d’Horus plus ancien. C’est l’un des mieux conservés d’Égypte."
+      },
+      "question": {
+        "sv": "Varför kan det ha varit viktigt för en kung att liknas vid Horus?",
+        "en": "Why might it have mattered to a king to be likened to Horus?",
+        "de": "Warum kann es für einen König wichtig gewesen sein, mit Horus verglichen zu werden?",
+        "es": "¿Por qué pudo ser importante para un rey que lo compararan con Horus?",
+        "fr": "Pourquoi pouvait-il être important pour un roi d’être comparé à Horus ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Edfu",
+          "en": "Edfu",
+          "de": "Edfu",
+          "es": "Edfu",
+          "fr": "Edfou"
+        },
+        "lat": 24.97778,
+        "lon": 32.87333
+      },
+      "sources": [
+        "wp-temple-of-edfu",
+        "snl-horus",
+        "gutenberg-budge-legends-of-the-gods"
+      ]
+    },
+    {
+      "id": "dendera",
+      "at": -53,
+      "camera": {
+        "lat": 26.14167,
+        "lon": 32.67028,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Horus mot Set",
+        "en": "Horus against Set",
+        "de": "Horus gegen Seth",
+        "es": "Horus contra Set",
+        "fr": "Horus contre Seth"
+      },
+      "title": {
+        "sv": "Hathor reser till Horus: Dendera, 54 f.Kr.",
+        "en": "Hathor travels to Horus: Dendera, 54 BC",
+        "de": "Hathor reist zu Horus: Dendera, 54 v. Chr.",
+        "es": "Hathor viaja hasta Horus: Dendera, 54 a. C.",
+        "fr": "Hathor se rend chez Horus : Dendérah, 54 av. J.-C."
+      },
+      "text": {
+        "sv": "Hathor hör ihop med fest, glädje, musik och dans. I en del källor ammar och skyddar hon Horus när han är barn. I Edfu är hon i stället hans brud. Varje år reste Hathor söderut från sitt tempel i Dendera till Horus i Edfu, och deras heliga bröllop firades med en stor fest. Horus har många former, och släktskapen mellan gudarna växlar mellan texterna. Bygget av det tempel som står i Dendera i dag började 54 f.Kr.",
+        "en": "Hathor belongs with festivity, joy, music and dance. In some sources she nurses and protects Horus when he is a child. At Edfu she is instead his bride. Every year Hathor travelled south from her temple at Dendera to Horus at Edfu, and their sacred marriage was celebrated with a great festival. Horus has many forms, and the family ties between the gods vary from text to text. Work on the temple that stands at Dendera today began in 54 BC.",
+        "de": "Hathor gehört zu Fest, Freude, Musik und Tanz. In manchen Quellen stillt und beschützt sie Horus, als er ein Kind ist. In Edfu ist sie dagegen seine Braut. Jedes Jahr reiste Hathor von ihrem Tempel in Dendera nach Süden zu Horus in Edfu, und ihre heilige Hochzeit wurde mit einem großen Fest gefeiert. Horus hat viele Formen, und die Verwandtschaft der Götter wechselt von Text zu Text. Der Bau des Tempels, der heute in Dendera steht, begann 54 v. Chr.",
+        "es": "Hathor está ligada a la fiesta, la alegría, la música y la danza. En algunas fuentes amamanta y protege a Horus cuando es niño. En Edfu, en cambio, es su novia. Cada año Hathor viajaba hacia el sur desde su templo de Dendera hasta Horus, en Edfu, y su matrimonio sagrado se celebraba con una gran fiesta. Horus tiene muchas formas, y el parentesco entre los dioses varía de un texto a otro. La construcción del templo que hoy se alza en Dendera empezó en 54 a. C.",
+        "fr": "Hathor est liée à la fête, à la joie, à la musique et à la danse. Dans certaines sources, elle allaite et protège Horus enfant. À Edfou, elle est au contraire son épouse. Chaque année, Hathor se rendait vers le sud, de son temple de Dendérah jusqu’à Horus à Edfou, et leur mariage sacré était célébré par une grande fête. Horus a de nombreuses formes, et les liens de parenté entre les dieux varient d’un texte à l’autre. La construction du temple qui se dresse aujourd’hui à Dendérah a commencé en 54 av. J.-C."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Dendera",
+          "en": "Dendera",
+          "de": "Dendera",
+          "es": "Dendera",
+          "fr": "Dendérah"
+        },
+        "lat": 26.14167,
+        "lon": 32.67028
+      },
+      "sources": [
+        "snl-hathor",
+        "snl-horus",
+        "wp-temple-of-edfu",
+        "wp-dendera-temple-complex"
+      ]
+    },
+    {
+      "id": "philae-stangs",
+      "at": 537,
+      "camera": {
+        "lat": 24.02083,
+        "lon": 32.88944,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Det som lever kvar",
+        "en": "What lives on",
+        "de": "Was weiterlebt",
+        "es": "Lo que sigue vivo",
+        "fr": "Ce qui perdure"
+      },
+      "title": {
+        "sv": "Isis tempel stängs: Philae, omkring 537",
+        "en": "The temple of Isis is closed: Philae, about 537",
+        "de": "Der Isistempel wird geschlossen: Philae, um 537",
+        "es": "Se cierra el templo de Isis: Philae, hacia 537",
+        "fr": "Le temple d’Isis est fermé : Philæ, vers 537"
+      },
+      "text": {
+        "sv": "Kristendomen spreds i Egypten, men på Philae levde dyrkan av Isis kvar länge. Historikern Prokopios skriver att templet stängdes på order av kejsar Justinianus, och året brukar anges till 537. Men källorna skiljer sig. Store norske leksikon säger 550. Forskaren Jitse Dijkstra menar att den organiserade dyrkan tog slut redan på 400-talet. Unesco skriver att riterna levde kvar till 800-talet. Isis tempel gjordes om till en kyrka.",
+        "en": "Christianity spread in Egypt, but on Philae the worship of Isis lived on for a long time. The historian Procopius writes that the temple was closed by order of the emperor Justinian, and the year is usually given as 537. But the sources differ. Store norske leksikon says 550. The scholar Jitse Dijkstra argues that organised worship ended as early as the 5th century. UNESCO writes that the rites persisted until the 9th century. The temple of Isis was turned into a church.",
+        "de": "Das Christentum breitete sich in Ägypten aus, doch auf Philae lebte die Verehrung der Isis lange fort. Der Historiker Prokop schreibt, der Tempel sei auf Befehl Kaiser Justinians geschlossen worden, und als Jahr wird meist 537 genannt. Doch die Quellen unterscheiden sich. Store norske leksikon nennt 550. Der Forscher Jitse Dijkstra meint, die organisierte Verehrung habe schon im 5. Jahrhundert geendet. Die UNESCO schreibt, die Riten hätten bis ins 9. Jahrhundert fortbestanden. Der Isistempel wurde in eine Kirche umgewandelt.",
+        "es": "El cristianismo se extendió por Egipto, pero en Philae el culto a Isis pervivió mucho tiempo. El historiador Procopio escribe que el templo se cerró por orden del emperador Justiniano, y suele darse el año 537. Pero las fuentes difieren. Store norske leksikon dice 550. El investigador Jitse Dijkstra sostiene que el culto organizado terminó ya en el siglo V. La UNESCO escribe que los ritos perduraron hasta el siglo IX. El templo de Isis se convirtió en iglesia.",
+        "fr": "Le christianisme se répandit en Égypte, mais à Philæ le culte d’Isis survécut longtemps. L’historien Procope écrit que le temple fut fermé sur ordre de l’empereur Justinien, et l’on donne généralement l’année 537. Mais les sources divergent. Store norske leksikon indique 550. Le chercheur Jitse Dijkstra estime que le culte organisé prit fin dès le Ve siècle. L’UNESCO écrit que les rites perdurèrent jusqu’au IXe siècle. Le temple d’Isis fut transformé en église."
+      },
+      "status": "omtvistat",
+      "question": {
+        "sv": "Varför kan det vara svårt att säga exakt när en religion tar slut?",
+        "en": "Why can it be hard to say exactly when a religion ends?",
+        "de": "Warum kann es schwer sein, genau zu sagen, wann eine Religion endet?",
+        "es": "¿Por qué puede ser difícil decir exactamente cuándo termina una religión?",
+        "fr": "Pourquoi peut-il être difficile de dire exactement quand une religion prend fin ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Philae",
+          "en": "Philae",
+          "de": "Philae",
+          "es": "Philae",
+          "fr": "Philæ"
+        },
+        "lat": 24.02083,
+        "lon": 32.88944
+      },
+      "sources": [
+        "wp-philae-temple",
+        "snl-religion-i-det-gamle-egypt",
+        "unesco-88"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2025,
+      "camera": {
+        "lat": 30.07222,
+        "lon": 31.27556,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Det som lever kvar",
+        "en": "What lives on",
+        "de": "Was weiterlebt",
+        "es": "Lo que sigue vivo",
+        "fr": "Ce qui perdure"
+      },
+      "title": {
+        "sv": "Thots månad, och tron på gudarna i dag",
+        "en": "Thoth’s month, and belief in the gods today",
+        "de": "Thots Monat und der Glaube an die Götter heute",
+        "es": "El mes de Thot y la fe en los dioses hoy",
+        "fr": "Le mois de Thot et la foi dans les dieux aujourd’hui"
+      },
+      "text": {
+        "sv": "Guden Thot lever kvar i almanackan. Den koptiska kalenderns första månad, Thout, har fått sitt namn efter honom. Nyåret infaller den 11 september, eller den 12 före ett skottår. Kalendern används av koptiska kristna kyrkor och av både kristna och muslimska bönder i Egypten. Ringen står vid den koptisk-ortodoxa kyrkans katedral i Kairo. I dag finns också människor som dyrkar de gamla gudarna. Deras religion, kemetismen, växte fram på 1970-talet. En del av dem menar att traditionen är obruten, men det går inte att bevisa historiskt.",
+        "en": "The god Thoth lives on in the calendar. The first month of the Coptic calendar, Thout, takes its name from him. The new year falls on 11 September, or on the 12th before a leap year. The calendar is used by Coptic Christian churches and by both Christian and Muslim farmers in Egypt. The ring marks the cathedral of the Coptic Orthodox Church in Cairo. Today there are also people who worship the old gods. Their religion, Kemetism, emerged in the 1970s. Some of them hold that the tradition is unbroken, but this cannot be proved historically.",
+        "de": "Der Gott Thot lebt im Kalender weiter. Der erste Monat des koptischen Kalenders, Thout, ist nach ihm benannt. Das Neujahr fällt auf den 11. September oder, vor einem Schaltjahr, auf den 12. Der Kalender wird von koptischen christlichen Kirchen und von christlichen wie muslimischen Bauern in Ägypten verwendet. Der Ring steht bei der Kathedrale der koptisch-orthodoxen Kirche in Kairo. Heute gibt es auch Menschen, die die alten Götter verehren. Ihre Religion, der Kemetismus, entstand in den 1970er-Jahren. Manche von ihnen halten die Tradition für ungebrochen, doch das lässt sich historisch nicht beweisen.",
+        "es": "El dios Thot sigue vivo en el calendario. El primer mes del calendario copto, Thout, toma su nombre de él. El año nuevo cae el 11 de septiembre, o el 12 antes de un año bisiesto. Utilizan el calendario las iglesias cristianas coptas y los agricultores de Egipto, tanto cristianos como musulmanes. El anillo señala la catedral de la Iglesia ortodoxa copta en El Cairo. Hoy también hay personas que rinden culto a los antiguos dioses. Su religión, el kemetismo, surgió en los años setenta del siglo XX. Algunas sostienen que la tradición no se ha interrumpido, pero no se puede demostrar históricamente.",
+        "fr": "Le dieu Thot survit dans le calendrier. Le premier mois du calendrier copte, Thout, tire son nom de lui. Le nouvel an tombe le 11 septembre, ou le 12 avant une année bissextile. Ce calendrier est utilisé par les Églises chrétiennes coptes et par les agriculteurs d’Égypte, chrétiens comme musulmans. L’anneau marque la cathédrale de l’Église copte orthodoxe au Caire. Aujourd’hui, des personnes vénèrent aussi les anciens dieux. Leur religion, le kémitisme, est apparue dans les années 1970. Certaines estiment que la tradition est ininterrompue, mais cela ne peut pas être prouvé historiquement."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Kairo",
+          "en": "Cairo",
+          "de": "Kairo",
+          "es": "El Cairo",
+          "fr": "Le Caire"
+        },
+        "lat": 30.07222,
+        "lon": 31.27556
+      },
+      "sources": [
+        "wp-thout",
+        "wp-coptic-calendar",
+        "wp-coptic-orthodox-church",
+        "wp-saint-marks-cathedral-cairo",
+        "wp-kemetism"
+      ]
+    }
+  ]
+}
