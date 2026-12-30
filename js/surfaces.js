@@ -167,9 +167,9 @@ export function createSurfaces(closes = CLOSES) {
      * funktion), och `central` (standard sant för dialog, popover och uppdrag) tar med ytan i det centrala Escape.
      * `modal: true` (#4336, förslagsformuläret) gör ytan modal: medan den är öppen är modalOpen() sann och toppraden blockeras (main.js).
      */
-    register(id, group, close, { isOpen = null, opener = null, central = group !== 'meny' && group !== 'sidopanel', modal = false, backable = null } = {}) {
+    register(id, group, close, { isOpen = null, opener = null, central = group !== 'meny' && group !== 'sidopanel', modal = false, backable = null, card = false } = {}) {
       if (!closes[group]) throw new Error(`Okänd ytgrupp: ${group}`);
-      members.set(id, { group, close, isOpen, opener, central, modal, backable, openedAt: 0 });
+      members.set(id, { group, close, isOpen, opener, central, modal, backable, card, openedAt: 0 });
     },
     /** Ytan `id` har öppnats: stäng alla andra ytor i de grupper som dess grupp stänger. */
     opened(id) {
@@ -296,6 +296,16 @@ export function createSurfaces(closes = CLOSES) {
       top.close(false);
       this.sync();
       return true;
+    },
+    /** Är ett kort öppet (anmält med `card: true`: platskortet och händelsekortet)? Tillbaka stänger det (#5346, js/controllers/back.js). */
+    cardOpen() {
+      for (const m of members.values()) if (m.card && m.isOpen?.()) return true;
+      return false;
+    },
+    /** Stänger det öppna kortet, som med krysset men utan att flytta fokus. */
+    closeCard() {
+      for (const m of members.values()) if (m.card && m.isOpen?.()) m.close(false);
+      this.sync();
     },
     /** Stäng en hel grupp, utom möjligen `except`. */
     closeGroup(group, except = null) {

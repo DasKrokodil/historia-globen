@@ -1099,6 +1099,12 @@ async function run(browser, vp) {
       await tab.waitForSelector('#focus-menu [data-key="place:danmark"]', { timeout: T.step });
       await tab.press('#focus-menu .focus-search', 'Enter');
       await tab.waitForFunction(() => /f=place:danmark/.test(location.hash) && !document.getElementById('focus-bar').hidden, null, { timeout: T.step });
+      await tab.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+      await tab.waitForTimeout(800);
+      await tab.goBack(); // första Tillbaka stänger platskortet, Följ står kvar (#5346)
+      await tab.locator('#detail').waitFor({ state: 'hidden', timeout: T.step });
+      if (await tab.locator('#focus-bar').isHidden()) throw new Error('första Tillbaka stängde Följ tillsammans med kortet');
+      await tab.waitForTimeout(500);
       await tab.goBack();
       await tab.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
       if (!await arStart()) throw new Error(`Tillbaka efter Följ gav ${await tab.evaluate(() => location.hash)}, väntade startvyn y=${yStart}`);
@@ -3389,6 +3395,17 @@ async function run(browser, vp) {
       await tp.locator('#focus-menu .focus-search').fill('1066 xyzzy');
       await tp.waitForSelector('#focus-menu [data-key="year:1066"]', { timeout: T.step });
       if (!/1066/.test(await tp.textContent('#focus-menu [data-key="year:1066"]'))) throw new Error('hopp-raden saknar året');
+      // #5447: en datumfras ger årtalet, inte dagen; ett år utanför tidslinjen ger ingen rad; raden är minst 44 px hög
+      await tp.locator('#focus-menu .focus-search').fill('14 oktober 1066 xyzzy');
+      await tp.waitForSelector('#focus-menu [data-key="year:1066"]', { timeout: T.step });
+      if (await tp.locator('#focus-menu [data-key="year:14"]').count()) throw new Error('dagen i datumfrasen togs för ett år');
+      const hojd = (await tp.locator('#focus-menu [data-key="year:1066"]').boundingBox()).height;
+      if (hojd < 43.5) throw new Error(`hopp-raden är ${hojd.toFixed(0)} px hög, under 44`);
+      await tp.locator('#focus-menu .focus-search').fill('99999');
+      await tp.waitForTimeout(500);
+      if (await tp.locator('#focus-menu [data-key^="year:"]').count()) throw new Error('"99999" gav en hopp-rad utanför tidslinjen');
+      await tp.locator('#focus-menu .focus-search').fill('1066 xyzzy');
+      await tp.waitForSelector('#focus-menu [data-key="year:1066"]', { timeout: T.step });
       await tp.locator('#focus-menu [data-key="year:1066"]').tap();
       await tp.waitForFunction(() => /1066/.test(location.hash), null, { timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
@@ -11471,7 +11488,8 @@ async function run(browser, vp) {
       if (!(await tp.isHidden('#detail')) || await tp.isHidden('#focus-bar')) throw new Error('första Escape ska bara stänga temakortet');
       await tp.keyboard.press('Escape');
       await tp.waitForFunction(() => document.getElementById('focus-bar').hidden, null, { timeout: T.step });
-      const returnButton = 'more-toggle'; // Sök ligger i den stängda menyn i alla bredder: Meny-knappen får fokus (#530, #4261)
+      // Knappen man startade från (#4208, #5447): Sök i toppraden (nya sidan), annars Meny, eftersom Sök ligger i den stängda menyn (#530, #4261)
+      const returnButton = await sokKnapp(tp) === '#btn-search' ? 'btn-search' : 'more-toggle';
       if (await tp.evaluate(id => document.activeElement?.id !== id, returnButton)) throw new Error('fokus återgår inte till Sök och följ/Meny när temat avslutas');
 
       // 3. Temagruppen ligger först under Alla, fliken listar temat och raden startar det
@@ -17664,7 +17682,8 @@ async function run(browser, vp) {
   await check('fokus efter Escape: ett kort som öppnades från Sök och följ ger fokus tillbaka dit, med mus och tangentbord (#1696)', async () => {
     const { tp, tctx, errs } = await placeTapPage('#y=1827', 'escape1696');
     try {
-      const returnButton = 'more-toggle'; // Sök ligger i den stängda menyn i alla bredder: Meny-knappen får fokus (#530, #4261)
+      // Knappen man startade från (#4208, #5447): Sök i toppraden (nya sidan), annars Meny, eftersom Sök ligger i den stängda menyn (#530, #4261)
+      const returnButton = await sokKnapp(tp) === '#btn-search' ? 'btn-search' : 'more-toggle';
       const out = [];
       // Länder, inte landskap: ett landskap öppnar platsens karta av sig själv (#2514) och lägger fokus på Lämna platsens karta
       for (const [how, place, query] of [['mus', 'sverige', 'Sverige'], ['tangentbord', 'danmark', 'Danmark']]) {
@@ -17689,6 +17708,108 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return out.join(', ');
     } finally { await tctx.close(); }
+  });
+
+  // #5447 (UX-fynd före 7.2): (1) beskedet att Jämför två tider inte får börja försvann direkt när menyn stängdes, (8) Nästa i Kom igång
+  // var avklippt i liggande telefon, (9) Escape ur Följ som startats från Sök i toppraden gav fokus till Meny. Egna sidor i egna storlekar.
+  await check('ux-fynd 7.2: beskedet från Jämför står kvar, Nästa i Kom igång syns och Escape ger fokus till Sök (#5447)', async () => {
+    const size = vp.name === 'mobil' ? { width: 400, height: 800 } : { width: 800, height: 380 };
+    const ctx = await newTestContext(browser, { viewport: size });
+    try {
+      const pg = await ctx.newPage(), errs = [];
+      pg.on('pageerror', e => errs.push(e.message));
+      await pg.goto(`${BASE}?ny=ux5447`);
+      await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const karta = async sel => { // nya sidan: Glob, Platt karta och Jämför ligger under raden Kartor i Meny
+        await oppnaMenyval(pg, sel);
+        if (!await pg.isVisible(sel) && await pg.isVisible('#menu-kartor')) await pg.click('#menu-kartor');
+        await pg.click(sel);
+      };
+      if (vp.name === 'mobil') await karta('#btn-flat');
+      await karta('#btn-compare');
+      await pg.waitForSelector('#link-notice-card:not([hidden])', { timeout: T.step });
+      await pg.waitForTimeout(600);
+      const notice = await pg.evaluate(() => document.getElementById('link-notice-card').hidden ? '' : document.getElementById('link-notice-text').textContent);
+      if (!/Jämförelsen/.test(notice)) throw new Error(`beskedet från Jämför står inte kvar: ${notice || '(dolt)'}`);
+      if (vp.name === 'mobil') await karta('#btn-globe');
+      else {
+        await oppnaMenyval(pg, '#btn-intro');
+        await pg.click('#btn-intro');
+        await pg.waitForSelector('#intro:not([hidden]) #intro-next', { state: 'visible', timeout: T.step });
+        const clipped = await pg.evaluate(() => {
+          const box = document.querySelector('#intro .intro-box').getBoundingClientRect(), next = document.getElementById('intro-next').getBoundingClientRect();
+          return next.bottom - Math.min(box.bottom, innerHeight);
+        });
+        if (clipped > 0.5) throw new Error(`Nästa i Kom igång är klippt ${clipped.toFixed(1)} px`);
+        await pg.keyboard.press('Escape');
+        await pg.waitForSelector('#intro', { state: 'hidden', timeout: T.step });
+      }
+      await pg.click('#btn-search');
+      await pg.fill('#focus-menu .focus-search', 'Sverige');
+      await pg.locator('#focus-menu [data-key="place:sverige"]').first().click();
+      await pg.waitForSelector('#detail:not([hidden]) .place-type', { state: 'visible', timeout: T.step });
+      for (const target of ['kortet', 'Följ']) { // första Escape stänger kortet, andra lämnar Följ
+        await pg.keyboard.press('Escape');
+        await pg.waitForFunction(() => document.activeElement?.id === 'btn-search', null, { timeout: T.step }).catch(async () => {
+          throw new Error(`fokus efter Escape ur ${target} står på ${await pg.evaluate(() => document.activeElement?.id || document.activeElement?.tagName)}, inte på Sök`);
+        });
+      }
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `${size.width}×${size.height}`;
+    } finally { await ctx.close(); }
+  });
+
+  // #5447 (UX-fynd före 7.2), punkt 2 och 3: "Nästa paus" låg bakom Följ-raden på dator, och i liggande telefon var Följ-raden för ett ämne
+  // tre rader med 31 px höga knappar. Dator provar 1280 × 800, mobil provar liggande 800 × 380.
+  await check('ux-fynd 7.2: Följ ett ämne har en låg rad i liggande och döljer inte Nästa paus på dator (#5447)', async () => {
+    const dator = vp.name !== 'mobil', size = dator ? { width: 1280, height: 800 } : { width: 800, height: 380 };
+    const ctx = await newTestContext(browser, { viewport: size, hasTouch: !dator });
+    try {
+      const pg = await ctx.newPage(), errs = [];
+      pg.on('pageerror', e => errs.push(e.message));
+      await pg.goto(`${BASE}?ny=ux5447f`);
+      await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pg.click('#amne-knapp');
+      await pg.getByText('Personer', { exact: true }).first().click();
+      await pg.waitForSelector('#focus-bar:not([hidden]) #focus-next-event', { state: 'visible', timeout: T.step });
+      if (dator) await pg.waitForSelector('#next-pause:not([hidden])', { state: 'visible', timeout: T.step });
+      await pg.waitForTimeout(500);
+      const m = await pg.evaluate(() => {
+        const bar = document.getElementById('focus-bar').getBoundingClientRect(), pause = document.getElementById('next-pause').getBoundingClientRect();
+        const low = [...document.querySelectorAll('#focus-bar button')].filter(b => b.getClientRects().length && b.getBoundingClientRect().height < 43.5).map(b => b.id);
+        return { height: bar.height, overlap: bar.bottom - pause.top, low };
+      });
+      if (dator && m.overlap > 0.5) throw new Error(`Nästa paus ligger ${m.overlap.toFixed(1)} px bakom Följ-raden`);
+      if (!dator && (m.height > 90 || m.low.length)) throw new Error(`Följ-raden är ${m.height.toFixed(0)} px hög, knappar under 44 px: ${m.low.join(', ') || 'inga'}`);
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return dator ? `dator: ${(-m.overlap).toFixed(0)} px under raden` : `liggande: raden ${m.height.toFixed(0)} px`;
+    } finally { await ctx.close(); }
+  });
+
+  // #5447 (UX-fynd före 7.2), punkt 4: i liggande telefon låg animationsrutan över det stora årtalet och märkningen var avklippt
+  await check('ux-fynd 7.2: animationsrutan i liggande täcker inte årtalet och märkningen syns (#5447)', async () => {
+    const ctx = await newTestContext(browser, { viewport: { width: 800, height: 380 }, hasTouch: true });
+    try {
+      const pg = await ctx.newPage(), errs = [];
+      pg.on('pageerror', e => errs.push(e.message));
+      await pg.goto(`${BASE}?ny=ux5447a`);
+      await pg.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await pg.click('#btn-search');
+      await pg.fill('#focus-menu .focus-search', 'Titanic');
+      await pg.locator('#focus-menu [data-key="event:titanic-sjunker"]').click();
+      await pg.locator('#detail .moment-btn').first().click();
+      await pg.waitForSelector('.animation-ruta:not([hidden]) .animation-om strong', { state: 'visible', timeout: T.step });
+      await pg.waitForTimeout(1500);
+      const m = await pg.evaluate(() => {
+        const box = document.querySelector('.animation-ruta'), r = box.getBoundingClientRect(), mark = box.querySelector('.animation-om strong').getBoundingClientRect();
+        const hit = document.elementFromPoint(mark.left + mark.width / 2, mark.top + mark.height / 2);
+        return { top: r.top, year: document.getElementById('year-big').getBoundingClientRect().bottom, inBox: mark.top >= r.top - 0.5 && mark.bottom <= r.bottom + 0.5, seen: !!hit?.closest('.animation-om') };
+      });
+      if (m.top < m.year - 0.5) throw new Error(`rutan börjar ${(m.year - m.top).toFixed(0)} px ovanför årtalets nederkant`);
+      if (!m.inBox || !m.seen) throw new Error('märkningen Illustration syns inte hel');
+      if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
+      return `rutan börjar ${(m.top - m.year).toFixed(0)} px under årtalet`;
+    } finally { await ctx.close(); }
   });
 
   // #1163: platser i turens steg, i lektionsläget och i tidsintervallet. Turen är en provtur som läggs in i turlistan med route:
@@ -18224,6 +18345,18 @@ async function run(browser, vp) {
     await pg.waitForFunction(n => window.__shared.length > n, before, { timeout: T.step });
     return pg.evaluate(() => window.__shared.at(-1));
   };
+  /** Bakåt förbi det öppna kortet: första trycket stänger kortet och platsen följs kvar (#5346), nästa går till vyn före. */
+  const backPastCard = async (aw, pg) => {
+    if (await pg.isVisible('#detail')) {
+      const focus = (await viewNow(pg)).focus;
+      await pg.waitForTimeout(500);
+      await aw.goBack();
+      await pg.locator('#detail').waitFor({ state: 'hidden', timeout: T.step });
+      if ((await viewNow(pg)).focus !== focus) throw new Error('första Bakåt skulle bara stänga kortet');
+      await pg.waitForTimeout(500);
+    }
+    await aw.goBack();
+  };
   const parts = link => new URLSearchParams(new URL(link).hash.slice(1));
   await check('platsens adress: Dela, Bakåt/Framåt och en delad länk startar rätt plats (#1162)', async () => {
     const { tp, tctx, errs, aw } = await placeAddrPage();
@@ -18233,7 +18366,7 @@ async function run(browser, vp) {
       await setHash(tp, '#y=1000&f=place:gronland');
       await focusIs(tp, /Grönland/);
       await tp.waitForFunction(() => location.hash.includes('f=place:gronland'), null, { timeout: T.step });
-      await aw.goBack();
+      await backPastCard(aw, tp);
       await noFocus(tp);
       if (!(await tp.isHidden('#detail'))) throw new Error('platskortet låg kvar efter Bakåt till vyn utan plats');
       await aw.goForward();
@@ -18251,7 +18384,7 @@ async function run(browser, vp) {
       // Bakåt och Framåt mellan två platser, och efter Avsluta platsen
       await setHash(tp, '#y=1000&f=place:aotearoa');
       await focusIs(tp, /Aotearoa/);
-      await aw.goBack();
+      await backPastCard(aw, tp);
       await focusIs(tp, /Grönland/);
       if (!/f=place:gronland/.test(await tp.evaluate(() => location.hash))) throw new Error('adressen följde inte med Bakåt till Grönland');
       await aw.goForward();
@@ -18259,9 +18392,9 @@ async function run(browser, vp) {
       await tp.click('#focus-exit');
       await tp.waitForFunction(() => !location.hash.includes('f='), null, { timeout: T.step });
       await noFocus(tp);
-      await aw.goBack();
+      await backPastCard(aw, tp);
       await focusIs(tp, /Aotearoa/);
-      await aw.goBack();
+      await backPastCard(aw, tp);
       await focusIs(tp, /Grönland/);
       if (errs.length) throw new Error(`fel i konsolen: ${errs.join(' | ')}`);
       return 'Bakåt och Framåt mellan vy, plats och plats; Dela ger f=place:<id>; en delad länk startar rätt plats';
@@ -18283,7 +18416,7 @@ async function run(browser, vp) {
       const hp = parts(link);
       if (hp.get('f') !== 'place:gronland' || hp.get('y') !== '1950' || hp.has('y2')) throw new Error(`länken efter intervallet är fel: ${link}`);
       // Bakåt från platsen går tillbaka till intervallet (raden visas, året är spannet), Framåt till platsen
-      await aw.goBack();
+      await backPastCard(aw, tp);
       await tp.waitForFunction(() => !document.getElementById('range-bar').hidden && document.getElementById('focus-bar').hidden, null, { timeout: T.step });
       const back = await viewNow(tp);
       if (back.year !== '1900–1950' || back.card || !/y2=1950/.test(back.hash)) throw new Error(`Bakåt gav inte tillbaka intervallet: ${JSON.stringify(back)}`);
@@ -36253,6 +36386,49 @@ async function runTillbakaYta(browser) {
     if (len1 < 1) throw new Error('ingen historik');
     results.push({ name, ok: true });
   } catch (e) { results.push({ name, ok: false, note: String(e.message).split('\n')[0] }); } finally { await context.close(); }
+  // #5346: kortet först, sedan hela förra vyn (år, karta och ämne). Körs i nya sidan (ämnesknappen), inte som gammal yta
+  gammalYtaNu = false;
+  for (const width of [1280, 400]) {
+    const namn = `Tillbaka stänger först det öppna kortet och går sedan till förra vyn med dess år, karta och ämne, ${width} px (#5346)`;
+    const ctx = await newTestContext(browser, { viewport: { width, height: 800 }, locale: 'sv-SE' });
+    const sida = await ctx.newPage();
+    if (THREE_LOCAL) {
+      const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+      await sida.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      await sida.route(u => isFont(u.href), r => r.abort());
+    }
+    try {
+      await sida.goto(`${BASE}?lang=sv`, { waitUntil: 'domcontentloaded', timeout: T.load });
+      await sida.waitForFunction(() => document.getElementById('loading')?.hidden, null, { timeout: T.load });
+      await sida.waitForSelector('#amne-knapp', { state: 'visible', timeout: T.step });
+      await sida.waitForTimeout(1500);
+      const vy = () => sida.evaluate(() => ({
+        hash: location.hash.replace(/&c=[^&]*/, ''), kort: !document.getElementById('detail').hidden,
+        amne: document.getElementById('amne-knapp').textContent,
+      }));
+      const tillbaka = async () => { await sida.goBack(); await sida.waitForTimeout(1800); return vy(); };
+      const start = await vy();
+      await sida.click('#amne-knapp');
+      await sida.click('.amne-val[data-amne="makt"]');
+      await sida.waitForTimeout(2000);
+      const amne = await vy();
+      await sida.click('#btn-search');
+      await sida.waitForSelector('#focus-menu', { state: 'visible', timeout: T.step });
+      await sida.keyboard.type('Slaget vid Hastings');
+      await sida.waitForTimeout(1200);
+      await sida.keyboard.press('Enter');
+      await sida.waitForSelector('#detail', { state: 'visible', timeout: T.step });
+      await sida.waitForTimeout(2500);
+      const sokt = await vy();
+      const ett = await tillbaka();
+      if (ett.kort || ett.hash !== sokt.hash) throw new Error(`första Tillbaka ska bara stänga kortet: ${JSON.stringify({ sokt, ett })}`);
+      const tva = await tillbaka();
+      if (tva.kort || tva.hash !== amne.hash || tva.amne !== amne.amne) throw new Error(`andra Tillbaka ska ge förra vyn: ${JSON.stringify({ amne, tva })}`);
+      const tre = await tillbaka();
+      if (tre.hash !== start.hash || tre.amne !== start.amne) throw new Error(`tredje Tillbaka ska ge startvyn utan ämne: ${JSON.stringify({ start, tre })}`);
+      results.push({ name: namn, ok: true });
+    } catch (e) { results.push({ name: namn, ok: false, note: String(e.message).split('\n')[0] }); } finally { await ctx.close(); }
+  }
   return results;
 }
 

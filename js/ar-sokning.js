@@ -13,17 +13,23 @@ export function arUrFraga(query) {
   return /^(f|bc|v\.?\s?chr|a\.?\s?c)/i.test(m[2] ?? '') ? 1 - n : n;
 }
 
-/** Ett årtal ur en längre fras (#5284): "1066 Hastings", "slaget 1500 f.Kr.". Tar det första talet som står för sig; null om inget finns. */
+// I en längre fras är ett tal ett årtal om det har "år" framför, en tideräkning efter eller minst tre siffror. Då tas inte dagen i ett datum
+// ("14 oktober 1066", "1 januari 1900") för ett år (#5447).
+const IFRAS = () => new RegExp(`(^|\\s)(${PREFIX}\\s+)?(\\d{1,5})(\\s*(?:${ERA}))?(?=\\s|$|[.,;:!?])`, 'giu');
+const arTraff = query => [...String(query ?? '').matchAll(IFRAS())].find(m => m[2] || m[4] || m[3].length >= 3);
+
+/** Ett årtal ur en längre fras (#5284): "1066 Hastings", "slaget 1500 f.Kr.". Tar det första talet som är ett årtal; null om inget finns. */
 export function arIFras(query) {
-  const m = String(query ?? '').match(new RegExp(`(?:^|\\s)(?:${PREFIX}\\s+)?(\\d{1,5})(?:\\s*(${ERA}))?(?=\\s|$|[.,;:!?])`, 'iu'));
+  const m = arTraff(query);
   if (!m) return null;
-  const n = Number(m[1]);
-  return /^(f|bc|v\.?\s?chr|a\.?\s?c)/i.test(m[2] ?? '') ? 1 - n : n;
+  const n = Number(m[3]);
+  return /^(f|bc|v\.?\s?chr|a\.?\s?c)/i.test(m[4]?.trim() ?? '') ? 1 - n : n;
 }
 
 /** Frågan utan årtalet som arIFras tog ("1066 Hastings" → "Hastings"). */
 export function utanArtal(query) {
-  return String(query ?? '').replace(new RegExp(`(^|\\s)(?:${PREFIX}\\s+)?\\d{1,5}(?:\\s*(?:${ERA}))?(?=\\s|$|[.,;:!?])`, 'iu'), ' ').trim();
+  const q = String(query ?? ''), m = arTraff(q);
+  return (m ? `${q.slice(0, m.index)} ${q.slice(m.index + m[0].length)}` : q).trim();
 }
 
 /** Poster ur sökindexet (js/search-index.js) vars spann täcker året. De som börjar just då först, sedan korta spann före långa. Högst limit. */

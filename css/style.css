@@ -710,6 +710,7 @@ body {
 /* "Följ" ser ut som en knapp till höger i raden (#5347). Trycket går till raden, som är knappen: ingen egen tryckyta och inget extra tabbstopp. */
 .focus-item .focus-folj { flex: none; pointer-events: none; box-sizing: border-box; min-height: 28px; padding: 4px 14px; border: 1px solid var(--control-line); border-radius: 999px; color: var(--parchment); font: 600 12px/1.6 var(--f-body); }
 .focus-item .focus-name { flex: 1 1 0; min-width: 0; overflow-wrap: break-word; } /* långa namn bryts inom raden, inte under färgen */
+.app .focus-item[data-key^="year:"] { min-height: 44px; } /* "Hoppa till år …" (#5447) */
 .focus-also { color: var(--brass); }
 .focus-note { max-width: 320px; } /* förklaring under rubrikerna i Fokus (#138) */
 .layer-heading { margin: 8px 10px 2px; padding-top: 8px; border-top: 1px solid var(--line); font: 600 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
@@ -1496,6 +1497,10 @@ body {
 .intro-funfact { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font: 400 14px/1.5 var(--f-body); color: var(--parchment); }
 .intro-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-height: 38px; margin-top: 18px; }
 .intro-actions .link-btn:first-child { margin-right: auto; }
+/* Låg liggande telefon (#5447): Nästa ligger fast längst ned i Kom igång i stället för att klippas när texten är längre än rutan */
+@media (max-height: 480px) {
+  #intro .intro-actions { position: sticky; bottom: -18px; margin: 10px 0 -18px; padding: 8px 0 10px; background: var(--night-2); }
+}
 .intro-choices { display: grid; gap: 8px; margin-top: 16px; }
 .intro-choice { min-height: 42px; padding: 9px 12px; border: 1px solid var(--control-line); border-radius: 8px; background: var(--night); color: var(--parchment); font: 600 13px/1.25 var(--f-body); cursor: pointer; text-align: left; }
 .intro-choice:hover { border-color: var(--brass); }
@@ -4901,7 +4906,8 @@ span.theme-event:hover { background: none; outline: none; }
   .app.app.focusing:not(.region-view) .focus-bar { bottom: calc(var(--timebar-top, 104px) + 4px); }
   .app.app.focusing.place-sequence:not(.region-view) .focus-more-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; min-height: 44px; padding: 0 14px; white-space: nowrap; order: 7; }
   .app.app.focusing:not(.region-view) .focus-bar .focus-title { flex: 1 1 0; min-width: 140px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-  .app.app.focusing.place-sequence:not(.region-view) .focus-bar:not(.more-open) > :is(#focus-state, #focus-play-hint, #focus-event-count, #focus-scrub, #focus-facts, #focus-region, #focus-origin) { display: none; }
+  .app.app.focusing.place-sequence:not(.region-view) .focus-bar:not(.more-open) > :is(#focus-state, #focus-play-hint, #focus-event-count, #focus-scrub, #focus-facts, #focus-region, #focus-origin, #focus-moved) { display: none; }
+  .app.app.focusing.place-sequence:not(.region-view) .focus-bar > :is(#focus-action, #focus-prev-event, #focus-next-event, #focus-exit, #focus-scrub, #focus-facts, #focus-region, #focus-origin) { min-height: 44px; } /* #5447: tryckytor */
   #app.app.app.app.app.app.focusing.focus-var:not(.touring, .lesson, .region-view) #detail { max-height: calc(100dvh - var(--focus-top, 140px) - 8px - 74px - env(safe-area-inset-top, 0px)); }
   #app.app.app.app.app.app.focusing:not(.touring, .lesson, .region-view) .top-actions { visibility: visible; }
 }
@@ -6767,6 +6773,27 @@ body.sprak-scen :is(.prova-medaljer, #prova-medaljer) { display: none !important
   .slagvy .animation-norr { left: calc(312px + env(safe-area-inset-left)); bottom: 8px; }
 }
 @media print { .animation-ruta, #animation-etiketter { display: none; } }
+/* Tryckytor (#5447, Smått): kreditlänken under bilden och "Tillbaka till {år}" i Följ-raden. Utseendet är detsamma, ytan ligger i ::after */
+@media (max-width: 760px), (pointer: coarse) {
+  .detail .fig-credit a { position: relative; }
+  .detail .fig-credit a::after { content: ""; position: absolute; inset: -13px -4px; }
+}
+@media (min-width: 761px) and (max-height: 480px) {
+  .focus-moved .link-btn { min-height: 44px; }
+}
+
+/* Låg liggande skärm (#5447): rutan är bred och låg längst ned, så att den varken täcker det stora årtalet eller klotets mitt, och märkningen
+   Illustration står på samma rad som knapparna. Spela under rutan döljs så länge: animationen har egna knappar. */
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 761px) {
+  .app.animerar:not(.slagvy) .controls { visibility: hidden; }
+  .app:not(.slagvy) .animation-ruta:not([hidden]) { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-end; column-gap: 12px; bottom: 52px; z-index: var(--z-meny); width: min(720px, calc(100vw - 32px)); padding: 6px 14px; }
+  .app:not(.slagvy) .animation-ruta > :is(.animation-klocka, .animation-text, .animation-steg-syns) { flex-basis: 100%; }
+  .app:not(.slagvy) .animation-ruta .animation-klocka { font-size: var(--fs-4); }
+  .app:not(.slagvy) .animation-ruta .animation-text { margin-top: 0 !important; font-size: var(--fs-2); line-height: 1.35; }
+  .app:not(.slagvy) .animation-ruta .animation-om { flex: 1 1 0; min-width: 0; margin-top: 0 !important; }
+  .app:not(.slagvy) .animation-ruta .animation-om:has(details[open]) { flex-basis: 100%; }
+  .app:not(.slagvy) .animation-ruta .animation-knappar { flex: none; margin: 0; padding: 0; bottom: -6px; }
+}
 /* Beskedet när något inte gick att läsa in (#5050, js/ui/data-fel.js) */
 .data-fel { position: absolute; z-index: var(--z-kort); left: var(--gut); bottom: calc(var(--timebar-top, 104px) + 8px); width: min(380px, calc(100vw - 32px)); box-sizing: border-box; padding: 8px 12px; background: color-mix(in srgb, var(--night-2) 96%, transparent); border: 1px solid var(--line); border-radius: var(--r); color: var(--parchment); font-size: var(--fs-2); line-height: 1.45; }
 .data-fel[hidden] { display: none; }
@@ -7352,6 +7379,8 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
 .app.focusing .war-play, .app.focusing .next-pause { top: -34px; height: 26px; padding: 0 10px; border-radius: 999px; background: color-mix(in srgb, var(--night) 88%, transparent); }
 .app.focusing .next-pause { line-height: 26px; }
 .app.focusing .war-play { gap: 10px; }
+/* Tema och plats med stopp (#5447): stegknapparna i tidsraden är dolda, så "Nästa paus" ligger kvar i raden, under Följ-raden i stället för bakom den */
+.app.app.focusing.place-sequence .next-pause { top: 2px; }
 .timeline-scale-note, .app .timeline-scale-note {
   position: absolute; left: 50%; bottom: 100%; margin: 0 0 4px; height: auto; max-width: calc(100% - 24px); padding: 3px 10px;
   transform: translateX(-50%); border-radius: 999px; background: color-mix(in srgb, var(--night) 88%, transparent); font: 400 12px/16px var(--f-mono);

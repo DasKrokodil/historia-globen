@@ -30,7 +30,7 @@ test('bladet: varje symbol har rutan 0 0 24 24 och ingen egen färg, storlek ell
 test('varje <use> pekar på en symbol i bladet, och varje symbol används', () => {
   assert.ok(anvanda.length > 20);
   for (const id of anvanda) assert.ok(ID.has(id), `${id} saknas i bladet`);
-  const ej = [...ID].filter(id => !anvanda.includes(id) && !new RegExp(`#${id}\\b`).test(read('js/main.js') + read('js/ui/tour.js') + read('js/amnen-ark.js') + css));
+  const ej = [...ID].filter(id => !anvanda.includes(id) && !new RegExp(`#${id}\\b`).test(read('js/main.js') + read('js/ui/tour.js') + read('js/amnen-ark.js') + read('js/lander.js') + css));
   assert.deepEqual(ej, [], 'symboler som ingen använder');
 });
 
