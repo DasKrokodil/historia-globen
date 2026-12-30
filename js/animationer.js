@@ -87,7 +87,7 @@ export async function createAnimationer(app) {
     stegDet.classList.toggle('sr-only', !syns); stegDet.classList.toggle('animation-steg-syns', syns);
     stegSum.tabIndex = syns ? 0 : -1; // dold lista: Tab ska inte landa på något osynligt (#5447)
     stegSum.textContent = ui('animation.stepsTitle');
-    stegDet.open = !syns || !smalt.matches || innerHeight >= 720; // på en låg mobil ligger listan bakom en knapp
+    stegDet.open = !syns || !smalt.matches || (innerHeight >= 720 && !nu.scen?.kartbild); // på en låg mobil, och framför en världskarta (#5461), ligger listan bakom en knapp
   }
   const sidrad = rad('p', 'animation-sidor'), norr = rad('p', 'animation-norr'); // bara i slagvyn: sidornas namn, och att skissen är schematisk, står fast
   ruta.append(klocka, sidrad, norr, rubrik, stegDet, om, knappar);
@@ -307,7 +307,8 @@ export async function createAnimationer(app) {
   function begransa() {
     if (!nu || ruta.hidden) return;
     if (slagvy()) { ruta.style.maxHeight = ''; return; } // höjden står i stilmallen
-    const under = document.querySelector('.masthead').getBoundingClientRect().bottom + (smalt.matches && nu.scen?.figurText ? (innerHeight < 720 ? 110 : 200) : 4);
+    const plats = !smalt.matches ? 4 : nu.scen?.kartbild ? Math.min(160, innerHeight / 5) : nu.scen?.figurText ? (innerHeight < 720 ? 110 : 200) : 4; // kartbild: seriens världskarta får alltid plats över rutan (#5461)
+    const under = document.querySelector('.masthead').getBoundingClientRect().bottom + plats;
     ruta.style.maxHeight = `${Math.max(170, Math.round(ruta.getBoundingClientRect().bottom - under))}px`;
   }
   /** Klotet lyfts så att det ligger i den fria ytan ovanför rutan (smal skärm). */
@@ -324,7 +325,9 @@ export async function createAnimationer(app) {
     globe.camera.updateMatrixWorld();
     // axel: scenen har själv vridit klotet så att platsen ligger mitt i kamerans bild, och lyftet är då lika stort från start till slut
     const mitt = nu.axel ? globe.canvas.clientHeight / 2 : nu.nara ? (1 - new THREE.Vector3(0, 0, R * 1.03).project(globe.camera).y) / 2 * globe.canvas.clientHeight + globe.viewLiftPx : globe.centerY();
-    globe.setViewLift(Math.max(0, mitt - (topp + botten) / 2));
+    // Seriens världskarta är låg och hamnar ovanför den fria ytans mitt: då sänks klotet i stället för att lyftas (#5461)
+    const lyftPx = mitt - (topp + botten) / 2;
+    globe.setViewLift(nu.nara && nu.scen.kartbild ? lyftPx : Math.max(0, lyftPx));
   }
   // Sidhuvudets notiser försvinner först efter starten och rutan växer när klockan fylls i: mät om, annars hamnar skyltarna fel
   const matare = new ResizeObserver(() => { lyft(); if (nu && !$('flat-view').hidden) { nu.karta = null; anpassaKarta(); app.refresh(); } }); // rutan växer när texten byts: kartan får en ny fri yta
