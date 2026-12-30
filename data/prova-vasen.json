@@ -34,7 +34,23 @@
           "title": "Hellenism (modern religion), Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Hellenism_(modern_religion)"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/grekisk-tolv-gudar.webp",
+        "width": 960,
+        "height": 339,
+        "caption": {
+          "sv": "De tolv gudarna i procession. Marmorrelief från Aten, första århundradet f.Kr. eller e.Kr.",
+          "en": "The twelve gods in procession. Marble relief from Athens, 1st century BC or AD.",
+          "de": "Die zwölf Götter in einer Prozession. Marmorrelief aus Athen, 1. Jahrhundert v. oder n. Chr.",
+          "es": "Los doce dioses en procesión. Relieve de mármol de Atenas, siglo I a. C. o d. C.",
+          "fr": "Les douze dieux en procession. Relief en marbre d’Athènes, Ier siècle av. ou apr. J.-C."
+        },
+        "credit": "Walters Art Museum (23.40), Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Greek_-_Procession_of_Twelve_Gods_and_Goddesses_-_Walters_2340.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "nordisk",
@@ -73,7 +89,23 @@
           "title": "Ásatrúarfélagið, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/%C3%81satr%C3%BAarf%C3%A9lagi%C3%B0"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/nordisk-yggdrasil-1680.webp",
+        "width": 309,
+        "height": 960,
+        "caption": {
+          "sv": "Världsträdet Yggdrasil. Isländsk handskrift, omkring 1680. En sen tolkning, inte från vikingatiden.",
+          "en": "The world tree Yggdrasil. Icelandic manuscript, about 1680. A late interpretation, not from the Viking Age.",
+          "de": "Der Weltenbaum Yggdrasil. Isländische Handschrift, um 1680. Eine späte Deutung, nicht aus der Wikingerzeit.",
+          "es": "El árbol del mundo Yggdrasil. Manuscrito islandés, hacia 1680. Una interpretación tardía, no de la época vikinga.",
+          "fr": "L’arbre du monde Yggdrasil. Manuscrit islandais, vers 1680. Une interprétation tardive, pas de l’époque viking."
+        },
+        "credit": "AM 738 4to, Árni Magnússons institut, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:AM_738_4to_Yggdrasill.png",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "egyptisk",
@@ -132,7 +164,23 @@
           "title": "Kemetism, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Kemetism"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/egyptisk-osiris-hunefer.webp",
+        "width": 960,
+        "height": 719,
+        "caption": {
+          "sv": "Osiris på sin tron, med Isis och Neftys bakom sig. Ur Hunefers dödsbok, omkring 1275 f.Kr.",
+          "en": "Osiris on his throne, with Isis and Nephthys behind him. From Hunefer’s Book of the Dead, about 1275 BC.",
+          "de": "Osiris auf seinem Thron, hinter ihm Isis und Nephthys. Aus dem Totenbuch des Hunefer, um 1275 v. Chr.",
+          "es": "Osiris en su trono, con Isis y Neftis detrás. Del Libro de los Muertos de Hunefer, hacia 1275 a. C.",
+          "fr": "Osiris sur son trône, Isis et Nephthys derrière lui. Livre des morts de Hounefer, vers 1275 av. J.-C."
+        },
+        "credit": "Hunefers dödsbok / British Museum, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:The_judgement_of_the_dead_in_the_presence_of_Osiris_(cropped).jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "hinduisk",
@@ -173,7 +221,23 @@
           "title": "Mahabharata, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Mahabharata"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/hinduisk-vishnu-jaipur.webp",
+        "width": 357,
+        "height": 448,
+        "caption": {
+          "sv": "Vishnu och hans tio gestalter. Målning från Jaipur i Indien, 1800-talet.",
+          "en": "Vishnu and his ten avatars. Painting from Jaipur, India, 19th century.",
+          "de": "Vishnu und seine zehn Gestalten. Gemälde aus Jaipur in Indien, 19. Jahrhundert.",
+          "es": "Vishnu y sus diez avatares. Pintura de Jaipur (India), siglo XIX.",
+          "fr": "Vishnou et ses dix avatars. Peinture de Jaipur, en Inde, XIXe siècle."
+        },
+        "credit": "Victoria and Albert Museum, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Avatars.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "hawaiisk",
@@ -234,7 +298,23 @@
           "title": "W. D. Westervelt, Legends of Ma-ui, a Demi God of Polynesia, and of His Mother Hina, 1910 (Project Gutenberg 32601)",
           "url": "https://www.gutenberg.org/ebooks/32601"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/hawaiisk-kilauea-tavernier-1887.webp",
+        "width": 960,
+        "height": 532,
+        "caption": {
+          "sv": "Kratern Halemaʻumaʻu i vulkanen Kīlauea, där Pele bor enligt traditionen. Målning av Jules Tavernier, 1887.",
+          "en": "The crater Halemaʻumaʻu in the volcano Kīlauea, where Pele lives according to tradition. Painting by Jules Tavernier, 1887.",
+          "de": "Der Krater Halemaʻumaʻu im Vulkan Kīlauea, wo nach der Überlieferung Pele wohnt. Gemälde von Jules Tavernier, 1887.",
+          "es": "El cráter Halemaʻumaʻu del volcán Kīlauea, donde vive Pele según la tradición. Pintura de Jules Tavernier, 1887.",
+          "fr": "Le cratère Halemaʻumaʻu du volcan Kīlauea, où vit Pele selon la tradition. Peinture de Jules Tavernier, 1887."
+        },
+        "credit": "Jules Tavernier / Isaacs Art Center, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Jules_Tavernier_-_%27Halema%27uma%27u_Crater,_Kilauea_Volcano%27,_1887,_Isaacs_Art_Center.JPG",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "japansk",
@@ -295,7 +375,23 @@
           "title": "State Shinto, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/State_Shinto"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/japansk-amaterasu-kunisada-1856.webp",
+        "width": 960,
+        "height": 458,
+        "caption": {
+          "sv": "Solgudinnan Amaterasu, i mitten, kommer ut ur grottan. Träsnitt av Utagawa Kunisada, 1856.",
+          "en": "The sun goddess Amaterasu, in the centre, comes out of the cave. Woodblock print by Utagawa Kunisada, 1856.",
+          "de": "Die Sonnengöttin Amaterasu, in der Mitte, kommt aus der Höhle. Farbholzschnitt von Utagawa Kunisada, 1856.",
+          "es": "La diosa del sol Amaterasu, en el centro, sale de la cueva. Xilografía de Utagawa Kunisada, 1856.",
+          "fr": "La déesse du soleil Amaterasu, au centre, sort de la grotte. Estampe d’Utagawa Kunisada, 1856."
+        },
+        "credit": "Utagawa Kunisada (Toyokuni III), Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Origin_of_Iwato_Kagura_Dance_Amaterasu_by_Toyokuni_III_(Kunisada)_1856.png",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "maya",
@@ -356,7 +452,23 @@
           "title": "Tzolkʼin – Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Tzolk%CA%BCin"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/maya-popol-vuh.webp",
+        "width": 671,
+        "height": 960,
+        "caption": {
+          "sv": "Första sidan i den äldsta kända handskriften av Popol Vuh, med k’iche’ till vänster och spanska till höger. Avskrift av Francisco Ximénez, början av 1700-talet.",
+          "en": "The first page of the oldest known manuscript of the Popol Vuh, with K’iche’ on the left and Spanish on the right. Copy by Francisco Ximénez, early 18th century.",
+          "de": "Die erste Seite der ältesten bekannten Handschrift des Popol Vuh, links K’iche’ und rechts Spanisch. Abschrift von Francisco Ximénez, Anfang des 18. Jahrhunderts.",
+          "es": "La primera página del manuscrito más antiguo conocido del Popol Vuh, con k’iche’ a la izquierda y español a la derecha. Copia de Francisco Ximénez, principios del siglo XVIII.",
+          "fr": "La première page du plus ancien manuscrit connu du Popol Vuh, en k’iche’ à gauche et en espagnol à droite. Copie de Francisco Ximénez, début du XVIIIe siècle."
+        },
+        "credit": "Francisco Ximénez / Newberry Library, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Popol_vuh.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "aztekisk",
@@ -429,7 +541,23 @@
           "title": "Nahuas, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Nahuas"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/aztekisk-borbonicus-34.webp",
+        "width": 960,
+        "height": 913,
+        "caption": {
+          "sv": "Gestalter med vedknippen samlas vid en eld. Sida ur Codex Borbonicus, i en återgivning från 1899.",
+          "en": "Figures with bundles of wood gather by a fire. Page from the Codex Borbonicus, in a reproduction from 1899.",
+          "de": "Gestalten mit Holzbündeln versammeln sich an einem Feuer. Seite aus dem Codex Borbonicus, in einer Wiedergabe von 1899.",
+          "es": "Figuras con haces de leña se reúnen junto a un fuego. Página del Códice Borbónico, en una reproducción de 1899.",
+          "fr": "Des personnages portant des fagots se rassemblent près d’un feu. Page du Codex Borbonicus, dans une reproduction de 1899."
+        },
+        "credit": "Codex Borbonicus (Loubat, 1899), Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._34).jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "mesopotamisk",
@@ -486,7 +614,23 @@
           "title": "Epic of Gilgamesh, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/mesopotamisk-humbaba.webp",
+        "width": 960,
+        "height": 566,
+        "caption": {
+          "sv": "Gilgamesh och Enkidu dödar Humbaba. Lerrelief från Irak, 1800–1600-talet f.Kr., i Vorderasiatisches Museum i Berlin.",
+          "en": "Gilgamesh and Enkidu kill Humbaba. Clay relief from Iraq, 19th–17th century BC, in the Vorderasiatisches Museum in Berlin.",
+          "de": "Gilgamesch und Enkidu töten Humbaba. Tonrelief aus dem Irak, 19.–17. Jahrhundert v. Chr., im Vorderasiatischen Museum in Berlin.",
+          "es": "Gilgamesh y Enkidu matan a Humbaba. Relieve de arcilla de Irak, siglos XIX–XVII a. C., en el Vorderasiatisches Museum de Berlín.",
+          "fr": "Gilgamesh et Enkidu tuent Humbaba. Relief en argile d’Irak, XIXe–XVIIe siècle av. J.-C., au Vorderasiatisches Museum de Berlin."
+        },
+        "credit": "Osama Shukir Muhammed Amin FRCP(Glasg), Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gilgamesh_and_Enkidu_slaying_Humbaba_at_the_Cedar_Forest._From_Iraq;_purchase._19th-17th_century_BCE._Vorderasiatisches_Museum,_Berlin.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "yoruba",
@@ -559,7 +703,23 @@
           "title": "A. B. Ellis, The Yoruba-Speaking Peoples of the Slave Coast of West Africa, London 1894 (kapitel II–III)",
           "url": "https://archive.org/details/b21781370"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/yoruba-shangostav.webp",
+        "width": 640,
+        "height": 960,
+        "caption": {
+          "sv": "Stav för Shango, åskans gud. Trä, från Oyoområdet i Nigeria, tidigt 1900-tal.",
+          "en": "Staff for Shango, the god of thunder. Wood, from the Oyo area of Nigeria, early 20th century.",
+          "de": "Stab für Shango, den Gott des Donners. Holz, aus der Gegend von Oyo in Nigeria, frühes 20. Jahrhundert.",
+          "es": "Bastón de Shango, el dios del trueno. Madera, de la zona de Oyo (Nigeria), principios del siglo XX.",
+          "fr": "Bâton de Shango, le dieu du tonnerre. Bois, région d’Oyo au Nigeria, début du XXe siècle."
+        },
+        "credit": "Cliff1066, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Yoruba_Shango.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "romersk",
@@ -636,7 +796,23 @@
           "title": "Reconstructionist Roman religion – Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Reconstructionist_Roman_religion"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/romersk-vergilius.webp",
+        "width": 800,
+        "height": 600,
+        "caption": {
+          "sv": "Byst av Vergilius, som skrev Aeneiden. Den står i en park i Neapel. Nutida foto (2010).",
+          "en": "Bust of Virgil, who wrote the Aeneid. It stands in a park in Naples. Modern photo (2010).",
+          "de": "Büste Vergils, der die Aeneis schrieb. Sie steht in einem Park in Neapel. Heutiges Foto (2010).",
+          "es": "Busto de Virgilio, que escribió la Eneida. Está en un parque de Nápoles. Foto actual (2010).",
+          "fr": "Buste de Virgile, auteur de l’Énéide. Il se trouve dans un parc à Naples. Photo actuelle (2010)."
+        },
+        "credit": "Armando Mancini, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Parco_della_Grotta_di_Posillipo5_(crop).jpg",
+        "checked": "2026-12-10"
+      }
     },
     {
       "id": "keltisk",
