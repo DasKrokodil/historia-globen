@@ -130,6 +130,11 @@
           "id": "romersk",
           "namn": { "sv": "Romersk mytologi", "en": "Roman mythology", "de": "Römische Mythologie", "es": "Mitología romana", "fr": "Mythologie romaine" },
           "tur": "aeneas-romulus-och-remus"
+        },
+        {
+          "id": "keltisk",
+          "namn": { "sv": "Keltisk mytologi", "en": "Celtic mythology", "de": "Keltische Mythologie", "es": "Mitología celta", "fr": "Mythologie celtique" },
+          "tur": "lugh-cu-chulainn-och-branwen"
         }
       ]
     },
