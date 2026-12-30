@@ -705,6 +705,7 @@
         "nam-alamein",
         "nationaal-archief-slavenregisters",
         "nps-gettysburg-background",
+        "nps-rhea-county-courthouse",
         "palermo-riachuelo-2023",
         "planalto-lei-3353-1888",
         "segye-incheon-2023",
@@ -2953,6 +2954,7 @@
         "wp-1904-summer-olympics",
         "wp-1907-sumatra-earthquake",
         "wp-1911-ifa-shield-final",
+        "wp-1911-indianapolis-500",
         "wp-1911-revolution",
         "wp-1911-swedish-general-election",
         "wp-1915-canakkale-bridge",
@@ -3033,6 +3035,7 @@
         "wp-2000-summer-olympics",
         "wp-2002-asian-games",
         "wp-2002-fifa-world-cup",
+        "wp-2002-winter-olympics",
         "wp-2003-invasion-iraq",
         "wp-2003-slovak-eu-referendum",
         "wp-2004-al-hoceima-earthquake",
@@ -6189,6 +6192,7 @@
         "wp-indian-ocean-trade",
         "wp-indian-rebellion-1857",
         "wp-indian-removal-act",
+        "wp-indianapolis-motor-speedway",
         "wp-indigenous-australian-art",
         "wp-indo-greek-kingdom",
         "wp-indo-guyanese",
@@ -7319,6 +7323,7 @@
         "wp-melbourne-cricket-ground",
         "wp-melite",
         "wp-memphis-egypt",
+        "wp-memphis-tennessee",
         "wp-menehune-fishpond",
         "wp-mengo-hospital",
         "wp-menin-gate",
@@ -7443,6 +7448,7 @@
         "wp-morasko",
         "wp-moriori",
         "wp-morlanda-socken",
+        "wp-mormon-pioneers",
         "wp-morocco",
         "wp-moruroa",
         "wp-moscow",
@@ -7667,6 +7673,7 @@
         "wp-new-britain",
         "wp-new-caledonia",
         "wp-new-echota",
+        "wp-new-harmony-indiana",
         "wp-new-horizons",
         "wp-new-ireland",
         "wp-new-jewel-movement",
@@ -8426,6 +8433,7 @@
         "wp-reykholt",
         "wp-reykjavik",
         "wp-rfds",
+        "wp-rhea-county-courthouse",
         "wp-rhind-mathematical-papyrus",
         "wp-rhizon",
         "wp-rhodes-city",
@@ -8435,6 +8443,7 @@
         "wp-ria-lagartos-biosphere-reserve",
         "wp-riachuelo",
         "wp-ribe",
+        "wp-rice-eccles-stadium",
         "wp-richmond-virginia",
         "wp-richtersveld",
         "wp-rif-war",
@@ -8612,6 +8621,7 @@
         "wp-salisbury-cathedral-clock",
         "wp-salote-tupou-iii",
         "wp-salpausselka",
+        "wp-salt-lake-city",
         "wp-salt-march",
         "wp-salt-telescope",
         "wp-salyut-1",
@@ -8710,6 +8720,7 @@
         "wp-schutzstaffel",
         "wp-scmaglev",
         "wp-scone-perth-and-kinross",
+        "wp-scopes-trial",
         "wp-scott-joplin",
         "wp-scrovegni-chapel",
         "wp-scylax",
@@ -9002,6 +9013,7 @@
         "wp-solar-eclipse-1919",
         "wp-solidarity-trade-union",
         "wp-solin-croatia",
+        "wp-solis-theatre",
         "wp-solnitsata",
         "wp-solomon-islands",
         "wp-solomonic-dynasty",
@@ -15241,6 +15253,7 @@
         "nps-lincoln-memorial-dedication",
         "nps-mesozoic-era",
         "nps-mississippian-period",
+        "nps-mormon-pioneer-1847-trek",
         "nps-ordovician-period",
         "nps-paleozoic-era",
         "nps-pennsylvanian-period",
@@ -16085,6 +16098,12 @@
       ]
     },
     {
+      "license": "© Gobierno de Canarias (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "gobierno-canarias-montevideo-300"
+      ]
+    },
+    {
       "license": "© HISTORY / A&E Television Networks (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "history-flat-earth",
@@ -16123,6 +16142,12 @@
       ]
     },
     {
+      "license": "© Indianapolis Motor Speedway (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ims-resultat-1911"
+      ]
+    },
+    {
       "license": "© Intendencia de Montevideo (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "montevideo-100-ar-la-cumparsita"
@@ -16139,6 +16164,12 @@
       "license": "© Jomon Prehistoric Sites in Northern Japan (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "jomon-japan-sannai-maruyama"
+      ]
+    },
+    {
+      "license": "© La Mañana (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "la-manana-fundacion-montevideo"
       ]
     },
     {
@@ -16285,6 +16316,12 @@
       ]
     },
     {
+      "license": "© Ministerio de Educación y Cultura (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "mec-uy-teatro-solis"
+      ]
+    },
+    {
       "license": "© Ministère de la Culture (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "merimee-amiens-katedral"
@@ -16365,10 +16402,22 @@
       ]
     },
     {
+      "license": "© PBS/WGBH (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "pbs-1878-epidemic"
+      ]
+    },
+    {
       "license": "© PNAS, fri att läsa (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "buckley-2010-angkor",
         "lavigne-2013-samalas"
+      ]
+    },
+    {
+      "license": "© Playbill (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "playbill-teatro-solis-150"
       ]
     },
     {
@@ -16482,6 +16531,13 @@
       "license": "© State Government of Victoria (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "vic-first-peoples-johnny-mullagh"
+      ]
+    },
+    {
+      "license": "© State of Indiana (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "in-gov-new-harmony",
+        "in-gov-new-harmony-marker"
       ]
     },
     {
@@ -16798,6 +16854,12 @@
       "license": "© University of Glasgow (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "gla-papal-bull-1451"
+      ]
+    },
+    {
+      "license": "© University of Tennessee Press (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "tn-encyclopedia-yellow-fever"
       ]
     },
     {
