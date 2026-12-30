@@ -110,6 +110,11 @@
           "id": "maya",
           "namn": { "sv": "Mayamytologi (k’iche’)", "en": "Maya mythology (K’iche’)", "de": "Maya-Mythologie (K’iche’)", "es": "Mitología maya (k’iche’)", "fr": "Mythologie maya (k’iche’)" },
           "tur": "popol-vuh-hjaltetvillingarna"
+        },
+        {
+          "id": "romersk",
+          "namn": { "sv": "Romersk mytologi", "en": "Roman mythology", "de": "Römische Mythologie", "es": "Mitología romana", "fr": "Mythologie romaine" },
+          "tur": "aeneas-romulus-och-remus"
         }
       ]
     },
