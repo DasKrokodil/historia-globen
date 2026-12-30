@@ -6903,7 +6903,11 @@ body:has(#prova-relief) .places-here { top: 204px; }
 
 /* Provläget Väsen (?prova=vasen, #5019): samma ruta som Myten och källorna, men så hög som texten kräver */
 .prova-vasen { width: min(620px, calc(100vw - 32px)); height: fit-content; max-height: calc(100dvh - 32px); }
-.prova-vasen .prova-myt-text { max-height: calc(100dvh - 110px); }
+/* Textdelen (listan eller kortet) rullar själv och får det rubriken lämnar (#5508). Mobilregeln för Myten och källorna sätter overflow: visible på .prova-myt-text,
+   eftersom .prova-myt-kropp rullar där; Väsen har ingen sådan kropp, så utan den här regeln klipptes slutet av. */
+.prova-vasen[open] { display: flex; flex-direction: column; }
+.prova-vasen header { flex: none; }
+.prova-vasen .prova-myt-text { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .prova-vasen ul { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
 .prova-vasen ul + h3 { margin-top: 26px; }
 .prova-vasen .prova-myt-text li button { display: grid; gap: 2px; width: 100%; margin: 0; padding: 8px 14px; text-align: left; }
