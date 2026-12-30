@@ -1,5 +1,81 @@
 {
   "note": "Provet Väsen (?prova=vasen, #5019). Läses bara i provläget. Beslut och källor per figur: docs/beslut/2026-12-25-vasen-prov-5019.md.",
+  "intros": [
+    {
+      "id": "grekisk",
+      "beings": [
+        "herakles"
+      ],
+      "text": {
+        "sv": "Grekisk mytologi är berättelser om gudar, gudinnor och hjältar från antikens Grekland. Först fanns Kaos, skriver diktaren Hesiodos, och sedan jorden. Kronos slukade sina barn för att ingen av dem skulle ta makten. Den yngste, Zeus, gömdes på Kreta. Han besegrade sin far och titanerna och blev gudarnas kung.\n\nZeus råder över himlen och åskan och är gift med Hera. Poseidon härskar över havet och Hades över dödsriket. Athena, Apollon, Artemis och Afrodite hör också till de viktigaste gudarna. Ofta talade man om tolv olympiska gudar, men vilka tolv det var varierade.\n\nHjältarna har ofta en gud som förälder men föds dödliga. Herakles utför tolv arbeten, Akilles strider vid Troja och Odysseus behöver många år för att ta sig hem därifrån. Romarna tog över många av berättelserna, och de har inspirerat författare och konstnärer sedan dess.",
+        "en": "Greek mythology is a body of stories about gods, goddesses and heroes from ancient Greece. First there was Chaos, writes the poet Hesiod, and then the earth. Cronus swallowed his children so that none of them would take power. The youngest, Zeus, was hidden on Crete. He defeated his father and the Titans and became king of the gods.\n\nZeus rules the sky and the thunder and is married to Hera. Poseidon rules the sea and Hades the underworld. Athena, Apollo, Artemis and Aphrodite are also among the most important gods. People often spoke of twelve Olympian gods, but which twelve they were varied.\n\nThe heroes often have a god as a parent but are born mortal. Heracles carries out twelve labours, Achilles fights at Troy, and Odysseus needs many years to get home from there. The Romans took over many of the stories, and they have inspired writers and artists ever since.",
+        "de": "Die griechische Mythologie besteht aus Erzählungen über Götter, Göttinnen und Helden aus dem antiken Griechenland. Zuerst war das Chaos, schreibt der Dichter Hesiod, und dann die Erde. Kronos verschlang seine Kinder, damit keines von ihnen die Macht übernahm. Der jüngste Sohn, Zeus, wurde auf Kreta versteckt. Er besiegte seinen Vater und die Titanen und wurde König der Götter.\n\nZeus herrscht über Himmel und Donner und ist mit Hera verheiratet. Poseidon herrscht über das Meer und Hades über die Unterwelt. Auch Athene, Apollon, Artemis und Aphrodite gehören zu den wichtigsten Göttern. Oft sprach man von zwölf olympischen Göttern, doch welche zwölf es waren, wechselte.\n\nDie Helden haben oft einen göttlichen Elternteil, werden aber sterblich geboren. Herakles verrichtet zwölf Arbeiten, Achilleus kämpft vor Troja, und Odysseus braucht viele Jahre für die Heimkehr von dort. Die Römer übernahmen viele der Erzählungen, und seither haben sie Schriftsteller und Künstler inspiriert.",
+        "es": "La mitología griega es un conjunto de relatos sobre dioses, diosas y héroes de la antigua Grecia. Primero existió el Caos, escribe el poeta Hesíodo, y después la tierra. Crono se tragaba a sus hijos para que ninguno le quitara el poder. Al menor, Zeus, lo escondieron en Creta. Venció a su padre y a los titanes y se convirtió en rey de los dioses.\n\nZeus gobierna el cielo y el trueno y está casado con Hera. Poseidón reina en el mar y Hades en el inframundo. Atenea, Apolo, Artemisa y Afrodita también están entre los dioses más importantes. A menudo se hablaba de doce dioses olímpicos, pero no siempre eran los mismos doce.\n\nLos héroes suelen tener un dios como padre o una diosa como madre, pero nacen mortales. Heracles realiza doce trabajos, Aquiles combate en Troya y Odiseo tarda muchos años en volver de allí a casa. Los romanos adoptaron muchos de los relatos, que desde entonces han inspirado a escritores y artistas.",
+        "fr": "La mythologie grecque est un ensemble de récits sur les dieux, les déesses et les héros de la Grèce antique. Au commencement était le Chaos, écrit le poète Hésiode, puis vint la terre. Cronos avalait ses enfants pour qu’aucun d’eux ne prenne le pouvoir. Le plus jeune, Zeus, fut caché en Crète. Il vainquit son père et les Titans et devint le roi des dieux.\n\nZeus règne sur le ciel et le tonnerre et a pour épouse Héra. Poséidon règne sur la mer et Hadès sur les Enfers. Athéna, Apollon, Artémis et Aphrodite comptent aussi parmi les dieux les plus importants. On parlait souvent de douze dieux olympiens, mais ce n’étaient pas toujours les mêmes.\n\nLes héros ont souvent un dieu ou une déesse pour parent, mais naissent mortels. Héraclès accomplit douze travaux, Achille combat à Troie et Ulysse met de longues années à rentrer chez lui. Les Romains ont repris beaucoup de ces récits, qui inspirent depuis lors écrivains et artistes."
+      },
+      "known": {
+        "sv": "Myterna är berättelser, inte belagda händelser. Belagt är att gudarna dyrkades med offer, processioner och sång, bland annat i Olympia och Delfi, och att myterna skrevs ned mellan omkring 700 f.Kr. och 300 e.Kr. I dag finns det människor som dyrkar de grekiska gudarna. Religionen kallas ofta hellenism. Läs mer i källorna här under.",
+        "en": "The myths are stories, not documented events. What is documented is that the gods were worshipped with sacrifices, processions and song, at Olympia and Delphi among other places, and that the myths were written down between about 700 BC and AD 300. Today there are people who worship the Greek gods. The religion is often called Hellenism. Read more in the sources below.",
+        "de": "Die Mythen sind Erzählungen, keine belegten Ereignisse. Belegt ist, dass die Götter mit Opfern, Prozessionen und Gesang verehrt wurden, unter anderem in Olympia und Delphi, und dass die Mythen zwischen etwa 700 v. Chr. und 300 n. Chr. aufgeschrieben wurden. Heute gibt es Menschen, die die griechischen Götter verehren. Die Religion wird oft Hellenismos genannt. Mehr dazu lesen Sie in den Quellen unten.",
+        "es": "Los mitos son relatos, no hechos documentados. Sí está documentado que a los dioses se les rendía culto con sacrificios, procesiones y cantos, entre otros lugares en Olimpia y Delfos, y que los mitos se pusieron por escrito entre 700 a. C. y 300 d. C., aproximadamente. Hoy hay personas que rinden culto a los dioses griegos. La religión suele llamarse helenismo. Puede leer más en las fuentes de abajo.",
+        "fr": "Les mythes sont des récits, pas des événements attestés. Il est attesté, en revanche, que les dieux étaient honorés par des sacrifices, des processions et des chants, entre autres à Olympie et à Delphes, et que les mythes ont été mis par écrit entre 700 av. J.-C. et 300 apr. J.-C. environ. Aujourd’hui, des personnes vénèrent les dieux grecs. Cette religion est souvent appelée hellénisme. Pour en savoir plus, consultez les sources ci-dessous."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "gresk mytologi, Store norske leksikon",
+          "url": "https://snl.no/gresk_mytologi"
+        },
+        {
+          "title": "Hesiodos, Theogonin, översatt av H. G. Evelyn-White, Theoi",
+          "url": "https://www.theoi.com/Text/HesiodTheogony.html"
+        },
+        {
+          "title": "Hellenism (modern religion), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hellenism_(modern_religion)"
+        }
+      ]
+    },
+    {
+      "id": "nordisk",
+      "beings": [
+        "tor"
+      ],
+      "text": {
+        "sv": "Nordisk mytologi är berättelser om gudar och andra makter från tiden före kristendomen i Norden. Världen börjar i mötet mellan is och eld. Där uppstår urjätten Ymer. Oden och hans bröder dödar honom och formar världen av hans kropp. Av två träd gör de de första människorna.\n\nDe flesta kända gudarna är asar eller vaner. Oden är den mäktigaste av asarna. Han är gift med Frigg och far till Tor, som slåss mot jättarna. Njord, Frej och Freja är vaner. Loke är av jättesläkt men lever bland gudarna, både som vän och som fiende. Världsträdet Yggdrasil binder ihop världens delar, och bron Bifrost leder mellan gudar och människor.\n\nTill sist kommer Ragnarök. Gudar och jättar strider, och världen brinner upp. Men jorden stiger grön ur havet igen, några gudar lever vidare och två människor blir början på ett nytt släkte.",
+        "en": "Norse mythology is a body of stories about gods and other powers from the time before Christianity in the Nordic countries. The world begins where ice meets fire. There the first giant, Ymir, comes into being. Odin and his brothers kill him and shape the world from his body. From two trees they make the first humans.\n\nMost of the well-known gods are Æsir or Vanir. Odin is the mightiest of the Æsir. He is married to Frigg and is the father of Thor, who fights the giants. Njord, Freyr and Freyja are Vanir. Loki comes from the giants but lives among the gods, both as a friend and as an enemy. The world tree Yggdrasil joins the parts of the world, and the bridge Bifrost leads between gods and humans.\n\nAt last comes Ragnarök. Gods and giants fight, and the world burns. But the earth rises green from the sea again, some gods live on, and two humans become the beginning of a new human race.",
+        "de": "Die nordische Mythologie besteht aus Erzählungen über Götter und andere Mächte aus der Zeit vor dem Christentum im Norden. Die Welt beginnt dort, wo Eis und Feuer aufeinandertreffen. Dort entsteht der Urriese Ymir. Odin und seine Brüder töten ihn und formen aus seinem Körper die Welt. Aus zwei Bäumen machen sie die ersten Menschen.\n\nDie meisten bekannten Götter sind Asen oder Wanen. Odin ist der mächtigste der Asen. Er ist mit Frigg verheiratet und der Vater von Thor, der gegen die Riesen kämpft. Njörd, Freyr und Freyja sind Wanen. Loki stammt von den Riesen, lebt aber unter den Göttern, als Freund und als Feind. Der Weltenbaum Yggdrasil verbindet die Teile der Welt, und die Brücke Bifröst führt zwischen Göttern und Menschen hin und her.\n\nZuletzt kommt die Ragnarök. Götter und Riesen kämpfen, und die Welt verbrennt. Doch die Erde steigt wieder grün aus dem Meer, einige Götter leben weiter, und zwei Menschen werden zum Anfang eines neuen Menschengeschlechts.",
+        "es": "La mitología nórdica es un conjunto de relatos sobre dioses y otros poderes de la época anterior al cristianismo en los países nórdicos. El mundo empieza donde se encuentran el hielo y el fuego. Allí surge el primer gigante, Ymir. Odín y sus hermanos lo matan y forman el mundo con su cuerpo. De dos árboles hacen a los primeros seres humanos.\n\nLa mayoría de los dioses conocidos son Æsir o Vanir. Odín es el más poderoso de los Æsir. Está casado con Frigg y es el padre de Thor, que lucha contra los gigantes. Njörd, Freyr y Freyja son Vanir. Loki desciende de los gigantes, pero vive entre los dioses, como amigo y como enemigo. El árbol del mundo, Yggdrasil, une las partes del mundo, y el puente Bifröst comunica a los dioses con los humanos.\n\nAl final llega el Ragnarök. Dioses y gigantes combaten, y el mundo arde. Pero la tierra vuelve a surgir verde del mar, algunos dioses siguen viviendo y dos personas dan origen a una nueva humanidad.",
+        "fr": "La mythologie nordique est un ensemble de récits sur les dieux et d’autres puissances, issus de l’époque antérieure au christianisme dans les pays nordiques. Le monde commence là où la glace rencontre le feu. Là naît le premier géant, Ymir. Odin et ses frères le tuent et façonnent le monde avec son corps. De deux arbres, ils font les premiers humains.\n\nLa plupart des dieux connus sont des Ases ou des Vanes. Odin est le plus puissant des Ases. Il a pour épouse Frigg et il est le père de Thor, qui combat les géants. Njörd, Freyr et Freyja sont des Vanes. Loki descend des géants mais vit parmi les dieux, en ami et en ennemi. L’arbre du monde, Yggdrasil, relie les parties du monde, et le pont Bifröst mène des dieux aux humains.\n\nÀ la fin vient le Ragnarök. Dieux et géants s’affrontent, et le monde brûle. Mais la terre ressort de la mer, verdoyante, quelques dieux survivent et deux humains sont à l’origine d’une nouvelle humanité."
+      },
+      "known": {
+        "sv": "Myterna är berättelser, inte belagda händelser. De levde länge muntligt. Mycket skrevs ned först på 1100- och 1200-talen på Island, efter kristnandet, bland annat i Snorres Edda, och mycket har gått förlorat. Ortnamn tyder på var gudarna dyrkades, och bildstenar visar gudar. I dag finns det människor som tror på dem, bland annat i Ásatrúarfélagið på Island. Det är en återupplivad religion. Läs mer i källorna här under.",
+        "en": "The myths are stories, not documented events. For a long time they were passed on by word of mouth. Much was written down only in the 12th and 13th centuries in Iceland, after the conversion to Christianity, for example in Snorri’s Edda, and much has been lost. Place names suggest where the gods were worshipped, and picture stones show gods. Today there are people who believe in them, for example in Ásatrúarfélagið in Iceland. It is a revived religion. Read more in the sources below.",
+        "de": "Die Mythen sind Erzählungen, keine belegten Ereignisse. Lange wurden sie mündlich weitergegeben. Vieles wurde erst im 12. und 13. Jahrhundert auf Island aufgeschrieben, nach der Christianisierung, zum Beispiel in Snorris Edda, und vieles ist verloren. Ortsnamen deuten darauf hin, wo die Götter verehrt wurden, und Bildsteine zeigen Götter. Heute gibt es Menschen, die an sie glauben, zum Beispiel in der Ásatrúarfélagið auf Island. Es ist eine wiederbelebte Religion. Mehr dazu lesen Sie in den Quellen unten.",
+        "es": "Los mitos son relatos, no hechos documentados. Durante mucho tiempo se transmitieron oralmente. Gran parte no se puso por escrito hasta los siglos XII y XIII en Islandia, después de la cristianización, por ejemplo en la Edda de Snorri, y mucho se ha perdido. Los topónimos indican dónde pudo rendirse culto a los dioses, y las piedras con imágenes muestran dioses. Hoy hay personas que creen en ellos, por ejemplo en la Ásatrúarfélagið de Islandia. Es una religión recuperada. Puede leer más en las fuentes de abajo.",
+        "fr": "Les mythes sont des récits, pas des événements attestés. Longtemps, ils se sont transmis oralement. Une grande partie n’a été mise par écrit qu’aux XIIe et XIIIe siècles en Islande, après la christianisation, par exemple dans l’Edda de Snorri, et beaucoup s’est perdu. Des noms de lieux suggèrent où les dieux étaient vénérés, et des pierres à images montrent des dieux. Aujourd’hui, des personnes croient en eux, par exemple au sein de l’Ásatrúarfélagið en Islande. C’est une religion ravivée. Pour en savoir plus, consultez les sources ci-dessous."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "norrøn mytologi, Store norske leksikon",
+          "url": "https://snl.no/norr%C3%B8n_mytologi"
+        },
+        {
+          "title": "Snorres Edda, översatt av R. B. Anderson, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/18947"
+        },
+        {
+          "title": "Den poetiska Eddan, Voluspo, översatt av H. A. Bellows, Wikisource",
+          "url": "https://en.wikisource.org/wiki/The_Poetic_Edda_(tr._Bellows)/Voluspo"
+        },
+        {
+          "title": "Ásatrúarfélagið, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/%C3%81satr%C3%BAarf%C3%A9lagi%C3%B0"
+        }
+      ]
+    }
+  ],
   "beings": [
     {
       "id": "loch-ness",
@@ -99,7 +175,23 @@
           "title": "Näcken, Institutet för språk och folkminnen",
           "url": "https://www.isof.se/folkminnen/kunskapsbanker-och-webbutstallningar/kunskapsbanker-folkminnen/lar-dig-mer-om-vasen-i-folktron/vasengalleriet/nacken"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/nokken-kittelsen-1904.webp",
+        "width": 960,
+        "height": 641,
+        "caption": {
+          "sv": "Nøkken, Näckens norska motsvarighet, i en tjärn. Theodor Kittelsen, 1904.",
+          "en": "Nøkken, Näcken’s Norwegian counterpart, in a forest pool. Theodor Kittelsen, 1904.",
+          "de": "Nøkken, das norwegische Gegenstück zum Näcken, in einem Waldsee. Theodor Kittelsen, 1904.",
+          "es": "Nøkken, el equivalente noruego de Näcken, en una laguna del bosque. Theodor Kittelsen, 1904.",
+          "fr": "Nøkken, l’équivalent norvégien de Näcken, dans un étang de forêt. Theodor Kittelsen, 1904."
+        },
+        "credit": "Theodor Kittelsen / Nasjonalmuseet, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Kittelsen_-_N%C3%B8kken_(Nasjonalmuseet)2.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "tomten",
@@ -220,7 +312,23 @@
           "title": "Manjū netsuke, Ashmolean Museum",
           "url": "https://jameelcentre.ashmolean.org/collection/6980/15260/0/16189"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/kappa-suushi-1737.webp",
+        "width": 540,
+        "height": 380,
+        "caption": {
+          "sv": "Kappa i den japanska bildrullen Hyakkai zukan. Sawaki Suushi, 1737. Här syns ingen sköld.",
+          "en": "A kappa in the Japanese picture scroll Hyakkai Zukan. Sawaki Suushi, 1737. No shell can be seen here.",
+          "de": "Ein Kappa in der japanischen Bildrolle Hyakkai Zukan. Sawaki Suushi, 1737. Ein Panzer ist hier nicht zu sehen.",
+          "es": "Un kappa en el rollo ilustrado japonés Hyakkai Zukan. Sawaki Suushi, 1737. Aquí no se ve ningún caparazón.",
+          "fr": "Un kappa dans le rouleau illustré japonais Hyakkai Zukan. Sawaki Suushi, 1737. On ne voit pas de carapace ici."
+        },
+        "credit": "Sawaki Suushi, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Suushi_Kappa.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "ananse",
@@ -428,7 +536,23 @@
           "title": "Mara, Isof",
           "url": "https://www.isof.se/folkminnen/kunskapsbanker-och-webbutstallningar/kunskapsbanker-folkminnen/lar-dig-mer-om-vasen-i-folktron/vasengalleriet/mara"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/nattmaran-fussli-1790.webp",
+        "width": 764,
+        "height": 960,
+        "caption": {
+          "sv": "Mardrömmen. Johann Heinrich Füssli, 1790–1791. Konstnärens egen tolkning, inte den svenska folktrons mara.",
+          "en": "The Nightmare. Henry Fuseli, 1790–1791. The artist’s own interpretation, not the mara of Swedish folklore.",
+          "de": "Nachtmahr. Johann Heinrich Füssli, 1790–1791. Eine eigene Deutung des Künstlers, nicht die Mara des schwedischen Volksglaubens.",
+          "es": "La pesadilla. Johann Heinrich Füssli, 1790–1791. Interpretación propia del artista, no la mara del folclore sueco.",
+          "fr": "Le Cauchemar. Johann Heinrich Füssli, 1790–1791. Une interprétation personnelle de l’artiste, pas la mara du folklore suédois."
+        },
+        "credit": "Johann Heinrich Füssli / Goethehaus Frankfurt, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Nightmare_(1790-1791)_-_Johann_Heinrich_F%C3%BCssli.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "leprechaun",
@@ -494,7 +618,23 @@
           "title": "Minotauros, Theoi Greek Mythology",
           "url": "https://www.theoi.com/Ther/Minotauros.html"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/minotauros-paseas-520fkr.webp",
+        "width": 960,
+        "height": 918,
+        "caption": {
+          "sv": "Theseus och Minotauros. Målat fat av Paseas, 520–510 f.Kr.",
+          "en": "Theseus and the Minotaur. Painted plate by Paseas, 520–510 BC.",
+          "de": "Theseus und der Minotauros. Bemalter Teller von Paseas, 520–510 v. Chr.",
+          "es": "Teseo y el Minotauro. Plato pintado por Paseas, 520–510 a. C.",
+          "fr": "Thésée et le Minotaure. Assiette peinte par Paséas, 520–510 av. J.-C."
+        },
+        "credit": "Paseas / Louvren G 67, foto: Bibi Saint-Pol, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Theseus_Minotauros_Louvre_G67.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "ammut",
@@ -598,7 +738,23 @@
           "title": "kraken, Store norske leksikon",
           "url": "https://snl.no/kraken"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/kraken-montfort-1801.webp",
+        "width": 595,
+        "height": 960,
+        "caption": {
+          "sv": "Den kolossala bläckfisken. Pierre Denys de Montfort, 1801, efter berättelser från franska sjömän.",
+          "en": "The colossal octopus. Pierre Denys de Montfort, 1801, after stories told by French sailors.",
+          "de": "Der kolossale Krake. Pierre Denys de Montfort, 1801, nach Berichten französischer Seeleute.",
+          "es": "El pulpo colosal. Pierre Denys de Montfort, 1801, según relatos de marineros franceses.",
+          "fr": "Le poulpe colossal. Pierre Denys de Montfort, 1801, d’après des récits de marins français."
+        },
+        "credit": "Pierre Denys de Montfort och Étienne Claude Voysard, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Le_Poulpe_Colossal.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "yeti",
@@ -676,6 +832,22 @@
       "note": {
         "sv": "Festen med odjuret är en levande tradition i Tarascon. Den hålls varje år sedan 1946. Unesco anger att traditionen med processionsjättar och drakar i Belgien och Frankrike utropades 2005 och fördes in på den representativa listan 2008. Tarascon är en av de nämnda städerna; Unescos sida nämner inte Tarasque vid namn.",
         "en": "The festival with the monster is a living tradition in Tarascon. It has been held every year since 1946. UNESCO states that the tradition of processional giants and dragons in Belgium and France was proclaimed in 2005 and inscribed on the Representative List in 2008. Tarascon is one of the towns named; UNESCO’s page does not mention the Tarasque by name."
+      },
+      "picture": {
+        "file": "images/vasen/tarasque-marta-1400-talet.webp",
+        "width": 960,
+        "height": 695,
+        "caption": {
+          "sv": "Marta tämjer Tarasque. Målning ur den bönbok som kallas Henrik VIII:s tidebok, Tours, 1400-talet.",
+          "en": "Martha tames the Tarasque. Painting from the prayer book known as the Hours of Henry VIII, Tours, 15th century.",
+          "de": "Martha zähmt die Tarasque. Malerei aus dem Gebetbuch, das als Stundenbuch Heinrichs VIII. bekannt ist, Tours, 15. Jahrhundert.",
+          "es": "Marta amansa a la Tarasca. Pintura del libro de oraciones conocido como Libro de horas de Enrique VIII, Tours, siglo XV.",
+          "fr": "Marthe dompte la Tarasque. Peinture du livre de prières appelé Heures d’Henri VIII, Tours, XVe siècle."
+        },
+        "credit": "Henrik VIII:s tidebok, Morgan Library MS H.8, foto: Graham S. Haber, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Taming_the_Tarasque,_from_Hours_of_Henry_VIII.jpg",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -763,11 +935,11 @@
       "lat": 37.63782,
       "lon": 21.63,
       "name": {
-        "sv": "Herakles",
-        "en": "Heracles",
-        "de": "Herakles",
-        "es": "Heracles",
-        "fr": "Héraclès"
+        "sv": "Herakles (Herkules)",
+        "en": "Heracles (Hercules)",
+        "de": "Herakles (Herkules)",
+        "es": "Heracles (Hércules)",
+        "fr": "Héraclès (Hercule)"
       },
       "place": {
         "sv": "Olympia, Grekland",
@@ -817,14 +989,30 @@
           "url": "https://en.wikipedia.org/wiki/Hellenic_polytheism"
         }
       ],
-      "group": "myt",
       "note": {
         "sv": "Figuren är en tolkning. Den bygger på en marmorstaty från Aten, 350–325 f.Kr., där Herakles bär lejonhuden som kappa och lutar sig på klubban. Ingen vet i detalj hur man föreställde sig honom. I dag finns det människor som dyrkar de gamla grekiska gudarna.",
         "en": "The figure is an interpretation. It is based on a marble statue from Athens, 350–325 BC, in which Heracles wears the lion skin as a cloak and leans on his club. Nobody knows in detail how people pictured him. Today there are people who worship the ancient Greek gods.",
         "de": "Die Figur ist eine Deutung. Sie beruht auf einer Marmorstatue aus Athen, 350–325 v. Chr., auf der Herakles das Löwenfell als Umhang trägt und sich auf die Keule stützt. Niemand weiß genau, wie man ihn sich vorstellte. Heute gibt es Menschen, die die alten griechischen Götter verehren.",
         "es": "La figura es una interpretación. Se basa en una estatua de mármol de Atenas, de 350–325 a. C., en la que Heracles lleva la piel de león como capa y se apoya en la maza. Nadie sabe con detalle cómo lo imaginaban. Hoy hay personas que rinden culto a los antiguos dioses griegos.",
         "fr": "La figure est une interprétation. Elle s’appuie sur une statue en marbre d’Athènes, 350–325 av. J.-C., où Héraclès porte la peau de lion comme une cape et s’appuie sur sa massue. Personne ne sait en détail comment on se le représentait. Aujourd’hui, des personnes vénèrent les anciens dieux grecs."
-      }
+      },
+      "picture": {
+        "file": "images/vasen/herakles-kerberos-525fkr.webp",
+        "width": 960,
+        "height": 729,
+        "caption": {
+          "sv": "Herakles visar hunden Kerberos för kung Eurystheus. Målat vattenkärl, omkring 525 f.Kr.",
+          "en": "Heracles shows the dog Cerberus to King Eurystheus. Painted water jar, about 525 BC.",
+          "de": "Herakles zeigt König Eurystheus den Hund Kerberos. Bemaltes Wassergefäß, um 525 v. Chr.",
+          "es": "Heracles muestra el perro Cerbero al rey Euristeo. Jarra de agua pintada, hacia 525 a. C.",
+          "fr": "Héraclès montre le chien Cerbère au roi Eurysthée. Vase à eau peint, vers 525 av. J.-C."
+        },
+        "credit": "Örnmålaren (Eagle Painter) / Louvren E 701, foto: Bibi Saint-Pol, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Herakles_Kerberos_Eurystheus_Louvre_E701.jpg",
+        "checked": "2026-12-30"
+      },
+      "group": "myt"
     },
     {
       "id": "tor",
@@ -893,6 +1081,22 @@
           "url": "https://lex.dk/thorshammer"
         }
       ],
+      "picture": {
+        "file": "images/vasen/tor-sam66-1765.webp",
+        "width": 779,
+        "height": 960,
+        "caption": {
+          "sv": "Tor får Midgårdsormen på kroken, med jätten Hymir i båten. Isländsk handskrift, 1765–1766. En sen tolkning, inte från vikingatiden.",
+          "en": "Thor hooks the Midgard Serpent, with the giant Hymir in the boat. Icelandic manuscript, 1765–1766. A late interpretation, not from the Viking Age.",
+          "de": "Thor hat die Midgardschlange am Haken, mit dem Riesen Hymir im Boot. Isländische Handschrift, 1765–1766. Eine späte Deutung, nicht aus der Wikingerzeit.",
+          "es": "Thor engancha a la serpiente de Midgard, con el gigante Hymir en la barca. Manuscrito islandés, 1765–1766. Una interpretación tardía, no de la época vikinga.",
+          "fr": "Thor prend le serpent de Midgard à l’hameçon, avec le géant Hymir dans la barque. Manuscrit islandais, 1765–1766. Une interprétation tardive, pas de l’époque viking."
+        },
+        "credit": "Jakob Sigurðsson / handskriften SÁM 66, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:S%C3%81M_66,_79v,_Thor_and_J%C3%B6rmungandr.jpg",
+        "checked": "2026-12-30"
+      },
       "group": "myt"
     }
   ]
