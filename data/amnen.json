@@ -85,6 +85,11 @@
           "id": "nordisk",
           "namn": { "sv": "Nordisk mytologi", "en": "Norse mythology", "de": "Nordische Mythologie", "es": "Mitología nórdica", "fr": "Mythologie nordique" },
           "tur": "tor-och-ragnarok"
+        },
+        {
+          "id": "egyptisk",
+          "namn": { "sv": "Egyptisk mytologi", "en": "Egyptian mythology", "de": "Ägyptische Mythologie", "es": "Mitología egipcia", "fr": "Mythologie égyptienne" },
+          "tur": "osiris-isis-och-horus"
         }
       ]
     },
