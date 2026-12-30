@@ -5581,7 +5581,7 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
-  await check('Väsen: grekisk och nordisk mytologi i korthet står först i Gudar och hjältar, går att rulla till, fälla ihop och stänga (#5485)', async () => {
+  await check('Väsen: grekisk och nordisk mytologi i korthet står först i Mytologi, går att rulla till, fälla ihop och stänga (#5485)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       await tp.addInitScript(() => { try { localStorage.setItem('hg-omrade-vasen', '1'); } catch { /* utan lagring */ } });
@@ -5596,7 +5596,7 @@ async function run(browser, vp) {
         ordning: [...x.querySelectorAll('h3, h4, [data-id="herakles"], [data-id="tor"]')].map(e => e.dataset.id ?? e.textContent),
         text: [...x.querySelectorAll('[data-korthet]')].map(k => k.open && k.innerText.length > 700 && k.querySelectorAll('a[href^="https://"]').length > 1),
         nycklar: (x.textContent.match(/prova\.vasen\.[\w.]+|undefined/g) ?? []).join(), bred: x.scrollWidth > x.clientWidth }));
-      if (s.ordning.join('|') !== 'Gudar och hjältar|Grekisk mytologi i korthet|herakles|Nordisk mytologi i korthet|tor') throw new Error(`ordningen: ${s.ordning.join('|')}`);
+      if (s.ordning.join('|') !== 'Mytologi|Grekisk mytologi i korthet|herakles|Nordisk mytologi i korthet|tor') throw new Error(`ordningen: ${s.ordning.join('|')}`);
       if (s.nycklar || s.bred || !s.text.every(Boolean)) throw new Error(JSON.stringify(s));
       // Besökarens egen rullning (mushjulet), inte scrollIntoView, som också rullar en ruta med overflow: hidden. På mobil går rutan inte att rulla förrän #5508 är rättat: ta bort villkoret då
       if (vp.width > 760) {
@@ -34691,7 +34691,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const ark = tp.locator('#amne-ark');
       await ark.waitFor({ state: 'visible', timeout: T.step });
       const antal = await ark.locator('.amne-tur').count();
-      if (antal !== 33) throw new Error(`arket har ${antal} turer som underrader, väntade 33`);
+      const vantat = await tp.evaluate(async () => (await (await fetch('data/amnen.json')).json()).amnen.reduce((n, a) => n + (a.turer?.length ?? 0), 0)); // mytologiernas turer står under Mytologier, inte här (#5485)
+      if (antal !== vantat) throw new Error(`arket har ${antal} turer som underrader, väntade ${vantat}`);
       const krigRad = ark.locator('li:has([data-amne="krig"])');
       const krig = krigRad.locator('.amne-under'); // C4 (2026-12-28): turer och teman ligger bakom pilen vid raden
       if (await krig.locator('.amne-tur').first().isVisible()) throw new Error('turerna under Krig syns innan pilen trycks');
@@ -34703,7 +34704,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await ark.waitFor({ state: 'hidden', timeout: T.step });
       await tp.locator('#tour-card').waitFor({ state: 'visible', timeout: T.step }).catch(() => { throw new Error('turkortet öppnades inte av turen i ämnesarket'); });
       if (errs.length) throw new Error(errs.join(' | '));
-      return '33 turer som underrader, Kalla kriget startar från Krig';
+      return `${antal} turer som underrader, Kalla kriget startar från Krig`;
     } finally { await tctx.close(); }
   });
 
@@ -34976,6 +34977,39 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
+  await check('Ämnesvyn (#4572): Religion har underämnena Religioner och Mytologier, Spela på en mytologi startar turen och gudarna står under Mytologi (#5485)', async () => {
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
+    try {
+      await tp.locator('#omrade-val-mytologi').waitFor({ state: 'attached', timeout: T.load });
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      await tp.locator('#amne-ark [data-amne="tro"]').click();
+      await tp.waitForFunction(() => document.getElementById('omrade-val-mytologi').checked && !document.getElementById('omrade-val-vasen').checked, null, { timeout: T.step });
+      // Listan över väsen går att öppna fast bara mytologin är tänd, och gruppen heter Mytologi
+      await tp.locator('#prova-note .prova-off', { hasText: 'Visa listan över väsen' }).dispatchEvent('click');
+      const d = tp.locator('#prova-vasen');
+      await d.locator('[data-id="tor"]').waitFor({ state: 'attached', timeout: T.step });
+      const rubriker = await d.locator('.prova-myt-text > h3').allTextContents();
+      if (rubriker.join('|') !== 'Mytologi') throw new Error(`rubrikerna i väsenlistan: ${rubriker.join('|')}`);
+      await d.locator('[data-stang]').click();
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      const post = tp.locator('#amne-ark .amne-post', { has: tp.locator('[data-amne="tro"]') });
+      await post.locator('.amne-mer').click();
+      await post.locator('.amne-religion').first().waitFor({ state: 'visible', timeout: T.step });
+      const grupper = await post.locator('.amne-grupp-rubrik').allTextContents();
+      if (!/^Religioner \(4\)\|Mytologier \(2\)/.test(grupper.join('|'))) throw new Error(`underämnena: ${grupper.join('|')}`);
+      const namn = await post.locator('.amne-mytologi-namn').allTextContents();
+      if (namn.join('|') !== 'Grekisk mytologi|Nordisk mytologi') throw new Error(`mytologierna: ${namn.join('|')}`);
+      const scroll = await tp.evaluate(() => { const a = document.getElementById('amne-ark'); return Math.max(document.documentElement.scrollWidth - innerWidth, a.scrollWidth - a.clientWidth); });
+      if (scroll > 0) throw new Error(`sidscroll ${scroll} px med mytologierna öppna`);
+      await post.locator('.amne-mytologi-spela[data-tur="herakles-tolv-arbeten"]').click();
+      await tp.locator('#amne-ark').waitFor({ state: 'hidden', timeout: T.step });
+      await tp.locator('#tour-card').waitFor({ state: 'visible', timeout: T.step }).catch(() => { throw new Error('turen startade inte av Spela på Grekisk mytologi'); });
+      await tp.waitForFunction(() => /Herakles/.test(document.getElementById('tour-card').textContent), null, { timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${grupper.slice(0, 2).join(', ')}; Spela på Grekisk mytologi startar Herakles`;
+    } finally { await stangSida(tctx); }
+  });
+
   await check('Ett ord, ämne (#5350 f): temana heter ämnen i Meny och Sök, och första raden i ämnesarket heter Alla ämnen och inte Samtidigt: alla ämnen', async () => {
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=-2500');
     try {
@@ -35077,7 +35111,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
-  await check('Ämnesvyn (#4572): ett valt ämne tänder sitt område i Lager (Kultur: väsen och musik, Religion inget) utan att spara valet, och släpper det när ämnet byts', async () => {
+  await check('Ämnesvyn (#4572): ett valt ämne tänder sitt område i Lager (Kultur: väsen och musik, Religion: mytologi, #5485) utan att spara valet, och släpper det när ämnet byts', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet';
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
     try {
@@ -35088,15 +35122,16 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await tp.locator('#amne-ark [data-amne="ideer"]').click();
       await tp.waitForFunction(() => document.getElementById('omrade-val-musik').checked, null, { timeout: T.step });
       await tp.waitForFunction(() => document.getElementById('omrade-val-vasen')?.checked, null, { timeout: T.step });
-      if (await tp.evaluate(() => localStorage.getItem('hg-omrade-musik') ?? localStorage.getItem('hg-omrade-vasen')) !== null) throw new Error('ämnet sparade valet av musik eller väsen');
+      if (await tp.evaluate(() => document.getElementById('omrade-val-mytologi').checked)) throw new Error('Kultur tänder mytologin');
+      if (await tp.evaluate(() => ['musik', 'vasen', 'mytologi'].map(id => localStorage.getItem(`hg-omrade-${id}`)).some(v => v !== null))) throw new Error('ämnet sparade valet av musik, väsen eller mytologi');
       await tp.locator('#amne-knapp').dispatchEvent('click');
       await tp.locator('#amne-ark [data-amne="tro"]').click();
-      await tp.waitForFunction(() => !document.getElementById('omrade-val-musik').checked && !document.getElementById('omrade-val-vasen').checked, null, { timeout: T.step });
+      await tp.waitForFunction(() => !document.getElementById('omrade-val-musik').checked && !document.getElementById('omrade-val-vasen').checked && document.getElementById('omrade-val-mytologi').checked, null, { timeout: T.step });
       await tp.locator('#amne-knapp').dispatchEvent('click');
       await tp.locator('#amne-ark [data-amne="krig"]').click();
-      await tp.waitForFunction(() => !document.getElementById('omrade-val-musik').checked && !document.getElementById('omrade-val-vasen').checked, null, { timeout: T.step });
+      await tp.waitForFunction(() => ['musik', 'vasen', 'mytologi'].every(id => !document.getElementById(`omrade-val-${id}`).checked), null, { timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
-      return 'Kultur tänder väsen och musik, Religion inget, Krig släpper dem, inget sparat';
+      return 'Kultur tänder väsen och musik, Religion tänder mytologi, Krig släpper dem, inget sparat';
     } finally { await tctx.close(); }
   });
 
