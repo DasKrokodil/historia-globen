@@ -1,0 +1,2 @@
+# Ej hämtade av tools/hamta_lokalt.py 2026-12-30; kör igen med --lista
+https://commons.wikimedia.org/wiki/Special:FilePath/Cylinder_Seal_with_Enkidu_Vanquishing_the_Bull_of_Heaven_-_Walters_42786_-_Side_B.jpg
