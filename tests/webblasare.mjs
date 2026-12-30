@@ -8532,9 +8532,11 @@ async function run(browser, vp) {
       });
       const want = turen.takeaways.length;
       if (w.n !== want || w.withSource !== w.n) throw new Error(`${w.n} punkter av ${want}, ${w.withSource} med källa`);
-      if (w.heads !== 3 || w.list || w.raw || w.wide) throw new Error(`synliga statusrubriker ${w.heads}, stegens lista ${w.list}, rå nyckel ${w.raw}, rullning i sidled ${w.wide}`);
+      // Den hawaiiska turen har ingen omtvistad punkt: källorna redovisar olika versioner, inte en forskarstrid (#5517)
+      const rubriker = turId === 'pele-hiiaka-och-maui' ? 2 : 3;
+      if (w.heads !== rubriker || w.list || w.raw || w.wide) throw new Error(`synliga statusrubriker ${w.heads} av ${rubriker}, stegens lista ${w.list}, rå nyckel ${w.raw}, rullning i sidled ${w.wide}`);
       if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
-      return `${w.n} punkter med källa under tre rubriker`;
+      return `${w.n} punkter med källa under ${rubriker} rubriker`;
     } finally {
       await lp.close();
     }
