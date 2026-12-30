@@ -118,6 +118,20 @@
         "lat": 36.3594,
         "lon": 43.1528
       },
+      "image": {
+        "file": "images/turer/syndaflodstavlan.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Tavlan med berättelsen om den stora floden, ur biblioteket i Nineve. British Museum, nutida foto (2010).",
+          "en": "The tablet with the story of the great flood, from the library at Nineveh. British Museum, modern photo (2010).",
+          "de": "Die Tafel mit der Erzählung von der großen Flut, aus der Bibliothek in Ninive. British Museum, heutiges Foto (2010).",
+          "es": "La tablilla con el relato del gran diluvio, de la biblioteca de Nínive. Museo Británico, foto actual (2010).",
+          "fr": "La tablette du récit du grand déluge, de la bibliothèque de Ninive. British Museum, photo actuelle (2010)."
+        },
+        "credit": "Foto: Fæ, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-flodtavlan"
+      },
       "sources": [
         "wp-library-of-ashurbanipal",
         "snl-enlil",
@@ -365,6 +379,20 @@
         },
         "lat": 33.05883,
         "lon": 44.25215
+      },
+      "image": {
+        "file": "images/turer/gilgamesh-humbaba-berlin.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Gilgamesh och Enkidu dödar Humbaba. Lerrelief från Irak, 1800–1600-talet f.Kr., i Vorderasiatisches Museum i Berlin.",
+          "en": "Gilgamesh and Enkidu kill Humbaba. Clay relief from Iraq, 19th–17th century BC, in the Vorderasiatisches Museum in Berlin.",
+          "de": "Gilgamesch und Enkidu töten Humbaba. Tonrelief aus dem Irak, 19.–17. Jahrhundert v. Chr., im Vorderasiatischen Museum in Berlin.",
+          "es": "Gilgamesh y Enkidu matan a Humbaba. Relieve de arcilla de Irak, siglos XIX–XVII a. C., en el Vorderasiatisches Museum de Berlín.",
+          "fr": "Gilgamesh et Enkidu tuent Humbaba. Relief en argile d’Irak, XIXe–XVIIe siècle av. J.-C., au Vorderasiatisches Museum de Berlin."
+        },
+        "credit": "Foto: Osama Shukir Muhammed Amin FRCP(Glasg), Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-humbaba-berlin"
       },
       "sources": [
         "wp-epic-of-gilgamesh",

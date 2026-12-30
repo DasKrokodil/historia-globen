@@ -1020,7 +1020,8 @@
         "commons-bild-vassbatar-vid-h3-i-kuwait",
         "commons-bild-vattenkvarnarna-i-barbegal",
         "commons-bild-vikramashila-grundas",
-        "commons-bild-yellowstone-nationalpark"
+        "commons-bild-yellowstone-nationalpark",
+        "commons-shangostav"
       ]
     },
     {
@@ -1079,6 +1080,7 @@
         "commons-bild-sydneyobservatoriet-1858",
         "commons-bild-trakiska-graven-i-kazanlak",
         "commons-bild-venus-fran-willendorf",
+        "commons-herakles-met-amasoner",
         "holguin-ploca-micov-grad"
       ]
     },
@@ -1294,6 +1296,7 @@
         "commons-bild-vinter-os-i-innsbruck-1964",
         "commons-bild-yutyrannus",
         "commons-harbin-moraes-gra",
+        "commons-kvinneby",
         "commons-ll-ita-67b00b7faf",
         "commons-ll-yor-4896e12bc1",
         "commons-ll-yor-fad190b49e",
@@ -2077,7 +2080,8 @@
         "commons-bild-vijayanagarariket-grundas",
         "commons-bild-vittoriano-invigs-1911",
         "commons-bild-wandjinamalningarna",
-        "commons-musik-handel-halleluja"
+        "commons-musik-handel-halleluja",
+        "commons-unas"
       ]
     },
     {
@@ -2159,6 +2163,7 @@
     {
       "license": "CC BY-SA 3.0",
       "sourceIds": [
+        "commons-altuna",
         "commons-bild-abomeys-historiska-museum",
         "commons-bild-ajtte-oppnas-1989",
         "commons-bild-akropolis-perikles",
@@ -2402,9 +2407,12 @@
         "commons-bild-vulkanutbrottet-pa-thera",
         "commons-bild-xianrendong-keramik",
         "commons-bild-xitle-begraver-cuicuilco",
+        "commons-flodtavlan",
         "commons-musik-cumparsita-moazen",
         "commons-musik-guqin-yangguan",
+        "commons-olympia-applena",
         "commons-roh-sursilvan-romontsch-ogg",
+        "commons-torvald",
         "commons-vapen-barbados",
         "commons-vapen-benin",
         "commons-vapen-burkina-faso",
@@ -2422,7 +2430,8 @@
         "commons-vapen-samoa",
         "commons-vapen-singapore",
         "commons-vapen-uganda",
-        "commons-vapen-vanuatu"
+        "commons-vapen-vanuatu",
+        "commons-walters-2340"
       ]
     },
     {
@@ -2830,6 +2839,7 @@
         "commons-bild-zapotekisk-skrift",
         "commons-cirkusmosaiken-gafsa",
         "commons-flagga-georgia-1918",
+        "commons-humbaba-berlin",
         "commons-irhoud-1-nmnh",
         "commons-lb-hues-de-gutt-geschlof-ogg",
         "commons-lb1-moraes-gra",
@@ -10932,6 +10942,7 @@
         "commons-bild-walesiska-bibeln-1588",
         "commons-bild-zetski-dom-oppnar",
         "commons-bild-zhang-hengs-seismoskop",
+        "commons-herakles-met-tjur",
         "commons-ll-ban-2f02bb8528",
         "commons-ll-ban-f459a04a43",
         "commons-ll-bci-213a0eeff2",
@@ -13066,6 +13077,7 @@
         "citat-wollstonecraft-vindication",
         "citat-zitkala-sa-fri-som-vinden",
         "clapperton-1828-narrative-band-2",
+        "commons-amaterasu",
         "commons-bild-228-handelsen",
         "commons-bild-aboriginskt-cricketlag-i-england-1868",
         "commons-bild-adalshandelserna-1931",
@@ -13963,6 +13975,7 @@
         "commons-bild-zimbabwe-faglar",
         "commons-bild-zorns-midsommardans-1897",
         "commons-bodh-gaya-1810",
+        "commons-borbonicus-34",
         "commons-catalan-atlas-mansa-musa",
         "commons-coat-of-arms-polish-crown",
         "commons-flagga-albanien",
@@ -14002,10 +14015,23 @@
         "commons-flagga-ukraina",
         "commons-flagga-ungern",
         "commons-giotto-nativity",
+        "commons-gosforth-loke",
+        "commons-gylfe-sam66",
+        "commons-hall-herkules",
+        "commons-hammare-mandemark",
+        "commons-herakles-b163",
+        "commons-herakles-b213",
+        "commons-herakles-b231",
+        "commons-herakles-e701",
+        "commons-herakles-f167",
+        "commons-herakles-geryon-1379",
         "commons-karta-brouscon-kompassros",
         "commons-karta-carta-marina-havsmonster",
         "commons-karta-carta-marina-sjoorm",
         "commons-karta-carta-marina-ziphius",
+        "commons-liliuokalani",
+        "commons-liv",
+        "commons-moreau-hydran",
         "commons-musik-bach-air",
         "commons-musik-beethoven-an-die-freude",
         "commons-musik-beethoven-manskenssonaten",
@@ -14017,7 +14043,13 @@
         "commons-musik-nkosi-plaatje",
         "commons-musik-strauss-donau",
         "commons-musik-verdi-smirnov",
+        "commons-olaus-uppsala",
+        "commons-olympia-ma716",
+        "commons-popol-vuh",
         "commons-prager-fenstersturz-1618",
+        "commons-rama-bundi",
+        "commons-tempesta-hastar",
+        "commons-tor-freja",
         "cook-journal-wharton-1893",
         "cook-king-three-voyages-1821",
         "cook-voyage-south-pole-1777",
