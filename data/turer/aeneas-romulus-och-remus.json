@@ -1,0 +1,659 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "aeneas-romulus-och-remus",
+  "group": "tid",
+  "title": {
+    "sv": "Aeneas, Romulus och Remus",
+    "en": "Aeneas, Romulus and Remus",
+    "de": "Aeneas, Romulus und Remus",
+    "es": "Eneas, Rómulo y Remo",
+    "fr": "Énée, Romulus et Rémus"
+  },
+  "summary": {
+    "sv": "Följ Aeneas från det brinnande Troja till Italien och tvillingarna som grundar Rom, på verkliga platser som berättelserna nämner eller där gudarna dyrkades.",
+    "en": "Follow Aeneas from burning Troy to Italy and the twins who found Rome, at real places that the stories mention or where the gods were worshipped.",
+    "de": "Folgen Sie Aeneas aus dem brennenden Troja nach Italien und den Zwillingen, die Rom gründen, an wirklichen Orten, die in den Erzählungen vorkommen oder an denen die Götter verehrt wurden.",
+    "es": "Siga a Eneas desde Troya en llamas hasta Italia y a los gemelos que fundan Roma, en lugares reales que mencionan los relatos o donde se veneraba a los dioses.",
+    "fr": "Suivez Énée de Troie en flammes jusqu’en Italie et les jumeaux qui fondent Rome, dans des lieux réels que nomment les récits ou où les dieux étaient honorés."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Vergilius skrev Aeneiden omkring 29–19 f.Kr., när Augustus styrde Rom.",
+        "en": "Virgil wrote the Aeneid around 29–19 BC, when Augustus ruled Rome.",
+        "de": "Vergil schrieb die Aeneis um 29–19 v. Chr., als Augustus in Rom herrschte.",
+        "es": "Virgilio escribió la Eneida hacia 29-19 a. C., cuando Augusto gobernaba Roma.",
+        "fr": "Virgile écrivit l’Énéide vers 29-19 av. J.-C., quand Auguste gouvernait Rome."
+      },
+      "sources": [
+        "snl-aeneiden",
+        "wp-aeneid"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Månaderna januari och mars har fått sina namn efter gudarna Janus och Mars.",
+        "en": "The months January and March are named after the gods Janus and Mars.",
+        "de": "Die Monate Januar und März sind nach den Göttern Janus und Mars benannt.",
+        "es": "Los meses de enero y marzo deben su nombre a los dioses Jano y Marte.",
+        "fr": "Les mois de janvier et de mars doivent leur nom aux dieux Janus et Mars."
+      },
+      "sources": [
+        "snl-januar",
+        "snl-mars-manad"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Är graven i Lavinium den helgedom åt Aeneas som en antik författare beskriver? Museet på platsen kopplar ihop dem, andra avvisar det.",
+        "en": "Is the tomb at Lavinium the shrine of Aeneas that an ancient author describes? The museum at the site links them, others reject it.",
+        "de": "Ist das Grab in Lavinium das Heiligtum des Aeneas, das ein antiker Autor beschreibt? Das Museum vor Ort verbindet beide, andere lehnen das ab.",
+        "es": "¿Es la tumba de Lavinio el santuario de Eneas que describe un autor antiguo? El museo del lugar los relaciona; otros lo rechazan.",
+        "fr": "La tombe de Lavinium est-elle le sanctuaire d’Énée que décrit un auteur antique ? Le musée du lieu les relie, d’autres le rejettent."
+      },
+      "sources": [
+        "museo-lavinium-heroon",
+        "ebsco-lavinium"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Vi vet inte hur gammal berättelsen om Romulus och Remus är. Den äldsta kända nedskrivna versionen är från slutet av 200-talet f.Kr.",
+        "en": "We do not know how old the story of Romulus and Remus is. The earliest known written account dates from the late 3rd century BC.",
+        "de": "Wir wissen nicht, wie alt die Erzählung von Romulus und Remus ist. Die älteste bekannte schriftliche Fassung stammt vom Ende des 3. Jahrhunderts v. Chr.",
+        "es": "No sabemos qué antigüedad tiene el relato de Rómulo y Remo. La versión escrita más antigua conocida es de finales del siglo III a. C.",
+        "fr": "Nous ne savons pas de quand date le récit de Romulus et Rémus. La plus ancienne version écrite connue date de la fin du IIIe siècle av. J.-C."
+      },
+      "sources": [
+        "snl-romulus-og-remus",
+        "wp-romulus-and-remus"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "aeneiden",
+      "at": -18,
+      "camera": {
+        "lat": 41.89333,
+        "lon": 12.48278,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Rom får en berättelse: Aeneiden, 29–19 f.Kr.",
+        "en": "Rome gets a story: the Aeneid, 29–19 BC",
+        "de": "Rom bekommt eine Erzählung: die Aeneis, 29–19 v. Chr.",
+        "es": "Roma obtiene un relato: la Eneida, 29-19 a. C.",
+        "fr": "Rome se donne un récit : l’Énéide, 29-19 av. J.-C."
+      },
+      "text": {
+        "sv": "Enligt romersk mytologi härstammar romarna från Aeneas, en hjälte från Troja och son till gudinnan Venus. Hans ättling Romulus, son till krigsguden Mars, grundar Rom. Turen följer två författare från kejsar Augustus tid: Vergilius, som skrev dikten Aeneiden 29–19 f.Kr., och historikern Livius. Många romerska gudar liknar de grekiska. Jupiter härskar över gudarna, och Juno är trojanernas fiende. Du möter också Janus, dörrarnas gud, och Vesta, härdens gudinna. Åren visar oftast när en text skrevs eller en byggnad stod, inte när myten utspelar sig. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "According to Roman mythology, the Romans descend from Aeneas, a hero from Troy and son of the goddess Venus. His descendant Romulus, son of the war god Mars, founds Rome. The tour follows two authors from the time of the emperor Augustus: Virgil, who wrote the poem the Aeneid in 29–19 BC, and the historian Livy. Many Roman gods resemble the Greek ones. Jupiter rules the gods, and Juno is the enemy of the Trojans. You will also meet Janus, god of doors, and Vesta, goddess of the hearth. The years mostly show when a text was written or a building stood, not when the myth takes place. There is a short summary under Layers: turn on Mythology and open the list.",
+        "de": "Nach der römischen Mythologie stammen die Römer von Aeneas ab, einem Helden aus Troja und Sohn der Göttin Venus. Sein Nachkomme Romulus, Sohn des Kriegsgottes Mars, gründet Rom. Die Tour folgt zwei Autoren aus der Zeit des Kaisers Augustus: Vergil, der 29–19 v. Chr. das Epos Aeneis schrieb, und dem Historiker Livius. Viele römische Götter ähneln den griechischen. Jupiter herrscht über die Götter, und Juno ist die Feindin der Trojaner. Sie begegnen auch Janus, dem Gott der Türen, und Vesta, der Göttin des Herdes. Die Jahre zeigen meist, wann ein Text geschrieben wurde oder ein Bauwerk stand, nicht, wann der Mythos spielt. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "Según la mitología romana, los romanos descienden de Eneas, un héroe de Troya e hijo de la diosa Venus. Su descendiente Rómulo, hijo del dios de la guerra Marte, funda Roma. El recorrido sigue a dos autores de la época del emperador Augusto: Virgilio, que escribió el poema la Eneida en 29-19 a. C., y el historiador Livio. Muchos dioses romanos se parecen a los griegos. Júpiter gobierna a los dioses y Juno es enemiga de los troyanos. También conocerá a Jano, dios de las puertas, y a Vesta, diosa del hogar. Los años indican casi siempre cuándo se escribió un texto o existía un edificio, no cuándo transcurre el mito. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Selon la mythologie romaine, les Romains descendent d’Énée, un héros de Troie, fils de la déesse Vénus. Son descendant Romulus, fils du dieu de la guerre Mars, fonde Rome. La visite suit deux auteurs de l’époque de l’empereur Auguste : Virgile, qui écrivit le poème l’Énéide en 29-19 av. J.-C., et l’historien Tite-Live. Beaucoup de dieux romains ressemblent aux dieux grecs. Jupiter règne sur les dieux, et Junon est l’ennemie des Troyens. Vous rencontrerez aussi Janus, dieu des portes, et Vesta, déesse du foyer. Les années indiquent le plus souvent quand un texte fut écrit ou quand un édifice existait, non quand le mythe se déroule. Un court résumé se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Rom",
+          "en": "Rome",
+          "de": "Rom",
+          "es": "Roma",
+          "fr": "Rome"
+        },
+        "lat": 41.89333,
+        "lon": 12.48278
+      },
+      "image": {
+        "file": "images/turer/vergilius-byst.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Byst av Vergilius, som skrev Aeneiden. Den står i en park i Neapel. Nutida foto (2010).",
+          "en": "Bust of Virgil, who wrote the Aeneid. It stands in a park in Naples. Modern photo (2010).",
+          "de": "Büste Vergils, der die Aeneis schrieb. Sie steht in einem Park in Neapel. Heutiges Foto (2010).",
+          "es": "Busto de Virgilio, que escribió la Eneida. Está en un parque de Nápoles. Foto actual (2010).",
+          "fr": "Buste de Virgile, auteur de l’Énéide. Il se trouve dans un parc à Naples. Photo actuelle (2010)."
+        },
+        "credit": "Foto: Armando Mancini, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-bild-person-vergilius"
+      },
+      "sources": [
+        "snl-aeneiden",
+        "snl-romersk-mytologi",
+        "snl-titus-livius",
+        "wp-roman-mythology",
+        "wp-juno",
+        "gutenberg-mackail-aeneid",
+        "gutenberg-spillan-livius-1-8",
+        "wp-rome"
+      ]
+    },
+    {
+      "id": "troja",
+      "at": -18,
+      "camera": {
+        "lat": 39.9575,
+        "lon": 26.23889,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Aeneas väg till Italien",
+        "en": "Aeneas’s journey to Italy",
+        "de": "Der Weg des Aeneas nach Italien",
+        "es": "El viaje de Eneas a Italia",
+        "fr": "Le voyage d’Énée vers l’Italie"
+      },
+      "title": {
+        "sv": "Flykten från det brinnande Troja",
+        "en": "The flight from burning Troy",
+        "de": "Die Flucht aus dem brennenden Troja",
+        "es": "La huida de Troya en llamas",
+        "fr": "La fuite de Troie en flammes"
+      },
+      "text": {
+        "sv": "I Aeneiden har grekerna intagit Troja, och staden brinner. Aeneas lyfter upp sin gamle far Anchises på ryggen. Fadern bär husets gudabilder, och den lille sonen Ascanius håller Aeneas i handen. I mörkret kommer hustrun Creusa bort. När Aeneas letar efter henne visar sig hennes ande och säger att ett rike väntar honom långt borta, vid floden Tibern. I gryningen leder han de överlevande mot bergen. Punkten står vid Hisarlik i dagens Turkiet, som räknas som platsen för Troja. Att staden är verklig betyder inte att flykten har hänt.",
+        "en": "In the Aeneid the Greeks have taken Troy, and the city is burning. Aeneas lifts his old father Anchises onto his back. The father carries the images of the household gods, and the little son Ascanius holds Aeneas by the hand. In the dark his wife Creusa is lost. When Aeneas searches for her, her spirit appears and says that a kingdom awaits him far away, by the river Tiber. At dawn he leads the survivors towards the mountains. The point marks Hisarlik in present-day Turkey, regarded as the site of Troy. That the city is real does not mean that the flight happened.",
+        "de": "In der Aeneis haben die Griechen Troja eingenommen, und die Stadt brennt. Aeneas hebt seinen alten Vater Anchises auf den Rücken. Der Vater trägt die Bilder der Hausgötter, und der kleine Sohn Ascanius geht an der Hand des Aeneas. Im Dunkeln geht seine Frau Krëusa verloren. Als Aeneas sie sucht, erscheint ihr Geist und sagt, dass ihn weit entfernt, am Fluss Tiber, ein Reich erwartet. Im Morgengrauen führt er die Überlebenden zu den Bergen. Der Punkt steht bei Hisarlik in der heutigen Türkei, das als Ort von Troja gilt. Dass die Stadt wirklich ist, heißt nicht, dass die Flucht stattgefunden hat.",
+        "es": "En la Eneida los griegos han tomado Troya y la ciudad arde. Eneas carga a la espalda a su anciano padre, Anquises. El padre lleva las imágenes de los dioses de la casa, y el pequeño hijo Ascanio va de la mano de Eneas. En la oscuridad se pierde su esposa Creúsa. Cuando Eneas la busca, se le aparece su espíritu y le dice que un reino lo espera muy lejos, junto al río Tíber. Al amanecer guía a los supervivientes hacia las montañas. El punto está en Hisarlik, en la actual Turquía, considerado el lugar de Troya. Que la ciudad sea real no significa que la huida ocurriera.",
+        "fr": "Dans l’Énéide, les Grecs ont pris Troie et la ville brûle. Énée charge sur son dos son vieux père Anchise. Le père porte les images des dieux de la maison, et le petit Ascagne tient la main d’Énée. Dans l’obscurité, son épouse Créuse se perd. Quand Énée la cherche, son esprit lui apparaît et lui dit qu’un royaume l’attend au loin, au bord du Tibre. À l’aube, il conduit les survivants vers les montagnes. Le point se trouve à Hisarlik, dans l’actuelle Turquie, considéré comme le site de Troie. Que la ville soit réelle ne signifie pas que la fuite ait eu lieu."
+      },
+      "question": {
+        "sv": "Vad säger det om Aeneas att det är just fadern, sonen och gudabilderna han räddar?",
+        "en": "What does it say about Aeneas that it is his father, his son and the images of the gods that he saves?",
+        "de": "Was sagt es über Aeneas aus, dass er gerade den Vater, den Sohn und die Götterbilder rettet?",
+        "es": "¿Qué dice de Eneas que salve precisamente a su padre, a su hijo y las imágenes de los dioses?",
+        "fr": "Que dit d’Énée le fait qu’il sauve justement son père, son fils et les images des dieux ?"
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Troja (Hisarlik)",
+          "en": "Troy (Hisarlik)",
+          "de": "Troja (Hisarlik)",
+          "es": "Troya (Hisarlik)",
+          "fr": "Troie (Hisarlik)"
+        },
+        "lat": 39.9575,
+        "lon": 26.23889
+      },
+      "sources": [
+        "gutenberg-mackail-aeneid",
+        "wp-aeneid",
+        "snl-aeneiden",
+        "wp-troy"
+      ]
+    },
+    {
+      "id": "karthago",
+      "at": -18,
+      "camera": {
+        "lat": 36.8528,
+        "lon": 10.3233,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Aeneas väg till Italien",
+        "en": "Aeneas’s journey to Italy",
+        "de": "Der Weg des Aeneas nach Italien",
+        "es": "El viaje de Eneas a Italia",
+        "fr": "Le voyage d’Énée vers l’Italie"
+      },
+      "title": {
+        "sv": "Dido, drottningen av Karthago",
+        "en": "Dido, queen of Carthage",
+        "de": "Dido, die Königin von Karthago",
+        "es": "Dido, reina de Cartago",
+        "fr": "Didon, reine de Carthage"
+      },
+      "text": {
+        "sv": "En storm driver trojanerna till Karthago i Nordafrika. Där bygger drottning Dido en ny stad. Hon har själv flytt, från Tyros, där hennes bror dödade hennes man. Dido blir kär i Aeneas, och han stannar. Då sänder Jupiter budet att han måste vidare till Italien. När skeppen seglar tar Dido sitt liv och förbannar hans folk: aldrig ska det bli fred mellan dem. Så förklarade myten varför Rom och Karthago blev fiender. När Vergilius skrev hade Rom redan förstört Karthago, år 146 f.Kr. I en annan version av sagnet dör Dido för att slippa gifta sig med en afrikansk kung.",
+        "en": "A storm drives the Trojans to Carthage in North Africa. There Queen Dido is building a new city. She has fled herself, from Tyre, where her brother killed her husband. Dido falls in love with Aeneas, and he stays. Then Jupiter sends word that he must go on to Italy. When the ships sail, Dido takes her own life and curses his people: there shall never be peace between them. This is how the myth explained why Rome and Carthage became enemies. When Virgil wrote, Rome had already destroyed Carthage, in 146 BC. In another version of the legend Dido dies to avoid marrying an African king.",
+        "de": "Ein Sturm treibt die Trojaner nach Karthago in Nordafrika. Dort baut Königin Dido eine neue Stadt. Sie ist selbst geflohen, aus Tyros, wo ihr Bruder ihren Mann getötet hat. Dido verliebt sich in Aeneas, und er bleibt. Da lässt Jupiter ihm ausrichten, dass er weiter nach Italien muss. Als die Schiffe absegeln, nimmt sich Dido das Leben und verflucht sein Volk: Nie soll Frieden zwischen ihnen herrschen. So erklärte der Mythos, warum Rom und Karthago Feinde wurden. Als Vergil schrieb, hatte Rom Karthago bereits zerstört, im Jahr 146 v. Chr. In einer anderen Fassung der Sage stirbt Dido, um keinen afrikanischen König heiraten zu müssen.",
+        "es": "Una tormenta arrastra a los troyanos a Cartago, en el norte de África. Allí la reina Dido construye una nueva ciudad. Ella misma ha huido, de Tiro, donde su hermano mató a su marido. Dido se enamora de Eneas y él se queda. Entonces Júpiter le ordena que siga hacia Italia. Cuando zarpan los barcos, Dido se quita la vida y maldice a su pueblo: nunca habrá paz entre ellos. Así explicaba el mito por qué Roma y Cartago se hicieron enemigas. Cuando Virgilio escribió, Roma ya había destruido Cartago, en 146 a. C. En otra versión de la leyenda, Dido muere para no casarse con un rey africano.",
+        "fr": "Une tempête pousse les Troyens jusqu’à Carthage, en Afrique du Nord. La reine Didon y construit une ville nouvelle. Elle a fui elle aussi, de Tyr, où son frère a tué son mari. Didon s’éprend d’Énée, et il reste. Jupiter lui fait alors dire qu’il doit repartir vers l’Italie. Quand les navires s’en vont, Didon se donne la mort et maudit son peuple : jamais il n’y aura de paix entre eux. Ainsi le mythe expliquait pourquoi Rome et Carthage devinrent ennemies. Quand Virgile écrivait, Rome avait déjà détruit Carthage, en 146 av. J.-C. Dans une autre version de la légende, Didon meurt pour ne pas épouser un roi africain."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Karthago",
+          "en": "Carthage",
+          "de": "Karthago",
+          "es": "Cartago",
+          "fr": "Carthage"
+        },
+        "lat": 36.8528,
+        "lon": 10.3233
+      },
+      "sources": [
+        "gutenberg-mackail-aeneid",
+        "snl-aeneiden",
+        "snl-romersk-mytologi",
+        "snl-dido",
+        "livius-carthage"
+      ]
+    },
+    {
+      "id": "cumae",
+      "at": -18,
+      "camera": {
+        "lat": 40.84861,
+        "lon": 14.05361,
+        "zoom": 2.6
+      },
+      "chapter": {
+        "sv": "Aeneas väg till Italien",
+        "en": "Aeneas’s journey to Italy",
+        "de": "Der Weg des Aeneas nach Italien",
+        "es": "El viaje de Eneas a Italia",
+        "fr": "Le voyage d’Énée vers l’Italie"
+      },
+      "title": {
+        "sv": "Sibyllan i Cumae",
+        "en": "The Sibyl of Cumae",
+        "de": "Die Sibylle von Cumae",
+        "es": "La sibila de Cumas",
+        "fr": "La sibylle de Cumes"
+      },
+      "text": {
+        "sv": "Trojanerna landar i Cumae, den första grekiska kolonin på Italiens fastland. Där bor sibyllan, en spåkvinna som talar för guden Apollo. Hon brukar skriva sina svar på löv, och blåser vinden runt dem får man inte hjälp att lägga dem rätt. Till Aeneas talar hon själv: krig väntar i Italien. I en annan berättelse säljer en gammal kvinna böcker med spådomar till Roms kung. Han tycker att nio är för dyrt. Hon bränner först tre, sedan tre till, och han betalar till slut fullt pris för de tre sista. En grotta i Cumae hittades 1932 och kallas sibyllans, men att en sibylla har spått just där är osäkert.",
+        "en": "The Trojans land at Cumae, the first Greek colony on the Italian mainland. There lives the Sibyl, a prophetess who speaks for the god Apollo. She usually writes her answers on leaves, and if the wind scatters them, nobody gets help putting them in order. To Aeneas she speaks herself: war awaits in Italy. In another story an old woman sells books of prophecies to the king of Rome. He finds nine too expensive. She burns first three, then three more, and in the end he pays the full price for the last three. A cave at Cumae was found in 1932 and is called the Sibyl’s, but whether a Sibyl ever prophesied there is uncertain.",
+        "de": "Die Trojaner landen in Cumae, der ersten griechischen Kolonie auf dem italienischen Festland. Dort lebt die Sibylle, eine Seherin, die für den Gott Apollo spricht. Ihre Antworten schreibt sie meist auf Blätter, und verweht der Wind sie, hilft niemand, sie zu ordnen. Zu Aeneas spricht sie selbst: In Italien erwartet ihn Krieg. In einer anderen Erzählung verkauft eine alte Frau dem König von Rom Bücher mit Weissagungen. Neun sind ihm zu teuer. Sie verbrennt erst drei, dann noch drei, und am Ende zahlt er den vollen Preis für die letzten drei. Eine Höhle in Cumae wurde 1932 gefunden und heißt die der Sibylle, doch ob dort je eine Sibylle geweissagt hat, ist unsicher.",
+        "es": "Los troyanos desembarcan en Cumas, la primera colonia griega en la Italia continental. Allí vive la sibila, una profetisa que habla en nombre del dios Apolo. Suele escribir sus respuestas en hojas, y si el viento las dispersa, nadie recibe ayuda para ordenarlas. A Eneas le habla ella misma: en Italia le espera la guerra. En otro relato, una anciana vende libros de profecías al rey de Roma. Nueve le parecen demasiado caros. Ella quema primero tres, luego otros tres, y al final él paga el precio completo por los tres últimos. En 1932 se halló en Cumas una cueva que se llama de la sibila, pero no es seguro que allí profetizara una sibila.",
+        "fr": "Les Troyens débarquent à Cumes, la première colonie grecque sur le continent italien. Là vit la sibylle, une prophétesse qui parle au nom du dieu Apollon. Elle écrit d’ordinaire ses réponses sur des feuilles, et si le vent les disperse, personne n’est aidé à les remettre en ordre. À Énée, elle parle elle-même : la guerre l’attend en Italie. Dans un autre récit, une vieille femme vend des livres de prophéties au roi de Rome. Il en trouve neuf trop chers. Elle en brûle trois, puis trois autres, et il finit par payer le plein prix pour les trois derniers. Une grotte découverte à Cumes en 1932 porte le nom de la sibylle, mais il n’est pas sûr qu’une sibylle y ait prophétisé."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Cumae",
+          "en": "Cumae",
+          "de": "Cumae",
+          "es": "Cumas",
+          "fr": "Cumes"
+        },
+        "lat": 40.84861,
+        "lon": 14.05361
+      },
+      "sources": [
+        "gutenberg-mackail-aeneid",
+        "wp-cumaean-sibyl",
+        "wp-cumae",
+        "snl-cumae"
+      ]
+    },
+    {
+      "id": "avernus",
+      "at": -18,
+      "camera": {
+        "lat": 40.83833,
+        "lon": 14.075,
+        "zoom": 2.6
+      },
+      "chapter": {
+        "sv": "Aeneas väg till Italien",
+        "en": "Aeneas’s journey to Italy",
+        "de": "Der Weg des Aeneas nach Italien",
+        "es": "El viaje de Eneas a Italia",
+        "fr": "Le voyage d’Énée vers l’Italie"
+      },
+      "title": {
+        "sv": "Ner i dödsriket: sjön Avernus",
+        "en": "Down to the underworld: Lake Avernus",
+        "de": "Hinab in die Unterwelt: der Averner See",
+        "es": "El descenso al inframundo: el lago Averno",
+        "fr": "La descente aux Enfers : le lac Averne"
+      },
+      "text": {
+        "sv": "Aeneas ber sibyllan visa vägen till sin döde far. Hon varnar honom: det är lätt att gå ner, men svårt att ta sig upp igen. De går genom en grotta vid Avernus. Färjkarlen Karon tar dem över floden. Bland skuggorna står Dido. Aeneas gråter och försöker förklara sig, men hon vänder sig bort utan ett ord. Till sist möter han fadern, som visar honom själar som ännu inte har fötts: Romulus, framtidens romare och kejsar Augustus. Så lät Vergilius myten peka mot sin egen tid. Avernus är en vulkanisk kratersjö nära Neapel, och romarna såg den som en ingång till dödsriket.",
+        "en": "Aeneas asks the Sibyl to show him the way to his dead father. She warns him: going down is easy, but coming back up is hard. They go through a cave by Avernus. The ferryman Charon takes them across the river. Among the shades stands Dido. Aeneas weeps and tries to explain himself, but she turns away without a word. At last he meets his father, who shows him souls not yet born: Romulus, the Romans of the future and the emperor Augustus. In this way Virgil made the myth point to his own time. Avernus is a volcanic crater lake near Naples, and the Romans saw it as an entrance to the underworld.",
+        "de": "Aeneas bittet die Sibylle, ihm den Weg zu seinem toten Vater zu zeigen. Sie warnt ihn: Der Abstieg ist leicht, doch die Rückkehr ist schwer. Sie gehen durch eine Höhle am Averner See. Der Fährmann Charon bringt sie über den Fluss. Unter den Schatten steht Dido. Aeneas weint und versucht, sich zu erklären, doch sie wendet sich wortlos ab. Schließlich trifft er den Vater, der ihm Seelen zeigt, die noch nicht geboren sind: Romulus, die Römer der Zukunft und Kaiser Augustus. So ließ Vergil den Mythos auf seine eigene Zeit weisen. Der Averner See ist ein vulkanischer Kratersee bei Neapel, und die Römer sahen in ihm einen Eingang zur Unterwelt.",
+        "es": "Eneas pide a la sibila que le muestre el camino hasta su padre muerto. Ella le advierte: bajar es fácil, pero volver a subir es difícil. Pasan por una cueva junto al Averno. El barquero Caronte los lleva al otro lado del río. Entre las sombras está Dido. Eneas llora e intenta explicarse, pero ella se aparta sin decir palabra. Por fin encuentra a su padre, que le muestra almas que aún no han nacido: Rómulo, los romanos del futuro y el emperador Augusto. Así hizo Virgilio que el mito señalara su propia época. El Averno es un lago de cráter volcánico cerca de Nápoles, y los romanos lo veían como una entrada al inframundo.",
+        "fr": "Énée demande à la sibylle de lui montrer le chemin vers son père mort. Elle le prévient : descendre est facile, mais remonter est difficile. Ils passent par une grotte près de l’Averne. Le passeur Charon leur fait traverser le fleuve. Parmi les ombres se tient Didon. Énée pleure et tente de s’expliquer, mais elle se détourne sans un mot. Il retrouve enfin son père, qui lui montre des âmes encore à naître : Romulus, les Romains de l’avenir et l’empereur Auguste. Ainsi Virgile faisait pointer le mythe vers sa propre époque. L’Averne est un lac de cratère volcanique près de Naples, et les Romains y voyaient une entrée des Enfers."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Sjön Avernus",
+          "en": "Lake Avernus",
+          "de": "Averner See",
+          "es": "Lago Averno",
+          "fr": "Lac Averne"
+        },
+        "lat": 40.83833,
+        "lon": 14.075
+      },
+      "sources": [
+        "gutenberg-mackail-aeneid",
+        "wp-aeneid",
+        "snl-aeneiden",
+        "wp-lake-avernus"
+      ]
+    },
+    {
+      "id": "lavinium",
+      "at": -300,
+      "camera": {
+        "lat": 41.661625,
+        "lon": 12.478427,
+        "zoom": 2.8
+      },
+      "chapter": {
+        "sv": "Aeneas väg till Italien",
+        "en": "Aeneas’s journey to Italy",
+        "de": "Der Weg des Aeneas nach Italien",
+        "es": "El viaje de Eneas a Italia",
+        "fr": "Le voyage d’Énée vers l’Italie"
+      },
+      "title": {
+        "sv": "Aeneas nya hem: Lavinium, 300-talet f.Kr.",
+        "en": "Aeneas’s new home: Lavinium, 4th century BC",
+        "de": "Die neue Heimat des Aeneas: Lavinium, 4. Jahrhundert v. Chr.",
+        "es": "El nuevo hogar de Eneas: Lavinio, siglo IV a. C.",
+        "fr": "La nouvelle patrie d’Énée : Lavinium, IVe siècle av. J.-C."
+      },
+      "text": {
+        "sv": "I Latium får Aeneas gifta sig med Lavinia, kung Latinus dotter. Men hon var lovad åt Turnus, rutulernas kung, och det blir krig. Aeneiden slutar tvärt när Aeneas dödar Turnus. Livius berättar att Aeneas grundar en stad och ger den namnet Lavinium efter sin hustru. När han dör blir han dyrkad som gud. Lavinium är en verklig stad med tretton altaren på rad. Bredvid ligger en grav från 600-talet f.Kr. som byggdes om till helgedom i slutet av 300-talet f.Kr. Museet på platsen kallar den Aeneas hjältegrav. Andra forskare avvisar det.",
+        "en": "In Latium Aeneas is allowed to marry Lavinia, daughter of King Latinus. But she was promised to Turnus, king of the Rutulians, and war breaks out. The Aeneid ends abruptly when Aeneas kills Turnus. Livy tells how Aeneas founds a city and names it Lavinium after his wife. When he dies he is worshipped as a god. Lavinium is a real town with thirteen altars in a row. Next to them lies a tomb from the 7th century BC that was rebuilt as a shrine at the end of the 4th century BC. The museum at the site calls it the hero’s shrine of Aeneas. Other scholars reject this.",
+        "de": "In Latium darf Aeneas Lavinia heiraten, die Tochter des Königs Latinus. Doch sie war Turnus versprochen, dem König der Rutuler, und es kommt zum Krieg. Die Aeneis endet abrupt, als Aeneas Turnus tötet. Livius erzählt, dass Aeneas eine Stadt gründet und sie nach seiner Frau Lavinium nennt. Nach seinem Tod wird er als Gott verehrt. Lavinium ist eine wirkliche Stadt mit dreizehn Altären in einer Reihe. Daneben liegt ein Grab aus dem 7. Jahrhundert v. Chr., das am Ende des 4. Jahrhunderts v. Chr. zum Heiligtum umgebaut wurde. Das Museum vor Ort nennt es das Heroon des Aeneas. Andere Forscher lehnen das ab.",
+        "es": "En el Lacio, Eneas obtiene la mano de Lavinia, hija del rey Latino. Pero estaba prometida a Turno, rey de los rútulos, y estalla la guerra. La Eneida termina de golpe cuando Eneas mata a Turno. Livio cuenta que Eneas funda una ciudad y la llama Lavinio por su esposa. Al morir se le venera como dios. Lavinio es una ciudad real con trece altares en fila. Al lado hay una tumba del siglo VII a. C. que se transformó en santuario a finales del siglo IV a. C. El museo del lugar la llama el heroon de Eneas. Otros investigadores lo rechazan.",
+        "fr": "Dans le Latium, Énée obtient la main de Lavinia, fille du roi Latinus. Mais elle était promise à Turnus, roi des Rutules, et la guerre éclate. L’Énéide s’achève brusquement quand Énée tue Turnus. Tite-Live raconte qu’Énée fonde une ville et la nomme Lavinium, d’après son épouse. À sa mort, il est honoré comme un dieu. Lavinium est une ville réelle, avec treize autels alignés. À côté se trouve une tombe du VIIe siècle av. J.-C., transformée en sanctuaire à la fin du IVe siècle av. J.-C. Le musée du lieu l’appelle l’hérôon d’Énée. D’autres chercheurs rejettent cette identification."
+      },
+      "status": "omtvistat",
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Lavinium",
+          "en": "Lavinium",
+          "de": "Lavinium",
+          "es": "Lavinio",
+          "fr": "Lavinium"
+        },
+        "lat": 41.661625,
+        "lon": 12.478427
+      },
+      "sources": [
+        "gutenberg-mackail-aeneid",
+        "gutenberg-spillan-livius-1-8",
+        "wp-aeneas",
+        "museo-lavinium-heroon",
+        "museo-lavinium-altari",
+        "ebsco-lavinium",
+        "wp-lavinium"
+      ]
+    },
+    {
+      "id": "varginnan",
+      "at": -295,
+      "camera": {
+        "lat": 41.88833,
+        "lon": 12.48694,
+        "zoom": 2.8
+      },
+      "chapter": {
+        "sv": "Romulus och Remus",
+        "en": "Romulus and Remus",
+        "de": "Romulus und Remus",
+        "es": "Rómulo y Remo",
+        "fr": "Romulus et Rémus"
+      },
+      "title": {
+        "sv": "Varginnan vid Palatinen, 296 f.Kr.",
+        "en": "The she-wolf by the Palatine, 296 BC",
+        "de": "Die Wölfin am Palatin, 296 v. Chr.",
+        "es": "La loba junto al Palatino, 296 a. C.",
+        "fr": "La louve au pied du Palatin, 296 av. J.-C."
+      },
+      "text": {
+        "sv": "I Alba Longa har Amulius tagit makten från sin bror. Broderns dotter Rhea Silvia tvingas bli vestal, prästinna åt Vesta, så att hon inte ska få barn. Ändå föder hon tvillingarna Romulus och Remus och säger att guden Mars är far. Kungen låter lägga barnen i Tibern, men vattnet sjunker undan. En varginna ger dem di, och herden Faustulus tar hem dem. Romarna visade grottan Lupercal vid Palatinen, men var den låg är osäkert. En staty av varginnan restes här omkring 296 f.Kr. Det är inte den berömda bronsvargen: den är etruskisk enligt en del forskare, medeltida enligt andra.",
+        "en": "In Alba Longa, Amulius has taken power from his brother. The brother’s daughter Rhea Silvia is forced to become a Vestal, a priestess of Vesta, so that she will not have children. Yet she gives birth to the twins Romulus and Remus and says that the god Mars is the father. The king has the children put in the Tiber, but the water recedes. A she-wolf suckles them, and the shepherd Faustulus takes them home. The Romans pointed out a cave, the Lupercal, by the Palatine, but where it lay is uncertain. A statue of the she-wolf was set up here around 296 BC. It is not the famous bronze wolf: that one is Etruscan according to some scholars, medieval according to others.",
+        "de": "In Alba Longa hat Amulius seinem Bruder die Macht genommen. Dessen Tochter Rhea Silvia wird gezwungen, Vestalin zu werden, eine Priesterin der Vesta, damit sie keine Kinder bekommt. Dennoch bringt sie die Zwillinge Romulus und Remus zur Welt und sagt, der Gott Mars sei der Vater. Der König lässt die Kinder im Tiber aussetzen, doch das Wasser geht zurück. Eine Wölfin säugt sie, und der Hirte Faustulus nimmt sie mit nach Hause. Die Römer zeigten am Palatin eine Grotte, das Lupercal, doch wo sie lag, ist unsicher. Um 296 v. Chr. wurde hier eine Statue der Wölfin aufgestellt. Es ist nicht die berühmte bronzene Wölfin: Diese ist nach Ansicht mancher Forscher etruskisch, nach Ansicht anderer mittelalterlich.",
+        "es": "En Alba Longa, Amulio ha arrebatado el poder a su hermano. La hija de este, Rea Silvia, es obligada a hacerse vestal, sacerdotisa de Vesta, para que no tenga hijos. Aun así da a luz a los gemelos Rómulo y Remo y dice que el padre es el dios Marte. El rey hace abandonar a los niños en el Tíber, pero el agua se retira. Una loba los amamanta y el pastor Fáustulo se los lleva a casa. Los romanos señalaban una cueva, el Lupercal, junto al Palatino, pero no se sabe con certeza dónde estaba. Hacia 296 a. C. se erigió aquí una estatua de la loba. No es la famosa loba de bronce: esta es etrusca según algunos investigadores y medieval según otros.",
+        "fr": "À Albe la Longue, Amulius a pris le pouvoir à son frère. La fille de celui-ci, Rhéa Silvia, est contrainte de devenir vestale, prêtresse de Vesta, afin qu’elle n’ait pas d’enfants. Elle met pourtant au monde les jumeaux Romulus et Rémus et dit que le dieu Mars est leur père. Le roi fait abandonner les enfants dans le Tibre, mais l’eau se retire. Une louve les allaite, et le berger Faustulus les emmène chez lui. Les Romains montraient une grotte, le Lupercal, au pied du Palatin, mais son emplacement est incertain. Une statue de la louve y fut dressée vers 296 av. J.-C. Ce n’est pas la célèbre louve de bronze : celle-ci est étrusque selon certains chercheurs, médiévale selon d’autres."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Palatinen",
+          "en": "The Palatine",
+          "de": "Palatin",
+          "es": "El Palatino",
+          "fr": "Le Palatin"
+        },
+        "lat": 41.88833,
+        "lon": 12.48694,
+        "approx": true
+      },
+      "sources": [
+        "gutenberg-spillan-livius-1-8",
+        "snl-romulus-og-remus",
+        "wp-lupercal",
+        "wp-capitoline-wolf",
+        "wp-palatine-hill"
+      ]
+    },
+    {
+      "id": "rom-grundas",
+      "at": -752,
+      "camera": {
+        "lat": 41.88833,
+        "lon": 12.48694,
+        "zoom": 2.8
+      },
+      "chapter": {
+        "sv": "Romulus och Remus",
+        "en": "Romulus and Remus",
+        "de": "Romulus und Remus",
+        "es": "Rómulo y Remo",
+        "fr": "Romulus et Rémus"
+      },
+      "title": {
+        "sv": "Sex gamar eller tolv: Rom grundas",
+        "en": "Six vultures or twelve: Rome is founded",
+        "de": "Sechs Geier oder zwölf: Rom wird gegründet",
+        "es": "Seis buitres o doce: la fundación de Roma",
+        "fr": "Six vautours ou douze : la fondation de Rome"
+      },
+      "text": {
+        "sv": "Som vuxna störtar tvillingarna Amulius och ger sin morfar tillbaka makten. Sedan vill de bygga en egen stad. Vem ska styra? De låter gudarna svara genom fåglarna. Remus ser först sex gamar, sedan ser Romulus tolv. Båda säger att de har vunnit. Livius berättar två versioner: Remus dör i bråket, eller så hoppar han hånfullt över den nya muren och dödas av Romulus. Romerska lärda räknade ut att staden grundades 753 f.Kr. Arkeologer ser något annat: byar på kullarna som långsamt växte ihop. De flesta historiker ser berättelsen om en enda grundare som påhittad.",
+        "en": "As adults the twins overthrow Amulius and give their grandfather his power back. Then they want to build a city of their own. Who should rule? They let the gods answer through the birds. Remus first sees six vultures, then Romulus sees twelve. Both claim to have won. Livy tells two versions: Remus dies in the brawl, or he mockingly leaps over the new wall and is killed by Romulus. Roman scholars calculated that the city was founded in 753 BC. Archaeologists see something else: villages on the hills that slowly grew together. Most historians regard the story of a single founder as fiction.",
+        "de": "Als Erwachsene stürzen die Zwillinge Amulius und geben ihrem Großvater die Macht zurück. Dann wollen sie eine eigene Stadt bauen. Wer soll herrschen? Sie lassen die Götter durch die Vögel antworten. Remus sieht zuerst sechs Geier, dann sieht Romulus zwölf. Beide sagen, sie hätten gewonnen. Livius erzählt zwei Fassungen: Remus stirbt im Handgemenge, oder er springt spöttisch über die neue Mauer und wird von Romulus getötet. Römische Gelehrte errechneten, dass die Stadt 753 v. Chr. gegründet wurde. Archäologen sehen etwas anderes: Dörfer auf den Hügeln, die langsam zusammenwuchsen. Die meisten Historiker halten die Erzählung von einem einzigen Gründer für erfunden.",
+        "es": "De adultos, los gemelos derrocan a Amulio y devuelven el poder a su abuelo. Luego quieren construir su propia ciudad. ¿Quién debe gobernar? Dejan que los dioses respondan por medio de las aves. Remo ve primero seis buitres; después Rómulo ve doce. Los dos dicen que han ganado. Livio cuenta dos versiones: Remo muere en la pelea, o salta en burla sobre la nueva muralla y Rómulo lo mata. Los eruditos romanos calcularon que la ciudad se fundó en 753 a. C. Los arqueólogos ven otra cosa: aldeas en las colinas que fueron uniéndose poco a poco. La mayoría de los historiadores considera una ficción el relato de un único fundador.",
+        "fr": "Devenus adultes, les jumeaux renversent Amulius et rendent le pouvoir à leur grand-père. Puis ils veulent bâtir leur propre ville. Qui doit régner ? Ils laissent les dieux répondre par les oiseaux. Rémus voit d’abord six vautours, puis Romulus en voit douze. Tous deux disent avoir gagné. Tite-Live donne deux versions : Rémus meurt dans la mêlée, ou bien il saute par moquerie par-dessus le nouveau mur et Romulus le tue. Des érudits romains calculèrent que la ville avait été fondée en 753 av. J.-C. Les archéologues voient autre chose : des villages sur les collines qui se sont peu à peu réunis. La plupart des historiens tiennent pour une fiction le récit d’un fondateur unique."
+      },
+      "question": {
+        "sv": "Vem tycker du vann: den som såg fåglar först eller den som såg flest?",
+        "en": "Who do you think won: the one who saw birds first or the one who saw the most?",
+        "de": "Wer hat Ihrer Meinung nach gewonnen: wer zuerst Vögel sah oder wer die meisten sah?",
+        "es": "¿Quién cree usted que ganó: el que vio aves primero o el que vio más?",
+        "fr": "Selon vous, qui a gagné : celui qui a vu des oiseaux le premier ou celui qui en a vu le plus ?"
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Palatinen",
+          "en": "The Palatine",
+          "de": "Palatin",
+          "es": "El Palatino",
+          "fr": "Le Palatin"
+        },
+        "lat": 41.88833,
+        "lon": 12.48694
+      },
+      "sources": [
+        "gutenberg-spillan-livius-1-8",
+        "wp-founding-of-rome",
+        "snl-romersk-mytologi",
+        "wp-palatine-hill"
+      ]
+    },
+    {
+      "id": "forum",
+      "at": -28,
+      "camera": {
+        "lat": 41.89298,
+        "lon": 12.48572,
+        "zoom": 2.8
+      },
+      "chapter": {
+        "sv": "Gudarna i Rom",
+        "en": "The gods in Rome",
+        "de": "Die Götter in Rom",
+        "es": "Los dioses en Roma",
+        "fr": "Les dieux à Rome"
+      },
+      "title": {
+        "sv": "Janus portar och Vestas eld: Forum, 29 f.Kr.",
+        "en": "The gates of Janus and Vesta’s fire: the Forum, 29 BC",
+        "de": "Die Tore des Janus und das Feuer der Vesta: das Forum, 29 v. Chr.",
+        "es": "Las puertas de Jano y el fuego de Vesta: el Foro, 29 a. C.",
+        "fr": "Les portes de Janus et le feu de Vesta : le Forum, 29 av. J.-C."
+      },
+      "text": {
+        "sv": "Två gudar vakade över övergångar och hem. Janus, med två ansikten, är gud för början och för dörrar. Vid Forum stod hans portar öppna när Rom var i krig och stängda när det var fred. Livius skriver att de bara hade stängts två gånger sedan kung Numas tid. Den andra gången var under Augustus, år 29 f.Kr. En bit bort låg Vestas runda tempel. Där fanns ingen bild av gudinnan, bara en helig eld. Sex vestaler vaktade den. De valdes som barn, tjänade i 30 år och fick inte gifta sig. Om elden slocknade väntade olycka för Rom, trodde man. År 394 släcktes den för gott.",
+        "en": "Two gods watched over passages and homes. Janus, with two faces, is the god of beginnings and doors. By the Forum his gates stood open when Rome was at war and closed when there was peace. Livy writes that they had been closed only twice since the time of King Numa. The second time was under Augustus, in 29 BC. Not far away stood the round temple of Vesta. It held no image of the goddess, only a sacred fire. Six Vestals guarded it. They were chosen as children, served for 30 years and were not allowed to marry. If the fire went out, people believed, disaster awaited Rome. It was put out for good in 394.",
+        "de": "Zwei Gottheiten wachten über Übergänge und Heim. Janus mit den zwei Gesichtern ist der Gott des Anfangs und der Türen. Am Forum standen seine Tore offen, wenn Rom Krieg führte, und waren geschlossen, wenn Frieden herrschte. Livius schreibt, dass sie seit der Zeit des Königs Numa nur zweimal geschlossen worden waren. Das zweite Mal war unter Augustus, 29 v. Chr. Nicht weit davon stand der runde Tempel der Vesta. Darin gab es kein Bild der Göttin, nur ein heiliges Feuer. Sechs Vestalinnen hüteten es. Sie wurden als Kinder ausgewählt, dienten 30 Jahre und durften nicht heiraten. Erlosch das Feuer, so glaubte man, drohte Rom Unheil. Im Jahr 394 wurde es endgültig gelöscht.",
+        "es": "Dos divinidades velaban por los pasos y los hogares. Jano, con dos rostros, es el dios de los comienzos y de las puertas. Junto al Foro, sus puertas estaban abiertas cuando Roma estaba en guerra y cerradas cuando había paz. Livio escribe que solo se habían cerrado dos veces desde los tiempos del rey Numa. La segunda fue bajo Augusto, en 29 a. C. No lejos de allí estaba el templo redondo de Vesta. No había en él imagen de la diosa, solo un fuego sagrado. Lo guardaban seis vestales. Se las elegía de niñas, servían 30 años y no podían casarse. Si el fuego se apagaba, se creía, la desgracia esperaba a Roma. Se extinguió para siempre en 394.",
+        "fr": "Deux divinités veillaient sur les passages et les foyers. Janus, aux deux visages, est le dieu des commencements et des portes. Près du Forum, ses portes étaient ouvertes quand Rome était en guerre et fermées en temps de paix. Tite-Live écrit qu’elles n’avaient été fermées que deux fois depuis l’époque du roi Numa. La seconde fois, ce fut sous Auguste, en 29 av. J.-C. Non loin de là se dressait le temple rond de Vesta. On n’y trouvait aucune image de la déesse, seulement un feu sacré. Six vestales le gardaient. Choisies enfants, elles servaient 30 ans et ne pouvaient pas se marier. Si le feu s’éteignait, croyait-on, le malheur attendait Rome. Il fut éteint pour de bon en 394."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Forum Romanum",
+          "en": "Roman Forum",
+          "de": "Forum Romanum",
+          "es": "Foro Romano",
+          "fr": "Forum romain"
+        },
+        "lat": 41.89298,
+        "lon": 12.48572
+      },
+      "sources": [
+        "gutenberg-spillan-livius-1-8",
+        "wp-janus",
+        "wp-temple-of-janus",
+        "wp-temple-of-vesta",
+        "snl-vesta"
+      ]
+    },
+    {
+      "id": "augustus-forum",
+      "at": -1,
+      "camera": {
+        "lat": 41.89389,
+        "lon": 12.48694,
+        "zoom": 2.8
+      },
+      "chapter": {
+        "sv": "Gudarna i Rom",
+        "en": "The gods in Rome",
+        "de": "Die Götter in Rom",
+        "es": "Los dioses en Roma",
+        "fr": "Les dieux à Rome"
+      },
+      "title": {
+        "sv": "Myten blir politik: Augustus forum, 2 f.Kr.",
+        "en": "Myth becomes politics: the Forum of Augustus, 2 BC",
+        "de": "Der Mythos wird Politik: das Augustusforum, 2 v. Chr.",
+        "es": "El mito se vuelve política: el Foro de Augusto, 2 a. C.",
+        "fr": "Le mythe devient politique : le forum d’Auguste, 2 av. J.-C."
+      },
+      "text": {
+        "sv": "År 2 f.Kr. invigde kejsar Augustus ett nytt torg med ett tempel åt Mars Ultor, Mars hämnaren. Där stod Mars med spjut och sköld, och bredvid honom Venus. Det var ingen slump. Augustus släkt, julierna, sade sig härstamma från Aeneas och därmed från Venus. Romulus hade Mars till far. Runt torget stod statyer av Aeneas, Romulus och andra som Augustus räknade som sina förfäder, mitt emot Roms stora fältherrar. Den som gick här kunde läsa Roms historia som en rak väg från gudarna till kejsaren. Så användes berättelserna för att ge makten stöd.",
+        "en": "In 2 BC the emperor Augustus inaugurated a new square with a temple to Mars Ultor, Mars the Avenger. There stood Mars with spear and shield, and beside him Venus. This was no accident. The family of Augustus, the Julii, claimed descent from Aeneas and so from Venus. Romulus had Mars as his father. Around the square stood statues of Aeneas, Romulus and others whom Augustus counted as his ancestors, facing the great generals of Rome. Anyone walking here could read the history of Rome as a straight road from the gods to the emperor. In this way the stories were used to support power.",
+        "de": "Im Jahr 2 v. Chr. weihte Kaiser Augustus einen neuen Platz mit einem Tempel für Mars Ultor ein, Mars den Rächer. Dort stand Mars mit Speer und Schild und neben ihm Venus. Das war kein Zufall. Die Familie des Augustus, die Julier, führte sich auf Aeneas und damit auf Venus zurück. Romulus hatte Mars zum Vater. Rund um den Platz standen Statuen des Aeneas, des Romulus und anderer, die Augustus zu seinen Ahnen zählte, gegenüber den großen Feldherren Roms. Wer hier ging, konnte die Geschichte Roms als geraden Weg von den Göttern zum Kaiser lesen. So dienten die Erzählungen dazu, die Macht zu stützen.",
+        "es": "En 2 a. C. el emperador Augusto inauguró una nueva plaza con un templo dedicado a Marte Vengador (Mars Ultor). Allí estaba Marte con lanza y escudo y, a su lado, Venus. No era casualidad. La familia de Augusto, los Julios, decía descender de Eneas y, por tanto, de Venus. Rómulo tenía por padre a Marte. Alrededor de la plaza había estatuas de Eneas, de Rómulo y de otros que Augusto contaba entre sus antepasados, frente a los grandes generales de Roma. Quien paseaba por aquí podía leer la historia de Roma como un camino recto de los dioses al emperador. Así se usaron los relatos para respaldar el poder.",
+        "fr": "En 2 av. J.-C., l’empereur Auguste inaugura une nouvelle place avec un temple dédié à Mars Ultor, Mars vengeur. Mars s’y dressait avec lance et bouclier, et à ses côtés Vénus. Ce n’était pas un hasard. La famille d’Auguste, les Julii, disait descendre d’Énée, et donc de Vénus. Romulus avait Mars pour père. Autour de la place se trouvaient des statues d’Énée, de Romulus et d’autres personnages qu’Auguste comptait parmi ses ancêtres, face aux grands généraux de Rome. Qui marchait ici pouvait lire l’histoire de Rome comme une route droite menant des dieux à l’empereur. Ainsi les récits servaient à appuyer le pouvoir."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Augustus forum",
+          "en": "Forum of Augustus",
+          "de": "Augustusforum",
+          "es": "Foro de Augusto",
+          "fr": "Forum d’Auguste"
+        },
+        "lat": 41.89389,
+        "lon": 12.48694
+      },
+      "sources": [
+        "wp-forum-of-augustus",
+        "wp-temple-of-mars-ultor",
+        "snl-aeneas",
+        "snl-romersk-mytologi"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2026,
+      "camera": {
+        "lat": 41.89333,
+        "lon": 12.48278,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Det som lever kvar",
+        "en": "What lives on",
+        "de": "Was geblieben ist",
+        "es": "Lo que perdura",
+        "fr": "Ce qui demeure"
+      },
+      "title": {
+        "sv": "Månaderna, planeterna och Roms födelsedag",
+        "en": "The months, the planets and Rome’s birthday",
+        "de": "Die Monate, die Planeten und Roms Geburtstag",
+        "es": "Los meses, los planetas y el cumpleaños de Roma",
+        "fr": "Les mois, les planètes et l’anniversaire de Rome"
+      },
+      "text": {
+        "sv": "Gudarna finns kvar i kalendern. Januari är uppkallad efter Janus, mars efter Mars och juni efter Juno. Franskans mardi, tisdag, är Mars dag. På himlen heter planeterna Merkurius, Venus, Mars, Jupiter, Saturnus och Neptunus efter romerska gudar. Den 21 april firar Rom sin födelsedag, Natale di Roma. År 2026 räknade staden till 2 779 år och bjöd på konserter och visningar. Dagen var från början en herdefest. Det finns också grupper, bland annat i Italien, som dyrkar de romerska gudarna i dag. Det är en återupplivad religion, inte en obruten fortsättning.",
+        "en": "The gods live on in the calendar. January is named after Janus, March after Mars and June after Juno. French mardi, Tuesday, is the day of Mars. In the sky the planets Mercury, Venus, Mars, Jupiter, Saturn and Neptune are named after Roman gods. On 21 April Rome celebrates its birthday, the Natale di Roma. In 2026 the city counted 2,779 years and offered concerts and guided tours. The day was originally a shepherds’ festival. There are also groups, in Italy among other places, who worship the Roman gods today. It is a revived religion, not an unbroken continuation.",
+        "de": "Die Götter leben im Kalender weiter. Der Januar ist nach Janus benannt, der März nach Mars und der Juni nach Juno. Das französische mardi, Dienstag, ist der Tag des Mars. Am Himmel heißen die Planeten Merkur, Venus, Mars, Jupiter, Saturn und Neptun nach römischen Göttern. Am 21. April feiert Rom seinen Geburtstag, den Natale di Roma. 2026 zählte die Stadt 2.779 Jahre und bot Konzerte und Führungen an. Der Tag war ursprünglich ein Hirtenfest. Es gibt auch Gruppen, unter anderem in Italien, die heute die römischen Götter verehren. Das ist eine wiederbelebte Religion, keine ununterbrochene Fortsetzung.",
+        "es": "Los dioses siguen vivos en el calendario. Enero debe su nombre a Jano, marzo a Marte y junio a Juno. El martes es el día de Marte. En el cielo, los planetas Mercurio, Venus, Marte, Júpiter, Saturno y Neptuno llevan nombres de dioses romanos. El 21 de abril Roma celebra su cumpleaños, el Natale di Roma. En 2026 la ciudad contaba 2779 años y ofreció conciertos y visitas guiadas. En su origen, ese día era una fiesta de pastores. También hay grupos, entre otros lugares en Italia, que hoy veneran a los dioses romanos. Es una religión recuperada, no una continuación ininterrumpida.",
+        "fr": "Les dieux survivent dans le calendrier. Janvier doit son nom à Janus, mars à Mars et juin à Junon. Mardi est le jour de Mars. Dans le ciel, les planètes Mercure, Vénus, Mars, Jupiter, Saturne et Neptune portent des noms de dieux romains. Le 21 avril, Rome fête son anniversaire, le Natale di Roma. En 2026, la ville comptait 2 779 ans et proposait des concerts et des visites guidées. À l’origine, ce jour était une fête de bergers. Il existe aussi des groupes, notamment en Italie, qui honorent aujourd’hui les dieux romains. C’est une religion ravivée, et non une continuation ininterrompue."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Rom",
+          "en": "Rome",
+          "de": "Rom",
+          "es": "Roma",
+          "fr": "Rome"
+        },
+        "lat": 41.89333,
+        "lon": 12.48278
+      },
+      "sources": [
+        "snl-januar",
+        "snl-mars-manad",
+        "snl-juni",
+        "wp-names-of-the-days-of-the-week",
+        "wp-roman-mythology",
+        "turismo-roma-natale-2026",
+        "wp-parilia",
+        "wp-reconstructionist-roman-religion"
+      ]
+    }
+  ]
+}

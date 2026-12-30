@@ -66,11 +66,11 @@
         "fr": "Langue et écriture"
       },
       "intro": {
-        "sv": "Ett urval, inte en heltäckande lista, av händelser om skrift och språk: hur skrift uppstod på olika håll, hur alfabet och skrifter spreds, hur gamla skrifter lästes igen och hur tryck kom, och hur språk har förbjudits, hotats och fått nytt liv. Följ dem i tidsordning och se var de hände. Några årtal är osäkra.",
-        "en": "A selection, not a complete list, of events about writing and language: how writing arose in different places, how alphabets and scripts spread, how ancient scripts were read again and how printing came, and how languages have been banned, threatened and given new life. Follow them in time order and see where they happened. Some dates are uncertain.",
-        "de": "Eine Auswahl (keine vollständige Liste) von Ereignissen rund um Schrift und Sprache: wie Schrift an verschiedenen Orten entstand, wie sich Alphabete und Schriften verbreiteten, wie alte Schriften wieder gelesen wurden und wie der Druck aufkam, und wie Sprachen verboten, bedroht und wiederbelebt wurden. Verfolgen Sie sie zeitlich und sehen Sie, wo sie stattfanden. Einige Jahreszahlen sind unsicher.",
-        "es": "Una selección, no una lista exhaustiva, de acontecimientos sobre la escritura y las lenguas: cómo surgió la escritura en distintos lugares, cómo se difundieron alfabetos y escrituras, cómo se volvieron a leer escrituras antiguas y cómo llegó la imprenta, y cómo se han prohibido, amenazado y revivido lenguas. Siga el orden cronológico y vea dónde ocurrieron. Algunas fechas son inciertas.",
-        "fr": "Une sélection, non une liste exhaustive, d’événements sur l’écriture et les langues : comment l’écriture est née en différents endroits, comment alphabets et écritures se sont diffusés, comment d’anciennes écritures ont pu être lues à nouveau et comment l’imprimerie est apparue, et comment des langues ont été interdites, menacées et ranimées. Suivez-les dans l’ordre chronologique et voyez où ils ont eu lieu. Certaines dates sont incertaines."
+        "sv": "Ett urval, inte en heltäckande lista, av händelser om skrift och språk: hur skrift uppstod på olika håll, hur alfabet och skrifter spreds, hur gamla skrifter lästes igen och hur tryck kom, och hur språk har förbjudits, hotats och fått nytt liv. Teckenspråk är med som det de är: många olika språk med egen grammatik och historia. Följ dem i tidsordning och se var de hände. Några årtal är osäkra.",
+        "en": "A selection, not a complete list, of events about writing and language: how writing arose in different places, how alphabets and scripts spread, how ancient scripts were read again and how printing came, and how languages have been banned, threatened and given new life. Sign languages are included as what they are: many different languages, each with its own grammar and history. Follow them in time order and see where they happened. Some dates are uncertain.",
+        "de": "Eine Auswahl (keine vollständige Liste) von Ereignissen rund um Schrift und Sprache: wie Schrift an verschiedenen Orten entstand, wie sich Alphabete und Schriften verbreiteten, wie alte Schriften wieder gelesen wurden und wie der Druck aufkam, und wie Sprachen verboten, bedroht und wiederbelebt wurden. Auch Gebärdensprachen gehören dazu: viele verschiedene Sprachen mit eigener Grammatik und Geschichte. Verfolgen Sie sie zeitlich und sehen Sie, wo sie stattfanden. Einige Jahreszahlen sind unsicher.",
+        "es": "Una selección, no una lista exhaustiva, de acontecimientos sobre la escritura y las lenguas: cómo surgió la escritura en distintos lugares, cómo se difundieron alfabetos y escrituras, cómo se volvieron a leer escrituras antiguas y cómo llegó la imprenta, y cómo se han prohibido, amenazado y revivido lenguas. También figuran las lenguas de señas: muchas lenguas distintas, con gramática e historia propias. Siga el orden cronológico y vea dónde ocurrieron. Algunas fechas son inciertas.",
+        "fr": "Une sélection, non une liste exhaustive, d’événements sur l’écriture et les langues : comment l’écriture est née en différents endroits, comment alphabets et écritures se sont diffusés, comment d’anciennes écritures ont pu être lues à nouveau et comment l’imprimerie est apparue, et comment des langues ont été interdites, menacées et ranimées. Les langues des signes y ont leur place : ce sont de nombreuses langues différentes, avec leur grammaire et leur histoire. Suivez-les dans l’ordre chronologique et voyez où ils ont eu lieu. Certaines dates sont incertaines."
       },
       "events": [
         "hieroglyferna-i-egypten",
@@ -117,7 +117,15 @@
         "tevfik-esenc-dor",
         "marie-smith-jones-dor",
         "silbo-gomero-kulturarv",
-        "maori-officiellt-sprak"
+        "maori-officiellt-sprak",
+        "dovskolan-i-paris-1760",
+        "dovskolan-i-hartford-1817",
+        "dovskolan-i-kyoto-1878",
+        "milanokongressen-1880",
+        "dovskolan-i-accra-1957",
+        "nicaraguanskt-teckensprak-1977",
+        "svenskt-teckensprak-erkanns-1981",
+        "al-sayyids-teckensprak-2005"
       ],
       "sources": [],
       "review": "source-checked"
