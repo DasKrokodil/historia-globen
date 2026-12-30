@@ -925,6 +925,18 @@ Ord på flera språk och vilka av dem som har samma ursprung ([beslut 2026-12-24
 - `forms[]`: `lang` (BCP 47), `word` (språkets egen skrift), `translit` (omskrift, valfri), `group` och `audio` (valfritt: `{ file, source, speaker }`, bara public domain, CC0 eller CC BY).
 - `groups[]`: `id`, `note` (kort förklaring på fem språk), `sources` (minst en öppnad källa) och `loanFrom` (valfri: gruppen är ett lån ur en annan grupps ordfamilj). Samma grupp = samma ursprung enligt källan.
 
+## `prova-vasen.json`: Väsen (#5019)
+
+Figurer ur folktro och sägner på klotet ([beslut 2026-12-25](beslut/2026-12-25-vasen-prov-5019.md)). `beings[]` är väsendena; `group: "myt"` ställer dem under **Gudar och hjältar** i listan.
+
+- `intros[]` (valfritt, [beslut 2026-12-30](beslut/2026-12-30-mytologi-i-korthet-5485.md)): en mytologi i korthet, som visas ovanför sina gestalter i listan. `{ id, beings[], text, known, review, sources[] }`.
+  - `id`: rubriken hämtas ur `data/ui/` med nyckeln `prova.vasen.brief.<id>`.
+  - `beings`: id för väsen i gruppen `myt`; varje väsen står i högst en intro. En gestalt utan intro visas sist i gruppen.
+  - `text`: det som berättas, på fem språk. En tom rad skiljer stycken åt. `known`: vad som är belagt, om dagens utövare och var man läser mer, på fem språk.
+  - `review`: aldrig `draft`. `sources[]`: `{ title, url }`, minst en öppnad källa.
+
+`vasen_intro_problems` i `scripts/validate-site.py` kontrollerar fältet.
+
 ## `sprak.json`: Språkens historia (#4725)
 
 När och var språk går att läsa, vilka som är släkt och hur några har fötts ([beslut 2026-12-24](beslut/2026-12-24-sprakens-historia-pilot-4725.md)). Läses först när någon öppnar läget i Lager. Schema: `schemas/sprak.schema.json`; `scripts/validate-site.py` (`sprak_problems`) kontrollerar resten. Alla texter finns på fem språk och alla poster har `sources`.

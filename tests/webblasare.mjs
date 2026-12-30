@@ -5581,6 +5581,40 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Väsen: grekisk och nordisk mytologi i korthet står först i Gudar och hjältar, går att rulla till, fälla ihop och stänga (#5485)', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-omrade-vasen', '1'); } catch { /* utan lagring */ } });
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
+      await tp.goto(`${BASE}?lang=sv&prova=vasen`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const oppna = tp.locator('#prova-note .prova-off', { hasText: 'Visa listan över väsen' }), d = tp.locator('#prova-vasen');
+      await oppna.waitFor({ state: 'attached', timeout: T.load });
+      await oppna.dispatchEvent('click');
+      await d.locator('[data-korthet]').first().waitFor({ state: 'attached', timeout: T.step });
+      const s = await d.evaluate(x => ({
+        ordning: [...x.querySelectorAll('h3, h4, [data-id="herakles"], [data-id="tor"]')].map(e => e.dataset.id ?? e.textContent),
+        text: [...x.querySelectorAll('[data-korthet]')].map(k => k.open && k.innerText.length > 700 && k.querySelectorAll('a[href^="https://"]').length > 1),
+        nycklar: (x.textContent.match(/prova\.vasen\.[\w.]+|undefined/g) ?? []).join(), bred: x.scrollWidth > x.clientWidth }));
+      if (s.ordning.join('|') !== 'Gudar och hjältar|Grekisk mytologi i korthet|herakles|Nordisk mytologi i korthet|tor') throw new Error(`ordningen: ${s.ordning.join('|')}`);
+      if (s.nycklar || s.bred || !s.text.every(Boolean)) throw new Error(JSON.stringify(s));
+      for (const [i, id] of ['grekisk', 'nordisk'].entries()) {
+        const k = d.locator(`[data-korthet="${id}"]`), rubrik = k.locator('summary');
+        await rubrik.scrollIntoViewIfNeeded();
+        await tp.screenshot({ path: path.join(OUT, `${vp.name}-mytologi-${id}.png`) });
+        const sist = k.locator('.review-badge');
+        await sist.scrollIntoViewIfNeeded();
+        const r = await sist.evaluate(e => { const b = e.getBoundingClientRect(), h = document.querySelector('#prova-vasen header').getBoundingClientRect(); return b.top >= h.bottom - 1 && b.bottom <= innerHeight + 1; });
+        if (!r) throw new Error(`${id}: slutet av sammanfattningen går inte att rulla fram`);
+        await rubrik.focus();
+        await tp.keyboard.press(i ? 'Space' : 'Enter');
+        if (await k.evaluate(e => e.open) || await sist.isVisible()) throw new Error(`${id}: går inte att fälla ihop`);
+      }
+      await tp.keyboard.press('Escape');
+      await d.waitFor({ state: 'hidden', timeout: T.step });
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Språkens historia (#4725): öppnas i Lager, fyra lägen på ett mörkt klot, kort med källa, fokus tillbaka, utan sidledsrullning', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
