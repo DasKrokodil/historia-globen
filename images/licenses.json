@@ -27272,6 +27272,21 @@
   ],
   "tourImages": [
     {
+      "tourId": "aeneas-romulus-och-remus",
+      "stepId": "aeneiden",
+      "file": "images/turer/vergilius-byst.webp",
+      "kind": "photo",
+      "credit": "Foto: Armando Mancini, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-person-vergilius",
+        "title": "Parco della Grotta di Posillipo5 (crop) – Armando Mancini (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Parco_della_Grotta_di_Posillipo5_(crop).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-10"
+      }
+    },
+    {
       "tourId": "amaterasu-och-japans-gudar",
       "stepId": "kojiki",
       "file": "images/turer/amaterasu-kunisada-1856.webp",
