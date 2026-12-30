@@ -201,7 +201,8 @@ def hamta_vy(klient, post, antal, spelets, rot, idag, torr=False, logg=print):
         ordlista.add((text or '').casefold())
         logg(f'  {post["namn"]}: {text or "utdrag"} ({vem}, {u["licens"]}, {slag})')
 
-    traffar = sok_ll(klient, post['koder'])
+    undvik = set(post.get('undvik', []))  # filer som valts bort vid granskningen
+    traffar = [t for t in sok_ll(klient, post['koder']) if t[0] not in undvik]
     for ny_talare in (True, False):  # helst olika talare
         for titel, vem, text in traffar:
             if len(nya) >= antal:
@@ -209,7 +210,7 @@ def hamta_vy(klient, post, antal, spelets, rot, idag, torr=False, logg=print):
             if text.casefold() not in ordlista and (vem not in talare) == ny_talare:
                 lagg(titel, vem, text, 'll', re.search(r'\((\w+)\)-', titel).group(1))
     if not nya:
-        for titel, vem in sok_wikitongues(klient, post['engelska'])[:3]:
+        for titel, vem in [t for t in sok_wikitongues(klient, post['engelska']) if t[0] not in undvik][:3]:
             iso3 = post['koder'][0]['iso3'] if post['koder'] else post['lang']
             lagg(titel, f'{vem} (Wikitongues)', None, 'wt', iso3)
             if nya:

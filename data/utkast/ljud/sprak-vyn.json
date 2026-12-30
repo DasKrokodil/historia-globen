@@ -1,5 +1,5 @@
 {
- "anmarkning": "Språk i språkvyn (data/sprak.json) som kan få ljudklipp (#5558). Läses inte av appen; tools/ljud_sprak.py fyller listan sprakvyn i data/resa-ljud.json. Q-id och ISO 639-3 är uppslagna i Wikidata 2026-12-30 (via språkets glottokod, P1394, och för varianter via Q-id). engelska = namnet i Wikitongues filnamn. Utelämnade: teckenspråk (inget ljud), språk som inte talas längre (bara rekonstruktioner får visas) och gammalkanembu (en gammal skriftform).",
+ "anmarkning": "Språk i språkvyn (data/sprak.json) som kan få ljudklipp (#5558). Läses inte av appen; tools/ljud_sprak.py fyller listan sprakvyn i data/resa-ljud.json. Q-id och ISO 639-3 är uppslagna i Wikidata 2026-12-30 (via språkets glottokod, P1394, och för varianter via Q-id). engelska = namnet i Wikitongues filnamn. undvik = filer som granskats och valts bort (nordsamiskan: talaren håller på att lära sig språket enligt filsidan). Utelämnade: teckenspråk (inget ljud), språk som inte talas längre (bara rekonstruktioner får visas) och gammalkanembu (en gammal skriftform).",
  "sprak": [
   {"sprak": "chinese", "lang": "cmn", "namn": "Kinesiska", "koder": [{"qid": "Q9192", "iso3": "cmn"}, {"qid": "Q7850", "iso3": "zho"}], "engelska": ["Mandarin Chinese", "Mandarin"]},
   {"sprak": "tamil", "lang": "ta", "namn": "Tamil", "koder": [{"qid": "Q5885", "iso3": "tam"}], "engelska": ["Tamil"]},
@@ -57,7 +57,7 @@
   {"sprak": "warao", "lang": "wba", "namn": "Warao", "koder": [{"qid": "Q36946", "iso3": "wba"}], "engelska": ["Warao"]},
   {"sprak": "kuot", "lang": "kto", "namn": "Kuot", "koder": [{"qid": "Q56537", "iso3": "kto"}], "engelska": ["Kuot"]},
   {"sprak": "paiwan", "lang": "pwn", "namn": "Paiwan", "koder": [{"qid": "Q715755", "iso3": "pwn"}], "engelska": ["Paiwan"]},
-  {"sprak": "northern-sami", "lang": "sme", "namn": "Nordsamiska", "koder": [{"qid": "Q33947", "iso3": "sme"}], "engelska": ["Northern Sami", "North Saami"]},
+  {"sprak": "northern-sami", "lang": "sme", "namn": "Nordsamiska", "koder": [{"qid": "Q33947", "iso3": "sme"}], "engelska": ["Northern Sami", "North Saami"], "undvik": ["File:WIKITONGUES- Irena speaking Northern Sami.webm"]},
   {"sprak": "nganasan", "lang": "nio", "namn": "Nganasanska", "koder": [{"qid": "Q36743", "iso3": "nio"}], "engelska": ["Nganasan"]},
   {"sprak": "yurok", "lang": "yur", "namn": "Yurok", "koder": [{"qid": "Q34685", "iso3": "yur"}], "engelska": ["Yurok"]},
   {"sprak": "kriol", "lang": "rop", "namn": "Kriol", "koder": [{"qid": "Q35671", "iso3": "rop"}], "engelska": ["Kriol"]}
