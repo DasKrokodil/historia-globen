@@ -1,0 +1,970 @@
+{
+ "schema": "historia-globen/licenskontroll@1",
+ "datum": "2026-12-30",
+ "lista": "bilder-5425-1.licens",
+ "anmarkning": "Metadata och licens enligt tools/bild_hamta.py --dry-run. FÖRSLAG: motivet och bildtexten bedöms av en agent. Status ej hämtad betyder att kontrollen stoppades (till exempel 429) och kan tas om.",
+ "resultat": [
+  {
+   "ref": "File:Ambassador_Dr._Fecadu_Gadamu.jpg",
+   "kalla": "commons",
+   "handelse": "ottawafordraget-1997",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Ambassador_Dr._Fecadu_Gadamu.jpg",
+    "titel": "Ambassador Dr. Fecadu Gadamu",
+    "upphovsperson": "Kilo5",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "1997-12-03",
+    "beskrivning_i_metadata": "Ambassador Dr. Fecadu is representing Ethiopia, signing the Ottawa Treaty, also known as the Mine Ban Treaty.",
+    "mime": "image/jpeg",
+    "bredd": 1024,
+    "hojd": 769,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Ambassador_Dr._Fecadu_Gadamu.jpg/960px-Ambassador_Dr._Fecadu_Gadamu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-ottawafordraget-1997",
+    "title": "Ambassador Dr. Fecadu Gadamu – Kilo5 (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Ambassador_Dr._Fecadu_Gadamu.jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/ottawafordraget-1997.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Kilo5 / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-ottawafordraget-1997"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Kilo5 / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-ottawafordraget-1997",
+    "id": "ottawafordraget-1997"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:1968_TNP_NPT.jpg",
+   "kalla": "commons",
+   "handelse": "icke-spridningsavtalet-1968",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:1968_TNP_NPT.jpg",
+    "titel": "1968 TNP NPT",
+    "upphovsperson": "Marc Baronnet",
+    "credit_rad_i_metadata": "Archives du ministère des affaires étrangères, traités, La Courneuve, réf. 19680136/001",
+    "datum": "2017-01-03 15:54:56",
+    "beskrivning_i_metadata": "Treaty on the Non-Proliferation of Nuclear Weapons. London, Moscow, Washington, 1st July 1968.",
+    "mime": "image/jpeg",
+    "bredd": 3024,
+    "hojd": 4032,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/1968_TNP_NPT.jpg/960px-1968_TNP_NPT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-icke-spridningsavtalet-1968",
+    "title": "1968 TNP NPT – Marc Baronnet (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:1968_TNP_NPT.jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/icke-spridningsavtalet-1968.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Marc Baronnet / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-icke-spridningsavtalet-1968"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Marc Baronnet / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-icke-spridningsavtalet-1968",
+    "id": "icke-spridningsavtalet-1968"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Revolutia_Bucuresti_1989_000.JPG",
+   "kalla": "commons",
+   "handelse": "rumanska-revolutionen-1989",
+   "status": "flaggad",
+   "skal": [
+    "licensen kunde inte avgöras (inga igenkända licensmallar; API: \"Attribution\")"
+   ],
+   "todo": [],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Revolutia_Bucuresti_1989_000.JPG",
+    "titel": "Revolutia Bucuresti 1989 000",
+    "upphovsperson": "Not credited",
+    "credit_rad_i_metadata": "Romanian National History Museum - www.comunismulinromania.ro",
+    "datum": "1989-12",
+    "beskrivning_i_metadata": "Tanks and Miliţia on the Magheru Boulevard in Bucharest, during the Romanian Revolution of 1989",
+    "mime": "image/jpeg",
+    "bredd": 800,
+    "hojd": 505,
+    "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Revolutia_Bucuresti_1989_000.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licens_api": "Attribution",
+    "licensmallar": []
+   },
+   "sources_post": null,
+   "image": null,
+   "bildlogg_post": null,
+   "webp": null
+  },
+  {
+   "ref": "File:Sachsenspiegel_die_wahl_des_deutschen_Königs.jpg",
+   "kalla": "commons",
+   "handelse": "sachsenspiegel-1220",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "credit: upphovsperson saknas i metadata",
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Sachsenspiegel_die_wahl_des_deutschen_K%C3%B6nigs.jpg",
+    "titel": "Sachsenspiegel die wahl des deutschen Königs",
+    "upphovsperson": "",
+    "credit_rad_i_metadata": "",
+    "datum": "",
+    "beskrivning_i_metadata": "",
+    "mime": "image/jpeg",
+    "bredd": 1700,
+    "hojd": 2115,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Sachsenspiegel_die_wahl_des_deutschen_K%C3%B6nigs.jpg/960px-Sachsenspiegel_die_wahl_des_deutschen_K%C3%B6nigs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-Art"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-sachsenspiegel-1220",
+    "title": "Sachsenspiegel die wahl des deutschen Königs (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Sachsenspiegel_die_wahl_des_deutschen_K%C3%B6nigs.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/sachsenspiegel-1220.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "TODO: upphovsperson (skriv Okänd fotograf eller Okänd konstnär om filsidan säger det) / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-sachsenspiegel-1220"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "TODO: upphovsperson (skriv Okänd fotograf eller Okänd konstnär om filsidan säger det) / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-sachsenspiegel-1220",
+    "id": "sachsenspiegel-1220"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Gungukgimucheo_joseokjin.jpg",
+   "kalla": "commons",
+   "handelse": "gaboreformerna-1894",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Gungukgimucheo_joseokjin.jpg",
+    "titel": "Gungukgimucheo joseokjin",
+    "upphovsperson": "Nuyos",
+    "credit_rad_i_metadata": "w:en:File:Gungukgimucheo joseokjin.jpg , uploaded to Commons by User:Valentim using Commons Helper",
+    "datum": "between 1894 and 1910 date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1894-00-00T00:00:00Z/9,P1326,+1910-00-00T00:00:00Z/9",
+    "beskrivning_i_metadata": "Officials at the Gungukgimucheo",
+    "mime": "image/jpeg",
+    "bredd": 282,
+    "hojd": 402,
+    "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Gungukgimucheo_joseokjin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-South Korea"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-gaboreformerna-1894",
+    "title": "Gungukgimucheo joseokjin – Nuyos (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Gungukgimucheo_joseokjin.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/gaboreformerna-1894.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Nuyos / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-gaboreformerna-1894"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Nuyos / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-gaboreformerna-1894",
+    "id": "gaboreformerna-1894"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Rebel_Assembly_(Loma,_Veljko,_Luka,_Stanoje,_Karađorđe,_Jakov,_Matija,_Milenko,_Vasa).jpg",
+   "kalla": "commons",
+   "handelse": "forsta-serbiska-upproret-1804",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "credit: upphovsperson saknas i metadata",
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Rebel_Assembly_(Loma,_Veljko,_Luka,_Stanoje,_Kara%C4%91or%C4%91e,_Jakov,_Matija,_Milenko,_Vasa).jpg",
+    "titel": "Rebel Assembly (Loma, Veljko, Luka, Stanoje, Karađorđe, Jakov, Matija, Milenko, Vasa)",
+    "upphovsperson": "Unknown author",
+    "credit_rad_i_metadata": "Uploaded at 2377 . Vamedia. The illustration was also circulating on postcards of the Kingdom of Yugoslavia ( Item number: 279554311 . DelCampe.)",
+    "datum": "19 th century date QS:P,+1850-00-00T00:00:00Z/7",
+    "beskrivning_i_metadata": "\"Rebel Assembly\", with Arsenije Loma, Hajduk-Veljko, Luka Lazarević, Stanoje Glavaš, Karađorđe, Jakov Nenadović, Matija Nenadović, Milenko Stojković, Vasa Čarapić.",
+    "mime": "image/jpeg",
+    "bredd": 933,
+    "hojd": 701,
+    "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Rebel_Assembly_%28Loma%2C_Veljko%2C_Luka%2C_Stanoje%2C_Kara%C4%91or%C4%91e%2C_Jakov%2C_Matija%2C_Milenko%2C_Vasa%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-old-100-expired"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-forsta-serbiska-upproret-1804",
+    "title": "Rebel Assembly (Loma, Veljko, Luka, Stanoje, Karađorđe, Jakov, Matija, Milenko, Vasa) (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Rebel_Assembly_(Loma,_Veljko,_Luka,_Stanoje,_Kara%C4%91or%C4%91e,_Jakov,_Matija,_Milenko,_Vasa).jpg",
+    "license": "Public domain",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/forsta-serbiska-upproret-1804.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "TODO: upphovsperson (skriv Okänd fotograf eller Okänd konstnär om filsidan säger det) / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-forsta-serbiska-upproret-1804"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "TODO: upphovsperson (skriv Okänd fotograf eller Okänd konstnär om filsidan säger det) / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-forsta-serbiska-upproret-1804",
+    "id": "forsta-serbiska-upproret-1804"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Artaxerxes_II_relief_detail.jpg",
+   "kalla": "commons",
+   "handelse": "kungsfreden-387-fkr",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Artaxerxes_II_relief_detail.jpg",
+    "titel": "Artaxerxes II relief detail",
+    "upphovsperson": "Bruce Allardice",
+    "credit_rad_i_metadata": "This image has been extracted from another file",
+    "datum": "2010-11-21 13:43:07",
+    "beskrivning_i_metadata": "Artaxerxes II relief detail",
+    "mime": "image/jpeg",
+    "bredd": 1093,
+    "hojd": 2050,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Artaxerxes_II_relief_detail.jpg/960px-Artaxerxes_II_relief_detail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 2.0",
+    "licensmallar": [
+     "CC BY-SA 2.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-kungsfreden-387-fkr",
+    "title": "Artaxerxes II relief detail – Bruce Allardice (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Artaxerxes_II_relief_detail.jpg",
+    "license": "CC BY-SA 2.0",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/kungsfreden-387-fkr.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 2.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 2.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 2.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 2.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 2.0."
+    },
+    "credit": "Bruce Allardice / Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "source": "commons-bild-kungsfreden-387-fkr"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 2.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 2.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 2.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 2.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 2.0."
+    },
+    "credit": "Bruce Allardice / Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "source": "commons-bild-kungsfreden-387-fkr",
+    "id": "kungsfreden-387-fkr"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Tashichoedzong-Bhutan-2001.JPG",
+   "kalla": "commons",
+   "handelse": "bhutans-forfattning-2008",
+   "status": "klar",
+   "skal": [
+    "flera licenser: CC BY-SA 3.0, CC BY 2.5",
+    "GFDL anges också (dubbellicens)"
+   ],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Tashichoedzong-Bhutan-2001.JPG",
+    "titel": "Tashichoedzong-Bhutan-2001",
+    "upphovsperson": "Christopher J. Fynn",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2001",
+    "beskrivning_i_metadata": "Tashichho Dzong , Thimphu, Bhutan. It is a Buddhist monastery and seat of the Druk Desi , the head of Bhutan's civil government.",
+    "mime": "image/jpeg",
+    "bredd": 4200,
+    "hojd": 4200,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Tashichoedzong-Bhutan-2001.JPG/960px-Tashichoedzong-Bhutan-2001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY 2.5",
+    "licensmallar": [
+     "Self|GFDL",
+     "Self|Cc-by-sa-3.0-migrated",
+     "Self|Cc-by-2.5"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-bhutans-forfattning-2008",
+    "title": "Tashichoedzong-Bhutan-2001 – Christopher J. Fynn (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Tashichoedzong-Bhutan-2001.JPG",
+    "license": "CC BY 2.5",
+    "checked": "2026-12-30",
+    "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-30): {{Self|GFDL}}, {{Self|Cc-by-sa-3.0-migrated}}, {{Self|Cc-by-2.5}}. Commons API (LicenseShortName): \"CC BY 2.5\". Flera licenser anges (CC BY-SA 3.0 och CC BY 2.5); bilden används under CC BY 2.5. Kontrollera vilken licens som gäller vilken del (verk respektive foto). Filen är också licensierad under GFDL; bilden används under CC BY 2.5."
+   },
+   "image": {
+    "file": "images/events/bhutans-forfattning-2008.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 2.5.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 2.5.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 2.5.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 2.5.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 2.5."
+    },
+    "credit": "Christopher J. Fynn / Wikimedia Commons",
+    "license": "CC BY 2.5",
+    "source": "commons-bild-bhutans-forfattning-2008"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 2.5.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 2.5.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 2.5.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 2.5.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 2.5."
+    },
+    "credit": "Christopher J. Fynn / Wikimedia Commons",
+    "license": "CC BY 2.5",
+    "source": "commons-bild-bhutans-forfattning-2008",
+    "id": "bhutans-forfattning-2008"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Magnus_Erikssons_landslag.jpg",
+   "kalla": "commons",
+   "handelse": "magnus-erikssons-landslag-1350",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "credit: upphovsperson saknas i metadata",
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Magnus_Erikssons_landslag.jpg",
+    "titel": "Magnus Erikssons landslag",
+    "upphovsperson": "Unknown author",
+    "credit_rad_i_metadata": "National Library of Sweden",
+    "datum": "2012-11-29 18:55:53",
+    "beskrivning_i_metadata": "Detalj ur handskriften",
+    "mime": "image/jpeg",
+    "bredd": 1792,
+    "hojd": 822,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Magnus_Erikssons_landslag.jpg/960px-Magnus_Erikssons_landslag.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-Art"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-magnus-erikssons-landslag-1350",
+    "title": "Magnus Erikssons landslag (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Magnus_Erikssons_landslag.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/magnus-erikssons-landslag-1350.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "TODO: upphovsperson (skriv Okänd fotograf eller Okänd konstnär om filsidan säger det) / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-magnus-erikssons-landslag-1350"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "TODO: upphovsperson (skriv Okänd fotograf eller Okänd konstnär om filsidan säger det) / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-magnus-erikssons-landslag-1350",
+    "id": "magnus-erikssons-landslag-1350"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Parliament_of_the_Cook_Islands_-_2006.JPG",
+   "kalla": "commons",
+   "handelse": "cookoarnas-sjalvstyre-1965",
+   "status": "klar",
+   "skal": [
+    "flera licenser: CC BY-SA 3.0, CC BY 2.5",
+    "GFDL anges också (dubbellicens)"
+   ],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Parliament_of_the_Cook_Islands_-_2006.JPG",
+    "titel": "Parliament of the Cook Islands - 2006",
+    "upphovsperson": "Mr Bullitt",
+    "credit_rad_i_metadata": "Photo taken by Mr Bullitt from Sweden",
+    "datum": "2006-02-16",
+    "beskrivning_i_metadata": "Parliament building of the Cook Islands , located on Rarotonga. It used to be some kind of hotel which later was rebuilt.",
+    "mime": "image/jpeg",
+    "bredd": 1600,
+    "hojd": 1200,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Parliament_of_the_Cook_Islands_-_2006.JPG/960px-Parliament_of_the_Cook_Islands_-_2006.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY 2.5",
+    "licensmallar": [
+     "GFDL",
+     "GFDL|migration=relicense",
+     "cc-by-2.5"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-cookoarnas-sjalvstyre-1965",
+    "title": "Parliament of the Cook Islands - 2006 – Mr Bullitt (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Parliament_of_the_Cook_Islands_-_2006.JPG",
+    "license": "CC BY 2.5",
+    "checked": "2026-12-30",
+    "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-30): {{GFDL}}, {{GFDL|migration=relicense}}, {{cc-by-2.5}}. Commons API (LicenseShortName): \"CC BY 2.5\". Flera licenser anges (CC BY-SA 3.0 och CC BY 2.5); bilden används under CC BY 2.5. Kontrollera vilken licens som gäller vilken del (verk respektive foto). Filen är också licensierad under GFDL; bilden används under CC BY 2.5."
+   },
+   "image": {
+    "file": "images/events/cookoarnas-sjalvstyre-1965.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 2.5.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 2.5.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 2.5.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 2.5.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 2.5."
+    },
+    "credit": "Mr Bullitt / Wikimedia Commons",
+    "license": "CC BY 2.5",
+    "source": "commons-bild-cookoarnas-sjalvstyre-1965"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 2.5.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 2.5.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 2.5.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 2.5.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 2.5."
+    },
+    "credit": "Mr Bullitt / Wikimedia Commons",
+    "license": "CC BY 2.5",
+    "source": "commons-bild-cookoarnas-sjalvstyre-1965",
+    "id": "cookoarnas-sjalvstyre-1965"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Houses_of_Parliament_(Cape_Town).jpg",
+   "kalla": "commons",
+   "handelse": "trekammarparlamentet-i-sydafrika-1984",
+   "status": "klar",
+   "skal": [
+    "flera licenser: CC BY-SA 3.0, CC BY-SA 2.5",
+    "GFDL anges också (dubbellicens)"
+   ],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Houses_of_Parliament_(Cape_Town).jpg",
+    "titel": "Houses of Parliament (Cape Town)",
+    "upphovsperson": "PhilippN",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2006-09",
+    "beskrivning_i_metadata": "Houses of Parliament (Cape Town, South Africa)",
+    "mime": "image/jpeg",
+    "bredd": 2274,
+    "hojd": 1893,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Houses_of_Parliament_%28Cape_Town%29.jpg/960px-Houses_of_Parliament_%28Cape_Town%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0",
+    "licensmallar": [
+     "Self|GFDL",
+     "Self|Cc-by-sa-3.0-migrated",
+     "Self|cc-by-sa-2.5,2.0,1.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-trekammarparlamentet-i-sydafrika-1984",
+    "title": "Houses of Parliament (Cape Town) – PhilippN (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Houses_of_Parliament_(Cape_Town).jpg",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-30",
+    "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-30): {{Self|GFDL}}, {{Self|Cc-by-sa-3.0-migrated}}, {{Self|cc-by-sa-2.5,2.0,1.0}}. Commons API (LicenseShortName): \"CC BY-SA 3.0\". Flera licenser anges (CC BY-SA 3.0 och CC BY-SA 2.5); bilden används under CC BY-SA 3.0. Kontrollera vilken licens som gäller vilken del (verk respektive foto). Filen är också licensierad under GFDL; bilden används under CC BY-SA 3.0."
+   },
+   "image": {
+    "file": "images/events/trekammarparlamentet-i-sydafrika-1984.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "PhilippN / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-trekammarparlamentet-i-sydafrika-1984"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "PhilippN / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-trekammarparlamentet-i-sydafrika-1984",
+    "id": "trekammarparlamentet-i-sydafrika-1984"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Botticelli-primavera.jpg",
+   "kalla": "commons",
+   "handelse": "primavera-botticelli",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Botticelli-primavera.jpg",
+    "titel": "Botticelli-primavera",
+    "upphovsperson": "Sandro Botticelli",
+    "credit_rad_i_metadata": "http://www.googleartproject.com/collection/uffizi-gallery/artwork/la-primavera-spring-botticelli-filipepi/331460/",
+    "datum": "between 1480 and 1485 date QS:P,+1480-00-00T00:00:00Z/8,P1319,+1480-00-00T00:00:00Z/9,P1326,+1485-00-00T00:00:00Z/9 Early Renaissance (1420s date QS:P,+1420-00-00T00:00:00Z/8 –1500)",
+    "beskrivning_i_metadata": "",
+    "mime": "image/jpeg",
+    "bredd": 4926,
+    "hojd": 3236,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Botticelli-primavera.jpg/960px-Botticelli-primavera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-Art"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-primavera-botticelli",
+    "title": "Botticelli-primavera – Sandro Botticelli (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Botticelli-primavera.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/primavera-botticelli.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Sandro Botticelli / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-primavera-botticelli"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Sandro Botticelli / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-primavera-botticelli",
+    "id": "primavera-botticelli"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:JEAN_LOUIS_THÉODORE_GÉRICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg",
+   "kalla": "commons",
+   "handelse": "medusas-flotte-1819",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg",
+    "titel": "JEAN LOUIS THÉODORE GÉRICAULT - La Balsa de la Medusa (Museo del Louvre, 1818-19)",
+    "upphovsperson": "Théodore Géricault",
+    "credit_rad_i_metadata": "Unknown source",
+    "datum": "1819",
+    "beskrivning_i_metadata": "",
+    "mime": "image/jpeg",
+    "bredd": 5872,
+    "hojd": 4008,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg/960px-JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-art-old-100-expired"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-medusas-flotte-1819",
+    "title": "JEAN LOUIS THÉODORE GÉRICAULT - La Balsa de la Medusa (Museo del Louvre, 1818-19) – Théodore Géricault (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg",
+    "license": "Public domain",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/medusas-flotte-1819.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Théodore Géricault / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-medusas-flotte-1819"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Théodore Géricault / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-medusas-flotte-1819",
+    "id": "medusas-flotte-1819"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Apollo_and_Daphne_(Bernini).jpg",
+   "kalla": "commons",
+   "handelse": "apollo-och-daphne-bernini",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Apollo_and_Daphne_(Bernini).jpg",
+    "titel": "Apollo and Daphne (Bernini)",
+    "upphovsperson": "Architas",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2018-06-01",
+    "beskrivning_i_metadata": "Apollo and Daphne (Bernini)",
+    "mime": "image/jpeg",
+    "bredd": 5048,
+    "hojd": 7800,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Apollo_and_Daphne_%28Bernini%29.jpg/960px-Apollo_and_Daphne_%28Bernini%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-apollo-och-daphne-bernini",
+    "title": "Apollo and Daphne (Bernini) – Architas (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Apollo_and_Daphne_(Bernini).jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/apollo-och-daphne-bernini.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Architas / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-apollo-och-daphne-bernini"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Architas / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-apollo-och-daphne-bernini",
+    "id": "apollo-och-daphne-bernini"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Bayeux_Tapestry_scene32_Halley_comet.jpg",
+   "kalla": "commons",
+   "handelse": "halleys-komet-over-england-1066",
+   "status": "klar",
+   "skal": [
+    "risk: \"eget verk\" av en bild daterad 1070: kontrollera vem som tog eller gjorde originalet"
+   ],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene32_Halley_comet.jpg",
+    "titel": "Bayeux Tapestry scene32 Halley comet",
+    "upphovsperson": "Myrabella",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "1070s date QS:P,+1070-00-00T00:00:00Z/8 - Photograph: 2013-03-07",
+    "beskrivning_i_metadata": "Bayeux Tapestry - Scene 32 : men staring at Halley's Comet",
+    "mime": "image/jpeg",
+    "bredd": 2482,
+    "hojd": 2583,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Bayeux_Tapestry_scene32_Halley_comet.jpg/960px-Bayeux_Tapestry_scene32_Halley_comet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "Licensed-PD-Art"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-halleys-komet-over-england-1066",
+    "title": "Bayeux Tapestry scene32 Halley comet – Myrabella (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene32_Halley_comet.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-30",
+    "note": "Licens enligt filsidan (action=raw, öppnad 2026-12-30): {{Licensed-PD-Art}}. Commons API (LicenseShortName): \"Public domain\". Att kontrollera: \"eget verk\" av en bild daterad 1070: kontrollera vem som tog eller gjorde originalet."
+   },
+   "image": {
+    "file": "images/events/halleys-komet-over-england-1066.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Myrabella / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-halleys-komet-over-england-1066"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Myrabella / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-halleys-komet-over-england-1066",
+    "id": "halleys-komet-over-england-1066"
+   },
+   "webp": null
+  }
+ ]
+}
