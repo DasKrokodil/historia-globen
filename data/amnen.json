@@ -115,6 +115,11 @@
           "id": "aztekisk",
           "namn": { "sv": "Aztekisk mytologi", "en": "Aztec mythology", "de": "Aztekische Mythologie", "es": "Mitología azteca", "fr": "Mythologie aztèque" },
           "tur": "den-femte-solen"
+        },
+        {
+          "id": "mesopotamisk",
+          "namn": { "sv": "Mesopotamisk mytologi", "en": "Mesopotamian mythology", "de": "Mesopotamische Mythologie", "es": "Mitología mesopotámica", "fr": "Mythologie mésopotamienne" },
+          "tur": "gilgamesh-inanna-och-marduk"
         }
       ]
     },

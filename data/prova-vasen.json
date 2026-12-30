@@ -430,6 +430,63 @@
           "url": "https://en.wikipedia.org/wiki/Nahuas"
         }
       ]
+    },
+    {
+      "id": "mesopotamisk",
+      "beings": [],
+      "text": {
+        "sv": "Mesopotamisk mytologi är berättelser från landet mellan och kring floderna Eufrat och Tigris, till stor del dagens Irak. De skrevs med kilskrift på lertavlor, både på sumeriska och på akkadiska. Därför har många gudar två namn.\n\nAn är himlens gud. Enlil bestämmer över vinden och ödet. Enki, eller Ea, råder över det söta vattnet och är vishetens gud. Inanna, eller Ishtar, är kärlekens och krigets gudinna och hör ihop med planeten Venus. Hennes syster Ereshkigal härskar i dödsriket. Nanna är månens gud och Utu, eller Shamash, solens. I Babylon blev Marduk gudarnas kung.\n\nMarduk besegrar havet Tiamat och formar världen av hennes kropp. Människorna skapas för att arbeta åt gudarna. En gång sänder gudarna en stor flod, men Enki varnar en man, som bygger en båt. Kung Gilgamesh i Uruk söker evigt liv men måste ge upp.",
+        "en": "Mesopotamian mythology is made up of stories from the land between and around the rivers Euphrates and Tigris, largely today’s Iraq. They were written in cuneiform on clay tablets, in both Sumerian and Akkadian. That is why many gods have two names.\n\nAn is the god of heaven. Enlil governs the wind and fate. Enki, or Ea, rules the fresh water and is the god of wisdom. Inanna, or Ishtar, is the goddess of love and war and is linked with the planet Venus. Her sister Ereshkigal rules the underworld. Nanna is the god of the moon and Utu, or Shamash, of the sun. In Babylon, Marduk became king of the gods.\n\nMarduk defeats the sea, Tiamat, and shapes the world from her body. Humans are created to work for the gods. Once the gods send a great flood, but Enki warns a man, who builds a boat. King Gilgamesh of Uruk seeks eternal life but has to give up.",
+        "de": "Die mesopotamische Mythologie besteht aus Erzählungen aus dem Land zwischen und an den Flüssen Euphrat und Tigris, zu großen Teilen der heutige Irak. Sie wurden in Keilschrift auf Tontafeln geschrieben, auf Sumerisch und auf Akkadisch. Deshalb haben viele Götter zwei Namen.\n\nAn ist der Gott des Himmels. Enlil bestimmt über den Wind und das Schicksal. Enki, oder Ea, herrscht über das Süßwasser und ist der Gott der Weisheit. Inanna, oder Ischtar, ist die Göttin der Liebe und des Krieges und gehört zum Planeten Venus. Ihre Schwester Ereschkigal herrscht in der Unterwelt. Nanna ist der Gott des Mondes und Utu, oder Schamasch, der Gott der Sonne. In Babylon wurde Marduk König der Götter.\n\nMarduk besiegt das Meer Tiamat und formt die Welt aus ihrem Körper. Die Menschen werden erschaffen, um für die Götter zu arbeiten. Einmal schicken die Götter eine große Flut, doch Enki warnt einen Mann, der ein Boot baut. König Gilgamesch von Uruk sucht das ewige Leben, muss aber aufgeben.",
+        "es": "La mitología mesopotámica son relatos de la tierra situada entre los ríos Éufrates y Tigris y a su alrededor, en gran parte el actual Irak. Se escribieron en cuneiforme sobre tablillas de arcilla, tanto en sumerio como en acadio. Por eso muchos dioses tienen dos nombres.\n\nAn es el dios del cielo. Enlil decide sobre el viento y el destino. Enki, o Ea, gobierna el agua dulce y es el dios de la sabiduría. Inanna, o Ishtar, es la diosa del amor y de la guerra y se asocia con el planeta Venus. Su hermana Ereshkigal reina en el inframundo. Nanna es el dios de la luna y Utu, o Shamash, el del sol. En Babilonia, Marduk llegó a ser rey de los dioses.\n\nMarduk vence al mar, Tiamat, y forma el mundo con su cuerpo. Los seres humanos son creados para trabajar para los dioses. Una vez los dioses envían un gran diluvio, pero Enki avisa a un hombre, que construye un barco. El rey Gilgamesh de Uruk busca la vida eterna, pero tiene que renunciar.",
+        "fr": "La mythologie mésopotamienne rassemble des récits du pays situé entre l’Euphrate et le Tigre et autour d’eux, en grande partie l’Irak actuel. Ils ont été écrits en cunéiforme sur des tablettes d’argile, en sumérien et en akkadien. C’est pourquoi beaucoup de dieux ont deux noms.\n\nAn est le dieu du ciel. Enlil décide du vent et du destin. Enki, ou Ea, règne sur l’eau douce et est le dieu de la sagesse. Inanna, ou Ishtar, est la déesse de l’amour et de la guerre, associée à la planète Vénus. Sa sœur Ereshkigal règne sur le royaume des morts. Nanna est le dieu de la lune et Utu, ou Shamash, celui du soleil. À Babylone, Marduk est devenu le roi des dieux.\n\nMarduk vainc la mer, Tiamat, et façonne le monde avec son corps. Les humains sont créés pour travailler pour les dieux. Un jour, les dieux envoient un grand déluge, mais Enki avertit un homme, qui construit un bateau. Le roi Gilgamesh d’Uruk cherche la vie éternelle, mais doit y renoncer."
+      },
+      "known": {
+        "sv": "Myterna är berättelser, inte belagda händelser. Belagt är att gudarna dyrkades i tempel, bland annat i Eridu, Uruk, Nippur och Babylon, och att texterna finns på lertavlor. Många tavlor är trasiga, så delar av berättelserna saknas. Dyrkan av Inanna, eller Ishtar, minskade mellan det första och sjätte århundradet e.Kr., när kristendomen spreds. Berättelsen om floden har många likheter med den om Noa i Bibeln. Läs mer i källorna här under.",
+        "en": "The myths are stories, not documented events. What is documented is that the gods were worshipped in temples, including in Eridu, Uruk, Nippur and Babylon, and that the texts survive on clay tablets. Many tablets are broken, so parts of the stories are missing. The worship of Inanna, or Ishtar, declined between the first and sixth centuries AD, as Christianity spread. The story of the flood has many similarities with that of Noah in the Bible. Read more in the sources below.",
+        "de": "Die Mythen sind Erzählungen, keine belegten Ereignisse. Belegt ist, dass die Götter in Tempeln verehrt wurden, unter anderem in Eridu, Uruk, Nippur und Babylon, und dass die Texte auf Tontafeln erhalten sind. Viele Tafeln sind zerbrochen, sodass Teile der Erzählungen fehlen. Die Verehrung der Inanna, oder Ischtar, ging zwischen dem ersten und sechsten Jahrhundert n. Chr. zurück, als sich das Christentum ausbreitete. Die Erzählung von der Flut hat viele Ähnlichkeiten mit der von Noah in der Bibel. Lesen Sie mehr in den Quellen unten.",
+        "es": "Los mitos son relatos, no hechos documentados. Está documentado que los dioses se veneraban en templos, entre otros lugares en Eridu, Uruk, Nippur y Babilonia, y que los textos se conservan en tablillas de arcilla. Muchas tablillas están rotas, así que faltan partes de los relatos. El culto de Inanna, o Ishtar, decayó entre los siglos I y VI d. C., cuando se extendió el cristianismo. El relato del diluvio tiene muchas semejanzas con el de Noé en la Biblia. Lea más en las fuentes que figuran abajo.",
+        "fr": "Les mythes sont des récits, non des événements attestés. Il est attesté que les dieux étaient vénérés dans des temples, notamment à Eridu, Uruk, Nippur et Babylone, et que les textes sont conservés sur des tablettes d’argile. Beaucoup de tablettes sont brisées, et des parties des récits manquent. Le culte d’Inanna, ou Ishtar, a décliné entre le Ier et le VIe siècle apr. J.-C., quand le christianisme s’est répandu. Le récit du déluge présente de nombreuses ressemblances avec celui de Noé dans la Bible. Pour en savoir plus, consultez les sources ci-dessous."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Mesopotamia, Store norske leksikon",
+          "url": "https://snl.no/Mesopotamia"
+        },
+        {
+          "title": "Marduk, Store norske leksikon",
+          "url": "https://snl.no/Marduk"
+        },
+        {
+          "title": "Enki, Store norske leksikon",
+          "url": "https://snl.no/Enki"
+        },
+        {
+          "title": "Enlil, Store norske leksikon",
+          "url": "https://snl.no/Enlil"
+        },
+        {
+          "title": "Inanna, Store norske leksikon",
+          "url": "https://snl.no/Inanna"
+        },
+        {
+          "title": "Atrahasis, Store norske leksikon",
+          "url": "https://snl.no/Atrahasis"
+        },
+        {
+          "title": "Anu, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Anu"
+        },
+        {
+          "title": "Inanna, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Inanna"
+        },
+        {
+          "title": "Epic of Gilgamesh, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh"
+        }
+      ]
     }
   ],
   "beings": [
