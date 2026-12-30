@@ -1,0 +1,50 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_neanderthalensis_2_cogitas3d.png",
+   "id": null,
+   "status": "ok",
+   "fil": "neandertalare-moraes-2012.png",
+   "bytes": 1511439,
+   "sha256": "8fbd04cfd0a010f979193cdadb9b57792663aa9cbb0232d69df2dec844fec3ca",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Homo_neanderthalensis_2_cogitas3d.png",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Neanderthal_man_of_La_Chapelle-aux-Saints%2C_Dordogne._Wellcome_M0001111.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "neandertalare-mcgregor-trekvart.jpg",
+   "bytes": 536833,
+   "sha256": "4dc25679141b27132868de7c00422d68a2176125a0ed6888a6fd5f05045c77c6",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Neanderthal_man_of_La_Chapelle-aux-Saints%2C_Dordogne._Wellcome_M0001111.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Profile%3B_Restoration_of_head_of_Neanderthal_Man._Wellcome_M0008960.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "neandertalare-mcgregor-profil.jpg",
+   "bytes": 3842895,
+   "sha256": "f3bf856845058a1da57d4c0ed900e98de3e92410c6d158ef3d8b11e085969619",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Profile%3B_Restoration_of_head_of_Neanderthal_Man._Wellcome_M0008960.jpg",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/Special:FilePath/Front_view%3B_likely_Neanderthal_bust._Wellcome_M0008961.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "neandertalare-mcgregor-framifran.jpg",
+   "bytes": 5737263,
+   "sha256": "0298685d765c519ae940fc3735b2f46bec90cde8358f6b26cfc863fc9922028d",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Front_view%3B_likely_Neanderthal_bust._Wellcome_M0008961.jpg",
+   "datum": "2026-12-30"
+  }
+ ],
+ "stoppad": null
+}
