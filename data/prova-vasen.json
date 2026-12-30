@@ -237,6 +237,67 @@
       ]
     },
     {
+      "id": "japansk",
+      "beings": [],
+      "text": {
+        "sv": "Japansk mytologi är berättelser om gudarna, på japanska kami. De äldsta står i Kojiki från 712 och Nihon Shoki från 720. Gudarna dyrkas i dag i shinto, som har många lokala traditioner och ingen gemensam lära.\n\nIzanagi och Izanami skapade Japans öar. Solgudinnan Amaterasu har sin främsta helgedom i Ise. Hennes bröder är månguden Tsukuyomi och stormguden Susanoo. Ame-no-Uzume är glädjens och dansens gudinna. Ōkuninushi byggde upp landet och dyrkas i Izumo. Ninigi är Amaterasus sonson.\n\nEfter ett bråk med Susanoo gömmer sig Amaterasu i en grotta, och världen blir mörk. Gudarna lockar ut henne med dans, skratt och en spegel. Susanoo förvisas och dräper en orm med åtta huvuden. Senare lämnar Ōkuninushi över landet till Amaterasus ätt. Ninigi stiger ned från himlen, och från honom räknar kejsarfamiljen sitt ursprung.",
+        "en": "Japanese mythology is a body of stories about the gods, in Japanese kami. The oldest are in the Kojiki of 712 and the Nihon Shoki of 720. The gods are worshipped today in Shinto, which has many local traditions and no common doctrine.\n\nIzanagi and Izanami created the islands of Japan. The sun goddess Amaterasu has her foremost shrine at Ise. Her brothers are the moon god Tsukuyomi and the storm god Susanoo. Ame-no-Uzume is the goddess of merriment and dance. Ōkuninushi built up the land and is worshipped at Izumo. Ninigi is Amaterasu’s grandson.\n\nAfter a quarrel with Susanoo, Amaterasu hides in a cave, and the world goes dark. The gods lure her out with dance, laughter and a mirror. Susanoo is banished and slays a serpent with eight heads. Later Ōkuninushi hands over the land to Amaterasu’s line. Ninigi descends from heaven, and the imperial family traces its origin to him.",
+        "de": "Die japanische Mythologie besteht aus Erzählungen über die Götter, auf Japanisch Kami. Die ältesten stehen im Kojiki von 712 und im Nihon Shoki von 720. Verehrt werden die Götter heute im Shintō, der viele örtliche Traditionen und keine gemeinsame Lehre hat.\n\nIzanagi und Izanami erschufen die Inseln Japans. Die Sonnengöttin Amaterasu hat ihren wichtigsten Schrein in Ise. Ihre Brüder sind der Mondgott Tsukuyomi und der Sturmgott Susanoo. Ame-no-Uzume ist die Göttin der Fröhlichkeit und des Tanzes. Ōkuninushi baute das Land auf und wird in Izumo verehrt. Ninigi ist Amaterasus Enkel.\n\nNach einem Streit mit Susanoo versteckt sich Amaterasu in einer Höhle, und die Welt wird dunkel. Die Götter locken sie mit Tanz, Lachen und einem Spiegel heraus. Susanoo wird verbannt und tötet eine Schlange mit acht Köpfen. Später übergibt Ōkuninushi das Land an Amaterasus Geschlecht. Ninigi steigt vom Himmel herab, und auf ihn führt die Kaiserfamilie ihre Herkunft zurück.",
+        "es": "La mitología japonesa es un conjunto de relatos sobre los dioses, en japonés kami. Los más antiguos están en el Kojiki, de 712, y el Nihon Shoki, de 720. Hoy se venera a los dioses en el sintoísmo, que tiene muchas tradiciones locales y ninguna doctrina común.\n\nIzanagi e Izanami crearon las islas de Japón. La diosa del sol, Amaterasu, tiene su santuario principal en Ise. Sus hermanos son el dios de la luna, Tsukuyomi, y el dios de la tormenta, Susanoo. Ame-no-Uzume es la diosa de la alegría y la danza. Ōkuninushi construyó el país y se lo venera en Izumo. Ninigi es nieto de Amaterasu.\n\nTras una disputa con Susanoo, Amaterasu se esconde en una cueva y el mundo queda a oscuras. Los dioses la hacen salir con danza, risas y un espejo. Susanoo es desterrado y mata a una serpiente de ocho cabezas. Más tarde, Ōkuninushi entrega la tierra al linaje de Amaterasu. Ninigi desciende del cielo, y la familia imperial remonta su origen a él.",
+        "fr": "La mythologie japonaise est un ensemble de récits sur les dieux, en japonais kami. Les plus anciens se trouvent dans le Kojiki, de 712, et le Nihon Shoki, de 720. Les dieux sont vénérés aujourd’hui dans le shintō, qui compte de nombreuses traditions locales et aucune doctrine commune.\n\nIzanagi et Izanami ont créé les îles du Japon. La déesse du Soleil, Amaterasu, a son principal sanctuaire à Ise. Ses frères sont le dieu de la Lune, Tsukuyomi, et le dieu de la tempête, Susanoo. Ame-no-Uzume est la déesse de la gaieté et de la danse. Ōkuninushi a bâti le pays et est vénéré à Izumo. Ninigi est le petit-fils d’Amaterasu.\n\nAprès une querelle avec Susanoo, Amaterasu se cache dans une grotte, et le monde devient sombre. Les dieux l’attirent dehors par la danse, le rire et un miroir. Susanoo est banni et tue un serpent à huit têtes. Plus tard, Ōkuninushi cède le pays à la lignée d’Amaterasu. Ninigi descend du ciel, et la famille impériale fait remonter son origine à lui."
+      },
+      "known": {
+        "sv": "Myterna är berättelser, inte belagda händelser. Kojiki och Nihon Shoki skrevs för hovet och ger kejsarätten ett gudomligt ursprung. De skiljer sig åt på flera punkter, och Nihon Shoki återger ofta flera versioner. Från 1868 till 1945 använde staten berättelserna politiskt. Shinto är en levande tradition med omkring 100 000 helgedomar. Få japaner säger att shinto är deras religion, men många deltar i högtider och besöker helgedomar. Läs mer i källorna här under.",
+        "en": "The myths are stories, not documented events. The Kojiki and the Nihon Shoki were written for the court and give the imperial family a divine origin. They differ on several points, and the Nihon Shoki often records several versions. From 1868 to 1945 the state used the stories politically. Shinto is a living tradition with about 100,000 shrines. Few Japanese say that Shinto is their religion, but many take part in festivals and visit shrines. Read more in the sources below.",
+        "de": "Die Mythen sind Erzählungen, keine belegten Ereignisse. Kojiki und Nihon Shoki wurden für den Hof geschrieben und geben der Kaiserfamilie eine göttliche Herkunft. Sie weichen in mehreren Punkten voneinander ab, und das Nihon Shoki gibt oft mehrere Fassungen wieder. Von 1868 bis 1945 nutzte der Staat die Erzählungen politisch. Shintō ist eine lebendige Tradition mit rund 100.000 Schreinen. Wenige Japaner bezeichnen Shintō als ihre Religion, doch viele nehmen an Festen teil und besuchen Schreine. Mehr dazu lesen Sie in den Quellen unten.",
+        "es": "Los mitos son relatos, no hechos documentados. El Kojiki y el Nihon Shoki se escribieron para la corte y dan a la familia imperial un origen divino. Difieren en varios puntos, y el Nihon Shoki recoge a menudo varias versiones. De 1868 a 1945, el Estado utilizó los relatos con fines políticos. El sintoísmo es una tradición viva con unos 100 000 santuarios. Pocos japoneses dicen que el sintoísmo sea su religión, pero muchos participan en fiestas y visitan santuarios. Puede leer más en las fuentes de abajo.",
+        "fr": "Les mythes sont des récits, pas des événements attestés. Le Kojiki et le Nihon Shoki furent écrits pour la cour et donnent à la famille impériale une origine divine. Ils diffèrent sur plusieurs points, et le Nihon Shoki rapporte souvent plusieurs versions. De 1868 à 1945, l’État utilisa les récits à des fins politiques. Le shintō est une tradition vivante qui compte environ 100 000 sanctuaires. Peu de Japonais disent que le shintō est leur religion, mais beaucoup participent à des fêtes et visitent des sanctuaires. Pour en savoir plus, consultez les sources ci-dessous."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Shinto, Store norske leksikon",
+          "url": "https://snl.no/shinto"
+        },
+        {
+          "title": "Kojiki, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kojiki"
+        },
+        {
+          "title": "Nihon Shoki, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nihon_Shoki"
+        },
+        {
+          "title": "Kojiki, översatt av B. H. Chamberlain 1882, Wikisource",
+          "url": "https://en.wikisource.org/wiki/Kojiki_(Chamberlain,_1882)"
+        },
+        {
+          "title": "Izanagi, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Izanagi"
+        },
+        {
+          "title": "Amaterasu, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Amaterasu"
+        },
+        {
+          "title": "Ame-no-Uzume, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ame-no-Uzume"
+        },
+        {
+          "title": "Ōkuninushi, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/%C5%8Ckuninushi"
+        },
+        {
+          "title": "Ninigi-no-Mikoto, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ninigi-no-Mikoto"
+        },
+        {
+          "title": "State Shinto, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/State_Shinto"
+        }
+      ]
+    },
+    {
       "id": "yoruba",
       "beings": [],
       "text": {
