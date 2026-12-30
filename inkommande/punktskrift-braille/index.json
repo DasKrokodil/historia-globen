@@ -1,0 +1,29 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "File:Engraving of Louis Braille by Henri Thiriat (cropped).jpg",
+   "id": "louis-brailles-punktskrift-1829",
+   "status": "ok",
+   "fil": "louis-brailles-punktskrift-1829__Engraving_of_Louis_Braille_by_Henri_Thiriat_(cropped).jpg",
+   "bytes": 567210,
+   "sha256": "071dd89f97ddcf8f836dcb88186ffabc1c4d01f4f5242df8d144946d5061d187",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Engraving_of_Louis_Braille_by_Henri_Thiriat_%28cropped%29.jpg?width=960",
+   "datum": "2026-12-30"
+  },
+  {
+   "ref": "File:An Indian two rupee coin minted in honour of Louis Braille's 200th birth anniversary (1809-2009).jpg",
+   "id": "louis-brailles-punktskrift-1829",
+   "status": "ok",
+   "fil": "louis-brailles-punktskrift-1829__An_Indian_two_rupee_coin_minted_in_honour_of_Louis_Braille_s_200th_birth_anniversary_(1809-2009).jpg",
+   "bytes": 104366,
+   "sha256": "15ca9d4ec169331b38938495f1ebdaa9011b790e47669caf3b535a7f2eb79fb8",
+   "hamtad_som": "960 px",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/An_Indian_two_rupee_coin_minted_in_honour_of_Louis_Braille%27s_200th_birth_anniversary_%281809-2009%29.jpg?width=960",
+   "datum": "2026-12-30"
+  }
+ ],
+ "stoppad": null,
+ "sokning_stoppad": []
+}

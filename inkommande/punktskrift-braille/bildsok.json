@@ -1,0 +1,154 @@
+{
+ "schema": "historia-globen/bildsok-inkommande@1",
+ "datum": "2026-12-30",
+ "urval": "louis-brailles-punktskrift-1829",
+ "anmarkning": "FÖRSLAG, inte beslut: licens och motiv bedöms av en agent som öppnar filsidan (docs/bilder-riktiga.md). Händelser utan kandidater eller med ej_hamtad är inte avgjorda; ingen slutsats om att en fri bild saknas.",
+ "handelser": [
+  {
+   "id": "louis-brailles-punktskrift-1829",
+   "titel": "Louis Braille ger ut sin punktskrift",
+   "start": 1829,
+   "varldsdel": "Europa",
+   "kandidater": [
+    {
+     "fil": "File:Braille plaque, rue des Écoles, Paris.jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Braille_plaque,_rue_des_%C3%89coles,_Paris.jpg",
+     "kalla": "commons-sok",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Stefan Ivanovich",
+     "datum": "2003-04-09",
+     "datum_original": "2003-04-09",
+     "datum_fil": "2016-01-04 13:44:45",
+     "kredit": "Own work",
+     "beskrivning": "Plaque to Louis Braille, where he invented his writing system for the blind",
+     "bredd": 547,
+     "hojd": 347,
+     "mime": "image/jpeg",
+     "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/7/78/Braille_plaque%2C_rue_des_%C3%89coles%2C_Paris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "kategorier": [
+      "Louis Braille",
+      "Plaques in Paris 5e arrondissement",
+      "Plaques referencing 1809 in Paris",
+      "Plaques referencing 1816 in Paris",
+      "Plaques referencing 1843 in Paris",
+      "Plaques referencing 1852 in Paris",
+      "Plaques referencing 2002 in Paris",
+      "Rue des Écoles (Paris)"
+     ],
+     "smal": true,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Engraving of Louis Braille by Henri Thiriat (cropped).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Engraving_of_Louis_Braille_by_Henri_Thiriat_(cropped).jpg",
+     "kalla": "wikipedia-sokt-artikel",
+     "licens": "Public domain",
+     "licensklass": "public-domain",
+     "licensstatus": "trolig",
+     "licensadress": null,
+     "upphovsperson": "Henri Thiriat",
+     "datum": "1887",
+     "datum_original": "1887",
+     "datum_fil": "2025-10-11 14:18:15",
+     "kredit": "Original publication: (in French) (1887) La Nature: revue des sciences et de leurs applications aux arts et à l'industrie , 15, G. Masson, p. 20 Direct link: https://www.alamy.com/stock-photo-louis-braille-thiriat-56713536.html",
+     "beskrivning": "Engraving of Louis Braille by Henri Thiriat",
+     "bredd": 1886,
+     "hojd": 2424,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Engraving_of_Louis_Braille_by_Henri_Thiriat_%28cropped%29.jpg/960px-Engraving_of_Louis_Braille_by_Henri_Thiriat_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Drawings by Henri Thiriat",
+      "Louis Braille portraits"
+     ],
+     "smal": false,
+     "hamtad_fil": "louis-brailles-punktskrift-1829__Engraving_of_Louis_Braille_by_Henri_Thiriat_(cropped).jpg"
+    },
+    {
+     "fil": "File:An Indian two rupee coin minted in honour of Louis Braille's 200th birth anniversary (1809-2009).jpg",
+     "filsida": "https://commons.wikimedia.org/wiki/File:An_Indian_two_rupee_coin_minted_in_honour_of_Louis_Braille%27s_200th_birth_anniversary_(1809-2009).jpg",
+     "kalla": "wikipedia-sokt-artikel",
+     "licens": "CC BY-SA 4.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/4.0",
+     "upphovsperson": "Gowri Abhiram",
+     "datum": "2021-05-30",
+     "datum_original": "2021-05-30",
+     "datum_fil": "2021-05-30 15:02:56",
+     "kredit": "Own work",
+     "beskrivning": "This is an Indian two rupee coin minted in honour of Louis Braille's 200th birth anniversary (1809-2009)",
+     "bredd": 1080,
+     "hojd": 1080,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/An_Indian_two_rupee_coin_minted_in_honour_of_Louis_Braille%27s_200th_birth_anniversary_%281809-2009%29.jpg/960px-An_Indian_two_rupee_coin_minted_in_honour_of_Louis_Braille%27s_200th_birth_anniversary_%281809-2009%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "2 Indian rupee coins"
+     ],
+     "smal": false,
+     "hamtad_fil": "louis-brailles-punktskrift-1829__An_Indian_two_rupee_coin_minted_in_honour_of_Louis_Braille_s_200th_birth_anniversary_(1809-2009).jpg"
+    },
+    {
+     "fil": "File:Braille house04.JPG",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Braille_house04.JPG",
+     "kalla": "wikipedia-sokt-artikel",
+     "licens": "CC BY-SA 3.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+     "upphovsperson": "Kou07kou",
+     "datum": "2009-02-26 22:05:40",
+     "datum_original": null,
+     "datum_fil": "2009-02-26 22:05:40",
+     "kredit": "Own work",
+     "beskrivning": "Louis Braille's childhood home in Coupvray, France. Current site of the Louis Braille museum",
+     "bredd": 3008,
+     "hojd": 2000,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Braille_house04.JPG/960px-Braille_house04.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "Maison Louis Braille"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    },
+    {
+     "fil": "File:Braille house07.JPG",
+     "filsida": "https://commons.wikimedia.org/wiki/File:Braille_house07.JPG",
+     "kalla": "wikipedia-sokt-artikel",
+     "licens": "CC BY-SA 3.0",
+     "licensklass": "cc-by-sa",
+     "licensstatus": "trolig",
+     "licensadress": "https://creativecommons.org/licenses/by-sa/3.0",
+     "upphovsperson": "François Jouffroy",
+     "datum": "2009-02-25",
+     "datum_original": "2009-02-25",
+     "datum_fil": "2009-02-26 22:52:34",
+     "kredit": "Own work",
+     "beskrivning": "House of Louis BRAILLE",
+     "bredd": 3008,
+     "hojd": 2000,
+     "mime": "image/jpeg",
+     "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Braille_house07.JPG/960px-Braille_house07.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "kategorier": [
+      "François Jouffroy",
+      "Louis Braille busts",
+      "Maison Louis Braille",
+      "Statues of people with visual impairment"
+     ],
+     "smal": false,
+     "hamtad_fil": null
+    }
+   ],
+   "soktext": "Louis Braille publishes his writing system Paris",
+   "artikel_sokt": {
+    "datum": "2026-12-30",
+    "artikel": "Louis Braille",
+    "hur": "första träffen på engelska Wikipedia vid sökning på titeln (kan vara fel artikel)",
+    "nya_kandidater": 4
+   }
+  }
+ ]
+}
