@@ -3098,6 +3098,9 @@
 "jarnvagen-djibouti-addis-abeba-1917":{"place":{"de":"Dschibuti, Dschibuti"},"title":{"de":"Eine Bahn von Dschibuti nach Addis Abeba entsteht"}},
 "darwin-bestiger-le-pouce-1836":{"place":{"de":"Le Pouce, Moka, Mauritius"},"title":{"de":"Charles Darwin besteigt den Daumen auf Mauritius"}},
 "eureka-huset-i-moka-1830":{"place":{"de":"Eureka, Moka, Mauritius"},"title":{"de":"Das kreolische Herrenhaus Eureka wird in Moka gebaut"}},
+"quitos-forsta-junta-1809":{"place":{"de":"Quito, Ecuador"},"title":{"de":"Quito setzt den spanischen Statthalter ab"},"note":{"title":{"de":"Zum Datum"}}},
+"slaveriet-upphor-pa-saint-barthelemy-1847":{"place":{"de":"Gustavia, Saint-Barthélemy (damals schwedische Kolonie)"},"title":{"de":"Ende der Sklaverei in der schwedischen Kolonie Saint-Barthélemy"}},
+"portugal-avskaffar-slaveriet-1869":{"place":{"de":"Lissabon, Portugal"},"title":{"de":"Portugal schafft die Sklaverei im ganzen Reich ab"},"note":{"title":{"de":"Zum Ort"}}},
 "white-australia-politiken":{"place":{"de":"Ganz Australien (Einwanderungsrecht)"},"title":{"de":"Die White-Australia-Politik: Gesetz 1901, Abbau bis 1973"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "kvinnor-far-rostratt-1902":{"place":{"de":"Ganz Australien (Bundesgesetz)"},"title":{"de":"Australische Frauen erhalten das Wahlrecht, die Aborigines nicht"}},
 "kiruna-grundas-1900":{"place":{"de":"Kiruna, Schweden"},"title":{"de":"Kiruna wird gegründet"},"note":{"title":{"de":"Zum Datum"}}},
@@ -3626,6 +3629,8 @@
 "bangui-blir-huvudort-1906":{"place":{"de":"Bangui, Zentralafrikanische Republik"},"title":{"de":"Die Stromschnellen machen Bangui zum Hauptort der Kolonie"}},
 "jarnvagen-nar-asmara-1911":{"place":{"de":"Asmara, Eritrea"},"title":{"de":"Die Bahn vom Roten Meer erreicht Asmara"}},
 "katolska-katedralen-i-asmara-1923":{"place":{"de":"Asmara, Eritrea"},"title":{"de":"Asmaras katholische Kathedrale wird geweiht"}},
+"osmanska-sultanatet-avskaffas-1922":{"place":{"de":"Ankara, Türkei"},"title":{"de":"Abschaffung des Sultanats: das Ende des Osmanischen Reiches"},"note":{"title":{"de":"Zum Datum"}}},
+"lausannefreden-1923":{"place":{"de":"Palais de Rumine, Lausanne, Schweiz"},"title":{"de":"Vertrag von Lausanne: Anerkennung der Türkei nach dem Osmanischen Reich"}},
 "kvinnor-rostar-1946":{"place":{"de":"Ganz Japan (Parlamentswahl im ganzen Land)"},"title":{"de":"Japanerinnen wählen zum ersten Mal"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "japans-konstitution-1947":{"place":{"de":"Ganz Japan (die Verfassung gilt für das ganze Land)"},"title":{"de":"Japans neue Verfassung tritt in Kraft"}},
 "snowy-mountains-scheme-bors":{"place":{"de":"Adaminaby, New South Wales (Arbeiten in den Snowy Mountains)"},"title":{"de":"Das Snowy Mountains Scheme beginnt"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -4097,6 +4102,7 @@
 "bogandamuseet-i-bangui-1966":{"place":{"de":"Bangui, Zentralafrikanische Republik"},"title":{"de":"Das Nationalmuseum in Bangui öffnet"}},
 "mauritius-universitet-1965":{"place":{"de":"Réduit, Moka, Mauritius"},"title":{"de":"Mauritius bekommt eine Universität"}},
 "durrell-i-bafut-1949":{"place":{"de":"Bafut, Kamerun"},"title":{"de":"Gerald Durrell sammelt Tiere im Königreich Bafut"}},
+"kap-verdes-sjalvstandighet-1975":{"place":{"de":"Praia, Kap Verde"},"title":{"de":"Kap Verde wird unabhängig"},"note":{"title":{"de":"Zum Ort"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"de":"Cusco und Machu Picchu, Region Cusco"},"title":{"de":"Cusco und Machu Picchu werden Welterbe"}},
 "uluru-aterlamnas-1985":{"place":{"de":"Uluru–Kata Tjuta, Northern Territory"},"title":{"de":"Uluru wird den Anangu zurückgegeben"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "glasnost-i-sovjetunionen":{"place":{"de":"Sowjetunion (Moskau)"},"title":{"de":"Glasnost: Die Sowjetunion wird offener"},"note":{"title":{"de":"Geschichtsgebrauch in der Sowjetunion"}}},
@@ -4641,5 +4647,6 @@
 "altajs-gyllene-berg-varldsarv-1998":{"place":{"de":"Altai-Gebirge, Russland"},"title":{"de":"Die Goldenen Berge des Altai werden Welterbe"}},
 "jubelarets-forsta-heliga-port-2015":{"place":{"de":"Bangui, Zentralafrikanische Republik"},"title":{"de":"Der Papst öffnet in Bangui die erste Heilige Pforte des Jubiläums"}},
 "mbanza-kongo-varldsarv-2017":{"place":{"de":"Mbanza Kongo, Angola"},"title":{"de":"Mbanza Kongo wird Welterbe"}},
-"oppositionsparti-bildas-i-bamenda-1990":{"place":{"de":"Bamenda, Kamerun"},"title":{"de":"In Bamenda entsteht eine Oppositionspartei"}}
+"oppositionsparti-bildas-i-bamenda-1990":{"place":{"de":"Bamenda, Kamerun"},"title":{"de":"In Bamenda entsteht eine Oppositionspartei"}},
+"macao-overlamnas-till-kina-1999":{"place":{"de":"Kulturzentrum Macau, Macau, China"},"title":{"de":"Portugal übergibt Macau an China"}}
 }}

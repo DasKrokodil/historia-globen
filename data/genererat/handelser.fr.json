@@ -3098,6 +3098,9 @@
 "jarnvagen-djibouti-addis-abeba-1917":{"place":{"fr":"Djibouti, Djibouti"},"title":{"fr":"Un chemin de fer est construit de Djibouti à Addis-Abeba"}},
 "darwin-bestiger-le-pouce-1836":{"place":{"fr":"Le Pouce, Moka, Maurice"},"title":{"fr":"Charles Darwin gravit Le Pouce, à Maurice"}},
 "eureka-huset-i-moka-1830":{"place":{"fr":"Eureka, Moka, Maurice"},"title":{"fr":"La maison créole Eureka est bâtie à Moka"}},
+"quitos-forsta-junta-1809":{"place":{"fr":"Quito, Équateur"},"title":{"fr":"Quito dépose le dirigeant espagnol"},"note":{"title":{"fr":"À propos de la date"}}},
+"slaveriet-upphor-pa-saint-barthelemy-1847":{"place":{"fr":"Gustavia, Saint-Barthélemy (alors colonie suédoise)"},"title":{"fr":"Fin de l’esclavage dans la colonie suédoise de Saint-Barthélemy"}},
+"portugal-avskaffar-slaveriet-1869":{"place":{"fr":"Lisbonne, Portugal"},"title":{"fr":"Le Portugal abolit l’esclavage dans tout son empire"},"note":{"title":{"fr":"À propos du lieu"}}},
 "white-australia-politiken":{"place":{"fr":"Toute l’Australie (législation sur l’immigration)"},"title":{"fr":"La politique de l’Australie blanche : loi de 1901, démantelée vers 1973"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-far-rostratt-1902":{"place":{"fr":"Toute l’Australie (loi fédérale)"},"title":{"fr":"Les Australiennes obtiennent le droit de vote, mais pas les Aborigènes"}},
 "kiruna-grundas-1900":{"place":{"fr":"Kiruna, Suède"},"title":{"fr":"Fondation de Kiruna"},"note":{"title":{"fr":"À propos de la date"}}},
@@ -3626,6 +3629,8 @@
 "bangui-blir-huvudort-1906":{"place":{"fr":"Bangui, République centrafricaine"},"title":{"fr":"Les rapides font de Bangui le chef-lieu de la colonie"}},
 "jarnvagen-nar-asmara-1911":{"place":{"fr":"Asmara, Érythrée"},"title":{"fr":"Le chemin de fer de la mer Rouge atteint Asmara"}},
 "katolska-katedralen-i-asmara-1923":{"place":{"fr":"Asmara, Érythrée"},"title":{"fr":"La cathédrale catholique d’Asmara est consacrée"}},
+"osmanska-sultanatet-avskaffas-1922":{"place":{"fr":"Ankara, Turquie"},"title":{"fr":"Abolition du sultanat : la fin de l’Empire ottoman"},"note":{"title":{"fr":"À propos de la date"}}},
+"lausannefreden-1923":{"place":{"fr":"Palais de Rumine, Lausanne, Suisse"},"title":{"fr":"Traité de Lausanne : la Turquie reconnue après l’Empire ottoman"}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
 "japans-konstitution-1947":{"place":{"fr":"Tout le Japon (la constitution s’applique à tout le pays)"},"title":{"fr":"La nouvelle constitution du Japon entre en vigueur"}},
 "snowy-mountains-scheme-bors":{"place":{"fr":"Adaminaby, Nouvelle-Galles du Sud (travaux dans les Snowy Mountains)"},"title":{"fr":"Le Snowy Mountains Scheme démarre"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -4097,6 +4102,7 @@
 "bogandamuseet-i-bangui-1966":{"place":{"fr":"Bangui, République centrafricaine"},"title":{"fr":"Le musée national de Bangui ouvre"}},
 "mauritius-universitet-1965":{"place":{"fr":"Réduit, Moka, Maurice"},"title":{"fr":"Maurice se dote d’une université"}},
 "durrell-i-bafut-1949":{"place":{"fr":"Bafut, Cameroun"},"title":{"fr":"Gerald Durrell collecte des animaux dans le royaume de Bafut"}},
+"kap-verdes-sjalvstandighet-1975":{"place":{"fr":"Praia, Cap-Vert"},"title":{"fr":"Le Cap-Vert devient indépendant"},"note":{"title":{"fr":"À propos du lieu"}}},
 "cusco-machu-picchu-varldsarv-1983":{"place":{"fr":"Cusco et Machu Picchu, région de Cusco"},"title":{"fr":"Cusco et Machu Picchu sont inscrits au patrimoine mondial"}},
 "uluru-aterlamnas-1985":{"place":{"fr":"Uluru–Kata Tjuta, Territoire du Nord"},"title":{"fr":"Uluru est restitué aux Anangu"},"note":{"title":{"fr":"Les sources divergent"}}},
 "glasnost-i-sovjetunionen":{"place":{"fr":"Union soviétique (Moscou)"},"title":{"fr":"Glasnost : l’Union soviétique devient plus ouverte"},"note":{"title":{"fr":"Usage de l’histoire en Union soviétique"}}},
@@ -4641,5 +4647,6 @@
 "altajs-gyllene-berg-varldsarv-1998":{"place":{"fr":"Massif de l’Altaï, Russie"},"title":{"fr":"Les montagnes dorées de l’Altaï entrent au patrimoine mondial"}},
 "jubelarets-forsta-heliga-port-2015":{"place":{"fr":"Bangui, République centrafricaine"},"title":{"fr":"Le pape ouvre à Bangui la première porte sainte du jubilé"}},
 "mbanza-kongo-varldsarv-2017":{"place":{"fr":"Mbanza Kongo, Angola"},"title":{"fr":"Mbanza Kongo entre au patrimoine mondial"}},
-"oppositionsparti-bildas-i-bamenda-1990":{"place":{"fr":"Bamenda, Cameroun"},"title":{"fr":"Un parti d’opposition est lancé à Bamenda"}}
+"oppositionsparti-bildas-i-bamenda-1990":{"place":{"fr":"Bamenda, Cameroun"},"title":{"fr":"Un parti d’opposition est lancé à Bamenda"}},
+"macao-overlamnas-till-kina-1999":{"place":{"fr":"Centre culturel de Macao, Macao, Chine"},"title":{"fr":"Le Portugal rétrocède Macao à la Chine"}}
 }}
