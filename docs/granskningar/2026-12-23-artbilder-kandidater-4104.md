@@ -66,3 +66,28 @@ Bilderna i punkt 1 och 2 har ingen av oss sett ännu.
 2. **Harbin, grått ansikte:** [Moraes 2023](https://doi.org/10.6084/m9.figshare.24648591), figur 2.8–2.12. **Licensen är inte bekräftad:** figshares API anger ingen licens för posten (öppnat 2026-12-23), så bilderna får inte användas förrän licensen är läst på själva sidan eller i PDF:en. Underkäke och tänder är rekonstruerade.
 3. **Neandertalare:** grå approximation av en namngiven skalle, annars foto av en originalskalle.
 4. **Fossilfoton** för de andra arterna. De ska visas före tolkningarna.
+
+## Tillägg 2026-12-30: Harbin och nya kandidater
+
+Hämtningen `inkommande/artbilder-2` gav en användbar tolkning av Harbinskallen. Alla kandidater per art står i #3728.
+
+| Fil | Visar | Licens och upphov | Råd |
+|---|---|---|---|
+| [Homo longi, approximation 3](https://commons.wikimedia.org/wiki/File:Homo_longi_-_forensic_facial_approximation_3.jpg) | Harbinskallen, snett från sidan, grå och hårlös | CC BY 4.0, uppladdad av upphovspersonen Cicero Moraes (filsidan öppnad) | **Inlagd** på artkortet Denisovaner |
+| Homo longi, approximation 1 och 2 | Samma med färgad hud, hår och skägg | Samma (filsidorna öppnade) | Avstå: påhittad hud och påhittat hår |
+
+- **Licensfrågan är löst.** Figshares API anger ingen licens, men [artikeln själv](https://ortogonline.com/doc/pt_br/OrtogOnLineMag/7/Harbin.html) anger CC BY 4.0, liksom Commons-sidan.
+- **Så är bilden gjord,** enligt samma artikel: skallen återskapades i 3D ur tre filmer från Ni m.fl. 2021. Underkäken och tänderna kompletterades från en skalle av *Homo erectus*. Mjukdelarna anpassades från nutida människa och schimpans.
+- **Granskning:** `forhistoriker` godkände motivet 2026-12-30. Bildtexten kompletterades efter granskningen med skallens ålder och med att *Homo longi* är ett förslag till artnamn.
+
+### Tidig *Homo sapiens* och neandertalare
+
+| Fil | Visar | Licens och upphov | Råd |
+|---|---|---|---|
+| [Jebel Irhoud, figur 28](https://ortogonline.com/doc/pt_br/OrtogOnLineMag/9/Irhoud.html) | Sammansatt skalle från Jebel Irhoud, framifrån, grå och hårlös | CC BY-SA 4.0 enligt artikeln, Cicero Moraes 2024 | **Inlagd** på artkortet *Homo sapiens* |
+| Byst av mannen från La Chapelle-aux-Saints, tre foton (Wellcome M0001111, M0008960, M0008961) | Omålad byst av J. H. McGregor, signerad 1914 | Foto CC BY 4.0 (filsidorna öppnade). Skulptören dog 1954 enligt [Wikidata](https://www.wikidata.org/wiki/Q109324779) | Avstå: hår, skägg, brösthår och bekymrad min dominerar, och bysten bygger på 1910-talets syn på arten |
+| [Homo neanderthalensis 2](https://commons.wikimedia.org/wiki/File:Homo_neanderthalensis_2_cogitas3d.png) | Sex vyer med hud, hår, skägg och päls | CC BY-SA 4.0, bekräftad via VRT, Cicero Moraes 2012 | Avstå: färg och påhittat hår |
+
+- **Bysten** visas i Osborns bok från 1915 intill text om att neandertalare gick hopsjunkna. [Haeusler m.fl. 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6421410) fann att samma individ hade normal mänsklig svank och nackkurva.
+- **Neandertalare lämnas utan tolkning.** Bäst vore Moraes hårlösa version av La Chapelle-aux-Saints från 2023, men ingen fri licens är hittad.
+- `forhistoriker` granskade bilderna 2026-12-30: ja till Jebel Irhoud, nej till bysten.
