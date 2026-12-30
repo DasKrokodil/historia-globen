@@ -7088,6 +7088,8 @@ body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot .revi
 /* #5340: statusmärket fick bredd 0 och "Nästa Visste du?: …" stack ut ur kortet. Märket bryts aldrig, "Nästa …" får egen rad och bryter text. */
 body.nya-start .app:not(.touring):not(.lesson) #funfact .ff-foot #ff-surprise { white-space: normal; flex: 1 1 100%; max-width: 100%; justify-content: flex-start; text-align: left; height: auto; }
 body.nya-start .app:not(.touring):not(.lesson) #funfact { overflow-x: hidden; }
+/* #5340: på korta telefoner tog knappraden hela halva kortet, så att ingen faktatext syntes (390 × 664, delad länk). Finns "Nästa kort" viker "Nästa Visste du?" till helt läge. */
+@media (max-width: 760px) and (max-height: 760px) { #funfact.ff-s-half .ff-foot:has(#ff-next:not([hidden])) #ff-surprise { display: none; } }
 /* Dator: bildraden kortare vid start, så att texten och foten ryms utan att foten täcker sista raderna */
 @media (min-width: 761px) { body.nya-start .app:not(.touring):not(.lesson) #funfact .ff-pic.ff-pic { height: 80px; } }
 /* Liggande låg skärm: fotraden fäster inte över texten, kortet rullar som en helhet (#5340) */
