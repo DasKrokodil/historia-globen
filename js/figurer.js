@@ -295,7 +295,7 @@ export function createFigurer(app, { bara = null } = {}) {
   resa.className = 'link-btn';
   resa.textContent = ui('prova.figurer.play');
   const stillaInfo = document.createElement('span');
-  stillaInfo.className = 'prova-figur-info';
+  stillaInfo.className = 'prova-figur-info prova-figur-stilla'; // på telefon i nya sidan står det i figurens kort i stället (#5554)
   stillaInfo.textContent = ui('prova.figurer.stillKort');
   info.hidden = folj.hidden = resa.hidden = stillaInfo.hidden = true;
   // I nya sidan (raden utan eget provläge, .prova-tyst) är noten en rad som viks ut vid tryck, så att den inte tar plats överst (css: .prova-tyst .prova-figur-info)

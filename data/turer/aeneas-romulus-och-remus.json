@@ -118,6 +118,26 @@
         "lat": 41.89333,
         "lon": 12.48278
       },
+      "image": {
+        "file": "images/turer/vergilius-byst.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Byst av Vergilius, som skrev Aeneiden. Den står i en park i Neapel. Nutida foto (2010).",
+          "en": "Bust of Virgil, who wrote the Aeneid. It stands in a park in Naples. Modern photo (2010).",
+          "de": "Büste Vergils, der die Aeneis schrieb. Sie steht in einem Park in Neapel. Heutiges Foto (2010).",
+          "es": "Busto de Virgilio, que escribió la Eneida. Está en un parque de Nápoles. Foto actual (2010).",
+          "fr": "Buste de Virgile, auteur de l’Énéide. Il se trouve dans un parc à Naples. Photo actuelle (2010)."
+        },
+        "credit": "Foto: Armando Mancini, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-bild-person-vergilius"
+      },
       "sources": [
         "snl-aeneiden",
         "snl-romersk-mytologi",

@@ -110,6 +110,20 @@
         "events"
       ],
       "open": "ifa-unesco-2005",
+      "image": {
+        "file": "images/turer/shangostav.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Stav för Shango, åskans gud. Trä, från Oyoområdet i Nigeria, tidigt 1900-tal.",
+          "en": "Staff for Shango, the god of thunder. Wood, from the Oyo area of Nigeria, early 20th century.",
+          "de": "Stab für Shango, den Gott des Donners. Holz, aus der Gegend von Oyo in Nigeria, frühes 20. Jahrhundert.",
+          "es": "Bastón de Shango, el dios del trueno. Madera, de la zona de Oyo (Nigeria), principios del siglo XX.",
+          "fr": "Bâton de Shango, le dieu du tonnerre. Bois, région d’Oyo au Nigeria, début du XXe siècle."
+        },
+        "credit": "Foto: Cliff1066, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-shangostav"
+      },
       "sources": [
         "wp-yoruba-religion",
         "unesco-ifa-divination",

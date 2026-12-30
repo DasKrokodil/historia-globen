@@ -933,6 +933,257 @@
    "speaker": "Ramjit Tudu",
    "lang": "sat",
    "text": "ᱯᱩᱥᱤ"
+  },
+  {
+   "sprak": "malagasy",
+   "file": "audio/resa/mlg-ac46ae2cb7.mp3",
+   "source": "commons-ll-mlg-ac46ae2cb7",
+   "speaker": "Fynah28",
+   "lang": "mg",
+   "text": "Tontolo iainana"
+  },
+  {
+   "sprak": "malagasy",
+   "file": "audio/resa/mlg-6bac4a2840.mp3",
+   "source": "commons-ll-mlg-6bac4a2840",
+   "speaker": "Chirocca77",
+   "lang": "mg",
+   "text": "Gisèle Rabesahala"
+  },
+  {
+   "sprak": "maanyan",
+   "file": "audio/resa/mhy-95a2f42f94.mp3",
+   "source": "commons-ll-mhy-95a2f42f94",
+   "speaker": "Elvanyaf",
+   "lang": "mhy",
+   "text": "ranu mate"
+  },
+  {
+   "sprak": "maanyan",
+   "file": "audio/resa/mhy-47407da636.mp3",
+   "source": "commons-ll-mhy-47407da636",
+   "speaker": "Mike's Language Enthusiast",
+   "lang": "mhy",
+   "text": "tata wawei"
+  },
+  {
+   "sprak": "gwichin",
+   "file": "audio/resa/gwi-2e3e4c7937.mp3",
+   "source": "commons-wt-gwi-2e3e4c7937",
+   "speaker": "Allan (Wikitongues)",
+   "lang": "gwi"
+  },
+  {
+   "sprak": "tok-pisin",
+   "file": "audio/resa/tpi-8ca19d3e67.mp3",
+   "source": "commons-wt-tpi-8ca19d3e67",
+   "speaker": "Priscilla (Wikitongues)",
+   "lang": "tpi"
+  },
+  {
+   "sprak": "ainu",
+   "file": "audio/resa/ain-9041dcca8f.mp3",
+   "source": "commons-wt-ain-9041dcca8f",
+   "speaker": "Teruyo (Wikitongues)",
+   "lang": "ain"
+  },
+  {
+   "sprak": "khmer",
+   "file": "audio/resa/khm-db63490e08.mp3",
+   "source": "commons-ll-khm-db63490e08",
+   "speaker": "咽頭べさ",
+   "lang": "km",
+   "text": "កំប្រុក"
+  },
+  {
+   "sprak": "khmer",
+   "file": "audio/resa/khm-d71d1f6c78.mp3",
+   "source": "commons-ll-khm-d71d1f6c78",
+   "speaker": "Intobesa (咽頭べさ)",
+   "lang": "km",
+   "text": "ខ្ញែរសមុទ្រ"
+  },
+  {
+   "sprak": "malay",
+   "file": "audio/resa/msa-2fb3f0ed66.mp3",
+   "source": "commons-ll-msa-2fb3f0ed66",
+   "speaker": "Hakimi97",
+   "lang": "ms",
+   "text": "anak tumbuhan"
+  },
+  {
+   "sprak": "malay",
+   "file": "audio/resa/msa-d40d9d2e51.mp3",
+   "source": "commons-ll-msa-d40d9d2e51",
+   "speaker": "Selsi Aulia",
+   "lang": "ms",
+   "text": "agie tau"
+  },
+  {
+   "sprak": "hawaiian",
+   "file": "audio/resa/haw-bae2a00ec0.mp3",
+   "source": "commons-ll-haw-bae2a00ec0",
+   "speaker": "Rdgscratch is back",
+   "lang": "haw",
+   "text": "lāpaki"
+  },
+  {
+   "sprak": "hawaiian",
+   "file": "audio/resa/haw-cfadaa91ca.mp3",
+   "source": "commons-ll-haw-cfadaa91ca",
+   "speaker": "Noaius Paticus",
+   "lang": "haw",
+   "text": "ʻEwa"
+  },
+  {
+   "sprak": "rapanui",
+   "file": "audio/resa/rap-6472101ed6.mp3",
+   "source": "commons-ll-rap-6472101ed6",
+   "speaker": "Noaius Paticus",
+   "lang": "rap",
+   "text": "Hanga Roa"
+  },
+  {
+   "sprak": "maori",
+   "file": "audio/resa/mri-aefd627372.mp3",
+   "source": "commons-ll-mri-aefd627372",
+   "speaker": "Noaius Paticus",
+   "lang": "mi",
+   "text": "Te Whanganui-a-Tara"
+  },
+  {
+   "sprak": "maori",
+   "file": "audio/resa/mri-60cda68e1e.mp3",
+   "source": "commons-ll-mri-60cda68e1e",
+   "speaker": "Noaius Paticus",
+   "lang": "mi",
+   "text": "Paraparaumu"
+  },
+  {
+   "sprak": "greenlandic",
+   "file": "audio/resa/kal-dad7de4e71.mp3",
+   "source": "commons-wt-kal-dad7de4e71",
+   "speaker": "Mark (Wikitongues)",
+   "lang": "kl"
+  },
+  {
+   "sprak": "cape-verdean",
+   "file": "audio/resa/kea-bba8319369.mp3",
+   "source": "commons-ll-kea-bba8319369",
+   "speaker": "Rosa Pimenta Lima (Waldyrious)",
+   "lang": "kea",
+   "text": "país"
+  },
+  {
+   "sprak": "cape-verdean",
+   "file": "audio/resa/kea-e207320ec0.mp3",
+   "source": "commons-ll-kea-e207320ec0",
+   "speaker": "Rosa Lima (Carlos WMPT)",
+   "lang": "kea",
+   "text": "kaza"
+  },
+  {
+   "sprak": "sanskrit",
+   "file": "audio/resa/san-d1d9ce7de4.mp3",
+   "source": "commons-ll-san-d1d9ce7de4",
+   "speaker": "Thesaurabhsaha",
+   "lang": "sa",
+   "text": "दक्षिण शालमारा मानकाचरमण्डलम्"
+  },
+  {
+   "sprak": "sanskrit",
+   "file": "audio/resa/san-db354cd595.mp3",
+   "source": "commons-ll-san-db354cd595",
+   "speaker": "Intobesa (咽頭べさ)",
+   "lang": "sa",
+   "text": "परं तु"
+  },
+  {
+   "sprak": "hungarian",
+   "file": "audio/resa/hun-23a969fde0.mp3",
+   "source": "commons-ll-hun-23a969fde0",
+   "speaker": "Ewithu",
+   "lang": "hu",
+   "text": "kettőn áll a vásár"
+  },
+  {
+   "sprak": "hungarian",
+   "file": "audio/resa/hun-f2e35ba059.mp3",
+   "source": "commons-ll-hun-f2e35ba059",
+   "speaker": "Procrastineur49",
+   "lang": "hu",
+   "text": "almafa"
+  },
+  {
+   "sprak": "duala",
+   "file": "audio/resa/dua-b4a12d4b7a.mp3",
+   "source": "commons-ll-dua-b4a12d4b7a",
+   "speaker": "OlivierMoukodi",
+   "lang": "dua",
+   "text": "ndúm la eɓoló"
+  },
+  {
+   "sprak": "duala",
+   "file": "audio/resa/dua-e1caf9fa28.mp3",
+   "source": "commons-ll-dua-e1caf9fa28",
+   "speaker": "EbelleMarcel",
+   "lang": "dua",
+   "text": "Bele Bele"
+  },
+  {
+   "sprak": "chavacano",
+   "file": "audio/resa/cbk-5b63ef4558.mp3",
+   "source": "commons-ll-cbk-5b63ef4558",
+   "speaker": "Remy (Jesabel02)",
+   "lang": "cbk",
+   "text": "Por favor"
+  },
+  {
+   "sprak": "chavacano",
+   "file": "audio/resa/cbk-0f16bed76e.mp3",
+   "source": "commons-ll-cbk-0f16bed76e",
+   "speaker": "SecretpKeeper1 (SecretpKeeper)",
+   "lang": "cbk",
+   "text": "pescado"
+  },
+  {
+   "sprak": "greek",
+   "file": "audio/resa/ell-2e579ec31a.mp3",
+   "source": "commons-wt-ell-2e579ec31a",
+   "speaker": "Kostas (Wikitongues)",
+   "lang": "el"
+  },
+  {
+   "sprak": "paiwan",
+   "file": "audio/resa/pwn-f087a21c82.mp3",
+   "source": "commons-ll-pwn-f087a21c82",
+   "speaker": "Auljav",
+   "lang": "pwn",
+   "text": "nusi’a"
+  },
+  {
+   "sprak": "paiwan",
+   "file": "audio/resa/pwn-40f92f433a.mp3",
+   "source": "commons-ll-pwn-40f92f433a",
+   "speaker": "Ripunn",
+   "lang": "pwn",
+   "text": "cavilj"
+  },
+  {
+   "sprak": "nganasan",
+   "file": "audio/resa/nio-c0e02e73d9.mp3",
+   "source": "commons-ll-nio-c0e02e73d9",
+   "speaker": "Jackyja1ckyjacky",
+   "lang": "nio",
+   "text": "тәнә"
+  },
+  {
+   "sprak": "nganasan",
+   "file": "audio/resa/nio-f1d8d31dbb.mp3",
+   "source": "commons-ll-nio-f1d8d31dbb",
+   "speaker": "Jackyja1ckyjacky",
+   "lang": "nio",
+   "text": "тамну"
   }
  ]
 }

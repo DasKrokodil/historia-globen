@@ -132,6 +132,11 @@
           "tur": "aeneas-romulus-och-remus"
         },
         {
+          "id": "keltisk",
+          "namn": { "sv": "Keltisk mytologi", "en": "Celtic mythology", "de": "Keltische Mythologie", "es": "Mitología celta", "fr": "Mythologie celtique" },
+          "tur": "lugh-cu-chulainn-och-branwen"
+        },
+        {
           "id": "finsk",
           "namn": {
             "sv": "Finsk och karelsk mytologi",
@@ -244,7 +249,7 @@
       ],
       "lager": [],
       "farg": "#f4aac4",
-      "turer": ["hur-vet-vi-det-har", "det-har-har-du-hort", "historiebruk-1911-1938", "vad-vet-vi-egentligen"]
+      "turer": ["hur-vet-vi-det-har", "det-har-har-du-hort", "historiebruk-1911-1938", "vad-vet-vi-egentligen", "tatueringarnas-historia", "punktskriftens-historia"]
     },
     {
       "id": "uppfinn",

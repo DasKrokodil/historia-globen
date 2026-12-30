@@ -745,6 +745,17 @@ function placeCapitalHtml(list) {
     ${notes.map(n => `<p class="lineage-note"${langAttr(n)}>${esc(t(n))}</p>`).join('')}`;
 }
 
+/** Krigarfigurerna (js/figurer.js, KRIGARE): en typ, inte en verklig person (#4695). */
+const KRIGARTYPER = new Set(['viking', 'legionary', 'samurai', 'mamluk', 'jaguar-warrior', 'zulu-warrior', 'gurkha', 'janissary']);
+/** Vad figuren på klotet är, i kortet (#5554): visas bara på telefon i nya sidan, där raden under årtalet är borta (css, .detail-figur-not).
+ *  Utan egen bild säger figurbildens text redan att det är en illustration; porträtt är riktiga bilder. */
+function figurNot(e) {
+  if (!e.figure || e.figure === 'portrait') return '';
+  const rader = [e.image && ui('detail.figStill'), KRIGARTYPER.has(e.figure) && ui('prova.figurer.warrior', { names: ui(`prova.figurer.type.${e.figure}`) }),
+    e.figure === 'raised-thatched-shrine' && ui('prova.figurer.ise')].filter(Boolean); // Ise: källan beskriver dagens byggnad (#4981)
+  return rader.map(r => `<p class="detail-figur-not">${esc(r)}</p>`).join('');
+}
+
 /**
  * Märkningen av taggar i faktarutan (#555), till exempel "Framsteg". En liten ruta som fälls ut med förklaringen,
  * med Tab och Enter; texterna står i data/vyer.json (tags). Taggar utan texter visas inte.
@@ -2021,6 +2032,7 @@ export class Panel {
       <div class="meta meta-when">${esc(formatEventTime(e))}${evidence.marker('date')}${mark}${ago ? ` · <span class="meta-ago">${esc(ago)}</span>` : ''}</div>
       ${loading ? '' : `<button type="button" class="link-btn detail-source-row" data-source-row>${esc(String(ui('detail.aboutData')[srcs.length === 1 ? 0 : 1]).replace('{n}', srcs.length))} · ${esc(eventReviewText(e))}</button>`}
       <div class="meta meta-where"><span class="meta-place">${esc(placeLine(placeText))}</span>${evidence.marker('location')} · ${esc(t(CAT[e.category]?.name))}</div>
+      ${figurNot(e)}
       ${tagMarks(e, this.tags)}
       ${this.onShowPlace && !global ? `<button type="button" class="place-row" data-show-place aria-label="${esc(ui('detail.showPlaceLabel', { place: t(e.place) }))}"><span class="place-pin" aria-hidden="true"></span><span class="place-go">${esc(ui('detail.showPlace'))}</span></button>` : ''}
       ${turningJumpHtml(turning)}

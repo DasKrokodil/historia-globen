@@ -45,6 +45,9 @@ export const arNyaSidan = nyaSidan(sok);
 const aktiva = aktivaNamn(sok, PROVLAGE, [...(PROVLAGE || UPPFLYTTADE_I_PRODUKTION ? uppflyttade : []), ...(arNyaSidan ? ['amnen'] : [])]);
 const valda = new Set([...provaNamn(sok, PROVLAGE)].filter(n => n !== 'av')); // bara de man själv har skrivit i adressen märks på sidan
 
+// Uppflyttade områden hör till standardvyn: en gammal adress med ?prova=vasen ska inte ge banderollen "Provläge: vasen" (#5554)
+const markta = new Set([...valda].filter(n => !uppflyttade.includes(n)));
+
 export const isProva = namn => aktiva.has(namn);
 
 /** Frågesträngen utan ?prova= (för länkar som delas och för Stäng av). Utan påslaget provläge lämnas den orörd. */
@@ -64,10 +67,10 @@ const provNamn = n => { const t = ui(`prova.namn.${n}`); return t.startsWith('pr
 /** Raden "Provläge: <namn> · Stäng av" under årtalet, så att ett prov aldrig tas för standardvyn. Gör inget utan provläge. */
 export function visaProvMarkning(efter) {
   ankare = efter || null;
-  if (!valda.size || !efter) return;
+  if (!markta.size || !efter) return;
   const rad = skapaRad(efter);
   const text = document.createElement('span');
-  text.textContent = ui('prova.label', { name: [...valda].map(provNamn).join(', ') });
+  text.textContent = ui('prova.label', { name: [...markta].map(provNamn).join(', ') });
   const av = document.createElement('button');
   av.type = 'button';
   av.className = 'link-btn prova-off';
@@ -79,7 +82,7 @@ export function visaProvMarkning(efter) {
 function skapaRad(efter) {
   const rad = document.createElement('p');
   rad.id = 'prova-note';
-  rad.className = valda.size ? 'prova-note' : 'prova-note prova-tyst'; // utan eget provläge ingen streckad ruta (nya sidan, #5127)
+  rad.className = markta.size ? 'prova-note' : 'prova-note prova-tyst'; // utan eget provläge ingen streckad ruta (nya sidan, #5127)
   efter.after(rad);
   return rad;
 }

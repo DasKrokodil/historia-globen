@@ -160,7 +160,7 @@ export async function createVasen(app) {
   const kallor = b => `<p class="prova-myt-kallor">${esc(ui('detail.source'))} ${b.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ')}</p>`;
   const granskad = b => { const rv = REVIEW[b.review] ?? REVIEW.draft; return `<p><span class="review-badge ${rv.cls}">${esc(reviewLabel(b.review, 'Texten'))}</span></p>`; };
   /** Mytologin i korthet (#5485): öppen från start, går att fälla ihop. Styckena skiljs åt med tom rad i datan. */
-  const korthet = i => `<details class="prova-vasen-korthet" data-korthet="${esc(i.id)}" open><summary><h4>${esc(u(`brief.${i.id}`))}</h4></summary>${t(i.text).split('\n\n').map(s => `<p>${esc(s)}</p>`).join('')}<h5>${esc(u('known'))}</h5><p>${esc(t(i.known))}</p>${kallor(i)}${granskad(i)}</details>`;
+  const korthet = i => `<details class="prova-vasen-korthet" data-korthet="${esc(i.id)}" open><summary><h4>${esc(u(`brief.${i.id}`))}</h4></summary>${bokbild(i.picture)}${t(i.text).split('\n\n').map(s => `<p>${esc(s)}</p>`).join('')}<h5>${esc(u('known'))}</h5><p>${esc(t(i.known))}</p>${kallor(i)}${granskad(i)}</details>`;
   function lista() {
     oppet = null;
     const rad = ({ b }) => `<li><button type="button" data-id="${esc(b.id)}"><b>${esc(t(b.name))}</b><small>${esc(t(b.place))}</small></button></li>`;
@@ -173,7 +173,7 @@ export async function createVasen(app) {
   const bokbild = p => (p ? `<figure class="prova-vasen-bok"><img src="${esc(p.file)}" width="${p.width}" height="${p.height}" alt="${esc(t(p.caption))}" loading="lazy"><figcaption>${esc(t(p.caption))} <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.credit)}</a>, ${esc(p.license)}</figcaption></figure>` : '');
   function kort({ b }) {
     oppet = b.id;
-    visa(`${huvud(true, b.group === 'myt')}<article class="prova-myt-text"><div class="prova-vasen-bild" data-bild></div><p class="prova-myt-tid">${esc(t(b.place))}</p><h3 tabindex="-1">${esc(t(b.name))}</h3>
+    visa(`${huvud(true, b.group === 'myt')}<article class="prova-myt-text"><div class="prova-vasen-bild" data-bild></div><p class="prova-myt-tid">${esc(t(b.place))}</p><h3 tabindex="-1">${esc(t(b.name))}</h3><p class="detail-figur-not">${esc(ui('detail.figStill'))}</p>
       <h4>${esc(u('tale'))}</h4><p>${esc(t(b.tale))}</p><h4>${esc(u('origin'))}</h4><p>${esc(t(b.origin))}</p>${b.note ? `<p><em>${esc(t(b.note))}</em></p>` : ''}${bokbild(b.picture)}
       ${kallor(b)}
       ${granskad(b)}${turen()?.ids.has(b.id) ? '' : `<button type="button" data-glob>${esc(u('show'))}</button>`}</article>`);
@@ -192,7 +192,7 @@ export async function createVasen(app) {
   const valj = app.focusMenu.onPick;
   app.focusMenu.onPick = key => (key.startsWith('vasen:') ? kort(poster.find(p => `vasen:${p.b.id}` === key)) : valj(key));
   app.surfaces.register('prova-vasen', 'dialog', () => dialog.close(), { isOpen: () => dialog.open, modal: true });
-  knapp = Object.assign(document.createElement('button'), { type: 'button', className: 'link-btn prova-off', textContent: u('open'), onclick: lista });
+  knapp = Object.assign(document.createElement('button'), { type: 'button', id: 'vasen-lista-knapp', className: 'link-btn prova-off', textContent: u('open'), onclick: lista });
   knapp.hidden = !(folk.pa() || myter.pa());
   provaRad()?.append(knapp);
   globe.invalidate();

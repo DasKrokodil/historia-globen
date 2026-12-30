@@ -1254,6 +1254,16 @@ I texter som besökaren ser heter kortet *Visste du?-kort* (inte *fun fact*); K�
 | förslavade människor (inte "slavar") | enslaved people | versklavte Menschen | personas esclavizadas | personnes réduites en esclavage |
 | Windward Coast | the Windward Coast | die Windward Coast | la Costa de Barlovento | la Côte au Vent (Windward Coast) |
 
+## Punktskrift (#5560, 2026-12-30)
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| punktskrift, blindskrift (Brailles system) | braille | Brailleschrift | el braille | le braille |
+| punktskrift (andra system med upphöjda punkter) | dot script | Punktschrift | escritura de puntos | écriture en points |
+| upphöjda bokstäver, upphöjda punkter | raised letters, raised dots | erhabene Buchstaben, erhabene Punkte | letras en relieve, puntos en relieve | lettres en relief, points saillants |
+| blinda (människor, elever) | blind people, blind pupils | blinde Menschen, blinde Schüler | personas ciegas, alumnos ciegos | les aveugles, élèves aveugles |
+| Marrakechfördraget | the Marrakesh Treaty | der Vertrag von Marrakesch | el Tratado de Marrakech | le traité de Marrakech |
+
 ## Ämne (#5055, provläget ?prova=amnen)
 
 **Ändrat 2026-12-29 (#5350 f, DasKrokodils ja):** gränssnittet har ett enda ord, "ämne", också för de 22 handplockade temana i `data/teman.json` (Sök, Meny, kort, Hjälp, Kom igång). I koden och datan heter de fortfarande teman (`theme.*`, `data/teman.json`); bara de synliga orden ändrades, inte strukturen. Svenskans "ämne" betyder alltså både en grupp av kategorier (data/amnen.json) och ett handplockat tema; på de andra språken gäller samma ord (engelska subject, tyska Bereich, spanska ámbito, franska domaine).

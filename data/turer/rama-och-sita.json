@@ -119,6 +119,32 @@
         "lat": 26.79917,
         "lon": 82.20444
       },
+      "image": {
+        "file": "images/turer/rama-i-skogen-bundi.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Rama, hans bror Lakshmana och Hanuman i skogen. Del av en målning från Bundi i Indien, omkring 1680 eller tidigt 1700-tal.",
+          "en": "Rama, his brother Lakshmana and Hanuman in the forest. Part of a painting from Bundi, India, about 1680 or early 18th century.",
+          "de": "Rama, sein Bruder Lakshmana und Hanuman im Wald. Teil eines Gemäldes aus Bundi in Indien, um 1680 oder frühes 18. Jahrhundert.",
+          "es": "Rama, su hermano Lakshmana y Hanuman en el bosque. Parte de una pintura de Bundi (India), hacia 1680 o principios del siglo XVIII.",
+          "fr": "Rama, son frère Lakshmana et Hanuman dans la forêt. Partie d’une peinture de Bundi, en Inde, vers 1680 ou début du XVIIIe siècle."
+        },
+        "credit": {
+          "sv": "Okänd konstnär, Bundi, Wikimedia Commons",
+          "en": "Unknown artist, Bundi, Wikimedia Commons",
+          "de": "Unbekannter Künstler, Bundi, Wikimedia Commons",
+          "es": "Artista desconocido, Bundi, Wikimedia Commons",
+          "fr": "Artiste inconnu, Bundi, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-rama-bundi"
+      },
       "sources": [
         "snl-hinduisme",
         "snl-rama",
