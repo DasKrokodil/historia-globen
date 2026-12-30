@@ -100,6 +100,11 @@
           "id": "hawaiisk",
           "namn": { "sv": "Hawaiisk mytologi", "en": "Hawaiian mythology", "de": "Hawaiianische Mythologie", "es": "Mitología hawaiana", "fr": "Mythologie hawaïenne" },
           "tur": "pele-hiiaka-och-maui"
+        },
+        {
+          "id": "japansk",
+          "namn": { "sv": "Japansk mytologi", "en": "Japanese mythology", "de": "Japanische Mythologie", "es": "Mitología japonesa", "fr": "Mythologie japonaise" },
+          "tur": "amaterasu-och-japans-gudar"
         }
       ]
     },
