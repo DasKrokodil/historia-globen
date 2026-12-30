@@ -18780,6 +18780,9 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const hop = await tp.evaluate(() => { const r = document.getElementById('places-here'), t = document.getElementById('places-here-toggle'); return { text: r.innerText.trim(), exp: t.getAttribute('aria-expanded'), listan: document.getElementById('places-here-list').hidden, group: r.getAttribute('role'), named: r.getAttribute('aria-labelledby'), lagrat: Object.keys(localStorage).filter(k => /places|platsrad|lander/i.test(k)) }; });
       if (!/^Länder och landskap här \(\d+\)/.test(hop.text) || hop.exp !== 'false' || !hop.listan || /Följ/.test(hop.text)) throw new Error(`raden ska vara hopfälld: ${JSON.stringify(hop)}`);
       if (hop.group !== 'group' || hop.named !== 'places-here-toggle' || hop.lagrat.length) throw new Error(`gruppen eller lagrat läge: ${JSON.stringify(hop)}`);
+      // #5447 punkt 5: knappens bakgrund är minst 80 % täckande, så att texten håller 4,5:1 också över en vit flaggyta
+      const alfa = await tp.evaluate(() => { const c = getComputedStyle(document.getElementById('places-here-toggle')).backgroundColor, m = c.match(/\/\s*([\d.]+)\)|rgba\([^)]*,\s*([\d.]+)\)/); return { c, a: m ? Number(m[1] ?? m[2]) : 1 }; });
+      if (alfa.a < 0.8) throw new Error(`knappens bakgrund är för genomskinlig för 4,5:1: ${alfa.c}`);
       // Ett drag över raden gör inget: vyn och året står kvar
       const lage0 = await tp.evaluate(() => location.hash);
       await tp.locator('#places-here-toggle').dispatchEvent('click');
@@ -30367,6 +30370,15 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         await tp.keyboard.press('Escape');
         await tp.waitForFunction(() => !document.querySelector('dialog.bildvisare'), null, { timeout: T.step });
         if (!(await tp.isVisible(`#detail[data-event-id="${id}"]`))) throw new Error(`${id}: Escape stängde kortet i stället för bara bilden`);
+        // #5447 punkt 7: förstoringsikonen syns i bildens nedre hörn, har 44 px träffyta och öppnar samma stora bild
+        await tp.locator('#detail .fig-zoom > span').scrollIntoViewIfNeeded();
+        const z = await tp.evaluate(() => { const s = document.querySelector('#detail .fig-zoom > span'), r = s.getBoundingClientRect(), i = document.querySelector('#detail .detail-fig img').getBoundingClientRect(); return { n: document.querySelectorAll('#detail .fig-zoom').length, w: r.width, h: r.height, dolt: s.parentElement.getAttribute('aria-hidden'), title: s.title, inne: r.right <= i.right + 1 && r.bottom <= i.bottom + 1 && r.top >= i.top - 1 }; });
+        if (z.n !== 1 || z.w < 44 || z.h < 44 || z.dolt !== 'true' || !/stor/.test(z.title) || !z.inne) throw new Error(`${id}: förstoringsikonen: ${JSON.stringify(z)}`);
+        const zb = await tp.locator('#detail .fig-zoom > span').boundingBox();
+        if (smal) await tp.touchscreen.tap(zb.x + zb.width / 2, zb.y + zb.height / 2); else await tp.locator('#detail .fig-zoom > span').click();
+        await tp.waitForSelector('dialog.bildvisare[open]', { timeout: T.step });
+        await tp.keyboard.press('Escape');
+        await tp.waitForFunction(() => !document.querySelector('dialog.bildvisare'), null, { timeout: T.step });
       }
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await stangSida(tctx); }
