@@ -97,6 +97,11 @@
           "tur": "rama-och-sita"
         },
         {
+          "id": "hawaiisk",
+          "namn": { "sv": "Hawaiisk mytologi", "en": "Hawaiian mythology", "de": "Hawaiianische Mythologie", "es": "Mitología hawaiana", "fr": "Mythologie hawaïenne" },
+          "tur": "pele-hiiaka-och-maui"
+        },
+        {
           "id": "mesopotamisk",
           "namn": { "sv": "Mesopotamisk mytologi", "en": "Mesopotamian mythology", "de": "Mesopotamische Mythologie", "es": "Mitología mesopotámica", "fr": "Mythologie mésopotamienne" },
           "tur": "gilgamesh-inanna-och-marduk"
