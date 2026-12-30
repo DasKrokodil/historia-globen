@@ -7088,6 +7088,8 @@ body.nya-start .app:not(.touring):not(.lesson) #funfact.ff-s-half .ff-foot .revi
 /* #5340: statusmärket fick bredd 0 och "Nästa Visste du?: …" stack ut ur kortet. Märket bryts aldrig, "Nästa …" får egen rad och bryter text. */
 body.nya-start .app:not(.touring):not(.lesson) #funfact .ff-foot #ff-surprise { white-space: normal; flex: 1 1 100%; max-width: 100%; justify-content: flex-start; text-align: left; height: auto; }
 body.nya-start .app:not(.touring):not(.lesson) #funfact { overflow-x: hidden; }
+/* #5340: på korta telefoner tog knappraden hela halva kortet, så att ingen faktatext syntes (390 × 664, delad länk). Finns "Nästa kort" viker "Nästa Visste du?" till helt läge. */
+@media (max-width: 760px) and (max-height: 760px) { #funfact.ff-s-half .ff-foot:has(#ff-next:not([hidden])) #ff-surprise { display: none; } }
 /* Dator: bildraden kortare vid start, så att texten och foten ryms utan att foten täcker sista raderna */
 @media (min-width: 761px) { body.nya-start .app:not(.touring):not(.lesson) #funfact .ff-pic.ff-pic { height: 80px; } }
 /* Liggande låg skärm: fotraden fäster inte över texten, kortet rullar som en helhet (#5340) */
@@ -7299,6 +7301,8 @@ body.prova-amnen .split-btn > #btn-panel { border-radius: 999px; }
 }
 
 /* UX-granskningen 2026-12-28 (#5283): Fortsätt i pausraden var 99 × 26 px; minst 44 px att trycka på i smal skärm. Nedräkningen får radbrytas i stället för att klippas. */
+/* Liggande telefon är bredare än 760 px men trycks med fingret: 44 px även där (#5283) */
+@media (pointer: coarse) and (max-height: 500px) { .pause-note .pause-go { min-height: 44px; padding-inline: 16px; } }
 @media (max-width: 760px) {
   .pause-note .pause-go { min-height: 44px; padding-inline: 16px; }
   .pause-countdown { white-space: normal; }
@@ -7484,3 +7488,8 @@ dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object
 .bildvisare-text { padding: 10px 16px 14px; font: 400 var(--fs-2, 14px)/1.45 var(--f-body); color: var(--parchment-dim, var(--parchment)); }
 .bildvisare-text p { margin: 0 0 6px; }
 .bildvisare-text a { color: var(--parchment); text-decoration: underline; }
+
+/* #5342: raden med århundradet och noten om figurerna ligger ofta över land (inzoomat klot, Platt karta). En natt-platta ger minst 4,5:1. */
+.app:not(.touring):not(.focusing):not(.duk) .masthead :is(.segment-note:not(:empty), .prova-note.prova-tyst .prova-figur-info:not([hidden])) {
+  width: fit-content; border-radius: 4px; background: color-mix(in srgb, var(--night) 80%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--night) 80%, transparent); /* skuggan breddar plattan utan att flytta något */
+}
