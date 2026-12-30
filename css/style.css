@@ -1852,6 +1852,10 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
    som öppnar bilden stor med ett tryck. Bildtexten flyttas under texten. */
 .tour-figure.is-compact img { max-height: 84px; }
 .tour-text + .tour-figure-cap { margin-top: 12px; }
+/* Raden som märker turstegets 3D-figur som tolkning (#5485, js/vasen.js). I Platt vy finns ingen figur, så ingen rad. */
+.tour-figurnot { margin: 4px 0 0; font-size: var(--fs-2); opacity: 0.85; }
+.tour-figurnot[hidden], .app:has(#flat-view:not([hidden])) .tour-figurnot, .app.duk .tour-figurnot { display: none; }
+.tour-figurnot .link-btn { font-size: inherit; min-height: 24px; }
 .tour-headrow { display: flex; align-items: flex-start; gap: 10px; }
 .tour-headrow .tour-title { flex: 1 1 auto; min-width: 0; }
 .tour-title:focus { outline: none; } /* rubriken tar emot fokus när slutkortet öppnas (så att den läses upp), men den är ingen knapp: ingen ram */
@@ -1974,7 +1978,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
      ovanför det, så att Nästa går att nå utan att först stänga faktarutan. Kortet är 104 px högt (--tour-reading-h) och står som förut 136 eller 196 px från botten (--tour-card-b) och växer tillbaka när rutan stängs. */
   .app.touring { --tour-reading-h: 104px; --tour-card-b: 136px; }
   .app.touring:has(.pause-note:not([hidden])) { --tour-card-b: 196px; }
-  .app.touring:has(#detail:not([hidden])) .tour-card :is(.tour-name, .tour-chapter, .tour-headrow, .tour-status, .tour-figure, .tour-text, .tour-figure-cap, .tour-question, .tour-task, .tour-links, .tour-lesson-end, .tour-endcard, .tour-more, .tour-foot) { display: none; }
+  .app.touring:has(#detail:not([hidden])) .tour-card :is(.tour-name, .tour-chapter, .tour-headrow, .tour-status, .tour-figure, .tour-figurnot, .tour-text, .tour-figure-cap, .tour-question, .tour-task, .tour-links, .tour-lesson-end, .tour-endcard, .tour-more, .tour-foot) { display: none; }
   .app.touring:has(#detail:not([hidden])) #detail { bottom: calc(var(--tour-card-b) + var(--tour-reading-h) + 8px); }
   .app.touring:has(#detail:not([hidden])) #detail:not([data-sheet="full"]):not(.sheet-dragging) { max-height: min(40dvh, calc(100dvh - var(--tour-card-b) - var(--tour-reading-h) - 8px - 190px)); }
   .app.touring:has(#detail:not([hidden])) #detail[data-sheet="full"], .app.touring:has(#detail:not([hidden])) #detail.sheet-dragging { max-height: calc(100dvh - var(--tour-card-b) - var(--tour-reading-h) - 8px - 72px - env(safe-area-inset-top, 0px)); }
@@ -7397,6 +7401,12 @@ html.nya-skal-utan-ar body:not(.prova-amnen) :is(#year-big, #year-era) { visibil
 /* Kort telefon (#5507): med ett halvt utfällt Visste du?-kort lyftes ämnesraden upp i Spela-raden. Då visas bara pillret, utan de två raderna under (som i liggande läge, #5235). */
 @media (max-width: 760px) and (min-height: 481px) and (max-height: 740px) {
   body.prova-amnen:has(#amnen-spela:not([hidden])):has(#funfact:not([hidden]):not(.ff-s-closed)) .amne-rad :is(.amne-beskr, .amne-status) { display: none; }
+}
+/* Ett valt ämne fäller ner kortet på en kort telefon (#5507, js/ui/funfact.js). Handtaget med rubriken får sin hela höjd (ämnesvyns höjdgräns för
+   kortet gav 44 px av 68 vid 550 px höjd, så att rubriken kapades), och på de allra kortaste skärmarna är bara pillret kvar över det. */
+@media (max-width: 760px) { body.prova-amnen #funfact.ff-s-closed { max-height: none; } }
+@media (max-width: 760px) and (min-height: 481px) and (max-height: 580px) {
+  body.prova-amnen:has(#amnen-spela:not([hidden])) .amne-rad :is(.amne-beskr, .amne-status) { display: none; }
 }
 
 /* Hoppa över-länk (#5346): syns först när den får fokus, och går till globen */
