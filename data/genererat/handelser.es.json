@@ -2448,6 +2448,7 @@
 "caravaggio-malar-pa-malta-1608":{"place":{"es":"Concatedral de San Juan, La Valeta, Malta"},"title":{"es":"Caravaggio pinta en Malta"}},
 "manoelteatern-oppnar-1732":{"place":{"es":"La Valeta, Malta"},"title":{"es":"Se inaugura el Teatro Manoel en La Valeta"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "haxprocesserna-i-vardo-1662":{"place":{"es":"Fortaleza de Vardøhus, Vardø, Finnmark, Noruega"},"title":{"es":"Los juicios por brujería de Vardø"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"montevideo-grundas-1726":{"place":{"es":"Montevideo, Uruguay"},"title":{"es":"Fundación de Montevideo"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "grundlagen-i-cadiz":{"place":{"es":"Cádiz, España"},"title":{"es":"La Constitución de Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"es":"Lima"},"title":{"es":"Se proclama la independencia del Perú"}},
 "forsta-opiumkriget":{"place":{"es":"La costa de China desde el río de las Perlas hasta el Yangtze (comenzó en Kowloon, en el actual Hong Kong)"},"title":{"es":"La primera guerra del Opio"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -3158,6 +3159,10 @@
 "struves-meridianbage-1816":{"place":{"es":"Antiguo Observatorio, Tartu, Estonia"},"title":{"es":"Struve mide la Tierra desde Tartu"}},
 "eth-i-zurich-oppnar-1855":{"place":{"es":"Zúrich, Suiza"},"title":{"es":"Abre la escuela politécnica de Zúrich"}},
 "freden-i-amiens-1802":{"place":{"es":"Amiens, Francia"},"title":{"es":"La paz de Amiens"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"gula-febern-i-memphis-1878":{"place":{"es":"Memphis, Tennessee, EE. UU."},"title":{"es":"La fiebre amarilla vacía Memphis"}},
+"salt-lake-city-grundas-1847":{"place":{"es":"Salt Lake City, Utah, EE. UU."},"title":{"es":"Los mormones llegan al valle del Lago Salado"}},
+"new-harmony-owens-samhalle-1825":{"place":{"es":"New Harmony, Indiana, EE. UU."},"title":{"es":"Robert Owen ensaya una sociedad de iguales"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"teatro-solis-invigs-1856":{"place":{"es":"Teatro Solís, Montevideo, Uruguay"},"title":{"es":"Se inaugura el Teatro Solís de Montevideo"}},
 "white-australia-politiken":{"place":{"es":"Toda Australia (legislación de inmigración)"},"title":{"es":"La política de la Australia Blanca: ley de 1901, desmantelada hacia 1973"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-far-rostratt-1902":{"place":{"es":"Toda Australia (ley federal)"},"title":{"es":"Las australianas logran el voto, pero los aborígenes quedan excluidos"}},
 "kiruna-grundas-1900":{"place":{"es":"Kiruna, Suecia"},"title":{"es":"Se funda Kiruna"},"note":{"title":{"es":"Sobre la fecha"}}},
@@ -3703,6 +3708,8 @@
 "forsta-spelen-for-dova-paris-1924":{"place":{"es":"París, Francia"},"title":{"es":"Los primeros juegos internacionales para personas sordas"}},
 "sohn-kee-chung-vinner-maraton-1936":{"place":{"es":"Estadio Olímpico, Berlín, Alemania"},"title":{"es":"El coreano Sohn Kee-chung gana el maratón olímpico por Japón"}},
 "dada-fods-i-zurich-1916":{"place":{"es":"Cabaret Voltaire, Spiegelgasse 1, Zúrich, Suiza"},"title":{"es":"El dadá nace en una taberna de Zúrich"}},
+"aprattegangen-i-dayton-1925":{"place":{"es":"Juzgado de Dayton, Tennessee, EE. UU."},"title":{"es":"El «juicio del mono» en Dayton"}},
+"forsta-indianapolis-500-1911":{"place":{"es":"Indianapolis Motor Speedway, Speedway, Indiana, EE. UU."},"title":{"es":"Las primeras 500 Millas de Indianápolis"}},
 "kvinnor-rostar-1946":{"place":{"es":"Todo Japón (elecciones a la Dieta en todo el país)"},"title":{"es":"Las japonesas votan por primera vez"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "japans-konstitution-1947":{"place":{"es":"Todo Japón (la constitución rige en todo el país)"},"title":{"es":"Entra en vigor la nueva constitución de Japón"}},
 "snowy-mountains-scheme-bors":{"place":{"es":"Adaminaby, Nueva Gales del Sur (obras en las Snowy Mountains)"},"title":{"es":"Comienza el Snowy Mountains Scheme"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -4748,5 +4755,6 @@
 "donbas-arena-oppnar-2009":{"place":{"es":"Donetsk, Ucrania"},"title":{"es":"Se inaugura el Donbass Arena de Donetsk"}},
 "kanoterna-samlas-pa-rarotonga-1992":{"place":{"es":"Laguna de Muri, Rarotonga, islas Cook"},"title":{"es":"Las canoas del Pacífico se reúnen en Rarotonga"}},
 "ramsi-kommer-till-salomonoarna-2003":{"place":{"es":"Honiara, islas Salomón"},"title":{"es":"Los países vecinos ayudan a las islas Salomón a lograr la paz"}},
-"stillahavsspelen-i-honiara-2023":{"place":{"es":"Honiara, islas Salomón"},"title":{"es":"Los Juegos del Pacífico en Honiara"}}
+"stillahavsspelen-i-honiara-2023":{"place":{"es":"Honiara, islas Salomón"},"title":{"es":"Los Juegos del Pacífico en Honiara"}},
+"vinter-os-i-salt-lake-city-2002":{"place":{"es":"Salt Lake City, Utah, EE. UU. (marcador en el Rice–Eccles Stadium)"},"title":{"es":"Los Juegos Olímpicos de Invierno en Salt Lake City"}}
 }}

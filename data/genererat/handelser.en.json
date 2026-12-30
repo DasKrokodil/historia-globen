@@ -2448,6 +2448,7 @@
 "caravaggio-malar-pa-malta-1608":{"place":{"en":"St John’s Co-Cathedral, Valletta, Malta"},"title":{"en":"Caravaggio paints in Malta"}},
 "manoelteatern-oppnar-1732":{"place":{"en":"Valletta, Malta"},"title":{"en":"The Manoel Theatre opens in Valletta"},"note":{"title":{"en":"The sources differ"}}},
 "haxprocesserna-i-vardo-1662":{"place":{"en":"Vardøhus Fortress, Vardø, Finnmark, Norway"},"title":{"en":"The witch trials in Vardø"},"note":{"title":{"en":"The sources differ"}}},
+"montevideo-grundas-1726":{"place":{"en":"Montevideo, Uruguay"},"title":{"en":"Montevideo is founded"},"note":{"title":{"en":"The sources differ"}}},
 "grundlagen-i-cadiz":{"place":{"en":"Cádiz, Spain"},"title":{"en":"The Constitution of Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"en":"Lima"},"title":{"en":"Peru’s independence is proclaimed"}},
 "forsta-opiumkriget":{"place":{"en":"China’s coast from the Pearl River to the Yangtze (began at Kowloon, in present-day Hong Kong)"},"title":{"en":"First Opium War"},"note":{"title":{"en":"The sources differ"}}},
@@ -3158,6 +3159,10 @@
 "struves-meridianbage-1816":{"place":{"en":"Old Observatory, Tartu, Estonia"},"title":{"en":"Struve measures the Earth from Tartu"}},
 "eth-i-zurich-oppnar-1855":{"place":{"en":"Zurich, Switzerland"},"title":{"en":"The polytechnic in Zurich opens"}},
 "freden-i-amiens-1802":{"place":{"en":"Amiens, France"},"title":{"en":"The Peace of Amiens"},"note":{"title":{"en":"The sources differ"}}},
+"gula-febern-i-memphis-1878":{"place":{"en":"Memphis, Tennessee, USA"},"title":{"en":"Yellow fever empties Memphis"}},
+"salt-lake-city-grundas-1847":{"place":{"en":"Salt Lake City, Utah, USA"},"title":{"en":"The Mormons reach the Salt Lake Valley"}},
+"new-harmony-owens-samhalle-1825":{"place":{"en":"New Harmony, Indiana, USA"},"title":{"en":"Robert Owen tries out a society of equals"},"note":{"title":{"en":"The sources differ"}}},
+"teatro-solis-invigs-1856":{"place":{"en":"Teatro Solís, Montevideo, Uruguay"},"title":{"en":"The Teatro Solís opens in Montevideo"}},
 "white-australia-politiken":{"place":{"en":"All of Australia (immigration law)"},"title":{"en":"The White Australia policy: law in 1901, dismantled by 1973"},"note":{"title":{"en":"The sources differ"}}},
 "kvinnor-far-rostratt-1902":{"place":{"en":"All of Australia (federal law)"},"title":{"en":"Australian women win the vote, but Aboriginal people are excluded"}},
 "kiruna-grundas-1900":{"place":{"en":"Kiruna, Sweden"},"title":{"en":"Kiruna is founded"},"note":{"title":{"en":"About the date"}}},
@@ -3703,6 +3708,8 @@
 "forsta-spelen-for-dova-paris-1924":{"place":{"en":"Paris, France"},"title":{"en":"The first international games for deaf athletes"}},
 "sohn-kee-chung-vinner-maraton-1936":{"place":{"en":"Olympiastadion, Berlin, Germany"},"title":{"en":"The Korean Sohn Kee-chung wins the Olympic marathon for Japan"}},
 "dada-fods-i-zurich-1916":{"place":{"en":"Cabaret Voltaire, Spiegelgasse 1, Zurich, Switzerland"},"title":{"en":"Dada is born in a Zurich tavern"}},
+"aprattegangen-i-dayton-1925":{"place":{"en":"Rhea County Courthouse, Dayton, Tennessee, USA"},"title":{"en":"The “Monkey Trial” in Dayton"}},
+"forsta-indianapolis-500-1911":{"place":{"en":"Indianapolis Motor Speedway, Speedway, Indiana, USA"},"title":{"en":"The first Indianapolis 500"}},
 "kvinnor-rostar-1946":{"place":{"en":"All of Japan (a nationwide Diet election)"},"title":{"en":"Japanese women vote for the first time"},"note":{"title":{"en":"The sources differ"}}},
 "japans-konstitution-1947":{"place":{"en":"All of Japan (the constitution applies to the whole country)"},"title":{"en":"Japan’s new constitution takes effect"}},
 "snowy-mountains-scheme-bors":{"place":{"en":"Adaminaby, New South Wales (works in the Snowy Mountains)"},"title":{"en":"The Snowy Mountains Scheme gets under way"},"note":{"title":{"en":"The sources differ"}}},
@@ -4748,5 +4755,6 @@
 "donbas-arena-oppnar-2009":{"place":{"en":"Donetsk, Ukraine"},"title":{"en":"The Donbas Arena opens in Donetsk"}},
 "kanoterna-samlas-pa-rarotonga-1992":{"place":{"en":"Muri Lagoon, Rarotonga, Cook Islands"},"title":{"en":"The canoes of the Pacific gather at Rarotonga"}},
 "ramsi-kommer-till-salomonoarna-2003":{"place":{"en":"Honiara, Solomon Islands"},"title":{"en":"Neighbours help the Solomon Islands to peace"}},
-"stillahavsspelen-i-honiara-2023":{"place":{"en":"Honiara, Solomon Islands"},"title":{"en":"The Pacific Games in Honiara"}}
+"stillahavsspelen-i-honiara-2023":{"place":{"en":"Honiara, Solomon Islands"},"title":{"en":"The Pacific Games in Honiara"}},
+"vinter-os-i-salt-lake-city-2002":{"place":{"en":"Salt Lake City, Utah, USA (marker at Rice–Eccles Stadium)"},"title":{"en":"The Winter Olympics in Salt Lake City"}}
 }}
