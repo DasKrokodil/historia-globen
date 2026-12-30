@@ -144,6 +144,7 @@
     },
     {
       "id": "hammaren-smids",
+      "figur": "tor",
       "at": 950,
       "camera": {
         "lat": 54.89896,
@@ -214,6 +215,7 @@
     },
     {
       "id": "trymskvadet",
+      "figur": "tor",
       "at": 1270,
       "camera": {
         "lat": 65,
@@ -284,6 +286,7 @@
     },
     {
       "id": "altuna",
+      "figur": "tor",
       "at": 1075,
       "camera": {
         "lat": 59.81937,
@@ -348,6 +351,7 @@
     },
     {
       "id": "kvinneby",
+      "figur": "tor",
       "at": 1090,
       "camera": {
         "lat": 56.50917,
@@ -410,6 +414,7 @@
     },
     {
       "id": "uppsala",
+      "figur": "tor",
       "at": 1075,
       "camera": {
         "lat": 59.897,
@@ -562,6 +567,7 @@
     },
     {
       "id": "andreas",
+      "figur": "tor",
       "at": 940,
       "camera": {
         "lat": 54.367,

@@ -1092,6 +1092,8 @@ export class TourPlayer {
       if (!this.tour || this.card.hidden || !narrow.matches) return globe.setViewLift(0);
       const top = document.querySelector('.top-actions')?.getBoundingClientRect().bottom ?? 0;
       const cardTop = this.card.getBoundingClientRect().top;
+      // Steg med 3D-figur (#5485): platsen, där figuren står, läggs strax ovanför kortet, så att figuren ryms mellan raden överst och kortet. Övriga steg: #5565
+      if (this.step?.figur && !this.ending) return globe.setViewLift(globe.frontY() - (cardTop - 16));
       globe.setViewLift(Math.max(0, globe.centerY() - (top + cardTop) / 2));
     });
   }

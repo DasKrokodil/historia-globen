@@ -61,3 +61,20 @@ test('mytologierna i korthet: fem språk, lagom långa, källor, rubrik och varj
     assert.ok(i.sources.length > 1 && i.sources.every(s => s.title && /^https:\/\//.test(s.url)), i.id);
   }
 });
+
+test('figurer i turerna (#5485): ett väsen i gruppen myt, på ett steg med en markör, i turerna om Herakles och Tor', () => {
+  const myt = new Map(beings.filter(b => b.group === 'myt').map(b => [b.id, b]));
+  const hittade = new Map();
+  for (const fil of readdirSync(new URL('../data/turer', import.meta.url)).filter(f => f.endsWith('.json') && f !== 'index.json')) {
+    for (const s of JSON.parse(las(`data/turer/${fil}`)).steps ?? []) {
+      if (s.figur === undefined) continue;
+      assert.ok(myt.has(s.figur), `${fil} ${s.id}: ${s.figur}`);
+      assert.ok(Number.isFinite(s.mark?.lat) && Number.isFinite(s.mark?.lon), `${fil} ${s.id}: figuren behöver en plats i mark`);
+      hittade.set(s.figur, [...(hittade.get(s.figur) ?? []), s.id]);
+    }
+  }
+  // Bara piloten: Herakles och Tor (beslut 2026-12-30). En levande religion har inga figurer
+  assert.deepEqual([...hittade.keys()].sort(), ['herakles', 'tor']);
+  assert.ok(['nemea', 'lerna'].every(id => hittade.get('herakles').includes(id)) && !hittade.get('herakles').includes('i-dag'));
+  assert.ok(['hammaren-smids', 'altuna'].every(id => hittade.get('tor').includes(id)) && !hittade.get('tor').includes('i-dag'));
+});
