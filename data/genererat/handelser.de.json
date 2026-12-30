@@ -1723,6 +1723,11 @@
 "kaesong-blir-goryeos-huvudstad-919":{"place":{"de":"Kaesŏng, Nordkorea"},"title":{"de":"Kaesŏng wird Hauptstadt von Goryeo"}},
 "su-shi-pa-hainan-1098":{"place":{"de":"Danzhou, Hainan, China"},"title":{"de":"Am Wohnort des verbannten Dichters Su Shi entsteht eine Akademie"}},
 "kyrkan-i-mbanza-kongo-1491":{"place":{"de":"Mbanza Kongo, Angola"},"title":{"de":"In der Hauptstadt des Königreichs Kongo wird eine Kirche gebaut"}},
+"doclea-blir-romersk-stad":{"place":{"de":"Doclea, bei Podgorica, Montenegro"},"title":{"de":"Doclea wird römische Stadt"}},
+"cappella-palatina-byggs":{"place":{"de":"Palermo, Sizilien, Italien"},"title":{"de":"Drei Welten treffen sich in der Kapelle in Palermo"}},
+"al-idrisis-varldsatlas-1154":{"place":{"de":"Palermo, Sizilien, Italien"},"title":{"de":"Al-Idrisi vollendet seinen Weltatlas"}},
+"universitetet-i-cambridge-1209":{"place":{"de":"Cambridge, England"},"title":{"de":"Die Universität Cambridge entsteht aus einem Streit"}},
+"tornet-i-ely-rasar-1322":{"place":{"de":"Ely, Cambridgeshire, England"},"title":{"de":"Der Turm von Ely stürzt ein und wird ein Achteck"}},
 "jokkmokks-marknad-1605":{"place":{"de":"Jokkmokk, Schweden"},"title":{"de":"Der Wintermarkt von Jokkmokk beginnt"},"note":{"title":{"de":"Zum Jahr"}}},
 "nasafjall-silvergruva-1635":{"place":{"de":"Nasafjäll, Gemeinde Arjeplog, Schweden"},"title":{"de":"Die Silbergrube am Nasafjäll ist in Betrieb"},"note":{"title":{"de":"Nur ein Artikel"}}},
 "boras-far-stadsprivilegier":{"place":{"de":"Borås, Västergötland, Schweden"},"title":{"de":"Borås erhält Stadtrechte"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -3120,6 +3125,10 @@
 "elekana-nar-nukulaelae-1861":{"place":{"de":"Nukulaelae, Tuvalu"},"title":{"de":"Elekana treibt auf Nukulaelae an Land"}},
 "te-hau-ki-turanga-byggs":{"place":{"de":"Ōrākaiapu in Tūranga, nahe dem heutigen Gisborne, Neuseeland"},"title":{"de":"Das Versammlungshaus Te Hau ki Tūranga wird gebaut"},"note":{"title":{"de":"Zum Ort"}}},
 "cherokee-phoenix-1828":{"place":{"de":"New Echota, Cherokee Nation (heute Georgia, USA)"},"title":{"de":"Die Zeitung Cherokee Phoenix erscheint erstmals"}},
+"plantin-moretus-oppnar-1877":{"place":{"de":"Vrijdagmarkt, Antwerpen, Belgien"},"title":{"de":"Eine alte Druckerei wird Museum"}},
+"kongressen-i-laibach-1821":{"place":{"de":"Ljubljana, Slowenien"},"title":{"de":"Kaiser treffen sich in Laibach, dem heutigen Ljubljana"}},
+"jordbavningen-i-ljubljana-1895":{"place":{"de":"Janče, östlich von Ljubljana, Slowenien"},"title":{"de":"Das Erdbeben von Ljubljana"}},
+"hughes-grundar-jozivka-1869":{"place":{"de":"Donezk, Ukraine"},"title":{"de":"Ein Waliser gründet Donezk"}},
 "white-australia-politiken":{"place":{"de":"Ganz Australien (Einwanderungsrecht)"},"title":{"de":"Die White-Australia-Politik: Gesetz 1901, Abbau bis 1973"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "kvinnor-far-rostratt-1902":{"place":{"de":"Ganz Australien (Bundesgesetz)"},"title":{"de":"Australische Frauen erhalten das Wahlrecht, die Aborigines nicht"}},
 "kiruna-grundas-1900":{"place":{"de":"Kiruna, Schweden"},"title":{"de":"Kiruna wird gegründet"},"note":{"title":{"de":"Zum Datum"}}},
@@ -3656,6 +3665,7 @@
 "maui-pomare-maoriernas-halsa-1901":{"place":{"de":"Neuseeland (Markierung in Wellington)"},"title":{"de":"Māui Pōmare leitet die Arbeit für die Gesundheit der Māori"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "orkanen-i-galveston-1900":{"place":{"de":"Galveston, Texas, USA"},"title":{"de":"Der Hurrikan von Galveston"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "moderna-konstens-vecka-sao-paulo-1922":{"place":{"de":"Theatro Municipal, São Paulo, Brasilien"},"title":{"de":"Die Woche der Modernen Kunst in São Paulo"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"podgoricaforsamlingen-1918":{"place":{"de":"Podgorica, Montenegro"},"title":{"de":"Die Versammlung von Podgorica setzt den König von Montenegro ab"}},
 "kvinnor-rostar-1946":{"place":{"de":"Ganz Japan (Parlamentswahl im ganzen Land)"},"title":{"de":"Japanerinnen wählen zum ersten Mal"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "japans-konstitution-1947":{"place":{"de":"Ganz Japan (die Verfassung gilt für das ganze Land)"},"title":{"de":"Japans neue Verfassung tritt in Kraft"}},
 "snowy-mountains-scheme-bors":{"place":{"de":"Adaminaby, New South Wales (Arbeiten in den Snowy Mountains)"},"title":{"de":"Das Snowy Mountains Scheme beginnt"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -4687,5 +4697,6 @@
 "palikir-blir-huvudstad-1989":{"place":{"de":"Palikir, Pohnpei (Föderierte Staaten von Mikronesien)"},"title":{"de":"Palikir wird Hauptstadt Mikronesiens"}},
 "levuka-blir-varldsarv-2013":{"place":{"de":"Levuka, Fidschi"},"title":{"de":"Die Hafenstadt Levuka wird Welterbe"}},
 "forsta-rugby-vm-1987":{"place":{"de":"Eden Park, Auckland, Neuseeland"},"title":{"de":"Die erste Rugby-Weltmeisterschaft"}},
-"olympiska-spelen-i-atlanta-1996":{"place":{"de":"Atlanta, Georgia, USA"},"title":{"de":"Die Olympischen Sommerspiele in Atlanta"}}
+"olympiska-spelen-i-atlanta-1996":{"place":{"de":"Atlanta, Georgia, USA"},"title":{"de":"Die Olympischen Sommerspiele in Atlanta"}},
+"donbas-arena-oppnar-2009":{"place":{"de":"Donezk, Ukraine"},"title":{"de":"Die Donbass-Arena in Donezk wird eröffnet"}}
 }}

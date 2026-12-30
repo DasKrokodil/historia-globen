@@ -315460,10 +315460,7 @@
     "wd-q11171809",
     "eu-utvidgning-montenegro"
    ],
-   "review": "source-checked",
-   "thin": {
-    "reason": "Fler händelser behövs (#3424). Läget 2026-12-11 enligt riktlinjen (#1269): 10 händelser (minst 12)."
-   }
+   "review": "source-checked"
   },
   {
    "id": "nordmakedonien",
