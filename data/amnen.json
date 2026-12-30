@@ -148,6 +148,16 @@
           "tur": "kalevala-och-runosangarna"
         },
         {
+          "id": "persisk",
+          "namn": {"sv": "Persisk mytologi", "en": "Persian mythology", "de": "Persische Mythologie", "es": "Mitología persa", "fr": "Mythologie persane"},
+          "tur": "shahnameh-zahhak-simorg-och-rostam"
+        },
+        {
+          "id": "andinsk",
+          "namn": { "sv": "Andinsk mytologi (inka)", "en": "Andean mythology (Inca)", "de": "Andine Mythologie (Inka)", "es": "Mitología andina (inca)", "fr": "Mythologie andine (inca)" },
+          "tur": "viracocha-manco-capac-och-pachamama"
+        },
+        {
           "id": "kinesisk",
           "namn": {
             "sv": "Kinesisk mytologi",

@@ -1,0 +1,564 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "shahnameh-zahhak-simorg-och-rostam",
+  "group": "tid",
+  "title": {
+    "sv": "Shahnameh: Zahhak, Simorg och Rostam",
+    "en": "The Shahnameh: Zahhak, the Simorgh and Rostam",
+    "de": "Das Schahname: Zahhak, Simurgh und Rostam",
+    "es": "El Shahnameh: Zahhak, el Simurg y Rostam",
+    "fr": "Le Shâhnâmeh : Zahhak, le Simorgh et Rostam"
+  },
+  "summary": {
+    "sv": "Följ kungar, hjältar och den stora fågeln Simorg i det persiska eposet Shahnameh, och möt gudarna i Avesta, på platser från Tus och Damavand till Panjikent och Udvada.",
+    "en": "Follow kings, heroes and the great bird Simorgh in the Persian epic the Shahnameh, and meet the gods of the Avesta, at places from Tus and Damavand to Panjikent and Udvada.",
+    "de": "Folgen Sie Königen, Helden und dem großen Vogel Simurgh im persischen Epos Schahname und begegnen Sie den Göttern des Avesta, an Orten von Tus und dem Damavand bis Pandschakent und Udvada.",
+    "es": "Siga a reyes, héroes y al gran pájaro Simurg en la epopeya persa Shahnameh y conozca a los dioses del Avesta, en lugares que van de Tus y el Damavand a Panjakent y Udvada.",
+    "fr": "Suivez les rois, les héros et le grand oiseau Simorgh dans l’épopée persane du Shâhnâmeh, et rencontrez les dieux de l’Avesta, de Tous et du Damavand à Pendjikent et Udvada."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Rostam målades på en vägg i Panjikent på 700-talet, långt före 1010, då Ferdowsi blev klar med Shahnameh.",
+        "en": "Rostam was painted on a wall in Panjikent in the 8th century, long before 1010, when Ferdowsi finished the Shahnameh.",
+        "de": "Rostam wurde im 8. Jahrhundert in Pandschakent an eine Wand gemalt, lange vor 1010, als Ferdowsi das Schahname vollendete.",
+        "es": "Rostam fue pintado en una pared de Panjakent en el siglo VIII, mucho antes de 1010, cuando Ferdousí terminó el Shahnameh.",
+        "fr": "Rostam fut peint sur un mur à Pendjikent au VIIIe siècle, bien avant 1010, année où Ferdowsi acheva le Shâhnâmeh."
+      },
+      "sources": [
+        "compareti-panjikent",
+        "wp-penjikent-murals",
+        "iranica-ferdowsi-i"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Nyåret nouruz, som Shahnameh knyter till kung Jamshid, firas i dag av över 300 miljoner människor.",
+        "en": "The new year festival Nowruz, which the Shahnameh links to King Jamshid, is celebrated today by more than 300 million people.",
+        "de": "Das Neujahrsfest Nouruz, das das Schahname mit König Dschamschid verbindet, feiern heute mehr als 300 Millionen Menschen.",
+        "es": "El año nuevo Noruz, que el Shahnameh vincula al rey Yamshid, lo celebran hoy más de 300 millones de personas.",
+        "fr": "Le nouvel an Norouz, que le Shâhnâmeh rattache au roi Jamshid, est fêté aujourd’hui par plus de 300 millions de personnes."
+      },
+      "sources": [
+        "un-nowruz",
+        "iranica-jamsid-ii"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Vem den bevingade figuren över kung Dareios i Bisotun är. Den har tolkats som Ahura Mazda och som kungens gudomliga glans.",
+        "en": "Who the winged figure above King Darius at Bisotun is. It has been read as Ahura Mazda and as the king’s divine glory.",
+        "de": "Wer die geflügelte Gestalt über König Dareios in Bisotun ist. Man hat sie als Ahura Mazda und als göttlichen Glanz des Königs gedeutet.",
+        "es": "Quién es la figura alada sobre el rey Darío en Bisotun. Se ha interpretado como Ahura Mazda y como la gloria divina del rey.",
+        "fr": "Qui est la figure ailée au-dessus du roi Darius à Bisotun. On y a vu Ahura Mazda ou la gloire divine du roi."
+      },
+      "sources": [
+        "wp-khvarenah",
+        "wp-ahura-mazda"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "När Zoroaster levde. Många forskare tror omkring 1000 f.Kr., men förslagen går från 1500 till 500 f.Kr.",
+        "en": "When Zoroaster lived. Many scholars favour about 1000 BC, but suggestions range from 1500 to 500 BC.",
+        "de": "Wann Zarathustra lebte. Viele Forscher vermuten etwa 1000 v. Chr., doch die Vorschläge reichen von 1500 bis 500 v. Chr.",
+        "es": "Cuándo vivió Zoroastro. Muchos investigadores se inclinan por hacia 1000 a. C., pero las propuestas van de 1500 a 500 a. C.",
+        "fr": "Quand vécut Zoroastre. Beaucoup de chercheurs penchent pour environ 1000 av. J.-C., mais les propositions vont de 1500 à 500 av. J.-C."
+      },
+      "sources": [
+        "wp-zoroaster"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "tus",
+      "at": 1010,
+      "camera": {
+        "lat": 36.48613,
+        "lon": 59.51749,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Ferdowsi skriver Kungaboken",
+        "en": "Ferdowsi writes the Book of Kings",
+        "de": "Ferdowsi schreibt das Buch der Könige",
+        "es": "Ferdousí escribe el Libro de los reyes",
+        "fr": "Ferdowsi écrit le Livre des rois"
+      },
+      "text": {
+        "sv": "I Shahnameh, Kungaboken, berättar Ferdowsi om Persiens kungar, hjältar och demoner. Han kom från Tus i dagens Iran. Han började omkring 977 och blev klar den 8 mars 1010, efter ungefär 33 år. Han byggde på äldre böcker. Flera av gestalterna finns redan i Avesta, zoroastrismens heliga texter. Avesta hör till en levande religion, Shahnameh är en dikt, och turen håller isär dem. Åren är texternas och platsernas, aldrig berättelsens. Eposet är kärt i bland annat Iran, Afghanistan, Tadzjikistan och Azerbajdzjan. Kartan visar hans gravmonument. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "In the Shahnameh, the Book of Kings, Ferdowsi tells of Persia’s kings, heroes and demons. He came from Tus in present-day Iran. He began around 977 and finished on 8 March 1010, after about 33 years. He built on older books. Several of the figures already appear in the Avesta, the sacred texts of Zoroastrianism. The Avesta belongs to a living religion, the Shahnameh is a poem, and the tour keeps them apart. The years are those of the texts and the places, never of the story. The epic is cherished in Iran, Afghanistan, Tajikistan and Azerbaijan, among other countries. The map shows his tomb monument. There is a short summary under Layers: turn on Mythology and open the list.",
+        "de": "Im Schahname, dem Buch der Könige, erzählt Ferdowsi von Persiens Königen, Helden und Dämonen. Er stammte aus Tus im heutigen Iran. Um 977 begann er, und am 8. März 1010, nach etwa 33 Jahren, war er fertig. Er stützte sich auf ältere Bücher. Mehrere Gestalten kommen schon im Avesta vor, den heiligen Texten des Zoroastrismus. Das Avesta gehört zu einer lebendigen Religion, das Schahname ist eine Dichtung, und die Tour hält beide auseinander. Die Jahre sind die der Texte und Orte, nie die der Erzählung. Beliebt ist das Epos unter anderem in Iran, Afghanistan, Tadschikistan und Aserbaidschan. Die Karte zeigt sein Grabmal. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "En el Shahnameh, el Libro de los reyes, Ferdousí habla de los reyes, héroes y demonios de Persia. Era de Tus, en el Irán actual. Empezó hacia 977 y terminó el 8 de marzo de 1010, tras unos 33 años. Se basó en libros más antiguos. Varias de las figuras aparecen ya en el Avesta, los textos sagrados del zoroastrismo. El Avesta pertenece a una religión viva, el Shahnameh es un poema, y el recorrido los distingue. Los años son los de los textos y los lugares, nunca los del relato. La epopeya es muy querida en Irán, Afganistán, Tayikistán y Azerbaiyán, entre otros países. El mapa muestra su monumento funerario. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Dans le Shâhnâmeh, le Livre des rois, Ferdowsi parle des rois, des héros et des démons de la Perse. Il était de Tous, dans l’Iran actuel. Il commença vers 977 et termina le 8 mars 1010, après environ 33 ans. Il s’appuya sur des livres plus anciens. Plusieurs personnages figurent déjà dans l’Avesta, les textes sacrés du zoroastrisme. L’Avesta appartient à une religion vivante, le Shâhnâmeh est un poème, et la visite les distingue. Les années sont celles des textes et des lieux, jamais celles du récit. L’épopée est chère entre autres à l’Iran, à l’Afghanistan, au Tadjikistan et à l’Azerbaïdjan. La carte montre son monument funéraire. Un court résumé se trouve dans Couches : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Ferdowsis grav, Tus",
+          "en": "Tomb of Ferdowsi, Tus",
+          "de": "Grab Ferdowsis, Tus",
+          "es": "Tumba de Ferdousí, Tus",
+          "fr": "Tombeau de Ferdowsi, Tous"
+        },
+        "lat": 36.48613,
+        "lon": 59.51749
+      },
+      "sources": [
+        "iranica-ferdowsi-i",
+        "wp-shahnameh",
+        "wp-avesta",
+        "wp-tomb-of-ferdowsi"
+      ]
+    },
+    {
+      "id": "bisotun",
+      "at": -519,
+      "camera": {
+        "lat": 34.39056,
+        "lon": 47.43583,
+        "zoom": 2.5
+      },
+      "chapter": {
+        "sv": "Gudarna i Avesta",
+        "en": "The gods of the Avesta",
+        "de": "Die Götter des Avesta",
+        "es": "Los dioses del Avesta",
+        "fr": "Les dieux de l’Avesta"
+      },
+      "title": {
+        "sv": "Ahura Mazda, den vise herren",
+        "en": "Ahura Mazda, the wise lord",
+        "de": "Ahura Mazda, der weise Herr",
+        "es": "Ahura Mazda, el señor sabio",
+        "fr": "Ahura Mazda, le seigneur sage"
+      },
+      "text": {
+        "sv": "I zoroastrismen är Ahura Mazda gud och skapare. Hans namn är bildat av ord för herre och vishet. Den onda anden heter Angra Mainyu. På klippan i Bisotun lät kung Dareios från 520 f.Kr. hugga en bild och en text på tre språk, där han säger att Ahura Mazda gav honom riket. Platsens gamla namn betyder gudens plats. Över kungen svävar en figur med vingar. Är det Ahura Mazda själv, eller kungens gudomliga glans? Forskare är oense. När Zoroaster levde, religionens profet, är också omstritt. Många tror omkring 1000 f.Kr.",
+        "en": "In Zoroastrianism Ahura Mazda is god and creator. His name is made of words for lord and wisdom. The evil spirit is called Angra Mainyu. On the cliff at Bisotun, from 520 BC, King Darius had a picture and a text in three languages carved, saying that Ahura Mazda gave him the kingdom. The old name of the place means the place of god. Above the king hovers a figure with wings. Is it Ahura Mazda himself, or the king’s divine glory? Scholars disagree. When Zoroaster, the prophet of the religion, lived is also disputed. Many favour about 1000 BC.",
+        "de": "Im Zoroastrismus ist Ahura Mazda Gott und Schöpfer. Sein Name besteht aus Wörtern für Herr und Weisheit. Der böse Geist heißt Angra Mainyu. Am Felsen von Bisotun ließ König Dareios ab 520 v. Chr. ein Bild und einen Text in drei Sprachen einmeißeln. Darin sagt er, dass Ahura Mazda ihm das Reich gab. Der alte Name des Ortes bedeutet Ort des Gottes. Über dem König schwebt eine Gestalt mit Flügeln. Ist es Ahura Mazda selbst oder der göttliche Glanz des Königs? Die Forschung ist uneins. Auch wann Zarathustra, der Prophet der Religion, lebte, ist umstritten. Viele vermuten etwa 1000 v. Chr.",
+        "es": "En el zoroastrismo, Ahura Mazda es dios y creador. Su nombre se compone de palabras que significan señor y sabiduría. El espíritu maligno se llama Angra Mainyu. En la roca de Bisotun, a partir de 520 a. C., el rey Darío hizo tallar una imagen y un texto en tres lenguas en el que dice que Ahura Mazda le dio el reino. El antiguo nombre del lugar significa lugar del dios. Sobre el rey flota una figura con alas. ¿Es el propio Ahura Mazda o la gloria divina del rey? Los investigadores no se ponen de acuerdo. También se discute cuándo vivió Zoroastro, el profeta de la religión. Muchos se inclinan por hacia 1000 a. C.",
+        "fr": "Dans le zoroastrisme, Ahura Mazda est dieu et créateur. Son nom est formé de mots signifiant seigneur et sagesse. L’esprit mauvais s’appelle Angra Mainyu. Sur la falaise de Bisotun, à partir de 520 av. J.-C., le roi Darius fit graver une image et un texte en trois langues, où il dit qu’Ahura Mazda lui a donné le royaume. L’ancien nom du lieu signifie le lieu du dieu. Au-dessus du roi plane une figure ailée. Est-ce Ahura Mazda lui-même ou la gloire divine du roi ? Les chercheurs sont en désaccord. L’époque où vécut Zoroastre, le prophète de cette religion, est elle aussi débattue. Beaucoup penchent pour environ 1000 av. J.-C."
+      },
+      "status": "omtvistat",
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Bisotun",
+          "en": "Bisotun",
+          "de": "Bisotun",
+          "es": "Bisotun",
+          "fr": "Bisotun"
+        },
+        "lat": 34.39056,
+        "lon": 47.43583
+      },
+      "sources": [
+        "iranica-bisotun-iii",
+        "wp-behistun-inscription",
+        "wp-ahura-mazda",
+        "wp-khvarenah",
+        "wp-zoroastrianism",
+        "wp-zoroaster"
+      ]
+    },
+    {
+      "id": "susa",
+      "at": -403,
+      "camera": {
+        "lat": 32.19056,
+        "lon": 48.25778,
+        "zoom": 2.5
+      },
+      "chapter": {
+        "sv": "Gudarna i Avesta",
+        "en": "The gods of the Avesta",
+        "de": "Die Götter des Avesta",
+        "es": "Los dioses del Avesta",
+        "fr": "Les dieux de l’Avesta"
+      },
+      "title": {
+        "sv": "Anahita och Mithra",
+        "en": "Anahita and Mithra",
+        "de": "Anahita und Mithra",
+        "es": "Anahita y Mithra",
+        "fr": "Anahita et Mithra"
+      },
+      "text": {
+        "sv": "I Avesta finns 21 hymner, var och en till en gudom eller ett gudomligt begrepp. Anahita är vattnens gudinna och hör ihop med fruktbarhet. Hon kör en vagn med fyra hästar. Mithra vakar över löften och avtal och hör till ljuset. I en inskrift i Susa säger kung Artaxerxes II, som började regera omkring 404 f.Kr., att han byggde palatset med Ahura Mazdas, Anahitas och Mithras vilja. Ingen tidigare kung i hans ätt hade nämnt någon annan gud vid namn än Ahura Mazda. Han lät också resa statyer av Anahita. Romarna sade att deras Mithraskult kom från Persien, men forskare ser stora skillnader.",
+        "en": "The Avesta has 21 hymns, each to a divinity or a divine concept. Anahita is the goddess of the waters and is linked to fertility. She drives a chariot with four horses. Mithra watches over promises and contracts and belongs to the light. In an inscription at Susa King Artaxerxes II, who began to rule around 404 BC, says that he built the palace by the will of Ahura Mazda, Anahita and Mithra. No earlier king of his dynasty had mentioned any god other than Ahura Mazda by name. He also had statues of Anahita set up. The Romans said that their cult of Mithras came from Persia, but scholars see great differences.",
+        "de": "Das Avesta enthält 21 Hymnen, jede an eine Gottheit oder einen göttlichen Begriff. Anahita ist die Göttin der Wasser und steht für Fruchtbarkeit. Sie lenkt einen Wagen mit vier Pferden. Mithra wacht über Versprechen und Verträge und gehört zum Licht. In einer Inschrift in Susa sagt König Artaxerxes II., der um 404 v. Chr. zu regieren begann, er habe den Palast nach dem Willen von Ahura Mazda, Anahita und Mithra gebaut. Kein früherer König seiner Dynastie hatte einen anderen Gott als Ahura Mazda beim Namen genannt. Er ließ auch Statuen der Anahita aufstellen. Die Römer sagten, ihr Mithraskult komme aus Persien, doch die Forschung sieht große Unterschiede.",
+        "es": "El Avesta contiene 21 himnos, cada uno dedicado a una divinidad o a un concepto divino. Anahita es la diosa de las aguas y se asocia a la fertilidad. Conduce un carro de cuatro caballos. Mithra vela por las promesas y los pactos y pertenece a la luz. En una inscripción de Susa, el rey Artajerjes II, que empezó a reinar hacia 404 a. C., dice que construyó el palacio por voluntad de Ahura Mazda, Anahita y Mithra. Ningún rey anterior de su dinastía había mencionado por su nombre a otro dios que no fuera Ahura Mazda. También hizo erigir estatuas de Anahita. Los romanos decían que su culto a Mitra venía de Persia, pero los investigadores ven grandes diferencias.",
+        "fr": "L’Avesta contient 21 hymnes, chacun adressé à une divinité ou à une notion divine. Anahita est la déesse des eaux et est liée à la fertilité. Elle conduit un char à quatre chevaux. Mithra veille sur les promesses et les contrats et appartient à la lumière. Dans une inscription de Suse, le roi Artaxerxès II, qui commença à régner vers 404 av. J.-C., dit avoir bâti le palais par la volonté d’Ahura Mazda, d’Anahita et de Mithra. Aucun roi antérieur de sa dynastie n’avait cité par son nom un autre dieu qu’Ahura Mazda. Il fit aussi dresser des statues d’Anahita. Les Romains disaient que leur culte de Mithra venait de Perse, mais les chercheurs y voient de grandes différences."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Susa",
+          "en": "Susa",
+          "de": "Susa",
+          "es": "Susa",
+          "fr": "Suse"
+        },
+        "lat": 32.19056,
+        "lon": 48.25778
+      },
+      "sources": [
+        "wp-avesta",
+        "wp-anahita",
+        "wp-mithra",
+        "wp-artaxerxes-ii",
+        "wp-susa"
+      ]
+    },
+    {
+      "id": "persepolis",
+      "at": 1618,
+      "camera": {
+        "lat": 29.935,
+        "lon": 52.89,
+        "zoom": 2.5
+      },
+      "chapter": {
+        "sv": "Berättelserna i Shahnameh",
+        "en": "The stories of the Shahnameh",
+        "de": "Die Erzählungen des Schahname",
+        "es": "Los relatos del Shahnameh",
+        "fr": "Les récits du Shâhnâmeh"
+      },
+      "title": {
+        "sv": "Jamshid och den första nyårsdagen",
+        "en": "Jamshid and the first New Year’s Day",
+        "de": "Dschamschid und der erste Neujahrstag",
+        "es": "Yamshid y el primer día de año nuevo",
+        "fr": "Jamshid et le premier jour de l’an"
+      },
+      "text": {
+        "sv": "Enligt Shahnameh lär kung Jamshid människorna att väva, bota sjuka och bygga skepp. Sedan bygger han en tron med ädelstenar och låter demoner bära upp den i luften. Det är vårens första dag, och så blir nyåret nouruz till. Efter lång tid blir Jamshid högmodig och säger sig vara gud. Då förlorar han sin gudomliga glans och sitt rike. Ruinerna av Persepolis kallas Takht-e Jamshid, Jamshids tron, eftersom människor på medeltiden trodde att de var hans. Palatsen byggdes i själva verket av perserkungar. År 1618 förstod Spaniens ambassadör, som första västerländska resenär, att platsen var Persepolis.",
+        "en": "According to the Shahnameh, King Jamshid teaches people to weave, heal the sick and build ships. Then he builds a jewelled throne and has demons carry it up into the air. It is the first day of spring, and so the new year festival Nowruz is born. After a long time Jamshid grows proud and claims to be a god. Then he loses his divine glory and his kingdom. The ruins of Persepolis are called Takht-e Jamshid, the Throne of Jamshid, because people in the Middle Ages believed they were his. The palaces were in fact built by Persian kings. In 1618 the ambassador of Spain was the first Western traveller to understand that the place was Persepolis.",
+        "de": "Dem Schahname zufolge lehrt König Dschamschid die Menschen weben, Kranke heilen und Schiffe bauen. Dann baut er einen Thron mit Edelsteinen und lässt ihn von Dämonen in die Luft tragen. Es ist der erste Tag des Frühlings, und so entsteht das Neujahrsfest Nouruz. Nach langer Zeit wird Dschamschid hochmütig und gibt sich als Gott aus. Da verliert er seinen göttlichen Glanz und sein Reich. Die Ruinen von Persepolis heißen Tacht-e Dschamschid, Thron des Dschamschid, weil man sie im Mittelalter für seine hielt. In Wirklichkeit bauten persische Könige die Paläste. 1618 erkannte der Botschafter Spaniens als erster westlicher Reisender, dass der Ort Persepolis war.",
+        "es": "Según el Shahnameh, el rey Yamshid enseña a la gente a tejer, a curar enfermos y a construir barcos. Después construye un trono con piedras preciosas y hace que unos demonios lo eleven por los aires. Es el primer día de la primavera, y así nace el año nuevo, Noruz. Pasado mucho tiempo, Yamshid se vuelve soberbio y dice ser un dios. Entonces pierde su gloria divina y su reino. Las ruinas de Persépolis se llaman Tajt-e Yamshid, el trono de Yamshid, porque en la Edad Media se creía que eran suyas. En realidad, los palacios los construyeron reyes persas. En 1618, el embajador de España fue el primer viajero occidental que comprendió que el lugar era Persépolis.",
+        "fr": "Selon le Shâhnâmeh, le roi Jamshid apprend aux hommes à tisser, à soigner les malades et à construire des navires. Puis il bâtit un trône orné de pierres précieuses et le fait porter dans les airs par des démons. C’est le premier jour du printemps, et ainsi naît le nouvel an, Norouz. Longtemps après, Jamshid devient orgueilleux et se dit dieu. Il perd alors sa gloire divine et son royaume. Les ruines de Persépolis s’appellent Takht-e Jamshid, le trône de Jamshid, parce qu’au Moyen Âge on croyait qu’elles étaient à lui. En réalité, les palais furent bâtis par des rois perses. En 1618, l’ambassadeur d’Espagne fut le premier voyageur occidental à comprendre que ce lieu était Persépolis."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Persepolis",
+          "en": "Persepolis",
+          "de": "Persepolis",
+          "es": "Persépolis",
+          "fr": "Persépolis"
+        },
+        "lat": 29.935,
+        "lon": 52.89
+      },
+      "sources": [
+        "iranica-jamsid-ii",
+        "wp-persepolis"
+      ]
+    },
+    {
+      "id": "damavand",
+      "at": 1010,
+      "camera": {
+        "lat": 35.951,
+        "lon": 52.109,
+        "zoom": 2.5
+      },
+      "chapter": {
+        "sv": "Berättelserna i Shahnameh",
+        "en": "The stories of the Shahnameh",
+        "de": "Die Erzählungen des Schahname",
+        "es": "Los relatos del Shahnameh",
+        "fr": "Les récits du Shâhnâmeh"
+      },
+      "title": {
+        "sv": "Zahhak, ormarna och smeden",
+        "en": "Zahhak, the snakes and the smith",
+        "de": "Zahhak, die Schlangen und der Schmied",
+        "es": "Zahhak, las serpientes y el herrero",
+        "fr": "Zahhak, les serpents et le forgeron"
+      },
+      "text": {
+        "sv": "I Shahnameh tar Zahhak över Jamshids tron. Den onde Ahriman har kysst hans axlar, och där har två svarta ormar växt ut. De ska äta två människors hjärnor varje dag. När kungens män tar smeden Kavehs son gör Kaveh uppror. Han sätter sitt läderförkläde på ett spjut som fana, och folket följer honom till hjälten Fereydun. Fereydun besegrar Zahhak men dödar honom inte, utan fängslar honom i en grotta i berget Damavand. I Avesta är han ingen kung utan ett monster med tre huvuden, Azi Dahaka. I senare zoroastriska texter sitter draken fast i Damavand till världens slut.",
+        "en": "In the Shahnameh Zahhak takes over Jamshid’s throne. The evil Ahriman has kissed his shoulders, and two black snakes have grown there. They must eat the brains of two people every day. When the king’s men take the son of the smith Kaveh, Kaveh rebels. He puts his leather apron on a spear as a banner, and the people follow him to the hero Fereydun. Fereydun defeats Zahhak but does not kill him; he imprisons him in a cave in Mount Damavand. In the Avesta he is not a king but a monster with three heads, Azi Dahaka. In later Zoroastrian texts the dragon is held in Damavand until the end of the world.",
+        "de": "Im Schahname übernimmt Zahhak den Thron Dschamschids. Der böse Ahriman hat ihn auf die Schultern geküsst, und dort sind zwei schwarze Schlangen gewachsen. Sie sollen jeden Tag die Hirne zweier Menschen fressen. Als die Männer des Königs den Sohn des Schmieds Kaveh holen, erhebt sich Kaveh. Er steckt seine Lederschürze als Fahne auf einen Speer, und das Volk folgt ihm zum Helden Fereydun. Fereydun besiegt Zahhak, tötet ihn aber nicht, sondern sperrt ihn in eine Höhle im Berg Damavand. Im Avesta ist er kein König, sondern ein Ungeheuer mit drei Köpfen, Azi Dahaka. In späteren zoroastrischen Texten sitzt der Drache bis zum Ende der Welt im Damavand fest.",
+        "es": "En el Shahnameh, Zahhak se queda con el trono de Yamshid. El malvado Ahriman le ha besado los hombros, y allí han crecido dos serpientes negras. Deben comer cada día los cerebros de dos personas. Cuando los hombres del rey se llevan al hijo del herrero Kaveh, este se rebela. Pone su delantal de cuero en una lanza como estandarte, y el pueblo lo sigue hasta el héroe Fereydún. Fereydún vence a Zahhak, pero no lo mata, sino que lo encierra en una cueva del monte Damavand. En el Avesta no es un rey, sino un monstruo de tres cabezas, Azi Dahaka. En textos zoroastrianos posteriores, el dragón queda preso en el Damavand hasta el fin del mundo.",
+        "fr": "Dans le Shâhnâmeh, Zahhak s’empare du trône de Jamshid. Le mauvais Ahriman lui a baisé les épaules, et deux serpents noirs y ont poussé. Ils doivent manger chaque jour la cervelle de deux personnes. Quand les hommes du roi prennent le fils du forgeron Kaveh, celui-ci se révolte. Il fixe son tablier de cuir à une lance en guise d’étendard, et le peuple le suit jusqu’au héros Fereydoun. Fereydoun vainc Zahhak mais ne le tue pas : il l’enferme dans une grotte du mont Damavand. Dans l’Avesta, ce n’est pas un roi mais un monstre à trois têtes, Azi Dahaka. Dans des textes zoroastriens plus tardifs, le dragon reste enchaîné dans le Damavand jusqu’à la fin du monde."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Damavand",
+          "en": "Mount Damavand",
+          "de": "Damavand",
+          "es": "Damavand",
+          "fr": "Damavand"
+        },
+        "lat": 35.951,
+        "lon": 52.109
+      },
+      "sources": [
+        "wp-zahhak",
+        "iranica-kava",
+        "wp-mount-damavand"
+      ]
+    },
+    {
+      "id": "sistan",
+      "at": 1010,
+      "camera": {
+        "lat": 31.0,
+        "lon": 62.0,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Berättelserna i Shahnameh",
+        "en": "The stories of the Shahnameh",
+        "de": "Die Erzählungen des Schahname",
+        "es": "Los relatos del Shahnameh",
+        "fr": "Les récits du Shâhnâmeh"
+      },
+      "title": {
+        "sv": "Zal och fågeln Simorg",
+        "en": "Zal and the bird Simorgh",
+        "de": "Zal und der Vogel Simurgh",
+        "es": "Zal y el pájaro Simurg",
+        "fr": "Zal et l’oiseau Simorgh"
+      },
+      "text": {
+        "sv": "Sam är herre över Sistan. Hans son föds med alldeles vitt hår, och Sam skäms och lämnar barnet i Alborzbergen. Den stora fågeln Simorg hittar pojken och föder upp honom med sina egna ungar. Till slut ångrar sig Sam och hämtar hem sin son, som får namnet Zal. Simorg ger honom en fjäder. Bränner han den kommer hon. Hon hjälper till när Zals son Rostam ska födas, och hon läker Rostam när han är svårt sårad av pilar. Fågeln finns redan i Avesta, där hennes träd bär alla växters frön. Sistan ligger i dag i både Iran och Afghanistan, så ringen är ungefärlig.",
+        "en": "Sam is lord of Sistan. His son is born with completely white hair, and Sam is ashamed and leaves the child in the Alborz mountains. The great bird Simorgh finds the boy and raises him with her own young. In the end Sam repents and brings his son home, and the boy is named Zal. The Simorgh gives him a feather. If he burns it, she will come. She helps when Zal’s son Rostam is to be born, and she heals Rostam when he is badly wounded by arrows. The bird is already in the Avesta, where her tree bears the seeds of all plants. Sistan today lies in both Iran and Afghanistan, so the ring is approximate.",
+        "de": "Sam ist Herr über Sistan. Sein Sohn kommt mit ganz weißem Haar zur Welt, und Sam schämt sich und setzt das Kind im Elburs-Gebirge aus. Der große Vogel Simurgh findet den Jungen und zieht ihn mit seinen eigenen Jungen auf. Schließlich bereut Sam und holt seinen Sohn heim, der den Namen Zal bekommt. Simurgh gibt ihm eine Feder. Verbrennt er sie, kommt der Vogel. Er hilft, als Zals Sohn Rostam geboren werden soll, und er heilt Rostam, als dieser von Pfeilen schwer verwundet ist. Der Vogel kommt schon im Avesta vor, wo sein Baum die Samen aller Pflanzen trägt. Sistan liegt heute in Iran und in Afghanistan, der Ring ist daher ungefähr.",
+        "es": "Sam es señor de Sistán. Su hijo nace con el pelo completamente blanco, y Sam, avergonzado, abandona al niño en los montes Elburz. El gran pájaro Simurg encuentra al niño y lo cría con sus propios polluelos. Al final, Sam se arrepiente y lleva a casa a su hijo, que recibe el nombre de Zal. El Simurg le da una pluma. Si la quema, acudirá. Ayuda cuando va a nacer Rostam, el hijo de Zal, y cura a Rostam cuando está malherido por flechas. El pájaro aparece ya en el Avesta, donde su árbol lleva las semillas de todas las plantas. Sistán está hoy repartido entre Irán y Afganistán, así que el círculo es aproximado.",
+        "fr": "Sam est seigneur du Sistan. Son fils naît avec les cheveux tout blancs, et Sam, honteux, abandonne l’enfant dans les monts Elbourz. Le grand oiseau Simorgh trouve le garçon et l’élève avec ses propres petits. Sam finit par se repentir et ramène chez lui son fils, qui reçoit le nom de Zal. Le Simorgh lui donne une plume. S’il la brûle, l’oiseau viendra. Il aide à la naissance de Rostam, le fils de Zal, et il guérit Rostam gravement blessé par des flèches. L’oiseau figure déjà dans l’Avesta, où son arbre porte les graines de toutes les plantes. Le Sistan se trouve aujourd’hui à la fois en Iran et en Afghanistan : le cercle est donc approximatif."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Sistan",
+          "en": "Sistan",
+          "de": "Sistan",
+          "es": "Sistán",
+          "fr": "Sistan"
+        },
+        "lat": 31.0,
+        "lon": 62.0,
+        "approx": true
+      },
+      "sources": [
+        "iranica-zal",
+        "iranica-simorg",
+        "wp-sistan"
+      ]
+    },
+    {
+      "id": "panjikent",
+      "at": 740,
+      "camera": {
+        "lat": 39.48679,
+        "lon": 67.62048,
+        "zoom": 2.5
+      },
+      "chapter": {
+        "sv": "Berättelserna i Shahnameh",
+        "en": "The stories of the Shahnameh",
+        "de": "Die Erzählungen des Schahname",
+        "es": "Los relatos del Shahnameh",
+        "fr": "Les récits du Shâhnâmeh"
+      },
+      "title": {
+        "sv": "Rostam på väggen i Panjikent",
+        "en": "Rostam on the wall in Panjikent",
+        "de": "Rostam an der Wand in Pandschakent",
+        "es": "Rostam en la pared de Panjakent",
+        "fr": "Rostam sur le mur à Pendjikent"
+      },
+      "text": {
+        "sv": "Rostam är Zals son och eposets störste hjälte. Han rider hästen Rakhsh och klarar sju prövningar för att befria sin kung från demoner. I Panjikent i dagens Tadzjikistan målade sogder honom på väggarna i en sal som kallas Blå hallen. Han känns igen på sina kläder av leopardskinn. Där slåss han också mot ett ormmonster som inte finns i Shahnameh. Målningarna är från första hälften av 700-talet, enligt en forskare omkring 740. Då är det omkring 270 år kvar tills Ferdowsi blir klar. Berättelserna om Rostam är alltså äldre än boken, och de berättades också utanför dagens Iran.",
+        "en": "Rostam is Zal’s son and the greatest hero of the epic. He rides the horse Rakhsh and passes seven trials to free his king from demons. In Panjikent in present-day Tajikistan, Sogdians painted him on the walls of a room known as the Blue Hall. He can be recognised by his leopard-skin clothes. There he also fights a snake monster that is not in the Shahnameh. The paintings are from the first half of the 8th century, according to one scholar about 740. That is some 270 years before Ferdowsi finishes. The stories of Rostam are thus older than the book, and they were told outside today’s Iran as well.",
+        "de": "Rostam ist Zals Sohn und der größte Held des Epos. Er reitet das Pferd Rachsch und besteht sieben Prüfungen, um seinen König von Dämonen zu befreien. In Pandschakent im heutigen Tadschikistan malten Sogdier ihn an die Wände eines Raumes, der Blaue Halle genannt wird. Man erkennt ihn an seiner Kleidung aus Leopardenfell. Dort kämpft er auch gegen ein Schlangenungeheuer, das im Schahname nicht vorkommt. Die Malereien stammen aus der ersten Hälfte des 8. Jahrhunderts, einem Forscher zufolge von etwa 740. Bis Ferdowsi fertig wird, vergehen noch rund 270 Jahre. Die Erzählungen von Rostam sind also älter als das Buch, und man erzählte sie auch außerhalb des heutigen Iran.",
+        "es": "Rostam es hijo de Zal y el mayor héroe de la epopeya. Monta el caballo Rajsh y supera siete pruebas para liberar a su rey de los demonios. En Panjakent, en el actual Tayikistán, los sogdianos lo pintaron en las paredes de una sala llamada Sala Azul. Se le reconoce por su ropa de piel de leopardo. Allí lucha también contra un monstruo serpiente que no aparece en el Shahnameh. Las pinturas son de la primera mitad del siglo VIII; según un investigador, de hacia 740. Faltan entonces unos 270 años para que Ferdousí termine. Los relatos sobre Rostam son, pues, más antiguos que el libro, y se contaban también fuera del Irán actual.",
+        "fr": "Rostam est le fils de Zal et le plus grand héros de l’épopée. Il monte le cheval Rakhsh et surmonte sept épreuves pour délivrer son roi des démons. À Pendjikent, dans l’actuel Tadjikistan, des Sogdiens l’ont peint sur les murs d’une salle appelée la Salle bleue. On le reconnaît à ses vêtements en peau de léopard. Il y combat aussi un monstre serpent absent du Shâhnâmeh. Les peintures datent de la première moitié du VIIIe siècle, vers 740 selon un chercheur. Ferdowsi ne terminera qu’environ 270 ans plus tard. Les récits sur Rostam sont donc plus anciens que le livre, et on les racontait aussi hors de l’Iran actuel."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Panjikent",
+          "en": "Panjikent",
+          "de": "Pandschakent",
+          "es": "Panjakent",
+          "fr": "Pendjikent"
+        },
+        "lat": 39.48679,
+        "lon": 67.62048
+      },
+      "sources": [
+        "compareti-panjikent",
+        "wp-penjikent-murals",
+        "wp-rostam",
+        "iranica-ferdowsi-i"
+      ]
+    },
+    {
+      "id": "samangan",
+      "at": 1010,
+      "camera": {
+        "lat": 36.26528,
+        "lon": 68.01667,
+        "zoom": 2.5
+      },
+      "chapter": {
+        "sv": "Berättelserna i Shahnameh",
+        "en": "The stories of the Shahnameh",
+        "de": "Die Erzählungen des Schahname",
+        "es": "Los relatos del Shahnameh",
+        "fr": "Les récits du Shâhnâmeh"
+      },
+      "title": {
+        "sv": "Rostam och Sohrab",
+        "en": "Rostam and Sohrab",
+        "de": "Rostam und Sohrab",
+        "es": "Rostam y Sohrab",
+        "fr": "Rostam et Sohrab"
+      },
+      "text": {
+        "sv": "Rostam söker sin försvunna häst och kommer till riket Samangan. Där gifter han sig med kungens dotter Tahmina, men han ger sig snart av. Han lämnar ett smycke till barnet som ska födas. Sonen Sohrab blir en stark krigare, och far och son möts i strid utan att veta vilka de är. När Sohrab ligger döende ser Rostam smycket. Rostams kung har ett botemedel men vill inte ge det i tid. Staden Aybak i norra Afghanistan ligger i provinsen Samangan och förknippas med berättelsen, så ringen är ungefärlig. Vid staden finns Takht-e Rostam, Rostams tron. Det är egentligen ett buddhistiskt kloster, hugget i berget på 300- och 400-talen.",
+        "en": "Rostam looks for his lost horse and comes to the kingdom of Samangan. There he marries the king’s daughter Tahmina, but he soon leaves. He leaves a jewel for the child to be born. The son Sohrab becomes a strong warrior, and father and son meet in battle without knowing who the other is. As Sohrab lies dying, Rostam sees the jewel. Rostam’s king has a cure but will not give it in time. The town of Aybak in northern Afghanistan lies in Samangan province and is associated with the story, so the ring is approximate. By the town is Takht-e Rostam, the Throne of Rostam. It is in fact a Buddhist monastery, carved into the rock in the 4th and 5th centuries.",
+        "de": "Rostam sucht sein verschwundenes Pferd und kommt in das Reich Samangan. Dort heiratet er Tahmina, die Tochter des Königs, zieht aber bald weiter. Für das Kind, das geboren werden soll, lässt er ein Schmuckstück da. Der Sohn Sohrab wird ein starker Krieger, und Vater und Sohn treffen im Kampf aufeinander, ohne zu wissen, wer der andere ist. Als Sohrab im Sterben liegt, sieht Rostam das Schmuckstück. Rostams König hat ein Heilmittel, will es aber nicht rechtzeitig geben. Die Stadt Aibak in Nordafghanistan liegt in der Provinz Samangan und wird mit der Erzählung verbunden, der Ring ist daher ungefähr. Bei der Stadt liegt Tacht-e Rostam, der Thron Rostams. Eigentlich ist es ein buddhistisches Kloster, im 4. und 5. Jahrhundert in den Fels gehauen.",
+        "es": "Rostam busca su caballo perdido y llega al reino de Samangán. Allí se casa con Tahmina, la hija del rey, pero pronto se marcha. Deja una joya para el hijo que va a nacer. El hijo, Sohrab, se convierte en un guerrero fuerte, y padre e hijo se enfrentan en combate sin saber quién es el otro. Cuando Sohrab agoniza, Rostam ve la joya. El rey de Rostam tiene un remedio, pero no quiere darlo a tiempo. La ciudad de Aybak, en el norte de Afganistán, está en la provincia de Samangán y se asocia al relato, así que el círculo es aproximado. Junto a la ciudad está Tajt-e Rostam, el trono de Rostam. En realidad es un monasterio budista excavado en la roca en los siglos IV y V.",
+        "fr": "Rostam cherche son cheval perdu et arrive au royaume de Samangan. Il y épouse Tahmina, la fille du roi, mais repart bientôt. Il laisse un bijou pour l’enfant à naître. Le fils, Sohrab, devient un puissant guerrier, et le père et le fils s’affrontent sans savoir qui est l’autre. Quand Sohrab se meurt, Rostam voit le bijou. Le roi de Rostam a un remède, mais refuse de le donner à temps. La ville d’Aybak, dans le nord de l’Afghanistan, se trouve dans la province de Samangan et est associée au récit : le cercle est donc approximatif. Près de la ville se trouve Takht-e Rostam, le trône de Rostam. C’est en fait un monastère bouddhique creusé dans la roche aux IVe et Ve siècles."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Aybak, Samangan",
+          "en": "Aybak, Samangan",
+          "de": "Aibak, Samangan",
+          "es": "Aybak, Samangán",
+          "fr": "Aybak, Samangan"
+        },
+        "lat": 36.26528,
+        "lon": 68.01667,
+        "approx": true
+      },
+      "sources": [
+        "wp-rostam-and-sohrab",
+        "wp-aybak-samangan"
+      ]
+    },
+    {
+      "id": "udvada",
+      "at": 1742,
+      "camera": {
+        "lat": 20.4875,
+        "lon": 72.87056,
+        "zoom": 2.5
+      },
+      "chapter": {
+        "sv": "Så firas det i dag",
+        "en": "How it is celebrated today",
+        "de": "So wird heute gefeiert",
+        "es": "Cómo se celebra hoy",
+        "fr": "Comment on le fête aujourd’hui"
+      },
+      "title": {
+        "sv": "Den heliga elden i Udvada",
+        "en": "The sacred fire in Udvada",
+        "de": "Das heilige Feuer in Udvada",
+        "es": "El fuego sagrado de Udvada",
+        "fr": "Le feu sacré d’Udvada"
+      },
+      "text": {
+        "sv": "Zoroastrismen lever. När Iran hade erövrats av muslimska härar flyttade en del zoroastrier till Indien. Deras ättlingar kallas parser. Enligt en parsisk berättelse från 1500-talet rörde en präst ned socker i en kanna mjölk inför den lokale härskaren, för att visa att de skulle smälta in. När de kom är omstritt. Forskare har föreslagit 716, 765 och 936. Eldtemplet i Udvada invigdes 1742 och räknas som det heligaste i Indien. Dit kommer pilgrimer från hela världen. Elden är en symbol för Ahura Mazda. Vid folkräkningen 2011 fanns 57 264 parser i Indien.",
+        "en": "Zoroastrianism is alive. After Muslim armies had conquered Iran, some Zoroastrians moved to India. Their descendants are called Parsis. According to a Parsi story from the 16th century, a priest stirred sugar into a jug of milk before the local ruler to show that they would blend in. When they came is disputed. Scholars have suggested 716, 765 and 936. The fire temple in Udvada was consecrated in 1742 and is regarded as the most sacred in India. Pilgrims come there from all over the world. The fire is a symbol of Ahura Mazda. The 2011 census counted 57,264 Parsis in India.",
+        "de": "Der Zoroastrismus lebt. Nachdem muslimische Heere Iran erobert hatten, zogen manche Zoroastrier nach Indien. Ihre Nachkommen heißen Parsen. Einer parsischen Erzählung aus dem 16. Jahrhundert zufolge rührte ein Priester vor dem örtlichen Herrscher Zucker in einen Krug Milch, um zu zeigen, dass sie sich einfügen würden. Wann sie kamen, ist umstritten. Forscher haben 716, 765 und 936 vorgeschlagen. Der Feuertempel in Udvada wurde 1742 geweiht und gilt als der heiligste in Indien. Pilger kommen aus aller Welt dorthin. Das Feuer ist ein Symbol für Ahura Mazda. Die Volkszählung von 2011 ergab 57.264 Parsen in Indien.",
+        "es": "El zoroastrismo está vivo. Después de que ejércitos musulmanes conquistaran Irán, algunos zoroastrianos se trasladaron a la India. A sus descendientes se les llama parsis. Según un relato parsi del siglo XVI, un sacerdote disolvió azúcar en una jarra de leche ante el gobernante local para mostrar que se integrarían. Se discute cuándo llegaron. Los investigadores han propuesto 716, 765 y 936. El templo del fuego de Udvada se consagró en 1742 y se considera el más sagrado de la India. Allí acuden peregrinos de todo el mundo. El fuego es un símbolo de Ahura Mazda. El censo de 2011 contó 57 264 parsis en la India.",
+        "fr": "Le zoroastrisme est vivant. Après la conquête de l’Iran par des armées musulmanes, des zoroastriens partirent pour l’Inde. Leurs descendants s’appellent les parsis. Selon un récit parsi du XVIe siècle, un prêtre fit fondre du sucre dans une cruche de lait devant le souverain local pour montrer qu’ils sauraient se fondre dans le pays. La date de leur arrivée est débattue. Des chercheurs ont proposé 716, 765 et 936. Le temple du feu d’Udvada fut consacré en 1742 et est considéré comme le plus sacré de l’Inde. Des pèlerins y viennent du monde entier. Le feu est un symbole d’Ahura Mazda. Le recensement de 2011 a compté 57 264 parsis en Inde."
+      },
+      "status": "omtvistat",
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Udvada",
+          "en": "Udvada",
+          "de": "Udvada",
+          "es": "Udvada",
+          "fr": "Udvada"
+        },
+        "lat": 20.4875,
+        "lon": 72.87056
+      },
+      "sources": [
+        "wp-zoroastrianism",
+        "wp-parsis",
+        "wp-udvada"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2026,
+      "camera": {
+        "lat": 31.90556,
+        "lon": 54.33917,
+        "zoom": 2.5
+      },
+      "chapter": {
+        "sv": "Så firas det i dag",
+        "en": "How it is celebrated today",
+        "de": "So wird heute gefeiert",
+        "es": "Cómo se celebra hoy",
+        "fr": "Comment on le fête aujourd’hui"
+      },
+      "title": {
+        "sv": "Nouruz och elden i dag",
+        "en": "Nowruz and the fire today",
+        "de": "Nouruz und das Feuer heute",
+        "es": "Noruz y el fuego hoy",
+        "fr": "Norouz et le feu aujourd’hui"
+      },
+      "text": {
+        "sv": "I världen finns omkring 125 000 zoroastrier, de flesta i Indien, Iran och Nordamerika. I Yazd i Iran har de ett eldtempel från 1934, där elden enligt traditionen har brunnit sedan omkring 470. Andra besökare ser den genom en glasruta. Nyåret nouruz, som Shahnameh knyter till Jamshid, kommer med vårdagjämningen och firas av över 300 miljoner människor. För zoroastrier, bahá’íer och ismailitiska muslimer är dagen helig, för de flesta andra är den en fest utan religion. I Iran dukar många ett bord med sju saker på bokstaven s. Berättare, naqqaler, framför än i dag Shahnameh. De har blivit få, och sedan 2011 står konsten på Unescos lista över hotade kulturarv.",
+        "en": "There are around 125,000 Zoroastrians in the world, most of them in India, Iran and North America. In Yazd in Iran they have a fire temple from 1934, where the fire according to tradition has burned since about 470. Other visitors see it through a pane of glass. The new year festival Nowruz, which the Shahnameh links to Jamshid, comes with the spring equinox and is celebrated by more than 300 million people. For Zoroastrians, Baháʼís and Ismaili Muslims the day is holy; for most others it is a festival without religion. In Iran many people set a table with seven things beginning with the letter s. Storytellers, naqqals, still perform the Shahnameh. They have become few, and since 2011 the art has been on UNESCO’s list of endangered heritage.",
+        "de": "Auf der Welt gibt es rund 125.000 Zoroastrier, die meisten in Indien, Iran und Nordamerika. In Yazd in Iran haben sie einen Feuertempel von 1934, in dem das Feuer der Überlieferung nach seit etwa 470 brennt. Andere Besucher sehen es durch eine Glasscheibe. Das Neujahrsfest Nouruz, das das Schahname mit Dschamschid verbindet, kommt mit der Tagundnachtgleiche im Frühling und wird von mehr als 300 Millionen Menschen gefeiert. Für Zoroastrier, Bahai und ismailitische Muslime ist der Tag heilig, für die meisten anderen ist es ein Fest ohne Religion. In Iran decken viele einen Tisch mit sieben Dingen, die mit dem Buchstaben s beginnen. Erzähler, Naqqals, tragen das Schahname noch heute vor. Es sind nur noch wenige, und seit 2011 steht die Kunst auf der UNESCO-Liste des gefährdeten Kulturerbes.",
+        "es": "En el mundo hay unos 125 000 zoroastrianos, la mayoría en la India, Irán y Norteamérica. En Yazd, en Irán, tienen un templo del fuego de 1934, donde, según la tradición, el fuego arde desde hacia el año 470. Los demás visitantes lo ven a través de un cristal. El año nuevo Noruz, que el Shahnameh vincula a Yamshid, llega con el equinoccio de primavera y lo celebran más de 300 millones de personas. Para los zoroastrianos, los bahaíes y los musulmanes ismaelíes el día es sagrado; para la mayoría de los demás es una fiesta sin religión. En Irán, muchos preparan una mesa con siete cosas que empiezan por la letra s. Los narradores, los naqqal, siguen representando el Shahnameh. Quedan pocos, y desde 2011 este arte está en la lista de la UNESCO del patrimonio en peligro.",
+        "fr": "Le monde compte environ 125 000 zoroastriens, la plupart en Inde, en Iran et en Amérique du Nord. À Yazd, en Iran, ils ont un temple du feu de 1934, où le feu brûle selon la tradition depuis environ 470. Les autres visiteurs le voient à travers une vitre. Le nouvel an Norouz, que le Shâhnâmeh rattache à Jamshid, arrive avec l’équinoxe de printemps et est fêté par plus de 300 millions de personnes. Pour les zoroastriens, les bahaïs et les musulmans ismaéliens, ce jour est sacré ; pour la plupart des autres, c’est une fête sans religion. En Iran, beaucoup dressent une table avec sept choses commençant par la lettre s. Des conteurs, les naqqals, interprètent encore le Shâhnâmeh. Ils sont devenus rares, et depuis 2011 cet art figure sur la liste de l’UNESCO du patrimoine en péril."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Yazd",
+          "en": "Yazd",
+          "de": "Yazd",
+          "es": "Yazd",
+          "fr": "Yazd"
+        },
+        "lat": 31.90556,
+        "lon": 54.33917
+      },
+      "sources": [
+        "wp-zoroastrianism",
+        "wp-yazd-atash-behram",
+        "un-nowruz",
+        "wp-nowruz",
+        "iranica-jamsid-ii",
+        "unesco-ich-naqqali",
+        "wp-naqqali"
+      ]
+    }
+  ]
+}
