@@ -66,15 +66,18 @@ export function createMedaljer(app) {
   // Smal skärm (#5507): medaljraden står på fast höjd och hamnade bakom Spela ämnet-raden och provlägesraden. Ligger någon av dem i vägen börjar raden under dem;
   // ryms den då inte ovanför ämnesraden eller kortet viker medaljerna (Visste du?-kortet finns kvar). Utan de två raderna är allt som förut.
   const smal = matchMedia('(max-width: 760px)');
+  let medaljpaus = false; // kortet är ihopfällt av medaljernas paus (ff.onNew nedan)
   function placera() {
     rad.style.removeProperty('top');
     lager.classList.remove('prova-trang');
     if (!smal.matches || lager.hidden) return;
     const ruta = id => { const n = $(id); return synlig(n) ? n.getBoundingClientRect() : null; };
+    // Telefonen i ämnesläget (#5554): ett hopfällt kort lämnar inte medaljerna kvar som ett femte lager över klotet,
+    // utom under medaljernas egen paus i uppspelningen, som fäller ihop kortet för att visa dem.
+    const hopfallt = $('funfact').classList.contains('ff-s-closed');
+    if (!hopfallt) medaljpaus = false;
+    else if (!medaljpaus && document.body.classList.contains('mobil-amne')) { lager.classList.add('prova-trang'); return; }
     const iRaden = !!$('amnen-spela')?.closest('#amne-rad'); // på telefon står Spela i ämnesraden, nedtill (#5554)
-    // Före start i ämnesläget ska ett hopfällt kort inte lämna medaljerna kvar som ett femte lager över klotet (#5554).
-    // En medaljpaus i uppspelningen fäller ihop kortet själv (autoClosed) och visar dem som förut.
-    if (iRaden && !ff.autoClosed && $('funfact').classList.contains('ff-s-closed')) { lager.classList.add('prova-trang'); return; }
     const overst = ['amnen-spela', 'prova-note'].filter(id => !(iRaden && id === 'amnen-spela')).map(ruta).filter(Boolean);
     if (!overst.length && !iRaden) return;
     const top = overst.length ? Math.ceil(Math.max(...overst.map(r => r.bottom)) - lager.getBoundingClientRect().top) + 8 : 0;
@@ -175,7 +178,7 @@ export function createMedaljer(app) {
     if (!timeline.playing || state.focus || lager.hidden) { nytt(); return; }
     app.playback.stopCountdown();
     // I mobilen hålls kortet hopfällt under pausen, så att medaljerna syns (samma tillfälliga stängning som en meny gör; sparas inte)
-    if (matchMedia('(max-width: 760px)').matches) { ff.autoClosed = true; ff._show(); }
+    if (matchMedia('(max-width: 760px)').matches) { medaljpaus = true; ff.autoClosed = true; ff._show(); }
     timeline.pause(ui('play.pausedFf'), false, `${ui('play.pausedFf')}. ${ff.announcement()}`);
   };
 

@@ -35774,6 +35774,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         await valj('#amne-ark [data-tema-spela="personer"]');
         await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
         await tp.locator('#detail .detail-close').tap();
+        // Medan det spelas viker ämnesraden på telefon (#5554): Lämna Följ lägger tillbaka den
+        await tp.locator('#amnen-spela .amnen-spela-lamna').tap();
         await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
         await tp.waitForTimeout(1200);
         nu = await lage();
