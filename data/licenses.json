@@ -3989,6 +3989,7 @@
         "wp-bunce-island",
         "wp-bunei",
         "wp-bunker-hill",
+        "wp-bunny-chow",
         "wp-bura-culture",
         "wp-buran-spacecraft",
         "wp-burana-tower",
@@ -4162,6 +4163,7 @@
         "wp-chad",
         "wp-chagatai-khanate",
         "wp-chaguaramas-trinidad-and-tobago",
+        "wp-chaleo-yoovidhya",
         "wp-challenger-deep",
         "wp-chalukya-dynasty",
         "wp-cham-language",
@@ -4205,6 +4207,7 @@
         "wp-charter-of-the-united-nations",
         "wp-chateau-frontenac",
         "wp-chatham-islands",
+        "wp-chatham-ontario",
         "wp-chaturbhuj-temple-gwalior",
         "wp-chaulukya-dynasty",
         "wp-chauvet-cave",
@@ -4352,6 +4355,7 @@
         "wp-coat-of-arms-ukraine",
         "wp-coatit",
         "wp-cobh",
+        "wp-coca-cola",
         "wp-cocoa-bean",
         "wp-cocoa-production-in-sao-tome-and-principe",
         "wp-cocoliztli",
@@ -4465,6 +4469,7 @@
         "wp-coremans-de-vriendt-law",
         "wp-corinth-canal",
         "wp-corlea-trackway",
+        "wp-corn-flakes",
         "wp-coro-venezuela",
         "wp-coronation-of-charlemagne",
         "wp-corpus-juris-civilis",
@@ -5077,6 +5082,7 @@
         "wp-falun-mine",
         "wp-famagusta",
         "wp-fanny-cochrane-smith",
+        "wp-fanta",
         "wp-fante-confederacy",
         "wp-far-eastern-championship-games",
         "wp-faras",
@@ -5835,6 +5841,7 @@
         "wp-hawaiian-islands",
         "wp-hawaiian-kingdom",
         "wp-hawaiian-language",
+        "wp-hawaiian-pizza",
         "wp-haya-people",
         "wp-hayabusa",
         "wp-haydarpasa-terminal",
@@ -6207,6 +6214,7 @@
         "wp-ifa",
         "wp-ife",
         "wp-igbo-ukwu",
+        "wp-ignacio-anaya",
         "wp-ignaz-semmelweis",
         "wp-iho-eleru",
         "wp-ilanga-lase-natal",
@@ -6283,6 +6291,7 @@
         "wp-inner-niger-delta",
         "wp-inquiry-into-the-good",
         "wp-insight-lander",
+        "wp-instant-noodles",
         "wp-institut-d-egypte",
         "wp-instrument-surrender-1971",
         "wp-insular-government-philippines",
@@ -6823,6 +6832,7 @@
         "wp-krak-des-chevaliers",
         "wp-krampus",
         "wp-krasnojarsk-meteorite",
+        "wp-krating-daeng",
         "wp-kremnica-mint",
         "wp-kristallnacht",
         "wp-krotoa",
@@ -7302,6 +7312,7 @@
         "wp-marco-polo",
         "wp-marco-polo-bridge-incident",
         "wp-mare-aux-songes",
+        "wp-margarine",
         "wp-maria-montessori",
         "wp-maria-saal",
         "wp-maria-sibylla-merian",
@@ -7380,6 +7391,7 @@
         "wp-mawangdui",
         "wp-mawangdui-silk-texts",
         "wp-mawlid",
+        "wp-max-keith",
         "wp-maxims-of-ptahhotep",
         "wp-may-1958-crisis",
         "wp-may-fourth-movement",
@@ -7403,6 +7415,7 @@
         "wp-meerut-mutiny",
         "wp-megaliths-in-the-netherlands",
         "wp-megalocnus",
+        "wp-mege-mouries",
         "wp-mehrgarh",
         "wp-meiji-constitution",
         "wp-meiji-restoration",
@@ -7504,6 +7517,7 @@
         "wp-moldavia",
         "wp-moldova",
         "wp-mombasa",
+        "wp-momofuku-ando",
         "wp-mon-emblem",
         "wp-mona-lisa",
         "wp-monaco",
@@ -7648,6 +7662,7 @@
         "wp-nabataean-kingdom",
         "wp-nabataeans",
         "wp-nabta-playa",
+        "wp-nachos",
         "wp-nader-shah",
         "wp-nader-shahs-invasion-of-india",
         "wp-nadia-comaneci",
@@ -8321,6 +8336,7 @@
         "wp-postage-stamps-afghanistan",
         "wp-potala-palace",
         "wp-potato",
+        "wp-potato-chip",
         "wp-potato-edict",
         "wp-potlatch",
         "wp-potlatch-ban",
@@ -9759,6 +9775,7 @@
         "wp-temple-of-the-tooth",
         "wp-temple-of-zeus-olympia",
         "wp-templo-mayor",
+        "wp-tempura",
         "wp-ten-tragic-days",
         "wp-tendaguru-formation",
         "wp-tenerian-culture",
@@ -10248,6 +10265,7 @@
         "wp-vasco-da-gama",
         "wp-vasco-nunez-de-balboa",
         "wp-vatican-city",
+        "wp-vegemite",
         "wp-vel-dhiv-roundup",
         "wp-velodrome-dhiver",
         "wp-velu-nachiyar",
@@ -10305,6 +10323,7 @@
         "wp-vilnius-university",
         "wp-vimose-inscriptions",
         "wp-vinca-culture",
+        "wp-vincennes",
         "wp-vindobona",
         "wp-virginia-tacci",
         "wp-virunga-national-park",
@@ -16152,10 +16171,23 @@
       ]
     },
     {
+      "license": "© Atlas Obscura (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "atlas-obscura-fanta"
+      ]
+    },
+    {
       "license": "© BBC (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "bbc-kiplingcotes-derby-500",
-        "bbc-sporting-nation-golf-1744"
+        "bbc-sporting-nation-golf-1744",
+        "bbc-tempura"
+      ]
+    },
+    {
+      "license": "© Bega (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "vegemite-heritage"
       ]
     },
     {
@@ -16296,6 +16328,12 @@
       ]
     },
     {
+      "license": "© Georgia Humanities (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "new-georgia-coca-cola"
+      ]
+    },
+    {
       "license": "© Gobierno de Canarias (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "gobierno-canarias-montevideo-300"
@@ -16324,7 +16362,9 @@
     {
       "license": "© History (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "history-com-ketchup"
+        "history-com-cereal-kellogg",
+        "history-com-ketchup",
+        "history-com-potato-chip"
       ]
     },
     {
@@ -16368,6 +16408,12 @@
       "sourceIds": [
         "ipu-1994-sydafrika",
         "ipu-kvinnors-rostratt"
+      ]
+    },
+    {
+      "license": "© JSTOR Daily (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "jstor-daily-potato-chip"
       ]
     },
     {
@@ -16550,6 +16596,12 @@
       ]
     },
     {
+      "license": "© NPR (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "npr-bunny-chow"
+      ]
+    },
+    {
       "license": "© NZME (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "whanganui-chronicle-rugby-1869"
@@ -16610,6 +16662,12 @@
       "license": "© Nelson Mandela Foundation; kort citat med källhänvisning (citaträtt), ingen annan text kopierad",
       "sourceIds": [
         "nmf-prepared-to-die"
+      ]
+    },
+    {
+      "license": "© Nissin Foods (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "nissin-history"
       ]
     },
     {
@@ -16763,6 +16821,8 @@
     {
       "license": "© Snopes (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "snopes-corn-flakes",
+        "snopes-fanta",
         "snopes-moai"
       ]
     },
@@ -16994,6 +17054,12 @@
       "license": "© The Boat Race Company (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "theboatrace-origins"
+      ]
+    },
+    {
+      "license": "© The Coca-Cola Company (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "coca-cola-company-history"
       ]
     },
     {
