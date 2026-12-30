@@ -5633,13 +5633,14 @@ async function run(browser, vp) {
       await oppna.dispatchEvent('click');
       await d.locator('[data-korthet]').first().waitFor({ state: 'attached', timeout: T.step });
       const s = await d.evaluate(x => ({
-        ordning: [...x.querySelectorAll('h3, h4, [data-id]')].map(e => e.dataset.id ?? e.textContent).filter((v, i, a) => i >= a.indexOf('Mytologi')),
+        ordning: [...x.querySelectorAll('h3, h4, h3 ~ ul [data-id]')].map(e => e.dataset.id ?? e.textContent),
         text: [...x.querySelectorAll('[data-korthet]')].map(k => k.open && k.innerText.length > 700 && k.querySelectorAll('a[href^="https://"]').length > 1),
         nycklar: (x.textContent.match(/prova\.vasen\.[\w.]+|undefined/g) ?? []).join(), bred: x.scrollWidth > x.clientWidth }));
-      // Ordningen följer datan: varje mytologis sammanfattning och sedan dess gestalter (#5514)
-      const { intros } = await tp.evaluate(async () => (await fetch('data/prova-vasen.json')).json()), sistaId = intros.at(-1).beings.at(-1);
-      const vantad = await tp.evaluate(async lista => { const ui = await (await fetch('data/ui/sv.json')).json(); return ['Mytologi', ...lista.flatMap(i => [ui[`prova.vasen.brief.${i.id}`], ...i.beings])].join('|'); }, intros);
-      if (intros.length < 3 || s.ordning.join('|') !== vantad) throw new Error(`ordningen: ${s.ordning.join('|')}, väntat ${vantad}`);
+      const { intros } = await tp.evaluate(async () => (await fetch('data/prova-vasen.json')).json());
+      const vantad = await tp.evaluate(async () => { // ur datan: varje rubrik följs av sina gestalter, och en levande religion har inga (#5515)
+        const [v, u] = await Promise.all(['data/prova-vasen.json', 'data/ui/sv.json'].map(async f => (await fetch(f)).json()));
+        return ['Mytologi', ...v.intros.flatMap(i => [u[`prova.vasen.brief.${i.id}`], ...i.beings])]; });
+      if (intros.length < 4 || s.ordning.join('|') !== vantad.join('|') || !vantad.join('|').startsWith('Mytologi|Grekisk mytologi i korthet|herakles|Nordisk mytologi i korthet|tor')) throw new Error(`ordningen: ${s.ordning.join('|')}`);
       if (s.nycklar || s.bred || !s.text.every(Boolean)) throw new Error(JSON.stringify(s));
       // Besökarens egen rullning, inte scrollIntoView, som också rullar en ruta med overflow: hidden. Mushjulet på datorn, ett svep med fingret på mobil (#5508)
       const rulla = async () => {
@@ -5660,9 +5661,10 @@ async function run(browser, vp) {
         await cdp.detach();
       };
       const framme = sel => tp.waitForFunction(s => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(), t = e.closest('.prova-myt-text').getBoundingClientRect(); return r.top >= t.top - 1 && r.bottom <= Math.min(t.bottom, innerHeight) + 1; }, sel, { timeout: T.step });
-      // Listan: sista posten går att nå
+      // Listan: slutet går att nå. Bara underkanten mäts, för det sista kan vara högre än rutan (#5515)
       await rulla();
-      await framme(`#prova-vasen [data-id="${sistaId}"]`).catch(() => { throw new Error('listans sista post går inte att rulla fram'); });
+      await tp.waitForFunction(() => { const t = document.querySelector('#prova-vasen .prova-myt-text'), r = t.lastElementChild.getBoundingClientRect(); return r.bottom > 0 && r.bottom <= Math.min(t.getBoundingClientRect().bottom, innerHeight) + 1; }, null, { timeout: T.step })
+        .catch(() => { throw new Error('listans slut går inte att rulla fram'); });
       // Kortet för Herakles: källorna och knappen Visa på globen längst ned går att nå
       await d.locator('[data-id="herakles"]').dispatchEvent('click');
       await d.locator('[data-glob]').waitFor({ state: 'attached', timeout: T.step });
@@ -8529,7 +8531,7 @@ async function run(browser, vp) {
   });
 
   // #1920: vanliga turer (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
-  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
+  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
     const turen = JSON.parse(fs.readFileSync(`data/turer/${turId}.json`, 'utf8'));
     const lp = await context.newPage();
     const errs = [];

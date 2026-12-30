@@ -45,7 +45,7 @@ test('varje gammal bokbild finns, har bildtext, upphovsperson, fri licens och fi
 });
 
 test('mytologierna i korthet: fem språk, lagom långa, källor, rubrik och varje gud eller hjälte under en av dem (#5485)', () => {
-  // En sammanfattning per mytologi i ämnet Religion, i samma ordning (data/amnen.json)
+  // En sammanfattning per mytologi i ämnet Religion, i samma ordning (data/amnen.json). En levande religion har inga figurer: beings är då tom (#5515)
   const listade = JSON.parse(las('data/amnen.json')).amnen.flatMap(a => a.mytologier ?? []).map(m => m.id);
   assert.ok(listade.length >= 3);
   assert.deepEqual(intros.map(i => i.id), listade);
