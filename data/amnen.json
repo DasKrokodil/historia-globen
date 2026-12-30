@@ -146,6 +146,11 @@
             "fr": "Mythologie finnoise et carélienne"
           },
           "tur": "kalevala-och-runosangarna"
+        },
+        {
+          "id": "persisk",
+          "namn": {"sv": "Persisk mytologi", "en": "Persian mythology", "de": "Persische Mythologie", "es": "Mitología persa", "fr": "Mythologie persane"},
+          "tur": "shahnameh-zahhak-simorg-och-rostam"
         }
       ]
     },
