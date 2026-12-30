@@ -2472,6 +2472,7 @@
 "habsburg-tar-temesvar-1716":{"place":{"es":"Temeşvar, Imperio otomano (hoy Timișoara, Rumania)"},"title":{"es":"El ejército de los Habsburgo toma Temeşvar"}},
 "chihuahua-grundas-1709":{"place":{"es":"Chihuahua, Nueva España (hoy México)"},"title":{"es":"Se funda la ciudad de Chihuahua"}},
 "caracas-grundas-1567":{"place":{"es":"Caracas, Venezuela"},"title":{"es":"Se funda Caracas"}},
+"bountys-myterister-pa-pitcairn-1790":{"place":{"es":"Pitcairn, océano Pacífico"},"title":{"es":"Los amotinados de la Bounty se instalan en Pitcairn"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "grundlagen-i-cadiz":{"place":{"es":"Cádiz, España"},"title":{"es":"La Constitución de Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"es":"Lima"},"title":{"es":"Se proclama la independencia del Perú"}},
 "forsta-opiumkriget":{"place":{"es":"La costa de China desde el río de las Perlas hasta el Yangtze (comenzó en Kowloon, en el actual Hong Kong)"},"title":{"es":"La primera guerra del Opio"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -3192,6 +3193,8 @@
 "jordbavningen-i-arica-1868":{"place":{"es":"Arica, Perú (hoy Chile)"},"title":{"es":"Un terremoto y un tsunami arrasan Arica"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "yavari-sjosatts-pa-titicaca-1870":{"place":{"es":"Puno, lago Titicaca, Perú"},"title":{"es":"Se bota el vapor Yavari en el lago Titicaca"}},
 "skattjagaren-pa-cocoson-1897":{"place":{"es":"Isla del Coco, Costa Rica"},"title":{"es":"Un buscador de tesoros es nombrado gobernador de la isla del Coco"}},
+"guldrushen-i-collingwood-1856":{"place":{"es":"Collingwood, valle del Aorere, Nueva Zelanda"},"title":{"es":"Fiebre del oro en Collingwood"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"pitcairnborna-flyttar-till-norfolk-1856":{"place":{"es":"Pitcairn, océano Pacífico"},"title":{"es":"Todo Pitcairn se muda a la isla Norfolk"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "white-australia-politiken":{"place":{"es":"Toda Australia (legislación de inmigración)"},"title":{"es":"La política de la Australia Blanca: ley de 1901, desmantelada hacia 1973"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "kvinnor-far-rostratt-1902":{"place":{"es":"Toda Australia (ley federal)"},"title":{"es":"Las australianas logran el voto, pero los aborígenes quedan excluidos"}},
 "kiruna-grundas-1900":{"place":{"es":"Kiruna, Suecia"},"title":{"es":"Se funda Kiruna"},"note":{"title":{"es":"Sobre la fecha"}}},
@@ -3745,6 +3748,8 @@
 "fosfatet-pa-makatea-1908":{"place":{"es":"Makatea, islas Tuamotu, Polinesia Francesa"},"title":{"es":"La extracción de fosfato en Makatea"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "brooklands-oppnar-1907":{"place":{"es":"Brooklands, Weybridge, Surrey, Inglaterra"},"title":{"es":"Abre el circuito de Brooklands"}},
 "branden-i-thessaloniki-1917":{"place":{"es":"Tesalónica, Grecia"},"title":{"es":"El gran incendio de Tesalónica"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"jordbavningen-i-murchison-1929":{"place":{"es":"Murchison, Nueva Zelanda"},"title":{"es":"El terremoto de Murchison"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"abel-tasman-nationalpark-1942":{"place":{"es":"Parque nacional Abel Tasman, Nueva Zelanda"},"title":{"es":"Se inaugura el parque nacional Abel Tasman"}},
 "kvinnor-rostar-1946":{"place":{"es":"Todo Japón (elecciones a la Dieta en todo el país)"},"title":{"es":"Las japonesas votan por primera vez"},"note":{"title":{"es":"Las fuentes difieren"}}},
 "japans-konstitution-1947":{"place":{"es":"Todo Japón (la constitución rige en todo el país)"},"title":{"es":"Entra en vigor la nueva constitución de Japón"}},
 "snowy-mountains-scheme-bors":{"place":{"es":"Adaminaby, Nueva Gales del Sur (obras en las Snowy Mountains)"},"title":{"es":"Comienza el Snowy Mountains Scheme"},"note":{"title":{"es":"Las fuentes difieren"}}},
@@ -4810,5 +4815,6 @@
 "chinchorro-blir-varldsarv-2021":{"place":{"es":"Arica y Camarones, Chile (marcador en Arica)"},"title":{"es":"Los cementerios chinchorro se convierten en Patrimonio Mundial"}},
 "candelariafesten-i-puno-2014":{"place":{"es":"Puno, Perú"},"title":{"es":"La fiesta de la Candelaria de Puno pasa a ser patrimonio inmaterial"}},
 "kristallgrottan-i-naica-2000":{"place":{"es":"Naica, Chihuahua, México"},"title":{"es":"Se descubre la Cueva de los Cristales de Naica"}},
-"caracazo-1989":{"place":{"es":"Caracas, Venezuela"},"title":{"es":"El Caracazo"},"note":{"title":{"es":"Las fuentes difieren"}}}
+"caracazo-1989":{"place":{"es":"Caracas, Venezuela"},"title":{"es":"El Caracazo"},"note":{"title":{"es":"Las fuentes difieren"}}},
+"henderson-blir-varldsarv-1988":{"place":{"es":"Isla Henderson, islas Pitcairn"},"title":{"es":"La isla Henderson se convierte en Patrimonio Mundial"}}
 }}
