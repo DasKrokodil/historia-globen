@@ -87,7 +87,7 @@ export async function createAnimationer(app) {
     stegDet.classList.toggle('sr-only', !syns); stegDet.classList.toggle('animation-steg-syns', syns);
     stegSum.tabIndex = syns ? 0 : -1; // dold lista: Tab ska inte landa på något osynligt (#5447)
     stegSum.textContent = ui('animation.stepsTitle');
-    stegDet.open = !syns || !smalt.matches || (innerHeight >= 720 && !nu.scen?.kartbild); // på en låg mobil, och framför en världskarta (#5461), ligger listan bakom en knapp
+    stegDet.open = !syns || !smalt.matches; // på mobil ligger listan bakom en knapp, så att den inte täcker klotet (#5461, #5479, #5483)
   }
   const sidrad = rad('p', 'animation-sidor'), norr = rad('p', 'animation-norr'); // bara i slagvyn: sidornas namn, och att skissen är schematisk, står fast
   ruta.append(klocka, sidrad, norr, rubrik, stegDet, om, knappar);
@@ -307,7 +307,7 @@ export async function createAnimationer(app) {
   function begransa() {
     if (!nu || ruta.hidden) return;
     if (slagvy()) { ruta.style.maxHeight = ''; return; } // höjden står i stilmallen
-    const plats = !smalt.matches ? 4 : nu.scen?.kartbild ? Math.min(160, innerHeight / 5) : nu.scen?.figurText ? (innerHeight < 720 ? 110 : 200) : 4; // kartbild: seriens världskarta får alltid plats över rutan (#5461)
+    const plats = !smalt.matches ? 4 : nu.scen?.kartbild ? Math.min(160, innerHeight / 5) : nu.scen?.figurText ? (innerHeight < 720 ? 110 : 200) : Math.min(200, innerHeight / 4); // på mobil får klotet eller skissen alltid plats över rutan (#5461, #5479)
     const under = document.querySelector('.masthead').getBoundingClientRect().bottom + plats;
     ruta.style.maxHeight = `${Math.max(170, Math.round(ruta.getBoundingClientRect().bottom - under))}px`;
   }

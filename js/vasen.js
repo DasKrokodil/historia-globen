@@ -47,11 +47,12 @@ export async function createVasen(app) {
     }
   })();
 
+  let vald = null; // väsendet som besökaren bad att få se: det får plats först, så att en granne inte döljer det
   function rita() {
     const in1 = globe.group.getWorldQuaternion(new THREE.Quaternion()).invert(), skarmUpp = new THREE.Vector3(0, 1, 0).applyQuaternion(in1), kamera = globe.camera.position.clone().applyQuaternion(in1);
     const tan = Math.tan(globe.camera.fov * Math.PI / 360), h = globe.canvas.clientHeight || 1, z = globe.camera.position.z;
     const px = 2 * tan * Math.max(0.3, z - R) / h, bredd = px * Math.max(MINST, Math.min(STORST, ANDEL * R * h / (2 * tan * z))), tagna = [];
-    for (const p of poster) {
+    for (const p of vald ? [vald, ...poster.filter(o => o !== vald)] : poster) {
       if (!p.mesh) continue;
       p.mesh.visible = p.skugga.visible = val.pa() && globe.markerGroup.visible && !globe.regionOpen && globe.project(p.normal.clone().multiplyScalar(MARK)).facing > 0.08;
       if (!p.mesh.visible) continue;
@@ -118,7 +119,7 @@ export async function createVasen(app) {
   dialog.id = 'prova-vasen'; dialog.className = 'prova-myt prova-vasen'; dialog.setAttribute('aria-labelledby', 'prova-vasen-titel');
   document.body.append(dialog);
   let oppnare = null, oppet = null; // oppet: väsendet vars kort visas
-  const huvud = alla => `<header><h2 id="prova-vasen-titel">${esc(u('title'))}</h2>${alla ? `<button type="button" data-alla>${esc(u('all'))}</button>` : ''}<button type="button" data-stang>${esc(ui('common.close'))}</button></header>`;
+  const huvud = (alla, myt = false) => `<header><h2 id="prova-vasen-titel">${esc(u(myt ? 'myth' : 'title'))}</h2>${alla ? `<button type="button" data-alla>${esc(u('all'))}</button>` : ''}<button type="button" data-stang>${esc(ui('common.close'))}</button></header>`;
   function visa(html) {
     dialog.innerHTML = html;
     dialog.querySelector('[data-stang]').addEventListener('click', () => dialog.close());
@@ -128,7 +129,7 @@ export async function createVasen(app) {
   }
   function lista() {
     oppet = null;
-    visa(`${huvud(false)}<div class="prova-myt-text"><p>${esc(u('intro'))}</p><ul>${poster.map(({ b }) => `<li><button type="button" data-id="${esc(b.id)}"><b>${esc(t(b.name))}</b><small>${esc(t(b.place))}</small></button></li>`).join('')}</ul></div>`);
+    visa(`${huvud(false)}<div class="prova-myt-text"><p>${esc(u('intro'))}</p>${[poster.filter(p => p.b.group !== 'myt'), poster.filter(p => p.b.group === 'myt')].map((lista, i) => `${i ? `<h3>${esc(u('myth'))}</h3><p>${esc(u('mythIntro'))}</p>` : ''}<ul>${lista.map(({ b }) => `<li><button type="button" data-id="${esc(b.id)}"><b>${esc(t(b.name))}</b><small>${esc(t(b.place))}</small></button></li>`).join('')}</ul>`).join('')}</div>`);
     for (const k of dialog.querySelectorAll('[data-id]')) k.addEventListener('click', () => kort(poster.find(p => p.b.id === k.dataset.id)));
   }
   /** Den gamla bilden ur en bok eller handskrift, med upphovsperson, licens och länk till filsidan. */
@@ -136,12 +137,12 @@ export async function createVasen(app) {
   function kort({ b }) {
     const rv = REVIEW[b.review] ?? REVIEW.draft;
     oppet = b.id;
-    visa(`${huvud(true)}<article class="prova-myt-text"><div class="prova-vasen-bild" data-bild></div><p class="prova-myt-tid">${esc(t(b.place))}</p><h3 tabindex="-1">${esc(t(b.name))}</h3>
+    visa(`${huvud(true, b.group === 'myt')}<article class="prova-myt-text"><div class="prova-vasen-bild" data-bild></div><p class="prova-myt-tid">${esc(t(b.place))}</p><h3 tabindex="-1">${esc(t(b.name))}</h3>
       <h4>${esc(u('tale'))}</h4><p>${esc(t(b.tale))}</p><h4>${esc(u('origin'))}</h4><p>${esc(t(b.origin))}</p>${b.note ? `<p><em>${esc(t(b.note))}</em></p>` : ''}${bokbild(b.picture)}
       <p class="prova-myt-kallor">${esc(ui('detail.source'))} ${b.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ')}</p>
       <p><span class="review-badge ${rv.cls}">${esc(reviewLabel(b.review, 'Texten'))}</span></p><button type="button" data-glob>${esc(u('show'))}</button></article>`);
     dialog.querySelector('[data-alla]').addEventListener('click', lista);
-    dialog.querySelector('[data-glob]').addEventListener('click', () => { dialog.close(); globe.flyTo(b.lat, b.lon, app.layers.calm ? 1 : 900, { force: true }); });
+    dialog.querySelector('[data-glob]').addEventListener('click', () => { dialog.close(); vald = poster.find(p => p.b.id === b.id); globe.flyTo(b.lat, b.lon, app.layers.calm ? 1 : 900, { force: true }); });
     dialog.querySelector('h3').focus({ preventScroll: true });
     const ram = dialog.querySelector('[data-bild]');
     bild(b.figure, () => oppet === b.id).then(url => { if (url && ram.isConnected) ram.append(Object.assign(new Image(), { src: url, alt: ui('prova.vasen.alt', { name: t(b.name) }) })); })
