@@ -720,6 +720,83 @@
         "url": "https://commons.wikimedia.org/wiki/File:Yoruba_Shango.jpg",
         "checked": "2026-12-30"
       }
+    },
+    {
+      "id": "romersk",
+      "beings": [],
+      "text": {
+        "sv": "Romersk mytologi handlar mer om Rom än om hur världen kom till. Människor har ofta huvudrollen. Hjälten Aeneas, son till gudinnan Venus, flyr från det brinnande Troja, möter drottning Dido i Karthago och går ner i dödsriket innan han når Italien. Långt senare ammas tvillingarna Romulus och Remus av en varginna. Romulus dödar sin bror och grundar Rom.\n\nJupiter härskar över gudarna, och Juno är hans hustru och trojanernas fiende. Mars är krigets gud och tvillingarnas far. Vesta vakar över härden, och Janus över början och dörrar. Många gudar liknar de grekiska: Jupiter liknar Zeus, Venus Afrodite. Janus har ingen känd grekisk motsvarighet.\n\nNär Romulus försvinner i ett oväder säger man att han har blivit gud. Senare kallas han Quirinus.",
+        "en": "Roman mythology is more about Rome than about how the world began. Humans often play the leading part. The hero Aeneas, son of the goddess Venus, flees burning Troy, meets Queen Dido in Carthage and goes down to the underworld before he reaches Italy. Much later the twins Romulus and Remus are suckled by a she-wolf. Romulus kills his brother and founds Rome.\n\nJupiter rules the gods, and Juno is his wife and the enemy of the Trojans. Mars is the god of war and father of the twins. Vesta watches over the hearth, and Janus over beginnings and doors. Many gods resemble the Greek ones: Jupiter resembles Zeus, Venus Aphrodite. Janus has no known Greek counterpart.\n\nWhen Romulus vanishes in a storm, people say that he has become a god. Later he is called Quirinus.",
+        "de": "Die römische Mythologie handelt mehr von Rom als von der Entstehung der Welt. Oft spielen Menschen die Hauptrolle. Der Held Aeneas, Sohn der Göttin Venus, flieht aus dem brennenden Troja, begegnet Königin Dido in Karthago und steigt in die Unterwelt hinab, bevor er Italien erreicht. Viel später werden die Zwillinge Romulus und Remus von einer Wölfin gesäugt. Romulus tötet seinen Bruder und gründet Rom.\n\nJupiter herrscht über die Götter, und Juno ist seine Frau und die Feindin der Trojaner. Mars ist der Gott des Krieges und Vater der Zwillinge. Vesta wacht über den Herd, Janus über Anfänge und Türen. Viele Götter ähneln den griechischen: Jupiter ähnelt Zeus, Venus Aphrodite. Für Janus ist keine griechische Entsprechung bekannt.\n\nAls Romulus in einem Unwetter verschwindet, heißt es, er sei ein Gott geworden. Später wird er Quirinus genannt.",
+        "es": "La mitología romana trata más de Roma que del origen del mundo. A menudo los protagonistas son seres humanos. El héroe Eneas, hijo de la diosa Venus, huye de Troya en llamas, conoce a la reina Dido en Cartago y baja al inframundo antes de llegar a Italia. Mucho después, una loba amamanta a los gemelos Rómulo y Remo. Rómulo mata a su hermano y funda Roma.\n\nJúpiter gobierna a los dioses y Juno es su esposa y enemiga de los troyanos. Marte es el dios de la guerra y padre de los gemelos. Vesta vela por el hogar, y Jano por los comienzos y las puertas. Muchos dioses se parecen a los griegos: Júpiter a Zeus, Venus a Afrodita. No se conoce un equivalente griego de Jano.\n\nCuando Rómulo desaparece en una tormenta, se dice que se ha convertido en dios. Más tarde se le llama Quirino.",
+        "fr": "La mythologie romaine parle davantage de Rome que de l’origine du monde. Les humains y tiennent souvent le premier rôle. Le héros Énée, fils de la déesse Vénus, fuit Troie en flammes, rencontre la reine Didon à Carthage et descend aux Enfers avant d’atteindre l’Italie. Bien plus tard, une louve allaite les jumeaux Romulus et Rémus. Romulus tue son frère et fonde Rome.\n\nJupiter règne sur les dieux, et Junon est son épouse et l’ennemie des Troyens. Mars est le dieu de la guerre et le père des jumeaux. Vesta veille sur le foyer, Janus sur les commencements et les portes. Beaucoup de dieux ressemblent aux dieux grecs : Jupiter à Zeus, Vénus à Aphrodite. On ne connaît pas d’équivalent grec de Janus.\n\nQuand Romulus disparaît dans un orage, on dit qu’il est devenu un dieu. Plus tard, on l’appelle Quirinus."
+      },
+      "known": {
+        "sv": "Myterna är berättelser, inte belagda händelser. Vi känner dem mest från författare under kejsar Augustus, framför allt Vergilius och Livius, och de gav stöd åt kejsarens makt. Att Troja, Karthago, Cumae och Lavinium har funnits är säkert. Rom växte enligt arkeologerna fram ur flera byar, inte genom en enda grundare. Belagt är att gudarna dyrkades, till exempel i Vestas tempel vid Forum. Månaderna januari, mars och juni har fått namn efter gudarna. I dag finns det grupper som dyrkar dem på nytt. Turen Aeneas, Romulus och Remus följer berättelserna. Läs mer i källorna här under.",
+        "en": "The myths are stories, not documented events. We know them mostly from authors under the emperor Augustus, above all Virgil and Livy, and they lent support to the emperor’s power. That Troy, Carthage, Cumae and Lavinium existed is certain. According to archaeologists, Rome grew out of several villages, not through a single founder. It is documented that the gods were worshipped, for example in the temple of Vesta by the Forum. The months January, March and June are named after gods. Today there are groups who worship them anew. The tour Aeneas, Romulus and Remus follows the stories. Read more in the sources below.",
+        "de": "Die Mythen sind Erzählungen, keine belegten Ereignisse. Wir kennen sie vor allem von Autoren unter Kaiser Augustus, besonders Vergil und Livius, und sie stützten die Macht des Kaisers. Dass es Troja, Karthago, Cumae und Lavinium gab, ist sicher. Rom entstand nach Ansicht der Archäologen aus mehreren Dörfern, nicht durch einen einzigen Gründer. Belegt ist, dass die Götter verehrt wurden, zum Beispiel im Tempel der Vesta am Forum. Die Monate Januar, März und Juni sind nach Göttern benannt. Heute gibt es Gruppen, die sie wieder verehren. Die Tour Aeneas, Romulus und Remus folgt den Erzählungen. Mehr dazu lesen Sie in den Quellen unten.",
+        "es": "Los mitos son relatos, no hechos documentados. Los conocemos sobre todo por autores de la época del emperador Augusto, en especial Virgilio y Livio, y sirvieron de apoyo al poder del emperador. Es seguro que Troya, Cartago, Cumas y Lavinio existieron. Según los arqueólogos, Roma surgió de varias aldeas, no por obra de un único fundador. Está documentado que se veneraba a los dioses, por ejemplo en el templo de Vesta junto al Foro. Los meses de enero, marzo y junio llevan nombres de dioses. Hoy hay grupos que vuelven a venerarlos. El recorrido Eneas, Rómulo y Remo sigue los relatos. Puede leer más en las fuentes de abajo.",
+        "fr": "Les mythes sont des récits, pas des événements attestés. Nous les connaissons surtout par des auteurs de l’époque de l’empereur Auguste, en particulier Virgile et Tite-Live, et ils appuyaient le pouvoir de l’empereur. Il est certain que Troie, Carthage, Cumes et Lavinium ont existé. Selon les archéologues, Rome est née de plusieurs villages, et non d’un fondateur unique. Il est attesté que les dieux étaient honorés, par exemple dans le temple de Vesta près du Forum. Les mois de janvier, mars et juin portent des noms de dieux. Aujourd’hui, des groupes les honorent de nouveau. La visite Énée, Romulus et Rémus suit les récits. Pour en savoir plus, consultez les sources ci-dessous."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "romersk mytologi – Store norske leksikon",
+          "url": "https://snl.no/romersk_mytologi"
+        },
+        {
+          "title": "Vergilius, Aeneiden, översatt av J. W. Mackail – Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/22456"
+        },
+        {
+          "title": "Livius, Roms historia, bok 1–8, översatt av D. Spillan – Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/19725"
+        },
+        {
+          "title": "Romulus og Remus – Store norske leksikon",
+          "url": "https://snl.no/Romulus_og_Remus"
+        },
+        {
+          "title": "Roman mythology – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Roman_mythology"
+        },
+        {
+          "title": "Janus – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Janus"
+        },
+        {
+          "title": "Juno (mythology) – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Juno_(mythology)"
+        },
+        {
+          "title": "Vesta – Store norske leksikon",
+          "url": "https://snl.no/Vesta"
+        },
+        {
+          "title": "Founding of Rome – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Founding_of_Rome"
+        },
+        {
+          "title": "Temple of Vesta – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Temple_of_Vesta"
+        },
+        {
+          "title": "januar – Store norske leksikon",
+          "url": "https://snl.no/januar"
+        },
+        {
+          "title": "mars (måned) – Store norske leksikon",
+          "url": "https://snl.no/mars_-_m%C3%A5ned"
+        },
+        {
+          "title": "juni – Store norske leksikon",
+          "url": "https://snl.no/juni"
+        },
+        {
+          "title": "Reconstructionist Roman religion – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Reconstructionist_Roman_religion"
+        }
+      ]
     }
   ],
   "beings": [
