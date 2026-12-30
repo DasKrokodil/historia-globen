@@ -12834,6 +12834,21 @@
       }
     },
     {
+      "eventId": "louis-brailles-punktskrift-1829",
+      "eventTitle": "Louis Braille ger ut sin punktskrift",
+      "file": "images/events/louis-brailles-punktskrift-1829.webp",
+      "kind": "historisk",
+      "credit": "Henri Thiriat / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-louis-brailles-punktskrift-1829",
+        "title": "Engraving of Louis Braille by Henri Thiriat (cropped) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Engraving_of_Louis_Braille_by_Henri_Thiriat_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "lublinunionen",
       "eventTitle": "Lublinunionen: Polen och Litauen blir en stat",
       "file": "images/events/lublinunionen.webp",
