@@ -75,6 +75,7 @@ export async function createVasen(app) {
       stallPaMarken(p.mesh, p.skugga, { plats: p.plats, mot: kamera.clone().sub(p.plats).normalize(), skarmUpp, bredd, hojd: 1, vrid: VRID });
     }
     globe.canvas.dataset.vasen = tagna.length; // för webbläsarprovet
+    globe.canvas.dataset.vasenPunkter = rutor().map(r => `${r.p.b.id}:${((r.fot.x + r.topp.x) / 2).toFixed(0)},${((r.fot.y + r.topp.y) / 2).toFixed(0)}`).join(' '); // var figurerna står
   }
   globe.onFrame(rita);
 
