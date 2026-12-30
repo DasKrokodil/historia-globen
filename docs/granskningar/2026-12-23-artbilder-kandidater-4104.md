@@ -66,3 +66,17 @@ Bilderna i punkt 1 och 2 har ingen av oss sett ännu.
 2. **Harbin, grått ansikte:** [Moraes 2023](https://doi.org/10.6084/m9.figshare.24648591), figur 2.8–2.12. **Licensen är inte bekräftad:** figshares API anger ingen licens för posten (öppnat 2026-12-23), så bilderna får inte användas förrän licensen är läst på själva sidan eller i PDF:en. Underkäke och tänder är rekonstruerade.
 3. **Neandertalare:** grå approximation av en namngiven skalle, annars foto av en originalskalle.
 4. **Fossilfoton** för de andra arterna. De ska visas före tolkningarna.
+
+## Tillägg 2026-12-30: Harbin och nya kandidater
+
+Hämtningen `inkommande/artbilder-2` gav en användbar tolkning av Harbinskallen. Alla kandidater per art står i #3728.
+
+| Fil | Visar | Licens och upphov | Råd |
+|---|---|---|---|
+| [Homo longi, approximation 3](https://commons.wikimedia.org/wiki/File:Homo_longi_-_forensic_facial_approximation_3.jpg) | Harbinskallen, snett från sidan, grå och hårlös | CC BY 4.0, uppladdad av upphovspersonen Cicero Moraes (filsidan öppnad) | **Inlagd** på artkortet Denisovaner |
+| Homo longi, approximation 1 och 2 | Samma med färgad hud, hår och skägg | Samma (filsidorna öppnade) | Avstå: påhittad hud och påhittat hår |
+
+- **Licensfrågan är löst.** Figshares API anger ingen licens, men [artikeln själv](https://ortogonline.com/doc/pt_br/OrtogOnLineMag/7/Harbin.html) anger CC BY 4.0, liksom Commons-sidan.
+- **Så är bilden gjord,** enligt samma artikel: skallen återskapades i 3D ur tre filmer från Ni m.fl. 2021. Underkäken och tänderna kompletterades från en skalle av *Homo erectus*. Mjukdelarna anpassades från nutida människa och schimpans.
+- **Neandertalare** saknar fortfarande en godkänd tolkning.
+- **Granskning:** `forhistoriker` godkände motivet 2026-12-30. Bildtexten kompletterades efter granskningen med skallens ålder och med att *Homo longi* är ett förslag till artnamn.
