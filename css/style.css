@@ -6937,8 +6937,6 @@ body:has(#prova-relief) .places-here { top: 204px; }
    Allt som k1 döljer göms här och finns kvar i koden och utan provläget. Raderna sist i filen, så att konflikterna med andra pull requests blir små. */
 body.prova-amnen :is(#btn-events, #btn-layers, #btn-themes, #btn-tour, #btn-intro, #btn-quote, #btn-share, #btn-support, #quote-strip, #borja-har, #track-ff,
   #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, [data-group="map"]) { display: none !important; }
-body.prova-amnen :is(#btn-events, #btn-themes, #btn-tour, #btn-intro, #btn-quote, #btn-share, #quote-strip, #borja-har, #track-ff,
-  #btn-speed, #scale-switch, #timeline-legend, #panel-filters, .panel-filterbar, [data-group="map"], .step[data-step]) { display: none !important; }
 body.prova-amnen .more-menu .menu-group-btn { display: none !important; }
 body.prova-amnen .more-menu .menu-group-body, body.prova-amnen .more-menu .menu-group-body[hidden] { display: flex !important; padding: 0; }
 body.prova-amnen .more-menu .menu-group { border-top: 0; margin: 0; }
@@ -7201,6 +7199,7 @@ body.prova-amnen .app.focusing:has(#focus-bar:not([hidden]) #focus-action:not([h
 /* Stegknapparna −100 till +100 är tillbaka vid tidsreglaget i nya sidan (#4572, 2026-12-28: "Ja, tillbaka stegknapparna", #5159). Provläget medaljer göms dem (.prova-medaljer .step);
    i nya sidan står de kvar. Hastighetsknappen (#btn-speed) är fortfarande dold. Samma knappar och samma kod som förut (js/ui/timeline.js, stepBtns). */
 body.prova-amnen .prova-medaljer .step[data-step] { display: inline-block; }
+body.prova-amnen.nya-start .step[data-step] { display: none; }
 body.prova-amnen.nya-start .prova-medaljer .step[data-step] { display: none; } /* startbilden (K1) är oförändrad: stegknapparna kommer vid första trycket, som de andra extrakontrollerna */
 /* Mobilprov 2026-12-28: ett utfällt Visste du?-kort ska aldrig ha något ovanpå sig. Ämnesraden göms när kortet är helt utfällt, och rutan Länder och landskap här / Följ viker när kortet är öppet. */
 body.prova-amnen:has(#funfact.ff-s-full:not([hidden])) .amne-rad { visibility: hidden; }

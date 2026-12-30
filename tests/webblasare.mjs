@@ -4577,7 +4577,7 @@ async function run(browser, vp) {
       // Ett annat år stänger animationen
       await kort.click();
       await lage('playing');
-      await tp.locator('button[data-step="1"]').first().click();
+      await tp.locator('button[data-step="1"]:visible').click(); // det finns också en dold stegknapp (samma data-step) i sidan
       await lage('');
     });
     await animKor('animationer', { reducedMotion: 'reduce' }, async (tp, lage) => {
@@ -4620,7 +4620,7 @@ async function run(browser, vp) {
     const { tp, tctx, errs } = await touchPage(vp);
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
-      await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.goto(`${BASE}?visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
       await kort.waitFor({ timeout: T.load });
@@ -4659,7 +4659,7 @@ async function run(browser, vp) {
     const { tp, tctx, errs } = await touchPage(vp);
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
-      await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.goto(`${BASE}?visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
       await kort.waitFor({ timeout: T.load });
@@ -4689,7 +4689,7 @@ async function run(browser, vp) {
       // Väsen är på som standard och lägger raden "Visa listan över väsen" i sidhuvudet; på 400 px minskar den den fria ytan och Neapelbukten får inte plats: provet gäller animationen, så väsen stängs av
       await tp.addInitScript(() => { try { localStorage.setItem('hg-omrade-vasen', '0'); } catch { /* utan lagring */ } });
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
-      await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.goto(`${BASE}?visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
       await kort.waitFor({ timeout: T.load });
@@ -4785,7 +4785,7 @@ async function run(browser, vp) {
           await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
           await tp.addInitScript(() => { const nu = performance.now.bind(performance); performance.now = () => window.frysTid ?? nu(); });
           // Länken som står i pull requesten: vanliga inställningar, och händelsens kort öppnas med en synlig spelknapp
-          await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+          await tp.goto(`${BASE}?visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
           await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
           await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).waitFor({ state: 'visible', timeout: T.load });
           await tp.waitForFunction(y => location.hash.includes(`y=${y}`), ar, { timeout: T.step }); // länken gick till rätt år
@@ -4871,7 +4871,7 @@ async function run(browser, vp) {
     const { tp, tctx, errs } = await touchPage(vp);
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
-      await tp.goto(`${BASE}?prova=animationer&visa=vesuvius-79&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.goto(`${BASE}?visa=vesuvius-79&lang=sv`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.locator('#detail[data-event-id="vesuvius-79"] [data-moment]').waitFor({ state: 'visible', timeout: T.load });
       const stilla = () => tp.evaluate(async () => {
@@ -4899,7 +4899,7 @@ async function run(browser, vp) {
       const { tp, tctx, errs } = await touchPage(vp);
       try {
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
-        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.goto(`${BASE}?visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).waitFor({ state: 'visible', timeout: T.load });
         /** Kamerans läge när det har stått stilla i en halv sekund. */
@@ -4966,7 +4966,7 @@ async function run(browser, vp) {
     const { tp, tctx, errs } = await touchPage(vp);
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
-      await tp.goto(`${BASE}?prova=animationer&visa=krakatau-1883&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.goto(`${BASE}?visa=krakatau-1883&lang=sv`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.locator('#detail[data-event-id="krakatau-1883"] [data-moment]').waitFor({ state: 'visible', timeout: T.load });
       await tp.waitForTimeout(2500); // inflygningen till händelsen är klar
@@ -4992,7 +4992,7 @@ async function run(browser, vp) {
   const figurStart = async (id, fore, visning = vp, extra = {}) => {
     const { tp, tctx, errs } = await touchPage(visning, extra);
     await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
-    await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+    await tp.goto(`${BASE}?visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
     await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
     await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).waitFor({ state: 'visible', timeout: T.load });
     await tp.waitForTimeout(2500); // inflygningen till händelsen är klar
@@ -5064,7 +5064,7 @@ async function run(browser, vp) {
     const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
-      await tp.goto(`${BASE}?prova=animationer&visa=lei-aurea-1888&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.goto(`${BASE}?visa=lei-aurea-1888&lang=sv`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.locator('#detail [data-moment]').waitFor({ state: 'visible', timeout: T.load });
       await tp.waitForTimeout(2500);
@@ -5211,7 +5211,7 @@ async function run(browser, vp) {
       const { tp, tctx, errs } = await touchPage();
       try {
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
-        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.goto(`${BASE}?visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.addStyleTag({ content: '#labels, #animation-etiketter { visibility: hidden !important }' }); // bara det som ritas på klotet räknas
         const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
@@ -5267,7 +5267,7 @@ async function run(browser, vp) {
       try {
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
         await tp.addInitScript(() => { window.__ringar = 0; const a = CanvasRenderingContext2D.prototype.arc; CanvasRenderingContext2D.prototype.arc = function (...o) { if (window.__rakna && this.canvas.id !== 'globe-canvas') window.__ringar++; return a.apply(this, o); }; });
-        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.goto(`${BASE}?visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
         await kort.waitFor({ timeout: T.load });
@@ -5307,7 +5307,7 @@ async function run(browser, vp) {
       const { tp, tctx, errs } = await touchPage(vp, { reducedMotion: rorelse });
       try {
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
-        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.goto(`${BASE}?visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         const kort = tp.locator(`#detail[data-event-id="${id}"] [data-moment]`);
         await kort.waitFor({ timeout: T.load });
@@ -5349,7 +5349,7 @@ async function run(browser, vp) {
         await tp.setViewportSize({ width: bredd, height: hojd });
         if (lugn) await tp.emulateMedia({ reducedMotion: 'reduce' });
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
-        await tp.goto(`${BASE}?prova=animationer&visa=slaget-vid-hastings&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.goto(`${BASE}?visa=slaget-vid-hastings&lang=sv`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         const kort = tp.locator('#detail[data-event-id="slaget-vid-hastings"] [data-moment]');
         await kort.waitFor({ state: 'visible', timeout: T.load });
@@ -5379,7 +5379,7 @@ async function run(browser, vp) {
     const { tp, tctx, errs } = await touchPage();
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
-      await tp.goto(`${BASE}?prova=figurer,animationer&visa=auschwitz-befrias&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.goto(`${BASE}?visa=auschwitz-befrias&lang=sv`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.stillaPunkter?.startsWith('auschwitz-befrias:'), null, { timeout: T.load });
       await tp.locator('#detail[data-event-id="auschwitz-befrias"] [data-moment]').click();
@@ -5411,7 +5411,7 @@ async function run(browser, vp) {
       try {
         await tp.emulateMedia({ reducedMotion: 'reduce' });
         await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
-        await tp.goto(`${BASE}?prova=animationer&visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
+        await tp.goto(`${BASE}?visa=${id}&lang=sv`, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.locator(`#detail[data-event-id="${id}"] [data-moment]`).click();
         await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.figurer && document.querySelector('.animation-etikett.tand'), null, { timeout: T.load });
@@ -22911,7 +22911,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         const svar = await r.fetch();
         await r.fulfill({ response: svar, body: (await svar.text()).replace('constructor(canvas, exitTarget = null) {', 'constructor(canvas, exitTarget = null) { window.__klot = this;') });
       });
-      await kp.goto(`${BASE}?prova=animationer&visa=halleys-komet-over-england-1066&lang=sv`);
+      await kp.goto(`${BASE}?visa=halleys-komet-over-england-1066&lang=sv`);
       await kp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
       const zoom = () => kp.evaluate(() => window.__klot.zoom);
       const fore = await zoom();
@@ -35406,6 +35406,9 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         const efter = await tp.evaluate(() => ({ start: document.body.classList.contains('nya-start'), panel: (() => { const n = document.getElementById('btn-panel'); return !!n && n.getClientRects().length > 0; })() }));
         if (efter.start) throw new Error(`${width} px: nya-start ligger kvar efter första trycket`);
         if (!efter.panel) throw new Error(`${width} px: Samtidigt-knappen försvann efter första trycket`);
+        // Stegknapparna ±1, ±10 och ±100 finns vid reglaget efter första trycket (beslut 2026-12-28-stegknappar-tillbaka), inte på startbilden
+        const steg = await tp.evaluate(() => [...document.querySelectorAll('.controls .step[data-step]')].filter(n => n.getClientRects().length > 0).length);
+        if (steg !== 6) throw new Error(`${width} px: ${steg} av 6 stegknappar syns efter första trycket`);
         if (errs.length) throw new Error(errs.join(' | '));
         out.push(`${width} px: ${k.utanfor.length} kontroller utanför kartan, meningen och Välj ett ämne syns, noter och lager dolda, första trycket tar tillbaka resten`);
       } finally { await tctx.close(); }
