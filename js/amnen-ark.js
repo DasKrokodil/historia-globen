@@ -189,7 +189,11 @@ export async function createAmnenArk(app) {
       const ids = (th.events ?? []).filter(i => data.byId[i] && isVisibleReview(data.byId[i].review));
       const li = el('li', 'amne-post amne-post-tema');
       const b = el('button', 'amne-val amne-val-tema'); b.type = 'button'; b.dataset.temaRad = id;
-      b.innerHTML = `<span class="amne-txt"><span class="amne-namn"></span><span class="amne-sub"></span></span><span class="amne-ant"></span>`;
+      // Plupparna (#5557): radens fyra vanligaste kategorier, räknade ur temats händelser
+      const perKat = new Map();
+      for (const i of ids) perKat.set(data.byId[i].category, (perKat.get(data.byId[i].category) ?? 0) + 1);
+      const vanligast = [...perKat].sort((x, y) => y[1] - x[1]).slice(0, 4).map(x => x[0]);
+      b.innerHTML = `<span class="amne-pr">${prickar({ kategorier: vanligast })}</span><span class="amne-txt"><span class="amne-namn"></span><span class="amne-sub"></span></span><span class="amne-ant"></span>`;
       b.querySelector('.amne-namn').textContent = t(th.name);
       b.querySelector('.amne-sub').textContent = forstaMening(t(th.intro));
       const ant = b.querySelector('.amne-ant'), synlig = el('span', null, String(ids.length)); synlig.setAttribute('aria-hidden', 'true'); ant.append(synlig, el('span', 'sr-only', pluralUi('amne.count', ids.length)));
