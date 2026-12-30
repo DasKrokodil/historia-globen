@@ -146,6 +146,11 @@
             "fr": "Mythologie finnoise et carélienne"
           },
           "tur": "kalevala-och-runosangarna"
+        },
+        {
+          "id": "andinsk",
+          "namn": { "sv": "Andinsk mytologi (inka)", "en": "Andean mythology (Inca)", "de": "Andine Mythologie (Inka)", "es": "Mitología andina (inca)", "fr": "Mythologie andine (inca)" },
+          "tur": "viracocha-manco-capac-och-pachamama"
         }
       ]
     },
