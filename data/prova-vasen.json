@@ -637,6 +637,67 @@
           "url": "https://en.wikipedia.org/wiki/Reconstructionist_Roman_religion"
         }
       ]
+    },
+    {
+      "id": "finsk",
+      "beings": [],
+      "text": {
+        "sv": "Enligt finska och karelska sånger blev världen till av fågelägg som gick sönder i havet. Skalet blev jord och himmel, gulan sol och vitan måne. I havet flöt Väinämöinen, sångaren vars ord har trollkraft. Smeden Ilmarinen gör Sampo, som ger rikedom åt den som äger det.\n\nUkko råder över åska och regn. Tapio är skogens gud och Ahti vattnets. Björnen är så helig att man undviker dess namn. Ilmarinen var först en gud för luft och väder. Lemminkäinen är den vågade äventyraren, och Louhi härskar i Pohjola i norr. De döda finns i Tuonela, på andra sidan en mörk flod.\n\nHjältarna rövar Sampo från Louhi, men det går sönder i striden. I slutet av Kalevala seglar Väinämöinen bort. Han lämnar kvar sin kantele och sina sånger.",
+        "en": "According to Finnish and Karelian songs, the world came from birds’ eggs that broke in the sea. The shell became earth and sky, the yolk the sun and the white the moon. In the sea floated Väinämöinen, the singer whose words hold magic. The smith Ilmarinen makes the Sampo, which brings riches to its owner.\n\nUkko rules thunder and rain. Tapio is god of the forest and Ahti of the water. The bear is so sacred that people avoid its name. Ilmarinen was first a god of air and weather. Lemminkäinen is the daring adventurer, and Louhi rules Pohjola in the north. The dead are in Tuonela, across a dark river.\n\nThe heroes seize the Sampo from Louhi, but it breaks in the fight. At the end of the Kalevala, Väinämöinen sails away. He leaves his kantele and his songs behind.",
+        "de": "Nach finnischen und karelischen Liedern entstand die Welt aus Vogeleiern, die im Meer zerbrachen. Die Schale wurde zu Erde und Himmel, das Eigelb zur Sonne und das Eiweiß zum Mond. Im Meer trieb Väinämöinen, der Sänger, dessen Worte Zauberkraft haben. Der Schmied Ilmarinen schafft den Sampo, der seinem Besitzer Reichtum bringt.\n\nUkko gebietet über Donner und Regen. Tapio ist der Gott des Waldes, Ahti der des Wassers. Der Bär ist so heilig, dass man seinen Namen meidet. Ilmarinen war zuerst ein Gott der Luft und des Wetters. Lemminkäinen ist der kühne Abenteurer, und Louhi herrscht in Pohjola im Norden. Die Toten sind in Tuonela, jenseits eines dunklen Flusses.\n\nDie Helden rauben Louhi den Sampo, doch er zerbricht im Kampf. Am Ende des Kalevala segelt Väinämöinen fort. Er lässt seine Kantele und seine Lieder zurück.",
+        "es": "Según cantos fineses y carelios, el mundo surgió de unos huevos de ave que se rompieron en el mar. La cáscara se convirtió en tierra y cielo, la yema en el sol y la clara en la luna. En el mar flotaba Väinämöinen, el cantor cuyas palabras tienen magia. El herrero Ilmarinen crea el Sampo, que da riqueza a su dueño.\n\nUkko gobierna el trueno y la lluvia. Tapio es el dios del bosque y Ahti el del agua. El oso es tan sagrado que se evita su nombre. Ilmarinen fue primero un dios del aire y del tiempo. Lemminkäinen es el aventurero audaz, y Louhi reina en Pohjola, en el norte. Los muertos están en Tuonela, al otro lado de un río oscuro.\n\nLos héroes arrebatan el Sampo a Louhi, pero se rompe en la lucha. Al final del Kalevala, Väinämöinen se aleja navegando. Deja su kantele y sus cantos.",
+        "fr": "Selon des chants finnois et caréliens, le monde est né d’œufs d’oiseau qui se brisèrent dans la mer. La coquille devint la terre et le ciel, le jaune le soleil et le blanc la lune. Dans la mer flottait Väinämöinen, le chanteur dont les mots ont un pouvoir magique. Le forgeron Ilmarinen crée le Sampo, qui apporte la richesse à qui le possède.\n\nUkko règne sur le tonnerre et la pluie. Tapio est le dieu de la forêt et Ahti celui de l’eau. L’ours est si sacré qu’on évite son nom. Ilmarinen fut d’abord un dieu de l’air et du temps. Lemminkäinen est l’aventurier audacieux, et Louhi règne à Pohjola, au nord. Les morts sont à Tuonela, de l’autre côté d’un fleuve sombre.\n\nLes héros prennent le Sampo à Louhi, mais il se brise dans la lutte. À la fin du Kalevala, Väinämöinen part à la voile. Il laisse son kantele et ses chants."
+      },
+      "known": {
+        "sv": "Berättelserna är myter, inte belagda händelser. De sjöngs innan de skrevs ned, och hur gamla de är vet ingen säkert. Agricolas gudalista från 1551 är den äldsta källan, men många namn på den var inte gudar. Kalevala (1835 och 1849) är Elias Lönnrots diktverk, byggt på folkets sånger. Han ändrade, flyttade om och skrev till. Belagt är att Ukko firades vid vårsådden. Runosången lever i dag i Finland, Karelen och Estland. Turen Kalevala och runosångarna följer berättelserna. Läs mer i källorna här under.",
+        "en": "The stories are myths, not documented events. They were sung before they were written down, and nobody knows for certain how old they are. Agricola’s list of gods from 1551 is the oldest source, but many names on it were not gods. The Kalevala (1835 and 1849) is Elias Lönnrot’s poetic work, built on the people’s songs. He changed, rearranged and added. It is documented that Ukko was celebrated at the spring sowing. Runosong lives on today in Finland, Karelia and Estonia. The tour The Kalevala and the rune singers follows the stories. Read more in the sources below.",
+        "de": "Die Erzählungen sind Mythen, keine belegten Ereignisse. Sie wurden gesungen, bevor man sie aufschrieb, und niemand weiß sicher, wie alt sie sind. Agricolas Götterliste von 1551 ist die älteste Quelle, doch viele Namen darauf waren keine Götter. Das Kalevala (1835 und 1849) ist Elias Lönnrots Dichtung, aufgebaut auf den Liedern des Volkes. Er änderte, stellte um und ergänzte. Belegt ist, dass Ukko bei der Frühjahrsaussaat gefeiert wurde. Der Runengesang lebt heute in Finnland, Karelien und Estland. Die Tour Das Kalevala und die Runensänger folgt den Erzählungen. Mehr lesen Sie in den Quellen unten.",
+        "es": "Los relatos son mitos, no hechos documentados. Se cantaban antes de que se escribieran, y nadie sabe con certeza qué antigüedad tienen. La lista de dioses de Agricola, de 1551, es la fuente más antigua, pero muchos de sus nombres no eran dioses. El Kalevala (1835 y 1849) es la obra poética de Elias Lönnrot, construida con los cantos del pueblo. Él cambió, reordenó y añadió. Está documentado que a Ukko se le celebraba en la siembra de primavera. El canto rúnico vive hoy en Finlandia, Carelia y Estonia. El recorrido El Kalevala y los cantores de runas sigue los relatos. Lea más en las fuentes de abajo.",
+        "fr": "Les récits sont des mythes, pas des événements attestés. On les chantait avant de les écrire, et personne ne sait avec certitude quel âge ils ont. La liste de dieux d’Agricola, de 1551, est la source la plus ancienne, mais beaucoup de ses noms n’étaient pas des dieux. Le Kalevala (1835 et 1849) est l’œuvre poétique d’Elias Lönnrot, bâtie sur les chants du peuple. Il a modifié, déplacé et ajouté. Il est attesté qu’Ukko était fêté aux semailles de printemps. Le chant runique vit aujourd’hui en Finlande, en Carélie et en Estonie. La visite Le Kalevala et les chanteurs de runes suit les récits. Pour en savoir plus, consultez les sources ci-dessous."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Finsk mytologi – Store norske leksikon",
+          "url": "https://snl.no/finsk_mytologi"
+        },
+        {
+          "title": "Finnish mythology – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Finnish_mythology"
+        },
+        {
+          "title": "The Kalevala – Kalevalaseura",
+          "url": "https://kalevalaseura.fi/en/the-kalevala"
+        },
+        {
+          "title": "Who’s Who in the Kalevala – Kalevalaseura",
+          "url": "https://kalevalaseura.fi/en/whos-who-in-the-kalevala"
+        },
+        {
+          "title": "Kalevala – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kalevala"
+        },
+        {
+          "title": "Kalevala, the Land of the Heroes, vol. 1, översatt av W. F. Kirby (runo I–XXV) – Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/25953"
+        },
+        {
+          "title": "Kalevala, the Land of the Heroes, vol. 2, översatt av W. F. Kirby (runo XXVI–L) – Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/33089"
+        },
+        {
+          "title": "Sampo – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sampo"
+        },
+        {
+          "title": "Vakkajuhlat – Wikipedia på finska",
+          "url": "https://fi.wikipedia.org/wiki/Vakkajuhlat"
+        },
+        {
+          "title": "Runosong – Wiki-inventory for Living Heritage (Finland)",
+          "url": "https://wiki.aineetonkulttuuriperinto.fi/wiki/Runosong"
+        }
+      ]
     }
   ],
   "beings": [

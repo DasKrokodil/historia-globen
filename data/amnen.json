@@ -130,6 +130,17 @@
           "id": "romersk",
           "namn": { "sv": "Romersk mytologi", "en": "Roman mythology", "de": "Römische Mythologie", "es": "Mitología romana", "fr": "Mythologie romaine" },
           "tur": "aeneas-romulus-och-remus"
+        },
+        {
+          "id": "finsk",
+          "namn": {
+            "sv": "Finsk och karelsk mytologi",
+            "en": "Finnish and Karelian mythology",
+            "de": "Finnische und karelische Mythologie",
+            "es": "Mitología finesa y carelia",
+            "fr": "Mythologie finnoise et carélienne"
+          },
+          "tur": "kalevala-och-runosangarna"
         }
       ]
     },
