@@ -494,8 +494,25 @@ export class Globe {
   /** C1: nya sidan gör klotet några procent större och lyfter det i smal, stående skärm (k = marginal, camY = kamerans y). */
   setSmalView(k, camY) { this.smalK = k; this.smalCamY = camY; this._resize(); }
 
+  /**
+   * Animationerna (#4739) lägger platsen mitt i bilden och lyfter den ovanför sin ruta, räknat för kamerans vanliga y. Med nya sidans
+   * lägre y (smalCamY) hamnade platsen bakom rutan eller utanför skärmen (#5497). Medan de visas används därför den vanliga.
+   * Bilden står still i bytet; anroparens lyft glider sedan dit det ska.
+   */
+  setVanligKamY(pa) {
+    if (!!this.vanligKamY === !!pa) return;
+    const mittPaSkarmen = () => { this.camera.updateMatrixWorld(); return this.centerY() - this.viewLiftPx; };
+    const fore = mittPaSkarmen();
+    this.vanligKamY = !!pa;
+    this._resize();
+    const skillnad = Math.round(mittPaSkarmen() - fore);
+    if (!skillnad) return;
+    this.viewLiftPx += skillnad; this._lift = null;
+    this._applyView();
+  }
+
   /** Kamerans y: i smal, stående skärm kan nya sidan lyfta klotet (smalCamY), annars som förut. */
-  _camY() { return (this.canvas.clientWidth || 1) <= 760 && this.camera.aspect < 1 ? this.smalCamY : CAM_Y; }
+  _camY() { return !this.vanligKamY && (this.canvas.clientWidth || 1) <= 760 && this.camera.aspect < 1 ? this.smalCamY : CAM_Y; }
 
   _resize() {
     const w = this.canvas.clientWidth || 1, h = this.canvas.clientHeight || 1;
