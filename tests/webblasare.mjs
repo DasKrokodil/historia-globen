@@ -3411,6 +3411,35 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Sök (#5510): "Herakles", "Herkules" och "Tor" hittar turerna, och ett tryck startar turen som i turmenyn', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1325`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.waitForTimeout(1500);
+      await tp.evaluate(() => document.getElementById('btn-search').click());
+      await tp.locator('#focus-menu').waitFor({ state: 'visible', timeout: T.step });
+      const sok = tp.locator('#focus-menu .focus-search');
+      for (const [ord, id] of [['Tor', 'tor-och-ragnarok'], ['Herkules', 'herakles-tolv-arbeten'], ['Herakles', 'herakles-tolv-arbeten']]) {
+        await sok.fill(ord);
+        await tp.waitForSelector(`#focus-menu [data-key="tour:${id}"]`, { timeout: T.step });
+        const rubrik = await tp.evaluate(k => document.querySelector(`#focus-menu [data-key="${k}"]`).closest('.focus-group').querySelector('.focus-group-toggle').textContent, `tour:${id}`);
+        if (!/Turer/.test(rubrik)) throw new Error(`träffen på "${ord}" står inte under Turer: "${rubrik}"`);
+      }
+      // Väsen: bara när området finns och är påslaget (dev-bygget); raden öppnar samma kort som listan
+      const vasen = '#focus-menu [data-key^="vasen:"]';
+      const medVasen = await tp.evaluate(() => !!document.getElementById('omrade-val-vasen')?.checked);
+      if (medVasen) await tp.waitForSelector(vasen, { timeout: T.step });
+      else if (await tp.locator(vasen).count()) throw new Error('Väsen syns i Sök fast området inte är påslaget');
+      await tp.locator('#focus-menu [data-key="tour:herakles-tolv-arbeten"]').tap();
+      await tp.locator('#tour-card').waitFor({ state: 'visible', timeout: T.load });
+      await tp.waitForFunction(() => /Herakles/.test(document.getElementById('tour-name')?.textContent ?? '') && location.hash.includes('t=herakles-tolv-arbeten'), null, { timeout: T.step });
+      if (await tp.locator('#focus-menu').isVisible()) throw new Error('Sök står kvar ovanpå turen');
+      if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `tre sökningar gav turen under Turer, trycket startade den${medVasen ? ', Väsen med i träffarna' : ''}`;
+    } finally { await tctx.close(); }
+  });
   // #5347: Sök som återvändsgränd. Ett helt datum och ett ensamt årtal får raden "Gå till år", en tom sökning ger exempel, och raderna har samma form
   await check('Sök (#5347): helt datum och ensamt årtal ger "Gå till år", tom sökning ger exempel, kategorin står som text och Följ ligger till höger', async () => {
     const { tp, tctx, errs } = await touchPage();
