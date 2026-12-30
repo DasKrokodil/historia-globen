@@ -95,6 +95,11 @@
           "id": "hinduisk",
           "namn": { "sv": "Hinduisk mytologi", "en": "Hindu mythology", "de": "Hinduistische Mythologie", "es": "Mitología hindú", "fr": "Mythologie hindoue" },
           "tur": "rama-och-sita"
+        },
+        {
+          "id": "japansk",
+          "namn": { "sv": "Japansk mytologi", "en": "Japanese mythology", "de": "Japanische Mythologie", "es": "Mitología japonesa", "fr": "Mythologie japonaise" },
+          "tur": "amaterasu-och-japans-gudar"
         }
       ]
     },
