@@ -25815,6 +25815,26 @@ async function run(browser, vp) {
     }
   });
 
+  // #5342: raden med århundradet ligger ofta över land; den står på en natt-platta (minst 0,75 täckning), och en tom rad har ingen
+  await check('raden med århundradet står på en natt-platta så att den syns mot land (#5342)', async () => {
+    const np = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        await np.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await np.route(u => isFont(u.href), r => r.abort());
+      }
+      await np.goto(`${BASE}?ny=95&lang=sv`);
+      await np.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await np.waitForFunction(() => document.getElementById('year-segment').textContent.trim(), null, { timeout: T.step });
+      const alfa = () => np.evaluate(() => {
+        const m = getComputedStyle(document.getElementById('year-segment')).backgroundColor.match(/[\d.]+/g).map(Number);
+        return m.length > 3 ? m[3] : 0;
+      });
+      const a = await alfa();
+      if (a < 0.75) throw new Error(`plattans täckning är ${a}`);
+      return `täckning ${a}`;
+    } finally { await np.close(); }
+  });
   // #3416 (beslut 8 i #3394): Vad betyder symbolerna? sist i Lager. Texterna ska vara samma som i språkfilerna, och bara det koden och dokumenten styrker
   await check('Lager: Vad betyder symbolerna? förklarar medaljen, klungan, religionens kors och statens symbol (#3416)', async () => {
     const legendKeys = ['legend.symbols.medal', 'legend.symbols.major', 'legend.symbols.arc', 'legend.symbols.cluster', 'legend.symbols.faded', 'legend.symbols.religion', 'legend.symbols.state', 'legend.symbols.person'];
@@ -27398,26 +27418,6 @@ async function run(browser, vp) {
       } finally { await pp.close(); }
     }
     return 'ARIA-snapshots på fem språk: rubriker, årtal en gång, expanderat läge, tyst kort under intervallet och rätt platsnamn utan dubbelt felbesked';
-  });
-  // #5342: raden med århundradet ligger ofta över land; den står på en natt-platta (minst 0,75 täckning), och en tom rad har ingen
-  await check('raden med århundradet står på en natt-platta så att den syns mot land (#5342)', async () => {
-    const np = await context.newPage();
-    try {
-      if (THREE_LOCAL) {
-        await np.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
-        await np.route(u => isFont(u.href), r => r.abort());
-      }
-      await np.goto(`${BASE}?ny=95&lang=sv`);
-      await np.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
-      await np.waitForFunction(() => document.getElementById('year-segment').textContent.trim(), null, { timeout: T.step });
-      const alfa = () => np.evaluate(() => {
-        const m = getComputedStyle(document.getElementById('year-segment')).backgroundColor.match(/[\d.]+/g).map(Number);
-        return m.length > 3 ? m[3] : 0;
-      });
-      const a = await alfa();
-      if (a < 0.75) throw new Error(`plattans täckning är ${a}`);
-      return `täckning ${a}`;
-    } finally { await np.close(); }
   });
   // #965: epokknapparna i intervallformuläret (#845 del 3): ett klick väljer intervallet, adressen och Bakåt följer med,
   // knapparna går att nå med tangentbordet, rymmer sig i bredden, och stoppas under en tur (samma spärr som formuläret).
