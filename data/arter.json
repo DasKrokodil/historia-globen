@@ -576,9 +576,25 @@
         "license": "CC BY-SA 4.0",
         "source": "commons-irhoud-1-nmnh"
       },
+      "interpretation": {
+        "file": "images/arter/sapiens-tolkning.webp",
+        "width": 640,
+        "height": 640,
+        "caption": {
+          "sv": "Bygger på en sammansatt skalle från Jebel Irhoud, inte på en enda människa. Delar från flera individer är hopfogade, troligen främst skallen Irhoud 1. Skallen är återskapad i 3D från en film, och delar som saknas är kompletterade. Mjukdelarna är anpassade från en nutida människa; näsa, läppar, öron, ögon, rynkor, uttryck, hals och axlar är tolkning. Hudfärg och hår är okända och visas inte. Bilden är förminskad.",
+          "en": "Based on a composite skull from Jebel Irhoud, not on a single person. Parts from several individuals are combined, probably mainly the Irhoud 1 skull. The skull was recreated in 3D from a video, and missing parts were filled in. The soft tissue was adapted from a modern human; nose, lips, ears, eyes, wrinkles, expression, neck and shoulders are interpretation. Skin colour and hair are unknown and not shown. The image has been reduced in size.",
+          "de": "Beruht auf einem zusammengesetzten Schädel aus Jebel Irhoud, nicht auf einem einzelnen Menschen. Teile mehrerer Individuen sind zusammengefügt, wahrscheinlich vor allem der Schädel Irhoud 1. Der Schädel wurde anhand eines Videos in 3D nachgebildet, fehlende Teile sind ergänzt. Die Weichteile wurden von einem heutigen Menschen angepasst; Nase, Lippen, Ohren, Augen, Falten, Ausdruck, Hals und Schultern sind Deutung. Hautfarbe und Haare sind unbekannt und werden nicht gezeigt. Das Bild ist verkleinert.",
+          "es": "Se basa en un cráneo compuesto de Jebel Irhoud, no en una sola persona. Reúne partes de varios individuos, probablemente sobre todo el cráneo Irhoud 1. El cráneo se recreó en 3D a partir de un vídeo y se completaron las partes que faltan. Los tejidos blandos se adaptaron a partir de un ser humano actual; la nariz, los labios, las orejas, los ojos, las arrugas, la expresión, el cuello y los hombros son interpretación. El color de la piel y el pelo se desconocen y no se muestran. La imagen se ha reducido.",
+          "fr": "D’après un crâne composite de Jebel Irhoud, et non d’une seule personne. Des parties de plusieurs individus y sont réunies, probablement surtout le crâne Irhoud 1. Le crâne a été recréé en 3D à partir d’une vidéo, et les parties manquantes ont été complétées. Les tissus mous ont été adaptés à partir d’un être humain actuel ; le nez, les lèvres, les oreilles, les yeux, les rides, l’expression, le cou et les épaules sont une interprétation. La couleur de la peau et les cheveux sont inconnus et ne sont pas montrés. L’image a été réduite."
+        },
+        "credit": "Cicero Moraes / OrtogOnLineMag",
+        "license": "CC BY-SA 4.0",
+        "source": "moraes-2024-irhoud"
+      },
       "sources": [
         "harvati-2022-homo-mlp",
-        "richter-2017-jebel-irhoud"
+        "richter-2017-jebel-irhoud",
+        "moraes-2024-irhoud"
       ],
       "review": "source-checked",
       "size": {
