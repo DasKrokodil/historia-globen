@@ -4062,11 +4062,12 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
   // #4921: rutan Länder och landskap här täckte provlägets märkning ("Provläge: figurer · Stäng av") när en plats med kort var centrerad
+  // gissa står för banderollen: uppflyttade områden (figurer) märks inte längre (#5554)
   await check('provlägets märkning täcks inte av rutan Länder och landskap här, och Stäng av går att trycka (#4921)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
-      await tp.goto(`${BASE}?prova=figurer#y=1551&c=-12,-77,3&l=events`, { waitUntil: 'domcontentloaded' });
+      await tp.goto(`${BASE}?prova=figurer,gissa#y=1551&c=-12,-77,3&l=events`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.locator('.prova-note .prova-off').waitFor({ state: 'visible', timeout: T.load });
       await tp.waitForFunction(() => { const e = document.querySelector('.places-here'); return e && !e.hidden && e.getClientRects().length > 0; }, null, { timeout: T.load });
@@ -4391,8 +4392,13 @@ async function run(browser, vp) {
         fore = await lage(); // ett tryck som träffade en markör flyttar globen: jämför med läget just före det här trycket
         await tp.touchscreen.tap(x, y);
         if (await ruta.waitFor({ state: 'visible', timeout: 1500 }).then(() => true, () => false)) { traff = [x, y]; break; }
-        await tp.evaluate(() => document.querySelector('#detail:not([hidden]) [data-close]')?.click());
-        await tp.waitForTimeout(1500);
+        // Träffade trycket ett märke börjar nästa försök från en ren sida: efter ett stängt märkeskort går Lämna Följ till märket (#5580)
+        if (await tp.locator('#detail').isVisible()) {
+          await ladda('about:blank');
+          await ladda(`${BASE}?prova=platsruta#y=1700&c=50,11,3&l=areas,events`);
+          await tp.waitForSelector('#places-here:not([hidden]) button', { timeout: T.load });
+          await tp.waitForTimeout(1200);
+        }
       }
       if (!traff) throw new Error('inget tryck på land visade rutan');
       await tp.waitForTimeout(700);
@@ -8677,7 +8683,7 @@ async function run(browser, vp) {
   });
 
   // #1920: vanliga turer (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
-  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'popol-vuh-hjaltetvillingarna', 'den-femte-solen', 'gilgamesh-inanna-och-marduk', 'shango-oya-och-osun', 'aeneas-romulus-och-remus', 'lugh-cu-chulainn-och-branwen', 'punktskriftens-historia']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
+  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'popol-vuh-hjaltetvillingarna', 'den-femte-solen', 'gilgamesh-inanna-och-marduk', 'shango-oya-och-osun', 'aeneas-romulus-och-remus', 'lugh-cu-chulainn-och-branwen', 'tatueringarnas-historia', 'punktskriftens-historia']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
     const turen = JSON.parse(fs.readFileSync(`data/turer/${turId}.json`, 'utf8'));
     const lp = await context.newPage();
     const errs = [];
@@ -35387,6 +35393,13 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (over(ark, bar)) throw new Error(`landsarket ligger över Följ-kortet (arket ${Math.round(ark.t)}–${Math.round(ark.b)}, kortet ${Math.round(bar.t)}–${Math.round(bar.b)})`);
       // Första tryck/tangent tar bort startbilden; då visas figurnoten under årtalet om en figur syns
       await tp.mouse.click(Math.round(vp.width / 2), 200);
+      // På telefon står figurnoten i figurens kort i stället för under årtalet (#5554)
+      if (vp.width <= 760) {
+        await tp.waitForTimeout(2000);
+        if (await tp.locator('.prova-figur-stilla').isVisible()) throw new Error('figurnoten står kvar under årtalet på telefon');
+        if (errs.length) throw new Error(errs.join(' | '));
+        return 'arket ovanför Följ-kortet, ingen figurnot på telefon';
+      }
       await tp.waitForFunction(() => { const n = document.querySelector('.prova-figur-info:not([hidden])'); return n && n.getClientRects().length; }, null, { timeout: T.step }).catch(() => null);
       await tp.waitForTimeout(800);
       const not = await box('.prova-figur-info:not([hidden])');
@@ -35624,9 +35637,14 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
             fel = await skar(tp, AMNE);
             if (fel.length) throw new Error(`${matt}, ämnet spelas, steg ${steg}: ${fel.join('; ')}`);
           }
-          // Kortet stängt: ämnesraden är tillbaka
+          // Kortet stängt: medan det spelas står Följ-raden kvar och ämnesraden viker (#5554); efter Lämna Följ är ämnesraden tillbaka
           await tp.locator('#detail .detail-close').tap();
+          await tp.locator('#amnen-spela .amnen-spela-lamna').waitFor({ state: 'visible', timeout: T.step });
+          if (await tp.locator('#amne-knapp').isVisible()) throw new Error(`${matt}: ämnesraden står kvar medan ämnet spelas`);
+          await tp.locator('#amnen-spela .amnen-spela-lamna').tap();
           await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
+          fel = await skar(tp, AMNE);
+          if (fel.length) throw new Error(`${matt}, efter Lämna Följ: ${fel.join('; ')}`);
           if (errs.length) throw new Error(errs.join(' | '));
           out.push(`${matt}: Spela ämnet fritt, 3 steg`);
         } finally { await tctx.close(); }
@@ -35659,17 +35677,100 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           await tp.waitForTimeout(1500);
           let fel = await skar(tp, MEDALJ);
           if (fel.length) throw new Error(`${matt}, provläge och ämne: ${fel.join('; ')}`);
-          // Ett halvt utfällt kort lyfter ämnesraden, och då viker medaljerna. Med kortet ihopfällt ryms de på den höga skärmen och ska synas, fria från raderna.
+          // Ett halvt utfällt kort lyfter ämnesraden, och då viker medaljerna. Med kortet ihopfällt i ämnesläget ska de inte heller ligga kvar över klotet
+          // före start: telefonen har högst fyra lager (#5554, beslut 2026-12-30, ersätter kravet från #5507 att de skulle synas här).
           await tp.evaluate(() => { if (!document.getElementById('funfact').classList.contains('ff-s-closed')) document.getElementById('ff-min').click(); });
           await tp.waitForTimeout(1500);
           fel = await skar(tp, MEDALJ);
           if (fel.length) throw new Error(`${matt}, provläge och ämne utan kort: ${fel.join('; ')}`);
           const medaljer = await tp.locator('.prova-medalj:visible').count();
-          if (height >= 800 && !medaljer) throw new Error(`${matt}: medaljerna syns inte, fast de ryms under raderna`);
+          if (medaljer) throw new Error(`${matt}: ${medaljer} medaljer ligger kvar över klotet fast kortet är hopfällt (#5554)`);
           if (errs.length) throw new Error(errs.join(' | '));
-          out.push(`${matt}: provlägesraden fri, ${medaljer} medaljer`);
+          out.push(`${matt}: provlägesraden fri, inga medaljer över klotet`);
         } finally { await tctx.close(); }
       }
+    }
+    return out.join('; ');
+  });
+
+  // Telefonen i ämnesläget (#5554, DasKrokodil 2026-12-30: "så in i helvete många olika rutor tända"). Marken (#5171) i namnet lägger kontrollen i jobbet amnen.
+  await check('Ämnesvyn (#5171): telefonen i ämnesläget har högst fyra lager över klotet, ytan runt figuren är fri och Spela och Mer fungerar (#5554)', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet (provar själv 400 × 800 och 393 × 760)';
+    const out = [];
+    // Allt som förr låg över klotet, ett namn per ruta. Syns = har yta, är inte dold och inte genomskinlig, inte heller via en förälder
+    const synliga = tp => tp.evaluate(() => {
+      const syns = n => { const r = n.getBoundingClientRect(); if (r.width < 3 || r.height < 3) return false; for (let e = n; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < 0.05) return false; } return true; };
+      const rutor = { sidhuvudet: 'header.masthead', ämnesraden: '#amne-rad', 'Visste du?': '#funfact, #ff-tab', tidsaxeln: 'footer.timebar',
+        figurnoten: '.prova-figur-info', väsenknappen: '#vasen-lista-knapp', 'länder och landskap': '#places-here:not(#amnen-mer *)', 'Spela-raden': 'header.masthead #amnen-spela, .masthead ~ #amnen-spela',
+        beskrivningen: '#amne-status', händelseetiketten: '#labels .glabel', teckenförklaringen: '#religion-legend, .empire-legend', provläget: '#prova-note:not(.prova-tyst)' };
+      return Object.entries(rutor).filter(([, s]) => [...document.querySelectorAll(s)].some(syns)).map(([namn]) => namn);
+    });
+    for (const [width, height] of [[400, 800], [393, 760]]) {
+      const matt = `${width} × ${height}`;
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?ny=5554', '#y=-2599&c=29.98,31.13,1&l=funfacts,moments', { isMobile: true });
+      try {
+        await tp.locator('#amne-knapp').tap();
+        await tp.locator('#amne-ark [data-amne="ideer"]').tap();
+        await tp.locator('#amne-rad #amnen-spela .amnen-spela-knapp').waitFor({ state: 'visible', timeout: T.step }).catch(() => { throw new Error(`${matt}: Spela står inte i ämnesraden`); });
+        await tp.waitForFunction(() => /cheopspyramiden:/.test(document.getElementById('globe-canvas').dataset.stillaPunkter ?? ''), null, { timeout: T.load });
+        await tp.waitForTimeout(4500); // figuren har rest sig och händelseetiketten har tonat bort
+        // Visste du? kan ha fällts ut av sig självt (kortet är ett av de fyra lagren): fälls ihop, så att hela klotet går att mäta
+        await tp.evaluate(() => { const f = document.getElementById('funfact'); if (!f.hidden && !f.classList.contains('ff-s-closed')) document.getElementById('ff-min').click(); });
+        await tp.waitForTimeout(1500);
+        const lager = await synliga(tp);
+        if (lager.join() !== 'sidhuvudet,ämnesraden,Visste du?,tidsaxeln') throw new Error(`${matt}: lagren över klotet är ${lager.join(', ')}`);
+        const radhojd = await tp.locator('#amne-rad').evaluate(e => e.getBoundingClientRect().height);
+        if (radhojd > 80) throw new Error(`${matt}: ämnesraden är ${Math.round(radhojd)} px hög, inte en rad`);
+        // Ytan mellan sidhuvudet och ämnesraden är klotet: inga paneler fångar trycket där, inte heller runt pyramiden
+        const tackt = await tp.evaluate(() => {
+          const duk = document.getElementById('globe-canvas'), d = duk.getBoundingClientRect();
+          const [px, py] = duk.dataset.stillaPunkter.match(/cheopspyramiden:(-?\d+),(-?\d+)/).slice(1).map(Number);
+          const topp = document.querySelector('header.masthead').getBoundingClientRect().bottom + 4, botten = document.getElementById('amne-rad').getBoundingClientRect().top - 4;
+          const punkter = [];
+          for (let x = 0.1; x <= 0.9; x += 0.1) for (let y = topp; y <= botten; y += 24) punkter.push([innerWidth * x, y]);
+          for (const dx of [-20, 0, 20]) for (const dy of [-20, -8, 0]) punkter.push([d.left + px + dx, d.top + py + dy]);
+          return [...new Set(punkter.map(([x, y]) => [Math.round(x), Math.round(y), document.elementFromPoint(x, y)]).filter(([, , n]) => n !== duk && !n?.closest('.gcluster'))
+            .map(([x, y, n]) => `${n ? n.id || String(n.getAttribute('class') ?? n.tagName) : 'utanför bilden'} vid ${x},${y}`))].slice(0, 6);
+        });
+        if (tackt.length) throw new Error(`${matt}: något ligger över klotet: ${tackt.join(', ')}`);
+        const ruta = await tp.locator('#globe-canvas').boundingBox();
+        const [px, py] = (await tp.locator('#globe-canvas').getAttribute('data-stilla-punkter')).match(/cheopspyramiden:(-?\d+),(-?\d+)/).slice(1).map(Number);
+        await tp.touchscreen.tap(ruta.x + px, ruta.y + py - 10);
+        await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step }).catch(() => { throw new Error(`${matt}: ett tryck på pyramiden öppnade inget kort`); });
+        if (!/Cheops/.test(await tp.locator('#detail h3').innerText())) throw new Error(`${matt}: trycket på pyramiden öppnade fel kort`);
+        if (!(await tp.locator('#detail .detail-figur-not, #detail [data-figur-caption]').first().isVisible())) throw new Error(`${matt}: kortet säger inte att figuren är en illustration`);
+        await tp.locator('#detail .detail-close').tap();
+        // Mer: Från början och Länder och landskap här
+        const mer = tp.locator('#amnen-spela .amnen-spela-mer'), borja = tp.locator('#amnen-spela .amnen-spela-borja'), lander = tp.locator('#amnen-mer #places-here-toggle');
+        if (await borja.isVisible()) throw new Error(`${matt}: Från början står framme utanför Mer`);
+        // Inzoomat finns platser under mitten: då ligger raden Länder och landskap här bakom Mer
+        await tp.locator('#globe-canvas').focus();
+        for (let i = 0; i < 5; i++) await tp.keyboard.press('+');
+        await tp.waitForFunction(() => { const n = document.querySelector('#amnen-mer #places-here'); return n && !n.hidden; }, null, { timeout: T.load }).catch(() => { throw new Error(`${matt}: Länder och landskap här flyttades inte in i Mer`); });
+        const efterZoom = await synliga(tp);
+        if (efterZoom.includes('länder och landskap')) throw new Error(`${matt}: rutan Länder och landskap här ligger över kartan`);
+        await mer.tap();
+        await borja.waitFor({ state: 'visible', timeout: T.step });
+        await lander.waitFor({ state: 'visible', timeout: T.step }).catch(() => { throw new Error(`${matt}: Länder och landskap här saknas i Mer`); });
+        await tp.keyboard.press('Escape');
+        if (await borja.isVisible()) throw new Error(`${matt}: Escape stängde inte Mer`);
+        // Spela med tangentbordet: kontrollerna flyttar till under årtalet och behåller fokus, ämnesraden viker; Lämna Följ lägger tillbaka Spela i raden
+        const knapp = tp.locator('#amnen-spela .amnen-spela-knapp'), lamna = tp.locator('#amnen-spela .amnen-spela-lamna');
+        const fokus = () => tp.evaluate(() => document.activeElement?.className ?? '');
+        await knapp.focus();
+        await tp.keyboard.press('Enter');
+        await lamna.waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(800);
+        if (!/amnen-spela-knapp/.test(await fokus())) throw new Error(`${matt}: fokus försvann när Spela började (${await fokus()})`);
+        if (await tp.locator('#amne-rad #amnen-spela').count() || await tp.locator('#amne-knapp').isVisible()) throw new Error(`${matt}: ämnesraden viker inte medan det spelas`);
+        const hojd = await tp.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); return r('#amnen-spela .amnen-spela-lamna').top - r('#amnen-spela .amnen-spela-knapp').top; });
+        if (Math.abs(hojd) > 2) throw new Error(`${matt}: Följ-knapparna står inte på en rad`);
+        await lamna.tap();
+        await tp.locator('#amne-rad #amnen-spela').waitFor({ state: 'visible', timeout: T.step });
+        if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${matt}: horisontell scroll`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${matt}: fyra lager, pyramiden går att trycka på`);
+      } finally { await tctx.close(); }
     }
     return out.join('; ');
   });
@@ -35718,6 +35819,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         await valj('#amne-ark [data-tema-spela="personer"]');
         await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
         await tp.locator('#detail .detail-close').tap();
+        // Medan det spelas viker ämnesraden på telefon (#5554): Lämna Följ lägger tillbaka den
+        await tp.locator('#amnen-spela .amnen-spela-lamna').tap();
         await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
         await tp.waitForTimeout(1200);
         nu = await lage();

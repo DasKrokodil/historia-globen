@@ -173,7 +173,7 @@ export async function startaAmnen(ctx) {
   bar.className = 'amnen-spela';
   bar.hidden = true;
   // Samma kontrollrad som i övriga Följ-lägen (#5348): Föregående, Pausa/Fortsätt, Nästa och Lämna Följ; Från början står kvar. Före start finns bara Spela och Från början.
-  bar.innerHTML = `<button type="button" class="amnen-spela-fore chip-btn" hidden></button><button type="button" class="amnen-spela-knapp"></button><button type="button" class="amnen-spela-nasta chip-btn" hidden></button><button type="button" class="amnen-spela-borja"></button><button type="button" class="amnen-spela-lamna chip-btn" hidden></button><span class="amnen-spela-rad" aria-live="polite"></span><span class="amnen-spela-tips"></span>`;
+  bar.innerHTML = `<button type="button" class="amnen-spela-fore chip-btn" hidden></button><button type="button" class="amnen-spela-knapp"></button><button type="button" class="amnen-spela-nasta chip-btn" hidden></button><button type="button" class="amnen-spela-mer chip-btn" aria-expanded="false" aria-controls="amnen-mer"></button><span class="amnen-mer" id="amnen-mer"><button type="button" class="amnen-spela-borja"></button></span><button type="button" class="amnen-spela-lamna chip-btn" hidden></button><span class="amnen-spela-rad" aria-live="polite"></span><span class="amnen-spela-tips"></span>`;
   const prov = $('prova-note') ?? $('year-segment');
   prov.after(bar); // i sidhuvudets flöde under årtalet, så att den aldrig täcker kortet eller faktarutan
   const knapp = bar.querySelector('.amnen-spela-knapp'), borja = bar.querySelector('.amnen-spela-borja'), radText = bar.querySelector('.amnen-spela-rad'), tipsText = bar.querySelector('.amnen-spela-tips');
@@ -182,6 +182,7 @@ export async function startaAmnen(ctx) {
   fore.textContent = ui('focus.prevShort'); fore.setAttribute('aria-label', ui('focus.prevEvent'));
   nasta.textContent = ui('focus.nextShort'); nasta.setAttribute('aria-label', ui('focus.nextEvent'));
   lamna.textContent = ui('focus.exit');
+  bar.querySelector('.amnen-spela-mer').textContent = ui('focus.more'); // bara på telefon (js/ui/mobil-lager.js, #5554)
   let s = null, timer = null;
   const stoppaTimer = () => { clearTimeout(timer); timer = null; };
   // Var spelningen börjar och var den är (DasKrokodil 2026-12-28: "förstår inte i vilken tid jag är i"): "Spelar Religion från 1405 · 2 av 12"
@@ -201,7 +202,7 @@ export async function startaAmnen(ctx) {
   };
   // Underkanten av Följ-raden, så att ett öppet kort på telefon aldrig täcker radens knappar (css/style.css, --amnen-folj-botten, #5348)
   const mataRad = () => {
-    const syns = !bar.hidden;
+    const syns = !bar.hidden && !bar.closest('#amne-rad'); // på telefon står raden i ämnesraden före start (#5554)
     document.documentElement.style.setProperty('--amnen-folj-botten', s && syns ? `${Math.ceil(bar.getBoundingClientRect().bottom)}px` : '0px');
     // Följ-raden har egen bakgrund: rubrikplattan bakom den slutar där raden börjar, så att det inte ligger en mörk, suddig ruta under rubriken (#5325)
     document.documentElement.style.setProperty('--amnen-folj-hojd', syns ? `${Math.ceil(bar.getBoundingClientRect().height) + 6}px` : '0px');
@@ -273,6 +274,7 @@ export async function startaAmnen(ctx) {
   const orgFilter = panel.onFilter;
   panel.onFilter = (...a) => { orgFilter?.(...a); syncBar(); };
   syncBar();
+  document.dispatchEvent(new Event('amnen-spela-klar'));
   timeline.addEventListener('change', () => { if (!s && !bar.hidden) rita(); }); // före start står året som spelningen skulle börja från
   // Escape (#5348): medan det spelas pausar den (kortet stängs av sin egen hanterare); står Följ stilla och inget kort eller ark ligger ovanpå lämnar den Följ.
   // Kontrollen sker i fångstfasen, så att kortet inte hinner stängas av samma tryck och Följ lämnas av misstag.
