@@ -3264,6 +3264,7 @@
         "wp-ahmadnagar-sultanate",
         "wp-ahmadu-bello-university",
         "wp-ahu-ula",
+        "wp-ahura-mazda",
         "wp-aida-opera",
         "wp-ain-jalut",
         "wp-aino-character",
@@ -3385,6 +3386,7 @@
         "wp-anacaona",
         "wp-anadyrsk",
         "wp-anagarika-dharmapala",
+        "wp-anahita",
         "wp-anakena",
         "wp-ananda-temple",
         "wp-anandi-gopal-joshi",
@@ -3527,6 +3529,7 @@
         "wp-arsphenamine",
         "wp-art-institute-of-chicago-building",
         "wp-art-nouveau-architecture-in-riga",
+        "wp-artaxerxes-ii",
         "wp-artemisinin",
         "wp-artis-zoo",
         "wp-arusha",
@@ -3617,10 +3620,12 @@
         "wp-avdat",
         "wp-avellaneda",
         "wp-avenue-de-lopera",
+        "wp-avesta",
         "wp-avignon-papacy",
         "wp-axe",
         "wp-axum",
         "wp-ayacucho",
+        "wp-aybak-samangan",
         "wp-aylesbury",
         "wp-ayodhya",
         "wp-ayutthaya-historical-park",
@@ -6848,6 +6853,7 @@
         "wp-khoshut-khanate",
         "wp-khunti",
         "wp-khuzestan",
+        "wp-khvarenah",
         "wp-khwarazmian-empire",
         "wp-kidarite-kingdom",
         "wp-kierikki",
@@ -7686,6 +7692,7 @@
         "wp-missoula-floods",
         "wp-mita",
         "wp-mitanni",
+        "wp-mithra",
         "wp-mjolnir",
         "wp-mleiha",
         "wp-moa",
@@ -7766,6 +7773,7 @@
         "wp-mount-batur",
         "wp-mount-churchill",
         "wp-mount-clare-shops",
+        "wp-mount-damavand",
         "wp-mount-elizabeth-station",
         "wp-mount-erymanthos",
         "wp-mount-everest",
@@ -7914,6 +7922,7 @@
         "wp-napoleonic-code",
         "wp-napoleonic-wars",
         "wp-naqada-culture",
+        "wp-naqqali",
         "wp-naqsh-e-jahan-square",
         "wp-nara-park",
         "wp-nara-period",
@@ -8107,6 +8116,7 @@
         "wp-nossa-senhora-do-rosrio-church-cidade-velha",
         "wp-notre-dame-cathedral-basilica-of-saigon",
         "wp-novgorod-republic",
+        "wp-nowruz",
         "wp-nuclear-fission",
         "wp-nuku-hiva",
         "wp-nukualofa",
@@ -8378,6 +8388,7 @@
         "wp-parliament-of-south-africa",
         "wp-paro-taktsang",
         "wp-parrots-beak",
+        "wp-parsis",
         "wp-parsley-massacre",
         "wp-parthian-empire",
         "wp-partition-of-india",
@@ -8428,6 +8439,7 @@
         "wp-peloponnesian-league",
         "wp-pelusium",
         "wp-pemulwuy",
+        "wp-penjikent-murals",
         "wp-penn-center-saint-helena-island-south-carolina",
         "wp-pennsylvania-hospital",
         "wp-penny-black",
@@ -8877,6 +8889,8 @@
         "wp-rosetta-stone",
         "wp-rosia-montana",
         "wp-ross-institute",
+        "wp-rostam",
+        "wp-rostam-and-sohrab",
         "wp-rotoiti-caldera",
         "wp-rotoma-caldera",
         "wp-rotterdam-blitz",
@@ -9330,6 +9344,7 @@
         "wp-sirhind",
         "wp-sirimavo-bandaranaike",
         "wp-sissano-lagoon",
+        "wp-sistan",
         "wp-sistine-chapel",
         "wp-sistine-chapel-ceiling",
         "wp-sitka",
@@ -10384,6 +10399,7 @@
         "wp-uchinoura",
         "wp-udaipur",
         "wp-udhr",
+        "wp-udvada",
         "wp-uganda",
         "wp-uganda-martyrs",
         "wp-uganda-railway",
@@ -10893,6 +10909,7 @@
         "wp-zacatecas-1914",
         "wp-zaghouan-aqueduct",
         "wp-zagwe",
+        "wp-zahhak",
         "wp-zaju",
         "wp-zambia",
         "wp-zanabazar",
@@ -10940,6 +10957,8 @@
         "wp-ziyadid-dynasty",
         "wp-znojmo",
         "wp-zodiac",
+        "wp-zoroaster",
+        "wp-zoroastrianism",
         "wp-zu-chongzhi",
         "wp-zubarah",
         "wp-zuiderzee",
@@ -16669,11 +16688,17 @@
       "sourceIds": [
         "iranica-abul-gazi",
         "iranica-afghanistan-x",
+        "iranica-bisotun-iii",
         "iranica-bukhara-v",
         "iranica-chorasmia-ii",
         "iranica-elamite-language",
+        "iranica-ferdowsi-i",
         "iranica-golbadan-begom",
-        "iranica-nader-shah"
+        "iranica-jamsid-ii",
+        "iranica-kava",
+        "iranica-nader-shah",
+        "iranica-simorg",
+        "iranica-zal"
       ]
     },
     {
@@ -17551,6 +17576,12 @@
       ]
     },
     {
+      "license": "© The Silk Road (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "compareti-panjikent"
+      ]
+    },
+    {
       "license": "© The Spinoff (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "spinoff-pavlova-2026"
@@ -17643,6 +17674,7 @@
         "unesco-ich-kimjang",
         "unesco-ich-lefkara-laces",
         "unesco-ich-meskel",
+        "unesco-ich-naqqali",
         "unesco-ich-nsima",
         "unesco-ich-olonkho",
         "unesco-ich-taziye",
@@ -17689,6 +17721,12 @@
         "ushmm-treblinka",
         "ushmm-wannsee",
         "ushmm-warsaw"
+      ]
+    },
+    {
+      "license": "© United Nations (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "un-nowruz"
       ]
     },
     {
