@@ -9440,9 +9440,35 @@ async function run(browser, vp) {
         if (knapp < 44) throw new Error(`Fortsätt i pausraden har min-height ${knapp} px i smal skärm`);
       } finally { await tctx.close(); }
     }
+      // Fortsätt är 44 px även på liggande telefon
+    {
+      const { tp, tctx } = await touchPage({ width: 800, height: 380 });
+      try {
+        await tp.goto(`${BASE}?ny=5283-liggande`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        const h = await tp.evaluate(() => parseFloat(getComputedStyle(document.getElementById('pause-go')).minHeight) || 0);
+        if (h < 44) throw new Error(`Fortsätt i pausraden har min-height ${h} px i liggande telefon`);
+      } finally { await tctx.close(); }
+    }
+    // Tillbaka ur ett följt rike stänger kortet som visar det gamla året
+    {
+      const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 });
+      try {
+        await tp.goto(`${BASE}?ny=5283-tillbaka&lang=sv`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await oppnaSok(tp);
+        await tp.fill('#focus-menu .focus-search', 'Romerska');
+        await tp.locator('#focus-menu [data-key="empire:romarriket"]').first().click();
+        await tp.locator('#focus-moved-back').waitFor({ state: 'visible', timeout: T.step });
+        await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+        await tp.click('#focus-moved-back');
+        await tp.locator('#detail').waitFor({ state: 'hidden', timeout: T.step });
+        if (errs.length) throw new Error(errs.join('; '));
+      } finally { await tctx.close(); }
+    }
   });
 
-  await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#1712)', async () => {
+await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#1712)', async () => {
     const actions = [
       ['#btn-intro', '#intro'], ['#btn-help', '#help'], ['#btn-sources', '#sources-dialog'], ['#btn-quote', '#quote'], ['#btn-teacher', '#teacher'],
       ['#btn-settings', '#settings'], ['#btn-share', null], ['#btn-feedback', '#feedback'], ['#btn-support', 'popup'],
