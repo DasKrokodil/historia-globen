@@ -112,6 +112,16 @@
           "tur": "popol-vuh-hjaltetvillingarna"
         },
         {
+          "id": "aztekisk",
+          "namn": { "sv": "Aztekisk mytologi", "en": "Aztec mythology", "de": "Aztekische Mythologie", "es": "Mitología azteca", "fr": "Mythologie aztèque" },
+          "tur": "den-femte-solen"
+        },
+        {
+          "id": "mesopotamisk",
+          "namn": { "sv": "Mesopotamisk mytologi", "en": "Mesopotamian mythology", "de": "Mesopotamische Mythologie", "es": "Mitología mesopotámica", "fr": "Mythologie mésopotamienne" },
+          "tur": "gilgamesh-inanna-och-marduk"
+        },
+        {
           "id": "romersk",
           "namn": { "sv": "Romersk mytologi", "en": "Roman mythology", "de": "Römische Mythologie", "es": "Mitología romana", "fr": "Mythologie romaine" },
           "tur": "aeneas-romulus-och-remus"
