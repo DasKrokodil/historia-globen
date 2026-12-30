@@ -8531,7 +8531,7 @@ async function run(browser, vp) {
   });
 
   // #1920: vanliga turer (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
-  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'gilgamesh-inanna-och-marduk']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
+  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'popol-vuh-hjaltetvillingarna', 'gilgamesh-inanna-och-marduk']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
     const turen = JSON.parse(fs.readFileSync(`data/turer/${turId}.json`, 'utf8'));
     const lp = await context.newPage();
     const errs = [];
@@ -35979,6 +35979,15 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           if (e.oppna !== 1) throw new Error(`${width} px: ${e.oppna} fönster är öppna samtidigt (ska vara 1)`);
           if (e.medaljer) throw new Error(`${width} px: medaljerna och Samtidigt-bågarna syns i scenen`);
           if (e.lista < 5 || !e.live) throw new Error(`${width} px: listan med språk (${e.lista}) eller aria-live saknas`);
+          // #5558: ett språk med ljudklipp har spelare i kortet, och samma spelare står kvar när kortet ritas om
+          await tp.locator('#prova-sprak input[value="ensamma"]').check({ force: true });
+          await tp.locator('.prova-sprak-lista li[data-nyckel="basque"] button').click();
+          const ljud = tp.locator('#prova-sprak .prova-sprak-kort audio');
+          if (!await ljud.count()) throw new Error(`${width} px: baskiskan saknar ljudspelare`);
+          await ljud.first().evaluate(a => { a.dataset.kvar = '1'; });
+          await tp.locator('.prova-sprak-lista li[data-nyckel="basque"] button').click();
+          if (await ljud.first().getAttribute('data-kvar') !== '1') throw new Error(`${width} px: spelaren byggs om när kortet ritas om`);
+          if (await tp.evaluate(() => document.querySelector('#prova-sprak').scrollWidth > innerWidth + 1)) throw new Error(`${width} px: horisontell scroll med ljudspelaren`);
           if (stang === 'Escape') {
             // teckenförklaringen bakom ?: stängd från start, fem former, och vald form skiljer sig åt
             const fork = tp.locator('.prova-sprak-fork');

@@ -55,11 +55,11 @@
     {
       "id": "tro",
       "namn": {
-        "sv": "Religion",
-        "en": "Religion",
-        "de": "Religion",
-        "es": "Religión",
-        "fr": "Religion"
+        "sv": "Religion och mytologi",
+        "en": "Religion and mythology",
+        "de": "Religion und Mythologie",
+        "es": "Religión y mitología",
+        "fr": "Religion et mythologie"
       },
       "beskrivning": {
         "sv": "Religioner och religiösa händelser",
@@ -105,6 +105,11 @@
           "id": "japansk",
           "namn": { "sv": "Japansk mytologi", "en": "Japanese mythology", "de": "Japanische Mythologie", "es": "Mitología japonesa", "fr": "Mythologie japonaise" },
           "tur": "amaterasu-och-japans-gudar"
+        },
+        {
+          "id": "maya",
+          "namn": { "sv": "Mayamytologi (k’iche’)", "en": "Maya mythology (K’iche’)", "de": "Maya-Mythologie (K’iche’)", "es": "Mitología maya (k’iche’)", "fr": "Mythologie maya (k’iche’)" },
+          "tur": "popol-vuh-hjaltetvillingarna"
         },
         {
           "id": "mesopotamisk",
