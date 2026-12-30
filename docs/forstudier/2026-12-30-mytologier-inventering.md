@@ -1,6 +1,6 @@
 # Inventering: vilka mytologier ska Historia-globen ha med? (#5485, steg 1)
 
-**Datum:** 2026-12-30. **Status:** underlag för beslut. Inget är byggt och ingen data är ändrad. **Beställning:** DasKrokodil 2026-12-30: "Ja, skapa inventeringen av mytologierna" ([#5485](https://github.com/DasKrokodil/historia-globen/issues/5485)).
+**Datum:** 2026-12-30. **Status:** beslutat 2026-12-30. Inget är byggt och ingen data är ändrad. **Beställning:** DasKrokodil 2026-12-30: "Ja, skapa inventeringen av mytologierna" ([#5485](https://github.com/DasKrokodil/historia-globen/issues/5485)).
 
 ## Sammanfattning
 
@@ -12,7 +12,7 @@
 - **Varje mytologi får tre delar:** en inledning med gudarna, berättelser att följa, och det som lever kvar i dag, till exempel att torsdag är Tors dag. Tjugo mytologier har redan minst ett sådant exempel med källa.
 - **3D-figurer bara för religioner som inte längre har en obruten tradition**, till att börja med. För levande religioner föreslås bilder av verklig konst i stället. Det följer regeln från väsenprovet.
 
-**Det du behöver besluta** står i [avsnitt 5](#5-förslag-till-daskrokodil): var gudarna ska stå på kartan, om spåren ska vara turer, 3D-figurerna, levande religioner och vad som kommer efter piloten. Redan beslutat 2026-12-30: varje mytologi får en egen startsida, efter piloten.
+**Beslutat 2026-12-30:** DasKrokodil sa ja till alla rekommendationer i [avsnitt 5](#5-förslag-till-daskrokodil). Se [beslutet](../beslut/2026-12-30-mytologier-pilot-och-upplagg.md).
 
 ## 1. Översikt
 
@@ -431,7 +431,7 @@ Kalevala har starka berättelser men få verkliga platser. Den passar bättre so
 
 ## 5. Förslag till DasKrokodil
 
-Det här är rekommendationer. Inget påbörjas före ditt ja.
+Det här var rekommendationerna. DasKrokodil sa ja till alla 2026-12-30, se [beslutet](../beslut/2026-12-30-mytologier-pilot-och-upplagg.md).
 
 ### Så möter besökaren en mytologi
 
@@ -517,7 +517,7 @@ Platserna kommer ur [Apollodoros, bok 2](https://www.theoi.com/Text/Apollodorus2
 
 Här följer åren föremålen och texterna, inte berättelsens ordning. Ordningen kan ändras så att Ragnarök alltid kommer sist.
 
-### Frågor att besluta
+### Frågorna, alla beslutade enligt rekommendationen
 
 | Fråga | Min rekommendation | Varför |
 |---|---|---|
@@ -527,7 +527,7 @@ Här följer åren föremålen och texterna, inte berättelsens ordning. Ordning
 | **4. Vilka får 3D-figurer?** | Två i piloten: Herakles och Tor. Bygg på antika och vikingatida bilder, i väsenprovets stil, tydligt märkta som tolkning | Du tyckte att de första väsenfigurerna såg ut som leksaker. Två figurer visar om stilen håller |
 | **5. Levande religioner?** | Berättelserna får vara med, men utan 3D-figurer. Visa verklig konst i stället | Väsenprovet tar redan inte med det som är heligt i levande religioner. Muhammed avbildas aldrig |
 | **6. Vad kommer efter piloten?** | Osiris och Isis, sedan Rama | Då blir det tre världsdelar, och en levande religion prövas i lugn takt |
-| **7. Ska varje mytologi få en egen startsida?** | **Beslutat 2026-12-30: ja, men efter piloten.** I piloten är inledningen turens första steg och "Det som lever kvar" det sista | Då kan du prova upplägget innan något nytt byggs |
+| **7. Ska varje mytologi få en egen startsida?** | Ja, men efter piloten. I piloten är inledningen turens första steg och "Det som lever kvar" det sista | Då kan du prova upplägget innan något nytt byggs |
 
 **Kan spåret byggas utan beslut om 3D?** Ja. Turerna fungerar med bilder av föremålen, så fråga 4 behöver inte stoppa piloten.
 
