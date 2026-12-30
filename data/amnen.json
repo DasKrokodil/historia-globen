@@ -110,6 +110,11 @@
           "id": "maya",
           "namn": { "sv": "Mayamytologi (k’iche’)", "en": "Maya mythology (K’iche’)", "de": "Maya-Mythologie (K’iche’)", "es": "Mitología maya (k’iche’)", "fr": "Mythologie maya (k’iche’)" },
           "tur": "popol-vuh-hjaltetvillingarna"
+        },
+        {
+          "id": "aztekisk",
+          "namn": { "sv": "Aztekisk mytologi", "en": "Aztec mythology", "de": "Aztekische Mythologie", "es": "Mitología azteca", "fr": "Mythologie aztèque" },
+          "tur": "den-femte-solen"
         }
       ]
     },
