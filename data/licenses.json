@@ -697,6 +697,7 @@
         "cndh-chilpancingo-1813",
         "cndh-guerrero-1829",
         "elperuano-trujillo-1820",
+        "encykorea-hangul-jeomja",
         "encykorea-hansando-daecheop",
         "encykorea-incheon-sangnyuk",
         "europaradet-romer-valakiet-moldavien",
@@ -709,6 +710,7 @@
         "ia-sarkar-aurangzib-3",
         "jenne-china-slavery",
         "johns-2014-anaweka-waka",
+        "korea-kr-hunmaengjeongeum-100",
         "kyeongin-wolmido-2023",
         "livius-22-latin",
         "livius-22-wikisource",
@@ -3928,6 +3930,8 @@
         "wp-brahmagupta",
         "wp-brahmasphutasiddhanta",
         "wp-brahmo-samaj",
+        "wp-braille",
+        "wp-braille-uniformity",
         "wp-bramble-cay",
         "wp-bramble-cay-melomys",
         "wp-brasilia",
@@ -4195,6 +4199,7 @@
         "wp-chappe-telegraph",
         "wp-charax-spasinu",
         "wp-chariot-burial",
+        "wp-charles-barbier",
         "wp-charles-bridge",
         "wp-charles-darwin-research-station",
         "wp-charles-green-astronomer",
@@ -5368,10 +5373,12 @@
         "wp-fourah-bay-college",
         "wp-fourth-fitna",
         "wp-foxtail-millet",
+        "wp-fr-braille",
         "wp-fr-emirat-de-hail",
         "wp-fr-fespaco",
         "wp-fr-hiroshima-mon-amour",
         "wp-fr-horde-nogai",
+        "wp-fr-inja",
         "wp-fr-mosaique-cirque-gafsa",
         "wp-fr-peste-de-justinien",
         "wp-fr-point-de-vue-du-gras",
@@ -6301,6 +6308,7 @@
         "wp-influenza-a-virus",
         "wp-ingolfr-arnarson",
         "wp-ingombe-ilede",
+        "wp-inja-paris",
         "wp-inner-niger-delta",
         "wp-inquiry-into-the-good",
         "wp-insight-lander",
@@ -6794,6 +6802,7 @@
         "wp-kliptown",
         "wp-knights-hospitaller",
         "wp-knossos",
+        "wp-ko-hangul-jeomja",
         "wp-ko-ingaksa",
         "wp-koan",
         "wp-kodaikanal-solar-observatory",
@@ -6820,6 +6829,7 @@
         "wp-koordinater-vagar-4319",
         "wp-kora",
         "wp-korean-armistice",
+        "wp-korean-braille",
         "wp-korean-empire",
         "wp-korean-new-year",
         "wp-korean-unification-flag",
@@ -7164,6 +7174,7 @@
         "wp-lothagam-north-pillar-site",
         "wp-lothal",
         "wp-louis-antoine-de-bougainville",
+        "wp-louis-braille",
         "wp-louis-le-prince",
         "wp-louis-pasteur",
         "wp-louis-rwagasore",
@@ -9378,6 +9389,7 @@
         "wp-sv-altuna-kyrka",
         "wp-sv-alvastra-palbyggnad",
         "wp-sv-amal",
+        "wp-sv-amy-segerstedt",
         "wp-sv-angermanland",
         "wp-sv-ansgar",
         "wp-sv-antiken",
@@ -10272,6 +10284,7 @@
         "wp-vajjika-league",
         "wp-vakataka-dynasty",
         "wp-valdivia-culture",
+        "wp-valentin-hauy",
         "wp-valentina-tereshkova",
         "wp-valletta",
         "wp-valley-of-tears",
@@ -16196,6 +16209,12 @@
       ]
     },
     {
+      "license": "© American Foundation for the Blind (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "afb-dissemination-of-braille"
+      ]
+    },
+    {
       "license": "© Antiquity Publications (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "chirikure-2013-stora-zimbabwe"
@@ -16646,6 +16665,12 @@
       ]
     },
     {
+      "license": "© Myndigheten för tillgängliga medier (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "mtm-vi-punktskriftslasare-2025-2"
+      ]
+    },
+    {
       "license": "© NPR (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "npr-bunny-chow"
@@ -17089,6 +17114,12 @@
       ]
     },
     {
+      "license": "© Svenskt kvinnobiografiskt lexikon (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "skbl-amy-segerstedt"
+      ]
+    },
+    {
       "license": "© TIME USA (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "time-lindbergh-1927"
@@ -17329,6 +17360,14 @@
       ]
     },
     {
+      "license": "© WIPO (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "wipo-marrakesh-press-2013",
+        "wipo-marrakesh-summary",
+        "wipo-marrakesh-treaty"
+      ]
+    },
+    {
       "license": "© WMO (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "wmo-2024-varmaste-aret",
@@ -17340,6 +17379,12 @@
       "sourceIds": [
         "charleslindbergh-flygningen",
         "charleslindbergh-tidslinje"
+      ]
+    },
+    {
+      "license": "© författaren (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "campsie-barbier-2021"
       ]
     },
     {
@@ -17370,6 +17415,13 @@
       "license": "© lex.dk (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "lex-dk-paul-gauguin"
+      ]
+    },
+    {
+      "license": "© skolan (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "hyogo-tenji-2020",
+        "tsukuba-shiryo-tenji"
       ]
     },
     {

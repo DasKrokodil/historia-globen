@@ -2482,6 +2482,7 @@
 "bountys-myterister-pa-pitcairn-1790":{"place":{"de":"Pitcairn, Pazifischer Ozean"},"title":{"de":"Die Meuterer der Bounty lassen sich auf Pitcairn nieder"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "bageln-i-krakow-1610":{"place":{"de":"Krakau, Polen"},"title":{"de":"Der Bagel wird in Krakau erwähnt"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "tempura-i-nagasaki":{"place":{"de":"Nagasaki, Japan"},"title":{"de":"Tempura kommt mit den Portugiesen"},"note":{"title":{"de":"Zur Datierung"}}},
+"blindskola-i-paris-1785":{"place":{"de":"Rue Coquillière, Paris, Frankreich"},"title":{"de":"In Paris öffnet eine Schule für blinde Schüler"}},
 "grundlagen-i-cadiz":{"place":{"de":"Cádiz, Spanien"},"title":{"de":"Die Verfassung von Cádiz"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"de":"Lima"},"title":{"de":"Perus Unabhängigkeit wird ausgerufen"}},
 "forsta-opiumkriget":{"place":{"de":"Küste Chinas von der Perlflussmündung bis zum Jangtse (begann bei Kowloon, im heutigen Hongkong)"},"title":{"de":"Erster Opiumkrieg"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -3210,6 +3211,11 @@
 "margarinet-patenteras-1869":{"place":{"de":"Vincennes bei Paris, Frankreich"},"title":{"de":"Margarine wird für Napoleon III. erfunden"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "coca-cola-i-atlanta-1886":{"place":{"de":"Jacobs’ Pharmacy, Atlanta, Georgia, USA"},"title":{"de":"Coca-Cola wird in einer Apotheke verkauft"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "cornflakes-i-battle-creek-1894":{"place":{"de":"Battle Creek, Michigan, USA"},"title":{"de":"Vergessener Teig wird zu den ersten Flocken"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"barbiers-punkter-1821":{"place":{"de":"Paris, Frankreich"},"title":{"de":"Schüler in Paris erproben Barbiers Punkte"},"note":{"title":{"de":"War es eine militärische Nachtschrift?"}}},
+"louis-brailles-punktskrift-1829":{"place":{"de":"Paris, Frankreich"},"title":{"de":"Louis Braille veröffentlicht seine Punktschrift"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
+"punktskriftskongressen-i-paris-1878":{"place":{"de":"Paris, Frankreich"},"title":{"de":"Ein Kongress in Paris entscheidet sich für die Brailleschrift"},"note":{"title":{"de":"Es dauerte"}}},
+"japansk-punktskrift-1890":{"place":{"de":"Tokio, Japan"},"title":{"de":"Japan erhält eine eigene Brailleschrift"}},
+"punktskriftsbiblioteket-i-stockholm-1892":{"place":{"de":"Stockholm, Schweden"},"title":{"de":"In Stockholm öffnet eine Bibliothek in Brailleschrift"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "white-australia-politiken":{"place":{"de":"Ganz Australien (Einwanderungsrecht)"},"title":{"de":"Die White-Australia-Politik: Gesetz 1901, Abbau bis 1973"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "kvinnor-far-rostratt-1902":{"place":{"de":"Ganz Australien (Bundesgesetz)"},"title":{"de":"Australische Frauen erhalten das Wahlrecht, die Aborigines nicht"}},
 "kiruna-grundas-1900":{"place":{"de":"Kiruna, Schweden"},"title":{"de":"Kiruna wird gegründet"},"note":{"title":{"de":"Zum Datum"}}},
@@ -3771,6 +3777,7 @@
 "fanta-i-tyskland-1940":{"place":{"de":"Essen, Deutschland (Zentrale der deutschen Coca-Cola)"},"title":{"de":"Fanta entsteht im Krieg aus Resten"},"note":{"title":{"de":"Mythos und Quellen"}}},
 "bunny-chow-i-durban":{"place":{"de":"Durban, Südafrika"},"title":{"de":"Bunny Chow, Curry im ausgehöhlten Brot"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "nachos-i-piedras-negras-1943":{"place":{"de":"Piedras Negras, Coahuila, Mexiko"},"title":{"de":"Nacho improvisiert die ersten Nachos"},"note":{"title":{"de":"Zum Ursprung"}}},
+"koreansk-punktskrift-1926":{"place":{"de":"Seoul, Korea (damals unter japanischer Herrschaft)"},"title":{"de":"Hunmaengjeongeum, die koreanische Brailleschrift, wird vorgestellt"},"note":{"title":{"de":"Das Datum und eine ältere Schrift"}}},
 "kvinnor-rostar-1946":{"place":{"de":"Ganz Japan (Parlamentswahl im ganzen Land)"},"title":{"de":"Japanerinnen wählen zum ersten Mal"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
 "japans-konstitution-1947":{"place":{"de":"Ganz Japan (die Verfassung gilt für das ganze Land)"},"title":{"de":"Japans neue Verfassung tritt in Kraft"}},
 "snowy-mountains-scheme-bors":{"place":{"de":"Adaminaby, New South Wales (Arbeiten in den Snowy Mountains)"},"title":{"de":"Das Snowy Mountains Scheme beginnt"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
@@ -4840,5 +4847,6 @@
 "candelariafesten-i-puno-2014":{"place":{"de":"Puno, Peru"},"title":{"de":"Das Candelaria-Fest in Puno wird immaterielles Kulturerbe"}},
 "kristallgrottan-i-naica-2000":{"place":{"de":"Naica, Chihuahua, Mexiko"},"title":{"de":"Die Kristallhöhle von Naica wird entdeckt"}},
 "caracazo-1989":{"place":{"de":"Caracas, Venezuela"},"title":{"de":"Die Unruhen des Caracazo"},"note":{"title":{"de":"Die Quellen weichen voneinander ab"}}},
-"henderson-blir-varldsarv-1988":{"place":{"de":"Henderson, Pitcairninseln"},"title":{"de":"Henderson wird Welterbe"}}
+"henderson-blir-varldsarv-1988":{"place":{"de":"Henderson, Pitcairninseln"},"title":{"de":"Henderson wird Welterbe"}},
+"marrakechfordraget-2013":{"place":{"de":"Marrakesch, Marokko"},"title":{"de":"Der Vertrag von Marrakesch über Bücher für blinde Menschen"}}
 }}
