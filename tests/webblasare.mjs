@@ -8683,7 +8683,7 @@ async function run(browser, vp) {
   });
 
   // #1920: vanliga turer (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
-  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'popol-vuh-hjaltetvillingarna', 'den-femte-solen', 'gilgamesh-inanna-och-marduk', 'shango-oya-och-osun', 'aeneas-romulus-och-remus', 'lugh-cu-chulainn-och-branwen', 'tatueringarnas-historia']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
+  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'popol-vuh-hjaltetvillingarna', 'den-femte-solen', 'gilgamesh-inanna-och-marduk', 'shango-oya-och-osun', 'aeneas-romulus-och-remus', 'lugh-cu-chulainn-och-branwen', 'tatueringarnas-historia', 'punktskriftens-historia']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
     const turen = JSON.parse(fs.readFileSync(`data/turer/${turId}.json`, 'utf8'));
     const lp = await context.newPage();
     const errs = [];
@@ -8711,7 +8711,8 @@ async function run(browser, vp) {
       const want = turen.takeaways.length;
       if (w.n !== want || w.withSource !== w.n) throw new Error(`${w.n} punkter av ${want}, ${w.withSource} med källa`);
       // Den hawaiiska turen har ingen omtvistad punkt: källorna redovisar olika versioner, inte en forskarstrid (#5517)
-      const rubriker = turId === 'pele-hiiaka-och-maui' ? 2 : 3;
+      // och turen om punktskriften har ingen okänd punkt (#5560)
+      const rubriker = ['pele-hiiaka-och-maui', 'punktskriftens-historia'].includes(turId) ? 2 : 3;
       if (w.heads !== rubriker || w.list || w.raw || w.wide) throw new Error(`synliga statusrubriker ${w.heads} av ${rubriker}, stegens lista ${w.list}, rå nyckel ${w.raw}, rullning i sidled ${w.wide}`);
       if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
       return `${w.n} punkter med källa under ${rubriker} rubriker`;

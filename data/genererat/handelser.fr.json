@@ -2486,6 +2486,7 @@
 "tempura-i-nagasaki":{"place":{"fr":"Nagasaki, Japon"},"title":{"fr":"La tempura arrive avec les Portugais"},"note":{"title":{"fr":"À propos de la datation"}}},
 "dovskolan-i-paris-1760":{"place":{"fr":"Paris, France"},"title":{"fr":"Une école pour enfants sourds ouvre à Paris"},"note":{"title":{"fr":"Les sources divergent"}}},
 "tatau-pa-tahiti-1769":{"place":{"fr":"Tahiti"},"title":{"fr":"Le mot tatau arrive de Tahiti en Europe"},"note":{"title":{"fr":"Les marins se tatouaient déjà"}}},
+"blindskola-i-paris-1785":{"place":{"fr":"Rue Coquillière, Paris, France"},"title":{"fr":"Une école pour élèves aveugles ouvre à Paris"}},
 "grundlagen-i-cadiz":{"place":{"fr":"Cadix, Espagne"},"title":{"fr":"La Constitution de Cadix"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"fr":"Lima"},"title":{"fr":"L’indépendance du Pérou est proclamée"}},
 "forsta-opiumkriget":{"place":{"fr":"Côte chinoise, du fleuve des Perles au Yangtsé (début à Kowloon, dans l’actuel Hong Kong)"},"title":{"fr":"La première guerre de l’opium"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -3221,6 +3222,11 @@
 "kuniyoshis-tatuerade-hjaltar-1827":{"place":{"fr":"Edo (aujourd’hui Tokyo), Japon"},"title":{"fr":"Les héros tatoués de Kuniyoshi lancent une mode à Edo"}},
 "ainukvinnors-tatueringar-forbjuds-1871":{"place":{"fr":"Hokkaidō, Japon"},"title":{"fr":"Le Japon interdit les tatouages des femmes aïnoues"}},
 "tatueringsmaskinen-patenteras-1891":{"place":{"fr":"New York, États-Unis"},"title":{"fr":"La machine à tatouer électrique est brevetée"}},
+"barbiers-punkter-1821":{"place":{"fr":"Paris, France"},"title":{"fr":"Les élèves de Paris essaient les points de Barbier"},"note":{"title":{"fr":"Était-ce une écriture nocturne militaire ?"}}},
+"louis-brailles-punktskrift-1829":{"place":{"fr":"Paris, France"},"title":{"fr":"Louis Braille publie son système d’écriture"},"note":{"title":{"fr":"Les sources divergent"}}},
+"punktskriftskongressen-i-paris-1878":{"place":{"fr":"Paris, France"},"title":{"fr":"Un congrès à Paris choisit le braille"},"note":{"title":{"fr":"Il a fallu du temps"}}},
+"japansk-punktskrift-1890":{"place":{"fr":"Tokyo, Japon"},"title":{"fr":"Le Japon se dote de son propre braille"}},
+"punktskriftsbiblioteket-i-stockholm-1892":{"place":{"fr":"Stockholm, Suède"},"title":{"fr":"Une bibliothèque en braille ouvre à Stockholm"},"note":{"title":{"fr":"Les sources divergent"}}},
 "white-australia-politiken":{"place":{"fr":"Toute l’Australie (législation sur l’immigration)"},"title":{"fr":"La politique de l’Australie blanche : loi de 1901, démantelée vers 1973"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-far-rostratt-1902":{"place":{"fr":"Toute l’Australie (loi fédérale)"},"title":{"fr":"Les Australiennes obtiennent le droit de vote, mais pas les Aborigènes"}},
 "kiruna-grundas-1900":{"place":{"fr":"Kiruna, Suède"},"title":{"fr":"Fondation de Kiruna"},"note":{"title":{"fr":"À propos de la date"}}},
@@ -3783,6 +3789,7 @@
 "bunny-chow-i-durban":{"place":{"fr":"Durban, Afrique du Sud"},"title":{"fr":"Le bunny chow, du curry dans un pain évidé"},"note":{"title":{"fr":"Les sources divergent"}}},
 "nachos-i-piedras-negras-1943":{"place":{"fr":"Piedras Negras, Coahuila, Mexique"},"title":{"fr":"Nacho improvise les premiers nachos"},"note":{"title":{"fr":"À propos de l’origine"}}},
 "sista-tatuerade-generationen-i-aures":{"place":{"fr":"Massif des Aurès, Algérie"},"title":{"fr":"La dernière génération tatouée des Aurès"}},
+"koreansk-punktskrift-1926":{"place":{"fr":"Séoul, Corée (alors sous domination japonaise)"},"title":{"fr":"Le hunmaengjeongeum, braille coréen, est présenté"},"note":{"title":{"fr":"La date et une écriture antérieure"}}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
 "japans-konstitution-1947":{"place":{"fr":"Tout le Japon (la constitution s’applique à tout le pays)"},"title":{"fr":"La nouvelle constitution du Japon entre en vigueur"}},
 "snowy-mountains-scheme-bors":{"place":{"fr":"Adaminaby, Nouvelle-Galles du Sud (travaux dans les Snowy Mountains)"},"title":{"fr":"Le Snowy Mountains Scheme démarre"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -4860,5 +4867,6 @@
 "inuitkvinnor-tatueras-i-kugluktuk-2016":{"place":{"fr":"Kugluktuk, Nunavut, Canada"},"title":{"fr":"Des femmes inuites se réapproprient leurs tatouages"}},
 "nanaia-mahuta-moko-kauae-2016":{"place":{"fr":"Waahi Pā, Huntly, Nouvelle-Zélande"},"title":{"fr":"Nanaia Mahuta porte le moko kauae au Parlement"}},
 "whang-od-hedras-2018":{"place":{"fr":"Tabuk, Kalinga, Philippines"},"title":{"fr":"La tatoueuse Whang-od est honorée à Kalinga"}},
-"tatuering-inte-lakarvard-japan-2020":{"place":{"fr":"Cour suprême, Tokyo, Japon"},"title":{"fr":"Cour suprême du Japon : tatouer n’est pas un acte médical"}}
+"tatuering-inte-lakarvard-japan-2020":{"place":{"fr":"Cour suprême, Tokyo, Japon"},"title":{"fr":"Cour suprême du Japon : tatouer n’est pas un acte médical"}},
+"marrakechfordraget-2013":{"place":{"fr":"Marrakech, Maroc"},"title":{"fr":"Le traité de Marrakech sur les livres pour aveugles est adopté"}}
 }}
