@@ -2524,6 +2524,8 @@
   "prova.vasen.tale": "How it is told",
   "prova.vasen.origin": "Where it comes from",
   "prova.vasen.alt": "{name} as a 3D figure, an interpretation",
+  "prova.vasen.tourNote": "The figure on the globe is an interpretation.",
+  "prova.vasen.about": "About the figure",
   "amnen.hemvy.besked": "We start around {year}: a moment when two things were going on at the same time.",
   "amnen.kallor.label": "Sources",
   "amnen.kallor.saknas": "source missing",
