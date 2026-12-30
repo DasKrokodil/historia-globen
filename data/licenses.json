@@ -627,6 +627,7 @@
         "uluru-gov-au-history",
         "ulurustatement-org",
         "unesco-1338-nominering",
+        "unesco-824-orto-botanico-padua",
         "unesco-alcobaca-505",
         "unesco-angra-206",
         "unesco-beni-hammad",
@@ -2921,6 +2922,7 @@
         "wp-14-july-revolution",
         "wp-1556-shaanxi-earthquake",
         "wp-1600-huaynaputina",
+        "wp-1674-derecho",
         "wp-1692-jamaica-earthquake",
         "wp-1700-cascadia-earthquake",
         "wp-1716-algiers-earthquake",
@@ -3320,6 +3322,8 @@
         "wp-ankara",
         "wp-annadale-shimla",
         "wp-annan-plan",
+        "wp-annecy",
+        "wp-annecy-animation-festival",
         "wp-annexation-of-crimea",
         "wp-anno-domini",
         "wp-annual",
@@ -4339,6 +4343,7 @@
         "wp-colchis",
         "wp-colegio-de-santa-cruz-de-tlatelolco",
         "wp-coligny-calendar",
+        "wp-collegium-trilingue",
         "wp-colloquy-of-poissy",
         "wp-cologne-cathedral",
         "wp-colombia",
@@ -4812,6 +4817,7 @@
         "wp-electorate-saxony",
         "wp-electronic-voting-estonia",
         "wp-elekana",
+        "wp-elena-cornaro-piscopia",
         "wp-elephant-bird",
         "wp-eliot-indian-bible",
         "wp-elis-region",
@@ -6320,6 +6326,7 @@
         "wp-jabal-al-nour",
         "wp-jackie-robinson",
         "wp-jacobus-capitein",
+        "wp-jacques-balmat",
         "wp-jagadish-chandra-bose",
         "wp-jagiellonian-university",
         "wp-jaguar-warrior",
@@ -6707,6 +6714,8 @@
         "wp-kitasato-shibasaburo",
         "wp-kition",
         "wp-kizilirmak-river",
+        "wp-klaipeda",
+        "wp-klaipeda-castle",
         "wp-klaipeda-region",
         "wp-klaipeda-revolt",
         "wp-klein-venedig",
@@ -6986,6 +6995,7 @@
         "wp-let-them-eat-cake",
         "wp-letters-of-gediminas",
         "wp-lety-concentration-camp",
+        "wp-leuven",
         "wp-levuka",
         "wp-lewis-chessmen",
         "wp-lewis-clark",
@@ -7459,6 +7469,7 @@
         "wp-mongolian-revolution-of-1921",
         "wp-monrovia",
         "wp-mons-claudianus",
+        "wp-mont-blanc",
         "wp-monte-alban",
         "wp-monte-alegre-state-park",
         "wp-monte-aln-national-park",
@@ -7954,6 +7965,7 @@
         "wp-orkhon-inscriptions",
         "wp-oromo-migrations",
         "wp-orosirian",
+        "wp-orto-botanico-di-padova",
         "wp-ortoiroid-people",
         "wp-oruanui-eruption",
         "wp-orust",
@@ -8296,6 +8308,7 @@
         "wp-provence-alpes-cote-dazur",
         "wp-provisional-government-bangladesh",
         "wp-prussia",
+        "wp-prussian-reform-movement",
         "wp-przewalskis-horse",
         "wp-pschent",
         "wp-psittacosaurus",
@@ -8612,6 +8625,7 @@
         "wp-sabzevar",
         "wp-sachsenspiegel",
         "wp-sack-of-constantinople",
+        "wp-sack-of-louvain",
         "wp-sacred-heart-cathedral-lom",
         "wp-sacsayhuaman",
         "wp-sadc",
@@ -9146,6 +9160,7 @@
         "wp-st-johns-newfoundland",
         "wp-st-joseph-missouri",
         "wp-st-martins-cathedral-bratislava",
+        "wp-st-martins-cathedral-utrecht",
         "wp-st-mary-magdalenes-flood",
         "wp-st-marys-hospital-london",
         "wp-st-peters-basilica",
@@ -10073,6 +10088,7 @@
         "wp-university-of-mauritius",
         "wp-university-of-nigeria",
         "wp-university-of-padua",
+        "wp-university-of-pisa",
         "wp-university-of-santo-tomas",
         "wp-university-of-tartu",
         "wp-university-of-the-comoros",
@@ -10115,6 +10131,7 @@
         "wp-uto-aztecan-languages",
         "wp-utopia-northern-territory",
         "wp-utrecht",
+        "wp-utrecht-university",
         "wp-uusikaupunki",
         "wp-uusimaa",
         "wp-uyghur-khaganate",
@@ -16952,6 +16969,12 @@
       ]
     },
     {
+      "license": "© Universiteit Utrecht (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "uu-timeline-history"
+      ]
+    },
+    {
       "license": "© University of Cape Town (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "uct-timbuktu-historia"
@@ -16973,6 +16996,13 @@
       "license": "© University of Tennessee Press (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "tn-encyclopedia-yellow-fever"
+      ]
+    },
+    {
+      "license": "© Università di Padova (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "unipd-elena-cornaro-piscopia",
+        "unipd-orto-botanico"
       ]
     },
     {
