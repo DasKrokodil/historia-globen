@@ -76,6 +76,65 @@
       ]
     },
     {
+      "id": "egyptisk",
+      "beings": [
+        "ammut"
+      ],
+      "text": {
+        "sv": "Egyptisk mytologi är berättelser om gudarna i det forntida Egypten. Nästan 1 500 gudanamn är kända, och det fanns flera förklaringar till hur världen skapades. Solguden Ra far i sitt skepp över himlen på dagen och genom underjorden på natten.\n\nOsiris är de dödas kung. Isis, hans syster och hustru, är magins gudinna. Deras bror Set hör till kaos och är gift med Neftys. Horus, ofta med falkhuvud, är son till Isis och Osiris. Thot är vishetens gud, Anubis vakar över de döda och Hathor hör till fest, musik och dans. Maat är både gudinna och själva världsordningen.\n\nSet dödar Osiris. Isis väcker honom till liv en kort stund, och Horus blir till. Osiris härskar sedan i dödsriket, och efter lång strid vinner Horus tronen på jorden. När en människa dör vägs hjärtat. Bredvid vågen väntar Ammut.",
+        "en": "Egyptian mythology is a body of stories about the gods of ancient Egypt. Almost 1,500 names of gods are known, and there were several explanations of how the world was created. The sun god Ra travels in his ship across the sky by day and through the underworld by night.\n\nOsiris is king of the dead. Isis, his sister and wife, is the goddess of magic. Their brother Set belongs to chaos and is married to Nephthys. Horus, often with a falcon’s head, is the son of Isis and Osiris. Thoth is the god of wisdom, Anubis watches over the dead, and Hathor belongs with festivity, music and dance. Maat is both a goddess and the order of the world itself.\n\nSet kills Osiris. Isis brings him back to life for a short while, and Horus is conceived. Osiris then rules the realm of the dead, and after a long struggle Horus wins the throne on earth. When a person dies, the heart is weighed. Beside the scales waits Ammut.",
+        "de": "Die ägyptische Mythologie besteht aus Erzählungen über die Götter des alten Ägypten. Fast 1500 Götternamen sind bekannt, und es gab mehrere Erklärungen dafür, wie die Welt erschaffen wurde. Der Sonnengott Re fährt in seinem Schiff bei Tag über den Himmel und bei Nacht durch die Unterwelt.\n\nOsiris ist der König der Toten. Isis, seine Schwester und Frau, ist die Göttin der Magie. Ihr Bruder Seth gehört zum Chaos und ist mit Nephthys verheiratet. Horus, oft mit Falkenkopf, ist der Sohn von Isis und Osiris. Thot ist der Gott der Weisheit, Anubis wacht über die Toten, und Hathor gehört zu Fest, Musik und Tanz. Maat ist zugleich Göttin und die Weltordnung selbst.\n\nSeth tötet Osiris. Isis erweckt ihn für kurze Zeit zum Leben, und Horus wird gezeugt. Osiris herrscht danach im Totenreich, und nach langem Kampf gewinnt Horus den Thron auf Erden. Wenn ein Mensch stirbt, wird sein Herz gewogen. Neben der Waage wartet Ammut.",
+        "es": "La mitología egipcia es un conjunto de relatos sobre los dioses del antiguo Egipto. Se conocen casi 1500 nombres de dioses, y había varias explicaciones de cómo se creó el mundo. El dios solar Ra viaja en su barco por el cielo durante el día y por el inframundo durante la noche.\n\nOsiris es el rey de los muertos. Isis, su hermana y esposa, es la diosa de la magia. Su hermano Set pertenece al caos y está casado con Neftis. Horus, a menudo con cabeza de halcón, es hijo de Isis y Osiris. Thot es el dios de la sabiduría, Anubis vela por los muertos y Hathor está ligada a la fiesta, la música y la danza. Maat es a la vez una diosa y el propio orden del mundo.\n\nSet mata a Osiris. Isis le devuelve la vida por un breve tiempo, y Horus es concebido. Osiris reina después en el reino de los muertos y, tras una larga lucha, Horus gana el trono en la tierra. Cuando una persona muere, se pesa su corazón. Junto a la balanza espera Ammut.",
+        "fr": "La mythologie égyptienne est un ensemble de récits sur les dieux de l’Égypte ancienne. On connaît près de 1 500 noms de dieux, et il existait plusieurs explications de la création du monde. Le dieu solaire Rê parcourt le ciel dans son navire le jour et le monde souterrain la nuit.\n\nOsiris est le roi des morts. Isis, sa sœur et épouse, est la déesse de la magie. Leur frère Seth appartient au chaos et est marié à Nephthys. Horus, souvent à tête de faucon, est le fils d’Isis et d’Osiris. Thot est le dieu de la sagesse, Anubis veille sur les morts, et Hathor est liée à la fête, à la musique et à la danse. Maât est à la fois une déesse et l’ordre du monde lui-même.\n\nSeth tue Osiris. Isis le ramène à la vie pour un court moment, et Horus est conçu. Osiris règne ensuite sur le royaume des morts et, après une longue lutte, Horus gagne le trône sur terre. Quand un être humain meurt, son cœur est pesé. Près de la balance attend Ammout."
+      },
+      "known": {
+        "sv": "Myterna är berättelser, inte belagda händelser. De finns i texter och bilder från pyramidtexterna, omkring 2350 f.Kr., till templen i Edfu och på Philae. Ingen egyptisk text berättar hela historien om Osiris. Den utförligaste versionen skrev greken Plutarchos i början av 100-talet, och den skiljer sig från de egyptiska. Religionen försvann när kristendomen spreds. Sedan 1970-talet finns det åter människor som dyrkar gudarna, i en nutida religion som kallas kemetism. Läs mer i källorna här under.",
+        "en": "The myths are stories, not documented events. They survive in texts and images from the Pyramid Texts, about 2350 BC, to the temples of Edfu and Philae. No Egyptian text tells the whole story of Osiris. The fullest version was written by the Greek Plutarch in the early 2nd century AD, and it differs from the Egyptian ones. The religion disappeared as Christianity spread. Since the 1970s there have again been people who worship the gods, in a modern religion called Kemetism. Read more in the sources below.",
+        "de": "Die Mythen sind Erzählungen, keine belegten Ereignisse. Sie finden sich in Texten und Bildern von den Pyramidentexten, um 2350 v. Chr., bis zu den Tempeln von Edfu und Philae. Kein ägyptischer Text erzählt die ganze Geschichte des Osiris. Die ausführlichste Fassung schrieb der Grieche Plutarch im frühen 2. Jahrhundert n. Chr., und sie weicht von den ägyptischen ab. Die Religion verschwand, als sich das Christentum ausbreitete. Seit den 1970er-Jahren gibt es wieder Menschen, die die Götter verehren, in einer heutigen Religion namens Kemetismus. Mehr dazu lesen Sie in den Quellen unten.",
+        "es": "Los mitos son relatos, no hechos documentados. Se conservan en textos e imágenes desde los Textos de las Pirámides, hacia 2350 a. C., hasta los templos de Edfu y Philae. Ningún texto egipcio cuenta la historia completa de Osiris. La versión más extensa la escribió el griego Plutarco a principios del siglo II d. C., y difiere de las egipcias. La religión desapareció al extenderse el cristianismo. Desde los años setenta del siglo XX hay de nuevo personas que rinden culto a los dioses, en una religión actual llamada kemetismo. Puede leer más en las fuentes de abajo.",
+        "fr": "Les mythes sont des récits, pas des événements attestés. Ils nous sont parvenus par des textes et des images, des Textes des Pyramides, vers 2350 av. J.-C., aux temples d’Edfou et de Philæ. Aucun texte égyptien ne raconte toute l’histoire d’Osiris. La version la plus complète est due au Grec Plutarque, au début du IIe siècle apr. J.-C., et elle diffère des versions égyptiennes. La religion a disparu avec l’essor du christianisme. Depuis les années 1970, des personnes vénèrent de nouveau ces dieux, dans une religion actuelle appelée kémitisme. Pour en savoir plus, consultez les sources ci-dessous."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Religion i Det gamle Egypt, Store norske leksikon",
+          "url": "https://snl.no/Religion_i_Det_gamle_Egypt"
+        },
+        {
+          "title": "Osirismyten, Store norske leksikon",
+          "url": "https://snl.no/Osirismyten"
+        },
+        {
+          "title": "Isis, Store norske leksikon",
+          "url": "https://snl.no/Isis"
+        },
+        {
+          "title": "Horus, Store norske leksikon",
+          "url": "https://snl.no/Horus"
+        },
+        {
+          "title": "Anubis, Store norske leksikon",
+          "url": "https://snl.no/Anubis"
+        },
+        {
+          "title": "Hathor, Store norske leksikon",
+          "url": "https://snl.no/Hathor"
+        },
+        {
+          "title": "Maat, Store norske leksikon",
+          "url": "https://snl.no/Maat"
+        },
+        {
+          "title": "Osiris myth, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Osiris_myth"
+        },
+        {
+          "title": "Kemetism, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kemetism"
+        }
+      ]
+    },
+    {
       "id": "hinduisk",
       "beings": [],
       "text": {
@@ -728,23 +787,36 @@
     {
       "id": "ammut",
       "figure": "ammut",
+      "group": "myt",
       "lat": 25.7,
       "lon": 32.6,
       "name": {
         "sv": "Ammut",
-        "en": "Ammut"
+        "en": "Ammut",
+        "de": "Ammut",
+        "es": "Ammut",
+        "fr": "Ammout"
       },
       "place": {
         "sv": "Forntidens Egypten",
-        "en": "Ancient Egypt"
+        "en": "Ancient Egypt",
+        "de": "Altes Ägypten",
+        "es": "Antiguo Egipto",
+        "fr": "Égypte ancienne"
       },
       "tale": {
         "sv": "Efter döden vägdes hjärtat mot sanningen. Bredvid vågen väntade Ammut. Hon var delvis krokodil, delvis lejon och delvis flodhäst. Den som inte klarade provet blev uppslukad.",
-        "en": "After death the heart was weighed against truth. Beside the scales waited Ammut. She was part crocodile, part lion and part hippopotamus. Anyone who failed the test was swallowed."
+        "en": "After death the heart was weighed against truth. Beside the scales waited Ammut. She was part crocodile, part lion and part hippopotamus. Anyone who failed the test was swallowed.",
+        "de": "Nach dem Tod wurde das Herz gegen die Wahrheit gewogen. Neben der Waage wartete Ammut. Sie war teils Krokodil, teils Löwe und teils Nilpferd. Wer die Prüfung nicht bestand, wurde verschlungen.",
+        "es": "Después de la muerte, el corazón se pesaba frente a la verdad. Junto a la balanza esperaba Ammut. Era en parte cocodrilo, en parte león y en parte hipopótamo. Quien no superaba la prueba era devorado.",
+        "fr": "Après la mort, le cœur était pesé face à la vérité. Près de la balance attendait Ammout. Elle était en partie crocodile, en partie lion et en partie hippopotame. Celui qui échouait à l’épreuve était dévoré."
       },
       "origin": {
         "sv": "Hon finns på bilder i Dödsboken, till det som kallas formel 125. Namnet betyder ungefär den som slukar de döda. Föreställningarna skiftade: i senare tid kunde hon i stället straffa med kniv eller spruta eld. Platsen på kartan, vid Luxor, är vald.",
-        "en": "She appears in pictures in the Book of the Dead, with what is called spell 125. The name means roughly the one who swallows the dead. Beliefs varied: in later times she could instead punish with a knife or spit fire. The place on the map, near Luxor, is a choice."
+        "en": "She appears in pictures in the Book of the Dead, with what is called spell 125. The name means roughly the one who swallows the dead. Beliefs varied: in later times she could instead punish with a knife or spit fire. The place on the map, near Luxor, is a choice.",
+        "de": "Sie erscheint auf Bildern im Totenbuch, zum sogenannten Spruch 125. Der Name bedeutet ungefähr „die Verschlingerin der Toten“. Die Vorstellungen wechselten: In späterer Zeit konnte sie stattdessen mit dem Messer strafen oder Feuer speien. Der Ort auf der Karte, bei Luxor, ist gewählt.",
+        "es": "Aparece en imágenes del Libro de los Muertos, junto al llamado conjuro 125. El nombre significa aproximadamente «la que devora a los muertos». Las creencias variaban: en épocas posteriores podía, en cambio, castigar con un cuchillo o escupir fuego. El lugar en el mapa, cerca de Luxor, es una elección.",
+        "fr": "Elle figure sur des images du Livre des Morts, avec ce que l’on appelle la formule 125. Son nom signifie à peu près « celle qui dévore les morts ». Les croyances variaient : à une époque plus tardive, elle pouvait plutôt punir avec un couteau ou cracher du feu. L’emplacement sur la carte, près de Louxor, est un choix."
       },
       "review": "source-checked",
       "sources": [
@@ -759,7 +831,10 @@
         "height": 859,
         "caption": {
           "sv": "Ammut vid vågen i Dödsboken. Teckning efter en egyptisk papyrus, ur E. A. Wallis Budges The Book of the Dead, 1895.",
-          "en": "Ammut by the scales in the Book of the Dead. Drawing after an Egyptian papyrus, from E. A. Wallis Budge’s The Book of the Dead, 1895."
+          "en": "Ammut by the scales in the Book of the Dead. Drawing after an Egyptian papyrus, from E. A. Wallis Budge’s The Book of the Dead, 1895.",
+          "de": "Ammut an der Waage im Totenbuch. Zeichnung nach einem ägyptischen Papyrus, aus E. A. Wallis Budges The Book of the Dead, 1895.",
+          "es": "Ammut junto a la balanza en el Libro de los Muertos. Dibujo a partir de un papiro egipcio, de The Book of the Dead, de E. A. Wallis Budge, 1895.",
+          "fr": "Ammout près de la balance dans le Livre des Morts. Dessin d’après un papyrus égyptien, tiré de The Book of the Dead d’E. A. Wallis Budge, 1895."
         },
         "credit": "E. A. Wallis Budge / Wikimedia Commons",
         "license": "Public domain",
