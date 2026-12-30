@@ -6,26 +6,53 @@
 // bort med history.back(), så att nästa Tillbaka går till föregående vy som förut. Adressen ändras aldrig av markeringen: Dela och gamla
 // länkar (y=, c=, f=, l=, k=, g=, t=, s=, u=, m=lektion, j=) fungerar som förut.
 //
+// Ett öppet kort (platskortet eller faktarutan; #5346, beslut 2026-12-29): första Tillbaka stänger kortet och vyn står kvar, nästa går till
+// föregående vy i sin helhet. Kortet får ingen egen post: popstate har landat på föregående vy, kortet stängs och vyn läggs överst igen
+// (keepView). Bara på sidans första post (FIRST, js/controllers/address.js) finns inget att gå tillbaka till utom en annan sida, så där läggs
+// en markering som för ytorna. Byter vyn medan den ligger överst ersätter vyn markeringen (release), så att ingen död post blir kvar.
+// Posterna numreras (SEQ), så att Framåt inte tas för Tillbaka, och en ny adress (location.hash) känns igen på att historiken har växt.
+//
 // Kontraktet mot js/controllers/address.js: popstate-lyssnaren frågar först `consume()`; ger den true har Tillbaka redan hanterats här och
 // vyn ska inte läsas in igen. Adressen skriver med history.state kvar (replaceState) så att markeringen inte skrivs över.
 
 const MARK = 'yta';
+const SEQ = 'nr';
+export const FIRST = 'forsta';
 
-export function createBack({ surfaces, hash = () => location.hash, history: hist = () => history, interval = 300 } = {}) {
+export function createBack({ surfaces, hash = () => location.hash, history: hist = () => history, interval = 300, keepView = () => {} } = {}) {
   let marked = false;   // ligger vår markering överst?
   let markedHash = '';  // adressen när markeringen lades
+  let forCard = false;  // lades den bara för ett korts skull?
+  let seq = 0;          // numret på posten vi står på
+  let length = 0;       // historikens längd senast
+  let moved = null;     // en ny adress som läggs in igen när kortets markering har tagits bort
+  let acted = true;     // har besökaren tryckt något sedan senaste Tillbaka eller Framåt? Annars öppnades kortet av vyn, och en markering skulle radera Framåt
   let skip = 0;         // popstate som vi själva orsakade med history.back()
   let own = false;      // var den senaste popstate vår egen (markeringen som togs bort)? Raden Tillbaka efter ett hopp (jump-back.js) ska då stå kvar
   const h = () => (typeof hist === 'function' ? hist() : hist);
 
+  const href = () => (typeof location === 'undefined' ? undefined : location.href);
   function push() {
-    h().pushState({ [MARK]: 1 }, '', typeof location === 'undefined' ? undefined : location.href);
+    h().pushState({ [MARK]: 1, [SEQ]: ++seq }, '', href());
     marked = true; markedHash = hash();
+  }
+
+  /** Numrera posten vi står på (adressen lägger nya utan nummer). */
+  function stamp() {
+    const state = h().state;
+    if (state?.[SEQ] != null) seq = state[SEQ];
+    else h().replaceState?.({ ...state, [SEQ]: ++seq }, '', href());
+    length = h().length;
   }
 
   /** Håll markeringen i takt med ytorna: en markering när någon yta öppnas, borttagen när den sista stängs. */
   function sync() {
-    const open = surfaces.escapable();
+    if (skip > 0) return; // ett eget history.back() är på väg
+    stamp();
+    const surface = surfaces.escapable();
+    const card = !surface && !!surfaces.cardOpen?.() && (marked ? forCard : acted && !!h().state?.[FIRST]);
+    const open = surface || card;
+    if (open) forCard = card;
     if (open && !marked) push();
     else if (!open && marked) {
       marked = false;
@@ -39,7 +66,25 @@ export function createBack({ surfaces, hash = () => location.hash, history: hist
    */
   function consume(ev) {
     own = false;
-    if (skip > 0) { skip--; own = true; return true; }
+    const from = seq, to = ev?.state?.[SEQ];
+    const added = ev?.state == null && h().length > length; // en ny adress: ett Tillbaka ökar aldrig längden
+    if (to != null) seq = to;
+    if (skip === 0 && !added) acted = false;
+    if (skip > 0) {
+      skip--;
+      if (moved != null) { h().pushState(null, '', moved); moved = null; return false; } // markeringen är borta: läs in den nya adressen
+      own = true; return true;
+    }
+    if (marked && forCard && added) { marked = false; skip++; moved = location.href; h().go(-2); return true; }
+    const forward = to != null && to > from;
+    // Ett kort och ingen annan yta ovanpå (en dialog och en meny stänger kortet; en dold panel ligger under): Tillbaka stänger bara kortet
+    if (!added && !forward && surfaces.cardOpen?.() && (!marked || forCard || !surfaces.escapable())) {
+      marked = false;
+      surfaces.closeCard();
+      keepView(); // vyn som syns står kvar; nästa Tillbaka går till den föregående
+      sync();
+      return true;
+    }
     if (marked) {
       marked = false;
       if (hash() !== markedHash) return false; // en annan vy har tagit över adressen: markeringen är inte längre överst
@@ -52,7 +97,15 @@ export function createBack({ surfaces, hash = () => location.hash, history: hist
     return false;
   }
 
+  /** Ligger ett korts markering överst? Då ska en ny vy ta dess plats i historiken, inte läggas ovanpå. */
+  const cardOnTop = () => marked && forCard && !!h().state?.[MARK];
+  /** Markeringen har skrivits över av en vy: glöm den. */
+  const release = () => { marked = false; };
+
+  const act = () => { acted = true; };
+  if (typeof document !== 'undefined') for (const type of ['pointerdown', 'keydown']) document.addEventListener(type, act, true);
+
   surfaces.onChange = sync;
   const timer = typeof setInterval === 'function' && interval > 0 ? setInterval(sync, interval) : null; // ytor som stänger utan registret märks här
-  return { consume, sync, get marked() { return marked; }, get ownPop() { return own; }, stop() { if (timer) clearInterval(timer); surfaces.onChange = null; } };
+  return { consume, sync, cardOnTop, release, get pending() { return skip > 0; }, get marked() { return marked; }, get ownPop() { return own; }, stop() { if (timer) clearInterval(timer); surfaces.onChange = null; } };
 }

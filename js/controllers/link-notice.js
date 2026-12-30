@@ -95,6 +95,7 @@ export function createLinkNotice(app, { schedule = setTimeout, cancel = clearTim
   }, true);
   timeline.addEventListener('change', hide);
   timeline.addEventListener('playstate', () => { if (timeline.playing) hide(); });
-  window.addEventListener('popstate', hide);
+  // Tillbaka rensar raden, utom när popstate är markeringen som js/controllers/back.js själv tar bort när en yta stängs (ett kort i en tur, #5346)
+  window.addEventListener('popstate', () => { if (!app.back?.pending) hide(); });
   return { show, showText, hide };
 }

@@ -911,7 +911,7 @@ async function start() {
   surfaces.register('place-card', 'kort', (refocus, by) => {
     if (!placeCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
     app.select(null, false);
-  }, { isOpen: placeCardOpen, central: false });
+  }, { isOpen: placeCardOpen, central: false, card: true }); // första Tillbaka stänger kortet (#5346, js/controllers/back.js)
   // Händelsekortet (faktarutan för en händelse, ett rike eller en religion; #3522, stängregeln del 3) står i samma grupp: en öppnad meny
   // eller dialog stänger det, så att det inte står kvar bakom med ett täckt kryss. Som platskortet står det kvar när dialogen öppnades
   // inifrån kortet (månvyn, Hjälpens ordförklaringar, Förslag, Om källorna), och Escape och krysset är dess egna (panel.js). Samtidigt-
@@ -921,7 +921,7 @@ async function start() {
   surfaces.register('event-card', 'kort', (refocus, by) => {
     if (!eventCardOpen() || (by && $('detail').contains(surfaces.openerOf(by)))) return;
     app.select(null, false);
-  }, { isOpen: eventCardOpen, central: false });
+  }, { isOpen: eventCardOpen, central: false, card: true });
   // Menyerna stängs av det centrala Escape (#3495; förut egna lyssnare i varje meny) och lägger då fokus på sin knapp som förut.
   // isOpen gör att lägena (Platt vy, Fokus, regionvyn) ser dem genom surfaces.anyOpen().
   const menu = (id, isOpen, close, button) => surfaces.register(id, 'meny', refocus => {
@@ -1425,7 +1425,7 @@ async function start() {
   app.linkNotice = createLinkNotice(app); // raden om en trasig länk (#1324); adressen fyller i den
   createDomain(app); // domänvakten (#3779): jordens läge stänger av det som hör till människans år; före adressen, som kan byta domän
   createOlderFinds(app);
-  app.back = createBack({ surfaces: app.surfaces }); // Tillbaka stänger översta ytan (#5074); adressen frågar den först i popstate
+  app.back = createBack({ surfaces: app.surfaces, keepView: () => app.address?.keepView() }); // Tillbaka stänger översta ytan (#5074); adressen frågar den först i popstate
   const address = createAddress(app);
   app.address = address;
   await address.start();
