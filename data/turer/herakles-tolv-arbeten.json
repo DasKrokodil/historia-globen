@@ -79,6 +79,7 @@
   "steps": [
     {
       "id": "tiryns",
+      "figur": "herakles",
       "at": -464,
       "camera": {
         "lat": 37.59944,
@@ -128,6 +129,7 @@
     },
     {
       "id": "nemea",
+      "figur": "herakles",
       "at": -464,
       "camera": {
         "lat": 37.80889,
@@ -174,6 +176,7 @@
     },
     {
       "id": "lerna",
+      "figur": "herakles",
       "at": -464,
       "camera": {
         "lat": 37.55,
@@ -220,6 +223,7 @@
     },
     {
       "id": "hinden",
+      "figur": "herakles",
       "at": -464,
       "camera": {
         "lat": 37.6094,
@@ -269,6 +273,7 @@
     },
     {
       "id": "vildsvinet",
+      "figur": "herakles",
       "at": -464,
       "camera": {
         "lat": 37.96667,
@@ -316,6 +321,7 @@
     },
     {
       "id": "stallet",
+      "figur": "herakles",
       "at": -464,
       "camera": {
         "lat": 37.66667,
@@ -371,6 +377,7 @@
     },
     {
       "id": "faglarna",
+      "figur": "herakles",
       "at": -464,
       "camera": {
         "lat": 37.85111,
@@ -417,6 +424,7 @@
     },
     {
       "id": "tjuren",
+      "figur": "herakles",
       "at": -464,
       "camera": {
         "lat": 35.29806,
@@ -464,6 +472,7 @@
     },
     {
       "id": "hastarna",
+      "figur": "herakles",
       "at": -464,
       "camera": {
         "lat": 40.93333,
@@ -510,6 +519,7 @@
     },
     {
       "id": "baltet",
+      "figur": "herakles",
       "at": -464,
       "camera": {
         "lat": 41.20917,
@@ -558,6 +568,7 @@
     },
     {
       "id": "boskapen",
+      "figur": "herakles",
       "at": -464,
       "camera": {
         "lat": 36.535,
@@ -607,6 +618,7 @@
     },
     {
       "id": "applena",
+      "figur": "herakles",
       "at": -464,
       "camera": {
         "lat": 37.63782,
@@ -655,6 +667,7 @@
     },
     {
       "id": "kerberos",
+      "figur": "herakles",
       "at": -464,
       "camera": {
         "lat": 36.38889,
@@ -701,6 +714,7 @@
     },
     {
       "id": "olympia",
+      "figur": "herakles",
       "at": -464,
       "camera": {
         "lat": 37.63782,

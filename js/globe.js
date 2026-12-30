@@ -471,6 +471,14 @@ export class Globe {
     return (1 - v.y) / 2 * (this.canvas.clientHeight || 1) + this.viewLiftPx;
   }
 
+  /** Var klotets främsta punkt (dit flyTo vrider en plats) hamnar på skärmen utan lyftet. Kamerans y-läge gör att den ligger högre än
+   *  klotets mitt, mer ju närmare kameran är (#5485). */
+  frontY() {
+    const kam = this.camera.clone();
+    kam.clearViewOffset(); kam.updateProjectionMatrix(); kam.updateMatrixWorld();
+    return (1 - new THREE.Vector3(0, 0, R).project(kam).y) / 2 * (this.canvas.clientHeight || 1);
+  }
+
   /**
    * Var en plats hamnar på skärmen (y i pixlar från canvasens överkant) utan lyftet, räknat med klotets och kamerans nuvarande läge i stället för
    * senast ritade bilden (#5333). null om platsen är på baksidan. Faktarutans lyft använder det för att lägga platsen mitt i den fria remsan.
