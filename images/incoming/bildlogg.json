@@ -11374,5 +11374,21 @@
     "credit": "Alejandra Rojas Vera / Wikimedia Commons",
     "license": "CC BY-SA 4.0",
     "source": "commons-bild-dia-de-los-muertos-unesco-2003"
+  },
+  {
+    "file": "louis-brailles-punktskrift-1829.webp",
+    "id": "louis-brailles-punktskrift-1829",
+    "kind": "historisk",
+    "style": "1800-tal",
+    "caption": {
+      "sv": "Louis Braille, gravyr av Henri Thiriat, tryckt 1887 i den franska tidskriften La Nature, långt efter händelsen. Licens: Public domain.",
+      "en": "Louis Braille, an engraving by Henri Thiriat, printed in the French magazine La Nature in 1887, long after the event. Licence: Public domain.",
+      "de": "Louis Braille, Stich von Henri Thiriat, 1887 in der französischen Zeitschrift La Nature gedruckt, lange nach dem Ereignis. Lizenz: gemeinfrei.",
+      "es": "Louis Braille, grabado de Henri Thiriat, impreso en 1887 en la revista francesa La Nature, mucho después del acontecimiento. Licencia: dominio público.",
+      "fr": "Louis Braille, gravure de Henri Thiriat, imprimée en 1887 dans la revue française La Nature, bien après l’événement. Licence : domaine public."
+    },
+    "credit": "Henri Thiriat / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-louis-brailles-punktskrift-1829"
   }
 ]
