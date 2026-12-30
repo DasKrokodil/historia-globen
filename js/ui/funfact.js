@@ -102,6 +102,7 @@ export class FunFacts {
     this.ledRegel = null; // (f, filters, themeIds) → sant, falskt eller null (som förut); provläget ?prova=amnen (#5056)
     this.onShown = () => {}; // efter att kortet ritats, före uppläsningen (provläget Överraska mig, #4459)
     this.onSynced = () => {}; // efter att fliken och kortet fått sina lägen
+    this.onReopen = () => {}; // arket räknas som öppet igen vid byte till bred skärm: kortets markörer ritas om
     this._announcedKey = '';
     this.announcementsEnabled = true;
     this.surprise = surprise;
@@ -130,7 +131,13 @@ export class FunFacts {
     this.hintDone = false; this.hintTimer = 0;
     try { this.hintDone = localStorage.getItem(HINT_KEY) === '1'; } catch { /* utan lagring */ }
     this._initSheet();
-    narrow.addEventListener('change', () => this._show());
+    narrow.addEventListener('change', () => {
+      // Att arket fällts ner är ett mobilläge: på bred skärm finns inget ark, och kortets händelser ska få tillbaka sina markörer (#4930)
+      const reopened = !narrow.matches && !!this.autoClosed;
+      if (reopened) this.autoClosed = false;
+      this._show();
+      if (reopened) this.onReopen();
+    });
     this.next.addEventListener('click', () => { this.index = (this.index + 1) % this.active.length; this.root.scrollTop = 0; this._show(); });
     // Rullar kortet (#4268) visas en skugga längst ned så länge mer finns att läsa
     this.root.addEventListener('scroll', () => this._syncScrollCue(), { passive: true });
