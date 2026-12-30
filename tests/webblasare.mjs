@@ -5729,6 +5729,9 @@ async function run(browser, vp) {
         const k = d.locator(`[data-korthet="${id}"]`), rubrik = k.locator('summary');
         await rubrik.scrollIntoViewIfNeeded();
         await tp.screenshot({ path: path.join(OUT, `${vp.name}-mytologi-${id}.png`) });
+        // Bilden i inledningen (#5556): laddad, inte högre än två femtedelar av skärmen och inom bredden
+        const bild = await k.locator('.prova-vasen-bok img').evaluate(async e => { e.loading = 'eager'; await e.decode().catch(() => {}); const b = e.getBoundingClientRect(); return { w: e.naturalWidth, h: b.height, inom: b.left >= 0 && b.right <= innerWidth + 1, max: innerHeight * .4 + 1, alt: e.alt.length }; });
+        if (!bild.w || !bild.inom || bild.h > bild.max || !bild.alt) throw new Error(`${id}: bilden i inledningen är fel: ${JSON.stringify(bild)}`);
         const sist = k.locator('.review-badge');
         await sist.scrollIntoViewIfNeeded();
         const r = await sist.evaluate(e => { const b = e.getBoundingClientRect(), h = document.querySelector('#prova-vasen header').getBoundingClientRect(); return b.top >= h.bottom - 1 && b.bottom <= innerHeight + 1; });
@@ -8195,6 +8198,47 @@ async function run(browser, vp) {
     }
   });
 
+  // #5556: konstbilden i ett steg. Hela verket syns, den flyger in vid stegbyte men inte vid minskad rörelse, och Nästa ligger kvar i kortet
+  await check('turkortet: konstbilden i Herakles steg visas hel, flyger in vid stegbyte och står still vid minskad rörelse (#5556)', async () => {
+    const lp = await context.newPage();
+    const errs = [];
+    lp.on('pageerror', e => errs.push(e.message));
+    try {
+      if (THREE_LOCAL) {
+        const body = fs.readFileSync(THREE_LOCAL, 'utf8');
+        await lp.route(THREE_URL, r => r.fulfill({ status: 200, contentType: 'application/javascript', body }));
+      }
+      const smal = page.viewportSize().width <= 760;
+      await lp.setViewportSize(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 });
+      const las = async () => {
+        await lp.waitForFunction(() => { const i = document.querySelector('#tour-headrow .tour-thumb img') ?? document.getElementById('tour-figure-img'); return i.complete && i.naturalWidth > 0 && i.classList.contains('tour-bild-in'); }, null, { timeout: T.step });
+        return lp.evaluate(() => {
+          const i = document.querySelector('#tour-headrow .tour-thumb img') ?? document.getElementById('tour-figure-img'), n = document.getElementById('tour-next').getBoundingClientRect(), c = getComputedStyle(i);
+          return { fil: i.getAttribute('src'), h: Math.round(i.getBoundingClientRect().height), anim: c.animationName, fit: c.objectFit, next: n.top >= 0 && n.bottom <= innerHeight, bred: document.scrollingElement.scrollWidth > innerWidth + 1 };
+        });
+      };
+      await lp.emulateMedia({ reducedMotion: 'no-preference' });
+      await lp.goto(`${BASE}?ny=5556&lang=sv#t=herakles-tolv-arbeten&s=nemea`);
+      await lp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const ett = await las();
+      if (ett.anim !== 'tour-bild-in') throw new Error(`bilden flyger inte in: ${JSON.stringify(ett)}`);
+      await lp.screenshot({ path: path.join(OUT, `${vp.name}-tursteg-bild.png`) });
+      await lp.emulateMedia({ reducedMotion: 'reduce' });
+      await lp.click('#tour-next');
+      await lp.waitForFunction(f => (document.querySelector('#tour-headrow .tour-thumb img') ?? document.getElementById('tour-figure-img')).getAttribute('src') !== f, ett.fil, { timeout: T.step });
+      const tva = await las();
+      if (tva.anim !== 'none') throw new Error('bilden rör sig trots minskad rörelse');
+      for (const b of [ett, tva]) {
+        if (!b.next || b.bred) throw new Error(`Nästa syns inte eller sidan rullar i sidled: ${JSON.stringify(b)}`);
+        if (!smal && (b.fit !== 'contain' || b.h > 155)) throw new Error(`bilden skärs av eller är för hög: ${JSON.stringify(b)}`);
+      }
+      if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
+      return `${ett.fil} och ${tva.fil}, ${ett.h} px höga`;
+    } finally {
+      await lp.close();
+    }
+  });
+
   // #1785: murens linje i turen. Filen ska läsas (200, eller 304 när webbläsaren har den i cachen och frågar om den är oförändrad), kortet ska bära linjens fil och inga sidfel får uppstå, och steget efter ska ta bort linjen
   await check('turkortet: Mingmuren ritas som linje i steget Kinesiska muren och tas bort i nästa steg (#1785)', async () => {
     const lp = await context.newPage();
@@ -8298,7 +8342,7 @@ async function run(browser, vp) {
         if (shut.expanded !== 'false' || shut.imgW > 96) throw new Error(`liten igen: aria-expanded ${shut.expanded}, ${shut.imgW} px`);
         await lp.evaluate(() => { document.getElementById('tour-card').scrollTop = 0; });
       } else {
-        if (long.thumb || !long.figShown || long.imgH > 90) throw new Error(`på dator ska bilden vara lägre, inte en tumnagel: ${long.imgH} px, tumnagel ${long.thumb}`);
+        if (long.thumb || !long.figShown || long.imgH > 142) throw new Error(`på dator ska bilden vara lägre, inte en tumnagel: ${long.imgH} px, tumnagel ${long.thumb}`);
       }
       // Rullningssignalen: kortet har mer att rulla, raden syns och rullar en bit, och den försvinner nere vid slutet
       if (!long.canScroll || !long.moreShown || long.moreText !== 'Fortsätt läsa ↓') throw new Error(`rullningssignalen: kan rullas ${long.canScroll}, syns ${long.moreShown}, "${long.moreText}"`);

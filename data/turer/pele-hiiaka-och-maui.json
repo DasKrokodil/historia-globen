@@ -95,6 +95,26 @@
         "events"
       ],
       "open": "kumulipo-skapelsedikten",
+      "image": {
+        "file": "images/turer/liliuokalani-1891.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Drottning Liliʻuokalani, som översatte Kumulipo. Foto av James J. Williams, omkring 1891.",
+          "en": "Queen Liliʻuokalani, who translated the Kumulipo. Photo by James J. Williams, about 1891.",
+          "de": "Königin Liliʻuokalani, die das Kumulipo übersetzte. Foto von James J. Williams, um 1891.",
+          "es": "La reina Liliʻuokalani, que tradujo el Kumulipo. Foto de James J. Williams, hacia 1891.",
+          "fr": "La reine Liliʻuokalani, qui traduisit le Kumulipo. Photo de James J. Williams, vers 1891."
+        },
+        "credit": "James J. Williams / Library of Congress, restaurering: Adam Cuerden, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-liliuokalani"
+      },
       "sources": [
         "wp-kumulipo"
       ]

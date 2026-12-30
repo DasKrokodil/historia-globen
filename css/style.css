@@ -1851,6 +1851,10 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 /* Lång text (#1866): bilden dras ihop så att texten får plats. Dator: en lägre bild. Smal skärm: en tumnagel bredvid rubriken (kortet flyttar länken dit),
    som öppnar bilden stor med ett tryck. Bildtexten flyttas under texten. */
 .tour-figure.is-compact img { max-height: 84px; }
+/* Dator med plats på höjden (#5556): hela bilden syns, utan att huvuden och fötter skärs bort. Nästa ligger fast längst ned och påverkas inte. */
+@media (min-width: 761px) and (min-height: 760px) { .tour-figure.is-compact img { max-height: 140px; object-fit: contain; } }
+@media (prefers-reduced-motion: no-preference) { html:not(.calm) .tour-bild-in { animation: tour-bild-in .5s ease-out; } }
+@keyframes tour-bild-in { from { opacity: 0; transform: translateY(10px) scale(.94); } }
 .tour-text + .tour-figure-cap { margin-top: 12px; }
 /* Raden som märker turstegets 3D-figur som tolkning (#5485, js/vasen.js). I Platt vy finns ingen figur, så ingen rad. */
 .tour-figurnot { margin: 4px 0 0; font-size: var(--fs-2); opacity: 0.85; }
@@ -6926,6 +6930,8 @@ body:has(#prova-relief) .places-here { top: 204px; }
 .prova-vasen-bild img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .prova-vasen-bok { margin: 18px 0; }
 .prova-vasen-bok img { display: block; width: auto; max-width: 100%; height: auto; max-height: 70dvh; margin: 0 auto; border-radius: 6px; }
+.prova-vasen-korthet .prova-vasen-bok { margin: 4px 0 14px; }
+.prova-vasen-korthet .prova-vasen-bok img { max-height: min(320px, 40dvh); }
 .prova-vasen-bok figcaption { margin-top: 8px; color: var(--parchment-dim); font: 400 var(--fs-2)/1.4 var(--f-body); }
 .prova-vasen-bok a { color: var(--brass-light); }
 

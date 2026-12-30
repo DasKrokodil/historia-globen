@@ -118,6 +118,26 @@
         "lat": 15.03,
         "lon": -91.15
       },
+      "image": {
+        "file": "images/turer/popol-vuh-handskriften.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Första sidan i den äldsta kända handskriften av Popol Vuh, med k’iche’ till vänster och spanska till höger. Avskrift av Francisco Ximénez, början av 1700-talet.",
+          "en": "The first page of the oldest known manuscript of the Popol Vuh, with K’iche’ on the left and Spanish on the right. Copy by Francisco Ximénez, early 18th century.",
+          "de": "Die erste Seite der ältesten bekannten Handschrift des Popol Vuh, links K’iche’ und rechts Spanisch. Abschrift von Francisco Ximénez, Anfang des 18. Jahrhunderts.",
+          "es": "La primera página del manuscrito más antiguo conocido del Popol Vuh, con k’iche’ a la izquierda y español a la derecha. Copia de Francisco Ximénez, principios del siglo XVIII.",
+          "fr": "La première page du plus ancien manuscrit connu du Popol Vuh, en k’iche’ à gauche et en espagnol à droite. Copie de Francisco Ximénez, début du XVIIIe siècle."
+        },
+        "credit": "Francisco Ximénez / Newberry Library, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-popol-vuh"
+      },
       "sources": [
         "mesoweb-christenson-popol-vuh",
         "wp-popol-vuh",
