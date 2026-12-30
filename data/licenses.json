@@ -3253,6 +3253,7 @@
         "wp-altamira-gathering",
         "wp-althing",
         "wp-altun-ha",
+        "wp-altuna-runestone",
         "wp-aluksne",
         "wp-alula-somalia",
         "wp-alvaro-de-mendana",
@@ -3298,6 +3299,7 @@
         "wp-andalusia",
         "wp-andorra",
         "wp-andorra-la-vella",
+        "wp-andreas-isle-of-man",
         "wp-andree-balloon-expedition",
         "wp-andrianampoinimerina",
         "wp-angel-falls",
@@ -4485,6 +4487,7 @@
         "wp-czechoslovak-declaration-of-independence",
         "wp-czechoslovakia",
         "wp-da-holmegards-mose",
+        "wp-da-kobelev-sogn",
         "wp-dabous-giraffes",
         "wp-dabuyid-dynasty",
         "wp-dagshai",
@@ -5372,6 +5375,7 @@
         "wp-galveston-texas",
         "wp-gambier-islands",
         "wp-gamelan",
+        "wp-gamla-uppsala",
         "wp-gammalsvenskby",
         "wp-gan-ying",
         "wp-ganden-monastery",
@@ -5440,6 +5444,7 @@
         "wp-germany",
         "wp-germany-switzerland-border",
         "wp-gerrit-van-wuysthoff",
+        "wp-gesta-hammaburgensis",
         "wp-gettysburg",
         "wp-gevorgian-seminary",
         "wp-gezer",
@@ -5523,6 +5528,7 @@
         "wp-gorkhi-terelj-national-park",
         "wp-gortyn-code",
         "wp-goryeo",
+        "wp-gosforth-cross",
         "wp-gothic-christianity",
         "wp-gotthard-rail-tunnel",
         "wp-goudiry-department",
@@ -6028,6 +6034,7 @@
         "wp-hoby-treasure",
         "wp-hodgenville",
         "wp-hoei-eruption",
+        "wp-hof-asatruarfelagsins",
         "wp-hohhot",
         "wp-hohlenstein-stadel",
         "wp-hohokam",
@@ -6792,6 +6799,7 @@
         "wp-kuwait",
         "wp-kuwait-towers",
         "wp-kuwaiti-oil-fires",
+        "wp-kvinneby-amulet",
         "wp-kwabulawayo",
         "wp-kyakhta",
         "wp-kyiv",
@@ -7187,6 +7195,7 @@
         "wp-manuel-elkin-patarroyo",
         "wp-manwoldae",
         "wp-manx-language",
+        "wp-manx-runestones",
         "wp-manzanillo-cuba",
         "wp-maori-battalion",
         "wp-maori-electorates",
@@ -7394,6 +7403,7 @@
         "wp-missoula-floods",
         "wp-mita",
         "wp-mitanni",
+        "wp-mjolnir",
         "wp-mleiha",
         "wp-moa",
         "wp-moai",
@@ -9212,6 +9222,7 @@
         "wp-sv-1869",
         "wp-sv-adalshandelserna",
         "wp-sv-almobron",
+        "wp-sv-altuna-kyrka",
         "wp-sv-alvastra-palbyggnad",
         "wp-sv-amal",
         "wp-sv-angermanland",
@@ -9436,6 +9447,7 @@
         "wp-sv-spangmyrholmen",
         "wp-sv-stadsbranden-i-umea",
         "wp-sv-statskuppen-1809",
+        "wp-sv-stenasa",
         "wp-sv-stockholms-historia",
         "wp-sv-stora-stoten",
         "wp-sv-storsjoodjuret",
@@ -9623,6 +9635,7 @@
         "wp-tell-fekheriye",
         "wp-tell-leilan",
         "wp-telstar-1",
+        "wp-temple-at-uppsala",
         "wp-temple-inscriptions",
         "wp-temple-of-artemis",
         "wp-temple-of-augustus-and-rome",
@@ -9723,6 +9736,7 @@
         "wp-thule-people",
         "wp-thumri",
         "wp-thurles",
+        "wp-thursday",
         "wp-thutmose-i",
         "wp-thylacine",
         "wp-tiananmen",
@@ -12429,6 +12443,12 @@
       ]
     },
     {
+      "license": "Lex, begränsad användning (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "lex-thorshammer"
+      ]
+    },
+    {
       "license": "Lex, begränsad licens (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "lex-bangime",
@@ -13721,6 +13741,8 @@
         "grey-1855-polynesian-mythology",
         "groeneveldt-1876-mingshi",
         "gutenberg-african-farm",
+        "gutenberg-anderson-younger-edda",
+        "gutenberg-bellows-poetic-edda",
         "gutenberg-christine-de-pisan-1",
         "gutenberg-jane-eyre",
         "gutenberg-julian-revelations",
@@ -15702,6 +15724,7 @@
         "snl-sametinget",
         "snl-snartemofunnene",
         "snl-svalbard-globale-frohvelv",
+        "snl-torsdag",
         "snl-unionsopplosningen-1905",
         "snl-urnes-stavkirke",
         "snl-vigdis-finnbogadottir",
@@ -16379,6 +16402,8 @@
     {
       "license": "© Nationalmuseet (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "natmus-nordic-religion-today",
+        "natmus-viking-gods",
         "natmus-viking-helmets"
       ]
     },
@@ -16907,6 +16932,12 @@
       ]
     },
     {
+      "license": "© Videnskab.dk (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "videnskab-kobelev-hammer"
+      ]
+    },
+    {
       "license": "© Visit Tartu (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "visittartu-historia"
@@ -16978,6 +17009,12 @@
       "license": "© transkription (originalet public domain): länkad källa för datum och position, ingen text kopierad",
       "sourceIds": [
         "cook-dagbok-1769-08-15-southseas"
+      ]
+    },
+    {
+      "license": "© Ásatrúarfélagið (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "asatru-is"
       ]
     },
     {

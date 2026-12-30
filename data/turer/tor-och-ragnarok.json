@@ -1,0 +1,588 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "tor-och-ragnarok",
+  "group": "tid",
+  "title": {
+    "sv": "Tor, Mjölner och Ragnarök",
+    "en": "Thor, Mjölnir and Ragnarök",
+    "de": "Thor, Mjölnir und Ragnarök",
+    "es": "Thor, Mjölnir y el Ragnarök",
+    "fr": "Thor, Mjölnir et le Ragnarök"
+  },
+  "summary": {
+    "sv": "Följ åskguden Tor i nordisk mytologi, från hammaren som smids till världens undergång, på platser där berättelserna skrevs ned eller höggs i sten.",
+    "en": "Follow the thunder god Thor through Norse mythology, from the forging of his hammer to the end of the world, at places where the stories were written down or carved in stone.",
+    "de": "Folgen Sie dem Donnergott Thor durch die nordische Mythologie, vom Schmieden seines Hammers bis zum Weltuntergang, an Orten, an denen die Erzählungen aufgeschrieben oder in Stein gehauen wurden.",
+    "es": "Siga a Thor, dios del trueno, por la mitología nórdica, desde la forja de su martillo hasta el fin del mundo, en lugares donde los relatos se escribieron o se tallaron en piedra.",
+    "fr": "Suivez Thor, dieu du tonnerre, dans la mythologie nordique, de la forge de son marteau à la fin du monde, dans des lieux où les récits ont été écrits ou gravés dans la pierre."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Berättelsen om Tor och Midgårdsormen höggs i sten i Altuna på 1000-talet, långt innan Snorres Edda skrevs omkring 1220.",
+        "en": "The story of Thor and the Midgard Serpent was carved in stone at Altuna in the 11th century, long before Snorri’s Edda was written around 1220.",
+        "de": "Die Erzählung von Thor und der Midgardschlange wurde im 11. Jahrhundert in Altuna in Stein gehauen, lange bevor Snorris Edda um 1220 entstand.",
+        "es": "El relato de Thor y la serpiente de Midgard se talló en piedra en Altuna en el siglo XI, mucho antes de que se escribiera la Edda de Snorri hacia 1220.",
+        "fr": "Le récit de Thor et du serpent de Midgard a été gravé dans la pierre à Altuna au XIe siècle, bien avant que l’Edda de Snorri soit écrite vers 1220."
+      },
+      "sources": [
+        "wp-altuna-runestone",
+        "wp-prose-edda"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Torsdag är uppkallad efter Tor.",
+        "en": "The Nordic word for Thursday, torsdag, is named after Thor.",
+        "de": "Der nordische Donnerstag, torsdag, ist nach Thor benannt.",
+        "es": "El jueves nórdico, torsdag, lleva el nombre de Thor.",
+        "fr": "Le jeudi nordique, torsdag, porte le nom de Thor."
+      },
+      "sources": [
+        "snl-torsdag"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Forskare är oense om hur mycket som stämmer i Adam av Bremens berättelse om templet i Uppsala.",
+        "en": "Scholars disagree about how much of Adam of Bremen’s account of the temple at Uppsala is true.",
+        "de": "Die Forschung ist uneins, wie viel an Adam von Bremens Bericht über den Tempel in Uppsala stimmt.",
+        "es": "Los investigadores no están de acuerdo sobre cuánto hay de cierto en el relato de Adán de Bremen sobre el templo de Upsala.",
+        "fr": "Les chercheurs ne s’accordent pas sur la part de vérité du récit d’Adam de Brême sur le temple d’Uppsala."
+      },
+      "sources": [
+        "wp-temple-at-uppsala"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Hur vikingatidens människor själva berättade om sina gudar vet vi inte säkert. Nästan allt utförligt skrevs ned av kristna.",
+        "en": "We do not know for sure how people in the Viking Age themselves told of their gods. Almost everything detailed was written down by Christians.",
+        "de": "Wir wissen nicht sicher, wie die Menschen der Wikingerzeit selbst von ihren Göttern erzählten. Fast alles Ausführliche wurde von Christen aufgeschrieben.",
+        "es": "No sabemos con certeza cómo hablaban de sus dioses las propias personas de la era vikinga. Casi todo lo detallado lo escribieron cristianos.",
+        "fr": "Nous ne savons pas avec certitude comment les gens de l’époque viking parlaient eux-mêmes de leurs dieux. Presque tout ce qui est détaillé a été écrit par des chrétiens."
+      },
+      "sources": [
+        "natmus-nordic-religion-today",
+        "videnskab-kobelev-hammer"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "snorre",
+      "at": 1220,
+      "camera": {
+        "lat": 64.66667,
+        "lon": -21.3,
+        "zoom": 1.7
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Gudarna och den som skrev om dem, omkring 1220",
+        "en": "The gods and the man who wrote about them, about 1220",
+        "de": "Die Götter und der Mann, der über sie schrieb, um 1220",
+        "es": "Los dioses y quien escribió sobre ellos, hacia 1220",
+        "fr": "Les dieux et celui qui a écrit sur eux, vers 1220"
+      },
+      "text": {
+        "sv": "I fornnordisk tro fanns många gudar. Oden var den främste. Hans son Tor var åskans gud, starkast av alla, och slogs mot jättarna med hammaren Mjölner. Loke var listig och gick inte att lita på. Det mesta vi vet kommer från Island, där Snorre Sturlasson på Reykholt anses ha sammanställt sin Edda omkring 1220, efter kristnandet. Åren i turen visar när texter skrevs och bilder höggs. Berättelserna själva har inget årtal.",
+        "en": "Old Norse religion had many gods. Odin was the foremost. His son Thor was the god of thunder, strongest of all, and fought the giants with the hammer Mjölnir. Loki was cunning and not to be trusted. Most of what we know comes from Iceland, where Snorri Sturluson of Reykholt is thought to have compiled his Edda around 1220, after the conversion to Christianity. The years in this tour show when texts were written and images carved. The stories themselves have no date.",
+        "de": "Der altnordische Glaube kannte viele Götter. Odin war der oberste. Sein Sohn Thor war der Gott des Donners, der stärkste von allen, und kämpfte mit dem Hammer Mjölnir gegen die Riesen. Loki war listig, und man konnte ihm nicht trauen. Das meiste, was wir wissen, stammt aus Island, wo Snorri Sturluson auf Reykholt um 1220, nach der Christianisierung, seine Edda zusammengestellt haben soll. Die Jahre der Tour zeigen, wann Texte geschrieben und Bilder gehauen wurden. Die Erzählungen selbst haben keine Jahreszahl.",
+        "es": "La religión nórdica antigua tenía muchos dioses. Odín era el principal. Su hijo Thor era el dios del trueno, el más fuerte de todos, y luchaba contra los gigantes con el martillo Mjölnir. Loki era astuto y no se podía confiar en él. Casi todo lo que sabemos procede de Islandia, donde se cree que Snorri Sturluson, de Reykholt, compiló su Edda hacia 1220, después de la cristianización. Los años del recorrido indican cuándo se escribieron los textos y se tallaron las imágenes. Los relatos en sí no tienen fecha.",
+        "fr": "La religion nordique ancienne comptait de nombreux dieux. Odin était le premier d’entre eux. Son fils Thor était le dieu du tonnerre, le plus fort de tous, et combattait les géants avec le marteau Mjölnir. Loki était rusé et on ne pouvait pas s’y fier. L’essentiel de ce que nous savons vient d’Islande, où Snorri Sturluson, de Reykholt, aurait compilé son Edda vers 1220, après la christianisation. Les années de la visite indiquent quand les textes ont été écrits et les images sculptées. Les récits eux-mêmes n’ont pas de date."
+      },
+      "question": {
+        "sv": "Snorre var kristen. Hur kan det ha påverkat hur han berättade om de gamla gudarna?",
+        "en": "Snorri was a Christian. How might that have affected the way he told of the old gods?",
+        "de": "Snorri war Christ. Wie könnte das beeinflusst haben, wie er von den alten Göttern erzählte?",
+        "es": "Snorri era cristiano. ¿Cómo pudo influir eso en su manera de hablar de los antiguos dioses?",
+        "fr": "Snorri était chrétien. En quoi cela a-t-il pu influencer sa façon de parler des anciens dieux ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "snorres-edda",
+      "sources": [
+        "gutenberg-anderson-younger-edda",
+        "natmus-viking-gods",
+        "wp-prose-edda",
+        "wp-reykholt"
+      ]
+    },
+    {
+      "id": "hammaren-smids",
+      "at": 950,
+      "camera": {
+        "lat": 54.89896,
+        "lon": 11.12374,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Hammaren Mjölner",
+        "en": "The hammer Mjölnir",
+        "de": "Der Hammer Mjölnir",
+        "es": "El martillo Mjölnir",
+        "fr": "Le marteau Mjölnir"
+      },
+      "title": {
+        "sv": "Hammaren smids: ett smycke från Købelev, 900-talet",
+        "en": "The hammer is forged: a pendant from Købelev, 10th century",
+        "de": "Der Hammer wird geschmiedet: ein Anhänger aus Købelev, 10. Jahrhundert",
+        "es": "Se forja el martillo: un colgante de Købelev, siglo X",
+        "fr": "Le marteau est forgé : un pendentif de Købelev, Xe siècle"
+      },
+      "text": {
+        "sv": "Snorres Edda berättar att Loke slog vad om sitt huvud med dvärgen Brokk: brodern Sindre skulle inte kunna smida tre lika fina skatter som de gudarna redan fått. När Sindre smidde hammaren stack en fluga Brokk i ögonlocken, så att han släppte blåsbälgen ett ögonblick. Skaftet blev därför lite kort. Ändå tyckte gudarna att hammaren var bäst av allt. I Købelev på Lolland hittades 2014 ett hammarsmycke från 900-talet. Runorna på det säger ”detta är en hammare”.",
+        "en": "Snorri’s Edda tells how Loki wagered his head with the dwarf Brokk that Brokk’s brother Sindri could not forge three treasures as fine as those already made for the gods. While Sindri was forging the hammer, a fly stung Brokk on the eyelids and he let go of the bellows for a moment. That is why the handle came out rather short. Even so, the gods judged the hammer the best of all. In 2014 a hammer pendant from the 10th century was found at Købelev on Lolland. Its runes say “this is a hammer”.",
+        "de": "Snorris Edda erzählt, wie Loki mit dem Zwerg Brokk um seinen Kopf wettete: Dessen Bruder Sindri könne keine drei Schätze schmieden, die so gut seien wie die bereits für die Götter gefertigten. Als Sindri den Hammer schmiedete, stach eine Fliege Brokk in die Augenlider, und er ließ den Blasebalg einen Moment los. Deshalb geriet der Stiel etwas kurz. Trotzdem hielten die Götter den Hammer für das beste Stück. In Købelev auf Lolland wurde 2014 ein Hammeranhänger aus dem 10. Jahrhundert gefunden. Seine Runen besagen: „Dies ist ein Hammer“.",
+        "es": "La Edda de Snorri cuenta que Loki se apostó la cabeza con el enano Brokk a que su hermano Sindri no podría forjar tres tesoros tan buenos como los que ya se habían hecho para los dioses. Mientras Sindri forjaba el martillo, una mosca picó a Brokk en los párpados y este soltó el fuelle un instante. Por eso el mango quedó algo corto. Aun así, los dioses lo consideraron el mejor de todos los tesoros. En 2014 se halló en Købelev, en la isla de Lolland, un colgante en forma de martillo del siglo X. Sus runas dicen «esto es un martillo».",
+        "fr": "L’Edda de Snorri raconte que Loki paria sa tête avec le nain Brokk : son frère Sindri ne saurait pas forger trois trésors aussi beaux que ceux déjà fabriqués pour les dieux. Pendant que Sindri forgeait le marteau, une mouche piqua Brokk aux paupières et il lâcha le soufflet un instant. C’est pourquoi le manche fut un peu court. Les dieux jugèrent pourtant que le marteau était le meilleur de tous. En 2014, on a trouvé à Købelev, sur l’île de Lolland, un pendentif en forme de marteau du Xe siècle. Ses runes disent « ceci est un marteau »."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Købelev",
+          "en": "Købelev",
+          "de": "Købelev",
+          "es": "Købelev",
+          "fr": "Købelev"
+        },
+        "lat": 54.89896,
+        "lon": 11.12374
+      },
+      "sources": [
+        "gutenberg-anderson-younger-edda",
+        "lex-thorshammer",
+        "videnskab-kobelev-hammer",
+        "wp-da-kobelev-sogn"
+      ]
+    },
+    {
+      "id": "trymskvadet",
+      "at": 1270,
+      "camera": {
+        "lat": 65,
+        "lon": -18,
+        "zoom": 1.7
+      },
+      "chapter": {
+        "sv": "Hammaren Mjölner",
+        "en": "The hammer Mjölnir",
+        "de": "Der Hammer Mjölnir",
+        "es": "El martillo Mjölnir",
+        "fr": "Le marteau Mjölnir"
+      },
+      "title": {
+        "sv": "Hammaren stjäls: Trymskvädet på Island, 1270-talet",
+        "en": "The hammer is stolen: the Lay of Thrym in Iceland, 1270s",
+        "de": "Der Hammer wird gestohlen: das Thrymlied auf Island, 1270er-Jahre",
+        "es": "El robo del martillo: el Cantar de Thrym en Islandia, década de 1270",
+        "fr": "Le marteau volé : le Chant de Thrym en Islande, années 1270"
+      },
+      "text": {
+        "sv": "Tor vaknar och hammaren är borta. Jätten Trym har gömt den djupt i jorden och vill ha gudinnan Freja till hustru för att lämna tillbaka den. Freja vägrar, så gudarna klär ut Tor till brud, med Loke som tjänsteflicka. På festen äter bruden en hel oxe och åtta laxar. När hammaren bärs in för att viga bruden tar Tor den och slår ihjäl Trym och hans släkt. Dikten finns bara i handskriften Codex Regius, som tros vara skriven på Island på 1270-talet. Var på ön vet vi inte, så ringen är ungefärlig.",
+        "en": "Thor wakes to find his hammer gone. The giant Thrym has hidden it deep in the earth and wants the goddess Freyja as his wife before he gives it back. Freyja refuses, so the gods dress Thor up as the bride, with Loki as the maidservant. At the feast the bride eats a whole ox and eight salmon. When the hammer is carried in to hallow the bride, Thor seizes it and kills Thrym and his kin. The poem survives only in the Codex Regius manuscript, thought to have been written in Iceland in the 1270s. We do not know where on the island, so the ring is approximate.",
+        "de": "Thor erwacht, und sein Hammer ist fort. Der Riese Thrym hat ihn tief in der Erde versteckt und will die Göttin Freyja zur Frau, ehe er ihn zurückgibt. Freyja weigert sich, also verkleiden die Götter Thor als Braut, mit Loki als Magd. Beim Fest isst die Braut einen ganzen Ochsen und acht Lachse. Als der Hammer hereingetragen wird, um die Braut zu weihen, ergreift ihn Thor und erschlägt Thrym und seine Sippe. Das Gedicht steht nur in der Handschrift Codex Regius, die wohl in den 1270er-Jahren auf Island entstand. Wo auf der Insel, wissen wir nicht, deshalb ist der Ring ungefähr.",
+        "es": "Thor despierta y su martillo ha desaparecido. El gigante Thrym lo ha escondido en lo hondo de la tierra y exige a la diosa Freyja como esposa para devolverlo. Freyja se niega, así que los dioses disfrazan a Thor de novia, con Loki como criada. En el banquete, la novia se come un buey entero y ocho salmones. Cuando traen el martillo para consagrar a la novia, Thor lo agarra y mata a Thrym y a los suyos. El poema solo se conserva en el manuscrito Codex Regius, que se cree escrito en Islandia en la década de 1270. No sabemos en qué lugar de la isla, por eso el círculo es aproximado.",
+        "fr": "Thor se réveille et son marteau a disparu. Le géant Thrym l’a caché au fond de la terre et exige la déesse Freyja pour épouse avant de le rendre. Freyja refuse ; les dieux déguisent donc Thor en mariée, avec Loki en servante. Au festin, la mariée dévore un bœuf entier et huit saumons. Quand on apporte le marteau pour consacrer la mariée, Thor s’en empare et tue Thrym et les siens. Le poème ne figure que dans le manuscrit Codex Regius, sans doute écrit en Islande dans les années 1270. Nous ignorons où sur l’île : le cercle est donc approximatif."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Island",
+          "en": "Iceland",
+          "de": "Island",
+          "es": "Islandia",
+          "fr": "Islande"
+        },
+        "lat": 65,
+        "lon": -18,
+        "approx": true
+      },
+      "sources": [
+        "gutenberg-bellows-poetic-edda",
+        "wp-codex-regius",
+        "wp-iceland"
+      ]
+    },
+    {
+      "id": "altuna",
+      "at": 1075,
+      "camera": {
+        "lat": 59.81937,
+        "lon": 16.93157,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Tor i vikingatidens Norden",
+        "en": "Thor in the Viking Age",
+        "de": "Thor in der Wikingerzeit",
+        "es": "Thor en la era vikinga",
+        "fr": "Thor à l’époque viking"
+      },
+      "title": {
+        "sv": "Tor fiskar Midgårdsormen: Altunastenen, 1000-talet",
+        "en": "Thor fishes for the Midgard Serpent: the Altuna stone, 11th century",
+        "de": "Thor angelt die Midgardschlange: der Stein von Altuna, 11. Jahrhundert",
+        "es": "Thor pesca a la serpiente de Midgard: la piedra de Altuna, siglo XI",
+        "fr": "Thor pêche le serpent de Midgard : la pierre d’Altuna, XIe siècle"
+      },
+      "text": {
+        "sv": "Midgårdsormen ligger i havet och når runt hela jorden. Eddan berättar att Tor rodde ut med jätten Hymer, med ett oxhuvud som bete. Ormen högg, och Tor drog så hårt att fötterna gick rakt igenom båten. Hos Snorre skar den skrämde Hymer av linan, och ormen sjönk tillbaka. Runstenen vid Altuna kyrka i Uppland visar just detta: Tor, linan, ormen och foten genom skrovet. Den är alltså äldre än Snorres bok, och visar att berättelsen redan var känd.",
+        "en": "The Midgard Serpent lies in the sea and reaches around the whole earth. The Eddas tell how Thor rowed out with the giant Hymir, using an ox head as bait. The serpent bit, and Thor pulled so hard that his feet went straight through the boat. In Snorri’s version the frightened Hymir cut the line, and the serpent sank back. The runestone at Altuna church in Uppland, Sweden, shows exactly this: Thor, the line, the serpent and the foot through the hull. It is older than Snorri’s book, so the story was already known.",
+        "de": "Die Midgardschlange liegt im Meer und reicht um die ganze Erde. Die Edda erzählt, wie Thor mit dem Riesen Hymir hinausruderte, einen Ochsenkopf als Köder. Die Schlange biss an, und Thor zog so fest, dass seine Füße durch das Boot brachen. Bei Snorri schnitt der erschrockene Hymir die Leine durch, und die Schlange sank zurück. Der Runenstein an der Kirche von Altuna im schwedischen Uppland zeigt genau das: Thor, die Leine, die Schlange und den Fuß durch den Rumpf. Er ist älter als Snorris Buch, die Erzählung war also schon bekannt.",
+        "es": "La serpiente de Midgard yace en el mar y rodea toda la tierra. Las Eddas cuentan que Thor salió a remar con el gigante Hymir, con una cabeza de buey como cebo. La serpiente picó y Thor tiró con tanta fuerza que sus pies atravesaron la barca. En la versión de Snorri, Hymir, asustado, cortó el sedal y la serpiente volvió a hundirse. La piedra rúnica junto a la iglesia de Altuna, en Uppland (Suecia), muestra justo eso: Thor, el sedal, la serpiente y el pie que atraviesa el casco. Es más antigua que el libro de Snorri, así que el relato ya se conocía.",
+        "fr": "Le serpent de Midgard gît dans la mer et fait le tour de la terre. Les Eddas racontent que Thor partit ramer avec le géant Hymir, une tête de bœuf pour appât. Le serpent mordit, et Thor tira si fort que ses pieds traversèrent la barque. Chez Snorri, Hymir effrayé coupa la ligne et le serpent replongea. La pierre runique près de l’église d’Altuna, dans l’Uppland en Suède, montre exactement cela : Thor, la ligne, le serpent et le pied à travers la coque. Elle est plus ancienne que le livre de Snorri : le récit était donc déjà connu."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Altuna",
+          "en": "Altuna",
+          "de": "Altuna",
+          "es": "Altuna",
+          "fr": "Altuna"
+        },
+        "lat": 59.81937,
+        "lon": 16.93157
+      },
+      "sources": [
+        "gutenberg-anderson-younger-edda",
+        "gutenberg-bellows-poetic-edda",
+        "wp-altuna-runestone",
+        "wp-sv-altuna-kyrka"
+      ]
+    },
+    {
+      "id": "kvinneby",
+      "at": 1090,
+      "camera": {
+        "lat": 56.50917,
+        "lon": 16.59361,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Tor i vikingatidens Norden",
+        "en": "Thor in the Viking Age",
+        "de": "Thor in der Wikingerzeit",
+        "es": "Thor en la era vikinga",
+        "fr": "Thor à l’époque viking"
+      },
+      "title": {
+        "sv": "Må Tor skydda honom: en amulett på Öland, omkring 1050–1130",
+        "en": "May Thor protect him: an amulet on Öland, about 1050–1130",
+        "de": "Möge Thor ihn schützen: ein Amulett auf Öland, um 1050–1130",
+        "es": "Que Thor lo proteja: un amuleto de Öland, hacia 1050–1130",
+        "fr": "Que Thor le protège : une amulette d’Öland, vers 1050–1130"
+      },
+      "text": {
+        "sv": "I Södra Kvinneby på Öland hittades på 1950-talet en liten kopparplåt, ungefär fem gånger fem centimeter, med ett hål så att den kunde bäras om halsen. Runorna ber Tor skydda en man som hette Bove med sin hammare och hålla det onda borta. Här möter vi alltså en människa som vände sig till Tor, inte en sångare eller en bokskrivare. Forskare läser delar av texten olika, och en av dem tror att bäraren kan ha varit döpt.",
+        "en": "In the 1950s a small copper plate, about five by five centimetres, was found at Södra Kvinneby on the Swedish island of Öland. It has a hole so that it could be worn around the neck. The runes ask Thor to protect a man named Bófi with his hammer and keep evil away. Here we meet a person who turned to Thor, not a poet or a writer of books. Scholars read parts of the text differently, and one of them believes the wearer may have been baptised.",
+        "de": "In Södra Kvinneby auf der schwedischen Insel Öland wurde in den 1950er-Jahren ein kleines Kupferblech gefunden, etwa fünf mal fünf Zentimeter groß, mit einem Loch, um es um den Hals zu tragen. Die Runen bitten Thor, einen Mann namens Bófi mit seinem Hammer zu schützen und das Böse fernzuhalten. Hier begegnen wir einem Menschen, der sich an Thor wandte, keinem Dichter oder Buchschreiber. Fachleute lesen Teile des Textes verschieden, und einer von ihnen hält es für möglich, dass der Träger getauft war.",
+        "es": "En la década de 1950 se halló en Södra Kvinneby, en la isla sueca de Öland, una pequeña placa de cobre de unos cinco por cinco centímetros, con un agujero para llevarla al cuello. Las runas piden a Thor que proteja con su martillo a un hombre llamado Bófi y aleje el mal. Aquí encontramos a una persona que acudía a Thor, no a un poeta ni a un autor de libros. Los especialistas leen de distinta forma partes del texto, y uno de ellos cree que quien lo llevaba pudo estar bautizado.",
+        "fr": "Dans les années 1950, on a trouvé à Södra Kvinneby, sur l’île suédoise d’Öland, une petite plaque de cuivre d’environ cinq centimètres sur cinq, percée d’un trou pour être portée au cou. Les runes demandent à Thor de protéger de son marteau un homme nommé Bófi et d’éloigner le mal. Nous rencontrons ici une personne qui s’adressait à Thor, et non un poète ou un auteur de livres. Les spécialistes lisent certaines parties du texte différemment, et l’un d’eux pense que le porteur était peut-être baptisé."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Södra Kvinneby",
+          "en": "Södra Kvinneby",
+          "de": "Södra Kvinneby",
+          "es": "Södra Kvinneby",
+          "fr": "Södra Kvinneby"
+        },
+        "lat": 56.50917,
+        "lon": 16.59361
+      },
+      "sources": [
+        "wp-kvinneby-amulet",
+        "wp-sv-stenasa"
+      ]
+    },
+    {
+      "id": "uppsala",
+      "at": 1075,
+      "camera": {
+        "lat": 59.897,
+        "lon": 17.629,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Tor i vikingatidens Norden",
+        "en": "Thor in the Viking Age",
+        "de": "Thor in der Wikingerzeit",
+        "es": "Thor en la era vikinga",
+        "fr": "Thor à l’époque viking"
+      },
+      "title": {
+        "sv": "Tor på tronen i Uppsala, omkring 1075",
+        "en": "Thor on the throne at Uppsala, about 1075",
+        "de": "Thor auf dem Thron in Uppsala, um 1075",
+        "es": "Thor en el trono de Upsala, hacia 1075",
+        "fr": "Thor sur le trône à Uppsala, vers 1075"
+      },
+      "text": {
+        "sv": "Kring 1075 skriver krönikören Adam av Bremen om ett berömt tempel i Uppsala med bilder av tre gudar. Tor, den mäktigaste, sitter i mitten, med Oden och Frej på var sida. Vid svält eller sjukdom offrar man till Tor. Men Adam skrev i den tyska kyrkans tjänst, och forskarna är oense. En del menar att ett tempel säkert har funnits, andra att byggnaden var en kristen kyrka och att Adam svartmålade en motståndare.",
+        "en": "Around 1075 the chronicler Adam of Bremen writes of a famous temple at Uppsala with images of three gods. Thor, the mightiest, sits in the middle, with Odin and Freyr on either side. In famine or disease people sacrifice to Thor. But Adam wrote in the service of the German church, and scholars disagree. Some hold that a temple certainly existed, others that the building was a Christian church and that Adam was blackening an opponent.",
+        "de": "Um 1075 schreibt der Chronist Adam von Bremen über einen berühmten Tempel in Uppsala mit Bildern dreier Götter. Thor, der mächtigste, sitzt in der Mitte, Odin und Freyr zu beiden Seiten. Bei Hunger oder Krankheit opfert man Thor. Doch Adam schrieb im Dienst der deutschen Kirche, und die Forschung ist uneins. Manche meinen, ein Tempel habe sicher existiert, andere, das Gebäude sei eine christliche Kirche gewesen und Adam habe einen Gegner angeschwärzt.",
+        "es": "Hacia 1075, el cronista Adán de Bremen describe un famoso templo en Upsala con imágenes de tres dioses. Thor, el más poderoso, está sentado en el centro, con Odín y Freyr a ambos lados. En caso de hambre o enfermedad se ofrecen sacrificios a Thor. Pero Adán escribía al servicio de la Iglesia alemana, y los investigadores no están de acuerdo. Unos sostienen que sin duda hubo un templo; otros, que el edificio era una iglesia cristiana y que Adán difamaba a un adversario.",
+        "fr": "Vers 1075, le chroniqueur Adam de Brême décrit un temple célèbre à Uppsala, avec les images de trois dieux. Thor, le plus puissant, est assis au centre, entre Odin et Freyr. En cas de famine ou de maladie, on sacrifie à Thor. Mais Adam écrivait au service de l’Église allemande, et les chercheurs ne sont pas d’accord. Les uns estiment qu’un temple a certainement existé, les autres que l’édifice était une église chrétienne et qu’Adam noircissait un adversaire."
+      },
+      "status": "omtvistat",
+      "question": {
+        "sv": "Adam berättar om sina motståndare. Vilka andra spår skulle du vilja ha innan du tror på honom?",
+        "en": "Adam is writing about his opponents. What other evidence would you want before believing him?",
+        "de": "Adam schreibt über seine Gegner. Welche weiteren Spuren würden Sie sehen wollen, bevor Sie ihm glauben?",
+        "es": "Adán escribe sobre sus adversarios. ¿Qué otras pruebas querría usted antes de creerle?",
+        "fr": "Adam parle de ses adversaires. Quels autres indices voudriez-vous avoir avant de le croire ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Gamla Uppsala",
+          "en": "Gamla Uppsala",
+          "de": "Gamla Uppsala",
+          "es": "Gamla Uppsala",
+          "fr": "Gamla Uppsala"
+        },
+        "lat": 59.897,
+        "lon": 17.629
+      },
+      "sources": [
+        "wp-temple-at-uppsala",
+        "wp-gesta-hammaburgensis",
+        "wp-gamla-uppsala"
+      ]
+    },
+    {
+      "id": "gosforth",
+      "at": 935,
+      "camera": {
+        "lat": 54.41934,
+        "lon": -3.43165,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Ragnarök",
+        "en": "Ragnarök",
+        "de": "Ragnarök",
+        "es": "El Ragnarök",
+        "fr": "Le Ragnarök"
+      },
+      "title": {
+        "sv": "Ragnarök börjar: korset i Gosforth, omkring 920–950",
+        "en": "Ragnarök begins: the Gosforth Cross, about 920–950",
+        "de": "Ragnarök beginnt: das Kreuz von Gosforth, um 920–950",
+        "es": "Comienza el Ragnarök: la cruz de Gosforth, hacia 920–950",
+        "fr": "Le Ragnarök commence : la croix de Gosforth, vers 920–950"
+      },
+      "text": {
+        "sv": "Ragnarök är gudarnas och världens undergång. Snorre berättar om tre vintrar i rad utan sommar mellan, om bröder som dödar varandra och om en varg som slukar solen. Alla bojor brister, och Fenrisulven kommer lös. Då blåser Heimdall i sitt horn och väcker gudarna. I Gosforth i norra England står ett kors av röd sandsten. Bilderna brukar tolkas som Loke i bojor, Heimdall med hornet och Vidar som sliter upp ulvens gap, på samma sten som Kristus på korset.",
+        "en": "Ragnarök is the doom of the gods and of the world. Snorri tells of three winters in a row with no summer between them, of brothers killing each other and of a wolf that swallows the sun. All fetters break, and the wolf Fenrir gets loose. Then Heimdall blows his horn and wakes the gods. At Gosforth in northern England stands a cross of red sandstone. Its images are usually interpreted as Loki in bonds, Heimdall with his horn and Vidar tearing open the wolf’s jaws, on the same stone as Christ on the cross.",
+        "de": "Ragnarök ist der Untergang der Götter und der Welt. Snorri erzählt von drei Wintern hintereinander ohne Sommer dazwischen, von Brüdern, die einander töten, und von einem Wolf, der die Sonne verschlingt. Alle Fesseln reißen, und der Fenriswolf kommt frei. Da bläst Heimdall sein Horn und weckt die Götter. In Gosforth in Nordengland steht ein Kreuz aus rotem Sandstein. Seine Bilder werden meist als der gefesselte Loki, Heimdall mit dem Horn und Vidar, der dem Wolf den Rachen aufreißt, gedeutet, auf demselben Stein wie Christus am Kreuz.",
+        "es": "El Ragnarök es el fin de los dioses y del mundo. Snorri habla de tres inviernos seguidos sin verano entre ellos, de hermanos que se matan entre sí y de un lobo que devora el sol. Todas las cadenas se rompen y el lobo Fenrir queda libre. Entonces Heimdall toca su cuerno y despierta a los dioses. En Gosforth, en el norte de Inglaterra, se alza una cruz de arenisca roja. Sus imágenes suelen interpretarse como Loki encadenado, Heimdall con el cuerno y Vidar desgarrando las fauces del lobo, en la misma piedra que Cristo en la cruz.",
+        "fr": "Le Ragnarök est la fin des dieux et du monde. Snorri parle de trois hivers de suite sans été entre eux, de frères qui s’entretuent et d’un loup qui avale le soleil. Toutes les chaînes se brisent et le loup Fenrir se libère. Heimdall souffle alors dans sa corne et réveille les dieux. À Gosforth, dans le nord de l’Angleterre, se dresse une croix de grès rouge. On interprète généralement ses images comme Loki enchaîné, Heimdall avec sa corne et Vidar déchirant la gueule du loup, sur la même pierre que le Christ en croix."
+      },
+      "question": {
+        "sv": "Varför kan någon ha huggit både Loke och Kristus på samma kors?",
+        "en": "Why might someone have carved both Loki and Christ on the same cross?",
+        "de": "Warum könnte jemand Loki und Christus auf dasselbe Kreuz gehauen haben?",
+        "es": "¿Por qué alguien pudo tallar a Loki y a Cristo en la misma cruz?",
+        "fr": "Pourquoi quelqu’un a-t-il pu sculpter à la fois Loki et le Christ sur la même croix ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Gosforth",
+          "en": "Gosforth",
+          "de": "Gosforth",
+          "es": "Gosforth",
+          "fr": "Gosforth"
+        },
+        "lat": 54.41934,
+        "lon": -3.43165
+      },
+      "sources": [
+        "gutenberg-anderson-younger-edda",
+        "wp-gosforth-cross"
+      ]
+    },
+    {
+      "id": "andreas",
+      "at": 940,
+      "camera": {
+        "lat": 54.367,
+        "lon": -4.444,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Ragnarök",
+        "en": "Ragnarök",
+        "de": "Ragnarök",
+        "es": "El Ragnarök",
+        "fr": "Le Ragnarök"
+      },
+      "title": {
+        "sv": "Den sista striden: Torvalds kors på Isle of Man",
+        "en": "The last battle: Thorwald’s Cross on the Isle of Man",
+        "de": "Die letzte Schlacht: Thorwalds Kreuz auf der Isle of Man",
+        "es": "La última batalla: la cruz de Thorwald en la isla de Man",
+        "fr": "La dernière bataille : la croix de Thorwald sur l’île de Man"
+      },
+      "text": {
+        "sv": "I den sista striden rider Oden mot Fenrisulven, och ulven slukar honom. Tor kan inte hjälpa till, för han kämpar mot Midgårdsormen. Han dödar den, men hinner bara gå nio steg innan han faller död av dess gift. Sedan sätter elden världen i brand. I kyrkan i Andreas på Isle of Man finns en del av ett kors med en skäggig man, en fågel vid axeln och en varg som biter om hans fot. Han brukar tolkas som Oden. Korset dateras till omkring 940 eller till 1000-talet: källorna skiljer sig.",
+        "en": "In the last battle Odin rides against the wolf Fenrir, and the wolf swallows him. Thor cannot help, for he is fighting the Midgard Serpent. He kills it but walks only nine paces before he falls dead from its venom. Then fire burns up the world. The church at Andreas on the Isle of Man holds part of a cross showing a bearded man with a bird at his shoulder and a wolf with his foot in its mouth. He is usually interpreted as Odin. The cross is dated to about 940 or to the 11th century: the sources differ.",
+        "de": "In der letzten Schlacht reitet Odin gegen den Fenriswolf, und der Wolf verschlingt ihn. Thor kann nicht helfen, denn er kämpft gegen die Midgardschlange. Er tötet sie, geht aber nur neun Schritte, bevor er an ihrem Gift stirbt. Dann verbrennt das Feuer die Welt. In der Kirche von Andreas auf der Isle of Man befindet sich ein Teil eines Kreuzes mit einem bärtigen Mann, einem Vogel an seiner Schulter und einem Wolf, der seinen Fuß im Maul hat. Er wird meist als Odin gedeutet. Das Kreuz wird auf etwa 940 oder ins 11. Jahrhundert datiert: Die Quellen weichen voneinander ab.",
+        "es": "En la última batalla, Odín cabalga contra el lobo Fenrir, y el lobo lo devora. Thor no puede ayudarlo, pues lucha contra la serpiente de Midgard. La mata, pero solo da nueve pasos antes de caer muerto por su veneno. Después el fuego abrasa el mundo. En la iglesia de Andreas, en la isla de Man, se conserva parte de una cruz con un hombre barbudo, un ave junto a su hombro y un lobo que tiene su pie en la boca. Suele interpretarse como Odín. La cruz se fecha hacia 940 o en el siglo XI: las fuentes difieren.",
+        "fr": "Dans la dernière bataille, Odin chevauche contre le loup Fenrir, et le loup l’avale. Thor ne peut pas l’aider, car il combat le serpent de Midgard. Il le tue, mais ne fait que neuf pas avant de tomber, tué par son venin. Puis le feu embrase le monde. L’église d’Andreas, sur l’île de Man, conserve une partie d’une croix montrant un homme barbu, un oiseau à l’épaule et un loup qui tient son pied dans sa gueule. On y voit généralement Odin. La croix est datée d’environ 940 ou du XIe siècle : les sources divergent."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Andreas",
+          "en": "Andreas",
+          "de": "Andreas",
+          "es": "Andreas",
+          "fr": "Andreas"
+        },
+        "lat": 54.367,
+        "lon": -4.444
+      },
+      "sources": [
+        "gutenberg-anderson-younger-edda",
+        "gutenberg-bellows-poetic-edda",
+        "wp-manx-runestones",
+        "wp-andreas-isle-of-man"
+      ]
+    },
+    {
+      "id": "ny-varld",
+      "at": 1220,
+      "camera": {
+        "lat": 64.66667,
+        "lon": -21.3,
+        "zoom": 1.7
+      },
+      "chapter": {
+        "sv": "Ragnarök",
+        "en": "Ragnarök",
+        "de": "Ragnarök",
+        "es": "El Ragnarök",
+        "fr": "Le Ragnarök"
+      },
+      "title": {
+        "sv": "En ny värld stiger ur havet",
+        "en": "A new world rises from the sea",
+        "de": "Eine neue Welt steigt aus dem Meer",
+        "es": "Un mundo nuevo surge del mar",
+        "fr": "Un monde nouveau surgit de la mer"
+      },
+      "text": {
+        "sv": "Ragnarök är inte slutet. I Snorres Edda, som vi mötte på Reykholt, stiger jorden på nytt ur havet, grön och vacker, och åkrarna ger skörd utan att någon har sått. Tors söner Mode och Magne lever och har Mjölner kvar. Guden Balder kommer tillbaka från dödsriket. Två människor, Liv och Livtrase, har gömt sig undan elden och levt av morgondagg. Från dem kommer alla nya människor.",
+        "en": "Ragnarök is not the end. In Snorri’s Edda, which we met at Reykholt, the earth rises again from the sea, green and fair, and the fields bear crops that no one has sown. Thor’s sons Modi and Magni are alive and still have Mjölnir. The god Baldr returns from the realm of the dead. Two humans, Lif and Lifthrasir, have hidden from the fire and lived on morning dew. From them come all the new people.",
+        "de": "Ragnarök ist nicht das Ende. In Snorris Edda, der wir in Reykholt begegnet sind, steigt die Erde wieder aus dem Meer, grün und schön, und die Felder tragen Frucht, ohne dass jemand gesät hat. Thors Söhne Modi und Magni leben und haben Mjölnir noch. Der Gott Baldr kehrt aus dem Totenreich zurück. Zwei Menschen, Lif und Lifthrasir, haben sich vor dem Feuer versteckt und vom Morgentau gelebt. Von ihnen stammen alle neuen Menschen ab.",
+        "es": "El Ragnarök no es el final. En la Edda de Snorri, que conocimos en Reykholt, la tierra vuelve a surgir del mar, verde y hermosa, y los campos dan cosechas que nadie ha sembrado. Los hijos de Thor, Modi y Magni, viven y conservan el Mjölnir. El dios Balder regresa del reino de los muertos. Dos seres humanos, Lif y Lifthrasir, se han escondido del fuego y han vivido del rocío de la mañana. De ellos descienden todas las personas nuevas.",
+        "fr": "Le Ragnarök n’est pas la fin. Dans l’Edda de Snorri, rencontrée à Reykholt, la terre ressurgit de la mer, verte et belle, et les champs donnent des récoltes que personne n’a semées. Les fils de Thor, Modi et Magni, sont vivants et possèdent encore Mjölnir. Le dieu Balder revient du royaume des morts. Deux humains, Lif et Lifthrasir, se sont cachés du feu et ont vécu de la rosée du matin. C’est d’eux que descend la nouvelle humanité."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Reykholt",
+          "en": "Reykholt",
+          "de": "Reykholt",
+          "es": "Reykholt",
+          "fr": "Reykholt"
+        },
+        "lat": 64.66667,
+        "lon": -21.3
+      },
+      "sources": [
+        "gutenberg-anderson-younger-edda",
+        "wp-prose-edda",
+        "wp-reykholt"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2025,
+      "camera": {
+        "lat": 64.1226,
+        "lon": -21.92186,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Det som lever kvar",
+        "en": "What lives on",
+        "de": "Was weiterlebt",
+        "es": "Lo que sigue vivo",
+        "fr": "Ce qui perdure"
+      },
+      "title": {
+        "sv": "Torsdag, och tron på gudarna i dag",
+        "en": "Thursday, and belief in the gods today",
+        "de": "Donnerstag und der Glaube an die Götter heute",
+        "es": "El jueves nórdico y la fe en los dioses hoy",
+        "fr": "Le jeudi nordique et la foi dans les dieux aujourd’hui"
+      },
+      "text": {
+        "sv": "Varje vecka nämner vi Tor utan att tänka på det: torsdag är hans dag. Engelskans Thursday och tyskans Donnerstag kommer från samma åskgud. I dag finns också människor som tror på de gamla gudarna. Ásatrúarfélagið på Island bildades 1972 och hade 6 250 medlemmar i november 2025. I Reykjavik har det ett eget hov. Det är en återupplivad religion, inte en obruten fortsättning från vikingatiden. Många bär torshammare som smycke. Symbolen har också utnyttjats av rasistiska grupper, men de flesta som bär den har inget med dem att göra.",
+        "en": "Every week the Nordic languages name Thor without anyone thinking about it: torsdag is his day. English Thursday and German Donnerstag come from the same thunder god. There are also people today who believe in the old gods. Ásatrúarfélagið in Iceland was founded in 1972 and had 6,250 members in November 2025. It has its own temple in Reykjavík. This is a revived religion, not an unbroken continuation from the Viking Age. Many people wear Thor’s hammer as jewellery. The symbol has also been exploited by racist groups, but most of those who wear it have nothing to do with them.",
+        "de": "Jede Woche wird Thor in den nordischen Sprachen genannt, ohne dass jemand daran denkt: torsdag ist sein Tag. Das englische Thursday und das deutsche Donnerstag gehen auf denselben Donnergott zurück. Auch heute glauben Menschen an die alten Götter. Ásatrúarfélagið in Island wurde 1972 gegründet und hatte im November 2025 6.250 Mitglieder. In Reykjavík hat die Gemeinschaft einen eigenen Tempel. Es ist eine wiederbelebte Religion, keine ungebrochene Fortsetzung aus der Wikingerzeit. Viele tragen den Thorshammer als Schmuck. Das Symbol wurde auch von rassistischen Gruppen missbraucht, doch die meisten, die es tragen, haben damit nichts zu tun.",
+        "es": "Cada semana las lenguas nórdicas nombran a Thor sin que nadie lo piense: torsdag, el jueves, es su día. El inglés Thursday y el alemán Donnerstag vienen del mismo dios del trueno. También hoy hay personas que creen en los antiguos dioses. Ásatrúarfélagið, en Islandia, se fundó en 1972 y tenía 6250 miembros en noviembre de 2025. En Reikiavik tiene su propio templo. Es una religión revivida, no una continuación ininterrumpida desde la era vikinga. Muchas personas llevan el martillo de Thor como joya. Grupos racistas también se han aprovechado del símbolo, pero la mayoría de quienes lo llevan no tienen nada que ver con ellos.",
+        "fr": "Chaque semaine, les langues nordiques nomment Thor sans que personne y pense : torsdag, le jeudi, est son jour. L’anglais Thursday et l’allemand Donnerstag viennent du même dieu du tonnerre. Aujourd’hui encore, des gens croient aux anciens dieux. Ásatrúarfélagið, en Islande, a été fondée en 1972 et comptait 6 250 membres en novembre 2025. Elle a son propre temple à Reykjavik. C’est une religion ravivée, non une continuation ininterrompue depuis l’époque viking. Beaucoup portent le marteau de Thor en bijou. Des groupes racistes ont aussi détourné ce symbole, mais la plupart de ceux qui le portent n’ont rien à voir avec eux."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Reykjavik",
+          "en": "Reykjavík",
+          "de": "Reykjavík",
+          "es": "Reikiavik",
+          "fr": "Reykjavik"
+        },
+        "lat": 64.1226,
+        "lon": -21.92186
+      },
+      "sources": [
+        "snl-torsdag",
+        "wp-thursday",
+        "asatru-is",
+        "wp-asatruarfelagid",
+        "natmus-nordic-religion-today",
+        "wp-mjolnir",
+        "wp-hof-asatruarfelagsins"
+      ]
+    }
+  ]
+}
