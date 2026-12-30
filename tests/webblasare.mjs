@@ -5638,14 +5638,39 @@ async function run(browser, vp) {
         nycklar: (x.textContent.match(/prova\.vasen\.[\w.]+|undefined/g) ?? []).join(), bred: x.scrollWidth > x.clientWidth }));
       if (s.ordning.join('|') !== 'Mytologi|Grekisk mytologi i korthet|herakles|Nordisk mytologi i korthet|tor') throw new Error(`ordningen: ${s.ordning.join('|')}`);
       if (s.nycklar || s.bred || !s.text.every(Boolean)) throw new Error(JSON.stringify(s));
-      // Besökarens egen rullning (mushjulet), inte scrollIntoView, som också rullar en ruta med overflow: hidden. På mobil går rutan inte att rulla förrän #5508 är rättat: ta bort villkoret då
-      if (vp.width > 760) {
-        const b = await d.boundingBox(), sista = d.locator('[data-id="tor"]');
-        await tp.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
-        await tp.mouse.wheel(0, 20000);
-        await tp.waitForFunction(() => { const r = document.querySelector('#prova-vasen [data-id="tor"]').getBoundingClientRect(); return r.top > 0 && r.bottom <= innerHeight; }, null, { timeout: T.step });
-        if (!await sista.isVisible()) throw new Error('listans slut syns inte efter rullning');
-      }
+      // Besökarens egen rullning, inte scrollIntoView, som också rullar en ruta med overflow: hidden. Mushjulet på datorn, ett svep med fingret på mobil (#5508)
+      const rulla = async () => {
+        const b = await d.boundingBox(), x = b.x + b.width / 2;
+        if (vp.width > 760) { await tp.mouse.move(x, b.y + b.height / 2); await tp.mouse.wheel(0, 20000); return; }
+        const cdp = await tctx.newCDPSession(tp), px = Math.round(x), y0 = Math.round(b.y + b.height * 0.8), y1 = Math.round(b.y + b.height * 0.2);
+        const rora = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: px, y }] });
+        const lage = () => d.evaluate(e => e.querySelector('.prova-myt-text').scrollTop);
+        for (let svep = 0, fore = -1; svep < 40; svep++) { // svep tills rutan inte går längre
+          await rora('touchStart', y0);
+          for (let y = y0; y >= y1; y -= 60) await rora('touchMove', y);
+          await rora('touchEnd');
+          await tp.waitForTimeout(350);
+          const nu = await lage();
+          if (nu === fore) break;
+          fore = nu;
+        }
+        await cdp.detach();
+      };
+      const framme = sel => tp.waitForFunction(s => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(), t = e.closest('.prova-myt-text').getBoundingClientRect(); return r.top >= t.top - 1 && r.bottom <= Math.min(t.bottom, innerHeight) + 1; }, sel, { timeout: T.step });
+      // Listan: sista posten går att nå
+      await rulla();
+      await framme('#prova-vasen [data-id="tor"]').catch(() => { throw new Error('listans sista post går inte att rulla fram'); });
+      // Kortet för Herakles: källorna och knappen Visa på globen längst ned går att nå
+      await d.locator('[data-id="herakles"]').dispatchEvent('click');
+      await d.locator('[data-glob]').waitFor({ state: 'attached', timeout: T.step });
+      await tp.waitForFunction(() => !document.querySelector('#prova-vasen [data-bild]') || document.querySelector('#prova-vasen [data-bild] img')?.complete, null, { timeout: T.load });
+      await rulla();
+      await framme('#prova-vasen [data-glob]').catch(() => { throw new Error('knappen Visa på globen i Herakles kort går inte att rulla fram'); });
+      await framme('#prova-vasen .review-badge').catch(() => { throw new Error('märket längst ned i kortet syns inte'); });
+      await framme('#prova-vasen .prova-myt-kallor').catch(() => { throw new Error('källorna i kortet syns inte'); });
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-vasen-herakles-slutet.png`) });
+      await d.locator('[data-alla]').click();
+      await d.locator('[data-korthet]').first().waitFor({ state: 'attached', timeout: T.step });
       for (const [i, id] of ['grekisk', 'nordisk'].entries()) {
         const k = d.locator(`[data-korthet="${id}"]`), rubrik = k.locator('summary');
         await rubrik.scrollIntoViewIfNeeded();
