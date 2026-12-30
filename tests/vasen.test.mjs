@@ -39,7 +39,7 @@ test('varje gammal bokbild finns, har bildtext, upphovsperson, fri licens och fi
   assert.deepEqual(readdirSync(new URL('../images/vasen', import.meta.url)).map(f => `images/vasen/${f}`).sort(), bilder.map(p => p.file).sort());
   for (const p of bilder) {
     assert.ok(p.caption.sv && p.caption.en && p.credit && p.width && p.height, p.file);
-    assert.ok(['Public domain', 'CC0', 'CC BY-SA 3.0'].includes(p.license), p.file);
+    assert.ok(['Public domain', 'CC0', 'CC BY 2.0', 'CC BY-SA 3.0', 'CC BY-SA 4.0'].includes(p.license), p.file);
     assert.match(p.url, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
   }
 });

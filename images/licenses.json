@@ -27287,6 +27287,21 @@
       }
     },
     {
+      "tourId": "den-femte-solen",
+      "stepId": "kodexen",
+      "file": "images/turer/codex-borbonicus-34.webp",
+      "kind": "photo",
+      "credit": "Codex Borbonicus (Loubat, 1899), Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-borbonicus-34",
+        "title": "Codex Borbonicus (p. 34).jpg – sidan 34 i Codex Borbonicus (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Codex Borbonicus, återgiven 1899 (Loubat))",
+        "url": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._34).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "tourId": "det-har-har-du-hort",
       "stepId": "kinesiska-muren",
       "file": "images/turer/kinesiska-muren.webp",
@@ -27707,6 +27722,51 @@
       }
     },
     {
+      "tourId": "gilgamesh-inanna-och-marduk",
+      "stepId": "humbaba",
+      "file": "images/turer/gilgamesh-humbaba-berlin.webp",
+      "kind": "photo",
+      "credit": "Foto: Osama Shukir Muhammed Amin FRCP(Glasg), Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-humbaba-berlin",
+        "title": "Gilgamesh and Enkidu slaying Humbaba at the Cedar Forest. From Iraq; purchase. 19th-17th century BCE. Vorderasiatisches Museum, Berlin.jpg – lerrelief med Gilgamesh, Enkidu och Humbaba, foto 2019 (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Foto: Osama Shukir Muhammed Amin FRCP(Glasg))",
+        "url": "https://commons.wikimedia.org/wiki/File:Gilgamesh_and_Enkidu_slaying_Humbaba_at_the_Cedar_Forest._From_Iraq;_purchase._19th-17th_century_BCE._Vorderasiatisches_Museum,_Berlin.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "gilgamesh-inanna-och-marduk",
+      "stepId": "nineve",
+      "file": "images/turer/syndaflodstavlan.webp",
+      "kind": "photo",
+      "credit": "Foto: Fæ, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-flodtavlan",
+        "title": "Library of Ashurbanipal The Flood Tablet.jpg – syndaflodstavlan ur Gilgamesheposet, British Museum, foto 2010 (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Foto: Fæ)",
+        "url": "https://commons.wikimedia.org/wiki/File:Library_of_Ashurbanipal_The_Flood_Tablet.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "herakles-tolv-arbeten",
+      "stepId": "applena",
+      "file": "images/turer/herakles-applena-olympia.webp",
+      "kind": "photo",
+      "credit": "Foto: Joanbanjo, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-olympia-applena",
+        "title": "Mètopa del temple de Zeus d'Olímpia amb representació d'Hèracles i les pomes de les Hespèrides (Museu Arqueològic d'Olímpia).JPG – Herakles och äpplena, metop från Zeustemplet i Olympia, foto 2011 (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Foto: Joanbanjo)",
+        "url": "https://commons.wikimedia.org/wiki/File:M%C3%A8topa_del_temple_de_Zeus_d%27Ol%C3%ADmpia_amb_representaci%C3%B3_d%27H%C3%A8racles_i_les_pomes_de_les_Hesp%C3%A8rides_(Museu_Arqueol%C3%B2gic_d%27Ol%C3%ADmpia).JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "tourId": "herakles-tolv-arbeten",
       "stepId": "baltet",
       "file": "images/turer/herakles-amasonerna-met.webp",
@@ -27932,6 +27992,21 @@
       }
     },
     {
+      "tourId": "popol-vuh-hjaltetvillingarna",
+      "stepId": "boken-skrivs",
+      "file": "images/turer/popol-vuh-handskriften.webp",
+      "kind": "photo",
+      "credit": "Francisco Ximénez / Newberry Library, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-popol-vuh",
+        "title": "Popol vuh.jpg – första sidan i Popol Vuh-handskriften (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Francisco Ximénez / Newberry Library)",
+        "url": "https://commons.wikimedia.org/wiki/File:Popol_vuh.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "tourId": "rama-och-sita",
       "stepId": "ayodhya",
       "file": "images/turer/rama-i-skogen-bundi.webp",
@@ -28064,6 +28139,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-12-19"
+      }
+    },
+    {
+      "tourId": "shango-oya-och-osun",
+      "stepId": "ifa",
+      "file": "images/turer/shangostav.webp",
+      "kind": "photo",
+      "credit": "Foto: Cliff1066, Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-shangostav",
+        "title": "Yoruba Shango.jpg – Shangostav från Oyoområdet, tidigt 1900-tal, foto 2008 (Wikimedia Commons, filsida; CC BY 2.0 enligt filsidan; upphov: Foto: Cliff1066)",
+        "url": "https://commons.wikimedia.org/wiki/File:Yoruba_Shango.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-30"
       }
     },
     {

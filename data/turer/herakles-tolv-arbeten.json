@@ -840,6 +840,20 @@
         "lat": 37.63782,
         "lon": 21.63
       },
+      "image": {
+        "file": "images/turer/herakles-applena-olympia.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Herakles bär himlen och Atlas räcker fram äpplena. Till vänster Athena. Bild från Zeustemplet i Olympia, marmor, omkring 460 f.Kr.",
+          "en": "Heracles holds up the sky and Atlas offers the apples. On the left, Athena. Image from the temple of Zeus at Olympia, marble, about 460 BC.",
+          "de": "Herakles trägt den Himmel und Atlas reicht ihm die Äpfel. Links Athene. Bild vom Zeustempel in Olympia, Marmor, um 460 v. Chr.",
+          "es": "Heracles sostiene el cielo y Atlas le ofrece las manzanas. A la izquierda, Atenea. Imagen del templo de Zeus en Olimpia, mármol, hacia 460 a. C.",
+          "fr": "Héraclès porte le ciel et Atlas lui tend les pommes. À gauche, Athéna. Image du temple de Zeus à Olympie, marbre, vers 460 av. J.-C."
+        },
+        "credit": "Foto: Joanbanjo, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-olympia-applena"
+      },
       "sources": [
         "theoi-apollodoros-2",
         "theoi-pausanias-5",

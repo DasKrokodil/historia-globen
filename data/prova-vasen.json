@@ -452,7 +452,23 @@
           "title": "Tzolkʼin – Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Tzolk%CA%BCin"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/maya-popol-vuh.webp",
+        "width": 671,
+        "height": 960,
+        "caption": {
+          "sv": "Första sidan i den äldsta kända handskriften av Popol Vuh, med k’iche’ till vänster och spanska till höger. Avskrift av Francisco Ximénez, början av 1700-talet.",
+          "en": "The first page of the oldest known manuscript of the Popol Vuh, with K’iche’ on the left and Spanish on the right. Copy by Francisco Ximénez, early 18th century.",
+          "de": "Die erste Seite der ältesten bekannten Handschrift des Popol Vuh, links K’iche’ und rechts Spanisch. Abschrift von Francisco Ximénez, Anfang des 18. Jahrhunderts.",
+          "es": "La primera página del manuscrito más antiguo conocido del Popol Vuh, con k’iche’ a la izquierda y español a la derecha. Copia de Francisco Ximénez, principios del siglo XVIII.",
+          "fr": "La première page du plus ancien manuscrit connu du Popol Vuh, en k’iche’ à gauche et en espagnol à droite. Copie de Francisco Ximénez, début du XVIIIe siècle."
+        },
+        "credit": "Francisco Ximénez / Newberry Library, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Popol_vuh.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "aztekisk",
@@ -525,7 +541,23 @@
           "title": "Nahuas, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Nahuas"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/aztekisk-borbonicus-34.webp",
+        "width": 960,
+        "height": 913,
+        "caption": {
+          "sv": "Gestalter med vedknippen samlas vid en eld. Sida ur Codex Borbonicus, i en återgivning från 1899.",
+          "en": "Figures with bundles of wood gather by a fire. Page from the Codex Borbonicus, in a reproduction from 1899.",
+          "de": "Gestalten mit Holzbündeln versammeln sich an einem Feuer. Seite aus dem Codex Borbonicus, in einer Wiedergabe von 1899.",
+          "es": "Figuras con haces de leña se reúnen junto a un fuego. Página del Códice Borbónico, en una reproducción de 1899.",
+          "fr": "Des personnages portant des fagots se rassemblent près d’un feu. Page du Codex Borbonicus, dans une reproduction de 1899."
+        },
+        "credit": "Codex Borbonicus (Loubat, 1899), Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._34).jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "mesopotamisk",
@@ -582,7 +614,23 @@
           "title": "Epic of Gilgamesh, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/mesopotamisk-humbaba.webp",
+        "width": 960,
+        "height": 566,
+        "caption": {
+          "sv": "Gilgamesh och Enkidu dödar Humbaba. Lerrelief från Irak, 1800–1600-talet f.Kr., i Vorderasiatisches Museum i Berlin.",
+          "en": "Gilgamesh and Enkidu kill Humbaba. Clay relief from Iraq, 19th–17th century BC, in the Vorderasiatisches Museum in Berlin.",
+          "de": "Gilgamesch und Enkidu töten Humbaba. Tonrelief aus dem Irak, 19.–17. Jahrhundert v. Chr., im Vorderasiatischen Museum in Berlin.",
+          "es": "Gilgamesh y Enkidu matan a Humbaba. Relieve de arcilla de Irak, siglos XIX–XVII a. C., en el Vorderasiatisches Museum de Berlín.",
+          "fr": "Gilgamesh et Enkidu tuent Humbaba. Relief en argile d’Irak, XIXe–XVIIe siècle av. J.-C., au Vorderasiatisches Museum de Berlin."
+        },
+        "credit": "Osama Shukir Muhammed Amin FRCP(Glasg), Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Gilgamesh_and_Enkidu_slaying_Humbaba_at_the_Cedar_Forest._From_Iraq;_purchase._19th-17th_century_BCE._Vorderasiatisches_Museum,_Berlin.jpg",
+        "checked": "2026-12-30"
+      }
     },
     {
       "id": "yoruba",
@@ -655,7 +703,23 @@
           "title": "A. B. Ellis, The Yoruba-Speaking Peoples of the Slave Coast of West Africa, London 1894 (kapitel II–III)",
           "url": "https://archive.org/details/b21781370"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/yoruba-shangostav.webp",
+        "width": 640,
+        "height": 960,
+        "caption": {
+          "sv": "Stav för Shango, åskans gud. Trä, från Oyoområdet i Nigeria, tidigt 1900-tal.",
+          "en": "Staff for Shango, the god of thunder. Wood, from the Oyo area of Nigeria, early 20th century.",
+          "de": "Stab für Shango, den Gott des Donners. Holz, aus der Gegend von Oyo in Nigeria, frühes 20. Jahrhundert.",
+          "es": "Bastón de Shango, el dios del trueno. Madera, de la zona de Oyo (Nigeria), principios del siglo XX.",
+          "fr": "Bâton de Shango, le dieu du tonnerre. Bois, région d’Oyo au Nigeria, début du XXe siècle."
+        },
+        "credit": "Cliff1066, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Yoruba_Shango.jpg",
+        "checked": "2026-12-30"
+      }
     }
   ],
   "beings": [
