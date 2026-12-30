@@ -1,0 +1,493 @@
+{
+ "schema": "historia-globen/licenskontroll@1",
+ "datum": "2026-12-30",
+ "lista": "bilder-5425-2.licens",
+ "anmarkning": "Metadata och licens enligt tools/bild_hamta.py --dry-run. FÖRSLAG: motivet och bildtexten bedöms av en agent. Status ej hämtad betyder att kontrollen stoppades (till exempel 429) och kan tas om.",
+ "resultat": [
+  {
+   "ref": "File:Tryckfrihetsförordningen fr 1766, inramning Mats Elzén.jpg",
+   "kalla": "commons",
+   "handelse": "tryckfrihetsforordningen-1766",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Tryckfrihetsf%C3%B6rordningen_fr_1766,_inramning_Mats_Elz%C3%A9n.jpg",
+    "titel": "Tryckfrihetsförordningen fr 1766, inramning Mats Elzén",
+    "upphovsperson": "Tryckfrihetsförordningen1766",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2017-03-12",
+    "beskrivning_i_metadata": "Oskuret original av Tryckfrihetsförordningen från 1766 i öppningsbar ram, design och tillverkning: Mats Elzén, Stockholm 2017",
+    "mime": "image/jpeg",
+    "bredd": 3456,
+    "hojd": 5184,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Tryckfrihetsf%C3%B6rordningen_fr_1766%2C_inramning_Mats_Elz%C3%A9n.jpg/960px-Tryckfrihetsf%C3%B6rordningen_fr_1766%2C_inramning_Mats_Elz%C3%A9n.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 4.0",
+    "licensmallar": [
+     "self|cc-by-sa-4.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-tryckfrihetsforordningen-1766",
+    "title": "Tryckfrihetsförordningen fr 1766, inramning Mats Elzén – Tryckfrihetsförordningen1766 (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Tryckfrihetsf%C3%B6rordningen_fr_1766,_inramning_Mats_Elz%C3%A9n.jpg",
+    "license": "CC BY-SA 4.0",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/tryckfrihetsforordningen-1766.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Tryckfrihetsförordningen1766 / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-tryckfrihetsforordningen-1766"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 4.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 4.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 4.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 4.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 4.0."
+    },
+    "credit": "Tryckfrihetsförordningen1766 / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-tryckfrihetsforordningen-1766",
+    "id": "tryckfrihetsforordningen-1766"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Doctrina-cristiana.jpg",
+   "kalla": "commons",
+   "handelse": "doctrina-christiana-manila-1593",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Doctrina-cristiana.jpg",
+    "titel": "Doctrina-cristiana",
+    "upphovsperson": "Juan de Plasencia",
+    "credit_rad_i_metadata": "https://www.flickr.com/photos/rafael-minuesa/5298669569/in/photostream/",
+    "datum": "1593",
+    "beskrivning_i_metadata": "Doctrina Christiana is the first published book in the Philippines in 1593 at the Imprenta de los Dominicanos de Manila",
+    "mime": "image/jpeg",
+    "bredd": 476,
+    "hojd": 640,
+    "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/2/29/Doctrina-cristiana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-art-100"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-doctrina-christiana-manila-1593",
+    "title": "Doctrina-cristiana – Juan de Plasencia (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Doctrina-cristiana.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/doctrina-christiana-manila-1593.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Juan de Plasencia / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-doctrina-christiana-manila-1593"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Juan de Plasencia / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-doctrina-christiana-manila-1593",
+    "id": "doctrina-christiana-manila-1593"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Gelede.jpg",
+   "kalla": "commons",
+   "handelse": "gelede-unesco-2001",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Gelede.jpg",
+    "titel": "Gelede",
+    "upphovsperson": "fatherlandgazette",
+    "credit_rad_i_metadata": "fatherlandgazette",
+    "datum": "2019-01-03",
+    "beskrivning_i_metadata": "Gelede Festival",
+    "mime": "image/jpeg",
+    "bredd": 1024,
+    "hojd": 683,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Gelede.jpg/960px-Gelede.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY 3.0",
+    "licensmallar": [
+     "cc-by-3.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-gelede-unesco-2001",
+    "title": "Gelede – fatherlandgazette (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Gelede.jpg",
+    "license": "CC BY 3.0",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/gelede-unesco-2001.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 3.0."
+    },
+    "credit": "fatherlandgazette / Wikimedia Commons",
+    "license": "CC BY 3.0",
+    "source": "commons-bild-gelede-unesco-2001"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY 3.0."
+    },
+    "credit": "fatherlandgazette / Wikimedia Commons",
+    "license": "CC BY 3.0",
+    "source": "commons-bild-gelede-unesco-2001",
+    "id": "gelede-unesco-2001"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:Montego Bay Photo Don Ramey Logan.jpg",
+   "kalla": "commons",
+   "handelse": "havsrattskonventionen-1982",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Montego_Bay_Photo_Don_Ramey_Logan.jpg",
+    "titel": "Montego Bay Photo Don Ramey Logan",
+    "upphovsperson": "Don Ramey Logan",
+    "credit_rad_i_metadata": "Own work",
+    "datum": "2013-02-24 16:55:26",
+    "beskrivning_i_metadata": "Montego Bay Photo Don Ramey Logan",
+    "mime": "image/jpeg",
+    "bredd": 4276,
+    "hojd": 2214,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Montego_Bay_Photo_Don_Ramey_Logan.jpg/960px-Montego_Bay_Photo_Don_Ramey_Logan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0",
+    "licensmallar": [
+     "Cc-by-sa-3.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-havsrattskonventionen-1982",
+    "title": "Montego Bay Photo Don Ramey Logan – Don Ramey Logan (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Montego_Bay_Photo_Don_Ramey_Logan.jpg",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/havsrattskonventionen-1982.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Don Ramey Logan / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-havsrattskonventionen-1982"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "Don Ramey Logan / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-havsrattskonventionen-1982",
+    "id": "havsrattskonventionen-1982"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:President Quezon signing the Women’s Suffrage Bill.jpg",
+   "kalla": "commons",
+   "handelse": "kvinnor-rostar-om-rostratt-i-filippinerna-1937",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:President_Quezon_signing_the_Women%E2%80%99s_Suffrage_Bill.jpg",
+    "titel": "President Quezon signing the Women’s Suffrage Bill",
+    "upphovsperson": "Malacañang Palace",
+    "credit_rad_i_metadata": "http://tumblr.malacanang.gov.ph/",
+    "datum": "2013-05-02 11:36:58",
+    "beskrivning_i_metadata": "Philippine President Manuel L. Quezon (center) signs the Women’s Suffrage Bill following the 1937 plebiscite, as his wife Aurora Aragon Quezon (left) looks on. Also witnessing this historic moment were Speaker Jose Yulo, Executive Secretary Jorge B. Vargas and Vice President Sergio Osmeña.",
+    "mime": "image/jpeg",
+    "bredd": 1280,
+    "hojd": 842,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/President_Quezon_signing_the_Women%E2%80%99s_Suffrage_Bill.jpg/960px-President_Quezon_signing_the_Women%E2%80%99s_Suffrage_Bill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-PhilippinesGov"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-kvinnor-rostar-om-rostratt-i-filippinerna-1937",
+    "title": "President Quezon signing the Women’s Suffrage Bill – Malacañang Palace (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:President_Quezon_signing_the_Women%E2%80%99s_Suffrage_Bill.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/kvinnor-rostar-om-rostratt-i-filippinerna-1937.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Malacañang Palace / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-kvinnor-rostar-om-rostratt-i-filippinerna-1937"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Malacañang Palace / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-kvinnor-rostar-om-rostratt-i-filippinerna-1937",
+    "id": "kvinnor-rostar-om-rostratt-i-filippinerna-1937"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:SADC HQ2.jpg",
+   "kalla": "commons",
+   "handelse": "sadc-bildas-1992",
+   "status": "saknas",
+   "skal": [
+    "filen finns inte på Commons (kontrollera stavningen)"
+   ],
+   "todo": [],
+   "underlag": null,
+   "sources_post": null,
+   "image": null,
+   "bildlogg_post": null,
+   "webp": null
+  },
+  {
+   "ref": "File:Utzon Kuwait National Assembly.jpg",
+   "kalla": "commons",
+   "handelse": "kvinnor-far-rostratt-i-kuwait-2005",
+   "status": "saknas",
+   "skal": [
+    "filen finns inte på Commons (kontrollera stavningen)"
+   ],
+   "todo": [],
+   "underlag": null,
+   "sources_post": null,
+   "image": null,
+   "bildlogg_post": null,
+   "webp": null
+  },
+  {
+   "ref": "File:Mohammed V of Morocco.jpg",
+   "kalla": "commons",
+   "handelse": "marockos-sjalvstandighet-1956",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:Mohammed_V_of_Morocco.jpg",
+    "titel": "Mohammed V of Morocco",
+    "upphovsperson": "Mohammed_V_Morocco_1957.lowres.jpeg : Employee of the United States' government derivative work: JJ Georges ( talk )",
+    "credit_rad_i_metadata": "Mohammed_V_Morocco_1957.lowres.jpeg",
+    "datum": "2010-05-18 06:50",
+    "beskrivning_i_metadata": "credit: Ernest Orlando Lawrence Berkeley National Laboratory http://imglib.lbl.gov/ImgLib/COLLECTIONS/BERKELEY-LAB/PEOPLE/VISITORS-AND-SPECIAL-EVENTS/index/97502273.html * Title: King Mohammed V of Morocco * Description: The caravan of black limousines that paraded up Cyclotron Road on December 5, 1957, was bringing King Mohammed V of Morocco and his party for a visit to the Laboratory. Professor Lawrence points out features of the view from The Hill for President Sproul and King Mohammed V. * Citation Caption: Magnet, Vol.2, No.1, January 1958, p. 5 * Date: 1957",
+    "mime": "image/jpeg",
+    "bredd": 124,
+    "hojd": 293,
+    "miniatyr": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Mohammed_V_of_Morocco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licens_api": "Public domain",
+    "licensmallar": [
+     "PD-USGov"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-marockos-sjalvstandighet-1956",
+    "title": "Mohammed V of Morocco (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:Mohammed_V_of_Morocco.jpg",
+    "license": "Public domain",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/marockos-sjalvstandighet-1956.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Mohammed_V_Morocco_1957.lowres.jpeg : Employee of the United States' government derivative work: JJ Georges ( talk ) / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-marockos-sjalvstandighet-1956"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: Public domain.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: Public domain.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: gemeinfrei.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: dominio público.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : domaine public."
+    },
+    "credit": "Mohammed_V_Morocco_1957.lowres.jpeg : Employee of the United States' government derivative work: JJ Georges ( talk ) / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-marockos-sjalvstandighet-1956",
+    "id": "marockos-sjalvstandighet-1956"
+   },
+   "webp": null
+  },
+  {
+   "ref": "File:1989 December 16. sugárút és a Tudor Vladimirescu út kereszteződése. Fortepan 31892.jpg",
+   "kalla": "commons",
+   "handelse": "rumanska-revolutionen-1989",
+   "status": "klar",
+   "skal": [],
+   "todo": [
+    "--dry-run: ingen bild hämtad eller sparad",
+    "image innehåller TODO: fyll i före incheckning"
+   ],
+   "underlag": {
+    "filsida": "https://commons.wikimedia.org/wiki/File:1989_December_16._sug%C3%A1r%C3%BAt_%C3%A9s_a_Tudor_Vladimirescu_%C3%BAt_keresztez%C5%91d%C3%A9se._Fortepan_31892.jpg",
+    "titel": "1989 December 16. sugárút és a Tudor Vladimirescu út kereszteződése. Fortepan 31892",
+    "upphovsperson": "FOTO:Fortepan — ID 31892 : Adományozó/Donor: Urbán Tamás. archive copy at the Wayback Machine",
+    "credit_rad_i_metadata": "http://www.fortepan.hu/_photo/download/fortepan_47063.jpg archive copy at the Wayback Machine",
+    "datum": "1989-12-16",
+    "beskrivning_i_metadata": "December 1989 demonstration in Timișoara at Tudor Vladimirescu road and 16 December 1989 Avenue intresection.",
+    "mime": "image/jpeg",
+    "bredd": 5184,
+    "hojd": 3360,
+    "miniatyr": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/1989_December_16._sug%C3%A1r%C3%BAt_%C3%A9s_a_Tudor_Vladimirescu_%C3%BAt_keresztez%C5%91d%C3%A9se._Fortepan_31892.jpg/960px-1989_December_16._sug%C3%A1r%C3%BAt_%C3%A9s_a_Tudor_Vladimirescu_%C3%BAt_keresztez%C5%91d%C3%A9se._Fortepan_31892.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licens_api": "CC BY-SA 3.0",
+    "licensmallar": [
+     "CC-BY-SA-3.0"
+    ]
+   },
+   "sources_post": {
+    "id": "commons-bild-rumanska-revolutionen-1989",
+    "title": "1989 December 16. sugárút és a Tudor Vladimirescu út kereszteződése. Fortepan 31892 (Wikimedia Commons, filsida)",
+    "url": "https://commons.wikimedia.org/wiki/File:1989_December_16._sug%C3%A1r%C3%BAt_%C3%A9s_a_Tudor_Vladimirescu_%C3%BAt_keresztez%C5%91d%C3%A9se._Fortepan_31892.jpg",
+    "license": "CC BY-SA 3.0",
+    "checked": "2026-12-30"
+   },
+   "image": {
+    "file": "images/events/rumanska-revolutionen-1989.webp",
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "FOTO:Fortepan — ID 31892 : Adományozó/Donor: Urbán Tamás. archive copy at the Wayback Machine / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-rumanska-revolutionen-1989"
+   },
+   "bildlogg_post": {
+    "kind": "historisk",
+    "style": "TODO",
+    "caption": {
+     "sv": "[TODO: vad bilden visar, bara det källan stöder] Licens: CC BY-SA 3.0.",
+     "en": "[TODO: vad bilden visar, bara det källan stöder] Licence: CC BY-SA 3.0.",
+     "de": "[TODO: vad bilden visar, bara det källan stöder] Lizenz: CC BY-SA 3.0.",
+     "es": "[TODO: vad bilden visar, bara det källan stöder] Licencia: CC BY-SA 3.0.",
+     "fr": "[TODO: vad bilden visar, bara det källan stöder] Licence : CC BY-SA 3.0."
+    },
+    "credit": "FOTO:Fortepan — ID 31892 : Adományozó/Donor: Urbán Tamás. archive copy at the Wayback Machine / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-rumanska-revolutionen-1989",
+    "id": "rumanska-revolutionen-1989"
+   },
+   "webp": null
+  }
+ ]
+}
