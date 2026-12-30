@@ -3201,6 +3201,7 @@
         "wp-ainu-people",
         "wp-air-on-the-g-string",
         "wp-aira-caldera",
+        "wp-airfa",
         "wp-aitape-skull",
         "wp-ajanta-caves",
         "wp-ajmer",
@@ -5770,6 +5771,7 @@
         "wp-hadean",
         "wp-hadrians-wall",
         "wp-hadza-language",
+        "wp-haena-kauai",
         "wp-haengju",
         "wp-hafez",
         "wp-hafsid-dynasty",
@@ -5793,6 +5795,8 @@
         "wp-hal-saflieni-hypogeum",
         "wp-halabja-massacre",
         "wp-halaib-triangle",
+        "wp-haleakala",
+        "wp-halemaumau",
         "wp-hall-in-tirol",
         "wp-halley-armada",
         "wp-halleys-comet",
@@ -5859,6 +5863,7 @@
         "wp-hawaiian-kingdom",
         "wp-hawaiian-language",
         "wp-hawaiian-pizza",
+        "wp-hawaiian-religion",
         "wp-haya-people",
         "wp-hayabusa",
         "wp-haydarpasa-terminal",
@@ -5911,11 +5916,13 @@
         "wp-high-authority-ecsc",
         "wp-highfield-sheffield",
         "wp-highland-park-ford-plant",
+        "wp-hiiaka",
         "wp-hiiumaa",
         "wp-hijrah",
         "wp-hildegard-of-bingen",
         "wp-hill-of-crosses",
         "wp-hillsborough-north-carolina",
+        "wp-hilo",
         "wp-himeji-castle",
         "wp-himiko",
         "wp-himyar",
@@ -6952,6 +6959,7 @@
         "wp-lahuradewa",
         "wp-laika",
         "wp-lajia",
+        "wp-laka",
         "wp-lake-agassiz",
         "wp-lake-chad",
         "wp-lake-chichancanab",
@@ -7403,6 +7411,7 @@
         "wp-matsumoto-castle",
         "wp-matsya",
         "wp-mauer-1",
+        "wp-maui-mythology",
         "wp-maui-pomare",
         "wp-maukharis-of-kannauj",
         "wp-mauna-loa-observatory",
@@ -7901,6 +7910,7 @@
         "wp-norse-greenland",
         "wp-norse-settlement-north-america",
         "wp-north-german-confederation",
+        "wp-north-island",
         "wp-north-jeolla",
         "wp-north-korea",
         "wp-north-macedonia",
@@ -8236,6 +8246,7 @@
         "wp-peking-man",
         "wp-peking-opera",
         "wp-peking-union-medical-college",
+        "wp-pele-deity",
         "wp-pelister-national-park",
         "wp-pelo-telefone",
         "wp-peloponnesian-league",
@@ -8437,6 +8448,7 @@
         "wp-pulemelei-mound",
         "wp-pulli-settlement",
         "wp-pulse-polio",
+        "wp-puna-hawaii",
         "wp-punakha-dzong",
         "wp-punch-marked-coins",
         "wp-punic-wars",
@@ -8524,6 +8536,7 @@
         "wp-rai-stones",
         "wp-rail-transport-in-belgium",
         "wp-rail-transport-in-india",
+        "wp-rainbow-falls-hawaii",
         "wp-rainilaiarivony",
         "wp-raipon",
         "wp-raja-harishchandra",
@@ -13935,9 +13948,11 @@
         "gutenberg-bellows-poetic-edda",
         "gutenberg-budge-legends-of-the-gods",
         "gutenberg-christine-de-pisan-1",
+        "gutenberg-emerson-pele-hiiaka",
         "gutenberg-griffith-ramayan",
         "gutenberg-jane-eyre",
         "gutenberg-julian-revelations",
+        "gutenberg-westervelt-maui",
         "hellquist-bjorn",
         "herodotos-historier-bok-8",
         "herodotos-historier-bok-9",
@@ -15515,7 +15530,12 @@
     {
       "license": "Public domain (amerikansk federal myndighet, NPS)",
       "sourceIds": [
-        "nps-havo-keonehelelei"
+        "nps-hale-deities",
+        "nps-hale-moolelo",
+        "nps-havo-eruption-viewing",
+        "nps-havo-hookupu-2023",
+        "nps-havo-keonehelelei",
+        "nps-havo-sacred-landscapes"
       ]
     },
     {
@@ -16619,6 +16639,12 @@
       ]
     },
     {
+      "license": "© Merrie Monarch Festival (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "merrie-monarch-history"
+      ]
+    },
+    {
       "license": "© Miko Flohr (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "flohr-leptis-magna-circus"
@@ -16749,6 +16775,12 @@
       "sourceIds": [
         "buckley-2010-angkor",
         "lavigne-2013-samalas"
+      ]
+    },
+    {
+      "license": "© Pacific Worlds (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "pacificworlds-haena"
       ]
     },
     {
@@ -16897,6 +16929,12 @@
       "license": "© State Government of Victoria (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "vic-first-peoples-johnny-mullagh"
+      ]
+    },
+    {
+      "license": "© State of Hawaii (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "dlnr-wailuku-river"
       ]
     },
     {
