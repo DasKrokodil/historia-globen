@@ -55,11 +55,11 @@
     {
       "id": "tro",
       "namn": {
-        "sv": "Religion",
-        "en": "Religion",
-        "de": "Religion",
-        "es": "Religión",
-        "fr": "Religion"
+        "sv": "Religion och mytologi",
+        "en": "Religion and mythology",
+        "de": "Religion und Mythologie",
+        "es": "Religión y mitología",
+        "fr": "Religion et mythologie"
       },
       "beskrivning": {
         "sv": "Religioner och religiösa händelser",
