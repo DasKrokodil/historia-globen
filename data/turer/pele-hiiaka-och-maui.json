@@ -1,0 +1,507 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "pele-hiiaka-och-maui",
+  "group": "tid",
+  "title": {
+    "sv": "Pele, Hiʻiaka och Māui",
+    "en": "Pele, Hiʻiaka and Māui",
+    "de": "Pele, Hiʻiaka und Māui",
+    "es": "Pele, Hiʻiaka y Māui",
+    "fr": "Pele, Hiʻiaka et Māui"
+  },
+  "summary": {
+    "sv": "Följ vulkanens gudinna Pele, hennes syster Hiʻiaka och Māui som fångade solen, på platserna där hawaiisk tradition berättar om dem.",
+    "en": "Follow the volcano goddess Pele, her sister Hiʻiaka and Māui, who snared the sun, at the places where Hawaiian tradition tells of them.",
+    "de": "Folgen Sie der Vulkangöttin Pele, ihrer Schwester Hiʻiaka und Māui, der die Sonne fing, an den Orten, an denen die hawaiianische Tradition von ihnen erzählt.",
+    "es": "Siga a Pele, diosa del volcán, a su hermana Hiʻiaka y a Māui, que atrapó el sol, en los lugares donde la tradición hawaiana habla de ellos.",
+    "fr": "Suivez Pele, déesse du volcan, sa sœur Hiʻiaka et Māui, qui captura le soleil, dans les lieux où la tradition hawaïenne parle d’eux."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Skapelsesången Kumulipo tecknades ned på 1700-talet. Kung Kalākaua lät trycka den 1889.",
+        "en": "The creation chant Kumulipo was recorded in the 18th century. King Kalākaua had it printed in 1889.",
+        "de": "Der Schöpfungsgesang Kumulipo wurde im 18. Jahrhundert aufgezeichnet. König Kalākaua ließ ihn 1889 drucken.",
+        "es": "El canto de la creación Kumulipo se registró en el siglo XVIII. El rey Kalākaua lo hizo imprimir en 1889.",
+        "fr": "Le chant de la création Kumulipo a été consigné au XVIIIe siècle. Le roi Kalākaua le fit imprimer en 1889."
+      },
+      "sources": [
+        "wp-kumulipo"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Traditionen lever: Pele hedras vid Kīlauea, och hulaskolor möts varje år i Hilo.",
+        "en": "The tradition is alive: Pele is honoured at Kīlauea, and hula schools meet every year in Hilo.",
+        "de": "Die Tradition lebt: Pele wird am Kīlauea geehrt, und Hula-Schulen treffen sich jedes Jahr in Hilo.",
+        "es": "La tradición está viva: se honra a Pele en el Kīlauea, y las escuelas de hula se reúnen cada año en Hilo.",
+        "fr": "La tradition est vivante : Pele est honorée au Kīlauea, et des écoles de hula se réunissent chaque année à Hilo."
+      },
+      "sources": [
+        "nps-havo-sacred-landscapes",
+        "merrie-monarch-history"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Hur gamla berättelserna är vet vi inte säkert. De fördes vidare muntligt, i sånger och släktlängder, innan de skrevs ned.",
+        "en": "We do not know for sure how old the stories are. They were passed on orally, in chants and genealogies, before they were written down.",
+        "de": "Wie alt die Erzählungen sind, wissen wir nicht sicher. Sie wurden mündlich weitergegeben, in Gesängen und Genealogien, bevor sie aufgeschrieben wurden.",
+        "es": "No sabemos con certeza qué antigüedad tienen los relatos. Se transmitían oralmente, en cantos y genealogías, antes de ponerse por escrito.",
+        "fr": "Nous ne savons pas avec certitude quel âge ont ces récits. Ils se transmettaient oralement, dans des chants et des généalogies, avant d’être écrits."
+      },
+      "sources": [
+        "wp-hula",
+        "gutenberg-westervelt-maui"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "kumulipo",
+      "at": 1700,
+      "camera": {
+        "lat": 21.5,
+        "lon": -158,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Ur mörkret: skapelsesången Kumulipo, 1700-talet",
+        "en": "Out of the darkness: the creation chant Kumulipo, 18th century",
+        "de": "Aus der Dunkelheit: der Schöpfungsgesang Kumulipo, 18. Jahrhundert",
+        "es": "Desde la oscuridad: el canto de la creación Kumulipo, siglo XVIII",
+        "fr": "Hors de l’obscurité : le chant de la création Kumulipo, XVIIIe siècle"
+      },
+      "text": {
+        "sv": "I hawaiisk tradition börjar världen i mörkret, pō. Kumulipo berättar i 2 102 rader hur havets varelser, fåglarna och till sist gudar och människor föds, och hur kungaätten hör ihop med dem. Sången tecknades ned på 1700-talet. Kung Kalākaua lät trycka den 1889, och Liliʻuokalani översatte den i husarrest. I turen möter du vulkanens gudinna Pele, hennes syster Hiʻiaka, Māui och hans mor Hina. Åren visar när berättelserna skrevs ned eller trycktes. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "In Hawaiian tradition the world begins in darkness, pō. In 2,102 lines the Kumulipo tells how the creatures of the sea, the birds and finally gods and humans are born, and how the royal line is related to them. The chant was recorded in the 18th century. King Kalākaua had it printed in 1889, and Liliʻuokalani translated it under house arrest. On this tour you meet the volcano goddess Pele, her sister Hiʻiaka, Māui and his mother Hina. The years show when the stories were written down or printed. There is a short summary under Layers: turn on Mythology and open the list.",
+        "de": "In der hawaiianischen Tradition beginnt die Welt in der Dunkelheit, pō. In 2102 Zeilen erzählt das Kumulipo, wie die Wesen des Meeres, die Vögel und schließlich Götter und Menschen geboren werden und wie das Königshaus mit ihnen verbunden ist. Der Gesang wurde im 18. Jahrhundert aufgezeichnet. König Kalākaua ließ ihn 1889 drucken, und Liliʻuokalani übersetzte ihn unter Hausarrest. Auf dieser Tour begegnen Sie der Vulkangöttin Pele, ihrer Schwester Hiʻiaka, Māui und seiner Mutter Hina. Die Jahre zeigen, wann die Erzählungen aufgeschrieben oder gedruckt wurden. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "En la tradición hawaiana el mundo comienza en la oscuridad, pō. En 2102 versos, el Kumulipo cuenta cómo nacen los seres del mar, las aves y, por último, los dioses y los humanos, y cómo la línea real está emparentada con ellos. El canto se registró en el siglo XVIII. El rey Kalākaua lo hizo imprimir en 1889, y Liliʻuokalani lo tradujo bajo arresto domiciliario. En este recorrido conocerá a Pele, diosa del volcán, a su hermana Hiʻiaka, a Māui y a su madre Hina. Los años indican cuándo se escribieron o se imprimieron los relatos. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Dans la tradition hawaïenne, le monde commence dans l’obscurité, pō. En 2 102 vers, le Kumulipo raconte comment naissent les êtres de la mer, les oiseaux et enfin les dieux et les humains, et comment la lignée royale leur est liée. Le chant a été consigné au XVIIIe siècle. Le roi Kalākaua le fit imprimer en 1889, et Liliʻuokalani le traduisit alors qu’elle était assignée à résidence. Au fil de cette visite, vous rencontrerez Pele, déesse du volcan, sa sœur Hiʻiaka, Māui et sa mère Hina. Les années indiquent quand les récits ont été écrits ou imprimés. Un court résumé se trouve dans Calques : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "kumulipo-skapelsedikten",
+      "sources": [
+        "wp-kumulipo"
+      ]
+    },
+    {
+      "id": "pele-kommer",
+      "at": 1823,
+      "camera": {
+        "lat": 19.40528,
+        "lon": -155.28194,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Pele och Hiʻiaka",
+        "en": "Pele and Hiʻiaka",
+        "de": "Pele und Hiʻiaka",
+        "es": "Pele y Hiʻiaka",
+        "fr": "Pele et Hiʻiaka"
+      },
+      "title": {
+        "sv": "Pele finner sitt hem: Kīlauea, 1823",
+        "en": "Pele finds her home: Kīlauea, 1823",
+        "de": "Pele findet ihr Zuhause: Kīlauea, 1823",
+        "es": "Pele encuentra su hogar: el Kīlauea, 1823",
+        "fr": "Pele trouve sa demeure : le Kīlauea, 1823"
+      },
+      "text": {
+        "sv": "År 1823 berättade hawaiianer för missionären William Ellis om vulkanen Kīlauea: här bor Pele och hennes syskon, som kom över havet. Enligt en annan nedteckning, tryckt 1915, sökte Pele ett hem på ö efter ö, förföljd av sin syster Nāmakaokahaʻi, havets gudinna. På Maui stred de. Peles kropp slogs sönder, men hennes ande steg i eld över Hawaiʻi. Platsen är Halemaʻumaʻu, kratern där hon bor enligt traditionen. För många är den helig i dag. Pele förstör, men hon skapar också nytt land.",
+        "en": "In 1823 Hawaiians told the missionary William Ellis about the volcano Kīlauea: here live Pele and her siblings, who came across the sea. According to another account, printed in 1915, Pele searched for a home on island after island, pursued by her sister Nāmakaokahaʻi, goddess of the sea. On Maui they fought. Pele’s body was broken, but her spirit rose in flame above Hawaiʻi. The place is Halemaʻumaʻu, the crater where she lives according to tradition. To many it is sacred today. Pele destroys, but she also creates new land.",
+        "de": "1823 erzählten Hawaiianer dem Missionar William Ellis vom Vulkan Kīlauea: Hier wohnen Pele und ihre Geschwister, die über das Meer kamen. Nach einer anderen Aufzeichnung, gedruckt 1915, suchte Pele auf Insel um Insel ein Zuhause, verfolgt von ihrer Schwester Nāmakaokahaʻi, der Göttin des Meeres. Auf Maui kämpften sie. Peles Körper wurde zerschlagen, doch ihr Geist stieg als Feuer über Hawaiʻi auf. Der Ort ist Halemaʻumaʻu, der Krater, in dem sie der Tradition nach wohnt. Vielen ist er heute heilig. Pele zerstört, aber sie erschafft auch neues Land.",
+        "es": "En 1823 unos hawaianos hablaron al misionero William Ellis del volcán Kīlauea: aquí viven Pele y sus hermanos, que llegaron por mar. Según otra versión, impresa en 1915, Pele buscó un hogar de isla en isla, perseguida por su hermana Nāmakaokahaʻi, diosa del mar. En Maui lucharon. El cuerpo de Pele quedó destrozado, pero su espíritu se alzó en llamas sobre Hawaiʻi. El lugar es Halemaʻumaʻu, el cráter donde vive según la tradición. Para muchas personas es sagrado hoy. Pele destruye, pero también crea tierra nueva.",
+        "fr": "En 1823, des Hawaïens parlèrent au missionnaire William Ellis du volcan Kīlauea : c’est ici que vivent Pele et ses frères et sœurs, venus par la mer. Selon une autre version, imprimée en 1915, Pele chercha une demeure d’île en île, poursuivie par sa sœur Nāmakaokahaʻi, déesse de la mer. À Maui, elles s’affrontèrent. Le corps de Pele fut brisé, mais son esprit s’éleva en flammes au-dessus d’Hawaiʻi. Le lieu est Halemaʻumaʻu, le cratère où elle vit selon la tradition. Pour beaucoup, il est sacré aujourd’hui. Pele détruit, mais elle crée aussi de nouvelles terres."
+      },
+      "question": {
+        "sv": "Ellis var missionär och ville sprida kristendomen. Hur kan det ha påverkat det han skrev?",
+        "en": "Ellis was a missionary who wanted to spread Christianity. How might that have affected what he wrote?",
+        "de": "Ellis war Missionar und wollte das Christentum verbreiten. Wie könnte das beeinflusst haben, was er schrieb?",
+        "es": "Ellis era misionero y quería difundir el cristianismo. ¿Cómo pudo influir eso en lo que escribió?",
+        "fr": "Ellis était missionnaire et voulait répandre le christianisme. En quoi cela a-t-il pu influencer ce qu’il a écrit ?"
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Halemaʻumaʻu",
+          "en": "Halemaʻumaʻu",
+          "de": "Halemaʻumaʻu",
+          "es": "Halemaʻumaʻu",
+          "fr": "Halemaʻumaʻu"
+        },
+        "lat": 19.40528,
+        "lon": -155.28194
+      },
+      "sources": [
+        "ellis-1827-narrative-tour-hawaii",
+        "gutenberg-emerson-pele-hiiaka",
+        "wp-pele-deity",
+        "nps-hale-deities",
+        "nps-havo-sacred-landscapes",
+        "wp-halemaumau"
+      ]
+    },
+    {
+      "id": "hiiaka-dansar",
+      "at": 1915,
+      "camera": {
+        "lat": 19.49378,
+        "lon": -155.00969,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Pele och Hiʻiaka",
+        "en": "Pele and Hiʻiaka",
+        "de": "Pele und Hiʻiaka",
+        "es": "Pele y Hiʻiaka",
+        "fr": "Pele et Hiʻiaka"
+      },
+      "title": {
+        "sv": "Hiʻiaka dansar: Puna, tryckt 1915",
+        "en": "Hiʻiaka dances: Puna, printed in 1915",
+        "de": "Hiʻiaka tanzt: Puna, gedruckt 1915",
+        "es": "Hiʻiaka baila: Puna, impreso en 1915",
+        "fr": "Hiʻiaka danse : Puna, imprimé en 1915"
+      },
+      "text": {
+        "sv": "Pele och systrarna går ned till havet i Puna. Pele vill se dem dansa, men bara den yngsta kan: Hiʻiaka-i-ka-poli-o-Pele, ”Hiʻiaka vid Peles bröst”. Hon sjunger om lundar som gungar i vinden och om väninnan Hōpoe, som dansar vid stranden. Nathaniel Emerson, som gav ut berättelsen 1915, kallar det den äldsta skildring av hula som har nått oss. Han byggde på hawaiiska tidningar och på samtal med äldre hawaiianer. På Kauaʻi berättas i stället att hulan fanns där först. Ringen visar ungefär distriktet Puna.",
+        "en": "Pele and her sisters go down to the sea in Puna. Pele wants to see them dance, but only the youngest can: Hiʻiaka-i-ka-poli-o-Pele, “Hiʻiaka in the bosom of Pele”. She sings of groves swaying in the wind and of her friend Hōpoe, who dances by the shore. Nathaniel Emerson, who published the story in 1915, calls it the earliest mention of hula to have reached us. He drew on Hawaiian newspapers and on conversations with older Hawaiians. On Kauaʻi it is told instead that hula existed there first. The ring shows roughly the district of Puna.",
+        "de": "Pele und ihre Schwestern gehen in Puna hinunter ans Meer. Pele will sie tanzen sehen, doch nur die jüngste kann es: Hiʻiaka-i-ka-poli-o-Pele, „Hiʻiaka an Peles Brust“. Sie singt von Hainen, die sich im Wind wiegen, und von ihrer Freundin Hōpoe, die am Ufer tanzt. Nathaniel Emerson, der die Erzählung 1915 herausgab, nennt dies die älteste überlieferte Erwähnung des Hula. Er stützte sich auf hawaiianische Zeitungen und auf Gespräche mit älteren Hawaiianern. Auf Kauaʻi wird dagegen erzählt, dass es den Hula zuerst dort gab. Der Ring zeigt ungefähr den Bezirk Puna.",
+        "es": "Pele y sus hermanas bajan al mar en Puna. Pele quiere verlas bailar, pero solo sabe la menor: Hiʻiaka-i-ka-poli-o-Pele, «Hiʻiaka en el seno de Pele». Canta sobre arboledas que se mecen con el viento y sobre su amiga Hōpoe, que baila junto a la orilla. Nathaniel Emerson, que publicó el relato en 1915, lo llama la mención más antigua del hula que nos ha llegado. Se basó en periódicos hawaianos y en conversaciones con hawaianos mayores. En Kauaʻi se cuenta, en cambio, que el hula existió primero allí. El círculo muestra aproximadamente el distrito de Puna.",
+        "fr": "Pele et ses sœurs descendent vers la mer, à Puna. Pele veut les voir danser, mais seule la plus jeune sait le faire : Hiʻiaka-i-ka-poli-o-Pele, « Hiʻiaka dans le sein de Pele ». Elle chante les bosquets qui ondulent au vent et son amie Hōpoe, qui danse près du rivage. Nathaniel Emerson, qui publia le récit en 1915, y voit la plus ancienne mention du hula qui nous soit parvenue. Il s’appuyait sur des journaux hawaïens et sur des entretiens avec des Hawaïens âgés. À Kauaʻi, on raconte au contraire que le hula y existait d’abord. Le cercle indique approximativement le district de Puna."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Puna",
+          "en": "Puna",
+          "de": "Puna",
+          "es": "Puna",
+          "fr": "Puna"
+        },
+        "lat": 19.49378,
+        "lon": -155.00969,
+        "approx": true
+      },
+      "sources": [
+        "gutenberg-emerson-pele-hiiaka",
+        "wp-pele-deity",
+        "pacificworlds-haena",
+        "wp-puna-hawaii"
+      ]
+    },
+    {
+      "id": "haena",
+      "at": 1915,
+      "camera": {
+        "lat": 22.22139,
+        "lon": -159.56139,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Pele och Hiʻiaka",
+        "en": "Pele and Hiʻiaka",
+        "de": "Pele und Hiʻiaka",
+        "es": "Pele y Hiʻiaka",
+        "fr": "Pele et Hiʻiaka"
+      },
+      "title": {
+        "sv": "Trummorna från Kauaʻi: Hāʻena, tryckt 1915",
+        "en": "The drums from Kauaʻi: Hāʻena, printed in 1915",
+        "de": "Die Trommeln von Kauaʻi: Hāʻena, gedruckt 1915",
+        "es": "Los tambores de Kauaʻi: Hāʻena, impreso en 1915",
+        "fr": "Les tambours de Kauaʻi : Hāʻena, imprimé en 1915"
+      },
+      "text": {
+        "sv": "Pele somnar, och hennes ande följer ljudet av trummor från ö till ö, ända till Hāʻena på Kauaʻi. Där möter hon den unge hövdingen Lohiʻau och lovar att skicka efter honom. Han dör innan budet kommer. Hiʻiaka är den enda av systrarna som vågar göra den farliga resan. I Hāʻena finner hon Lohiʻau död. Med böner och läkekonst för hon hans själ tillbaka till kroppen, och han lever igen. Hāʻena är platsen i berättelsen, och där berättas den än i dag.",
+        "en": "Pele falls asleep, and her spirit follows the sound of drums from island to island, all the way to Hāʻena on Kauaʻi. There she meets the young chief Lohiʻau and promises to send for him. He dies before the messenger arrives. Hiʻiaka is the only one of the sisters who dares to make the dangerous journey. At Hāʻena she finds Lohiʻau dead. With prayers and healing she brings his soul back to his body, and he lives again. Hāʻena is the place in the story, and there it is still told today.",
+        "de": "Pele schläft ein, und ihr Geist folgt dem Klang von Trommeln von Insel zu Insel, bis nach Hāʻena auf Kauaʻi. Dort begegnet sie dem jungen Häuptling Lohiʻau und verspricht, ihn holen zu lassen. Er stirbt, bevor die Botin kommt. Hiʻiaka wagt als einzige der Schwestern die gefährliche Reise. In Hāʻena findet sie Lohiʻau tot. Mit Gebeten und Heilkunst bringt sie seine Seele in den Körper zurück, und er lebt wieder. Hāʻena ist der Ort in der Erzählung, und dort wird sie bis heute erzählt.",
+        "es": "Pele se duerme y su espíritu sigue el sonido de unos tambores de isla en isla, hasta Hāʻena, en Kauaʻi. Allí conoce al joven jefe Lohiʻau y promete mandar a buscarlo. Él muere antes de que llegue la mensajera. Hiʻiaka es la única de las hermanas que se atreve a hacer el peligroso viaje. En Hāʻena encuentra a Lohiʻau muerto. Con oraciones y artes curativas devuelve el alma a su cuerpo, y él vuelve a vivir. Hāʻena es el lugar del relato, y allí se sigue contando hoy.",
+        "fr": "Pele s’endort, et son esprit suit le son de tambours d’île en île, jusqu’à Hāʻena, à Kauaʻi. Elle y rencontre le jeune chef Lohiʻau et promet de l’envoyer chercher. Il meurt avant l’arrivée de la messagère. Hiʻiaka est la seule des sœurs à oser faire le dangereux voyage. À Hāʻena, elle trouve Lohiʻau mort. Par des prières et l’art de guérir, elle ramène son âme dans son corps, et il revit. Hāʻena est le lieu du récit, et on l’y raconte encore aujourd’hui."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Hāʻena",
+          "en": "Hāʻena",
+          "de": "Hāʻena",
+          "es": "Hāʻena",
+          "fr": "Hāʻena"
+        },
+        "lat": 22.22139,
+        "lon": -159.56139
+      },
+      "sources": [
+        "gutenberg-emerson-pele-hiiaka",
+        "pacificworlds-haena",
+        "wp-haena-kauai"
+      ]
+    },
+    {
+      "id": "systrarnas-vrede",
+      "at": 1915,
+      "camera": {
+        "lat": 19.40528,
+        "lon": -155.28194,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Pele och Hiʻiaka",
+        "en": "Pele and Hiʻiaka",
+        "de": "Pele und Hiʻiaka",
+        "es": "Pele y Hiʻiaka",
+        "fr": "Pele et Hiʻiaka"
+      },
+      "title": {
+        "sv": "Systrarnas vrede: åter vid Kīlauea, tryckt 1915",
+        "en": "The sisters’ anger: back at Kīlauea, printed in 1915",
+        "de": "Der Zorn der Schwestern: zurück am Kīlauea, gedruckt 1915",
+        "es": "La ira de las hermanas: de vuelta en el Kīlauea, impreso en 1915",
+        "fr": "La colère des sœurs : retour au Kīlauea, imprimé en 1915"
+      },
+      "text": {
+        "sv": "Hiʻiaka har hållit sitt löfte och inte rört Lohiʻau. Men på vägen hem ser hon att Pele har blivit svartsjuk: elden har ödelagt Puna och dödat Hōpoe. Vid kraterns kant omfamnar Hiʻiaka då Lohiʻau inför Peles ögon, och Pele låter elden ta honom. Sedan skiljer sig versionerna. Hos Emerson ger Peles bror honom livet åter, och han och Hiʻiaka finner varandra på Oʻahu. I andra versioner ångrar sig Pele och låter honom välja. I en del väljer han Hiʻiaka, men inte i alla.",
+        "en": "Hiʻiaka has kept her promise and has not touched Lohiʻau. But on the way home she sees that Pele has grown jealous: the fire has laid Puna waste and killed Hōpoe. At the edge of the crater Hiʻiaka then embraces Lohiʻau before Pele’s eyes, and Pele lets the fire take him. After that the versions differ. In Emerson’s, Pele’s brother gives him back his life, and he and Hiʻiaka find each other on Oʻahu. In others Pele regrets what she has done and lets him choose. In some he chooses Hiʻiaka, but not in all.",
+        "de": "Hiʻiaka hat ihr Versprechen gehalten und Lohiʻau nicht berührt. Doch auf dem Heimweg sieht sie, dass Pele eifersüchtig geworden ist: Das Feuer hat Puna verwüstet und Hōpoe getötet. Am Rand des Kraters umarmt Hiʻiaka daraufhin Lohiʻau vor Peles Augen, und Pele lässt ihn vom Feuer verschlingen. Danach unterscheiden sich die Fassungen. Bei Emerson gibt ihm Peles Bruder das Leben zurück, und er und Hiʻiaka finden auf Oʻahu zueinander. In anderen bereut Pele und lässt ihn wählen. In manchen wählt er Hiʻiaka, aber nicht in allen.",
+        "es": "Hiʻiaka ha cumplido su promesa y no ha tocado a Lohiʻau. Pero en el camino de vuelta ve que Pele se ha puesto celosa: el fuego ha arrasado Puna y ha matado a Hōpoe. Al borde del cráter, Hiʻiaka abraza entonces a Lohiʻau ante los ojos de Pele, y Pele deja que el fuego se lo lleve. A partir de ahí las versiones difieren. En la de Emerson, un hermano de Pele le devuelve la vida, y él y Hiʻiaka se reencuentran en Oʻahu. En otras, Pele se arrepiente y le deja elegir. En algunas elige a Hiʻiaka, pero no en todas.",
+        "fr": "Hiʻiaka a tenu sa promesse et n’a pas touché Lohiʻau. Mais sur le chemin du retour, elle voit que Pele est devenue jalouse : le feu a ravagé Puna et tué Hōpoe. Au bord du cratère, Hiʻiaka étreint alors Lohiʻau sous les yeux de Pele, et Pele laisse le feu l’emporter. Ensuite, les versions diffèrent. Chez Emerson, un frère de Pele lui rend la vie, et Hiʻiaka et lui se retrouvent à Oʻahu. Dans d’autres, Pele regrette son geste et le laisse choisir. Dans certaines, il choisit Hiʻiaka, mais pas dans toutes."
+      },
+      "question": {
+        "sv": "Varför tror du att samma berättelse kan sluta på olika sätt?",
+        "en": "Why do you think the same story can end in different ways?",
+        "de": "Warum kann dieselbe Erzählung Ihrer Meinung nach verschieden enden?",
+        "es": "¿Por qué cree que un mismo relato puede terminar de maneras distintas?",
+        "fr": "Pourquoi, selon vous, un même récit peut-il se terminer de différentes façons ?"
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Halemaʻumaʻu",
+          "en": "Halemaʻumaʻu",
+          "de": "Halemaʻumaʻu",
+          "es": "Halemaʻumaʻu",
+          "fr": "Halemaʻumaʻu"
+        },
+        "lat": 19.40528,
+        "lon": -155.28194
+      },
+      "sources": [
+        "gutenberg-emerson-pele-hiiaka",
+        "wp-hiiaka",
+        "wp-pele-deity",
+        "wp-halemaumau"
+      ]
+    },
+    {
+      "id": "maui-fangar-solen",
+      "at": 1910,
+      "camera": {
+        "lat": 20.70972,
+        "lon": -156.25333,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Māui och Hina",
+        "en": "Māui and Hina",
+        "de": "Māui und Hina",
+        "es": "Māui y Hina",
+        "fr": "Māui et Hina"
+      },
+      "title": {
+        "sv": "Māui fångar solen: Haleakalā, tryckt 1910",
+        "en": "Māui snares the sun: Haleakalā, printed in 1910",
+        "de": "Māui fängt die Sonne: Haleakalā, gedruckt 1910",
+        "es": "Māui atrapa el sol: Haleakalā, impreso en 1910",
+        "fr": "Māui capture le soleil : Haleakalā, imprimé en 1910"
+      },
+      "text": {
+        "sv": "Solen rusar över himlen, och Hinas kapa, tyg av bark, hinner aldrig torka. Hennes son Māui klättrar därför upp på Haleakalā, ”solens hus”, på ön Maui. När solens ben ett efter ett når över kraterns kant fångar han dem med rep. Solen ber för sitt liv och lovar att gå långsammare halva året. Så blir sommarens dagar långa. I en annan version bryter Māui av solens starkaste strålar med en snara. Nationalparken på berget berättar i dag om Māui som förklaringen till solens väg.",
+        "en": "The sun races across the sky, and Hina’s kapa, cloth made of bark, never has time to dry. So her son Māui climbs Haleakalā, “house of the sun”, on the island of Maui. When the sun’s legs reach over the rim of the crater one by one, he catches them with ropes. The sun begs for its life and promises to go more slowly for half the year. That is why summer days are long. In another version Māui breaks off the sun’s strongest rays with a noose. The national park on the mountain today tells of Māui as the explanation of the sun’s path.",
+        "de": "Die Sonne rast über den Himmel, und Hinas Kapa, Stoff aus Rinde, wird nie trocken. Deshalb steigt ihr Sohn Māui auf den Haleakalā, das „Haus der Sonne“, auf der Insel Maui. Als die Beine der Sonne eines nach dem anderen über den Kraterrand reichen, fängt er sie mit Seilen. Die Sonne fleht um ihr Leben und verspricht, das halbe Jahr langsamer zu gehen. So werden die Sommertage lang. In einer anderen Fassung bricht Māui mit einer Schlinge die stärksten Strahlen der Sonne ab. Der Nationalpark auf dem Berg erzählt heute von Māui als Erklärung für den Lauf der Sonne.",
+        "es": "El sol cruza el cielo a toda prisa, y la kapa de Hina, una tela de corteza, nunca llega a secarse. Por eso su hijo Māui sube al Haleakalā, la «casa del sol», en la isla de Maui. Cuando las piernas del sol asoman una a una por el borde del cráter, las atrapa con cuerdas. El sol suplica por su vida y promete ir más despacio la mitad del año. Así se alargan los días de verano. En otra versión, Māui rompe con un lazo los rayos más fuertes del sol. El parque nacional de la montaña habla hoy de Māui como explicación del recorrido del sol.",
+        "fr": "Le soleil file à travers le ciel, et le kapa de Hina, une étoffe d’écorce, n’a jamais le temps de sécher. Son fils Māui gravit donc le Haleakalā, la « maison du soleil », sur l’île de Maui. Quand les jambes du soleil passent une à une par-dessus le bord du cratère, il les attrape avec des cordes. Le soleil supplie qu’on lui laisse la vie et promet d’aller plus lentement la moitié de l’année. Ainsi, les jours d’été sont longs. Dans une autre version, Māui brise avec un nœud coulant les rayons les plus forts du soleil. Le parc national de la montagne présente aujourd’hui le récit de Māui comme l’explication de la course du soleil."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Haleakalā",
+          "en": "Haleakalā",
+          "de": "Haleakalā",
+          "es": "Haleakalā",
+          "fr": "Haleakalā"
+        },
+        "lat": 20.70972,
+        "lon": -156.25333
+      },
+      "sources": [
+        "gutenberg-westervelt-maui",
+        "nps-hale-deities",
+        "nps-hale-moolelo",
+        "wp-haleakala"
+      ]
+    },
+    {
+      "id": "hina-i-hilo",
+      "at": 1910,
+      "camera": {
+        "lat": 19.71917,
+        "lon": -155.10944,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Māui och Hina",
+        "en": "Māui and Hina",
+        "de": "Māui und Hina",
+        "es": "Māui y Hina",
+        "fr": "Māui et Hina"
+      },
+      "title": {
+        "sv": "Hina bakom vattenfallet: Waiānuenue, tryckt 1910",
+        "en": "Hina behind the waterfall: Waiānuenue, printed in 1910",
+        "de": "Hina hinter dem Wasserfall: Waiānuenue, gedruckt 1910",
+        "es": "Hina tras la cascada: Waiānuenue, impreso en 1910",
+        "fr": "Hina derrière la cascade : Waiānuenue, imprimé en 1910"
+      },
+      "text": {
+        "sv": "Hina bor i en grotta bakom vattenfallet Waiānuenue, ”regnbågsvattnet”, i floden Wailuku vid Hilo. Högre upp i floden bor Kuna, en moʻo, ett ödleliknande väsen. En natt dämmer han upp floden så att vattnet stiger i grottan. Hina ropar, och Māui hör henne ända på Haleakalā. Han paddlar över havet, slår sönder dammen och jagar Kuna nedför floden med kokande vatten. Därför bubblar poolerna som på engelska heter Boiling Pots. Fallet är en verklig plats, och delstatsparken återger att grottan var Hinas hem.",
+        "en": "Hina lives in a cave behind the waterfall Waiānuenue, “rainbow water”, on the Wailuku River at Hilo. Farther up the river lives Kuna, a moʻo, a lizard-like being. One night he dams the river so that the water rises in the cave. Hina calls out, and Māui hears her all the way from Haleakalā. He paddles across the sea, smashes the dam and chases Kuna down the river with boiling water. That is why the pools called the Boiling Pots bubble. The waterfall is a real place, and the state park passes on the story that the cave was Hina’s home.",
+        "de": "Hina wohnt in einer Höhle hinter dem Wasserfall Waiānuenue, „Regenbogenwasser“, am Fluss Wailuku bei Hilo. Weiter oben im Fluss lebt Kuna, ein moʻo, ein echsenartiges Wesen. Eines Nachts staut er den Fluss, sodass das Wasser in der Höhle steigt. Hina ruft, und Māui hört sie sogar auf dem Haleakalā. Er paddelt über das Meer, zerschlägt den Damm und jagt Kuna mit kochendem Wasser den Fluss hinab. Deshalb brodeln die Becken, die auf Englisch Boiling Pots heißen. Der Wasserfall ist ein wirklicher Ort, und der State Park gibt wieder, dass die Höhle Hinas Zuhause war.",
+        "es": "Hina vive en una cueva tras la cascada Waiānuenue, «agua del arcoíris», en el río Wailuku, junto a Hilo. Más arriba vive Kuna, un moʻo, un ser parecido a un lagarto. Una noche represa el río para que el agua suba en la cueva. Hina grita, y Māui la oye incluso desde el Haleakalā. Cruza el mar a remo, destroza la presa y persigue a Kuna río abajo con agua hirviendo. Por eso borbotean las pozas que en inglés se llaman Boiling Pots. La cascada es un lugar real, y el parque estatal recoge que la cueva era el hogar de Hina.",
+        "fr": "Hina vit dans une grotte derrière la cascade Waiānuenue, « l’eau de l’arc-en-ciel », sur la rivière Wailuku, à Hilo. Plus en amont vit Kuna, un moʻo, un être semblable à un lézard. Une nuit, il barre la rivière pour que l’eau monte dans la grotte. Hina appelle, et Māui l’entend jusque sur le Haleakalā. Il traverse la mer à la pagaie, brise le barrage et chasse Kuna vers l’aval avec de l’eau bouillante. C’est pourquoi les bassins appelés en anglais Boiling Pots bouillonnent. La cascade est un lieu réel, et le parc d’État rapporte que la grotte était la demeure de Hina."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Waiānuenue",
+          "en": "Waiānuenue",
+          "de": "Waiānuenue",
+          "es": "Waiānuenue",
+          "fr": "Waiānuenue"
+        },
+        "lat": 19.71917,
+        "lon": -155.10944
+      },
+      "sources": [
+        "gutenberg-westervelt-maui",
+        "wp-rainbow-falls-hawaii",
+        "dlnr-wailuku-river"
+      ]
+    },
+    {
+      "id": "maui-over-havet",
+      "at": 1910,
+      "camera": {
+        "lat": -39,
+        "lon": 176,
+        "zoom": 1.7
+      },
+      "chapter": {
+        "sv": "Māui och Hina",
+        "en": "Māui and Hina",
+        "de": "Māui und Hina",
+        "es": "Māui y Hina",
+        "fr": "Māui et Hina"
+      },
+      "title": {
+        "sv": "Samma Māui på andra öar: Aotearoa",
+        "en": "The same Māui on other islands: Aotearoa",
+        "de": "Derselbe Māui auf anderen Inseln: Aotearoa",
+        "es": "El mismo Māui en otras islas: Aotearoa",
+        "fr": "Le même Māui sur d’autres îles : Aotearoa"
+      },
+      "text": {
+        "sv": "Māui är känd på många öar i Stilla havet. I maorisk tradition berättas att han drog upp en väldig fisk ur havet. Den blev Nya Zeelands nordö, som på maori heter Te Ika-a-Māui, ”Māuis fisk”. Också där fångar han solen, tillsammans med sina bröder. På Hawaii ska bröderna i kanoten inte se sig om när han drar upp land. En av dem gör det ändå, linan brister, och landet blir liggande som skilda öar. Ringen visar Nordön ungefär. Året 1910 är boken där William Westervelt jämförde öarnas berättelser.",
+        "en": "Māui is known on many islands in the Pacific. In Māori tradition it is told that he pulled a huge fish out of the sea. It became New Zealand’s North Island, which in Māori is called Te Ika-a-Māui, “the fish of Māui”. There too he catches the sun, together with his brothers. In Hawaii the brothers in the canoe must not look back while he pulls up land. One of them does so anyway, the line breaks, and the land is left lying as separate islands. The ring shows the North Island roughly. The year 1910 is that of the book in which William Westervelt compared the islands’ stories.",
+        "de": "Māui ist auf vielen Inseln im Pazifik bekannt. In der Tradition der Māori wird erzählt, dass er einen gewaltigen Fisch aus dem Meer zog. Daraus wurde Neuseelands Nordinsel, die auf Māori Te Ika-a-Māui heißt, „der Fisch des Māui“. Auch dort fängt er die Sonne, gemeinsam mit seinen Brüdern. Auf Hawaii dürfen sich die Brüder im Kanu nicht umsehen, während er Land heraufzieht. Einer tut es trotzdem, die Leine reißt, und das Land bleibt als einzelne Inseln liegen. Der Ring zeigt die Nordinsel ungefähr. Das Jahr 1910 gehört zu dem Buch, in dem William Westervelt die Erzählungen der Inseln verglich.",
+        "es": "A Māui se lo conoce en muchas islas del Pacífico. En la tradición maorí se cuenta que sacó del mar un pez enorme. Se convirtió en la Isla Norte de Nueva Zelanda, que en maorí se llama Te Ika-a-Māui, «el pez de Māui». También allí atrapa el sol, junto con sus hermanos. En Hawái, los hermanos de la canoa no deben mirar atrás mientras él saca la tierra del mar. Uno lo hace de todos modos, el sedal se rompe y la tierra queda en forma de islas separadas. El círculo muestra la Isla Norte aproximadamente. El año 1910 es el del libro en que William Westervelt comparó los relatos de las islas.",
+        "fr": "Māui est connu dans de nombreuses îles du Pacifique. Dans la tradition māori, on raconte qu’il tira de la mer un énorme poisson. Celui-ci devint l’île du Nord de la Nouvelle-Zélande, appelée en māori Te Ika-a-Māui, « le poisson de Māui ». Là aussi, il capture le soleil, avec ses frères. À Hawaï, les frères dans la pirogue ne doivent pas se retourner pendant qu’il tire la terre hors de l’eau. L’un d’eux le fait pourtant, la ligne se rompt, et la terre reste là en îles séparées. Le cercle indique approximativement l’île du Nord. L’année 1910 est celle du livre où William Westervelt compara les récits des îles."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Te Ika-a-Māui",
+          "en": "Te Ika-a-Māui",
+          "de": "Te Ika-a-Māui",
+          "es": "Te Ika-a-Māui",
+          "fr": "Te Ika-a-Māui"
+        },
+        "lat": -39,
+        "lon": 176,
+        "approx": true
+      },
+      "sources": [
+        "gutenberg-westervelt-maui",
+        "wp-maui-mythology",
+        "wp-north-island"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 2025,
+      "camera": {
+        "lat": 19.70556,
+        "lon": -155.08583,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Traditionen i dag",
+        "en": "The tradition today",
+        "de": "Die Tradition heute",
+        "es": "La tradición hoy",
+        "fr": "La tradition aujourd’hui"
+      },
+      "title": {
+        "sv": "Hula, sång och gåvor i dag: Hilo",
+        "en": "Hula, chant and offerings today: Hilo",
+        "de": "Hula, Gesang und Gaben heute: Hilo",
+        "es": "Hula, canto y ofrendas hoy: Hilo",
+        "fr": "Hula, chant et offrandes aujourd’hui : Hilo"
+      },
+      "text": {
+        "sv": "Den gamla religionen avskaffades officiellt 1819, men tron på Pele levde vidare, och traditionen är levande i dag. Vid Kīlauea framför hulautövare oli, sånger, och lämnar gåvor till Pele. Nationalparken ber besökare att titta i stillhet och inte lämna egna gåvor om de inte kan sederna. I Hilo samlas hulaskolor varje år till Merrie Monarch-festivalen, med tävling i hula sedan 1971. Många danser och sånger handlar om Pele och Hiʻiaka. Hawaiianernas rätt att utöva sin religion skyddas av en amerikansk lag från 1978.",
+        "en": "The old religion was officially abolished in 1819, but belief in Pele lived on, and the tradition is alive today. At Kīlauea hula practitioners perform oli, chants, and leave offerings to Pele. The national park asks visitors to watch quietly and not to leave offerings of their own unless they know the protocols. In Hilo, hula schools gather every year for the Merrie Monarch Festival, with a hula competition since 1971. Many dances and chants tell of Pele and Hiʻiaka. The right of Native Hawaiians to practise their religion is protected by a US law from 1978.",
+        "de": "Die alte Religion wurde 1819 offiziell abgeschafft, doch der Glaube an Pele lebte weiter, und die Tradition ist heute lebendig. Am Kīlauea tragen Hula-Ausübende oli, Gesänge, vor und bringen Pele Gaben dar. Der Nationalpark bittet die Besucher, still zuzusehen und keine eigenen Gaben niederzulegen, wenn sie die Bräuche nicht kennen. In Hilo kommen jedes Jahr Hula-Schulen zum Merrie-Monarch-Festival zusammen, seit 1971 mit Hula-Wettbewerb. Viele Tänze und Gesänge erzählen von Pele und Hiʻiaka. Das Recht der Hawaiianer, ihre Religion auszuüben, schützt ein US-Gesetz von 1978.",
+        "es": "La antigua religión fue abolida oficialmente en 1819, pero la fe en Pele siguió viva, y la tradición está viva hoy. En el Kīlauea, practicantes de hula entonan oli, cantos, y dejan ofrendas a Pele. El parque nacional pide a los visitantes que observen en silencio y que no dejen ofrendas propias si no conocen las costumbres. En Hilo, las escuelas de hula se reúnen cada año en el festival Merrie Monarch, con concurso de hula desde 1971. Muchas danzas y cantos hablan de Pele y Hiʻiaka. El derecho de los hawaianos a practicar su religión está protegido por una ley estadounidense de 1978.",
+        "fr": "L’ancienne religion fut officiellement abolie en 1819, mais la croyance en Pele s’est maintenue, et la tradition est vivante aujourd’hui. Au Kīlauea, des adeptes du hula interprètent des oli, des chants, et déposent des offrandes pour Pele. Le parc national demande aux visiteurs de regarder en silence et de ne pas laisser leurs propres offrandes s’ils ne connaissent pas les usages. À Hilo, des écoles de hula se réunissent chaque année au festival Merrie Monarch, avec un concours de hula depuis 1971. De nombreux chants et danses racontent Pele et Hiʻiaka. Le droit des Hawaïens de pratiquer leur religion est protégé par une loi américaine de 1978."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Hilo",
+          "en": "Hilo",
+          "de": "Hilo",
+          "es": "Hilo",
+          "fr": "Hilo"
+        },
+        "lat": 19.70556,
+        "lon": -155.08583
+      },
+      "sources": [
+        "wp-pele-deity",
+        "nps-havo-sacred-landscapes",
+        "nps-havo-hookupu-2023",
+        "nps-havo-eruption-viewing",
+        "merrie-monarch-history",
+        "wp-hula",
+        "wp-airfa",
+        "wp-hawaiian-religion",
+        "wp-hilo"
+      ]
+    }
+  ]
+}
