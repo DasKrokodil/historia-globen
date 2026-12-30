@@ -961,6 +961,87 @@
       ]
     },
     {
+      "id": "persisk",
+      "beings": [],
+      "text": {
+        "sv": "I Shahnameh, Kungaboken, berättar Ferdowsi om kungar, hjältar och demoner. Kung Jamshid instiftar nyåret men blir högmodig och störtas. Zahhak, med ormar på axlarna, tar makten tills smeden Kaveh gör uppror och Fereydun fängslar honom i berget Damavand. Fågeln Simorg föder upp den övergivne Zal. Hans son Rostam är eposets störste hjälte, men dödar sin egen son utan att veta om det.\n\nFlera av gestalterna finns redan i Avesta, zoroastrismens heliga texter. Där är Ahura Mazda gud och skapare, och den onda anden heter Angra Mainyu. Mithra vakar över löften och avtal. Anahita är vattnens gudinna. Elden är en helig symbol för Ahura Mazda.\n\nDikten och religionen är inte samma sak. Zoroastrismen är en levande tro med omkring 125 000 människor, de flesta i Indien, Iran och Nordamerika.",
+        "en": "In the Shahnameh, the Book of Kings, Ferdowsi tells of kings, heroes and demons. King Jamshid founds the new year festival but grows proud and is overthrown. Zahhak, with snakes on his shoulders, takes power until the smith Kaveh rebels and Fereydun imprisons him in Mount Damavand. The bird Simorgh raises the abandoned Zal. His son Rostam is the greatest hero of the epic, but kills his own son without knowing it.\n\nSeveral of the figures already appear in the Avesta, the sacred texts of Zoroastrianism. There Ahura Mazda is god and creator, and the evil spirit is called Angra Mainyu. Mithra watches over promises and contracts. Anahita is the goddess of the waters. Fire is a sacred symbol of Ahura Mazda.\n\nThe poem and the religion are not the same thing. Zoroastrianism is a living faith with around 125,000 people, most of them in India, Iran and North America.",
+        "de": "Im Schahname, dem Buch der Könige, erzählt Ferdowsi von Königen, Helden und Dämonen. König Dschamschid stiftet das Neujahrsfest, wird aber hochmütig und gestürzt. Zahhak, mit Schlangen auf den Schultern, ergreift die Macht, bis der Schmied Kaveh sich erhebt und Fereydun ihn im Berg Damavand einsperrt. Der Vogel Simurgh zieht den ausgesetzten Zal auf. Dessen Sohn Rostam ist der größte Held des Epos, tötet aber seinen eigenen Sohn, ohne es zu wissen.\n\nMehrere Gestalten kommen schon im Avesta vor, den heiligen Texten des Zoroastrismus. Dort ist Ahura Mazda Gott und Schöpfer, und der böse Geist heißt Angra Mainyu. Mithra wacht über Versprechen und Verträge. Anahita ist die Göttin der Wasser. Das Feuer ist ein heiliges Symbol für Ahura Mazda.\n\nDie Dichtung und die Religion sind nicht dasselbe. Der Zoroastrismus ist ein lebendiger Glaube mit rund 125.000 Menschen, die meisten in Indien, Iran und Nordamerika.",
+        "es": "En el Shahnameh, el Libro de los reyes, Ferdousí habla de reyes, héroes y demonios. El rey Yamshid instituye el año nuevo, pero se vuelve soberbio y es derrocado. Zahhak, con serpientes en los hombros, toma el poder hasta que el herrero Kaveh se rebela y Fereydún lo encierra en el monte Damavand. El pájaro Simurg cría al abandonado Zal. Su hijo Rostam es el mayor héroe de la epopeya, pero mata a su propio hijo sin saberlo.\n\nVarias de las figuras aparecen ya en el Avesta, los textos sagrados del zoroastrismo. Allí Ahura Mazda es dios y creador, y el espíritu maligno se llama Angra Mainyu. Mithra vela por las promesas y los pactos. Anahita es la diosa de las aguas. El fuego es un símbolo sagrado de Ahura Mazda.\n\nEl poema y la religión no son lo mismo. El zoroastrismo es una fe viva con unas 125 000 personas, la mayoría en la India, Irán y Norteamérica.",
+        "fr": "Dans le Shâhnâmeh, le Livre des rois, Ferdowsi parle de rois, de héros et de démons. Le roi Jamshid institue le nouvel an, mais devient orgueilleux et est renversé. Zahhak, des serpents sur les épaules, prend le pouvoir jusqu’à ce que le forgeron Kaveh se révolte et que Fereydoun l’enferme dans le mont Damavand. L’oiseau Simorgh élève Zal, l’enfant abandonné. Son fils Rostam est le plus grand héros de l’épopée, mais il tue son propre fils sans le savoir.\n\nPlusieurs personnages figurent déjà dans l’Avesta, les textes sacrés du zoroastrisme. Ahura Mazda y est dieu et créateur, et l’esprit mauvais s’appelle Angra Mainyu. Mithra veille sur les promesses et les contrats. Anahita est la déesse des eaux. Le feu est un symbole sacré d’Ahura Mazda.\n\nLe poème et la religion ne sont pas la même chose. Le zoroastrisme est une foi vivante qui compte environ 125 000 personnes, la plupart en Inde, en Iran et en Amérique du Nord."
+      },
+      "known": {
+        "sv": "Berättelserna om Jamshid, Zahhak och Rostam är myter och sägner. Belagt är att Ferdowsi blev klar 1010 och byggde på äldre böcker, och att Rostam målades i Panjikent på 700-talet. Avesta skrevs ned på 400- eller 500-talet, men delar är mycket äldre. När Zoroaster levde är omstritt. Eposet är kärt i flera länder, bland annat Iran, Afghanistan, Tadzjikistan och Azerbajdzjan. Turen Shahnameh: Zahhak, Simorg och Rostam följer berättelserna. Läs mer i källorna här under.",
+        "en": "The stories of Jamshid, Zahhak and Rostam are myths and legends. It is documented that Ferdowsi finished in 1010 and built on older books, and that Rostam was painted in Panjikent in the 8th century. The Avesta was written down in the 5th or 6th century, but parts of it are much older. When Zoroaster lived is disputed. The epic is cherished in several countries, among them Iran, Afghanistan, Tajikistan and Azerbaijan. The tour The Shahnameh: Zahhak, the Simorgh and Rostam follows the stories. Read more in the sources below.",
+        "de": "Die Erzählungen von Dschamschid, Zahhak und Rostam sind Mythen und Sagen. Belegt ist, dass Ferdowsi 1010 fertig wurde und sich auf ältere Bücher stützte und dass Rostam im 8. Jahrhundert in Pandschakent gemalt wurde. Das Avesta wurde im 5. oder 6. Jahrhundert aufgeschrieben, Teile sind aber viel älter. Wann Zarathustra lebte, ist umstritten. Das Epos ist in mehreren Ländern beliebt, darunter Iran, Afghanistan, Tadschikistan und Aserbaidschan. Die Tour Das Schahname: Zahhak, Simurgh und Rostam folgt den Erzählungen. Mehr lesen Sie in den Quellen unten.",
+        "es": "Los relatos de Yamshid, Zahhak y Rostam son mitos y leyendas. Está documentado que Ferdousí terminó en 1010 y se basó en libros más antiguos, y que Rostam fue pintado en Panjakent en el siglo VIII. El Avesta se puso por escrito en el siglo V o VI, pero algunas partes son mucho más antiguas. Se discute cuándo vivió Zoroastro. La epopeya es muy querida en varios países, entre ellos Irán, Afganistán, Tayikistán y Azerbaiyán. El recorrido El Shahnameh: Zahhak, el Simurg y Rostam sigue los relatos. Lea más en las fuentes de abajo.",
+        "fr": "Les récits de Jamshid, de Zahhak et de Rostam sont des mythes et des légendes. Il est attesté que Ferdowsi termina en 1010 et s’appuya sur des livres plus anciens, et que Rostam fut peint à Pendjikent au VIIIe siècle. L’Avesta fut mis par écrit au Ve ou au VIe siècle, mais certaines parties sont bien plus anciennes. L’époque où vécut Zoroastre est débattue. L’épopée est chère à plusieurs pays, dont l’Iran, l’Afghanistan, le Tadjikistan et l’Azerbaïdjan. La visite Le Shâhnâmeh : Zahhak, le Simorgh et Rostam suit les récits. Pour en savoir plus, consultez les sources ci-dessous."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ferdowsi, Abu’l-Qāsem i. Life – Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/ferdowsi-i/"
+        },
+        {
+          "title": "Jamšid ii. In Persian Literature – Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/jamsid-ii/"
+        },
+        {
+          "title": "Kāva – Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/kava-hero/"
+        },
+        {
+          "title": "Zāl – Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/zal/"
+        },
+        {
+          "title": "Simorḡ – Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/simorg/"
+        },
+        {
+          "title": "Shahnameh – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Shahnameh"
+        },
+        {
+          "title": "Zahhak – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Zahhak"
+        },
+        {
+          "title": "Rostam and Sohrab – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rostam_and_Sohrab"
+        },
+        {
+          "title": "Avesta – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Avesta"
+        },
+        {
+          "title": "Zoroastrianism – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Zoroastrianism"
+        },
+        {
+          "title": "Ahura Mazda – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ahura_Mazda"
+        },
+        {
+          "title": "Anahita – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Anahita"
+        },
+        {
+          "title": "Mithra – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mithra"
+        },
+        {
+          "title": "Zoroaster – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Zoroaster"
+        },
+        {
+          "title": "Penjikent murals – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Penjikent_murals"
+        }
+      ]
+    },
+    {
       "id": "andinsk",
       "beings": [],
       "text": {
