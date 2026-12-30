@@ -4051,7 +4051,7 @@ async function run(browser, vp) {
       await ladda(`${BASE}#y=1521&l=routes`);
       if (await tp.locator('#prova-folj').count() || await tp.evaluate(() => performance.getEntriesByType('resource').some(e => /figurer/.test(e.name)))) throw new Error('provläget syns eller hämtas utan parametern');
       await ladda(`${BASE}?prova=figurer#y=1521&l=routes`);
-      await tp.waitForFunction(() => Number(document.getElementById('globe-canvas').dataset.figurer) >= 1, null, { timeout: T.load });
+      await tp.waitForFunction(() => Number(document.getElementById('globe-canvas').dataset.skepp) >= 1, null, { timeout: T.load });
       const fore = await tp.locator('#globe-canvas').getAttribute('data-camera');
       await tp.locator('#prova-folj').click();
       if (await tp.locator('#prova-folj').getAttribute('aria-pressed') !== 'true') throw new Error('Följ skeppet slogs inte på');
@@ -4062,7 +4062,7 @@ async function run(browser, vp) {
       await tp.locator('#app.focusing').waitFor({ timeout: T.step });
       const kamera = await tp.locator('#globe-canvas').getAttribute('data-camera');
       await tp.waitForFunction(k => document.getElementById('globe-canvas').dataset.camera !== k, kamera, { timeout: T.step });
-      if (Number(await tp.locator('#globe-canvas').getAttribute('data-figurer')) !== 1) throw new Error('Spela resan visar inte ett skepp');
+      if (Number(await tp.locator('#globe-canvas').getAttribute('data-skepp')) !== 1) throw new Error('Spela resan visar inte ett skepp');
       // Cheopspyramiden (#4681): stilla figur på Giza, och ett klick på den öppnar samma kort som markören
       await tp.goto('about:blank'); // bara nytt hashvärde skulle inte ladda om sidan
       await ladda(`${BASE}?prova=figurer#y=-2599&c=29.979,31.134,3`);
@@ -4776,7 +4776,7 @@ async function run(browser, vp) {
     const poster = (await (await context.request.get(`${BASE}data/moments.json`)).json()).moments.filter(m => m.scene === 'rutt');
     const { events } = await (await context.request.get(`${BASE}data/events.json`)).json();
     const elapsed = await Promise.all(['sv', 'en', 'de', 'es', 'fr'].map(async l => (await (await context.request.get(`${BASE}data/ui/${l}.json`)).json())['animation.elapsed']));
-    const skepp3d = new Set(['zheng-hes-resor', 'titanic-sjunker', 'columbus', 'vasco-da-gama-nar-indien', 'magellans-jordenruntsegling', 'hokulea-seglar-till-tahiti-1976']), vandrare3d = new Set(['ibn-battuta-resa']), farger3d = new Set(['atlantkabeln-1858', 'north-river-steamboat-1807', 'forsta-jarnvagen-mellan-stader', 'stillahavskabeln-blir-klar-1902', 'suezkanalen-oppnas', 'panamakanalen-oppnas', 'transkontinentala-jarnvagen-1869', 'zhang-qian-sidenvagen', 'lindberghs-flygning-new-york-paris-1927', 'southern-cross-over-stilla-havet-1928']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js)
+    const skepp3d = new Set(['zheng-hes-resor', 'titanic-sjunker', 'columbus', 'vasco-da-gama-nar-indien', 'magellans-jordenruntsegling', 'hokulea-seglar-till-tahiti-1976']), vandrare3d = new Set(['ibn-battuta-resa']), farger3d = new Set(['atlantkabeln-1858', 'north-river-steamboat-1807', 'forsta-jarnvagen-mellan-stader', 'stillahavskabeln-blir-klar-1902', 'suezkanalen-oppnas', 'panamakanalen-oppnas', 'transkontinentala-jarnvagen-1869', 'zhang-qian-sidenvagen', 'lindberghs-flygning-new-york-paris-1927', 'southern-cross-over-stilla-havet-1928', 'taget-over-balt-1658']); // rutter med en 3D-figur i stället för en bricka (FIGURER_3D i rutt.js); bälttågets ryttare och fotsoldater (winter-army) har ingen bricka (#5497)
     for (const { event: id, steps } of poster) {
       const ar = events.find(e => e.id === id).start;
       for (const extra of [{}, { reducedMotion: 'reduce' }]) {
@@ -5353,6 +5353,7 @@ async function run(browser, vp) {
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         const kort = tp.locator('#detail[data-event-id="slaget-vid-hastings"] [data-moment]');
         await kort.waitFor({ state: 'visible', timeout: T.load });
+        await tp.keyboard.press('Shift'); // första handlingen avslutar startbilden: meningen om sajten i sidhuvudet försvinner då med flit, och får inte räknas som skillnad efter Stäng (#5497)
         await tp.waitForTimeout(800);
         const ram = () => tp.evaluate(() => JSON.stringify(['.masthead', '.timebar'].map(q => { const r = document.querySelector(q).getBoundingClientRect(); return [r.top, r.bottom, getComputedStyle(document.querySelector(q)).visibility].map(v => (typeof v === 'number' ? Math.round(v) : v)); })));
         const fore = await ram();
@@ -5385,8 +5386,7 @@ async function run(browser, vp) {
       await tp.locator('#detail[data-event-id="auschwitz-befrias"] [data-moment]').click();
       await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'minne:playing' && document.getElementById('globe-canvas').dataset.stillaPunkter === '', null, { timeout: T.load });
       await tp.waitForFunction(() => document.querySelector('.animation-etikett.tand'), null, { timeout: T.load });
-      // data-figurer skrivs av både animationen (byggnadens punkter) och figurerna (antal skepp, "0") i varje bildruta: mät en bildruta där animationen skrev sist
-      const lage = () => tp.evaluate(async () => { const c = document.getElementById('globe-canvas'); for (let i = 0; i < 120 && !(c.dataset.figurer ?? '').includes(','); i++) await new Promise(f => requestAnimationFrame(f)); const r = c.getBoundingClientRect(), [x, topp, bas] = c.dataset.figurer.split(' ').map(p => p.split(',').map(Number)).flatMap((p, i) => (i ? [p[1]] : [p[0], p[1]])); return { x: x + r.x, topp: topp + r.y, bas: bas + r.y, skylt: document.querySelector('.animation-etikett.tand').getBoundingClientRect().top, huvud: document.querySelector('.masthead').getBoundingClientRect().bottom }; });
+      const lage = () => tp.evaluate(async () => { const c = document.getElementById('globe-canvas'); const r = c.getBoundingClientRect(), [x, topp, bas] = c.dataset.figurer.split(' ').map(p => p.split(',').map(Number)).flatMap((p, i) => (i ? [p[1]] : [p[0], p[1]])); return { x: x + r.x, topp: topp + r.y, bas: bas + r.y, skylt: document.querySelector('.animation-etikett.tand').getBoundingClientRect().top, huvud: document.querySelector('.masthead').getBoundingClientRect().bottom }; });
       await tp.waitForTimeout(2500);
       const a = await lage();
       await tp.waitForTimeout(1500);
