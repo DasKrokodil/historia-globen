@@ -69,6 +69,7 @@ export function skapa({ globe, grupp, post, data, farg, etikett, smal, fri }) {
 
   return {
     egenKlocka: true,
+    kartbild: varld, // en platt världskarta: spelaren håller plats för den över rutan i mobil
     rita(ms) {
       const inne = s ? mjuk(300, 1300, ms) : 1;
       s?.tona(inne);

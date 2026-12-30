@@ -5059,6 +5059,37 @@ async function run(browser, vp) {
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await tctx.close(); }
   });
+  await check('Provläget Animationer: i mobil ligger seriens världskarta mitt i den fria ytan, platsens skylt syns och slutbildens skyltar går fria från rutan (#5461)', async () => {
+    // Nya sidan (inte ?vy=dagens), som testsajten visar den: provlägets ruta gör sidhuvudet högt
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 }, { isMobile: true });
+    try {
+      await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: 'export const PROVLAGE = true;' }));
+      await tp.goto(`${BASE}?prova=animationer&visa=lei-aurea-1888&lang=sv`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('#detail [data-moment]').waitFor({ state: 'visible', timeout: T.load });
+      await tp.waitForTimeout(2500);
+      await tp.locator('#detail [data-moment]').click();
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'serie:playing', null, { timeout: T.load });
+      // Skyltarnas lägen som andel av den fria ytan mellan sidhuvudet och rutan (0 = överkanten, 1 = nederkanten)
+      const lagen = () => tp.evaluate(() => {
+        const topp = Math.max(...['.top-actions', '.masthead'].map(q => document.querySelector(q).getBoundingClientRect().bottom)), botten = document.getElementById('animation').getBoundingClientRect().top;
+        return [...document.querySelectorAll('.animation-etikett')].filter(e => e.style.visibility !== 'hidden' && e.style.display !== 'none').map(e => e.getBoundingClientRect()).map(r => ((r.top + r.bottom) / 2 - topp) / (botten - topp));
+      });
+      await tp.waitForTimeout(3000); // kameran är framme vid kartan
+      for (let i = 0; i < 3; i++) {
+        await tp.waitForFunction(() => [...document.querySelectorAll('.animation-etikett')].some(e => e.style.visibility !== 'hidden' && e.style.display !== 'none'), null, { timeout: T.step }).catch(() => { throw new Error('ingen skylt syns under uppspelningen'); });
+        const l = await lagen();
+        if (l.some(v => v < 0.15 || v > 0.85)) throw new Error(`skylten ligger inte mitt i den fria ytan: ${l.map(v => v.toFixed(2))}`);
+        await tp.waitForTimeout(3000);
+      }
+      await tp.locator('.animation-spela').click(); // Stoppa: slutbilden
+      await tp.waitForFunction(() => document.getElementById('globe-canvas').dataset.animation === 'serie:still', null, { timeout: T.step });
+      await tp.waitForTimeout(1000);
+      const slut = await lagen();
+      if (!slut.length || slut.some(v => v < 0 || v > 1)) throw new Error(`slutbildens skyltar går inte fria: ${slut.map(v => v.toFixed(2))}`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
   await check('Provläget Animationer: Ibn Battuta går till fots på land och seglar i en båt över havet och går i land igen (#4901)', async () => {
     const { tp, tctx, errs } = await figurStart('ibn-battuta-resa');
     try {
