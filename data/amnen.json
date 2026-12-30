@@ -92,6 +92,11 @@
           "tur": "osiris-isis-och-horus"
         },
         {
+          "id": "hinduisk",
+          "namn": { "sv": "Hinduisk mytologi", "en": "Hindu mythology", "de": "Hinduistische Mythologie", "es": "Mitología hindú", "fr": "Mythologie hindoue" },
+          "tur": "rama-och-sita"
+        },
+        {
           "id": "mesopotamisk",
           "namn": { "sv": "Mesopotamisk mytologi", "en": "Mesopotamian mythology", "de": "Mesopotamische Mythologie", "es": "Mitología mesopotámica", "fr": "Mythologie mésopotamienne" },
           "tur": "gilgamesh-inanna-och-marduk"

@@ -2462,7 +2462,8 @@
     {
       "license": "CC BY-SA 3.0 IGO (beskrivningen; bara länkad som källa)",
       "sourceIds": [
-        "unesco-osun-osogbo"
+        "unesco-osun-osogbo",
+        "unesco-whc-642-prambanan"
       ]
     },
     {
@@ -4578,6 +4579,7 @@
         "wp-dardanelles-gun",
         "wp-darvaza-gas-crater",
         "wp-darwin",
+        "wp-dashavatara-temple-deogarh",
         "wp-daulatabad-fort",
         "wp-david-malo",
         "wp-david-michelangelo",
@@ -6411,6 +6413,8 @@
         "wp-jamshid-al-kashi",
         "wp-jamtland",
         "wp-janaki-ammal",
+        "wp-janaki-mandir",
+        "wp-janakpur",
         "wp-jane-eyre",
         "wp-janissaries",
         "wp-jankau",
@@ -6775,6 +6779,7 @@
         "wp-kiritimati",
         "wp-kiruna",
         "wp-kisalian-graves",
+        "wp-kishkindha",
         "wp-kisumu",
         "wp-kit-carson-colorado",
         "wp-kitano-tenmangu",
@@ -8509,8 +8514,14 @@
         "wp-raipon",
         "wp-raja-harishchandra",
         "wp-rajasthan",
+        "wp-ramakien",
+        "wp-ramanathaswamy-temple",
+        "wp-ramayana",
         "wp-ramcharitmanas",
         "wp-ramesses-ii",
+        "wp-rameswaram",
+        "wp-ramlila",
+        "wp-ramnagar-varanasi",
         "wp-rampjaar",
         "wp-ramsar-convention",
         "wp-ramsi",
@@ -8537,6 +8548,7 @@
         "wp-real-alto",
         "wp-real-felipe",
         "wp-real-tennis",
+        "wp-reamker",
         "wp-rebellion-tupac-amaru-ii",
         "wp-recherche-bay",
         "wp-recife",
@@ -13907,6 +13919,7 @@
         "gutenberg-bellows-poetic-edda",
         "gutenberg-budge-legends-of-the-gods",
         "gutenberg-christine-de-pisan-1",
+        "gutenberg-griffith-ramayan",
         "gutenberg-jane-eyre",
         "gutenberg-julian-revelations",
         "hellquist-bjorn",
@@ -15878,6 +15891,7 @@
         "snl-finlands-historie",
         "snl-gilgamesh",
         "snl-herakles",
+        "snl-hinduisme",
         "snl-inanna",
         "snl-ingolv-arnesson",
         "snl-islands-historie",
@@ -15892,6 +15906,8 @@
         "snl-new-zealands-historie",
         "snl-new-zealands-politiske-system",
         "snl-osebergfunnet",
+        "snl-rama",
+        "snl-ramayana",
         "snl-sameting",
         "snl-sametinget",
         "snl-snartemofunnene",
@@ -17150,6 +17166,7 @@
         "unesco-gagaku",
         "unesco-gamelan",
         "unesco-guqin",
+        "unesco-ich-ramlila",
         "unesco-ifa-divination"
       ]
     },
