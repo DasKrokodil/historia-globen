@@ -4062,11 +4062,12 @@ async function run(browser, vp) {
     } finally { await tctx.close(); }
   });
   // #4921: rutan Länder och landskap här täckte provlägets märkning ("Provläge: figurer · Stäng av") när en plats med kort var centrerad
+  // gissa står för banderollen: uppflyttade områden (figurer) märks inte längre (#5554)
   await check('provlägets märkning täcks inte av rutan Länder och landskap här, och Stäng av går att trycka (#4921)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
       await tp.route(u => u.pathname.endsWith('/js/prova-bygge.js'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: provlageKod() }));
-      await tp.goto(`${BASE}?prova=figurer#y=1551&c=-12,-77,3&l=events`, { waitUntil: 'domcontentloaded' });
+      await tp.goto(`${BASE}?prova=figurer,gissa#y=1551&c=-12,-77,3&l=events`, { waitUntil: 'domcontentloaded' });
       await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
       await tp.locator('.prova-note .prova-off').waitFor({ state: 'visible', timeout: T.load });
       await tp.waitForFunction(() => { const e = document.querySelector('.places-here'); return e && !e.hidden && e.getClientRects().length > 0; }, null, { timeout: T.load });
@@ -4391,8 +4392,13 @@ async function run(browser, vp) {
         fore = await lage(); // ett tryck som träffade en markör flyttar globen: jämför med läget just före det här trycket
         await tp.touchscreen.tap(x, y);
         if (await ruta.waitFor({ state: 'visible', timeout: 1500 }).then(() => true, () => false)) { traff = [x, y]; break; }
-        await tp.evaluate(() => document.querySelector('#detail:not([hidden]) [data-close]')?.click());
-        await tp.waitForTimeout(1500);
+        // Träffade trycket ett märke börjar nästa försök från en ren sida: efter ett stängt märkeskort går Lämna Följ till märket (#5580)
+        if (await tp.locator('#detail').isVisible()) {
+          await ladda('about:blank');
+          await ladda(`${BASE}?prova=platsruta#y=1700&c=50,11,3&l=areas,events`);
+          await tp.waitForSelector('#places-here:not([hidden]) button', { timeout: T.load });
+          await tp.waitForTimeout(1200);
+        }
       }
       if (!traff) throw new Error('inget tryck på land visade rutan');
       await tp.waitForTimeout(700);
@@ -35220,6 +35226,13 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (over(ark, bar)) throw new Error(`landsarket ligger över Följ-kortet (arket ${Math.round(ark.t)}–${Math.round(ark.b)}, kortet ${Math.round(bar.t)}–${Math.round(bar.b)})`);
       // Första tryck/tangent tar bort startbilden; då visas figurnoten under årtalet om en figur syns
       await tp.mouse.click(Math.round(vp.width / 2), 200);
+      // På telefon står figurnoten i figurens kort i stället för under årtalet (#5554)
+      if (vp.width <= 760) {
+        await tp.waitForTimeout(2000);
+        if (await tp.locator('.prova-figur-stilla').isVisible()) throw new Error('figurnoten står kvar under årtalet på telefon');
+        if (errs.length) throw new Error(errs.join(' | '));
+        return 'arket ovanför Följ-kortet, ingen figurnot på telefon';
+      }
       await tp.waitForFunction(() => { const n = document.querySelector('.prova-figur-info:not([hidden])'); return n && n.getClientRects().length; }, null, { timeout: T.step }).catch(() => null);
       await tp.waitForTimeout(800);
       const not = await box('.prova-figur-info:not([hidden])');
@@ -35457,9 +35470,14 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
             fel = await skar(tp, AMNE);
             if (fel.length) throw new Error(`${matt}, ämnet spelas, steg ${steg}: ${fel.join('; ')}`);
           }
-          // Kortet stängt: ämnesraden är tillbaka
+          // Kortet stängt: medan det spelas står Följ-raden kvar och ämnesraden viker (#5554); efter Lämna Följ är ämnesraden tillbaka
           await tp.locator('#detail .detail-close').tap();
+          await tp.locator('#amnen-spela .amnen-spela-lamna').waitFor({ state: 'visible', timeout: T.step });
+          if (await tp.locator('#amne-knapp').isVisible()) throw new Error(`${matt}: ämnesraden står kvar medan ämnet spelas`);
+          await tp.locator('#amnen-spela .amnen-spela-lamna').tap();
           await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
+          fel = await skar(tp, AMNE);
+          if (fel.length) throw new Error(`${matt}, efter Lämna Följ: ${fel.join('; ')}`);
           if (errs.length) throw new Error(errs.join(' | '));
           out.push(`${matt}: Spela ämnet fritt, 3 steg`);
         } finally { await tctx.close(); }
@@ -35492,15 +35510,16 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
           await tp.waitForTimeout(1500);
           let fel = height >= 800 ? await skar(tp, MEDALJ) : []; // på den korta skärmen ryms inte provlägesraden och ett halvt kort samtidigt (#5507, väntar på beslut)
           if (fel.length) throw new Error(`${matt}, provläge och ämne: ${fel.join('; ')}`);
-          // Ett halvt utfällt kort lyfter ämnesraden, och då viker medaljerna. Med kortet ihopfällt ryms de på den höga skärmen och ska synas, fria från raderna.
+          // Ett halvt utfällt kort lyfter ämnesraden, och då viker medaljerna. Med kortet ihopfällt i ämnesläget ska de inte heller ligga kvar över klotet
+          // före start: telefonen har högst fyra lager (#5554, beslut 2026-12-30, ersätter kravet från #5507 att de skulle synas här).
           await tp.evaluate(() => { if (!document.getElementById('funfact').classList.contains('ff-s-closed')) document.getElementById('ff-min').click(); });
           await tp.waitForTimeout(1500);
           fel = await skar(tp, MEDALJ);
           if (fel.length) throw new Error(`${matt}, provläge och ämne utan kort: ${fel.join('; ')}`);
           const medaljer = await tp.locator('.prova-medalj:visible').count();
-          if (height >= 800 && !medaljer) throw new Error(`${matt}: medaljerna syns inte, fast de ryms under raderna`);
+          if (medaljer) throw new Error(`${matt}: ${medaljer} medaljer ligger kvar över klotet fast kortet är hopfällt (#5554)`);
           if (errs.length) throw new Error(errs.join(' | '));
-          out.push(`${matt}: provlägesraden fri, ${medaljer} medaljer`);
+          out.push(`${matt}: provlägesraden fri, inga medaljer över klotet`);
         } finally { await tctx.close(); }
       }
     }

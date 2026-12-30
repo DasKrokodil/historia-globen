@@ -71,13 +71,17 @@ export function createMedaljer(app) {
     lager.classList.remove('prova-trang');
     if (!smal.matches || lager.hidden) return;
     const ruta = id => { const n = $(id); return synlig(n) ? n.getBoundingClientRect() : null; };
-    const overst = ['amnen-spela', 'prova-note'].map(ruta).filter(Boolean);
-    if (!overst.length) return;
-    const top = Math.ceil(Math.max(...overst.map(r => r.bottom)) - lager.getBoundingClientRect().top) + 8;
-    if (top <= parseFloat(getComputedStyle(rad).top)) return;
-    rad.style.top = `${top}px`;
+    const iRaden = !!$('amnen-spela')?.closest('#amne-rad'); // på telefon står Spela i ämnesraden, nedtill (#5554)
+    // Före start i ämnesläget ska ett hopfällt kort inte lämna medaljerna kvar som ett femte lager över klotet (#5554).
+    // En medaljpaus i uppspelningen fäller ihop kortet själv (autoClosed) och visar dem som förut.
+    if (iRaden && !ff.autoClosed && $('funfact').classList.contains('ff-s-closed')) { lager.classList.add('prova-trang'); return; }
+    const overst = ['amnen-spela', 'prova-note'].filter(id => !(iRaden && id === 'amnen-spela')).map(ruta).filter(Boolean);
+    if (!overst.length && !iRaden) return;
+    const top = overst.length ? Math.ceil(Math.max(...overst.map(r => r.bottom)) - lager.getBoundingClientRect().top) + 8 : 0;
+    if (top > parseFloat(getComputedStyle(rad).top)) rad.style.top = `${top}px`;
+    else if (!iRaden) return;
     const botten = Math.max(0, ...visade.map(v => v.knapp.getBoundingClientRect().bottom));
-    const golv = ['amne-knapp', 'funfact', 'ff-tab'].map(ruta).filter(Boolean).map(r => r.top);
+    const golv = ['amne-knapp', 'funfact', 'ff-tab', ...(iRaden ? ['amnen-spela'] : [])].map(ruta).filter(Boolean).map(r => r.top);
     if (botten + 8 > Math.min(...golv)) lager.classList.add('prova-trang');
   }
   let mats = 0;
