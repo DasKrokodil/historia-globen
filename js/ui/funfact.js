@@ -137,7 +137,10 @@ export class FunFacts {
     if (typeof ResizeObserver === 'function') new ResizeObserver(() => this._syncScrollCue()).observe(this.root);
     // Klippet vid hel rad (#4342) räknas om när fönstret ändras och när typsnitten har kommit (raderna flyttas då)
     let fitFrame = 0;
-    addEventListener('resize', () => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(() => { this._fitRows(); this._syncScrollCue(); }); });
+    const refit = () => { cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(() => { this._fitRows(); this._syncScrollCue(); }); };
+    addEventListener('resize', refit);
+    // Texten och knappraden kan få sin slutliga höjd efter första visningen (#5340). Kortets höjd ändrar inte deras, så det blir ingen rundgång.
+    if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(refit); for (const el of this.root.querySelectorAll('.ff-text, .ff-foot')) ro.observe(el); }
     document.fonts?.ready.then(() => { this._fitRows(); this._syncScrollCue(); });
     this.min.addEventListener('click', () => this.setMinimized(true));
     // Kryss uppe till höger (#5350 h): döljer kortet och fliken till nästa besök. Sparas inte, så kortet är tillbaka när sidan öppnas igen.
@@ -564,22 +567,33 @@ export class FunFacts {
    * Kortet klipps vid hel rad (#4342). Rullar kortet och kanten (kortets nederkant, eller den fasta knappraden i halvt läge på mobil)
    * går genom en rad i dubbelspåret, sänks kortets högsta höjd så att kanten hamnar ovanför raden: ingen rad syns halv i första
    * visningen. Kortet rullar som förut. Måttet räknas om när kortet ritas om, när fönstret ändras och när typsnitten har laddats.
+   * Samma sak gäller faktatexten mot den fasta knappraden i halvt läge (#5340): på korta telefoner skar raden sista textraden mitt itu.
    */
   _fitRows() {
     const r = this.root;
     r.style.maxHeight = '';
     if (r.hidden || r.classList.contains('ff-dragging')) return;
     const rows = [...r.querySelectorAll('.ff-ruler .ff-row')];
-    if (!rows.length || r.scrollHeight <= r.clientHeight + 1) return;
+    if (r.scrollHeight <= r.clientHeight + 1) return;
     const saved = r.scrollTop;
     r.scrollTop = 0;
     const box = r.getBoundingClientRect();
     const foot = r.querySelector('.ff-foot');
     const edge = foot && getComputedStyle(foot).position === 'sticky' ? foot.getBoundingClientRect().top : box.top + r.clientTop + r.clientHeight;
-    const cut = rows.findIndex(e => { const b = e.getBoundingClientRect(); return b.top < edge - 0.5 && b.bottom > edge + 0.5; });
-    if (cut >= 0) {
-      // Är det första raden som klipps hamnar kanten ovanför hela dubbelspåret (inte en rad eller en tråd som sticker upp)
-      const top = (cut ? rows[cut] : r.querySelector('.ff-ruler-rows')).getBoundingClientRect().top;
+    const crosses = b => b.top < edge - 0.5 && b.bottom > edge + 0.5;
+    const cut = rows.findIndex(e => crosses(e.getBoundingClientRect()));
+    let top = null;
+    // Är det första raden som klipps hamnar kanten ovanför hela dubbelspåret (inte en rad eller en tråd som sticker upp)
+    if (cut >= 0) top = (cut ? rows[cut] : r.querySelector('.ff-ruler-rows')).getBoundingClientRect().top;
+    else {
+      // Faktatexten: minst en hel rad ska stå kvar, så den första raden tas aldrig bort
+      const range = document.createRange();
+      range.selectNodeContents(r.querySelector('.ff-text'));
+      const lines = [...range.getClientRects()];
+      const line = lines.find(crosses);
+      if (line && line.top > lines[0].top + 1) top = line.top;
+    }
+    if (top !== null) {
       const cs = getComputedStyle(r);
       const extra = cs.boxSizing === 'border-box' ? 0 : r.offsetHeight - parseFloat(cs.height);
       r.style.maxHeight = `${(box.height - (edge - top) - extra).toFixed(2)}px`;
