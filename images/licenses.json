@@ -1071,6 +1071,21 @@
       }
     },
     {
+      "eventId": "apollo-och-daphne-bernini",
+      "eventTitle": "Bernini hugger Apollo och Daphne",
+      "file": "images/events/apollo-och-daphne-bernini.webp",
+      "kind": "historisk",
+      "credit": "Architas / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-apollo-och-daphne-bernini",
+        "title": "Apollo and Daphne (Bernini) – Architas (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Apollo_and_Daphne_(Bernini).jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "arabforbundet-grundas-1945",
       "eventTitle": "Arabförbundet grundas",
       "file": "images/events/arabforbundet-grundas-1945.webp",
@@ -2487,6 +2502,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Edsken._Das_erste_Bessemerwerk_der_Welt_(1858).jpg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "bhutans-forfattning-2008",
+      "eventTitle": "Bhutan får en författning",
+      "file": "images/events/bhutans-forfattning-2008.webp",
+      "kind": "historisk",
+      "credit": "Christopher J. Fynn / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-bhutans-forfattning-2008",
+        "title": "Tashichoedzong-Bhutan-2001 – Christopher J. Fynn (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tashichoedzong-Bhutan-2001.JPG",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -4125,6 +4155,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:People_in_a_canoe,_Botany_Bay,_April_1770.jpg",
         "license": "Public domain",
         "checked": "2026-11-06"
+      }
+    },
+    {
+      "eventId": "cookoarnas-sjalvstyre-1965",
+      "eventTitle": "Cooköarna får självstyre och en författning",
+      "file": "images/events/cookoarnas-sjalvstyre-1965.webp",
+      "kind": "historisk",
+      "credit": "Mr Bullitt / Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-bild-cookoarnas-sjalvstyre-1965",
+        "title": "Parliament of the Cook Islands - 2006 – Mr Bullitt (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Parliament_of_the_Cook_Islands_-_2006.JPG",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -6351,6 +6396,21 @@
       }
     },
     {
+      "eventId": "forsta-serbiska-upproret-1804",
+      "eventTitle": "Serberna reser sig mot osmanska herrar",
+      "file": "images/events/forsta-serbiska-upproret-1804.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-forsta-serbiska-upproret-1804",
+        "title": "Rebel Assembly (Loma, Veljko, Luka, Stanoje, Karađorđe, Jakov, Matija, Milenko, Vasa) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Rebel_Assembly_(Loma,_Veljko,_Luka,_Stanoje,_Kara%C4%91or%C4%91e,_Jakov,_Matija,_Milenko,_Vasa).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "forsta-slaget-vid-bull-run",
       "eventTitle": "Första slaget vid Bull Run",
       "file": "images/events/forsta-slaget-vid-bull-run.webp",
@@ -6933,6 +6993,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Gabarnmang_Cave_-_1.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-09"
+      }
+    },
+    {
+      "eventId": "gaboreformerna-1894",
+      "eventTitle": "Korea avskaffar slaveri och ståndssamhälle",
+      "file": "images/events/gaboreformerna-1894.webp",
+      "kind": "historisk",
+      "credit": "Nuyos / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gaboreformerna-1894",
+        "title": "Gungukgimucheo joseokjin – Nuyos (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gungukgimucheo_joseokjin.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -8049,6 +8124,21 @@
       }
     },
     {
+      "eventId": "halleys-komet-over-england-1066",
+      "eventTitle": "Halleys komet syns över England",
+      "file": "images/events/halleys-komet-over-england-1066.webp",
+      "kind": "historisk",
+      "credit": "Myrabella / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-halleys-komet-over-england-1066",
+        "title": "Bayeux Tapestry scene32 Halley comet – Myrabella (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene32_Halley_comet.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "halleys-solformorkelse-1715",
       "eventTitle": "Halley ser sin förutsagda solförmörkelse i London",
       "file": "images/events/halleys-solformorkelse-1715.webp",
@@ -8940,6 +9030,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:La_Muqaddima_d%27Ibn_Khaldoun.jpg",
         "license": "CC BY 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "icke-spridningsavtalet-1968",
+      "eventTitle": "Avtalet mot spridning av kärnvapen",
+      "file": "images/events/icke-spridningsavtalet-1968.webp",
+      "kind": "historisk",
+      "credit": "Marc Baronnet / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-icke-spridningsavtalet-1968",
+        "title": "1968 TNP NPT – Marc Baronnet (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1968_TNP_NPT.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -11715,6 +11820,21 @@
       }
     },
     {
+      "eventId": "kungsfreden-387-fkr",
+      "eventTitle": "Persiens kung dikterar fred för grekerna",
+      "file": "images/events/kungsfreden-387-fkr.webp",
+      "kind": "historisk",
+      "credit": "Bruce Allardice / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "source": {
+        "id": "commons-bild-kungsfreden-387-fkr",
+        "title": "Artaxerxes II relief detail – Bruce Allardice (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Artaxerxes_II_relief_detail.jpg",
+        "license": "CC BY-SA 2.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "kuntur-wasi",
       "eventTitle": "Tempelplatsen Kuntur Wasi byggs",
       "file": "images/events/kuntur-wasi.webp",
@@ -12954,6 +13074,21 @@
       }
     },
     {
+      "eventId": "magnus-erikssons-landslag-1350",
+      "eventTitle": "Sverige får en gemensam landslag",
+      "file": "images/events/magnus-erikssons-landslag-1350.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-magnus-erikssons-landslag-1350",
+        "title": "Magnus Erikssons landslag (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Magnus_Erikssons_landslag.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "maimonides-skriver-more-nebuchim",
       "eventTitle": "Maimonides skriver Moré nebuchim i Fustat",
       "file": "images/events/maimonides-skriver-more-nebuchim.webp",
@@ -13440,6 +13575,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Cagsawa_Church_Ruins_Daraga_Albay.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "medusas-flotte-1819",
+      "eventTitle": "Géricault målar Medusas flotte",
+      "file": "images/events/medusas-flotte-1819.webp",
+      "kind": "historisk",
+      "credit": "Théodore Géricault / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-medusas-flotte-1819",
+        "title": "JEAN LOUIS THÉODORE GÉRICAULT - La Balsa de la Medusa (Museo del Louvre, 1818-19) – Théodore Géricault (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -15660,6 +15810,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:President_gusmao.jpg",
         "license": "Public domain",
         "checked": "2026-12-29"
+      }
+    },
+    {
+      "eventId": "ottawafordraget-1997",
+      "eventTitle": "Ottawafördraget förbjuder personminor",
+      "file": "images/events/ottawafordraget-1997.webp",
+      "kind": "historisk",
+      "credit": "Kilo5 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-ottawafordraget-1997",
+        "title": "Ambassador Dr. Fecadu Gadamu – Kilo5 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ambassador_Dr._Fecadu_Gadamu.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -18612,6 +18777,21 @@
       }
     },
     {
+      "eventId": "primavera-botticelli",
+      "eventTitle": "Botticelli målar Primavera",
+      "file": "images/events/primavera-botticelli.webp",
+      "kind": "historisk",
+      "credit": "Sandro Botticelli / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-primavera-botticelli",
+        "title": "Botticelli-primavera – Sandro Botticelli (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Botticelli-primavera.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "eventId": "prospero-black-arrow",
       "eventTitle": "Prospero, Storbritanniens satellit med egen raket",
       "file": "images/events/prospero-black-arrow.webp",
@@ -19368,6 +19548,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Homotherium_latidens_cub_mummy_fig1.webp",
         "license": "CC BY 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "sachsenspiegel-1220",
+      "eventTitle": "Sachsenspiegel: lagen på folkets språk",
+      "file": "images/events/sachsenspiegel-1220.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-sachsenspiegel-1220",
+        "title": "Sachsenspiegel die wahl des deutschen Königs (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Sachsenspiegel_die_wahl_des_deutschen_K%C3%B6nigs.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
       }
     },
     {
@@ -25005,6 +25200,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:The_Third_battle_of_Panipat_13_January_1761.jpg",
         "license": "Public domain",
         "checked": "2026-10-30"
+      }
+    },
+    {
+      "eventId": "trekammarparlamentet-i-sydafrika-1984",
+      "eventTitle": "Sydafrika får ett parlament delat efter ras",
+      "file": "images/events/trekammarparlamentet-i-sydafrika-1984.webp",
+      "kind": "historisk",
+      "credit": "PhilippN / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-trekammarparlamentet-i-sydafrika-1984",
+        "title": "Houses of Parliament (Cape Town) – PhilippN (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Houses_of_Parliament_(Cape_Town).jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-30"
       }
     },
     {
