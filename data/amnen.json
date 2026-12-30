@@ -125,6 +125,11 @@
           "id": "yoruba",
           "namn": { "sv": "Yorubas mytologi", "en": "Yoruba mythology", "de": "Mythologie der Yoruba", "es": "Mitología yoruba", "fr": "Mythologie yoruba" },
           "tur": "shango-oya-och-osun"
+        },
+        {
+          "id": "romersk",
+          "namn": { "sv": "Romersk mytologi", "en": "Roman mythology", "de": "Römische Mythologie", "es": "Mitología romana", "fr": "Mythologie romaine" },
+          "tur": "aeneas-romulus-och-remus"
         }
       ]
     },
