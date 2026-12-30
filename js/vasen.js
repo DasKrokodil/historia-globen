@@ -22,8 +22,11 @@ export async function createVasen(app) {
   const poster = beings.filter(b => vasen[b.figure]).map(b => ({ b, normal: latLonToVec3(b.lat, b.lon).normalize(), mesh: null }));
   const grupp = new THREE.Group();
   globe.group.add(grupp);
+  // Två rader i Lager (#5140, #5485): folktron (vasen) och gudarna och hjältarna (mytologi, group "myt"). Listan går att öppna när någon av dem är på.
   let knapp = null;
-  const val = omradeVal(app, 'vasen', pa => { if (knapp) knapp.hidden = !pa; globe.invalidate(); }); // raden i Lager (#5140)
+  const synk = () => { if (knapp) knapp.hidden = !(folk.pa() || myter.pa()); globe.invalidate(); };
+  const folk = omradeVal(app, 'vasen', synk), myter = omradeVal(app, 'mytologi', synk);
+  const omradet = b => (b.group === 'myt' ? myter : folk);
 
   /** Bygger en figur i små steg, så att kartan inte hackar. steg: nätets täthet, utan värde den fina. Ger null när lever() säger nej. */
   async function bygg(form, steg = null, lever = () => true) {
@@ -55,7 +58,7 @@ export async function createVasen(app) {
     const px = 2 * tan * Math.max(0.3, z - R) / h, bredd = px * Math.max(MINST, Math.min(STORST, ANDEL * R * h / (2 * tan * z))), tagna = [];
     for (const p of vald ? [vald, ...poster.filter(o => o !== vald)] : poster) {
       if (!p.mesh) continue;
-      p.mesh.visible = p.skugga.visible = val.pa() && globe.markerGroup.visible && !globe.regionOpen && globe.project(p.normal.clone().multiplyScalar(MARK)).facing > 0.08;
+      p.mesh.visible = p.skugga.visible = omradet(p.b).pa() && globe.markerGroup.visible && !globe.regionOpen && globe.project(p.normal.clone().multiplyScalar(MARK)).facing > 0.08;
       if (!p.mesh.visible) continue;
       // Skulle två täcka varandra flyttas den senare i listan en kort väg, så att den blir kvar i sitt land. Finns ingen plats visas den när man zoomar in
       p.plats = p.normal.clone().multiplyScalar(MARK); p.bredd = bredd / px;
@@ -149,7 +152,7 @@ export async function createVasen(app) {
       ${kallor(b)}
       ${granskad(b)}<button type="button" data-glob>${esc(u('show'))}</button></article>`);
     dialog.querySelector('[data-alla]').addEventListener('click', lista);
-    dialog.querySelector('[data-glob]').addEventListener('click', () => { dialog.close(); vald = poster.find(p => p.b.id === b.id); globe.flyTo(b.lat, b.lon, app.layers.calm ? 1 : 900, { force: true }); });
+    dialog.querySelector('[data-glob]').addEventListener('click', () => { dialog.close(); omradet(b).satt(true); vald = poster.find(p => p.b.id === b.id); globe.flyTo(b.lat, b.lon, app.layers.calm ? 1 : 900, { force: true }); });
     dialog.querySelector('h3').focus({ preventScroll: true });
     const ram = dialog.querySelector('[data-bild]');
     bild(b.figure, () => oppet === b.id).then(url => { if (url && ram.isConnected) ram.append(Object.assign(new Image(), { src: url, alt: ui('prova.vasen.alt', { name: t(b.name) }) })); })
@@ -164,7 +167,7 @@ export async function createVasen(app) {
   app.focusMenu.onPick = key => (key.startsWith('vasen:') ? kort(poster.find(p => `vasen:${p.b.id}` === key)) : valj(key));
   app.surfaces.register('prova-vasen', 'dialog', () => dialog.close(), { isOpen: () => dialog.open, modal: true });
   knapp = Object.assign(document.createElement('button'), { type: 'button', className: 'link-btn prova-off', textContent: u('open'), onclick: lista });
-  knapp.hidden = !val.pa();
+  knapp.hidden = !(folk.pa() || myter.pa());
   provaRad()?.append(knapp);
   globe.invalidate();
   return { lista, kort: id => kort(poster.find(p => p.b.id === id)) };

@@ -234,9 +234,29 @@ export async function createAmnenArk(app) {
     }
   }
 
+  // Mytologierna (#5485, beslut 2026-12-30): underämnet Mytologier under det ämne data/amnen.json listar dem i (fältet mytologier: namn och tur), en rad per mytologi.
+  // Spela startar turen som turmenyn gör. Fler mytologier är bara nya rader i datan.
+  for (const a of amnen) {
+    const myter = (a.mytologier ?? []).filter(m => turPost.has(m.tur));
+    const under = myter.length ? sakraUnder(a.id) : null;
+    if (!under) continue;
+    const grupp = el('div', 'amne-grupp'); grupp.dataset.art = 'mytologi';
+    const lista = el('ul', 'amne-under-lista amne-mytologier');
+    grupp.append(el('p', 'amne-grupp-rubrik', `${ui('amne.mythologies')} (${myter.length})`), lista);
+    for (const m of myter) {
+      const li = el('li', 'amne-mytologi');
+      const txt = el('span', 'amne-mytologi-txt'); txt.append(el('span', 'amne-mytologi-namn', namnAv(m)), el('span', 'amne-mytologi-tur', t(turPost.get(m.tur).title)));
+      const spela = el('button', 'amne-religion-spela amne-mytologi-spela', ui('amne.religionPlay')); spela.type = 'button';
+      spela.dataset.tur = m.tur; spela.setAttribute('aria-label', ui('amne.religionPlayName', { name: namnAv(m) }));
+      li.append(txt, spela); lista.append(li);
+    }
+    under.append(grupp); // efter religionerna; temana läggs till senare och hamnar sist
+  }
+
   // Ämnets områden (#4572, DasKrokodil 2026-12-28 "Gör som rekommenderat"): det valda ämnet tänder sitt område i Lager, utan att spara valet, och släpper det när ämnet byts.
-  // Animationerna hör till sina händelser och följer redan ämnets kategorier; figurerna likaså. Väsen, musik och relief är av vid start och tänds här (Väsen och Musik hör till Kultur och arkitektur, Religion tänder inget område, #5237).
-  const AMNE_OMRADEN = { ideer: ['vasen', 'musik'], jorden: ['relief'] };
+  // Animationerna hör till sina händelser och följer redan ämnets kategorier; figurerna likaså. Väsen, mytologi, musik och relief är av vid start och tänds här
+  // (Väsen ur folktro och Musik hör till Kultur och arkitektur, #5237; Mytologi, gudarna i väsenlistan, hör till Religion, #5485).
+  const AMNE_OMRADEN = { tro: ['mytologi'], ideer: ['vasen', 'musik'], jorden: ['relief'] };
   const tvingade = new Map(); // område → värdet före ämnet
   let senastAmne = null;
   const omraden = () => {
@@ -349,7 +369,7 @@ export async function createAmnenArk(app) {
     stangArk();
   };
   lista.addEventListener('click', e => {
-    const tur = e.target.closest('.amne-tur');
+    const tur = e.target.closest('.amne-tur, .amne-mytologi-spela');
     if (tur) { stangArk(); app.tour?.open(tur.dataset.tur, knapp); return; }
     const tema = e.target.closest('.amne-tema');
     if (tema) { stangArk(); app.startFocus?.(`theme:${tema.dataset.tema}`); return; }

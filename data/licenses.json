@@ -3561,6 +3561,7 @@
         "wp-baekje",
         "wp-bafut",
         "wp-bagan",
+        "wp-bagel",
         "wp-baghdad",
         "wp-baghdad-governorate",
         "wp-bago-myanmar",
@@ -4016,6 +4017,7 @@
         "wp-caculo-cabaca",
         "wp-cadiz",
         "wp-caelius-aurelianus",
+        "wp-caesar-salad",
         "wp-caesarean-section",
         "wp-caesars-comet",
         "wp-cagsawa-ruins",
@@ -4473,6 +4475,7 @@
         "wp-cotonou",
         "wp-council-of-clermont",
         "wp-county-dublin",
+        "wp-couscous",
         "wp-covid-19-pandemic",
         "wp-coxcatlan-cave",
         "wp-cradle-of-civilization",
@@ -4716,6 +4719,7 @@
         "wp-dorestad",
         "wp-doria-shafik",
         "wp-dorset-culture",
+        "wp-dosa",
         "wp-douroula",
         "wp-dr-congo",
         "wp-draining-mesopotamian-marshes",
@@ -5096,6 +5100,8 @@
         "wp-federation-of-australia",
         "wp-fedons-rebellion",
         "wp-fefan",
+        "wp-feijoada",
+        "wp-feijoada-brazil",
         "wp-fela-kuti",
         "wp-fermilab",
         "wp-fertile-crescent",
@@ -5407,6 +5413,7 @@
         "wp-gadebusch",
         "wp-gadjah-mada-university",
         "wp-gaelic-athletic-association",
+        "wp-gaeta",
         "wp-gafsa",
         "wp-gagaku",
         "wp-gahadavala-dynasty",
@@ -6193,6 +6200,7 @@
         "wp-icrc",
         "wp-ictr",
         "wp-idle-no-more",
+        "wp-idli",
         "wp-idrisid-dynasty",
         "wp-ifa",
         "wp-ife",
@@ -6624,6 +6632,7 @@
         "wp-kerma-culture",
         "wp-kernave",
         "wp-ket-language",
+        "wp-ketchup",
         "wp-ketikoti",
         "wp-ketou",
         "wp-keumalahayati",
@@ -6902,6 +6911,7 @@
         "wp-lahore-resolution",
         "wp-lahuradewa",
         "wp-laika",
+        "wp-lajia",
         "wp-lake-agassiz",
         "wp-lake-chad",
         "wp-lake-chichancanab",
@@ -7800,6 +7810,7 @@
         "wp-nin-croatia",
         "wp-nineteenth-amendment",
         "wp-ninety-five-theses",
+        "wp-ninkasi",
         "wp-nintendo",
         "wp-nippur",
         "wp-nisse-folklore",
@@ -7899,6 +7910,7 @@
         "wp-obelisk-of-axum",
         "wp-oberallgau-1949",
         "wp-oberwart",
+        "wp-obwarzanek-krakowski",
         "wp-oc-eo",
         "wp-occupation-of-alcatraz",
         "wp-occupation-of-baltic-states",
@@ -7930,6 +7942,7 @@
         "wp-ol-chiki-script",
         "wp-olaf-ii-of-norway",
         "wp-olasana-island",
+        "wp-old-babylonian-empire",
         "wp-old-bazaar-skopje",
         "wp-old-chinese",
         "wp-old-copper-complex",
@@ -8151,6 +8164,7 @@
         "wp-patzcuaro",
         "wp-paul-gauguin",
         "wp-pavilion-of-prince-teng",
+        "wp-pavlova-dessert",
         "wp-paynes-creek",
         "wp-pazyryk-burials",
         "wp-peace-of-antalcidas",
@@ -8239,6 +8253,8 @@
         "wp-piton-de-la-fournaise",
         "wp-pittsburgh",
         "wp-piye",
+        "wp-pizza",
+        "wp-pl-bajgiel",
         "wp-plague-of-cyprian",
         "wp-plague-of-justinian",
         "wp-plain-of-jars",
@@ -8471,6 +8487,7 @@
         "wp-raoul-island",
         "wp-raoul-wallenberg",
         "wp-rapa-nui-language",
+        "wp-raqefet-cave",
         "wp-raroia",
         "wp-rarotonga",
         "wp-rashidun-caliphate",
@@ -8487,6 +8504,7 @@
         "wp-real-tennis",
         "wp-rebellion-tupac-amaru-ii",
         "wp-recherche-bay",
+        "wp-recife",
         "wp-red-cliffs",
         "wp-red-rock-pass-idaho",
         "wp-red-turban-rebellions",
@@ -9298,6 +9316,7 @@
         "wp-susa",
         "wp-susan-karike",
         "wp-susan-la-flesche-picotte",
+        "wp-sushi",
         "wp-sushruta-samhita",
         "wp-suva",
         "wp-sv-1869",
@@ -10538,6 +10557,7 @@
         "wp-yokohama-country-athletic-club",
         "wp-yom-kippur-war",
         "wp-york",
+        "wp-yoro-code",
         "wp-yosano-akiko",
         "wp-young-turk-revolution",
         "wp-younger-dryas",
@@ -16067,6 +16087,12 @@
       ]
     },
     {
+      "license": "© AP (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "csmonitor-caesar-salad-2024"
+      ]
+    },
+    {
       "license": "© ASSA (bara länkad källa för plats, ingen text kopierad)",
       "sourceIds": [
         "assa-lacaille-teleskop"
@@ -16155,6 +16181,12 @@
       ]
     },
     {
+      "license": "© ETCSL, University of Oxford (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "etcsl-ninkasi"
+      ]
+    },
+    {
       "license": "© ETCSL, University of Oxford; bara länkad, en rad ur ett fritt verk citerad",
       "sourceIds": [
         "etcsl-inana-b"
@@ -16163,7 +16195,8 @@
     {
       "license": "© Elsevier (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "dinapoli-2020-rapa-nui"
+        "dinapoli-2020-rapa-nui",
+        "liu-2018-raqefet"
       ]
     },
     {
@@ -16182,6 +16215,12 @@
         "iranica-elamite-language",
         "iranica-golbadan-begom",
         "iranica-nader-shah"
+      ]
+    },
+    {
+      "license": "© Encyclopedia.com (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "encyclopedia-com-couscous"
       ]
     },
     {
@@ -16207,6 +16246,12 @@
       "sourceIds": [
         "fondation-napoleon-taille",
         "napoleon-org-paix-amiens"
+      ]
+    },
+    {
+      "license": "© Fordham University och rättighetshavarna (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "fordham-ibn-battuta-gibb"
       ]
     },
     {
@@ -16261,9 +16306,21 @@
       ]
     },
     {
+      "license": "© History (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "history-com-ketchup"
+      ]
+    },
+    {
       "license": "© History Hit (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "historyhit-sheffield-fc-1857"
+      ]
+    },
+    {
+      "license": "© História & Perspectivas (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "hep-2018-feijoada"
       ]
     },
     {
@@ -16500,6 +16557,14 @@
       ]
     },
     {
+      "license": "© National Geographic (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "natgeo-caesar-salad",
+        "natgeo-ketchup",
+        "natgeo-pavlova"
+      ]
+    },
+    {
       "license": "© Nationalmuseet (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "natmus-nordic-religion-today",
@@ -16538,6 +16603,12 @@
         "nobel-maathai-bio",
         "nobel-medicin-2012-press",
         "nobel-yukawa-bio"
+      ]
+    },
+    {
+      "license": "© PAP och Muzeum Historii Polski (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "dzieje-pizza-gaeta"
       ]
     },
     {
@@ -16580,7 +16651,14 @@
     {
       "license": "© RNZ (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "rnz-pacific-games-2015"
+        "rnz-pacific-games-2015",
+        "rnz-pavlova"
+      ]
+    },
+    {
+      "license": "© Recognizably Jewish (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "recognizably-jewish-bagels"
       ]
     },
     {
@@ -16681,7 +16759,9 @@
     {
       "license": "© Springer Nature (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "ioannidis-2021-polynesien"
+        "ioannidis-2021-polynesien",
+        "lu-2005-nudlar-lajia",
+        "lu-2014-nudlar-lajia"
       ]
     },
     {
@@ -16904,6 +16984,12 @@
       "license": "© The Conversation (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "conversation-hiri-2019"
+      ]
+    },
+    {
+      "license": "© The Spinoff (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "spinoff-pavlova-2026"
       ]
     },
     {
