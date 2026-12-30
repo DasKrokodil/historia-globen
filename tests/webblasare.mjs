@@ -27399,6 +27399,29 @@ async function run(browser, vp) {
     }
     return 'ARIA-snapshots på fem språk: rubriker, årtal en gång, expanderat läge, tyst kort under intervallet och rätt platsnamn utan dubbelt felbesked';
   });
+  // #5236: rutan för årshoppet och för tidsintervallet står kvar där den öppnades, också direkt efter laddning när noterna i sidhuvudet
+  // kommer sent
+  await check('rutorna för år och intervall står stilla när de öppnats direkt efter laddning (#5236)', async () => {
+    const hp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        await hp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await hp.route(u => isFont(u.href), r => r.abort());
+      }
+      await hp.goto(`${BASE}?ny=93#y=1400`);
+      await hp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const tops = sel => hp.evaluate(q => new Promise(res => {
+        const seen = new Set(), t0 = performance.now();
+        (function f() { seen.add(Math.round(document.querySelector(q).getBoundingClientRect().top)); if (performance.now() - t0 < 3000) requestAnimationFrame(f); else res([...seen]); })();
+      }), sel);
+      await hp.click('#year-jump');
+      const jump = await tops('#jump-pop');
+      await hp.click('#range-open');
+      const range = await tops('#range-pop');
+      if (jump.length !== 1 || range.length !== 1) throw new Error(`rutorna flyttade sig: år ${jump.join(' → ')}, intervall ${range.join(' → ')}`);
+      return `år ${jump[0]} px och intervall ${range[0]} px i tre sekunder`;
+    } finally { await hp.close(); }
+  });
   // #965: epokknapparna i intervallformuläret (#845 del 3): ett klick väljer intervallet, adressen och Bakåt följer med,
   // knapparna går att nå med tangentbordet, rymmer sig i bredden, och stoppas under en tur (samma spärr som formuläret).
   await check('epokknapparna i intervallformuläret väljer ett intervall med ett klick (#965)', async () => {
