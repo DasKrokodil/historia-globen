@@ -9440,9 +9440,35 @@ async function run(browser, vp) {
         if (knapp < 44) throw new Error(`Fortsätt i pausraden har min-height ${knapp} px i smal skärm`);
       } finally { await tctx.close(); }
     }
+      // Fortsätt är 44 px även på liggande telefon
+    {
+      const { tp, tctx } = await touchPage({ width: 800, height: 380 });
+      try {
+        await tp.goto(`${BASE}?ny=5283-liggande`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        const h = await tp.evaluate(() => parseFloat(getComputedStyle(document.getElementById('pause-go')).minHeight) || 0);
+        if (h < 44) throw new Error(`Fortsätt i pausraden har min-height ${h} px i liggande telefon`);
+      } finally { await tctx.close(); }
+    }
+    // Tillbaka ur ett följt rike stänger kortet som visar det gamla året
+    {
+      const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 });
+      try {
+        await tp.goto(`${BASE}?ny=5283-tillbaka&lang=sv`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await oppnaSok(tp);
+        await tp.fill('#focus-menu .focus-search', 'Romerska');
+        await tp.locator('#focus-menu [data-key="empire:romarriket"]').first().click();
+        await tp.locator('#focus-moved-back').waitFor({ state: 'visible', timeout: T.step });
+        await tp.locator('#detail').waitFor({ state: 'visible', timeout: T.step });
+        await tp.click('#focus-moved-back');
+        await tp.locator('#detail').waitFor({ state: 'hidden', timeout: T.step });
+        if (errs.length) throw new Error(errs.join('; '));
+      } finally { await tctx.close(); }
+    }
   });
 
-  await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#1712)', async () => {
+await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#1712)', async () => {
     const actions = [
       ['#btn-intro', '#intro'], ['#btn-help', '#help'], ['#btn-sources', '#sources-dialog'], ['#btn-quote', '#quote'], ['#btn-teacher', '#teacher'],
       ['#btn-settings', '#settings'], ['#btn-share', null], ['#btn-feedback', '#feedback'], ['#btn-support', 'popup'],
@@ -22824,6 +22850,29 @@ async function run(browser, vp) {
     return 'delade områden: fyllt ända fram, ingen stroke längs sömmen i riken och religioner; över linjen utan delning: båda kanterna, inget band';
   });
 
+  // #5236: rutan för årshoppet och för tidsintervallet står kvar där den öppnades, också direkt efter laddning när noterna i sidhuvudet
+  // kommer sent
+  await check('rutorna för år och intervall står stilla när de öppnats direkt efter laddning (#5236)', async () => {
+    const hp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        await hp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await hp.route(u => isFont(u.href), r => r.abort());
+      }
+      await hp.goto(`${BASE}?ny=93#y=1400`);
+      await hp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const tops = sel => hp.evaluate(q => new Promise(res => {
+        const seen = new Set(), t0 = performance.now();
+        (function f() { seen.add(Math.round(document.querySelector(q).getBoundingClientRect().top)); if (performance.now() - t0 < 3000) requestAnimationFrame(f); else res([...seen]); })();
+      }), sel);
+      await hp.click('#year-jump');
+      const jump = await tops('#jump-pop');
+      await hp.click('#range-open');
+      const range = await tops('#range-pop');
+      if (jump.length !== 1 || range.length !== 1) throw new Error(`rutorna flyttade sig: år ${jump.join(' → ')}, intervall ${range.join(' → ')}`);
+      return `år ${jump[0]} px och intervall ${range[0]} px i tre sekunder`;
+    } finally { await hp.close(); }
+  });
   // #1268: platsernas gränser delas vid datumlinjen i datan (tools/platser_gransar.py), och platslagret lägger delringarna punkt
   // för punkt. En konstruerad plats över 180° (som Ryssland eller Fiji) ritas med platslagrets egen bana på en riktig canvas:
   // fylld vid båda kanterna, tom i mitten (ett streck tvärs över kartan skulle ge fylld bild vid 0°).
@@ -25815,6 +25864,26 @@ async function run(browser, vp) {
     }
   });
 
+  // #5342: raden med århundradet ligger ofta över land; den står på en natt-platta (minst 0,75 täckning), och en tom rad har ingen
+  await check('raden med århundradet står på en natt-platta så att den syns mot land (#5342)', async () => {
+    const np = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        await np.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await np.route(u => isFont(u.href), r => r.abort());
+      }
+      await np.goto(`${BASE}?ny=95&lang=sv`);
+      await np.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      await np.waitForFunction(() => document.getElementById('year-segment').textContent.trim(), null, { timeout: T.step });
+      const alfa = () => np.evaluate(() => {
+        const m = getComputedStyle(document.getElementById('year-segment')).backgroundColor.match(/[\d.]+/g).map(Number);
+        return m.length > 3 ? m[3] : 0;
+      });
+      const a = await alfa();
+      if (a < 0.75) throw new Error(`plattans täckning är ${a}`);
+      return `täckning ${a}`;
+    } finally { await np.close(); }
+  });
   // #3416 (beslut 8 i #3394): Vad betyder symbolerna? sist i Lager. Texterna ska vara samma som i språkfilerna, och bara det koden och dokumenten styrker
   await check('Lager: Vad betyder symbolerna? förklarar medaljen, klungan, religionens kors och statens symbol (#3416)', async () => {
     const legendKeys = ['legend.symbols.medal', 'legend.symbols.major', 'legend.symbols.arc', 'legend.symbols.cluster', 'legend.symbols.faded', 'legend.symbols.religion', 'legend.symbols.state', 'legend.symbols.person'];
@@ -27398,6 +27467,40 @@ async function run(browser, vp) {
       } finally { await pp.close(); }
     }
     return 'ARIA-snapshots på fem språk: rubriker, årtal en gång, expanderat läge, tyst kort under intervallet och rätt platsnamn utan dubbelt felbesked';
+  });
+  // #4930: arket som fällts ner i smal bredd är ett mobilläge. Tillbaka på bred skärm ska Visste du?-kortets händelser få sina markörer igen
+  await check('Visste du?-kortets markörer kommer tillbaka när fönstret blir brett igen (#4930)', async () => {
+    const bp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        await bp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await bp.route(u => isFont(u.href), r => r.abort());
+      }
+      await bp.route('**/js/layers/events.js*', async r => {
+        const svar = await r.fetch();
+        await r.fulfill({ response: svar, body: (await svar.text()).replace('constructor(globe, events) {', 'constructor(globe, events) { window.__markorer = this;') });
+      });
+      await bp.setViewportSize({ width: 1280, height: 800 });
+      await bp.goto(`${BASE}?ny=94&lang=sv#y=-2500`);
+      await bp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const stora = () => bp.evaluate(() => window.__markorer.sprites.filter(x => x.visible && x.userData.big).map(x => x.userData.event.id).sort().join());
+      await bp.waitForFunction(() => window.__markorer?.sprites.some(x => x.visible && x.userData.big), null, { timeout: T.step });
+      const fore = await stora();
+      await bp.setViewportSize({ width: 400, height: 800 });
+      // Ett drag i klotet fäller ner arket (#239)
+      await bp.evaluate(() => {
+        const c = document.getElementById('globe-canvas'), ev = (type, x) => c.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: 300, pointerId: 7, bubbles: true }));
+        ev('pointerdown', 100); ev('pointermove', 160); ev('pointerup', 160);
+      });
+      // Ett hopp till samma år ritar om medan arket är nere: då släcks kortets markörer (annars provar kontrollen ingenting)
+      await bp.click('#year-jump');
+      await bp.fill('#jump-input', '2500 f.Kr.');
+      await bp.press('#jump-input', 'Enter');
+      await bp.waitForFunction(() => !window.__markorer.sprites.some(x => x.visible && x.userData.big), null, { timeout: T.step });
+      await bp.setViewportSize({ width: 1280, height: 800 });
+      await bp.waitForFunction(v => window.__markorer.sprites.filter(x => x.visible && x.userData.big).map(x => x.userData.event.id).sort().join() === v, fore, { timeout: T.step });
+      return `markörerna för kortet tillbaka: ${fore}`;
+    } finally { await bp.close(); }
   });
   // #965: epokknapparna i intervallformuläret (#845 del 3): ett klick väljer intervallet, adressen och Bakåt följer med,
   // knapparna går att nå med tangentbordet, rymmer sig i bredden, och stoppas under en tur (samma spärr som formuläret).
@@ -35645,10 +35748,10 @@ async function run(browser, vp) {
     return out.join('; ');
   });
 
-  await check('Visste du?-kortets fot (#5340): statusmärket har bredd, "Nästa Visste du?" ryms i kortet, foten täcker inte texten i liggande läge och Välj ett ämne ligger före kortet i tabbordningen (400 × 800, 800 × 380, 1280 × 800)', async () => {
+  await check('Visste du?-kortets fot (#5340): statusmärket har bredd, "Nästa Visste du?" ryms i kortet, foten täcker inte texten i liggande läge och Välj ett ämne ligger före kortet i tabbordningen (400 × 800, 800 × 380, 1280 × 800) och ingen textrad är halv under foten på korta telefoner', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 × 800, 800 × 380 och 1280 × 800 px)';
     const out = [];
-    for (const [w, h] of [[400, 800], [320, 640], [800, 380], [1280, 800]]) {
+    for (const [w, h] of [[400, 800], [320, 640], [390, 664], [375, 667], [800, 380], [1280, 800]]) {
       const { tp, tctx, errs } = await touchPage({ width: w, height: h });
       try {
         await tp.goto(`${BASE}?prova=amnen&k1=1&lang=sv`, { waitUntil: 'domcontentloaded' });
@@ -35660,12 +35763,17 @@ async function run(browser, vp) {
           const r = s => document.querySelector(s).getBoundingClientRect(), f = document.getElementById('funfact'), fr = f.getBoundingClientRect();
           const rev = r('#ff-review'), sur = r('#ff-surprise'), foot = r('.ff-foot'), txt = r('#ff-text');
           const amne = document.getElementById('amne-knapp');
-          return { revW: rev.width, revH: rev.height, surRight: sur.right, cardRight: fr.right, scrollW: f.scrollWidth, clientW: f.clientWidth,
+          const sticky = getComputedStyle(document.querySelector('.ff-foot')).position === 'sticky';
+          const range = document.createRange();
+          range.selectNodeContents(document.getElementById('ff-text'));
+          const halvRad = sticky && [...range.getClientRects()].some(l => l.top < foot.top - 1 && l.bottom > foot.top + 1);
+          return { halvRad, revW: rev.width, revH: rev.height, surRight: sur.right, cardRight: fr.right, scrollW: f.scrollWidth, clientW: f.clientWidth,
             footTop: foot.top, txtBottom: txt.bottom, txtTop: txt.top, footSticky: getComputedStyle(document.querySelector('.ff-foot')).position === 'sticky',
             amneForeKort: !amne || !!(amne.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING), docW: document.documentElement.scrollWidth };
         });
         if (m.revW < 60 || m.revH > 30) throw new Error(`${w}×${h}: statusmärket är ${Math.round(m.revW)}×${Math.round(m.revH)} px (ska vara en rad och synligt)`);
         if (m.surRight > m.cardRight + 1 || m.scrollW > m.clientW + 1) throw new Error(`${w}×${h}: "Nästa Visste du?" sticker ut ur kortet (höger ${Math.round(m.surRight)} mot ${Math.round(m.cardRight)}, scrollWidth ${m.scrollW} mot ${m.clientW})`);
+        if (m.halvRad) throw new Error(`${w}×${h}: knappraden skär en textrad mitt itu`);
         if (m.docW > w) throw new Error(`${w}×${h}: sidan kan skjutas i sidled`);
         if (h < 500 && m.footSticky && m.footTop < m.txtBottom - 1) throw new Error(`${w}×${h}: foten ligger över faktatexten (fot ${Math.round(m.footTop)}, texten slutar ${Math.round(m.txtBottom)})`);
         if (!m.amneForeKort) throw new Error('Välj ett ämne ligger efter Visste du?-kortet i tabbordningen');

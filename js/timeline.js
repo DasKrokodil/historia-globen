@@ -1155,6 +1155,20 @@ Timeline.prototype.scales = HUMAN_SCALES;
 
 /** "Hoppa till år": tryck på årtalet, skriv ett år (med f.Kr./e.Kr.) eller ett datum (#140, #551).
  *  Raderna i datumresultatet är knappar som stänger årshoppet och öppnar händelsen (`onSelect(id)`, #590). */
+/**
+ * Rutan står kvar där den öppnades (#5236): sidhuvudet kan växa eller krympa efteråt (noter som laddas sent), och rutan ligger under det.
+ * Anropas när rutan just visats; ett storleksbyte räknar om platsen.
+ */
+export function hallPlats(pop) {
+  const satt = () => {
+    if (pop.hidden) return;
+    pop.style.top = '';
+    pop.style.top = `${pop.offsetTop - (parseFloat(getComputedStyle(pop).marginTop) || 0)}px`;
+  };
+  satt();
+  if (!pop.hallerPlats) { pop.hallerPlats = true; window.addEventListener('resize', satt); }
+}
+
 export function setupYearJump(primaryTimeline, { button: primaryButton, pop, input, msg, epochs, events = [], onJump, onSelect, onOpen }) {
   // Rutan kan också öppnas för ett andra årtal (jämförelsen av två tider, #3485): attach(knapp, tid) låter en annan knapp använda
   // samma ruta, och då är det den andra tiden (som har samma gränssnitt som Timeline: year, pause, format, domain, scales, locked …)
@@ -1188,6 +1202,7 @@ export function setupYearJump(primaryTimeline, { button: primaryButton, pop, inp
     setEra(isBCE(Math.floor(timeline.year)) ? 'bce' : 'ce'); input.value = ''; showError(''); clearResult(); // eran följer aktuellt år (#5343)
     pop.hidden = false; button.setAttribute('aria-expanded', 'true');
     onOpen?.();
+    hallPlats(pop);
     input.focus();
   };
   const jump = (y, told = '') => {
