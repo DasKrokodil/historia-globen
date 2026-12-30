@@ -3090,6 +3090,7 @@
         "wp-abbey-of-echternach",
         "wp-abckiria",
         "wp-abd-al-latif-al-baghdadi",
+        "wp-abdera-thrace",
         "wp-abdias-do-nascimento",
         "wp-abel-tasman",
         "wp-abeokuta",
@@ -3294,6 +3295,7 @@
         "wp-anchorage",
         "wp-ancient-carthage",
         "wp-ancient-chinese-coinage",
+        "wp-ancient-elis",
         "wp-ancient-linzi",
         "wp-ancsa",
         "wp-andalusia",
@@ -3376,6 +3378,7 @@
         "wp-aramoho",
         "wp-arawa",
         "wp-arbed",
+        "wp-archaeological-museum-olympia",
         "wp-archaeology-of-igbo-ukwu",
         "wp-archdiocese-of-uppsala",
         "wp-archean",
@@ -3797,6 +3800,7 @@
         "wp-bibi-heybat",
         "wp-bibi-khanym-mosque",
         "wp-bible-translations-into-welsh",
+        "wp-bibliotheca-apollodorus",
         "wp-bidar",
         "wp-bidar-sultanate",
         "wp-bidoup-nui-ba",
@@ -3984,6 +3988,7 @@
         "wp-c-v-raman",
         "wp-cabaret-voltaire",
         "wp-caculo-cabaca",
+        "wp-cadiz",
         "wp-caelius-aurelianus",
         "wp-caesarean-section",
         "wp-caesars-comet",
@@ -4036,6 +4041,7 @@
         "wp-cape-coast-castle",
         "wp-cape-dezhnev",
         "wp-cape-guardafui",
+        "wp-cape-matapan",
         "wp-cape-mesurado",
         "wp-cape-route",
         "wp-cape-spartel",
@@ -4115,6 +4121,7 @@
         "wp-cerro-rico",
         "wp-cerro-sechin",
         "wp-cervantes",
+        "wp-ceryneian-hind",
         "wp-cesar-lattes",
         "wp-cesaria-evora",
         "wp-cetinje",
@@ -4807,6 +4814,7 @@
         "wp-elekana",
         "wp-elephant-bird",
         "wp-eliot-indian-bible",
+        "wp-elis-region",
         "wp-elisa-loncon",
         "wp-elisabeth-paul-edouard-de-rossel",
         "wp-eliza-lucas-pinckney",
@@ -4951,6 +4959,7 @@
         "wp-eritrean-railway",
         "wp-erlitou-culture",
         "wp-ernst-gluck",
+        "wp-erytheia",
         "wp-erzincan-earthquake-1939",
         "wp-es-azul",
         "wp-es-bloque-de-cascajal",
@@ -5795,6 +5804,7 @@
         "wp-hekla",
         "wp-helgo",
         "wp-helicobacter-pylori",
+        "wp-hellenism-modern-religion",
         "wp-helsingborg-1710",
         "wp-helsinki",
         "wp-helsinki-accords",
@@ -5815,6 +5825,8 @@
         "wp-hephthalites",
         "wp-heraklion",
         "wp-heraldry-of-castile",
+        "wp-hercules-1997-film",
+        "wp-hercules-constellation",
         "wp-herero-nama-genocide",
         "wp-herophilos",
         "wp-herrevad-abbey",
@@ -6830,6 +6842,7 @@
         "wp-laacher-see",
         "wp-laas-geel",
         "wp-labotsibeni-mdluli",
+        "wp-labours-of-hercules",
         "wp-lacrosse",
         "wp-lady-of-cao",
         "wp-laetoli",
@@ -6859,6 +6872,7 @@
         "wp-lake-nyos",
         "wp-lake-rotoiti",
         "wp-lake-rotoma",
+        "wp-lake-stymphalia",
         "wp-lake-turkana",
         "wp-lake-victoria",
         "wp-lake-wallace",
@@ -6967,6 +6981,7 @@
         "wp-leon-viejo",
         "wp-leonids",
         "wp-lepenski-vir",
+        "wp-lerna",
         "wp-lesotho",
         "wp-let-them-eat-cake",
         "wp-letters-of-gediminas",
@@ -7480,6 +7495,7 @@
         "wp-mount-churchill",
         "wp-mount-clare-shops",
         "wp-mount-elizabeth-station",
+        "wp-mount-erymanthos",
         "wp-mount-everest",
         "wp-mount-fuji",
         "wp-mount-gambier",
@@ -7669,6 +7685,7 @@
         "wp-nelson-college",
         "wp-nelson-mandela",
         "wp-nelsons-dockyard",
+        "wp-nemea",
         "wp-neo-assyrian-empire",
         "wp-neo-babylonian-empire",
         "wp-neo-inca-state",
@@ -7844,6 +7861,7 @@
         "wp-ode-to-joy",
         "wp-oder-neisse-line",
         "wp-odzala-kokoua-national-park",
+        "wp-oenoe-argolis",
         "wp-ogedei-khan",
         "wp-ogham",
         "wp-oghuz-yabgu-state",
@@ -9641,8 +9659,10 @@
         "wp-temple-of-augustus-and-rome",
         "wp-temple-of-bel",
         "wp-temple-of-heaven",
+        "wp-temple-of-hercules-gaditanus",
         "wp-temple-of-the-feathered-serpent",
         "wp-temple-of-the-tooth",
+        "wp-temple-of-zeus-olympia",
         "wp-templo-mayor",
         "wp-ten-tragic-days",
         "wp-tendaguru-formation",
@@ -9653,6 +9673,7 @@
         "wp-tenskwatawa",
         "wp-teotihuacan",
         "wp-teouma",
+        "wp-terme",
         "wp-terp",
         "wp-terracotta-army",
         "wp-terramare",
@@ -9705,6 +9726,7 @@
         "wp-theater-am-karntnertor",
         "wp-theater-an-der-wien",
         "wp-theatro-municipal-sao-paulo",
+        "wp-themiscyra",
         "wp-theodor-bilharz",
         "wp-theogony",
         "wp-theresienstadt-ghetto",
@@ -9773,6 +9795,7 @@
         "wp-tirana",
         "wp-tirana-railway-station",
         "wp-tiruchirappalli",
+        "wp-tiryns",
         "wp-titanic",
         "wp-titanic-iceberg",
         "wp-titelberg",
@@ -10448,6 +10471,7 @@
         "wp-younger-dryas",
         "wp-youngest-toba-eruption",
         "wp-youth-pledge",
+        "wp-ysee",
         "wp-yuan-dynasty",
         "wp-yue-state",
         "wp-yuelu-academy",
@@ -12445,6 +12469,7 @@
     {
       "license": "Lex, begränsad användning (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "lex-herakles",
         "lex-thorshammer"
       ]
     },
@@ -15708,6 +15733,7 @@
         "snl-estlands-historie",
         "snl-eyjafjallajokull",
         "snl-finlands-historie",
+        "snl-herakles",
         "snl-ingolv-arnesson",
         "snl-islands-historie",
         "snl-islands-samtidshistorie",
@@ -16816,6 +16842,24 @@
       "license": "© The University of the West Indies Seismic Research Centre (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "uwi-src-saint-vincent"
+      ]
+    },
+    {
+      "license": "© Theoi Project; översättningen C. H. Oldfather (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "theoi-diodoros-4"
+      ]
+    },
+    {
+      "license": "© Theoi Project; översättningen J. G. Frazer (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "theoi-apollodoros-2"
+      ]
+    },
+    {
+      "license": "© Theoi Project; översättningen W. H. S. Jones (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "theoi-pausanias-5"
       ]
     },
     {
