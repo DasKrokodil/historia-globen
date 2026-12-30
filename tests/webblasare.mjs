@@ -22850,6 +22850,38 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return 'delade områden: fyllt ända fram, ingen stroke längs sömmen i riken och religioner; över linjen utan delning: båda kanterna, inget band';
   });
 
+  // #4936: kometens närbild har ingen inne, så Stoppa hoppade till slutbilden på en bildruta. Kameran ska glida dit
+  await check('Stoppa under kometens närbild glider kameran till slutbilden (#4936)', async () => {
+    const kp = await context.newPage();
+    try {
+      if (THREE_LOCAL) {
+        await kp.route(THREE_URL, r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(THREE_LOCAL, 'utf8') }));
+        await kp.route(u => isFont(u.href), r => r.abort());
+      }
+      await kp.route('**/js/globe.js*', async r => {
+        const svar = await r.fetch();
+        await r.fulfill({ response: svar, body: (await svar.text()).replace('constructor(canvas, exitTarget = null) {', 'constructor(canvas, exitTarget = null) { window.__klot = this;') });
+      });
+      await kp.goto(`${BASE}?prova=animationer&visa=halleys-komet-over-england-1066&lang=sv`);
+      await kp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+      const zoom = () => kp.evaluate(() => window.__klot.zoom);
+      const fore = await zoom();
+      await kp.getByRole('button', { name: /Spela ögonblick/ }).first().click();
+      // Stoppa trycks i samma bildruta som närbilden är som närmast, annars hinner spelningen själv backa ut
+      await kp.waitForFunction(z => window.__klot.zoom > z * 2, fore, { timeout: T.step, polling: 'raf' });
+      await kp.evaluate(() => {
+        window.__zoomer = [window.__klot.zoom];
+        [...document.querySelectorAll('button')].find(b => b.textContent.trim().startsWith('Stoppa') && b.getClientRects().length).click();
+        (function f() { window.__zoomer.push(window.__klot.zoom); if (window.__zoomer.length < 200) requestAnimationFrame(f); })();
+      });
+      await kp.waitForFunction(() => window.__zoomer.length >= 30, null, { timeout: T.step });
+      const z = await kp.evaluate(() => window.__zoomer);
+      const steg = Math.max(...z.slice(1).map((v, i) => Math.max(v / z[i], z[i] / v)));
+      const [lo, hi] = [Math.min(...z), Math.max(...z)];
+      if (hi < lo * 1.4 || steg > (hi / lo) ** 0.75) throw new Error(`kameran hoppade: zoom ${lo.toFixed(2)}–${hi.toFixed(2)}, största steget ${steg.toFixed(2)} gånger`);
+      return `zoom ${hi.toFixed(2)} till ${lo.toFixed(2)}, största steget ${steg.toFixed(2)} gånger`;
+    } finally { await kp.close(); }
+  });
   // #5236: rutan för årshoppet och för tidsintervallet står kvar där den öppnades, också direkt efter laddning när noterna i sidhuvudet
   // kommer sent
   await check('rutorna för år och intervall står stilla när de öppnats direkt efter laddning (#5236)', async () => {

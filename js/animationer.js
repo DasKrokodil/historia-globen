@@ -442,9 +442,21 @@ export async function createAnimationer(app) {
   const SPOLA = 2;
   const stoppa = () => {
     if (ogonblick.state !== 'playing') return;
-    if (nu && nu.varInne && !lugn() && $('flat-view').hidden && globe.lastUserInput <= nu.start) nu.spola = { ms: ogonblick.progress() * nu.post.duration, t0: performance.now() };
+    const far = nu && !lugn() && $('flat-view').hidden && globe.lastUserInput <= nu.start;
+    if (far && nu.varInne) nu.spola = { ms: ogonblick.progress() * nu.post.duration, t0: performance.now() };
+    // Kometen har ingen inne: kameran glider i stället från där den står till slutbilden
+    else if (far && nu.scen.kamera(ogonblick.progress() * nu.post.duration).glid) nu.glida = { fran: { ...globe.view }, t0: performance.now() };
     ogonblick.finish();
   };
+  const GLID = 700; // ms
+  /** Ett steg i glidningen till slutbilden; kameran släpps om besökaren tar över. */
+  function glid() {
+    const g = nu.glida, del = mjuk(0, GLID, performance.now() - g.t0), { fran, till } = g;
+    if (globe.lastUserInput > nu.start) { nu.glida = null; return; }
+    globe.turnTo(fran.lat + (till.lat - fran.lat) * del, fran.lon + ((till.lon - fran.lon + 540) % 360 - 180) * del);
+    globe.setZoom(fran.zoom * (till.zoom / fran.zoom) ** del, 9);
+    if (del >= 1) nu.glida = null;
+  }
   /** Tiden som visas medan Stoppa spolar fram till slutbilden; null när slutbilden står. */
   function spolMs() {
     const s = nu.spola, ms = s && s.ms + (performance.now() - s.t0) * SPOLA;
@@ -497,6 +509,7 @@ export async function createAnimationer(app) {
       rita(nu.spola ? spolMs() : nu.post.duration);
       lyft();
       if (!nu.spola && (nu.nara || nu.scen.narbild)) rita(nu.post.duration); // knappen Spela om och sluttexten kan göra rutan högre, och då blir skissen mindre
+      if (nu.glida) { nu.glida.till = { ...globe.view }; glid(); } // tillbaka till utgångsläget, sedan glider den
       say(ui('animation.sayDone', { text: nu.post.steps.map(s => t(s.text)).join(' ') }), 'ogonblick', { priority: 1, immediate: true });
     }
     if (lage === 'idle') {
@@ -519,10 +532,11 @@ export async function createAnimationer(app) {
       const p = ogonblick.progress();
       if (p >= 1) stoppa(); else rita(p * nu.post.duration);
       globe.group.updateMatrixWorld();
+    } else if (nu.glida) { glid(); globe.group.updateMatrixWorld();
     } else if (nu.spola) { rita(spolMs()); globe.group.updateMatrixWorld(); if (!nu.spola) { lyft(); if (nu.nara || nu.scen.narbild) rita(nu.post.duration); } // slutbilden när kameran är ute
     } else if (harRam() && Math.abs(globe.pxPerR() / nu.matt - 1) > 0.02) { nu.matt = globe.pxPerR(); rita(nu.post.duration); } // slutbilden: globen flyger fortfarande in, eller zoomas
     if (nu) { nu.scen.bild?.(); placeraLappar(); }
-  }, () => !!nu && (ogonblick.state === 'playing' || !!nu.spola));
+  }, () => !!nu && (ogonblick.state === 'playing' || !!nu.spola || !!nu.glida));
 
   pausa.addEventListener('click', () => { if (ogonblick.paused) ogonblick.resume(); else ogonblick.pause(); });
   ogonblick.onPause = () => synkaKnappar();
