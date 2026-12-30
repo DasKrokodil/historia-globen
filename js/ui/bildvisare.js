@@ -33,10 +33,23 @@ export function installImageViewer(detail) {
       img.tabIndex = 0;
       img.dataset.alt = img.getAttribute('alt') ?? '';
       img.setAttribute('aria-label', `${ui('detail.viewImage')}: ${img.dataset.alt}`);
+      addHint(img);
       img.addEventListener('load', () => fit(img));
       ro?.observe(img);
       if (img.complete) fit(img);
     }
+  }
+  // Förstoringsikonen (#5447): synlig ledtråd på pekskärm. Bilden är redan knappen för tangentbord och skärmläsare (aria-label ovan),
+  // så ikonen är dekor för dem (aria-hidden, inget eget tabbsteg); ett tryck på den öppnar samma stora bild.
+  function addHint(img) {
+    img.parentElement.querySelector(':scope > .fig-zoom')?.remove();
+    const hint = document.createElement('span');
+    hint.className = 'fig-zoom';
+    hint.setAttribute('aria-hidden', 'true');
+    hint.innerHTML = '<span><svg class="icon" focusable="false"><use href="#i-forstora"/></svg></span>';
+    hint.firstChild.title = ui('detail.viewImage');
+    hint.firstChild.addEventListener('click', () => open(img));
+    img.after(hint);
   }
   new MutationObserver(decorate).observe(detail, { childList: true, subtree: true });
   decorate();
