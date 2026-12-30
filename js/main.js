@@ -1008,8 +1008,12 @@ async function start() {
       app.routeView.focusPop(); // tangentbord och skärmläsare (#3621)
     }));
   };
+  // Guidade turer (#5510): registrets rubriker på alla språk, och ett tryck gör det Starta turen i turmenyn gör
+  app.focusMenu.searchOnly.set('Turer', () => (app.store?.state?.domain === 'geologic' ? [] : app.tour?.entries ?? [])
+    .map(x => ({ key: `tour:${x.id}`, label: t(x.title), terms: Object.values(x.title), color: 'var(--brass)' })));
   const follow = app.focusMenu.onPick;
   app.focusMenu.onPick = key => {
+    if (key.startsWith('tour:')) return app.tour.open(key.slice(5), app.tour.button);
     if (key.startsWith('line:')) return showLine(key.slice(5));
     if (key.startsWith('year:')) { // Hoppa till år N ur Sök (#5284)
       timeline.pause();
