@@ -135,6 +135,17 @@
           "id": "keltisk",
           "namn": { "sv": "Keltisk mytologi", "en": "Celtic mythology", "de": "Keltische Mythologie", "es": "Mitología celta", "fr": "Mythologie celtique" },
           "tur": "lugh-cu-chulainn-och-branwen"
+        },
+        {
+          "id": "finsk",
+          "namn": {
+            "sv": "Finsk och karelsk mytologi",
+            "en": "Finnish and Karelian mythology",
+            "de": "Finnische und karelische Mythologie",
+            "es": "Mitología finesa y carelia",
+            "fr": "Mythologie finnoise et carélienne"
+          },
+          "tur": "kalevala-och-runosangarna"
         }
       ]
     },

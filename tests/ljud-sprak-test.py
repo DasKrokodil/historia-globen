@@ -60,6 +60,8 @@ assert [(c['text'], c['speaker']) for c in ll] == [('god dag', 'B'), ('ett', 'A'
 wt = hamta({'sprak': 'b', 'lang': 'bbb', 'namn': 'b', 'koder': [{'qid': 'Q2', 'iso3': 'bbb'}], 'engelska': ['Bbb']})
 assert [(c.get('text'), c['speaker'], c['source'][:14]) for c in wt] == [(None, 'Kim (Wikitongues)', 'commons-wt-bbb')], wt
 
+assert hamta({'sprak': 'b', 'lang': 'bbb', 'namn': 'b', 'koder': [], 'engelska': ['Bbb'], 'undvik': ['File:WIKITONGUES- Kim speaking Bbb.webm']}) == [], 'en bortvald fil hämtas inte igen'
+
 assert ljud_sprak.tolka_namn('File:LL-Q9027 (swe)-A-b.wav', 'Q9027', 'swe') == ('A', 'b')
 assert ljud_sprak.tolka_namn('File:annat.wav', 'Q9027', 'swe') is None
 print('ljud-sprak: ok')
