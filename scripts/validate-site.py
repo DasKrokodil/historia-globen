@@ -2289,6 +2289,9 @@ if amnen_doc is not None:
         for l in a.get('lager', []):
             if known_layers and l not in known_layers:
                 err(f'{where}: lagret {l} finns inte i data/vyer.json')
+        for m in a.get('mytologier', []):
+            if tours_index is not None and m.get('tur') not in tours_index.get('tours', []):
+                err(f"{where}: mytologins tur {m.get('tur')} finns inte i data/turer/index.json")
     for c in all_cats:
         if c not in cat_owner:
             err(f'data/amnen.json: kategorin {c} ligger inte i något ämne')

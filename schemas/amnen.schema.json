@@ -19,7 +19,21 @@
           "beskrivning": { "$ref": "#/$defs/text" },
           "kategorier": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
           "lager": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
-          "farg": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+          "farg": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+          "turer": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+          "mytologier": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "namn", "tur"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "namn": { "$ref": "#/$defs/text" },
+                "tur": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+              }
+            }
+          }
         }
       }
     }
