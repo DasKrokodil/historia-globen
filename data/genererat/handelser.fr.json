@@ -2438,6 +2438,8 @@
 "manoelteatern-oppnar-1732":{"place":{"fr":"La Valette, Malte"},"title":{"fr":"Ouverture du théâtre Manoel à La Valette"},"note":{"title":{"fr":"Les sources divergent"}}},
 "haxprocesserna-i-vardo-1662":{"place":{"fr":"Forteresse de Vardøhus, Vardø, Finnmark, Norvège"},"title":{"fr":"Les procès de sorcellerie de Vardø"},"note":{"title":{"fr":"Les sources divergent"}}},
 "montevideo-grundas-1726":{"place":{"fr":"Montevideo, Uruguay"},"title":{"fr":"Fondation de Montevideo"},"note":{"title":{"fr":"Les sources divergent"}}},
+"mendana-nar-marquesasoarna-1595":{"place":{"fr":"Vaitahu, Tahuata, îles Marquises, Polynésie française"},"title":{"fr":"Mendaña atteint les îles Marquises"},"note":{"title":{"fr":"Les sources divergent"}}},
+"hirihandeln-vaxer-1500":{"place":{"fr":"Hanuabada, Port Moresby, Papouasie-Nouvelle-Guinée"},"title":{"fr":"Les Motu échangent des pots contre du sagou"},"note":{"title":{"fr":"À propos de la datation"}}},
 "grundlagen-i-cadiz":{"place":{"fr":"Cadix, Espagne"},"title":{"fr":"La Constitution de Cadix"}},
 "sjalvstandigheten-utropas-i-lima-1821":{"place":{"fr":"Lima"},"title":{"fr":"L’indépendance du Pérou est proclamée"}},
 "forsta-opiumkriget":{"place":{"fr":"Côte chinoise, du fleuve des Perles au Yangtsé (début à Kowloon, dans l’actuel Hong Kong)"},"title":{"fr":"La première guerre de l’opium"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -3150,6 +3152,7 @@
 "salt-lake-city-grundas-1847":{"place":{"fr":"Salt Lake City, Utah, États-Unis"},"title":{"fr":"Les mormons atteignent la vallée du lac Salé"}},
 "new-harmony-owens-samhalle-1825":{"place":{"fr":"New Harmony, Indiana, États-Unis"},"title":{"fr":"Robert Owen expérimente une société égalitaire"},"note":{"title":{"fr":"Les sources divergent"}}},
 "teatro-solis-invigs-1856":{"place":{"fr":"Teatro Solís, Montevideo, Uruguay"},"title":{"fr":"Inauguration du Teatro Solís à Montevideo"}},
+"port-moresby-far-sitt-namn-1873":{"place":{"fr":"Port Moresby, Papouasie-Nouvelle-Guinée"},"title":{"fr":"Port Moresby reçoit son nom"}},
 "white-australia-politiken":{"place":{"fr":"Toute l’Australie (législation sur l’immigration)"},"title":{"fr":"La politique de l’Australie blanche : loi de 1901, démantelée vers 1973"},"note":{"title":{"fr":"Les sources divergent"}}},
 "kvinnor-far-rostratt-1902":{"place":{"fr":"Toute l’Australie (loi fédérale)"},"title":{"fr":"Les Australiennes obtiennent le droit de vote, mais pas les Aborigènes"}},
 "kiruna-grundas-1900":{"place":{"fr":"Kiruna, Suède"},"title":{"fr":"Fondation de Kiruna"},"note":{"title":{"fr":"À propos de la date"}}},
@@ -3691,6 +3694,7 @@
 "dada-fods-i-zurich-1916":{"place":{"fr":"Cabaret Voltaire, Spiegelgasse 1, Zurich, Suisse"},"title":{"fr":"Dada naît dans une taverne de Zurich"}},
 "aprattegangen-i-dayton-1925":{"place":{"fr":"Palais de justice de Dayton, Tennessee, États-Unis"},"title":{"fr":"Le « procès du singe » à Dayton"}},
 "forsta-indianapolis-500-1911":{"place":{"fr":"Indianapolis Motor Speedway, Speedway, Indiana, États-Unis"},"title":{"fr":"Les premiers 500 miles d’Indianapolis"}},
+"gauguin-flyttar-till-hiva-oa-1901":{"place":{"fr":"Atuona, Hiva Oa, îles Marquises, Polynésie française"},"title":{"fr":"Gauguin à Hiva Oa"}},
 "kvinnor-rostar-1946":{"place":{"fr":"Tout le Japon (élections à la Diète dans tout le pays)"},"title":{"fr":"Les Japonaises votent pour la première fois"},"note":{"title":{"fr":"Les sources divergent"}}},
 "japans-konstitution-1947":{"place":{"fr":"Tout le Japon (la constitution s’applique à tout le pays)"},"title":{"fr":"La nouvelle constitution du Japon entre en vigueur"}},
 "snowy-mountains-scheme-bors":{"place":{"fr":"Adaminaby, Nouvelle-Galles du Sud (travaux dans les Snowy Mountains)"},"title":{"fr":"Le Snowy Mountains Scheme démarre"},"note":{"title":{"fr":"Les sources divergent"}}},
@@ -4732,5 +4736,7 @@
 "kanoterna-samlas-pa-rarotonga-1992":{"place":{"fr":"Lagon de Muri, Rarotonga, îles Cook"},"title":{"fr":"Les pirogues du Pacifique se rassemblent à Rarotonga"}},
 "ramsi-kommer-till-salomonoarna-2003":{"place":{"fr":"Honiara, îles Salomon"},"title":{"fr":"Des pays voisins aident les îles Salomon à retrouver la paix"}},
 "stillahavsspelen-i-honiara-2023":{"place":{"fr":"Honiara, îles Salomon"},"title":{"fr":"Les Jeux du Pacifique à Honiara"}},
-"vinter-os-i-salt-lake-city-2002":{"place":{"fr":"Salt Lake City, Utah, États-Unis (repère au Rice–Eccles Stadium)"},"title":{"fr":"Les Jeux olympiques d’hiver à Salt Lake City"}}
+"vinter-os-i-salt-lake-city-2002":{"place":{"fr":"Salt Lake City, Utah, États-Unis (repère au Rice–Eccles Stadium)"},"title":{"fr":"Les Jeux olympiques d’hiver à Salt Lake City"}},
+"marquesasoarna-blir-varldsarv-2024":{"place":{"fr":"Îles Marquises, Polynésie française (repère sur Nuku Hiva)"},"title":{"fr":"Les îles Marquises au patrimoine mondial"},"note":{"title":{"fr":"Les sources divergent"}}},
+"stillahavsspelen-i-port-moresby-2015":{"place":{"fr":"Sir John Guise Stadium, Port Moresby, Papouasie-Nouvelle-Guinée"},"title":{"fr":"Les Jeux du Pacifique à Port Moresby"}}
 }}

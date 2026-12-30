@@ -6,7 +6,7 @@
 
 Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas på globen. En lång händelse räknas alltså inte om för varje år den pågår. Världsdelarna följer den grova indelningen i `region()` i `js/model.js`; de är avsedda för översikt, inte geografisk precision.
 
-**Händelser med punkt:** 4731 av 4732.
+**Händelser med punkt:** 4737 av 4738.
 
 **Saknar användbar punkt:** 1 (`forsta-kalenderaret-over-1-5-grader-2024`).
 
@@ -18,7 +18,7 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | Asien | 1271 |
 | Afrika | 787 |
 | Amerika | 809 |
-| Oceanien | 396 |
+| Oceanien | 402 |
 
 ## Händelser per kategori
 
@@ -26,18 +26,18 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | --- | ---: |
 | barn | 14 |
 | civilisationer | 1059 |
-| ekonomi | 327 |
+| ekonomi | 328 |
 | halsa | 159 |
 | katastrofer | 157 |
 | klimat | 79 |
 | krig | 669 |
-| kultur | 838 |
+| kultur | 839 |
 | manniskan | 169 |
-| natur | 170 |
+| natur | 171 |
 | religion | 330 |
 | rymden | 115 |
-| sport | 140 |
-| upptackter | 144 |
+| sport | 141 |
+| upptackter | 146 |
 | vetenskap | 361 |
 
 ## Händelser per århundrade och världsdel
@@ -250,10 +250,10 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | 1101–1200 e.Kr. | 28 | 24 | 11 | 10 | 5 | 78 |
 | 1201–1300 e.Kr. | 48 | 37 | 16 | 7 | 8 | 116 |
 | 1301–1400 e.Kr. | 46 | 31 | 18 | 10 | 8 | 113 |
-| 1401–1500 e.Kr. | 51 | 35 | 19 | 15 | 5 | 125 |
-| 1501–1600 e.Kr. | 74 | 64 | 30 | 48 | 4 | 220 |
+| 1401–1500 e.Kr. | 51 | 35 | 19 | 15 | 6 | 126 |
+| 1501–1600 e.Kr. | 74 | 64 | 30 | 48 | 5 | 221 |
 | 1601–1700 e.Kr. | 93 | 73 | 26 | 31 | 9 | 232 |
 | 1701–1800 e.Kr. | 82 | 65 | 21 | 56 | 29 | 253 |
-| 1801–1900 e.Kr. | 229 | 149 | 118 | 146 | 76 | 718 |
-| 1901–2000 e.Kr. | 385 | 280 | 255 | 239 | 121 | 1280 |
-| 2001–2100 e.Kr. | 72 | 81 | 64 | 52 | 25 | 294 |
+| 1801–1900 e.Kr. | 229 | 149 | 118 | 146 | 77 | 719 |
+| 1901–2000 e.Kr. | 385 | 280 | 255 | 239 | 122 | 1281 |
+| 2001–2100 e.Kr. | 72 | 81 | 64 | 52 | 27 | 296 |
