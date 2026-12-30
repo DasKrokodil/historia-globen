@@ -45,7 +45,8 @@ test('varje gammal bokbild finns, har bildtext, upphovsperson, fri licens och fi
 });
 
 test('mytologierna i korthet: fem språk, lagom långa, källor, rubrik och varje gud eller hjälte under en av dem (#5485)', () => {
-  assert.deepEqual(intros.map(i => i.id), ['grekisk', 'nordisk']);
+  // Samma mytologier i samma ordning som i ämnet Religion. En levande religion har inga figurer: beings är då tom (#5515)
+  assert.deepEqual(intros.map(i => i.id), JSON.parse(las('data/amnen.json')).amnen.flatMap(a => a.mytologier ?? []).map(m => m.id));
   assert.deepEqual(intros.flatMap(i => i.beings).sort(), beings.filter(b => b.group === 'myt').map(b => b.id).sort());
   for (const i of intros) {
     const ord = i.text.sv.split(/\s+/).length;

@@ -5593,17 +5593,20 @@ async function run(browser, vp) {
       await oppna.dispatchEvent('click');
       await d.locator('[data-korthet]').first().waitFor({ state: 'attached', timeout: T.step });
       const s = await d.evaluate(x => ({
-        ordning: [...x.querySelectorAll('h3, h4, [data-id="herakles"], [data-id="tor"]')].map(e => e.dataset.id ?? e.textContent),
+        ordning: [...x.querySelectorAll('h3, h4, h3 ~ ul [data-id]')].map(e => e.dataset.id ?? e.textContent),
         text: [...x.querySelectorAll('[data-korthet]')].map(k => k.open && k.innerText.length > 700 && k.querySelectorAll('a[href^="https://"]').length > 1),
         nycklar: (x.textContent.match(/prova\.vasen\.[\w.]+|undefined/g) ?? []).join(), bred: x.scrollWidth > x.clientWidth }));
-      if (s.ordning.join('|') !== 'Mytologi|Grekisk mytologi i korthet|herakles|Nordisk mytologi i korthet|tor') throw new Error(`ordningen: ${s.ordning.join('|')}`);
+      const vantad = await tp.evaluate(async () => { // ur datan: varje rubrik följs av sina gestalter, och en levande religion har inga (#5515)
+        const [v, u] = await Promise.all(['data/prova-vasen.json', 'data/ui/sv.json'].map(async f => (await fetch(f)).json()));
+        return ['Mytologi', ...v.intros.flatMap(i => [u[`prova.vasen.brief.${i.id}`], ...i.beings])]; });
+      if (s.ordning.join('|') !== vantad.join('|') || !vantad.join('|').startsWith('Mytologi|Grekisk mytologi i korthet|herakles|Nordisk mytologi i korthet|tor')) throw new Error(`ordningen: ${s.ordning.join('|')}`);
       if (s.nycklar || s.bred || !s.text.every(Boolean)) throw new Error(JSON.stringify(s));
       // Besökarens egen rullning (mushjulet), inte scrollIntoView, som också rullar en ruta med overflow: hidden. På mobil går rutan inte att rulla förrän #5508 är rättat: ta bort villkoret då
       if (vp.width > 760) {
-        const b = await d.boundingBox(), sista = d.locator('[data-id="tor"]');
+        const b = await d.boundingBox(), sista = d.locator('.prova-myt-text > :last-child');
         await tp.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
         await tp.mouse.wheel(0, 20000);
-        await tp.waitForFunction(() => { const r = document.querySelector('#prova-vasen [data-id="tor"]').getBoundingClientRect(); return r.top > 0 && r.bottom <= innerHeight; }, null, { timeout: T.step });
+        await tp.waitForFunction(() => { const r = document.querySelector('#prova-vasen .prova-myt-text > :last-child').getBoundingClientRect(); return r.bottom > 0 && r.bottom <= innerHeight; }, null, { timeout: T.step });
         if (!await sista.isVisible()) throw new Error('listans slut syns inte efter rullning');
       }
       for (const [i, id] of ['grekisk', 'nordisk'].entries()) {
@@ -8461,7 +8464,7 @@ async function run(browser, vp) {
   });
 
   // #1920: vanliga turer (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
-  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
+  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'rama-och-sita']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
     const turen = JSON.parse(fs.readFileSync(`data/turer/${turId}.json`, 'utf8'));
     const lp = await context.newPage();
     const errs = [];
@@ -34996,9 +34999,10 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await post.locator('.amne-mer').click();
       await post.locator('.amne-religion').first().waitFor({ state: 'visible', timeout: T.step });
       const grupper = await post.locator('.amne-grupp-rubrik').allTextContents();
-      if (!/^Religioner \(4\)\|Mytologier \(2\)/.test(grupper.join('|'))) throw new Error(`underämnena: ${grupper.join('|')}`);
+      const mytNamn = await tp.evaluate(async () => (await (await fetch('data/amnen.json')).json()).amnen.flatMap(a => a.mytologier ?? []).map(m => m.namn.sv));
+      if (!grupper.join('|').startsWith(`Religioner (4)|Mytologier (${mytNamn.length})`)) throw new Error(`underämnena: ${grupper.join('|')}`);
       const namn = await post.locator('.amne-mytologi-namn').allTextContents();
-      if (namn.join('|') !== 'Grekisk mytologi|Nordisk mytologi') throw new Error(`mytologierna: ${namn.join('|')}`);
+      if (namn.join('|') !== mytNamn.join('|') || !namn.join('|').startsWith('Grekisk mytologi|Nordisk mytologi')) throw new Error(`mytologierna: ${namn.join('|')}`);
       const scroll = await tp.evaluate(() => { const a = document.getElementById('amne-ark'); return Math.max(document.documentElement.scrollWidth - innerWidth, a.scrollWidth - a.clientWidth); });
       if (scroll > 0) throw new Error(`sidscroll ${scroll} px med mytologierna öppna`);
       await post.locator('.amne-mytologi-spela[data-tur="herakles-tolv-arbeten"]').click();
