@@ -107,11 +107,11 @@ Varje sida öppnades 2026-12-31. Texterna är egna sammanfattningar.
 | Kinesisk | Mazu | [Mazu, Wikipedia](https://en.wikipedia.org/wiki/Mazu) |
 | Kinesisk | Yu den store | [Yu the Great, Wikipedia](https://en.wikipedia.org/wiki/Yu_the_Great) |
 | Kinesisk | Sun Wukong | [Sun Wukong, Wikipedia](https://en.wikipedia.org/wiki/Sun_Wukong) |
-| Mayafolkets | Huracán | [Popol Vuh, översatt av Allen J. Christenson, Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Popol Wuj, Store norske leksikon](https://snl.no/Popol_Vuh), [Huracan, Wikipedia](https://en.wikipedia.org/wiki/Huracan) |
-| Mayafolkets | Xmucane | [Popol Vuh, översatt av Allen J. Christenson, Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Xmucane and Xpiacoc, Wikipedia](https://en.wikipedia.org/wiki/Xmucane_and_Xpiacoc) |
-| Mayafolkets | Xquic | [Popol Vuh, översatt av Allen J. Christenson, Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Xquic, Wikipedia](https://en.wikipedia.org/wiki/Xquic), [Maya Hero Twins, Wikipedia](https://en.wikipedia.org/wiki/Maya_Hero_Twins) |
-| Mayafolkets | Hunahpú och Xbalanqué | [Popol Vuh, översatt av Allen J. Christenson, Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Maya Hero Twins, Wikipedia](https://en.wikipedia.org/wiki/Maya_Hero_Twins) |
-| Mayafolkets | Vucub Caquix | [Popol Vuh, översatt av Allen J. Christenson, Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Vucub Caquix, Wikipedia](https://en.wikipedia.org/wiki/Vucub_Caquix) |
+| Mayafolkets | Huracán | [Popol Vuh (Allen J. Christenson), Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Popol Wuj, Store norske leksikon](https://snl.no/Popol_Vuh), [Huracan, Wikipedia](https://en.wikipedia.org/wiki/Huracan) |
+| Mayafolkets | Xmucane | [Popol Vuh (Allen J. Christenson), Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Xmucane and Xpiacoc, Wikipedia](https://en.wikipedia.org/wiki/Xmucane_and_Xpiacoc) |
+| Mayafolkets | Xquic | [Popol Vuh (Allen J. Christenson), Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Xquic, Wikipedia](https://en.wikipedia.org/wiki/Xquic), [Maya Hero Twins, Wikipedia](https://en.wikipedia.org/wiki/Maya_Hero_Twins) |
+| Mayafolkets | Hunahpú och Xbalanqué | [Popol Vuh (Allen J. Christenson), Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Maya Hero Twins, Wikipedia](https://en.wikipedia.org/wiki/Maya_Hero_Twins) |
+| Mayafolkets | Vucub Caquix | [Popol Vuh (Allen J. Christenson), Mesoweb](https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf), [Vucub Caquix, Wikipedia](https://en.wikipedia.org/wiki/Vucub_Caquix) |
 | Mayafolkets | Kukulkan | [Kukulkan, Wikipedia](https://en.wikipedia.org/wiki/Kukulkan) |
 | Mayafolkets | Chaac | [Chaac, Wikipedia](https://en.wikipedia.org/wiki/Chaac) |
 | Mayafolkets | Ixchel | [Ixchel, Wikipedia](https://en.wikipedia.org/wiki/Ixchel) |
