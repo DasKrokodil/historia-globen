@@ -1,0 +1,261 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "egyptisk",
+  "characters": [
+    {
+      "id": "ra",
+      "tale": {
+        "sv": "Varje dag för Ra solen över himlen i sin båt. På kvällen far han in i underjorden och genom tolv portar. Där anfaller ormen Apofis honom varje natt för att stoppa båten. Ormen besegras, och på morgonen går solen upp igen. En annan berättelse säger att Isis låter en orm bita Ra. Hon botar honom, för hon vill få veta hans hemliga namn och få del av hans kraft.",
+        "en": "Every day Ra carries the sun across the sky in his boat. In the evening he travels into the underworld and through twelve gates. There the snake Apophis attacks him every night to stop the boat. The snake is defeated, and in the morning the sun rises again. Another story says that Isis makes a snake bite Ra. She heals him, because she wants to learn his secret name and share in his power.",
+        "de": "Jeden Tag bringt Re die Sonne in seiner Barke über den Himmel. Am Abend fährt er in die Unterwelt und durch zwölf Tore. Dort greift ihn jede Nacht die Schlange Apophis an, um die Barke aufzuhalten. Die Schlange wird besiegt, und am Morgen geht die Sonne wieder auf. Eine andere Erzählung sagt, dass Isis eine Schlange Re beißen lässt. Sie heilt ihn, denn sie will seinen geheimen Namen erfahren und an seiner Kraft teilhaben.",
+        "es": "Cada día Ra lleva el sol por el cielo en su barca. Al anochecer entra en el inframundo y atraviesa doce puertas. Allí la serpiente Apofis lo ataca cada noche para detener la barca. La serpiente es vencida y por la mañana el sol vuelve a salir. Otro relato dice que Isis hace que una serpiente muerda a Ra. Ella lo cura, porque quiere conocer su nombre secreto y compartir su poder.",
+        "fr": "Chaque jour, Rê conduit le soleil à travers le ciel dans sa barque. Le soir, il entre dans le monde souterrain et franchit douze portes. Là, le serpent Apophis l’attaque chaque nuit pour arrêter la barque. Le serpent est vaincu, et le matin le soleil se lève à nouveau. Un autre récit dit qu’Isis fait mordre Rê par un serpent. Elle le guérit, car elle veut apprendre son nom secret et partager son pouvoir."
+      },
+      "origin": {
+        "sv": "Berättelsen om det hemliga namnet finns på en papyrus från Nya riket, omkring 1550–1069 f.Kr. Den hittades i Deir el-Medina nära Luxor.",
+        "en": "The story of the secret name is on a papyrus from the New Kingdom, about 1550–1069 BC. It was found at Deir el-Medina near Luxor.",
+        "de": "Die Erzählung vom geheimen Namen steht auf einem Papyrus aus dem Neuen Reich, etwa 1550–1069 v. Chr. Er wurde in Deir el-Medina bei Luxor gefunden.",
+        "es": "El relato del nombre secreto está en un papiro del Imperio Nuevo, hacia 1550–1069 a. C. Se encontró en Deir el-Medina, cerca de Luxor.",
+        "fr": "Le récit du nom secret figure sur un papyrus du Nouvel Empire, vers 1550–1069 av. J.-C. Il a été trouvé à Deir el-Médineh, près de Louxor."
+      },
+      "home": {
+        "sv": "Ra dyrkades i hela Egypten. Hans viktigaste kultplats var Heliopolis.",
+        "en": "Ra was worshipped throughout Egypt. His most important cult centre was Heliopolis.",
+        "de": "Re wurde in ganz Ägypten verehrt. Sein wichtigster Kultort war Heliopolis.",
+        "es": "A Ra se le rendía culto en todo Egipto. Su principal centro de culto era Heliópolis.",
+        "fr": "Rê était vénéré dans toute l’Égypte. Son principal lieu de culte était Héliopolis."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ra, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ra"
+        },
+        {
+          "title": "Isis, Store norske leksikon",
+          "url": "https://snl.no/Isis"
+        }
+      ]
+    },
+    {
+      "id": "osiris",
+      "tale": {
+        "sv": "Osiris är en god kung som lär människorna att odla jorden. Hans bror Set är avundsjuk och vill själv ha makten. Han dödar Osiris och sprider ut kroppen över landet. Isis, som är både syster och hustru till Osiris, samlar ihop delarna och ger honom liv en kort stund. Sonen Horus blir ny kung. Många egyptier hoppades att få uppstå efter döden, som Osiris.",
+        "en": "Osiris is a good king who teaches people to farm the land. His brother Set is jealous and wants the power for himself. He kills Osiris and scatters the body across the country. Isis, who is both sister and wife of Osiris, gathers the pieces and gives him life for a short while. Their son Horus becomes the new king. Many Egyptians hoped to rise again after death, like Osiris.",
+        "de": "Osiris ist ein guter König, der die Menschen den Ackerbau lehrt. Sein Bruder Seth ist neidisch und will selbst die Macht. Er tötet Osiris und verstreut den Körper über das Land. Isis, zugleich Schwester und Gemahlin des Osiris, sammelt die Teile und gibt ihm für kurze Zeit das Leben zurück. Der Sohn Horus wird der neue König. Viele Ägypter hofften, nach dem Tod wie Osiris aufzuerstehen.",
+        "es": "Osiris es un buen rey que enseña a la gente a cultivar la tierra. Su hermano Seth le tiene envidia y quiere el poder para sí. Mata a Osiris y esparce el cuerpo por el país. Isis, que es a la vez hermana y esposa de Osiris, reúne las partes y le devuelve la vida por un breve tiempo. Su hijo Horus se convierte en el nuevo rey. Muchos egipcios esperaban resucitar tras la muerte, como Osiris.",
+        "fr": "Osiris est un bon roi qui apprend aux hommes à cultiver la terre. Son frère Seth est jaloux et veut le pouvoir pour lui. Il tue Osiris et disperse le corps à travers le pays. Isis, à la fois sœur et épouse d’Osiris, rassemble les morceaux et lui rend la vie pour un court moment. Leur fils Horus devient le nouveau roi. Beaucoup d’Égyptiens espéraient renaître après la mort, comme Osiris."
+      },
+      "origin": {
+        "sv": "Osiris nämns först i pyramidtexterna, omkring 2300 f.Kr. De egyptiska källorna ger enskilda scener. Den grekiske författaren Plutarchos var den förste som försökte skriva en sammanhängande berättelse.",
+        "en": "Osiris is first mentioned in the Pyramid Texts, around 2300 BC. The Egyptian sources give separate scenes. The Greek writer Plutarch was the first to try to write one connected story.",
+        "de": "Osiris wird erstmals in den Pyramidentexten erwähnt, um 2300 v. Chr. Die ägyptischen Quellen bieten einzelne Szenen. Der griechische Schriftsteller Plutarch versuchte als Erster, eine zusammenhängende Erzählung zu schreiben.",
+        "es": "Osiris se menciona por primera vez en los Textos de las Pirámides, hacia 2300 a. C. Las fuentes egipcias ofrecen escenas sueltas. El escritor griego Plutarco fue el primero que intentó escribir un relato seguido.",
+        "fr": "Osiris est mentionné pour la première fois dans les Textes des pyramides, vers 2300 av. J.-C. Les sources égyptiennes donnent des scènes isolées. L’écrivain grec Plutarque fut le premier à tenter d’en faire un récit suivi."
+      },
+      "home": {
+        "sv": "De viktigaste platserna där Osiris dyrkades var Abydos i söder och Busiris i norr.",
+        "en": "The most important places where Osiris was worshipped were Abydos in the south and Busiris in the north.",
+        "de": "Die wichtigsten Orte der Osiris-Verehrung waren Abydos im Süden und Busiris im Norden.",
+        "es": "Los principales lugares de culto a Osiris eran Abidos, en el sur, y Busiris, en el norte.",
+        "fr": "Les principaux lieux de culte d’Osiris étaient Abydos au sud et Bousiris au nord."
+      },
+      "note": {
+        "sv": "Att Osiris var kung på jorden beskrivs hos Plutarchos men inte i de egyptiska källorna, enligt Store norske leksikon.",
+        "en": "That Osiris was king on earth is described by Plutarch but not in the Egyptian sources, according to Store norske leksikon.",
+        "de": "Dass Osiris König auf Erden war, beschreibt Plutarch, nicht aber die ägyptischen Quellen, so Store norske leksikon.",
+        "es": "Que Osiris fue rey en la tierra lo describe Plutarco, pero no las fuentes egipcias, según Store norske leksikon.",
+        "fr": "Le règne d’Osiris sur terre est décrit par Plutarque, mais pas dans les sources égyptiennes, selon Store norske leksikon."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Osiris, Store norske leksikon",
+          "url": "https://snl.no/Osiris"
+        },
+        {
+          "title": "Osirismyten, Store norske leksikon",
+          "url": "https://snl.no/Osirismyten"
+        }
+      ]
+    },
+    {
+      "id": "isis",
+      "tale": {
+        "sv": "När Set har dödat Osiris ger sig Isis ut för att leta efter hans kropp. Systern Neftys hjälper henne. Isis sätter ihop delarna, och med sin magi väcker hon Osiris till liv en kort stund. Som en fågel, en glada, svävar hon över honom, och så blir hon gravid med Horus. Hon gömmer pojken i papyrusträsken i Nildeltat, där Set inte ska hitta honom, och skyddar honom mot gift.",
+        "en": "When Set has killed Osiris, Isis sets out to look for his body. Her sister Nephthys helps her. Isis puts the pieces together, and with her magic she wakes Osiris to life for a short while. In the shape of a bird, a kite, she hovers above him, and so she becomes pregnant with Horus. She hides the boy in the papyrus marshes of the Nile Delta, where Set will not find him, and protects him against venom.",
+        "de": "Als Seth Osiris getötet hat, macht sich Isis auf die Suche nach seinem Körper. Ihre Schwester Nephthys hilft ihr. Isis fügt die Teile zusammen und erweckt Osiris mit ihrer Magie für kurze Zeit zum Leben. In Gestalt eines Vogels, eines Milans, schwebt sie über ihm und wird so mit Horus schwanger. Sie versteckt den Jungen in den Papyrussümpfen des Nildeltas, wo Seth ihn nicht finden soll, und schützt ihn vor Gift.",
+        "es": "Cuando Seth ha matado a Osiris, Isis sale en busca de su cuerpo. Su hermana Neftis la ayuda. Isis une las partes y con su magia devuelve la vida a Osiris por un breve tiempo. En forma de ave, un milano, se cierne sobre él y así queda embarazada de Horus. Esconde al niño en los pantanos de papiros del delta del Nilo, donde Seth no lo encuentre, y lo protege del veneno.",
+        "fr": "Quand Seth a tué Osiris, Isis part à la recherche de son corps. Sa sœur Nephthys l’aide. Isis réunit les morceaux et, par sa magie, ramène Osiris à la vie pour un court moment. Sous la forme d’un oiseau, un milan, elle plane au-dessus de lui et devient ainsi enceinte d’Horus. Elle cache l’enfant dans les marais de papyrus du delta du Nil, où Seth ne doit pas le trouver, et le protège du venin."
+      },
+      "origin": {
+        "sv": "Isis nämns först i pyramidtexterna i kung Unas pyramid. Stenar med besvärjelser mot skorpiongift berättar hur hon botade Horus.",
+        "en": "Isis is first mentioned in the Pyramid Texts in the pyramid of King Unas. Stone slabs with spells against scorpion venom tell how she healed Horus.",
+        "de": "Isis wird erstmals in den Pyramidentexten in der Pyramide des Königs Unas erwähnt. Steintafeln mit Sprüchen gegen Skorpiongift erzählen, wie sie Horus heilte.",
+        "es": "Isis se menciona por primera vez en los Textos de las Pirámides, en la pirámide del rey Unas. Estelas con conjuros contra el veneno de escorpión cuentan cómo curó a Horus.",
+        "fr": "Isis est mentionnée pour la première fois dans les Textes des pyramides, dans la pyramide du roi Ounas. Des stèles portant des formules contre le venin de scorpion racontent comment elle guérit Horus."
+      },
+      "home": {
+        "sv": "Gömstället heter Khemmis och är en plats i myten, någonstans i Nildeltat. I grekisk och romersk tid spreds dyrkan av Isis långt utanför Egypten.",
+        "en": "The hiding place is called Khemmis and is a place in the myth, somewhere in the Nile Delta. In Greek and Roman times the worship of Isis spread far beyond Egypt.",
+        "de": "Das Versteck heißt Chemmis und ist ein Ort des Mythos, irgendwo im Nildelta. In griechischer und römischer Zeit verbreitete sich die Verehrung der Isis weit über Ägypten hinaus.",
+        "es": "El escondite se llama Khemmis y es un lugar del mito, en algún punto del delta del Nilo. En época griega y romana el culto a Isis se extendió mucho más allá de Egipto.",
+        "fr": "La cachette s’appelle Khemmis et c’est un lieu du mythe, quelque part dans le delta du Nil. À l’époque grecque et romaine, le culte d’Isis se répandit bien au-delà de l’Égypte."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Isis, Store norske leksikon",
+          "url": "https://snl.no/Isis"
+        },
+        {
+          "title": "Horus, Store norske leksikon",
+          "url": "https://snl.no/Horus"
+        }
+      ]
+    },
+    {
+      "id": "horus",
+      "tale": {
+        "sv": "När Horus är vuxen kräver han sin fars tron av Set. Striden pågår i 80 år, både som kamp, som prov i styrka och list och som rättegång inför gudarna. Set sticker ut hans ena öga, det som är månen. Med hjälp av guden Thot blir ögat helt igen. Till sist vinner Horus och blir kung på jorden, och Set drar sig tillbaka till himlen som stormgud.",
+        "en": "When Horus has grown up, he demands his father’s throne from Set. The conflict goes on for 80 years, as combat, as trials of strength and cunning and as a court case before the gods. Set puts out one of his eyes, the one that is the moon. With the help of the god Thoth the eye becomes whole again. At last Horus wins and becomes king on earth, and Set withdraws to the sky as a storm god.",
+        "de": "Als Horus erwachsen ist, fordert er von Seth den Thron seines Vaters. Der Streit dauert 80 Jahre, als Kampf, als Prüfung von Kraft und List und als Prozess vor den Göttern. Seth sticht ihm ein Auge aus, jenes, das der Mond ist. Mit Hilfe des Gottes Thot wird das Auge wieder heil. Schließlich siegt Horus und wird König auf Erden, und Seth zieht sich als Sturmgott in den Himmel zurück.",
+        "es": "Cuando Horus es adulto, reclama a Seth el trono de su padre. La disputa dura 80 años, como combate, como pruebas de fuerza y astucia y como juicio ante los dioses. Seth le saca un ojo, el que es la luna. Con la ayuda del dios Thot, el ojo vuelve a estar entero. Al final Horus vence y se convierte en rey en la tierra, y Seth se retira al cielo como dios de la tormenta.",
+        "fr": "Devenu adulte, Horus réclame à Seth le trône de son père. Le conflit dure 80 ans, sous forme de combats, d’épreuves de force et de ruse et de procès devant les dieux. Seth lui crève un œil, celui qui est la lune. Avec l’aide du dieu Thot, l’œil redevient entier. Enfin, Horus l’emporte et devient roi sur terre, et Seth se retire au ciel comme dieu de l’orage."
+      },
+      "origin": {
+        "sv": "Striden berättas på en papyrus från Nya riket, omkring 1550–1069 f.Kr., delvis med humor. Horus själv finns redan i de tidigaste egyptiska källorna.",
+        "en": "The conflict is told on a papyrus from the New Kingdom, about 1550–1069 BC, partly with humour. Horus himself is found in the very earliest Egyptian sources.",
+        "de": "Der Streit wird auf einem Papyrus aus dem Neuen Reich erzählt, etwa 1550–1069 v. Chr., teils mit Humor. Horus selbst findet sich schon in den frühesten ägyptischen Quellen.",
+        "es": "La disputa se cuenta en un papiro del Imperio Nuevo, hacia 1550–1069 a. C., en parte con humor. El propio Horus aparece ya en las fuentes egipcias más antiguas.",
+        "fr": "Le conflit est raconté sur un papyrus du Nouvel Empire, vers 1550–1069 av. J.-C., en partie avec humour. Horus lui-même apparaît dès les toutes premières sources égyptiennes."
+      },
+      "home": {
+        "sv": "I templet i Edfu visar inskrifter och reliefer striden. Där är Set en flodhäst som Horus sticker med spjut. Kungen som regerade sågs som en bild av Horus.",
+        "en": "Inscriptions and reliefs in the temple at Edfu show the conflict. There Set is a hippopotamus that Horus spears. The ruling king was seen as an image of Horus.",
+        "de": "Im Tempel von Edfu zeigen Inschriften und Reliefs den Kampf. Dort ist Seth ein Nilpferd, das Horus mit dem Speer trifft. Der regierende König galt als Abbild des Horus.",
+        "es": "En el templo de Edfu, inscripciones y relieves muestran la disputa. Allí Seth es un hipopótamo al que Horus clava la lanza. El rey reinante se veía como una imagen de Horus.",
+        "fr": "Dans le temple d’Edfou, des inscriptions et des reliefs montrent le conflit. Seth y est un hippopotame qu’Horus transperce de sa lance. Le roi régnant était vu comme une image d’Horus."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Horus, Store norske leksikon",
+          "url": "https://snl.no/Horus"
+        }
+      ]
+    },
+    {
+      "id": "set",
+      "tale": {
+        "sv": "Set dödar sin bror Osiris för att bli kung och strider sedan länge mot brorsonen Horus. Men han är inte bara fiende. Han följer med i solguden Ras båt och driver bort ormen Apofis, som vill stoppa solen. Horus råder över den bördiga svarta jorden och Set över öknen, det röda landet. Så håller de två varandra i jämvikt.",
+        "en": "Set kills his brother Osiris to become king, and then fights for a long time against his nephew Horus. But he is not only an enemy. He travels in the boat of the sun god Ra and drives away the snake Apophis, which wants to stop the sun. Horus rules over the fertile black land and Set over the desert, the red land. In this way the two keep each other in balance.",
+        "de": "Seth tötet seinen Bruder Osiris, um König zu werden, und kämpft dann lange gegen seinen Neffen Horus. Doch er ist nicht nur ein Feind. Er fährt in der Barke des Sonnengottes Re mit und vertreibt die Schlange Apophis, die die Sonne aufhalten will. Horus herrscht über das fruchtbare schwarze Land und Seth über die Wüste, das rote Land. So halten die beiden einander im Gleichgewicht.",
+        "es": "Seth mata a su hermano Osiris para ser rey y después lucha mucho tiempo contra su sobrino Horus. Pero no es solo un enemigo. Viaja en la barca del dios solar Ra y ahuyenta a la serpiente Apofis, que quiere detener el sol. Horus gobierna la fértil tierra negra y Seth el desierto, la tierra roja. Así se mantienen los dos en equilibrio.",
+        "fr": "Seth tue son frère Osiris pour devenir roi, puis lutte longtemps contre son neveu Horus. Mais il n’est pas seulement un ennemi. Il accompagne le dieu solaire Rê dans sa barque et repousse le serpent Apophis, qui veut arrêter le soleil. Horus règne sur la terre noire et fertile, et Seth sur le désert, la terre rouge. Ainsi, les deux se tiennent en équilibre."
+      },
+      "origin": {
+        "sv": "Striden mellan Horus och Set finns redan i pyramidtexterna, de äldsta texterna om myten.",
+        "en": "The conflict between Horus and Set is already in the Pyramid Texts, the oldest texts about the myth.",
+        "de": "Der Streit zwischen Horus und Seth steht schon in den Pyramidentexten, den ältesten Texten über den Mythos.",
+        "es": "La disputa entre Horus y Seth está ya en los Textos de las Pirámides, los textos más antiguos sobre el mito.",
+        "fr": "Le conflit entre Horus et Seth figure déjà dans les Textes des pyramides, les plus anciens textes sur le mythe."
+      },
+      "home": {
+        "sv": "Set hörde till öknen. Han dyrkades bland annat i Ombos, vid dagens Naqada, och i Avaris i Nildeltat.",
+        "en": "Set belonged to the desert. He was worshipped at Ombos, near present-day Naqada, and at Avaris in the Nile Delta, among other places.",
+        "de": "Seth gehörte zur Wüste. Verehrt wurde er unter anderem in Ombos beim heutigen Naqada und in Auaris im Nildelta.",
+        "es": "Seth pertenecía al desierto. Se le rendía culto, entre otros lugares, en Ombos, junto a la actual Naqada, y en Avaris, en el delta del Nilo.",
+        "fr": "Seth appartenait au désert. Il était honoré notamment à Ombos, près de l’actuelle Nagada, et à Avaris, dans le delta du Nil."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig om släktskapet. I en del texter är Horus och Set bröder, i andra är Set farbror till Horus.",
+        "en": "The sources differ on how they are related. In some texts Horus and Set are brothers, in others Set is the uncle of Horus.",
+        "de": "Die Quellen sind sich über die Verwandtschaft nicht einig. In manchen Texten sind Horus und Seth Brüder, in anderen ist Seth der Onkel des Horus.",
+        "es": "Las fuentes no coinciden en el parentesco. En algunos textos Horus y Seth son hermanos; en otros, Seth es tío de Horus.",
+        "fr": "Les sources divergent sur leur parenté. Dans certains textes, Horus et Seth sont frères ; dans d’autres, Seth est l’oncle d’Horus."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Set (deity), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Set_(deity)"
+        },
+        {
+          "title": "Horus, Store norske leksikon",
+          "url": "https://snl.no/Horus"
+        }
+      ]
+    },
+    {
+      "id": "anubis",
+      "tale": {
+        "sv": "Anubis är med när Isis väcker Osiris till liv, och han är balsamerarnas gud. Den som har dött leder han fram till vågen, där hjärtat vägs för att visa om personen har levt rätt. Anubis passar på vågen. Han vakar också över gravarna från klipporna. Därför kallas han den som är på sitt berg.",
+        "en": "Anubis is there when Isis wakes Osiris to life, and he is the god of embalming. He leads the dead person to the scales, where the heart is weighed to show whether that person has lived rightly. Anubis watches over the scales. He also guards the tombs from the cliffs. That is why he is called he who is upon his mountain.",
+        "de": "Anubis ist dabei, als Isis Osiris zum Leben erweckt, und er ist der Gott der Einbalsamierung. Die Verstorbenen führt er zur Waage, auf der das Herz gewogen wird, um zu zeigen, ob sie recht gelebt haben. Anubis achtet auf die Waage. Von den Felsen aus wacht er auch über die Gräber. Deshalb heißt er „der auf seinem Berg ist“.",
+        "es": "Anubis está presente cuando Isis devuelve la vida a Osiris, y es el dios del embalsamamiento. Conduce a los difuntos a la balanza, donde se pesa el corazón para saber si han vivido con rectitud. Anubis vigila la balanza. También guarda las tumbas desde los acantilados. Por eso se le llama «el que está sobre su montaña».",
+        "fr": "Anubis est présent quand Isis ramène Osiris à la vie, et il est le dieu de l’embaumement. Il conduit les défunts à la balance, où l’on pèse le cœur pour savoir s’ils ont vécu avec droiture. Anubis surveille la balance. Du haut des falaises, il veille aussi sur les tombes. C’est pourquoi on l’appelle « celui qui est sur sa montagne »."
+      },
+      "origin": {
+        "sv": "Scenen vid vågen finns i Dödsboken, en samling texter som skulle hjälpa de döda genom underjorden. Gudens roller skiftade under den långa tid då han dyrkades.",
+        "en": "The scene at the scales is in the Book of the Dead, a collection of texts meant to help the dead through the underworld. The god’s roles changed over the long time he was worshipped.",
+        "de": "Die Szene an der Waage steht im Totenbuch, einer Sammlung von Texten, die den Toten durch die Unterwelt helfen sollten. Die Rollen des Gottes wandelten sich in der langen Zeit seiner Verehrung.",
+        "es": "La escena de la balanza está en el Libro de los Muertos, una colección de textos que debían ayudar a los difuntos a atravesar el inframundo. Las funciones del dios cambiaron durante el largo tiempo en que recibió culto.",
+        "fr": "La scène de la balance se trouve dans le Livre des Morts, un recueil de textes destinés à aider les défunts à traverser le monde souterrain. Les rôles du dieu ont changé au cours de la longue période de son culte."
+      },
+      "home": {
+        "sv": "Gravarna låg ofta i klipporna väster om Nilen, och där hör Anubis hemma som väktare. Bilder av honom finns i många gravar.",
+        "en": "The tombs often lay in the cliffs west of the Nile, and that is where Anubis belongs as guardian. There are pictures of him in many tombs.",
+        "de": "Die Gräber lagen oft in den Felsen westlich des Nils, und dorthin gehört Anubis als Wächter. Bilder von ihm finden sich in vielen Gräbern.",
+        "es": "Las tumbas solían estar en los acantilados al oeste del Nilo, y allí tiene su lugar Anubis como guardián. En muchas tumbas hay imágenes suyas.",
+        "fr": "Les tombes se trouvaient souvent dans les falaises à l’ouest du Nil, et c’est là qu’Anubis a sa place de gardien. On trouve son image dans de nombreuses tombes."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Anubis, Store norske leksikon",
+          "url": "https://snl.no/Anubis"
+        },
+        {
+          "title": "Osirismyten, Store norske leksikon",
+          "url": "https://snl.no/Osirismyten"
+        }
+      ]
+    },
+    {
+      "id": "thot",
+      "tale": {
+        "sv": "Thot är gudarnas skrivare. När de döda döms antecknar han hur det går för dem. Den grekiske författaren Plutarchos berättar också om ett spel. Himmelsgudinnan Nut är förbannad och kan inte föda barn någon av årets 360 dagar. Då spelar Thot mot månen och vinner lite av dess ljus. Av det gör han fem nya dagar, och på dem föds bland andra Osiris, Set och Isis.",
+        "en": "Thoth is the scribe of the gods. When the dead are judged, he writes down what happens to them. The Greek writer Plutarch also tells of a game. The sky goddess Nut is under a curse and cannot give birth on any of the year’s 360 days. So Thoth gambles with the moon and wins a little of its light. From it he makes five new days, and on them Osiris, Set and Isis, among others, are born.",
+        "de": "Thot ist der Schreiber der Götter. Wenn über die Toten gerichtet wird, hält er fest, wie es ihnen ergeht. Der griechische Schriftsteller Plutarch erzählt auch von einem Spiel. Die Himmelsgöttin Nut ist verflucht und kann an keinem der 360 Tage des Jahres gebären. Da spielt Thot gegen den Mond und gewinnt ein wenig von dessen Licht. Daraus macht er fünf neue Tage, und an ihnen werden unter anderen Osiris, Seth und Isis geboren.",
+        "es": "Thot es el escriba de los dioses. Cuando se juzga a los muertos, anota lo que les sucede. El escritor griego Plutarco cuenta también un juego. La diosa del cielo Nut está maldita y no puede dar a luz en ninguno de los 360 días del año. Entonces Thot juega contra la luna y gana un poco de su luz. Con ella hace cinco días nuevos, y en ellos nacen, entre otros, Osiris, Seth e Isis.",
+        "fr": "Thot est le scribe des dieux. Quand les morts sont jugés, il note ce qu’il advient d’eux. L’écrivain grec Plutarque raconte aussi une partie de jeu. La déesse du ciel Nout est maudite et ne peut accoucher aucun des 360 jours de l’année. Thot joue alors contre la lune et gagne un peu de sa lumière. Il en fait cinq jours nouveaux, durant lesquels naissent notamment Osiris, Seth et Isis."
+      },
+      "origin": {
+        "sv": "Spelet står i Plutarchos bok om Isis och Osiris. Han använder grekiska gudanamn och kallar Thot för Hermes.",
+        "en": "The game is in Plutarch’s book on Isis and Osiris. He uses Greek names for the gods and calls Thoth Hermes.",
+        "de": "Das Spiel steht in Plutarchs Buch über Isis und Osiris. Er verwendet griechische Götternamen und nennt Thot Hermes.",
+        "es": "El juego está en el libro de Plutarco sobre Isis y Osiris. Usa nombres griegos para los dioses y llama Hermes a Thot.",
+        "fr": "La partie figure dans le livre de Plutarque sur Isis et Osiris. Il emploie les noms grecs des dieux et appelle Thot Hermès."
+      },
+      "home": {
+        "sv": "Thots viktigaste kultplats var Hermopolis, dagens el-Ashmunein.",
+        "en": "Thoth’s most important cult centre was Hermopolis, present-day el-Ashmunein.",
+        "de": "Der wichtigste Kultort des Thot war Hermopolis, das heutige el-Aschmunein.",
+        "es": "El principal centro de culto de Thot era Hermópolis, la actual el-Ashmunein.",
+        "fr": "Le principal lieu de culte de Thot était Hermopolis, l’actuelle el-Ashmunein."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Thot, Store norske leksikon",
+          "url": "https://snl.no/Thot"
+        },
+        {
+          "title": "Thoth, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Thoth"
+        }
+      ]
+    }
+  ]
+}

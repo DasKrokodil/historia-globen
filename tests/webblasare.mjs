@@ -3489,19 +3489,27 @@ async function run(browser, vp) {
         const rubrik = await tp.evaluate(k => document.querySelector(`#focus-menu [data-key="${k}"]`).closest('.focus-group').querySelector('.focus-group-toggle').textContent, `tour:${id}`);
         if (!/Turer/.test(rubrik)) throw new Error(`träffen på "${ord}" står inte under Turer: "${rubrik}"`);
       }
-      // Väsen och mytologi (#5485): bara när området är påslaget (Herakles hör till Mytologi). Provläget finns bara i dev-bygget
+      // Väsen och mytologi (#5485): ett väsen ur folktron hittas bara när området är påslaget. Gudarna och gestalterna (#5598) är texter att läsa och hittas
+      // alltid, både de med figur (Herakles) och de utan (Zeus). Provläget finns bara i dev-bygget
       let medVasen = false;
       if (process.env.PROVLAGE !== 'av') {
-        await tp.locator('#omrade-val-mytologi').waitFor({ state: 'attached', timeout: T.load });
-        const rad = '#focus-menu [data-key="vasen:herakles"]';
-        const satt = on => tp.evaluate(v => { const c = document.getElementById('omrade-val-mytologi'); c.checked = v; c.dispatchEvent(new Event('change', { bubbles: true })); }, on);
+        await tp.locator('#omrade-val-vasen').waitFor({ state: 'attached', timeout: T.load });
+        const satt = on => tp.evaluate(v => { for (const id of ['vasen', 'mytologi']) { const c = document.getElementById(`omrade-val-${id}`); c.checked = v; c.dispatchEvent(new Event('change', { bubbles: true })); } }, on);
+        const { beings } = await tp.evaluate(async () => (await fetch('data/prova-vasen.json')).json());
+        const folk = beings.find(b => b.group !== 'myt'), rad = `#focus-menu [data-key="vasen:${folk.id}"]`;
         for (const on of [true, false]) {
           await satt(on);
           await sok.fill('');
-          await sok.fill('Herakles');
-          await tp.waitForSelector('#focus-menu [data-key="tour:herakles-tolv-arbeten"]', { timeout: T.step });
+          await sok.fill(folk.name.sv);
           if (on) await tp.waitForSelector(rad, { timeout: T.step });
-          else if (await tp.locator(rad).count()) throw new Error('Herakles ur Mytologi syns i Sök fast området är avslaget');
+          else { await tp.waitForTimeout(600); if (await tp.locator(rad).count()) throw new Error(`${folk.name.sv} ur Väsen syns i Sök fast området är avslaget`); }
+          for (const [ord, nyckel] of [['Zeus', 'gestalt:grekisk/zeus'], ['Herakles', 'vasen:herakles']]) {
+            await sok.fill('');
+            await sok.fill(ord);
+            await tp.waitForSelector(`#focus-menu [data-key="${nyckel}"]`, { timeout: T.step });
+            const rubrik = await tp.evaluate(k => document.querySelector(`#focus-menu [data-key="${k}"]`).closest('.focus-group').querySelector('.focus-group-toggle').textContent, nyckel);
+            if (!/Gudar och gestalter/.test(rubrik)) throw new Error(`träffen på "${ord}" står inte under Gudar och gestalter: "${rubrik}"`);
+          }
         }
         medVasen = true;
       }
@@ -3511,7 +3519,7 @@ async function run(browser, vp) {
       if (await tp.locator('#focus-menu').isVisible()) throw new Error('Sök står kvar ovanpå turen');
       if (await tp.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('horisontell scroll');
       if (errs.length) throw new Error(errs.join(' | '));
-      return `tre sökningar gav turen under Turer, trycket startade den${medVasen ? ', Mytologi med bara när området var på' : ''}`;
+      return `tre sökningar gav turen under Turer, trycket startade den${medVasen ? ', väsen ur folktron bara när området var på, gudarna alltid' : ''}`;
     } finally { await tctx.close(); }
   });
   // #5347: Sök som återvändsgränd. Ett helt datum och ett ensamt årtal får raden "Gå till år", en tom sökning ger exempel, och raderna har samma form
@@ -5759,14 +5767,16 @@ async function run(browser, vp) {
       await oppna.dispatchEvent('click');
       await d.locator('[data-korthet]').first().waitFor({ state: 'attached', timeout: T.step });
       const s = await d.evaluate(x => ({
-        ordning: [...x.querySelectorAll('h3, h4, h3 ~ ul [data-id]')].map(e => e.dataset.id ?? e.textContent),
+        ordning: [...x.querySelectorAll('h3, h4, h3 ~ div [data-id], h3 ~ div [data-gestalt]')].map(e => e.dataset.id ?? e.dataset.gestalt ?? e.textContent),
         text: [...x.querySelectorAll('[data-korthet]')].map(k => k.open && k.innerText.length > 700 && k.querySelectorAll('a[href^="https://"]').length > 1),
         nycklar: (x.textContent.match(/prova\.vasen\.[\w.]+|undefined/g) ?? []).join(), bred: x.scrollWidth > x.clientWidth }));
       const { intros } = await tp.evaluate(async () => (await fetch('data/prova-vasen.json')).json());
       const vantad = await tp.evaluate(async () => { // ur datan: varje rubrik följs av sina gestalter, och en levande religion har inga (#5515)
         const [v, u] = await Promise.all(['data/prova-vasen.json', 'data/ui/sv.json'].map(async f => (await fetch(f)).json()));
-        return ['Mytologi', ...v.intros.flatMap(i => [u[`prova.vasen.brief.${i.id}`], ...i.beings])]; });
-      if (intros.length < 4 || s.ordning.join('|') !== vantad.join('|') || !vantad.join('|').startsWith('Mytologi|Grekisk mytologi i korthet|herakles|Nordisk mytologi i korthet|tor')) throw new Error(`ordningen: ${s.ordning.join('|')}`);
+        return ['Mytologi', ...v.intros.flatMap(i => { // gudarna och gestalterna (#5598) under egen rubrik, de med figur först
+          const g = [...i.beings, ...(i.characters ?? []).map(c => `${i.id}/${c.id}`)];
+          return [u[`prova.vasen.brief.${i.id}`], ...(g.length ? [u['prova.vasen.chars'], ...g] : [])]; })]; });
+      if (intros.length < 4 || s.ordning.join('|') !== vantad.join('|') || !vantad.join('|').startsWith('Mytologi|Grekisk mytologi i korthet|Gudar och gestalter|herakles|grekisk/zeus|') || !vantad.join('|').includes('|Nordisk mytologi i korthet|Gudar och gestalter|tor|nordisk/oden|')) throw new Error(`ordningen: ${s.ordning.join('|')}`);
       if (s.nycklar || s.bred || !s.text.every(Boolean)) throw new Error(JSON.stringify(s));
       // Besläktat (#5603) fylls i när religionsdatan har lästs, och bara hos mytologier som har ett dokumenterat samband
       await d.locator('[data-beslaktat="persisk"] h5').waitFor({ state: 'attached', timeout: T.load });
@@ -5838,6 +5848,90 @@ async function run(browser, vp) {
       await tp.keyboard.press('Escape');
       await d.waitFor({ state: 'hidden', timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await tctx.close(); }
+  });
+  await check('Gudar och gestalter (#5598): från ämnesarket och turen till mytologin, sök och läs korten med tangentbord, försök igen efter fel, utan sidledsrullning', async () => {
+    const { tp, tctx, errs } = await touchPage();
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1066`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      await tp.locator('#amne-knapp').waitFor({ state: 'visible', timeout: T.step });
+      const d = tp.locator('#prova-vasen');
+      const bred = async vad => { const s = await tp.evaluate(() => { const x = document.getElementById('prova-vasen'), i = x.querySelector('.prova-myt-text'); return Math.max(document.documentElement.scrollWidth - innerWidth, x.scrollWidth - x.clientWidth, i.scrollWidth - i.clientWidth); }); if (s > 0) throw new Error(`${vad}: sidledsrullning ${s} px`); };
+      const fokus = sel => tp.waitForFunction(s => document.activeElement?.matches(s), sel, { timeout: T.step });
+      // Ämnesarket: Läs vid Nordisk mytologi öppnar bara den mytologin
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      const post = tp.locator('#amne-ark .amne-post', { has: tp.locator('[data-amne="tro"]') });
+      await post.locator('.amne-mer').click();
+      await post.locator('.amne-fall').click();
+      const las = post.locator('.amne-mytologi-las[data-myt="nordisk"]');
+      await las.waitFor({ state: 'visible', timeout: T.load });
+      const ark = await tp.evaluate(() => { const a = document.getElementById('amne-ark'), b = a.querySelector('.amne-mytologi-las[data-myt="nordisk"]').getBoundingClientRect(); return { bred: a.scrollWidth - a.clientWidth, h: b.height, inom: b.right <= innerWidth }; });
+      if (ark.bred > 0 || !ark.inom) throw new Error(`knappen Läs i arket: ${JSON.stringify(ark)}`);
+      await las.click();
+      await d.locator('[data-mytologi="nordisk"] > h3').waitFor({ state: 'visible', timeout: T.step });
+      await fokus('#prova-vasen h3');
+      if (await d.locator('[data-korthet]').count() !== 1) throw new Error('fler än en mytologi visas');
+      const syns = await d.locator('[data-gestalt="nordisk/oden"]').evaluate(e => e.getBoundingClientRect().bottom <= innerHeight); // gudarna står först, inte under inledningen
+      if (!syns) throw new Error('gudarna syns inte utan att man rullar');
+      await bred('mytologin');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-gestalter-nordisk.png`) });
+      // Fokus sitter kvar i rutan: Tab når sökfältet, och Retur på en gestalt öppnar kortet
+      const sok = d.locator('#prova-vasen-sok');
+      await sok.focus();
+      await tp.keyboard.type('mistel frigg');
+      await d.locator('[data-traffar] p').waitFor({ state: 'visible', timeout: T.step });
+      if (!/Inga gudar/.test(await d.locator('[data-traffar]').innerText()) || !/Inga gudar/.test(await d.locator('[data-sokstatus]').textContent())) throw new Error('inget besked när sökningen saknar träff');
+      await sok.fill('zeus'); // sökningen gäller alla mytologier
+      await d.locator('[data-traffar] [data-gestalt="grekisk/zeus"]').waitFor({ state: 'visible', timeout: T.step });
+      if (await d.locator('[data-mytologier]').isVisible() || !/Grekisk mytologi/.test(await d.locator('[data-traffar] [data-gestalt="grekisk/zeus"]').innerText())) throw new Error('träffen säger inte vilken mytologi, eller listan står kvar');
+      await bred('träffarna');
+      // Första hämtningen misslyckas: besked och Försök igen, sedan texten
+      let fel = 0;
+      await tp.route(u => u.pathname.endsWith('/data/gestalter/grekisk.json'), r => (fel++ ? r.continue() : r.fulfill({ status: 503, body: '' })));
+      await d.locator('[data-traffar] [data-gestalt="grekisk/zeus"]').focus();
+      await tp.keyboard.press('Enter');
+      const igen = d.locator('[data-gestaltkort="grekisk/zeus"] [data-text] button');
+      await igen.waitFor({ state: 'visible', timeout: T.step });
+      if (!await d.locator('[data-text] [role="alert"]').count()) throw new Error('felet läses inte upp');
+      await igen.focus();
+      await tp.keyboard.press('Enter');
+      await d.locator('[data-gestaltkort="grekisk/zeus"] .prova-myt-kallor a[href^="https://"]').first().waitFor({ state: 'attached', timeout: T.step });
+      await fokus('#prova-vasen h3');
+      const kort = await d.innerText();
+      for (const s of ['Zeus', 'Så berättas det', 'Varifrån den kommer', 'Var berättelsen hör hemma']) if (!kort.includes(s)) throw new Error(`"${s}" saknas i kortet`);
+      if (/prova\.vasen|undefined/.test(kort) || await d.locator('[data-glob]').count()) throw new Error('kortet visar en nyckel, eller Visa på globen fast gestalten saknar plats');
+      await bred('kortet');
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-gestalter-zeus.png`) });
+      // Större text: kortet ryms fortfarande på bredden
+      await tp.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+      await bred('kortet i 200 procent');
+      await tp.evaluate(() => { document.documentElement.style.fontSize = ''; });
+      await d.locator('[data-till-myt]').click();
+      await d.locator('[data-mytologi="grekisk"]').waitFor({ state: 'visible', timeout: T.step });
+      await tp.keyboard.press('Escape');
+      await d.waitFor({ state: 'hidden', timeout: T.step });
+      // Varje mytologis fil går att läsa, och varje rad i listan har en text
+      const saknas = await tp.evaluate(async () => { const v = await (await fetch('data/prova-vasen.json')).json(), ut = [];
+        for (const i of v.intros.filter(o => o.characters)) { const f = await (await fetch(`data/gestalter/${i.id}.json`)).json(); for (const c of i.characters) if (!f.characters.some(o => o.id === c.id && o.tale.sv)) ut.push(`${i.id}/${c.id}`); } return ut; });
+      if (saknas.length) throw new Error(`text saknas: ${saknas.join(', ')}`);
+      // Turens första steg har en knapp till gudarna, andra steget inte
+      await tp.goto('about:blank');
+      await tp.goto(`${BASE}?lang=sv#t=osiris-isis-och-horus`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const turknapp = tp.locator('#tour-card .tour-gestalter button');
+      await turknapp.waitFor({ state: 'visible', timeout: T.load });
+      await tp.screenshot({ path: path.join(OUT, `${vp.name}-gestalter-turen.png`) });
+      await turknapp.focus();
+      await tp.keyboard.press('Enter');
+      await d.locator('[data-mytologi="egyptisk"]').waitFor({ state: 'visible', timeout: T.step });
+      await tp.keyboard.press('Escape');
+      await d.waitFor({ state: 'hidden', timeout: T.step });
+      await fokus('.tour-gestalter button');
+      await tp.locator('#tour-next').click();
+      await turknapp.waitFor({ state: 'hidden', timeout: T.step });
+      const kvar = errs.filter(e => !/503|gestaltens text/.test(e)); // det framkallade felet ovan
+      if (kvar.length) throw new Error(kvar.join(' | '));
     } finally { await tctx.close(); }
   });
   await check('Figurer i turer (#5485): Herakles och Tor står vid turstegets plats, märkta som tolkning, och döljs i steg utan figur', async () => {
@@ -6375,6 +6469,16 @@ async function run(browser, vp) {
       ok(/Illustration|Illustrat|Ilustración/.test(utan.caption), `bilden är märkt Illustration: ${utan.caption}`);
       ok(utan.imgH <= utan.sheetH * 0.32 + 1, `bilden tar högst cirka 30 % av arkets höjd: ${utan.imgH} av ${utan.sheetH}`);
       ok(utan.titleVisible && utan.textVisible && !utan.hscroll, `rubriken och texten syns utan horisontell scroll: ${JSON.stringify(utan)}`);
+      // Raden "Figuren: …" (#5654): periodfilen styrs i minnet, så att provet inte beror på vilka händelser som har fältet
+      ok(await fp.locator('#detail [data-figure-note]').count() === 0 || !/Provtext/.test(await fp.locator('#detail [data-figure-note]').textContent()), 'provtexten finns redan utan styrt underlag');
+      const styrd = u => new URL(u.href).pathname.endsWith('/data/genererat/handelser-fkr.json');
+      let styrda = 0;
+      await fp.route(styrd, async route => { const res = await route.fetch(), doc = await res.json(); doc.events['katanda-benharpuner'].figureNote = { sv: 'Provtext om vad figuren bygger på.' }; styrda++; await route.fulfill({ response: res, json: doc }); });
+      const rad = await mata(-88000, 'katanda-benharpuner'), not = fp.locator('#detail [data-figure-note]');
+      await not.waitFor({ timeout: T.step });
+      ok(styrda > 0 && (await not.innerText()).replace(/\s+/g, ' ').trim() === 'Figuren: Provtext om vad figuren bygger på.', `raden om figuren: ${await not.innerText()}`);
+      ok(!rad.hscroll && await not.evaluate(x => x.scrollWidth <= x.clientWidth && !x.closest('[aria-hidden="true"], details')), 'raden om figuren ryms och läses av skärmläsare');
+      await fp.unroute(styrd);
       const med = await mata(1610, 'galileo-sidereus-nuncius');
       ok(med.imgShown && !/Illustration/.test(med.caption) && med.thumbH > 0 && !med.hscroll, `händelsens egen bild visas överst, med miniatyr: ${JSON.stringify(med)}`);
       ok(med.imgH <= med.sheetH * 0.32 + 1, `egen bild i kort med figur tar högst cirka 30 % av arket: ${med.imgH} av ${med.sheetH}`);

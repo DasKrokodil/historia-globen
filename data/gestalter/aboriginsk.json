@@ -1,0 +1,157 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "aboriginsk",
+  "characters": [
+    {
+      "id": "namarrkon",
+      "tale": {
+        "sv": "Namarrkon bär ett band av blixtar runt kroppen och yxor på huvudet, armbågarna och fötterna. Med dem klyver han de mörka molnen, så att det blixtrar och dånar. På sin sista resa kommer han till en hög klippvägg, tar ut sitt ena öga och sätter det högt upp. Där väntar det på åskvädren. Innan regnen kommer visar sig hans barn, gräshopporna alyurr. De ropar på sin far, och han svarar med storm.",
+        "en": "Namarrkon wears a band of lightning around his body and axes on his head, elbows and feet. With them he splits the dark clouds, so that lightning flashes and thunder rolls. On his last journey he comes to a high cliff wall, takes out one of his eyes and places it high up. There it waits for the storms. Before the rains come his children appear, the alyurr grasshoppers. They call to their father, and he answers with storms.",
+        "de": "Namarrkon trägt ein Band aus Blitzen um den Körper und Äxte an Kopf, Ellbogen und Füßen. Mit ihnen spaltet er die dunklen Wolken, sodass es blitzt und donnert. Auf seiner letzten Reise kommt er zu einer hohen Felswand, nimmt eines seiner Augen heraus und setzt es hoch oben ein. Dort wartet es auf die Gewitter. Bevor der Regen kommt, erscheinen seine Kinder, die Heuschrecken Alyurr. Sie rufen ihren Vater, und er antwortet mit Sturm.",
+        "es": "Namarrkon lleva una banda de rayos alrededor del cuerpo y hachas en la cabeza, los codos y los pies. Con ellas parte las nubes oscuras, y hay relámpagos y truenos. En su último viaje llega a una alta pared de roca, se saca un ojo y lo coloca en lo alto. Allí espera las tormentas. Antes de que lleguen las lluvias aparecen sus hijos, los saltamontes alyurr. Llaman a su padre, y él responde con tempestades.",
+        "fr": "Namarrkon porte une bande d’éclairs autour du corps et des haches sur la tête, aux coudes et aux pieds. Avec elles, il fend les nuages sombres, et l’éclair jaillit, le tonnerre gronde. Lors de son dernier voyage, il arrive à une haute paroi rocheuse, retire un de ses yeux et le place tout en haut. L’œil y attend les orages. Avant l’arrivée des pluies apparaissent ses enfants, les criquets alyurr. Ils appellent leur père, qui leur répond par la tempête."
+      },
+      "origin": {
+        "sv": "Berättas öppet i Kakadu nationalpark. Parken skriver att det är en del av en större berättelse.",
+        "en": "Told openly in Kakadu National Park. The park writes that it is part of a larger story.",
+        "de": "Wird im Kakadu-Nationalpark öffentlich erzählt. Der Park schreibt, dass sie Teil einer größeren Erzählung ist.",
+        "es": "Se cuenta abiertamente en el Parque Nacional de Kakadu. El parque escribe que forma parte de un relato mayor.",
+        "fr": "Raconté ouvertement dans le parc national de Kakadu. Le parc précise qu’il s’agit d’une partie d’un récit plus vaste."
+      },
+      "home": {
+        "sv": "Kakadu i norra Australien, bininj- och mungguyfolkens land.",
+        "en": "Kakadu in northern Australia, the land of the Bininj and Mungguy peoples.",
+        "de": "Kakadu im Norden Australiens, das Land der Bininj und Mungguy.",
+        "es": "Kakadu, en el norte de Australia, tierra de los pueblos bininj y mungguy.",
+        "fr": "Kakadu, dans le nord de l’Australie, terre des peuples bininj et mungguy."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Stories – Kakadu National Park, Parks Australia",
+          "url": "https://kakadu.gov.au/discover/culture/stories/"
+        },
+        {
+          "title": "Culture – Kakadu National Park, Parks Australia",
+          "url": "https://kakadu.gov.au/discover/culture/"
+        }
+      ]
+    },
+    {
+      "id": "baiame",
+      "tale": {
+        "sv": "Baiames två unga hustrur badar i en källa när två vattenodjur, kurreah, slukar dem och försvinner under jorden med allt vatten. Baiame genar över land, hinner före och dödar odjuren. Han räddar kvinnorna, och de vaknar till liv igen. Där odjuren slog med svansarna blev det djupa gropar. De fylldes med vatten, och så kom Narransjön till, full av svanar, pelikaner och änder.",
+        "en": "Baiame’s two young wives are bathing in a spring when two water monsters, kurreahs, swallow them and vanish underground with all the water. Baiame takes a short cut overland, gets ahead of them and kills the monsters. He rescues the women, and they come back to life. Where the monsters lashed their tails there were deep hollows. They filled with water, and so Narran Lake came into being, full of swans, pelicans and ducks.",
+        "de": "Baiames zwei junge Frauen baden in einer Quelle, als zwei Wasserungeheuer, Kurreahs, sie verschlingen und mit dem ganzen Wasser unter der Erde verschwinden. Baiame nimmt eine Abkürzung über Land, kommt ihnen zuvor und tötet die Ungeheuer. Er rettet die Frauen, und sie erwachen wieder zum Leben. Wo die Ungeheuer mit den Schwänzen schlugen, entstanden tiefe Mulden. Sie füllten sich mit Wasser, und so entstand der Narran-See voller Schwäne, Pelikane und Enten.",
+        "es": "Las dos jóvenes esposas de Baiame se bañan en un manantial cuando dos monstruos de agua, los kurreah, las devoran y desaparecen bajo tierra con toda el agua. Baiame ataja por tierra, se les adelanta y mata a los monstruos. Rescata a las mujeres, y ellas vuelven a la vida. Donde los monstruos golpearon con la cola quedaron hondos huecos. Se llenaron de agua, y así nació el lago Narran, lleno de cisnes, pelícanos y patos.",
+        "fr": "Les deux jeunes épouses de Baiame se baignent dans une source quand deux monstres des eaux, les kurreahs, les avalent et disparaissent sous terre avec toute l’eau. Baiame coupe à travers la plaine, les devance et tue les monstres. Il sauve les femmes, qui reviennent à la vie. Là où les monstres battirent de la queue se creusèrent de profondes cuvettes. Elles se remplirent d’eau, et ainsi naquit le lac Narran, plein de cygnes, de pélicans et de canards."
+      },
+      "origin": {
+        "sv": "Ur en bok från 1896 där K. Langloh Parker återgav vad nhunggabarra, en grupp inom yuwaalaraayfolket, hade berättat. Boken är hennes återgivning.",
+        "en": "From a book of 1896 in which K. Langloh Parker retold what the Nhunggabarra, a group within the Yuwaalaraay people, had told. The book is her retelling.",
+        "de": "Aus einem Buch von 1896, in dem K. Langloh Parker wiedergab, was die Nhunggabarra, eine Gruppe der Yuwaalaraay, erzählt hatten. Das Buch ist ihre Wiedergabe.",
+        "es": "De un libro de 1896 en el que K. Langloh Parker recogió lo que habían contado los nhunggabarra, un grupo del pueblo yuwaalaraay. El libro es su versión.",
+        "fr": "Tiré d’un livre de 1896 où K. Langloh Parker a restitué ce qu’avaient raconté les Nhunggabarra, un groupe du peuple yuwaalaraay. Le livre est sa version."
+      },
+      "home": {
+        "sv": "Narransjön och Brewarrina i New South Wales. I Brewarrina berättar man att Baiame och hans söner byggde stenfällorna för fisk i floden och bad folken att dela dem.",
+        "en": "Narran Lake and Brewarrina in New South Wales. In Brewarrina it is told that Baiame and his sons built the stone fish traps in the river and told the peoples to share them.",
+        "de": "Der Narran-See und Brewarrina in New South Wales. In Brewarrina erzählt man, dass Baiame und seine Söhne die steinernen Fischfallen im Fluss bauten und die Völker anwiesen, sie zu teilen.",
+        "es": "El lago Narran y Brewarrina, en Nueva Gales del Sur. En Brewarrina se cuenta que Baiame y sus hijos construyeron las trampas de piedra para peces en el río y mandaron a los pueblos compartirlas.",
+        "fr": "Le lac Narran et Brewarrina, en Nouvelle-Galles du Sud. À Brewarrina, on raconte que Baiame et ses fils ont bâti les pièges à poissons en pierre dans le fleuve et demandé aux peuples de les partager."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig om fiskfällornas ålder: kommunen anger över 40 000 år, men det är svårt att fastställa när de byggdes.",
+        "en": "The sources differ on the age of the fish traps: the council gives more than 40,000 years, but it is hard to establish when they were built.",
+        "de": "Die Quellen gehen beim Alter der Fischfallen auseinander: Die Gemeinde nennt über 40.000 Jahre, doch der Bau lässt sich schwer datieren.",
+        "es": "Las fuentes difieren sobre la edad de las trampas: el municipio habla de más de 40 000 años, pero es difícil establecer cuándo se construyeron.",
+        "fr": "Les sources divergent sur l’âge des pièges à poissons : la commune indique plus de 40 000 ans, mais il est difficile d’établir quand ils furent bâtis."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Australian Legendary Tales, K. Langloh Parker, 1896 (Project Gutenberg)",
+          "url": "https://www.gutenberg.org/ebooks/3833"
+        },
+        {
+          "title": "Yuwaalaraay, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Yuwaalaraay"
+        },
+        {
+          "title": "First Nations – Brewarrina Shire Council",
+          "url": "https://brewarrina.nsw.gov.au/first-nations/"
+        },
+        {
+          "title": "Baiame, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Baiame"
+        },
+        {
+          "title": "Brewarrina Aboriginal Fish Traps, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Brewarrina_Aboriginal_Fish_Traps"
+        }
+      ]
+    },
+    {
+      "id": "budj-bim",
+      "tale": {
+        "sv": "I skapelsens tid levde väsen i landet som ibland var människor, ibland djur och ibland ingetdera. Ett av dem visade sig i landskapet när vulkanen fick sitt utbrott. Det är Budj Bim, berättar gunditjmara. Med lavastenen byggde folket sedan dämmen. De ledde vattnet genom kanaler till dammar, där ålen kooyang växte sig fet, och fångade den i flätade korgar.",
+        "en": "In the time of creation there lived beings in the land that were sometimes human, sometimes animal and sometimes neither. One of them revealed himself in the landscape when the volcano erupted. That is Budj Bim, the Gunditjmara tell. With the lava stone the people later built weirs. They led the water through channels into ponds, where the eel kooyang grew fat, and caught it in woven baskets.",
+        "de": "In der Zeit der Schöpfung lebten im Land Wesen, die manchmal Menschen, manchmal Tiere und manchmal keines von beiden waren. Eines von ihnen zeigte sich in der Landschaft, als der Vulkan ausbrach. Das ist Budj Bim, erzählen die Gunditjmara. Aus dem Lavagestein baute das Volk später Wehre. Es leitete das Wasser durch Kanäle in Teiche, in denen der Aal Kooyang fett wurde, und fing ihn in geflochtenen Körben.",
+        "es": "En el tiempo de la creación vivían en la tierra seres que a veces eran humanos, a veces animales y a veces ninguna de las dos cosas. Uno de ellos se reveló en el paisaje cuando el volcán entró en erupción. Ese es Budj Bim, cuentan los gunditjmara. Con la piedra de lava, el pueblo construyó después presas. Llevó el agua por canales hasta estanques donde engordaba la anguila kooyang, y la capturó con cestas tejidas.",
+        "fr": "Au temps de la création vivaient sur cette terre des êtres tantôt humains, tantôt animaux, tantôt ni l’un ni l’autre. L’un d’eux se révéla dans le paysage quand le volcan entra en éruption. C’est Budj Bim, racontent les Gunditjmara. Avec la pierre de lave, le peuple bâtit ensuite des barrages. Il mena l’eau par des canaux jusqu’à des étangs où l’anguille kooyang engraissait, et la prit dans des paniers tressés."
+      },
+      "origin": {
+        "sv": "Berättas av gunditjmara själva, på kulturlandskapets webbplats.",
+        "en": "Told by the Gunditjmara themselves, on the website of the cultural landscape.",
+        "de": "Erzählt von den Gunditjmara selbst, auf der Website der Kulturlandschaft.",
+        "es": "Lo cuentan los propios gunditjmara, en el sitio web del paisaje cultural.",
+        "fr": "Raconté par les Gunditjmara eux-mêmes, sur le site du paysage culturel."
+      },
+      "home": {
+        "sv": "Vulkanen Budj Bim i sydvästra Victoria, också kallad Mount Eccles. Webbplatsen anger utbrottet till omkring 30 000 år sedan och kanalerna till minst 6 600 år.",
+        "en": "The volcano Budj Bim in south-western Victoria, also called Mount Eccles. The website puts the eruption at around 30,000 years ago and the channels at 6,600 years or more.",
+        "de": "Der Vulkan Budj Bim im Südwesten von Victoria, auch Mount Eccles genannt. Die Website setzt den Ausbruch auf vor etwa 30.000 Jahren an und die Kanäle auf mindestens 6.600 Jahre.",
+        "es": "El volcán Budj Bim, en el suroeste de Victoria, también llamado Mount Eccles. El sitio web sitúa la erupción hace unos 30 000 años y los canales hace al menos 6600 años.",
+        "fr": "Le volcan Budj Bim, dans le sud-ouest du Victoria, aussi appelé Mount Eccles. Le site situe l’éruption il y a environ 30 000 ans et les canaux il y a au moins 6 600 ans."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Gunditjmara Culture & People, Budj Bim Cultural Landscape",
+          "url": "https://www.budjbim.com.au/about-us/our-culture/"
+        }
+      ]
+    },
+    {
+      "id": "almudj",
+      "tale": {
+        "sv": "Regnbågsormen färdades genom landet och formade det. Hon gjorde vattenhål och passager genom klipporna, så att alla varelser fick någonstans att leva. Hon hör ihop med vattnet, med årstiderna som växlar och med djurens och växternas liv. Man berättar att hon finns kvar i Kakadu, där hon vilar, och att hon aldrig får störas.",
+        "en": "The Rainbow Serpent travelled through the land and shaped it. She made waterholes and passages through the rocks, so that all beings had somewhere to live. She belongs with the water, with the changing seasons and with the life of animals and plants. It is told that she is still in Kakadu, where she rests, and that she must never be disturbed.",
+        "de": "Die Regenbogenschlange zog durch das Land und formte es. Sie schuf Wasserlöcher und Durchgänge durch die Felsen, damit alle Wesen einen Platz zum Leben hatten. Sie gehört zum Wasser, zum Wechsel der Jahreszeiten und zum Leben der Tiere und Pflanzen. Man erzählt, dass sie noch in Kakadu ist, wo sie ruht, und dass sie niemals gestört werden darf.",
+        "es": "La Serpiente Arcoíris viajó por la tierra y le dio forma. Hizo pozas y pasos entre las rocas, para que todos los seres tuvieran dónde vivir. Está unida al agua, al cambio de las estaciones y a la vida de los animales y las plantas. Se cuenta que sigue en Kakadu, donde descansa, y que nunca se la debe molestar.",
+        "fr": "Le Serpent arc-en-ciel a parcouru le pays et l’a façonné. Il a créé des points d’eau et des passages à travers les rochers, afin que tous les êtres aient un lieu où vivre. Cette ancêtre est liée à l’eau, au rythme des saisons et à la vie des animaux et des plantes. On raconte qu’elle est toujours à Kakadu, où elle se repose, et qu’il ne faut jamais la déranger."
+      },
+      "origin": {
+        "sv": "Kakadu nationalparks egen berättelse. Ormen har olika namn: Almudj på kundjeyhmi och Bolung hos jawoyn.",
+        "en": "Kakadu National Park’s own account. The serpent has different names: Almudj in Kundjeyhmi and Bolung among the Jawoyn.",
+        "de": "Die eigene Darstellung des Kakadu-Nationalparks. Die Schlange hat verschiedene Namen: Almudj auf Kundjeyhmi und Bolung bei den Jawoyn.",
+        "es": "Relato del propio Parque Nacional de Kakadu. La serpiente tiene varios nombres: Almudj en kundjeyhmi y Bolung entre los jawoyn.",
+        "fr": "Le récit du parc national de Kakadu lui-même. Le serpent porte plusieurs noms : Almudj en kundjeyhmi et Bolung chez les Jawoyn."
+      },
+      "home": {
+        "sv": "Kakadu i norra Australien.",
+        "en": "Kakadu in northern Australia.",
+        "de": "Kakadu im Norden Australiens.",
+        "es": "Kakadu, en el norte de Australia.",
+        "fr": "Kakadu, dans le nord de l’Australie."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Stories – Kakadu National Park, Parks Australia",
+          "url": "https://kakadu.gov.au/discover/culture/stories/"
+        }
+      ]
+    }
+  ]
+}

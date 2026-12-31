@@ -36,12 +36,13 @@ test('varje byggnad är hel, står på marken och har rimliga mått', () => {
   }
 });
 
+const DOLDA = new Set(['opera-shells']); // dold medan rättigheterna utreds (#5654, tests/figurer-dolda.test.mjs)
 test('namnen finns i schemat, används av en händelse och formen finns bara en gång', () => {
   const schema = las('schemas/event.schema.json'), data = las('data/events.json');
   const kod = readdirSync(new URL('../js/', import.meta.url)).filter(f => /^figurer.*\.js$/.test(f)).map(f => las(`js/${f}`)).join('\n');
   for (const namn of Object.keys(alla)) {
     assert.ok(schema.includes(`"${namn}"`), `${namn} saknas i schemat`);
-    assert.ok(data.includes(`"figure":"${namn}"`), `${namn} används inte`);
+    if (!DOLDA.has(namn)) assert.ok(data.includes(`"figure":"${namn}"`), `${namn} används inte`);
     assert.equal(kod.split(`'${namn}'(fig`).length, 2, `${namn} finns på fler ställen`);
   }
 });

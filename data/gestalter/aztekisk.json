@@ -1,0 +1,293 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "aztekisk",
+  "characters": [
+    {
+      "id": "huitzilopochtli",
+      "tale": {
+        "sv": "Huitzilopochtli säger åt sitt folk att lämna Aztlán och söka ett nytt hem. De ska inte längre kalla sig azteker, utan mexica. Han leder dem på en lång vandring. Målet ska de känna igen på ett tecken: en örn som sitter på en kaktus och äter en orm. På en ö i Texcocosjön hittar de platsen, och där bygger de Tenochtitlan.",
+        "en": "Huitzilopochtli tells his people to leave Aztlán and look for a new home. They are no longer to call themselves Aztecs, but Mexica. He leads them on a long journey. They will know the place by a sign: an eagle perched on a cactus, eating a snake. On an island in Lake Texcoco they find it, and there they build Tenochtitlan.",
+        "de": "Huitzilopochtli befiehlt seinem Volk, Aztlán zu verlassen und eine neue Heimat zu suchen. Sie sollen sich nicht mehr Azteken nennen, sondern Mexica. Er führt sie auf eine lange Wanderung. Den Ort sollen sie an einem Zeichen erkennen: einem Adler, der auf einem Kaktus sitzt und eine Schlange frisst. Auf einer Insel im Texcoco-See finden sie ihn, und dort bauen sie Tenochtitlan.",
+        "es": "Huitzilopochtli ordena a su pueblo que abandone Aztlán y busque un nuevo hogar. Ya no deben llamarse aztecas, sino mexicas. Los guía en un largo viaje. Reconocerán el lugar por una señal: un águila posada en un nopal que devora una serpiente. En una isla del lago de Texcoco la encuentran, y allí construyen Tenochtitlan.",
+        "fr": "Huitzilopochtli ordonne à son peuple de quitter Aztlán et de chercher un nouveau foyer. Ils ne doivent plus s’appeler Aztèques, mais Mexicas. Il les guide dans un long voyage. Ils reconnaîtront le lieu à un signe : un aigle posé sur un cactus et dévorant un serpent. Sur une île du lac Texcoco, ils le trouvent, et ils y bâtissent Tenochtitlan."
+      },
+      "origin": {
+        "sv": "Berättelsen om vandringen står i Codex Aubin.",
+        "en": "The story of the migration is in the Aubin Codex.",
+        "de": "Die Erzählung von der Wanderung steht im Codex Aubin.",
+        "es": "El relato de la peregrinación está en el Códice Aubin.",
+        "fr": "Le récit de la migration se trouve dans le Codex Aubin."
+      },
+      "home": {
+        "sv": "Tenochtitlan låg där Mexico City ligger i dag. Var Aztlán låg, och om platsen har funnits, är omstritt.",
+        "en": "Tenochtitlan stood where Mexico City stands today. Where Aztlán was, and whether it was a real place, is disputed.",
+        "de": "Tenochtitlan lag dort, wo heute Mexiko-Stadt liegt. Wo Aztlán lag und ob es den Ort gab, ist umstritten.",
+        "es": "Tenochtitlan estaba donde hoy está Ciudad de México. Dónde estaba Aztlán, y si existió, es objeto de debate.",
+        "fr": "Tenochtitlan se trouvait à l’emplacement de l’actuelle Mexico. L’emplacement d’Aztlán, et même son existence, sont débattus."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Huītzilōpōchtli, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Huitzilopochtli"
+        },
+        {
+          "title": "Aztlán, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Aztl%C3%A1n"
+        }
+      ]
+    },
+    {
+      "id": "coatlicue",
+      "tale": {
+        "sv": "Coatlicue sopar sitt tempel på Ormberget, Coatepec, när en boll av fjädrar faller ned. Hon stoppar den vid midjan och blir med barn. Hennes äldre barn tycker att det är en skam och bestämmer sig för att döda henne. Men just när de anfaller föds Huitzilopochtli, fullvuxen och beväpnad, och försvarar sin mor.",
+        "en": "Coatlicue is sweeping her shrine on Coatepec, the Serpent Mountain, when a ball of feathers falls. She tucks it at her waist and becomes pregnant. Her older children think it shameful and decide to kill her. But just as they attack, Huitzilopochtli is born, fully grown and armed, and defends his mother.",
+        "de": "Coatlicue fegt ihren Tempel auf dem Schlangenberg Coatepec, als ein Federball herabfällt. Sie steckt ihn an ihre Hüfte und wird schwanger. Ihre älteren Kinder halten das für eine Schande und beschließen, sie zu töten. Doch gerade als sie angreifen, wird Huitzilopochtli geboren, erwachsen und bewaffnet, und verteidigt seine Mutter.",
+        "es": "Coatlicue barre su templo en Coatepec, el Cerro de la Serpiente, cuando cae una bola de plumas. Se la guarda en la cintura y queda embarazada. Sus hijos mayores lo consideran una deshonra y deciden matarla. Pero justo cuando atacan nace Huitzilopochtli, adulto y armado, y defiende a su madre.",
+        "fr": "Coatlicue balaie son temple sur le Coatepec, la montagne du Serpent, quand une boule de plumes tombe. Elle la glisse à sa ceinture et tombe enceinte. Ses enfants aînés y voient une honte et décident de la tuer. Mais au moment où ils attaquent, Huitzilopochtli naît, adulte et armé, et défend sa mère."
+      },
+      "origin": {
+        "sv": "Berättelsen är mexicas egen om hur deras gud föddes.",
+        "en": "It is the Mexica’s own story of how their god was born.",
+        "de": "Es ist die eigene Erzählung der Mexica von der Geburt ihres Gottes.",
+        "es": "Es el relato de los propios mexicas sobre el nacimiento de su dios.",
+        "fr": "C’est le récit des Mexicas eux-mêmes sur la naissance de leur dieu."
+      },
+      "home": {
+        "sv": "Berget Coatepec brukar tänkas i närheten av Tula i Hidalgo.",
+        "en": "The mountain Coatepec is usually imagined near Tula in Hidalgo.",
+        "de": "Der Berg Coatepec wird meist in der Nähe von Tula in Hidalgo gedacht.",
+        "es": "El cerro Coatepec suele situarse cerca de Tula, en Hidalgo.",
+        "fr": "Le mont Coatepec est en général situé près de Tula, dans l’Hidalgo."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Cōātlīcue, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Coatlicue"
+        },
+        {
+          "title": "Coyolxāuhqui, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Coyolxauhqui"
+        },
+        {
+          "title": "Huītzilōpōchtli, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Huitzilopochtli"
+        }
+      ]
+    },
+    {
+      "id": "coyolxauhqui",
+      "tale": {
+        "sv": "Det är Coyolxauhqui som leder sina fyra hundra bröder mot modern på Ormberget. Hennes nyfödda bror Huitzilopochtli besegrar henne, och hennes kropp faller i bitar nedför berget. Bröderna flyr och sprids över himlen. Berättelsen tolkas ofta som himlens egen kamp: varje dag jagar solen bort månen och stjärnorna.",
+        "en": "It is Coyolxauhqui who leads her four hundred brothers against their mother on the Serpent Mountain. Her newborn brother Huitzilopochtli defeats her, and her body falls in pieces down the mountain. The brothers flee and are scattered across the sky. The story is often read as the sky’s own struggle: every day the sun chases away the moon and the stars.",
+        "de": "Es ist Coyolxauhqui, die ihre vierhundert Brüder auf dem Schlangenberg gegen die Mutter führt. Ihr neugeborener Bruder Huitzilopochtli besiegt sie, und ihr Körper stürzt in Stücken den Berg hinab. Die Brüder fliehen und zerstreuen sich am Himmel. Oft wird die Erzählung als Kampf am Himmel gedeutet: Jeden Tag vertreibt die Sonne den Mond und die Sterne.",
+        "es": "Es Coyolxauhqui quien lleva a sus cuatrocientos hermanos contra su madre en el Cerro de la Serpiente. Su hermano recién nacido, Huitzilopochtli, la vence, y su cuerpo cae en pedazos por la ladera. Los hermanos huyen y se dispersan por el cielo. El relato suele leerse como la lucha del propio cielo: cada día el sol ahuyenta a la luna y las estrellas.",
+        "fr": "C’est Coyolxauhqui qui mène ses quatre cents frères contre leur mère sur la montagne du Serpent. Son frère nouveau-né, Huitzilopochtli, la vainc, et son corps tombe en morceaux au bas de la montagne. Les frères s’enfuient et se dispersent dans le ciel. On lit souvent ce récit comme la lutte du ciel lui-même : chaque jour, le soleil chasse la lune et les étoiles."
+      },
+      "origin": {
+        "sv": "En stor sten med hennes bild hittades av en slump 1978. Fyndet ledde till att Templo Mayor grävdes ut.",
+        "en": "A large stone with her image was found by chance in 1978. The find led to the excavation of the Templo Mayor.",
+        "de": "Ein großer Stein mit ihrem Bild wurde 1978 zufällig gefunden. Der Fund führte zur Ausgrabung des Templo Mayor.",
+        "es": "En 1978 se halló por casualidad una gran piedra con su imagen. El hallazgo llevó a excavar el Templo Mayor.",
+        "fr": "Une grande pierre à son effigie fut découverte par hasard en 1978. La trouvaille mena aux fouilles du Templo Mayor."
+      },
+      "home": {
+        "sv": "Stenen hittades vid Templo Mayor i Mexico City.",
+        "en": "The stone was found at the Templo Mayor in Mexico City.",
+        "de": "Der Stein wurde am Templo Mayor in Mexiko-Stadt gefunden.",
+        "es": "La piedra se encontró en el Templo Mayor, en Ciudad de México.",
+        "fr": "La pierre fut trouvée au Templo Mayor, à Mexico."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Coyolxāuhqui, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Coyolxauhqui"
+        },
+        {
+          "title": "Huītzilōpōchtli, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Huitzilopochtli"
+        }
+      ]
+    },
+    {
+      "id": "tlaloc",
+      "tale": {
+        "sv": "Tlaloc bor på ett heligt berg och råder över regn, åska och hagel. Hans regn kan få majsen att växa, men det finns också regn av eld, svamp och vassa stenar som förstör den. I berättelsen om de fem solarna är han själv den tredje solen. När Tezcatlipoca rövar bort hans hustru låter han regnet utebli i flera år. Sedan låter han det regna eld, och den världen går under.",
+        "en": "Tlaloc lives on a sacred mountain and rules over rain, thunder and hail. His rain can make the maize grow, but there are also rains of fire, of fungus and of sharp stones that destroy it. In the story of the Five Suns he is himself the third sun. When Tezcatlipoca steals his wife, he sends no rain for several years. Then he makes it rain fire, and that world comes to an end.",
+        "de": "Tlaloc wohnt auf einem heiligen Berg und gebietet über Regen, Donner und Hagel. Sein Regen kann den Mais wachsen lassen, doch es gibt auch Regen aus Feuer, Pilzen und scharfen Steinen, der ihn vernichtet. In der Erzählung von den fünf Sonnen ist er selbst die dritte Sonne. Als Tezcatlipoca seine Frau raubt, lässt er es mehrere Jahre nicht regnen. Dann lässt er Feuer regnen, und jene Welt geht unter.",
+        "es": "Tláloc vive en una montaña sagrada y gobierna la lluvia, el trueno y el granizo. Su lluvia puede hacer crecer el maíz, pero también hay lluvias de fuego, de hongos y de piedras afiladas que lo destruyen. En el relato de los cinco soles, él mismo es el tercer sol. Cuando Tezcatlipoca le roba a su esposa, deja de llover durante varios años. Después hace llover fuego, y aquel mundo se acaba.",
+        "fr": "Tlaloc habite une montagne sacrée et commande à la pluie, au tonnerre et à la grêle. Sa pluie peut faire pousser le maïs, mais il existe aussi des pluies de feu, de champignons et de pierres tranchantes qui le détruisent. Dans le récit des cinq soleils, il est lui-même le troisième soleil. Quand Tezcatlipoca lui vole son épouse, il retient la pluie pendant plusieurs années. Puis il fait pleuvoir du feu, et ce monde prend fin."
+      },
+      "origin": {
+        "sv": "De olika regnen är målade i Codex Borgia. Guden är äldre än aztekerna och dyrkades redan i Teotihuacan.",
+        "en": "The different rains are painted in the Codex Borgia. The god is older than the Aztecs and was worshipped already at Teotihuacan.",
+        "de": "Die verschiedenen Regen sind im Codex Borgia gemalt. Der Gott ist älter als die Azteken und wurde schon in Teotihuacan verehrt.",
+        "es": "Las distintas lluvias están pintadas en el Códice Borgia. El dios es más antiguo que los aztecas y ya se lo veneraba en Teotihuacan.",
+        "fr": "Les différentes pluies sont peintes dans le Codex Borgia. Le dieu est plus ancien que les Aztèques et était déjà vénéré à Teotihuacan."
+      },
+      "home": {
+        "sv": "Berget heter i dag Cerro Tláloc och ligger i Mexiko. På toppen finns en helgedom.",
+        "en": "The mountain is now called Cerro Tláloc and is in Mexico. There is a sanctuary on the summit.",
+        "de": "Der Berg heißt heute Cerro Tláloc und liegt in Mexiko. Auf dem Gipfel befindet sich ein Heiligtum.",
+        "es": "La montaña se llama hoy Cerro Tláloc y está en México. En la cima hay un santuario.",
+        "fr": "La montagne s’appelle aujourd’hui Cerro Tláloc et se trouve au Mexique. Un sanctuaire se dresse au sommet."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Tláloc, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tlaloc"
+        },
+        {
+          "title": "Tezcatlipoca, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tezcatlipoca"
+        }
+      ]
+    },
+    {
+      "id": "quetzalcoatl",
+      "tale": {
+        "sv": "Den femte världen har ännu inga människor. Quetzalcoatl går ned i dödsriket och hämtar benen efter dem som levde förut. På vägen upp skräms han av en vaktel, faller, och benen går sönder. Han samlar ihop dem och ger dem liv med sitt eget blod. Därför, berättar man, är människor olika långa.",
+        "en": "The fifth world has no people yet. Quetzalcoatl goes down to the land of the dead and fetches the bones of those who lived before. On the way up he is startled by a quail, falls, and the bones break. He gathers them and gives them life with his own blood. That is why, it is told, people come in different sizes.",
+        "de": "In der fünften Welt gibt es noch keine Menschen. Quetzalcoatl steigt ins Totenreich hinab und holt die Knochen derer, die früher lebten. Auf dem Rückweg erschreckt ihn eine Wachtel, er stürzt, und die Knochen zerbrechen. Er sammelt sie auf und gibt ihnen mit seinem eigenen Blut Leben. Deshalb, so erzählt man, sind Menschen verschieden groß.",
+        "es": "El quinto mundo aún no tiene seres humanos. Quetzalcóatl baja al país de los muertos y recoge los huesos de quienes vivieron antes. Al volver, una codorniz lo asusta, cae y los huesos se rompen. Los reúne y les da vida con su propia sangre. Por eso, se cuenta, las personas tienen distintos tamaños.",
+        "fr": "Le cinquième monde n’a pas encore d’humains. Quetzalcoatl descend au pays des morts et prend les os de ceux qui vivaient avant. En remontant, une caille l’effraie, il tombe, et les os se brisent. Il les rassemble et leur donne vie avec son propre sang. C’est pourquoi, raconte-t-on, les gens sont de tailles différentes."
+      },
+      "origin": {
+        "sv": "En av berättelserna om hur gudarna skapade dagens människor. Namnet bars också av präster och härskare, till exempel i sägnerna om Tula.",
+        "en": "One of the stories of how the gods created today’s people. The name was also borne by priests and rulers, as in the legends of Tula.",
+        "de": "Eine der Erzählungen, wie die Götter die heutigen Menschen schufen. Den Namen trugen auch Priester und Herrscher, etwa in den Sagen von Tula.",
+        "es": "Uno de los relatos sobre cómo los dioses crearon a los seres humanos actuales. El nombre lo llevaron también sacerdotes y gobernantes, como en las leyendas de Tula.",
+        "fr": "L’un des récits sur la création des humains actuels par les dieux. Le nom fut aussi porté par des prêtres et des souverains, comme dans les légendes de Tula."
+      },
+      "home": {
+        "sv": "På aztekernas tid var Cholula centrum för hans kult. Den befjädrade ormen finns också avbildad i det äldre Teotihuacan.",
+        "en": "In Aztec times Cholula was the centre of his cult. The feathered serpent is also depicted in the older city of Teotihuacan.",
+        "de": "Zur Zeit der Azteken war Cholula das Zentrum seines Kults. Die gefiederte Schlange ist auch im älteren Teotihuacan dargestellt.",
+        "es": "En tiempos de los aztecas, Cholula era el centro de su culto. La serpiente emplumada aparece también en la más antigua Teotihuacan.",
+        "fr": "À l’époque aztèque, Cholula était le centre de son culte. Le serpent à plumes est aussi représenté dans la cité plus ancienne de Teotihuacan."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Quetzalcōātl, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Quetzalcoatl"
+        },
+        {
+          "title": "Mictlāntēcutli, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mictl%C4%81nt%C4%93cutli"
+        },
+        {
+          "title": "Quetzalcóatl, Store norske leksikon",
+          "url": "https://snl.no/Quetzalc%C3%B3atl"
+        }
+      ]
+    },
+    {
+      "id": "tezcatlipoca",
+      "tale": {
+        "sv": "Före världen finns bara havet och odjuret Cipactli. Tezcatlipoca lockar upp det med sin egen fot, och det biter av den. Tillsammans med Quetzalcoatl fångar han odjuret och gör land av dess kropp. Sedan blir han den första solen. Quetzalcoatl blir arg och slår ned honom från himlen. Då förvandlas Tezcatlipoca till en jaguar och förstör världen.",
+        "en": "Before the world there is only the sea and the monster Cipactli. Tezcatlipoca lures it up with his own foot, and it bites the foot off. Together with Quetzalcoatl he catches the monster and makes land from its body. Then he becomes the first sun. Quetzalcoatl grows angry and knocks him out of the sky. Tezcatlipoca turns into a jaguar and destroys the world.",
+        "de": "Vor der Welt gibt es nur das Meer und das Ungeheuer Cipactli. Tezcatlipoca lockt es mit seinem eigenen Fuß herauf, und es beißt ihn ab. Gemeinsam mit Quetzalcoatl fängt er das Ungeheuer und macht aus seinem Körper Land. Dann wird er die erste Sonne. Quetzalcoatl wird zornig und schlägt ihn vom Himmel. Da verwandelt sich Tezcatlipoca in einen Jaguar und zerstört die Welt.",
+        "es": "Antes del mundo solo existen el mar y el monstruo Cipactli. Tezcatlipoca lo atrae con su propio pie, y el monstruo se lo arranca. Junto con Quetzalcóatl lo captura y hace tierra de su cuerpo. Después se convierte en el primer sol. Quetzalcóatl se enfada y lo derriba del cielo. Entonces Tezcatlipoca se transforma en jaguar y destruye el mundo.",
+        "fr": "Avant le monde, il n’y a que la mer et le monstre Cipactli. Tezcatlipoca l’attire avec son propre pied, et le monstre l’arrache. Avec Quetzalcoatl, il le capture et fait de son corps la terre. Il devient ensuite le premier soleil. Quetzalcoatl se fâche et le fait tomber du ciel. Tezcatlipoca se change alors en jaguar et détruit le monde."
+      },
+      "origin": {
+        "sv": "En av flera aztekiska skapelseberättelser. På bilder saknar han ofta ena foten.",
+        "en": "One of several Aztec creation stories. In pictures he often lacks one foot.",
+        "de": "Eine von mehreren aztekischen Schöpfungserzählungen. Auf Bildern fehlt ihm oft ein Fuß.",
+        "es": "Uno de varios relatos aztecas de la creación. En las imágenes le suele faltar un pie.",
+        "fr": "L’un de plusieurs récits aztèques de la création. Sur les images, il lui manque souvent un pied."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma i centrala Mexiko. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to central Mexico. A god has no place of his own on the map.",
+        "de": "Die Überlieferung gehört nach Zentralmexiko. Ein Gott hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece al centro de México. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient au centre du Mexique. Un dieu n’a pas de lieu à lui sur la carte."
+      },
+      "note": {
+        "sv": "Namnet översätts ofta ”rykande spegel”. Speglar gjordes av den svarta stenen obsidian.",
+        "en": "The name is often translated as “smoking mirror”. Mirrors were made of the black stone obsidian.",
+        "de": "Der Name wird oft mit „rauchender Spiegel“ übersetzt. Spiegel wurden aus dem schwarzen Stein Obsidian gefertigt.",
+        "es": "El nombre suele traducirse como «espejo humeante». Los espejos se hacían de obsidiana, una piedra negra.",
+        "fr": "Le nom est souvent traduit par « miroir fumant ». Les miroirs étaient faits d’obsidienne, une pierre noire."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Tezcatlipoca, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tezcatlipoca"
+        }
+      ]
+    },
+    {
+      "id": "mictlantecuhtli",
+      "tale": {
+        "sv": "När Quetzalcoatl kommer för att hämta människornas ben ställer Mictlantecuhtli ett villkor. Gästen måste gå genom dödsriket fyra gånger medan en snäcka ljuder. Men snäckan har inga hål. Då låter Quetzalcoatl maskar göra hål i den, och bin flyger in så att den ljuder. Dödsguden ångrar sig och låter gräva en grop, men benen kommer ändå upp till de levande.",
+        "en": "When Quetzalcoatl comes to fetch the bones of humankind, Mictlantecuhtli sets a condition. The visitor must travel through his realm four times while a shell trumpet sounds. But the shell has no holes. So Quetzalcoatl has worms bore holes in it, and bees fly in and make it sound. The god of death changes his mind and has a pit dug, but the bones still reach the land of the living.",
+        "de": "Als Quetzalcoatl die Knochen der Menschen holen will, stellt Mictlantecuhtli eine Bedingung. Der Gast muss viermal durch das Totenreich ziehen, während ein Muschelhorn ertönt. Doch die Muschel hat keine Löcher. Da lässt Quetzalcoatl Würmer Löcher bohren, und Bienen fliegen hinein und bringen sie zum Klingen. Der Totengott besinnt sich anders und lässt eine Grube graben, doch die Knochen gelangen trotzdem zu den Lebenden.",
+        "es": "Cuando Quetzalcóatl llega para llevarse los huesos de los seres humanos, Mictlantecuhtli pone una condición. El visitante debe recorrer su reino cuatro veces mientras suena una caracola. Pero la caracola no tiene agujeros. Entonces Quetzalcóatl hace que unos gusanos la perforen, y las abejas entran y la hacen sonar. El dios de la muerte cambia de idea y manda cavar un foso, pero los huesos llegan igualmente a los vivos.",
+        "fr": "Quand Quetzalcoatl vient chercher les os des humains, Mictlantecuhtli pose une condition. Le visiteur doit parcourir quatre fois son royaume pendant que sonne une conque. Mais la conque n’a pas de trous. Quetzalcoatl fait alors percer des trous par des vers, et des abeilles y entrent et la font sonner. Le dieu de la mort se ravise et fait creuser une fosse, mais les os parviennent quand même chez les vivants."
+      },
+      "origin": {
+        "sv": "En av versionerna av hur dagens människor blev till. Döda begravdes med gåvor att ge honom och hans hustru Mictecacihuatl.",
+        "en": "One version of how today’s people came to be. The dead were buried with gifts to give him and his wife Mictecacihuatl.",
+        "de": "Eine der Fassungen, wie die heutigen Menschen entstanden. Tote wurden mit Gaben für ihn und seine Frau Mictecacihuatl begraben.",
+        "es": "Una de las versiones de cómo surgieron los seres humanos actuales. A los muertos se los enterraba con ofrendas para él y su esposa Mictecacihuatl.",
+        "fr": "L’une des versions de l’origine des humains actuels. Les morts étaient enterrés avec des offrandes pour lui et son épouse Mictecacihuatl."
+      },
+      "home": {
+        "sv": "Mictlan finns inte på kartan. Två statyer av guden i naturlig storlek har hittats vid Templo Mayor i Mexico City.",
+        "en": "Mictlan is not on the map. Two life-size statues of the god have been found near the Templo Mayor in Mexico City.",
+        "de": "Mictlan steht auf keiner Karte. Zwei lebensgroße Statuen des Gottes wurden beim Templo Mayor in Mexiko-Stadt gefunden.",
+        "es": "El Mictlán no está en el mapa. Junto al Templo Mayor, en Ciudad de México, se han hallado dos estatuas del dios de tamaño natural.",
+        "fr": "Le Mictlan n’est pas sur la carte. Deux statues du dieu grandeur nature ont été trouvées près du Templo Mayor, à Mexico."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Mictlāntēcutli, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mictl%C4%81nt%C4%93cutli"
+        }
+      ]
+    },
+    {
+      "id": "nanahuatzin",
+      "tale": {
+        "sv": "Världen behöver en ny sol, och någon måste offra sig i elden. Den rike Tecciztecatl vill gärna bli sol. Fyra gånger tar han sats, och fyra gånger vågar han inte. Då reser sig Nanahuatzin, fattig och full av sår, och hoppar rakt in i lågorna. Tecciztecatl skäms och hoppar efter. Två solar stiger upp. En gud kastar en kanin i ansiktet på den andra, som bleknar och blir månen.",
+        "en": "The world needs a new sun, and someone must sacrifice himself in the fire. The rich Tecciztecatl is eager to become the sun. Four times he tries, and four times his courage fails. Then Nanahuatzin rises, poor and covered in sores, and leaps straight into the flames. Tecciztecatl is ashamed and jumps after him. Two suns appear. A god throws a rabbit in the face of the second, which fades and becomes the moon.",
+        "de": "Die Welt braucht eine neue Sonne, und jemand muss sich im Feuer opfern. Der reiche Tecciztecatl will gern die Sonne werden. Viermal nimmt er Anlauf, und viermal verlässt ihn der Mut. Da erhebt sich Nanahuatzin, arm und voller Wunden, und springt mitten in die Flammen. Tecciztecatl schämt sich und springt hinterher. Zwei Sonnen gehen auf. Ein Gott wirft der zweiten ein Kaninchen ins Gesicht, sie verblasst und wird zum Mond.",
+        "es": "El mundo necesita un nuevo sol, y alguien debe sacrificarse en el fuego. El rico Tecciztécatl está deseoso de ser el sol. Cuatro veces lo intenta, y cuatro veces le falta el valor. Entonces se levanta Nanahuatzin, pobre y cubierto de llagas, y salta directo a las llamas. Tecciztécatl se avergüenza y salta tras él. Aparecen dos soles. Un dios arroja un conejo a la cara del segundo, que palidece y se convierte en la luna.",
+        "fr": "Le monde a besoin d’un nouveau soleil, et quelqu’un doit se sacrifier dans le feu. Le riche Tecciztecatl veut bien devenir le soleil. Quatre fois il essaie, et quatre fois le courage lui manque. Nanahuatzin, pauvre et couvert de plaies, se lève alors et saute droit dans les flammes. Honteux, Tecciztecatl saute après lui. Deux soleils apparaissent. Un dieu jette un lapin au visage du second, qui pâlit et devient la lune."
+      },
+      "origin": {
+        "sv": "Berättelsen skrevs ned av munken Bernardino de Sahagún.",
+        "en": "The story was written down by the friar Bernardino de Sahagún.",
+        "de": "Die Erzählung schrieb der Mönch Bernardino de Sahagún auf.",
+        "es": "El relato lo recogió el fraile Bernardino de Sahagún.",
+        "fr": "Le récit fut mis par écrit par le frère Bernardino de Sahagún."
+      },
+      "home": {
+        "sv": "Mexica förlade berättelsen till Teotihuacan, en stad som redan då var en ruin.",
+        "en": "The Mexica set the story in Teotihuacan, a city that was already in ruins by then.",
+        "de": "Die Mexica verlegten die Erzählung nach Teotihuacan, eine Stadt, die damals schon Ruine war.",
+        "es": "Los mexicas situaban el relato en Teotihuacan, ciudad que entonces ya estaba en ruinas.",
+        "fr": "Les Mexicas situaient le récit à Teotihuacan, une cité alors déjà en ruine."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Nanahuatzin, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nanahuatzin"
+        },
+        {
+          "title": "Five Suns, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Five_Suns"
+        }
+      ]
+    }
+  ]
+}

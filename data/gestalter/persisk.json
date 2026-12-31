@@ -1,0 +1,257 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "persisk",
+  "characters": [
+    {
+      "id": "ahura-mazda",
+      "tale": {
+        "sv": "Enligt den zoroastriska traditionen är Ahura Mazda evig och inte skapad av någon. Profeten Zarathustra får en uppenbarelse och lär ut att Ahura Mazda är källan till allt gott och den som är värd att dyrkas. Mot honom står Angra Mainyu, den förstörande anden. Zoroastrismen är en levande religion, och de troende ber till Ahura Mazda än i dag.",
+        "en": "According to Zoroastrian tradition, Ahura Mazda is eternal and was not created by anyone. The prophet Zoroaster receives a vision and teaches that Ahura Mazda is the source of all good and the one worthy of worship. Against him stands Angra Mainyu, the destructive spirit. Zoroastrianism is a living religion, and believers still pray to Ahura Mazda today.",
+        "de": "Nach zoroastrischer Überlieferung ist Ahura Mazda ewig und von niemandem erschaffen. Der Prophet Zarathustra empfängt eine Offenbarung und lehrt, dass Ahura Mazda die Quelle alles Guten und der Verehrung würdig ist. Ihm gegenüber steht Angra Mainyu, der zerstörende Geist. Der Zoroastrismus ist eine lebendige Religion, und Gläubige beten noch heute zu Ahura Mazda.",
+        "es": "Según la tradición zoroástrica, Ahura Mazda es eterno y nadie lo creó. El profeta Zoroastro recibe una visión y enseña que Ahura Mazda es la fuente de todo bien y el que merece ser adorado. Frente a él está Angra Mainyu, el espíritu destructor. El zoroastrismo es una religión viva, y los creyentes siguen rezando hoy a Ahura Mazda.",
+        "fr": "Selon la tradition zoroastrienne, Ahura Mazda est éternel et n’a été créé par personne. Le prophète Zoroastre reçoit une vision et enseigne qu’Ahura Mazda est la source de tout bien et celui qui mérite d’être adoré. Face à lui se tient Angra Mainyu, l’esprit destructeur. Le zoroastrisme est une religion vivante, et les croyants prient encore Ahura Mazda aujourd’hui."
+      },
+      "origin": {
+        "sv": "Zoroastrismens heliga texter kallas Avesta. Kung Dareios den store nämner Ahura Mazda i inskriften i Behistun.",
+        "en": "The sacred texts of Zoroastrianism are called the Avesta. King Darius the Great names Ahura Mazda in the Behistun inscription.",
+        "de": "Die heiligen Texte des Zoroastrismus heißen Avesta. König Dareios der Große nennt Ahura Mazda in der Inschrift von Bisotun.",
+        "es": "Los textos sagrados del zoroastrismo se llaman Avesta. El rey Darío el Grande nombra a Ahura Mazda en la inscripción de Behistún.",
+        "fr": "Les textes sacrés du zoroastrisme s’appellent l’Avesta. Le roi Darius le Grand nomme Ahura Mazda dans l’inscription de Behistun."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma i det gamla Iran. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to ancient Iran. A god has no place of his own on the map.",
+        "de": "Die Überlieferung gehört ins alte Iran. Ein Gott hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece al antiguo Irán. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient à l’Iran ancien. Un dieu n’a pas de lieu à lui sur la carte."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ahura Mazda, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ahura_Mazda"
+        }
+      ]
+    },
+    {
+      "id": "anahita",
+      "tale": {
+        "sv": "I en av zoroastrismens hymner är Anahita en stark och vacker kvinna klädd i bäverskinn. Hon kör en vagn med fyra hästar: vinden, regnet, molnet och snöslasket. Samtidigt är hon själv den väldiga flod som alla världens vatten kommer från. Hon får grödor och hjordar att växa. Man ber till henne om fruktsamhet, kunskap och seger.",
+        "en": "In one of the Zoroastrian hymns Anahita is a strong and beautiful woman dressed in beaver skins. She drives a chariot with four horses: the wind, the rain, the cloud and the sleet. At the same time she is herself the mighty river that is the source of all the waters of the world. She makes crops and herds grow. People pray to her for fertility, knowledge and victory.",
+        "de": "In einer der zoroastrischen Hymnen ist Anahita eine starke, schöne Frau in Biberfellen. Sie lenkt einen Wagen mit vier Pferden: Wind, Regen, Wolke und Graupel. Zugleich ist sie selbst der gewaltige Fluss, aus dem alle Wasser der Welt kommen. Sie lässt Feldfrüchte und Herden gedeihen. Man betet zu ihr um Fruchtbarkeit, Wissen und Sieg.",
+        "es": "En uno de los himnos zoroástricos, Anahita es una mujer fuerte y hermosa vestida con pieles de castor. Conduce un carro con cuatro caballos: el viento, la lluvia, la nube y el aguanieve. A la vez, ella misma es el inmenso río del que vienen todas las aguas del mundo. Hace crecer las cosechas y los rebaños. Se le pide fertilidad, saber y victoria.",
+        "fr": "Dans l’un des hymnes zoroastriens, Anahita est une femme forte et belle vêtue de peaux de castor. Elle conduit un char à quatre chevaux : le vent, la pluie, le nuage et le grésil. Elle est en même temps le fleuve immense d’où viennent toutes les eaux du monde. Elle fait croître les récoltes et les troupeaux. On la prie pour la fertilité, le savoir et la victoire."
+      },
+      "origin": {
+        "sv": "Hymnen heter Aban Yasht och hör till Avesta, zoroastrismens heliga texter.",
+        "en": "The hymn is called the Aban Yasht and belongs to the Avesta, the sacred texts of Zoroastrianism.",
+        "de": "Die Hymne heißt Aban Yascht und gehört zum Avesta, den heiligen Texten des Zoroastrismus.",
+        "es": "El himno se llama Aban Yasht y forma parte del Avesta, los textos sagrados del zoroastrismo.",
+        "fr": "L’hymne s’appelle l’Aban Yasht et fait partie de l’Avesta, les textes sacrés du zoroastrisme."
+      },
+      "home": {
+        "sv": "Hennes tempel byggdes vid bäckar och andra vattendrag. Ett berömt tempel låg i Ekbatana, dagens Hamadan i Iran.",
+        "en": "Her temples were built by streams and other watercourses. A famous temple stood in Ecbatana, present-day Hamadan in Iran.",
+        "de": "Ihre Tempel standen an Bächen und anderen Wasserläufen. Ein berühmter Tempel stand in Ekbatana, dem heutigen Hamadan im Iran.",
+        "es": "Sus templos se construían junto a arroyos y otros cursos de agua. Un templo famoso estaba en Ecbatana, la actual Hamadán, en Irán.",
+        "fr": "Ses temples étaient bâtis près de ruisseaux et d’autres cours d’eau. Un temple célèbre se trouvait à Ecbatane, l’actuelle Hamadan, en Iran."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Anahita, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Anahita"
+        }
+      ]
+    },
+    {
+      "id": "mithra",
+      "tale": {
+        "sv": "Mithra sover aldrig. Enligt hymnen till honom når han bergen före solen, i gyllene glans, och blickar ut över landet. Ingen kan lura honom. Den som håller sina löften får hans hjälp, men den som bryter ett avtal råkar illa ut. Han skyddar också boskapen, skörden och vattnet. I en senare text dömer han de dödas själar vid bron som alla måste gå över.",
+        "en": "Mithra never sleeps. According to the hymn to him he reaches the mountains before the sun, in golden splendour, and looks out over the land. No one can deceive him. Those who keep their promises receive his help, but those who break a contract come to grief. He also protects the cattle, the harvest and the waters. In a later text he judges the souls of the dead at the bridge that all must cross.",
+        "de": "Mithra schläft nie. Der Hymne an ihn zufolge erreicht er die Berge vor der Sonne, in goldenem Glanz, und blickt über das Land. Niemand kann ihn täuschen. Wer seine Versprechen hält, erhält seine Hilfe, doch wer einen Vertrag bricht, dem ergeht es schlecht. Er schützt auch das Vieh, die Ernte und das Wasser. In einem späteren Text richtet er an der Brücke, die alle überqueren müssen, über die Seelen der Toten.",
+        "es": "Mitra nunca duerme. Según el himno que se le dedica, llega a las montañas antes que el sol, con brillo dorado, y contempla la tierra. Nadie puede engañarlo. Quien cumple sus promesas recibe su ayuda, pero a quien rompe un pacto le va mal. También protege el ganado, la cosecha y las aguas. En un texto posterior juzga a las almas de los muertos en el puente que todos deben cruzar.",
+        "fr": "Mithra ne dort jamais. Selon l’hymne qui lui est consacré, il atteint les montagnes avant le soleil, dans un éclat doré, et contemple le pays. Personne ne peut le tromper. Celui qui tient ses promesses reçoit son aide, mais celui qui rompt un pacte s’attire le malheur. Il protège aussi le bétail, la récolte et les eaux. Dans un texte plus tardif, il juge les âmes des morts au pont que tous doivent franchir."
+      },
+      "origin": {
+        "sv": "Hymnen heter Mihr Yasht och hör till Avesta, zoroastrismens heliga texter.",
+        "en": "The hymn is called the Mihr Yasht and belongs to the Avesta, the sacred texts of Zoroastrianism.",
+        "de": "Die Hymne heißt Mihr Yascht und gehört zum Avesta, den heiligen Texten des Zoroastrismus.",
+        "es": "El himno se llama Mihr Yasht y forma parte del Avesta, los textos sagrados del zoroastrismo.",
+        "fr": "L’hymne s’appelle le Mihr Yasht et fait partie de l’Avesta, les textes sacrés du zoroastrisme."
+      },
+      "home": {
+        "sv": "Mithra bor enligt hymnen på berget Hara Berezaiti, som vi inte sätter ut på kartan. Festen Mehregan firas till Mithras ära.",
+        "en": "According to the hymn, Mithra lives on the mountain Hara Berezaiti, which we do not place on the map. The festival of Mehregan is held in honour of Mithra.",
+        "de": "Der Hymne zufolge wohnt Mithra auf dem Berg Hara Berezaiti, den wir nicht auf der Karte verorten. Das Fest Mehregan wird zu Ehren Mithras gefeiert.",
+        "es": "Según el himno, Mitra vive en el monte Hara Berezaiti, que no situamos en el mapa. La fiesta de Mehregan se celebra en honor de Mitra.",
+        "fr": "Selon l’hymne, Mithra habite le mont Hara Berezaiti, que nous ne plaçons pas sur la carte. La fête de Mehregan est célébrée en l’honneur de Mithra."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Mithra, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mithra"
+        }
+      ]
+    },
+    {
+      "id": "simorg",
+      "tale": {
+        "sv": "Pojken Zal föds med vitt hår. Fadern Sam skäms och lämnar honom på berget Alborz. Där har fågeln Simorg sitt bo, och hon tar hand om honom tills han är vuxen. När Sam ångrar sig och hämtar sin son får Zal en av hennes fjädrar. Om han bränner den kommer hon till hans hjälp. Så hjälper hon hans fru när sonen Rostam ska födas.",
+        "en": "The boy Zal is born with white hair. His father Sam is ashamed and leaves him on Mount Alborz. There the bird Simorgh has her nest, and she cares for him until he is grown. When Sam repents and fetches his son, Zal is given one of her feathers. If he burns it, she will come to his aid. In this way she helps his wife when their son Rostam is to be born.",
+        "de": "Der Junge Zal kommt mit weißem Haar zur Welt. Sein Vater Sam schämt sich und setzt ihn auf dem Berg Alborz aus. Dort hat der Vogel Simurgh sein Nest und sorgt für ihn, bis er erwachsen ist. Als Sam bereut und seinen Sohn holt, bekommt Zal eine Feder des Vogels. Wenn er sie verbrennt, kommt Simurgh ihm zu Hilfe. So hilft der Vogel Zals Frau, als ihr Sohn Rostam geboren werden soll.",
+        "es": "El niño Zal nace con el pelo blanco. Su padre, Sam, se avergüenza y lo abandona en el monte Alborz. Allí tiene su nido el ave Simurg, que lo cuida hasta que es mayor. Cuando Sam se arrepiente y va a buscar a su hijo, Zal recibe una de sus plumas. Si la quema, ella acudirá en su ayuda. Así ayuda a su esposa cuando va a nacer su hijo Rostam.",
+        "fr": "Le petit Zal naît avec les cheveux blancs. Son père Sam a honte et l’abandonne sur le mont Alborz. L’oiseau Simorgh y a son nid et prend soin de lui jusqu’à l’âge adulte. Quand Sam se repent et vient chercher son fils, Zal reçoit une de ses plumes. S’il la brûle, elle viendra à son secours. C’est ainsi qu’elle aide sa femme à la naissance de leur fils Rostam."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Shahname, Kungaboken, av Ferdousi. I det äldre Avesta finns fågeln Saena, vars träd bär alla växters frön.",
+        "en": "The story is in the Shahnameh, the Book of Kings, by Ferdowsi. The older Avesta has the bird Saena, whose tree bears the seeds of all plants.",
+        "de": "Die Erzählung steht im Schahname, dem Buch der Könige, von Ferdousi. Im älteren Avesta gibt es den Vogel Saena, dessen Baum die Samen aller Pflanzen trägt.",
+        "es": "El relato está en el Shahnameh, el Libro de los Reyes, de Ferdousí. En el Avesta, más antiguo, aparece el ave Saena, cuyo árbol lleva las semillas de todas las plantas.",
+        "fr": "Le récit se trouve dans le Shahnameh, le Livre des Rois, de Ferdowsi. L’Avesta, plus ancien, connaît l’oiseau Saena, dont l’arbre porte les graines de toutes les plantes."
+      },
+      "home": {
+        "sv": "Simorgs bo ligger på berget Alborz i berättelsen. Vi vet inte vilket berg som menas.",
+        "en": "In the story Simorgh’s nest is on Mount Alborz. We do not know which mountain is meant.",
+        "de": "In der Erzählung liegt Simurghs Nest auf dem Berg Alborz. Welcher Berg gemeint ist, wissen wir nicht.",
+        "es": "En el relato, el nido de Simurg está en el monte Alborz. No sabemos a qué montaña se refiere.",
+        "fr": "Dans le récit, le nid de Simorgh est sur le mont Alborz. Nous ne savons pas de quelle montagne il s’agit."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Simorḡ, Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/simorg/"
+        },
+        {
+          "title": "Zāl, Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/zal/"
+        }
+      ]
+    },
+    {
+      "id": "rostam",
+      "tale": {
+        "sv": "Rostam rider på hästen Rakhsh och klarar sju svåra prov. Han får en son, Sohrab, med Tahmina, men träffar honom aldrig. När Sohrab är vuxen möts de i strid på var sin sida, utan att veta vem den andre är. Rostam ger honom ett dödligt sår. Först då ser han armbandet som han en gång gav till Tahmina, och förstår att det är hans egen son.",
+        "en": "Rostam rides the horse Rakhsh and completes seven hard trials. He has a son, Sohrab, with Tahmina, but never meets him. When Sohrab is grown they face each other in battle on opposite sides, without knowing who the other is. Rostam gives him a fatal wound. Only then does he see the armband he once gave to Tahmina, and understands that this is his own son.",
+        "de": "Rostam reitet das Pferd Rachsch und besteht sieben schwere Prüfungen. Mit Tahmina hat er einen Sohn, Sohrab, den er nie kennenlernt. Als Sohrab erwachsen ist, stehen sie einander im Kampf gegenüber, ohne zu wissen, wer der andere ist. Rostam verwundet ihn tödlich. Erst da sieht er den Armreif, den er einst Tahmina gab, und begreift, dass es sein eigener Sohn ist.",
+        "es": "Rostam monta el caballo Rakhsh y supera siete duras pruebas. Tiene un hijo, Sohrab, con Tahmina, pero no llega a conocerlo. Cuando Sohrab es mayor, se enfrentan en combate en bandos opuestos, sin saber quién es el otro. Rostam lo hiere de muerte. Solo entonces ve el brazalete que una vez dio a Tahmina y comprende que es su propio hijo.",
+        "fr": "Rostam monte le cheval Rakhsh et accomplit sept rudes épreuves. Il a un fils, Sohrab, avec Tahmina, mais ne le rencontre jamais. Quand Sohrab est adulte, ils s’affrontent au combat dans des camps opposés, sans savoir qui est l’autre. Rostam le blesse à mort. Alors seulement, il voit le brassard qu’il avait donné à Tahmina et comprend que c’est son propre fils."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Shahname, Kungaboken, av 900-talspoeten Ferdousi. Rostam var känd redan på 600-talet.",
+        "en": "The story is in the Shahnameh, the Book of Kings, by the 10th-century poet Ferdowsi. Rostam was already well known in the 7th century.",
+        "de": "Die Erzählung steht im Schahname, dem Buch der Könige, des Dichters Ferdousi aus dem 10. Jahrhundert. Rostam war schon im 7. Jahrhundert bekannt.",
+        "es": "El relato está en el Shahnameh, el Libro de los Reyes, de Ferdousí, poeta del siglo X. Rostam ya era conocido en el siglo VII.",
+        "fr": "Le récit se trouve dans le Shahnameh, le Livre des Rois, de Ferdowsi, poète du Xe siècle. Rostam était déjà connu au VIIe siècle."
+      },
+      "home": {
+        "sv": "Rostams släkt härskar i Sistan, i dagens Iran och Afghanistan.",
+        "en": "Rostam’s family rules in Sistan, in present-day Iran and Afghanistan.",
+        "de": "Rostams Familie herrscht in Sistan, im heutigen Iran und Afghanistan.",
+        "es": "La familia de Rostam gobierna en Sistán, en los actuales Irán y Afganistán.",
+        "fr": "La famille de Rostam règne au Sistan, dans l’Iran et l’Afghanistan actuels."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Rostam, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rostam"
+        },
+        {
+          "title": "Rostam and Sohrab, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rostam_and_Sohrab"
+        }
+      ]
+    },
+    {
+      "id": "zahhak",
+      "tale": {
+        "sv": "Ondskans ande Ahriman kysser kung Zahhak på axlarna, och ur dem växer två svarta ormar. De ska matas med människohjärnor varje dag. Smeden Kaveh har mist sina barn och får nog. Han sätter sitt läderförkläde på ett spjut som en fana och samlar folket till uppror. Tillsammans med Fereydun störtar de Zahhak, som kedjas fast i en grotta under berget Damavand.",
+        "en": "The evil spirit Ahriman kisses King Zahhak on the shoulders, and two black snakes grow from them. They must be fed human brains every day. The blacksmith Kaveh has lost his children and has had enough. He fixes his leather apron to a spear as a banner and gathers the people to revolt. Together with Fereydun they overthrow Zahhak, who is chained in a cave beneath Mount Damavand.",
+        "de": "Der böse Geist Ahriman küsst König Zahhak auf die Schultern, und aus ihnen wachsen zwei schwarze Schlangen. Sie müssen täglich mit Menschenhirn gefüttert werden. Der Schmied Kaveh hat seine Kinder verloren und hat genug. Er bindet seine Lederschürze als Banner an einen Speer und ruft das Volk zum Aufstand. Gemeinsam mit Fereydun stürzen sie Zahhak, der in einer Höhle unter dem Berg Damawand angekettet wird.",
+        "es": "El espíritu maligno Ahriman besa al rey Zahhak en los hombros, y de ellos crecen dos serpientes negras. Hay que alimentarlas cada día con cerebros humanos. El herrero Kaveh ha perdido a sus hijos y no aguanta más. Pone su delantal de cuero en una lanza como estandarte y reúne al pueblo para rebelarse. Junto con Fereydun derrocan a Zahhak, que queda encadenado en una cueva bajo el monte Damavand.",
+        "fr": "L’esprit du mal Ahriman embrasse le roi Zahhak sur les épaules, et deux serpents noirs en poussent. Il faut les nourrir chaque jour de cervelles humaines. Le forgeron Kaveh a perdu ses enfants et n’en peut plus. Il fixe son tablier de cuir à une lance en guise de bannière et soulève le peuple. Avec Fereydun, ils renversent Zahhak, qui est enchaîné dans une grotte sous le mont Damavand."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Shahname, Kungaboken, av poeten Ferdousi.",
+        "en": "The story is in the Shahnameh, the Book of Kings, by the poet Ferdowsi.",
+        "de": "Die Erzählung steht im Schahname, dem Buch der Könige, des Dichters Ferdousi.",
+        "es": "El relato está en el Shahnameh, el Libro de los Reyes, del poeta Ferdousí.",
+        "fr": "Le récit se trouve dans le Shahnameh, le Livre des Rois, du poète Ferdowsi."
+      },
+      "home": {
+        "sv": "Sägnens berg har senare fått sin plats vid Damavand i Iran.",
+        "en": "The mountain of the legend was later identified with Damavand in Iran.",
+        "de": "Der Berg der Sage wurde später mit dem Damawand im Iran gleichgesetzt.",
+        "es": "La montaña de la leyenda se identificó más tarde con el Damavand, en Irán.",
+        "fr": "La montagne de la légende a plus tard été identifiée au Damavand, en Iran."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig. I det äldre Avesta är han draken Azhi Dahaka med tre huvuden, och Fereydun dödar honom.",
+        "en": "The sources differ. In the older Avesta he is Azhi Dahaka, a dragon with three heads, and Fereydun kills him.",
+        "de": "Die Quellen unterscheiden sich. Im älteren Avesta ist er Azhi Dahaka, ein Drache mit drei Köpfen, und Fereydun tötet ihn.",
+        "es": "Las fuentes difieren. En el Avesta, más antiguo, es Azhi Dahaka, un dragón de tres cabezas, y Fereydun lo mata.",
+        "fr": "Les sources divergent. Dans l’Avesta, plus ancien, il est Azhi Dahaka, un dragon à trois têtes, et Fereydun le tue."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Zahhak, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Zahhak"
+        },
+        {
+          "title": "Kāva, Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/kava-hero/"
+        },
+        {
+          "title": "Fereydun, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fereydun"
+        }
+      ]
+    },
+    {
+      "id": "jamshid",
+      "tale": {
+        "sv": "Kung Jamshid lär människorna att smida vapen, väva och sy. Han låter demoner lyfta hans tron i luften på vårens första dag, och så börjar man fira nyåret nouruz. I trehundra år är ingen sjuk och ingen dör. Men Jamshid blir högmodig och säger att han är en gud. Då förlorar han sin kungliga glans, folket överger honom och Zahhak tar hans tron.",
+        "en": "King Jamshid teaches people to make weapons, weave and sew. He has demons lift his throne into the air on the first day of spring, and so people begin to celebrate the new year, Nowruz. For three hundred years no one is ill and no one dies. But Jamshid grows proud and claims to be a god. Then he loses his royal glory, his people abandon him and Zahhak takes his throne.",
+        "de": "König Dschamschid lehrt die Menschen, Waffen zu schmieden, zu weben und zu nähen. Am ersten Frühlingstag lässt er Dämonen seinen Thron in die Luft heben, und so beginnt man, das Neujahrsfest Nouruz zu feiern. Dreihundert Jahre lang ist niemand krank, und niemand stirbt. Doch Dschamschid wird hochmütig und behauptet, ein Gott zu sein. Da verliert er seinen königlichen Glanz, das Volk verlässt ihn, und Zahhak nimmt seinen Thron.",
+        "es": "El rey Yamshid enseña a la gente a fabricar armas, tejer y coser. El primer día de la primavera hace que unos demonios eleven su trono por el aire, y así se empieza a celebrar el año nuevo, el Nouruz. Durante trescientos años nadie enferma ni muere. Pero Yamshid se vuelve soberbio y dice ser un dios. Entonces pierde su gloria real, el pueblo lo abandona y Zahhak ocupa su trono.",
+        "fr": "Le roi Jamshid apprend aux humains à fabriquer des armes, à tisser et à coudre. Le premier jour du printemps, il fait soulever son trône dans les airs par des démons, et l’on commence ainsi à fêter le nouvel an, Norouz. Pendant trois cents ans, personne n’est malade et personne ne meurt. Mais Jamshid devient orgueilleux et prétend être un dieu. Il perd alors sa gloire royale, son peuple l’abandonne et Zahhak prend son trône."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Shahname, Kungaboken, av Ferdousi. I det äldre Avesta heter han Yima.",
+        "en": "The story is in the Shahnameh, the Book of Kings, by Ferdowsi. In the older Avesta he is called Yima.",
+        "de": "Die Erzählung steht im Schahname, dem Buch der Könige, von Ferdousi. Im älteren Avesta heißt er Yima.",
+        "es": "El relato está en el Shahnameh, el Libro de los Reyes, de Ferdousí. En el Avesta, más antiguo, se llama Yima.",
+        "fr": "Le récit se trouve dans le Shahnameh, le Livre des Rois, de Ferdowsi. Dans l’Avesta, plus ancien, il s’appelle Yima."
+      },
+      "home": {
+        "sv": "Berättelsen hör hemma i Iran. Den förklarar hur festen nouruz började.",
+        "en": "The story belongs to Iran. It explains how the festival of Nowruz began.",
+        "de": "Die Erzählung gehört in den Iran. Sie erklärt, wie das Fest Nouruz entstand.",
+        "es": "El relato pertenece a Irán. Explica cómo empezó la fiesta del Nouruz.",
+        "fr": "Le récit appartient à l’Iran. Il explique l’origine de la fête de Norouz."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig om hur länge han var kung, från 400 till 1 000 år.",
+        "en": "The sources differ on how long he was king, from 400 to 1,000 years.",
+        "de": "Die Quellen nennen unterschiedlich lange Regierungszeiten, von 400 bis 1000 Jahren.",
+        "es": "Las fuentes no coinciden en cuánto tiempo reinó, de 400 a 1000 años.",
+        "fr": "Les sources divergent sur la durée de son règne, de 400 à 1000 ans."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Jamšid, Encyclopaedia Iranica",
+          "url": "https://www.iranicaonline.org/articles/jamsid-ii/"
+        },
+        {
+          "title": "Jamshid, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Jamshid"
+        }
+      ]
+    }
+  ]
+}

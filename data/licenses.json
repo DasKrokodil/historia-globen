@@ -15,6 +15,8 @@
     {
       "license": "Alla rättigheter förbehållna (bara länkad som källa, ingen text kopierad)",
       "sourceIds": [
+        "brewminate-chavin",
+        "chitrolekha-kumartuli",
         "dday-story-what-is-d-day",
         "eh-battle-abbey-history",
         "eh-waverley-abbey-history",
@@ -26,10 +28,14 @@
         "iwm-what-was-jutland",
         "jacar-yalu-1894",
         "lex-karl-gustav-krigene",
+        "medievalists-flamlandare",
+        "musawwarat-lejontemplet",
         "natgeo-hittite-chariots",
+        "penn-museum-stridsvagnar",
         "schurger-lutzen-2015",
         "spalinger-kadesh-abydos",
-        "tacitus-poltava-1709"
+        "tacitus-poltava-1709",
+        "warhistory-courtrai-1302"
       ]
     },
     {
@@ -579,6 +585,7 @@
         "esa-iss-faktaruta",
         "esa-iss-first-module-1998",
         "esa-rosetta-faktablad",
+        "esa-rosetta-lander",
         "ethw-tokaido-shinkansen-milestone",
         "evora-templo",
         "fao-giahs-chinampas",
@@ -3651,6 +3658,7 @@
         "wp-anzick-1",
         "wp-aoba-castle",
         "wp-aokigahara",
+        "wp-apedemak",
         "wp-aphrodisias",
         "wp-apia",
         "wp-apollo-11",
@@ -4823,6 +4831,7 @@
         "wp-corsican-constitution",
         "wp-corsican-republic",
         "wp-corte",
+        "wp-corvus-boarding-device",
         "wp-costa-rica",
         "wp-costa-rican-civil-war",
         "wp-cotonou",
@@ -7484,6 +7493,7 @@
         "wp-lanse-aux-meadows",
         "wp-lantingji-xu",
         "wp-lanyon-homestead",
+        "wp-lanzon",
         "wp-laocoon-and-his-sons",
         "wp-laos",
         "wp-lapa-do-santo",
@@ -16324,6 +16334,7 @@
         "nasa-nssdca-spirit",
         "nasa-nssdca-viking",
         "nasa-nssdca-viking-1",
+        "nasa-nssdca-viking-1-lander",
         "nasa-nssdca-viking-2",
         "nasa-nssdca-voyager-2",
         "nasa-octavia-e-butler-landing",

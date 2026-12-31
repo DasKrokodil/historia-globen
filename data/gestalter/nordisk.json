@@ -1,0 +1,279 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "nordisk",
+  "characters": [
+    {
+      "id": "oden",
+      "tale": {
+        "sv": "Oden vill dricka ur Mimers brunn, där vishet finns gömd. Han får det först när han lämnar ett av sina ögon i pant. Korparna Hugin och Munin flyger ut över världen och berättar för honom vad som händer. Krigare som har stupat tar han emot i Valhall, där de övar inför den sista striden. När Ragnarök kommer slukas han av Fenrisulven, och sonen Vidar hämnas honom.",
+        "en": "Odin wants to drink from Mimir’s well, where wisdom is hidden. He is allowed to only when he leaves one of his eyes as a pledge. The ravens Hugin and Munin fly out over the world and tell him what is happening. He receives fallen warriors in Valhalla, where they train for the final battle. When Ragnarok comes he is swallowed by the wolf Fenrir, and his son Vidar avenges him.",
+        "de": "Odin will aus Mimirs Brunnen trinken, in dem Weisheit verborgen ist. Er darf es erst, als er eines seiner Augen als Pfand gibt. Die Raben Hugin und Munin fliegen über die Welt und berichten ihm, was geschieht. Gefallene Krieger empfängt er in Walhall, wo sie sich auf den letzten Kampf vorbereiten. Als Ragnarök kommt, verschlingt ihn der Fenriswolf, und sein Sohn Vidar rächt ihn.",
+        "es": "Odín quiere beber del pozo de Mímir, donde está oculta la sabiduría. Solo se le permite cuando deja uno de sus ojos en prenda. Los cuervos Hugin y Munin vuelan por el mundo y le cuentan lo que sucede. A los guerreros caídos los recibe en el Valhalla, donde se entrenan para la batalla final. Cuando llega el Ragnarök, lo devora el lobo Fenrir, y su hijo Vidar lo venga.",
+        "fr": "Odin veut boire au puits de Mímir, où la sagesse est cachée. Il n’y est autorisé qu’en laissant un de ses yeux en gage. Les corbeaux Hugin et Munin volent au-dessus du monde et lui racontent ce qui s’y passe. Il accueille les guerriers tombés au Valhalla, où ils s’exercent pour le dernier combat. Quand vient le Ragnarök, le loup Fenrir l’avale, et son fils Vidar le venge."
+      },
+      "origin": {
+        "sv": "Berättelserna står i Snorres Edda, en isländsk bok från början av 1200-talet. Den bygger bland annat på äldre dikter.",
+        "en": "The stories are in Snorri’s Edda, an Icelandic book from the early 13th century. It draws on older poems, among other things.",
+        "de": "Die Erzählungen stehen in der Snorra-Edda, einem isländischen Buch vom Anfang des 13. Jahrhunderts. Sie beruht unter anderem auf älteren Gedichten.",
+        "es": "Los relatos están en la Edda de Snorri, un libro islandés de principios del siglo XIII. Se basa, entre otras cosas, en poemas más antiguos.",
+        "fr": "Les récits se trouvent dans l’Edda de Snorri, un livre islandais du début du XIIIe siècle. Il s’appuie notamment sur des poèmes plus anciens."
+      },
+      "home": {
+        "sv": "Ortnamn visar att Oden dyrkades på många håll, mest i Danmark och Sverige. Onsdag har fått sitt namn efter honom.",
+        "en": "Place names show that Odin was worshipped in many places, mostly in Denmark and Sweden. Wednesday, “onsdag” in Swedish, is named after him.",
+        "de": "Ortsnamen zeigen, dass Odin vielerorts verehrt wurde, vor allem in Dänemark und Schweden. Der Mittwoch, schwedisch „onsdag“, ist nach ihm benannt.",
+        "es": "Los topónimos muestran que a Odín se le rendía culto en muchos lugares, sobre todo en Dinamarca y Suecia. El miércoles, «onsdag» en sueco, lleva su nombre.",
+        "fr": "Des noms de lieux montrent qu’Odin était honoré en de nombreux endroits, surtout au Danemark et en Suède. Le mercredi, « onsdag » en suédois, porte son nom."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Odin, Store norske leksikon",
+          "url": "https://snl.no/Odin"
+        },
+        {
+          "title": "Snorres Edda, översatt av R. B. Anderson, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/18947"
+        },
+        {
+          "title": "Prose Edda, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Prose_Edda"
+        }
+      ]
+    },
+    {
+      "id": "frigg",
+      "tale": {
+        "sv": "Frigg känner allas öde men behåller det för sig själv. När sonen Balder drömmer om sin död låter hon allt i världen svära att aldrig skada honom: eld, vatten, järn, stenar, träd, sjukdomar och djur. Bara misteln slipper, för hon tycker att den är för ung. Loke kommer till henne förklädd till kvinna och lockar ur henne hemligheten. Så dör Balder ändå.",
+        "en": "Frigg knows everyone’s fate but keeps it to herself. When her son Baldr dreams of his own death, she makes everything in the world swear never to harm him: fire, water, iron, stones, trees, sicknesses and animals. Only the mistletoe is let off, because she thinks it is too young. Loki comes to her disguised as a woman and coaxes the secret out of her. And so Baldr dies after all.",
+        "de": "Frigg kennt das Schicksal aller, behält es aber für sich. Als ihr Sohn Balder von seinem Tod träumt, lässt sie alles auf der Welt schwören, ihm nie zu schaden: Feuer, Wasser, Eisen, Steine, Bäume, Krankheiten und Tiere. Nur die Mistel bleibt verschont, weil sie ihr zu jung erscheint. Loki kommt als Frau verkleidet zu ihr und entlockt ihr das Geheimnis. So stirbt Balder dennoch.",
+        "es": "Frigg conoce el destino de todos, pero se lo guarda para sí. Cuando su hijo Balder sueña con su muerte, hace jurar a todo lo que hay en el mundo que nunca le hará daño: el fuego, el agua, el hierro, las piedras, los árboles, las enfermedades y los animales. Solo se libra el muérdago, porque le parece demasiado joven. Loki acude a ella disfrazado de mujer y le sonsaca el secreto. Así, Balder muere de todos modos.",
+        "fr": "Frigg connaît le destin de tous, mais le garde pour elle. Quand son fils Baldr rêve de sa mort, elle fait jurer à tout ce qui existe de ne jamais lui nuire : le feu, l’eau, le fer, les pierres, les arbres, les maladies et les animaux. Seul le gui en est dispensé, car elle le trouve trop jeune. Loki vient à elle déguisé en femme et lui arrache le secret. Baldr meurt donc malgré tout."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Snorres Edda, en isländsk bok från början av 1200-talet.",
+        "en": "The story is in Snorri’s Edda, an Icelandic book from the early 13th century.",
+        "de": "Die Erzählung steht in der Snorra-Edda, einem isländischen Buch vom Anfang des 13. Jahrhunderts.",
+        "es": "El relato está en la Edda de Snorri, un libro islandés de principios del siglo XIII.",
+        "fr": "Le récit se trouve dans l’Edda de Snorri, un livre islandais du début du XIIIe siècle."
+      },
+      "home": {
+        "sv": "Berättelsen utspelar sig i gudarnas och jättarnas världar och har ingen plats på kartan. Den skrevs ned på Island.",
+        "en": "The story takes place in the worlds of the gods and the giants and has no place on the map. It was written down in Iceland.",
+        "de": "Die Erzählung spielt in den Welten der Götter und der Riesen und hat keinen Ort auf der Karte. Aufgeschrieben wurde sie auf Island.",
+        "es": "El relato transcurre en los mundos de los dioses y los gigantes y no tiene lugar en el mapa. Se puso por escrito en Islandia.",
+        "fr": "Le récit se déroule dans les mondes des dieux et des géants et n’a pas de lieu sur la carte. Il a été mis par écrit en Islande."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Frigg, Store norske leksikon",
+          "url": "https://snl.no/Frigg"
+        },
+        {
+          "title": "Snorres Edda, översatt av R. B. Anderson, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/18947"
+        },
+        {
+          "title": "Prose Edda, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Prose_Edda"
+        }
+      ]
+    },
+    {
+      "id": "freja",
+      "tale": {
+        "sv": "Freja reser i en vagn som dras av två katter. Av dem som stupar i strid väljer hon hälften till sin egen hall i Folkvang, och Oden får den andra hälften. Hon lär asarna sejd, ett slags magi. När jätten Trym har stulit Tors hammare vill han ha Freja som brud för att lämna den tillbaka. Då blir hon så rasande att hennes smycke Brisingamen brister.",
+        "en": "Freyja travels in a chariot drawn by two cats. Of those who fall in battle she chooses half for her own hall in Folkvang, and Odin gets the other half. She teaches the Æsir seidr, a kind of magic. When the giant Thrym has stolen Thor’s hammer, he wants Freyja as his bride in return for it. She becomes so furious that her necklace Brisingamen bursts.",
+        "de": "Freyja reist in einem Wagen, den zwei Katzen ziehen. Von den im Kampf Gefallenen wählt sie die Hälfte für ihre eigene Halle in Folkwang, und Odin bekommt die andere Hälfte. Sie lehrt die Asen den Seidr, eine Art Magie. Als der Riese Thrym Thors Hammer gestohlen hat, verlangt er Freyja als Braut, um ihn zurückzugeben. Da wird sie so zornig, dass ihr Schmuck Brisingamen zerspringt.",
+        "es": "Freyja viaja en un carro tirado por dos gatos. De los que caen en combate elige a la mitad para su propio salón en Folkvang, y Odín recibe la otra mitad. Enseña a los Ases el seidr, una especie de magia. Cuando el gigante Thrym ha robado el martillo de Thor, exige a Freyja como novia a cambio de devolverlo. Ella se enfurece tanto que se rompe su collar Brisingamen.",
+        "fr": "Freyja voyage dans un char tiré par deux chats. Parmi ceux qui tombent au combat, elle choisit la moitié pour sa propre halle à Folkvang, et Odin reçoit l’autre moitié. Elle enseigne aux Ases le seidr, une sorte de magie. Quand le géant Thrym a volé le marteau de Thor, il exige Freyja pour épouse en échange. Elle entre dans une telle colère que son collier Brisingamen se brise."
+      },
+      "origin": {
+        "sv": "Vagnen och Folkvang står i Snorres Edda, en isländsk bok från början av 1200-talet. Berättelsen om Trym är en eddadikt, Trymskvädet.",
+        "en": "The chariot and Folkvang are in Snorri’s Edda, an Icelandic book from the early 13th century. The story of Thrym is an Eddic poem, Þrymskviða.",
+        "de": "Der Wagen und Folkwang stehen in der Snorra-Edda, einem isländischen Buch vom Anfang des 13. Jahrhunderts. Die Erzählung von Thrym ist ein Eddalied, die Thrymskvida.",
+        "es": "El carro y Folkvang aparecen en la Edda de Snorri, un libro islandés de principios del siglo XIII. El relato de Thrym es un poema éddico, la Þrymskviða.",
+        "fr": "Le char et Folkvang figurent dans l’Edda de Snorri, un livre islandais du début du XIIIe siècle. Le récit de Thrym est un poème eddique, la Þrymskviða."
+      },
+      "home": {
+        "sv": "Många ortnamn i Norden kan knytas till Freja och visar att hon var omtyckt.",
+        "en": "Many place names in the Nordic countries can be linked to Freyja and show that she was popular.",
+        "de": "Viele Ortsnamen im Norden lassen sich mit Freyja verbinden und zeigen, dass sie beliebt war.",
+        "es": "Muchos topónimos de los países nórdicos pueden vincularse a Freyja y muestran que era muy popular.",
+        "fr": "De nombreux noms de lieux des pays nordiques peuvent être liés à Freyja et montrent qu’elle était populaire."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Frøya, Store norske leksikon",
+          "url": "https://snl.no/Fr%C3%B8ya"
+        },
+        {
+          "title": "Snorres Edda, översatt av R. B. Anderson, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/18947"
+        },
+        {
+          "title": "Prose Edda, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Prose_Edda"
+        }
+      ]
+    },
+    {
+      "id": "frej",
+      "tale": {
+        "sv": "Frej råder över regn och solsken. En dag får han långt borta syn på jättekvinnan Gerd. När hon lyfter armarna lyser himlen och havet av dem. Frej kan varken sova, äta eller tala av längtan, och han skickar sin tjänare Skirner för att fria åt honom. Som lön får Skirner hans svärd, som slåss av sig självt. Därför står Frej utan sitt svärd i den sista striden.",
+        "en": "Freyr rules over rain and sunshine. One day he catches sight of the giantess Gerd far away. When she raises her arms, the sky and the sea shine from them. Freyr can neither sleep, eat nor speak for longing, and he sends his servant Skirnir to woo her for him. As a reward Skirnir gets his sword, which fights by itself. That is why Freyr stands without his sword in the final battle.",
+        "de": "Freyr herrscht über Regen und Sonnenschein. Eines Tages erblickt er in der Ferne die Riesin Gerd. Als sie die Arme hebt, leuchten davon Himmel und Meer. Freyr kann vor Sehnsucht weder schlafen noch essen noch sprechen und schickt seinen Diener Skirnir, um für ihn zu werben. Zum Lohn erhält Skirnir sein Schwert, das von selbst kämpft. Deshalb steht Freyr im letzten Kampf ohne sein Schwert da.",
+        "es": "Freyr gobierna la lluvia y el sol. Un día ve a lo lejos a la giganta Gerd. Cuando ella levanta los brazos, el cielo y el mar resplandecen. Freyr no puede dormir, comer ni hablar de tanto añorarla, y envía a su criado Skirnir a pedir su mano. Como recompensa, Skirnir recibe su espada, que lucha sola. Por eso Freyr se queda sin su espada en la batalla final.",
+        "fr": "Freyr règne sur la pluie et le soleil. Un jour, il aperçoit au loin la géante Gerd. Quand elle lève les bras, le ciel et la mer en resplendissent. Freyr se languit tant qu’il ne peut plus dormir, manger ni parler, et il envoie son serviteur Skirnir la demander en mariage. En récompense, Skirnir reçoit son épée, qui combat toute seule. Voilà pourquoi Freyr se retrouve sans son épée lors du dernier combat."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Snorres Edda, en isländsk bok från början av 1200-talet. Där citeras en äldre dikt om Skirners färd.",
+        "en": "The story is in Snorri’s Edda, an Icelandic book from the early 13th century, which quotes an older poem about Skirnir’s journey.",
+        "de": "Die Erzählung steht in der Snorra-Edda, einem isländischen Buch vom Anfang des 13. Jahrhunderts, das ein älteres Gedicht über Skirnirs Fahrt zitiert.",
+        "es": "El relato está en la Edda de Snorri, un libro islandés de principios del siglo XIII, que cita un poema más antiguo sobre el viaje de Skirnir.",
+        "fr": "Le récit se trouve dans l’Edda de Snorri, un livre islandais du début du XIIIe siècle, qui cite un poème plus ancien sur le voyage de Skirnir."
+      },
+      "home": {
+        "sv": "Frej förknippas särskilt med Sverige. Adam av Bremen berättar att det fanns en bild av honom i templet i Uppsala.",
+        "en": "Freyr is associated especially with Sweden. Adam of Bremen writes that there was a statue of him in the temple at Uppsala.",
+        "de": "Freyr wird besonders mit Schweden verbunden. Adam von Bremen berichtet von einem Standbild im Tempel von Uppsala.",
+        "es": "A Freyr se le asocia sobre todo con Suecia. Adán de Bremen cuenta que había una estatua suya en el templo de Upsala.",
+        "fr": "Freyr est surtout associé à la Suède. Adam de Brême rapporte qu’une statue de lui se trouvait dans le temple d’Uppsala."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Snorres Edda, översatt av R. B. Anderson, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/18947"
+        },
+        {
+          "title": "Freyr, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Freyr"
+        },
+        {
+          "title": "Prose Edda, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Prose_Edda"
+        }
+      ]
+    },
+    {
+      "id": "loke",
+      "tale": {
+        "sv": "Loke ställer till problem för gudarna men hjälper dem också ur dem. En gång blir han till ett sto och lockar bort en byggmästares hingst. Efteråt föder han Odens häst Sleipner, som har åtta ben. När Loke har orsakat Balders död blir gudarna rasande och binder honom i en grotta. En orm droppar gift över honom. Hustrun Sigyn samlar giftet i en skål, men när hon tömmer den skakar jorden av hans plågor.",
+        "en": "Loki causes trouble for the gods but also helps them out of it. Once he turns himself into a mare and lures away a master builder’s stallion. Afterwards he gives birth to Odin’s horse Sleipnir, which has eight legs. When Loki has caused Baldr’s death, the gods are furious and bind him in a cave. A snake drips venom on him. His wife Sigyn collects the venom in a bowl, but when she empties it the earth shakes from his pain.",
+        "de": "Loki bringt die Götter in Schwierigkeiten, hilft ihnen aber auch wieder heraus. Einmal verwandelt er sich in eine Stute und lockt den Hengst eines Baumeisters fort. Danach bringt er Odins Pferd Sleipnir zur Welt, das acht Beine hat. Als Loki Balders Tod verursacht hat, sind die Götter zornig und fesseln ihn in einer Höhle. Eine Schlange träufelt Gift auf ihn. Seine Frau Sigyn fängt das Gift in einer Schale auf, doch wenn sie sie leert, bebt die Erde von seinen Qualen.",
+        "es": "Loki causa problemas a los dioses, pero también los ayuda a salir de ellos. Una vez se convierte en yegua y se lleva con engaños al semental de un constructor. Después da a luz al caballo de Odín, Sleipnir, que tiene ocho patas. Cuando Loki ha causado la muerte de Balder, los dioses se enfurecen y lo atan en una cueva. Una serpiente deja caer veneno sobre él. Su esposa Sigyn recoge el veneno en un cuenco, pero cuando lo vacía la tierra tiembla por su dolor.",
+        "fr": "Loki attire des ennuis aux dieux, mais les aide aussi à s’en sortir. Un jour, il se change en jument et détourne l’étalon d’un maître bâtisseur. Il donne ensuite naissance au cheval d’Odin, Sleipnir, qui a huit jambes. Quand Loki a causé la mort de Baldr, les dieux, furieux, l’attachent dans une grotte. Un serpent laisse couler du venin sur lui. Sa femme Sigyn recueille le venin dans une coupe, mais quand elle la vide, la terre tremble de ses souffrances."
+      },
+      "origin": {
+        "sv": "Berättelserna står i Snorres Edda, en isländsk bok från början av 1200-talet. Enligt den ligger Loke bunden till Ragnarök.",
+        "en": "The stories are in Snorri’s Edda, an Icelandic book from the early 13th century. According to it, Loki lies bound until Ragnarok.",
+        "de": "Die Erzählungen stehen in der Snorra-Edda, einem isländischen Buch vom Anfang des 13. Jahrhunderts. Danach liegt Loki bis Ragnarök gefesselt.",
+        "es": "Los relatos están en la Edda de Snorri, un libro islandés de principios del siglo XIII. Según ella, Loki sigue atado hasta el Ragnarök.",
+        "fr": "Les récits se trouvent dans l’Edda de Snorri, un livre islandais du début du XIIIe siècle. Selon elle, Loki reste attaché jusqu’au Ragnarök."
+      },
+      "home": {
+        "sv": "Berättelsen utspelar sig i gudarnas och jättarnas världar och har ingen plats på kartan. Den skrevs ned på Island.",
+        "en": "The story takes place in the worlds of the gods and the giants and has no place on the map. It was written down in Iceland.",
+        "de": "Die Erzählung spielt in den Welten der Götter und der Riesen und hat keinen Ort auf der Karte. Aufgeschrieben wurde sie auf Island.",
+        "es": "El relato transcurre en los mundos de los dioses y los gigantes y no tiene lugar en el mapa. Se puso por escrito en Islandia.",
+        "fr": "Le récit se déroule dans les mondes des dieux et des géants et n’a pas de lieu sur la carte. Il a été mis par écrit en Islande."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Loke, Store norske leksikon",
+          "url": "https://snl.no/Loke"
+        },
+        {
+          "title": "Snorres Edda, översatt av R. B. Anderson, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/18947"
+        },
+        {
+          "title": "Prose Edda, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Prose_Edda"
+        }
+      ]
+    },
+    {
+      "id": "balder",
+      "tale": {
+        "sv": "Inget kan skada Balder, tror gudarna, och de roar sig med att skjuta och kasta saker på honom. Då ger Loke en kvist av mistel till den blinde Höder och visar vart han ska sikta. Balder faller död ned. Hel, som råder över de döda, lovar att släppa honom om allt i världen gråter för honom. Allt gråter utom en jättekvinna. Många tror att hon var Loke. Balder får stanna.",
+        "en": "Nothing can harm Baldr, the gods believe, and they amuse themselves by shooting and throwing things at him. Then Loki gives a twig of mistletoe to the blind Hod and shows him where to aim. Baldr falls down dead. Hel, who rules over the dead, promises to release him if everything in the world weeps for him. Everything weeps except one giantess. Many believe that she was Loki. Baldr has to stay.",
+        "de": "Nichts kann Balder schaden, glauben die Götter, und sie vergnügen sich damit, auf ihn zu schießen und Dinge nach ihm zu werfen. Da gibt Loki dem blinden Hödur einen Mistelzweig und zeigt ihm, wohin er zielen soll. Balder fällt tot um. Hel, die über die Toten herrscht, verspricht, ihn freizugeben, wenn alles auf der Welt um ihn weint. Alles weint, nur eine Riesin nicht. Viele glauben, dass sie Loki war. Balder muss bleiben.",
+        "es": "Nada puede dañar a Balder, creen los dioses, y se divierten disparándole y arrojándole cosas. Entonces Loki le da una rama de muérdago al ciego Hödr y le muestra adónde apuntar. Balder cae muerto. Hel, que gobierna a los muertos, promete soltarlo si todo en el mundo llora por él. Todo llora menos una giganta. Muchos creen que era Loki. Balder tiene que quedarse.",
+        "fr": "Rien ne peut blesser Baldr, croient les dieux, et ils s’amusent à tirer sur lui et à lui lancer des objets. Loki donne alors une branche de gui à l’aveugle Höd et lui montre où viser. Baldr tombe mort. Hel, qui règne sur les morts, promet de le libérer si tout dans le monde le pleure. Tout pleure, sauf une géante. Beaucoup croient que c’était Loki. Baldr doit rester."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Snorres Edda, en isländsk bok från början av 1200-talet. Där står också att många tror att jättekvinnan var Loke.",
+        "en": "The story is in Snorri’s Edda, an Icelandic book from the early 13th century. It also says that many believe the giantess was Loki.",
+        "de": "Die Erzählung steht in der Snorra-Edda, einem isländischen Buch vom Anfang des 13. Jahrhunderts. Dort steht auch, dass viele die Riesin für Loki halten.",
+        "es": "El relato está en la Edda de Snorri, un libro islandés de principios del siglo XIII. Allí también se dice que muchos creen que la giganta era Loki.",
+        "fr": "Le récit se trouve dans l’Edda de Snorri, un livre islandais du début du XIIIe siècle. On y lit aussi que beaucoup croient que la géante était Loki."
+      },
+      "home": {
+        "sv": "Berättelsen utspelar sig i gudarnas och jättarnas världar och har ingen plats på kartan. Den skrevs ned på Island.",
+        "en": "The story takes place in the worlds of the gods and the giants and has no place on the map. It was written down in Iceland.",
+        "de": "Die Erzählung spielt in den Welten der Götter und der Riesen und hat keinen Ort auf der Karte. Aufgeschrieben wurde sie auf Island.",
+        "es": "El relato transcurre en los mundos de los dioses y los gigantes y no tiene lugar en el mapa. Se puso por escrito en Islandia.",
+        "fr": "Le récit se déroule dans les mondes des dieux et des géants et n’a pas de lieu sur la carte. Il a été mis par écrit en Islande."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Balder, Store norske leksikon",
+          "url": "https://snl.no/Balder"
+        },
+        {
+          "title": "Snorres Edda, översatt av R. B. Anderson, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/18947"
+        },
+        {
+          "title": "Prose Edda, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Prose_Edda"
+        }
+      ]
+    },
+    {
+      "id": "hel",
+      "tale": {
+        "sv": "Hel är dotter till Loke och jättekvinnan Angerboda. Hennes syskon är Fenrisulven och Midgårdsormen. Gudarna är rädda för vad de tre barnen kan göra, och Oden skickar Hel till dödsriket för att råda där. Hon tar emot dem som dör av sjukdom och ålder. Halva hennes kropp är blå och halva har människans färg. Hennes fat heter Hunger och hennes kniv Svält.",
+        "en": "Hel is the daughter of Loki and the giantess Angrboda. Her siblings are the wolf Fenrir and the Midgard Serpent. The gods fear what the three children may do, and Odin sends Hel to the realm of the dead to rule there. She receives those who die of sickness and old age. Half her body is blue and half has the colour of human skin. Her dish is called Hunger and her knife Famine.",
+        "de": "Hel ist die Tochter Lokis und der Riesin Angrboda. Ihre Geschwister sind der Fenriswolf und die Midgardschlange. Die Götter fürchten, was die drei Kinder tun könnten, und Odin schickt Hel ins Totenreich, damit sie dort herrscht. Sie nimmt die auf, die an Krankheit und Alter sterben. Ihr Körper ist zur Hälfte blau und zur Hälfte hautfarben. Ihre Schüssel heißt Hunger und ihr Messer Verschmachtung.",
+        "es": "Hel es hija de Loki y de la giganta Angrboda. Sus hermanos son el lobo Fenrir y la serpiente de Midgard. Los dioses temen lo que puedan hacer los tres hijos, y Odín envía a Hel al reino de los muertos para que gobierne allí. Acoge a quienes mueren de enfermedad y de vejez. La mitad de su cuerpo es azul y la otra mitad tiene el color de la piel humana. Su plato se llama Hambre y su cuchillo Inanición.",
+        "fr": "Hel est la fille de Loki et de la géante Angrboda. Le loup Fenrir et le serpent de Midgard sont ses frères. Les dieux craignent ce que les trois enfants pourraient faire, et Odin envoie Hel au royaume des morts pour qu’elle y règne. Elle accueille ceux qui meurent de maladie et de vieillesse. La moitié de son corps est bleue, l’autre a la couleur de la peau humaine. Son plat s’appelle Faim et son couteau Famine."
+      },
+      "origin": {
+        "sv": "Beskrivningen står i Snorres Edda, en isländsk bok från början av 1200-talet. Hel är också namnet på själva dödsriket. I kristen tid levde ordet vidare i det fornnordiska ordet för helvete.",
+        "en": "The description is in Snorri’s Edda, an Icelandic book from the early 13th century. Hel is also the name of the realm of the dead itself. In Christian times the word lived on in the Old Norse word for hell.",
+        "de": "Die Beschreibung steht in der Snorra-Edda, einem isländischen Buch vom Anfang des 13. Jahrhunderts. Hel ist auch der Name des Totenreichs selbst. In christlicher Zeit lebte das Wort im altnordischen Wort für die Hölle weiter.",
+        "es": "La descripción está en la Edda de Snorri, un libro islandés de principios del siglo XIII. Hel es también el nombre del propio reino de los muertos. En época cristiana la palabra pervivió en el término nórdico antiguo para el infierno.",
+        "fr": "La description se trouve dans l’Edda de Snorri, un livre islandais du début du XIIIe siècle. Hel est aussi le nom du royaume des morts lui-même. À l’époque chrétienne, le mot a survécu dans le terme vieux norrois désignant l’enfer."
+      },
+      "home": {
+        "sv": "Berättelsen utspelar sig i gudarnas och jättarnas världar och har ingen plats på kartan. Den skrevs ned på Island.",
+        "en": "The story takes place in the worlds of the gods and the giants and has no place on the map. It was written down in Iceland.",
+        "de": "Die Erzählung spielt in den Welten der Götter und der Riesen und hat keinen Ort auf der Karte. Aufgeschrieben wurde sie auf Island.",
+        "es": "El relato transcurre en los mundos de los dioses y los gigantes y no tiene lugar en el mapa. Se puso por escrito en Islandia.",
+        "fr": "Le récit se déroule dans les mondes des dieux et des géants et n’a pas de lieu sur la carte. Il a été mis par écrit en Islande."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Hel, Store norske leksikon",
+          "url": "https://snl.no/Hel"
+        },
+        {
+          "title": "Snorres Edda, översatt av R. B. Anderson, Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/18947"
+        },
+        {
+          "title": "Prose Edda, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Prose_Edda"
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,127 @@
       "beings": [
         "herakles"
       ],
+      "characters": [
+        {
+          "id": "zeus",
+          "name": {
+            "sv": "Zeus",
+            "en": "Zeus",
+            "de": "Zeus",
+            "es": "Zeus",
+            "fr": "Zeus"
+          },
+          "who": {
+            "sv": "Himlens och åskans gud, gudarnas kung",
+            "en": "God of the sky and thunder, king of the gods",
+            "de": "Gott des Himmels und des Donners, König der Götter",
+            "es": "Dios del cielo y del trueno, rey de los dioses",
+            "fr": "Dieu du ciel et du tonnerre, roi des dieux"
+          }
+        },
+        {
+          "id": "hera",
+          "name": {
+            "sv": "Hera",
+            "en": "Hera",
+            "de": "Hera",
+            "es": "Hera",
+            "fr": "Héra"
+          },
+          "who": {
+            "sv": "Äktenskapets gudinna, Zeus hustru",
+            "en": "Goddess of marriage, wife of Zeus",
+            "de": "Göttin der Ehe, Gemahlin des Zeus",
+            "es": "Diosa del matrimonio, esposa de Zeus",
+            "fr": "Déesse du mariage, épouse de Zeus"
+          }
+        },
+        {
+          "id": "poseidon",
+          "name": {
+            "sv": "Poseidon",
+            "en": "Poseidon",
+            "de": "Poseidon",
+            "es": "Poseidón",
+            "fr": "Poséidon"
+          },
+          "who": {
+            "sv": "Havets gud, som också får jorden att skaka",
+            "en": "God of the sea, who also makes the earth shake",
+            "de": "Gott des Meeres, der auch die Erde beben lässt",
+            "es": "Dios del mar, que también hace temblar la tierra",
+            "fr": "Dieu de la mer, qui fait aussi trembler la terre"
+          }
+        },
+        {
+          "id": "hades-och-persefone",
+          "name": {
+            "sv": "Hades och Persefone",
+            "en": "Hades and Persephone",
+            "de": "Hades und Persephone",
+            "es": "Hades y Perséfone",
+            "fr": "Hadès et Perséphone"
+          },
+          "who": {
+            "sv": "Dödsrikets kung och drottning",
+            "en": "King and queen of the underworld",
+            "de": "König und Königin der Unterwelt",
+            "es": "Rey y reina del inframundo",
+            "fr": "Roi et reine des Enfers"
+          }
+        },
+        {
+          "id": "athena",
+          "name": {
+            "sv": "Athena",
+            "en": "Athena",
+            "de": "Athene",
+            "es": "Atenea",
+            "fr": "Athéna"
+          },
+          "who": {
+            "sv": "Gudinna för klokhet, hantverk och krigskonst",
+            "en": "Goddess of wisdom, crafts and strategy in war",
+            "de": "Göttin der Klugheit, des Handwerks und der Kriegskunst",
+            "es": "Diosa de la inteligencia, la artesanía y la estrategia",
+            "fr": "Déesse de l’intelligence, de l’artisanat et de la stratégie"
+          }
+        },
+        {
+          "id": "apollon",
+          "name": {
+            "sv": "Apollon",
+            "en": "Apollo",
+            "de": "Apollon",
+            "es": "Apolo",
+            "fr": "Apollon"
+          },
+          "who": {
+            "sv": "Gud för musik och spådom, med pil och båge",
+            "en": "God of music and prophecy, with bow and arrow",
+            "de": "Gott der Musik und der Weissagung, mit Pfeil und Bogen",
+            "es": "Dios de la música y la profecía, con arco y flechas",
+            "fr": "Dieu de la musique et de la divination, avec l’arc et les flèches"
+          }
+        },
+        {
+          "id": "afrodite",
+          "name": {
+            "sv": "Afrodite",
+            "en": "Aphrodite",
+            "de": "Aphrodite",
+            "es": "Afrodita",
+            "fr": "Aphrodite"
+          },
+          "who": {
+            "sv": "Kärlekens och skönhetens gudinna",
+            "en": "Goddess of love and beauty",
+            "de": "Göttin der Liebe und der Schönheit",
+            "es": "Diosa del amor y la belleza",
+            "fr": "Déesse de l’amour et de la beauté"
+          }
+        }
+      ],
       "text": {
         "sv": "Grekisk mytologi är berättelser om gudar, gudinnor och hjältar från antikens Grekland. Först fanns Kaos, skriver diktaren Hesiodos, och sedan jorden. Kronos slukade sina barn för att ingen av dem skulle ta makten. Den yngste, Zeus, gömdes på Kreta. Han besegrade sin far och titanerna och blev gudarnas kung.\n\nZeus råder över himlen och åskan och är gift med Hera. Poseidon härskar över havet och Hades över dödsriket. Athena, Apollon, Artemis och Afrodite hör också till de viktigaste gudarna. Ofta talade man om tolv olympiska gudar, men vilka tolv det var varierade.\n\nHjältarna har ofta en gud som förälder men föds dödliga. Herakles utför tolv arbeten, Akilles strider vid Troja och Odysseus behöver många år för att ta sig hem därifrån. Romarna tog över många av berättelserna, och de har inspirerat författare och konstnärer sedan dess.",
         "en": "Greek mythology is a body of stories about gods, goddesses and heroes from ancient Greece. First there was Chaos, writes the poet Hesiod, and then the earth. Cronus swallowed his children so that none of them would take power. The youngest, Zeus, was hidden on Crete. He defeated his father and the Titans and became king of the gods.\n\nZeus rules the sky and the thunder and is married to Hera. Poseidon rules the sea and Hades the underworld. Athena, Apollo, Artemis and Aphrodite are also among the most important gods. People often spoke of twelve Olympian gods, but which twelve varied.\n\nThe heroes often have a god as a parent but are born mortal. Heracles carries out twelve labours, Achilles fights at Troy, and Odysseus needs many years to get home from there. The Romans took over many of the stories, and they have inspired writers and artists ever since.",
@@ -56,6 +177,127 @@
       "id": "nordisk",
       "beings": [
         "tor"
+      ],
+      "characters": [
+        {
+          "id": "oden",
+          "name": {
+            "sv": "Oden",
+            "en": "Odin",
+            "de": "Odin",
+            "es": "Odín",
+            "fr": "Odin"
+          },
+          "who": {
+            "sv": "Den främste av asarna, gud för krig, vishet och diktning",
+            "en": "Foremost of the Æsir, god of war, wisdom and poetry",
+            "de": "Der höchste der Asen, Gott des Krieges, der Weisheit und der Dichtung",
+            "es": "El principal de los Ases, dios de la guerra, la sabiduría y la poesía",
+            "fr": "Le premier des Ases, dieu de la guerre, de la sagesse et de la poésie"
+          }
+        },
+        {
+          "id": "frigg",
+          "name": {
+            "sv": "Frigg",
+            "en": "Frigg",
+            "de": "Frigg",
+            "es": "Frigg",
+            "fr": "Frigg"
+          },
+          "who": {
+            "sv": "Odens hustru och Balders mor",
+            "en": "Wife of Odin and mother of Baldr",
+            "de": "Gemahlin Odins und Mutter Balders",
+            "es": "Esposa de Odín y madre de Balder",
+            "fr": "Épouse d’Odin et mère de Baldr"
+          }
+        },
+        {
+          "id": "freja",
+          "name": {
+            "sv": "Freja",
+            "en": "Freyja",
+            "de": "Freyja",
+            "es": "Freyja",
+            "fr": "Freyja"
+          },
+          "who": {
+            "sv": "Kärlekens och fruktbarhetens gudinna",
+            "en": "Goddess of love and fertility",
+            "de": "Göttin der Liebe und der Fruchtbarkeit",
+            "es": "Diosa del amor y la fertilidad",
+            "fr": "Déesse de l’amour et de la fertilité"
+          }
+        },
+        {
+          "id": "frej",
+          "name": {
+            "sv": "Frej",
+            "en": "Freyr",
+            "de": "Freyr",
+            "es": "Freyr",
+            "fr": "Freyr"
+          },
+          "who": {
+            "sv": "Gud för god skörd och fred, Frejas bror",
+            "en": "God of good harvests and peace, brother of Freyja",
+            "de": "Gott der guten Ernte und des Friedens, Bruder Freyjas",
+            "es": "Dios de las buenas cosechas y la paz, hermano de Freyja",
+            "fr": "Dieu des bonnes récoltes et de la paix, frère de Freyja"
+          }
+        },
+        {
+          "id": "loke",
+          "name": {
+            "sv": "Loke",
+            "en": "Loki",
+            "de": "Loki",
+            "es": "Loki",
+            "fr": "Loki"
+          },
+          "who": {
+            "sv": "Listig och opålitlig, av jättesläkt men bland gudarna",
+            "en": "Cunning and unreliable, of giant kin but among the gods",
+            "de": "Listig und unzuverlässig, von Riesen abstammend, aber unter den Göttern",
+            "es": "Astuto y poco fiable, de estirpe de gigantes pero entre los dioses",
+            "fr": "Rusé et peu fiable, de la race des géants mais parmi les dieux"
+          }
+        },
+        {
+          "id": "balder",
+          "name": {
+            "sv": "Balder",
+            "en": "Baldr",
+            "de": "Balder",
+            "es": "Balder",
+            "fr": "Baldr"
+          },
+          "who": {
+            "sv": "Odens och Friggs son, vis och mild",
+            "en": "Son of Odin and Frigg, wise and gentle",
+            "de": "Sohn von Odin und Frigg, weise und sanft",
+            "es": "Hijo de Odín y Frigg, sabio y bondadoso",
+            "fr": "Fils d’Odin et de Frigg, sage et doux"
+          }
+        },
+        {
+          "id": "hel",
+          "name": {
+            "sv": "Hel",
+            "en": "Hel",
+            "de": "Hel",
+            "es": "Hel",
+            "fr": "Hel"
+          },
+          "who": {
+            "sv": "Härskarinnan i dödsriket",
+            "en": "Ruler of the realm of the dead",
+            "de": "Herrscherin des Totenreichs",
+            "es": "Señora del reino de los muertos",
+            "fr": "Souveraine du royaume des morts"
+          }
+        }
       ],
       "text": {
         "sv": "Nordisk mytologi är berättelser om gudar och andra makter från tiden före kristendomen i Norden. Världen börjar i mötet mellan is och eld. Där uppstår urjätten Ymer. Oden och hans bröder dödar honom och formar världen av hans kropp. Av två träd gör de de första människorna.\n\nDe flesta kända gudarna är asar eller vaner. Oden är den mäktigaste av asarna. Han är gift med Frigg och far till Tor, som slåss mot jättarna. Njord, Frej och Freja är vaner. Loke är av jättesläkt men lever bland gudarna, både som vän och som fiende. Världsträdet Yggdrasil binder ihop världens delar, och bron Bifrost leder mellan gudar och människor.\n\nTill sist kommer Ragnarök. Gudar och jättar strider, och världen brinner upp. Men jorden stiger grön ur havet igen, några gudar lever vidare och två människor blir början på ett nytt släkte.",
@@ -111,6 +353,127 @@
       "id": "egyptisk",
       "beings": [
         "ammut"
+      ],
+      "characters": [
+        {
+          "id": "ra",
+          "name": {
+            "sv": "Ra",
+            "en": "Ra",
+            "de": "Re",
+            "es": "Ra",
+            "fr": "Rê"
+          },
+          "who": {
+            "sv": "Solguden",
+            "en": "The sun god",
+            "de": "Der Sonnengott",
+            "es": "El dios del sol",
+            "fr": "Le dieu du soleil"
+          }
+        },
+        {
+          "id": "osiris",
+          "name": {
+            "sv": "Osiris",
+            "en": "Osiris",
+            "de": "Osiris",
+            "es": "Osiris",
+            "fr": "Osiris"
+          },
+          "who": {
+            "sv": "Kungen som dödas och lever vidare bland de döda",
+            "en": "The king who is killed and lives on among the dead",
+            "de": "Der König, der getötet wird und unter den Toten weiterlebt",
+            "es": "El rey que es asesinado y sigue viviendo entre los muertos",
+            "fr": "Le roi qui est tué et continue de vivre parmi les morts"
+          }
+        },
+        {
+          "id": "isis",
+          "name": {
+            "sv": "Isis",
+            "en": "Isis",
+            "de": "Isis",
+            "es": "Isis",
+            "fr": "Isis"
+          },
+          "who": {
+            "sv": "Magins gudinna, Osiris hustru och Horus mor",
+            "en": "Goddess of magic, wife of Osiris and mother of Horus",
+            "de": "Göttin der Magie, Gemahlin des Osiris und Mutter des Horus",
+            "es": "Diosa de la magia, esposa de Osiris y madre de Horus",
+            "fr": "Déesse de la magie, épouse d’Osiris et mère d’Horus"
+          }
+        },
+        {
+          "id": "horus",
+          "name": {
+            "sv": "Horus",
+            "en": "Horus",
+            "de": "Horus",
+            "es": "Horus",
+            "fr": "Horus"
+          },
+          "who": {
+            "sv": "Himmelsgud med falkhuvud, son till Isis och Osiris",
+            "en": "Sky god with a falcon’s head, son of Isis and Osiris",
+            "de": "Himmelsgott mit Falkenkopf, Sohn von Isis und Osiris",
+            "es": "Dios del cielo con cabeza de halcón, hijo de Isis y Osiris",
+            "fr": "Dieu du ciel à tête de faucon, fils d’Isis et d’Osiris"
+          }
+        },
+        {
+          "id": "set",
+          "name": {
+            "sv": "Set",
+            "en": "Set",
+            "de": "Seth",
+            "es": "Seth",
+            "fr": "Seth"
+          },
+          "who": {
+            "sv": "Gud för öknen, stormen och oordningen",
+            "en": "God of the desert, storms and disorder",
+            "de": "Gott der Wüste, des Sturms und der Unordnung",
+            "es": "Dios del desierto, las tormentas y el desorden",
+            "fr": "Dieu du désert, de l’orage et du désordre"
+          }
+        },
+        {
+          "id": "anubis",
+          "name": {
+            "sv": "Anubis",
+            "en": "Anubis",
+            "de": "Anubis",
+            "es": "Anubis",
+            "fr": "Anubis"
+          },
+          "who": {
+            "sv": "De dödas väktare, med schakalhuvud",
+            "en": "Guardian of the dead, with a jackal’s head",
+            "de": "Wächter der Toten, mit Schakalkopf",
+            "es": "Guardián de los muertos, con cabeza de chacal",
+            "fr": "Gardien des morts, à tête de chacal"
+          }
+        },
+        {
+          "id": "thot",
+          "name": {
+            "sv": "Thot",
+            "en": "Thoth",
+            "de": "Thot",
+            "es": "Thot",
+            "fr": "Thot"
+          },
+          "who": {
+            "sv": "Gud för visdom, skrift och månen, med ibishuvud",
+            "en": "God of wisdom, writing and the moon, with an ibis head",
+            "de": "Gott der Weisheit, der Schrift und des Mondes, mit Ibiskopf",
+            "es": "Dios de la sabiduría, la escritura y la luna, con cabeza de ibis",
+            "fr": "Dieu de la sagesse, de l’écriture et de la lune, à tête d’ibis"
+          }
+        }
       ],
       "text": {
         "sv": "Egyptisk mytologi är berättelser om gudarna i det forntida Egypten. Nästan 1 500 gudanamn är kända, och det fanns flera förklaringar till hur världen skapades. Solguden Ra far i sitt skepp över himlen på dagen och genom underjorden på natten.\n\nOsiris är de dödas kung. Isis, hans syster och hustru, är magins gudinna. Deras bror Set hör till kaos och är gift med Neftys. Horus, ofta med falkhuvud, är son till Isis och Osiris. Thot är vishetens gud, Anubis vakar över de döda och Hathor hör till fest, musik och dans. Maat är både gudinna och själva världsordningen.\n\nSet dödar Osiris. Isis väcker honom till liv en kort stund, och Horus blir till. Osiris härskar sedan i dödsriket, och efter lång strid vinner Horus tronen på jorden. När en människa dör vägs hjärtat. Bredvid vågen väntar Ammut.",
@@ -185,6 +548,144 @@
     {
       "id": "hinduisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "vishnu",
+          "name": {
+            "sv": "Vishnu",
+            "en": "Vishnu",
+            "de": "Vishnu",
+            "es": "Vishnu",
+            "fr": "Vishnou"
+          },
+          "who": {
+            "sv": "Guden som vårdar världen och stiger ned när den är hotad",
+            "en": "The god who cares for the world and descends when it is threatened",
+            "de": "Der Gott, der die Welt bewahrt und herabsteigt, wenn sie bedroht ist",
+            "es": "El dios que cuida del mundo y desciende cuando está amenazado",
+            "fr": "Le dieu qui veille sur le monde et descend quand il est menacé"
+          }
+        },
+        {
+          "id": "shiva",
+          "name": {
+            "sv": "Shiva",
+            "en": "Shiva",
+            "de": "Shiva",
+            "es": "Shiva",
+            "fr": "Shiva"
+          },
+          "who": {
+            "sv": "Asketen på berget och dansens herre",
+            "en": "The ascetic on the mountain and lord of the dance",
+            "de": "Der Asket auf dem Berg und Herr des Tanzes",
+            "es": "El asceta de la montaña y señor de la danza",
+            "fr": "L’ascète de la montagne et seigneur de la danse"
+          }
+        },
+        {
+          "id": "ganesha",
+          "name": {
+            "sv": "Ganesha",
+            "en": "Ganesha",
+            "de": "Ganesha",
+            "es": "Ganesha",
+            "fr": "Ganesha"
+          },
+          "who": {
+            "sv": "Guden med elefanthuvud, som undanröjer hinder",
+            "en": "The god with an elephant’s head, who removes obstacles",
+            "de": "Der Gott mit dem Elefantenkopf, der Hindernisse beseitigt",
+            "es": "El dios con cabeza de elefante, que elimina los obstáculos",
+            "fr": "Le dieu à tête d’éléphant, qui écarte les obstacles"
+          }
+        },
+        {
+          "id": "durga",
+          "name": {
+            "sv": "Durga och Kali",
+            "en": "Durga and Kali",
+            "de": "Durga und Kali",
+            "es": "Durga y Kali",
+            "fr": "Durga et Kali"
+          },
+          "who": {
+            "sv": "Den starka gudinnan, och den mörka kraft som föds ur hennes vrede",
+            "en": "The strong goddess, and the dark power born of her anger",
+            "de": "Die starke Göttin und die dunkle Kraft, die aus ihrem Zorn geboren wird",
+            "es": "La diosa fuerte y el poder oscuro que nace de su ira",
+            "fr": "La déesse puissante, et la force sombre née de sa colère"
+          }
+        },
+        {
+          "id": "krishna",
+          "name": {
+            "sv": "Krishna",
+            "en": "Krishna",
+            "de": "Krishna",
+            "es": "Krishna",
+            "fr": "Krishna"
+          },
+          "who": {
+            "sv": "Herdepojken med flöjten, för många den högste guden",
+            "en": "The herd boy with the flute, for many the highest god",
+            "de": "Der Hirtenjunge mit der Flöte, für viele der höchste Gott",
+            "es": "El pastor de la flauta, para muchos el dios supremo",
+            "fr": "Le jeune berger à la flûte, pour beaucoup le dieu suprême"
+          }
+        },
+        {
+          "id": "rama-och-sita",
+          "name": {
+            "sv": "Rama och Sita",
+            "en": "Rama and Sita",
+            "de": "Rama und Sita",
+            "es": "Rama y Sita",
+            "fr": "Rama et Sita"
+          },
+          "who": {
+            "sv": "Prinsen som följer det rätta och hans hustru, huvudpersoner i Ramayana",
+            "en": "The prince who follows what is right and his wife, at the heart of the Ramayana",
+            "de": "Der Prinz, der dem Rechten folgt, und seine Frau, Hauptfiguren des Ramayana",
+            "es": "El príncipe que sigue lo correcto y su esposa, protagonistas del Ramayana",
+            "fr": "Le prince qui suit le devoir et son épouse, au cœur du Ramayana"
+          }
+        },
+        {
+          "id": "hanuman",
+          "name": {
+            "sv": "Hanuman",
+            "en": "Hanuman",
+            "de": "Hanuman",
+            "es": "Hanuman",
+            "fr": "Hanuman"
+          },
+          "who": {
+            "sv": "Den gudomlige apan, stark, klok och trogen",
+            "en": "The divine monkey, strong, clever and loyal",
+            "de": "Der göttliche Affe, stark, klug und treu",
+            "es": "El mono divino, fuerte, astuto y leal",
+            "fr": "Le singe divin, fort, rusé et fidèle"
+          }
+        },
+        {
+          "id": "lakshmi",
+          "name": {
+            "sv": "Lakshmi",
+            "en": "Lakshmi",
+            "de": "Lakshmi",
+            "es": "Lakshmi",
+            "fr": "Lakshmi"
+          },
+          "who": {
+            "sv": "Gudinnan för välstånd och lycka, Vishnus hustru",
+            "en": "Goddess of prosperity and good fortune, wife of Vishnu",
+            "de": "Göttin des Wohlstands und des Glücks, Vishnus Frau",
+            "es": "Diosa de la prosperidad y la fortuna, esposa de Vishnu",
+            "fr": "Déesse de la prospérité et de la chance, épouse de Vishnou"
+          }
+        }
+      ],
       "text": {
         "sv": "Hinduisk mytologi är berättelser om gudar och hjältar ur många traditioner, som växt fram i Indien under flera tusen år. Det finns ingen gemensam grundare. De äldsta hymnerna, Rigveda, sjunger om gudar som krigaren Indra och eldguden Agni.\n\nTre har dominerat de senaste två tusen åren: Vishnu, Shiva och gudinnan Devi. Vishnu vårdar världen och stiger ned i nya gestalter när ordningen hotas, som Rama och Krishna. Hans hustru är Lakshmi, gudinnan för välstånd och framgång. Shiva är både asket och familjefar. Hans hustru är Parvati, och sonen Ganesha har elefanthuvud. Devi är den starka Durga och den skrämmande Kali.\n\nTvå långa epos är särskilt kända. I Ramayana befriar Rama sin hustru Sita från demonkungen Ravana, med hjälp av Hanuman och en här av apor. I Mahabharata strider två grupper av kusiner om en tron.",
         "en": "Hindu mythology is a body of stories about gods and heroes from many traditions that have grown up in India over several thousand years. They have no common founder. The oldest hymns, the Rigveda, sing of gods such as the warrior Indra and the fire god Agni.\n\nThree have dominated the past two thousand years: Vishnu, Shiva and the goddess Devi. Vishnu cares for the world and descends in new forms when its order is threatened, such as Rama and Krishna. His wife is Lakshmi, the goddess of prosperity and success. Shiva is both an ascetic and a family man. His wife is Parvati, and their son Ganesha has the head of an elephant. Devi is the strong Durga and the terrifying Kali.\n\nTwo long epics are especially well known. In the Ramayana, Rama frees his wife Sita from the demon king Ravana, helped by Hanuman and an army of monkeys. In the Mahabharata, two groups of cousins fight over a throne.",
@@ -242,6 +743,127 @@
     {
       "id": "hawaiisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "kane",
+          "name": {
+            "sv": "Kāne och Kanaloa",
+            "en": "Kāne and Kanaloa",
+            "de": "Kāne und Kanaloa",
+            "es": "Kāne y Kanaloa",
+            "fr": "Kāne et Kanaloa"
+          },
+          "who": {
+            "sv": "Skaparen och havets gud, som hör ihop",
+            "en": "The creator and the god of the sea, who belong together",
+            "de": "Der Schöpfer und der Gott des Meeres, die zusammengehören",
+            "es": "El creador y el dios del mar, que van unidos",
+            "fr": "Le créateur et le dieu de la mer, qui vont ensemble"
+          }
+        },
+        {
+          "id": "ku",
+          "name": {
+            "sv": "Kū",
+            "en": "Kū",
+            "de": "Kū",
+            "es": "Kū",
+            "fr": "Kū"
+          },
+          "who": {
+            "sv": "Krigets gud, men också skogens, åkerns och fiskets",
+            "en": "The god of war, but also of forest, field and fishing",
+            "de": "Der Gott des Krieges, aber auch des Waldes, der Felder und des Fischfangs",
+            "es": "El dios de la guerra, pero también del bosque, del campo y de la pesca",
+            "fr": "Le dieu de la guerre, mais aussi de la forêt, des champs et de la pêche"
+          }
+        },
+        {
+          "id": "lono",
+          "name": {
+            "sv": "Lono",
+            "en": "Lono",
+            "de": "Lono",
+            "es": "Lono",
+            "fr": "Lono"
+          },
+          "who": {
+            "sv": "Fredens, regnets och skördens gud",
+            "en": "The god of peace, rain and harvest",
+            "de": "Der Gott des Friedens, des Regens und der Ernte",
+            "es": "El dios de la paz, la lluvia y la cosecha",
+            "fr": "Le dieu de la paix, de la pluie et des récoltes"
+          }
+        },
+        {
+          "id": "pele",
+          "name": {
+            "sv": "Pele",
+            "en": "Pele",
+            "de": "Pele",
+            "es": "Pele",
+            "fr": "Pele"
+          },
+          "who": {
+            "sv": "Vulkanernas gudinna",
+            "en": "The goddess of volcanoes",
+            "de": "Die Göttin der Vulkane",
+            "es": "La diosa de los volcanes",
+            "fr": "La déesse des volcans"
+          }
+        },
+        {
+          "id": "hiiaka",
+          "name": {
+            "sv": "Hiʻiaka",
+            "en": "Hiʻiaka",
+            "de": "Hiʻiaka",
+            "es": "Hiʻiaka",
+            "fr": "Hiʻiaka"
+          },
+          "who": {
+            "sv": "Hulans gudinna, Peles syster",
+            "en": "The goddess of hula, Pele’s sister",
+            "de": "Die Göttin des Hula, Peles Schwester",
+            "es": "La diosa del hula, hermana de Pele",
+            "fr": "La déesse du hula, sœur de Pele"
+          }
+        },
+        {
+          "id": "maui",
+          "name": {
+            "sv": "Māui",
+            "en": "Māui",
+            "de": "Māui",
+            "es": "Māui",
+            "fr": "Māui"
+          },
+          "who": {
+            "sv": "Den listige hjälten som fångar solen",
+            "en": "The clever hero who catches the sun",
+            "de": "Der listige Held, der die Sonne fängt",
+            "es": "El héroe astuto que atrapa el sol",
+            "fr": "Le héros rusé qui attrape le soleil"
+          }
+        },
+        {
+          "id": "poliahu",
+          "name": {
+            "sv": "Poliʻahu",
+            "en": "Poliʻahu",
+            "de": "Poliʻahu",
+            "es": "Poliʻahu",
+            "fr": "Poliʻahu"
+          },
+          "who": {
+            "sv": "Snöns gudinna på Mauna Kea",
+            "en": "The goddess of snow on Mauna Kea",
+            "de": "Die Göttin des Schnees auf dem Mauna Kea",
+            "es": "La diosa de la nieve en el Mauna Kea",
+            "fr": "La déesse de la neige sur le Mauna Kea"
+          }
+        }
+      ],
       "text": {
         "sv": "I hawaiisk tradition berättas om gudar, gudinnor och hjältar som hör ihop med hav, berg och eld. Skapelsesången Kumulipo börjar i mörkret, pō. Först föds sjöborrar och sjögräs, och långt senare kommer ljuset, gudarna och människorna. Bland de många gudarna framhålls ofta Kāne, Kū, Lono och Kanaloa. Kāne råder över himlen och skapelsen, Kanaloa över havet.\n\nPele är vulkanernas gudinna. Hon kommer över havet från Kahiki och bor i Kīlauea, där hon både förstör och skapar land. Hennes yngsta syster Hiʻiaka är hulans och läkekonstens gudinna. Hon gör en lång resa för att hämta Peles älskade Lohiʻau. Också Laka är hulans gudinna.\n\nMāui är listig och stark. Han fångar solen på Haleakalā, så att hans mor Hina hinner torka sitt barktyg, och han fiskar upp öar ur havet. Samma Māui är känd på många andra öar i Stilla havet.",
         "en": "Hawaiian tradition tells of gods, goddesses and heroes who belong with sea, mountains and fire. The creation chant Kumulipo begins in darkness, pō. First sea urchins and seaweed are born, and much later come the light, the gods and the humans. Among the many gods, Kāne, Kū, Lono and Kanaloa are often singled out. Kāne rules the sky and creation, Kanaloa the sea.\n\nPele is the goddess of volcanoes. She comes across the sea from Kahiki and lives in Kīlauea, where she both destroys and creates land. Her youngest sister Hiʻiaka is the goddess of hula and healing. She makes a long journey to fetch Pele’s beloved Lohiʻau. Laka too is a goddess of hula.\n\nMāui is cunning and strong. He snares the sun on Haleakalā so that his mother Hina has time to dry her bark cloth, and he fishes islands up from the sea. The same Māui is known on many other islands in the Pacific.",
@@ -319,6 +941,127 @@
     {
       "id": "japansk",
       "beings": [],
+      "characters": [
+        {
+          "id": "izanagi-och-izanami",
+          "name": {
+            "sv": "Izanagi och Izanami",
+            "en": "Izanagi and Izanami",
+            "de": "Izanagi und Izanami",
+            "es": "Izanagi e Izanami",
+            "fr": "Izanagi et Izanami"
+          },
+          "who": {
+            "sv": "Paret som skapade Japans öar",
+            "en": "The couple who created the islands of Japan",
+            "de": "Das Paar, das die Inseln Japans erschuf",
+            "es": "La pareja que creó las islas de Japón",
+            "fr": "Le couple qui créa les îles du Japon"
+          }
+        },
+        {
+          "id": "amaterasu",
+          "name": {
+            "sv": "Amaterasu",
+            "en": "Amaterasu",
+            "de": "Amaterasu",
+            "es": "Amaterasu",
+            "fr": "Amaterasu"
+          },
+          "who": {
+            "sv": "Solgudinnan, som härskar i himlen",
+            "en": "The sun goddess, who rules in heaven",
+            "de": "Die Sonnengöttin, die im Himmel herrscht",
+            "es": "La diosa del sol, que reina en el cielo",
+            "fr": "La déesse du Soleil, qui règne au ciel"
+          }
+        },
+        {
+          "id": "susanoo",
+          "name": {
+            "sv": "Susanoo",
+            "en": "Susanoo",
+            "de": "Susanoo",
+            "es": "Susanoo",
+            "fr": "Susanoo"
+          },
+          "who": {
+            "sv": "Den vilda stormguden, som blir hjälte",
+            "en": "The wild storm god who becomes a hero",
+            "de": "Der wilde Sturmgott, der zum Helden wird",
+            "es": "El indómito dios de la tormenta, que se vuelve héroe",
+            "fr": "Le fougueux dieu de la tempête, qui devient un héros"
+          }
+        },
+        {
+          "id": "ame-no-uzume",
+          "name": {
+            "sv": "Ame-no-Uzume",
+            "en": "Ame-no-Uzume",
+            "de": "Ame-no-Uzume",
+            "es": "Ame-no-Uzume",
+            "fr": "Ame-no-Uzume"
+          },
+          "who": {
+            "sv": "Dansens och glädjens gudinna",
+            "en": "Goddess of dance and merriment",
+            "de": "Göttin des Tanzes und der Fröhlichkeit",
+            "es": "Diosa de la danza y la alegría",
+            "fr": "Déesse de la danse et de la gaieté"
+          }
+        },
+        {
+          "id": "okuninushi",
+          "name": {
+            "sv": "Ōkuninushi",
+            "en": "Ōkuninushi",
+            "de": "Ōkuninushi",
+            "es": "Ōkuninushi",
+            "fr": "Ōkuninushi"
+          },
+          "who": {
+            "sv": "Jordens gud, som byggde upp landet och sedan lämnade över det",
+            "en": "God of the earth who built up the land and then handed it over",
+            "de": "Gott der Erde, der das Land aufbaute und dann übergab",
+            "es": "Dios de la tierra que construyó el país y luego lo entregó",
+            "fr": "Dieu de la terre, qui bâtit le pays puis le céda"
+          }
+        },
+        {
+          "id": "tsukuyomi",
+          "name": {
+            "sv": "Tsukuyomi",
+            "en": "Tsukuyomi",
+            "de": "Tsukuyomi",
+            "es": "Tsukuyomi",
+            "fr": "Tsukuyomi"
+          },
+          "who": {
+            "sv": "Månguden, Amaterasus bror",
+            "en": "The moon god, Amaterasu’s brother",
+            "de": "Der Mondgott, Amaterasus Bruder",
+            "es": "El dios de la luna, hermano de Amaterasu",
+            "fr": "Le dieu de la Lune, frère d’Amaterasu"
+          }
+        },
+        {
+          "id": "inari",
+          "name": {
+            "sv": "Inari",
+            "en": "Inari",
+            "de": "Inari",
+            "es": "Inari",
+            "fr": "Inari"
+          },
+          "who": {
+            "sv": "Risets och skördens gudom, med rävar vid sina helgedomar",
+            "en": "Deity of rice and harvest, with foxes at its shrines",
+            "de": "Gottheit des Reises und der Ernte, mit Füchsen an ihren Schreinen",
+            "es": "Divinidad del arroz y la cosecha, con zorros en sus santuarios",
+            "fr": "Divinité du riz et des récoltes, avec des renards dans ses sanctuaires"
+          }
+        }
+      ],
       "text": {
         "sv": "Japansk mytologi är berättelser om gudarna, på japanska kami. De äldsta står i Kojiki från 712 och Nihon Shoki från 720. Gudarna dyrkas i dag i shinto, som har många lokala traditioner och ingen gemensam lära.\n\nIzanagi och Izanami skapade Japans öar. Solgudinnan Amaterasu har sin främsta helgedom i Ise. Hennes bröder är månguden Tsukuyomi och stormguden Susanoo. Ame-no-Uzume är glädjens och dansens gudinna. Ōkuninushi byggde upp landet och dyrkas i Izumo. Ninigi är Amaterasus sonson.\n\nEfter ett bråk med Susanoo gömmer sig Amaterasu i en grotta, och världen blir mörk. Gudarna lockar ut henne med dans, skratt och en spegel. Susanoo förvisas och dräper en orm med åtta huvuden. Senare lämnar Ōkuninushi över landet till Amaterasus ätt. Ninigi stiger ned från himlen, och från honom räknar kejsarfamiljen sitt ursprung.",
         "en": "Japanese mythology is a body of stories about the gods, in Japanese kami. The oldest are in the Kojiki of 712 and the Nihon Shoki of 720. The gods are worshipped today in Shinto, which has many local traditions and no common doctrine.\n\nIzanagi and Izanami created the islands of Japan. The sun goddess Amaterasu has her foremost shrine at Ise. Her brothers are the moon god Tsukuyomi and the storm god Susanoo. Ame-no-Uzume is the goddess of merriment and dance. Ōkuninushi built up the land and is worshipped at Izumo. Ninigi is Amaterasu’s grandson.\n\nAfter a quarrel with Susanoo, Amaterasu hides in a cave, and the world goes dark. The gods lure her out with dance, laughter and a mirror. Susanoo is banished and slays a serpent with eight heads. Later Ōkuninushi hands over the land to Amaterasu’s line. Ninigi descends from heaven, and the imperial family traces its origin to him.",
@@ -396,6 +1139,144 @@
     {
       "id": "maya",
       "beings": [],
+      "characters": [
+        {
+          "id": "huracan",
+          "name": {
+            "sv": "Huracán",
+            "en": "Huracán",
+            "de": "Huracán",
+            "es": "Huracán",
+            "fr": "Huracán"
+          },
+          "who": {
+            "sv": "Himlens hjärta, en av gudarna som skapar världen",
+            "en": "Heart of Sky, one of the gods who create the world",
+            "de": "Herz des Himmels, einer der Götter, die die Welt erschaffen",
+            "es": "Corazón del Cielo, uno de los dioses que crean el mundo",
+            "fr": "Cœur du Ciel, l’un des dieux qui créent le monde"
+          }
+        },
+        {
+          "id": "xmucane",
+          "name": {
+            "sv": "Xmucane",
+            "en": "Xmucane",
+            "de": "Xmucane",
+            "es": "Xmucané",
+            "fr": "Xmucane"
+          },
+          "who": {
+            "sv": "Farmodern som maler majsen till de första människorna",
+            "en": "The grandmother who grinds the maize for the first people",
+            "de": "Die Großmutter, die den Mais für die ersten Menschen mahlt",
+            "es": "La abuela que muele el maíz para los primeros seres humanos",
+            "fr": "La grand-mère qui moud le maïs pour les premiers humains"
+          }
+        },
+        {
+          "id": "xquic",
+          "name": {
+            "sv": "Xquic",
+            "en": "Xquic",
+            "de": "Xquic",
+            "es": "Xquic",
+            "fr": "Xquic"
+          },
+          "who": {
+            "sv": "Flickan från dödsriket, hjältetvillingarnas mor",
+            "en": "The maiden from the underworld, mother of the Hero Twins",
+            "de": "Das Mädchen aus der Unterwelt, Mutter der Heldenzwillinge",
+            "es": "La doncella del inframundo, madre de los héroes gemelos",
+            "fr": "La jeune fille du monde souterrain, mère des jumeaux héros"
+          }
+        },
+        {
+          "id": "hunahpu-och-xbalanque",
+          "name": {
+            "sv": "Hunahpú och Xbalanqué",
+            "en": "Hunahpú and Xbalanqué",
+            "de": "Hunahpú und Xbalanqué",
+            "es": "Hunahpú y Xbalanqué",
+            "fr": "Hunahpú et Xbalanqué"
+          },
+          "who": {
+            "sv": "Hjältetvillingarna som besegrar dödsriket",
+            "en": "The Hero Twins who defeat the underworld",
+            "de": "Die Heldenzwillinge, die die Unterwelt besiegen",
+            "es": "Los héroes gemelos que vencen al inframundo",
+            "fr": "Les jumeaux héros qui vainquent le monde souterrain"
+          }
+        },
+        {
+          "id": "vucub-caquix",
+          "name": {
+            "sv": "Vucub Caquix",
+            "en": "Vucub Caquix",
+            "de": "Vucub Caquix",
+            "es": "Vucub Caquix",
+            "fr": "Vucub Caquix"
+          },
+          "who": {
+            "sv": "Den skrytsamma fågeln som låtsas vara solen",
+            "en": "The boastful bird who claims to be the sun",
+            "de": "Der prahlerische Vogel, der sich für die Sonne ausgibt",
+            "es": "El ave jactanciosa que dice ser el sol",
+            "fr": "L’oiseau vantard qui se prétend le soleil"
+          }
+        },
+        {
+          "id": "kukulkan",
+          "name": {
+            "sv": "Kukulkan",
+            "en": "Kukulkan",
+            "de": "Kukulkan",
+            "es": "Kukulkán",
+            "fr": "Kukulkan"
+          },
+          "who": {
+            "sv": "Den befjädrade ormen på Yucatán",
+            "en": "The feathered serpent of Yucatán",
+            "de": "Die gefiederte Schlange von Yucatán",
+            "es": "La serpiente emplumada de Yucatán",
+            "fr": "Le serpent à plumes du Yucatán"
+          }
+        },
+        {
+          "id": "chaac",
+          "name": {
+            "sv": "Chaac",
+            "en": "Chaac",
+            "de": "Chaac",
+            "es": "Chaac",
+            "fr": "Chaac"
+          },
+          "who": {
+            "sv": "Regnets gud med blixten som yxa",
+            "en": "The rain god whose axe is lightning",
+            "de": "Der Regengott mit dem Blitz als Axt",
+            "es": "El dios de la lluvia, con el rayo por hacha",
+            "fr": "Le dieu de la pluie, dont la hache est l’éclair"
+          }
+        },
+        {
+          "id": "ixchel",
+          "name": {
+            "sv": "Ixchel",
+            "en": "Ixchel",
+            "de": "Ixchel",
+            "es": "Ixchel",
+            "fr": "Ixchel"
+          },
+          "who": {
+            "sv": "Den gamla gudinnan för födslar och läkekonst",
+            "en": "The aged goddess of childbirth and medicine",
+            "de": "Die alte Göttin der Geburt und der Heilkunst",
+            "es": "La anciana diosa de los partos y la medicina",
+            "fr": "La vieille déesse des naissances et de la médecine"
+          }
+        }
+      ],
       "text": {
         "sv": "I k’iche’-folkets tradition, nedskriven i boken Popol Vuh, finns först bara himlen och ett stilla hav. Skapargudarna talar med varandra, och jorden stiger fram. Bland dem finns Q’uq’umatz, den befjädrade ormen, och Huracán, himlens hjärta. De försöker skapa någon som kan tala och minnas dem: först djuren, sedan människor av lera, av trä och till sist av majs. Farmor Xmucane mal majsen.\n\nHennes barnbarn är hjältetvillingarna Hunahpú och Xbalanqué. Deras mor är Xquic, dotter till en herre i dödsriket Xibalba. Tvillingarna besegrar den skrytsamma fågeln Vucub Caquix och sedan dödsrikets herrar, som har dödat deras far. De stiger upp som sol och måne.\n\nTohil är den främste av de gudar som de första k’iche’-släkterna får med sig till sitt land.",
         "en": "In the tradition of the K’iche’, written down in the book Popol Vuh, there is at first only the sky and a calm sea. The creator gods speak with one another, and the earth rises up. Among them are Q’uq’umatz, the Feathered Serpent, and Huracán, Heart of Sky. They try to make someone who can speak and remember them: first the animals, then people of mud, of wood and finally of maize. Grandmother Xmucane grinds the maize.\n\nHer grandchildren are the Hero Twins Hunahpú and Xbalanqué. Their mother is Xquic, daughter of a lord of the underworld Xibalba. The twins defeat the boastful bird Vucub Caquix and then the lords of the underworld, who have killed their father. They rise as sun and moon.\n\nTohil is the foremost of the gods that the first K’iche’ lineages bring with them to their land.",
@@ -473,6 +1354,144 @@
     {
       "id": "aztekisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "huitzilopochtli",
+          "name": {
+            "sv": "Huitzilopochtli",
+            "en": "Huitzilopochtli",
+            "de": "Huitzilopochtli",
+            "es": "Huitzilopochtli",
+            "fr": "Huitzilopochtli"
+          },
+          "who": {
+            "sv": "Mexicas egen gud, solens och krigets",
+            "en": "The Mexica’s own god, of the sun and war",
+            "de": "Der eigene Gott der Mexica, der Sonne und des Krieges",
+            "es": "El dios propio de los mexicas, del sol y de la guerra",
+            "fr": "Le dieu propre aux Mexicas, du soleil et de la guerre"
+          }
+        },
+        {
+          "id": "coatlicue",
+          "name": {
+            "sv": "Coatlicue",
+            "en": "Coatlicue",
+            "de": "Coatlicue",
+            "es": "Coatlicue",
+            "fr": "Coatlicue"
+          },
+          "who": {
+            "sv": "Jordens gudinna med en kjol av ormar, Huitzilopochtlis mor",
+            "en": "The earth goddess with a skirt of snakes, mother of Huitzilopochtli",
+            "de": "Die Erdgöttin mit dem Rock aus Schlangen, Mutter Huitzilopochtlis",
+            "es": "La diosa de la tierra con falda de serpientes, madre de Huitzilopochtli",
+            "fr": "La déesse de la terre à la jupe de serpents, mère de Huitzilopochtli"
+          }
+        },
+        {
+          "id": "coyolxauhqui",
+          "name": {
+            "sv": "Coyolxauhqui",
+            "en": "Coyolxauhqui",
+            "de": "Coyolxauhqui",
+            "es": "Coyolxauhqui",
+            "fr": "Coyolxauhqui"
+          },
+          "who": {
+            "sv": "Coatlicues dotter med bjällror i håret, för många månen",
+            "en": "Coatlicue’s daughter with bells in her hair, often seen as the moon",
+            "de": "Coatlicues Tochter mit Glöckchen im Haar, oft als Mond gedeutet",
+            "es": "La hija de Coatlicue con cascabeles en el pelo, a menudo vista como la luna",
+            "fr": "La fille de Coatlicue, des grelots dans les cheveux, souvent vue comme la lune"
+          }
+        },
+        {
+          "id": "tlaloc",
+          "name": {
+            "sv": "Tlaloc",
+            "en": "Tlaloc",
+            "de": "Tlaloc",
+            "es": "Tláloc",
+            "fr": "Tlaloc"
+          },
+          "who": {
+            "sv": "Regnets gud, både efterlängtad och fruktad",
+            "en": "The god of rain, both longed for and feared",
+            "de": "Der Gott des Regens, ersehnt und gefürchtet",
+            "es": "El dios de la lluvia, deseado y temido",
+            "fr": "Le dieu de la pluie, attendu et redouté"
+          }
+        },
+        {
+          "id": "quetzalcoatl",
+          "name": {
+            "sv": "Quetzalcoatl",
+            "en": "Quetzalcoatl",
+            "de": "Quetzalcoatl",
+            "es": "Quetzalcóatl",
+            "fr": "Quetzalcoatl"
+          },
+          "who": {
+            "sv": "Den befjädrade ormen, vindens och lärdomens gud",
+            "en": "The feathered serpent, god of wind and learning",
+            "de": "Die gefiederte Schlange, Gott des Windes und der Gelehrsamkeit",
+            "es": "La serpiente emplumada, dios del viento y del saber",
+            "fr": "Le serpent à plumes, dieu du vent et du savoir"
+          }
+        },
+        {
+          "id": "tezcatlipoca",
+          "name": {
+            "sv": "Tezcatlipoca",
+            "en": "Tezcatlipoca",
+            "de": "Tezcatlipoca",
+            "es": "Tezcatlipoca",
+            "fr": "Tezcatlipoca"
+          },
+          "who": {
+            "sv": "Natthimlens gud, Quetzalcoatls rival",
+            "en": "God of the night sky, rival of Quetzalcoatl",
+            "de": "Gott des Nachthimmels, Quetzalcoatls Rivale",
+            "es": "Dios del cielo nocturno, rival de Quetzalcóatl",
+            "fr": "Dieu du ciel nocturne, rival de Quetzalcoatl"
+          }
+        },
+        {
+          "id": "mictlantecuhtli",
+          "name": {
+            "sv": "Mictlantecuhtli",
+            "en": "Mictlantecuhtli",
+            "de": "Mictlantecuhtli",
+            "es": "Mictlantecuhtli",
+            "fr": "Mictlantecuhtli"
+          },
+          "who": {
+            "sv": "Dödsrikets herre",
+            "en": "Lord of the land of the dead",
+            "de": "Herr des Totenreichs",
+            "es": "Señor del país de los muertos",
+            "fr": "Seigneur du pays des morts"
+          }
+        },
+        {
+          "id": "nanahuatzin",
+          "name": {
+            "sv": "Nanahuatzin",
+            "en": "Nanahuatzin",
+            "de": "Nanahuatzin",
+            "es": "Nanahuatzin",
+            "fr": "Nanahuatzin"
+          },
+          "who": {
+            "sv": "Den fattige och sjuke guden som blev solen",
+            "en": "The poor, sick god who became the sun",
+            "de": "Der arme, kranke Gott, der zur Sonne wurde",
+            "es": "El dios pobre y enfermo que se convirtió en el sol",
+            "fr": "Le dieu pauvre et malade qui devint le soleil"
+          }
+        }
+      ],
       "text": {
         "sv": "Aztekisk mytologi är berättelser om gudarna hos mexica, folket vi kallar azteker, och andra folk som talade nahuatl. De flesta skrevs ned på 1500-talet, efter den spanska erövringen.\n\nHuitzilopochtli är mexicas egen gud, förknippad med solen och kriget. Tlaloc ger regn. Quetzalcoatl, den befjädrade ormen, är vindens och lärdomens gud. Tezcatlipoca, ofta översatt ”rykande spegel”, är hans rival. Coatlicue är mor till Huitzilopochtli och Coyolxauhqui. Mictlantecuhtli härskar i dödsriket Mictlan.\n\nVärlden har skapats och förstörts fyra gånger, och vi lever i den femte solen. Den fattige guden Nanahuatzin hoppar i elden och blir solen. Quetzalcoatl hämtar ben från dödsriket och ger människorna liv med sitt blod. Huitzilopochtli föds beväpnad och besegrar sin syster Coyolxauhqui. Sedan leder han mexica till platsen där en örn sitter på en kaktus.",
         "en": "Aztec mythology is a body of stories about the gods of the Mexica, the people we call Aztecs, and of other peoples who spoke Nahuatl. Most were written down in the 16th century, after the Spanish conquest.\n\nHuitzilopochtli is the Mexica’s own god, associated with the sun and war. Tlaloc gives rain. Quetzalcoatl, the feathered serpent, is the god of wind and learning. Tezcatlipoca, often translated as “smoking mirror”, is his rival. Coatlicue is the mother of Huitzilopochtli and Coyolxauhqui. Mictlantecuhtli rules Mictlan, the land of the dead.\n\nThe world has been created and destroyed four times, and we live in the fifth sun. The poor god Nanahuatzin jumps into the fire and becomes the sun. Quetzalcoatl fetches bones from the land of the dead and gives humans life with his blood. Huitzilopochtli is born armed and defeats his sister Coyolxauhqui. Then he leads the Mexica to the place where an eagle sits on a cactus.",
@@ -562,6 +1581,110 @@
     {
       "id": "mesopotamisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "inanna",
+          "name": {
+            "sv": "Inanna (Ishtar)",
+            "en": "Inanna (Ishtar)",
+            "de": "Inanna (Ischtar)",
+            "es": "Inanna (Ishtar)",
+            "fr": "Inanna (Ishtar)"
+          },
+          "who": {
+            "sv": "Gudinna för kärlek och krig, knuten till planeten Venus",
+            "en": "Goddess of love and war, linked to the planet Venus",
+            "de": "Göttin der Liebe und des Krieges, mit dem Planeten Venus verbunden",
+            "es": "Diosa del amor y la guerra, vinculada al planeta Venus",
+            "fr": "Déesse de l’amour et de la guerre, liée à la planète Vénus"
+          }
+        },
+        {
+          "id": "enki",
+          "name": {
+            "sv": "Enki (Ea)",
+            "en": "Enki (Ea)",
+            "de": "Enki (Ea)",
+            "es": "Enki (Ea)",
+            "fr": "Enki (Ea)"
+          },
+          "who": {
+            "sv": "Gud för sötvattnet under jorden, för vishet och hantverk",
+            "en": "God of the fresh water under the earth, of wisdom and crafts",
+            "de": "Gott des Süßwassers unter der Erde, der Weisheit und des Handwerks",
+            "es": "Dios del agua dulce subterránea, de la sabiduría y los oficios",
+            "fr": "Dieu des eaux douces souterraines, de la sagesse et de l’artisanat"
+          }
+        },
+        {
+          "id": "enlil",
+          "name": {
+            "sv": "Enlil",
+            "en": "Enlil",
+            "de": "Enlil",
+            "es": "Enlil",
+            "fr": "Enlil"
+          },
+          "who": {
+            "sv": "Gud för vinden, jordbruket och ödet",
+            "en": "God of the wind, farming and fate",
+            "de": "Gott des Windes, der Landwirtschaft und des Schicksals",
+            "es": "Dios del viento, la agricultura y el destino",
+            "fr": "Dieu du vent, de l’agriculture et du destin"
+          }
+        },
+        {
+          "id": "marduk",
+          "name": {
+            "sv": "Marduk",
+            "en": "Marduk",
+            "de": "Marduk",
+            "es": "Marduk",
+            "fr": "Marduk"
+          },
+          "who": {
+            "sv": "Babylons gud, som blev kung över gudarna",
+            "en": "God of Babylon, who became king of the gods",
+            "de": "Gott Babylons, der König der Götter wurde",
+            "es": "Dios de Babilonia, que llegó a ser rey de los dioses",
+            "fr": "Dieu de Babylone, devenu roi des dieux"
+          }
+        },
+        {
+          "id": "ereshkigal",
+          "name": {
+            "sv": "Ereshkigal",
+            "en": "Ereshkigal",
+            "de": "Ereschkigal",
+            "es": "Ereshkigal",
+            "fr": "Ereshkigal"
+          },
+          "who": {
+            "sv": "Dödsrikets drottning, Inannas syster",
+            "en": "Queen of the realm of the dead, sister of Inanna",
+            "de": "Königin des Totenreichs, Schwester Inannas",
+            "es": "Reina del reino de los muertos, hermana de Inanna",
+            "fr": "Reine du royaume des morts, sœur d’Inanna"
+          }
+        },
+        {
+          "id": "gilgamesh",
+          "name": {
+            "sv": "Gilgamesh",
+            "en": "Gilgamesh",
+            "de": "Gilgamesch",
+            "es": "Gilgamesh",
+            "fr": "Gilgamesh"
+          },
+          "who": {
+            "sv": "Kungen av Uruk som sökte evigt liv",
+            "en": "The king of Uruk who sought eternal life",
+            "de": "Der König von Uruk, der das ewige Leben suchte",
+            "es": "El rey de Uruk que buscó la vida eterna",
+            "fr": "Le roi d’Uruk qui chercha la vie éternelle"
+          }
+        }
+      ],
       "text": {
         "sv": "Mesopotamisk mytologi är berättelser från landet mellan och kring floderna Eufrat och Tigris, till stor del dagens Irak. De skrevs med kilskrift på lertavlor, både på sumeriska och på akkadiska. Därför har många gudar två namn.\n\nAn är himlens gud. Enlil bestämmer över vinden och ödet. Enki, eller Ea, råder över det söta vattnet och är vishetens gud. Inanna, eller Ishtar, är kärlekens och krigets gudinna och hör ihop med planeten Venus. Hennes syster Ereshkigal härskar i dödsriket. Nanna är månens gud och Utu, eller Shamash, solens. I Babylon blev Marduk gudarnas kung.\n\nMarduk besegrar havet Tiamat och formar världen av hennes kropp. Människorna skapas för att arbeta åt gudarna. En gång sänder gudarna en stor flod, men Enki varnar en man, som bygger en båt. Kung Gilgamesh i Uruk söker evigt liv men måste ge upp.",
         "en": "Mesopotamian mythology is made up of stories from the land between and around the rivers Euphrates and Tigris, largely today’s Iraq. They were written in cuneiform on clay tablets, in both Sumerian and Akkadian. That is why many gods have two names.\n\nAn is the god of heaven. Enlil governs the wind and fate. Enki, or Ea, rules the fresh water and is the god of wisdom. Inanna, or Ishtar, is the goddess of love and war and is linked with the planet Venus. Her sister Ereshkigal rules the underworld. Nanna is the god of the moon and Utu, or Shamash, of the sun. In Babylon, Marduk became king of the gods.\n\nMarduk defeats the sea, Tiamat, and shapes the world from her body. Humans are created to work for the gods. Once the gods send a great flood, but Enki warns a man, who builds a boat. King Gilgamesh of Uruk seeks eternal life but has to give up.",
@@ -635,6 +1758,144 @@
     {
       "id": "yoruba",
       "beings": [],
+      "characters": [
+        {
+          "id": "obatala-och-oduduwa",
+          "name": {
+            "sv": "Obatala och Oduduwa",
+            "en": "Obatala and Oduduwa",
+            "de": "Obatala und Oduduwa",
+            "es": "Obatala y Oduduwa",
+            "fr": "Obatala et Oduduwa"
+          },
+          "who": {
+            "sv": "De som skapade jorden och människorna",
+            "en": "Those who created the earth and humans",
+            "de": "Die beiden, die Erde und Menschen erschufen",
+            "es": "Los que crearon la tierra y a los humanos",
+            "fr": "Ceux qui créèrent la terre et les humains"
+          }
+        },
+        {
+          "id": "orunmila",
+          "name": {
+            "sv": "Orunmila",
+            "en": "Orunmila",
+            "de": "Orunmila",
+            "es": "Orunmila",
+            "fr": "Orunmila"
+          },
+          "who": {
+            "sv": "Vishetens gud, som ger råd genom Ifá",
+            "en": "The god of wisdom, who gives advice through Ifá",
+            "de": "Der Gott der Weisheit, der durch Ifá Rat gibt",
+            "es": "El dios de la sabiduría, que aconseja por medio de Ifá",
+            "fr": "Le dieu de la sagesse, qui conseille par l’Ifá"
+          }
+        },
+        {
+          "id": "shango",
+          "name": {
+            "sv": "Shango",
+            "en": "Shango",
+            "de": "Shango",
+            "es": "Shango",
+            "fr": "Shango"
+          },
+          "who": {
+            "sv": "Åskans och rättvisans gud, en gång kung i Oyo",
+            "en": "The god of thunder and justice, once king of Oyo",
+            "de": "Der Gott des Donners und der Gerechtigkeit, einst König von Oyo",
+            "es": "El dios del trueno y la justicia, antaño rey de Oyo",
+            "fr": "Le dieu du tonnerre et de la justice, jadis roi d’Oyo"
+          }
+        },
+        {
+          "id": "oya",
+          "name": {
+            "sv": "Oya",
+            "en": "Oya",
+            "de": "Oya",
+            "es": "Oya",
+            "fr": "Oya"
+          },
+          "who": {
+            "sv": "Vindens och stormens gudinna",
+            "en": "The goddess of wind and storm",
+            "de": "Die Göttin des Windes und des Sturms",
+            "es": "La diosa del viento y la tormenta",
+            "fr": "La déesse du vent et de la tempête"
+          }
+        },
+        {
+          "id": "osun",
+          "name": {
+            "sv": "Osun",
+            "en": "Osun",
+            "de": "Osun",
+            "es": "Osun",
+            "fr": "Osun"
+          },
+          "who": {
+            "sv": "Flodens, kärlekens och fruktsamhetens gudinna",
+            "en": "The goddess of the river, love and fertility",
+            "de": "Die Göttin des Flusses, der Liebe und der Fruchtbarkeit",
+            "es": "La diosa del río, del amor y de la fertilidad",
+            "fr": "La déesse du fleuve, de l’amour et de la fécondité"
+          }
+        },
+        {
+          "id": "ogun",
+          "name": {
+            "sv": "Ogun",
+            "en": "Ogun",
+            "de": "Ogun",
+            "es": "Ogun",
+            "fr": "Ogun"
+          },
+          "who": {
+            "sv": "Järnets och krigets gud, som röjde väg åt de andra",
+            "en": "The god of iron and war, who cleared the way for the others",
+            "de": "Der Gott des Eisens und des Krieges, der den anderen den Weg bahnte",
+            "es": "El dios del hierro y de la guerra, que abrió camino a los demás",
+            "fr": "Le dieu du fer et de la guerre, qui ouvrit la voie aux autres"
+          }
+        },
+        {
+          "id": "yemoja",
+          "name": {
+            "sv": "Yemoja",
+            "en": "Yemoja",
+            "de": "Yemoja",
+            "es": "Yemoja",
+            "fr": "Yemoja"
+          },
+          "who": {
+            "sv": "Flodernas och havets moder",
+            "en": "The mother of rivers and sea",
+            "de": "Die Mutter der Flüsse und des Meeres",
+            "es": "La madre de los ríos y del mar",
+            "fr": "La mère des fleuves et de la mer"
+          }
+        },
+        {
+          "id": "eshu",
+          "name": {
+            "sv": "Eshu",
+            "en": "Eshu",
+            "de": "Eshu",
+            "es": "Eshu",
+            "fr": "Eshu"
+          },
+          "who": {
+            "sv": "Gudarnas budbärare, vid vägkorset",
+            "en": "The messenger of the gods, at the crossroads",
+            "de": "Der Bote der Götter, an der Wegkreuzung",
+            "es": "El mensajero de los dioses, en la encrucijada",
+            "fr": "Le messager des dieux, au carrefour"
+          }
+        }
+      ],
       "text": {
         "sv": "I yorubas tradition heter gudarna orisha. De är många, ofta sägs 401. Överst finns Olodumare, alltings ursprung. Obatala formar människorna av lera. Oduduwa skapar enligt en berättelse jorden i Ile-Ife, och många kungar räknar sin släkt från Oduduwa. Orunmila är vishetens gud och hör ihop med Ifá, ett sätt att söka råd.\n\nShango är åskans och blixtens gud och var enligt traditionen kung i Oyo. Hans hustru Oya råder över vind och storm, och floden Niger är helig för henne. Osun är gudinna för floden Osun, för kärlek och för fruktsamhet.\n\nOgun är järnets och krigets gud. Yemoja är en modergudinna, i Nigeria främst för floder och i Brasilien och Kuba för havet. Den listige Eshu, i Brasilien Exú, vakar över ingångar och gör det möjligt för människor och gudar att mötas.",
         "en": "In Yoruba tradition the gods are called orisha. They are many; 401 is often mentioned. Highest is Olodumare, the source of everything. Obatala shapes the humans from clay. According to one story Oduduwa creates the earth in Ile-Ife, and many kings trace their line back to Oduduwa. Orunmila is the god of wisdom and belongs with Ifá, a way of seeking advice.\n\nShango is the god of thunder and lightning and, according to tradition, was king of Oyo. His wife Oya rules over wind and storm, and the River Niger is sacred to her. Osun is the goddess of the Osun river, of love and of fertility.\n\nOgun is the god of iron and war. Yemoja is a mother goddess, in Nigeria mainly of rivers and in Brazil and Cuba of the sea. The cunning Eshu, Exú in Brazil, guards entrances and makes it possible for humans and gods to meet.",
@@ -724,6 +1985,144 @@
     {
       "id": "romersk",
       "beings": [],
+      "characters": [
+        {
+          "id": "jupiter",
+          "name": {
+            "sv": "Jupiter",
+            "en": "Jupiter",
+            "de": "Jupiter",
+            "es": "Júpiter",
+            "fr": "Jupiter"
+          },
+          "who": {
+            "sv": "Den högste guden, som råder över himmel, regn och blixtar",
+            "en": "The highest god, ruling over the sky, rain and lightning",
+            "de": "Der höchste Gott, der über Himmel, Regen und Blitze herrscht",
+            "es": "El dios supremo, que gobierna el cielo, la lluvia y los rayos",
+            "fr": "Le dieu suprême, maître du ciel, de la pluie et de la foudre"
+          }
+        },
+        {
+          "id": "juno",
+          "name": {
+            "sv": "Juno",
+            "en": "Juno",
+            "de": "Juno",
+            "es": "Juno",
+            "fr": "Junon"
+          },
+          "who": {
+            "sv": "Himlens drottning, som skyddar äktenskap och födslar",
+            "en": "Queen of heaven, protector of marriage and childbirth",
+            "de": "Königin des Himmels, Schützerin von Ehe und Geburt",
+            "es": "Reina del cielo, protectora del matrimonio y los partos",
+            "fr": "Reine du ciel, protectrice du mariage et des naissances"
+          }
+        },
+        {
+          "id": "mars",
+          "name": {
+            "sv": "Mars",
+            "en": "Mars",
+            "de": "Mars",
+            "es": "Marte",
+            "fr": "Mars"
+          },
+          "who": {
+            "sv": "Krigets gud, som också skyddar åkrarna",
+            "en": "God of war, who also protects the fields",
+            "de": "Gott des Krieges, der auch die Felder schützt",
+            "es": "Dios de la guerra, que también protege los campos",
+            "fr": "Dieu de la guerre, qui protège aussi les champs"
+          }
+        },
+        {
+          "id": "venus",
+          "name": {
+            "sv": "Venus",
+            "en": "Venus",
+            "de": "Venus",
+            "es": "Venus",
+            "fr": "Vénus"
+          },
+          "who": {
+            "sv": "Kärlekens gudinna och Aeneas mor",
+            "en": "Goddess of love and mother of Aeneas",
+            "de": "Göttin der Liebe und Mutter des Aeneas",
+            "es": "Diosa del amor y madre de Eneas",
+            "fr": "Déesse de l’amour et mère d’Énée"
+          }
+        },
+        {
+          "id": "vesta",
+          "name": {
+            "sv": "Vesta",
+            "en": "Vesta",
+            "de": "Vesta",
+            "es": "Vesta",
+            "fr": "Vesta"
+          },
+          "who": {
+            "sv": "Härdens och hemmets gudinna",
+            "en": "Goddess of the hearth and home",
+            "de": "Göttin des Herdes und des Heims",
+            "es": "Diosa del hogar y del fuego doméstico",
+            "fr": "Déesse du foyer et de la maison"
+          }
+        },
+        {
+          "id": "janus",
+          "name": {
+            "sv": "Janus",
+            "en": "Janus",
+            "de": "Janus",
+            "es": "Jano",
+            "fr": "Janus"
+          },
+          "who": {
+            "sv": "Gud för dörrar, portar och all början",
+            "en": "God of doors, gates and all beginnings",
+            "de": "Gott der Türen, der Tore und allen Anfangs",
+            "es": "Dios de las puertas y de todo comienzo",
+            "fr": "Dieu des portes, des passages et des commencements"
+          }
+        },
+        {
+          "id": "aeneas",
+          "name": {
+            "sv": "Aeneas",
+            "en": "Aeneas",
+            "de": "Aeneas",
+            "es": "Eneas",
+            "fr": "Énée"
+          },
+          "who": {
+            "sv": "Trojansk hjälte och romarnas stamfader",
+            "en": "Trojan hero and forefather of the Romans",
+            "de": "Trojanischer Held und Stammvater der Römer",
+            "es": "Héroe troyano y antepasado de los romanos",
+            "fr": "Héros troyen et ancêtre des Romains"
+          }
+        },
+        {
+          "id": "romulus-och-remus",
+          "name": {
+            "sv": "Romulus och Remus",
+            "en": "Romulus and Remus",
+            "de": "Romulus und Remus",
+            "es": "Rómulo y Remo",
+            "fr": "Romulus et Rémus"
+          },
+          "who": {
+            "sv": "Tvillingarna som grundar Rom i sägnen",
+            "en": "The twins who found Rome in legend",
+            "de": "Die Zwillinge, die in der Sage Rom gründen",
+            "es": "Los gemelos que fundan Roma en la leyenda",
+            "fr": "Les jumeaux qui fondent Rome dans la légende"
+          }
+        }
+      ],
       "text": {
         "sv": "Romersk mytologi handlar mer om Rom än om hur världen kom till. Människor har ofta huvudrollen. Hjälten Aeneas, son till gudinnan Venus, flyr från det brinnande Troja, möter drottning Dido i Karthago och går ner i dödsriket innan han når Italien. Långt senare ammas tvillingarna Romulus och Remus av en varginna. Romulus dödar sin bror och grundar Rom.\n\nJupiter härskar över gudarna, och Juno är hans hustru och trojanernas fiende. Mars är krigets gud och tvillingarnas far. Vesta vakar över härden, och Janus över början och dörrar. Många gudar liknar de grekiska: Jupiter liknar Zeus, Venus Afrodite. Janus har ingen känd grekisk motsvarighet.\n\nNär Romulus försvinner i ett oväder säger man att han har blivit gud. Senare kallas han Quirinus.",
         "en": "Roman mythology is more about Rome than about how the world began. Humans often play the leading part. The hero Aeneas, son of the goddess Venus, flees burning Troy, meets Queen Dido in Carthage and goes down to the underworld before he reaches Italy. Much later the twins Romulus and Remus are suckled by a she-wolf. Romulus kills his brother and founds Rome.\n\nJupiter rules the gods, and Juno is his wife and the enemy of the Trojans. Mars is the god of war and father of the twins. Vesta watches over the hearth, and Janus over beginnings and doors. Many gods resemble the Greek ones: Jupiter resembles Zeus, Venus Aphrodite. Janus has no known Greek counterpart.\n\nWhen Romulus vanishes in a storm, people say that he has become a god. Later he is called Quirinus.",
@@ -817,6 +2216,127 @@
     {
       "id": "keltisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "dagda",
+          "name": {
+            "sv": "Dagda",
+            "en": "The Dagda",
+            "de": "Dagda",
+            "es": "Dagda",
+            "fr": "Dagda"
+          },
+          "who": {
+            "sv": "Den store guden bland Tuatha Dé Danann på Irland",
+            "en": "The great god of the Tuatha Dé Danann in Ireland",
+            "de": "Der große Gott der Tuatha Dé Danann in Irland",
+            "es": "El gran dios de los Tuatha Dé Danann en Irlanda",
+            "fr": "Le grand dieu des Tuatha Dé Danann en Irlande"
+          }
+        },
+        {
+          "id": "lugh",
+          "name": {
+            "sv": "Lugh",
+            "en": "Lugh",
+            "de": "Lugh",
+            "es": "Lugh",
+            "fr": "Lugh"
+          },
+          "who": {
+            "sv": "Krigare och mästare i alla konster",
+            "en": "Warrior and master of every art",
+            "de": "Krieger und Meister aller Künste",
+            "es": "Guerrero y maestro de todas las artes",
+            "fr": "Guerrier et maître de tous les arts"
+          }
+        },
+        {
+          "id": "brigid",
+          "name": {
+            "sv": "Brigid",
+            "en": "Brigid",
+            "de": "Brigid",
+            "es": "Brigid",
+            "fr": "Brigid"
+          },
+          "who": {
+            "sv": "Dagdas dotter, knuten till diktning, läkekonst och smide",
+            "en": "Daughter of the Dagda, linked to poetry, healing and smithing",
+            "de": "Dagdas Tochter, mit Dichtung, Heilkunst und Schmiedekunst verbunden",
+            "es": "Hija de Dagda, vinculada a la poesía, la curación y la forja",
+            "fr": "Fille du Dagda, liée à la poésie, à la guérison et à la forge"
+          }
+        },
+        {
+          "id": "morrigan",
+          "name": {
+            "sv": "Morrígan",
+            "en": "The Morrígan",
+            "de": "Morrígan",
+            "es": "Morrígan",
+            "fr": "Morrígan"
+          },
+          "who": {
+            "sv": "Knuten till krig och öde, visar sig ofta som kråka",
+            "en": "Linked to war and fate, often appears as a crow",
+            "de": "Mit Krieg und Schicksal verbunden, zeigt sich oft als Krähe",
+            "es": "Vinculada a la guerra y el destino, suele aparecer como corneja",
+            "fr": "Liée à la guerre et au destin, apparaît souvent en corneille"
+          }
+        },
+        {
+          "id": "cu-chulainn",
+          "name": {
+            "sv": "Cú Chulainn",
+            "en": "Cú Chulainn",
+            "de": "Cú Chulainn",
+            "es": "Cú Chulainn",
+            "fr": "Cú Chulainn"
+          },
+          "who": {
+            "sv": "Ulsters store hjälte, son till Lugh",
+            "en": "The great hero of Ulster, son of Lugh",
+            "de": "Der große Held von Ulster, Sohn Lughs",
+            "es": "El gran héroe del Úlster, hijo de Lugh",
+            "fr": "Le grand héros de l’Ulster, fils de Lugh"
+          }
+        },
+        {
+          "id": "medb",
+          "name": {
+            "sv": "Medb",
+            "en": "Medb",
+            "de": "Medb",
+            "es": "Medb",
+            "fr": "Medb"
+          },
+          "who": {
+            "sv": "Connachts viljestarka drottning",
+            "en": "The strong-willed queen of Connacht",
+            "de": "Die willensstarke Königin von Connacht",
+            "es": "La decidida reina de Connacht",
+            "fr": "La reine déterminée du Connacht"
+          }
+        },
+        {
+          "id": "branwen",
+          "name": {
+            "sv": "Branwen",
+            "en": "Branwen",
+            "de": "Branwen",
+            "es": "Branwen",
+            "fr": "Branwen"
+          },
+          "who": {
+            "sv": "Walesisk kungasyster som gifts bort till Irland",
+            "en": "Sister of a Welsh king, married off to Ireland",
+            "de": "Schwester eines walisischen Königs, nach Irland verheiratet",
+            "es": "Hermana de un rey galés, casada con el rey de Irlanda",
+            "fr": "Sœur d’un roi gallois, mariée au roi d’Irlande"
+          }
+        }
+      ],
       "text": {
         "sv": "Keltisk mytologi är ett samlingsnamn för berättelser från flera folk. De som är bäst bevarade kommer från Irland och Wales och skrevs ned på medeltiden av kristna skrivare.\n\nI de irländska berättelserna är Tuatha Dé Danann ett folk av gudar. Dagda är den store guden, med en kittel som aldrig blir tom. Lugh behärskar alla konster. Brigid är poeternas gudinna. Morrígan hör ihop med krig och öde och visar sig ofta som kråka. Aengus är Dagdas son. I Wales berättas om jättekungen Bendigeidfran och hans syster Branwen.\n\nLugh besegrar Balor, som dödar med sin blick. När människorna tar över Irland flyttar gudarna in under jorden, i högar som Newgrange. Hjälten Cú Chulainn försvarar ensam Ulster när drottning Medb vill röva en tjur. Lirs barn lever 900 år som svanar. Branwen skickar en stare över havet för att få hjälp av sin bror.",
         "en": "Celtic mythology is an umbrella term for stories from several peoples. The best preserved come from Ireland and Wales and were written down in the Middle Ages by Christian scribes.\n\nIn the Irish stories the Tuatha Dé Danann are a people of gods. The Dagda is the great god, with a cauldron that is never empty. Lugh masters every art. Brigid is the goddess of poets. The Morrígan is linked to war and fate and often appears as a crow. Aengus is the Dagda’s son. In Wales they tell of the giant king Bendigeidfran and his sister Branwen.\n\nLugh defeats Balor, who kills with his gaze. When humans take over Ireland, the gods move underground, into mounds such as Newgrange. The hero Cú Chulainn defends Ulster alone when Queen Medb wants to carry off a bull. The Children of Lir live as swans for 900 years. Branwen sends a starling across the sea to get help from her brother.",
@@ -918,6 +2438,127 @@
     {
       "id": "finsk",
       "beings": [],
+      "characters": [
+        {
+          "id": "vainamoinen",
+          "name": {
+            "sv": "Väinämöinen",
+            "en": "Väinämöinen",
+            "de": "Väinämöinen",
+            "es": "Väinämöinen",
+            "fr": "Väinämöinen"
+          },
+          "who": {
+            "sv": "Den gamle och vise sångaren",
+            "en": "The old and wise singer",
+            "de": "Der alte, weise Sänger",
+            "es": "El viejo y sabio cantor",
+            "fr": "Le vieux et sage chanteur"
+          }
+        },
+        {
+          "id": "ilmarinen",
+          "name": {
+            "sv": "Ilmarinen",
+            "en": "Ilmarinen",
+            "de": "Ilmarinen",
+            "es": "Ilmarinen",
+            "fr": "Ilmarinen"
+          },
+          "who": {
+            "sv": "Smeden som smidde himlen och sampo",
+            "en": "The smith who forged the sky and the Sampo",
+            "de": "Der Schmied, der den Himmel und den Sampo schmiedete",
+            "es": "El herrero que forjó el cielo y el Sampo",
+            "fr": "Le forgeron qui forgea le ciel et le Sampo"
+          }
+        },
+        {
+          "id": "louhi",
+          "name": {
+            "sv": "Louhi",
+            "en": "Louhi",
+            "de": "Louhi",
+            "es": "Louhi",
+            "fr": "Louhi"
+          },
+          "who": {
+            "sv": "Härskarinnan i Pohjola, landet i norr",
+            "en": "The mistress of Pohjola, the land in the north",
+            "de": "Die Herrin von Pohjola, dem Land im Norden",
+            "es": "La señora de Pohjola, la tierra del norte",
+            "fr": "La maîtresse de Pohjola, le pays du nord"
+          }
+        },
+        {
+          "id": "lemminkainen",
+          "name": {
+            "sv": "Lemminkäinen",
+            "en": "Lemminkäinen",
+            "de": "Lemminkäinen",
+            "es": "Lemminkäinen",
+            "fr": "Lemminkäinen"
+          },
+          "who": {
+            "sv": "Den orädde äventyraren som hans mor räddar",
+            "en": "The fearless adventurer saved by his mother",
+            "de": "Der furchtlose Abenteurer, den seine Mutter rettet",
+            "es": "El aventurero intrépido al que salva su madre",
+            "fr": "L’aventurier intrépide que sauve sa mère"
+          }
+        },
+        {
+          "id": "ukko",
+          "name": {
+            "sv": "Ukko",
+            "en": "Ukko",
+            "de": "Ukko",
+            "es": "Ukko",
+            "fr": "Ukko"
+          },
+          "who": {
+            "sv": "Åskans och regnets gud, som ger åkrarna växtkraft",
+            "en": "God of thunder and rain, who makes the fields fertile",
+            "de": "Gott des Donners und des Regens, der die Felder fruchtbar macht",
+            "es": "Dios del trueno y la lluvia, que hace fértiles los campos",
+            "fr": "Dieu du tonnerre et de la pluie, qui rend les champs fertiles"
+          }
+        },
+        {
+          "id": "tapio",
+          "name": {
+            "sv": "Tapio",
+            "en": "Tapio",
+            "de": "Tapio",
+            "es": "Tapio",
+            "fr": "Tapio"
+          },
+          "who": {
+            "sv": "Skogens kung, som råder över villebrådet",
+            "en": "King of the forest, who rules over the game",
+            "de": "König des Waldes, der über das Wild herrscht",
+            "es": "Rey del bosque, señor de la caza",
+            "fr": "Roi de la forêt, maître du gibier"
+          }
+        },
+        {
+          "id": "aino",
+          "name": {
+            "sv": "Aino",
+            "en": "Aino",
+            "de": "Aino",
+            "es": "Aino",
+            "fr": "Aino"
+          },
+          "who": {
+            "sv": "Den unga kvinnan som inte vill gifta sig med Väinämöinen",
+            "en": "The young woman who will not marry Väinämöinen",
+            "de": "Die junge Frau, die Väinämöinen nicht heiraten will",
+            "es": "La joven que no quiere casarse con Väinämöinen",
+            "fr": "La jeune femme qui ne veut pas épouser Väinämöinen"
+          }
+        }
+      ],
       "text": {
         "sv": "Enligt finska och karelska sånger blev världen till av fågelägg som gick sönder i havet. Skalet blev jord och himmel, gulan sol och vitan måne. I havet flöt Väinämöinen, sångaren vars ord har trollkraft. Smeden Ilmarinen gör Sampo, som ger rikedom åt den som äger det.\n\nUkko råder över åska och regn. Tapio är skogens gud och Ahti vattnets. Björnen är så helig att man undviker dess namn. Ilmarinen var först en gud för luft och väder. Lemminkäinen är den vågade äventyraren, och Louhi härskar i Pohjola i norr. De döda finns i Tuonela, på andra sidan en mörk flod.\n\nHjältarna rövar Sampo från Louhi, men det går sönder i striden. I slutet av Kalevala seglar Väinämöinen bort. Han lämnar kvar sin kantele och sina sånger.",
         "en": "According to Finnish and Karelian songs, the world came from birds’ eggs that broke in the sea. The shell became earth and sky, the yolk the sun and the white the moon. In the sea floated Väinämöinen, the singer whose words hold magic. The smith Ilmarinen makes the Sampo, which brings riches to its owner.\n\nUkko rules thunder and rain. Tapio is god of the forest and Ahti of the water. The bear is so sacred that people avoid its name. Ilmarinen was first a god of air and weather. Lemminkäinen is the daring adventurer, and Louhi rules Pohjola in the north. The dead are in Tuonela, across a dark river.\n\nThe heroes seize the Sampo from Louhi, but it breaks in the fight. At the end of the Kalevala, Väinämöinen sails away. He leaves his kantele and his songs behind.",
@@ -995,6 +2636,127 @@
     {
       "id": "persisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "ahura-mazda",
+          "name": {
+            "sv": "Ahura Mazda",
+            "en": "Ahura Mazda",
+            "de": "Ahura Mazda",
+            "es": "Ahura Mazda",
+            "fr": "Ahura Mazda"
+          },
+          "who": {
+            "sv": "Gud i zoroastrismen, skaparen och den vise herren",
+            "en": "God in Zoroastrianism, the creator and wise lord",
+            "de": "Gott im Zoroastrismus, der Schöpfer und weise Herr",
+            "es": "Dios en el zoroastrismo, el creador y señor sabio",
+            "fr": "Dieu dans le zoroastrisme, le créateur et seigneur sage"
+          }
+        },
+        {
+          "id": "anahita",
+          "name": {
+            "sv": "Anahita",
+            "en": "Anahita",
+            "de": "Anahita",
+            "es": "Anahita",
+            "fr": "Anahita"
+          },
+          "who": {
+            "sv": "Vattnets gudomliga väsen, som ger liv och växtkraft",
+            "en": "Divine being of the waters, giver of life and growth",
+            "de": "Göttliches Wesen des Wassers, das Leben und Wachstum gibt",
+            "es": "Ser divino de las aguas, que da vida y fertilidad",
+            "fr": "Être divin des eaux, qui donne la vie et la fertilité"
+          }
+        },
+        {
+          "id": "mithra",
+          "name": {
+            "sv": "Mithra",
+            "en": "Mithra",
+            "de": "Mithra",
+            "es": "Mitra",
+            "fr": "Mithra"
+          },
+          "who": {
+            "sv": "Vakar över löften, avtal och sanning",
+            "en": "Watches over promises, contracts and truth",
+            "de": "Wacht über Versprechen, Verträge und Wahrheit",
+            "es": "Vela por las promesas, los pactos y la verdad",
+            "fr": "Veille sur les promesses, les pactes et la vérité"
+          }
+        },
+        {
+          "id": "simorg",
+          "name": {
+            "sv": "Simorg",
+            "en": "Simorgh",
+            "de": "Simurgh",
+            "es": "Simurg",
+            "fr": "Simorgh"
+          },
+          "who": {
+            "sv": "Den väldiga och visa fågeln",
+            "en": "The great and wise bird",
+            "de": "Der gewaltige, weise Vogel",
+            "es": "El ave inmensa y sabia",
+            "fr": "L’oiseau immense et sage"
+          }
+        },
+        {
+          "id": "rostam",
+          "name": {
+            "sv": "Rostam",
+            "en": "Rostam",
+            "de": "Rostam",
+            "es": "Rostam",
+            "fr": "Rostam"
+          },
+          "who": {
+            "sv": "Den starkaste hjälten i Kungaboken",
+            "en": "The strongest hero in the Book of Kings",
+            "de": "Der stärkste Held im Buch der Könige",
+            "es": "El héroe más fuerte del Libro de los Reyes",
+            "fr": "Le héros le plus fort du Livre des Rois"
+          }
+        },
+        {
+          "id": "zahhak",
+          "name": {
+            "sv": "Zahhak",
+            "en": "Zahhak",
+            "de": "Zahhak",
+            "es": "Zahhak",
+            "fr": "Zahhak"
+          },
+          "who": {
+            "sv": "Den grymme kungen med ormar på axlarna",
+            "en": "The cruel king with snakes on his shoulders",
+            "de": "Der grausame König mit Schlangen auf den Schultern",
+            "es": "El rey cruel con serpientes en los hombros",
+            "fr": "Le roi cruel aux serpents sur les épaules"
+          }
+        },
+        {
+          "id": "jamshid",
+          "name": {
+            "sv": "Jamshid",
+            "en": "Jamshid",
+            "de": "Dschamschid",
+            "es": "Yamshid",
+            "fr": "Jamshid"
+          },
+          "who": {
+            "sv": "Kungen som lärde människorna hantverk och sedan föll",
+            "en": "The king who taught people crafts and then fell",
+            "de": "Der König, der die Menschen Handwerke lehrte und dann fiel",
+            "es": "El rey que enseñó los oficios y luego cayó",
+            "fr": "Le roi qui enseigna les métiers, puis chuta"
+          }
+        }
+      ],
       "text": {
         "sv": "I Shahnameh, Kungaboken, berättar Ferdowsi om kungar, hjältar och demoner. Kung Jamshid instiftar nyåret men blir högmodig och störtas. Zahhak, med ormar på axlarna, tar makten tills smeden Kaveh gör uppror och Fereydun fängslar honom i berget Damavand. Fågeln Simorg föder upp den övergivne Zal. Hans son Rostam är eposets störste hjälte, men dödar sin egen son utan att veta om det.\n\nFlera av gestalterna finns redan i Avesta, zoroastrismens heliga texter. Där är Ahura Mazda gud och skapare, och den onda anden heter Angra Mainyu. Mithra vakar över löften och avtal. Anahita är vattnens gudinna. Elden är en helig symbol för Ahura Mazda.\n\nDikten och religionen är inte samma sak. Zoroastrismen är en levande tro med omkring 125 000 människor, de flesta i Indien, Iran och Nordamerika.",
         "en": "In the Shahnameh, the Book of Kings, Ferdowsi tells of kings, heroes and demons. King Jamshid founds the new year festival but grows proud and is overthrown. Zahhak, with snakes on his shoulders, takes power until the smith Kaveh rebels and Fereydun imprisons him in Mount Damavand. The bird Simorgh raises the abandoned Zal. His son Rostam is the greatest hero of the epic, but kills his own son without knowing it.\n\nSeveral of the figures already appear in the Avesta, the sacred texts of Zoroastrianism. There Ahura Mazda is god and creator, and the evil spirit is called Angra Mainyu. Mithra watches over promises and contracts. Anahita is the goddess of the waters. Fire is a sacred symbol of Ahura Mazda.\n\nThe poem and the religion are not the same thing. Zoroastrianism is a living faith with around 125,000 people, most of them in India, Iran and North America.",
@@ -1092,6 +2854,144 @@
     {
       "id": "andinsk",
       "beings": [],
+      "characters": [
+        {
+          "id": "viracocha",
+          "name": {
+            "sv": "Viracocha",
+            "en": "Viracocha",
+            "de": "Viracocha",
+            "es": "Viracocha",
+            "fr": "Viracocha"
+          },
+          "who": {
+            "sv": "Skaparen, som gör solen, månen och människorna",
+            "en": "The creator, who makes the sun, the moon and humans",
+            "de": "Der Schöpfer, der Sonne, Mond und Menschen erschafft",
+            "es": "El creador, que hace el sol, la luna y a los humanos",
+            "fr": "Le créateur, qui fait le soleil, la lune et les humains"
+          }
+        },
+        {
+          "id": "inti",
+          "name": {
+            "sv": "Inti",
+            "en": "Inti",
+            "de": "Inti",
+            "es": "Inti",
+            "fr": "Inti"
+          },
+          "who": {
+            "sv": "Solguden, inkahärskarnas förfader",
+            "en": "The sun god, ancestor of the Inca rulers",
+            "de": "Der Sonnengott, Ahnherr der Inkaherrscher",
+            "es": "El dios del sol, antepasado de los soberanos incas",
+            "fr": "Le dieu du soleil, ancêtre des souverains incas"
+          }
+        },
+        {
+          "id": "mama-killa",
+          "name": {
+            "sv": "Mama Killa",
+            "en": "Mama Killa",
+            "de": "Mama Killa",
+            "es": "Mama Killa",
+            "fr": "Mama Killa"
+          },
+          "who": {
+            "sv": "Månens gudinna, kvinnornas beskyddare",
+            "en": "The goddess of the moon, protector of women",
+            "de": "Die Mondgöttin, Beschützerin der Frauen",
+            "es": "La diosa de la luna, protectora de las mujeres",
+            "fr": "La déesse de la lune, protectrice des femmes"
+          }
+        },
+        {
+          "id": "manco-capac",
+          "name": {
+            "sv": "Manco Capac",
+            "en": "Manco Capac",
+            "de": "Manco Capac",
+            "es": "Manco Cápac",
+            "fr": "Manco Cápac"
+          },
+          "who": {
+            "sv": "Den förste härskaren i Cusco",
+            "en": "The first ruler of Cusco",
+            "de": "Der erste Herrscher von Cusco",
+            "es": "El primer soberano de Cusco",
+            "fr": "Le premier souverain de Cusco"
+          }
+        },
+        {
+          "id": "illapa",
+          "name": {
+            "sv": "Illapa",
+            "en": "Illapa",
+            "de": "Illapa",
+            "es": "Illapa",
+            "fr": "Illapa"
+          },
+          "who": {
+            "sv": "Åskans, regnets och krigets gud",
+            "en": "The god of thunder, rain and war",
+            "de": "Der Gott des Donners, des Regens und des Krieges",
+            "es": "El dios del trueno, la lluvia y la guerra",
+            "fr": "Le dieu du tonnerre, de la pluie et de la guerre"
+          }
+        },
+        {
+          "id": "pacha-kamaq",
+          "name": {
+            "sv": "Pacha Kamaq",
+            "en": "Pacha Kamaq",
+            "de": "Pacha Kamaq",
+            "es": "Pacha Kámac",
+            "fr": "Pacha Kamaq"
+          },
+          "who": {
+            "sv": "Kustens skapargud, som får jorden att skaka",
+            "en": "The creator god of the coast, who makes the earth shake",
+            "de": "Der Schöpfergott der Küste, der die Erde beben lässt",
+            "es": "El dios creador de la costa, que hace temblar la tierra",
+            "fr": "Le dieu créateur de la côte, qui fait trembler la terre"
+          }
+        },
+        {
+          "id": "pariacaca",
+          "name": {
+            "sv": "Pariacaca",
+            "en": "Pariacaca",
+            "de": "Pariacaca",
+            "es": "Pariacaca",
+            "fr": "Pariacaca"
+          },
+          "who": {
+            "sv": "Stormguden i Huarochirís berg",
+            "en": "The storm god of the mountains of Huarochirí",
+            "de": "Der Sturmgott in den Bergen von Huarochirí",
+            "es": "El dios de las tormentas en las montañas de Huarochirí",
+            "fr": "Le dieu des tempêtes dans les montagnes de Huarochirí"
+          }
+        },
+        {
+          "id": "pachamama",
+          "name": {
+            "sv": "Pachamama",
+            "en": "Pachamama",
+            "de": "Pachamama",
+            "es": "Pachamama",
+            "fr": "Pachamama"
+          },
+          "who": {
+            "sv": "Moder Jord, som får gåvor än i dag",
+            "en": "Mother Earth, who is given gifts to this day",
+            "de": "Mutter Erde, die bis heute Gaben erhält",
+            "es": "La Madre Tierra, que recibe ofrendas hasta hoy",
+            "fr": "La Terre Mère, qui reçoit encore des offrandes"
+          }
+        }
+      ],
       "text": {
         "sv": "Andinsk mytologi är berättelser från Anderna, från inkafolket och från folk som levde där före och under deras rike. De skrevs ned efter att spanjorerna kom 1532.\n\nViracocha är skaparen. Inti är solguden, och inkahärskarna räknade sig som hans ättlingar. Mama Killa är månen och Intis hustru. Illapa ger åska och regn. Pacha Kamaq, skaparguden vid kusten, får jorden att skaka. Pariacaca är stormguden i Huarochirís berg. Pachamama är Moder Jord, och hon får gåvor än i dag.\n\nViracocha dränker den första världen och låter solen, månen och stjärnorna stiga upp vid Titicacasjön. Fyra bröder och fyra systrar kommer ut ur ett berg och söker bördig jord med en stav av guld. En av dem, Manco Capac, blir den förste härskaren i Cusco. I Huarochirí varnar en lama sin herde för havet, och Pariacaca besegrar eldguden Huallallo med regn.",
         "en": "Andean mythology is a body of stories from the Andes, from the Incas and from peoples who lived there before and during their empire. They were written down after the Spanish came in 1532.\n\nViracocha is the creator. Inti is the sun god, and the Inca rulers counted themselves as his descendants. Mama Killa is the moon and Inti’s wife. Illapa gives thunder and rain. Pacha Kamaq, the creator god of the coast, makes the earth shake. Pariacaca is the storm god in the mountains of Huarochirí. Pachamama is Mother Earth, and she receives offerings to this day.\n\nViracocha drowns the first world and makes the sun, moon and stars rise at Lake Titicaca. Four brothers and four sisters come out of a hill and seek fertile land with a staff of gold. One of them, Manco Capac, becomes the first ruler of Cusco. In Huarochirí a llama warns its herder of the sea, and Pariacaca defeats the fire god Huallallo with rain.",
@@ -1181,6 +3081,144 @@
     {
       "id": "kinesisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "pangu",
+          "name": {
+            "sv": "Pangu",
+            "en": "Pangu",
+            "de": "Pangu",
+            "es": "Pangu",
+            "fr": "Pangu"
+          },
+          "who": {
+            "sv": "Urtidsjätten som skilde himlen från jorden",
+            "en": "The primeval giant who parted heaven and earth",
+            "de": "Der Urzeitriese, der Himmel und Erde trennte",
+            "es": "El gigante primigenio que separó el cielo y la tierra",
+            "fr": "Le géant des origines, qui sépara le ciel et la terre"
+          }
+        },
+        {
+          "id": "nuwa",
+          "name": {
+            "sv": "Nüwa",
+            "en": "Nüwa",
+            "de": "Nüwa",
+            "es": "Nüwa",
+            "fr": "Nüwa"
+          },
+          "who": {
+            "sv": "Gudinnan som formade människorna och lagade himlen",
+            "en": "The goddess who shaped people and mended the sky",
+            "de": "Die Göttin, die die Menschen formte und den Himmel flickte",
+            "es": "La diosa que modeló a los seres humanos y reparó el cielo",
+            "fr": "La déesse qui façonna les humains et répara le ciel"
+          }
+        },
+        {
+          "id": "change-och-yi",
+          "name": {
+            "sv": "Chang’e och Yi",
+            "en": "Chang’e and Yi",
+            "de": "Chang’e und Yi",
+            "es": "Chang’e y Yi",
+            "fr": "Chang’e et Yi"
+          },
+          "who": {
+            "sv": "Månens gudinna och bågskytten som sköt ned nio solar",
+            "en": "The Moon goddess and the archer who shot down nine suns",
+            "de": "Die Mondgöttin und der Bogenschütze, der neun Sonnen abschoss",
+            "es": "La diosa de la Luna y el arquero que derribó nueve soles",
+            "fr": "La déesse de la Lune et l’archer qui abattit neuf soleils"
+          }
+        },
+        {
+          "id": "vasterns-drottningmoder",
+          "name": {
+            "sv": "Västerns drottningmoder",
+            "en": "Queen Mother of the West",
+            "de": "Königinmutter des Westens",
+            "es": "Reina Madre del Oeste",
+            "fr": "Reine mère de l’Ouest"
+          },
+          "who": {
+            "sv": "Härskarinna över ett paradis på berget Kunlun",
+            "en": "Ruler of a paradise on Mount Kunlun",
+            "de": "Herrscherin über ein Paradies auf dem Berg Kunlun",
+            "es": "Soberana de un paraíso en el monte Kunlun",
+            "fr": "Souveraine d’un paradis sur le mont Kunlun"
+          }
+        },
+        {
+          "id": "jadekejsaren",
+          "name": {
+            "sv": "Jadekejsaren",
+            "en": "Jade Emperor",
+            "de": "Jadekaiser",
+            "es": "Emperador de Jade",
+            "fr": "Empereur de jade"
+          },
+          "who": {
+            "sv": "Himlens kejsare i kinesisk folktro och daoism",
+            "en": "Emperor of heaven in Chinese folk religion and Taoism",
+            "de": "Kaiser des Himmels im chinesischen Volksglauben und Daoismus",
+            "es": "Emperador del cielo en la religión popular china y el taoísmo",
+            "fr": "Empereur du ciel dans la religion populaire chinoise et le taoïsme"
+          }
+        },
+        {
+          "id": "mazu",
+          "name": {
+            "sv": "Mazu",
+            "en": "Mazu",
+            "de": "Mazu",
+            "es": "Mazu",
+            "fr": "Mazu"
+          },
+          "who": {
+            "sv": "Havets gudinna, som skyddar sjöfolk",
+            "en": "Goddess of the sea, who protects seafarers",
+            "de": "Göttin des Meeres, die Seeleute beschützt",
+            "es": "Diosa del mar, que protege a los navegantes",
+            "fr": "Déesse de la mer, qui protège les marins"
+          }
+        },
+        {
+          "id": "yu-den-store",
+          "name": {
+            "sv": "Yu den store",
+            "en": "Yu the Great",
+            "de": "Yu der Große",
+            "es": "Yu el Grande",
+            "fr": "Yu le Grand"
+          },
+          "who": {
+            "sv": "Kungen som tämjde floden",
+            "en": "The king who tamed the flood",
+            "de": "Der König, der die Flut bändigte",
+            "es": "El rey que dominó la inundación",
+            "fr": "Le roi qui dompta le déluge"
+          }
+        },
+        {
+          "id": "sun-wukong",
+          "name": {
+            "sv": "Sun Wukong",
+            "en": "Sun Wukong",
+            "de": "Sun Wukong",
+            "es": "Sun Wukong",
+            "fr": "Sun Wukong"
+          },
+          "who": {
+            "sv": "Apkungen som gjorde uppror mot himlen",
+            "en": "The Monkey King who rebelled against heaven",
+            "de": "Der Affenkönig, der sich gegen den Himmel erhob",
+            "es": "El Rey Mono que se rebeló contra el cielo",
+            "fr": "Le Roi singe, qui se révolta contre le ciel"
+          }
+        }
+      ],
       "text": {
         "sv": "Kinesisk mytologi är berättelser från många tider och trakter, inte en enda samlad historia. I en föds Pangu i ett ägg, och när det delas blir det himmel och jord. I en annan formar gudinnan Nüwa människor av gul jord och lagar himlen när den går sönder.\n\nFuxi, ofta kallad Nüwas make eller bror, ska ha lärt människorna att jaga och fiska. Västerns drottningmoder har ett medel mot döden. Bågskytten Yi skjuter ned solar, och Chang’e bor på månen. Jadekejsaren styr himlen, och Mazu skyddar dem som är på havet.\n\nYu den store leder bort en väldig flod genom att gräva kanaler. Apkungen Sun Wukong kommer från en roman från 1500-talet, där han slåss mot himlens här och sedan följer en munk till Indien.",
         "en": "Chinese mythology is stories from many times and regions, not one single connected history. In one, Pangu is born in an egg, and when it divides it becomes heaven and earth. In another, the goddess Nüwa shapes people from yellow earth and mends the sky when it breaks.\n\nFuxi, often called Nüwa’s husband or brother, is said to have taught people to hunt and fish. The Queen Mother of the West has a remedy against death. The archer Yi shoots down suns, and Chang’e lives on the Moon. The Jade Emperor rules heaven, and Mazu protects those at sea.\n\nYu the Great leads away a huge flood by digging channels. The Monkey King Sun Wukong comes from a 16th-century novel, in which he fights heaven’s army and then goes with a monk to India.",
@@ -1278,6 +3316,93 @@
     {
       "id": "buddhistisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "siddhartha-gautama",
+          "name": {
+            "sv": "Siddhartha Gautama, Buddha",
+            "en": "Siddhartha Gautama, the Buddha",
+            "de": "Siddhartha Gautama, der Buddha",
+            "es": "Siddhartha Gautama, el Buda",
+            "fr": "Siddhartha Gautama, le Bouddha"
+          },
+          "who": {
+            "sv": "Den uppvaknade, läraren som buddhismen utgår från",
+            "en": "The awakened one, the teacher from whom Buddhism begins",
+            "de": "Der Erwachte, der Lehrer, von dem der Buddhismus ausgeht",
+            "es": "El despierto, el maestro del que parte el budismo",
+            "fr": "L’Éveillé, le maître à l’origine du bouddhisme"
+          }
+        },
+        {
+          "id": "maya",
+          "name": {
+            "sv": "Maya",
+            "en": "Maya",
+            "de": "Maya",
+            "es": "Maya",
+            "fr": "Maya"
+          },
+          "who": {
+            "sv": "Drottningen som blev Buddhas mor",
+            "en": "The queen who became the Buddha’s mother",
+            "de": "Die Königin, die Buddhas Mutter wurde",
+            "es": "La reina que fue madre de Buda",
+            "fr": "La reine qui devint la mère du Bouddha"
+          }
+        },
+        {
+          "id": "mara",
+          "name": {
+            "sv": "Mara",
+            "en": "Mara",
+            "de": "Mara",
+            "es": "Mara",
+            "fr": "Mara"
+          },
+          "who": {
+            "sv": "Frestaren som försöker hindra Buddhas uppvaknande",
+            "en": "The tempter who tries to prevent the Buddha’s awakening",
+            "de": "Der Versucher, der Buddhas Erwachen verhindern will",
+            "es": "El tentador que intenta impedir el despertar de Buda",
+            "fr": "Le tentateur qui cherche à empêcher l’éveil du Bouddha"
+          }
+        },
+        {
+          "id": "avalokiteshvara",
+          "name": {
+            "sv": "Avalokiteshvara (Guanyin)",
+            "en": "Avalokiteshvara (Guanyin)",
+            "de": "Avalokiteshvara (Guanyin)",
+            "es": "Avalokiteshvara (Guanyin)",
+            "fr": "Avalokiteshvara (Guanyin)"
+          },
+          "who": {
+            "sv": "Medkänslans bodhisattva, som hör dem som ropar",
+            "en": "The bodhisattva of compassion, who hears those who call",
+            "de": "Bodhisattva des Mitgefühls, der die Rufenden hört",
+            "es": "Bodhisattva de la compasión, que oye a quienes llaman",
+            "fr": "Bodhisattva de la compassion, qui entend ceux qui appellent"
+          }
+        },
+        {
+          "id": "maitreya",
+          "name": {
+            "sv": "Maitreya",
+            "en": "Maitreya",
+            "de": "Maitreya",
+            "es": "Maitreya",
+            "fr": "Maitreya"
+          },
+          "who": {
+            "sv": "Den Buddha som väntas i framtiden",
+            "en": "The Buddha who is awaited in the future",
+            "de": "Der Buddha, der in der Zukunft erwartet wird",
+            "es": "El Buda que se espera en el futuro",
+            "fr": "Le Bouddha attendu dans l’avenir"
+          }
+        }
+      ],
       "text": {
         "sv": "I buddhistisk tradition berättas om Siddhartha Gautama, som växer upp i palats men lämnar allt för att söka ett svar på lidandet. Under ett träd i Bodh Gaya blir han Buddha, den uppvaknade. Sedan undervisar han i många år, till sin död i Kushinagar.\n\nMaya är Buddhas mor. Mara är frestaren som försöker hindra honom. En bodhisattva är på väg att bli en buddha. Avalokiteshvara är medkänslans bodhisattva, och Maitreya väntas bli framtidens Buddha. De äldsta traditionerna såg inte Buddha själv som en gud utan som en lärare för både gudar och människor. I mahayana blev han också evig och gudomlig.\n\nJatakaberättelserna handlar om Buddhas tidigare liv, som människa, gud eller djur. En hjortkung erbjuder sitt liv för en hind. En apkung gör sin kropp till en bro. Prins Vessantara ger bort allt han äger. Varje berättelse visar en god egenskap.",
         "en": "Buddhist tradition tells of Siddhartha Gautama, who grows up in palaces but leaves everything to seek an answer to suffering. Under a tree in Bodh Gaya he becomes the Buddha, the awakened one. Then he teaches for many years, until his death in Kushinagar.\n\nMaya is the Buddha’s mother. Mara is the tempter who tries to stop him. A bodhisattva is on the way to becoming a buddha. Avalokiteshvara is the bodhisattva of compassion, and Maitreya is expected to be the Buddha of the future. The oldest traditions did not see the Buddha himself as a god but as a teacher of both gods and humans. In Mahayana he also became eternal and divine.\n\nThe jataka tales are about the Buddha’s earlier lives, as a human, a god or an animal. A deer king offers his life for a doe. A monkey king makes his body into a bridge. Prince Vessantara gives away everything he owns. Each story shows a good quality.",
@@ -1367,6 +3492,144 @@
     {
       "id": "maorisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "ranginui-och-papatuanuku",
+          "name": {
+            "sv": "Ranginui och Papatūānuku",
+            "en": "Ranginui and Papatūānuku",
+            "de": "Ranginui und Papatūānuku",
+            "es": "Ranginui y Papatūānuku",
+            "fr": "Ranginui et Papatūānuku"
+          },
+          "who": {
+            "sv": "Himlen och jorden, gudarnas föräldrar",
+            "en": "The sky and the earth, parents of the gods",
+            "de": "Himmel und Erde, die Eltern der Götter",
+            "es": "El cielo y la tierra, padres de los dioses",
+            "fr": "Le ciel et la terre, parents des dieux"
+          }
+        },
+        {
+          "id": "tane",
+          "name": {
+            "sv": "Tāne",
+            "en": "Tāne",
+            "de": "Tāne",
+            "es": "Tāne",
+            "fr": "Tāne"
+          },
+          "who": {
+            "sv": "Skogens och fåglarnas gud",
+            "en": "The god of the forest and the birds",
+            "de": "Der Gott des Waldes und der Vögel",
+            "es": "El dios del bosque y de las aves",
+            "fr": "Le dieu de la forêt et des oiseaux"
+          }
+        },
+        {
+          "id": "tangaroa",
+          "name": {
+            "sv": "Tangaroa",
+            "en": "Tangaroa",
+            "de": "Tangaroa",
+            "es": "Tangaroa",
+            "fr": "Tangaroa"
+          },
+          "who": {
+            "sv": "Havets gud och fiskarnas förfader",
+            "en": "The god of the sea and ancestor of the fish",
+            "de": "Der Gott des Meeres und Ahnherr der Fische",
+            "es": "El dios del mar y antepasado de los peces",
+            "fr": "Le dieu de la mer et l’ancêtre des poissons"
+          }
+        },
+        {
+          "id": "tawhirimatea",
+          "name": {
+            "sv": "Tāwhirimātea",
+            "en": "Tāwhirimātea",
+            "de": "Tāwhirimātea",
+            "es": "Tāwhirimātea",
+            "fr": "Tāwhirimātea"
+          },
+          "who": {
+            "sv": "Stormens och vindarnas gud",
+            "en": "The god of storms and winds",
+            "de": "Der Gott der Stürme und Winde",
+            "es": "El dios de las tormentas y los vientos",
+            "fr": "Le dieu des tempêtes et des vents"
+          }
+        },
+        {
+          "id": "rongo",
+          "name": {
+            "sv": "Rongo",
+            "en": "Rongo",
+            "de": "Rongo",
+            "es": "Rongo",
+            "fr": "Rongo"
+          },
+          "who": {
+            "sv": "Den odlade matens gud, särskilt sötpotatisens",
+            "en": "The god of cultivated food, above all the sweet potato",
+            "de": "Der Gott der angebauten Nahrung, vor allem der Süßkartoffel",
+            "es": "El dios de los alimentos cultivados, sobre todo de la batata",
+            "fr": "Le dieu des plantes cultivées, surtout de la patate douce"
+          }
+        },
+        {
+          "id": "ruaumoko",
+          "name": {
+            "sv": "Rūaumoko",
+            "en": "Rūaumoko",
+            "de": "Rūaumoko",
+            "es": "Rūaumoko",
+            "fr": "Rūaumoko"
+          },
+          "who": {
+            "sv": "Jordbävningarnas och vulkanernas gud, den yngste sonen",
+            "en": "The god of earthquakes and volcanoes, the youngest son",
+            "de": "Der Gott der Erdbeben und Vulkane, der jüngste Sohn",
+            "es": "El dios de los terremotos y los volcanes, el hijo menor",
+            "fr": "Le dieu des séismes et des volcans, le plus jeune fils"
+          }
+        },
+        {
+          "id": "maui",
+          "name": {
+            "sv": "Māui",
+            "en": "Māui",
+            "de": "Māui",
+            "es": "Māui",
+            "fr": "Māui"
+          },
+          "who": {
+            "sv": "Den yngste brodern, som fiskade upp Nordön",
+            "en": "The youngest brother, who fished up the North Island",
+            "de": "Der jüngste Bruder, der die Nordinsel aus dem Meer zog",
+            "es": "El hermano menor, que pescó la Isla Norte",
+            "fr": "Le plus jeune frère, qui pêcha l’île du Nord"
+          }
+        },
+        {
+          "id": "hine-nui-te-po",
+          "name": {
+            "sv": "Hine-nui-te-pō",
+            "en": "Hine-nui-te-pō",
+            "de": "Hine-nui-te-pō",
+            "es": "Hine-nui-te-pō",
+            "fr": "Hine-nui-te-pō"
+          },
+          "who": {
+            "sv": "Nattens stora kvinna, som tar emot de döda",
+            "en": "The great woman of the night, who receives the dead",
+            "de": "Die große Frau der Nacht, die die Toten empfängt",
+            "es": "La gran mujer de la noche, que recibe a los muertos",
+            "fr": "La grande femme de la nuit, qui accueille les morts"
+          }
+        }
+      ],
       "text": {
         "sv": "Maoriernas berättelser är släkthistoria: gudar, natur och människor hör ihop i samma släktled. I en version ligger himlen, Ranginui, och jorden, Papatūānuku, tätt omfamnade, tills barnen skiljer dem åt.\n\nBarnen är gudar, atua. Tāne är skogens och fåglarnas fader, Tangaroa havets och Tāwhirimātea vindarnas. Rongo råder över odlad mat, Haumia-tiketike över vild. Tūmatauenga är krigets gud och människornas förfader. Rūaumoko är inte född än, och när han rör sig bävar jorden.\n\nMāui är listig och den yngste av bröderna. Han fångar solen, drar upp Nordön ur havet och hämtar elden från Mahuika. Till sist försöker han besegra döden, Hine-nui-te-pō, men misslyckas. Därför dör människor. Andra berättelser handlar om förfäder: prästen Ngātoro-i-rangi, som ber om eld på berget Tongariro, och Hinemoa, som simmar över en sjö till sin älskade.",
         "en": "The stories of the Māori are family history: gods, nature and people belong to the same line of descent. In one version the sky, Ranginui, and the earth, Papatūānuku, lie in a close embrace until their children part them.\n\nThe children are gods, atua. Tāne is the father of the forest and the birds, Tangaroa of the sea and Tāwhirimātea of the winds. Rongo rules over cultivated food, Haumia-tiketike over wild food. Tūmatauenga is the god of war and the ancestor of humans. Rūaumoko is not yet born, and when he moves the earth quakes.\n\nMāui is cunning and the youngest of his brothers. He snares the sun, hauls the North Island out of the sea and fetches fire from Mahuika. At last he tries to defeat death, Hine-nui-te-pō, but fails. That is why people die. Other stories tell of ancestors: the priest Ngātoro-i-rangi, who asks for fire on Mount Tongariro, and Hinemoa, who swims across a lake to her beloved.",
@@ -1432,6 +3695,110 @@
     {
       "id": "akan",
       "beings": [],
+      "characters": [
+        {
+          "id": "nyame",
+          "name": {
+            "sv": "Nyame",
+            "en": "Nyame",
+            "de": "Nyame",
+            "es": "Nyame",
+            "fr": "Nyame"
+          },
+          "who": {
+            "sv": "Himlens gud och skaparen",
+            "en": "God of the sky and the creator",
+            "de": "Gott des Himmels und Schöpfer",
+            "es": "Dios del cielo y creador",
+            "fr": "Dieu du ciel et créateur"
+          }
+        },
+        {
+          "id": "asase-yaa",
+          "name": {
+            "sv": "Asase Yaa",
+            "en": "Asase Yaa",
+            "de": "Asase Yaa",
+            "es": "Asase Yaa",
+            "fr": "Asase Yaa"
+          },
+          "who": {
+            "sv": "Jorden, som föder de levande och tar emot de döda",
+            "en": "The earth, who feeds the living and receives the dead",
+            "de": "Die Erde, die die Lebenden nährt und die Toten aufnimmt",
+            "es": "La tierra, que alimenta a los vivos y recibe a los muertos",
+            "fr": "La terre, qui nourrit les vivants et accueille les morts"
+          }
+        },
+        {
+          "id": "tano",
+          "name": {
+            "sv": "Tano",
+            "en": "Tano",
+            "de": "Tano",
+            "es": "Tano",
+            "fr": "Tano"
+          },
+          "who": {
+            "sv": "Flodguden, den främste av gudarna på jorden",
+            "en": "The river god, the foremost of the gods on earth",
+            "de": "Der Flussgott, der erste unter den Göttern auf der Erde",
+            "es": "El dios del río, el principal de los dioses en la tierra",
+            "fr": "Le dieu du fleuve, le premier des dieux sur terre"
+          }
+        },
+        {
+          "id": "bosomtwe",
+          "name": {
+            "sv": "Twe i Bosomtwesjön",
+            "en": "Twe of Lake Bosomtwe",
+            "de": "Twe im Bosomtwe-See",
+            "es": "Twe del lago Bosomtwe",
+            "fr": "Twe du lac Bosomtwe"
+          },
+          "who": {
+            "sv": "Anden i den heliga sjön",
+            "en": "The spirit of the sacred lake",
+            "de": "Der Geist des heiligen Sees",
+            "es": "El espíritu del lago sagrado",
+            "fr": "L’esprit du lac sacré"
+          }
+        },
+        {
+          "id": "ananse",
+          "name": {
+            "sv": "Ananse",
+            "en": "Ananse",
+            "de": "Ananse",
+            "es": "Ananse",
+            "fr": "Ananse"
+          },
+          "who": {
+            "sv": "Spindeln som köpte alla berättelser",
+            "en": "The spider who bought all the stories",
+            "de": "Die Spinne, die alle Geschichten kaufte",
+            "es": "La araña que compró todos los relatos",
+            "fr": "L’araignée qui acheta toutes les histoires"
+          }
+        },
+        {
+          "id": "aso",
+          "name": {
+            "sv": "Aso",
+            "en": "Aso",
+            "de": "Aso",
+            "es": "Aso",
+            "fr": "Aso"
+          },
+          "who": {
+            "sv": "Ananses hustru, som kommer på råden",
+            "en": "Ananse’s wife, who comes up with the plans",
+            "de": "Ananses Frau, von der die guten Einfälle kommen",
+            "es": "La esposa de Ananse, de quien vienen las ideas",
+            "fr": "L’épouse d’Ananse, celle qui a les idées"
+          }
+        }
+      ],
       "text": {
         "sv": "Akanfolken, bland dem asante och fante, bor i Ghana och Elfenbenskusten. Deras berättelser gick från mun till mun. Många trycktes först på 1900-talet.\n\nNyame är himmelsguden. Asase Yaa är jorden, och på torsdagar får hon vila. Tano, Bia och Bosomtwe är Nyames söner, två floder och en sjö. Gudarna kallas abosom. Ananse är spindeln: listig, girig och rolig, ibland människa och ibland spindel. Hans hustru Aso är den som kommer på råd.\n\nNyame bor först nära människorna, men en gammal kvinna stöter till honom med sin mortelstöt, och han flyttar upp i skyn. Ananse köper alla berättelser av Nyame för en pytonorm, en leopard, ett skogsväsen och en svärm bålgetingar. Han försöker gömma all världens visdom i en kruka, men sonen vet bättre. Från himlen kommer också Guldstolen, där asantefolkets ande bor.",
         "en": "The Akan peoples, among them the Asante and the Fante, live in Ghana and Ivory Coast. Their stories passed from mouth to mouth. Many were not printed until the 20th century.\n\nNyame is the sky god. Asase Yaa is the earth, and on Thursdays she is left to rest. Tano, Bia and Bosomtwe are Nyame’s sons, two rivers and a lake. The gods are called abosom. Ananse is the spider: cunning, greedy and funny, sometimes human and sometimes a spider. His wife Aso is the one who comes up with the plans.\n\nNyame first lives close to humans, but an old woman knocks him with her pestle, and he moves up into the sky. Ananse buys all the stories from Nyame for a python, a leopard, a forest being and a swarm of hornets. He tries to hide all the world’s wisdom in a pot, but his son knows better. From the sky, too, comes the Golden Stool, where the spirit of the Asante people lives.",
@@ -1505,6 +3872,110 @@
     {
       "id": "slavisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "perun",
+          "name": {
+            "sv": "Perun",
+            "en": "Perun",
+            "de": "Perun",
+            "es": "Perún",
+            "fr": "Péroun"
+          },
+          "who": {
+            "sv": "Åskans gud, den främste i Kyiv",
+            "en": "The god of thunder, foremost in Kyiv",
+            "de": "Der Donnergott, der höchste in Kiew",
+            "es": "El dios del trueno, el principal en Kyiv",
+            "fr": "Le dieu du tonnerre, le premier à Kyiv"
+          }
+        },
+        {
+          "id": "veles",
+          "name": {
+            "sv": "Volos (Veles)",
+            "en": "Volos (Veles)",
+            "de": "Volos (Veles)",
+            "es": "Volos (Veles)",
+            "fr": "Volos (Veles)"
+          },
+          "who": {
+            "sv": "Boskapens gud",
+            "en": "The god of cattle",
+            "de": "Der Gott des Viehs",
+            "es": "El dios del ganado",
+            "fr": "Le dieu du bétail"
+          }
+        },
+        {
+          "id": "mokosj",
+          "name": {
+            "sv": "Mokosj",
+            "en": "Mokosh",
+            "de": "Mokosch",
+            "es": "Mokosh",
+            "fr": "Mokoch"
+          },
+          "who": {
+            "sv": "Den enda gudinnan bland gudarna i Kyiv",
+            "en": "The only goddess among the gods of Kyiv",
+            "de": "Die einzige Göttin unter den Göttern in Kiew",
+            "es": "La única diosa entre los dioses de Kyiv",
+            "fr": "La seule déesse parmi les dieux de Kyiv"
+          }
+        },
+        {
+          "id": "triglav",
+          "name": {
+            "sv": "Triglav",
+            "en": "Triglav",
+            "de": "Triglaw",
+            "es": "Triglav",
+            "fr": "Triglav"
+          },
+          "who": {
+            "sv": "Guden med tre huvuden i Szczecin",
+            "en": "The three-headed god of Szczecin",
+            "de": "Der dreiköpfige Gott von Stettin",
+            "es": "El dios de tres cabezas de Szczecin",
+            "fr": "Le dieu à trois têtes de Szczecin"
+          }
+        },
+        {
+          "id": "svantevit",
+          "name": {
+            "sv": "Svantevit",
+            "en": "Svantevit",
+            "de": "Svantevit",
+            "es": "Svantevit",
+            "fr": "Svantevit"
+          },
+          "who": {
+            "sv": "Guden med fyra huvuden på Rügen, krigets och skördens",
+            "en": "The four-headed god of Rügen, of war and harvest",
+            "de": "Der vierköpfige Gott auf Rügen, des Krieges und der Ernte",
+            "es": "El dios de cuatro cabezas de Rügen, de la guerra y la cosecha",
+            "fr": "Le dieu à quatre têtes de Rügen, de la guerre et de la moisson"
+          }
+        },
+        {
+          "id": "svarozjits",
+          "name": {
+            "sv": "Svarozjits",
+            "en": "Svarozhits",
+            "de": "Svarožić",
+            "es": "Svarozhits",
+            "fr": "Svarojits"
+          },
+          "who": {
+            "sv": "Eldens gud",
+            "en": "The god of fire",
+            "de": "Der Gott des Feuers",
+            "es": "El dios del fuego",
+            "fr": "Le dieu du feu"
+          }
+        }
+      ],
       "text": {
         "sv": "Slaverna bodde i stora delar av östra och mellersta Europa, från dagens norra Tyskland till Ryssland. Inga egna gamla texter om deras gudar finns kvar. Det vi vet skrevs av kristna, de flesta på 1000-, 1100- och 1200-talen.\n\nPerun är åskguden. Volos, även kallad Veles, är boskapens gud. I Kyiv stod Perun bredvid Chors, Dazjbog, Stribog, Simargl och Mokosj. Svarozjits dyrkades i Rethra. Triglav i Szczecin har tre huvuden, och Svantevit på Rügen har fyra.\n\nEnligt medeltida krönikor svor krigare vid Perun och Volos. Triglav rådde över himlen, jorden och underjorden. Svantevit red ut om natten på sin vita häst, och ett horn med vin visade hur skörden skulle bli. När furst Vladimir döptes släpades Perun till floden. Vad gudarna gjorde i slavernas egna berättelser vet vi nästan inget om.",
         "en": "The Slavs lived in large parts of eastern and central Europe, from today’s northern Germany to Russia. No old texts of their own about their gods survive. What we know was written by Christians, most of it in the 11th, 12th and 13th centuries.\n\nPerun is the thunder god. Volos, also called Veles, is the god of cattle. In Kyiv, Perun stood beside Khors, Dazhbog, Stribog, Simargl and Mokosh. Svarozhits was worshipped at Rethra. Triglav in Szczecin has three heads, and Svantevit on Rügen has four.\n\nAccording to medieval chronicles, warriors swore by Perun and Volos. Triglav ruled heaven, earth and the underworld. Svantevit rode out at night on his white horse, and a horn of wine showed what the harvest would be. When Prince Vladimir was baptised, Perun was dragged to the river. What the gods did in the Slavs’ own stories we hardly know at all.",
@@ -1582,6 +4053,93 @@
     {
       "id": "sodra-afrika",
       "beings": [],
+      "characters": [
+        {
+          "id": "kaggen",
+          "name": {
+            "sv": "ǀKaggen (Cagn)",
+            "en": "ǀKaggen (Cagn)",
+            "de": "ǀKaggen (Cagn)",
+            "es": "ǀKaggen (Cagn)",
+            "fr": "ǀKaggen (Cagn)"
+          },
+          "who": {
+            "sv": "Bönsyrsan, sanfolkens gestalt som skapar, byter skepnad och luras",
+            "en": "The Mantis, the San figure who creates, changes shape and plays tricks",
+            "de": "Die Gottesanbeterin, die bei den San erschafft, die Gestalt wechselt und Streiche spielt",
+            "es": "La Mantis, figura de los san que crea, cambia de forma y engaña",
+            "fr": "La Mante, figure des San qui crée, change de forme et joue des tours"
+          }
+        },
+        {
+          "id": "manen-och-haren",
+          "name": {
+            "sv": "Månen och haren",
+            "en": "The Moon and the Hare",
+            "de": "Der Mond und der Hase",
+            "es": "La Luna y la Liebre",
+            "fr": "La Lune et le Lièvre"
+          },
+          "who": {
+            "sv": "De som grälade om döden, hos ǀxamfolket",
+            "en": "The two who quarrelled about death, among the ǀXam",
+            "de": "Die beiden, die über den Tod stritten, bei den ǀxam",
+            "es": "Los dos que discutieron sobre la muerte, entre los ǀxam",
+            "fr": "Ceux qui se disputèrent au sujet de la mort, chez les ǀxam"
+          }
+        },
+        {
+          "id": "flickan-som-gjorde-vintergatan",
+          "name": {
+            "sv": "Flickan som gjorde Vintergatan",
+            "en": "The girl who made the Milky Way",
+            "de": "Das Mädchen, das die Milchstraße machte",
+            "es": "La muchacha que hizo la Vía Láctea",
+            "fr": "La jeune fille qui fit la Voie lactée"
+          },
+          "who": {
+            "sv": "En av de första människorna, hos ǀxamfolket",
+            "en": "One of the first people, among the ǀXam",
+            "de": "Eine der ersten Menschen, bei den ǀxam",
+            "es": "Una de las primeras personas, entre los ǀxam",
+            "fr": "L’une des premières personnes, chez les ǀxam"
+          }
+        },
+        {
+          "id": "unkulunkulu",
+          "name": {
+            "sv": "Unkulunkulu",
+            "en": "Unkulunkulu",
+            "de": "Unkulunkulu",
+            "es": "Unkulunkulu",
+            "fr": "Unkulunkulu"
+          },
+          "who": {
+            "sv": "Den mycket gamle, den första människan hos zulufolket",
+            "en": "The very old one, the first human among the Zulu",
+            "de": "Der Uralte, der erste Mensch bei den Zulu",
+            "es": "El muy anciano, el primer ser humano entre los zulúes",
+            "fr": "Le très ancien, le premier humain chez les Zoulous"
+          }
+        },
+        {
+          "id": "mwari",
+          "name": {
+            "sv": "Mwari",
+            "en": "Mwari",
+            "de": "Mwari",
+            "es": "Mwari",
+            "fr": "Mwari"
+          },
+          "who": {
+            "sv": "Skaparen hos shona och venda",
+            "en": "The creator among the Shona and Venda",
+            "de": "Der Schöpfer bei den Shona und Venda",
+            "es": "El creador entre los shona y los venda",
+            "fr": "Le créateur chez les Shona et les Venda"
+          }
+        }
+      ],
       "text": {
         "sv": "Södra Afrika har många folk med egna berättelser. Här finns några från sanfolk som ǀxam, från zulu och från shona och venda. De ǀxamtalande berättade på 1870-talet för två språkforskare i Kapstaden.\n\nǀKaggen, Bönsyrsan, är sanfolkets listige gestalt som kan byta skepnad. Hos Qing i Malotibergen heter han Cagn, och där är han den som gjorde allt. Unkulunkulu är hos zulufolket den mycket gamle, den första människan. Mwari är skaparen hos shona och venda.\n\nEn flicka kastar aska mot himlen, och den blir Vintergatan. ǀKaggens älskade älgantilop dödas av hans söner, och ur blodet kommer stora hjordar. Månen lovar haren att de döda lever igen, men haren tror det inte. Hos zulufolket hinner ödlan före kameleonten med budet om döden.",
         "en": "Southern Africa has many peoples with stories of their own. Here are some from San peoples such as the ǀXam, from the Zulu, and from the Shona and Venda. The ǀXam speakers told theirs in the 1870s to two language scholars in Cape Town.\n\nǀKaggen, the Mantis, is the cunning figure of the San who can change shape. In the stories of Qing in the Maloti Mountains he is called Cagn, and there he is the one who made all things. To the Zulu, Unkulunkulu is the very old one, the first human being. Mwari is the creator among the Shona and Venda.\n\nA girl throws ash into the sky, and it becomes the Milky Way. ǀKaggen’s beloved eland is killed by his sons, and from the blood come great herds. The Moon promises the hare that the dead will live again, but the hare does not believe it. Among the Zulu, the lizard arrives before the chameleon with the message of death.",
@@ -1651,6 +4209,127 @@
     {
       "id": "koreansk",
       "beings": [],
+      "characters": [
+        {
+          "id": "hwanung",
+          "name": {
+            "sv": "Hwanung",
+            "en": "Hwanung",
+            "de": "Hwanung",
+            "es": "Hwanung",
+            "fr": "Hwanung"
+          },
+          "who": {
+            "sv": "Himlens son, som vill leva på jorden",
+            "en": "The son of heaven, who wants to live on earth",
+            "de": "Der Sohn des Himmels, der auf der Erde leben will",
+            "es": "El hijo del cielo, que quiere vivir en la tierra",
+            "fr": "Le fils du ciel, qui veut vivre sur la terre"
+          }
+        },
+        {
+          "id": "ungnyeo",
+          "name": {
+            "sv": "Ungnyeo",
+            "en": "Ungnyeo",
+            "de": "Ungnyeo",
+            "es": "Ungnyeo",
+            "fr": "Ungnyeo"
+          },
+          "who": {
+            "sv": "Björnen som blev kvinna och mor till Dangun",
+            "en": "The bear who became a woman and mother of Dangun",
+            "de": "Die Bärin, die zur Frau und Mutter Danguns wurde",
+            "es": "La osa que se convirtió en mujer y madre de Dangun",
+            "fr": "L’ourse devenue femme et mère de Dangun"
+          }
+        },
+        {
+          "id": "dangun",
+          "name": {
+            "sv": "Dangun",
+            "en": "Dangun",
+            "de": "Dangun",
+            "es": "Dangun",
+            "fr": "Dangun"
+          },
+          "who": {
+            "sv": "Den förste kungen, grundare av det första riket",
+            "en": "The first king, founder of the first kingdom",
+            "de": "Der erste König, Gründer des ersten Reiches",
+            "es": "El primer rey, fundador del primer reino",
+            "fr": "Le premier roi, fondateur du premier royaume"
+          }
+        },
+        {
+          "id": "jumong",
+          "name": {
+            "sv": "Jumong",
+            "en": "Jumong",
+            "de": "Jumong",
+            "es": "Jumong",
+            "fr": "Jumong"
+          },
+          "who": {
+            "sv": "Bågskytten som grundade riket Goguryeo",
+            "en": "The archer who founded the kingdom of Goguryeo",
+            "de": "Der Bogenschütze, der das Reich Goguryeo gründete",
+            "es": "El arquero que fundó el reino de Goguryeo",
+            "fr": "L’archer qui fonda le royaume de Goguryeo"
+          }
+        },
+        {
+          "id": "bari",
+          "name": {
+            "sv": "Prinsessan Bari",
+            "en": "Princess Bari",
+            "de": "Prinzessin Bari",
+            "es": "La princesa Bari",
+            "fr": "La princesse Bari"
+          },
+          "who": {
+            "sv": "Den övergivna dottern, schamanernas gudinna",
+            "en": "The abandoned daughter, goddess of shamans",
+            "de": "Die verlassene Tochter, Göttin der Schamaninnen",
+            "es": "La hija abandonada, diosa de los chamanes",
+            "fr": "La fille abandonnée, déesse des chamanes"
+          }
+        },
+        {
+          "id": "seolmundae-halmang",
+          "name": {
+            "sv": "Seolmundae Halmang",
+            "en": "Seolmundae Halmang",
+            "de": "Seolmundae Halmang",
+            "es": "Seolmundae Halmang",
+            "fr": "Seolmundae Halmang"
+          },
+          "who": {
+            "sv": "Jättekvinnan som skapade ön Jeju",
+            "en": "The giant woman who created the island of Jeju",
+            "de": "Die Riesin, die die Insel Jeju erschuf",
+            "es": "La giganta que creó la isla de Jeju",
+            "fr": "La géante qui créa l’île de Jeju"
+          }
+        },
+        {
+          "id": "yeongdeung",
+          "name": {
+            "sv": "Yeongdeung",
+            "en": "Yeongdeung",
+            "de": "Yeongdeung",
+            "es": "Yeongdeung",
+            "fr": "Yeongdeung"
+          },
+          "who": {
+            "sv": "Vindens gudinna, som besöker Jeju varje vår",
+            "en": "The goddess of the wind, who visits Jeju every spring",
+            "de": "Die Göttin des Windes, die Jeju jeden Frühling besucht",
+            "es": "La diosa del viento, que visita Jeju cada primavera",
+            "fr": "La déesse du vent, qui visite Jeju chaque printemps"
+          }
+        }
+      ],
       "text": {
         "sv": "I koreansk tradition berättas hur olika riken fick sin första härskare. Många av berättelserna skrevs ned i Samguk yusa på 1200-talet.\n\nHwanin är himlens herre och Hwanung hans son. Björnkvinnan Ungnyeo är mor till Dangun. Jumong är bågskytten som är barnbarn till flodens gud. På ön Jeju finns egna gestalter: jättekvinnan Seolmundae Halmang och Yeongdeung, vindens gudinna.\n\nBjörnen lever på malört och vitlök i mörker tills hon blir kvinna, och hennes son grundar det första riket. Jumong kommer ur ett ägg och flyr över en bro av fiskar och sköldpaddor. Också Sillas och Gayas första kungar kommer ur ägg. På Jeju stiger de första tre männen i stället upp ur jorden, och deras hustrur kommer över havet i en kista.",
         "en": "Korean tradition tells how different kingdoms got their first ruler. Many of the stories were written down in the Samguk yusa in the 13th century.\n\nHwanin is the lord of heaven and Hwanung his son. The bear woman Ungnyeo is the mother of Dangun. Jumong is the archer who is a grandson of the river god. The island of Jeju has figures of its own: the giant woman Seolmundae Halmang and Yeongdeung, goddess of the wind.\n\nThe bear lives on mugwort and garlic in the dark until she becomes a woman, and her son founds the first kingdom. Jumong comes out of an egg and flees across a bridge of fish and turtles. The first kings of Silla and Gaya also come out of eggs. On Jeju the first three men rise out of the earth instead, and their wives come across the sea in a chest.",
@@ -1732,6 +4411,76 @@
     {
       "id": "aboriginsk",
       "beings": [],
+      "characters": [
+        {
+          "id": "namarrkon",
+          "name": {
+            "sv": "Namarrkon",
+            "en": "Namarrkon",
+            "de": "Namarrkon",
+            "es": "Namarrkon",
+            "fr": "Namarrkon"
+          },
+          "who": {
+            "sv": "Skaparförfadern som gör blixten i Kakadu",
+            "en": "The creation ancestor who makes the lightning in Kakadu",
+            "de": "Der Schöpferahn, der in Kakadu die Blitze macht",
+            "es": "El ancestro creador que hace los rayos en Kakadu",
+            "fr": "L’ancêtre créateur qui fait les éclairs à Kakadu"
+          }
+        },
+        {
+          "id": "baiame",
+          "name": {
+            "sv": "Baiame (Baayami)",
+            "en": "Baiame (Baayami)",
+            "de": "Baiame (Baayami)",
+            "es": "Baiame (Baayami)",
+            "fr": "Baiame (Baayami)"
+          },
+          "who": {
+            "sv": "Skaparen hos flera folk i sydöstra Australien",
+            "en": "The creator among several peoples in south-eastern Australia",
+            "de": "Der Schöpfer bei mehreren Völkern im Südosten Australiens",
+            "es": "El creador entre varios pueblos del sureste de Australia",
+            "fr": "Le créateur chez plusieurs peuples du sud-est de l’Australie"
+          }
+        },
+        {
+          "id": "budj-bim",
+          "name": {
+            "sv": "Budj Bim",
+            "en": "Budj Bim",
+            "de": "Budj Bim",
+            "es": "Budj Bim",
+            "fr": "Budj Bim"
+          },
+          "who": {
+            "sv": "Skaparväsendet som visade sig som en vulkan, hos gunditjmara",
+            "en": "The creation being who appeared as a volcano, among the Gunditjmara",
+            "de": "Das Schöpferwesen, das sich als Vulkan zeigte, bei den Gunditjmara",
+            "es": "El ser creador que se mostró como un volcán, entre los gunditjmara",
+            "fr": "L’être créateur qui se montra sous la forme d’un volcan, chez les Gunditjmara"
+          }
+        },
+        {
+          "id": "almudj",
+          "name": {
+            "sv": "Regnbågsormen (Almudj)",
+            "en": "The Rainbow Serpent (Almudj)",
+            "de": "Die Regenbogenschlange (Almudj)",
+            "es": "La Serpiente Arcoíris (Almudj)",
+            "fr": "Le Serpent arc-en-ciel (Almudj)"
+          },
+          "who": {
+            "sv": "Skaparförmodern som gjorde vattenhålen i Kakadu",
+            "en": "The creation ancestor who made the waterholes in Kakadu",
+            "de": "Die Schöpferahnin, die in Kakadu die Wasserlöcher schuf",
+            "es": "La ancestra creadora que hizo las pozas de Kakadu",
+            "fr": "L’ancêtre créatrice qui fit les points d’eau de Kakadu"
+          }
+        }
+      ],
       "text": {
         "sv": "Australiens ursprungsfolk har haft mer än 250 språk, och varje folk har sina egna berättelser. Här finns några som folken själva har delat öppet, eller som finns i en fri bok från 1896. De handlar om förfäder och skapare som formade landet.\n\nNamarrkon gör åskan och blixten i Kakadu, bininj- och mungguyfolkens land. Baiame eller Baayami är en skapare hos flera folk i sydöst, bland dem yuwaalaraay/euahlayi och ngemba. Budj Bim visar sig som en vulkan hos gunditjmara. Regnbågsormen har många namn; på kundjeyhmi heter hon Almudj.\n\nNamarrkons barn är gräshoppor som ropar på åskan. Baayami dödar två vattenodjur, och där de slår med svansarna blir det en sjö. Baiame kastar sitt nät över en flod, och efter nätet bygger han och hans söner fiskfällor av sten. Aṉangu vid Uluṟu ber att deras Tjukurpa inte återberättas, så den återges inte här.",
         "en": "Australia’s First Peoples have had more than 250 languages, and each people has its own stories. Here are some that the peoples themselves have shared openly, or that are found in a free book from 1896. They tell of ancestors and creators who shaped the land.\n\nNamarrkon makes the thunder and lightning in Kakadu, the land of the Bininj and Mungguy. Baiame or Baayami is a creator among several peoples in the south-east, among them the Yuwaalaraay/Euahlayi and the Ngemba. Budj Bim reveals himself as a volcano among the Gunditjmara. The Rainbow Serpent has many names; in Kundjeyhmi she is called Almudj.\n\nNamarrkon’s children are grasshoppers that call for the thunder. Baayami kills two water monsters, and where they lash their tails a lake forms. Baiame throws his net over a river, and to its shape he and his sons build fish traps of stone. The Aṉangu at Uluṟu ask that their Tjukurpa not be retold, so it is not told here.",
@@ -1793,6 +4542,93 @@
     {
       "id": "inuitisk",
       "beings": [],
+      "characters": [
+        {
+          "id": "sedna",
+          "name": {
+            "sv": "Sedna",
+            "en": "Sedna",
+            "de": "Sedna",
+            "es": "Sedna",
+            "fr": "Sedna"
+          },
+          "who": {
+            "sv": "Havets härskarinna på Baffinön",
+            "en": "The mistress of the sea on Baffin Island",
+            "de": "Die Herrin des Meeres auf der Baffininsel",
+            "es": "La señora del mar en la isla de Baffin",
+            "fr": "La maîtresse de la mer sur l’île de Baffin"
+          }
+        },
+        {
+          "id": "nuliajuk",
+          "name": {
+            "sv": "Nuliajuk",
+            "en": "Nuliajuk",
+            "de": "Nuliajuk",
+            "es": "Nuliajuk",
+            "fr": "Nuliajuk"
+          },
+          "who": {
+            "sv": "Den som råder över havets djur, hos netsilikinuit",
+            "en": "The one in charge of the animals of the sea, among the Netsilik Inuit",
+            "de": "Die über die Tiere des Meeres bestimmt, bei den Netsilik-Inuit",
+            "es": "La que manda sobre los animales del mar, entre los inuit netsilik",
+            "fr": "Celle qui commande aux animaux de la mer, chez les Inuits netsilik"
+          }
+        },
+        {
+          "id": "nerrivik",
+          "name": {
+            "sv": "Nerrivik, havskvinnan",
+            "en": "Nerrivik, the sea woman",
+            "de": "Nerrivik, die Meeresfrau",
+            "es": "Nerrivik, la mujer del mar",
+            "fr": "Nerrivik, la femme de la mer"
+          },
+          "who": {
+            "sv": "Hon som ger mat ur havet, på Grönland",
+            "en": "She who gives food from the sea, in Greenland",
+            "de": "Die Nahrung aus dem Meer gibt, auf Grönland",
+            "es": "La que da alimento del mar, en Groenlandia",
+            "fr": "Celle qui donne la nourriture de la mer, au Groenland"
+          }
+        },
+        {
+          "id": "manens-man",
+          "name": {
+            "sv": "Månens man",
+            "en": "The man in the moon",
+            "de": "Der Mann im Mond",
+            "es": "El hombre de la luna",
+            "fr": "L’homme de la lune"
+          },
+          "who": {
+            "sv": "Beskyddare av föräldralösa och fattiga",
+            "en": "Protector of orphans and the poor",
+            "de": "Beschützer der Waisen und Armen",
+            "es": "Protector de los huérfanos y los pobres",
+            "fr": "Protecteur des orphelins et des pauvres"
+          }
+        },
+        {
+          "id": "de-tva-gamla-kvinnorna",
+          "name": {
+            "sv": "De två gamla kvinnorna",
+            "en": "The two old women",
+            "de": "Die zwei alten Frauen",
+            "es": "Las dos ancianas",
+            "fr": "Les deux vieilles femmes"
+          },
+          "who": {
+            "sv": "De som valde mellan mörker och död",
+            "en": "Those who chose between darkness and death",
+            "de": "Die zwischen Dunkelheit und Tod wählten",
+            "es": "Las que eligieron entre la oscuridad y la muerte",
+            "fr": "Celles qui choisirent entre l’obscurité et la mort"
+          }
+        }
+      ],
       "text": {
         "sv": "Inuit på Grönland och i Arktiska Kanada är flera folk med egna berättelser. De fördes vidare muntligt, och samma berättelse finns ofta i flera versioner.\n\nHavets moder råder över djuren i havet. På Baffinön heter hon Sedna eller Sanna, i andra trakter Nuliajuk, vid Smith Sound Nerrivik och på västra Grönland Sassuma Arnaa. Månens man bor i ett hus i månen och skyddar föräldralösa och fattiga. En angakkuq, en schaman, kan resa till dem båda.\n\nEn flicka förlorar fingrarna i havet, och de blir valar och sälar. När jakten slår fel kammar schamanen havskvinnans hår, så att djuren kommer tillbaka. En björn och hundarna som jagar den blir stjärnor. Två gamla kvinnor väljer om människorna ska ha ljus och död, eller slippa båda.",
         "en": "The Inuit of Greenland and Arctic Canada are several peoples with stories of their own. They were passed on by word of mouth, and the same story often exists in several versions.\n\nThe mother of the sea rules over the animals of the sea. On Baffin Island she is called Sedna or Sanna, in other areas Nuliajuk, at Smith Sound Nerrivik and in West Greenland Sassuma Arnaa. The Moon Man lives in a house in the moon and protects orphans and the poor. An angakkuq, a shaman, can travel to them both.\n\nA girl loses her fingers in the sea, and they become whales and seals. When the hunt fails, the shaman combs the sea woman’s hair so that the animals return. A bear and the dogs that hunt it become stars. Two old women choose whether people shall have light and death, or be spared both.",
@@ -1842,6 +4678,127 @@
     {
       "id": "nordamerika",
       "beings": [],
+      "characters": [
+        {
+          "id": "forsta-mannen-och-forsta-kvinnan",
+          "name": {
+            "sv": "Första mannen och Första kvinnan",
+            "en": "First Man and First Woman",
+            "de": "Erster Mann und Erste Frau",
+            "es": "Primer Hombre y Primera Mujer",
+            "fr": "Premier Homme et Première Femme"
+          },
+          "who": {
+            "sv": "Navajo: det första paret, som byggde de heliga bergen",
+            "en": "Navajo: the first couple, who built the sacred mountains",
+            "de": "Navajo: das erste Paar, das die heiligen Berge baute",
+            "es": "Navajo: la primera pareja, que levantó las montañas sagradas",
+            "fr": "Navajo : le premier couple, qui bâtit les montagnes sacrées"
+          }
+        },
+        {
+          "id": "monsterdodaren",
+          "name": {
+            "sv": "Monsterdödaren (Nayénezgani)",
+            "en": "Monster Slayer (Nayénezgani)",
+            "de": "Monstertöter (Nayénezgani)",
+            "es": "Matador de Monstruos (Nayénezgani)",
+            "fr": "Tueur de Monstres (Nayénezgani)"
+          },
+          "who": {
+            "sv": "Navajo: den äldre av tvillingbröderna, Solens son",
+            "en": "Navajo: the elder of the twin brothers, son of the Sun",
+            "de": "Navajo: der ältere der Zwillingsbrüder, Sohn der Sonne",
+            "es": "Navajo: el mayor de los hermanos gemelos, hijo del Sol",
+            "fr": "Navajo : l’aîné des frères jumeaux, fils du Soleil"
+          }
+        },
+        {
+          "id": "spindelkvinnan",
+          "name": {
+            "sv": "Spindelkvinnan",
+            "en": "Spider Woman",
+            "de": "Spinnenfrau",
+            "es": "Mujer Araña",
+            "fr": "Femme-Araignée"
+          },
+          "who": {
+            "sv": "Navajo: den gamla under jorden som hjälper tvillingarna",
+            "en": "Navajo: the old one beneath the earth who helps the twins",
+            "de": "Navajo: die Alte unter der Erde, die den Zwillingen hilft",
+            "es": "Navajo: la anciana bajo la tierra que ayuda a los gemelos",
+            "fr": "Navajo : la vieille femme sous la terre qui aide les jumeaux"
+          }
+        },
+        {
+          "id": "vattenspindeln",
+          "name": {
+            "sv": "Vattenspindeln",
+            "en": "Water Spider",
+            "de": "Wasserspinne",
+            "es": "Araña de Agua",
+            "fr": "Araignée d’Eau"
+          },
+          "who": {
+            "sv": "Cherokee: hon som hämtade elden",
+            "en": "Cherokee: she who fetched the fire",
+            "de": "Cherokee: die das Feuer holte",
+            "es": "Cherokee: la que trajo el fuego",
+            "fr": "Cherokee : celle qui rapporta le feu"
+          }
+        },
+        {
+          "id": "judaculla",
+          "name": {
+            "sv": "Judaculla (Tsul`kalû')",
+            "en": "Judaculla (Tsul`kalû')",
+            "de": "Judaculla (Tsul`kalû')",
+            "es": "Judaculla (Tsul`kalû')",
+            "fr": "Judaculla (Tsul`kalû')"
+          },
+          "who": {
+            "sv": "Cherokee: jätten som råder över viltet",
+            "en": "Cherokee: the giant who rules over the game",
+            "de": "Cherokee: der Riese, der über das Wild herrscht",
+            "es": "Cherokee: el gigante que gobierna la caza",
+            "fr": "Cherokee : le géant qui règne sur le gibier"
+          }
+        },
+        {
+          "id": "korpen-tlingit",
+          "name": {
+            "sv": "Korpen hos tlingit",
+            "en": "Raven among the Tlingit",
+            "de": "Rabe bei den Tlingit",
+            "es": "Cuervo entre los tlingit",
+            "fr": "Corbeau chez les Tlingit"
+          },
+          "who": {
+            "sv": "Tlingit: luringen som stal dagsljuset",
+            "en": "Tlingit: the trickster who stole the daylight",
+            "de": "Tlingit: der Listige, der das Tageslicht stahl",
+            "es": "Tlingit: el embaucador que robó la luz del día",
+            "fr": "Tlingit : le rusé qui vola la lumière du jour"
+          }
+        },
+        {
+          "id": "korpen-haida",
+          "name": {
+            "sv": "Korpen hos haida",
+            "en": "Raven among the Haida",
+            "de": "Rabe bei den Haida",
+            "es": "Cuervo entre los haida",
+            "fr": "Corbeau chez les Haïdas"
+          },
+          "who": {
+            "sv": "Haida: han som gjorde öarna och lockade ut människorna",
+            "en": "Haida: he who made the islands and coaxed out the people",
+            "de": "Haida: der die Inseln schuf und die Menschen hervorlockte",
+            "es": "Haida: el que hizo las islas e hizo salir a la gente",
+            "fr": "Haïda : celui qui fit les îles et attira les humains au-dehors"
+          }
+        }
+      ],
       "text": {
         "sv": "Nordamerikas urfolk är många, och var och en av dem har egna berättelser. Här finns några från navajo, cherokee, tlingit och haida.\n\nI navajofolkets tradition bygger Första mannen och Första kvinnan de heliga bergen. Tvillingbröderna får vapen av sin far Solen och hjälp av Spindelkvinnan. Den äldre, Monsterdödaren, dödar jätten men skonar Ålderdomen. Hos cherokeefolket hämtar en vattenskalbagge jorden ur havet, och Vattenspindeln bär hem elden. Judaculla är jätten som råder över viltet.\n\nKorpen är huvudperson hos både tlingit och haida. Han är skapare och luring på samma gång. Han stjäl dagsljuset och låter floderna rinna. I en haidaberättelse lockar han ut de första människorna ur en mussla. Berättelserna lever än: navajofolkets flagga visar fyra berg, och folkets skapelseberättelser berättas bara på vintern.",
         "en": "The Indigenous peoples of North America are many, and each of them has its own stories. Here are some from the Navajo, Cherokee, Tlingit and Haida.\n\nIn Navajo tradition, First Man and First Woman build the sacred mountains. The twin brothers get weapons from their father, the Sun, and help from Spider Woman. The elder, Monster Slayer, kills the giant but spares Old Age. Among the Cherokee a water beetle fetches the earth from the sea, and the Water Spider carries fire home. Judaculla is the giant who rules over the game.\n\nRaven is the main character among both the Tlingit and the Haida. He is creator and trickster at once. He steals the daylight and lets the rivers run. In a Haida story he coaxes the first people out of a clamshell. The stories live on: the Navajo flag shows four mountains, and the people’s creation stories are told only in winter.",

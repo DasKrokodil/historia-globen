@@ -1,0 +1,214 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "slavisk",
+  "characters": [
+    {
+      "id": "perun",
+      "tale": {
+        "sv": "Perun kastar blixten. När furstarna i Kyiv slöt fred med Bysans svor deras män vid sina vapen och vid Perun. Furst Vladimir ställde upp hans bild utanför sitt palats, av trä med huvud av silver och mustasch av guld. När Vladimir sedan blev kristen lät han slå bilden med käppar, släpa bort den och kasta den i floden.",
+        "en": "Perun throws the lightning. When the princes of Kyiv made peace with Byzantium, their men swore by their weapons and by Perun. Prince Vladimir set up his image outside his palace, of wood with a head of silver and a moustache of gold. When Vladimir later became a Christian, he had the image beaten with sticks, dragged away and thrown into the river.",
+        "de": "Perun schleudert den Blitz. Als die Fürsten von Kiew mit Byzanz Frieden schlossen, schworen ihre Männer bei ihren Waffen und bei Perun. Fürst Wladimir ließ vor seinem Palast sein Bild aufstellen, aus Holz, mit einem Kopf aus Silber und einem Schnurrbart aus Gold. Als Wladimir später Christ wurde, ließ er das Bild mit Stöcken schlagen, fortschleifen und in den Fluss werfen.",
+        "es": "Perún lanza el rayo. Cuando los príncipes de Kyiv firmaron la paz con Bizancio, sus hombres juraron por sus armas y por Perún. El príncipe Vladimiro colocó su imagen ante su palacio, de madera, con cabeza de plata y bigote de oro. Cuando Vladimiro se hizo cristiano, mandó golpear la imagen con palos, arrastrarla y arrojarla al río.",
+        "fr": "Péroun lance la foudre. Quand les princes de Kyiv firent la paix avec Byzance, leurs hommes jurèrent sur leurs armes et par Péroun. Le prince Vladimir dressa son image devant son palais, en bois, avec une tête d’argent et une moustache d’or. Devenu chrétien, Vladimir fit battre l’image à coups de bâton, la fit traîner et jeter dans le fleuve."
+      },
+      "origin": {
+        "sv": "Nestorskrönikan, skriven i Kyiv på 1100-talet av kristna, berättar om det.",
+        "en": "It is told in the Primary Chronicle, written in Kyiv in the 12th century by Christians.",
+        "de": "Davon berichtet die Nestorchronik, die im 12. Jahrhundert in Kiew von Christen geschrieben wurde.",
+        "es": "Lo cuenta la Crónica de Néstor, escrita en Kyiv en el siglo XII por cristianos.",
+        "fr": "C’est la Chronique de Nestor, écrite à Kyiv au XIIe siècle par des chrétiens, qui le rapporte."
+      },
+      "home": {
+        "sv": "Bilden stod i Kyiv i dagens Ukraina. Också i Novgorod fanns en plats för Perun.",
+        "en": "The image stood in Kyiv in today’s Ukraine. There was a place for Perun in Novgorod too.",
+        "de": "Das Bild stand in Kiew in der heutigen Ukraine. Auch in Nowgorod gab es einen Ort für Perun.",
+        "es": "La imagen estaba en Kyiv, en la actual Ucrania. También en Nóvgorod había un lugar para Perún.",
+        "fr": "L’image se dressait à Kyiv, dans l’Ukraine actuelle. À Novgorod aussi, un lieu était voué à Péroun."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Perun, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Perun"
+        },
+        {
+          "title": "Mokosh, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mokosh"
+        }
+      ]
+    },
+    {
+      "id": "veles",
+      "tale": {
+        "sv": "År 971 lovade furst Svjatoslav att hålla freden med Bysans. Den som bröt löftet skulle bli förbannad av Perun och av Volos, boskapens gud, bli gul som guld och falla för sina egna vapen. Mer än så säger de gamla texterna nästan inte. Boskap betydde rikedom, så Volos kan ha varit välståndets gud. En del forskare tror också att han rådde över de döda.",
+        "en": "In 971 Prince Sviatoslav promised to keep the peace with Byzantium. Anyone who broke the promise would be cursed by Perun and by Volos, the god of cattle, turn yellow as gold and fall by their own weapons. The old texts say hardly more than that. Cattle meant wealth, so Volos may have been a god of prosperity. Some scholars also think that he ruled over the dead.",
+        "de": "Im Jahr 971 versprach Fürst Swjatoslaw, den Frieden mit Byzanz zu halten. Wer das Versprechen brach, sollte von Perun und von Volos, dem Gott des Viehs, verflucht werden, gelb wie Gold werden und durch die eigenen Waffen fallen. Viel mehr sagen die alten Texte nicht. Vieh bedeutete Reichtum, also war Volos vielleicht ein Gott des Wohlstands. Manche Forscher glauben auch, dass er über die Toten herrschte.",
+        "es": "En 971 el príncipe Sviatoslav prometió mantener la paz con Bizancio. Quien rompiera la promesa sería maldecido por Perún y por Volos, el dios del ganado, se volvería amarillo como el oro y caería por sus propias armas. Los textos antiguos apenas dicen más. El ganado era riqueza, así que Volos pudo ser un dios de la prosperidad. Algunos investigadores creen además que reinaba sobre los muertos.",
+        "fr": "En 971, le prince Sviatoslav promit de respecter la paix avec Byzance. Qui romprait la promesse serait maudit par Péroun et par Volos, le dieu du bétail, deviendrait jaune comme l’or et tomberait sous ses propres armes. Les textes anciens n’en disent guère plus. Le bétail était une richesse : Volos fut donc peut-être un dieu de la prospérité. Certains chercheurs pensent aussi qu’il régnait sur les morts."
+      },
+      "origin": {
+        "sv": "Nestorskrönikan, skriven i Kyiv på 1100-talet av kristna, berättar om det.",
+        "en": "It is told in the Primary Chronicle, written in Kyiv in the 12th century by Christians.",
+        "de": "Davon berichtet die Nestorchronik, die im 12. Jahrhundert in Kiew von Christen geschrieben wurde.",
+        "es": "Lo cuenta la Crónica de Néstor, escrita en Kyiv en el siglo XII por cristianos.",
+        "fr": "C’est la Chronique de Nestor, écrite à Kyiv au XIIe siècle par des chrétiens, qui le rapporte."
+      },
+      "home": {
+        "sv": "Eden hör till Kyivriket. Spår av Volos finns hos slaver på flera håll.",
+        "en": "The oath belongs to Kyivan Rus. Traces of Volos are found among Slavs in several places.",
+        "de": "Der Eid gehört zur Kiewer Rus. Spuren von Volos gibt es bei Slawen an mehreren Orten.",
+        "es": "El juramento pertenece a la Rus de Kyiv. Hay huellas de Volos entre los eslavos de varios lugares.",
+        "fr": "Le serment appartient à la Rus’ de Kyiv. On trouve des traces de Volos chez les Slaves en plusieurs endroits."
+      },
+      "note": {
+        "sv": "Att Perun och Volos slåss, med Volos som orm, är en rekonstruktion av två forskare på 1900-talet. En av dem övergav den själv.",
+        "en": "That Perun and Volos fight, with Volos as a serpent, is a reconstruction by two 20th-century scholars. One of them later gave it up himself.",
+        "de": "Dass Perun und Volos kämpfen, Volos als Schlange, ist eine Rekonstruktion zweier Forscher aus dem 20. Jahrhundert. Einer von ihnen gab sie selbst auf.",
+        "es": "Que Perún y Volos luchen, con Volos como serpiente, es una reconstrucción de dos investigadores del siglo XX. Uno de ellos la abandonó después.",
+        "fr": "Le combat entre Péroun et Volos, ce dernier en serpent, est une reconstruction de deux chercheurs du XXe siècle. L’un d’eux l’a lui-même abandonnée."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Veles (god), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Veles_(god)"
+        }
+      ]
+    },
+    {
+      "id": "mokosj",
+      "tale": {
+        "sv": "Mokosj var den enda gudinnan när furst Vladimir ställde upp sina gudabilder på kullen i Kyiv. Ingen berättelse om henne finns kvar. Hennes namn hör troligen ihop med ordet för våt. Långt senare, på 1500-talet, frågade präster ännu dem som biktade sig om de hade bett till Mokosj. Därför tror en del forskare att hon levde kvar länge i folkets tro, men vad hon rådde över är osäkert.",
+        "en": "Mokosh was the only goddess when Prince Vladimir set up his images of gods on the hill in Kyiv. No story about her survives. Her name probably belongs with the word for wet. Much later, in the 16th century, priests still asked people at confession whether they had prayed to Mokosh. Some scholars therefore think she lived on for a long time in popular belief, but what she ruled over is uncertain.",
+        "de": "Mokosch war die einzige Göttin, als Fürst Wladimir seine Götterbilder auf dem Hügel in Kiew aufstellte. Keine Erzählung über sie ist erhalten. Ihr Name hängt wohl mit dem Wort für nass zusammen. Viel später, im 16. Jahrhundert, fragten Priester bei der Beichte noch, ob man zu Mokosch gebetet habe. Manche Forscher glauben daher, dass sie im Volksglauben lange weiterlebte, doch worüber sie herrschte, ist unsicher.",
+        "es": "Mokosh era la única diosa cuando el príncipe Vladimiro colocó sus imágenes de dioses en la colina de Kyiv. No se conserva ningún relato sobre ella. Su nombre se relaciona probablemente con la palabra para mojado. Mucho después, en el siglo XVI, los sacerdotes aún preguntaban en la confesión si se había rezado a Mokosh. Por eso algunos investigadores creen que pervivió mucho tiempo en la fe popular, pero no se sabe bien qué gobernaba.",
+        "fr": "Mokoch était la seule déesse quand le prince Vladimir dressa ses images de dieux sur la colline de Kyiv. Aucun récit sur elle n’est conservé. Son nom se rattache sans doute au mot qui veut dire mouillé. Bien plus tard, au XVIe siècle, des prêtres demandaient encore en confession si l’on avait prié Mokoch. Certains chercheurs pensent donc qu’elle a longtemps survécu dans la croyance populaire, mais on ignore sur quoi elle régnait."
+      },
+      "origin": {
+        "sv": "Hon nämns i Nestorskrönikan och i predikningar mot den gamla tron.",
+        "en": "She is mentioned in the Primary Chronicle and in sermons against the old faith.",
+        "de": "Sie wird in der Nestorchronik und in Predigten gegen den alten Glauben erwähnt.",
+        "es": "Se la menciona en la Crónica de Néstor y en sermones contra la antigua fe.",
+        "fr": "Elle est citée dans la Chronique de Nestor et dans des sermons contre l’ancienne foi."
+      },
+      "home": {
+        "sv": "Bilden stod i Kyiv i dagens Ukraina.",
+        "en": "The image stood in Kyiv in today’s Ukraine.",
+        "de": "Das Bild stand in Kiew in der heutigen Ukraine.",
+        "es": "La imagen estaba en Kyiv, en la actual Ucrania.",
+        "fr": "L’image se dressait à Kyiv, dans l’Ukraine actuelle."
+      },
+      "note": {
+        "sv": "Forskarna är oense om att hon var spinnandets gudinna. Den tanken bygger på mycket senare folktro.",
+        "en": "Scholars disagree on whether she was a goddess of spinning. That idea rests on much later folk belief.",
+        "de": "Forscher sind sich uneinig, ob sie eine Göttin des Spinnens war. Der Gedanke beruht auf viel späterem Volksglauben.",
+        "es": "Los investigadores no están de acuerdo en que fuera diosa del hilado. La idea se basa en creencias populares muy posteriores.",
+        "fr": "Les chercheurs ne s’accordent pas sur l’idée qu’elle était déesse du filage. Cette idée repose sur des croyances populaires bien plus tardives."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Mokosh, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mokosh"
+        }
+      ]
+    },
+    {
+      "id": "triglav",
+      "tale": {
+        "sv": "Triglav har tre huvuden, för att han råder över tre riken. Hans mun och ögon är täckta, för han vill inte veta av människornas synder. I Szczecin hade han en svart häst. När man ville veta hur en strid skulle gå lade man spjut på marken och ledde hästen mellan dem. Rörde den inget spjut betydde det lycka.",
+        "en": "Triglav has three heads because he rules over three realms. His mouth and eyes are covered, for he does not want to know of the sins of humans. In Szczecin he had a black horse. When people wanted to know how a battle would go, they laid spears on the ground and led the horse between them. If it touched no spear, that meant good fortune.",
+        "de": "Triglaw hat drei Köpfe, weil er über drei Reiche herrscht. Sein Mund und seine Augen sind bedeckt, denn er will von den Sünden der Menschen nichts wissen. In Stettin hatte er ein schwarzes Pferd. Wollte man wissen, wie ein Kampf ausgehen würde, legte man Speere auf den Boden und führte das Pferd hindurch. Berührte es keinen Speer, bedeutete das Glück.",
+        "es": "Triglav tiene tres cabezas porque gobierna tres reinos. Su boca y sus ojos están cubiertos, pues no quiere saber de los pecados de los humanos. En Szczecin tenía un caballo negro. Cuando se quería saber cómo acabaría un combate, se ponían lanzas en el suelo y se llevaba al caballo entre ellas. Si no tocaba ninguna, era señal de buena suerte.",
+        "fr": "Triglav a trois têtes, car il règne sur trois mondes. Sa bouche et ses yeux sont couverts, car il ne veut rien savoir des péchés des humains. À Szczecin, il avait un cheval noir. Pour savoir comment tournerait un combat, on posait des lances sur le sol et on menait le cheval entre elles. S’il n’en touchait aucune, c’était signe de chance."
+      },
+      "origin": {
+        "sv": "Det berättas i tre böcker om biskop Otto av Bamberg från mitten av 1100-talet. Han lät förstöra gudabilden.",
+        "en": "It is told in three books about Bishop Otto of Bamberg from the mid-12th century. He had the image of the god destroyed.",
+        "de": "Davon berichten drei Bücher über Bischof Otto von Bamberg aus der Mitte des 12. Jahrhunderts. Er ließ das Götterbild zerstören.",
+        "es": "Lo cuentan tres libros sobre el obispo Otón de Bamberg, de mediados del siglo XII. Él mandó destruir la imagen del dios.",
+        "fr": "C’est raconté dans trois livres sur l’évêque Otton de Bamberg, du milieu du XIIe siècle. Il fit détruire l’image du dieu."
+      },
+      "home": {
+        "sv": "Szczecin ligger i nordvästra Polen.",
+        "en": "Szczecin lies in north-western Poland.",
+        "de": "Stettin liegt im Nordwesten Polens.",
+        "es": "Szczecin está en el noroeste de Polonia.",
+        "fr": "Szczecin se trouve dans le nord-ouest de la Pologne."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Triglav (mythology), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Triglav_(mythology)"
+        }
+      ]
+    },
+    {
+      "id": "svantevit",
+      "tale": {
+        "sv": "Bilden av Svantevit var större än en människa och hade fyra huvuden. I handen höll den ett horn med vin. Efter skörden såg prästen efter hur mycket som fanns kvar från förra året. Fattades något skulle skörden bli dålig. Guden hade en vit häst. Vissa morgnar stod den svettig och lerig i stallet, och då sade man att Svantevit hade ridit ut mot sina fiender om natten.",
+        "en": "The image of Svantevit was larger than a human and had four heads. In its hand it held a horn of wine. After the harvest the priest looked to see how much was left from the year before. If any was missing, the harvest would be poor. The god had a white horse. Some mornings it stood sweaty and muddy in the stable, and then people said that Svantevit had ridden out against his enemies in the night.",
+        "de": "Das Bild Svantevits war größer als ein Mensch und hatte vier Köpfe. In der Hand hielt es ein Horn mit Wein. Nach der Ernte sah der Priester nach, wie viel vom Vorjahr übrig war. Fehlte etwas, würde die Ernte schlecht. Der Gott hatte ein weißes Pferd. An manchen Morgen stand es verschwitzt und schmutzig im Stall, und dann hieß es, Svantevit sei nachts gegen seine Feinde ausgeritten.",
+        "es": "La imagen de Svantevit era más grande que una persona y tenía cuatro cabezas. En la mano sostenía un cuerno con vino. Tras la cosecha, el sacerdote miraba cuánto quedaba del año anterior. Si faltaba, la cosecha sería mala. El dios tenía un caballo blanco. Algunas mañanas amanecía sudoroso y embarrado en el establo, y entonces se decía que Svantevit había salido de noche contra sus enemigos.",
+        "fr": "L’image de Svantevit était plus grande qu’un humain et avait quatre têtes. Elle tenait à la main une corne remplie de vin. Après la moisson, le prêtre regardait ce qu’il restait de l’année précédente. S’il en manquait, la récolte serait mauvaise. Le dieu avait un cheval blanc. Certains matins, on le trouvait en sueur et couvert de boue à l’écurie : on disait alors que Svantevit était parti la nuit contre ses ennemis."
+      },
+      "origin": {
+        "sv": "Den danske krönikören Saxo Grammaticus beskriver templet. Danskarna förstörde det 1168.",
+        "en": "The Danish chronicler Saxo Grammaticus describes the temple. The Danes destroyed it in 1168.",
+        "de": "Der dänische Chronist Saxo Grammaticus beschreibt den Tempel. Die Dänen zerstörten ihn 1168.",
+        "es": "El cronista danés Saxo Grammaticus describe el templo. Los daneses lo destruyeron en 1168.",
+        "fr": "Le chroniqueur danois Saxo Grammaticus décrit le temple. Les Danois l’ont détruit en 1168."
+      },
+      "home": {
+        "sv": "Templet stod vid Arkona på ön Rügen i norra Tyskland.",
+        "en": "The temple stood at Arkona on the island of Rügen in northern Germany.",
+        "de": "Der Tempel stand am Kap Arkona auf der Insel Rügen in Norddeutschland.",
+        "es": "El templo estaba en Arkona, en la isla de Rügen, en el norte de Alemania.",
+        "fr": "Le temple se dressait à Arkona, sur l’île de Rügen, dans le nord de l’Allemagne."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Svetovit, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Svetovit"
+        }
+      ]
+    },
+    {
+      "id": "svarozjits",
+      "tale": {
+        "sv": "Svarozjits hör ihop med elden. En predikan från 1100-talet klagar på att folk ber till elden och kallar den Svarozjits. I Rethra, hos slaverna i dagens Tyskland, var han den främste guden. Munken Bruno blev upprörd när den kristne kungen Henrik hade dem som bundsförvanter. I ett brev frågade han hur Svarozjits och helgonet Mauritius kunde stå på samma sida.",
+        "en": "Svarozhits belongs with fire. A sermon from the 12th century complains that people pray to the fire and call it Svarozhits. In Rethra, among the Slavs of today’s Germany, he was the foremost god. The monk Bruno was upset that the Christian king Henry had them as allies. In a letter he asked how Svarozhits and Saint Maurice could stand on the same side.",
+        "de": "Svarožić gehört zum Feuer. Eine Predigt aus dem 12. Jahrhundert klagt, dass Menschen zum Feuer beten und es Svarožić nennen. In Rethra, bei den Slawen im heutigen Deutschland, war er der höchste Gott. Der Mönch Brun empörte sich, dass der christliche König Heinrich mit ihnen verbündet war. In einem Brief fragte er, wie Svarožić und der heilige Mauritius auf derselben Seite stehen könnten.",
+        "es": "Svarozhits está unido al fuego. Un sermón del siglo XII se queja de que la gente reza al fuego y lo llama Svarozhits. En Rethra, entre los eslavos de la actual Alemania, era el dios principal. Al monje Bruno le indignaba que el rey cristiano Enrique los tuviera como aliados. En una carta preguntó cómo podían estar Svarozhits y san Mauricio en el mismo bando.",
+        "fr": "Svarojits est lié au feu. Un sermon du XIIe siècle se plaint que des gens prient le feu et l’appellent Svarojits. À Rethra, chez les Slaves de l’Allemagne actuelle, il était le premier des dieux. Le moine Bruno s’indignait que le roi chrétien Henri les ait pour alliés. Dans une lettre, il demanda comment Svarojits et saint Maurice pouvaient être du même côté."
+      },
+      "origin": {
+        "sv": "Brunos brev är från 1008. Omkring 1018 beskrev också biskop Thietmar guden och Rethra.",
+        "en": "Bruno’s letter is from 1008. Around 1018 Bishop Thietmar also described the god and Rethra.",
+        "de": "Bruns Brief stammt von 1008. Um 1018 beschrieb auch Bischof Thietmar den Gott und Rethra.",
+        "es": "La carta de Bruno es de 1008. Hacia 1018 también el obispo Thietmar describió al dios y Rethra.",
+        "fr": "La lettre de Bruno date de 1008. Vers 1018, l’évêque Thietmar décrivit lui aussi le dieu et Rethra."
+      },
+      "home": {
+        "sv": "Rethra låg i nordöstra Tyskland. Exakt var är okänt.",
+        "en": "Rethra lay in north-eastern Germany. Exactly where is unknown.",
+        "de": "Rethra lag im Nordosten Deutschlands. Wo genau, ist unbekannt.",
+        "es": "Rethra estaba en el noreste de Alemania. No se sabe exactamente dónde.",
+        "fr": "Rethra se trouvait dans le nord-est de l’Allemagne. On ignore où exactement."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Svarozhits, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Svarozhits"
+        },
+        {
+          "title": "Rethra, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rethra"
+        }
+      ]
+    }
+  ]
+}

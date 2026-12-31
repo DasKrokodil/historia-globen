@@ -3,7 +3,7 @@ import test from 'node:test';
 import { MIN_YEAR } from '../js/state.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { uncertaintyRow, mythsHtml, audioHtml, turningPointHtml, turningJumpHtml, perspectivesHtml, nameScale, nameState, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote, speciesTimelineBand, speciesComparisonHtml, speciesShapeKeyHtml, bodyOutlineSvg } from '../js/ui/panel.js';
+import { figureNoteHtml, uncertaintyRow, mythsHtml, audioHtml, turningPointHtml, turningJumpHtml, perspectivesHtml, nameScale, nameState, emptyCause, emptyTextKey, beforeTimelineStart, overviewCount, panelTimeGroup, detailYearNote, speciesTimelineBand, speciesComparisonHtml, speciesShapeKeyHtml, bodyOutlineSvg } from '../js/ui/panel.js';
 
 const events = JSON.parse(readFileSync(new URL('../data/events.json', import.meta.url))).events;
 
@@ -88,6 +88,16 @@ test('knappen till randnoten finns bara när noten finns, och pekar på den (#46
   const jump = turningJumpHtml(turningPointHtml(turn, srcs));
   assert.match(jump, /data-turning-jump aria-controls="detail-turning-note" aria-describedby="detail-turning-basis"/);
   assert.equal(turningJumpHtml(turningPointHtml(turn, srcs, false, true)), '');
+});
+
+// Raden om figuren (#5654): påhittat testexempel, ingen riktig data
+
+test('raden Figuren visas som vanlig text när händelsen har figur och figureNote, och undflyr HTML', () => {
+  const html = figureNoteHtml({ id: 'prov', figure: 'pyramid', figureNote: { sv: 'Höjden är <i>vald</i>' } });
+  assert.match(html, /^<p class="detail-figure-note" data-figure-note><b>[^<]+<\/b> <span[^>]*>Höjden är &lt;i&gt;vald&lt;\/i&gt;<\/span><\/p>$/);
+  assert.ok(!/aria-hidden|hidden/.test(html), 'raden ska läsas av skärmläsare');
+  assert.equal(figureNoteHtml({ id: 'prov', figure: 'pyramid' }), '');
+  assert.equal(figureNoteHtml({ id: 'prov', figureNote: { sv: 'Utan figur' } }), '');
 });
 
 // Namnspåret (#558): påhittat testexempel, ingen riktig data

@@ -329,8 +329,13 @@ export async function createAmnenArk(app) {
       const txt = el('span', 'amne-mytologi-txt'); txt.append(el('span', 'amne-mytologi-namn', namnAv(m)), el('span', 'amne-mytologi-tur', t(turPost.get(m.tur).title)));
       const spela = el('button', 'amne-religion-spela amne-mytologi-spela', ui('amne.religionPlay')); spela.type = 'button';
       spela.dataset.tur = m.tur; spela.setAttribute('aria-label', ui('amne.religionPlayName', { name: namnAv(m) }));
-      li.append(txt, spela); lista.append(li);
+      // Läs (#5598): inledningen och mytologins gudar och gestalter, i samma ruta som väsenlistan. Visas när js/vasen.js har läst sina data
+      const las = el('button', 'amne-religion-spela amne-mytologi-las', ui('amne.religionRead')); las.type = 'button';
+      las.dataset.myt = m.id; las.setAttribute('aria-label', ui('amne.religionReadName', { name: namnAv(m) }));
+      li.append(txt, las, spela); lista.append(li);
     }
+    const visaLas = () => { for (const b of lista.querySelectorAll('.amne-mytologi-las')) b.hidden = !app.vasen; };
+    visaLas(); document.addEventListener('vasen-klar', visaLas, { once: true });
     under.append(grupp); // efter religionerna; temana läggs till senare och hamnar sist
     ritaBakom(a.id);
   }
@@ -454,6 +459,8 @@ export async function createAmnenArk(app) {
   lista.addEventListener('click', e => {
     const tur = e.target.closest('.amne-tur, .amne-mytologi-spela');
     if (tur) { stangArk(); app.tour?.open(tur.dataset.tur, knapp); return; }
+    const las = e.target.closest('.amne-mytologi-las');
+    if (las) { stangArk(); app.vasen?.mytologi(las.dataset.myt); return; }
     const tema = e.target.closest('.amne-tema');
     if (tema) { stangArk(); app.startFocus?.(`theme:${tema.dataset.tema}`); return; }
     const tr = e.target.closest('[data-tema-rad]');

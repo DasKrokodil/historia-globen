@@ -1,0 +1,246 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "hawaiisk",
+  "characters": [
+    {
+      "id": "kane",
+      "tale": {
+        "sv": "Kāne ger liv och hör ihop med gryningen, solen och himlen. Kanaloa hör ihop med havet och bläckfisken. De två är varandras motstycken: när en kanot byggdes bad man till Kāne, och när den seglade bad man till Kanaloa. Man berättar att de kom tillsammans över havet från Kahiki. De vandrade genom öarna och odlade bananer i Waipiʻodalen.",
+        "en": "Kāne gives life and belongs with dawn, the sun and the sky. Kanaloa belongs with the sea and the octopus. The two are each other’s counterparts: when a canoe was built people prayed to Kāne, and when it sailed they prayed to Kanaloa. It is told that they came together across the sea from Kahiki. They walked through the islands and grew bananas in Waipiʻo Valley.",
+        "de": "Kāne gibt Leben und gehört zur Morgendämmerung, zur Sonne und zum Himmel. Kanaloa gehört zum Meer und zum Kraken. Die beiden ergänzen einander: Beim Bau eines Kanus betete man zu Kāne, auf der Fahrt zu Kanaloa. Man erzählt, dass sie zusammen aus Kahiki über das Meer kamen. Sie wanderten durch die Inseln und bauten im Waipiʻo-Tal Bananen an.",
+        "es": "Kāne da vida y está unido al amanecer, al sol y al cielo. Kanaloa está unido al mar y al pulpo. Los dos se complementan: al construir una canoa se rezaba a Kāne, y al navegar, a Kanaloa. Se cuenta que llegaron juntos por el mar desde Kahiki. Recorrieron las islas y cultivaron plátanos en el valle de Waipiʻo.",
+        "fr": "Kāne donne la vie et est lié à l’aube, au soleil et au ciel. Kanaloa est lié à la mer et à la pieuvre. Tous deux se complètent : quand on construisait une pirogue, on priait Kāne, et quand elle naviguait, on priait Kanaloa. On raconte qu’ils vinrent ensemble de Kahiki par la mer. Ils parcoururent les îles et cultivèrent des bananes dans la vallée de Waipiʻo."
+      },
+      "origin": {
+        "sv": "Berättelserna fördes vidare i sånger och muntlig tradition.",
+        "en": "The stories were passed on in chants and oral tradition.",
+        "de": "Die Erzählungen wurden in Gesängen und mündlich weitergegeben.",
+        "es": "Los relatos se transmitieron en cantos y por tradición oral.",
+        "fr": "Les récits se sont transmis par des chants et par la tradition orale."
+      },
+      "home": {
+        "sv": "Waipiʻodalen ligger på ön Hawaiʻi. Kahiki är landet bortom havet.",
+        "en": "Waipiʻo Valley is on the island of Hawaiʻi. Kahiki is the land beyond the sea.",
+        "de": "Das Waipiʻo-Tal liegt auf der Insel Hawaiʻi. Kahiki ist das Land jenseits des Meeres.",
+        "es": "El valle de Waipiʻo está en la isla de Hawái. Kahiki es la tierra más allá del mar.",
+        "fr": "La vallée de Waipiʻo se trouve sur l’île d’Hawaï. Kahiki est la terre au-delà de la mer."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Kāne, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/K%C4%81ne"
+        },
+        {
+          "title": "Kanaloa, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kanaloa"
+        }
+      ]
+    },
+    {
+      "id": "ku",
+      "tale": {
+        "sv": "Kū är en av de fyra stora gudarna och har många namn, ett för varje sida. Han är Kū i den djupa skogen, Kū med grävkäppen och Kū med det rika havet. Som Kūkāʻilimoku, den som griper land, är han krigets gud. Kung Kamehameha, som enade öarna, hade honom som sin beskyddare och lät resa stora bilder av honom.",
+        "en": "Kū is one of the four great gods and has many names, one for each side of him. He is Kū of the deep forest, Kū of the digging stick and Kū of the abundant sea. As Kūkāʻilimoku, the snatcher of land, he is the god of war. King Kamehameha, who united the islands, had him as his guardian and raised great images of him.",
+        "de": "Kū ist einer der vier großen Götter und hat viele Namen, einen für jede seiner Seiten. Er ist Kū des tiefen Waldes, Kū des Grabstocks und Kū des reichen Meeres. Als Kūkāʻilimoku, der Land ergreift, ist er der Gott des Krieges. König Kamehameha, der die Inseln vereinte, hatte ihn als Beschützer und ließ große Bilder von ihm errichten.",
+        "es": "Kū es uno de los cuatro grandes dioses y tiene muchos nombres, uno para cada faceta. Es Kū del bosque profundo, Kū del palo de cavar y Kū del mar abundante. Como Kūkāʻilimoku, el que arrebata tierras, es el dios de la guerra. El rey Kamehameha, que unificó las islas, lo tenía como protector y mandó levantar grandes imágenes suyas.",
+        "fr": "Kū est l’un des quatre grands dieux et porte de nombreux noms, un pour chacun de ses visages. Il est Kū de la forêt profonde, Kū du bâton à fouir et Kū de la mer généreuse. Sous le nom de Kūkāʻilimoku, celui qui s’empare des terres, il est le dieu de la guerre. Le roi Kamehameha, qui unifia les îles, l’avait pour protecteur et fit dresser de grandes images de lui."
+      },
+      "origin": {
+        "sv": "Tre av de stora bilderna finns kvar, på museer i Honolulu, Salem och London.",
+        "en": "Three of the great images survive, in museums in Honolulu, Salem and London.",
+        "de": "Drei der großen Bilder sind erhalten, in Museen in Honolulu, Salem und London.",
+        "es": "Se conservan tres de las grandes imágenes, en museos de Honolulu, Salem y Londres.",
+        "fr": "Trois des grandes images subsistent, dans des musées à Honolulu, Salem et Londres."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma på Hawaiʻiöarna. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to the Hawaiian Islands. A god has no place of his own on the map.",
+        "de": "Die Überlieferung gehört auf die Hawaii-Inseln. Ein Gott hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece a las islas de Hawái. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient aux îles d’Hawaï. Un dieu n’a pas de lieu à lui sur la carte."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Kū, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/K%C5%AB"
+        }
+      ]
+    },
+    {
+      "id": "lono",
+      "tale": {
+        "sv": "Lono ger regn och mat. Man berättar att han kom ned till jorden på en regnbåge för att gifta sig med Laka. Till hans ära firades makahiki, det nya året, under fyra månader. Då var krig förbjudet och arbetet vilade. Prästerna bar hans bild, en lång stav med vitt barktyg, runt ön, och folket gav gåvor. Sedan kom hula, lekar, tävlingar och fest.",
+        "en": "Lono gives rain and food. It is told that he came down to earth on a rainbow to marry Laka. In his honour the makahiki, the new year, was celebrated for four months. Then war was forbidden and work rested. The priests carried his image, a long pole with white bark-cloth, around the island, and the people gave gifts. After that came hula, games, contests and feasting.",
+        "de": "Lono gibt Regen und Nahrung. Man erzählt, dass er auf einem Regenbogen zur Erde kam, um Laka zu heiraten. Ihm zu Ehren feierte man vier Monate lang das Makahiki, das neue Jahr. Dann war Krieg verboten, und die Arbeit ruhte. Die Priester trugen sein Bild, einen langen Stab mit weißem Rindenbast, um die Insel, und das Volk brachte Gaben. Danach kamen Hula, Spiele, Wettkämpfe und Feste.",
+        "es": "Lono da lluvia y alimento. Se cuenta que bajó a la tierra por un arcoíris para casarse con Laka. En su honor se celebraba durante cuatro meses el makahiki, el año nuevo. Entonces la guerra estaba prohibida y se descansaba del trabajo. Los sacerdotes llevaban su imagen, un palo largo con tela blanca de corteza, alrededor de la isla, y la gente daba ofrendas. Después venían el hula, los juegos, las competiciones y la fiesta.",
+        "fr": "Lono donne la pluie et la nourriture. On raconte qu’il descendit sur la terre par un arc-en-ciel pour épouser Laka. En son honneur, on fêtait pendant quatre mois le makahiki, le nouvel an. La guerre était alors interdite et le travail cessait. Les prêtres portaient son image, un long bâton orné d’étoffe d’écorce blanche, autour de l’île, et le peuple faisait des offrandes. Venaient ensuite le hula, les jeux, les concours et la fête."
+      },
+      "origin": {
+        "sv": "Berättelserna fördes vidare muntligt. Makahiki firades från hösten till våren.",
+        "en": "The stories were passed on by word of mouth. Makahiki ran from autumn to spring.",
+        "de": "Die Erzählungen wurden mündlich weitergegeben. Das Makahiki dauerte vom Herbst bis zum Frühjahr.",
+        "es": "Los relatos se transmitieron oralmente. El makahiki iba del otoño a la primavera.",
+        "fr": "Les récits se sont transmis oralement. Le makahiki allait de l’automne au printemps."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma på Hawaiʻiöarna. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to the Hawaiian Islands. A god has no place of his own on the map.",
+        "de": "Die Überlieferung gehört auf die Hawaii-Inseln. Ein Gott hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece a las islas de Hawái. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient aux îles d’Hawaï. Un dieu n’a pas de lieu à lui sur la carte."
+      },
+      "note": {
+        "sv": "Det har sagts att hawaiianerna trodde att kapten Cook var Lono. Forskarna är oense om det.",
+        "en": "It has been said that the Hawaiians took Captain Cook for Lono. Scholars disagree about this.",
+        "de": "Es heißt, die Hawaiianer hätten Kapitän Cook für Lono gehalten. Die Forscher sind sich darüber uneinig.",
+        "es": "Se ha dicho que los hawaianos tomaron al capitán Cook por Lono. Los investigadores no se ponen de acuerdo.",
+        "fr": "On a dit que les Hawaïens avaient pris le capitaine Cook pour Lono. Les chercheurs ne s’accordent pas sur ce point."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Lono, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lono"
+        },
+        {
+          "title": "Makahiki, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Makahiki"
+        }
+      ]
+    },
+    {
+      "id": "pele",
+      "tale": {
+        "sv": "Pele tvingas lämna sitt land. Hennes syster Nāmaka, havets gudinna, är rädd för hennes eld och jagar henne. Pele far i kanot till Hawaiʻi och försöker göra upp eld på ö efter ö. Till slut slåss systrarna, och Peles kropp förstörs. Men hennes ande lever i kratern Halemaʻumaʻu på Kīlauea. Man säger att lavan och ångan är hennes kropp.",
+        "en": "Pele is forced to leave her land. Her sister Nāmaka, goddess of the sea, fears her fire and hunts her. Pele travels by canoe to Hawaiʻi and tries to make her fires on island after island. At last the sisters fight, and Pele’s body is destroyed. But her spirit lives in the crater Halemaʻumaʻu on Kīlauea. People say that the lava and the steam are her body.",
+        "de": "Pele muss ihr Land verlassen. Ihre Schwester Nāmaka, die Göttin des Meeres, fürchtet ihr Feuer und jagt sie. Pele fährt im Kanu nach Hawaiʻi und versucht, auf Insel um Insel ihr Feuer zu entzünden. Schließlich kämpfen die Schwestern, und Peles Körper wird zerstört. Doch ihr Geist lebt im Krater Halemaʻumaʻu am Kīlauea. Man sagt, Lava und Dampf seien ihr Körper.",
+        "es": "Pele se ve obligada a dejar su tierra. Su hermana Nāmaka, diosa del mar, teme su fuego y la persigue. Pele viaja en canoa a Hawái e intenta encender su fuego isla tras isla. Al final las hermanas luchan, y el cuerpo de Pele queda destruido. Pero su espíritu vive en el cráter Halemaʻumaʻu, en el Kīlauea. Se dice que la lava y el vapor son su cuerpo.",
+        "fr": "Pele est forcée de quitter son pays. Sa sœur Nāmaka, déesse de la mer, craint son feu et la pourchasse. Pele gagne Hawaï en pirogue et tente d’allumer ses feux d’île en île. À la fin, les sœurs se battent, et le corps de Pele est détruit. Mais son esprit vit dans le cratère Halemaʻumaʻu, sur le Kīlauea. On dit que la lave et la vapeur sont son corps."
+      },
+      "origin": {
+        "sv": "Berättelsen finns i många versioner. Traditionen lever, och många hawaiianer ser Kīlauea som Peles hem.",
+        "en": "The story exists in many versions. The tradition is living, and many Hawaiians regard Kīlauea as Pele’s home.",
+        "de": "Die Erzählung gibt es in vielen Fassungen. Die Überlieferung lebt, und viele Hawaiianer sehen den Kīlauea als Peles Zuhause.",
+        "es": "El relato existe en muchas versiones. La tradición está viva, y muchos hawaianos ven el Kīlauea como el hogar de Pele.",
+        "fr": "Le récit existe en de nombreuses versions. La tradition est vivante, et beaucoup d’Hawaïens voient dans le Kīlauea la demeure de Pele."
+      },
+      "home": {
+        "sv": "Vulkanen Kīlauea ligger på ön Hawaiʻi.",
+        "en": "The volcano Kīlauea is on the island of Hawaiʻi.",
+        "de": "Der Vulkan Kīlauea liegt auf der Insel Hawaiʻi.",
+        "es": "El volcán Kīlauea está en la isla de Hawái.",
+        "fr": "Le volcan Kīlauea se trouve sur l’île d’Hawaï."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Pele (deity), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pele_(deity)"
+        }
+      ]
+    },
+    {
+      "id": "hiiaka",
+      "tale": {
+        "sv": "Pele ber Hiʻiaka hämta hennes älskade Lohiʻau från Kauaʻi inom fyrtio dagar. Hiʻiaka besegrar många faror på vägen, men tiden går ut. Pele tror att hon är sviken. Hon bränner systerns skog och dödar hennes vän Hōpoe. Då hämnas Hiʻiaka och omfamnar Lohiʻau, och Pele dödar honom med lava. Hiʻiaka väcker honom till liv. Hon läker också marken, så att växter gror där lavan har runnit.",
+        "en": "Pele asks Hiʻiaka to fetch her beloved Lohiʻau from Kauaʻi within forty days. Hiʻiaka overcomes many dangers on the way, but time runs out. Pele believes she has been betrayed. She burns her sister’s forest and kills her friend Hōpoe. Then Hiʻiaka takes revenge and embraces Lohiʻau, and Pele kills him with lava. Hiʻiaka brings him back to life. She also heals the land, so that plants grow where the lava has flowed.",
+        "de": "Pele bittet Hiʻiaka, ihren geliebten Lohiʻau binnen vierzig Tagen aus Kauaʻi zu holen. Hiʻiaka besteht unterwegs viele Gefahren, doch die Zeit läuft ab. Pele glaubt sich verraten. Sie verbrennt den Wald der Schwester und tötet deren Freundin Hōpoe. Da rächt sich Hiʻiaka und umarmt Lohiʻau, und Pele tötet ihn mit Lava. Hiʻiaka erweckt ihn zum Leben. Sie heilt auch das Land, sodass Pflanzen wachsen, wo Lava geflossen ist.",
+        "es": "Pele pide a Hiʻiaka que traiga de Kauaʻi a su amado Lohiʻau en cuarenta días. Hiʻiaka vence muchos peligros por el camino, pero el plazo se acaba. Pele se cree traicionada. Quema el bosque de su hermana y mata a su amiga Hōpoe. Entonces Hiʻiaka se venga y abraza a Lohiʻau, y Pele lo mata con lava. Hiʻiaka le devuelve la vida. También cura la tierra, para que crezcan plantas donde ha corrido la lava.",
+        "fr": "Pele demande à Hiʻiaka d’aller chercher à Kauaʻi son bien-aimé Lohiʻau en quarante jours. Hiʻiaka surmonte bien des dangers en chemin, mais le délai expire. Pele se croit trahie. Elle brûle la forêt de sa sœur et tue son amie Hōpoe. Hiʻiaka se venge alors et étreint Lohiʻau, et Pele le tue avec sa lave. Hiʻiaka le ramène à la vie. Elle guérit aussi la terre, pour que les plantes poussent là où la lave a coulé."
+      },
+      "origin": {
+        "sv": "Berättelsen fördes vidare i sång och hula och finns i flera versioner, med olika slut.",
+        "en": "The story was passed on in chant and hula and exists in several versions, with different endings.",
+        "de": "Die Erzählung wurde in Gesang und Hula weitergegeben und hat mehrere Fassungen mit verschiedenem Ende.",
+        "es": "El relato se transmitió en cantos y hula y existe en varias versiones, con finales distintos.",
+        "fr": "Le récit s’est transmis par le chant et le hula et existe en plusieurs versions, aux fins différentes."
+      },
+      "home": {
+        "sv": "Resan går från Kīlauea på ön Hawaiʻi till ön Kauaʻi.",
+        "en": "The journey goes from Kīlauea on the island of Hawaiʻi to the island of Kauaʻi.",
+        "de": "Die Reise führt vom Kīlauea auf der Insel Hawaiʻi zur Insel Kauaʻi.",
+        "es": "El viaje va del Kīlauea, en la isla de Hawái, a la isla de Kauaʻi.",
+        "fr": "Le voyage va du Kīlauea, sur l’île d’Hawaï, à l’île de Kauaʻi."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Hiʻiaka, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hi%CA%BBiaka"
+        }
+      ]
+    },
+    {
+      "id": "maui",
+      "tale": {
+        "sv": "Solen springer så fort över himlen att Māuis mor Hina inte hinner torka sitt barktyg. Hon ger Māui femton starka rep och skickar honom till hans blinda mormor på Haleakalā. Mormor hjälper honom. Han gömmer sig vid ett träd och fångar solens ben, ett efter ett, när de kommer upp över berget. Solen ber om sitt liv och lovar att gå långsammare.",
+        "en": "The sun runs so fast across the sky that Māui’s mother Hina has no time to dry her bark-cloth. She gives Māui fifteen strong cords and sends him to his blind grandmother on Haleakalā. His grandmother helps him. He hides by a tree and snares the sun’s legs, one by one, as they come up over the mountain. The sun begs for its life and promises to go slower.",
+        "de": "Die Sonne läuft so schnell über den Himmel, dass Māuis Mutter Hina ihren Rindenbast nicht trocknen kann. Sie gibt Māui fünfzehn starke Seile und schickt ihn zu seiner blinden Großmutter auf den Haleakalā. Die Großmutter hilft ihm. Er versteckt sich bei einem Baum und fängt die Beine der Sonne, eines nach dem anderen, als sie über den Berg kommen. Die Sonne fleht um ihr Leben und verspricht, langsamer zu gehen.",
+        "es": "El sol corre tan deprisa por el cielo que a Hina, la madre de Māui, no le da tiempo a secar su tela de corteza. Ella le da a Māui quince cuerdas fuertes y lo envía con su abuela ciega al Haleakalā. La abuela lo ayuda. Él se esconde junto a un árbol y atrapa las patas del sol, una a una, cuando asoman por la montaña. El sol suplica por su vida y promete ir más despacio.",
+        "fr": "Le soleil court si vite dans le ciel que Hina, la mère de Māui, n’a pas le temps de faire sécher son étoffe d’écorce. Elle donne à Māui quinze cordes solides et l’envoie chez sa grand-mère aveugle, sur le Haleakalā. La grand-mère l’aide. Il se cache près d’un arbre et attrape les jambes du soleil, l’une après l’autre, quand elles apparaissent au-dessus de la montagne. Le soleil supplie qu’on lui laisse la vie et promet d’aller plus lentement."
+      },
+      "origin": {
+        "sv": "Berättelser om Māui finns på många öar i Stilla havet. Den här versionen hör hemma på Hawaiʻi.",
+        "en": "Stories about Māui are found on many Pacific islands. This version belongs to Hawaiʻi.",
+        "de": "Erzählungen über Māui gibt es auf vielen Inseln im Pazifik. Diese Fassung gehört nach Hawaii.",
+        "es": "Hay relatos sobre Māui en muchas islas del Pacífico. Esta versión pertenece a Hawái.",
+        "fr": "On trouve des récits sur Māui dans de nombreuses îles du Pacifique. Cette version appartient à Hawaï."
+      },
+      "home": {
+        "sv": "Haleakalā, solens hus, är en vulkan på ön Maui.",
+        "en": "Haleakalā, the house of the sun, is a volcano on the island of Maui.",
+        "de": "Der Haleakalā, das Haus der Sonne, ist ein Vulkan auf der Insel Maui.",
+        "es": "El Haleakalā, la casa del sol, es un volcán de la isla de Maui.",
+        "fr": "Le Haleakalā, la maison du soleil, est un volcan de l’île de Maui."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Deities, Haleakalā National Park, National Park Service",
+          "url": "https://www.nps.gov/hale/learn/historyculture/deities.htm"
+        },
+        {
+          "title": "Māui (mythology), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/M%C4%81ui_(mythology)"
+        }
+      ]
+    },
+    {
+      "id": "poliahu",
+      "tale": {
+        "sv": "Poliʻahu tävlar i kälkåkning på bergets sluttning när en vacker främling vill vara med. Poliʻahu vinner två gånger. Tredje gången öppnar främlingen marken, och lava strömmar ut. Det är Pele! Poliʻahu flyr mot toppen men samlar sig och kastar snö över lavan tills den stelnar. Sedan dess, säger man, råder Pele i söder, men i norr får hon ge sig för Poliʻahu.",
+        "en": "Poliʻahu is racing sleds on the mountainside when a beautiful stranger wants to join in. Poliʻahu wins twice. The third time the stranger opens the ground, and lava streams out. It is Pele! Poliʻahu flees towards the summit but gathers herself and throws snow over the lava until it hardens. Since then, they say, Pele rules in the south, but in the north she must yield to Poliʻahu.",
+        "de": "Poliʻahu fährt am Berghang um die Wette Schlitten, als eine schöne Fremde mitmachen will. Zweimal gewinnt Poliʻahu. Beim dritten Mal öffnet die Fremde den Boden, und Lava strömt heraus. Es ist Pele! Poliʻahu flieht zum Gipfel, fasst sich aber und wirft Schnee auf die Lava, bis sie erstarrt. Seitdem, so sagt man, herrscht Pele im Süden, doch im Norden muss sie Poliʻahu weichen.",
+        "es": "Poliʻahu compite en trineo por la ladera de la montaña cuando una bella desconocida quiere participar. Poliʻahu gana dos veces. A la tercera, la desconocida abre la tierra y brota la lava. ¡Es Pele! Poliʻahu huye hacia la cima, pero se rehace y arroja nieve sobre la lava hasta que se endurece. Desde entonces, dicen, Pele manda en el sur, pero en el norte debe ceder ante Poliʻahu.",
+        "fr": "Poliʻahu fait des courses de luge sur le flanc de la montagne quand une belle inconnue veut se joindre à elle. Poliʻahu gagne deux fois. La troisième fois, l’inconnue ouvre le sol, et la lave jaillit. C’est Pele ! Poliʻahu fuit vers le sommet, mais se reprend et jette de la neige sur la lave jusqu’à ce qu’elle se fige. Depuis, dit-on, Pele règne au sud, mais au nord elle doit céder devant Poliʻahu."
+      },
+      "origin": {
+        "sv": "Berättelsen fördes vidare muntligt. Kälkåkning utför sluttningar, hōlua, var en verklig sport.",
+        "en": "The story was passed on by word of mouth. Sledding down slopes, hōlua, was a real sport.",
+        "de": "Die Erzählung wurde mündlich weitergegeben. Schlittenfahren am Hang, Hōlua, war ein echter Sport.",
+        "es": "El relato se transmitió oralmente. Bajar laderas en trineo, el hōlua, era un deporte real.",
+        "fr": "Le récit s’est transmis oralement. La luge sur les pentes, le hōlua, était un vrai sport."
+      },
+      "home": {
+        "sv": "Mauna Kea är ett berg på ön Hawaiʻi.",
+        "en": "Mauna Kea is a mountain on the island of Hawaiʻi.",
+        "de": "Der Mauna Kea ist ein Berg auf der Insel Hawaiʻi.",
+        "es": "El Mauna Kea es una montaña de la isla de Hawái.",
+        "fr": "Le Mauna Kea est une montagne de l’île d’Hawaï."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Poliʻahu, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Poli%CA%BBahu"
+        },
+        {
+          "title": "Makahiki, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Makahiki"
+        }
+      ]
+    }
+  ]
+}

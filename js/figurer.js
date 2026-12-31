@@ -59,6 +59,8 @@ import { foremal } from './figurer-foremal.js';
 import { satelliter } from './figurer-satelliter.js';
 import { rymdskepp } from './figurer-rymdskepp.js';
 import { batar } from './figurer-batar.js';
+import { utokning1 } from './figurer-utokning-1.js';
+import { utokning2, krigare2 } from './figurer-utokning-2.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -168,7 +170,7 @@ for (const f of [
   rymdOchTeknik,
   serierA,
 ]) Object.assign(FORMER, f({ stenDel, lada, stolpe, halvklot })); // uppfinningar och teknik
-const KRIGARE = krigare(); // krigartyper: raden i provmärkningen säger vad figuren visar
+const KRIGARE = { ...krigare(), ...krigare2 }; // krigartyper: raden i provmärkningen säger vad figuren visar
 Object.assign(FORMER, KRIGARE, fartyg, statyer, djur, verk, omgang3, omgang4, omgang5, omgang6, omgang7, omgang8, omgang12, omgang11, omgang10, omgang9, { galleon: vasa }); // statyerna och djuren ersätter enklare former med samma namn (#4906)
 FORMER['nuclear-plant'] = fig => karnkraftverk(fig, { mark: false }); // provläget lägger sin egen skugga; delas av animationen nedfall (#4904)
 FORMER['rowing-boat'] = roddbat; // tre roddare i en smal båt
@@ -210,6 +212,9 @@ export const VRIDNING = {
   'zulu-warrior': 0.15,
   gurkha: 0.15,
   janissary: 0.45,
+  'flemish-militiaman': 0.2,
+  'corvus-ship': -0.45, 'spiked-roof-ship': -0.5, 'egyptian-chariot': -0.4, 'howdah-elephant': -0.4, // fören och nosen snett mot betraktaren
+  'lion-headed-archer': -0.3, 'jade-head': 0.2, 'lanzon-stele': 0.15, 'charioteer-god': 0.1, 'durga-clay-image': 0.1,
   'conical-tower': 0,
   'grand-piano': -0.6, // från diskantsidan, så att strängarna syns under locket
   biplane: -0.75, // nosen snett mot betraktaren, liksom för de andra fordonen
@@ -248,6 +253,9 @@ export const VRIDNING = {
 };
 
 Object.assign(FORMER, byggnaderTro, byggnaderTempel, byggnaderHeligt, stenmonument, broarOchMurar, tornOchPalats, anlaggningar, byggnaderHus, landskap); // byggnader efter mått och foton (#4906)
+Object.assign(FORMER, utokning1); // fler händelser får figur, omgång 1 (#5654)
+Object.assign(FORMER, utokning2); // omgång 2: krig och gudagestalter
+Object.assign(VRIDNING, { 'elamite-ziggurat': -Math.PI / 4, 'ridge-towers': 0.9, 'comet-lander': 0.35, 'mars-lander': 0.35, 'earthen-dam': -0.5, 'frog-drum': 0.4 }); // hörnen, raden och slussarna mot rätt väderstreck
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
 VRIDNING['camp-gatehouse'] = 0.22;
 

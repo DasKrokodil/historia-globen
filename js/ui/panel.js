@@ -753,7 +753,7 @@ function placeCapitalHtml(list) {
 }
 
 /** Krigarfigurerna (js/figurer.js, KRIGARE): en typ, inte en verklig person (#4695). */
-const KRIGARTYPER = new Set(['viking', 'legionary', 'samurai', 'mamluk', 'jaguar-warrior', 'zulu-warrior', 'gurkha', 'janissary']);
+const KRIGARTYPER = new Set(['viking', 'legionary', 'samurai', 'mamluk', 'jaguar-warrior', 'zulu-warrior', 'gurkha', 'janissary', 'flemish-militiaman']);
 /** Vad figuren på klotet är, i kortet (#5554): visas bara på telefon i nya sidan, där raden under årtalet är borta (css, .detail-figur-not).
  *  Utan egen bild säger figurbildens text redan att det är en illustration; porträtt är riktiga bilder. */
 function figurNot(e) {
@@ -761,6 +761,11 @@ function figurNot(e) {
   const rader = [e.image && ui('detail.figStill'), KRIGARTYPER.has(e.figure) && ui('prova.figurer.warrior', { names: ui(`prova.figurer.type.${e.figure}`) }),
     e.figure === 'raised-thatched-shrine' && ui('prova.figurer.ise')].filter(Boolean); // Ise: källan beskriver dagens byggnad (#4981)
   return rader.map(r => `<p class="detail-figur-not">${esc(r)}</p>`).join('');
+}
+
+/** Raden "Figuren: …" (#5654, fältet figureNote): vad figuren bygger på och vad som är valt. Vanlig text, så att skärmläsare läser den. */
+export function figureNoteHtml(e) {
+  return e.figure && e.figureNote ? `<p class="detail-figure-note" data-figure-note><b>${esc(ui('detail.figureNote'))}</b> <span${langAttr(e.figureNote)}>${esc(t(e.figureNote))}</span></p>` : '';
 }
 
 /**
@@ -2100,6 +2105,7 @@ export class Panel {
       ${e.figure ? '' : figure(e, this.srcById, evidence.marker('image'))}
       ${loading ? loadingHtml() : paras(summaryText, evidence.marker('summary'), langAttr(e.summary))}
       ${loading ? '' : sourceLine(srcs)}
+      ${loading ? '' : figureNoteHtml(e)}
       ${loading ? '' : `<button type="button" class="chip-btn detail-speech" data-read-aloud data-speaking="false" hidden>${esc(ui('detail.readAloud'))}</button>`}
       ${loading ? '' : '<span class="detail-speech-status" data-read-aloud-status role="status" aria-live="polite"></span>'}
       ${loading ? '' : (this.humorFor?.(e) ?? '')}

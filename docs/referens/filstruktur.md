@@ -128,6 +128,7 @@ js/animationer/signal.js  scenen för en radiosignal från en plats till en anna
 js/kallkritik.js          provläget Källkritisk karta (?prova=kallkritik): ringar efter hur säker uppgiften är; hämtas bara med provläget (#365)
 js/musik.js               provläget Musik (?prova=musik): spelaren i faktarutan vid tonsättare, ur data/musik.json; figurerna ritas av js/figurer.js (#4723)
 js/vasen.js               provläget Väsen (?prova=vasen): figurer ur folktro och sägner på klotet, med kort och lista, ur data/prova-vasen.json (#5019)
+js/gestalter.js           gudar och gestalter: namnen och sökningen i mytologiernas lista, och hämtningen av korten ur data/gestalter/ (#5598)
 js/figurer-vasen.js       provläget Väsen: de skulpterade figurerna (#5019)
 js/figurer-vasen-yta.js   provläget Väsen: ytan på figurerna, med strån, fjädrar, hud, tyg och bark (#5019)
 js/skojlatin.js           provläget Skojspråk (?prova=latin): några gränssnittsord på latin ur data/prova-latin.json (#1166)
@@ -170,6 +171,8 @@ js/figurer-omgang12.js       provläget 3D-figurer: de åtta sista äldre figure
 js/figurer-omgang11.js       provläget 3D-figurer: åtta äldre byggnader och broar, till exempel El Castillo, tornet i Pisa och Golden Gate-bron (#4906)
 js/figurer-omgang10.js       provläget 3D-figurer: elva äldre föremål, till exempel Ambumstenen, Altair 8800 och Antikytheramekanismen (#4906)
 js/figurer-omgang9.js        provläget 3D-figurer: tio äldre föremål till, till exempel stridsvagnen från Sintashta, Överhogdalsbonaderna och papyrusrullarna (#4906)
+js/figurer-utokning-1.js     3D-figurer: omgång 1 av utökningen, åtta händelser utan figur, till exempel zigguraten Chogha Zanbil, Laki och Philae (#5654)
+js/figurer-utokning-2.js     3D-figurer: omgång 2 av utökningen, tio händelser om krig och gudagestalter, till exempel stridsvagnen vid Kadesh, Lanzón och Durga Puja (#5654)
 js/figurer-stil.js           provläget 3D-figurer: gemensam stil för alla figurer av kantiga delar: dämpade färger, jämna ytor, ingen platta (#4906)
 js/jordens-nedslag.js   nedslaget i sista steget av turen Dinosaurernas tid: asteroiden, explosionen, ringarna och dammet; en illustration, bara i dev med ?prova=dinosaurier (#4719)
 js/ui/mode-switch.js lägesväxlaren "Människans historia | Jordens historia" i huvudet (#1517); bara i förhandsvisningen
@@ -293,6 +296,7 @@ data/platser/gransen/  platsernas gränser, en fil per plats (<id>.json), skrivn
 data/quiz.json        quizets tidsfrågor (Vad kom först?, Vad låg närmast?, #846); pekar bara på händelser med id, svaret räknas ur deras årtal; exclude: händelser som aldrig används i quizet (#4981)
 data/resa.json        Tidsresenärens regelvärden och resmål (händelse-id, inga egna fakta, #472)
 data/musik.json       musikutdragen i provläget Musik, ljudfiler i audio/musik/, klipps av tools/musik_in.py (#4723)
+data/gestalter/       korten om gudar och gestalter, en fil per mytologi; namnen ligger i data/prova-vasen.json (#5598); schema i schemas/gestalter.schema.json
 data/resa-ljud.json   språkspelets (#472) och språkvyns (#5558) ljudklipp, fylls av tools/ljud_sprak.py (ljudfiler i audio/resa/)
 tools/ljud_sprak.py   hämtar språkspelets och språkvyns ljudklipp, körs av arbetsflödet Hämta språkljud (#472, #5558)
 tools/punktskriftsfigurer.mjs   ritar de tre illustrationerna i turen om punktskriftens historia (#5599)

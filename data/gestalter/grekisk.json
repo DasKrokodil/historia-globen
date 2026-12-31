@@ -1,0 +1,284 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "grekisk",
+  "characters": [
+    {
+      "id": "zeus",
+      "tale": {
+        "sv": "Kronos har fått veta att en av hans söner ska ta makten från honom, och därför slukar han sina barn. Rhea gömmer den yngste, Zeus, i en grotta på Kreta. I stället får Kronos en sten insvept i tyg. När Zeus har vuxit upp måste Kronos ge tillbaka syskonen. De besegrar titanerna och drar lott om världen: Zeus får himlen, Poseidon havet och Hades dödsriket.",
+        "en": "Cronus has learned that one of his sons will take power from him, and so he swallows his children. Rhea hides the youngest, Zeus, in a cave on Crete. Cronus is given a stone wrapped in cloth instead. When Zeus has grown up, Cronus has to give back his brothers and sisters. They defeat the Titans and draw lots for the world: Zeus gets the sky, Poseidon the sea and Hades the underworld.",
+        "de": "Kronos hat erfahren, dass einer seiner Söhne ihm die Macht nehmen wird, und verschlingt deshalb seine Kinder. Rhea versteckt den jüngsten, Zeus, in einer Höhle auf Kreta. Kronos bekommt stattdessen einen in Tuch gewickelten Stein. Als Zeus erwachsen ist, muss Kronos die Geschwister wieder hergeben. Sie besiegen die Titanen und losen um die Welt: Zeus erhält den Himmel, Poseidon das Meer und Hades die Unterwelt.",
+        "es": "Crono ha sabido que uno de sus hijos le quitará el poder, y por eso se traga a sus hijos. Rea esconde al menor, Zeus, en una cueva de Creta. A Crono le da en su lugar una piedra envuelta en tela. Cuando Zeus crece, Crono tiene que devolver a sus hermanos. Vencen a los titanes y se reparten el mundo a suertes: a Zeus le toca el cielo, a Poseidón el mar y a Hades el inframundo.",
+        "fr": "Cronos a appris que l’un de ses fils lui prendra le pouvoir, et il avale donc ses enfants. Rhéa cache le plus jeune, Zeus, dans une grotte de Crète. Cronos reçoit à la place une pierre enveloppée dans un linge. Quand Zeus a grandi, Cronos doit rendre ses frères et sœurs. Ils vainquent les Titans et tirent le monde au sort : à Zeus le ciel, à Poséidon la mer et à Hadès les Enfers."
+      },
+      "origin": {
+        "sv": "Diktaren Hesiodos berättar om barndomen i Theogonin. Lottdragningen finns i Iliaden och i Biblioteket, en senare samling myter.",
+        "en": "The poet Hesiod tells of his childhood in the Theogony. The drawing of lots is in the Iliad and in the Library, a later collection of myths.",
+        "de": "Der Dichter Hesiod erzählt von der Kindheit in der Theogonie. Die Verlosung steht in der Ilias und in der Bibliothek, einer späteren Mythensammlung.",
+        "es": "El poeta Hesíodo cuenta la infancia en la Teogonía. El sorteo aparece en la Ilíada y en la Biblioteca, una colección de mitos posterior.",
+        "fr": "Le poète Hésiode raconte son enfance dans la Théogonie. Le tirage au sort se trouve dans l’Iliade et dans la Bibliothèque, un recueil de mythes plus tardif."
+      },
+      "home": {
+        "sv": "Grottan ligger på Kreta. Zeus viktigaste helgedomar var Dodona, som hade ett orakel, och Olympia, där de olympiska spelen hölls till hans ära.",
+        "en": "The cave is on Crete. Zeus’s most important sanctuaries were Dodona, which had an oracle, and Olympia, where the Olympic Games were held in his honour.",
+        "de": "Die Höhle liegt auf Kreta. Die wichtigsten Heiligtümer des Zeus waren Dodona mit seinem Orakel und Olympia, wo ihm zu Ehren die Olympischen Spiele stattfanden.",
+        "es": "La cueva está en Creta. Los santuarios más importantes de Zeus eran Dodona, que tenía un oráculo, y Olimpia, donde se celebraban los Juegos Olímpicos en su honor.",
+        "fr": "La grotte se trouve en Crète. Les principaux sanctuaires de Zeus étaient Dodone, qui avait un oracle, et Olympie, où les Jeux olympiques étaient célébrés en son honneur."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig om vilken grotta på Kreta det var. Hesiodos nämner berget Aigaion, Biblioteket Dikte och Store norske leksikon berget Ida.",
+        "en": "The sources differ on which cave on Crete it was. Hesiod names Mount Aegaeum, the Library Dicte, and Store norske leksikon Mount Ida.",
+        "de": "Die Quellen sind sich nicht einig, welche Höhle auf Kreta es war. Hesiod nennt den Berg Aigaion, die Bibliothek Dikte und Store norske leksikon das Ida-Gebirge.",
+        "es": "Las fuentes no coinciden en qué cueva de Creta era. Hesíodo nombra el monte Egeo, la Biblioteca menciona Dicte y Store norske leksikon el monte Ida.",
+        "fr": "Les sources divergent sur la grotte crétoise dont il s’agit. Hésiode nomme le mont Égéon, la Bibliothèque Dicté et Store norske leksikon le mont Ida."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Zevs, Store norske leksikon",
+          "url": "https://snl.no/Zevs"
+        },
+        {
+          "title": "Hesiodos, Theogonin, översatt av H. G. Evelyn-White, Theoi",
+          "url": "https://www.theoi.com/Text/HesiodTheogony.html"
+        },
+        {
+          "title": "Apollodoros, Biblioteket, bok 1, översatt av J. G. Frazer, Theoi",
+          "url": "https://www.theoi.com/Text/Apollodorus1.html"
+        },
+        {
+          "title": "Homeros, Iliaden, sång 15, översatt av A. T. Murray, Theoi",
+          "url": "https://www.theoi.com/Text/HomerIliad15.html"
+        }
+      ]
+    },
+    {
+      "id": "hera",
+      "tale": {
+        "sv": "Hera är både syster och hustru till Zeus, och hon är svartsjuk på honom. En berättelse förklarar Vintergatan. Det lilla barnet Herakles läggs till Heras bröst medan hon sover, så att det ska bli odödligt. Hon vaknar och drar undan barnet, och mjölken sprutar ut över himlen som ett lysande band. I kriget om Troja är hon trojanernas oförsonliga fiende.",
+        "en": "Hera is both the sister and the wife of Zeus, and she is jealous of him. One story explains the Milky Way. The baby Heracles is laid at Hera’s breast while she sleeps, so that he will become immortal. She wakes and pulls the child away, and the milk sprays across the sky as a shining band. In the war over Troy she is the unforgiving enemy of the Trojans.",
+        "de": "Hera ist zugleich Schwester und Gemahlin des Zeus, und sie ist eifersüchtig auf ihn. Eine Erzählung erklärt die Milchstraße. Das kleine Kind Herakles wird der schlafenden Hera an die Brust gelegt, damit es unsterblich wird. Sie erwacht und reißt das Kind weg, und die Milch spritzt als leuchtendes Band über den Himmel. Im Krieg um Troja ist sie die unversöhnliche Feindin der Trojaner.",
+        "es": "Hera es a la vez hermana y esposa de Zeus, y está celosa de él. Un relato explica la Vía Láctea. Ponen al pequeño Heracles al pecho de Hera mientras duerme, para que se haga inmortal. Ella despierta y aparta al niño, y la leche se derrama por el cielo como una banda luminosa. En la guerra de Troya es la enemiga implacable de los troyanos.",
+        "fr": "Héra est à la fois la sœur et l’épouse de Zeus, et elle est jalouse de lui. Un récit explique la Voie lactée. On met le petit Héraclès au sein d’Héra endormie, pour le rendre immortel. Elle se réveille et écarte l’enfant, et le lait jaillit dans le ciel comme une bande lumineuse. Dans la guerre de Troie, elle est l’ennemie implacable des Troyens."
+      },
+      "origin": {
+        "sv": "Att Hera är dotter till Kronos och Rhea står hos Hesiodos. Berättelsen om Vintergatan återges här efter Store norske leksikon.",
+        "en": "That Hera is the daughter of Cronus and Rhea is in Hesiod. The story of the Milky Way is given here after Store norske leksikon.",
+        "de": "Dass Hera die Tochter von Kronos und Rhea ist, steht bei Hesiod. Die Erzählung von der Milchstraße folgt hier Store norske leksikon.",
+        "es": "Que Hera es hija de Crono y Rea lo dice Hesíodo. El relato de la Vía Láctea se cuenta aquí según Store norske leksikon.",
+        "fr": "Qu’Héra est la fille de Cronos et de Rhéa se lit chez Hésiode. Le récit de la Voie lactée est donné ici d’après Store norske leksikon."
+      },
+      "home": {
+        "sv": "Hera dyrkades på många håll, särskilt på Peloponnesos. Ett huvudtempel låg nära Argos, och templet på ön Samos var särskilt berömt.",
+        "en": "Hera was worshipped in many places, especially in the Peloponnese. A main temple stood near Argos, and the temple on the island of Samos was particularly famous.",
+        "de": "Hera wurde vielerorts verehrt, besonders auf der Peloponnes. Ein Haupttempel lag bei Argos, und der Tempel auf der Insel Samos war besonders berühmt.",
+        "es": "A Hera se le rendía culto en muchos lugares, sobre todo en el Peloponeso. Un templo principal estaba cerca de Argos, y el de la isla de Samos era especialmente famoso.",
+        "fr": "Héra était honorée en de nombreux lieux, surtout dans le Péloponnèse. Un temple principal se trouvait près d’Argos, et celui de l’île de Samos était particulièrement célèbre."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Hera, Store norske leksikon",
+          "url": "https://snl.no/Hera"
+        },
+        {
+          "title": "Hesiodos, Theogonin, översatt av H. G. Evelyn-White, Theoi",
+          "url": "https://www.theoi.com/Text/HesiodTheogony.html"
+        }
+      ]
+    },
+    {
+      "id": "poseidon",
+      "tale": {
+        "sv": "Poseidon är bror till Zeus. Han bor i ett palats på havets botten, och med sin treudd kan han både röra upp vågorna och lugna dem. När Odysseus är på väg hem från Troja bländar han cyklopen Polyfemos, som är Poseidons son. Cyklopen ber sin far att Odysseus aldrig ska få komma hem, eller i alla fall sent och utan sina kamrater. Poseidon hör bönen och förföljer honom.",
+        "en": "Poseidon is the brother of Zeus. He lives in a palace in the depths of the sea, and with his trident he can both stir up the waves and calm them. On his way home from Troy, Odysseus blinds the Cyclops Polyphemus, who is Poseidon’s son. The Cyclops asks his father that Odysseus may never reach home, or at least late and without his companions. Poseidon hears the prayer and pursues him.",
+        "de": "Poseidon ist der Bruder des Zeus. Er wohnt in einem Palast in der Tiefe des Meeres, und mit seinem Dreizack kann er die Wellen aufwühlen und beruhigen. Auf der Heimfahrt von Troja blendet Odysseus den Kyklopen Polyphem, einen Sohn Poseidons. Der Kyklop bittet seinen Vater, Odysseus solle nie heimkehren oder doch spät und ohne seine Gefährten. Poseidon erhört die Bitte und verfolgt ihn.",
+        "es": "Poseidón es hermano de Zeus. Vive en un palacio en el fondo del mar, y con su tridente puede agitar las olas y también calmarlas. Al volver de Troya, Odiseo ciega al cíclope Polifemo, que es hijo de Poseidón. El cíclope pide a su padre que Odiseo no llegue nunca a casa o que, al menos, llegue tarde y sin sus compañeros. Poseidón escucha la súplica y lo persigue.",
+        "fr": "Poséidon est le frère de Zeus. Il vit dans un palais au fond de la mer, et avec son trident il peut soulever les vagues comme les apaiser. En rentrant de Troie, Ulysse aveugle le cyclope Polyphème, qui est le fils de Poséidon. Le cyclope demande à son père qu’Ulysse ne rentre jamais chez lui, ou du moins tard et sans ses compagnons. Poséidon entend la prière et le poursuit."
+      },
+      "origin": {
+        "sv": "Cyklopens bön står i nionde sången av Odysséen, som tillskrivs Homeros.",
+        "en": "The Cyclops’s prayer is in Book 9 of the Odyssey, which is attributed to Homer.",
+        "de": "Die Bitte des Kyklopen steht im neunten Gesang der Odyssee, die Homer zugeschrieben wird.",
+        "es": "La súplica del cíclope está en el canto noveno de la Odisea, atribuida a Homero.",
+        "fr": "La prière du cyclope se trouve au chant IX de l’Odyssée, attribuée à Homère."
+      },
+      "home": {
+        "sv": "Berättelsen utspelar sig till havs. I Aten var Poseidon den gud som dyrkades mest efter Athena, och spelen på näset vid Korinth var helgade åt honom.",
+        "en": "The story takes place at sea. In Athens, Poseidon was the most worshipped god after Athena, and the games on the isthmus near Corinth were dedicated to him.",
+        "de": "Die Erzählung spielt auf See. In Athen war Poseidon nach Athene der meistverehrte Gott, und die Spiele auf dem Isthmus bei Korinth waren ihm geweiht.",
+        "es": "El relato transcurre en el mar. En Atenas, Poseidón era el dios más venerado después de Atenea, y los juegos del istmo de Corinto estaban consagrados a él.",
+        "fr": "Le récit se déroule en mer. À Athènes, Poséidon était le dieu le plus honoré après Athéna, et les jeux de l’isthme de Corinthe lui étaient consacrés."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Poseidon, Store norske leksikon",
+          "url": "https://snl.no/Poseidon"
+        },
+        {
+          "title": "Homeros, Odysséen, sång 9, översatt av A. T. Murray, Theoi",
+          "url": "https://www.theoi.com/Text/HomerOdyssey9.html"
+        }
+      ]
+    },
+    {
+      "id": "hades-och-persefone",
+      "tale": {
+        "sv": "Persefone plockar blommor på en äng när jorden öppnar sig. Hades rövar bort henne i sin vagn mot hennes vilja, och Zeus har gått med på det. Modern Demeter, som råder över säden, letar efter henne i sorg och låter inget växa. Till sist får Persefone återvända. Men hon har ätit ett granatäpplefrö hos Hades, och därför måste hon vara i dödsriket en tredjedel av varje år.",
+        "en": "Persephone is picking flowers in a meadow when the earth opens. Hades carries her off in his chariot against her will, and Zeus has agreed to it. Her mother Demeter, who rules over the grain, searches for her in grief and lets nothing grow. At last Persephone may return. But she has eaten a pomegranate seed with Hades, and so she must spend a third of every year in the underworld.",
+        "de": "Persephone pflückt Blumen auf einer Wiese, als sich die Erde öffnet. Hades entführt sie gegen ihren Willen in seinem Wagen, und Zeus hat zugestimmt. Ihre Mutter Demeter, die über das Getreide herrscht, sucht sie voller Trauer und lässt nichts mehr wachsen. Schließlich darf Persephone zurückkehren. Doch sie hat bei Hades einen Granatapfelkern gegessen, und deshalb muss sie ein Drittel jedes Jahres in der Unterwelt verbringen.",
+        "es": "Perséfone recoge flores en un prado cuando la tierra se abre. Hades se la lleva en su carro contra su voluntad, y Zeus lo ha consentido. Su madre Deméter, que gobierna las cosechas, la busca con dolor y no deja crecer nada. Al final, Perséfone puede volver. Pero ha comido un grano de granada con Hades, y por eso debe pasar un tercio de cada año en el inframundo.",
+        "fr": "Perséphone cueille des fleurs dans un pré quand la terre s’ouvre. Hadès l’enlève sur son char contre son gré, et Zeus y a consenti. Sa mère Déméter, qui règne sur les moissons, la cherche dans la douleur et ne laisse plus rien pousser. Enfin, Perséphone peut revenir. Mais elle a mangé un pépin de grenade chez Hadès, et elle doit donc passer un tiers de chaque année aux Enfers."
+      },
+      "origin": {
+        "sv": "Berättelsen står i den homeriska hymnen till Demeter. Hades var också ett namn på själva dödsriket.",
+        "en": "The story is in the Homeric Hymn to Demeter. Hades was also a name for the underworld itself.",
+        "de": "Die Erzählung steht im homerischen Hymnos an Demeter. Hades war auch ein Name für die Unterwelt selbst.",
+        "es": "El relato está en el himno homérico a Deméter. Hades era también el nombre del propio inframundo.",
+        "fr": "Le récit se trouve dans l’hymne homérique à Déméter. Hadès était aussi le nom des Enfers eux-mêmes."
+      },
+      "home": {
+        "sv": "Hymnen lägger ängen på slätten Nysa. Flera trakter berättade att det hände just hos dem. På Sicilien sa man att det var vid Enna.",
+        "en": "The hymn places the meadow on the plain of Nysa. Several regions said it had happened in their own area. In Sicily people said it was near Enna.",
+        "de": "Der Hymnos verlegt die Wiese in die Ebene von Nysa. Mehrere Gegenden erzählten, es sei bei ihnen geschehen. Auf Sizilien hieß es, es sei bei Enna gewesen.",
+        "es": "El himno sitúa el prado en la llanura de Nisa. Varias regiones contaban que había ocurrido allí. En Sicilia se decía que fue cerca de Enna.",
+        "fr": "L’hymne situe le pré dans la plaine de Nysa. Plusieurs régions racontaient que cela s’était passé chez elles. En Sicile, on disait que c’était près d’Enna."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Hades, Store norske leksikon",
+          "url": "https://snl.no/Hades"
+        },
+        {
+          "title": "De homeriska hymnerna 1–3, översatta av H. G. Evelyn-White, Theoi",
+          "url": "https://www.theoi.com/Text/HomericHymns1.html"
+        },
+        {
+          "title": "Persephone, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Persephone"
+        }
+      ]
+    },
+    {
+      "id": "athena",
+      "tale": {
+        "sv": "Zeus slukar sin första hustru Metis, för det har sagts att hon ska föda en son som tar makten. Senare öppnas Zeus huvud, och ut kommer Athena, fullt beväpnad. När Aten behöver en beskyddare tävlar hon med Poseidon. Han slår fram en källa med saltvatten ur klippan. Hon ger staden olivträdet, och hennes gåva vinner. Hon hjälper också hjältar som Odysseus och Herakles.",
+        "en": "Zeus swallows his first wife, Metis, because it has been said that she will bear a son who takes power. Later Zeus’s head is opened, and out comes Athena, fully armed. When Athens needs a protector, she competes with Poseidon. He strikes a spring of salt water from the rock. She gives the city the olive tree, and her gift wins. She also helps heroes such as Odysseus and Heracles.",
+        "de": "Zeus verschlingt seine erste Gemahlin Metis, denn es heißt, sie werde einen Sohn gebären, der die Macht übernimmt. Später wird der Kopf des Zeus geöffnet, und heraus kommt Athene in voller Rüstung. Als Athen eine Schutzgottheit braucht, wetteifert sie mit Poseidon. Er schlägt eine Salzwasserquelle aus dem Felsen. Sie schenkt der Stadt den Ölbaum, und ihre Gabe gewinnt. Sie hilft auch Helden wie Odysseus und Herakles.",
+        "es": "Zeus se traga a su primera esposa, Metis, porque se ha dicho que tendrá un hijo que tomará el poder. Más tarde se abre la cabeza de Zeus y de ella sale Atenea, completamente armada. Cuando Atenas necesita una divinidad protectora, compite con Poseidón. Él hace brotar de la roca una fuente de agua salada. Ella regala a la ciudad el olivo, y su regalo gana. También ayuda a héroes como Odiseo y Heracles.",
+        "fr": "Zeus avale sa première épouse, Métis, car il a été dit qu’elle aurait un fils qui prendrait le pouvoir. Plus tard, on ouvre la tête de Zeus, et Athéna en sort tout armée. Quand Athènes a besoin d’une divinité protectrice, elle rivalise avec Poséidon. Il fait jaillir du rocher une source d’eau salée. Elle offre l’olivier à la ville, et son don l’emporte. Elle aide aussi des héros comme Ulysse et Héraclès."
+      },
+      "origin": {
+        "sv": "Hesiodos berättar om Metis i Theogonin. Tävlingen om Aten återges här efter Store norske leksikon.",
+        "en": "Hesiod tells of Metis in the Theogony. The contest for Athens is given here after Store norske leksikon.",
+        "de": "Hesiod erzählt in der Theogonie von Metis. Der Wettstreit um Athen folgt hier Store norske leksikon.",
+        "es": "Hesíodo habla de Metis en la Teogonía. La competición por Atenas se cuenta aquí según Store norske leksikon.",
+        "fr": "Hésiode parle de Métis dans la Théogonie. La rivalité pour Athènes est donnée ici d’après Store norske leksikon."
+      },
+      "home": {
+        "sv": "Tävlingen hör hemma på Akropolisklippan i Aten. Staden firade Athena med stora fester varje år.",
+        "en": "The contest belongs on the rock of the Acropolis in Athens. The city celebrated Athena with great festivals every year.",
+        "de": "Der Wettstreit gehört auf den Felsen der Akropolis in Athen. Die Stadt feierte Athene jedes Jahr mit großen Festen.",
+        "es": "La competición se sitúa en la roca de la Acrópolis de Atenas. La ciudad celebraba cada año grandes fiestas en honor de Atenea.",
+        "fr": "La rivalité se situe sur le rocher de l’Acropole, à Athènes. La ville célébrait Athéna chaque année par de grandes fêtes."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Athene, Store norske leksikon",
+          "url": "https://snl.no/Athene"
+        },
+        {
+          "title": "Hesiodos, Theogonin, översatt av H. G. Evelyn-White, Theoi",
+          "url": "https://www.theoi.com/Text/HesiodTheogony.html"
+        }
+      ]
+    },
+    {
+      "id": "apollon",
+      "tale": {
+        "sv": "Leto väntar barn med Zeus och måste fly undan den svartsjuka Hera. På ön Delos föder hon tvillingarna Apollon och Artemis. Apollon beger sig sedan till berget Parnassos. Där besegrar han Python med sina pilar och grundar oraklet i Delfi. Han spelar lyra och leder muserna, sångens och diktens gudinnor. Den som går emot honom straffar han med sina pilar.",
+        "en": "Leto is expecting children by Zeus and has to flee from the jealous Hera. On the island of Delos she gives birth to the twins Apollo and Artemis. Apollo then goes to Mount Parnassus. There he defeats Python with his arrows and founds the oracle at Delphi. He plays the lyre and leads the Muses, the goddesses of song and poetry. Those who oppose him he punishes with his arrows.",
+        "de": "Leto erwartet Kinder von Zeus und muss vor der eifersüchtigen Hera fliehen. Auf der Insel Delos bringt sie die Zwillinge Apollon und Artemis zur Welt. Apollon zieht dann zum Berg Parnass. Dort besiegt er Python mit seinen Pfeilen und gründet das Orakel von Delphi. Er spielt die Leier und führt die Musen an, die Göttinnen des Gesangs und der Dichtung. Wer sich ihm widersetzt, den straft er mit seinen Pfeilen.",
+        "es": "Leto espera hijos de Zeus y tiene que huir de la celosa Hera. En la isla de Delos da a luz a los gemelos Apolo y Artemisa. Después Apolo va al monte Parnaso. Allí vence a Pitón con sus flechas y funda el oráculo de Delfos. Toca la lira y guía a las musas, diosas del canto y la poesía. A quienes se le oponen los castiga con sus flechas.",
+        "fr": "Léto attend des enfants de Zeus et doit fuir la jalouse Héra. Sur l’île de Délos, elle met au monde les jumeaux Apollon et Artémis. Apollon se rend ensuite au mont Parnasse. Il y vainc Python avec ses flèches et fonde l’oracle de Delphes. Il joue de la lyre et conduit les Muses, déesses du chant et de la poésie. Ceux qui s’opposent à lui, il les punit de ses flèches."
+      },
+      "origin": {
+        "sv": "En av de homeriska hymnerna handlar om Apollon och om platsen under Parnassos.",
+        "en": "One of the Homeric Hymns is about Apollo and the place below Parnassus.",
+        "de": "Einer der homerischen Hymnen handelt von Apollon und dem Ort unterhalb des Parnass.",
+        "es": "Uno de los himnos homéricos trata de Apolo y del lugar bajo el Parnaso.",
+        "fr": "L’un des hymnes homériques parle d’Apollon et du lieu situé au pied du Parnasse."
+      },
+      "home": {
+        "sv": "Delos och Delfi var hans två stora helgedomar. Till oraklet i Delfi kom både greker och andra för att söka hjälp.",
+        "en": "Delos and Delphi were his two great sanctuaries. Both Greeks and others came to the oracle at Delphi to seek help.",
+        "de": "Delos und Delphi waren seine beiden großen Heiligtümer. Zum Orakel von Delphi kamen Griechen und andere, um Hilfe zu suchen.",
+        "es": "Delos y Delfos eran sus dos grandes santuarios. Al oráculo de Delfos acudían griegos y otros pueblos en busca de ayuda.",
+        "fr": "Délos et Delphes étaient ses deux grands sanctuaires. Des Grecs et d’autres venaient à l’oracle de Delphes chercher de l’aide."
+      },
+      "note": {
+        "sv": "Apollon har ofta kallats solgud. Enligt Store norske leksikon stämmer det inte riktigt: solen hade ingen betydelse när man dyrkade honom.",
+        "en": "Apollo has often been called a sun god. According to Store norske leksikon this is not quite right: the sun played no part in his worship.",
+        "de": "Apollon wurde oft als Sonnengott bezeichnet. Laut Store norske leksikon trifft das nicht ganz zu: Die Sonne spielte in seiner Verehrung keine Rolle.",
+        "es": "A Apolo se le ha llamado a menudo dios del sol. Según Store norske leksikon, no es del todo correcto: el sol no tenía importancia en su culto.",
+        "fr": "Apollon a souvent été appelé dieu du soleil. Selon Store norske leksikon, ce n’est pas tout à fait exact : le soleil n’avait pas d’importance dans son culte."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Apollon, Store norske leksikon",
+          "url": "https://snl.no/Apollon"
+        },
+        {
+          "title": "De homeriska hymnerna 1–3, översatta av H. G. Evelyn-White, Theoi",
+          "url": "https://www.theoi.com/Text/HomericHymns1.html"
+        }
+      ]
+    },
+    {
+      "id": "afrodite",
+      "tale": {
+        "sv": "Afrodite föds ur havets skum. Hon kommer först till ön Kythera och går sedan i land på Cypern, och gräset växer under hennes fötter. Senare får prinsen Paris välja vem som är vackrast av Hera, Athena och Afrodite. Han väljer Afrodite, och som tack hjälper hon honom att få den vackra Helena. Det blir början på kriget om Troja, där hon står på trojanernas sida.",
+        "en": "Aphrodite is born from the foam of the sea. She first comes to the island of Cythera and then goes ashore on Cyprus, and grass grows beneath her feet. Later the prince Paris has to choose who is the most beautiful of Hera, Athena and Aphrodite. He chooses Aphrodite, and in return she helps him win the beautiful Helen. That is the start of the war over Troy, where she sides with the Trojans.",
+        "de": "Aphrodite entsteht aus dem Schaum des Meeres. Sie kommt zuerst zur Insel Kythera und geht dann auf Zypern an Land, und unter ihren Füßen wächst Gras. Später soll der Prinz Paris entscheiden, wer die Schönste ist: Hera, Athene oder Aphrodite. Er wählt Aphrodite, und zum Dank hilft sie ihm, die schöne Helena zu gewinnen. Damit beginnt der Krieg um Troja, in dem sie auf der Seite der Trojaner steht.",
+        "es": "Afrodita nace de la espuma del mar. Llega primero a la isla de Citera y después desembarca en Chipre, y la hierba crece bajo sus pies. Más tarde, el príncipe Paris debe elegir a la más bella entre Hera, Atenea y Afrodita. Elige a Afrodita, y en agradecimiento ella lo ayuda a conseguir a la bella Helena. Así empieza la guerra de Troya, en la que está del lado de los troyanos.",
+        "fr": "Aphrodite naît de l’écume de la mer. Elle gagne d’abord l’île de Cythère, puis aborde à Chypre, et l’herbe pousse sous ses pas. Plus tard, le prince Pâris doit choisir la plus belle entre Héra, Athéna et Aphrodite. Il choisit Aphrodite, et en remerciement elle l’aide à obtenir la belle Hélène. C’est le début de la guerre de Troie, où elle est du côté des Troyens."
+      },
+      "origin": {
+        "sv": "Hesiodos berättar om födelsen i Theogonin. Paris val återges här efter Store norske leksikon.",
+        "en": "Hesiod tells of her birth in the Theogony. The choice of Paris is given here after Store norske leksikon.",
+        "de": "Hesiod erzählt in der Theogonie von ihrer Geburt. Die Wahl des Paris folgt hier Store norske leksikon.",
+        "es": "Hesíodo cuenta su nacimiento en la Teogonía. La elección de Paris se cuenta aquí según Store norske leksikon.",
+        "fr": "Hésiode raconte sa naissance dans la Théogonie. Le choix de Pâris est donné ici d’après Store norske leksikon."
+      },
+      "home": {
+        "sv": "Cypern och ön Kythera var troligen de äldsta platserna där hon dyrkades.",
+        "en": "Cyprus and the island of Cythera were probably the oldest places where she was worshipped.",
+        "de": "Zypern und die Insel Kythera waren vermutlich die ältesten Orte ihrer Verehrung.",
+        "es": "Chipre y la isla de Citera fueron probablemente los lugares más antiguos de su culto.",
+        "fr": "Chypre et l’île de Cythère furent probablement les plus anciens lieux de son culte."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig om hennes föräldrar. Hesiodos säger att hon föds ur skummet i havet. Andra säger att hon är dotter till Zeus och Dione.",
+        "en": "The sources differ on her parents. Hesiod says that she is born from the foam of the sea. Others say that she is the daughter of Zeus and Dione.",
+        "de": "Die Quellen sind sich über ihre Eltern nicht einig. Hesiod sagt, sie sei aus dem Schaum des Meeres entstanden. Andere sagen, sie sei die Tochter von Zeus und Dione.",
+        "es": "Las fuentes no coinciden sobre sus padres. Hesíodo dice que nace de la espuma del mar. Otros dicen que es hija de Zeus y Dione.",
+        "fr": "Les sources divergent sur ses parents. Hésiode dit qu’elle naît de l’écume de la mer. D’autres disent qu’elle est la fille de Zeus et de Dioné."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Afrodite, Store norske leksikon",
+          "url": "https://snl.no/Afrodite"
+        },
+        {
+          "title": "Hesiodos, Theogonin, översatt av H. G. Evelyn-White, Theoi",
+          "url": "https://www.theoi.com/Text/HesiodTheogony.html"
+        }
+      ]
+    }
+  ]
+}
