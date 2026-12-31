@@ -1,0 +1,259 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Fundstelle_%C3%96tzi.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "otzi-fyndplats.jpg",
+   "bytes": 5288790,
+   "sha256": "85ad7168d001ed8580ed8e4abdc7866fc287f5b4486db37ab417b8ad3fa6edfc",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fundstelle_%C3%96tzi.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Gebelein_predynastic_mummy_British_Museum_EA_32751.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "gebelein-ea32751.jpg",
+   "bytes": 2279564,
+   "sha256": "807ac5cc70dcdbb96f07d1be69b233472a7dfdbc7642790cb332ea8d9a6d8d1f",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Gebelein_predynastic_mummy_British_Museum_EA_32751.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:ChinchorroMummiesSanMiguelDeAzapa.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "chinchorro-azapa.jpg",
+   "bytes": 714151,
+   "sha256": "8a50af1bf88b6098638931da68ed96ac718ffeefb19e6f728386410013bf4a48",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/ChinchorroMummiesSanMiguelDeAzapa.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Huaca_Cao_Viejo_Mausoleum_of_Senora_de_Cao_frescos_1.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "cao-malningar.jpg",
+   "bytes": 639065,
+   "sha256": "5f37ed13a4fd146ad796ceeac724f4a30ab1c74ff24b758bd06f15b38940287a",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Huaca_Cao_Viejo_Mausoleum_of_Senora_de_Cao_frescos_1.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Huaca_Cao_Viejo_Mausoleum_of_Senora_de_Cao_ceremonial_space.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "cao-rum.jpg",
+   "bytes": 539719,
+   "sha256": "f72caa4895ccd278c4318ff8aeb15d4e87a64b4347c84035f5b28186ec6e1ed0",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Huaca_Cao_Viejo_Mausoleum_of_Senora_de_Cao_ceremonial_space.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Qilakitsoq_woman%27s_parka_sealskin_1978.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "qilakitsoq-parka.jpg",
+   "bytes": 145067,
+   "sha256": "35b52e6d7b2142f0ed964d3568f05427b12591ba3889f4bbc1598b3eb0ca033e",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Qilakitsoq_woman%27s_parka_sealskin_1978.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Mummified_Qilakitsoq_Women_%2825415797614%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "qilakitsoq-nuuk.jpg",
+   "bytes": 146760,
+   "sha256": "8064d7d2aa959b8e69afc4587395c0a7d518517e3989fbdb25d10cb8751b8c16",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mummified_Qilakitsoq_Women_%2825415797614%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Matavai_Bay_Tahiti_01.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "matavai.jpg",
+   "bytes": 554903,
+   "sha256": "1b5adf6579e899690f89a9a3d8cadb3712aad64715ec07ebf4e982919a380cb7",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Matavai_Bay_Tahiti_01.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Sydney_Parkinson_Tahitian_adult_male_in_the_dress_of_his_country.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "tahiti-parkinson.jpg",
+   "bytes": 171315,
+   "sha256": "cc91c46fc30c0a77c773f8b73b0994e80548dc8ba6886354a041295b968eb943",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sydney_Parkinson_Tahitian_adult_male_in_the_dress_of_his_country.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Self-portrait_by_Te_Pehi_Kupe.png",
+   "id": null,
+   "status": "ok",
+   "fil": "te-pehi-kupe-moko.png",
+   "bytes": 76043,
+   "sha256": "4640c92d2fa0b7a4efc9bdb5922570bb3077c1cb98b8502ac5d4b1cc4d92ea46",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Self-portrait_by_Te_Pehi_Kupe.png",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Portrait_of_Te_Pehi_Kupe_by_John_Sylvester._c._1826._National_Library_of_Australia.png",
+   "id": null,
+   "status": "ok",
+   "fil": "te-pehi-kupe-sylvester.png",
+   "bytes": 255722,
+   "sha256": "5a5e7f5860625a2c9666ebfa345fef709aa670c81ecdde8a15a999f8c86556ba",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_of_Te_Pehi_Kupe_by_John_Sylvester._c._1826._National_Library_of_Australia.png",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:R%C5%8Dri_hakuch%C5%8D_ch%C5%8Djun_LCCN2008660594.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "kuniyoshi-chojun.jpg",
+   "bytes": 253153,
+   "sha256": "d1a5a9b59f05adc62a3721260bf84600885b26edc163f786791c3c3c58715b00",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C5%8Dri_hakuch%C5%8D_ch%C5%8Djun_LCCN2008660594.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Kyumonryu_Shishin%2C_Chokanko_Chintatsu_%E4%B9%9D%E7%B4%8B%E9%BE%8D%E5%8F%B2%E9%80%B2%2C_%E8%B7%B3%E6%BE%97%E8%99%8E%E9%99%B3%E9%81%94_%28Shi_Jin_and_Chen_Da%29_%28BM_2008%2C3037.10038%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "kuniyoshi-shishin.jpg",
+   "bytes": 481455,
+   "sha256": "0259fa6641700cad0a2a2efbe7c1838ff0f5eb7d31d09d155de7cddc7122583b",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kyumonryu_Shishin%2C_Chokanko_Chintatsu_%E4%B9%9D%E7%B4%8B%E9%BE%8D%E5%8F%B2%E9%80%B2%2C_%E8%B7%B3%E6%BE%97%E8%99%8E%E9%99%B3%E9%81%94_%28Shi_Jin_and_Chen_Da%29_%28BM_2008%2C3037.10038%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Tamoto_Kenz%C5%8D_-_Ainu_Woman.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "ainu-tamoto.jpg",
+   "bytes": 77879,
+   "sha256": "988cb8ffc969decb7d503e41d159422f4fde54b3b26c1e5e5f5190862536246d",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tamoto_Kenz%C5%8D_-_Ainu_Woman.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:HirasawaByozanFemme.png",
+   "id": null,
+   "status": "ok",
+   "fil": "ainu-byozan.png",
+   "bytes": 780042,
+   "sha256": "8df1f3fef1a31c94269ea9a7d9b31224015925dd2255d5eee7588f578dbe74bf",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/HirasawaByozanFemme.png",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Pat196747.png",
+   "id": null,
+   "status": "ok",
+   "fil": "edison-196747.png",
+   "bytes": 62258,
+   "sha256": "d3305aeffe219737d6dc9405a6fec1f0120b71aa24471ec209195191160c4c92",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pat196747.png",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Poterie_chaouie_Aur%C3%A8s_Alg%C3%A9rie_%C3%A0_Wikimania_2017_Montr%C3%A9al.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "aures-keramik.jpg",
+   "bytes": 2096951,
+   "sha256": "0ee5d41474d1bce374cb1eae1953d4b2d2332390689193e1a0ae0e90e49c7c40",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Poterie_chaouie_Aur%C3%A8s_Alg%C3%A9rie_%C3%A0_Wikimania_2017_Montr%C3%A9al.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Aur%C3%A8s_Ghoufi_2.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "aures-ghoufi.jpg",
+   "bytes": 415342,
+   "sha256": "caf6b51e18a6ce62d0d030423dfcdd3024704150b86741d60997061f8a1e8f28",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Aur%C3%A8s_Ghoufi_2.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Tatoo_motif_on_the_arm_of_the_Siberian_Ice_Maiden.png",
+   "id": null,
+   "status": "ok",
+   "fil": "altaj-motiv.png",
+   "bytes": 2287163,
+   "sha256": "5c0fb1a0b9b98a3b65e4dabf12e29536955d720e2b64d2c40e893127c43c9e19",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Tatoo_motif_on_the_arm_of_the_Siberian_Ice_Maiden.png",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Siberian_Ice_Maiden_horse_harness%2C_Anokhin_Museum%2C_Gorno-Altaysk%2C_Altai_Republic%2C_Siberia%2C_Russia.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "altaj-seldon.jpg",
+   "bytes": 9201160,
+   "sha256": "d7154854bfe9d3a7a2db06058a10fb71115ca78e1817fa98e827c666b56762a6",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Siberian_Ice_Maiden_horse_harness%2C_Anokhin_Museum%2C_Gorno-Altaysk%2C_Altai_Republic%2C_Siberia%2C_Russia.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Higilaq_showing_her_tattoos_%2851648%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "higilaq.jpg",
+   "bytes": 106530,
+   "sha256": "24b7d1ee1503c039f4a8bf3f548f2b57581d3ccb81cc71d7c5ccede41dce8f7d",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Higilaq_showing_her_tattoos_%2851648%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/wiki/File:Kugluktuk_from_the_hills.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "kugluktuk.jpg",
+   "bytes": 69353,
+   "sha256": "ebbab77b611dbae4ebe762503e4faa110a3405dc796aae296cd16b37af06ecd4",
+   "hamtad_som": "original",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kugluktuk_from_the_hills.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo%7Crevisions&iiprop=url%7Cextmetadata%7Csize%7Cmime&rvprop=content&rvslots=main&titles=File%3AFundstelle%20%C3%96tzi.jpg%7CFile%3AGebelein%20predynastic%20mummy%20British%20Museum%20EA%2032751.jpg%7CFile%3AChinchorroMummiesSanMiguelDeAzapa.jpg%7CFile%3AHuaca%20Cao%20Viejo%20Mausoleum%20of%20Senora%20de%20Cao%20frescos%201.jpg%7CFile%3AHuaca%20Cao%20Viejo%20Mausoleum%20of%20Senora%20de%20Cao%20ceremonial%20space.jpg%7CFile%3AQilakitsoq%20woman%27s%20parka%20sealskin%201978.jpg%7CFile%3AMummified%20Qilakitsoq%20Women%20%2825415797614%29.jpg%7CFile%3AMatavai%20Bay%20Tahiti%2001.jpg%7CFile%3ASydney%20Parkinson%20Tahitian%20adult%20male%20in%20the%20dress%20of%20his%20country.jpg%7CFile%3ASelf-portrait%20by%20Te%20Pehi%20Kupe.png%7CFile%3APortrait%20of%20Te%20Pehi%20Kupe%20by%20John%20Sylvester.%20c.%201826.%20National%20Library%20of%20Australia.png%7CFile%3AR%C5%8Dri%20hakuch%C5%8D%20ch%C5%8Djun%20LCCN2008660594.jpg%7CFile%3AKyumonryu%20Shishin%2C%20Chokanko%20Chintatsu%20%E4%B9%9D%E7%B4%8B%E9%BE%8D%E5%8F%B2%E9%80%B2%2C%20%E8%B7%B3%E6%BE%97%E8%99%8E%E9%99%B3%E9%81%94%20%28Shi%20Jin%20and%20Chen%20Da%29%20%28BM%202008%2C3037.10038%29.jpg%7CFile%3ATamoto%20Kenz%C5%8D%20-%20Ainu%20Woman.jpg%7CFile%3AHirasawaByozanFemme.png%7CFile%3APat196747.png%7CFile%3APoterie%20chaouie%20Aur%C3%A8s%20Alg%C3%A9rie%20%C3%A0%20Wikimania%202017%20Montr%C3%A9al.jpg%7CFile%3AAur%C3%A8s%20Ghoufi%202.jpg%7CFile%3ATatoo%20motif%20on%20the%20arm%20of%20the%20Siberian%20Ice%20Maiden.png%7CFile%3ASiberian%20Ice%20Maiden%20horse%20harness%2C%20Anokhin%20Museum%2C%20Gorno-Altaysk%2C%20Altai%20Republic%2C%20Siberia%2C%20Russia.jpg%7CFile%3AHigilaq%20showing%20her%20tattoos%20%2851648%29.jpg%7CFile%3AKugluktuk%20from%20the%20hills.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "metadata.json",
+   "bytes": 86352,
+   "sha256": "bd725383447c43a73ec0ea90a6fb4e143263357d24999a19b0de8613813b5cce",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo%7Crevisions&iiprop=url%7Cextmetadata%7Csize%7Cmime&rvprop=content&rvslots=main&titles=File%3AFundstelle%20%C3%96tzi.jpg%7CFile%3AGebelein%20predynastic%20mummy%20British%20Museum%20EA%2032751.jpg%7CFile%3AChinchorroMummiesSanMiguelDeAzapa.jpg%7CFile%3AHuaca%20Cao%20Viejo%20Mausoleum%20of%20Senora%20de%20Cao%20frescos%201.jpg%7CFile%3AHuaca%20Cao%20Viejo%20Mausoleum%20of%20Senora%20de%20Cao%20ceremonial%20space.jpg%7CFile%3AQilakitsoq%20woman%27s%20parka%20sealskin%201978.jpg%7CFile%3AMummified%20Qilakitsoq%20Women%20%2825415797614%29.jpg%7CFile%3AMatavai%20Bay%20Tahiti%2001.jpg%7CFile%3ASydney%20Parkinson%20Tahitian%20adult%20male%20in%20the%20dress%20of%20his%20country.jpg%7CFile%3ASelf-portrait%20by%20Te%20Pehi%20Kupe.png%7CFile%3APortrait%20of%20Te%20Pehi%20Kupe%20by%20John%20Sylvester.%20c.%201826.%20National%20Library%20of%20Australia.png%7CFile%3AR%C5%8Dri%20hakuch%C5%8D%20ch%C5%8Djun%20LCCN2008660594.jpg%7CFile%3AKyumonryu%20Shishin%2C%20Chokanko%20Chintatsu%20%E4%B9%9D%E7%B4%8B%E9%BE%8D%E5%8F%B2%E9%80%B2%2C%20%E8%B7%B3%E6%BE%97%E8%99%8E%E9%99%B3%E9%81%94%20%28Shi%20Jin%20and%20Chen%20Da%29%20%28BM%202008%2C3037.10038%29.jpg%7CFile%3ATamoto%20Kenz%C5%8D%20-%20Ainu%20Woman.jpg%7CFile%3AHirasawaByozanFemme.png%7CFile%3APat196747.png%7CFile%3APoterie%20chaouie%20Aur%C3%A8s%20Alg%C3%A9rie%20%C3%A0%20Wikimania%202017%20Montr%C3%A9al.jpg%7CFile%3AAur%C3%A8s%20Ghoufi%202.jpg%7CFile%3ATatoo%20motif%20on%20the%20arm%20of%20the%20Siberian%20Ice%20Maiden.png%7CFile%3ASiberian%20Ice%20Maiden%20horse%20harness%2C%20Anokhin%20Museum%2C%20Gorno-Altaysk%2C%20Altai%20Republic%2C%20Siberia%2C%20Russia.jpg%7CFile%3AHigilaq%20showing%20her%20tattoos%20%2851648%29.jpg%7CFile%3AKugluktuk%20from%20the%20hills.jpg",
+   "datum": "2026-12-31"
+  }
+ ],
+ "stoppad": null
+}
