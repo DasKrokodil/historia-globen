@@ -1239,6 +1239,7 @@
   "lesson.endAnnounce": "This was the last step of the lesson. To leave the lesson: “{done}” or “{exit}”.",
   "tour.endAnnounce": "This was the last step of the tour.",
   "tour.left": "The tour is over. You are staying at the year {year}.",
+  "tour.quit": "You left the tour. You are staying at the year {year}.",
   "tour.backToYear": "Back to {year}",
   "lesson.left": "The lesson is over. You are staying at the year {year}.",
   "duk.start": "Show on the big screen",

@@ -1239,6 +1239,7 @@
   "lesson.endAnnounce": "Das war der letzte Schritt der Unterrichtsstunde. Zum Verlassen der Unterrichtsstunde: „{done}“ oder „{exit}“.",
   "tour.endAnnounce": "Das war der letzte Schritt der Tour.",
   "tour.left": "Die Tour ist zu Ende. Sie bleiben im Jahr {year}.",
+  "tour.quit": "Sie haben die Tour verlassen. Sie bleiben im Jahr {year}.",
   "tour.backToYear": "Zurück zu {year}",
   "lesson.left": "Die Unterrichtsstunde ist zu Ende. Sie bleiben im Jahr {year}.",
   "duk.start": "Auf der Leinwand zeigen",
