@@ -3835,6 +3835,8 @@ async function run(browser, vp) {
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.locator('#detail [data-scope-start]').waitFor({ state: 'visible', timeout: T.load });
         if (url.includes('prova=teman')) await tp.locator('#detail [data-close]').click(); // startrutan döljer raden Följer
+        await tp.locator('#focus-bar').waitFor({ state: 'visible', timeout: T.load });
+        await oppnaMer(tp, '#focus-next-event'); // på telefon ligger Nästa under Mer (#5280 c)
         await tp.locator('#focus-next-event').waitFor({ state: 'visible', timeout: T.load });
         await tp.waitForTimeout(1500);
       };
@@ -10063,7 +10065,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (on1280.scale !== '1.25' || on1280.stored !== '1' || on1280.year <= d1280.year * 1.1) throw new Error(`Stor text vid 1 280 px: ${JSON.stringify(on1280)}`);
       const on1920 = await open(1920, 1080, '4205f'), on400 = await open(400, 800, '4205g');
       if (on1920.cls !== 'ui-huge' || on1920.scale !== '1.5' || on1920.year <= d1920.year * 1.1) throw new Error(`Stor text vid 1 920 px: ${JSON.stringify(on1920)}`);
-      if (on400.cls || on400.scale !== '1') throw new Error(`Stor text förstorar 400 px: ${JSON.stringify(on400)}`);
+      if (on400.cls !== 'ui-big' || on400.scale !== '1.25') throw new Error(`Stor text ska förstora 400 px till 125 % (#5074): ${JSON.stringify(on400)}`);
       for (const [at, r] of [['1280', d1280], ['1920', d1920], ['400', m400], ['1280 med valet', on1280], ['1920 med valet', on1920], ['400 med valet', on400]]) if (r.hscroll) throw new Error(`${at}: horisontell scroll`);
       // Valet kan slås av igen
       await lp.setViewportSize({ width: 1280, height: 800 });
@@ -11550,7 +11552,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const paneler = [['Samtidigt', '#btn-panel', '#panel', false], ['Teman', '#btn-themes', '#theme-menu', false], ['Sök och följ', '#btn-focus', '#focus-menu', false],
         ['Turer', '#btn-tour', '#tour-menu', false], ['Lager', '#btn-layers', '#layer-menu', false], ['Hjälp', '#btn-help', '#help', true], ['Inställningar', '#btn-settings', '#settings', true]];
       const mått = [];
-      for (const [namn, knapp, yta] of paneler) {
+      for (const [namn, id, yta] of paneler) {
+        const knapp = id === '#btn-focus' ? await sokKnapp(lp) : id; // Sök ligger i toppraden när btn-focus inte syns (#5049)
         await oppnaMenyval(lp, knapp);
         if (!(await lp.locator(knapp).isVisible())) { await lp.keyboard.press('Escape'); continue; }
         await lp.click(knapp);
