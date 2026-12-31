@@ -1,0 +1,462 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Half_Portraits_of_the_Great_Sage_and_Virtuous_Men_of_Old_-_Meng_Ke_%28%E5%AD%9F%E8%BB%BB%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "mencius-hos-kung-hui-av-liang.jpg",
+   "bytes": 1835863,
+   "sha256": "843200ebf0752825ba540b0ca2ba936ae88289afcf85359bf50765f6852938f5",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Half_Portraits_of_the_Great_Sage_and_Virtuous_Men_of_Old_-_Meng_Ke_%28%E5%AD%9F%E8%BB%BB%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/d/d4/%E7%8E%84%E9%96%80%E5%8D%81%E5%AD%90%E5%9C%96_%E8%8E%8A%E5%AD%90.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "zhuangzi-drommer-om-en-fjaril.jpg",
+   "bytes": 532945,
+   "sha256": "76883908a5d2c01152f59f1517421b6970c08ded3add918e331640c48fd712e4",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/%E7%8E%84%E9%96%80%E5%8D%81%E5%AD%90%E5%9C%96_%E8%8E%8A%E5%AD%90.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/8/88/Epikouros_BM_1843.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "epikuros-kopte-tradgarden-i-aten.jpg",
+   "bytes": 7829683,
+   "sha256": "6cbc002a90a4d6904fcc7ac2a61bc8fe299d18dd664b651c818cd6b15dea84ae",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Epikouros_BM_1843.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Raja_Ravi_Varma_-_Sankaracharya.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "shankara-tolkar-upanishaderna.jpg",
+   "bytes": 34883369,
+   "sha256": "319f9d2ad325e373865978339542330beb831048375cef175e59926a898a2574",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Raja_Ravi_Varma_-_Sankaracharya.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/0/04/Alpharabius_in_Liber_Chronicarum_1493_AD.png",
+   "id": null,
+   "status": "ok",
+   "fil": "al-farabi-den-dygdiga-staden-943.png",
+   "bytes": 683321,
+   "sha256": "c0f87020573cd486f163a61f5e2d4510a6b1c470662ec80f38499e29cf90863e",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Alpharabius_in_Liber_Chronicarum_1493_AD.png",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/0/07/AverroesAndPorphyry.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "ibn-rushd-forsvarar-filosofin-1180.jpg",
+   "bytes": 1204648,
+   "sha256": "1924fff9f5c44f7575af8eaba8b98dfee42a96d87784e26d4ebb1cf956abc640",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/AverroesAndPorphyry.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/2/20/Lushan_White_Lotus_Grotto_Academy.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "zhu-xi-vita-hjortens-grotta-1180.jpg",
+   "bytes": 4025621,
+   "sha256": "7de0ebdc0f45d66a896e2edc413e92e142bd7726c9be4a76c7aa3ea082a837c8",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Lushan_White_Lotus_Grotto_Academy.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Codex_Ixtlilxochitl_-_folio_106r.png",
+   "id": null,
+   "status": "ok",
+   "fil": "nezahualcoyotl-i-texcoco.png",
+   "bytes": 23989221,
+   "sha256": "b76d65d5bebd214096299f8a91b9bc051b8bc6fbd1c681c6ef37056e8e4f43cf",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Codex_Ixtlilxochitl_-_folio_106r.png",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/7/76/Wang_Shoujen.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "wang-yangming-i-guizhou-1508.jpg",
+   "bytes": 528297,
+   "sha256": "4367d54731d3c10cb77d4462d62c0a3f3bd0a0a56862e44cc37181c6bada96ec",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Wang_Shoujen.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/1/14/Nicolo_Machiavelli%2C_Il_Principe%2C_1550%2C_title_page.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "machiavelli-skriver-fursten-1513.jpg",
+   "bytes": 1327568,
+   "sha256": "fcecc0ece3f6dca781e27b43b2a68db474645a0bed0d6e0c0fbf24342c29d314",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Nicolo_Machiavelli%2C_Il_Principe%2C_1550%2C_title_page.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/7/77/Korea-Andong-Dosan_Seowon_2993-06.JPG",
+   "id": null,
+   "status": "ok",
+   "fil": "yi-hwang-dosan-1560.jpg",
+   "bytes": 1203998,
+   "sha256": "689075ec162593ecff171febc975cc98f7d352aaebda4bf3c1c0ecf7708c4431",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Korea-Andong-Dosan_Seowon_2993-06.JPG",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/2/2c/%D9%85%D8%AF%D8%B1%D8%B3%D9%87_%D8%AE%D8%A7%D9%86_%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "mulla-sadra-de-fyra-resorna-1628.jpg",
+   "bytes": 390043,
+   "sha256": "154a1076e2ef9a401b63d0a27ad058d729d8aac5b6333a41df469d48639b17ab",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/%D9%85%D8%AF%D8%B1%D8%B3%D9%87_%D8%AE%D8%A7%D9%86_%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Ban_of_Baruch_Spinoza%2C_Amsterdam%2C_27_July_1656%2C_6_Av_5416.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "spinoza-bannlyses-i-amsterdam-1656.jpg",
+   "bytes": 405405,
+   "sha256": "8b235ac3efaeaa71b433b190c22f0b878cb43d8e5501471de0a0660e6a5db831",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Ban_of_Baruch_Spinoza%2C_Amsterdam%2C_27_July_1656%2C_6_Av_5416.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/7/72/A_Treatise_of_Human_Nature_by_David_Hume.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "hume-om-manniskans-natur-1734.jpg",
+   "bytes": 782386,
+   "sha256": "21cdbdac5aaf07f0bb510c9cac07131866b2417513fefda75450b558c5ecc942",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/A_Treatise_of_Human_Nature_by_David_Hume.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/d/db/Social_contract_rousseau_page.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "rousseau-fordoms-i-geneve-1762.jpg",
+   "bytes": 115595,
+   "sha256": "e56cca13b4b62e1824229941213ca83592eb035b72877b3392e56e878ce9a6fd",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Social_contract_rousseau_page.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/9/93/Ph%C3%A4nomenologie_des_Geistes.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "hegel-i-jena-1806.jpg",
+   "bytes": 61607,
+   "sha256": "44a0e88199831fb46ee0c1a3c4feb64b7bf33ec4df63a22a10cd7ee922a8706e",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Ph%C3%A4nomenologie_des_Geistes.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/6/66/Kierkegaard_Enten-Eller.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "kierkegaard-antingen-eller-1843.jpg",
+   "bytes": 41924,
+   "sha256": "a4d61be8cf9075bf8ce9f3619cf45e2614ae312e3604d613d2a313d5640734f6",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Kierkegaard_Enten-Eller.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jos%C3%A9_Carlos_Mari%C3%A1tegui_in_1929.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "mariategui-sju-essaer-1928.jpg",
+   "bytes": 2480726,
+   "sha256": "176c633c05e9ed18fad610111745aeb253ccf3e4e63901eba9e738d70b0dfe42",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Jos%C3%A9_Carlos_Mari%C3%A1tegui_in_1929.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Arendt_and_McCarthy_%28cropped%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "arendt-totalitarismens-ursprung-1951.jpg",
+   "bytes": 44549,
+   "sha256": "5a03f04f1ccab48cbd708d0f944c243865bad12e0b741f6e0d84f32e9290fc80",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Arendt_and_McCarthy_%28cropped%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/7/72/St_John%27s_church_tutu_%28cropped%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "ubuntu-i-sydafrikas-grundlag-1994.jpg",
+   "bytes": 471944,
+   "sha256": "3cf416bd25762dc4ed43a183df5af85497a5d7747d53292c566c494a9a51f8bc",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/St_John%27s_church_tutu_%28cropped%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/4/48/Plato%27s_Academy_mosaic_from_Pompeii.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "platons-akademi-grundas.jpg",
+   "bytes": 1154022,
+   "sha256": "2622e796fc4ba4689eee6c9ab9ee997640a43928ae3a6ecf2fcee88bbcbd8016",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Plato%27s_Academy_mosaic_from_Pompeii.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Paolo_Monti_-_Servizio_fotografico_%28Napoli%2C_1969%29_-_BEIC_6353768.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "zenon-fran-kition.jpg",
+   "bytes": 346082,
+   "sha256": "17aab8b6a9e905a417a252f662f1ff35169a126a0cbb87bce968fc1f6752bf42",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Paolo_Monti_-_Servizio_fotografico_%28Napoli%2C_1969%29_-_BEIC_6353768.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/8/80/201_Nagarjuna_Composes_the_Madhyamaka_Texts.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "nagarjuna-mulamadhyamakakarika.jpg",
+   "bytes": 1377366,
+   "sha256": "f582a5668f436b0f04c8cd637c85d429a7c81490e6375cb2097d7ee5aebc4c28",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/201_Nagarjuna_Composes_the_Madhyamaka_Texts.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Munqidh_min_al-dalal_%28last_page%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "ghazali-filosofernas-inkoherens.jpg",
+   "bytes": 1115824,
+   "sha256": "09f826bfcde44050d642de2d40da574e85e2365b782cb6aada07ee9be71c8958",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Munqidh_min_al-dalal_%28last_page%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Descartes_Discours_de_la_Methode.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "descartes-avhandling-om-metoden.jpg",
+   "bytes": 68098,
+   "sha256": "fa958a1e8f7f61dc384e4b7effba58d381c45be0da0f40bff531f565e72d7d87",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Descartes_Discours_de_la_Methode.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime&titles=File%3AHalf%20Portraits%20of%20the%20Great%20Sage%20and%20Virtuous%20Men%20of%20Old%20-%20Meng%20Ke%20%28%E5%AD%9F%E8%BB%BB%29.jpg%7CFile%3A%E7%8E%84%E9%96%80%E5%8D%81%E5%AD%90%E5%9C%96%20%E8%8E%8A%E5%AD%90.jpg%7CFile%3AEpikouros%20BM%201843.jpg%7CFile%3ARaja%20Ravi%20Varma%20-%20Sankaracharya.jpg%7CFile%3AAlpharabius%20in%20Liber%20Chronicarum%201493%20AD.png%7CFile%3AAverroesAndPorphyry.JPG%7CFile%3ALushan%20White%20Lotus%20Grotto%20Academy.JPG%7CFile%3ACodex%20Ixtlilxochitl%20-%20folio%20106r.png%7CFile%3AWang%20Shoujen.jpg%7CFile%3ANicolo%20Machiavelli%2C%20Il%20Principe%2C%201550%2C%20title%20page.jpg%7CFile%3AKorea-Andong-Dosan%20Seowon%202993-06.JPG%7CFile%3A%D9%85%D8%AF%D8%B1%D8%B3%D9%87%20%D8%AE%D8%A7%D9%86%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2.jpg%7CFile%3ABan%20of%20Baruch%20Spinoza%2C%20Amsterdam%2C%2027%20July%201656%2C%206%20Av%205416.jpg%7CFile%3AA%20Treatise%20of%20Human%20Nature%20by%20David%20Hume.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "meta-1.json",
+   "bytes": 44505,
+   "sha256": "c3069d9b63b8dac2afe100667d9d440f6d43c65a55b5b715afc5ccf836ad8bdb",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime&titles=File%3AHalf%20Portraits%20of%20the%20Great%20Sage%20and%20Virtuous%20Men%20of%20Old%20-%20Meng%20Ke%20%28%E5%AD%9F%E8%BB%BB%29.jpg%7CFile%3A%E7%8E%84%E9%96%80%E5%8D%81%E5%AD%90%E5%9C%96%20%E8%8E%8A%E5%AD%90.jpg%7CFile%3AEpikouros%20BM%201843.jpg%7CFile%3ARaja%20Ravi%20Varma%20-%20Sankaracharya.jpg%7CFile%3AAlpharabius%20in%20Liber%20Chronicarum%201493%20AD.png%7CFile%3AAverroesAndPorphyry.JPG%7CFile%3ALushan%20White%20Lotus%20Grotto%20Academy.JPG%7CFile%3ACodex%20Ixtlilxochitl%20-%20folio%20106r.png%7CFile%3AWang%20Shoujen.jpg%7CFile%3ANicolo%20Machiavelli%2C%20Il%20Principe%2C%201550%2C%20title%20page.jpg%7CFile%3AKorea-Andong-Dosan%20Seowon%202993-06.JPG%7CFile%3A%D9%85%D8%AF%D8%B1%D8%B3%D9%87%20%D8%AE%D8%A7%D9%86%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2.jpg%7CFile%3ABan%20of%20Baruch%20Spinoza%2C%20Amsterdam%2C%2027%20July%201656%2C%206%20Av%205416.jpg%7CFile%3AA%20Treatise%20of%20Human%20Nature%20by%20David%20Hume.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime&titles=File%3ASocial%20contract%20rousseau%20page.jpg%7CFile%3APh%C3%A4nomenologie%20des%20Geistes.jpg%7CFile%3AKierkegaard%20Enten-Eller.jpg%7CFile%3AJos%C3%A9%20Carlos%20Mari%C3%A1tegui%20in%201929.jpg%7CFile%3AArendt%20and%20McCarthy%20%28cropped%29.jpg%7CFile%3ASt%20John%27s%20church%20tutu%20%28cropped%29.jpg%7CFile%3APlato%27s%20Academy%20mosaic%20from%20Pompeii.jpg%7CFile%3APaolo%20Monti%20-%20Servizio%20fotografico%20%28Napoli%2C%201969%29%20-%20BEIC%206353768.jpg%7CFile%3A201%20Nagarjuna%20Composes%20the%20Madhyamaka%20Texts.jpg%7CFile%3AMunqidh%20min%20al-dalal%20%28last%20page%29.jpg%7CFile%3ADescartes%20Discours%20de%20la%20Methode.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "meta-2.json",
+   "bytes": 31970,
+   "sha256": "f06c3741bad3cefb85f8f065e7e857e750fb5ea626661464edec177b4fdbd61a",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime&titles=File%3ASocial%20contract%20rousseau%20page.jpg%7CFile%3APh%C3%A4nomenologie%20des%20Geistes.jpg%7CFile%3AKierkegaard%20Enten-Eller.jpg%7CFile%3AJos%C3%A9%20Carlos%20Mari%C3%A1tegui%20in%201929.jpg%7CFile%3AArendt%20and%20McCarthy%20%28cropped%29.jpg%7CFile%3ASt%20John%27s%20church%20tutu%20%28cropped%29.jpg%7CFile%3APlato%27s%20Academy%20mosaic%20from%20Pompeii.jpg%7CFile%3APaolo%20Monti%20-%20Servizio%20fotografico%20%28Napoli%2C%201969%29%20-%20BEIC%206353768.jpg%7CFile%3A201%20Nagarjuna%20Composes%20the%20Madhyamaka%20Texts.jpg%7CFile%3AMunqidh%20min%20al-dalal%20%28last%20page%29.jpg%7CFile%3ADescartes%20Discours%20de%20la%20Methode.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Simone%20de%20Beauvoir%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ok",
+   "fil": "sok-beauvoir.json",
+   "bytes": 35973,
+   "sha256": "3d80188906398b539abf61f5320b42fa1d8767f7a5dd8b46d31fc34421be4110",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Simone%20de%20Beauvoir%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Hannah%20Arendt%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Discours%20de%20la%20m%C3%A9thode%201637%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Augustine%20Confessiones%20manuscript%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Upanishad%20manuscript%20palm%20leaf%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ok",
+   "fil": "sok-upanishad.json",
+   "bytes": 64055,
+   "sha256": "d1d52051321456e6c1903e5eb189ec2856b76285749289465d7b56d3224b6af3",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Upanishad%20manuscript%20palm%20leaf%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Mawangdui%20Laozi%20silk%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ok",
+   "fil": "sok-laozi-1.json",
+   "bytes": 20,
+   "sha256": "ada2a601f24c7f102c6432340d6adca256996c391606174b387338725fe7cf7d",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Mawangdui%20Laozi%20silk%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Guodian%20bamboo%20slips%20Laozi%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Contrat%20social%201762%20title%20page%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Kitaro%20Nishida%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Paulo%20Freire%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Anton%20Wilhelm%20Amo%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Constitution%20South%20Africa%201994%20Mandela%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ok",
+   "fil": "sok-ubuntu.json",
+   "bytes": 20,
+   "sha256": "ada2a601f24c7f102c6432340d6adca256996c391606174b387338725fe7cf7d",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Constitution%20South%20Africa%201994%20Mandela%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Respuesta%20Sor%20Filotea%20Juana%20In%C3%A9s%20de%20la%20Cruz%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ok",
+   "fil": "sok-sor-juana.json",
+   "bytes": 8467,
+   "sha256": "f9ed17ff0e56bb9967bfbe4c8da233783516bddb80438cf43cad4ddd9069dc46",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Respuesta%20Sor%20Filotea%20Juana%20In%C3%A9s%20de%20la%20Cruz%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=University%20of%20Nairobi%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ok",
+   "fil": "sok-oruka.json",
+   "bytes": 34184,
+   "sha256": "4894bf94b764e0230d60c944b1ed37a9d80c40be745ddd0eb9bbd84430bf2847",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=University%20of%20Nairobi%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Hatata%20Zera%20Yacob%20manuscript%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Nyaya%20Sanskrit%20manuscript%20Mithila%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Heo%20Jun%20OR%20Im%20Yunjidang%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ok",
+   "fil": "sok-im-yunjidang.json",
+   "bytes": 20,
+   "sha256": "ada2a601f24c7f102c6432340d6adca256996c391606174b387338725fe7cf7d",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Heo%20Jun%20OR%20Im%20Yunjidang%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Vivekananda%20Chicago%201893%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ok",
+   "fil": "sok-vivekananda.json",
+   "bytes": 34172,
+   "sha256": "357c2ba92836d2792ffe976f241e07f25d3baa3666f5e19c4d255367a79396dc",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Vivekananda%20Chicago%201893%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Wampum%20belt%20Hiawatha%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ok",
+   "fil": "sok-haudenosaunee.json",
+   "bytes": 51623,
+   "sha256": "150c945271ce12610bdfa672dd2114068f76964b433a7603e1b5e765e877888b",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Wampum%20belt%20Hiawatha%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "datum": "2026-12-31"
+  }
+ ],
+ "stoppad": null
+}

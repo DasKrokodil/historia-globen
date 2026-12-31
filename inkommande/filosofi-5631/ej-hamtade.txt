@@ -1,0 +1,11 @@
+# Ej hämtade av tools/hamta_lokalt.py 2026-12-31; kör igen med --lista
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Hannah%20Arendt%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Discours%20de%20la%20m%C3%A9thode%201637%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Augustine%20Confessiones%20manuscript%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Guodian%20bamboo%20slips%20Laozi%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Contrat%20social%201762%20title%20page%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Kitaro%20Nishida%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Paulo%20Freire%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Anton%20Wilhelm%20Amo%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Hatata%20Zera%20Yacob%20manuscript%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Nyaya%20Sanskrit%20manuscript%20Mithila%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
