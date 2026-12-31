@@ -4289,6 +4289,7 @@
         "wp-changchun-town",
         "wp-change-4",
         "wp-change-5",
+        "wp-change-goddess",
         "wp-changes-in-course-yellow-river",
         "wp-changsha",
         "wp-changu-narayan-temple",
@@ -4364,6 +4365,8 @@
         "wp-chinchorro-culture",
         "wp-chinchorro-mummies",
         "wp-chinese-farm",
+        "wp-chinese-folk-religion",
+        "wp-chinese-mythology",
         "wp-chinese-treasure-ship",
         "wp-chinkiang-1842",
         "wp-chipko-movement",
@@ -4434,6 +4437,7 @@
         "wp-clear-script",
         "wp-cleisthenes",
         "wp-cleopatra",
+        "wp-clep",
         "wp-clermont-state-historic-site",
         "wp-cliff-palace",
         "wp-climate-of-ancient-rome",
@@ -5239,6 +5243,7 @@
         "wp-feijoada",
         "wp-feijoada-brazil",
         "wp-fela-kuti",
+        "wp-fengsu-tongyi",
         "wp-fermilab",
         "wp-fertile-crescent",
         "wp-fespaco",
@@ -5544,6 +5549,7 @@
         "wp-funj-sultanate",
         "wp-fuorigrotta",
         "wp-fur-elise",
+        "wp-fuxi",
         "wp-gabarnmung",
         "wp-gabo-reform",
         "wp-gabon",
@@ -5761,6 +5767,7 @@
         "wp-great-fire-of-london",
         "wp-great-fire-of-meireki",
         "wp-great-fire-of-turku",
+        "wp-great-flood-china",
         "wp-great-frost-of-1709",
         "wp-great-gobi-b",
         "wp-great-green-wall",
@@ -6292,6 +6299,7 @@
         "wp-hospital-san-nicolas-de-bari",
         "wp-hotak-dynasty",
         "wp-hotel-metropole-brussels",
+        "wp-hou-yi",
         "wp-hougoumont",
         "wp-house-of-wisdom",
         "wp-house-of-wonders",
@@ -6301,6 +6309,8 @@
         "wp-hsipaw",
         "wp-huaca-prieta",
         "wp-huaca-rajada",
+        "wp-huadu",
+        "wp-huainanzi",
         "wp-huamanga-province",
         "wp-huanchaco",
         "wp-huang-daopo",
@@ -6548,6 +6558,7 @@
         "wp-jackie-robinson",
         "wp-jacobus-capitein",
         "wp-jacques-balmat",
+        "wp-jade-emperor",
         "wp-jagadish-chandra-bose",
         "wp-jagiellonian-university",
         "wp-jaguar-warrior",
@@ -7328,6 +7339,7 @@
         "wp-lonesome-george",
         "wp-longcheng-district",
         "wp-longcheng-mongolia",
+        "wp-longmen-mythology",
         "wp-loolecondera",
         "wp-lopburi",
         "wp-lord-howe-island-stick-insect",
@@ -7603,6 +7615,7 @@
         "wp-maykop-culture",
         "wp-mayon",
         "wp-mayor-island-tuhua",
+        "wp-mazu",
         "wp-mbabane",
         "wp-mbandaka",
         "wp-mbanza-kongo",
@@ -7624,6 +7637,7 @@
         "wp-meiji-restoration",
         "wp-meiji-shrine",
         "wp-meir",
+        "wp-meizhou-island",
         "wp-mekatilili-wa-menza",
         "wp-meknes",
         "wp-melbourne",
@@ -7668,6 +7682,7 @@
         "wp-michif-language",
         "wp-mick-leahy-explorer",
         "wp-mictlantecuhtli",
+        "wp-mid-autumn-festival",
         "wp-middle-awash",
         "wp-middle-kingdom-egypt",
         "wp-middle-kingdom-of-egypt",
@@ -7794,6 +7809,7 @@
         "wp-mount-lamington",
         "wp-mount-lao",
         "wp-mount-logan",
+        "wp-mount-longmen",
         "wp-mount-luofu",
         "wp-mount-mazama",
         "wp-mount-meager-massif",
@@ -8144,6 +8160,7 @@
         "wp-nusa-laut",
         "wp-nuuanu",
         "wp-nuuk",
+        "wp-nuwa",
         "wp-nyatapola-temple",
         "wp-nz-centennial-exhibition",
         "wp-nz-constitution-act-1852",
@@ -8362,6 +8379,7 @@
         "wp-panchala",
         "wp-pandua-malda",
         "wp-pandya-dynasty",
+        "wp-pangu",
         "wp-panguna",
         "wp-panguna-mine",
         "wp-panini",
@@ -9250,6 +9268,7 @@
         "wp-shong-lue-yang",
         "wp-shore-temple",
         "wp-short-course-cpsu",
+        "wp-shouchun",
         "wp-shrewsbury",
         "wp-shrine-of-the-bab",
         "wp-shu-han",
@@ -9605,6 +9624,7 @@
         "wp-sumerian-language",
         "wp-sumo",
         "wp-sun-dance",
+        "wp-sun-wukong",
         "wp-suncheon-bay",
         "wp-sunda-kingdom",
         "wp-sundaland",
@@ -10667,6 +10687,7 @@
         "wp-wadi-al-jarf",
         "wp-wadi-es-sebua",
         "wp-wagram",
+        "wp-wahuang-palace",
         "wp-waimea-kauai",
         "wp-waipoua-forest",
         "wp-wairau-bar",
@@ -10827,6 +10848,7 @@
         "wp-wright-flyer",
         "wp-wright-patterson-afb",
         "wp-wu-experiment",
+        "wp-wu-family-shrines",
         "wp-wu-state",
         "wp-wu-zetian",
         "wp-wuchang-uprising",
@@ -10911,6 +10933,7 @@
         "wp-youngest-toba-eruption",
         "wp-youth-pledge",
         "wp-ysee",
+        "wp-yu-the-great",
         "wp-yuan-dynasty",
         "wp-yue-state",
         "wp-yuelu-academy",
@@ -10920,6 +10943,7 @@
         "wp-yungay",
         "wp-yunnan",
         "wp-yurok-language",
+        "wp-yutu-rover",
         "wp-zabdiel-boylston",
         "wp-zabid",
         "wp-zacatecas-1914",
@@ -10952,6 +10976,9 @@
         "wp-zh-chunwang",
         "wp-zh-dazhangjia",
         "wp-zh-shuishenmiao-bihua",
+        "wp-zh-wahuang",
+        "wp-zh-wu-shrines",
+        "wp-zh-yu-mausoleum",
         "wp-zhang-heng",
         "wp-zhang-qian",
         "wp-zhangye",
@@ -15999,11 +16026,17 @@
         "ws-es-morelos-sentimientos",
         "ws-es-respuesta-sor-filotea",
         "ws-fr-de-gouges-1791",
+        "ws-huainanzi-benjing",
+        "ws-huainanzi-lanming",
         "ws-ja-oku-no-hosomichi",
         "ws-la-de-revolutionibus-1",
         "ws-la-magna-carta-bemont",
         "ws-no-et-dukkehjem-3",
+        "ws-shanhaijing-hainei",
+        "ws-shanhaijing-xishan",
+        "ws-shiji-2",
         "ws-te-tiriti-o-waitangi",
+        "ws-yiwen-leiju-1",
         "ws-zh-daodejing-wangbi",
         "ws-zh-guxiang",
         "ws-zh-lunyu-weizheng"
@@ -16642,6 +16675,13 @@
       ]
     },
     {
+      "license": "© China Daily (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "chinadaily-pangu-2017",
+        "chinadaily-yu-2025"
+      ]
+    },
+    {
       "license": "© Choctaw Nation of Oklahoma (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "choctaw-nation-iti-fabvssa-stickball"
@@ -16721,7 +16761,8 @@
     {
       "license": "© Encyclopedia.com (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "encyclopedia-com-couscous"
+        "encyclopedia-com-couscous",
+        "encyclopedia-liu-an"
       ]
     },
     {
@@ -16790,6 +16831,12 @@
       "license": "© Gobierno de Canarias (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "gobierno-canarias-montevideo-300"
+      ]
+    },
+    {
+      "license": "© Google Arts & Culture (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "google-arts-mawangdui-banner"
       ]
     },
     {
@@ -17196,6 +17243,12 @@
       "license": "© Pacific Worlds (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "pacificworlds-haena"
+      ]
+    },
+    {
+      "license": "© People’s Daily Online (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "peoples-daily-mid-autumn-2022"
       ]
     },
     {
@@ -17635,6 +17688,12 @@
       ]
     },
     {
+      "license": "© TravelChinaGuide (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "travelchinaguide-wahuang"
+      ]
+    },
+    {
       "license": "© UNAM, alla rättigheter förbehållna (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "makaran-paraguay-nacionalismo"
@@ -17697,6 +17756,7 @@
         "unesco-ich-taziye",
         "unesco-karlskrona",
         "unesco-lanse-aux-meadows",
+        "unesco-mazu",
         "unesco-sodra-oland",
         "unesco-whc-19",
         "unesco-whc-decision-konso"

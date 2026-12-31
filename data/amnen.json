@@ -156,6 +156,17 @@
           "id": "andinsk",
           "namn": { "sv": "Andinsk mytologi (inka)", "en": "Andean mythology (Inca)", "de": "Andine Mythologie (Inka)", "es": "Mitología andina (inca)", "fr": "Mythologie andine (inca)" },
           "tur": "viracocha-manco-capac-och-pachamama"
+        },
+        {
+          "id": "kinesisk",
+          "namn": {
+            "sv": "Kinesisk mytologi",
+            "en": "Chinese mythology",
+            "de": "Chinesische Mythologie",
+            "es": "Mitología china",
+            "fr": "Mythologie chinoise"
+          },
+          "tur": "nuwa-yu-och-chang-e"
         }
       ]
     },
