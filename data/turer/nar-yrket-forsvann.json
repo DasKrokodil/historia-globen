@@ -160,11 +160,11 @@
         "fr": "Les allumeurs de réverbères de Stockholm, 1853"
       },
       "text": {
-        "sv": "Gaslyktan är det nya ljuset, och den behöver människor. En lykttändare går från lykta till lykta med en hake på en stång. 1881 provas elektriska gatlampor på samma plats. Sextio år senare släcks stadens sista gasljus.",
-        "en": "The gas lamp is the new light, and it needs people. A lamplighter walks from lamp to lamp with a hook on a pole. In 1881 electric street lamps are tried in the same place. Sixty years later the city’s last gas light goes out.",
-        "de": "Die Gaslaterne ist das neue Licht, und sie braucht Menschen. Ein Laternenanzünder geht mit einem Haken an einer Stange von Laterne zu Laterne. 1881 werden am selben Ort elektrische Straßenlampen erprobt. Sechzig Jahre später erlischt das letzte Gaslicht der Stadt.",
-        "es": "La farola de gas es la nueva luz, y necesita personas. Un farolero va de farola en farola con un gancho en una pértiga. En 1881 se prueban farolas eléctricas en el mismo lugar. Sesenta años después se apaga la última luz de gas de la ciudad.",
-        "fr": "Le réverbère à gaz est la nouvelle lumière, et il a besoin de bras. Un allumeur va de réverbère en réverbère avec un crochet au bout d’une perche. En 1881, on essaie des lampes électriques au même endroit. Soixante ans plus tard, la dernière lumière au gaz de la ville s’éteint."
+        "sv": "Gaslyktan är det nya ljuset, och den behöver människor. En lykttändare går från lykta till lykta med en hake på en stång. 1881 provas elektriska gatlampor på samma plats. Enligt en källa släcks stadens sista gasljus sextio år senare.",
+        "en": "The gas lamp is the new light, and it needs people. A lamplighter walks from lamp to lamp with a hook on a pole. In 1881 electric street lamps are tried in the same place. According to one source, the city’s last gas light goes out sixty years later.",
+        "de": "Die Gaslaterne ist das neue Licht, und sie braucht Menschen. Ein Laternenanzünder geht mit einem Haken an einer Stange von Laterne zu Laterne. 1881 werden am selben Ort elektrische Straßenlampen erprobt. Laut einer Quelle erlischt das letzte Gaslicht der Stadt sechzig Jahre später.",
+        "es": "La farola de gas es la nueva luz, y necesita personas. Un farolero va de farola en farola con un gancho en una pértiga. En 1881 se prueban farolas eléctricas en el mismo lugar. Según una fuente, la última luz de gas de la ciudad se apaga sesenta años después.",
+        "fr": "Le réverbère à gaz est la nouvelle lumière, et il a besoin de bras. Un allumeur va de réverbère en réverbère avec un crochet au bout d’une perche. En 1881, on essaie des lampes électriques au même endroit. Selon une source, la dernière lumière au gaz de la ville s’éteint soixante ans plus tard."
       },
       "layers": [
         "events"
