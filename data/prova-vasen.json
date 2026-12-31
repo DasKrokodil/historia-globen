@@ -1267,6 +1267,55 @@
           "url": "https://en.wikipedia.org/wiki/Borobudur"
         }
       ]
+    },
+    {
+      "id": "maorisk",
+      "beings": [],
+      "text": {
+        "sv": "Maoriernas berättelser är släkthistoria: gudar, natur och människor hör ihop i samma släktled. I en version ligger himlen, Ranginui, och jorden, Papatūānuku, tätt omfamnade, tills barnen skiljer dem åt.\n\nBarnen är gudar, atua. Tāne är skogens och fåglarnas fader, Tangaroa havets och Tāwhirimātea vindarnas. Rongo råder över odlad mat, Haumia-tiketike över vild. Tūmatauenga är krigets gud och människornas förfader. Rūaumoko är inte född än, och när han rör sig bävar jorden.\n\nMāui är listig och den yngste av bröderna. Han fångar solen, drar upp Nordön ur havet och hämtar elden från Mahuika. Till sist försöker han besegra döden, Hine-nui-te-pō, men misslyckas. Därför dör människor. Andra berättelser handlar om förfäder: prästen Ngātoro-i-rangi, som ber om eld på berget Tongariro, och Hinemoa, som simmar över en sjö till sin älskade.",
+        "en": "The stories of the Māori are family history: gods, nature and people belong to the same line of descent. In one version the sky, Ranginui, and the earth, Papatūānuku, lie in a close embrace until their children part them.\n\nThe children are gods, atua. Tāne is the father of the forest and the birds, Tangaroa of the sea and Tāwhirimātea of the winds. Rongo rules over cultivated food, Haumia-tiketike over wild food. Tūmatauenga is the god of war and the ancestor of humans. Rūaumoko is not yet born, and when he moves the earth quakes.\n\nMāui is cunning and the youngest of his brothers. He snares the sun, hauls the North Island out of the sea and fetches fire from Mahuika. At last he tries to defeat death, Hine-nui-te-pō, but fails. That is why people die. Other stories tell of ancestors: the priest Ngātoro-i-rangi, who asks for fire on Mount Tongariro, and Hinemoa, who swims across a lake to her beloved.",
+        "de": "Die Erzählungen der Māori sind Familiengeschichte: Götter, Natur und Menschen gehören zur selben Abstammungslinie. In einer Fassung liegen der Himmel, Ranginui, und die Erde, Papatūānuku, eng umschlungen, bis die Kinder sie trennen.\n\nDie Kinder sind Götter, atua. Tāne ist der Vater des Waldes und der Vögel, Tangaroa der des Meeres und Tāwhirimātea der der Winde. Rongo herrscht über angebaute Nahrung, Haumia-tiketike über wilde. Tūmatauenga ist der Gott des Krieges und der Vorfahr der Menschen. Rūaumoko ist noch nicht geboren, und wenn er sich bewegt, bebt die Erde.\n\nMāui ist listig und der jüngste der Brüder. Er fängt die Sonne, zieht die Nordinsel aus dem Meer und holt das Feuer von Mahuika. Zuletzt versucht er, den Tod, Hine-nui-te-pō, zu besiegen, doch es misslingt. Deshalb sterben die Menschen. Andere Erzählungen handeln von Vorfahren: vom Priester Ngātoro-i-rangi, der auf dem Berg Tongariro um Feuer bittet, und von Hinemoa, die über einen See zu ihrem Geliebten schwimmt.",
+        "es": "Los relatos maoríes son historia familiar: dioses, naturaleza y seres humanos pertenecen a un mismo linaje. En una versión, el cielo, Ranginui, y la tierra, Papatūānuku, yacen estrechamente abrazados hasta que sus hijos los separan.\n\nLos hijos son dioses, atua. Tāne es el padre del bosque y de las aves; Tangaroa, el del mar, y Tāwhirimātea, el de los vientos. Rongo rige los alimentos cultivados y Haumia-tiketike, los silvestres. Tūmatauenga es el dios de la guerra y el antepasado de los seres humanos. Rūaumoko aún no ha nacido, y cuando se mueve tiembla la tierra.\n\nMāui es astuto y el menor de los hermanos. Atrapa el sol, saca del mar la Isla Norte y trae el fuego de Mahuika. Por último intenta vencer a la muerte, Hine-nui-te-pō, pero fracasa. Por eso mueren las personas. Otros relatos hablan de antepasados: el sacerdote Ngātoro-i-rangi, que pide fuego en el monte Tongariro, e Hinemoa, que cruza un lago a nado hasta su amado.",
+        "fr": "Les récits des Maoris sont une histoire de famille : dieux, nature et humains appartiennent à une même lignée. Dans une version, le ciel, Ranginui, et la terre, Papatūānuku, sont étroitement enlacés jusqu’à ce que leurs enfants les séparent.\n\nLes enfants sont des dieux, atua. Tāne est le père de la forêt et des oiseaux, Tangaroa celui de la mer et Tāwhirimātea celui des vents. Rongo règne sur les plantes cultivées, Haumia-tiketike sur les aliments sauvages. Tūmatauenga est le dieu de la guerre et l’ancêtre des humains. Rūaumoko n’est pas encore né, et quand il bouge, la terre tremble.\n\nMāui est rusé, et le plus jeune de ses frères. Il capture le soleil, tire l’île du Nord de la mer et rapporte le feu de Mahuika. Enfin, il tente de vaincre la mort, Hine-nui-te-pō, mais il échoue. C’est pourquoi les humains meurent. D’autres récits parlent d’ancêtres : le prêtre Ngātoro-i-rangi, qui demande du feu sur le mont Tongariro, et Hinemoa, qui traverse un lac à la nage pour rejoindre son aimé."
+      },
+      "known": {
+        "sv": "Berättelserna är tradition, inte belagda händelser. De fördes vidare muntligt och skrevs ned från 1840-talet, till stor del av maorier själva. Varje folk, iwi, har sina versioner, och ingen av dem är den enda rätta. Kristendomen är i dag maoriernas största religion, men många delar av den äldre traditionen lever. Därför visas inga figurer här. Matariki, det nya året, är helgdag i Nya Zeeland sedan 2022. Turen Rangi, Māui och Hinemoa följer några av berättelserna. Läs mer i källorna här under.",
+        "en": "The stories are tradition, not documented events. They were passed on orally and written down from the 1840s, largely by Māori themselves. Each people, iwi, has its versions, and none of them is the only correct one. Christianity is the largest religion among Māori today, but many elements of the older tradition live on. That is why no figures are shown here. Matariki, the new year, has been a public holiday in New Zealand since 2022. The tour Rangi, Māui and Hinemoa follows some of the stories. Read more in the sources below.",
+        "de": "Die Erzählungen sind Tradition, keine belegten Ereignisse. Sie wurden mündlich weitergegeben und ab den 1840er-Jahren aufgeschrieben, größtenteils von Māori selbst. Jedes Volk, jeder Iwi, hat seine Fassungen, und keine davon ist die einzig richtige. Das Christentum ist heute die größte Religion der Māori, doch vieles aus der älteren Tradition lebt weiter. Deshalb zeigen wir hier keine Figuren. Matariki, das neue Jahr, ist in Neuseeland seit 2022 Feiertag. Die Tour Rangi, Māui und Hinemoa folgt einigen der Erzählungen. Mehr dazu lesen Sie in den Quellen unten.",
+        "es": "Los relatos son tradición, no hechos documentados. Se transmitían oralmente y se pusieron por escrito a partir de la década de 1840, en gran parte por los propios maoríes. Cada pueblo, iwi, tiene sus versiones, y ninguna es la única correcta. El cristianismo es hoy la mayor religión de los maoríes, pero muchos elementos de la tradición antigua siguen vivos. Por eso aquí no se muestran figuras. Matariki, el año nuevo, es día festivo en Nueva Zelanda desde 2022. El recorrido Rangi, Māui e Hinemoa sigue algunos de los relatos. Puede leer más en las fuentes de abajo.",
+        "fr": "Les récits relèvent de la tradition, pas d’événements attestés. Transmis oralement, ils ont été écrits à partir des années 1840, en grande partie par des Maoris eux-mêmes. Chaque peuple, iwi, a ses versions, et aucune n’est la seule juste. Le christianisme est aujourd’hui la première religion des Maoris, mais bien des éléments de l’ancienne tradition vivent encore. C’est pourquoi aucune figure n’est montrée ici. Matariki, la nouvelle année, est un jour férié en Nouvelle-Zélande depuis 2022. La visite Rangi, Māui et Hinemoa suit quelques-uns des récits. Pour en savoir plus, consultez les sources ci-dessous."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Māori mythology – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/M%C4%81ori_mythology"
+        },
+        {
+          "title": "Rangi and Papa – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rangi_and_Papa"
+        },
+        {
+          "title": "George Grey: Polynesian Mythology (Standard Ebooks)",
+          "url": "https://standardebooks.org/ebooks/george-grey/polynesian-mythology"
+        },
+        {
+          "title": "Polynesian Mythology (book) – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Polynesian_Mythology_(book)"
+        },
+        {
+          "title": "Te Rangikāheke – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Te_Rangik%C4%81heke"
+        },
+        {
+          "title": "Religion of Māori people – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/M%C4%81ori_religion"
+        },
+        {
+          "title": "Matariki – Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Matariki"
+        }
+      ]
     }
   ],
   "beings": [
