@@ -753,7 +753,7 @@ function placeCapitalHtml(list) {
 }
 
 /** Krigarfigurerna (js/figurer.js, KRIGARE): en typ, inte en verklig person (#4695). */
-const KRIGARTYPER = new Set(['viking', 'legionary', 'samurai', 'mamluk', 'jaguar-warrior', 'zulu-warrior', 'gurkha', 'janissary']);
+const KRIGARTYPER = new Set(['viking', 'legionary', 'samurai', 'mamluk', 'jaguar-warrior', 'zulu-warrior', 'gurkha', 'janissary', 'flemish-militiaman']);
 /** Vad figuren på klotet är, i kortet (#5554): visas bara på telefon i nya sidan, där raden under årtalet är borta (css, .detail-figur-not).
  *  Utan egen bild säger figurbildens text redan att det är en illustration; porträtt är riktiga bilder. */
 function figurNot(e) {
