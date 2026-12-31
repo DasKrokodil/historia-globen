@@ -214,6 +214,11 @@
           "id": "inuitisk",
           "namn": { "sv": "Inuitisk mytologi", "en": "Inuit mythology", "de": "Mythologie der Inuit", "es": "Mitología inuit", "fr": "Mythologie inuite" },
           "tur": "sedna-nerrivik-och-manens-man"
+        },
+        {
+          "id": "nordamerika",
+          "namn": {"sv": "Berättelser från Nordamerikas urfolk", "en": "Stories of Indigenous peoples of North America", "de": "Erzählungen indigener Völker Nordamerikas", "es": "Relatos de pueblos indígenas de Norteamérica", "fr": "Récits de peuples autochtones d’Amérique du Nord"},
+          "tur": "de-heliga-bergen-vattenspindeln-och-korpen"
         }
       ]
     },
