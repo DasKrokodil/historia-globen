@@ -1,0 +1,509 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "nar-yrket-forsvann",
+  "group": "tid",
+  "title": {
+    "sv": "När yrket försvann",
+    "en": "When the job disappeared",
+    "de": "Als der Beruf verschwand",
+    "es": "Cuando el oficio desapareció",
+    "fr": "Quand le métier disparut"
+  },
+  "summary": {
+    "sv": "Skrivare, väckare, telefonister och rickshawdragare: yrken som en maskin, en lag eller en fabriksägare förändrade eller gjorde slut på, och vad som hände med människorna, 1492–2025.",
+    "en": "Scribes, knocker-ups, telephone operators and rickshaw pullers: jobs changed or ended by a machine, a law or a factory owner, and what happened to the people, 1492–2025.",
+    "de": "Schreiber, menschliche Wecker, Telefonistinnen und Rikschazieher: Berufe, die eine Maschine, ein Gesetz oder ein Fabrikbesitzer veränderte oder beendete, und was aus den Menschen wurde, 1492–2025.",
+    "es": "Copistas, despertadores humanos, telefonistas y quienes tiraban de rickshaws: oficios que una máquina, una ley o un dueño de fábrica cambió o hizo desaparecer, y qué fue de las personas, 1492–2025.",
+    "fr": "Copistes, réveilleurs, téléphonistes et tireurs de pousse-pousse : des métiers qu’une machine, une loi ou un patron transforma ou fit disparaître, et ce que devinrent les gens, 1492–2025."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "När USA:s telefonväxlar automatiserades drabbades de som redan var telefonister: tio år senare hade fler av dem sämre betalda yrken eller inget arbete. Unga kvinnor efter dem fick arbete i samma utsträckning som förut.",
+        "en": "When US telephone exchanges were automated, those who were already operators were hit: ten years later more of them had lower-paying jobs or no work. Young women after them found work to the same extent as before.",
+        "de": "Als die Telefonvermittlung in den USA automatisiert wurde, traf es die, die schon Telefonistinnen waren: Zehn Jahre später hatten mehr von ihnen schlechter bezahlte Berufe oder keine Arbeit. Junge Frauen nach ihnen fanden in gleichem Maße Arbeit wie zuvor.",
+        "es": "Cuando se automatizaron las centrales telefónicas de Estados Unidos, el golpe fue para quienes ya eran telefonistas: diez años después, más de ellas tenían empleos peor pagados o ninguno. Las jóvenes que llegaron después encontraron trabajo en la misma medida que antes.",
+        "fr": "Quand les centraux téléphoniques américains furent automatisés, celles qui étaient déjà téléphonistes en pâtirent : dix ans plus tard, elles étaient plus nombreuses à avoir un emploi moins bien payé ou aucun travail. Les jeunes femmes venues après elles trouvèrent du travail autant qu’avant."
+      },
+      "sources": [
+        "nber-w28061-telefonister"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Det var inte alltid en maskin. En lag stoppade barnen i Englands skorstenar 1875, och i Tampa avskaffade fabrikerna högläsarna 1931 och skyllde strejkerna på dem.",
+        "en": "It was not always a machine. A law stopped children working in England’s chimneys in 1875, and in Tampa the factories did away with the readers in 1931, blaming them for the strikes.",
+        "de": "Es war nicht immer eine Maschine. Ein Gesetz beendete 1875 die Kinderarbeit in Englands Schornsteinen, und in Tampa schafften die Fabriken 1931 die Vorleser ab und gaben ihnen die Schuld an den Streiks.",
+        "es": "No siempre fue una máquina. Una ley puso fin en 1875 al trabajo infantil en las chimeneas de Inglaterra, y en Tampa las fábricas eliminaron a los lectores en 1931 y los culparon de las huelgas.",
+        "fr": "Ce ne fut pas toujours une machine. Une loi mit fin en 1875 au travail des enfants dans les cheminées d’Angleterre, et à Tampa, les fabriques supprimèrent les lecteurs en 1931 en leur reprochant les grèves."
+      },
+      "sources": [
+        "wp-chimney-sweep",
+        "fox13-tampa-lectors"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Hur många arbetade med telegram i Indien när yrket var som störst? En tidning skriver 12 500, en nyhetsbyrå tiotusentals.",
+        "en": "How many people worked with telegrams in India at the peak? One newspaper says 12,500, a news agency tens of thousands.",
+        "de": "Wie viele Menschen arbeiteten in Indiens Telegrammdienst zu seiner Blütezeit? Eine Zeitung schreibt 12.500, eine Nachrichtenagentur Zehntausende.",
+        "es": "¿Cuántas personas trabajaban con telegramas en la India en su apogeo? Un periódico dice 12 500; una agencia de noticias, decenas de miles.",
+        "fr": "Combien de personnes travaillaient au télégraphe en Inde à son apogée ? Un journal indique 12 500, une agence de presse des dizaines de milliers."
+      },
+      "sources": [
+        "csmonitor-india-telegram",
+        "inquirer-india-last-telegram"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Källorna vi har läst säger sällan vad som hände med de flesta som förlorade sitt yrke. Vart Storbritanniens väckare tog vägen vet vi inte.",
+        "en": "The sources we have read seldom say what happened to most of those who lost their jobs. Where Britain’s knocker-ups went, we do not know.",
+        "de": "Die von uns gelesenen Quellen sagen selten, was aus den meisten wurde, die ihren Beruf verloren. Was aus Großbritanniens menschlichen Weckern wurde, wissen wir nicht.",
+        "es": "Las fuentes que hemos leído rara vez dicen qué fue de la mayoría de quienes perdieron su oficio. No sabemos qué fue de los despertadores humanos de Gran Bretaña.",
+        "fr": "Les sources que nous avons lues disent rarement ce que devinrent la plupart de ceux qui perdirent leur métier. Nous ne savons pas ce que sont devenus les réveilleurs britanniques."
+      },
+      "sources": [
+        "bbc-knocker-uppers",
+        "wp-knocker-up"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "skrivarna",
+      "at": 1492,
+      "camera": {
+        "lat": 50,
+        "lon": 8,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Skrivarna i klostret, 1492",
+        "en": "The scribes in the monastery, 1492",
+        "de": "Die Schreiber im Kloster, 1492",
+        "es": "Los copistas del monasterio, 1492",
+        "fr": "Les copistes du monastère, 1492"
+      },
+      "text": {
+        "sv": "Munkar har skrivit av böcker för hand. Nu kan böcker tryckas. Abboten Johannes Trithemius skriver till skrivarnas försvar: det handskrivna är på många sätt bättre, menar han. Men han ser också tryckpressen som en hjälp, och hans egen skrift trycks 1494.",
+        "en": "Monks have copied books by hand. Now books can be printed. Abbot Johannes Trithemius writes in defence of the scribes: handwriting, he argues, is in many ways better. But he also sees the press as an aid, and his own work is printed in 1494.",
+        "de": "Mönche haben Bücher von Hand abgeschrieben. Nun können Bücher gedruckt werden. Abt Johannes Trithemius verteidigt die Schreiber: Das Handgeschriebene sei in vieler Hinsicht besser. Doch er sieht die Druckerpresse auch als Hilfe, und seine eigene Schrift wird 1494 gedruckt.",
+        "es": "Los monjes han copiado libros a mano. Ahora los libros pueden imprimirse. El abad Johannes Trithemius escribe en defensa de los copistas: lo manuscrito, sostiene, es mejor en muchos aspectos. Pero también ve la imprenta como una ayuda, y su propia obra se imprime en 1494.",
+        "fr": "Des moines copiaient les livres à la main. Désormais, on peut les imprimer. L’abbé Johannes Trithemius prend la défense des copistes : l’écrit à la main est, selon lui, meilleur à bien des égards. Mais il voit aussi la presse comme une aide, et son propre texte est imprimé en 1494."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "trithemius-forsvarar-skrivarna-1492",
+      "sources": [
+        "visible-language-trithemius",
+        "wp-johannes-trithemius"
+      ]
+    },
+    {
+      "id": "vavarna",
+      "at": 1820,
+      "camera": {
+        "lat": 54,
+        "lon": -3,
+        "zoom": 1.9
+      },
+      "title": {
+        "sv": "Handvävarna i Lancashire, 1820",
+        "en": "The handloom weavers of Lancashire, 1820",
+        "de": "Die Handweber in Lancashire, 1820",
+        "es": "Los tejedores manuales de Lancashire, 1820",
+        "fr": "Les tisserands à bras du Lancashire, 1820"
+      },
+      "text": {
+        "sv": "På fjorton år har handvävarna gått från dubbelt så hög lön som fabriksarbetarna till 25 procent lägre. Maskinvävstolen är billigare. Ändå fortsätter hundratusentals. De har arbetat hemma och bestämt sina egna tider, och fabrikerna är för få för att ge alla arbete.",
+        "en": "In fourteen years handloom weavers have gone from earning twice as much as factory workers to 25 per cent less. The power loom has spread. Still, hundreds of thousands carry on. They have worked at home and set their own hours, and the factories are too few to give everyone work.",
+        "de": "In vierzehn Jahren sind die Handweber vom doppelten Lohn der Fabrikarbeiter auf 25 Prozent weniger gefallen. Der mechanische Webstuhl hat sich verbreitet. Trotzdem machen Hunderttausende weiter. Sie haben zu Hause gearbeitet und ihre Zeit selbst bestimmt, und es gibt zu wenige Fabriken, um allen Arbeit zu geben.",
+        "es": "En catorce años los tejedores manuales han pasado de ganar el doble que los obreros de fábrica a ganar un 25 por ciento menos. El telar mecánico se ha extendido. Aun así, cientos de miles siguen. Trabajaban en casa y decidían sus horarios, y las fábricas son demasiado pocas para dar trabajo a todos.",
+        "fr": "En quatorze ans, les tisserands à bras sont passés du double du salaire des ouvriers d’usine à 25 pour cent de moins. Le métier mécanique s’est répandu. Pourtant, des centaines de milliers continuent. Ils travaillaient chez eux et fixaient leurs horaires, et les usines sont trop peu nombreuses pour employer tout le monde."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "handvavarnas-loner-faller-1806",
+      "sources": [
+        "mit-shaping-work-handvavare"
+      ],
+      "question": {
+        "sv": "Skulle du ha stannat i ditt yrke om lönen sjönk men friheten fanns kvar?",
+        "en": "Would you have stayed in your trade if the pay fell but the freedom remained?",
+        "de": "Wären Sie in Ihrem Beruf geblieben, wenn der Lohn sinkt, die Freiheit aber bleibt?",
+        "es": "¿Habría seguido usted en su oficio si bajara el salario pero conservara la libertad?",
+        "fr": "Auriez-vous gardé votre métier si le salaire baissait mais que la liberté demeurait ?"
+      }
+    },
+    {
+      "id": "lykttandarna",
+      "at": 1853,
+      "camera": {
+        "lat": 59,
+        "lon": 18,
+        "zoom": 1.9
+      },
+      "title": {
+        "sv": "Lykttändarna i Stockholm, 1853",
+        "en": "The lamplighters of Stockholm, 1853",
+        "de": "Die Laternenanzünder in Stockholm, 1853",
+        "es": "Los faroleros de Estocolmo, 1853",
+        "fr": "Les allumeurs de réverbères de Stockholm, 1853"
+      },
+      "text": {
+        "sv": "Gaslyktan är det nya ljuset, och den behöver människor. En lykttändare går från lykta till lykta med en hake på en stång. I september 1881 provas elektriska gatlampor på samma plats. Källorna skiljer sig om när det sista gasljuset släcktes: 1941 eller 1953.",
+        "en": "The gas lamp is the new light, and it needs people. A lamplighter walks from lamp to lamp with a hook on a pole. In September 1881 electric street lamps are tried in the same place. The sources differ on when the last gas light went out: 1941 or 1953.",
+        "de": "Die Gaslaterne ist das neue Licht, und sie braucht Menschen. Ein Laternenanzünder geht mit einem Haken an einer Stange von Laterne zu Laterne. Im September 1881 werden am selben Ort elektrische Straßenlampen erprobt. Die Quellen sind sich uneins, wann das letzte Gaslicht erlosch: 1941 oder 1953.",
+        "es": "La farola de gas es la nueva luz, y necesita personas. Un farolero va de farola en farola con un gancho en una pértiga. En septiembre de 1881 se prueban farolas eléctricas en el mismo lugar. Las fuentes difieren sobre cuándo se apagó la última luz de gas: 1941 o 1953.",
+        "fr": "Le réverbère à gaz est la nouvelle lumière, et il a besoin de bras. Un allumeur va de réverbère en réverbère avec un crochet au bout d’une perche. En septembre 1881, on essaie des lampes électriques au même endroit. Les sources divergent sur la date où s’éteignit la dernière lumière au gaz : 1941 ou 1953."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "gaslyktorna-pa-norrbro-1853",
+      "sources": [
+        "garnert-norrbro-belysning",
+        "wp-street-lighting-stockholm",
+        "commons-bild-gaslyktorna-pa-norrbro-1853"
+      ]
+    },
+    {
+      "id": "sotarpojkarna",
+      "at": 1875,
+      "camera": {
+        "lat": 52,
+        "lon": 0,
+        "zoom": 1.9
+      },
+      "title": {
+        "sv": "Pojkarna i skorstenarna, 1875",
+        "en": "The boys in the chimneys, 1875",
+        "de": "Die Jungen in den Schornsteinen, 1875",
+        "es": "Los niños de las chimeneas, 1875",
+        "fr": "Les garçons des cheminées, 1875"
+      },
+      "text": {
+        "sv": "Här är det inte en maskin som avslutar ett arbete, utan en lag. Barn hade skickats upp i trånga rökgångar, trots förbud sedan 1840. Sotarborstar fanns redan. Efter George Brewsters död 1875 får polisen ansvar för att lagen följs. Yrket sotare finns kvar, men inte barnen i skorstenen.",
+        "en": "Here it is not a machine that ends a form of work, but a law. Children had been sent up narrow flues despite a ban since 1840. Chimney brushes already existed. After George Brewster’s death in 1875 the police are made responsible for enforcing the law. Chimney sweeps remain, but not the children in the chimneys.",
+        "de": "Hier beendet nicht eine Maschine eine Arbeit, sondern ein Gesetz. Kinder waren trotz des Verbots von 1840 in enge Schornsteine geschickt worden. Schornsteinbürsten gab es bereits. Nach George Brewsters Tod 1875 muss die Polizei für die Einhaltung sorgen. Schornsteinfeger gibt es weiterhin, aber keine Kinder mehr in den Schornsteinen.",
+        "es": "Aquí no es una máquina la que pone fin a un trabajo, sino una ley. Se había enviado a niños por conductos estrechos pese a la prohibición de 1840. Ya existían cepillos para deshollinar. Tras la muerte de George Brewster en 1875, la policía debe hacer cumplir la ley. Los deshollinadores siguen existiendo, pero no los niños en las chimeneas.",
+        "fr": "Ici, ce n’est pas une machine qui met fin à un travail, mais une loi. Des enfants étaient envoyés dans d’étroits conduits malgré l’interdiction de 1840. Les brosses de ramonage existaient déjà. Après la mort de George Brewster en 1875, la police est chargée de faire respecter la loi. Les ramoneurs existent toujours, mais plus les enfants dans les cheminées."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "sotarpojken-george-brewster-1875",
+      "sources": [
+        "hansard-1875-george-brewster",
+        "wp-chimney-sweep",
+        "wp-chimney-sweepers-act-1875"
+      ]
+    },
+    {
+      "id": "telefonisterna",
+      "at": 1878,
+      "camera": {
+        "lat": 42,
+        "lon": -71,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Telefonisterna i Boston, 1878",
+        "en": "The telephone operators of Boston, 1878",
+        "de": "Die Telefonistinnen in Boston, 1878",
+        "es": "Las telefonistas de Boston, 1878",
+        "fr": "Les téléphonistes de Boston, 1878"
+      },
+      "text": {
+        "sv": "Emma Nutt är den första kvinnan i ett nytt yrke. När AT&T automatiserar växlarna 1920–1940 följer forskare i efterhand vad som hände. De som redan var telefonister fick det ofta sämre. Unga kvinnor efter dem hittade arbete på annat håll, till exempel på kontor.",
+        "en": "Emma Nutt is the first woman in a new occupation. AT&T automates the exchanges between 1920 and 1940, and researchers have since traced what happened. Those who were already operators often fared worse. Young women after them found work elsewhere, for example in offices.",
+        "de": "Emma Nutt ist die erste Frau in einem neuen Beruf. Zwischen 1920 und 1940 automatisiert AT&T die Vermittlungen, und Forscher haben später untersucht, was geschah. Wer schon Telefonistin war, stand danach oft schlechter da. Junge Frauen nach ihnen fanden anderswo Arbeit, etwa in Büros.",
+        "es": "Emma Nutt es la primera mujer en un nuevo oficio. Entre 1920 y 1940 AT&T automatiza las centrales, y los investigadores han estudiado después qué ocurrió. A quienes ya eran telefonistas a menudo les fue peor. Las jóvenes que vinieron después encontraron trabajo en otros sitios, por ejemplo en oficinas.",
+        "fr": "Emma Nutt est la première femme d’un nouveau métier. Entre 1920 et 1940, AT&T automatise les centraux, et des chercheurs ont depuis étudié la suite. Celles qui étaient déjà téléphonistes s’en sortirent souvent moins bien. Les jeunes femmes venues après elles trouvèrent du travail ailleurs, par exemple dans les bureaux."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "emma-nutt-telefonist-1878",
+      "sources": [
+        "wp-switchboard-operator",
+        "nber-w28061-telefonister"
+      ]
+    },
+    {
+      "id": "benshi",
+      "at": 1927,
+      "camera": {
+        "lat": 36,
+        "lon": 140,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Japans filmberättare, 1927",
+        "en": "Japan’s film narrators, 1927",
+        "de": "Japans Filmerzähler, 1927",
+        "es": "Los narradores de cine de Japón, 1927",
+        "fr": "Les conteurs de films du Japon, 1927"
+      },
+      "text": {
+        "sv": "Publiken kommer lika mycket för berättaren som för filmen. En benshi förklarar, skojar och gör alla röster. När filmerna själva börjar tala förlorar de flesta sin plats. Några går till radion. Matsuda Shunsui, som började som sexåring, bidrar senare till att bevara många stumfilmer.",
+        "en": "Audiences come as much for the narrator as for the film. A benshi explains, jokes and does all the voices. When the films themselves begin to talk, most lose their place. Some move to radio. Matsuda Shunsui, who began at the age of six, later helps to preserve many silent films.",
+        "de": "Das Publikum kommt ebenso wegen des Erzählers wie wegen des Films. Ein Benshi erklärt, scherzt und spricht alle Stimmen. Als die Filme selbst zu sprechen beginnen, verlieren die meisten ihren Platz. Manche gehen zum Radio. Matsuda Shunsui, der mit sechs Jahren begann, trägt später dazu bei, viele Stummfilme zu erhalten.",
+        "es": "El público acude tanto por el narrador como por la película. Un benshi explica, bromea y hace todas las voces. Cuando las propias películas empiezan a hablar, la mayoría pierde su lugar. Algunos pasan a la radio. Matsuda Shunsui, que empezó a los seis años, contribuye después a conservar muchas películas mudas.",
+        "fr": "Le public vient autant pour le conteur que pour le film. Un benshi explique, plaisante et fait toutes les voix. Quand les films se mettent eux-mêmes à parler, la plupart perdent leur place. Certains passent à la radio. Matsuda Shunsui, qui avait débuté à six ans, contribuera plus tard à préserver de nombreux films muets."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "benshi-i-japan-1927",
+      "sources": [
+        "wp-benshi",
+        "nippon-com-benshi-sawato",
+        "unseen-japan-benshi"
+      ]
+    },
+    {
+      "id": "hoglasarna",
+      "at": 1931,
+      "camera": {
+        "lat": 28,
+        "lon": -82,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Högläsarna i Tampa, 1931",
+        "en": "The readers of Tampa, 1931",
+        "de": "Die Vorleser in Tampa, 1931",
+        "es": "Los lectores de Tampa, 1931",
+        "fr": "Les lecteurs de Tampa, 1931"
+      },
+      "text": {
+        "sv": "Cigarrarbetarna betalade själva sin högläsare, en kvarts dollar var i veckan. 1931 har fabrikerna i Tampa avskaffat läsarna, som får skulden för strejker. Radion hade också börjat konkurrera. På 1930-talet förlorar även Japans benshi sin plats: två yrken som byggde på rösten, av olika skäl.",
+        "en": "The cigar workers paid their reader themselves, a quarter-dollar each per week. By 1931 the factories in Tampa have done away with the readers, who are blamed for strikes. Radio had also begun to compete. In the 1930s Japan’s benshi lose their place too: two jobs built on the voice, for different reasons.",
+        "de": "Die Zigarrenarbeiter bezahlten ihren Vorleser selbst, einen Vierteldollar pro Kopf und Woche. 1931 haben die Fabriken in Tampa die Vorleser abgeschafft, denen man Streiks anlastet. Auch das Radio machte ihnen Konkurrenz. In den 1930er Jahren verlieren auch Japans Benshi ihren Platz: zwei Berufe, die von der Stimme lebten, aus verschiedenen Gründen.",
+        "es": "Los tabaqueros pagaban ellos mismos a su lector, un cuarto de dólar por persona a la semana. En 1931 las fábricas de Tampa han eliminado a los lectores, a quienes se culpa de las huelgas. La radio también había empezado a competir. En la década de 1930 los benshi de Japón pierden igualmente su lugar: dos oficios basados en la voz, por motivos distintos.",
+        "fr": "Les cigariers payaient eux-mêmes leur lecteur, un quart de dollar chacun par semaine. En 1931, les fabriques de Tampa ont supprimé les lecteurs, tenus pour responsables de grèves. La radio leur faisait aussi concurrence. Dans les années 1930, les benshi du Japon perdent également leur place : deux métiers fondés sur la voix, pour des raisons différentes."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "hoglasarna-forsvinner-i-tampa-1931",
+      "sources": [
+        "fox13-tampa-lectors",
+        "mentalfloss-lectores",
+        "unseen-japan-benshi"
+      ]
+    },
+    {
+      "id": "raknarna",
+      "at": 1935,
+      "camera": {
+        "lat": 37,
+        "lon": -76,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Kvinnorna som var ”computers”, 1935",
+        "en": "The women who were “computers”, 1935",
+        "de": "Die Frauen, die „Computer“ waren, 1935",
+        "es": "Las mujeres que eran «computers», 1935",
+        "fr": "Les femmes qui étaient « computers », 1935"
+      },
+      "text": {
+        "sv": "Här är datorn en människa. Kvinnorna på Langley räknar för hand på mätningar från vindtunnlarna. Från 1940-talet anställs också svarta kvinnor, i en avskild avdelning. Yrket försvinner på 1970-talet, men ordet finns kvar, nu om maskinen. Flera av kvinnorna går vidare till andra yrken på Langley.",
+        "en": "Here the computer is a person. The women at Langley work by hand on measurements from the wind tunnels. From the 1940s Black women are hired too, in a segregated section. The job disappears in the 1970s, but the word remains, now for the machine. Several of the women move on to other careers at Langley.",
+        "de": "Hier ist der Computer ein Mensch. Die Frauen in Langley werten von Hand Messungen aus den Windkanälen aus. Ab den 1940er Jahren werden auch Schwarze Frauen eingestellt, in einer getrennten Abteilung. Der Beruf verschwindet in den 1970er Jahren, das Wort bleibt, nun für die Maschine. Mehrere der Frauen wechseln in Langley in andere Berufe.",
+        "es": "Aquí el «computer» es una persona. Las mujeres de Langley calculan a mano con mediciones de los túneles de viento. Desde la década de 1940 se contrata también a mujeres negras, en una sección segregada. El oficio desaparece en la década de 1970, pero la palabra queda, ahora para la máquina. Varias de ellas pasan a otras profesiones en Langley.",
+        "fr": "Ici, l’ordinateur est une personne. Les femmes de Langley traitent à la main les mesures des souffleries. Dès les années 1940, on embauche aussi des femmes noires, dans une section séparée. Le métier disparaît dans les années 1970, mais le mot anglais « computer » reste, désormais pour la machine. Plusieurs de ces femmes passent à d’autres métiers à Langley."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "langleys-raknare-1935",
+      "sources": [
+        "nasa-langleys-computers"
+      ]
+    },
+    {
+      "id": "vackarna",
+      "at": 1950,
+      "camera": {
+        "lat": 53,
+        "lon": -2,
+        "zoom": 1.9
+      },
+      "title": {
+        "sv": "Väckarna i Storbritannien, omkring 1950",
+        "en": "Britain’s knocker-ups, about 1950",
+        "de": "Großbritanniens menschliche Wecker, um 1950",
+        "es": "Los despertadores humanos de Gran Bretaña, hacia 1950",
+        "fr": "Les réveilleurs de Grande-Bretagne, vers 1950"
+      },
+      "text": {
+        "sv": "Hur kom man upp till fabriken utan väckarklocka? Man betalade någon som knackade på fönstret. Det finns inget slutdatum för yrket. Det försvann ort för ort, på de flesta håll på 1940- och 1950-talen, på några håll först i början av 1970-talet.",
+        "en": "How did people get up for the factory without an alarm clock? They paid someone to tap on the window. The job has no end date. It disappeared town by town, in most places in the 1940s and 1950s, in some only in the early 1970s.",
+        "de": "Wie kam man ohne Wecker rechtzeitig in die Fabrik? Man bezahlte jemanden, der ans Fenster klopfte. Für das Ende des Berufs gibt es kein Datum. Er verschwand Ort für Ort, meist in den 1940er und 1950er Jahren, mancherorts erst Anfang der 1970er Jahre.",
+        "es": "¿Cómo se levantaba la gente para ir a la fábrica sin despertador? Pagaba a alguien que golpeaba la ventana. El oficio no tiene fecha final. Desapareció pueblo a pueblo, en la mayoría de los lugares en las décadas de 1940 y 1950, y en algunos solo a principios de la de 1970.",
+        "fr": "Comment se lever pour l’usine sans réveil ? On payait quelqu’un pour frapper à la fenêtre. Ce métier n’a pas de date de fin. Il disparut ville après ville, le plus souvent dans les années 1940 et 1950, à certains endroits seulement au début des années 1970."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "vackarna-forsvinner-i-storbritannien",
+      "sources": [
+        "bbc-knocker-uppers",
+        "wp-knocker-up"
+      ],
+      "question": {
+        "sv": "Vem eller vad väcker dig, och vad skulle hända om det försvann?",
+        "en": "Who or what wakes you, and what would happen if it disappeared?",
+        "de": "Wer oder was weckt Sie, und was wäre, wenn es verschwände?",
+        "es": "¿Quién o qué le despierta a usted, y qué pasaría si desapareciera?",
+        "fr": "Qui ou quoi vous réveille, et que se passerait-il si cela disparaissait ?"
+      }
+    },
+    {
+      "id": "sattarna",
+      "at": 1978,
+      "camera": {
+        "lat": 41,
+        "lon": -74,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Sättarna på New York Times, 1978",
+        "en": "The typesetters of The New York Times, 1978",
+        "de": "Die Setzer der New York Times, 1978",
+        "es": "Los tipógrafos de The New York Times, 1978",
+        "fr": "Les typographes du New York Times, 1978"
+      },
+      "text": {
+        "sv": "Linotype hade själv ersatt handsättningen på 1880-talet. Nu är det datorns tur. Men här hade facket förhandlat i förväg: tidningarna fick byta teknik, och 1 785 anställda och vikarier lovades trygga jobb. Tekniken försvann den 2 juli 1978, men enligt avtalet inte jobben.",
+        "en": "Linotype had itself replaced setting by hand in the 1880s. Now it is the computer’s turn. But here the union had negotiated in advance: the papers could change technology, and 1,785 employees and substitutes were promised job security. The technology went on 2 July 1978, but under the agreement the jobs did not.",
+        "de": "Linotype hatte in den 1880er Jahren selbst den Handsatz abgelöst. Nun ist der Computer an der Reihe. Doch hier hatte die Gewerkschaft vorab verhandelt: Die Zeitungen durften die Technik wechseln, und 1.785 Beschäftigten und Aushilfen wurden sichere Arbeitsplätze zugesagt. Die Technik verschwand am 2. Juli 1978, die Arbeitsplätze laut Vereinbarung nicht.",
+        "es": "La linotipia había sustituido a su vez a la composición a mano en la década de 1880. Ahora le toca al ordenador. Pero aquí el sindicato había negociado de antemano: los periódicos podían cambiar de técnica, y a 1785 empleados y suplentes se les garantizó el empleo. La técnica desapareció el 2 de julio de 1978, pero, según el acuerdo, no los empleos.",
+        "fr": "La Linotype avait elle-même remplacé la composition à la main dans les années 1880. C’est maintenant le tour de l’ordinateur. Mais ici, le syndicat avait négocié à l’avance : les journaux pouvaient changer de technique, et 1 785 employés et remplaçants se voyaient garantir leur emploi. La technique disparut le 2 juillet 1978, mais, selon l’accord, pas les emplois."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "sista-linotypenatten-new-york-times-1978",
+      "sources": [
+        "historyofinformation-typesetting-1974",
+        "loc-blogg-linotype"
+      ]
+    },
+    {
+      "id": "karasjok",
+      "at": 1993,
+      "camera": {
+        "lat": 69,
+        "lon": 25,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Växeln i Karasjok, 1993",
+        "en": "The exchange in Karasjok, 1993",
+        "de": "Die Vermittlung in Karasjok, 1993",
+        "es": "La central de Karasjok, 1993",
+        "fr": "Le central de Karasjok, 1993"
+      },
+      "text": {
+        "sv": "I USA ersattes de flesta telefonisterna långt tidigare. I Karasjok blev de kvar, för de gjorde något automaten inte kunde: de tolkade mellan samiska och norska och hjälpte folk att hitta rätt i katalogen. På nyårsdagen 1993 stängs växeln. Lokalen är bevarad.",
+        "en": "In the US most operators were replaced much earlier. In Karasjok they stayed, because they did something the automatic exchange could not: they interpreted between Sami and Norwegian and helped people find their way in the directory. On New Year’s Day 1993 the exchange closes. The premises are preserved.",
+        "de": "In den USA wurden die meisten Telefonistinnen viel früher ersetzt. In Karasjok blieben sie, denn sie taten etwas, das der Automat nicht konnte: Sie dolmetschten zwischen Samisch und Norwegisch und halfen, sich im Telefonbuch zurechtzufinden. Am Neujahrstag 1993 schließt die Vermittlung. Die Räume sind erhalten.",
+        "es": "En Estados Unidos la mayoría de las telefonistas fueron sustituidas mucho antes. En Karasjok se quedaron, porque hacían algo que el sistema automático no podía: interpretaban entre el sami y el noruego y ayudaban a orientarse en la guía. El día de Año Nuevo de 1993 cierra la central. El local se conserva.",
+        "fr": "Aux États-Unis, la plupart des téléphonistes furent remplacées bien plus tôt. À Karasjok, elles restèrent, car elles faisaient ce que l’automate ne pouvait pas : servir d’interprètes entre le same et le norvégien et aider à s’y retrouver dans l’annuaire. Le jour de l’An 1993, le central ferme. Les locaux sont conservés."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "sista-manuella-vaxeln-i-karasjok-1993",
+      "sources": [
+        "telenor-kulturarv-karasjok",
+        "nber-w28061-telefonister",
+        "wp-switchboard-operator"
+      ]
+    },
+    {
+      "id": "telegrafen",
+      "at": 2013,
+      "camera": {
+        "lat": 29,
+        "lon": 77,
+        "zoom": 1.7
+      },
+      "title": {
+        "sv": "Indiens sista telegram, 2013",
+        "en": "India’s last telegram, 2013",
+        "de": "Indiens letztes Telegramm, 2013",
+        "es": "El último telegrama de la India, 2013",
+        "fr": "Le dernier télégramme de l’Inde, 2013"
+      },
+      "text": {
+        "sv": "Sedan 1850 har telegram burit bud om födslar, dödsfall och arbete i Indien. Den 14 juli 2013 fyller tusentals människor telegrafkontoren för att skicka ett sista. 998 anställda är kvar. Många väntas gå i pension eller flyttas inom företaget. Hur det sedan gick har vi inte hittat.",
+        "en": "Since 1850 telegrams have carried news of births, deaths and jobs in India. On 14 July 2013 thousands of people crowd the telegraph offices to send one last telegram. There are 998 employees left. Many are expected to retire or be transferred within the company. What happened afterwards we have not found.",
+        "de": "Seit 1850 haben Telegramme in Indien Nachrichten von Geburten, Todesfällen und Arbeit überbracht. Am 14. Juli 2013 drängen sich Tausende in den Telegrafenämtern, um ein letztes zu verschicken. 998 Beschäftigte sind noch da. Viele sollen in Rente gehen oder innerhalb des Unternehmens versetzt werden. Wie es danach weiterging, haben wir nicht gefunden.",
+        "es": "Desde 1850 los telegramas han llevado en la India noticias de nacimientos, muertes y empleos. El 14 de julio de 2013 miles de personas llenan las oficinas de telégrafos para enviar uno último. Quedan 998 empleados. Se espera que muchos se jubilen o sean trasladados dentro de la empresa. No hemos encontrado qué pasó después.",
+        "fr": "Depuis 1850, les télégrammes annonçaient en Inde naissances, décès et embauches. Le 14 juillet 2013, des milliers de personnes se pressent dans les bureaux de télégraphe pour en envoyer un dernier. Il reste 998 employés. Beaucoup doivent partir à la retraite ou être mutés au sein de l’entreprise. Nous n’avons pas trouvé ce qu’il en fut ensuite."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "indiens-sista-telegram-2013",
+      "sources": [
+        "voa-india-last-telegram",
+        "inquirer-india-last-telegram",
+        "csmonitor-india-telegram",
+        "gulfnews-india-telegram"
+      ]
+    },
+    {
+      "id": "matheran",
+      "at": 2025,
+      "camera": {
+        "lat": 19,
+        "lon": 73,
+        "zoom": 1.8
+      },
+      "title": {
+        "sv": "Rickshawdragarna i Matheran, 2025",
+        "en": "The rickshaw pullers of Matheran, 2025",
+        "de": "Die Rikschazieher in Matheran, 2025",
+        "es": "Quienes tiran de los rickshaws en Matheran, 2025",
+        "fr": "Les tireurs de pousse-pousse de Matheran, 2025"
+      },
+      "text": {
+        "sv": "1870 blev rickshawn ett nytt arbete i Tokyo. 155 år senare säger Indiens högsta domstol att det är omänskligt att låta människor dra andra. Men domstolen ser också dem som lever på det: de ska få förtur när staten hyr ut eldrivna rickshaws. Domen gäller Matheran.",
+        "en": "In 1870 the rickshaw became a new line of work in Tokyo. 155 years later India’s Supreme Court says it is inhuman to have people pull others. But the court also sees those who live by it: they are to have priority when the state hires out electric rickshaws. The ruling applies to Matheran.",
+        "de": "1870 wurde die Rikscha in Tokio zu einer neuen Arbeit. 155 Jahre später nennt Indiens Oberster Gerichtshof es unmenschlich, Menschen andere ziehen zu lassen. Doch das Gericht sieht auch jene, die davon leben: Sie sollen Vorrang haben, wenn der Staat elektrische Rikschas vermietet. Das Urteil gilt für Matheran.",
+        "es": "En 1870 el rickshaw se convirtió en un nuevo trabajo en Tokio. 155 años después, el Tribunal Supremo de la India declara inhumano que unas personas tiren de otras. Pero el tribunal también ve a quienes viven de ello: tendrán prioridad cuando el Estado alquile rickshaws eléctricos. La sentencia se aplica a Matheran.",
+        "fr": "En 1870, le pousse-pousse devint un nouveau travail à Tokyo. 155 ans plus tard, la Cour suprême de l’Inde juge inhumain de faire tirer des personnes par d’autres. Mais la Cour voit aussi ceux qui en vivent : ils auront la priorité quand l’État louera des pousse-pousse électriques. L’arrêt s’applique à Matheran."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "domen-om-rickshaws-i-matheran-2025",
+      "sources": [
+        "sci-matheran-2025",
+        "wp-pulled-rickshaw"
+      ],
+      "question": {
+        "sv": "Vad är ett samhälle skyldigt dem vars arbete förbjuds?",
+        "en": "What does a society owe those whose work is banned?",
+        "de": "Was schuldet eine Gesellschaft denen, deren Arbeit verboten wird?",
+        "es": "¿Qué debe una sociedad a quienes ven prohibido su trabajo?",
+        "fr": "Que doit une société à ceux dont le travail est interdit ?"
+      }
+    }
+  ]
+}
