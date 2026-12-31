@@ -400,6 +400,8 @@
         "connan-2005-h3-bitumen",
         "deaps-ahiram",
         "discoverireland-samhain-rathcroghan-2026",
+        "doc-matariki-2025",
+        "doc-tongariro-national-park",
         "excelsior-coatepec-2014",
         "famsi-sandstrom-postectli",
         "farmer-2004-indus",
@@ -450,6 +452,7 @@
         "smithsonian-gebelein-tattoos-2018",
         "soranews-tattoo-ruling-2020",
         "sunstar-whang-od-2018",
+        "tepapa-matariki-stars",
         "tepapa-new-zealanders-1830",
         "tepapa-ta-moko-history",
         "tomin-cetinje-oktoih",
@@ -3367,6 +3370,7 @@
         "wp-altuna-runestone",
         "wp-aluksne",
         "wp-alula-somalia",
+        "wp-aluvihare-rock-temple",
         "wp-alvaro-de-mendana",
         "wp-amadou-bamba",
         "wp-amanirenas",
@@ -3495,6 +3499,7 @@
         "wp-aral-sea",
         "wp-aramoho",
         "wp-arawa",
+        "wp-arawa-canoe",
         "wp-arbed",
         "wp-archaeological-museum-olympia",
         "wp-archaeology-of-igbo-ukwu",
@@ -3628,6 +3633,7 @@
         "wp-austronesian-peoples",
         "wp-auvergne-rhone-alpes",
         "wp-avaldsnes",
+        "wp-avalokitesvara",
         "wp-avanti",
         "wp-avarua",
         "wp-avdat",
@@ -3921,6 +3927,7 @@
         "wp-bete-amhara",
         "wp-bethlehem",
         "wp-bhakra-dam",
+        "wp-bharhut",
         "wp-bhinmal",
         "wp-bhirrana",
         "wp-bhola-island",
@@ -4184,6 +4191,7 @@
         "wp-cape-coast-castle",
         "wp-cape-dezhnev",
         "wp-cape-guardafui",
+        "wp-cape-kidnappers",
         "wp-cape-matapan",
         "wp-cape-mesurado",
         "wp-cape-route",
@@ -4793,6 +4801,7 @@
         "wp-devin-castle",
         "wp-devonian",
         "wp-dhaka",
+        "wp-dhamek-stupa",
         "wp-dhar-tichitt",
         "wp-dharug-language",
         "wp-dhauli",
@@ -6076,6 +6085,7 @@
         "wp-hindi",
         "wp-hinduism",
         "wp-hinduism-nepal",
+        "wp-hinemoa",
         "wp-hippo-regius",
         "wp-hiragana",
         "wp-hirak-rajar-deshe",
@@ -6609,6 +6619,7 @@
         "wp-japji-sahib",
         "wp-jasenovac-concentration-camp",
         "wp-jasna-gora-monastery",
+        "wp-jataka-tales",
         "wp-jaunpur-sultanate",
         "wp-java",
         "wp-java-man",
@@ -7079,6 +7090,7 @@
         "wp-kursumli-an",
         "wp-kushan-empire",
         "wp-kushano-sasanian-kingdom",
+        "wp-kushinagar",
         "wp-kushtia",
         "wp-kusunda-language",
         "wp-kut-1916",
@@ -7156,6 +7168,7 @@
         "wp-lake-nyos",
         "wp-lake-rotoiti",
         "wp-lake-rotoma",
+        "wp-lake-rotorua",
         "wp-lake-stymphalia",
         "wp-lake-turkana",
         "wp-lake-victoria",
@@ -7442,6 +7455,7 @@
         "wp-mah-laqa-bai",
         "wp-maha-bodhi-society",
         "wp-mahabharata",
+        "wp-mahabodhi-temple",
         "wp-mahajanapadas",
         "wp-maharashtra",
         "wp-mahavira",
@@ -7456,6 +7470,7 @@
         "wp-main",
         "wp-maipu",
         "wp-maitraka-dynasty",
+        "wp-maitreya",
         "wp-maize",
         "wp-majapahit",
         "wp-maji-maji-rebellion",
@@ -7464,6 +7479,7 @@
         "wp-majuro",
         "wp-makatea",
         "wp-makerere-university",
+        "wp-maketu",
         "wp-makuria",
         "wp-malabang",
         "wp-malabo",
@@ -7516,12 +7532,14 @@
         "wp-maori-land-march",
         "wp-maori-language",
         "wp-maori-language-act-1987",
+        "wp-maori-mythology",
         "wp-maori-religion",
         "wp-maple-leaf-rag",
         "wp-mapungubwe",
         "wp-maputo",
         "wp-maqamat-al-hariri",
         "wp-mar-mattai-monastery",
+        "wp-mara-demon",
         "wp-maracaibo",
         "wp-maracana-stadium",
         "wp-maragheh-observatory",
@@ -7751,6 +7769,7 @@
         "wp-mohi",
         "wp-moiwana-massacre",
         "wp-mokaya",
+        "wp-mokoia-island",
         "wp-mokuohai",
         "wp-moldavia",
         "wp-moldova",
@@ -7820,6 +7839,7 @@
         "wp-mount-gambier",
         "wp-mount-hagen",
         "wp-mount-hasan",
+        "wp-mount-hikurangi",
         "wp-mount-kilimanjaro",
         "wp-mount-lamington",
         "wp-mount-lao",
@@ -7836,6 +7856,7 @@
         "wp-mount-takachiho",
         "wp-mount-tarawera",
         "wp-mount-tlaloc",
+        "wp-mount-tongariro",
         "wp-mount-vesuvius",
         "wp-mount-washington-hotel",
         "wp-mouride-order",
@@ -8058,6 +8079,7 @@
         "wp-newgrange",
         "wp-newlands-resolution",
         "wp-nganasan-language",
+        "wp-ngatoro-i-rangi",
         "wp-ngazargamu",
         "wp-ngo-dynasty",
         "wp-ngukurr",
@@ -8576,6 +8598,7 @@
         "wp-podpec-brezovica",
         "wp-point-venus",
         "wp-poissy",
+        "wp-pokarekare-ana",
         "wp-poland",
         "wp-poland-piast-dynasty",
         "wp-poland-russia-border",
@@ -9105,6 +9128,7 @@
         "wp-san-salvador",
         "wp-san-salvador-island",
         "wp-sanaa-manuscript",
+        "wp-sanchi",
         "wp-sandawe-language",
         "wp-sandline-affair",
         "wp-sangkulirang-mangkalihat",
@@ -9145,6 +9169,7 @@
         "wp-sarbadars",
         "wp-sardis",
         "wp-sarek-national-park",
+        "wp-sarnath",
         "wp-sarpsborg",
         "wp-sasanian-empire",
         "wp-saskatoon",
@@ -10070,6 +10095,7 @@
         "wp-tazara-railway",
         "wp-tbd-devastator",
         "wp-tbilisi",
+        "wp-te-arawa",
         "wp-te-kooti-war",
         "wp-te-pehi-kupe",
         "wp-te-puea-herangi",
@@ -10284,6 +10310,7 @@
         "wp-tomb-of-ferdowsi",
         "wp-tomb-of-tutankhamun",
         "wp-tonga",
+        "wp-tongariro-national-park",
         "wp-tongeren",
         "wp-tongnip-sinmun",
         "wp-tonian",
@@ -10431,6 +10458,7 @@
         "wp-turtle-ship",
         "wp-tuscany",
         "wp-tushpa",
+        "wp-tutanekai",
         "wp-tuvalu",
         "wp-tuyuhun",
         "wp-tuyuti",
@@ -10634,6 +10662,8 @@
         "wp-vernal-utah",
         "wp-versailles-yvelines",
         "wp-vertieres",
+        "wp-vesak",
+        "wp-vessantara-jataka",
         "wp-vesuvius-79",
         "wp-vexillum",
         "wp-vi-gia-dinh-bao",
@@ -10854,6 +10884,7 @@
         "wp-wooden-churches-slovak-carpathians",
         "wp-woolly-mammoth",
         "wp-wootz-steel",
+        "wp-world-fellowship-of-buddhists",
         "wp-world-festival-of-black-arts",
         "wp-world-health-organization",
         "wp-world-romani-congress",
@@ -14411,6 +14442,7 @@
         "rockhill-1915-toung-pao",
         "scheer-high-sea-fleet-1920",
         "sitio-cusco-1539",
+        "standardebooks-grey-polynesian-mythology",
         "symons-1888-krakatoa",
         "thompson-war-in-paraguay-1869",
         "titu-cusi-1916",
@@ -16563,6 +16595,12 @@
       ]
     },
     {
+      "license": "public domain",
+      "sourceIds": [
+        "gutenberg-buddhist-birth-stories"
+      ]
+    },
+    {
       "license": "© (bara länkad faktakälla)",
       "sourceIds": [
         "mactutor-brahmagupta",
@@ -16688,6 +16726,12 @@
       "license": "© Bega (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "vegemite-heritage"
+      ]
+    },
+    {
+      "license": "© Buddhist Publication Society (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "ati-dn-16"
       ]
     },
     {
@@ -17456,8 +17500,10 @@
     {
       "license": "© Store norske leksikon (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "snl-buddhisme",
         "snl-gronland",
         "snl-gronlands-historie-til-1500",
+        "snl-jataka",
         "snl-kheopspyramiden",
         "snl-original-dixieland-jazz-band"
       ]
@@ -17750,6 +17796,7 @@
       "license": "© UNESCO (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "unesco-1018",
+        "unesco-1056",
         "unesco-1081",
         "unesco-1402",
         "unesco-1499",
@@ -17764,6 +17811,7 @@
         "unesco-576",
         "unesco-613",
         "unesco-618-banska-stiavnica",
+        "unesco-666",
         "unesco-707",
         "unesco-772-ferto-neusiedlersee",
         "unesco-780-aigai",
@@ -17832,7 +17880,8 @@
     {
       "license": "© United Nations (bara länkad, ingen text kopierad)",
       "sourceIds": [
-        "un-nowruz"
+        "un-nowruz",
+        "un-vesak-day"
       ]
     },
     {
