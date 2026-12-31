@@ -21,11 +21,11 @@
     {
       "status": "belagt",
       "text": {
-        "sv": "Filosofi växte fram på flera håll nästan samtidigt. Konfucius dog omkring 479 f.Kr. i Kina, och Sokrates föddes omkring 470 f.Kr. i Aten.",
-        "en": "Philosophy grew up in several places at almost the same time. Confucius died around 479 BC in China, and Socrates was born around 470 BC in Athens.",
-        "de": "Philosophie entstand an mehreren Orten fast gleichzeitig. Konfuzius starb um 479 v. Chr. in China, und Sokrates wurde um 470 v. Chr. in Athen geboren.",
-        "es": "La filosofía surgió en varios lugares casi al mismo tiempo. Confucio murió hacia 479 a. C. en China y Sócrates nació hacia 470 a. C. en Atenas.",
-        "fr": "La philosophie naquit en plusieurs endroits presque au même moment. Confucius mourut vers 479 av. J.-C. en Chine, et Socrate naquit vers 470 av. J.-C. à Athènes."
+        "sv": "Tänkande om kunskap och livsföring tog form på flera håll nästan samtidigt. Konfucius dog omkring 479 f.Kr. i Kina, och Sokrates föddes omkring 470 f.Kr. i Aten.",
+        "en": "Thinking about knowledge and how to live took shape in several places at almost the same time. Confucius died around 479 BC in China, and Socrates was born around 470 BC in Athens.",
+        "de": "Das Nachdenken über Wissen und Lebensführung nahm an mehreren Orten fast gleichzeitig Gestalt an. Konfuzius starb um 479 v. Chr. in China, und Sokrates wurde um 470 v. Chr. in Athen geboren.",
+        "es": "La reflexión sobre el conocimiento y el modo de vivir tomó forma en varios lugares casi al mismo tiempo. Confucio murió hacia 479 a. C. en China y Sócrates nació hacia 470 a. C. en Atenas.",
+        "fr": "La réflexion sur le savoir et la conduite de la vie prit forme en plusieurs endroits presque au même moment. Confucius mourut vers 479 av. J.-C. en Chine, et Socrate naquit vers 470 av. J.-C. à Athènes."
       },
       "sources": [
         "wp-confucius",
@@ -252,11 +252,11 @@
         "fr": "Épicure au Jardin, 306 av. J.-C."
       },
       "text": {
-        "sv": "Bara några år efter Mencius samtal med furstarna samlade Epikuros sina vänner i en trädgård i Aten. Även kvinnor fick studera där. Han sökte inte lyx utan lugn: frihet från smärta och oro. När döden är här finns inte vi, så den är inget att frukta, menade han.",
-        "en": "Only a few years after Mencius’s talks with the rulers, Epicurus gathered his friends in a garden in Athens. Women could study there too. He sought not luxury but calm: freedom from pain and worry. When death is here, we are not, so it is nothing to fear, he argued.",
-        "de": "Nur wenige Jahre nach Mengzis Gesprächen mit den Herrschern versammelte Epikur seine Freunde in einem Garten in Athen. Auch Frauen durften dort lernen. Er suchte nicht Luxus, sondern Ruhe: Freiheit von Schmerz und Sorge. Wenn der Tod da ist, sind wir nicht da, also ist er nicht zu fürchten, meinte er.",
-        "es": "Solo unos años después de las conversaciones de Mencio con los gobernantes, Epicuro reunió a sus amigos en un jardín de Atenas. También las mujeres podían estudiar allí. No buscaba lujo, sino calma: estar libre de dolor y de inquietud. Cuando la muerte está, nosotros no estamos, así que no hay que temerla, sostenía.",
-        "fr": "Quelques années seulement après les entretiens de Mencius avec les souverains, Épicure réunit ses amis dans un jardin d’Athènes. Des femmes pouvaient y étudier aussi. Il ne cherchait pas le luxe mais le calme : l’absence de douleur et de trouble. Quand la mort est là, nous n’y sommes plus ; elle n’est donc pas à craindre, affirmait-il."
+        "sv": "Ungefär femton år efter Mencius samtal med furstarna samlade Epikuros sina vänner i en trädgård i Aten. Även kvinnor fick studera där. Han sökte inte lyx utan lugn: frihet från smärta och oro. När döden är här finns inte vi, så den är inget att frukta, menade han.",
+        "en": "About fifteen years after Mencius’s talks with the rulers, Epicurus gathered his friends in a garden in Athens. Women could study there too. He sought not luxury but calm: freedom from pain and worry. When death is here, we are not, so it is nothing to fear, he argued.",
+        "de": "Etwa fünfzehn Jahre nach Mengzis Gesprächen mit den Herrschern versammelte Epikur seine Freunde in einem Garten in Athen. Auch Frauen durften dort lernen. Er suchte nicht Luxus, sondern Ruhe: Freiheit von Schmerz und Sorge. Wenn der Tod da ist, sind wir nicht da, also ist er nicht zu fürchten, meinte er.",
+        "es": "Unos quince años después de las conversaciones de Mencio con los gobernantes, Epicuro reunió a sus amigos en un jardín de Atenas. También las mujeres podían estudiar allí. No buscaba lujo, sino calma: estar libre de dolor y de inquietud. Cuando la muerte está, nosotros no estamos, así que no hay que temerla, sostenía.",
+        "fr": "Une quinzaine d’années après les entretiens de Mencius avec les souverains, Épicure réunit ses amis dans un jardin d’Athènes. Des femmes pouvaient y étudier aussi. Il ne cherchait pas le luxe mais le calme : l’absence de douleur et de trouble. Quand la mort est là, nous n’y sommes plus ; elle n’est donc pas à craindre, affirmait-il."
       },
       "layers": [
         "events"
@@ -339,18 +339,18 @@
         "zoom": 1.8
       },
       "title": {
-        "sv": "Zhu Xi vid berget Lu, samma år",
-        "en": "Zhu Xi by Mount Lu, the same year",
-        "de": "Zhu Xi am Berg Lu, im selben Jahr",
-        "es": "Zhu Xi junto al monte Lu, el mismo año",
-        "fr": "Zhu Xi près du mont Lu, la même année"
+        "sv": "Zhu Xi vid berget Lu, omkring 1180",
+        "en": "Zhu Xi by Mount Lu, around 1180",
+        "de": "Zhu Xi am Berg Lu, um 1180",
+        "es": "Zhu Xi junto al monte Lu, hacia 1180",
+        "fr": "Zhu Xi près du mont Lu, vers 1180"
       },
       "text": {
-        "sv": "Samma år, 1180, öppnade Zhu Xi en gammal skola på nytt i Kina. Där lästes Konfucius och Mencius om med nya ögon. Fyra böckerna, som han samlade och kommenterade, blev under Yuandynastin grunden för ämbetsproven. Den som ville bli ämbetsman i Kina läste dem i flera hundra år.",
-        "en": "The same year, 1180, Zhu Xi reopened an old school in China. There Confucius and Mencius were read with new eyes. The Four Books, which he gathered and commented on, became the basis of the civil service exams under the Yuan dynasty. For several hundred years, anyone who wanted to be an official in China studied them.",
-        "de": "Im selben Jahr, 1180, eröffnete Zhu Xi in China eine alte Schule neu. Dort las man Konfuzius und Mengzi mit neuen Augen. Die Vier Bücher, die er zusammenstellte und kommentierte, wurden unter der Yuan-Dynastie zur Grundlage der Beamtenprüfungen. Wer in China Beamter werden wollte, las sie mehrere Hundert Jahre lang.",
-        "es": "Ese mismo año, 1180, Zhu Xi reabrió una antigua escuela en China. Allí se leía a Confucio y Mencio con ojos nuevos. Los Cuatro Libros, que él reunió y comentó, fueron desde la dinastía Yuan la base de los exámenes imperiales. Durante siglos los estudió quien quería ser funcionario en China.",
-        "fr": "La même année, en 1180, Zhu Xi rouvrit une ancienne école en Chine. On y relisait Confucius et Mencius d’un œil neuf. Les Quatre Livres, qu’il réunit et commenta, devinrent sous la dynastie Yuan la base des examens impériaux. Pendant des siècles, qui voulait devenir fonctionnaire en Chine les étudiait."
+        "sv": "Ungefär samtidigt, omkring 1180, öppnade Zhu Xi en gammal skola på nytt i Kina. Där lästes Konfucius och Mencius om med nya ögon. Fyra böckerna, som han samlade och kommenterade, blev under Yuandynastin grunden för ämbetsproven. Den som ville bli ämbetsman i Kina läste dem i flera hundra år.",
+        "en": "At about the same time, around 1180, Zhu Xi reopened an old school in China. There Confucius and Mencius were read with new eyes. The Four Books, which he gathered and commented on, became the basis of the civil service exams under the Yuan dynasty. For several hundred years, anyone who wanted to be an official in China studied them.",
+        "de": "Ungefähr zur selben Zeit, um 1180, eröffnete Zhu Xi in China eine alte Schule neu. Dort las man Konfuzius und Mengzi mit neuen Augen. Die Vier Bücher, die er zusammenstellte und kommentierte, wurden unter der Yuan-Dynastie zur Grundlage der Beamtenprüfungen. Wer in China Beamter werden wollte, las sie mehrere Hundert Jahre lang.",
+        "es": "Más o menos al mismo tiempo, hacia 1180, Zhu Xi reabrió una antigua escuela en China. Allí se leía a Confucio y Mencio con ojos nuevos. Los Cuatro Libros, que él reunió y comentó, fueron desde la dinastía Yuan la base de los exámenes imperiales. Durante siglos los estudió quien quería ser funcionario en China.",
+        "fr": "À peu près au même moment, vers 1180, Zhu Xi rouvrit une ancienne école en Chine. On y relisait Confucius et Mencius d’un œil neuf. Les Quatre Livres, qu’il réunit et commenta, devinrent sous la dynastie Yuan la base des examens impériaux. Pendant des siècles, qui voulait devenir fonctionnaire en Chine les étudiait."
       },
       "layers": [
         "events"
@@ -380,7 +380,7 @@
       "text": {
         "sv": "Hur håller man balansen på den hala jorden? Så har en forskare beskrivit den stora frågan för nahuafolkens tänkare, tlamatinime. Dikterna under Nezahualcoyotls namn säger att även jade spricker och guld går sönder. Men i ”blomma och sång”, i konsten, finns mening. Om han skrev dem själv är omstritt.",
         "en": "How do we keep our balance on the slippery earth? That is how one scholar has described the great question for the Nahua thinkers, the tlamatinime. The poems under Nezahualcoyotl’s name say that even jade cracks and gold breaks. But in “flower and song”, in art, there is meaning. Whether he wrote them himself is disputed.",
-        "de": "Wie hält man das Gleichgewicht auf der glatten Erde? So hat ein Forscher die große Frage der Denker der Nahua, der Tlamatinime, beschrieben. Die Gedichte unter Nezahualcoyotls Namen sagen, dass selbst Jade springt und Gold zerbricht. Doch in „Blume und Gesang“, in der Kunst, liegt Sinn. Ob er sie selbst schrieb, ist umstritten.",
+        "de": "Wie hält man das Gleichgewicht auf der glatten Erde? So wurde in der Forschung die große Frage der Denker der Nahua, der Tlamatinime, beschrieben. Die Gedichte unter Nezahualcoyotls Namen sagen, dass selbst Jade springt und Gold zerbricht. Doch in „Blume und Gesang“, in der Kunst, liegt Sinn. Ob er sie selbst schrieb, ist umstritten.",
         "es": "¿Cómo mantener el equilibrio en la tierra resbaladiza? Así ha descrito un investigador la gran pregunta de los pensadores nahuas, los tlamatinime. Los poemas que llevan el nombre de Nezahualcóyotl dicen que hasta el jade se quiebra y el oro se rompe. Pero en «flor y canto», en el arte, hay sentido. Se discute si los escribió él mismo.",
         "fr": "Comment garder l’équilibre sur la terre glissante ? C’est ainsi qu’un chercheur a décrit la grande question des penseurs nahuas, les tlamatinime. Les poèmes placés sous le nom de Nezahualcoyotl disent que même le jade se fend et que l’or se brise. Mais dans « fleur et chant », dans l’art, il y a du sens. On discute s’il les écrivit lui-même."
       },
@@ -412,9 +412,9 @@
       },
       "text": {
         "sv": "Spinoza var 23 år när hans församling uteslöt honom. Vad han hade sagt vet vi inte säkert. Senare skrev han att friheten att filosofera inte hotar freden i staten: det är tvärtom farligt att förbjuda den. Boken kom ut 1670 utan hans namn och väckte stor uppståndelse.",
-        "en": "Spinoza was 23 when his congregation expelled him. We do not know for certain what he had said. He later wrote that the freedom to philosophise does not threaten the peace of the state: on the contrary, it is dangerous to forbid it. The book came out in 1670 without his name and caused great alarm.",
+        "en": "Spinoza was 23 when his congregation expelled him. We do not know for certain what he had said. He later wrote that the freedom to philosophise does not threaten the peace of the state: on the contrary, it is dangerous to forbid it. The book came out in 1670 without his name and caused a great stir.",
         "de": "Spinoza war 23, als seine Gemeinde ihn ausschloss. Was er gesagt hatte, wissen wir nicht sicher. Später schrieb er, die Freiheit zu philosophieren bedrohe den Frieden im Staat nicht: Gefährlich sei es im Gegenteil, sie zu verbieten. Das Buch erschien 1670 ohne seinen Namen und erregte großes Aufsehen.",
-        "es": "Spinoza tenía 23 años cuando su comunidad lo expulsó. No sabemos con certeza qué había dicho. Más tarde escribió que la libertad de filosofar no amenaza la paz del Estado: al contrario, lo peligroso es prohibirla. El libro apareció en 1670 sin su nombre y causó gran alarma.",
+        "es": "Spinoza tenía 23 años cuando su comunidad lo expulsó. No sabemos con certeza qué había dicho. Más tarde escribió que la libertad de filosofar no amenaza la paz del Estado: al contrario, lo peligroso es prohibirla. El libro apareció en 1670 sin su nombre y causó un gran revuelo.",
         "fr": "Spinoza avait 23 ans quand sa communauté l’exclut. Nous ne savons pas avec certitude ce qu’il avait dit. Il écrivit plus tard que la liberté de philosopher ne menace pas la paix de l’État : c’est au contraire l’interdire qui est dangereux. Le livre parut en 1670 sans son nom et fit grand bruit."
       },
       "layers": [

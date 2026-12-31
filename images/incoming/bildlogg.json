@@ -11421,7 +11421,7 @@
     "caption": {
       "sv": "Mencius på ett porträtt från Yuandynastin (1279–1368), långt efter hans egen tid. Licens: Public domain.",
       "en": "Mencius in a portrait from the Yuan dynasty (1279–1368), long after his own time. Licence: Public domain.",
-      "de": "Mencius auf einem Porträt aus der Yuan-Dynastie (1279–1368), lange nach seiner eigenen Zeit. Lizenz: gemeinfrei.",
+      "de": "Mengzi auf einem Porträt aus der Yuan-Dynastie (1279–1368), lange nach seiner eigenen Zeit. Lizenz: gemeinfrei.",
       "es": "Mencio en un retrato de la dinastía Yuan (1279-1368), muy posterior a su propia época. Licencia: dominio público.",
       "fr": "Mencius sur un portrait de la dynastie Yuan (1279-1368), bien postérieur à son époque. Licence : domaine public."
     },
@@ -11916,5 +11916,75 @@
       "fr": "domaine public"
     },
     "source": "commons-bild-descartes-avhandling-om-metoden"
+  },
+  {
+    "file": "beauvoir-det-andra-konet-1949.webp",
+    "id": "beauvoir-det-andra-konet-1949",
+    "kind": "historisk",
+    "style": "affisch",
+    "caption": {
+      "sv": "Simone de Beauvoir vid ankomsten till Israel. Foto (1967) av Moshe Milner, inte från händelsens tid. Licens: CC BY-SA 3.0.",
+      "en": "Simone de Beauvoir arriving in Israel. Photo (1967) by Moshe Milner, not from the time of the event. Licence: CC BY-SA 3.0.",
+      "de": "Simone de Beauvoir bei der Ankunft in Israel. Foto (1967) von Moshe Milner, nicht aus der Zeit des Ereignisses. Lizenz: CC BY-SA 3.0.",
+      "es": "Simone de Beauvoir a su llegada a Israel. Foto (1967) de Moshe Milner, no de la época del acontecimiento. Licencia: CC BY-SA 3.0.",
+      "fr": "Simone de Beauvoir à son arrivée en Israël. Photo (1967) de Moshe Milner, et non de l’époque de l’événement. Licence : CC BY-SA 3.0."
+    },
+    "credit": "Moshe Milner / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-beauvoir-det-andra-konet-1949"
+  },
+  {
+    "file": "oruka-kenyas-visa-1970-talet.webp",
+    "id": "oruka-kenyas-visa-1970-talet",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Universitetet i Nairobi, där Odera Oruka arbetade. Nutida foto (2023) av EstherWikipedian, inte från händelsens tid. Licens: CC BY-SA 4.0.",
+      "en": "The University of Nairobi, where Odera Oruka worked. Present-day photo (2023) by EstherWikipedian, not from the time of the event. Licence: CC BY-SA 4.0.",
+      "de": "Die Universität Nairobi, an der Odera Oruka arbeitete. Heutiges Foto (2023) von EstherWikipedian, nicht aus der Zeit des Ereignisses. Lizenz: CC BY-SA 4.0.",
+      "es": "La Universidad de Nairobi, donde trabajó Odera Oruka. Foto actual (2023) de EstherWikipedian, no de la época del acontecimiento. Licencia: CC BY-SA 4.0.",
+      "fr": "L’université de Nairobi, où travaillait Odera Oruka. Photo actuelle (2023) de EstherWikipedian, et non de l’époque de l’événement. Licence : CC BY-SA 4.0."
+    },
+    "credit": "EstherWikipedian / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-oruka-kenyas-visa-1970-talet"
+  },
+  {
+    "file": "upanishaderna-vaxer-fram.webp",
+    "id": "upanishaderna-vaxer-fram",
+    "kind": "historisk",
+    "style": "indien-relief",
+    "caption": {
+      "sv": "En upanishad i en handskrift av Samaveda på palmblad, sanskrit med malayalamskrift, bevarad i Kerala. Avskriften gjordes 1800–1850 enligt filsidan, långt efter att texten kom till. Licens: CC0.",
+      "en": "An Upanishad in a palm-leaf manuscript of the Samaveda, Sanskrit in Malayalam script, preserved in Kerala. The copy was made in 1800–1850 according to the file page, long after the text was composed. Licence: CC0.",
+      "de": "Eine Upanishad in einer Palmblatt-Handschrift des Samaveda, Sanskrit in Malayalam-Schrift, aufbewahrt in Kerala. Die Abschrift entstand laut Dateiseite 1800–1850, lange nach dem Text. Lizenz: CC0.",
+      "es": "Una Upanishad en un manuscrito del Samaveda en hoja de palma, sánscrito en escritura malayalam, conservado en Kerala. La copia se hizo entre 1800 y 1850 según la página del archivo, mucho después del texto. Licencia: CC0.",
+      "fr": "Une Upanishad dans un manuscrit du Samaveda sur feuille de palmier, en sanskrit et en écriture malayalam, conservé au Kerala. La copie date de 1800-1850 selon la page du fichier, bien après la composition du texte. Licence : CC0."
+    },
+    "credit": "Ms Sarah Welch / Wikimedia Commons",
+    "license": "CC0",
+    "source": "commons-bild-upanishaderna-vaxer-fram"
+  },
+  {
+    "file": "vivekananda-i-chicago-1893.webp",
+    "id": "vivekananda-i-chicago-1893",
+    "kind": "historisk",
+    "style": "affisch",
+    "caption": {
+      "sv": "Vivekananda, efter ett foto som Thomas Harrison tog i Chicago i september 1893. Färglagd version. Licens: Public domain.",
+      "en": "Vivekananda, after a photo taken by Thomas Harrison in Chicago in September 1893. Coloured version. Licence: Public domain.",
+      "de": "Vivekananda, nach einem Foto, das Thomas Harrison im September 1893 in Chicago aufnahm. Kolorierte Fassung. Lizenz: gemeinfrei.",
+      "es": "Vivekananda, a partir de una foto que Thomas Harrison tomó en Chicago en septiembre de 1893. Versión coloreada. Licencia: dominio público.",
+      "fr": "Vivekananda, d’après une photo prise par Thomas Harrison à Chicago en septembre 1893. Version colorisée. Licence : domaine public."
+    },
+    "credit": "Thomas Harrison / Wikimedia Commons",
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-vivekananda-i-chicago-1893"
   }
 ]

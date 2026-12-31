@@ -1995,6 +1995,21 @@
       }
     },
     {
+      "eventId": "beauvoir-det-andra-konet-1949",
+      "eventTitle": "Simone de Beauvoir ger ut Det andra könet",
+      "file": "images/events/beauvoir-det-andra-konet-1949.webp",
+      "kind": "historisk",
+      "credit": "Moshe Milner / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-beauvoir-det-andra-konet-1949",
+        "title": "Simone De Beauvoir (cropped) – Moshe Milner (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Simone_De_Beauvoir_(cropped).jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "befjadrade-ormens-tempel",
       "eventTitle": "Den befjädrade ormens tempel i Teotihuacan",
       "file": "images/events/befjadrade-ormens-tempel.webp",
@@ -16014,6 +16029,21 @@
       }
     },
     {
+      "eventId": "oruka-kenyas-visa-1970-talet",
+      "eventTitle": "Odera Oruka intervjuar Kenyas visa",
+      "file": "images/events/oruka-kenyas-visa-1970-talet.webp",
+      "kind": "historisk",
+      "credit": "EstherWikipedian / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-oruka-kenyas-visa-1970-talet",
+        "title": "University of Nairobi Tower – EstherWikipedian (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:University_of_Nairobi_Tower.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "os-i-melbourne-1956",
       "eventTitle": "Olympiska spelen i Melbourne",
       "file": "images/events/os-i-melbourne-1956.webp",
@@ -26328,6 +26358,21 @@
       }
     },
     {
+      "eventId": "upanishaderna-vaxer-fram",
+      "eventTitle": "Upanishaderna växer fram",
+      "file": "images/events/upanishaderna-vaxer-fram.webp",
+      "kind": "historisk",
+      "credit": "Ms Sarah Welch / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-upanishaderna-vaxer-fram",
+        "title": "An Upanishad embedded in Sama Veda, Sanskrit manuscript in Thrissur Hindu monastery, Malayalam script - 1 – Ms Sarah Welch (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:An_Upanishad_embedded_in_Sama_Veda,_Sanskrit_manuscript_in_Thrissur_Hindu_monastery,_Malayalam_script_-_1.jpg",
+        "license": "CC0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "upproret-i-goma-1998",
       "eventTitle": "Upproret i Goma inleder kriget",
       "file": "images/events/upproret-i-goma-1998.webp",
@@ -27129,6 +27174,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Italy-0574_-_National_Monument_of_Victor_Emmanuel_II_(5173533482).jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "vivekananda-i-chicago-1893",
+      "eventTitle": "Vivekananda talar vid religionsparlamentet i Chicago",
+      "file": "images/events/vivekananda-i-chicago-1893.webp",
+      "kind": "historisk",
+      "credit": "Thomas Harrison / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-vivekananda-i-chicago-1893",
+        "title": "Swami Vivekananda 1893 Scanned Image – Thomas Harrison (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Swami_Vivekananda_1893_Scanned_Image.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
       }
     },
     {

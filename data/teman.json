@@ -858,11 +858,11 @@
         "fr": "Philosophie et histoire des idées"
       },
       "intro": {
-        "sv": "Vad kan vi veta, och hur ska vi leva? Här möts tänkare, skrifter och skolor från Kina, Indien, Korea, den islamiska världen, Afrika, Amerika och Europa. Se vilka som levde ungefär samtidigt, till exempel Konfucius och Sokrates, eller Zhu Xi och Ibn Rushd. Urvalet är inte heltäckande, och för de äldsta tänkarna är åren ofta osäkra.",
-        "en": "What can we know, and how should we live? Here you meet thinkers, writings and schools from China, India, Korea, the Islamic world, Africa, the Americas and Europe. See who lived at about the same time, such as Confucius and Socrates, or Zhu Xi and Ibn Rushd. The selection is not complete, and for the oldest thinkers the years are often uncertain.",
-        "de": "Was können wir wissen, und wie sollen wir leben? Hier begegnen Ihnen Denkerinnen und Denker, Schriften und Schulen aus China, Indien, Korea, der islamischen Welt, Afrika, Amerika und Europa. Sehen Sie, wer etwa zur selben Zeit lebte, zum Beispiel Konfuzius und Sokrates oder Zhu Xi und Ibn Ruschd. Die Auswahl ist nicht vollständig, und bei den ältesten sind die Jahre oft unsicher.",
-        "es": "¿Qué podemos saber y cómo debemos vivir? Aquí encontrará pensadores, escritos y escuelas de China, la India, Corea, el mundo islámico, África, América y Europa. Vea quiénes vivieron más o menos a la vez, como Confucio y Sócrates, o Zhu Xi e Ibn Rushd. La selección no es exhaustiva, y en los pensadores más antiguos los años suelen ser inciertos.",
-        "fr": "Que pouvons-nous savoir, et comment devons-nous vivre ? Vous rencontrerez ici des penseurs, des écrits et des écoles de Chine, d’Inde, de Corée, du monde islamique, d’Afrique, d’Amérique et d’Europe. Voyez qui vivait à peu près au même moment, comme Confucius et Socrate, ou Zhu Xi et Ibn Rushd. La sélection n’est pas exhaustive, et pour les penseurs les plus anciens les années sont souvent incertaines."
+        "sv": "Vad kan vi veta, och hur ska vi leva? Här möts tänkare, skrifter och skolor från Kina, Indien, Korea, Japan, den islamiska världen, Afrika, Amerika och Europa. Se vilka som levde ungefär samtidigt, till exempel Konfucius och Sokrates, eller Zhu Xi och Ibn Rushd. Urvalet är inte heltäckande, och för de äldsta tänkarna är åren ofta osäkra.",
+        "en": "What can we know, and how should we live? Here you meet thinkers, writings and schools from China, India, Korea, Japan, the Islamic world, Africa, the Americas and Europe. See who lived at about the same time, such as Confucius and Socrates, or Zhu Xi and Ibn Rushd. The selection is not complete, and for the oldest thinkers the years are often uncertain.",
+        "de": "Was können wir wissen, und wie sollen wir leben? Hier begegnen Ihnen Denkerinnen und Denker, Schriften und Schulen aus China, Indien, Korea, Japan, der islamischen Welt, Afrika, Amerika und Europa. Sehen Sie, wer etwa zur selben Zeit lebte, zum Beispiel Konfuzius und Sokrates oder Zhu Xi und Ibn Ruschd. Die Auswahl ist nicht vollständig, und bei den ältesten Denkerinnen und Denkern sind die Jahre oft unsicher.",
+        "es": "¿Qué podemos saber y cómo debemos vivir? Aquí encontrará pensadores, escritos y escuelas de China, la India, Corea, Japón, el mundo islámico, África, América y Europa. Vea quiénes vivieron más o menos a la vez, como Confucio y Sócrates, o Zhu Xi e Ibn Rushd. La selección no es exhaustiva, y en los pensadores más antiguos los años suelen ser inciertos.",
+        "fr": "Que pouvons-nous savoir, et comment devons-nous vivre ? Vous rencontrerez ici des penseurs, des écrits et des écoles de Chine, d’Inde, de Corée, du Japon, du monde islamique, d’Afrique, d’Amérique et d’Europe. Voyez qui vivait à peu près au même moment, comme Confucius et Socrate, ou Zhu Xi et Ibn Rushd. La sélection n’est pas exhaustive, et pour les penseurs les plus anciens les années sont souvent incertaines."
       },
       "events": [
         "ptahhoteps-lardomar",
@@ -892,6 +892,8 @@
         "zhu-xi-vita-hjortens-grotta-1180",
         "ibn-rushd-forsvarar-filosofin-1180",
         "maimonides-skriver-more-nebuchim",
+        "dogen-namnger-eihei-ji-1246",
+        "thomas-av-aquino-summa-1265",
         "gangesha-tankens-juvel",
         "person-ibn-khaldun",
         "ibn-khalduns-muqaddima",
