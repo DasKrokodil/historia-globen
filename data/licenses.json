@@ -1339,6 +1339,7 @@
         "commons-bild-vinter-os-i-innsbruck-1964",
         "commons-bild-yutyrannus",
         "commons-harbin-moraes-gra",
+        "commons-hauy-essai-1786",
         "commons-kvinneby",
         "commons-ll-ita-67b00b7faf",
         "commons-ll-mhy-95a2f42f94",
@@ -1349,6 +1350,7 @@
         "commons-ll-yor-4896e12bc1",
         "commons-ll-yor-fad190b49e",
         "commons-musik-joplin-maple-leaf-rag",
+        "commons-skrivram-stockholm-1871",
         "commons-vapen-trinidad-och-tobago",
         "correia-2020-pangaea-a",
         "courel-keramik-datering-bilaga",
@@ -2150,6 +2152,12 @@
       ]
     },
     {
+      "license": "CC BY-SA 2.0 KR",
+      "sourceIds": [
+        "commons-koreansk-punktskrift-2013"
+      ]
+    },
+    {
       "license": "CC BY-SA 2.5",
       "sourceIds": [
         "commons-bild-anundshog",
@@ -2463,6 +2471,7 @@
         "commons-musik-cumparsita-moazen",
         "commons-musik-guqin-yangguan",
         "commons-olympia-applena",
+        "commons-punktskriftsbok-wellmann-2009",
         "commons-roh-sursilvan-romontsch-ogg",
         "commons-torvald",
         "commons-vapen-barbados",
@@ -8161,6 +8170,7 @@
         "wp-niger",
         "wp-nigeria",
         "wp-nigerian-civil-war",
+        "wp-night-writing",
         "wp-nihon-shoki",
         "wp-nin-croatia",
         "wp-nineteenth-amendment",
@@ -14360,6 +14370,7 @@
         "commons-herakles-e701",
         "commons-herakles-f167",
         "commons-herakles-geryon-1379",
+        "commons-ishikawa-kuraji-1936",
         "commons-karta-brouscon-kompassros",
         "commons-karta-carta-marina-havsmonster",
         "commons-karta-carta-marina-sjoorm",
@@ -14388,6 +14399,7 @@
         "commons-te-pehi-kupe-moko",
         "commons-tempesta-hastar",
         "commons-tor-freja",
+        "commons-trocadero-deroy-1878",
         "cook-journal-wharton-1893",
         "cook-king-three-voyages-1821",
         "cook-voyage-south-pole-1777",

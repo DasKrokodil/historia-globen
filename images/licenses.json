@@ -28037,6 +28037,156 @@
       }
     },
     {
+      "tourId": "punktskriftens-historia",
+      "stepId": "a-till-j",
+      "file": "images/turer/punktskrift-a-till-j.webp",
+      "kind": "illustration",
+      "credit": "Egen illustration, Historia-globen",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "wp-braille",
+        "title": "Braille – Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Braille",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "bokstaver",
+      "file": "images/turer/hauy-essai-1786.webp",
+      "kind": "photo",
+      "credit": "Eunostos, Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-hauy-essai-1786",
+        "title": "Valentin Haüy, Essai sur l'éducation des enfants aveugles, trois pages.png – sidor ur Valentin Haüys bok, Paris 1786 (Wikimedia Commons, filsida; CC BY 4.0 enligt filsidan; upphov: Eunostos)",
+        "url": "https://commons.wikimedia.org/wiki/File:Valentin_Ha%C3%BCy,_Essai_sur_l'%C3%A9ducation_des_enfants_aveugles,_trois_pages.png",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "cellen",
+      "file": "images/turer/punktskrift-cellen.webp",
+      "kind": "illustration",
+      "credit": "Egen illustration, Historia-globen",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "wp-braille",
+        "title": "Braille – Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Braille",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "kongressen",
+      "file": "images/turer/trocadero-deroy-1878.webp",
+      "kind": "photo",
+      "credit": "Isidore Laurent Deroy, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-trocadero-deroy-1878",
+        "title": "Exposition universelle. Paris, 1878. Palais du Trocadéro, 1878 - Gallica.jpg – världsutställningen i Paris 1878 (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Isidore Laurent Deroy)",
+        "url": "https://commons.wikimedia.org/wiki/File:Exposition_universelle._Paris,_1878._Palais_du_Trocad%C3%A9ro,_1878_-_Gallica.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "marrakech",
+      "file": "images/turer/punktskriftsbok-wellmann-2009.webp",
+      "kind": "photo",
+      "credit": "Karl-Heinz Wellmann, Wikipedia, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-punktskriftsbok-wellmann-2009",
+        "title": "Braille book.JPG – bok i punktskrift bredvid samma bok i tryck, 2009 (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Karl-Heinz Wellmann, Wikipedia)",
+        "url": "https://commons.wikimedia.org/wiki/File:Braille_book.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "punkter",
+      "file": "images/turer/punktskrift-tolv-och-sex.webp",
+      "kind": "illustration",
+      "credit": "Egen illustration, Historia-globen",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "wp-night-writing",
+        "title": "Night writing – Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Night_writing",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "seoul",
+      "file": "images/turer/koreansk-punktskrift-2013.webp",
+      "kind": "photo",
+      "credit": "국립국어원 (National Institute of Korean Language), Wikimedia Commons",
+      "license": "CC BY-SA 2.0 KR",
+      "source": {
+        "id": "commons-koreansk-punktskrift-2013",
+        "title": "Korean Braille.jpg – hand på koreansk punktskrift, 2013 (Wikimedia Commons, filsida; CC BY-SA 2.0 KR enligt filsidan; upphov: 국립국어원 (National Institute of Korean Language))",
+        "url": "https://commons.wikimedia.org/wiki/File:Korean_Braille.jpg",
+        "license": "CC BY-SA 2.0 KR",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "sex-punkter",
+      "file": "images/turer/louis-braille-thiriat.webp",
+      "kind": "photo",
+      "credit": "Henri Thiriat, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-louis-brailles-punktskrift-1829",
+        "title": "Engraving of Louis Braille by Henri Thiriat (cropped) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Engraving_of_Louis_Braille_by_Henri_Thiriat_(cropped).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-30"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "stockholm",
+      "file": "images/turer/skrivram-stockholm-1871.webp",
+      "kind": "photo",
+      "credit": "Science Museum, London / Wellcome Images, Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "source": {
+        "id": "commons-skrivram-stockholm-1871",
+        "title": "Writing frame for the blind, Stockholm, Sweden Wellcome L0059116.jpg – skrivram för blinda, Stockholm 1871 (Wikimedia Commons, filsida; CC BY 4.0 enligt filsidan; upphov: Science Museum, London / Wellcome Images)",
+        "url": "https://commons.wikimedia.org/wiki/File:Writing_frame_for_the_blind,_Stockholm,_Sweden_Wellcome_L0059116.jpg",
+        "license": "CC BY 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "punktskriftens-historia",
+      "stepId": "tokyo",
+      "file": "images/turer/ishikawa-kuraji-1936.webp",
+      "kind": "photo",
+      "credit": "Okänd fotograf, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-ishikawa-kuraji-1936",
+        "title": "Ishikawa Kuraji, 1936.jpg – porträtt av Ishikawa Kuraji (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: okänd fotograf)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ishikawa_Kuraji,_1936.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "tourId": "rama-och-sita",
       "stepId": "ayodhya",
       "file": "images/turer/rama-i-skogen-bundi.webp",
