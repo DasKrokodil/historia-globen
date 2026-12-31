@@ -35720,12 +35720,9 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await tp.keyboard.press('Space');
       if (await fall.getAttribute('aria-expanded') !== 'false' || await lista.isVisible()) throw new Error('mellanslag fällde inte ihop Mytologier');
       if ((await fall.evaluate(e => e.getBoundingClientRect().height)) < 43.5) throw new Error('Mytologier är lägre än 44 px');
-      // Urval: rubriken står efter ämnena och före Personer och Kvinnors historia, och Tab går i samma ordning
-      const urval = await tp.evaluate(() => ({ rubrik: document.querySelector('#amne-ark .amne-urval > h3')?.textContent,
-        rader: [...document.querySelectorAll('#amne-ark .amne-urval [data-tema-rad]')].map(b => b.dataset.temaRad),
-        utanfor: document.querySelectorAll('#amne-ark .amne-post-tema').length - document.querySelectorAll('#amne-ark .amne-urval .amne-post-tema').length,
-        sist: document.querySelector('#amne-ark .amne-lista > li:last-child')?.className }));
-      if (urval.rubrik !== 'Urval' || urval.rader.join() !== 'personer,kvinnor' || urval.utanfor || urval.sist !== 'amne-urval') throw new Error(`Urval: ${JSON.stringify(urval)}`);
+      // Urval: rubriken står efter ämnena och före Personer och Kvinnors historia (DOM-ordningen är också tabbordningen)
+      const urval = await tp.evaluate(() => [...document.querySelectorAll('#amne-ark .amne-lista > li')].map(li => li.querySelector('h3')?.textContent ?? li.querySelector('.amne-val')?.dataset.temaRad ?? li.querySelector('.amne-val')?.dataset.amne));
+      if (urval.slice(-4).join() !== 'uppfinn,Urval,personer,kvinnor') throw new Error(`ordningen i slutet: ${urval.slice(-4).join()}`);
       const scroll = await tp.evaluate(() => { const a = document.getElementById('amne-ark'); return Math.max(document.documentElement.scrollWidth - innerWidth, a.scrollWidth - a.clientWidth); });
       if (scroll > 0) throw new Error(`sidscroll ${scroll} px`);
       await tp.keyboard.press('Escape');

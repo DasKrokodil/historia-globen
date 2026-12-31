@@ -7167,11 +7167,12 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 .amne-post .amne-val { flex: 1 1 0; min-width: 0; width: auto; }
 .amne-post .amne-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
 .amne-post.amne-har-mer .amne-val { flex: 1 1 0; }
-.amne-mer { flex: none; width: 44px; min-height: 52px; background: var(--night); border: 1px solid var(--line); border-radius: 10px; color: var(--brass); font: 400 24px/1 var(--f-body); cursor: pointer; transition: transform .15s; }
+.amne-mer { flex: none; width: 44px; min-height: 52px; background: var(--night); border: 1px solid var(--line); border-radius: 10px; color: var(--brass); font: 400 24px/1 var(--f-body); cursor: pointer; }
+.amne-mer > span { display: inline-block; transition: transform .15s; }
 .amne-mer:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
-.amne-post.amne-oppen .amne-mer { transform: rotate(90deg); }
+.amne-post.amne-oppen .amne-mer > span { transform: rotate(90deg); } /* bara pilen: en vriden knapp blev lika bred som raden var hög och stack ut ur arket (#5637) */
 .amne-post:not(.amne-har-mer) .amne-val { margin-right: 50px; } /* samma bredd på alla rader, med eller utan pil */
-.amne-post .amne-under { flex: 0 0 100%; margin: 0; padding: 0 0 6px 12px; }
+.amne-post .amne-under { flex: 0 0 100%; box-sizing: border-box; margin: 0; padding: 0 0 6px 12px; } /* utan border-box blev raden 12 px bredare än arket (#5637) */
 .amne-post .amne-under[hidden] { display: none; }
 .amne-grupp-rubrik { margin: 6px 0 4px; font-size: var(--fs-1, 12px); letter-spacing: .04em; text-transform: uppercase; color: var(--brass); }
 /* Raden som rutnät: prickar | namn | siffra, och beskrivningen på en rad under namnet över hela bredden */
@@ -7264,8 +7265,7 @@ body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { di
 /* Ämnesarket (#5637): raden som säger vad pilen leder till, rubriken Urval före raderna med Spela, och Mytologier som egen hopfälld grupp */
 .amne-post .amne-bakom { grid-column: 2 / span 2; grid-row: 3; font-size: var(--fs-1, 12px); line-height: 1.3; color: var(--brass-light); }
 .amne-bakom > span { white-space: nowrap; }
-.amne-urval > .amne-grupp-rubrik { margin: 6px 0; font-weight: 400; }
-.amne-urval-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.amne-urval > .amne-grupp-rubrik { margin: 6px 0 0; font-weight: 400; }
 .amne-under .amne-fall { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--brass); font: inherit; text-align: left; cursor: pointer; }
 .amne-fall::after { content: ""; margin-left: auto; margin-right: 6px; flex: none; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
 .amne-fall[aria-expanded="true"]::after { transform: rotate(-135deg) translateY(-1px); }

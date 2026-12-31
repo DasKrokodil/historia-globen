@@ -156,7 +156,7 @@ export async function createAmnenArk(app) {
     let under = li.querySelector('.amne-under');
     if (!under) {
       under = el('div', 'amne-under'); under.hidden = true; under.id = `amne-under-${amneId}`;
-      const mer = el('button', 'amne-mer', '›'); mer.type = 'button';
+      const mer = el('button', 'amne-mer'); mer.type = 'button'; mer.append(el('span', null, '›'));
       const rubrikNamn = rader.get(amneId).querySelector('.amne-namn').textContent;
       mer.setAttribute('aria-label', ui('amne.more', { name: rubrikNamn })); mer.title = ui('amne.more', { name: rubrikNamn });
       mer.setAttribute('aria-expanded', 'false'); mer.setAttribute('aria-controls', under.id);
@@ -209,7 +209,7 @@ export async function createAmnenArk(app) {
   const EGNA_TEMAN = ['personer', 'kvinnor'];
   // Rubriken Urval (#5637) skiljer raderna med Spela (personer, inte ämnen) från ämnesraderna ovanför
   loadThemes().then(teman => {
-    const urval = el('ul', 'amne-urval-lista'); urval.setAttribute('role', 'list'); urval.setAttribute('aria-labelledby', 'amne-urval-rubrik');
+    const urval = [];
     for (const id of EGNA_TEMAN) {
       const th = teman.find(x => x.id === id);
       if (!th) continue;
@@ -227,11 +227,11 @@ export async function createAmnenArk(app) {
       const spela = el('button', 'amne-religion-spela amne-tema-spela', ui('amne.religionPlay')); spela.type = 'button'; spela.dataset.temaSpela = id;
       spela.setAttribute('aria-label', ui('amne.religionPlayName', { name: t(th.name) }));
       spela.addEventListener('click', () => { valj('alla'); app.ff?.foldForTopic(); app.spelaUrval?.({ amne: null, tema: id, namn: t(th.name), ids }); });
-      li.append(b, spela); urval.append(li);
+      li.append(b, spela); urval.push(li);
     }
-    if (!urval.children.length) return;
-    const del = el('li', 'amne-urval'), rubrikUrval = el('h3', 'amne-grupp-rubrik', ui('amne.urval')); rubrikUrval.id = 'amne-urval-rubrik';
-    del.append(rubrikUrval, urval); lista.append(del);
+    if (!urval.length) return;
+    const rubrikRad = el('li', 'amne-urval'); rubrikRad.append(el('h3', 'amne-grupp-rubrik', ui('amne.urval')));
+    lista.append(rubrikRad, ...urval);
   });
   loadThemes().then(teman => {
     for (const th of teman.filter(x => !EGNA_TEMAN.includes(x.id))) underrad(amneForTema(th, data.byId, amnen), 'tema', ui('amne.themes'), 'amne-tema', th.id, t(th.name));
