@@ -167,6 +167,11 @@
             "fr": "Mythologie chinoise"
           },
           "tur": "nuwa-yu-och-chang-e"
+        },
+        {
+          "id": "akan",
+          "namn": { "sv": "Akanfolkens mytologi", "en": "Akan mythology", "de": "Mythologie der Akan", "es": "Mitología akan", "fr": "Mythologie akan" },
+          "tur": "nyame-asase-yaa-och-ananse"
         }
       ]
     },

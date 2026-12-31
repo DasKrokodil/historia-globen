@@ -1287,3 +1287,16 @@ Varje teckenspråk är ett eget språk med eget namn. Skriv *döv* (aldrig "döv
 | brittiskt teckenspråk (BSL) | British Sign Language (BSL) | Britische Gebärdensprache (BSL) | lengua de señas británica (BSL) | langue des signes britannique (BSL) |
 | franskt teckenspråk (LSF) | French Sign Language (LSF) | Französische Gebärdensprache (LSF) | lengua de señas francesa (LSF) | langue des signes française (LSF) |
 | svenskt teckenspråk | Swedish Sign Language | Schwedische Gebärdensprache | lengua de señas sueca | langue des signes suédoise |
+
+## Akanfolkens berättelser (#5530, 2026-12-31)
+
+Akan är flera folk: skriv *akanfolken*, och *asante*, *fante* eller *bono* när källan säger vilket. Gudarnas och gestalternas namn är desamma på alla språk. *Anansi* används bara om berättelserna i Karibien och Nederländerna.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| akanfolken | the Akan peoples | die Akan-Völker | los pueblos akan | les peuples akan |
+| asantefolket; fantefolket | the Asante; the Fante | die Asante; die Fante | los asante; los fante | les Ashanti; les Fanti |
+| Guldstolen | the Golden Stool | der Goldene Stuhl | el Trono de Oro | le Trône d’or |
+| spindelberättelser (anansesem) | spider stories | Spinnengeschichten | cuentos de la araña | contes de l’araignée |
+| skogsväsendet Mmoatia | the forest being Mmoatia | das Waldwesen Mmoatia | el ser del bosque Mmoatia | l’être de la forêt Mmoatia |
+| dagsnamn | day names | Tagesnamen | nombres de los días | noms des jours |
