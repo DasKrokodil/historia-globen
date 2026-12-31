@@ -1,0 +1,237 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "keltisk",
+  "characters": [
+    {
+      "id": "dagda",
+      "tale": {
+        "sv": "Dagda är kung, druid och en fadersgestalt för gudafolket Tuatha Dé Danann. Han är stor och skäggig och bär en kåpa med huva. Med ena änden av sin stav dödar han, och med den andra väcker han till liv. Hans kittel blir aldrig tom. När han ropar på sin harpa vid dess två namn hoppar den ned från väggen och kommer till honom.",
+        "en": "The Dagda is a king, a druid and a father figure to the divine people Tuatha Dé Danann. He is big and bearded and wears a hooded cloak. With one end of his staff he kills, and with the other he brings to life. His cauldron never runs empty. When he calls his harp by its two names, it leaps from the wall and comes to him.",
+        "de": "Dagda ist König, Druide und Vaterfigur des Göttervolks Tuatha Dé Danann. Er ist groß und bärtig und trägt einen Mantel mit Kapuze. Mit dem einen Ende seines Stabes tötet er, mit dem anderen erweckt er zum Leben. Sein Kessel wird nie leer. Wenn er seine Harfe bei ihren zwei Namen ruft, springt sie von der Wand und kommt zu ihm.",
+        "es": "Dagda es rey, druida y figura paterna del pueblo divino Tuatha Dé Danann. Es grande y barbudo y lleva una capa con capucha. Con un extremo de su bastón mata y con el otro da vida. Su caldero nunca se vacía. Cuando llama a su arpa por sus dos nombres, esta salta de la pared y acude a él.",
+        "fr": "Le Dagda est roi, druide et figure paternelle du peuple divin des Tuatha Dé Danann. Grand et barbu, il porte une cape à capuchon. D’un bout de son bâton il tue, de l’autre il rend la vie. Son chaudron n’est jamais vide. Quand il appelle sa harpe par ses deux noms, elle bondit du mur et vient à lui."
+      },
+      "origin": {
+        "sv": "Harpan finns i berättelsen om det andra slaget vid Mag Tuired. Vi känner gudarna genom medeltida irländska texter.",
+        "en": "The harp appears in the story of the Second Battle of Mag Tuired. We know the gods through medieval Irish texts.",
+        "de": "Die Harfe kommt in der Erzählung von der zweiten Schlacht von Mag Tuired vor. Wir kennen die Götter durch mittelalterliche irische Texte.",
+        "es": "El arpa aparece en el relato de la segunda batalla de Mag Tuired. Conocemos a los dioses por textos irlandeses medievales.",
+        "fr": "La harpe apparaît dans le récit de la seconde bataille de Mag Tuired. Nous connaissons les dieux par des textes irlandais médiévaux."
+      },
+      "home": {
+        "sv": "Dagda sägs bo i Brú na Bóinne, den stora högen Newgrange på östra Irland.",
+        "en": "The Dagda is said to live in Brú na Bóinne, the great mound of Newgrange in eastern Ireland.",
+        "de": "Dagda soll in Brú na Bóinne wohnen, dem großen Hügel Newgrange im Osten Irlands.",
+        "es": "Se dice que Dagda vive en Brú na Bóinne, el gran túmulo de Newgrange, en el este de Irlanda.",
+        "fr": "On dit que le Dagda habite Brú na Bóinne, le grand tumulus de Newgrange, dans l’est de l’Irlande."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "The Dagda, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Dagda"
+        }
+      ]
+    },
+    {
+      "id": "lugh",
+      "tale": {
+        "sv": "Lugh vill in i kungens hall, men dörrvakten släpper bara in den som kan något nytt. Lugh är smed, harpist, poet, krigare och mycket mer. Varje gång svarar vakten att de redan har en sådan. Då frågar Lugh om de har någon som kan allt på en gång, och han får komma in. Senare möter han Balor, vars öga dödar allt det ser. Lugh skjuter en slungsten rakt i ögat.",
+        "en": "Lugh wants to enter the king’s hall, but the doorkeeper only lets in someone with a new skill. Lugh is a smith, a harpist, a poet, a warrior and much more. Each time the doorkeeper answers that they already have one. So Lugh asks if they have anyone who can do it all at once, and he is let in. Later he faces Balor, whose eye kills everything it looks at. Lugh shoots a sling stone straight into the eye.",
+        "de": "Lugh möchte in die Halle des Königs, doch der Türhüter lässt nur ein, wer etwas Neues kann. Lugh ist Schmied, Harfenspieler, Dichter, Krieger und vieles mehr. Jedes Mal antwortet der Türhüter, so einen hätten sie schon. Da fragt Lugh, ob sie jemanden haben, der alles zugleich kann, und er darf hinein. Später steht er Balor gegenüber, dessen Auge alles tötet, was es ansieht. Lugh schießt ihm einen Schleuderstein mitten ins Auge.",
+        "es": "Lugh quiere entrar en el salón del rey, pero el portero solo admite a quien sepa algo nuevo. Lugh es herrero, arpista, poeta, guerrero y mucho más. Cada vez el portero responde que ya tienen uno. Entonces Lugh pregunta si tienen a alguien que sepa hacerlo todo a la vez, y lo dejan entrar. Más tarde se enfrenta a Balor, cuyo ojo mata todo lo que mira. Lugh le lanza una piedra con su honda directamente al ojo.",
+        "fr": "Lugh veut entrer dans la salle du roi, mais le portier n’admet que ceux qui savent faire quelque chose de nouveau. Lugh est forgeron, harpiste, poète, guerrier et bien plus. Chaque fois, le portier répond qu’ils en ont déjà un. Lugh demande alors s’ils ont quelqu’un qui sait tout faire à la fois, et on le laisse entrer. Plus tard, il affronte Balor, dont l’œil tue tout ce qu’il regarde. Lugh lui lance une pierre de fronde en plein œil."
+      },
+      "origin": {
+        "sv": "Berättelsen står i irländska texter från medeltiden om slaget vid Mag Tuired.",
+        "en": "The story is in medieval Irish texts about the Battle of Mag Tuired.",
+        "de": "Die Erzählung steht in mittelalterlichen irischen Texten über die Schlacht von Mag Tuired.",
+        "es": "El relato está en textos irlandeses medievales sobre la batalla de Mag Tuired.",
+        "fr": "Le récit se trouve dans des textes irlandais médiévaux sur la bataille de Mag Tuired."
+      },
+      "home": {
+        "sv": "Skördefesten Lughnasadh på Irland bär Lughs namn.",
+        "en": "The harvest festival Lughnasadh in Ireland bears Lugh’s name.",
+        "de": "Das Erntefest Lughnasadh in Irland trägt Lughs Namen.",
+        "es": "La fiesta de la cosecha Lughnasadh, en Irlanda, lleva el nombre de Lugh.",
+        "fr": "La fête des moissons Lughnasadh, en Irlande, porte le nom de Lugh."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Lugh, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lugh"
+        }
+      ]
+    },
+    {
+      "id": "brigid",
+      "tale": {
+        "sv": "Brigid har en son, Ruadán, som dödas i kriget mellan gudafolket och fomorerna. När hon sörjer honom ropar och sjunger hon på samma gång. Det sägs vara första gången någon sörjde så på Irland. En gammal ordbok berättar om tre systrar som alla heter Brigid. En hör ihop med diktning, en med läkekonst och en med smide.",
+        "en": "Brigid has a son, Ruadán, who is killed in the war between the divine people and the Fomorians. When she mourns him she wails and sings at the same time. This is said to be the first time anyone mourned like that in Ireland. An old glossary tells of three sisters all named Brigid. One is linked to poetry, one to healing and one to smithing.",
+        "de": "Brigid hat einen Sohn, Ruadán, der im Krieg zwischen dem Göttervolk und den Fomoriern getötet wird. Als sie um ihn trauert, klagt und singt sie zugleich. Es soll das erste Mal gewesen sein, dass in Irland jemand so trauerte. Ein altes Glossar erzählt von drei Schwestern, die alle Brigid heißen. Eine ist mit der Dichtung verbunden, eine mit der Heilkunst und eine mit dem Schmieden.",
+        "es": "Brigid tiene un hijo, Ruadán, que muere en la guerra entre el pueblo divino y los fomorianos. Al llorarlo, grita y canta a la vez. Se dice que fue la primera vez que alguien lloró así a un muerto en Irlanda. Un antiguo glosario habla de tres hermanas llamadas todas Brigid. Una está vinculada a la poesía, otra a la curación y otra a la forja.",
+        "fr": "Brigid a un fils, Ruadán, tué dans la guerre entre le peuple divin et les Fomoires. En le pleurant, elle crie et chante à la fois. Ce serait la première fois que quelqu’un pleurait ainsi un mort en Irlande. Un ancien glossaire parle de trois sœurs qui s’appellent toutes Brigid. L’une est liée à la poésie, une autre à la guérison et la troisième à la forge."
+      },
+      "origin": {
+        "sv": "Ordboken Sanas Cormaic är från 900-talet. Det finns få medeltida texter om Brigid, och de stämmer inte överens.",
+        "en": "The glossary Sanas Cormaic is from the 10th century. There are few medieval texts about Brigid, and they do not agree.",
+        "de": "Das Glossar Sanas Cormaic stammt aus dem 10. Jahrhundert. Es gibt nur wenige mittelalterliche Texte über Brigid, und sie stimmen nicht überein.",
+        "es": "El glosario Sanas Cormaic es del siglo X. Hay pocos textos medievales sobre Brigid y no coinciden entre sí.",
+        "fr": "Le glossaire Sanas Cormaic date du Xe siècle. Il existe peu de textes médiévaux sur Brigid, et ils ne concordent pas."
+      },
+      "home": {
+        "sv": "Berättelserna hör hemma på Irland. Ingen särskild plats nämns i källan.",
+        "en": "The stories belong to Ireland. The source names no particular place.",
+        "de": "Die Erzählungen gehören nach Irland. Einen bestimmten Ort nennt die Quelle nicht.",
+        "es": "Los relatos pertenecen a Irlanda. La fuente no menciona ningún lugar concreto.",
+        "fr": "Les récits appartiennent à l’Irlande. La source ne mentionne aucun lieu précis."
+      },
+      "note": {
+        "sv": "Helgonet Brigid av Kildare har samma namn. Forskarna är oense om de två hänger ihop.",
+        "en": "Saint Brigid of Kildare has the same name. Scholars disagree on whether the two are connected.",
+        "de": "Die heilige Brigid von Kildare trägt denselben Namen. Ob beide zusammenhängen, ist in der Forschung umstritten.",
+        "es": "Santa Brígida de Kildare lleva el mismo nombre. Los investigadores no se ponen de acuerdo sobre si están relacionadas.",
+        "fr": "Sainte Brigide de Kildare porte le même nom. Les chercheurs ne s’accordent pas sur un lien entre les deux."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Brigid, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Brigid"
+        }
+      ]
+    },
+    {
+      "id": "morrigan",
+      "tale": {
+        "sv": "Morrígan kommer till hjälten Cú Chulainn som en ung kvinna och erbjuder honom sin kärlek och sin hjälp. Han säger nej. När han sedan slåss vid vadstället anfaller hon honom, först som en ål som fäller honom, sedan som en varg och till sist som en vit kviga med röda öron. Han sårar henne varje gång och vinner ändå sin strid.",
+        "en": "The Morrígan comes to the hero Cú Chulainn as a young woman and offers him her love and her help. He says no. When he then fights at the ford she attacks him, first as an eel that trips him, then as a wolf and finally as a white heifer with red ears. He wounds her each time and still wins his fight.",
+        "de": "Morrígan kommt als junge Frau zum Helden Cú Chulainn und bietet ihm ihre Liebe und ihre Hilfe an. Er lehnt ab. Als er dann an der Furt kämpft, greift sie ihn an, zuerst als Aal, der ihn zu Fall bringt, dann als Wolf und schließlich als weiße Färse mit roten Ohren. Er verwundet sie jedes Mal und gewinnt dennoch seinen Kampf.",
+        "es": "Morrígan se presenta ante el héroe Cú Chulainn como una mujer joven y le ofrece su amor y su ayuda. Él la rechaza. Después, cuando lucha en el vado, ella lo ataca, primero como una anguila que lo hace caer, luego como un lobo y por último como una novilla blanca de orejas rojas. Él la hiere cada vez y aun así gana su combate.",
+        "fr": "La Morrígan vient trouver le héros Cú Chulainn sous les traits d’une jeune femme et lui offre son amour et son aide. Il refuse. Quand il combat ensuite au gué, elle l’attaque, d’abord en anguille qui le fait tomber, puis en loup et enfin en génisse blanche aux oreilles rouges. Il la blesse chaque fois et remporte tout de même son combat."
+      },
+      "origin": {
+        "sv": "Berättelsen står i det irländska eposet Táin Bó Cúailnge, som skrevs ned på medeltiden.",
+        "en": "The story is in the Irish epic Táin Bó Cúailnge, written down in the Middle Ages.",
+        "de": "Die Erzählung steht im irischen Epos Táin Bó Cúailnge, das im Mittelalter aufgeschrieben wurde.",
+        "es": "El relato está en la epopeya irlandesa Táin Bó Cúailnge, puesta por escrito en la Edad Media.",
+        "fr": "Le récit se trouve dans l’épopée irlandaise Táin Bó Cúailnge, mise par écrit au Moyen Âge."
+      },
+      "home": {
+        "sv": "Striderna vid vadställena utspelar sig i Ulster på norra Irland.",
+        "en": "The fights at the fords take place in Ulster in northern Ireland.",
+        "de": "Die Kämpfe an den Furten spielen in Ulster im Norden Irlands.",
+        "es": "Los combates en los vados tienen lugar en el Úlster, en el norte de Irlanda.",
+        "fr": "Les combats aux gués se déroulent en Ulster, dans le nord de l’Irlande."
+      },
+      "note": {
+        "sv": "Morrígan beskrivs ofta som tre systrar. Källorna skiljer sig om vilka de är.",
+        "en": "The Morrígan is often described as three sisters. The sources differ on who they are.",
+        "de": "Morrígan wird oft als drei Schwestern beschrieben. Die Quellen sind sich nicht einig, wer sie sind.",
+        "es": "A Morrígan se la describe a menudo como tres hermanas. Las fuentes no coinciden en quiénes son.",
+        "fr": "La Morrígan est souvent décrite comme trois sœurs. Les sources divergent sur leur identité."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "The Morrígan, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Morr%C3%ADgan"
+        }
+      ]
+    },
+    {
+      "id": "cu-chulainn",
+      "tale": {
+        "sv": "Som barn heter han Sétanta. Han dödar Culanns vakthund i självförsvar och lovar att vakta i dess ställe. Därför kallas han Cú Chulainn, Culanns hund. Man förutspår att han ska bli berömd för alltid men leva kort. När han är sjutton år försvarar han ensam Ulster mot drottning Medbs armé. När han är nära döden binder han sig vid en sten för att dö stående.",
+        "en": "As a child he is called Sétanta. He kills Culann’s guard dog in self-defence and promises to stand guard in its place. That is why he is called Cú Chulainn, Culann’s hound. It is foretold that he will be famous for ever but live a short life. At seventeen he defends Ulster alone against the army of Queen Medb. When he is close to death he ties himself to a stone so that he can die standing.",
+        "de": "Als Kind heißt er Sétanta. Er tötet Culanns Wachhund in Notwehr und verspricht, an dessen Stelle zu wachen. Deshalb heißt er Cú Chulainn, der Hund des Culann. Es wird vorhergesagt, dass er ewigen Ruhm, aber nur ein kurzes Leben haben wird. Mit siebzehn verteidigt er Ulster allein gegen das Heer der Königin Medb. Dem Tod nahe, bindet er sich an einen Stein, um im Stehen zu sterben.",
+        "es": "De niño se llama Sétanta. Mata en defensa propia al perro guardián de Culann y promete vigilar en su lugar. Por eso lo llaman Cú Chulainn, el perro de Culann. Se predice que será famoso para siempre, pero que vivirá poco. A los diecisiete años defiende solo el Úlster contra el ejército de la reina Medb. Cuando está a punto de morir, se ata a una piedra para morir de pie.",
+        "fr": "Enfant, il s’appelle Sétanta. Il tue le chien de garde de Culann pour se défendre et promet de monter la garde à sa place. C’est pourquoi on l’appelle Cú Chulainn, le chien de Culann. On prédit qu’il sera célèbre à jamais, mais que sa vie sera brève. À dix-sept ans, il défend seul l’Ulster contre l’armée de la reine Medb. Près de mourir, il s’attache à une pierre pour mourir debout."
+      },
+      "origin": {
+        "sv": "Berättelserna hör till Ulstercykeln, en samling irländska sagor. Den mest kända är Táin Bó Cúailnge.",
+        "en": "The stories belong to the Ulster Cycle, a group of Irish tales. The best known is Táin Bó Cúailnge.",
+        "de": "Die Erzählungen gehören zum Ulster-Zyklus, einer Gruppe irischer Sagen. Die bekannteste ist Táin Bó Cúailnge.",
+        "es": "Los relatos pertenecen al Ciclo del Úlster, un conjunto de sagas irlandesas. El más conocido es Táin Bó Cúailnge.",
+        "fr": "Les récits appartiennent au cycle d’Ulster, un ensemble de légendes irlandaises. Le plus connu est Táin Bó Cúailnge."
+      },
+      "home": {
+        "sv": "Ulster på norra Irland. En staty av den döende Cú Chulainn står i huvudpostkontoret i Dublin.",
+        "en": "Ulster in northern Ireland. A statue of the dying Cú Chulainn stands in the General Post Office in Dublin.",
+        "de": "Ulster im Norden Irlands. Eine Statue des sterbenden Cú Chulainn steht im Hauptpostamt in Dublin.",
+        "es": "El Úlster, en el norte de Irlanda. En la Oficina General de Correos de Dublín hay una estatua de Cú Chulainn moribundo.",
+        "fr": "L’Ulster, dans le nord de l’Irlande. Une statue de Cú Chulainn mourant se trouve à la Poste centrale de Dublin."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Cú Chulainn, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/C%C3%BA_Chulainn"
+        }
+      ]
+    },
+    {
+      "id": "medb",
+      "tale": {
+        "sv": "Medb vill vara lika rik som sin man Ailill. När de jämför allt de äger har han en präktig tjur mer än hon. Bara en tjur på Irland är lika fin, Donn Cúailnge i Ulster. Ägaren vill först låna ut den. Men när ett av Medbs sändebud är berusat och skryter om att de annars hade tagit den med våld säger han nej. Då samlar Medb en armé och går i krig.",
+        "en": "Medb wants to be as rich as her husband Ailill. When they compare everything they own, he has one splendid bull more than she does. Only one bull in Ireland is as fine, Donn Cúailnge in Ulster. Its owner is willing to lend it at first. But when Medb’s messenger drunkenly boasts that they would otherwise have taken it by force, he refuses. So Medb gathers an army and goes to war.",
+        "de": "Medb will ebenso reich sein wie ihr Mann Ailill. Als sie ihren Besitz vergleichen, hat er einen prächtigen Stier mehr als sie. Nur ein Stier in Irland ist ebenso schön, Donn Cúailnge in Ulster. Der Besitzer will ihn zunächst verleihen. Doch als Medbs Bote betrunken prahlt, sonst hätten sie ihn mit Gewalt genommen, lehnt er ab. Da sammelt Medb ein Heer und zieht in den Krieg.",
+        "es": "Medb quiere ser tan rica como su esposo Ailill. Cuando comparan todo lo que tienen, él posee un toro magnífico más que ella. Solo hay un toro igual en Irlanda, Donn Cúailnge, en el Úlster. Su dueño acepta al principio prestarlo. Pero cuando un mensajero de Medb, borracho, presume de que si no lo habrían tomado por la fuerza, se niega. Entonces Medb reúne un ejército y va a la guerra.",
+        "fr": "Medb veut être aussi riche que son mari Ailill. Quand ils comparent tous leurs biens, il a un superbe taureau de plus qu’elle. Un seul taureau d’Irlande est aussi beau, Donn Cúailnge, en Ulster. Son propriétaire accepte d’abord de le prêter. Mais quand un messager de Medb, ivre, se vante qu’ils l’auraient sinon pris de force, il refuse. Medb rassemble alors une armée et part en guerre."
+      },
+      "origin": {
+        "sv": "Berättelsen står i det irländska eposet Táin Bó Cúailnge, som skrevs ned på medeltiden.",
+        "en": "The story is in the Irish epic Táin Bó Cúailnge, written down in the Middle Ages.",
+        "de": "Die Erzählung steht im irischen Epos Táin Bó Cúailnge, das im Mittelalter aufgeschrieben wurde.",
+        "es": "El relato está en la epopeya irlandesa Táin Bó Cúailnge, puesta por escrito en la Edad Media.",
+        "fr": "Le récit se trouve dans l’épopée irlandaise Táin Bó Cúailnge, mise par écrit au Moyen Âge."
+      },
+      "home": {
+        "sv": "Medb härskar från Cruachan, dagens Rathcroghan i grevskapet Roscommon på västra Irland.",
+        "en": "Medb rules from Cruachan, present-day Rathcroghan in County Roscommon in the west of Ireland.",
+        "de": "Medb herrscht von Cruachan aus, dem heutigen Rathcroghan in der Grafschaft Roscommon im Westen Irlands.",
+        "es": "Medb gobierna desde Cruachan, la actual Rathcroghan, en el condado de Roscommon, en el oeste de Irlanda.",
+        "fr": "Medb règne depuis Cruachan, l’actuel Rathcroghan, dans le comté de Roscommon, dans l’ouest de l’Irlande."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Medb, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Medb"
+        }
+      ]
+    },
+    {
+      "id": "branwen",
+      "tale": {
+        "sv": "Branwen gifter sig med Irlands kung Matholwch. Men hennes halvbror har skadat kungens hästar, och på Irland får hon betala för det. Hon skickas till köket och blir slagen varje dag. I hemlighet tämjer hon en stare och skickar den över havet med ett budskap till sin bror, kungen Bendigeidfran. Han kommer med en här för att rädda henne. I kriget som följer dör nästan alla.",
+        "en": "Branwen marries Matholwch, king of Ireland. But her half-brother has injured the king’s horses, and in Ireland she has to pay for it. She is sent to the kitchen and beaten every day. In secret she tames a starling and sends it across the sea with a message to her brother, King Bendigeidfran. He comes with an army to rescue her. In the war that follows almost everyone dies.",
+        "de": "Branwen heiratet Matholwch, den König von Irland. Doch ihr Halbbruder hat die Pferde des Königs verletzt, und in Irland muss sie dafür büßen. Sie wird in die Küche geschickt und jeden Tag geschlagen. Heimlich zähmt sie einen Star und schickt ihn mit einer Botschaft über das Meer zu ihrem Bruder, König Bendigeidfran. Er kommt mit einem Heer, um sie zu retten. Im folgenden Krieg sterben fast alle.",
+        "es": "Branwen se casa con Matholwch, rey de Irlanda. Pero su hermanastro ha herido a los caballos del rey, y en Irlanda ella tiene que pagarlo. La mandan a la cocina y la golpean todos los días. En secreto amaestra un estornino y lo envía al otro lado del mar con un mensaje para su hermano, el rey Bendigeidfran. Él llega con un ejército para rescatarla. En la guerra que sigue mueren casi todos.",
+        "fr": "Branwen épouse Matholwch, roi d’Irlande. Mais son demi-frère a blessé les chevaux du roi, et en Irlande elle doit le payer. On l’envoie aux cuisines et on la bat chaque jour. En secret, elle apprivoise un étourneau et l’envoie par-delà la mer avec un message pour son frère, le roi Bendigeidfran. Il arrive avec une armée pour la sauver. Dans la guerre qui suit, presque tous meurent."
+      },
+      "origin": {
+        "sv": "Berättelsen är den andra delen av Mabinogi, på medeltida walesiska. Den finns i Rhydderchs vita bok och Hergests röda bok.",
+        "en": "The story is the second branch of the Mabinogi, in medieval Welsh. It is found in the White Book of Rhydderch and the Red Book of Hergest.",
+        "de": "Die Erzählung ist der zweite Zweig des Mabinogi, in mittelalterlichem Walisisch. Sie steht im Weißen Buch von Rhydderch und im Roten Buch von Hergest.",
+        "es": "El relato es la segunda rama del Mabinogi, en galés medieval. Está en el Libro Blanco de Rhydderch y en el Libro Rojo de Hergest.",
+        "fr": "Le récit est la deuxième branche du Mabinogi, en gallois médiéval. Il figure dans le Livre blanc de Rhydderch et le Livre rouge de Hergest."
+      },
+      "home": {
+        "sv": "Bröllopet avtalas i Harlech i Wales. Sedan flyttar berättelsen till Irland.",
+        "en": "The marriage is agreed at Harlech in Wales. The story then moves to Ireland.",
+        "de": "Die Hochzeit wird in Harlech in Wales vereinbart. Danach spielt die Erzählung in Irland.",
+        "es": "La boda se acuerda en Harlech, en Gales. Después el relato pasa a Irlanda.",
+        "fr": "Le mariage est conclu à Harlech, au pays de Galles. Le récit se poursuit ensuite en Irlande."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Branwen ferch Llŷr, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Branwen_ferch_Ll%C5%B7r"
+        }
+      ]
+    }
+  ]
+}
