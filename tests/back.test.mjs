@@ -118,3 +118,15 @@ test('kort på sidans första post: en markering, och en ny adress ovanpå den t
   assert.ok(!stack.some(e => e.state?.yta));
   assert.equal(card.open, true);
 });
+
+// #5576: webbläsaren behåller högst 50 poster. Vid taket växer history.length inte, och en ny adress togs för Tillbaka: kortet stängdes och
+// den gamla vyn skrevs över länken.
+test('full historik (50 poster): en ny adress med ett öppet kort läses in, den tas inte för Tillbaka (#5576)', t => {
+  const { stack, back, card, loc } = cardSetup(t);
+  while (stack.length < 50) stack.unshift({ state: { nr: 0 } });
+  back.sync();
+  stack.shift(); stack.push({ state: null }); loc.hash = '#y=1914'; // location.hash = … vid taket: den äldsta posten försvinner
+  assert.equal(back.consume({ state: null }), false);
+  assert.equal(card.open, true);
+  assert.equal(card.kept, 0);
+});

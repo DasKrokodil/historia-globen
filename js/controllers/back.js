@@ -10,13 +10,15 @@
 // föregående vy i sin helhet. Kortet får ingen egen post: popstate har landat på föregående vy, kortet stängs och vyn läggs överst igen
 // (keepView). Bara på sidans första post (FIRST, js/controllers/address.js) finns inget att gå tillbaka till utom en annan sida, så där läggs
 // en markering som för ytorna. Byter vyn medan den ligger överst ersätter vyn markeringen (release), så att ingen död post blir kvar.
-// Posterna numreras (SEQ), så att Framåt inte tas för Tillbaka, och en ny adress (location.hash) känns igen på att historiken har växt.
+// Posterna numreras (SEQ), så att Framåt inte tas för Tillbaka, och en ny adress (location.hash) känns igen på att historiken har växt (eller är full).
 //
 // Kontraktet mot js/controllers/address.js: popstate-lyssnaren frågar först `consume()`; ger den true har Tillbaka redan hanterats här och
 // vyn ska inte läsas in igen. Adressen skriver med history.state kvar (replaceState) så att markeringen inte skrivs över.
 
 const MARK = 'yta';
 const SEQ = 'nr';
+// Webbläsaren behåller högst så många poster (Chromium och Firefox). Där slutar history.length att växa, och en ny adress känns inte längre igen på längden.
+const HISTORY_CAP = 50;
 export const FIRST = 'forsta';
 
 export function createBack({ surfaces, hash = () => location.hash, history: hist = () => history, interval = 300, keepView = () => {} } = {}) {
@@ -67,7 +69,9 @@ export function createBack({ surfaces, hash = () => location.hash, history: hist
   function consume(ev) {
     own = false;
     const from = seq, to = ev?.state?.[SEQ];
-    const added = ev?.state == null && h().length > length; // en ny adress: ett Tillbaka ökar aldrig längden
+    // En ny adress: ett Tillbaka ökar aldrig längden. Vid taket (#5576) står längden still; en post utan tillstånd räknas då som ny, eftersom vyerna
+    // man går tillbaka till har fått ett nummer (stamp).
+    const added = ev?.state == null && (h().length > length || h().length >= HISTORY_CAP);
     if (to != null) seq = to;
     if (skip === 0 && !added) acted = false;
     if (skip > 0) {
