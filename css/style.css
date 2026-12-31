@@ -572,6 +572,20 @@ body {
   font: 600 12px/1 var(--f-mono); /* förut 11 px (#2272) */
 }
 
+/* Antalsmärket på knappen Samtidigt (#5637): samma mässingsmärke som Visste du?. I bred skärm står det efter ordet ("Samtidigt 55"); smalare än 1101 px
+   ligger det som en liten pill över knappens högra hörn, så att knappen inte blir bredare och toppraden inte bryts. Under en tur, när knappen väntar, visas det inte. */
+.chip-btn .count.panel-badge[hidden], .panel-toggle.is-waiting .count.panel-badge { display: none; }
+@media (max-width: 1100px) {
+  .split-btn > #btn-panel { position: relative; }
+  .chip-btn .count.panel-badge { position: absolute; top: -6px; right: -3px; margin: 0; pointer-events: none; box-shadow: 0 0 0 2px var(--night); padding: 1px 4px; }
+}
+/* Franska och spanska står på två rader på telefon, och första raden når hörnet: pillen ligger då nere till höger, smalare. Med Större text finns ingen
+   fri yta alls, och då visas den inte (talet står kvar i knappens namn och i listan). */
+@media (max-width: 450px) {
+  .top-actions .chip-btn .count.panel-badge:is(:lang(es), :lang(fr)) { top: auto; bottom: -6px; right: -5px; min-width: 0; padding: 1px 2px; }
+  .app:is(.ui-big, .ui-huge) .top-actions .chip-btn .count.panel-badge:is(:lang(es), :lang(fr)) { display: none; }
+}
+
 /* ---------- presentationsläge (#488) ----------
    Aktiveras bara av ?presentation=1 och bara från 761 px (#1457): js/controllers/presentation.js sätter ingen klass i smal
    skärm, så Avsluta kan inte täcka årtalet där. Normalvyn får inga ändrade variabler eller mått. */
@@ -1430,7 +1444,9 @@ body {
 .teacher-prehist-sources a { display: inline-block; min-height: 24px; line-height: 24px; color: var(--parchment); }
 @media (pointer: coarse) { .teacher-prehist-sources a { min-height: 44px; line-height: 44px; } .detail [data-deep-ages-more] { min-height: 44px; } }
 .teacher-prehist-sources a:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; border-radius: 3px; }
-.teacher-lessons, .teacher-actions { list-style: none; margin: 8px 0 0; padding: 0; }
+.teacher-lessons, .teacher-actions, .teacher-grade-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.teacher-grade { margin: 12px 0 0; font: 600 14px/1.3 var(--f-body); color: var(--parchment); }
+.teacher-grade-list { margin-top: 0; }
 .teacher-lessons[hidden], .teacher-empty[hidden] { display: none; }
 .teacher-lesson { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; padding: 8px 0; }
 .teacher-lesson + .teacher-lesson { border-top: 1px solid var(--line); }
@@ -1785,6 +1801,7 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .app:is(.ui-big, .ui-huge):not(.duk) .tour-question, .app:is(.ui-big, .ui-huge):not(.duk) .tour-status { font-size: calc(14px * var(--ui-scale)); }
 .app:is(.ui-big, .ui-huge):not(.duk) .tour-progress, .app:is(.ui-big, .ui-huge):not(.duk) .tour-chapter { font-size: calc(11px * var(--ui-scale)); }
 .app:is(.ui-big, .ui-huge):not(.duk) .tour-name { font-size: calc(11.5px * var(--ui-scale)); }
+.app:is(.ui-big, .ui-huge):not(.duk) .tour-yearnote { font-size: calc(12px * var(--ui-scale)); }
 .app:is(.ui-big, .ui-huge):not(.duk) .tour-next { min-height: calc(44px * var(--ui-scale)); padding: calc(8px * var(--ui-scale)) calc(16px * var(--ui-scale)); font-size: calc(13px * var(--ui-scale)); }
 .app:is(.ui-big, .ui-huge):not(.duk) .link-btn { font-size: calc(12.5px * var(--ui-scale)); min-height: calc(24px * var(--ui-scale)); }
 /* Lektionsbandet och kortet i lektionen: de egna storlekarna från 1 600 och 2 200 px (#1572, ovan) räknas med förstoringen */
@@ -1816,6 +1833,8 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .tour-meter .is-done { background: var(--brass-deep); }
 .tour-meter .is-current { background: var(--brass); }
 .tour-progress { margin: 0; font: 500 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); }
+.tour-yearnote { flex: 0 1 auto; min-width: 0; margin: 0 0 0 auto; text-align: right; font: 500 12px/1 var(--f-body); color: var(--parchment); }
+.tour-yearnote[hidden], .tour-card.is-ending .tour-yearnote { display: none; }
 .tour-head .panel-x { position: relative; float: none; margin: -4px -6px 0 0; flex: none; }
 .tour-name { margin: 6px 0 0; font: 500 11.5px/1.3 var(--f-mono); color: var(--parchment-dim); }
 .tour-title { margin: 6px 0 0; font: 400 22px/1.15 var(--f-display); color: var(--parchment); }

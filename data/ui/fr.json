@@ -755,6 +755,10 @@
     "{count} événement en cours {at}",
     "{count} événements en cours {at}"
   ],
+  "panel.nowCount": [
+    "{n} événement en cours",
+    "{n} événements en cours"
+  ],
   "panel.noneAt": "Rien en cours exactement {at}",
   "status.year": "{at} : {count}.",
   "status.hits": [
@@ -1541,6 +1545,7 @@
   "teacher.intro": "Aucune connexion ni aucun compte d’élève n’est nécessaire, et le site ne conserve rien sur les élèves.",
   "teacher.lessons": "Leçons",
   "teacher.lessonsText": "Des leçons toutes prêtes. En mode leçon, la plupart des menus sont masqués et le temps reste dans les années de la leçon.",
+  "teacher.gradeHeading": "{grades}",
   "teacher.noLessons": "Les leçons n’ont pas pu être chargées pour le moment. Rechargez la page et réessayez.",
   "teacher.metre.title": "Quelle est la longueur du temps ?",
   "teacher.metre.p1": "Imagine une frise chronologique d’environ un mètre de long. 1 millimètre représente 100 ans et 1 centimètre représente 1 000 ans.",
@@ -1795,6 +1800,7 @@
   "tour.trip.confirm": "Tu es en train de faire autre chose. Veux-tu l'arrêter et commencer le voyage ?",
   "tour.trip.endAndStart": "Arrêter ce que tu fais et commencer le voyage",
   "tour.listen": "Écouter",
+  "tour.yearNotStory": "Pas l’année du récit",
   "tour.listenStop": "Arrêter",
   "tour.resume.begin": "Commencer le voyage",
   "tour.resume.restart": "Voyager depuis le début",
