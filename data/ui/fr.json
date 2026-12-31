@@ -1243,6 +1243,7 @@
   "lesson.endAnnounce": "C’était la dernière étape de la leçon. Pour quitter la leçon : « {done} » ou « {exit} ».",
   "tour.endAnnounce": "C’était la dernière étape de la visite.",
   "tour.left": "La visite est terminée. Vous restez à l’année {year}.",
+  "tour.quit": "Vous avez quitté la visite. Vous restez à l’année {year}.",
   "tour.backToYear": "Revenir à {year}",
   "lesson.left": "La leçon est terminée. Vous restez à l’année {year}.",
   "duk.start": "Afficher sur le grand écran",
