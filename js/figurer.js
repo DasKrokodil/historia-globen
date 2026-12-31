@@ -334,8 +334,10 @@ export function createFigurer(app, { bara = null } = {}) {
       const sjo = route.legs.filter(l => l.mode === 'ship');
       const etapp = (!franBorjan && sjo.find(l => l.to > ar)) || sjo[0];
       if (!await app.startFocus(`route:${route.id}`, { origin }) || !foljs()) return;
-      app.playback.startAt(etapp.from);
-      timeline.year = etapp.from;
+      // Från listan Se resorna (#5245): ett par dagar efter avresan (tidslinjen räknar hela dagar), så att avfärdsstoppet inte pausar direkt
+      const fran = franBorjan ? etapp.from + 2 / 365 : etapp.from;
+      app.playback.startAt(fran);
+      timeline.year = fran;
       app.refresh();
     }
     sattFolj(true);

@@ -36841,6 +36841,13 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         await rad.click();
         await tp.locator('[data-resor-spela="magellan-elcano"]').click();
         await tp.waitForFunction(() => location.hash.includes('f=route:magellan-elcano') && document.querySelector('#prova-folj')?.getAttribute('aria-pressed') === 'true' && !document.querySelector('#prova-folj').hidden, null, { timeout: T.step });
+        // och tiden går verkligen: avfärdsstoppet får inte pausa direkt, och året får inte hoppa tillbaka i första bildrutan
+        const tid = () => tp.evaluate(() => ({ spelar: document.querySelector('#focus-action').dataset.action === 'pause', dag: document.querySelector('#year-big').textContent.trim() }));
+        await tp.waitForTimeout(1000);
+        const t1 = await tid();
+        await tp.waitForTimeout(2000);
+        const t2 = await tid();
+        if (!t1.spelar || !t2.spelar || t1.dag === t2.dag) throw new Error(`${width} px: Spela resan står still (${JSON.stringify([t1, t2])})`);
         if (width < 760) await tp.locator('#focus-more').click();
         await tp.locator('#focus-origin').click();
         await rad.waitFor({ state: 'visible', timeout: T.step });
