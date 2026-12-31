@@ -7623,3 +7623,10 @@ dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object
   body.mobil-amne #labels .glabel { transition: opacity .3s; }
   body.mobil-amne:not(.etikett-nu) #labels .glabel:not(.glabel-hover):not(:focus-visible) { opacity: 0 !important; pointer-events: none; }
 }
+
+/* ===== Religionens bild överst i faktarutan (#5615) =====
+   Klassen facts-image finns bara när religionens facts har en image. På mobil syns bilden också i halvt läge, annars måste man först dra upp kortet för att se den. */
+@media (max-width: 760px) {
+  #detail.facts-image[data-sheet="half"] .detail-fig { display: block; }
+  #detail.facts-image[data-sheet="half"] .detail-fig img { aspect-ratio: auto; height: clamp(90px, 17dvh, 150px); max-height: 150px; }
+}

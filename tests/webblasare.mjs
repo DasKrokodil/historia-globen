@@ -35283,6 +35283,31 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await stangSida(tctx); }
   });
 
+  await check('Religionens faktaruta (#5615): bilden står överst med bildtext och licens, syns när rutan öppnas och ger ingen sidscroll', async () => {
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
+    try {
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      const post = tp.locator('#amne-ark .amne-post', { has: tp.locator('[data-amne="tro"]') });
+      await post.locator('.amne-mer').click();
+      await post.locator('.amne-religioner-fler > summary').click();
+      await post.locator('.amne-religioner-fler .amne-religion', { hasText: 'Samisk religion' }).locator('.amne-religion-las').click();
+      const img = tp.locator('#detail .detail-fig img');
+      await img.waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForFunction(() => document.querySelector('#detail .detail-fig img')?.naturalWidth > 0, null, { timeout: T.step });
+      const m = await tp.evaluate(() => {
+        const d = document.getElementById('detail'), f = d.querySelector('.detail-fig'), i = f.querySelector('img'), r = i.getBoundingClientRect(), b = d.getBoundingClientRect();
+        return { src: i.getAttribute('src'), alt: i.alt, fore: !!(f.compareDocumentPosition(d.querySelector('.religion-facts')) & Node.DOCUMENT_POSITION_FOLLOWING),
+          h: r.height, synlig: r.top >= b.top && r.top + 60 <= Math.min(b.bottom, innerHeight), full: f.querySelector('.fig-caption-full')?.textContent ?? '',
+          scroll: Math.max(document.documentElement.scrollWidth - innerWidth, d.scrollWidth - d.clientWidth) };
+      });
+      if (m.src !== 'images/religioner/samisk.webp') throw new Error(`fel bild: ${m.src}`);
+      if (!m.fore || !m.synlig || m.h < 60) throw new Error(`bilden syns inte överst när rutan öppnas: ${JSON.stringify(m)}`);
+      if (!m.alt || !/Licens/.test(m.full)) throw new Error(`bildtext eller licens saknas: ${m.full}`);
+      if (m.scroll > 0) throw new Error(`sidscroll ${m.scroll} px med bilden`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await stangSida(tctx); }
+  });
+
   await check('Ämnesvyn (#4572): Religion har underämnena Religioner och Mytologier, Spela på en mytologi startar turen och gudarna står under Mytologi (#5485)', async () => {
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
     try {
