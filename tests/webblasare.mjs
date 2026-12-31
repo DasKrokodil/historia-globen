@@ -3834,7 +3834,7 @@ async function run(browser, vp) {
         await tp.goto(url, { waitUntil: 'domcontentloaded' });
         await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
         await tp.locator('#detail [data-scope-start]').waitFor({ state: 'visible', timeout: T.load });
-        if (url.includes('prova=teman')) await tp.locator('#detail [data-close]').click(); // startrutan döljer raden Följer
+        await tp.locator('#detail [data-close]').click(); // startrutan döljer raden Följer, i båda lägena
         await tp.locator('#focus-bar').waitFor({ state: 'visible', timeout: T.load });
         await oppnaMer(tp, '#focus-next-event'); // på telefon ligger Nästa under Mer (#5280 c)
         await tp.locator('#focus-next-event').waitFor({ state: 'visible', timeout: T.load });
@@ -3852,7 +3852,10 @@ async function run(browser, vp) {
         await tryck('#focus-next-event', 'Huxi');
         const huxi = await kamera();
         if (!nara(huxi, [28.9, 120])) throw new Error(`${motion}: Nästa gav ${huxi}, inte Huxi`);
-        await tryck('#detail [data-book-nav="prev"]', 'Anderna'); // kapitelkortet äger Föregående när det står öppet efter första Nästa (#5332)
+        // Kapitelkortet äger Föregående när det står öppet efter första Nästa (#5332); är kortet stängt gör raden Följer det
+        const kort = await tp.locator('#detail [data-book-nav="prev"]').isVisible();
+        if (!kort) await oppnaMer(tp, '#focus-prev-event');
+        await tryck(kort ? '#detail [data-book-nav="prev"]' : '#focus-prev-event', 'Anderna');
         if (!nara(await kamera(), [-15.8, -69.3])) throw new Error(`${motion}: Föregående gav ${await kamera()}, inte Anderna`);
       }
       if (errs.length) throw new Error(errs.join(' | '));
