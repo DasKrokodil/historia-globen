@@ -7824,7 +7824,7 @@ body:has(#app:is(.ui-big, .ui-huge):not(.duk)) .amne-ark .amne-ark-rubrik { font
 .funfact .ff-foot #ff-surprise { white-space: normal; max-width: 100%; height: auto; text-align: left; }
 /* Låg datorskärm (1366 × 768): den franska meningen klipptes av den fastsatta fotraden mitt i. Lägre bilder och tätare fot ger plats för fyra rader,
    och en toning ovanför foten visar att kortet går att rulla när något ändå ligger under den. */
-@media (min-width: 761px) and (max-height: 800px) {
+@media (min-width: 761px) and (min-height: 481px) and (max-height: 800px) {
   #app #funfact:not(.ff-overraska) .ff-pic.ff-pic { height: 64px; }
   #funfact:not(.ff-overraska) .ff-pics { margin-bottom: 6px; }
   #app #funfact:not(.ff-overraska) .ff-text { margin: 4px 0; }
@@ -7834,4 +7834,4 @@ body:has(#app:is(.ui-big, .ui-huge):not(.duk)) .amne-ark .amne-ark-rubrik { font
   }
 }
 /* Tätare rader bara med mus: på pekskärm behåller länkarna sina avstånd */
-@media (min-width: 761px) and (max-height: 800px) and (pointer: fine) { #funfact:not(.ff-overraska) .ff-foot { row-gap: 2px; } }
+@media (min-width: 761px) and (min-height: 481px) and (max-height: 800px) and (pointer: fine) { #funfact:not(.ff-overraska) .ff-foot { row-gap: 2px; } }
