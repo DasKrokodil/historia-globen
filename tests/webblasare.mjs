@@ -35054,6 +35054,83 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return `engelska: ${label}`;
   });
 
+  // UX-granskningen före releasen (#5620): de fynd som går att mäta i en webbläsare
+  await check('UX före release (#5620): krysset kvar i lång ämnesruta, ingen årsrad före religionens första belägg, 44 px-ytor, turnot och helt utfällt kort', async () => {
+    const mobil = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(vp, mobil ? { isMobile: BROWSER !== 'firefox' } : { hasTouch: false });
+    try {
+      const ladda = async hash => {
+        await tp.goto('about:blank');
+        await tp.goto(`${BASE}?lang=sv${hash}`, { waitUntil: 'domcontentloaded' });
+        await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+        await avslutaStartbild(tp);
+      };
+      // Trycket går fram till elementet: mitten av det är inte täckt av något annat
+      const nar = sel => tp.evaluate(q => { const e = document.querySelector(q), r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }, sel);
+      const oppnaReligioner = async () => {
+        await tp.locator('#amne-knapp').click();
+        const pilen = tp.locator('[aria-controls="amne-under-tro"]');
+        if (await pilen.getAttribute('aria-expanded') !== 'true') await pilen.click(); // arket minns att listan var utfälld
+        await tp.locator('.amne-religion-las').first().waitFor({ timeout: T.step });
+      };
+      const las = async namn => {
+        await oppnaReligioner();
+        const knapp = tp.locator(`.amne-religion-las[aria-label*="${namn}"]`);
+        if (!await knapp.isVisible()) await tp.locator('.amne-religioner-fler summary').click();
+        await knapp.click();
+        await tp.waitForFunction(n => document.querySelector('#detail h3')?.textContent.includes(n), namn, { timeout: T.step });
+        return tp.evaluate(() => document.querySelector('#detail .facts-year')?.textContent ?? '');
+      };
+      // År 2600 f.Kr.: krysset står kvar, "Fler religioner" har en pil och Buddhism får ingen årsrad
+      await ladda('#y=-2599');
+      await oppnaReligioner();
+      const pil = await tp.evaluate(() => getComputedStyle(document.querySelector('.amne-religioner-fler summary'), '::after').borderRightWidth);
+      if (pil !== '2px') throw new Error(`"Fler religioner" saknar pil (${pil})`);
+      await tp.locator('.amne-religioner-fler summary').click();
+      for (const top of [0, 1200]) {
+        const rullat = await tp.evaluate(y => { const d = document.querySelector('dialog.amne-ark'); d.scrollTop = y; return d.scrollTop; }, top);
+        if (rullat !== top || !await nar('.amne-ark-stang')) throw new Error(`stängkrysset nås inte vid rullning ${rullat} av ${top}`);
+      }
+      await tp.locator('.amne-ark-stang').click();
+      await tp.locator('dialog.amne-ark').waitFor({ state: 'hidden', timeout: T.step });
+      const fore = await las('Buddhism');
+      if (fore) throw new Error(`Buddhism visar "${fore}" före sitt första belägg`);
+      // En religion utan ursprungspunkt är oförändrad, och efter första belägget står raden kvar
+      await ladda('#y=-2599');
+      if (!await las('Judendom')) throw new Error('Judendom (utan ursprungspunkt) förlorade årsraden');
+      await ladda('#y=1000');
+      if (!await las('Buddhism')) throw new Error('Buddhism saknar årsraden år 1000');
+      // Turkortet: "Om figuren" går att trycka på, och på dator ligger figurnoten inte bakom turkortet
+      await ladda('#t=herakles-tolv-arbeten&s=nemea');
+      const om = tp.locator('#tour-card .tour-figurnot .link-btn');
+      await om.waitFor({ timeout: T.load });
+      const hojd = (await om.boundingBox()).height;
+      if (hojd < 44) throw new Error(`"Om figuren" är ${hojd} px hög`);
+      if (!mobil && await tp.locator('.prova-note .prova-figur-info').filter({ visible: true }).count()) throw new Error('figurnoten syns bakom turkortet');
+      if (mobil) {
+        // Sökträffarna är minst 44 px höga, och det helt utfällda händelsekortets kryss täcks inte av knapparna överst
+        await ladda('#y=1969');
+        await tp.locator('#btn-search').click();
+        const falt = tp.locator('.focus-menu input').first();
+        await falt.fill('krig');
+        await tp.locator('.focus-menu .focus-item').first().waitFor({ timeout: T.step });
+        const lag = await tp.evaluate(() => Math.min(...[...document.querySelectorAll('.focus-menu .focus-item')].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect().height)));
+        if (lag < 44) throw new Error(`en sökträff är ${lag} px hög`);
+        await falt.fill('Apollo 11 landar');
+        await tp.locator('.focus-menu .focus-item[data-key="event:apollo-11"]').click();
+        await tp.locator('#detail[data-sheet="half"]').waitFor({ timeout: T.step });
+        // Ett tryck på handtaget medan kortet ännu byggs upp går förlorat (klotet flyger dit, källorna laddas): tryck igen tills kortet är helt utfällt
+        await tp.waitForFunction(() => { const d = document.getElementById('detail'); if (d.dataset.sheet === 'full') return true; d.querySelector('.sheet-handle')?.click(); return false; }, null, { timeout: T.step, polling: 1000 });
+        await tp.waitForFunction(() => !document.getElementById('detail').getAnimations().length, null, { timeout: T.step });
+        if (!await nar('#detail .detail-close')) throw new Error('stängkrysset i det utfällda kortet täcks');
+        await tp.screenshot({ path: path.join(OUT, `${vp.name}-ux-5620-kort.png`) });
+      }
+      if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
+    } finally {
+      await stangSida(tctx);
+    }
+  });
+
   // Ämnesarket (#5055, storstädningen k1): bara med ?prova=amnen. Utan provläget är sajten oförändrad. Datan är data/amnen.json (spår 2A).
   await check('Ämnesarket (#5055): bakom ?prova=amnen, åtta ämnen, ämnet flyttar aldrig tiden, Gå till närmaste, platt Meny, fokusfälla och Esc', async () => {
     const { tp, tctx, errs } = await touchPage();
