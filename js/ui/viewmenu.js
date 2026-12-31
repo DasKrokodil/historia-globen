@@ -23,12 +23,14 @@ export class ViewMenu {
     });
     this.restart?.addEventListener('click', () => this.ask(true));
     menu.querySelector('#restart-no')?.addEventListener('click', () => { this.ask(false); this.restart.focus({ preventScroll: true }); });
+    // Kaffeknappen (#5627) ligger i toppraden men räknas som utanför menyn: ett tryck eller Tab dit stänger den.
+    const outside = node => !this.root.contains(node) || node.id === 'kaffe-top' || !!node.parentElement?.closest('#kaffe-top');
     document.addEventListener('pointerdown', e => {
-      if (this.isOpen && !this.root.contains(e.target)) this.set(false);
+      if (this.isOpen && outside(e.target)) this.set(false);
     });
     // Tab ut ur menyn stänger den
     this.root.addEventListener('focusout', e => {
-      if (this.isOpen && e.relatedTarget && !this.root.contains(e.relatedTarget)) this.set(false);
+      if (this.isOpen && e.relatedTarget && outside(e.relatedTarget)) this.set(false);
     });
     // Escape stänger menyn centralt (stängregistret i js/main.js, #3495)
     // När en panel (Lager, Sök, Hjälp …) stängs går fokus tillbaka till sin knapp. Ligger knappen i den stängda menyn syns den inte, och då får Meny fokus i stället (#530).
