@@ -547,17 +547,19 @@ async function start() {
     $('focus-bar').classList.toggle('more-open', open);
     $('focus-more').setAttribute('aria-expanded', String(open));
   });
+  // Knappen man söker med (#4208, #5447): Sök och följ (btn-focus) finns inte synlig i nya sidan, där är det toppknappen btn-search; annars Meny
+  const fokuseraSok = () => ['btn-focus', 'btn-search', 'more-toggle'].map($).find(el => el?.getClientRects().length)?.focus({ preventScroll: true });
   $('focus-exit').addEventListener('click', () => {
     const selection = focusCtl.isSelection(); // ett tema eller en plats (#1327): fokus går tillbaka till knappen
     focusCtl.leaveFocus();
-    if (selection) $('btn-focus').focus({ preventScroll: true });
+    if (selection) fokuseraSok();
   });
   // Knappen Fakta i fokusraden öppnar faktarutan eller kortet för det man följer igen (#170); posten i js/focus/ vet vilket
   $('focus-facts').addEventListener('click', () => showFocusFacts());
   panel.onThemeEvent = id => app.select(id, !app.tour?.active); // i en tur styr steget året: en rad i platsens kort hoppar inte (#1163)
   panel.onEndTheme = () => {
     focusCtl.leaveFocus();
-    $('btn-focus').focus({ preventScroll: true });
+    fokuseraSok();
   };
   panel.onFilter = (...a) => { store.setFilters(panel.filters); app.refresh(...a); };
   ff.onSelect = (...a) => app.select(...a);
