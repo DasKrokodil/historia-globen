@@ -813,6 +813,9 @@ function metreRow(year) {
   return ui('detail.metre', { from: nf(fromStart), now: nf(fromNow) });
 }
 
+/** Här står kapitelkortets Föregående, Spela och Nästa fast i kortets nederkant (#5617); samma gräns som i css/style.css. */
+const BOOK_NAV_BOTTOM = '(max-width: 760px), (max-height: 480px) and (orientation: landscape)';
+
 export class Panel {
   constructor({ root, list, filters, chips, detail, sub, count, toggle, close, eventsToggle = null }, { events, byId, srcById, styles }, { empireLegend = {}, uncertainty = {}, panel = {}, tags = {} } = {}) {
     Object.assign(this, { root, list, filtersEl: filters, detail, sub, count, toggle, eventsToggle, byId, srcById, styles, empireLegend, uncertainty });
@@ -835,6 +838,8 @@ export class Panel {
     // Bilden i faktarutan som inte laddas (#884): error bubblar inte, så lyssnaren fångar på vägen ned
     detail.addEventListener('error', ev => { if (ev.target?.tagName === 'IMG') markBrokenImage(ev.target); }, true);
     bindSourceScroll(detail);
+    this.phone = globalThis.matchMedia?.(BOOK_NAV_BOTTOM);
+    this.phone?.addEventListener?.('change', () => this.placeBookNav()); // vriden telefon eller ändrat fönster (#5617)
     this.onSelect = () => {};
     this.onFilter = () => {};
     this.onSources = () => {};
@@ -1959,6 +1964,17 @@ export class Panel {
     play.setAttribute('aria-label', source.getAttribute('aria-label') ?? source.textContent.trim());
   }
 
+  /** Kapitelkortets Föregående, Spela och Nästa (#5617): på telefon sist i kortet, där css/style.css håller fast dem i nederkanten,
+      annars under kapitelraden. Raden flyttas i DOM, så att tangentbords- och läsordningen följer det som syns. */
+  placeBookNav() {
+    const nav = this.detail.querySelector('.theme-book-nav'), chapterRow = this.detail.querySelector('.theme-book-chapter');
+    if (!nav || !chapterRow) return;
+    const focused = nav.contains(document.activeElement) ? document.activeElement : null;
+    if (this.phone?.matches) this.detail.append(nav);
+    else chapterRow.after(nav);
+    focused?.focus({ preventScroll: true });
+  }
+
   /** Faktarutan är ett eget kort (#112). show = false markerar händelsen utan att visa kortet. */
   /** Figuren som stilla bild i kortet (#5334): miniatyr vid rubriken, och som kortets bild när händelsen saknar egen. Hoppar över om kortet hunnit byta. */
   showFigureStill(e) {
@@ -2091,6 +2107,7 @@ export class Panel {
       </details>`}
       ${this.onReport ? reportRow(reportBtn({ type: 'event', id: e.id, label: t(e.title) })) : ''}`;
     if (e.figure) this.showFigureStill(e);
+    this.placeBookNav();
     // Källraden direkt under datumet (#5074, fas 2 nr 5): samma ord och samma status som raden Källor och osäkerhet längre ned, som öppnas och rullas fram (ingen DOM flyttas)
     this.detail.querySelector('[data-source-row]')?.addEventListener('click', () => {
       const about = this.detail.querySelector('details.detail-about');
