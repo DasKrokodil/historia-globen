@@ -84,7 +84,10 @@ export class ViewMenu {
     this.confirm.hidden = !on;
     this.restart.closest('.menu-end').classList.toggle('asking', on); // knappen döljs i CSS, så att raden Just nu (js/ui/justnu.js) fortfarande kan dölja den med hidden
     this.restart.setAttribute('aria-expanded', String(on));
-    if (on) this.confirm.querySelector('button')?.focus({ preventScroll: true });
+    if (on) {
+      this.menu.scrollTop = this.menu.scrollHeight; // frågan fälls ut längst ned: rulla menyn så att svaren syns helt (#5350 d, telefon)
+      this.confirm.querySelector('button')?.focus({ preventScroll: true });
+    }
     this.updateScrollCue();
   }
 
