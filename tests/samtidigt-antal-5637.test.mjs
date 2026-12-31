@@ -40,7 +40,7 @@ test('märket visar talet, döljs vid noll och tar lagrets tal när Händelser �
 
 test('knappen har märket och namnet finns med singular och plural på alla fem språk (#5637)', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /<button id="btn-panel"[^\n]*<span id="panel-now" class="count panel-badge" aria-hidden="true" hidden><\/span><\/button>/);
+  assert.match(html, /<button id="btn-panel"[^\n]*Samtidigt <span id="panel-now" class="count panel-badge" aria-hidden="true" hidden><\/span><\/button>/);
   for (const lang of ['sv', 'en', 'de', 'es', 'fr']) {
     const texts = JSON.parse(readFileSync(new URL(`../data/ui/${lang}.json`, import.meta.url), 'utf8'))['panel.nowCount'];
     assert.equal(texts?.length, 2, lang);
