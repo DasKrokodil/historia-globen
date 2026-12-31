@@ -292,6 +292,7 @@ img/icon-192.png, img/icon-512.png, img/icon-maskable-512.png  manifestets ikone
 images/events/        bilder till händelser (historiska bilder och märkta illustrationer)
 audio/                ljudklipp till händelser, <händelse-id>-<n>.mp3 (#2407, beslut 2026-12-19; finns först när pilotens klipp är inlästa, #2628)
 audio/ord/            uttal till språklabbets ord, <ord>-<språk>.mp3 (bara public domain, CC0 och CC BY, #4666)
+images/religioner/    bilden överst i religionernas faktarutor, <religionens id>.webp, 800 × 600 (Wikimedia Commons, facts.image i data/religions.json, #5615)
 images/arter/         bilder till artkorten: <id>-fossil.webp och <id>-tolkning.webp (märkt rekonstruktion) (#3728)
 images/jordens/       bilder till släkten och händelser i jordens historia, <id>.webp, 800 × 600, hela bilden inpassad (Wikimedia Commons, märkta rekonstruktioner där det inte är ett fynd; #3776); läses inte av appen än
 images/karta/         upptäcktsvyns detaljer ur gamla kartor (havsmonster och kompassros, public domain) och terrängskivorna för platsens karta, terrang-<plats>.webp (Natural Earth och för landskap GEBCO, public domain, #2703, #3019) och skogsskivorna skog-<plats>.webp (skogen ur ESA WorldCover 2021 inbakad i reliefen, CC BY 4.0, #3022)

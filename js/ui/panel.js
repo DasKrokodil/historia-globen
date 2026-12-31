@@ -1828,7 +1828,7 @@ export class Panel {
       ${sourcesAndMap}`;
     this.selectedId = origin?.id ?? null;
     this.curve = null;
-    this.detail.className = `detail detail-card${place ? ` frame-${styleFor(place, this.styles).frame}` : ''}`;
+    this.detail.className = `detail detail-card${place ? ` frame-${styleFor(place, this.styles).frame}` : ''}${f.image ? ' facts-image' : ''}`;
     delete this.detail.dataset.style;
     // Ritas rutan om (källorna kom, #1448) medan tangentbordsfokus låg i den, hamnar fokus på krysset igen i stället för på body
     const hadFocus = typeof document !== 'undefined' && this.detail.contains(document.activeElement);
@@ -1836,6 +1836,7 @@ export class Panel {
       <button type="button" class="detail-close" data-close aria-label="${esc(ui('common.close'))}">×</button>
       <div class="story-label"><span class="swatch${kind === 'capitalPoint' ? ' swatch-rhombus' : ''}" style="background:${esc(color)}"></span>${esc([ui(`facts.kind.${kind}`), kindWord].filter(Boolean).join(' · '))}</div>
       <h3>${symbol}${esc(name)}</h3>
+      ${f.image ? figure({ image: f.image }, this.srcById) : '' /* religionens bild överst (#5615), valfri */}
       ${Number.isFinite(year) ? `<p class="facts-year">${esc(ui('facts.yearAt', { year: formatYear(year) }))}</p>` : ''}
       ${symbol && symbolKind && symbolKind !== 'symbol' ? `<p class="symbol-kind" data-symbol-kind="${esc(symbolKind)}">${esc(ui(`facts.symbolKind.${symbolKind}`))}</p>` : ''}
       ${capitalPoint ? `<p class="capital-point-noborder" data-no-border style="--state:${esc(color)}">${esc(ui('facts.capitalPoint.noBorder'))}</p>` : ''}
