@@ -6,7 +6,7 @@
 
 ## Vad som byggts
 
-- **Temat `upptacktsresor`:** 42 befintliga, källkontrollerade händelser, vyn Resor (lagren Händelser och Linjer), ikonen ankare. Inledningen på fem språk beskriver bara urvalet. Ingen ny händelse, ingen ny källa.
+- **Temat `upptacktsresor`:** 41 befintliga, källkontrollerade händelser, vyn Resor (lagren Händelser och Linjer), ikonen ankare. Inledningen på fem språk beskriver bara urvalet. Ingen ny händelse, ingen ny källa.
 - **Temats linjer:** alla resor i `data/routes/` med kategorin upptäcktsresor hör till temat, även de som inte har en kopplad händelse. Annars hade till exempel Cooks och Zheng Hes resor varit dämpade i sitt eget ämne. Datan i `data/routes/` är oförändrad.
 - **Raden "Se resorna"** i temakortet (bara nya sidan, som "Se språken"): fäller ut listan i kortet med Upptäcktsvyn och resorna. Lämna och Escape fäller ihop den och ger fokus tillbaka till raden.
 - **Att följa en resa** från listan ger i följraden knappen "Till ämnet Upptäcktsresor".
