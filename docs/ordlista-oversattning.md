@@ -1300,3 +1300,19 @@ Akan är flera folk: skriv *akanfolken*, och *asante*, *fante* eller *bono* när
 | spindelberättelser (anansesem) | spider stories | Spinnengeschichten | cuentos de la araña | contes de l’araignée |
 | skogsväsendet Mmoatia | the forest being Mmoatia | das Waldwesen Mmoatia | el ser del bosque Mmoatia | l’être de la forêt Mmoatia |
 | dagsnamn | day names | Tagesnamen | nombres de los días | noms des jours |
+
+## Slaviska gudar (#5536, 2026-12-31)
+
+Skriv *Volos* i texter om eden 971 och *Veles* om den sentida myten; båda är samma gud. *Rodnovery* är den nya tron från 1900-talet och används aldrig om den gamla.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| Perun | Perun | Perun | Perún | Péroun |
+| Svantevit | Svantevit | Swantewit | Svantevit | Svantevit |
+| Triglav | Triglav | Triglaw | Triglav | Triglav |
+| Svarozjits | Svarozhits | Svarožić | Svarozhits | Svarojits |
+| Chors; Dazjbog; Mokosj | Khors; Dazhbog; Mokosh | Chors; Daschbog; Mokosch | Jors; Dazhbog; Mokosh | Khors; Dajbog; Mokoch |
+| Nestorskrönikan | the Primary Chronicle | die Nestorchronik | la Crónica de Néstor | la Chronique de Nestor |
+| ranerna | the Rani | die Ranen | los ranos | les Ranes |
+| gudabild | idol | Götterbild | ídolo | idole |
+| Velesboken | the Book of Veles | das Buch des Veles | el Libro de Veles | le Livre de Veles |

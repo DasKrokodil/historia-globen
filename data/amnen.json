@@ -188,6 +188,11 @@
           "id": "akan",
           "namn": { "sv": "Akanfolkens mytologi", "en": "Akan mythology", "de": "Mythologie der Akan", "es": "Mitología akan", "fr": "Mythologie akan" },
           "tur": "nyame-asase-yaa-och-ananse"
+        },
+        {
+          "id": "slavisk",
+          "namn": { "sv": "Slavisk mytologi", "en": "Slavic mythology", "de": "Slawische Mythologie", "es": "Mitología eslava", "fr": "Mythologie slave" },
+          "tur": "perun-volos-och-svantevit"
         }
       ]
     },
