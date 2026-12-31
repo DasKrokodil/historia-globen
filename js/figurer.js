@@ -318,21 +318,22 @@ export function createFigurer(app, { bara = null } = {}) {
     globe.invalidate();
   };
   folj.addEventListener('click', () => sattFolj(!foljer));
-  resa.addEventListener('click', spelaResan);
+  resa.addEventListener('click', () => spelaResan());
+  // Raden Se resorna (#5245, js/focus/resor.js) spelar en vald resa från början, med samma väg som knappen under årtalet
+  if (!bara) app.spelaResan = (route, origin) => spelaResan({ route, franBorjan: true, origin });
 
   /** Knappen finns när ett skepp syns, resan har dagdatum (annars räknar tidslinjen hela år och skeppet hoppar) och rörelsen inte är lugn. */
   const visaResa = () => { resa.hidden = lugn() || !skepp.length || !edtfHasDays(skepp[0].route.edtf); };
 
   /** Följ det första skeppets resa och spela den: från början av etappen det året, eller från där tiden står om resan redan följs. */
-  async function spelaResan() {
-    const route = skepp[0]?.route;
+  async function spelaResan({ route = skepp[0]?.route, franBorjan = false, origin = null } = {}) {
     if (!route) return;
     const foljs = () => state.focus?.type === 'route' && state.focus.id === route.id;
     if (!foljs()) {
       const ar = Math.floor(timeline.year);
       const sjo = route.legs.filter(l => l.mode === 'ship');
-      const etapp = sjo.find(l => l.to > ar) ?? sjo[0];
-      if (!await app.startFocus(`route:${route.id}`) || !foljs()) return;
+      const etapp = (!franBorjan && sjo.find(l => l.to > ar)) || sjo[0];
+      if (!await app.startFocus(`route:${route.id}`, { origin }) || !foljs()) return;
       app.playback.startAt(etapp.from);
       timeline.year = etapp.from;
       app.refresh();
@@ -391,7 +392,7 @@ export function createFigurer(app, { bara = null } = {}) {
     });
     ankomster();
     info.hidden = folj.hidden = !skepp.length;
-    if (!skepp.length && foljer) sattFolj(false);
+    if (!skepp.length && foljer && state.focus?.type !== 'route') sattFolj(false); // en följd resa behåller valet tills skeppet syns (#5245)
     visaResa();
     globe.canvas.dataset.skepp = String(skepp.length); // för proven; animationerna har data-figurer för sina figurers lägen (#5497)
   }
