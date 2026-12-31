@@ -1,5 +1,5 @@
-// Det mörka klotet i provläget Språkens historia (#4725). En egen liten three.js-scen i en dialog, som månens klot (js/himlaklot.js): den skapas
-// när dialogen öppnas och frigörs när den stängs, och jordklotet ritas inte under tiden. Kartan ritas först som en ekvirektangulär bild
+// Det mörka klotet i provläget Språkens historia (#4725). En egen liten three.js-scen i en dialog: den skapas första gången dialogen
+// öppnas och behålls sedan (#5600: en ny WebGL-yta vid varje öppning gav en svart sida på iPhone); den byts bara om ytan förloras. Jordklotet ritas inte under tiden. Kartan ritas först som en ekvirektangulär bild
 // (arkitekturbeslut 4) ur samma land som grundkartan; ljus och trådar är 3D-objekt ovanpå. Bilden ritas bara när något ändras.
 import { THREE, latLonToVec3 } from './globe.js';
 
@@ -41,7 +41,7 @@ export class NattKlot {
   /** onVal(nyckel) när en punkt trycks; lugn() sant när inget ska röra sig av sig själv. */
   constructor({ ram, canvas, skyltar, land, lugn, onVal, onForlorad }) {
     Object.assign(this, { ram, canvas, skyltar, lugn, onVal, zoom: 1, flyg: null, bildruta: 0, punkter: new Map(), tradar: [], pxTrad: 0 });
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); onForlorad?.(); }); // iOS tar ytan när minnet tar slut
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.forlorad = true; onForlorad?.(); }); // iOS tar ytan när minnet tar slut
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     this.scene = new THREE.Scene();
@@ -239,6 +239,9 @@ export class NattKlot {
       if (plats) { tagna.push(plats); p.skylt.style.transform = `translate(${plats.x.toFixed(1)}px, ${plats.y.toFixed(1)}px)`; }
     }
   }
+
+  /** Dialogen stängs men klotet behålls (#5600): inget rörs förrän den öppnas igen. */
+  vila() { cancelAnimationFrame(this.bildruta); this.bildruta = 0; this.flyg = null; }
 
   frigor() {
     this.slut = true; cancelAnimationFrame(this.bildruta); this.stopp.abort(); this.matt.disconnect();
