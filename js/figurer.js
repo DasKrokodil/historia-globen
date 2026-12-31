@@ -59,6 +59,7 @@ import { foremal } from './figurer-foremal.js';
 import { satelliter } from './figurer-satelliter.js';
 import { rymdskepp } from './figurer-rymdskepp.js';
 import { batar } from './figurer-batar.js';
+import { utokning1 } from './figurer-utokning-1.js';
 
 const SHIP_PX = 42;        // skeppets längd på skärmen
 const MAX_SHIPS = 8, MAX_SHIPS_NARROW = 4;
@@ -248,6 +249,8 @@ export const VRIDNING = {
 };
 
 Object.assign(FORMER, byggnaderTro, byggnaderTempel, byggnaderHeligt, stenmonument, broarOchMurar, tornOchPalats, anlaggningar, byggnaderHus, landskap); // byggnader efter mått och foton (#4906)
+Object.assign(FORMER, utokning1); // fler händelser får figur, omgång 1 (#5654)
+Object.assign(VRIDNING, { 'elamite-ziggurat': -Math.PI / 4, 'ridge-towers': 0.9, 'comet-lander': 0.35, 'mars-lander': 0.35, 'earthen-dam': -0.5, 'frog-drum': 0.4 }); // hörnen, raden och slussarna mot rätt väderstreck
 Object.assign(FORMER, MINNEN); // de stilla minnena (#4904)
 VRIDNING['camp-gatehouse'] = 0.22;
 
