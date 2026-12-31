@@ -6998,6 +6998,7 @@ body.prova-amnen .ff-tab, body.prova-amnen .funfact { bottom: calc(var(--timebar
 .amne-ark-rubrik { margin: 0 44px 6px 0; font: 400 24px/1.2 var(--f-head, 'IM Fell English', serif); }
 .amne-ark-stang { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; background: none; border: 0; color: var(--parchment); font-size: 28px; cursor: pointer; }
 .amne-ark-nota { margin: 0 0 10px; font-size: var(--fs-2, 14px); color: var(--muted, var(--parchment)); }
+.amne-ark-nota .btn-ico { margin-inline-end: 0; }
 .amne-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .amne-post { margin: 0; }
 .amne-val { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; box-sizing: border-box; padding: 8px 12px; text-align: left; background: var(--night); border: 1px solid var(--line); border-radius: 10px; color: var(--parchment); font: 400 var(--fs-3, 16px)/1.25 var(--f-body); cursor: pointer; }

@@ -2606,7 +2606,6 @@
   "amne.all": "All subjects",
   "amne.allSub": "All events, all subjects",
   "amne.sheetTitle": "Choose a subject",
-  "amne.sheetNote": "The number is how many events there are. Every one has a source.",
   "amne.count": [
     "{n} event",
     "{n} events"
@@ -2701,8 +2700,7 @@
   "prova.figurer.stillKort": "The figures are illustrations · more",
   "amne.clear": "Show all subjects",
   "amne.more": "Tours and subjects: {name}",
-  "amne.allNote": "When no subject is chosen, all subjects are shown. The cross next to the subject button takes you back here.",
-  "amne.intro": "Tap a name to show that subject on the globe. Tap the arrow › for tours and more subjects. The play button starts straight away.",
+  "amne.intro": "Tap a name to show that subject on the globe. Tap the arrow › for tours and more subjects. People and Women’s history play straight away with {spela}.",
   "help.s3t.amnen": "Choose a war, an empire or a religion under Search. Subjects, selections of events that belong together, are under Choose a subject and in Search.",
   "help.samtidigt.amnen": "Meanwhile: what was going on then",
   "help.samtidigtT.amnen": "Meanwhile in the top bar opens a list of what happened or was going on in the chosen year, continent by continent. Tapping a row shows the event.",
