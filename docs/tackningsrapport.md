@@ -6,7 +6,7 @@
 
 Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas på globen. En lång händelse räknas alltså inte om för varje år den pågår. Världsdelarna följer den grova indelningen i `region()` i `js/model.js`; de är avsedda för översikt, inte geografisk precision.
 
-**Händelser med punkt:** 4892 av 4893.
+**Händelser med punkt:** 4910 av 4911.
 
 **Saknar användbar punkt:** 1 (`forsta-kalenderaret-over-1-5-grader-2024`).
 
@@ -14,31 +14,31 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 
 | Världsdel | Händelser |
 | --- | ---: |
-| Europa | 1518 |
-| Asien | 1302 |
+| Europa | 1525 |
+| Asien | 1306 |
 | Afrika | 812 |
-| Amerika | 842 |
+| Amerika | 849 |
 | Oceanien | 418 |
 
 ## Händelser per kategori
 
 | Kategori | Händelser |
 | --- | ---: |
-| barn | 14 |
+| barn | 15 |
 | civilisationer | 1078 |
-| ekonomi | 335 |
+| ekonomi | 346 |
 | halsa | 159 |
 | katastrofer | 162 |
 | klimat | 80 |
 | krig | 672 |
-| kultur | 921 |
+| kultur | 924 |
 | manniskan | 173 |
 | natur | 176 |
 | religion | 336 |
 | rymden | 117 |
 | sport | 149 |
 | upptackter | 150 |
-| vetenskap | 370 |
+| vetenskap | 373 |
 
 ## Händelser per århundrade och världsdel
 
@@ -250,10 +250,10 @@ Varje händelse räknas en gång, efter sitt `start`-år och den punkt som visas
 | 1101–1200 e.Kr. | 30 | 26 | 12 | 10 | 5 | 83 |
 | 1201–1300 e.Kr. | 50 | 39 | 17 | 7 | 8 | 121 |
 | 1301–1400 e.Kr. | 47 | 32 | 19 | 10 | 8 | 116 |
-| 1401–1500 e.Kr. | 51 | 37 | 20 | 17 | 6 | 131 |
+| 1401–1500 e.Kr. | 52 | 37 | 20 | 17 | 6 | 132 |
 | 1501–1600 e.Kr. | 78 | 67 | 30 | 50 | 5 | 230 |
 | 1601–1700 e.Kr. | 99 | 74 | 26 | 31 | 10 | 240 |
 | 1701–1800 e.Kr. | 89 | 65 | 21 | 59 | 31 | 265 |
-| 1801–1900 e.Kr. | 240 | 153 | 120 | 156 | 79 | 748 |
-| 1901–2000 e.Kr. | 396 | 285 | 267 | 249 | 131 | 1328 |
-| 2001–2100 e.Kr. | 75 | 84 | 65 | 57 | 29 | 310 |
+| 1801–1900 e.Kr. | 244 | 154 | 120 | 160 | 79 | 757 |
+| 1901–2000 e.Kr. | 398 | 286 | 267 | 252 | 131 | 1334 |
+| 2001–2100 e.Kr. | 75 | 86 | 65 | 57 | 29 | 312 |

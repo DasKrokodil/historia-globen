@@ -1608,6 +1608,47 @@
       ],
       "sources": [],
       "review": "source-checked"
+    },
+    {
+      "id": "yrken",
+      "name": {
+        "sv": "Yrken som inte längre finns",
+        "en": "Jobs that no longer exist",
+        "de": "Berufe, die es nicht mehr gibt",
+        "es": "Oficios que ya no existen",
+        "fr": "Des métiers qui n’existent plus"
+      },
+      "intro": {
+        "sv": "Ett handplockat urval, inte en heltäckande lista, av yrken som har försvunnit eller nästan försvunnit: när och var de fanns, varför de försvann och, när källorna säger det, vad som hände med dem som hade yrket. Få yrken försvinner överallt på en gång. Finns ett yrke kvar någonstans står det i texten.",
+        "en": "A hand-picked selection, not a complete list, of jobs that have disappeared or almost disappeared: when and where they existed, why they went and, where the sources tell us, what happened to the people who did them. Few jobs vanish everywhere at once. If a job survives somewhere, the text says so.",
+        "de": "Eine handverlesene Auswahl (keine vollständige Liste) von Berufen, die verschwunden oder fast verschwunden sind: wann und wo es sie gab, warum sie verschwanden und, wo die Quellen es sagen, was aus den Menschen wurde, die sie ausübten. Kaum ein Beruf verschwindet überall zugleich. Gibt es ihn noch irgendwo, steht es im Text.",
+        "es": "Una selección escogida a mano, no una lista exhaustiva, de oficios que han desaparecido o casi: cuándo y dónde existieron, por qué se perdieron y, si las fuentes lo cuentan, qué fue de quienes los ejercían. Pocos oficios desaparecen en todas partes a la vez. Si uno sobrevive en algún lugar, el texto lo dice.",
+        "fr": "Une sélection choisie à la main, et non une liste exhaustive, de métiers disparus ou presque : quand et où ils existaient, pourquoi ils ont disparu et, quand les sources le disent, ce que sont devenus ceux qui les exerçaient. Peu de métiers disparaissent partout à la fois. Si l’un d’eux survit quelque part, le texte le précise."
+      },
+      "events": [
+        "trithemius-forsvarar-skrivarna-1492",
+        "tudors-forsta-islast-1806",
+        "handvavarnas-loner-faller-1806",
+        "gaslyktorna-pa-norrbro-1853",
+        "pony-express-startar-1860",
+        "hoglasare-i-havannas-cigarrfabriker-1865",
+        "rickshaws-far-byggas-i-tokyo-1870",
+        "sotarpojken-george-brewster-1875",
+        "emma-nutt-telefonist-1878",
+        "linotype-new-york-tribune-1886",
+        "norges-isexport-toppar-1898",
+        "benshi-i-japan-1927",
+        "hoglasarna-forsvinner-i-tampa-1931",
+        "langleys-raknare-1935",
+        "vackarna-forsvinner-i-storbritannien",
+        "mary-jackson-nasa-1958",
+        "sista-linotypenatten-new-york-times-1978",
+        "sista-manuella-vaxeln-i-karasjok-1993",
+        "indiens-sista-telegram-2013",
+        "domen-om-rickshaws-i-matheran-2025"
+      ],
+      "sources": [],
+      "review": "source-checked"
     }
   ]
 }

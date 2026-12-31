@@ -23,6 +23,7 @@ import { fitAboveTimebar, fitAboveTourExit } from './timebar-room.js';
 const PLAY_SECONDS = 4;
 /** Ett steg med mer text än så (tecken) får en ihopdragen bild (#1866): texten är det som ska rymmas, inte bilden. */
 const TEXT_LONG = 300;
+const TEXT_LONG_NARROW = 80; // smal skärm: en stor bild fyller kortet redan vid ett par rader text (#5620), så bara en mycket kort text får den
 
 async function getJSON(path) {
   const res = await fetch(path);
@@ -980,7 +981,7 @@ export class TourPlayer {
 
   /**
    * Bilden i steget (#1794): bildtexten är alt-texten, krediten och licensen står under, och bilden öppnas i full storlek med ett tryck.
-   * Är stegets text lång (#1866) dras bilden ihop så att texten får plats: i smal skärm blir den en tumnagel bredvid rubriken, annars en
+   * Är stegets text lång (#1866; i smal skärm mer än ett par rader, #5620) dras bilden ihop så att texten får plats: i smal skärm blir den en tumnagel bredvid rubriken, annars en
    * lägre bild, och bildtexten flyttas under texten i stället för att stå mellan bilden och texten. Tumnageln förstoras i kortet (#1981).
    */
   renderFigure(step) {
@@ -997,7 +998,8 @@ export class TourPlayer {
     fig.hidden = !img;
     if (!img) return;
     const caption = t(img.caption);
-    const long = String(t(step.text) ?? '').length > TEXT_LONG;
+    const grans = this.app.narrow.matches && !this.lowWindow.matches ? TEXT_LONG_NARROW : TEXT_LONG;
+    const long = String(t(step.text) ?? '').length > grans;
     fig.classList.toggle('is-compact', long);
     const bild = document.getElementById('tour-figure-img');
     // Bilden flyger in när ett nytt steg visar den (#5556), men inte när kortet ritas om i samma steg. CSS håller den stilla vid minskad rörelse.
