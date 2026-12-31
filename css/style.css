@@ -4940,6 +4940,8 @@ span.theme-event:hover { background: none; outline: none; }
   .app.app #focus-bar #focus-more { grid-column: 10 / 13; grid-row: 3; padding: 0 8px; }
   .app.app .focus-bar:not(.more-open) > :is(#focus-prev-event, #focus-next-event, #focus-scrub, #focus-facts, #focus-region, #focus-origin, #focus-exit, #focus-event-count) { display: none; }
   .app.app .focus-bar.more-open #focus-exit { min-height: 44px; }
+  /* Platsens Följ-ark (#5637): titeln har hela första raden. Förut klämde regeln för Platsens karta ned den till 84 px (klippt namn) fast knapparna är dolda bakom Mer. */
+  #app:is(.folj-plats, .region-view) #focus-bar .focus-title { grid-column: 1 / -1; grid-row: 1; }
   /* Platsens Följ-ark med Mer öppet (del av #5637): Spela och Mer står kvar på rad 3, och det som Mer visar får egna rader under, så att ingenting ligger
      över något annat. Förut delade Föregående och Nästa rad med Spela och Mer, och Om platsen och Sluta följa låg över rubriken. #app (tre id) behövs för att
      vinna över rutnätet för en plats med knappen Platsens karta längre ner (:has, två id). */
@@ -7821,6 +7823,17 @@ dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object
 @media (max-width: 760px), (max-height: 480px) and (orientation: landscape) {
   #app:is(.ui-big, .ui-huge) #detail.detail-card.detail-theme-book[data-book-page="chapter"][data-sheet] > .theme-book-nav { grid-template-columns: repeat(3, auto); gap: 6px; }
   #app:is(.ui-big, .ui-huge) #detail.detail-theme-book > .theme-book-nav .chip-btn { padding-inline: 4px; }
+}
+/* Liggande telefon, bredare än 760 px (#5637): bilden låg före rubriken och fyllde hela det 130–170 px höga kortet. Rubrik och text kommer först,
+   bilden (med sin kredit) efter texten och före källorna. Smalare liggande skärmar ordnas redan av halvarkets regel ovan. */
+@media (min-width: 761px) and (max-height: 480px) and (orientation: landscape) {
+  #app #detail.detail-card.detail-theme-book[data-book-page="chapter"][data-sheet="half"]:has(> .detail-fig) { display: flex; flex-direction: column; padding-top: 6px; }
+  #app #detail.detail-card.detail-theme-book[data-book-page="chapter"][data-sheet="half"]:has(> .detail-fig) > * { flex: 0 0 auto; }
+  #app #detail.detail-card.detail-theme-book[data-book-page="chapter"][data-sheet="half"]:has(> .detail-fig) > .detail-close { align-self: flex-end; margin-bottom: -44px; }
+  #app #detail.detail-card.detail-theme-book[data-book-page="chapter"][data-sheet="half"]:has(> .detail-fig) > :is(.theme-book-chapter, h3) { padding-right: 46px; } /* stängkrysset */
+  #app #detail.detail-card.detail-theme-book[data-book-page="chapter"][data-sheet="half"] > .detail-fig { order: 1; }
+  #app #detail.detail-card.detail-theme-book[data-book-page="chapter"][data-sheet="half"]:has(> .detail-fig) > :is(.detail-src-line, .detail-speech, .detail-speech-status, .detail-note, .detail-about, .detail-report-row) { order: 2; }
+  #app #detail.detail-card.detail-theme-book[data-book-page="chapter"][data-sheet="half"]:has(> .detail-fig) > .theme-book-nav { order: 3; }
 }
 /* Liggande telefon: kortet är bara 130–160 px högt, så raden är tätare */
 @media (max-height: 480px) and (orientation: landscape) {
