@@ -1,0 +1,295 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "andinsk",
+  "characters": [
+    {
+      "id": "viracocha",
+      "tale": {
+        "sv": "Man berättar att det är mörkt när Viracocha stiger upp ur Titicacasjön. Han gör solen, månen och stjärnorna. Han blåser liv i stenar, och de blir jättar, men de gör honom missnöjd. Då dränker han dem i en flod och gör människor av mindre stenar. Sedan vandrar han genom landet, utklädd till tiggare, och lär ut det de behöver kunna. Till sist går han bort över havet.",
+        "en": "It is told that all is dark when Viracocha rises from Lake Titicaca. He makes the sun, the moon and the stars. He breathes life into stones, and they become giants, but they displease him. So he drowns them in a flood and makes humans from smaller stones. Then he walks through the land, dressed as a beggar, and teaches them what they need to know. At last he walks away across the sea.",
+        "de": "Man erzählt, dass es dunkel ist, als Viracocha aus dem Titicacasee steigt. Er macht die Sonne, den Mond und die Sterne. Er haucht Steinen Leben ein, und sie werden zu Riesen, doch sie missfallen ihm. Da ertränkt er sie in einer Flut und macht Menschen aus kleineren Steinen. Dann wandert er als Bettler verkleidet durch das Land und lehrt sie, was sie können müssen. Zuletzt geht er über das Meer davon.",
+        "es": "Se cuenta que todo está oscuro cuando Viracocha surge del lago Titicaca. Hace el sol, la luna y las estrellas. Da vida con su aliento a unas piedras, que se convierten en gigantes, pero no le agradan. Entonces los ahoga en un diluvio y hace a los humanos con piedras más pequeñas. Después recorre la tierra disfrazado de mendigo y les enseña lo que necesitan saber. Al final se aleja caminando sobre el mar.",
+        "fr": "On raconte qu’il fait nuit quand Viracocha sort du lac Titicaca. Il fait le soleil, la lune et les étoiles. De son souffle, il donne vie à des pierres, qui deviennent des géants, mais ils lui déplaisent. Il les noie alors dans un déluge et fait les humains avec des pierres plus petites. Puis il parcourt le pays, déguisé en mendiant, et leur apprend ce qu’ils doivent savoir. À la fin, il s’éloigne en marchant sur la mer."
+      },
+      "origin": {
+        "sv": "Berättelsen skrevs ned av spanjorer på 1500-talet, bland dem Juan de Betanzos och Pedro Sarmiento de Gamboa.",
+        "en": "The story was written down by Spaniards in the 16th century, among them Juan de Betanzos and Pedro Sarmiento de Gamboa.",
+        "de": "Die Erzählung wurde im 16. Jahrhundert von Spaniern aufgeschrieben, darunter Juan de Betanzos und Pedro Sarmiento de Gamboa.",
+        "es": "El relato lo escribieron españoles en el siglo XVI, entre ellos Juan de Betanzos y Pedro Sarmiento de Gamboa.",
+        "fr": "Le récit a été noté par des Espagnols au XVIe siècle, dont Juan de Betanzos et Pedro Sarmiento de Gamboa."
+      },
+      "home": {
+        "sv": "Titicacasjön ligger mellan Peru och Bolivia.",
+        "en": "Lake Titicaca lies between Peru and Bolivia.",
+        "de": "Der Titicacasee liegt zwischen Peru und Bolivien.",
+        "es": "El lago Titicaca está entre Perú y Bolivia.",
+        "fr": "Le lac Titicaca se trouve entre le Pérou et la Bolivie."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig: i en del berättelser stiger han i stället upp ur grottan Paqariq Tampu.",
+        "en": "The sources differ: in some stories he rises from the cave Paqariq Tampu instead.",
+        "de": "Die Quellen unterscheiden sich: In manchen Erzählungen steigt er stattdessen aus der Höhle Paqariq Tampu.",
+        "es": "Las fuentes difieren: en algunos relatos surge de la cueva Paqariq Tampu.",
+        "fr": "Les sources divergent : dans certains récits, il sort plutôt de la grotte Paqariq Tampu."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Viracocha, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Viracocha"
+        },
+        {
+          "title": "Pedro Sarmiento de Gamboa, History of the Incas, 1572 (Project Gutenberg)",
+          "url": "https://www.gutenberg.org/ebooks/20218"
+        }
+      ]
+    },
+    {
+      "id": "inti",
+      "tale": {
+        "sv": "Inti är solen, och majsen behöver hans värme. Enligt en berättelse skickar han sina barn till jorden med en stav av guld. Där staven sjunker ned i marken ska de bygga en stad. Det händer i Cusco. Inkahärskaren sågs som Intis levande företrädare, och varje erövrad provins skulle ge en tredjedel av sin mark och sina hjordar åt solguden.",
+        "en": "Inti is the sun, and the maize needs his warmth. According to one story he sends his children to the earth with a staff of gold. Where the staff sinks into the ground they are to build a city. It happens in Cusco. The Inca ruler was seen as the living representative of Inti, and every conquered province was to give a third of its land and herds to the sun god.",
+        "de": "Inti ist die Sonne, und der Mais braucht seine Wärme. Nach einer Erzählung schickt er seine Kinder mit einem Stab aus Gold auf die Erde. Wo der Stab im Boden versinkt, sollen sie eine Stadt bauen. Das geschieht in Cusco. Der Inkaherrscher galt als lebender Vertreter Intis, und jede eroberte Provinz sollte dem Sonnengott ein Drittel ihres Landes und ihrer Herden geben.",
+        "es": "Inti es el sol, y el maíz necesita su calor. Según un relato, envía a sus hijos a la tierra con una vara de oro. Donde la vara se hunda en el suelo, deben construir una ciudad. Ocurre en Cusco. El soberano inca era considerado el representante vivo de Inti, y cada provincia conquistada debía dar al dios del sol un tercio de sus tierras y rebaños.",
+        "fr": "Inti est le soleil, et le maïs a besoin de sa chaleur. Selon un récit, il envoie ses enfants sur la terre avec un bâton d’or. Là où le bâton s’enfoncera dans le sol, ils devront bâtir une ville. Cela se produit à Cusco. Le souverain inca passait pour le représentant vivant d’Inti, et chaque province conquise devait donner au dieu du soleil un tiers de ses terres et de ses troupeaux."
+      },
+      "origin": {
+        "sv": "Inti var inkarikets främsta skyddsgud.",
+        "en": "Inti was the chief patron god of the Inca Empire.",
+        "de": "Inti war der wichtigste Schutzgott des Inkareiches.",
+        "es": "Inti era el principal dios protector del Imperio inca.",
+        "fr": "Inti était le principal dieu protecteur de l’Empire inca."
+      },
+      "home": {
+        "sv": "Hans främsta tempel var Coricancha i Cusco i Peru.",
+        "en": "His chief temple was the Coricancha in Cusco, Peru.",
+        "de": "Sein wichtigster Tempel war die Coricancha in Cusco in Peru.",
+        "es": "Su templo principal era el Coricancha, en Cusco, Perú.",
+        "fr": "Son principal temple était la Coricancha, à Cusco, au Pérou."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig om hans släkt: oftast är han son till Viracocha, i en annan berättelse son till Pachamama.",
+        "en": "The sources differ on his family: most often he is the son of Viracocha, in another story the son of Pachamama.",
+        "de": "Die Quellen unterscheiden sich zu seiner Herkunft: Meist ist er der Sohn Viracochas, in einer anderen Erzählung der Sohn Pachamamas.",
+        "es": "Las fuentes difieren sobre su familia: casi siempre es hijo de Viracocha; en otro relato, hijo de Pachamama.",
+        "fr": "Les sources divergent sur sa famille : il est le plus souvent fils de Viracocha, dans un autre récit fils de Pachamama."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Inti, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Inti"
+        }
+      ]
+    },
+    {
+      "id": "mama-killa",
+      "tale": {
+        "sv": "Mama Killa är månen. Man berättar att en räv blir förälskad i henne och stiger upp till himlen. Hon trycker honom mot sig, och därför har månen mörka fläckar. När månen förmörkas är det ett djur som anfaller henne. Då väsnas människorna så mycket de kan och hytter med sina vapen för att skrämma bort det, annars blir världen mörk. Hennes tårar är av silver.",
+        "en": "Mama Killa is the moon. It is told that a fox falls in love with her and rises to the sky. She presses him to her, and that is why the moon has dark spots. When the moon is eclipsed, an animal is attacking her. Then people make as much noise as they can and brandish their weapons to scare it away, or else the world will be dark. Her tears are silver.",
+        "de": "Mama Killa ist der Mond. Man erzählt, dass sich ein Fuchs in sie verliebt und zum Himmel aufsteigt. Sie drückt ihn an sich, und deshalb hat der Mond dunkle Flecken. Wenn sich der Mond verfinstert, greift ein Tier sie an. Dann machen die Menschen so viel Lärm, wie sie können, und drohen mit ihren Waffen, um es zu verscheuchen, sonst wird die Welt dunkel. Ihre Tränen sind aus Silber.",
+        "es": "Mama Killa es la luna. Se cuenta que un zorro se enamora de ella y sube al cielo. Ella lo aprieta contra sí, y por eso la luna tiene manchas oscuras. Cuando hay un eclipse de luna, un animal la está atacando. Entonces la gente hace todo el ruido que puede y agita sus armas para ahuyentarlo; si no, el mundo quedará a oscuras. Sus lágrimas son de plata.",
+        "fr": "Mama Killa est la lune. On raconte qu’un renard tombe amoureux d’elle et monte au ciel. Elle le serre contre elle, et c’est pourquoi la lune a des taches sombres. Quand la lune s’éclipse, c’est un animal qui l’attaque. Les gens font alors autant de bruit que possible et brandissent leurs armes pour le chasser, sinon le monde sera plongé dans le noir. Ses larmes sont d’argent."
+      },
+      "origin": {
+        "sv": "Om månens dyrkan skrev bland andra den spanske prästen Bernabé Cobo.",
+        "en": "One of those who wrote about the worship of the moon was the Spanish priest Bernabé Cobo.",
+        "de": "Über die Verehrung des Mondes schrieb unter anderem der spanische Priester Bernabé Cobo.",
+        "es": "Sobre el culto a la luna escribió, entre otros, el sacerdote español Bernabé Cobo.",
+        "fr": "Le prêtre espagnol Bernabé Cobo est l’un de ceux qui ont écrit sur le culte de la lune."
+      },
+      "home": {
+        "sv": "Hon hade ett eget tempel i Cusco, med prästinnor och en skiva av silver.",
+        "en": "She had a temple of her own in Cusco, with priestesses and a disc of silver.",
+        "de": "Sie hatte in Cusco einen eigenen Tempel mit Priesterinnen und einer Scheibe aus Silber.",
+        "es": "Tenía su propio templo en Cusco, con sacerdotisas y un disco de plata.",
+        "fr": "Elle avait son propre temple à Cusco, avec des prêtresses et un disque d’argent."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Mama Killa, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mama_Killa"
+        }
+      ]
+    },
+    {
+      "id": "manco-capac",
+      "tale": {
+        "sv": "Fyra bröder och fyra systrar kommer ut ur ett berg. De ger sig av för att söka bördig jord, och Manco Capac bär en stav av guld som ska pröva marken. De sår och skördar längs vägen. I dalen vid Cusco sjunker staven djupt, och då vet de att jorden är god. Där stannar de, och Manco Capac blir den förste härskaren tillsammans med sin syster Mama Ocllo.",
+        "en": "Four brothers and four sisters come out of a mountain. They set off to look for fertile land, and Manco Capac carries a staff of gold to test the ground. They sow and harvest along the way. In the valley of Cusco the staff sinks deep, and then they know that the soil is good. There they stay, and Manco Capac becomes the first ruler, together with his sister Mama Ocllo.",
+        "de": "Vier Brüder und vier Schwestern kommen aus einem Berg. Sie brechen auf, um fruchtbares Land zu suchen, und Manco Capac trägt einen Stab aus Gold, der den Boden prüfen soll. Unterwegs säen und ernten sie. Im Tal von Cusco sinkt der Stab tief ein, und da wissen sie, dass die Erde gut ist. Dort bleiben sie, und Manco Capac wird zusammen mit seiner Schwester Mama Ocllo der erste Herrscher.",
+        "es": "Cuatro hermanos y cuatro hermanas salen de una montaña. Parten en busca de tierra fértil, y Manco Cápac lleva una vara de oro para probar el suelo. Siembran y cosechan por el camino. En el valle de Cusco la vara se hunde hasta el fondo, y entonces saben que la tierra es buena. Allí se quedan, y Manco Cápac se convierte en el primer soberano, junto con su hermana Mama Ocllo.",
+        "fr": "Quatre frères et quatre sœurs sortent d’une montagne. Ils partent chercher une terre fertile, et Manco Cápac porte un bâton d’or pour éprouver le sol. Ils sèment et récoltent en chemin. Dans la vallée de Cusco, le bâton s’enfonce profondément, et ils savent alors que la terre est bonne. Ils y restent, et Manco Cápac devient le premier souverain, avec sa sœur Mama Ocllo."
+      },
+      "origin": {
+        "sv": "Sarmiento skrev ned berättelsen 1572. En annan version, där syskonen är solens barn, trycktes 1609 av Garcilaso de la Vega.",
+        "en": "Sarmiento wrote the story down in 1572. Another version, in which they are the children of the sun, was printed in 1609 by Garcilaso de la Vega.",
+        "de": "Sarmiento schrieb die Erzählung 1572 auf. Eine andere Fassung, in der die Geschwister Kinder der Sonne sind, druckte Garcilaso de la Vega 1609.",
+        "es": "Sarmiento escribió el relato en 1572. Otra versión, en la que los hermanos son hijos del sol, la publicó Garcilaso de la Vega en 1609.",
+        "fr": "Sarmiento a noté le récit en 1572. Une autre version, où ils sont les enfants du soleil, a été publiée en 1609 par Garcilaso de la Vega."
+      },
+      "home": {
+        "sv": "Berget Paqariq Tampu sägs ligga söder om Cusco i Peru.",
+        "en": "The mountain Paqariq Tampu is said to lie south of Cusco in Peru.",
+        "de": "Der Berg Paqariq Tampu soll südlich von Cusco in Peru liegen.",
+        "es": "La montaña Paqariq Tampu estaría al sur de Cusco, en Perú.",
+        "fr": "La montagne Paqariq Tampu se trouverait au sud de Cusco, au Pérou."
+      },
+      "note": {
+        "sv": "Om Manco Capac har funnits är osäkert.",
+        "en": "Whether Manco Capac existed is uncertain.",
+        "de": "Ob es Manco Capac gab, ist unsicher.",
+        "es": "No es seguro que Manco Cápac existiera.",
+        "fr": "On ne sait pas si Manco Cápac a existé."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Pedro Sarmiento de Gamboa, History of the Incas, 1572 (Project Gutenberg)",
+          "url": "https://www.gutenberg.org/ebooks/20218"
+        },
+        {
+          "title": "Manco Cápac, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Manco_C%C3%A1pac"
+        }
+      ]
+    },
+    {
+      "id": "illapa",
+      "tale": {
+        "sv": "Illapa råder över vädret. Med sin slunga gör han oväder, och i handen har han en gyllene klubba. Han bor i de högsta bergen, och där bad man till honom när det var torka. I himlen tänkte man sig honom som en krigare av stjärnor. Han skyddade också inkahären i krig. Bara Viracocha och Inti var viktigare.",
+        "en": "Illapa rules the weather. With his sling he makes storms, and in his hand he holds a golden club. He lives in the highest mountains, and there people prayed to him in times of drought. In the sky he was imagined as a warrior made of stars. He also protected the Inca army in war. Only Viracocha and Inti were more important.",
+        "de": "Illapa herrscht über das Wetter. Mit seiner Schleuder macht er Unwetter, und in der Hand hält er eine goldene Keule. Er wohnt in den höchsten Bergen, und dort betete man zu ihm, wenn Dürre herrschte. Am Himmel stellte man sich ihn als Krieger aus Sternen vor. Er schützte auch das Heer der Inka im Krieg. Nur Viracocha und Inti waren wichtiger.",
+        "es": "Illapa gobierna el tiempo. Con su honda desata tormentas, y en la mano lleva una maza de oro. Vive en las montañas más altas, y allí se le rezaba cuando había sequía. En el cielo se lo imaginaba como un guerrero hecho de estrellas. También protegía al ejército inca en la guerra. Solo Viracocha e Inti eran más importantes.",
+        "fr": "Illapa règne sur le temps qu’il fait. Avec sa fronde, il déclenche les orages, et il tient à la main une massue d’or. Il habite les plus hautes montagnes, et c’est là qu’on le priait en cas de sécheresse. Dans le ciel, on se le représentait comme un guerrier fait d’étoiles. Il protégeait aussi l’armée inca à la guerre. Seuls Viracocha et Inti étaient plus importants."
+      },
+      "origin": {
+        "sv": "Bilden av krigaren bland stjärnorna finns hos den spanske prästen Bernabé Cobo.",
+        "en": "The image of the warrior among the stars comes from the Spanish priest Bernabé Cobo.",
+        "de": "Das Bild des Kriegers in den Sternen steht bei dem spanischen Priester Bernabé Cobo.",
+        "es": "La imagen del guerrero entre las estrellas aparece en el sacerdote español Bernabé Cobo.",
+        "fr": "L’image du guerrier parmi les étoiles vient du prêtre espagnol Bernabé Cobo."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma i Anderna. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to the Andes. A god has no place of his own on the map.",
+        "de": "Die Überlieferung gehört in die Anden. Ein Gott hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece a los Andes. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient aux Andes. Un dieu n’a pas de lieu à lui sur la carte."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Inca mythology, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Inca_mythology"
+        }
+      ]
+    },
+    {
+      "id": "pacha-kamaq",
+      "tale": {
+        "sv": "Pacha Kamaq kallas den som får världen att röra sig. När han blir arg skakar jorden, och den skakar när han vrider på huvudet. Därför håller han huvudet stilla. Om hela hans kropp vände sig skulle världen ta slut i samma stund. Vid kusten var han en stor gud redan innan inkafolket kom dit, och de lät honom behålla sin plats.",
+        "en": "Pacha Kamaq is called the one who makes the world move. When he is angry the earth shakes, and it shakes when he turns his head. That is why he keeps his head still. If his whole body turned, the world would end at that very moment. On the coast he was a great god even before the Incas came, and they let him keep his place.",
+        "de": "Pacha Kamaq wird der genannt, der die Welt bewegt. Wenn er zornig wird, bebt die Erde, und sie bebt, wenn er den Kopf dreht. Darum hält er den Kopf still. Würde sich sein ganzer Körper drehen, wäre die Welt im selben Augenblick zu Ende. An der Küste war er schon ein großer Gott, bevor die Inka kamen, und sie ließen ihm seinen Platz.",
+        "es": "A Pacha Kámac lo llaman el que mueve el mundo. Cuando se enfada, la tierra tiembla, y tiembla cuando gira la cabeza. Por eso mantiene la cabeza quieta. Si todo su cuerpo se volviera, el mundo se acabaría en ese instante. En la costa ya era un gran dios antes de que llegaran los incas, y ellos le dejaron conservar su lugar.",
+        "fr": "On appelle Pacha Kamaq celui qui fait bouger le monde. Quand il se fâche, la terre tremble, et elle tremble quand il tourne la tête. C’est pourquoi il garde la tête immobile. Si tout son corps se retournait, le monde finirait à l’instant même. Sur la côte, c’était déjà un grand dieu avant l’arrivée des Incas, et ils lui ont laissé sa place."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Huarochirímanuskriptet, skrivet på quechua omkring 1608.",
+        "en": "The story is in the Huarochirí Manuscript, written in Quechua around 1608.",
+        "de": "Die Erzählung steht im Huarochirí-Manuskript, das um 1608 auf Quechua geschrieben wurde.",
+        "es": "El relato está en el Manuscrito de Huarochirí, escrito en quechua hacia 1608.",
+        "fr": "Le récit se trouve dans le Manuscrit de Huarochirí, écrit en quechua vers 1608."
+      },
+      "home": {
+        "sv": "Hans tempel, Pachacamac, ligger vid kusten i Peru.",
+        "en": "His temple, Pachacamac, lies on the coast of Peru.",
+        "de": "Sein Tempel, Pachacámac, liegt an der Küste Perus.",
+        "es": "Su templo, Pachacámac, está en la costa del Perú.",
+        "fr": "Son temple, Pachacamac, se trouve sur la côte du Pérou."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Pacha Kamaq, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pacha_Kamaq"
+        },
+        {
+          "title": "Sabine Dedenbach-Salazar Sáenz, Indigenous Andean Voices, University of Stirling",
+          "url": "https://storre.stir.ac.uk/retrieve/39a72e69-4f7f-4586-b2d0-06c256b2272a/Dedenbach%20-%20Andean%20Voices%20Huarochiri.pdf"
+        },
+        {
+          "title": "Pachacamac, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pachacamac"
+        }
+      ]
+    },
+    {
+      "id": "pariacaca",
+      "tale": {
+        "sv": "Fem ägg ligger på en bergstopp, och ur dem kommer Pariacaca och hans bröder. Utklädd till tiggare går han till en fest i en by. Ingen bryr sig om honom, utom en kvinna. Då berättar han för henne att en flod ska komma om fem dagar, och hon får rädda sin familj. I en annan berättelse släcker han eldguden Huallallos eldklot med regn.",
+        "en": "Five eggs lie on a mountain top, and out of them come Pariacaca and his brothers. Dressed as a beggar, he goes to a feast in a village. No one takes any notice of him, except one woman. So he tells her that a flood will come in five days, and she may save her family. In another story he puts out the fireballs of the fire god Huallallo with rain.",
+        "de": "Fünf Eier liegen auf einem Berggipfel, und aus ihnen kommen Pariacaca und seine Brüder. Als Bettler verkleidet geht er zu einem Fest in einem Dorf. Niemand beachtet ihn, außer einer Frau. Da sagt er ihr, dass in fünf Tagen eine Flut kommt, und sie darf ihre Familie retten. In einer anderen Erzählung löscht er die Feuerkugeln des Feuergottes Huallallo mit Regen.",
+        "es": "Cinco huevos están en la cima de una montaña, y de ellos salen Pariacaca y sus hermanos. Disfrazado de mendigo, va a una fiesta en un pueblo. Nadie le hace caso, excepto una mujer. Entonces le dice que dentro de cinco días llegará una inundación, y ella puede salvar a su familia. En otro relato apaga con lluvia las bolas de fuego del dios del fuego, Huallallo.",
+        "fr": "Cinq œufs se trouvent au sommet d’une montagne, et il en sort Pariacaca et ses frères. Déguisé en mendiant, il se rend à une fête dans un village. Personne ne fait attention à lui, sauf une femme. Il lui dit alors qu’un déluge viendra dans cinq jours, et elle peut sauver sa famille. Dans un autre récit, il éteint sous la pluie les boules de feu du dieu du feu, Huallallo."
+      },
+      "origin": {
+        "sv": "Berättelserna står i Huarochirímanuskriptet, skrivet på quechua omkring 1608.",
+        "en": "The stories are in the Huarochirí Manuscript, written in Quechua around 1608.",
+        "de": "Die Erzählungen stehen im Huarochirí-Manuskript, das um 1608 auf Quechua geschrieben wurde.",
+        "es": "Los relatos están en el Manuscrito de Huarochirí, escrito en quechua hacia 1608.",
+        "fr": "Les récits se trouvent dans le Manuscrit de Huarochirí, écrit en quechua vers 1608."
+      },
+      "home": {
+        "sv": "Huarochirí ligger i bergen i Peru.",
+        "en": "Huarochirí lies in the mountains of Peru.",
+        "de": "Huarochirí liegt in den Bergen Perus.",
+        "es": "Huarochirí está en las montañas del Perú.",
+        "fr": "Huarochirí se trouve dans les montagnes du Pérou."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Pariacaca (god), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pariacaca_(god)"
+        },
+        {
+          "title": "Sabine Dedenbach-Salazar Sáenz, Indigenous Andean Voices, University of Stirling",
+          "url": "https://storre.stir.ac.uk/retrieve/39a72e69-4f7f-4586-b2d0-06c256b2272a/Dedenbach%20-%20Andean%20Voices%20Huarochiri.pdf"
+        }
+      ]
+    },
+    {
+      "id": "pachamama",
+      "tale": {
+        "sv": "Pachamama är jorden som ger liv, och mer än så: ordet pacha betyder både värld och tid. Enligt traditionen ska man ge tillbaka av det man får. Före möten och fester häller många ut lite majsöl på marken åt henne och dricker resten. I augusti, före sådden, gräver familjer ett hål i jorden och ger henne mat, innan gästerna själva får äta.",
+        "en": "Pachamama is the earth that gives life, and more than that: the word pacha means both world and time. According to tradition you should give back some of what you receive. Before meetings and feasts many pour a little maize beer on the ground for her and drink the rest. In August, before sowing, families dig a hole in the earth and give her food before the guests may eat.",
+        "de": "Pachamama ist die Erde, die Leben gibt, und mehr als das: Das Wort Pacha bedeutet sowohl Welt als auch Zeit. Nach der Überlieferung soll man etwas von dem zurückgeben, was man bekommt. Vor Treffen und Festen gießen viele ein wenig Maisbier für sie auf den Boden und trinken den Rest. Im August, vor der Aussaat, graben Familien ein Loch in die Erde und geben ihr zu essen, bevor die Gäste essen dürfen.",
+        "es": "Pachamama es la tierra que da vida, y más que eso: la palabra pacha significa a la vez mundo y tiempo. Según la tradición, hay que devolver parte de lo que se recibe. Antes de reuniones y fiestas, muchos derraman un poco de chicha en el suelo para ella y beben el resto. En agosto, antes de la siembra, las familias cavan un hoyo en la tierra y le dan comida antes de que coman los invitados.",
+        "fr": "Pachamama est la terre qui donne la vie, et plus encore : le mot pacha signifie à la fois monde et temps. Selon la tradition, il faut rendre une part de ce que l’on reçoit. Avant les réunions et les fêtes, beaucoup versent pour elle un peu de bière de maïs sur le sol et boivent le reste. En août, avant les semailles, les familles creusent un trou dans la terre et lui donnent à manger avant que les invités ne mangent."
+      },
+      "origin": {
+        "sv": "Pachamama hör till levande tro i Anderna, ofta sida vid sida med kristendomen.",
+        "en": "Pachamama belongs to living belief in the Andes, often side by side with Christianity.",
+        "de": "Pachamama gehört zum lebendigen Glauben in den Anden, oft Seite an Seite mit dem Christentum.",
+        "es": "Pachamama pertenece a una fe viva en los Andes, a menudo junto al cristianismo.",
+        "fr": "Pachamama relève d’une croyance vivante dans les Andes, souvent aux côtés du christianisme."
+      },
+      "home": {
+        "sv": "Hon vördas i bland annat Peru, Bolivia, Ecuador, Chile och norra Argentina.",
+        "en": "She is honoured in Peru, Bolivia, Ecuador, Chile and northern Argentina, among other places.",
+        "de": "Sie wird unter anderem in Peru, Bolivien, Ecuador, Chile und Nordargentinien verehrt.",
+        "es": "Se la venera, entre otros lugares, en Perú, Bolivia, Ecuador, Chile y el norte de Argentina.",
+        "fr": "On la vénère notamment au Pérou, en Bolivie, en Équateur, au Chili et dans le nord de l’Argentine."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Pachamama, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pachamama"
+        }
+      ]
+    }
+  ]
+}

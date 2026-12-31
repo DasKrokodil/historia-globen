@@ -1,0 +1,323 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "maorisk",
+  "characters": [
+    {
+      "id": "ranginui-och-papatuanuku",
+      "tale": {
+        "sv": "I begynnelsen ligger himlen, Ranginui, och jorden, Papatūānuku, tätt omfamnade. Mellan dem är det mörkt och trångt, och där lever deras barn. Barnen rådslår. En vill döda föräldrarna, men Tāne vill hellre skilja dem åt. En efter en försöker de. Till sist lyckas Tāne, och ljuset kommer in. Himlen gråter av sorg, och hans tårar dränker jorden.",
+        "en": "In the beginning the sky, Ranginui, and the earth, Papatūānuku, lie in a close embrace. Between them it is dark and cramped, and there their children live. The children take counsel. One wants to kill the parents, but Tāne would rather part them. One after another they try. At last Tāne succeeds, and the light comes in. The sky weeps with grief, and his tears drench the earth.",
+        "de": "Am Anfang liegen der Himmel, Ranginui, und die Erde, Papatūānuku, eng umschlungen. Zwischen ihnen ist es dunkel und eng, und dort leben ihre Kinder. Die Kinder beraten sich. Eines will die Eltern töten, doch Tāne will sie lieber trennen. Eines nach dem anderen versucht es. Zuletzt gelingt es Tāne, und das Licht dringt ein. Der Himmel weint vor Trauer, und seine Tränen durchnässen die Erde.",
+        "es": "Al principio, el cielo, Ranginui, y la tierra, Papatūānuku, yacen estrechamente abrazados. Entre ellos todo es oscuro y estrecho, y allí viven sus hijos. Los hijos deliberan. Uno quiere matar a los padres, pero Tāne prefiere separarlos. Uno tras otro lo intentan. Al final Tāne lo consigue, y entra la luz. El cielo llora de pena, y sus lágrimas empapan la tierra.",
+        "fr": "Au commencement, le ciel, Ranginui, et la terre, Papatūānuku, sont étroitement enlacés. Entre eux, tout est sombre et étroit, et c’est là que vivent leurs enfants. Les enfants tiennent conseil. L’un veut tuer les parents, mais Tāne préfère les séparer. L’un après l’autre, ils essaient. Tāne y parvient enfin, et la lumière entre. Le ciel pleure de chagrin, et ses larmes trempent la terre."
+      },
+      "origin": {
+        "sv": "Berättelsen skrevs ned på 1800-talet, bland annat i George Greys bok. Varje folk, iwi, har sina egna versioner.",
+        "en": "The story was written down in the 19th century, among other places in George Grey’s book. Each people, iwi, has its own versions.",
+        "de": "Die Erzählung wurde im 19. Jahrhundert aufgeschrieben, unter anderem im Buch von George Grey. Jedes Volk, jeder Iwi, hat eigene Fassungen.",
+        "es": "El relato se escribió en el siglo XIX, entre otros en el libro de George Grey. Cada pueblo, iwi, tiene sus propias versiones.",
+        "fr": "Le récit a été noté au XIXe siècle, notamment dans le livre de George Grey. Chaque peuple, iwi, a ses propres versions."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma i Aotearoa, Nya Zeeland. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to Aotearoa, New Zealand. A god has no place of their own on the map.",
+        "de": "Die Überlieferung gehört nach Aotearoa, Neuseeland. Eine Gottheit hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece a Aotearoa, Nueva Zelanda. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient à Aotearoa, la Nouvelle-Zélande. Une divinité n’a pas de lieu à elle sur la carte."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig: i traditioner från Taranaki är det Tangaroa som skiljer föräldrarna åt.",
+        "en": "The sources differ: in traditions from Taranaki it is Tangaroa who parts the parents.",
+        "de": "Die Quellen unterscheiden sich: In Überlieferungen aus Taranaki trennt Tangaroa die Eltern.",
+        "es": "Las fuentes difieren: en tradiciones de Taranaki es Tangaroa quien separa a los padres.",
+        "fr": "Les sources divergent : dans des traditions de Taranaki, c’est Tangaroa qui sépare les parents."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Rangi and Papa, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rangi_and_Papa"
+        },
+        {
+          "title": "Rūaumoko, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/R%C5%ABaumoko"
+        },
+        {
+          "title": "George Grey, Polynesian Mythology (Standard Ebooks)",
+          "url": "https://standardebooks.org/ebooks/george-grey/polynesian-mythology/text/single-page"
+        }
+      ]
+    },
+    {
+      "id": "tane",
+      "tale": {
+        "sv": "Tāne lägger sig på rygg och skjuter med sina starka ben tills himlen och jorden glider isär. Sedan vill han göra sin far vacker. Han hämtar stjärnorna, månen och solen och kastar upp dem på himlen. Man berättar också att han formade den första kvinnan av jord, och att han bar ned tre korgar med kunskap från himlarna.",
+        "en": "Tāne lies down on his back and pushes with his strong legs until the sky and the earth part. Then he wants to make his father handsome. He fetches the stars, the moon and the sun and throws them up into the sky. It is also told that he shaped the first woman from earth, and that he carried down three baskets of knowledge from the heavens.",
+        "de": "Tāne legt sich auf den Rücken und stemmt sich mit seinen starken Beinen, bis Himmel und Erde auseinandergleiten. Dann will er seinen Vater schmücken. Er holt die Sterne, den Mond und die Sonne und wirft sie an den Himmel. Man erzählt auch, dass er die erste Frau aus Erde formte und dass er drei Körbe mit Wissen aus den Himmeln herabtrug.",
+        "es": "Tāne se tumba de espaldas y empuja con sus fuertes piernas hasta que el cielo y la tierra se separan. Después quiere embellecer a su padre. Trae las estrellas, la luna y el sol y los lanza al cielo. También se cuenta que formó a la primera mujer con tierra y que bajó de los cielos tres cestas de conocimiento.",
+        "fr": "Tāne se couche sur le dos et pousse de ses jambes puissantes jusqu’à ce que le ciel et la terre s’écartent. Il veut ensuite embellir son père. Il va chercher les étoiles, la lune et le soleil et les lance dans le ciel. On raconte aussi qu’il façonna la première femme avec de la terre et qu’il rapporta des cieux trois paniers de savoir."
+      },
+      "origin": {
+        "sv": "Berättelsen skrevs ned på 1800-talet, bland annat i George Greys bok. Varje folk, iwi, har sina egna versioner.",
+        "en": "The story was written down in the 19th century, among other places in George Grey’s book. Each people, iwi, has its own versions.",
+        "de": "Die Erzählung wurde im 19. Jahrhundert aufgeschrieben, unter anderem im Buch von George Grey. Jedes Volk, jeder Iwi, hat eigene Fassungen.",
+        "es": "El relato se escribió en el siglo XIX, entre otros en el libro de George Grey. Cada pueblo, iwi, tiene sus propias versiones.",
+        "fr": "Le récit a été noté au XIXe siècle, notamment dans le livre de George Grey. Chaque peuple, iwi, a ses propres versions."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma i Aotearoa, Nya Zeeland. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to Aotearoa, New Zealand. A god has no place of their own on the map.",
+        "de": "Die Überlieferung gehört nach Aotearoa, Neuseeland. Eine Gottheit hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece a Aotearoa, Nueva Zelanda. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient à Aotearoa, la Nouvelle-Zélande. Une divinité n’a pas de lieu à elle sur la carte."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Tāne, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/T%C4%81ne"
+        },
+        {
+          "title": "George Grey, Polynesian Mythology (Standard Ebooks)",
+          "url": "https://standardebooks.org/ebooks/george-grey/polynesian-mythology/text/single-page"
+        }
+      ]
+    },
+    {
+      "id": "tangaroa",
+      "tale": {
+        "sv": "När stormguden går till anfall flyr Tangaroa ut i havet. Hans barnbarn blir oense: fiskarnas förfader söker skydd i vattnet, men kräldjurens gömmer sig i Tānes skog. Sedan dess är Tangaroa arg på Tāne. Tāne ger människorna kanoter, nät och krokar av sina träd, och Tangaroa svarar med att välta kanoter och äta av land. Den som ska ut på havet ger därför en gåva först.",
+        "en": "When the storm god attacks, Tangaroa flees into the sea. His grandchildren disagree: the ancestor of the fish seeks shelter in the water, but that of the reptiles hides in Tāne’s forest. Ever since, Tangaroa has been angry with Tāne. Tāne gives humans canoes, nets and hooks from his trees, and Tangaroa answers by overturning canoes and eating away the land. So anyone going out to sea first makes an offering.",
+        "de": "Als der Sturmgott angreift, flieht Tangaroa ins Meer. Seine Enkel sind uneins: Der Ahnherr der Fische sucht Schutz im Wasser, der Ahnherr der Reptilien aber versteckt sich in Tānes Wald. Seitdem ist Tangaroa zornig auf Tāne. Tāne gibt den Menschen Kanus, Netze und Haken aus seinen Bäumen, und Tangaroa antwortet, indem er Kanus umwirft und das Land abträgt. Wer aufs Meer hinausfährt, bringt deshalb zuerst eine Gabe dar.",
+        "es": "Cuando el dios de las tormentas ataca, Tangaroa huye al mar. Sus nietos no se ponen de acuerdo: el antepasado de los peces busca refugio en el agua, pero el de los reptiles se esconde en el bosque de Tāne. Desde entonces Tangaroa está enfadado con Tāne. Tāne da a los humanos canoas, redes y anzuelos de sus árboles, y Tangaroa responde volcando canoas y comiéndose la tierra. Por eso, quien sale al mar hace antes una ofrenda.",
+        "fr": "Quand le dieu des tempêtes attaque, Tangaroa fuit dans la mer. Ses petits-enfants ne sont pas d’accord : l’ancêtre des poissons cherche refuge dans l’eau, mais celui des reptiles se cache dans la forêt de Tāne. Depuis, Tangaroa en veut à Tāne. Tāne donne aux humains des pirogues, des filets et des hameçons tirés de ses arbres, et Tangaroa répond en renversant les pirogues et en rongeant la terre. Qui part en mer fait donc d’abord une offrande."
+      },
+      "origin": {
+        "sv": "Berättelsen skrevs ned på 1800-talet, bland annat i George Greys bok. Varje folk, iwi, har sina egna versioner.",
+        "en": "The story was written down in the 19th century, among other places in George Grey’s book. Each people, iwi, has its own versions.",
+        "de": "Die Erzählung wurde im 19. Jahrhundert aufgeschrieben, unter anderem im Buch von George Grey. Jedes Volk, jeder Iwi, hat eigene Fassungen.",
+        "es": "El relato se escribió en el siglo XIX, entre otros en el libro de George Grey. Cada pueblo, iwi, tiene sus propias versiones.",
+        "fr": "Le récit a été noté au XIXe siècle, notamment dans le livre de George Grey. Chaque peuple, iwi, a ses propres versions."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma i Aotearoa, Nya Zeeland. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to Aotearoa, New Zealand. A god has no place of their own on the map.",
+        "de": "Die Überlieferung gehört nach Aotearoa, Neuseeland. Eine Gottheit hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece a Aotearoa, Nueva Zelanda. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient à Aotearoa, la Nouvelle-Zélande. Une divinité n’a pas de lieu à elle sur la carte."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Tangaroa, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tangaroa"
+        },
+        {
+          "title": "Rangi and Papa, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rangi_and_Papa"
+        },
+        {
+          "title": "George Grey, Polynesian Mythology (Standard Ebooks)",
+          "url": "https://standardebooks.org/ebooks/george-grey/polynesian-mythology/text/single-page"
+        }
+      ]
+    },
+    {
+      "id": "tawhirimatea",
+      "tale": {
+        "sv": "Tāwhirimātea är den ende av bröderna som inte ville skilja föräldrarna åt. Han står inte ut med deras gråt. Han flyger upp till sin far och samlar sina barn: vindar, moln, regn och dimma. Med dem anfaller han sina bröder. Skogens stora träd knäcks, och havet reser sig i höga vågor. Bara Tūmatauenga, människornas förfader, står emot stormen.",
+        "en": "Tāwhirimātea is the only one of the brothers who did not want to part their parents. He cannot bear their weeping. He flies up to his father and gathers his children: winds, clouds, rain and mist. With them he attacks his brothers. The great trees of the forest snap, and the sea rises in high waves. Only Tūmatauenga, the ancestor of humans, stands firm against the storm.",
+        "de": "Tāwhirimātea ist der einzige der Brüder, der die Eltern nicht trennen wollte. Er erträgt ihr Weinen nicht. Er fliegt zu seinem Vater hinauf und sammelt seine Kinder: Winde, Wolken, Regen und Nebel. Mit ihnen greift er seine Brüder an. Die großen Bäume des Waldes brechen, und das Meer türmt sich zu hohen Wellen. Nur Tūmatauenga, der Ahnherr der Menschen, hält dem Sturm stand.",
+        "es": "Tāwhirimātea es el único de los hermanos que no quería separar a los padres. No soporta su llanto. Vuela hasta su padre y reúne a sus hijos: vientos, nubes, lluvia y niebla. Con ellos ataca a sus hermanos. Los grandes árboles del bosque se quiebran, y el mar se alza en altas olas. Solo Tūmatauenga, el antepasado de los humanos, resiste la tormenta.",
+        "fr": "Tāwhirimātea est le seul des frères qui ne voulait pas séparer les parents. Il ne supporte pas leurs pleurs. Il s’envole vers son père et rassemble ses enfants : les vents, les nuages, la pluie et la brume. Avec eux, il attaque ses frères. Les grands arbres de la forêt se brisent, et la mer se dresse en hautes vagues. Seul Tūmatauenga, l’ancêtre des humains, tient tête à la tempête."
+      },
+      "origin": {
+        "sv": "Berättelsen skrevs ned på 1800-talet, bland annat i George Greys bok. Varje folk, iwi, har sina egna versioner.",
+        "en": "The story was written down in the 19th century, among other places in George Grey’s book. Each people, iwi, has its own versions.",
+        "de": "Die Erzählung wurde im 19. Jahrhundert aufgeschrieben, unter anderem im Buch von George Grey. Jedes Volk, jeder Iwi, hat eigene Fassungen.",
+        "es": "El relato se escribió en el siglo XIX, entre otros en el libro de George Grey. Cada pueblo, iwi, tiene sus propias versiones.",
+        "fr": "Le récit a été noté au XIXe siècle, notamment dans le livre de George Grey. Chaque peuple, iwi, a ses propres versions."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma i Aotearoa, Nya Zeeland. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to Aotearoa, New Zealand. A god has no place of their own on the map.",
+        "de": "Die Überlieferung gehört nach Aotearoa, Neuseeland. Eine Gottheit hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece a Aotearoa, Nueva Zelanda. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient à Aotearoa, la Nouvelle-Zélande. Une divinité n’a pas de lieu à elle sur la carte."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Rangi and Papa, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rangi_and_Papa"
+        },
+        {
+          "title": "George Grey, Polynesian Mythology (Standard Ebooks)",
+          "url": "https://standardebooks.org/ebooks/george-grey/polynesian-mythology/text/single-page"
+        }
+      ]
+    },
+    {
+      "id": "rongo",
+      "tale": {
+        "sv": "Rongo råder över det som människor odlar, framför allt kūmara, sötpotatisen. När stormguden anfaller gömmer sig Rongo tillsammans med Haumia, den vilda matens gud. Deras mor jorden döljer dem i sin kropp tills stormen är över. Ordet rongo kan betyda fred, kanske för att det är i fredstid man hinner sköta sina odlingar.",
+        "en": "Rongo rules over what people grow, above all kūmara, the sweet potato. When the storm god attacks, Rongo hides together with Haumia, the god of wild food. Their mother the earth conceals them in her body until the storm has passed. The word rongo can mean peace, perhaps because it is in times of peace that people can tend their crops.",
+        "de": "Rongo herrscht über das, was die Menschen anbauen, vor allem über die Kūmara, die Süßkartoffel. Als der Sturmgott angreift, versteckt sich Rongo zusammen mit Haumia, dem Gott der wilden Nahrung. Ihre Mutter, die Erde, verbirgt sie in ihrem Körper, bis der Sturm vorüber ist. Das Wort Rongo kann Frieden bedeuten, vielleicht weil man im Frieden seine Felder pflegen kann.",
+        "es": "Rongo gobierna lo que la gente cultiva, sobre todo la kūmara, la batata. Cuando el dios de las tormentas ataca, Rongo se esconde junto con Haumia, el dios de los alimentos silvestres. Su madre, la tierra, los oculta en su cuerpo hasta que pasa la tormenta. La palabra rongo puede significar paz, quizá porque es en tiempos de paz cuando se pueden cuidar los cultivos.",
+        "fr": "Rongo règne sur ce que les humains cultivent, surtout la kūmara, la patate douce. Quand le dieu des tempêtes attaque, Rongo se cache avec Haumia, le dieu de la nourriture sauvage. Leur mère, la terre, les dissimule dans son corps jusqu’à la fin de la tempête. Le mot rongo peut signifier paix, peut-être parce que c’est en temps de paix que l’on peut soigner ses cultures."
+      },
+      "origin": {
+        "sv": "Berättelsen skrevs ned på 1800-talet, bland annat i George Greys bok. Varje folk, iwi, har sina egna versioner.",
+        "en": "The story was written down in the 19th century, among other places in George Grey’s book. Each people, iwi, has its own versions.",
+        "de": "Die Erzählung wurde im 19. Jahrhundert aufgeschrieben, unter anderem im Buch von George Grey. Jedes Volk, jeder Iwi, hat eigene Fassungen.",
+        "es": "El relato se escribió en el siglo XIX, entre otros en el libro de George Grey. Cada pueblo, iwi, tiene sus propias versiones.",
+        "fr": "Le récit a été noté au XIXe siècle, notamment dans le livre de George Grey. Chaque peuple, iwi, a ses propres versions."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma i Aotearoa, Nya Zeeland. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to Aotearoa, New Zealand. A god has no place of their own on the map.",
+        "de": "Die Überlieferung gehört nach Aotearoa, Neuseeland. Eine Gottheit hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece a Aotearoa, Nueva Zelanda. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient à Aotearoa, la Nouvelle-Zélande. Une divinité n’a pas de lieu à elle sur la carte."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Rongo, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rongo"
+        },
+        {
+          "title": "Rangi and Papa, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rangi_and_Papa"
+        },
+        {
+          "title": "George Grey, Polynesian Mythology (Standard Ebooks)",
+          "url": "https://standardebooks.org/ebooks/george-grey/polynesian-mythology/text/single-page"
+        }
+      ]
+    },
+    {
+      "id": "ruaumoko",
+      "tale": {
+        "sv": "Himlen gråter så mycket att jorden blir dränkt. Då vänder sönerna sin mor med ansiktet nedåt, så att föräldrarna slipper se varandras sorg. Rūaumoko är ett litet barn vid hennes bröst och följer med ned i mörkret. Där får han eld som värmer honom. När han rör sig skakar jorden, och vulkanerna vaknar.",
+        "en": "The sky weeps so much that the earth is drenched. Then the sons turn their mother face down, so that the parents need not see each other’s grief. Rūaumoko is a baby at her breast and goes with her down into the dark. There he is given fire to keep him warm. When he moves, the earth shakes and the volcanoes wake.",
+        "de": "Der Himmel weint so sehr, dass die Erde durchnässt wird. Da drehen die Söhne ihre Mutter mit dem Gesicht nach unten, damit die Eltern den Kummer des anderen nicht sehen müssen. Rūaumoko ist ein kleines Kind an ihrer Brust und kommt mit hinab in die Dunkelheit. Dort bekommt er Feuer, das ihn wärmt. Wenn er sich bewegt, bebt die Erde, und die Vulkane erwachen.",
+        "es": "El cielo llora tanto que la tierra queda empapada. Entonces los hijos ponen a su madre boca abajo, para que los padres no vean la pena del otro. Rūaumoko es un bebé en su pecho y baja con ella a la oscuridad. Allí le dan fuego para que se caliente. Cuando se mueve, la tierra tiembla y los volcanes despiertan.",
+        "fr": "Le ciel pleure tant que la terre en est trempée. Les fils retournent alors leur mère face contre terre, pour que les parents ne voient plus le chagrin l’un de l’autre. Rūaumoko est un nourrisson à son sein et descend avec elle dans l’obscurité. On lui donne du feu pour le réchauffer. Quand il bouge, la terre tremble et les volcans s’éveillent."
+      },
+      "origin": {
+        "sv": "Berättelsen fördes vidare muntligt. Varje folk, iwi, har sina egna versioner.",
+        "en": "The story was passed on by word of mouth. Each people, iwi, has its own versions.",
+        "de": "Die Erzählung wurde mündlich weitergegeben. Jedes Volk, jeder Iwi, hat eigene Fassungen.",
+        "es": "El relato se transmitió oralmente. Cada pueblo, iwi, tiene sus propias versiones.",
+        "fr": "Le récit s’est transmis oralement. Chaque peuple, iwi, a ses propres versions."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma i Aotearoa, Nya Zeeland. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to Aotearoa, New Zealand. A god has no place of their own on the map.",
+        "de": "Die Überlieferung gehört nach Aotearoa, Neuseeland. Eine Gottheit hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece a Aotearoa, Nueva Zelanda. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient à Aotearoa, la Nouvelle-Zélande. Une divinité n’a pas de lieu à elle sur la carte."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig: i en annan version är han inte född än utan rör sig i sin mors mage.",
+        "en": "The sources differ: in another version he is not yet born but moves in his mother’s womb.",
+        "de": "Die Quellen unterscheiden sich: In einer anderen Fassung ist er noch nicht geboren und bewegt sich im Bauch seiner Mutter.",
+        "es": "Las fuentes difieren: en otra versión aún no ha nacido y se mueve en el vientre de su madre.",
+        "fr": "Les sources divergent : dans une autre version, il n’est pas encore né et bouge dans le ventre de sa mère."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Rūaumoko, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/R%C5%ABaumoko"
+        }
+      ]
+    },
+    {
+      "id": "maui",
+      "tale": {
+        "sv": "Māuis bröder vill aldrig ha med honom på fisketur. En natt gömmer han sig i deras kanot. Långt ute på havet kommer han fram. De vägrar ge honom bete, så han använder blod från sin egen näsa. På kroken, gjord av hans förmoders käkben, fastnar en väldig fisk. Det är Nordön! Bröderna börjar skära i fisken innan bönerna är gjorda, och därför har ön berg och dalar.",
+        "en": "Māui’s brothers never want to take him fishing. One night he hides in their canoe. Far out at sea he comes out. They refuse to give him bait, so he uses blood from his own nose. On the hook, made from his grandmother’s jawbone, a huge fish is caught. It is the North Island! The brothers start cutting the fish before the prayers have been said, and that is why the island has mountains and valleys.",
+        "de": "Māuis Brüder wollen ihn nie zum Fischen mitnehmen. Eines Nachts versteckt er sich in ihrem Kanu. Weit draußen auf dem Meer kommt er hervor. Sie geben ihm keinen Köder, also nimmt er Blut aus seiner eigenen Nase. Am Haken aus dem Kieferknochen seiner Großmutter hängt ein gewaltiger Fisch. Es ist die Nordinsel! Die Brüder schneiden in den Fisch, bevor die Gebete gesprochen sind, und deshalb hat die Insel Berge und Täler.",
+        "es": "Los hermanos de Māui nunca quieren llevarlo a pescar. Una noche se esconde en su canoa. Mar adentro sale de su escondite. Ellos se niegan a darle cebo, así que usa sangre de su propia nariz. En el anzuelo, hecho con la mandíbula de su abuela, pica un pez enorme. ¡Es la Isla Norte! Los hermanos empiezan a cortar el pez antes de que se digan las oraciones, y por eso la isla tiene montañas y valles.",
+        "fr": "Les frères de Māui ne veulent jamais l’emmener pêcher. Une nuit, il se cache dans leur pirogue. Loin en mer, il se montre. Ils refusent de lui donner un appât, alors il prend le sang de son propre nez. À l’hameçon, fait de la mâchoire de sa grand-mère, se prend un énorme poisson. C’est l’île du Nord ! Les frères commencent à découper le poisson avant que les prières soient dites, et c’est pourquoi l’île a des montagnes et des vallées."
+      },
+      "origin": {
+        "sv": "Berättelsen skrevs ned på 1800-talet, bland annat i George Greys bok. Varje folk, iwi, har sina egna versioner.",
+        "en": "The story was written down in the 19th century, among other places in George Grey’s book. Each people, iwi, has its own versions.",
+        "de": "Die Erzählung wurde im 19. Jahrhundert aufgeschrieben, unter anderem im Buch von George Grey. Jedes Volk, jeder Iwi, hat eigene Fassungen.",
+        "es": "El relato se escribió en el siglo XIX, entre otros en el libro de George Grey. Cada pueblo, iwi, tiene sus propias versiones.",
+        "fr": "Le récit a été noté au XIXe siècle, notamment dans le livre de George Grey. Chaque peuple, iwi, a ses propres versions."
+      },
+      "home": {
+        "sv": "Nordön kallas på maori Te Ika-a-Māui, Māuis fisk.",
+        "en": "In Māori the North Island is called Te Ika-a-Māui, the fish of Māui.",
+        "de": "Auf Māori heißt die Nordinsel Te Ika-a-Māui, der Fisch des Māui.",
+        "es": "En maorí, la Isla Norte se llama Te Ika-a-Māui, el pez de Māui.",
+        "fr": "En maori, l’île du Nord s’appelle Te Ika-a-Māui, le poisson de Māui."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig: folk på Sydön berättar att deras ö är äldre än Māuis fisketur.",
+        "en": "The sources differ: peoples of the South Island tell that their island is older than Māui’s fishing trip.",
+        "de": "Die Quellen unterscheiden sich: Völker auf der Südinsel erzählen, dass ihre Insel älter ist als Māuis Fischzug.",
+        "es": "Las fuentes difieren: pueblos de la Isla Sur cuentan que su isla es anterior a la pesca de Māui.",
+        "fr": "Les sources divergent : des peuples de l’île du Sud racontent que leur île est plus ancienne que la pêche de Māui."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Māui (Māori mythology), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/M%C4%81ui_(M%C4%81ori_mythology)"
+        },
+        {
+          "title": "George Grey, Polynesian Mythology (Standard Ebooks)",
+          "url": "https://standardebooks.org/ebooks/george-grey/polynesian-mythology/text/single-page"
+        }
+      ]
+    },
+    {
+      "id": "hine-nui-te-po",
+      "tale": {
+        "sv": "Hon heter först Hinetītama och är dotter till Tāne. När hon förstår att hennes man också är hennes far flyr hon till underjorden. Han ber henne komma tillbaka, men hon svarar att han ska ta hand om barnen i ljuset. Själv väntar hon där nere, för att ta emot dem när de dör. Māui försöker besegra henne medan hon sover, men en fågel skrattar och väcker henne. Därför dör människor.",
+        "en": "At first she is called Hinetītama and is the daughter of Tāne. When she learns that her husband is also her father, she flees to the underworld. He begs her to come back, but she answers that he must raise the children in the light. She herself waits below, to receive them when they die. Māui tries to defeat her while she sleeps, but a bird laughs and wakes her. That is why people die.",
+        "de": "Zuerst heißt sie Hinetītama und ist die Tochter Tānes. Als sie erfährt, dass ihr Mann auch ihr Vater ist, flieht sie in die Unterwelt. Er bittet sie zurückzukommen, doch sie antwortet, er solle die Kinder im Licht aufziehen. Sie selbst wartet dort unten, um sie zu empfangen, wenn sie sterben. Māui will sie im Schlaf besiegen, doch ein Vogel lacht und weckt sie. Deshalb sterben die Menschen.",
+        "es": "Primero se llama Hinetītama y es hija de Tāne. Cuando descubre que su marido es también su padre, huye al inframundo. Él le ruega que vuelva, pero ella responde que él debe criar a los hijos en la luz. Ella espera abajo para recibirlos cuando mueran. Māui intenta vencerla mientras duerme, pero un pájaro se ríe y la despierta. Por eso mueren los seres humanos.",
+        "fr": "Elle s’appelle d’abord Hinetītama et est la fille de Tāne. Quand elle comprend que son mari est aussi son père, elle fuit dans le monde souterrain. Il la supplie de revenir, mais elle répond qu’il doit élever les enfants dans la lumière. Elle attend en bas pour les accueillir à leur mort. Māui tente de la vaincre pendant son sommeil, mais un oiseau rit et la réveille. C’est pourquoi les humains meurent."
+      },
+      "origin": {
+        "sv": "Berättelsen skrevs ned på 1800-talet, bland annat i George Greys bok. Varje folk, iwi, har sina egna versioner.",
+        "en": "The story was written down in the 19th century, among other places in George Grey’s book. Each people, iwi, has its own versions.",
+        "de": "Die Erzählung wurde im 19. Jahrhundert aufgeschrieben, unter anderem im Buch von George Grey. Jedes Volk, jeder Iwi, hat eigene Fassungen.",
+        "es": "El relato se escribió en el siglo XIX, entre otros en el libro de George Grey. Cada pueblo, iwi, tiene sus propias versiones.",
+        "fr": "Le récit a été noté au XIXe siècle, notamment dans le livre de George Grey. Chaque peuple, iwi, a ses propres versions."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma i Aotearoa, Nya Zeeland. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to Aotearoa, New Zealand. A god has no place of their own on the map.",
+        "de": "Die Überlieferung gehört nach Aotearoa, Neuseeland. Eine Gottheit hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece a Aotearoa, Nueva Zelanda. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient à Aotearoa, la Nouvelle-Zélande. Une divinité n’a pas de lieu à elle sur la carte."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Hine-nui-te-pō, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hine-nui-te-p%C5%8D"
+        },
+        {
+          "title": "Tāne, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/T%C4%81ne"
+        },
+        {
+          "title": "Māui (Māori mythology), Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/M%C4%81ui_(M%C4%81ori_mythology)"
+        },
+        {
+          "title": "George Grey, Polynesian Mythology (Standard Ebooks)",
+          "url": "https://standardebooks.org/ebooks/george-grey/polynesian-mythology/text/single-page"
+        }
+      ]
+    }
+  ]
+}

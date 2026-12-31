@@ -123,6 +123,50 @@ Varje sida öppnades 2026-12-31. Texterna är egna sammanfattningar.
 | Aztekisk | Tezcatlipoca | [Tezcatlipoca, Wikipedia](https://en.wikipedia.org/wiki/Tezcatlipoca) |
 | Aztekisk | Mictlantecuhtli | [Mictlāntēcutli, Wikipedia](https://en.wikipedia.org/wiki/Mictl%C4%81nt%C4%93cutli) |
 | Aztekisk | Nanahuatzin | [Nanahuatzin, Wikipedia](https://en.wikipedia.org/wiki/Nanahuatzin), [Five Suns, Wikipedia](https://en.wikipedia.org/wiki/Five_Suns) |
+| Andinsk | Viracocha | [Viracocha, Wikipedia](https://en.wikipedia.org/wiki/Viracocha), [Pedro Sarmiento de Gamboa, History of the Incas, 1572 (Project Gutenberg)](https://www.gutenberg.org/ebooks/20218) |
+| Andinsk | Inti | [Inti, Wikipedia](https://en.wikipedia.org/wiki/Inti) |
+| Andinsk | Mama Killa | [Mama Killa, Wikipedia](https://en.wikipedia.org/wiki/Mama_Killa) |
+| Andinsk | Manco Capac | [Pedro Sarmiento de Gamboa, History of the Incas, 1572 (Project Gutenberg)](https://www.gutenberg.org/ebooks/20218), [Manco Cápac, Wikipedia](https://en.wikipedia.org/wiki/Manco_C%C3%A1pac) |
+| Andinsk | Illapa | [Inca mythology, Wikipedia](https://en.wikipedia.org/wiki/Inca_mythology) |
+| Andinsk | Pacha Kamaq | [Pacha Kamaq, Wikipedia](https://en.wikipedia.org/wiki/Pacha_Kamaq), [Sabine Dedenbach-Salazar Sáenz, Indigenous Andean Voices, University of Stirling](https://storre.stir.ac.uk/retrieve/39a72e69-4f7f-4586-b2d0-06c256b2272a/Dedenbach%20-%20Andean%20Voices%20Huarochiri.pdf), [Pachacamac, Wikipedia](https://en.wikipedia.org/wiki/Pachacamac) |
+| Andinsk | Pariacaca | [Pariacaca (god), Wikipedia](https://en.wikipedia.org/wiki/Pariacaca_(god)), [Sabine Dedenbach-Salazar Sáenz, Indigenous Andean Voices, University of Stirling](https://storre.stir.ac.uk/retrieve/39a72e69-4f7f-4586-b2d0-06c256b2272a/Dedenbach%20-%20Andean%20Voices%20Huarochiri.pdf) |
+| Andinsk | Pachamama | [Pachamama, Wikipedia](https://en.wikipedia.org/wiki/Pachamama) |
+| Slavisk | Perun | [Perun, Wikipedia](https://en.wikipedia.org/wiki/Perun), [Mokosh, Wikipedia](https://en.wikipedia.org/wiki/Mokosh) |
+| Slavisk | Volos (Veles) | [Veles (god), Wikipedia](https://en.wikipedia.org/wiki/Veles_(god)) |
+| Slavisk | Mokosj | [Mokosh, Wikipedia](https://en.wikipedia.org/wiki/Mokosh) |
+| Slavisk | Triglav | [Triglav (mythology), Wikipedia](https://en.wikipedia.org/wiki/Triglav_(mythology)) |
+| Slavisk | Svantevit | [Svetovit, Wikipedia](https://en.wikipedia.org/wiki/Svetovit) |
+| Slavisk | Svarozjits | [Svarozhits, Wikipedia](https://en.wikipedia.org/wiki/Svarozhits), [Rethra, Wikipedia](https://en.wikipedia.org/wiki/Rethra) |
+| Koreansk | Hwanung | [Tan'gun, Wikipedia](https://en.wikipedia.org/wiki/Tan%27gun), [Hwanung, Wikipedia](https://en.wikipedia.org/wiki/Hwanung), [三國遺事 (Samguk yusa), Wikisource](https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E9%81%BA%E4%BA%8B/%E5%8D%B7%E7%AC%AC%E4%B8%80) |
+| Koreansk | Ungnyeo | [Ungnyeo, Wikipedia](https://en.wikipedia.org/wiki/Ungnyeo), [Tan'gun, Wikipedia](https://en.wikipedia.org/wiki/Tan%27gun), [三國遺事 (Samguk yusa), Wikisource](https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E9%81%BA%E4%BA%8B/%E5%8D%B7%E7%AC%AC%E4%B8%80) |
+| Koreansk | Dangun | [Tan'gun, Wikipedia](https://en.wikipedia.org/wiki/Tan%27gun) |
+| Koreansk | Jumong | [Dongmyeong of Goguryeo, Wikipedia](https://en.wikipedia.org/wiki/Dongmyeong_of_Goguryeo), [Gwanggaeto Stele, Wikipedia](https://en.wikipedia.org/wiki/Gwanggaeto_Stele) |
+| Koreansk | Prinsessan Bari | [Princess Bari, Wikipedia](https://en.wikipedia.org/wiki/Princess_Bari), [Korean mythology, Wikipedia](https://en.wikipedia.org/wiki/Korean_mythology) |
+| Koreansk | Seolmundae Halmang | [Seolmundae Halmang, Wikipedia](https://en.wikipedia.org/wiki/Seolmundae_Halmang) |
+| Koreansk | Yeongdeung | [Jeju Chilmeoridang Yeongdeunggut, UNESCO](https://ich.unesco.org/en/RL/jeju-chilmeoridang-yeongdeunggut-00187), [Yeongdeung Halmang, Wikipedia](https://en.wikipedia.org/wiki/Yeongdeung_Halmang) |
+| Hawaiisk | Kāne och Kanaloa | [Kāne, Wikipedia](https://en.wikipedia.org/wiki/K%C4%81ne), [Kanaloa, Wikipedia](https://en.wikipedia.org/wiki/Kanaloa) |
+| Hawaiisk | Kū | [Kū, Wikipedia](https://en.wikipedia.org/wiki/K%C5%AB) |
+| Hawaiisk | Lono | [Lono, Wikipedia](https://en.wikipedia.org/wiki/Lono), [Makahiki, Wikipedia](https://en.wikipedia.org/wiki/Makahiki) |
+| Hawaiisk | Pele | [Pele (deity), Wikipedia](https://en.wikipedia.org/wiki/Pele_(deity)) |
+| Hawaiisk | Hiʻiaka | [Hiʻiaka, Wikipedia](https://en.wikipedia.org/wiki/Hi%CA%BBiaka) |
+| Hawaiisk | Māui | [Deities, Haleakalā National Park, National Park Service](https://www.nps.gov/hale/learn/historyculture/deities.htm), [Māui (mythology), Wikipedia](https://en.wikipedia.org/wiki/M%C4%81ui_(mythology)) |
+| Hawaiisk | Poliʻahu | [Poliʻahu, Wikipedia](https://en.wikipedia.org/wiki/Poli%CA%BBahu), [Makahiki, Wikipedia](https://en.wikipedia.org/wiki/Makahiki) |
+| Maorisk | Ranginui och Papatūānuku | [Rangi and Papa, Wikipedia](https://en.wikipedia.org/wiki/Rangi_and_Papa), [Rūaumoko, Wikipedia](https://en.wikipedia.org/wiki/R%C5%ABaumoko), [George Grey, Polynesian Mythology (Standard Ebooks)](https://standardebooks.org/ebooks/george-grey/polynesian-mythology/text/single-page) |
+| Maorisk | Tāne | [Tāne, Wikipedia](https://en.wikipedia.org/wiki/T%C4%81ne), [George Grey, Polynesian Mythology (Standard Ebooks)](https://standardebooks.org/ebooks/george-grey/polynesian-mythology/text/single-page) |
+| Maorisk | Tangaroa | [Tangaroa, Wikipedia](https://en.wikipedia.org/wiki/Tangaroa), [Rangi and Papa, Wikipedia](https://en.wikipedia.org/wiki/Rangi_and_Papa), [George Grey, Polynesian Mythology (Standard Ebooks)](https://standardebooks.org/ebooks/george-grey/polynesian-mythology/text/single-page) |
+| Maorisk | Tāwhirimātea | [Rangi and Papa, Wikipedia](https://en.wikipedia.org/wiki/Rangi_and_Papa), [George Grey, Polynesian Mythology (Standard Ebooks)](https://standardebooks.org/ebooks/george-grey/polynesian-mythology/text/single-page) |
+| Maorisk | Rongo | [Rongo, Wikipedia](https://en.wikipedia.org/wiki/Rongo), [Rangi and Papa, Wikipedia](https://en.wikipedia.org/wiki/Rangi_and_Papa), [George Grey, Polynesian Mythology (Standard Ebooks)](https://standardebooks.org/ebooks/george-grey/polynesian-mythology/text/single-page) |
+| Maorisk | Rūaumoko | [Rūaumoko, Wikipedia](https://en.wikipedia.org/wiki/R%C5%ABaumoko) |
+| Maorisk | Māui | [Māui (Māori mythology), Wikipedia](https://en.wikipedia.org/wiki/M%C4%81ui_(M%C4%81ori_mythology)), [George Grey, Polynesian Mythology (Standard Ebooks)](https://standardebooks.org/ebooks/george-grey/polynesian-mythology/text/single-page) |
+| Maorisk | Hine-nui-te-pō | [Hine-nui-te-pō, Wikipedia](https://en.wikipedia.org/wiki/Hine-nui-te-p%C5%8D), [Tāne, Wikipedia](https://en.wikipedia.org/wiki/T%C4%81ne), [Māui (Māori mythology), Wikipedia](https://en.wikipedia.org/wiki/M%C4%81ui_(M%C4%81ori_mythology)), [George Grey, Polynesian Mythology (Standard Ebooks)](https://standardebooks.org/ebooks/george-grey/polynesian-mythology/text/single-page) |
+| Yorubafolkets | Obatala och Oduduwa | [Ọbatala, Wikipedia](https://en.wikipedia.org/wiki/Obatala), [Oduduwa, Wikipedia](https://en.wikipedia.org/wiki/Oduduwa) |
+| Yorubafolkets | Orunmila | [Ọrunmila, Wikipedia](https://en.wikipedia.org/wiki/%E1%BB%8Crunmila), [Ifa divination system, UNESCO](https://ich.unesco.org/en/RL/ifa-divination-system-00146) |
+| Yorubafolkets | Shango | [Shango, Wikipedia](https://en.wikipedia.org/wiki/Shango) |
+| Yorubafolkets | Oya | [Ọya, Wikipedia](https://en.wikipedia.org/wiki/%E1%BB%8Cya) |
+| Yorubafolkets | Osun | [Osun-Osogbo, Wikipedia](https://en.wikipedia.org/wiki/Osun-Osogbo), [Oshun, Wikipedia](https://en.wikipedia.org/wiki/Oshun) |
+| Yorubafolkets | Ogun | [Ogun, Wikipedia](https://en.wikipedia.org/wiki/Ogun) |
+| Yorubafolkets | Yemoja | [Yemọja, Wikipedia](https://en.wikipedia.org/wiki/Yem%E1%BB%8Dja) |
+| Yorubafolkets | Eshu | [Eshu, Wikipedia](https://en.wikipedia.org/wiki/Eshu) |
 
 ## Före release
 

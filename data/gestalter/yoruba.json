@@ -1,0 +1,287 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "yoruba",
+  "characters": [
+    {
+      "id": "obatala-och-oduduwa",
+      "tale": {
+        "sv": "Den högste, Olodumare, ger Obatala i uppdrag att skapa jorden. Men Obatala dricker palmvin och försummar uppgiften. Då tar Oduduwa över, strör sand på urhavet och skapar land. Obatala får i stället forma människorna av lera, och Olodumare ger dem liv. Också i dag, säger traditionen, formar Obatala varje barn i moderns liv.",
+        "en": "The highest, Olodumare, gives Obatala the task of creating the earth. But Obatala drinks palm wine and neglects the task. So Oduduwa takes over, scatters sand on the primeval sea and creates land. Obatala instead gets to shape humans from clay, and Olodumare gives them life. Even today, tradition says, Obatala shapes every child in the womb.",
+        "de": "Der Höchste, Olodumare, beauftragt Obatala, die Erde zu erschaffen. Doch Obatala trinkt Palmwein und vernachlässigt die Aufgabe. Da übernimmt Oduduwa, streut Sand auf das Urmeer und erschafft Land. Obatala darf stattdessen die Menschen aus Lehm formen, und Olodumare gibt ihnen Leben. Noch heute, so die Überlieferung, formt Obatala jedes Kind im Mutterleib.",
+        "es": "El más alto, Olodumare, encarga a Obatala que cree la tierra. Pero Obatala bebe vino de palma y descuida la tarea. Entonces Oduduwa toma el relevo, esparce arena sobre el mar primigenio y crea la tierra firme. A Obatala le toca en cambio modelar a los humanos con arcilla, y Olodumare les da vida. Aún hoy, dice la tradición, Obatala da forma a cada niño en el vientre materno.",
+        "fr": "Le plus haut, Olodumare, charge Obatala de créer la terre. Mais Obatala boit du vin de palme et néglige sa tâche. Oduduwa prend alors le relais, répand du sable sur la mer originelle et crée la terre ferme. Obatala reçoit en échange la tâche de façonner les humains dans l’argile, et Olodumare leur donne la vie. Aujourd’hui encore, dit la tradition, Obatala façonne chaque enfant dans le ventre de sa mère."
+      },
+      "origin": {
+        "sv": "Berättelsen fördes vidare muntligt. Många yoruba kallar sig Oduduwas ättlingar.",
+        "en": "The story was passed on by word of mouth. Many Yoruba call themselves descendants of Oduduwa.",
+        "de": "Die Erzählung wurde mündlich weitergegeben. Viele Yoruba nennen sich Nachkommen Oduduwas.",
+        "es": "El relato se transmitió oralmente. Muchos yorubas se llaman descendientes de Oduduwa.",
+        "fr": "Le récit s’est transmis oralement. Beaucoup de Yorubas se disent descendants d’Oduduwa."
+      },
+      "home": {
+        "sv": "Staden Ile-Ife i Nigeria är yorubas heliga stad.",
+        "en": "The city of Ile-Ife in Nigeria is the holy city of the Yoruba.",
+        "de": "Die Stadt Ile-Ife in Nigeria ist die heilige Stadt der Yoruba.",
+        "es": "La ciudad de Ile-Ife, en Nigeria, es la ciudad sagrada de los yorubas.",
+        "fr": "La ville d’Ile-Ife, au Nigeria, est la ville sainte des Yorubas."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig: i andra versioner skapar Obatala jorden själv, och Oduduwa är ibland en kvinna, ibland en kung.",
+        "en": "The sources differ: in other versions Obatala creates the earth himself, and Oduduwa is sometimes a woman, sometimes a king.",
+        "de": "Die Quellen unterscheiden sich: In anderen Fassungen erschafft Obatala die Erde selbst, und Oduduwa ist mal eine Frau, mal ein König.",
+        "es": "Las fuentes difieren: en otras versiones Obatala crea él mismo la tierra, y Oduduwa es a veces mujer, a veces rey.",
+        "fr": "Les sources divergent : dans d’autres versions, Obatala crée lui-même la terre, et Oduduwa est tantôt une femme, tantôt un roi."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ọbatala, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Obatala"
+        },
+        {
+          "title": "Oduduwa, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Oduduwa"
+        }
+      ]
+    },
+    {
+      "id": "orunmila",
+      "tale": {
+        "sv": "Enligt traditionen känner Orunmila varje människas öde och vandrade en gång på jorden som profet. Den som står inför ett viktigt val kan söka hans råd genom Ifá. En präst, babalawo, använder heliga palmnötter eller en kedja och läser av ett tecken. Det finns 256 tecken, och till varje hör många verser som prästen sjunger. I verserna finns svaret.",
+        "en": "According to tradition, Orunmila knows the fate of every human and once walked the earth as a prophet. Anyone facing an important choice can seek his advice through Ifá. A priest, babalawo, uses sacred palm nuts or a chain and reads a sign. There are 256 signs, and to each belong many verses that the priest chants. In the verses lies the answer.",
+        "de": "Nach der Überlieferung kennt Orunmila das Schicksal jedes Menschen und wandelte einst als Prophet auf der Erde. Wer vor einer wichtigen Entscheidung steht, kann durch Ifá seinen Rat suchen. Ein Priester, Babalawo, benutzt heilige Palmnüsse oder eine Kette und liest ein Zeichen. Es gibt 256 Zeichen, und zu jedem gehören viele Verse, die der Priester singt. In den Versen liegt die Antwort.",
+        "es": "Según la tradición, Orunmila conoce el destino de cada persona y caminó una vez por la tierra como profeta. Quien se enfrenta a una decisión importante puede buscar su consejo por medio de Ifá. Un sacerdote, babalawo, usa nueces de palma sagradas o una cadena y lee un signo. Hay 256 signos, y a cada uno corresponden muchos versos que el sacerdote canta. En los versos está la respuesta.",
+        "fr": "Selon la tradition, Orunmila connaît le destin de chaque humain et marcha autrefois sur la terre en prophète. Qui doit faire un choix important peut chercher son conseil par l’Ifá. Un prêtre, le babalawo, emploie des noix de palme sacrées ou une chaîne et lit un signe. Il y a 256 signes, et à chacun correspondent de nombreux versets que le prêtre chante. La réponse se trouve dans les versets."
+      },
+      "origin": {
+        "sv": "Ifá är levande och står på UNESCO:s lista över immateriellt kulturarv.",
+        "en": "Ifá is living and is on UNESCO’s list of intangible cultural heritage.",
+        "de": "Ifá ist lebendig und steht auf der UNESCO-Liste des immateriellen Kulturerbes.",
+        "es": "Ifá sigue vivo y está en la lista del patrimonio cultural inmaterial de la UNESCO.",
+        "fr": "L’Ifá est vivant et figure sur la liste du patrimoine culturel immatériel de l’UNESCO."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma hos yoruba i Västafrika och finns också i Amerika.",
+        "en": "The tradition belongs to the Yoruba in West Africa and is also found in the Americas.",
+        "de": "Die Überlieferung gehört zu den Yoruba in Westafrika und ist auch in Amerika verbreitet.",
+        "es": "La tradición pertenece a los yorubas de África occidental y existe también en América.",
+        "fr": "La tradition appartient aux Yorubas d’Afrique de l’Ouest et existe aussi en Amérique."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ọrunmila, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/%E1%BB%8Crunmila"
+        },
+        {
+          "title": "Ifa divination system, UNESCO",
+          "url": "https://ich.unesco.org/en/RL/ifa-divination-system-00146"
+        }
+      ]
+    },
+    {
+      "id": "shango",
+      "tale": {
+        "sv": "Enligt traditionen var Shango den tredje kungen i Oyo, en mäktig krigare med dubbelyxa. Han regerade i sju år, fulla av fälttåg. Sedan förstörde blixten hans palats, av misstag, och hans tid var slut. Efter döden blev han en orisha. Man berättar att han slungar stenar mot jorden när någon gör honom orätt. Det är då det åskar.",
+        "en": "According to tradition Shango was the third king of Oyo, a mighty warrior with a double axe. He ruled for seven years, filled with campaigns. Then lightning destroyed his palace, by accident, and his time was over. After death he became an orisha. It is told that he hurls stones at the earth when someone wrongs him. That is when it thunders.",
+        "de": "Nach der Überlieferung war Shango der dritte König von Oyo, ein mächtiger Krieger mit einer Doppelaxt. Er regierte sieben Jahre voller Feldzüge. Dann zerstörte der Blitz versehentlich seinen Palast, und seine Zeit war vorbei. Nach dem Tod wurde er ein Orisha. Man erzählt, dass er Steine auf die Erde schleudert, wenn ihm jemand Unrecht tut. Dann donnert es.",
+        "es": "Según la tradición, Shango fue el tercer rey de Oyo, un poderoso guerrero con un hacha doble. Reinó siete años, llenos de campañas. Después el rayo destruyó su palacio, sin querer, y su tiempo acabó. Tras la muerte se convirtió en orisha. Se cuenta que lanza piedras a la tierra cuando alguien lo ofende. Es entonces cuando truena.",
+        "fr": "Selon la tradition, Shango fut le troisième roi d’Oyo, un puissant guerrier à la double hache. Il régna sept ans, tout remplis de campagnes. Puis la foudre détruisit son palais, par accident, et son temps prit fin. Après sa mort, il devint un orisha. On raconte qu’il lance des pierres sur la terre quand quelqu’un lui fait tort. C’est alors qu’il tonne."
+      },
+      "origin": {
+        "sv": "Shango dyrkas i dag i Nigeria, Brasilien och Trinidad, bland annat i candomblé och santería.",
+        "en": "Shango is worshipped today in Nigeria, Brazil and Trinidad, in candomblé and santería among others.",
+        "de": "Shango wird heute in Nigeria, Brasilien und Trinidad verehrt, unter anderem im Candomblé und in der Santería.",
+        "es": "A Shango se lo venera hoy en Nigeria, Brasil y Trinidad, entre otros en el candomblé y la santería.",
+        "fr": "Shango est vénéré aujourd’hui au Nigeria, au Brésil et à Trinidad, notamment dans le candomblé et la santería."
+      },
+      "home": {
+        "sv": "Oyo var ett rike i dagens Nigeria.",
+        "en": "Oyo was a kingdom in today’s Nigeria.",
+        "de": "Oyo war ein Reich im heutigen Nigeria.",
+        "es": "Oyo fue un reino en la actual Nigeria.",
+        "fr": "Oyo était un royaume de l’actuel Nigeria."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Shango, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Shango"
+        }
+      ]
+    },
+    {
+      "id": "oya",
+      "tale": {
+        "sv": "Oyas namn betyder ungefär \"hon rev sönder\", som en storm. Man berättar att hon levde som människa och var gift med Shango. Hon kan förvandla sig till en buffel, och därför får hennes präster inte döda bufflar. Länge kunde hon inte få barn. En präst rådde henne att ge ett offer, och då födde hon nio barn. Hon är den enda orisha som råder över de dödas andar.",
+        "en": "Oya’s name means roughly “she tore”, like a storm. It is told that she lived as a human and was married to Shango. She can turn into a buffalo, and that is why her priests may not kill buffaloes. For a long time she could have no children. A priest advised her to make a sacrifice, and then she gave birth to nine children. She is the only orisha who has power over the spirits of the dead.",
+        "de": "Oyas Name bedeutet etwa „sie zerriss“, wie ein Sturm. Man erzählt, dass sie als Mensch lebte und mit Shango verheiratet war. Sie kann sich in einen Büffel verwandeln, und deshalb dürfen ihre Priester keine Büffel töten. Lange konnte sie keine Kinder bekommen. Ein Priester riet ihr zu einem Opfer, und da gebar sie neun Kinder. Sie ist die einzige Orisha, die über die Geister der Toten gebietet.",
+        "es": "El nombre de Oya significa más o menos «ella desgarró», como una tormenta. Se cuenta que vivió como humana y estuvo casada con Shango. Puede convertirse en búfalo, y por eso sus sacerdotes no pueden matar búfalos. Durante mucho tiempo no pudo tener hijos. Un sacerdote le aconsejó hacer un sacrificio, y entonces dio a luz a nueve hijos. Es la única orisha que manda sobre los espíritus de los muertos.",
+        "fr": "Le nom d’Oya signifie à peu près « elle déchira », comme une tempête. On raconte qu’elle vécut en humaine et fut mariée à Shango. Elle peut se changer en buffle, et c’est pourquoi ses prêtres ne doivent pas tuer de buffles. Longtemps, elle ne put avoir d’enfants. Un prêtre lui conseilla un sacrifice, et elle mit au monde neuf enfants. Elle est la seule orisha qui commande aux esprits des morts."
+      },
+      "origin": {
+        "sv": "Berättelserna fördes vidare muntligt och i dikter. Oya vördas också i candomblé och santería.",
+        "en": "The stories were passed on by word of mouth and in poems. Oya is also honoured in candomblé and santería.",
+        "de": "Die Erzählungen wurden mündlich und in Gedichten weitergegeben. Oya wird auch im Candomblé und in der Santería verehrt.",
+        "es": "Los relatos se transmitieron oralmente y en poemas. A Oya se la venera también en el candomblé y la santería.",
+        "fr": "Les récits se sont transmis oralement et dans des poèmes. Oya est aussi vénérée dans le candomblé et la santería."
+      },
+      "home": {
+        "sv": "Floden Niger kallas Oyas flod på yoruba. Hon sägs ha kommit från staden Ira i Nigeria.",
+        "en": "In Yoruba the river Niger is called Oya’s river. She is said to have come from the town of Ira in Nigeria.",
+        "de": "Auf Yoruba heißt der Niger Oyas Fluss. Sie soll aus der Stadt Ira in Nigeria stammen.",
+        "es": "En yoruba, el río Níger se llama río de Oya. Se dice que venía de la ciudad de Ira, en Nigeria.",
+        "fr": "En yoruba, le fleuve Niger s’appelle le fleuve d’Oya. Elle serait venue de la ville d’Ira, au Nigeria."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ọya, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/%E1%BB%8Cya"
+        }
+      ]
+    },
+    {
+      "id": "osun",
+      "tale": {
+        "sv": "En jägare leder sitt folk undan svälten och slår läger vid floden Osun. Då stiger gudinnan upp ur vattnet. Hon visar dem en bättre plats att bo på och lovar att skydda dem och ge dem välstånd. I gengäld ska de ge henne en gåva varje år. Så grundas staden Osogbo, och löftet hålls än: varje augusti firar man Osun där, i två veckor.",
+        "en": "A hunter leads his people away from famine and makes camp by the river Osun. Then the goddess rises from the water. She shows them a better place to live and promises to protect them and bring them prosperity. In return they are to give her an offering every year. So the town of Osogbo is founded, and the promise is still kept: every August Osun is celebrated there, for two weeks.",
+        "de": "Ein Jäger führt sein Volk vor dem Hunger fort und lagert am Fluss Osun. Da steigt die Göttin aus dem Wasser. Sie zeigt ihnen einen besseren Ort zum Wohnen und verspricht, sie zu schützen und ihnen Wohlstand zu bringen. Dafür sollen sie ihr jedes Jahr eine Gabe bringen. So wird die Stadt Osogbo gegründet, und das Versprechen gilt noch: Jeden August feiert man dort zwei Wochen lang Osun.",
+        "es": "Un cazador conduce a su pueblo lejos del hambre y acampa junto al río Osun. Entonces la diosa surge del agua. Les muestra un lugar mejor para vivir y promete protegerlos y darles prosperidad. A cambio, deben hacerle una ofrenda cada año. Así se funda la ciudad de Osogbo, y la promesa aún se cumple: cada agosto se celebra allí a Osun durante dos semanas.",
+        "fr": "Un chasseur mène son peuple loin de la famine et campe au bord du fleuve Osun. La déesse sort alors de l’eau. Elle leur montre un meilleur endroit où vivre et promet de les protéger et de leur apporter la prospérité. En échange, ils doivent lui faire une offrande chaque année. Ainsi naît la ville d’Osogbo, et la promesse est toujours tenue : chaque mois d’août, on y fête Osun pendant deux semaines."
+      },
+      "origin": {
+        "sv": "Berättelsen är Osogbos egen tradition. Gudinnan vördas också i Brasilien och Kuba.",
+        "en": "The story is Osogbo’s own tradition. The goddess is also honoured in Brazil and Cuba.",
+        "de": "Die Erzählung ist die eigene Überlieferung Osogbos. Die Göttin wird auch in Brasilien und Kuba verehrt.",
+        "es": "El relato es la tradición propia de Osogbo. A la diosa se la venera también en Brasil y Cuba.",
+        "fr": "Le récit est la tradition propre d’Osogbo. La déesse est aussi vénérée au Brésil et à Cuba."
+      },
+      "home": {
+        "sv": "Den heliga lunden vid Osogbo i Nigeria är världsarv sedan 2005.",
+        "en": "The sacred grove at Osogbo in Nigeria has been a World Heritage Site since 2005.",
+        "de": "Der heilige Hain bei Osogbo in Nigeria ist seit 2005 Welterbe.",
+        "es": "El bosque sagrado de Osogbo, en Nigeria, es Patrimonio Mundial desde 2005.",
+        "fr": "Le bois sacré d’Osogbo, au Nigeria, est inscrit au patrimoine mondial depuis 2005."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Osun-Osogbo, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Osun-Osogbo"
+        },
+        {
+          "title": "Oshun, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Oshun"
+        }
+      ]
+    },
+    {
+      "id": "ogun",
+      "tale": {
+        "sv": "När gudarna ska ned till jorden finns ingen väg. Ogun går först, med sin kniv av metall och sin hund, och röjer väg åt de andra. Man berättar att han sedan blev den förste kungen i Ire. När några av hans folk inte visade honom respekt dödade han dem. Han dog inte, utan försvann ned i jorden, med ett löfte att hjälpa dem som ropar hans namn.",
+        "en": "When the gods are to come down to earth, there is no path. Ogun goes first, with his metal machete and his dog, and clears the way for the others. It is told that he then became the first king of Ire. When some of his people did not show him respect, he killed them. He did not die but vanished into the earth, promising to help those who call his name.",
+        "de": "Als die Götter zur Erde hinab sollen, gibt es keinen Weg. Ogun geht voran, mit seiner Machete aus Metall und seinem Hund, und bahnt den anderen den Weg. Man erzählt, dass er dann der erste König von Ire wurde. Als einige seiner Leute ihm keinen Respekt zeigten, tötete er sie. Er starb nicht, sondern verschwand in der Erde, mit dem Versprechen, denen zu helfen, die seinen Namen rufen.",
+        "es": "Cuando los dioses van a bajar a la tierra, no hay camino. Ogun va primero, con su machete de metal y su perro, y abre camino a los demás. Se cuenta que después fue el primer rey de Ire. Cuando algunos de los suyos no le mostraron respeto, los mató. No murió, sino que desapareció en la tierra, con la promesa de ayudar a quienes digan su nombre.",
+        "fr": "Quand les dieux doivent descendre sur la terre, il n’y a pas de chemin. Ogun passe le premier, avec sa machette de métal et son chien, et ouvre la voie aux autres. On raconte qu’il fut ensuite le premier roi d’Ire. Quand certains des siens lui manquèrent de respect, il les tua. Il ne mourut pas, mais disparut dans la terre, en promettant d’aider ceux qui appellent son nom."
+      },
+      "origin": {
+        "sv": "Ogun vördas i dag av bland andra smeder, jägare och förare. En del svär vid järn i rätten.",
+        "en": "Ogun is honoured today by smiths, hunters and drivers, among others. Some swear on iron in court.",
+        "de": "Ogun wird heute unter anderem von Schmieden, Jägern und Fahrern verehrt. Manche schwören vor Gericht auf Eisen.",
+        "es": "A Ogun lo veneran hoy, entre otros, herreros, cazadores y conductores. Algunos juran sobre hierro en los tribunales.",
+        "fr": "Ogun est vénéré aujourd’hui notamment par les forgerons, les chasseurs et les conducteurs. Certains prêtent serment sur le fer au tribunal."
+      },
+      "home": {
+        "sv": "Ire-Ekiti ligger i Nigeria.",
+        "en": "Ire-Ekiti is in Nigeria.",
+        "de": "Ire-Ekiti liegt in Nigeria.",
+        "es": "Ire-Ekiti está en Nigeria.",
+        "fr": "Ire-Ekiti se trouve au Nigeria."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig: enligt en del berättelser tog han till sist sitt eget liv.",
+        "en": "The sources differ: according to some stories he finally took his own life.",
+        "de": "Die Quellen unterscheiden sich: Nach manchen Erzählungen nahm er sich zuletzt das Leben.",
+        "es": "Las fuentes difieren: según algunos relatos, al final se quitó la vida.",
+        "fr": "Les sources divergent : selon certains récits, il finit par se donner la mort."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ogun, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ogun"
+        }
+      ]
+    },
+    {
+      "id": "yemoja",
+      "tale": {
+        "sv": "Yemojas namn betyder ungefär \"modern vars barn är fiskar\". Enligt traditionen skyddar hon kvinnor, särskilt gravida, och tröstar alla sina barn. Hennes hem är floden Ogun i Nigeria. När människor fördes som slavar över Atlanten följde tron på henne med, och i Brasilien och på Kuba blev hon havets gudinna. Varje år den 2 februari lämnar tusentals människor i Salvador blommor och speglar åt henne i havet.",
+        "en": "Yemoja’s name means roughly “the mother whose children are fish”. According to tradition she protects women, above all pregnant women, and comforts all her children. Her home is the river Ogun in Nigeria. When people were taken across the Atlantic as slaves, belief in her went with them, and in Brazil and Cuba she became the goddess of the sea. Every year on 2 February thousands of people in Salvador give her flowers and mirrors in the sea.",
+        "de": "Yemojas Name bedeutet etwa „die Mutter, deren Kinder Fische sind“. Nach der Überlieferung schützt sie Frauen, vor allem Schwangere, und tröstet all ihre Kinder. Ihr Zuhause ist der Fluss Ogun in Nigeria. Als Menschen als Sklaven über den Atlantik verschleppt wurden, kam der Glaube an sie mit, und in Brasilien und auf Kuba wurde sie zur Göttin des Meeres. Jedes Jahr am 2. Februar übergeben Tausende Menschen in Salvador ihr Blumen und Spiegel im Meer.",
+        "es": "El nombre de Yemoja significa más o menos «la madre cuyos hijos son peces». Según la tradición, protege a las mujeres, sobre todo a las embarazadas, y consuela a todos sus hijos. Su hogar es el río Ogun, en Nigeria. Cuando llevaron a personas esclavizadas al otro lado del Atlántico, la fe en ella fue con ellas, y en Brasil y Cuba se convirtió en la diosa del mar. Cada 2 de febrero, miles de personas en Salvador le entregan en el mar flores y espejos.",
+        "fr": "Le nom de Yemoja signifie à peu près « la mère dont les enfants sont des poissons ». Selon la tradition, elle protège les femmes, surtout enceintes, et console tous ses enfants. Sa demeure est le fleuve Ogun, au Nigeria. Quand des personnes réduites en esclavage furent emmenées outre-Atlantique, la foi en elle les suivit, et au Brésil et à Cuba elle devint la déesse de la mer. Chaque 2 février, des milliers de personnes à Salvador lui offrent dans la mer des fleurs et des miroirs."
+      },
+      "origin": {
+        "sv": "Yemoja vördas i dag i Västafrika och i Amerika, där hon ofta kopplas till Jungfru Maria.",
+        "en": "Yemoja is honoured today in West Africa and in the Americas, where she is often linked with the Virgin Mary.",
+        "de": "Yemoja wird heute in Westafrika und in Amerika verehrt, wo man sie oft mit der Jungfrau Maria verbindet.",
+        "es": "A Yemoja se la venera hoy en África occidental y en América, donde a menudo se la asocia con la Virgen María.",
+        "fr": "Yemoja est vénérée aujourd’hui en Afrique de l’Ouest et en Amérique, où on l’associe souvent à la Vierge Marie."
+      },
+      "home": {
+        "sv": "Floden Ogun rinner i sydvästra Nigeria. Salvador ligger i Brasilien.",
+        "en": "The river Ogun flows in south-western Nigeria. Salvador is in Brazil.",
+        "de": "Der Fluss Ogun fließt im Südwesten Nigerias. Salvador liegt in Brasilien.",
+        "es": "El río Ogun corre por el suroeste de Nigeria. Salvador está en Brasil.",
+        "fr": "Le fleuve Ogun coule dans le sud-ouest du Nigeria. Salvador se trouve au Brésil."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Yemọja, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Yem%E1%BB%8Dja"
+        }
+      ]
+    },
+    {
+      "id": "eshu",
+      "tale": {
+        "sv": "Eshu står där vägar möts. Han bär bud mellan människor, gudar och onda andar, och det är han som delar ut de gåvor människor ger. I candomblé får han en del av varje gåva. Han är listig och råder över slumpen, men han vakar också över att lagarna hålls. Andra gudar har sin egen dag i veckan. Eshu har alla.",
+        "en": "Eshu stands where roads meet. He carries messages between humans, gods and evil spirits, and it is he who hands out the offerings people make. In candomblé he receives a part of every offering. He is cunning and rules over chance, but he also watches over the keeping of the laws. Other gods have their own day of the week. Eshu has them all.",
+        "de": "Eshu steht, wo Wege sich kreuzen. Er überbringt Botschaften zwischen Menschen, Göttern und bösen Geistern, und er verteilt die Gaben, die Menschen darbringen. Im Candomblé bekommt er von jeder Gabe einen Teil. Er ist listig und herrscht über den Zufall, wacht aber auch darüber, dass die Gesetze eingehalten werden. Andere Götter haben ihren eigenen Wochentag. Eshu hat alle.",
+        "es": "Eshu está donde se cruzan los caminos. Lleva mensajes entre humanos, dioses y malos espíritus, y es él quien reparte las ofrendas que hace la gente. En el candomblé recibe una parte de cada ofrenda. Es astuto y gobierna el azar, pero también vela por que se cumplan las leyes. Otros dioses tienen su propio día de la semana. Eshu los tiene todos.",
+        "fr": "Eshu se tient là où les chemins se croisent. Il porte les messages entre les humains, les dieux et les mauvais esprits, et c’est lui qui répartit les offrandes des humains. Dans le candomblé, il reçoit une part de chaque offrande. Il est rusé et règne sur le hasard, mais il veille aussi au respect des lois. Les autres dieux ont leur jour de la semaine. Eshu les a tous."
+      },
+      "origin": {
+        "sv": "Berättelserna är muntlig tradition. Eshu vördas också i candomblé och santería.",
+        "en": "The stories are oral tradition. Eshu is also honoured in candomblé and santería.",
+        "de": "Die Erzählungen sind mündliche Überlieferung. Eshu wird auch im Candomblé und in der Santería verehrt.",
+        "es": "Los relatos son tradición oral. A Eshu se lo venera también en el candomblé y la santería.",
+        "fr": "Les récits relèvent de la tradition orale. Eshu est aussi vénéré dans le candomblé et la santería."
+      },
+      "home": {
+        "sv": "Traditionen hör hemma hos yoruba i Västafrika. En gud har ingen egen plats på kartan.",
+        "en": "The tradition belongs to the Yoruba in West Africa. A god has no place of his own on the map.",
+        "de": "Die Überlieferung gehört zu den Yoruba in Westafrika. Ein Gott hat keinen eigenen Ort auf der Karte.",
+        "es": "La tradición pertenece a los yorubas de África occidental. Un dios no tiene un lugar propio en el mapa.",
+        "fr": "La tradition appartient aux Yorubas d’Afrique de l’Ouest. Un dieu n’a pas de lieu à lui sur la carte."
+      },
+      "note": {
+        "sv": "Kristna missionärer översatte Eshu med \"djävulen\" på 1800-talet. Det är en felöversättning, och många yoruba har protesterat mot den.",
+        "en": "Christian missionaries translated Eshu as “the devil” in the 19th century. It is a mistranslation, and many Yoruba have protested against it.",
+        "de": "Christliche Missionare übersetzten Eshu im 19. Jahrhundert mit „Teufel“. Das ist eine Fehlübersetzung, gegen die viele Yoruba protestiert haben.",
+        "es": "Los misioneros cristianos tradujeron Eshu como «el diablo» en el siglo XIX. Es un error de traducción, y muchos yorubas han protestado contra él.",
+        "fr": "Des missionnaires chrétiens ont traduit Eshu par « le diable » au XIXe siècle. C’est une erreur de traduction, contre laquelle beaucoup de Yorubas ont protesté."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Eshu, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Eshu"
+        }
+      ]
+    }
+  ]
+}
