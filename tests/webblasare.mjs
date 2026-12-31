@@ -15812,6 +15812,69 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
     if (errs?.length) throw new Error(errs.join('; '));
   });
+  // #5617: på telefon ligger kapitelkortets Föregående, Spela och Nästa fast i kortets nederkant; texten rullar ovanför och skyms inte.
+  await check('kapitelkortet på telefon (#5617): Föregående, Spela och Nästa syns alltid i nederkanten, sista textraden går att rulla fram, stående, liggande och Stor text', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet (provar själv telefonstorlekarna och datorn)';
+    const out = [], faults = [];
+    const sizes = [[390, 664], [400, 800], [360, 640], [430, 932], [667, 375], [844, 390], [360, 640, true], [1280, 800]];
+    for (const [width, height, big] of sizes) {
+      const at = `${width}×${height}${big ? ' Stor text' : ''}`, desktop = width > 760 && height > 480;
+      const { tp, tctx, errs } = await touchPage({ width, height }, desktop ? { hasTouch: false } : { isMobile: true });
+      try {
+        if (big) await tp.addInitScript(() => localStorage.setItem('hg-stor-text', '1'));
+        await tp.goto(`${BASE}?ny=5617#y=-3400&f=theme:sprak-skrift`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(() => document.body.classList.contains('prova-amnen'), null, { timeout: T.step }); // nya sidan klar (amnen.json), annars mäts ett mellanläge
+        await tp.locator('[data-scope-start]').click();
+        await tp.waitForSelector('#detail [data-book-nav="next"]', { state: 'visible', timeout: T.step });
+        // Kapitlets hela text (detaljfilen) ska ha kommit, och bilden vara klar, innan något mäts
+        await tp.waitForFunction(() => { const d = document.getElementById('detail'), i = d.querySelector('.detail-fig img'); return d.querySelector('.detail-about') && (!i || i.complete); }, null, { timeout: T.step });
+        const measure = (botten = false) => tp.evaluate(botten => {
+          const d = document.getElementById('detail');
+          if (botten) d.scrollTop = d.scrollHeight;
+          const nav = d.querySelector('.theme-book-nav'), c = d.getBoundingClientRect(), n = nav.getBoundingClientRect();
+          const bar = document.getElementById('focus-bar').getBoundingClientRect();
+          const buttons = [...nav.querySelectorAll('button')].map(b => {
+            const r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            return { k: b.dataset.bookNav, h: r.height, ok: r.top >= c.top - 0.5 && r.bottom <= Math.min(c.bottom, innerHeight) + 0.5 && b.contains(hit), ryms: b.scrollWidth <= b.clientWidth + 1 };
+          });
+          const rest = [...d.children].filter(x => x !== nav && !x.matches('.sheet-handle, .detail-close') && x.getBoundingClientRect().height > 1);
+          return {
+            buttons, navTop: n.top, navBottom: n.bottom, cardBottom: c.bottom - parseFloat(getComputedStyle(d).borderBottomWidth), last: Math.max(...rest.map(x => x.getBoundingClientRect().bottom)),
+            sist: d.lastElementChild === nav, efterKapitel: d.querySelector('.theme-book-chapter').nextElementSibling === nav,
+            overlap: n.bottom > bar.top + 0.5 && n.left < bar.right && n.right > bar.left && n.top < bar.bottom,
+            scroll: d.scrollHeight - d.clientHeight, scrollTop: d.scrollTop, wide: document.documentElement.scrollWidth > innerWidth,
+          };
+        }, botten);
+        const first = await measure();
+        if (desktop) {
+          if (!first.efterKapitel || first.sist) faults.push(`${at}: på dator ska raden stå kvar under kapitelraden`);
+          out.push(at);
+          continue;
+        }
+        if (first.scroll <= 16) faults.push(`${at}: kortet har inget att rulla, provet kan inte mäta`);
+        if (!first.sist) faults.push(`${at}: raden ligger inte sist i kortet`);
+        // Rulla till botten och mät i samma steg: en sen omritning kan annars hinna sätta kortet överst igen mellan de två
+        const end = await measure(true);
+        if (end.scrollTop <= 0 || end.scroll - end.scrollTop >= 2) faults.push(`${at}: kortet gick inte att rulla till botten (${Math.round(end.scrollTop)} av ${end.scroll})`);
+        for (const [var_, m] of [['överst', first], ['nedrullat', end]]) {
+          for (const b of m.buttons) if (b.h < 43.5 || !b.ok || !b.ryms) faults.push(`${at} ${var_}: ${b.k} ${Math.round(b.h)} px, synlig ${b.ok}, text ryms ${b.ryms}`);
+          if (Math.abs(m.cardBottom - m.navBottom) > 2) faults.push(`${at} ${var_}: raden står inte i nederkanten (${Math.round(m.navBottom)} mot ${Math.round(m.cardBottom)})`);
+          if (m.overlap || m.wide) faults.push(`${at} ${var_}: överlapp med Följ-fältet ${m.overlap}, sidled ${m.wide}`);
+        }
+        if (end.last > end.navTop + 1) faults.push(`${at}: sista raden skyms av knapparna (${Math.round(end.last)} mot ${Math.round(end.navTop)})`);
+        // Byte av kapitel: kortet ritas om och knapparna står kvar i nederkanten
+        await tp.locator('#detail [data-book-nav="next"]').click();
+        await tp.waitForFunction(() => document.querySelector('[data-book-nav="prev"]')?.getAttribute('aria-disabled') !== 'true', null, { timeout: T.step });
+        const next = await measure();
+        if (!next.sist || next.buttons.some(b => !b.ok)) faults.push(`${at}: efter Nästa syns knapparna inte i nederkanten`);
+        if (errs.length) faults.push(`${at}: ${errs.join(' | ')}`);
+        out.push(at);
+      } finally { await stangSida(tctx); }
+    }
+    if (faults.length) throw new Error(faults.join('; '));
+    return out.join(', ');
+  });
   await check('startskalet är nya sidan direkt: före js syns bara Samtidigt, Sök, Meny och Spela, inget gammalt skal (#5280 e)', async () => {
     const { tp, tctx, errs } = await touchPage();
     try {
