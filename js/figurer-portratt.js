@@ -20,5 +20,7 @@ export const PORTRATTSMITT = {
   'person-moder-teresa': .68, 'person-naguib-mahfouz': .55, 'person-ronald-reagan': .57, 'person-john-f-kennedy': .42, 'person-ferdinand-marcos': .4,
   'person-nadine-gordimer': .56, 'person-margaret-thatcher': .55, 'person-marilyn-monroe': .55, 'person-martin-luther-king': .42,
   'person-corazon-aquino': .4, 'person-elvis-presley': .46, 'person-saddam-hussein': .44, 'person-kofi-annan': .6, 'person-wangari-maathai': .47,
-  'person-michael-jackson': [.5, .22, 2.8]
+  'person-michael-jackson': [.5, .22, 2.8],
+  'person-hypatia': [.42, .42, 1.4], 'person-wu-zetian': [.5, .43, 1.5], 'person-li-qingzhao': [.36, .62, 1.8],
+  'person-gabriela-mistral': [.52, .34, 1.3], 'person-benazir-bhutto': [.57, .4, 1]
 };
