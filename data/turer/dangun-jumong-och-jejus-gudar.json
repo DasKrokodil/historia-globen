@@ -1,0 +1,666 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "dangun-jumong-och-jejus-gudar",
+  "group": "tid",
+  "title": {
+    "sv": "Dangun, Jumong och Jejus gudar",
+    "en": "Dangun, Jumong and the gods of Jeju",
+    "de": "Dangun, Jumong und die Götter von Jeju",
+    "es": "Dangun, Jumong y los dioses de Jeju",
+    "fr": "Dangun, Jumong et les dieux de Jeju"
+  },
+  "summary": {
+    "sv": "Följ koreanska berättelser om björnen som blev människa, kungarna som kom ur ägg och jättekvinnan som byggde en ö, till dagen då himlen öppnades.",
+    "en": "Follow Korean stories of the bear who became human, the kings who came out of eggs and the giant woman who built an island, to the day the heavens opened.",
+    "de": "Folgen Sie koreanischen Erzählungen von der Bärin, die ein Mensch wurde, den Königen aus Eiern und der Riesin, die eine Insel baute, bis zum Tag, an dem sich der Himmel öffnete.",
+    "es": "Siga relatos coreanos sobre la osa que se hizo humana, los reyes que salieron de huevos y la giganta que construyó una isla, hasta el día en que se abrió el cielo.",
+    "fr": "Suivez des récits coréens sur l’ourse devenue humaine, les rois sortis d’un œuf et la géante qui bâtit une île, jusqu’au jour où le ciel s’ouvrit."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Berättelsen om kungen som kom ur ett ägg höggs in i sten redan år 414.",
+        "en": "The story of the king who came out of an egg was carved in stone as early as 414.",
+        "de": "Die Erzählung vom König aus dem Ei wurde schon 414 in Stein gehauen.",
+        "es": "El relato del rey que salió de un huevo se grabó en piedra ya en el año 414.",
+        "fr": "Le récit du roi sorti d’un œuf fut gravé dans la pierre dès 414."
+      },
+      "sources": [
+        "wp-gwanggaeto-stele"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Traditionen lever: vindens gudinna välkomnas på Jeju varje år, och den 3 oktober är helgdag i Sydkorea.",
+        "en": "The tradition is alive: the goddess of the wind is welcomed on Jeju every year, and 3 October is a public holiday in South Korea.",
+        "de": "Die Tradition lebt: Die Göttin des Windes wird jedes Jahr auf Jeju empfangen, und der 3. Oktober ist in Südkorea ein Feiertag.",
+        "es": "La tradición está viva: cada año se recibe en Jeju a la diosa del viento, y el 3 de octubre es festivo en Corea del Sur.",
+        "fr": "La tradition est vivante : la déesse du vent est accueillie à Jeju chaque année, et le 3 octobre est férié en Corée du Sud."
+      },
+      "sources": [
+        "unesco-ich-yeongdeunggut",
+        "wp-national-foundation-day-korea"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Har Dangun funnits? Nordkorea säger att hans grav är hittad. Historiker i Sydkorea tror inte på det.",
+        "en": "Did Dangun exist? North Korea says his tomb has been found. Historians in South Korea do not believe it.",
+        "de": "Hat Dangun gelebt? Nordkorea sagt, sein Grab sei gefunden. Historiker in Südkorea glauben das nicht.",
+        "es": "¿Existió Dangun? Corea del Norte dice que se ha hallado su tumba. Los historiadores de Corea del Sur no lo creen.",
+        "fr": "Dangun a-t-il existé ? La Corée du Nord dit avoir trouvé son tombeau. Les historiens de Corée du Sud n’y croient pas."
+      },
+      "sources": [
+        "wp-mausoleum-of-tangun",
+        "wp-tangun"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Hur gammal berättelsen om Dangun är vet vi inte. Den äldsta bevarade texten är från 1200-talet.",
+        "en": "We do not know how old the story of Dangun is. The oldest surviving text is from the 13th century.",
+        "de": "Wie alt die Erzählung von Dangun ist, wissen wir nicht. Der älteste erhaltene Text stammt aus dem 13. Jahrhundert.",
+        "es": "No sabemos qué antigüedad tiene el relato de Dangun. El texto más antiguo conservado es del siglo XIII.",
+        "fr": "Nous ignorons l’âge du récit de Dangun. Le plus ancien texte conservé date du XIIIe siècle."
+      },
+      "sources": [
+        "wp-tangun",
+        "wp-samguk-yusa"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "munken-samlar",
+      "at": 1280,
+      "camera": {
+        "lat": 36.23472,
+        "lon": 128.57277,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Munken som räddade berättelserna",
+        "en": "The monk who saved the stories",
+        "de": "Der Mönch, der die Erzählungen rettete",
+        "es": "El monje que salvó los relatos",
+        "fr": "Le moine qui sauva les récits"
+      },
+      "text": {
+        "sv": "Mongolerna hade härjat i Korea, och mycket som var skrivet hade gått förlorat. Då samlade buddhistmunken Il-yeon och hans lärjungar gamla berättelser i boken Samguk yusa, omkring 1280-talet. Den är knuten till templet Ingaksa. Flera av berättelserna handlar om samma sak: hur ett rike får sin första kung från himlen. En äldre krönika, Samguk sagi från 1145, har några av dem. Åren i turen är texternas och platsernas, inte berättelsernas. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "The Mongols had ravaged Korea, and much that had been written was lost. The Buddhist monk Il-yeon and his disciples then gathered old stories in the book Samguk yusa, around the 1280s. It is linked to the temple of Ingaksa. Several of the stories are about the same thing: how a kingdom gets its first king from heaven. An older chronicle, the Samguk sagi of 1145, has some of them. The years in this tour are those of the texts and places, not of the stories. There is a short summary in Layers: turn on Mythology and open the list.",
+        "de": "Die Mongolen hatten Korea verwüstet, und vieles Geschriebene war verloren. Da sammelten der buddhistische Mönch Il-yeon und seine Schüler alte Erzählungen im Buch Samguk yusa, etwa in den 1280er-Jahren. Es ist mit dem Tempel Ingaksa verbunden. Mehrere Erzählungen handeln vom Gleichen: wie ein Reich seinen ersten König vom Himmel bekommt. Eine ältere Chronik, das Samguk sagi von 1145, enthält einige davon. Die Jahre in dieser Tour sind die der Texte und Orte, nicht der Erzählungen. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "Los mongoles habían asolado Corea y se había perdido mucho de lo escrito. Entonces el monje budista Il-yeon y sus discípulos reunieron relatos antiguos en el libro Samguk yusa, hacia la década de 1280. Está vinculado al templo Ingaksa. Varios relatos tratan de lo mismo: cómo un reino recibe del cielo a su primer rey. Una crónica más antigua, el Samguk sagi de 1145, contiene algunos de ellos. Los años del recorrido son los de los textos y los lugares, no los de los relatos. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Les Mongols avaient ravagé la Corée, et beaucoup d’écrits étaient perdus. Le moine bouddhiste Il-yeon et ses disciples réunirent alors d’anciens récits dans le livre Samguk yusa, vers les années 1280. Il est lié au temple Ingaksa. Plusieurs récits racontent la même chose : comment un royaume reçoit du ciel son premier roi. Une chronique plus ancienne, le Samguk sagi de 1145, en contient quelques-uns. Les années de cette visite sont celles des textes et des lieux, non celles des récits. Un court résumé se trouve dans Couches : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "samguk-yusa",
+      "sources": [
+        "wp-samguk-yusa",
+        "wp-samguk-sagi"
+      ]
+    },
+    {
+      "id": "bjornen-och-tigern",
+      "at": 1280,
+      "camera": {
+        "lat": 41.99333,
+        "lon": 128.0775,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Björnens son",
+        "en": "The son of the bear",
+        "de": "Der Sohn der Bärin",
+        "es": "El hijo de la osa",
+        "fr": "Le fils de l’ourse"
+      },
+      "title": {
+        "sv": "Björnen som blev människa",
+        "en": "The bear who became human",
+        "de": "Die Bärin, die ein Mensch wurde",
+        "es": "La osa que se hizo humana",
+        "fr": "L’ourse devenue humaine"
+      },
+      "text": {
+        "sv": "I Samguk yusa berättas att himmelsgudens son Hwanung ville leva bland människorna. Han steg ned på berget Taebaek med tre tusen följeslagare och herrarna över vind, regn och moln. En björn och en tiger bad att få bli människor. De fick malört och tjugo vitlöksklyftor och skulle hålla sig undan solen i hundra dagar. Tigern gav upp. Björnen blev kvinna efter tjugoen dagar. Hon fick en son med Hwanung: Dangun. Var låg berget? Boken säger Myohyang, i dag tror många att det är Paektu, som ringen visar.",
+        "en": "The Samguk yusa tells how Hwanung, son of the god of heaven, wished to live among humans. He came down on Mount Taebaek with three thousand followers and the lords of wind, rain and clouds. A bear and a tiger asked to become human. They were given mugwort and twenty cloves of garlic and were to stay out of the sun for a hundred days. The tiger gave up. The bear became a woman after twenty-one days. She had a son with Hwanung: Dangun. Where was the mountain? The book says Myohyang; today many believe it is Paektu, shown by the ring.",
+        "de": "Im Samguk yusa wird erzählt, dass Hwanung, der Sohn des Himmelsgottes, unter den Menschen leben wollte. Er stieg mit dreitausend Gefolgsleuten und den Herren über Wind, Regen und Wolken auf den Berg Taebaek herab. Eine Bärin und ein Tiger baten darum, Menschen zu werden. Sie bekamen Beifuß und zwanzig Knoblauchzehen und sollten hundert Tage die Sonne meiden. Der Tiger gab auf. Die Bärin wurde nach einundzwanzig Tagen eine Frau. Mit Hwanung bekam sie einen Sohn: Dangun. Wo lag der Berg? Das Buch nennt Myohyang, heute halten ihn viele für den Paektu, den der Ring zeigt.",
+        "es": "El Samguk yusa cuenta que Hwanung, hijo del dios del cielo, quería vivir entre los humanos. Bajó al monte Taebaek con tres mil seguidores y los señores del viento, la lluvia y las nubes. Una osa y un tigre pidieron convertirse en humanos. Recibieron artemisa y veinte dientes de ajo, y debían evitar el sol durante cien días. El tigre se rindió. La osa se convirtió en mujer a los veintiún días. Con Hwanung tuvo un hijo: Dangun. ¿Dónde estaba el monte? El libro dice Myohyang; hoy muchos creen que es el Paektu, que muestra el círculo.",
+        "fr": "Le Samguk yusa raconte que Hwanung, fils du dieu du ciel, voulait vivre parmi les humains. Il descendit sur le mont Taebaek avec trois mille compagnons et les maîtres du vent, de la pluie et des nuages. Une ourse et un tigre demandèrent à devenir humains. Ils reçurent de l’armoise et vingt gousses d’ail, et devaient fuir le soleil pendant cent jours. Le tigre renonça. L’ourse devint femme au bout de vingt et un jours. Elle eut un fils avec Hwanung : Dangun. Où était la montagne ? Le livre dit Myohyang ; beaucoup pensent aujourd’hui au Paektu, que montre le cercle."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Paektu",
+          "en": "Paektu",
+          "de": "Paektu",
+          "es": "Paektu",
+          "fr": "Paektu"
+        },
+        "lat": 41.99333,
+        "lon": 128.0775
+      },
+      "sources": [
+        "ws-samguk-yusa-1",
+        "wp-tangun",
+        "wp-paektu-mountain"
+      ]
+    },
+    {
+      "id": "danguns-altare",
+      "at": 1270,
+      "camera": {
+        "lat": 37.61583,
+        "lon": 126.42806,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Björnens son",
+        "en": "The son of the bear",
+        "de": "Der Sohn der Bärin",
+        "es": "El hijo de la osa",
+        "fr": "Le fils de l’ourse"
+      },
+      "title": {
+        "sv": "Altaret på berget Mani",
+        "en": "The altar on Mount Mani",
+        "de": "Der Altar auf dem Berg Mani",
+        "es": "El altar del monte Mani",
+        "fr": "L’autel du mont Mani"
+      },
+      "text": {
+        "sv": "Enligt berättelsen grundade Dangun landet Joseon och styrde i 1 500 år. Till sist blev han bergsgud. Året 2333 f.Kr., som ofta nämns, räknades fram långt senare. Det är legendens årtal, inte historia. På toppen av berget Mani på ön Ganghwa står ett altare av sten, runt nedtill och fyrkantigt upptill. Traditionen säger att Dangun byggde det, men vem som gjorde det är inte känt. År 1270 lagades det, enligt en gammal krönika, och kungarnas sändebud offrade här till stjärnorna. I dag tänds elden till Sydkoreas nationella idrottstävlingar här.",
+        "en": "According to the story, Dangun founded the land of Joseon and ruled for 1,500 years. In the end he became a mountain god. The year 2333 BC, which is often mentioned, was worked out much later. It is the legend’s date, not history. On the summit of Mount Mani on the island of Ganghwa stands a stone altar, round below and square above. Tradition says that Dangun built it, but who did so is not known. In 1270 it was repaired, according to an old chronicle, and the kings’ envoys made offerings here to the stars. Today the flame for South Korea’s national sports festival is lit here.",
+        "de": "Der Erzählung nach gründete Dangun das Land Joseon und herrschte 1500 Jahre. Am Ende wurde er ein Berggott. Das oft genannte Jahr 2333 v. Chr. wurde erst viel später errechnet. Es ist das Datum der Legende, nicht der Geschichte. Auf dem Gipfel des Berges Mani auf der Insel Ganghwa steht ein Altar aus Stein, unten rund und oben viereckig. Der Überlieferung nach baute ihn Dangun, doch wer es war, ist nicht bekannt. 1270 wurde er laut einer alten Chronik ausgebessert, und Gesandte der Könige opferten hier den Sternen. Heute wird hier das Feuer für Südkoreas nationales Sportfest entzündet.",
+        "es": "Según el relato, Dangun fundó el país de Joseon y reinó 1500 años. Al final se convirtió en dios de la montaña. El año 2333 a. C., que se cita a menudo, se calculó mucho después. Es la fecha de la leyenda, no historia. En la cima del monte Mani, en la isla de Ganghwa, hay un altar de piedra, redondo por abajo y cuadrado por arriba. La tradición dice que lo construyó Dangun, pero no se sabe quién lo hizo. En 1270 se reparó, según una crónica antigua, y los enviados de los reyes hacían aquí ofrendas a las estrellas. Hoy se enciende aquí el fuego del festival deportivo nacional de Corea del Sur.",
+        "fr": "Selon le récit, Dangun fonda le pays de Joseon et régna 1 500 ans. À la fin, il devint un dieu de la montagne. L’an 2333 av. J.-C., souvent cité, fut calculé bien plus tard. C’est la date de la légende, non de l’histoire. Au sommet du mont Mani, sur l’île de Ganghwa, se dresse un autel de pierre, rond en bas et carré en haut. La tradition l’attribue à Dangun, mais on ne sait pas qui l’a construit. Il fut réparé en 1270, selon une ancienne chronique, et les envoyés des rois y faisaient des offrandes aux étoiles. Aujourd’hui, on y allume la flamme des jeux nationaux de Corée du Sud."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Chamseongdan",
+          "en": "Chamseongdan",
+          "de": "Chamseongdan",
+          "es": "Chamseongdan",
+          "fr": "Chamseongdan"
+        },
+        "lat": 37.61583,
+        "lon": 126.42806
+      },
+      "sources": [
+        "wp-ko-chamseongdan",
+        "ws-samguk-yusa-1",
+        "wp-tangun"
+      ]
+    },
+    {
+      "id": "agget-pa-stenen",
+      "at": 414,
+      "camera": {
+        "lat": 41.14488,
+        "lon": 126.21421,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Kungar ur ägg",
+        "en": "Kings from eggs",
+        "de": "Könige aus Eiern",
+        "es": "Reyes nacidos de huevos",
+        "fr": "Des rois nés d’un œuf"
+      },
+      "title": {
+        "sv": "Ägget på stenen: Jumong",
+        "en": "The egg on the stone: Jumong",
+        "de": "Das Ei auf dem Stein: Jumong",
+        "es": "El huevo en la piedra: Jumong",
+        "fr": "L’œuf sur la pierre : Jumong"
+      },
+      "text": {
+        "sv": "Den här berättelsen är huggen i sten. På stelen från 414 står att rikets förste kung, Chumo, var son till himlens härskare. Hans mor var dotter till flodens gud, och han kom ur ett ägg. Senare kallas han Jumong. I Samguk sagi från 1145 heter modern Yuhwa. Solens ljus följer henne i ett stängt rum, och hon blir med barn. Kungen kastar ägget till hundar och svin, men de rör det inte. Hästar och kor går runt det, och fåglar värmer det med sina vingar. Ur ägget kommer en pojke som träffar med varje pil.",
+        "en": "This story is carved in stone. The stele of 414 says that the kingdom’s first king, Chumo, was the son of the ruler of heaven. His mother was the daughter of the river god, and he came out of an egg. Later he is called Jumong. In the Samguk sagi of 1145 the mother is named Yuhwa. The light of the sun follows her in a closed room, and she becomes pregnant. The king throws the egg to dogs and pigs, but they do not touch it. Horses and cows walk around it, and birds warm it with their wings. Out of the egg comes a boy who hits the mark with every arrow.",
+        "de": "Diese Erzählung ist in Stein gehauen. Auf der Stele von 414 steht, dass Chumo, der erste König des Reiches, der Sohn des Himmelsherrschers war. Seine Mutter war die Tochter des Flussgottes, und er kam aus einem Ei. Später heißt er Jumong. Im Samguk sagi von 1145 heißt die Mutter Yuhwa. Das Licht der Sonne folgt ihr in einem verschlossenen Raum, und sie wird schwanger. Der König wirft das Ei Hunden und Schweinen vor, doch sie rühren es nicht an. Pferde und Kühe gehen darum herum, und Vögel wärmen es mit ihren Flügeln. Aus dem Ei kommt ein Junge, der mit jedem Pfeil trifft.",
+        "es": "Este relato está grabado en piedra. En la estela de 414 se lee que el primer rey del reino, Chumo, era hijo del soberano del cielo. Su madre era hija del dios del río, y él salió de un huevo. Más tarde se le llama Jumong. En el Samguk sagi de 1145 la madre se llama Yuhwa. La luz del sol la sigue en una habitación cerrada y queda embarazada. El rey arroja el huevo a perros y cerdos, pero no lo tocan. Caballos y vacas lo rodean, y las aves lo calientan con sus alas. Del huevo sale un niño que acierta con todas las flechas.",
+        "fr": "Ce récit est gravé dans la pierre. La stèle de 414 dit que le premier roi du royaume, Chumo, était le fils du souverain du ciel. Sa mère était la fille du dieu du fleuve, et il sortit d’un œuf. Plus tard, on l’appelle Jumong. Dans le Samguk sagi de 1145, la mère se nomme Yuhwa. La lumière du soleil la suit dans une pièce close, et elle tombe enceinte. Le roi jette l’œuf aux chiens et aux porcs, mais ils n’y touchent pas. Chevaux et vaches le contournent, et des oiseaux le réchauffent de leurs ailes. De l’œuf sort un garçon dont chaque flèche atteint son but."
+      },
+      "status": "belagt",
+      "layers": [
+        "events"
+      ],
+      "open": "gwanggaetostelen",
+      "sources": [
+        "wp-gwanggaeto-stele",
+        "ws-samguk-sagi-13"
+      ]
+    },
+    {
+      "id": "bron-av-skoldpaddor",
+      "at": 1145,
+      "camera": {
+        "lat": 41.328,
+        "lon": 125.41742,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Kungar ur ägg",
+        "en": "Kings from eggs",
+        "de": "Könige aus Eiern",
+        "es": "Reyes nacidos de huevos",
+        "fr": "Des rois nés d’un œuf"
+      },
+      "title": {
+        "sv": "Bron av fiskar och sköldpaddor",
+        "en": "The bridge of fish and turtles",
+        "de": "Die Brücke aus Fischen und Schildkröten",
+        "es": "El puente de peces y tortugas",
+        "fr": "Le pont de poissons et de tortues"
+      },
+      "text": {
+        "sv": "Kungens söner är avundsjuka på Jumong. Han får sköta hästarna, och då låter han den snabbaste bli mager så att ingen annan vill ha den. När de vill döda honom säger modern åt honom att fly. Vid en flod finns ingen bro. ”Jag är himmelsgudens son och flodgudens dotterson!” ropar han. Då flyter fiskar och sköldpaddor upp och bildar en bro. När förföljarna kommer är den borta. Jumong grundar riket Goguryeo i Jolbon, enligt krönikan år 37 f.Kr. Ofta pekas Wunüberget ut som platsen, men forskare är oense. Berget är världsarv.",
+        "en": "The king’s sons are jealous of Jumong. He is put in charge of the horses, and he lets the fastest one grow thin so that nobody else wants it. When they plan to kill him, his mother tells him to flee. At a river there is no bridge. “I am the son of the god of heaven and the grandson of the river god!” he calls. Fish and turtles then float up and form a bridge. When the pursuers arrive it is gone. Jumong founds the kingdom of Goguryeo at Jolbon, in 37 BC according to the chronicle. Wunü Mountain is often named as the place, but scholars disagree. The mountain is a World Heritage Site.",
+        "de": "Die Söhne des Königs sind neidisch auf Jumong. Er muss die Pferde versorgen und lässt das schnellste mager werden, damit niemand sonst es haben will. Als sie ihn töten wollen, rät ihm die Mutter zur Flucht. An einem Fluss gibt es keine Brücke. „Ich bin der Sohn des Himmelsgottes und der Enkel des Flussgottes!“, ruft er. Da steigen Fische und Schildkröten auf und bilden eine Brücke. Als die Verfolger kommen, ist sie fort. Jumong gründet in Jolbon das Reich Goguryeo, laut Chronik 37 v. Chr. Oft gilt der Berg Wunü als der Ort, doch Forscher sind uneinig. Der Berg ist Welterbe.",
+        "es": "Los hijos del rey envidian a Jumong. Le encargan los caballos, y él deja que el más veloz adelgace para que nadie más lo quiera. Cuando planean matarlo, su madre le dice que huya. Ante un río no hay puente. «¡Soy hijo del dios del cielo y nieto del dios del río!», grita. Entonces peces y tortugas suben a la superficie y forman un puente. Cuando llegan los perseguidores, ya no está. Jumong funda en Jolbon el reino de Goguryeo, según la crónica en el año 37 a. C. A menudo se señala el monte Wunü como el lugar, pero los investigadores no están de acuerdo. El monte es Patrimonio Mundial.",
+        "fr": "Les fils du roi sont jaloux de Jumong. Chargé des chevaux, il laisse maigrir le plus rapide pour que personne d’autre n’en veuille. Quand ils projettent de le tuer, sa mère lui dit de fuir. Au bord d’un fleuve, il n’y a pas de pont. « Je suis le fils du dieu du ciel et le petit-fils du dieu du fleuve ! » crie-t-il. Alors poissons et tortues remontent et forment un pont. Quand les poursuivants arrivent, il a disparu. Jumong fonde à Jolbon le royaume de Koguryo, en 37 av. J.-C. selon la chronique. On désigne souvent le mont Wunü, mais les chercheurs sont en désaccord. Le mont est au patrimoine mondial."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Wunüberget",
+          "en": "Wunü Mountain",
+          "de": "Berg Wunü",
+          "es": "Monte Wunü",
+          "fr": "Mont Wunü"
+        },
+        "lat": 41.328,
+        "lon": 125.41742
+      },
+      "sources": [
+        "ws-samguk-sagi-13",
+        "wp-gwanggaeto-stele",
+        "wp-wunu-mountain",
+        "unesco-koguryo-1135"
+      ]
+    },
+    {
+      "id": "vita-hasten",
+      "at": 1802,
+      "camera": {
+        "lat": 35.81583,
+        "lon": 129.2125,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Kungar ur ägg",
+        "en": "Kings from eggs",
+        "de": "Könige aus Eiern",
+        "es": "Reyes nacidos de huevos",
+        "fr": "Des rois nés d’un œuf"
+      },
+      "title": {
+        "sv": "Den vita hästen vid brunnen: Silla",
+        "en": "The white horse at the well: Silla",
+        "de": "Das weiße Pferd am Brunnen: Silla",
+        "es": "El caballo blanco junto al pozo: Silla",
+        "fr": "Le cheval blanc près du puits : Silla"
+      },
+      "text": {
+        "sv": "I Samguk yusa samlas ledarna för sex byar för att de saknar en kung. Då ser de ett sken som en blixt vid brunnen Najeong. En vit häst ligger på knä intill ett rödlila ägg. Hästen gnäggar och flyger upp i skyn. Ur ägget kommer en pojke som lyser, och de kallar honom Hyeokgeose. Samma dag föds flickan Aryeong ur sidan på en drake som liknar en tupp. När de är tretton blir de Sillas första kung och drottning. En minnessten restes i Gyeongju 1802. Utgrävningar från 2002 hittade en gammal brunn och ett åttkantigt hus.",
+        "en": "In the Samguk yusa the leaders of six villages meet because they have no king. They then see a light like lightning by the well of Najeong. A white horse is kneeling beside a purple egg. The horse neighs and flies up into the sky. Out of the egg comes a boy who shines, and they call him Hyeokgeose. The same day the girl Aryeong is born from the side of a dragon that looks like a cockerel. At thirteen they become the first king and queen of Silla. A memorial stone was raised in Gyeongju in 1802. Excavations from 2002 found an old well and an octagonal building.",
+        "de": "Im Samguk yusa treffen sich die Anführer von sechs Dörfern, weil ihnen ein König fehlt. Da sehen sie am Brunnen Najeong ein Licht wie einen Blitz. Ein weißes Pferd kniet neben einem purpurnen Ei. Das Pferd wiehert und fliegt in den Himmel hinauf. Aus dem Ei kommt ein leuchtender Junge, und sie nennen ihn Hyeokgeose. Am selben Tag wird das Mädchen Aryeong aus der Seite eines Drachen geboren, der einem Hahn gleicht. Mit dreizehn werden sie Sillas erstes Königspaar. In Gyeongju wurde 1802 ein Gedenkstein errichtet. Grabungen ab 2002 fanden einen alten Brunnen und ein achteckiges Gebäude.",
+        "es": "En el Samguk yusa, los jefes de seis aldeas se reúnen porque no tienen rey. Entonces ven una luz como un rayo junto al pozo Najeong. Un caballo blanco está arrodillado ante un huevo púrpura. El caballo relincha y vuela al cielo. Del huevo sale un niño que resplandece, y lo llaman Hyeokgeose. El mismo día nace la niña Aryeong del costado de un dragón parecido a un gallo. A los trece años se convierten en los primeros reyes de Silla. En Gyeongju se erigió una piedra conmemorativa en 1802. Las excavaciones iniciadas en 2002 hallaron un pozo antiguo y un edificio octogonal.",
+        "fr": "Dans le Samguk yusa, les chefs de six villages se réunissent, car ils n’ont pas de roi. Ils voient alors une lueur pareille à un éclair près du puits Najeong. Un cheval blanc est agenouillé devant un œuf pourpre. Le cheval hennit et s’envole dans le ciel. De l’œuf sort un garçon lumineux, qu’ils nomment Hyeokgeose. Le même jour, la fillette Aryeong naît du flanc d’un dragon semblable à un coq. À treize ans, ils deviennent les premiers souverains de Silla. Une stèle fut érigée à Gyeongju en 1802. Des fouilles menées à partir de 2002 ont trouvé un puits ancien et un bâtiment octogonal."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Najeong",
+          "en": "Najeong",
+          "de": "Najeong",
+          "es": "Najeong",
+          "fr": "Najeong"
+        },
+        "lat": 35.81583,
+        "lon": 129.2125
+      },
+      "sources": [
+        "ws-samguk-yusa-1",
+        "wp-ko-najeong",
+        "wp-hyeokgeose"
+      ]
+    },
+    {
+      "id": "sex-gyllene-agg",
+      "at": 1280,
+      "camera": {
+        "lat": 35.24319,
+        "lon": 128.87589,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Kungar ur ägg",
+        "en": "Kings from eggs",
+        "de": "Könige aus Eiern",
+        "es": "Reyes nacidos de huevos",
+        "fr": "Des rois nés d’un œuf"
+      },
+      "title": {
+        "sv": "Sex gyllene ägg och en prinsessa",
+        "en": "Six golden eggs and a princess",
+        "de": "Sechs goldene Eier und eine Prinzessin",
+        "es": "Seis huevos de oro y una princesa",
+        "fr": "Six œufs d’or et une princesse"
+      },
+      "text": {
+        "sv": "En röst från kullen Gujibong säger åt folket att gräva, dansa och sjunga: ”Sköldpadda, sköldpadda, stick ut huvudet! Annars steker vi dig och äter upp dig.” Så berättar Samguk yusa. Då sänks en gyllene ask ned från himlen i ett purpurfärgat rep. I den ligger sex ägg av guld. Ur dem kommer sex pojkar, och den förste, Suro, blir kung i Gaya. Prinsessan Heo Hwang-ok seglar till honom från landet Ayuta. Var det låg är okänt. Många gissar på Indien, men där finns ingen gammal berättelse om henne. Kullen ligger i Gimhae.",
+        "en": "A voice from Gujibong hill tells the people to dig, dance and sing: “Turtle, turtle, stick out your head! If not, we will roast you and eat you.” So the Samguk yusa relates. A golden box is then lowered from heaven on a purple cord. In it lie six eggs of gold. Six boys come out of them, and the first, Suro, becomes king of Gaya. Princess Heo Hwang-ok sails to him from the land of Ayuta. Where it lay is unknown. Many guess India, but there is no old story about her there. The hill is in Gimhae.",
+        "de": "Eine Stimme vom Hügel Gujibong befiehlt dem Volk, zu graben, zu tanzen und zu singen: „Schildkröte, Schildkröte, streck den Kopf heraus! Sonst braten wir dich und essen dich auf.“ So erzählt es das Samguk yusa. Da senkt sich an einem purpurnen Seil ein goldener Kasten vom Himmel. Darin liegen sechs Eier aus Gold. Aus ihnen kommen sechs Jungen, und der erste, Suro, wird König in Gaya. Die Prinzessin Heo Hwang-ok segelt aus dem Land Ayuta zu ihm. Wo es lag, ist unbekannt. Viele vermuten Indien, doch dort gibt es keine alte Erzählung über sie. Der Hügel liegt in Gimhae.",
+        "es": "Una voz de la colina Gujibong ordena al pueblo cavar, bailar y cantar: «¡Tortuga, tortuga, saca la cabeza! Si no, te asaremos y te comeremos». Así lo cuenta el Samguk yusa. Entonces baja del cielo una caja dorada, colgada de una cuerda púrpura. En ella hay seis huevos de oro. De ellos salen seis niños, y el primero, Suro, se convierte en rey de Gaya. La princesa Heo Hwang-ok navega hasta él desde el país de Ayuta. No se sabe dónde estaba. Muchos piensan en la India, pero allí no hay ningún relato antiguo sobre ella. La colina está en Gimhae.",
+        "fr": "Une voix venue de la colline Gujibong ordonne au peuple de creuser, de danser et de chanter : « Tortue, tortue, sors la tête ! Sinon, nous te rôtirons et te mangerons. » Ainsi raconte le Samguk yusa. Une boîte dorée descend alors du ciel au bout d’une corde pourpre. Elle contient six œufs d’or. Il en sort six garçons, et le premier, Suro, devient roi de Gaya. La princesse Heo Hwang-ok vient à lui par la mer depuis le pays d’Ayuta. On ignore où il se trouvait. Beaucoup pensent à l’Inde, mais il n’y existe aucun récit ancien sur elle. La colline se trouve à Gimhae."
+      },
+      "question": {
+        "sv": "Varför kan ett folk vilja berätta att den första kungen kom ur ett ägg från himlen?",
+        "en": "Why might a people want to tell that their first king came out of an egg from heaven?",
+        "de": "Warum könnte ein Volk erzählen wollen, dass sein erster König aus einem Ei vom Himmel kam?",
+        "es": "¿Por qué querría un pueblo contar que su primer rey salió de un huevo venido del cielo?",
+        "fr": "Pourquoi un peuple voudrait-il raconter que son premier roi est sorti d’un œuf venu du ciel ?"
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Gujibong",
+          "en": "Gujibong",
+          "de": "Gujibong",
+          "es": "Gujibong",
+          "fr": "Gujibong"
+        },
+        "lat": 35.24319,
+        "lon": 128.87589
+      },
+      "sources": [
+        "ws-samguk-yusa-2",
+        "wp-ko-gujibong",
+        "wp-suro-gaya",
+        "wp-heo-hwang-ok"
+      ]
+    },
+    {
+      "id": "tre-hal-i-marken",
+      "at": 1526,
+      "camera": {
+        "lat": 33.5047,
+        "lon": 126.5293,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Jejus gudar",
+        "en": "The gods of Jeju",
+        "de": "Die Götter von Jeju",
+        "es": "Los dioses de Jeju",
+        "fr": "Les dieux de Jeju"
+      },
+      "title": {
+        "sv": "Tre hål i marken på Jeju",
+        "en": "Three holes in the ground on Jeju",
+        "de": "Drei Löcher im Boden auf Jeju",
+        "es": "Tres agujeros en la tierra de Jeju",
+        "fr": "Trois trous dans le sol de Jeju"
+      },
+      "text": {
+        "sv": "På ön Jeju kommer de första människorna inte från himlen utan ur jorden. I berättelsen stiger tre män, Go, Yang och Bu, upp ur tre hål i marken. De jagar och klär sig i skinn. En dag flyter en kista i land. I den finns tre unga kvinnor, föl, kalvar och frön till fem sorters säd. De gifter sig, och var och en skjuter en pil för att välja var han ska bo. Så börjar riket Tamna. Hålen finns kvar mitt i staden Jeju. Sedan 1526 hedrar släkterna Go, Yang och Bu sina förfäder här.",
+        "en": "On the island of Jeju the first people come not from heaven but out of the earth. In the story three men, Go, Yang and Bu, rise from three holes in the ground. They hunt and dress in skins. One day a chest drifts ashore. In it are three young women, foals, calves and seeds of five kinds of grain. They marry, and each man shoots an arrow to choose where he will live. So begins the kingdom of Tamna. The holes are still there in the middle of Jeju City. Since 1526 the Go, Yang and Bu families have honoured their ancestors here.",
+        "de": "Auf der Insel Jeju kommen die ersten Menschen nicht vom Himmel, sondern aus der Erde. In der Erzählung steigen drei Männer, Go, Yang und Bu, aus drei Löchern im Boden. Sie jagen und kleiden sich in Felle. Eines Tages treibt eine Truhe an Land. Darin sind drei junge Frauen, Fohlen, Kälber und Samen von fünf Getreidearten. Sie heiraten, und jeder schießt einen Pfeil ab, um seinen Wohnort zu wählen. So beginnt das Reich Tamna. Die Löcher gibt es noch, mitten in der Stadt Jeju. Seit 1526 ehren die Familien Go, Yang und Bu hier ihre Vorfahren.",
+        "es": "En la isla de Jeju, los primeros seres humanos no vienen del cielo, sino de la tierra. En el relato, tres hombres, Go, Yang y Bu, salen de tres agujeros del suelo. Cazan y se visten con pieles. Un día llega a la orilla un arcón. Dentro hay tres mujeres jóvenes, potros, terneros y semillas de cinco cereales. Se casan, y cada uno dispara una flecha para elegir dónde vivir. Así empieza el reino de Tamna. Los agujeros siguen allí, en el centro de la ciudad de Jeju. Desde 1526, las familias Go, Yang y Bu honran aquí a sus antepasados.",
+        "fr": "Sur l’île de Jeju, les premiers humains ne viennent pas du ciel, mais de la terre. Dans le récit, trois hommes, Go, Yang et Bu, sortent de trois trous dans le sol. Ils chassent et s’habillent de peaux. Un jour, un coffre s’échoue sur le rivage. Il contient trois jeunes femmes, des poulains, des veaux et les graines de cinq céréales. Ils se marient, et chacun tire une flèche pour choisir où habiter. Ainsi commence le royaume de Tamna. Les trous existent encore, au cœur de la ville de Jeju. Depuis 1526, les familles Go, Yang et Bu y honorent leurs ancêtres."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Samseonghyeol",
+          "en": "Samseonghyeol",
+          "de": "Samseonghyeol",
+          "es": "Samseonghyeol",
+          "fr": "Samseonghyeol"
+        },
+        "lat": 33.5047,
+        "lon": 126.5293
+      },
+      "sources": [
+        "wp-samseonghyeol",
+        "wp-ko-samseonghyeol"
+      ]
+    },
+    {
+      "id": "jattekvinnan",
+      "at": 1771,
+      "camera": {
+        "lat": 33.36167,
+        "lon": 126.52917,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Jejus gudar",
+        "en": "The gods of Jeju",
+        "de": "Die Götter von Jeju",
+        "es": "Los dioses de Jeju",
+        "fr": "Les dieux de Jeju"
+      },
+      "title": {
+        "sv": "Jättekvinnan som byggde ön",
+        "en": "The giant woman who built the island",
+        "de": "Die Riesin, die die Insel baute",
+        "es": "La giganta que construyó la isla",
+        "fr": "La géante qui bâtit l’île"
+      },
+      "text": {
+        "sv": "Seolmundae Halmang är så stor att hon använder vulkanen Hallasan som huvudkudde. På Jeju berättas att hon bar jord i kjolen och hällde ut den i havet. Så blev ön till. Högarna blev de omkring 360 små vulkanerna, och Hallasan gjorde hon sist. Hon lovade också att bygga en bro till fastlandet om folket sydde underkläder åt henne. Tyget räckte inte, och det blev ingen bro. Berättelserna har gått från mun till mun. Kanske är det henne sjömän i nöd ber till i Jang Han-cheols resedagbok från 1771.",
+        "en": "Seolmundae Halmang is so big that she uses the volcano Hallasan as a pillow. On Jeju it is told that she carried earth in her skirt and poured it into the sea. That is how the island came to be. The heaps became its 360 or so small volcanoes, and she made Hallasan last. She also promised to build a bridge to the mainland if the people sewed her some underwear. There was not enough cloth, and there was no bridge. The stories have passed from mouth to mouth. Perhaps she is the one sailors in distress pray to in Jang Han-cheol’s travel diary of 1771.",
+        "de": "Seolmundae Halmang ist so groß, dass sie den Vulkan Hallasan als Kopfkissen benutzt. Auf Jeju erzählt man, dass sie Erde in ihrem Rock trug und ins Meer schüttete. So entstand die Insel. Aus den Haufen wurden die rund 360 kleinen Vulkane, und den Hallasan machte sie zuletzt. Sie versprach auch eine Brücke zum Festland, wenn die Menschen ihr Unterwäsche nähten. Der Stoff reichte nicht, und es gab keine Brücke. Die Erzählungen gingen von Mund zu Mund. Vielleicht ist sie es, zu der Seeleute in Not in Jang Han-cheols Reisetagebuch von 1771 beten.",
+        "es": "Seolmundae Halmang es tan grande que usa el volcán Hallasan de almohada. En Jeju se cuenta que llevó tierra en la falda y la echó al mar. Así nació la isla. Los montones se convirtieron en los cerca de 360 volcanes pequeños, y el Hallasan lo hizo al final. También prometió construir un puente al continente si la gente le cosía ropa interior. La tela no alcanzó y no hubo puente. Los relatos han pasado de boca en boca. Quizá sea ella a quien rezan unos marineros en apuros en el diario de viaje de Jang Han-cheol, de 1771.",
+        "fr": "Seolmundae Halmang est si grande qu’elle prend le volcan Hallasan pour oreiller. À Jeju, on raconte qu’elle porta de la terre dans sa jupe et la versa dans la mer. Ainsi naquit l’île. Les tas devinrent les quelque 360 petits volcans, et elle fit le Hallasan en dernier. Elle promit aussi un pont vers le continent si les habitants lui cousaient des sous-vêtements. Le tissu ne suffit pas, et il n’y eut pas de pont. Les récits se sont transmis de bouche à oreille. C’est peut-être elle que prient des marins en détresse dans le journal de voyage de Jang Han-cheol, de 1771."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Hallasan",
+          "en": "Hallasan",
+          "de": "Hallasan",
+          "es": "Hallasan",
+          "fr": "Hallasan"
+        },
+        "lat": 33.36167,
+        "lon": 126.52917
+      },
+      "sources": [
+        "wp-seolmundae-halmang",
+        "wp-ko-pyohaerok-jang",
+        "wp-hallasan"
+      ]
+    },
+    {
+      "id": "vindens-gudinna",
+      "at": 2009,
+      "camera": {
+        "lat": 33.513,
+        "lon": 126.523,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Jejus gudar",
+        "en": "The gods of Jeju",
+        "de": "Die Götter von Jeju",
+        "es": "Los dioses de Jeju",
+        "fr": "Les dieux de Jeju"
+      },
+      "title": {
+        "sv": "Vindens gudinna kommer på besök",
+        "en": "The goddess of the wind pays a visit",
+        "de": "Die Göttin des Windes kommt zu Besuch",
+        "es": "La diosa del viento viene de visita",
+        "fr": "La déesse du vent en visite"
+      },
+      "text": {
+        "sv": "Enligt traditionen kommer Yeongdeung, vindens gudinna, till Jeju i den andra månmånaden. Vid helgedomen Chilmeoridang ber byns schamaner henne, drakkungen i havet och bergens gudar om lugnt hav och god fångst. Öns kvinnliga dykare och båtägarna lagar maten och offrar. Två veckor senare skickas en båt av halm ut på havet. När gudinnan reser vidare sägs våren komma. Riten blev kulturarv hos Unesco 2009. Schamanerna i Korea har länge sett ned på av makthavare, men många söker deras hjälp. Ringen visar staden Jeju.",
+        "en": "According to tradition, Yeongdeung, goddess of the wind, comes to Jeju in the second lunar month. At the shrine of Chilmeoridang the village shamans ask her, the dragon king of the sea and the gods of the mountains for calm waters and a good catch. The island’s women divers and the boat owners prepare the food and make offerings. Two weeks later a boat of straw is sent out to sea. When the goddess travels on, spring is said to arrive. The rite was listed as heritage by UNESCO in 2009. Korea’s shamans have long been looked down on by those in power, but many people seek their help. The ring shows Jeju City.",
+        "de": "Der Überlieferung nach kommt Yeongdeung, die Göttin des Windes, im zweiten Mondmonat nach Jeju. Am Heiligtum Chilmeoridang bitten die Schamanen des Dorfes sie, den Drachenkönig des Meeres und die Götter der Berge um ruhige See und guten Fang. Die Taucherinnen der Insel und die Bootsbesitzer bereiten das Essen zu und opfern. Zwei Wochen später wird ein Boot aus Stroh aufs Meer geschickt. Wenn die Göttin weiterzieht, kommt, so heißt es, der Frühling. 2009 wurde das Ritual Kulturerbe der UNESCO. Auf Koreas Schamanen sahen Mächtige lange herab, doch viele suchen ihre Hilfe. Der Ring zeigt die Stadt Jeju.",
+        "es": "Según la tradición, Yeongdeung, la diosa del viento, llega a Jeju en el segundo mes lunar. En el santuario de Chilmeoridang, los chamanes del pueblo le piden a ella, al rey dragón del mar y a los dioses de las montañas un mar en calma y buena pesca. Las buceadoras de la isla y los dueños de barcos preparan la comida y hacen ofrendas. Dos semanas después se envía al mar un barco de paja. Cuando la diosa se marcha, se dice que llega la primavera. El rito es patrimonio de la Unesco desde 2009. Los poderosos despreciaron mucho tiempo a los chamanes de Corea, pero muchos buscan su ayuda. El círculo muestra la ciudad de Jeju.",
+        "fr": "Selon la tradition, Yeongdeung, la déesse du vent, vient à Jeju au deuxième mois lunaire. Au sanctuaire de Chilmeoridang, les chamanes du village lui demandent, ainsi qu’au roi dragon de la mer et aux dieux des montagnes, une mer calme et une bonne pêche. Les plongeuses de l’île et les propriétaires de bateaux préparent les mets et font les offrandes. Deux semaines plus tard, un bateau de paille est lancé en mer. Quand la déesse repart, le printemps arrive, dit-on. Le rite est au patrimoine de l’Unesco depuis 2009. Les puissants ont longtemps méprisé les chamanes de Corée, mais beaucoup les sollicitent. Le cercle montre la ville de Jeju."
+      },
+      "status": "belagt",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Staden Jeju",
+          "en": "Jeju City",
+          "de": "Stadt Jeju",
+          "es": "Ciudad de Jeju",
+          "fr": "Ville de Jeju"
+        },
+        "lat": 33.513,
+        "lon": 126.523,
+        "approx": true
+      },
+      "sources": [
+        "unesco-ich-yeongdeunggut",
+        "wp-ko-yeongdeunggut",
+        "wp-korean-shamanism",
+        "wp-jeju-city"
+      ]
+    },
+    {
+      "id": "graven-i-kangdong",
+      "at": 1994,
+      "camera": {
+        "lat": 39.15478,
+        "lon": 126.05438,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "How it lives today",
+        "de": "So lebt es heute",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Graven som skulle bevisa legenden",
+        "en": "The tomb meant to prove the legend",
+        "de": "Das Grab, das die Legende beweisen sollte",
+        "es": "La tumba que debía probar la leyenda",
+        "fr": "Le tombeau censé prouver la légende"
+      },
+      "text": {
+        "sv": "Nordkoreas ledare Kim Il Sung hävdade att Dangun hade funnits på riktigt. År 1993 meddelade landets forskare att de hade hittat hans ben i Kangdong nära Pyongyang, mer än 5 000 år gamla. Året därpå stod en pyramid av 1 994 stenblock klar på platsen. Men ingen utanför Nordkorea har fått pröva fynden. Sydkoreanska historiker tror att graven är från Goguryeos tid. För många koreaner är Dangun hela folkets förfader. Därför har berättelsen använts i politiken, både mot den japanska ockupationen och senare.",
+        "en": "North Korea’s leader Kim Il Sung insisted that Dangun had really existed. In 1993 the country’s scholars announced that they had found his bones at Kangdong near Pyongyang, more than 5,000 years old. The next year a pyramid of 1,994 blocks of stone stood finished on the site. But nobody outside North Korea has been allowed to test the finds. South Korean historians think the tomb dates from the time of Goguryeo. To many Koreans Dangun is the ancestor of the whole people. That is why the story has been used in politics, both against the Japanese occupation and later.",
+        "de": "Nordkoreas Staatschef Kim Il-sung behauptete, Dangun habe wirklich gelebt. 1993 gaben Forscher des Landes bekannt, sie hätten in Kangdong bei Pjöngjang seine Knochen gefunden, mehr als 5000 Jahre alt. Im Jahr darauf stand dort eine Pyramide aus 1994 Steinblöcken. Doch niemand außerhalb Nordkoreas durfte die Funde prüfen. Südkoreanische Historiker halten das Grab für eines aus der Zeit Goguryeos. Für viele Koreaner ist Dangun der Vorfahr des ganzen Volkes. Deshalb wurde die Erzählung politisch genutzt, gegen die japanische Besatzung und auch später.",
+        "es": "El líder de Corea del Norte, Kim Il-sung, sostenía que Dangun había existido de verdad. En 1993, los investigadores del país anunciaron que habían hallado sus huesos en Kangdong, cerca de Pionyang, con más de 5000 años. Al año siguiente se terminó allí una pirámide de 1994 bloques de piedra. Pero nadie de fuera de Corea del Norte ha podido examinar los hallazgos. Los historiadores surcoreanos creen que la tumba es de la época de Goguryeo. Para muchos coreanos, Dangun es el antepasado de todo el pueblo. Por eso el relato se ha usado en política, contra la ocupación japonesa y también después.",
+        "fr": "Le dirigeant nord-coréen Kim Il-sung affirmait que Dangun avait vraiment existé. En 1993, des chercheurs du pays annoncèrent avoir trouvé ses ossements à Kangdong, près de Pyongyang, vieux de plus de 5 000 ans. L’année suivante, une pyramide de 1 994 blocs de pierre y était achevée. Mais personne hors de Corée du Nord n’a pu examiner les découvertes. Des historiens sud-coréens pensent que le tombeau date de l’époque du Koguryo. Pour beaucoup de Coréens, Dangun est l’ancêtre de tout le peuple. C’est pourquoi le récit a servi en politique, contre l’occupation japonaise et plus tard encore."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Kangdong",
+          "en": "Kangdong",
+          "de": "Kangdong",
+          "es": "Kangdong",
+          "fr": "Kangdong"
+        },
+        "lat": 39.15478,
+        "lon": 126.05438
+      },
+      "sources": [
+        "wp-mausoleum-of-tangun",
+        "wp-tangun",
+        "wp-samguk-yusa"
+      ]
+    },
+    {
+      "id": "dagen-da-himlen-oppnades",
+      "at": 1949,
+      "camera": {
+        "lat": 37.56,
+        "lon": 126.99,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "How it lives today",
+        "de": "So lebt es heute",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Dagen då himlen öppnades: 3 oktober",
+        "en": "The day the heavens opened: 3 October",
+        "de": "Der Tag, an dem sich der Himmel öffnete: 3. Oktober",
+        "es": "El día en que se abrió el cielo: 3 de octubre",
+        "fr": "Le jour où le ciel s’ouvrit : 3 octobre"
+      },
+      "text": {
+        "sv": "Den 3 oktober är helgdag i Sydkorea. Dagen heter Gaecheonjeol, ”dagen då himlen öppnades”, och firas till minne av berättelsen om Dangun och det första riket. Den började som en högtid i Daejonggyo, en religion med Dangun i centrum som grundades i Seoul 1909. Först följde dagen månkalendern. År 1949 bestämdes att den alltid ska firas den 3 oktober. I Nordkorea hålls varje år en ceremoni vid graven i Kangdong. Daejonggyo finns kvar men är liten. Flera nya rörelser och koreanska schamaner vördar också Dangun.",
+        "en": "The third of October is a public holiday in South Korea. The day is called Gaecheonjeol, “the day the heavens opened”, and commemorates the story of Dangun and the first kingdom. It began as a festival in Daejonggyo, a religion centred on Dangun that was founded in Seoul in 1909. At first the day followed the lunar calendar. In 1949 it was decided that it should always be held on 3 October. In North Korea a ceremony takes place each year at the tomb in Kangdong. Daejonggyo still exists but is small. Several new movements and Korean shamans also revere Dangun.",
+        "de": "Der 3. Oktober ist in Südkorea ein Feiertag. Er heißt Gaecheonjeol, „der Tag, an dem sich der Himmel öffnete“, und erinnert an die Erzählung von Dangun und dem ersten Reich. Er begann als Fest des Daejonggyo, einer Religion mit Dangun im Mittelpunkt, die 1909 in Seoul gegründet wurde. Zuerst richtete sich der Tag nach dem Mondkalender. 1949 wurde festgelegt, dass er immer am 3. Oktober gefeiert wird. In Nordkorea findet jedes Jahr eine Zeremonie am Grab in Kangdong statt. Daejonggyo gibt es noch, ist aber klein. Auch mehrere neue Bewegungen und koreanische Schamanen verehren Dangun.",
+        "es": "El 3 de octubre es festivo en Corea del Sur. El día se llama Gaecheonjeol, «el día en que se abrió el cielo», y recuerda el relato de Dangun y el primer reino. Empezó como fiesta del Daejonggyo, una religión centrada en Dangun que se fundó en Seúl en 1909. Al principio el día seguía el calendario lunar. En 1949 se decidió celebrarlo siempre el 3 de octubre. En Corea del Norte se hace cada año una ceremonia en la tumba de Kangdong. El Daejonggyo sigue existiendo, pero es pequeño. Varios movimientos nuevos y chamanes coreanos también veneran a Dangun.",
+        "fr": "Le 3 octobre est férié en Corée du Sud. Ce jour s’appelle Gaecheonjeol, « le jour où le ciel s’ouvrit », et rappelle le récit de Dangun et du premier royaume. Il est né comme fête du Daejonggyo, une religion centrée sur Dangun et fondée à Séoul en 1909. Au début, la date suivait le calendrier lunaire. En 1949, on décida de le célébrer toujours le 3 octobre. En Corée du Nord, une cérémonie a lieu chaque année au tombeau de Kangdong. Le Daejonggyo existe encore, mais il est petit. Plusieurs mouvements nouveaux et des chamanes coréens vénèrent aussi Dangun."
+      },
+      "status": "belagt",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Seoul",
+          "en": "Seoul",
+          "de": "Seoul",
+          "es": "Seúl",
+          "fr": "Séoul"
+        },
+        "lat": 37.56,
+        "lon": 126.99
+      },
+      "sources": [
+        "wp-national-foundation-day-korea",
+        "wp-ko-gaecheonjeol",
+        "wp-daejongism",
+        "wp-tangun",
+        "wp-seoul"
+      ]
+    }
+  ]
+}

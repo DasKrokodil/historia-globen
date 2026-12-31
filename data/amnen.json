@@ -198,6 +198,11 @@
           "id": "sodra-afrika",
           "namn": { "sv": "Södra Afrikas mytologi", "en": "Southern African mythology", "de": "Mythologie des südlichen Afrika", "es": "Mitología del sur de África", "fr": "Mythologie d’Afrique australe" },
           "tur": "kaggen-unkulunkulu-och-tsodilo"
+        },
+        {
+          "id": "koreansk",
+          "namn": { "sv": "Koreansk mytologi", "en": "Korean mythology", "de": "Koreanische Mythologie", "es": "Mitología coreana", "fr": "Mythologie coréenne" },
+          "tur": "dangun-jumong-och-jejus-gudar"
         }
       ]
     },
