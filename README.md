@@ -136,6 +136,7 @@ js/figurer-minnen.js         3D-figurer för de stilla minnena och spridningarna
 js/figurer-vandrare.js       vandraren med käpp i Ibn Battutas resa, vald av DasKrokodil (#4901)
 js/figurer-pestdoktorn.js    läkaren med näbbmask efter gravyren från 1656, i animationen av pesten i Rom (#4964)
 js/figurer-mark.js           provläget 3D-figurer: hur en stilla figur står på marken, lutning och skugga (#4906)
+js/figurer-portratt.js       provläget 3D-figurer: hur varje porträttbild beskärs till ovalen på globen (#5604)
 js/figurer-farkoster.js       provläget 3D-figurer: farkoster till sjöss efter riktiga förebilder: Trieste, Endeavour, egyptiskt skepp, Fultons ångbåt (#4906)
 js/figurer-foremal.js         provläget 3D-figurer: föremål efter riktiga förebilder: radio, telefon, filmkamera, ENIAC, sejdel, bryggeri, bärsäck, surdo (#4906)
 js/figurer-satelliter.js      provläget 3D-figurer: tio små satelliter efter riktiga förebilder, från Sputnik 1 till Omid (#4906)

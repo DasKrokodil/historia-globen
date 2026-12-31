@@ -35198,12 +35198,35 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const namn = await tp.locator('#amne-ark .amne-religion-namn').allInnerTexts();
       for (const n of ['Buddhism', 'Islam', 'Kristendom', 'Sikhism']) if (!namn.includes(n)) throw new Error(`religionen ${n} saknas i listan: ${namn.join(', ')}`);
       const rad = tp.locator('#amne-ark .amne-religion', { hasText: 'Kristendom' });
-      if (!/^2 händelser$/.test((await rad.locator('.amne-religion-antal').innerText()).trim())) throw new Error('Kristendom har inte 2 händelser (fältet religion på händelserna)');
-      await rad.locator('.amne-religion-spela').click();
-      await tp.waitForFunction(() => /^Spelar Kristendom från .+ · 1 av 2$/.test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), null, { timeout: T.step });
+      const antal = await tp.evaluate(async () => (await (await fetch('data/events.json')).json()).events.filter(e => e.religion === 'kristendom' && e.review !== 'draft').length);
+      if ((await rad.locator('.amne-religion-antal').innerText()).trim() !== `${antal} händelser`) throw new Error(`Kristendom har inte ${antal} händelser (fältet religion på händelserna)`);
+      await rad.locator('[data-religion="kristendom"]').click();
+      await tp.waitForFunction(n => new RegExp(`^Spelar Kristendom från .+ · 1 av ${n}$`).test(document.querySelector('#amnen-spela .amnen-spela-rad')?.textContent.trim()), antal, { timeout: T.step });
       if (errs.length) throw new Error(errs.join(' | '));
-      return `${namn.join(', ')}; Spela på Kristendom ger "1 av 2"`;
+      return `${namn.join(', ')}; Spela på Kristendom ger "1 av ${antal}"`;
     } finally { await tctx.close(); }
+  });
+
+  await check('Ämnesvyn (#4572): Fler religioner fälls ut utan sidscroll, och Läs öppnar faktarutan för en religion utan händelser (#5597)', async () => {
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
+    try {
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      const post = tp.locator('#amne-ark .amne-post', { has: tp.locator('[data-amne="tro"]') });
+      await post.locator('.amne-mer').click();
+      await post.locator('.amne-religioner-fler > summary').click();
+      const rad = post.locator('.amne-religioner-fler .amne-religion', { hasText: 'Samisk religion' });
+      await rad.waitFor({ state: 'visible', timeout: T.step });
+      if (await rad.locator('[data-religion]').count()) throw new Error('Samisk religion har Spela utan kopplade händelser');
+      const utanLas = await post.locator('.amne-religion').evaluateAll(n => n.filter(x => !x.querySelector('.amne-religion-las')).map(x => x.textContent));
+      if (utanLas.length) throw new Error(`religioner utan Läs: ${utanLas.join(', ')}`);
+      const scroll = await tp.evaluate(() => { const a = document.getElementById('amne-ark'); return Math.max(document.documentElement.scrollWidth - innerWidth, a.scrollWidth - a.clientWidth); });
+      if (scroll > 0) throw new Error(`sidscroll ${scroll} px med religionerna öppna`);
+      await rad.locator('.amne-religion-las').click();
+      await tp.locator('#amne-ark').waitFor({ state: 'hidden', timeout: T.step });
+      await tp.locator('.religion-facts').first().waitFor({ state: 'visible', timeout: T.step });
+      if (!/Samisk religion/.test(await tp.locator('body').innerText())) throw new Error('faktarutan om Samisk religion öppnades inte');
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await stangSida(tctx); }
   });
 
   await check('Ämnesvyn (#4572): Religion har underämnena Religioner och Mytologier, Spela på en mytologi startar turen och gudarna står under Mytologi (#5485)', async () => {
@@ -35227,7 +35250,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const grupper = await post.locator('.amne-grupp-rubrik').allTextContents();
       const myter = await tp.evaluate(async () => (await (await fetch('data/amnen.json')).json()).amnen.flatMap(a => a.mytologier ?? []).map(m => m.namn.sv));
       const turer = await tp.evaluate(async () => (await (await fetch('data/amnen.json')).json()).amnen.find(a => a.id === 'tro').turer?.length ?? 0); // Berättelser som vandrar (#5603)
-      if (myter.length < 3 || !grupper.join('|').startsWith(`Religioner (4)|${turer ? `Turer i ämnet (${turer})|` : ''}Mytologier (${myter.length})`)) throw new Error(`underämnena: ${grupper.join('|')}`);
+      if (myter.length < 3 || !new RegExp(`^Religioner \\(\\d{2}\\)\\|${turer ? `Turer i ämnet \\(${turer}\\)\\|` : ''}Mytologier \\(${myter.length}\\)`).test(grupper.join('|'))) throw new Error(`underämnena: ${grupper.join('|')}`);
       const namn = await post.locator('.amne-mytologi-namn').allTextContents();
       if (namn.join('|') !== myter.join('|')) throw new Error(`mytologierna: ${namn.join('|')}`);
       const scroll = await tp.evaluate(() => { const a = document.getElementById('amne-ark'); return Math.max(document.documentElement.scrollWidth - innerWidth, a.scrollWidth - a.clientWidth); });
@@ -35345,7 +35368,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await tctx.close(); }
   });
 
-  await check('Porträtt på globen (#5326): personer med fritt porträtt står som porträttfigurer, högst tre samtidigt', async () => {
+  await check('Porträtt på globen (#5326): personer med fritt porträtt står som porträttfigurer, högst fem samtidigt (tre på smal skärm)', async () => {
     const mobil = vp.width <= 760;
     const { tp, tctx, errs } = await amnenSida(mobil ? { width: 400, height: 800 } : vp, '?prova=amnen&prova=figurer', '#y=1890&c=50,10,1.3', mobil ? { isMobile: true } : {});
     try {
@@ -35357,7 +35380,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       const syns = (await tp.evaluate(() => document.querySelector('canvas').dataset.stillaPunkter)).split(' ').map(x => x.split(':')[0]);
       const visade = syns.filter(id => ids.includes(id));
       if (!visade.length) throw new Error(`inget porträtt syns bland ${syns.join(', ')}`);
-      if (visade.length > 3) throw new Error(`${visade.length} porträtt samtidigt: ${visade.join(', ')}`);
+      if (visade.length > (mobil ? 3 : 5)) throw new Error(`${visade.length} porträtt samtidigt: ${visade.join(', ')}`);
       return `${visade.length} porträtt syns: ${visade.join(', ')}`;
     } finally { await tctx.close(); }
   });
