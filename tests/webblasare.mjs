@@ -4838,8 +4838,8 @@ async function run(browser, vp) {
           const lage = l => tp.waitForFunction(x => document.getElementById('globe-canvas').dataset.animation === x, l && `rutt:${l}`, { timeout: T.load });
           const slut = async var_ => {
             const text = await tp.locator('#animation').innerText();
-            if ((await tp.locator('.animation-text').innerText()) !== steps.at(-1).text.sv) throw new Error(`${id}, ${var_}: fel sluttext`);
-            if (!text.includes(steps.at(-1).text.sv) || !text.includes('Illustration, inte skalenlig.') || (await tp.locator('.animation-klocka').innerText()).includes('världstid')) throw new Error(`${id}, ${var_}: ${text}`);
+            if ((await tp.locator('.animation-text').innerText()) !== steps.at(-1).text.sv) throw new Error(`${id}, ${lage}: fel sluttext`);
+            if (!text.includes(steps.at(-1).text.sv) || !text.includes('Illustration, inte skalenlig.') || (await tp.locator('.animation-klocka').innerText()).includes('världstid')) throw new Error(`${id}, ${lage}: ${text}`);
           };
           await tp.locator('#detail [data-moment]').click({ timeout: T.load });
           if (!extra.reducedMotion) {
@@ -6233,7 +6233,7 @@ async function run(browser, vp) {
         await (await panelEvent(ip, { id })).click({ timeout: T.step });
       };
       await openEvent(1943, 'slaget-vid-stalingrad');
-      // I mobilens halva läge är bilden dold och hämtas inte (loading=lazy); fäll ut kortet som en användare (pil upp på handtaget)
+      // En bild som saknas visas bara i helt läge (#5599); fäll ut kortet som en användare (pil upp på handtaget)
       if (await ip.evaluate(() => document.getElementById('detail').dataset.sheet === 'half')) {
         await ip.focus('#detail-handle');
         await ip.keyboard.press('ArrowUp');
@@ -6307,6 +6307,50 @@ async function run(browser, vp) {
     } finally {
       await fp.close();
     }
+  });
+
+  // #5599: händelsekort med bild visar den liten i halvöppet läge på mobil (förut doldes den), med bildtexten bredvid. Texten ska fortfarande synas, inget får
+  // ligga ovanpå något annat, och helt läge har den stora bilden kvar.
+  await check('halvöppet händelsekort på mobil visar bilden liten med bildtexten bredvid, och faktatexten syns (#5599)', async () => {
+    const notes = [];
+    for (const [width, height] of [[400, 800], [390, 664], [360, 740]]) {
+      const { tp, tctx, errs } = await touchPage({ width, height });
+      try {
+        let loads = 0;
+        for (const [year, id] of [[1829, 'louis-brailles-punktskrift-1829'], [1068, 'al-bakri-beskriver-ghana'], [1969, 'apollo-11'], [1610, 'galileo-sidereus-nuncius']]) {
+          await tp.goto(`${BASE}?ny=5599${loads++}#y=${year}`);
+          await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+          if (await tp.isHidden('#panel')) await tp.click('#btn-panel');
+          await (await panelEvent(tp, { id })).click({ timeout: T.step });
+          await tp.waitForFunction(i => { const d = document.getElementById('detail'), im = d.querySelector('.detail-fig img'); return d.dataset.eventId === i && d.dataset.sheet === 'half' && im?.complete && im.naturalWidth > 0; }, id, { timeout: T.step });
+          // Mät när arket står still: höjden ändras medan det öppnas
+          await tp.waitForFunction(() => { const h = document.getElementById('detail').getBoundingClientRect(), k = `${h.top}|${h.height}`; const lika = window.__ark5599 === k; window.__ark5599 = k; return lika; }, null, { polling: 250, timeout: T.step });
+          const m = await tp.evaluate(() => {
+            const d = document.getElementById('detail'), R = x => x.getBoundingClientRect(), dr = R(d), fig = d.querySelector('.detail-fig'), img = fig.querySelector('img'), cap = fig.querySelector('.fig-caption');
+            const syns = [...d.children].filter(x => x !== fig && !x.matches('.sheet-handle, .detail-close') && x.getClientRects().length);
+            const over = syns.filter(x => { const a = R(x), b = R(img); return Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1 && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1; }).map(x => x.className || x.tagName);
+            const p = [...d.querySelectorAll('p')].find(x => !x.closest('.detail-fig') && !x.matches('.meta, .detail-figur-not') && x.textContent.trim().length > 60 && x.getClientRects().length);
+            const g = document.createRange(); g.selectNodeContents(p);
+            return { h: Math.round(R(img).height), under: R(img).bottom <= dr.bottom, namnForst: R(d.querySelector('h3')).bottom <= R(img).top + 1 && R(d.querySelector('.meta-when')).bottom <= R(img).top + 1, bredvid: R(cap).left >= R(img).right, kapad: cap.scrollHeight > cap.clientHeight + 1, over,
+              textrad: g.getClientRects()[0].bottom <= dr.bottom - 8, ark: [Math.round(dr.top), Math.round(dr.bottom)], text: Math.round(g.getClientRects()[0].bottom), hscroll: d.scrollWidth > d.clientWidth || document.documentElement.scrollWidth > innerWidth };
+          });
+          const lage = `${width} × ${height}, ${id}: ${JSON.stringify(m)}`;
+          if (m.h < 48 || m.h > 97 || !m.under) throw new Error(`bilden ska synas liten, högst 96 px: ${lage}`);
+          if (!m.namnForst) throw new Error(`namnet och årtalet ska komma före bilden: ${lage}`);
+          if (!m.bredvid || m.kapad) throw new Error(`bildtexten ska stå hel bredvid bilden: ${lage}`);
+          if (m.over.length || m.hscroll) throw new Error(`något överlappar bilden eller rullar i sidled: ${lage}`);
+          // Apollo 11 har också knapprad, figurnot och lång platsrad: på låga telefoner syntes ingen faktatext före #5599 heller (bilden och bildtexten tog 212 px, nu 78)
+          if (!m.textrad && !(height < 800 && id === 'apollo-11')) throw new Error(`ingen rad av faktatexten syns: ${lage}`);
+          if (width === 400 && loads === 1) {
+            await tp.focus('#detail-handle'); await tp.keyboard.press('ArrowUp');
+            await tp.waitForFunction(() => document.getElementById('detail').dataset.sheet === 'full' && document.querySelector('#detail .detail-fig img').getBoundingClientRect().height > 120, null, { timeout: T.step });
+          }
+          notes.push(m.h);
+        }
+        if (errs.length) throw new Error(`sidfel: ${errs.join('; ')}`);
+      } finally { await tctx.close(); }
+    }
+    return `bildhöjder ${notes.join(', ')} px, bildtexten bredvid och minst en rad faktatext (utom Apollo 11 på låga telefoner, som förut)`;
   });
 
   // #2620: filmtipsen (fältet watch, #2619) i faktarutan. Inga riktiga filmer i data/ ännu (urvalet är #2621), så testdata ur
@@ -35239,6 +35283,31 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await stangSida(tctx); }
   });
 
+  await check('Religionens faktaruta (#5615): bilden står överst med bildtext och licens, syns när rutan öppnas och ger ingen sidscroll', async () => {
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
+    try {
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      const post = tp.locator('#amne-ark .amne-post', { has: tp.locator('[data-amne="tro"]') });
+      await post.locator('.amne-mer').click();
+      await post.locator('.amne-religioner-fler > summary').click();
+      await post.locator('.amne-religioner-fler .amne-religion', { hasText: 'Samisk religion' }).locator('.amne-religion-las').click();
+      const img = tp.locator('#detail .detail-fig img');
+      await img.waitFor({ state: 'visible', timeout: T.step });
+      await tp.waitForFunction(() => document.querySelector('#detail .detail-fig img')?.naturalWidth > 0, null, { timeout: T.step });
+      const m = await tp.evaluate(() => {
+        const d = document.getElementById('detail'), f = d.querySelector('.detail-fig'), i = f.querySelector('img'), r = i.getBoundingClientRect(), b = d.getBoundingClientRect();
+        return { src: i.getAttribute('src'), alt: i.alt, fore: !!(f.compareDocumentPosition(d.querySelector('.religion-facts')) & Node.DOCUMENT_POSITION_FOLLOWING),
+          h: r.height, synlig: r.top >= b.top && r.top + 60 <= Math.min(b.bottom, innerHeight), full: f.querySelector('.fig-caption-full')?.textContent ?? '',
+          scroll: Math.max(document.documentElement.scrollWidth - innerWidth, d.scrollWidth - d.clientWidth) };
+      });
+      if (m.src !== 'images/religioner/samisk.webp') throw new Error(`fel bild: ${m.src}`);
+      if (!m.fore || !m.synlig || m.h < 60) throw new Error(`bilden syns inte överst när rutan öppnas: ${JSON.stringify(m)}`);
+      if (!m.alt || !/Licens/.test(m.full)) throw new Error(`bildtext eller licens saknas: ${m.full}`);
+      if (m.scroll > 0) throw new Error(`sidscroll ${m.scroll} px med bilden`);
+      if (errs.length) throw new Error(errs.join(' | '));
+    } finally { await stangSida(tctx); }
+  });
+
   await check('Ämnesvyn (#4572): Religion har underämnena Religioner och Mytologier, Spela på en mytologi startar turen och gudarna står under Mytologi (#5485)', async () => {
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
     try {
@@ -35845,11 +35914,11 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         }
         const kontrollera = async var_ => {
           const n = await lage();
-          if (n.lage !== 'closed') throw new Error(`${matt}, ${var_}: kortet ska vara nedfällt, är ${n.lage}`);
-          if (n.sparat !== '0') throw new Error(`${matt}, ${var_}: det sparade valet ändrades till ${n.sparat}`);
-          if (n.kapat > 1) throw new Error(`${matt}, ${var_}: det nedfällda kortets rubrik är kapad med ${n.kapat} px`);
+          if (n.lage !== 'closed') throw new Error(`${matt}, ${lage}: kortet ska vara nedfällt, är ${n.lage}`);
+          if (n.sparat !== '0') throw new Error(`${matt}, ${lage}: det sparade valet ändrades till ${n.sparat}`);
+          if (n.kapat > 1) throw new Error(`${matt}, ${lage}: det nedfällda kortets rubrik är kapad med ${n.kapat} px`);
           const fel = await skar(tp, YTOR);
-          if (fel.length) throw new Error(`${matt}, ${var_}: ${fel.join('; ')}`);
+          if (fel.length) throw new Error(`${matt}, ${lage}: ${fel.join('; ')}`);
         };
         await kontrollera('ämne valt');
         await oppna(); // besökaren öppnar själv
