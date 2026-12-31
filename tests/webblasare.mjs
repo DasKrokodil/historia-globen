@@ -15741,6 +15741,52 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (errs?.length) throw new Error(errs.join('; '));
     }
   });
+  await check('platsens Följ-ark med Mer öppet på telefon (#5637): varje knapp träffas i mitten, är minst 44 px hög och ligger inte över något annat', async () => {
+    if (vp.width > 760) return 'körs i mobiljobbet';
+    for (const [width, height, place] of [[400, 800, 'kazakstan'], [360, 640, 'kazakstan'], [400, 800, 'smaland']]) {
+      const at = `${place} ${width}×${height}`;
+      const { tp, tctx, errs } = await touchPage({ width, height }, { isMobile: true });
+      try {
+        await tp.goto(`${BASE}?ny=5637&lang=fr#y=1325&f=place:${place}`);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForSelector('#focus-bar', { state: 'visible', timeout: T.step });
+        await tp.waitForTimeout(1200);
+        const mat = () => tp.evaluate(() => {
+          const bar = document.getElementById('focus-bar');
+          const shown = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden' && el.getBoundingClientRect().height > 2;
+          const els = [bar.querySelector('.focus-title'), ...bar.querySelectorAll('button')].filter(shown);
+          const miss = [], lagt = [], over = [];
+          for (const e of els.filter(x => x.tagName === 'BUTTON')) {
+            const r = e.getBoundingClientRect();
+            if (!e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))) miss.push(e.id);
+            if (r.height < 43.5 || r.width < 43.5) lagt.push(`${e.id} ${Math.round(r.width)}×${Math.round(r.height)}`);
+          }
+          for (const [i, a] of els.entries()) for (const b of els.slice(i + 1)) {
+            const x = a.getBoundingClientRect(), y = b.getBoundingClientRect();
+            if (Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 1) over.push(`${a.id}/${b.id}`);
+          }
+          return { ids: els.map(e => e.id), miss, lagt, over };
+        });
+        const kontroll = (m, lage, krav) => {
+          const saknas = krav.filter(i => !m.ids.includes(i));
+          if (saknas.length) throw new Error(`${at} ${lage}: ${saknas.join(', ')} syns inte`);
+          if (m.miss.length) throw new Error(`${at} ${lage}: ${m.miss.join(', ')} träffas inte i mitten`);
+          if (m.lagt.length) throw new Error(`${at} ${lage}: mindre än 44 px: ${m.lagt.join(', ')}`);
+          if (m.over.length) throw new Error(`${at} ${lage}: ligger över varandra: ${m.over.join(', ')}`);
+        };
+        const mer = ['focus-action', 'focus-more', 'focus-prev-event', 'focus-next-event', 'focus-facts', 'focus-exit'];
+        kontroll(await mat(), 'stängt', ['focus-action', 'focus-more']);
+        await tp.tap('#focus-more');
+        await tp.waitForTimeout(500);
+        kontroll(await mat(), 'Mer öppet', mer);
+        // Platskortet stängt: då står också Platsens karta i arket
+        await tp.tap('#detail [data-close]');
+        await tp.waitForTimeout(800);
+        kontroll(await mat(), 'Mer öppet utan kort', mer);
+      } finally { await tctx.close(); }
+      if (errs?.length) throw new Error(errs.join('; '));
+    }
+  });
   await check('temats Följ har en yta per fas på telefon (#5601): aldrig både kort och Följ-fält, Spela speglar fältet, × och Escape efter Om ämnet ger fältet och Mer', async () => {
     for (const [width, height] of [[400, 800], [390, 667], [800, 360], [844, 390]]) {
       const at = `${width}×${height}`;
