@@ -7322,8 +7322,10 @@ body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { di
    under knapparna, där inget annat ligger i vila; den viker redan för händelsekort och områdeskort (regeln ovan). */
 @media (max-height: 480px) and (orientation: landscape) {
   body.prova-amnen .amnen-spela { position: fixed; top: 56px; right: var(--gut-r, 16px); margin: 0; max-width: min(320px, 40vw); }
-  /* "Pausad vid ett nytt Visste du?-kort" låg över kortets text och medaljerna: medan kortet är öppet får raden plats överst mellan rubriken och knapparna (där inget ligger) */
-  body.prova-amnen:has(#funfact:not([hidden])) .pause-note { position: fixed; top: 8px; left: 272px; right: 292px; margin: 0; width: auto; max-width: none; z-index: var(--z-meny); }
+  /* "Pausad vid ett nytt Visste du?-kort" låg över kortets text och medaljerna: medan kortet är öppet får raden plats nere till vänster, bredvid kortet och ovanför
+     tidsknapparna. Överst (som förut) täckte den verktygsraden och "Välj ett ämne" sedan raden fått fler knappar (#5576). */
+  body.prova-amnen:has(#funfact:not([hidden])) .pause-note { position: fixed; top: auto; bottom: calc(var(--timebar-top, 104px) + 6px); left: var(--gut); right: auto; margin: 0; box-sizing: border-box; width: auto; max-width: min(300px, 38vw); border-radius: var(--r); z-index: var(--z-meny); }
+  body.prova-amnen:has(#funfact:not([hidden])) .pause-note #pause-text { flex: 1 1 9em; min-width: 0; }
 }
 
 /* Spela ögonblick i mobilens halva ark (#5183, punkt 3): bilden med bildtext flyttas upp under rubriken (js/medaljer.js), så knappraden hamnade nedanför
