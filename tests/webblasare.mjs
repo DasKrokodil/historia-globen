@@ -8563,6 +8563,26 @@ async function run(browser, vp) {
     }
   });
 
+  // #5637: bildtexten efter berättelsen är en egen mindre rad, och i mobilens halva kort viker "Nästa Visste du?" när kortet har "Nästa kort".
+  await check('tur: bildraden är en egen mindre rad och halvkortet visar bara Nästa kort (#5637)', async () => {
+    const lp = await context.newPage();
+    try {
+      await lp.setViewportSize({ width: 400, height: 800 });
+      await lp.addInitScript(() => { try { localStorage.setItem('hg-ff-min', '0'); } catch { /* utan lagring */ } });
+      await lp.goto(`${BASE}?lang=sv#t=herakles-tolv-arbeten`);
+      await lp.waitForSelector('#tour-card:not([hidden])', { timeout: T.load });
+      const cap = await lp.evaluate(() => { const c = document.getElementById('tour-figure-cap'), s = getComputedStyle(c);
+        return { efterText: c.previousElementSibling?.id, size: s.fontSize, linje: s.borderTopWidth }; });
+      if (cap.efterText !== 'tour-text' || cap.size !== '12px' || cap.linje !== '1px') throw new Error(`bildraden: ${JSON.stringify(cap)}`);
+      await lp.locator('#tour-end').click();
+      await lp.waitForSelector('#ff-next', { state: 'visible', timeout: T.step });
+      if (await lp.isVisible('#ff-surprise')) throw new Error('"Nästa Visste du?" syns bredvid "Nästa kort" i halvt läge');
+      return 'bildraden 12 px med streck; bara Nästa kort i halvkortet';
+    } finally {
+      await lp.close();
+    }
+  });
+
   // Samtidigt väntar under en tur (#1865, beslut 2026-11-16): knappen är inaktiv med förklaring så länge turen pågår (också medan slutkortet står)
   await check('Samtidigt väntar under en tur: knappen är inaktiv med förklaring, en öppen lista stängs och knappen fungerar igen efter turen (#1865)', async () => {
     const lp = await context.newPage();
@@ -11216,7 +11236,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
   });
 
   // #1572: turkortet har en enda, benämnd utgång ("Lämna turen" i kortets fot, ingen kryssknapp eller Avsluta bredvid Nästa), och efter
-  // utgången står en rad "Turen är slut. Du står kvar på år …" med knappen "Starta om turen".
+  // utgången står en rad "Du lämnade turen. Du står kvar på år …" med knappen "Starta om turen".
   await check('turkortet: Lämna turen är den enda utgången och en rad med Starta om turen följer (#1572)', async () => {
     const lp = await context.newPage();
     try {
@@ -11234,7 +11254,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (!box || box.height < 43) throw new Error(`Lämna turen är ${box?.height} px hög, minst 44 px krävs`);
       if (await lp.locator('.tour-actions #tour-end').count()) throw new Error('Lämna turen ligger bredvid Nästa i stället för i kortets fot');
       await end.click();
-      await lp.waitForFunction(() => /^Turen är slut\. Du står kvar på år/.test(document.getElementById('link-notice-text')?.textContent ?? ''), null, { timeout: T.step });
+      await lp.waitForFunction(() => /^Du lämnade turen\. Du står kvar på år/.test(document.getElementById('link-notice-text')?.textContent ?? ''), null, { timeout: T.step });
       const restart = lp.locator('#link-notice-action');
       if (!(await restart.isVisible()) || (await restart.textContent()).trim() !== 'Starta om turen') throw new Error('knappen Starta om turen saknas i raden');
       await restart.click();
@@ -11268,7 +11288,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         await lp.waitForSelector('#tour-card:not([hidden])', { timeout: T.step });
         const yearInTour = await lp.evaluate(() => document.getElementById('year-jump').textContent.trim());
         await lp.click('#tour-end');
-        await lp.waitForFunction(() => /^Turen är slut\. Du står kvar på år/.test(document.getElementById('link-notice-text')?.textContent ?? ''), null, { timeout: T.step });
+        await lp.waitForFunction(() => /^Du lämnade turen\. Du står kvar på år/.test(document.getElementById('link-notice-text')?.textContent ?? ''), null, { timeout: T.step });
         const back = lp.locator('#link-notice-back');
         if (!(await back.isVisible()) || (await back.textContent()).trim() !== 'Tillbaka till 1325') throw new Error(`länken är "${await back.textContent()}"`);
         if (!(await lp.locator('#link-notice-action').isVisible())) throw new Error('Starta om turen försvann när länken tillkom');
@@ -20296,6 +20316,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     // En meny eller dialog som en tidigare kontroll öppnade har fällt ner arket på mobil (#4203): öppna det igen, kortet ska vara uppe här
     if (await page.evaluate(() => document.getElementById('funfact').classList.contains('ff-s-closed'))) await page.evaluate(() => document.getElementById('ff-handle').click());
     const surprise = page.locator('#ff-surprise');
+    // I mobilens halva kort viker knappen när kortet har "Nästa kort" (#5637): dra då upp kortet till helt läge
+    if (!(await surprise.isVisible()) && await page.evaluate(() => document.getElementById('funfact').classList.contains('ff-s-half'))) await page.evaluate(() => document.getElementById('ff-handle').click());
     await surprise.waitFor({ state: 'visible', timeout: T.step });
     const forecast = await surprise.evaluate(async button => {
       const { formatYear } = await import('./js/model.js');

@@ -1008,6 +1008,7 @@
   "lesson.endAnnounce": "Detta var sista steget i lektionen. Välj ”{done}” eller ”{exit}” för att lämna lektionen.",
   "tour.endAnnounce": "Detta var sista steget i turen.",
   "tour.left": "Turen är slut. Du står kvar på år {year}.",
+  "tour.quit": "Du lämnade turen. Du står kvar på år {year}.",
   "tour.backToYear": "Tillbaka till {year}",
   "lesson.left": "Lektionen är slut. Du står kvar på år {year}.",
   "duk.start": "Visa på duken",
