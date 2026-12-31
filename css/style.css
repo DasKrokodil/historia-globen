@@ -7568,8 +7568,9 @@ body.prova-amnen .app.lesson .more-menu #btn-intro { display: none !important; }
 .ff-close::before { content: ""; grid-area: 1 / 1; width: 28px; height: 28px; border-radius: 50%; background: rgba(12,16,28,.72); box-shadow: 0 0 0 1px rgba(255,255,255,.28); }
 .ff-close .icon { grid-area: 1 / 1; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; position: relative; }
 .ff-close:hover::before { background: rgba(12,16,28,.9); }
-#ff-close:focus-visible { outline: none; } /* ringen ritas runt cirkeln: ljusa ytors mörka kontur (#4212) syntes inte på bilden (#5637) */
-#ff-close:focus-visible::before { outline: 2px solid var(--brass); outline-offset: 2px; box-shadow: 0 0 0 2px rgb(12, 16, 28); }
+/* Tvåfärgad ring (#5637): ljusa ytors mörka kontur (#4212) syntes inte på bilden, så mässing ligger innanför den, runt cirkeln */
+#ff-close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -4px; border-radius: 50%; }
+#ff-close:focus-visible::before { box-shadow: 0 0 0 2px rgb(12, 16, 28), 0 0 0 4px var(--brass); }
 .app.touring .ff-close, .app.lesson .ff-close { display: none; }
 
 /* #5403: rubriken med figurminiatyr är en rad av två delar, miniatyren och rubriktexten bredvid (flex), så att texten aldrig delas av miniatyren och ::first-letter inte kan flytta första bokstaven (WebKit, "K [bild] limt målar Kyssen"). Långa rubriker bryts i sin egen kolumn bredvid miniatyren. */
