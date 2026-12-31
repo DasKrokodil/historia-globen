@@ -2610,7 +2610,6 @@
   "amne.all": "Tous les domaines",
   "amne.allSub": "Tous les événements, tous les domaines",
   "amne.sheetTitle": "Choisir un domaine",
-  "amne.sheetNote": "Le nombre est celui des événements. Chacun a une source.",
   "amne.count": [
     "{n} événement",
     "{n} événements"
@@ -2705,8 +2704,7 @@
   "prova.figurer.stillKort": "Les figures sont des illustrations · plus",
   "amne.clear": "Afficher tous les domaines",
   "amne.more": "Visites et domaines : {name}",
-  "amne.allNote": "Si aucun domaine n’est choisi, tous les domaines sont affichés. La croix à côté du bouton du domaine vous ramène ici.",
-  "amne.intro": "Touchez le nom pour afficher le domaine sur le globe. Touchez la flèche › pour voir les visites et d’autres domaines. Le bouton de lecture démarre directement.",
+  "amne.intro": "Touchez le nom pour afficher le domaine sur le globe. Touchez la flèche › pour les visites et d’autres domaines. Personnages et Histoire des femmes démarrent directement avec {spela}.",
   "help.s3t.amnen": "Choisissez une guerre, un empire ou une religion sous Chercher. Les domaines, des sélections d’événements liés, se trouvent sous Choisir un domaine et sous Chercher.",
   "help.samtidigt.amnen": "Au même moment : ce qui était en cours",
   "help.samtidigtT.amnen": "Au même moment, dans la barre du haut, ouvre une liste de ce qui s’est passé ou était en cours l’année choisie, continent par continent. Toucher une ligne affiche l’événement.",
@@ -2717,8 +2715,8 @@
   "medal.hide": "Fermer les médailles",
   "amne.religions": "Religions",
   "amne.mythologies": "Mythologies",
-  "amne.religionPlay": "Lire",
-  "amne.religionPlayName": "Lire {name}",
+  "amne.religionPlay": "Lancer",
+  "amne.religionPlayName": "Lancer {name}",
   "amne.religionRead": "Découvrir",
   "amne.religionReadName": "En savoir plus sur {name}",
   "amne.religionsMore": "Autres religions",
