@@ -15816,7 +15816,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
   await check('kapitelkortet på telefon (#5617): Föregående, Spela och Nästa syns alltid i nederkanten, sista textraden går att rulla fram, stående, liggande och Stor text', async () => {
     if (vp.width > 760) return 'körs i mobiljobbet (provar själv telefonstorlekarna och datorn)';
     const out = [], faults = [];
-    const sizes = [[390, 664], [400, 800], [360, 640], [430, 932], [667, 375], [844, 390], [360, 640, true], [1280, 800]];
+    const sizes = [[390, 664], [400, 800], [360, 640], [430, 932], [667, 375], [844, 390], [360, 640, true], [800, 400, true], [852, 393, true], [1280, 800]];
     for (const [width, height, big] of sizes) {
       const at = `${width}×${height}${big ? ' Stor text' : ''}`, desktop = width > 760 && height > 480;
       const { tp, tctx, errs } = await touchPage({ width, height }, desktop ? { hasTouch: false } : { isMobile: true });
@@ -15859,6 +15859,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         if (end.scrollTop <= 0 || end.scroll - end.scrollTop >= 2) faults.push(`${at}: kortet gick inte att rulla till botten (${Math.round(end.scrollTop)} av ${end.scroll})`);
         for (const [var_, m] of [['överst', first], ['nedrullat', end]]) {
           for (const b of m.buttons) if (b.h < 43.5 || !b.ok || !b.ryms) faults.push(`${at} ${var_}: ${b.k} ${Math.round(b.h)} px, synlig ${b.ok}, text ryms ${b.ryms}`);
+          // #5637: en knapp över 52 px har brutit sin text till två rader ("‹ / Föregående" i liggande telefon med Stor text)
+          for (const b of m.buttons) if (b.h > 52) faults.push(`${at} ${var_}: ${b.k} är ${Math.round(b.h)} px hög, texten står på två rader`);
           if (Math.abs(m.cardBottom - m.navBottom) > 2) faults.push(`${at} ${var_}: raden står inte i nederkanten (${Math.round(m.navBottom)} mot ${Math.round(m.cardBottom)})`);
           if (m.overlap || m.wide) faults.push(`${at} ${var_}: överlapp med Följ-fältet ${m.overlap}, sidled ${m.wide}`);
         }
@@ -35748,6 +35750,27 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     } finally { await stangSida(tctx); }
   });
 
+  await check('Ämnesvyn (#4572): raden under Religion visas inte halv medan data/religions.json läses (#5637)', async () => {
+    const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
+    try {
+      let slapp;
+      const vanta = new Promise(r => { slapp = r; });
+      await tp.route('**/data/religions.json', async r => { await vanta; await r.continue(); });
+      const rad = () => tp.evaluate(() => document.querySelector('#amne-ark [data-amne="tro"]').closest('li').querySelector('.amne-bakom')?.textContent ?? '');
+      await tp.locator('#amne-knapp').dispatchEvent('click');
+      await tp.locator('#amne-ark').waitFor({ state: 'visible', timeout: T.step });
+      // Turerna och temana är på plats (Krig har sin rad), men religionernas antal är inte känt
+      await tp.waitForFunction(() => /\d+ tur/.test(document.querySelector('#amne-ark [data-amne="krig"] .amne-bakom')?.textContent ?? ''), null, { timeout: T.load });
+      await tp.locator('#amne-ark .amne-urval').waitFor({ state: 'visible', timeout: T.step });
+      const fore = await rad();
+      slapp();
+      if (fore) throw new Error(`ofullständig rad innan religionerna var lästa: "${fore}"`);
+      await tp.waitForFunction(() => /^\d+ religioner · .*mytologi/.test(document.querySelector('#amne-ark [data-amne="tro"] .amne-bakom')?.textContent ?? ''), null, { timeout: T.load });
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `ingen rad före, sedan "${await rad()}"`;
+    } finally { await stangSida(tctx); }
+  });
+
   await check('Ämnesvyn (#4572): arket säger vad pilen leder till, har rubriken Urval före Personer och Kvinnors historia, och Mytologier är hopfälld (#5637)', async () => {
     const { tp, tctx, errs } = await amnenSida(vp, '?prova=amnen', '#y=1066');
     try {
@@ -35774,6 +35797,9 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         if (r.rad !== r.vantat.join(' · ') || r.sr !== r.vantat.join(', ')) throw new Error(`${r.id}: raden "${r.rad}" / "${r.sr}", bakom pilen ligger ${r.vantat.join(', ')}`);
         if (r.pil !== !!r.vantat.length) throw new Error(`${r.id}: pil och rad går inte ihop`);
       }
+      // Underrubrikerna får två rader (#5637): ingen står på en kapad rad
+      const kapade = await tp.evaluate(() => [...document.querySelectorAll('#amne-ark .amne-post .amne-sub')].filter(x => getComputedStyle(x).whiteSpace === 'nowrap' || getComputedStyle(x).webkitLineClamp !== '2').map(x => x.textContent));
+      if (kapade.length) throw new Error(`underrubriker på en rad: ${kapade.join(' | ')}`);
       // Mytologier: hopfälld från början, öppnas och stängs med tangentbordet, 44 px
       const fall = ark.locator('.amne-fall'), lista = ark.locator('.amne-mytologier');
       if ((await fall.textContent()) !== `Mytologier (${myter})`) throw new Error(`gruppens rubrik: ${await fall.textContent()}`);
