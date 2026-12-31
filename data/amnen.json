@@ -75,6 +75,7 @@
         "religions"
       ],
       "farg": "#bc8af1",
+      "turer": ["berattelser-som-vandrar"],
       "mytologier": [
         {
           "id": "grekisk",
