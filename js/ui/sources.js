@@ -100,6 +100,8 @@ function collect({ sources, events, funfacts, polities, empireGroups = [], land,
       // Kortets rad Tidsram (tro utan stat, #2615) har egna källor, som räknas till samma faktaruta
       add('religions', [...(r.facts.sources ?? []), ...(r.facts.timeframe?.sources ?? [])], ui('sources.factBox', { name: t(r.name) }), r.facts.review);
       for (const m of r.facts.milestones ?? []) add('religions', m.sources ?? [], `${t(r.name)}: ${t(m.label)}`, r.facts.review);
+      // Bilden överst i faktarutan (#5615): en bildkälla, ingen uppgift med granskningsnivå
+      if (r.facts.image?.source) add('images', [r.facts.image.source], ui('sources.imageUse', { title: t(r.name) }), null, false);
     }
   }
   if (land?.source) add('maps', [land.source], ui('sources.baseMap'), null);

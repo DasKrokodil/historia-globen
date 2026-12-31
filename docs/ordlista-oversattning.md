@@ -1357,6 +1357,19 @@ Skriv alltid folkets namn (*aṉangu*, *bininj*, *gunditjmara*, *yuwaalaraay/eua
 | fiskfällor | fish traps | Fischfallen | trampas para peces | pièges à poissons |
 | Narransjön | Narran Lake | der Narran-See | el lago Narran | le lac Narran |
 
+## Inuitiska berättelser (#5533, 2026-12-31)
+
+Skriv *inuit*, aldrig det äldre ordet, som bara får stå i boktitlar. Skriv *angakkuq, en schaman* första gången. Namnen på havets moder följer den trakt berättelsen kommer från.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| inuit; inuitisk | the Inuit; Inuit | die Inuit; der Inuit (genitiv) | los inuit; inuit | les Inuit; inuit(e) |
+| havets moder | the mother of the sea | die Mutter des Meeres | la madre del mar | la mère de la mer |
+| Månens man | the Moon Man | der Mondmann | el Hombre de la Luna | l’Homme de la Lune |
+| stormfågel | fulmar | Eissturmvogel | fulmar | fulmar |
+| hjälpande | helping spirit | Hilfsgeist | espíritu auxiliar | esprit auxiliaire |
+| trumdans och trumsång | drum dancing and singing | Trommeltanz und Trommelgesang | la danza y el canto con tambor | la danse et le chant au tambour |
+
 ## Berättelser som vandrar (#5603, 2026-12-31)
 
 Forskningen talar om lån, påverkan, förlaga och gemensamt motiv. Skriv aldrig "stulen" eller "kopia", och skriv vem som menar vad när forskarna är oense.

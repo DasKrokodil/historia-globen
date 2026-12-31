@@ -823,6 +823,8 @@ def religion_card_problems(doc, source_ids):
                 found.append(f'{where}: ett kort utan snapshots ska ha facts.timeframe (raden Tidsram med källa)')
         ids = [*f.get('sources', []), *(f.get('timeframe') or {}).get('sources', []),
                *[i for m in f.get('milestones', []) for i in m.get('sources', [])]]
+        if f.get('image'):  # bilden överst i faktarutan (#5615)
+            ids.append(f['image'].get('source'))
         for i in ids:
             if i not in source_ids:
                 found.append(f'{where}: källan {i} finns inte i sources.json')
@@ -1046,6 +1048,8 @@ religions = load('data/religions.json') if (DIST / 'data/religions.json').is_fil
 for r in (religions or {}).get('religions', []):
     if r.get('symbol'):
         icons.setdefault(r['symbol'], f"data/religions.json ({r['id']}, symbol)")
+    if (r.get('facts') or {}).get('image'):  # bilden överst i faktarutan (#5615)
+        exists(r['facts']['image'].get('file', ''), f"data/religions.json ({r['id']}, facts.image.file)")
 # Rikenas symboler (#301) och tidsstyrda flaggor (#462).
 empires_idx = load('data/empires/index.json') if (DIST / 'data/empires/index.json').is_file() else None
 for g in (empires_idx or {}).get('groups', []):

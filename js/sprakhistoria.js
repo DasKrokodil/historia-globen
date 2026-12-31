@@ -244,39 +244,55 @@ export async function createSprakhistoria(app) {
   function stanna() { if (!spelar) return; cancelAnimationFrame(spelar); spelar = 0; spela.textContent = u('play'); spela.removeAttribute('aria-pressed'); sag(`${formatYear(ar)}. ${rad.textContent}`); }
 
   /* ---------- Öppna och stäng ---------- */
+  // Klotet (och dess WebGL-yta) byggs en gång och återanvänds vid nästa öppning (#5600): att kasta ytan och begära en ny vid varje öppning
+  // gav en svart sida på iPhone. Bara en förlorad yta byts ut, och då först när den gamla är frigjord, så att två aldrig lever samtidigt.
   let oppningar = 0; // räknar öppningarna, så att ett sent bygge av klotet inte hamnar i en stängd eller ny öppning
   let atervand = null; // scenen: vad som sker när den stängs (fokus tillbaka på temat)
   function oppna({ scen = false, tillbaka = null } = {}) {
     if (dialog.open) return;
     atervand = scen ? tillbaka : null;
     dialog.classList.toggle('is-scen', scen); document.body.classList.toggle('sprak-scen', scen);
+    document.getElementById('app').append(dialog); // sätts in på nytt, så att webbläsaren lägger ut och målar dialogen från början även andra gången (#5600)
     app.timeline.pause(); app.surfaces.opened('prova-sprak'); dialog.showModal(); app.globe.setPaused(true);
-    ram.hidden = false; klotFel.hidden = true; laddar.hidden = false;
+    dialog.scrollTop = 0;
+    if (klot?.forlorad) slappKlot(); // iOS kan ha tagit ytan medan dialogen var stängd
+    ram.hidden = false; klotFel.hidden = true; laddar.hidden = !!klot;
     byt(lage); // texten, listan och valen står först; klotet byggs efter att dialogen har målats (på iOS kan tungt arbete före första målningen ge en svart ruta)
     val.querySelector('input:checked').focus({ preventScroll: true });
     const rutan = ++oppningar;
     requestAnimationFrame(() => setTimeout(() => {
       if (rutan !== oppningar || !dialog.open) return;
       try {
-        klot = new NattKlot({ ram, canvas, skyltar, land: app.globe.baseLand(), lugn, onVal: k => valj(k), onForlorad: () => { if (rutan === oppningar) utanKlot(); } });
-        rita(); klot.visa(vald ? mitt(vald) : START[lage], true);
+        klot ??= nyttKlot();
+        klot.storlek(); rita(); klot.visa(vald ? mitt(vald) : START[lage], true);
         requestAnimationFrame(() => requestAnimationFrame(() => { if (rutan === oppningar) laddar.hidden = true; })); // efter första ritade bilden
       } catch (err) { console.warn('Det mörka klotet kunde inte visas', err); utanKlot(); }
     }, 0));
   }
+  function nyttKlot() {
+    const nytt = new NattKlot({ ram, canvas, skyltar, land: app.globe.baseLand(), lugn, onVal: k => valj(k), onForlorad: () => { if (klot === nytt && dialog.open) utanKlot(); } });
+    return nytt;
+  }
+  /** Ytan och allt klotet har i minnet släpps, och canvasen byts: en förbrukad WebGL-yta går inte att använda igen. */
+  function slappKlot() {
+    const gammalt = klot; klot = null; // först null, så att frigörandets egen "förlorad yta" inte räknas
+    try { gammalt?.frigor(); } catch { /* ytan är redan borta */ }
+    const ny = canvas.cloneNode(); canvas.replaceWith(ny); canvas = ny;
+    skyltar.replaceChildren();
+  }
   /** Klotet går inte att visa (ingen WebGL, slut på minne, förlorad yta): rutan och laddningsraden ersätts av ett meddelande; listan och korten räcker. */
   function utanKlot() {
-    if (klot) { try { klot.frigor(); } catch { /* ytan är redan borta */ } klot = null; }
+    slappKlot();
     ram.hidden = true; laddar.hidden = true; klotFel.hidden = false;
   }
   dialog.addEventListener('close', () => {
+    if (dialog.open) return; // hände efter att dialogen redan öppnats igen
     stanna(); pausa(); app.globe.setPaused(false); oppningar++;
     forklaring.hidden = true; forKnapp.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('sprak-scen');
     if (atervand) { const tillbaka = atervand; atervand = null; tillbaka(); } // scenen från temat: tillbaka till temat
     else [document.getElementById('btn-layers'), document.getElementById('more-toggle')].find(e => e?.offsetParent)?.focus({ preventScroll: true }); // Lager-menyn stängdes när läget öppnades
-    if (klot) { try { klot.frigor(); } catch { /* ytan är redan borta */ } klot = null; }
-    const ny = canvas.cloneNode(); canvas.replaceWith(ny); canvas = ny; // en förbrukad WebGL-yta går inte att använda igen
+    klot?.vila();
   });
   app.surfaces.register('prova-sprak', 'meny', () => dialog.close(), { isOpen: () => dialog.open, central: true });
   return { oppna };
