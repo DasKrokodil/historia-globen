@@ -755,6 +755,10 @@
     "{count} Ereignis läuft {at}",
     "{count} Ereignisse laufen {at}"
   ],
+  "panel.nowCount": [
+    "{n} Ereignis läuft",
+    "{n} Ereignisse laufen"
+  ],
   "panel.noneAt": "Nichts läuft genau {at}",
   "status.year": "{at}: {count}.",
   "status.hits": [
@@ -1542,6 +1546,7 @@
   "teacher.intro": "Es sind weder eine Anmeldung noch Schülerkonten nötig, und die Seite speichert nichts über die Schülerinnen und Schüler.",
   "teacher.lessons": "Unterrichtsstunden",
   "teacher.lessonsText": "Fertige Unterrichtsstunden. Im Unterrichtsmodus sind die meisten Menüs ausgeblendet, und die Zeit bleibt innerhalb der Jahre der Stunde.",
+  "teacher.gradeHeading": "{grades}",
   "teacher.noLessons": "Die Unterrichtsstunden konnten gerade nicht geladen werden. Laden Sie die Seite neu und versuchen Sie es erneut.",
   "teacher.metre.title": "Wie lang ist die Zeit?",
   "teacher.metre.p1": "Stell dir eine Zeitleiste vor, die ungefähr einen Meter lang ist. 1 Millimeter sind 100 Jahre und 1 Zentimeter sind 1.000 Jahre.",
@@ -1796,6 +1801,7 @@
   "tour.trip.confirm": "Du bist gerade mit etwas anderem beschäftigt. Möchtest du es beenden und die Reise beginnen?",
   "tour.trip.endAndStart": "Das Aktuelle beenden und die Reise beginnen",
   "tour.listen": "Vorlesen",
+  "tour.yearNotStory": "Nicht das Jahr der Erzählung",
   "tour.listenStop": "Stopp",
   "tour.resume.begin": "Reise beginnen",
   "tour.resume.restart": "Von vorn reisen",
@@ -2607,7 +2613,6 @@
   "amne.all": "Alle Bereiche",
   "amne.allSub": "Alle Ereignisse, alle Bereiche",
   "amne.sheetTitle": "Bereich wählen",
-  "amne.sheetNote": "Die Zahl ist die Anzahl der Ereignisse. Jedes Ereignis hat eine Quelle.",
   "amne.count": [
     "{n} Ereignis",
     "{n} Ereignisse"
@@ -2702,8 +2707,7 @@
   "prova.figurer.stillKort": "Die Figuren sind Illustrationen · mehr",
   "amne.clear": "Alle Bereiche zeigen",
   "amne.more": "Touren und Bereiche: {name}",
-  "amne.allNote": "Ist kein Bereich gewählt, werden alle Bereiche gezeigt. Das Kreuz neben der Schaltfläche bringt Sie hierher zurück.",
-  "amne.intro": "Tippen Sie auf den Namen, um den Bereich auf dem Globus zu zeigen. Tippen Sie auf den Pfeil › für Touren und weitere Bereiche. Die Wiedergabetaste spielt sofort ab.",
+  "amne.intro": "Tippen Sie auf den Namen, um den Bereich auf dem Globus zu zeigen. Der Pfeil › führt zu Touren und weiteren Bereichen. Personen und Frauengeschichte starten direkt mit {spela}.",
   "help.s3t.amnen": "Wählen Sie unter Suchen einen Krieg, ein Reich oder eine Religion. Bereiche, Zusammenstellungen zusammengehöriger Ereignisse, finden Sie unter Bereich wählen und unter Suchen.",
   "help.samtidigt.amnen": "Gleichzeitig: was damals im Gange war",
   "help.samtidigtT.amnen": "Gleichzeitig in der oberen Leiste öffnet eine Liste mit dem, was im gewählten Jahr geschah oder im Gange war, Erdteil für Erdteil. Ein Tipp auf eine Zeile zeigt das Ereignis.",

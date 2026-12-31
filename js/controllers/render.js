@@ -229,6 +229,7 @@ export function createRender(app) {
     panel.setPlaceState(focus?.type === 'place' ? placeStateLine(focus.place, wholeYear, focus.themeEvents?.length ? (placeNext ? ui(emptyText.year) : themeEmpty) : null, data.empireGroups) : '',
       placeNext ? { year: Math.floor(placeNext.start), time: formatEventTime(placeNext), title: t(placeNext.title),
         run: () => { timeline.pause?.(); timeline.year = Math.floor(placeNext.start); panel.detail.querySelector('h3')?.focus({ preventScroll: true }); } } : null);
+    panel.offCount = layer.offCount; // knappen Samtidigts tal när Händelser är av (#5637)
     panel.render(visible, wholeYear, window, eventsOn, range ? { at: ui('range.at', { range: rangeLabel }), bare: rangeLabel, within, range }
       : fine ? { at: ui('time.onDate', { date: timeline.format(year) }), bare: timeline.format(year), within, fine: true }
       // Före 3000 f.Kr. säger en tom lista att det inte finns fynd i vår data där, inte att något saknas (#1958)

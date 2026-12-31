@@ -352,8 +352,14 @@ export function entry({ globe, data }) {
   return {
     id: 'events', name: ui('layer.events'), group: 'people', menu: { on: true, note: ui('layer.eventsNote') }, layer, z: Z.events,
     enabled: s => s.layers.events,
-    update: s => (layer.heat = heatStyle(s.labels?.flatPx, !!s.on?.areas), layer.update({ year: s.year, window: s.window, windowBefore: s.windowBefore, windowAfter: s.windowAfter, filters: s.layers.events ? s.filters : none,
-      selectedId: s.selectedId, highlight: s.highlight, focusId: s.focusWar?.id, span: s.span, tag: s.tag, range: s.range, theme: themeOf(s) })),
+    update: s => {
+      layer.heat = heatStyle(s.labels?.flatPx, !!s.on?.areas);
+      // Avslaget lager visar inget, men knappen Samtidigt säger ändå hur många som pågår (#5637)
+      layer.offCount = s.layers.events || !s.filters ? 0 : layer.ongoing({ year: s.year, span: s.span, range: s.range, filters: s.filters,
+        selectedId: s.selectedId, focusId: s.focusWar?.id, tag: s.tag, theme: s.focus?.eventIds ?? null });
+      return layer.update({ year: s.year, window: s.window, windowBefore: s.windowBefore, windowAfter: s.windowAfter, filters: s.layers.events ? s.filters : none,
+        selectedId: s.selectedId, highlight: s.highlight, focusId: s.focusWar?.id, span: s.span, tag: s.tag, range: s.range, theme: themeOf(s) });
+    },
     marks: s => layer.marks({ ...s, theme: themeOf(s) }),
     frame: (now, s) => { layer.frame(now, s.selectedId); layer.frameRing(now, s.pauseRing, s.calm); },
     frameAnimating: s => !s.calm && (layer.hasSelected(s.selectedId) || layer.hasSelected(s.pauseRing)),
@@ -391,6 +397,16 @@ function pauseRingTexture() {
   pauseRingTex = new THREE.CanvasTexture(c);
   pauseRingTex.colorSpace = THREE.SRGBColorSpace;
   return pauseRingTex;
+}
+
+/** Hör händelsen till urvalet (kategorier, tagg, krigens urval eller ett tema)? Delas av update och ongoing, så att talen blir desamma. */
+function selects(e, { filters, selectedId, focusId = null, tag = null, theme = null }) {
+  // Händelser i ett krig: utzoomat syns bara den viktigaste (top). I fokusläge
+  // syns krigets alla händelser. Valda händelser syns alltid.
+  const onMap = !e.partOf || e.top || e.partOf === focusId || e.id === selectedId;
+  // Ett tema (#398) väljer själv sina händelser: kategorierna, taggen och krigens urval gäller inte
+  // Personer (#2644) syns bara i ett tema som väljer dem, eller när de är valda eller markerade
+  return theme ? theme.has(e.id) && isVisibleReview(e.review) : onMap && !isPerson(e) && filters.has(e.category) && hasTag(e, tag) && isVisibleReview(e.review);
 }
 
 export class EventsLayer {
@@ -439,6 +455,20 @@ export class EventsLayer {
         label: `${t(e.title)} · ${e.start === e.end ? formatYear(e.start) : `${formatYear(e.start)}–${formatYear(e.end)}`}` }));
   }
 
+  /**
+   * Hur många händelser listan Samtidigt skulle räkna som pågående (#5637), utan att rita något: samma urval som update. Används när lagret
+   * är av, så att knappen Samtidigt ändå kan säga hur mycket listan har.
+   */
+  ongoing({ year, span = e => [e.start, e.end], range = null, ...urval }) {
+    const inRange = range ? new Set(selectEventsForRange(this.events, range.from, range.to).map(h => h.id)) : null;
+    return this.events.filter(e => {
+      if (!selects(e, urval)) return false;
+      if (inRange) return inRange.has(e.id);
+      const [s0, s1] = span(e);
+      return year >= s0 && year <= s1;
+    }).length;
+  }
+
   /** Byter medaljens bild när tidsläget eller detaljnivån ändras (texturerna återanvänds ur medalCache). */
   _paint(s) {
     const { event: e, color, info, full } = s.userData;
@@ -460,12 +490,7 @@ export class EventsLayer {
     const inRange = range ? new Map(selectEventsForRange(this.events, range.from, range.to).map(h => [h.id, h.partial])) : null;
     for (const s of this.sprites) {
       const e = s.userData.event;
-      // Händelser i ett krig: utzoomat syns bara den viktigaste (top). I fokusläge
-      // syns krigets alla händelser. Valda händelser syns alltid.
-      const onMap = !e.partOf || e.top || e.partOf === focusId || e.id === selectedId;
-      // Ett tema (#398) väljer själv sina händelser: kategorierna, taggen och krigens urval gäller inte
-      // Personer (#2644) syns bara i ett tema som väljer dem, eller när de är valda eller markerade
-      const okFilter = theme ? theme.has(e.id) && isVisibleReview(e.review) : onMap && !isPerson(e) && filters.has(e.category) && hasTag(e, tag) && isVisibleReview(e.review);
+      const okFilter = selects(e, { filters, selectedId, focusId, tag, theme });
       // Händelserna i Samtidigt-kortet syns alltid, så att kortets bågar har markörer i båda ändar,
       // också när lagret Händelser är avslaget eller kategorin filtrerad bort. De räknas inte i listan.
       const [s0, s1] = span(e);

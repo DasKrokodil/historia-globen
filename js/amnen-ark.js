@@ -6,6 +6,7 @@
 import { CATEGORIES, CAT, t, formatYear, isVisibleReview, loadThemes, loadReligions, pluralUi } from './model.js';
 import { ui, LANG_INFO } from './i18n.js';
 import { say } from './ui/status.js';
+import { iconSvg } from './ui/icons.js';
 import { parseAmnen, aktivtAmne, tillampaAmne, styrdaLager, antalPerAmne } from './amnen.js'; // spår 2A (#5054): datan och härledningen
 import { amneForTema, narmasteAr, iAmnetNara } from './amnen-ark-rules.js';
 import { skapaOmradeEtikett } from './ui/omrade-etikett.js'; // ett tryck på ett område ger bara en etikett (#4572)
@@ -126,7 +127,10 @@ export async function createAmnenArk(app) {
   const ark = el('dialog', 'amne-ark'); ark.id = 'amne-ark'; ark.setAttribute('aria-labelledby', 'amne-ark-rubrik');
   const rubrik = el('h2', 'amne-ark-rubrik', ui('amne.sheetTitle')); rubrik.id = 'amne-ark-rubrik';
   const stang = el('button', 'amne-ark-stang', '×'); stang.type = 'button'; stang.setAttribute('aria-label', ui('common.close'));
-  const nota = el('p', 'amne-ark-nota', `${ui('amne.sheetNote')} ${ui('amne.allNote')} ${ui('amne.intro')}`); // och vad inget valt ämne betyder (mobilprov 2026-12-28, punkt 4)
+  // Kort (#5637): längre notiser tog för mycket av arket på mobil. {spela} blir samma ikon som på spelaknappen (tecknet kan bli emoji på iOS), med ordet för skärmläsare
+  const nota = el('p', 'amne-ark-nota'), [fore, efter = ''] = ui('amne.intro').split('{spela}'), ikon = el('span');
+  ikon.innerHTML = iconSvg('play');
+  nota.append(fore, ikon, el('span', 'sr-only', ui('amne.religionPlay')), efter);
   const lista = el('ul', 'amne-lista'); lista.setAttribute('role', 'list');
   ark.append(stang, rubrik, nota, lista);
   document.body.append(ark);

@@ -755,6 +755,10 @@
     "{count} acontecimiento en curso {at}",
     "{count} acontecimientos en curso {at}"
   ],
+  "panel.nowCount": [
+    "{n} acontecimiento en curso",
+    "{n} acontecimientos en curso"
+  ],
   "panel.noneAt": "Nada en curso exactamente {at}",
   "status.year": "{at}: {count}.",
   "status.hits": [
@@ -1542,6 +1546,7 @@
   "teacher.intro": "No hace falta iniciar sesión ni crear cuentas para el alumnado, y el sitio no guarda nada sobre los alumnos.",
   "teacher.lessons": "Lecciones",
   "teacher.lessonsText": "Lecciones ya preparadas. En el modo lección se ocultan la mayoría de los menús y el tiempo se mantiene dentro de los años de la lección.",
+  "teacher.gradeHeading": "{grades}",
   "teacher.noLessons": "No se pudieron cargar las lecciones en este momento. Vuelva a cargar la página e inténtelo de nuevo.",
   "teacher.metre.title": "¿Cuánto dura el tiempo?",
   "teacher.metre.p1": "Imagina una línea del tiempo de más o menos un metro de largo. 1 milímetro son 100 años y 1 centímetro son 1000 años.",
@@ -1796,6 +1801,7 @@
   "tour.trip.confirm": "Estás en medio de otra cosa. ¿Quieres terminarla y empezar el viaje?",
   "tour.trip.endAndStart": "Terminar lo que haces y empezar el viaje",
   "tour.listen": "Escuchar",
+  "tour.yearNotStory": "No es el año del relato",
   "tour.listenStop": "Parar",
   "tour.resume.begin": "Empezar el viaje",
   "tour.resume.restart": "Viajar desde el principio",
@@ -2607,7 +2613,6 @@
   "amne.all": "Todos los ámbitos",
   "amne.allSub": "Todos los acontecimientos, todos los ámbitos",
   "amne.sheetTitle": "Elegir un ámbito",
-  "amne.sheetNote": "La cifra es el número de acontecimientos. Todos tienen una fuente.",
   "amne.count": [
     "{n} acontecimiento",
     "{n} acontecimientos"
@@ -2702,8 +2707,7 @@
   "prova.figurer.stillKort": "Las figuras son ilustraciones · más",
   "amne.clear": "Mostrar todos los ámbitos",
   "amne.more": "Recorridos y ámbitos: {name}",
-  "amne.allNote": "Si no se elige ningún ámbito, se muestran todos. La cruz junto al botón del ámbito le devuelve aquí.",
-  "amne.intro": "Pulse el nombre para mostrar el ámbito en el globo. Pulse la flecha › para ver recorridos y más ámbitos. El botón de reproducción empieza directamente.",
+  "amne.intro": "Pulse el nombre para ver el ámbito en el globo. La flecha › abre recorridos y más ámbitos. Personas e Historia de las mujeres empiezan directamente con {spela}.",
   "help.s3t.amnen": "Elija una guerra, un imperio o una religión en Buscar. Los ámbitos, selecciones de acontecimientos relacionados, están en Elegir un ámbito y en Buscar.",
   "help.samtidigt.amnen": "Al mismo tiempo: lo que estaba en curso",
   "help.samtidigtT.amnen": "Al mismo tiempo, en la barra superior, abre una lista con lo que ocurrió o estaba en curso en el año elegido, continente por continente. Al tocar una fila se muestra el acontecimiento.",

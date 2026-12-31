@@ -524,6 +524,10 @@
     "{count} händelse pågår {at}",
     "{count} händelser pågår {at}"
   ],
+  "panel.nowCount": [
+    "{n} händelse pågår",
+    "{n} händelser pågår"
+  ],
   "panel.noneAt": "Inget pågår exakt {at}",
   "status.year": "{at}: {count}.",
   "status.hits": [
@@ -1394,6 +1398,7 @@
   "teacher.intro": "Ingen inloggning och inga elevkonton behövs, och sidan sparar ingenting om eleverna.",
   "teacher.lessons": "Lektioner",
   "teacher.lessonsText": "Färdiga lektioner. I lektionsläget döljs de flesta menyerna och tiden stannar inom lektionens år.",
+  "teacher.gradeHeading": "Årskurs {grades}",
   "teacher.noLessons": "Lektionerna kunde inte hämtas just nu. Ladda om sidan och försök igen.",
   "teacher.metre.title": "Hur lång är tiden?",
   "teacher.metre.p1": "Tänk dig en tidslinje som är ungefär en meter lång. 1 millimeter är 100 år och 1 centimeter är 1 000 år.",
@@ -1672,6 +1677,7 @@
   "tour.trip.confirm": "Du håller på med något annat. Vill du avsluta det och börja resan?",
   "tour.trip.endAndStart": "Avsluta det du gör och börja resan",
   "tour.listen": "Lyssna",
+  "tour.yearNotStory": "Året är inte berättelsens",
   "tour.listenStop": "Stoppa",
   "tour.resume.begin": "Börja resan",
   "tour.resume.restart": "Res från början",
@@ -2483,7 +2489,6 @@
   "amne.all": "Alla ämnen",
   "amne.allSub": "Alla händelser, alla ämnen",
   "amne.sheetTitle": "Välj ett ämne",
-  "amne.sheetNote": "Siffran är antalet händelser. Alla har en källa.",
   "amne.count": [
     "{n} händelse",
     "{n} händelser"
@@ -2578,8 +2583,7 @@
   "prova.figurer.stillKort": "Figurerna är illustrationer · mer",
   "amne.clear": "Visa alla ämnen",
   "amne.more": "Turer och ämnen: {name}",
-  "amne.allNote": "Är inget ämne valt visas alla ämnen. Krysset bredvid ämnesknappen tar dig tillbaka hit.",
-  "amne.intro": "Tryck på namnet för att visa ämnet på globen. Tryck på pilen › för turer och fler ämnen. Spelknappen spelar direkt.",
+  "amne.intro": "Tryck på namnet för att visa ämnet på globen. Tryck på pilen › för turer och fler ämnen. Personer och Kvinnors historia spelas direkt med {spela}.",
   "help.s3t.amnen": "Välj ett krig, ett rike eller en religion under Sök. Ämnen, urval av händelser som hör ihop, finns under Välj ett ämne och i Sök.",
   "help.samtidigt.amnen": "Samtidigt: vad som pågick då",
   "help.samtidigtT.amnen": "Samtidigt i toppraden öppnar en lista med det som hände eller pågick det valda året, världsdel för världsdel. Ett tryck på en rad visar händelsen.",
