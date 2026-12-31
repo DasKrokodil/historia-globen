@@ -167,6 +167,26 @@
         "lon": 113.21,
         "approx": true
       },
+      "image": {
+        "file": "images/turer/pangu-sancai-tuhui.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Pangu, så som han ser ut i uppslagsverket Sancai Tuhui, omkring 1607. Utsnitt.",
+          "en": "Pangu as shown in the encyclopaedia Sancai Tuhui, about 1607. Detail.",
+          "de": "Pangu, wie ihn die Enzyklopädie Sancai Tuhui um 1607 zeigt. Ausschnitt.",
+          "es": "Pangu según la enciclopedia Sancai Tuhui, hacia 1607. Detalle.",
+          "fr": "Pangu dans l’encyclopédie Sancai Tuhui, vers 1607. Détail."
+        },
+        "credit": "Wang Qi, Sancai Tuhui, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-pangu-sancai-tuhui"
+      },
       "sources": [
         "ws-yiwen-leiju-1",
         "wp-pangu",
@@ -215,6 +235,32 @@
         },
         "lat": 36.64333,
         "lon": 113.61722
+      },
+      "image": {
+        "file": "images/turer/nuwa-fuxi-astana.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Nüwa, till vänster, och Fuxi. Sidenmålning från gravarna i Astana, mitten av 700-talet. Utsnitt.",
+          "en": "Nüwa, on the left, and Fuxi. Silk painting from the Astana graves, mid-8th century. Detail.",
+          "de": "Nüwa, links, und Fuxi. Seidenmalerei aus den Gräbern von Astana, Mitte des 8. Jahrhunderts. Ausschnitt.",
+          "es": "Nüwa, a la izquierda, y Fuxi. Pintura sobre seda de las tumbas de Astana, mediados del siglo VIII. Detalle.",
+          "fr": "Nüwa, à gauche, et Fuxi. Peinture sur soie des tombes d’Astana, milieu du VIIIe siècle. Détail."
+        },
+        "credit": {
+          "sv": "Okänd konstnär / Museet i Xinjiang, ur Zhongguo huihua quanji (1997), Wikimedia Commons",
+          "en": "Artist unknown / Xinjiang Museum, from Zhongguo huihua quanji (1997), Wikimedia Commons",
+          "de": "Unbekannter Künstler / Museum von Xinjiang, aus Zhongguo huihua quanji (1997), Wikimedia Commons",
+          "es": "Artista desconocido / Museo de Xinjiang, de Zhongguo huihua quanji (1997), Wikimedia Commons",
+          "fr": "Artiste inconnu / Musée du Xinjiang, extrait de Zhongguo huihua quanji (1997), Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-nuwa-fuxi-astana"
       },
       "sources": [
         "wp-nuwa",
@@ -322,6 +368,32 @@
         "lat": 28.20861,
         "lon": 113.02167
       },
+      "image": {
+        "file": "images/turer/mawangdui-duken-himlen.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Himlen på sidenduken från Mawangdui, omkring 168 f.Kr.: månen med paddan till vänster, solen med fågeln till höger.",
+          "en": "Heaven on the silk banner from Mawangdui, about 168 BC: the moon with the toad on the left, the sun with the bird on the right.",
+          "de": "Der Himmel auf dem Seidenbanner von Mawangdui, um 168 v. Chr.: links der Mond mit der Kröte, rechts die Sonne mit dem Vogel.",
+          "es": "El cielo en el estandarte de seda de Mawangdui, hacia 168 a. C.: a la izquierda, la luna con el sapo; a la derecha, el sol con el ave.",
+          "fr": "Le ciel sur la bannière de soie de Mawangdui, vers 168 av. J.-C. : à gauche la lune et le crapaud, à droite le soleil et l’oiseau."
+        },
+        "credit": {
+          "sv": "Okänd konstnär, Wikimedia Commons",
+          "en": "Artist unknown, Wikimedia Commons",
+          "de": "Unbekannter Künstler, Wikimedia Commons",
+          "es": "Artista desconocido, Wikimedia Commons",
+          "fr": "Artiste inconnu, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-mawangdui-duken-himlen"
+      },
       "sources": [
         "ws-huainanzi-lanming",
         "peoples-daily-mid-autumn-2022",
@@ -423,6 +495,20 @@
         "lat": 29.96667,
         "lon": 120.60944
       },
+      "image": {
+        "file": "images/turer/yu-templet-shaoxing.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Yus tempel i Shaoxing. Nutida foto (2008).",
+          "en": "The Temple of Yu in Shaoxing. Modern photo (2008).",
+          "de": "Der Tempel des Yu in Shaoxing. Heutiges Foto (2008).",
+          "es": "El templo de Yu en Shaoxing. Foto actual (2008).",
+          "fr": "Le temple de Yu à Shaoxing. Photo actuelle (2008)."
+        },
+        "credit": "Foto: Gisling, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-yu-templet-shaoxing"
+      },
       "sources": [
         "ws-shiji-2",
         "wp-yu-the-great",
@@ -511,6 +597,32 @@
         "events"
       ],
       "open": "farden-till-vastern-1592",
+      "image": {
+        "file": "images/turer/sun-wukong-1592.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Sun Wukong, till vänster, och Järnsolfjädersprinsessan. Ur upplagan av Resan till västern från 1592. Utsnitt.",
+          "en": "Sun Wukong, on the left, and Princess Iron Fan. From the 1592 edition of Journey to the West. Detail.",
+          "de": "Sun Wukong, links, und die Prinzessin Eisenfächer. Aus der Ausgabe der Reise nach Westen von 1592. Ausschnitt.",
+          "es": "Sun Wukong, a la izquierda, y la princesa Abanico de Hierro. De la edición de Viaje al Oeste de 1592. Detalle.",
+          "fr": "Sun Wukong, à gauche, et la princesse à l’Éventail de fer. Extrait de l’édition de 1592 de La Pérégrination vers l’Ouest. Détail."
+        },
+        "credit": {
+          "sv": "Förlaget Shidetang / National Palace Museum, Wikimedia Commons",
+          "en": "Shidetang publishing house / National Palace Museum, Wikimedia Commons",
+          "de": "Verlag Shidetang / National Palace Museum, Wikimedia Commons",
+          "es": "Editorial Shidetang / National Palace Museum, Wikimedia Commons",
+          "fr": "Éditions Shidetang / National Palace Museum, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-sun-wukong-1592"
+      },
       "sources": [
         "wp-journey-to-the-west",
         "wp-sun-wukong"
@@ -549,6 +661,20 @@
         "events"
       ],
       "open": "chang-e-4-landar-pa-manens-baksida",
+      "image": {
+        "file": "images/turer/manbilen-yutu.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Månbilen Yutu, ”jadeharen”, på månens yta.",
+          "en": "The rover Yutu, “jade rabbit”, on the surface of the Moon.",
+          "de": "Der Rover Yutu, „Jadehase“, auf der Mondoberfläche.",
+          "es": "El vehículo lunar Yutu, «conejo de jade», en la superficie de la Luna.",
+          "fr": "L’astromobile Yutu, « lapin de jade », à la surface de la Lune."
+        },
+        "credit": "Institute of High Energy Physics, Chinese Academy of Sciences, Wikimedia Commons",
+        "license": "CC BY 4.0",
+        "source": "commons-manbilen-yutu"
+      },
       "sources": [
         "wp-mid-autumn-festival",
         "peoples-daily-mid-autumn-2022",

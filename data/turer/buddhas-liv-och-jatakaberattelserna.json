@@ -161,6 +161,20 @@
         "events"
       ],
       "open": "ashokas-pelare-i-lumbini",
+      "image": {
+        "file": "images/turer/buddhas-fodelse-gandhara.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Drottning Maya föder Buddha stående. Relief från Gandhara, sent 100-tal till tidigt 200-tal.",
+          "en": "Queen Maya gives birth to the Buddha standing. Relief from Gandhara, late 2nd to early 3rd century.",
+          "de": "Königin Maya bringt Buddha im Stehen zur Welt. Relief aus Gandhara, spätes 2. bis frühes 3. Jahrhundert.",
+          "es": "La reina Maya da a luz a Buda de pie. Relieve de Gandhara, finales del siglo II o principios del III.",
+          "fr": "La reine Maya met au monde le Bouddha debout. Relief du Gandhara, fin du IIe ou début du IIIe siècle."
+        },
+        "credit": "Foto: Daderot / Freer Gallery of Art, Wikimedia Commons",
+        "license": "CC0",
+        "source": "commons-buddhas-fodelse-gandhara"
+      },
       "sources": [
         "gutenberg-buddhist-birth-stories",
         "wp-lumbini",
@@ -210,6 +224,20 @@
         "lat": 24.696,
         "lon": 84.9913
       },
+      "image": {
+        "file": "images/turer/mahabodhitemplet.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Mahabodhitemplet i Bodh Gaya. Nutida foto (2007).",
+          "en": "The Mahabodhi Temple in Bodh Gaya. Modern photo (2007).",
+          "de": "Der Mahabodhi-Tempel in Bodh Gaya. Heutiges Foto (2007).",
+          "es": "El templo Mahabodhi de Bodh Gaya. Foto actual (2007).",
+          "fr": "Le temple de la Mahabodhi à Bodh-Gaya. Photo actuelle (2007)."
+        },
+        "credit": "Foto: Bpilgrim, Wikimedia Commons",
+        "license": "CC BY-SA 2.5",
+        "source": "commons-mahabodhitemplet"
+      },
       "sources": [
         "gutenberg-buddhist-birth-stories",
         "wp-mara-demon",
@@ -257,6 +285,20 @@
         },
         "lat": 25.3808,
         "lon": 83.0245
+      },
+      "image": {
+        "file": "images/turer/dhamekstupan.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Dhamekstupan i Sarnath. Nutida foto (2012).",
+          "en": "The Dhamek Stupa in Sarnath. Modern photo (2012).",
+          "de": "Der Dhamek-Stupa in Sarnath. Heutiges Foto (2012).",
+          "es": "La estupa Dhamek de Sarnath. Foto actual (2012).",
+          "fr": "Le stupa de Dhamek à Sarnath. Photo actuelle (2012)."
+        },
+        "credit": "Foto: Prithwiraj Dhang, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-dhamekstupan"
       },
       "sources": [
         "wp-sarnath",
@@ -406,6 +448,20 @@
         "lat": 23.479223,
         "lon": 77.739683
       },
+      "image": {
+        "file": "images/turer/apkungen-sanchi.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Berättelsen om apkungen på den västra porten i Sanchi. Till höger rinner floden. Nutida foto (2013). Utsnitt.",
+          "en": "The story of the monkey king on the west gateway at Sanchi. The river flows on the right. Modern photo (2013). Detail.",
+          "de": "Die Geschichte vom Affenkönig am Westtor in Sanchi. Rechts fließt der Fluss. Heutiges Foto (2013). Ausschnitt.",
+          "es": "La historia del rey mono en la puerta oeste de Sanchi. A la derecha corre el río. Foto actual (2013). Detalle.",
+          "fr": "L’histoire du roi des singes sur la porte ouest de Sanchi. À droite coule la rivière. Photo actuelle (2013). Détail."
+        },
+        "credit": "Foto: Biswarup Ganguly, Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "source": "commons-apkungen-sanchi"
+      },
       "sources": [
         "wp-sanchi",
         "wp-bharhut",
@@ -452,6 +508,20 @@
         "events"
       ],
       "open": "ajantagrottornas-vaggmalningar",
+      "image": {
+        "file": "images/turer/vessantara-ajanta-17.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "En scen ur berättelsen om Vessantara i grotta 17 i Ajanta. Nutida foto (2015).",
+          "en": "A scene from the story of Vessantara in Cave 17 at Ajanta. Modern photo (2015).",
+          "de": "Eine Szene aus der Geschichte von Vessantara in Höhle 17 in Ajanta. Heutiges Foto (2015).",
+          "es": "Una escena de la historia de Vessantara en la cueva 17 de Ajanta. Foto actual (2015).",
+          "fr": "Une scène de l’histoire de Vessantara dans la grotte 17 d’Ajanta. Photo actuelle (2015)."
+        },
+        "credit": "Foto: Jean-Pierre Dalbéra, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-vessantara-ajanta-17"
+      },
       "sources": [
         "wp-vessantara-jataka",
         "wp-ajanta-caves"
@@ -490,6 +560,20 @@
         "events"
       ],
       "open": "borobudur-byggs",
+      "image": {
+        "file": "images/turer/borobudur-maya.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Drottning Maya åker till Lumbini för att föda. Relief i Borobudur. Nutida foto (2007).",
+          "en": "Queen Maya travels to Lumbini to give birth. Relief at Borobudur. Modern photo (2007).",
+          "de": "Königin Maya fährt zur Geburt nach Lumbini. Relief in Borobudur. Heutiges Foto (2007).",
+          "es": "La reina Maya viaja a Lumbini para dar a luz. Relieve de Borobudur. Foto actual (2007).",
+          "fr": "La reine Maya se rend à Lumbini pour accoucher. Relief de Borobudur. Photo actuelle (2007)."
+        },
+        "credit": "Foto: Gunawan Kartapranata, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-borobudur-maya"
+      },
       "sources": [
         "wp-borobudur"
       ]
@@ -534,6 +618,20 @@
         },
         "lat": 6.9267,
         "lon": 79.8606
+      },
+      "image": {
+        "file": "images/turer/vesaklyktor-sri-lanka.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Lyktor till vesak i Sri Lanka. Nutida foto (2013).",
+          "en": "Lanterns for Vesak in Sri Lanka. Modern photo (2013).",
+          "de": "Laternen zum Vesakfest in Sri Lanka. Heutiges Foto (2013).",
+          "es": "Farolillos de Vesak en Sri Lanka. Foto actual (2013).",
+          "fr": "Des lanternes pour le Vesak au Sri Lanka. Photo actuelle (2013)."
+        },
+        "credit": "Foto: Mithila Wijekoon, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-vesaklyktor-sri-lanka"
       },
       "sources": [
         "wp-vesak",

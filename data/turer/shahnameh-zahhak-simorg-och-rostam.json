@@ -118,6 +118,20 @@
         "lat": 36.48613,
         "lon": 59.51749
       },
+      "image": {
+        "file": "images/turer/ferdowsis-grav-tus.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Ferdowsis gravmonument i Tus. Nutida foto (2022).",
+          "en": "Ferdowsi’s tomb in Tus. Modern photo (2022).",
+          "de": "Das Grabmal Ferdowsis in Tus. Heutiges Foto (2022).",
+          "es": "El mausoleo de Ferdousí en Tus. Foto actual (2022).",
+          "fr": "Le mausolée de Ferdowsi à Tus. Photo actuelle (2022)."
+        },
+        "credit": "Foto: Arashk rp2, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-ferdowsis-grav-tus"
+      },
       "sources": [
         "iranica-ferdowsi-i",
         "wp-shahnameh",
@@ -166,6 +180,26 @@
         },
         "lat": 34.39056,
         "lon": 47.43583
+      },
+      "image": {
+        "file": "images/turer/bisotun-reliefen.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Reliefen i Bisotun, med den bevingade figuren ovanför kungens fångar. Nutida foto (2005). Utsnitt.",
+          "en": "The relief at Bisotun, with the winged figure above the king’s captives. Modern photo (2005). Detail.",
+          "de": "Das Relief von Bisotun mit der geflügelten Figur über den Gefangenen des Königs. Heutiges Foto (2005). Ausschnitt.",
+          "es": "El relieve de Bisotun, con la figura alada sobre los cautivos del rey. Foto actual (2005). Detalle.",
+          "fr": "Le relief de Bisotun, avec la figure ailée au-dessus des captifs du roi. Photo actuelle (2005). Détail."
+        },
+        "credit": "Foto: Hara1603, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-bisotun-reliefen"
       },
       "sources": [
         "iranica-bisotun-iii",
@@ -312,6 +346,26 @@
         "lat": 35.951,
         "lon": 52.109
       },
+      "image": {
+        "file": "images/turer/zahhak-damavand-1573.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Fereydun för Zahhak till berget Damavand. Målning ur en annan persisk diktbok, Garshaspnama, 1573. Utsnitt.",
+          "en": "Fereydun takes Zahhak to Mount Damavand. Painting from another Persian book of poetry, the Garshaspnama, 1573. Detail.",
+          "de": "Fereydun bringt Zahhak zum Berg Damavand. Malerei aus einem anderen persischen Versepos, dem Garschaspname, 1573. Ausschnitt.",
+          "es": "Fereydún lleva a Zahhak al monte Damavand. Pintura de otro poema persa, el Garshaspnama, 1573. Detalle.",
+          "fr": "Fereydoun emmène Zahhak au mont Damavand. Peinture d’un autre poème persan, le Garshaspnama, 1573. Détail."
+        },
+        "credit": "Mozaffar Ali / British Library (Or. 12985), Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-zahhak-damavand-1573"
+      },
       "sources": [
         "wp-zahhak",
         "iranica-kava",
@@ -359,6 +413,32 @@
         "lat": 31.0,
         "lon": 62.0,
         "approx": true
+      },
+      "image": {
+        "file": "images/turer/zal-och-simorg-1590.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Simorg bär pojken Zal till sitt bo. Målning ur en handskrift av Shahnameh, omkring 1590-talet. Utsnitt.",
+          "en": "The Simorgh carries the boy Zal to her nest. Painting from a manuscript of the Shahnameh, about the 1590s. Detail.",
+          "de": "Der Simurgh trägt den Jungen Zal zu seinem Nest. Malerei aus einer Handschrift des Schahname, um die 1590er-Jahre. Ausschnitt.",
+          "es": "El Simurg lleva al niño Zal a su nido. Pintura de un manuscrito del Shahnameh, hacia la década de 1590. Detalle.",
+          "fr": "Le Simorgh porte le petit Zal vers son nid. Peinture d’un manuscrit du Shâhnâmeh, vers les années 1590. Détail."
+        },
+        "credit": {
+          "sv": "Sadiqi Beg (tillskriven) / Chester Beatty Library, Wikimedia Commons",
+          "en": "Sadiqi Beg (attributed) / Chester Beatty Library, Wikimedia Commons",
+          "de": "Sadiqi Beg (zugeschrieben) / Chester Beatty Library, Wikimedia Commons",
+          "es": "Sadiqi Beg (atribuido) / Chester Beatty Library, Wikimedia Commons",
+          "fr": "Sadiqi Beg (attribué) / Chester Beatty Library, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-zal-och-simorg-1590"
       },
       "sources": [
         "iranica-zal",
@@ -456,6 +536,32 @@
         "lon": 68.01667,
         "approx": true
       },
+      "image": {
+        "file": "images/turer/rostam-sorjer-sohrab-1655.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Rostam sörjer Sohrab. Målning ur en handskrift av Shahnameh, 1655. Utsnitt.",
+          "en": "Rostam mourns Sohrab. Painting from a manuscript of the Shahnameh, 1655. Detail.",
+          "de": "Rostam trauert um Sohrab. Malerei aus einer Handschrift des Schahname, 1655. Ausschnitt.",
+          "es": "Rostam llora a Sohrab. Pintura de un manuscrito del Shahnameh, 1655. Detalle.",
+          "fr": "Rostam pleure Sohrab. Peinture d’un manuscrit du Shâhnâmeh, 1655. Détail."
+        },
+        "credit": {
+          "sv": "Okänd konstnär / Princeton University Library, Wikimedia Commons",
+          "en": "Artist unknown / Princeton University Library, Wikimedia Commons",
+          "de": "Unbekannter Künstler / Princeton University Library, Wikimedia Commons",
+          "es": "Artista desconocido / Princeton University Library, Wikimedia Commons",
+          "fr": "Artiste inconnu / Princeton University Library, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-rostam-sorjer-sohrab-1655"
+      },
       "sources": [
         "wp-rostam-and-sohrab",
         "wp-aybak-samangan"
@@ -503,6 +609,26 @@
         "lat": 20.4875,
         "lon": 72.87056
       },
+      "image": {
+        "file": "images/turer/udvada-iranshah.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Eldtemplet i Udvada, utifrån. Nutida foto (2023).",
+          "en": "The fire temple in Udvada, seen from outside. Modern photo (2023).",
+          "de": "Der Feuertempel in Udvada von außen. Heutiges Foto (2023).",
+          "es": "El templo del fuego de Udvada, por fuera. Foto actual (2023).",
+          "fr": "Le temple du feu d’Udvada, vu de l’extérieur. Photo actuelle (2023)."
+        },
+        "credit": {
+          "sv": "Foto: Divya Cowasji, ur Zarin Amrolia, Iranshah: A Legacy Restored (Shapoorji Pallonji And Company), Wikimedia Commons",
+          "en": "Photo: Divya Cowasji, from Zarin Amrolia, Iranshah: A Legacy Restored (Shapoorji Pallonji And Company), Wikimedia Commons",
+          "de": "Foto: Divya Cowasji, aus Zarin Amrolia, Iranshah: A Legacy Restored (Shapoorji Pallonji And Company), Wikimedia Commons",
+          "es": "Foto: Divya Cowasji, de Zarin Amrolia, Iranshah: A Legacy Restored (Shapoorji Pallonji And Company), Wikimedia Commons",
+          "fr": "Photo : Divya Cowasji, extrait de Zarin Amrolia, Iranshah: A Legacy Restored (Shapoorji Pallonji And Company), Wikimedia Commons"
+        },
+        "license": "CC BY-SA 4.0",
+        "source": "commons-udvada-iranshah"
+      },
       "sources": [
         "wp-zoroastrianism",
         "wp-parsis",
@@ -549,6 +675,20 @@
         },
         "lat": 31.90556,
         "lon": 54.33917
+      },
+      "image": {
+        "file": "images/turer/yazd-eldtempel.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Zoroastriernas eldtempel i Yazd i Iran. Nutida foto (2016).",
+          "en": "The Zoroastrian fire temple in Yazd, Iran. Modern photo (2016).",
+          "de": "Der Feuertempel der Zoroastrier in Yazd im Iran. Heutiges Foto (2016).",
+          "es": "El templo del fuego zoroástrico de Yazd, en Irán. Foto actual (2016).",
+          "fr": "Le temple du feu zoroastrien de Yazd, en Iran. Photo actuelle (2016)."
+        },
+        "credit": "Foto: Bernard Gagnon, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-yazd-eldtempel"
       },
       "sources": [
         "wp-zoroastrianism",

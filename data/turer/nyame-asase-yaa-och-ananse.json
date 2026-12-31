@@ -319,6 +319,20 @@
         "lat": 6.50556,
         "lon": -1.40917
       },
+      "image": {
+        "file": "images/turer/bosumtwisjon.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Sjön Bosomtwe i Ghana. Nutida foto (2006).",
+          "en": "Lake Bosomtwe in Ghana. Modern photo (2006).",
+          "de": "Der See Bosomtwe in Ghana. Heutiges Foto (2006).",
+          "es": "El lago Bosomtwe, en Ghana. Foto actual (2006).",
+          "fr": "Le lac Bosomtwe, au Ghana. Photo actuelle (2006)."
+        },
+        "credit": "Foto: Stig Nygaard, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-bosumtwisjon"
+      },
       "sources": [
         "rattray-ashanti-1923",
         "wp-lake-bosumtwi",
@@ -657,6 +671,20 @@
         "lat": 6.715,
         "lon": -1.51118,
         "approx": true
+      },
+      "image": {
+        "file": "images/turer/besease-helgedomen.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Mönster i väggarna på helgedomen i Besease. Nutida foto (2012). Utsnitt.",
+          "en": "Patterns on the walls of the shrine at Besease. Modern photo (2012). Detail.",
+          "de": "Muster an den Wänden des Heiligtums in Besease. Heutiges Foto (2012). Ausschnitt.",
+          "es": "Motivos en las paredes del santuario de Besease. Foto actual (2012). Detalle.",
+          "fr": "Motifs sur les murs du sanctuaire de Besease. Photo actuelle (2012). Détail."
+        },
+        "credit": "Foto: Albgoess, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-besease-helgedomen"
       },
       "sources": [
         "wp-asante-traditional-buildings",
