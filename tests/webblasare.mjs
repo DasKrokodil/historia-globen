@@ -20232,6 +20232,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     // En meny eller dialog som en tidigare kontroll öppnade har fällt ner arket på mobil (#4203): öppna det igen, kortet ska vara uppe här
     if (await page.evaluate(() => document.getElementById('funfact').classList.contains('ff-s-closed'))) await page.evaluate(() => document.getElementById('ff-handle').click());
     const surprise = page.locator('#ff-surprise');
+    // I mobilens halva kort viker knappen när kortet har "Nästa kort" (#5637): dra då upp kortet till helt läge
+    if (!(await surprise.isVisible()) && await page.evaluate(() => document.getElementById('funfact').classList.contains('ff-s-half'))) await page.evaluate(() => document.getElementById('ff-handle').click());
     await surprise.waitFor({ state: 'visible', timeout: T.step });
     const forecast = await surprise.evaluate(async button => {
       const { formatYear } = await import('./js/model.js');
