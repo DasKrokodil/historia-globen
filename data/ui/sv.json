@@ -210,6 +210,7 @@
   "focus.chosenPeriod": "Perioden du valde: {name} {years}",
   "focus.movedBack": "Tillbaka till {year}",
   "focus.originPlace": "Till platsen {name}",
+  "focus.originTheme": "Till ämnet {name}",
   "focus.note.empires": "Gränser ur Cliopatria (forskningsdata om riken). Årtalen visar när kartdata finns och kan skilja sig från rikets historiska årtal. Ett kolonialvälde har samma färg överallt; stjärnan och den kraftiga kanten visar huvudlandet. En mjuk, utsuddad kant betyder att källorna säger att gränsen är osäker. Glesa prickar med streckad kant är inflytande: lydriken och vasaller enligt Cliopatria. Länder som inte finns längre står under Försvunna länder.",
   "focus.note.vanished": "Länder som inte finns längre: när de bildades och upplöstes enligt källorna, och vilka länder de blev. Gränser ur Cliopatria, som kan ha andra årtal.",
   "focus.note.religions": "Visar var religionen var officiell religion eller huvudreligion i en statsbildning, inte religionens ålder eller var alla troende bodde.",
@@ -221,7 +222,7 @@
   "theme.cardLabel": "Om ämnet",
   "theme.events": "Händelser i ämnet ({count})",
   "theme.beforeScale": "(börjar före tidslinjens början)",
-  "theme.huntImpossible": "Ämnet har för få världsdelar kring uppdragets år. Lämna Följ om du vill fortsätta jakten.",
+  "theme.huntImpossible": "Ämnet har för få världsdelar kring uppdragets år. Välj ”Avsluta” om du vill fortsätta jakten.",
   "theme.filters": "Alla händelser i ämnet visas oavsett dina kategorival.",
   "theme.emptyYear": "Inga händelser i ämnet det här året.",
   "theme.emptyYearNext": "Inga händelser i ämnet det här året. Nästa: {next}.",
@@ -241,7 +242,10 @@
   "theme.lines.onlyTheme": "Ämnets linjer syns i full styrka, övriga linjer är dämpade.",
   "theme.lines.everything": "Alla linjer syns i full styrka.",
   "theme.lines.off": "Lagret {layer} är av, så inga linjer syns. Visa ämnets linjer slår på det.",
-  "theme.layersOn": "För att ämnet ska synas har vi tänt: {layers}.",
+  "theme.layersOn": [
+    "Lagret {layers} är påslaget.",
+    "Lagren {layers} är påslagna."
+  ],
   "theme.contents": "Innehåll ({count})",
   "theme.layers.title": "Kartlager",
   "theme.current": "Aktuellt",
@@ -289,7 +293,7 @@
     "{count} händelser inom dagens gräns"
   ],
   "place.filters": "Alla händelser inom gränsen visas oavsett dina kategorival.",
-  "place.exit": "Lämna Följ",
+  "place.exit": "Avsluta",
   "place.about": "Om kartan och källor",
   "place.events": "Händelser på platsen ({count})",
   "place.eventsBefore": "Före {year}",
@@ -298,7 +302,7 @@
   "place.emptyYearNext": "Inga händelser på platsen det här året. Nästa: {next}.",
   "place.unavailable": "Platsen är inte tillgänglig. Välj en annan plats i Sök.",
   "place.loadError": "Platsen kunde inte hämtas. Kontrollera anslutningen och försök igen.",
-  "place.huntImpossible": "Platsen har händelser från för få världsdelar kring uppdragets år. Lämna Följ om du vill fortsätta jakten.",
+  "place.huntImpossible": "Platsen har händelser från för få världsdelar kring uppdragets år. Välj ”Avsluta” om du vill fortsätta jakten.",
   "place.flatMap": "Visa på kartan",
   "place.regionMap": "Visa på kartan",
   "place.flatShown": "Platt karta öppen med {place} i bild.",
@@ -375,7 +379,7 @@
   "global.show": "Visa",
   "global.hideLabel": "Dölj händelserna för hela jorden",
   "global.showLabel": "Visa händelserna för hela jorden ({n})",
-  "place.enterBusy.fokus": "Enter öppnar ingen plats medan du följer något. Välj ”Lämna Följ” först.",
+  "place.enterBusy.fokus": "Enter öppnar ingen plats medan du följer något. Välj ”Avsluta” först.",
   "place.enterBusy.tur": "Enter öppnar ingen plats under en tur. Välj ”Lämna turen” först.",
   "place.enterBusy.lektion": "Enter öppnar ingen plats i lektionsläget. Platser öppnas bara av lektionens steg.",
   "place.enterBusy.intervall": "Enter öppnar ingen plats medan ett tidsintervall visas. Välj ”Tillbaka till ett år” först.",
@@ -519,6 +523,10 @@
   "panel.inside": [
     "{count} händelse pågår {at}",
     "{count} händelser pågår {at}"
+  ],
+  "panel.nowCount": [
+    "{n} händelse pågår",
+    "{n} händelser pågår"
   ],
   "panel.noneAt": "Inget pågår exakt {at}",
   "status.year": "{at}: {count}.",
@@ -1000,6 +1008,7 @@
   "lesson.endAnnounce": "Detta var sista steget i lektionen. Välj ”{done}” eller ”{exit}” för att lämna lektionen.",
   "tour.endAnnounce": "Detta var sista steget i turen.",
   "tour.left": "Turen är slut. Du står kvar på år {year}.",
+  "tour.quit": "Du lämnade turen. Du står kvar på år {year}.",
   "tour.backToYear": "Tillbaka till {year}",
   "lesson.left": "Lektionen är slut. Du står kvar på år {year}.",
   "duk.start": "Visa på duken",
@@ -1389,6 +1398,7 @@
   "teacher.intro": "Ingen inloggning och inga elevkonton behövs, och sidan sparar ingenting om eleverna.",
   "teacher.lessons": "Lektioner",
   "teacher.lessonsText": "Färdiga lektioner. I lektionsläget döljs de flesta menyerna och tiden stannar inom lektionens år.",
+  "teacher.gradeHeading": "Årskurs {grades}",
   "teacher.noLessons": "Lektionerna kunde inte hämtas just nu. Ladda om sidan och försök igen.",
   "teacher.metre.title": "Hur lång är tiden?",
   "teacher.metre.p1": "Tänk dig en tidslinje som är ungefär en meter lång. 1 millimeter är 100 år och 1 centimeter är 1 000 år.",
@@ -1462,7 +1472,7 @@
   "ff.dragHint": "Visa mer",
   "focus.label": "Följer",
   "focus.play": "Spela",
-  "focus.exit": "Lämna Följ",
+  "focus.exit": "Avsluta",
   "focus.more": "Mer",
   "focus.placeMap": "Platsens karta",
   "focus.placeMapBackGlobe": "Tillbaka till globen",
@@ -1667,6 +1677,7 @@
   "tour.trip.confirm": "Du håller på med något annat. Vill du avsluta det och börja resan?",
   "tour.trip.endAndStart": "Avsluta det du gör och börja resan",
   "tour.listen": "Lyssna",
+  "tour.yearNotStory": "Året är inte berättelsens",
   "tour.listenStop": "Stoppa",
   "tour.resume.begin": "Börja resan",
   "tour.resume.restart": "Res från början",
@@ -2043,6 +2054,12 @@
   "prova.sprak.fork.rombring": "Öppen romb: inga texter, men språk talades här",
   "prova.sprak.fork.kvadrat": "Kvadrat: en del som ett nytt språk växte ur",
   "theme.sprak.open": "Se språken",
+  "theme.resor.open": "Se resorna",
+  "theme.resor.title": "Resorna",
+  "theme.resor.leaveLabel": "Lämna resorna och gå tillbaka till ämnet",
+  "theme.resor.playLabel": "Spela resan: {name}",
+  "theme.resor.discovery": "Visa gamla kartan",
+  "theme.resor.discoveryNote": "Kartan sedd från Europa: dimman ligger över det som inte var känt där det år som visas.",
   "prova.myt.title": "Myten och källorna",
   "prova.myt.open": "Öppna Myten och källorna",
   "prova.myt.intro": "Sådant många tror om historien, vad källorna säger och var missuppfattningen kom ifrån.",
@@ -2472,7 +2489,6 @@
   "amne.all": "Alla ämnen",
   "amne.allSub": "Alla händelser, alla ämnen",
   "amne.sheetTitle": "Välj ett ämne",
-  "amne.sheetNote": "Siffran är antalet händelser. Alla har en källa.",
   "amne.count": [
     "{n} händelse",
     "{n} händelser"
@@ -2485,6 +2501,23 @@
   "amne.goNearest": "Gå till närmaste: {year}",
   "amne.themes": "Fler ämnen här",
   "amne.tours": "Turer i ämnet",
+  "amne.urval": "Urval",
+  "amne.antalReligioner": [
+    "{n} religion",
+    "{n} religioner"
+  ],
+  "amne.antalTurer": [
+    "{n} tur",
+    "{n} turer"
+  ],
+  "amne.antalMytologier": [
+    "{n} mytologi",
+    "{n} mytologier"
+  ],
+  "amne.antalAmnen": [
+    "{n} ämne",
+    "{n} ämnen"
+  ],
   "amne.chosen": "Ämne: {name}",
   "detail.sheetName": "Faktarutan",
   "detail.handle.closed": "{name}, litet. {action}, eller använd pil upp och ner.",
@@ -2550,7 +2583,7 @@
   "prova.figurer.stillKort": "Figurerna är illustrationer · mer",
   "amne.clear": "Visa alla ämnen",
   "amne.more": "Turer och ämnen: {name}",
-  "amne.allNote": "Är inget ämne valt visas alla ämnen. Krysset bredvid ämnesknappen tar dig tillbaka hit.",
+  "amne.intro": "Tryck på namnet för att visa ämnet på globen. Tryck på pilen › för turer och fler ämnen. Personer och Kvinnors historia spelas direkt med {spela}.",
   "help.s3t.amnen": "Välj ett krig, ett rike eller en religion under Sök. Ämnen, urval av händelser som hör ihop, finns under Välj ett ämne och i Sök.",
   "help.samtidigt.amnen": "Samtidigt: vad som pågick då",
   "help.samtidigtT.amnen": "Samtidigt i toppraden öppnar en lista med det som hände eller pågick det valda året, världsdel för världsdel. Ett tryck på en rad visar händelsen.",

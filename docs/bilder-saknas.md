@@ -2346,3 +2346,39 @@ Fyra av 26 händelser fick en bild (`akademin-i-gundishapur`, `vikramashila-grun
 | `conti-ser-lampfesten-1420` | Fotot av ett tempel i Vijayanagar (1896) har etiketten "No restrictions", som ska bedömas av en människa. Övriga visar andra platser eller senare personer. |
 | `wien-varnar-for-krampus-1953` | Vykortets upphovsperson är okänd och dateringen uppskattad, så PD-old är inte belagt. Borttagen efter granskning i #5018. |
 | `christkindl-postkontor-1950` | Fotot från 1953 har mallen PD-USGov-USIA, men är taget på uppdrag av en okänd fotograf. Borttagen efter granskning i #5018. Förslag till nästa omgång: `File:Sonderpostamt Christkindl.jpg` (2009, Christoph Waghubinger, CC BY-SA 3.0). |
+| `handvavarnas-loner-faller-1806` | Reliefen på Samuel Listers staty heter "Handloom Weaver" på filsidan, men motivet ser ut som en maskinvävstol. Övriga är nutida foton från andra länder. |
+| `emma-nutt-telefonist-1878` | Porträttet är bara 183 px brett, och bilden av Emma och Stella Nutt saknar källa och upphov och är märkt som omtvistad på Commons. |
+| `benshi-i-japan-1927` | Porträttet av Musei Tokugawa är bara 318 px brett. Ingen annan fri bild hittades. |
+| `vackarna-forsvinner-i-storbritannien` | Fotot av en väckare är från Leeuwarden i Nederländerna 1947 och har etiketten "No restrictions", som ska bedömas av en människa. |
+| `indiens-sista-telegram-2013` | Ingen fri bild av tjänsten hittades. |
+
+## Filosofi och idéhistoria (#5631, 2026-12-31)
+
+Händelser i ämnet som ännu saknar bild. `hatata-1668` och `sor-juana-respuesta-1691` står längre upp; för den senare gav en ny sökning 2026-12-31 bara titelsidan till en annan skrift.
+
+| Händelse (id) | Varför ingen bild |
+|---|---|
+| `daodejing-vaxer-fram` | Filen kunde inte hämtas (429 från Wikimedia 2026-12-31). Kandidat: `File:Guodian-laozi.kopi.png` (märkt Public domain, bamburemsor från Guodian). |
+| `augustinus-skriver-bekannelser` | Filen kunde inte hämtas (429 från Wikimedia 2026-12-31). Kandidat: `File:Confessiones-UBU Hs. 41-f.001r-Tronende Augustinus met een hart doorboort met pijlen.jpg` (Public domain, omkring 1425–1430). |
+| `arendt-totalitarismens-ursprung-1951` | Filen kunde inte hämtas (429 från Wikimedia 2026-12-31). Kandidat: `File:Hannah Arendt auf dem 1. Kulturkritikerkongress, Barbara Niggl Radloff, FM-2019-1-5-9-16 (cropped).jpg` (CC BY-SA 4.0, 1958). |
+| `dogen-namnger-eihei-ji-1246` | Filen kunde inte hämtas (429 från Wikimedia 2026-12-31). Kandidater vars licens inte är kontrollerad: `File:Dogen.jpg` och `File:Eihei-ji Temple, Fukui Prefecture; September 2019 (01).jpg`. |
+| `thomas-av-aquino-summa-1265` | Filen kunde inte hämtas (429 från Wikimedia 2026-12-31). Kandidat vars licens inte är kontrollerad: `File:SummaTheologiae.jpg` (sida ur en tryckt utgåva, Mainz 1471). |
+| `mariategui-sju-essaer-1928` | `File:José Carlos Mariátegui in 1929.jpg` är märkt Public domain, men fotografens (José Malanca) rättigheter går inte att bedöma av filsidan. Används inte. |
+| `ubuntu-i-sydafrikas-grundlag-1994` | `File:St John's church tutu (cropped).jpg` visar en väggmålning från 2020 i Washington. Fotot är fritt, men konstverket kan vara skyddat. Används inte. |
+| `spinoza-bannlyses-i-amsterdam-1656` | Fotot av protokollsboken (`File:Ban of Baruch Spinoza, Amsterdam, 27 July 1656, 6 Av 5416.jpg`) är märkt Public domain, men filens metadata anger en nutida fotograf med upphovsrätt. Borttaget efter granskning. Kandidat som inte kunde hämtas (429 från Wikimedia 2026-12-31): `File:Spinoza.jpg` (Public domain, omkring 1665). |
+| `vivekananda-i-chicago-1893` | `File:Swami Vivekananda 1893 Scanned Image.jpg` är enligt granskningen bara märkt som fri i USA, och fotografens dödsår anges inte. Borttagen efter granskning. |
+| `ghazali-filosofernas-inkoherens` | `File:Munqidh min al-dalal (last page).jpg` är hämtad ur en bok från 1980 och handskriftens ålder och ursprung anges inte. Borttagen efter granskning. |
+| `gangesha-tankens-juvel` | Commons-sökningen gav 429 två gånger 2026-12-31, så ingen kandidat har bedömts. |
+| `nishida-studie-av-det-goda` | Commons-sökningen gav 429 två gånger 2026-12-31, så ingen kandidat har bedömts. |
+| `freire-de-fortrycktas-pedagogik` | Commons-sökningen gav 429 två gånger 2026-12-31, så ingen kandidat har bedömts. |
+| `amo-disputerar-i-wittenberg` | Commons-sökningen gav 429 två gånger 2026-12-31, så ingen kandidat har bedömts. |
+| `im-yunjidangs-skrifter-ges-ut-1796` | Ingen träff vid sökning på Commons 2026-12-31. |
+| `stora-freden-haudenosaunee` | Avbildningar av Hiawathabältet från 1885 och 1909 finns på Commons men är inte bedömda. |
+| `ahmad-baba-om-slaveri` | Ingen egen sökning gjord i #5631. |
+| `negritude-ordet-myntas` | Ingen egen sökning gjord i #5631. |
+
+## Religionernas faktarutor (#5613, 2026-12-31)
+
+| Religion (id) | Varför ingen bild |
+|---|---|
+| `candomble` | Tre fria foton öppnades (Wikimedia Commons). De visar det inre rummet i Casa Branca med en målning, ett altare med heliga föremål i Ilê Axé Ibalecy och deltagare på nära håll i Ilê Axé Opô Afonjá. En fri bild av en terreiro utifrån behövs. |

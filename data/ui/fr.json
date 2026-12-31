@@ -300,7 +300,7 @@
   "focus.eventCount": "Événement {n} sur {total}",
   "focus.prevShort": "‹ Précédent",
   "focus.nextShort": "Suivant ›",
-  "focus.exit": "Quitter Suivre",
+  "focus.exit": "Terminer",
   "focus.more": "Plus",
   "focus.placeMap": "Carte du lieu",
   "focus.placeMapBackGlobe": "Revenir au globe",
@@ -450,6 +450,7 @@
   "focus.chosenPeriod": "La période que vous avez choisie : {name} {years}",
   "focus.movedBack": "Revenir à {year}",
   "focus.originPlace": "Vers le lieu {name}",
+  "focus.originTheme": "Vers le domaine {name}",
   "focus.note.empires": "Frontières tirées de Cliopatria (données de recherche sur les empires). Les années indiquent quand des données cartographiques existent et peuvent différer des années historiques de l’empire. Un empire colonial a la même couleur partout ; l’étoile et le bord épais indiquent la métropole. Un bord doux et flou signifie que les sources jugent la frontière incertaine. Les points clairsemés avec un bord en tirets sont des zones d’influence : États tributaires et vassaux selon Cliopatria. Les pays qui n’existent plus figurent sous Pays disparus.",
   "focus.note.vanished": "Pays qui n’existent plus : quand ils ont été formés et dissous selon les sources, et quels pays ils sont devenus. Frontières tirées de Cliopatria, qui peut avoir d’autres années.",
   "focus.note.religions": "Montre où la religion était la religion officielle ou principale d’un État, et non l’âge de la religion ni l’endroit où vivaient tous les croyants.",
@@ -461,7 +462,7 @@
   "theme.cardLabel": "À propos du domaine",
   "theme.events": "Événements du domaine ({count})",
   "theme.beforeScale": "(commence avant le début de la frise)",
-  "theme.huntImpossible": "Ce domaine compte trop peu de continents autour de l’année de la mission. Choisis « Quitter Suivre » si tu veux continuer la chasse.",
+  "theme.huntImpossible": "Ce domaine compte trop peu de continents autour de l’année de la mission. Choisis « Terminer » si tu veux continuer la chasse.",
   "theme.filters": "Tous les événements du domaine sont affichés, quelles que soient les catégories choisies.",
   "theme.emptyYear": "Il n’y a aucun événement du domaine cette année.",
   "theme.emptyYearNext": "Il n’y a aucun événement du domaine cette année. Événement suivant : {next}.",
@@ -481,7 +482,10 @@
   "theme.lines.onlyTheme": "Les lignes du domaine sont affichées en pleine intensité, les autres lignes sont atténuées.",
   "theme.lines.everything": "Toutes les lignes sont affichées en pleine intensité.",
   "theme.lines.off": "Le calque {layer} est désactivé, aucune ligne n’est donc visible. « Afficher les lignes du domaine » l’active.",
-  "theme.layersOn": "Pour que le domaine soit visible, nous avons activé : {layers}.",
+  "theme.layersOn": [
+    "Le calque {layers} est activé.",
+    "Ces calques sont activés : {layers}."
+  ],
   "theme.contents": "Contenu ({count})",
   "theme.layers.title": "Calques de la carte",
   "theme.current": "En cours",
@@ -529,7 +533,7 @@
     "{count} événements dans la frontière actuelle"
   ],
   "place.filters": "Tous les événements à l’intérieur de la frontière sont affichés, quelles que soient les catégories choisies.",
-  "place.exit": "Quitter Suivre",
+  "place.exit": "Terminer",
   "place.about": "À propos de la carte et des sources",
   "place.events": "Événements dans le lieu ({count})",
   "place.eventsBefore": "Avant {year}",
@@ -538,7 +542,7 @@
   "place.emptyYearNext": "Aucun événement dans le lieu cette année. Suivant : {next}.",
   "place.unavailable": "Le lieu n’est pas disponible. Choisissez un autre lieu dans « Chercher ».",
   "place.loadError": "Le lieu n’a pas pu être chargé. Vérifiez votre connexion et réessayez.",
-  "place.huntImpossible": "Le lieu compte des événements de trop peu de continents autour de l’année de la mission. Pour continuer la chasse, choisissez « Quitter Suivre ».",
+  "place.huntImpossible": "Le lieu compte des événements de trop peu de continents autour de l’année de la mission. Pour continuer la chasse, choisissez « Terminer ».",
   "place.flatMap": "Voir sur la carte",
   "place.regionMap": "Voir sur la carte",
   "place.flatShown": "Carte plane ouverte avec {place} à l’écran.",
@@ -615,7 +619,7 @@
   "global.show": "Afficher",
   "global.hideLabel": "Masquer les événements de la Terre entière",
   "global.showLabel": "Afficher les événements de la Terre entière ({n})",
-  "place.enterBusy.fokus": "La touche Entrée n’ouvre pas de lieu pendant que vous suivez quelque chose. Choisissez d’abord « Quitter Suivre ».",
+  "place.enterBusy.fokus": "La touche Entrée n’ouvre pas de lieu pendant que vous suivez quelque chose. Choisissez d’abord « Terminer ».",
   "place.enterBusy.tur": "La touche Entrée n’ouvre pas de lieu pendant une visite. Choisissez d’abord « Quitter la visite ».",
   "place.enterBusy.lektion": "La touche Entrée n’ouvre pas de lieu en mode leçon. Les lieux ne s’ouvrent que par les étapes de la leçon.",
   "place.enterBusy.intervall": "La touche Entrée n’ouvre pas de lieu pendant qu’un intervalle de temps est affiché. Choisissez d’abord « Revenir à une seule année ».",
@@ -750,6 +754,10 @@
   "panel.inside": [
     "{count} événement en cours {at}",
     "{count} événements en cours {at}"
+  ],
+  "panel.nowCount": [
+    "{n} événement en cours",
+    "{n} événements en cours"
   ],
   "panel.noneAt": "Rien en cours exactement {at}",
   "status.year": "{at} : {count}.",
@@ -1235,6 +1243,7 @@
   "lesson.endAnnounce": "C’était la dernière étape de la leçon. Pour quitter la leçon : « {done} » ou « {exit} ».",
   "tour.endAnnounce": "C’était la dernière étape de la visite.",
   "tour.left": "La visite est terminée. Vous restez à l’année {year}.",
+  "tour.quit": "Vous avez quitté la visite. Vous restez à l’année {year}.",
   "tour.backToYear": "Revenir à {year}",
   "lesson.left": "La leçon est terminée. Vous restez à l’année {year}.",
   "duk.start": "Afficher sur le grand écran",
@@ -1537,6 +1546,7 @@
   "teacher.intro": "Aucune connexion ni aucun compte d’élève n’est nécessaire, et le site ne conserve rien sur les élèves.",
   "teacher.lessons": "Leçons",
   "teacher.lessonsText": "Des leçons toutes prêtes. En mode leçon, la plupart des menus sont masqués et le temps reste dans les années de la leçon.",
+  "teacher.gradeHeading": "{grades}",
   "teacher.noLessons": "Les leçons n’ont pas pu être chargées pour le moment. Rechargez la page et réessayez.",
   "teacher.metre.title": "Quelle est la longueur du temps ?",
   "teacher.metre.p1": "Imagine une frise chronologique d’environ un mètre de long. 1 millimètre représente 100 ans et 1 centimètre représente 1 000 ans.",
@@ -1791,6 +1801,7 @@
   "tour.trip.confirm": "Tu es en train de faire autre chose. Veux-tu l'arrêter et commencer le voyage ?",
   "tour.trip.endAndStart": "Arrêter ce que tu fais et commencer le voyage",
   "tour.listen": "Écouter",
+  "tour.yearNotStory": "Pas l’année du récit",
   "tour.listenStop": "Arrêter",
   "tour.resume.begin": "Commencer le voyage",
   "tour.resume.restart": "Voyager depuis le début",
@@ -2167,6 +2178,12 @@
   "prova.sprak.fork.rombring": "Losange ouvert : pas de textes, mais des langues se parlaient ici",
   "prova.sprak.fork.kvadrat": "Carré : une partie dont est née une nouvelle langue",
   "theme.sprak.open": "Voir les langues",
+  "theme.resor.open": "Voir les voyages",
+  "theme.resor.title": "Les voyages",
+  "theme.resor.leaveLabel": "Quitter les voyages et revenir au domaine",
+  "theme.resor.playLabel": "Lire le voyage : {name}",
+  "theme.resor.discovery": "Afficher la carte ancienne",
+  "theme.resor.discoveryNote": "La carte vue d’Europe : le brouillard couvre ce qui n’y était pas connu l’année affichée.",
   "prova.myt.title": "Le mythe et les sources",
   "prova.myt.open": "Ouvrir Le mythe et les sources",
   "prova.myt.intro": "Ce que beaucoup croient à propos de l’histoire, ce que disent les sources et d’où vient l’idée fausse.",
@@ -2596,7 +2613,6 @@
   "amne.all": "Tous les domaines",
   "amne.allSub": "Tous les événements, tous les domaines",
   "amne.sheetTitle": "Choisir un domaine",
-  "amne.sheetNote": "Le nombre est celui des événements. Chacun a une source.",
   "amne.count": [
     "{n} événement",
     "{n} événements"
@@ -2609,6 +2625,23 @@
   "amne.goNearest": "Aller au plus proche : {year}",
   "amne.themes": "Autres domaines ici",
   "amne.tours": "Visites du domaine",
+  "amne.urval": "Sélections",
+  "amne.antalReligioner": [
+    "{n} religion",
+    "{n} religions"
+  ],
+  "amne.antalTurer": [
+    "{n} visite",
+    "{n} visites"
+  ],
+  "amne.antalMytologier": [
+    "{n} mythologie",
+    "{n} mythologies"
+  ],
+  "amne.antalAmnen": [
+    "{n} domaine",
+    "{n} domaines"
+  ],
   "amne.chosen": "Domaine : {name}",
   "detail.sheetName": "Fiche",
   "detail.handle.closed": "{name}, réduite. {action}, ou utilisez les flèches haut et bas.",
@@ -2674,7 +2707,7 @@
   "prova.figurer.stillKort": "Les figures sont des illustrations · plus",
   "amne.clear": "Afficher tous les domaines",
   "amne.more": "Visites et domaines : {name}",
-  "amne.allNote": "Si aucun domaine n’est choisi, tous les domaines sont affichés. La croix à côté du bouton du domaine vous ramène ici.",
+  "amne.intro": "Touchez le nom pour afficher le domaine sur le globe. Touchez la flèche › pour les visites et d’autres domaines. Personnages et Histoire des femmes démarrent directement avec {spela}.",
   "help.s3t.amnen": "Choisissez une guerre, un empire ou une religion sous Chercher. Les domaines, des sélections d’événements liés, se trouvent sous Choisir un domaine et sous Chercher.",
   "help.samtidigt.amnen": "Au même moment : ce qui était en cours",
   "help.samtidigtT.amnen": "Au même moment, dans la barre du haut, ouvre une liste de ce qui s’est passé ou était en cours l’année choisie, continent par continent. Toucher une ligne affiche l’événement.",
@@ -2685,8 +2718,8 @@
   "medal.hide": "Fermer les médailles",
   "amne.religions": "Religions",
   "amne.mythologies": "Mythologies",
-  "amne.religionPlay": "Lire",
-  "amne.religionPlayName": "Lire {name}",
+  "amne.religionPlay": "Lancer",
+  "amne.religionPlayName": "Lancer {name}",
   "amne.religionRead": "Découvrir",
   "amne.religionReadName": "En savoir plus sur {name}",
   "amne.religionsMore": "Autres religions",

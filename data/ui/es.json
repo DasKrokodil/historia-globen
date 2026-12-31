@@ -300,7 +300,7 @@
   "focus.eventCount": "Acontecimiento {n} de {total}",
   "focus.prevShort": "‹ Anterior",
   "focus.nextShort": "Siguiente ›",
-  "focus.exit": "Salir de Seguir",
+  "focus.exit": "Terminar",
   "focus.more": "Más",
   "focus.placeMap": "Mapa del lugar",
   "focus.placeMapBackGlobe": "Volver al globo",
@@ -450,6 +450,7 @@
   "focus.chosenPeriod": "El período que eligió: {name} {years}",
   "focus.movedBack": "Volver a {year}",
   "focus.originPlace": "Al lugar {name}",
+  "focus.originTheme": "Al ámbito {name}",
   "focus.note.empires": "Fronteras de Cliopatria (datos de investigación sobre imperios). Los años muestran cuándo hay datos del mapa y pueden diferir de los años históricos del imperio. Un imperio colonial tiene el mismo color en todas partes; la estrella y el borde grueso muestran la metrópoli. Un borde suave y difuminado significa que las fuentes dicen que la frontera es incierta. Los puntos dispersos con borde discontinuo son influencia: estados tributarios y vasallos según Cliopatria. Los países que ya no existen aparecen en Países desaparecidos.",
   "focus.note.vanished": "Países que ya no existen: cuándo se formaron y se disolvieron según las fuentes, y en qué países se convirtieron. Fronteras de Cliopatria, que puede tener otros años.",
   "focus.note.religions": "Muestra dónde la religión era la religión oficial o principal de un Estado, no la antigüedad de la religión ni dónde vivían todos los creyentes.",
@@ -461,7 +462,7 @@
   "theme.cardLabel": "Sobre el ámbito",
   "theme.events": "Acontecimientos del ámbito ({count})",
   "theme.beforeScale": "(empieza antes del inicio de la línea de tiempo)",
-  "theme.huntImpossible": "Este ámbito tiene muy pocos continentes en torno al año de la misión. Para continuar la caza, elige «Salir de Seguir».",
+  "theme.huntImpossible": "Este ámbito tiene muy pocos continentes en torno al año de la misión. Para continuar la caza, elige «Terminar».",
   "theme.filters": "Se muestran todos los acontecimientos del ámbito independientemente de las categorías elegidas.",
   "theme.emptyYear": "No hay acontecimientos del ámbito este año.",
   "theme.emptyYearNext": "No hay acontecimientos del ámbito este año. Siguiente acontecimiento: {next}.",
@@ -481,7 +482,10 @@
   "theme.lines.onlyTheme": "Las líneas del ámbito se muestran con toda su intensidad; las demás líneas aparecen atenuadas.",
   "theme.lines.everything": "Todas las líneas se muestran con toda su intensidad.",
   "theme.lines.off": "La capa {layer} está desactivada, así que no se ve ninguna línea. «Mostrar las líneas del ámbito» la activa.",
-  "theme.layersOn": "Para que se vea el ámbito, hemos activado: {layers}.",
+  "theme.layersOn": [
+    "La capa {layers} está activada.",
+    "Estas capas están activadas: {layers}."
+  ],
   "theme.contents": "Contenido ({count})",
   "theme.layers.title": "Capas del mapa",
   "theme.current": "Actual",
@@ -529,7 +533,7 @@
     "{count} acontecimientos dentro de la frontera actual"
   ],
   "place.filters": "Se muestran todos los acontecimientos dentro de la frontera, sin importar las categorías que haya elegido.",
-  "place.exit": "Salir de Seguir",
+  "place.exit": "Terminar",
   "place.about": "Sobre el mapa y las fuentes",
   "place.events": "Acontecimientos en el lugar ({count})",
   "place.eventsBefore": "Antes de {year}",
@@ -538,7 +542,7 @@
   "place.emptyYearNext": "Este año no hay acontecimientos en el lugar. Siguiente: {next}.",
   "place.unavailable": "El lugar no está disponible. Elija otro lugar en «Buscar».",
   "place.loadError": "No se pudo cargar el lugar. Compruebe su conexión e inténtelo de nuevo.",
-  "place.huntImpossible": "El lugar tiene acontecimientos de muy pocos continentes en torno al año de la misión. Para continuar la caza, elige «Salir de Seguir».",
+  "place.huntImpossible": "El lugar tiene acontecimientos de muy pocos continentes en torno al año de la misión. Para continuar la caza, elige «Terminar».",
   "place.flatMap": "Ver en el mapa",
   "place.regionMap": "Ver en el mapa",
   "place.flatShown": "Mapa plano abierto con {place} a la vista.",
@@ -615,7 +619,7 @@
   "global.show": "Mostrar",
   "global.hideLabel": "Ocultar los acontecimientos de toda la Tierra",
   "global.showLabel": "Mostrar los acontecimientos de toda la Tierra ({n})",
-  "place.enterBusy.fokus": "Intro no abre un lugar mientras usted sigue algo. Elija primero «Salir de Seguir».",
+  "place.enterBusy.fokus": "Intro no abre un lugar mientras usted sigue algo. Elija primero «Terminar».",
   "place.enterBusy.tur": "Intro no abre un lugar durante un recorrido. Elija primero «Salir del recorrido».",
   "place.enterBusy.lektion": "Intro no abre un lugar en el modo lección. Los lugares solo se abren con los pasos de la lección.",
   "place.enterBusy.intervall": "Intro no abre un lugar mientras se muestra un intervalo de tiempo. Elija primero «Volver a un solo año».",
@@ -750,6 +754,10 @@
   "panel.inside": [
     "{count} acontecimiento en curso {at}",
     "{count} acontecimientos en curso {at}"
+  ],
+  "panel.nowCount": [
+    "{n} acontecimiento en curso",
+    "{n} acontecimientos en curso"
   ],
   "panel.noneAt": "Nada en curso exactamente {at}",
   "status.year": "{at}: {count}.",
@@ -1235,6 +1243,7 @@
   "lesson.endAnnounce": "Este fue el último paso de la lección. Para salir de la lección: «{done}» o «{exit}».",
   "tour.endAnnounce": "Este fue el último paso del recorrido.",
   "tour.left": "El recorrido ha terminado. Se queda en el año {year}.",
+  "tour.quit": "Ha salido del recorrido. Se queda en el año {year}.",
   "tour.backToYear": "Volver a {year}",
   "lesson.left": "La lección ha terminado. Se queda en el año {year}.",
   "duk.start": "Mostrar en la pantalla grande",
@@ -1537,6 +1546,7 @@
   "teacher.intro": "No hace falta iniciar sesión ni crear cuentas para el alumnado, y el sitio no guarda nada sobre los alumnos.",
   "teacher.lessons": "Lecciones",
   "teacher.lessonsText": "Lecciones ya preparadas. En el modo lección se ocultan la mayoría de los menús y el tiempo se mantiene dentro de los años de la lección.",
+  "teacher.gradeHeading": "{grades}",
   "teacher.noLessons": "No se pudieron cargar las lecciones en este momento. Vuelva a cargar la página e inténtelo de nuevo.",
   "teacher.metre.title": "¿Cuánto dura el tiempo?",
   "teacher.metre.p1": "Imagina una línea del tiempo de más o menos un metro de largo. 1 milímetro son 100 años y 1 centímetro son 1000 años.",
@@ -1791,6 +1801,7 @@
   "tour.trip.confirm": "Estás en medio de otra cosa. ¿Quieres terminarla y empezar el viaje?",
   "tour.trip.endAndStart": "Terminar lo que haces y empezar el viaje",
   "tour.listen": "Escuchar",
+  "tour.yearNotStory": "No es el año del relato",
   "tour.listenStop": "Parar",
   "tour.resume.begin": "Empezar el viaje",
   "tour.resume.restart": "Viajar desde el principio",
@@ -2167,6 +2178,12 @@
   "prova.sprak.fork.rombring": "Rombo abierto: sin textos, pero aquí se hablaban lenguas",
   "prova.sprak.fork.kvadrat": "Cuadrado: una parte de la que surgió una lengua nueva",
   "theme.sprak.open": "Ver las lenguas",
+  "theme.resor.open": "Ver los viajes",
+  "theme.resor.title": "Los viajes",
+  "theme.resor.leaveLabel": "Salir de los viajes y volver al ámbito",
+  "theme.resor.playLabel": "Reproducir el viaje: {name}",
+  "theme.resor.discovery": "Mostrar el mapa antiguo",
+  "theme.resor.discoveryNote": "El mapa visto desde Europa: la niebla cubre lo que allí no se conocía en el año mostrado.",
   "prova.myt.title": "El mito y las fuentes",
   "prova.myt.open": "Abrir El mito y las fuentes",
   "prova.myt.intro": "Lo que mucha gente cree sobre la historia, lo que dicen las fuentes y de dónde viene la idea errónea.",
@@ -2596,7 +2613,6 @@
   "amne.all": "Todos los ámbitos",
   "amne.allSub": "Todos los acontecimientos, todos los ámbitos",
   "amne.sheetTitle": "Elegir un ámbito",
-  "amne.sheetNote": "La cifra es el número de acontecimientos. Todos tienen una fuente.",
   "amne.count": [
     "{n} acontecimiento",
     "{n} acontecimientos"
@@ -2609,6 +2625,23 @@
   "amne.goNearest": "Ir al más cercano: {year}",
   "amne.themes": "Más ámbitos aquí",
   "amne.tours": "Recorridos del ámbito",
+  "amne.urval": "Selecciones",
+  "amne.antalReligioner": [
+    "{n} religión",
+    "{n} religiones"
+  ],
+  "amne.antalTurer": [
+    "{n} recorrido",
+    "{n} recorridos"
+  ],
+  "amne.antalMytologier": [
+    "{n} mitología",
+    "{n} mitologías"
+  ],
+  "amne.antalAmnen": [
+    "{n} ámbito",
+    "{n} ámbitos"
+  ],
   "amne.chosen": "Ámbito: {name}",
   "detail.sheetName": "Ficha",
   "detail.handle.closed": "{name}, reducida. {action}, o use las flechas arriba y abajo.",
@@ -2674,7 +2707,7 @@
   "prova.figurer.stillKort": "Las figuras son ilustraciones · más",
   "amne.clear": "Mostrar todos los ámbitos",
   "amne.more": "Recorridos y ámbitos: {name}",
-  "amne.allNote": "Si no se elige ningún ámbito, se muestran todos. La cruz junto al botón del ámbito le devuelve aquí.",
+  "amne.intro": "Pulse el nombre para ver el ámbito en el globo. La flecha › abre recorridos y más ámbitos. Personas e Historia de las mujeres empiezan directamente con {spela}.",
   "help.s3t.amnen": "Elija una guerra, un imperio o una religión en Buscar. Los ámbitos, selecciones de acontecimientos relacionados, están en Elegir un ámbito y en Buscar.",
   "help.samtidigt.amnen": "Al mismo tiempo: lo que estaba en curso",
   "help.samtidigtT.amnen": "Al mismo tiempo, en la barra superior, abre una lista con lo que ocurrió o estaba en curso en el año elegido, continente por continente. Al tocar una fila se muestra el acontecimiento.",

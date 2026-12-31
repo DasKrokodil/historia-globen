@@ -1,7 +1,7 @@
 // Quizet (#65): reglerna i js/quiz-rules.js. Kör: node --test 'tests/*.test.mjs'
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { quizPool, closePairs, MIN_GAP, MAX_SPAN, MIN_PRECISION, HARD_POOL, gapBetween, distance, isSafelyWrong, makeQuestion, nextQuestion, quizFunfacts, shuffle, hardness, pickWrong, wrongAnswers } from '../js/quiz-rules.js';
 
 const json = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -363,14 +363,27 @@ test('en händelse i exclude blir varken fråga, rätt svar eller felsvar', () =
   assert.equal(timeQuestion({ kind: 'first', events: ['a', 'helig'] }, pool.byId, visible), null);
 });
 
-test('soldansen är undantagen, och ingen annan händelse', () => {
+test('soldansen och sotarpojken är undantagna, och ingen annan händelse', () => {
   const { exclude, questions } = json('data/quiz.json');
-  assert.deepEqual(exclude, ['soldansen-forbjuds-1883']); // fler kräver ett nytt beslut
+  assert.deepEqual(exclude, ['soldansen-forbjuds-1883', 'sotarpojken-george-brewster-1875']); // #4981 och #5628; fler kräver ett nytt beslut
   const data = json('data/events.json'), events = Array.isArray(data) ? data : data.events, byId = Object.fromEntries(events.map(e => [e.id, e]));
-  assert.ok(byId[exclude[0]], 'händelsen finns');
-  assert.ok(!questions.some(q => q.events.includes(exclude[0])));
+  for (const id of exclude) {
+    assert.ok(byId[id], `${id} finns`);
+    assert.ok(!questions.some(q => q.events.includes(id)), `${id} är ingen fråga`);
+  }
   const facts = json('data/funfacts.json'), funfacts = Array.isArray(facts) ? facts : facts.funfacts, pool = quizPool({ events, byId }, exclude);
   const kan = (d, id) => quizFunfacts(funfacts, d.byId, visible).some(f => { const [a, b] = closePairs(f, d.byId, visible)[0]; return wrongAnswers(d.events, a, b, f, visible).some(e => e.id === id); });
   assert.ok(kan({ events, byId }, exclude[0]), 'utan fältet kan den bli felsvar');
-  assert.ok(!kan(pool, exclude[0]), 'med fältet kan den inte det');
+  for (const id of exclude) assert.ok(!kan(pool, id), `med fältet kan ${id} inte det`);
+});
+
+// DasKrokodils beslut 2026-12-31 (#5628): sotarpojkens död hålls även utanför lektioner för yngre elever och uppdragen
+test('sotarpojken finns inte i lektioner för F–3 och 4–6 eller i uppdragen', () => {
+  const id = 'sotarpojken-george-brewster-1875';
+  const turer = ['data/turer', 'data/turer/jordens'].flatMap(dir => readdirSync(new URL(`../${dir}/`, import.meta.url))
+    .filter(f => f.endsWith('.json')).map(f => json(`${dir}/${f}`)));
+  const yngre = turer.filter(t => ['F-3', '4-6'].includes(t.lesson?.grades));
+  assert.ok(yngre.length, 'det finns lektioner för yngre');
+  for (const t of yngre) assert.ok(!JSON.stringify(t).includes(id), `${t.id} använder händelsen`);
+  assert.ok(!JSON.stringify(json('data/uppdrag.json')).includes(id));
 });

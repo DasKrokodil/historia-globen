@@ -300,7 +300,7 @@
   "focus.eventCount": "Event {n} of {total}",
   "focus.prevShort": "‹ Previous",
   "focus.nextShort": "Next ›",
-  "focus.exit": "Leave Follow",
+  "focus.exit": "End",
   "focus.more": "More",
   "focus.placeMap": "Place map",
   "focus.placeMapBackGlobe": "Back to the globe",
@@ -450,6 +450,7 @@
   "focus.chosenPeriod": "The period you chose: {name} {years}",
   "focus.movedBack": "Back to {year}",
   "focus.originPlace": "To the place {name}",
+  "focus.originTheme": "To the subject {name}",
   "focus.note.empires": "Borders from Cliopatria (research data on empires). The years show when map data exists and can differ from the empire's historical years. A colonial empire has the same colour everywhere; the star and the heavy border show the home country. A soft, blurred edge means that the sources say the boundary is uncertain. Sparse dots with a dashed border are influence: tributaries and vassals according to Cliopatria. Countries that no longer exist are listed under Vanished countries.",
   "focus.note.vanished": "Countries that no longer exist: when they were formed and dissolved according to the sources, and which countries they became. Borders from Cliopatria, which can have other years.",
   "focus.note.religions": "Shows where the religion was the official or main religion of a state, not the age of the religion or where all believers lived.",
@@ -461,7 +462,7 @@
   "theme.cardLabel": "About the subject",
   "theme.events": "Events in the subject ({count})",
   "theme.beforeScale": "(begins before the start of the timeline)",
-  "theme.huntImpossible": "This subject has too few continents around the year of this hunt. Choose Leave Follow if you want to carry on with the hunt.",
+  "theme.huntImpossible": "This subject has too few continents around the year of this hunt. Choose “End” if you want to carry on with the hunt.",
   "theme.filters": "All events in the subject are shown regardless of your category choices.",
   "theme.emptyYear": "There are no events in the subject this year.",
   "theme.emptyYearNext": "There are no events in the subject this year. Next: {next}.",
@@ -481,7 +482,10 @@
   "theme.lines.onlyTheme": "The subject’s lines are shown at full strength; other lines are dimmed.",
   "theme.lines.everything": "All lines are shown at full strength.",
   "theme.lines.off": "The layer {layer} is off, so no lines are shown. Show the subject’s lines turns it on.",
-  "theme.layersOn": "To show the subject, we turned on: {layers}.",
+  "theme.layersOn": [
+    "The {layers} layer is on.",
+    "These layers are on: {layers}."
+  ],
   "theme.contents": "Contents ({count})",
   "theme.layers.title": "Map layers",
   "theme.current": "Current",
@@ -529,7 +533,7 @@
     "{count} events within today’s border"
   ],
   "place.filters": "All events within the border are shown regardless of your category choices.",
-  "place.exit": "Leave Follow",
+  "place.exit": "End",
   "place.about": "About the map and sources",
   "place.events": "Events in the place ({count})",
   "place.eventsBefore": "Before {year}",
@@ -538,7 +542,7 @@
   "place.emptyYearNext": "No events in the place this year. Next: {next}.",
   "place.unavailable": "The place is not available. Choose another place in Search.",
   "place.loadError": "The place could not be loaded. Check your connection and try again.",
-  "place.huntImpossible": "The place has events from too few continents around the year of this hunt. To continue the hunt, choose Leave Follow.",
+  "place.huntImpossible": "The place has events from too few continents around the year of this hunt. To continue the hunt, choose “End”.",
   "place.flatMap": "Show on map",
   "place.regionMap": "Show on map",
   "place.flatShown": "Flat map open with {place} in view.",
@@ -615,7 +619,7 @@
   "global.show": "Show",
   "global.hideLabel": "Hide the events for the whole Earth",
   "global.showLabel": "Show the events for the whole Earth ({n})",
-  "place.enterBusy.fokus": "Enter does not open a place while you are following something. Choose “Leave Follow” first.",
+  "place.enterBusy.fokus": "Enter does not open a place while you are following something. Choose “End” first.",
   "place.enterBusy.tur": "Enter does not open a place during a tour. Choose “Leave the tour” first.",
   "place.enterBusy.lektion": "Enter does not open a place in lesson mode. Places open only through the lesson’s steps.",
   "place.enterBusy.intervall": "Enter does not open a place while a time range is shown. Choose “Back to a single year” first.",
@@ -750,6 +754,10 @@
   "panel.inside": [
     "{count} event ongoing {at}",
     "{count} events ongoing {at}"
+  ],
+  "panel.nowCount": [
+    "{n} event ongoing",
+    "{n} events ongoing"
   ],
   "panel.noneAt": "Nothing ongoing exactly {at}",
   "status.year": "{at}: {count}.",
@@ -1235,6 +1243,7 @@
   "lesson.endAnnounce": "This was the last step of the lesson. To leave the lesson: “{done}” or “{exit}”.",
   "tour.endAnnounce": "This was the last step of the tour.",
   "tour.left": "The tour is over. You are staying at the year {year}.",
+  "tour.quit": "You left the tour. You are staying at the year {year}.",
   "tour.backToYear": "Back to {year}",
   "lesson.left": "The lesson is over. You are staying at the year {year}.",
   "duk.start": "Show on the big screen",
@@ -1537,6 +1546,7 @@
   "teacher.intro": "No login and no student accounts are needed, and the site stores nothing about students.",
   "teacher.lessons": "Lessons",
   "teacher.lessonsText": "Ready-made lessons. In lesson mode most menus are hidden and time stays within the lesson’s years.",
+  "teacher.gradeHeading": "{grades}",
   "teacher.noLessons": "The lessons could not be loaded just now. Reload the page and try again.",
   "teacher.metre.title": "How long is time?",
   "teacher.metre.p1": "Imagine a timeline about one metre long. 1 millimetre is 100 years and 1 centimetre is 1,000 years.",
@@ -1791,6 +1801,7 @@
   "tour.trip.confirm": "You are in the middle of something else. Do you want to end it and start the journey?",
   "tour.trip.endAndStart": "End what you are doing and start the journey",
   "tour.listen": "Listen",
+  "tour.yearNotStory": "Not the year of the story",
   "tour.listenStop": "Stop",
   "tour.resume.begin": "Begin the journey",
   "tour.resume.restart": "Start from the beginning",
@@ -2167,6 +2178,12 @@
   "prova.sprak.fork.rombring": "Open diamond: no texts, but languages were spoken here",
   "prova.sprak.fork.kvadrat": "Square: a part a new language grew out of",
   "theme.sprak.open": "See the languages",
+  "theme.resor.open": "See the journeys",
+  "theme.resor.title": "The journeys",
+  "theme.resor.leaveLabel": "Leave the journeys and return to the subject",
+  "theme.resor.playLabel": "Play the journey: {name}",
+  "theme.resor.discovery": "Show the old map",
+  "theme.resor.discoveryNote": "The map as seen from Europe: fog covers what was not known there in the year shown.",
   "prova.myt.title": "Myth and sources",
   "prova.myt.open": "Open Myth and sources",
   "prova.myt.intro": "Things many people believe about history, what the sources say and where the misconception came from.",
@@ -2596,7 +2613,6 @@
   "amne.all": "All subjects",
   "amne.allSub": "All events, all subjects",
   "amne.sheetTitle": "Choose a subject",
-  "amne.sheetNote": "The number is how many events there are. Every one has a source.",
   "amne.count": [
     "{n} event",
     "{n} events"
@@ -2609,6 +2625,23 @@
   "amne.goNearest": "Go to the nearest event: {year}",
   "amne.themes": "More subjects here",
   "amne.tours": "Tours in the subject",
+  "amne.urval": "Selections",
+  "amne.antalReligioner": [
+    "{n} religion",
+    "{n} religions"
+  ],
+  "amne.antalTurer": [
+    "{n} tour",
+    "{n} tours"
+  ],
+  "amne.antalMytologier": [
+    "{n} mythology",
+    "{n} mythologies"
+  ],
+  "amne.antalAmnen": [
+    "{n} subject",
+    "{n} subjects"
+  ],
   "amne.chosen": "Subject: {name}",
   "detail.sheetName": "Fact box",
   "detail.handle.closed": "{name}, collapsed. {action}, or use the up and down arrows.",
@@ -2674,7 +2707,7 @@
   "prova.figurer.stillKort": "The figures are illustrations · more",
   "amne.clear": "Show all subjects",
   "amne.more": "Tours and subjects: {name}",
-  "amne.allNote": "When no subject is chosen, all subjects are shown. The cross next to the subject button takes you back here.",
+  "amne.intro": "Tap a name to show that subject on the globe. Tap the arrow › for tours and more subjects. People and Women’s history play straight away with {spela}.",
   "help.s3t.amnen": "Choose a war, an empire or a religion under Search. Subjects, selections of events that belong together, are under Choose a subject and in Search.",
   "help.samtidigt.amnen": "Meanwhile: what was going on then",
   "help.samtidigtT.amnen": "Meanwhile in the top bar opens a list of what happened or was going on in the chosen year, continent by continent. Tapping a row shows the event.",

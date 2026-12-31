@@ -13,6 +13,7 @@ import { tourProblems, playedTour, LOW_WINDOW } from '../tour-format.js';
 import { isProva } from '../prova.js';
 import { teacherLink, gradeText } from './print-sheet.js';
 import { ui } from '../i18n.js';
+import { mytTurer } from '../amnen.js';
 
 // Ett år som slutar med punkt ("2600 f.Kr.") före meningens punkt ger annars "f.Kr.." (#1862, som panel.js); tre punkter rörs inte
 const oneStop = text => String(text).replace(/(?<!\.)\.\.(?!\.)/g, '.');
@@ -488,6 +489,7 @@ export class TourPlayer {
 
     const n = this.tour.steps.length;
     this.progress.textContent = fill(t(this.labels.step), { current: this.index + 1, total: n });
+    this.showYearNote();
     this.drawMeter(n);
     this.title.textContent = t(step.title);
     this.title.hidden = !step.title;
@@ -541,6 +543,16 @@ export class TourPlayer {
       if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
     });
+  }
+
+  /** Myturer (#5637): raden vid stegräknaren säger att året inte är berättelsens. Vilka turer det är står i data/amnen.json. */
+  showYearNote() {
+    const note = this.card.querySelector('#tour-yearnote');
+    const set = () => { note.hidden = !this.myths?.has(this.tour?.id); };
+    set();
+    this.mythsLoading ??= fetch('data/amnen.json').then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then(doc => { this.myths = mytTurer(doc); set(); this.updateMore(); })
+      .catch(e => { this.mythsLoading = null; console.warn('Turkortet: data/amnen.json kunde inte hämtas', e); });
   }
 
   /** Sparar var i resan barnet är (steg och klara uppgifter). done: slutkortet, då är resan klar och sista steget sparas. */
@@ -1197,13 +1209,15 @@ export class TourPlayer {
     // Tillbaka till {året du stod på} (#4208, ID-06): turen och lektionen lämnar året där de slutade, och länken sätter tillbaka det
     const year = formatYear(Math.round(app.timeline.year));
     const was = before && Math.round(before.year) !== Math.round(app.timeline.year) ? Math.round(before.year) : null;
+    // Lämnad tur säger det; har slutkortet stängts (done) är turen slut (#5637)
+    const leftKey = wasLesson ? 'lesson.left' : done ? 'tour.left' : 'tour.quit';
     if (!takenBy && app.linkNotice && (was != null || (!wasLesson && !done))) {
       const returnTo = was == null ? null : {
         label: ui('tour.backToYear', { year: formatYear(was) }),
         run: () => { app.timeline.pause(); app.timeline.year = was; app.refresh?.(); app.address?.flush?.(); },
       };
       const again = !wasLesson && !done ? { label: ui('tour.restart'), run: () => this.start(tourId, back) } : null;
-      app.linkNotice.showText(oneStop(ui(wasLesson ? 'lesson.left' : 'tour.left', { year })), { ms: 20000, ...(again ? { action: again } : {}), ...(returnTo ? { back: returnTo } : {}) });
+      app.linkNotice.showText(oneStop(ui(leftKey, { year })), { ms: 20000, ...(again ? { action: again } : {}), ...(returnTo ? { back: returnTo } : {}) });
     }
     this.opener = null;
   }

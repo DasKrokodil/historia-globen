@@ -387,6 +387,21 @@
       "source": null
     },
     {
+      "eventId": "al-farabi-den-dygdiga-staden-943",
+      "eventTitle": "al-Farabi avslutar boken om den dygdiga staden",
+      "file": "images/events/al-farabi-den-dygdiga-staden-943.webp",
+      "kind": "historisk",
+      "credit": "Okänd upphovsperson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-al-farabi-den-dygdiga-staden-943",
+        "title": "Alpharabius in Liber Chronicarum 1493 AD (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Alpharabius_in_Liber_Chronicarum_1493_AD.png",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "al-mustansiriya-grundas",
       "eventTitle": "Madrasan al-Mustansiriya grundas i Bagdad",
       "file": "images/events/al-mustansiriya-grundas.webp",
@@ -1977,6 +1992,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene1_EDWARD_REX.jpg",
         "license": "Public domain",
         "checked": "2026-12-19"
+      }
+    },
+    {
+      "eventId": "beauvoir-det-andra-konet-1949",
+      "eventTitle": "Simone de Beauvoir ger ut Det andra könet",
+      "file": "images/events/beauvoir-det-andra-konet-1949.webp",
+      "kind": "historisk",
+      "credit": "Moshe Milner / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-beauvoir-det-andra-konet-1949",
+        "title": "Simone De Beauvoir (cropped) – Moshe Milner (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Simone_De_Beauvoir_(cropped).jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -4743,6 +4773,21 @@
       }
     },
     {
+      "eventId": "descartes-avhandling-om-metoden",
+      "eventTitle": "Descartes ger ut Avhandling om metoden",
+      "file": "images/events/descartes-avhandling-om-metoden.webp",
+      "kind": "historisk",
+      "credit": "Okänd upphovsperson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-descartes-avhandling-om-metoden",
+        "title": "Descartes Discours de la Methode (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Descartes_Discours_de_la_Methode.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "devin-i-stora-mahren",
       "eventTitle": "Devín i Stora Mähren",
       "file": "images/events/devin-i-stora-mahren.webp",
@@ -5019,6 +5064,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:1963_Frigidaire_Imperial_refrigerator.jpg",
         "license": "Public domain",
         "checked": "2026-12-29"
+      }
+    },
+    {
+      "eventId": "domen-om-rickshaws-i-matheran-2025",
+      "eventTitle": "Indiens högsta domstol stoppar handdragna rickshaws i Matheran",
+      "file": "images/events/domen-om-rickshaws-i-matheran-2025.webp",
+      "kind": "historisk",
+      "credit": "Marwada / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-domen-om-rickshaws-i-matheran-2025",
+        "title": "Localrickshaw – Marwada (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Localrickshaw.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -5514,6 +5574,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ensisheim_meteorit_donnerstein_1_vss2007.jpg",
         "license": "CC BY-SA 2.0 DE",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "epikuros-kopte-tradgarden-i-aten",
+      "eventTitle": "Epikuros öppnar sin skola i Trädgården",
+      "file": "images/events/epikuros-kopte-tradgarden-i-aten.webp",
+      "kind": "historisk",
+      "credit": "Marie-Lan Nguyen / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-epikuros-kopte-tradgarden-i-aten",
+        "title": "Epikouros BM 1843 – Marie-Lan Nguyen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Epikouros_BM_1843.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -7206,6 +7281,21 @@
       }
     },
     {
+      "eventId": "gaslyktorna-pa-norrbro-1853",
+      "eventTitle": "De första gaslyktorna på Norrbro i Stockholm tänds",
+      "file": "images/events/gaslyktorna-pa-norrbro-1853.webp",
+      "kind": "historisk",
+      "credit": "Gunnar Lanz / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-gaslyktorna-pa-norrbro-1853",
+        "title": "Stockholmgas 1953 – Gunnar Lanz (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Stockholmgas_1953.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "gaststjarnan-1054",
       "eventTitle": "Gäststjärnan som blev Krabbnebulosan",
       "file": "images/events/gaststjarnan-1054.webp",
@@ -8508,6 +8598,21 @@
       }
     },
     {
+      "eventId": "hegel-i-jena-1806",
+      "eventTitle": "Hegel avslutar sin bok när Napoleon tar Jena",
+      "file": "images/events/hegel-i-jena-1806.webp",
+      "kind": "historisk",
+      "credit": "Okänd upphovsperson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-hegel-i-jena-1806",
+        "title": "Phänomenologie des Geistes (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ph%C3%A4nomenologie_des_Geistes.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "hekla-3-utbrottet",
       "eventTitle": "Hekla får ett av sina största utbrott",
       "file": "images/events/hekla-3-utbrottet.webp",
@@ -8730,6 +8835,36 @@
         "url": "https://commons.wikimedia.org/wiki/File:Aswan_High_Dam-1.jpg",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "hoglasare-i-havannas-cigarrfabriker-1865",
+      "eventTitle": "Högläsare börjar läsa för cigarrullarna i Havanna",
+      "file": "images/events/hoglasare-i-havannas-cigarrfabriker-1865.webp",
+      "kind": "historisk",
+      "credit": "Harris Brothers / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-hoglasare-i-havannas-cigarrfabriker-1865",
+        "title": "Havana - cigar factory reader – Harris Brothers, Havana (publisher) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Havana_-_cigar_factory_reader.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "eventId": "hoglasarna-forsvinner-i-tampa-1931",
+      "eventTitle": "Cigarrfabrikerna i Tampa gör sig av med högläsarna",
+      "file": "images/events/hoglasarna-forsvinner-i-tampa-1931.webp",
+      "kind": "historisk",
+      "credit": "Lewis Wickes Hine / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-hoglasarna-forsvinner-i-tampa-1931",
+        "title": "A 'Reader' in cigar factory, Tampa, Fla. He reads books and newspapers at top of his voice all day long. This is all the education many of these workers receive. He is paid by them and they LOC cph.3b36568 – Hine, Lewis Wickes; National Child Labor Committee Collection (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:A_%27Reader%27_in_cigar_factory,_Tampa,_Fla._He_reads_books_and_newspapers_at_top_of_his_voice_all_day_long._This_is_all_the_education_many_of_these_workers_receive._He_is_paid_by_them_and_they_LOC_cph.3b36568.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -8973,6 +9108,21 @@
       }
     },
     {
+      "eventId": "hume-om-manniskans-natur-1734",
+      "eventTitle": "David Hume skriver om människans natur",
+      "file": "images/events/hume-om-manniskans-natur-1734.webp",
+      "kind": "historisk",
+      "credit": "Okänd upphovsperson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-hume-om-manniskans-natur-1734",
+        "title": "A Treatise of Human Nature by David Hume (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:A_Treatise_of_Human_Nature_by_David_Hume.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "hundarna-pa-zjochovon",
       "eventTitle": "Hundarna på Zjochovön",
       "file": "images/events/hundarna-pa-zjochovon.webp",
@@ -9075,6 +9225,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:La_Muqaddima_d%27Ibn_Khaldoun.jpg",
         "license": "CC BY 4.0",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "ibn-rushd-forsvarar-filosofin-1180",
+      "eventTitle": "Ibn Rushd försvarar filosofin",
+      "file": "images/events/ibn-rushd-forsvarar-filosofin-1180.webp",
+      "kind": "historisk",
+      "credit": "Monfredo de Monte Imperiali / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-ibn-rushd-forsvarar-filosofin-1180",
+        "title": "AverroesAndPorphyry – Monfredo de Monte Imperiali (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:AverroesAndPorphyry.JPG",
+        "license": "Public domain",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -10902,6 +11067,21 @@
       }
     },
     {
+      "eventId": "kierkegaard-antingen-eller-1843",
+      "eventTitle": "Kierkegaard ger ut Antingen – eller",
+      "file": "images/events/kierkegaard-antingen-eller-1843.webp",
+      "kind": "historisk",
+      "credit": "Okänd upphovsperson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-kierkegaard-antingen-eller-1843",
+        "title": "Kierkegaard Enten-Eller (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kierkegaard_Enten-Eller.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "kievrus-kristnas",
       "eventTitle": "Kievriket blir kristet",
       "file": "images/events/kievrus-kristnas.webp",
@@ -12225,6 +12405,21 @@
       }
     },
     {
+      "eventId": "langleys-raknare-1935",
+      "eventTitle": "Fem kvinnor blir ”computers” på Langley",
+      "file": "images/events/langleys-raknare-1935.webp",
+      "kind": "historisk",
+      "credit": "NASA / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-langleys-raknare-1935",
+        "title": "NASA human computers - Mary Jackson on far right - Pressure Tunnel staff taken in 1950s – NASA (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:NASA_human_computers_-_Mary_Jackson_on_far_right_-_Pressure_Tunnel_staff_taken_in_1950s.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "lanse-aux-meadows",
       "eventTitle": "Nordbor i Amerika: L'Anse aux Meadows",
       "file": "images/events/lanse-aux-meadows.webp",
@@ -12699,6 +12894,21 @@
       }
     },
     {
+      "eventId": "linotype-new-york-tribune-1886",
+      "eventTitle": "Sättmaskinen Linotype tas i bruk i New York",
+      "file": "images/events/linotype-new-york-tribune-1886.webp",
+      "kind": "historisk",
+      "credit": "Mergenthaler Linotype Company / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-linotype-new-york-tribune-1886",
+        "title": "The Linotype – Mergenthaler Linotype Company (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Linotype.webp",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "lister-antiseptik",
       "eventTitle": "Lister behandlar sår med karbolsyra",
       "file": "images/events/lister-antiseptik.webp",
@@ -13041,6 +13251,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:GER_%E2%80%94_BY_%E2%80%94_Regensburg_-_Donaumarkt_1_(Museum_der_Bayerischen_Geschichte;_Vertrag_von_Maastricht)_(cropped).JPG",
         "license": "CC BY 2.0 DE",
         "checked": "2026-12-29"
+      }
+    },
+    {
+      "eventId": "machiavelli-skriver-fursten-1513",
+      "eventTitle": "Machiavelli skriver Fursten",
+      "file": "images/events/machiavelli-skriver-fursten-1513.webp",
+      "kind": "historisk",
+      "credit": "Biblioteca Nazionale Centrale di Firenze / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-machiavelli-skriver-fursten-1513",
+        "title": "Nicolo Machiavelli, Il Principe, 1550, title page – Biblioteca Nazionale Centrale di Firenze (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Nicolo_Machiavelli,_Il_Principe,_1550,_title_page.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -13773,6 +13998,21 @@
       }
     },
     {
+      "eventId": "mencius-hos-kung-hui-av-liang",
+      "eventTitle": "Mencius råder kung Hui av Liang",
+      "file": "images/events/mencius-hos-kung-hui-av-liang.webp",
+      "kind": "historisk",
+      "credit": "Okänd upphovsperson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-mencius-hos-kung-hui-av-liang",
+        "title": "Half Portraits of the Great Sage and Virtuous Men of Old - Meng Ke (孟軻) (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Half_Portraits_of_the_Great_Sage_and_Virtuous_Men_of_Old_-_Meng_Ke_(%E5%AD%9F%E8%BB%BB).jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "mendels-arftlighetsforsok",
       "eventTitle": "Mendel lägger fram sina ärtförsök",
       "file": "images/events/mendels-arftlighetsforsok.webp",
@@ -14442,6 +14682,21 @@
       }
     },
     {
+      "eventId": "mulla-sadra-de-fyra-resorna-1628",
+      "eventTitle": "Mulla Sadra fullbordar De fyra resorna",
+      "file": "images/events/mulla-sadra-de-fyra-resorna-1628.webp",
+      "kind": "historisk",
+      "credit": "Pouriya farokhi / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-mulla-sadra-de-fyra-resorna-1628",
+        "title": "مدرسه خان شیراز – Pouriya farokhi (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AF%D8%B1%D8%B3%D9%87_%D8%AE%D8%A7%D9%86_%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "mungokvinnan-kremeras",
       "eventTitle": "Mungokvinnan kremeras",
       "file": "images/events/mungokvinnan-kremeras.webp",
@@ -14619,6 +14874,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Calendar_aswan.JPG",
         "license": "CC BY-SA 3.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "nagarjuna-mulamadhyamakakarika",
+      "eventTitle": "Nāgārjuna skriver Mūlamadhyamakakārikā",
+      "file": "images/events/nagarjuna-mulamadhyamakakarika.webp",
+      "kind": "historisk",
+      "credit": "Anandajoti / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-nagarjuna-mulamadhyamakakarika",
+        "title": "201 Nagarjuna Composes the Madhyamaka Texts – Anandajoti (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:201_Nagarjuna_Composes_the_Madhyamaka_Texts.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -15075,6 +15345,21 @@
       }
     },
     {
+      "eventId": "nezahualcoyotl-i-texcoco",
+      "eventTitle": "Nezahualcoyotl styr Texcoco",
+      "file": "images/events/nezahualcoyotl-i-texcoco.webp",
+      "kind": "historisk",
+      "credit": "Okänd upphovsperson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-nezahualcoyotl-i-texcoco",
+        "title": "Codex Ixtlilxochitl - folio 106r (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Codex_Ixtlilxochitl_-_folio_106r.png",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "nike-fran-samothrake",
       "eventTitle": "Nike från Samothrake reses",
       "file": "images/events/nike-fran-samothrake.webp",
@@ -15192,6 +15477,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Eidsvoll_riksraad_1814.jpeg",
         "license": "Public domain",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "norges-isexport-toppar-1898",
+      "eventTitle": "Norges export av is når sin topp",
+      "file": "images/events/norges-isexport-toppar-1898.webp",
+      "kind": "historisk",
+      "credit": "Okänd fotograf / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-norges-isexport-toppar-1898",
+        "title": "1386. Isskjæring - no-nb digifoto 20140612 00016 blds 06554 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:1386._Isskj%C3%A6ring_-_no-nb_digifoto_20140612_00016_blds_06554.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -15816,6 +16116,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Oruanui_Loc1287_u3_25-33cm.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "oruka-kenyas-visa-1970-talet",
+      "eventTitle": "Odera Oruka intervjuar Kenyas visa",
+      "file": "images/events/oruka-kenyas-visa-1970-talet.webp",
+      "kind": "historisk",
+      "credit": "EstherWikipedian / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-oruka-kenyas-visa-1970-talet",
+        "title": "University of Nairobi Tower – EstherWikipedian (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:University_of_Nairobi_Tower.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -18717,6 +19032,21 @@
       }
     },
     {
+      "eventId": "platons-akademi-grundas",
+      "eventTitle": "Platon grundar Akademin i Aten",
+      "file": "images/events/platons-akademi-grundas.webp",
+      "kind": "historisk",
+      "credit": "Okänd upphovsperson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-platons-akademi-grundas",
+        "title": "Plato's Academy mosaic from Pompeii (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Plato's_Academy_mosaic_from_Pompeii.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "plimpton-322",
       "eventTitle": "Plimpton 322, en babylonisk taltabell",
       "file": "images/events/plimpton-322.webp",
@@ -19461,6 +19791,21 @@
       }
     },
     {
+      "eventId": "rickshaws-far-byggas-i-tokyo-1870",
+      "eventTitle": "Tokyo ger tillstånd att bygga rickshaws",
+      "file": "images/events/rickshaws-far-byggas-i-tokyo-1870.webp",
+      "kind": "historisk",
+      "credit": "Kusakabe Kimbei / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-rickshaws-far-byggas-i-tokyo-1870",
+        "title": "Kusakabe Kimbei - 34 Jinrikisha – Kusakabe Kimbei (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kusakabe_Kimbei_-_34_Jinrikisha.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "rifkriget",
       "eventTitle": "Rifkriget",
       "file": "images/events/rifkriget.webp",
@@ -19683,6 +20028,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Lake_Rotoiti.jpg",
         "license": "CC BY-SA 2.0",
         "checked": "2026-11-22"
+      }
+    },
+    {
+      "eventId": "rousseau-fordoms-i-geneve-1762",
+      "eventTitle": "Genève fördömer Rousseaus böcker",
+      "file": "images/events/rousseau-fordoms-i-geneve-1762.webp",
+      "kind": "historisk",
+      "credit": "Okänd upphovsperson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-rousseau-fordoms-i-geneve-1762",
+        "title": "Social contract rousseau page (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Social_contract_rousseau_page.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -20571,6 +20931,21 @@
       }
     },
     {
+      "eventId": "shankara-tolkar-upanishaderna",
+      "eventTitle": "Shankara tolkar Upanishaderna",
+      "file": "images/events/shankara-tolkar-upanishaderna.webp",
+      "kind": "historisk",
+      "credit": "Raja Ravi Varma / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-shankara-tolkar-upanishaderna",
+        "title": "Raja Ravi Varma - Sankaracharya – Raja Ravi Varma (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma_-_Sankaracharya.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "shembe-grundar-nazaretkyrkan-1913",
       "eventTitle": "Isaiah Shembe grundar Nazaretkyrkan",
       "file": "images/events/shembe-grundar-nazaretkyrkan-1913.webp",
@@ -20892,6 +21267,36 @@
         "url": "https://commons.wikimedia.org/wiki/File:Megalocnus_rodens.JPG",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "sista-linotypenatten-new-york-times-1978",
+      "eventTitle": "New York Times sätts på Linotype för sista gången",
+      "file": "images/events/sista-linotypenatten-new-york-times-1978.webp",
+      "kind": "historisk",
+      "credit": "Marjory Collins / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-sista-linotypenatten-new-york-times-1978",
+        "title": "Composing room of the New York Times newspaper.8d22721v – Marjory Collins (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Composing_room_of_the_New_York_Times_newspaper.8d22721v.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "eventId": "sista-manuella-vaxeln-i-karasjok-1993",
+      "eventTitle": "Norges sista manuella telefonväxel stängs i Karasjok",
+      "file": "images/events/sista-manuella-vaxeln-i-karasjok-1993.webp",
+      "kind": "historisk",
+      "credit": "Miikael Hellman / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-sista-manuella-vaxeln-i-karasjok-1993",
+        "title": "Kaarasjoki – Miikael Hellman, Mikenator (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kaarasjoki.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -23376,6 +23781,21 @@
       }
     },
     {
+      "eventId": "sotarpojken-george-brewster-1875",
+      "eventTitle": "Sotarpojken George Brewsters död leder till en ny lag",
+      "file": "images/events/sotarpojken-george-brewster-1875.webp",
+      "kind": "historisk",
+      "credit": "Joseph Glass / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-sotarpojken-george-brewster-1875",
+        "title": "Seven-flue Stack 1834 – Joseph Glass (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Seven-flue_Stack_1834.png",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "south-african-college-1829",
       "eventTitle": "South African College grundas i Kapstaden",
       "file": "images/events/south-african-college-1829.webp",
@@ -25593,6 +26013,21 @@
       }
     },
     {
+      "eventId": "trithemius-forsvarar-skrivarna-1492",
+      "eventTitle": "En abbot försvarar dem som skriver av böcker för hand",
+      "file": "images/events/trithemius-forsvarar-skrivarna-1492.webp",
+      "kind": "historisk",
+      "credit": "CSvBibra / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-trithemius-forsvarar-skrivarna-1492",
+        "title": "Trithemiusmoredetail – CSvBibra (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Trithemiusmoredetail.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "tryckforbudet-i-litauen",
       "eventTitle": "Förbud mot litauiska med latinska bokstäver",
       "file": "images/events/tryckforbudet-i-litauen.webp",
@@ -25635,6 +26070,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:US_Navy_050102-N-9593M-040_A_village_near_the_coast_of_Sumatra_lays_in_ruin_after_the_Tsunami_that_struck_South_East_Asia.jpg",
         "license": "Public domain",
         "checked": "2026-11-05"
+      }
+    },
+    {
+      "eventId": "tudors-forsta-islast-1806",
+      "eventTitle": "Tudors första skepp med is seglar till Martinique",
+      "file": "images/events/tudors-forsta-islast-1806.webp",
+      "kind": "historisk",
+      "credit": "Okänd konstnär / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-tudors-forsta-islast-1806",
+        "title": "Ice Harvesting, Massachusetts, early 1850s – Anonymous Unknown author (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Ice_Harvesting,_Massachusetts,_early_1850s.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -26070,6 +26520,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Tirana_-_Archeological_Museum_(by_Pudelek).JPG",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-11"
+      }
+    },
+    {
+      "eventId": "upanishaderna-vaxer-fram",
+      "eventTitle": "Upanishaderna växer fram",
+      "file": "images/events/upanishaderna-vaxer-fram.webp",
+      "kind": "historisk",
+      "credit": "Ms Sarah Welch / Wikimedia Commons",
+      "license": "CC0",
+      "source": {
+        "id": "commons-bild-upanishaderna-vaxer-fram",
+        "title": "An Upanishad embedded in Sama Veda, Sanskrit manuscript in Thrissur Hindu monastery, Malayalam script - 1 – Ms Sarah Welch (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:An_Upanishad_embedded_in_Sama_Veda,_Sanskrit_manuscript_in_Thrissur_Hindu_monastery,_Malayalam_script_-_1.jpg",
+        "license": "CC0",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -26967,6 +27432,21 @@
       }
     },
     {
+      "eventId": "wang-yangming-i-guizhou-1508",
+      "eventTitle": "Wang Yangming får sin insikt i förvisning",
+      "file": "images/events/wang-yangming-i-guizhou-1508.webp",
+      "kind": "historisk",
+      "credit": "Okänd upphovsperson / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-wang-yangming-i-guizhou-1508",
+        "title": "Wang Shoujen (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Wang_Shoujen.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "wannseekonferensen-1942",
       "eventTitle": "Wannseekonferensen",
       "file": "images/events/wannseekonferensen-1942.webp",
@@ -27255,6 +27735,21 @@
       }
     },
     {
+      "eventId": "yi-hwang-dosan-1560",
+      "eventTitle": "Yi Hwang öppnar sin skola i Dosan",
+      "file": "images/events/yi-hwang-dosan-1560.webp",
+      "kind": "historisk",
+      "credit": "Steve46814 / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-yi-hwang-dosan-1560",
+        "title": "Korea-Andong-Dosan Seowon 2993-06 – Steve46814 (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Korea-Andong-Dosan_Seowon_2993-06.JPG",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "yingpanmannen",
       "eventTitle": "Yingpanmannen vid Sidenvägen",
       "file": "images/events/yingpanmannen.webp",
@@ -27375,6 +27870,21 @@
       }
     },
     {
+      "eventId": "zenon-fran-kition",
+      "eventTitle": "Zenon från Kition, stoicismens grundare, föds",
+      "file": "images/events/zenon-fran-kition.webp",
+      "kind": "historisk",
+      "credit": "Paolo Monti / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-zenon-fran-kition",
+        "title": "Paolo Monti - Servizio fotografico (Napoli, 1969) - BEIC 6353768 – Paolo Monti (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Paolo_Monti_-_Servizio_fotografico_(Napoli,_1969)_-_BEIC_6353768.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "zetski-dom-oppnar",
       "eventTitle": "Teatern Zetski dom i Cetinje (1888)",
       "file": "images/events/zetski-dom-oppnar.webp",
@@ -27462,6 +27972,36 @@
         "url": "https://commons.wikimedia.org/wiki/File:Si%C3%A8ge_de_Beijing_(1213-1214).jpeg",
         "license": "Public domain",
         "checked": "2026-11-26"
+      }
+    },
+    {
+      "eventId": "zhu-xi-vita-hjortens-grotta-1180",
+      "eventTitle": "Zhu Xi öppnar akademin Vita hjortens grotta",
+      "file": "images/events/zhu-xi-vita-hjortens-grotta-1180.webp",
+      "kind": "historisk",
+      "credit": "Gisling / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source": {
+        "id": "commons-bild-zhu-xi-vita-hjortens-grotta-1180",
+        "title": "Lushan White Lotus Grotto Academy – Gisling (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Lushan_White_Lotus_Grotto_Academy.JPG",
+        "license": "CC BY 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "eventId": "zhuangzi-drommer-om-en-fjaril",
+      "eventTitle": "Zhuangzi drömmer att han är en fjäril",
+      "file": "images/events/zhuangzi-drommer-om-en-fjaril.webp",
+      "kind": "historisk",
+      "credit": "Hua Zili / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-zhuangzi-drommer-om-en-fjaril",
+        "title": "玄門十子圖 莊子 – Hua Zili (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%E7%8E%84%E9%96%80%E5%8D%81%E5%AD%90%E5%9C%96_%E8%8E%8A%E5%AD%90.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
       }
     },
     {
@@ -30481,6 +31021,20 @@
       }
     },
     {
+      "religionId": "bahai",
+      "file": "images/events/babs-helgedom-i-haifa-fardig-1953.webp",
+      "kind": "historisk",
+      "credit": "Michael Paul Gollmer / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-babs-helgedom-i-haifa-fardig-1953",
+        "title": "Haifa Shrine and Port – Michael Paul Gollmer de:Benutzer:Mipago (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Haifa_Shrine_and_Port.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "religionId": "buddhism",
       "file": "images/religioner/buddhism.webp",
       "kind": "historisk",
@@ -30490,6 +31044,34 @@
         "id": "commons-bild-religion-buddhism",
         "title": "Boudha Stupa IMG 7804 2018 42.jpg – Harry Paudyal (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Boudha_Stupa_IMG_7804_2018_42.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "caodaism",
+      "file": "images/religioner/caodaism.webp",
+      "kind": "historisk",
+      "credit": "Toirelb / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-religion-caodaism",
+        "title": "Temple Cao Dai.jpg – Toirelb (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Temple_Cao_Dai.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "donghak",
+      "file": "images/religioner/donghak.webp",
+      "kind": "historisk",
+      "credit": "HiHoHo / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-religion-donghak",
+        "title": "가을 옷 입은 천도교 중앙대교당.jpg – HiHoHo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%EA%B0%80%EC%9D%84_%EC%98%B7_%EC%9E%85%EC%9D%80_%EC%B2%9C%EB%8F%84%EA%B5%90_%EC%A4%91%EC%95%99%EB%8C%80%EA%B5%90%EB%8B%B9.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-31"
       }
@@ -30761,6 +31343,20 @@
       }
     },
     {
+      "religionId": "polynesisk",
+      "file": "images/events/taputapuatea-marae.webp",
+      "kind": "historisk",
+      "credit": "Sur la route / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-taputapuatea-marae",
+        "title": "Taputapuatea marae Raiatea – Sur la route (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Taputapuatea_marae_Raiatea.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-11-26"
+      }
+    },
+    {
       "religionId": "samisk",
       "file": "images/religioner/samisk.webp",
       "kind": "historisk",
@@ -30841,6 +31437,20 @@
         "title": "Burkhan Khaldun mount2.jpg – Ganzorig Gavaa (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Burkhan_Khaldun_mount2.jpg",
         "license": "CC BY-SA 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "vodou",
+      "file": "images/religioner/vodou.webp",
+      "kind": "historisk",
+      "credit": "Jstplace / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-religion-vodou",
+        "title": "Haiti Saut-d'Eau.JPG – Jstplace (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Haiti_Saut-d'Eau.JPG",
+        "license": "Public domain",
         "checked": "2026-12-31"
       }
     },

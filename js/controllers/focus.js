@@ -325,8 +325,8 @@ export function createFocus(app) {
     e.preventDefault();
     const from = state.focus?.opener;
     leaveFocus();
-    // Fokus går till knappen man startade från (#4208, #5447). Sök och följ ligger i menyn Meny i smal skärm och syns inte där: då menyknappen
-    [from, ...['btn-focus', 'more-toggle'].map($)].find(el => el?.getClientRects().length)?.focus({ preventScroll: true });
+    // Fokus går till knappen man startade från (#4208, #5447), annars Sök (i nya sidan toppknappen btn-search), annars menyknappen
+    [from, ...['btn-focus', 'btn-search', 'more-toggle'].map($)].find(el => el?.getClientRects().length)?.focus({ preventScroll: true });
   }, { capture: true });
 
   // Fokusmenyn listar posternas grupper. Resorna, religionerna, temana och platserna hämtas när menyn öppnas.

@@ -11390,5 +11390,731 @@
     "credit": "Henri Thiriat / Wikimedia Commons",
     "license": "Public domain",
     "source": "commons-bild-louis-brailles-punktskrift-1829"
+  },
+  {
+    "file": "trithemius-forsvarar-skrivarna-1492.webp",
+    "id": "trithemius-forsvarar-skrivarna-1492",
+    "kind": "historisk",
+    "style": "renassans",
+    "caption": {
+      "sv": "Johannes Trithemius på sitt gravmonument, omkring 1516, i dag i Neumünster i Würzburg. Nutida foto (2009) av CSvBibra, inte från händelsens tid. Licens: Public domain.",
+      "en": "Johannes Trithemius on his tomb relief, about 1516, today in the Neumünster in Würzburg. Present-day photo (2009) by CSvBibra, not from the time of the event. Licence: Public domain.",
+      "de": "Johannes Trithemius auf seinem Grabrelief, um 1516, heute im Neumünster in Würzburg. Heutiges Foto (2009) von CSvBibra, nicht aus der Zeit des Ereignisses. Lizenz: gemeinfrei.",
+      "es": "Johannes Trithemius en el relieve de su tumba, hacia 1516, hoy en la iglesia de Neumünster de Wurzburgo. Foto actual (2009) de CSvBibra, no de la época del acontecimiento. Licencia: dominio público.",
+      "fr": "Johannes Trithemius sur le relief de son tombeau, vers 1516, aujourd’hui au Neumünster de Wurtzbourg. Photo actuelle (2009) de CSvBibra, et non de l’époque de l’événement. Licence : domaine public."
+    },
+    "credit": "CSvBibra / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-trithemius-forsvarar-skrivarna-1492"
+  },
+  {
+    "file": "tudors-forsta-islast-1806.webp",
+    "id": "tudors-forsta-islast-1806",
+    "kind": "historisk",
+    "style": "1800-tal",
+    "caption": {
+      "sv": "Is skördas i Massachusetts. Teckning ur Gleason’s Pictorial 1852, långt efter händelsen. Okänd konstnär. Licens: Public domain.",
+      "en": "Ice being harvested in Massachusetts. Drawing from Gleason’s Pictorial, 1852, long after the event. Unknown artist. Licence: Public domain.",
+      "de": "Eisernte in Massachusetts. Zeichnung aus Gleason’s Pictorial von 1852, lange nach dem Ereignis. Unbekannter Künstler. Lizenz: gemeinfrei.",
+      "es": "Recogida de hielo en Massachusetts. Dibujo de Gleason’s Pictorial de 1852, mucho después del acontecimiento. Artista desconocido. Licencia: dominio público.",
+      "fr": "Récolte de glace dans le Massachusetts. Dessin tiré du Gleason’s Pictorial de 1852, bien après l’événement. Artiste inconnu. Licence : domaine public."
+    },
+    "credit": "Okänd konstnär / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-tudors-forsta-islast-1806"
+  },
+  {
+    "file": "gaslyktorna-pa-norrbro-1853.webp",
+    "id": "gaslyktorna-pa-norrbro-1853",
+    "kind": "historisk",
+    "style": "1800-tal",
+    "caption": {
+      "sv": "Gustav Adolf Hallqvist tänder sin sista lykta på Norrbro den 18 december 1953, hundra år efter händelsen. Foto: Gunnar Lanz, Stockholms stadsmuseum. Licens: Public domain.",
+      "en": "Gustav Adolf Hallqvist lights his last lamp on Norrbro on 18 December 1953, a hundred years after the event. Photo: Gunnar Lanz, Stockholm City Museum. Licence: Public domain.",
+      "de": "Gustav Adolf Hallqvist zündet am 18. Dezember 1953 seine letzte Laterne auf der Norrbro an, hundert Jahre nach dem Ereignis. Foto: Gunnar Lanz, Stadtmuseum Stockholm. Lizenz: gemeinfrei.",
+      "es": "Gustav Adolf Hallqvist enciende su última farola en Norrbro el 18 de diciembre de 1953, cien años después del acontecimiento. Foto: Gunnar Lanz, Museo de la Ciudad de Estocolmo. Licencia: dominio público.",
+      "fr": "Gustav Adolf Hallqvist allume son dernier réverbère à Norrbro le 18 décembre 1953, cent ans après l’événement. Photo : Gunnar Lanz, musée de la Ville de Stockholm. Licence : domaine public."
+    },
+    "credit": "Gunnar Lanz / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-gaslyktorna-pa-norrbro-1853"
+  },
+  {
+    "file": "hoglasare-i-havannas-cigarrfabriker-1865.webp",
+    "id": "hoglasare-i-havannas-cigarrfabriker-1865",
+    "kind": "historisk",
+    "style": "1800-tal",
+    "caption": {
+      "sv": "Högläsare i en cigarrfabrik i Havanna. Vykort från omkring 1907 av Harris Brothers, långt efter händelsen. Licens: Public domain.",
+      "en": "A reader in a cigar factory in Havana. Postcard from about 1907 by Harris Brothers, long after the event. Licence: Public domain.",
+      "de": "Vorleser in einer Zigarrenfabrik in Havanna. Postkarte von etwa 1907 von Harris Brothers, lange nach dem Ereignis. Lizenz: gemeinfrei.",
+      "es": "Lector en una fábrica de puros de La Habana. Postal de hacia 1907 de Harris Brothers, muy posterior al acontecimiento. Licencia: dominio público.",
+      "fr": "Lecteur dans une fabrique de cigares de La Havane. Carte postale d’environ 1907 de Harris Brothers, bien après l’événement. Licence : domaine public."
+    },
+    "credit": "Harris Brothers / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-hoglasare-i-havannas-cigarrfabriker-1865"
+  },
+  {
+    "file": "rickshaws-far-byggas-i-tokyo-1870.webp",
+    "id": "rickshaws-far-byggas-i-tokyo-1870",
+    "kind": "historisk",
+    "style": "japan-ukiyoe",
+    "caption": {
+      "sv": "Rickshaw med dragare och passagerare i Japan. Iscensatt studiofoto med målad fond, handkolorerat, av Kusakabe Kimbei, omkring 1880. Licens: Public domain.",
+      "en": "Rickshaw with puller and passenger in Japan. Staged studio photo with a painted backdrop, hand-coloured, by Kusakabe Kimbei, about 1880. Licence: Public domain.",
+      "de": "Rikscha mit Zieher und Fahrgast in Japan. Gestelltes Studiofoto mit gemaltem Hintergrund, handkoloriert, von Kusakabe Kimbei, um 1880. Lizenz: gemeinfrei.",
+      "es": "Rickshaw con quien tira de él y una pasajera en Japón. Foto de estudio escenificada, con fondo pintado y coloreada a mano, de Kusakabe Kimbei, hacia 1880. Licencia: dominio público.",
+      "fr": "Pousse-pousse avec son tireur et une passagère au Japon. Photo de studio mise en scène, avec un fond peint, coloriée à la main, de Kusakabe Kimbei, vers 1880. Licence : domaine public."
+    },
+    "credit": "Kusakabe Kimbei / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-rickshaws-far-byggas-i-tokyo-1870"
+  },
+  {
+    "file": "linotype-new-york-tribune-1886.webp",
+    "id": "linotype-new-york-tribune-1886",
+    "kind": "historisk",
+    "style": "1800-tal",
+    "caption": {
+      "sv": "Annons för Linotype-maskinen från tillverkaren, Mergenthaler Linotype Company, 1900. Fjorton år efter händelsen. Licens: Public domain.",
+      "en": "Advertisement for the Linotype machine by its maker, the Mergenthaler Linotype Company, 1900. Fourteen years after the event. Licence: Public domain.",
+      "de": "Anzeige für die Linotype des Herstellers Mergenthaler Linotype Company, 1900. Vierzehn Jahre nach dem Ereignis. Lizenz: gemeinfrei.",
+      "es": "Anuncio de la linotipia de su fabricante, la Mergenthaler Linotype Company, de 1900. Catorce años después del acontecimiento. Licencia: dominio público.",
+      "fr": "Publicité pour la Linotype de son fabricant, la Mergenthaler Linotype Company, 1900. Quatorze ans après l’événement. Licence : domaine public."
+    },
+    "credit": "Mergenthaler Linotype Company / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-linotype-new-york-tribune-1886"
+  },
+  {
+    "file": "langleys-raknare-1935.webp",
+    "id": "langleys-raknare-1935",
+    "kind": "historisk",
+    "style": "affisch",
+    "caption": {
+      "sv": "Personalen vid en vindtunnel på Langley på 1950-talet, efter händelsen. Längst till höger står Mary Jackson. Foto: NASA. Licens: Public domain.",
+      "en": "The staff of a wind tunnel at Langley in the 1950s, after the event. Mary Jackson is on the far right. Photo: NASA. Licence: Public domain.",
+      "de": "Das Personal eines Windkanals in Langley in den 1950er Jahren, nach dem Ereignis. Ganz rechts steht Mary Jackson. Foto: NASA. Lizenz: gemeinfrei.",
+      "es": "El personal de un túnel de viento de Langley en la década de 1950, después del acontecimiento. A la derecha del todo está Mary Jackson. Foto: NASA. Licencia: dominio público.",
+      "fr": "Le personnel d’une soufflerie de Langley dans les années 1950, après l’événement. Tout à droite, Mary Jackson. Photo : NASA. Licence : domaine public."
+    },
+    "credit": "NASA / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-langleys-raknare-1935"
+  },
+  {
+    "file": "domen-om-rickshaws-i-matheran-2025.webp",
+    "id": "domen-om-rickshaws-i-matheran-2025",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "En rickshaw i Matheran. Nutida foto av Marwada, utan uppgift om år, inte från händelsen. Licens: CC BY-SA 3.0.",
+      "en": "A rickshaw in Matheran. Present-day photo by Marwada, year not stated, not from the event. Licence: CC BY-SA 3.0.",
+      "de": "Eine Rikscha in Matheran. Heutiges Foto von Marwada, ohne Jahresangabe, nicht vom Ereignis. Lizenz: CC BY-SA 3.0.",
+      "es": "Un rickshaw en Matheran. Foto actual de Marwada, sin indicación del año, no del acontecimiento. Licencia: CC BY-SA 3.0.",
+      "fr": "Un pousse-pousse à Matheran. Photo actuelle de Marwada, sans indication d’année, et non de l’événement. Licence : CC BY-SA 3.0."
+    },
+    "credit": "Marwada / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-domen-om-rickshaws-i-matheran-2025"
+  },
+  {
+    "file": "sista-manuella-vaxeln-i-karasjok-1993.webp",
+    "id": "sista-manuella-vaxeln-i-karasjok-1993",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Vy över Karasjok. Nutida foto (2007) av Miikael Hellman, inte från händelsens tid. Licens: Public domain.",
+      "en": "View of Karasjok. Present-day photo (2007) by Miikael Hellman, not from the time of the event. Licence: Public domain.",
+      "de": "Blick auf Karasjok. Heutiges Foto (2007) von Miikael Hellman, nicht aus der Zeit des Ereignisses. Lizenz: gemeinfrei.",
+      "es": "Vista de Karasjok. Foto actual (2007) de Miikael Hellman, no de la época del acontecimiento. Licencia: dominio público.",
+      "fr": "Vue de Karasjok. Photo actuelle (2007) de Miikael Hellman, et non de l’époque de l’événement. Licence : domaine public."
+    },
+    "credit": "Miikael Hellman / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-sista-manuella-vaxeln-i-karasjok-1993"
+  },
+  {
+    "file": "sotarpojken-george-brewster-1875.webp",
+    "id": "sotarpojken-george-brewster-1875",
+    "kind": "historisk",
+    "style": "1800-tal",
+    "caption": {
+      "sv": "Teckning från 1834 av skorstenar som sotas av klättrande pojkar, ur The Mechanics’ Magazine, av Joseph Glass. Omkring fyrtio år äldre än händelsen. Licens: Public domain.",
+      "en": "Drawing from 1834 of chimneys being swept by climbing boys, from The Mechanics’ Magazine, by Joseph Glass. About forty years older than the event. Licence: Public domain.",
+      "de": "Zeichnung von 1834: Schornsteine, die von kletternden Jungen gekehrt werden, aus The Mechanics’ Magazine, von Joseph Glass. Rund vierzig Jahre älter als das Ereignis. Lizenz: gemeinfrei.",
+      "es": "Dibujo de 1834 de chimeneas deshollinadas por niños trepadores, de The Mechanics’ Magazine, por Joseph Glass. Unos cuarenta años anterior al acontecimiento. Licencia: dominio público.",
+      "fr": "Dessin de 1834 montrant des cheminées ramonées par des enfants grimpeurs, tiré de The Mechanics’ Magazine, par Joseph Glass. Il est antérieur d’environ quarante ans à l’événement. Licence : domaine public."
+    },
+    "credit": "Joseph Glass / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-sotarpojken-george-brewster-1875"
+  },
+  {
+    "file": "hoglasarna-forsvinner-i-tampa-1931.webp",
+    "id": "hoglasarna-forsvinner-i-tampa-1931",
+    "kind": "historisk",
+    "style": "affisch",
+    "caption": {
+      "sv": "Högläsare i en cigarrfabrik i Tampa 1909, medan läsarna ännu fanns kvar. Foto: Lewis Wickes Hine. Licens: Public domain.",
+      "en": "A reader in a cigar factory in Tampa in 1909, while there were still readers. Photo: Lewis Wickes Hine. Licence: Public domain.",
+      "de": "Vorleser in einer Zigarrenfabrik in Tampa 1909, als es die Vorleser noch gab. Foto: Lewis Wickes Hine. Lizenz: gemeinfrei.",
+      "es": "Lector en una fábrica de puros de Tampa en 1909, cuando aún había lectores. Foto: Lewis Wickes Hine. Licencia: dominio público.",
+      "fr": "Lecteur dans une fabrique de cigares de Tampa en 1909, quand il y avait encore des lecteurs. Photo : Lewis Wickes Hine. Licence : domaine public."
+    },
+    "credit": "Lewis Wickes Hine / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-hoglasarna-forsvinner-i-tampa-1931"
+  },
+  {
+    "file": "sista-linotypenatten-new-york-times-1978.webp",
+    "id": "sista-linotypenatten-new-york-times-1978",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Linotype-operatörer i New York Times sätteri i september 1942, långt före händelsen. Foto: Marjory Collins. Licens: Public domain.",
+      "en": "Linotype operators in the composing room of The New York Times in September 1942, long before the event. Photo: Marjory Collins. Licence: Public domain.",
+      "de": "Linotype-Setzer in der Setzerei der New York Times im September 1942, lange vor dem Ereignis. Foto: Marjory Collins. Lizenz: gemeinfrei.",
+      "es": "Linotipistas en el taller de composición de The New York Times en septiembre de 1942, mucho antes del acontecimiento. Foto: Marjory Collins. Licencia: dominio público.",
+      "fr": "Opérateurs de Linotype dans l’atelier de composition du New York Times en septembre 1942, bien avant l’événement. Photo : Marjory Collins. Licence : domaine public."
+    },
+    "credit": "Marjory Collins / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-sista-linotypenatten-new-york-times-1978"
+  },
+  {
+    "file": "norges-isexport-toppar-1898.webp",
+    "id": "norges-isexport-toppar-1898",
+    "kind": "historisk",
+    "style": "1800-tal",
+    "caption": {
+      "sv": "Isskörd i Norge. Foto ur Nasjonalbibliotekets samling, utan uppgift om år, plats eller fotograf. Licens: Public domain.",
+      "en": "Ice cutting in Norway. Photo from the collection of the National Library of Norway; year, place and photographer not stated. Licence: Public domain.",
+      "de": "Eisernte in Norwegen. Foto aus der Sammlung der Norwegischen Nationalbibliothek, ohne Angabe von Jahr, Ort oder Fotograf. Lizenz: gemeinfrei.",
+      "es": "Corte de hielo en Noruega. Foto de la colección de la Biblioteca Nacional de Noruega, sin indicación de año, lugar ni fotógrafo. Licencia: dominio público.",
+      "fr": "Récolte de glace en Norvège. Photo de la collection de la Bibliothèque nationale de Norvège, sans indication d’année, de lieu ni de photographe. Licence : domaine public."
+    },
+    "credit": "Okänd fotograf / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-norges-isexport-toppar-1898"
+  },
+  {
+    "file": "zhuangzi-drommer-om-en-fjaril.webp",
+    "id": "zhuangzi-drommer-om-en-fjaril",
+    "kind": "historisk",
+    "style": "kina-tusch",
+    "caption": {
+      "sv": "Zhuangzi på en målning av Hua Zili från 1300-talet, långt efter hans egen tid. Licens: Public domain.",
+      "en": "Zhuangzi in a painting by Hua Zili from the 14th century, long after his own time. Licence: Public domain.",
+      "de": "Zhuangzi auf einer Malerei von Hua Zili aus dem 14. Jahrhundert, lange nach seiner eigenen Zeit. Lizenz: gemeinfrei.",
+      "es": "Zhuangzi en una pintura de Hua Zili del siglo XIV, muy posterior a su propia época. Licencia: dominio público.",
+      "fr": "Zhuangzi sur une peinture de Hua Zili du XIVe siècle, bien postérieure à son époque. Licence : domaine public."
+    },
+    "credit": "Hua Zili / Wikimedia Commons",
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-zhuangzi-drommer-om-en-fjaril"
+  },
+  {
+    "file": "mencius-hos-kung-hui-av-liang.webp",
+    "id": "mencius-hos-kung-hui-av-liang",
+    "kind": "historisk",
+    "style": "kina-tusch",
+    "caption": {
+      "sv": "Mencius på ett porträtt från Yuandynastin (1279–1368), långt efter hans egen tid. Licens: Public domain.",
+      "en": "Mencius in a portrait from the Yuan dynasty (1279–1368), long after his own time. Licence: Public domain.",
+      "de": "Mengzi auf einem Porträt aus der Yuan-Dynastie (1279–1368), lange nach seiner eigenen Zeit. Lizenz: gemeinfrei.",
+      "es": "Mencio en un retrato de la dinastía Yuan (1279-1368), muy posterior a su propia época. Licencia: dominio público.",
+      "fr": "Mencius sur un portrait de la dynastie Yuan (1279-1368), bien postérieur à son époque. Licence : domaine public."
+    },
+    "credit": {
+      "sv": "Okänd upphovsperson / Wikimedia Commons",
+      "en": "Unknown author / Wikimedia Commons",
+      "de": "Unbekannter Urheber / Wikimedia Commons",
+      "es": "Autor desconocido / Wikimedia Commons",
+      "fr": "Auteur inconnu / Wikimedia Commons"
+    },
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-mencius-hos-kung-hui-av-liang"
+  },
+  {
+    "file": "epikuros-kopte-tradgarden-i-aten.webp",
+    "id": "epikuros-kopte-tradgarden-i-aten",
+    "kind": "historisk",
+    "style": "antik",
+    "caption": {
+      "sv": "Epikuros, romersk kopia av ett försvunnet hellenistiskt porträtt, i dag i British Museum. Nutida foto (2011) av Marie-Lan Nguyen, inte från händelsens tid. Licens: Public domain.",
+      "en": "Epicurus, a Roman copy of a lost Hellenistic portrait, now in the British Museum. Present-day photo (2011) by Marie-Lan Nguyen, not from the time of the event. Licence: Public domain.",
+      "de": "Epikur, römische Kopie eines verlorenen hellenistischen Porträts, heute im British Museum. Heutiges Foto (2011) von Marie-Lan Nguyen, nicht aus der Zeit des Ereignisses. Lizenz: gemeinfrei.",
+      "es": "Epicuro, copia romana de un retrato helenístico perdido, hoy en el Museo Británico. Foto actual (2011) de Marie-Lan Nguyen, no de la época del acontecimiento. Licencia: dominio público.",
+      "fr": "Épicure, copie romaine d’un portrait hellénistique perdu, aujourd’hui au British Museum. Photo actuelle (2011) de Marie-Lan Nguyen, et non de l’époque de l’événement. Licence : domaine public."
+    },
+    "credit": "Marie-Lan Nguyen / Wikimedia Commons",
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-epikuros-kopte-tradgarden-i-aten"
+  },
+  {
+    "file": "shankara-tolkar-upanishaderna.webp",
+    "id": "shankara-tolkar-upanishaderna",
+    "kind": "historisk",
+    "style": "indien-relief",
+    "caption": {
+      "sv": "Shankara med lärjungar, målning av Raja Ravi Varma från omkring 1904, mer än tusen år efter händelsen. Licens: Public domain.",
+      "en": "Shankara with disciples, a painting by Raja Ravi Varma from about 1904, more than a thousand years after the event. Licence: Public domain.",
+      "de": "Shankara mit Schülern, Gemälde von Raja Ravi Varma, um 1904, mehr als tausend Jahre nach dem Ereignis. Lizenz: gemeinfrei.",
+      "es": "Shankara con discípulos, pintura de Raja Ravi Varma de hacia 1904, más de mil años después del acontecimiento. Licencia: dominio público.",
+      "fr": "Shankara avec des disciples, tableau de Raja Ravi Varma, vers 1904, plus de mille ans après l’événement. Licence : domaine public."
+    },
+    "credit": "Raja Ravi Varma / Wikimedia Commons",
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-shankara-tolkar-upanishaderna"
+  },
+  {
+    "file": "al-farabi-den-dygdiga-staden-943.webp",
+    "id": "al-farabi-den-dygdiga-staden-943",
+    "kind": "historisk",
+    "style": "renassans",
+    "caption": {
+      "sv": "Al-Farabi (”Alpharabius”) i Nürnbergkrönikan, 1493. Bilden är påhittad av en europeisk konstnär mer än 500 år senare. Licens: Public domain.",
+      "en": "Al-Farabi (“Alpharabius”) in the Nuremberg Chronicle, 1493. An imaginary likeness by a European artist more than 500 years later. Licence: Public domain.",
+      "de": "Al-Farabi („Alpharabius“) in der Schedelschen Weltchronik, 1493. Ein Fantasiebildnis eines europäischen Künstlers, mehr als 500 Jahre später. Lizenz: gemeinfrei.",
+      "es": "Al-Farabi («Alpharabius») en la Crónica de Núremberg, 1493. Retrato imaginario de un artista europeo, más de 500 años posterior. Licencia: dominio público.",
+      "fr": "Al-Farabi (« Alpharabius ») dans la Chronique de Nuremberg, 1493. Portrait imaginaire d’un artiste européen, plus de 500 ans après. Licence : domaine public."
+    },
+    "credit": {
+      "sv": "Okänd upphovsperson / Wikimedia Commons",
+      "en": "Unknown author / Wikimedia Commons",
+      "de": "Unbekannter Urheber / Wikimedia Commons",
+      "es": "Autor desconocido / Wikimedia Commons",
+      "fr": "Auteur inconnu / Wikimedia Commons"
+    },
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-al-farabi-den-dygdiga-staden-943"
+  },
+  {
+    "file": "ibn-rushd-forsvarar-filosofin-1180.webp",
+    "id": "ibn-rushd-forsvarar-filosofin-1180",
+    "kind": "historisk",
+    "style": "medeltid",
+    "caption": {
+      "sv": "Ibn Rushd (Averroës) till vänster i ett påhittat samtal med den antike filosofen Porfyrios. Ur Monfredo de Monte Imperialis Liber de herbis, 1300-talet. Licens: Public domain.",
+      "en": "Ibn Rushd (Averroes), left, in an imaginary debate with the ancient philosopher Porphyry. From Monfredo de Monte Imperiali’s Liber de herbis, 14th century. Licence: Public domain.",
+      "de": "Ibn Ruschd (Averroes), links, in einem erfundenen Gespräch mit dem antiken Philosophen Porphyrios. Aus dem Liber de herbis von Monfredo de Monte Imperiali, 14. Jahrhundert. Lizenz: gemeinfrei.",
+      "es": "Ibn Rushd (Averroes), a la izquierda, en un debate imaginario con el filósofo antiguo Porfirio. Del Liber de herbis de Monfredo de Monte Imperiali, siglo XIV. Licencia: dominio público.",
+      "fr": "Ibn Rushd (Averroès), à gauche, dans un débat imaginaire avec le philosophe antique Porphyre. Tiré du Liber de herbis de Monfredo de Monte Imperiali, XIVe siècle. Licence : domaine public."
+    },
+    "credit": "Monfredo de Monte Imperiali / Wikimedia Commons",
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-ibn-rushd-forsvarar-filosofin-1180"
+  },
+  {
+    "file": "zhu-xi-vita-hjortens-grotta-1180.webp",
+    "id": "zhu-xi-vita-hjortens-grotta-1180",
+    "kind": "historisk",
+    "style": "kina-tusch",
+    "caption": {
+      "sv": "Porten till akademin Vita hjortens grotta vid berget Lushan i Kina. Nutida foto (2010) av Gisling, inte från händelsens tid. Licens: CC BY 3.0.",
+      "en": "The gate of the White Deer Grotto Academy at Mount Lu in China. Present-day photo (2010) by Gisling, not from the time of the event. Licence: CC BY 3.0.",
+      "de": "Das Tor der Akademie der Weißen-Hirsch-Grotte am Berg Lu in China. Heutiges Foto (2010) von Gisling, nicht aus der Zeit des Ereignisses. Lizenz: CC BY 3.0.",
+      "es": "La puerta de la Academia de la Gruta del Ciervo Blanco, en el monte Lu, en China. Foto actual (2010) de Gisling, no de la época del acontecimiento. Licencia: CC BY 3.0.",
+      "fr": "La porte de l’académie de la Grotte du Cerf blanc, au mont Lu, en Chine. Photo actuelle (2010) de Gisling, et non de l’époque de l’événement. Licence : CC BY 3.0."
+    },
+    "credit": "Gisling / Wikimedia Commons",
+    "license": "CC BY 3.0",
+    "source": "commons-bild-zhu-xi-vita-hjortens-grotta-1180"
+  },
+  {
+    "file": "nezahualcoyotl-i-texcoco.webp",
+    "id": "nezahualcoyotl-i-texcoco",
+    "kind": "historisk",
+    "style": "aztekisk-kodex",
+    "caption": {
+      "sv": "Nezahualcoyotl i Codex Ixtlilxochitl, daterad till 1584 på filsidan, mer än hundra år efter hans död. Licens: Public domain.",
+      "en": "Nezahualcoyotl in the Codex Ixtlilxochitl, dated 1584 on the file page, more than a hundred years after his death. Licence: Public domain.",
+      "de": "Nezahualcoyotl im Codex Ixtlilxochitl, laut Dateiseite von 1584, mehr als hundert Jahre nach seinem Tod. Lizenz: gemeinfrei.",
+      "es": "Nezahualcóyotl en el Códice Ixtlilxóchitl, fechado en 1584 según la página del archivo, más de cien años después de su muerte. Licencia: dominio público.",
+      "fr": "Nezahualcoyotl dans le Codex Ixtlilxochitl, daté de 1584 sur la page du fichier, plus de cent ans après sa mort. Licence : domaine public."
+    },
+    "credit": {
+      "sv": "Okänd upphovsperson / Wikimedia Commons",
+      "en": "Unknown author / Wikimedia Commons",
+      "de": "Unbekannter Urheber / Wikimedia Commons",
+      "es": "Autor desconocido / Wikimedia Commons",
+      "fr": "Auteur inconnu / Wikimedia Commons"
+    },
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-nezahualcoyotl-i-texcoco"
+  },
+  {
+    "file": "wang-yangming-i-guizhou-1508.webp",
+    "id": "wang-yangming-i-guizhou-1508",
+    "kind": "historisk",
+    "style": "kina-tusch",
+    "caption": {
+      "sv": "Wang Yangming (Wang Shouren) i ett tryckt porträtt ur Wanxiaotang huazhuan (utgåva från 1921 enligt filsidan), långt efter hans egen tid. Licens: Public domain.",
+      "en": "Wang Yangming (Wang Shouren) in a printed portrait from the Wanxiaotang huazhuan (1921 edition according to the file page), long after his own time. Licence: Public domain.",
+      "de": "Wang Yangming (Wang Shouren) auf einem gedruckten Porträt aus dem Wanxiaotang huazhuan (laut Dateiseite Ausgabe von 1921), lange nach seiner eigenen Zeit. Lizenz: gemeinfrei.",
+      "es": "Wang Yangming (Wang Shouren) en un retrato impreso del Wanxiaotang huazhuan (edición de 1921 según la página del archivo), muy posterior a su propia época. Licencia: dominio público.",
+      "fr": "Wang Yangming (Wang Shouren) sur un portrait imprimé tiré du Wanxiaotang huazhuan (édition de 1921 selon la page du fichier), bien postérieur à son époque. Licence : domaine public."
+    },
+    "credit": {
+      "sv": "Okänd upphovsperson / Wikimedia Commons",
+      "en": "Unknown author / Wikimedia Commons",
+      "de": "Unbekannter Urheber / Wikimedia Commons",
+      "es": "Autor desconocido / Wikimedia Commons",
+      "fr": "Auteur inconnu / Wikimedia Commons"
+    },
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-wang-yangming-i-guizhou-1508"
+  },
+  {
+    "file": "machiavelli-skriver-fursten-1513.webp",
+    "id": "machiavelli-skriver-fursten-1513",
+    "kind": "historisk",
+    "style": "renassans",
+    "caption": {
+      "sv": "Titelsidan till en utgåva av Fursten från 1550, tryckt efter Machiavellis död. Licens: Public domain.",
+      "en": "Title page of a 1550 edition of The Prince, printed after Machiavelli’s death. Licence: Public domain.",
+      "de": "Titelblatt einer Ausgabe von „Der Fürst“ aus dem Jahr 1550, gedruckt nach Machiavellis Tod. Lizenz: gemeinfrei.",
+      "es": "Portada de una edición de El príncipe de 1550, impresa tras la muerte de Maquiavelo. Licencia: dominio público.",
+      "fr": "Page de titre d’une édition du Prince de 1550, imprimée après la mort de Machiavel. Licence : domaine public."
+    },
+    "credit": "Biblioteca Nazionale Centrale di Firenze / Wikimedia Commons",
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-machiavelli-skriver-fursten-1513"
+  },
+  {
+    "file": "yi-hwang-dosan-1560.webp",
+    "id": "yi-hwang-dosan-1560",
+    "kind": "historisk",
+    "style": "korea-joseon",
+    "caption": {
+      "sv": "Dosan Seowon i Andong, akademin som lärjungar grundade 1574 till minne av Yi Hwang. Nutida foto (2006) av Steve46814, inte från händelsens tid. Licens: CC BY-SA 3.0.",
+      "en": "Dosan Seowon in Andong, the academy founded by disciples in 1574 in memory of Yi Hwang. Present-day photo (2006) by Steve46814, not from the time of the event. Licence: CC BY-SA 3.0.",
+      "de": "Dosan Seowon in Andong, die Akademie, die Schüler 1574 zum Gedenken an Yi Hwang gründeten. Heutiges Foto (2006) von Steve46814, nicht aus der Zeit des Ereignisses. Lizenz: CC BY-SA 3.0.",
+      "es": "Dosan Seowon, en Andong, la academia que sus discípulos fundaron en 1574 en memoria de Yi Hwang. Foto actual (2006) de Steve46814, no de la época del acontecimiento. Licencia: CC BY-SA 3.0.",
+      "fr": "Dosan Seowon, à Andong, l’académie fondée par des disciples en 1574 à la mémoire de Yi Hwang. Photo actuelle (2006) de Steve46814, et non de l’époque de l’événement. Licence : CC BY-SA 3.0."
+    },
+    "credit": "Steve46814 / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-yi-hwang-dosan-1560"
+  },
+  {
+    "file": "mulla-sadra-de-fyra-resorna-1628.webp",
+    "id": "mulla-sadra-de-fyra-resorna-1628",
+    "kind": "historisk",
+    "style": "islamisk",
+    "caption": {
+      "sv": "Khanskolan i Shiraz i Iran. Nutida foto (2013) av Pouriya farokhi, inte från händelsens tid. Licens: CC BY-SA 4.0.",
+      "en": "The Khan School in Shiraz, Iran. Present-day photo (2013) by Pouriya farokhi, not from the time of the event. Licence: CC BY-SA 4.0.",
+      "de": "Die Khan-Schule in Schiras im Iran. Heutiges Foto (2013) von Pouriya farokhi, nicht aus der Zeit des Ereignisses. Lizenz: CC BY-SA 4.0.",
+      "es": "La escuela Khan de Shiraz, en Irán. Foto actual (2013) de Pouriya farokhi, no de la época del acontecimiento. Licencia: CC BY-SA 4.0.",
+      "fr": "L’école Khan à Chiraz, en Iran. Photo actuelle (2013) de Pouriya farokhi, et non de l’époque de l’événement. Licence : CC BY-SA 4.0."
+    },
+    "credit": "Pouriya farokhi / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-mulla-sadra-de-fyra-resorna-1628"
+  },
+  {
+    "file": "hume-om-manniskans-natur-1734.webp",
+    "id": "hume-om-manniskans-natur-1734",
+    "kind": "historisk",
+    "style": "barock",
+    "caption": {
+      "sv": "Titelsidan till första delen av Humes avhandling om människans natur, tryckt 1739. Licens: Public domain.",
+      "en": "Title page of the first volume of Hume’s Treatise of Human Nature, printed in 1739. Licence: Public domain.",
+      "de": "Titelblatt des ersten Bandes von Humes Traktat über die menschliche Natur, gedruckt 1739. Lizenz: gemeinfrei.",
+      "es": "Portada del primer volumen del Tratado de la naturaleza humana de Hume, impreso en 1739. Licencia: dominio público.",
+      "fr": "Page de titre du premier volume du Traité de la nature humaine de Hume, imprimé en 1739. Licence : domaine public."
+    },
+    "credit": {
+      "sv": "Okänd upphovsperson / Wikimedia Commons",
+      "en": "Unknown author / Wikimedia Commons",
+      "de": "Unbekannter Urheber / Wikimedia Commons",
+      "es": "Autor desconocido / Wikimedia Commons",
+      "fr": "Auteur inconnu / Wikimedia Commons"
+    },
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-hume-om-manniskans-natur-1734"
+  },
+  {
+    "file": "rousseau-fordoms-i-geneve-1762.webp",
+    "id": "rousseau-fordoms-i-geneve-1762",
+    "kind": "historisk",
+    "style": "barock",
+    "caption": {
+      "sv": "Titelsidan till Om samhällsfördraget, Amsterdam 1762. Licens: Public domain.",
+      "en": "Title page of The Social Contract, Amsterdam, 1762. Licence: Public domain.",
+      "de": "Titelblatt von „Vom Gesellschaftsvertrag“, Amsterdam 1762. Lizenz: gemeinfrei.",
+      "es": "Portada de El contrato social, Ámsterdam, 1762. Licencia: dominio público.",
+      "fr": "Page de titre du Contrat social, Amsterdam, 1762. Licence : domaine public."
+    },
+    "credit": {
+      "sv": "Okänd upphovsperson / Wikimedia Commons",
+      "en": "Unknown author / Wikimedia Commons",
+      "de": "Unbekannter Urheber / Wikimedia Commons",
+      "es": "Autor desconocido / Wikimedia Commons",
+      "fr": "Auteur inconnu / Wikimedia Commons"
+    },
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-rousseau-fordoms-i-geneve-1762"
+  },
+  {
+    "file": "hegel-i-jena-1806.webp",
+    "id": "hegel-i-jena-1806",
+    "kind": "historisk",
+    "style": "1800-tal",
+    "caption": {
+      "sv": "Titelsidan till Hegels Andens fenomenologi, med tryckåret 1807. Licens: Public domain.",
+      "en": "Title page of Hegel’s Phenomenology of Spirit, dated 1807. Licence: Public domain.",
+      "de": "Titelblatt von Hegels „Phänomenologie des Geistes“ mit der Jahreszahl 1807. Lizenz: gemeinfrei.",
+      "es": "Portada de la Fenomenología del espíritu de Hegel, con el año 1807. Licencia: dominio público.",
+      "fr": "Page de titre de la Phénoménologie de l’esprit de Hegel, datée de 1807. Licence : domaine public."
+    },
+    "credit": {
+      "sv": "Okänd upphovsperson / Wikimedia Commons",
+      "en": "Unknown author / Wikimedia Commons",
+      "de": "Unbekannter Urheber / Wikimedia Commons",
+      "es": "Autor desconocido / Wikimedia Commons",
+      "fr": "Auteur inconnu / Wikimedia Commons"
+    },
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-hegel-i-jena-1806"
+  },
+  {
+    "file": "kierkegaard-antingen-eller-1843.webp",
+    "id": "kierkegaard-antingen-eller-1843",
+    "kind": "historisk",
+    "style": "1800-tal",
+    "caption": {
+      "sv": "Titelsidan till Antingen – eller, Köpenhamn 1843. Utgivaren kallas ”Victor Eremita”, en av Kierkegaards pseudonymer. Licens: Public domain.",
+      "en": "Title page of Either/Or, Copenhagen, 1843. The editor is named as “Victor Eremita”, one of Kierkegaard’s pseudonyms. Licence: Public domain.",
+      "de": "Titelblatt von „Entweder – Oder“, Kopenhagen 1843. Als Herausgeber steht dort „Victor Eremita“, eines von Kierkegaards Pseudonymen. Lizenz: gemeinfrei.",
+      "es": "Portada de O lo uno o lo otro, Copenhague, 1843. Como editor figura «Victor Eremita», uno de los seudónimos de Kierkegaard. Licencia: dominio público.",
+      "fr": "Page de titre de Ou bien… ou bien, Copenhague, 1843. L’éditeur y est nommé « Victor Eremita », l’un des pseudonymes de Kierkegaard. Licence : domaine public."
+    },
+    "credit": {
+      "sv": "Okänd upphovsperson / Wikimedia Commons",
+      "en": "Unknown author / Wikimedia Commons",
+      "de": "Unbekannter Urheber / Wikimedia Commons",
+      "es": "Autor desconocido / Wikimedia Commons",
+      "fr": "Auteur inconnu / Wikimedia Commons"
+    },
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-kierkegaard-antingen-eller-1843"
+  },
+  {
+    "file": "platons-akademi-grundas.webp",
+    "id": "platons-akademi-grundas",
+    "kind": "historisk",
+    "style": "antik",
+    "caption": {
+      "sv": "Mosaik från Pompeji, 1:a århundradet e.Kr., som brukar tolkas som Platons akademi. Den gjordes flera hundra år efter händelsen. Licens: Public domain.",
+      "en": "Mosaic from Pompeii, 1st century CE, usually interpreted as Plato’s Academy. It was made several hundred years after the event. Licence: Public domain.",
+      "de": "Mosaik aus Pompeji, 1. Jahrhundert n. Chr., das meist als Platons Akademie gedeutet wird. Es entstand mehrere Hundert Jahre nach dem Ereignis. Lizenz: gemeinfrei.",
+      "es": "Mosaico de Pompeya, siglo I d. C., que suele interpretarse como la Academia de Platón. Se hizo varios siglos después del acontecimiento. Licencia: dominio público.",
+      "fr": "Mosaïque de Pompéi, Ier siècle apr. J.-C., généralement interprétée comme l’Académie de Platon. Elle date de plusieurs siècles après l’événement. Licence : domaine public."
+    },
+    "credit": {
+      "sv": "Okänd upphovsperson / Wikimedia Commons",
+      "en": "Unknown author / Wikimedia Commons",
+      "de": "Unbekannter Urheber / Wikimedia Commons",
+      "es": "Autor desconocido / Wikimedia Commons",
+      "fr": "Auteur inconnu / Wikimedia Commons"
+    },
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-platons-akademi-grundas"
+  },
+  {
+    "file": "zenon-fran-kition.webp",
+    "id": "zenon-fran-kition",
+    "kind": "historisk",
+    "style": "antik",
+    "caption": {
+      "sv": "Byst av Zenon i arkeologiska museet i Neapel. Foto (1969) av Paolo Monti, inte från händelsens tid. Licens: CC BY-SA 4.0.",
+      "en": "Bust of Zeno in the archaeological museum in Naples. Photo (1969) by Paolo Monti, not from the time of the event. Licence: CC BY-SA 4.0.",
+      "de": "Büste des Zenon im Archäologischen Museum in Neapel. Foto (1969) von Paolo Monti, nicht aus der Zeit des Ereignisses. Lizenz: CC BY-SA 4.0.",
+      "es": "Busto de Zenón en el museo arqueológico de Nápoles. Foto (1969) de Paolo Monti, no de la época del acontecimiento. Licencia: CC BY-SA 4.0.",
+      "fr": "Buste de Zénon au musée archéologique de Naples. Photo (1969) de Paolo Monti, et non de l’époque de l’événement. Licence : CC BY-SA 4.0."
+    },
+    "credit": "Paolo Monti / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-zenon-fran-kition"
+  },
+  {
+    "file": "nagarjuna-mulamadhyamakakarika.webp",
+    "id": "nagarjuna-mulamadhyamakakarika",
+    "kind": "historisk",
+    "style": "indien-relief",
+    "caption": {
+      "sv": "Modern relief av Nāgārjuna på stupan i Buddhavanam i Telangana, gjord långt efter hans tid. Nutida foto (2024) av Anandajoti, inte från händelsens tid. Licens: CC BY-SA 4.0.",
+      "en": "Modern relief of Nāgārjuna on the stupa at Buddhavanam in Telangana, made long after his time. Present-day photo (2024) by Anandajoti, not from the time of the event. Licence: CC BY-SA 4.0.",
+      "de": "Modernes Relief Nāgārjunas an der Stupa von Buddhavanam in Telangana, lange nach seiner Zeit entstanden. Heutiges Foto (2024) von Anandajoti, nicht aus der Zeit des Ereignisses. Lizenz: CC BY-SA 4.0.",
+      "es": "Relieve moderno de Nāgārjuna en la estupa de Buddhavanam, en Telangana, muy posterior a su época. Foto actual (2024) de Anandajoti, no de la época del acontecimiento. Licencia: CC BY-SA 4.0.",
+      "fr": "Relief moderne de Nāgārjuna sur le stupa de Buddhavanam, au Telangana, bien postérieur à son époque. Photo actuelle (2024) de Anandajoti, et non de l’époque de l’événement. Licence : CC BY-SA 4.0."
+    },
+    "credit": "Anandajoti / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-nagarjuna-mulamadhyamakakarika"
+  },
+  {
+    "file": "descartes-avhandling-om-metoden.webp",
+    "id": "descartes-avhandling-om-metoden",
+    "kind": "historisk",
+    "style": "barock",
+    "caption": {
+      "sv": "Titelsidan till första utgåvan av Avhandling om metoden, Leiden 1637. Licens: Public domain.",
+      "en": "Title page of the first edition of the Discourse on the Method, Leiden, 1637. Licence: Public domain.",
+      "de": "Titelblatt der Erstausgabe der „Abhandlung über die Methode“, Leiden 1637. Lizenz: gemeinfrei.",
+      "es": "Portada de la primera edición del Discurso del método, Leiden, 1637. Licencia: dominio público.",
+      "fr": "Page de titre de la première édition du Discours de la méthode, Leyde, 1637. Licence : domaine public."
+    },
+    "credit": {
+      "sv": "Okänd upphovsperson / Wikimedia Commons",
+      "en": "Unknown author / Wikimedia Commons",
+      "de": "Unbekannter Urheber / Wikimedia Commons",
+      "es": "Autor desconocido / Wikimedia Commons",
+      "fr": "Auteur inconnu / Wikimedia Commons"
+    },
+    "license": {
+      "sv": "Public domain",
+      "en": "Public domain",
+      "de": "gemeinfrei",
+      "es": "dominio público",
+      "fr": "domaine public"
+    },
+    "source": "commons-bild-descartes-avhandling-om-metoden"
+  },
+  {
+    "file": "beauvoir-det-andra-konet-1949.webp",
+    "id": "beauvoir-det-andra-konet-1949",
+    "kind": "historisk",
+    "style": "affisch",
+    "caption": {
+      "sv": "Simone de Beauvoir vid ankomsten till Israel. Foto (1967) av Moshe Milner, inte från händelsens tid. Licens: CC BY-SA 3.0.",
+      "en": "Simone de Beauvoir arriving in Israel. Photo (1967) by Moshe Milner, not from the time of the event. Licence: CC BY-SA 3.0.",
+      "de": "Simone de Beauvoir bei der Ankunft in Israel. Foto (1967) von Moshe Milner, nicht aus der Zeit des Ereignisses. Lizenz: CC BY-SA 3.0.",
+      "es": "Simone de Beauvoir a su llegada a Israel. Foto (1967) de Moshe Milner, no de la época del acontecimiento. Licencia: CC BY-SA 3.0.",
+      "fr": "Simone de Beauvoir à son arrivée en Israël. Photo (1967) de Moshe Milner, et non de l’époque de l’événement. Licence : CC BY-SA 3.0."
+    },
+    "credit": "Moshe Milner / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "commons-bild-beauvoir-det-andra-konet-1949"
+  },
+  {
+    "file": "oruka-kenyas-visa-1970-talet.webp",
+    "id": "oruka-kenyas-visa-1970-talet",
+    "kind": "historisk",
+    "style": "rymdalder",
+    "caption": {
+      "sv": "Nairobiuniversitetets nutida höghus University of Nairobi Tower. Nutida foto (2023) av EstherWikipedian, inte från händelsens tid. Licens: CC BY-SA 4.0.",
+      "en": "The present-day high-rise University of Nairobi Tower. Present-day photo (2023) by EstherWikipedian, not from the time of the event. Licence: CC BY-SA 4.0.",
+      "de": "Das heutige Hochhaus der Universität Nairobi, der University of Nairobi Tower. Heutiges Foto (2023) von EstherWikipedian, nicht aus der Zeit des Ereignisses. Lizenz: CC BY-SA 4.0.",
+      "es": "El rascacielos actual de la Universidad de Nairobi, la University of Nairobi Tower. Foto actual (2023) de EstherWikipedian, no de la época del acontecimiento. Licencia: CC BY-SA 4.0.",
+      "fr": "La tour actuelle de l’université de Nairobi, la University of Nairobi Tower. Photo actuelle (2023) de EstherWikipedian, et non de l’époque de l’événement. Licence : CC BY-SA 4.0."
+    },
+    "credit": "EstherWikipedian / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "commons-bild-oruka-kenyas-visa-1970-talet"
+  },
+  {
+    "file": "upanishaderna-vaxer-fram.webp",
+    "id": "upanishaderna-vaxer-fram",
+    "kind": "historisk",
+    "style": "indien-relief",
+    "caption": {
+      "sv": "En upanishad i en handskrift av Samaveda på palmblad, sanskrit med malayalamskrift, bevarad i Kerala. Avskriften gjordes 1800–1850 enligt filsidan, långt efter att texten kom till. Licens: CC0.",
+      "en": "An Upanishad in a palm-leaf manuscript of the Samaveda, Sanskrit in Malayalam script, preserved in Kerala. The copy was made in 1800–1850 according to the file page, long after the text was composed. Licence: CC0.",
+      "de": "Eine Upanishad in einer Palmblatt-Handschrift des Samaveda, Sanskrit in Malayalam-Schrift, aufbewahrt in Kerala. Die Abschrift entstand laut Dateiseite 1800–1850, lange nach dem Text. Lizenz: CC0.",
+      "es": "Una Upanishad en un manuscrito del Samaveda en hoja de palma, sánscrito en escritura malayalam, conservado en Kerala. La copia se hizo entre 1800 y 1850 según la página del archivo, mucho después del texto. Licencia: CC0.",
+      "fr": "Une Upanishad dans un manuscrit du Samaveda sur feuille de palmier, en sanskrit et en écriture malayalam, conservé au Kerala. La copie date de 1800-1850 selon la page du fichier, bien après la composition du texte. Licence : CC0."
+    },
+    "credit": "Ms Sarah Welch / Wikimedia Commons",
+    "license": "CC0",
+    "source": "commons-bild-upanishaderna-vaxer-fram"
   }
 ]
