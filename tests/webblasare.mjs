@@ -5697,6 +5697,10 @@ async function run(browser, vp) {
         return ['Mytologi', ...v.intros.flatMap(i => [u[`prova.vasen.brief.${i.id}`], ...i.beings])]; });
       if (intros.length < 4 || s.ordning.join('|') !== vantad.join('|') || !vantad.join('|').startsWith('Mytologi|Grekisk mytologi i korthet|herakles|Nordisk mytologi i korthet|tor')) throw new Error(`ordningen: ${s.ordning.join('|')}`);
       if (s.nycklar || s.bred || !s.text.every(Boolean)) throw new Error(JSON.stringify(s));
+      // Besläktat (#5603) fylls i när religionsdatan har lästs, och bara hos mytologier som har ett dokumenterat samband
+      await d.locator('[data-beslaktat="persisk"] h5').waitFor({ state: 'attached', timeout: T.load });
+      const slakt = await d.evaluate(x => ({ med: x.querySelector('[data-beslaktat="persisk"]').textContent, utan: x.querySelector('[data-beslaktat="finsk"]').textContent, bred: x.scrollWidth > x.clientWidth }));
+      if (!/Avesta/.test(slakt.med) || slakt.utan || slakt.bred) throw new Error(`Besläktat: ${JSON.stringify(slakt)}`);
       // Besökarens egen rullning, inte scrollIntoView, som också rullar en ruta med overflow: hidden. Mushjulet på datorn, ett svep med fingret på mobil (#5508)
       const rulla = async () => {
         const b = await d.boundingBox(), x = b.x + b.width / 2;
@@ -8741,7 +8745,7 @@ async function run(browser, vp) {
   });
 
   // #1920: vanliga turer (utan uppgifter) med egna punkter. Alla tre statusrubrikerna, källa per punkt och ingen rullning i sidled
-  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'popol-vuh-hjaltetvillingarna', 'den-femte-solen', 'gilgamesh-inanna-och-marduk', 'shango-oya-och-osun', 'aeneas-romulus-och-remus', 'lugh-cu-chulainn-och-branwen', 'tatueringarnas-historia', 'punktskriftens-historia', 'kalevala-och-runosangarna', 'shahnameh-zahhak-simorg-och-rostam', 'viracocha-manco-capac-och-pachamama', 'nuwa-yu-och-chang-e', 'buddhas-liv-och-jatakaberattelserna', 'rangi-maui-och-hinemoa', 'nyame-asase-yaa-och-ananse', 'perun-volos-och-svantevit', 'kaggen-unkulunkulu-och-tsodilo', 'dangun-jumong-och-jejus-gudar', 'namarrkon-narransjon-och-budj-bim', 'sedna-nerrivik-och-manens-man']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
+  for (const turId of ['tre-platser-1325', 'indiska-oceanens-handel', 'over-stilla-havet', 'vad-vet-vi-egentligen', 'hur-vet-vi-det-har', 'osmanska-riket-fall', 'mongolvaldet-fall', 'mogulriket-fall', 'ming-fall', 'abbasidkalifatet-fall', 'det-har-har-du-hort', 'tor-och-ragnarok', 'herakles-tolv-arbeten', 'osiris-isis-och-horus', 'rama-och-sita', 'pele-hiiaka-och-maui', 'amaterasu-och-japans-gudar', 'popol-vuh-hjaltetvillingarna', 'den-femte-solen', 'gilgamesh-inanna-och-marduk', 'shango-oya-och-osun', 'aeneas-romulus-och-remus', 'lugh-cu-chulainn-och-branwen', 'tatueringarnas-historia', 'punktskriftens-historia', 'kalevala-och-runosangarna', 'shahnameh-zahhak-simorg-och-rostam', 'viracocha-manco-capac-och-pachamama', 'nuwa-yu-och-chang-e', 'buddhas-liv-och-jatakaberattelserna', 'rangi-maui-och-hinemoa', 'nyame-asase-yaa-och-ananse', 'perun-volos-och-svantevit', 'kaggen-unkulunkulu-och-tsodilo', 'dangun-jumong-och-jejus-gudar', 'namarrkon-narransjon-och-budj-bim', 'sedna-nerrivik-och-manens-man', 'berattelser-som-vandrar']) await check(`turkortet: slutkortet för ${turId} visar turens egna punkter under alla tre rubrikerna (#1920)`, async () => {
     const turen = JSON.parse(fs.readFileSync(`data/turer/${turId}.json`, 'utf8'));
     const lp = await context.newPage();
     const errs = [];
@@ -22558,6 +22562,38 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     }
   });
 
+  // Besläktat (#5603): religionens kort visar sambanden ur data/religions.json (related), och knappen öppnar den andra religionens kort
+  await check('Besläktat: religionens kort visar sambanden och länkar till de andra (#5603)', async () => {
+    const { tp, tctx, errs } = await touchPage({ width: 400, height: 800 });
+    try {
+      await tp.goto(`${BASE}?lang=sv#y=1325&l=religions`, { waitUntil: 'domcontentloaded' });
+      await tp.locator('#loading').waitFor({ state: 'hidden', timeout: T.load });
+      const knapp = tp.locator('#religion-list [data-religion-card="samisk"]');
+      await knapp.waitFor({ state: 'attached', timeout: T.load });
+      await knapp.dispatchEvent('click');
+      const rader = tp.locator('#detail [data-related]');
+      await rader.first().waitFor({ state: 'visible', timeout: T.step });
+      const las = () => tp.evaluate(() => ({ rad: [...document.querySelectorAll('#detail [data-related]')].map(e => e.dataset.related).join(),
+        till: [...document.querySelectorAll('#detail [data-related-religion]')].map(e => e.dataset.relatedReligion),
+        bred: document.documentElement.scrollWidth > innerWidth || document.querySelector('#detail').scrollWidth > document.querySelector('#detail').clientWidth }));
+      const { related } = await tp.evaluate(async () => (await fetch('data/religions.json')).json());
+      const vantat = id => related.filter(x => x.between.includes(id)).map(x => x.id).join();
+      const s = await las();
+      if (s.rad !== vantat('samisk') || !s.till.includes('germansk') || s.bred) throw new Error(`samisk: ${JSON.stringify(s)}`);
+      await tp.locator('#detail [data-related-religion="germansk"]').first().click();
+      await tp.waitForFunction(v => [...document.querySelectorAll('#detail [data-related]')].map(e => e.dataset.related).join() === v, vantat('germansk'), { timeout: T.step });
+      if (!(await tp.evaluate(() => document.activeElement?.matches('#detail [data-close]')))) throw new Error('fokus följde inte med till det nya kortet');
+      if ((await las()).bred) throw new Error('germansk: rutan rullar i sidled');
+      // Ett kort utan dokumenterat samband visar inget avsnitt
+      const utan = (await tp.evaluate(() => [...document.querySelectorAll('#religion-list [data-religion-card]')].map(b => b.dataset.religionCard))).find(id => !vantat(id));
+      if (!utan) throw new Error('listan har inget kort utan samband att prova');
+      await tp.locator(`#religion-list [data-religion-card="${utan}"]`).dispatchEvent('click');
+      await tp.waitForFunction(id => document.querySelector('#detail')?.dataset.facts?.includes(id) || !document.querySelector('#detail [data-related]'), utan, { timeout: T.step });
+      if (!(await tp.locator('#detail h3').count()) || await rader.count()) throw new Error(`${utan} har avsnittet Besläktat`);
+      if (errs.length) throw new Error(errs.join('; '));
+    } finally { await tctx.close(); }
+  });
+
   // Tro utan stat som kort (#2615, beslut docs/beslut/2026-12-03-tro-utan-stat-kort-873.md): en post utan snapshots får inte krascha lagret
   // eller Fokus. Kortet öppnas från Lager → Religioner, är tidlöst (ingen rad Året på tidslinjen, samma innehåll vilket år det än är),
   // har Tidsram, Status och Källurval först, står inte i Fokus-menyn och en adress till det ger ett besked i stället för ett fokus.
@@ -35328,7 +35364,8 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       await post.locator('.amne-religion').first().waitFor({ state: 'visible', timeout: T.step });
       const grupper = await post.locator('.amne-grupp-rubrik').allTextContents();
       const myter = await tp.evaluate(async () => (await (await fetch('data/amnen.json')).json()).amnen.flatMap(a => a.mytologier ?? []).map(m => m.namn.sv));
-      if (myter.length < 3 || !new RegExp(`^Religioner \\(\\d{2}\\)\\|Mytologier \\(${myter.length}\\)`).test(grupper.join('|'))) throw new Error(`underämnena: ${grupper.join('|')}`);
+      const turer = await tp.evaluate(async () => (await (await fetch('data/amnen.json')).json()).amnen.find(a => a.id === 'tro').turer?.length ?? 0); // Berättelser som vandrar (#5603)
+      if (myter.length < 3 || !new RegExp(`^Religioner \\(\\d{2}\\)\\|${turer ? `Turer i ämnet \\(${turer}\\)\\|` : ''}Mytologier \\(${myter.length}\\)`).test(grupper.join('|'))) throw new Error(`underämnena: ${grupper.join('|')}`);
       const namn = await post.locator('.amne-mytologi-namn').allTextContents();
       if (namn.join('|') !== myter.join('|')) throw new Error(`mytologierna: ${namn.join('|')}`);
       const scroll = await tp.evaluate(() => { const a = document.getElementById('amne-ark'); return Math.max(document.documentElement.scrollWidth - innerWidth, a.scrollWidth - a.clientWidth); });

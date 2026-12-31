@@ -3281,6 +3281,7 @@
         "wp-abony",
         "wp-aboriginal-tasmanians",
         "wp-aboriginal-tent-embassy",
+        "wp-abrahamic-religions",
         "wp-absalon",
         "wp-abuko-nature-reserve",
         "wp-abydos-egypt",
@@ -3314,6 +3315,7 @@
         "wp-adelaide-oval",
         "wp-adena-culture",
         "wp-adolphe-grand-duke-of-luxembourg",
+        "wp-adonis",
         "wp-adrar-bous",
         "wp-adulis",
         "wp-adwa",
@@ -3471,6 +3473,7 @@
         "wp-amsa-dong",
         "wp-amsterdam",
         "wp-amsterdam-centraal-coord",
+        "wp-amun",
         "wp-anacaona",
         "wp-anadyrsk",
         "wp-anagarika-dharmapala",
@@ -3658,6 +3661,7 @@
         "wp-assur",
         "wp-assyria",
         "wp-assyrian-eclipse",
+        "wp-astarte",
         "wp-asterix-satellit",
         "wp-astoria-oregon",
         "wp-astrakhan",
@@ -3676,7 +3680,9 @@
         "wp-athabaskan-languages",
         "wp-athens",
         "wp-atlantic-slave-trade",
+        "wp-atra-hasis",
         "wp-atropatene",
+        "wp-attar-god",
         "wp-attock",
         "wp-atuatuca",
         "wp-atuona",
@@ -3739,6 +3745,7 @@
         "wp-azuchi-castle",
         "wp-azul",
         "wp-ba-dinh-square",
+        "wp-baal-cycle",
         "wp-baalbek",
         "wp-bab",
         "wp-babi-yar",
@@ -3747,6 +3754,7 @@
         "wp-babylon-fortress",
         "wp-babylonia",
         "wp-babylonian-astronomical-diaries",
+        "wp-babylonian-captivity",
         "wp-bac-ninh-campaign",
         "wp-badami",
         "wp-badarian-culture",
@@ -4155,6 +4163,7 @@
         "wp-bringing-them-home",
         "wp-british-empire",
         "wp-british-heavy-tanks-ww1",
+        "wp-british-museum",
         "wp-broad-street-cholera-1854",
         "wp-brodie-helmet",
         "wp-bromsebro-1645",
@@ -4401,6 +4410,7 @@
         "wp-changu-narayan-temple",
         "wp-chankillo",
         "wp-chanyuan-treaty",
+        "wp-chaoskampf",
         "wp-chaoyang-liaoning",
         "wp-chappe-telegraph",
         "wp-charax-spasinu",
@@ -4498,6 +4508,8 @@
         "wp-christiania-theatre",
         "wp-christianisation-anglo-saxon-england",
         "wp-christianity",
+        "wp-christianity-and-islam",
+        "wp-christianity-and-judaism",
         "wp-christianization-armenia",
         "wp-christianization-hungary",
         "wp-christianization-iberia",
@@ -4728,6 +4740,7 @@
         "wp-cristo-rei-of-dili",
         "wp-croatia",
         "wp-croatian-war-of-independence",
+        "wp-crossing-the-red-sea",
         "wp-crotone",
         "wp-crow-creek-massacre",
         "wp-crown-of-aragon",
@@ -4889,6 +4902,7 @@
         "wp-derg",
         "wp-deriba-caldera",
         "wp-descent-of-inanna",
+        "wp-deucalion",
         "wp-devin-castle",
         "wp-devonian",
         "wp-dhaka",
@@ -4994,6 +5008,7 @@
         "wp-duhok",
         "wp-dujiangyan",
         "wp-duke-kahanamoku",
+        "wp-dumuzid",
         "wp-dunadd",
         "wp-dunedin",
         "wp-dunfermline",
@@ -5018,6 +5033,7 @@
         "wp-dutch-mauritius",
         "wp-dutch-republic",
         "wp-duyfken",
+        "wp-dying-and-rising-god",
         "wp-dzungar-khanate",
         "wp-early-cholas",
         "wp-early-christian-necropolis-pecs",
@@ -5067,6 +5083,7 @@
         "wp-egyptian-hittite-treaty",
         "wp-egyptian-language",
         "wp-egyptian-museum",
+        "wp-egyptian-museum-berlin",
         "wp-egyptian-national-railways",
         "wp-egyptian-revolution-1919",
         "wp-egyptian-revolution-1952",
@@ -5735,6 +5752,7 @@
         "wp-gelre-armorial",
         "wp-general-government",
         "wp-general-post-office-dublin",
+        "wp-genesis-flood-narrative",
         "wp-geneva",
         "wp-geneva-conventions",
         "wp-genghis-khan",
@@ -5781,6 +5799,7 @@
         "wp-ghurid-dynasty",
         "wp-giant-panda",
         "wp-gibran-museum",
+        "wp-gilgamesh-flood-myth",
         "wp-gilgit",
         "wp-gingindlovu",
         "wp-giotto-spacecraft",
@@ -6411,6 +6430,7 @@
         "wp-hopewell-tradition",
         "wp-hopi-language",
         "wp-hora-mountain",
+        "wp-horagalles",
         "wp-hormuz-island",
         "wp-horrs-island",
         "wp-horse-in-motion",
@@ -6564,6 +6584,7 @@
         "wp-indian-ocean-slave-trade",
         "wp-indian-ocean-trade",
         "wp-indian-rebellion-1857",
+        "wp-indian-religions",
         "wp-indian-removal-act",
         "wp-indianapolis-motor-speedway",
         "wp-indigenous-australian-art",
@@ -6596,6 +6617,7 @@
         "wp-international-sanitary-conferences",
         "wp-international-space-station",
         "wp-international-telecommunication-union",
+        "wp-interpretatio-graeca",
         "wp-interpretation-of-dreams",
         "wp-inti-raymi",
         "wp-inuit-religion",
@@ -6631,6 +6653,7 @@
         "wp-ishak-pasha-palace",
         "wp-ishango",
         "wp-ishango-bone",
+        "wp-isis",
         "wp-isla-del-sol",
         "wp-islam",
         "wp-islam-in-the-maldives",
@@ -6918,6 +6941,7 @@
         "wp-karl-drais",
         "wp-karlowitz",
         "wp-karlshorst-museum",
+        "wp-karna",
         "wp-karnataka",
         "wp-kart-dynasty",
         "wp-kartarpur-corridor",
@@ -7187,6 +7211,7 @@
         "wp-kuk-swamp",
         "wp-kukawa",
         "wp-kukuliskiai",
+        "wp-kukulkan",
         "wp-kul-tigin",
         "wp-kullervo-sibelius",
         "wp-kulubnarti",
@@ -7289,6 +7314,7 @@
         "wp-lake-rotoma",
         "wp-lake-rotorua",
         "wp-lake-stymphalia",
+        "wp-lake-timsah",
         "wp-lake-turkana",
         "wp-lake-victoria",
         "wp-lake-wallace",
@@ -7742,7 +7768,9 @@
         "wp-matsu-islands",
         "wp-matsumoto-castle",
         "wp-matsya",
+        "wp-matsya-avatar",
         "wp-mauer-1",
+        "wp-maui",
         "wp-maui-mythology",
         "wp-maui-pomare",
         "wp-maukharis-of-kannauj",
@@ -7951,6 +7979,7 @@
         "wp-moturiki",
         "wp-mounana",
         "wp-moundville",
+        "wp-mount-ararat",
         "wp-mount-aso",
         "wp-mount-batur",
         "wp-mount-churchill",
@@ -7974,6 +8003,7 @@
         "wp-mount-meager-massif",
         "wp-mount-meru-tanzania",
         "wp-mount-nyiragongo",
+        "wp-mount-parnassus",
         "wp-mount-pelee-1902",
         "wp-mount-ruapehu",
         "wp-mount-st-helens",
@@ -8686,6 +8716,7 @@
         "wp-phra-nakhon-si-ayutthaya-city",
         "wp-phrygia",
         "wp-phu-xuan",
+        "wp-pi-ramesses",
         "wp-pichincha",
         "wp-picketts-charge",
         "wp-pico-do-fogo",
@@ -8823,6 +8854,8 @@
         "wp-prospero",
         "wp-protectorate-of-bohemia-and-moravia",
         "wp-proterozoic",
+        "wp-proto-indo-european-mythology",
+        "wp-proto-indo-iranian-religion",
         "wp-proto-sinaitic-script",
         "wp-provence-alpes-cote-dazur",
         "wp-provisional-government-bangladesh",
@@ -9314,6 +9347,7 @@
         "wp-sarbadars",
         "wp-sardis",
         "wp-sarek-national-park",
+        "wp-sargon-of-akkad",
         "wp-sarnath",
         "wp-sarpsborg",
         "wp-sasanian-empire",
@@ -9439,6 +9473,7 @@
         "wp-shanxi",
         "wp-shaoxing",
         "wp-sharpeville-massacre",
+        "wp-shatapatha-brahmana",
         "wp-she-county-anhui",
         "wp-sheba",
         "wp-shefa-province",
@@ -9453,6 +9488,7 @@
         "wp-shigir-idol",
         "wp-shimbra-kure",
         "wp-shin-sawbu",
+        "wp-shinbutsu-shugo",
         "wp-shinhidaka-hokkaido",
         "wp-shinto",
         "wp-shipibo-conibo",
@@ -9726,6 +9762,7 @@
         "wp-springfield-college",
         "wp-sputnik",
         "wp-sputnik-2",
+        "wp-sramana",
         "wp-srebrenica-massacre",
         "wp-sremski-karlovci",
         "wp-sri-jayawardenepura-kotte",
@@ -10259,6 +10296,7 @@
         "wp-tecciztecatl",
         "wp-technion",
         "wp-tegucigalpa",
+        "wp-tehom",
         "wp-tehran",
         "wp-tehran-conference",
         "wp-tekkiye-mosque",
@@ -10273,6 +10311,7 @@
         "wp-telstar-1",
         "wp-temple-at-uppsala",
         "wp-temple-inscriptions",
+        "wp-temple-mount",
         "wp-temple-of-artemis",
         "wp-temple-of-augustus-and-rome",
         "wp-temple-of-bel",
@@ -10384,6 +10423,7 @@
         "wp-three-crowns",
         "wp-three-gorges-dam",
         "wp-three-sisters-agriculture",
+        "wp-three-teachings",
         "wp-thrilla-in-manila",
         "wp-thulamela",
         "wp-thule-people",
@@ -10968,6 +11008,7 @@
         "wp-west-berlin",
         "wp-west-francia",
         "wp-west-germany",
+        "wp-westcar-papyrus",
         "wp-westerbork-transit-camp",
         "wp-western-african-ebola-epidemic",
         "wp-western-australia",
@@ -16583,6 +16624,23 @@
       ]
     },
     {
+      "license": "Store norske leksikon, begränsad återanvändning (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "snl-afrodite",
+        "snl-dumuzi",
+        "snl-indoeuropeisk-religion",
+        "snl-jainisme",
+        "snl-kristendom",
+        "snl-moses",
+        "snl-romersk-religion",
+        "snl-santeria",
+        "snl-sikhisme",
+        "snl-syndflod",
+        "snl-ugarit",
+        "snl-zoroastrisme"
+      ]
+    },
+    {
       "license": "Store norske leksikon, fri licens enligt artikelns metadata (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "snl-amal",
@@ -16880,6 +16938,12 @@
       ]
     },
     {
+      "license": "© Ancient Egypt Online (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "aeo-westcar-pendant"
+      ]
+    },
+    {
       "license": "© Antiquity Publications (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "chirikure-2013-stora-zimbabwe"
@@ -16922,6 +16986,12 @@
       "license": "© Bega (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "vegemite-heritage"
+      ]
+    },
+    {
+      "license": "© Bryn Mawr Classical Review (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "bmcr-mettinger-2002"
       ]
     },
     {
@@ -17053,6 +17123,12 @@
       ]
     },
     {
+      "license": "© Faithlife (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "logos-heiser-moses"
+      ]
+    },
+    {
       "license": "© Finestre sull’Arte (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "finestre-caravaggio-malta"
@@ -17094,6 +17170,12 @@
       "sourceIds": [
         "gaaltije-om-oss",
         "gaaltije-samer-i-staare"
+      ]
+    },
+    {
+      "license": "© Gale/Encyclopedia.com (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "encyclopedia-smith-dying-gods"
       ]
     },
     {
@@ -17195,6 +17277,23 @@
       "license": "© JSTOR Daily (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "jstor-daily-potato-chip"
+      ]
+    },
+    {
+      "license": "© Jewish Publication Society (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "sefaria-exodus-14",
+        "sefaria-exodus-2",
+        "sefaria-ezekiel-8",
+        "sefaria-genesis-1",
+        "sefaria-genesis-8",
+        "sefaria-isaiah-51"
+      ]
+    },
+    {
+      "license": "© Jewish Publication Society/My Jewish Learning (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "mjl-sarna-moses"
       ]
     },
     {
@@ -17366,6 +17465,12 @@
       "license": "© Merrie Monarch Festival (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "merrie-monarch-history"
+      ]
+    },
+    {
+      "license": "© Michael Zank (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "bu-zank-enuma-elish"
       ]
     },
     {
@@ -17557,6 +17662,14 @@
       ]
     },
     {
+      "license": "© Quran.com (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "quran-11-42",
+        "quran-20-38",
+        "quran-26-61"
+      ]
+    },
+    {
       "license": "© RNZ (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "rnz-pacific-games-2015",
@@ -17675,6 +17788,7 @@
     {
       "license": "© Springer (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "batto-2015-exodus",
         "bea-ulugh-beg"
       ]
     },
@@ -17684,6 +17798,12 @@
         "ioannidis-2021-polynesien",
         "lu-2005-nudlar-lajia",
         "lu-2014-nudlar-lajia"
+      ]
+    },
+    {
+      "license": "© St. Mary’s University (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "stmarys-reed-sea"
       ]
     },
     {
@@ -17950,6 +18070,20 @@
       "license": "© The University of the West Indies Seismic Research Centre (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "uwi-src-saint-vincent"
+      ]
+    },
+    {
+      "license": "© TheTorah.com (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "thetorah-day-flood",
+        "thetorah-dolansky-creation",
+        "thetorah-roskop-moses"
+      ]
+    },
+    {
+      "license": "© Theoi Project (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "theoi-deukalion"
       ]
     },
     {

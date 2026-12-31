@@ -29,7 +29,7 @@ js/i18n.js            språkval och gränssnittets texter: ui('nyckel') ur data/
 js/url-state.js       adressformatet för delbara länkar och Bakåt/Framåt (#501, #64); fälten j och js bär jämförelsens andra tid och skiljelinje (#3550)
 js/search-index.js    sökningens index och matchning (#570)
 js/theme-lines.js    ett temas linjer: themeRouteIds(routes, eventIds) ger id:n på de synliga linjer vars route.event hör till temats händelser; inget nytt fält i data (#3465)
-js/religion-card.js   tro utan stat som kort (en post i data/religions.json utan snapshots): tidlöst kort med raderna Tidsram, Status och Källurval, delas med testerna (#2615)
+js/religion-card.js   tro utan stat som kort (en post i data/religions.json utan snapshots): tidlöst kort med raderna Tidsram, Status och Källurval; sambanden i avsnittet Besläktat (#5603); delas med testerna (#2615)
 js/place-search.js    "Vad hände här?": platsförslag och händelser inom 300 km, i tidsordning (#15)
 js/footprint.js       händelsens yta (fältet footprint, en Polygon): kontrollen av ringen och träffen för ett klick (#3461)
 js/global-events.js   händelser som gäller hela jorden (scope "global"): isGlobal, hasPoint, splitGlobal och urvalet för rutan Hela jorden (#3386)
