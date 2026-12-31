@@ -6469,6 +6469,16 @@ async function run(browser, vp) {
       ok(/Illustration|Illustrat|Ilustración/.test(utan.caption), `bilden är märkt Illustration: ${utan.caption}`);
       ok(utan.imgH <= utan.sheetH * 0.32 + 1, `bilden tar högst cirka 30 % av arkets höjd: ${utan.imgH} av ${utan.sheetH}`);
       ok(utan.titleVisible && utan.textVisible && !utan.hscroll, `rubriken och texten syns utan horisontell scroll: ${JSON.stringify(utan)}`);
+      // Raden "Figuren: …" (#5654): periodfilen styrs i minnet, så att provet inte beror på vilka händelser som har fältet
+      ok(await fp.locator('#detail [data-figure-note]').count() === 0 || !/Provtext/.test(await fp.locator('#detail [data-figure-note]').textContent()), 'provtexten finns redan utan styrt underlag');
+      const styrd = u => new URL(u.href).pathname.endsWith('/data/genererat/handelser-fkr.json');
+      let styrda = 0;
+      await fp.route(styrd, async route => { const res = await route.fetch(), doc = await res.json(); doc.events['katanda-benharpuner'].figureNote = { sv: 'Provtext om vad figuren bygger på.' }; styrda++; await route.fulfill({ response: res, json: doc }); });
+      const rad = await mata(-88000, 'katanda-benharpuner'), not = fp.locator('#detail [data-figure-note]');
+      await not.waitFor({ timeout: T.step });
+      ok(styrda > 0 && (await not.innerText()).replace(/\s+/g, ' ').trim() === 'Figuren: Provtext om vad figuren bygger på.', `raden om figuren: ${await not.innerText()}`);
+      ok(!rad.hscroll && await not.evaluate(x => x.scrollWidth <= x.clientWidth && !x.closest('[aria-hidden="true"], details')), 'raden om figuren ryms och läses av skärmläsare');
+      await fp.unroute(styrd);
       const med = await mata(1610, 'galileo-sidereus-nuncius');
       ok(med.imgShown && !/Illustration/.test(med.caption) && med.thumbH > 0 && !med.hscroll, `händelsens egen bild visas överst, med miniatyr: ${JSON.stringify(med)}`);
       ok(med.imgH <= med.sheetH * 0.32 + 1, `egen bild i kort med figur tar högst cirka 30 % av arket: ${med.imgH} av ${med.sheetH}`);
