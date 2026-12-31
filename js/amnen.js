@@ -10,6 +10,11 @@ export function parseAmnen(doc) {
   return list.map(a => ({ ...a, lager: a.lager ?? [] }));
 }
 
+/** Myturerna (#5637): tur-id ur ämnenas fält mytologier. Deras årtal är källans eller platsens, inte berättelsens. */
+export function mytTurer(doc) {
+  return new Set((doc?.amnen ?? []).flatMap(a => (a.mytologier ?? []).map(m => m.tur)));
+}
+
 /** Lagren som något ämne styr (utöver händelselagret). De släcks när ett annat ämne tillämpas. */
 export function styrdaLager(amnen) {
   return [...new Set(amnen.flatMap(a => a.lager))];

@@ -7,6 +7,7 @@ import { setSpanText } from './nowrap.js';
 import { t } from '../model.js';
 import { ui, LANG } from '../i18n.js';
 import { Help } from './help.js';
+import { gradeText } from './print-sheet.js';
 import { metreFacts } from '../time-metaphor.js';
 
 /** Årskurserna i den ordning lektionerna listas (värdena i lesson.grades i data/turer). */
@@ -37,7 +38,7 @@ export class TeacherGuide extends Help {
     // Årskurs 4–6 först (#5275), därefter 7–9 och F–3; samma årskurs behåller turernas ordning (stabil sortering). Okänd årskurs sist.
     const rank = x => { const i = GRADE_ORDER.indexOf(x.lesson.grades); return i < 0 ? GRADE_ORDER.length : i; };
     const lessons = (tour?.entries ?? []).filter(x => x.lesson).sort((a, b) => rank(a) - rank(b));
-    this.list.replaceChildren(...lessons.map(x => this.row(x)));
+    this.list.replaceChildren(...this.groups(lessons));
     this.list.hidden = !lessons.length;
     if (this.linkStatus) this.linkStatus.hidden = true;
     this.empty.hidden = !!lessons.length; // aldrig ett tomt kort utan förklaring (blind-spots: data saknas)
@@ -70,6 +71,24 @@ export class TeacherGuide extends Help {
     set('start', `${nf(0)}\u00a0cm`);
     set('end', `${nf(f.cm)}\u00a0cm`);
     box.querySelector('.metre-recent').style.flexBasis = `${(f.recentShare * 100).toFixed(2)}%`;
+  }
+
+  /** En underrubrik och en lista per årskurs (#5637), i den ordning lessons redan har. */
+  groups(lessons) {
+    const out = [];
+    let grades, list;
+    for (const x of lessons) {
+      if (!list || x.lesson.grades !== grades) {
+        grades = x.lesson.grades;
+        const h = document.createElement('h4');
+        h.className = 'teacher-grade'; h.id = `teacher-grade-${grades}`;
+        h.textContent = grades === 'gy' ? gradeText(grades) : ui('teacher.gradeHeading', { grades: gradeText(grades) });
+        list = document.createElement('ul'); list.className = 'teacher-grade-list'; list.setAttribute('aria-labelledby', h.id);
+        out.push(h, list);
+      }
+      list.append(this.row(x));
+    }
+    return out;
   }
 
   row(tourData) {
