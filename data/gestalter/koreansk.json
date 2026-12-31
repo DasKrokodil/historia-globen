@@ -1,0 +1,265 @@
+{
+  "schema": "historia-globen/gestalter@1",
+  "id": "koreansk",
+  "characters": [
+    {
+      "id": "hwanung",
+      "tale": {
+        "sv": "Hwanung är son till Hwanin, himlens herre. Han längtar efter att leva nere bland dalar och berg, och hans far låter honom gå. Med tre tusen följeslagare stiger han ned på berget Taebaek och grundar Sinsi, gudens stad. Han har med sig molnens, regnets och vindens ministrar. Han ger människorna lagar och lär dem odla jorden och bota sjukdomar.",
+        "en": "Hwanung is the son of Hwanin, the lord of heaven. He longs to live down among the valleys and mountains, and his father lets him go. With three thousand followers he descends on Mount Taebaek and founds Sinsi, the city of god. With him he has the ministers of clouds, rain and wind. He gives humans laws and teaches them to farm and to heal the sick.",
+        "de": "Hwanung ist der Sohn Hwanins, des Herrn des Himmels. Er sehnt sich danach, unten zwischen Tälern und Bergen zu leben, und sein Vater lässt ihn gehen. Mit dreitausend Gefolgsleuten steigt er auf den Berg Taebaek hinab und gründet Sinsi, die Stadt Gottes. Bei ihm sind die Minister der Wolken, des Regens und des Windes. Er gibt den Menschen Gesetze und lehrt sie Ackerbau und Heilkunst.",
+        "es": "Hwanung es hijo de Hwanin, el señor del cielo. Anhela vivir abajo, entre valles y montañas, y su padre lo deja ir. Con tres mil seguidores desciende al monte Taebaek y funda Sinsi, la ciudad de dios. Lo acompañan los ministros de las nubes, la lluvia y el viento. Da leyes a los humanos y les enseña a cultivar la tierra y a curar enfermedades.",
+        "fr": "Hwanung est le fils de Hwanin, le seigneur du ciel. Il rêve de vivre en bas, parmi les vallées et les montagnes, et son père le laisse partir. Avec trois mille compagnons, il descend sur le mont Taebaek et fonde Sinsi, la ville du dieu. Les ministres des nuages, de la pluie et du vent l’accompagnent. Il donne des lois aux humains et leur apprend à cultiver la terre et à soigner les malades."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Samguk yusa från 1200-talet.",
+        "en": "The story is in the Samguk yusa from the 13th century.",
+        "de": "Die Erzählung steht im Samguk yusa aus dem 13. Jahrhundert.",
+        "es": "El relato está en el Samguk yusa, del siglo XIII.",
+        "fr": "Le récit se trouve dans le Samguk yusa, du XIIIe siècle."
+      },
+      "home": {
+        "sv": "Berget Taebaek brukar i dag förknippas med Paektu, på gränsen mellan Nordkorea och Kina.",
+        "en": "Mount Taebaek is today usually linked with Paektu, on the border between North Korea and China.",
+        "de": "Der Berg Taebaek wird heute meist mit dem Paektu an der Grenze zwischen Nordkorea und China verbunden.",
+        "es": "El monte Taebaek suele asociarse hoy con el Paektu, en la frontera entre Corea del Norte y China.",
+        "fr": "Le mont Taebaek est aujourd’hui souvent associé au Paektu, à la frontière entre la Corée du Nord et la Chine."
+      },
+      "note": {
+        "sv": "Källorna skiljer sig om vilket berg som menas. Samguk yusa pekar i stället på Myohyang.",
+        "en": "The sources differ on which mountain is meant. The Samguk yusa points to Myohyang instead.",
+        "de": "Die Quellen unterscheiden sich, welcher Berg gemeint ist. Das Samguk yusa nennt stattdessen den Myohyang.",
+        "es": "Las fuentes difieren sobre de qué montaña se trata. El Samguk yusa señala en cambio el Myohyang.",
+        "fr": "Les sources divergent sur la montagne en question. Le Samguk yusa désigne plutôt le Myohyang."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Tan'gun, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tan%27gun"
+        },
+        {
+          "title": "Hwanung, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hwanung"
+        },
+        {
+          "title": "三國遺事 (Samguk yusa), Wikisource",
+          "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E9%81%BA%E4%BA%8B/%E5%8D%B7%E7%AC%AC%E4%B8%80"
+        }
+      ]
+    },
+    {
+      "id": "ungnyeo",
+      "tale": {
+        "sv": "En björn och en tiger bor i samma grotta och ber Hwanung att få bli människor. Han ger dem malört och tjugo vitlöksklyftor. De ska äta bara det och hålla sig borta från solen i hundra dagar. Tigern ger upp, men björnen håller ut och blir kvinna. Under ett heligt träd ber hon sedan om ett barn. Hwanung blir rörd och gifter sig med henne, och hon föder Dangun.",
+        "en": "A bear and a tiger live in the same cave and pray to Hwanung to become human. He gives them mugwort and twenty cloves of garlic. They are to eat only that and keep out of the sun for a hundred days. The tiger gives up, but the bear holds out and becomes a woman. Under a sacred tree she then prays for a child. Hwanung is moved and marries her, and she gives birth to Dangun.",
+        "de": "Ein Bär und ein Tiger leben in derselben Höhle und bitten Hwanung, Menschen werden zu dürfen. Er gibt ihnen Beifuß und zwanzig Knoblauchzehen. Nur das sollen sie essen und hundert Tage die Sonne meiden. Der Tiger gibt auf, doch die Bärin hält durch und wird zur Frau. Unter einem heiligen Baum bittet sie dann um ein Kind. Hwanung ist gerührt und heiratet sie, und sie bringt Dangun zur Welt.",
+        "es": "Una osa y un tigre viven en la misma cueva y ruegan a Hwanung que los haga humanos. Él les da artemisa y veinte dientes de ajo. Solo deben comer eso y evitar el sol durante cien días. El tigre se rinde, pero la osa resiste y se convierte en mujer. Después, bajo un árbol sagrado, pide un hijo. Hwanung se conmueve y se casa con ella, y ella da a luz a Dangun.",
+        "fr": "Une ourse et un tigre vivent dans la même grotte et prient Hwanung de faire d’eux des humains. Il leur donne de l’armoise et vingt gousses d’ail. Ils ne doivent manger que cela et fuir le soleil pendant cent jours. Le tigre abandonne, mais l’ourse tient bon et devient femme. Sous un arbre sacré, elle demande ensuite un enfant. Hwanung, ému, l’épouse, et elle met au monde Dangun."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Samguk yusa från 1200-talet.",
+        "en": "The story is in the Samguk yusa from the 13th century.",
+        "de": "Die Erzählung steht im Samguk yusa aus dem 13. Jahrhundert.",
+        "es": "El relato está en el Samguk yusa, del siglo XIII.",
+        "fr": "Le récit se trouve dans le Samguk yusa, du XIIIe siècle."
+      },
+      "home": {
+        "sv": "Berättelsen hör hemma i Korea. Grottan finns bara i berättelsen.",
+        "en": "The story belongs to Korea. The cave exists only in the story.",
+        "de": "Die Erzählung gehört nach Korea. Die Höhle gibt es nur in der Erzählung.",
+        "es": "El relato pertenece a Corea. La cueva solo existe en el relato.",
+        "fr": "Le récit appartient à la Corée. La grotte n’existe que dans le récit."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Ungnyeo, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ungnyeo"
+        },
+        {
+          "title": "Tan'gun, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tan%27gun"
+        },
+        {
+          "title": "三國遺事 (Samguk yusa), Wikisource",
+          "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E9%81%BA%E4%BA%8B/%E5%8D%B7%E7%AC%AC%E4%B8%80"
+        }
+      ]
+    },
+    {
+      "id": "dangun",
+      "tale": {
+        "sv": "Dangun är barnbarn till himlens herre och son till en björn. När han blir kung bygger han staden Asadal, omgiven av murar, och kallar sitt rike Joseon. Senare flyttar han huvudstaden till ett berg. Enligt legenden grundades riket år 2333 f.Kr. Den 3 oktober firar koreaner att riket grundades, och en del människor dyrkar Dangun.",
+        "en": "Dangun is the grandson of the lord of heaven and the son of a bear. When he becomes king he builds the walled city of Asadal and calls his kingdom Joseon. Later he moves the capital to a mountain. According to legend the kingdom was founded in 2333 BCE. On 3 October Koreans celebrate the founding of the kingdom, and some people worship Dangun.",
+        "de": "Dangun ist der Enkel des Herrn des Himmels und der Sohn einer Bärin. Als er König wird, baut er die ummauerte Stadt Asadal und nennt sein Reich Joseon. Später verlegt er die Hauptstadt auf einen Berg. Der Legende nach wurde das Reich 2333 v. Chr. gegründet. Am 3. Oktober feiern Koreaner die Gründung des Reiches, und manche Menschen verehren Dangun.",
+        "es": "Dangun es nieto del señor del cielo e hijo de una osa. Cuando llega a rey, construye la ciudad amurallada de Asadal y llama a su reino Joseon. Más tarde traslada la capital a una montaña. Según la leyenda, el reino se fundó en 2333 a. C. El 3 de octubre los coreanos celebran la fundación del reino, y algunas personas veneran a Dangun.",
+        "fr": "Dangun est le petit-fils du seigneur du ciel et le fils d’une ourse. Devenu roi, il bâtit la ville fortifiée d’Asadal et appelle son royaume Joseon. Plus tard, il déplace la capitale sur une montagne. Selon la légende, le royaume fut fondé en 2333 av. J.-C. Le 3 octobre, les Coréens célèbrent la fondation du royaume, et certaines personnes vénèrent Dangun."
+      },
+      "origin": {
+        "sv": "Berättelsen står i Samguk yusa från 1200-talet.",
+        "en": "The story is in the Samguk yusa from the 13th century.",
+        "de": "Die Erzählung steht im Samguk yusa aus dem 13. Jahrhundert.",
+        "es": "El relato está en el Samguk yusa, del siglo XIII.",
+        "fr": "Le récit se trouve dans le Samguk yusa, du XIIIe siècle."
+      },
+      "home": {
+        "sv": "Asadal sägs ha legat nära Pyongyang, men platsen är omstridd.",
+        "en": "Asadal is said to have stood near Pyongyang, but the place is disputed.",
+        "de": "Asadal soll in der Nähe von Pjöngjang gelegen haben, doch der Ort ist umstritten.",
+        "es": "Se dice que Asadal estaba cerca de Pionyang, pero el lugar es objeto de debate.",
+        "fr": "Asadal se serait trouvée près de Pyongyang, mais le lieu est débattu."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Tan'gun, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tan%27gun"
+        }
+      ]
+    },
+    {
+      "id": "jumong",
+      "tale": {
+        "sv": "Yuhwa är dotter till flodens gud. Solens ljus följer henne, och hon föder ett stort ägg. Kungen kastar bort det, men djuren vill inte skada det, och fåglarna skyddar det. Ur ägget kommer Jumong, en mästare med pilbågen. När kungens äldste son vill döda honom flyr han. Vid en flod ber han om hjälp, och fiskar och sköldpaddor bildar en bro åt honom. Sedan grundar han Goguryeo.",
+        "en": "Yuhwa is the daughter of the river god. The light of the sun follows her, and she gives birth to a large egg. The king throws it away, but the animals will not harm it, and the birds protect it. Out of the egg comes Jumong, a master of the bow. When the king’s eldest son wants to kill him, he flees. At a river he asks for help, and fish and turtles form a bridge for him. Then he founds Goguryeo.",
+        "de": "Yuhwa ist die Tochter des Flussgottes. Das Licht der Sonne folgt ihr, und sie bringt ein großes Ei zur Welt. Der König wirft es weg, doch die Tiere wollen ihm nichts tun, und die Vögel schützen es. Aus dem Ei kommt Jumong, ein Meister des Bogens. Als der älteste Sohn des Königs ihn töten will, flieht er. An einem Fluss bittet er um Hilfe, und Fische und Schildkröten bilden ihm eine Brücke. Dann gründet er Goguryeo.",
+        "es": "Yuhwa es hija del dios del río. La luz del sol la sigue, y da a luz un gran huevo. El rey lo tira, pero los animales no quieren dañarlo y los pájaros lo protegen. Del huevo sale Jumong, un maestro del arco. Cuando el hijo mayor del rey quiere matarlo, huye. Junto a un río pide ayuda, y peces y tortugas le forman un puente. Después funda Goguryeo.",
+        "fr": "Yuhwa est la fille du dieu du fleuve. La lumière du soleil la suit, et elle met au monde un grand œuf. Le roi le jette, mais les animaux refusent de lui faire du mal et les oiseaux le protègent. De l’œuf sort Jumong, un maître de l’arc. Quand le fils aîné du roi veut le tuer, il s’enfuit. Au bord d’un fleuve, il demande de l’aide, et poissons et tortues lui font un pont. Il fonde ensuite Goguryeo."
+      },
+      "origin": {
+        "sv": "Berättelsen står på Gwanggaetostelen från 414 och senare i Samguk sagi och Samguk yusa.",
+        "en": "The story is on the Gwanggaeto Stele from 414 and later in the Samguk sagi and Samguk yusa.",
+        "de": "Die Erzählung steht auf der Gwanggaeto-Stele von 414 und später im Samguk sagi und Samguk yusa.",
+        "es": "El relato está en la estela de Gwanggaeto, del año 414, y más tarde en el Samguk sagi y el Samguk yusa.",
+        "fr": "Le récit figure sur la stèle de Gwanggaeto, de 414, puis dans le Samguk sagi et le Samguk yusa."
+      },
+      "home": {
+        "sv": "Stelen står i Ji’an i nordöstra Kina, där Goguryeo en gång hade sin huvudstad.",
+        "en": "The stele stands in Ji’an in north-eastern China, once the capital of Goguryeo.",
+        "de": "Die Stele steht in Ji’an im Nordosten Chinas, wo Goguryeo einst seine Hauptstadt hatte.",
+        "es": "La estela está en Ji’an, en el noreste de China, donde Goguryeo tuvo su capital.",
+        "fr": "La stèle se trouve à Ji’an, dans le nord-est de la Chine, où Goguryeo eut sa capitale."
+      },
+      "note": {
+        "sv": "Hur mycket av berättelsen som är historia är omstritt. Delar av den liknar en äldre berättelse från riket Buyeo.",
+        "en": "How much of the story is history is disputed. Parts of it resemble an older story from the kingdom of Buyeo.",
+        "de": "Wie viel an der Erzählung Geschichte ist, ist umstritten. Teile ähneln einer älteren Erzählung aus dem Reich Buyeo.",
+        "es": "Cuánto hay de historia en el relato es objeto de debate. Algunas partes se parecen a un relato más antiguo del reino de Buyeo.",
+        "fr": "La part d’histoire dans ce récit est débattue. Certains passages ressemblent à un récit plus ancien du royaume de Buyeo."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Dongmyeong of Goguryeo, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Dongmyeong_of_Goguryeo"
+        },
+        {
+          "title": "Gwanggaeto Stele, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Gwanggaeto_Stele"
+        }
+      ]
+    },
+    {
+      "id": "bari",
+      "tale": {
+        "sv": "Kungen och drottningen har sex döttrar och hoppas på en son. När den sjunde också är en flicka lämnar de henne i en flod. Ett gammalt par räddar henne. Många år senare får Bari veta att föräldrarna är svårt sjuka. Hon går ända till dödsriket och hämtar livets vatten och magiska blommor. När hon kommer hem är de redan döda, men hon väcker dem till liv.",
+        "en": "The king and queen have six daughters and hope for a son. When the seventh is also a girl, they leave her in a river. An old couple saves her. Many years later Bari learns that her parents are gravely ill. She goes all the way to the underworld and fetches the water of life and magical flowers. When she comes home they are already dead, but she brings them back to life.",
+        "de": "Der König und die Königin haben sechs Töchter und hoffen auf einen Sohn. Als auch das siebte Kind ein Mädchen ist, setzen sie es in einem Fluss aus. Ein altes Paar rettet sie. Viele Jahre später erfährt Bari, dass ihre Eltern schwer krank sind. Sie geht bis ins Totenreich und holt das Wasser des Lebens und magische Blumen. Als sie heimkommt, sind die Eltern schon tot, doch sie erweckt sie zum Leben.",
+        "es": "El rey y la reina tienen seis hijas y esperan un hijo. Cuando la séptima también es niña, la abandonan en un río. Una pareja de ancianos la salva. Muchos años después, Bari se entera de que sus padres están gravemente enfermos. Va hasta el reino de los muertos y trae el agua de la vida y flores mágicas. Cuando vuelve ya han muerto, pero ella les devuelve la vida.",
+        "fr": "Le roi et la reine ont six filles et espèrent un fils. Quand la septième est encore une fille, ils l’abandonnent dans une rivière. Un vieux couple la sauve. Bien des années plus tard, Bari apprend que ses parents sont gravement malades. Elle va jusqu’au royaume des morts et en rapporte l’eau de la vie et des fleurs magiques. À son retour, ils sont déjà morts, mais elle les ramène à la vie."
+      },
+      "origin": {
+        "sv": "Berättelsen sjungs av schamaner vid riter för de döda, än i dag. Den finns i omkring hundra versioner.",
+        "en": "The story is sung by shamans at rites for the dead, to this day. It exists in about a hundred versions.",
+        "de": "Die Erzählung wird bis heute von Schamaninnen bei Riten für die Toten gesungen. Es gibt sie in rund hundert Fassungen.",
+        "es": "El relato lo cantan chamanes en ritos para los muertos, hasta hoy. Existe en unas cien versiones.",
+        "fr": "Le récit est chanté par des chamanes lors de rites pour les morts, aujourd’hui encore. Il en existe une centaine de versions."
+      },
+      "home": {
+        "sv": "Berättelsen är känd i hela Korea utom på ön Jeju.",
+        "en": "The story is known all over Korea except on the island of Jeju.",
+        "de": "Die Erzählung ist in ganz Korea bekannt, außer auf der Insel Jeju.",
+        "es": "El relato se conoce en toda Corea, salvo en la isla de Jeju.",
+        "fr": "Le récit est connu dans toute la Corée, sauf sur l’île de Jeju."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Princess Bari, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Princess_Bari"
+        },
+        {
+          "title": "Korean mythology, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Korean_mythology"
+        }
+      ]
+    },
+    {
+      "id": "seolmundae-halmang",
+      "tale": {
+        "sv": "Seolmundae Halmang är så stor att hon kan ligga med huvudet på vulkanen Hallasan och tårna på en holme i havet. Man berättar att hon bar jord i sin kjol och hällde den i havet, och så blev Jeju till. Jorden som föll blev öns små vulkaner. Hon lovade en bro till fastlandet om folket sydde underkläder åt henne. Tyget räckte inte riktigt, och bron blev aldrig klar.",
+        "en": "Seolmundae Halmang is so big that she can lie with her head on the volcano Hallasan and her toes on an islet in the sea. It is told that she carried earth in her skirt and poured it into the sea, and so Jeju came to be. The earth that fell became the island’s small volcanoes. She promised a bridge to the mainland if the people sewed underclothes for her. They fell just short, and the bridge was never finished.",
+        "de": "Seolmundae Halmang ist so groß, dass sie mit dem Kopf auf dem Vulkan Hallasan und den Zehen auf einer kleinen Insel im Meer liegen kann. Man erzählt, dass sie Erde in ihrem Rock trug und ins Meer schüttete, und so entstand Jeju. Aus der Erde wurden die kleinen Vulkane der Insel. Sie versprach eine Brücke zum Festland, wenn die Menschen ihr Unterwäsche nähten. Es fehlte ein kleines Stück, und die Brücke wurde nie fertig.",
+        "es": "Seolmundae Halmang es tan grande que puede tumbarse con la cabeza en el volcán Hallasan y los dedos de los pies en un islote del mar. Se cuenta que llevó tierra en su falda y la vertió en el mar, y así nació Jeju. Con esa tierra se formaron los pequeños volcanes de la isla. Prometió un puente al continente si la gente le cosía ropa interior. Faltó un poco, y el puente nunca se terminó.",
+        "fr": "Seolmundae Halmang est si grande qu’elle peut s’étendre la tête sur le volcan Hallasan et les orteils sur un îlot en mer. On raconte qu’elle porta de la terre dans sa jupe et la versa dans la mer, et qu’ainsi naquit Jeju. Cette terre devint les petits volcans de l’île. Elle promit un pont vers le continent si les gens lui cousaient des sous-vêtements. Il en manqua un peu, et le pont ne fut jamais achevé."
+      },
+      "origin": {
+        "sv": "Hon är känd ur muntlig tradition och ur texter från 1700-talet.",
+        "en": "She is known from oral tradition and from 18th-century texts.",
+        "de": "Sie ist aus mündlicher Überlieferung und aus Texten des 18. Jahrhunderts bekannt.",
+        "es": "Se la conoce por la tradición oral y por textos del siglo XVIII.",
+        "fr": "On la connaît par la tradition orale et par des textes du XVIIIe siècle."
+      },
+      "home": {
+        "sv": "Jeju är en ö söder om Koreahalvön.",
+        "en": "Jeju is an island south of the Korean Peninsula.",
+        "de": "Jeju ist eine Insel südlich der Koreanischen Halbinsel.",
+        "es": "Jeju es una isla al sur de la península de Corea.",
+        "fr": "Jeju est une île au sud de la péninsule coréenne."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Seolmundae Halmang, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Seolmundae_Halmang"
+        }
+      ]
+    },
+    {
+      "id": "yeongdeung",
+      "tale": {
+        "sv": "Yeongdeung bor i himlen men kommer till Jeju en gång om året, i den andra månaden enligt månkalendern. Schamaner hälsar henne välkommen med en rit och ber om lugnt hav och god fångst. Två veckor senare tar man farväl av henne, och de äldre männen sätter ut en båt av halm på havet. När gudinnan ger sig av sår hon frön i havet och lugnar vågorna, och då är det vår.",
+        "en": "Yeongdeung lives in the sky but comes to Jeju once a year, in the second month of the lunar calendar. Shamans welcome her with a rite and pray for calm seas and a good catch. Two weeks later they bid her farewell, and the older men launch a boat of straw on the sea. As the goddess leaves she sows seeds in the sea and calms the waves, and then it is spring.",
+        "de": "Yeongdeung wohnt im Himmel, kommt aber einmal im Jahr nach Jeju, im zweiten Monat des Mondkalenders. Schamaninnen begrüßen sie mit einem Ritus und bitten um ruhige See und guten Fang. Zwei Wochen später nimmt man Abschied von ihr, und die älteren Männer setzen ein Boot aus Stroh aufs Meer. Wenn die Göttin geht, sät sie Samen ins Meer und beruhigt die Wellen, und dann ist Frühling.",
+        "es": "Yeongdeung vive en el cielo, pero viene a Jeju una vez al año, en el segundo mes del calendario lunar. Los chamanes la reciben con un rito y piden un mar en calma y buena pesca. Dos semanas después la despiden, y los hombres mayores echan al mar una barca de paja. Al marcharse, la diosa siembra semillas en el mar y calma las olas, y entonces llega la primavera.",
+        "fr": "Yeongdeung habite le ciel mais vient à Jeju une fois par an, au deuxième mois du calendrier lunaire. Des chamanes l’accueillent par un rite et demandent une mer calme et une bonne pêche. Deux semaines plus tard, on lui dit adieu, et les hommes âgés mettent à la mer un bateau de paille. En partant, la déesse sème des graines dans la mer et apaise les vagues, et c’est alors le printemps."
+      },
+      "origin": {
+        "sv": "Riten är levande och står på UNESCO:s lista över immateriellt kulturarv sedan 2009.",
+        "en": "The rite is living and has been on UNESCO’s list of intangible cultural heritage since 2009.",
+        "de": "Der Ritus ist lebendig und steht seit 2009 auf der UNESCO-Liste des immateriellen Kulturerbes.",
+        "es": "El rito sigue vivo y está en la lista del patrimonio cultural inmaterial de la UNESCO desde 2009.",
+        "fr": "Le rite est vivant et figure depuis 2009 sur la liste du patrimoine culturel immatériel de l’UNESCO."
+      },
+      "home": {
+        "sv": "Riten hålls bland annat vid Chilmeoridang på ön Jeju i Sydkorea.",
+        "en": "The rite is held at Chilmeoridang on the island of Jeju in South Korea, among other places.",
+        "de": "Der Ritus findet unter anderem in Chilmeoridang auf der Insel Jeju in Südkorea statt.",
+        "es": "El rito se celebra, entre otros lugares, en Chilmeoridang, en la isla de Jeju, en Corea del Sur.",
+        "fr": "Le rite se tient notamment à Chilmeoridang, sur l’île de Jeju, en Corée du Sud."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Jeju Chilmeoridang Yeongdeunggut, UNESCO",
+          "url": "https://ich.unesco.org/en/RL/jeju-chilmeoridang-yeongdeunggut-00187"
+        },
+        {
+          "title": "Yeongdeung Halmang, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Yeongdeung_Halmang"
+        }
+      ]
+    }
+  ]
+}
