@@ -31021,6 +31021,20 @@
       }
     },
     {
+      "religionId": "bahai",
+      "file": "images/events/babs-helgedom-i-haifa-fardig-1953.webp",
+      "kind": "historisk",
+      "credit": "Michael Paul Gollmer / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-bild-babs-helgedom-i-haifa-fardig-1953",
+        "title": "Haifa Shrine and Port – Michael Paul Gollmer de:Benutzer:Mipago (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Haifa_Shrine_and_Port.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-11"
+      }
+    },
+    {
       "religionId": "buddhism",
       "file": "images/religioner/buddhism.webp",
       "kind": "historisk",
@@ -31030,6 +31044,34 @@
         "id": "commons-bild-religion-buddhism",
         "title": "Boudha Stupa IMG 7804 2018 42.jpg – Harry Paudyal (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Boudha_Stupa_IMG_7804_2018_42.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "caodaism",
+      "file": "images/religioner/caodaism.webp",
+      "kind": "historisk",
+      "credit": "Toirelb / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-religion-caodaism",
+        "title": "Temple Cao Dai.jpg – Toirelb (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Temple_Cao_Dai.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "donghak",
+      "file": "images/religioner/donghak.webp",
+      "kind": "historisk",
+      "credit": "HiHoHo / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-bild-religion-donghak",
+        "title": "가을 옷 입은 천도교 중앙대교당.jpg – HiHoHo (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:%EA%B0%80%EC%9D%84_%EC%98%B7_%EC%9E%85%EC%9D%80_%EC%B2%9C%EB%8F%84%EA%B5%90_%EC%A4%91%EC%95%99%EB%8C%80%EA%B5%90%EB%8B%B9.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-31"
       }
@@ -31301,6 +31343,20 @@
       }
     },
     {
+      "religionId": "polynesisk",
+      "file": "images/events/taputapuatea-marae.webp",
+      "kind": "historisk",
+      "credit": "Sur la route / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-bild-taputapuatea-marae",
+        "title": "Taputapuatea marae Raiatea – Sur la route (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Taputapuatea_marae_Raiatea.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-11-26"
+      }
+    },
+    {
       "religionId": "samisk",
       "file": "images/religioner/samisk.webp",
       "kind": "historisk",
@@ -31381,6 +31437,20 @@
         "title": "Burkhan Khaldun mount2.jpg – Ganzorig Gavaa (Wikimedia Commons, filsida)",
         "url": "https://commons.wikimedia.org/wiki/File:Burkhan_Khaldun_mount2.jpg",
         "license": "CC BY-SA 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "religionId": "vodou",
+      "file": "images/religioner/vodou.webp",
+      "kind": "historisk",
+      "credit": "Jstplace / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-religion-vodou",
+        "title": "Haiti Saut-d'Eau.JPG – Jstplace (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Haiti_Saut-d'Eau.JPG",
+        "license": "Public domain",
         "checked": "2026-12-31"
       }
     },
