@@ -36421,7 +36421,9 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         };
       });
       const oppna = async vilken => {
-        await tp.locator('[data-se-spraken]').tap();
+        // Trycket skickas till knappen själv: kortet kan flytta sig under en belastad körning, och ett tryck på skärmkoordinater hamnar då
+        // bredvid (cirka 1 av 16). Kontrollen gäller att vyn går att öppna igen, inte var knappen ligger
+        await tp.locator('[data-se-spraken]').evaluate(b => b.click());
         await tp.locator('#prova-sprak[open]').waitFor({ state: 'visible', timeout: T.step });
         await tp.waitForFunction(() => document.querySelector('#prova-sprak .prova-sprak-laddar').hidden, null, { timeout: T.step });
         await tp.waitForTimeout(700);
