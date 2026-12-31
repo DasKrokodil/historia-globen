@@ -167,6 +167,17 @@
             "fr": "Mythologie chinoise"
           },
           "tur": "nuwa-yu-och-chang-e"
+        },
+        {
+          "id": "maorisk",
+          "namn": {
+            "sv": "Maorisk mytologi",
+            "en": "Māori mythology",
+            "de": "Mythologie der Māori",
+            "es": "Mitología maorí",
+            "fr": "Mythologie maorie"
+          },
+          "tur": "rangi-maui-och-hinemoa"
         }
       ]
     },
