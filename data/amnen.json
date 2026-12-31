@@ -169,6 +169,11 @@
           "tur": "nuwa-yu-och-chang-e"
         },
         {
+          "id": "buddhistisk",
+          "namn": {"sv": "Buddhistiska berättelser", "en": "Buddhist stories", "de": "Buddhistische Erzählungen", "es": "Relatos budistas", "fr": "Récits bouddhiques"},
+          "tur": "buddhas-liv-och-jatakaberattelserna"
+          },
+          {
           "id": "maorisk",
           "namn": {
             "sv": "Maorisk mytologi",
