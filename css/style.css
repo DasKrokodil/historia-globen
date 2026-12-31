@@ -1840,14 +1840,14 @@ html.calm .intro-box, html.calm .quiz-box { animation: none; }
 .tour-actions .chip-btn[hidden] { display: none; }
 /* Turkortet (#1793): texten i stycken med små rubriker (Det sägs, Vad källorna säger), och Nästa och Lämna turen ligger fast längst ned i alla
    höjder när kortet rullar (förut bara under 600 px höjd). Foten ytterst, knapparna ovanför den; högre specificitet än lektionens utfyllnad. */
-/* Bilden i turkortet (#1794): en liggande remsa under rubriken, lägre i mobil så att kortet inte täcker kartan */
+/* Bilden i turkortet (#1794): under rubriken, lägre i mobil så att kortet inte täcker kartan. Hela bilden syns, inget skärs bort (#5596). */
 .tour-figure { margin: 8px 0 0; }
 .tour-figure[hidden] { display: none; }
 .tour-figure a { display: block; }
-.tour-figure img { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 150px; object-fit: cover; border-radius: 6px; border: 1px solid var(--brass-deep); background: var(--night-3); }
+.tour-figure img { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 150px; object-fit: contain; border-radius: 6px; border: 1px solid var(--brass-deep); background: var(--night-3); }
 .tour-figure-cap { margin: 4px 0 0; font: 400 12.5px/1.35 var(--f-body); color: var(--parchment-dim); }
 .tour-figure-cap .meta { font: 400 12px/1.35 var(--f-mono); }
-@media (max-width: 760px) { .tour-figure img { max-height: 96px; } .tour-figure-cap { font-size: var(--fs-2); } .tour-figure-cap .meta { font-size: var(--fs-2); } }
+@media (max-width: 760px) { .tour-figure img { max-height: 120px; } .tour-figure-cap { font-size: var(--fs-2); } .tour-figure-cap .meta { font-size: var(--fs-2); } }
 /* Lång text (#1866): bilden dras ihop så att texten får plats. Dator: en lägre bild. Smal skärm: en tumnagel bredvid rubriken (kortet flyttar länken dit),
    som öppnar bilden stor med ett tryck. Bildtexten flyttas under texten. */
 .tour-figure.is-compact img { max-height: 84px; }

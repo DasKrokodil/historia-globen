@@ -101,6 +101,20 @@
         "events"
       ],
       "open": "otzi",
+      "image": {
+        "file": "images/turer/otzi-fyndplats-2015.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Fyndplatsen vid Tisenjoch i Ötztalalperna, markerad med en röd prick. Nutida foto från 2015.",
+          "en": "The place where he was found, at Tisenjoch in the Ötztal Alps, marked with a red dot. Modern photo from 2015.",
+          "de": "Die Fundstelle am Tisenjoch in den Ötztaler Alpen, mit einem roten Punkt markiert. Heutiges Foto von 2015.",
+          "es": "El lugar del hallazgo, en Tisenjoch, en los Alpes de Ötztal, marcado con un punto rojo. Foto actual de 2015.",
+          "fr": "Le lieu de la découverte, au Tisenjoch, dans les Alpes de l’Ötztal, marqué d’un point rouge. Photo récente de 2015."
+        },
+        "credit": "Mai-Sachme, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-otzi-fyndplats-2015"
+      },
       "sources": [
         "wp-otzi"
       ]
@@ -131,6 +145,20 @@
         "events"
       ],
       "open": "gebelein-figurtatueringar",
+      "image": {
+        "file": "images/turer/gebelein-ea32751.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Mannen från Gebelein, naturligt mumifierad. British Museum i London, foto från 2011.",
+          "en": "The man from Gebelein, naturally mummified. British Museum in London, photo from 2011.",
+          "de": "Der Mann aus Gebelein, auf natürliche Weise mumifiziert. British Museum in London, Foto von 2011.",
+          "es": "El hombre de Gebelein, momificado de forma natural. Museo Británico de Londres, foto de 2011.",
+          "fr": "L’homme de Gebelein, momifié naturellement. British Museum à Londres, photo de 2011."
+        },
+        "credit": "Fæ, Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "commons-gebelein-ea32751"
+      },
       "sources": [
         "smithsonian-gebelein-tattoos-2018"
       ]
@@ -161,6 +189,20 @@
         "events"
       ],
       "open": "chinchorro-tatuering",
+      "image": {
+        "file": "images/turer/chinchorro-azapa.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Chinchorromumier på museet i San Miguel de Azapa nära Arica i Chile. Bilden pekar inte ut den tatuerade mannen. Foto från 2006.",
+          "en": "Chinchorro mummies at the museum in San Miguel de Azapa near Arica, Chile. The picture does not single out the tattooed man. Photo from 2006.",
+          "de": "Chinchorro-Mumien im Museum von San Miguel de Azapa bei Arica in Chile. Das Bild zeigt nicht eigens den tätowierten Mann. Foto von 2006.",
+          "es": "Momias chinchorro en el museo de San Miguel de Azapa, cerca de Arica (Chile). La imagen no señala al hombre tatuado. Foto de 2006.",
+          "fr": "Momies chinchorros au musée de San Miguel de Azapa, près d’Arica, au Chili. L’image ne désigne pas l’homme tatoué. Photo de 2006."
+        },
+        "credit": "Heretiq, Wikimedia Commons",
+        "license": "CC BY-SA 2.5",
+        "source": "commons-chinchorro-azapa"
+      },
       "sources": [
         "wp-chinchorro-mummies"
       ]
@@ -191,6 +233,20 @@
         "events"
       ],
       "open": "senora-de-cao-begravs",
+      "image": {
+        "file": "images/turer/cao-viejo-malningar.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Målade väggar vid Señora de Caos grav i Huaca Cao Viejo i Peru. Nutida foto från 2011.",
+          "en": "Painted walls beside the tomb of the Señora de Cao at Huaca Cao Viejo in Peru. Modern photo from 2011.",
+          "de": "Bemalte Wände am Grab der Señora de Cao in der Huaca Cao Viejo in Peru. Heutiges Foto von 2011.",
+          "es": "Muros pintados junto a la tumba de la Señora de Cao, en la Huaca Cao Viejo (Perú). Foto actual de 2011.",
+          "fr": "Murs peints près de la tombe de la Señora de Cao, à la Huaca Cao Viejo, au Pérou. Photo récente de 2011."
+        },
+        "credit": "Jorge Gobbi, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-cao-viejo-malningar"
+      },
       "sources": [
         "wp-lady-of-cao"
       ]
@@ -221,6 +277,20 @@
         "events"
       ],
       "open": "qilakitsoq-tatuerade-kvinnor",
+      "image": {
+        "file": "images/turer/qilakitsoq-jacka.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kvinnojacka av sälskinn från Qilakitsoq, omkring 1475. Föremålet fotograferat 2016.",
+          "en": "Woman’s sealskin parka from Qilakitsoq, about 1475. The object was photographed in 2016.",
+          "de": "Frauenparka aus Robbenfell aus Qilakitsoq, um 1475. Das Objekt wurde 2016 fotografiert.",
+          "es": "Parka de mujer de piel de foca de Qilakitsoq, hacia 1475. El objeto se fotografió en 2016.",
+          "fr": "Parka de femme en peau de phoque de Qilakitsoq, vers 1475. L’objet a été photographié en 2016."
+        },
+        "credit": "Roberto Fortuna, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-qilakitsoq-jacka"
+      },
       "sources": [
         "wp-qilakitsoq",
         "wp-kakiniit"
@@ -252,6 +322,26 @@
         "events"
       ],
       "open": "tatau-pa-tahiti-1769",
+      "image": {
+        "file": "images/turer/matavai-1769.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Matavaibukten på Tahiti med Cooks skepp Endeavour 1769. Bild ur en bok tryckt 1789.",
+          "en": "Matavai Bay, Tahiti, with Cook’s ship Endeavour in 1769. Picture from a book printed in 1789.",
+          "de": "Die Matavai-Bucht auf Tahiti mit Cooks Schiff Endeavour 1769. Bild aus einem 1789 gedruckten Buch.",
+          "es": "La bahía de Matavai, en Tahití, con el barco de Cook, el Endeavour, en 1769. Imagen de un libro impreso en 1789.",
+          "fr": "La baie de Matavai, à Tahiti, avec le navire de Cook, l’Endeavour, en 1769. Image tirée d’un livre imprimé en 1789."
+        },
+        "credit": "John Hawkesworth, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-matavai-1769"
+      },
       "sources": [
         "wp-tattoo",
         "pdr-banks-tahiti-1769",
@@ -291,6 +381,26 @@
         "events"
       ],
       "open": "te-pehi-kupe-ritar-sin-moko",
+      "image": {
+        "file": "images/turer/te-pehi-kupe-moko.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Te Pēhi Kupes egen teckning av sin moko, 1826. Återgiven i en bok av H. G. Robley.",
+          "en": "Te Pēhi Kupe’s own drawing of his moko, 1826. Reproduced in a book by H. G. Robley.",
+          "de": "Te Pēhi Kupes eigene Zeichnung seines Moko, 1826. Wiedergegeben in einem Buch von H. G. Robley.",
+          "es": "Dibujo que el propio Te Pēhi Kupe hizo de su moko, 1826. Reproducido en un libro de H. G. Robley.",
+          "fr": "Le moko de Te Pēhi Kupe, dessiné par lui-même, 1826. Reproduit dans un livre de H. G. Robley."
+        },
+        "credit": "Te Pēhi Kupe, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-te-pehi-kupe-moko"
+      },
       "sources": [
         "tepapa-new-zealanders-1830",
         "tepapa-ta-moko-history"
@@ -322,6 +432,26 @@
         "events"
       ],
       "open": "kuniyoshis-tatuerade-hjaltar-1827",
+      "image": {
+        "file": "images/turer/kuniyoshi-chojun.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Den tatuerade hjälten Chōjun. Träsnitt av Utagawa Kuniyoshi, omkring 1827.",
+          "en": "The tattooed hero Chōjun. Woodblock print by Utagawa Kuniyoshi, about 1827.",
+          "de": "Der tätowierte Held Chōjun. Farbholzschnitt von Utagawa Kuniyoshi, um 1827.",
+          "es": "El héroe tatuado Chōjun. Xilografía de Utagawa Kuniyoshi, hacia 1827.",
+          "fr": "Le héros tatoué Chōjun. Estampe d’Utagawa Kuniyoshi, vers 1827."
+        },
+        "credit": "Utagawa Kuniyoshi / Library of Congress, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-kuniyoshi-chojun"
+      },
       "sources": [
         "nippon-japanese-tattoo-history",
         "wp-utagawa-kuniyoshi"
@@ -353,6 +483,26 @@
         "events"
       ],
       "open": "ainukvinnors-tatueringar-forbjuds-1871",
+      "image": {
+        "file": "images/turer/ainukvinna-tamoto.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Ainukvinna samlar sjögräs. Foto av Tamoto Kenzō, omkring 1900, alltså efter förbudet.",
+          "en": "Ainu woman gathering seaweed. Photo by Tamoto Kenzō, about 1900, so after the ban.",
+          "de": "Ainu-Frau beim Sammeln von Seetang. Foto von Tamoto Kenzō, um 1900, also nach dem Verbot.",
+          "es": "Mujer ainu recogiendo algas. Foto de Tamoto Kenzō, hacia 1900, es decir, después de la prohibición.",
+          "fr": "Femme aïnoue ramassant des algues. Photo de Tamoto Kenzō, vers 1900, donc après l’interdiction."
+        },
+        "credit": "Tamoto Kenzō / Museum of Fine Arts, Houston, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-ainukvinna-tamoto"
+      },
       "sources": [
         "mlit-ainu-tattoos"
       ]
@@ -383,6 +533,26 @@
         "events"
       ],
       "open": "tatueringsmaskinen-patenteras-1891",
+      "image": {
+        "file": "images/turer/edison-penna-patent.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Edisons elektriska penna, ritning ur ett patent från 1877. Det är alltså inte O’Reillys maskin, utan tekniken som den byggde på.",
+          "en": "Edison’s electric pen, drawing from an 1877 patent. This is not O’Reilly’s machine but the technology it was based on.",
+          "de": "Edisons elektrischer Stift, Zeichnung aus einem Patent von 1877. Das ist nicht O’Reillys Maschine, sondern die Technik, auf der sie beruhte.",
+          "es": "La pluma eléctrica de Edison, dibujo de una patente de 1877. No es la máquina de O’Reilly, sino la técnica en la que se basaba.",
+          "fr": "Le stylo électrique d’Edison, dessin d’un brevet de 1877. Ce n’est pas la machine d’O’Reilly, mais la technique dont elle s’inspirait."
+        },
+        "credit": "Thomas A. Edison / US Patent 196,747, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-edison-penna-patent"
+      },
       "sources": [
         "patent-us464801",
         "wp-samuel-oreilly",
@@ -415,6 +585,20 @@
         "events"
       ],
       "open": "sista-tatuerade-generationen-i-aures",
+      "image": {
+        "file": "images/turer/aures-keramik.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Keramik från chaouifolket i Aurès, med målat mönster. Foto från 2017.",
+          "en": "Pottery made by the Chaoui people of the Aurès, with a painted pattern. Photo from 2017.",
+          "de": "Keramik der Chaoui aus dem Aurès mit gemaltem Muster. Foto von 2017.",
+          "es": "Cerámica de los chaouis del Aurés, con un motivo pintado. Foto de 2017.",
+          "fr": "Poterie des Chaouis de l’Aurès, au motif peint. Photo de 2017."
+        },
+        "credit": "Ahmed Houamel, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "commons-aures-keramik"
+      },
       "sources": [
         "aljazeera-algeria-tattoos-2013"
       ]
@@ -445,6 +629,20 @@
         "events"
       ],
       "open": "ukokmumien-hittas-1993",
+      "image": {
+        "file": "images/turer/ukok-tatueringsmotiv.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Djuret som är tatuerat på kvinnans arm, i en modern återgivning.",
+          "en": "The animal tattooed on the woman’s arm, in a modern rendering.",
+          "de": "Das Tier, das auf den Arm der Frau tätowiert ist, in einer modernen Wiedergabe.",
+          "es": "El animal tatuado en el brazo de la mujer, en una reproducción moderna.",
+          "fr": "L’animal tatoué sur le bras de la femme, dans une reproduction moderne."
+        },
+        "credit": "Agilight, Wikimedia Commons",
+        "license": "CC BY 2.5",
+        "source": "commons-ukok-tatueringsmotiv"
+      },
       "sources": [
         "wp-siberian-ice-maiden"
       ]
@@ -482,6 +680,20 @@
         "events"
       ],
       "open": "inuitkvinnor-tatueras-i-kugluktuk-2016",
+      "image": {
+        "file": "images/turer/kugluktuk-2004.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kugluktuk sett från kullarna. Foto från 2004, alltså före händelsen.",
+          "en": "Kugluktuk seen from the hills. Photo from 2004, so before the event.",
+          "de": "Kugluktuk von den Hügeln aus. Foto von 2004, also vor dem Ereignis.",
+          "es": "Kugluktuk visto desde las colinas. Foto de 2004, es decir, anterior al acontecimiento.",
+          "fr": "Kugluktuk vu des collines. Photo de 2004, donc antérieure à l’événement."
+        },
+        "credit": "Northern Pix, Wikimedia Commons",
+        "license": "CC BY 2.0",
+        "source": "commons-kugluktuk-2004"
+      },
       "sources": [
         "transmotion-reawakening-review",
         "rnz-mahuta-moko-2016",

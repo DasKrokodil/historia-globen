@@ -28187,6 +28187,201 @@
       }
     },
     {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "altaj",
+      "file": "images/turer/ukok-tatueringsmotiv.webp",
+      "kind": "photo",
+      "credit": "Agilight, Wikimedia Commons",
+      "license": "CC BY 2.5",
+      "source": {
+        "id": "commons-ukok-tatueringsmotiv",
+        "title": "Tatoo motif on the arm of the Siberian Ice Maiden.png – tatueringsmotivet på kvinnans arm (Wikimedia Commons, filsida; CC BY 2.5 enligt filsidan; upphov: Agilight)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tatoo_motif_on_the_arm_of_the_Siberian_Ice_Maiden.png",
+        "license": "CC BY 2.5",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "aures",
+      "file": "images/turer/aures-keramik.webp",
+      "kind": "photo",
+      "credit": "Ahmed Houamel, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-aures-keramik",
+        "title": "Poterie chaouie Aurès Algérie à Wikimania 2017 Montréal.jpg – målat keramikkärl från Aurès (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Ahmed Houamel)",
+        "url": "https://commons.wikimedia.org/wiki/File:Poterie_chaouie_Aur%C3%A8s_Alg%C3%A9rie_%C3%A0_Wikimania_2017_Montr%C3%A9al.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "chinchorro",
+      "file": "images/turer/chinchorro-azapa.webp",
+      "kind": "photo",
+      "credit": "Heretiq, Wikimedia Commons",
+      "license": "CC BY-SA 2.5",
+      "source": {
+        "id": "commons-chinchorro-azapa",
+        "title": "ChinchorroMummiesSanMiguelDeAzapa.jpg – chinchorromumier på museet i San Miguel de Azapa (Wikimedia Commons, filsida; CC BY-SA 2.5 enligt filsidan; upphov: Heretiq)",
+        "url": "https://commons.wikimedia.org/wiki/File:ChinchorroMummiesSanMiguelDeAzapa.jpg",
+        "license": "CC BY-SA 2.5",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "edo",
+      "file": "images/turer/kuniyoshi-chojun.webp",
+      "kind": "photo",
+      "credit": "Utagawa Kuniyoshi / Library of Congress, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-kuniyoshi-chojun",
+        "title": "Rōri hakuchō chōjun LCCN2008660594.jpg – träsnitt av Utagawa Kuniyoshi (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Utagawa Kuniyoshi / Library of Congress)",
+        "url": "https://commons.wikimedia.org/wiki/File:R%C5%8Dri_hakuch%C5%8D_ch%C5%8Djun_LCCN2008660594.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "gebelein",
+      "file": "images/turer/gebelein-ea32751.webp",
+      "kind": "photo",
+      "credit": "Fæ, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "source": {
+        "id": "commons-gebelein-ea32751",
+        "title": "Gebelein predynastic mummy British Museum EA 32751.jpg – mannen från Gebelein på British Museum (Wikimedia Commons, filsida; CC BY-SA 3.0 enligt filsidan; upphov: Fæ)",
+        "url": "https://commons.wikimedia.org/wiki/File:Gebelein_predynastic_mummy_British_Museum_EA_32751.jpg",
+        "license": "CC BY-SA 3.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "hokkaido",
+      "file": "images/turer/ainukvinna-tamoto.webp",
+      "kind": "photo",
+      "credit": "Tamoto Kenzō / Museum of Fine Arts, Houston, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-ainukvinna-tamoto",
+        "title": "Tamoto Kenzō - Ainu Woman.jpg – ainukvinna samlar sjögräs (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Tamoto Kenzō / Museum of Fine Arts, Houston)",
+        "url": "https://commons.wikimedia.org/wiki/File:Tamoto_Kenz%C5%8D_-_Ainu_Woman.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "kugluktuk",
+      "file": "images/turer/kugluktuk-2004.webp",
+      "kind": "photo",
+      "credit": "Northern Pix, Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-kugluktuk-2004",
+        "title": "Kugluktuk from the hills.jpg – Kugluktuk från kullarna (Wikimedia Commons, filsida; CC BY 2.0 enligt filsidan; upphov: Northern Pix)",
+        "url": "https://commons.wikimedia.org/wiki/File:Kugluktuk_from_the_hills.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "liverpool",
+      "file": "images/turer/te-pehi-kupe-moko.webp",
+      "kind": "photo",
+      "credit": "Te Pēhi Kupe, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-te-pehi-kupe-moko",
+        "title": "Self-portrait by Te Pehi Kupe.png – Te Pēhi Kupes egen teckning av sin moko (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Te Pēhi Kupe)",
+        "url": "https://commons.wikimedia.org/wiki/File:Self-portrait_by_Te_Pehi_Kupe.png",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "new-york",
+      "file": "images/turer/edison-penna-patent.webp",
+      "kind": "photo",
+      "credit": "Thomas A. Edison / US Patent 196,747, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-edison-penna-patent",
+        "title": "Pat196747.png – patentritning till Edisons elektriska penna (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: Thomas A. Edison / US Patent 196,747)",
+        "url": "https://commons.wikimedia.org/wiki/File:Pat196747.png",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "otzi",
+      "file": "images/turer/otzi-fyndplats-2015.webp",
+      "kind": "photo",
+      "credit": "Mai-Sachme, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-otzi-fyndplats-2015",
+        "title": "Fundstelle Ötzi.jpg – fyndplatsen vid Tisenjoch (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Mai-Sachme)",
+        "url": "https://commons.wikimedia.org/wiki/File:Fundstelle_%C3%96tzi.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "qilakitsoq",
+      "file": "images/turer/qilakitsoq-jacka.webp",
+      "kind": "photo",
+      "credit": "Roberto Fortuna, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": {
+        "id": "commons-qilakitsoq-jacka",
+        "title": "Qilakitsoq woman's parka sealskin 1978.jpg – kvinnojacka av sälskinn från Qilakitsoq (Wikimedia Commons, filsida; CC BY-SA 4.0 enligt filsidan; upphov: Roberto Fortuna)",
+        "url": "https://commons.wikimedia.org/wiki/File:Qilakitsoq_woman's_parka_sealskin_1978.jpg",
+        "license": "CC BY-SA 4.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "senora-de-cao",
+      "file": "images/turer/cao-viejo-malningar.webp",
+      "kind": "photo",
+      "credit": "Jorge Gobbi, Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "source": {
+        "id": "commons-cao-viejo-malningar",
+        "title": "Huaca Cao Viejo Mausoleum of Senora de Cao frescos 1.jpg – målade väggar vid graven (Wikimedia Commons, filsida; CC BY 2.0 enligt filsidan; upphov: Jorge Gobbi)",
+        "url": "https://commons.wikimedia.org/wiki/File:Huaca_Cao_Viejo_Mausoleum_of_Senora_de_Cao_frescos_1.jpg",
+        "license": "CC BY 2.0",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "tourId": "tatueringarnas-historia",
+      "stepId": "tahiti",
+      "file": "images/turer/matavai-1769.webp",
+      "kind": "photo",
+      "credit": "John Hawkesworth, Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-matavai-1769",
+        "title": "Matavai Bay Tahiti 01.jpg – Matavaibukten på Tahiti, gravyr (Wikimedia Commons, filsida; Public domain enligt filsidan; upphov: John Hawkesworth)",
+        "url": "https://commons.wikimedia.org/wiki/File:Matavai_Bay_Tahiti_01.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "tourId": "tor-och-ragnarok",
       "stepId": "altuna",
       "file": "images/turer/altunastenen-tor.webp",
