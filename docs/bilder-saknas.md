@@ -2346,3 +2346,8 @@ Fyra av 26 händelser fick en bild (`akademin-i-gundishapur`, `vikramashila-grun
 | `conti-ser-lampfesten-1420` | Fotot av ett tempel i Vijayanagar (1896) har etiketten "No restrictions", som ska bedömas av en människa. Övriga visar andra platser eller senare personer. |
 | `wien-varnar-for-krampus-1953` | Vykortets upphovsperson är okänd och dateringen uppskattad, så PD-old är inte belagt. Borttagen efter granskning i #5018. |
 | `christkindl-postkontor-1950` | Fotot från 1953 har mallen PD-USGov-USIA, men är taget på uppdrag av en okänd fotograf. Borttagen efter granskning i #5018. Förslag till nästa omgång: `File:Sonderpostamt Christkindl.jpg` (2009, Christoph Waghubinger, CC BY-SA 3.0). |
+| `handvavarnas-loner-faller-1806` | Reliefen på Samuel Listers staty heter "Handloom Weaver" på filsidan, men motivet ser ut som en maskinvävstol. Övriga är nutida foton från andra länder. |
+| `emma-nutt-telefonist-1878` | Porträttet är bara 183 px brett, och bilden av Emma och Stella Nutt saknar källa och upphov och är märkt som omtvistad på Commons. |
+| `benshi-i-japan-1927` | Porträttet av Musei Tokugawa är bara 318 px brett. Ingen annan fri bild hittades. |
+| `vackarna-forsvinner-i-storbritannien` | Fotot av en väckare är från Leeuwarden i Nederländerna 1947 och har etiketten "No restrictions", som ska bedömas av en människa. |
+| `indiens-sista-telegram-2013` | Ingen fri bild av tjänsten hittades. |

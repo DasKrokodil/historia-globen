@@ -11534,5 +11534,37 @@
     "credit": "Miikael Hellman / Wikimedia Commons",
     "license": "Public domain",
     "source": "commons-bild-sista-manuella-vaxeln-i-karasjok-1993"
+  },
+  {
+    "file": "sotarpojken-george-brewster-1875.webp",
+    "id": "sotarpojken-george-brewster-1875",
+    "kind": "historisk",
+    "style": "1800-tal",
+    "caption": {
+      "sv": "Teckning från 1834 av skorstenar som sotas av klättrande pojkar, ur The Mechanics’ Magazine, av Joseph Glass. Omkring fyrtio år äldre än händelsen. Licens: Public domain.",
+      "en": "Drawing from 1834 of chimneys being swept by climbing boys, from The Mechanics’ Magazine, by Joseph Glass. About forty years older than the event. Licence: Public domain.",
+      "de": "Zeichnung von 1834: Schornsteine, die von kletternden Jungen gekehrt werden, aus The Mechanics’ Magazine, von Joseph Glass. Rund vierzig Jahre älter als das Ereignis. Lizenz: gemeinfrei.",
+      "es": "Dibujo de 1834 de chimeneas deshollinadas por niños trepadores, de The Mechanics’ Magazine, por Joseph Glass. Unos cuarenta años anterior al acontecimiento. Licencia: dominio público.",
+      "fr": "Dessin de 1834 montrant des cheminées ramonées par des enfants grimpeurs, tiré de The Mechanics’ Magazine, par Joseph Glass. Il est antérieur d’environ quarante ans à l’événement. Licence : domaine public."
+    },
+    "credit": "Joseph Glass / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-sotarpojken-george-brewster-1875"
+  },
+  {
+    "file": "hoglasarna-forsvinner-i-tampa-1931.webp",
+    "id": "hoglasarna-forsvinner-i-tampa-1931",
+    "kind": "historisk",
+    "style": "affisch",
+    "caption": {
+      "sv": "Högläsare i en cigarrfabrik i Tampa i januari 1909, medan läsarna ännu fanns kvar. Foto: Lewis Wickes Hine. Licens: Public domain.",
+      "en": "A reader in a cigar factory in Tampa in January 1909, while there were still readers. Photo: Lewis Wickes Hine. Licence: Public domain.",
+      "de": "Vorleser in einer Zigarrenfabrik in Tampa im Januar 1909, als es die Vorleser noch gab. Foto: Lewis Wickes Hine. Lizenz: gemeinfrei.",
+      "es": "Lector en una fábrica de puros de Tampa en enero de 1909, cuando aún había lectores. Foto: Lewis Wickes Hine. Licencia: dominio público.",
+      "fr": "Lecteur dans une fabrique de cigares de Tampa en janvier 1909, quand il y avait encore des lecteurs. Photo : Lewis Wickes Hine. Licence : domaine public."
+    },
+    "credit": "Lewis Wickes Hine / Wikimedia Commons",
+    "license": "Public domain",
+    "source": "commons-bild-hoglasarna-forsvinner-i-tampa-1931"
   }
 ]

@@ -8778,6 +8778,21 @@
       }
     },
     {
+      "eventId": "hoglasarna-forsvinner-i-tampa-1931",
+      "eventTitle": "Cigarrfabrikerna i Tampa gör sig av med högläsarna",
+      "file": "images/events/hoglasarna-forsvinner-i-tampa-1931.webp",
+      "kind": "historisk",
+      "credit": "Lewis Wickes Hine / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-hoglasarna-forsvinner-i-tampa-1931",
+        "title": "A 'Reader' in cigar factory, Tampa, Fla. He reads books and newspapers at top of his voice all day long. This is all the education many of these workers receive. He is paid by them and they LOC cph.3b36568 – Hine, Lewis Wickes; National Child Labor Committee Collection (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:A_%27Reader%27_in_cigar_factory,_Tampa,_Fla._He_reads_books_and_newspapers_at_top_of_his_voice_all_day_long._This_is_all_the_education_many_of_these_workers_receive._He_is_paid_by_them_and_they_LOC_cph.3b36568.jpg",
+        "license": "Public domain",
+        "checked": "2026-12-31"
+      }
+    },
+    {
       "eventId": "hogskolan-i-lulea-grundas",
       "eventTitle": "Högskolan i Luleå grundas",
       "file": "images/events/hogskolan-i-lulea-grundas.webp",
@@ -23478,6 +23493,21 @@
         "url": "https://commons.wikimedia.org/wiki/File:Songo_Mnara,_main_building.jpg",
         "license": "CC BY-SA 4.0",
         "checked": "2026-12-22"
+      }
+    },
+    {
+      "eventId": "sotarpojken-george-brewster-1875",
+      "eventTitle": "Sotarpojken George Brewsters död leder till en ny lag",
+      "file": "images/events/sotarpojken-george-brewster-1875.webp",
+      "kind": "historisk",
+      "credit": "Joseph Glass / Wikimedia Commons",
+      "license": "Public domain",
+      "source": {
+        "id": "commons-bild-sotarpojken-george-brewster-1875",
+        "title": "Seven-flue Stack 1834 – Joseph Glass (Wikimedia Commons, filsida)",
+        "url": "https://commons.wikimedia.org/wiki/File:Seven-flue_Stack_1834.png",
+        "license": "Public domain",
+        "checked": "2026-12-31"
       }
     },
     {
