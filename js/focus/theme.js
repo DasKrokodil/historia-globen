@@ -11,6 +11,7 @@ import { hasPoint } from '../global-events.js';
 import { langs, pointCenter, selectionSpan, warnHuntImpossible } from './util.js';
 import { themeKeywords } from '../search-index.js';
 import { themeRouteIds } from '../theme-lines.js';
+import { RESOR_TEMA, seResornaRad, upptacktsresorna } from './resor.js';
 import { isProva, arNyaSidan } from '../prova.js';
 import { figure } from '../ui/panel.js';
 
@@ -156,6 +157,12 @@ export function entry(app) {
     watch('detail', { childList: true, attributes: true, attributeFilter: ['hidden', 'class', 'data-book-page'] });
     for (const id of ['focus-action', 'focus-moved', 'focus-notice']) watch(id, { childList: true, subtree: true, characterData: true, attributes: true });
   }
+  /** Stänger temakortet så att kartan syns; Följ-fältet är kvar och får fokus. */
+  function lamnaKortet() {
+    if ($('detail').querySelector('[data-tema-spela]')) { app.store.setSelected(null); panel.setDetailOpen(false); }
+    syncYta(); // fältet är dolt tills klassen tema-yta är borta, och ett dolt element tar inte fokus (MutationObserver kommer för sent, #5620)
+    $('focus-action').focus({ preventScroll: true });
+  }
   /** Spela-raden, statusraden och Lämna Följ i temakortet (#5601). Syns bara på telefon (css/style.css). */
   function ytaRader() {
     const detail = $('detail'), story = detail.querySelector?.('.story'); // proven utan DOM (tests/focus-types.test.mjs) har ingen
@@ -169,10 +176,7 @@ export function entry(app) {
       franFaktaknappen = false;
       $('focus-action').click();
       if (playing) return; // Pausa: kortet står kvar
-      // Spela: kortet stängs och fältet är ytan (stängde stoppet inte kortet självt)
-      if (detail.querySelector('[data-tema-spela]')) { app.store.setSelected(null); panel.setDetailOpen(false); }
-      syncYta(); // fältet är dolt tills klassen tema-yta är borta, och ett dolt element tar inte fokus (MutationObserver kommer för sent, #5620)
-      $('focus-action').focus({ preventScroll: true });
+      lamnaKortet(); // Spela: kortet stängs och fältet är ytan (stängde stoppet inte kortet självt)
     });
     rad.append(spela);
     const status = document.createElement('p');
@@ -212,6 +216,7 @@ export function entry(app) {
     app.surfaces.closeAll({ narrow: app.narrow.matches });
     $('app').classList.add('has-detail');
     seSprakenRad(f);
+    seResornaRad(app, f, lamnaKortet);
     ytaRader();
   }
   /**
@@ -261,6 +266,7 @@ export function entry(app) {
     story.append(lead, picture, next, more);
     next.focus({ preventScroll: true });
     seSprakenRad(f); // raden låg i det som flyttades in under Mer om temat
+    seResornaRad(app, f, lamnaKortet);
     // Bilden hör till de långa fälten: den första av temats första händelser som har en visas, med sin bildtext och kredit
     const candidates = f.themeEvents.slice(0, 12);
     loadEventDetails(candidates).then(() => {
@@ -306,11 +312,14 @@ export function entry(app) {
       if (!evs.length) return { unavailable: 'theme.unavailable' };
       const { from, to, lastEnd } = selectionSpan(evs);
       const eventIds = new Set(evs.map(e => e.id));
-      const routeIds = themeRouteIds(await loadRoutes(), eventIds); // temats linjer (#3465), ur route.event
+      const routes = await loadRoutes(), routeIds = themeRouteIds(routes, eventIds); // temats linjer (#3465), ur route.event
+      // Upptäcktsresor (#5245): alla upptäcktsresor i linjedatan hör till temat, även de utan kopplad händelse
+      const resor = theme.id === RESOR_TEMA ? upptacktsresorna(routes) : null;
+      resor?.forEach(r => routeIds.add(r.id));
       // Mitten räknas på händelserna med en punkt: en global händelse (#3386) har ingen
       return { title: `${t(theme.name)} · ${formatYearSpan(evs[0].start, lastEnd)}`, short: t(theme.name), from, to,
         center: pointCenter(evs.filter(hasPoint)), zoom: 1, theme, themeEvents: evs, eventIds,
-        routeIds, linesOnly: routeIds.size > 0 };
+        routeIds, linesOnly: routeIds.size > 0, resor };
     },
     // Temat börjar vid sin första händelse när det väljs i en meny, med vägen tillbaka under årtalet (#3467, js/controllers/focus.js)
     startsAtFirst: true,

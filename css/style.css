@@ -7746,3 +7746,17 @@ dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object
   .app.tema-yta #detail > .story > .theme-scope-actions { display: contents; }
   .app.tema-yta #detail > .story > .theme-scope-actions > * { order: 1; }
 }
+
+/* Raden Se resorna (#5245): listan i temakortet, träffytor minst 44 px */
+[data-se-resorna] { min-height: 44px; }
+.resor-lista { display: flex; flex-direction: column; gap: 8px; margin: 0 0 12px; scroll-margin-top: 56px; }
+.resor-lista[hidden] { display: none; }
+.resor-huvud { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 48px; } /* kortets × ligger kvar överst till höger */
+.resor-rubrik { margin: 0; }
+.resor-lista .chip-btn { min-height: 44px; }
+.resor-vy { align-self: flex-start; }
+.resor-lista .theme-filter-note { margin: 0; }
+.resor-rader { list-style: none; margin: 0; padding: 0; }
+.resor-rader li { display: flex; align-items: center; gap: 8px; }
+.resor-rader .resor-folj { flex: 1 1 auto; min-width: 0; min-height: 44px; }
+.resor-rader .resor-spela { flex: none; }

@@ -36856,6 +36856,78 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return `${out.join('; ')}; ?vy=dagens har ingen rad`;
   });
 
+  // Raden Se resorna i temat Upptäcktsresor (#5245). Marken (#5245) i namnet lägger kontrollen i jobbet amnen.
+  await check('Upptäcktsresor (#5245): raden Se resorna fäller ut Upptäcktsvyn och resorna, Lämna och Escape fäller ihop med fokus tillbaka, träffytor på minst 44 px, Följ går tillbaka till ämnet, Spela resan följer skeppet; ?vy=dagens har ingen rad', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
+    const out = [];
+    for (const [width, height] of [[400, 800], [1280, 800]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?prova=amnen,figurer&k1=1', '#y=1500&f=theme:upptacktsresor', width < 760 ? { hasTouch: true } : {});
+      try {
+        const rad = tp.locator('[data-se-resorna]'), lista = tp.locator('[data-resor-lista]');
+        await rad.waitFor({ state: 'visible', timeout: T.step });
+        if (await lista.isVisible()) throw new Error(`${width} px: listan är utfälld innan raden trycks`);
+        await tp.waitForFunction(() => document.querySelector('#prova-resa'), null, { timeout: T.load }); // figurerna laddas efter första bilden
+        for (const stang of ['Escape', 'Lamna']) {
+          await rad.click();
+          await lista.waitFor({ state: 'visible', timeout: T.step });
+          const e = await tp.evaluate(() => {
+            const l = document.querySelector('[data-resor-lista]'), knappar = [...l.querySelectorAll('button'), document.querySelector('[data-se-resorna]')];
+            return {
+              resor: l.querySelectorAll('[data-resor-folj]').length, spela: l.querySelectorAll('[data-resor-spela]').length,
+              vy: !!l.querySelector('[data-resor-vy]'), minst: Math.min(...knappar.map(b => b.getBoundingClientRect().height)),
+              sida: document.documentElement.scrollWidth - innerWidth, kort: document.querySelector('#detail').scrollWidth - document.querySelector('#detail').clientWidth,
+              fokus: l.contains(document.activeElement), oppen: document.querySelector('[data-se-resorna]').getAttribute('aria-expanded'),
+            };
+          });
+          if (e.resor < 15 || e.spela < 5 || !e.vy) throw new Error(`${width} px: listan saknar resor, Spela resan eller Upptäcktsvyn (${JSON.stringify(e)})`);
+          if (e.minst < 44) throw new Error(`${width} px: en knapp är bara ${Math.round(e.minst)} px hög`);
+          if (e.sida > 0 || e.kort > 1) throw new Error(`${width} px: horisontell scroll (${e.sida}, ${e.kort})`);
+          if (!e.fokus || e.oppen !== 'true') throw new Error(`${width} px: fokus eller aria-expanded fel när listan öppnas`);
+          if (stang === 'Escape') await tp.keyboard.press('Escape'); else await tp.locator('[data-resor-lamna]').click();
+          const efter = await tp.evaluate(() => ({ lista: !document.querySelector('[data-resor-lista]').hidden, kort: !document.querySelector('#detail').hidden, fokus: document.activeElement?.hasAttribute('data-se-resorna'), foljer: location.hash.includes('f=theme:upptacktsresor') }));
+          if (efter.lista || !efter.kort || !efter.fokus || !efter.foljer) throw new Error(`${width} px: fel efter ${stang} (${JSON.stringify(efter)})`);
+        }
+        // Följ en resa, och tillbaka till ämnet
+        await rad.click();
+        await tp.locator('[data-resor-folj="magellan-elcano"]').click();
+        await tp.waitForFunction(() => location.hash.includes('f=route:magellan-elcano'), null, { timeout: T.step });
+        if (width < 760) await tp.locator('#focus-more').click();
+        await tp.locator('#focus-origin').click();
+        await rad.waitFor({ state: 'visible', timeout: T.step });
+        // Spela resan: resan följs, skeppet följs och tidslinjen spelar eller väntar vid resans första stopp
+        await rad.click();
+        await tp.locator('[data-resor-spela="magellan-elcano"]').click();
+        await tp.waitForFunction(() => location.hash.includes('f=route:magellan-elcano') && document.querySelector('#prova-folj')?.getAttribute('aria-pressed') === 'true' && !document.querySelector('#prova-folj').hidden, null, { timeout: T.step });
+        // och tiden går verkligen: avfärdsstoppet får inte pausa direkt, och året får inte hoppa tillbaka i första bildrutan
+        const tid = () => tp.evaluate(() => ({ spelar: document.querySelector('#focus-action').dataset.action === 'pause', dag: document.querySelector('#year-big').textContent.trim() }));
+        await tp.waitForTimeout(1000);
+        const t1 = await tid();
+        await tp.waitForTimeout(2000);
+        const t2 = await tid();
+        if (!t1.spelar || !t2.spelar || t1.dag === t2.dag) throw new Error(`${width} px: Spela resan står still (${JSON.stringify([t1, t2])})`);
+        if (width < 760) await tp.locator('#focus-more').click();
+        await tp.locator('#focus-origin').click();
+        await rad.waitFor({ state: 'visible', timeout: T.step });
+        // Upptäcktsvyn: lagret slås på, kortet stängs, och Lämna Följ ställer tillbaka lagren
+        await rad.click();
+        await tp.locator('[data-resor-vy]').click();
+        await tp.waitForFunction(() => document.querySelector('#btn-discovery').getAttribute('aria-pressed') === 'true' && document.querySelector('#detail').hidden, null, { timeout: T.step });
+        if (!await tp.evaluate(() => document.activeElement?.id === 'focus-action')) throw new Error(`${width} px: fokus gick inte till Följ-fältet efter Upptäcktsvyn`);
+        if (width < 760) await tp.locator('#focus-more').click();
+        await tp.locator('#focus-exit').click();
+        await tp.waitForFunction(() => document.querySelector('#btn-discovery').getAttribute('aria-pressed') === 'false', null, { timeout: T.step });
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} px: listan, Lämna, Escape, Följ och tillbaka, Spela resan, Upptäcktsvyn`);
+      } finally { await tctx.close(); }
+    }
+    const { tp, tctx } = await amnenSida({ width: 1280, height: 800 }, '?vy=dagens', '#y=1500&f=theme:upptacktsresor');
+    try {
+      await tp.waitForTimeout(1500);
+      if (await tp.locator('[data-se-resorna]').count()) throw new Error('?vy=dagens har raden Se resorna');
+    } finally { await tctx.close(); }
+    return `${out.join('; ')}; ?vy=dagens har ingen rad`;
+  });
+
   // #5331: Se språken gav en helt svart ruta på iPhone. Går klotet inte att visa (ingen WebGL, förlorad yta) ska scenen ändå ha text, Lämna och ett meddelande.
   await check('Språkvyn utan klot (sprakscen) (#5331): går WebGL inte att få eller förloras ytan visas ett meddelande, Lämna och listan, aldrig en tom ruta; laddningsraden försvinner när klotet ritats', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 393 px)';
@@ -37363,6 +37435,15 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         if (m.kartorBakgrund !== 'rgba(0, 0, 0, 0)' || m.kartorRam === '0px') throw new Error(`${w}×${h}: utfälld Kartor är fylld (${m.kartorBakgrund}) eller saknar kontur (${m.kartorRam})`);
         if (m.pil === 'none') throw new Error(`${w}×${h}: Kartor har ingen vriden pil`);
         if (m.omRam !== '0px' || !/underline/.test(m.omLinje) || !m.omLast) throw new Error(`${w}×${h}: Börja om är inte en understruken textlänk längst ned (ram ${m.omRam}, ${m.omLinje}, sist ${m.omLast})`);
+        // Frågan under Börja om (L-05) fälls ut längst ned i menyn: svarsknapparna ska synas helt, inte ligga under menyns nederkant
+        await tp.click('#btn-restart');
+        await tp.locator('#restart-yes').waitFor({ state: 'visible', timeout: T.step });
+        const svar = await tp.evaluate(() => {
+          const r = document.getElementById('more-menu').getBoundingClientRect();
+          return ['restart-yes', 'restart-no'].map(id => { const b = document.getElementById(id).getBoundingClientRect(); return { id, hojd: Math.round(b.height), utanfor: Math.round(b.bottom - Math.min(r.bottom, innerHeight)) }; });
+        });
+        if (svar.some(b => b.utanfor > 1 || b.hojd < 44)) throw new Error(`${w}×${h}: svaren på Börja om syns inte helt: ${JSON.stringify(svar)}`);
+        await tp.click('#restart-no');
         const real = errs.filter(x => !/WebGL|GL Driver/i.test(x));
         if (real.length) throw new Error(real.join(' | '));
         out.push(`${w}×${h}: ${namn}, Börja om som textlänk`);
