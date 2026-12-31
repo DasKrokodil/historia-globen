@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { THREE } from '../js/globe.js';
 import { vasen } from '../js/figurer-vasen.js';
 import { KARTSTEG } from '../js/figurer-vasen-yta.js';
+import { gestaltPoster, traffar } from '../js/gestalter.js';
 
 const las = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const { beings, intros } = JSON.parse(las('data/prova-vasen.json'));
@@ -77,4 +78,37 @@ test('figurer i turerna (#5485): ett väsen i gruppen myt, på ett steg med en m
   assert.deepEqual([...hittade.keys()].sort(), ['herakles', 'tor']);
   assert.ok(['nemea', 'lerna'].every(id => hittade.get('herakles').includes(id)) && !hittade.get('herakles').includes('i-dag'));
   assert.ok(['hammaren-smids', 'altuna'].every(id => hittade.get('tor').includes(id)) && !hittade.get('tor').includes('i-dag'));
+});
+
+test('gudar och gestalter (#5598): lista och kort stämmer, fem språk, öppna källor, källor per kort i beslutsfilen och aldrig koordinater', () => {
+  const med = intros.filter(i => i.characters), filer = readdirSync(new URL('../data/gestalter', import.meta.url));
+  assert.ok(med.length >= 3);
+  assert.deepEqual(filer.sort(), med.map(i => `${i.id}.json`).sort());
+  for (const i of med) {
+    const { characters } = JSON.parse(las(`data/gestalter/${i.id}.json`));
+    assert.deepEqual(characters.map(c => c.id), i.characters.map(c => c.id), i.id);
+    assert.ok(i.characters.length + i.beings.length >= 4 && i.characters.length + i.beings.length <= 8, i.id);
+    for (const [n, c] of characters.entries()) {
+      const rad = i.characters[n], vem = `${i.id}/${c.id}`;
+      for (const l of ['sv', 'en', 'de', 'es', 'fr']) {
+        for (const v of [rad.name, rad.who, c.tale, c.origin, c.home, ...(c.note ? [c.note] : [])]) assert.ok(v[l]?.trim(), `${vem} ${l}`);
+      }
+      const antal = c.tale.sv.split(/\s+/).length;
+      assert.ok(antal >= 35 && antal <= 90, `${vem}: ${antal} ord`); // ett kort att läsa, inte en artikel
+      assert.equal(c.review, 'source-checked', vem);
+      assert.ok(c.sources.length && c.sources.every(s => s.title && /^https:\/\//.test(s.url)), vem);
+      assert.doesNotMatch(JSON.stringify([rad, c]), /"(lat|lon|coordinates|mark|figure)"/, vem);
+    }
+  }
+});
+
+test('sökningen bland gudar och gestalter: namn på alla språk, början av ord, namnet före beskrivningen', () => {
+  const alla = gestaltPoster(intros, beings), hitta = f => traffar(alla, f).map(g => g.key);
+  assert.equal(new Set(alla.map(g => g.key)).size, alla.length);
+  assert.ok(alla.some(g => g.key === 'grekisk/herakles' && g.being) && alla.some(g => g.key === 'grekisk/zeus' && !g.being));
+  assert.equal(hitta('zeu')[0], 'grekisk/zeus');
+  assert.equal(hitta('Odin')[0], 'nordisk/oden');
+  assert.ok(hitta('hustru').includes('nordisk/frigg'));
+  assert.deepEqual(hitta('  '), []);
+  assert.deepEqual(hitta('eus'), []);
 });

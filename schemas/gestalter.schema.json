@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historia-globen: gudar och gestalter (#5598)",
+  "description": "data/gestalter/<mytologi>.json. Att gestalterna är desamma som i intros[].characters i data/prova-vasen.json och att antalet är rätt kontrolleras i scripts/validate-site.py (gestalt_problems).",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "characters"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "pattern": "^historia-globen/gestalter@1$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z-]*$"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/character"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "required": [
+        "sv",
+        "en",
+        "de",
+        "es",
+        "fr"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sv": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "en": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "de": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "es": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "fr": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "character": {
+      "type": "object",
+      "required": [
+        "id",
+        "tale",
+        "origin",
+        "home",
+        "review",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "tale": {
+          "$ref": "#/$defs/text"
+        },
+        "origin": {
+          "$ref": "#/$defs/text"
+        },
+        "home": {
+          "$ref": "#/$defs/text"
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        },
+        "review": {
+          "enum": [
+            "source-checked",
+            "two-sources"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://\\S+$"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

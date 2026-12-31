@@ -6,6 +6,127 @@
       "beings": [
         "herakles"
       ],
+      "characters": [
+        {
+          "id": "zeus",
+          "name": {
+            "sv": "Zeus",
+            "en": "Zeus",
+            "de": "Zeus",
+            "es": "Zeus",
+            "fr": "Zeus"
+          },
+          "who": {
+            "sv": "Himlens och åskans gud, gudarnas kung",
+            "en": "God of the sky and thunder, king of the gods",
+            "de": "Gott des Himmels und des Donners, König der Götter",
+            "es": "Dios del cielo y del trueno, rey de los dioses",
+            "fr": "Dieu du ciel et du tonnerre, roi des dieux"
+          }
+        },
+        {
+          "id": "hera",
+          "name": {
+            "sv": "Hera",
+            "en": "Hera",
+            "de": "Hera",
+            "es": "Hera",
+            "fr": "Héra"
+          },
+          "who": {
+            "sv": "Äktenskapets gudinna, Zeus hustru",
+            "en": "Goddess of marriage, wife of Zeus",
+            "de": "Göttin der Ehe, Gemahlin des Zeus",
+            "es": "Diosa del matrimonio, esposa de Zeus",
+            "fr": "Déesse du mariage, épouse de Zeus"
+          }
+        },
+        {
+          "id": "poseidon",
+          "name": {
+            "sv": "Poseidon",
+            "en": "Poseidon",
+            "de": "Poseidon",
+            "es": "Poseidón",
+            "fr": "Poséidon"
+          },
+          "who": {
+            "sv": "Havets gud, som också får jorden att skaka",
+            "en": "God of the sea, who also makes the earth shake",
+            "de": "Gott des Meeres, der auch die Erde beben lässt",
+            "es": "Dios del mar, que también hace temblar la tierra",
+            "fr": "Dieu de la mer, qui fait aussi trembler la terre"
+          }
+        },
+        {
+          "id": "hades-och-persefone",
+          "name": {
+            "sv": "Hades och Persefone",
+            "en": "Hades and Persephone",
+            "de": "Hades und Persephone",
+            "es": "Hades y Perséfone",
+            "fr": "Hadès et Perséphone"
+          },
+          "who": {
+            "sv": "Dödsrikets kung och drottning",
+            "en": "King and queen of the underworld",
+            "de": "König und Königin der Unterwelt",
+            "es": "Rey y reina del inframundo",
+            "fr": "Roi et reine des Enfers"
+          }
+        },
+        {
+          "id": "athena",
+          "name": {
+            "sv": "Athena",
+            "en": "Athena",
+            "de": "Athene",
+            "es": "Atenea",
+            "fr": "Athéna"
+          },
+          "who": {
+            "sv": "Gudinna för klokhet, hantverk och krigskonst",
+            "en": "Goddess of wisdom, crafts and strategy in war",
+            "de": "Göttin der Klugheit, des Handwerks und der Kriegskunst",
+            "es": "Diosa de la inteligencia, la artesanía y la estrategia",
+            "fr": "Déesse de l’intelligence, de l’artisanat et de la stratégie"
+          }
+        },
+        {
+          "id": "apollon",
+          "name": {
+            "sv": "Apollon",
+            "en": "Apollo",
+            "de": "Apollon",
+            "es": "Apolo",
+            "fr": "Apollon"
+          },
+          "who": {
+            "sv": "Gud för musik och spådom, med pil och båge",
+            "en": "God of music and prophecy, with bow and arrow",
+            "de": "Gott der Musik und der Weissagung, mit Pfeil und Bogen",
+            "es": "Dios de la música y la profecía, con arco y flechas",
+            "fr": "Dieu de la musique et de la divination, avec l’arc et les flèches"
+          }
+        },
+        {
+          "id": "afrodite",
+          "name": {
+            "sv": "Afrodite",
+            "en": "Aphrodite",
+            "de": "Aphrodite",
+            "es": "Afrodita",
+            "fr": "Aphrodite"
+          },
+          "who": {
+            "sv": "Kärlekens och skönhetens gudinna",
+            "en": "Goddess of love and beauty",
+            "de": "Göttin der Liebe und der Schönheit",
+            "es": "Diosa del amor y la belleza",
+            "fr": "Déesse de l’amour et de la beauté"
+          }
+        }
+      ],
       "text": {
         "sv": "Grekisk mytologi är berättelser om gudar, gudinnor och hjältar från antikens Grekland. Först fanns Kaos, skriver diktaren Hesiodos, och sedan jorden. Kronos slukade sina barn för att ingen av dem skulle ta makten. Den yngste, Zeus, gömdes på Kreta. Han besegrade sin far och titanerna och blev gudarnas kung.\n\nZeus råder över himlen och åskan och är gift med Hera. Poseidon härskar över havet och Hades över dödsriket. Athena, Apollon, Artemis och Afrodite hör också till de viktigaste gudarna. Ofta talade man om tolv olympiska gudar, men vilka tolv det var varierade.\n\nHjältarna har ofta en gud som förälder men föds dödliga. Herakles utför tolv arbeten, Akilles strider vid Troja och Odysseus behöver många år för att ta sig hem därifrån. Romarna tog över många av berättelserna, och de har inspirerat författare och konstnärer sedan dess.",
         "en": "Greek mythology is a body of stories about gods, goddesses and heroes from ancient Greece. First there was Chaos, writes the poet Hesiod, and then the earth. Cronus swallowed his children so that none of them would take power. The youngest, Zeus, was hidden on Crete. He defeated his father and the Titans and became king of the gods.\n\nZeus rules the sky and the thunder and is married to Hera. Poseidon rules the sea and Hades the underworld. Athena, Apollo, Artemis and Aphrodite are also among the most important gods. People often spoke of twelve Olympian gods, but which twelve varied.\n\nThe heroes often have a god as a parent but are born mortal. Heracles carries out twelve labours, Achilles fights at Troy, and Odysseus needs many years to get home from there. The Romans took over many of the stories, and they have inspired writers and artists ever since.",
@@ -56,6 +177,127 @@
       "id": "nordisk",
       "beings": [
         "tor"
+      ],
+      "characters": [
+        {
+          "id": "oden",
+          "name": {
+            "sv": "Oden",
+            "en": "Odin",
+            "de": "Odin",
+            "es": "Odín",
+            "fr": "Odin"
+          },
+          "who": {
+            "sv": "Den främste av asarna, gud för krig, vishet och diktning",
+            "en": "Foremost of the Æsir, god of war, wisdom and poetry",
+            "de": "Der höchste der Asen, Gott des Krieges, der Weisheit und der Dichtung",
+            "es": "El principal de los Ases, dios de la guerra, la sabiduría y la poesía",
+            "fr": "Le premier des Ases, dieu de la guerre, de la sagesse et de la poésie"
+          }
+        },
+        {
+          "id": "frigg",
+          "name": {
+            "sv": "Frigg",
+            "en": "Frigg",
+            "de": "Frigg",
+            "es": "Frigg",
+            "fr": "Frigg"
+          },
+          "who": {
+            "sv": "Odens hustru och Balders mor",
+            "en": "Wife of Odin and mother of Baldr",
+            "de": "Gemahlin Odins und Mutter Balders",
+            "es": "Esposa de Odín y madre de Balder",
+            "fr": "Épouse d’Odin et mère de Baldr"
+          }
+        },
+        {
+          "id": "freja",
+          "name": {
+            "sv": "Freja",
+            "en": "Freyja",
+            "de": "Freyja",
+            "es": "Freyja",
+            "fr": "Freyja"
+          },
+          "who": {
+            "sv": "Kärlekens och fruktbarhetens gudinna",
+            "en": "Goddess of love and fertility",
+            "de": "Göttin der Liebe und der Fruchtbarkeit",
+            "es": "Diosa del amor y la fertilidad",
+            "fr": "Déesse de l’amour et de la fertilité"
+          }
+        },
+        {
+          "id": "frej",
+          "name": {
+            "sv": "Frej",
+            "en": "Freyr",
+            "de": "Freyr",
+            "es": "Freyr",
+            "fr": "Freyr"
+          },
+          "who": {
+            "sv": "Gud för god skörd och fred, Frejas bror",
+            "en": "God of good harvests and peace, brother of Freyja",
+            "de": "Gott der guten Ernte und des Friedens, Bruder Freyjas",
+            "es": "Dios de las buenas cosechas y la paz, hermano de Freyja",
+            "fr": "Dieu des bonnes récoltes et de la paix, frère de Freyja"
+          }
+        },
+        {
+          "id": "loke",
+          "name": {
+            "sv": "Loke",
+            "en": "Loki",
+            "de": "Loki",
+            "es": "Loki",
+            "fr": "Loki"
+          },
+          "who": {
+            "sv": "Listig och opålitlig, av jättesläkt men bland gudarna",
+            "en": "Cunning and unreliable, of giant kin but among the gods",
+            "de": "Listig und unzuverlässig, von Riesen abstammend, aber unter den Göttern",
+            "es": "Astuto y poco fiable, de estirpe de gigantes pero entre los dioses",
+            "fr": "Rusé et peu fiable, de la race des géants mais parmi les dieux"
+          }
+        },
+        {
+          "id": "balder",
+          "name": {
+            "sv": "Balder",
+            "en": "Baldr",
+            "de": "Balder",
+            "es": "Balder",
+            "fr": "Baldr"
+          },
+          "who": {
+            "sv": "Odens och Friggs son, vis och mild",
+            "en": "Son of Odin and Frigg, wise and gentle",
+            "de": "Sohn von Odin und Frigg, weise und sanft",
+            "es": "Hijo de Odín y Frigg, sabio y bondadoso",
+            "fr": "Fils d’Odin et de Frigg, sage et doux"
+          }
+        },
+        {
+          "id": "hel",
+          "name": {
+            "sv": "Hel",
+            "en": "Hel",
+            "de": "Hel",
+            "es": "Hel",
+            "fr": "Hel"
+          },
+          "who": {
+            "sv": "Härskarinnan i dödsriket",
+            "en": "Ruler of the realm of the dead",
+            "de": "Herrscherin des Totenreichs",
+            "es": "Señora del reino de los muertos",
+            "fr": "Souveraine du royaume des morts"
+          }
+        }
       ],
       "text": {
         "sv": "Nordisk mytologi är berättelser om gudar och andra makter från tiden före kristendomen i Norden. Världen börjar i mötet mellan is och eld. Där uppstår urjätten Ymer. Oden och hans bröder dödar honom och formar världen av hans kropp. Av två träd gör de de första människorna.\n\nDe flesta kända gudarna är asar eller vaner. Oden är den mäktigaste av asarna. Han är gift med Frigg och far till Tor, som slåss mot jättarna. Njord, Frej och Freja är vaner. Loke är av jättesläkt men lever bland gudarna, både som vän och som fiende. Världsträdet Yggdrasil binder ihop världens delar, och bron Bifrost leder mellan gudar och människor.\n\nTill sist kommer Ragnarök. Gudar och jättar strider, och världen brinner upp. Men jorden stiger grön ur havet igen, några gudar lever vidare och två människor blir början på ett nytt släkte.",
@@ -111,6 +353,127 @@
       "id": "egyptisk",
       "beings": [
         "ammut"
+      ],
+      "characters": [
+        {
+          "id": "ra",
+          "name": {
+            "sv": "Ra",
+            "en": "Ra",
+            "de": "Re",
+            "es": "Ra",
+            "fr": "Rê"
+          },
+          "who": {
+            "sv": "Solguden",
+            "en": "The sun god",
+            "de": "Der Sonnengott",
+            "es": "El dios del sol",
+            "fr": "Le dieu du soleil"
+          }
+        },
+        {
+          "id": "osiris",
+          "name": {
+            "sv": "Osiris",
+            "en": "Osiris",
+            "de": "Osiris",
+            "es": "Osiris",
+            "fr": "Osiris"
+          },
+          "who": {
+            "sv": "Kungen som dödas och lever vidare bland de döda",
+            "en": "The king who is killed and lives on among the dead",
+            "de": "Der König, der getötet wird und unter den Toten weiterlebt",
+            "es": "El rey que es asesinado y sigue viviendo entre los muertos",
+            "fr": "Le roi qui est tué et continue de vivre parmi les morts"
+          }
+        },
+        {
+          "id": "isis",
+          "name": {
+            "sv": "Isis",
+            "en": "Isis",
+            "de": "Isis",
+            "es": "Isis",
+            "fr": "Isis"
+          },
+          "who": {
+            "sv": "Magins gudinna, Osiris hustru och Horus mor",
+            "en": "Goddess of magic, wife of Osiris and mother of Horus",
+            "de": "Göttin der Magie, Gemahlin des Osiris und Mutter des Horus",
+            "es": "Diosa de la magia, esposa de Osiris y madre de Horus",
+            "fr": "Déesse de la magie, épouse d’Osiris et mère d’Horus"
+          }
+        },
+        {
+          "id": "horus",
+          "name": {
+            "sv": "Horus",
+            "en": "Horus",
+            "de": "Horus",
+            "es": "Horus",
+            "fr": "Horus"
+          },
+          "who": {
+            "sv": "Himmelsgud med falkhuvud, son till Isis och Osiris",
+            "en": "Sky god with a falcon’s head, son of Isis and Osiris",
+            "de": "Himmelsgott mit Falkenkopf, Sohn von Isis und Osiris",
+            "es": "Dios del cielo con cabeza de halcón, hijo de Isis y Osiris",
+            "fr": "Dieu du ciel à tête de faucon, fils d’Isis et d’Osiris"
+          }
+        },
+        {
+          "id": "set",
+          "name": {
+            "sv": "Set",
+            "en": "Set",
+            "de": "Seth",
+            "es": "Seth",
+            "fr": "Seth"
+          },
+          "who": {
+            "sv": "Gud för öknen, stormen och oordningen",
+            "en": "God of the desert, storms and disorder",
+            "de": "Gott der Wüste, des Sturms und der Unordnung",
+            "es": "Dios del desierto, las tormentas y el desorden",
+            "fr": "Dieu du désert, de l’orage et du désordre"
+          }
+        },
+        {
+          "id": "anubis",
+          "name": {
+            "sv": "Anubis",
+            "en": "Anubis",
+            "de": "Anubis",
+            "es": "Anubis",
+            "fr": "Anubis"
+          },
+          "who": {
+            "sv": "De dödas väktare, med schakalhuvud",
+            "en": "Guardian of the dead, with a jackal’s head",
+            "de": "Wächter der Toten, mit Schakalkopf",
+            "es": "Guardián de los muertos, con cabeza de chacal",
+            "fr": "Gardien des morts, à tête de chacal"
+          }
+        },
+        {
+          "id": "thot",
+          "name": {
+            "sv": "Thot",
+            "en": "Thoth",
+            "de": "Thot",
+            "es": "Thot",
+            "fr": "Thot"
+          },
+          "who": {
+            "sv": "Gud för visdom, skrift och månen, med ibishuvud",
+            "en": "God of wisdom, writing and the moon, with an ibis head",
+            "de": "Gott der Weisheit, der Schrift und des Mondes, mit Ibiskopf",
+            "es": "Dios de la sabiduría, la escritura y la luna, con cabeza de ibis",
+            "fr": "Dieu de la sagesse, de l’écriture et de la lune, à tête d’ibis"
+          }
+        }
       ],
       "text": {
         "sv": "Egyptisk mytologi är berättelser om gudarna i det forntida Egypten. Nästan 1 500 gudanamn är kända, och det fanns flera förklaringar till hur världen skapades. Solguden Ra far i sitt skepp över himlen på dagen och genom underjorden på natten.\n\nOsiris är de dödas kung. Isis, hans syster och hustru, är magins gudinna. Deras bror Set hör till kaos och är gift med Neftys. Horus, ofta med falkhuvud, är son till Isis och Osiris. Thot är vishetens gud, Anubis vakar över de döda och Hathor hör till fest, musik och dans. Maat är både gudinna och själva världsordningen.\n\nSet dödar Osiris. Isis väcker honom till liv en kort stund, och Horus blir till. Osiris härskar sedan i dödsriket, och efter lång strid vinner Horus tronen på jorden. När en människa dör vägs hjärtat. Bredvid vågen väntar Ammut.",

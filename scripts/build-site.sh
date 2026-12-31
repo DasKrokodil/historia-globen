@@ -18,6 +18,7 @@
 #                         data/events.json och data/empires/index.json; validate-site.py kontrollerar att de stämmer
 #   data/empires/         index.json och rikesfilerna som index.json pekar på (fältet file)
 #   data/routes/          index.json och filerna med vägar och resor som index.json listar (fältet files, #38)
+#   data/gestalter/       korten om gudar och gestalter, en fil per mytologi (#5598)
 #   data/turer/           index.json och en fil per guidad tur som index.json listar (#47)
 #   data/turer/jordens/   turerna i jordens läge (#1520), bara i provläget ?prova=jorden
 #   images/turer/, data/turer/linjer/  bilderna och linjerna som turernas steg pekar på (image.file, line.file, #1794, #1785)
@@ -336,6 +337,8 @@ python3 -I "$ROOT/scripts/provlage.py" skriv "$DIST"
 # Texterna och bokbilderna till Väsen (#5019) följer med i alla bygget: området är uppflyttat (UPPFLYTTADE i js/prova-uppflyttat.js) och
 # js/vasen.js hämtar data/prova-vasen.json vid start, så utan filen blev det ett 404 och ett konsolfel i produktionsbygget (#5164, fynd 16).
 copy data/prova-vasen.json
+# Gudar och gestalter (#5598): js/gestalter.js hämtar mytologins fil när ett kort öppnas
+for f in data/gestalter/*.json; do copy "$f"; done
 for f in images/vasen/*.webp; do copy "$f"; done
 
 # Tidsresenärens egna sida (#472) med sina AI-illustrationer: bara i bygget för dev, aldrig i produktion.
