@@ -30750,6 +30750,78 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
       if (errs.length) throw new Error(errs.join(' | '));
     } finally { await stangSida(tctx); }
   });
+  await check('Kaffeknappen i toppraden (#5627): egen ikon efter Meny med 44 px, säker länk och namn, raden blir inte högre, dold för elever och i presentation', async () => {
+    const smal = vp.width <= 760;
+    const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
+    try {
+      await tp.addInitScript(() => { try { localStorage.setItem('hg-year-tip', '1'); } catch { /* utan lagring */ } });
+      await tctx.route('https://ko-fi.com/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<title>Ko-fi länktest</title>' }));
+      const ladda = async (adress) => {
+        await tp.goto(adress);
+        await tp.waitForSelector('#loading', { state: 'hidden', timeout: T.load });
+        await tp.waitForFunction(() => document.body.classList.contains('prova-amnen'), null, { timeout: T.load });
+      };
+      const bredder = smal ? [[400, 800], [375, 800], [360, 800]] : [[761, 900], [1000, 800], [1280, 800], [844, 390]];
+      for (const lang of ['sv', 'de', 'es', 'fr', 'en']) {
+        const ui = JSON.parse(fs.readFileSync(new URL(`../data/ui/${lang}.json`, import.meta.url)));
+        await ladda(`${BASE}?lang=${lang}&ny=5627`);
+        for (const [width, height] of bredder) {
+          await tp.setViewportSize({ width, height });
+          await tp.waitForTimeout(150);
+          const m = await tp.evaluate(() => {
+            const a = document.getElementById('kaffe-top'), rad = document.querySelector('.top-actions'), r = a.getBoundingClientRect();
+            const med = rad.getBoundingClientRect().height;
+            a.style.setProperty('display', 'none', 'important');
+            const utan = rad.getBoundingClientRect().height;
+            a.style.removeProperty('display');
+            const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+            const meny = document.getElementById('more-toggle').getBoundingClientRect();
+            return { w: r.width, h: r.height, right: r.right, med, utan, traff: !!hit?.closest('#kaffe-top'), efterMeny: r.x >= meny.right - 1 && r.y < meny.bottom,
+              href: a.getAttribute('href'), target: a.target, rel: a.rel, ikon: a.querySelector('svg.support-cup use')?.getAttribute('href'), scroll: document.scrollingElement.scrollWidth };
+          });
+          const lage = `${lang}/${width}x${height}: ${JSON.stringify(m)}`;
+          if (m.w < 44 || m.h < 44 || !m.traff) throw new Error(`knappen är för liten eller täckt, ${lage}`);
+          if (Math.abs(m.med - m.utan) > 0.5) throw new Error(`toppraden blir högre av knappen, ${lage}`);
+          if (!m.efterMeny || m.right > width || m.scroll > width + 1) throw new Error(`knappen står inte efter Meny eller sticker ut, ${lage}`);
+          if (m.href !== 'https://ko-fi.com/historiagloben' || m.target !== '_blank' || !/noopener/.test(m.rel) || !/noreferrer/.test(m.rel) || m.ikon !== '#i-kaffe') throw new Error(`länken eller ikonen är fel, ${lage}`);
+          if (await tp.getByRole('link', { name: ui['top.support'], exact: true }).count() !== 1) throw new Error(`namnet "${ui['top.support']}" saknas, ${lage}`);
+        }
+      }
+      // Tabbordningen: Meny, sedan koppen. Ett tryck på koppen med öppen meny stänger menyn och öppnar Ko-fi i en ny flik.
+      await ladda(`${BASE}?lang=sv&ny=5627b`);
+      await tp.focus('#more-toggle');
+      await tp.keyboard.press('Tab');
+      const fokus = await tp.evaluate(() => ({ id: document.activeElement?.id, ring: getComputedStyle(document.activeElement).outlineStyle }));
+      if (fokus.id !== 'kaffe-top' || fokus.ring !== 'solid') throw new Error(`Tab efter Meny: ${JSON.stringify(fokus)}`);
+      await tp.click('#more-toggle');
+      await tp.waitForSelector('#more-menu', { state: 'visible', timeout: T.step });
+      if (smal) await tp.setViewportSize({ width: 400, height: 800 });
+      const popupLofte = tp.waitForEvent('popup', { timeout: T.step });
+      await tp.click('#kaffe-top');
+      await (await popupLofte).close();
+      if (await tp.getAttribute('#more-toggle', 'aria-expanded') !== 'false') throw new Error('Meny ligger kvar öppen efter trycket på koppen');
+      // Under 360 px ryms inte knappen: stödlänken står i Meny i stället
+      if (smal) {
+        await tp.setViewportSize({ width: 340, height: 700 });
+        await tp.click('#more-toggle');
+        await tp.waitForSelector('#more-menu', { state: 'visible', timeout: T.step });
+        if (await tp.locator('#kaffe-top').isVisible() || !(await tp.locator('#btn-support').isVisible())) throw new Error('vid 340 px ska stödlänken stå i Meny, inte i toppraden');
+        await tp.keyboard.press('Escape');
+        await tp.setViewportSize({ width: 400, height: 800 });
+      } else {
+        await tp.setViewportSize({ width: 1280, height: 900 });
+        await tp.goto(`${BASE}?presentation=1&lang=sv&ny=5627`);
+        await tp.waitForSelector('.app.presentation-mode', { timeout: T.load });
+        if (await tp.locator('#kaffe-top').isVisible()) throw new Error('knappen syns i presentationsläge');
+      }
+      await tp.goto(`${BASE}?lang=sv&ny=5627l#t=andra-varldskriget&m=lektion`);
+      await tp.waitForSelector('.app.lesson', { timeout: T.load });
+      if (await tp.locator('#kaffe-top').isVisible()) throw new Error('knappen syns för eleven i lektionsläget');
+      if (errs.length) throw new Error(errs.join(' | '));
+      return `${smal ? 'mobil 400, 375, 360 och 340' : 'dator 761, 1000, 1280 och liggande 844x390'} på fem språk: 44 px, samma radhöjd, efter Meny, dold i lektion${smal ? '' : ' och presentation'}`;
+    } finally { await tctx.close(); }
+  });
+
   await check('Kom igång och Dela i Meny (#5350 g): synliga med 44 px träffyta, Kom igång öppnar introduktionen, och Lager, Ämnen, Dagens citat och Bjud på en kaffe är fortfarande dolda', async () => {
     const smal = vp.width <= 760;
     const { tp, tctx, errs } = await touchPage(smal ? { width: 400, height: 800 } : { width: 1280, height: 800 }, smal ? { isMobile: true } : {});
@@ -36220,7 +36292,7 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
   });
 
   // Startbilden i nya sidan (storstädningen k1, kombination A): lugn start tills besökaren rör något. Marken (k1-startbild) i namnet lägger kontrollen i jobbet amnen.
-  await check('Ämnesvyn (k1-startbild): startbilden har en mening, ett tydligt första val, högst 10 kontroller utanför kartan och inga noter eller lager; första trycket tar tillbaka resten; ?vy=dagens är oförändrad', async () => {
+  await check('Ämnesvyn (k1-startbild): startbilden har en mening, ett tydligt första val, högst 10 kontroller utanför kartan utöver kaffekoppen och inga noter eller lager; första trycket tar tillbaka resten; ?vy=dagens är oförändrad', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
     const synliga = tp => tp.evaluate(() => {
       const vis = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && !el.closest('[hidden]') && !el.closest('dialog:not([open])'); };
@@ -36246,7 +36318,10 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
         if (e.vasen || e.musik || e.relief) throw new Error(`${width} px: väsen, musik eller relief är på vid start (${JSON.stringify({ vasen: e.vasen, musik: e.musik, relief: e.relief })})`);
         if (!e.ruta) throw new Error(`${width} px: en streckad provruta syns vid start`);
         for (const dold of ['btn-events', 'map-gap-note', 'ff-handle', 'ff-min', 'ff-start', 'prova-slumpa', 'prova-slumpa-flik']) if (k.syns && await tp.evaluate(id => { const n = document.getElementById(id); return !!n && n.getClientRects().length > 0 && getComputedStyle(n).display !== 'none'; }, dold)) throw new Error(`${width} px: #${dold} syns vid start men ska vara dold tills besökaren rör något`);
-        if (k.utanfor.length > 10) throw new Error(`${width} px: ${k.utanfor.length} kontroller utanför kartan vid start (högst 10: Samtidigt står kvar, beslut C3 2026-12-28, och kortets kryss, #5350 h): ${k.utanfor.join(', ')}`);
+        // Kaffekoppen (#5627, DasKrokodil 2026-12-31) är det enda undantaget från gränsen 10 och ska synas redan vid start
+        if (!k.utanfor.includes('kaffe-top')) throw new Error(`${width} px: kaffekoppen syns inte vid start: ${k.utanfor.join(', ')}`);
+        const ovriga = k.utanfor.filter(n => n !== 'kaffe-top');
+        if (ovriga.length > 10) throw new Error(`${width} px: ${ovriga.length} kontroller utanför kartan vid start utöver kaffekoppen (högst 10: Samtidigt står kvar, beslut C3 2026-12-28, och kortets kryss, #5350 h): ${ovriga.join(', ')}`);
         // C3 (2026-12-28): Samtidigt-knappen står kvar från start. C2: Välj ett ämne ligger ovanför Visste du?-kortet med minst 16 px luft
         if (!(await tp.evaluate(() => { const n = document.getElementById('btn-panel'); return !!n && n.getClientRects().length > 0; }))) throw new Error(`${width} px: Samtidigt-knappen syns inte vid start`);
         const luft = await tp.evaluate(() => { const a = document.getElementById('amne-knapp')?.getBoundingClientRect(), f = document.getElementById('funfact')?.getBoundingClientRect(); return a && f && f.height > 0 ? Math.round(f.top - a.bottom) : null; });

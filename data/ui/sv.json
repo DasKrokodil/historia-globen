@@ -144,6 +144,7 @@
   "search.type.route": "Resa",
   "search.mapData": "kartdata {span}",
   "top.focus": "Sök",
+  "top.support": "Stöd sidan (öppnas i en ny flik)",
   "focus.facts": "Fakta",
   "focus.prevEvent": "Föregående händelse",
   "focus.nextEvent": "Nästa händelse",

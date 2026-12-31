@@ -7653,6 +7653,38 @@ dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object
   #detail.facts-image[data-sheet="half"] .detail-fig img { aspect-ratio: auto; height: clamp(90px, 17dvh, 150px); max-height: 150px; }
 }
 
+/* ===== Kaffeknappen i toppraden (#5627, beslut 2026-12-31) =====
+   Egen ikon bredvid Meny på nya sidan (menyposten Stöd sidan är dold där). ?vy=dagens har kvar sin menypost och får ingen knapp.
+   44 × 44 px utan att raden blir högre: mobilens knappar är 38 px höga, så den går 3 px utanför i höjdled (negativ marginal). */
+.top-actions .kaffe-top { display: none; flex: none; align-self: center; box-sizing: border-box; width: 44px; height: 44px; min-width: 44px; padding: 0 !important; align-items: center; justify-content: center; }
+:is(html.nya-skal, body.prova-amnen) .top-actions .kaffe-top { display: inline-flex; }
+.kaffe-top .icon { --icon-size: 20px; }
+.kaffe-top:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.app.lesson .top-actions .kaffe-top, .app.presentation-mode .top-actions .kaffe-top { display: none !important; }
+@media (max-width: 760px) { .top-actions .kaffe-top { margin: -3px 0; } }
+/* Plats för koppen på smala telefoner: spanska och franska får Samtidigt på två rader inom samma höjd, under 400 px står Samtidigt utan ikon. */
+@media (max-width: 450px) {
+  :is(html.nya-skal, body.prova-amnen) .top-actions #btn-panel:is(:lang(es), :lang(fr)) { white-space: normal; max-width: 92px; line-height: 1.1; text-align: center; }
+  :is(html.nya-skal, body.prova-amnen) .top-actions #btn-panel:is(:lang(es), :lang(fr)) > .icon { display: none; }
+}
+@media (max-width: 399px) {
+  :is(html.nya-skal, body.prova-amnen) .top-actions #btn-panel > .icon { display: none; }
+  :is(html.nya-skal, body.prova-amnen) .top-actions :is(#btn-panel, #more-toggle) { padding-inline: 5px; }
+}
+@media (max-width: 370px) {
+  :is(html.nya-skal, body.prova-amnen) .top-actions :is(#btn-panel, #more-toggle) { padding-inline: 3px; }
+  :is(html.nya-skal, body.prova-amnen) .top-actions #btn-panel:is(:lang(es), :lang(fr)) { max-width: 84px; }
+}
+/* Under 360 px (och under 400 px med Stor text) ryms inte fem tryckytor på en rad. Då står stödlänken i Meny i stället, så att raden inte blir högre. */
+@media (max-width: 359px) {
+  .app .top-actions .kaffe-top { display: none !important; }
+  body.prova-amnen #app:not(.lesson):not(.presentation-mode) .more-menu #btn-support { display: inline-flex !important; }
+}
+@media (max-width: 399px) {
+  .app:is(.ui-big, .ui-huge) .top-actions .kaffe-top { display: none !important; }
+  body.prova-amnen #app:is(.ui-big, .ui-huge):not(.lesson):not(.presentation-mode) .more-menu #btn-support { display: inline-flex !important; }
+}
+
 /* Temats Följ: en yta per fas (#5601). Spela-raden, statusraden och Lämna Följ i temakortet finns bara på telefon; där göms Följ-fältet
    (visibility: ur tabbordning och lästråd) så länge kortet är öppet, och kortet får fältets plats ner till tidsraden. */
 .tema-spela-rad, .tema-status, .tema-lamna { display: none; }
