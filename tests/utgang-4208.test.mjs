@@ -6,13 +6,13 @@ import fs from 'node:fs';
 const LANGS = ['sv', 'en', 'de', 'es', 'fr'];
 const ui = Object.fromEntries(LANGS.map(l => [l, JSON.parse(fs.readFileSync(new URL(`../data/ui/${l}.json`, import.meta.url), 'utf8'))]));
 
-test('Följ heter Lämna Följ i fokusraden, platskortet och platsens karta, på alla språk', () => {
+test('Följ har samma utgångsord (sv Avsluta, #5637) i fokusraden, platskortet och platsens karta, på alla språk', () => {
   for (const l of LANGS) {
     assert.ok(ui[l]['focus.exit']?.trim(), `${l}: focus.exit saknas`);
     assert.equal(ui[l]['place.exit'], ui[l]['focus.exit'], `${l}: platskortet och fokusraden ska ha samma utgångsord`);
     assert.equal(ui[l]['focus.exitPlace'], undefined, `${l}: focus.exitPlace är borttagen`);
   }
-  assert.equal(ui.sv['focus.exit'], 'Lämna Följ');
+  assert.equal(ui.sv['focus.exit'], 'Avsluta');
 });
 
 test('svenska utgångar använder ordformen Lämna …', () => {

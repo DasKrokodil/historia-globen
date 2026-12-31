@@ -126,7 +126,7 @@ export async function createAmnenArk(app) {
   const ark = el('dialog', 'amne-ark'); ark.id = 'amne-ark'; ark.setAttribute('aria-labelledby', 'amne-ark-rubrik');
   const rubrik = el('h2', 'amne-ark-rubrik', ui('amne.sheetTitle')); rubrik.id = 'amne-ark-rubrik';
   const stang = el('button', 'amne-ark-stang', '×'); stang.type = 'button'; stang.setAttribute('aria-label', ui('common.close'));
-  const nota = el('p', 'amne-ark-nota', `${ui('amne.sheetNote')} ${ui('amne.allNote')}`); // och vad inget valt ämne betyder (mobilprov 2026-12-28, punkt 4)
+  const nota = el('p', 'amne-ark-nota', `${ui('amne.sheetNote')} ${ui('amne.allNote')} ${ui('amne.intro')}`); // och vad inget valt ämne betyder (mobilprov 2026-12-28, punkt 4)
   const lista = el('ul', 'amne-lista'); lista.setAttribute('role', 'list');
   ark.append(stang, rubrik, nota, lista);
   document.body.append(ark);
@@ -143,7 +143,7 @@ export async function createAmnenArk(app) {
     li.append(b); lista.append(li); rader.set(id, b);
     return li;
   };
-  rad1('alla', ui('amne.all'), ui('amne.allSub'), String(events.length), '', events.length);
+  rad1('alla', ui('amne.all'), ui('amne.allSub'), pluralUi('amne.count', events.length), '', events.length);
   for (const a of amnen) rad1(a.id, namnAv(a), t(a.beskrivning), pluralUi('amne.count', antal.get(a.id)), prickar(a), antal.get(a.id));
 
   // Underrader: de gamla temana (data/teman.json) under det ämne de mest hör till, och turerna under det ämne data/amnen.json listar dem i (fältet turer;

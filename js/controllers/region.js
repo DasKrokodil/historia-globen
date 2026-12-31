@@ -622,7 +622,7 @@ export function createRegion(app) {
   const shortcut = $('focus-region');
   /** Platsen man följer, om den får platsens karta; annars null. */
   const followedEligible = () => { const p = state.focus?.type === 'place' ? state.focus.place : null; return p && eligible(p) ? p : null; };
-  // Utgången i fokusraden heter Lämna Följ i alla lägen (#4208) och skiljer sig från Stäng platsens karta (#3345), så den behöver ingen egen text medan kartan är öppen.
+  // Utgången i fokusraden heter Avsluta i alla lägen (#4208, #5637) och skiljer sig från Stäng platsens karta (#3345), så den behöver ingen egen text medan kartan är öppen.
   /** Knappen i fokusraden: text och namn för skärmläsare efter om vyn är öppen, och dold när platsen inte får vyn. */
   function syncShortcut() {
     if (!shortcut) return;
