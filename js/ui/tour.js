@@ -1174,6 +1174,7 @@ export class TourPlayer {
     if (!this.tour) return;
     this.disarmEscape();
     const { app } = this;
+    if (!takenBy) app.ff?.hold(); // före omritningen nedan, så att Visste du?-kortet aldrig blinkar till (#5664)
     const wasLesson = !!app.lesson?.active, tourId = this.tour.id;
     const before = app.store?.state?.modes?.find(x => (x.mode === 'tur' || x.mode === 'lektion') && x.snapshot)?.snapshot ?? null; // vyn före turen eller lektionen (#4208)
     const restore = app.store?.leave(['tur', 'lektion'], takenBy) ?? {};
@@ -1217,8 +1218,8 @@ export class TourPlayer {
         run: () => { app.timeline.pause(); app.timeline.year = was; app.refresh?.(); app.address?.flush?.(); },
       };
       const again = !wasLesson && !done ? { label: ui('tour.restart'), run: () => this.start(tourId, back) } : null;
-      app.linkNotice.showText(oneStop(ui(leftKey, { year })), { ms: 20000, ...(again ? { action: again } : {}), ...(returnTo ? { back: returnTo } : {}) });
-    }
+      app.linkNotice.showText(oneStop(ui(leftKey, { year })), { ms: 20000, onHide: () => app.ff?.release(), ...(again ? { action: again } : {}), ...(returnTo ? { back: returnTo } : {}) });
+    } else app.ff?.release(1200); // inget besked (slutkortet har redan sagt det): kortet tonas in efter en kort paus
     this.opener = null;
   }
 }

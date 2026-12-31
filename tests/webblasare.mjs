@@ -36998,6 +36998,32 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return out.join('; ');
   });
 
+  // Menygenomgången (#5664, punkt 2): kortet kommer inte tillbaka ovanpå beskedet när en tur slutar
+  await check('Ämnesvyn (#5664): Visste du?-kortet väntar medan beskedet efter en tur står kvar och kommer tillbaka när det stängts', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 400 och 1280 px)';
+    const out = [];
+    for (const [width, height] of [[400, 800], [1280, 800]]) {
+      const { tp, tctx, errs } = await amnenSida({ width, height }, '?k1=1');
+      try {
+        const synligt = () => tp.evaluate(() => ({ kort: !document.getElementById('funfact').hidden || !document.getElementById('ff-tab').hidden, besked: !document.getElementById('link-notice-card').hidden }));
+        await tp.keyboard.press('Shift');
+        await tp.locator('#amne-knapp').click({ timeout: T.step });
+        await tp.locator('.amne-mer').nth(1).click({ timeout: T.step });
+        await tp.locator('.amne-tur[data-tur="andra-varldskriget"]').click({ timeout: T.step });
+        await tp.locator('#tour-end').click({ timeout: T.step });
+        await tp.waitForTimeout(1500);
+        const under = await synligt();
+        if (!under.besked) throw new Error(`${width} px: beskedet efter turen syns inte, provet prövar ingenting`);
+        if (under.kort) throw new Error(`${width} px: Visste du?-kortet ligger uppe medan "Du lämnade turen" står kvar`);
+        await tp.locator('#link-notice-close').click({ timeout: T.step });
+        await tp.waitForFunction(() => !document.getElementById('funfact').hidden || !document.getElementById('ff-tab').hidden, null, { timeout: T.step });
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`${width} px: kortet väntar och kommer tillbaka`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   // Låg liggande yta (#5235, beslut 2026-12-28): ämnesraden (Välj ett ämne / Ämne: X med statusrader) ska aldrig täcka årtalet, varken vid start eller med ett ämne valt, på 800 × 380.
   // Marken (#5235) i namnet lägger kontrollen i jobbet amnen. Provar själv 800 × 380 (och 844 × 390).
   await check('Ämnesvyn (#5235): låg liggande yta 800 × 380 och 844 × 390: ämnesraden täcker inte årtalet, vid start eller med ett ämne valt', async () => {

@@ -1238,6 +1238,7 @@ async function start() {
     get hunt() { return app.hunt; }, // en resa börjar inte tyst över en jakt (#2625)
     get contentWarning() { return app.contentWarning; }, // förvarningen före känsligt innehåll (#4183)
     get linkNotice() { return app.linkNotice; }, // raden efter att turen lämnats (#1572)
+    get ff() { return ff; }, // Visste du?-kortet väntar medan beskedet om en avslutad tur står kvar (#5664)
     timeline, globe, flatMap, layers, narrow, root: $('app'), events: data.byId, srcById: data.srcById,
     layerIds: new Set(registry.entries.map(e => e.id)), controlled: registry.viewLayers(views?.groups), empires: new Set(data.empireGroups.map(g => g.id)),
     select: (id, jump) => app.select(id, jump),
