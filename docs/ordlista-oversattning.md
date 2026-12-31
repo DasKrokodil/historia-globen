@@ -1316,3 +1316,17 @@ Skriv *Volos* i texter om eden 971 och *Veles* om den sentida myten; båda är s
 | ranerna | the Rani | die Ranen | los ranos | les Ranes |
 | gudabild | idol | Götterbild | ídolo | idole |
 | Velesboken | the Book of Veles | das Buch des Veles | el Libro de Veles | le Livre de Veles |
+
+## Södra Afrikas berättelser (#5535, 2026-12-31)
+
+Skriv folkets namn (*ǀxam*, *zulu*, *shona*, *hambukushu*) när källan säger vilket, annars *san*. Klickljuden skrivs med sina egna tecken (ǀ, ǁ, ǃ, ǂ), aldrig med lodstreck eller utropstecken. Äldre källors ord för san används bara i boktitlar.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| ǀxamfolket; på ǀxam | the ǀXam; in ǀXam | die ǀXam; auf ǀXam | los ǀXam; en ǀxam | les ǀXam; en ǀxam |
+| Bönsyrsan (ǀKaggen) | the Mantis | die Gottesanbeterin | la Mantis | la Mante |
+| koantilop | hartebeest | Kuhantilope | alcélafo | bubale |
+| älgantilop | eland | Elenantilope | eland | éland |
+| zulufolket | the Zulu | die Zulu | los zulúes | les Zoulous |
+| Malotibergen | the Maloti Mountains | die Maloti-Berge | los montes Maloti | les monts Maloti |
+| de invigda | the initiated | die Eingeweihten | los iniciados | les initiés |
