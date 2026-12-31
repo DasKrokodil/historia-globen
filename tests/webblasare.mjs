@@ -36459,6 +36459,63 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return out.join(', ');
   });
 
+  // #5600: andra öppningen gav en svart sida på iPhone. Klotet och dess WebGL-yta återanvänds; bara en förlorad yta byts ut.
+  await check('Språkvyn öppnas igen (sprakscen) (#5600): andra och tredje öppningen ritar klotet, antalet WebGL-ytor växer inte, och en yta som förlorats medan scenen var stängd byts ut', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 393 px)';
+    const { tp, tctx, errs } = await amnenSida({ width: 393, height: 852 }, '?prova=amnen&k1=1', '#y=-3400&f=theme:sprak-skrift', { hasTouch: true });
+    try {
+      // Räknar ytorna som scenen får; jordglobens egen fanns redan innan
+      await tp.evaluate(() => {
+        window.__ytor = [];
+        const g = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (typ, ...r) {
+          const c = g.call(this, typ, ...r);
+          if (c && /webgl/.test(typ) && this.closest?.('#prova-sprak') && !window.__ytor.includes(c)) window.__ytor.push(c);
+          return c;
+        };
+      });
+      const oppna = async vilken => {
+        // Trycket skickas till knappen själv: kortet kan flytta sig under en belastad körning, och ett tryck på skärmkoordinater hamnar då
+        // bredvid (cirka 1 av 16). Kontrollen gäller att vyn går att öppna igen, inte var knappen ligger
+        await tp.locator('[data-se-spraken]').evaluate(b => b.click());
+        await tp.locator('#prova-sprak[open]').waitFor({ state: 'visible', timeout: T.step });
+        await tp.waitForFunction(() => document.querySelector('#prova-sprak .prova-sprak-laddar').hidden, null, { timeout: T.step });
+        await tp.waitForTimeout(700);
+        // Ritat: andelen ljusa bildpunkter (land, ljus, namn) i klotets ruta. En svart ruta ger noll
+        const bild = (await tp.locator('#prova-sprak .prova-sprak-ram').screenshot()).toString('base64');
+        const m = await tp.evaluate(async b => {
+          const img = new Image(); img.src = `data:image/png;base64,${b}`; await img.decode();
+          const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+          const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+          const d = x.getImageData(0, 0, c.width, c.height).data; let ljusa = 0;
+          for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 90) ljusa++;
+          const cv = document.querySelector('#prova-sprak canvas'), lamna = document.querySelector('#prova-sprak .prova-sprak-lamna').getBoundingClientRect();
+          return { andel: ljusa / (d.length / 4), w: cv.width, h: cv.height, ytor: window.__ytor.length, levande: window.__ytor.filter(y => !y.isContextLost()).length,
+            lamna: lamna.width >= 44 && lamna.height >= 44, scroll: document.querySelector('#prova-sprak').scrollTop, fel: !document.querySelector('#prova-sprak .prova-sprak-klotfel').hidden };
+        }, bild);
+        if (m.fel || !m.w || !m.h || !m.lamna || m.scroll || m.andel < .05) throw new Error(`${vilken}: scenen ritas inte (${JSON.stringify(m)})`);
+        return m;
+      };
+      const stang = async hur => {
+        if (hur === 'Escape') await tp.keyboard.press('Escape'); else await tp.locator('.prova-sprak-lamna').tap();
+        await tp.waitForTimeout(500);
+        if (await tp.evaluate(() => document.getElementById('prova-sprak').open)) throw new Error(`${hur} stänger inte scenen`);
+      };
+      const forsta = await oppna('första'); await tp.locator('#prova-sprak').evaluate(d => { d.scrollTop = 600; }); await stang('Lamna');
+      const andra = await oppna('andra'); await stang('Escape');
+      const tredje = await oppna('tredje'); await stang('Lamna');
+      for (const m of [andra, tredje]) if (m.ytor !== forsta.ytor || m.levande !== 1) throw new Error(`WebGL-ytorna växer: ${forsta.ytor} → ${m.ytor}, levande ${m.levande}`);
+      await tp.evaluate(() => window.__ytor[0].getExtension('WEBGL_lose_context').loseContext()); // som när iOS tar ytan medan scenen är stängd
+      await tp.waitForTimeout(500);
+      const efter = await oppna('efter förlorad yta');
+      if (efter.ytor !== forsta.ytor + 1 || efter.levande !== 1) throw new Error(`förlorad yta byttes inte ut rätt (${JSON.stringify(efter)})`);
+      await stang('Lamna');
+      const fel = errs.filter(e => !/WebGL|context|getContext/i.test(e));
+      if (fel.length) throw new Error(fel.join(' | '));
+      return `tre öppningar med ${forsta.ytor} yta, ${Math.round(andra.andel * 100)} % ljusa bildpunkter andra gången; förlorad yta byts ut`;
+    } finally { await tctx.close(); }
+  });
+
   // #5333: ett tryck på en figur lade platsen under eller bakom kortet och vred kameran bort. Platsen ska ligga i den fria remsan ovanför arket och kameran ska närma sig.
   await check('Tryck på en figur (figurtryck, #5333): platsen ligger i den fria remsan ovanför kortet och kameran zoomar in, inte bort', async () => {
     if (vp.width <= 760) return 'körs i datorjobbet (provar själv 393 × 852 och 393 × 700 px)';
