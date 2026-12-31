@@ -1048,7 +1048,8 @@ export class Timeline extends EventTarget {
     let shown = this._year;
     const step = now => {
       if (!this.playing || run !== this._run) return;
-      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      // Aldrig bakåt: bildrutans tidsstämpel kan ligga före performance.now() ovan, och då hoppade året tillbaka till avresedagen (#5245)
+      const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;
       if (this._year !== shown) yf = this._year; // året flyttades utifrån (till exempel hopp vid krig)
       yf = this._advance(yf, dt);
       if (!this.playing) return; // pausad av den som lyssnar på change (till exempel vid krigets slut), med sin paustext
