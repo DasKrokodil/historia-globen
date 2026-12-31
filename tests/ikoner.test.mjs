@@ -58,7 +58,7 @@ const KNAPPAR = {
   'btn-globe': 'i-glob', 'btn-flat': 'i-karta', 'btn-discovery': 'i-skepp', 'btn-compare': 'i-jamfor', 'btn-layers': 'i-lager', 'btn-themes': 'i-teman',
   'btn-focus': 'i-sok', 'btn-help': 'i-hjalp', 'btn-intro': 'i-kom-igang', 'btn-teacher': 'i-larare', 'btn-about': 'i-om', 'btn-sources': 'i-kallor',
   'btn-settings': 'i-installningar', 'btn-privacy': 'i-integritet', 'btn-quote': 'i-citat', 'btn-share': 'i-dela', 'btn-feedback': 'i-forslag',
-  'btn-support': 'i-kaffe', 'btn-restart': 'i-borja-om',
+  'btn-support': 'i-kaffe', 'btn-restart': 'i-borja-om', 'kaffe-top': 'i-kaffe',
 };
 
 test('varje knapp överst och varje val i Meny har sin ikon först, gömd för skärmläsare, med ordet kvar som namn', () => {

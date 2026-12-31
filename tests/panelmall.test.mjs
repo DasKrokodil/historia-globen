@@ -61,11 +61,13 @@ test('tre knapptyper: primär, sekundär och tertiär finns som klasser, och de 
   assert.match(mall, /:hover:not\(:disabled\)/, 'ett avstängt val ändrar inte färg vid hovring');
 });
 
-test('kaffeknappen ligger bara i Mer: ingen länk efter Mer i toppraden, och den döljs inte i någon bredd utom presentation och lektion', () => {
+test('kaffelänken i Mer finns kvar, den gamla brickan är borta, och koppen i toppraden (#5627) döljs i presentation och lektion', () => {
   assert.doesNotMatch(html, /support-chip/);
   assert.doesNotMatch(css, /support-chip/);
   const menu = html.slice(html.indexOf('id="more-menu"'));
   assert.match(menu, /<a id="btn-support" class="chip-btn" href="https:\/\/ko-fi\.com\/historiagloben"/);
   assert.match(css, /\.app\.presentation-mode #btn-support/);
   assert.doesNotMatch(css, /#btn-support \{ display: none; \}/);
+  assert.match(html, /<a id="kaffe-top" class="chip-btn kaffe-top" href="https:\/\/ko-fi\.com\/historiagloben" target="_blank" rel="noopener noreferrer"/);
+  assert.match(css, /\.app\.lesson \.top-actions \.kaffe-top, \.app\.presentation-mode \.top-actions \.kaffe-top \{ display: none !important; \}/);
 });
