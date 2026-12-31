@@ -1369,3 +1369,21 @@ Skriv *inuit*, aldrig det äldre ordet, som bara får stå i boktitlar. Skriv *a
 | stormfågel | fulmar | Eissturmvogel | fulmar | fulmar |
 | hjälpande | helping spirit | Hilfsgeist | espíritu auxiliar | esprit auxiliaire |
 | trumdans och trumsång | drum dancing and singing | Trommeltanz und Trommelgesang | la danza y el canto con tambor | la danse et le chant au tambour |
+
+## Berättelser som vandrar (#5603, 2026-12-31)
+
+Forskningen talar om lån, påverkan, förlaga och gemensamt motiv. Skriv aldrig "stulen" eller "kopia", och skriv vem som menar vad när forskarna är oense.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| förlaga | source | Vorlage | fuente | source |
+| lån (av en berättelse) | borrowing | Entlehnung | préstamo | emprunt |
+| Utnapishtim | Utnapishtim | Utnapischtim | Utnapishtim | Utnapishtim |
+| Noa; arken | Noah; the ark | Noah; die Arche | Noé; el arca | Noé ; l’arche |
+| Nuh; berget Judi | Nuh; Mount Judi | Nuh; der Berg Dschudi | Nuh; el monte Yudi | Nuh ; le mont Joudi |
+| Första Moseboken | Genesis | das Buch Genesis | el Génesis | la Genèse |
+| Hesekiel | Ezekiel | Ezechiel | Ezequiel | Ézéchiel |
+| Tammuz | Tammuz | Tammus | Tamuz | Tammouz |
+| uttåget | the exodus | der Auszug | el éxodo | l’Exode |
+| pesach | Passover | Pessach | Pésaj | Pessah |
+| djupet (tehom) | the deep | die Tiefe | el abismo | l’abîme |

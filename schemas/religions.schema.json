@@ -25,6 +25,23 @@
         }
       }
     },
+    "related": {
+      "type": "array",
+      "description": "Besläktat (#5603, valfritt): dokumenterade samband mellan religioner. Varje samband skrivs en gång och visas på korten för religionerna i between och mytologierna i myths (id i data/amnen.json). status omtvistat när forskarna är oense.",
+      "items": {
+        "type": "object",
+        "required": ["id", "between", "title", "text", "sources"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "between": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+          "myths": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+          "title": { "$ref": "#/$defs/text" },
+          "status": { "enum": ["omtvistat"] },
+          "text": { "$ref": "#/$defs/text" },
+          "sources": { "$ref": "#/$defs/sourceIds" }
+        }
+      }
+    },
     "polities": { "type": "array" }
   },
   "$defs": {

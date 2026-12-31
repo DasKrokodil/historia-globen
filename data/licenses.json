@@ -965,6 +965,7 @@
     {
       "license": "CC BY 2.0",
       "sourceIds": [
+        "commons-ausangate",
         "commons-bild-ajantagrottorna-1819",
         "commons-bild-almobron-rasar",
         "commons-bild-arabiska-varen",
@@ -1066,9 +1067,15 @@
         "commons-bild-vattenkvarnarna-i-barbegal",
         "commons-bild-vikramashila-grundas",
         "commons-bild-yellowstone-nationalpark",
+        "commons-bosumtwisjon",
         "commons-cao-viejo-malningar",
+        "commons-coricancha-santo-domingo",
+        "commons-hikurangi",
         "commons-kugluktuk-2004",
-        "commons-shangostav"
+        "commons-newgrange-hogen",
+        "commons-shangostav",
+        "commons-solporten-tiwanaku",
+        "commons-vessantara-ajanta-17"
       ]
     },
     {
@@ -1148,6 +1155,7 @@
     {
       "license": "CC BY 3.0",
       "sourceIds": [
+        "commons-apkungen-sanchi",
         "commons-bild-afonso-i-kung-av-kongo",
         "commons-bild-aksums-stora-steler",
         "commons-bild-ardi-aramis",
@@ -1196,6 +1204,7 @@
         "commons-musik-pachelbel-kanon",
         "commons-musik-tjajkovskij-sockerplommonfen",
         "commons-musik-verdi-la-donna-e-mobile",
+        "commons-pachacamac-soltemplet",
         "commons-vapen-tchad",
         "commons-wt-ain-9041dcca8f",
         "commons-wt-ell-2e579ec31a",
@@ -1353,6 +1362,8 @@
         "commons-bild-varldspostforeningen-bildas-1874",
         "commons-bild-vinter-os-i-innsbruck-1964",
         "commons-bild-yutyrannus",
+        "commons-cape-kidnappers",
+        "commons-game-pass-mannen-och-antilopen",
         "commons-harbin-moraes-gra",
         "commons-hauy-essai-1786",
         "commons-kvinneby",
@@ -1364,6 +1375,7 @@
         "commons-ll-nio-f1d8d31dbb",
         "commons-ll-yor-4896e12bc1",
         "commons-ll-yor-fad190b49e",
+        "commons-manbilen-yutu",
         "commons-musik-joplin-maple-leaf-rag",
         "commons-skrivram-stockholm-1871",
         "commons-vapen-trinidad-och-tobago",
@@ -2151,8 +2163,11 @@
         "commons-bild-vijayanagarariket-grundas",
         "commons-bild-vittoriano-invigs-1911",
         "commons-bild-wandjinamalningarna",
+        "commons-danguns-grav-kangdong",
+        "commons-matobo-klipporna",
         "commons-musik-handel-halleluja",
-        "commons-unas"
+        "commons-unas",
+        "commons-vintergatan-sutherland"
       ]
     },
     {
@@ -2180,6 +2195,7 @@
     {
       "license": "CC BY-SA 2.5",
       "sourceIds": [
+        "commons-baengnokdam-hallasan",
         "commons-bild-anundshog",
         "commons-bild-egtvedflickan",
         "commons-bild-everest-bestigs-1953",
@@ -2218,7 +2234,8 @@
         "commons-landskapsvapen-varmland",
         "commons-landskapsvapen-vasterbotten",
         "commons-landskapsvapen-vastergotland",
-        "commons-landskapsvapen-vastmanland"
+        "commons-landskapsvapen-vastmanland",
+        "commons-mahabodhitemplet"
       ]
     },
     {
@@ -2242,6 +2259,7 @@
     {
       "license": "CC BY-SA 3.0",
       "sourceIds": [
+        "commons-algantilop-drakensberg",
         "commons-altuna",
         "commons-bild-abomeys-historiska-museum",
         "commons-bild-ajtte-oppnas-1989",
@@ -2491,14 +2509,21 @@
         "commons-bild-vulkanutbrottet-pa-thera",
         "commons-bild-xianrendong-keramik",
         "commons-bild-xitle-begraver-cuicuilco",
+        "commons-dhamekstupan",
         "commons-flodtavlan",
         "commons-gebelein-ea32751",
+        "commons-inti-raymi-2007",
+        "commons-kaphare",
+        "commons-kung-suros-grav",
         "commons-musik-cumparsita-moazen",
         "commons-musik-guqin-yangguan",
         "commons-olympia-applena",
         "commons-punktskriftsbok-wellmann-2009",
         "commons-roh-sursilvan-romontsch-ogg",
+        "commons-samseonghyeol-jeju",
+        "commons-tongariro",
         "commons-torvald",
+        "commons-tsodilo-rod-antilop",
         "commons-vapen-barbados",
         "commons-vapen-benin",
         "commons-vapen-burkina-faso",
@@ -2517,7 +2542,9 @@
         "commons-vapen-singapore",
         "commons-vapen-uganda",
         "commons-vapen-vanuatu",
-        "commons-walters-2340"
+        "commons-vesaklyktor-sri-lanka",
+        "commons-walters-2340",
+        "commons-yu-templet-shaoxing"
       ]
     },
     {
@@ -2657,10 +2684,12 @@
     {
       "license": "CC BY-SA 4.0",
       "sourceIds": [
+        "commons-altaret-manisan",
         "commons-art-denisovaner",
         "commons-art-homo-erectus",
         "commons-art-homo-naledi",
         "commons-aures-keramik",
+        "commons-besease-helgedomen",
         "commons-bild-adi-granth-i-gyllene-templet",
         "commons-bild-afrikanska-frihandelsomradet",
         "commons-bild-agadez-mosken",
@@ -2940,12 +2969,16 @@
         "commons-bild-yirrkala-barkpetitionerna-1963",
         "commons-bild-yutyrannus-rekonstruktion",
         "commons-bild-zapotekisk-skrift",
+        "commons-borobudur-maya",
         "commons-cirkusmosaiken-gafsa",
+        "commons-ferdowsis-grav-tus",
         "commons-flagga-georgia-1918",
         "commons-humbaba-berlin",
         "commons-irhoud-1-nmnh",
+        "commons-kameleont-chamaeleo-dilepis",
         "commons-lb-hues-de-gutt-geschlof-ogg",
         "commons-lb1-moraes-gra",
+        "commons-lia-fail-tara",
         "commons-ll-ara-151c704df8",
         "commons-ll-ara-454e0b350d",
         "commons-ll-atj-138ab868e7",
@@ -3020,6 +3053,8 @@
         "commons-ll-tur-caa335d311",
         "commons-otzi-fyndplats-2015",
         "commons-qilakitsoq-jacka",
+        "commons-samguk-yusa-boken",
+        "commons-udvada-iranshah",
         "commons-vapen-bela-iii",
         "commons-vapen-grenada",
         "commons-vapen-kongo-kinshasa",
@@ -3030,6 +3065,7 @@
         "commons-vapen-saint-kitts-och-nevis",
         "commons-wt-gwi-2e3e4c7937",
         "commons-wt-tpi-8ca19d3e67",
+        "commons-yazd-eldtempel",
         "dewp-anwerbeabkommen-tuerkei",
         "dewp-bonn-kopenhagener-erklaerungen",
         "dewp-domowina",
@@ -3281,6 +3317,7 @@
         "wp-abony",
         "wp-aboriginal-tasmanians",
         "wp-aboriginal-tent-embassy",
+        "wp-abrahamic-religions",
         "wp-absalon",
         "wp-abuko-nature-reserve",
         "wp-abydos-egypt",
@@ -3314,6 +3351,7 @@
         "wp-adelaide-oval",
         "wp-adena-culture",
         "wp-adolphe-grand-duke-of-luxembourg",
+        "wp-adonis",
         "wp-adrar-bous",
         "wp-adulis",
         "wp-adwa",
@@ -3471,6 +3509,7 @@
         "wp-amsa-dong",
         "wp-amsterdam",
         "wp-amsterdam-centraal-coord",
+        "wp-amun",
         "wp-anacaona",
         "wp-anadyrsk",
         "wp-anagarika-dharmapala",
@@ -3658,6 +3697,7 @@
         "wp-assur",
         "wp-assyria",
         "wp-assyrian-eclipse",
+        "wp-astarte",
         "wp-asterix-satellit",
         "wp-astoria-oregon",
         "wp-astrakhan",
@@ -3676,7 +3716,9 @@
         "wp-athabaskan-languages",
         "wp-athens",
         "wp-atlantic-slave-trade",
+        "wp-atra-hasis",
         "wp-atropatene",
+        "wp-attar-god",
         "wp-attock",
         "wp-atuatuca",
         "wp-atuona",
@@ -3739,6 +3781,7 @@
         "wp-azuchi-castle",
         "wp-azul",
         "wp-ba-dinh-square",
+        "wp-baal-cycle",
         "wp-baalbek",
         "wp-bab",
         "wp-babi-yar",
@@ -3747,6 +3790,7 @@
         "wp-babylon-fortress",
         "wp-babylonia",
         "wp-babylonian-astronomical-diaries",
+        "wp-babylonian-captivity",
         "wp-bac-ninh-campaign",
         "wp-badami",
         "wp-badarian-culture",
@@ -4155,6 +4199,7 @@
         "wp-bringing-them-home",
         "wp-british-empire",
         "wp-british-heavy-tanks-ww1",
+        "wp-british-museum",
         "wp-broad-street-cholera-1854",
         "wp-brodie-helmet",
         "wp-bromsebro-1645",
@@ -4401,6 +4446,7 @@
         "wp-changu-narayan-temple",
         "wp-chankillo",
         "wp-chanyuan-treaty",
+        "wp-chaoskampf",
         "wp-chaoyang-liaoning",
         "wp-chappe-telegraph",
         "wp-charax-spasinu",
@@ -4498,6 +4544,8 @@
         "wp-christiania-theatre",
         "wp-christianisation-anglo-saxon-england",
         "wp-christianity",
+        "wp-christianity-and-islam",
+        "wp-christianity-and-judaism",
         "wp-christianization-armenia",
         "wp-christianization-hungary",
         "wp-christianization-iberia",
@@ -4728,6 +4776,7 @@
         "wp-cristo-rei-of-dili",
         "wp-croatia",
         "wp-croatian-war-of-independence",
+        "wp-crossing-the-red-sea",
         "wp-crotone",
         "wp-crow-creek-massacre",
         "wp-crown-of-aragon",
@@ -4889,6 +4938,7 @@
         "wp-derg",
         "wp-deriba-caldera",
         "wp-descent-of-inanna",
+        "wp-deucalion",
         "wp-devin-castle",
         "wp-devonian",
         "wp-dhaka",
@@ -4994,6 +5044,7 @@
         "wp-duhok",
         "wp-dujiangyan",
         "wp-duke-kahanamoku",
+        "wp-dumuzid",
         "wp-dunadd",
         "wp-dunedin",
         "wp-dunfermline",
@@ -5018,6 +5069,7 @@
         "wp-dutch-mauritius",
         "wp-dutch-republic",
         "wp-duyfken",
+        "wp-dying-and-rising-god",
         "wp-dzungar-khanate",
         "wp-early-cholas",
         "wp-early-christian-necropolis-pecs",
@@ -5067,6 +5119,7 @@
         "wp-egyptian-hittite-treaty",
         "wp-egyptian-language",
         "wp-egyptian-museum",
+        "wp-egyptian-museum-berlin",
         "wp-egyptian-national-railways",
         "wp-egyptian-revolution-1919",
         "wp-egyptian-revolution-1952",
@@ -5735,6 +5788,7 @@
         "wp-gelre-armorial",
         "wp-general-government",
         "wp-general-post-office-dublin",
+        "wp-genesis-flood-narrative",
         "wp-geneva",
         "wp-geneva-conventions",
         "wp-genghis-khan",
@@ -5781,6 +5835,7 @@
         "wp-ghurid-dynasty",
         "wp-giant-panda",
         "wp-gibran-museum",
+        "wp-gilgamesh-flood-myth",
         "wp-gilgit",
         "wp-gingindlovu",
         "wp-giotto-spacecraft",
@@ -6411,6 +6466,7 @@
         "wp-hopewell-tradition",
         "wp-hopi-language",
         "wp-hora-mountain",
+        "wp-horagalles",
         "wp-hormuz-island",
         "wp-horrs-island",
         "wp-horse-in-motion",
@@ -6564,6 +6620,7 @@
         "wp-indian-ocean-slave-trade",
         "wp-indian-ocean-trade",
         "wp-indian-rebellion-1857",
+        "wp-indian-religions",
         "wp-indian-removal-act",
         "wp-indianapolis-motor-speedway",
         "wp-indigenous-australian-art",
@@ -6596,6 +6653,7 @@
         "wp-international-sanitary-conferences",
         "wp-international-space-station",
         "wp-international-telecommunication-union",
+        "wp-interpretatio-graeca",
         "wp-interpretation-of-dreams",
         "wp-inti-raymi",
         "wp-inuit-religion",
@@ -6631,6 +6689,7 @@
         "wp-ishak-pasha-palace",
         "wp-ishango",
         "wp-ishango-bone",
+        "wp-isis",
         "wp-isla-del-sol",
         "wp-islam",
         "wp-islam-in-the-maldives",
@@ -6918,6 +6977,7 @@
         "wp-karl-drais",
         "wp-karlowitz",
         "wp-karlshorst-museum",
+        "wp-karna",
         "wp-karnataka",
         "wp-kart-dynasty",
         "wp-kartarpur-corridor",
@@ -7187,6 +7247,7 @@
         "wp-kuk-swamp",
         "wp-kukawa",
         "wp-kukuliskiai",
+        "wp-kukulkan",
         "wp-kul-tigin",
         "wp-kullervo-sibelius",
         "wp-kulubnarti",
@@ -7289,6 +7350,7 @@
         "wp-lake-rotoma",
         "wp-lake-rotorua",
         "wp-lake-stymphalia",
+        "wp-lake-timsah",
         "wp-lake-turkana",
         "wp-lake-victoria",
         "wp-lake-wallace",
@@ -7742,7 +7804,9 @@
         "wp-matsu-islands",
         "wp-matsumoto-castle",
         "wp-matsya",
+        "wp-matsya-avatar",
         "wp-mauer-1",
+        "wp-maui",
         "wp-maui-mythology",
         "wp-maui-pomare",
         "wp-maukharis-of-kannauj",
@@ -7951,6 +8015,7 @@
         "wp-moturiki",
         "wp-mounana",
         "wp-moundville",
+        "wp-mount-ararat",
         "wp-mount-aso",
         "wp-mount-batur",
         "wp-mount-churchill",
@@ -7974,6 +8039,7 @@
         "wp-mount-meager-massif",
         "wp-mount-meru-tanzania",
         "wp-mount-nyiragongo",
+        "wp-mount-parnassus",
         "wp-mount-pelee-1902",
         "wp-mount-ruapehu",
         "wp-mount-st-helens",
@@ -8686,6 +8752,7 @@
         "wp-phra-nakhon-si-ayutthaya-city",
         "wp-phrygia",
         "wp-phu-xuan",
+        "wp-pi-ramesses",
         "wp-pichincha",
         "wp-picketts-charge",
         "wp-pico-do-fogo",
@@ -8823,6 +8890,8 @@
         "wp-prospero",
         "wp-protectorate-of-bohemia-and-moravia",
         "wp-proterozoic",
+        "wp-proto-indo-european-mythology",
+        "wp-proto-indo-iranian-religion",
         "wp-proto-sinaitic-script",
         "wp-provence-alpes-cote-dazur",
         "wp-provisional-government-bangladesh",
@@ -9314,6 +9383,7 @@
         "wp-sarbadars",
         "wp-sardis",
         "wp-sarek-national-park",
+        "wp-sargon-of-akkad",
         "wp-sarnath",
         "wp-sarpsborg",
         "wp-sasanian-empire",
@@ -9439,6 +9509,7 @@
         "wp-shanxi",
         "wp-shaoxing",
         "wp-sharpeville-massacre",
+        "wp-shatapatha-brahmana",
         "wp-she-county-anhui",
         "wp-sheba",
         "wp-shefa-province",
@@ -9453,6 +9524,7 @@
         "wp-shigir-idol",
         "wp-shimbra-kure",
         "wp-shin-sawbu",
+        "wp-shinbutsu-shugo",
         "wp-shinhidaka-hokkaido",
         "wp-shinto",
         "wp-shipibo-conibo",
@@ -9726,6 +9798,7 @@
         "wp-springfield-college",
         "wp-sputnik",
         "wp-sputnik-2",
+        "wp-sramana",
         "wp-srebrenica-massacre",
         "wp-sremski-karlovci",
         "wp-sri-jayawardenepura-kotte",
@@ -10259,6 +10332,7 @@
         "wp-tecciztecatl",
         "wp-technion",
         "wp-tegucigalpa",
+        "wp-tehom",
         "wp-tehran",
         "wp-tehran-conference",
         "wp-tekkiye-mosque",
@@ -10273,6 +10347,7 @@
         "wp-telstar-1",
         "wp-temple-at-uppsala",
         "wp-temple-inscriptions",
+        "wp-temple-mount",
         "wp-temple-of-artemis",
         "wp-temple-of-augustus-and-rome",
         "wp-temple-of-bel",
@@ -10384,6 +10459,7 @@
         "wp-three-crowns",
         "wp-three-gorges-dam",
         "wp-three-sisters-agriculture",
+        "wp-three-teachings",
         "wp-thrilla-in-manila",
         "wp-thulamela",
         "wp-thule-people",
@@ -10968,6 +11044,7 @@
         "wp-west-berlin",
         "wp-west-francia",
         "wp-west-germany",
+        "wp-westcar-papyrus",
         "wp-westerbork-transit-camp",
         "wp-western-african-ebola-epidemic",
         "wp-western-australia",
@@ -11344,6 +11421,7 @@
         "commons-bild-walesiska-bibeln-1588",
         "commons-bild-zetski-dom-oppnar",
         "commons-bild-zhang-hengs-seismoskop",
+        "commons-buddhas-fodelse-gandhara",
         "commons-herakles-met-tjur",
         "commons-ll-ban-2f02bb8528",
         "commons-ll-ban-f459a04a43",
@@ -11405,6 +11483,8 @@
         "commons-midsommardans",
         "commons-musik-fur-elise",
         "commons-ord-bjorn-en",
+        "commons-solon-titicacasjon",
+        "commons-whanganuifloden",
         "emery-wetherell-2017-megafauna",
         "lantmateriet-distriktsindelning",
         "libris-ny-illustrerad-tidning",
@@ -13492,8 +13572,10 @@
         "citat-wollstonecraft-vindication",
         "citat-zitkala-sa-fri-som-vinden",
         "clapperton-1828-narrative-band-2",
+        "commons-aino-triptyken-vanster",
         "commons-ainukvinna-tamoto",
         "commons-amaterasu",
+        "commons-arkona-borgvallen",
         "commons-bild-228-handelsen",
         "commons-bild-aboriginskt-cricketlag-i-england-1868",
         "commons-bild-adalshandelserna-1931",
@@ -14401,11 +14483,15 @@
         "commons-bild-zhongdus-fall-1215",
         "commons-bild-zimbabwe-faglar",
         "commons-bild-zorns-midsommardans-1897",
+        "commons-bisotun-reliefen",
         "commons-bodh-gaya-1810",
         "commons-borbonicus-34",
         "commons-catalan-atlas-mansa-musa",
+        "commons-cheonmado-hasten",
         "commons-coat-of-arms-polish-crown",
+        "commons-cu-chulainns-dod-1904",
         "commons-edison-penna-patent",
+        "commons-ferdiad-faller-1904",
         "commons-flagga-albanien",
         "commons-flagga-belgien",
         "commons-flagga-bosnien-och-hercegovina",
@@ -14447,21 +14533,28 @@
         "commons-gylfe-sam66",
         "commons-hall-herkules",
         "commons-hammare-mandemark",
+        "commons-harlech-slottet",
         "commons-herakles-b163",
         "commons-herakles-b213",
         "commons-herakles-b231",
         "commons-herakles-e701",
         "commons-herakles-f167",
         "commons-herakles-geryon-1379",
+        "commons-hinemoas-bad-1902",
         "commons-ishikawa-kuraji-1936",
         "commons-karta-brouscon-kompassros",
         "commons-karta-carta-marina-havsmonster",
         "commons-karta-carta-marina-sjoorm",
         "commons-karta-carta-marina-ziphius",
+        "commons-kullervos-forbannelse-1899",
         "commons-kuniyoshi-chojun",
+        "commons-kupalanatten-siemiradzki",
+        "commons-lemminkainens-mor-1897",
         "commons-liliuokalani",
         "commons-liv",
+        "commons-marzanna-mahren-1887",
         "commons-matavai-1769",
+        "commons-mawangdui-duken-himlen",
         "commons-moreau-hydran",
         "commons-musik-bach-air",
         "commons-musik-beethoven-an-die-freude",
@@ -14474,15 +14567,30 @@
         "commons-musik-nkosi-plaatje",
         "commons-musik-strauss-donau",
         "commons-musik-verdi-smirnov",
+        "commons-navan-fort",
+        "commons-nuwa-fuxi-astana",
         "commons-olaus-uppsala",
         "commons-olympia-ma716",
+        "commons-pangu-sancai-tuhui",
+        "commons-perun-pa-kullen",
+        "commons-plejaderna",
+        "commons-pohutukawa",
+        "commons-polynesian-mythology-1855",
         "commons-popol-vuh",
         "commons-prager-fenstersturz-1618",
         "commons-rama-bundi",
+        "commons-rostam-sorjer-sohrab-1655",
+        "commons-runosangare-uhtua-1894",
+        "commons-sampos-forsvar-1896",
+        "commons-sun-wukong-1592",
+        "commons-svantevit-valts-tuxen",
         "commons-te-pehi-kupe-moko",
         "commons-tempesta-hastar",
         "commons-tor-freja",
         "commons-trocadero-deroy-1878",
+        "commons-zahhak-damavand-1573",
+        "commons-zal-och-simorg-1590",
+        "commons-zbrutj-gudabilden",
         "cook-journal-wharton-1893",
         "cook-king-three-voyages-1821",
         "cook-voyage-south-pole-1777",
@@ -16583,6 +16691,23 @@
       ]
     },
     {
+      "license": "Store norske leksikon, begränsad återanvändning (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "snl-afrodite",
+        "snl-dumuzi",
+        "snl-indoeuropeisk-religion",
+        "snl-jainisme",
+        "snl-kristendom",
+        "snl-moses",
+        "snl-romersk-religion",
+        "snl-santeria",
+        "snl-sikhisme",
+        "snl-syndflod",
+        "snl-ugarit",
+        "snl-zoroastrisme"
+      ]
+    },
+    {
       "license": "Store norske leksikon, fri licens enligt artikelns metadata (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "snl-amal",
@@ -16880,6 +17005,12 @@
       ]
     },
     {
+      "license": "© Ancient Egypt Online (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "aeo-westcar-pendant"
+      ]
+    },
+    {
       "license": "© Antiquity Publications (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "chirikure-2013-stora-zimbabwe"
@@ -16922,6 +17053,12 @@
       "license": "© Bega (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "vegemite-heritage"
+      ]
+    },
+    {
+      "license": "© Bryn Mawr Classical Review (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "bmcr-mettinger-2002"
       ]
     },
     {
@@ -17053,6 +17190,12 @@
       ]
     },
     {
+      "license": "© Faithlife (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "logos-heiser-moses"
+      ]
+    },
+    {
       "license": "© Finestre sull’Arte (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "finestre-caravaggio-malta"
@@ -17094,6 +17237,12 @@
       "sourceIds": [
         "gaaltije-om-oss",
         "gaaltije-samer-i-staare"
+      ]
+    },
+    {
+      "license": "© Gale/Encyclopedia.com (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "encyclopedia-smith-dying-gods"
       ]
     },
     {
@@ -17195,6 +17344,23 @@
       "license": "© JSTOR Daily (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "jstor-daily-potato-chip"
+      ]
+    },
+    {
+      "license": "© Jewish Publication Society (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "sefaria-exodus-14",
+        "sefaria-exodus-2",
+        "sefaria-ezekiel-8",
+        "sefaria-genesis-1",
+        "sefaria-genesis-8",
+        "sefaria-isaiah-51"
+      ]
+    },
+    {
+      "license": "© Jewish Publication Society/My Jewish Learning (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "mjl-sarna-moses"
       ]
     },
     {
@@ -17366,6 +17532,12 @@
       "license": "© Merrie Monarch Festival (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "merrie-monarch-history"
+      ]
+    },
+    {
+      "license": "© Michael Zank (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "bu-zank-enuma-elish"
       ]
     },
     {
@@ -17557,6 +17729,14 @@
       ]
     },
     {
+      "license": "© Quran.com (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "quran-11-42",
+        "quran-20-38",
+        "quran-26-61"
+      ]
+    },
+    {
       "license": "© RNZ (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "rnz-pacific-games-2015",
@@ -17675,6 +17855,7 @@
     {
       "license": "© Springer (bara länkad, ingen text kopierad)",
       "sourceIds": [
+        "batto-2015-exodus",
         "bea-ulugh-beg"
       ]
     },
@@ -17684,6 +17865,12 @@
         "ioannidis-2021-polynesien",
         "lu-2005-nudlar-lajia",
         "lu-2014-nudlar-lajia"
+      ]
+    },
+    {
+      "license": "© St. Mary’s University (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "stmarys-reed-sea"
       ]
     },
     {
@@ -17950,6 +18137,20 @@
       "license": "© The University of the West Indies Seismic Research Centre (bara länkad, ingen text kopierad)",
       "sourceIds": [
         "uwi-src-saint-vincent"
+      ]
+    },
+    {
+      "license": "© TheTorah.com (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "thetorah-day-flood",
+        "thetorah-dolansky-creation",
+        "thetorah-roskop-moses"
+      ]
+    },
+    {
+      "license": "© Theoi Project (bara länkad, ingen text kopierad)",
+      "sourceIds": [
+        "theoi-deukalion"
       ]
     },
     {

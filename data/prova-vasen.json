@@ -897,7 +897,23 @@
           "title": "The Mabinogion, Charlotte Guest (Project Gutenberg)",
           "url": "https://www.gutenberg.org/ebooks/5160"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/keltisk-sidhe-duncan-1911.webp",
+        "width": 960,
+        "height": 627,
+        "caption": {
+          "sv": "Sidhefolket rider ut. Målning av John Duncan, 1911. En sen tolkning.",
+          "en": "The Riders of the Sidhe. Painting by John Duncan, 1911. A late interpretation.",
+          "de": "Das Volk der Sidhe reitet aus. Gemälde von John Duncan, 1911. Eine späte Deutung.",
+          "es": "La gente de los Sidhe sale a caballo. Pintura de John Duncan, 1911. Una interpretación tardía.",
+          "fr": "Le peuple des Sidhe part à cheval. Peinture de John Duncan, 1911. Une interprétation tardive."
+        },
+        "credit": "John Duncan, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Riders_of_th_Sidhe_(big).jpg",
+        "checked": "2026-12-31"
+      }
     },
     {
       "id": "finsk",
@@ -958,7 +974,23 @@
           "title": "Runosong – Wiki-inventory for Living Heritage (Finland)",
           "url": "https://wiki.aineetonkulttuuriperinto.fi/wiki/Runosong"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/finsk-vainamoinen-ekman-1866.webp",
+        "width": 728,
+        "height": 960,
+        "caption": {
+          "sv": "Väinämöinen spelar kantele. Målning av Robert Wilhelm Ekman, 1866.",
+          "en": "Väinämöinen plays the kantele. Painting by Robert Wilhelm Ekman, 1866.",
+          "de": "Väinämöinen spielt Kantele. Gemälde von Robert Wilhelm Ekman, 1866.",
+          "es": "Väinämöinen toca el kantele. Pintura de Robert Wilhelm Ekman, 1866.",
+          "fr": "Väinämöinen joue du kantele. Peinture de Robert Wilhelm Ekman, 1866."
+        },
+        "credit": "Robert Wilhelm Ekman, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Robert_Wilhelm_Ekman_-_V%C3%A4in%C3%A4m%C3%B6inen%E2%80%99s_Play.jpg",
+        "checked": "2026-12-31"
+      }
     },
     {
       "id": "persisk",
@@ -1039,7 +1071,23 @@
           "title": "Penjikent murals – Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Penjikent_murals"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/persisk-zahhak-tahmasp.webp",
+        "width": 684,
+        "height": 960,
+        "caption": {
+          "sv": "Zahhak får höra sitt öde. Målning ur en handskrift av Shahnameh, omkring 1524. Utsnitt.",
+          "en": "Zahhak is told his fate. Painting from a manuscript of the Shahnameh, about 1524. Detail.",
+          "de": "Zahhak erfährt sein Schicksal. Malerei aus einer Handschrift des Schahname, um 1524. Ausschnitt.",
+          "es": "A Zahhak le anuncian su destino. Pintura de un manuscrito del Shahnameh, hacia 1524. Detalle.",
+          "fr": "Zahhak apprend son destin. Peinture d’un manuscrit du Shâhnâmeh, vers 1524. Détail."
+        },
+        "credit": "Sultan Muhammad / The Metropolitan Museum of Art, Wikimedia Commons",
+        "license": "CC0",
+        "url": "https://commons.wikimedia.org/wiki/File:%22Zahhak_is_Told_His_Fate%22,_Folio_29v_from_the_Shahnama_(Book_of_Kings)_of_Shah_Tahmasp_MET_DT11224.jpg",
+        "checked": "2026-12-31"
+      }
     },
     {
       "id": "andinsk",
@@ -1112,7 +1160,23 @@
           "title": "Pachacamac – Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Pachacamac"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/andinsk-manco-capac.webp",
+        "width": 880,
+        "height": 960,
+        "caption": {
+          "sv": "Manco Capac, den förste inkan i traditionen, med solen i handen. Målning från 1750–1800, långt efter Inkarikets tid.",
+          "en": "Manco Capac, the first Inca in tradition, holding the sun. Painting from 1750–1800, long after the time of the Inca Empire.",
+          "de": "Manco Capac, der Überlieferung nach der erste Inka, mit der Sonne in der Hand. Gemälde von 1750–1800, lange nach der Zeit des Inkareichs.",
+          "es": "Manco Cápac, el primer inca según la tradición, con el sol en la mano. Pintura de 1750–1800, muy posterior al Imperio inca.",
+          "fr": "Manco Capac, le premier Inca selon la tradition, tenant le soleil. Peinture de 1750–1800, bien après l’Empire inca."
+        },
+        "credit": "Brooklyn Museum, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Manco_Capac,_First_Inca,_1_of_14_Portraits_of_Inca_Kings.jpg",
+        "checked": "2026-12-31"
+      }
     },
     {
       "id": "kinesisk",
@@ -1193,7 +1257,23 @@
           "title": "Chinese folk religion – Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Chinese_folk_religion"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/kinesisk-nuwa-fuxi.webp",
+        "width": 479,
+        "height": 960,
+        "caption": {
+          "sv": "Nüwa, till vänster, och hennes bror Fuxi. Målning från Tangdynastin, mitten av 700-talet.",
+          "en": "Nüwa, on the left, and her brother Fuxi. Painting from the Tang dynasty, mid-8th century.",
+          "de": "Nüwa, links, und ihr Bruder Fuxi. Malerei aus der Tang-Dynastie, Mitte des 8. Jahrhunderts.",
+          "es": "Nüwa, a la izquierda, y su hermano Fuxi. Pintura de la dinastía Tang, mediados del siglo VIII.",
+          "fr": "Nüwa, à gauche, et son frère Fuxi. Peinture de la dynastie Tang, milieu du VIIIe siècle."
+        },
+        "credit": "Zhongguo huihua quanji (1997), Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Anonymous-Fuxi_and_N%C3%BCwa3.jpg",
+        "checked": "2026-12-31"
+      }
     },
     {
       "id": "buddhistisk",
@@ -1266,7 +1346,23 @@
           "title": "Borobudur – Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Borobudur"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/buddhistisk-mayas-drom.webp",
+        "width": 701,
+        "height": 720,
+        "caption": {
+          "sv": "Drottning Maya drömmer om elefanten innan Buddha föds. Relief från stupan i Bharhut. Nutida foto (2017).",
+          "en": "Queen Maya dreams of the elephant before the Buddha is born. Relief from the stupa at Bharhut. Modern photo (2017).",
+          "de": "Königin Maya träumt vor Buddhas Geburt von dem Elefanten. Relief vom Stupa in Bharhut. Heutiges Foto (2017).",
+          "es": "La reina Maya sueña con el elefante antes de que nazca Buda. Relieve de la estupa de Bharhut. Foto actual (2017).",
+          "fr": "La reine Maya rêve de l’éléphant avant la naissance du Bouddha. Relief du stupa de Bharhut. Photo actuelle (2017)."
+        },
+        "credit": "Foto: G41rn8, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Dream_of_Maya_at_Bharhut.jpg",
+        "checked": "2026-12-31"
+      }
     },
     {
       "id": "maorisk",
@@ -1315,7 +1411,23 @@
           "title": "Matariki – Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Matariki"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/maorisk-mokoia-ryan-1900.webp",
+        "width": 960,
+        "height": 575,
+        "caption": {
+          "sv": "Sjön Rotorua med ön Mokoia, platsen för berättelsen om Hinemoa. Bild av Thomas Ryan, 1900.",
+          "en": "Lake Rotorua with Mokoia Island, the place of the story of Hinemoa. Picture by Thomas Ryan, 1900.",
+          "de": "Der Rotorua-See mit der Insel Mokoia, dem Ort der Geschichte von Hinemoa. Bild von Thomas Ryan, 1900.",
+          "es": "El lago Rotorua con la isla Mokoia, el lugar de la historia de Hinemoa. Imagen de Thomas Ryan, 1900.",
+          "fr": "Le lac Rotorua et l’île Mokoia, lieu de l’histoire de Hinemoa. Image de Thomas Ryan, 1900."
+        },
+        "credit": "Thomas Ryan, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Thomas_Ryan_-_Lake_Rotorua_and_Mokoia_Island.jpg",
+        "checked": "2026-12-31"
+      }
     },
     {
       "id": "akan",
@@ -1372,7 +1484,23 @@
           "title": "Golden Stool – Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Golden_Stool"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/akan-guldvikt-faglar.webp",
+        "width": 960,
+        "height": 681,
+        "caption": {
+          "sv": "Vikt för att väga guldstoft, med två fåglar som ser bakåt: sankofa. Akan, mässing, 1800-talet.",
+          "en": "Weight for weighing gold dust, with two birds looking back: sankofa. Akan, brass, 19th century.",
+          "de": "Gewicht zum Wiegen von Goldstaub mit zwei Vögeln, die zurückblicken: Sankofa. Akan, Messing, 19. Jahrhundert.",
+          "es": "Pesa para oro en polvo con dos aves que miran hacia atrás: sankofa. Akan, latón, siglo XIX.",
+          "fr": "Poids à peser la poudre d’or, avec deux oiseaux qui regardent en arrière : sankofa. Akan, laiton, XIXe siècle."
+        },
+        "credit": "Foto: Roger Culos / Muséum de Toulouse, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Akan_MHNT.ETH.2010.25.133.jpg",
+        "checked": "2026-12-31"
+      }
     },
     {
       "id": "slavisk",
@@ -1433,7 +1561,23 @@
           "title": "Slavic Native Faith – Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Slavic_Native_Faith"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/slavisk-perun-radziwill.webp",
+        "width": 960,
+        "height": 505,
+        "caption": {
+          "sv": "Furst Igors män svär sin ed: kristna vid kyrkan till vänster, andra inför Perun till höger. Radziwiłłkrönikan, slutet av 1400-talet, omkring 500 år efteråt.",
+          "en": "Prince Igor’s men swear their oath: Christians by the church on the left, others before Perun on the right. Radziwiłł Chronicle, late 15th century, about 500 years later.",
+          "de": "Die Männer des Fürsten Igor leisten ihren Eid: links Christen an der Kirche, rechts andere vor Perun. Radziwiłł-Chronik, Ende des 15. Jahrhunderts, rund 500 Jahre später.",
+          "es": "Los hombres del príncipe Ígor prestan juramento: los cristianos junto a la iglesia, a la izquierda; los demás ante Perún, a la derecha. Crónica de Radziwiłł, finales del siglo XV, unos 500 años después.",
+          "fr": "Les hommes du prince Igor prêtent serment : les chrétiens près de l’église, à gauche, les autres devant Péroun, à droite. Chronique de Radziwiłł, fin du XVe siècle, environ 500 ans plus tard."
+        },
+        "credit": "Radziwiłłkrönikan, Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D0%B8%D1%81%D1%8F%D0%B3%D0%B0_%D0%98%D0%B3%D0%BE%D1%80%D1%8F_%D0%B8_%D0%B5%D0%B3%D0%BE_%D0%B2%D0%BE%D0%B8%D0%BD%D0%BE%D0%B2-%D1%8F%D0%B7%D1%8B%D1%87%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_%D0%BD%D0%B0_%D1%85%D0%BE%D0%BB%D0%BC%D0%B5_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4_%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%BE%D0%B9_%D0%9F%D0%B5%D1%80%D1%83%D0%BD%D0%B0,_%D1%85%D1%80%D0%B8%D1%81%D1%82%D0%B8%D0%B0%D0%BD_%D1%83_%D1%86%D0%B5%D1%80%D0%BA%D0%B2%D0%B8_%D1%81%D0%B2%D1%8F%D1%82%D0%BE%D0%B3%D0%BE_%D0%98%D0%BB%D0%B8%D0%B8.jpg",
+        "checked": "2026-12-31"
+      }
     },
     {
       "id": "sodra-afrika",
@@ -1486,7 +1630,23 @@
           "title": "ǀXam and ǂKhomani heartland, Wikipedia",
           "url": "https://en.wikipedia.org/wiki/%C7%80Xam_and_%C7%82Khomani_heartland"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/sodra-afrika-eland-cave.webp",
+        "width": 960,
+        "height": 638,
+        "caption": {
+          "sv": "Älgantiloper målade av san i Eland Cave i Drakensberg, Sydafrika. Nutida foto (2017).",
+          "en": "Elands painted by San people in Eland Cave in the Drakensberg, South Africa. Modern photo (2017).",
+          "de": "Elenantilopen, von San gemalt, in der Eland Cave in den Drakensbergen, Südafrika. Heutiges Foto (2017).",
+          "es": "Elands pintados por los san en Eland Cave, en el Drakensberg (Sudáfrica). Foto actual (2017).",
+          "fr": "Élands peints par des San dans Eland Cave, dans le Drakensberg, en Afrique du Sud. Photo actuelle (2017)."
+        },
+        "credit": "Foto: Josep M. Gracia, Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:ELANDS_-_Eland_figures_in_San_rock_art_at_Eland_Cave,_South_Africa,_2017.jpg",
+        "checked": "2026-12-31"
+      }
     },
     {
       "id": "koreansk",
@@ -1551,7 +1711,23 @@
           "title": "Mausoleum of Tangun – Wikipedia",
           "url": "https://en.wikipedia.org/wiki/Mausoleum_of_Tangun"
         }
-      ]
+      ],
+      "picture": {
+        "file": "images/vasen/koreansk-jaktscen-goguryeo.webp",
+        "width": 740,
+        "height": 611,
+        "caption": {
+          "sv": "Jakt till häst. Väggmålning i en grav från kungariket Goguryeo, som Jumong ska ha grundat.",
+          "en": "Hunting on horseback. Wall painting in a tomb from the kingdom of Goguryeo, said to have been founded by Jumong.",
+          "de": "Jagd zu Pferd. Wandmalerei in einem Grab aus dem Königreich Goguryeo, das Jumong gegründet haben soll.",
+          "es": "Caza a caballo. Pintura mural de una tumba del reino de Goguryeo, que según la tradición fundó Jumong.",
+          "fr": "Chasse à cheval. Peinture murale d’une tombe du royaume de Goguryeo, que Jumong aurait fondé."
+        },
+        "credit": "Wikimedia Commons",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Goguryeo_tomb_mural.jpg",
+        "checked": "2026-12-31"
+      }
     },
     {
       "id": "aboriginsk",

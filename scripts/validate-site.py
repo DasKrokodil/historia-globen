@@ -828,6 +828,17 @@ def religion_card_problems(doc, source_ids):
         for i in ids:
             if i not in source_ids:
                 found.append(f'{where}: källan {i} finns inte i sources.json')
+    # Besläktat (#5603): varje samband gäller kända religioner, har unikt id och källor som finns
+    known, seen = {r.get('id') for r in doc.get('religions', [])}, set()
+    for x in doc.get('related', []):
+        where = f"data/religions.json (related, {x.get('id')})"
+        if x.get('id') in seen:
+            found.append(f'{where}: id finns två gånger')
+        seen.add(x.get('id'))
+        found += [f'{where}: religionen {i} finns inte' for i in x.get('between', []) if i not in known]
+        found += [f'{where}: källan {i} finns inte i sources.json' for i in x.get('sources', []) if i not in source_ids]
+        if len(x.get('between', [])) + len(x.get('myths', [])) < 2:
+            found.append(f'{where}: ett samband ska gälla minst två kort')
     return found
 
 

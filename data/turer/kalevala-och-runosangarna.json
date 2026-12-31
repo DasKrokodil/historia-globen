@@ -167,6 +167,26 @@
         "lat": 65.17889,
         "lon": 30.30306
       },
+      "image": {
+        "file": "images/turer/runosangare-uhtua-1894.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Bröderna Poavila och Triihvo Jamanen sjunger i byn Uhtua. Foto av I. K. Inha, 1894, långt efter Lönnrots resa.",
+          "en": "The brothers Poavila and Triihvo Jamanen sing in the village of Uhtua. Photo by I. K. Inha, 1894, long after Lönnrot’s journey.",
+          "de": "Die Brüder Poavila und Triihvo Jamanen singen im Dorf Uhtua. Foto von I. K. Inha, 1894, lange nach Lönnrots Reise.",
+          "es": "Los hermanos Poavila y Triihvo Jamanen cantan en la aldea de Uhtua. Foto de I. K. Inha, 1894, mucho después del viaje de Lönnrot.",
+          "fr": "Les frères Poavila et Triihvo Jamanen chantent au village d’Uhtua. Photo d’I. K. Inha, 1894, bien après le voyage de Lönnrot."
+        },
+        "credit": "Foto: I. K. Inha, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-runosangare-uhtua-1894"
+      },
       "sources": [
         "kalevalaseura-singers",
         "wp-sampo",
@@ -215,6 +235,26 @@
         "lat": 64.95167,
         "lon": 30.55333,
         "approx": true
+      },
+      "image": {
+        "file": "images/turer/lemminkainens-mor-1897.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Lemminkäinens mor. Målning av Akseli Gallen-Kallela, 1897. Utsnitt.",
+          "en": "Lemminkäinen’s Mother. Painting by Akseli Gallen-Kallela, 1897. Detail.",
+          "de": "Lemminkäinens Mutter. Gemälde von Akseli Gallen-Kallela, 1897. Ausschnitt.",
+          "es": "La madre de Lemminkäinen. Pintura de Akseli Gallen-Kallela, 1897. Detalle.",
+          "fr": "La mère de Lemminkäinen. Peinture d’Akseli Gallen-Kallela, 1897. Détail."
+        },
+        "credit": "Akseli Gallen-Kallela / Ateneum, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-lemminkainens-mor-1897"
       },
       "sources": [
         "kalevalaseura-singers",
@@ -356,6 +396,26 @@
         "lat": 60.17,
         "lon": 24.94417
       },
+      "image": {
+        "file": "images/turer/aino-triptyken-vanster.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Väinämöinen möter Aino i skogen. Vänstra delen av Akseli Gallen-Kallelas målning från 1891. Utsnitt.",
+          "en": "Väinämöinen meets Aino in the forest. The left part of Akseli Gallen-Kallela’s painting from 1891. Detail.",
+          "de": "Väinämöinen trifft Aino im Wald. Der linke Teil von Akseli Gallen-Kallelas Gemälde von 1891. Ausschnitt.",
+          "es": "Väinämöinen encuentra a Aino en el bosque. Parte izquierda de la pintura de Akseli Gallen-Kallela de 1891. Detalle.",
+          "fr": "Väinämöinen rencontre Aino dans la forêt. Partie gauche de la peinture d’Akseli Gallen-Kallela de 1891. Détail."
+        },
+        "credit": "Akseli Gallen-Kallela / Ateneum, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-aino-triptyken-vanster"
+      },
       "sources": [
         "kalevalaseura-whos-who",
         "wp-aino-character",
@@ -402,6 +462,26 @@
         },
         "lat": 60.17083,
         "lon": 24.9375
+      },
+      "image": {
+        "file": "images/turer/kullervos-forbannelse-1899.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Kullervos förbannelse. Målning av Akseli Gallen-Kallela, 1899. Utsnitt.",
+          "en": "Kullervo’s Curse. Painting by Akseli Gallen-Kallela, 1899. Detail.",
+          "de": "Kullervos Fluch. Gemälde von Akseli Gallen-Kallela, 1899. Ausschnitt.",
+          "es": "La maldición de Kullervo. Pintura de Akseli Gallen-Kallela, 1899. Detalle.",
+          "fr": "La malédiction de Kullervo. Peinture d’Akseli Gallen-Kallela, 1899. Détail."
+        },
+        "credit": "Akseli Gallen-Kallela, Wikimedia Commons",
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-kullervos-forbannelse-1899"
       },
       "sources": [
         "kirby-kalevala-2",
@@ -451,6 +531,32 @@
         },
         "lat": 60.4517,
         "lon": 22.2669
+      },
+      "image": {
+        "file": "images/turer/sampos-forsvar-1896.webp",
+        "kind": "photo",
+        "caption": {
+          "sv": "Väinämöinen slåss mot Louhi om Sampo. Målning av Akseli Gallen-Kallela, 1896. Utsnitt.",
+          "en": "Väinämöinen fights Louhi over the Sampo. Painting by Akseli Gallen-Kallela, 1896. Detail.",
+          "de": "Väinämöinen kämpft mit Louhi um den Sampo. Gemälde von Akseli Gallen-Kallela, 1896. Ausschnitt.",
+          "es": "Väinämöinen lucha contra Louhi por el Sampo. Pintura de Akseli Gallen-Kallela, 1896. Detalle.",
+          "fr": "Väinämöinen combat Louhi pour le Sampo. Peinture d’Akseli Gallen-Kallela, 1896. Détail."
+        },
+        "credit": {
+          "sv": "Akseli Gallen-Kallela / Åbo konstmuseum, Wikimedia Commons",
+          "en": "Akseli Gallen-Kallela / Turku Art Museum, Wikimedia Commons",
+          "de": "Akseli Gallen-Kallela / Kunstmuseum Turku, Wikimedia Commons",
+          "es": "Akseli Gallen-Kallela / Museo de Arte de Turku, Wikimedia Commons",
+          "fr": "Akseli Gallen-Kallela / Musée d’art de Turku, Wikimedia Commons"
+        },
+        "license": {
+          "sv": "Public domain",
+          "en": "Public domain",
+          "de": "gemeinfrei",
+          "es": "dominio público",
+          "fr": "domaine public"
+        },
+        "source": "commons-sampos-forsvar-1896"
       },
       "sources": [
         "kirby-kalevala-2",
