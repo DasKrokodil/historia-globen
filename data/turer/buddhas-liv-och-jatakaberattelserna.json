@@ -1,0 +1,545 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "buddhas-liv-och-jatakaberattelserna",
+  "group": "tid",
+  "title": {
+    "sv": "Buddhas liv och jatakaberättelserna",
+    "en": "The life of the Buddha and the jataka tales",
+    "de": "Das Leben des Buddha und die Jataka-Erzählungen",
+    "es": "La vida de Buda y los relatos jataka",
+    "fr": "La vie du Bouddha et les récits jataka"
+  },
+  "summary": {
+    "sv": "Följ Buddhas liv och berättelserna om hans tidigare liv i buddhistisk tradition, på platser där de skrevs ned, höggs i sten, målades eller hedras i dag.",
+    "en": "Follow the life of the Buddha and the stories of his earlier lives in Buddhist tradition, at places where they were written down, carved in stone, painted or are honoured today.",
+    "de": "Folgen Sie dem Leben des Buddha und den Erzählungen von seinen früheren Leben in der buddhistischen Überlieferung, an Orten, an denen sie aufgeschrieben, in Stein gehauen oder gemalt wurden oder heute geehrt werden.",
+    "es": "Siga la vida de Buda y los relatos de sus vidas anteriores en la tradición budista, en lugares donde se escribieron, se tallaron en piedra, se pintaron o se honran hoy.",
+    "fr": "Suivez la vie du Bouddha et les récits de ses vies antérieures dans la tradition bouddhique, dans des lieux où ils furent écrits, sculptés dans la pierre, peints ou sont honorés aujourd’hui."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Kejsar Ashoka reste en pelare i Lumbini på 200-talet f.Kr. Inskriften säger att Buddha föddes där.",
+        "en": "Emperor Ashoka raised a pillar at Lumbini in the 3rd century BC. The inscription says that the Buddha was born there.",
+        "de": "Kaiser Ashoka errichtete im 3. Jahrhundert v. Chr. in Lumbini eine Säule. Die Inschrift sagt, dass der Buddha dort geboren wurde.",
+        "es": "El emperador Ashoka levantó una columna en Lumbini en el siglo III a. C. La inscripción dice que Buda nació allí.",
+        "fr": "L’empereur Ashoka dressa une colonne à Lumbini au IIIe siècle av. J.-C. L’inscription dit que le Bouddha y est né."
+      },
+      "sources": [
+        "wp-lumbini"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Berättelser om Buddhas tidigare liv höggs i sten i Bharhut och Sanchi, målades i Ajanta och finns på reliefer i Borobudur.",
+        "en": "Stories of the Buddha’s earlier lives were carved in stone at Bharhut and Sanchi, painted at Ajanta and are found on reliefs at Borobudur.",
+        "de": "Erzählungen von früheren Leben des Buddha wurden in Bharhut und Sanchi in Stein gehauen, in Ajanta gemalt und finden sich auf Reliefs in Borobudur.",
+        "es": "Los relatos de las vidas anteriores de Buda se tallaron en piedra en Bharhut y Sanchi, se pintaron en Ajanta y aparecen en relieves de Borobudur.",
+        "fr": "Les récits des vies antérieures du Bouddha furent sculptés dans la pierre à Bharhut et à Sanchi, peints à Ajanta et figurent sur des reliefs de Borobudur."
+      },
+      "sources": [
+        "wp-bharhut",
+        "wp-sanchi",
+        "wp-ajanta-caves",
+        "wp-borobudur"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "När Buddha levde är omstritt. Unesco och FN anger 623 f.Kr. som födelseår, men många forskare menar att han dog omkring 400 f.Kr.",
+        "en": "When the Buddha lived is disputed. UNESCO and the UN give 623 BC as his year of birth, but many scholars think he died around 400 BC.",
+        "de": "Wann der Buddha lebte, ist umstritten. UNESCO und UNO nennen 623 v. Chr. als Geburtsjahr, doch viele Forschende meinen, dass er um 400 v. Chr. starb.",
+        "es": "Se discute cuándo vivió Buda. La UNESCO y la ONU dan 623 a. C. como año de nacimiento, pero muchos investigadores creen que murió hacia 400 a. C.",
+        "fr": "L’époque où vécut le Bouddha est débattue. L’UNESCO et l’ONU donnent 623 av. J.-C. comme année de naissance, mais de nombreux chercheurs pensent qu’il mourut vers 400 av. J.-C."
+      },
+      "sources": [
+        "unesco-666",
+        "un-vesak-day",
+        "wp-gautama-buddha",
+        "snl-gautama-buddha"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Inga skrifter om Buddha är kända från hans egen livstid eller från det första århundradet efter den.",
+        "en": "No written records about the Buddha are known from his own lifetime or the first century after it.",
+        "de": "Aus der Lebenszeit des Buddha und dem ersten Jahrhundert danach sind keine Schriften über ihn bekannt.",
+        "es": "No se conocen escritos sobre Buda de su propia época ni del primer siglo posterior.",
+        "fr": "On ne connaît aucun écrit sur le Bouddha datant de son vivant ou du premier siècle qui suivit."
+      },
+      "sources": [
+        "wp-gautama-buddha"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "aluvihare",
+      "at": -28,
+      "camera": {
+        "lat": 7.497194,
+        "lon": 80.621861,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Ur minnet till palmblad: Aluvihare, omkring 29 f.Kr.",
+        "en": "From memory to palm leaves: Aluvihare, about 29 BC",
+        "de": "Aus dem Gedächtnis aufs Palmblatt: Aluvihare, um 29 v. Chr.",
+        "es": "De la memoria a las hojas de palma: Aluvihare, hacia 29 a. C.",
+        "fr": "De la mémoire aux feuilles de palmier : Aluvihare, vers 29 av. J.-C."
+      },
+      "text": {
+        "sv": "Buddhismen började i Indien och är en levande religion med omkring 324 miljoner människor. Forskare är i dag eniga om att Buddha har funnits, men berättelserna om honom är också tro. Först bevarades orden i minnet. Enligt traditionen skrevs de ned på palmblad här på Sri Lanka omkring 29 f.Kr. Åren i turen är texternas, bildernas och platsernas, inte berättelsernas. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "Buddhism began in India and is a living religion with about 324 million followers. Scholars today agree that the Buddha existed, but the stories about him are also a matter of faith. At first the words were kept in memory. According to tradition, they were written down on palm leaves here in Sri Lanka in about 29 BC. The years in this tour are those of the texts, images and places, not of the stories. There is a short summary in Layers: turn on Mythology and open the list.",
+        "de": "Der Buddhismus entstand in Indien und ist eine lebendige Religion mit etwa 324 Millionen Menschen. Die Forschung ist sich heute einig, dass der Buddha gelebt hat, doch die Erzählungen über ihn sind auch Glaube. Zuerst wurden die Worte im Gedächtnis bewahrt. Der Überlieferung nach schrieb man sie um 29 v. Chr. hier auf Sri Lanka auf Palmblätter. Die Jahre in dieser Tour sind die der Texte, Bilder und Orte, nicht die der Erzählungen. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "El budismo nació en la India y es una religión viva con unos 324 millones de personas. Los investigadores coinciden hoy en que Buda existió, pero los relatos sobre él son también una cuestión de fe. Al principio las palabras se guardaban en la memoria. Según la tradición, se escribieron en hojas de palma aquí, en Sri Lanka, hacia 29 a. C. Los años del recorrido son los de los textos, las imágenes y los lugares, no los de los relatos. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Le bouddhisme est né en Inde et c’est une religion vivante qui compte environ 324 millions de personnes. Les chercheurs s’accordent aujourd’hui à dire que le Bouddha a existé, mais les récits à son sujet relèvent aussi de la foi. Au début, les paroles étaient conservées de mémoire. Selon la tradition, elles furent écrites sur des feuilles de palmier ici, au Sri Lanka, vers 29 av. J.-C. Les années de la visite sont celles des textes, des images et des lieux, non celles des récits. Un bref résumé se trouve dans Couches : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Aluvihare",
+          "en": "Aluvihare",
+          "de": "Aluvihare",
+          "es": "Aluvihare",
+          "fr": "Aluvihare"
+        },
+        "lat": 7.497194,
+        "lon": 80.621861
+      },
+      "sources": [
+        "snl-buddhisme",
+        "snl-gautama-buddha",
+        "wp-pali-canon",
+        "wp-aluvihare-rock-temple"
+      ]
+    },
+    {
+      "id": "lumbini",
+      "at": -249,
+      "camera": {
+        "lat": 27.48139,
+        "lon": 83.27583,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Buddhas liv",
+        "en": "The life of the Buddha",
+        "de": "Das Leben des Buddha",
+        "es": "La vida de Buda",
+        "fr": "La vie du Bouddha"
+      },
+      "title": {
+        "sv": "Ett barn föds i lunden: Lumbini, 200-talet f.Kr.",
+        "en": "A child is born in the grove: Lumbini, 3rd century BC",
+        "de": "Ein Kind wird im Hain geboren: Lumbini, 3. Jahrhundert v. Chr.",
+        "es": "Nace un niño en la arboleda: Lumbini, siglo III a. C.",
+        "fr": "Un enfant naît dans le bosquet : Lumbini, IIIe siècle av. J.-C."
+      },
+      "text": {
+        "sv": "I buddhistisk tradition berättas att drottning Maya stannade i lunden i Lumbini. Ett salträd böjde ned en gren åt henne, och hon födde stående. Pojken, Siddhartha, tog sju steg. Han växte upp i palats, men såg en gammal, en sjuk och en död människa, och en som hade lämnat allt. Då ville han göra likadant. Belagt är att kejsar Ashoka på 200-talet f.Kr. reste en pelare här, där det står att Buddha föddes på platsen. När är omstritt: Unesco anger 623 f.Kr., men många forskare menar att han dog omkring 400 f.Kr., ungefär 80 år gammal.",
+        "en": "Buddhist tradition tells that Queen Maya stopped in the grove at Lumbini. A sal tree bent down a branch to her, and she gave birth standing. The boy, Siddhartha, took seven steps. He grew up in palaces, but saw an old person, a sick person and a dead person, and one who had given up everything. Then he wanted to do the same. It is documented that Emperor Ashoka raised a pillar here in the 3rd century BC, stating that the Buddha was born at this place. When is disputed: UNESCO gives 623 BC, but many scholars think he died around 400 BC, aged about 80.",
+        "de": "In der buddhistischen Überlieferung heißt es, dass Königin Maya im Hain von Lumbini haltmachte. Ein Salbaum neigte ihr einen Zweig zu, und sie gebar im Stehen. Der Junge, Siddhartha, ging sieben Schritte. Er wuchs in Palästen auf, sah aber einen alten, einen kranken und einen toten Menschen und einen, der alles aufgegeben hatte. Da wollte er es ebenso machen. Belegt ist, dass Kaiser Ashoka hier im 3. Jahrhundert v. Chr. eine Säule errichtete, auf der steht, dass der Buddha an diesem Ort geboren wurde. Wann, ist umstritten: Die UNESCO nennt 623 v. Chr., viele Forschende meinen jedoch, dass er um 400 v. Chr. im Alter von etwa 80 Jahren starb.",
+        "es": "La tradición budista cuenta que la reina Maya se detuvo en la arboleda de Lumbini. Un árbol sal inclinó una rama hacia ella y dio a luz de pie. El niño, Siddhartha, dio siete pasos. Creció en palacios, pero vio a una persona anciana, a una enferma y a una muerta, y a otra que lo había dejado todo. Entonces quiso hacer lo mismo. Está documentado que el emperador Ashoka levantó aquí en el siglo III a. C. una columna donde se lee que Buda nació en este lugar. La fecha se discute: la UNESCO indica 623 a. C., pero muchos investigadores creen que murió hacia 400 a. C., con unos 80 años.",
+        "fr": "La tradition bouddhique raconte que la reine Maya s’arrêta dans le bosquet de Lumbini. Un arbre sal inclina une branche vers elle, et elle accoucha debout. L’enfant, Siddhartha, fit sept pas. Il grandit dans des palais, mais il vit une personne âgée, une malade et une morte, puis une autre qui avait tout quitté. Il voulut alors faire de même. Il est attesté que l’empereur Ashoka dressa ici, au IIIe siècle av. J.-C., une colonne indiquant que le Bouddha est né en ce lieu. La date est débattue : l’UNESCO donne 623 av. J.-C., mais de nombreux chercheurs pensent qu’il mourut vers 400 av. J.-C., à environ 80 ans."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "open": "ashokas-pelare-i-lumbini",
+      "sources": [
+        "gutenberg-buddhist-birth-stories",
+        "wp-lumbini",
+        "unesco-666",
+        "snl-gautama-buddha",
+        "wp-gautama-buddha"
+      ]
+    },
+    {
+      "id": "bodh-gaya",
+      "at": -249,
+      "camera": {
+        "lat": 24.696,
+        "lon": 84.9913,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Buddhas liv",
+        "en": "The life of the Buddha",
+        "de": "Das Leben des Buddha",
+        "es": "La vida de Buda",
+        "fr": "La vie du Bouddha"
+      },
+      "title": {
+        "sv": "Under trädet: Bodh Gaya, omkring 250 f.Kr.",
+        "en": "Under the tree: Bodh Gaya, about 250 BC",
+        "de": "Unter dem Baum: Bodh Gaya, um 250 v. Chr.",
+        "es": "Bajo el árbol: Bodh Gaya, hacia 250 a. C.",
+        "fr": "Sous l’arbre : Bodh-Gaya, vers 250 av. J.-C."
+      },
+      "text": {
+        "sv": "Siddhartha mediterar under ett träd. Frestaren Mara vill driva bort honom och sänder storm, stenar och glöd, men stenarna och glöden blir till blommor. ”Vem vittnar om det goda du har gjort?” undrar Mara. Siddhartha sträcker handen mot jorden, och jorden svarar. Mara flyr, och Siddhartha blir Buddha, den uppvaknade. Redan tidigt förstods Mara både som en varelse och som en bild av det som händer i sinnet. Omkring 250 f.Kr. lät kejsar Ashoka lägga en stentron vid trädet. Dagens tempel är från 400- eller 500-talet.",
+        "en": "Siddhartha meditates under a tree. The tempter Mara wants to drive him away and sends storms, rocks and embers, but the rocks and embers turn into flowers. Who bears witness to the good you have done, Mara wonders. Siddhartha stretches his hand towards the earth, and the earth answers. Mara flees, and Siddhartha becomes the Buddha, the awakened one. From early on, Mara was understood both as a being and as an image of what happens in the mind. In about 250 BC Emperor Ashoka had a stone throne placed by the tree. Today’s temple dates from the 5th or 6th century.",
+        "de": "Siddhartha meditiert unter einem Baum. Der Versucher Mara will ihn vertreiben und schickt Sturm, Felsen und Glut, doch Felsen und Glut werden zu Blumen. Wer bezeugt das Gute, das du getan hast, will Mara wissen. Siddhartha streckt die Hand zur Erde, und die Erde antwortet. Mara flieht, und Siddhartha wird zum Buddha, dem Erwachten. Schon früh verstand man Mara sowohl als Wesen als auch als Bild für das, was im Geist geschieht. Um 250 v. Chr. ließ Kaiser Ashoka am Baum einen steinernen Thron aufstellen. Der heutige Tempel stammt aus dem 5. oder 6. Jahrhundert.",
+        "es": "Siddhartha medita bajo un árbol. El tentador Mara quiere ahuyentarlo y envía tormentas, rocas y brasas, pero las rocas y las brasas se convierten en flores. Mara quiere saber quién da fe del bien que ha hecho. Siddhartha extiende la mano hacia la tierra, y la tierra responde. Mara huye y Siddhartha se convierte en Buda, el despierto. Desde muy pronto se entendió a Mara como un ser y también como una imagen de lo que ocurre en la mente. Hacia 250 a. C. el emperador Ashoka hizo colocar un trono de piedra junto al árbol. El templo actual es del siglo V o VI.",
+        "fr": "Siddhartha médite sous un arbre. Le tentateur Mara veut le chasser et envoie tempête, rochers et braises, mais les rochers et les braises se changent en fleurs. Mara veut savoir qui témoigne du bien qu’il a fait. Siddhartha tend la main vers la terre, et la terre répond. Mara s’enfuit, et Siddhartha devient le Bouddha, l’éveillé. Très tôt, on a compris Mara à la fois comme un être et comme une image de ce qui se passe dans l’esprit. Vers 250 av. J.-C., l’empereur Ashoka fit placer un trône de pierre près de l’arbre. Le temple actuel date du Ve ou du VIe siècle."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Bodh Gaya",
+          "en": "Bodh Gaya",
+          "de": "Bodh Gaya",
+          "es": "Bodh Gaya",
+          "fr": "Bodh-Gaya"
+        },
+        "lat": 24.696,
+        "lon": 84.9913
+      },
+      "sources": [
+        "gutenberg-buddhist-birth-stories",
+        "wp-mara-demon",
+        "wp-mahabodhi-temple",
+        "unesco-1056"
+      ]
+    },
+    {
+      "id": "sarnath",
+      "at": 500,
+      "camera": {
+        "lat": 25.3808,
+        "lon": 83.0245,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Buddhas liv",
+        "en": "The life of the Buddha",
+        "de": "Das Leben des Buddha",
+        "es": "La vida de Buda",
+        "fr": "La vie du Bouddha"
+      },
+      "title": {
+        "sv": "Det första talet: Sarnath, omkring 500",
+        "en": "The first sermon: Sarnath, about 500",
+        "de": "Die erste Lehrrede: Sarnath, um 500",
+        "es": "El primer sermón: Sarnath, hacia 500",
+        "fr": "Le premier sermon : Sarnath, vers 500"
+      },
+      "text": {
+        "sv": "Buddha går till Hjortparken utanför Varanasi. Där möter han fem män som han har levt i sträng askes tillsammans med. Enligt traditionen håller han här sitt första tal. Det kallas att sätta lärans hjul i rullning. Han talar om en medelväg mellan njutning och självplågeri. De fem blir hans första lärjungar. Dhamekstupan ska visa platsen. Sin nuvarande form fick den på 400- eller 500-talet. Härifrån kommer också lejonkapitälet från kejsar Ashokas pelare. Det är i dag Indiens statsvapen, och lärans hjul finns i flaggan.",
+        "en": "The Buddha goes to the Deer Park outside Varanasi. There he meets five men with whom he has lived in strict austerity. According to tradition, he gives his first sermon here. It is known as setting the wheel of the teaching in motion. He speaks of a middle way between indulgence and self-torment. The five become his first disciples. The Dhamek Stupa is said to mark the place. It got its present form in the 5th or 6th century. The lion capital from Emperor Ashoka’s pillar also comes from here. Today it is the State Emblem of India, and the wheel of the teaching is on the flag.",
+        "de": "Der Buddha geht in den Gazellenhain bei Varanasi. Dort trifft er fünf Männer, mit denen er in strenger Askese gelebt hat. Der Überlieferung nach hält er hier seine erste Lehrrede. Man nennt das: das Rad der Lehre in Bewegung setzen. Er spricht von einem mittleren Weg zwischen Genuss und Selbstquälerei. Die fünf werden seine ersten Jünger. Der Dhamek-Stupa soll den Ort bezeichnen. Seine heutige Form erhielt er im 5. oder 6. Jahrhundert. Von hier stammt auch das Löwenkapitell der Säule Kaiser Ashokas. Es ist heute das Staatswappen Indiens, und das Rad der Lehre ist auf der Flagge zu sehen.",
+        "es": "Buda va al Parque de los Ciervos, a las afueras de Benarés. Allí encuentra a cinco hombres con los que ha vivido en un ascetismo riguroso. Según la tradición, aquí pronuncia su primer sermón. A eso se le llama poner en marcha la rueda de la doctrina. Habla de un camino medio entre el placer y la mortificación. Los cinco se convierten en sus primeros discípulos. La estupa Dhamek señalaría el lugar. Adquirió su forma actual en el siglo V o VI. De aquí procede también el capitel de los leones de la columna del emperador Ashoka. Hoy es el emblema nacional de la India, y la rueda de la doctrina figura en la bandera.",
+        "fr": "Le Bouddha se rend au Parc aux cerfs, près de Varanasi. Il y retrouve cinq hommes avec qui il a vécu dans une ascèse sévère. Selon la tradition, il prononce ici son premier sermon. On appelle cela mettre en mouvement la roue de la doctrine. Il parle d’une voie du milieu entre les plaisirs et la mortification. Les cinq deviennent ses premiers disciples. Le stupa de Dhamek marquerait l’endroit. Il a pris sa forme actuelle au Ve ou au VIe siècle. Le chapiteau aux lions de la colonne de l’empereur Ashoka vient aussi d’ici. C’est aujourd’hui l’emblème de l’Inde, et la roue de la doctrine figure sur le drapeau."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Sarnath",
+          "en": "Sarnath",
+          "de": "Sarnath",
+          "es": "Sarnath",
+          "fr": "Sarnath"
+        },
+        "lat": 25.3808,
+        "lon": 83.0245
+      },
+      "sources": [
+        "wp-sarnath",
+        "wp-dhamek-stupa",
+        "wp-gautama-buddha"
+      ]
+    },
+    {
+      "id": "kushinagar",
+      "at": 1876,
+      "camera": {
+        "lat": 26.741,
+        "lon": 83.888,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Buddhas liv",
+        "en": "The life of the Buddha",
+        "de": "Das Leben des Buddha",
+        "es": "La vida de Buda",
+        "fr": "La vie du Bouddha"
+      },
+      "title": {
+        "sv": "Mellan två salträd: Kushinagar, 1876",
+        "en": "Between two sal trees: Kushinagar, 1876",
+        "de": "Zwischen zwei Salbäumen: Kushinagar, 1876",
+        "es": "Entre dos árboles sal: Kushinagar, 1876",
+        "fr": "Entre deux arbres sal : Kushinagar, 1876"
+      },
+      "text": {
+        "sv": "Buddha är i sitt åttionde år. Han blir svårt sjuk efter en måltid hos smeden Cunda men säger att Cunda inte bär någon skuld. I Kushinagar lägger han sig på höger sida mellan två salträd. De blommar fast det är fel årstid, och blommorna faller över honom. Hans sista ord är, enligt texten, att allt sammansatt förgår och att man ska sträva vidare med allvar. Buddhister kallar hans död parinirvana. År 1876 grävdes en liggande Buddhastaty fram här, 6,1 meter lång. Den finns i templet, och pilgrimer kommer hit för att hedra honom.",
+        "en": "The Buddha is in his eightieth year. He falls seriously ill after a meal given by the smith Cunda, but says that Cunda bears no blame. In Kushinagar he lies down on his right side between two sal trees. They are in bloom although it is the wrong season, and the blossoms fall over him. His last words, according to the text, are that all compounded things pass away and that one should strive on earnestly. Buddhists call his death parinirvana. In 1876 a reclining statue of the Buddha, 6.1 metres long, was unearthed here. It is in the temple, and pilgrims come here to honour him.",
+        "de": "Der Buddha ist in seinem achtzigsten Lebensjahr. Nach einer Mahlzeit beim Schmied Cunda wird er schwer krank, sagt aber, dass Cunda keine Schuld trägt. In Kushinagar legt er sich auf die rechte Seite zwischen zwei Salbäume. Sie blühen, obwohl es die falsche Jahreszeit ist, und die Blüten fallen auf ihn herab. Seine letzten Worte sind dem Text zufolge, dass alles Zusammengesetzte vergeht und man mit Ernst weiterstreben soll. Buddhisten nennen seinen Tod Parinirvana. 1876 wurde hier eine liegende Buddhastatue ausgegraben, 6,1 Meter lang. Sie befindet sich im Tempel, und Pilger kommen hierher, um ihn zu ehren.",
+        "es": "Buda está en su octogésimo año. Enferma gravemente tras una comida en casa del herrero Cunda, pero dice que Cunda no tiene ninguna culpa. En Kushinagar se tiende sobre el lado derecho entre dos árboles sal. Están en flor aunque no es la estación, y las flores caen sobre él. Sus últimas palabras, según el texto, son que todo lo compuesto perece y que hay que seguir esforzándose con seriedad. Los budistas llaman parinirvana a su muerte. En 1876 se desenterró aquí una estatua de Buda recostado, de 6,1 metros de largo. Está en el templo, y los peregrinos vienen a honrarlo.",
+        "fr": "Le Bouddha est dans sa quatre-vingtième année. Il tombe gravement malade après un repas chez le forgeron Cunda, mais dit que Cunda n’y est pour rien. À Kushinagar, il s’allonge sur le côté droit entre deux arbres sal. Ils sont en fleurs bien que ce ne soit pas la saison, et les fleurs tombent sur lui. Ses dernières paroles, selon le texte, sont que tout ce qui est composé périt et qu’il faut poursuivre l’effort avec sérieux. Les bouddhistes appellent sa mort parinirvana. En 1876, on mit au jour ici une statue du Bouddha couché, longue de 6,1 mètres. Elle se trouve dans le temple, et des pèlerins viennent lui rendre hommage."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Kushinagar",
+          "en": "Kushinagar",
+          "de": "Kushinagar",
+          "es": "Kushinagar",
+          "fr": "Kushinagar"
+        },
+        "lat": 26.741,
+        "lon": 83.888
+      },
+      "sources": [
+        "ati-dn-16",
+        "wp-gautama-buddha",
+        "wp-kushinagar"
+      ]
+    },
+    {
+      "id": "bharhut",
+      "at": -99,
+      "camera": {
+        "lat": 24.446891,
+        "lon": 80.846041,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Buddhas tidigare liv",
+        "en": "The Buddha’s earlier lives",
+        "de": "Die früheren Leben des Buddha",
+        "es": "Las vidas anteriores de Buda",
+        "fr": "Les vies antérieures du Bouddha"
+      },
+      "title": {
+        "sv": "Hjortkungen: Bharhut, omkring 100 f.Kr.",
+        "en": "The deer king: Bharhut, about 100 BC",
+        "de": "Der Hirschkönig: Bharhut, um 100 v. Chr.",
+        "es": "El rey ciervo: Bharhut, hacia 100 a. C.",
+        "fr": "Le roi des cerfs : Bharhut, vers 100 av. J.-C."
+      },
+      "text": {
+        "sv": "En jataka är en berättelse från ett av Buddhas tidigare liv. Samlingen på språket pali har 547. I en av dem är han en gyllene hjortkung. Varje dag måste en hjort dö för kungen av Benares. När lotten faller på en hind som väntar en unge lägger sig hjortkungen i hennes ställe. Kungen blir så rörd att han skonar alla djur. I Bharhut höggs berättelsen in i en rund stenmedaljong. Stupans räcken finns i dag på museet i Kolkata. De brukar dateras till omkring 100 f.Kr., men en del forskare tror att stupan är från första århundradet e.Kr.",
+        "en": "A jataka is a story from one of the Buddha’s earlier lives. The collection in the Pali language has 547. In one of them he is a golden deer king. Every day a deer must die for the king of Benares. When the lot falls on a doe expecting a fawn, the deer king lies down in her place. The king is so moved that he spares all animals. At Bharhut the story was carved in a round stone medallion. The railings of the stupa are now in the museum in Kolkata. They are usually dated to about 100 BC, but some scholars think the stupa is from the 1st century AD.",
+        "de": "Ein Jataka ist eine Erzählung aus einem früheren Leben des Buddha. Die Sammlung in der Sprache Pali umfasst 547. In einer davon ist er ein goldener Hirschkönig. Jeden Tag muss ein Hirsch für den König von Benares sterben. Als das Los auf eine trächtige Hirschkuh fällt, legt sich der Hirschkönig an ihre Stelle. Der König ist so gerührt, dass er alle Tiere verschont. In Bharhut wurde die Erzählung in ein rundes Steinmedaillon gehauen. Die Zäune des Stupa stehen heute im Museum in Kolkata. Meist werden sie um 100 v. Chr. datiert, doch einige Forschende halten den Stupa für ein Werk des 1. Jahrhunderts n. Chr.",
+        "es": "Un jataka es un relato de una de las vidas anteriores de Buda. La colección en lengua pali tiene 547. En uno de ellos es un rey ciervo dorado. Cada día debe morir un ciervo para el rey de Benarés. Cuando la suerte cae sobre una cierva preñada, el rey ciervo se tiende en su lugar. El rey se conmueve tanto que perdona a todos los animales. En Bharhut el relato se talló en un medallón redondo de piedra. Las balaustradas de la estupa están hoy en el museo de Calcuta. Suelen fecharse hacia 100 a. C., pero algunos investigadores creen que la estupa es del siglo I d. C.",
+        "fr": "Un jataka est un récit tiré d’une vie antérieure du Bouddha. Le recueil en langue pali en compte 547. Dans l’un d’eux, il est un roi des cerfs au pelage d’or. Chaque jour, un cerf doit mourir pour le roi de Bénarès. Quand le sort tombe sur une biche qui attend un petit, le roi des cerfs se couche à sa place. Le roi en est si ému qu’il épargne tous les animaux. À Bharhut, le récit fut sculpté dans un médaillon de pierre rond. Les balustrades du stupa sont aujourd’hui au musée de Calcutta. On les date en général d’environ 100 av. J.-C., mais certains chercheurs pensent que le stupa est du Ier siècle apr. J.-C."
+      },
+      "question": {
+        "sv": "Hjortkungen tar en annans plats. Varför tror du att kungen ändrar sig?",
+        "en": "The deer king takes another’s place. Why do you think the king changes his mind?",
+        "de": "Der Hirschkönig nimmt den Platz einer anderen ein. Warum, glauben Sie, ändert der König seine Meinung?",
+        "es": "El rey ciervo ocupa el lugar de otra. ¿Por qué cree que el rey cambia de opinión?",
+        "fr": "Le roi des cerfs prend la place d’une autre. Pourquoi, selon vous, le roi change-t-il d’avis ?"
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Bharhut",
+          "en": "Bharhut",
+          "de": "Bharhut",
+          "es": "Bharhut",
+          "fr": "Bharhut"
+        },
+        "lat": 24.446891,
+        "lon": 80.846041
+      },
+      "sources": [
+        "gutenberg-buddhist-birth-stories",
+        "snl-jataka",
+        "wp-bharhut"
+      ]
+    },
+    {
+      "id": "sanchi",
+      "at": -24,
+      "camera": {
+        "lat": 23.479223,
+        "lon": 77.739683,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Buddhas tidigare liv",
+        "en": "The Buddha’s earlier lives",
+        "de": "Die früheren Leben des Buddha",
+        "es": "Las vidas anteriores de Buda",
+        "fr": "Les vies antérieures du Bouddha"
+      },
+      "title": {
+        "sv": "Apkungen som blev en bro: Sanchi, omkring 25 f.Kr.",
+        "en": "The monkey king who became a bridge: Sanchi, about 25 BC",
+        "de": "Der Affenkönig, der zur Brücke wurde: Sanchi, um 25 v. Chr.",
+        "es": "El rey mono que se hizo puente: Sanchi, hacia 25 a. C.",
+        "fr": "Le roi des singes devenu pont : Sanchi, vers 25 av. J.-C."
+      },
+      "text": {
+        "sv": "I en annan jataka är Buddha kung över 80 000 apor vid Ganges. De äter av ett mangoträd som kungen av Benares vill ha för sig själv. När soldaterna omringar trädet gör apkungen sin egen kropp till en bro, och de andra springer över till säkerhet. Men en avundsjuk apa hoppar på hans rygg, och han dör av skadan. Kungen ångrar sig och hedrar honom. I Sanchi är floden, trädet och bron huggna i sten. Portarna dateras från omkring 50 f.Kr. till första århundradet e.Kr. Berättelsen finns också i Bharhut.",
+        "en": "In another jataka the Buddha is king of 80,000 monkeys by the Ganges. They eat from a mango tree that the king of Benares wants for himself. When the soldiers surround the tree, the monkey king makes his own body into a bridge, and the others run across to safety. But a jealous monkey jumps on his back, and he dies of the injury. The king repents and honours him. At Sanchi the river, the tree and the bridge are carved in stone. The gateways are dated from about 50 BC to the 1st century AD. The story is also found at Bharhut.",
+        "de": "In einem anderen Jataka ist der Buddha König über 80.000 Affen am Ganges. Sie fressen von einem Mangobaum, den der König von Benares für sich haben will. Als die Soldaten den Baum umstellen, macht der Affenkönig seinen eigenen Körper zur Brücke, und die anderen laufen hinüber in Sicherheit. Doch ein neidischer Affe springt ihm auf den Rücken, und er stirbt an der Verletzung. Der König bereut und ehrt ihn. In Sanchi sind Fluss, Baum und Brücke in Stein gehauen. Die Tore werden von etwa 50 v. Chr. bis ins 1. Jahrhundert n. Chr. datiert. Auch in Bharhut findet sich die Erzählung.",
+        "es": "En otro jataka, Buda es rey de 80 000 monos junto al Ganges. Comen de un mango que el rey de Benarés quiere para sí. Cuando los soldados rodean el árbol, el rey mono convierte su propio cuerpo en un puente, y los demás cruzan a salvo. Pero un mono envidioso salta sobre su espalda, y él muere de la herida. El rey se arrepiente y le rinde honores. En Sanchi, el río, el árbol y el puente están tallados en piedra. Las puertas se fechan entre 50 a. C. aproximadamente y el siglo I d. C. El relato aparece también en Bharhut.",
+        "fr": "Dans un autre jataka, le Bouddha est le roi de 80 000 singes au bord du Gange. Ils mangent les fruits d’un manguier que le roi de Bénarès veut pour lui. Quand les soldats encerclent l’arbre, le roi des singes fait de son propre corps un pont, et les autres s’échappent. Mais un singe jaloux saute sur son dos, et il meurt de sa blessure. Le roi se repent et lui rend hommage. À Sanchi, le fleuve, l’arbre et le pont sont sculptés dans la pierre. Les portes sont datées d’environ 50 av. J.-C. au Ier siècle apr. J.-C. Le récit se trouve aussi à Bharhut."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Sanchi",
+          "en": "Sanchi",
+          "de": "Sanchi",
+          "es": "Sanchi",
+          "fr": "Sanchi"
+        },
+        "lat": 23.479223,
+        "lon": 77.739683
+      },
+      "sources": [
+        "wp-sanchi",
+        "wp-bharhut",
+        "wp-jataka-tales"
+      ]
+    },
+    {
+      "id": "ajanta",
+      "at": 470,
+      "camera": {
+        "lat": 20.55333,
+        "lon": 75.70028,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Buddhas tidigare liv",
+        "en": "The Buddha’s earlier lives",
+        "de": "Die früheren Leben des Buddha",
+        "es": "Las vidas anteriores de Buda",
+        "fr": "Les vies antérieures du Bouddha"
+      },
+      "title": {
+        "sv": "Vessantara ger bort allt: Ajanta, 400-talet",
+        "en": "Vessantara gives everything away: Ajanta, 5th century",
+        "de": "Vessantara verschenkt alles: Ajanta, 5. Jahrhundert",
+        "es": "Vessantara lo regala todo: Ajanta, siglo V",
+        "fr": "Vessantara donne tout : Ajanta, Ve siècle"
+      },
+      "text": {
+        "sv": "Prins Vessantara säger ja till alla som ber. Han ger bort den vita elefanten som för med sig regn, och folket driver honom i landsflykt. Han ger bort hästarna och vagnen. Till sist ger han bort sina barn, och även sin hustru. Men familjen återförenas, och han blir kung igen. För många buddhister visar berättelsen fullkomlig givmildhet. I Ajanta är den målad i grotta 17. En del forskare daterar grottan till omkring 460–480, andra räknar med en längre tid. I bland annat Thailand och Laos är berättelsen en fest varje år, då munkar läser den i templet.",
+        "en": "Prince Vessantara says yes to everyone who asks. He gives away the white elephant that brings rain, and the people drive him into exile. He gives away the horses and the chariot. In the end he gives away his children, and even his wife. But the family is reunited, and he becomes king again. For many Buddhists the story shows perfect generosity. At Ajanta it is painted in Cave 17. Some scholars date the cave to about 460–480, others allow for a longer period. In Thailand and Laos, among other countries, the story is an annual festival, when monks recite it in the temple.",
+        "de": "Prinz Vessantara sagt Ja zu allen, die ihn bitten. Er verschenkt den weißen Elefanten, der Regen bringt, und das Volk treibt ihn ins Exil. Er verschenkt die Pferde und den Wagen. Zuletzt gibt er seine Kinder und sogar seine Frau weg. Doch die Familie findet wieder zusammen, und er wird erneut König. Für viele Buddhisten zeigt die Erzählung vollkommene Freigebigkeit. In Ajanta ist sie in Höhle 17 gemalt. Einige Forschende datieren die Höhle auf etwa 460–480, andere rechnen mit einer längeren Zeit. Unter anderem in Thailand und Laos ist die Erzählung jedes Jahr ein Fest, bei dem Mönche sie im Tempel vortragen.",
+        "es": "El príncipe Vessantara dice que sí a todo el que pide. Regala el elefante blanco que trae la lluvia, y el pueblo lo expulsa al exilio. Regala los caballos y el carro. Por último entrega a sus hijos e incluso a su esposa. Pero la familia se reúne y él vuelve a ser rey. Para muchos budistas, el relato muestra la generosidad perfecta. En Ajanta está pintado en la cueva 17. Algunos investigadores fechan la cueva hacia 460–480; otros calculan un periodo más largo. En Tailandia y Laos, entre otros países, el relato es una fiesta anual en la que los monjes lo recitan en el templo.",
+        "fr": "Le prince Vessantara dit oui à tous ceux qui demandent. Il donne l’éléphant blanc qui apporte la pluie, et le peuple le chasse en exil. Il donne les chevaux et le char. Pour finir, il donne ses enfants, et même son épouse. Mais la famille est réunie, et il redevient roi. Pour beaucoup de bouddhistes, le récit montre la générosité parfaite. À Ajanta, il est peint dans la grotte 17. Certains chercheurs datent la grotte d’environ 460–480, d’autres comptent une période plus longue. En Thaïlande et au Laos, entre autres, le récit donne lieu chaque année à une fête où des moines le récitent au temple."
+      },
+      "question": {
+        "sv": "Vessantara ger bort till och med sina barn. Kan man vara för givmild?",
+        "en": "Vessantara gives away even his children. Can one be too generous?",
+        "de": "Vessantara gibt sogar seine Kinder weg. Kann man zu freigebig sein?",
+        "es": "Vessantara entrega incluso a sus hijos. ¿Se puede ser demasiado generoso?",
+        "fr": "Vessantara donne jusqu’à ses enfants. Peut-on être trop généreux ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "ajantagrottornas-vaggmalningar",
+      "sources": [
+        "wp-vessantara-jataka",
+        "wp-ajanta-caves"
+      ]
+    },
+    {
+      "id": "borobudur",
+      "at": 800,
+      "camera": {
+        "lat": -7.608,
+        "lon": 110.204,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Buddhas tidigare liv",
+        "en": "The Buddha’s earlier lives",
+        "de": "Die früheren Leben des Buddha",
+        "es": "Las vidas anteriores de Buda",
+        "fr": "Les vies antérieures du Bouddha"
+      },
+      "title": {
+        "sv": "Berättelser att gå igenom: Borobudur, omkring 800",
+        "en": "Stories to walk through: Borobudur, about 800",
+        "de": "Erzählungen zum Durchwandern: Borobudur, um 800",
+        "es": "Relatos para recorrer a pie: Borobudur, hacia 800",
+        "fr": "Des récits à parcourir à pied : Borobudur, vers 800"
+      },
+      "text": {
+        "sv": "I Borobudur på Java går man genom berättelserna, varv efter varv uppåt. I det första galleriet visar 120 reliefer Buddhas liv, från himlen Tushita till det första talet i Hjortparken. Till berättelsen hör att drottning Maya drömmer om en vit elefant med sex betar innan han föds. Andra reliefer visar jatakaberättelser. Högre upp följer man pojken Sudhana, som söker visdom hos 53 lärare. Hur templet skulle användas står inte i någon känd skrift. I dag samlas buddhister i Indonesien här på högtiden vesak.",
+        "en": "At Borobudur on Java you walk through the stories, round after round, upwards. In the first gallery 120 reliefs show the life of the Buddha, from the Tushita heaven to the first sermon in the Deer Park. In the story, Queen Maya dreams of a white elephant with six tusks before he is born. Other reliefs show jataka tales. Higher up you follow the boy Sudhana, who seeks wisdom from 53 teachers. No known record says how the temple was meant to be used. Today Buddhists in Indonesia gather here for the festival of Vesak.",
+        "de": "In Borobudur auf Java geht man durch die Erzählungen, Runde um Runde nach oben. In der ersten Galerie zeigen 120 Reliefs das Leben des Buddha, vom Himmel Tushita bis zur ersten Lehrrede im Gazellenhain. Zur Erzählung gehört, dass Königin Maya vor seiner Geburt von einem weißen Elefanten mit sechs Stoßzähnen träumt. Andere Reliefs zeigen Jataka-Erzählungen. Weiter oben folgt man dem Jungen Sudhana, der bei 53 Lehrern Weisheit sucht. Wie der Tempel genutzt werden sollte, steht in keiner bekannten Schrift. Heute versammeln sich hier Buddhisten in Indonesien zum Vesakfest.",
+        "es": "En Borobudur, en Java, se camina a través de los relatos, vuelta tras vuelta, hacia arriba. En la primera galería, 120 relieves muestran la vida de Buda, desde el cielo Tushita hasta el primer sermón en el Parque de los Ciervos. En el relato, la reina Maya sueña con un elefante blanco de seis colmillos antes de que él nazca. Otros relieves muestran jatakas. Más arriba se sigue al joven Sudhana, que busca la sabiduría junto a 53 maestros. Ningún escrito conocido dice para qué se concibió el templo. Hoy los budistas de Indonesia se reúnen aquí en la fiesta de Vesak.",
+        "fr": "À Borobudur, sur l’île de Java, on marche à travers les récits, tour après tour, vers le haut. Dans la première galerie, 120 reliefs montrent la vie du Bouddha, du ciel Tushita au premier sermon dans le Parc aux cerfs. Dans le récit, la reine Maya rêve d’un éléphant blanc à six défenses avant sa naissance. D’autres reliefs montrent des jatakas. Plus haut, on suit le jeune Sudhana, qui cherche la sagesse auprès de 53 maîtres. Aucun écrit connu ne dit à quoi le temple devait servir. Aujourd’hui, les bouddhistes d’Indonésie s’y rassemblent pour la fête du Vesak."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "borobudur-byggs",
+      "sources": [
+        "wp-borobudur"
+      ]
+    },
+    {
+      "id": "i-dag",
+      "at": 1950,
+      "camera": {
+        "lat": 6.9267,
+        "lon": 79.8606,
+        "zoom": 2
+      },
+      "chapter": {
+        "sv": "Så firas det i dag",
+        "en": "How it is celebrated today",
+        "de": "So wird heute gefeiert",
+        "es": "Cómo se celebra hoy",
+        "fr": "Comment on le célèbre aujourd’hui"
+      },
+      "title": {
+        "sv": "Vesak: födelse, uppvaknande och död",
+        "en": "Vesak: birth, awakening and death",
+        "de": "Vesak: Geburt, Erwachen und Tod",
+        "es": "Vesak: nacimiento, despertar y muerte",
+        "fr": "Vesak : naissance, éveil et mort"
+      },
+      "text": {
+        "sv": "På vesak minns buddhister Buddhas födelse, uppvaknande och död. Högtiden infaller vid fullmåne, oftast i april, maj eller juni. Många går till templet med blommor, ljus och rökelse, äter vegetariskt och ger till andra. Blommorna vissnar och ljusen brinner ned, en påminnelse om att livet förgår. I Östasien firas födelsen för sig. År 1950 bildades Buddhisternas världsförbund i Colombo, och mötet ville att fullmånedagen i maj skulle bli helgdag i alla länder där det bor buddhister. FN erkände dagen 1999.",
+        "en": "On Vesak Buddhists remember the Buddha’s birth, awakening and death. The festival falls at full moon, usually in April, May or June. Many go to the temple with flowers, candles and incense, eat vegetarian food and give to others. The flowers wither and the candles burn down, a reminder that life passes. In East Asia the birth is celebrated on its own. In 1950 the World Fellowship of Buddhists was founded in Colombo, and the meeting wanted the full-moon day in May to be a public holiday in every country where Buddhists live. The UN recognised the day in 1999.",
+        "de": "An Vesak gedenken Buddhisten der Geburt, des Erwachens und des Todes des Buddha. Das Fest fällt auf einen Vollmond, meist im April, Mai oder Juni. Viele gehen mit Blumen, Kerzen und Räucherwerk in den Tempel, essen vegetarisch und geben anderen. Die Blumen welken und die Kerzen brennen herunter, eine Erinnerung daran, dass das Leben vergeht. In Ostasien wird die Geburt für sich gefeiert. 1950 wurde in Colombo die Weltgemeinschaft der Buddhisten gegründet, und die Versammlung wünschte sich den Vollmondtag im Mai als Feiertag in allen Ländern, in denen Buddhisten leben. Die UNO erkannte den Tag 1999 an.",
+        "es": "En Vesak los budistas recuerdan el nacimiento, el despertar y la muerte de Buda. La fiesta cae en luna llena, normalmente en abril, mayo o junio. Muchos van al templo con flores, velas e incienso, comen platos vegetarianos y dan a los demás. Las flores se marchitan y las velas se consumen, un recordatorio de que la vida pasa. En Asia oriental el nacimiento se celebra por separado. En 1950 se fundó en Colombo la Fraternidad Mundial de Budistas, y la reunión pidió que el día de luna llena de mayo fuera festivo en todos los países donde viven budistas. La ONU reconoció el día en 1999.",
+        "fr": "Au Vesak, les bouddhistes commémorent la naissance, l’éveil et la mort du Bouddha. La fête tombe à la pleine lune, le plus souvent en avril, mai ou juin. Beaucoup vont au temple avec des fleurs, des bougies et de l’encens, mangent végétarien et donnent aux autres. Les fleurs se fanent et les bougies se consument, ce qui rappelle que la vie passe. En Asie de l’Est, la naissance est fêtée à part. En 1950, l’Association mondiale des bouddhistes fut fondée à Colombo, et l’assemblée souhaita que le jour de pleine lune de mai soit férié dans tous les pays où vivent des bouddhistes. L’ONU a reconnu cette journée en 1999."
+      },
+      "layers": [],
+      "mark": {
+        "label": {
+          "sv": "Colombo",
+          "en": "Colombo",
+          "de": "Colombo",
+          "es": "Colombo",
+          "fr": "Colombo"
+        },
+        "lat": 6.9267,
+        "lon": 79.8606
+      },
+      "sources": [
+        "wp-vesak",
+        "wp-world-fellowship-of-buddhists",
+        "un-vesak-day"
+      ]
+    }
+  ]
+}
