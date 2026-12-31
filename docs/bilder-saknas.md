@@ -2376,3 +2376,9 @@ Händelser i ämnet som ännu saknar bild. `hatata-1668` och `sor-juana-respuest
 | `stora-freden-haudenosaunee` | Avbildningar av Hiawathabältet från 1885 och 1909 finns på Commons men är inte bedömda. |
 | `ahmad-baba-om-slaveri` | Ingen egen sökning gjord i #5631. |
 | `negritude-ordet-myntas` | Ingen egen sökning gjord i #5631. |
+
+## Religionernas faktarutor (#5613, 2026-12-31)
+
+| Religion (id) | Varför ingen bild |
+|---|---|
+| `candomble` | Tre fria foton öppnades (Wikimedia Commons). De visar det inre rummet i Casa Branca med en målning, ett altare med heliga föremål i Ilê Axé Ibalecy och deltagare på nära håll i Ilê Axé Opô Afonjá. En fri bild av en terreiro utifrån behövs. |
