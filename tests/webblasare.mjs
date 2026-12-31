@@ -36287,6 +36287,69 @@ await check('Mer i låg höjd: alla val går att rulla fram och trycka på (#171
     return out.join('; ');
   });
 
+  // Helhetsgranskningen (#5637): Visste du?-kortet på låg datorskärm, krysset på kortet, fokus efter krysset, ämnesarket med Större text och temakortets rubrikrad.
+  await check('Helhetsgranskningen (#5637): Visste du?-kortets meningar klipps inte på låg datorskärm, krysset täcker inget namn och ger fokus till ämnesknappen, Större text når ämnesarket och temakortet har en punkt', async () => {
+    if (vp.width <= 760) return 'körs i datorjobbet (provar själv 1280 och 400 px)';
+    const out = [];
+    // Dator 1280 × 800: efter första trycket är bilderna kvar på 80 px och meningen ligger ovanför den fasta knappraden
+    {
+      const { tp, tctx, errs } = await amnenSida({ width: 1280, height: 800 }, '?prova=amnen');
+      try {
+        await tp.mouse.click(1180, 400);
+        await tp.waitForTimeout(800);
+        const m = await tp.evaluate(() => ({
+          bilder: [...document.querySelectorAll('#funfact .ff-pic')].map(n => Math.round(n.getBoundingClientRect().height)),
+          text: document.querySelector('#funfact .ff-text').getBoundingClientRect().bottom,
+          fot: document.querySelector('#funfact .ff-foot').getBoundingClientRect().top,
+        }));
+        if (!m.bilder.length || m.bilder.some(h => h > 80)) throw new Error(`bilderna är ${m.bilder.join(', ')} px höga, högst 80`);
+        if (m.text > m.fot + 1) throw new Error(`meningen går ${Math.round(m.text - m.fot)} px in bakom knappraden`);
+        // Ämnesarket med Större text
+        await tp.evaluate(() => document.getElementById('app').classList.add('ui-big'));
+        await tp.locator('#amne-knapp').click();
+        const a = await tp.evaluate(() => {
+          const ark = document.getElementById('amne-ark');
+          return { namn: getComputedStyle(ark.querySelector('.amne-namn')).fontSize, sub: getComputedStyle(ark.querySelector('.amne-sub')).fontSize,
+            alla: ark.querySelector('[data-amne="alla"] .sr-only').textContent };
+        });
+        if (a.namn !== '20px' || a.sub !== '15px') throw new Error(`Större text: namn ${a.namn}, underrubrik ${a.sub}, väntade 20px och 15px`);
+        if (!/händelser$/.test(a.alla)) throw new Error(`”Alla ämnen” läses upp som ”${a.alla}”`);
+        await tp.keyboard.press('Escape');
+        await tp.locator('#ff-close').click();
+        await tp.waitForTimeout(300);
+        const fokus = await tp.evaluate(() => document.activeElement.id);
+        if (fokus !== 'amne-knapp') throw new Error(`fokus efter krysset: ”${fokus || 'body'}”`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`1280 px: bilder ${m.bilder.join('/')} px, ämnesarket skalas, fokus till ämnesknappen`);
+      } finally { await tctx.close(); }
+    }
+    // Mobil 400 × 800: krysset ligger inte över någon bildtext; temakortets rubrikrad har en punkt, inte två
+    {
+      const { tp, tctx, errs } = await amnenSida({ width: 400, height: 800 }, '?prova=amnen');
+      try {
+        const traff = await tp.evaluate(() => {
+          const k = document.getElementById('ff-close').getBoundingClientRect(), cx = k.left + k.width / 2, cy = k.top + k.height / 2;
+          return [...document.querySelectorAll('#funfact .ff-pic .ff-name')].filter(n => {
+            const r = document.createRange(); r.selectNodeContents(n);
+            return [...r.getClientRects()].some(q => q.top < n.getBoundingClientRect().bottom - 1
+              && Math.hypot(Math.max(q.left - cx, 0, cx - q.right), Math.max(q.top + 1 - cy, 0, cy - q.bottom + 1)) < 14);
+          }).map(n => n.textContent);
+        });
+        if (traff.length) throw new Error(`krysset ligger över: ${traff.join(', ')}`);
+        await tp.locator('#amne-knapp').click();
+        await tp.locator('#amne-ark [data-amne="ideer"]').waitFor({ state: 'visible', timeout: T.step });
+        await tp.evaluate(() => document.querySelector('#amne-ark .amne-tema[data-tema="filosofi"]').click());
+        const rad = tp.locator('#detail [data-scope-text]');
+        await rad.waitFor({ state: 'visible', timeout: T.step });
+        const text = await rad.textContent();
+        if (/\.\./.test(text) || !/Lagret Händelser är påslaget\.$/.test(text)) throw new Error(`temakortets rubrikrad: ”${text}”`);
+        if (errs.length) throw new Error(errs.join(' | '));
+        out.push(`400 px: krysset fritt, ”${text}”`);
+      } finally { await tctx.close(); }
+    }
+    return out.join('; ');
+  });
+
   // UX-fynd före release (#5233): första trycket på Välj ett ämne missar inte, medaljkorset och områdesetiketten tappar inte fokus, korset ligger inte över sidhuvudets knappar,
   // och ett utfällt kort tar med sig fokus från den dolda ämnesraden. Marken (#5233) i namnet lägger kontrollen i jobbet amnen. Provar själv 400 och 1280 px.
   await check('Ämnesvyn (#5233): första pekningen på Välj ett ämne öppnar arket, fokus följer med när medaljkorset, områdesetiketten och det utfällda kortet tar bort det fokuserade, och korset ligger inte över sidhuvudet', async () => {

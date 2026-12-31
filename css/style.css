@@ -7170,9 +7170,10 @@ body.prova-amnen .funfact { max-height: calc(100dvh - 292px - 150px - 64px); }
 .amne-post .amne-val { flex: 1 1 0; min-width: 0; width: auto; }
 .amne-post .amne-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } /* två rader, inte en kapad (#5637) */
 .amne-post.amne-har-mer .amne-val { flex: 1 1 0; }
-.amne-mer { flex: none; width: 44px; min-height: 52px; background: var(--night); border: 1px solid var(--line); border-radius: 10px; color: var(--brass); font: 400 24px/1 var(--f-body); cursor: pointer; transition: transform .15s; }
+.amne-mer { flex: none; width: 44px; min-height: 52px; background: var(--night); border: 1px solid var(--line); border-radius: 10px; color: var(--brass); font: 400 24px/1 var(--f-body); cursor: pointer; }
+.amne-mer > span { display: inline-block; transition: transform .15s; }
 .amne-mer:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
-.amne-post.amne-oppen .amne-mer { transform: rotate(90deg); }
+.amne-post.amne-oppen .amne-mer > span { transform: rotate(90deg); } /* bara pilen: en vriden knapp blev lika bred som raden var hög och stack ut ur arket (#5637) */
 .amne-post:not(.amne-har-mer) .amne-val { margin-right: 50px; } /* samma bredd på alla rader, med eller utan pil */
 .amne-post .amne-under { flex: 0 0 100%; box-sizing: border-box; margin: 0; padding: 0 0 6px 12px; } /* utan border-box blev raden 12 px bredare än arket (#5637) */
 .amne-post .amne-under[hidden] { display: none; }
@@ -7755,3 +7756,5 @@ body:has(#app.ui-big:not(.duk)) .amne-ark { --ui-scale: 1.25; }
 body:has(#app.ui-huge:not(.duk)) .amne-ark { --ui-scale: 1.5; }
 body:has(#app:is(.ui-big, .ui-huge):not(.duk)) .amne-ark { width: min(calc(520px * var(--ui-scale)), calc(100vw - 24px)); font-size: calc(14px * var(--ui-scale)); --fs-1: calc(12px * var(--ui-scale)); --fs-2: calc(14px * var(--ui-scale)); --fs-3: calc(16px * var(--ui-scale)); }
 body:has(#app:is(.ui-big, .ui-huge):not(.duk)) .amne-ark .amne-ark-rubrik { font-size: calc(20px * var(--ui-scale)); }
+/* Temakortets rad om vad som ingår har egen storlek och följde inte med */
+.app:is(.ui-big, .ui-huge):not(.duk) :is(.theme-scope-text, .tema-status) { font-size: calc(12.5px * var(--ui-scale)); }

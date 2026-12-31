@@ -156,7 +156,7 @@ export async function createAmnenArk(app) {
     let under = li.querySelector('.amne-under');
     if (!under) {
       under = el('div', 'amne-under'); under.hidden = true; under.id = `amne-under-${amneId}`;
-      const mer = el('button', 'amne-mer', '›'); mer.type = 'button';
+      const mer = el('button', 'amne-mer'); mer.type = 'button'; mer.append(el('span', null, '›'));
       const rubrikNamn = rader.get(amneId).querySelector('.amne-namn').textContent;
       mer.setAttribute('aria-label', ui('amne.more', { name: rubrikNamn })); mer.title = ui('amne.more', { name: rubrikNamn });
       mer.setAttribute('aria-expanded', 'false'); mer.setAttribute('aria-controls', under.id);
