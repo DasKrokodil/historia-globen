@@ -18,6 +18,9 @@ const el = (tag, klass, text) => { const n = document.createElement(tag); if (kl
 
 const SMAL_K = 1.06, SMAL_KAM_Y = -0.3; // klotets marginal (förut 1,1) och kamerans y (förut -0,06) i smal, stående skärm
 
+/** Så många kopplade händelser behöver en religion för att stå direkt i ämnesarket; övriga ligger under Fler religioner (#5597). */
+const RELIGION_MINST = 4;
+
 export async function createAmnenArk(app) {
   const { data, timeline, panel, store } = app;
   let doc;
@@ -210,7 +213,7 @@ export async function createAmnenArk(app) {
   for (const a of amnen) for (const id of a.turer ?? []) { const x = turPost.get(id); if (x) underrad(a.id, 'tur', ui('amne.tours'), 'amne-tur', id, t(x.title)); }
 
   // Religionerna enskilt (#4572, 2026-12-28, DasKrokodil: "Tidigare frågorna kring religion 1-2: ja"): ämnet Religion får en pil till de enskilda religionerna, var och en med egen Spela.
-  // Kopplingen mellan händelse och enskild religion är fältet `religion` på händelsen (data/events.json). Bara de religioner som har minst en sådan händelse listas;
+  // Kopplingen mellan händelse och enskild religion är fältet `religion` på händelsen (data/events.json). Spela finns bara för religioner som har minst en sådan händelse;
   // ingen koppling byggs ur minnet. Namnen kommer ur data/religions.json, som läses först när pilen öppnas.
   {
     const perReligion = new Map();
@@ -219,20 +222,45 @@ export async function createAmnenArk(app) {
     const under = perReligion.size && religionAmne ? sakraUnder(religionAmne) : null;
     if (under) {
       const grupp = el('div', 'amne-grupp'); grupp.dataset.art = 'religion';
+      const rubrik = el('p', 'amne-grupp-rubrik', `${ui('amne.religions')} (${perReligion.size})`);
       const lista = el('ul', 'amne-under-lista amne-religioner');
-      grupp.append(el('p', 'amne-grupp-rubrik', `${ui('amne.religions')} (${perReligion.size})`), lista, el('p', 'amne-religioner-nota', ui('amne.religionsNote')));
+      grupp.append(rubrik, lista, el('p', 'amne-religioner-nota', ui('amne.religionsNote')));
       under.prepend(grupp);
       vidOppning.set(religionAmne, async () => {
-        let namnPerId = new Map();
-        try { namnPerId = new Map(((await loadReligions()).religions ?? []).map(r => [r.id, t(r.name)])); } catch (err) { console.warn('Ämnesarket: religionernas namn kunde inte läsas', err); }
-        const rader1 = [...perReligion].map(([id, evs]) => ({ id, namn: namnPerId.get(id) ?? id, evs })).sort((a, b) => a.namn.localeCompare(b.namn, document.documentElement.lang || 'sv'));
-        for (const r of rader1) {
+        let doc = null;
+        try { doc = await loadReligions(); } catch (err) { console.warn('Ämnesarket: religionernas namn kunde inte läsas', err); }
+        const post = new Map((doc?.religions ?? []).map(r => [r.id, r]));
+        // Också religioner utan kopplad händelse listas när de har en faktaruta (facts i data/religions.json): de får Läs men ingen Spela (#5597)
+        const ids = new Set([...perReligion.keys(), ...[...post.values()].filter(r => r.facts).map(r => r.id)]);
+        const rader1 = [...ids].map(id => ({ id, namn: post.has(id) ? t(post.get(id).name) : id, fakta: !!post.get(id)?.facts, evs: perReligion.get(id) ?? [] }))
+          .sort((a, b) => a.namn.localeCompare(b.namn, document.documentElement.lang || 'sv'));
+        rubrik.textContent = `${ui('amne.religions')} (${rader1.length})`;
+        const rad = r => {
           const li = el('li', 'amne-religion');
-          const namn = el('span', 'amne-religion-namn', r.namn), ant = el('span', 'amne-religion-antal', pluralUi('amne.count', r.evs.length));
-          const spela = el('button', 'amne-religion-spela', ui('amne.religionPlay')); spela.type = 'button';
-          spela.dataset.religion = r.id; spela.setAttribute('aria-label', ui('amne.religionPlayName', { name: r.namn }));
-          spela.addEventListener('click', () => { valj(religionAmne); app.spelaUrval?.({ amne: religionAmne, namn: r.namn, ids: r.evs.map(e => e.id) }); });
-          li.append(namn, ant, spela); lista.append(li);
+          li.append(el('span', 'amne-religion-namn', r.namn));
+          if (r.evs.length) li.append(el('span', 'amne-religion-antal', pluralUi('amne.count', r.evs.length)));
+          if (r.fakta) {
+            const las = el('button', 'amne-religion-spela amne-religion-las', ui('amne.religionRead')); las.type = 'button';
+            las.setAttribute('aria-label', ui('amne.religionReadName', { name: r.namn }));
+            las.addEventListener('click', () => { grupp.closest('dialog')?.close(); data.religionsDoc ??= doc; app.setReligions?.(doc); app.showReligionFacts?.(r.id); });
+            li.append(las);
+          }
+          if (r.evs.length) {
+            const spela = el('button', 'amne-religion-spela', ui('amne.religionPlay')); spela.type = 'button';
+            spela.dataset.religion = r.id; spela.setAttribute('aria-label', ui('amne.religionPlayName', { name: r.namn }));
+            spela.addEventListener('click', () => { valj(religionAmne); app.spelaUrval?.({ amne: religionAmne, namn: r.namn, ids: r.evs.map(e => e.id) }); });
+            li.append(spela);
+          }
+          return li;
+        };
+        // De med flest händelser står först; resten ligger i en fällbar lista, så att arket går att läsa på mobil (#5597)
+        const stora = rader1.filter(r => r.evs.length >= RELIGION_MINST), sma = rader1.filter(r => r.evs.length < RELIGION_MINST);
+        lista.append(...stora.map(rad));
+        if (sma.length) {
+          const fler = el('details', 'amne-religioner-fler'), flerLista = el('ul', 'amne-under-lista amne-religioner');
+          flerLista.append(...sma.map(rad));
+          fler.append(el('summary', null, `${ui('amne.religionsMore')} (${sma.length})`), flerLista);
+          lista.after(fler);
         }
       });
     }
