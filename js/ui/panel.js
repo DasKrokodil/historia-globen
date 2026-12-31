@@ -815,6 +815,8 @@ function metreRow(year) {
 
 /** Här står kapitelkortets Föregående, Spela och Nästa fast i kortets nederkant (#5617); samma gräns som i css/style.css. */
 const BOOK_NAV_BOTTOM = '(max-width: 760px), (max-height: 480px) and (orientation: landscape)';
+// Är kortet hopklämt (lägre än så här inuti, t.ex. liggande med pausraden framme) står knapparna kvar vid kapitelraden: fasta skulle de täcka all text
+const BOOK_NAV_MIN_ROOM = 80;
 
 export class Panel {
   constructor({ root, list, filters, chips, detail, sub, count, toggle, close, eventsToggle = null }, { events, byId, srcById, styles }, { empireLegend = {}, uncertainty = {}, panel = {}, tags = {} } = {}) {
@@ -840,6 +842,7 @@ export class Panel {
     bindSourceScroll(detail);
     this.phone = globalThis.matchMedia?.(BOOK_NAV_BOTTOM);
     this.phone?.addEventListener?.('change', () => this.placeBookNav()); // vriden telefon eller ändrat fönster (#5617)
+    if (globalThis.ResizeObserver) new ResizeObserver(() => this.placeBookNav()).observe(detail); // kortets höjd ändras när pausraden kommer och går (#5617)
     this.onSelect = () => {};
     this.onFilter = () => {};
     this.onSources = () => {};
@@ -1969,8 +1972,15 @@ export class Panel {
   placeBookNav() {
     const nav = this.detail.querySelector('.theme-book-nav'), chapterRow = this.detail.querySelector('.theme-book-chapter');
     if (!nav || !chapterRow) return;
+    let pin = !!this.phone?.matches;
+    if (pin && this.detail.clientHeight) {
+      const pad = getComputedStyle(this.detail);
+      pin = this.detail.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom) >= BOOK_NAV_MIN_ROOM;
+    }
+    nav.classList.toggle('is-pinned', pin);
+    if (pin ? this.detail.lastElementChild === nav : chapterRow.nextElementSibling === nav) return;
     const focused = nav.contains(document.activeElement) ? document.activeElement : null;
-    if (this.phone?.matches) this.detail.append(nav);
+    if (pin) this.detail.append(nav);
     else chapterRow.after(nav);
     focused?.focus({ preventScroll: true });
   }

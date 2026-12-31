@@ -18,3 +18,4 @@ Rekommendationen i issuet: ”Lägg de tre knapparna fast i kortets nederkant p�
 - Raden flyttas sist i kortet (`js/ui/panel.js`), inte bara visuellt med CSS, så att tangentbords- och läsordningen stämmer med det som syns.
 - Ihopfällt kort (bara rubriken) är oförändrat.
 - I liggande telefon rullar kapitlets rubrik med texten, eftersom fast rubrik och fasta knappar nästan inte lämnade någon plats för text.
+- Är kortet hopklämt (mindre än 80 px för innehållet, till exempel liggande telefon när pausraden ”Pausad vid …” är framme) fästs knapparna inte, utan ligger som förut vid kapitelraden. Fasta knappar skulle täcka hela kortet. På stående telefon i de beslutade måtten är kortet aldrig så lågt i proven.
