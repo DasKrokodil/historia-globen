@@ -2609,6 +2609,23 @@
   "amne.goNearest": "Aller au plus proche : {year}",
   "amne.themes": "Autres domaines ici",
   "amne.tours": "Visites du domaine",
+  "amne.urval": "Sélections",
+  "amne.antalReligioner": [
+    "{n} religion",
+    "{n} religions"
+  ],
+  "amne.antalTurer": [
+    "{n} visite",
+    "{n} visites"
+  ],
+  "amne.antalMytologier": [
+    "{n} mythologie",
+    "{n} mythologies"
+  ],
+  "amne.antalAmnen": [
+    "{n} domaine",
+    "{n} domaines"
+  ],
   "amne.chosen": "Domaine : {name}",
   "detail.sheetName": "Fiche",
   "detail.handle.closed": "{name}, réduite. {action}, ou utilisez les flèches haut et bas.",

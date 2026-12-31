@@ -2485,6 +2485,23 @@
   "amne.goNearest": "Gå till närmaste: {year}",
   "amne.themes": "Fler ämnen här",
   "amne.tours": "Turer i ämnet",
+  "amne.urval": "Urval",
+  "amne.antalReligioner": [
+    "{n} religion",
+    "{n} religioner"
+  ],
+  "amne.antalTurer": [
+    "{n} tur",
+    "{n} turer"
+  ],
+  "amne.antalMytologier": [
+    "{n} mytologi",
+    "{n} mytologier"
+  ],
+  "amne.antalAmnen": [
+    "{n} ämne",
+    "{n} ämnen"
+  ],
   "amne.chosen": "Ämne: {name}",
   "detail.sheetName": "Faktarutan",
   "detail.handle.closed": "{name}, litet. {action}, eller använd pil upp och ner.",

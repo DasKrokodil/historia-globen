@@ -2609,6 +2609,23 @@
   "amne.goNearest": "Go to the nearest event: {year}",
   "amne.themes": "More subjects here",
   "amne.tours": "Tours in the subject",
+  "amne.urval": "Selections",
+  "amne.antalReligioner": [
+    "{n} religion",
+    "{n} religions"
+  ],
+  "amne.antalTurer": [
+    "{n} tour",
+    "{n} tours"
+  ],
+  "amne.antalMytologier": [
+    "{n} mythology",
+    "{n} mythologies"
+  ],
+  "amne.antalAmnen": [
+    "{n} subject",
+    "{n} subjects"
+  ],
   "amne.chosen": "Subject: {name}",
   "detail.sheetName": "Fact box",
   "detail.handle.closed": "{name}, collapsed. {action}, or use the up and down arrows.",

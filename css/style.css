@@ -7261,6 +7261,16 @@ body.prova-amnen:has(#funfact:not([hidden]):not(.ff-s-closed)) .places-here { di
 /* Personer och Kvinnors historia som egna rader under de åtta ämnena (#4572, 2026-12-28): samma rad som ett ämne, med Spela vid sidan; beskrivningen högst två rader */
 .amne-post-tema .amne-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .amne-post-tema .amne-tema-spela { align-self: center; }
+/* Ämnesarket (#5637): raden som säger vad pilen leder till, rubriken Urval före raderna med Spela, och Mytologier som egen hopfälld grupp */
+.amne-post .amne-bakom { grid-column: 2 / span 2; grid-row: 3; font-size: var(--fs-1, 12px); line-height: 1.3; color: var(--brass-light); }
+.amne-bakom > span { white-space: nowrap; }
+.amne-urval > .amne-grupp-rubrik { margin: 6px 0; font-weight: 400; }
+.amne-urval-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.amne-under .amne-fall { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--brass); font: inherit; text-align: left; cursor: pointer; }
+.amne-fall::after { content: ""; margin-left: auto; margin-right: 6px; flex: none; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+.amne-fall[aria-expanded="true"]::after { transform: rotate(-135deg) translateY(-1px); }
+.amne-fall:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.amne-mytologier[hidden] { display: none; }
 
 /* Följ-läget: högst ett flytande kort i taget (#5237, samma regel som #5171). Landsarket/platsarket (#detail) låg på ämnesvyns fasta botten (150 px) och Följ-kortet ovanpå, så att texten
    syns genom. Medan något följs lägger sig arket ovanför Följ-kortet (--focus-top = kortets höjd från kanten), som i gamla läget; ett helt utfällt ark döljer Följ-kortet och rörs inte. */
