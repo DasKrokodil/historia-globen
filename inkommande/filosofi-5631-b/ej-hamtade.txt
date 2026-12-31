@@ -1,0 +1,10 @@
+# Ej hämtade av tools/hamta_lokalt.py 2026-12-31; kör igen med --lista
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Contrat%20social%201762%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Kitaro%20Nishida%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Paulo%20Freire%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Anton%20Wilhelm%20Amo%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Hatata%20Zera%20Yacob%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Jos%C3%A9%20Carlos%20Mari%C3%A1tegui%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Sant%27Andrea%20in%20Percussina%20Machiavelli%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=South%20Africa%201994%20election%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime
+https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Wang%20Yangming%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime

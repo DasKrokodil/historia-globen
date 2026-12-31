@@ -1,0 +1,137 @@
+{
+ "schema": "historia-globen/inkommande@1",
+ "filer": [
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/5/55/Simone_De_Beauvoir_%28cropped%29.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "beauvoir-det-andra-konet-1949.jpg",
+   "bytes": 69598,
+   "sha256": "2baa311584b58d24b13fc4853890ec0867b8e334803422080a226869bbc76758",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Simone_De_Beauvoir_%28cropped%29.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/b/b6/University_of_Nairobi_Tower.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "oruka-kenyas-visa-1970-talet.jpg",
+   "bytes": 1128998,
+   "sha256": "8aff69fc9f9acc9e2a9b735dabd2fcf1979c724108a1e724e8f9b5262875746b",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/University_of_Nairobi_Tower.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/2/2a/An_Upanishad_embedded_in_Sama_Veda%2C_Sanskrit_manuscript_in_Thrissur_Hindu_monastery%2C_Malayalam_script_-_1.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "upanishaderna-vaxer-fram.jpg",
+   "bytes": 1602482,
+   "sha256": "69cb6863df3cc82a69ede190ea2082b94e166eb2680ea9f485dfdf735d527710",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/An_Upanishad_embedded_in_Sama_Veda%2C_Sanskrit_manuscript_in_Thrissur_Hindu_monastery%2C_Malayalam_script_-_1.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://upload.wikimedia.org/wikipedia/commons/8/80/Swami_Vivekananda_1893_Scanned_Image.jpg",
+   "id": null,
+   "status": "ok",
+   "fil": "vivekananda-i-chicago-1893.jpg",
+   "bytes": 431581,
+   "sha256": "82e6fb39f7930582b954032b0f3f62b722c40e1d666c909cac6c2ad2da917416",
+   "hamtad_som": "adress",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Swami_Vivekananda_1893_Scanned_Image.jpg",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Hannah%20Arendt%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ok",
+   "fil": "sok-arendt.json",
+   "bytes": 34344,
+   "sha256": "238895280ff4437b69bf3b81b57b5b24b7d3af301d384b6f06d6b98c631d6f3a",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Hannah%20Arendt%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Confessiones%20Augustinus%20manuscript%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ok",
+   "fil": "sok-augustinus.json",
+   "bytes": 46902,
+   "sha256": "9109dae509a928bb94f5c81f2d1d9b2eaae46b2c2f8be7fddf2e03f1fd7a190d",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Confessiones%20Augustinus%20manuscript%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Guodian%20Laozi%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ok",
+   "fil": "sok-laozi.json",
+   "bytes": 2199,
+   "sha256": "892b55658af68612da3bb78ead0b76d1d667724708983a122eb16966e424f661",
+   "hamtad_som": "adress",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Guodian%20Laozi%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "datum": "2026-12-31"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Contrat%20social%201762%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Kitaro%20Nishida%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Paulo%20Freire%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Anton%20Wilhelm%20Amo%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Hatata%20Zera%20Yacob%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Jos%C3%A9%20Carlos%20Mari%C3%A1tegui%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Sant%27Andrea%20in%20Percussina%20Machiavelli%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=South%20Africa%201994%20election%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  },
+  {
+   "ref": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=Wang%20Yangming%20filetype%3Abitmap&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url%7Csize%7Cextmetadata%7Cmime",
+   "id": null,
+   "status": "ej hämtad",
+   "skal": "adress: svaret är inget giltigt JSON-svar (börjar med b'{\"error\":{\"code\":\"cirrussearch-too-busy-')"
+  }
+ ],
+ "stoppad": null
+}
