@@ -7698,9 +7698,9 @@ dialog.bildvisare > img { display: block; width: 100%; max-height: 72dvh; object
   .tema-lamna { display: block; margin: 8px auto 0; min-height: 44px; min-width: 44px; padding: 0 12px; color: var(--card-dim, var(--parchment-dim)); }
   #detail.theme-start :is(.tema-spela-rad, .tema-status, .tema-lamna) { display: none; }
   .app.tema-yta :is(#detail .theme-scope-actions) .chip-btn { min-height: 44px; }
-  /* Upprepade .app: högre än nya sidans regler (body.prova-amnen #app.focusing … #detail), som räknar med att fältet står kvar */
+  /* Högst halva höjden, så att klotet syns (#398, #3652). Upprepade .app: högre än nya sidans regler (body.prova-amnen #app.focusing … #detail), som räknar med att fältet står kvar */
   body #app.app.app.app.app.tema-yta #detail.detail-card.detail-selection { bottom: calc(var(--timebar-top, 96px) + 8px); }
-  body #app.app.app.app.app.tema-yta #detail.detail-card.detail-selection:not([data-sheet="closed"]):not([data-sheet="full"]):not(.sheet-dragging) { max-height: min(60dvh, calc(100dvh - var(--timebar-top, 96px) - 8px - 90px)); }
+  body #app.app.app.app.app.tema-yta #detail.detail-card.detail-selection:not([data-sheet="closed"]):not([data-sheet="full"]):not(.sheet-dragging) { max-height: min(calc(50dvh - 18px), calc(100dvh - var(--timebar-top, 96px) - 8px - 90px)); }
   /* Ihopfällt ark: rubriken och Spela står kvar, så att Spela nås också när fältet är dolt */
   #detail[data-sheet="closed"]:not(.sheet-dragging) > .story:has(> .tema-spela-rad) { display: block; }
   #detail[data-sheet="closed"]:not(.sheet-dragging) > .story:has(> .tema-spela-rad) > :not(.tema-spela-rad) { display: none; }
