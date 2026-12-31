@@ -1,0 +1,531 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "namarrkon-narransjon-och-budj-bim",
+  "group": "tid",
+  "title": {
+    "sv": "Namarrkon, Narransjön och Budj Bim",
+    "en": "Namarrkon, Narran Lake and Budj Bim",
+    "de": "Namarrkon, der Narran-See und Budj Bim",
+    "es": "Namarrkon, el lago Narran y Budj Bim",
+    "fr": "Namarrkon, le lac Narran et Budj Bim"
+  },
+  "summary": {
+    "sv": "Följ berättelser som några av Australiens ursprungsfolk själva har delat öppet, om blixten, en sjö, en fiskfälla och en vulkan. En berättelse återges inte, för att folket ber om det.",
+    "en": "Follow stories that some of Australia’s First Peoples have themselves shared openly, about lightning, a lake, a fish trap and a volcano. One story is not retold, because its people ask for that.",
+    "de": "Folgen Sie Erzählungen, die einige der ersten Völker Australiens selbst öffentlich geteilt haben: über den Blitz, einen See, eine Fischfalle und einen Vulkan. Eine Erzählung wird nicht wiedergegeben, weil ihr Volk darum bittet.",
+    "es": "Siga relatos que algunos de los primeros pueblos de Australia han compartido abiertamente, sobre el rayo, un lago, una trampa para peces y un volcán. Un relato no se cuenta, porque su pueblo así lo pide.",
+    "fr": "Suivez des récits que certains des premiers peuples d’Australie ont eux-mêmes partagés ouvertement, sur la foudre, un lac, un piège à poissons et un volcan. Un récit n’est pas raconté, parce que son peuple le demande."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Aṉangu ber besökare att inte återberätta deras Tjukurpa, och det som är hemligt och heligt stannar hos de äldre.",
+        "en": "The Aṉangu ask visitors not to retell their Tjukurpa, and what is secret and sacred stays with the senior Aṉangu.",
+        "de": "Die Aṉangu bitten Besucher, ihr Tjukurpa nicht nachzuerzählen, und was geheim und heilig ist, bleibt bei den Ältesten.",
+        "es": "Los aṉangu piden a los visitantes que no vuelvan a contar su Tjukurpa, y lo secreto y sagrado queda en manos de los mayores.",
+        "fr": "Les Aṉangu demandent aux visiteurs de ne pas raconter leur Tjukurpa à leur tour, et ce qui est secret et sacré reste auprès des anciens."
+      },
+      "sources": [
+        "uluru-gov-au-stories",
+        "parksaustralia-tjukurpa"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Berättelserna hör till platser som används i dag: Dharriwaa är en mötesplats, och i Brewarrina fångas fisk när floden rinner.",
+        "en": "The stories belong to places in use today: Dharriwaa is a meeting place, and at Brewarrina fish are caught when the river runs.",
+        "de": "Die Erzählungen gehören zu Orten, die heute genutzt werden: Dharriwaa ist ein Treffpunkt, und in Brewarrina werden Fische gefangen, wenn der Fluss Wasser führt.",
+        "es": "Los relatos pertenecen a lugares que hoy se usan: Dharriwaa es un lugar de encuentro, y en Brewarrina se pesca cuando el río lleva agua.",
+        "fr": "Les récits sont liés à des lieux utilisés aujourd’hui : Dharriwaa est un lieu de rencontre, et à Brewarrina on pêche quand la rivière coule."
+      },
+      "sources": [
+        "nsw-climate-dharriwaa",
+        "brewarrina-gov-au-first-nations"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Är Drömtiden ett bra ord? En del forskare ser det som en felöversättning, och vissa folk tycker att det låter som något overkligt.",
+        "en": "Is Dreamtime a good word? Some scholars see it as a mistranslation, and some peoples feel that “Dreaming” sounds like something unreal.",
+        "de": "Ist Traumzeit ein gutes Wort? Manche Forscher halten es für eine Fehlübersetzung, und für einige Völker klingt es nach etwas Unwirklichem.",
+        "es": "¿Es Tiempo del Sueño una buena expresión? Algunos estudiosos la ven como una mala traducción, y a algunos pueblos les suena a algo irreal.",
+        "fr": "Temps du rêve est-il un bon terme ? Certains chercheurs y voient une erreur de traduction, et pour certains peuples il évoque quelque chose d’irréel."
+      },
+      "sources": [
+        "wp-the-dreaming"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Hur gammal berättelsen om Budj Bim är, och när fiskfällorna i Brewarrina byggdes, vet vi inte säkert.",
+        "en": "How old the story of Budj Bim is, and when the fish traps at Brewarrina were built, we do not know for certain.",
+        "de": "Wie alt die Erzählung von Budj Bim ist und wann die Fischfallen in Brewarrina gebaut wurden, wissen wir nicht sicher.",
+        "es": "No sabemos con certeza qué antigüedad tiene el relato de Budj Bim ni cuándo se construyeron las trampas para peces de Brewarrina.",
+        "fr": "Nous ne savons pas avec certitude quel âge a le récit de Budj Bim, ni quand furent bâtis les pièges à poissons de Brewarrina."
+      },
+      "sources": [
+        "kavanagh-2026-budj-bim",
+        "wp-brewarrina-fish-traps"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "ordet-dromtiden",
+      "at": 1896,
+      "camera": {
+        "lat": -23.7,
+        "lon": 133.87,
+        "zoom": 1.8
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Många folk och ett omstritt ord, 1896",
+        "en": "Many peoples and a disputed word, 1896",
+        "de": "Viele Völker und ein umstrittenes Wort, 1896",
+        "es": "Muchos pueblos y una palabra discutida, 1896",
+        "fr": "De nombreux peuples et un mot contesté, 1896"
+      },
+      "text": {
+        "sv": "Australiens ursprungsfolk har haft mer än 250 språk och många egna berättelser. År 1896 skrev Francis Gillen om arrerntefolkets tro och använde det engelska ord som på svenska blev Drömtiden. En del forskare menar att det är en felöversättning. Vissa folk ogillar ordet, för det låter som något overkligt. Turen använder därför folkens egna namn. En del kunskap är bara för vissa och är inte med. Åren är texternas och platsernas, inte berättelsernas. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "Australia’s First Peoples have had more than 250 languages and many stories of their own. In 1896 Francis Gillen wrote about the beliefs of the Arrernte and used the English word Dreamtime. Some scholars argue that it is a mistranslation. Some peoples dislike the word “Dreaming”, because it sounds like something unreal. The tour therefore uses the peoples’ own names. Some knowledge is only for certain people and is not included. The years are those of the texts and places, not of the stories. There is a short summary under Layers: turn on Mythology and open the list.",
+        "de": "Die ersten Völker Australiens hatten mehr als 250 Sprachen und viele eigene Erzählungen. 1896 schrieb Francis Gillen über den Glauben der Arrernte und benutzte das englische Wort, das auf Deutsch zur Traumzeit wurde. Manche Forscher halten es für eine Fehlübersetzung. Einige Völker lehnen das Wort ab, weil es nach etwas Unwirklichem klingt. Die Tour verwendet deshalb die eigenen Namen der Völker. Manches Wissen ist nur für bestimmte Menschen und fehlt hier. Die Jahre sind die der Texte und Orte, nicht die der Erzählungen. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "Los primeros pueblos de Australia han tenido más de 250 lenguas y muchos relatos propios. En 1896, Francis Gillen escribió sobre las creencias de los arrernte y usó la palabra inglesa que en español pasó a ser Tiempo del Sueño. Algunos estudiosos creen que es una mala traducción. A algunos pueblos no les gusta la palabra, porque suena a algo irreal. Por eso el recorrido usa los nombres propios de los pueblos. Hay saberes reservados a ciertas personas, que no se incluyen. Los años son los de los textos y los lugares, no los de los relatos. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "Les premiers peuples d’Australie ont eu plus de 250 langues et de nombreux récits à eux. En 1896, Francis Gillen écrivit sur les croyances des Arrernte et employa le mot anglais devenu en français Temps du rêve. Certains chercheurs y voient une erreur de traduction. Certains peuples n’aiment pas ce mot, qui évoque quelque chose d’irréel. La visite emploie donc les noms propres à chaque peuple. Certains savoirs sont réservés à certaines personnes et ne figurent pas ici. Les années sont celles des textes et des lieux, non celles des récits. Un bref résumé se trouve dans Couches : activez Mythologie et ouvrez la liste."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Mparntwe (Alice Springs)",
+          "en": "Mparntwe (Alice Springs)",
+          "de": "Mparntwe (Alice Springs)",
+          "es": "Mparntwe (Alice Springs)",
+          "fr": "Mparntwe (Alice Springs)"
+        },
+        "lat": -23.7,
+        "lon": 133.87,
+        "approx": true
+      },
+      "sources": [
+        "wp-the-dreaming",
+        "wp-australian-aboriginal-languages",
+        "wp-alice-springs"
+      ]
+    },
+    {
+      "id": "tjukurpa",
+      "at": 1985,
+      "camera": {
+        "lat": -25.3508,
+        "lon": 131.0664,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Aṉangu vid Uluṟu",
+        "en": "The Aṉangu at Uluṟu",
+        "de": "Die Aṉangu am Uluṟu",
+        "es": "Los aṉangu en Uluṟu",
+        "fr": "Les Aṉangu à Uluṟu"
+      },
+      "title": {
+        "sv": "En berättelse som inte återges här, 1985",
+        "en": "A story that is not retold here, 1985",
+        "de": "Eine Erzählung, die hier nicht wiedergegeben wird, 1985",
+        "es": "Un relato que aquí no se cuenta, 1985",
+        "fr": "Un récit qui n’est pas raconté ici, 1985"
+      },
+      "text": {
+        "sv": "Vid Uluṟu vilar livet på Tjukurpa: aṉangus lag och kunskap, och berättelserna om hur förfädersväsen skapade världen. Spåren efter dem syns i landskapet. Aṉangu berättar en del av detta på nationalparkens webbplats, men där står också en bön: återberätta inte berättelserna. Därför gör turen inte det. Det som är hemligt och heligt stannar hos de äldre. År 1985 fick aṉangu tillbaka äganderätten till Uluṟu och Kata Tjuṯa. De hyr ut marken som nationalpark och förvaltar den tillsammans med staten.",
+        "en": "At Uluṟu life rests on Tjukurpa: the law and knowledge of the Aṉangu, and the stories of how ancestral beings created the world. Their traces can be seen in the landscape. The Aṉangu share some of this on the national park’s website, but there is also a request there: do not retell the stories. So the tour does not. What is secret and sacred stays with the senior Aṉangu. In 1985 the Aṉangu regained ownership of Uluṟu and Kata Tjuṯa. They lease the land as a national park and manage it together with the state.",
+        "de": "Am Uluṟu ruht das Leben auf Tjukurpa: dem Gesetz und Wissen der Aṉangu und den Erzählungen davon, wie Ahnenwesen die Welt erschufen. Ihre Spuren sind in der Landschaft zu sehen. Die Aṉangu erzählen einen Teil davon auf der Website des Nationalparks, doch dort steht auch eine Bitte: die Erzählungen nicht nachzuerzählen. Deshalb tut es die Tour nicht. Was geheim und heilig ist, bleibt bei den Ältesten. 1985 erhielten die Aṉangu das Eigentum an Uluṟu und Kata Tjuṯa zurück. Sie verpachten das Land als Nationalpark und verwalten es gemeinsam mit dem Staat.",
+        "es": "En Uluṟu la vida descansa en el Tjukurpa: la ley y el saber de los aṉangu, y los relatos de cómo unos seres ancestrales crearon el mundo. Sus huellas se ven en el paisaje. Los aṉangu comparten una parte en el sitio web del parque nacional, pero allí hay también una petición: no volver a contar los relatos. Por eso el recorrido no lo hace. Lo secreto y sagrado queda en manos de los mayores. En 1985 los aṉangu recuperaron la propiedad de Uluṟu y Kata Tjuṯa. Arriendan la tierra como parque nacional y la gestionan junto con el Estado.",
+        "fr": "À Uluṟu, la vie repose sur le Tjukurpa : la loi et le savoir des Aṉangu, et les récits de la création du monde par des êtres ancestraux. Leurs traces se voient dans le paysage. Les Aṉangu en partagent une partie sur le site du parc national, mais on y lit aussi une demande : ne pas raconter ces récits à son tour. La visite ne le fait donc pas. Ce qui est secret et sacré reste auprès des anciens. En 1985, les Aṉangu ont retrouvé la propriété d’Uluṟu et de Kata Tjuṯa. Ils louent les terres comme parc national et les gèrent avec l’État."
+      },
+      "question": {
+        "sv": "Vem bör få bestämma om en berättelse får återges?",
+        "en": "Who should decide whether a story may be retold?",
+        "de": "Wer sollte entscheiden, ob eine Erzählung weitergegeben werden darf?",
+        "es": "¿Quién debería decidir si un relato puede volver a contarse?",
+        "fr": "Qui devrait décider si un récit peut être raconté à nouveau ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "uluru-aterlamnas-1985",
+      "sources": [
+        "parksaustralia-tjukurpa",
+        "uluru-gov-au-stories",
+        "indigenous-gov-au-handback-acknowledging",
+        "uluru-gov-au-history"
+      ]
+    },
+    {
+      "id": "namarrkon",
+      "at": 1964,
+      "camera": {
+        "lat": -12.86167,
+        "lon": 132.8125,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Kakadu",
+        "en": "Kakadu",
+        "de": "Kakadu",
+        "es": "Kakadu",
+        "fr": "Kakadu"
+      },
+      "title": {
+        "sv": "Namarrkon och blixten, 1964",
+        "en": "Namarrkon and the lightning, 1964",
+        "de": "Namarrkon und der Blitz, 1964",
+        "es": "Namarrkon y el rayo, 1964",
+        "fr": "Namarrkon et la foudre, 1964"
+      },
+      "text": {
+        "sv": "I Kakadu, bininj- och mungguyfolkens land, är Namarrkon en av skaparförfäderna. Han gör åskvädren varje tropisk sommar. På en klippmålning i Burrungkuy går blixten som ett band från fot till fot över händer och huvud, och med yxor på huvudet, armbågarna och fötterna klyver han molnen. På sin sista resa tog han ut ett öga och satte det högt på en klippa, där det väntar på stormarna. Så berättas det öppet på nationalparkens webbplats. Den kända målningen av honom gjordes enligt Wikipedia under regntiden 1963–64. Namnet skrivs också Namarrgon.",
+        "en": "In Kakadu, the land of the Bininj and Mungguy, Namarrkon is one of the creation ancestors. He makes the thunderstorms every tropical summer. In a rock painting at Burrungkuy the lightning runs as a band from foot to foot by way of his hands and head, and with axes on his head, elbows and feet he splits the clouds. On his last journey he took out an eye and set it high on a cliff, where it waits for the storms. This is told openly on the national park’s website. According to Wikipedia, the well-known painting of him was made in the wet season of 1963–64. The name is also spelled Namarrgon.",
+        "de": "In Kakadu, dem Land der Bininj und Mungguy, ist Namarrkon einer der Schöpferahnen. Er macht jeden tropischen Sommer die Gewitter. Auf einer Felsmalerei in Burrungkuy läuft der Blitz als Band von Fuß zu Fuß über Hände und Kopf, und mit Äxten an Kopf, Ellbogen und Füßen spaltet er die Wolken. Auf seiner letzten Reise nahm er ein Auge heraus und setzte es hoch an eine Felswand, wo es auf die Stürme wartet. So wird es auf der Website des Nationalparks offen erzählt. Das bekannte Bild von ihm entstand laut Wikipedia in der Regenzeit 1963–64. Der Name wird auch Namarrgon geschrieben.",
+        "es": "En Kakadu, tierra de los bininj y los mungguy, Namarrkon es uno de los antepasados creadores. Él hace las tormentas de cada verano tropical. En una pintura rupestre de Burrungkuy, el rayo corre como una banda de pie a pie pasando por las manos y la cabeza, y con hachas en la cabeza, los codos y los pies parte las nubes. En su último viaje se sacó un ojo y lo puso en lo alto de un acantilado, donde espera las tormentas. Así se cuenta abiertamente en el sitio web del parque nacional. Según Wikipedia, la conocida pintura se hizo en la estación de lluvias de 1963–64. El nombre se escribe también Namarrgon.",
+        "fr": "À Kakadu, pays des Bininj et des Mungguy, Namarrkon est l’un des ancêtres créateurs. C’est lui qui fait les orages de chaque été tropical. Sur une peinture rupestre de Burrungkuy, la foudre court comme une bande d’un pied à l’autre en passant par les mains et la tête, et avec des haches sur la tête, les coudes et les pieds, il fend les nuages. Lors de son dernier voyage, il ôta un de ses yeux et le plaça en haut d’une falaise, où il attend les orages. C’est ce que raconte ouvertement le site du parc national. Selon Wikipédia, la célèbre peinture date de la saison des pluies 1963–64. Le nom s’écrit aussi Namarrgon."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Burrungkuy",
+          "en": "Burrungkuy",
+          "de": "Burrungkuy",
+          "es": "Burrungkuy",
+          "fr": "Burrungkuy"
+        },
+        "lat": -12.86167,
+        "lon": 132.8125
+      },
+      "sources": [
+        "kakadu-gov-au-stories",
+        "kakadu-gov-au-culture",
+        "kakadu-gov-au-burrungkuy",
+        "wp-burrungkuy"
+      ]
+    },
+    {
+      "id": "grashopporna",
+      "at": 1981,
+      "camera": {
+        "lat": -13.1,
+        "lon": 132.6,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Kakadu",
+        "en": "Kakadu",
+        "de": "Kakadu",
+        "es": "Kakadu",
+        "fr": "Kakadu"
+      },
+      "title": {
+        "sv": "Gräshopporna och Regnbågsormen",
+        "en": "The grasshoppers and the Rainbow Serpent",
+        "de": "Die Heuschrecken und die Regenbogenschlange",
+        "es": "Los saltamontes y la Serpiente Arcoíris",
+        "fr": "Les sauterelles et le Serpent arc-en-ciel"
+      },
+      "text": {
+        "sv": "I oktober kommer färgstarka gräshoppor fram i Kakadu. På kundjeyhmi heter de alyurr, och de är Namarrkons barn. De ropar på sin far, och han svarar med åska och blixtar. Så hör berättelsen ihop med årstiden. En annan skaparförfader är Regnbågsormen, som gjorde vattenhål och passager i klipporna. På kundjeyhmi heter hon Almudj, på jawoyn Bolung. Enligt parkens sida vilar hon här än i dag och ska inte störas. Galleriet i Ubirr som bär hennes namn är av tradition bara för kvinnor, så dit går inte turen. Kakadu blev världsarv 1981.",
+        "en": "In October brightly coloured grasshoppers appear in Kakadu. In Kundjeyhmi they are called alyurr, and they are Namarrkon’s children. They call to their father, and he answers with thunder and lightning. In this way the story belongs with the season. Another creation ancestor is the Rainbow Serpent, who made waterholes and passages in the rock. In Kundjeyhmi she is called Almudj, in Jawoyn Bolung. According to the park’s website she is still resting here today and should not be disturbed. The gallery at Ubirr that bears her name is traditionally for women only, so the tour does not go there. Kakadu became a World Heritage Site in 1981.",
+        "de": "Im Oktober erscheinen in Kakadu leuchtend bunte Heuschrecken. Auf Kundjeyhmi heißen sie Alyurr, und sie sind Namarrkons Kinder. Sie rufen nach ihrem Vater, und er antwortet mit Donner und Blitz. So gehört die Erzählung zur Jahreszeit. Eine andere Schöpferahnin ist die Regenbogenschlange, die Wasserlöcher und Durchgänge im Fels schuf. Auf Kundjeyhmi heißt sie Almudj, auf Jawoyn Bolung. Laut der Website des Parks ruht sie bis heute hier und soll nicht gestört werden. Die Galerie in Ubirr, die ihren Namen trägt, ist traditionell nur für Frauen, deshalb führt die Tour nicht dorthin. Kakadu wurde 1981 Welterbe.",
+        "es": "En octubre aparecen en Kakadu unos saltamontes de vivos colores. En kundjeyhmi se llaman alyurr, y son los hijos de Namarrkon. Llaman a su padre, y él responde con truenos y rayos. Así el relato va unido a la estación. Otra antepasada creadora es la Serpiente Arcoíris, que hizo pozas y pasos en la roca. En kundjeyhmi se llama Almudj, en jawoyn Bolung. Según el sitio del parque, aún descansa aquí y no hay que molestarla. La galería de Ubirr que lleva su nombre es por tradición solo para mujeres, así que el recorrido no va allí. Kakadu es Patrimonio Mundial desde 1981.",
+        "fr": "En octobre, des sauterelles aux couleurs vives apparaissent à Kakadu. En kundjeyhmi, on les appelle alyurr, et ce sont les enfants de Namarrkon. Elles appellent leur père, et il répond par le tonnerre et la foudre. Le récit est ainsi lié à la saison. Une autre ancêtre créatrice est le Serpent arc-en-ciel, qui fit des points d’eau et des passages dans la roche. En kundjeyhmi, elle s’appelle Almudj, en jawoyn Bolung. Selon le site du parc, elle repose encore ici et ne doit pas être dérangée. La galerie d’Ubirr qui porte son nom est par tradition réservée aux femmes, la visite n’y va donc pas. Kakadu est au patrimoine mondial depuis 1981."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Kakadu",
+          "en": "Kakadu",
+          "de": "Kakadu",
+          "es": "Kakadu",
+          "fr": "Kakadu"
+        },
+        "lat": -13.1,
+        "lon": 132.6,
+        "approx": true
+      },
+      "sources": [
+        "kakadu-gov-au-stories",
+        "kakadu-gov-au-grasshopper",
+        "wp-ubirr",
+        "wp-kakadu-national-park"
+      ]
+    },
+    {
+      "id": "narransjon",
+      "at": 1896,
+      "camera": {
+        "lat": -29.795,
+        "lon": 147.38944,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Floderna i New South Wales",
+        "en": "The rivers of New South Wales",
+        "de": "Die Flüsse von New South Wales",
+        "es": "Los ríos de Nueva Gales del Sur",
+        "fr": "Les rivières de Nouvelle-Galles du Sud"
+      },
+      "title": {
+        "sv": "Så kom Narransjön till, 1896",
+        "en": "How Narran Lake came to be, 1896",
+        "de": "Wie der Narran-See entstand, 1896",
+        "es": "Cómo nació el lago Narran, 1896",
+        "fr": "Comment naquit le lac Narran, 1896"
+      },
+      "text": {
+        "sv": "Skaparen Baayami letade honung medan hans två hustrur badade i en källa. Två vattenodjur, kurreah, slukade dem och tog med sig vattnet under jorden till Narranfloden. Baayami sprang i förväg och dödade odjuren. När de slog med svansarna blev det en stor grop, och dit rinner Narran när floden svämmar över. Hustrurna vaknade till liv, och svanar och pelikaner kom till sjön. Så står det i en bok från 1896. K. Langloh Parker, som bodde på en stor boskapsgård vid floden, tackar i förordet dem som berättade. Hennes ord om dem är kolonialtidens.",
+        "en": "The creator Baayami was looking for honey while his two wives bathed in a spring. Two water monsters, kurreahs, swallowed them and took the water with them underground to the Narran River. Baayami ran ahead and killed the monsters. As they lashed their tails a great hollow formed, and the Narran runs into it when the river floods. The wives came back to life, and swans and pelicans came to the lake. So says a book from 1896. K. Langloh Parker, who lived on a large station by the river, thanks those who told her the stories in the preface. Her words about them are those of colonial times.",
+        "de": "Der Schöpfer Baayami suchte Honig, während seine zwei Frauen in einer Quelle badeten. Zwei Wasserungeheuer, Kurreahs, verschlangen sie und nahmen das Wasser unter der Erde mit zum Narran-Fluss. Baayami lief voraus und tötete die Ungeheuer. Als sie mit den Schwänzen schlugen, entstand eine große Mulde, und dorthin fließt der Narran bei Hochwasser. Die Frauen erwachten zum Leben, und Schwäne und Pelikane kamen an den See. So steht es in einem Buch von 1896. K. Langloh Parker, die auf einer großen Viehfarm am Fluss lebte, dankt im Vorwort denen, die ihr erzählten. Ihre Worte über sie sind die der Kolonialzeit.",
+        "es": "El creador Baayami buscaba miel mientras sus dos esposas se bañaban en un manantial. Dos monstruos del agua, los kurreah, las devoraron y se llevaron el agua bajo tierra hasta el río Narran. Baayami se adelantó y mató a los monstruos. Al golpear con sus colas se formó una gran hondonada, y allí va el Narran cuando se desborda. Las esposas volvieron a la vida, y llegaron cisnes y pelícanos al lago. Así lo cuenta un libro de 1896. K. Langloh Parker, que vivía en una gran hacienda ganadera junto al río, da las gracias en el prólogo a quienes se lo contaron. Sus palabras sobre ellos son las de la época colonial.",
+        "fr": "Le créateur Baayami cherchait du miel pendant que ses deux épouses se baignaient dans une source. Deux monstres des eaux, les kurreah, les avalèrent et emportèrent l’eau sous terre jusqu’à la rivière Narran. Baayami prit de l’avance et tua les monstres. En battant de la queue, ils creusèrent une grande cuvette, où la Narran s’écoule en temps de crue. Les épouses revinrent à la vie, et cygnes et pélicans vinrent au lac. C’est ce que dit un livre de 1896. K. Langloh Parker, qui vivait dans un grand domaine d’élevage au bord de la rivière, remercie dans la préface ceux qui lui ont raconté. Ses mots à leur sujet sont ceux de l’époque coloniale."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Narransjön",
+          "en": "Narran Lake",
+          "de": "Narran-See",
+          "es": "Lago Narran",
+          "fr": "Lac Narran"
+        },
+        "lat": -29.795,
+        "lon": 147.38944,
+        "approx": true
+      },
+      "sources": [
+        "gutenberg-3833-australian-legendary-tales",
+        "wp-narran-wetlands",
+        "wp-k-langloh-parker",
+        "wp-baiame"
+      ]
+    },
+    {
+      "id": "ngunnhu",
+      "at": 2005,
+      "camera": {
+        "lat": -29.958,
+        "lon": 146.8534,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Floderna i New South Wales",
+        "en": "The rivers of New South Wales",
+        "de": "Die Flüsse von New South Wales",
+        "es": "Los ríos de Nueva Gales del Sur",
+        "fr": "Les rivières de Nouvelle-Galles du Sud"
+      },
+      "title": {
+        "sv": "Nätet som blev fiskfällor: Ngunnhu, 2005",
+        "en": "The net that became fish traps: Ngunnhu, 2005",
+        "de": "Das Netz, das zu Fischfallen wurde: Ngunnhu, 2005",
+        "es": "La red que se volvió trampa para peces: Ngunnhu, 2005",
+        "fr": "Le filet devenu piège à poissons : Ngunnhu, 2005"
+      },
+      "text": {
+        "sv": "I Barwonfloden i Brewarrina ligger stenmurar som fångar fisk på väg uppströms, längs ungefär en halv kilometer. Baiame, samme skapare som i förra steget, kastade sitt nät över floden, och med sina två söner byggde han fällorna efter nätet. Så berättar folken i trakten. Ngembafolket vårdar platsen, men Baiame sade att den skulle delas med andra. Åldern är omstridd: kommunen skriver över 40 000 år, medan Wikipedia säger att den är svår att fastställa. Än i dag fångas fisk här när floden rinner. År 2005 blev fällorna nationellt kulturarv (på samma Wikipediasida står också 2006).",
+        "en": "In the Barwon River at Brewarrina, stone walls that catch fish swimming upstream stretch for about half a kilometre. Baiame, the same creator as in the previous step, threw his net over the river, and with his two sons he built the traps to its shape. So the peoples of the area tell. The Ngemba people care for the place, but Baiame said it should be shared with others. The age is disputed: the council writes over 40,000 years, while Wikipedia says it is hard to determine. Fish are still caught here today when the river runs. In 2005 the traps were added to the National Heritage List (the same Wikipedia page also says 2006).",
+        "de": "Im Barwon-Fluss in Brewarrina liegen auf etwa einem halben Kilometer Steinmauern, die flussaufwärts ziehende Fische fangen. Baiame, derselbe Schöpfer wie im vorigen Schritt, warf sein Netz über den Fluss, und mit seinen zwei Söhnen baute er die Fallen nach dessen Form. So erzählen es die Völker der Gegend. Die Ngemba hüten den Ort, doch Baiame sagte, er solle mit anderen geteilt werden. Das Alter ist umstritten: Die Gemeinde schreibt über 40.000 Jahre, während Wikipedia es für schwer bestimmbar hält. Noch heute werden hier Fische gefangen, wenn der Fluss Wasser führt. 2005 wurden die Fallen nationales Kulturerbe (dieselbe Wikipedia-Seite nennt auch 2006).",
+        "es": "En el río Barwon, en Brewarrina, hay a lo largo de medio kilómetro aproximadamente muros de piedra que atrapan los peces que nadan río arriba. Baiame, el mismo creador del paso anterior, lanzó su red sobre el río y con sus dos hijos construyó las trampas según su forma. Así lo cuentan los pueblos de la zona. Los ngemba cuidan el lugar, pero Baiame dijo que debía compartirse con otros. La antigüedad se discute: el municipio escribe más de 40 000 años, mientras que Wikipedia dice que es difícil de determinar. Aún hoy se pesca aquí cuando el río lleva agua. En 2005 las trampas pasaron a ser patrimonio nacional (la misma página de Wikipedia dice también 2006).",
+        "fr": "Dans la rivière Barwon, à Brewarrina, des murets de pierre prennent, sur environ un demi-kilomètre, les poissons qui remontent le courant. Baiame, le même créateur qu’à l’étape précédente, jeta son filet sur la rivière et, avec ses deux fils, bâtit les pièges selon sa forme. C’est ce que racontent les peuples de la région. Les Ngemba veillent sur le lieu, mais Baiame dit qu’il fallait le partager avec d’autres. L’âge est contesté : la commune écrit plus de 40 000 ans, tandis que Wikipédia le dit difficile à établir. Aujourd’hui encore, on y pêche quand la rivière coule. En 2005, les pièges furent inscrits au patrimoine national (la même page de Wikipédia dit aussi 2006)."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Baiame’s Ngunnhu",
+          "en": "Baiame’s Ngunnhu",
+          "de": "Baiame’s Ngunnhu",
+          "es": "Baiame’s Ngunnhu",
+          "fr": "Baiame’s Ngunnhu"
+        },
+        "lat": -29.958,
+        "lon": 146.8534
+      },
+      "sources": [
+        "brewarrina-gov-au-first-nations",
+        "nsw-gov-au-baiames-ngunnhu",
+        "wp-brewarrina-fish-traps",
+        "wp-baiame"
+      ]
+    },
+    {
+      "id": "budj-bim",
+      "at": 2019,
+      "camera": {
+        "lat": -38.06278,
+        "lon": 141.92556,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Gunditjmaras land",
+        "en": "Gunditjmara Country",
+        "de": "Das Land der Gunditjmara",
+        "es": "La tierra de los gunditjmara",
+        "fr": "Le pays des Gunditjmara"
+      },
+      "title": {
+        "sv": "Budj Bim visar sig, 2019",
+        "en": "Budj Bim reveals himself, 2019",
+        "de": "Budj Bim zeigt sich, 2019",
+        "es": "Budj Bim se revela, 2019",
+        "fr": "Budj Bim se révèle, 2019"
+      },
+      "text": {
+        "sv": "I skapelsens tid levde väsen i gunditjmaras land som ibland var människor, ibland djur och ibland inget av dem. De väckte landet till liv. Ett av dem visade sig när en vulkan fick utbrott: Budj Bim, som betyder Högt huvud. Utbrottet dateras till omkring 36 900 år sedan, plus minus 3 100 år. Att berättelsen minns just det utbrottet är en möjlig tolkning, inte säkert. I landskapet som lavan formade byggde folket kanaler och dammar för ål, för minst 6 600 år sedan. År 2019 blev Budj Bim världsarv, och gunditjmara visar i dag själva besökare runt.",
+        "en": "In the time of creation, beings lived in Gunditjmara Country that were sometimes human, sometimes animal and sometimes neither. They brought the land to life. One of them revealed himself when a volcano erupted: Budj Bim, which means High Head. The eruption is dated to about 36,900 years ago, plus or minus 3,100 years. That the story remembers that very eruption is a possible interpretation, not a certainty. In the landscape shaped by the lava the people built channels and ponds for eels, at least 6,600 years ago. In 2019 Budj Bim became a World Heritage Site, and today the Gunditjmara themselves show visitors around.",
+        "de": "In der Zeit der Schöpfung lebten im Land der Gunditjmara Wesen, die manchmal Mensch, manchmal Tier und manchmal keines von beiden waren. Sie erweckten das Land zum Leben. Eines von ihnen zeigte sich, als ein Vulkan ausbrach: Budj Bim, das heißt Hoher Kopf. Der Ausbruch wird auf etwa 36.900 Jahre vor heute datiert, plus/minus 3.100 Jahre. Dass die Erzählung genau diesen Ausbruch bewahrt, ist eine mögliche Deutung, nicht sicher. In der von der Lava geformten Landschaft baute das Volk vor mindestens 6.600 Jahren Kanäle und Teiche für Aale. 2019 wurde Budj Bim Welterbe, und heute führen die Gunditjmara selbst Besucher.",
+        "es": "En el tiempo de la creación vivían en la tierra de los gunditjmara seres que a veces eran humanos, a veces animales y a veces ninguna de las dos cosas. Ellos dieron vida a la tierra. Uno se reveló cuando un volcán entró en erupción: Budj Bim, que significa Cabeza Alta. La erupción se data hace unos 36 900 años, con un margen de 3 100 años. Que el relato recuerde justo esa erupción es una interpretación posible, no segura. En el paisaje que formó la lava, el pueblo construyó canales y estanques para anguilas hace al menos 6600 años. En 2019 Budj Bim pasó a ser Patrimonio Mundial, y hoy los propios gunditjmara guían a los visitantes.",
+        "fr": "Au temps de la création, des êtres vivaient au pays des Gunditjmara, tantôt humains, tantôt animaux, tantôt ni l’un ni l’autre. Ils donnèrent vie au pays. L’un d’eux se révéla quand un volcan entra en éruption : Budj Bim, ce qui veut dire Haute Tête. L’éruption est datée d’il y a environ 36 900 ans, à 3 100 ans près. Que le récit garde la mémoire de cette éruption est une interprétation possible, pas une certitude. Dans le paysage façonné par la lave, le peuple bâtit des canaux et des bassins à anguilles, il y a au moins 6 600 ans. En 2019, Budj Bim entra au patrimoine mondial, et les Gunditjmara y guident eux-mêmes les visiteurs."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Budj Bim",
+          "en": "Budj Bim",
+          "de": "Budj Bim",
+          "es": "Budj Bim",
+          "fr": "Budj Bim"
+        },
+        "lat": -38.06278,
+        "lon": 141.92556
+      },
+      "sources": [
+        "budjbim-com-au-culture",
+        "wp-budj-bim",
+        "kavanagh-2026-budj-bim",
+        "wp-budj-bim-heritage-areas"
+      ]
+    },
+    {
+      "id": "klattringen-slutar",
+      "at": 2019,
+      "camera": {
+        "lat": -25.345,
+        "lon": 131.03611,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "Living traditions today",
+        "de": "So lebt es heute weiter",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Klättringen på Uluṟu upphör, 2019",
+        "en": "The climbing of Uluṟu ends, 2019",
+        "de": "Das Besteigen des Uluṟu endet, 2019",
+        "es": "Termina la escalada de Uluṟu, 2019",
+        "fr": "Fin de l’ascension d’Uluṟu, 2019"
+      },
+      "text": {
+        "sv": "Uluṟu är heligt för aṉangu, och enligt Tjukurpa fick man i regel inte klättra på berget. I slutet av 1930-talet började besökare ändå göra det. På 1990-talet sattes skyltar upp där aṉangu bad dem att låta bli, och allt färre klättrade. År 2017 röstade parkens styrelse enhälligt för att stänga leden, och den 26 oktober 2019 stängdes den för gott, på dagen 34 år efter att marken lämnades tillbaka. Parken beskriver det som att Tjukurpa och australisk lag arbetar tillsammans.",
+        "en": "Uluṟu is sacred to the Aṉangu, and under Tjukurpa climbing it was not generally permitted. In the late 1930s visitors began to do so anyway. In the 1990s signs were put up on which the Aṉangu asked them not to, and fewer and fewer climbed. In 2017 the park’s board voted unanimously to close the climb, and on 26 October 2019 it closed for good, 34 years to the day after the land was handed back. The park describes it as Tjukurpa and Australian law working together.",
+        "de": "Der Uluṟu ist den Aṉangu heilig, und nach Tjukurpa durfte man ihn in der Regel nicht besteigen. Ende der 1930er-Jahre begannen Besucher es dennoch zu tun. In den 1990er-Jahren wurden Schilder aufgestellt, auf denen die Aṉangu darum baten, es zu lassen, und immer weniger stiegen hinauf. 2017 stimmte der Vorstand des Parks einstimmig für die Schließung, und am 26. Oktober 2019 wurde der Weg für immer geschlossen, auf den Tag 34 Jahre nach der Rückgabe des Landes. Der Park beschreibt dies als Zusammenwirken von Tjukurpa und australischem Recht.",
+        "es": "Uluṟu es sagrado para los aṉangu, y según el Tjukurpa por lo general no se permitía subir. A finales de los años treinta del siglo XX, los visitantes empezaron a hacerlo de todos modos. En los años noventa se pusieron carteles en los que los aṉangu pedían no hacerlo, y cada vez subía menos gente. En 2017 la junta del parque votó por unanimidad cerrar la subida, y el 26 de octubre de 2019 se cerró para siempre, 34 años justos después de la devolución de la tierra. El parque lo describe como el Tjukurpa y la ley australiana trabajando juntos.",
+        "fr": "Uluṟu est sacré pour les Aṉangu et, selon le Tjukurpa, il n’était en général pas permis d’y grimper. À la fin des années 1930, des visiteurs se mirent pourtant à le faire. Dans les années 1990, des panneaux transmirent la demande des Aṉangu de s’abstenir, et les grimpeurs furent de moins en moins nombreux. En 2017, le conseil du parc vota à l’unanimité la fermeture, et le 26 octobre 2019 la voie ferma pour de bon, 34 ans jour pour jour après la restitution des terres. Le parc y voit le Tjukurpa et la loi australienne œuvrer ensemble."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Uluṟu",
+          "en": "Uluṟu",
+          "de": "Uluṟu",
+          "es": "Uluṟu",
+          "fr": "Uluṟu"
+        },
+        "lat": -25.345,
+        "lon": 131.03611
+      },
+      "sources": [
+        "uluru-gov-au-climb-closure",
+        "wp-uluru"
+      ]
+    },
+    {
+      "id": "dharriwaa",
+      "at": 2009,
+      "camera": {
+        "lat": -29.795,
+        "lon": 147.38944,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "Living traditions today",
+        "de": "So lebt es heute weiter",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Dharriwaa: berättelserna förs vidare",
+        "en": "Dharriwaa: the stories are passed on",
+        "de": "Dharriwaa: Die Erzählungen werden weitergegeben",
+        "es": "Dharriwaa: los relatos se transmiten",
+        "fr": "Dharriwaa : les récits se transmettent"
+      },
+      "text": {
+        "sv": "Yuwaalaraay/euahlayi kallar trakten vid Narransjön Dharriwaa. Flera skapelsespår möts här, och platsen är än i dag en mötesplats. Reservatet är stängt för allmänheten för att skydda häckande fåglar, men en dag om året kommer skolor och grannar för att höra berättelser, se dans och gå med på vandringar. Sedan 2009 förvaltas det av folket och delstatens nationalparksmyndighet tillsammans. Torka och hetare somrar förändrar sjöarna, och musslor som förr var vanliga är nu få. Kulturen har överlevt för att de äldre alltid har velat lära andra, säger kommitténs ordförande.",
+        "en": "The Yuwaalaraay/Euahlayi call the area around Narran Lake Dharriwaa. Several Dreaming paths meet here, and the place is still a meeting place today. The reserve is closed to the public to protect nesting birds, but one day a year schools and neighbours come to hear stories, watch dance and join walks. Since 2009 the people and the state’s national parks service have managed it together. Drought and hotter summers are changing the lakes, and mussels that were once plentiful are now few. The culture has survived because the Elders have always been willing to teach others, says the chair of the committee.",
+        "de": "Die Yuwaalaraay/Euahlayi nennen die Gegend um den Narran-See Dharriwaa. Mehrere Schöpfungspfade treffen hier zusammen, und der Ort ist bis heute ein Treffpunkt. Das Schutzgebiet ist zum Schutz brütender Vögel für die Öffentlichkeit geschlossen, doch an einem Tag im Jahr kommen Schulen und Nachbarn, um Erzählungen zu hören, Tänze zu sehen und mitzuwandern. Seit 2009 verwalten es das Volk und die Nationalparkbehörde des Bundesstaats gemeinsam. Dürre und heißere Sommer verändern die Seen, und einst häufige Muscheln sind nun rar. Die Kultur habe überlebt, weil die Ältesten andere immer lehren wollten, sagt der Vorsitzende des Komitees.",
+        "es": "Los yuwaalaraay/euahlayi llaman Dharriwaa a la zona del lago Narran. Aquí se cruzan varias sendas de la creación, y sigue siendo hoy un lugar de encuentro. La reserva está cerrada al público para proteger a las aves que anidan, pero un día al año acuden escuelas y vecinos a escuchar relatos, ver danzas y participar en caminatas. Desde 2009 la gestionan juntos el pueblo y el servicio de parques nacionales del estado. La sequía y los veranos más calurosos cambian los lagos, y los mejillones, antes abundantes, ahora escasean. La cultura ha sobrevivido porque los mayores siempre han querido enseñar a otros, dice el presidente del comité.",
+        "fr": "Les Yuwaalaraay/Euahlayi appellent Dharriwaa la région du lac Narran. Plusieurs chemins de la création s’y croisent, et c’est encore aujourd’hui un lieu de rencontre. La réserve est fermée au public pour protéger les oiseaux qui nichent, mais un jour par an, des écoles et des voisins viennent écouter des récits, voir des danses et suivre des marches. Depuis 2009, le peuple et le service des parcs nationaux de l’État la gèrent ensemble. La sécheresse et des étés plus chauds changent les lacs, et les moules, jadis abondantes, se font rares. La culture a survécu parce que les anciens ont toujours voulu l’enseigner aux autres, dit le président du comité."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Dharriwaa",
+          "en": "Dharriwaa",
+          "de": "Dharriwaa",
+          "es": "Dharriwaa",
+          "fr": "Dharriwaa"
+        },
+        "lat": -29.795,
+        "lon": 147.38944,
+        "approx": true
+      },
+      "sources": [
+        "nsw-nationalparks-narran-joint",
+        "nsw-nationalparks-narran",
+        "nsw-climate-dharriwaa",
+        "wp-narran-wetlands"
+      ]
+    }
+  ]
+}

@@ -1343,6 +1343,20 @@ Koreanska namn skrivs med den sydkoreanska latiniseringen (*Dangun*, *Jumong*, *
 | Dagen då himlen öppnades (Gaecheonjeol) | the day the heavens opened | der Tag, an dem sich der Himmel öffnete | el día en que se abrió el cielo | le jour où le ciel s’ouvrit |
 | schaman | shaman | Schamane | chamán | chamane |
 
+## Aboriginska berättelser (#5537, 2026-12-31)
+
+Skriv alltid folkets namn (*aṉangu*, *bininj*, *gunditjmara*, *yuwaalaraay/euahlayi*), aldrig "aboriginerna tror". Folkens egna ord (*Tjukurpa*) översätts inte. *Drömtiden* används bara när ordet självt förklaras. Tyska: inte *Aborigines* i ny text. Ordet *mytologi* används bara om lagret Mytologi i den här delen.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| ursprungsfolk (i Australien) | First Peoples | die ersten Völker | los primeros pueblos | les premiers peuples |
+| Drömtiden | Dreamtime | Traumzeit | Tiempo del Sueño | Temps du rêve |
+| skaparförfader | creation ancestor | Schöpferahn, Schöpferahnin | antepasado creador, antepasada creadora | ancêtre créateur, ancêtre créatrice |
+| skapelsespår | Dreaming path | Schöpfungspfad | senda de la creación | chemin de la création |
+| Regnbågsormen | the Rainbow Serpent | die Regenbogenschlange | la Serpiente Arcoíris | le Serpent arc-en-ciel |
+| fiskfällor | fish traps | Fischfallen | trampas para peces | pièges à poissons |
+| Narransjön | Narran Lake | der Narran-See | el lago Narran | le lac Narran |
+
 ## Inuitiska berättelser (#5533, 2026-12-31)
 
 Skriv *inuit*, aldrig det äldre ordet, som bara får stå i boktitlar. Skriv *angakkuq, en schaman* första gången. Namnen på havets moder följer den trakt berättelsen kommer från.
