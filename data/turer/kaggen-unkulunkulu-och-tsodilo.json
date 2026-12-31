@@ -1,0 +1,719 @@
+{
+  "schema": "historia-globen/tur@1",
+  "version": 1,
+  "id": "kaggen-unkulunkulu-och-tsodilo",
+  "group": "tid",
+  "title": {
+    "sv": "ǀKaggen, Unkulunkulu och Tsodilo",
+    "en": "ǀKaggen, Unkulunkulu and Tsodilo",
+    "de": "ǀKaggen, Unkulunkulu und Tsodilo",
+    "es": "ǀKaggen, Unkulunkulu y Tsodilo",
+    "fr": "ǀKaggen, Unkulunkulu et Tsodilo"
+  },
+  "summary": {
+    "sv": "Följ berättelser från södra Afrika, från ǀxamfolkets listige ǀKaggen och zulufolkets Unkulunkulu till heliga kullar och språk som lever i dag.",
+    "en": "Follow stories from southern Africa, from the ǀXam trickster ǀKaggen and the Zulu Unkulunkulu to sacred hills and languages that live today.",
+    "de": "Folgen Sie Erzählungen aus dem südlichen Afrika, vom listigen ǀKaggen der ǀXam und Unkulunkulu der Zulu bis zu heiligen Hügeln und Sprachen, die heute leben.",
+    "es": "Siga relatos del sur de África, desde el astuto ǀKaggen de los ǀXam y el Unkulunkulu de los zulúes hasta colinas sagradas y lenguas que viven hoy.",
+    "fr": "Suivez des récits d’Afrique australe, du rusé ǀKaggen des ǀXam et de l’Unkulunkulu des Zoulous aux collines sacrées et aux langues vivantes d’aujourd’hui."
+  },
+  "takeaways": [
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "ǀXamfolkets berättelser finns kvar för att berättare som ǁKabbo och Diǃkwain lät skriva ned dem på sitt eget språk på 1870-talet.",
+        "en": "The stories of the ǀXam survive because tellers such as ǁKabbo and Diǃkwain had them written down in their own language in the 1870s.",
+        "de": "Die Erzählungen der ǀXam sind erhalten, weil Erzähler wie ǁKabbo und Diǃkwain sie in den 1870er-Jahren in ihrer eigenen Sprache aufschreiben ließen.",
+        "es": "Los relatos de los ǀXam se conservan porque narradores como ǁKabbo y Diǃkwain los hicieron escribir en su propia lengua en la década de 1870.",
+        "fr": "Les récits des ǀXam subsistent parce que des conteurs comme ǁKabbo et Diǃkwain les firent mettre par écrit dans leur propre langue dans les années 1870."
+      },
+      "sources": [
+        "ia-bushman-folklore-1911",
+        "wp-specimens-of-bushman-folklore"
+      ]
+    },
+    {
+      "status": "belagt",
+      "text": {
+        "sv": "Kullarna i Tsodilo och Matobo är heliga platser än i dag.",
+        "en": "The hills of Tsodilo and Matobo are still sacred places today.",
+        "de": "Die Hügel von Tsodilo und Matobo sind bis heute heilige Orte.",
+        "es": "Las colinas de Tsodilo y Matobo siguen siendo hoy lugares sagrados.",
+        "fr": "Les collines de Tsodilo et de Matobo sont encore aujourd’hui des lieux sacrés."
+      },
+      "sources": [
+        "unesco-tsodilo",
+        "unesco-matobo"
+      ]
+    },
+    {
+      "status": "omtvistat",
+      "text": {
+        "sv": "Var Unkulunkulu en skapargud eller den första förfadern? Berättarna och missionärerna gav olika svar, och bilden ändrades när kristendomen spreds.",
+        "en": "Was Unkulunkulu a creator god or the first ancestor? The tellers and the missionaries gave different answers, and the image changed as Christianity spread.",
+        "de": "War Unkulunkulu ein Schöpfergott oder der erste Ahne? Erzähler und Missionare gaben verschiedene Antworten, und das Bild änderte sich mit der Ausbreitung des Christentums.",
+        "es": "¿Era Unkulunkulu un dios creador o el primer antepasado? Los narradores y los misioneros dieron respuestas distintas, y la imagen cambió al extenderse el cristianismo.",
+        "fr": "Unkulunkulu était-il un dieu créateur ou le premier ancêtre ? Conteurs et missionnaires donnèrent des réponses différentes, et l’image changea avec l’essor du christianisme."
+      },
+      "sources": [
+        "callaway-amazulu-1870",
+        "wp-unkulunkulu"
+      ]
+    },
+    {
+      "status": "okant",
+      "text": {
+        "sv": "Vad många av sanfolkets klippmålningar betydde för dem som målade dem vet vi inte säkert.",
+        "en": "What many of the San rock paintings meant to those who painted them we do not know for certain.",
+        "de": "Was viele Felsmalereien der San für die Menschen bedeuteten, die sie malten, wissen wir nicht sicher.",
+        "es": "No sabemos con certeza qué significaban muchas de las pinturas rupestres de los san para quienes las hicieron.",
+        "fr": "Nous ne savons pas avec certitude ce que bien des peintures rupestres des San signifiaient pour ceux qui les ont faites."
+      },
+      "sources": [
+        "orpen-1874-maluti",
+        "unesco-maloti-drakensberg"
+      ]
+    }
+  ],
+  "review": "source-checked",
+  "steps": [
+    {
+      "id": "berattarna-i-mowbray",
+      "at": 1870,
+      "camera": {
+        "lat": -33.94611,
+        "lon": 18.47611,
+        "zoom": 2.0
+      },
+      "chapter": {
+        "sv": "Inledning",
+        "en": "Introduction",
+        "de": "Einleitung",
+        "es": "Introducción",
+        "fr": "Introduction"
+      },
+      "title": {
+        "sv": "Berättarna i Mowbray, 1870",
+        "en": "The storytellers in Mowbray, 1870",
+        "de": "Die Erzähler in Mowbray, 1870",
+        "es": "Los narradores de Mowbray, 1870",
+        "fr": "Les conteurs de Mowbray, 1870"
+      },
+      "text": {
+        "sv": "Södra Afrika har många folk och många berättelser. Här möter du några från san, zulu och shona. ǀXam var ett sanfolk. År 1870 började ǀAǃkunta berätta på ǀxam för Wilhelm Bleek och Lucy Lloyd i Mowbray. Han följdes av ǁKabbo, Diǃkwain och flera andra. De första kom från en straffanstalt vid Kapstaden. Språket har tystnat, men 1911 trycktes berättelserna på ǀxam och engelska. Åren i turen är texternas och platsernas, inte berättelsernas. En kort sammanfattning finns i Lager: slå på Mytologi och öppna listan.",
+        "en": "Southern Africa has many peoples and many stories. Here you will meet some from the San, the Zulu and the Shona. The ǀXam were a San people. In 1870 ǀAǃkunta began telling stories in ǀXam to Wilhelm Bleek and Lucy Lloyd in Mowbray. ǁKabbo, Diǃkwain and several others followed. The first came from a convict station near Cape Town. The language has fallen silent, but in 1911 the stories were printed in ǀXam and English. The years in the tour are those of the texts and places, not of the stories. There is a short summary under Layers: turn on Mythology and open the list.",
+        "de": "Das südliche Afrika hat viele Völker und viele Erzählungen. Hier begegnen Sie einigen der San, der Zulu und der Shona. Die ǀXam waren ein Volk der San. 1870 begann ǀAǃkunta, Wilhelm Bleek und Lucy Lloyd in Mowbray auf ǀXam zu erzählen. Ihm folgten ǁKabbo, Diǃkwain und mehrere andere. Die ersten kamen aus einer Strafanstalt bei Kapstadt. Die Sprache ist verstummt, doch 1911 wurden die Erzählungen auf ǀXam und Englisch gedruckt. Die Jahre der Tour sind die der Texte und Orte, nicht die der Erzählungen. Eine kurze Zusammenfassung finden Sie unter Ebenen: Schalten Sie Mythologie ein und öffnen Sie die Liste.",
+        "es": "El sur de África tiene muchos pueblos y muchos relatos. Aquí encontrará algunos de los san, los zulúes y los shona. Los ǀXam eran un pueblo san. En 1870, ǀAǃkunta empezó a contar relatos en ǀxam a Wilhelm Bleek y Lucy Lloyd en Mowbray. Le siguieron ǁKabbo, Diǃkwain y varios más. Los primeros venían de un penal cercano a Ciudad del Cabo. La lengua ha callado, pero en 1911 los relatos se imprimieron en ǀxam y en inglés. Los años del recorrido son los de los textos y los lugares, no los de los relatos. Hay un breve resumen en Capas: active Mitología y abra la lista.",
+        "fr": "L’Afrique australe compte de nombreux peuples et de nombreux récits. Vous en découvrez ici quelques-uns des San, des Zoulous et des Shona. Les ǀXam étaient un peuple san. En 1870, ǀAǃkunta commença à raconter des histoires en ǀxam à Wilhelm Bleek et Lucy Lloyd, à Mowbray. ǁKabbo, Diǃkwain et plusieurs autres suivirent. Les premiers venaient d’un bagne près du Cap. La langue s’est tue, mais en 1911 les récits furent imprimés en ǀxam et en anglais. Les années de la visite sont celles des textes et des lieux, non celles des récits. Un bref résumé se trouve dans Couches : activez Mythologie et ouvrez la liste."
+      },
+      "layers": [
+        "events"
+      ],
+      "open": "xam-berattelser-mowbray-1870",
+      "sources": [
+        "ia-bushman-folklore-1911",
+        "wp-lucy-lloyd",
+        "wp-xam-language"
+      ]
+    },
+    {
+      "id": "kaggen-koantilopen",
+      "at": 1871,
+      "camera": {
+        "lat": -30,
+        "lon": 22,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "ǀXamfolkets berättelser",
+        "en": "Stories of the ǀXam",
+        "de": "Erzählungen der ǀXam",
+        "es": "Relatos de los ǀXam",
+        "fr": "Récits des ǀXam"
+      },
+      "title": {
+        "sv": "Antilopen som satte ihop sig själv: ǀKaggen",
+        "en": "The antelope that put itself back together: ǀKaggen",
+        "de": "Die Antilope, die sich selbst zusammensetzte: ǀKaggen",
+        "es": "El antílope que se recompuso solo: ǀKaggen",
+        "fr": "L’antilope qui se reconstitua : ǀKaggen"
+      },
+      "text": {
+        "sv": "I ǀxamfolkets berättelser är ǀKaggen, Bönsyrsan, en luring som kan byta skepnad. En gång lägger han sig som en död koantilop framför några barn. De jublar över allt kött och skär upp djuret med stenknivar. Då rycker skinnet till, och huvudet börjar viska till flickan som bär det. Barnen släpper allt och springer. Köttet hoppar ihop igen, ben för ben, och ǀKaggen jagar dem hem. ”Det var den gamle ni skar i”, säger föräldrarna. ǁKabbo berättade detta mellan 1871 och 1873. Ringen visar trakten vid Strontbergen, där han hörde hemma.",
+        "en": "In the stories of the ǀXam, ǀKaggen, the Mantis, is a trickster who can change shape. Once he lies down in front of some children as a dead hartebeest. They cheer at all the meat and cut the animal up with stone knives. Then the skin twitches, and the head begins to whisper to the girl who is carrying it. The children drop everything and run. The flesh jumps back together, limb by limb, and ǀKaggen chases them home. “It was the old man you cut up,” say their parents. ǁKabbo told this between 1871 and 1873. The ring shows the area around the Strontbergen, where he came from.",
+        "de": "In den Erzählungen der ǀXam ist ǀKaggen, die Gottesanbeterin, ein Trickster, der seine Gestalt wechseln kann. Einmal legt er sich als tote Kuhantilope vor einige Kinder. Sie jubeln über das viele Fleisch und zerlegen das Tier mit Steinmessern. Da zuckt das Fell, und der Kopf beginnt dem Mädchen, das ihn trägt, etwas zuzuflüstern. Die Kinder lassen alles fallen und rennen. Das Fleisch springt wieder zusammen, Glied für Glied, und ǀKaggen jagt sie nach Hause. „Es war der Alte, den ihr zerschnitten habt“, sagen die Eltern. ǁKabbo erzählte dies zwischen 1871 und 1873. Der Ring zeigt die Gegend der Strontbergen, seine Heimat.",
+        "es": "En los relatos de los ǀXam, ǀKaggen, la Mantis, es un embaucador que puede cambiar de forma. Una vez se tiende ante unos niños como un alcélafo muerto. Ellos celebran tanta carne y cortan el animal con cuchillos de piedra. Entonces la piel da un tirón y la cabeza empieza a susurrarle a la niña que la lleva. Los niños lo sueltan todo y corren. La carne vuelve a unirse de un salto, miembro a miembro, y ǀKaggen los persigue hasta casa. «Era al viejo a quien cortasteis», dicen los padres. ǁKabbo lo contó entre 1871 y 1873. El anillo muestra la zona de los Strontbergen, su tierra.",
+        "fr": "Dans les récits des ǀXam, ǀKaggen, la Mante, est un farceur qui peut changer de forme. Un jour, il s’étend devant des enfants sous l’aspect d’un bubale mort. Ils se réjouissent de toute cette viande et découpent l’animal avec des couteaux de pierre. Alors la peau tressaille, et la tête se met à chuchoter à la fillette qui la porte. Les enfants lâchent tout et s’enfuient. La chair se rassemble d’un bond, membre après membre, et ǀKaggen les poursuit jusque chez eux. « C’est le vieux que vous avez découpé », disent les parents. ǁKabbo raconta cela entre 1871 et 1873. L’anneau montre la région des Strontbergen, d’où il venait."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Strontbergen",
+          "en": "The Strontbergen",
+          "de": "Strontbergen",
+          "es": "Strontbergen",
+          "fr": "Strontbergen"
+        },
+        "lat": -30,
+        "lon": 22,
+        "approx": true
+      },
+      "sources": [
+        "ia-bushman-folklore-1911",
+        "wp-kaggen"
+      ]
+    },
+    {
+      "id": "manen-och-haren",
+      "at": 1875,
+      "camera": {
+        "lat": -31.475,
+        "lon": 19.77278,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "ǀXamfolkets berättelser",
+        "en": "Stories of the ǀXam",
+        "de": "Erzählungen der ǀXam",
+        "es": "Relatos de los ǀXam",
+        "fr": "Récits des ǀXam"
+      },
+      "title": {
+        "sv": "Månen och haren: varför vi dör",
+        "en": "The Moon and the hare: why we die",
+        "de": "Der Mond und der Hase: warum wir sterben",
+        "es": "La Luna y la liebre: por qué morimos",
+        "fr": "La Lune et le lièvre : pourquoi nous mourons"
+      },
+      "text": {
+        "sv": "Den här berättelsen hade Diǃkwain hört av sin mor och andra äldre. En ung hare gråter över sin döda mor. Månen tröstar honom: hon kommer tillbaka, precis som månen dör och lever upp igen. Men haren vägrar tro det. Då blir Månen arg och slår honom, så att läppen klyvs. Haren, som hade varit en människa, blir en hare för alltid. Och människorna får dö utan att komma tillbaka. När nymånen syntes bad man den om dess ansikte, det som lever igen. Diǃkwain berättade 1875. Han kom från Katkopbergen, norr om Calvinia som ringen visar.",
+        "en": "Diǃkwain had heard this story from his mother and other elders. A young hare weeps for his dead mother. The Moon comforts him: she will return, just as the Moon dies and lives again. But the hare refuses to believe it. The Moon grows angry and strikes him, splitting his lip. The hare, who had been a person, becomes a hare for ever. And people must die without returning. When the new Moon appeared, people asked it for its face, the one that lives again. Diǃkwain told this in 1875. He came from the Katkop Mountains, north of Calvinia, which the ring shows.",
+        "de": "Diese Erzählung hatte Diǃkwain von seiner Mutter und anderen Älteren gehört. Ein junger Hase weint um seine tote Mutter. Der Mond tröstet ihn: Sie kommt zurück, so wie der Mond stirbt und wieder lebt. Doch der Hase will es nicht glauben. Da wird der Mond zornig und schlägt ihn, sodass die Lippe sich spaltet. Der Hase, der ein Mensch gewesen war, wird für immer ein Hase. Und die Menschen müssen sterben, ohne wiederzukehren. Wenn der neue Mond erschien, bat man ihn um sein Gesicht, das wieder lebt. Diǃkwain erzählte dies 1875. Er kam aus den Katkop-Bergen nördlich von Calvinia, das der Ring zeigt.",
+        "es": "Diǃkwain había oído este relato de su madre y de otros mayores. Una liebre joven llora a su madre muerta. La Luna la consuela: volverá, igual que la Luna muere y vive de nuevo. Pero la liebre se niega a creerlo. Entonces la Luna se enfada y la golpea, y le parte el labio. La liebre, que había sido una persona, se queda en liebre para siempre. Y las personas mueren sin volver. Al aparecer la luna nueva, la gente le pedía su rostro, el que vuelve a vivir. Diǃkwain lo contó en 1875. Venía de los montes Katkop, al norte de Calvinia, que muestra el anillo.",
+        "fr": "Diǃkwain tenait ce récit de sa mère et d’autres anciens. Un jeune lièvre pleure sa mère morte. La Lune le console : elle reviendra, tout comme la Lune meurt et revit. Mais le lièvre refuse d’y croire. La Lune se fâche et le frappe, ce qui lui fend la lèvre. Le lièvre, qui avait été une personne, devient lièvre pour toujours. Et les humains meurent sans revenir. Quand la nouvelle lune paraissait, on lui demandait son visage, celui qui revit. Diǃkwain raconta cela en 1875. Il venait des monts Katkop, au nord de Calvinia, que montre l’anneau."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Calvinia",
+          "en": "Calvinia",
+          "de": "Calvinia",
+          "es": "Calvinia",
+          "fr": "Calvinia"
+        },
+        "lat": -31.475,
+        "lon": 19.77278,
+        "approx": true
+      },
+      "sources": [
+        "ia-bushman-folklore-1911",
+        "wp-calvinia"
+      ]
+    },
+    {
+      "id": "flickan-och-vintergatan",
+      "at": 1872,
+      "camera": {
+        "lat": -30,
+        "lon": 22,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "ǀXamfolkets berättelser",
+        "en": "Stories of the ǀXam",
+        "de": "Erzählungen der ǀXam",
+        "es": "Relatos de los ǀXam",
+        "fr": "Récits des ǀXam"
+      },
+      "title": {
+        "sv": "Flickan som gjorde Vintergatan",
+        "en": "The girl who made the Milky Way",
+        "de": "Das Mädchen, das die Milchstraße schuf",
+        "es": "La niña que hizo la Vía Láctea",
+        "fr": "La jeune fille qui fit la Voie lactée"
+      },
+      "text": {
+        "sv": "ǁKabbo hade hört den här berättelsen av sin mor, ǃKwi-an. Den handlar om en flicka av det första folket, som levde före ǀxam. Hon reser sig, tar en näve träaska och kastar den upp mot himlen. ”Askan ska bli Vintergatan”, säger hon. Den ska ligga vit över himlen och ge ett svagt ljus, så att människor kan hitta hem i mörkret. Stjärnorna seglar sin väg runt den, tills de vänder för att hämta gryningen. Qing, som du snart möter, sa i stället att ǀKaggen hade satt dit Vintergatan för att bära upp snön.",
+        "en": "ǁKabbo had heard this story from his mother, ǃKwi-an. It is about a girl of the first people, who lived before the ǀXam. She gets up, takes a handful of wood ash and throws it up into the sky. “The ash shall become the Milky Way,” she says. It is to lie white across the sky and give a faint light, so that people can find their way home in the dark. The stars sail along their path around it, until they turn back to fetch the dawn. Qing, whom you will soon meet, said instead that ǀKaggen had placed the Milky Way there to hold up the snow.",
+        "de": "ǁKabbo hatte diese Erzählung von seiner Mutter ǃKwi-an gehört. Sie handelt von einem Mädchen des ersten Volkes, das vor den ǀXam lebte. Es steht auf, nimmt eine Handvoll Holzasche und wirft sie in den Himmel. „Die Asche soll zur Milchstraße werden“, sagt es. Sie soll weiß am Himmel liegen und ein schwaches Licht geben, damit die Menschen im Dunkeln heimfinden. Die Sterne segeln ihren Weg um sie herum, bis sie umkehren, um die Morgendämmerung zu holen. Qing, dem Sie bald begegnen, sagte dagegen, ǀKaggen habe die Milchstraße dort hingesetzt, damit sie den Schnee trägt.",
+        "es": "ǁKabbo había oído este relato de su madre, ǃKwi-an. Trata de una niña del primer pueblo, que vivió antes que los ǀXam. Se levanta, toma un puñado de ceniza de leña y la lanza al cielo. «La ceniza será la Vía Láctea», dice. Debe quedar blanca en el cielo y dar una luz tenue, para que la gente encuentre el camino a casa en la oscuridad. Las estrellas navegan a su alrededor hasta que dan la vuelta para traer el alba. Qing, a quien pronto conocerá, dijo en cambio que ǀKaggen había puesto allí la Vía Láctea para sostener la nieve.",
+        "fr": "ǁKabbo tenait ce récit de sa mère, ǃKwi-an. Il parle d’une jeune fille du premier peuple, qui vivait avant les ǀXam. Elle se lève, prend une poignée de cendre de bois et la lance vers le ciel. « La cendre deviendra la Voie lactée », dit-elle. Elle doit s’étendre, blanche, dans le ciel et donner une faible lumière, pour que les gens retrouvent leur chemin dans le noir. Les étoiles voguent autour d’elle, jusqu’à ce qu’elles fassent demi-tour pour chercher l’aube. Qing, que vous rencontrerez bientôt, disait plutôt que ǀKaggen avait placé là la Voie lactée pour soutenir la neige."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Strontbergen",
+          "en": "The Strontbergen",
+          "de": "Strontbergen",
+          "es": "Strontbergen",
+          "fr": "Strontbergen"
+        },
+        "lat": -30,
+        "lon": 22,
+        "approx": true
+      },
+      "sources": [
+        "ia-bushman-folklore-1911",
+        "orpen-1874-maluti"
+      ]
+    },
+    {
+      "id": "kabbo-langtar-hem",
+      "at": 1873,
+      "camera": {
+        "lat": -30,
+        "lon": 22,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "ǀXamfolkets berättelser",
+        "en": "Stories of the ǀXam",
+        "de": "Erzählungen der ǀXam",
+        "es": "Relatos de los ǀXam",
+        "fr": "Récits des ǀXam"
+      },
+      "title": {
+        "sv": "En berättelse är som vinden: ǁKabbo",
+        "en": "A story is like the wind: ǁKabbo",
+        "de": "Eine Erzählung ist wie der Wind: ǁKabbo",
+        "es": "Un relato es como el viento: ǁKabbo",
+        "fr": "Un récit est comme le vent : ǁKabbo"
+      },
+      "text": {
+        "sv": "ǁKabbo var en av de främsta berättarna. Hans namn betyder dröm. I Mowbray längtade han hem till sin plats, Bitterpits. Där satt vännerna i solen och lyssnade, sa han. En berättelse är som vinden: den kommer långt bortifrån, och vi känner den. Här i Kapstaden kunde han bara vänta på att en skulle sväva in i hans öra. Han tyckte om tanken att berättelserna skulle bli kända genom böcker. I oktober 1873 reste han hem. Han tänkte komma tillbaka, men dog innan dess. Ringen visar trakten vid Strontbergen.",
+        "en": "ǁKabbo was one of the finest storytellers. His name means dream. In Mowbray he longed for home, for his place, the Bitterpits. There, he said, his friends sat in the sun and listened. A story is like the wind: it comes from far away, and we feel it. Here in Cape Town he could only wait for one to float into his ear. He liked the thought that the stories would become known through books. In October 1873 he went home. He meant to come back, but died before he could. The ring shows the area around the Strontbergen.",
+        "de": "ǁKabbo war einer der besten Erzähler. Sein Name bedeutet Traum. In Mowbray sehnte er sich nach Hause, nach seinem Ort Bitterpits. Dort, sagte er, säßen die Freunde in der Sonne und hörten zu. Eine Erzählung ist wie der Wind: Sie kommt von weit her, und wir spüren sie. Hier in Kapstadt konnte er nur warten, bis ihm eine ins Ohr schwebte. Ihm gefiel der Gedanke, dass die Erzählungen durch Bücher bekannt würden. Im Oktober 1873 reiste er heim. Er wollte zurückkommen, starb aber vorher. Der Ring zeigt die Gegend der Strontbergen.",
+        "es": "ǁKabbo fue uno de los mejores narradores. Su nombre significa sueño. En Mowbray añoraba su casa, su lugar, Bitterpits. Allí, decía, los amigos se sentaban al sol y escuchaban. Un relato es como el viento: viene de muy lejos y lo sentimos. Aquí, en Ciudad del Cabo, solo podía esperar a que uno llegara flotando a su oído. Le gustaba la idea de que los relatos se conocieran por medio de libros. En octubre de 1873 volvió a casa. Pensaba regresar, pero murió antes. El anillo muestra la zona de los Strontbergen.",
+        "fr": "ǁKabbo était l’un des meilleurs conteurs. Son nom signifie rêve. À Mowbray, il avait la nostalgie de chez lui, de son lieu, Bitterpits. Là-bas, disait-il, les amis s’asseyaient au soleil et écoutaient. Un récit est comme le vent : il vient de loin, et nous le sentons. Ici, au Cap, il ne pouvait qu’attendre que l’un d’eux flotte jusqu’à son oreille. Il aimait l’idée que les récits soient connus grâce aux livres. En octobre 1873, il rentra chez lui. Il comptait revenir, mais mourut avant. L’anneau montre la région des Strontbergen."
+      },
+      "question": {
+        "sv": "Vad kan gå förlorat när en berättelse flyttar från en eld till en bok, och vad kan räddas?",
+        "en": "What can be lost when a story moves from a fireside to a book, and what can be saved?",
+        "de": "Was kann verloren gehen, wenn eine Erzählung vom Feuer in ein Buch wandert, und was kann gerettet werden?",
+        "es": "¿Qué se puede perder cuando un relato pasa de la hoguera a un libro, y qué se puede salvar?",
+        "fr": "Que peut-on perdre quand un récit passe du feu de camp au livre, et que peut-on sauver ?"
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Strontbergen",
+          "en": "The Strontbergen",
+          "de": "Strontbergen",
+          "es": "Strontbergen",
+          "fr": "Strontbergen"
+        },
+        "lat": -30,
+        "lon": 22,
+        "approx": true
+      },
+      "sources": [
+        "ia-bushman-folklore-1911"
+      ]
+    },
+    {
+      "id": "algantilopen",
+      "at": 1874,
+      "camera": {
+        "lat": -29,
+        "lon": 28.41667,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "I bergen: Qings berättelser",
+        "en": "In the mountains: Qing’s stories",
+        "de": "In den Bergen: Qings Erzählungen",
+        "es": "En las montañas: los relatos de Qing",
+        "fr": "Dans les montagnes : les récits de Qing"
+      },
+      "title": {
+        "sv": "Hur älgantilopen kom till: Qing, 1874",
+        "en": "How the eland came to be: Qing, 1874",
+        "de": "Wie die Elenantilope entstand: Qing, 1874",
+        "es": "Cómo nació el eland: Qing, 1874",
+        "fr": "Comment naquit l’éland : Qing, 1874"
+      },
+      "text": {
+        "sv": "Qing var en ung jägare i Malotibergen. Få av hans folk hade överlevt krigen. Vid lägerelden berättade han för J. M. Orpen om Cagn, samma namn som ǀKaggen, enligt Bleek. Cagn gjorde allt. Hans hustru Coti födde en liten älgantilop, och han gömde den i en ravin. Men sönerna hittade djuret och dödade det. Cagn lät dem vispa blodet i en kruka. Först blev det ormar, sedan koantiloper och till slut stora hjordar av älgantiloper. Qing sa också att det fanns hemligheter som bara de invigda kände. Artikeln trycktes 1874. Ringen visar Malotibergen.",
+        "en": "Qing was a young hunter in the Maloti Mountains. Few of his people had survived the wars. By the campfire he told J. M. Orpen about Cagn, the same name as ǀKaggen, according to Bleek. Cagn made all things. His wife Coti gave birth to a little eland, and he hid it in a ravine. But his sons found the animal and killed it. Cagn had them churn the blood in a pot. First it became snakes, then hartebeests and at last great herds of eland. Qing also said that there were secrets known only to the initiated. The article was printed in 1874. The ring shows the Maloti Mountains.",
+        "de": "Qing war ein junger Jäger in den Maloti-Bergen. Nur wenige seines Volkes hatten die Kriege überlebt. Am Lagerfeuer erzählte er J. M. Orpen von Cagn, laut Bleek derselbe Name wie ǀKaggen. Cagn machte alles. Seine Frau Coti brachte eine kleine Elenantilope zur Welt, und er versteckte sie in einer Schlucht. Doch die Söhne fanden das Tier und töteten es. Cagn ließ sie das Blut in einem Topf quirlen. Zuerst wurden daraus Schlangen, dann Kuhantilopen und zuletzt große Herden von Elenantilopen. Qing sagte auch, es gebe Geheimnisse, die nur die Eingeweihten kennen. Der Artikel erschien 1874. Der Ring zeigt die Maloti-Berge.",
+        "es": "Qing era un joven cazador de los montes Maloti. Pocos de su pueblo habían sobrevivido a las guerras. Junto a la hoguera le habló a J. M. Orpen de Cagn, el mismo nombre que ǀKaggen, según Bleek. Cagn hizo todas las cosas. Su esposa Coti dio a luz un pequeño eland, y él lo escondió en un barranco. Pero sus hijos encontraron el animal y lo mataron. Cagn les hizo batir la sangre en una vasija. Primero salieron serpientes, luego alcélafos y al fin grandes manadas de elands. Qing dijo también que había secretos que solo conocían los iniciados. El artículo se imprimió en 1874. El anillo muestra los montes Maloti.",
+        "fr": "Qing était un jeune chasseur des monts Maloti. Peu des siens avaient survécu aux guerres. Près du feu de camp, il parla à J. M. Orpen de Cagn, le même nom que ǀKaggen selon Bleek. Cagn fit toute chose. Sa femme Coti donna naissance à un petit éland, qu’il cacha dans un ravin. Mais ses fils trouvèrent l’animal et le tuèrent. Cagn leur fit battre le sang dans un pot. Il en sortit d’abord des serpents, puis des bubales et enfin de grands troupeaux d’élands. Qing dit aussi qu’il existait des secrets connus des seuls initiés. L’article fut imprimé en 1874. L’anneau montre les monts Maloti."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Malotibergen",
+          "en": "The Maloti Mountains",
+          "de": "Maloti-Berge",
+          "es": "Montes Maloti",
+          "fr": "Monts Maloti"
+        },
+        "lat": -29,
+        "lon": 28.41667,
+        "approx": true
+      },
+      "sources": [
+        "orpen-1874-maluti",
+        "wp-kaggen",
+        "wp-maloti-mountains"
+      ]
+    },
+    {
+      "id": "bilderna-i-bergen",
+      "at": 2000,
+      "camera": {
+        "lat": -29.38333,
+        "lon": 29.54056,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "I bergen: Qings berättelser",
+        "en": "In the mountains: Qing’s stories",
+        "de": "In den Bergen: Qings Erzählungen",
+        "es": "En las montañas: los relatos de Qing",
+        "fr": "Dans les montagnes : les récits de Qing"
+      },
+      "title": {
+        "sv": "Bilderna i Drakensberg",
+        "en": "The images in the Drakensberg",
+        "de": "Die Bilder in den Drakensbergen",
+        "es": "Las imágenes del Drakensberg",
+        "fr": "Les images du Drakensberg"
+      },
+      "text": {
+        "sv": "I över fyra tusen år målade san på klipporna i Maloti-Drakensberg. Omkring 690 platser är kända här, med troligen över 35 000 bilder av djur och människor. Enligt Unesco speglar de sanfolkets andliga liv. Vad betyder de? Orpen frågade Qing om män med antilophuvuden. De är döda som nu lever i floderna, svarade han. Bleek visade Orpens kopior för ǀxamberättare. I en annan bild såg de ett vattendjur som leds över landet för att ge regn. Deras förklaringar skilde sig från Qings. Bergen är världsarv sedan 2000, och delen i Lesotho kom till senare.",
+        "en": "For more than four thousand years the San painted on the rocks of the Maloti-Drakensberg. About 690 sites are known here, with probably more than 35,000 images of animals and people. According to UNESCO they reflect the spiritual life of the San. What do they mean? Orpen asked Qing about men with antelope heads. They are the dead who now live in the rivers, he answered. Bleek showed Orpen’s copies to ǀXam storytellers. In another picture they saw a water animal being led across the land to bring rain. Their explanations differed from Qing’s. The mountains have been a World Heritage Site since 2000, and the part in Lesotho was added later.",
+        "de": "Mehr als viertausend Jahre lang malten San auf die Felsen der Maloti-Drakensberge. Etwa 690 Stätten sind hier bekannt, mit wahrscheinlich über 35.000 Bildern von Tieren und Menschen. Laut UNESCO spiegeln sie das geistige Leben der San. Was bedeuten sie? Orpen fragte Qing nach Männern mit Antilopenköpfen. Es seien Tote, die nun in den Flüssen leben, antwortete er. Bleek zeigte Orpens Kopien ǀXam-Erzählern. In einem anderen Bild sahen sie ein Wassertier, das über das Land geführt wird, um Regen zu bringen. Ihre Erklärungen wichen von Qings ab. Die Berge sind seit 2000 Welterbe, der Teil in Lesotho kam später hinzu.",
+        "es": "Durante más de cuatro mil años, los san pintaron en las rocas de Maloti-Drakensberg. Aquí se conocen unos 690 lugares, con probablemente más de 35 000 imágenes de animales y personas. Según la Unesco, reflejan la vida espiritual de los san. ¿Qué significan? Orpen preguntó a Qing por unos hombres con cabeza de antílope. Son muertos que ahora viven en los ríos, respondió. Bleek mostró las copias de Orpen a narradores ǀxam. En otra imagen vieron un animal de agua al que llevan por la tierra para traer lluvia. Sus explicaciones diferían de las de Qing. Las montañas son Patrimonio Mundial desde 2000, y la parte de Lesoto se añadió después.",
+        "fr": "Pendant plus de quatre mille ans, les San ont peint sur les rochers du Maloti-Drakensberg. On y connaît environ 690 sites, avec sans doute plus de 35 000 images d’animaux et d’humains. Selon l’Unesco, elles reflètent la vie spirituelle des San. Que signifient-elles ? Orpen interrogea Qing sur des hommes à tête d’antilope. Ce sont des morts qui vivent désormais dans les rivières, répondit-il. Bleek montra les copies d’Orpen à des conteurs ǀxam. Dans une autre image, ils virent un animal d’eau que l’on mène à travers le pays pour apporter la pluie. Leurs explications différaient de celles de Qing. Les montagnes sont au patrimoine mondial depuis 2000, et la partie du Lesotho fut ajoutée plus tard."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Drakensberg",
+          "en": "The Drakensberg",
+          "de": "Drakensberge",
+          "es": "Drakensberg",
+          "fr": "Drakensberg"
+        },
+        "lat": -29.38333,
+        "lon": 29.54056,
+        "approx": true
+      },
+      "sources": [
+        "unesco-maloti-drakensberg",
+        "orpen-1874-maluti",
+        "wp-ukhahlamba-drakensberg-park"
+      ]
+    },
+    {
+      "id": "unkulunkulu",
+      "at": 1868,
+      "camera": {
+        "lat": -30.09806,
+        "lon": 30.295,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Zulufolkets berättelser",
+        "en": "Stories of the Zulu",
+        "de": "Erzählungen der Zulu",
+        "es": "Relatos de los zulúes",
+        "fr": "Récits des Zoulous"
+      },
+      "title": {
+        "sv": "Den allra förste: Unkulunkulu",
+        "en": "The very first: Unkulunkulu",
+        "de": "Der Allererste: Unkulunkulu",
+        "es": "El primero de todos: Unkulunkulu",
+        "fr": "Le tout premier : Unkulunkulu"
+      },
+      "text": {
+        "sv": "I Springvale skrev missionären Henry Callaway ned vad zulutalande berättade, på zulu och engelska. Boken kom ut i delar från 1868. ”Unkulunkulu är inte längre känd”, börjar en berättare. Han var den första människan. Han bröt sig loss i begynnelsen och lät folken komma ur uthlanga. Ordet betyder vass, men Callaway trodde att det var en bild för ursprunget. Var han en gud? Namnet betyder den mycket gamle, och många släkter hade sin egen. Efter att kristendomen spreds blev han allt mer lik Bibelns Gud. I dag används namnet också om den kristna guden.",
+        "en": "At Springvale the missionary Henry Callaway wrote down what Zulu speakers told him, in Zulu and English. The book came out in parts from 1868. “Unkulunkulu is no longer known,” one teller begins. He was the first human being. He broke off in the beginning and brought the nations out of uthlanga. The word means reed, but Callaway believed it was an image of the origin. Was he a god? The name means the very old one, and many families had their own. After Christianity spread he became more and more like the God of the Bible. Today the name is also used for the Christian God.",
+        "de": "In Springvale schrieb der Missionar Henry Callaway auf Zulu und Englisch nieder, was Zulusprachige ihm erzählten. Das Buch erschien ab 1868 in Teilen. „Unkulunkulu ist nicht mehr bekannt“, beginnt ein Erzähler. Er war der erste Mensch. Er löste sich am Anfang ab und ließ die Völker aus uthlanga hervorgehen. Das Wort bedeutet Schilfrohr, doch Callaway hielt es für ein Bild des Ursprungs. War er ein Gott? Der Name bedeutet der sehr Alte, und viele Familien hatten ihren eigenen. Als sich das Christentum verbreitete, wurde er dem Gott der Bibel immer ähnlicher. Heute wird der Name auch für den christlichen Gott verwendet.",
+        "es": "En Springvale, el misionero Henry Callaway anotó en zulú e inglés lo que le contaban hablantes de zulú. El libro salió por partes desde 1868. «A Unkulunkulu ya no se le conoce», empieza un narrador. Fue el primer ser humano. Se desprendió en el principio e hizo salir a los pueblos de uthlanga. La palabra significa caña, pero Callaway creía que era una imagen del origen. ¿Era un dios? El nombre significa el muy viejo, y muchas familias tenían el suyo. Cuando se extendió el cristianismo, se fue pareciendo cada vez más al Dios de la Biblia. Hoy el nombre se usa también para el Dios cristiano.",
+        "fr": "À Springvale, le missionnaire Henry Callaway nota en zoulou et en anglais ce que lui racontaient des locuteurs du zoulou. Le livre parut en plusieurs parties à partir de 1868. « On ne connaît plus Unkulunkulu », commence un conteur. Il fut le premier être humain. Il se détacha au commencement et fit sortir les peuples d’uthlanga. Le mot signifie roseau, mais Callaway y voyait une image de l’origine. Était-il un dieu ? Le nom signifie le très ancien, et bien des familles avaient le leur. Avec l’essor du christianisme, il ressembla de plus en plus au Dieu de la Bible. Aujourd’hui, le nom désigne aussi le Dieu chrétien."
+      },
+      "status": "omtvistat",
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Springvale",
+          "en": "Springvale",
+          "de": "Springvale",
+          "es": "Springvale",
+          "fr": "Springvale"
+        },
+        "lat": -30.09806,
+        "lon": 30.295
+      },
+      "sources": [
+        "callaway-amazulu-1870",
+        "wp-henry-callaway",
+        "wp-unkulunkulu"
+      ]
+    },
+    {
+      "id": "kameleonten",
+      "at": 1868,
+      "camera": {
+        "lat": -30.09806,
+        "lon": 30.295,
+        "zoom": 2.4
+      },
+      "chapter": {
+        "sv": "Zulufolkets berättelser",
+        "en": "Stories of the Zulu",
+        "de": "Erzählungen der Zulu",
+        "es": "Relatos de los zulúes",
+        "fr": "Récits des Zoulous"
+      },
+      "title": {
+        "sv": "Kameleonten som kom för sent",
+        "en": "The chameleon that came too late",
+        "de": "Das Chamäleon, das zu spät kam",
+        "es": "El camaleón que llegó tarde",
+        "fr": "Le caméléon arrivé trop tard"
+      },
+      "text": {
+        "sv": "Unkulunkulu skickar kameleonten till människorna med ett bud: de ska inte dö. Men kameleonten går sakta och stannar för att äta bär. Då skickar han ödlan med ett annat bud: människorna ska dö. Ödlan springer och kommer först. När kameleonten äntligen är framme är det för sent. ”Vi har redan tagit emot ödlans ord”, svarar människorna. Mpengula Mbanda, som berättade mycket för Callaway och själv var kristen, trodde inte på den. Hur skulle så små djur kunna bära ett så stort bud? Också hos ǀxam kom döden genom ett samtal som gick fel.",
+        "en": "Unkulunkulu sends the chameleon to the people with a message: they shall not die. But the chameleon walks slowly and stops to eat berries. So he sends the lizard with another message: people shall die. The lizard runs and arrives first. When the chameleon finally gets there it is too late. “We have already received the lizard’s word,” the people answer. Mpengula Mbanda, who told Callaway a great deal and was himself a Christian, did not believe it. How could such small animals carry such a great message? Among the ǀXam, too, death came through a conversation that went wrong.",
+        "de": "Unkulunkulu schickt das Chamäleon mit einer Botschaft zu den Menschen: Sie sollen nicht sterben. Doch das Chamäleon geht langsam und bleibt stehen, um Beeren zu fressen. Da schickt er die Eidechse mit einer anderen Botschaft: Die Menschen sollen sterben. Die Eidechse rennt und kommt zuerst an. Als das Chamäleon endlich da ist, ist es zu spät. „Wir haben das Wort der Eidechse schon angenommen“, antworten die Menschen. Mpengula Mbanda, der Callaway vieles erzählte und selbst Christ war, glaubte nicht daran. Wie sollten so kleine Tiere eine so große Botschaft tragen? Auch bei den ǀXam kam der Tod durch ein missglücktes Gespräch.",
+        "es": "Unkulunkulu envía al camaleón con un mensaje para la gente: no morirá. Pero el camaleón camina despacio y se detiene a comer bayas. Entonces envía al lagarto con otro mensaje: la gente morirá. El lagarto corre y llega primero. Cuando el camaleón llega por fin, es demasiado tarde. «Ya hemos recibido la palabra del lagarto», responde la gente. Mpengula Mbanda, que contó muchas cosas a Callaway y era cristiano, no lo creía. ¿Cómo iban a llevar unos animales tan pequeños un mensaje tan grande? También entre los ǀXam la muerte llegó por una conversación que salió mal.",
+        "fr": "Unkulunkulu envoie le caméléon porter un message aux humains : ils ne mourront pas. Mais le caméléon marche lentement et s’arrête pour manger des baies. Il envoie alors le lézard avec un autre message : les humains mourront. Le lézard court et arrive le premier. Quand le caméléon parvient enfin au but, il est trop tard. « Nous avons déjà reçu la parole du lézard », répondent les humains. Mpengula Mbanda, qui raconta beaucoup de choses à Callaway et était lui-même chrétien, n’y croyait pas. Comment de si petits animaux porteraient-ils un si grand message ? Chez les ǀXam aussi, la mort vint d’une conversation qui tourna mal."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Springvale",
+          "en": "Springvale",
+          "de": "Springvale",
+          "es": "Springvale",
+          "fr": "Springvale"
+        },
+        "lat": -30.09806,
+        "lon": 30.295
+      },
+      "sources": [
+        "callaway-amazulu-1870",
+        "wp-henry-callaway",
+        "ia-bushman-folklore-1911"
+      ]
+    },
+    {
+      "id": "matobo",
+      "at": 2003,
+      "camera": {
+        "lat": -20.5,
+        "lon": 28.5,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "Living traditions today",
+        "de": "So lebt es heute weiter",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Kullarna där Mwari talar: Matobo",
+        "en": "The hills where Mwari speaks: Matobo",
+        "de": "Die Hügel, in denen Mwari spricht: Matobo",
+        "es": "Las colinas donde habla Mwari: Matobo",
+        "fr": "Les collines où parle Mwari : Matobo"
+      },
+      "text": {
+        "sv": "Mwari är skaparen och den högsta guden i shona- och vendafolkens traditionella religion. För många är klipporna i Matobo, söder om Bulawayo, en plats där Mwari och förfädernas andar finns nära. Vid heliga platser i kullarna söker människor råd och kontakt. Unesco kallar det södra Afrikas starkaste orakeltradition. Den utövas än i dag och kan gå tillbaka till järnåldern. Kullarna blev världsarv 2003. När missionärer översatte Bibeln till shona använde de namnet Mwari för sin Gud. För shona var Mwari varken man eller kvinna.",
+        "en": "Mwari is the creator and supreme god in the traditional religion of the Shona and Venda peoples. For many, the rocks of Matobo, south of Bulawayo, are a place where Mwari and the spirits of the ancestors are near. At sacred places in the hills people seek advice and contact. UNESCO calls it the most powerful oracular tradition in southern Africa. It is still practised today and may go back to the Iron Age. The hills became a World Heritage Site in 2003. When missionaries translated the Bible into Shona, they used the name Mwari for their God. To the Shona, Mwari was neither man nor woman.",
+        "de": "Mwari ist der Schöpfer und höchste Gott in der traditionellen Religion der Shona und der Venda. Für viele sind die Felsen von Matobo südlich von Bulawayo ein Ort, an dem Mwari und die Geister der Ahnen nahe sind. An heiligen Orten in den Hügeln suchen Menschen Rat und Verbindung. Die UNESCO nennt dies die stärkste Orakeltradition im südlichen Afrika. Sie wird bis heute gepflegt und reicht vielleicht bis in die Eisenzeit zurück. Die Hügel wurden 2003 Welterbe. Als Missionare die Bibel ins Shona übersetzten, verwendeten sie den Namen Mwari für ihren Gott. Für die Shona war Mwari weder Mann noch Frau.",
+        "es": "Mwari es el creador y el dios supremo en la religión tradicional de los shona y los venda. Para muchos, las rocas de Matobo, al sur de Bulawayo, son un lugar donde Mwari y los espíritus de los antepasados están cerca. En los lugares sagrados de las colinas la gente busca consejo y contacto. La Unesco la llama la tradición oracular más poderosa del sur de África. Se practica todavía hoy y puede remontarse a la Edad del Hierro. Las colinas son Patrimonio Mundial desde 2003. Cuando los misioneros tradujeron la Biblia al shona, usaron el nombre Mwari para su Dios. Para los shona, Mwari no era ni hombre ni mujer.",
+        "fr": "Mwari est le créateur et le dieu suprême dans la religion traditionnelle des Shona et des Venda. Pour beaucoup, les rochers de Matobo, au sud de Bulawayo, sont un lieu où Mwari et les esprits des ancêtres sont proches. Dans des lieux sacrés des collines, on vient chercher conseil et contact. L’Unesco y voit la tradition oraculaire la plus puissante d’Afrique australe. Elle est encore pratiquée aujourd’hui et remonte peut-être à l’âge du fer. Les collines sont au patrimoine mondial depuis 2003. Quand des missionnaires traduisirent la Bible en shona, ils employèrent le nom de Mwari pour leur Dieu. Pour les Shona, Mwari n’était ni homme ni femme."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Matobo",
+          "en": "Matobo",
+          "de": "Matobo",
+          "es": "Matobo",
+          "fr": "Matobo"
+        },
+        "lat": -20.5,
+        "lon": 28.5,
+        "approx": true
+      },
+      "sources": [
+        "unesco-matobo",
+        "wp-mwari"
+      ]
+    },
+    {
+      "id": "tsodilo",
+      "at": 2001,
+      "camera": {
+        "lat": -18.75,
+        "lon": 21.73333,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "Living traditions today",
+        "de": "So lebt es heute weiter",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Kullarna där andarna bor: Tsodilo",
+        "en": "The hills where the spirits live: Tsodilo",
+        "de": "Die Hügel, in denen die Geister wohnen: Tsodilo",
+        "es": "Las colinas donde viven los espíritus: Tsodilo",
+        "fr": "Les collines où vivent les esprits : Tsodilo"
+      },
+      "text": {
+        "sv": "Ur Kalaharis sand i nordvästra Botswana reser sig Tsodilo. På tio kvadratkilometer finns över 4 500 klippmålningar. För folken som bor här, hambukushu och san, är kullarna heliga: en plats för bön och ett hem för förfädernas andar. Enligt de san som lever i trakten är det här allt liv föddes, och fåror i berget är de första djurens spår på väg till vattnet. Den som jagar eller dödar vid kullarna drar otur över sig. Vid en källa hämtar människor vatten som renar och läker. Tsodilo blev världsarv 2001.",
+        "en": "Tsodilo rises from the Kalahari sand in north-western Botswana. Within ten square kilometres there are more than 4,500 rock paintings. For the peoples who live here, the Hambukushu and the San, the hills are sacred: a place of worship and a home for the spirits of the ancestors. According to the San who live in the area, this is where all life was born, and grooves in the rock are the tracks of the first animals on their way to the water. Whoever hunts or kills near the hills brings bad luck. At a spring people fetch water that cleanses and heals. Tsodilo became a World Heritage Site in 2001.",
+        "de": "Aus dem Sand der Kalahari im Nordwesten Botswanas erhebt sich Tsodilo. Auf zehn Quadratkilometern gibt es über 4.500 Felsmalereien. Für die Völker, die hier leben, die Hambukushu und die San, sind die Hügel heilig: ein Ort des Gebets und ein Zuhause für die Geister der Ahnen. Nach dem Glauben der San der Gegend wurde hier alles Leben geboren, und Rillen im Fels sind die Spuren der ersten Tiere auf dem Weg zum Wasser. Wer bei den Hügeln jagt oder tötet, zieht Unglück auf sich. An einer Quelle holen Menschen Wasser, das reinigt und heilt. Tsodilo wurde 2001 Welterbe.",
+        "es": "De la arena del Kalahari, en el noroeste de Botsuana, se alza Tsodilo. En diez kilómetros cuadrados hay más de 4500 pinturas rupestres. Para los pueblos que viven aquí, los hambukushu y los san, las colinas son sagradas: un lugar de culto y un hogar para los espíritus de los antepasados. Según los san de la zona, aquí nació toda la vida, y unos surcos en la roca son las huellas de los primeros animales camino del agua. Quien caza o mata junto a las colinas atrae la mala suerte. En un manantial la gente recoge agua que purifica y sana. Tsodilo es Patrimonio Mundial desde 2001.",
+        "fr": "Tsodilo s’élève au-dessus des sables du Kalahari, au nord-ouest du Botswana. Sur dix kilomètres carrés se trouvent plus de 4 500 peintures rupestres. Pour les peuples qui vivent ici, les Hambukushu et les San, les collines sont sacrées : un lieu de culte et une demeure pour les esprits des ancêtres. Selon les San de la région, toute vie est née ici, et des sillons dans la roche sont les traces des premiers animaux en route vers l’eau. Qui chasse ou tue près des collines s’attire le malheur. À une source, on puise une eau qui purifie et guérit. Tsodilo est au patrimoine mondial depuis 2001."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Tsodilo",
+          "en": "Tsodilo",
+          "de": "Tsodilo",
+          "es": "Tsodilo",
+          "fr": "Tsodilo"
+        },
+        "lat": -18.75,
+        "lon": 21.73333
+      },
+      "sources": [
+        "unesco-tsodilo",
+        "wp-tsodilo"
+      ]
+    },
+    {
+      "id": "vapnet",
+      "at": 2000,
+      "camera": {
+        "lat": -33.92889,
+        "lon": 18.415,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "Living traditions today",
+        "de": "So lebt es heute weiter",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Ett motto på ǀxam: Sydafrikas vapen, 2000",
+        "en": "A motto in ǀXam: South Africa’s arms, 2000",
+        "de": "Ein Motto auf ǀXam: Südafrikas Wappen, 2000",
+        "es": "Un lema en ǀxam: el escudo de Sudáfrica, 2000",
+        "fr": "Une devise en ǀxam : les armoiries de l’Afrique du Sud, 2000"
+      },
+      "text": {
+        "sv": "Den 27 april 2000, på Frihetsdagen, fick Sydafrika ett nytt statsvapen. Mottot är på ǀxam, språket som ǁKabbo talade: ǃke e꞉ ǀxarra ǁke. Det är tänkt att betyda att olika människor förenas. Ordagrant står det ungefär ”människor som är olika möts”. Om någon ǀxamtalande hade sagt just så vet vi inte. Språket hade inga talare kvar, de sista dog på 1910-talet. De två människorna på skölden är hämtade från Lintonstenen, sanfolkets klippkonst. Den finns på Iziko South African Museum i Kapstaden, som ringen visar.",
+        "en": "On 27 April 2000, Freedom Day, South Africa was given a new coat of arms. The motto is in ǀXam, the language ǁKabbo spoke: ǃke e꞉ ǀxarra ǁke. It is meant to say that diverse people unite. Word for word it is roughly “people who are different meet”. Whether a ǀXam speaker would have put it that way we do not know. The language had no speakers left; the last died in the 1910s. The two human figures on the shield are taken from the Linton Stone, rock art of the San. It is at the Iziko South African Museum in Cape Town, which the ring shows.",
+        "de": "Am 27. April 2000, dem Freiheitstag, erhielt Südafrika ein neues Wappen. Das Motto ist auf ǀXam, der Sprache ǁKabbos: ǃke e꞉ ǀxarra ǁke. Es soll bedeuten, dass sich verschiedene Menschen vereinen. Wörtlich heißt es etwa „Menschen, die verschieden sind, treffen sich“. Ob ǀXam-Sprecher es so gesagt hätten, wissen wir nicht. Die Sprache hatte keine Sprecher mehr, die letzten starben in den 1910er-Jahren. Die beiden Menschen auf dem Schild stammen vom Linton-Stein, Felskunst der San. Er befindet sich im Iziko South African Museum in Kapstadt, das der Ring zeigt.",
+        "es": "El 27 de abril de 2000, Día de la Libertad, Sudáfrica estrenó un nuevo escudo. El lema está en ǀxam, la lengua de ǁKabbo: ǃke e꞉ ǀxarra ǁke. Quiere decir que personas diversas se unen. Palabra por palabra es, más o menos, «personas que son distintas se encuentran». No sabemos si un hablante de ǀxam lo habría dicho así. La lengua ya no tenía hablantes; los últimos murieron en la década de 1910. Las dos figuras humanas del escudo proceden de la piedra de Linton, arte rupestre de los san. Está en el Iziko South African Museum de Ciudad del Cabo, que muestra el anillo.",
+        "fr": "Le 27 avril 2000, jour de la Liberté, l’Afrique du Sud reçut de nouvelles armoiries. La devise est en ǀxam, la langue de ǁKabbo : ǃke e꞉ ǀxarra ǁke. Elle est censée dire que des gens divers s’unissent. Mot à mot, c’est à peu près « des gens qui sont différents se rencontrent ». Un locuteur du ǀxam l’aurait-il dit ainsi ? Nous l’ignorons. La langue n’avait plus de locuteurs, les derniers étant morts dans les années 1910. Les deux figures humaines de l’écu viennent de la pierre de Linton, art rupestre des San. Elle se trouve à l’Iziko South African Museum, au Cap, que montre l’anneau."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "Iziko South African Museum",
+          "en": "Iziko South African Museum",
+          "de": "Iziko South African Museum",
+          "es": "Iziko South African Museum",
+          "fr": "Iziko South African Museum"
+        },
+        "lat": -33.92889,
+        "lon": 18.415
+      },
+      "sources": [
+        "wp-coat-of-arms-south-africa",
+        "wp-xam-language",
+        "wp-iziko-south-african-museum"
+      ]
+    },
+    {
+      "id": "khomani",
+      "at": 2017,
+      "camera": {
+        "lat": -25.68761,
+        "lon": 20.37458,
+        "zoom": 2.2
+      },
+      "chapter": {
+        "sv": "Så lever det i dag",
+        "en": "Living traditions today",
+        "de": "So lebt es heute weiter",
+        "es": "Así vive hoy",
+        "fr": "Ce qui vit aujourd’hui"
+      },
+      "title": {
+        "sv": "Att ta tillbaka orden: ǂKhomani, 2017",
+        "en": "Taking back the words: ǂKhomani, 2017",
+        "de": "Die Worte zurückholen: ǂKhomani, 2017",
+        "es": "Recuperar las palabras: ǂKhomani, 2017",
+        "fr": "Reprendre ses mots : ǂKhomani, 2017"
+      },
+      "text": {
+        "sv": "År 1931 blev Kalahari nationalpark, och de flesta ǂkhomani fick flytta. I dag har de fått tillbaka en del av marken, och unga lär sig av de äldre om växter, djur och andar. Landskapet blev världsarv 2017. Samma år skrev tre sanfolk egna regler för forskare som vill studera dem. I Upington har Katrina Esau, född 1933, lärt barn språket nǀuu. Hon räknas som den sista som har det som modersmål. År 2021 kom hennes sagobok om sköldpaddan och strutsen. Ättlingar till ǀxam lever också i Norra Kapprovinsen. Många talar afrikaans.",
+        "en": "In 1931 this part of the Kalahari became a national park, and most of the ǂKhomani had to move. Today they have regained some of the land, and young people learn from the elders about plants, animals and spirits. The landscape became a World Heritage Site in 2017. That same year three San groups wrote their own rules for researchers who want to study them. In Upington Katrina Esau, born in 1933, has taught children the Nǀuu language. She is considered its last native speaker. In 2021 her storybook about the tortoise and the ostrich came out. Descendants of the ǀXam also live in the Northern Cape. Many speak Afrikaans.",
+        "de": "1931 wurde dieser Teil der Kalahari Nationalpark, und die meisten ǂKhomani mussten fortziehen. Heute haben sie einen Teil des Landes zurück, und Junge lernen von den Älteren über Pflanzen, Tiere und Geister. Die Landschaft wurde 2017 Welterbe. Im selben Jahr schrieben drei Gruppen der San eigene Regeln für Forschende, die sie untersuchen wollen. In Upington hat Katrina Esau, geboren 1933, Kindern die Sprache Nǀuu beigebracht. Sie gilt als letzte Muttersprachlerin. 2021 erschien ihr Kinderbuch über Schildkröte und Strauß. Auch Nachfahren der ǀXam leben in der Provinz Nordkap. Viele sprechen Afrikaans.",
+        "es": "En 1931 esta parte del Kalahari se convirtió en parque nacional, y la mayoría de los ǂkhomani tuvo que irse. Hoy han recuperado parte de la tierra, y los jóvenes aprenden de los mayores sobre plantas, animales y espíritus. El paisaje es Patrimonio Mundial desde 2017. Ese mismo año, tres grupos san redactaron sus propias normas para quienes quieran investigarlos. En Upington, Katrina Esau, nacida en 1933, ha enseñado a niños la lengua nǀuu. Se la considera su última hablante nativa. En 2021 salió su cuento sobre la tortuga y el avestruz. También viven descendientes de los ǀXam en el Cabo Septentrional. Muchos hablan afrikáans.",
+        "fr": "En 1931, cette partie du Kalahari devint un parc national, et la plupart des ǂKhomani durent partir. Aujourd’hui, ils ont retrouvé une partie des terres, et les jeunes apprennent des anciens les plantes, les animaux et les esprits. Le paysage est au patrimoine mondial depuis 2017. La même année, trois groupes san rédigèrent leurs propres règles pour les chercheurs qui veulent les étudier. À Upington, Katrina Esau, née en 1933, a enseigné la langue nǀuu à des enfants. Elle est considérée comme sa dernière locutrice native. En 2021 parut son livre pour enfants sur la tortue et l’autruche. Des descendants des ǀXam vivent aussi dans le Cap-du-Nord. Beaucoup parlent afrikaans."
+      },
+      "layers": [
+        "events"
+      ],
+      "mark": {
+        "label": {
+          "sv": "ǂKhomanis kulturlandskap",
+          "en": "ǂKhomani Cultural Landscape",
+          "de": "Kulturlandschaft der ǂKhomani",
+          "es": "Paisaje cultural de los ǂkhomani",
+          "fr": "Paysage culturel des ǂKhomani"
+        },
+        "lat": -25.68761,
+        "lon": 20.37458,
+        "approx": true
+      },
+      "sources": [
+        "unesco-khomani",
+        "wp-xam-khomani-heartland",
+        "wp-katrina-esau",
+        "nature-2017-san-code"
+      ]
+    }
+  ]
+}

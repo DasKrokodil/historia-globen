@@ -1300,3 +1300,17 @@ Akan är flera folk: skriv *akanfolken*, och *asante*, *fante* eller *bono* när
 | spindelberättelser (anansesem) | spider stories | Spinnengeschichten | cuentos de la araña | contes de l’araignée |
 | skogsväsendet Mmoatia | the forest being Mmoatia | das Waldwesen Mmoatia | el ser del bosque Mmoatia | l’être de la forêt Mmoatia |
 | dagsnamn | day names | Tagesnamen | nombres de los días | noms des jours |
+
+## Södra Afrikas berättelser (#5535, 2026-12-31)
+
+Skriv folkets namn (*ǀxam*, *zulu*, *shona*, *hambukushu*) när källan säger vilket, annars *san*. Klickljuden skrivs med sina egna tecken (ǀ, ǁ, ǃ, ǂ), aldrig med lodstreck eller utropstecken. Äldre källors ord för san används bara i boktitlar.
+
+| Svenska | Engelska | Tyska | Spanska | Franska |
+|---|---|---|---|---|
+| ǀxamfolket; på ǀxam | the ǀXam; in ǀXam | die ǀXam; auf ǀXam | los ǀXam; en ǀxam | les ǀXam; en ǀxam |
+| Bönsyrsan (ǀKaggen) | the Mantis | die Gottesanbeterin | la Mantis | la Mante |
+| koantilop | hartebeest | Kuhantilope | alcélafo | bubale |
+| älgantilop | eland | Elenantilope | eland | éland |
+| zulufolket | the Zulu | die Zulu | los zulúes | les Zoulous |
+| Malotibergen | the Maloti Mountains | die Maloti-Berge | los montes Maloti | les monts Maloti |
+| de invigda | the initiated | die Eingeweihten | los iniciados | les initiés |
