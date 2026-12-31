@@ -1838,6 +1838,67 @@
           "url": "https://en.wikipedia.org/wiki/Inuit_religion"
         }
       ]
+    },
+    {
+      "id": "nordamerika",
+      "beings": [],
+      "text": {
+        "sv": "Nordamerikas urfolk är många, och var och en av dem har egna berättelser. Här finns några från navajo, cherokee, tlingit och haida.\n\nI navajofolkets tradition bygger Första mannen och Första kvinnan de heliga bergen. Tvillingbröderna får vapen av sin far Solen och hjälp av Spindelkvinnan. Den äldre, Monsterdödaren, dödar jätten men skonar Ålderdomen. Hos cherokeefolket hämtar en vattenskalbagge jorden ur havet, och Vattenspindeln bär hem elden. Judaculla är jätten som råder över viltet.\n\nKorpen är huvudperson hos både tlingit och haida. Han är skapare och luring på samma gång. Han stjäl dagsljuset och låter floderna rinna. I en haidaberättelse lockar han ut de första människorna ur en mussla. Berättelserna lever än: navajofolkets flagga visar fyra berg, och folkets skapelseberättelser berättas bara på vintern.",
+        "en": "The Indigenous peoples of North America are many, and each of them has its own stories. Here are some from the Navajo, Cherokee, Tlingit and Haida.\n\nIn Navajo tradition, First Man and First Woman build the sacred mountains. The twin brothers get weapons from their father, the Sun, and help from Spider Woman. The elder, Monster Slayer, kills the giant but spares Old Age. Among the Cherokee a water beetle fetches the earth from the sea, and the Water Spider carries fire home. Judaculla is the giant who rules over the game.\n\nRaven is the main character among both the Tlingit and the Haida. He is creator and trickster at once. He steals the daylight and lets the rivers run. In a Haida story he coaxes the first people out of a clamshell. The stories live on: the Navajo flag shows four mountains, and the people’s creation stories are told only in winter.",
+        "de": "Die indigenen Völker Nordamerikas sind zahlreich, und jedes hat seine eigenen Erzählungen. Hier finden Sie einige der Navajo, Cherokee, Tlingit und Haida.\n\nIn der Überlieferung der Navajo bauen Erster Mann und Erste Frau die heiligen Berge. Die Zwillingsbrüder erhalten Waffen von ihrem Vater, der Sonne, und Hilfe von der Spinnenfrau. Der ältere, der Monstertöter, tötet den Riesen, verschont aber das Alter. Bei den Cherokee holt ein Wasserkäfer die Erde aus dem Meer, und die Wasserspinne trägt das Feuer heim. Judaculla ist der Riese, der über das Wild herrscht.\n\nDer Rabe ist die Hauptfigur bei den Tlingit wie bei den Haida. Er ist Schöpfer und Trickster zugleich. Er stiehlt das Tageslicht und lässt die Flüsse fließen. In einer Erzählung der Haida lockt er die ersten Menschen aus einer Muschel. Die Erzählungen leben weiter: Die Flagge der Navajo zeigt vier Berge, und ihre Schöpfungsgeschichten werden nur im Winter erzählt.",
+        "es": "Los pueblos indígenas de Norteamérica son muchos, y cada uno tiene sus propios relatos. Aquí hay algunos de los navajos, cheroquis, tlingit y haida.\n\nEn la tradición navajo, el Primer Hombre y la Primera Mujer construyen las montañas sagradas. Los hermanos gemelos reciben armas de su padre, el Sol, y ayuda de la Mujer Araña. El mayor, el Matador de Monstruos, mata al gigante pero perdona a la Vejez. Entre los cheroquis, un escarabajo de agua trae la tierra del mar, y la Araña de Agua trae el fuego. Judaculla es el gigante que manda sobre la caza.\n\nEl Cuervo es el protagonista tanto entre los tlingit como entre los haida. Es creador y embaucador a la vez. Roba la luz del día y hace correr los ríos. En un relato haida saca a los primeros humanos de una almeja. Los relatos siguen vivos: la bandera navajo muestra cuatro montañas, y los relatos navajos de la creación solo se cuentan en invierno.",
+        "fr": "Les peuples autochtones d’Amérique du Nord sont nombreux, et chacun a ses propres récits. En voici quelques-uns des Navajos, des Cherokees, des Tlingit et des Haïda.\n\nDans la tradition navajo, Premier Homme et Première Femme bâtissent les montagnes sacrées. Les frères jumeaux reçoivent des armes de leur père, le Soleil, et l’aide de Femme Araignée. L’aîné, Tueur de Monstres, tue le géant mais épargne la Vieillesse. Chez les Cherokees, un scarabée d’eau rapporte la terre de la mer, et l’Araignée d’eau rapporte le feu. Judaculla est le géant qui règne sur le gibier.\n\nLe Corbeau est le héros chez les Tlingit comme chez les Haïda. Il est à la fois créateur et farceur. Il vole la lumière du jour et fait couler les fleuves. Dans un récit haïda, il attire les premiers humains hors d’une palourde. Ces récits vivent encore : le drapeau navajo montre quatre montagnes, et les récits navajos de la création ne se racontent qu’en hiver."
+      },
+      "known": {
+        "sv": "Berättelserna är tradition, inte belagda händelser, och de finns i flera versioner. De här skrevs ned från slutet av 1800-talet till 1904 av forskare, men flera av berättarna är kända till namnet. En del berättelser hör till ceremonier, till vissa släkter eller till vintern. Sådant som hör till ceremonierna är inte med. Folken lever i dag, och traditionerna med dem. Turen De heliga bergen, Vattenspindeln och Korpen följer berättelserna. Läs mer i källorna här under.",
+        "en": "The stories are tradition, not documented events, and they exist in several versions. These were written down by researchers from the late 19th century to 1904, but several of the tellers are known by name. Some stories belong to ceremonies, to particular families or to winter. What belongs to the ceremonies is not included. The peoples live today, and their traditions with them. The tour The sacred mountains, the Water Spider and Raven follows the stories. Read more in the sources below.",
+        "de": "Die Erzählungen sind Überlieferung, keine belegten Ereignisse, und es gibt sie in mehreren Fassungen. Diese wurden vom Ende des 19. Jahrhunderts bis 1904 von Forschern aufgeschrieben, doch mehrere der Erzähler sind namentlich bekannt. Manche Erzählungen gehören zu Zeremonien, zu bestimmten Familien oder in den Winter. Was zu den Zeremonien gehört, fehlt hier. Die Völker leben heute, und mit ihnen ihre Traditionen. Die Tour Die heiligen Berge, die Wasserspinne und der Rabe folgt den Erzählungen. Mehr dazu in den Quellen unten.",
+        "es": "Los relatos son tradición, no hechos documentados, y existen en varias versiones. Estos los anotaron investigadores desde finales del siglo XIX hasta 1904, pero se conoce el nombre de varios narradores. Algunos relatos pertenecen a ceremonias, a ciertas familias o al invierno. Lo que pertenece a las ceremonias no figura aquí. Los pueblos viven hoy, y con ellos sus tradiciones. El recorrido Las montañas sagradas, la Araña de Agua y el Cuervo sigue los relatos. Lea más en las fuentes siguientes.",
+        "fr": "Les récits sont une tradition, non des événements attestés, et ils existent en plusieurs versions. Ceux-ci furent notés par des chercheurs de la fin du XIXe siècle à 1904, mais plusieurs conteurs sont connus par leur nom. Certains récits relèvent de cérémonies, de certaines familles ou de l’hiver. Ce qui relève des cérémonies n’est pas repris ici. Ces peuples vivent aujourd’hui, et leurs traditions avec eux. La visite Les montagnes sacrées, l’Araignée d’eau et le Corbeau suit les récits. Pour en savoir plus, voyez les sources ci-dessous."
+      },
+      "review": "source-checked",
+      "sources": [
+        {
+          "title": "Navaho Legends, Washington Matthews, 1897 (Project Gutenberg)",
+          "url": "https://www.gutenberg.org/ebooks/60165"
+        },
+        {
+          "title": "Myths of the Cherokee, James Mooney, 1900 (Project Gutenberg)",
+          "url": "https://www.gutenberg.org/ebooks/45634"
+        },
+        {
+          "title": "Tlingit Myths and Texts, John R. Swanton, 1909 (Project Gutenberg)",
+          "url": "https://www.gutenberg.org/ebooks/78871"
+        },
+        {
+          "title": "Haida Texts and Myths, Skidegate Dialect, John R. Swanton, 1905 (Project Gutenberg)",
+          "url": "https://www.gutenberg.org/ebooks/74172"
+        },
+        {
+          "title": "Winter stories: ‘Bring the tobacco, turn off the recorder’, Kalle Benallie, ICT, 12 januari 2026",
+          "url": "https://ictnews.org/news/winter-stories-bring-the-tobacco-turn-off-the-recorder/"
+        },
+        {
+          "title": "Navajo, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Navajo"
+        },
+        {
+          "title": "Flag of the Navajo Nation, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Flag_of_the_Navajo_Nation"
+        },
+        {
+          "title": "Judaculla Rock, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Judaculla_Rock"
+        },
+        {
+          "title": "Ravens in Native American mythology, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ravens_in_Native_American_mythology"
+        },
+        {
+          "title": "The Raven and the First Men, Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Raven_and_the_First_Men"
+        }
+      ]
     }
   ],
   "beings": [
